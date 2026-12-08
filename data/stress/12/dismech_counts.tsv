@@ -1,0 +1,32 @@
+steps	37
+links	68	to a step 54, to a symptom 14, other 0
+links with no evidence	23
+evidence items on links	62	{'SUPPORT': 61, 'REFUTE': 1}	papers 36
+evidence items on steps	97
+evidence items in the whole file	451	{'SUPPORT': 438, 'REFUTE': 13}	papers 171
+steps on a loop	10	separate loops 1	links inside 14
+steps with a level tag	17
+steps with no link in or out	1
+links on a route to Resting Tremor	46
+links on a route to Bradykinesia	46
+links with no account tag	57
+distinct quotes on links	55
+evidence items by section	pathophysiology 159, genetic 49, environmental 48, phenotypes 37, has_subtypes 24, mechanistic_hypotheses 24, treatments 24, discussions 22, animal_models 21, datasets 10, experimental_models 10, stages 9, computational_models 6, biochemical 5, diagnosis 2, prevalence 1
+account	CANONICAL	canonical_synucleinopathy_dopaminergic_neurodegeneration_model	{'SUPPORT': 1}	links tagged 0
+account	ALTERNATIVE	body_first_enteric_alpha_synuclein_model	{'SUPPORT': 10, 'REFUTE': 1}	links tagged 8
+account	ALTERNATIVE	brain_first_central_alpha_synuclein_model	{'SUPPORT': 9, 'REFUTE': 1}	links tagged 1
+account	EMERGING	synaptic_vesicle_endocytosis_convergence	{'SUPPORT': 2}	links tagged 2
+to symptom	Basal Ganglia Circuit Dysfunction	Resting Tremor	1	UNKNOWN
+to symptom	Basal Ganglia Circuit Dysfunction	Bradykinesia	2	DIRECT
+to symptom	Basal Ganglia Circuit Dysfunction	Rigidity	2	DIRECT
+to symptom	Basal Ganglia Circuit Dysfunction	Postural Instability	1	UNKNOWN
+to symptom	Basal Ganglia Circuit Dysfunction	Freezing of Gait	2	INDIRECT_UNKNOWN_INTERMEDIATES
+to symptom	Alpha-Synuclein Aggregation	Dysphagia	2	INDIRECT_KNOWN_INTERMEDIATES
+to symptom	Complement C3-C3aR Activation in Depression	Depression	1	DIRECT
+to symptom	Serotonergic Raphe Neuron Loss	Anxiety	2	INDIRECT_UNKNOWN_INTERMEDIATES
+to symptom	Serotonergic Raphe Neuron Loss	Apathy	1	INDIRECT_UNKNOWN_INTERMEDIATES
+to symptom	Posterior Cortical and Limbic Atrophy	Hallucinations	1	INDIRECT_UNKNOWN_INTERMEDIATES
+to symptom	Enteric Alpha-Synuclein Seeding	Constipation	1	UNKNOWN
+to symptom	REM Sleep Muscle Atonia Loss	REM Sleep Behavior Disorder	1	DIRECT
+to symptom	Metabolic Dysfunction and Weight Loss	Weight Loss	1	DIRECT
+to symptom	Failure of Baroreflex-Mediated Vasoconstriction	Neurogenic Orthostatic Hypotension	0	None
