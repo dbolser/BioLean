@@ -3,6 +3,9 @@
 Written 2026-11-01 from commit 16d5e43 plus today's untracked files. The code is the authority.
 Programs: [programs/README.md](programs/README.md).
 
+Updated 2026-11-14 for program 11 only: rows X12, X38 and X56, the end-year, time and non-monotone
+rows of 4.2, and the notes marked "program 11" in sections 3 and 5. Nothing else was re-checked.
+
 ## Summary
 
 - **What I did.** Read the core, the prototypes, the stress files and the program docs. Wrote
@@ -17,6 +20,10 @@ Programs: [programs/README.md](programs/README.md).
 - **Some clash:** three different unions (05, 08, 10b); GO functions as continuants (04) against
   GO-CAM import (10b); defeat (01b) would be the first non-monotone rule.
 - **What matters now:** decide by cluster (4.2), and test every change against section 5.
+- **Update 2026-11-14.** Dan rejected the end year on `Evidence` (X12) as arbitrary. His design
+  instead, attacks (X56), is built as a prototype and run on 169 cases:
+  [programs/11-attack-and-reinstatement.md](programs/11-attack-and-reinstatement.md). Still not
+  adopted, and the core is unchanged.
 
 ## Words used here
 
@@ -195,6 +202,7 @@ No inversion rule: claims are class-level existentials. `clash` is a computation
 | 8 or, about, context | [08](programs/08-schema-gaps.md) | E1 to E3 first; then intervals, `unionSubj`, `transport2` |
 | 9 illustrative items | [09](programs/09-chemiosmosis-real-record.md) | read the 1966 letters; retirement list as data |
 | 10 weights, literature, induction | [10a](programs/10a-evidence-weights.md), [10b](programs/10b-literature-at-scale.md), [10c](programs/10c-rule-induction.md) | drop retracted papers at import; importer M1; choose `Rule` (C) or learners outside (F) |
+| evidence that never stops counting (03, 09, 10a) | [11](programs/11-attack-and-reinstatement.md) | the end year is rejected (Dan, 2026-11-14). Keep attacks beside the core; first decide how an idea becomes refuted, how much a reply takes off, and what kind a retraction notice is |
 
 Open with no program: `Target.disease`.
 
@@ -207,7 +215,7 @@ From `docs/plan-2026-10-28-overnight.md` §3 to §6; all still hold unless marke
 | bracketing over NCBI children | 01, 01b |
 | IC cut 2.5 | 07: keep, not robust |
 | import only the ancestor closure of used terms | none |
-| Entity keeps its release, Statement its year | 03, 09, 10a: all want an end year |
+| Entity keeps its release, Statement its year | 03, 09, 10a: all want an end year. Rejected by Dan 2026-11-14; program 11 keeps the year only and adds attacks |
 | rival belief becomes disbelief; hypothesis weighs 0 | 03, 09 |
 | illustrative chemiosmosis items; experiments on both rivals | 03, 09: the M2 exit rests on both |
 | no `opposes` relation | 06: keep |
@@ -236,7 +244,7 @@ Every row is proposed, not adopted. Advice is the program's own. P/ is `BioLean/
 | X9 | 02b | `shiftsSetPoint` | constructor | P/Feedback | fever and heat stroke differ | later |
 | X10 | 02b | block revisits in chains | two rules changed | P/Feedback | blocks true positive loops | rejected |
 | X11 | 02b | `Derivation` indexed by asserted loops | type (non-monotone) | none | only way to keep the docstring | later |
-| X12 | 03 | withdrawal year on `Evidence` | field | S/Rivals (emulated) | 26 PASS, 0 FAIL single entry | decide |
+| X12 | 03 | withdrawal year on `Evidence` | field | S/Rivals (emulated) | 26 PASS, 0 FAIL single entry | **rejected by Dan 2026-11-14** as arbitrary, in favour of attacks (X56, program 11) |
 | X13 | 03 | finding key; ignore shared items | field; changed definition | P/Multinomial | 1 case in 41; worse | no |
 | X14 | 03 | base rate 1/k, closed flag on `Rivalry` | field | P/Multinomial | S07 stateable | later |
 | X15 | 03, 08, 09 | multinomial frame over rivals | type, operator | P/Multinomial, P/SchemaGaps | plain statements do as well | no |
@@ -262,7 +270,7 @@ Every row is proposed, not adopted. Advice is the program's own. P/ is `BioLean/
 | X35 | 09 | neutral polarity; proofs on `Rivalry` | constructor, types | S/ChemiosmosisReal | no verdict moves | no |
 | X36 | 09 | rival in scope from its first data | changed definition | S/ChemiosmosisReal | fixes 3 cases, breaks 1 | later |
 | X37 | 09 | `EvidenceKind.canonical` | constructor | S/ChemiosmosisReal | established from 1977 | later |
-| X38 | 09, 10a | half-life on evidence | operator | S/Weights | facts decay; two theorems break | no |
+| X38 | 09, 10a | half-life on evidence | operator | S/Weights | facts decay; two theorems break | no (Dan 2026-11-14: no decay, no half-life) |
 | X39 | 10a | ECO and design terms | fields or type | none | ECO lacks trial designs | later |
 | X40 | 10a | GRADE-like certainty | field | S/Weights | loses smoking and lung cancer | no |
 | X41 | 10a | pools, precision, participants, ceilings | fields | S/Weights | ceilings lose fair cases | later |
@@ -280,7 +288,7 @@ Every row is proposed, not adopted. Advice is the program's own. P/ is `BioLean/
 | X53 | 10c | learned chain table; transport to classes | rules | none | analogy fails | no |
 | X54 | 03 | graded likelihood per item (C) | field, operator | none | not run | later (03 X8) |
 | X55 | 03 | Bayesian model comparison (F) | type, operator | none | not run; no uncertainty mass | none given |
-| X56 | 03, 09 | argumentation layer: attack edges, undercut (03 G, 09 D3) | types, operator | none | not run | later |
+| X56 | 03, 09, 11 | argumentation layer: an attack is a statement aimed at an evidence item (undercut), a statement (contradiction) or an attack (reply). Dan's design of 2026-11-14 (03 G, 09 D3) | three types and an evaluator; no field, no new operator; opinions not monotone in the world | P/Attack, S/Attack (nine files) | run in program 11 on 169 cases: 94 PASS, 29 FAIL, 38 SILENT, 8 INEXPR. (today's core 60, 29, 38, 42). Timing and per-paper weights right with no date. An undercut adds no disbelief; a reply takes off too much. On the 48 cases with an end year: end year 31 PASS, attacks 20 (not like for like: 11, section 4.10) | keep beside the core; decide refutation, replies and the notice kind first (11, section 9) |
 | X57 | 06 | `flip` gated by innervation (i), or discounted for "often" (c′) | rules | none | not run | later (06 E9) |
 | X58 | 10a | own reliability for refuting items (M) | field in `EvidenceModel` | S/Weights | loses K02, K05, R05 | no |
 
@@ -288,15 +296,15 @@ Every row is proposed, not adopted. Advice is the program's own. P/ is `BioLean/
 
 | cluster | rows | what to know |
 |---|---|---|
-| end year | X12, 09 `retiredIn`, 10a H2 | one field, three names. Read by `opinion`, not only `asOf`; restate `forall_opinionAt` |
-| time | X12, X38 | an end year keeps facts; ageing fades all of them |
+| end year | X12, 09 `retiredIn`, 10a H2 | one field, three names. Read by `opinion`, not only `asOf`; restate `forall_opinionAt`. **Rejected by Dan 2026-11-14** in favour of attacks (X56); program 11 re-ran the three emulations as attacks |
+| time | X12, X38 | an end year keeps facts; ageing fades all of them. Both are out (Dan, 2026-11-14): timing now comes only from the publication year of the attacking papers (X56) |
 | frames | X15, X16, X29 | "one of these" and `Claim.or` are both disjunctions |
 | unions | X21, X30, X48, GO `NCBITaxon_Union:0000004` | **conflict**: a taxon-only type, an entity of any kind, plain data. Pick one class union; keep "one of, unknown which" as disjunction |
 | independence | X13, X17, 10b `sharedPmids` | finding key and source key solve different problems |
 | base rates | X14, X42 | **conflict**: 03 keeps verdicts; 10a changes all |
 | wider transport | X5, X33, X50, X53 | one rule (siblings on any `Ctx` field, warrant in `axioms`) could serve all |
 | up the object | X34, X44 to X46 | safe for + only |
-| non-monotone | X3, X11, X21, X56 | **conflict** with every rule today: closed-world conditions in the core, or only in lints? |
+| non-monotone | X3, X11, X21, X56 | **conflict** with every rule today: closed-world conditions in the core, or only in lints? X56 removes no derivation, but adding a statement lowers another statement's opinion and can take away its verdict (`Example.not_monotone`, `Example.T_timeline` in P/Attack) |
 | AND with disbelief | X4, X29 | one new operator, not a change to `chain` or `weakest` |
 | kinds | X18, X20 | **conflict**: X20 makes functions continuants, so GO-CAM's "activity occurs_in place" (10b) stops compiling |
 | identity, context | X32, X47, X49 | one identity policy, one wider `Ctx` |
@@ -310,17 +318,17 @@ Every row is proposed, not adopted. Advice is the program's own. P/ is `BioLean/
 | uncertainty never reaches 0 | `uncertainty_pos` | new operators: X4, X15, X29, X38; X55 has no u |
 | a logical step never beats its weakest premise | `weakest_belief_le_*`, `chain_le_weakest` | X53 (X51 keeps it) |
 | steps add no disbelief; disbelief comes from refutations, `clash`, `against` | `chain`, `weakest` set d = 0 | X4, X29, on purpose |
-| support never lowers belief; refutation never raises it | `belief_le_fuse_of_supports`, `fuse_belief_le_of_refutes` | X17, X38 |
+| support never lowers belief; refutation never raises it | `belief_le_fuse_of_supports`, `fuse_belief_le_of_refutes` | X17, X38; X56 keeps the operator laws, but a supporting paper on an attacker lowers its target (program 11) |
 | a hypothesis adds no belief | `.hypothesis` weighs 0 | raising it (03 E1) |
 | specialisation is free through is_a | `refineAxiom`; is_a laws | X23; false universals spread this way |
 | widening is never free | `opinion_generalize_le_coverage`, `Taxa.siblings`, items in `axioms` | X5, X22, X33, X50, X53; X45 widens free |
 | no silent fusion across contexts | context in the subject curie | X47, X49 |
-| a rivalry decides losers, not winners | `Rivalry.belief_le` | X16 (outside `Rivalry`) |
-| every conclusion lists what it rests on | `Derivation.axioms` | X3, X12, X51 must list theirs |
+| a rivalry decides losers, not winners | `Rivalry.belief_le` | X16 (outside `Rivalry`); X56 restates it (`World.rival_belief_le`, program 11) |
+| every conclusion lists what it rests on | `Derivation.axioms` | X3, X12, X51, X56 must list theirs |
 | relations typed at construction | `Rel.accepts` | X18 to X20 tighten it |
 | class-level existentials; no inversion | `RO.chainOK`, no `relInv` | X44 to X46 |
 | monotone | every rule is a positive constructor | X3, X11, X21, X56 |
-| opinions change only in evidence years | `forall_opinionAt` | X12 restates; X38 breaks |
+| opinions change only in evidence years | `forall_opinionAt` | X12 restates; X38 breaks; X56 restates it with the attackers' years (`World.forall_opinionAt`, program 11) |
 | laws hold for any weights | `[EvidenceModel]` on every law | X41 |
 | prototypes stay outside the core | no core import of Proto or Stress | all |
 
