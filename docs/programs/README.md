@@ -4,18 +4,32 @@ One program per open decision. For each, Dan chose "more research needed". A pro
 options and runs a stress set of sourced cases on today's core. None changed the core. What the core
 is, and every change the programs propose, is in [../formal-system.md](../formal-system.md).
 
-Updated 2026-11-01.
+Updated 2026-11-19 (program 11b added and run; program 12 added, not run; program 11 is as of
+2026-11-14; the other rows are as of 2026-11-01).
 
 ## Summary
 
-- **13 programs, 906 stress cases run on today's core** (plus 8 prototype-only rows). Program 01's
-  33 cases were predicted, not run; 01b ran them.
-- **Across all of them: 263 PASS, 161 FAIL, 406 SILENT, 76 INEXPRESSIBLE.** Most SILENTs are one
+- **16 programs; 14 have cases of their own, 1,075 stress cases run on today's core** (plus 8 prototype-only rows). Program 01's
+  33 cases were predicted, not run; 01b ran them. Program 11b re-runs program 11's 169 cases and
+  adds none.
+- **Across all of them: 323 PASS, 190 FAIL, 444 SILENT, 118 INEXPRESSIBLE.** Most SILENTs are one
   program (04, seeded errors). The counts mean different things in each program, so compare
-  within a row, not across rows.
-- **Not yet committed:** 10b and 10c (docs, data, scripts, Lean). Their Lean files compile alone
-  (checked 2026-11-01) but are not build roots in `lakefile.toml`. This file and
-  `../formal-system.md` are not committed either.
+  within a row, not across rows. Program 11 re-asks some cases of 03, 09 and 10a (51 of its 169),
+  so those are counted twice.
+- **Program 11 is different in kind.** Dan rejected the end year on evidence (2026-11-14) and set
+  the design: a paper stops counting because another statement attacks it. Program 11 built that
+  as a prototype and ran it. With attacks the 169 cases score 94 PASS, 29 FAIL, 38 SILENT, 8
+  INEXPRESSIBLE.
+- **Program 11b tested four rule changes for attacks, and they did not help.** Right answers on
+  the 169 cases: 94 before; 93 to 95 with one change; 94 with all four; 96 with the best mix
+  (re-identification refutes, plus a near-certain retraction notice), picked after the fact. On
+  the 21 rows where the end year changed the answer: end year 15, attacks 7, all four changes 9.
+  Slater is still never refuted.
+- **Program 12 is written, not run.** A disease from cell biology to symptoms, on Parkinson's
+  (Dan's idea, 2026-11-19). It has a survey, a design and seven planned experiments, and no cases
+  yet, so it is in none of the counts here.
+- **All committed** (2026-12-08). A full `lake build` passed with programs 11 and 11b on
+  2026-11-19 (3,224 jobs).
 
 ## How to read the marks
 
@@ -27,7 +41,7 @@ Updated 2026-11-01.
 | INEXPRESSIBLE | the case cannot be stated |
 
 Counts are for today's core, from each `data/stress/NN/cases.tsv` (07: two sets, `cases.tsv` 32 and
-`sheet_cases.tsv` 59, so 91 cases).
+`sheet_cases.tsv` 59, so 91 cases; 11: nine sets, counted in `data/stress/11/scores.tsv`).
 
 ## All programs
 
@@ -44,9 +58,12 @@ Counts are for today's core, from each `data/stress/NN/cases.tsv` (07: two sets,
 | [08](08-schema-gaps.md) | 8: schema gaps | How do we say "or", "about n", and two states at once? | reviewed 2026-10-31 | 11 | 20 | 10 | 9 | Commonest failure is false exactness: 20 of 22 "about" numbers stored as exact. A union entity covers most "or"s |
 | [09](09-chemiosmosis-real-record.md) | 9: illustrative items | Does chemiosmosis win on the real record? | reviewed 2026-10-31 | 12 | 23 | 6 | 9 | No: Slater is never refuted. A dated retirement list fixes it with zero margin. The direction of two 1966 letters is from memory |
 | [10a](10a-evidence-weights.md) | 10, part 1: weights (M6) | Are the weights right, and what should M6 test? | reviewed 2026-10-31 | 19 | 22 | 5 | 5 | Only "drop retracted papers at import" is safe. The M6 exit test passes today and tests nothing new |
-| [10b](10b-literature-at-scale.md) | 10, part 2: literature (M8) | Can curated sources come in at scale? | reviewed 2026-11-01; not committed | 18 | 14 | 19 | 1 | The core is not the blocker; import is where errors get in. Metformin extends human lifespan: unsupported, 0.12 |
-| [10c](10c-rule-induction.md) | 10, part 3: rule induction | Can BioLean learn rules, and where would they live? | reviewed 2026-11-01; not committed | 18 | 2 | 16 | 1 | Right on deduction, silent where a rule is needed. Learners are weak. Choice: a core `Rule` type, or learners outside |
-| **all run** | | | | **263** | **161** | **406** | **76** | 906 cases; 01 not included |
+| [10b](10b-literature-at-scale.md) | 10, part 2: literature (M8) | Can curated sources come in at scale? | reviewed 2026-11-01 | 18 | 14 | 19 | 1 | The core is not the blocker; import is where errors get in. Metformin extends human lifespan: unsupported, 0.12 |
+| [10c](10c-rule-induction.md) | 10, part 3: rule induction | Can BioLean learn rules, and where would they live? | reviewed 2026-11-01 | 18 | 2 | 16 | 1 | Right on deduction, silent where a rule is needed. Learners are weak. Choice: a core `Rule` type, or learners outside |
+| [11](11-attack-and-reinstatement.md) | end year rejected (Dan, 2026-11-14) | Can attacks with real sources do the end year's job? | reviewed and audited 2026-11-14 | 60 | 29 | 38 | 42 | Timing and per-paper weights right with no date; verdicts not. With attacks: 94, 29, 38, 8. An undercut adds no disbelief, so Slater is still never refuted. Where both ran (48 cases) the end year is right 31 times, attacks 20; not like for like (11, section 4.10), but no fairer cut reverses it |
+| [11b](11b-attack-rules.md) | 11, follow-up: the four causes of its wrong verdicts | Do four rule changes fix the verdicts attacks got wrong? | reviewed 2026-11-19 | as 11 | as 11 | as 11 | as 11 | No. Same 169 cases as 11, counted there. With attacks: 94, 29, 38, 8. A reply adds: 94, 30, 37, 8. Re-identification refutes: 95, 28, 38, 8. Notice near certain: 95, 28, 38, 8. Net strength: 93, 30, 38, 8. All four: 94, 33, 34, 8. Best mix 96, 27, 38, 8, fitted. Slater is still never refuted |
+| [12](12-disease-pathophysiology.md) | new (Dan's idea, 2026-11-19) | Can BioLean hold a disease from cell biology to symptoms, with counted evidence and rival accounts? | written and reviewed 2026-11-19; not run | n/a | n/a | n/a | n/a | Nearly done elsewhere: DisMech has 37 steps, 68 links and 4 rival accounts for Parkinson's, but only 62 quotes on the links. Read from the code: today's core should state most single links and cannot join them with a sign. Plan: DisMech's steps and links, INDRA counts, program 11 attacks |
+| **all run** | | | | **323** | **190** | **444** | **118** | 1,075 cases; 01 not included |
 
 \* Program 01: predicted on 33 cases for option (c), which is today's core; one more case reads
 contested. 04 has 4 more rows run on prototypes only (3 PASS, 1 FAIL); 05 has 4.
@@ -68,6 +85,9 @@ contested. 04 has 4 more rows run on prototypes only (3 PASS, 1 FAIL); 05 has 4.
 | 10a | `BioLean/Stress/Weights.lean` | inside the stress file | `data/stress/10a/` |
 | 10b | `BioLean/Stress/Literature.lean` | inside the stress file | `data/stress/10b/` |
 | 10c | `BioLean/Stress/Induction.lean` | `BioLean/Proto/Induction.lean` | `data/stress/10c/` |
+| 11 | `BioLean/Stress/Attack/` (nine files) | `BioLean/Proto/Attack.lean` | `data/stress/11/` |
+| 11b | `BioLean/Stress/Attack2/` (nine files; they re-run program 11's cases) | `BioLean/Proto/AttackRules.lean` | `data/stress/11b/` |
+| 12 | none yet | none yet | `data/stress/12/` (inputs only) |
 
 ## Choices waiting for Dan
 
@@ -87,6 +107,12 @@ One line each; the program doc has the detail.
 | 10a | drop retracted papers at import; rewrite the M6 exit test |
 | 10b | a rule across organism conditions, or diabetic evidence never informs the healthy |
 | 10c | learned rules in the core (C) or outside it (F) |
+| 11 | how an idea becomes refuted (an undercut never adds disbelief); how much a reply takes off; what kind a retraction notice is; rules for where a paper goes. Until then attacks stay beside the core |
+| 11b | adopt "a retraction notice is near certain" as a curation rule; reject net strength; keep or drop "a reply adds" and "re-identification refutes" (neither helped); restate the exit test "Slater refuted" |
+| 12 | chain through a process unsigned, or add a signed rule; steps and links from DisMech, or hand-written; end at tremor or bradykinesia; a library or a stress set |
 
-Three programs want the same end year on `Evidence` (03, 09, 10a). Decide it once:
-[../formal-system.md](../formal-system.md), section 4.2.
+Three programs wanted the same end year on `Evidence` (03, 09, 10a). **Dan rejected it on
+2026-11-14** as arbitrary, in favour of attacks (program 11). So the choices listed above for 03
+(a withdrawal year) and 09 (the retirement list) are closed. 10a's "drop retracted papers at
+import" is not an end year; it is now one option under program 11's choice on retraction notices:
+[11-attack-and-reinstatement.md](11-attack-and-reinstatement.md), section 9.

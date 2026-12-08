@@ -1,0 +1,370 @@
+# Program 12: a disease from cell biology to symptoms (Parkinson's)
+
+Written 2026-11-19; reviewed and corrected the same day (section 9). A program of work, not a
+decision. **No experiment is run yet.** Two things were run: a count of DisMech's file (section
+2.1) and a few INDRA queries (section 5). The rest is the survey, the design and the plan. Nothing
+in the core changed. Dan decides at the points in section 8.
+
+Dan's idea (2026-11-19): from everything known about Parkinson's, build a model of how the disease
+starts and progresses, from cell biology to symptoms. High level first, then deeper and deeper,
+like an exploration map. Each link backed by a number of citations.
+
+Dan's chain, as he gave it: metabolic stress on dopaminergic neurons in the substantia nigra,
+mitochondrial maintenance failure, vesicle mistrafficking, impaired protein degradation, protein
+misaggregation, immune response, cell death, loss of motor coordination, tremor.
+
+## Summary
+
+- **Someone has very nearly done it.** DisMech (Monarch Initiative, begun December 2025) has a
+  Parkinson's file: 37 steps and 68 cause-to-effect links, from alpha-synuclein and mitochondria to
+  resting tremor, with four accounts of how the disease starts side by side (not strict rivals:
+  two may be patient subtypes). It is written by language-model agents with human review and calls
+  itself pre-alpha.
+- **Its links are thinly sourced.** I counted the file myself: 62 quoted evidence items sit on the
+  68 links, from 36 papers; 23 links have none; one item on a link says "refute". The link to
+  resting tremor rests on one quote, a methods sentence that lists the signs of parkinsonism.
+  (The file holds 451 evidence items in all: 62 on the links, 97 on the steps themselves, the
+  other 292 on genes, exposures, symptoms, treatments and the rest.)
+- **Dan's chain is not a path in DisMech.** Mitochondria to vesicles has no link there. The first
+  and third links exist with no quote. From protein degradation onward every link is there with 1
+  to 3 quotes.
+- **Two hand-built relatives** (reported by a checking agent; I did not open them). Adverse Outcome
+  Pathway 3 (OECD) is almost Dan's chain, with an expert grade on each link, for toxicants only.
+  The Parkinson's Disease Map (Luxembourg) is the exploration map: an overview that opens into 39
+  sub-maps, 1,587 papers, stops at the cell.
+- **What we did not find anywhere** (four searches, four checkers): a count of supporting and
+  refuting papers on every link; a coarse link that opens into a finer chain; machine-checked
+  reasoning over the rival accounts.
+- **Today's core should be able to state most single links, and cannot join them with a sign.**
+  Read from the code; a reviewer compiled two scratch tests that agree. There is no rule that
+  chains through a process or a symptom, and no drill-down.
+- **INDRA is reachable from this box with no credentials.** Molecular links are rich (PRKN
+  activates mitophagy: 3,246 evidence items, all from one reading system). High-level links are
+  thin and the direction is noisy (Parkinson's activates tremor 61, inhibits tremor 17).
+- **The plan.** Use DisMech's Parkinson's file as the list of steps and links to start from. Put
+  INDRA counts on each link, if INDRA has names for the steps: three step names gave 0, and
+  settling that is experiment E2's first job. Run program 11's attacks on the four accounts. Do
+  not build the chain from INDRA alone.
+- **What matters now.** The first choice is the missing chaining rule (section 8, choice 1).
+  Without it the library is separate statements, not a chain.
+
+Files so far:
+- `data/stress/12/dismech/Parkinsons_Disease.yaml`: the DisMech file, pinned (commit and licence
+  in `data/stress/12/README.md`).
+- `scripts/stress/dismech_count.py`: counts the pinned file. Output in `data/stress/12/dismech_counts.tsv`.
+- `data/stress/12/indra_agent_counts.tsv`: INDRA statement and evidence totals for five agents.
+
+## Words used here
+
+| word | meaning here |
+|---|---|
+| core | the modules directly in `BioLean/`: claims, evidence, derivation rules |
+| step | one event in the disease: "mitochondrial dysfunction", "dopaminergic neuron loss" |
+| link | "step A causes step B" |
+| sign | whether A raises or lowers B |
+| chain | links joined end to end, from cell biology to a symptom |
+| loop | steps that lead back to themselves by following links |
+| symptom | what the patient has; DisMech's word is phenotype |
+| account | one proposed story of how the disease starts (DisMech: "mechanistic hypothesis") |
+| drill-down | a coarse link that can be opened into a finer chain proving the same thing |
+| evidence item | DisMech: one quoted sentence from one paper. INDRA: one extraction by one reading system, or one database entry; the same sentence read by two systems counts twice |
+| INDRA | Harvard's system that reads papers into causal statements, with an evidence count and a belief score each |
+| agent | INDRA's word for the thing a statement is about |
+| belief | INDRA's estimate, 0 to 1, that the statement was read correctly. It is not a score for the biology |
+| CoGEx | INDRA's public query service, `discovery.indra.bio` |
+| AOP | Adverse Outcome Pathway: toxicology's format for a chain from a molecular event to harm |
+| RO, GO, HP | the Relation Ontology, Gene Ontology and Human Phenotype Ontology |
+| `both` | the core's rule that fuses two independent derivations of the same claim |
+| attack | program 11: one statement that counts against another |
+
+## 1. The question
+
+1. Has anyone built a sourced causal model of a disease from cell biology to symptoms?
+2. Can today's core state such a model, join its links, and weigh its rival accounts?
+3. Does INDRA give a usable paper count for each link?
+4. What would a drill-down be in BioLean?
+
+## 2. What exists
+
+Marked **read** where I opened the source myself on 2026-11-19; **checker** where a second agent
+opened the source and corrected a first agent's report, and I did not.
+
+| resource | what it has | built | reaches symptoms | per-link evidence | rivals | drill-down | checked |
+|---|---|---|---|---|---|---|---|
+| DisMech, Parkinson's file | 37 steps, 68 links, 4 accounts | language-model agents, human review | yes: 14 links end at a symptom | 0 to 3 quotes; 23 links none | yes, 4 named | no | read |
+| Adverse Outcome Pathway 3 | 7 events, 8 links, complex I inhibition to motor deficits | by hand, OECD endorsed | yes, "parkinsonian motor deficits" | expert grade High, Moderate or Low | no | one step, by hand (WikiPathways WP4945) | checker |
+| Parkinson's Disease Map | overview plus 39 sub-maps; 1,587 papers; release Nov 2025 | by hand | no, stops at the cell | PubMed ids, no weight | no | yes, two levels | checker |
+| Boolean models from that map (Hemedan 2023) | 7 sub-maps made executable, 54 to 391 nodes | automatic conversion | no | none | no | no | checker |
+| INDRA, EMMAA, CoGEx | evidence count and belief per statement | automatic reading | no Parkinson's model found | yes, counts | no | no | read (CoGEx) |
+| NeuroMMSig (Fraunhofer) | hand-curated causal statements for Parkinson's, grouped by mechanism | by hand | not confirmed | citation and quote | no | no | checker |
+| MecCog (2018; agent challenge 2026) | mechanism schemas by level; rival Alzheimer's hypotheses with quotes | by hand; agents in 2026 | to disease | quotes | yes (Alzheimer's) | no | checker |
+| GO-CAM | typed causal models with evidence; two cover PINK1 and PRKN mitophagy | by hand | no | yes | no | no | checker |
+| Argudas; Hunter and Williams | formal attack and defeat over conflicting biomedical evidence | by hand | n/a | n/a | single facts only | no | checker |
+| Proof assistants (Coq, HOL Light) | machine-checked proofs on small pathways; none in Lean | by hand | no | none | no | no | checker |
+
+About 20 more were checked and are further away (KEGG, Reactome, WikiPathways, AlzPathway, SPOKE,
+Hetionet, PrimeKG, PD-KG, NeuroKG, QSP models, PDON, SemMedDB). SemMedDB is worth a note: it has
+text-mined "causes" statements between any medical concepts, so a paper count for cell-to-symptom
+links could be computed from it. Nobody appears to have done so for Parkinson's.
+
+### 2.1 DisMech's Parkinson's file, counted
+
+Every row is printed by `scripts/stress/dismech_count.py` on the pinned file. A reviewer
+re-counted independently and agreed.
+
+| | count |
+|---|---:|
+| steps | 37 (one is a drug effect, not a disease step; it has no links) |
+| links | 68 (54 to another step, 14 to a symptom) |
+| links with no evidence | 23 |
+| evidence items on links | 62 (61 support, 1 refute), from 36 papers; 55 distinct quotes |
+| evidence items on steps | 97 |
+| evidence items in the whole file | 451 (438 support, 13 refute), from 171 references |
+| steps that sit on a loop | 10, all on one loop of 14 links, through the gut |
+| links on a route to resting tremor | 46 |
+| steps with a level tag | 17 |
+| links with no account tag | 57 |
+
+The one loop hangs on two links from striatal dopamine deficiency to the gut. The vicious circles
+a textbook draws (mitochondria and oxidative stress; cell death and inflammation) are one-way in
+this file.
+
+The four accounts:
+
+| account | status in DisMech | evidence on the account | links tagged with it |
+|---|---|---|---:|
+| alpha-synuclein and dopaminergic degeneration | canonical | 1 support | 0 |
+| body-first (starts in the gut) | alternative | 10 support, 1 refute | 8 |
+| brain-first (starts centrally) | alternative | 9 support, 1 refute | 1 |
+| synaptic vesicle endocytosis | emerging | 2 support | 2 |
+
+The canonical account is the least argued for: it is assumed, and the 57 untagged links appear to
+be it by default. Body-first and brain-first may be subtypes of patients, not competing truths.
+
+### 2.2 Dan's chain against the three nearest
+
+| Dan's step | DisMech step | AOP 3 event | Disease Map sub-map |
+|---|---|---|---|
+| metabolic stress on nigral dopaminergic neurons | oxidative stress; calcium dysregulation | (complex I inhibition) | Mitochondrial and ROS metabolism |
+| mitochondrial maintenance failure | mitochondrial dysfunction | mitochondrial dysfunction | Mitophagy |
+| vesicle mistrafficking | synaptic dysfunction; LRRK2 GTPase domain dysregulation | none | Endocytic vesicles |
+| impaired protein degradation | autophagy-lysosome pathway dysfunction; endoplasmic reticulum stress | impaired proteostasis | Ubiquitin proteasome system; Autophagy |
+| protein misaggregation | alpha-synuclein aggregation | inside the impaired proteostasis event | Lewy body formation |
+| immune response | neuroinflammation; reactive astrogliosis | neuroinflammation (a loop) | Neuroinflammation |
+| cell death | dopaminergic neuron loss | degeneration of nigrostriatal neurons | Cell death |
+| loss of motor coordination (in Parkinson's terms: slowness, rigidity, poor balance) | causes: striatal dopamine deficiency; basal ganglia circuit dysfunction. Symptoms: bradykinesia, rigidity, postural instability | parkinsonian motor deficits | Signalling in striatal neurons |
+| tremor | resting tremor (a symptom beside those in the row above, not a later step; DisMech marks the link "unknown") | in the text of "motor deficits" | none |
+
+Dan's chain, link by link, in DisMech:
+
+| link | in DisMech | quotes |
+|---|---|---:|
+| stress to mitochondrial failure | oxidative stress to mitochondrial dysfunction | 0 |
+| mitochondrial failure to vesicle mistrafficking | **no link**: nothing leads into synaptic dysfunction or LRRK2 | n/a |
+| vesicle mistrafficking to impaired degradation | LRRK2 to autophagy-lysosome dysfunction | 0 |
+| impaired degradation to aggregation | autophagy-lysosome dysfunction to alpha-synuclein aggregation | 1 |
+| aggregation to immune response | alpha-synuclein aggregation to neuroinflammation | 1 |
+| immune response to cell death | neuroinflammation to dopaminergic neuron loss | 3 |
+| cell death to motor signs | through striatal dopamine deficiency and basal ganglia circuit dysfunction | 1 each |
+| to tremor | basal ganglia circuit dysfunction to resting tremor | 1 |
+
+So the first three links must be hand-written and hand-sourced. No source orders the steps the
+way Dan's sentence does: each has a web. Tremor is the weakest end point: it follows dopamine loss
+less closely than slowness and rigidity do. Bradykinesia would be a safer end of the chain.
+
+## 3. The options
+
+| | option | for | against |
+|---|---|---|---|
+| A | Build the chain from INDRA alone | automatic; counts for free | high-level links are thin and the direction is noisy (section 5); a query for "mitochondrial dysfunction" by name gave 0, which may be a naming miss |
+| B | Hand-write the chain, as the GLP1 library was | best quality | 3 to 4 times GLP1's work; rivals we wrote ourselves are weaker test material than rivals written by others |
+| **C** | **DisMech's steps and links, INDRA counts on each link, program 11 attacks on the accounts** | accounts and links written by others; counts and reasoning are what DisMech lacks | DisMech is pre-alpha and machine-written: every quote must be re-checked; three of Dan's links still need B |
+| D | Do nothing; cite DisMech | free | BioLean learns nothing about chains, levels or loops |
+
+I recommend C. It keeps BioLean out of a content race it would lose, and aims it at the three
+things we did not find anywhere.
+
+## 4. What today's core can and cannot do
+
+Read from the code on 2026-11-19. A reviewer compiled two scratch files against the built core
+for the two chaining rows; the rest is not tested.
+
+| need | today | where |
+|---|---|---|
+| state one link, such as "mitochondrial dysfunction lowers protein degradation" | yes: an `effect` with a process or phenotype target | `BioLean/Claim.lean:49-60` (targets), `:114` (`effect`) |
+| say where: dopaminergic neuron, substantia nigra | yes: context on the entity | `BioLean/Context.lean:30-40, 94-103` |
+| join two signed process-to-process links | **no**: the two chaining rules go through `.activity` (a protein or GO molecular function) or `.amount` only. (`.amount` is not restricted by kind, so "amount of" a process would typecheck; program 06 calls that a hole. Not to be used in E3 or E4.) | `BioLean/Derivation.lean:34-46` |
+| join links without the sign | yes: RO "causally upstream of" is transitive and the code puts no domain or range on it. Catch: RO itself restricts it to processes; BioLean's import does not inherit that, so a symptom at the end is accepted by the code but is outside RO's typing | `BioLean/RO.lean:813`, `:1279-1281`; `BioLean/Derivation.lean:54-58` |
+| "failure of" a process | only as a minus sign on the normal process, or an HP "abnormality" term | |
+| a circuit | no kind for it; it is just anatomy | `BioLean/Ontology.lean:15-27` |
+| "X causes Parkinson's" as a signed effect | no: `Target` has no disease case | `STATUS.md:124` |
+| a loop that makes things worse | no: `homeostasis` has no sign | extension X7, `docs/formal-system.md:242` |
+| drill-down | only by fusing a stated coarse link with a finer derivation of the same claim (`both`), as GLP1 does | `BioLean/Lib/GLP1.lean` |
+| "this effect runs via m", tied to the two finer effects | stated (`mediatedBy`), but no rule connects it | extension X46, `docs/formal-system.md:281` |
+| rival accounts and attacks | prototype only | program 11 |
+
+Which open programs bite, hardest first: import errors (10b), loops (02b), rivals and attacks
+(03, 11), context from toxin-model mouse to human patient (10b), "some patients" against "all" (01).
+
+## 5. INDRA, probed
+
+CoGEx answered in 2 to 6 seconds with no credentials. The older INDRA DB service timed out.
+
+```
+curl -s -A curl -H 'Content-Type: application/json' \
+  -d '{"agent":"SNCA","limit":50000,"evidence_limit":1,"return_source_counts":true}' \
+  https://discovery.indra.bio/api/get_statements
+```
+
+| agent | statements | evidence items |
+|---|---:|---:|
+| SNCA | 6,213 | 20,004 |
+| LRRK2 | 4,165 | 16,336 |
+| PINK1 | 5,401 | 26,116 |
+| PRKN | 9,297 | 38,851 |
+| "Parkinson Disease" (by name) | 11,742 | 45,726 |
+
+Single statements, evidence items and INDRA's belief:
+
+| statement | evidence items | belief |
+|---|---:|---:|
+| PRKN activates autophagy of mitochondrion | 3,246 | 0.62 |
+| PRKN inhibits autophagy of mitochondrion | 301 | 0.58 |
+| PINK1 phosphorylates PRKN (no site given) | 1,163 | 0.91 |
+| PINK1 phosphorylates PRKN on Ser65 | 425 | 0.91 |
+| SNCA activates cell death | 137 | 0.59 |
+| SNCA inhibits autophagy | 98 | 0.67 |
+| SNCA activates autophagy | 48 | 0.49 |
+| LRRK2 inhibits transport | 24 | 0.67 |
+| LRRK2 inhibits vesicle-mediated transport | 6 | 0.51 |
+| PRKN activates Parkinson Disease | 357 | 0.71 |
+| PRKN inhibits Parkinson Disease | 104 | 0.71 |
+| Parkinson Disease activates Tremor | 61 | 0.57 |
+| Parkinson Disease inhibits Tremor | 17 | 0.49 |
+
+Each row is the largest statement with those names. Smaller variants (mutated or modified forms
+of the agent) exist and are not added in: a second "PRKN activates Parkinson Disease" has 70 items.
+
+What this shows:
+- An evidence item is not a paper (see the words table). Papers per link must be counted
+  separately; this query cannot give them.
+- Opposite directions sit side by side at similar belief. Loss of PRKN causes disease, so "PRKN
+  activates Parkinson's" (357 items) looks like a reading error, not a rival view: the one example
+  sentence returned says "Recessive mutations in PINK1 and PARKIN can cause PD", and the reader
+  dropped "mutations in". The other 356 were not read.
+- One subject, verb and object is split over several statements, so a count per link is a sum.
+- Queries by identifier failed (MeSH D010300 gave 0 statements); queries by name worked.
+- "Mitochondrial dysfunction", "neuroinflammation" and "protein aggregation" as agent names gave
+  0. That may be a naming miss. It decides whether E2 works.
+
+## 6. Experiments, in order
+
+None run. Each ends in a table under `data/stress/12/`. The exit test is fixed here, before running.
+
+DisMech links carry no sign. E2, E3, E4(b) and E7 need one, assigned by hand from the step names
+and written to `data/stress/12/` before any of them runs.
+
+| | experiment | answers | exit test | size |
+|---|---|---|---|---|
+| E1 | Check every quote on DisMech's links against the paper (abstract, or full text where the quote is not in the abstract; a reviewer found at least 17 are not). Mark three things: right paper, says this link, right direction. A quote is sound if all three hold | Are the 45 sourced links sound? | at least 55 of 62 sound (program 10b's curated set, judged by title, had 38 of 43). The 23 links with no quote are not tested; they are listed as unsourced | 62 items, 55 distinct quotes, 45 links |
+| E2 | First find INDRA's name for each of the 37 steps. Then for each link sum, over all INDRA statements with that subject, sign and object, the supporting and opposing evidence items and distinct papers. Read a sample of 10 sentences per link | Is an INDRA count on a high-level link meaningful? | stop if fewer than half the steps have a name. Meaningful if at least 7 in 10 sampled sentences say the link, in the right direction | 68 links |
+| E3 | State all 68 links in Lean on today's core. Mark each: stated; stated with loss (say what was lost: sign, place, circuit); cannot be stated | What the core cannot say | a count of each mark, and the list of what was lost | 68 cases |
+| E4 | Derive Dan's chain end to end: (a) unsigned, with "causally upstream of"; (b) signed, with a prototype rule that chains through a process | Choice 1 | (a) passes if the chain derives. (b) passes if it derives and flipping one sign flips the result | 8 links: 5 from DisMech, 3 hand-written first |
+| E5 | Drill-down: take two coarse links (mitochondrial dysfunction to neuron loss, 1 quote; LRRK2 to autophagy-lysosome dysfunction, no quote). Write the finer chain for each from the Disease Map sub-map and check its papers by hand. Derive the coarse claim from the finer chain with E4's rule, then fuse it with the stated coarse link using `both` | What a drill-down costs | belief in the fused link is no lower than in the coarse link alone | 2 links |
+| E6 | Enter the four accounts in program 11's prototype with the 24 evidence items DisMech puts on them (22 support, 2 refute); the 2 refutes go in as attacks. Body-first and brain-first are entered twice: as rivals, and as not rivals | Do the attacks give a biologist's verdict on accounts somebody else wrote? | before running, Dan writes down the verdict he expects for each account (established, contested, unsupported or refuted). That is the ground truth, not DisMech's labels | 4 accounts, 2 attacks |
+| E7 | Run the 14 links of DisMech's one loop, with signs, through program 02b's prototype, using E4(b)'s rule | Does going once round the loop give a wrong claim, as it did for glucose? | wrong means: a step is derived to lower itself | 14 links |
+
+Order: E1 first; if it fails, C falls back to B. E3 needs E1. E4 needs E1 and the three
+hand-written links. E5 and E7 need E4. E6 needs program 11 committed.
+
+E6 is small: 2 attacks, and the canonical account has 1 item so it can only come out unsupported.
+It is a smoke test. The file's other 11 "refute" items (1 on a link, 1 on a step, the rest on
+exposures, treatments and discussions) would have to be mapped to an account by hand to make it more.
+
+A first library on Dan's chain with drill-down on four or five links, my estimate: about 35 to 45
+statements and 200 to 250 checked citations. That is 3 to 4 times GLP1 (12 statements, 66 citations).
+
+## 7. Limits
+
+- No experiment is run. Section 4 is a reading of the code, section 6 is a plan. Only the counts
+  in 2.1 and 5 were run.
+- DisMech changes daily. The pinned file is one day's copy. Its own site warns that its checks
+  guarantee that quotes are real, not that the science is right.
+- The survey was done by agents in one afternoon. Rows marked "checker" I did not open myself.
+- "Did not find" means four searches and four checkers did not find it.
+- One disease. Parkinson's was chosen because Dan named it and the three nearest resources cover it.
+- Dan's chain is one ordering. The field does not agree on an ordering; that is the point of the rivals.
+- The unsigned chain works only because BioLean's RO import does not inherit domains (section 4).
+
+## 8. Open choices for Dan
+
+1. **Chaining through a process or symptom.** (a) Unsigned only: use "causally upstream of"; no
+   core change; the chain says "leads to" and nothing about direction; and a symptom at the end
+   is outside RO's own typing. (b) A signed rule through a process; a core change; and "less A
+   gives less B" must be said somehow. I lean to (a) first, and (b) as a prototype in E4.
+2. **Where the steps and links come from.** DisMech (option C), or hand-written (B). I lean to C
+   if E1 passes.
+3. **Which links.** All 68, or only those that lead to a motor symptom. That is 46 of the 68, so
+   it saves little. A real cut is the 8 links of Dan's chain. I lean to all 68 for E1 to E3, and
+   Dan's chain for E4 and E5.
+4. **Where the chain ends.** Tremor, as Dan said, or bradykinesia, which is better sourced and
+   follows dopamine loss more closely. I lean to both, since they leave the same step.
+5. **What a "citation count" is.** Distinct papers, or evidence items; INDRA's raw number, or only
+   quotes we have checked. I lean to: show INDRA's distinct papers on the map, and let only
+   checked quotes count toward belief.
+6. **Is this a library or a stress set.** `BioLean/Lib/` (kept, extended) or `BioLean/Stress/`
+   (run once). I lean to a stress set first.
+
+What would change the plan: E1 failing (then B); fewer than half the steps named in INDRA (then
+counts come from SemMedDB or from our own reading); DisMech changing its file format.
+
+## 9. What the review changed
+
+Three reviewers read the first draft on 2026-11-19: one on the code claims, one on the data, one
+as a reader. Changed:
+
+- "Most evidence is on treatments, genes and symptoms" was wrong; the breakdown is now counted.
+- "Parkinson's is mostly loops" was wrong: DisMech's file has one loop, through the gut.
+- Dan's chain is not a path in DisMech; the link-by-link table in 2.2 is new.
+- E5 named a link that does not exist. E6 double-counted refuting items and had no ground truth.
+  E7 could not run without E4's rule. Every experiment now has an exit test.
+- "About 20 links on the route to motor symptoms" was wrong: 46.
+- The unsigned chain's catch (RO restricts the relation to processes) was missing.
+- "PINK1 phosphorylates PRKN, 425" was the Ser65 statement only.
+- "Loss of motor coordination" and tremor: reworded in Parkinson's terms; tremor is a sibling of
+  the other motor signs, not a later step.
+- Code line references corrected. The count script now prints every number in 2.1.
+
+## 10. References
+
+Opened by me on 2026-11-19:
+- DisMech, Disorder Mechanisms Knowledge Base. https://github.com/monarch-initiative/dismech
+  (created 2025-12-04; BSD-3-Clause). Parkinson's file at commit `d71d777`.
+  Site: https://dismech.monarchinitiative.org/
+- INDRA CoGEx. https://discovery.indra.bio/ ; code https://github.com/gyorilab/indra_cogex
+
+Opened by a checker, not by me:
+- Adverse Outcome Pathway 3. https://aopwiki.org/aops/3 ; Terron et al., Arch Toxicol 2018, 92:41-82,
+  doi 10.1007/s00204-017-2133-4
+- Parkinson's Disease Map. https://pdmap.pages.uni.lu/ ; Fujita et al., Mol Neurobiol 2014,
+  49:88-102, doi 10.1007/s12035-013-8489-4
+- Hemedan et al., Front Bioinform 2023, doi 10.3389/fbinf.2023.1189723
+- Bachman, Gyori, Sorger, Mol Syst Biol 2023 (INDRA at scale), PMC10167483
+- NeuroMMSig: Domingo-Fernandez et al., Bioinformatics 2017, 33:3679-3681, doi 10.1093/bioinformatics/btx399
+- MecCog: Darden, Kundu, Pal, Moult, PLoS Comput Biol 2018, doi 10.1371/journal.pcbi.1006540
+- GO-CAM: Thomas et al., Nat Genet 2019, 51:1429-1433, doi 10.1038/s41588-019-0500-1
+- Argudas: McLeod, Ferguson, Burger, doi 10.1186/1471-2105-13-s1-s8
+
+## 11. Unverified
+
+- Every row marked "checker" in section 2.
+- That EMMAA has no Parkinson's model: its model list page would not load for the checker.
+- DisMech's size as a whole. Its site said 1,298 disorders and over 21,000 papers (seen by a
+  checker); a reviewer counted 4,121 disorder files in the repo at the pinned commit. The two do
+  not match and I checked neither.
+- The Disease Map's 39 sub-maps and 1,587 papers are from its server's API, seen by a checker.
+- Section 4, apart from the two chaining rows a reviewer compiled.
+- The 13 single-statement rows in section 5 were read off live responses that were not saved. A
+  reviewer re-ran the PRKN and Parkinson's rows and they matched.
+- Whether the zero results for "mitochondrial dysfunction" in INDRA are a naming miss.
+- That at least 17 of the 62 quotes are not in the abstract: one reviewer's count.
