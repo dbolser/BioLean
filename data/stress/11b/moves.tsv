@@ -1,0 +1,33 @@
+rows	setting	baseline_mark	new_mark	what	cases	ids
+all 169 cases	S1	PASS	FAIL	lost	1	rediscovery:G5
+all 169 cases	S1	FAIL	SILENT	wrong answer withdrawn	1	sirtuins:S15
+all 169 cases	S1	SILENT	PASS	gained	1	amyloid:AM-04
+all 169 cases	S1	SILENT	FAIL	new wrong answer	1	neurogenesis:N16
+all 169 cases	S2	PASS	FAIL	lost	5	chemiosmosis09:C9-06 chemiosmosis09:C9-17 hpylori:H05 hpylori:H13 junkdna:JD-22
+all 169 cases	S2	PASS	SILENT	lost	2	weights10a:R05s junkdna:JD-04b
+all 169 cases	S2	FAIL	PASS	gained	2	chemiosmosis09:C9-07 chemiosmosis09:C9-12
+all 169 cases	S2	FAIL	SILENT	wrong answer withdrawn	4	chemiosmosis09:C9-03 chemiosmosis09:C9-13 neurogenesis:N13 sirtuins:S15
+all 169 cases	S2	SILENT	PASS	gained	6	rivals03:R08c rivals03:R08c-cycle chemiosmosis09:C9-16 weights10a:R01 weights10a:O02u neurogenesis:N11
+all 169 cases	S3	FAIL	PASS	gained	1	weights10a:S01
+all 169 cases	S4	PASS	FAIL	lost	1	chemiosmosis09:C9-09
+all 169 cases	all	PASS	FAIL	lost	10	chemiosmosis09:C9-06 chemiosmosis09:C9-09 chemiosmosis09:C9-17 hpylori:H05 hpylori:H13 neurogenesis:N06 neurogenesis:N10 sirtuins:S13 sirtuins:S16 junkdna:JD-20
+all 169 cases	all	PASS	SILENT	lost	3	weights10a:R05s rediscovery:G11 amyloid:AM-16
+all 169 cases	all	FAIL	PASS	gained	4	chemiosmosis09:C9-07 chemiosmosis09:C9-12 weights10a:S01 rediscovery:G10
+all 169 cases	all	FAIL	SILENT	wrong answer withdrawn	2	chemiosmosis09:C9-03 chemiosmosis09:C9-13
+all 169 cases	all	SILENT	PASS	gained	9	rivals03:R08c rivals03:R08c-cycle chemiosmosis09:C9-16 weights10a:R01 weights10a:O02u neurogenesis:N11 amyloid:AM-01 amyloid:AM-04 junkdna:JD-03
+all 169 cases	S1+S2+S3 (run in neurogenesis and sirtuins only)	FAIL	SILENT	wrong answer withdrawn	2	neurogenesis:N13 sirtuins:S15
+all 169 cases	S1+S2+S3 (run in neurogenesis and sirtuins only)	SILENT	PASS	gained	1	neurogenesis:N11
+all 169 cases	mix S2+S3 (the best mix; not run, filled in as scores.tsv says)	PASS	FAIL	lost	5	chemiosmosis09:C9-06 chemiosmosis09:C9-17 hpylori:H05 hpylori:H13 junkdna:JD-22
+all 169 cases	mix S2+S3 (the best mix; not run, filled in as scores.tsv says)	PASS	SILENT	lost	2	weights10a:R05s junkdna:JD-04b
+all 169 cases	mix S2+S3 (the best mix; not run, filled in as scores.tsv says)	FAIL	PASS	gained	3	chemiosmosis09:C9-07 chemiosmosis09:C9-12 weights10a:S01
+all 169 cases	mix S2+S3 (the best mix; not run, filled in as scores.tsv says)	FAIL	SILENT	wrong answer withdrawn	4	chemiosmosis09:C9-03 chemiosmosis09:C9-13 neurogenesis:N13 sirtuins:S15
+all 169 cases	mix S2+S3 (the best mix; not run, filled in as scores.tsv says)	SILENT	PASS	gained	6	rivals03:R08c rivals03:R08c-cycle chemiosmosis09:C9-16 weights10a:R01 weights10a:O02u neurogenesis:N11
+the 21 rows where the end year changed today's mark	S2	PASS	FAIL	lost	1	chemiosmosis09:C9-06
+the 21 rows where the end year changed today's mark	S2	SILENT	PASS	gained	2	rivals03:R08c weights10a:R01
+the 21 rows where the end year changed today's mark	S3	FAIL	PASS	gained	1	weights10a:S01
+the 21 rows where the end year changed today's mark	all	PASS	FAIL	lost	1	chemiosmosis09:C9-06
+the 21 rows where the end year changed today's mark	all	FAIL	PASS	gained	1	weights10a:S01
+the 21 rows where the end year changed today's mark	all	SILENT	PASS	gained	2	rivals03:R08c weights10a:R01
+the 21 rows where the end year changed today's mark	mix S2+S3 (the best mix; not run, filled in as scores.tsv says)	PASS	FAIL	lost	1	chemiosmosis09:C9-06
+the 21 rows where the end year changed today's mark	mix S2+S3 (the best mix; not run, filled in as scores.tsv says)	FAIL	PASS	gained	1	weights10a:S01
+the 21 rows where the end year changed today's mark	mix S2+S3 (the best mix; not run, filled in as scores.tsv says)	SILENT	PASS	gained	2	rivals03:R08c weights10a:R01

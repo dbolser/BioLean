@@ -1,0 +1,31 @@
+attack_id	kind	confidence	europe_pmc_2026-11-19	sentence_seen	agree_with_kind	note
+h0	contradiction	high	record found, same as on 2026-11-14	abstract, read 2026-11-19	yes	
+x1	method	high	record found, same as on 2026-11-14	not re-read: the abstract does not carry the argument and the PubMed Central XML is withheld by the publisher; the sentence is program 11's reading of the full-text index	yes	The kind rests on a sentence I did not see today.
+x2	method	high	record found, same as on 2026-11-14	not re-read, as x1	yes	The kind rests on a sentence I did not see today.
+u1	method	high	record found, same as on 2026-11-14	Tartt and Kempermann sentences found in the PubMed Central full text fetched 2026-11-14; Moreno-Jimenez 2021 abstract read 2026-11-19	yes	
+k2	reply	high	record found, same as on 2026-11-14	PubMed Central full text fetched 2026-11-14	yes	
+u3	reidentify	high	record found, same as on 2026-11-14	PubMed Central full text fetched 2026-11-14	yes	
+k3	reply	high	record found, same as on 2026-11-14	PubMed Central full text fetched 2026-11-14	yes	
+k4	reply	high	record found, same as on 2026-11-14	PubMed Central full text fetched 2026-11-14	yes	
+k6	reply	high	record found, same as on 2026-11-14	PubMed Central full text fetched 2026-11-14	yes	
+u4a	method	medium	record found, same as on 2026-11-14	Paredes sentence found in the full text fetched 2026-11-14; the Sorrells 2021 sentence ('might have been non-neuronal') not re-read (XML withheld)	yes, a hard call	Read the other way it double counts two papers under S2 (hard_call_double_count).
+u4b	method	medium	record found, same as on 2026-11-14	PubMed Central full text fetched 2026-11-14	yes, a hard call	
+k5	reply	high	record found, same as on 2026-11-14	PubMed Central full text fetched 2026-11-14	yes	
+u5	reidentify	high	record found, same as on 2026-11-14	abstract, read 2026-11-19	yes	The one kind a verdict rests on (2026 under S2 and all).
+u6a	reidentify	medium	record found, same as on 2026-11-14	abstract read 2026-11-19; full text fetched 2026-11-14	yes, a hard call	The sentence in attack_kinds.tsv leaves out a bracketed clause without marking it. The full text has 'present images of multipolar astrocytes [nestin+/S100 calcium-binding protein B (S100beta)-], including some with thick and thin processes, as evidence of neural stem cells'.
+u6b	method	low	record found, same as on 2026-11-14 (the comment, PMID 35420939, has no abstract)	the response's abstract only, read 2026-11-19	cannot judge: the attacking paper is unread	unverified
+k1a	reply	high	record found, same as on 2026-11-14	abstract, read 2026-11-19	yes	
+k1b	reply	high	record found, same as on 2026-11-14	abstract, read 2026-11-19	yes	
+u2a	method	high	record found, same as on 2026-11-14	abstract read 2026-11-19; the full-text sentence is program 11's, not re-read	yes	
+u2b	method	low	record found, same as on 2026-11-14	abstract read 2026-11-19; the sentence itself is program 11's, not re-read	yes, a hard call	unverified today
+u7	method	medium	record found, same as on 2026-11-14	abstract read 2026-11-19; the full-text sentence not re-read (XML withheld)	yes	No kind says 'unrepresentative sample'; method is the nearest.
+c1	contradiction	high	record found, same as on 2026-11-14	abstract, read 2026-11-19	yes	
+c2	contradiction	high	record found, same as on 2026-11-14	abstract, read 2026-11-19	yes	
+m1	contradiction	high	record found, same as on 2026-11-14	abstract, read 2026-11-19	yes	
+m2	contradiction	high	record found, same as on 2026-11-14	abstract, read 2026-11-19	yes	
+u5b	reidentify	low	record found, same as on 2026-11-14	abstract, read 2026-11-19	yes, as u5	Inferred target, not on the record.
+u5c	reidentify	low	record found, same as on 2026-11-14	abstract, read 2026-11-19	yes, as u5	Inferred target, not on the record.
+u5d	reidentify	low	record found, same as on 2026-11-14	abstract, read 2026-11-19	yes, as u5	Inferred target, not on the record.
+u5e	reidentify	low	record found, same as on 2026-11-14	abstract, read 2026-11-19	yes, as u5	Inferred target, not on the record.
+u1b	method	medium	record found, same as on 2026-11-14	abstract, read 2026-11-19	yes, as u1	Inferred target, not on the record.
+u1c	method	medium	record found, same as on 2026-11-14	abstract, read 2026-11-19	yes, as u1	Inferred target, not on the record.

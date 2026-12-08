@@ -1,0 +1,168 @@
+rows	study	setting	source	cases	PASS	FAIL	SILENT	INEXPRESSIBLE	open	PASS_lowest	PASS_highest	from_run	from_theorem	from_evaluated	from_assumed	note
+all 169 cases	rivals03	today's core	program 11	13	3	1	7	2								
+all 169 cases	rivals03	baseline	run	13	5	0	8	0								
+all 169 cases	rivals03	S1	run	13	5	0	8	0								
+all 169 cases	rivals03	S2	run	13	7	0	6	0								
+all 169 cases	rivals03	S3	run	13	5	0	8	0								
+all 169 cases	rivals03	S4	run	13	5	0	8	0								
+all 169 cases	rivals03	all	run	13	7	0	6	0								
+all 169 cases	chemiosmosis09	today's core	program 11	19	3	8	4	4								
+all 169 cases	chemiosmosis09	baseline	run	19	8	9	1	1								
+all 169 cases	chemiosmosis09	S1	run	19	8	9	1	1								
+all 169 cases	chemiosmosis09	S2	run	19	9	7	2	1								
+all 169 cases	chemiosmosis09	S3	run	19	8	9	1	1								
+all 169 cases	chemiosmosis09	S4	run	19	7	10	1	1								
+all 169 cases	chemiosmosis09	all	run	19	8	8	2	1								
+all 169 cases	weights10a	today's core	program 11	19	8	7	2	2								
+all 169 cases	weights10a	end year	program 11	19	12	3	4	0								
+all 169 cases	weights10a	baseline	run	19	7	4	8	0								
+all 169 cases	weights10a	S1	run	19	7	4	8	0								
+all 169 cases	weights10a	S2	run	19	8	4	7	0								
+all 169 cases	weights10a	S3	run	19	8	3	8	0								
+all 169 cases	weights10a	S4	run	19	7	4	8	0								
+all 169 cases	weights10a	all	run	19	9	3	7	0								
+all 169 cases	hpylori	today's core	program 11	18	7	2	1	8								
+all 169 cases	hpylori	baseline	run	18	15	3	0	0								
+all 169 cases	hpylori	S1	run	18	15	3	0	0								
+all 169 cases	hpylori	S2	run	18	13	5	0	0								
+all 169 cases	hpylori	S3	run	18	15	3	0	0								
+all 169 cases	hpylori	S4	run	18	15	3	0	0								
+all 169 cases	hpylori	all	run	18	13	5	0	0								
+all 169 cases	rediscovery	today's core	program 11	22	15	1	2	4								
+all 169 cases	rediscovery	baseline	run	22	16	2	3	1								
+all 169 cases	rediscovery	S1	run	22	15	3	3	1								
+all 169 cases	rediscovery	S2	run	22	16	2	3	1								
+all 169 cases	rediscovery	S3	run	22	16	2	3	1								
+all 169 cases	rediscovery	S4	run	22	16	2	3	1								
+all 169 cases	rediscovery	all	run	22	16	1	4	1								
+all 169 cases	neurogenesis	today's core	program 11	18	8	2	3	5								
+all 169 cases	neurogenesis	baseline	run	18	10	1	4	3								
+all 169 cases	neurogenesis	S1	run	18	10	2	3	3								
+all 169 cases	neurogenesis	S2	run	18	11	0	4	3								
+all 169 cases	neurogenesis	S3	run	18	10	1	4	3								
+all 169 cases	neurogenesis	S4	run	18	10	1	4	3								
+all 169 cases	neurogenesis	all	run	18	9	3	3	3								
+all 169 cases	neurogenesis	S1+S2+S3	run	18	11	0	4	3								
+all 169 cases	amyloid	today's core	program 11	20	6	6	2	6								
+all 169 cases	amyloid	baseline	run	20	12	4	3	1								
+all 169 cases	amyloid	S1	run	20	13	4	2	1								
+all 169 cases	amyloid	S2	run	20	12	4	3	1								
+all 169 cases	amyloid	S3	run	20	12	4	3	1								
+all 169 cases	amyloid	S4	run	20	12	4	3	1								
+all 169 cases	amyloid	all	run	20	13	4	2	1								
+all 169 cases	sirtuins	today's core	program 11	17	8	1	2	6								
+all 169 cases	sirtuins	baseline	run	17	11	2	4	0								
+all 169 cases	sirtuins	S1	run	17	11	1	5	0								
+all 169 cases	sirtuins	S2	run	17	11	1	5	0								
+all 169 cases	sirtuins	S3	run	17	11	2	4	0								
+all 169 cases	sirtuins	S4	run	17	11	2	4	0								
+all 169 cases	sirtuins	all	run	17	9	4	4	0								
+all 169 cases	sirtuins	S1+S2+S3	run	17	11	1	5	0								
+all 169 cases	junkdna	today's core	program 11	23	2	1	15	5								
+all 169 cases	junkdna	baseline	run	23	10	4	7	2								
+all 169 cases	junkdna	S1	run	23	10	4	7	2								
+all 169 cases	junkdna	S2	run	23	8	5	8	2								
+all 169 cases	junkdna	S3	run	23	10	4	7	2								
+all 169 cases	junkdna	S4	run	23	10	4	7	2								
+all 169 cases	junkdna	all	run	23	10	5	6	2								
+all 169 cases	TOTAL	today's core	program 11	169	60	29	38	42								
+all 169 cases	TOTAL	baseline	run	169	94	29	38	8								
+all 169 cases	TOTAL	S1	run	169	94	30	37	8								
+all 169 cases	TOTAL	S2	run	169	95	28	38	8								
+all 169 cases	TOTAL	S3	run	169	95	28	38	8								
+all 169 cases	TOTAL	S4	run	169	93	30	38	8								
+all 169 cases	TOTAL	all	run	169	94	33	34	8								
+all 169 cases	TOTAL	best run setting, chosen case by case	fitted after the fact	169	107	26	28	8								
+the 48 rows where an end year was run	TOTAL	today's core	program 11	48	16	16	11	5								
+the 48 rows where an end year was run	TOTAL	end year	program 11	48	31	5	12	0								
+the 48 rows where an end year was run	TOTAL	baseline	run	48	20	12	16	0								
+the 48 rows where an end year was run	TOTAL	S1	run	48	20	12	16	0								
+the 48 rows where an end year was run	TOTAL	S2	run	48	23	9	16	0								
+the 48 rows where an end year was run	TOTAL	S3	run	48	21	11	16	0								
+the 48 rows where an end year was run	TOTAL	S4	run	48	19	13	16	0								
+the 48 rows where an end year was run	TOTAL	all	run	48	24	9	15	0								
+the 48 rows where an end year was run	TOTAL	best run setting, chosen case by case	fitted after the fact	48	27	9	12	0								
+the 21 rows where the end year changed today's mark	TOTAL	today's core	program 11	21	0	11	5	5								
+the 21 rows where the end year changed today's mark	TOTAL	end year	program 11	21	15	0	6	0								
+the 21 rows where the end year changed today's mark	TOTAL	baseline	run	21	7	6	8	0								
+the 21 rows where the end year changed today's mark	TOTAL	S1	run	21	7	6	8	0								
+the 21 rows where the end year changed today's mark	TOTAL	S2	run	21	8	7	6	0								
+the 21 rows where the end year changed today's mark	TOTAL	S3	run	21	8	5	8	0								
+the 21 rows where the end year changed today's mark	TOTAL	S4	run	21	7	6	8	0								
+the 21 rows where the end year changed today's mark	TOTAL	all	run	21	9	6	6	0								
+the 21 rows where the end year changed today's mark	TOTAL	best run setting, chosen case by case	fitted after the fact	21	10	5	6	0								
+dropped with no attack in print: yes	TOTAL	today's core	program 11	9	0	2	6	1								
+dropped with no attack in print: yes	TOTAL	baseline	run	9	0	3	5	1								
+dropped with no attack in print: yes	TOTAL	S1	run	9	0	3	5	1								
+dropped with no attack in print: yes	TOTAL	S2	run	9	0	2	6	1								
+dropped with no attack in print: yes	TOTAL	S3	run	9	0	3	5	1								
+dropped with no attack in print: yes	TOTAL	S4	run	9	0	3	5	1								
+dropped with no attack in print: yes	TOTAL	all	run	9	0	2	6	1								
+dropped with no attack in print: yes	TOTAL	best run setting, chosen case by case	fitted after the fact	9	0	3	5	1								
+dropped with no attack in print: partly	TOTAL	today's core	program 11	9	1	6	0	2								
+dropped with no attack in print: partly	TOTAL	baseline	run	9	4	3	1	1								
+dropped with no attack in print: partly	TOTAL	S1	run	9	4	3	1	1								
+dropped with no attack in print: partly	TOTAL	S2	run	9	4	3	1	1								
+dropped with no attack in print: partly	TOTAL	S3	run	9	4	3	1	1								
+dropped with no attack in print: partly	TOTAL	S4	run	9	4	3	1	1								
+dropped with no attack in print: partly	TOTAL	all	run	9	4	3	1	1								
+dropped with no attack in print: partly	TOTAL	best run setting, chosen case by case	fitted after the fact	9	4	3	1	1								
+all 169 cases	TOTAL	mix baseline	see the from_ columns	169	94	29	38	8	0	94	94	169	0	0	0	
+all 169 cases	TOTAL	mix S1	see the from_ columns	169	94	30	37	8	0	94	94	169	0	0	0	
+all 169 cases	TOTAL	mix S2	see the from_ columns	169	95	28	38	8	0	95	95	169	0	0	0	
+all 169 cases	TOTAL	mix S3	see the from_ columns	169	95	28	38	8	0	95	95	169	0	0	0	
+all 169 cases	TOTAL	mix S4	see the from_ columns	169	93	30	38	8	0	93	93	169	0	0	0	
+all 169 cases	TOTAL	mix S1+S2	see the from_ columns	169	94	29	38	8	0	94	95	0	127	39	3	
+all 169 cases	TOTAL	mix S1+S3	see the from_ columns	169	95	29	37	8	0	95	95	0	130	39	0	
+all 169 cases	TOTAL	mix S1+S4	see the from_ columns	169	90	35	36	8	0	76	91	0	77	72	20	
+all 169 cases	TOTAL	mix S2+S3	see the from_ columns	169	96	27	38	8	0	96	96	0	169	0	0	
+all 169 cases	TOTAL	mix S2+S4	see the from_ columns	169	94	29	38	8	0	80	95	0	97	52	20	
+all 169 cases	TOTAL	mix S3+S4	see the from_ columns	169	94	29	38	8	0	94	94	0	130	39	0	
+all 169 cases	TOTAL	mix S1+S2+S3	see the from_ columns	169	95	28	38	8	0	95	96	35	91	40	3	
+all 169 cases	TOTAL	mix S1+S2+S4	see the from_ columns	169	93	34	34	8	0	93	93	0	130	39	0	
+all 169 cases	TOTAL	mix S1+S3+S4	see the from_ columns	169	91	34	36	8	0	77	92	0	97	52	20	
+all 169 cases	TOTAL	mix S2+S3+S4	see the from_ columns	169	95	28	38	8	0	81	96	0	77	72	20	
+all 169 cases	TOTAL	mix all	see the from_ columns	169	94	33	34	8	0	94	94	169	0	0	0	
+the 48 rows where an end year was run	TOTAL	mix baseline	see the from_ columns	48	20	12	16	0	0	20	20	48	0	0	0	
+the 48 rows where an end year was run	TOTAL	mix S1	see the from_ columns	48	20	12	16	0	0	20	20	48	0	0	0	
+the 48 rows where an end year was run	TOTAL	mix S2	see the from_ columns	48	23	9	16	0	0	23	23	48	0	0	0	
+the 48 rows where an end year was run	TOTAL	mix S3	see the from_ columns	48	21	11	16	0	0	21	21	48	0	0	0	
+the 48 rows where an end year was run	TOTAL	mix S4	see the from_ columns	48	19	13	16	0	0	19	19	48	0	0	0	
+the 48 rows where an end year was run	TOTAL	mix S1+S2	see the from_ columns	48	23	9	16	0	0	23	23	0	29	19	0	
+the 48 rows where an end year was run	TOTAL	mix S1+S3	see the from_ columns	48	21	11	16	0	0	21	21	0	26	22	0	
+the 48 rows where an end year was run	TOTAL	mix S1+S4	see the from_ columns	48	20	13	15	0	0	20	20	0	25	23	0	
+the 48 rows where an end year was run	TOTAL	mix S2+S3	see the from_ columns	48	24	8	16	0	0	24	24	0	48	0	0	
+the 48 rows where an end year was run	TOTAL	mix S2+S4	see the from_ columns	48	22	10	16	0	0	22	22	0	28	20	0	
+the 48 rows where an end year was run	TOTAL	mix S3+S4	see the from_ columns	48	20	12	16	0	0	20	20	0	26	22	0	
+the 48 rows where an end year was run	TOTAL	mix S1+S2+S3	see the from_ columns	48	24	8	16	0	0	24	24	1	44	3	0	
+the 48 rows where an end year was run	TOTAL	mix S1+S2+S4	see the from_ columns	48	23	10	15	0	0	23	23	0	26	22	0	
+the 48 rows where an end year was run	TOTAL	mix S1+S3+S4	see the from_ columns	48	21	12	15	0	0	21	21	0	28	20	0	
+the 48 rows where an end year was run	TOTAL	mix S2+S3+S4	see the from_ columns	48	23	9	16	0	0	23	23	0	25	23	0	
+the 48 rows where an end year was run	TOTAL	mix all	see the from_ columns	48	24	9	15	0	0	24	24	48	0	0	0	
+the 21 rows where the end year changed today's mark	TOTAL	mix baseline	see the from_ columns	21	7	6	8	0	0	7	7	21	0	0	0	
+the 21 rows where the end year changed today's mark	TOTAL	mix S1	see the from_ columns	21	7	6	8	0	0	7	7	21	0	0	0	
+the 21 rows where the end year changed today's mark	TOTAL	mix S2	see the from_ columns	21	8	7	6	0	0	8	8	21	0	0	0	
+the 21 rows where the end year changed today's mark	TOTAL	mix S3	see the from_ columns	21	8	5	8	0	0	8	8	21	0	0	0	
+the 21 rows where the end year changed today's mark	TOTAL	mix S4	see the from_ columns	21	7	6	8	0	0	7	7	21	0	0	0	
+the 21 rows where the end year changed today's mark	TOTAL	mix S1+S2	see the from_ columns	21	8	7	6	0	0	8	8	0	14	7	0	
+the 21 rows where the end year changed today's mark	TOTAL	mix S1+S3	see the from_ columns	21	8	5	8	0	0	8	8	0	12	9	0	
+the 21 rows where the end year changed today's mark	TOTAL	mix S1+S4	see the from_ columns	21	7	6	8	0	0	7	7	0	12	9	0	
+the 21 rows where the end year changed today's mark	TOTAL	mix S2+S3	see the from_ columns	21	9	6	6	0	0	9	9	0	21	0	0	
+the 21 rows where the end year changed today's mark	TOTAL	mix S2+S4	see the from_ columns	21	8	7	6	0	0	8	8	0	14	7	0	
+the 21 rows where the end year changed today's mark	TOTAL	mix S3+S4	see the from_ columns	21	8	5	8	0	0	8	8	0	12	9	0	
+the 21 rows where the end year changed today's mark	TOTAL	mix S1+S2+S3	see the from_ columns	21	9	6	6	0	0	9	9	0	19	2	0	
+the 21 rows where the end year changed today's mark	TOTAL	mix S1+S2+S4	see the from_ columns	21	8	7	6	0	0	8	8	0	12	9	0	
+the 21 rows where the end year changed today's mark	TOTAL	mix S1+S3+S4	see the from_ columns	21	8	5	8	0	0	8	8	0	14	7	0	
+the 21 rows where the end year changed today's mark	TOTAL	mix S2+S3+S4	see the from_ columns	21	9	6	6	0	0	9	9	0	12	9	0	
+the 21 rows where the end year changed today's mark	TOTAL	mix all	see the from_ columns	21	9	6	6	0	0	9	9	21	0	0	0	
+all 169 cases	rivals03	best run setting for this study: S2	fitted after the fact	13	7	0	6	0								
+all 169 cases	chemiosmosis09	best run setting for this study: S2	fitted after the fact	19	9	7	2	1								
+all 169 cases	weights10a	best run setting for this study: all	fitted after the fact	19	9	3	7	0								
+all 169 cases	hpylori	best run setting for this study: baseline	fitted after the fact	18	15	3	0	0								
+all 169 cases	rediscovery	best run setting for this study: all	fitted after the fact	22	16	1	4	1								
+all 169 cases	neurogenesis	best run setting for this study: S2	fitted after the fact	18	11	0	4	3								
+all 169 cases	amyloid	best run setting for this study: S1	fitted after the fact	20	13	4	2	1								
+all 169 cases	sirtuins	best run setting for this study: S1	fitted after the fact	17	11	1	5	0								
+all 169 cases	junkdna	best run setting for this study: baseline	fitted after the fact	23	10	4	7	2								
+all 169 cases	TOTAL	best run setting, chosen study by study	fitted after the fact	169	101	23	37	8								
+predictions, every case under every new setting	TOTAL	cells	grid.tsv	880	877	3	0	0								PASS = predicted mark matched. The mark differs from the baseline in 56 cells, 53 of them predicted. A change was predicted in 55 cells, 53 of them right

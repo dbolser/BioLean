@@ -1,0 +1,20 @@
+id	dropped_with_no_attack_in_print	the_idea	attack_in_print	observed_baseline	observed_all_on	mark_baseline	mark_all_on	does_unsupported_read_as_honest
+B02	no			b=0.500 d=0.000 unsupported	b=0.500 d=0.000 unsupported	PASS	PASS	
+R02a	no			b=0.100 d=0.600 unsupported	b=0.076 d=0.692 unsupported	SILENT	SILENT	
+R02b	no			b=0.017 d=0.655 unsupported	b=0.000 d=0.749 unsupported	SILENT	SILENT	
+R01	no			b=0.029 d=0.776 unsupported	b=0.000 d=0.833 refuted	SILENT	PASS	
+R03	no			b=0.140 d=0.000 unsupported	b=0.000 d=0.499 unsupported	PASS	PASS	
+R04	no			b=0.759 d=0.000 unsupported	b=0.600 d=0.199 unsupported	SILENT	SILENT	
+D01	no			b=0.530 d=0.328 contested	b=0.412 d=0.411 contested	FAIL	FAIL	
+D06	no			b=0.250 d=0.500 contested	b=0.250 d=0.500 contested	FAIL	FAIL	
+D06x	no			b=0.001 d=0.915 refuted	b=0.000 d=0.916 refuted	PASS	PASS	
+D05	no			b=0.001 d=0.921 refuted	b=0.000 d=0.923 refuted	PASS	PASS	
+O01	partly	48 human chromosomes, asked in 1960	a contrary count is in print and in the record: the 1956 counts of 46, entered as the rival. What is missing before Kottler 1974 (a history, title only) is a paper that says Painter's own count was a miscount	b=0.500 d=0.250 contested ; b=0.250 d=0.500 contested	b=0.500 d=0.250 contested ; b=0.250 d=0.500 contested	FAIL	FAIL	The system does not say unsupported here. It says contested for both, under every setting, which is wrong. From 1974 to 2012 it says unsupported for both: honest for 48 (8/13 against), not for 46
+O01u	partly	48 human chromosomes, asked in 1960 (the same episode as O01)	the 1956 papers themselves, read as a failed replication of Painter's count. UNVERIFIED: neither paper was read	b=0.666 d=0.000 unsupported ; b=0.166 d=0.000 unsupported	b=0.666 d=0.000 unsupported ; b=0.062 d=0.625 unsupported	SILENT	SILENT	Yes under S2 and with all on: 48 is unsupported at 1/16 for and 5/8 against. Not under the baseline: 1/6 for and nothing against says only that support went
+O02	no			b=0.924 d=0.009 established ; b=0.009 d=0.924 refuted	b=0.924 d=0.009 established ; b=0.009 d=0.924 refuted	PASS	PASS	
+O02u	no			b=0.933 d=0.000 established ; b=0.033 d=0.000 unsupported	b=0.933 d=0.000 established ; b=0.002 d=0.931 refuted	SILENT	PASS	
+O03	yes	the 1965 reports of an isolated high-energy intermediate (an ILLUSTRATIVE item), asked in 1974	none verified. The edge from Racker and Stoeckenius 1974 is program 10a's judgement; the paper has no abstract and its title does not name the reports	b=0.789 d=0.052 unsupported	b=0.789 d=0.052 unsupported	SILENT	SILENT	Honest about this record, not about history. Chemiosmosis is unsupported at 15/19 under every setting: one report nobody answered in print keeps half its weight, and no rule here can reach it
+M2	no			b=0.333 d=0.333 contested ; b=0.333 d=0.333 contested	b=0.333 d=0.333 contested ; b=0.333 d=0.333 contested	PASS	PASS	
+R05	no			b=0.312 d=0.000 unsupported	b=0.204 d=0.318 unsupported	SILENT	SILENT	
+R05s	no			b=0.375 d=0.312 contested	b=0.230 d=0.576 unsupported	PASS	SILENT	
+S01	no			b=0.802 d=0.000 established	b=0.017 d=0.000 unsupported	FAIL	PASS	

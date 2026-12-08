@@ -1,0 +1,115 @@
+id	config	observed_hard_kinds_other_way	mark_hard_kinds_other_way	mark_kinds_as_classified	mark_differs
+B02	baseline	b=0.500 d=0.000 unsupported	PASS	PASS	no
+B02	S1	b=0.500 d=0.000 unsupported	PASS	PASS	no
+B02	S2	b=0.500 d=0.000 unsupported	PASS	PASS	no
+B02	S3	b=0.500 d=0.000 unsupported	PASS	PASS	no
+B02	S4	b=0.500 d=0.000 unsupported	PASS	PASS	no
+B02	all	b=0.500 d=0.000 unsupported	PASS	PASS	no
+R02a	baseline	b=0.100 d=0.600 unsupported	SILENT	SILENT	no
+R02a	S1	b=0.100 d=0.600 unsupported	SILENT	SILENT	no
+R02a	S2	b=0.100 d=0.600 unsupported	SILENT	SILENT	no
+R02a	S3	b=0.100 d=0.600 unsupported	SILENT	SILENT	no
+R02a	S4	b=0.100 d=0.600 unsupported	SILENT	SILENT	no
+R02a	all	b=0.100 d=0.600 unsupported	SILENT	SILENT	no
+R02b	baseline	b=0.017 d=0.655 unsupported	SILENT	SILENT	no
+R02b	S1	b=0.017 d=0.655 unsupported	SILENT	SILENT	no
+R02b	S2	b=0.017 d=0.655 unsupported	SILENT	SILENT	no
+R02b	S3	b=0.000 d=0.666 unsupported	SILENT	SILENT	no
+R02b	S4	b=0.017 d=0.655 unsupported	SILENT	SILENT	no
+R02b	all	b=0.000 d=0.666 unsupported	SILENT	SILENT	no
+R01	baseline	b=0.029 d=0.776 unsupported	SILENT	SILENT	no
+R01	S1	b=0.029 d=0.776 unsupported	SILENT	SILENT	no
+R01	S2	b=0.024 d=0.812 refuted	PASS	PASS	no
+R01	S3	b=0.000 d=0.799 unsupported	SILENT	SILENT	no
+R01	S4	b=0.029 d=0.776 unsupported	SILENT	SILENT	no
+R01	all	b=0.000 d=0.833 refuted	PASS	PASS	no
+R03	baseline	b=0.140 d=0.000 unsupported	PASS	PASS	no
+R03	S1	b=0.140 d=0.000 unsupported	PASS	PASS	no
+R03	S2	b=0.075 d=0.462 unsupported	PASS	PASS	no
+R03	S3	b=0.000 d=0.000 unsupported	PASS	PASS	no
+R03	S4	b=0.140 d=0.000 unsupported	PASS	PASS	no
+R03	all	b=0.000 d=0.499 unsupported	PASS	PASS	no
+R04	baseline	b=0.759 d=0.000 unsupported	SILENT	SILENT	no
+R04	S1	b=0.759 d=0.000 unsupported	SILENT	SILENT	no
+R04	S2	b=0.612 d=0.193 unsupported	SILENT	SILENT	no
+R04	S3	b=0.750 d=0.000 unsupported	SILENT	SILENT	no
+R04	S4	b=0.759 d=0.000 unsupported	SILENT	SILENT	no
+R04	all	b=0.600 d=0.199 unsupported	SILENT	SILENT	no
+D01	baseline	b=0.530 d=0.328 contested	FAIL	FAIL	no
+D01	S1	b=0.530 d=0.328 contested	FAIL	FAIL	no
+D01	S2	b=0.530 d=0.328 contested	FAIL	FAIL	no
+D01	S3	b=0.412 d=0.411 contested	FAIL	FAIL	no
+D01	S4	b=0.530 d=0.328 contested	FAIL	FAIL	no
+D01	all	b=0.412 d=0.411 contested	FAIL	FAIL	no
+D06	baseline	b=0.250 d=0.500 contested	FAIL	FAIL	no
+D06	S1	b=0.250 d=0.500 contested	FAIL	FAIL	no
+D06	S2	b=0.250 d=0.500 contested	FAIL	FAIL	no
+D06	S3	b=0.250 d=0.500 contested	FAIL	FAIL	no
+D06	S4	b=0.250 d=0.500 contested	FAIL	FAIL	no
+D06	all	b=0.250 d=0.500 contested	FAIL	FAIL	no
+D06x	baseline	b=0.001 d=0.915 refuted	PASS	PASS	no
+D06x	S1	b=0.001 d=0.915 refuted	PASS	PASS	no
+D06x	S2	b=0.001 d=0.915 refuted	PASS	PASS	no
+D06x	S3	b=0.000 d=0.916 refuted	PASS	PASS	no
+D06x	S4	b=0.001 d=0.915 refuted	PASS	PASS	no
+D06x	all	b=0.000 d=0.916 refuted	PASS	PASS	no
+D05	baseline	b=0.001 d=0.921 refuted	PASS	PASS	no
+D05	S1	b=0.001 d=0.921 refuted	PASS	PASS	no
+D05	S2	b=0.001 d=0.921 refuted	PASS	PASS	no
+D05	S3	b=0.000 d=0.923 refuted	PASS	PASS	no
+D05	S4	b=0.001 d=0.921 refuted	PASS	PASS	no
+D05	all	b=0.000 d=0.923 refuted	PASS	PASS	no
+O01	baseline	b=0.500 d=0.250 contested ; b=0.250 d=0.500 contested	FAIL	FAIL	no
+O01	S1	b=0.500 d=0.250 contested ; b=0.250 d=0.500 contested	FAIL	FAIL	no
+O01	S2	b=0.500 d=0.250 contested ; b=0.250 d=0.500 contested	FAIL	FAIL	no
+O01	S3	b=0.500 d=0.250 contested ; b=0.250 d=0.500 contested	FAIL	FAIL	no
+O01	S4	b=0.500 d=0.250 contested ; b=0.250 d=0.500 contested	FAIL	FAIL	no
+O01	all	b=0.500 d=0.250 contested ; b=0.250 d=0.500 contested	FAIL	FAIL	no
+O01u	baseline	b=0.666 d=0.000 unsupported ; b=0.166 d=0.000 unsupported	SILENT	SILENT	no
+O01u	S1	b=0.666 d=0.000 unsupported ; b=0.166 d=0.000 unsupported	SILENT	SILENT	no
+O01u	S2	b=0.666 d=0.000 unsupported ; b=0.166 d=0.000 unsupported	SILENT	SILENT	no
+O01u	S3	b=0.666 d=0.000 unsupported ; b=0.166 d=0.000 unsupported	SILENT	SILENT	no
+O01u	S4	b=0.666 d=0.000 unsupported ; b=0.166 d=0.000 unsupported	SILENT	SILENT	no
+O01u	all	b=0.666 d=0.000 unsupported ; b=0.166 d=0.000 unsupported	SILENT	SILENT	no
+O02	baseline	b=0.924 d=0.009 established ; b=0.009 d=0.924 refuted	PASS	PASS	no
+O02	S1	b=0.924 d=0.009 established ; b=0.009 d=0.924 refuted	PASS	PASS	no
+O02	S2	b=0.931 d=0.002 established ; b=0.007 d=0.937 refuted	PASS	PASS	no
+O02	S3	b=0.924 d=0.009 established ; b=0.009 d=0.924 refuted	PASS	PASS	no
+O02	S4	b=0.924 d=0.009 established ; b=0.009 d=0.924 refuted	PASS	PASS	no
+O02	all	b=0.931 d=0.002 established ; b=0.007 d=0.937 refuted	PASS	PASS	no
+O02u	baseline	b=0.933 d=0.000 established ; b=0.033 d=0.000 unsupported	SILENT	SILENT	no
+O02u	S1	b=0.933 d=0.000 established ; b=0.033 d=0.000 unsupported	SILENT	SILENT	no
+O02u	S2	b=0.933 d=0.000 established ; b=0.033 d=0.000 unsupported	SILENT	PASS	yes
+O02u	S3	b=0.933 d=0.000 established ; b=0.033 d=0.000 unsupported	SILENT	SILENT	no
+O02u	S4	b=0.933 d=0.000 established ; b=0.033 d=0.000 unsupported	SILENT	SILENT	no
+O02u	all	b=0.933 d=0.000 established ; b=0.033 d=0.000 unsupported	SILENT	PASS	yes
+O03	baseline	b=0.789 d=0.052 unsupported	SILENT	SILENT	no
+O03	S1	b=0.789 d=0.052 unsupported	SILENT	SILENT	no
+O03	S2	b=0.789 d=0.052 unsupported	SILENT	SILENT	no
+O03	S3	b=0.789 d=0.052 unsupported	SILENT	SILENT	no
+O03	S4	b=0.789 d=0.052 unsupported	SILENT	SILENT	no
+O03	all	b=0.789 d=0.052 unsupported	SILENT	SILENT	no
+M2	baseline	b=0.333 d=0.333 contested ; b=0.333 d=0.333 contested	PASS	PASS	no
+M2	S1	b=0.333 d=0.333 contested ; b=0.333 d=0.333 contested	PASS	PASS	no
+M2	S2	b=0.333 d=0.333 contested ; b=0.333 d=0.333 contested	PASS	PASS	no
+M2	S3	b=0.333 d=0.333 contested ; b=0.333 d=0.333 contested	PASS	PASS	no
+M2	S4	b=0.333 d=0.333 contested ; b=0.333 d=0.333 contested	PASS	PASS	no
+M2	all	b=0.333 d=0.333 contested ; b=0.333 d=0.333 contested	PASS	PASS	no
+R05	baseline	b=0.312 d=0.000 unsupported	SILENT	SILENT	no
+R05	S1	b=0.200 d=0.000 unsupported	SILENT	SILENT	no
+R05	S2	b=0.312 d=0.000 unsupported	SILENT	SILENT	no
+R05	S3	b=0.312 d=0.000 unsupported	SILENT	SILENT	no
+R05	S4	b=0.312 d=0.000 unsupported	SILENT	SILENT	no
+R05	all	b=0.300 d=0.000 unsupported	SILENT	SILENT	no
+R05s	baseline	b=0.375 d=0.312 contested	PASS	PASS	no
+R05s	S1	b=0.375 d=0.312 contested	PASS	PASS	no
+R05s	S2	b=0.375 d=0.312 contested	PASS	SILENT	yes
+R05s	S3	b=0.375 d=0.312 contested	PASS	PASS	no
+R05s	S4	b=0.375 d=0.312 contested	PASS	PASS	no
+R05s	all	b=0.375 d=0.312 contested	PASS	SILENT	yes
+S01	baseline	b=0.802 d=0.000 established	FAIL	FAIL	no
+S01	S1	b=0.802 d=0.000 established	FAIL	FAIL	no
+S01	S2	b=0.802 d=0.000 established	FAIL	FAIL	no
+S01	S3	b=0.017 d=0.000 unsupported	PASS	PASS	no
+S01	S4	b=0.802 d=0.000 established	FAIL	FAIL	no
+S01	all	b=0.017 d=0.000 unsupported	PASS	PASS	no
