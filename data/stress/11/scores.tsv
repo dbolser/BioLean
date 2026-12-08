@@ -1,0 +1,19 @@
+study	rows	cases	today_PASS	today_FAIL	today_SILENT	today_INEXPRESSIBLE	end_year_PASS	end_year_FAIL	end_year_SILENT	end_year_INEXPRESSIBLE	end_year_na	attack_PASS	attack_FAIL	attack_SILENT	attack_INEXPRESSIBLE
+rivals03	all	13	3	1	7	2	7	0	3	0	3	5	0	8	0
+rivals03	end year applies	10	2	1	6	1	7	0	3	0	0	4	0	6	0
+chemiosmosis09	all	19	3	8	4	4	6	2	5	0	6	8	9	1	1
+chemiosmosis09	end year applies	13	2	7	3	1	6	2	5	0	0	5	8	0	0
+weights10a	all	19	8	7	2	2	12	3	4	0	0	7	4	8	0
+weights10a	end year applies	19	8	7	2	2	12	3	4	0	0	7	4	8	0
+hpylori	all	18	7	2	1	8	0	0	0	0	18	15	3	0	0
+rediscovery	all	22	15	1	2	4	2	0	0	0	20	16	2	3	1
+rediscovery	end year applies	2	2	0	0	0	2	0	0	0	0	2	0	0	0
+neurogenesis	all	18	8	2	3	5	0	0	0	0	18	10	1	4	3
+amyloid	all	20	6	6	2	6	3	0	0	0	17	12	4	3	1
+amyloid	end year applies	3	1	1	0	1	3	0	0	0	0	2	0	1	0
+sirtuins	all	17	8	1	2	6	1	0	0	0	16	11	2	4	0
+sirtuins	end year applies	1	1	0	0	0	1	0	0	0	0	0	0	1	0
+junkdna	all	23	2	1	15	5	0	0	0	0	23	10	4	7	2
+TOTAL	all	169	60	29	38	42	31	5	12	0	121	94	29	38	8
+TOTAL	end year applies	48	16	16	11	5	31	5	12	0	0	20	12	16	0
+program03	its 41 cases, 9 re-marked with attacks	41	22	1	15	3	26	0	13	2	0	23	0	16	2

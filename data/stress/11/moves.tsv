@@ -1,0 +1,29 @@
+from	to	rows	from_mark	to_mark	cases	ids
+today	attack	all	PASS	PASS	50	rivals03:R11a rivals03:R05 rivals03:R05-doubt chemiosmosis09:C9-01 chemiosmosis09:C9-02 weights10a:B02 weights10a:D06x weights10a:D05 weights10a:O02 weights10a:M2 weights10a:R05s hpylori:H01 hpylori:H02 hpylori:H03 hpylori:H04 hpylori:H06 hpylori:H14 hpylori:H15 rediscovery:R1 rediscovery:R2 rediscovery:R3 rediscovery:R4 rediscovery:M1 rediscovery:M2 rediscovery:M3 rediscovery:M4 rediscovery:G1 rediscovery:G2 rediscovery:G3 rediscovery:G8 rediscovery:G11 neurogenesis:N01 neurogenesis:N02 neurogenesis:N04 neurogenesis:N06 neurogenesis:N07 neurogenesis:N08 neurogenesis:N09 amyloid:AM-03 amyloid:AM-09 amyloid:AM-12 amyloid:AM-17 amyloid:AM-19 sirtuins:S01 sirtuins:S07 sirtuins:S08 sirtuins:S09 sirtuins:S10 sirtuins:S11 junkdna:JD-04b
+today	attack	all	PASS	FAIL	4	chemiosmosis09:C9-07 rediscovery:G9 neurogenesis:N13 junkdna:JD-18
+today	attack	all	PASS	SILENT	6	weights10a:O02u weights10a:R05 rediscovery:G7 amyloid:AM-01 sirtuins:S04 sirtuins:S05
+today	attack	all	FAIL	PASS	10	chemiosmosis09:C9-05 chemiosmosis09:C9-08 chemiosmosis09:C9-09 chemiosmosis09:C9-17 hpylori:H05 hpylori:H09 neurogenesis:N03b amyloid:AM-07 amyloid:AM-08 amyloid:AM-15
+today	attack	all	FAIL	FAIL	12	chemiosmosis09:C9-04 chemiosmosis09:C9-10 chemiosmosis09:C9-11 chemiosmosis09:C9-18 weights10a:D01 weights10a:D06 weights10a:O01 rediscovery:G10 amyloid:AM-06 amyloid:AM-11 amyloid:AM-18 junkdna:JD-10
+today	attack	all	FAIL	SILENT	7	rivals03:R09 weights10a:R02a weights10a:R02b weights10a:R01 weights10a:O01u neurogenesis:N03a sirtuins:S14
+today	attack	all	SILENT	PASS	9	rivals03:R09-2013 hpylori:H16 junkdna:JD-01 junkdna:JD-02 junkdna:JD-05 junkdna:JD-12 junkdna:JD-13 junkdna:JD-14 junkdna:JD-22
+today	attack	all	SILENT	FAIL	5	chemiosmosis09:C9-03 chemiosmosis09:C9-12 chemiosmosis09:C9-13 sirtuins:S15 junkdna:JD-19
+today	attack	all	SILENT	SILENT	24	rivals03:R08a rivals03:R08c rivals03:R08c-cycle rivals03:R08d rivals03:S06 rivals03:R03a chemiosmosis09:C9-16 weights10a:R04 weights10a:O03 rediscovery:R5 rediscovery:M5 neurogenesis:N05 neurogenesis:N11 neurogenesis:N16 amyloid:AM-02 amyloid:AM-04 sirtuins:S06 junkdna:JD-03 junkdna:JD-04a junkdna:JD-09 junkdna:JD-11 junkdna:JD-15 junkdna:JD-17 junkdna:JD-21
+today	attack	all	INEXPRESSIBLE	PASS	25	rivals03:R11b chemiosmosis09:C9-06 chemiosmosis09:C9-14 weights10a:R03 hpylori:H07 hpylori:H10 hpylori:H11 hpylori:H13 hpylori:H17 rediscovery:G4 rediscovery:G5 rediscovery:G6 neurogenesis:N10 neurogenesis:N12 amyloid:AM-05 amyloid:AM-10 amyloid:AM-14 amyloid:AM-16 sirtuins:S02 sirtuins:S03 sirtuins:S13 sirtuins:S16 sirtuins:S17 junkdna:JD-06 junkdna:JD-20
+today	attack	all	INEXPRESSIBLE	FAIL	8	chemiosmosis09:C9-15 weights10a:S01 hpylori:H08 hpylori:H12 hpylori:H18 amyloid:AM-20 sirtuins:S12 junkdna:JD-07
+today	attack	all	INEXPRESSIBLE	SILENT	1	rivals03:R11-news
+today	attack	all	INEXPRESSIBLE	INEXPRESSIBLE	8	chemiosmosis09:C9-19 rediscovery:R6 neurogenesis:N14 neurogenesis:N15 neurogenesis:N17 amyloid:AM-13 junkdna:JD-08 junkdna:JD-16
+end_year	attack	end year applies	PASS	PASS	18	rivals03:R09-2013 rivals03:R11a rivals03:R11b rivals03:R05 chemiosmosis09:C9-02 chemiosmosis09:C9-05 chemiosmosis09:C9-06 weights10a:B02 weights10a:R03 weights10a:D06x weights10a:D05 weights10a:O02 weights10a:M2 weights10a:R05s rediscovery:G1 rediscovery:G2 amyloid:AM-08 amyloid:AM-10
+end_year	attack	end year applies	PASS	FAIL	4	chemiosmosis09:C9-07 chemiosmosis09:C9-10 chemiosmosis09:C9-11 weights10a:S01
+end_year	attack	end year applies	PASS	SILENT	9	rivals03:R08a rivals03:R08c rivals03:S06 weights10a:R01 weights10a:O02u weights10a:O03 weights10a:R05 amyloid:AM-01 sirtuins:S05
+end_year	attack	end year applies	FAIL	PASS	2	chemiosmosis09:C9-08 chemiosmosis09:C9-09
+end_year	attack	end year applies	FAIL	FAIL	2	weights10a:D01 weights10a:D06
+end_year	attack	end year applies	FAIL	SILENT	1	weights10a:R02a
+end_year	attack	end year applies	SILENT	FAIL	6	chemiosmosis09:C9-03 chemiosmosis09:C9-04 chemiosmosis09:C9-12 chemiosmosis09:C9-13 chemiosmosis09:C9-18 weights10a:O01
+end_year	attack	end year applies	SILENT	SILENT	6	rivals03:R08d rivals03:R09 rivals03:R03a weights10a:R02b weights10a:R04 weights10a:O01u
+today	end_year	end year applies	PASS	PASS	16	rivals03:R11a rivals03:R05 chemiosmosis09:C9-02 chemiosmosis09:C9-07 weights10a:B02 weights10a:D06x weights10a:D05 weights10a:O02 weights10a:O02u weights10a:M2 weights10a:R05 weights10a:R05s rediscovery:G1 rediscovery:G2 amyloid:AM-01 sirtuins:S05
+today	end_year	end year applies	FAIL	PASS	5	chemiosmosis09:C9-05 chemiosmosis09:C9-10 chemiosmosis09:C9-11 weights10a:R01 amyloid:AM-08
+today	end_year	end year applies	FAIL	FAIL	5	chemiosmosis09:C9-08 chemiosmosis09:C9-09 weights10a:R02a weights10a:D01 weights10a:D06
+today	end_year	end year applies	FAIL	SILENT	6	rivals03:R09 chemiosmosis09:C9-04 chemiosmosis09:C9-18 weights10a:R02b weights10a:O01 weights10a:O01u
+today	end_year	end year applies	SILENT	PASS	5	rivals03:R08a rivals03:R08c rivals03:R09-2013 rivals03:S06 weights10a:O03
+today	end_year	end year applies	SILENT	SILENT	6	rivals03:R08d rivals03:R03a chemiosmosis09:C9-03 chemiosmosis09:C9-12 chemiosmosis09:C9-13 weights10a:R04
+today	end_year	end year applies	INEXPRESSIBLE	PASS	5	rivals03:R11b chemiosmosis09:C9-06 weights10a:R03 weights10a:S01 amyloid:AM-10
