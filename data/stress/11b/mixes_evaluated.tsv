@@ -1,0 +1,337 @@
+study	id	mix	observed	mark	mark_from
+weights10a	B02	S3+S4	unsupported	PASS	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	B02	S2+S4	unsupported	PASS	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	B02	S2+S3	unsupported	PASS	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	B02	S2+S3+S4	unsupported	PASS	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	B02	S1+S4	unsupported	PASS	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	B02	S1+S3	unsupported	PASS	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	B02	S1+S3+S4	unsupported	PASS	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	B02	S1+S2	unsupported	PASS	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	B02	S1+S2+S4	unsupported	PASS	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	B02	S1+S2+S3	unsupported	PASS	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	R02a	S3+S4	unsupported	SILENT	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	R02a	S2+S4	unsupported	SILENT	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	R02a	S2+S3	unsupported	SILENT	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	R02a	S2+S3+S4	unsupported	SILENT	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	R02a	S1+S4	unsupported	SILENT	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	R02a	S1+S3	unsupported	SILENT	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	R02a	S1+S3+S4	unsupported	SILENT	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	R02a	S1+S2	unsupported	SILENT	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	R02a	S1+S2+S4	unsupported	SILENT	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	R02a	S1+S2+S3	unsupported	SILENT	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	R02b	S3+S4	unsupported	SILENT	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	R02b	S2+S4	unsupported	SILENT	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	R02b	S2+S3	unsupported	SILENT	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	R02b	S2+S3+S4	unsupported	SILENT	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	R02b	S1+S4	unsupported	SILENT	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	R02b	S1+S3	unsupported	SILENT	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	R02b	S1+S3+S4	unsupported	SILENT	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	R02b	S1+S2	unsupported	SILENT	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	R02b	S1+S2+S4	unsupported	SILENT	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	R02b	S1+S2+S3	unsupported	SILENT	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	R01	S3+S4	unsupported	SILENT	reads the same as under baseline, S1, S3, S4
+weights10a	R01	S2+S4	refuted	PASS	reads the same as under S2, all
+weights10a	R01	S2+S3	refuted	PASS	reads the same as under S2, all
+weights10a	R01	S2+S3+S4	refuted	PASS	reads the same as under S2, all
+weights10a	R01	S1+S4	unsupported	SILENT	reads the same as under baseline, S1, S3, S4
+weights10a	R01	S1+S3	unsupported	SILENT	reads the same as under baseline, S1, S3, S4
+weights10a	R01	S1+S3+S4	unsupported	SILENT	reads the same as under baseline, S1, S3, S4
+weights10a	R01	S1+S2	refuted	PASS	reads the same as under S2, all
+weights10a	R01	S1+S2+S4	refuted	PASS	reads the same as under S2, all
+weights10a	R01	S1+S2+S3	refuted	PASS	reads the same as under S2, all
+weights10a	R03	S3+S4	unsupported	PASS	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	R03	S2+S4	unsupported	PASS	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	R03	S2+S3	unsupported	PASS	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	R03	S2+S3+S4	unsupported	PASS	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	R03	S1+S4	unsupported	PASS	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	R03	S1+S3	unsupported	PASS	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	R03	S1+S3+S4	unsupported	PASS	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	R03	S1+S2	unsupported	PASS	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	R03	S1+S2+S4	unsupported	PASS	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	R03	S1+S2+S3	unsupported	PASS	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	R04	S3+S4	unsupported	SILENT	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	R04	S2+S4	unsupported	SILENT	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	R04	S2+S3	unsupported	SILENT	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	R04	S2+S3+S4	unsupported	SILENT	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	R04	S1+S4	unsupported	SILENT	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	R04	S1+S3	unsupported	SILENT	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	R04	S1+S3+S4	unsupported	SILENT	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	R04	S1+S2	unsupported	SILENT	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	R04	S1+S2+S4	unsupported	SILENT	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	R04	S1+S2+S3	unsupported	SILENT	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	D01	S3+S4	contested	FAIL	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	D01	S2+S4	contested	FAIL	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	D01	S2+S3	contested	FAIL	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	D01	S2+S3+S4	contested	FAIL	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	D01	S1+S4	contested	FAIL	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	D01	S1+S3	contested	FAIL	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	D01	S1+S3+S4	contested	FAIL	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	D01	S1+S2	contested	FAIL	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	D01	S1+S2+S4	contested	FAIL	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	D01	S1+S2+S3	contested	FAIL	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	D06	S3+S4	contested	FAIL	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	D06	S2+S4	contested	FAIL	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	D06	S2+S3	contested	FAIL	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	D06	S2+S3+S4	contested	FAIL	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	D06	S1+S4	contested	FAIL	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	D06	S1+S3	contested	FAIL	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	D06	S1+S3+S4	contested	FAIL	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	D06	S1+S2	contested	FAIL	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	D06	S1+S2+S4	contested	FAIL	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	D06	S1+S2+S3	contested	FAIL	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	D06x	S3+S4	refuted	PASS	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	D06x	S2+S4	refuted	PASS	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	D06x	S2+S3	refuted	PASS	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	D06x	S2+S3+S4	refuted	PASS	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	D06x	S1+S4	refuted	PASS	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	D06x	S1+S3	refuted	PASS	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	D06x	S1+S3+S4	refuted	PASS	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	D06x	S1+S2	refuted	PASS	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	D06x	S1+S2+S4	refuted	PASS	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	D06x	S1+S2+S3	refuted	PASS	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	D05	S3+S4	refuted	PASS	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	D05	S2+S4	refuted	PASS	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	D05	S2+S3	refuted	PASS	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	D05	S2+S3+S4	refuted	PASS	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	D05	S1+S4	refuted	PASS	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	D05	S1+S3	refuted	PASS	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	D05	S1+S3+S4	refuted	PASS	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	D05	S1+S2	refuted	PASS	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	D05	S1+S2+S4	refuted	PASS	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	D05	S1+S2+S3	refuted	PASS	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	O01	S3+S4	contested contested	FAIL	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	O01	S2+S4	contested contested	FAIL	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	O01	S2+S3	contested contested	FAIL	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	O01	S2+S3+S4	contested contested	FAIL	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	O01	S1+S4	contested contested	FAIL	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	O01	S1+S3	contested contested	FAIL	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	O01	S1+S3+S4	contested contested	FAIL	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	O01	S1+S2	contested contested	FAIL	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	O01	S1+S2+S4	contested contested	FAIL	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	O01	S1+S2+S3	contested contested	FAIL	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	O01u	S3+S4	unsupported unsupported	SILENT	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	O01u	S2+S4	unsupported unsupported	SILENT	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	O01u	S2+S3	unsupported unsupported	SILENT	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	O01u	S2+S3+S4	unsupported unsupported	SILENT	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	O01u	S1+S4	unsupported unsupported	SILENT	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	O01u	S1+S3	unsupported unsupported	SILENT	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	O01u	S1+S3+S4	unsupported unsupported	SILENT	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	O01u	S1+S2	unsupported unsupported	SILENT	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	O01u	S1+S2+S4	unsupported unsupported	SILENT	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	O01u	S1+S2+S3	unsupported unsupported	SILENT	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	O02	S3+S4	established refuted	PASS	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	O02	S2+S4	established refuted	PASS	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	O02	S2+S3	established refuted	PASS	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	O02	S2+S3+S4	established refuted	PASS	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	O02	S1+S4	established refuted	PASS	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	O02	S1+S3	established refuted	PASS	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	O02	S1+S3+S4	established refuted	PASS	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	O02	S1+S2	established refuted	PASS	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	O02	S1+S2+S4	established refuted	PASS	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	O02	S1+S2+S3	established refuted	PASS	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	O02u	S3+S4	established unsupported	SILENT	reads the same as under baseline, S1, S3, S4
+weights10a	O02u	S2+S4	established refuted	PASS	reads the same as under S2, all
+weights10a	O02u	S2+S3	established refuted	PASS	reads the same as under S2, all
+weights10a	O02u	S2+S3+S4	established refuted	PASS	reads the same as under S2, all
+weights10a	O02u	S1+S4	established unsupported	SILENT	reads the same as under baseline, S1, S3, S4
+weights10a	O02u	S1+S3	established unsupported	SILENT	reads the same as under baseline, S1, S3, S4
+weights10a	O02u	S1+S3+S4	established unsupported	SILENT	reads the same as under baseline, S1, S3, S4
+weights10a	O02u	S1+S2	established refuted	PASS	reads the same as under S2, all
+weights10a	O02u	S1+S2+S4	established refuted	PASS	reads the same as under S2, all
+weights10a	O02u	S1+S2+S3	established refuted	PASS	reads the same as under S2, all
+weights10a	O03	S3+S4	unsupported	SILENT	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	O03	S2+S4	unsupported	SILENT	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	O03	S2+S3	unsupported	SILENT	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	O03	S2+S3+S4	unsupported	SILENT	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	O03	S1+S4	unsupported	SILENT	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	O03	S1+S3	unsupported	SILENT	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	O03	S1+S3+S4	unsupported	SILENT	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	O03	S1+S2	unsupported	SILENT	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	O03	S1+S2+S4	unsupported	SILENT	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	O03	S1+S2+S3	unsupported	SILENT	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	M2	S3+S4	contested contested	PASS	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	M2	S2+S4	contested contested	PASS	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	M2	S2+S3	contested contested	PASS	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	M2	S2+S3+S4	contested contested	PASS	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	M2	S1+S4	contested contested	PASS	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	M2	S1+S3	contested contested	PASS	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	M2	S1+S3+S4	contested contested	PASS	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	M2	S1+S2	contested contested	PASS	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	M2	S1+S2+S4	contested contested	PASS	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	M2	S1+S2+S3	contested contested	PASS	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	R05	S3+S4	unsupported	SILENT	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	R05	S2+S4	unsupported	SILENT	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	R05	S2+S3	unsupported	SILENT	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	R05	S2+S3+S4	unsupported	SILENT	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	R05	S1+S4	unsupported	SILENT	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	R05	S1+S3	unsupported	SILENT	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	R05	S1+S3+S4	unsupported	SILENT	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	R05	S1+S2	unsupported	SILENT	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	R05	S1+S2+S4	unsupported	SILENT	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	R05	S1+S2+S3	unsupported	SILENT	reads the same as under baseline, S1, S2, S3, S4, all
+weights10a	R05s	S3+S4	contested	PASS	reads the same as under baseline, S1, S3, S4
+weights10a	R05s	S2+S4	unsupported	SILENT	reads the same as under S2, all
+weights10a	R05s	S2+S3	unsupported	SILENT	reads the same as under S2, all
+weights10a	R05s	S2+S3+S4	unsupported	SILENT	reads the same as under S2, all
+weights10a	R05s	S1+S4	contested	PASS	reads the same as under baseline, S1, S3, S4
+weights10a	R05s	S1+S3	contested	PASS	reads the same as under baseline, S1, S3, S4
+weights10a	R05s	S1+S3+S4	contested	PASS	reads the same as under baseline, S1, S3, S4
+weights10a	R05s	S1+S2	unsupported	SILENT	reads the same as under S2, all
+weights10a	R05s	S1+S2+S4	unsupported	SILENT	reads the same as under S2, all
+weights10a	R05s	S1+S2+S3	unsupported	SILENT	reads the same as under S2, all
+weights10a	S01	S3+S4	unsupported	PASS	reads the same as under S3, all
+weights10a	S01	S2+S4	established	FAIL	reads the same as under baseline, S1, S2, S4
+weights10a	S01	S2+S3	unsupported	PASS	reads the same as under S3, all
+weights10a	S01	S2+S3+S4	unsupported	PASS	reads the same as under S3, all
+weights10a	S01	S1+S4	established	FAIL	reads the same as under baseline, S1, S2, S4
+weights10a	S01	S1+S3	unsupported	PASS	reads the same as under S3, all
+weights10a	S01	S1+S3+S4	unsupported	PASS	reads the same as under S3, all
+weights10a	S01	S1+S2	established	FAIL	reads the same as under baseline, S1, S2, S4
+weights10a	S01	S1+S2+S4	established	FAIL	reads the same as under baseline, S1, S2, S4
+weights10a	S01	S1+S2+S3	unsupported	PASS	reads the same as under S3, all
+amyloid	AM-01	S1+S3	2026 unsupported: 0.237 for, 0.731 against	SILENT	reads the same as under S1
+amyloid	AM-01	S1+S4	2026 contested: 0.311 for, 0.647 against (88/283, 183/283)	PASS	reads the same as under all
+amyloid	AM-01	S3+S4	2026 unsupported: 0.759 for, 0.137 against	SILENT	reads the same as under S4
+amyloid	AM-02	S1+S3	2006 unsupported: 0.760 for, 0.120 against (19/25, 3/25)	SILENT	reads the same as under baseline, S1, S2, S3, S4, all
+amyloid	AM-02	S1+S4	2006 unsupported: 0.760 for, 0.120 against (19/25, 3/25)	SILENT	reads the same as under baseline, S1, S2, S3, S4, all
+amyloid	AM-02	S3+S4	2006 unsupported: 0.760 for, 0.120 against (19/25, 3/25)	SILENT	reads the same as under baseline, S1, S2, S3, S4, all
+amyloid	AM-03	S1+S3	objection and reply alone, belief in 2007, 2008, 2012, 2013: 0.760, 0.679, 0.786, 0.815; the objection's strength in 2008, 2012, 2013: 2/3 (0.667), 1/2 (0.500), 2/5 (0.400); own evidence gives 0.880	PASS	reads the same as under S1
+amyloid	AM-03	S1+S4	objection and reply alone, belief in 2007, 2008, 2012, 2013: 0.760, 0.679, 0.846, 0.880; the objection's strength in 2008, 2012, 2013: 2/3 (0.667), 1/4 (0.250), 0; own evidence gives 0.880	PASS	reads the same as under all
+amyloid	AM-03	S3+S4	objection and reply alone, belief in 2007, 2008, 2012, 2013: 0.760, 0.679, 0.830, 0.851; the objection's strength in 2008, 2012, 2013: 2/3 (0.667), 1/3 (0.333), 2/9 (0.222); own evidence gives 0.880	PASS	reads the same as under baseline, S2, S3, S4
+amyloid	AM-04	S1+S3	2020 contested: 0.277 for, 0.685 against (110/397, 272/397). The trial contradiction alone in 2020: refuted: 0.150 for, 0.830 against (22/147, 122/147). With the one 2011 reply: contested: 0.298 for, 0.661 against (110/369, 244/369)	PASS	reads the same as under S1
+amyloid	AM-04	S1+S4	2020 contested: 0.396 for, 0.550 against (44/111, 61/111). The trial contradiction alone in 2020: refuted: 0.150 for, 0.830 against (22/147, 122/147). With the one 2011 reply: contested: 0.405 for, 0.540 against (176/435, 47/87)	PASS	reads the same as under all
+amyloid	AM-04	S3+S4	2020 unsupported: 0.757 for, 0.140 against (9779/12919, 3613/25838). The trial contradiction alone in 2020: refuted: 0.150 for, 0.830 against (22/147, 122/147). With the one 2011 reply: established: 0.817 for, 0.071 against (2794/3419, 244/3419)	SILENT	reads the same as under baseline, S2, S3, S4
+amyloid	AM-05	S1+S3	three attacks alone: 2020 contested: 0.298 for, 0.661 against (110/369, 244/369); 2021 refuted: 0.139 for, 0.842 against (166/1191, 11026/13101); in 2021 the reply is cut to 9/83 (0.108) and the trial attack is at 11026/11275 (0.978). Full world 2021, belief: 0.143 with the preclinical answer, 0.250 without	PASS	reads the same as under S1
+amyloid	AM-05	S1+S4	three attacks alone: 2020 contested: 0.405 for, 0.540 against (176/435, 47/87); 2021 refuted: 0.126 for, 0.856 against (11/87, 149/174); in 2021 the reply is cut to 0 and the trial attack is at 149/152 (0.980). Full world 2021, belief: 0.126 with the preclinical answer, 0.353 without	PASS	reads the same as under all
+amyloid	AM-05	S3+S4	three attacks alone: 2020 established: 0.817 for, 0.071 against (2794/3419, 244/3419); 2021 contested: 0.331 for, 0.624 against (1738/5253, 3278/5253); in 2021 the reply is cut to 9/185 (0.049) and the trial attack is at 3278/3515 (0.933). Full world 2021, belief: 0.321 with the preclinical answer, 0.757 without	PASS	reads the same as under S4
+amyloid	AM-06	S1+S3	2021 established: 0.819 for, 0.108 against (68/83, 9/83)	FAIL	reads the same as under baseline, S1, S2, S3, S4, all
+amyloid	AM-06	S1+S4	2021 established: 0.819 for, 0.108 against (68/83, 9/83)	FAIL	reads the same as under baseline, S1, S2, S3, S4, all
+amyloid	AM-06	S3+S4	2021 established: 0.819 for, 0.108 against (68/83, 9/83)	FAIL	reads the same as under baseline, S1, S2, S3, S4, all
+amyloid	AM-07	S1+S3	2026 unsupported: 0.762 for, 0.143 against; belief in 2021 0.819. 2024 established: 0.809 for, 0.115 against; 2025 established: 0.805 for, 0.117 against	PASS	reads the same as under S3, all
+amyloid	AM-07	S1+S4	2026 unsupported: 0.770 for, 0.138 against; belief in 2021 0.819. 2024 established: 0.811 for, 0.114 against (745/919, 522/4595); 2025 established: 0.808 for, 0.115 against (3667/4537, 522/4537)	PASS	reads the same as under baseline, S1, S2, S4
+amyloid	AM-07	S3+S4	2026 unsupported: 0.762 for, 0.143 against; belief in 2021 0.819. 2024 established: 0.809 for, 0.115 against; 2025 established: 0.805 for, 0.117 against	PASS	reads the same as under S3, all
+amyloid	AM-08	S1+S3	Lesné 2006 weighs, in 2021, 2022, 2023, 2024, 2026: 7/10, 7/25, 7/25, 7/10015, 7/10015	PASS	reads the same as under S3, all
+amyloid	AM-08	S1+S4	Lesné 2006 weighs, in 2021, 2022, 2023, 2024, 2026: 7/10, 7/25, 7/25, 7/65, 7/65	PASS	reads the same as under baseline, S1, S2, S4
+amyloid	AM-08	S3+S4	Lesné 2006 weighs, in 2021, 2022, 2023, 2024, 2026: 7/10, 7/25, 7/25, 7/10015, 7/10015	PASS	reads the same as under S3, all
+amyloid	AM-09	S1+S3	the hypothesis (2024, 2026) and 'lowering' (2026) are the same with and without the three notices: true. With Lesné 2006 entered on the hypothesis as well, belief in 2021, 2022, 2024: 29/32 (0.906), 139/157 (0.885), 73399/83407 (0.880)	PASS	reads the same as under S3, all
+amyloid	AM-09	S1+S4	the hypothesis (2024, 2026) and 'lowering' (2026) are the same with and without the three notices: true. With Lesné 2006 entered on the hypothesis as well, belief in 2021, 2022, 2024: 29/32 (0.906), 139/157 (0.885), 1297/1471 (0.882)	PASS	reads the same as under baseline, S1, S2, S4
+amyloid	AM-09	S3+S4	the hypothesis (2024, 2026) and 'lowering' (2026) are the same with and without the three notices: true. With Lesné 2006 entered on the hypothesis as well, belief in 2021, 2022, 2024: 29/32 (0.906), 139/157 (0.885), 73399/83407 (0.880)	PASS	reads the same as under S3, all
+amyloid	AM-10	S1+S3	2023 contested: 0.497 for, 0.442 against (145/292, 129/292); 2025 contested: 0.484 for, 0.453 against	PASS	reads the same as under S3, all
+amyloid	AM-10	S1+S4	2023 contested: 0.497 for, 0.442 against (145/292, 129/292); 2025 contested: 0.488 for, 0.449 against (1355/2776, 1247/2776)	PASS	reads the same as under baseline, S1, S2, S4
+amyloid	AM-10	S3+S4	2023 contested: 0.497 for, 0.442 against (145/292, 129/292); 2025 contested: 0.484 for, 0.453 against	PASS	reads the same as under S3, all
+amyloid	AM-11	S1+S3	2021 refuted: 0.084 for, 0.901 against (17/203, 183/203)	FAIL	reads the same as under baseline, S1, S2, S3, S4, all
+amyloid	AM-11	S1+S4	2021 refuted: 0.084 for, 0.901 against (17/203, 183/203)	FAIL	reads the same as under baseline, S1, S2, S3, S4, all
+amyloid	AM-11	S3+S4	2021 refuted: 0.084 for, 0.901 against (17/203, 183/203)	FAIL	reads the same as under baseline, S1, S2, S3, S4, all
+amyloid	AM-12	S1+S3	2026 contested: 0.259 for, 0.723 against	PASS	reads the same as under S1
+amyloid	AM-12	S1+S4	2026 contested: 0.311 for, 0.668 against	PASS	reads the same as under all
+amyloid	AM-12	S3+S4	2026 contested: 0.443 for, 0.527 against	PASS	reads the same as under baseline, S2, S3, S4
+amyloid	AM-13	S1+S3	cannot be stated. The too-small attacks leave lecanemab at 391/11725 (0.033) and donanemab at 391/4690 (0.083) (17/20 un-attacked)	INEXPRESSIBLE	reads the same as under baseline, S1, S2, S3, S4, all
+amyloid	AM-13	S1+S4	cannot be stated. The too-small attacks leave lecanemab at 391/11725 (0.033) and donanemab at 391/4690 (0.083) (17/20 un-attacked)	INEXPRESSIBLE	reads the same as under baseline, S1, S2, S3, S4, all
+amyloid	AM-13	S3+S4	cannot be stated. The too-small attacks leave lecanemab at 391/11725 (0.033) and donanemab at 391/4690 (0.083) (17/20 un-attacked)	INEXPRESSIBLE	reads the same as under baseline, S1, S2, S3, S4, all
+amyloid	AM-14	S1+S3	the too-small attack on lecanemab: 18/19 (0.947) without the replies, 423/469 (0.902) with them; belief in 'lowering' 0.2580 without, 0.2590 with	PASS	reads the same as under S1
+amyloid	AM-14	S1+S4	the too-small attack on lecanemab: 18/19 (0.947) without the replies, 423/469 (0.902) with them; belief in 'lowering' 0.3097 without, 0.3108 with	PASS	reads the same as under all
+amyloid	AM-14	S3+S4	the too-small attack on lecanemab: 18/19 (0.947) without the replies, 423/469 (0.902) with them; belief in 'lowering' 0.4416 without, 0.4429 with	PASS	reads the same as under baseline, S2, S3, S4
+amyloid	AM-15	S1+S3	the aducanumab paper weighs, in 2022, 2023, 2026: 17/50 (0.340), 17/50 (0.340), 391/11725 (0.033) (17/20 un-attacked)	PASS	reads the same as under baseline, S1, S2, S3, S4, all
+amyloid	AM-15	S1+S4	the aducanumab paper weighs, in 2022, 2023, 2026: 17/50 (0.340), 17/50 (0.340), 391/11725 (0.033) (17/20 un-attacked)	PASS	reads the same as under baseline, S1, S2, S3, S4, all
+amyloid	AM-15	S3+S4	the aducanumab paper weighs, in 2022, 2023, 2026: 17/50 (0.340), 17/50 (0.340), 391/11725 (0.033) (17/20 un-attacked)	PASS	reads the same as under baseline, S1, S2, S3, S4, all
+amyloid	AM-16	S1+S3	'lowering' answers the trial argument with strength 0.084, 0.335, 0.259 in 2021, 2023, 2026. Belief in the hypothesis without and with that reply: 2023 0.217, 0.245; 2026 0.217, 0.237. With the four too-small attacks left out, 2026: reply 0.385, hypothesis 0.251	PASS	reads the same as under S1
+amyloid	AM-16	S1+S4	'lowering' answers the trial argument with strength 0.000, 0.000, 0.000 in 2021, 2023, 2026. Belief in the hypothesis without and with that reply: 2023 0.311, 0.311; 2026 0.311, 0.311. With the four too-small attacks left out, 2026: reply 0.000, hypothesis 0.311	SILENT	reads the same as under all
+amyloid	AM-16	S3+S4	'lowering' answers the trial argument with strength 0.000, 0.093, 0.000 in 2021, 2023, 2026. Belief in the hypothesis without and with that reply: 2023 0.759, 0.766; 2026 0.759, 0.759. With the four too-small attacks left out, 2026: reply 0.196, hypothesis 0.773	PASS	reads the same as under S4
+amyloid	AM-17	S1+S3	'lowering' in 2026 at depths 3, 4, 5, 6, 23, 24: contested, contested, contested, contested, contested, contested. Verdicts that change with one more round: 0. Bounds on belief after 7 and 6 rounds: 0.274429 to 0.275393. The hypothesis in that world: contested	PASS	reads the same as under S1
+amyloid	AM-17	S1+S4	'lowering' in 2026 at depths 3, 4, 5, 6, 23, 24: contested, contested, contested, contested, contested, contested. Verdicts that change with one more round: 0. Bounds on belief after 7 and 6 rounds: 0.310819 to 0.310819. The hypothesis in that world: contested	PASS	reads the same as under all
+amyloid	AM-17	S3+S4	'lowering' in 2026 at depths 3, 4, 5, 6, 23, 24: contested, contested, contested, contested, contested, contested. Verdicts that change with one more round: 0. Bounds on belief after 7 and 6 rounds: 0.442908 to 0.442908. The hypothesis in that world: unsupported	PASS	reads the same as under S4
+amyloid	AM-18	S1+S3	left out one at a time, the 2026 verdict changes: hypothesis 3 (early>late gives contested, removal>trialsC gives refuted, trials>lowering gives contested); 'lowering' 1 (removal>trialsL gives refuted); Abeta*56 3 (notice>lesne06 gives established, notice>reed11 gives established, zoo>star56 gives established)	FAIL	reads the same as under S1
+amyloid	AM-18	S1+S4	left out one at a time, the 2026 verdict changes: hypothesis 2 (trials>cascade gives established, removal>trialsC gives refuted); 'lowering' 1 (removal>trialsL gives refuted); Abeta*56 3 (notice>lesne06 gives established, notice>reed11 gives established, zoo>star56 gives established)	FAIL	reads the same as under all
+amyloid	AM-18	S3+S4	left out one at a time, the 2026 verdict changes: hypothesis 5 (preclin>dissoc gives contested, defence>reject gives contested, trials>cascade gives established, removal>trialsC gives contested, early>lowering gives established); 'lowering' 2 (removal>trialsL gives refuted, early>lowering gives established); Abeta*56 3 (notice>lesne06 gives established, notice>reed11 gives established, zoo>star56 gives established)	FAIL	reads the same as under S4
+amyloid	AM-19	S1+S3	every item of the hypothesis at full weight in 2026: true	PASS	reads the same as under baseline, S1, S2, S3, S4, all
+amyloid	AM-19	S1+S4	every item of the hypothesis at full weight in 2026: true	PASS	reads the same as under baseline, S1, S2, S3, S4, all
+amyloid	AM-19	S3+S4	every item of the hypothesis at full weight in 2026: true	PASS	reads the same as under baseline, S1, S2, S3, S4, all
+amyloid	AM-20	S1+S3	the trial attack in 2020: 122/125 (0.976) without the review, 244/259 (0.942) with it. As evidence against: 40.667 down to 16.267, 60.000 percent removed. The hypothesis in that sub-world: refuted without the review, contested with it	FAIL	reads the same as under S1
+amyloid	AM-20	S1+S4	the trial attack in 2020: 122/125 (0.976) without the review, 235/259 (0.907) with it. As evidence against: 40.667 down to 9.792, 75.922 percent removed. The hypothesis in that sub-world: refuted without the review, contested with it	FAIL	reads the same as under all
+amyloid	AM-20	S3+S4	the trial attack in 2020: 122/125 (0.976) without the review, 244/625 (0.390) with it. As evidence against: 40.667 down to 0.640, 98.425 percent removed. The hypothesis in that sub-world: refuted without the review, established with it	FAIL	reads the same as under baseline, S2, S3, S4
+sirtuins	S13	S1+S4	the reply paper in 2013, 2019: 7/10 21/100; Burnett's attack on the 2001 paper: 0 0; Tissenbaum 2001: 7/10 21/100; Viswanathan 2005: 7/10 21/100	FAIL	reads the same as under all
+sirtuins	S13	S2+S4	the reply paper in 2013, 2019: 7/10 21/100; Burnett's attack on the 2001 paper: 7/80 4977/140600; Tissenbaum 2001: 511/800 2848083/14060000; Viswanathan 2005: 553/1000 1659/10000	PASS	reads the same as under baseline, S2, S3, S4
+sirtuins	S15	S1+S4	2026 established (14/17, 0)	FAIL	reads the same as under all
+sirtuins	S15	S2+S4	2026 unsupported (64897/82237, 6069/328948)	SILENT	reads the same as under S2
+sirtuins	S16	S1+S4	Rogina 2004 in 2004, 2011, 2012, 2013, 2026: 7/10 21/100 7/10 7/10 7/10	FAIL	reads the same as under all
+sirtuins	S16	S2+S4	Rogina 2004 in 2004, 2011, 2012, 2013, 2026: 7/10 21/100 553/1000 511/800 511/800	PASS	reads the same as under baseline, S2, S3, S4
+sirtuins	S04	S1+S4	2005 unsupported (1/6, 0)	SILENT	reads the same as under baseline, S1, S3, S4
+sirtuins	S04	S2+S4	2005 unsupported (1/16, 5/8)	SILENT	reads the same as under S2, S1+S2+S3, all
+sirtuins	S05	S1+S4	2026 unsupported (5/14, 0)	SILENT	registered rule: unsupported where contested is due
+sirtuins	S05	S2+S4	2026 unsupported (8/23, 3/23)	SILENT	reads the same as under S2
+sirtuins	S06	S1+S4	2026 unsupported (1/2, 0)	SILENT	reads the same as under all
+sirtuins	S06	S2+S4	2026 unsupported (49/121, 9/121)	SILENT	reads the same as under S2
+sirtuins	S12	S1+S4	Tissenbaum 2001 in 2011: 7/10; Burnett's attack on it: 0	FAIL	reads the same as under all
+sirtuins	S12	S2+S4	Tissenbaum 2001 in 2011: 553/1000; Burnett's attack on it: 21/100	FAIL	reads the same as under baseline, S2, S3, S4
+sirtuins	S14	S1+S4	2026 unsupported (42/121, 0)	SILENT	reads the same as under all
+sirtuins	S14	S2+S4	2026 unsupported (21178215303/80367202453, 24859374603/160734404906)	SILENT	reads the same as under S2
+junkdna	JD-01	S1+S2	PASS condition true	PASS	reads the same as under baseline, S1, S2, S3, S4, all
+junkdna	JD-01	S1+S4	PASS condition true	PASS	reads the same as under baseline, S1, S2, S3, S4, all
+junkdna	JD-01	S2+S4	PASS condition true	PASS	reads the same as under baseline, S1, S2, S3, S4, all
+junkdna	JD-02	S1+S2	PASS condition true	PASS	reads the same as under baseline, S1, S2, S3, S4, all
+junkdna	JD-02	S1+S4	PASS condition true	PASS	reads the same as under baseline, S1, S2, S3, S4, all
+junkdna	JD-02	S2+S4	PASS condition true	PASS	reads the same as under baseline, S1, S2, S3, S4, all
+junkdna	JD-03	S1+S2	PASS condition false; the 80 percent claim in 2023: unsupported	SILENT	reads the same as under baseline, S1, S2, S3, S4
+junkdna	JD-03	S1+S4	PASS condition true; the 80 percent claim in 2023: refuted	PASS	reads the same as under all
+junkdna	JD-03	S2+S4	PASS condition false; the 80 percent claim in 2023: unsupported	SILENT	reads the same as under baseline, S1, S2, S3, S4
+junkdna	JD-04a	S1+S2	PASS condition false	SILENT	reads the same as under baseline, S1, S2, S3, S4, all
+junkdna	JD-04a	S1+S4	PASS condition false	SILENT	reads the same as under baseline, S1, S2, S3, S4, all
+junkdna	JD-04a	S2+S4	PASS condition false	SILENT	reads the same as under baseline, S1, S2, S3, S4, all
+junkdna	JD-04b	S1+S2	PASS condition false; 5 to 15 percent in 2014, 2023: unsupported established	SILENT	reads the same as under S2
+junkdna	JD-04b	S1+S4	PASS condition true; 5 to 15 percent in 2014, 2023: established established	PASS	reads the same as under baseline, S1, S3, S4, all
+junkdna	JD-04b	S2+S4	PASS condition false; 5 to 15 percent in 2014, 2023: unsupported established	SILENT	reads the same as under S2
+junkdna	JD-05	S1+S2	PASS condition true	PASS	reads the same as under baseline, S1, S2, S3, S4, all
+junkdna	JD-05	S1+S4	PASS condition true	PASS	reads the same as under baseline, S1, S2, S3, S4, all
+junkdna	JD-05	S2+S4	PASS condition true	PASS	reads the same as under baseline, S1, S2, S3, S4, all
+junkdna	JD-06	S1+S2	PASS condition true	PASS	reads the same as under baseline, S1, S2, S3, S4, all
+junkdna	JD-06	S1+S4	PASS condition true	PASS	reads the same as under baseline, S1, S2, S3, S4, all
+junkdna	JD-06	S2+S4	PASS condition true	PASS	reads the same as under baseline, S1, S2, S3, S4, all
+junkdna	JD-07	S1+S2	PASS condition false	FAIL	reads the same as under baseline, S1, S2, S3, S4, all
+junkdna	JD-07	S1+S4	PASS condition false	FAIL	reads the same as under baseline, S1, S2, S3, S4, all
+junkdna	JD-07	S2+S4	PASS condition false	FAIL	reads the same as under baseline, S1, S2, S3, S4, all
+junkdna	JD-09	S1+S2	PASS condition false	SILENT	reads the same as under baseline, S1, S2, S3, S4, all
+junkdna	JD-09	S1+S4	PASS condition false	SILENT	reads the same as under baseline, S1, S2, S3, S4, all
+junkdna	JD-09	S2+S4	PASS condition false	SILENT	reads the same as under baseline, S1, S2, S3, S4, all
+junkdna	JD-10	S1+S2	PASS condition false	FAIL	reads the same as under baseline, S1, S2, S3, S4, all
+junkdna	JD-10	S1+S4	PASS condition false	FAIL	reads the same as under baseline, S1, S2, S3, S4, all
+junkdna	JD-10	S2+S4	PASS condition false	FAIL	reads the same as under baseline, S1, S2, S3, S4, all
+junkdna	JD-11	S1+S2	PASS condition false	SILENT	reads the same as under baseline, S1, S2, S3, S4, all
+junkdna	JD-11	S1+S4	PASS condition false	SILENT	reads the same as under baseline, S1, S2, S3, S4, all
+junkdna	JD-11	S2+S4	PASS condition false	SILENT	reads the same as under baseline, S1, S2, S3, S4, all
+junkdna	JD-13	S1+S2	PASS condition false; in the cycle, 2023: 5 to 15 percent unsupported, the 80 percent claim unsupported, verdicts that change with one more round 0	SILENT	registered rule: 5 to 15 percent is not established in the cycle: no verdict where one is due
+junkdna	JD-13	S1+S4	PASS condition true; in the cycle, 2023: 5 to 15 percent established, the 80 percent claim refuted, verdicts that change with one more round 0	PASS	reads the same as under all
+junkdna	JD-13	S2+S4	PASS condition true; in the cycle, 2023: 5 to 15 percent established, the 80 percent claim unsupported, verdicts that change with one more round 0	PASS	reads the same as under baseline, S1, S2, S3, S4
+junkdna	JD-14	S1+S2	PASS condition true	PASS	reads the same as under baseline, S1, S2, S3, S4, all
+junkdna	JD-14	S1+S4	PASS condition true	PASS	reads the same as under baseline, S1, S2, S3, S4, all
+junkdna	JD-14	S2+S4	PASS condition true	PASS	reads the same as under baseline, S1, S2, S3, S4, all
+junkdna	JD-15	S1+S2	PASS condition false	SILENT	reads the same as under baseline, S1, S2, S3, S4, all
+junkdna	JD-15	S1+S4	PASS condition false	SILENT	reads the same as under baseline, S1, S2, S3, S4, all
+junkdna	JD-15	S2+S4	PASS condition false	SILENT	reads the same as under baseline, S1, S2, S3, S4, all
+junkdna	JD-18	S1+S2	PASS condition false	FAIL	reads the same as under baseline, S1, S2, S3, S4, all
+junkdna	JD-18	S1+S4	PASS condition false	FAIL	reads the same as under baseline, S1, S2, S3, S4, all
+junkdna	JD-18	S2+S4	PASS condition false	FAIL	reads the same as under baseline, S1, S2, S3, S4, all
+junkdna	JD-19	S1+S2	PASS condition false	FAIL	reads the same as under baseline, S1, S2, S3, S4, all
+junkdna	JD-19	S1+S4	PASS condition false	FAIL	reads the same as under baseline, S1, S2, S3, S4, all
+junkdna	JD-19	S2+S4	PASS condition false	FAIL	reads the same as under baseline, S1, S2, S3, S4, all
+junkdna	JD-20	S1+S2	PASS condition true	PASS	reads the same as under baseline, S1, S2, S3, S4
+junkdna	JD-20	S1+S4	PASS condition false	FAIL	reads the same as under all
+junkdna	JD-20	S2+S4	PASS condition true	PASS	reads the same as under baseline, S1, S2, S3, S4
+junkdna	JD-21	S1+S2	PASS condition false	SILENT	reads the same as under baseline, S1, S2, S3, S4, all
+junkdna	JD-21	S1+S4	PASS condition false	SILENT	reads the same as under baseline, S1, S2, S3, S4, all
+junkdna	JD-21	S2+S4	PASS condition false	SILENT	reads the same as under baseline, S1, S2, S3, S4, all
+junkdna	JD-12	S1+S2	PASS condition true	PASS	reads the same as under baseline, S1, S2, S3, S4, all
+junkdna	JD-12	S1+S4	PASS condition true	PASS	reads the same as under baseline, S1, S2, S3, S4, all
+junkdna	JD-12	S2+S4	PASS condition true	PASS	reads the same as under baseline, S1, S2, S3, S4, all
+junkdna	JD-22	S1+S2	PASS condition false	FAIL	reads the same as under S2
+junkdna	JD-22	S1+S4	PASS condition true	PASS	reads the same as under baseline, S1, S3, S4, all
+junkdna	JD-22	S2+S4	PASS condition false	FAIL	reads the same as under S2
+neurogenesis	N06	S1+S4	2018 contested; Boldrini 2018 along the thread: 1/2 | 1/5 | 1/2 | 1/5 | 1/2	FAIL	reads the same as under all
+neurogenesis	N06	S2+S4	2018 contested; Boldrini 2018 along the thread: 1/2 | 1/5 | 19/50 | 34/125 | 421/1250	PASS	reads the same as under baseline, S2, S4
+neurogenesis	N10	S1+S4	Terreros-Roncal 2021 un-attacked, with the comments, with the responses: 1/2 | 2/25 | 1/2	FAIL	reads the same as under all
+neurogenesis	N10	S2+S4	Terreros-Roncal 2021 un-attacked, with the comments, with the responses: 1/2 | 2/25 | 361/1250	PASS	reads the same as under baseline, S2, S4
+neurogenesis	N11	S1+S4	the human claim, 2018 to 2026: contested contested contested contested contested contested contested unsupported unsupported	SILENT	reads the same as under S1
+neurogenesis	N11	S2+S4	the human claim, 2018 to 2026: contested contested contested contested contested contested contested contested contested	PASS	reads the same as under S2, all, S1+S2+S3
+neurogenesis	N13	S1+S4	A, the human claim in 2021, 2025, 2026: contested unsupported unsupported; B, 'human' at the default depth and one round deeper: 2018 contested unsupported | 2021 established established | 2025 established established | 2026 established established; B, 'none in human': 2021 contested contested | 2025 unsupported unsupported | 2026 unsupported unsupported	FAIL	registered rule: encoding B declares a winner
+neurogenesis	N13	S2+S4	A, the human claim in 2021, 2025, 2026: contested contested contested; B, 'human' at the default depth and one round deeper: 2018 contested contested | 2021 contested contested | 2025 contested contested | 2026 contested contested; B, 'none in human': 2021 unsupported unsupported | 2025 unsupported unsupported | 2026 unsupported unsupported	SILENT	registered rule: no winner, but encoding B gives no verdict on 'none in human' in some year
+neurogenesis	N16	S1+S4	the human claim in 2022, 2025, 2026: contested unsupported unsupported; one attack left out: 2022 k2 gives unsupported | 2025 u1 gives contested | 2026 none; one paper left out: 2025 20126454 gives contested, 29625071 gives contested, 31130513 gives contested, 34672693 gives contested, 35794479 gives contested, 40608919 gives contested, 40957417 gives contested, 30526880 gives contested | 2026 27424496 gives established, 29722804 gives established; one kind a step up: 2025 27424496 gives contested, 29722804 gives contested | 2026 none; a step down: 2025 none | 2026 none	FAIL	registered rule: leaving one entry out declares a winner
+neurogenesis	N16	S2+S4	the human claim in 2022, 2025, 2026: contested contested contested; one attack left out: 2022 none | 2025 none | 2026 u5 gives unsupported; one paper left out: 2025 none | 2026 none; one kind a step up: 2025 none | 2026 none; a step down: 2025 none | 2026 none	SILENT	reads the same as under S2, S1+S2+S3

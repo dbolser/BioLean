@@ -1,0 +1,2 @@
+id	year_asked	mark_end_year	end_year_from	mark_attack_baseline	best_new_mark	best_new_config	end_year_rerun_here	note
+(none)		n/a					no	Program 11 has no end-year mark for any of the 18 hpylori cases (mark_end_year is n/a in every row of data/stress/11/hpylori/cases.tsv): programs 03, 09 and 10a emulate no end year on this record. Program 03's case R05 (Helicobacter, acid, NSAIDs) has no withdrawal year. So there is nothing to put side by side and no end year was run here.

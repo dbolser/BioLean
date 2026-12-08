@@ -1,0 +1,170 @@
+study	id	year_asked	today	end_year	baseline	S1	S2	S3	S4	all	S1+S2+S3	best_of_run_settings	end_year_run	end_year_changed_todays_mark	dropped_with_no_attack_in_print	title
+rivals03	R08a	1965; 1974	SILENT	PASS	SILENT	SILENT	SILENT	SILENT	SILENT	SILENT	not run	SILENT	yes	yes	yes	Chemiosmosis against Slater's intermediate, the worked example: the withdrawn 1965 report is illustrative
+rivals03	R08c	1964; 1974	SILENT	PASS	SILENT	SILENT	PASS	SILENT	SILENT	PASS	not run	PASS	yes	yes	no	Chemiosmosis with Boyer's phosphohistidine (1962), re-identified in 1964
+rivals03	R08c-cycle	1974	SILENT	n/a	SILENT	SILENT	PASS	SILENT	SILENT	PASS	not run	PASS	no	no	no	R08c with the rivalry written as two mutual contradictions
+rivals03	R08d	1997	SILENT	SILENT	SILENT	SILENT	SILENT	SILENT	SILENT	SILENT	not run	SILENT	yes	no	no	The same attack with conformational coupling as a third statement
+rivals03	R09	1877	FAIL	SILENT	SILENT	SILENT	SILENT	SILENT	SILENT	SILENT	not run	SILENT	yes	yes	no	Spontaneous generation against biogenesis: Needham 1748, attacked by Spallanzani 1765
+rivals03	R09-2013	2013	SILENT	PASS	PASS	PASS	PASS	PASS	PASS	PASS	not run	PASS	yes	yes	no	The same world once the textbook sentence arrives (not scored by program 03)
+rivals03	R11a	2023	PASS	PASS	PASS	PASS	PASS	PASS	PASS	PASS	not run	PASS	yes	no	no	The amyloid hypothesis in 2023, with the 2024 retraction in the world
+rivals03	R11b	2025	INEXPRESSIBLE	PASS	PASS	PASS	PASS	PASS	PASS	PASS	not run	PASS	yes	yes	no	Lesne et al. 2006, retracted in 2024
+rivals03	R11-news	2022; 2023; 2025	INEXPRESSIBLE	n/a	SILENT	SILENT	SILENT	SILENT	SILENT	SILENT	not run	SILENT	no	no	no	Probe: the 2022 news investigation as a first paper for the same attack
+rivals03	S06	1965; 1970	SILENT	PASS	SILENT	SILENT	SILENT	SILENT	SILENT	SILENT	not run	SILENT	yes	yes	yes	Synthetic: an early artefact, withdrawn by hand in 1970
+rivals03	R03a	1906; 1955	SILENT	SILENT	SILENT	SILENT	SILENT	SILENT	SILENT	SILENT	not run	SILENT	yes	no	yes	Golgi's reticular theory against the neuron doctrine
+rivals03	R05	1994; 2002	PASS	PASS	PASS	PASS	PASS	PASS	PASS	PASS	not run	PASS	yes	no	no	Helicobacter against stress-driven acid, with NSAIDs
+rivals03	R05-doubt	1989; 1994; 2002	PASS	n/a	PASS	PASS	PASS	PASS	PASS	PASS	not run	PASS	no	no	no	Probe: the 1989 open question (pathogen or commensal?) and the 1985 ingestion experiment set against it
+chemiosmosis09	C9-01	1961 to 1978, 2020	PASS	n/a	PASS	PASS	PASS	PASS	PASS	PASS	not run	PASS	no	no	no	No attacks: the prototype is program 09
+chemiosmosis09	C9-02	1965	PASS	PASS	PASS	PASS	PASS	PASS	PASS	PASS	not run	PASS	yes	no	no	Chemiosmosis contested in 1965
+chemiosmosis09	C9-03	1978	SILENT	SILENT	FAIL	FAIL	SILENT	FAIL	FAIL	SILENT	not run	FAIL	yes	no	no	Chemiosmosis established by 1978
+chemiosmosis09	C9-04	1978	FAIL	SILENT	FAIL	FAIL	FAIL	FAIL	FAIL	FAIL	not run	FAIL	yes	yes	partly	Slater refuted by 1978
+chemiosmosis09	C9-05	1964	FAIL	PASS	PASS	PASS	PASS	PASS	PASS	PASS	not run	PASS	yes	yes	no	The reassigned phosphohistidine reports stop supporting Slater
+chemiosmosis09	C9-06	1974	INEXPRESSIBLE	PASS	PASS	PASS	FAIL	PASS	PASS	FAIL	not run	PASS	yes	yes	no	The 1964 papers refute one candidate, not the hypothesis
+chemiosmosis09	C9-07	1974	PASS	PASS	FAIL	FAIL	PASS	FAIL	FAIL	PASS	not run	PASS	yes	no	no	Slater on his own evidence in 1974
+chemiosmosis09	C9-08	1972	FAIL	FAIL	PASS	PASS	PASS	PASS	PASS	PASS	not run	PASS	yes	no	no	Painter and Hunter 1970 undermined in 1971
+chemiosmosis09	C9-09	1978	FAIL	FAIL	PASS	PASS	PASS	PASS	FAIL	FAIL	not run	PASS	yes	no	no	Griffiths 1976 and lipoic acid: a disputed attacker
+chemiosmosis09	C9-10	1978	FAIL	PASS	FAIL	FAIL	FAIL	FAIL	FAIL	FAIL	not run	FAIL	yes	yes	yes	Pinchot 1960 and 1962
+chemiosmosis09	C9-11	1978	FAIL	PASS	FAIL	FAIL	FAIL	FAIL	FAIL	FAIL	not run	FAIL	yes	yes	yes	Griffiths and Chaplain 1962: nobody attacks it
+chemiosmosis09	C9-12	1977	SILENT	SILENT	FAIL	FAIL	PASS	FAIL	FAIL	PASS	not run	PASS	yes	no	no	The rivalry undoes chemiosmosis's own verdict
+chemiosmosis09	C9-13	1978 and 1990	SILENT	SILENT	FAIL	FAIL	SILENT	FAIL	FAIL	SILENT	not run	FAIL	yes	no	yes	One late dissent: Maloff 1978
+chemiosmosis09	C9-14	1985	INEXPRESSIBLE	n/a	PASS	PASS	PASS	PASS	PASS	PASS	not run	PASS	no	no	no	Van der Bend 1985 as an undercutter
+chemiosmosis09	C9-15	1974, 1977, 1978	INEXPRESSIBLE	n/a	FAIL	FAIL	FAIL	FAIL	FAIL	FAIL	not run	FAIL	no	no	no	The rivalry read as two contradictions
+chemiosmosis09	C9-16	1978	SILENT	n/a	SILENT	SILENT	PASS	SILENT	SILENT	PASS	not run	PASS	no	no	no	One paper as refuting item and as attacker
+chemiosmosis09	C9-17	1961 to 1978	FAIL	n/a	PASS	PASS	FAIL	PASS	PASS	FAIL	not run	PASS	no	no	no	Leave one attack out
+chemiosmosis09	C9-18	1965 and 1978	FAIL	SILENT	FAIL	FAIL	FAIL	FAIL	FAIL	FAIL	not run	FAIL	yes	yes	no	What it takes to pass the exit at 1978
+chemiosmosis09	C9-19	1978	INEXPRESSIBLE	n/a	INEXPRESSIBLE	INEXPRESSIBLE	INEXPRESSIBLE	INEXPRESSIBLE	INEXPRESSIBLE	INEXPRESSIBLE	not run	INEXPRESSIBLE	no	no	yes	A review keeps counting when its reports fall
+weights10a	B02	2011	PASS	PASS	PASS	PASS	PASS	PASS	PASS	PASS	not run	PASS	yes	no	no	GFAJ-1 arsenate DNA, asked in 2011
+weights10a	R02a	2012	FAIL	FAIL	SILENT	SILENT	SILENT	SILENT	SILENT	SILENT	not run	SILENT	yes	no	no	GFAJ-1, asked in 2012 after the two refutations
+weights10a	R02b	2026	FAIL	SILENT	SILENT	SILENT	SILENT	SILENT	SILENT	SILENT	not run	SILENT	yes	yes	no	GFAJ-1, asked in 2026 after the retraction
+weights10a	R01	2026	FAIL	PASS	SILENT	SILENT	PASS	SILENT	SILENT	PASS	not run	PASS	yes	yes	no	STAP cells, asked in 2026 (fuller record: four failed replications)
+weights10a	R03	2007	INEXPRESSIBLE	PASS	PASS	PASS	PASS	PASS	PASS	PASS	not run	PASS	yes	yes	no	Hwang's SCNT papers, asked in 2007
+weights10a	R04	2026	SILENT	SILENT	SILENT	SILENT	SILENT	SILENT	SILENT	SILENT	not run	SILENT	yes	no	no	Human SCNT in three independent labs, asked in 2026
+weights10a	D01	2026	FAIL	FAIL	FAIL	FAIL	FAIL	FAIL	FAIL	FAIL	not run	FAIL	yes	no	no	c-kit+ cardiac stem cells: ten papers of one lab, nine retracted, asked in 2026
+weights10a	D06	2002	FAIL	FAIL	FAIL	FAIL	FAIL	FAIL	FAIL	FAIL	not run	FAIL	yes	no	no	MMR and autism, asked in 2002
+weights10a	D06x	2010	PASS	PASS	PASS	PASS	PASS	PASS	PASS	PASS	not run	PASS	yes	no	no	MMR and autism, asked in 2010 after the full retraction (record with the Cochrane review of 2005)
+weights10a	D05	2026	PASS	PASS	PASS	PASS	PASS	PASS	PASS	PASS	not run	PASS	yes	no	no	MMR and autism, asked in 2026
+weights10a	O01	1960	FAIL	SILENT	FAIL	FAIL	FAIL	FAIL	FAIL	FAIL	not run	FAIL	yes	yes	partly	46 against 48 chromosomes, asked in 1960 (rivalry, attack by the histories)
+weights10a	O01u	1960	FAIL	SILENT	SILENT	SILENT	SILENT	SILENT	SILENT	SILENT	not run	SILENT	yes	yes	partly	46 against 48, asked in 1960 (the 1956 papers as the undercut; UNVERIFIED reading)
+weights10a	O02	2013	PASS	PASS	PASS	PASS	PASS	PASS	PASS	PASS	not run	PASS	yes	no	no	46 against 48, asked in 2013 (rivalry, attack by the histories)
+weights10a	O02u	2013	PASS	PASS	SILENT	SILENT	PASS	SILENT	SILENT	PASS	not run	PASS	yes	no	no	46 against 48, asked in 2013 (the 1956 papers as the undercut; UNVERIFIED reading)
+weights10a	O03	1974	SILENT	PASS	SILENT	SILENT	SILENT	SILENT	SILENT	SILENT	not run	SILENT	yes	yes	yes	Chemiosmosis as one claim, asked in 1974
+weights10a	M2	1965	PASS	PASS	PASS	PASS	PASS	PASS	PASS	PASS	not run	PASS	yes	no	no	The M2 exit theorem contested_1965, with the N1 link entered as an attack
+weights10a	R05	2026	PASS	PASS	SILENT	SILENT	SILENT	SILENT	SILENT	SILENT	not run	SILENT	yes	no	no	Resveratrol activates SIRT1, asked in 2026 (artefact claim as undercut, Hubbard 2013 as counter-attack)
+weights10a	R05s	2026	PASS	PASS	PASS	PASS	SILENT	PASS	PASS	SILENT	not run	PASS	yes	no	no	Resveratrol activates SIRT1, asked in 2026 (each paper by its own conclusion; Hubbard 2013 as a supporting item)
+weights10a	S01	2010	INEXPRESSIBLE	PASS	FAIL	FAIL	FAIL	PASS	FAIL	PASS	not run	PASS	yes	yes	no	SYNTHETIC: 25 papers, every one retracted, nothing else
+hpylori	H01	1940	PASS	n/a	PASS	PASS	PASS	PASS	PASS	PASS	not run	PASS	no	no	partly	Early reports stand, 1940
+hpylori	H02	1954	PASS	n/a	PASS	PASS	PASS	PASS	PASS	PASS	not run	PASS	no	no	no	After Palmer, 1954
+hpylori	H03	1970	PASS	n/a	PASS	PASS	PASS	PASS	PASS	PASS	not run	PASS	no	no	no	Nothing happens, 1970
+hpylori	H04	1975	PASS	n/a	PASS	PASS	PASS	PASS	PASS	PASS	not run	PASS	no	no	no	A sighting in the dropped years, 1975
+hpylori	H05	1984	FAIL	n/a	PASS	PASS	FAIL	PASS	PASS	FAIL	not run	PASS	no	no	no	Warren and Marshall, 1984
+hpylori	H06	1990, 1994, 2005	PASS	n/a	PASS	PASS	PASS	PASS	PASS	PASS	not run	PASS	no	no	no	The bacteria are accepted, 1990, 1994, 2005
+hpylori	H07	every year	INEXPRESSIBLE	n/a	PASS	PASS	PASS	PASS	PASS	PASS	not run	PASS	no	no	no	Never above the original
+hpylori	H08	2005	INEXPRESSIBLE	n/a	FAIL	FAIL	FAIL	FAIL	FAIL	FAIL	not run	FAIL	no	no	no	Is the reinstatement full?
+hpylori	H09	1953, 1954, 1982, 1983	FAIL	n/a	PASS	PASS	PASS	PASS	PASS	PASS	not run	PASS	no	no	partly	Palmer's attack by year
+hpylori	H10	1954	INEXPRESSIBLE	n/a	PASS	PASS	PASS	PASS	PASS	PASS	not run	PASS	no	no	partly	The staining warning is older than Palmer
+hpylori	H11	1954, 1984, 2005	INEXPRESSIBLE	n/a	PASS	PASS	PASS	PASS	PASS	PASS	not run	PASS	no	no	no	Palmer entered as a refuting item instead
+hpylori	H12	1954, 2005	INEXPRESSIBLE	n/a	FAIL	FAIL	FAIL	FAIL	FAIL	FAIL	not run	FAIL	no	no	no	Palmer also contradicts the statement
+hpylori	H13	1954, 1984, 2005	INEXPRESSIBLE	n/a	PASS	PASS	FAIL	PASS	PASS	FAIL	not run	PASS	no	no	no	The new findings contradict Palmer's statement
+hpylori	H14	1984, 1990, 1994, 2005	PASS	n/a	PASS	PASS	PASS	PASS	PASS	PASS	not run	PASS	no	no	no	H. pylori causes peptic ulcer, own evidence
+hpylori	H15	1984	PASS	n/a	PASS	PASS	PASS	PASS	PASS	PASS	not run	PASS	no	no	no	Stress and acid as the primary cause, 1984
+hpylori	H16	1994, 2005	SILENT	n/a	PASS	PASS	PASS	PASS	PASS	PASS	not run	PASS	no	no	no	The rivalry after the eradication trials
+hpylori	H17	1954, 1984, 2005	INEXPRESSIBLE	n/a	PASS	PASS	PASS	PASS	PASS	PASS	not run	PASS	no	no	no	Leave each attack out in turn
+hpylori	H18	1996, 1997, 2005	INEXPRESSIBLE	n/a	FAIL	FAIL	FAIL	FAIL	FAIL	FAIL	not run	FAIL	no	no	no	The answer to Palmer is itself disputed
+rediscovery	R1	1911	PASS	n/a	PASS	PASS	PASS	PASS	PASS	PASS	not run	PASS	no	no	no	Rous 1911, the first three years
+rediscovery	R2	1920 (asked of every year 1914 to 1927)	PASS	n/a	PASS	PASS	PASS	PASS	PASS	PASS	not run	PASS	no	no	no	Rous 1914 to 1927: the years the story calls ignored
+rediscovery	R3	1966	PASS	n/a	PASS	PASS	PASS	PASS	PASS	PASS	not run	PASS	no	no	no	Rous 1928 to 1970: later work adds; the 1966 Nobel prize does not
+rediscovery	R4	every year	PASS	n/a	PASS	PASS	PASS	PASS	PASS	PASS	not run	PASS	no	no	no	Rous: the filtrate result is never contested
+rediscovery	R5	1950 and 1966	SILENT	n/a	SILENT	SILENT	SILENT	SILENT	SILENT	SILENT	not run	SILENT	no	no	no	The idea that was ignored: viruses cause cancer in general
+rediscovery	R6	1932 to 1939	INEXPRESSIBLE	n/a	INEXPRESSIBLE	INEXPRESSIBLE	INEXPRESSIBLE	INEXPRESSIBLE	INEXPRESSIBLE	INEXPRESSIBLE	not run	INEXPRESSIBLE	no	no	partly	1932: is the agent a virus? An attack on one term of the claim
+rediscovery	M1	1951	PASS	n/a	PASS	PASS	PASS	PASS	PASS	PASS	not run	PASS	no	no	no	McClintock 1950 to 1953: report, then confirmation
+rediscovery	M2	1965 (asked of every year 1953 to 1982)	PASS	n/a	PASS	PASS	PASS	PASS	PASS	PASS	not run	PASS	no	no	no	McClintock 1953 to 1982: the decades the standard story calls ignored
+rediscovery	M3	1984	PASS	n/a	PASS	PASS	PASS	PASS	PASS	PASS	not run	PASS	no	no	no	McClintock 1983 to 1984: the elements are cloned and sequenced
+rediscovery	M4	1975	PASS	n/a	PASS	PASS	PASS	PASS	PASS	PASS	not run	PASS	no	no	no	The bacterial rediscovery, 1969 to 1975
+rediscovery	M5	1965	SILENT	n/a	SILENT	SILENT	SILENT	SILENT	SILENT	SILENT	not run	SILENT	no	no	yes	McClintock's control theory: fell, with no attacking paper found
+rediscovery	G1	1899 (asked of every year 1866 to 1899)	PASS	PASS	PASS	PASS	PASS	PASS	PASS	PASS	not run	PASS	yes	no	no	Mendel 1866 to 1899: thirty-four ignored years
+rediscovery	G2	1900	PASS	PASS	PASS	PASS	PASS	PASS	PASS	PASS	not run	PASS	yes	no	no	Mendel rediscovered, 1900
+rediscovery	G3	1936 and 1990	PASS	n/a	PASS	PASS	PASS	PASS	PASS	PASS	not run	PASS	no	no	no	Fisher 1936 does not overturn the laws
+rediscovery	G4	1936	INEXPRESSIBLE	n/a	PASS	PASS	PASS	PASS	PASS	PASS	not run	PASS	no	no	no	Fisher 1936 lowers the weight of Mendel's own paper
+rediscovery	G5	2007	INEXPRESSIBLE	n/a	PASS	FAIL	PASS	PASS	PASS	PASS	not run	PASS	no	no	no	The replies of 2001 and 2007 restore the paper
+rediscovery	G6	2010	INEXPRESSIBLE	n/a	PASS	PASS	PASS	PASS	PASS	PASS	not run	PASS	no	no	no	Pires and Branco 2010: the bias is real, the fraud is not
+rediscovery	G7	2022	PASS	n/a	SILENT	SILENT	SILENT	SILENT	SILENT	SILENT	not run	SILENT	no	no	no	Is 'Mendel's data are too good' itself contested?
+rediscovery	G8	1987	PASS	n/a	PASS	PASS	PASS	PASS	PASS	PASS	not run	PASS	no	no	no	Monaghan and Corcos 1987 on Tschermak
+rediscovery	G9	1936, 1986 and 2022	PASS	n/a	FAIL	FAIL	FAIL	FAIL	FAIL	FAIL	not run	FAIL	no	no	no	Leave each attack out in turn
+rediscovery	G10	1990	FAIL	n/a	FAIL	FAIL	FAIL	FAIL	FAIL	PASS	not run	PASS	no	no	no	A thin record: leave one 1900 paper out
+rediscovery	G11	1902	PASS	n/a	PASS	PASS	PASS	PASS	PASS	SILENT	not run	PASS	no	no	no	Weldon 1902: the laws attacked in print, and defended the same year
+neurogenesis	N01	1977; 1985; 1996; 2026	PASS	n/a	PASS	PASS	PASS	PASS	PASS	PASS	PASS	PASS	no	no	no	Rat: an idea nobody attacks (Altman 1965 to Kuhn 1996)
+neurogenesis	N02	1988	PASS	n/a	PASS	PASS	PASS	PASS	PASS	PASS	PASS	PASS	no	no	no	Macaque 1985 to 1998: Rakic's limit stands
+neurogenesis	N03a	1999	FAIL	n/a	SILENT	SILENT	SILENT	SILENT	SILENT	SILENT	SILENT	SILENT	no	no	no	Macaque 1999 and 2000: the limit falls
+neurogenesis	N03b	2001; 2026	FAIL	n/a	PASS	PASS	PASS	PASS	PASS	PASS	PASS	PASS	no	no	no	Macaque 2001 to today: accepted
+neurogenesis	N04	1985; 1997; 2026	PASS	n/a	PASS	PASS	PASS	PASS	PASS	PASS	PASS	PASS	no	no	no	Rakic's 1985 sentence about humans is a conjecture; macaque data are not human data
+neurogenesis	N05	2013	SILENT	n/a	SILENT	SILENT	SILENT	SILENT	SILENT	SILENT	SILENT	SILENT	no	no	no	Human 1998 to 2013: accepted
+neurogenesis	N06	2018	PASS	n/a	PASS	PASS	PASS	PASS	PASS	FAIL	PASS	PASS	no	no	no	Human 2018: two reports with opposite conclusions, and the first exchange of letters
+neurogenesis	N07	2020	PASS	n/a	PASS	PASS	PASS	PASS	PASS	PASS	PASS	PASS	no	no	no	Human 2019 to 2020: new positive studies and the fixation argument
+neurogenesis	N08	2021	PASS	n/a	PASS	PASS	PASS	PASS	PASS	PASS	PASS	PASS	no	no	no	Human 2021: the reply, DCX is not specific, and positive controls
+neurogenesis	N09	2022	PASS	n/a	PASS	PASS	PASS	PASS	PASS	PASS	PASS	PASS	no	no	no	Human 2022: single-nucleus RNA on both sides
+neurogenesis	N10	2021; 2022	INEXPRESSIBLE	n/a	PASS	PASS	PASS	PASS	PASS	FAIL	PASS	PASS	no	no	no	Sign layer on a real exchange: Science comments and responses, 2022
+neurogenesis	N11	2025; 2026	SILENT	n/a	SILENT	SILENT	PASS	SILENT	SILENT	PASS	PASS	PASS	no	no	no	Human today
+neurogenesis	N12	2023	INEXPRESSIBLE	n/a	PASS	PASS	PASS	PASS	PASS	PASS	PASS	PASS	no	no	no	One critique, two aims, opposite effects (Tosoni 2023)
+neurogenesis	N13	2021; 2025; 2026	PASS	n/a	FAIL	FAIL	SILENT	FAIL	FAIL	FAIL	SILENT	FAIL	no	no	no	Does the answer depend on how the two camps are entered, or on the cycle?
+neurogenesis	N14	2018 (March)	INEXPRESSIBLE	n/a	INEXPRESSIBLE	INEXPRESSIBLE	INEXPRESSIBLE	INEXPRESSIBLE	INEXPRESSIBLE	INEXPRESSIBLE	INEXPRESSIBLE	INEXPRESSIBLE	no	no	no	March 2018: Sorrells is out, Boldrini is not
+neurogenesis	N15	2024	INEXPRESSIBLE	n/a	INEXPRESSIBLE	INEXPRESSIBLE	INEXPRESSIBLE	INEXPRESSIBLE	INEXPRESSIBLE	INEXPRESSIBLE	INEXPRESSIBLE	INEXPRESSIBLE	no	no	no	How much, not whether
+neurogenesis	N16	2022; 2025; 2026	SILENT	n/a	SILENT	FAIL	SILENT	SILENT	SILENT	SILENT	SILENT	FAIL	no	no	no	Leave each entry out in turn; move each paper's kind one step
+neurogenesis	N17	2024; 2026	INEXPRESSIBLE	n/a	INEXPRESSIBLE	INEXPRESSIBLE	INEXPRESSIBLE	INEXPRESSIBLE	INEXPRESSIBLE	INEXPRESSIBLE	INEXPRESSIBLE	INEXPRESSIBLE	no	no	no	A critique of a method, not of one paper
+amyloid	AM-01	2026	PASS	PASS	SILENT	SILENT	SILENT	SILENT	SILENT	PASS	not run	PASS	yes	no	no	The amyloid cascade hypothesis today
+amyloid	AM-02	2006	SILENT	n/a	SILENT	SILENT	SILENT	SILENT	SILENT	SILENT	not run	SILENT	no	no	no	The hypothesis when it was dominant
+amyloid	AM-03	2008, 2013	PASS	n/a	PASS	PASS	PASS	PASS	PASS	PASS	not run	PASS	no	no	no	Plaques without dementia, and the preclinical-phase reply
+amyloid	AM-04	2020	SILENT	n/a	SILENT	PASS	SILENT	SILENT	SILENT	PASS	not run	PASS	no	no	no	Ten failed trials against the hypothesis
+amyloid	AM-05	2020, 2023	INEXPRESSIBLE	n/a	PASS	PASS	PASS	PASS	PASS	PASS	not run	PASS	no	no	no	'Tested too late', then the preclinical trials
+amyloid	AM-06	2021	FAIL	n/a	FAIL	FAIL	FAIL	FAIL	FAIL	FAIL	not run	FAIL	no	no	partly	Abeta*56 before the image report
+amyloid	AM-07	2026	FAIL	n/a	PASS	PASS	PASS	PASS	PASS	PASS	not run	PASS	no	no	partly	Abeta*56 after three retractions
+amyloid	AM-08	2021, 2022, 2024	FAIL	PASS	PASS	PASS	PASS	PASS	PASS	PASS	not run	PASS	yes	yes	no	The retracted paper as an item
+amyloid	AM-09	2024	PASS	n/a	PASS	PASS	PASS	PASS	PASS	PASS	not run	PASS	no	no	no	The retraction and the broad hypothesis
+amyloid	AM-10	2025	INEXPRESSIBLE	PASS	PASS	PASS	PASS	PASS	PASS	PASS	not run	PASS	yes	yes	no	Program 03's one-claim encoding with the retraction as an attack
+amyloid	AM-11	2021	FAIL	n/a	FAIL	FAIL	FAIL	FAIL	FAIL	FAIL	not run	FAIL	no	no	no	Does lowering amyloid slow decline: before lecanemab
+amyloid	AM-12	2026	PASS	n/a	PASS	PASS	PASS	PASS	PASS	PASS	not run	PASS	no	no	no	Does lowering amyloid slow decline: today
+amyloid	AM-13	2026	INEXPRESSIBLE	n/a	INEXPRESSIBLE	INEXPRESSIBLE	INEXPRESSIBLE	INEXPRESSIBLE	INEXPRESSIBLE	INEXPRESSIBLE	not run	INEXPRESSIBLE	no	no	no	Statistically real but too small to matter
+amyloid	AM-14	2026	INEXPRESSIBLE	n/a	PASS	PASS	PASS	PASS	PASS	PASS	not run	PASS	no	no	no	The replies to the Cochrane review
+amyloid	AM-15	2022	FAIL	n/a	PASS	PASS	PASS	PASS	PASS	PASS	not run	PASS	no	no	no	Aducanumab: one paper, two trials, opposite results
+amyloid	AM-16	2023, 2026	INEXPRESSIBLE	n/a	PASS	PASS	PASS	PASS	PASS	SILENT	not run	PASS	no	no	no	Lecanemab's success as a reply for the hypothesis
+amyloid	AM-17	2026	PASS	n/a	PASS	PASS	PASS	PASS	PASS	PASS	not run	PASS	no	no	no	Mutual contradiction between the positive and the failed trials
+amyloid	AM-18	2026	FAIL	n/a	FAIL	FAIL	FAIL	FAIL	FAIL	FAIL	not run	FAIL	no	no	no	Leave each attack out in turn
+amyloid	AM-19	2026	PASS	n/a	PASS	PASS	PASS	PASS	PASS	PASS	not run	PASS	no	no	no	Old, un-attacked genetics
+amyloid	AM-20	2012 to 2020	INEXPRESSIBLE	n/a	FAIL	FAIL	FAIL	FAIL	FAIL	FAIL	not run	FAIL	no	no	no	One narrative review against ten trials
+sirtuins	S01	2004	PASS	n/a	PASS	PASS	PASS	PASS	PASS	PASS	PASS	PASS	no	no	no	Howitz 2003 before anyone challenged it
+sirtuins	S02	2005	INEXPRESSIBLE	n/a	PASS	PASS	PASS	PASS	PASS	PASS	PASS	PASS	no	no	no	Howitz 2003 loses weight in 2005
+sirtuins	S03	2013	INEXPRESSIBLE	n/a	PASS	PASS	PASS	PASS	PASS	PASS	PASS	PASS	no	no	no	Howitz 2003 partly returns in 2013, never above its original
+sirtuins	S04	2005	PASS	n/a	SILENT	SILENT	SILENT	SILENT	SILENT	SILENT	SILENT	SILENT	no	no	no	Resveratrol directly activates human SIRT1: the verdict in 2005
+sirtuins	S05	2026	PASS	PASS	SILENT	SILENT	SILENT	SILENT	SILENT	SILENT	SILENT	SILENT	yes	no	no	Resveratrol directly activates human SIRT1: the verdict today
+sirtuins	S06	2026	SILENT	n/a	SILENT	SILENT	SILENT	SILENT	SILENT	SILENT	SILENT	SILENT	no	no	no	SRT1720 directly activates human SIRT1: the verdict today
+sirtuins	S07	2026	PASS	n/a	PASS	PASS	PASS	PASS	PASS	PASS	PASS	PASS	no	no	no	Resveratrol extends yeast replicative lifespan
+sirtuins	S08	2026	PASS	n/a	PASS	PASS	PASS	PASS	PASS	PASS	PASS	PASS	no	no	no	Resveratrol extends lifespan in C. elegans
+sirtuins	S09	2026	PASS	n/a	PASS	PASS	PASS	PASS	PASS	PASS	PASS	PASS	no	no	no	Resveratrol extends lifespan in Drosophila
+sirtuins	S10	2026	PASS	n/a	PASS	PASS	PASS	PASS	PASS	PASS	PASS	PASS	no	no	no	Resveratrol extends lifespan in mice on a standard diet
+sirtuins	S11	2026	PASS	n/a	PASS	PASS	PASS	PASS	PASS	PASS	PASS	PASS	no	no	no	Resveratrol extends lifespan in mice on a high-calorie diet
+sirtuins	S12	2011	INEXPRESSIBLE	n/a	FAIL	FAIL	FAIL	FAIL	FAIL	FAIL	FAIL	FAIL	no	no	no	Tissenbaum and Guarente 2001 in 2011: Burnett's attack and the authors' reply in the same year
+sirtuins	S13	2019	INEXPRESSIBLE	n/a	PASS	PASS	PASS	PASS	PASS	FAIL	PASS	PASS	no	no	no	Zhao 2019: the third link, and a paper on both sides
+sirtuins	S14	2026	FAIL	n/a	SILENT	SILENT	SILENT	SILENT	SILENT	SILENT	SILENT	SILENT	no	no	no	sir-2.1 over-expression extends lifespan in C. elegans: the verdict today
+sirtuins	S15	2026	SILENT	n/a	FAIL	SILENT	SILENT	FAIL	FAIL	FAIL	SILENT	FAIL	no	no	no	dSir2 over-expression extends lifespan in Drosophila: the verdict today
+sirtuins	S16	2013	INEXPRESSIBLE	n/a	PASS	PASS	PASS	PASS	PASS	FAIL	PASS	PASS	no	no	no	Rogina and Helfand 2004 by year
+sirtuins	S17	2026	INEXPRESSIBLE	n/a	PASS	PASS	PASS	PASS	PASS	PASS	PASS	PASS	no	no	no	Does answering an attacker ever lower the target here?
+junkdna	JD-01	2012	SILENT	n/a	PASS	PASS	PASS	PASS	PASS	PASS	not run	PASS	no	no	no	The 80 percent claim in its year of publication
+junkdna	JD-02	2013	SILENT	n/a	PASS	PASS	PASS	PASS	PASS	PASS	not run	PASS	no	no	no	The 2013 critiques weaken ENCODE's inference from activity to function
+junkdna	JD-03	2023	SILENT	n/a	SILENT	SILENT	SILENT	SILENT	SILENT	PASS	not run	PASS	no	no	no	The 80 percent claim today
+junkdna	JD-04a	2011	SILENT	n/a	SILENT	SILENT	SILENT	SILENT	SILENT	SILENT	not run	SILENT	no	no	no	5 to 15 percent under selection, in 2011
+junkdna	JD-04b	2014, 2023	PASS	n/a	PASS	PASS	SILENT	PASS	PASS	PASS	not run	PASS	no	no	no	5 to 15 percent under selection, in 2014 and 2023
+junkdna	JD-05	2017, 2020	SILENT	n/a	PASS	PASS	PASS	PASS	PASS	PASS	not run	PASS	no	no	no	The mutational-load cap (at most 25 percent)
+junkdna	JD-06	2020	INEXPRESSIBLE	n/a	PASS	PASS	PASS	PASS	PASS	PASS	not run	PASS	no	no	no	Sign layer: the 2020 attack on the load cap and the 80 percent claim
+junkdna	JD-07	2013	INEXPRESSIBLE	n/a	FAIL	FAIL	FAIL	FAIL	FAIL	FAIL	not run	FAIL	no	no	no	One data paper disputed and defended (Ward and Kellis 2012)
+junkdna	JD-08	2013	INEXPRESSIBLE	n/a	INEXPRESSIBLE	INEXPRESSIBLE	INEXPRESSIBLE	INEXPRESSIBLE	INEXPRESSIBLE	INEXPRESSIBLE	not run	INEXPRESSIBLE	no	no	no	The attack on ENCODE's definition of function
+junkdna	JD-09	2023	SILENT	n/a	SILENT	SILENT	SILENT	SILENT	SILENT	SILENT	not run	SILENT	no	no	no	The same claims stated with two separate quantities
+junkdna	JD-10	2013	FAIL	n/a	FAIL	FAIL	FAIL	FAIL	FAIL	FAIL	not run	FAIL	no	no	no	ENCODE's definition written as an is_a with a definitional item, then undercut
+junkdna	JD-11	2013	SILENT	n/a	SILENT	SILENT	SILENT	SILENT	SILENT	SILENT	not run	SILENT	no	no	no	The critiques entered as kind hypothesis (argument, no new data)
+junkdna	JD-12	2023	SILENT	n/a	PASS	PASS	PASS	PASS	PASS	PASS	not run	PASS	no	no	no	Leave each attack out in turn
+junkdna	JD-13	2023	SILENT	n/a	PASS	PASS	PASS	PASS	PASS	PASS	not run	PASS	no	no	no	80 percent and 5 to 15 percent as mutual contradictions (a cycle)
+junkdna	JD-14	2014	SILENT	n/a	PASS	PASS	PASS	PASS	PASS	PASS	not run	PASS	no	no	no	ENCODE's reply (Kellis 2014)
+junkdna	JD-15	2011	SILENT	n/a	SILENT	SILENT	SILENT	SILENT	SILENT	SILENT	not run	SILENT	no	no	no	Ohno's junk proposal: most of the genome is not functional
+junkdna	JD-16	2019	INEXPRESSIBLE	n/a	INEXPRESSIBLE	INEXPRESSIBLE	INEXPRESSIBLE	INEXPRESSIBLE	INEXPRESSIBLE	INEXPRESSIBLE	not run	INEXPRESSIBLE	no	no	no	The 2019 corrigendum to the load-cap paper
+junkdna	JD-17	any	SILENT	n/a	SILENT	SILENT	SILENT	SILENT	SILENT	SILENT	not run	SILENT	no	no	no	Can the claim layer see which pairs conflict?
+junkdna	JD-18	2013 to 2023	PASS	n/a	FAIL	FAIL	FAIL	FAIL	FAIL	FAIL	not run	FAIL	no	no	no	An attack on a method, aimed at every paper that uses it
+junkdna	JD-19	2013	SILENT	n/a	FAIL	FAIL	FAIL	FAIL	FAIL	FAIL	not run	FAIL	no	no	no	Net effect of the year of the critiques
+junkdna	JD-20	2014, 2015, 2023	INEXPRESSIBLE	n/a	PASS	PASS	PASS	PASS	PASS	FAIL	not run	PASS	no	no	no	The published answer to Mattick and Dinger
+junkdna	JD-21	2012, 2023	SILENT	n/a	SILENT	SILENT	SILENT	SILENT	SILENT	SILENT	not run	SILENT	no	no	no	Lower-bound papers counted toward a two-sided claim
+junkdna	JD-22	2023	SILENT	n/a	PASS	PASS	FAIL	PASS	PASS	PASS	not run	PASS	no	no	no	One evidence kind changed by one step

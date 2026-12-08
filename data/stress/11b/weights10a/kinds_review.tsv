@@ -1,0 +1,37 @@
+attack_id	kind_in_table	kind_at_review	agree	what_was_read_at_review	verdicts_changed_if_turned	note
+redfield/ws	method	method	yes	abstract of PMID 21622706	none (it weighs 0)	names contaminating phosphate and omitted purification steps
+basturea/ws	reidentify	reidentify	yes	abstract of PMID 22798070	none	'an alternative explanation for these observations', reproduced in E. coli. It re-explains the growth, not the DNA measurement, so under S2 it counts against a claim about DNA that it did not test
+reaves-erb>gfaj	contradiction	contradiction	yes	abstracts of PMID 22773140 and 22773139	not turned	the aim decides the kind
+thorp/ws	retraction	retraction	yes	record type 'Retraction Notice' and the link 'Retraction of' to the target, both present; no abstract	not turned	
+reaves-erb/ws	nonreplication	nonreplication	yes	abstract of PMID 22773140	not turned (variant worlds only)	the growth and the DNA measurement repeated on the same strain, with the opposite result
+histories/painter	method	method	yes	abstract of PMID 16463025; title of PMID 4618149; full text of PMID 25810762 (PMC4373004)	none	Harper: 'multiple technological advances' and 'the power of previously accepted conclusions'. The sentence program 11 quotes from Ferguson-Smith 2015 is in the full text, not in the abstract
+1956/painter	nonreplication	not derivable from the attacking papers	cannot tell	no abstract for PMID 13378517; Tjio and Levan 1956 is not on Europe PMC. Read instead: the full text of Ferguson-Smith 2015 (PMC4373004)	O02u (S2, all): PASS becomes SILENT	Second hand: Tjio and Levan got 46 'by using cell cultures and colchicine', hypotonic treatment and squashes; Ford and Hamerton 'confirmed' it 'in human meiotic chromosomes'. That is a contrary count by a new technique, so it does count against 48; it is not shown to be a DIRECT repeat of Painter's count. 'reidentify' would act the same. Left as entered
+46>48	contradiction	contradiction	yes	as 1956/painter	not turned	the aim decides the kind
+48>46	contradiction	contradiction	yes	no paper	not turned	the aim decides the kind
+notice/a	retraction	retraction	yes	record type 'Retraction Notice' and the link 'Retraction of' to the target, both present; no abstract	not turned	
+notice/b	retraction	retraction	yes	record type 'Retraction Notice' and the link 'Retraction of' to the target, both present; no abstract	not turned	
+konno/a	reidentify	reidentify	yes	title of PMID 26399834 and its links 'Comment on 24476887' and 'Comment on 24476891'; no abstract	R01 (S2, all): PASS becomes SILENT	the title states what the cells were. The first version did not list this kind as doubtful
+konno/b	reidentify	reidentify	yes	as konno/a	as konno/a	
+kennedy/2004	retraction	retraction	yes	record type 'Retraction Notice' and the link 'Retraction of' to the target, both present; no abstract	not turned	one notice, two links
+kennedy/2005	retraction	retraction	yes	record type 'Retraction Notice' and the link 'Retraction of' to the target, both present; no abstract	not turned	
+kim/2004	reidentify	reidentify	yes	abstract of PMID 18371368	none	a re-identification of one cell line. Under S2 it counts against human SCNT itself, which the paper does not dispute
+notice/22955965	retraction	retraction	yes	record type 'Retraction Notice' and the link 'Retraction of' to the target, both present; no abstract	not turned	
+notice/23281411	retraction	retraction	yes	record type 'Retraction Notice' and the link 'Retraction of' to the target, both present; no abstract	not turned	
+notice/18202313	retraction	retraction	yes	record type 'Retraction Notice' and the link 'Retraction of' to the target, both present; no abstract	not turned	
+notice/20522802	retraction	retraction	yes	record type 'Retraction Notice' and the link 'Retraction of' to the target, both present; no abstract	not turned	
+notice/21088285	retraction	retraction	yes	record type 'Retraction Notice' and the link 'Retraction of' to the target, both present; no abstract	not turned	
+notice/21403094	retraction	retraction	yes	record type 'Retraction Notice' and the link 'Retraction of' to the target, both present; no abstract	not turned	
+notice/21546606	retraction	retraction	yes	record type 'Retraction Notice' and the link 'Retraction of' to the target, both present; no abstract	not turned	
+notice/22275487	retraction	retraction	yes	record type 'Retraction Notice' and the link 'Retraction of' to the target, both present; no abstract	not turned	
+notice/22851539	retraction	retraction	yes	record type 'Retraction Notice' and the link 'Retraction of' to the target, both present; no abstract	not turned	
+murch/wakefield	retraction	retraction	yes	record type 'Comment; Journal Article; Retraction Notice', the link 'Retraction of 9500320', and the title 'Retraction of an interpretation'; no abstract	none	a partial retraction
+lancet/wakefield	retraction	retraction	yes	record type 'Retraction Notice' and the link 'Retraction of' to the target, both present; no abstract	not turned	
+fluor/howitz	reidentify	reidentify	yes	abstracts of PMID 15684413, 15749705 and 20061378	none	all three reproduce the activation and tie it to the fluorophore on the substrate
+hubbard/fluor	reply	reply	yes	abstract of PMID 23471411	not turned	the aim decides the kind; the abstract does not name the fluorophore papers
+fluor>resv	contradiction	contradiction	yes	abstract of PMID 20061378	not turned	the aim decides the kind
+fluor05/howitz	reidentify	reidentify	yes	abstracts of PMID 15684413 and 15749705	R05s (S2, all): SILENT becomes PASS	as fluor/howitz
+pacholec>resv	contradiction	contradiction	yes	abstract of PMID 20061378	not turned	the aim decides the kind
+hubbard/pacholec	reply	reply	yes	abstract of PMID 23471411	not turned	the aim decides the kind
+racker74/int65	method	method	yes	title of PMID 4272126; no abstract	none	no kind is justified by the paper; method adds nothing
+chemiosmotic/int65	method	method	yes	no paper	not turned (variant world only)	as racker74/int65
+notice/0 to notice/24	retraction	retraction	yes	SYNTHETIC	not turned	

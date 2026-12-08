@@ -1,0 +1,20 @@
+id	baseline_mark_program11	pred_S1	pred_S2	pred_S3	pred_S4	pred_all	reasoning
+B02	PASS	PASS	PASS	PASS	PASS	PASS	No attack with weight is published by 2011, so no rule can act. The paper keeps 1/2: unsupported.
+R02a	SILENT	SILENT	SILENT	SILENT	SILENT	SILENT	S2: Basturea (re-identify, strength 1/2) adds one count against: 1/13 for, 9/13 = 0.692 against. Refuted needs 4 counts against and the record has 3. S3: the notice is from 2025. No reply, no disputed attacker: S1 and S4 do nothing.
+R02b	SILENT	SILENT	SILENT	SILENT	SILENT	SILENT	S2: 57/77 = 0.740 against. S3: the paper keeps 1/4000, disbelief 0.6667 (the end year's number). All on: about 0.750. Still 3 counts against where 4 are needed.
+R01	SILENT	SILENT	PASS	SILENT	SILENT	PASS	S2: Konno (re-identify, strength 1/2) counts once against STAP: 5 counts against, 465/572 = 0.813, REFUTED. S3 alone: 4 counts against and a residue above 0 gives 0.7999, just short. All on: about 0.833.
+R03	PASS	PASS	PASS	PASS	PASS	PASS	Unsupported under every rule. S2 adds disbelief from Kim 2007 (about 0.46) but belief stays under 1/4, so no verdict changes.
+R04	SILENT	SILENT	SILENT	SILENT	SILENT	SILENT	Three in-vitro papers give 3/4 whatever happens to Hwang's. S2 makes it worse: Kim 2007 now counts against human SCNT itself, belief about 0.61, disbelief about 0.19. Still no verdict.
+D01	FAIL	FAIL	FAIL	FAIL	FAIL	FAIL	No re-identification in the record, so S2 does nothing. S3: nine papers keep 1/1000 each; Beltrami 2003 against van Berlo 2014 is about 0.41 each way, contested, as the end year.
+D06	FAIL	FAIL	FAIL	FAIL	FAIL	FAIL	No attack is published by 2002: today's core, contested.
+D06x	PASS	PASS	PASS	PASS	PASS	PASS	Refuted by the Cochrane review under every rule; S3 only lowers the residue.
+D05	PASS	PASS	PASS	PASS	PASS	PASS	Refuted under every rule.
+O01	FAIL	FAIL	FAIL	FAIL	FAIL	FAIL	The histories date from 1974, so in 1960 no rule can act: contested and contested, as today.
+O01u	SILENT	SILENT	SILENT	SILENT	SILENT	SILENT	S2: the 1956 papers (failed replication) now count against 48: 1/16 for, 5/8 against. Not refuted, and 46 stays at 2/3 on its own two counts. Both unsupported.
+O02	PASS	PASS	PASS	PASS	PASS	PASS	The rivalry already refutes 48. The histories are method, so S2 adds nothing; if they were re-identify it would still pass.
+O02u	SILENT	SILENT	PASS	SILENT	SILENT	PASS	S2: the 46 statement (belief 14/15 in 2013) counts once against 48: about 0.93 against, REFUTED; 46 established. The fair case of 10a is recovered without the rivalry.
+O03	SILENT	SILENT	SILENT	SILENT	SILENT	SILENT	The attacked item is a refuting item, and S2 adds only for a supporting item. No notice, no reply, no disputed attacker. 15/19.
+M2	PASS	PASS	PASS	PASS	PASS	PASS	The attack's paper is from 1974; 1965 is today's core under every rule.
+R05	SILENT	SILENT	SILENT	SILENT	SILENT	SILENT	S1: Hubbard's reply adds, so the artefact attack keeps 3/5 (3/8 before) and Howitz falls to 1/5: less restored. S2: 25/113 = 0.221 for, 33/113 = 0.292 against: belief just under 1/4, so not contested. All on: about 0.20 for, 0.32 against. Unsupported.
+R05s	PASS	PASS	SILENT	PASS	PASS	SILENT	LOST UNDER S2. The two 2005 papers (re-identify, strength 2/3) add two counts against: 3/13 = 0.231 for, 15/26 = 0.577 against. Belief drops under 1/4, so contested becomes unsupported.
+S01	FAIL	FAIL	FAIL	PASS	FAIL	PASS	S3: 25 residues of 7/10000 give belief about 0.017: unsupported, which is right. Without S3: established at 0.802.

@@ -1,0 +1,55 @@
+kind_turned	config	verdicts_changed	id	verdict_as_classified	verdict_kind_turned	mark_as_classified	mark_kind_turned
+basturea/ws as method	baseline	0					
+basturea/ws as method	S1	0					
+basturea/ws as method	S2	0					
+basturea/ws as method	S3	0					
+basturea/ws as method	S4	0					
+basturea/ws as method	all	0					
+histories/painter as reidentify	baseline	0					
+histories/painter as reidentify	S1	0					
+histories/painter as reidentify	S2	0					
+histories/painter as reidentify	S3	0					
+histories/painter as reidentify	S4	0					
+histories/painter as reidentify	all	0					
+1956/painter as method	baseline	0					
+1956/painter as method	S1	0					
+1956/painter as method	S2	1	O02u	established ; refuted	established ; unsupported	PASS	SILENT
+1956/painter as method	S3	0					
+1956/painter as method	S4	0					
+1956/painter as method	all	1	O02u	established ; refuted	established ; unsupported	PASS	SILENT
+konno/a and konno/b as method	baseline	0					
+konno/a and konno/b as method	S1	0					
+konno/a and konno/b as method	S2	1	R01	refuted	unsupported	PASS	SILENT
+konno/a and konno/b as method	S3	0					
+konno/a and konno/b as method	S4	0					
+konno/a and konno/b as method	all	1	R01	refuted	unsupported	PASS	SILENT
+kim/2004 as method	baseline	0					
+kim/2004 as method	S1	0					
+kim/2004 as method	S2	0					
+kim/2004 as method	S3	0					
+kim/2004 as method	S4	0					
+kim/2004 as method	all	0					
+fluor/howitz as method	baseline	0					
+fluor/howitz as method	S1	0					
+fluor/howitz as method	S2	0					
+fluor/howitz as method	S3	0					
+fluor/howitz as method	S4	0					
+fluor/howitz as method	all	0					
+fluor05/howitz as method	baseline	0					
+fluor05/howitz as method	S1	0					
+fluor05/howitz as method	S2	1	R05s	unsupported	contested	SILENT	PASS
+fluor05/howitz as method	S3	0					
+fluor05/howitz as method	S4	0					
+fluor05/howitz as method	all	1	R05s	unsupported	contested	SILENT	PASS
+racker74/int65 as reidentify	baseline	0					
+racker74/int65 as reidentify	S1	0					
+racker74/int65 as reidentify	S2	0					
+racker74/int65 as reidentify	S3	0					
+racker74/int65 as reidentify	S4	0					
+racker74/int65 as reidentify	all	0					
+murch/wakefield as method	baseline	0					
+murch/wakefield as method	S1	0					
+murch/wakefield as method	S2	0					
+murch/wakefield as method	S3	0					
+murch/wakefield as method	S4	0					
+murch/wakefield as method	all	0					
