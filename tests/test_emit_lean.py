@@ -84,3 +84,12 @@ def test_ident_and_escaping():
     assert lean_str('a\\b "c"') == '"a\\\\b \\"c\\""'
     capped = lean_str("x" * 400, 300)
     assert len(capped) == 302 and capped.endswith('…"')
+
+
+def test_one_paper_both_polarities_keeps_both():
+    # As Statement.distinctEvidence: one item per (PMID, polarity), so a paper that both supports
+    # and refutes the statement keeps its refutation whatever the order of entry.
+    for order in (("supports", "refutes"), ("refutes", "supports")):
+        group = [stmt(5, 2024, f"{p} quote", GLP1R, "increases_activity", polarity=p) for p in order]
+        source, _ = emit(group, date(2026, 12, 9))
+        assert "polarity := .supports" in source and "polarity := .refutes" in source

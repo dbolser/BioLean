@@ -326,7 +326,7 @@ theorem R01b_A2_0_1958_num : nums a2r_R01b_0 1958 = [((0 : ℚ), (0 : ℚ)), ((0
 
 /-! ## R01c. Meselson and Stahl 1958 as two findings: one PMID with opposite bearing on 'dispersive'
 
-Probes: evidence identity: the PMID rule keeps the first item of a paper, whatever its polarity.
+Probes: evidence identity: one PMID with opposite polarities (until 2026-12-09 the first item won; now one item per PMID and polarity).
 Expected (checked source): 1958: conservative refuted/unsupported.
 Source: Meselson & Stahl 1958 (PMID 16590258): generation 1 rules out conservative; generation 2 rules out dispersive. -/
 
@@ -379,19 +379,18 @@ def a2_R01c_0_2 : Statement where
 /-- A2 (best curation today): frame 0 translated by the once rule. -/
 def a2r_R01c_0 : Rivalry := ⟨[a2_R01c_0_0, a2_R01c_0_1, a2_R01c_0_2], by decide⟩
 
-theorem R01c_gen1_first_1958 : (s_R01c_gen1_first_0.opinionAt 1958).verdict = .unsupported := by decide +kernel
-theorem R01c_gen2_first_1958 : (s_R01c_gen2_first_0.opinionAt 1958).verdict = .unsupported := by decide +kernel
-theorem R01c_both_findings_1958 : (r_R01c_both_findings.asOf 1958).verdicts = [("semi", .contested), ("conservative", .refuted), ("dispersive", .contested)] := by decide +kernel
+theorem R01c_gen1_first_1958 : (s_R01c_gen1_first_0.opinionAt 1958).verdict = .contested := by decide +kernel
+theorem R01c_gen2_first_1958 : (s_R01c_gen2_first_0.opinionAt 1958).verdict = .contested := by decide +kernel
+theorem R01c_both_findings_1958 : (r_R01c_both_findings.asOf 1958).verdicts = [("semi", .unsupported), ("conservative", .refuted), ("dispersive", .contested)] := by decide +kernel
 theorem R01c_A2_0_1958 : (a2r_R01c_0.asOf 1958).verdicts = [("semi", .unsupported), ("conservative", .refuted), ("dispersive", .unsupported)] := by decide +kernel
-theorem R01c_gen1_first_1958_num : snums s_R01c_gen1_first_0 1958 = [((7/10 : ℚ), (0 : ℚ))] := by decide +kernel
-theorem R01c_gen2_first_1958_num : snums s_R01c_gen2_first_0 1958 = [((0 : ℚ), (7/10 : ℚ))] := by decide +kernel
-theorem R01c_both_findings_1958_num : nums r_R01c_both_findings 1958 = [((7/17 : ℚ), (7/17 : ℚ)), ((0 : ℚ), (7/8 : ℚ)), ((7/17 : ℚ), (7/17 : ℚ))] := by decide +kernel
+theorem R01c_gen1_first_1958_num : snums s_R01c_gen1_first_0 1958 = [((7/17 : ℚ), (7/17 : ℚ))] := by decide +kernel
+theorem R01c_gen2_first_1958_num : snums s_R01c_gen2_first_0 1958 = [((7/17 : ℚ), (7/17 : ℚ))] := by decide +kernel
+theorem R01c_both_findings_1958_num : nums r_R01c_both_findings 1958 = [((70/121 : ℚ), (21/121 : ℚ)), ((0 : ℚ), (161/191 : ℚ)), ((7/24 : ℚ), (7/12 : ℚ))] := by decide +kernel
 theorem R01c_A2_0_1958_num : nums a2r_R01c_0 1958 = [((7/10 : ℚ), (0 : ℚ)), ((0 : ℚ), (14/17 : ℚ)), ((0 : ℚ), (7/10 : ℚ))] := by decide +kernel
-/-- The PMID rule keeps the first item of a paper: the order of entry decides whether "dispersive"
-is supported (generation 1 first) or refuted (generation 2 first). -/
-theorem R01c_order_decides : (s_R01c_gen1_first_0.opinionAt 1958).belief = 7/10 ∧
-    (s_R01c_gen1_first_0.opinionAt 1958).disbelief = 0 ∧ (s_R01c_gen2_first_0.opinionAt 1958).belief = 0 ∧
-    (s_R01c_gen2_first_0.opinionAt 1958).disbelief = 7/10 := by decide +kernel
+/-- Until 2026-12-09 the PMID rule kept the first item of a paper, so the order of entry decided whether
+"dispersive" was supported (generation 1 first) or refuted (generation 2 first). It now keeps one item per
+PMID and polarity: both orders keep both findings and agree. -/
+theorem R01c_order_agrees : snums s_R01c_gen1_first_0 1958 = snums s_R01c_gen2_first_0 1958 := by decide +kernel
 
 /-! ## R02a. DNA against protein as the genetic material (Avery 1944, Hershey-Chase 1952)
 

@@ -576,7 +576,9 @@ theorem World.state_eq_tag [EvidenceModel] (w : World) (y n : Nat) :
 theorem mem_distinctEvidence {s : Statement} {e : Evidence} (h : e ∈ s.distinctEvidence) :
     e ∈ s.evidence := by
   have key : ∀ (l acc : List Evidence),
-      e ∈ l.foldl (fun acc e => if e.pmid != 0 && acc.any (·.pmid == e.pmid) then acc else acc ++ [e]) acc →
+      e ∈ l.foldl (fun acc e =>
+          if e.pmid != 0 && acc.any (fun a => a.pmid == e.pmid && a.polarity == e.polarity) then acc
+          else acc ++ [e]) acc →
         e ∈ acc ∨ e ∈ l := by
     intro l
     induction l with

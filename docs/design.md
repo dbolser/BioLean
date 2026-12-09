@@ -92,7 +92,7 @@ statements and 17 PMIDs; the sitagliptin verdict on 5 statements and 28 PMIDs.
 ## 5. Known gaps, in order of importance
 
 1. **Independence.** Fusion assumes independent evidence. Papers cite each other and
-   reviews repeat trials. Repeated PMIDs are now dropped within a statement, and
+   reviews repeat trials. Repeated PMIDs of one polarity are now dropped within a statement, and
    `report` warns when a derivation uses one statement twice. Nothing yet discounts a
    review that restates a trial already counted. INDRA hit the same wall.
 2. **Reading reliability versus consensus.** One number per evidence kind mixes "how

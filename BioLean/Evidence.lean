@@ -103,13 +103,17 @@ end Evidence
 
 namespace Statement
 
-/-- The evidence with repeated PMIDs removed: one paper is one piece of evidence. PMID 0 marks
-non-paper evidence (textbooks, ontology axioms) and is never deduplicated. -/
+/-- The evidence with repeated PMIDs removed: one paper is one piece of evidence per polarity. A paper
+that both supports and refutes the statement keeps one item of each, so the result does not depend on
+the order of entry (fixed 2026-12-09; before, the first item won). PMID 0 marks non-paper evidence
+(textbooks, ontology axioms) and is never deduplicated. -/
 def distinctEvidence (s : Statement) : List Evidence :=
-  (s.evidence.foldl (fun acc e => if e.pmid != 0 && acc.any (·.pmid == e.pmid) then acc else acc ++ [e]) [])
+  (s.evidence.foldl (fun acc e =>
+    if e.pmid != 0 && acc.any (fun a => a.pmid == e.pmid && a.polarity == e.polarity) then acc
+    else acc ++ [e]) [])
 
 /-- Fuse the evidence for a statement into one opinion. Fusion assumes the items are
-independent, so repeated PMIDs are dropped first. Shared findings cited by several
+independent, so repeated PMIDs of one polarity are dropped first. Shared findings cited by several
 papers are still over-counted; see `docs/design.md`. -/
 def opinion [EvidenceModel] (s : Statement) : Opinion :=
   s.distinctEvidence.foldl (fun acc e => acc.fuse e.opinion) Opinion.vacuous

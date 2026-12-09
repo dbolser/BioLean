@@ -56,7 +56,7 @@ def verdict(o, th=TH, tau=TAU):
 def distinct(items):
     out = []
     for e in items:
-        if e["pmid"] != 0 and any(x["pmid"] == e["pmid"] for x in out):
+        if e["pmid"] != 0 and any(x["pmid"] == e["pmid"] and x["pol"] == e["pol"] for x in out):
             continue
         out.append(e)
     return out

@@ -1066,9 +1066,11 @@ theorem gfaj_contested : gfaj.opinion.verdict = .contested := by decide +kernel
 -- Three sentences of one book on three statements: no shared-axiom warning, because
 -- `sharedAxioms` compares statement ids, not sources (D08).
 #guard chrom46x3.sharedAxioms.isEmpty && chrom46x3.axioms.length == 3
--- `distinctEvidence` keeps the first item of a repeated PMID, so order decides (D09).
-#guard (samePmidSR.opinion.belief, samePmidSR.opinion.disbelief) == (17 / 20, 0) &&
-  (samePmidRS.opinion.belief, samePmidRS.opinion.disbelief) == (0, 17 / 20)
+-- D09. Until 2026-12-09 `distinctEvidence` kept the first item of a repeated PMID, so the order of
+-- entry decided: (17/20, 0) one way, (0, 17/20) the other. It now keeps one item per PMID and
+-- polarity, so both orders keep both items and agree.
+#guard (samePmidSR.opinion.belief, samePmidSR.opinion.disbelief) == (17 / 37, 17 / 37) &&
+  (samePmidRS.opinion.belief, samePmidRS.opinion.disbelief) == (17 / 37, 17 / 37)
 -- Averaging fusion is idempotent: 38 rows of one pipeline weigh as one row (option D).
 #guard sameOp (litOf { key := some curatedKey } { giardiaMito with evidence := giardiaRows.take 38 }) (ofCounts 8 0)
 -- Option F on one item: an RCT read by a text-miner of precision 3/5 (L01).
@@ -1135,11 +1137,11 @@ def mmrImportE : Statement := { mmrS with evidence := prep { dropPooled := true 
 -- The CAL cases test a scheme against the data it was fitted to (I against Ioannidis 2005, M
 -- against Errington 2021). Tallies without CAL01 to CAL03 (48 cases):
 def noCal (S : Scheme) : Nat × Nat × Nat × Nat := tallyOf ((results S).filter fun r => !r.id.startsWith "CAL")
-#guard noCal core == (18, 20, 5, 5)
-#guard noCal schH == (19, 17, 8, 4)
-#guard noCal schHI == (21, 14, 9, 4)
-#guard noCal schHIN == (22, 14, 8, 4)
-#guard noCal calIo == (20, 16, 7, 5)
+#guard noCal core == (19, 19, 5, 5)
+#guard noCal schH == (20, 16, 8, 4)
+#guard noCal schHI == (22, 13, 9, 4)
+#guard noCal schHIN == (23, 13, 8, 4)
+#guard noCal calIo == (21, 15, 7, 5)
 
 -- T04 fails for a reason weights cannot see (the universal is false as written). A true sentence
 -- alone ("Human somatic cells have 46 chromosomes", m45455-17) is established today; the changes
@@ -1174,7 +1176,7 @@ end review
 #guard pin core case_D06 "b=0.250 d=0.500 contested" .fail
 #guard pin core case_D07 "b=0.866 d=0.000 established" .pass
 #guard pin core case_D08 "b=0.923 d=0.000 established" .pass
-#guard pin core case_D09 "same opinion in either order: no" .fail
+#guard pin core case_D09 "same opinion in either order: yes" .pass
 #guard pin core case_D10 "two copies weigh as one: yes" .pass
 #guard pin core case_R01 "b=0.608 d=0.260 contested" .fail
 #guard pin core case_R02 "b=0.250 d=0.500 contested" .fail
@@ -1236,136 +1238,136 @@ end review
 
 /-! ### Every scheme: mark string (one letter per case, in `cases` order), observed values that
 differ from the core's, example-check flips, and exit-test wordings A and B -/
--- core: PASS 19, FAIL 22, SILENT 5, INEXPRESSIBLE 5
-#guard pinScheme core "PPFPPFFSFFFFPPFFPFPFPPFPFFISPFFPPFFIPSSFFFPIFPSIPIP"
+-- core: PASS 20, FAIL 21, SILENT 5, INEXPRESSIBLE 5
+#guard pinScheme core "PPFPPFFSFFFFPPFFPFPFPPPPFFISPFFPPFFIPSSFFFPIFPSIPIP"
   []
   [] false false
--- B1 ECO and design remap: PASS 19, FAIL 21, SILENT 7, INEXPRESSIBLE 4
-#guard pinScheme schB1 "PPFPPFSSFFFFPPFFPFSFPPFPFFISPFFPPFFIPSSFFFPPFPSIPIP"
+-- B1 ECO and design remap: PASS 20, FAIL 20, SILENT 7, INEXPRESSIBLE 4
+#guard pinScheme schB1 "PPFPPFSSFFFFPPFFPFSFPPPPFFISPFFPPFFIPSSFFFPPFPSIPIP"
   [("W01", "b=0.800 d=0.000 established"), ("W02", "b=0.217 d=0.739 unsupported"), ("D05", "b=0.166 d=0.666 unsupported"), ("A03", "b=0.470 d=0.449 contested"), ("C01", "b=0.955 d=0.000 established"), ("C02", "b=0.914 d=0.042 established"), ("C04", "IEA and EXP weigh differently: yes")]
   [] true false
--- C1 GRADE-like cap, whole statement: PASS 17, FAIL 17, SILENT 12, INEXPRESSIBLE 5
-#guard pinScheme schC1 "PPFSPPFSFFFFPSFPPFSSPPFPFFISPFFPPPFISSSFFFPISSSIPIP"
+-- C1 GRADE-like cap, whole statement: PASS 18, FAIL 16, SILENT 12, INEXPRESSIBLE 5
+#guard pinScheme schC1 "PPFSPPFSFFFFPSFPPFSSPPPPFFISPFFPPPFISSSFFFPISSSIPIP"
   [("K03", "b=0.335 d=0.421 contested"), ("K04", "b=0.772 d=0.161 unsupported"), ("W01", "b=0.461 d=0.000 unsupported"), ("W09", "b=0.454 d=0.000 unsupported"), ("D02", "b=0.400 d=0.000 unsupported"), ("D05", "b=0.035 d=0.428 unsupported"), ("D06", "b=0.125 d=0.250 unsupported"), ("A02", "b=0.637 d=0.000 unsupported"), ("T01", "b=0.428 d=0.000 unsupported"), ("T02", "b=0.375 d=0.062 unsupported"), ("T03", "b=0.380 d=0.080 unsupported"), ("O01", "b=0.304 d=0.086 unsupported ; b=0.086 d=0.304 unsupported"), ("O02", "b=0.433 d=0.070 unsupported ; b=0.070 d=0.433 unsupported")]
   ["oz.nausea: contested -> unsupported", "oz.nausea sign: - -> +"] false false
--- C2 GRADE-like cap, clinical part of effect claims: PASS 20, FAIL 18, SILENT 8, INEXPRESSIBLE 5
-#guard pinScheme schC2 "PPFPPPFSFFFFPSFPPFSSPPFPFFISPFFPPPFIPSSFFFPIFPSIPIP"
+-- C2 GRADE-like cap, clinical part of effect claims: PASS 21, FAIL 17, SILENT 8, INEXPRESSIBLE 5
+#guard pinScheme schC2 "PPFPPPFSFFFFPSFPPFSSPPPPFFISPFFPPPFIPSSFFFPIFPSIPIP"
   [("K03", "b=0.437 d=0.499 contested"), ("W01", "b=0.461 d=0.000 unsupported"), ("W09", "b=0.454 d=0.000 unsupported"), ("D02", "b=0.400 d=0.000 unsupported"), ("D05", "b=0.035 d=0.428 unsupported"), ("D06", "b=0.125 d=0.250 unsupported"), ("A02", "b=0.637 d=0.000 unsupported")]
   [] true false
--- D curated groups: PASS 18, FAIL 22, SILENT 6, INEXPRESSIBLE 5
-#guard pinScheme schD "PPFPPFFFFFFFPPFPPFPFPPFPFFISSFFPPFFIPSSFFFPIFSSIPIP"
+-- D curated groups: PASS 19, FAIL 21, SILENT 6, INEXPRESSIBLE 5
+#guard pinScheme schD "PPFPPFFFFFFFPPFPPFPFPPPPFFISSFFPPFFIPSSFFFPIFSSIPIP"
   [("W01", "b=0.909 d=0.000 established"), ("W02", "b=0.447 d=0.507 contested"), ("W03", "b=0.298 d=0.662 contested"), ("W09", "b=0.875 d=0.000 established"), ("D01", "b=0.402 d=0.417 contested"), ("D02", "b=0.500 d=0.000 unsupported"), ("R01", "b=0.437 d=0.375 contested"), ("R05", "b=0.200 d=0.600 unsupported"), ("C01", "b=0.952 d=0.000 established"), ("C02", "b=0.909 d=0.045 established"), ("O02", "b=0.750 d=0.125 unsupported ; b=0.125 d=0.750 unsupported")]
   [] false false
--- D auto groups: PASS 18, FAIL 19, SILENT 9, INEXPRESSIBLE 5
-#guard pinScheme schDauto "PSFPSPPSFFFFPPFPPFPFPPFPFFISSFFPPFFIPSSFFFPIFSSIPIP"
+-- D auto groups: PASS 19, FAIL 18, SILENT 9, INEXPRESSIBLE 5
+#guard pinScheme schDauto "PSFPSPPSFFFFPPFPPFPFPPPPFFISSFFPPFFIPSSFFFPIFSSIPIP"
   [("K02", "b=0.795 d=0.000 unsupported"), ("K03", "b=0.354 d=0.595 contested"), ("K04", "b=0.337 d=0.626 contested"), ("K05", "b=0.789 d=0.035 unsupported ; b=0.095 d=0.809 refuted"), ("W01", "b=0.750 d=0.000 unsupported"), ("W02", "b=0.126 d=0.825 refuted"), ("W03", "b=0.219 d=0.747 unsupported"), ("W09", "b=0.857 d=0.000 established"), ("D01", "b=0.578 d=0.295 contested"), ("D02", "b=0.500 d=0.000 unsupported"), ("D05", "b=0.076 d=0.846 refuted"), ("R01", "b=0.437 d=0.375 contested"), ("R05", "b=0.200 d=0.600 unsupported"), ("T03", "b=0.733 d=0.177 unsupported"), ("C01", "b=0.952 d=0.000 established"), ("C02", "b=0.909 d=0.045 established"), ("O02", "b=0.750 d=0.125 unsupported ; b=0.125 d=0.750 unsupported"), ("O03", "b=0.692 d=0.153 unsupported")]
   ["oz.mechanistic: established -> unsupported", "ch.1974 chemiosmotic: established -> unsupported", "ch.real1974 chemiosmotic: established -> unsupported", "thm oz.mech >= 0.8: true -> false"] true false
--- D curated groups, reviews one source: PASS 16, FAIL 22, SILENT 8, INEXPRESSIBLE 5
-#guard pinScheme schDrev "PSFPPFFFFFFFPPFPPFPFSPFPFFISSFFPPFFIPSSFFFPIFSSIPIP"
+-- D curated groups, reviews one source: PASS 17, FAIL 21, SILENT 8, INEXPRESSIBLE 5
+#guard pinScheme schDrev "PSFPPFFFFFFFPPFPPFPFSPPPFFISSFFPPFFIPSSFFFPIFSSIPIP"
   [("K01", "b=0.966 d=0.000 established"), ("K02", "b=0.722 d=0.000 unsupported"), ("K03", "b=0.350 d=0.598 contested"), ("W01", "b=0.909 d=0.000 established"), ("W02", "b=0.447 d=0.507 contested"), ("W03", "b=0.298 d=0.662 contested"), ("W09", "b=0.875 d=0.000 established"), ("D01", "b=0.534 d=0.325 contested"), ("D02", "b=0.500 d=0.000 unsupported"), ("D07", "b=0.777 d=0.000 unsupported"), ("R01", "b=0.437 d=0.375 contested"), ("R05", "b=0.200 d=0.600 unsupported"), ("C01", "b=0.952 d=0.000 established"), ("C02", "b=0.909 d=0.045 established"), ("O02", "b=0.750 d=0.125 unsupported ; b=0.125 d=0.750 unsupported")]
   ["oz.mechanistic: established -> unsupported", "thm oz.mech >= 0.8: true -> false"] false false
--- E meta replaces its primaries: PASS 19, FAIL 22, SILENT 5, INEXPRESSIBLE 5
-#guard pinScheme schE "PPFPPFFSFFFFPPFFPFPFPPFPFFISPFFPPFFIPSSFFFPIFPSIPIP"
+-- E meta replaces its primaries: PASS 20, FAIL 21, SILENT 5, INEXPRESSIBLE 5
+#guard pinScheme schE "PPFPPFFSFFFFPPFFPFPFPPPPFFISPFFPPFFIPSSFFFPIFPSIPIP"
   [("W01", "b=0.916 d=0.000 established"), ("W02", "b=0.400 d=0.566 contested"), ("D03", "b=0.967 d=0.000 established"), ("D04", "b=0.900 d=0.000 established"), ("D05", "b=0.076 d=0.846 refuted")]
   [] false false
--- F extraction factor: PASS 20, FAIL 22, SILENT 5, INEXPRESSIBLE 4
-#guard pinScheme schF "PPFPPFFSFFFFPPFFPFPFPPFPFFISPFFPPFFIPSSFFFPIFPSIPPP"
+-- F extraction factor: PASS 21, FAIL 21, SILENT 5, INEXPRESSIBLE 4
+#guard pinScheme schF "PPFPPFFSFFFFPPFFPFPFPPPPFFISPFFPPFFIPSSFFFPIFPSIPPP"
   [("L01", "study and extraction are two factors: yes")]
   [] false false
--- G ceilings, INDRA values: PASS 18, FAIL 22, SILENT 6, INEXPRESSIBLE 5
-#guard pinScheme schG "PPFPPFFSFFFFPPFFPFPFPPFPFFISPFFPPFFIPSSFFFSIFPSIPIP"
+-- G ceilings, INDRA values: PASS 19, FAIL 21, SILENT 6, INEXPRESSIBLE 5
+#guard pinScheme schG "PPFPPFFSFFFFPPFFPFPFPPPPFFISPFFPPFFIPSSFFFSIFPSIPIP"
   [("W07", "b=0.770 d=0.000 unsupported ; b=0.947 d=0.000 established"), ("CAL03", "mentions 1-1: 0.285 vs 57/119: yes ; mentions 2-5: 0.555 vs 93/138: yes ; mentions 6-10: 0.731 vs 119/159: yes"), ("C01", "b=0.985 d=0.000 established"), ("C02", "b=0.970 d=0.014 established"), ("C03", "b=0.792 d=0.000 unsupported ; b=0.968 d=0.000 established")]
   [] false false
--- G ceilings, guessed values: PASS 21, FAIL 18, SILENT 7, INEXPRESSIBLE 5
-#guard pinScheme schGguess "PPFPPFFSFFPPPSFPPFPSPPFPFFISPFFPPFFIPSFFFFPISPSIPIP"
+-- G ceilings, guessed values: PASS 22, FAIL 17, SILENT 7, INEXPRESSIBLE 5
+#guard pinScheme schGguess "PPFPPFFSFFPPPSFPPFPSPPPPFFISPFFPPFFIPSFFFFPISPSIPIP"
   [("W01", "b=0.907 d=0.000 established"), ("W02", "b=0.355 d=0.608 contested"), ("W03", "b=0.211 d=0.755 unsupported"), ("W06", "b=0.170 d=0.704 unsupported"), ("W07", "b=0.648 d=0.000 unsupported ; b=0.798 d=0.000 unsupported"), ("W09", "b=0.545 d=0.000 unsupported"), ("D02", "b=0.480 d=0.000 unsupported"), ("D05", "b=0.021 d=0.887 refuted"), ("D06", "b=0.150 d=0.300 unsupported"), ("CAL03", "mentions 1-1: 0.240 vs 57/119: yes ; mentions 2-5: 0.467 vs 93/138: yes ; mentions 6-10: 0.615 vs 119/159: yes"), ("T01", "b=0.823 d=0.000 established"), ("T02", "b=0.781 d=0.046 unsupported"), ("T03", "b=0.821 d=0.046 established"), ("O01", "b=0.318 d=0.204 unsupported ; b=0.204 d=0.318 unsupported"), ("O02", "b=0.898 d=0.030 established ; b=0.030 d=0.898 refuted")]
   [] true false
--- H drop retracted: PASS 20, FAIL 19, SILENT 8, INEXPRESSIBLE 4
-#guard pinScheme schH "PPFPPFFSFFFFPPFFPFPSPPFPSSPSPFFPPFFIPSSFFFPIFPSIPIP"
+-- H drop retracted: PASS 21, FAIL 18, SILENT 8, INEXPRESSIBLE 4
+#guard pinScheme schH "PPFPPFFSFFFFPPFFPFPSPPPPSSPSPFFPPFFIPSSFFFPIFPSIPIP"
   [("D01", "b=0.411 d=0.411 contested"), ("D05", "b=0.000 d=0.923 refuted"), ("D06", "b=0.000 d=0.666 unsupported"), ("R01", "b=0.000 d=0.666 unsupported"), ("R02", "b=0.000 d=0.666 unsupported"), ("R03", "b=0.000 d=0.000 unsupported"), ("B02", "b=0.000 d=0.000 unsupported")]
   [] true true
--- I Ioannidis table: PASS 22, FAIL 17, SILENT 7, INEXPRESSIBLE 5
-#guard pinScheme calIo "PPFPPFFSFFPFPSFPPFPSPPFPFFISPFPPPPFIPSFFFFPISPSIPIP"
+-- I Ioannidis table: PASS 23, FAIL 16, SILENT 7, INEXPRESSIBLE 5
+#guard pinScheme calIo "PPFPPFFSFFPFPSFPPFPSPPPPFFISPFPPPPFIPSFFFFPISPSIPIP"
   [("K01", "b=0.955 d=0.000 established"), ("K03", "b=0.404 d=0.538 contested"), ("K04", "b=0.421 d=0.542 contested"), ("W01", "b=0.905 d=0.000 established"), ("W02", "b=0.471 d=0.480 contested"), ("W03", "b=0.206 d=0.738 unsupported"), ("W04", "b=0.616 d=0.333 contested"), ("W05", "b=0.434 d=0.434 contested"), ("W06", "b=0.554 d=0.342 contested"), ("W08", "b=0.000 d=0.869 refuted"), ("W09", "b=0.666 d=0.000 unsupported"), ("D02", "b=0.444 d=0.000 unsupported"), ("D03", "b=0.963 d=0.000 established"), ("D04", "b=0.966 d=0.000 established"), ("D05", "b=0.018 d=0.888 refuted"), ("D06", "b=0.125 d=0.250 unsupported"), ("CAL02", "rct within x2 of 30/39: yes ; observational within x2 of 1/6: yes"), ("A02", "b=0.769 d=0.000 unsupported"), ("A03", "b=0.460 d=0.414 contested"), ("T01", "b=0.814 d=0.000 established"), ("T02", "b=0.785 d=0.035 unsupported"), ("T03", "b=0.818 d=0.051 established"), ("O01", "b=0.250 d=0.125 unsupported ; b=0.125 d=0.250 unsupported"), ("O02", "b=0.911 d=0.014 established ; b=0.014 d=0.911 refuted")]
   [] true false
--- J base rate in verdict: PASS 21, FAIL 24, SILENT 2, INEXPRESSIBLE 4
-#guard pinScheme schJ "PPFPPFFSFFFFPPFFPFPFPPFPFFIPPFFPPFFIPFFFFFPIFPSPPIP"
+-- J base rate in verdict: PASS 22, FAIL 23, SILENT 2, INEXPRESSIBLE 4
+#guard pinScheme schJ "PPFPPFFSFFFFPPFFPFPFPPPPFFIPPFFPPFFIPFFFFFPIFPSPPIP"
   [("R04", "b=0.750 d=0.000 established"), ("T02", "b=0.750 d=0.125 established"), ("T03", "b=0.760 d=0.160 established"), ("B01", "base rate changes a verdict: yes")]
   [] false false
--- K size: PASS 22, FAIL 19, SILENT 5, INEXPRESSIBLE 5
-#guard pinScheme schK "PPFPPFSPPFFFPPFFPFPPPPFPFFISPFFPPFFIPSSFFFPIFPSIPIP"
+-- K size: PASS 23, FAIL 18, SILENT 5, INEXPRESSIBLE 5
+#guard pinScheme schK "PPFPPFSPPFFFPPFFPFPPPPPPFFISPFFPPFFIPSSFFFPIFPSIPIP"
   [("W01", "b=0.958 d=0.000 established"), ("W02", "b=0.218 d=0.773 unsupported"), ("W03", "b=0.116 d=0.878 refuted"), ("W04", "b=0.149 d=0.840 refuted"), ("W05", "b=0.330 d=0.635 contested"), ("W08", "b=0.000 d=0.989 refuted"), ("W09", "b=0.960 d=0.000 established"), ("D02", "b=0.954 d=0.000 established"), ("D03", "b=0.968 d=0.000 established"), ("D04", "b=0.972 d=0.000 established"), ("D05", "b=0.001 d=0.987 refuted"), ("D06", "b=0.012 d=0.888 refuted"), ("A03", "b=0.339 d=0.627 contested")]
   [] true true
--- M polarity weights (inVitro): PASS 18, FAIL 22, SILENT 6, INEXPRESSIBLE 5
-#guard pinScheme schM "PSFPSFFSFFFFPPFFPFPFPPFPFPISFPFPPFFIPSSFFFPIFPFIPIP"
+-- M polarity weights (inVitro): PASS 19, FAIL 21, SILENT 6, INEXPRESSIBLE 5
+#guard pinScheme schM "PSFPSFFSFFFFPPFFPFPFPPPPFPISFPFPPFFIPSSFFFPIFPFIPIP"
   [("K02", "b=0.793 d=0.000 unsupported"), ("K03", "b=0.364 d=0.585 contested"), ("K05", "b=0.763 d=0.008 unsupported ; b=0.031 d=0.920 refuted"), ("D07", "b=0.853 d=0.000 established"), ("R01", "b=0.341 d=0.585 contested"), ("R02", "b=0.069 d=0.827 refuted"), ("R04", "b=0.668 d=0.000 unsupported"), ("R05", "b=0.093 d=0.836 refuted"), ("CAL01", "inVitro supporting within x2 of 39/97: yes ; inVitro refuting within x2 of 12/15: yes"), ("C02", "b=0.975 d=0.019 established"), ("O03", "b=0.402 d=0.478 contested"), ("B02", "b=0.402 d=0.000 unsupported")]
   ["oz.mechanistic: established -> unsupported", "ch.1974 chemiosmotic: established -> unsupported", "ch.real1974 chemiosmotic: established -> unsupported", "thm oz.mech >= 0.8: true -> false"] false false
--- M+H polarity weights, drop retracted: PASS 20, FAIL 20, SILENT 7, INEXPRESSIBLE 4
-#guard pinScheme schMH "PSFPSFFSFFFFPPFFPFPSPPFPPPPSFPFPPFFIPSSFFFPIFPFIPIP"
+-- M+H polarity weights, drop retracted: PASS 21, FAIL 19, SILENT 7, INEXPRESSIBLE 4
+#guard pinScheme schMH "PSFPSFFSFFFFPPFFPFPSPPPPPPPSFPFPPFFIPSSFFFPIFPFIPIP"
   [("K02", "b=0.793 d=0.000 unsupported"), ("K03", "b=0.364 d=0.585 contested"), ("K05", "b=0.763 d=0.008 unsupported ; b=0.031 d=0.920 refuted"), ("D01", "b=0.411 d=0.411 contested"), ("D05", "b=0.000 d=0.923 refuted"), ("D06", "b=0.000 d=0.666 unsupported"), ("D07", "b=0.853 d=0.000 established"), ("R01", "b=0.000 d=0.888 refuted"), ("R02", "b=0.000 d=0.888 refuted"), ("R03", "b=0.000 d=0.000 unsupported"), ("R04", "b=0.668 d=0.000 unsupported"), ("R05", "b=0.093 d=0.836 refuted"), ("CAL01", "inVitro supporting within x2 of 39/97: yes ; inVitro refuting within x2 of 12/15: yes"), ("C02", "b=0.975 d=0.019 established"), ("O03", "b=0.402 d=0.478 contested"), ("B02", "b=0.000 d=0.000 unsupported")]
   ["oz.mechanistic: established -> unsupported", "ch.1974 chemiosmotic: established -> unsupported", "ch.real1974 chemiosmotic: established -> unsupported", "thm oz.mech >= 0.8: true -> false"] true false
--- N1 supersession table: PASS 20, FAIL 21, SILENT 5, INEXPRESSIBLE 5
-#guard pinScheme schN1 "PPFPPFFSFFFFPPFFPFPFPPFPFFISPFFPPFFIPSSFFFPISPPIPIP"
+-- N1 supersession table: PASS 21, FAIL 20, SILENT 5, INEXPRESSIBLE 5
+#guard pinScheme schN1 "PPFPPFFSFFFFPPFFPFPFPPPPFFISPFFPPFFIPSSFFFPISPPIPIP"
   [("K05", "b=0.833 d=0.000 established ; b=0.000 d=0.900 refuted"), ("O01", "b=0.666 d=0.000 unsupported ; b=0.000 d=0.666 unsupported"), ("O02", "b=0.933 d=0.000 established ; b=0.000 d=0.933 refuted"), ("O03", "b=0.833 d=0.000 established")]
   ["thm ch.oneClaim never established: true -> false"] true true
--- N2 ageing, half-life 10 years: PASS 21, FAIL 13, SILENT 12, INEXPRESSIBLE 5
-#guard pinScheme schN2 "PSFPSFFPFFPFSPSPPPPSPPFPSSISPFFPPFFIPSSPFFPISPSIPIP"
+-- N2 ageing, half-life 10 years: PASS 22, FAIL 12, SILENT 12, INEXPRESSIBLE 5
+#guard pinScheme schN2 "PSFPSFFPFFPFSPSPPPPSPPPPSSISPFFPPFFIPSSPFFPISPSIPIP"
   [("K01", "b=0.955 d=0.000 established"), ("K02", "b=0.756 d=0.000 unsupported"), ("K03", "b=0.357 d=0.535 contested"), ("K04", "b=0.395 d=0.522 contested"), ("K05", "b=0.757 d=0.028 unsupported ; b=0.066 d=0.809 refuted"), ("W01", "b=0.888 d=0.000 established"), ("W02", "b=0.275 d=0.679 contested"), ("W03", "b=0.142 d=0.812 refuted"), ("W04", "b=0.409 d=0.532 contested"), ("W05", "b=0.359 d=0.385 contested"), ("W06", "b=0.697 d=0.146 unsupported"), ("W07", "b=0.738 d=0.000 unsupported ; b=0.996 d=0.000 established"), ("W08", "b=0.000 d=0.569 unsupported"), ("W09", "b=0.873 d=0.000 established"), ("D01", "b=0.790 d=0.105 unsupported"), ("D02", "b=0.303 d=0.000 unsupported"), ("D03", "b=0.961 d=0.000 established"), ("D04", "b=0.755 d=0.000 unsupported"), ("D05", "b=0.023 d=0.809 refuted"), ("D06", "b=0.212 d=0.507 unsupported"), ("D07", "b=0.823 d=0.000 established"), ("D08", "b=0.829 d=0.000 established"), ("R01", "b=0.512 d=0.235 unsupported"), ("R02", "b=0.167 d=0.358 unsupported"), ("R04", "b=0.560 d=0.000 unsupported"), ("R05", "b=0.253 d=0.330 contested"), ("CAL03", "mentions 1-1: 0.220 vs 57/119: yes ; mentions 2-5: 0.484 vs 93/138: yes ; mentions 6-10: 0.688 vs 119/159: yes"), ("A01", "b=0.171 d=0.000 unsupported"), ("A02", "b=0.800 d=0.000 established"), ("A03", "b=0.401 d=0.360 contested"), ("T01", "b=0.842 d=0.000 established"), ("T02", "b=0.579 d=0.153 unsupported"), ("T03", "b=0.644 d=0.203 unsupported"), ("T04", "b=0.618 d=0.000 unsupported"), ("C02", "b=0.994 d=0.001 established"), ("O01", "b=0.584 d=0.029 unsupported ; b=0.029 d=0.584 unsupported"), ("O02", "b=0.923 d=0.000 established ; b=0.000 d=0.923 refuted"), ("O03", "b=0.697 d=0.105 unsupported")]
   ["oz.mechanistic: established -> unsupported", "ch.1974 chemiosmotic: established -> unsupported", "ch.real1974 chemiosmotic: established -> unsupported", "thm oz.mech >= 0.8: true -> false"] true false
--- H1+I: PASS 23, FAIL 15, SILENT 9, INEXPRESSIBLE 4
-#guard pinScheme schHI "PPFPPFFSFFPFPSFPPFPSPPFPSSPSPFPPPPFIPSFFFFPISPSIPIP"
+-- H1+I: PASS 24, FAIL 14, SILENT 9, INEXPRESSIBLE 4
+#guard pinScheme schHI "PPFPPFFSFFPFPSFPPFPSPPPPSSPSPFPPPPFIPSFFFFPISPSIPIP"
   [("K01", "b=0.955 d=0.000 established"), ("K03", "b=0.404 d=0.538 contested"), ("K04", "b=0.421 d=0.542 contested"), ("W01", "b=0.905 d=0.000 established"), ("W02", "b=0.471 d=0.480 contested"), ("W03", "b=0.206 d=0.738 unsupported"), ("W04", "b=0.616 d=0.333 contested"), ("W05", "b=0.434 d=0.434 contested"), ("W06", "b=0.554 d=0.342 contested"), ("W08", "b=0.000 d=0.869 refuted"), ("W09", "b=0.666 d=0.000 unsupported"), ("D01", "b=0.411 d=0.411 contested"), ("D02", "b=0.444 d=0.000 unsupported"), ("D03", "b=0.963 d=0.000 established"), ("D04", "b=0.966 d=0.000 established"), ("D05", "b=0.000 d=0.905 refuted"), ("D06", "b=0.000 d=0.285 unsupported"), ("R01", "b=0.000 d=0.666 unsupported"), ("R02", "b=0.000 d=0.666 unsupported"), ("R03", "b=0.000 d=0.000 unsupported"), ("CAL02", "rct within x2 of 30/39: yes ; observational within x2 of 1/6: yes"), ("A02", "b=0.769 d=0.000 unsupported"), ("A03", "b=0.460 d=0.414 contested"), ("T01", "b=0.814 d=0.000 established"), ("T02", "b=0.785 d=0.035 unsupported"), ("T03", "b=0.818 d=0.051 established"), ("O01", "b=0.250 d=0.125 unsupported ; b=0.125 d=0.250 unsupported"), ("O02", "b=0.911 d=0.014 established ; b=0.014 d=0.911 refuted"), ("B02", "b=0.000 d=0.000 unsupported")]
   [] true false
--- H1+I+N1: PASS 24, FAIL 15, SILENT 8, INEXPRESSIBLE 4
-#guard pinScheme schHIN "PPFPPFFSFFPFPSFPPFPSPPFPSSPSPFPPPPFIPSFFFFPISPPIPIP"
+-- H1+I+N1: PASS 25, FAIL 14, SILENT 8, INEXPRESSIBLE 4
+#guard pinScheme schHIN "PPFPPFFSFFPFPSFPPFPSPPPPSSPSPFPPPPFIPSFFFFPISPPIPIP"
   [("K01", "b=0.955 d=0.000 established"), ("K03", "b=0.404 d=0.538 contested"), ("K04", "b=0.421 d=0.542 contested"), ("K05", "b=0.833 d=0.000 established ; b=0.000 d=0.900 refuted"), ("W01", "b=0.905 d=0.000 established"), ("W02", "b=0.471 d=0.480 contested"), ("W03", "b=0.206 d=0.738 unsupported"), ("W04", "b=0.616 d=0.333 contested"), ("W05", "b=0.434 d=0.434 contested"), ("W06", "b=0.554 d=0.342 contested"), ("W08", "b=0.000 d=0.869 refuted"), ("W09", "b=0.666 d=0.000 unsupported"), ("D01", "b=0.411 d=0.411 contested"), ("D02", "b=0.444 d=0.000 unsupported"), ("D03", "b=0.963 d=0.000 established"), ("D04", "b=0.966 d=0.000 established"), ("D05", "b=0.000 d=0.905 refuted"), ("D06", "b=0.000 d=0.285 unsupported"), ("R01", "b=0.000 d=0.666 unsupported"), ("R02", "b=0.000 d=0.666 unsupported"), ("R03", "b=0.000 d=0.000 unsupported"), ("CAL02", "rct within x2 of 30/39: yes ; observational within x2 of 1/6: yes"), ("A02", "b=0.769 d=0.000 unsupported"), ("A03", "b=0.460 d=0.414 contested"), ("T01", "b=0.814 d=0.000 established"), ("T02", "b=0.785 d=0.035 unsupported"), ("T03", "b=0.818 d=0.051 established"), ("O01", "b=0.285 d=0.000 unsupported ; b=0.000 d=0.285 unsupported"), ("O02", "b=0.925 d=0.000 established ; b=0.000 d=0.925 refuted"), ("O03", "b=0.833 d=0.000 established"), ("B02", "b=0.000 d=0.000 unsupported")]
   ["thm ch.oneClaim never established: true -> false"] true false
--- H+E+D hygiene: PASS 19, FAIL 19, SILENT 9, INEXPRESSIBLE 4
-#guard pinScheme schHyg "PPFPPFFFFFFFPPFPPFPSPPFPSSPSSFFPPFFIPSSFFFPIFSSIPIP"
+-- H+E+D hygiene: PASS 20, FAIL 18, SILENT 9, INEXPRESSIBLE 4
+#guard pinScheme schHyg "PPFPPFFFFFFFPPFPPFPSPPPPSSPSSFFPPFFIPSSFFFPIFSSIPIP"
   [("W01", "b=0.909 d=0.000 established"), ("W02", "b=0.447 d=0.507 contested"), ("W03", "b=0.298 d=0.662 contested"), ("W09", "b=0.875 d=0.000 established"), ("D01", "b=0.411 d=0.411 contested"), ("D02", "b=0.500 d=0.000 unsupported"), ("D03", "b=0.967 d=0.000 established"), ("D04", "b=0.900 d=0.000 established"), ("D05", "b=0.000 d=0.916 refuted"), ("D06", "b=0.000 d=0.666 unsupported"), ("R01", "b=0.000 d=0.666 unsupported"), ("R02", "b=0.000 d=0.666 unsupported"), ("R03", "b=0.000 d=0.000 unsupported"), ("R05", "b=0.200 d=0.600 unsupported"), ("C01", "b=0.952 d=0.000 established"), ("C02", "b=0.909 d=0.045 established"), ("O02", "b=0.750 d=0.125 unsupported ; b=0.125 d=0.750 unsupported"), ("B02", "b=0.000 d=0.000 unsupported")]
   [] true false
--- H+E+D+B1+G+K+F: PASS 25, FAIL 15, SILENT 9, INEXPRESSIBLE 2
-#guard pinScheme schAll "PPFPPFPPPFFFPPFFPPPPPPFPSSPSSFFPPFFIPSSFPFSPFSSIPPP"
+-- H+E+D+B1+G+K+F: PASS 26, FAIL 14, SILENT 9, INEXPRESSIBLE 2
+#guard pinScheme schAll "PPFPPFPPPFFFPPFFPPPPPPPPSSPSSFFPPFFIPSSFPFSPFSSIPPP"
   [("W01", "b=0.864 d=0.000 established"), ("W02", "b=0.100 d=0.884 refuted"), ("W03", "b=0.148 d=0.845 refuted"), ("W04", "b=0.149 d=0.840 refuted"), ("W05", "b=0.330 d=0.635 contested"), ("W07", "b=0.770 d=0.000 unsupported ; b=0.947 d=0.000 established"), ("W08", "b=0.000 d=0.989 refuted"), ("W09", "b=0.933 d=0.000 established"), ("D01", "b=0.411 d=0.411 contested"), ("D02", "b=0.840 d=0.000 established"), ("D03", "b=0.961 d=0.000 established"), ("D04", "b=0.539 d=0.000 unsupported"), ("D05", "b=0.000 d=0.944 refuted"), ("D06", "b=0.000 d=0.900 refuted"), ("R01", "b=0.000 d=0.666 unsupported"), ("R02", "b=0.000 d=0.666 unsupported"), ("R03", "b=0.000 d=0.000 unsupported"), ("R05", "b=0.200 d=0.600 unsupported"), ("CAL03", "mentions 1-1: 0.285 vs 57/119: yes ; mentions 2-5: 0.555 vs 93/138: yes ; mentions 6-10: 0.731 vs 119/159: yes"), ("A03", "b=0.336 d=0.629 contested"), ("C01", "b=0.658 d=0.000 unsupported"), ("C02", "b=0.490 d=0.254 contested"), ("C03", "b=0.792 d=0.000 unsupported ; b=0.968 d=0.000 established"), ("C04", "IEA and EXP weigh differently: yes"), ("O02", "b=0.750 d=0.125 unsupported ; b=0.125 d=0.750 unsupported"), ("B02", "b=0.000 d=0.000 unsupported"), ("L01", "study and extraction are two factors: yes")]
   [] true false
--- outside core: H+E+D+B1+I: PASS 24, FAIL 12, SILENT 12, INEXPRESSIBLE 3
-#guard pinScheme schOut "PPFPPPPFFFPFPSFPPFSSPPFPSSPSSFPPPPFIPSFFPSPPSSSIPIP"
+-- outside core: H+E+D+B1+I: PASS 25, FAIL 11, SILENT 12, INEXPRESSIBLE 3
+#guard pinScheme schOut "PPFPPPPFFFPFPSFPPFSSPPPPSSPSSFPPPPFIPSFFPSPPSSSIPIP"
   [("K01", "b=0.955 d=0.000 established"), ("K03", "b=0.404 d=0.538 contested"), ("K04", "b=0.421 d=0.542 contested"), ("W01", "b=0.285 d=0.000 unsupported"), ("W02", "b=0.049 d=0.826 refuted"), ("W03", "b=0.253 d=0.678 contested"), ("W04", "b=0.616 d=0.333 contested"), ("W05", "b=0.434 d=0.434 contested"), ("W06", "b=0.554 d=0.342 contested"), ("W08", "b=0.000 d=0.869 refuted"), ("W09", "b=0.583 d=0.000 unsupported"), ("D01", "b=0.411 d=0.411 contested"), ("D02", "b=0.166 d=0.000 unsupported"), ("D03", "b=0.958 d=0.000 established"), ("D04", "b=0.900 d=0.000 established"), ("D05", "b=0.000 d=0.375 unsupported"), ("D06", "b=0.000 d=0.285 unsupported"), ("R01", "b=0.000 d=0.666 unsupported"), ("R02", "b=0.000 d=0.666 unsupported"), ("R03", "b=0.000 d=0.000 unsupported"), ("R05", "b=0.200 d=0.600 unsupported"), ("CAL02", "rct within x2 of 30/39: yes ; observational within x2 of 1/6: yes"), ("A02", "b=0.769 d=0.000 unsupported"), ("A03", "b=0.453 d=0.420 contested"), ("T01", "b=0.814 d=0.000 established"), ("T02", "b=0.785 d=0.035 unsupported"), ("T03", "b=0.818 d=0.051 established"), ("C01", "b=0.681 d=0.000 unsupported"), ("C02", "b=0.517 d=0.241 unsupported"), ("C04", "IEA and EXP weigh differently: yes"), ("O01", "b=0.250 d=0.125 unsupported ; b=0.125 d=0.250 unsupported"), ("O02", "b=0.785 d=0.035 unsupported ; b=0.035 d=0.785 unsupported"), ("B02", "b=0.000 d=0.000 unsupported")]
   [] true false
--- outside core: H+E+D+B1+I+N1: PASS 26, FAIL 12, SILENT 10, INEXPRESSIBLE 3
-#guard pinScheme schOutN "PPFPPPPFFFPFPSFPPFSSPPFPSSPSSFPPPPFIPSFFPSPPSPPIPIP"
+-- outside core: H+E+D+B1+I+N1: PASS 27, FAIL 11, SILENT 10, INEXPRESSIBLE 3
+#guard pinScheme schOutN "PPFPPPPFFFPFPSFPPFSSPPPPSSPSSFPPPPFIPSFFPSPPSPPIPIP"
   [("K01", "b=0.955 d=0.000 established"), ("K03", "b=0.404 d=0.538 contested"), ("K04", "b=0.421 d=0.542 contested"), ("K05", "b=0.833 d=0.000 established ; b=0.000 d=0.900 refuted"), ("W01", "b=0.285 d=0.000 unsupported"), ("W02", "b=0.049 d=0.826 refuted"), ("W03", "b=0.253 d=0.678 contested"), ("W04", "b=0.616 d=0.333 contested"), ("W05", "b=0.434 d=0.434 contested"), ("W06", "b=0.554 d=0.342 contested"), ("W08", "b=0.000 d=0.869 refuted"), ("W09", "b=0.583 d=0.000 unsupported"), ("D01", "b=0.411 d=0.411 contested"), ("D02", "b=0.166 d=0.000 unsupported"), ("D03", "b=0.958 d=0.000 established"), ("D04", "b=0.900 d=0.000 established"), ("D05", "b=0.000 d=0.375 unsupported"), ("D06", "b=0.000 d=0.285 unsupported"), ("R01", "b=0.000 d=0.666 unsupported"), ("R02", "b=0.000 d=0.666 unsupported"), ("R03", "b=0.000 d=0.000 unsupported"), ("R05", "b=0.200 d=0.600 unsupported"), ("CAL02", "rct within x2 of 30/39: yes ; observational within x2 of 1/6: yes"), ("A02", "b=0.769 d=0.000 unsupported"), ("A03", "b=0.453 d=0.420 contested"), ("T01", "b=0.814 d=0.000 established"), ("T02", "b=0.785 d=0.035 unsupported"), ("T03", "b=0.818 d=0.051 established"), ("C01", "b=0.681 d=0.000 unsupported"), ("C02", "b=0.517 d=0.241 unsupported"), ("C04", "IEA and EXP weigh differently: yes"), ("O01", "b=0.285 d=0.000 unsupported ; b=0.000 d=0.285 unsupported"), ("O02", "b=0.814 d=0.000 established ; b=0.000 d=0.814 refuted"), ("O03", "b=0.833 d=0.000 established"), ("B02", "b=0.000 d=0.000 unsupported")]
   ["thm ch.oneClaim never established: true -> false"] true false
--- H+E+D+B1+G+K+F+I: PASS 27, FAIL 10, SILENT 12, INEXPRESSIBLE 2
-#guard pinScheme schAllI "PPFPPPPPPFPFPSFPPPSSPPFPSSPSSFPPPPFIPSFFPFSPSSSIPPP"
+-- H+E+D+B1+G+K+F+I: PASS 28, FAIL 9, SILENT 12, INEXPRESSIBLE 2
+#guard pinScheme schAllI "PPFPPPPPPFPFPSFPPPSSPPPPSSPSSFPPPPFIPSFFPFSPSSSIPPP"
   [("K01", "b=0.955 d=0.000 established"), ("K03", "b=0.404 d=0.538 contested"), ("K04", "b=0.421 d=0.542 contested"), ("W01", "b=0.561 d=0.000 unsupported"), ("W02", "b=0.036 d=0.937 refuted"), ("W03", "b=0.102 d=0.886 refuted"), ("W04", "b=0.155 d=0.827 refuted"), ("W05", "b=0.323 d=0.620 contested"), ("W06", "b=0.554 d=0.342 contested"), ("W07", "b=0.770 d=0.000 unsupported ; b=0.947 d=0.000 established"), ("W08", "b=0.000 d=0.981 refuted"), ("W09", "b=0.736 d=0.000 unsupported"), ("D01", "b=0.411 d=0.411 contested"), ("D02", "b=0.512 d=0.000 unsupported"), ("D03", "b=0.947 d=0.000 established"), ("D04", "b=0.539 d=0.000 unsupported"), ("D05", "b=0.000 d=0.772 unsupported"), ("D06", "b=0.000 d=0.642 unsupported"), ("R01", "b=0.000 d=0.666 unsupported"), ("R02", "b=0.000 d=0.666 unsupported"), ("R03", "b=0.000 d=0.000 unsupported"), ("R05", "b=0.200 d=0.600 unsupported"), ("CAL02", "rct within x2 of 30/39: yes ; observational within x2 of 1/6: yes"), ("CAL03", "mentions 1-1: 0.285 vs 57/119: yes ; mentions 2-5: 0.555 vs 93/138: yes ; mentions 6-10: 0.731 vs 119/159: yes"), ("A02", "b=0.769 d=0.000 unsupported"), ("A03", "b=0.333 d=0.611 contested"), ("T01", "b=0.814 d=0.000 established"), ("T02", "b=0.785 d=0.035 unsupported"), ("T03", "b=0.818 d=0.051 established"), ("C01", "b=0.658 d=0.000 unsupported"), ("C02", "b=0.490 d=0.254 contested"), ("C03", "b=0.792 d=0.000 unsupported ; b=0.968 d=0.000 established"), ("C04", "IEA and EXP weigh differently: yes"), ("O01", "b=0.250 d=0.125 unsupported ; b=0.125 d=0.250 unsupported"), ("O02", "b=0.785 d=0.035 unsupported ; b=0.035 d=0.785 unsupported"), ("B02", "b=0.000 d=0.000 unsupported"), ("L01", "study and extraction are two factors: yes")]
   [] true false
--- H+E+D+B1+G+K+F+I+N1: PASS 29, FAIL 10, SILENT 10, INEXPRESSIBLE 2
-#guard pinScheme schAllIN "PPFPPPPPPFPFPSFPPPSSPPFPSSPSSFPPPPFIPSFFPFSPSPPIPPP"
+-- H+E+D+B1+G+K+F+I+N1: PASS 30, FAIL 9, SILENT 10, INEXPRESSIBLE 2
+#guard pinScheme schAllIN "PPFPPPPPPFPFPSFPPPSSPPPPSSPSSFPPPPFIPSFFPFSPSPPIPPP"
   [("K01", "b=0.955 d=0.000 established"), ("K03", "b=0.404 d=0.538 contested"), ("K04", "b=0.421 d=0.542 contested"), ("K05", "b=0.833 d=0.000 established ; b=0.000 d=0.900 refuted"), ("W01", "b=0.561 d=0.000 unsupported"), ("W02", "b=0.036 d=0.937 refuted"), ("W03", "b=0.102 d=0.886 refuted"), ("W04", "b=0.155 d=0.827 refuted"), ("W05", "b=0.323 d=0.620 contested"), ("W06", "b=0.554 d=0.342 contested"), ("W07", "b=0.770 d=0.000 unsupported ; b=0.947 d=0.000 established"), ("W08", "b=0.000 d=0.981 refuted"), ("W09", "b=0.736 d=0.000 unsupported"), ("D01", "b=0.411 d=0.411 contested"), ("D02", "b=0.512 d=0.000 unsupported"), ("D03", "b=0.947 d=0.000 established"), ("D04", "b=0.539 d=0.000 unsupported"), ("D05", "b=0.000 d=0.772 unsupported"), ("D06", "b=0.000 d=0.642 unsupported"), ("R01", "b=0.000 d=0.666 unsupported"), ("R02", "b=0.000 d=0.666 unsupported"), ("R03", "b=0.000 d=0.000 unsupported"), ("R05", "b=0.200 d=0.600 unsupported"), ("CAL02", "rct within x2 of 30/39: yes ; observational within x2 of 1/6: yes"), ("CAL03", "mentions 1-1: 0.285 vs 57/119: yes ; mentions 2-5: 0.555 vs 93/138: yes ; mentions 6-10: 0.731 vs 119/159: yes"), ("A02", "b=0.769 d=0.000 unsupported"), ("A03", "b=0.333 d=0.611 contested"), ("T01", "b=0.814 d=0.000 established"), ("T02", "b=0.785 d=0.035 unsupported"), ("T03", "b=0.818 d=0.051 established"), ("C01", "b=0.658 d=0.000 unsupported"), ("C02", "b=0.490 d=0.254 contested"), ("C03", "b=0.792 d=0.000 unsupported ; b=0.968 d=0.000 established"), ("C04", "IEA and EXP weigh differently: yes"), ("O01", "b=0.285 d=0.000 unsupported ; b=0.000 d=0.285 unsupported"), ("O02", "b=0.814 d=0.000 established ; b=0.000 d=0.814 refuted"), ("O03", "b=0.833 d=0.000 established"), ("B02", "b=0.000 d=0.000 unsupported"), ("L01", "study and extraction are two factors: yes")]
   ["thm ch.oneClaim never established: true -> false"] true false
--- I Errington table: PASS 16, FAIL 21, SILENT 9, INEXPRESSIBLE 5
-#guard pinScheme calEr "PSSPSFFSFFFFPPFFPFPFPPFPFSISPFFPPFFIPSSFFFPIFPSIPIF"
+-- I Errington table: PASS 17, FAIL 20, SILENT 9, INEXPRESSIBLE 5
+#guard pinScheme calEr "PSSPSFFSFFFFPPFFPFPFPPPPFSISPFFPPFFIPSSFFFPIFPSIPIF"
   [("K01", "b=0.964 d=0.000 established"), ("K02", "b=0.708 d=0.000 unsupported"), ("K03", "b=0.224 d=0.694 unsupported"), ("K04", "b=0.251 d=0.674 contested"), ("K05", "b=0.739 d=0.040 unsupported ; b=0.087 d=0.783 unsupported"), ("D01", "b=0.818 d=0.072 established"), ("D03", "b=0.971 d=0.000 established"), ("D07", "b=0.853 d=0.000 established"), ("R01", "b=0.364 d=0.364 contested"), ("R02", "b=0.222 d=0.445 unsupported"), ("R04", "b=0.668 d=0.000 unsupported"), ("R05", "b=0.308 d=0.462 contested"), ("A01", "b=0.120 d=0.000 unsupported"), ("C02", "b=0.991 d=0.003 established"), ("O03", "b=0.667 d=0.133 unsupported"), ("B02", "b=0.402 d=0.000 unsupported"), ("L02", "verdict unchanged without SUSTAIN 2: no")]
   ["oz.mechanistic: established -> unsupported", "oz.sitagliptin: contested -> unsupported", "ch.1974 chemiosmotic: established -> unsupported", "ch.1974 chemical intermediate: refuted -> unsupported", "ch.real1974 chemiosmotic: established -> unsupported", "thm oz.mech >= 0.8: true -> false"] true false
--- I both tables: PASS 20, FAIL 16, SILENT 10, INEXPRESSIBLE 5
-#guard pinScheme calBo "PSFPSFFSFFPFPSFPPFPSPPFPFSISPFPPPPFIPSFFFFPISPSIPIP"
+-- I both tables: PASS 21, FAIL 15, SILENT 10, INEXPRESSIBLE 5
+#guard pinScheme calBo "PSFPSFFSFFPFPSFPPFPSPPPPFSISPFPPPPFIPSFFFFPISPSIPIP"
   [("K01", "b=0.947 d=0.000 established"), ("K02", "b=0.708 d=0.000 unsupported"), ("K03", "b=0.264 d=0.633 contested"), ("K04", "b=0.304 d=0.605 contested"), ("K05", "b=0.739 d=0.040 unsupported ; b=0.087 d=0.783 unsupported"), ("W01", "b=0.905 d=0.000 established"), ("W02", "b=0.471 d=0.480 contested"), ("W03", "b=0.206 d=0.738 unsupported"), ("W04", "b=0.616 d=0.333 contested"), ("W05", "b=0.434 d=0.434 contested"), ("W06", "b=0.554 d=0.342 contested"), ("W08", "b=0.000 d=0.869 refuted"), ("W09", "b=0.666 d=0.000 unsupported"), ("D01", "b=0.818 d=0.072 established"), ("D02", "b=0.444 d=0.000 unsupported"), ("D03", "b=0.960 d=0.000 established"), ("D04", "b=0.966 d=0.000 established"), ("D05", "b=0.018 d=0.888 refuted"), ("D06", "b=0.125 d=0.250 unsupported"), ("D07", "b=0.853 d=0.000 established"), ("R01", "b=0.364 d=0.364 contested"), ("R02", "b=0.222 d=0.445 unsupported"), ("R04", "b=0.668 d=0.000 unsupported"), ("R05", "b=0.308 d=0.462 contested"), ("CAL02", "rct within x2 of 30/39: yes ; observational within x2 of 1/6: yes"), ("A01", "b=0.120 d=0.000 unsupported"), ("A02", "b=0.769 d=0.000 unsupported"), ("A03", "b=0.460 d=0.414 contested"), ("T01", "b=0.814 d=0.000 established"), ("T02", "b=0.785 d=0.035 unsupported"), ("T03", "b=0.818 d=0.051 established"), ("C02", "b=0.991 d=0.003 established"), ("O01", "b=0.250 d=0.125 unsupported ; b=0.125 d=0.250 unsupported"), ("O02", "b=0.911 d=0.014 established ; b=0.014 d=0.911 refuted"), ("O03", "b=0.667 d=0.133 unsupported"), ("B02", "b=0.402 d=0.000 unsupported")]
   ["oz.mechanistic: established -> unsupported", "ch.1974 chemiosmotic: established -> unsupported", "ch.1974 chemical intermediate: refuted -> unsupported", "ch.real1974 chemiosmotic: established -> unsupported", "thm oz.main >= 0.95: true -> false", "thm oz.mech >= 0.8: true -> false"] true false
--- reviews weigh 0: PASS 17, FAIL 22, SILENT 7, INEXPRESSIBLE 5
-#guard pinScheme calRev0 "PSFPPFFSFFFFPPFFPFPFSPFPFFISPFFPPFFIPSSFFFPIFPSIPIP"
+-- reviews weigh 0: PASS 18, FAIL 21, SILENT 7, INEXPRESSIBLE 5
+#guard pinScheme calRev0 "PSFPPFFSFFFFPPFFPFPFSPPPFFISPFFPPFFIPSSFFFPIFPSIPIP"
   [("K01", "b=0.963 d=0.000 established"), ("K02", "b=0.614 d=0.000 unsupported"), ("K03", "b=0.364 d=0.579 contested"), ("D01", "b=0.863 d=0.095 established"), ("D03", "b=0.971 d=0.000 established"), ("D07", "b=0.666 d=0.000 unsupported"), ("T03", "b=0.727 d=0.181 unsupported")]
   ["oz.mechanistic: established -> unsupported", "oz.hypothalamus sign: + -> 0", "thm oz.mech >= 0.8: true -> false"] false false
--- N1 at import (undated): PASS 20, FAIL 21, SILENT 5, INEXPRESSIBLE 5
-#guard pinScheme schN1imp "PPFPPFFSFFFFPPFFPFPFPPFPFFISPFFPPFFIPSSFFFPISPPIPIP"
+-- N1 at import (undated): PASS 21, FAIL 20, SILENT 5, INEXPRESSIBLE 5
+#guard pinScheme schN1imp "PPFPPFFSFFFFPPFFPFPFPPPPFFISPFFPPFFIPSSFFFPISPPIPIP"
   [("K05", "b=0.833 d=0.000 established ; b=0.000 d=0.900 refuted"), ("O01", "b=0.666 d=0.000 unsupported ; b=0.000 d=0.666 unsupported"), ("O02", "b=0.933 d=0.000 established ; b=0.000 d=0.933 refuted"), ("O03", "b=0.833 d=0.000 established")]
   ["ch.1965 chemiosmotic: contested -> unsupported", "ch.1965 chemical intermediate: contested -> unsupported", "ch.1965 chemiosmotic sign: 0 -> +", "ch.1965 chemical intermediate sign: 0 -> -", "thm ch.oneClaim never established: true -> false"] true true
--- H1+I+N1 at import (undated): PASS 24, FAIL 15, SILENT 8, INEXPRESSIBLE 4
-#guard pinScheme schHINimp "PPFPPFFSFFPFPSFPPFPSPPFPSSPSPFPPPPFIPSFFFFPISPPIPIP"
+-- H1+I+N1 at import (undated): PASS 25, FAIL 14, SILENT 8, INEXPRESSIBLE 4
+#guard pinScheme schHINimp "PPFPPFFSFFPFPSFPPFPSPPPPSSPSPFPPPPFIPSFFFFPISPPIPIP"
   [("K01", "b=0.955 d=0.000 established"), ("K03", "b=0.404 d=0.538 contested"), ("K04", "b=0.421 d=0.542 contested"), ("K05", "b=0.833 d=0.000 established ; b=0.000 d=0.900 refuted"), ("W01", "b=0.905 d=0.000 established"), ("W02", "b=0.471 d=0.480 contested"), ("W03", "b=0.206 d=0.738 unsupported"), ("W04", "b=0.616 d=0.333 contested"), ("W05", "b=0.434 d=0.434 contested"), ("W06", "b=0.554 d=0.342 contested"), ("W08", "b=0.000 d=0.869 refuted"), ("W09", "b=0.666 d=0.000 unsupported"), ("D01", "b=0.411 d=0.411 contested"), ("D02", "b=0.444 d=0.000 unsupported"), ("D03", "b=0.963 d=0.000 established"), ("D04", "b=0.966 d=0.000 established"), ("D05", "b=0.000 d=0.905 refuted"), ("D06", "b=0.000 d=0.285 unsupported"), ("R01", "b=0.000 d=0.666 unsupported"), ("R02", "b=0.000 d=0.666 unsupported"), ("R03", "b=0.000 d=0.000 unsupported"), ("CAL02", "rct within x2 of 30/39: yes ; observational within x2 of 1/6: yes"), ("A02", "b=0.769 d=0.000 unsupported"), ("A03", "b=0.460 d=0.414 contested"), ("T01", "b=0.814 d=0.000 established"), ("T02", "b=0.785 d=0.035 unsupported"), ("T03", "b=0.818 d=0.051 established"), ("O01", "b=0.285 d=0.000 unsupported ; b=0.000 d=0.285 unsupported"), ("O02", "b=0.925 d=0.000 established ; b=0.000 d=0.925 refuted"), ("O03", "b=0.833 d=0.000 established"), ("B02", "b=0.000 d=0.000 unsupported")]
   ["ch.1965 chemiosmotic: contested -> unsupported", "ch.1965 chemical intermediate: contested -> unsupported", "ch.1965 chemiosmotic sign: 0 -> +", "ch.1965 chemical intermediate sign: 0 -> -", "thm ch.oneClaim never established: true -> false"] true false
--- outside core: H+E+D+B1+I+N1 at import (undated): PASS 26, FAIL 12, SILENT 10, INEXPRESSIBLE 3
-#guard pinScheme schOutNimp "PPFPPPPFFFPFPSFPPFSSPPFPSSPSSFPPPPFIPSFFPSPPSPPIPIP"
+-- outside core: H+E+D+B1+I+N1 at import (undated): PASS 27, FAIL 11, SILENT 10, INEXPRESSIBLE 3
+#guard pinScheme schOutNimp "PPFPPPPFFFPFPSFPPFSSPPPPSSPSSFPPPPFIPSFFPSPPSPPIPIP"
   [("K01", "b=0.955 d=0.000 established"), ("K03", "b=0.404 d=0.538 contested"), ("K04", "b=0.421 d=0.542 contested"), ("K05", "b=0.833 d=0.000 established ; b=0.000 d=0.900 refuted"), ("W01", "b=0.285 d=0.000 unsupported"), ("W02", "b=0.049 d=0.826 refuted"), ("W03", "b=0.253 d=0.678 contested"), ("W04", "b=0.616 d=0.333 contested"), ("W05", "b=0.434 d=0.434 contested"), ("W06", "b=0.554 d=0.342 contested"), ("W08", "b=0.000 d=0.869 refuted"), ("W09", "b=0.583 d=0.000 unsupported"), ("D01", "b=0.411 d=0.411 contested"), ("D02", "b=0.166 d=0.000 unsupported"), ("D03", "b=0.958 d=0.000 established"), ("D04", "b=0.900 d=0.000 established"), ("D05", "b=0.000 d=0.375 unsupported"), ("D06", "b=0.000 d=0.285 unsupported"), ("R01", "b=0.000 d=0.666 unsupported"), ("R02", "b=0.000 d=0.666 unsupported"), ("R03", "b=0.000 d=0.000 unsupported"), ("R05", "b=0.200 d=0.600 unsupported"), ("CAL02", "rct within x2 of 30/39: yes ; observational within x2 of 1/6: yes"), ("A02", "b=0.769 d=0.000 unsupported"), ("A03", "b=0.453 d=0.420 contested"), ("T01", "b=0.814 d=0.000 established"), ("T02", "b=0.785 d=0.035 unsupported"), ("T03", "b=0.818 d=0.051 established"), ("C01", "b=0.681 d=0.000 unsupported"), ("C02", "b=0.517 d=0.241 unsupported"), ("C04", "IEA and EXP weigh differently: yes"), ("O01", "b=0.285 d=0.000 unsupported ; b=0.000 d=0.285 unsupported"), ("O02", "b=0.814 d=0.000 established ; b=0.000 d=0.814 refuted"), ("O03", "b=0.833 d=0.000 established"), ("B02", "b=0.000 d=0.000 unsupported")]
   ["ch.1965 chemiosmotic: contested -> unsupported", "ch.1965 chemical intermediate: contested -> unsupported", "ch.1965 chemiosmotic sign: 0 -> +", "ch.1965 chemical intermediate sign: 0 -> -", "thm ch.oneClaim never established: true -> false"] true false
 
