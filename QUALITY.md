@@ -1,0 +1,40 @@
+# Quality debt
+
+One line each: what is wrong, the fix, and where it was found.
+
+## scripts/stress/attack_rediscovery.py, attack2_rediscovery.py, attack2_amyloid.py
+
+- A home directory path for elan is hard-coded (`/outsee5/home/danbolser/.elan`). Fix: read it from `ELAN_HOME` or `PATH`. Found in the programs 11 and 11b pull request.
+
+## scripts/stress/attack2_score.py
+
+- The "best run setting, chosen case by case" row in `data/stress/11b/scores.tsv` reads 107, 26, 28, 8, while the audited table in `docs/programs/11b-attack-rules.md` reads 107, 21, 33, 8 (the doc explains the tie-break). Fix: make the scorer reproduce the audited tie-break, or label the row as the original tally. Found in the programs 11 and 11b pull request.
+
+## scripts/stress/dismech_count.py
+
+- Two recursive walkers each define what counts as an evidence item. Fix: one traversal for the whole-file and per-section totals. Found in the program 12 pull request.
+
+## scripts/search/closure.py
+
+- The forward search, hole search and closure emitter do not know `viaProcess`, `viaPhenotype` or `Target.disease` (the emitter would raise `KeyError` if either rule reached it; today the search never produces them). Fix: add the two rules and the disease target to the rule and target tables. Found when pull request 1 was merged.
+
+## BioLean/Stress/Feedback.lean
+
+- `chainable` mirrors only `viaActivity` and `viaAmount`, so the "cannot be chained" rows describe the core of 2026-11-01. Fix: re-run program 02b on the current core. Found when pull request 1 was merged.
+
+## BioLean/Derivation.lean, Claim.lean, Ontology.lean
+
+- `Target.disease`, `Kind.variant`, `viaProcess` and `viaPhenotype` are used by no test, example or theorem on main. Fix: a smoke test under `BioLean/Tests/` (construction, sign composition, `opinion`, `render`), or merge the IPF library that uses them. Found when pull request 1 was merged.
+
+## BioLean/Proto/AttackRules.lean
+
+- Duplicated logic: `kindNotes` re-inlines `refutingKind`; `opinionAtN_of_settled` repeats `state_eq_of_masses`; `forall_opinionAtN` and `rival_belief_le` copy inductions from `Proto/Attack.lean`. Fix: share them, if this prototype is carried forward. Found in the programs 11 and 11b pull request.
+- `recordedAgainst` is undated (it reads `s.evidence`, not `.asOf y`), so a shared paper in a later year suppresses the re-identification rule in earlier years too. Fix: date it. Found in the programs 11 and 11b pull request.
+
+## scripts/stress/attack2_score.py (second entry)
+
+- `flag = DROPPED_OVERRIDE.get((study, cid), flag)` inside `for cid in ids:` would leak an override to later ids on the same row (no row has two today). Fix: a loop-local variable. Found in the programs 11 and 11b pull request.
+
+## biolean/emit_lean.py
+
+- `check` still skips grounded MONDO disease objects, although `Target.disease` now exists. Fix: emit them as disease targets. Found when pull request 1 was merged.

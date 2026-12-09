@@ -7,6 +7,14 @@ is, and every change the programs propose, is in [../formal-system.md](../formal
 Updated 2026-11-19 (program 11b added and run; program 12 added, not run; program 11 is as of
 2026-11-14; the other rows are as of 2026-11-01).
 
+**"Today's core" below means the core before 2026-12-08** (commit 2d1b390 and earlier; each row
+gives its own run date, and program 12 was not run).
+On 2026-12-08 the core gained `Target.disease`, `Kind.variant` and two signed chaining rules,
+`viaProcess` and `viaPhenotype` (pull request 1). No program was re-run. Two results are known to be
+out of date: program 02b's "a loop through a process cannot be chained" rows, and program 12's
+"cannot join links with a sign". The stress files that pin the rule set were updated to compile and
+say so where it matters (`BioLean/Stress/Feedback.lean`, `chainable`).
+
 ## Summary
 
 - **16 programs; 14 have cases of their own, 1,075 stress cases run on today's core** (plus 8 prototype-only rows). Program 01's
@@ -109,7 +117,7 @@ One line each; the program doc has the detail.
 | 10c | learned rules in the core (C) or outside it (F) |
 | 11 | how an idea becomes refuted (an undercut never adds disbelief); how much a reply takes off; what kind a retraction notice is; rules for where a paper goes. Until then attacks stay beside the core |
 | 11b | adopt "a retraction notice is near certain" as a curation rule; reject net strength; keep or drop "a reply adds" and "re-identification refutes" (neither helped); restate the exit test "Slater refuted" |
-| 12 | chain through a process unsigned, or add a signed rule; steps and links from DisMech, or hand-written; end at tremor or bradykinesia; a library or a stress set |
+| 12 | chain through a process unsigned, or add a signed rule (settled 2026-12-08: the signed rule `viaProcess` is in the core); steps and links from DisMech, or hand-written; end at tremor or bradykinesia; a library or a stress set |
 
 Three programs wanted the same end year on `Evidence` (03, 09, 10a). **Dan rejected it on
 2026-11-14** as arbitrary, in favour of attacks (program 11). So the choices listed above for 03

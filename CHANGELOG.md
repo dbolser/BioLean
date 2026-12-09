@@ -2,6 +2,30 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-08 to 12-09 (consolidation; Parkinson's is the next deliverable)
+- Plan. Five strands had stalled since November. One path now: record what exists, check the 62
+  quotes in the DisMech Parkinson's file against their papers, then build the Parkinson's model
+  (program 12), starting with the evidence-weight fix. Immunology (10 of 19 batches), the abstracts
+  proposals, more attack rules and the IPF extras are parked. The IPF part of the grant was dropped.
+- Core change: `Target.disease`, `Kind.variant`, `viaProcess` and `viaPhenotype` merged from the IPF
+  side quest (pull request 1). Nine stress and prototype files match with no wildcard and stopped
+  compiling, as designed; each got the new case. No program was re-run, so program 02b's "a loop
+  through a process cannot be chained" and program 12's "cannot join links with a sign" are out of date.
+- Found: the evidence de-duplication bug (a paper that both supports and refutes loses one item) is
+  not a one-line fix on main; it moves pinned results in programs 03 and 10a (`TODO.md`).
+- Relation Ontology: a maintainer confirmed issue 897; fixes for 897, 898 and 899 are open upstream
+  (pull requests 904 to 906). Issue 900 has no reply.
+
+## 2026-11-14 to 11-19 (attacks in place of an end year; Parkinson's proposed)
+- Decision (Dan, 2026-11-14): no end year on evidence and no decay. A paper stops counting because
+  another statement attacks it; an attack on an attack restores the target, never above its original.
+- Program 11: prototype beside the core, nine case studies, 169 cases. Right answers 60 to 94, mostly
+  cases the core could not state before; wrong answers stayed at 29. Slater is still never refuted.
+- Program 11b: four rule changes, none helps (94 right before, 93 to 95 with one, 94 with all four).
+  Where a paper is filed decides the verdict more than any rule does.
+- Program 12 written, not run: a disease from cell biology to symptoms, on Parkinson's, with DisMech's
+  37 steps, 68 links and 4 rival accounts as the skeleton (62 quotes on 45 links; 23 links have none).
+
 ## 2026-10-29 to 11-01 (decisions one at a time; thirteen programs of work)
 - Decisions. 1 (from instances to universals): deferred to research; Dan leans to option (k), common
   descent as a defeasible default. 2 (feedback loops): a loop is a claim, `Claim.homeostasis`. 3 to 10:

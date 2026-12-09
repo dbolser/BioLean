@@ -3,14 +3,15 @@
 Where BioLean stands, what we have learned, and what is open. Updated at milestones, not per
 commit. History of findings and decisions: [CHANGELOG.md](CHANGELOG.md). Direction: [ROADMAP.md](ROADMAP.md).
 
-Last updated 2026-11-01 (after the thirteen decision programs).
+Last updated 2026-12-09 (programs 11, 11b and 12 recorded; disease targets and two chaining rules
+added to the core). The findings list below was last revised 2026-11-01.
 
 ## What exists
 
 | piece | state | where |
 |---|---|---|
-| Lean core: opinions over ℚ, fuse, chain, proved laws | built; `lake build` builds all four libraries (3,204 jobs) | `BioLean/Belief.lean` |
-| Claim shape: signed effect, mediatedBy, five targets, eleven entity kinds | built | `BioLean/Claim.lean`, `Ontology.lean` |
+| Lean core: opinions over ℚ, fuse, chain, proved laws | built; `lake build` builds all four libraries (3,224 jobs, 2026-12-09) | `BioLean/Belief.lean` |
+| Claim shape: signed effect, mediatedBy, six targets (disease added 2026-12-08), twelve entity kinds (variant added 2026-12-08) | built | `BioLean/Claim.lean`, `Ontology.lean` |
 | Relational claims `Claim.rel` / `Claim.notRel` over RO, typed by RO domain and range | built (M1) | `BioLean/Rel.lean`, `Claim.lean` |
 | RO imported as data: 642 relations, 164 property chains (126 enabled, 38 blocked after hand-check), 124 inverses, 45 transitive; release pinned | generated from ro.owl | `BioLean/RO.lean`, `scripts/ro/`, `docs/ro-chain-check.md` |
 | Ontology is_a imported as data: ancestor closure of the 1,158 used GO, UBERON, CL, ChEBI and NCBITaxon CURIEs (of 1,493 used), 3,588 terms and 4,897 edges after the M4 children and Sulfolobus, NCBITaxon via OLS4; search tree for fast `decide`; 9 retired used terms | generated | `BioLean/Ontology/IsA.lean`, `scripts/ontology/import_isa.py`, `Tests/IsA.lean` |
@@ -29,8 +30,8 @@ Last updated 2026-11-01 (after the thirteen decision programs).
 | Closure search over the textbook; 60 derived facts certified | built | `scripts/search/`, `BioLean/Examples/Closure.lean`, `docs/closure-search.md` |
 | Statements with PMID evidence, swappable reliability table | built | `BioLean/Evidence.lean` |
 | Feedback loop as a claim, `Claim.homeostasis` (decision 2) | built; textbook sentences not yet annotated | `BioLean/Claim.lean`, `Examples/Homeostasis.lean` |
-| Decision programs: 13 programs, 906 stress cases on today's core (263 right, 161 wrong, 406 silent, 76 inexpressible), prototypes of 58 extensions, none adopted | built, all in the default build | `docs/programs/`, `BioLean/Stress/`, `BioLean/Proto/`, `data/stress/`, `docs/formal-system.md` |
-| Derivation (lit, viaActivity, viaAmount, both), axioms, verdicts, `Established` | built, `decide +kernel` | `BioLean/Derivation.lean` |
+| Decision programs: 16 programs, 1,075 stress cases on the core before 2026-12-08 (323 right, 190 wrong, 444 silent, 118 inexpressible), prototypes of 58 extensions, none adopted. Program 11 (attacks in place of an end year) and 11b (four attack rules, no gain) ran; program 12 (Parkinson's) is written, not run | built, all in the default build | `docs/programs/`, `BioLean/Stress/`, `BioLean/Proto/`, `data/stress/`, `docs/formal-system.md` |
+| Derivation (lit, viaActivity, viaAmount, both; viaProcess and viaPhenotype since 2026-12-08, used by no library yet), axioms, verdicts, `Established` | built, `decide +kernel` | `BioLean/Derivation.lean` |
 | Demo: semaglutide reduces feeding, 12 statements, 66 verified quotes | built, theorems check | `BioLean/Examples/Ozempic.lean` |
 | Python pipeline: corpus → Claude extraction → grounding → Lean | runs; 15 of 22 abstracts extracted | `biolean/` |
 | Formalism survey: 11 papers in 6 formalisms | done | `docs/formalisms/` |
@@ -121,12 +122,13 @@ outside it, and the 58 proposed extensions are in [docs/formal-system.md](docs/f
 | weight of logical steps | decided: RO-chain steps use `Opinion.weakest` (min belief), after the chain-length experiment showed sound 12-step partonomies falling to 0.28 under product | done |
 | feedback loops | decided (Dan, 2026-10-29): name the loop as a claim in its own right (`Claim.homeostasis regulator held`, example `Examples/Homeostasis.lean`); the closure flags each chain with its named loop (7 loops, 95 chains). No dynamics: ODE models are left to others | built; textbook sentences not yet annotated with it |
 | `isaInheritEffect` rule | a is_a b, b →s t ⊢ a →s t; sound, 56 uses in the closure; added in M2 (`Derivation.isaInheritEffect`, opinion `weakest`) | done |
-| `Target.disease` | one textbook claim (obesity causes T2D) needs a disease target | open, small |
+| `Target.disease` | one textbook claim (obesity causes T2D) needs a disease target | built 2026-12-08 (`Target.disease`, pull request 1) |
+| null results against a claim | a tested-and-found-nothing result cannot count against a claim today (IPF round 2). Options: a clash between `noEffect` and `effect` that moves belief to disbelief, or evidence on a whole hypothesis claim | open |
 | caveated chains / trivial conclusions | decided in principle (Dan, 2026-10-28): use information content of the ontology term (Resnik: -log p from descendant count or annotation frequency) as the triviality threshold for conclusions, replacing the hub list in the closure search and the flat discount idea. Not implemented | open |
 | evidence kinds | keep the enum vs ECO codes with a reliability map | ECO; weights researched in [10a](docs/programs/10a-evidence-weights.md): only 'drop retracted papers' is safe today | open |
 | coverage measure for generalize | clade fraction vs phylogenetic bracketing | bracketing kept as is, its incoherence a theorem (`cellular_above_eukaryota`). How to get from instances to universals is deferred (Dan, 2026-10-29) to a program of work: `docs/programs/01-universals-and-descent.md` | deferred |
 | base rate per claim | fixed 1/2 vs per-claim prior | per claim, source undecided; 03 and 10a propose conflicting forms (`docs/formal-system.md` 4.2) |
-| rivals | id list on Statement vs multinomial opinion over alternatives | built as `Rivalry`. Program [03](docs/programs/03-rivals-and-hypotheses.md): enter each item once (14 FAIL to 1); no frame type needed; open choice: an end year on Evidence | deferred to program |
+| rivals | id list on Statement vs multinomial opinion over alternatives | built as `Rivalry`. Program [03](docs/programs/03-rivals-and-hypotheses.md): enter each item once (14 FAIL to 1); no frame type needed; the end year on Evidence was rejected (Dan, 2026-11-14) in favour of attacks, program [11](docs/programs/11-attack-and-reinstatement.md), which stay beside the core | deferred to program |
 
 ## Known limits (not fixable inside the framework; must be stated)
 
