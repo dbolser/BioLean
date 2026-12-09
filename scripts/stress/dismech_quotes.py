@@ -41,7 +41,7 @@ def fetch(pmids):
 
 
 def main():
-    doc = yaml.safe_load((ROOT / "dismech/Parkinsons_Disease.yaml").read_text())
+    doc = yaml.safe_load((ROOT / "dismech/Parkinsons_Disease.yaml").read_text(encoding="utf-8"))
     items = []
     for step in doc["pathophysiology"]:
         for link in step.get("downstream") or []:
@@ -65,8 +65,8 @@ def main():
         text = squash(paper.get("title", "") + " " + paper.get("abstract", ""))
         item["in_abstract"] = bool(item["quote"]) and squash(item["quote"]) in text
         item["title_matches"] = squash(item["stated_title"] or "").rstrip() == squash(paper.get("title", ""))
-    (ROOT / "e1/items.json").write_text(json.dumps(items, indent=1, ensure_ascii=False) + "\n")
-    (ROOT / "e1/papers.json").write_text(json.dumps(papers, indent=1, ensure_ascii=False) + "\n")
+    (ROOT / "e1/items.json").write_text(json.dumps(items, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    (ROOT / "e1/papers.json").write_text(json.dumps(papers, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     links = {(i["source"], i["target"]) for i in items}
     print(f"items {len(items)}, links {len(links)}, papers {len(papers)} of {len({i['pmid'] for i in items})} found")
     print(f"quote in title or abstract: {sum(i['in_abstract'] for i in items)}")

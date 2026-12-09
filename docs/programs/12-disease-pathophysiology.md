@@ -416,8 +416,9 @@ both ends); full text was read for 5 papers only, where the quote was not in the
 After E1, Dan chose the middle course: keep DisMech's steps and links, keep its 25 sound quotes,
 and source the rest ourselves, starting with the chain. Eight links of the chain had no sound
 quote. For each, two agent searchers proposed quotes for and against from PubMed abstracts, and
-one agent checker marked them with E1's test. A script then confirmed every quote is in its
-abstract (81 of 81). Marks: `data/stress/12/chain/marks.tsv`. No person has checked them.
+one agent checker marked them with E1's test. A script then matched each quote against its
+abstract: 80 of 81 match. The miss (L8b-11, not sound) starts with a section label that PubMed
+stores apart from the text. Marks: `data/stress/12/chain/marks.tsv`. No person has checked them.
 
 | link | sound for | sound against | what the support is | main rival cause |
 |---|---:|---:|---|---|
@@ -425,9 +426,9 @@ abstract (81 of 81). Marks: `data/stress/12/chain/marks.tsv`. No person has chec
 | mitochondrial dysfunction to vesicle trafficking failure | 4 | 0 | ATP loss impairs vesicle cycling, but in hippocampal and fly synapses, not dopaminergic neurons | LRRK2 acting on auxilin |
 | vesicle trafficking failure to autophagy-lysosome dysfunction | 3 | 0 | one neuron study on the LRRK2-Rab route, two VPS35 studies in non-neuronal cells | LRRK2 binding the lysosomal proton pump, independent of its kinase |
 | autophagy-lysosome dysfunction to alpha-synuclein aggregation | 4 | 1 | three cell experiments (glucocerebrosidase loss, blocked chaperone-mediated autophagy), one review | existing misfolded seeds; lysosomal failure worsens but does not start aggregation |
-| circuit dysfunction to bradykinesia | 3 | 0 | one mouse intervention, one human stimulation study, one review | none survived |
+| circuit dysfunction to bradykinesia | 3 | 0 | one mouse intervention, one human stimulation study, one review | disrupted movement-related basal ganglia activity rather than firing rate or oscillations; loss of cortical compensation sets how severe it is (neither sound, and both keep the cause in or near the basal ganglia) |
 | circuit dysfunction to rigidity | 4 | 0 | three reviews and a case report; no experiment | brainstem muscle-tone systems (not sound) |
-| circuit dysfunction to resting tremor | 3 | 1 | weak form only: basal ganglia trigger the tremor | the cerebello-thalamo-cortical circuit generates it |
+| circuit dysfunction to resting tremor | 3 | 1 | weak form only: two quotes say the basal ganglia trigger the tremor; one review says they produce it jointly with thalamocortical resonance | the cerebello-thalamo-cortical circuit generates it |
 | circuit dysfunction to postural instability | 4 | 0 | background statements; no manipulation of basal ganglia output | cholinergic loss in the pedunculopontine nucleus (not sound) |
 
 Totals: 31 sound quotes of 81 proposed (28 for, 3 against). Every chain link now has at least 3
