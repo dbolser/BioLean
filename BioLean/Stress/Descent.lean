@@ -316,7 +316,7 @@ species (L6, D13): `Ctx` has no population slot either. -/
 def kindName : Kind → String
   | .chemical => "chemical" | .protein => "protein" | .gene => "gene" | .process => "process"
   | .function => "function" | .phenotype => "phenotype" | .disease => "disease" | .anatomy => "anatomy"
-  | .cellType => "cellType" | .component => "component" | .taxon => "taxon"
+  | .cellType => "cellType" | .component => "component" | .taxon => "taxon" | .variant => "variant"
 
 /-- The fields of a context: taxon, anatomy, cell type, component, stage, life stage, condition. No
 population (cave fish, lactase-persistent herders). -/

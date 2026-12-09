@@ -85,6 +85,7 @@ def ruleName {c : Claim} : Derivation c → String
   | .compareIntervals .. => "compareIntervals" | .weaken .. => "weaken" | .notRelSub .. => "notRelSub"
   | .notRelObj .. => "notRelObj" | .refineMono .. => "refineMono" | .isaInheritEffect .. => "isaInheritEffect"
   | .transport .. => "transport" | .generalize .. => "generalize"
+  | .viaProcess .. => "viaProcess" | .viaPhenotype .. => "viaPhenotype"
 
 def chapters : List Lean.Name :=
   [`CellStructureAndFunction, `HowCellsObtainEnergy, `MolecularBiology, `Photosynthesis,

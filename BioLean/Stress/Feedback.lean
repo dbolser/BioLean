@@ -72,16 +72,19 @@ def homeoFields : Claim → Option (String × String)
 /-- The kinds of target. No wildcard: a ratio target (energy charge) or a set-point target breaks it. -/
 def targetShape : Target → String
   | .activity .. => "activity" | .amount .. => "amount" | .process .. => "process"
-  | .phenotype .. => "phenotype" | .site .. => "site"
+  | .phenotype .. => "phenotype" | .site .. => "site" | .disease .. => "disease"
 
 def targetCurie : Target → String
   | .activity p _ => p.curie | .amount m => m.curie | .process p => p.curie
-  | .phenotype p => p.curie | .site a => a.curie
+  | .phenotype p => p.curie | .site a => a.curie | .disease d => d.curie
 
 /-- Can the two core chaining rules join `c₁` then `c₂`? `viaAmount` needs `c₁` to end on an
 amount and `viaActivity` on an activity, and `c₂`'s agent to be that very entity (kind, curie and
 label). This mirrors the premises of the two rules in `Derivation.lean`; it is used only to pin
-where a loop cannot be closed. There is no rule with a process or phenotype in the middle. -/
+where a loop cannot be closed. When program 02b ran (2026-11-01) there was no rule with a process or
+phenotype in the middle. `viaProcess` and `viaPhenotype` were added to the core on 2026-12-08 and are
+not mirrored here, so the "cannot be chained" rows below (L06, L13, P01 and the textbook pairs) record
+the core of 2026-11-01 and have not been re-run. -/
 def chainable : Claim → Claim → Bool
   | .effect _ _ (.amount (k := k) m), .effect (k := k') b _ _ => k == k' && m.curie == b.curie && m.label == b.label
   | .effect _ _ (.activity (k := k) m _), .effect (k := k') b _ _ => k == k' && m.curie == b.curie && m.label == b.label

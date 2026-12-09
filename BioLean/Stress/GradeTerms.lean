@@ -1001,7 +1001,7 @@ open Lean Meta in
   let pinned : List (Name × List Name × List Name) := [
     (``Claim.rel, [`relChain, `refineMono], [`relChain, `fusionAdds, `notRelSub, `notRelObj, `refineMono, `isaInheritEffect]),
     (``Claim.notRel, [`notRelSub, `notRelObj], [`notRelSub, `notRelObj]),
-    (``Claim.effect, [`isaInheritEffect], [`viaActivity, `viaAmount, `isaInheritEffect, `transport]),
+    (``Claim.effect, [`isaInheritEffect], [`viaActivity, `viaAmount, `viaProcess, `viaPhenotype, `isaInheritEffect, `transport]),
     (``Claim.count, [], [`sequencesOver, `pigeonhole, `perSet, `fusionAdds]),
     (``Claim.measure, [], [`compareIntervals]),
     (``Claim.quant, [], [])]

@@ -42,7 +42,7 @@ def base (c : String) : String := (c.splitOn "&").headD c
 
 def targetCurie : Target → String
   | .activity p _ => p.curie | .amount m => m.curie | .process p => p.curie
-  | .phenotype p => p.curie | .site a => a.curie
+  | .phenotype p => p.curie | .site a => a.curie | .disease d => d.curie
 
 /-! ## (B, C, D) The loop as data -/
 
@@ -146,6 +146,8 @@ def premises : {c : Claim} → Derivation c → List (String × Sign × String)
       | _ => []
   | _, .viaAmount d₁ d₂ => premises d₁ ++ premises d₂
   | _, .viaActivity d₁ d₂ => premises d₁ ++ premises d₂
+  | _, .viaProcess d₁ d₂ => premises d₁ ++ premises d₂
+  | _, .viaPhenotype d₁ d₂ => premises d₁ ++ premises d₂
   | _, .isaInheritEffect _ d => premises d
   | _, .both d₁ d₂ => premises d₁ ++ premises d₂
   | _, _ => []

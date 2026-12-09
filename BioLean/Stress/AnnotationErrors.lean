@@ -270,7 +270,7 @@ def tokens (c : String) : List String :=
 
 def Target.curie : Target → String
   | .activity p _ => p.curie | .amount m => m.curie | .process p => p.curie
-  | .phenotype p => p.curie | .site a => a.curie
+  | .phenotype p => p.curie | .site a => a.curie | .disease d => d.curie
 
 /-- The subject and object curies of a claim (the shapes the closure loads). -/
 def curies : Claim → List String
