@@ -38,3 +38,11 @@ One line each: what is wrong, the fix, and where it was found.
 ## biolean/emit_lean.py
 
 - `check` still skips grounded MONDO disease objects, although `Target.disease` now exists. Fix: emit them as disease targets. Found when pull request 1 was merged.
+
+## BioLean/Proto/Attack.lean
+
+- `bracketAt` may return bounds that do not bound later rounds when an attack undercuts a refuting item of its own statement (claimed by a review bot; not reproduced). Fix: check `w.sparesAttackers` and `w.spares s` first, or return no bracket. Found in the programs 11 and 11b pull request.
+
+## scripts/stress/attack2_rivals03.py
+
+- R08c is marked PASS under the re-identification rule on its verdict alone, although the rule adds disbelief the case says it should not (`R08c_S2_one_paper_twice`). Fix: after Dan's choice in `docs/programs/11b-attack-rules.md` section 12, score the full criterion or report the verdict-only count separately. Found in the programs 11 and 11b pull request.
