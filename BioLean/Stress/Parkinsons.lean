@@ -10,7 +10,7 @@ imported by `BioLean.lean`. Check with `lake env lean BioLean/Stress/Parkinsons.
 The chain:
 
     vesicle trafficking → autophagy → alpha-synuclein aggregation → neuroinflammation →
-    nigral dopaminergic neuron loss → striatal dopamine → basal ganglia output → motor signs
+    nigral dopaminergic neuron loss → striatal dopamine → basal ganglia circuit dysfunction → motor signs
 
 Each pin records what the core does, not what it should do. What the file shows:
 
@@ -42,17 +42,17 @@ def toCircuit := viaProcess toDopamine (lit dopamine_circuit)
 
 /-- Vesicle trafficking lowers bradykinesia: seven links, signs `+ − + + − − +`. -/
 def toBradykinesia : Derivation (.effect vesicleTransport .neg (.phenotype bradykinesia)) :=
-  viaProcess toCircuit (lit circuit_bradykinesia)
+  viaPhenotype toCircuit (lit circuit_bradykinesia)
 def toRigidity : Derivation (.effect vesicleTransport .neg (.phenotype rigidity)) :=
-  viaProcess toCircuit (lit circuit_rigidity)
+  viaPhenotype toCircuit (lit circuit_rigidity)
 def toTremor : Derivation (.effect vesicleTransport .neg (.phenotype restingTremor)) :=
-  viaProcess toCircuit (lit circuit_tremor)
+  viaPhenotype toCircuit (lit circuit_tremor)
 def toInstability : Derivation (.effect vesicleTransport .neg (.phenotype posturalInstability)) :=
-  viaProcess toCircuit (lit circuit_instability)
+  viaPhenotype toCircuit (lit circuit_instability)
 
 /-- The downstream half: neuron loss raises bradykinesia. -/
 def neuronLossToBradykinesia : Derivation (.effect nigralNeuronLoss .pos (.phenotype bradykinesia)) :=
-  viaProcess (viaProcess (lit neuronLoss_dopamine) (lit dopamine_circuit)) (lit circuit_bradykinesia)
+  viaPhenotype (viaProcess (lit neuronLoss_dopamine) (lit dopamine_circuit)) (lit circuit_bradykinesia)
 
 /-- The side branch: oxidative stress lowers the synaptic vesicle cycle. -/
 def stressToVesicles : Derivation (.effect oxidativeStress .neg (.process synapticVesicleCycle)) :=
@@ -60,7 +60,7 @@ def stressToVesicles : Derivation (.effect oxidativeStress .neg (.process synapt
 
 /-- The same chain with one link's sign flipped: the conclusion flips, in the type. -/
 def flipped : Derivation (.effect vesicleTransport .pos (.phenotype bradykinesia)) :=
-  viaProcess
+  viaPhenotype
     (viaProcess (viaPhenotype (viaProcess (viaProcess
       (viaProcess toAutophagy (lit { autophagy_aggregation with
         claim := .effect autophagy .pos (.process inclusionAssembly) }))

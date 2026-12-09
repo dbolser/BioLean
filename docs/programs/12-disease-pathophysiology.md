@@ -475,8 +475,8 @@ result pinned. This is E3 and E4(b) for the chain.
 | aggregation raises neuroinflammation | 0.89 | 0 | established |
 | neuroinflammation raises nigral neuron loss | 0.68 | 0.22 | unsupported |
 | neuron loss lowers striatal dopamine signalling | 0.94 | 0 | established |
-| dopamine signalling holds down basal ganglia output | 0.94 | 0 | established |
-| basal ganglia output raises bradykinesia | 0.83 | 0 | established |
+| dopamine signalling prevents basal ganglia circuit dysfunction | 0.94 | 0 | established |
+| circuit dysfunction raises bradykinesia | 0.83 | 0 | established |
 | ... rigidity | 0.85 | 0 | established |
 | ... resting tremor | 0.67 | 0.17 | unsupported |
 | ... postural instability | 0.83 | 0 | established |
@@ -496,9 +496,10 @@ result pinned. This is E3 and E4(b) for the chain.
   conclusion carries 0 against. A reader of the conclusion cannot see that anything was disputed.
 
 What was lost in stating it (E3, for these 12 links only):
-- "Basal ganglia circuit dysfunction" has no term. It is written as GABAergic transmission in the
-  basal ganglion: the place and transmitter are kept, the circuit (direct against indirect
-  pathway) is lost.
+- "Basal ganglia circuit dysfunction" has no term in HP or MP, so it has a local id. What the
+  dysfunction is (raised inhibitory output, beta synchrony, direct against indirect pathway) is
+  not stated, because the quotes do not agree on it. A first draft wrote it as raised GABAergic
+  output; a reviewer on pull request 7 showed several quotes do not say that.
 - "Alpha-synuclein aggregation" is written as inclusion body assembly, which does not name the
   protein.
 - Cell type is lost throughout: no claim says "in dopaminergic neurons", though three upstream

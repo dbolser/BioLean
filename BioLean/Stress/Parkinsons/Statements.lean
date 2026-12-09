@@ -72,8 +72,8 @@ def neuronLoss_dopamine : Statement where
 
 def dopamine_circuit : Statement where
   id := "dopamine_circuit"
-  text := "striatal dopamine signalling holds down basal ganglia inhibitory output"
-  claim := .effect striatalDopamine .neg (.process basalGangliaOutput)
+  text := "striatal dopamine signalling prevents basal ganglia circuit dysfunction"
+  claim := .effect striatalDopamine .neg (.phenotype circuitDysfunction)
   evidence := [
     { pmid := 9014419, year := 1997, kind := .review, polarity := .supports, note := "Dopamine depletion in parkinsonian patients causes an increase in neuronal activities in the globus pallidus internal segment and the substantia nigra pars reticulata, resulting in an inhibition of neurons in the thalamus and pedunculopontine nucleus, and developing akinesia and rigidity." },
     { pmid := 18781672, year := 2008, kind := .review, polarity := .supports, note := "Dopaminergic depletion in Parkinson's disease disrupts the corticostriatal balance leading to increased activity the indirect circuit and reduced activity in the direct circuit." },
@@ -87,8 +87,8 @@ def dopamine_circuit : Statement where
 
 def circuit_bradykinesia : Statement where
   id := "circuit_bradykinesia"
-  text := "basal ganglia inhibitory output raises bradykinesia"
-  claim := .effect basalGangliaOutput .pos (.phenotype bradykinesia)
+  text := "basal ganglia circuit dysfunction raises bradykinesia"
+  claim := .effect circuitDysfunction .pos (.phenotype bradykinesia)
   evidence := [
     { pmid := 11673316, year := 2001, kind := .review, polarity := .supports, note := "We argue that bradykinesia results from a failure of basal ganglia output to reinforce the cortical mechanisms that prepare and execute the commands to move." },
     { pmid := 17335810, year := 2007, kind := .observational, polarity := .supports, note := "The current data provide proof of the principle that excessive beta synchrony within the basal ganglia-cortical loop may contribute to the slowing of movements in Parkinson's disease." },
@@ -97,8 +97,8 @@ def circuit_bradykinesia : Statement where
 
 def circuit_rigidity : Statement where
   id := "circuit_rigidity"
-  text := "basal ganglia inhibitory output raises rigidity"
-  claim := .effect basalGangliaOutput .pos (.phenotype rigidity)
+  text := "basal ganglia circuit dysfunction raises rigidity"
+  claim := .effect circuitDysfunction .pos (.phenotype rigidity)
   evidence := [
     { pmid := 1490318, year := 1992, kind := .observational, polarity := .supports, note := "This case suggests that excessive output from the subthalamic nucleus to the internal segment of globus pallidus plays a critical role in the pathophysiology of parkinsonian rigidity." },
     { pmid := 9014419, year := 1997, kind := .review, polarity := .supports, note := "Dopamine depletion in parkinsonian patients causes an increase in neuronal activities in the globus pallidus internal segment and the substantia nigra pars reticulata, resulting in an inhibition of neurons in the thalamus and pedunculopontine nucleus, and developing akinesia and rigidity." },
@@ -108,8 +108,8 @@ def circuit_rigidity : Statement where
 
 def circuit_tremor : Statement where
   id := "circuit_tremor"
-  text := "basal ganglia inhibitory output raises resting tremor"
-  claim := .effect basalGangliaOutput .pos (.phenotype restingTremor)
+  text := "basal ganglia circuit dysfunction raises resting tremor"
+  claim := .effect circuitDysfunction .pos (.phenotype restingTremor)
   evidence := [
     { pmid := 18037629, year := 2008, kind := .observational, polarity := .refutes, note := "We discuss the implications of these findings and argue that resting tremor in PD is generated in the cortico-ZI-VL-thalamocortical loop rather than in the cortico-basal-ganglia-thalamocortical loop." },
     { pmid := 21387372, year := 2011, kind := .observational, polarity := .supports, note := "This may explain why basal ganglia dysfunction is required for developing resting tremor, although a cerebellothalamic circuit produces it." },
@@ -119,8 +119,8 @@ def circuit_tremor : Statement where
 
 def circuit_instability : Statement where
   id := "circuit_instability"
-  text := "basal ganglia inhibitory output raises postural instability"
-  claim := .effect basalGangliaOutput .pos (.phenotype posturalInstability)
+  text := "basal ganglia circuit dysfunction raises postural instability"
+  claim := .effect circuitDysfunction .pos (.phenotype posturalInstability)
   evidence := [
     { pmid := 15869953, year := 2005, kind := .observational, polarity := .supports, note := "Thus, PD patients have directionally specific postural instability due to an ineffective stiffening response and inability to modify their postural responses for changing postural demands related to direction of perturbation and initial stance posture. These results suggest that the basal ganglia, in addition to regulating muscle tone and energizing postural muscle activation, also are critical for adapting postural response patterns for specific biomechanical conditions." },
     { pmid := 19656636, year := 2010, kind := .review, polarity := .supports, note := "While rigidity, bradykinesia and postural instability can be explained with changes in neurotransmitter concentrations and neuronal activity in basal ganglia, the pathogenesis of parkinsonian tremor is not fully understood." },
