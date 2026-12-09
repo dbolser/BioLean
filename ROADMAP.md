@@ -87,3 +87,7 @@ pattern). Holes in derivations fed to an ILP-style search over the ontology latt
 - **Status (2026-11-01, program 10b):** 52 curated statements imported and compiled; metformin is
   'unsupported' (0.12) on mouse data only. Errors enter at import (5 of 43 citations are about
   another protein). The deciding core change is a rule across organism conditions.
+- **Next (2026-12-09):** M8 on one topic. Program 12 builds a Parkinson's model from cell biology to
+  symptoms: check the 62 quotes in the DisMech file first, then about 35 to 45 statements with 200 to
+  250 checked citations and four rival accounts. Its first task is M6's weight fix: one database
+  record must not establish a claim alone.

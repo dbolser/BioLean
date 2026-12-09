@@ -6,6 +6,10 @@ Programs: [programs/README.md](programs/README.md).
 Updated 2026-11-14 for program 11 only: rows X12, X38 and X56, the end-year, time and non-monotone
 rows of 4.2, and the notes marked "program 11" in sections 3 and 5. Nothing else was re-checked.
 
+**Core change 2026-12-08** (pull request 1, from the IPF side quest, with no program): `Target.disease`,
+`Kind.variant`, and two signed chaining rules, `viaProcess` and `viaPhenotype`. The summary and
+sections 1 to 5 below describe the core of 2026-11-01 and were not re-checked against these.
+
 ## Summary
 
 - **What I did.** Read the core, the prototypes, the stress files and the program docs. Wrote
@@ -23,7 +27,7 @@ rows of 4.2, and the notes marked "program 11" in sections 3 and 5. Nothing else
 - **Update 2026-11-14.** Dan rejected the end year on `Evidence` (X12) as arbitrary. His design
   instead, attacks (X56), is built as a prototype and run on 169 cases:
   [programs/11-attack-and-reinstatement.md](programs/11-attack-and-reinstatement.md). Still not
-  adopted, and the core is unchanged.
+  adopted, and the core is unchanged by program 11.
 
 ## Words used here
 
@@ -204,7 +208,7 @@ No inversion rule: claims are class-level existentials. `clash` is a computation
 | 10 weights, literature, induction | [10a](programs/10a-evidence-weights.md), [10b](programs/10b-literature-at-scale.md), [10c](programs/10c-rule-induction.md) | drop retracted papers at import; importer M1; choose `Rule` (C) or learners outside (F) |
 | evidence that never stops counting (03, 09, 10a) | [11](programs/11-attack-and-reinstatement.md) | the end year is rejected (Dan, 2026-11-14). Keep attacks beside the core; first decide how an idea becomes refuted, how much a reply takes off, and what kind a retraction notice is |
 
-Open with no program: `Target.disease`.
+Adopted 2026-12-08 with no program: `Target.disease` (see the note at the top).
 
 ### 3.3 The veto list (reversible defaults, 2026-10-28)
 
