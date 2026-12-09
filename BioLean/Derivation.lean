@@ -233,6 +233,61 @@ def axioms : {c : Claim} → Derivation c → List Statement
 def pmids {c : Claim} (d : Derivation c) : List Nat :=
   (d.axioms.flatMap Statement.pmids).eraseDups
 
+/-! ### What a chain's opinion hides
+
+`chain` multiplies belief and drops disbelief, so a long chain of well-supported links reads as
+`unsupported`, and a link with real evidence against it leaves no trace in the conclusion. Rather than
+change the operator (which would move every earlier result), three read-outs sit beside the opinion:
+how many links multiply, the weakest link, and the strongest evidence against any link. Decision of
+2026-12-09, after the Parkinson's chain (program 12). -/
+
+/-- The number of links whose beliefs multiply along the longest path: one per literature statement
+or transport step on it. Steps that do not multiply (`both`, and the logical rules, which take the
+weakest premise) take the longest of their premises. -/
+def links : {c : Claim} → Derivation c → Nat
+  | _, .lit _ => 1
+  | _, .viaActivity ab bt => ab.links + bt.links
+  | _, .viaAmount am mt => am.links + mt.links
+  | _, .viaProcess ap pt => ap.links + pt.links
+  | _, .viaPhenotype aq qt => aq.links + qt.links
+  | _, .transport _ _ d .. => d.links + 1
+  | _, .both d₁ d₂ => max d₁.links d₂.links
+  | _, .relChain ab bc .. => max ab.links bc.links
+  | _, .notRelSub ab bc .. => max ab.links bc.links
+  | _, .notRelObj ac bc .. => max ac.links bc.links
+  | _, .sequencesOver a l .. => max a.links l.links
+  | _, .pigeonhole i hs e .. => max (max i.links hs.links) e.links
+  | _, .perSet p s .. => max p.links s.links
+  | _, .fusionAdds ix iy o cx cy .. => max (max (max (max ix.links iy.links) o.links) cx.links) cy.links
+  | _, .netYield m u .. => max m.links u.links
+  | _, .compareIntervals a b .. => max a.links b.links
+  | _, .weaken _ d => d.links
+  | _, .refineMono fg .. => fg.links
+  | _, .isaInheritEffect ab bt => max ab.links bt.links
+  | _, .generalize _ _ _ _ taxa d _ => ((List.finRange taxa.length).map fun i => (d i).links).foldl max 0
+
+/-- The statement the derivation rests on with the least belief, and that belief. The first one wins
+a tie. -/
+def weakestLink {c : Claim} (d : Derivation c) : Option (String × ℚ) :=
+  d.axioms.foldl (fun (acc : Option (String × ℚ)) s => match acc with
+    | some (_, b) => if s.opinion.belief < b then some (s.id, s.opinion.belief) else acc
+    | none => some (s.id, s.opinion.belief)) none
+
+/-- The statement with the most evidence against it, and that disbelief; `none` if no statement has
+any. The conclusion of a chain carries no disbelief, so this is where opposition to a link shows. -/
+def strongestAgainst {c : Claim} (d : Derivation c) : Option (String × ℚ) :=
+  d.axioms.foldl (fun (acc : Option (String × ℚ)) s =>
+    if s.opinion.disbelief = (0 : ℚ) then acc else match acc with
+    | some (_, x) => if x < s.opinion.disbelief then some (s.id, s.opinion.disbelief) else acc
+    | none => some (s.id, s.opinion.disbelief)) none
+
+/-- Some link has evidence against it at or above `τ`, the floor at which a competing mass counts as
+a real dispute (as in `Opinion.verdict`). -/
+def opposed {c : Claim} (d : Derivation c) (τ : ℚ := 1 / 4) : Bool :=
+  match d.strongestAgainst with
+  | some (_, x) => decide (τ ≤ x)
+  | none => false
+
 /-- A one-word reading of an opinion, with thresholds `θ` (established / refuted) and
 `τ` (the floor at which a competing mass counts as a real dispute). -/
 inductive Verdict
@@ -310,7 +365,13 @@ def sharedAxioms {c : Claim} (d : Derivation c) : List String :=
 def report {c : Claim} (d : Derivation c) : String :=
   let warn := if d.sharedAxioms.isEmpty then ""
     else s!"\nWARNING shared axioms (not independent): {d.sharedAxioms}"
-  s!"Claim: {c}\nVerdict: {repr d.verdict}  {d.opinion}{warn}\n\n{d.render}\n\n" ++
+  let weak := match d.weakestLink with
+    | some (i, b) => s!", weakest {i} (belief {b.toDecimal})" | none => ""
+  let against := match d.strongestAgainst with
+    | some (i, x) => s!"\n{if d.opposed then "WARNING " else ""}against: {i} (disbelief {x.toDecimal})"
+    | none => ""
+  s!"Claim: {c}\nVerdict: {repr d.verdict}  {d.opinion}{warn}\nLinks: {d.links}{weak}{against}\n\n" ++
+    s!"{d.render}\n\n" ++
     s!"Rests on {d.axioms.length} statements, {d.pmids.length} PMIDs: " ++
     s!"{d.pmids.map toString |> String.intercalate ", "}"
 

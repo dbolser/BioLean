@@ -111,6 +111,12 @@ Belief b, disbelief d, uncertainty u over ℚ; b + d + u = 1; b, d ≥ 0; u > 0.
 | `against` | (0, b, 1 − b) from a rival | `Rivalry` |
 | `prob a` | b + a·u, base rate a | no verdict reads it |
 
+Beside the opinion, three read-outs on a derivation (2026-12-09, after program 12): `links`, the number of
+beliefs that multiply on the longest path; `weakestLink`, the statement with least belief; and
+`strongestAgainst`, the statement with most disbelief, with `opposed` true when that reaches τ. They change
+no opinion or verdict. `chain` drops disbelief and compounds belief, so a long chain of strong links reads
+`unsupported` and a disputed link leaves no trace; the read-outs show both. `report` prints them.
+
 ### 1.5 Derivation rules (`Derivation.lean`)
 
 | rule | premises ⊢ conclusion | opinion | note |

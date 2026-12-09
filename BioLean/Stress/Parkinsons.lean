@@ -102,4 +102,21 @@ private def bd (o : Opinion) : ℚ × ℚ := (o.belief, o.disbelief)
 -- The flipped chain has the same strength: the sign lives in the type, not in the opinion.
 #guard bd flipped.opinion == bd toBradykinesia.opinion
 
+-- Read-outs beside the opinion (`Derivation.links`, `weakestLink`, `strongestAgainst`, `opposed`).
+-- The full chain: seven multiplying links, the weakest is autophagy to aggregation (0.57), which also
+-- has the most against it (0.30), above the dispute floor, so the chain is flagged as opposed.
+#guard (toBradykinesia.links, toBradykinesia.weakestLink, toBradykinesia.strongestAgainst,
+    toBradykinesia.opposed) ==
+  (7, some ("autophagy_aggregation", 27/47), some ("autophagy_aggregation", 14/47), true)
+-- The downstream half: three links, the weakest still established (0.83), nothing against. Its 0.74
+-- reads as unsupported only because three beliefs multiply; the read-outs show that.
+#guard (neuronLossToBradykinesia.links, neuronLossToBradykinesia.weakestLink,
+    neuronLossToBradykinesia.strongestAgainst, neuronLossToBradykinesia.opposed) ==
+  (3, some ("circuit_bradykinesia", 29/35), none, false)
+-- Tremor: the one study against tremor (1/6) is below the floor; the upstream link still dominates.
+#guard (toTremor.strongestAgainst, toTremor.opposed) == (some ("autophagy_aggregation", 14/47), true)
+-- The side branch: one study against (3/19), below the floor, so not flagged.
+#guard (stressToVesicles.links, stressToVesicles.strongestAgainst, stressToVesicles.opposed) ==
+  (2, some ("stress_mitochondria", 3/19), false)
+
 end BioLean.Stress.Parkinsons
