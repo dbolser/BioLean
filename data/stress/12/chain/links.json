@@ -54,5 +54,33 @@
   "target": "Postural Instability",
   "meaning": "Abnormal basal ganglia output causes postural instability (impaired postural reflexes, falls) in Parkinson's disease. Note the known rival account: postural instability responds poorly to levodopa and is linked to non-dopaminergic degeneration, such as cholinergic pedunculopontine nucleus loss.",
   "verdict": "All ten quotes are in their abstracts, but the link is only weakly supported: the four surviving supporting quotes (PMIDs 19656636, 22396783, 15869953, 24805070) are background assertions, an inference from patients versus controls, or a statement about a model, and none comes from a direct manipulation of basal ganglia output. The intervention studies are mixed (subthalamic stimulation or pallidotomy helps some aspects or some patients, and does not help levodopa-resistant instability), so none passed as a clean statement for or against. No opposing quote survived the strict bar, but together they point to the main alternative cause: loss of cholinergic neurons in the pedunculopontine nucleus, with cortical cholinergic loss as a contributor to falls."
+ },
+ {
+  "id": "M1",
+  "source": "Alpha-Synuclein Aggregation",
+  "target": "Neuroinflammation",
+  "meaning": "Aggregated or misfolded alpha-synuclein (oligomers, fibrils, Lewy pathology) activates microglia or astrocytes and causes a neuroinflammatory response in Parkinson's disease. The direction matters: aggregates causing inflammation, not inflammation promoting aggregation.",
+  "verdict": "The link is well supported: five support quotes survive, three of them direct cell-culture results showing aggregated, oligomeric or fibrillar alpha-synuclein activating microglia (PMIDs 15791003, 25969543, 23383169), plus one review sentence (32581765) and one mouse fibril-injection study that PubMed lists as a bioRxiv preprint (42990413). No opposing quote survives; the opposing papers limit the link without refuting it, showing that visible inclusions are neither needed for nor tightly matched to the inflammation, while still blaming injected fibrils or diffusible oligomers. The main alternative cause named is dopaminergic neuron degeneration triggering the microglial NLRP3 inflammasome without any aggregates (30381407); two mouse studies (33316306, 35092321) also place glial activation before inclusion formation."
+ },
+ {
+  "id": "M2",
+  "source": "Neuroinflammation",
+  "target": "Dopaminergic Neuron Loss",
+  "meaning": "Neuroinflammation (activated microglia, pro-inflammatory cytokines) causes the death or loss of dopaminergic neurons of the substantia nigra. The direction matters: inflammation causing neuron loss, not dying neurons provoking inflammation.",
+  "verdict": "All six quotes are in their PubMed abstracts; three supporting quotes and one opposing quote survive. The link is supported as a cause in the rat lipopolysaccharide model (one primary experiment, plus a review and a background sentence that restate it), but nothing that survived is human evidence, and the one review speaking generally only says inflammation \"can contribute\". The surviving opposing study points to mitochondrial dysfunction as the driver of dopaminergic neuron loss in PINK1 deficiency, where removing microglia did not save the neurons, so the link is best read as a contributing cause that does not hold in every form of the disease."
+ },
+ {
+  "id": "M3",
+  "source": "Dopaminergic Neuron Loss",
+  "target": "Striatal Dopamine Deficiency",
+  "meaning": "Loss of dopaminergic neurons in the substantia nigra pars compacta removes the nigrostriatal projection and so lowers dopamine in the striatum (caudate and putamen).",
+  "verdict": "The link is well supported in wording: all 8 supporting quotes are exact and state that nigral dopaminergic neuron loss leads to striatal dopamine depletion. Only one (PMID 24155314, genetic ablation in mice) is the paper's own finding; the other 7 are background or review assertions. None of the 4 opposing quotes survived. They do not contradict the link, but they point to two limits: in dopa-responsive dystonia striatal dopamine falls from failed synthesis (loss of tyrosine hydroxylase activity and protein) with neurons intact, and in human Parkinson's brains putamen terminal markers are lost faster than nigral cell bodies, so terminal (axon) degeneration may come before cell-body loss."
+ },
+ {
+  "id": "M4",
+  "source": "Striatal Dopamine Deficiency",
+  "target": "Basal Ganglia Circuit Dysfunction",
+  "meaning": "Loss of striatal dopamine causes abnormal basal ganglia circuit activity: overactivity of the indirect pathway and subthalamic nucleus, underactivity of the direct pathway, raised inhibitory output from the internal globus pallidus and substantia nigra reticulata, or abnormal beta-band synchrony.",
+  "verdict": "The link is well supported: all 12 quotes are in their PubMed abstracts, and 8 of the 8 supporting quotes survive, four of them primary rat experiments or reviews that state outright that striatal dopamine loss causes raised internal pallidum and nigra reticulata output, a direct/indirect pathway imbalance, or beta synchrony (three of the survivors are background or weak-source statements). None of the 4 opposing quotes survives as a contradiction of the link as stated, and they point to no alternative cause. They do set real limits: subthalamic overactivity and exaggerated beta are not universal (absent in dopamine-depleted mice in PMID 32112413, and subthalamic activity was reduced in PMID 24723855), and beta appears only days after chronic depletion, so that part runs through slow plastic or compensatory changes rather than directly from the missing dopamine."
  }
 ]

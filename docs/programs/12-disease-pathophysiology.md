@@ -453,3 +453,59 @@ What this does not show:
 - Searchers were told the link they were looking for. This finds support; it does not measure
   how the literature divides.
 
+## 14. The chain on the core (2026-12-09)
+
+Dan left the gap to my judgement. I took the second course: the chain starts at endosomal
+trafficking, and oxidative stress to mitochondria to the synaptic vesicle cycle is a side branch
+that does not join it.
+
+**More evidence first.** Four links of the chain had one DisMech quote each. A second search,
+same method, proposed 40 quotes for them; 25 are sound (24 for, 1 against). Totals over both
+searches: 121 proposed, 120 matched to their abstracts by script, 56 sound (52 for, 4 against).
+One of the two searchers for "neuroinflammation to neuron loss" was stopped by the model's
+safety filter and returned nothing, so that link was searched from one angle only.
+
+**Stated and derived.** `BioLean/Stress/Parkinsons.lean`: 12 statements, 59 evidence items, every
+result pinned. This is E3 and E4(b) for the chain.
+
+| link | belief | against | verdict |
+|---|---:|---:|---|
+| vesicle trafficking supports autophagy | 0.75 | 0 | unsupported |
+| autophagy lowers alpha-synuclein aggregation | 0.57 | 0.30 | contested |
+| aggregation raises neuroinflammation | 0.89 | 0 | established |
+| neuroinflammation raises nigral neuron loss | 0.68 | 0.22 | unsupported |
+| neuron loss lowers striatal dopamine signalling | 0.94 | 0 | established |
+| dopamine signalling holds down basal ganglia output | 0.94 | 0 | established |
+| basal ganglia output raises bradykinesia | 0.83 | 0 | established |
+| ... rigidity | 0.85 | 0 | established |
+| ... resting tremor | 0.67 | 0.17 | unsupported |
+| ... postural instability | 0.83 | 0 | established |
+| side branch: oxidative stress lowers mitochondrial respiration | 0.68 | 0.16 | unsupported |
+| side branch: respiration supports the synaptic vesicle cycle | 0.88 | 0 | established |
+
+"Established" needs belief of at least 0.8 with little against.
+
+- **The chain derives with the right sign.** Trafficking lowers bradykinesia, through seven links
+  with signs `+ - + + - - +`. Flipping one link's sign flips the conclusion (E4(b) passes).
+- **Its belief is 0.19, unsupported.** Belief after each link: 0.75, 0.43, 0.38, 0.26, 0.25, 0.23,
+  0.19. The fall is upstream, at the two links with a study against them.
+- **The downstream half is 0.74, also unsupported.** Neuron loss to dopamine to circuit to
+  bradykinesia: three links, each established, and the chain of them is not. The rule multiplies
+  belief, so no chain of three or more links at these strengths can be established.
+- **Disbelief does not travel.** The two upstream links carry 0.30 and 0.22 against. The
+  conclusion carries 0 against. A reader of the conclusion cannot see that anything was disputed.
+
+What was lost in stating it (E3, for these 12 links only):
+- "Basal ganglia circuit dysfunction" has no term. It is written as GABAergic transmission in the
+  basal ganglion: the place and transmitter are kept, the circuit (direct against indirect
+  pathway) is lost.
+- "Alpha-synuclein aggregation" is written as inclusion body assembly, which does not name the
+  protein.
+- Cell type is lost throughout: no claim says "in dopaminergic neurons", though three upstream
+  links are shown only in other cells (section 13).
+- Evidence kind is coarse: every human study is entered as observational, including two
+  stimulation studies; one preprint is entered as a mechanistic study.
+
+Not done: E2 (INDRA counts), E5 (drill-down), E6 (the four accounts with attacks), E7 (the loop),
+and the other 56 DisMech links.
+
