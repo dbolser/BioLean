@@ -510,3 +510,30 @@ What was lost in stating it (E3, for these 12 links only):
 Not done: E2 (INDRA counts), E5 (drill-down), E6 (the four accounts with attacks), E7 (the loop),
 and the other 56 DisMech links.
 
+## 15. Read-outs beside the chain's opinion (2026-12-09)
+
+Section 14 found two things the chain's opinion hides: belief compounds, so three established links
+read as unsupported, and evidence against a link disappears from the conclusion. Dan's decision: keep
+the rule, and report beside it. The core now gives, for any derivation:
+
+- **links**: how many beliefs multiply on the longest path;
+- **weakest link**: the statement with the least belief;
+- **strongest against**: the statement with the most evidence against it, flagged when it reaches
+  the dispute floor of 0.25 that the verdicts already use.
+
+No opinion or verdict changed. On the Parkinson's chain (pinned in `BioLean/Stress/Parkinsons.lean`):
+
+| derivation | belief | links | weakest link | most against | flagged |
+|---|---:|---:|---|---|---|
+| trafficking to bradykinesia | 0.19 | 7 | autophagy to aggregation, 0.57 | autophagy to aggregation, 0.30 | yes |
+| neuron loss to bradykinesia | 0.74 | 3 | circuit to bradykinesia, 0.83 | none | no |
+| oxidative stress to vesicle cycle | 0.60 | 2 | stress to mitochondria, 0.68 | stress to mitochondria, 0.16 | no |
+
+The downstream half now reads as what it is: three established links, none disputed, compounded to
+0.74. The full chain names the link to work on: autophagy to aggregation, which is both the weakest
+and the most disputed.
+
+Limit: the read-outs pick one statement each. Inflammation to neuron loss (0.22 against) sits just
+below the floor and is not named while autophagy to aggregation is larger. If that matters, the next
+step is to list every link above some floor, not just the largest.
+
