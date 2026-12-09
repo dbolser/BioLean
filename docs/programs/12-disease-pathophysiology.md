@@ -367,4 +367,79 @@ Opened by a checker, not by me:
 - The 13 single-statement rows in section 5 were read off live responses that were not saved. A
   reviewer re-ran the PRKN and Parkinson's rows and they matched.
 - Whether the zero results for "mitochondrial dysfunction" in INDRA are a naming miss.
-- That at least 17 of the 62 quotes are not in the abstract: one reviewer's count.
+
+## 12. E1 result (2026-12-09)
+
+**E1 fails its exit test: 25 of 62 quotes are sound; the bar was 55.**
+
+Marks are in `data/stress/12/e1/marks.tsv`. Each paper was read by two agent checkers working
+alone; a third settled the 2 items where they disagreed. No person has checked the marks.
+
+| | quotes |
+|---|---|
+| quote is in the cited paper (46 in the abstract, 16 in the full text) | 62 of 62 |
+| says the link, in the right direction (sound) | 25 |
+| says something nearby, in the right direction | 31 |
+| says something nearby, and the paper's own order runs the other way | 2 |
+| does not say the link at all | 4 |
+
+The one REFUTE item is among the 31: a missing correlation in 18 patients, which speaks only
+weakly against its link.
+
+By link: 21 of the 45 sourced links have at least one sound quote; 24 have none. With the 23
+links that have no quote, 47 of the 68 links have no sound quote.
+
+What "nearby" means, from the reasons column:
+- one end of the link is missing from the quote (for example the quote shows mitochondrial
+  defects but never names PGC-1alpha);
+- the quote is about Parkinson's as a whole, not the target step ("plays a central role in the
+  pathobiology");
+- the quote reports an association or a time order where the link claims a cause;
+- the cause in the quote is one step upstream of the link's source.
+
+The four that do not say the link are one methods sentence listing the cardinal signs, cited for
+basal ganglia dysfunction causing tremor, bradykinesia, rigidity and postural instability. So the
+links from circuit dysfunction to the motor signs, the end of Dan's chain, have no sound quote.
+The two links before them (neuron loss to dopamine deficiency to circuit dysfunction) are sound.
+
+Reading: DisMech's quotes are real, and no quote contradicts its link except the two noted, but a
+quote attached to a link is not evidence for that link more often than it is. This agrees with
+the file's own warning (section 7). By the order in section 6, option C as written falls back to
+B. A middle course is open: keep DisMech's steps and links as the skeleton, keep the 25 sound
+quotes, and source the other links ourselves.
+
+Limits: one run; the bar for "says the link" was strict (the quote itself must state cause and
+both ends); full text was read for 5 papers only, where the quote was not in the abstract.
+
+## 13. Evidence for Dan's chain (2026-12-09)
+
+After E1, Dan chose the middle course: keep DisMech's steps and links, keep its 25 sound quotes,
+and source the rest ourselves, starting with the chain. Eight links of the chain had no sound
+quote. For each, two agent searchers proposed quotes for and against from PubMed abstracts, and
+one agent checker marked them with E1's test. A script then confirmed every quote is in its
+abstract (81 of 81). Marks: `data/stress/12/chain/marks.tsv`. No person has checked them.
+
+| link | sound for | sound against | what the support is | main rival cause |
+|---|---:|---:|---|---|
+| oxidative stress to mitochondrial dysfunction | 3 | 1 | cell and mouse experiments (glutathione loss, dopamine oxidation); none in human nigral neurons; nothing sound for the calcium-pacemaking form | complex I damages itself (human brain) |
+| mitochondrial dysfunction to vesicle trafficking failure | 4 | 0 | ATP loss impairs vesicle cycling, but in hippocampal and fly synapses, not dopaminergic neurons | LRRK2 acting on auxilin |
+| vesicle trafficking failure to autophagy-lysosome dysfunction | 3 | 0 | one neuron study on the LRRK2-Rab route, two VPS35 studies in non-neuronal cells | LRRK2 binding the lysosomal proton pump, independent of its kinase |
+| autophagy-lysosome dysfunction to alpha-synuclein aggregation | 4 | 1 | three cell experiments (glucocerebrosidase loss, blocked chaperone-mediated autophagy), one review | existing misfolded seeds; lysosomal failure worsens but does not start aggregation |
+| circuit dysfunction to bradykinesia | 3 | 0 | one mouse intervention, one human stimulation study, one review | none survived |
+| circuit dysfunction to rigidity | 4 | 0 | three reviews and a case report; no experiment | brainstem muscle-tone systems (not sound) |
+| circuit dysfunction to resting tremor | 3 | 1 | weak form only: basal ganglia trigger the tremor | the cerebello-thalamo-cortical circuit generates it |
+| circuit dysfunction to postural instability | 4 | 0 | background statements; no manipulation of basal ganglia output | cholinergic loss in the pedunculopontine nucleus (not sound) |
+
+Totals: 31 sound quotes of 81 proposed (28 for, 3 against). Every chain link now has at least 3
+sound supporting quotes. With DisMech's sound quotes on the other links, the chain is sourced end
+to end.
+
+What this does not show:
+- Three of the first four links are supported outside dopaminergic neurons. The chain as a
+  statement about nigral neurons rests on extension.
+- Rigidity and postural instability are supported by assertion, not experiment.
+- The three opposing quotes are real limits, and each names a rival cause. They are inputs for
+  E6-style attacks, not noise.
+- Searchers were told the link they were looking for. This finds support; it does not measure
+  how the literature divides.
+

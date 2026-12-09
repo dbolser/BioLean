@@ -1,0 +1,58 @@
+[
+ {
+  "id": "L1",
+  "source": "Oxidative Stress",
+  "target": "Mitochondrial Dysfunction",
+  "meaning": "In dopaminergic neurons of the substantia nigra, oxidative or metabolic stress (reactive oxygen species, dopamine oxidation, calcium load from pacemaking) damages mitochondria and impairs their function or quality control. The direction matters: stress causing mitochondrial damage, not mitochondrial failure producing reactive oxygen species.",
+  "verdict": "Three supporting quotes survive, all experimental: lowering glutathione impairs mitochondrial complex I through thiol oxidation in a dopaminergic cell line and in mouse dopaminergic neurons, and dopamine oxidation products damage isolated brain mitochondria. None is from human nigral neurons, and the calcium-pacemaking form of the link has no sound quote (only a hedged review and studies whose stated cause is the calcium channel). One opposing quote survives, from human Parkinson's brain: complex I damage appears to come from complex I oxidising itself (possibly from faulty subunits, assembly or rotenone-like toxins), not from oxidative stress arriving from outside, so the main alternative is a primary complex I defect."
+ },
+ {
+  "id": "L2",
+  "source": "Mitochondrial Dysfunction",
+  "target": "Synaptic Vesicle Trafficking Dysfunction",
+  "meaning": "Failing mitochondria (energy shortage, calcium mishandling, oxidized dopamine) impair synaptic vesicle trafficking, recycling or endocytosis in dopaminergic neurons or their terminals.",
+  "verdict": "Four support quotes survive (PMIDs 26126824, 16055061, 29661379, 41663815), and all ten quotes are in their abstracts. The survivors show that loss of mitochondrial ATP production impairs synaptic vesicle cycling, endocytosis or reserve-pool mobilisation, but none is in dopaminergic neurons or a Parkinson's model: three are hippocampal or fly motor synapses and one is a general ageing review. So the mechanism is well supported in general and only by extension for dopaminergic terminals; the two Parkinson's-gene candidates (PINK1, DJ-1) failed only because their quotes name the gene or ATP rather than mitochondria. No opposing quote survived; the rejected ones point to mutant LRRK2 acting on auxilin as the main alternative cause of the endocytosis defect, and to a non-energy route (arrested synapse maturation and altered calcium coupling) that ATP does not rescue."
+ },
+ {
+  "id": "L3",
+  "source": "Vesicle and Endosomal Trafficking Dysfunction (including LRRK2 hyperactivity)",
+  "target": "Autophagy-Lysosome Pathway Dysfunction",
+  "meaning": "Defective vesicle or endolysosomal trafficking, for example from LRRK2 kinase hyperactivity acting on Rab GTPases, VPS35 or synaptojanin defects, impairs autophagy or lysosomal function in neurons.",
+  "verdict": "Three of nine quotes survive, all supporting: a neuron study where loss of the LRRK2-opposing Rab phosphatase disrupts autophagosome transport and degradation, and two VPS35 studies in non-neuronal cells (abnormal ATG9A trafficking impairing autophagy; mis-trafficked cathepsin D failing to mature). The link is moderately supported, best for VPS35/retromer and for the LRRK2-Rab axis in axons; the synaptojanin and astrocyte LRRK2 quotes do not show a trafficking step. No opposing quote survived, but they point to limits: with VPS35 D620N only mitophagy was impaired while bulk autophagy and lysosomal capacity were preserved, and for LRRK2 R1441C the main alternative cause is loss of LRRK2 binding to the vacuolar ATPase a1 subunit (raised lysosomal pH), independent of kinase activity."
+ },
+ {
+  "id": "L4",
+  "source": "Autophagy-Lysosome Pathway Dysfunction",
+  "target": "Alpha-Synuclein Aggregation",
+  "meaning": "Impaired autophagy or lysosomal degradation (for example GBA1 or glucocerebrosidase deficiency, chaperone-mediated autophagy failure) causes alpha-synuclein to accumulate and aggregate. The direction matters: degradation failure causing aggregation, not alpha-synuclein impairing the pathway.",
+  "verdict": "All ten quotes are in their PubMed abstracts word for word; five survive the strict test. The link is supported by three cell studies with a direct intervention (glucocerebrosidase loss in neurons and in neuroblastoma cells, and a block of chaperone-mediated autophagy) plus one broadly worded review, with no surviving quote from a living animal. One strong opposing study in neurons and mice (PMID 31899072) survives and says reduced glucocerebrosidase activity alone does not start aggregation: the main alternative cause it points to is pre-existing misfolded alpha-synuclein seeds, with lysosomal failure acting as a modifier that worsens pathology rather than initiating it."
+ },
+ {
+  "id": "L8a",
+  "source": "Basal Ganglia Circuit Dysfunction",
+  "target": "Bradykinesia",
+  "meaning": "After striatal dopamine loss, abnormal basal ganglia output (overactive indirect pathway and subthalamic nucleus, excess inhibition of thalamus and cortex, exaggerated beta oscillations) causes slowness and poverty of movement in Parkinson's disease.",
+  "verdict": "Three of the six supporting quotes survive: a direct intervention in mice (20613723), a hedged human stimulation study on beta synchrony (17335810) and an argued review position (11673316), so the link is moderately supported, with no surviving quote showing the full chain after dopamine loss in one experiment. None of the four opposing quotes survives as a contradiction of the link as stated: each attacks one sub-mechanism (pallidal oscillations, tonic thalamic inhibition, beta power) or between-patient severity, and two of them still place the cause in the basal ganglia. The main alternatives they point to are disrupted movement-related basal ganglia activity rather than oscillations or firing rate, and loss of parieto-premotor cortical compensation as the driver of how severe the slowness is."
+ },
+ {
+  "id": "L8b",
+  "source": "Basal Ganglia Circuit Dysfunction",
+  "target": "Rigidity",
+  "meaning": "After striatal dopamine loss, abnormal basal ganglia output causes rigidity (raised muscle tone, enhanced long-latency stretch reflexes) in Parkinson's disease.",
+  "verdict": "Four of the eleven quotes survive, all supporting: three reviews (PMIDs 19494773, 9014419, 12846970) and one single-case report (1490318) state that abnormal basal ganglia output causes rigidity in Parkinson's disease. The link is therefore supported as a textbook-level assertion, not by a surviving experimental quote: the two human intervention studies (pallidal stimulation, pallidotomy) show only that altering the output reduces rigidity, and no surviving quote covers the stretch-reflex part of the meaning. No opposing quote survived; the rejected ones point to dopamine receptors in the substantia nigra rather than the striatum, and to brainstem muscle-tone systems, as the main alternative or additional cause, and one review says the path from basal ganglia activity to the reflex changes \"remains unclear\"."
+ },
+ {
+  "id": "L8c",
+  "source": "Basal Ganglia Circuit Dysfunction",
+  "target": "Resting Tremor",
+  "meaning": "Abnormal basal ganglia activity causes the resting tremor of Parkinson's disease. Note the known rival account: tremor is generated or maintained by the cerebello-thalamo-cortical circuit, with the basal ganglia only triggering it, and tremor tracks dopamine loss poorly.",
+  "verdict": "All twelve quotes are in their PubMed abstracts, but only four pass the strict bar: three in support (PMIDs 42255498, 21387372, 26459110) and one against (PMID 18037629). The link is supported only in a weak form: the surviving quotes say abnormal basal ganglia activity is required for, or induces, resting tremor, while each of them gives the actual generation of the tremor to another circuit; two are reviews or model proposals and the third is an imaging study with no intervention. The main alternative cause is the thalamus and the cerebello-thalamo-cortical circuit (in the opposing study, a zona incerta to ventrolateral thalamus loop) as the generator, with the basal ganglia acting only as a trigger."
+ },
+ {
+  "id": "L8d",
+  "source": "Basal Ganglia Circuit Dysfunction",
+  "target": "Postural Instability",
+  "meaning": "Abnormal basal ganglia output causes postural instability (impaired postural reflexes, falls) in Parkinson's disease. Note the known rival account: postural instability responds poorly to levodopa and is linked to non-dopaminergic degeneration, such as cholinergic pedunculopontine nucleus loss.",
+  "verdict": "All ten quotes are in their abstracts, but the link is only weakly supported: the four surviving supporting quotes (PMIDs 19656636, 22396783, 15869953, 24805070) are background assertions, an inference from patients versus controls, or a statement about a model, and none comes from a direct manipulation of basal ganglia output. The intervention studies are mixed (subthalamic stimulation or pallidotomy helps some aspects or some patients, and does not help levodopa-resistant instability), so none passed as a clean statement for or against. No opposing quote survived the strict bar, but together they point to the main alternative cause: loss of cholinergic neurons in the pedunculopontine nucleus, with cortical cholinergic loss as a contributor to falls."
+ }
+]
