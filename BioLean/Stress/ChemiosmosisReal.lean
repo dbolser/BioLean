@@ -1687,7 +1687,7 @@ def sharedPmids (r : Rivalry) : List Nat :=
 
 def targetCurie : Target → String
   | .activity p _ => p.curie | .amount m => m.curie | .process p => p.curie
-  | .phenotype p => p.curie | .site a => a.curie
+  | .phenotype p => p.curie | .site a => a.curie | .disease d => d.curie
 
 /-- A `mediatedBy` claim as agent, sign, target and mediator curies; other claims by subject. -/
 def claimKey : Claim → List String

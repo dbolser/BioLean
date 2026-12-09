@@ -47,9 +47,10 @@ def shape : Claim → String
 /-- The kinds of target. No wildcard: a target "the effect of b on t" (option g) breaks this. -/
 def targetShape : Target → String
   | .activity .. => "activity" | .amount .. => "amount" | .process .. => "process"
-  | .phenotype .. => "phenotype" | .site .. => "site"
+  | .phenotype .. => "phenotype" | .site .. => "site" | .disease .. => "disease"
 
-/-- The rules. No wildcard: a rule that takes two agents (option c's `flip`) breaks this. The only
+/-- The rules. No wildcard: a rule that takes two agents (option c's `flip`) breaks this. When
+program 06 ran (core of 2026-11-01, before `viaProcess` and `viaPhenotype`) the only
 rules whose conclusion has a different agent from a premise's are `viaActivity` and `viaAmount`
 (the agent acts on the other's activity or amount) and `isaInheritEffect` (an is_a link). -/
 def ruleName {c : Claim} : Derivation c → String
@@ -59,6 +60,7 @@ def ruleName {c : Claim} : Derivation c → String
   | .compareIntervals .. => "compareIntervals" | .weaken .. => "weaken" | .notRelSub .. => "notRelSub"
   | .notRelObj .. => "notRelObj" | .refineMono .. => "refineMono" | .isaInheritEffect .. => "isaInheritEffect"
   | .transport .. => "transport" | .generalize .. => "generalize"
+  | .viaProcess .. => "viaProcess" | .viaPhenotype .. => "viaPhenotype"
 
 def chapters : List Lean.Name :=
   [`CellStructureAndFunction, `HowCellsObtainEnergy, `MolecularBiology, `Photosynthesis,

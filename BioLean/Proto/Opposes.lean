@@ -93,7 +93,7 @@ elab "#collect " n:ident : command => do
 def tkey : Target → String
   | .activity p _ => s!"activity:{p.curie}" | .amount m => s!"amount:{m.curie}"
   | .process p => s!"process:{p.curie}" | .phenotype p => s!"phenotype:{p.curie}"
-  | .site a => s!"site:{a.curie}"
+  | .site a => s!"site:{a.curie}" | .disease d => s!"disease:{d.curie}"
 
 /-- A signed effect read off a statement. Effects under `some` or `most` are left out. -/
 structure Eff where
@@ -751,7 +751,7 @@ restriction to molecules would break them (see the lint T22 in the stress file).
 def kindName : Kind → String
   | .chemical => "chemical" | .protein => "protein" | .gene => "gene" | .process => "process"
   | .function => "function" | .phenotype => "phenotype" | .disease => "disease" | .anatomy => "anatomy"
-  | .cellType => "cellType" | .component => "component" | .taxon => "taxon"
+  | .cellType => "cellType" | .component => "component" | .taxon => "taxon" | .variant => "variant"
 def amountKind : Claim → Option String
   | .effect _ _ (.amount (k := k) _) => some (kindName k)
   | .mediatedBy _ _ (.amount (k := k) _) _ => some (kindName k)
