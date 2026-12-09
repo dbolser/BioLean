@@ -431,10 +431,19 @@ abstract (81 of 81). Marks: `data/stress/12/chain/marks.tsv`. No person has chec
 | circuit dysfunction to postural instability | 4 | 0 | background statements; no manipulation of basal ganglia output | cholinergic loss in the pedunculopontine nucleus (not sound) |
 
 Totals: 31 sound quotes of 81 proposed (28 for, 3 against). Every chain link now has at least 3
-sound supporting quotes. With DisMech's sound quotes on the other links, the chain is sourced end
-to end.
+sound supporting quotes.
+
+**The chain is not yet sourced end to end. There is a gap in the middle.** "Vesicle
+mistrafficking" was searched as two different things. The link into it ends at a synaptic vesicle
+defect (ATP-dependent vesicle cycling at the terminal). The link out of it starts at an endosomal
+trafficking defect (LRRK2 and Rab, VPS35, transport of autophagosomes and lysosomal enzymes). No
+quote says the first causes the second, and DisMech keeps them as separate steps. So either the
+step is split in two and the bridge between them is sourced, or the chain enters at endosomal
+trafficking by another route (LRRK2 or VPS35 genetics) and the mitochondrial link is a side branch.
+That is Dan's call. A reviewer on the pull request found this.
 
 What this does not show:
+- The bridge between the synaptic and the endosomal trafficking defects (above).
 - Three of the first four links are supported outside dopaminergic neurons. The chain as a
   statement about nigral neurons rests on extension.
 - Rigidity and postural instability are supported by assertion, not experiment.
