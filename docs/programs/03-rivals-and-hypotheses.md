@@ -321,6 +321,10 @@ E3, Mendel entered as data: 1899 is (0.7, 0), unsupported, which is right; 1900 
 - **R01c.** `Statement.distinctEvidence` keeps the first item with a given PMID. Meselson and
   Stahl's two generations, in the two orders, give "dispersive" (0.7, 0) or (0, 0.7)
   (`R01c_order_decides`). Keyed by (PMID, finding), it is (0, 0.7) either way (option J).
+  *Update 2026-12-09:* the core now keeps one item per PMID and polarity, so both orders give
+  (7/17, 7/17), contested (`R01c_order_agrees`). The order dependence is gone; A1 still scores FAIL,
+  because generation 1 is entered as support for "dispersive" and the expected answer is belief 0.
+  In the rivalry encoding "semi" moves from contested to unsupported (0.58, 0.17). No other case moved.
 - **R16.** P against not-P as a `Rivalry` is lopsided: "none in adults" reads unsupported (6/29,
   20/29). As one `Statement`, both halves read contested.
 - **R16b.** One OpenStax sentence (the-body-s-systems-m45539-123, no taxon) turns a live dispute into

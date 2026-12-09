@@ -52,7 +52,8 @@ def statement(n: int, group: list[GroundedStatement]) -> str:
     sid, family = f"S_{n:04d}", s.relation.split("_", 1)[1]
     sign, arrow = (".pos", "→+") if s.relation.startswith("increases") else (".neg", "→−")
     target = f"{family} of {s.object.label}" if family in ("activity", "amount") else s.object.label
-    by_pmid = {e.pmid: e for e in reversed(group)}  # first statement per PMID wins
+    # first statement per (PMID, polarity) wins, as in Statement.distinctEvidence
+    by_pmid = {(e.pmid, e.polarity): e for e in reversed(group)}
     evidence = ",\n".join(
         f"    {{ pmid := {e.pmid}, year := {e.year}, kind := {EVIDENCE_KIND[e.evidence_kind]}, "
         f"polarity := .{e.polarity}, note := {lean_str(e.quote, 300)} }}"

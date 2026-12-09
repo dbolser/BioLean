@@ -63,11 +63,12 @@ def item_op(kind, pol, m):
 
 
 def distinct(ev):
-    """Statement.distinctEvidence: first item per PMID kept; PMID 0 never deduplicated."""
+    """Statement.distinctEvidence: first item per (PMID, polarity) kept; PMID 0 never deduplicated."""
     out, seen = [], set()
     for e in ev:
-        if e["pmid"] != 0 and e["pmid"] in seen: continue
-        if e["pmid"] != 0: seen.add(e["pmid"])
+        k = (e["pmid"], e["pol"])
+        if e["pmid"] != 0 and k in seen: continue
+        if e["pmid"] != 0: seen.add(k)
         out.append(e)
     return out
 

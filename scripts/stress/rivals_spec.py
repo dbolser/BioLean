@@ -174,11 +174,11 @@ case(id="R01b", kind="real", title="Meselson-Stahl generation 1 only: hybrid ban
 # Generation 1 (one hybrid band) excludes conservative only. Generation 2 (hybrid plus light, no heavy)
 # excludes conservative and dispersive. The research scratch gave conservative generation 2 as support;
 # that is wrong (conservative predicts heavy plus light), so here it is a refutation. It does not move a
-# number: the PMID rule drops the second item anyway.
+# number: one PMID and one polarity, so the second item is dropped as a repeat.
 gen1 = lambda p: E(16590258,1958,"mechanistic",p,note="Meselson & Stahl 1958, generation 1: one hybrid band",key="16590258#1")
 gen2 = lambda p: E(16590258,1958,"mechanistic",p,note="Meselson & Stahl 1958, generation 2: hybrid plus light, no heavy",key="16590258#2")
 case(id="R01c", kind="real", title="Meselson and Stahl 1958 as two findings: one PMID with opposite bearing on 'dispersive'",
-  probe="evidence identity: the PMID rule keeps the first item of a paper, whatever its polarity",
+  probe="evidence identity: one PMID with opposite polarities (until 2026-12-09 the first item won; now one item per PMID and polarity)",
   years=[1958], key=1958,
   expect={1958: {"dispersive": "belief 0, disbelief above 0, in either order of entry", "conservative": "excluded"}},
   source="Meselson & Stahl 1958 (PMID 16590258): generation 1 rules out conservative; generation 2 rules out dispersive",

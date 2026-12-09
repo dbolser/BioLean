@@ -350,10 +350,10 @@ theorem R01b_plain_B2_1958_num : nums fr_R01b 1958 = [((0 : ℚ), (0 : ℚ)), ((
 
 /-! ## R01c. Meselson and Stahl 1958 as two findings: one PMID with opposite bearing on 'dispersive'
 
-Probes: evidence identity: the PMID rule keeps the first item of a paper, whatever its polarity.
+Probes: evidence identity: one PMID with opposite polarities (until 2026-12-09 the first item won; now one item per PMID and polarity).
 Expected (checked source): 1958: conservative refuted/unsupported.
 Source: Meselson & Stahl 1958 (PMID 16590258): generation 1 rules out conservative; generation 2 rules out dispersive. -/
--- current core in 1958: A1 [gen1-first] dispersive unsupported; A2 [A2:0] semi unsupported; conservative refuted; dispersive unsupported
+-- current core in 1958: A1 [gen1-first] dispersive contested; A2 [A2:0] semi unsupported; conservative refuted; dispersive unsupported
 /-- B2 on the frame as first written (no extra curation). -/
 def fr_R01c : Frame where
   names := ["semi", "conservative", "dispersive"]
