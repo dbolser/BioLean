@@ -104,8 +104,9 @@ end Evidence
 namespace Statement
 
 /-- The evidence with repeated PMIDs removed: one paper is one piece of evidence per polarity. A paper
-that both supports and refutes the statement keeps one item of each, so the result does not depend on
-the order of entry (fixed 2026-12-09; before, the first item won). PMID 0 marks non-paper evidence
+that both supports and refutes the statement keeps one item of each, whatever the order of entry
+(fixed 2026-12-09; before, the first item of the PMID won). Within one (PMID, polarity) pair the first
+item still wins, so two supporting items of different kinds from one paper still depend on order. PMID 0 marks non-paper evidence
 (textbooks, ontology axioms) and is never deduplicated. -/
 def distinctEvidence (s : Statement) : List Evidence :=
   (s.evidence.foldl (fun acc e =>

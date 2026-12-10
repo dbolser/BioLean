@@ -84,7 +84,8 @@ sections 1 to 5 below describe the core of 2026-11-01 and were not re-checked ag
 
 `Evidence`: pmid, year, kind, polarity, note, and protocol fields. `Statement`: id, text, claim,
 evidence. Its opinion fuses one item per PMID and polarity (PMID 0, non-paper evidence, is never merged); a paper
-that both supports and refutes keeps one item of each, whatever the order of entry (2026-12-09).
+that both supports and refutes keeps one item of each, whatever the order of entry (2026-12-09). Within one
+(PMID, polarity) pair the first item wins.
 `asOf year` keeps items published by then.
 Weights sit in a swappable `EvidenceModel`; pseudo-count n = 2r / (1 − r):
 

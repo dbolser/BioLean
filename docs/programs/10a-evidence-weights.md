@@ -256,14 +256,14 @@ and are pinned. Tables: `scheme_summary.tsv`, `schemes.tsv`, `sensitivity.tsv`, 
 | the same + N1 at import | no; breaks `contested_1965` | 26 | 12 | 10 | 3 | W09, D05, R05 | 0 |
 | H + E + D + B1 + G + K + F | yes | 25 | 15 | 9 | 2 | R05, C03, O02 | 0 |
 | every option except C, J, M, N2 | yes | 29 | 10 | 10 | 2 | W09, D05, R05, C03 | 0 |
-
-*Update 2026-12-09:* the core now keeps one evidence item per PMID and polarity, so D09 passes under
-every scheme: each row above gains one PASS and loses one FAIL. The pins in `Weights.lean` carry the new
-values; this table keeps the 2026-10-31 run.
 | C1 | yes | 17 | 17 | 12 | 5 | K04, W09, D05, T01, O02 | 1 (nausea) |
 | N2 | yes | 21 | 13 | 12 | 5 | K02, K05, W08 | 0 |
 | I with Errington's table | no | 16 | 21 | 9 | 5 | K02, K05, L02 | 0 |
 | reviews weigh 0 | no | 17 | 22 | 7 | 5 | K02, D07 | 1 (hypothalamus to 0) |
+
+*Update 2026-12-09:* the core now keeps one evidence item per PMID and polarity, so D09 passes under
+every scheme: each row above gains one PASS and loses one FAIL. The pins in `Weights.lean` carry the new
+values; this table keeps the 2026-10-31 run.
 
 Single options are in section 2. Every scheme is in `scheme_summary.tsv`.
 

@@ -318,9 +318,10 @@ E3, Mendel entered as data: 1899 is (0.7, 0), unsupported, which is right; 1900 
 
 ### 4.7 Smaller findings
 
-- **R01c.** `Statement.distinctEvidence` keeps the first item with a given PMID. Meselson and
-  Stahl's two generations, in the two orders, give "dispersive" (0.7, 0) or (0, 0.7)
-  (`R01c_order_decides`). Keyed by (PMID, finding), it is (0, 0.7) either way (option J).
+- **R01c.** At this run, `Statement.distinctEvidence` kept the first item with a given PMID.
+  Meselson and Stahl's two generations, in the two orders, gave "dispersive" (0.7, 0) or (0, 0.7)
+  (pin `R01c_order_decides`, since removed). Keyed by (PMID, finding), it is (0, 0.7) either way
+  (option J).
   *Update 2026-12-09:* the core now keeps one item per PMID and polarity, so both orders give
   (7/17, 7/17), contested (`R01c_order_agrees`). The order dependence is gone; A1 still scores FAIL,
   because generation 1 is entered as support for "dispersive" and the expected answer is belief 0.
