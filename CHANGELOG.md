@@ -2,6 +2,18 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-11 (G1.2: G1 coverage script and the reading-back judge)
+- `scripts/coverage/g1.py` prints G1 from files: **0 of 301 AQA knowledge rows (0 percent)** are said
+  whole by their compiled claims read back in English; 55 in part, 57 not at all, 189 with no mapped
+  claim. OCR A: 0 of 193. The G1.1 keyword baseline (53 rows "covered") becomes 36 in part and 17 not
+  at all: the mapper finds claims on the row's topic, which rarely state the row (`docs/g1-judge.md`).
+- The read-back renders the Lean term from ontology labels, not the textbook sentence, and exposes
+  grounding drift ("resting membrane potential" is grounded to "regulation of resting membrane potential").
+- Judge choice (rule 5), 50 AQA rows: Haiku agrees with Opus on 45, Sonnet on 39 (more lenient).
+  Haiku kept: $0.0008 a row against Opus $0.019. A positive control (the row's own paraphrase as the
+  claim) agreed on 48 of 50 and showed that about a third of the paraphrases are topic headings that
+  state no biology, so "the whole row" for them is the judge's idea of the A-level answer.
+
 ## 2026-12-11 (G1.1: A-level specification as data and baseline coverage)
 - Extracted AQA 7402 (v1.6, July 2026; 405 statements) and OCR A H420 (v4.1, April 2026; 308
   statements) into `data/alevel/spec.tsv` (`713` rows total; `scripts/alevel/extract_spec.py`).
