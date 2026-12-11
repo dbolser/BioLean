@@ -26,7 +26,7 @@ def terms(path):
 
 
 def _finish(t):
-    first = lambda s: re.split(r'[\s{!]', s, 1)[0]
+    first = lambda s: re.split(r'[\s{!]', s, maxsplit=1)[0]
     rel = [r.split() for r in t.get('relationship', [])]
     return dict(
         id=t['id'], name=t.get('name'), namespace=t.get('namespace'), definition=re.sub(r'\s*\[[^\]]*\]\s*$', '', t.get('def', '')).replace('\\', '').strip('"'),

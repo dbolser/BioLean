@@ -35,3 +35,27 @@ def test_file_matches_manifest(entry):
 def test_roots_are_in():
     by = {e['list']: {r['id'] for r in rows(e)} for e in MANIFEST}
     assert 'CL:0000738' in by['cells'] and 'GO:0002376' in by['processes']
+
+
+def test_gene_list_rules(tmp_path):
+    """Experimental, non-NOT, human annotations to the regulates closure count; `core` marks is_a/part_of hits."""
+    import gzip, sys
+    sys.path.insert(0, str(DIR.parents[1] / 'scripts' / 'immunology'))
+    import build_lists
+    (tmp_path / 'go.obo').write_text('format-version: 1.2\n\n' + '\n'.join(
+        f'[Term]\nid: {i}\nname: {n}\n{extra}' for i, n, extra in [
+            ('GO:0002376', 'immune system process', ''),
+            ('GO:0000001', 'child', 'is_a: GO:0002376\n'),
+            ('GO:0000002', 'regulation of it', 'relationship: regulates GO:0002376\n'),
+            ('GO:0000003', 'elsewhere', '')]))
+    line = lambda acc, go, code, qual='involved_in': '\t'.join(
+        ['UniProtKB', acc, acc, qual, go, 'PMID:1', code, '', 'P', '', '', 'protein', 'taxon:9606', '', '', '', ''])
+    with gzip.open(tmp_path / 'h.gaf.gz', 'wt') as f:
+        f.write('!gaf-version: 2.2\n' + '\n'.join([
+            line('P00001', 'GO:0000001', 'IDA'),                      # core
+            line('P00002', 'GO:0000002', 'IMP'),                      # via regulates only
+            line('P00003', 'GO:0000001', 'IEA'),                      # not experimental
+            line('P00004', 'GO:0000001', 'IDA', 'NOT|involved_in'),   # negated
+            line('P00005', 'GO:0000003', 'IDA')]) + '\n')             # not immune
+    got = {g['id']: g['core'] for g in build_lists.gene_list(tmp_path / 'go.obo', tmp_path / 'h.gaf.gz')}
+    assert got == {'UniProtKB:P00001': 'yes', 'UniProtKB:P00002': 'no'}

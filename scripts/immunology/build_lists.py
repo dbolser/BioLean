@@ -51,8 +51,9 @@ def get(url):
 
 
 def fetch(key, name=None):
-    """Path of the cached download of URL[key]; download it first if missing."""
-    path = CACHE / (name or URL[key].rsplit('/', 1)[-1])
+    """Path of the cached download of URL[key]; download it first if missing. `name` overrides the file name."""
+    # Keyed by the full URL, so a bumped release never reuses another release's bytes.
+    path = CACHE / hashlib.sha256(URL[key].encode()).hexdigest()[:12] / (name or URL[key].rsplit('/', 1)[-1])
     if not path.exists():
         path.parent.mkdir(parents=True, exist_ok=True)
         print(f'downloading {URL[key]}', file=sys.stderr)
