@@ -143,6 +143,10 @@ Any time:
 
 - **A person checks the agents' marks:** 50 marks, about an hour, once per line before a bulk run.
   Dan or a specialist. No person has checked a mark yet.
+- **G1 denominator:** skills and maths are 31 percent of A-level rows (219 of 713). Count them in G1
+  (caps coverage near 69 percent until skills can be stated) or measure knowledge rows only?
+- **Copied exam text on GitHub:** commits 4951c06 and e97a9d0 (PR 12 history) still hold board wording.
+  Ask GitHub Support to purge them, or accept it.
 - Pull request 2 (IPF side quest, draft): keep as a record, merge, or close?
 - Open decision in `STATUS.md`: base rate per claim (no goal needs it; left open).
 
