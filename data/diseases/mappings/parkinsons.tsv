@@ -1,0 +1,10 @@
+checklist	item_id	item_label	lean_entity	lean_curie	note
+steps	1	Dopaminergic Neuron Loss	nigralNeuronLoss	HP:0034694	DisMech step 1; grounded in Lean as Substantia nigra dopaminergic neuron loss
+steps	2	Striatal Dopamine Deficiency	striatalDopamine	GO:0001963&RO:0001025=(UBERON:0002435)	DisMech step 2; dopaminergic synaptic transmission in striatum (normal-sense process)
+steps	3	Basal Ganglia Circuit Dysfunction	circuitDysfunction	BIOLEAN:basal_ganglia_circuit_dysfunction	DisMech step 3; local ID in Lean (no exact HP term)
+steps	4	Alpha-Synuclein Aggregation	inclusionAssembly	GO:0070841	DisMech step 4; grounded in Lean as inclusion body assembly
+steps	5	Mitochondrial Dysfunction	oxPhos	GO:0006119	DisMech step 5; on disconnected side branch (stressToVesicles), does not reach a symptom
+steps	8	Neuroinflammation	neuroinflammation	GO:0150076	DisMech step 8; grounded in Lean as neuroinflammatory response
+steps	13	Autophagy-Lysosome Pathway Dysfunction	autophagy	GO:0006914	DisMech step 13; grounded in Lean as autophagy (normal-sense process)
+steps	25	Oxidative Stress	oxidativeStress	HP:0025464	DisMech step 25; on disconnected side branch (stressToVesicles), does not reach a symptom
+steps	28	Synaptic Dysfunction	synapticVesicleCycle	GO:0099504	DisMech step 28; on disconnected side branch (stressToVesicles), does not reach a symptom

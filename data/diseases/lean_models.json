@@ -1,0 +1,12 @@
+{
+  "description": "Maps disease slugs to their Lean model modules in the compiled default build (lakefile.toml) and optional checklist-to-Lean term mapping files.",
+  "models": {
+    "parkinsons": {
+      "lean_modules": [
+        "BioLean.Stress.Parkinsons"
+      ],
+      "mapping_file": "data/diseases/mappings/parkinsons.tsv",
+      "notes": "Program 12 Parkinson's chain (12 statements, 59 checked quotes; 7-link main chain to 4 motor symptoms plus 2-link disconnected side branch)."
+    }
+  }
+}
