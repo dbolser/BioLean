@@ -31,7 +31,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 | id | goal | measure | now |
 |---|---|---|---|
-| G1 | Formalise 90 percent of A-level biology in Lean | share of AQA 7402 knowledge rows (`data/alevel/spec.tsv`) whose claims all compile and, read back in English, say the whole row. OCR A and 200 mark-scheme points are checks we do not tune to | 0 percent: 0 of 301 AQA knowledge rows said whole by their compiled claims read back in English; 56 in part, 56 not at all, 189 with no mapped claim (`scripts/coverage/g1.py`, Haiku judge, `docs/g1-judge.md`). The G1.1 keyword baseline was 17.6 percent |
+| G1 | Formalise 90 percent of A-level biology in Lean | share of AQA 7402 knowledge rows (`data/alevel/spec.tsv`) whose claims all compile and, read back in English, say the whole row. OCR A and 200 mark-scheme points are checks we do not tune to | 0 percent: 0 of 301 AQA knowledge rows said whole by their compiled claims read back in English; 54 in part, 58 not at all, 189 with no mapped claim (`scripts/coverage/g1.py`, Haiku judge, `docs/g1-judge.md`). 121 rows are topic headings; 12 (section 3.1) are judged against 73 pinned required facts. The G1.1 keyword baseline was 17.6 percent |
 | G2 | Capture 90 percent of human immunology, with evidence, in a formal model | the lowest of five shares, each stated in Lean with a paper: immune cells (CL, 576), processes (GO, 662), genes (GO annotation, 1,364), reactions (Reactome, 1,917), inborn errors (IUIS, 559); lists in `data/immunology/` | 0 |
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 0 of 100 small. Parkinson's lowest share 0 (genes, treatments); steps 15.8 percent |
 
@@ -41,7 +41,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   Rule 4 answer: import the GO-to-ECO mapping file the ECO project publishes (gaf-eco-mapping) instead of mapping by hand.
 - **G2.2** Import Cell Ontology immune cells. Opus 5.5 (personal), delegated worktree, started 2026-12-12 00:10 UTC.
 - **G3.3** DisMech file to an unsigned skeleton in Lean. Fable 5.2 run failed part-way; Opus 5.5 (personal) finishing it in a delegated worktree, restarted 2026-12-11 23:51 UTC.
-- **G1.13** A fixed answer list for heading rows. Fable 5.2, delegated worktree, started 2026-12-12 00:50 UTC.
 
 ## Ready
 
@@ -70,10 +69,17 @@ Days 3 to 6:
   mapper picks up to 8 claims by shared terms; the judge says they rarely state the row. Retrieve
   the top 20 compiled claims per row, let the Haiku judge pick the set, and see whether any row
   reaches "yes" from claims we already have (`docs/g1-judge.md`).
-- **G1.13 A fixed answer list for heading rows** (deep; after G1.2). About a third of AQA
-  knowledge paraphrases are topic headings ("how arteries are built for their jobs"), so the judge
-  supplies the expected content itself. Write the facts each such row needs, in our own words, so
-  the judge checks against a pinned list (or use G1.7's mark scheme points).
+- **G1.13a Required facts: the small sample first** (bulk, deep check; after G1.14). Sonnet writes
+  and Opus prunes facts for section 3.1 blind (rules and route in `docs/g1-judge.md`, last section),
+  scored against the hand-written `data/alevel/required_facts.tsv`. Go ahead with b to h if it
+  states at least 90 percent of the hand-written facts with at most 8 facts a row. Record the result
+  here. Rule 5 so far, on 11 rows: Haiku states 57 percent (not good enough), Sonnet alone 80
+  percent with half as many facts again and some past A-level. All seven sections cost about $5.
+- **G1.13b to h Required facts for the other heading rows** (bulk; after G1.13a). One task per
+  section, 109 rows: b 3.2 cells (20 heading rows), c 3.3 exchange (21), d 3.4 genetic information
+  (10), e 3.5 energy transfers (5), f 3.6 response (28), g 3.7 genetics and populations (12), h 3.8
+  gene expression (13). Write the whole section, run both Haiku controls and the copy test, rerun
+  the judge. About 12 of these rows are skills filed as knowledge (see "G1 denominator").
 - **G1.3 Blockers ranked** (bulk; after G1.2). Tag each uncovered AQA row with one of the 12
   fixed blockers.
 - **G1.4 One AQA section end to end** (bulk, deep review; after G1.2). 3.1 biological molecules,
@@ -156,7 +162,8 @@ Any time:
 - **A person checks the agents' marks:** 50 marks, about an hour, once per line before a bulk run.
   Dan or a specialist. No person has checked a mark yet.
 - **G1 denominator:** skills and maths are 31 percent of A-level rows (219 of 713). Count them in G1
-  (caps coverage near 69 percent until skills can be stated) or measure knowledge rows only?
+  (caps coverage near 69 percent until skills can be stated) or measure knowledge rows only? G1.13 adds:
+  about 12 of the 301 knowledge rows are skills too ("tell apart a correlation from a cause"); keep or move them?
 - **Copied exam text on GitHub:** commits 4951c06 and e97a9d0 (PR 12 history) still hold board wording.
   Ask GitHub Support to purge them, or accept it.
 - Pull request 2 (IPF side quest, draft): keep as a record, merge, or close?
@@ -177,6 +184,13 @@ Any time:
 - Evidence kinds: keep the 13 kinds, store the ECO code, weights from a table (task C4).
 
 ## Done (last 7 days)
+
+- 2026-12-12 pull request 15 (G1.13, Fable 5.2): **121 of the 301 AQA knowledge rows are headings**
+  (rule in `scripts/coverage/facts.py`, checked by hand). `data/alevel/required_facts.tsv` pins the
+  content for section 3.1: 12 rows, 73 facts, our own words; the copy test reads it. The judge marks
+  each fact and a row is "yes" only when every fact is stated; plain rows keep their verdicts. G1
+  stays 0; in part 56 to 54. Controls with a known answer: Haiku and Opus 12 of 12. Sections 3.2 to
+  3.8 (109 rows) are G1.13a to h.
 
 - 2026-12-11 pull request 14 (G1.2): `scripts/coverage/g1.py` prints **G1 = 0 percent** (0 of 301 AQA
   knowledge rows said whole; 56 in part); the read-back judge turns the keyword baseline's 53
