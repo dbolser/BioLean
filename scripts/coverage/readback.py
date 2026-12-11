@@ -30,6 +30,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 LEAN_DIRS = (ROOT / "BioLean/Lib/TextbookClaimsR2", ROOT / "BioLean/Lib/TextbookClaimsR3")
 RO_LEAN = ROOT / "BioLean/RO.lean"
 REL_LEAN = ROOT / "BioLean/Rel.lean"
+CONTEXT_LEAN = ROOT / "BioLean/Context.lean"
 ISA_JSON = ROOT / "data/ontology/isa.json"
 LAKEFILE = ROOT / "lakefile.toml"
 
@@ -113,12 +114,12 @@ def relation_labels() -> dict[tuple[str, int], str]:
 
 
 @cache
-def named_relations() -> dict[str, tuple[str, int]]:
-    """`Rel.partOf` style names -> (namespace, number), from `BioLean/Rel.lean`."""
-    txt = REL_LEAN.read_text(encoding="utf-8")
+def named_relations() -> dict[str, str]:
+    """`Rel.partOf` style names -> their `⟨.ns, n, inv⟩` literal, from `Rel.lean` and `Context.lean`."""
+    txt = REL_LEAN.read_text(encoding="utf-8") + CONTEXT_LEAN.read_text(encoding="utf-8")
     return {
-        m.group(1): (m.group(2), int(m.group(3)))
-        for m in re.finditer(r"def (\w+)\s*: Rel := ⟨\.(\w+), (\d+), (?:false|true)⟩", txt)
+        m.group(1).removeprefix("Rel."): m.group(2)
+        for m in re.finditer(r"def ((?:Rel\.)?\w+)\s*: Rel := (⟨\.\w+, \d+, (?:false|true)⟩)", txt)
     }
 
 
@@ -184,21 +185,28 @@ def entity_label(name: str) -> str:
     return ontology_labels().get(e.curie) or e.lean_label
 
 
-def rel_label(tok: str) -> str:
-    if tok == "Rel.isA":
-        return "is a"
+def rel_label(tok: str) -> tuple[str, bool]:
+    """The relation's label, and whether it is the inverse (so subject and object swap)."""
     if tok.startswith("Rel."):
-        key = named_relations()[tok.removeprefix("Rel.")]
-    else:
-        m = re.fullmatch(r"⟨\.(\w+),\s*(\d+),\s*(true|false)⟩", tok)
-        if not m:
-            raise ValueError(f"not a relation: {tok}")
-        key = (m.group(1), int(m.group(2)))
-        if m.group(3) == "true":
-            return f"is the inverse of '{relation_labels()[key]}' with"
-    if key == ("rdfs", 0):
-        return "is a"
-    return relation_labels()[key]
+        tok = named_relations()[tok.removeprefix("Rel.")]
+    m = re.fullmatch(r"⟨\.(\w+),\s*(\d+),\s*(true|false)⟩", tok)
+    if not m:
+        raise ValueError(f"not a relation: {tok}")
+    key = (m.group(1), int(m.group(2)))
+    label = "is a" if key == ("rdfs", 0) else relation_labels()[key]
+    return label, m.group(3) == "true"
+
+
+def render_rel(args: list) -> str:
+    label, inverse = rel_label(args[0])
+    a, b = render_entity(args[1]), render_entity(args[2])
+    return f"{b} {label} {a}" if inverse else f"{a} {label} {b}"
+
+
+def _quality(x) -> str:
+    """'the <quality> of every': a label already ending in 'of' ("concentration of") keeps one."""
+    q = render_entity(x)
+    return f"the {q} every" if q.endswith(" of") else f"the {q} of every"
 
 
 _CTX_ORDER = ("anatomy", "cellType", "component", "condition", "stage", "lifeStage", "taxon")
@@ -290,9 +298,9 @@ def render_claim(tree: list) -> str:
     head, args = tree[0], tree[1:]
     match head:
         case ".rel":
-            return f"{render_entity(args[1])} {rel_label(args[0])} {render_entity(args[2])}"
+            return render_rel(args)
         case ".notRel":
-            return f"it is not the case that {render_entity(args[1])} {rel_label(args[0])} {render_entity(args[2])}"
+            return f"it is not the case that {render_rel(args)}"
         case ".effect":
             return f"{render_entity(args[0])} {_sign(args[1])} {render_target(args[2])}"
         case ".mediatedBy":
@@ -316,10 +324,10 @@ def render_claim(tree: list) -> str:
         case ".measure":
             lo, hi = _num(args[2]), _num(args[3])
             val = f"{lo} {_unit(args[4])}" if lo == hi else f"between {lo} and {hi} {_unit(args[4])}"
-            return f"the {render_entity(args[1])} of every {render_entity(args[0])} is {val}"
+            return f"{_quality(args[1])} {render_entity(args[0])} is {val}"
         case ".atLeastMeasure":
             return (
-                f"the {render_entity(args[1])} of every {render_entity(args[0])} is at least "
+                f"{_quality(args[1])} {render_entity(args[0])} is at least "
                 f"{_num(args[2])} {_unit(args[3])}"
             )
         case ".less":
@@ -340,8 +348,12 @@ def render_claim(tree: list) -> str:
                 f"by negative feedback"
             )
         case ".quant":
-            q = {".some": "some cases", ".most": "most cases"}[args[0]]
-            return f"in {q}: {render_claim(args[1:])}"
+            # The quantifier weakens the inner claim's "every"; elsewhere it qualifies the whole claim.
+            word = {".some": "some", ".most": "most"}[args[0]]
+            inner = render_claim(args[1:])
+            if "every " in inner:
+                return inner.replace("every ", f"{word} ", 1)
+            return f"in {word} cases: {inner}"
     raise ValueError(f"unknown claim form: {head}")
 
 

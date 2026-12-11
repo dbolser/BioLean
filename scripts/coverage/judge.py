@@ -226,6 +226,10 @@ def cmd_run(args: argparse.Namespace) -> None:
     out = pathlib.Path(args.out).resolve()
     JUDGE_DIR.mkdir(parents=True, exist_ok=True)
     verdicts = load_verdicts(out)
+    others = {v["model"] for v in verdicts.values() if args.model not in v["model"]}
+    if others and not args.mix_models:
+        sys.exit(f"{out.name} holds verdicts by {', '.join(sorted(others))}; one file, one judge "
+                 "(pass --mix-models to override)")
     pending = [r for r in todo if verdicts.get(r.key, {}).get("input_sha256") != input_sha256(r, args.control)]
     print(f"{len(todo)} rows; {len(todo) - len(pending)} already judged; {len(pending)} to judge with {args.model}")
     lock = threading.Lock()
@@ -305,6 +309,7 @@ def main(argv: list[str] | None = None) -> None:
     r.add_argument("--board", choices=["AQA", "OCR"])
     r.add_argument("--control", action="store_true", help="positive control: the row's paraphrase is the only claim")
     r.add_argument("--jobs", type=int, default=6)
+    r.add_argument("--mix-models", action="store_true", help="allow a file to hold verdicts by several models")
     r.set_defaults(func=cmd_run)
     g = sub.add_parser("agree", help="compare two verdict files")
     g.add_argument("a")

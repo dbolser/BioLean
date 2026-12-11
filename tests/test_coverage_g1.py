@@ -103,3 +103,28 @@ def test_redact_masks_runs_shared_with_board_wording(monkeypatch: pytest.MonkeyP
     text = "Missing: One two three four five six seven eight nine, and more."
     assert judge.redact(text) == "Missing: [...] nine, and more."
     assert judge.redact("one two three") == "one two three"
+
+
+def test_prompt_changes_bump_the_version() -> None:
+    """Verdict hashes cover PROMPT_VERSION, not the prompt text: an edited prompt needs a new
+    version (and a rerun), then update this pin."""
+    import hashlib
+    import json
+
+    text = judge.SYSTEM_PROMPT + json.dumps(judge.SCHEMA, sort_keys=True)
+    assert judge.PROMPT_VERSION == "g1-judge-v1"
+    assert hashlib.sha256(text.encode()).hexdigest() == "b8311b61d943c2b7378c1d61c81c8f2e6989d3ae7d2f9ce084e4a28564e27675"
+
+
+def test_inverse_and_quantified_forms() -> None:
+    assert readback.render_claim(readback.parse(".rel ⟨.bfo, 50, true⟩ e_CL_0000000 e_CHEBI_15377")) == (
+        "water part of cell"
+    )
+    assert readback.rel_label("Rel.existenceOverlaps") == ("existence overlaps", False)
+    src = ".quant .most (.count e_CL_0000000 e_CHEBI_15377 1)"
+    assert readback.render_claim(readback.parse(src)) == "most cell has exactly 1 water"
+
+
+def test_quality_label_ending_in_of() -> None:
+    src = '.measure e_CL_0000000 e_PATO_0001555 40 60 "molecules"'
+    assert readback.render_claim(readback.parse(src)) == "the has number of every cell is between 40 and 60 molecules"

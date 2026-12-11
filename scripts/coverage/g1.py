@@ -76,13 +76,14 @@ def main(argv: list[str] | None = None) -> None:
     print(f"Judge: {', '.join(meta['judge_models']) or 'none'} ({meta['verdicts']}).")
     print()
     print("whole: the read-back says the whole row; part: some of it; none: none of it;")
-    print("no claims: no compiled claim is mapped to the row; stale: row or claims changed since judged.")
+    print("no claims: no claim is mapped to the row, or a mapped claim does not compile;")
+    print("stale: the row or its claims changed since it was judged.")
     print()
     head = f"{'scope':<30}{'rows':>6}" + "".join(f"{o:>11}" for o in OUTCOMES) + f"{'whole %':>9}"
     print(head)
     for name, c in res.items():
         print(f"{name:<30}{c['rows']:>6}" + "".join(f"{c[o]:>11}" for o in OUTCOMES) + f"{100 * c['share']:>8.1f}%")
-    stale = sum(c["stale"] for c in res.values())
+    stale = res["AQA all rows"]["stale"] + res["OCR A knowledge rows (check)"]["stale"]
     if stale:
         print(f"\n{stale} stale verdicts: rerun `uv run python scripts/coverage/judge.py run --model haiku "
               f"--out {meta['verdicts']}`.", file=sys.stderr)

@@ -4,8 +4,8 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
 
 ## 2026-12-11 (G1.2: G1 coverage script and the reading-back judge)
 - `scripts/coverage/g1.py` prints G1 from files: **0 of 301 AQA knowledge rows (0 percent)** are said
-  whole by their compiled claims read back in English; 55 in part, 57 not at all, 189 with no mapped
-  claim. OCR A: 0 of 193. The G1.1 keyword baseline (53 rows "covered") becomes 36 in part and 17 not
+  whole by their compiled claims read back in English; 56 in part, 56 not at all, 189 with no mapped
+  claim. OCR A: 0 of 193. The G1.1 keyword baseline (53 rows "covered") becomes 37 in part and 16 not
   at all: the mapper finds claims on the row's topic, which rarely state the row (`docs/g1-judge.md`).
 - The read-back renders the Lean term from ontology labels, not the textbook sentence, and exposes
   grounding drift ("resting membrane potential" is grounded to "regulation of resting membrane potential").

@@ -3,12 +3,12 @@
 ## Answer first
 
 **G1 is 0 percent.** None of the 301 AQA 7402 knowledge rows is said whole by its compiled Lean
-claims when those claims are read back in English. 55 rows (18.3 percent) are said in part, 57 have
+claims when those claims are read back in English. 56 rows (18.6 percent) are said in part, 56 have
 mapped claims that say none of the row, and 189 have no mapped claim at all. OCR A is the same:
-0 of 193 whole, 40 in part.
+0 of 193 whole, 41 in part.
 
 The G1.1 baseline of 17.6 percent (53 rows) was the keyword mapper's "covered". The judge reads
-those 53 rows as 36 in part and 17 not at all. The mapper finds claims on the same topic; the claims
+those 53 rows as 37 in part and 16 not at all. The mapper finds claims on the same topic; the claims
 rarely state what the row states. Example: the row "a polymer is a molecule built by linking many
 monomers" was mapped to a claim whose Lean term says only "deoxyribonucleic acid is a polymer".
 
@@ -48,10 +48,10 @@ A positive control does: the same 50 rows with the row's own paraphrase as the o
 (`data/alevel/judge/control50-*.tsv`). Opus and Haiku agreed on 48 of 50, and on 30 of the 31 rows
 both called whole.
 
-The control found something about the rows, not the judge: **17 of the 50 paraphrases read as topic
+The control found something about the rows, not the judge: **16 to 17 of the 50 paraphrases read as topic
 headings**, not statements ("how arteries, arterioles and veins are built to suit their jobs";
 "explain how the results of mitosis and meiosis differ"). Read as a claim, a heading states no
-biology, so both judges said "no". For such rows the judge supplies the content an A-level answer
+biology, so the judges said "no" (Opus on 17, Haiku on 16). For such rows the judge supplies the content an A-level answer
 needs from its own knowledge, which is what "say the whole row" has to mean there, but it is not
 pinned by any file. Mark schemes (task G1.7) are the nearest thing to a pinned answer.
 
