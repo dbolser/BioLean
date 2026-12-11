@@ -1,0 +1,14 @@
+step_index	name	biological_scale	cell_types	locations	biological_processes	downstream_targets	dismech_file	dismech_match
+1	Adenoma-Carcinoma Sequence						Colon_Adenocarcinoma.yaml	subtype
+2	APC Loss in Intestinal Stem Cells					WNT and RAS Pathway Cooperation	Colon_Adenocarcinoma.yaml	subtype
+3	GUCY2C Tumor-Suppressive Axis Silencing	MOLECULAR			GO:0007168|receptor guanylyl cyclase signaling pathway	Adenoma-Carcinoma Sequence	Colon_Adenocarcinoma.yaml	subtype
+4	WNT and RAS Pathway Cooperation				GO:0016055|Wnt signaling pathway; GO:0000165|MAPK cascade	EMT-Linked Invasive Dissemination	Colon_Adenocarcinoma.yaml	subtype
+5	Liver Tropism and Hepatic Colonization				GO:0016477|cell migration	Seed-and-Soil Microenvironment Support; Angiogenic Remodeling	Colon_Adenocarcinoma.yaml	subtype
+6	EMT-Linked Invasive Dissemination				GO:0001837|epithelial to mesenchymal transition; GO:0030335|positive regulation of cell migration	Anoikis Escape	Colon_Adenocarcinoma.yaml	subtype
+7	Anoikis Escape					Liver Tropism and Hepatic Colonization	Colon_Adenocarcinoma.yaml	subtype
+8	Angiogenic Remodeling				GO:0001525|angiogenesis		Colon_Adenocarcinoma.yaml	subtype
+9	Seed-and-Soil Microenvironment Support				GO:0050777|negative regulation of immune response		Colon_Adenocarcinoma.yaml	subtype
+10	PDLIM4 Upregulation After Chemotherapy	MOLECULAR				PI3K/Akt/mTOR Activation Under Chemotherapeutic Stress	Colon_Adenocarcinoma.yaml	subtype
+11	PI3K/Akt/mTOR Activation Under Chemotherapeutic Stress	CELLULAR			GO:0043491|phosphatidylinositol 3-kinase/protein kinase B signal transduction	Sphingomyelin Accumulation	Colon_Adenocarcinoma.yaml	subtype
+12	Sphingomyelin Accumulation	MOLECULAR			GO:0006686|sphingomyelin biosynthetic process	Chemoresistant Cancer Stem Cell Phenotype	Colon_Adenocarcinoma.yaml	subtype
+13	Chemoresistant Cancer Stem Cell Phenotype	CELLULAR			GO:0019827|stem cell population maintenance; GO:0043066|negative regulation of apoptotic process; GO:0042908|xenobiotic transport		Colon_Adenocarcinoma.yaml	subtype

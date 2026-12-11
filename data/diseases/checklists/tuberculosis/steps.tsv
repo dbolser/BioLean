@@ -1,0 +1,14 @@
+step_index	name	biological_scale	cell_types	locations	biological_processes	downstream_targets	dismech_file	dismech_match
+1	Phagocytosis		CL:0000235|macrophage; CL:0000084|T cell; CL:0000775|neutrophil; CL:0000451|dendritic cell		GO:0060337|type I interferon-mediated signaling pathway; GO:0006914|autophagy; GO:0090382|phagosome maturation	GBP4-Mediated Autophagy-Dependent TB Restriction; Immune Evasion; Granuloma Formation; Mononuclear Phagocyte TNF and IL-1 Production	Tuberculosis.yaml	exact
+2	GBP4-Mediated Autophagy-Dependent TB Restriction	CELLULAR	CL:0000235|macrophage		GO:0060337|type I interferon-mediated signaling pathway; GO:0006914|autophagy; GO:0090382|phagosome maturation		Tuberculosis.yaml	exact
+3	Granuloma Formation		CL:0000235|macrophage; CL:0000084|T cell	UBERON:0002048|lung	GO:0006629|lipid metabolic process; GO:0030301|cholesterol transport; GO:0006954|inflammatory response	Tissue Damage; Extrapulmonary Dissemination; Tuberculous Pleuritis	Tuberculosis.yaml	exact
+4	Neutrophil Activation and NETosis		CL:0000775|neutrophil	UBERON:0002048|lung	GO:0043312|neutrophil degranulation; GO:0140645|neutrophil extracellular trap formation	Tissue Damage	Tuberculosis.yaml	exact
+5	Tissue Damage			UBERON:0002048|lung		Drug Resistance Mechanisms; Dyspnea; Hemoptysis; Chronic Cough	Tuberculosis.yaml	exact
+6	Extrapulmonary Dissemination	ORGANISM				Lymphadenopathy; Tuberculous Spondylitis	Tuberculosis.yaml	exact
+7	Mononuclear Phagocyte TNF and IL-1 Production	CELLULAR	CL:0000576|monocyte; CL:0000235|macrophage		GO:0032640|tumor necrosis factor production; GO:0032612|interleukin-1 production	Systemic Inflammatory Cytokine Response	Tuberculosis.yaml	exact
+8	Systemic Inflammatory Cytokine Response	ORGANISM				Fever; Weight Loss	Tuberculosis.yaml	exact
+9	Tuberculous Pleuritis	TISSUE		UBERON:0000977|pleura		Chest Pain	Tuberculosis.yaml	exact
+10	Tuberculous Spondylitis	TISSUE		UBERON:0001130|vertebral column		Back Pain	Tuberculosis.yaml	exact
+11	Drug Resistance Mechanisms						Tuberculosis.yaml	exact
+12	Rv0191 MFS-Mediated Pyrazinamide Efflux	MOLECULAR			GO:0006855|xenobiotic transmembrane transport	Drug Resistance Mechanisms	Tuberculosis.yaml	exact
+13	Immune Evasion		CL:0000235|macrophage; CL:0000084|T cell		GO:0060337|type I interferon-mediated signaling pathway; GO:0002250|adaptive immune response		Tuberculosis.yaml	exact

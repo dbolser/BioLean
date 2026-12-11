@@ -1,0 +1,101 @@
+slug	name	mondo_id	mondo_label	category	dismech_file	causal_gene	hpo_symptom_count
+netherton_syndrome	Netherton syndrome	MONDO:0009735	Netherton syndrome	inborn_error_of_immunity	Netherton_Syndrome.yaml	SPINK5	158
+cartilage_hair_hypoplasia	cartilage-hair hypoplasia	MONDO:0009595	cartilage-hair hypoplasia	inborn_error_of_immunity	Cartilage-Hair_Hypoplasia.yaml	RMRP	107
+schimke_immuno_osseous_dysplasia	Schimke immuno-osseous dysplasia	MONDO:0009458	Schimke immuno-osseous dysplasia	inborn_error_of_immunity	Schimke_Immuno-osseous_Dysplasia.yaml	SMARCAL1	104
+chediak_higashi_syndrome	Chediak-Higashi syndrome	MONDO:0008963	Chediak-Higashi syndrome	inborn_error_of_immunity	Chediak-Higashi_Syndrome.yaml	LYST	91
+hyper_igm_syndrome_type_1	hyper-IgM syndrome type 1	MONDO:0010626	hyper-IgM syndrome type 1	inborn_error_of_immunity	Hyper-IgM_Syndrome_Type_1.yaml	CD40LG	53
+combined_immunodeficiency_due_to_dock8_deficiency	combined immunodeficiency due to DOCK8 deficiency	MONDO:0009478	combined immunodeficiency due to DOCK8 deficiency	inborn_error_of_immunity	Combined_Immunodeficiency_Due_To_DOCK8_Deficiency.yaml	DOCK8	49
+hepatic_veno_occlusive_disease_immunodeficiency_syndrome	hepatic veno-occlusive disease-immunodeficiency syndrome	MONDO:0009338	hepatic veno-occlusive disease-immunodeficiency syndrome	inborn_error_of_immunity	Hepatic_Veno-occlusive_Disease-Immunodeficiency_Syndrome.yaml	SP110	43
+x_linked_lymphoproliferative_disease_due_to_xiap_deficiency	X-linked lymphoproliferative disease due to XIAP deficiency	MONDO:0010385	X-linked lymphoproliferative disease due to XIAP deficiency	inborn_error_of_immunity	X-linked_Lymphoproliferative_Disease_Due_To_XIAP_Deficiency.yaml	XIAP	33
+x_linked_lymphoproliferative_disease_due_to_sh2d1a_deficiency	X-linked lymphoproliferative disease due to SH2D1A deficiency	MONDO:0024551	X-linked lymphoproliferative disease due to SH2D1A deficiency	inborn_error_of_immunity	X-linked_Lymphoproliferative_Disease_Due_To_SH2D1A_Deficiency.yaml	SH2D1A	31
+immunodeficiency_49	immunodeficiency 49	MONDO:0014981	immunodeficiency 49	inborn_error_of_immunity	Immunodeficiency_49.yaml	BCL11B	30
+autosomal_agammaglobulinemia	autosomal agammaglobulinemia	MONDO:0011096	autosomal agammaglobulinemia	inborn_error_of_immunity	Autosomal_Agammaglobulinemia.yaml	TCF3	29
+griscelli_syndrome_type_2	Griscelli syndrome type 2	MONDO:0011872	Griscelli syndrome type 2	inborn_error_of_immunity	Griscelli_Syndrome_Type_2.yaml	RAB27A	28
+lymphoproliferative_syndrome_1	lymphoproliferative syndrome 1	MONDO:0013081	lymphoproliferative syndrome 1	inborn_error_of_immunity	Lymphoproliferative_Syndrome_1.yaml	ITK	26
+hyper_ige_recurrent_infection_syndrome_4a_autosomal_dominant	hyper-IgE recurrent infection syndrome 4A, autosomal dominant	MONDO:0800131	hyper-IgE recurrent infection syndrome 4A, autosomal dominant	inborn_error_of_immunity	hyper-IgE_Recurrent_Infection_Syndrome_4A_Autosomal_Dominant.yaml	IL6ST	26
+ectodermal_dysplasia_and_immunodeficiency_2	ectodermal dysplasia and immunodeficiency 2	MONDO:0012806	ectodermal dysplasia and immunodeficiency 2	inborn_error_of_immunity	Ectodermal_Dysplasia_and_Immunodeficiency_2.yaml	NFKBIA	18
+hyper_igm_syndrome_type_2	hyper-IgM syndrome type 2	MONDO:0011528	hyper-IgM syndrome type 2	inborn_error_of_immunity	Hyper-IgM_Syndrome_Type_2.yaml	AICDA	11
+hyper_igm_syndrome_type_5	hyper-IgM syndrome type 5	MONDO:0011971	hyper-IgM syndrome type 5	inborn_error_of_immunity	Hyper-IgM_Syndrome_Type_5.yaml	UNG	9
+complement_component_3_deficiency	complement component 3 deficiency	MONDO:0013417	complement component 3 deficiency	inborn_error_of_immunity	Complement_Component_3_Deficiency.yaml	C3	9
+immunodeficiency_37	immunodeficiency 37	MONDO:0014491	immunodeficiency 37	inborn_error_of_immunity	Immunodeficiency_37.yaml	BCL10	8
+complement_component_4a_deficiency	complement component 4a deficiency	MONDO:0013721	complement component 4a deficiency	inborn_error_of_immunity	Complement_Component_4A_Deficiency.yaml	C4A	7
+benta_disease	BENTA disease	MONDO:0014645	BENTA disease	inborn_error_of_immunity	BENTA_Disease.yaml	CARD11	7
+combined_immunodeficiency_due_to_moesin_deficiency	combined immunodeficiency due to moesin deficiency	MONDO:0010514	combined immunodeficiency due to moesin deficiency	inborn_error_of_immunity	Combined_Immunodeficiency_Due_To_Moesin_Deficiency.yaml	MSN	6
+immunodeficiency_due_to_masp_2_deficiency	immunodeficiency due to MASP-2 deficiency	MONDO:0013423	immunodeficiency due to MASP-2 deficiency	inborn_error_of_immunity	Immunodeficiency_Due_To_MASP-2_Deficiency.yaml	MASP2	4
+complement_component_2_deficiency	complement component 2 deficiency	MONDO:0009006	complement component 2 deficiency	inborn_error_of_immunity	Complement_Component_2_Deficiency.yaml	C2	2
+immunodeficiency_28	immunodeficiency 28	MONDO:0013953	immunodeficiency 28	inborn_error_of_immunity	Immunodeficiency_28.yaml	IFNGR2	2
+common_variable_immunodeficiency	common variable immunodeficiency	MONDO:0015517	common variable immunodeficiency	inborn_error_of_immunity	Common_Variable_Immunodeficiency.yaml	ICOS	0
+aicardi_goutieres_syndrome	Aicardi-Goutieres syndrome	MONDO:0018866	Aicardi-Goutieres syndrome	inborn_error_of_immunity	Aicardi_Goutieres_Syndrome.yaml		72
+selective_igm_deficiency	selective IgM deficiency	MONDO:0018039	selective IgM deficiency	inborn_error_of_immunity	Selective_IgM_Deficiency.yaml		62
+trichohepatoenteric_syndrome	trichohepatoenteric syndrome	MONDO:0009105	trichohepatoenteric syndrome	inborn_error_of_immunity	Trichohepatoenteric_Syndrome.yaml		52
+chronic_mucocutaneous_candidiasis	chronic mucocutaneous candidiasis	MONDO:0015279	chronic mucocutaneous candidiasis	inborn_error_of_immunity	Chronic_Mucocutaneous_Candidiasis.yaml		31
+activated_pi3k_delta_syndrome	activated PI3K-delta syndrome	MONDO:0018338	activated PI3K-delta syndrome	inborn_error_of_immunity	Activated_PI3K-delta_Syndrome.yaml		24
+chronic_granulomatous_disease	chronic granulomatous disease	MONDO:0018305	chronic granulomatous disease	inborn_error_of_immunity	Chronic_Granulomatous_Disease.yaml		22
+good_syndrome	Good syndrome	MONDO:0015696	Good syndrome	inborn_error_of_immunity	Good_Syndrome.yaml		20
+atypical_hemolytic_uremic_syndrome	atypical hemolytic-uremic syndrome	MONDO:0016244	atypical hemolytic-uremic syndrome	inborn_error_of_immunity	Atypical_Hemolytic_Uremic_Syndrome.yaml	CD46; CFH; CFI	13
+immunodeficiency_61	immunodeficiency 61	MONDO:0010296	immunodeficiency 61	inborn_error_of_immunity	Immunodeficiency_61.yaml		9
+immunodeficiency_common_variable_4	immunodeficiency, common variable, 4	MONDO:0013284	immunodeficiency, common variable, 4	inborn_error_of_immunity	Immunodeficiency_Common_Variable_4.yaml		8
+mannose_binding_lectin_deficiency	mannose-binding lectin deficiency	MONDO:0013714	mannose-binding lectin deficiency	inborn_error_of_immunity	Mannose-binding_Lectin_Deficiency.yaml		6
+c1q_deficiency	C1Q deficiency	MONDO:0013343	C1Q deficiency	inborn_error_of_immunity	C1Q_Deficiency.yaml	C1QA; C1QB; C1QC	0
+a20_haploinsufficiency	A20 haploinsufficiency	MONDO:0100222	A20 haploinsufficiency	inborn_error_of_immunity	A20_Haploinsufficiency.yaml		0
+immune_dysregulation_with_immunodeficiency_due_to_aiolos_haploinsufficiency	immune dysregulation with immunodeficiency due to AIOLOS haploinsufficiency	MONDO:0979328	immune dysregulation with immunodeficiency due to AIOLOS haploinsufficiency	inborn_error_of_immunity	Immune_Dysregulation_With_Immunodeficiency_Due_To_AIOLOS_Haploinsufficiency.yaml		0
+hyper_ige_recurrent_infection_syndrome_1_autosomal_dominant	hyper-IgE recurrent infection syndrome 1, autosomal dominant	MONDO:0007818	hyper-IgE recurrent infection syndrome 1, autosomal dominant	inborn_error_of_immunity		STAT3	85
+autoimmune_enteropathy_and_endocrinopathy_susceptibility_to_chronic_infections_syndrome	autoimmune enteropathy and endocrinopathy - susceptibility to chronic infections syndrome	MONDO:0013599	autoimmune enteropathy and endocrinopathy - susceptibility to chronic infections syndrome	inborn_error_of_immunity		STAT1	70
+bruton_type_agammaglobulinemia	Bruton-type agammaglobulinemia	MONDO:0010421	Bruton-type agammaglobulinemia	inborn_error_of_immunity		BTK	62
+aicardi_goutieres_syndrome_9	Aicardi-Goutieres syndrome 9	MONDO:0030362	Aicardi-Goutieres syndrome 9	inborn_error_of_immunity		RNU7-1	62
+aicardi_goutieres_syndrome_7	Aicardi-Goutieres syndrome 7	MONDO:0014367	Aicardi-Goutieres syndrome 7	inborn_error_of_immunity		IFIH1	61
+trichohepatoenteric_syndrome_1	trichohepatoenteric syndrome 1	MONDO:0024541	trichohepatoenteric syndrome 1	inborn_error_of_immunity		SKIC3	59
+ectodermal_dysplasia_and_immunodeficiency_1	ectodermal dysplasia and immunodeficiency 1	MONDO:0020740	ectodermal dysplasia and immunodeficiency 1	inborn_error_of_immunity		IKBKG	56
+aicardi_goutieres_syndrome_1	Aicardi-Goutieres syndrome 1	MONDO:0009165	Aicardi-Goutieres syndrome 1	inborn_error_of_immunity		TREX1	47
+hermansky_pudlak_syndrome_2	Hermansky-Pudlak syndrome 2	MONDO:0011997	Hermansky-Pudlak syndrome 2	inborn_error_of_immunity		AP3B1	45
+hereditary_hemophagocytic_lymphohistiocytosis	hereditary hemophagocytic lymphohistiocytosis	MONDO:0015541	hereditary hemophagocytic lymphohistiocytosis	inborn_error_of_immunity		NBAS	45
+cholera	Cholera	MONDO:0015766	cholera	alevel	Cholera.yaml		33
+hiv_infectious_disease	HIV infectious disease	MONDO:0005109	HIV infectious disease	alevel			0
+malaria	Malaria	MONDO:0005136	malaria	alevel	Malaria.yaml		16
+cystic_fibrosis	Cystic fibrosis	MONDO:0009061	cystic fibrosis	alevel	Cystic_Fibrosis.yaml	CFTR	53
+sickle_cell_disease	Sickle cell disease	MONDO:0011382	sickle cell disease	alevel	Sickle_Cell_Disease.yaml	HBB	48
+hemophilia_a	Hemophilia A	MONDO:0010602	hemophilia A	alevel	Hemophilia_A.yaml	F8	26
+phenylketonuria	Phenylketonuria	MONDO:0009861	phenylketonuria	alevel	Phenylketonuria.yaml	PAH	46
+huntington_disease	Huntington disease	MONDO:0007739	Huntington disease	alevel	Huntington_Disease.yaml	HTT	58
+red_green_color_blindness	Red-green color blindness	MONDO:0010564	red-green color blindness	alevel		OPN1MW	1
+lactose_intolerance	Lactose intolerance	MONDO:0100345	lactose intolerance	alevel			0
+pulmonary_fibrosis	Pulmonary fibrosis	MONDO:0002771	pulmonary fibrosis	alevel			0
+pulmonary_emphysema	Pulmonary emphysema	MONDO:0004849	pulmonary emphysema	alevel			0
+copd	Chronic obstructive pulmonary disease	MONDO:0005002	chronic obstructive pulmonary disease	alevel	Chronic_Obstructive_Pulmonary_Disease.yaml		1
+atherosclerosis	Atherosclerosis	MONDO:0005311	atherosclerosis	alevel			0
+tay_sachs_disease	Tay-Sachs disease	MONDO:0010100	Tay-Sachs disease	alevel	Tay-Sachs_Disease.yaml	HEXA	76
+duchenne_muscular_dystrophy	Duchenne muscular dystrophy	MONDO:0010679	Duchenne muscular dystrophy	alevel	Duchenne_Muscular_Dystrophy.yaml	DMD	39
+down_syndrome	Down syndrome	MONDO:0008608	Down syndrome	alevel	Down_syndrome.yaml		98
+influenza	Influenza	MONDO:0005812	influenza	alevel	Influenza.yaml		0
+measles	Measles	MONDO:0004619	measles	alevel	Measles.yaml		0
+poliomyelitis	Poliomyelitis	MONDO:0017373	poliomyelitis	alevel			53
+sotos_syndrome	Sotos syndrome	MONDO:0019349	Sotos syndrome	single_gene_dismech	Sotos_Syndrome.yaml	NSD1	188
+smith_lemli_opitz_syndrome	Smith-Lemli-Opitz syndrome	MONDO:0010035	Smith-Lemli-Opitz syndrome	single_gene_dismech	Smith-Lemli-Opitz_syndrome.yaml	DHCR7	178
+mowat_wilson_syndrome	Mowat-Wilson syndrome	MONDO:0009341	Mowat-Wilson syndrome	single_gene_dismech	Mowat-Wilson_syndrome.yaml	ZEB2	166
+focal_dermal_hypoplasia	focal dermal hypoplasia	MONDO:0010592	focal dermal hypoplasia	single_gene_dismech	Focal_Dermal_Hypoplasia.yaml	PORCN	158
+rnu5b_1_related_neurodevelopmental_disorder_with_seizures_and_joint_laxity	RNU5B-1 related neurodevelopmental disorder with seizures and joint laxity	MONDO:1060179	RNU5B-1 related neurodevelopmental disorder with seizures and joint laxity	single_gene_dismech	RNU5B-1_Related_Neurodevelopmental_Disorder_With_Seizures_And_Joint_Laxity.yaml	RNU5B-1	148
+alstrom_syndrome	Alstrom syndrome	MONDO:0008763	Alstrom syndrome	single_gene_dismech	Alstrom_Syndrome.yaml	ALMS1	142
+zttk_syndrome	ZTTK syndrome	MONDO:0014936	ZTTK syndrome	single_gene_dismech	ZTTK_syndrome.yaml	SON	138
+jaberi_elahi_syndrome	Jaberi-Elahi syndrome	MONDO:0060711	Jaberi-Elahi syndrome	single_gene_dismech	Jaberi-Elahi_Syndrome.yaml	GTPBP2	134
+peters_plus_syndrome	Peters plus syndrome	MONDO:0009856	Peters plus syndrome	single_gene_dismech	Peters_Plus_Syndrome.yaml	B3GLCT	132
+smith_magenis_syndrome	Smith-Magenis syndrome	MONDO:0008434	Smith-Magenis syndrome	single_gene_dismech	Smith-Magenis_Syndrome.yaml	RAI1	131
+pmm2_congenital_disorder_of_glycosylation	PMM2-congenital disorder of glycosylation	MONDO:0008907	PMM2-congenital disorder of glycosylation	single_gene_dismech	PMM2-Congenital_Disorder_of_Glycosylation.yaml	PMM2	130
+marshall_smith_syndrome	Marshall-Smith syndrome	MONDO:0011244	Marshall-Smith syndrome	single_gene_dismech	Marshall-Smith_Syndrome.yaml	NFIX	127
+wiskott_aldrich_syndrome	Wiskott-Aldrich syndrome	MONDO:0010518	Wiskott-Aldrich syndrome	single_gene_dismech	Wiskott_Aldrich_Syndrome.yaml	WAS	120
+koolen_de_vries_syndrome	Koolen-de Vries syndrome	MONDO:0012496	Koolen-de Vries syndrome	single_gene_dismech	Koolen_de_Vries_syndrome.yaml	KANSL1	118
+myhre_syndrome	Myhre syndrome	MONDO:0007688	Myhre syndrome	single_gene_dismech	Myhre_Syndrome.yaml	SMAD4	116
+holt_oram_syndrome	Holt-Oram syndrome	MONDO:0007732	Holt-Oram syndrome	single_gene_dismech	Holt-Oram_Syndrome.yaml	TBX5	116
+alg12_congenital_disorder_of_glycosylation	ALG12-congenital disorder of glycosylation	MONDO:0011783	ALG12-congenital disorder of glycosylation	single_gene_dismech	ALG12_Congenital_Disorder_of_Glycosylation.yaml	ALG12	116
+tessadori_van_haaften_neurodevelopmental_syndrome_3	Tessadori-Van Haaften neurodevelopmental syndrome 3	MONDO:0030993	Tessadori-Van Haaften neurodevelopmental syndrome 3	single_gene_dismech	Tessadori-Van_Haaften_Neurodevelopmental_Syndrome_3.yaml	H4C5	116
+neurofibromatosis_type_1	neurofibromatosis type 1	MONDO:0018975	neurofibromatosis type 1	single_gene_dismech	Neurofibromatosis_Type_1.yaml	NF1	115
+bohring_opitz_syndrome	Bohring-Opitz syndrome	MONDO:0011510	Bohring-Opitz syndrome	single_gene_dismech	Bohring-Opitz_syndrome.yaml	ASXL1	114
+cerebrotendinous_xanthomatosis	cerebrotendinous xanthomatosis	MONDO:0008948	cerebrotendinous xanthomatosis	single_gene_dismech	Cerebrotendinous_Xanthomatosis.yaml	CYP27A1	113
+coffin_lowry_syndrome	Coffin-Lowry syndrome	MONDO:0010561	Coffin-Lowry syndrome	single_gene_dismech	Coffin-Lowry_Syndrome.yaml	RPS6KA3	112
+apert_syndrome	Apert syndrome	MONDO:0007041	Apert syndrome	single_gene_dismech	Apert_Syndrome.yaml	FGFR2	108
+floating_harbor_syndrome	Floating-Harbor syndrome	MONDO:0007621	Floating-Harbor syndrome	single_gene_dismech	Floating-Harbor_syndrome.yaml	SRCAP	108
+arterial_tortuosity_bone_fragility_syndrome	arterial tortuosity-bone fragility syndrome	MONDO:0971179	arterial tortuosity-bone fragility syndrome	single_gene_dismech	Arterial_Tortuosity-Bone_Fragility_Syndrome.yaml	EMILIN1	108
+campomelic_dysplasia	campomelic dysplasia	MONDO:0007251	campomelic dysplasia	single_gene_dismech	Campomelic_Dysplasia.yaml	SOX9	106
+marfan_syndrome	Marfan syndrome	MONDO:0007947	Marfan syndrome	single_gene_dismech	Marfan_Syndrome.yaml	FBN1	105
+costello_syndrome	Costello syndrome	MONDO:0009026	Costello syndrome	single_gene_dismech	Costello_Syndrome.yaml	HRAS	105
+nijmegen_breakage_syndrome	Nijmegen breakage syndrome	MONDO:0009623	Nijmegen breakage syndrome	single_gene_dismech	Nijmegen_breakage_syndrome.yaml	NBN	105
+schaaf_yang_syndrome	Schaaf-Yang syndrome	MONDO:0014243	Schaaf-Yang syndrome	single_gene_dismech	Schaaf-Yang_Syndrome.yaml	MAGEL2	105

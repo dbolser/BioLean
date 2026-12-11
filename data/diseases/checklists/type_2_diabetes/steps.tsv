@@ -1,0 +1,14 @@
+step_index	name	biological_scale	cell_types	locations	biological_processes	downstream_targets	dismech_file	dismech_match
+1	White Adipose Tissue Inflammation	TISSUE	CL:0000448|white adipocyte; CL:0000863|M1 macrophage	UBERON:0001347|white adipose tissue	GO:0006954|inflammatory response; GO:0032640|tumor necrosis factor production; GO:0019433|triglyceride catabolic process	Insulin Resistance; Insulin-Stimulated Adipocyte Fatty Acid Uptake via FATP1	Type_2_Diabetes_Mellitus.yaml	exact
+2	Impaired GLUT4-Mediated Glucose Uptake		CL:0000136|adipocyte; CL:0000188|cell of skeletal muscle		GO:0008286|insulin receptor signaling pathway; GO:0015031|protein transport	Insulin Resistance	Type_2_Diabetes_Mellitus.yaml	exact
+3	Insulin-Stimulated Adipocyte Fatty Acid Uptake via FATP1	MOLECULAR	CL:0000448|white adipocyte; CL:0000188|cell of skeletal muscle	UBERON:0001347|white adipose tissue	GO:0044539|long-chain fatty acid import into cell; GO:0008286|insulin receptor signaling pathway		Type_2_Diabetes_Mellitus.yaml	exact
+4	Insulin Resistance		CL:0000182|hepatocyte; CL:0000188|cell of skeletal muscle; CL:0000136|adipocyte		GO:0008286|insulin receptor signaling pathway	Beta Cell Dysfunction; Hepatic Glucose Overproduction	Type_2_Diabetes_Mellitus.yaml	exact
+5	Beta Cell Dysfunction		CL:0000169|type B pancreatic cell		GO:0030073|insulin secretion	Hyperglycemia	Type_2_Diabetes_Mellitus.yaml	exact
+6	Hepatic Glucose Overproduction		CL:0000182|hepatocyte		GO:0006094|gluconeogenesis	Hyperglycemia	Type_2_Diabetes_Mellitus.yaml	exact
+7	Mitochondrial Dysfunction and Oxidative Stress		CL:0000169|type B pancreatic cell; CL:0000188|cell of skeletal muscle		GO:0006979|response to oxidative stress; GO:0000422|autophagy of mitochondrion		Type_2_Diabetes_Mellitus.yaml	exact
+8	Ceramide Accumulation	MOLECULAR	CL:0000188|cell of skeletal muscle; CL:0000169|type B pancreatic cell		GO:0046513|ceramide biosynthetic process	Insulin Resistance; Beta Cell Dysfunction	Type_2_Diabetes_Mellitus.yaml	exact
+9	Diacylglycerol Accumulation	MOLECULAR	CL:0000188|cell of skeletal muscle			Insulin Resistance	Type_2_Diabetes_Mellitus.yaml	exact
+10	Islet Amyloid Polypeptide Oligomer Proteotoxicity	MOLECULAR	CL:0000169|type B pancreatic cell		GO:0051260|protein homooligomerization	Beta Cell Dysfunction	Type_2_Diabetes_Mellitus.yaml	exact
+11	Incretin Axis Dysfunction		CL:0000169|type B pancreatic cell; CL:0000164|enteroendocrine cell		GO:0141156|cAMP/PKA signal transduction; GO:0050796|regulation of insulin secretion	Beta Cell Dysfunction	Type_2_Diabetes_Mellitus.yaml	exact
+12	Chronic Hyperglycemia				GO:0042593|glucose homeostasis	Diabetic Retinopathy; Peripheral Neuropathy	Type_2_Diabetes_Mellitus.yaml	exact
+13	GLP-1 Receptor Engagement (Incretin Mimetic Target)	MOLECULAR					Type_2_Diabetes_Mellitus.yaml	exact
