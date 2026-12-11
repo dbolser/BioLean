@@ -1,0 +1,432 @@
+{
+  "generated_date": "2026-12-11",
+  "script": "scripts/diseases/build_disease_data.py",
+  "sources": {
+    "mondo": {
+      "name": "Mondo Disease Ontology",
+      "version": "v2026-12-01",
+      "date": "2026-12-01",
+      "url": "https://github.com/monarch-initiative/mondo/releases/download/v2026-12-01/mondo.obo",
+      "license": "CC BY 4.0"
+    },
+    "hpo": {
+      "name": "Human Phenotype Ontology Annotations (phenotype.hpoa)",
+      "version": "2026-12-09",
+      "date": "2026-12-09",
+      "url": "https://github.com/obophenotype/human-phenotype-ontology/releases/download/v2026-12-09/phenotype.hpoa",
+      "ontology_url": "https://github.com/obophenotype/human-phenotype-ontology/releases/download/v2026-12-09/hp-base.obo",
+      "license": "HPO License (attribution + version required)"
+    },
+    "gencc": {
+      "name": "Gene Curation Coalition (GenCC) submissions export",
+      "version": "export-2026-12-11",
+      "date": "2026-12-11",
+      "url": "https://search.thegencc.org/download/action/submissions-export-tsv",
+      "license": "CC0 1.0"
+    },
+    "clingen": {
+      "name": "ClinGen Gene-Disease Validity",
+      "version": "export-2026-12-11",
+      "date": "2026-12-11",
+      "url": "https://search.clinicalgenome.org/kb/gene-validity/download",
+      "license": "CC0 1.0"
+    },
+    "chembl": {
+      "name": "ChEMBL Drug Indications (max_phase_for_ind=4)",
+      "excluded_known_bad": [
+        {
+          "chembl_id": "CHEMBL1447",
+          "mesh_id": "MESH:D009103",
+          "reason": "lincomycin for MS cites only FDA label 214962, the fingolimod (Tascenso ODT) label"
+        },
+        {
+          "chembl_id": "CHEMBL866",
+          "mesh_id": "MESH:D009103",
+          "reason": "mycophenolic acid for MS cites only FDA label 214962, the fingolimod (Tascenso ODT) label"
+        }
+      ],
+      "version": "ChEMBL_37",
+      "date": "2026-05-01",
+      "url": "https://www.ebi.ac.uk/chembl/api/data/drug_indication.json",
+      "license": "CC BY-SA 3.0"
+    },
+    "dismech": {
+      "name": "Monarch DisMech disorder YAML models",
+      "version": "commit:6785e66",
+      "commit": "6785e66b4f8f8b9e0bf142b911cedeb4504fa9d9",
+      "date": "2026-12-11",
+      "url": "https://github.com/monarch-initiative/dismech/tree/6785e66b4f8f8b9e0bf142b911cedeb4504fa9d9/kb/disorders",
+      "license": "CC BY 4.0 (web pages; bulk terms open per S2 survey)"
+    }
+  },
+  "lists": {
+    "large": {
+      "path": "data/diseases/large.tsv",
+      "count": 10,
+      "with_dismech_count": 10
+    },
+    "small": {
+      "path": "data/diseases/small.tsv",
+      "count": 100,
+      "by_category": {
+        "alevel": 20,
+        "inborn_error_of_immunity": 50,
+        "single_gene_dismech": 30
+      },
+      "with_dismech_count": 83
+    }
+  },
+  "checklists": {
+    "parkinsons": {
+      "name": "Parkinson's disease",
+      "mondo_id": "MONDO:0005180",
+      "symptoms": {
+        "path": "data/diseases/checklists/parkinsons/symptoms.tsv",
+        "status": "imported",
+        "row_count": 494,
+        "unique_item_count": 164,
+        "source": "hpo"
+      },
+      "genes": {
+        "path": "data/diseases/checklists/parkinsons/genes.tsv",
+        "status": "imported",
+        "row_count": 23,
+        "unique_item_count": 15,
+        "source": "gencc+clingen"
+      },
+      "treatments": {
+        "path": "data/diseases/checklists/parkinsons/treatments.tsv",
+        "status": "imported",
+        "row_count": 29,
+        "unique_item_count": 29,
+        "source": "chembl"
+      },
+      "steps": {
+        "path": "data/diseases/checklists/parkinsons/steps.tsv",
+        "status": "imported",
+        "row_count": 38,
+        "unique_item_count": 38,
+        "source": "dismech",
+        "dismech_file": "Parkinsons_Disease.yaml",
+        "dismech_match": "exact"
+      }
+    },
+    "alzheimers": {
+      "name": "Alzheimer's disease",
+      "mondo_id": "MONDO:0004975",
+      "symptoms": {
+        "path": "data/diseases/checklists/alzheimers/symptoms.tsv",
+        "status": "imported",
+        "row_count": 95,
+        "unique_item_count": 53,
+        "source": "hpo"
+      },
+      "genes": {
+        "path": "data/diseases/checklists/alzheimers/genes.tsv",
+        "status": "imported",
+        "row_count": 5,
+        "unique_item_count": 5,
+        "source": "gencc+clingen"
+      },
+      "treatments": {
+        "path": "data/diseases/checklists/alzheimers/treatments.tsv",
+        "status": "imported",
+        "row_count": 12,
+        "unique_item_count": 12,
+        "source": "chembl"
+      },
+      "steps": {
+        "path": "data/diseases/checklists/alzheimers/steps.tsv",
+        "status": "imported",
+        "row_count": 31,
+        "unique_item_count": 31,
+        "source": "dismech",
+        "dismech_file": "Alzheimer_Disease.yaml",
+        "dismech_match": "exact"
+      }
+    },
+    "type_2_diabetes": {
+      "name": "Type 2 diabetes",
+      "mondo_id": "MONDO:0005148",
+      "symptoms": {
+        "path": "data/diseases/checklists/type_2_diabetes/symptoms.tsv",
+        "status": "imported",
+        "row_count": 3,
+        "unique_item_count": 3,
+        "source": "hpo"
+      },
+      "genes": {
+        "path": "data/diseases/checklists/type_2_diabetes/genes.tsv",
+        "status": "imported",
+        "row_count": 1,
+        "unique_item_count": 1,
+        "source": "gencc+clingen"
+      },
+      "treatments": {
+        "path": "data/diseases/checklists/type_2_diabetes/treatments.tsv",
+        "status": "imported",
+        "row_count": 48,
+        "unique_item_count": 48,
+        "source": "chembl"
+      },
+      "steps": {
+        "path": "data/diseases/checklists/type_2_diabetes/steps.tsv",
+        "status": "imported",
+        "row_count": 13,
+        "unique_item_count": 13,
+        "source": "dismech",
+        "dismech_file": "Type_2_Diabetes_Mellitus.yaml",
+        "dismech_match": "exact"
+      }
+    },
+    "type_1_diabetes": {
+      "name": "Type 1 diabetes",
+      "mondo_id": "MONDO:0005147",
+      "symptoms": {
+        "path": "data/diseases/checklists/type_1_diabetes/symptoms.tsv",
+        "status": "imported",
+        "row_count": 8,
+        "unique_item_count": 8,
+        "source": "hpo"
+      },
+      "genes": {
+        "path": "data/diseases/checklists/type_1_diabetes/genes.tsv",
+        "status": "no_good_import",
+        "row_count": 0,
+        "unique_item_count": 0,
+        "source": "gencc+clingen",
+        "note": "No Definitive or Strong Mendelian gene-disease validity records in GenCC or ClinGen for MONDO:0005147 or its MONDO descendants (complex, autoimmune, or infectious etiology rather than Mendelian single-gene disorder)."
+      },
+      "treatments": {
+        "path": "data/diseases/checklists/type_1_diabetes/treatments.tsv",
+        "status": "imported",
+        "row_count": 6,
+        "unique_item_count": 6,
+        "source": "chembl"
+      },
+      "steps": {
+        "path": "data/diseases/checklists/type_1_diabetes/steps.tsv",
+        "status": "imported",
+        "row_count": 13,
+        "unique_item_count": 13,
+        "source": "dismech",
+        "dismech_file": "Type_I_Diabetes.yaml",
+        "dismech_match": "exact"
+      }
+    },
+    "rheumatoid_arthritis": {
+      "name": "Rheumatoid arthritis",
+      "mondo_id": "MONDO:0008383",
+      "symptoms": {
+        "path": "data/diseases/checklists/rheumatoid_arthritis/symptoms.tsv",
+        "status": "imported",
+        "row_count": 84,
+        "unique_item_count": 74,
+        "source": "hpo"
+      },
+      "genes": {
+        "path": "data/diseases/checklists/rheumatoid_arthritis/genes.tsv",
+        "status": "no_good_import",
+        "row_count": 0,
+        "unique_item_count": 0,
+        "source": "gencc+clingen",
+        "note": "No Definitive or Strong Mendelian gene-disease validity records in GenCC or ClinGen for MONDO:0008383 or its MONDO descendants (complex, autoimmune, or infectious etiology rather than Mendelian single-gene disorder)."
+      },
+      "treatments": {
+        "path": "data/diseases/checklists/rheumatoid_arthritis/treatments.tsv",
+        "status": "imported",
+        "row_count": 55,
+        "unique_item_count": 55,
+        "source": "chembl"
+      },
+      "steps": {
+        "path": "data/diseases/checklists/rheumatoid_arthritis/steps.tsv",
+        "status": "imported",
+        "row_count": 16,
+        "unique_item_count": 16,
+        "source": "dismech",
+        "dismech_file": "Rheumatoid_Arthritis.yaml",
+        "dismech_match": "exact"
+      }
+    },
+    "multiple_sclerosis": {
+      "name": "Multiple sclerosis",
+      "mondo_id": "MONDO:0005301",
+      "symptoms": {
+        "path": "data/diseases/checklists/multiple_sclerosis/symptoms.tsv",
+        "status": "no_good_import",
+        "row_count": 0,
+        "unique_item_count": 0,
+        "source": "hpo",
+        "note": "No phenotype-aspect rows in HPO phenotype.hpoa (2026-12-09) for MONDO:0005301 or its MONDO descendants; HPO annotates OMIM/ORPHA/DECIPHER rare/Mendelian diseases rather than common complex or infectious diseases."
+      },
+      "genes": {
+        "path": "data/diseases/checklists/multiple_sclerosis/genes.tsv",
+        "status": "no_good_import",
+        "row_count": 0,
+        "unique_item_count": 0,
+        "source": "gencc+clingen",
+        "note": "No Definitive or Strong Mendelian gene-disease validity records in GenCC or ClinGen for MONDO:0005301 or its MONDO descendants (complex, autoimmune, or infectious etiology rather than Mendelian single-gene disorder)."
+      },
+      "treatments": {
+        "path": "data/diseases/checklists/multiple_sclerosis/treatments.tsv",
+        "status": "imported",
+        "row_count": 31,
+        "unique_item_count": 31,
+        "source": "chembl"
+      },
+      "steps": {
+        "path": "data/diseases/checklists/multiple_sclerosis/steps.tsv",
+        "status": "imported",
+        "row_count": 13,
+        "unique_item_count": 13,
+        "source": "dismech",
+        "dismech_file": "Multiple_Sclerosis.yaml",
+        "dismech_match": "exact"
+      }
+    },
+    "asthma": {
+      "name": "Asthma",
+      "mondo_id": "MONDO:0004979",
+      "symptoms": {
+        "path": "data/diseases/checklists/asthma/symptoms.tsv",
+        "status": "no_good_import",
+        "row_count": 0,
+        "unique_item_count": 0,
+        "source": "hpo",
+        "note": "No phenotype-aspect rows in HPO phenotype.hpoa (2026-12-09) for MONDO:0004979 or its MONDO descendants; HPO annotates OMIM/ORPHA/DECIPHER rare/Mendelian diseases rather than common complex or infectious diseases."
+      },
+      "genes": {
+        "path": "data/diseases/checklists/asthma/genes.tsv",
+        "status": "no_good_import",
+        "row_count": 0,
+        "unique_item_count": 0,
+        "source": "gencc+clingen",
+        "note": "No Definitive or Strong Mendelian gene-disease validity records in GenCC or ClinGen for MONDO:0004979 or its MONDO descendants (complex, autoimmune, or infectious etiology rather than Mendelian single-gene disorder)."
+      },
+      "treatments": {
+        "path": "data/diseases/checklists/asthma/treatments.tsv",
+        "status": "imported",
+        "row_count": 43,
+        "unique_item_count": 43,
+        "source": "chembl"
+      },
+      "steps": {
+        "path": "data/diseases/checklists/asthma/steps.tsv",
+        "status": "imported",
+        "row_count": 10,
+        "unique_item_count": 10,
+        "source": "dismech",
+        "dismech_file": "Asthma.yaml",
+        "dismech_match": "exact"
+      }
+    },
+    "coronary_artery_disease": {
+      "name": "Coronary artery disease",
+      "mondo_id": "MONDO:0005010",
+      "symptoms": {
+        "path": "data/diseases/checklists/coronary_artery_disease/symptoms.tsv",
+        "status": "imported",
+        "row_count": 45,
+        "unique_item_count": 42,
+        "source": "hpo"
+      },
+      "genes": {
+        "path": "data/diseases/checklists/coronary_artery_disease/genes.tsv",
+        "status": "no_good_import",
+        "row_count": 0,
+        "unique_item_count": 0,
+        "source": "gencc+clingen",
+        "note": "No Definitive or Strong Mendelian gene-disease validity records in GenCC or ClinGen for MONDO:0005010 or its MONDO descendants (complex, autoimmune, or infectious etiology rather than Mendelian single-gene disorder)."
+      },
+      "treatments": {
+        "path": "data/diseases/checklists/coronary_artery_disease/treatments.tsv",
+        "status": "imported",
+        "row_count": 25,
+        "unique_item_count": 25,
+        "source": "chembl"
+      },
+      "steps": {
+        "path": "data/diseases/checklists/coronary_artery_disease/steps.tsv",
+        "status": "imported",
+        "row_count": 7,
+        "unique_item_count": 7,
+        "source": "dismech",
+        "dismech_file": "Coronary_Artery_Disease.yaml",
+        "dismech_match": "subtype",
+        "note": "DisMech has no exact file for MONDO:0005010; imported closest DisMech subtype Coronary_Artery_Disease.yaml (MONDO:0021661)."
+      }
+    },
+    "tuberculosis": {
+      "name": "Tuberculosis",
+      "mondo_id": "MONDO:0018076",
+      "symptoms": {
+        "path": "data/diseases/checklists/tuberculosis/symptoms.tsv",
+        "status": "no_good_import",
+        "row_count": 0,
+        "unique_item_count": 0,
+        "source": "hpo",
+        "note": "No phenotype-aspect rows in HPO phenotype.hpoa (2026-12-09) for MONDO:0018076 or its MONDO descendants; HPO annotates OMIM/ORPHA/DECIPHER rare/Mendelian diseases rather than common complex or infectious diseases."
+      },
+      "genes": {
+        "path": "data/diseases/checklists/tuberculosis/genes.tsv",
+        "status": "no_good_import",
+        "row_count": 0,
+        "unique_item_count": 0,
+        "source": "gencc+clingen",
+        "note": "No Definitive or Strong Mendelian gene-disease validity records in GenCC or ClinGen for MONDO:0018076 or its MONDO descendants (complex, autoimmune, or infectious etiology rather than Mendelian single-gene disorder)."
+      },
+      "treatments": {
+        "path": "data/diseases/checklists/tuberculosis/treatments.tsv",
+        "status": "imported",
+        "row_count": 16,
+        "unique_item_count": 16,
+        "source": "chembl"
+      },
+      "steps": {
+        "path": "data/diseases/checklists/tuberculosis/steps.tsv",
+        "status": "imported",
+        "row_count": 13,
+        "unique_item_count": 13,
+        "source": "dismech",
+        "dismech_file": "Tuberculosis.yaml",
+        "dismech_match": "exact"
+      }
+    },
+    "colorectal_cancer": {
+      "name": "Colorectal cancer",
+      "mondo_id": "MONDO:0005575",
+      "symptoms": {
+        "path": "data/diseases/checklists/colorectal_cancer/symptoms.tsv",
+        "status": "imported",
+        "row_count": 208,
+        "unique_item_count": 115,
+        "source": "hpo"
+      },
+      "genes": {
+        "path": "data/diseases/checklists/colorectal_cancer/genes.tsv",
+        "status": "imported",
+        "row_count": 15,
+        "unique_item_count": 7,
+        "source": "gencc+clingen"
+      },
+      "treatments": {
+        "path": "data/diseases/checklists/colorectal_cancer/treatments.tsv",
+        "status": "imported",
+        "row_count": 17,
+        "unique_item_count": 17,
+        "source": "chembl"
+      },
+      "steps": {
+        "path": "data/diseases/checklists/colorectal_cancer/steps.tsv",
+        "status": "imported",
+        "row_count": 13,
+        "unique_item_count": 13,
+        "source": "dismech",
+        "dismech_file": "Colon_Adenocarcinoma.yaml",
+        "dismech_match": "subtype",
+        "note": "DisMech has no exact file for MONDO:0005575; imported closest DisMech subtype Colon_Adenocarcinoma.yaml (MONDO:0002271)."
+      }
+    }
+  }
+}

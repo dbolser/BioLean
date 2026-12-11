@@ -1,0 +1,4 @@
+hpo_id	hpo_label	database_id	disease_name	match_scope	mondo_id	frequency	onset	evidence	reference
+HP:0000855	Insulin resistance	OMIM:125853	Diabetes mellitus, noninsulin-dependent	exact	MONDO:0005148			TAS	OMIM:125853
+HP:0005978	Type II diabetes mellitus	OMIM:125853	Diabetes mellitus, noninsulin-dependent	exact	MONDO:0005148			TAS	OMIM:125853
+HP:0031819	Increased waist to hip ratio	OMIM:125853	Diabetes mellitus, noninsulin-dependent	exact	MONDO:0005148			TAS	OMIM:125853

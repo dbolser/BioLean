@@ -1,0 +1,11 @@
+slug	name	mondo_id	mondo_label	mesh_id	dismech_file	dismech_mondo_id	dismech_match
+parkinsons	Parkinson's disease	MONDO:0005180	Parkinson disease	MESH:D010300	Parkinsons_Disease.yaml	MONDO:0005180	exact
+alzheimers	Alzheimer's disease	MONDO:0004975	Alzheimer disease	MESH:D000544	Alzheimer_Disease.yaml	MONDO:0004975	exact
+type_2_diabetes	Type 2 diabetes	MONDO:0005148	type 2 diabetes mellitus	MESH:D003924	Type_2_Diabetes_Mellitus.yaml	MONDO:0005148	exact
+type_1_diabetes	Type 1 diabetes	MONDO:0005147	type 1 diabetes mellitus	MESH:D003922	Type_I_Diabetes.yaml	MONDO:0005147	exact
+rheumatoid_arthritis	Rheumatoid arthritis	MONDO:0008383	rheumatoid arthritis	MESH:D001172	Rheumatoid_Arthritis.yaml	MONDO:0008383	exact
+multiple_sclerosis	Multiple sclerosis	MONDO:0005301	multiple sclerosis	MESH:D009103	Multiple_Sclerosis.yaml	MONDO:0005301	exact
+asthma	Asthma	MONDO:0004979	asthma	MESH:D001249	Asthma.yaml	MONDO:0004979	exact
+coronary_artery_disease	Coronary artery disease	MONDO:0005010	coronary artery disorder	MESH:D003324	Coronary_Artery_Disease.yaml	MONDO:0021661	subtype
+tuberculosis	Tuberculosis	MONDO:0018076	tuberculosis	MESH:D014376	Tuberculosis.yaml	MONDO:0018076	exact
+colorectal_cancer	Colorectal cancer	MONDO:0005575	colorectal cancer	MESH:D015179	Colon_Adenocarcinoma.yaml	MONDO:0002271	subtype

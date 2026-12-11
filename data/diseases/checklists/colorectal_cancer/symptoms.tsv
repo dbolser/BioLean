@@ -1,0 +1,209 @@
+hpo_id	hpo_label	database_id	disease_name	match_scope	mondo_id	frequency	onset	evidence	reference
+HP:0002891	Uterine leiomyosarcoma	OMIM:114500	Colorectal cancer	exact	MONDO:0005575			TAS	OMIM:114500
+HP:0003003	Colon cancer	OMIM:114500	Colorectal cancer	exact	MONDO:0005575			TAS	OMIM:114500
+HP:0005584	Renal cell carcinoma	OMIM:114500	Colorectal cancer	exact	MONDO:0005575			TAS	OMIM:114500
+HP:0006716	Hereditary nonpolyposis colorectal carcinoma	OMIM:114500	Colorectal cancer	exact	MONDO:0005575			TAS	OMIM:114500
+HP:0006740	Transitional cell carcinoma of the bladder	OMIM:114500	Colorectal cancer	exact	MONDO:0005575			TAS	OMIM:114500
+HP:0006753	Neoplasm of the stomach	OMIM:114500	Colorectal cancer	exact	MONDO:0005575			TAS	OMIM:114500
+HP:0000505	Visual impairment	ORPHA:144	Lynch syndrome	subtype	MONDO:0005835	HP:0040283		TAS	ORPHA:144
+HP:0000505	Visual impairment	ORPHA:440437	Familial colorectal cancer Type X	subtype	MONDO:0018604	HP:0040283		TAS	ORPHA:440437
+HP:0000708	Atypical behavior	ORPHA:144	Lynch syndrome	subtype	MONDO:0005835	HP:0040282		TAS	ORPHA:144
+HP:0000708	Atypical behavior	ORPHA:440437	Familial colorectal cancer Type X	subtype	MONDO:0018604	HP:0040282		TAS	ORPHA:440437
+HP:0000716	Depression	ORPHA:144	Lynch syndrome	subtype	MONDO:0005835	HP:0040282		TAS	ORPHA:144
+HP:0000716	Depression	ORPHA:440437	Familial colorectal cancer Type X	subtype	MONDO:0018604	HP:0040282		TAS	ORPHA:440437
+HP:0000737	Irritability	ORPHA:144	Lynch syndrome	subtype	MONDO:0005835	HP:0040282		TAS	ORPHA:144
+HP:0000737	Irritability	ORPHA:440437	Familial colorectal cancer Type X	subtype	MONDO:0018604	HP:0040282		TAS	ORPHA:440437
+HP:0000738	Hallucinations	ORPHA:144	Lynch syndrome	subtype	MONDO:0005835	HP:0040283		TAS	ORPHA:144
+HP:0000738	Hallucinations	ORPHA:440437	Familial colorectal cancer Type X	subtype	MONDO:0018604	HP:0040283		TAS	ORPHA:440437
+HP:0000739	Anxiety	ORPHA:144	Lynch syndrome	subtype	MONDO:0005835	HP:0040282		TAS	ORPHA:144
+HP:0000739	Anxiety	ORPHA:440437	Familial colorectal cancer Type X	subtype	MONDO:0018604	HP:0040282		TAS	ORPHA:440437
+HP:0001123	Visual field defect	ORPHA:144	Lynch syndrome	subtype	MONDO:0005835	HP:0040283		TAS	ORPHA:144
+HP:0001123	Visual field defect	ORPHA:440437	Familial colorectal cancer Type X	subtype	MONDO:0018604	HP:0040283		TAS	ORPHA:440437
+HP:0001250	Seizure	ORPHA:144	Lynch syndrome	subtype	MONDO:0005835	HP:0040282		TAS	ORPHA:144
+HP:0001250	Seizure	ORPHA:440437	Familial colorectal cancer Type X	subtype	MONDO:0018604	HP:0040282		TAS	ORPHA:440437
+HP:0001252	Hypotonia	ORPHA:144	Lynch syndrome	subtype	MONDO:0005835	HP:0040282		TAS	ORPHA:144
+HP:0001252	Hypotonia	ORPHA:440437	Familial colorectal cancer Type X	subtype	MONDO:0018604	HP:0040282		TAS	ORPHA:440437
+HP:0001260	Dysarthria	ORPHA:144	Lynch syndrome	subtype	MONDO:0005835	HP:0040283		TAS	ORPHA:144
+HP:0001260	Dysarthria	ORPHA:440437	Familial colorectal cancer Type X	subtype	MONDO:0018604	HP:0040283		TAS	ORPHA:440437
+HP:0001276	Hypertonia	ORPHA:144	Lynch syndrome	subtype	MONDO:0005835	HP:0040282		TAS	ORPHA:144
+HP:0001276	Hypertonia	ORPHA:440437	Familial colorectal cancer Type X	subtype	MONDO:0018604	HP:0040282		TAS	ORPHA:440437
+HP:0001288	Gait disturbance	ORPHA:144	Lynch syndrome	subtype	MONDO:0005835	HP:0040283		TAS	ORPHA:144
+HP:0001288	Gait disturbance	ORPHA:440437	Familial colorectal cancer Type X	subtype	MONDO:0018604	HP:0040283		TAS	ORPHA:440437
+HP:0001371	Flexion contracture	ORPHA:144	Lynch syndrome	subtype	MONDO:0005835	HP:0040283		TAS	ORPHA:144
+HP:0001371	Flexion contracture	ORPHA:440437	Familial colorectal cancer Type X	subtype	MONDO:0018604	HP:0040283		TAS	ORPHA:440437
+HP:0001402	Hepatocellular carcinoma	ORPHA:144	Lynch syndrome	subtype	MONDO:0005835	HP:0040283		TAS	ORPHA:144
+HP:0001402	Hepatocellular carcinoma	ORPHA:440437	Familial colorectal cancer Type X	subtype	MONDO:0018604	HP:0040283		TAS	ORPHA:440437
+HP:0001541	Ascites	ORPHA:26790	Pseudomyxoma peritonei	subtype	MONDO:0017048	HP:0040281		TAS	ORPHA:26790
+HP:0001708	Right ventricular failure	ORPHA:100082	Neuroendocrine tumor of anal canal	subtype	MONDO:0015069	HP:0040284		TAS	ORPHA:100082
+HP:0001824	Weight loss	ORPHA:100082	Neuroendocrine tumor of anal canal	subtype	MONDO:0015069	HP:0040282		TAS	ORPHA:100082
+HP:0001824	Weight loss	ORPHA:144	Lynch syndrome	subtype	MONDO:0005835	HP:0040281		TAS	ORPHA:144
+HP:0001824	Weight loss	ORPHA:26790	Pseudomyxoma peritonei	subtype	MONDO:0017048	HP:0040283		TAS	ORPHA:26790
+HP:0001824	Weight loss	ORPHA:440437	Familial colorectal cancer Type X	subtype	MONDO:0018604	HP:0040281		TAS	ORPHA:440437
+HP:0001962	Palpitations	ORPHA:100082	Neuroendocrine tumor of anal canal	subtype	MONDO:0015069	HP:0040284		TAS	ORPHA:100082
+HP:0002017	Nausea and vomiting	ORPHA:144	Lynch syndrome	subtype	MONDO:0005835	HP:0040282		TAS	ORPHA:144
+HP:0002017	Nausea and vomiting	ORPHA:26790	Pseudomyxoma peritonei	subtype	MONDO:0017048	HP:0040283		TAS	ORPHA:26790
+HP:0002017	Nausea and vomiting	ORPHA:440437	Familial colorectal cancer Type X	subtype	MONDO:0018604	HP:0040282		TAS	ORPHA:440437
+HP:0002019	Constipation	ORPHA:100082	Neuroendocrine tumor of anal canal	subtype	MONDO:0015069	HP:0040282		TAS	ORPHA:100082
+HP:0002019	Constipation	ORPHA:144	Lynch syndrome	subtype	MONDO:0005835	HP:0040281		TAS	ORPHA:144
+HP:0002019	Constipation	ORPHA:26790	Pseudomyxoma peritonei	subtype	MONDO:0017048	HP:0040283		TAS	ORPHA:26790
+HP:0002019	Constipation	ORPHA:440437	Familial colorectal cancer Type X	subtype	MONDO:0018604	HP:0040281		TAS	ORPHA:440437
+HP:0002024	Malabsorption	ORPHA:144	Lynch syndrome	subtype	MONDO:0005835	HP:0040281		TAS	ORPHA:144
+HP:0002024	Malabsorption	ORPHA:440437	Familial colorectal cancer Type X	subtype	MONDO:0018604	HP:0040281		TAS	ORPHA:440437
+HP:0002025	Anal stenosis	ORPHA:424016	Adenocarcinoma of the anal canal	subtype	MONDO:0002735	HP:0040281		TAS	ORPHA:424016
+HP:0002025	Anal stenosis	ORPHA:424019	Squamous cell carcinoma of the anal canal	subtype	MONDO:0004132	HP:0040283		TAS	ORPHA:424019
+HP:0002027	Abdominal pain	ORPHA:100082	Neuroendocrine tumor of anal canal	subtype	MONDO:0015069	HP:0040282		TAS	ORPHA:100082
+HP:0002027	Abdominal pain	ORPHA:144	Lynch syndrome	subtype	MONDO:0005835	HP:0040281		TAS	ORPHA:144
+HP:0002027	Abdominal pain	ORPHA:26790	Pseudomyxoma peritonei	subtype	MONDO:0017048	HP:0040283		TAS	ORPHA:26790
+HP:0002027	Abdominal pain	ORPHA:424016	Adenocarcinoma of the anal canal	subtype	MONDO:0002735	HP:0040281		TAS	ORPHA:424016
+HP:0002027	Abdominal pain	ORPHA:424019	Squamous cell carcinoma of the anal canal	subtype	MONDO:0004132	HP:0040281		TAS	ORPHA:424019
+HP:0002027	Abdominal pain	ORPHA:440437	Familial colorectal cancer Type X	subtype	MONDO:0018604	HP:0040281		TAS	ORPHA:440437
+HP:0002035	Rectal prolapse	ORPHA:424016	Adenocarcinoma of the anal canal	subtype	MONDO:0002735	HP:0040283		TAS	ORPHA:424016
+HP:0002035	Rectal prolapse	ORPHA:424019	Squamous cell carcinoma of the anal canal	subtype	MONDO:0004132	HP:0040283		TAS	ORPHA:424019
+HP:0002037	Inflammation of the large intestine	ORPHA:26790	Pseudomyxoma peritonei	subtype	MONDO:0017048	HP:0040282		TAS	ORPHA:26790
+HP:0002039	Anorexia	ORPHA:100082	Neuroendocrine tumor of anal canal	subtype	MONDO:0015069	HP:0040282		TAS	ORPHA:100082
+HP:0002076	Migraine	ORPHA:144	Lynch syndrome	subtype	MONDO:0005835	HP:0040282		TAS	ORPHA:144
+HP:0002076	Migraine	ORPHA:440437	Familial colorectal cancer Type X	subtype	MONDO:0018604	HP:0040282		TAS	ORPHA:440437
+HP:0002093	Respiratory insufficiency	ORPHA:26790	Pseudomyxoma peritonei	subtype	MONDO:0017048	HP:0040283		TAS	ORPHA:26790
+HP:0002167	Abnormal speech pattern	ORPHA:144	Lynch syndrome	subtype	MONDO:0005835	HP:0040283		TAS	ORPHA:144
+HP:0002167	Abnormal speech pattern	ORPHA:440437	Familial colorectal cancer Type X	subtype	MONDO:0018604	HP:0040283		TAS	ORPHA:440437
+HP:0002239	Gastrointestinal hemorrhage	ORPHA:144	Lynch syndrome	subtype	MONDO:0005835	HP:0040281		TAS	ORPHA:144
+HP:0002239	Gastrointestinal hemorrhage	ORPHA:440437	Familial colorectal cancer Type X	subtype	MONDO:0018604	HP:0040282		TAS	ORPHA:440437
+HP:0002240	Hepatomegaly	ORPHA:100082	Neuroendocrine tumor of anal canal	subtype	MONDO:0015069	HP:0040282		TAS	ORPHA:100082
+HP:0002249	Melena	ORPHA:100082	Neuroendocrine tumor of anal canal	subtype	MONDO:0015069	HP:0040284		TAS	ORPHA:100082
+HP:0002253	Colonic diverticula	OMIM:158320	Muir-Torre syndrome	subtype	MONDO:0008018			IEA	OMIM:158320
+HP:0002354	Memory impairment	ORPHA:144	Lynch syndrome	subtype	MONDO:0005835	HP:0040283		TAS	ORPHA:144
+HP:0002354	Memory impairment	ORPHA:440437	Familial colorectal cancer Type X	subtype	MONDO:0018604	HP:0040283		TAS	ORPHA:440437
+HP:0002376	Developmental regression	ORPHA:144	Lynch syndrome	subtype	MONDO:0005835	HP:0040283		TAS	ORPHA:144
+HP:0002376	Developmental regression	ORPHA:440437	Familial colorectal cancer Type X	subtype	MONDO:0018604	HP:0040283		TAS	ORPHA:440437
+HP:0002516	Increased intracranial pressure	ORPHA:144	Lynch syndrome	subtype	MONDO:0005835	HP:0040282		TAS	ORPHA:144
+HP:0002516	Increased intracranial pressure	ORPHA:440437	Familial colorectal cancer Type X	subtype	MONDO:0018604	HP:0040282		TAS	ORPHA:440437
+HP:0002573	Hematochezia	ORPHA:100082	Neuroendocrine tumor of anal canal	subtype	MONDO:0015069	HP:0040282		TAS	ORPHA:100082
+HP:0002584	Intestinal bleeding	ORPHA:424016	Adenocarcinoma of the anal canal	subtype	MONDO:0002735	HP:0040281		TAS	ORPHA:424016
+HP:0002584	Intestinal bleeding	ORPHA:424019	Squamous cell carcinoma of the anal canal	subtype	MONDO:0004132	HP:0040281		TAS	ORPHA:424019
+HP:0002585	Abnormal peritoneum morphology	ORPHA:26790	Pseudomyxoma peritonei	subtype	MONDO:0017048	HP:0040281		TAS	ORPHA:26790
+HP:0002615	Hypotension	ORPHA:100082	Neuroendocrine tumor of anal canal	subtype	MONDO:0015069	HP:0040284		TAS	ORPHA:100082
+HP:0002671	Basal cell carcinoma	OMIM:158320	Muir-Torre syndrome	subtype	MONDO:0008018			IEA	OMIM:158320
+HP:0002671	Basal cell carcinoma	ORPHA:144	Lynch syndrome	subtype	MONDO:0005835	HP:0040283		TAS	ORPHA:144
+HP:0002671	Basal cell carcinoma	ORPHA:440437	Familial colorectal cancer Type X	subtype	MONDO:0018604	HP:0040283		TAS	ORPHA:440437
+HP:0002716	Lymphadenopathy	ORPHA:26790	Pseudomyxoma peritonei	subtype	MONDO:0017048	HP:0040283		TAS	ORPHA:26790
+HP:0002716	Lymphadenopathy	ORPHA:424016	Adenocarcinoma of the anal canal	subtype	MONDO:0002735	HP:0040281		TAS	ORPHA:424016
+HP:0002716	Lymphadenopathy	ORPHA:424019	Squamous cell carcinoma of the anal canal	subtype	MONDO:0004132	HP:0040281		TAS	ORPHA:424019
+HP:0002730	Chronic noninfectious lymphadenopathy	ORPHA:100082	Neuroendocrine tumor of anal canal	subtype	MONDO:0015069	HP:0040282		TAS	ORPHA:100082
+HP:0002893	Pituitary adenoma	ORPHA:144	Lynch syndrome	subtype	MONDO:0005835	HP:0040283		TAS	ORPHA:144
+HP:0002893	Pituitary adenoma	ORPHA:440437	Familial colorectal cancer Type X	subtype	MONDO:0018604	HP:0040283		TAS	ORPHA:440437
+HP:0002894	Neoplasm of the pancreas	OMIM:614350	Colorectal cancer, hereditary nonpolyposis, type 5	subtype	MONDO:0013710			PCS	PMID:9354786
+HP:0002894	Neoplasm of the pancreas	ORPHA:144	Lynch syndrome	subtype	MONDO:0005835	HP:0040283		TAS	ORPHA:144
+HP:0002894	Neoplasm of the pancreas	ORPHA:440437	Familial colorectal cancer Type X	subtype	MONDO:0018604	HP:0040283		TAS	ORPHA:440437
+HP:0002896	Neoplasm of the liver	ORPHA:144	Lynch syndrome	subtype	MONDO:0005835	HP:0040283		TAS	ORPHA:144
+HP:0002896	Neoplasm of the liver	ORPHA:424016	Adenocarcinoma of the anal canal	subtype	MONDO:0002735	HP:0040282		TAS	ORPHA:424016
+HP:0002896	Neoplasm of the liver	ORPHA:424019	Squamous cell carcinoma of the anal canal	subtype	MONDO:0004132	HP:0040283		TAS	ORPHA:424019
+HP:0002910	Elevated circulating hepatic transaminase concentration	ORPHA:100082	Neuroendocrine tumor of anal canal	subtype	MONDO:0015069	HP:0040282		TAS	ORPHA:100082
+HP:0003002	Breast carcinoma	OMIM:158320	Muir-Torre syndrome	subtype	MONDO:0008018			IEA	OMIM:158320
+HP:0003002	Breast carcinoma	ORPHA:144	Lynch syndrome	subtype	MONDO:0005835	HP:0040283		TAS	ORPHA:144
+HP:0003003	Colon cancer	OMIM:158320	Muir-Torre syndrome	subtype	MONDO:0008018	2/3		PCS	PMID:14994245
+HP:0003003	Colon cancer	OMIM:613244	Colorectal cancer, hereditary nonpolyposis, type 8	subtype	MONDO:0013196	2/10		PCS	PMID:16951683
+HP:0003003	Colon cancer	ORPHA:144	Lynch syndrome	subtype	MONDO:0005835	HP:0040282		TAS	ORPHA:144
+HP:0003006	Neuroblastoma	ORPHA:144	Lynch syndrome	subtype	MONDO:0005835	HP:0040283		TAS	ORPHA:144
+HP:0003006	Neuroblastoma	ORPHA:440437	Familial colorectal cancer Type X	subtype	MONDO:0018604	HP:0040283		TAS	ORPHA:440437
+HP:0003144	Increased serum serotonin	ORPHA:100082	Neuroendocrine tumor of anal canal	subtype	MONDO:0015069	HP:0040284		TAS	ORPHA:100082
+HP:0003401	Paresthesia	ORPHA:144	Lynch syndrome	subtype	MONDO:0005835	HP:0040283		TAS	ORPHA:144
+HP:0003401	Paresthesia	ORPHA:440437	Familial colorectal cancer Type X	subtype	MONDO:0018604	HP:0040283		TAS	ORPHA:440437
+HP:0004298	Abnormal abdominal wall morphology	ORPHA:26790	Pseudomyxoma peritonei	subtype	MONDO:0017048	HP:0040281		TAS	ORPHA:26790
+HP:0004374	Hemiplegia/hemiparesis	ORPHA:144	Lynch syndrome	subtype	MONDO:0005835	HP:0040283		TAS	ORPHA:144
+HP:0004374	Hemiplegia/hemiparesis	ORPHA:440437	Familial colorectal cancer Type X	subtype	MONDO:0018604	HP:0040283		TAS	ORPHA:440437
+HP:0004377	Hematological neoplasm	ORPHA:144	Lynch syndrome	subtype	MONDO:0005835	HP:0040283		TAS	ORPHA:144
+HP:0004385	Protracted diarrhea	ORPHA:100082	Neuroendocrine tumor of anal canal	subtype	MONDO:0015069	HP:0040284		TAS	ORPHA:100082
+HP:0005180	Tricuspid regurgitation	ORPHA:100082	Neuroendocrine tumor of anal canal	subtype	MONDO:0015069	HP:0040284		TAS	ORPHA:100082
+HP:0005214	Intestinal obstruction	ORPHA:26790	Pseudomyxoma peritonei	subtype	MONDO:0017048	HP:0040283		TAS	ORPHA:26790
+HP:0005227	Adenomatous colonic polyposis	OMIM:613244	Colorectal cancer, hereditary nonpolyposis, type 8	subtype	MONDO:0013196	1/10		PCS	PMID:16951683
+HP:0006716	Hereditary nonpolyposis colorectal carcinoma	OMIM:120435	Lynch syndrome I	subtype	MONDO:0007356			TAS	OMIM:120435
+HP:0006716	Hereditary nonpolyposis colorectal carcinoma	OMIM:609310	Colorectal cancer, hereditary nonpolyposis, type 2	subtype	MONDO:0012249			TAS	OMIM:609310
+HP:0006716	Hereditary nonpolyposis colorectal carcinoma	OMIM:612591	Colorectal cancer, susceptibility to, 10	subtype	MONDO:0012953			PCS	PMID:23263490
+HP:0006716	Hereditary nonpolyposis colorectal carcinoma	OMIM:613244	Colorectal cancer, hereditary nonpolyposis, type 8	subtype	MONDO:0013196			PCS	PMID:16951683
+HP:0006716	Hereditary nonpolyposis colorectal carcinoma	OMIM:614331	Colorectal cancer, hereditary nonpolyposis, type 6	subtype	MONDO:0013695			PCS	PMID:9590282
+HP:0006716	Hereditary nonpolyposis colorectal carcinoma	OMIM:614337	Colorectal cancer, hereditary nonpolyposis, type 4	subtype	MONDO:0013699			TAS	OMIM:614337
+HP:0006716	Hereditary nonpolyposis colorectal carcinoma	OMIM:614350	Colorectal cancer, hereditary nonpolyposis, type 5	subtype	MONDO:0013710			PCS	PMID:9354786
+HP:0006716	Hereditary nonpolyposis colorectal carcinoma	OMIM:614385	Colorectal cancer, hereditary nonpolyposis, type 7	subtype	MONDO:0013725			TAS	OMIM:614385
+HP:0006719	Benign gastrointestinal tract tumors	OMIM:158320	Muir-Torre syndrome	subtype	MONDO:0008018			IEA	OMIM:158320
+HP:0006725	Pancreatic adenocarcinoma	ORPHA:144	Lynch syndrome	subtype	MONDO:0005835	HP:0040283		TAS	ORPHA:144
+HP:0006725	Pancreatic adenocarcinoma	ORPHA:440437	Familial colorectal cancer Type X	subtype	MONDO:0018604	HP:0040283		TAS	ORPHA:440437
+HP:0006753	Neoplasm of the stomach	ORPHA:144	Lynch syndrome	subtype	MONDO:0005835	HP:0040282		TAS	ORPHA:144
+HP:0006758	Malignant genitourinary tract tumor	OMIM:158320	Muir-Torre syndrome	subtype	MONDO:0008018			IEA	OMIM:158320
+HP:0006758	Malignant genitourinary tract tumor	ORPHA:144	Lynch syndrome	subtype	MONDO:0005835	HP:0040283		TAS	ORPHA:144
+HP:0006763	Anal canal squamous carcinoma	OMIM:105580	Anal canal carcinomacloacogenic carcinoma, included	subtype	MONDO:0007108			IEA	OMIM:105580
+HP:0006771	Duodenal adenocarcinoma	OMIM:158320	Muir-Torre syndrome	subtype	MONDO:0008018			IEA	OMIM:158320
+HP:0006778	Benign genitourinary tract neoplasm	OMIM:158320	Muir-Torre syndrome	subtype	MONDO:0008018			IEA	OMIM:158320
+HP:0007018	Attention deficit hyperactivity disorder	ORPHA:144	Lynch syndrome	subtype	MONDO:0005835	HP:0040282		TAS	ORPHA:144
+HP:0007018	Attention deficit hyperactivity disorder	ORPHA:440437	Familial colorectal cancer Type X	subtype	MONDO:0018604	HP:0040282		TAS	ORPHA:440437
+HP:0007256	Abnormal pyramidal sign	ORPHA:144	Lynch syndrome	subtype	MONDO:0005835	HP:0040283		TAS	ORPHA:144
+HP:0007256	Abnormal pyramidal sign	ORPHA:440437	Familial colorectal cancer Type X	subtype	MONDO:0018604	HP:0040283		TAS	ORPHA:440437
+HP:0007380	Facial telangiectasia	ORPHA:100082	Neuroendocrine tumor of anal canal	subtype	MONDO:0015069	HP:0040284		TAS	ORPHA:100082
+HP:0008069	Neoplasm of the skin	ORPHA:144	Lynch syndrome	subtype	MONDO:0005835	HP:0040281		TAS	ORPHA:144
+HP:0009720	Adenoma sebaceum	OMIM:158320	Muir-Torre syndrome	subtype	MONDO:0008018			TAS	OMIM:158320
+HP:0009720	Adenoma sebaceum	ORPHA:144	Lynch syndrome	subtype	MONDO:0005835	HP:0040281		TAS	ORPHA:144
+HP:0009726	Renal neoplasm	ORPHA:144	Lynch syndrome	subtype	MONDO:0005835	HP:0040283		TAS	ORPHA:144
+HP:0010524	Disturbed sensory perception	ORPHA:144	Lynch syndrome	subtype	MONDO:0005835	HP:0040283		TAS	ORPHA:144
+HP:0010524	Disturbed sensory perception	ORPHA:440437	Familial colorectal cancer Type X	subtype	MONDO:0018604	HP:0040283		TAS	ORPHA:440437
+HP:0010526	Dysgraphia	ORPHA:144	Lynch syndrome	subtype	MONDO:0005835	HP:0040283		TAS	ORPHA:144
+HP:0010526	Dysgraphia	ORPHA:440437	Familial colorectal cancer Type X	subtype	MONDO:0018604	HP:0040283		TAS	ORPHA:440437
+HP:0010622	Neoplasm of the skeletal system	ORPHA:144	Lynch syndrome	subtype	MONDO:0005835	HP:0040283		TAS	ORPHA:144
+HP:0010622	Neoplasm of the skeletal system	ORPHA:424016	Adenocarcinoma of the anal canal	subtype	MONDO:0002735	HP:0040282		TAS	ORPHA:424016
+HP:0010622	Neoplasm of the skeletal system	ORPHA:424019	Squamous cell carcinoma of the anal canal	subtype	MONDO:0004132	HP:0040283		TAS	ORPHA:424019
+HP:0010622	Neoplasm of the skeletal system	ORPHA:440437	Familial colorectal cancer Type X	subtype	MONDO:0018604	HP:0040283		TAS	ORPHA:440437
+HP:0010784	Uterine neoplasm	ORPHA:440437	Familial colorectal cancer Type X	subtype	MONDO:0018604	HP:0040284		TAS	ORPHA:440437
+HP:0010786	Urinary tract neoplasm	ORPHA:144	Lynch syndrome	subtype	MONDO:0005835	HP:0040283		TAS	ORPHA:144
+HP:0010786	Urinary tract neoplasm	ORPHA:440437	Familial colorectal cancer Type X	subtype	MONDO:0018604	HP:0040283		TAS	ORPHA:440437
+HP:0012113	Abnormal circulating creatine concentration	ORPHA:440437	Familial colorectal cancer Type X	subtype	MONDO:0018604	HP:0040283		TAS	ORPHA:440437
+HP:0012114	Endometrial carcinoma	OMIM:612591	Colorectal cancer, susceptibility to, 10	subtype	MONDO:0012953			PCS	PMID:23263490
+HP:0012114	Endometrial carcinoma	OMIM:613244	Colorectal cancer, hereditary nonpolyposis, type 8	subtype	MONDO:0013196	1/9		PCS	PMID:16951683
+HP:0012114	Endometrial carcinoma	OMIM:614337	Colorectal cancer, hereditary nonpolyposis, type 4	subtype	MONDO:0013699			TAS	OMIM:614337
+HP:0012114	Endometrial carcinoma	OMIM:614350	Colorectal cancer, hereditary nonpolyposis, type 5	subtype	MONDO:0013710			PCS	PMID:9354786
+HP:0012114	Endometrial carcinoma	ORPHA:144	Lynch syndrome	subtype	MONDO:0005835	HP:0040283		TAS	ORPHA:144
+HP:0012118	Laryngeal carcinoma	OMIM:158320	Muir-Torre syndrome	subtype	MONDO:0008018			TAS	OMIM:158320
+HP:0012118	Laryngeal carcinoma	ORPHA:144	Lynch syndrome	subtype	MONDO:0005835	HP:0040283		TAS	ORPHA:144
+HP:0012126	Stomach cancer	ORPHA:440437	Familial colorectal cancer Type X	subtype	MONDO:0018604	HP:0040284		TAS	ORPHA:440437
+HP:0012174	Glioblastoma multiforme	ORPHA:144	Lynch syndrome	subtype	MONDO:0005835	HP:0040281		TAS	ORPHA:144
+HP:0012174	Glioblastoma multiforme	ORPHA:440437	Familial colorectal cancer Type X	subtype	MONDO:0018604	HP:0040281		TAS	ORPHA:440437
+HP:0012378	Fatigue	ORPHA:144	Lynch syndrome	subtype	MONDO:0005835	HP:0040281		TAS	ORPHA:144
+HP:0012378	Fatigue	ORPHA:440437	Familial colorectal cancer Type X	subtype	MONDO:0018604	HP:0040281		TAS	ORPHA:440437
+HP:0012432	Chronic fatigue	ORPHA:424016	Adenocarcinoma of the anal canal	subtype	MONDO:0002735	HP:0040282		TAS	ORPHA:424016
+HP:0012701	Bowel urgency	ORPHA:100082	Neuroendocrine tumor of anal canal	subtype	MONDO:0015069	HP:0040284		TAS	ORPHA:100082
+HP:0012702	Tenesmus	ORPHA:100082	Neuroendocrine tumor of anal canal	subtype	MONDO:0015069	HP:0040282		TAS	ORPHA:100082
+HP:0012740	Papilloma	ORPHA:424019	Squamous cell carcinoma of the anal canal	subtype	MONDO:0004132	HP:0040281		TAS	ORPHA:424019
+HP:0025085	Bloody diarrhea	ORPHA:100082	Neuroendocrine tumor of anal canal	subtype	MONDO:0015069	HP:0040282		TAS	ORPHA:100082
+HP:0030144	Hypoactive bowel sounds	ORPHA:100082	Neuroendocrine tumor of anal canal	subtype	MONDO:0015069	HP:0040282		TAS	ORPHA:100082
+HP:0030145	Lack of bowel sounds	ORPHA:100082	Neuroendocrine tumor of anal canal	subtype	MONDO:0015069	HP:0040284		TAS	ORPHA:100082
+HP:0030410	Sebaceous gland carcinoma	OMIM:158320	Muir-Torre syndrome	subtype	MONDO:0008018	3/3		PCS	PMID:14994245
+HP:0030438	Anal canal squamous cell carcinoma	ORPHA:424019	Squamous cell carcinoma of the anal canal	subtype	MONDO:0004132	HP:0040280		TAS	ORPHA:424019
+HP:0030439	Anal canal adenocarcinoma	ORPHA:424016	Adenocarcinoma of the anal canal	subtype	MONDO:0002735	HP:0040280		TAS	ORPHA:424016
+HP:0030446	Atypical pulmonary carcinoid tumor	ORPHA:100082	Neuroendocrine tumor of anal canal	subtype	MONDO:0015069	HP:0040282		TAS	ORPHA:100082
+HP:0031566	Abnormal pulmonary valve cusp morphology	ORPHA:100082	Neuroendocrine tumor of anal canal	subtype	MONDO:0015069	HP:0040284		TAS	ORPHA:100082
+HP:0100031	Neoplasm of the thyroid gland	ORPHA:144	Lynch syndrome	subtype	MONDO:0005835	HP:0040283		TAS	ORPHA:144
+HP:0100031	Neoplasm of the thyroid gland	ORPHA:440437	Familial colorectal cancer Type X	subtype	MONDO:0018604	HP:0040283		TAS	ORPHA:440437
+HP:0100273	Neoplasm of the colon	ORPHA:440437	Familial colorectal cancer Type X	subtype	MONDO:0018604	HP:0040283		TAS	ORPHA:440437
+HP:0100526	Neoplasm of the lung	ORPHA:424016	Adenocarcinoma of the anal canal	subtype	MONDO:0002735	HP:0040282		TAS	ORPHA:424016
+HP:0100526	Neoplasm of the lung	ORPHA:424019	Squamous cell carcinoma of the anal canal	subtype	MONDO:0004132	HP:0040283		TAS	ORPHA:424019
+HP:0100570	Carcinoid tumor	ORPHA:100082	Neuroendocrine tumor of anal canal	subtype	MONDO:0015069	HP:0040280		TAS	ORPHA:100082
+HP:0100571	Cardiac diverticulum	ORPHA:144	Lynch syndrome	subtype	MONDO:0005835	HP:0040283		TAS	ORPHA:144
+HP:0100571	Cardiac diverticulum	ORPHA:440437	Familial colorectal cancer Type X	subtype	MONDO:0018604	HP:0040283		TAS	ORPHA:440437
+HP:0100576	Amaurosis fugax	ORPHA:144	Lynch syndrome	subtype	MONDO:0005835	HP:0040283		TAS	ORPHA:144
+HP:0100576	Amaurosis fugax	ORPHA:440437	Familial colorectal cancer Type X	subtype	MONDO:0018604	HP:0040283		TAS	ORPHA:440437
+HP:0100615	Ovarian neoplasm	OMIM:158320	Muir-Torre syndrome	subtype	MONDO:0008018	1/1		PCS	PMID:14994245
+HP:0100615	Ovarian neoplasm	OMIM:614337	Colorectal cancer, hereditary nonpolyposis, type 4	subtype	MONDO:0013699			TAS	OMIM:614337
+HP:0100615	Ovarian neoplasm	OMIM:614350	Colorectal cancer, hereditary nonpolyposis, type 5	subtype	MONDO:0013710			PCS	PMID:9354786
+HP:0100615	Ovarian neoplasm	ORPHA:144	Lynch syndrome	subtype	MONDO:0005835	HP:0040283		TAS	ORPHA:144
+HP:0100660	Dyskinesia	ORPHA:144	Lynch syndrome	subtype	MONDO:0005835	HP:0040283		TAS	ORPHA:144
+HP:0100660	Dyskinesia	ORPHA:440437	Familial colorectal cancer Type X	subtype	MONDO:0018604	HP:0040283		TAS	ORPHA:440437
+HP:0100684	Salivary gland neoplasm	ORPHA:144	Lynch syndrome	subtype	MONDO:0005835	HP:0040283		TAS	ORPHA:144
+HP:0100743	Neoplasm of the rectum	ORPHA:144	Lynch syndrome	subtype	MONDO:0005835	HP:0040282		TAS	ORPHA:144
+HP:0100743	Neoplasm of the rectum	ORPHA:424016	Adenocarcinoma of the anal canal	subtype	MONDO:0002735	HP:0040283		TAS	ORPHA:424016
+HP:0100743	Neoplasm of the rectum	ORPHA:424019	Squamous cell carcinoma of the anal canal	subtype	MONDO:0004132	HP:0040283		TAS	ORPHA:424019
+HP:0100743	Neoplasm of the rectum	ORPHA:440437	Familial colorectal cancer Type X	subtype	MONDO:0018604	HP:0040282		TAS	ORPHA:440437
+HP:0100790	Hernia	ORPHA:26790	Pseudomyxoma peritonei	subtype	MONDO:0017048	HP:0040283		TAS	ORPHA:26790
+HP:0100835	Benign neoplasm of the central nervous system	ORPHA:144	Lynch syndrome	subtype	MONDO:0005835	HP:0040283		TAS	ORPHA:144
+HP:0100835	Benign neoplasm of the central nervous system	ORPHA:440437	Familial colorectal cancer Type X	subtype	MONDO:0018604	HP:0040283		TAS	ORPHA:440437
+HP:0200008	Intestinal polyposis	ORPHA:144	Lynch syndrome	subtype	MONDO:0005835	HP:0040283		TAS	ORPHA:144
+HP:0200042	Skin ulcer	ORPHA:424016	Adenocarcinoma of the anal canal	subtype	MONDO:0002735	HP:0040283		TAS	ORPHA:424016
+HP:0200042	Skin ulcer	ORPHA:424019	Squamous cell carcinoma of the anal canal	subtype	MONDO:0004132	HP:0040283		TAS	ORPHA:424019
+HP:0200063	Colorectal polyposis	OMIM:612591	Colorectal cancer, susceptibility to, 10	subtype	MONDO:0012953			PCS	PMID:23263490
+HP:4000007	Bronchoconstriction	ORPHA:100082	Neuroendocrine tumor of anal canal	subtype	MONDO:0015069	HP:0040284		TAS	ORPHA:100082

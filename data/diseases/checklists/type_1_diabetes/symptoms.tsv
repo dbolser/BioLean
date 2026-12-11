@@ -1,0 +1,9 @@
+hpo_id	hpo_label	database_id	disease_name	match_scope	mondo_id	frequency	onset	evidence	reference
+HP:0000103	Polyuria	OMIM:222100	Diabetes mellitus, insulin-dependent-1	exact	MONDO:0005147			IEA	OMIM:222100
+HP:0000819	Diabetes mellitus	OMIM:222100	Diabetes mellitus, insulin-dependent-1	exact	MONDO:0005147			IEA	OMIM:222100
+HP:0001959	Polydipsia	OMIM:222100	Diabetes mellitus, insulin-dependent-1	exact	MONDO:0005147			IEA	OMIM:222100
+HP:0001993	Ketoacidosis	OMIM:222100	Diabetes mellitus, insulin-dependent-1	exact	MONDO:0005147			IEA	OMIM:222100
+HP:0002591	Polyphagia	OMIM:222100	Diabetes mellitus, insulin-dependent-1	exact	MONDO:0005147			IEA	OMIM:222100
+HP:0002960	Autoimmunity	OMIM:222100	Diabetes mellitus, insulin-dependent-1	exact	MONDO:0005147			TAS	OMIM:222100
+HP:0003074	Hyperglycemia	OMIM:222100	Diabetes mellitus, insulin-dependent-1	exact	MONDO:0005147			IEA	OMIM:222100
+HP:0410050	Decreased circulating 1,5 anhydroglucitol concentration	OMIM:222100	Diabetes mellitus, insulin-dependent-1	exact	MONDO:0005147	30/30		PCS	PMID:9357814;PMID:17659063;PMID:16731998

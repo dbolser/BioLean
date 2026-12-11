@@ -1,0 +1,8 @@
+step_index	name	biological_scale	cell_types	locations	biological_processes	downstream_targets	dismech_file	dismech_match
+1	Endothelial Dysfunction		CL:0000115|endothelial cell		GO:0006809|nitric oxide biosynthetic process	Coronary Endothelial Injury and Subendothelial LDL Retention	Coronary_Artery_Disease.yaml	subtype
+2	Coronary Endothelial Injury and Subendothelial LDL Retention		CL:0000115|endothelial cell		GO:0042632|cholesterol homeostasis	Monocyte Recruitment and Macrophage Foam Cell Formation	Coronary_Artery_Disease.yaml	subtype
+3	Monocyte Recruitment and Macrophage Foam Cell Formation		CL:0000235|macrophage; CL:0000891|foam cell		GO:0090077|foam cell differentiation; GO:0019915|lipid storage; GO:0006954|inflammatory response	Atherosclerotic Plaque Formation	Coronary_Artery_Disease.yaml	subtype
+4	Atherosclerotic Plaque Formation		CL:0000359|vascular associated smooth muscle cell		GO:0048661|positive regulation of smooth muscle cell proliferation; GO:0030198|extracellular matrix organization	Advanced Atheroma with Necrotic Core and Fibrous Cap	Coronary_Artery_Disease.yaml	subtype
+5	Advanced Atheroma with Necrotic Core and Fibrous Cap		CL:0000359|vascular associated smooth muscle cell	UBERON:0001621|coronary artery	GO:0030198|extracellular matrix organization	Plaque Rupture and Thrombosis; Angina Pectoris; Dyspnea on Exertion	Coronary_Artery_Disease.yaml	subtype
+6	Plaque Rupture and Thrombosis		CL:0000233|platelet		GO:0007596|blood coagulation	Myocardial Infarction	Coronary_Artery_Disease.yaml	subtype
+7	P2Y12 Antagonist Occupancy of Platelet ADP Receptors	MOLECULAR	CL:0000233|platelet				Coronary_Artery_Disease.yaml	subtype

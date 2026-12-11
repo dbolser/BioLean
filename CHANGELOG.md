@@ -10,6 +10,25 @@ processes; the rest only via regulation terms), 1,917 Reactome immune reactions 
 PMID), 559 inborn errors of immunity (IUIS 2024 table, 498 genes). No source says which cell
 signals to which; a sixth list (about 300 CellPhoneDB cytokine pairs) is not worth adding yet.
 
+## 2026-12-11 (G1.1: A-level specification as data and baseline coverage)
+- Extracted AQA 7402 (v1.6, July 2026; 405 statements) and OCR A H420 (v4.1, April 2026; 308
+  statements) into `data/alevel/spec.tsv` (`713` rows total; `scripts/alevel/extract_spec.py`).
+  Per Dan's decision, the boards' wording is not committed: each row holds the id, our own topic
+  title and paraphrase, and a SHA-256 of the exact statement; the exact text stays in the ignored
+  `data/alevel/source/`. A test fails if committed text shares 8 consecutive words with a statement.
+- Mapped all 713 rows to `TextbookClaimsR2`/`R3` (`1,965` compiled claims) and all `4,695` extracted
+  OpenStax claims (`scripts/alevel/map_claims.py`; `docs/alevel-baseline.md`). Blind 30-row
+  validation (`data/alevel/validation_sample_30.tsv`): 25/30 (83.3 percent) exact 3-way agreement,
+  27/30 (90.0 percent) binary agreement, 0 two-step errors.
+- Baseline: **12.2 percent** of all spec rows (`87/713`: AQA 13.1, OCR 11.0) and **17.6 percent** of
+  declarative biology rows (`87/494`: AQA 17.6, OCR 17.6) are covered in compiled Lean today (38.7
+  percent of biology rows including `partly`).
+- Two structural findings for G1: (1) `skill/practical` (21.5 percent) and `maths` (9.3 percent) are
+  **30.7 percent** of all rows, capping `Claim` coverage of the raw spec at 69.3 percent; (2) all 7
+  extracted OpenStax chapters combined cover only **20.9 percent** of all rows (**30.2 percent** of
+  biology rows), leaving ecology/nutrient cycles, Mendelian inheritance, evolution/biodiversity,
+  plant transport and biotechnology untouched.
+
 ## 2026-12-11 (which sources to import first)
 
 SIGNOR has 11,976 direct human activity-effect rows with a numeric PMID. HPO has

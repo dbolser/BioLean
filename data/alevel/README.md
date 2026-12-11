@@ -1,0 +1,38 @@
+# A-level Biology specifications and baseline mapping
+
+Source PDFs are kept out of git in `data/alevel/source/` (ignored via `.gitignore`).
+
+The boards' wording is copyright, so this repository holds only statement ids, our own topic titles
+and our own paraphrases. The exact wording is written to the ignored
+`data/alevel/source/spec_verbatim.tsv` and never committed. `tests/test_alevel.py` fails if any
+committed text shares 8 or more consecutive words with a specification statement (it skips when the
+exact wording has not been downloaded).
+
+## Source specifications
+
+| Board | Qualification | Code | Version | Spec date | Downloaded | Subject page | Direct PDF URL | SHA-256 |
+|---|---|---|---|---|---|---|---|---|
+| AQA | AS and A-level Biology | 7402 | Version 1.6 | July 2026 | 2026-12-11 | https://www.aqa.org.uk/subjects/science/as-and-a-level/biology-7402/specification | https://cdn.sanity.io/files/p28bar15/green/975bc7a717dc208919a154cb346c82e4e3618871.pdf | `ce37cf685b177a4276a0a372ba07d67ce164cd82d744680863b181244184b1b7` |
+| OCR | Level 3 Advanced GCE in Biology A | H420 | Version 4.1 | April 2026 | 2026-12-11 | https://www.ocr.org.uk/qualifications/as-and-a-level/biology-a-h020-h420-from-2015/ | https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf | `ea1f0c48b6314a88b8a905c6d11d9bd48977351b6bf20a0bbfc277c03d0cc762` |
+
+## Committed files
+
+- `spec.tsv`: 713 assessable statements (405 AQA, 308 OCR). Columns: `board`, `spec_id`, `topic` (section number and our own short title), `kind` (`fact`, `process`, `quantity`, `skill/practical`, `maths`), `statement_sha256` (SHA-256 of the exact statement, to detect a changed specification), `paraphrase` (our own words, hand-written, keeping the biology needed to judge coverage).
+- `mapping.tsv`: per-statement coverage (matched on the exact wording, written with the paraphrase) against compiled Lean textbook claims (`BioLean/Lib/TextbookClaimsR2` and `R3`, 1,965 statements) and all extracted OpenStax claims (`data/textbook/claims/*.json`, 4,695 claims).
+- `validation_sample_30.tsv`: blind hand-checked audit of 30 randomly sampled statements (`random.Random(20261211)`).
+
+## Reproduce
+
+```bash
+mkdir -p data/alevel/source
+curl -sL "https://cdn.sanity.io/files/p28bar15/green/975bc7a717dc208919a154cb346c82e4e3618871.pdf" \
+  -o data/alevel/source/aqa-7402-specification.pdf
+curl -sL "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pdf" \
+  -o data/alevel/source/ocr-h420-specification.pdf
+
+uv run python scripts/alevel/extract_spec.py   # writes source/spec_verbatim.tsv and spec.tsv
+uv run python scripts/alevel/map_claims.py
+```
+
+`extract_spec.py` keeps each paraphrase while its statement's hash is unchanged. If a board revises
+its specification, changed or new rows get an empty paraphrase and a warning; write new ones by hand.

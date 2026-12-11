@@ -1,0 +1,14 @@
+step_index	name	biological_scale	cell_types	locations	biological_processes	downstream_targets	dismech_file	dismech_match
+1	Genetic Susceptibility					Autoimmune Destruction of Beta Cells	Type_I_Diabetes.yaml	exact
+2	Environmental Triggers					Interferon-Driven Beta Cell Response; Persistent Low-Grade Islet Enteroviral Infection; Gut-Pancreas Lymph Node Crosstalk; Autoimmune Destruction of Beta Cells	Type_I_Diabetes.yaml	exact
+3	Persistent Low-Grade Islet Enteroviral Infection	CELLULAR	CL:0000169|type B pancreatic cell	UBERON:0001264|pancreas	GO:0019079|viral genome replication; GO:0051607|defense response to virus	Interferon-Driven Beta Cell Response	Type_I_Diabetes.yaml	exact
+4	Gut-Pancreas Lymph Node Crosstalk		CL:0000451|dendritic cell; CL:0000084|T cell	UBERON:0000029|lymph node; UBERON:0001264|pancreas; UBERON:0002114|duodenum	GO:0036336|dendritic cell migration; GO:0002250|adaptive immune response	Autoimmune Destruction of Beta Cells	Type_I_Diabetes.yaml	exact
+5	Interferon-Driven Beta Cell Response		CL:0000169|type B pancreatic cell		GO:0060337|type I interferon-mediated signaling pathway; GO:0002474|antigen processing and presentation of peptide antigen via MHC class I; GO:0032602|chemokine production; GO:0006119|oxidative phosphorylation; GO:0051607|defense response to virus	Autoimmune Destruction of Beta Cells	Type_I_Diabetes.yaml	exact
+6	Autoimmune Destruction of Beta Cells		CL:0000169|type B pancreatic cell; CL:0000794|CD8-positive, alpha-beta cytotoxic T cell; CL:0000624|CD4-positive, alpha-beta T cell; CL:0000815|regulatory T cell; CL:0000236|B cell; CL:0000451|dendritic cell; CL:0000235|macrophage	UBERON:0000006|islet of Langerhans	GO:0001913|T cell mediated cytotoxicity; GO:0002377|immunoglobulin production; GO:0019221|cytokine-mediated signaling pathway	Insulin Deficiency	Type_I_Diabetes.yaml	exact
+7	Insulin Deficiency					Hyperglycemia; Impaired Glucose Utilization; Increased Lipolysis	Type_I_Diabetes.yaml	exact
+8	Hyperglycemia					Glucosuria; Polyuria; Polydipsia; Diabetic Ketoacidosis (DKA)	Type_I_Diabetes.yaml	exact
+9	Impaired Glucose Utilization					Weight Loss; Fatigue	Type_I_Diabetes.yaml	exact
+10	ER Stress and Unfolded Protein Response		CL:0000169|type B pancreatic cell		GO:0030968|endoplasmic reticulum unfolded protein response; GO:0006915|apoptotic process	Autoimmune Destruction of Beta Cells	Type_I_Diabetes.yaml	exact
+11	Increased Lipolysis					Diabetic Ketoacidosis (DKA)	Type_I_Diabetes.yaml	exact
+12	Chronic Complications					Diabetic Retinopathy; Diabetic Neuropathy; Diabetic Nephropathy; Coronary Artery Disease; Stroke	Type_I_Diabetes.yaml	exact
+13	Diabetic Ketoacidosis (DKA)						Type_I_Diabetes.yaml	exact
