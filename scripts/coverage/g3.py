@@ -242,6 +242,10 @@ class LeanStatement:
         return self.opinion().verdict()
 
 
+# Target kinds of an effect claim; any other target_kind is a `.rel` relation name (e.g. isA).
+EFFECT_TARGET_KINDS = frozenset({"process", "phenotype", "activity", "amount", "site", "disease"})
+
+
 @dataclass
 class LeanDerivationBranch:
     start_entity: str
@@ -692,11 +696,8 @@ def _eval_derivation_ast(
         return _eval_derivation_ast(node[2], statements, derivations)
 
     if short_head == "transport":
-        # transport c T2 d e
-        for arg in node[1:]:
-            res = _eval_derivation_ast(arg, statements, derivations)
-            if res:
-                return res
+        # transport c T2 d e: the transport link's own evidence is not checked against the
+        # quote bar here, so transported derivations do not count toward coverage.
         return None
 
     return None
@@ -1047,7 +1048,10 @@ def evaluate_disease(
                 disease_symptom_entities.update(ent_names)
                 if not ent_names:
                     continue
-                if any(br.end_entity in ent_names for br in qualifying_branches):
+                if any(
+                    br.end_entity in ent_names and br.end_target_kind in EFFECT_TARGET_KINDS
+                    for br in qualifying_branches
+                ):
                     covered_sym.append(f"{hid} ({label})" if label else hid)
                 else:
                     mapped_uncov_sym.append(f"{hid} ({label})" if label else hid)
@@ -1070,6 +1074,7 @@ def evaluate_disease(
                 br
                 for br in qualifying_branches
                 if br.end_entity in disease_symptom_entities
+                and br.end_target_kind in EFFECT_TARGET_KINDS
             ]
         elif results["symptoms"].status == "no_checklist":
             symptom_branches = [
