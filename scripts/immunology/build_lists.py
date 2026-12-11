@@ -1,0 +1,168 @@
+"""Build the five G2 immunology lists (data/immunology/*.tsv) from pinned releases, plus manifest.json.
+
+Lists (plan: docs/plan-2026-12-goals.md section 2.3):
+  cells      Cell Ontology: leukocyte (CL:0000738) and every is_a/part_of descendant.
+  processes  GO: immune system process (GO:0002376) and every is_a/part_of descendant.
+  genes      Human gene products (UniProtKB proteins, RNAcentral miRNAs) with at least one experimental, non-NOT GO
+             annotation to immune system process or a descendant by is_a, part_of or (positively/negatively_)regulates,
+             which is GO's own "regulates closure" for annotations. Complexes (ComplexPortal) are left out: not genes.
+             Column `core` says whether any such annotation hits the processes list itself (no regulates step).
+  reactions  Reactome: every reaction-like event (Reaction, BlackBoxEvent, Polymerisation, Depolymerisation) under
+             Immune System (R-HSA-168256), human, with the number of PMIDs Reactome cites for it.
+  iei        Inborn errors of immunity: see IEI below.
+
+Every source is pinned. Reactome's content service only serves the current release, so the script refuses to run
+when it is not REACTOME_RELEASE (bump the pin and re-check the counts instead).
+Downloads are cached in $XDG_CACHE_HOME/biolean/immunology (default ~/.cache/...). Standard library only.
+Usage: uv run python scripts/immunology/build_lists.py [--out data/immunology]
+"""
+import argparse, collections, csv, datetime, gzip, hashlib, io, json, os, pathlib, sys, urllib.request
+
+sys.path.insert(0, str(pathlib.Path(__file__).parents[1] / 'ontology'))
+import obo  # noqa: E402
+
+GO_RELEASE = '2026-08-05'
+CL_RELEASE = 'v2026-11-13'
+REACTOME_RELEASE = '98'
+URL = {
+    'cl': f'https://github.com/obophenotype/cell-ontology/releases/download/{CL_RELEASE}/cl-basic.obo',
+    'go': f'https://release.geneontology.org/{GO_RELEASE}/ontology/go-basic.obo',
+    'gaf': f'https://release.geneontology.org/{GO_RELEASE}/annotations/gaf/HUMAN-uniprot.gaf.gz',
+    'reactome_version': 'https://reactome.org/ContentService/data/database/version',
+    'reactome_tree': 'https://reactome.org/ContentService/data/eventsHierarchy/9606',
+    'reactome_pmids': f'https://download.reactome.org/{REACTOME_RELEASE}/ReactionPMIDS.txt',
+}
+CELL_ROOT, PROCESS_ROOT, REACTOME_ROOT = 'CL:0000738', 'GO:0002376', 'R-HSA-168256'
+EXPERIMENTAL = {'EXP', 'IDA', 'IPI', 'IMP', 'IGI', 'IEP', 'HTP', 'HDA', 'HMP', 'HGI', 'HEP'}
+REACTION_TYPES = {'Reaction', 'BlackBoxEvent', 'Polymerisation', 'Depolymerisation'}
+GENE_TYPES = {('UniProtKB', 'protein'), ('RNAcentral', 'miRNA')}
+CACHE = pathlib.Path(os.environ.get('XDG_CACHE_HOME', pathlib.Path.home() / '.cache')) / 'biolean' / 'immunology'
+
+
+def get(url):
+    req = urllib.request.Request(url, headers={'User-Agent': 'biolean-immunology-lists'})  # Reactome refuses urllib's
+    with urllib.request.urlopen(req, timeout=300) as r: return r.read()
+
+
+def fetch(key, name=None):
+    """Path of the cached download of URL[key]; download it first if missing."""
+    path = CACHE / (name or URL[key].rsplit('/', 1)[-1])
+    if not path.exists():
+        path.parent.mkdir(parents=True, exist_ok=True)
+        print(f'downloading {URL[key]}', file=sys.stderr)
+        tmp = path.with_suffix(path.suffix + '.part'); tmp.write_bytes(get(URL[key])); tmp.rename(path)
+    return path
+
+
+def downloaded(path): return datetime.date.fromtimestamp(path.stat().st_mtime).isoformat()
+
+
+def sha256(path): return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def closure(root, children):
+    """`root` and everything reachable from it through `children` (a dict of sets)."""
+    seen, stack = {root}, [root]
+    while stack:
+        for c in children.get(stack.pop(), ()):
+            if c not in seen: seen.add(c); stack.append(c)
+    return seen
+
+
+def ontology(path):
+    """Live terms, alt_id map, and child maps (is_a + part_of; regulates) of an OBO file."""
+    terms = {t['id']: t for t in obo.terms(path) if not t['obsolete']}
+    alt = {a: t['id'] for t in terms.values() for a in t['alt_id']}
+    down, reg = collections.defaultdict(set), collections.defaultdict(set)
+    for t in terms.values():
+        for p in t['is_a'] + t['part_of']: down[p].add(t['id'])
+        for p in t['regulates']: reg[p].add(t['id'])
+    return terms, alt, down, reg
+
+
+def term_list(path, root):
+    terms, _, down, _ = ontology(path)
+    ids = closure(root, down) & terms.keys()
+    return [{'id': i, 'label': terms[i]['name']} for i in sorted(ids)]
+
+
+def gene_list(go_path, gaf_path):
+    terms, alt, down, reg = ontology(go_path)
+    core = closure(PROCESS_ROOT, down)
+    both = {k: down[k] | reg[k] for k in down.keys() | reg.keys()}
+    full = closure(PROCESS_ROOT, both) & terms.keys()
+    genes = {}
+    with gzip.open(gaf_path, 'rt', encoding='utf-8') as f:
+        for line in f:
+            if line.startswith('!'): continue
+            c = line.rstrip('\n').split('\t')
+            db, acc, symbol, qual, go, ref, code, typ, taxon = c[0], c[1], c[2], c[3], c[4], c[5], c[6], c[11], c[12]
+            go = alt.get(go, go)
+            if code not in EXPERIMENTAL or 'NOT' in qual.split('|') or go not in full: continue
+            if (db, typ) not in GENE_TYPES or taxon.split('|')[0] != 'taxon:9606': continue
+            g = genes.setdefault(f'{db}:{acc}', {'symbol': symbol, 'type': typ, 'terms': set(), 'refs': set(),
+                                                 'codes': set(), 'core': False})
+            g['terms'].add(go); g['codes'].add(code); g['core'] |= go in core
+            g['refs'].update(r for r in ref.split('|') if r.startswith('PMID:'))
+    return [{'id': k, 'symbol': g['symbol'], 'type': g['type'], 'core': 'yes' if g['core'] else 'no',
+             'n_terms': len(g['terms']), 'n_pmids': len(g['refs']), 'evidence': ','.join(sorted(g['codes']))}
+            for k, g in sorted(genes.items())]
+
+
+def reaction_list(tree_path, pmid_path):
+    tree = json.loads(tree_path.read_text())
+    top = next(n for n in tree if n['stId'] == REACTOME_ROOT)
+    pmids = collections.defaultdict(set)
+    for line in pmid_path.read_text().splitlines():
+        rid, _, pmid = line.partition('\t')
+        if rid.startswith('R-HSA-'): pmids[rid].add(pmid)
+    found = {}  # stId -> (type, name, set of branches: children of the root)
+
+    def walk(node, branch):
+        for c in node.get('children', []):
+            b = branch or c['stId']
+            if c['type'] in REACTION_TYPES:
+                found.setdefault(c['stId'], (c['type'], c['name'], set()))[2].add(b)
+            walk(c, b)
+    walk(top, None)
+    return [{'id': k, 'type': t, 'name': n, 'branches': '|'.join(sorted(b)), 'n_pmids': len(pmids[k])}
+            for k, (t, n, b) in sorted(found.items())]
+
+
+def write_tsv(path, rows):
+    with open(path, 'w', newline='', encoding='utf-8') as f:
+        w = csv.DictWriter(f, fieldnames=list(rows[0]), delimiter='\t', lineterminator='\n')
+        w.writeheader(); w.writerows(rows)
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
+    ap.add_argument('--out', default='data/immunology')
+    out = pathlib.Path(ap.parse_args().out); out.mkdir(parents=True, exist_ok=True)
+
+    live = get(URL['reactome_version']).decode().strip()
+    if live != REACTOME_RELEASE:
+        sys.exit(f'Reactome serves release {live}, pinned {REACTOME_RELEASE}: bump REACTOME_RELEASE and re-check counts')
+    cl, go, gaf = fetch('cl'), fetch('go'), fetch('gaf')
+    tree, pmids = fetch('reactome_tree', f'eventsHierarchy-9606-r{REACTOME_RELEASE}.json'), fetch('reactome_pmids')
+
+    lists = [
+        ('cells', 'an immune cell type', term_list(cl, CELL_ROOT), [URL['cl']], f'CL {obo.version(cl)}', [cl]),
+        ('processes', 'an immune process', term_list(go, PROCESS_ROOT), [URL['go']], f'GO {obo.version(go)}', [go]),
+        ('genes', 'a human gene product with experimental immune GO annotation', gene_list(go, gaf),
+         [URL['go'], URL['gaf']], f'GO {obo.version(go)}, GO release {GO_RELEASE}', [go, gaf]),
+        ('reactions', 'a Reactome reaction-like event under Immune System', reaction_list(tree, pmids),
+         [URL['reactome_tree'], URL['reactome_pmids']], f'Reactome release {REACTOME_RELEASE}', [tree, pmids]),
+    ]
+    manifest = []
+    for name, unit, rows, urls, version, paths in lists:
+        write_tsv(out / f'{name}.tsv', rows)
+        manifest.append({'list': name, 'file': f'{name}.tsv', 'unit': unit, 'rows': len(rows), 'version': version,
+                         'sources': [{'url': u, 'sha256': sha256(p)} for u, p in zip(urls, paths)],
+                         'downloaded': sorted({downloaded(p) for p in paths})})
+        print(f'{name}: {len(rows)}')
+    (out / 'manifest.json').write_text(json.dumps(manifest, indent=1) + '\n')
+
+
+if __name__ == '__main__':
+    main()

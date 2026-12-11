@@ -1,0 +1,74 @@
+[
+ {
+  "list": "cells",
+  "file": "cells.tsv",
+  "unit": "an immune cell type",
+  "rows": 576,
+  "version": "CL cl/releases/2026-11-13/cl-basic.owl",
+  "sources": [
+   {
+    "url": "https://github.com/obophenotype/cell-ontology/releases/download/v2026-11-13/cl-basic.obo",
+    "sha256": "983f2beffbca7c4a9e8b0f385752010aeec8f020dd6447656d7bd216de211aef"
+   }
+  ],
+  "downloaded": [
+   "2026-12-11"
+  ]
+ },
+ {
+  "list": "processes",
+  "file": "processes.tsv",
+  "unit": "an immune process",
+  "rows": 662,
+  "version": "GO releases/2026-07-26",
+  "sources": [
+   {
+    "url": "https://release.geneontology.org/2026-08-05/ontology/go-basic.obo",
+    "sha256": "b08d45b268b8c24ccb2513dbbbc7d4df9f6521c099b413f79eb31e06e0fa3bcc"
+   }
+  ],
+  "downloaded": [
+   "2026-12-11"
+  ]
+ },
+ {
+  "list": "genes",
+  "file": "genes.tsv",
+  "unit": "a human gene product with experimental immune GO annotation",
+  "rows": 1364,
+  "version": "GO releases/2026-07-26, GO release 2026-08-05",
+  "sources": [
+   {
+    "url": "https://release.geneontology.org/2026-08-05/ontology/go-basic.obo",
+    "sha256": "b08d45b268b8c24ccb2513dbbbc7d4df9f6521c099b413f79eb31e06e0fa3bcc"
+   },
+   {
+    "url": "https://release.geneontology.org/2026-08-05/annotations/gaf/HUMAN-uniprot.gaf.gz",
+    "sha256": "a0afba19dfb1f8fa996bc1bdcd61fd0c9bd4cf0d2bf2509d09ac86993c0e70a2"
+   }
+  ],
+  "downloaded": [
+   "2026-12-11"
+  ]
+ },
+ {
+  "list": "reactions",
+  "file": "reactions.tsv",
+  "unit": "a Reactome reaction-like event under Immune System",
+  "rows": 1917,
+  "version": "Reactome release 98",
+  "sources": [
+   {
+    "url": "https://reactome.org/ContentService/data/eventsHierarchy/9606",
+    "sha256": "0d27044fa61228e09169532f9de6f572847bbdb5330eea56fb80f4cc04114c0d"
+   },
+   {
+    "url": "https://download.reactome.org/98/ReactionPMIDS.txt",
+    "sha256": "3b2169fc94cbe51b3eea84e28c11c37512ebd834c7bca97f18719f0027a5abf8"
+   }
+  ],
+  "downloaded": [
+   "2026-12-11"
+  ]
+ }
+]
