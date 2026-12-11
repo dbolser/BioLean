@@ -1,0 +1,342 @@
+"""Tests for scripts/coverage/g3.py (G3 disease coverage and Parkinson's baseline)."""
+
+from __future__ import annotations
+
+import json
+import subprocess
+import sys
+from fractions import Fraction
+from pathlib import Path
+
+import pytest
+
+from scripts.coverage.g3 import (
+    REPO_ROOT,
+    compute_g3_report,
+    format_report,
+    is_frequent_hpo_value,
+    load_lean_disease_model,
+    main,
+    strip_lean_comments,
+)
+
+
+def test_strip_lean_comments() -> None:
+    src = 'def a := "keep -- and /- not a comment -/" -- line comment\n/- outer /- nested -/ still comment -/\ndef b := 1\n'
+    cleaned = strip_lean_comments(src)
+    assert '"keep -- and /- not a comment -/"' in cleaned
+    assert "line comment" not in cleaned
+    assert "nested" not in cleaned
+    assert "def b := 1" in cleaned
+
+
+@pytest.mark.parametrize(
+    ("raw", "expected"),
+    [
+        ("HP:0040280", True),  # Obligate (100%)
+        ("HP:0040281", True),  # Very frequent (80-99%)
+        ("HP:0040282", True),  # Frequent (30-79%)
+        ("HP:0040283", False),  # Occasional (5-29%)
+        ("HP:0040284", False),  # Very rare (1-4%)
+        ("3/10", True),
+        ("1/3", True),
+        ("2/10", False),
+        ("0/12", False),
+        ("30%", True),
+        ("29.9%", False),
+        ("", False),
+    ],
+)
+def test_is_frequent_hpo_value(raw: str, expected: bool) -> None:
+    assert is_frequent_hpo_value(raw) is expected
+
+
+def test_parkinsons_lean_model_matches_kernel_pins() -> None:
+    model = load_lean_disease_model(["BioLean.Stress.Parkinsons"], repo_root=REPO_ROOT)
+    assert len(model.statements) == 12
+    # `flipped` uses inline record update `{ autophagy_aggregation with ... }` and must be excluded.
+    assert "flipped" not in model.derivations
+    assert {"toBradykinesia", "toRigidity", "toTremor", "toInstability", "stressToVesicles"} <= set(
+        model.derivations
+    )
+
+    # Exact opinion & verdict pins from BioLean/Stress/Parkinsons.lean lines 76-84.
+    expected_pins = {
+        "trafficking_autophagy": (Fraction(3, 4), Fraction(0), "unsupported"),
+        "autophagy_aggregation": (Fraction(27, 47), Fraction(14, 47), "contested"),
+        "aggregation_inflammation": (Fraction(25, 28), Fraction(0), "established"),
+        "inflammation_neuronLoss": (Fraction(43, 63), Fraction(2, 9), "unsupported"),
+        "neuronLoss_dopamine": (Fraction(101, 107), Fraction(0), "established"),
+        "dopamine_circuit": (Fraction(97, 103), Fraction(0), "established"),
+        "circuit_bradykinesia": (Fraction(29, 35), Fraction(0), "established"),
+        "circuit_rigidity": (Fraction(11, 13), Fraction(0), "established"),
+        "circuit_tremor": (Fraction(2, 3), Fraction(1, 6), "unsupported"),
+        "circuit_instability": (Fraction(5, 6), Fraction(0), "established"),
+        "stress_mitochondria": (Fraction(13, 19), Fraction(3, 19), "unsupported"),
+        "mitochondria_vesicles": (Fraction(43, 49), Fraction(0), "established"),
+    }
+    for name, (exp_b, exp_d, exp_v) in expected_pins.items():
+        op = model.statements[name].opinion()
+        assert op.belief == exp_b, name
+        assert op.disbelief == exp_d, name
+        assert op.verdict() == exp_v, name
+
+
+def test_real_repo_g3_baseline() -> None:
+    report = compute_g3_report(repo_root=REPO_ROOT)
+    assert report.large_total == 10
+    assert report.small_total == 100
+    assert report.large_at_90 == 0
+    assert report.small_at_90 == 0
+
+    by_slug = {d.slug: d for d in report.large_diseases}
+    pd = by_slug["parkinsons"]
+    assert pd.has_model is True
+    assert pd.all_checklists_imported is True
+    assert pd.meets_headline is False
+    assert pd.lowest_share == 0.0
+
+    assert pd.checklists["symptoms"].covered == 4
+    assert pd.checklists["symptoms"].total == 124
+    assert pd.checklists["symptoms"].unfiltered_total == 164
+    assert pd.checklists["genes"].covered == 0
+    assert pd.checklists["genes"].total == 15
+    assert pd.checklists["treatments"].covered == 0
+    assert pd.checklists["treatments"].total == 29
+    assert pd.checklists["steps"].covered == 6
+    assert pd.checklists["steps"].total == 38
+    assert len(pd.checklists["steps"].mapped_uncovered_items) == 3
+
+    assert pd.readouts is not None
+    assert pd.readouts.statement_count == 12
+    assert pd.readouts.qualifying_link_count == 12
+    assert pd.readouts.verdicts == {
+        "established": 7,
+        "unsupported": 4,
+        "contested": 1,
+        "refuted": 0,
+    }
+    assert pd.readouts.links_with_sound_quote_against == 4
+    assert pd.readouts.human_evidence_count == 8
+    assert pd.readouts.evidence_count == 59
+
+    # `no_good_import` checklists must be reported as "no checklist", never 0 or 100.
+    ms = by_slug["multiple_sclerosis"]
+    assert ms.checklists["symptoms"].status == "no_checklist"
+    assert ms.checklists["symptoms"].share is None
+    assert ms.checklists["genes"].status == "no_checklist"
+    assert ms.checklists["genes"].share is None
+    assert ms.all_checklists_imported is False
+
+    rendered = format_report(report)
+    assert "no checklist" in rendered
+    assert "G3 headline: 0/10 large diseases at >= 90%, 0/100 small diseases at >= 90%" in rendered
+
+
+def _write_synthetic_repo(
+    root: Path,
+    *,
+    support_pmids_per_link: list[int],
+    missing_genes_checklist: bool = False,
+) -> None:
+    """Create a minimal synthetic repo with one large and one small disease."""
+    (root / "lakefile.toml").write_text(
+        'name = "BioLean"\n'
+        'defaultTargets = ["BioLeanLib"]\n\n'
+        "[[lean_lib]]\n"
+        'name = "BioLeanLib"\n'
+        'roots = ["BioLean.TestDisease"]\n',
+        encoding="utf-8",
+    )
+
+    ev_lines = ",\n".join(
+        f'    {{ pmid := {p}, year := 2020, kind := .mechanistic, polarity := .supports, note := "Quote from {p}." }}'
+        for p in support_pmids_per_link
+    )
+    (root / "BioLean").mkdir(parents=True, exist_ok=True)
+    (root / "BioLean" / "TestDisease.lean").write_text(
+        f"""import BioLean
+namespace BioLean.TestDisease
+open Derivation
+
+def g1 : Entity .gene := ⟨"HGNC:1001", "GENE1"⟩
+def stepA : Entity .process := ⟨"GO:0000001", "step A"⟩
+def sym1 : Entity .phenotype := ⟨"HP:0000001", "Symptom 1"⟩
+def drug1 : Entity .chemical := ⟨"CHEBI:12345", "Drug 1"⟩
+
+def gene_step : Statement where
+  id := "gene_step"
+  text := "gene1 affects stepA"
+  claim := .effect g1 .neg (.process stepA)
+  evidence := [
+{ev_lines}
+  ]
+
+def step_sym : Statement where
+  id := "step_sym"
+  text := "stepA affects sym1"
+  claim := .effect stepA .neg (.phenotype sym1)
+  evidence := [
+{ev_lines}
+  ]
+
+def drug_step : Statement where
+  id := "drug_step"
+  text := "drug1 activates stepA"
+  claim := .effect drug1 .pos (.process stepA)
+  evidence := [
+{ev_lines}
+  ]
+
+def toSym : Derivation (.effect g1 .pos (.phenotype sym1)) :=
+  viaProcess (lit gene_step) (lit step_sym)
+
+end BioLean.TestDisease
+""",
+        encoding="utf-8",
+    )
+
+    ddir = root / "data" / "diseases"
+    chk = ddir / "checklists" / "demo"
+    maps = ddir / "mappings"
+    chk.mkdir(parents=True, exist_ok=True)
+    maps.mkdir(parents=True, exist_ok=True)
+
+    (ddir / "large.tsv").write_text(
+        "slug\tname\tmondo_id\tmondo_label\tmesh_id\tdismech_file\tdismech_mondo_id\tdismech_match\n"
+        "demo\tDemo Large\tMONDO:0000001\tdemo\tMESH:D000001\tDemo.yaml\tMONDO:0000001\texact\n",
+        encoding="utf-8",
+    )
+    (ddir / "small.tsv").write_text(
+        "slug\tname\tmondo_id\tmondo_label\tcategory\tdismech_file\tcausal_gene\thpo_symptom_count\n"
+        "demo_small\tDemo Small\tMONDO:0000002\tdemo small\tsingle_gene_dismech\tDemo.yaml\tGENE1\t1\n",
+        encoding="utf-8",
+    )
+
+    (chk / "symptoms.tsv").write_text(
+        "hpo_id\thpo_label\tdatabase_id\tdisease_name\tmatch_scope\tmondo_id\tfrequency\tonset\tevidence\treference\n"
+        "HP:0000001\tSymptom 1\tOMIM:1\tdemo\texact\tMONDO:0000001\tHP:0040281\t\tPCS\tPMID:1\n",
+        encoding="utf-8",
+    )
+    (chk / "genes.tsv").write_text(
+        "gene_symbol\thgnc_id\tmondo_id\tdisease_title\tmatch_scope\tclassification\tmoi\tsources\tsubmitters\n"
+        + ("" if missing_genes_checklist else "GENE1\tHGNC:1001\tMONDO:0000001\tdemo\texact\tDefinitive\tAD\tGenCC\tGenCC\n"),
+        encoding="utf-8",
+    )
+    (chk / "treatments.tsv").write_text(
+        "parent_molecule_chembl_id\tmolecule_name\tmax_phase_for_ind\tmesh_id\tmesh_heading\tefo_id\tref_types\trefs\n"
+        "CHEMBL999\tDRUG1\t4.0\tMESH:D000001\tdemo\tMONDO:0000001\tFDA\tFDA:1\n",
+        encoding="utf-8",
+    )
+    (chk / "steps.tsv").write_text(
+        "step_index\tname\tbiological_scale\tcell_types\tlocations\tbiological_processes\tdownstream_targets\tdismech_file\tdismech_match\n"
+        "1\tStep A\tCELLULAR\t\t\tGO:0000001|step A\tSymptom 1\tDemo.yaml\texact\n",
+        encoding="utf-8",
+    )
+    (maps / "demo.tsv").write_text(
+        "checklist\titem_id\titem_label\tlean_entity\tlean_curie\tnote\n"
+        "steps\t1\tStep A\tstepA\tGO:0000001\tstep mapping\n"
+        "treatments\tCHEMBL999\tDRUG1\tdrug1\tCHEBI:12345\tdrug mapping\n",
+        encoding="utf-8",
+    )
+
+    genes_meta = (
+        {"path": "data/diseases/checklists/demo/genes.tsv", "status": "no_good_import"}
+        if missing_genes_checklist
+        else {"path": "data/diseases/checklists/demo/genes.tsv", "status": "imported"}
+    )
+    chk_entry = {
+        "name": "Demo",
+        "mondo_id": "MONDO:0000001",
+        "symptoms": {"path": "data/diseases/checklists/demo/symptoms.tsv", "status": "imported"},
+        "genes": genes_meta,
+        "treatments": {"path": "data/diseases/checklists/demo/treatments.tsv", "status": "imported"},
+        "steps": {"path": "data/diseases/checklists/demo/steps.tsv", "status": "imported"},
+    }
+    manifest = {
+        "lists": {
+            "large": {"path": "data/diseases/large.tsv", "count": 1},
+            "small": {"path": "data/diseases/small.tsv", "count": 1},
+        },
+        "checklists": {"demo": chk_entry, "demo_small": chk_entry},
+    }
+    (ddir / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+    models = {
+        "models": {
+            "demo": {
+                "lean_modules": ["BioLean.TestDisease"],
+                "mapping_file": "data/diseases/mappings/demo.tsv",
+            },
+            "demo_small": {
+                "lean_modules": ["BioLean.TestDisease"],
+                "mapping_file": "data/diseases/mappings/demo.tsv",
+            },
+        }
+    }
+    (ddir / "lean_models.json").write_text(json.dumps(models), encoding="utf-8")
+
+
+def test_quote_bar_distinguishes_large_and_small_and_distinct_papers(tmp_path: Path) -> None:
+    # Two quotes from the SAME paper (PMID 111 twice): counts as 1 paper!
+    # Should fail large (>= 2) and pass small (>= 1).
+    _write_synthetic_repo(tmp_path, support_pmids_per_link=[111, 111])
+    report_dup = compute_g3_report(repo_root=tmp_path)
+    assert report_dup.large_at_90 == 0
+    assert report_dup.small_at_90 == 1
+    assert report_dup.large_diseases[0].lowest_share == 0.0
+    assert report_dup.small_diseases[0].lowest_share == 1.0
+
+    # Two quotes from DIFFERENT papers (PMID 111 and 222): passes both large and small!
+    _write_synthetic_repo(tmp_path, support_pmids_per_link=[111, 222])
+    report_two = compute_g3_report(repo_root=tmp_path)
+    assert report_two.large_at_90 == 1
+    assert report_two.small_at_90 == 1
+    assert report_two.large_diseases[0].lowest_share == 1.0
+
+
+def test_no_good_import_blocks_headline_and_is_not_zero_or_100(tmp_path: Path) -> None:
+    _write_synthetic_repo(
+        tmp_path, support_pmids_per_link=[111, 222], missing_genes_checklist=True
+    )
+    report = compute_g3_report(repo_root=tmp_path)
+    d = report.large_diseases[0]
+    assert d.checklists["genes"].status == "no_checklist"
+    assert d.checklists["genes"].share is None
+    assert d.checklists["symptoms"].share == 1.0
+    assert d.checklists["treatments"].share == 1.0
+    assert d.checklists["steps"].share == 1.0
+    assert d.all_checklists_imported is False
+    assert d.meets_headline is False
+    assert report.large_at_90 == 0
+
+
+def test_uncompiled_module_rejected(tmp_path: Path) -> None:
+    _write_synthetic_repo(tmp_path, support_pmids_per_link=[111, 222])
+    with pytest.raises(ValueError, match="not in lakefile.toml"):
+        load_lean_disease_model(["BioLean.NotInLakefile"], repo_root=tmp_path)
+
+
+def test_cli_json_and_filter(capsys: pytest.CaptureFixture[str]) -> None:
+    rc = main(["--disease", "parkinsons", "--json"])
+    assert rc == 0
+    payload = json.loads(capsys.readouterr().out)
+    assert payload["large_at_90"] == 0
+    assert payload["large_total"] == 10
+    assert len(payload["large_diseases"]) == 1
+    assert payload["large_diseases"][0]["slug"] == "parkinsons"
+
+    rc_bad = main(["--disease", "nonexistent_slug"])
+    assert rc_bad == 1
+
+
+def test_cli_uv_run_entrypoint() -> None:
+    proc = subprocess.run(
+        [sys.executable, str(REPO_ROOT / "scripts/coverage/g3.py"), "--disease", "parkinsons"],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert proc.returncode == 0
+    assert "parkinsons" in proc.stdout
+    assert "3.2% (4/124)" in proc.stdout
+    assert "15.8% (6/38)" in proc.stdout

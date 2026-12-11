@@ -1,0 +1,1918 @@
+id	type	name	branches	n_pmids
+R-HSA-1006143	Reaction	CD46 binds C3b	R-HSA-168249	2
+R-HSA-1006169	Reaction	Factor H binds host cell surface markers	R-HSA-168249	1
+R-HSA-1015699	Reaction	ISGF3 binds the ISRE promoter elements in IFN-stimulated genes	R-HSA-1280215	4
+R-HSA-1015702	BlackBoxEvent	Expression of IFN-induced genes	R-HSA-1280215	16
+R-HSA-1028812	BlackBoxEvent	Expression of interferon-beta	R-HSA-168249	2
+R-HSA-1028815	Reaction	p-T,4S-IRF3:p-T,4S-IRF3:CREBBP, EP300 binds promoters of Interferon-beta	R-HSA-168249	1
+R-HSA-1028816	Reaction	Translocation of phosphorylated IRF3,IRF7 dimers into nucleus	R-HSA-168249	1
+R-HSA-1028817	Reaction	CREBBP, EP300 binds p-T,4S-IRF3:p-T,4S-IRF3	R-HSA-168249	4
+R-HSA-1028819	Reaction	VAF/pIRF7:CBP/p300 binds the promoters of type-I IFN genes	R-HSA-168249	1
+R-HSA-1028820	Reaction	Formation of VAF (virus-activated factor) complex	R-HSA-168249	1
+R-HSA-1028821	Reaction	Dimerization of Phospho IRF3 or phospho IRF7	R-HSA-168249	1
+R-HSA-1031713	Reaction	GAF binds the GAS promoter elements in the IFNG-regulated genes	R-HSA-1280215	4
+R-HSA-1031716	BlackBoxEvent	Expression of IFNG-stimulated genes	R-HSA-1280215	7
+R-HSA-1067640	Reaction	IL6 binds IL6R-2	R-HSA-1280215	1
+R-HSA-1067646	Reaction	JAK1,JAK2,(TYK2) bind IL6ST	R-HSA-1280215	0
+R-HSA-1067651	Reaction	IL6:IL6R-2 binds IL6ST:JAK1, JAK2, (TYK2)	R-HSA-1280215	2
+R-HSA-1067659	Reaction	Assembly of hexameric IL-6 receptor	R-HSA-1280215	1
+R-HSA-1067667	Reaction	IL6 binds IL6R	R-HSA-1280215	1
+R-HSA-1067676	Reaction	IL6:IL6R-2 binds IL6ST-2	R-HSA-1280215	1
+R-HSA-1067688	Reaction	IL6:IL6R binds IL6ST:JAK1,JAK2,(TYK2)	R-HSA-1280215	1
+R-HSA-1112510	BlackBoxEvent	IL6ST is tyrosine phosphorylated	R-HSA-1280215	2
+R-HSA-1112514	BlackBoxEvent	JAK activation	R-HSA-1280215	3
+R-HSA-1112538	Reaction	Phosphorylated STAT1, STAT3 form dimers	R-HSA-1280215	2
+R-HSA-1112565	Reaction	Tyrosine phosphorylated IL6ST binds STAT1,STAT3	R-HSA-1280215	2
+R-HSA-1112587	BlackBoxEvent	STAT1 and STAT3 dimers translocate to the nucleus	R-HSA-1280215	1
+R-HSA-1112602	Reaction	Tyrosine phosphorylation of STAT1, STAT3 by IL6 receptor	R-HSA-1280215	1
+R-HSA-1112604	Reaction	Phosphorylated STATs are released	R-HSA-1280215	1
+R-HSA-1112666	Reaction	BLNK (SLP-65) Signalosome hydrolyzes phosphatidyinositol bisphosphate forming diacylglycerol and inositol-1,4,5-trisphosphate	R-HSA-1280218	7
+R-HSA-1112690	Reaction	PTPN11 binds CBL	R-HSA-1280215	1
+R-HSA-1112703	Reaction	PTPN11 is phosphorylated	R-HSA-1280215	1
+R-HSA-1112708	Reaction	PTPN11 binds p-Y759-IL6ST	R-HSA-1280215	2
+R-HSA-1112727	BlackBoxEvent	Serine phosphorylation of STATs	R-HSA-1280215	1
+R-HSA-1112755	Reaction	SOCS3 binds IL6ST	R-HSA-1280215	1
+R-HSA-1168373	Reaction	PRKCB (Protein kinase C beta, PKC-beta) binds diacylglycerol and phosphatidylserine	R-HSA-1280218	4
+R-HSA-1168374	BlackBoxEvent	RasGRP1 and RasGRP3 binds diacylglycerol and is phosphorylated	R-HSA-1280218	5
+R-HSA-1168376	Reaction	STIM1 oligomerizes	R-HSA-1280218	3
+R-HSA-1168393	Reaction	STAT5 association with GHR	R-HSA-1280215	0
+R-HSA-1168394	Reaction	STAT5 tyrosine phosphorylation	R-HSA-1280215	0
+R-HSA-1168423	Reaction	JAK2 phosphorylation of IRS-1/2	R-HSA-1280215	0
+R-HSA-1168445	Reaction	PTP1B binds the GH receptor complex	R-HSA-1280215	1
+R-HSA-1168456	Reaction	Growth hormone receptor binds Lyn	R-HSA-1280215	0
+R-HSA-1168459	BlackBoxEvent	Lyn activates ERK	R-HSA-1280215	1
+R-HSA-1168633	BlackBoxEvent	NF-kappaB translocates from the cytosol to the nucleus	R-HSA-1280218	4
+R-HSA-1168635	BlackBoxEvent	PRKCB (PKC-beta) phosphorylates CARMA1	R-HSA-1280218	1
+R-HSA-1168636	Reaction	p-RasGRP1,3:DAG cause RAS to exchange GDP for GTP	R-HSA-1280218	5
+R-HSA-1168637	BlackBoxEvent	CARMA1:BCL10:MALT1 complex recruits TAK1 and IKK	R-HSA-1280218	3
+R-HSA-1168638	Reaction	Activated IKK phosphorylates I-kappaB	R-HSA-1280218	5
+R-HSA-1168640	BlackBoxEvent	Ubiquitinated IkB is degraded	R-HSA-1280218	8
+R-HSA-1168641	Reaction	TAK1 associated with the CBM complex phosphorylates IKKbeta	R-HSA-1280218	5
+R-HSA-1168642	Reaction	SCF with beta-TrCP1 or beta-TrCP2 binds NF-kappaB:phospho-IkB	R-HSA-1280218	6
+R-HSA-1168643	BlackBoxEvent	SCF-beta-TrCP ubiquitinylates IkB	R-HSA-1280218	6
+R-HSA-1168644	Reaction	CARMA1 recruits MALT1 and BCL10 forming CBM Complex	R-HSA-1280218	3
+R-HSA-1168767	Reaction	JAK2 phosphorylates STAT1/STAT3	R-HSA-1280215	0
+R-HSA-1168768	Reaction	JAK2 binds STAT1/3	R-HSA-1280215	0
+R-HSA-1168777	Reaction	Metalloprotease cleavage of GHR	R-HSA-1280215	0
+R-HSA-1168789	BlackBoxEvent	GHR internalization	R-HSA-1280215	0
+R-HSA-1168809	Reaction	SOCS binding to GHR	R-HSA-1280215	0
+R-HSA-1168813	Reaction	SOCS binding to JAK2	R-HSA-1280215	0
+R-HSA-1168839	Reaction	SHP1 (PTPN6) binds JAK2 in the receptor complex	R-HSA-1280215	0
+R-HSA-1168894	Reaction	p-STAT5A/B dissociates from the Growth Hormone receptor	R-HSA-1280215	1
+R-HSA-1169188	Reaction	SHP1 (PTPN6) dephosphorylates JAK2	R-HSA-1280215	0
+R-HSA-1169192	Reaction	PTP1B dephosphorylates GHR	R-HSA-1280215	1
+R-HSA-1169210	Reaction	PTP1B dephosphorylates JAK2	R-HSA-1280215	0
+R-HSA-1169307	BlackBoxEvent	Monoubiquitination of N-myristoyl GAG (P12493) protein	R-HSA-1280215	3
+R-HSA-1169394	Reaction	ISGylation of IRF3	R-HSA-1280215	2
+R-HSA-1169395	Reaction	ISGylation of viral protein NS1	R-HSA-1280215	3
+R-HSA-1169397	Reaction	Activation of ISG15 by UBA7 E1 enzyme	R-HSA-1280215	2
+R-HSA-1169398	Reaction	ISGylation of host protein filamin B	R-HSA-1280215	3
+R-HSA-1169399	Reaction	Interaction of ISG15 with NEDD4 and inhibition of Ebola virus budding	R-HSA-1280215	4
+R-HSA-1169402	Reaction	ISGylation of E2 conjugating enzymes	R-HSA-1280215	3
+R-HSA-1169403	Reaction	Interaction of E3 ligase with ISG15:E2 complex	R-HSA-1280215	4
+R-HSA-1169404	Reaction	Transfer of ISG15 from E1 to E2 (UBCH8)	R-HSA-1280215	4
+R-HSA-1169405	Reaction	ISGylation of protein phosphatase 1 beta (PP2CB)	R-HSA-1280215	1
+R-HSA-1169406	Reaction	ISGylation of host proteins	R-HSA-1280215	3
+R-HSA-1170539	BlackBoxEvent	Prolactin receptor is internalized	R-HSA-1280215	1
+R-HSA-1176059	BlackBoxEvent	Translocation of Influenza A virus nonstructural protein 1 (NS1A) into the nucleus	R-HSA-1280215	3
+R-HSA-1222342	BlackBoxEvent	Hydroperoxyl enters the bacterium	R-HSA-168249	4
+R-HSA-1222353	Reaction	Protonation of superoxide	R-HSA-168249	1
+R-HSA-1222384	Reaction	Glutathione scavenges nitrosyl	R-HSA-168249	1
+R-HSA-1222407	Reaction	Superoxide and nitric oxide react to peroxynitrite	R-HSA-168249	3
+R-HSA-1222411	Reaction	Peroxynitrite oxidizes Peptide-Methionine residues	R-HSA-168249	1
+R-HSA-1222491	Reaction	Lactoferrin scavenges iron ions	R-HSA-168249	1
+R-HSA-1222512	Reaction	Nitric oxide oxidizes to nitrosyl ion	R-HSA-168249	2
+R-HSA-1222516	Reaction	Intraphagosomal pH is lowered to 5 by V-ATPase	R-HSA-168249	1
+R-HSA-1222662	BlackBoxEvent	Nitric oxide enters the bacterium	R-HSA-168249	1
+R-HSA-1222685	Reaction	Cathelicidin LL-37 binds to bacterial cell wall	R-HSA-168249	2
+R-HSA-1222686	Reaction	Nitric oxide diffuses into the phagosome	R-HSA-168249	3
+R-HSA-1236935	BlackBoxEvent	Proteasomal cleavage of substrate (26S proteasome catalyst)	R-HSA-1280218	0
+R-HSA-1236938	BlackBoxEvent	Partial proteolysis of antigen in phagolysosomes	R-HSA-1280218	1
+R-HSA-1236939	Reaction	Interaction of exogenous soluble antigen with its corresponding receptor	R-HSA-1280218	0
+R-HSA-1236940	Reaction	Exogenous soluble antigen targeted to more stable early endosome	R-HSA-1280218	1
+R-HSA-1236941	Reaction	Internalization of receptor bound antigen into clathrin coted vesicles	R-HSA-1280218	3
+R-HSA-1236943	Reaction	Loading of antigen peptide onto MHC class I molecule	R-HSA-1280218	3
+R-HSA-1236947	Reaction	Egress of internalized antigen to the cytosol via sec61	R-HSA-1280218	0
+R-HSA-1236948	Reaction	Antigen processing by cathepsin S in endosoytic vesicle	R-HSA-1280218	0
+R-HSA-1236949	Reaction	Translocation of antigenic peptides back to phagosomes via TAP	R-HSA-1280218	0
+R-HSA-1236954	Reaction	Trimming of peptides by IRAP in endocytic vesicles	R-HSA-1280218	2
+R-HSA-1236955	Reaction	Movement of clathrin coated vesicles into early endosome	R-HSA-1280218	2
+R-HSA-1236956	Reaction	Engulfment of particulate antigen into phagocytic vesicle	R-HSA-1280218	2
+R-HSA-1236958	Reaction	Interaction of particulate antigens with dendritic cell receptors	R-HSA-1280218	4
+R-HSA-1236963	BlackBoxEvent	Maturation of phagosome into phagolysosome	R-HSA-1280218	2
+R-HSA-1236964	BlackBoxEvent	Translocation of peptide bound MHC class I complex to cell surface	R-HSA-1280218	2
+R-HSA-1236965	BlackBoxEvent	Export of peptide loaded MHC class I complex to PM	R-HSA-1280218	1
+R-HSA-1236967	Reaction	Alkalization of the phagosomal lumen by NOX2	R-HSA-1280218	6
+R-HSA-1236968	BlackBoxEvent	Egress of internalized antigen into cytosol from early endosome	R-HSA-1280218	7
+R-HSA-1236970	BlackBoxEvent	Proteasomal clevage of exogenous antigen (26S proteasome catalyst)	R-HSA-1280218	2
+R-HSA-1236971	BlackBoxEvent	Peptide loading on MHC class I in phagosome	R-HSA-1280218	0
+R-HSA-1236972	BlackBoxEvent	Escape of antigens from phagosome to cytosol	R-HSA-1280218	2
+R-HSA-1247960	Reaction	Activation of p38 MAPK	R-HSA-168249	1
+R-HSA-1250253	Reaction	TXNIP is released from oxidized thioredoxin	R-HSA-168249	0
+R-HSA-1250264	Reaction	TXNIP binds reduced thioredoxin	R-HSA-168249	1
+R-HSA-1250272	Reaction	TXNIP binds NLRP3	R-HSA-168249	1
+R-HSA-1250280	BlackBoxEvent	ROS oxidize thioredoxin	R-HSA-168249	1
+R-HSA-1264832	Reaction	JAK1 binds IL7R	R-HSA-1280215	0
+R-HSA-1266684	Reaction	IL7 binds HGF(495-728) to form PPBSF	R-HSA-1280215	2
+R-HSA-1295516	Reaction	IL7:p-Y449-IL7R:JAK1:IL2RG:JAK3 binds PI3K regulatory subunits	R-HSA-1280215	1
+R-HSA-1295519	Reaction	IL7R is phosphorylated on Y499	R-HSA-1280215	0
+R-HSA-1295540	BlackBoxEvent	IL7:p-Y449-IL7R:JAK1:IL2RG:p-JAK3:STAT5A,STAT5B phosphorylates STAT5	R-HSA-1280215	3
+R-HSA-1296421	Polymerisation	NLRP3 oligomerizes via NACHT domains	R-HSA-168249	2
+R-HSA-1302698	Reaction	PRLR associates with JAK2	R-HSA-1280215	0
+R-HSA-1306876	BlackBoxEvent	NLRP3 activation by small molecules	R-HSA-168249	1
+R-HSA-1362465	Reaction	GHBP binds GHR	R-HSA-1280215	1
+R-HSA-1362485	Reaction	GHBP binds GH	R-HSA-1280215	1
+R-HSA-1364043	BlackBoxEvent	Tyrosine phosphorylation of PRLR	R-HSA-1280215	0
+R-HSA-1364044	Reaction	PRLR:JAK2 dimerizes	R-HSA-1280215	2
+R-HSA-1369080	Reaction	PRLR binds STAT5	R-HSA-1280215	0
+R-HSA-1369114	Reaction	PRLR binds SHP2 (PTPN11)	R-HSA-1280215	0
+R-HSA-1369115	Reaction	SHP2 is phosphorylated	R-HSA-1280215	0
+R-HSA-1370500	Reaction	PRLR binds SCF beta-TrCP complex	R-HSA-1280215	1
+R-HSA-1370505	BlackBoxEvent	PRLR is phosphorylated at Ser-349	R-HSA-1280215	1
+R-HSA-1461971	Reaction	Alpha-defensin dimers adsorb onto microbial membrane anionic phospholipids	R-HSA-168249	3
+R-HSA-1461982	BlackBoxEvent	Alpha-defensin dimers multimerize to form a pore complex	R-HSA-168249	1
+R-HSA-1461993	Reaction	pro-HD5 is cleaved by trypsin	R-HSA-168249	1
+R-HSA-1461995	Reaction	pro-defensin alpha 5 is stored in Paneth cell granules	R-HSA-168249	1
+R-HSA-1462003	Reaction	HNP1-4 are stored in primary neutrophil granules	R-HSA-168249	2
+R-HSA-1462005	Reaction	pro-defensin alpha 5 is secreted	R-HSA-168249	1
+R-HSA-1462014	Reaction	Alpha-defensins form biologically active dimers	R-HSA-168249	3
+R-HSA-1462023	BlackBoxEvent	Pre-pro-defensins are cleaved to remove the signal peptide	R-HSA-168249	1
+R-HSA-1462039	Reaction	Pro-HNP1-4 are cleaved to biologically active defensin	R-HSA-168249	2
+R-HSA-1462041	Reaction	HNP1-4 are released into phagocytic vacuoles	R-HSA-168249	3
+R-HSA-1467209	Reaction	Binding of defensins to lipid II	R-HSA-168249	2
+R-HSA-1467269	BlackBoxEvent	Beta-defensins bind microbial membranes causing disruption	R-HSA-168249	2
+R-HSA-1470073	BlackBoxEvent	Peroxynitrite enters the bacterium	R-HSA-168249	2
+R-HSA-1471314	Reaction	HNP1-3 bind CD4	R-HSA-168249	1
+R-HSA-1471322	Reaction	Beta-defensins are secreted	R-HSA-168249	2
+R-HSA-1471338	Reaction	Beta-defensins 1, 4A and 103 bind CCR6	R-HSA-168249	3
+R-HSA-1471354	Reaction	HNP1-3 bind gp120	R-HSA-168249	1
+R-HSA-158313	Reaction	factor XII -> factor XIIa	R-HSA-168249	8
+R-HSA-158340	Reaction	kallikrein + alpha2-macroglobulin -> kallikrein:alpha2-macrogloulin	R-HSA-168249	2
+R-HSA-158357	Reaction	factor XIIa binds SERPING1	R-HSA-168249	3
+R-HSA-158399	Reaction	kallikrein binds SERPING1	R-HSA-168249	3
+R-HSA-1591234	Reaction	ZBP1 binds cytosolic DNA	R-HSA-168249	4
+R-HSA-1606324	Reaction	Recruitment TBK1 to dsDNA:ZBP1 followed by its activation	R-HSA-168249	1
+R-HSA-1606327	Reaction	Phosphorylation and release of IRF3 	R-HSA-168249	3
+R-HSA-1606345	Reaction	Recruitment of IRF3 to activated ZBP1:TBK1	R-HSA-168249	1
+R-HSA-166015	Reaction	Association of LBP with LPS	R-HSA-168249	1
+R-HSA-166038	Reaction	GPI-bound CD14 binds LPS	R-HSA-168249	1
+R-HSA-166041	Reaction	Transfer of LPS onto TLR4	R-HSA-168249	4
+R-HSA-166072	Reaction	MyD88 forms a complex with TIRAP:activated TLR2/4	R-HSA-168249	3
+R-HSA-166082	Reaction	IRAK4 binds to the activated TLR receptor:TIRAP:MyD88 complex	R-HSA-168249	6
+R-HSA-166091	Reaction	IRAK1 or IRAK2 binds to the activated IRAK4 :activated TLR:MyD88:TIRAP complex	R-HSA-168249	6
+R-HSA-166119	Reaction	First phosphorylation of IRAK1 by IRAK4 bound to activated TLR:MyD88:Mal	R-HSA-168249	2
+R-HSA-166168	Reaction	TLR4:LY96:LPS:CD14 recruits TRAM (TICAM2)	R-HSA-168249	3
+R-HSA-166175	Reaction	TRAM:TLR4:LY96:LPS:CD14 recruits TRIF (TICAM1)	R-HSA-168249	3
+R-HSA-166245	Reaction	Phosphorylation of IRF-3/IRF7 and their release from the activated TLR complex 	R-HSA-168249	3
+R-HSA-166271	Reaction	IRF3/IRF7 recruitment to p-TBK1/p-IKK epsilon bound to the activated TLR4	R-HSA-168249	5
+R-HSA-166284	Reaction	Second phosphorylation of IRAK1 by IRAK4 bound to activated TLR:MyD88:TIRAP	R-HSA-168249	1
+R-HSA-166286	Reaction	Multiple IRAK1 autophosphorylation steps	R-HSA-168249	1
+R-HSA-166362	Reaction	Dissociation of hp-IRAK1:TRAF6 from the activated TLR:oligo-Myd88:TIRAP:p-IRAK4 complex	R-HSA-168249	2
+R-HSA-166363	Reaction	TRAF6 binds to hp- IRAK1	R-HSA-168249	4
+R-HSA-166721	Reaction	MBL binds to repetitive carbohydrate structures on the surfaces of viruses, bacteria, fungi, and protozoa	R-HSA-168249	4
+R-HSA-166726	Reaction	Activation of MASPs	R-HSA-168249	1
+R-HSA-166753	Reaction	Conversion of C4 into C4a and C4b	R-HSA-168249	3
+R-HSA-166792	Reaction	Conversion of C2 into C2a and C2b	R-HSA-168249	4
+R-HSA-166795	Reaction	Formation of Classical C3 convertase (C4b:C2a complex)	R-HSA-168249	1
+R-HSA-166817	Reaction	Cleavage of C3 by C3 convertases	R-HSA-168249	1
+R-HSA-166869	Reaction	TRAF6 binds MEKK1	R-HSA-168249	2
+R-HSA-1671687	BlackBoxEvent	PRLR activation	R-HSA-1280215	1
+R-HSA-1671691	Reaction	PRLR-bound STAT5 is phosphorylated	R-HSA-1280215	0
+R-HSA-1675473	Reaction	SH2B binds JAK2	R-HSA-1280215	1
+R-HSA-167686	Reaction	Active PLCG1 hydrolyses PIP2	R-HSA-168249	0
+R-HSA-1678841	BlackBoxEvent	Regulation of protein ISGylation by ISG15 deconjugating enzyme USP18	R-HSA-1280215	1
+R-HSA-1678842	Reaction	Competitive inhibition of translation initiation by ISGylated 4EHP	R-HSA-1280215	1
+R-HSA-1678843	Reaction	ISGylation of protein translation regulator 4EHP	R-HSA-1280215	1
+R-HSA-1678920	Reaction	TLR processing at low pH	R-HSA-168249	4
+R-HSA-1678921	Reaction	Full-length TLR3/7/8/9 binds to UNC93B1	R-HSA-168249	8
+R-HSA-1678923	Reaction	TLR folding by chaperones GP96 and CNPY3	R-HSA-168249	6
+R-HSA-1678927	BlackBoxEvent	UNC93B1 delivers endosomal full-length TLRs to endolysosome	R-HSA-168249	7
+R-HSA-1678944	Reaction	Folded full-length TLR7/8/9 dissociates from the GP96:CNPY3 complex 	R-HSA-168249	1
+R-HSA-1678981	Reaction	TLR9 processing at neutral pH	R-HSA-168249	1
+R-HSA-1678998	BlackBoxEvent	Endosomal TLRs pass through the Golgi	R-HSA-168249	2
+R-HSA-1679098	Reaction	Engulfed CpG DNA binds to endosomal N-ter TLR9 dimer	R-HSA-168249	2
+R-HSA-1679589	Reaction	Engulfed CpG DNA binds to endosomal full-length TLR9	R-HSA-168249	3
+R-HSA-167983	Reaction	C-ter TLR7 dimer binds TLR7, TLR8 ligands	R-HSA-168249	5
+R-HSA-168053	Reaction	Phosphorylated MAPKs phosphorylate ATF-2	R-HSA-1280215|R-HSA-168249	1
+R-HSA-168092	Reaction	Viral dsRNA binds the Toll-Like Receptor 3 (TLR3)	R-HSA-168249	2
+R-HSA-168136	Reaction	Activated JNKs phosphorylate c-JUN	R-HSA-1280215|R-HSA-168249	2
+R-HSA-168140	Reaction	Active IKK Complex phosphorylates NF-kappa-B inhibitor 	R-HSA-168249	3
+R-HSA-168162	Reaction	Phosphorylation of human JNKs by activated MKK4/MKK7	R-HSA-1280215|R-HSA-168249	3
+R-HSA-168166	Reaction	NF-kappa-B complex is transported from cytosol to nucleus	R-HSA-1280215|R-HSA-168249	3
+R-HSA-168184	Reaction	Activated TAK1 mediates phosphorylation of the IKK Complex	R-HSA-1280215|R-HSA-168249	6
+R-HSA-168400	Reaction	iE-DAP elicits a NOD1 response	R-HSA-168249	2
+R-HSA-168405	Reaction	Activated NOD oligomer recruites RIP2 (RICK)	R-HSA-168249	3
+R-HSA-168412	Reaction	MDP elicits a NOD2 response	R-HSA-168249	2
+R-HSA-168440	Reaction	Formation of Activated Protein 1 (AP-1) complex. ATF2/c-JUN heterodimer. 	R-HSA-1280215|R-HSA-168249	1
+R-HSA-168896	Reaction	NS1 binds PKR	R-HSA-1280215	6
+R-HSA-168909	Reaction	viral dsRNA:IFIH1, viral dsRNA:K63polyUb-DDX58 bind MAVS	R-HSA-168249	4
+R-HSA-168910	Reaction	RIP1 facilitates IKK complex phosphorylation	R-HSA-168249	4
+R-HSA-168915	Reaction	K63-linked ubiquitination of RIP1 bound to the activated TLR complex	R-HSA-168249	2
+R-HSA-168921	Reaction	TRIF:activated TLR3/TLR4 complex recruits RIP1	R-HSA-168249	2
+R-HSA-168929	Reaction	Viral dsRNA:TLR3 recruits TRIF (TICAM1)	R-HSA-168249	3
+R-HSA-168930	Reaction	Viral dsRNA:TLR3:TRIF complex recruits RIP1	R-HSA-168249	2
+R-HSA-168933	Reaction	Dimerization of phosphorylated IRF3/IRF7	R-HSA-168249	2
+R-HSA-168934	Reaction	MAVS interacts with RIPK1 and FADD	R-HSA-168249	1
+R-HSA-168935	Reaction	viral dsRNA binds DDX58	R-HSA-168249	2
+R-HSA-168947	BlackBoxEvent	Ligand binds to TLR10	R-HSA-168249	1
+R-HSA-168950	Reaction	TLR6:TLR2 is recruited to ligand:CD14:CD36	R-HSA-168249	7
+R-HSA-168951	Reaction	TLR1:TLR2 is recruited to ligand:CD14	R-HSA-168249	3
+R-HSA-169680	Reaction	IP3 binds to the IP3 receptor, opening the endoplasmic reticulum Ca2+ channel	R-HSA-1280218|R-HSA-168249	0
+R-HSA-169683	Reaction	IP3R:I(1,4,5)P3 tetramer transports Ca2+ from ER lumen to cytosol	R-HSA-1280218|R-HSA-168249	0
+R-HSA-169719	Reaction	Secreted CD14 binds LPS	R-HSA-168249	1
+R-HSA-173626	Reaction	Activation of C1r	R-HSA-168249	1
+R-HSA-173631	Reaction	Activation of C1s	R-HSA-168249	1
+R-HSA-173636	Reaction	Formation of classic pathway C5 convertase	R-HSA-168249	1
+R-HSA-173680	Reaction	Activation of C5	R-HSA-168249	0
+R-HSA-173705	Reaction	C5b binds C6	R-HSA-168249	1
+R-HSA-173709	Reaction	C7 binds C5b:C6	R-HSA-168249	1
+R-HSA-173720	Reaction	C5b:C6:C7 translocates to the plasma membrane	R-HSA-168249	1
+R-HSA-173723	Reaction	C8 binds C5b:C6:C7	R-HSA-168249	1
+R-HSA-173725	Reaction	C9 binds C5b:C6:C7:C8	R-HSA-168249	1
+R-HSA-173739	Reaction	Spontaneous hydrolysis of C3 thioester	R-HSA-168249	1
+R-HSA-173740	Reaction	Factor B binds to C3(H2O)	R-HSA-168249	1
+R-HSA-173745	Reaction	Factor D cleaves C3(H2O)-bound Factor B	R-HSA-168249	3
+R-HSA-173754	Reaction	Properdin stabilizes C3b:Bb bound to cell surfaces	R-HSA-168249	3
+R-HSA-174551	Reaction	Formation of alternative pathway C5 convertase	R-HSA-168249	2
+R-HSA-177671	Reaction	Dimerized phospho-IRF3/IRF7 is transported to the nucleus	R-HSA-168249	1
+R-HSA-177690	Reaction	Activated TLR3:TRIF:K63pUb-TRAF6 recruits TAK1complex	R-HSA-168249	4
+R-HSA-177692	Reaction	Activation of recruited TAK1 within the activated TLR3 complex 	R-HSA-168249	5
+R-HSA-177694	Reaction	Viral dsRNA:TLR3:TICAM1 complex recruits TRAF6	R-HSA-168249	3
+R-HSA-1810457	Reaction	ZBP1(DAI) recruits RIP1 and RIP3	R-HSA-168249	2
+R-HSA-183122	Reaction	Factor D cleaves C3b-bound Factor B	R-HSA-168249	2
+R-HSA-183126	Reaction	Factor B binds to surface-associated C3b	R-HSA-168249	2
+R-HSA-183130	Reaction	C3(H2O):Factor Bb cleaves C3 to C3b and C3a	R-HSA-168249	1
+R-HSA-1834939	Reaction	STING recruits TBK1 and IRF3	R-HSA-168249	11
+R-HSA-1834951	Reaction	IFI16 binds cytosolic dsDNA	R-HSA-168249	3
+R-HSA-1861595	Reaction	Extension of pseudopodia by myosin-X in a PI3K dependent manner	R-HSA-168249	2
+R-HSA-1861621	Reaction	Cross-linking of FCGRIIA with IgG-coated Ag	R-HSA-168249	3
+R-HSA-187895	Reaction	Engulfed CpG DNA binds to endosomal C-ter TLR9	R-HSA-168249	2
+R-HSA-188002	Reaction	Rab5-mediated recruitment of class III PI3K to TLR9	R-HSA-168249	2
+R-HSA-188025	Reaction	Flagellin binds to TLR5	R-HSA-168249	4
+R-HSA-1964482	BlackBoxEvent	RNA polymerase III transcribes microbial dsDNA to dsRNA	R-HSA-168249	2
+R-HSA-1964496	Reaction	STING binds TRIM32 or TRIM56 	R-HSA-168249	2
+R-HSA-1972385	Reaction	ADP-Ribosylation of HNP-1	R-HSA-168249	1
+R-HSA-1973968	Reaction	Beta-defensins 4A and 103 bind CCR2	R-HSA-168249	1
+R-HSA-1974676	Reaction	Beta defensin 103 activates TLR1:TLR2	R-HSA-168249	1
+R-HSA-198270	Reaction	PDPK1 phosphorylates AKT at T308	R-HSA-1280218	2
+R-HSA-198314	Reaction	DAG stimulates protein kinase C-delta	R-HSA-168249	2
+R-HSA-198640	Reaction	mTORC2 phosphorylates AKT at S473	R-HSA-1280218	2
+R-HSA-198669	Reaction	p38MAPK phosphorylates MSK1	R-HSA-1280215|R-HSA-168249	1
+R-HSA-198731	Reaction	ERK1/2 activates ELK1	R-HSA-1280215|R-HSA-168249	4
+R-HSA-198746	Reaction	ERK1/2/5 activate RSK1/2/3	R-HSA-1280215|R-HSA-168249	2
+R-HSA-198756	Reaction	ERK1/2 phosphorylates MSK1	R-HSA-1280215|R-HSA-168249	1
+R-HSA-198941	Reaction	VCAM1 binds Integrin alpha4beta1	R-HSA-1280218	2
+R-HSA-198955	Reaction	TCR complex interacts with peptide antigen-presenting MHC Class I	R-HSA-1280218	3
+R-HSA-198958	Reaction	KIR2DL2/3 interacting with HLA-C group 1 (Cw4)	R-HSA-1280218	3
+R-HSA-198983	Reaction	NKG2D homodimer interacting with ligands	R-HSA-1280218	3
+R-HSA-199014	Reaction	CD96 binds PVR	R-HSA-1280218	1
+R-HSA-199032	Reaction	MADCAM1-1 binds Integrin alpha4beta7	R-HSA-1280218	2
+R-HSA-199043	Reaction	LILRs interact with MHC Class I	R-HSA-1280218	1
+R-HSA-199046	Reaction	Ligands bind L-selectin	R-HSA-1280218	1
+R-HSA-199050	Reaction	ICAM1-5 bind Integrin alphaLbeta2 (LFA-1)	R-HSA-1280218	2
+R-HSA-199062	Reaction	KLRC1:KLRD1 heterodimer interacts with HLA-E	R-HSA-1280218	1
+R-HSA-199079	Reaction	Epithelial cadherin binds to KLRG1	R-HSA-1280218	0
+R-HSA-199093	Reaction	CXADR binds to AMICA1	R-HSA-1280218	1
+R-HSA-199112	Reaction	CRTAM binds to NECL2	R-HSA-1280218	2
+R-HSA-199131	Reaction	PVR binds CD226	R-HSA-1280218	2
+R-HSA-199144	Reaction	Nectin 2 binds CD226	R-HSA-1280218	2
+R-HSA-199154	Reaction	CD200 binds to CD200R	R-HSA-1280218	2
+R-HSA-199161	Reaction	Fc gamma receptors interact with antigen-bound IgG	R-HSA-1280218	1
+R-HSA-199169	Reaction	MHC Class I interacts with CD160	R-HSA-1280218	2
+R-HSA-199404	Reaction	CD40L binds CD40	R-HSA-1280215|R-HSA-1280218	1
+R-HSA-199456	Reaction	PTEN dephosphorylates PIP3	R-HSA-1280218	5
+R-HSA-199518	Reaction	C3d-complexed antigen binds to complement receptor	R-HSA-1280218	3
+R-HSA-199558	Reaction	KIR2DL1 interacting with HLA-C group 2 (Cw3)	R-HSA-1280218	3
+R-HSA-199566	Reaction	KIR3DL1 interacting with HLA Bw4	R-HSA-1280218	3
+R-HSA-199576	Reaction	KIR3DL2 interacting with HLA-A3	R-HSA-1280218	3
+R-HSA-199579	Reaction	KIR2DL4 interacting with HLA-G	R-HSA-1280218	3
+R-HSA-199583	Reaction	KIR2DS2 interacting with HLA-C group 1 (Cw3)	R-HSA-1280218	3
+R-HSA-199587	Reaction	KIR2DS1 interacting with HLA-C group 2 (Cw4)	R-HSA-1280218	3
+R-HSA-199895	Reaction	RSK1/2/3 phosphorylates CREB at Serine 119	R-HSA-1280215|R-HSA-168249	1
+R-HSA-199910	Reaction	MSK1 activates ATF1	R-HSA-1280215|R-HSA-168249	1
+R-HSA-199917	Reaction	MAPKAPK2 phosphorylates CREB at Serine 133	R-HSA-1280215|R-HSA-168249	1
+R-HSA-199929	Reaction	ERK5 activates the transcription factor MEF2	R-HSA-1280215|R-HSA-168249	0
+R-HSA-199935	Reaction	MSK1 activates CREB	R-HSA-1280215|R-HSA-168249	1
+R-HSA-199959	Reaction	ERKs are inactivated by protein phosphatase 2A	R-HSA-1280215|R-HSA-168249	1
+R-HSA-202164	Reaction	Translocation of PDK1 to Plasma membrane	R-HSA-1280218|R-HSA-168249	1
+R-HSA-202165	Reaction	Phosphorylation of ITAM motifs in CD3 complexes	R-HSA-1280218	2
+R-HSA-202168	Reaction	Phosphorylation of ZAP-70 by Lck	R-HSA-1280218	2
+R-HSA-202174	Reaction	Activation of ZAP-70	R-HSA-1280218	2
+R-HSA-202203	Reaction	Recruitment of PI3K to plasma membrane	R-HSA-1280218	3
+R-HSA-202212	Reaction	Recruitment of PLC-gamma1 to LAT	R-HSA-1280218	1
+R-HSA-202214	Reaction	Dephosphorylation of Lck-pY505 by CD45	R-HSA-1280218	5
+R-HSA-202216	Reaction	Phosphorylation of SLP-76	R-HSA-1280218	1
+R-HSA-202222	Reaction	Phosphorylation of PKC theta	R-HSA-1280218	2
+R-HSA-202233	Reaction	Inactivation of Lck by Csk	R-HSA-1280218	2
+R-HSA-202237	Reaction	Hydrolysis of PIP3 to PI(3,4)P2	R-HSA-1280218	2
+R-HSA-202241	Reaction	Recruitment of SLP-76 to Gads	R-HSA-1280218	1
+R-HSA-202245	Reaction	Phosphorylation of TBSMs in LAT	R-HSA-1280218	3
+R-HSA-202248	Reaction	Phosphorylation of PLC-gamma1	R-HSA-1280218	1
+R-HSA-202291	Reaction	Activation of Lck	R-HSA-1280218	1
+R-HSA-202307	Reaction	Change of PKC theta conformation	R-HSA-1280218	2
+R-HSA-202325	Reaction	Recruitment of Gads to LAT	R-HSA-1280218	1
+R-HSA-202328	Reaction	Translocation of PKC theta to plasma membrane	R-HSA-1280218|R-HSA-168249	4
+R-HSA-202331	Reaction	Recruitment of PLC-gamma1 to SLP-76	R-HSA-1280218	2
+R-HSA-202344	Reaction	Recruitment of ZAP-70 to phosphorylated ITAMs	R-HSA-1280218	3
+R-HSA-202354	Reaction	Translocation of PLC-gamma1 to PIP2	R-HSA-1280218	1
+R-HSA-202365	Reaction	PI3K bound to TRAT1 phosphorylates PIP2 to PIP3	R-HSA-1280218	1
+R-HSA-202375	Reaction	Recruitment of ITK to SLP-76	R-HSA-1280218	1
+R-HSA-202394	Reaction	Translocation of CARMA1 to Plasma membrane	R-HSA-1280218	3
+R-HSA-202407	Reaction	PLC-gamma1 hydrolyses PIP2	R-HSA-1280218	1
+R-HSA-202437	Reaction	Phosphorylation of CARMA1	R-HSA-1280218	3
+R-HSA-202443	Reaction	Oligomerization of CARMA1	R-HSA-1280218	1
+R-HSA-202453	Reaction	Auto-ubiquitination of TRAF6	R-HSA-1280218	1
+R-HSA-202459	Reaction	Phosphorylation of Bcl10	R-HSA-1280218	1
+R-HSA-202466	Reaction	Interaction of Bcl10 to CARMA1	R-HSA-1280218	2
+R-HSA-202472	Reaction	Translocation of TRAF6 to CBM complex	R-HSA-1280218	1
+R-HSA-202478	Reaction	Interaction and oligomerization of MALT1 to Bcl10	R-HSA-1280218	1
+R-HSA-202489	Reaction	Oligomerization of Bcl10	R-HSA-1280218	1
+R-HSA-202500	Reaction	Activation of IKK complex	R-HSA-1280218	1
+R-HSA-202510	Reaction	Activation of TAK1-TAB2 complex	R-HSA-1280218	3
+R-HSA-202534	BlackBoxEvent	Ubiquitination of NEMO by TRAF6	R-HSA-1280218|R-HSA-168249	2
+R-HSA-202541	Reaction	p-S177,S181-IKKB:IKKA:pUb-NEMO phosphorylates IkB-alpha:NF-kB	R-HSA-1280218|R-HSA-168249	5
+R-HSA-2025882	BlackBoxEvent	Calcineurin dephosphorylates NFATC1,2,3	R-HSA-1280218	6
+R-HSA-2025890	Reaction	Calcineurin binds NFATC1,2,3	R-HSA-1280218	5
+R-HSA-2029268	Reaction	Phosphorylation and activation of PLCG	R-HSA-168249	3
+R-HSA-2029270	Reaction	Recruitment of PLCgamma to membrane	R-HSA-168249	2
+R-HSA-2029271	Reaction	PI3K phosphorylates PIP2 to PIP3	R-HSA-168249	3
+R-HSA-2029272	Reaction	Release of PLCG from FCGR	R-HSA-168249	1
+R-HSA-2029273	Reaction	PI3K binds to p-6Y-SYK	R-HSA-168249	2
+R-HSA-2029445	BlackBoxEvent	An unknown GEF exchanges GTP for GDP on CDC42:GDP	R-HSA-168249	2
+R-HSA-2029449	Reaction	Phosphorylation of SYK by Src kinases	R-HSA-168249	0
+R-HSA-2029451	Reaction	Activation of RAC1 by VAV	R-HSA-168249	1
+R-HSA-2029452	Reaction	Recruitment of SYK to phosphorylated ITAMs	R-HSA-168249	7
+R-HSA-2029453	Reaction	Phosphorylation of VAV	R-HSA-168249	1
+R-HSA-2029454	Reaction	Autophosphorylation of PAK1	R-HSA-168249	2
+R-HSA-2029455	Reaction	Cross-linking of FCGRIA with IgG-coated Ag	R-HSA-168249	5
+R-HSA-2029456	Reaction	RAC1 and CDC42 activate PAK1	R-HSA-168249	3
+R-HSA-2029457	Reaction	Cross-linking of FCGRIIIA with IgG-coated Ag	R-HSA-168249	2
+R-HSA-2029458	Reaction	Recruitment of VAV1 to p-6Y-SYK	R-HSA-168249	2
+R-HSA-2029459	BlackBoxEvent	Sequestering and phosphorylation Fc gamma receptors in the lipid rafts	R-HSA-168249	4
+R-HSA-2029460	Reaction	PAK1 phosphorylates LIMK1	R-HSA-168249	2
+R-HSA-2029465	Reaction	RAC1:GTP and PIP3 bind WAVE Regulatory Complex (WRC)	R-HSA-168249	2
+R-HSA-2029466	Reaction	(WASPs, WAVE):G-actin:ARP2/3 binds F-actin	R-HSA-168249	6
+R-HSA-2029467	Reaction	Activation of RAC1 by CRKII:DOCK180:ELMO	R-HSA-168249	1
+R-HSA-2029468	Reaction	Conversion of PA into DAG by PAP-1	R-HSA-168249	2
+R-HSA-2029469	Reaction	p-ERK phosphorylates WAVEs and ABI	R-HSA-168249	3
+R-HSA-2029471	Reaction	Hydrolysis of PC to PA by PLD	R-HSA-168249	3
+R-HSA-2029473	BlackBoxEvent	Branching and elongation of mother and daughter filaments	R-HSA-168249	2
+R-HSA-2029475	BlackBoxEvent	Production of AA by iPLA2 upon FCGR activation	R-HSA-168249	3
+R-HSA-2029476	BlackBoxEvent	Role of myosins in phagosome formation	R-HSA-168249	2
+R-HSA-2032396	Reaction	Dimerized phospho-IRF3 migrates to the nucleus	R-HSA-168249	1
+R-HSA-203774	Reaction	Interaction of Csk with PAG	R-HSA-1280218	2
+R-HSA-203797	Reaction	ERKs are inactivated by dual-specific phosphatases (DUSPs)	R-HSA-1280215|R-HSA-168249	1
+R-HSA-203979	Reaction	Coat Assembly	R-HSA-1280218	2
+R-HSA-2045911	Reaction	BCAP Signalosome phosphorylates PI(4,5)P2 forming PI(3,4,5)P3	R-HSA-1280218	3
+R-HSA-2076220	Reaction	CD19 Signalosome phosphorylates PI(4,5)P2 forming PI(3,4,5)P3	R-HSA-1280218	5
+R-HSA-2089927	Reaction	STIM1 binds TRPC1 forming STIM1:TRPC1 complex	R-HSA-1280218	10
+R-HSA-2089943	Reaction	TRPC1 translocates calcium from the extracellular region to the cytosol	R-HSA-1280218	4
+R-HSA-209061	BlackBoxEvent	Ubiquitinated and phosphorylated IKBA binds to and is degraded by the proteasome complex	R-HSA-1280215	6
+R-HSA-209063	Reaction	Beta-TrCP ubiquitinates NFKB p50:p65:phospho IKBA complex	R-HSA-1280215	5
+R-HSA-209087	Reaction	IKBA is phosphorylated by Phospho IKKB kinase	R-HSA-1280215	2
+R-HSA-209125	Reaction	SCF Beta-TrCP complex binds to NFKB p50:p65: phospho IKBA complex	R-HSA-1280215	6
+R-HSA-210271	Reaction	Interaction of DAP12 and MDL-1	R-HSA-168249	2
+R-HSA-210273	Reaction	Interaction of DAP12 and NKp44	R-HSA-168249	3
+R-HSA-210274	Reaction	SIRP beta binds TYROBP	R-HSA-168249	2
+R-HSA-210289	Reaction	Recruitment of SYK to p-DAP12	R-HSA-168249	3
+R-HSA-210292	Reaction	Interaction of DAP12 and TREM1	R-HSA-168249	3
+R-HSA-210295	Reaction	Interaction of DAP12 and NKG2D	R-HSA-168249	0
+R-HSA-210298	Reaction	Interaction of DAP12 and KIR3DS1	R-HSA-168249	3
+R-HSA-210300	Reaction	Interaction of DAP12 and TREM2	R-HSA-168249	1
+R-HSA-210309	Reaction	Interaction of DAP12 and KIR2DS2	R-HSA-168249	1
+R-HSA-2130151	Reaction	Dimerization of DAP12	R-HSA-168249	3
+R-HSA-2130194	Reaction	ABL phosphorylates WAVEs	R-HSA-168249	1
+R-HSA-2130336	Reaction	Initial proteolyis of Ii by aspartic proteases to lip22	R-HSA-1280218	2
+R-HSA-2130349	Reaction	Generation of CLIP from lip10	R-HSA-1280218	7
+R-HSA-2130378	BlackBoxEvent	Transport of MHC II:Ii complex to plasma membrane	R-HSA-1280218	4
+R-HSA-2130393	BlackBoxEvent	Transport of MHC II:Ii complex along Golgi to TGN	R-HSA-1280218	3
+R-HSA-2130478	Reaction	Interaction of invariant chain trimer and MHC II alpha beta dimer	R-HSA-1280218	7
+R-HSA-2130486	Reaction	Uncoating of clathrin-coated vesicles and fusion with endosomes	R-HSA-1280218	1
+R-HSA-2130500	BlackBoxEvent	Insertion of MHC II:Ii complex in to the plasma membrane	R-HSA-1280218	2
+R-HSA-2130504	Reaction	Cleavage of lip22 to lip10	R-HSA-1280218	4
+R-HSA-2130619	BlackBoxEvent	TGN-lysosomal vesicle coat assembly	R-HSA-1280218	8
+R-HSA-2130627	BlackBoxEvent	MHC class II antigen internalization	R-HSA-1280218	4
+R-HSA-2130640	Reaction	Recruitment of clathrin coated vesicle by Ii	R-HSA-1280218	3
+R-HSA-2130641	Reaction	Translocation of TGN-lysosome vesicle to lysosome	R-HSA-1280218	7
+R-HSA-2130706	Reaction	MHC class II antigen processing	R-HSA-1280218	5
+R-HSA-2130725	BlackBoxEvent	Internalization of MHC II:Ii clathrin coated vesicle	R-HSA-1280218	4
+R-HSA-2130731	Reaction	Formation of COPII vesicle	R-HSA-1280218	2
+R-HSA-213406	Reaction	Disassociation of PLC-gamma1 from LAT	R-HSA-1280218	1
+R-HSA-213407	Reaction	Disassociation of PLC-gamma1 from SLP-76	R-HSA-1280218	1
+R-HSA-2172123	Reaction	Interaction of SIGLEC14/15/16 and DAP12	R-HSA-168249	3
+R-HSA-2172126	Reaction	DAP12 interacts with NKG2C	R-HSA-168249	2
+R-HSA-2197690	Reaction	Detachment of WASP/WAVE	R-HSA-168249	2
+R-HSA-2197691	Reaction	WIP binds WASP,N-WASP, activating them	R-HSA-168249	7
+R-HSA-2197697	Reaction	Recruitment of CRKII:DOCK180:ELMO complex to FCGR	R-HSA-168249	1
+R-HSA-2197698	Reaction	Src phosphorylate WASP,N-WASP	R-HSA-168249	2
+R-HSA-2201293	Reaction	Endocytosis of TLR4:LY96:LPS:CD14	R-HSA-168249	5
+R-HSA-2201316	Reaction	Activated TLR2/4 interacts with MAL (TIRAP)	R-HSA-168249	4
+R-HSA-2201322	Reaction	TIRAP is phosphorylated by BTK	R-HSA-168249	4
+R-HSA-2201338	Reaction	TRAF3 binds TICAM1:activated TLR4 complex	R-HSA-168249	3
+R-HSA-2201341	Reaction	Endocytosis of TRAM (TICAM2)	R-HSA-168249	4
+R-HSA-2213017	BlackBoxEvent	Auto-ubiquitination of TRAF3	R-HSA-168249	1
+R-HSA-2213235	BlackBoxEvent	Trafficking of nonameric complex in the endocytic pathway	R-HSA-1280218	1
+R-HSA-2213236	Reaction	TGN-lysosome vesicle uncoating and release of nonameric complex to lysosome	R-HSA-1280218	2
+R-HSA-2213239	Reaction	Formation of MHC II alpha beta heterodimer	R-HSA-1280218	4
+R-HSA-2213240	Reaction	Reduction of disulphide bonds in MHC II antigens	R-HSA-1280218	2
+R-HSA-2213241	Reaction	Formation of nonameric complex	R-HSA-1280218	3
+R-HSA-2213243	Reaction	Fusion of COPII vesicle with Golgi complex	R-HSA-1280218	2
+R-HSA-2213244	Reaction	Loading of antigenic peptides	R-HSA-1280218	5
+R-HSA-2213246	Reaction	Disassociation of CLIP from MHC II	R-HSA-1280218	7
+R-HSA-2213248	BlackBoxEvent	Transport of antigen loaded MHC II molecules to surface	R-HSA-1280218	7
+R-HSA-2262775	Reaction	Dissociation of p-IRAK2:TRAF6 from the activated TLR:oligo-Myd88:TIRAP:p-IRAK4 complex	R-HSA-168249	2
+R-HSA-2262777	Reaction	TRAF6 binds to p-IRAK2  	R-HSA-168249	4
+R-HSA-2272668	Reaction	Interaction of DAP12 and KIR2DS5	R-HSA-168249	2
+R-HSA-2272753	Reaction	Interaction of DAP12 and KIR2DS4	R-HSA-168249	2
+R-HSA-2272795	Reaction	Interaction of DAP12 and KIR2DS1	R-HSA-168249	1
+R-HSA-2316429	Reaction	PIP3 recruits PDPK1 to the membrane	R-HSA-1280218	1
+R-HSA-2317314	Reaction	AKT binds PDPK1	R-HSA-1280218	2
+R-HSA-2317332	Reaction	PIP3 recruits AKT to the membrane	R-HSA-1280218	1
+R-HSA-2395412	Reaction	Phosphorylation of SYK	R-HSA-168249	2
+R-HSA-2395439	Reaction	Phosphorylation of DAP12	R-HSA-168249	0
+R-HSA-2395801	Reaction	Phosphorylation of LAT by p-SYK	R-HSA-168249	3
+R-HSA-2395992	Reaction	p-T,4S-IRF3 is dimerized	R-HSA-168249	3
+R-HSA-2396002	Reaction	TBK1 is phosphorylated within STING:TBK1:IRF3 complex	R-HSA-168249	4
+R-HSA-2396007	Reaction	IRF3 is phosphorylated by TBK1	R-HSA-168249	3
+R-HSA-2396009	BlackBoxEvent	STING binds c-di-GMP	R-HSA-168249	11
+R-HSA-2396561	Reaction	Recruitment of GADS:SLP-76 to p-5Y-LAT	R-HSA-168249	3
+R-HSA-2396594	Reaction	Phosphorylation of SLP-76 by p-SYK	R-HSA-168249	3
+R-HSA-2396599	Reaction	Recruitment of GRB2:SOS to p-5Y-LAT	R-HSA-168249	2
+R-HSA-2396606	Reaction	Recruitment of PLC-gamma to SLP-76 and p-5Y-LAT	R-HSA-168249	4
+R-HSA-2424476	Reaction	Activation of RAC1 by VAV2/3	R-HSA-168249	2
+R-HSA-2424477	Reaction	SOS mediated nucleotide exchange of RAS (SHC)	R-HSA-168249	1
+R-HSA-2424480	Reaction	PI3K phosphorylates PIP2 to PIP3	R-HSA-168249	2
+R-HSA-2424481	Reaction	Recruitment of VAV and BTK to p-SLP-76	R-HSA-168249	2
+R-HSA-2424482	Reaction	p85 regulatory unit of PI3K binds p-6Y-SYK	R-HSA-168249	2
+R-HSA-2424484	Reaction	Phosphorylation of BTK by p-SYK	R-HSA-168249	1
+R-HSA-2424485	Reaction	Release of p-PLCG1	R-HSA-168249	3
+R-HSA-2424486	Reaction	Phosphorylation and activation of VAV2/VAV3 by SYK	R-HSA-168249	1
+R-HSA-2424487	Reaction	Phosphorylation of PLC-gamma by p-BTK/p-SYK	R-HSA-168249	2
+R-HSA-2426566	Reaction	Interaction of DAP12 and CLM7	R-HSA-168249	1
+R-HSA-2426569	Reaction	Interaction of DAP12 and IREM2	R-HSA-168249	1
+R-HSA-2454192	BlackBoxEvent	Allergen dependent IgE bound FCERI aggregation	R-HSA-168249	3
+R-HSA-2454208	Reaction	Phosphorylation of beta and gamma subunits by LYN	R-HSA-168249	5
+R-HSA-2454239	Reaction	Phosphorylation of SYK	R-HSA-168249	0
+R-HSA-2454240	Reaction	Recruitment of SYK to p-FCERI gamma subunit	R-HSA-168249	3
+R-HSA-2530429	Reaction	Formation of soluble VTN:C5b-C9 	R-HSA-168249	3
+R-HSA-2530445	Reaction	CD59 inhibits MAC formation	R-HSA-168249	5
+R-HSA-2530453	Reaction	Vitronectin (VTN) binds to C5b:C6:C7	R-HSA-168249	3
+R-HSA-2559414	Reaction	Activated TLR2/4:TIRAP interacts with BTK	R-HSA-168249	3
+R-HSA-2559439	Reaction	CD14:LPS binds CR3	R-HSA-168249	4
+R-HSA-2559456	Reaction	TIRAP binds PIP2-rich regions in the plasma membrane	R-HSA-168249	4
+R-HSA-2559464	Reaction	TLR6/2 ligand associates with CD14 and CD36 within lipid rafts	R-HSA-168249	2
+R-HSA-2559468	Reaction	TLR1/2 ligand binds to CD14	R-HSA-168249	2
+R-HSA-2559568	Reaction	SARM binds TICAM1:TRAM:TLR4:LY96:LPS:CD14	R-HSA-168249	2
+R-HSA-2562541	Reaction	TLR4-induced ripoptosome assembly	R-HSA-168249	5
+R-HSA-2562564	Reaction	Caspase-8 processing within TLR4 complex	R-HSA-168249	6
+R-HSA-2569057	Reaction	RIP3 binds TRIF to mediate necroptosis	R-HSA-168249	4
+R-HSA-2730833	Reaction	Phosphorylation of TEC kinases by p-SYK	R-HSA-168249	4
+R-HSA-2730835	Reaction	Autophosphorylation of PKC-theta	R-HSA-168249	3
+R-HSA-2730836	Reaction	Interaction of BCL10:MALT1 with CARMA1 to form CBM complex	R-HSA-168249	1
+R-HSA-2730837	Reaction	Recruitment of GRB2:SOS to p-10Y-NTAL	R-HSA-168249	1
+R-HSA-2730840	Reaction	Activation of RAC1 by VAV	R-HSA-168249	2
+R-HSA-2730841	Reaction	Phosphorylation and activation of VAV	R-HSA-168249	4
+R-HSA-2730842	Reaction	PI3K associates with phosphorylated GAB2	R-HSA-168249	3
+R-HSA-2730843	Reaction	Phosphorylation of LAT by p-SYK	R-HSA-168249	3
+R-HSA-2730844	Reaction	Interaction of GRB2:SOS complex with p-SHC1	R-HSA-168249	3
+R-HSA-2730847	Reaction	Hydrolysis of PIP2 by PLCG	R-HSA-168249	1
+R-HSA-2730848	Reaction	Recruitment of GAB2 to PM and FCERI by binding to GRB2	R-HSA-168249	0
+R-HSA-2730849	BlackBoxEvent	Calcineurin binds and dephosphorylates NFAT	R-HSA-168249	6
+R-HSA-2730851	Reaction	Phosphorylation of SLP-76 by p-SYK	R-HSA-168249	4
+R-HSA-2730856	Reaction	Autophosphorylation of PAK	R-HSA-168249	2
+R-HSA-2730858	Reaction	Autophosphorylation of BTK/ITK	R-HSA-168249	4
+R-HSA-2730860	Reaction	Phosphorylation of GAB2 by SYK/FYN	R-HSA-168249	0
+R-HSA-2730861	Reaction	Recruitment of TAK1 kinase complex to oligo-K63-pUb-TRAF6	R-HSA-168249	3
+R-HSA-2730862	Reaction	Autophosphorylation of LYN kinase	R-HSA-168249	1
+R-HSA-2730863	Reaction	Phosphorylation of CARMA1 by PKC-theta	R-HSA-168249	3
+R-HSA-2730864	Reaction	Recruitment of TRAF6 to CBM complex by binding to MALT1	R-HSA-168249	2
+R-HSA-2730867	Reaction	Translocation of CaN:CaM:NFAT to nucleus	R-HSA-168249	1
+R-HSA-2730868	Reaction	Phosphorylation of MEK7 by MEKK1	R-HSA-168249	2
+R-HSA-2730870	Reaction	Phosphorylation of PIP2 to PIP3 by PI3K	R-HSA-168249	2
+R-HSA-2730871	Reaction	RasGRP interacts with DAG and Ca2+	R-HSA-168249	0
+R-HSA-2730872	Reaction	Activation of Calcineurin	R-HSA-168249	2
+R-HSA-2730876	Reaction	Phosphorylation of IKK-beta by TAK1	R-HSA-168249	5
+R-HSA-2730882	Reaction	Phosphorylation of PKC-theta	R-HSA-168249	2
+R-HSA-2730884	Reaction	Phosphorylation of NTAL by p-SYK/Lyn	R-HSA-168249	2
+R-HSA-2730885	Reaction	Recruitment of TEC kinases to p-SLP-76	R-HSA-168249	0
+R-HSA-2730886	Reaction	Phosphorylation of SHC by SYK kinase	R-HSA-168249	3
+R-HSA-2730887	Reaction	Autophosphorylation and activation of MEKK1	R-HSA-168249	0
+R-HSA-2730888	Reaction	Phosphorylation of PLC-gamma	R-HSA-168249	0
+R-HSA-2730889	Reaction	Recruitment of PAK to the membrane by binding active RAC1	R-HSA-168249	4
+R-HSA-2730892	Reaction	Recruitment of VAV to p-SLP-76	R-HSA-168249	3
+R-HSA-2730894	BlackBoxEvent	NFKB1:RELA translocates from the cytosol to the nucleus	R-HSA-1280215|R-HSA-1280218|R-HSA-168249	1
+R-HSA-2730896	Reaction	Phosphorylation of MEK4 by MEKK1	R-HSA-168249	2
+R-HSA-2730899	BlackBoxEvent	Oligomerization of BCL10 and MALT1	R-HSA-168249	2
+R-HSA-2730900	BlackBoxEvent	Activation of TAK1 complex bound to pUb-TRAF6	R-HSA-168249	4
+R-HSA-2730902	BlackBoxEvent	Oligomerization of p-CARMA1	R-HSA-168249	1
+R-HSA-2730903	BlackBoxEvent	Oligomerization of TRAF6	R-HSA-168249	1
+R-HSA-2730904	BlackBoxEvent	Auto-ubiquitination of TRAF6	R-HSA-168249	1
+R-HSA-2855047	Reaction	Hydrolysis of internal thioester in C4b	R-HSA-168249	1
+R-HSA-2855054	Reaction	Ficolin-2 binds to molecular patterns on the target cell surface 	R-HSA-168249	9
+R-HSA-2855077	Reaction	Ficolin-3 binds to molecular patterns on the target cell surface 	R-HSA-168249	7
+R-HSA-2855125	Reaction	Ficolin-1 binds to molecular patterns on the target cell surface	R-HSA-168249	8
+R-HSA-3134800	Reaction	STING dimerization	R-HSA-168249	2
+R-HSA-3134804	Reaction	STING ubiquitination by TRIM32 or TRIM56	R-HSA-168249	2
+R-HSA-3134821	Reaction	DNA-PK binds microbial dsDNA	R-HSA-168249	2
+R-HSA-3134822	Reaction	DDX41 binds viral dsDNA 	R-HSA-168249	3
+R-HSA-3134883	Reaction	Beta-catenin enhances association of IRF3 with CBP/p300 	R-HSA-168249	2
+R-HSA-3134896	Reaction	LRR FLII-interacting protein 1 binds dsDNA	R-HSA-168249	2
+R-HSA-3134901	Reaction	LRR FLII-interacting protein 1 associates with beta-catenin	R-HSA-168249	2
+R-HSA-3134904	Reaction	Phosphorylation of beta-catenin at Ser552	R-HSA-168249	2
+R-HSA-3134914	BlackBoxEvent	Beta-catenin migrates to the nucleus	R-HSA-168249	2
+R-HSA-3134946	Reaction	DDX41 ubiquitination by TRIM21	R-HSA-168249	2
+R-HSA-3134953	Reaction	DHX36 or DHX9 binds MyD88	R-HSA-168249	1
+R-HSA-3134954	Reaction	DHX9 binds DNA	R-HSA-168249	1
+R-HSA-3134962	Reaction	DHX36 binds DNA	R-HSA-168249	1
+R-HSA-3204303	Reaction	MRE11 binds cytosolic DNA	R-HSA-168249	1
+R-HSA-3244605	Reaction	TREX1 binds retroviral-derived DNA	R-HSA-168249	2
+R-HSA-3244614	Reaction	cGAS produces cyclic GMP-AMP	R-HSA-168249	2
+R-HSA-3244643	BlackBoxEvent	STING binds cyclic GMP-AMP	R-HSA-168249	2
+R-HSA-3244647	Reaction	cGAS binds cytosolic DNA	R-HSA-168249	1
+R-HSA-3245943	BlackBoxEvent	Viral DNA cleavage by TREX1	R-HSA-168249	1
+R-HSA-3249370	Reaction	p-S407,Y641-STAT6 dimer migrates to the nucleus	R-HSA-168249	1
+R-HSA-3249371	Reaction	TBK1 phosphorylates STAT6 at Ser407	R-HSA-168249	1
+R-HSA-3249372	Reaction	p-S407,Y641-STAT6 is dimerized	R-HSA-168249	1
+R-HSA-3249378	Reaction	STING recruits TBK1 and STAT6	R-HSA-168249	1
+R-HSA-3249379	Reaction	p-S407-STAT6 is phosphorylated at Tyr641	R-HSA-168249	1
+R-HSA-3249386	Reaction	DTX4 ubiquitinates p-S172-TBK1 within NLRP4:DTX4:dsDNA:ZBP1:TBK1	R-HSA-168249	1
+R-HSA-3249390	Reaction	TBK1 is phosphorylated within STING:TBK1:STAT6 complex	R-HSA-168249	4
+R-HSA-3249392	Reaction	NLRP4 and DTX4 associate with p-S172-TBK1 within STING:TBK1:IRF3	R-HSA-168249	1
+R-HSA-3266557	Reaction	Factor I cleaves iC3b	R-HSA-168249	3
+R-HSA-354173	Reaction	Activation of Rap1 by cytosolic GEFs	R-HSA-1280218	4
+R-HSA-375395	Reaction	C5a receptor binds C5a anaphylatoxin	R-HSA-168249	1
+R-HSA-388808	Reaction	CD28 homodimer binds B7-2 monomer	R-HSA-1280218	2
+R-HSA-388809	Reaction	CTLA-4 binds B7-1/B7-2	R-HSA-1280218	3
+R-HSA-388811	Reaction	CD28 homodimer binds B7-1 homodimer	R-HSA-1280218	2
+R-HSA-388814	Reaction	Grb2 binds CD28	R-HSA-1280218	2
+R-HSA-388817	Reaction	ICOS binds ICOSL/B7-H2	R-HSA-1280218	2
+R-HSA-388828	Reaction	PD-1 binds B7DC and B7H1	R-HSA-1280218	1
+R-HSA-388829	Reaction	SHP2 phosphatase binds CTLA-4	R-HSA-1280218	2
+R-HSA-388830	Reaction	PI3K binds ICOS	R-HSA-1280218	1
+R-HSA-388831	Reaction	Phosphorylation of CD28	R-HSA-1280218	2
+R-HSA-388832	Reaction	PI3K binds CD28	R-HSA-1280218	2
+R-HSA-388833	Reaction	Phosphorylation of CTLA-4	R-HSA-1280218	3
+R-HSA-389156	Reaction	CSF1 dimer binds CSF1R or IL34	R-HSA-1280215	6
+R-HSA-389158	Reaction	CD28 bound PI3K phosphorylates PIP2 to PIP3	R-HSA-1280218	1
+R-HSA-389159	Reaction	CSF1R trans-autophosphorylates on multiple tyrosine and serine residues	R-HSA-1280215	2
+R-HSA-389348	Reaction	Activation of Rac1 by pVav1	R-HSA-1280218	2
+R-HSA-389350	Reaction	Activation of Cdc42 by pVav1	R-HSA-1280218	1
+R-HSA-389352	Reaction	Translocation of Vav1 to CD28	R-HSA-1280218	3
+R-HSA-389354	Reaction	Activation of Vav1	R-HSA-1280218	4
+R-HSA-389381	Reaction	Gads binds CD28	R-HSA-1280218	1
+R-HSA-389523	Reaction	BTLA interacts with HVEM	R-HSA-1280218	2
+R-HSA-389532	Reaction	PP2A binds CTLA4 dimer	R-HSA-1280218	2
+R-HSA-389756	Reaction	AKT interacts and phosphorylates Cot	R-HSA-1280218	1
+R-HSA-389758	Reaction	Dephosphorylation of CD3-zeta by PD-1 bound phosphatases	R-HSA-1280218	4
+R-HSA-389759	Reaction	Interaction of SHP-1 or SHP-2 with phospho PD-1	R-HSA-1280218	2
+R-HSA-389762	Reaction	Phosphorylation of PD-1	R-HSA-1280218	3
+R-HSA-389788	Reaction	Activation of PAKs by RAC1 and CDC42	R-HSA-1280218	7
+R-HSA-389919	Reaction	Grb2 binds pBTLA	R-HSA-1280218	2
+R-HSA-389941	Reaction	SHP-1 and SHP-2 bind pBTLA	R-HSA-1280218	2
+R-HSA-390329	Reaction	Dephosphorylation of AKT by PP2A	R-HSA-1280218	1
+R-HSA-392513	Reaction	Rap1 signal termination by Rap1GAPs	R-HSA-1280218	3
+R-HSA-392530	Reaction	p-S400-Cot phosphorylates NIK	R-HSA-1280218	1
+R-HSA-392834	Reaction	Activation of EPACs by cAMP	R-HSA-1280218	1
+R-HSA-392835	Reaction	Rap1 sequesters Raf1 to inhibit ERK cascade	R-HSA-1280218	2
+R-HSA-399950	Reaction	Phosphorylation of cofilin by LIMK-1	R-HSA-168249	0
+R-HSA-418436	Reaction	Nitric Oxide Synthase (NOS) produces Nitric Oxide (NO)	R-HSA-168249	1
+R-HSA-419644	BlackBoxEvent	Transphosphorylation of pLIMK1	R-HSA-168249	3
+R-HSA-419645	Reaction	Dimerization of LIMK1 by Hsp90	R-HSA-168249	2
+R-HSA-430135	Reaction	p-SLP-76 binds ADAP	R-HSA-1280218	2
+R-HSA-430180	Reaction	NCK recruits WASP	R-HSA-1280218	1
+R-HSA-430183	Reaction	NCK binds PAK	R-HSA-1280218	2
+R-HSA-430190	Reaction	p-SLP-76 binds NCK	R-HSA-1280218	1
+R-HSA-430201	Reaction	p-SLP-76:ADAP binds Ena/VASP	R-HSA-1280218	1
+R-HSA-434700	Reaction	STIM1 activation of CRAC	R-HSA-1280218	4
+R-HSA-434798	Reaction	CRAC translocates calcium from the extracellular region to the cytosol	R-HSA-1280218	0
+R-HSA-435171	Reaction	NRAMP1 transports divalent metal ions across phagosomal membranes of macrophages	R-HSA-168249	3
+R-HSA-442586	Reaction	Activation of WASP and N-WASP by CDC42	R-HSA-168249	6
+R-HSA-442592	Reaction	WASPs or WAVEs activate the ARP2/3 complex	R-HSA-168249	2
+R-HSA-444647	Reaction	C3a receptor binds anaphylatoxin C3a	R-HSA-168249	1
+R-HSA-445752	Reaction	Interleukin-1 receptor type 1: Interleukin 1 binds Interleukin-1 receptor accessory protein, membrane associated isoform	R-HSA-1280215	1
+R-HSA-445753	Reaction	IL1B,Myr82K-Myr83K-IL1A:IL1R1	R-HSA-1280215	2
+R-HSA-445757	Reaction	IL1 receptor antagonist protein binds Interleukin 1 receptors	R-HSA-1280215	2
+R-HSA-446130	Reaction	Interleukin-1 receptor type 2 binds Interleukin 1	R-HSA-1280215	2
+R-HSA-446634	Reaction	IRAK4 is activated by autophosphorylation	R-HSA-1280215	1
+R-HSA-446648	Reaction	IL1R1:IL1:IL1RAP:MYD88 homodimer binds IRAK4	R-HSA-1280215	2
+R-HSA-446684	BlackBoxEvent	IRAK2 is phosphorylated downstream of IRAK4 following IL1 receptor activation	R-HSA-1280215	1
+R-HSA-446692	Reaction	IRAK1 binds to MYD88 within the IL1R complex	R-HSA-1280215	2
+R-HSA-446694	Reaction	IRAK4 phosphorylates IRAK1	R-HSA-1280215	1
+R-HSA-446701	Reaction	IRAK4-activated IRAK1 autophosphorylates	R-HSA-1280215	1
+R-HSA-446862	Reaction	Hyperphosphorylated IRAK1 associates with TRAF6	R-HSA-1280215	1
+R-HSA-446868	Reaction	The Interleukin 1 receptor complex binds Tollip	R-HSA-1280215	1
+R-HSA-446870	Reaction	Polyubiquitinated TRAF6 binds the TAK1 complex	R-HSA-1280215	1
+R-HSA-446877	Reaction	TRAF6 is K63 poly-ubiquitinated	R-HSA-1280215	1
+R-HSA-446894	Reaction	TRAF6 binding leads to IRAK1:TRAF6 release	R-HSA-1280215	1
+R-HSA-447130	BlackBoxEvent	Interleukin-23 binds interleukin-23 receptor	R-HSA-1280215	1
+R-HSA-447219	BlackBoxEvent	IL17RA and IL17RB bind IL25 dimer	R-HSA-1280215	0
+R-HSA-447226	Reaction	Interleukin-12 binds Interleukin-12 receptor	R-HSA-1280215	5
+R-HSA-447246	BlackBoxEvent	IL17RA and IL17RC bind IL17A dimer,IL17F dimer,IL17A:IL17F	R-HSA-1280215	4
+R-HSA-447252	Reaction	IL12RB1:TYK2 binds IL12RB2:JAK2	R-HSA-1280215	1
+R-HSA-448421	BlackBoxEvent	Interleukin-27 translocates from the ER lumen to the extracellular region	R-HSA-1280215	1
+R-HSA-448427	Reaction	Interleukin-27 binds Interleukin-27 receptor	R-HSA-1280215	3
+R-HSA-448480	Reaction	IL22 binds IL22RA1:JAK1 receptor complex	R-HSA-1280215	4
+R-HSA-448591	Reaction	Interleukin-32 binds proteinase-3	R-HSA-1280215	1
+R-HSA-448603	Reaction	IL33:IL1RL1 binds IL1RAP-1	R-HSA-1280215	1
+R-HSA-448627	BlackBoxEvent	Interleukin-35 translocates from the ER lumen to the extracellular region	R-HSA-1280215	4
+R-HSA-448629	Reaction	IL33 binds IL1RL1	R-HSA-1280215	1
+R-HSA-448632	Reaction	IL34 dimerizes	R-HSA-1280215	1
+R-HSA-448660	BlackBoxEvent	IL31:IL31RA:JAK1 binds OSMR:JAK1	R-HSA-1280215	1
+R-HSA-448661	Reaction	IFNL1 binds IL10RB:TYK2 and IFNLR1:JAK1	R-HSA-1280215	3
+R-HSA-448673	Reaction	Formation of caspase-1 p10/p20 dimer	R-HSA-1280215	1
+R-HSA-448678	Reaction	CTSG cleaves CASP1(1-404)	R-HSA-1280215	1
+R-HSA-448702	Reaction	Caspase-1 active tetramer formation	R-HSA-1280215	1
+R-HSA-448703	Reaction	Interleukin-1 family precursors are cleaved by caspase-1	R-HSA-1280215	3
+R-HSA-448708	BlackBoxEvent	IL24 binds to IL22RA1:JAK1:IL20RB	R-HSA-1280215	1
+R-HSA-448728	BlackBoxEvent	IL19 binds IL20RA:JAK1:IL20RB	R-HSA-1280215	4
+R-HSA-448741	Reaction	IL22RA2 binds IL22	R-HSA-1280215	2
+R-HSA-448744	BlackBoxEvent	IL20RA binds IL20RB	R-HSA-1280215	2
+R-HSA-449058	BlackBoxEvent	Interleukin-1 family are secreted	R-HSA-1280215	1
+R-HSA-449073	Reaction	Caspase-3 cleaves pro-interleukin-16	R-HSA-1280215	1
+R-HSA-449077	BlackBoxEvent	Interleukin-16 is secreted	R-HSA-1280215	1
+R-HSA-449087	Reaction	CD4 binds Interleukin-16	R-HSA-1280215	2
+R-HSA-449115	BlackBoxEvent	IL15:IL15RA binds IL2RB:JAK1 and IL2RG:JAK3	R-HSA-1280215	2
+R-HSA-449117	Reaction	TXLNA (IL14) binds syntaxin1A	R-HSA-1280215	1
+R-HSA-449803	Reaction	IL10 dimer binds IL10RA:JAK1	R-HSA-1280215	1
+R-HSA-449811	Reaction	IL10 dimer:2xIL10RA1:JAK1 binds IL10RB:TYK2	R-HSA-1280215	2
+R-HSA-449818	Reaction	IL13 binds IL13RA2	R-HSA-1280215	1
+R-HSA-449829	Reaction	IL11 binds IL11RA	R-HSA-1280215	1
+R-HSA-449855	Reaction	IL10 dimerizes	R-HSA-1280215	2
+R-HSA-449958	Reaction	IL7:IL7R:JAK1 binds IL2RG:JAK3	R-HSA-1280215	2
+R-HSA-449976	Reaction	IL11:IL11RA binds IL6ST:JAK1,JAK2,(TYK2)	R-HSA-1280215	2
+R-HSA-449978	Reaction	IL7 binds IL7R:JAK1	R-HSA-1280215	1
+R-HSA-450027	Reaction	Interleukin-2 receptor alpha:IL2 binds Interleukin-2 receptor beta	R-HSA-1280215	2
+R-HSA-450031	Reaction	Interleukin-3 receptor alpha: Interleukin-3 binds IL3RB:JAK2	R-HSA-1280215	2
+R-HSA-450054	Reaction	Interleukin-2 receptor alpha binds interleukin-2	R-HSA-1280215	2
+R-HSA-450063	Reaction	Interleukin-2: IL2 receptor alpha:beta binds IL2 receptor gamma subunit	R-HSA-1280215	2
+R-HSA-450074	Reaction	Interleukin-3 receptor alpha subunit binds Interleukin-3	R-HSA-1280215	1
+R-HSA-450133	Reaction	IL1R1:IL1:IL1RAP binds MYD88 homodimer	R-HSA-1280215	2
+R-HSA-450173	Reaction	IRAK1 induces oligomerisation of TRAF6	R-HSA-1280215	1
+R-HSA-450187	BlackBoxEvent	TAK1 is activated within the TAK1 complex	R-HSA-1280215	1
+R-HSA-450222	Reaction	Active p38 MAPK phosphorylates MAPKAPK2 or 3	R-HSA-1280215|R-HSA-168249	7
+R-HSA-450257	Reaction	Nuclear export of human p38 MAPK mediated by its substrate MAPKAPK2 or 3	R-HSA-1280215|R-HSA-168249	2
+R-HSA-450259	BlackBoxEvent	Auto ubiqitination of TRAF6 bound to viral dsRNS:TLR3:TICAM1 complex	R-HSA-168249	1
+R-HSA-450292	Reaction	Formation of Activated Protein 1 (AP-1) complex. cFOS/c-JUN heterodimer. 	R-HSA-1280215|R-HSA-168249	2
+R-HSA-450296	Reaction	Phosphorylated MKK3/MKK6 migrates to nucleus	R-HSA-1280215|R-HSA-168249	2
+R-HSA-450325	Reaction	c-FOS activation by phospho ERK1/2	R-HSA-1280215|R-HSA-168249	2
+R-HSA-450333	Reaction	Activated human MKK3/MKK6 phosphorylates p38 MAPK complexed with MAPKAPK2 or MAPKAPK3	R-HSA-1280215|R-HSA-168249	2
+R-HSA-450337	Reaction	Activated TAK1 phosphorylates MKK4/MKK7	R-HSA-1280215|R-HSA-168249	3
+R-HSA-450346	Reaction	activated human TAK1 phosphorylates MKK3/MKK6	R-HSA-1280215|R-HSA-168249	4
+R-HSA-450348	Reaction	Activated human JNKs migrate to nucleoplasm	R-HSA-1280215|R-HSA-168249	3
+R-HSA-450358	Polymerisation	Activated TRAF6 synthesizes unanchored polyubiquitin chains upon TLR stimulation 	R-HSA-168249	1
+R-HSA-450690	Reaction	hp-IRAK1,hp-IRAK4 bind Pellino1,2,3	R-HSA-1280215	5
+R-HSA-450827	BlackBoxEvent	hp-IRAK1, hp-IRAK4 4 phosphorylate Pellino-1 and 2	R-HSA-1280215	2
+R-HSA-451418	Reaction	Pellino ubiquitinates IRAK1	R-HSA-1280215	1
+R-HSA-451561	Reaction	NEMO binds polyubiquitinated IRAK1	R-HSA-1280215	1
+R-HSA-451634	Reaction	NFKB p105, TPL2 (COT) and ABIN2 form a stable complex	R-HSA-1280215|R-HSA-168249	3
+R-HSA-451649	Reaction	TPL2 phosphorylates MEK1, SEK1	R-HSA-1280215|R-HSA-168249	0
+R-HSA-451895	Reaction	IL2RG binds JAK3	R-HSA-1280215	2
+R-HSA-451900	Reaction	IL2RB binds JAK1	R-HSA-1280215	1
+R-HSA-451942	Reaction	Within the IL-2R complex JAK3 phosphorylates JAK1	R-HSA-1280215	2
+R-HSA-452091	Reaction	Phosphorylation of IL2RB Y338 enables SHC recruitment	R-HSA-1280215	3
+R-HSA-452097	Reaction	Recruited STAT5 is phosphorylated	R-HSA-1280215	1
+R-HSA-452100	Reaction	SHC1 bound to IL2 receptor is phosphorylated	R-HSA-1280215	1
+R-HSA-452102	Reaction	p-STAT5 dimerizes	R-HSA-1280215	2
+R-HSA-452108	Reaction	Phosphorylation of IL2RB Y338, Y392 or Y510 enables STAT recruitment	R-HSA-1280215	2
+R-HSA-452122	Reaction	JAK1 phosphorylates Y338, Y392 and Y510 of IL2RB	R-HSA-1280215	1
+R-HSA-453104	BlackBoxEvent	Phosphorylated SHC1 recruits GRB2:GAB2	R-HSA-1280215	2
+R-HSA-453111	Reaction	Phosphorylated SHC recruits GRB2:SOS1	R-HSA-1280215	2
+R-HSA-507719	Reaction	p62:MEKK3 binds to TRAF6	R-HSA-1280215	1
+R-HSA-507937	BlackBoxEvent	STAT5 dimers translocate to the nucleus	R-HSA-1280215	2
+R-HSA-508247	Reaction	Gab2 binds the p85 subunit of Class 1A PI3 kinases	R-HSA-1280215	2
+R-HSA-508282	Reaction	SYK is a substrate for JAK1	R-HSA-1280215	1
+R-HSA-508292	Reaction	SYK binds IL2RB	R-HSA-1280215	1
+R-HSA-508451	BlackBoxEvent	PTK2B is phosphorylated	R-HSA-1280215	1
+R-HSA-508513	Reaction	PTK2B binds JAK3	R-HSA-1280215	1
+R-HSA-5223305	Reaction	ABCE1 binds RNASEL, inhibiting it	R-HSA-1280215	3
+R-HSA-5229273	Reaction	LCN2:2,5DHBA binds Fe3+	R-HSA-168249	3
+R-HSA-5340385	Reaction	HAVCR2 binds LGALS9	R-HSA-1280215	2
+R-HSA-5362486	Reaction	TANK binds K63-poly-Ub-TRAF3:TICAM1:activated TLR4 	R-HSA-168249	2
+R-HSA-5362500	BlackBoxEvent	TANK is ubiquitinated within TANK:K63polyUb-TRAF3:TRIF:activated TLR4	R-HSA-168249	2
+R-HSA-5432814	Reaction	SFTPA/SFTPD binds TLR2:TLR1	R-HSA-168249	4
+R-HSA-5432825	Reaction	HMGB1 binds TLR4:LY96	R-HSA-168249	1
+R-HSA-5432849	Reaction	S100A8:S100A9 binds TLR4:LY96	R-HSA-168249	3
+R-HSA-5432852	Reaction	SFTPA/SFTPD binds TLR4:LY96	R-HSA-168249	4
+R-HSA-5607720	Reaction	p100:RELB binds active NIK:p-IKKA dimer	R-HSA-1280215|R-HSA-168249	2
+R-HSA-5607721	Reaction	Activation of NIK	R-HSA-1280215|R-HSA-168249	2
+R-HSA-5607722	Reaction	Active NIK phosphorylates IKKA dimer	R-HSA-1280215|R-HSA-168249	3
+R-HSA-5607723	Reaction	SCF-beta-TRCP binds p-7S-p100 in active NIK:p-S176,180-IKKA dimer:p-7S-p100:RELB	R-HSA-1280215|R-HSA-168249	4
+R-HSA-5607724	BlackBoxEvent	26S proteasome processes K48PolyUb-K21,22-p-S32,36-IkBA:NF-kB complex to form NF-kB complex	R-HSA-1280218|R-HSA-168249	1
+R-HSA-5607725	BlackBoxEvent	SCF-beta-TRCP ubiquitinates p-7S-p100:RELB in active NIK:p-176,S180-IKKA dimer:p-7S-p100:SCF-beta-TRCP	R-HSA-1280215|R-HSA-168249	1
+R-HSA-5607726	Reaction	Active NIK:p-S176,180-IKKA dimer phosphorylates p100:RELB	R-HSA-1280215|R-HSA-168249	3
+R-HSA-5607728	BlackBoxEvent	beta-TRCP ubiquitinates IkB-alpha in p-S32,33-IkB-alpha:NF-kB complex	R-HSA-1280218|R-HSA-168249	4
+R-HSA-5607731	BlackBoxEvent	26S proteasome processes p-7S-p100:RELB to form p52:RELB	R-HSA-1280215|R-HSA-168249	1
+R-HSA-5607732	Reaction	K63polyUb-TAK1 autophosphorylates	R-HSA-168249	1
+R-HSA-5607733	Reaction	BCL10 binds CARD9	R-HSA-168249	1
+R-HSA-5607734	Reaction	PKC-delta translocates to plasma membrane	R-HSA-168249	3
+R-HSA-5607735	Reaction	p-Y753,Y759-PLCG2 hydrolyses PIP2	R-HSA-1280218|R-HSA-168249	1
+R-HSA-5607736	Polymerisation	MALT1 oligomerizes	R-HSA-168249	3
+R-HSA-5607737	Polymerisation	BCL10 oligomerizes	R-HSA-168249	1
+R-HSA-5607738	Reaction	SYK binds p-Y15-CLEC7A:1,3-beta-D-glucan	R-HSA-168249	0
+R-HSA-5607740	Reaction	PKC-delta phosphorylates CARD9	R-HSA-168249	1
+R-HSA-5607741	Reaction	p52:RELB translocates from cytosol to nucleus	R-HSA-1280215|R-HSA-168249	1
+R-HSA-5607742	Reaction	K63polyUb-p-3T,1S-TAK1 phosphorylates IKK-beta	R-HSA-168249	5
+R-HSA-5607744	Reaction	MALT1 binds BCL10	R-HSA-168249	2
+R-HSA-5607745	Reaction	1,3-beta-D-glucan:p-Y15-CLEC7A:SYK phosphorylates PLCG	R-HSA-168249	0
+R-HSA-5607746	Reaction	PKC-delta is activated	R-HSA-168249	2
+R-HSA-5607747	Reaction	TRAF6 binds MALT1 oligomers	R-HSA-168249	1
+R-HSA-5607750	Reaction	SRC kinase phosphorylates CLEC7A:1,3-beta-D-glucan	R-HSA-168249	5
+R-HSA-5607751	Polymerisation	TRAF6 oligomerizes	R-HSA-168249	1
+R-HSA-5607753	Polymerisation	CARD9 oligomerizes	R-HSA-168249	2
+R-HSA-5607755	Reaction	p-Y753,Y759-PLCG2 translocates from cytosol to plasma membrane	R-HSA-168249	2
+R-HSA-5607756	BlackBoxEvent	TRAF6 oligomer autoubiquitinates	R-HSA-168249	2
+R-HSA-5607757	BlackBoxEvent	K63polyUb-TRAF6 ubiquitinates TAK1	R-HSA-168249	2
+R-HSA-5607758	Reaction	CLEC7A binds 1,3-beta-D-glucan	R-HSA-168249	0
+R-HSA-5607759	Reaction	TRIKA2 binds K63polyUb-TRAF6 oligomer	R-HSA-168249	3
+R-HSA-5609665	Reaction	CHUK, IKBKB and IKBKG form IKK complex	R-HSA-1280215|R-HSA-168249	1
+R-HSA-5621347	Reaction	PLCG2 translocates from cytosol to plasma membrane	R-HSA-168249	2
+R-HSA-5621352	Reaction	CLEC6A binds alpha-mannan in fungal cell walls	R-HSA-168249	0
+R-HSA-5621353	Reaction	CLEC4D binds mycobacterial trehalose-6,6'-dimycolate (TDM)	R-HSA-168249	1
+R-HSA-5621354	Reaction	CLEC4E binds alpha-mannan and trehalose-6-6'-dimycolate	R-HSA-168249	1
+R-HSA-5621355	Reaction	LYN and FYN phosphorylate FCER1G in CLEC6A:FCERG and CLEC4E:FCERG	R-HSA-168249	3
+R-HSA-5621356	Reaction	PLCG1 binds p-6Y-SYK:p-Y65,Y76-FCER1G	R-HSA-168249	0
+R-HSA-5621363	Reaction	SYK phosphorylates PLCG2 in p-6Y-SYK:p-Y65,Y76-FCER1G:PLCG2	R-HSA-168249	2
+R-HSA-5621366	Reaction	SYK binds to p-Y65,Y76-FCER1G	R-HSA-168249	2
+R-HSA-5621367	Reaction	CLEC4A binds HIV and HCV glycoproteins	R-HSA-168249	1
+R-HSA-5621370	Reaction	SYK autophosphorylates	R-HSA-168249	2
+R-HSA-5621371	Reaction	CLEC4C binds HIV and HCV glycoproteins	R-HSA-168249	2
+R-HSA-5621571	Reaction	CD209 binds ICAM2	R-HSA-168249	1
+R-HSA-5621573	BlackBoxEvent	CD209 activate GTPase RAS	R-HSA-168249	1
+R-HSA-5621606	Reaction	CD209 binds ManLAM	R-HSA-168249	1
+R-HSA-5621615	Reaction	CD209 binds ICAM3	R-HSA-168249	1
+R-HSA-5624473	Reaction	Protein kinase A (PKA) and RPS6KA5 (MSK1) phosphorylates p65 (RELA) subunit	R-HSA-168249	5
+R-HSA-5624486	BlackBoxEvent	SFKs phosphorylates RAF1 on Y340,Y341	R-HSA-168249	2
+R-HSA-5624492	Reaction	PAK phosphorylates p21 RAF1 on S338	R-HSA-168249	3
+R-HSA-5624494	Reaction	RAF1 binds p21 RAS:GTP	R-HSA-168249	3
+R-HSA-5660622	BlackBoxEvent	IL1B gene is transcribed	R-HSA-168249	1
+R-HSA-5660660	Reaction	p300 acetylates RELA subunit	R-HSA-168249	2
+R-HSA-5660662	Reaction	ASC binds Caspase-8 complex	R-HSA-168249	2
+R-HSA-5660663	Reaction	Caspase-8 cleaves IL1B precursor	R-HSA-168249	2
+R-HSA-5660665	Reaction	Caspase-8 binds MALT	R-HSA-168249	1
+R-HSA-5660666	Reaction	CBP and p300 binds NF-kB complex	R-HSA-168249	1
+R-HSA-5660965	BlackBoxEvent	CCL17 and CCL22 genes are transcribed	R-HSA-168249	1
+R-HSA-5660980	Reaction	p-S276-RELA binds RELB	R-HSA-168249	1
+R-HSA-5668404	Reaction	TNFA binds TNFR2	R-HSA-1280215	2
+R-HSA-5668414	BlackBoxEvent	TRAF2 ubiquitinates cIAP1,2 in cIAP1,2:TRAF1:TRAF2:TRAF3:NIK	R-HSA-1280215	2
+R-HSA-5668417	Reaction	cIAP1,2:TRAF2:TRAF3:NIK complex binds TNFR2 trimer	R-HSA-1280215	5
+R-HSA-5668454	BlackBoxEvent	K63polyUb-cIAP1,2 ubiquitinates TRAF3	R-HSA-1280215	3
+R-HSA-5668467	Reaction	2xTNFR2 binds TNFA trimer:TNFR2	R-HSA-1280215	1
+R-HSA-5668481	BlackBoxEvent	Protesomal degradation of K48polyUb-TRAF3	R-HSA-1280215	2
+R-HSA-5668520	BlackBoxEvent	26Sproteasome degrades K48polyUb-NIK	R-HSA-1280215	2
+R-HSA-5668534	BlackBoxEvent	cIAP1,2 ubiquitinates NIK in cIAP1,2:TRAF2::TRAF3:NIK	R-HSA-1280215	2
+R-HSA-5668543	Reaction	TRAF3:NIK binds TRAF2:cIAP1/2	R-HSA-1280215	2
+R-HSA-5668545	Reaction	NIK autophosphorylates on T559	R-HSA-1280215	1
+R-HSA-5668789	Reaction	LA,TNFSF14 binds LTBR	R-HSA-1280215	0
+R-HSA-5669012	Reaction	EDA binds EDAR	R-HSA-1280215	4
+R-HSA-5669013	Reaction	EDA-3 binds EDA2R	R-HSA-1280215	2
+R-HSA-5669023	Reaction	TWEAK binds FN14	R-HSA-1280215	6
+R-HSA-5669024	Reaction	CD70 binds CD27	R-HSA-1280215	4
+R-HSA-5669035	Reaction	TNFSF11 binds TNFRSF11A, B	R-HSA-1280215	6
+R-HSA-5669097	Reaction	LTA trimer binds TNFRSF1A,1B,14	R-HSA-1280215	1
+R-HSA-5675656	Reaction	EDA:EDAR binds EDARADD	R-HSA-1280215	2
+R-HSA-5675947	Reaction	TNFSF18 binds TNFRSF18	R-HSA-1280215	1
+R-HSA-5675948	Reaction	TNFRSF6B binds TNFSF6,14,15	R-HSA-1280215	2
+R-HSA-5676589	Reaction	RANKL,sRANKL trimer binds RANK	R-HSA-1280215	2
+R-HSA-5676591	Reaction	2xLTBR binds LTBR:lymphotoxin,TNFSF14 trimer	R-HSA-1280215	1
+R-HSA-5676592	Reaction	2xRANK binds RANKL,sRANKL trimer:RANK	R-HSA-1280215	2
+R-HSA-5676593	Reaction	TRAF2:TRAF1:cIAP1,2:TRAF3:NIK regulatory complex binds LTBR	R-HSA-1280215	3
+R-HSA-5676595	Reaction	TRAFs bind RANK:RANKL	R-HSA-1280215	2
+R-HSA-5676596	Reaction	TRAF3 binds BAFFR:BAFF	R-HSA-1280215	2
+R-HSA-5676597	Reaction	TRAF2:TRAF1:cIAP1,2:TRAF3:NIK regulatory complex binds CD40	R-HSA-1280215	4
+R-HSA-5676598	Reaction	TRAF2:cIAP1/2 complex binds FN14:TWEAK	R-HSA-1280215	1
+R-HSA-5676599	Reaction	sBAFF trimer binds BAFFR	R-HSA-1280215	5
+R-HSA-5676607	Reaction	sBAFF,sAPRIL binds TACI,BCMA	R-HSA-1280215	3
+R-HSA-5678544	BlackBoxEvent	IL17RA:IL17RE binds IL17C dimer	R-HSA-1280215	3
+R-HSA-5684248	Reaction	SCF betaTrCP1,2 binds p-NFkB p105:TPL2:ABIN2	R-HSA-1280215|R-HSA-168249	3
+R-HSA-5684250	Reaction	SCF betaTrCP ubiquitinates NFKB p105 within p-S927, S932-NFkB p105:TPL2:ABIN2 	R-HSA-1280215|R-HSA-168249	2
+R-HSA-5684261	Reaction	MAP3K8 is phosphorylated	R-HSA-1280215|R-HSA-168249	2
+R-HSA-5684267	Reaction	IKBKB phosphorylates NFkB p105 within the NFkB p105:TPL2:ABIN2 complex	R-HSA-1280215|R-HSA-168249	1
+R-HSA-5684273	BlackBoxEvent	3xUb,p-S-NFkB p105:TPL2:ABIN2 dissociates due to degradation of p105	R-HSA-1280215|R-HSA-168249	3
+R-HSA-5684275	Reaction	IKBKB phosphorylates TPL2 (MAP3K8) at Ser400	R-HSA-1280215|R-HSA-168249	2
+R-HSA-5685600	Reaction	viral HA binds NCRI	R-HSA-1280218	2
+R-HSA-5685602	Reaction	NCR3LG1 binds NCR3	R-HSA-1280218	3
+R-HSA-5685603	Reaction	SAP and EAT2 binds SLAMF6	R-HSA-1280218	2
+R-HSA-5685604	Reaction	SLAMF6 binds SLAMF6	R-HSA-1280218	2
+R-HSA-5685605	Reaction	SLAMF7 binds SLAMF7	R-HSA-1280218	2
+R-HSA-5685606	Reaction	CLEC2D binds KLRB1	R-HSA-1280218	1
+R-HSA-5685607	Reaction	Sialic acid binds SIGLEC	R-HSA-1280218	3
+R-HSA-5685608	Reaction	CLEC2B binds KLRF1 dimer	R-HSA-1280218	3
+R-HSA-5686625	Reaction	LAIR1 binds collagen	R-HSA-1280218	2
+R-HSA-5690669	Polymerisation	CD22 binds itself to form homo-oligomers	R-HSA-1280218	1
+R-HSA-5690701	Reaction	SHP1 binds p-CD22	R-HSA-1280218	3
+R-HSA-5690702	Reaction	LYN phosphorylates CD22	R-HSA-1280218	3
+R-HSA-5690740	Reaction	CD22 binds B-cell receptor	R-HSA-1280218	4
+R-HSA-5692315	Reaction	OX40L binds OX40	R-HSA-1280215	6
+R-HSA-5693012	Reaction	TNFSF15 binds TNFRSF25	R-HSA-1280215	2
+R-HSA-5696356	Reaction	OSCAR binds collagen and SP-D	R-HSA-1280218	3
+R-HSA-5696357	Reaction	LAIR2 binds collagen	R-HSA-1280218	2
+R-HSA-5696358	Reaction	TREM,CD300 binds lipids	R-HSA-1280218	8
+R-HSA-5696482	Reaction	CTF1 binds LIFR:JAKs	R-HSA-1280215	3
+R-HSA-5696490	Reaction	CRLF1:CLCF1 binds CNTRF	R-HSA-1280215	2
+R-HSA-5696491	Reaction	CNTF binds CNTFR complex	R-HSA-1280215	2
+R-HSA-622310	Reaction	Activated NOD1 oligomerizes	R-HSA-168249	1
+R-HSA-622415	Reaction	RIP2 binds NEMO	R-HSA-168249	1
+R-HSA-622420	Reaction	NOD1 induced apoptosis is mediated by RIP2 and CARD8	R-HSA-168249	1
+R-HSA-6783524	Reaction	OSM,LIF,CTF1 receptor complex binds gp130	R-HSA-1280215	2
+R-HSA-6783530	Reaction	gp130:JAKs bind CNTFR	R-HSA-1280215	2
+R-HSA-6783552	Reaction	OSM binds LIFR:JAKs,OSMR:JAKs	R-HSA-1280215	3
+R-HSA-6783556	Reaction	LIFR:JAKs bind gp130:JAKs:CNTFR	R-HSA-1280215	4
+R-HSA-6783670	Reaction	CRLF1 binds CLCF1	R-HSA-1280215	2
+R-HSA-6783681	Reaction	LIF binds LIFR	R-HSA-1280215	2
+R-HSA-6784006	Reaction	STAT3 is phosphorylated by p-Y-JAK1,P-Y-TYK2	R-HSA-1280215	1
+R-HSA-6784160	BlackBoxEvent	IL10 negatively regulates extracellular inflammatory mediators	R-HSA-1280215	11
+R-HSA-6784189	Reaction	JAKs bind LIFR	R-HSA-1280215	2
+R-HSA-6784204	Reaction	JAKs bind OSMR	R-HSA-1280215	2
+R-HSA-6784319	BlackBoxEvent	JAK1,TYK2 phosphorylate JAK1,TYK2	R-HSA-1280215	1
+R-HSA-6784323	Reaction	IL10 dimer:2xp-Y-IL10RA:p-Y-JAK1:2xIL10RB:p-Y-TYK2 binds STAT3	R-HSA-1280215	1
+R-HSA-6784324	BlackBoxEvent	p-Y-JAK1,p-Y-TYK2 phosphorylate IL10RA	R-HSA-1280215	2
+R-HSA-6784763	BlackBoxEvent	p-Y705-STAT3 dimer translocates from cytosol to nucleoplasm	R-HSA-1280215	3
+R-HSA-6784765	BlackBoxEvent	p-Y705-STAT3 dimerizes	R-HSA-1280215	4
+R-HSA-6784791	Reaction	p-Y705-STAT3 dissociates from IL10 dimer:2xp-Y-IL10RA:p-Y-JAK1:2xIL10RB:p-Y-TYK2:p-Y705-STAT3	R-HSA-1280215	1
+R-HSA-6785047	BlackBoxEvent	IL10 positively regulates extracellular inflammatory mediators	R-HSA-1280215	9
+R-HSA-6785165	Reaction	p-STAT5A, p-STAT5B dissociate from IL7:p-Y449-IL7R:JAK1:IL2RG:p-JAK3:p-STAT5A,p-STAT5B	R-HSA-1280215	2
+R-HSA-6785762	Reaction	IL13RA1 binds TYK2	R-HSA-1280215	2
+R-HSA-6785821	Reaction	SOCS5,(SOCS1) bind IL4RA	R-HSA-1280215	2
+R-HSA-6785860	BlackBoxEvent	Expression of SOCS1	R-HSA-1280215	1
+R-HSA-6785895	BlackBoxEvent	Expression of IL4, IL13-upregulated extracellular proteins	R-HSA-1280215	2
+R-HSA-6785898	Reaction	IL4R binds JAK2	R-HSA-1280215	1
+R-HSA-6786050	BlackBoxEvent	IL4R, IL13RA, JAK2 and TYK2 are tyrosine phosphorylated	R-HSA-1280215	3
+R-HSA-6786058	BlackBoxEvent	JAK1 binds IL4R in IL4-bound IL4R1	R-HSA-1280215	2
+R-HSA-6786070	Reaction	IL4:IL4R:JAK2 binds IL13RA1:TYK2	R-HSA-1280215	1
+R-HSA-6786072	BlackBoxEvent	p-Y705-STAT3,p-Y641-STAT6 dissociate	R-HSA-1280215	1
+R-HSA-6786092	Reaction	IL4:IL4R:JAK2 binds IL2RG:JAK3	R-HSA-1280215	1
+R-HSA-6786095	Reaction	JAK1 phosphorylates STAT3,STAT6	R-HSA-1280215	1
+R-HSA-6786096	BlackBoxEvent	IL4R, IL2RG, JAK1 in IL4-bound IL4R1:JAK1 are phosphorylated	R-HSA-1280215	1
+R-HSA-6786097	BlackBoxEvent	p-Y705-STAT3, p-Y641-STAT6 dimerise	R-HSA-1280215	1
+R-HSA-6786101	Reaction	IL4 binds IL4R:JAK2	R-HSA-1280215	3
+R-HSA-6786110	BlackBoxEvent	JAK1 binds IL4R in IL13-bound IL13R type II	R-HSA-1280215	1
+R-HSA-6786114	Reaction	IL13:IL13RA:TYK2 binds IL4R:JAK2	R-HSA-1280215	1
+R-HSA-6786118	Reaction	IL13 binds IL13RA:TYK2	R-HSA-1280215	1
+R-HSA-6786124	Reaction	STAT3,STAT6 bind p-Y-IL4R	R-HSA-1280215	5
+R-HSA-6786293	BlackBoxEvent	p-Y705-STAT3 dimer, p-Y641-STAT6 dimer translocate to nucleus	R-HSA-1280215	1
+R-HSA-6786789	Reaction	FLT3LG dimer binds FLT3	R-HSA-1280215	1
+R-HSA-6787737	Reaction	CSF3R binds CSF3 dimer	R-HSA-1280215	2
+R-HSA-6787820	Reaction	IL34 dimer binds CSF1R	R-HSA-1280215	1
+R-HSA-6788346	BlackBoxEvent	Expression of IL13-upregulated plasma membrane proteins	R-HSA-1280215	3
+R-HSA-6788571	Reaction	STAT1,STAT3,STAT6 bind IL13:IL13R type II	R-HSA-1280215	2
+R-HSA-6788582	Reaction	STAT1,STAT3,STAT6 phosphorylation	R-HSA-1280215	1
+R-HSA-6788622	BlackBoxEvent	p-Y-STATs dimerize	R-HSA-1280215	2
+R-HSA-6788623	BlackBoxEvent	p-Y-STATs translocate to nucleus	R-HSA-1280215	1
+R-HSA-6788628	BlackBoxEvent	p-Y-STATs dissociate	R-HSA-1280215	1
+R-HSA-6788974	Reaction	Hypochlorous acid and nitrite react to nitryl chloride (NO2Cl)	R-HSA-168249	2
+R-HSA-6788975	Reaction	Superoxide anion dismutates to H2O2	R-HSA-168249	3
+R-HSA-6788999	BlackBoxEvent	HV1-mediated H+ transfer	R-HSA-168249	4
+R-HSA-6789031	Reaction	Membrane-bound myeloperoxidase (MPO) produces hypochlorous acid (HOCl)	R-HSA-168249	2
+R-HSA-6789042	Reaction	Hydroxyl-initiated lipid peroxidation	R-HSA-168249	2
+R-HSA-6789072	Reaction	PGLYRP1 binds bacterial peptidoglycan	R-HSA-168249	2
+R-HSA-6789077	BlackBoxEvent	Hydrogen peroxide enters the bacterium	R-HSA-168249	2
+R-HSA-6789092	Reaction	NOX2 generates superoxide anion from oxygen	R-HSA-168249	2
+R-HSA-6789109	Reaction	Superoxide anion reacts with Fe-S cluster	R-HSA-168249	0
+R-HSA-6789114	Reaction	Hydroxyl radical reacts with the base and sugar moiety of DNA	R-HSA-168249	2
+R-HSA-6789126	Reaction	Myeloperoxidase (MPO) produces hypochlorous acid (HOCl)	R-HSA-168249	5
+R-HSA-6789136	BlackBoxEvent	Myeloperoxidase (MPO) binds to the bacterial cell surface	R-HSA-168249	4
+R-HSA-6789160	Reaction	Hydrogen peroxide and Fe2+ react to hydroxyl, hydroxide and Fe3+	R-HSA-168249	1
+R-HSA-6789185	Reaction	Chloride ion and N-acyl group react to chloramide	R-HSA-168249	2
+R-HSA-6789208	BlackBoxEvent	HOCl-induced glycosaminoglycan fragmentation	R-HSA-168249	2
+R-HSA-6789218	Reaction	Hypochlorous acid (HOCl) reacts with unsaturated lipid to form lipid chlorohydrins	R-HSA-168249	1
+R-HSA-6789325	BlackBoxEvent	Expression of IL13-downregulated extracellular proteins	R-HSA-1280215	1
+R-HSA-6789524	BlackBoxEvent	Expression of IL4,IL13-downregulated extracellular genes	R-HSA-1280215	1
+R-HSA-6789615	BlackBoxEvent	Expression of STAT3-upregulated extracellular proteins	R-HSA-1280215	19
+R-HSA-6789960	BlackBoxEvent	Expression of NDN,TP53	R-HSA-1280215	2
+R-HSA-6790022	BlackBoxEvent	Expression of STAT3-upregulated plasma membrane proteins	R-HSA-1280215	7
+R-HSA-6790025	BlackBoxEvent	Expression of BCL2, BCL2L1	R-HSA-1280215	3
+R-HSA-6790029	BlackBoxEvent	Expression of PTGS2	R-HSA-1280215	2
+R-HSA-6790036	BlackBoxEvent	Expression of STAT3-upregulated nuclear proteins	R-HSA-1280215	19
+R-HSA-6790038	BlackBoxEvent	Expression of HSP90B1	R-HSA-1280215	2
+R-HSA-6790041	BlackBoxEvent	Expression of STAT3-upregulated cytosolic proteins	R-HSA-1280215	10
+R-HSA-6790087	BlackBoxEvent	HVEM induses BTLA phosphorylation	R-HSA-1280218	0
+R-HSA-6793275	Reaction	CMVPP65 binds NCR3	R-HSA-1280218	3
+R-HSA-6793958	BlackBoxEvent	Expression of STAT6-upregulated plasma membrane proteins	R-HSA-1280215	5
+R-HSA-6793975	BlackBoxEvent	Expression of GATA3	R-HSA-1280215	2
+R-HSA-6793978	BlackBoxEvent	Expression of STAT6-upregulated extracellular proteins	R-HSA-1280215	4
+R-HSA-6797245	BlackBoxEvent	Expression of FASLG	R-HSA-1280215	1
+R-HSA-6797267	BlackBoxEvent	Expression of CD36	R-HSA-1280215	1
+R-HSA-6797268	BlackBoxEvent	Expression of HMOX1	R-HSA-1280215	1
+R-HSA-6797269	BlackBoxEvent	Expression of HSPA8, ALOX15	R-HSA-1280215	2
+R-HSA-6797271	BlackBoxEvent	Expression of MAOA	R-HSA-1280215	1
+R-HSA-6797293	BlackBoxEvent	Expression of IL18, ALOX5	R-HSA-1280215	1
+R-HSA-6798474	Reaction	S100A8:S100A9 binds Zn2+	R-HSA-168249	1
+R-HSA-6798489	Reaction	S100A7 or S100A7A binds Zn2+	R-HSA-168249	3
+R-HSA-6798528	Reaction	S100A8:S100A9 binds Mn2+	R-HSA-168249	3
+R-HSA-6798739	Reaction	Exocytosis of azurophil granule membrane proteins	R-HSA-168249	1
+R-HSA-6798743	Reaction	Exocytosis of secretory granule membrane proteins	R-HSA-168249	1
+R-HSA-6798745	Reaction	Exocytosis of tertiary granule lumen proteins	R-HSA-168249	1
+R-HSA-6798747	Reaction	Exocytosis of tertiary granule membrane proteins	R-HSA-168249	1
+R-HSA-6798748	Reaction	Exocytosis of secretory granule lumen proteins	R-HSA-168249	1
+R-HSA-6798749	Reaction	Exocytosis of specific granule lumen proteins	R-HSA-168249	1
+R-HSA-6798751	Reaction	Exocytosis of azurophil granule lumen proteins	R-HSA-168249	1
+R-HSA-6799350	Reaction	Exocytosis of specific granule membrane proteins	R-HSA-168249	1
+R-HSA-6799959	Reaction	PGLYRP3,4 binds bacterial peptidoglycan	R-HSA-168249	4
+R-HSA-6799977	BlackBoxEvent	PGLYRP2 hydrolyzes bacterial peptidoglycan	R-HSA-168249	2
+R-HSA-6799981	Reaction	PGLYRP2 binds bacterial peptidoglycan	R-HSA-168249	3
+R-HSA-6800426	Reaction	Exocytosis of ficolin-rich granule membrane proteins	R-HSA-168249	1
+R-HSA-6800434	Reaction	Exocytosis of ficolin-rich granule lumen proteins	R-HSA-168249	1
+R-HSA-6801687	BlackBoxEvent	PRTN3 cleaves CAMP(31-170) to generate CAMP(134-170)	R-HSA-168249	1
+R-HSA-6801762	Reaction	REG3A oligomerize to form a pore complex	R-HSA-168249	1
+R-HSA-6801766	BlackBoxEvent	Trypsin cleaves REG3A or REG3G to generate REG3A,G(38-175)	R-HSA-168249	2
+R-HSA-6801776	Reaction	REG3A binds bacterial phospholipids	R-HSA-168249	1
+R-HSA-6801808	Reaction	REG3A,REG3G binds bacterial peptidoglycan	R-HSA-168249	2
+R-HSA-6802999	BlackBoxEvent	DCD is processed into DCD(63-110)	R-HSA-168249	3
+R-HSA-6803047	Reaction	DCD peptide binds bacterial membrane phospholipids	R-HSA-168249	4
+R-HSA-6803060	BlackBoxEvent	DCD(63-110) is processed to DCD(63-109)	R-HSA-168249	3
+R-HSA-6803063	Reaction	RNASEs bind bacterial LPS, PGN	R-HSA-168249	7
+R-HSA-6803104	Reaction	DCD forms oligomeric complex	R-HSA-168249	3
+R-HSA-6803545	Reaction	ATP7A transports cytosolic Cu2+ to phagosomal lumen	R-HSA-168249	3
+R-HSA-6803978	Reaction	S-nitrosylation of cysteine residues in proteins by N2O3	R-HSA-168249	3
+R-HSA-6803988	BlackBoxEvent	N2O3 enters bacteria	R-HSA-168249	4
+R-HSA-6803989	Reaction	Nitric oxide and O2 react to NO2	R-HSA-168249	1
+R-HSA-6803998	Reaction	Nitrite ion and HNO2 form a conjugated acid-base pair	R-HSA-168249	2
+R-HSA-6803999	Reaction	HNO2 produces N2O3	R-HSA-168249	2
+R-HSA-6804006	Reaction	NO and NO2 react to N2O3	R-HSA-168249	2
+R-HSA-6804035	BlackBoxEvent	N2O3 diffuses to phagosome	R-HSA-168249	4
+R-HSA-6804099	Reaction	HMGB1 binds LTP	R-HSA-168249	1
+R-HSA-6804100	Reaction	HMGB1 binds LPS	R-HSA-168249	3
+R-HSA-6804527	Reaction	INTL1 binds bacterial glycans	R-HSA-168249	2
+R-HSA-6805943	Reaction	S100A1 binds TLR4:LY96	R-HSA-168249	2
+R-HSA-6805981	BlackBoxEvent	HMGB1 release from cells	R-HSA-168249	4
+R-HSA-6806732	Reaction	GNLY binds the bacterial cell surface	R-HSA-168249	2
+R-HSA-6807144	Reaction	HTN1,HTN3 or HTN5 binds the bacterial anionic surface 	R-HSA-168249	3
+R-HSA-6807565	BlackBoxEvent	GNLY is transferred to the phagosome	R-HSA-168249	1
+R-HSA-6807578	Reaction	GNLY binds the bacterial cell surface in the phagosome	R-HSA-168249	2
+R-HSA-6807581	Reaction	HTN5, (HTN1, HTN3) binds fungal SSA1/SSA2	R-HSA-168249	2
+R-HSA-6807585	Reaction	BPI binds LPS on the bacterial surface	R-HSA-168249	3
+R-HSA-6808566	Reaction	CHGA-derived peptide binds the bacterial cell surface	R-HSA-168249	2
+R-HSA-6809140	BlackBoxEvent	IL35 binds IL-12RB2:IL6ST receptor	R-HSA-1280215	2
+R-HSA-6809521	Reaction	BPIF binds bacteria	R-HSA-168249	3
+R-HSA-6810643	Reaction	EPPIN protein complex binds bacteria	R-HSA-168249	2
+R-HSA-6810724	Reaction	PI3 binds the bacterial surface	R-HSA-168249	3
+R-HSA-6813626	Reaction	LEAP2 binds bacteria	R-HSA-168249	2
+R-HSA-6813659	Reaction	ELANE, CTSG or PRTN3 binds bacteria	R-HSA-168249	3
+R-HSA-688136	Reaction	TNFAIP3 (A20) deubiquitinates RIP2	R-HSA-168249	1
+R-HSA-688137	Reaction	RIP2 is K63 polyubiquitinated	R-HSA-168249	1
+R-HSA-688985	Reaction	K63 polyubiquitinated RIP2 associates with the TAK1 complex	R-HSA-168249	1
+R-HSA-706479	BlackBoxEvent	TAK1 is activated	R-HSA-168249	3
+R-HSA-708349	Reaction	Activated NOD2 oligomerizes	R-HSA-168249	1
+R-HSA-727819	Reaction	TAK1 phosphorylates MKK6	R-HSA-1280215|R-HSA-168249	1
+R-HSA-741386	Reaction	RIP2 induces K63-linked ubiquitination of NEMO	R-HSA-168249	1
+R-HSA-741395	Reaction	CARD9 binds RIP2 (and NOD2)	R-HSA-168249	0
+R-HSA-741411	Reaction	CYLD deubiquitinates NEMO	R-HSA-168249	2
+R-HSA-74448	Reaction	Calcium binds calmodulin	R-HSA-1280218|R-HSA-168249	0
+R-HSA-844438	Polymerisation	NLRP1 oligomerizes	R-HSA-168249	1
+R-HSA-844440	BlackBoxEvent	NLRP3 activation by elicitor proteins	R-HSA-168249	1
+R-HSA-844447	BlackBoxEvent	NLRP1 senses MDP	R-HSA-168249	1
+R-HSA-844610	Reaction	NLRP3 recruits PYCARD (ASC) via a PYD-PYD interaction	R-HSA-168249	2
+R-HSA-844612	Reaction	PYCARD recruits procaspase-1 via CARD	R-HSA-168249	2
+R-HSA-844617	Reaction	IPAF binds procaspase-1	R-HSA-168249	1
+R-HSA-844618	Reaction	dsDNA:AIM2:ASC cluster binds procaspase-1	R-HSA-168249	0
+R-HSA-844619	Reaction	AIM2 binds dsDNA	R-HSA-168249	3
+R-HSA-844620	Reaction	dsDNA:AIM2 clusters bind ASC	R-HSA-168249	0
+R-HSA-847070	Reaction	Phosphorylated TAK1 dissociates from the TLR3 receptor complex	R-HSA-168249	2
+R-HSA-873917	BlackBoxEvent	Translocation of STAT1 dimer to nucleus	R-HSA-1280215	3
+R-HSA-873918	Reaction	Transphosphorylation of JAK1	R-HSA-1280215	1
+R-HSA-873919	Reaction	Phosphorylation of JAK2	R-HSA-1280215	4
+R-HSA-873921	Reaction	Binding of STAT1 to p-IFNGR1	R-HSA-1280215	3
+R-HSA-873922	Reaction	Phosphorylation of STAT1 by JAK kinases	R-HSA-1280215	4
+R-HSA-873924	Reaction	Phosphorylation of IFNGR1 by JAK kinases	R-HSA-1280215	2
+R-HSA-873926	Reaction	IFNG dimer binds IFNGR	R-HSA-1280215	8
+R-HSA-873927	Reaction	Release of STAT1 dimer from active receptor unit	R-HSA-1280215	3
+R-HSA-873951	Reaction	SGT1:HSP90 binds inactive NLRP3	R-HSA-168249	2
+R-HSA-874079	Polymerisation	AIM2 oligomerizes	R-HSA-168249	0
+R-HSA-874084	BlackBoxEvent	IPAF is activated	R-HSA-168249	0
+R-HSA-874087	Reaction	SGT1 binds HSP90	R-HSA-168249	1
+R-HSA-877158	Reaction	P2X7 forms oligomeric non-selective cation channels	R-HSA-168249	0
+R-HSA-877178	Reaction	ATP binds to P2X7	R-HSA-168249	0
+R-HSA-877187	Reaction	P2X7 mediates loss of intracellular K+	R-HSA-168249	2
+R-HSA-877198	BlackBoxEvent	P2X7 mediates membrane pores that include pannexin-1	R-HSA-168249	4
+R-HSA-877269	Reaction	SOCS-1 and SOCS-3 binds to p-JAK2	R-HSA-1280215	2
+R-HSA-877281	Reaction	PIAS1 binds p-STAT1 dimer	R-HSA-1280215	3
+R-HSA-877308	Reaction	Dephosphorylation of JAKs by PTPs	R-HSA-1280215	0
+R-HSA-877361	Reaction	Pyrin binds ASC	R-HSA-168249	2
+R-HSA-879201	Reaction	Bcl-2 and Bcl-XL bind NLRP1	R-HSA-168249	1
+R-HSA-879221	Reaction	PSTPIP1 binds Pyrin	R-HSA-168249	1
+R-HSA-879222	Reaction	MDP:NLRP1 binds ATP	R-HSA-168249	1
+R-HSA-879358	Reaction	AGER-1,2,3 bind AGEs	R-HSA-168249	2
+R-HSA-879362	Reaction	AGER binds ERK1/2	R-HSA-168249	1
+R-HSA-879377	Reaction	The TRTK-12 fragment of F-actin capping protein alpha binds the AGER ligand S100B	R-HSA-168249	1
+R-HSA-879411	Reaction	Advanced glycosylation end product-specific receptor (AGER/RAGE) is a multiligand receptor	R-HSA-168249	1
+R-HSA-879907	Reaction	Tyrosine kinases phosphorylate the receptor	R-HSA-1280215	3
+R-HSA-879909	Reaction	Activation of STAT5a/b by JAK2	R-HSA-1280215	1
+R-HSA-879910	Reaction	JAK2 is phosphorylated, activated	R-HSA-1280215	2
+R-HSA-879914	Reaction	IL3 stimulation induces Vav binding to Tec kinase	R-HSA-1280215	2
+R-HSA-879917	Reaction	CBL, GRB2, FYN and PI3K p85 subunit are constitutively associated	R-HSA-1280215	4
+R-HSA-879925	Reaction	SHC1 bound to the common beta chain becomes tyrosine phosphorylated	R-HSA-1280215	3
+R-HSA-879930	Reaction	STAT5 is recruited by JAK2	R-HSA-1280215	1
+R-HSA-879934	Reaction	Recruitment of SHC1 is mediated by Y593 of the common beta chain	R-HSA-1280215	2
+R-HSA-879937	Reaction	The common beta chain IL3RB binds JAK2	R-HSA-1280215	0
+R-HSA-879942	BlackBoxEvent	The receptor is activated	R-HSA-1280215	2
+R-HSA-8848314	Reaction	IL36:IL1RL2 binds IL1RAP-1	R-HSA-1280215	1
+R-HSA-8848316	Reaction	IL36 binds IL1RL2	R-HSA-1280215	3
+R-HSA-8848335	Reaction	IL37 binds  IL18R1	R-HSA-1280215	3
+R-HSA-8848370	Reaction	IL18 binds IL18R1	R-HSA-1280215	1
+R-HSA-8848392	Reaction	IL18BP binds IL18	R-HSA-1280215	1
+R-HSA-8848395	Reaction	IL18:IL18R1 binds IL18RAP	R-HSA-1280215	1
+R-HSA-8850326	Reaction	TCR binds self-lipid-based antigen via CD1	R-HSA-1280218	4
+R-HSA-8850356	Reaction	TCR binds microbial lipid-based antigen via CD1	R-HSA-1280218	5
+R-HSA-8851018	Reaction	BTN2A1 binds DC-SIGN	R-HSA-1280218	1
+R-HSA-8851038	Reaction	BTN3A1 binds prenylated phosphoantigens	R-HSA-1280218	2
+R-HSA-8851044	Reaction	BTN1A1 binds xanthine oxidoreductase (XDH)	R-HSA-1280218	2
+R-HSA-8851436	Reaction	CFHR dimers bind C3b	R-HSA-168249	1
+R-HSA-8851979	Reaction	BTNL9 binds immune cell surfaces	R-HSA-1280218	1
+R-HSA-8851988	Reaction	BTN2A2 binds T cell surface	R-HSA-1280218	1
+R-HSA-8852010	Reaction	BTNL2 binds activated T cells surface	R-HSA-1280218	1
+R-HSA-8852013	Reaction	BTNL8 binds resting T cell surface	R-HSA-1280218	1
+R-HSA-8852200	Reaction	Inactivation of LCK by PTPN22	R-HSA-1280218	2
+R-HSA-8852266	Reaction	C1-Inh binds Antigen: antibody: C1 complex activated C1r, C1s	R-HSA-168249	1
+R-HSA-8852481	Reaction	Antigen:IgG:C1Q:2xActivated C1R:SERPING1:2xActivated C1S:SERPING1 dissociates	R-HSA-168249	1
+R-HSA-8852509	Reaction	CL-LK binds carbohydrates on target cell surface	R-HSA-168249	1
+R-HSA-8852580	Reaction	Clusterin binds C5b-C7, C8, C9	R-HSA-168249	1
+R-HSA-8852716	Reaction	Thrombin, ELANE cleave C5	R-HSA-168249	1
+R-HSA-8852809	Reaction	CPN, CPB2 cleave C3a, C5a	R-HSA-168249	2
+R-HSA-8852874	Reaction	CR2 binds C3d, C3dg, iC3b	R-HSA-168249	1
+R-HSA-8853252	Reaction	CR2:C3d,C3dg,iC3b binds CD19:CD81	R-HSA-168249	1
+R-HSA-8854645	Reaction	IL22:IL22RA1:JAK1 binds IL10RB:TYK2	R-HSA-1280215	1
+R-HSA-8854736	Reaction	FLT3LG dimer:FLT3 binds FLT3	R-HSA-1280215	1
+R-HSA-8854738	Reaction	CSF3 dimer:CSFR binds CSFR	R-HSA-1280215	1
+R-HSA-8855375	Reaction	PTPN22 dissociates from CSK	R-HSA-1280218	1
+R-HSA-8855381	Reaction	PTPN22 dephosphorylates ZAP70	R-HSA-1280218	1
+R-HSA-8855490	Reaction	Lactoperoxidase (LPO) produces OSCN-	R-HSA-168249	2
+R-HSA-8856157	Reaction	LAG3 (CD233) binds MHC II	R-HSA-1280218	1
+R-HSA-8856189	Reaction	TNFSF8 binds TNFRSF8	R-HSA-1280215	1
+R-HSA-8858475	Reaction	TNFSF9 binds TNFRSF9	R-HSA-1280215	1
+R-HSA-8858500	Reaction	CLEC10A binds Tn-MUC1	R-HSA-168249	2
+R-HSA-8862084	Reaction	PILRA,PILRB bind CD99	R-HSA-1280218	1
+R-HSA-8862090	Reaction	PILRA binds PIANP, COLLEC12 trimer, NPDC1, CLEC4G	R-HSA-1280218	3
+R-HSA-8862300	Reaction	LYZ binds bacterial peptidoglycan	R-HSA-168249	2
+R-HSA-8862320	BlackBoxEvent	LYZ hydrolyzes peptidoglycans in the bacterial cell wall	R-HSA-168249	2
+R-HSA-8862771	Reaction	PLA2G2A binds bacterial phospholipids	R-HSA-168249	1
+R-HSA-8863858	Reaction	SEC22B, CALR, STX4, TAP and TAPBP bind	R-HSA-1280218	1
+R-HSA-8863895	Reaction	IKKB phosphorylates SNAP23	R-HSA-1280218	3
+R-HSA-8863914	Reaction	Transport of SEC22B, TAP and PLC from ER to ERGIC	R-HSA-1280218	2
+R-HSA-8863973	BlackBoxEvent	Fusion of ERC and phagosome	R-HSA-1280218	1
+R-HSA-8865605	Reaction	BRWD1 binds SMARCA4	R-HSA-1280215	1
+R-HSA-8865613	Reaction	BRWD1 binds AcK(9,14,18,79)-p(S10,T11)-histone H3	R-HSA-1280215	2
+R-HSA-8865626	Reaction	p-STAT5 dimers bind the BRWD1 gene promoter	R-HSA-1280215	0
+R-HSA-8865693	BlackBoxEvent	BRWD1 gene expression is repressed by STAT5	R-HSA-1280215	0
+R-HSA-8865711	BlackBoxEvent	RAG1:RAG2 recombinase binds immunoglobulin kappa locus in a BRWD1-dependent manner	R-HSA-1280215	1
+R-HSA-8869667	Reaction	oxLDL:CD36 binds TLR4:TLR6	R-HSA-168249	2
+R-HSA-8869683	Reaction	oxPL binds LBP	R-HSA-168249	3
+R-HSA-8869694	Reaction	oxPL binds CD14	R-HSA-168249	3
+R-HSA-8870678	Reaction	Cleaved fibrinogen products bind TLR4:LY96	R-HSA-168249	1
+R-HSA-8933635	Reaction	Myeloperoxidase (MPO) catalyzes oxidation of nitrite to nitrogen dioxide	R-HSA-168249	3
+R-HSA-8937654	BlackBoxEvent	IL10 positively regulates plasma membrane-associated inflammatory mediators	R-HSA-1280215	12
+R-HSA-8937656	BlackBoxEvent	IL10 negatively regulates plasma membrane-associated inflammatory mediators	R-HSA-1280215	9
+R-HSA-8938431	Reaction	BTN3A1 and BTN1A1 binds periplakin (PPL)	R-HSA-1280218	1
+R-HSA-8940641	BlackBoxEvent	THOP1 cleaves oligopeptide fragment (8-16aa)	R-HSA-1280218	1
+R-HSA-8940998	Reaction	IL36RN, IL1F10 bind IL1RL2	R-HSA-1280215	1
+R-HSA-8941411	Reaction	OSCN- reacts with Cys residues	R-HSA-168249	2
+R-HSA-8942052	Reaction	Superoxide and nitric oxide react to peroxynitrite in the phagosome	R-HSA-168249	4
+R-HSA-8942075	Reaction	Peroxynitrite and carbon dioxide react to nitrosoperoxycarbonate	R-HSA-168249	1
+R-HSA-8948015	Reaction	hp-IRAK1:3xTRAF6 binds UBE2N:UBE2V1:K63-polyUb	R-HSA-1280215	1
+R-HSA-8948018	BlackBoxEvent	UBE2N:UBE2V1 dissociates from hp-IRAK1:3xK63-polyUb-TRAF6:3xUBE2N:UBE2V1	R-HSA-1280215	1
+R-HSA-8948027	Reaction	RNASEs bind bacterial phospholipids	R-HSA-168249	7
+R-HSA-8948063	BlackBoxEvent	hp-IRAK1:p-Pellino, IRAK4:p-Pellino bind UBE2N:UBE2V1	R-HSA-1280215	1
+R-HSA-8948066	BlackBoxEvent	K63polyUb-IRAK1 dissociates	R-HSA-1280215	1
+R-HSA-8948180	Reaction	Peroxynitrite oxidizes Cys residues	R-HSA-168249	1
+R-HSA-8948703	Reaction	NLRP4 and DTX4 associate with p-S172-TBK1 within dsDNA:ZBP1:TBK1	R-HSA-168249	1
+R-HSA-8948709	Reaction	DTX4 ubiquitinates p-S172-TBK1 within NLRP4:DTX4:STING:TBK1:IRF3	R-HSA-168249	1
+R-HSA-8950057	Reaction	IL12RB1 binds TYK2	R-HSA-1280215	0
+R-HSA-8950063	Reaction	IL12RB2 binds JAK2	R-HSA-1280215	0
+R-HSA-8950113	BlackBoxEvent	IL12A binds IL12B	R-HSA-1280215	3
+R-HSA-8950128	Reaction	Interleukin-12 dissociates from Interleukin-12 receptor	R-HSA-1280215	1
+R-HSA-8950173	BlackBoxEvent	Expression of ADP-ribosylation factor 1	R-HSA-1280215	1
+R-HSA-8950175	BlackBoxEvent	Expression of Glutathione S-transferase omega-1	R-HSA-1280215	1
+R-HSA-8950179	BlackBoxEvent	IL12B translocates from the cytosol to the extracellular region	R-HSA-1280215	1
+R-HSA-8950181	BlackBoxEvent	p-Y693-STAT4 dimer translocates to the nucleus	R-HSA-1280215	2
+R-HSA-8950183	Reaction	IL12B binds IL23A	R-HSA-1280215	1
+R-HSA-8950190	BlackBoxEvent	Expression of PAK2	R-HSA-1280215	1
+R-HSA-8950201	BlackBoxEvent	Expression of Aryl Hydrocarbon receptor-interacting protein	R-HSA-1280215	1
+R-HSA-8950210	Reaction	Interleukin-27 dissociates from Interleukin-27 receptor	R-HSA-1280215	1
+R-HSA-8950213	BlackBoxEvent	Expression of Phosphatidylinositol transfer protein alpha isoform	R-HSA-1280215	1
+R-HSA-8950218	BlackBoxEvent	Expression of Moesin	R-HSA-1280215	1
+R-HSA-8950225	BlackBoxEvent	Expression of Ras-related protein Rap-1b	R-HSA-1280215	1
+R-HSA-8950260	BlackBoxEvent	Expression of Proteasome activator complex subunit 2	R-HSA-1280215	1
+R-HSA-8950269	BlackBoxEvent	STAT3, STAT4 are phosphorylated by p-JAK2, p-TYK2 in IL23:IL23 receptor	R-HSA-1280215	2
+R-HSA-8950271	BlackBoxEvent	sIL27RA translocates from the cytoplasm to the extracellular region	R-HSA-1280215	0
+R-HSA-8950292	BlackBoxEvent	Expression of Heterogeneous nuclear ribonucleoproteins A2/B1	R-HSA-1280215	1
+R-HSA-8950314	BlackBoxEvent	Expression of calponin-2	R-HSA-1280215	1
+R-HSA-8950322	BlackBoxEvent	Expression of ribosomal protein lateral stalk subunit P0	R-HSA-1280215	1
+R-HSA-8950328	BlackBoxEvent	Expression of Peptidyl-prolyl cis-trans isomerase A	R-HSA-1280215	1
+R-HSA-8950340	BlackBoxEvent	IL27RA and IL6ST are phosphorylated after IL27:IL27 receptor interaction and JAK's phosphorylation	R-HSA-1280215	3
+R-HSA-8950342	BlackBoxEvent	EBI3:CANX binds IL27	R-HSA-1280215	1
+R-HSA-8950344	BlackBoxEvent	Expression of BolA-like protein 2	R-HSA-1280215	1
+R-HSA-8950347	Reaction	IL12A:IL12B translocates from late endosome lumen to extracellular region	R-HSA-1280215	1
+R-HSA-8950354	BlackBoxEvent	STAT4 is phosphorylated by p-JAK2 and/or p-Y-TYK2 after IL12:IL12R interaction	R-HSA-1280215	1
+R-HSA-8950362	BlackBoxEvent	EBI3:CANX binds IL12A	R-HSA-1280215	3
+R-HSA-8950364	Reaction	IL23R in IL23:IL23 receptor complex is phosphorylated	R-HSA-1280215	0
+R-HSA-8950365	BlackBoxEvent	Expression of S-methyl-5'-thioadenosine phosphorylase	R-HSA-1280215	1
+R-HSA-8950367	BlackBoxEvent	Expression of transaldolase 1	R-HSA-1280215	1
+R-HSA-8950387	Reaction	CANX binds EBI3	R-HSA-1280215	2
+R-HSA-8950389	BlackBoxEvent	Expression of Stress-70 protein, mitochondrial	R-HSA-1280215	1
+R-HSA-8950398	BlackBoxEvent	CANX dissociates from IL27:EBI3	R-HSA-1280215	2
+R-HSA-8950405	BlackBoxEvent	JAK1/JAK2 bound to IL35:IL6ST:IL12RB2 receptor are phosphorylated	R-HSA-1280215	2
+R-HSA-8950410	BlackBoxEvent	IL12B:IL12B translocates from ER lumen to the extracellular region	R-HSA-1280215	2
+R-HSA-8950415	BlackBoxEvent	Expression of heterogeneous nuclear ribonucleoprotein F	R-HSA-1280215	1
+R-HSA-8950423	Reaction	JAK2, TYK2 in IL12A:IL12RB1:TYK2:IL12B:IL12RB2:JAK2 are phosphorylated	R-HSA-1280215	2
+R-HSA-8950426	BlackBoxEvent	Expression of lymphocyte cytosolic protein 1	R-HSA-1280215	1
+R-HSA-8950441	BlackBoxEvent	p-Y701-STAT1 and p-Y705-STAT3 dissociate from IL27:IL27 receptor	R-HSA-1280215	1
+R-HSA-8950448	Reaction	STAT4 binds to IL12RB2 in Interleukin-12 receptor complex	R-HSA-1280215	1
+R-HSA-8950453	BlackBoxEvent	JAK1/JAK2 bound to IL12RB2:IL6ST receptor phosphorylates STAT1 and STAT4	R-HSA-1280215	1
+R-HSA-8950456	Reaction	IL12B dimerizes	R-HSA-1280215	3
+R-HSA-8950480	BlackBoxEvent	Expression of annexin A2	R-HSA-1280215	1
+R-HSA-8950485	BlackBoxEvent	STAT3 and STAT1 are phosphorylated by JAKs after IL27:IL27R interaction	R-HSA-1280215	3
+R-HSA-8950504	BlackBoxEvent	IL27 binds CRLF1	R-HSA-1280215	1
+R-HSA-8950518	BlackBoxEvent	STAT1, STAT3 bind p-Y611-IL27RA from Interleukin-27:Interleukin-27 receptor complex	R-HSA-1280215	1
+R-HSA-8950522	BlackBoxEvent	p-STAT1:p-STAT4 translocates to the nucleus	R-HSA-1280215	1
+R-HSA-8950533	BlackBoxEvent	Expression of Ras-related protein Ral-A	R-HSA-1280215	1
+R-HSA-8950537	BlackBoxEvent	JAK1, JAK2, TYK2 in IL27:EBI3:IL27RA:JAK1:IL6ST:(JAK1,JAK2,TYK2) are phosphorylated	R-HSA-1280215	1
+R-HSA-8950567	BlackBoxEvent	Expression of Plasminogen activator inhibitor 2	R-HSA-1280215	1
+R-HSA-8950575	BlackBoxEvent	IL12A:IL12B translocates from ER lumen to Golgi	R-HSA-1280215	0
+R-HSA-8950581	BlackBoxEvent	Expression of Cofilin-1	R-HSA-1280215	1
+R-HSA-8950583	BlackBoxEvent	STAT3 binds to p-Y-IL23R in IL23:IL23 receptor	R-HSA-1280215	0
+R-HSA-8950586	BlackBoxEvent	Expression of glutathione S-transferase alpha 2	R-HSA-1280215	1
+R-HSA-8950591	BlackBoxEvent	JAK2, TYK2 in IL23A:IL12B:IL23R:JAK2:IL12RB1:TYK2 are phosphorylated	R-HSA-1280215	0
+R-HSA-8950608	BlackBoxEvent	Expression U2 small nuclear ribonucleoprotein A'	R-HSA-1280215	1
+R-HSA-8950623	BlackBoxEvent	Expression of Carbonic anhydrase 1	R-HSA-1280215	1
+R-HSA-8950634	BlackBoxEvent	Expression of capping actin protein of muscle Z-line alpha subunit 1	R-HSA-1280215	1
+R-HSA-8950637	BlackBoxEvent	Expression of cell division cycle 42	R-HSA-1280215	1
+R-HSA-8950674	BlackBoxEvent	IL27 translocates from the cytosol to the extracellular space	R-HSA-1280215	0
+R-HSA-8950681	BlackBoxEvent	Expression of Lamin-B1	R-HSA-1280215	1
+R-HSA-8950684	BlackBoxEvent	Expression of Heterogeneous nuclear ribonucleoprotein D-like	R-HSA-1280215	1
+R-HSA-8950716	Reaction	IL27RA binds JAK1	R-HSA-1280215	0
+R-HSA-8950718	BlackBoxEvent	Expression of TCP1	R-HSA-1280215	1
+R-HSA-8950721	BlackBoxEvent	Expression of Programmed cell death protein 4	R-HSA-1280215	1
+R-HSA-8950724	BlackBoxEvent	p-Y705-STAT3:p-Y693-STAT4 translocates to the nucleus	R-HSA-1280215	1
+R-HSA-8950731	BlackBoxEvent	CRLF1:IL27 translocates to the extracellular region	R-HSA-1280215	1
+R-HSA-8950732	BlackBoxEvent	Expression of Macrophage migration inhibitory factor	R-HSA-1280215	1
+R-HSA-8950733	BlackBoxEvent	p-Y701-STAT1:p-Y705-STAT3 translocates to the nucleus	R-HSA-1280215	2
+R-HSA-8950737	Reaction	IL23R binds JAK2	R-HSA-1280215	0
+R-HSA-8950740	BlackBoxEvent	CANX dissociates from IL12A:EBI3	R-HSA-1280215	2
+R-HSA-8950741	BlackBoxEvent	IL12B:IL23A translocates from ER lumen to extracellular space	R-HSA-1280215	4
+R-HSA-8950752	Reaction	IL12A:IL12B translocates from Golgi lumen to late endosome lumen	R-HSA-1280215	0
+R-HSA-8950757	BlackBoxEvent	IL12RB2 in IL12A:IL12RB1:p-Y-TYK2:IL12B:IL12RB2:p-JAK2 is phosphorylated	R-HSA-1280215	1
+R-HSA-8950766	Reaction	IL27RA dimerizes	R-HSA-1280215	1
+R-HSA-8950771	BlackBoxEvent	Expression of SOD1	R-HSA-1280215	1
+R-HSA-8950778	Reaction	p-Y693-STAT4 dimerizes	R-HSA-1280215	1
+R-HSA-8950780	Reaction	p-Y705-STAT3 binds p-Y693-STAT4	R-HSA-1280215	2
+R-HSA-8950782	Reaction	p-STAT1 binds p-STAT3	R-HSA-1280215	2
+R-HSA-8951486	Reaction	CD46 binds C4b	R-HSA-168249	2
+R-HSA-8951498	Reaction	Dissociation of Arf1:GDP, AP-1 Clathrin coated nonameric complex	R-HSA-1280218	8
+R-HSA-8951499	Reaction	Loading of antigenic peptides on to class I MHC	R-HSA-1280218	5
+R-HSA-8951500	Reaction	Dissociation of CANX from nonameric complex	R-HSA-1280218	3
+R-HSA-8951595	Reaction	CALR, TAP, TAPBP dissociate from SEC22B:STX4	R-HSA-1280218	1
+R-HSA-8952749	BlackBoxEvent	STAT4 binds p-Y-IL23R in IL23:IL23 receptor	R-HSA-1280215	1
+R-HSA-8952807	BlackBoxEvent	p-Y693-STAT4 dissociates after IL12:IL12R interaction	R-HSA-1280215	1
+R-HSA-8952823	BlackBoxEvent	p-Y693-STAT4, p-Y705-STAT3 dissociate from IL23:IL23 receptor	R-HSA-1280215	1
+R-HSA-8963734	Reaction	IL9 binds IL9R:JAK1 and IL2RG:JAK3	R-HSA-1280215	4
+R-HSA-8981073	BlackBoxEvent	Expression of Interleukin-10	R-HSA-1280215	1
+R-HSA-8981093	BlackBoxEvent	IL12 bound to IL12R internalises	R-HSA-1280215	3
+R-HSA-8981657	Reaction	IL34 dimer binds PTPRZ1	R-HSA-1280215	1
+R-HSA-8982162	BlackBoxEvent	p‑Y705-STAT3 dissociates from IL19:IL20RA:p-JAK1:IL20RB	R-HSA-1280215	1
+R-HSA-8982163	Reaction	IL19:IL20RA:p-JAK1:IL20RB:STAT3 phosphorylates STAT3	R-HSA-1280215	3
+R-HSA-8982165	BlackBoxEvent	IL19:IL20RA:p‑JAK1:IL20RB binds STAT3	R-HSA-1280215	3
+R-HSA-8983003	BlackBoxEvent	IL7:p-Y449-IL7R:JAK1:IL2RG:JAK3:PI3K-regulatory subunits binds IRS1,IRS2	R-HSA-1280215	1
+R-HSA-8983011	BlackBoxEvent	Expression of STAT5 upregulated genes	R-HSA-1280215	1
+R-HSA-8983059	BlackBoxEvent	STAT3 is phosphorylated by TSLP:IL7R:CRLF2:STAT3 complex	R-HSA-1280215	1
+R-HSA-8983061	BlackBoxEvent	TSLP binds CRLF2:IL7R	R-HSA-1280215	1
+R-HSA-8983063	BlackBoxEvent	JAK3 in IL7:p-Y449-IL7R:JAK1:IL2RG:JAK3 is phosphorylated	R-HSA-1280215	2
+R-HSA-8983077	BlackBoxEvent	STAT3 binds TSLP:IL7R:CRLF2	R-HSA-1280215	0
+R-HSA-8983078	BlackBoxEvent	p-STAT3 dissociates from TSLP:IL7R:CRLF2:p-STAT3 complex	R-HSA-1280215	1
+R-HSA-8983298	BlackBoxEvent	IL15 binds IL2RB:JAK1 and IL2RG:JAK3	R-HSA-1280215	1
+R-HSA-8983299	BlackBoxEvent	IL15:IL15RA:p-Y-IL2RB:p-Y-JAK1:p-Y-IL2RG:p-Y-JAK3 binds SHC1	R-HSA-1280215	0
+R-HSA-8983300	BlackBoxEvent	IL15RA:IL15:IL2RB:JAK1:IL2RG:JAK3 phosphorylates JAK3 and JAK1	R-HSA-1280215	1
+R-HSA-8983307	Reaction	IL15 binds IL15RA	R-HSA-1280215	2
+R-HSA-8983309	BlackBoxEvent	IL15:IL15RA:p-Y-IL2RB:p-Y-JAK1:p-Y-IL2RG:p-Y-JAK3 phosphorylates SHC1	R-HSA-1280215	0
+R-HSA-8983335	BlackBoxEvent	IL15:IL15RA:IL2RB:JAK1:IL2RG:JAK3 translocates from the plasma membrane to the endosome	R-HSA-1280215	1
+R-HSA-8983371	BlackBoxEvent	IL15:IL15RA:p-Y-IL2RB:p-Y-JAK1:p-Y-IL2RG:p-Y-JAK3 phosphorylates STAT3 and STAT5	R-HSA-1280215	1
+R-HSA-8983373	BlackBoxEvent	p-Y-STAT3 binds p-STAT5	R-HSA-1280215	2
+R-HSA-8983374	BlackBoxEvent	p-Y-STAT3 and p-STAT5 dissociates from IL15:IL15RA:IL2RB:p-JAK1:IL2RG:p-JAK3:p-Y-STAT3:p-STAT5	R-HSA-1280215	1
+R-HSA-8983378	BlackBoxEvent	IL15:IL15RA:p-Y-IL2RB:p-Y-JAK1:p-Y-IL2RG:p-Y-JAK3 binds STAT3 and STAT5	R-HSA-1280215	1
+R-HSA-8983379	BlackBoxEvent	p-Y-STAT3:p-STAT5 translocates to the nucleus	R-HSA-1280215	1
+R-HSA-8983384	BlackBoxEvent	IL15:IL15RA:p-Y-IL2RB:p-Y-JAK1:p-Y-IL2RG:p-Y-JAK3:p-Y-SHC1:GRB2 binds SOS1,SOS2	R-HSA-1280215	3
+R-HSA-8983394	Reaction	IL15:IL15RA:p-Y-IL2RB:p-Y-JAK1:p-Y-IL2RG:p-Y-JAK3:p-Y-SHC1 binds GRB2	R-HSA-1280215	0
+R-HSA-8983424	BlackBoxEvent	IL15:IL15RA:p-Y-IL2RB:p-Y-JAK1:p-Y-IL2RG:p-Y-JAK3:p-Y-SHC1:GRB2:GAB2 phosphorylates GAB2	R-HSA-1280215	0
+R-HSA-8983425	BlackBoxEvent	IL15:IL15RA:IL2RB:JAK1:IL2RG:p-JAK3:p-Y-SHC1:GRB2 binds GAB2	R-HSA-1280215	0
+R-HSA-8983518	BlackBoxEvent	IL35 binds IL6ST:IL6ST receptor	R-HSA-1280215	2
+R-HSA-8983519	BlackBoxEvent	IL35 binds IL12RB2:IL12RB2 receptor	R-HSA-1280215	2
+R-HSA-8983671	Reaction	OAS1 binds viral dsRNA intermediates produced by (+)ssRNA virus	R-HSA-1280215	1
+R-HSA-8983680	Polymerisation	OAS1 produces oligoadenylates	R-HSA-1280215	3
+R-HSA-8983688	Reaction	OAS1 oligomerizes	R-HSA-1280215	1
+R-HSA-8983834	BlackBoxEvent	JAK1/JAK2/TYK2 bound to IL6ST:IL6ST are phosphorylated	R-HSA-1280215	1
+R-HSA-8983835	BlackBoxEvent	JAK1/JAK2/TYK2 bound to IL6ST:IL6ST phosphorylate STAT1	R-HSA-1280215	1
+R-HSA-8983841	BlackBoxEvent	STAT1 associates with IL6ST:IL6ST	R-HSA-1280215	1
+R-HSA-8983845	BlackBoxEvent	p-STAT1 dissociates from IL6ST:IL6ST	R-HSA-1280215	1
+R-HSA-8983870	BlackBoxEvent	JAK2 in IL12RB2:IL12RB2 receptor is phosphorylated	R-HSA-1280215	1
+R-HSA-8983872	BlackBoxEvent	JAK2 bound to IL12RB2:IL12RB2 phosphorylate STAT4	R-HSA-1280215	2
+R-HSA-8983876	BlackBoxEvent	STAT4 binds IL12RB2:IL12RB2	R-HSA-1280215	1
+R-HSA-8983878	BlackBoxEvent	p-STAT4 dissociates from IL12RB2:IL12RB2 receptor	R-HSA-1280215	1
+R-HSA-8983983	BlackBoxEvent	p-STAT1 and p-STAT4 dissociate from IL12RB2:IL6ST receptor	R-HSA-1280215	1
+R-HSA-8983996	BlackBoxEvent	STAT1 and STAT4 associate with IL12RB2:IL6ST receptor	R-HSA-1280215	1
+R-HSA-8984001	BlackBoxEvent	IL35 binds IL27RA:IL12RB2 receptor	R-HSA-1280215	2
+R-HSA-8984012	BlackBoxEvent	JAK1,JAK2 bound to IL27RA:IL12RB2 receptor are phosphorylated	R-HSA-1280215	2
+R-HSA-8984014	BlackBoxEvent	JAK1,JAK2 bound to IL27RA:IL12RB2 receptor phosphorylate STAT1,STAT3	R-HSA-1280215	2
+R-HSA-8984021	BlackBoxEvent	STAT1,STAT3 associate with IL27RA:IL12RB2 receptor	R-HSA-1280215	2
+R-HSA-8984023	BlackBoxEvent	p-STAT1, p-STAT3 dissociate from IL27RA:IL12RB2 receptor	R-HSA-1280215	2
+R-HSA-8984963	BlackBoxEvent	EBI3 gene transcription and translation	R-HSA-1280215	1
+R-HSA-8984964	BlackBoxEvent	IL12A gene transcription and translation	R-HSA-1280215	1
+R-HSA-8985091	Reaction	OAS3 produces oligoadenylates	R-HSA-1280215	2
+R-HSA-8985097	Reaction	OAS2 dimerizes	R-HSA-1280215	2
+R-HSA-8985104	Polymerisation	OAS2 produces oligoadenylates	R-HSA-1280215	3
+R-HSA-8985123	Reaction	RNASEL binds 2'-5' oligoadenylate	R-HSA-1280215	4
+R-HSA-8985138	Reaction	OAS2 binds viral dsRNA	R-HSA-1280215	4
+R-HSA-8985153	Reaction	OASL binds DDX58	R-HSA-1280215	1
+R-HSA-8985157	Reaction	OAS3 binds viral dsRNA intermediates produced by (+)ssRNA virus	R-HSA-1280215	2
+R-HSA-8985201	Reaction	ABCE1 binds RNASEL	R-HSA-1280215	3
+R-HSA-8985900	BlackBoxEvent	p-Y701-STAT1, p-Y705-STAT3, p-Y649-STAT5 dissociates from IL9:p-Y407-IL9R:JAK1:IL2RG:p-904,939-JAK3:p-Y705-STAT3	R-HSA-1280215	4
+R-HSA-8985914	BlackBoxEvent	IL9:IL9R:JAK1:IL2RG:JAK3 phosphorylates JAK3	R-HSA-1280215	4
+R-HSA-8985929	Reaction	IL9:p-Y407-IL9R:JAK1:IL2RG:p-904,939-JAK3 binds STAT1, STAT3, STAT5A or STAT5B	R-HSA-1280215	2
+R-HSA-8985943	Reaction	p-Y701-STAT1 dimerizes	R-HSA-1280215	2
+R-HSA-8985950	BlackBoxEvent	p-Y694-STAT5A, p-STAT5B dimerizes	R-HSA-1280215	1
+R-HSA-8985966	Reaction	p-Y701-STAT1 binds p-Y705-STAT3	R-HSA-1280215	1
+R-HSA-8985973	BlackBoxEvent	IL9R is phosphorylated by IL9:IL9R:JAK1:IL2RG:p-Y904,939-JAK3	R-HSA-1280215	2
+R-HSA-8985981	BlackBoxEvent	p-Y701-STAT1:p-Y705-STAT3 translocates from the cytosol to the nucleus	R-HSA-1280215	3
+R-HSA-8985988	Reaction	IL9:p-Y116-IL9R:JAK1:IL2RG:p-904,939-JAK3:STAT3 phosphorylates STAT1, STAT3 or STAT5	R-HSA-1280215	3
+R-HSA-8986446	BlackBoxEvent	IL26 binds IL20RA:JAK1	R-HSA-1280215	3
+R-HSA-8986480	Reaction	IL26:IL20RA:JAK1 binds IL10RB:TYK2	R-HSA-1280215	3
+R-HSA-8986972	BlackBoxEvent	IL24 binds IL20RA:JAK1:IL20RB	R-HSA-1280215	3
+R-HSA-8986985	BlackBoxEvent	IFNL1:p-Y343,Y517-IFNLR1:p-JAK1:IL10RB:p-TYK2:STAT1 phosphorylates STAT1, STAT2, STAT3, STAT4 and STAT5	R-HSA-1280215	1
+R-HSA-8986994	BlackBoxEvent	IL26:IL20RA:JAK1:IL10RB:TYK2 phosphorylates JAK1, TYK2	R-HSA-1280215	4
+R-HSA-8986995	BlackBoxEvent	IL22:IL22RA1:p-JAK1:IL10RB:p-TYK2 phosphorylates IL22RA	R-HSA-1280215	1
+R-HSA-8987007	BlackBoxEvent	p-STAT1 dimerizes	R-HSA-1280215	2
+R-HSA-8987012	BlackBoxEvent	IL24:IL22RA1:JAK1:IL20RB phosphorylates JAK1	R-HSA-1280215	3
+R-HSA-8987014	BlackBoxEvent	IL22:p-Y251,p-Y301-IL22RA1:p-JAK1:PTPN11:IL10RB:p-TYK2 binds STAT3	R-HSA-1280215	1
+R-HSA-8987015	BlackBoxEvent	IL20 binds IL20RA:JAK1:IL20RB	R-HSA-1280215	3
+R-HSA-8987033	BlackBoxEvent	p-STAT1, p-Y-STAT2, p-STAT3, p-STAT4, p-STAT5 dissociates from IFNL1:p-Y343,Y517-IFNLR1:p-JAK1:IL10RB:p-TYK2:p-STAT1,p-STAT2,p-STAT3,p-STAT4,p-STAT5	R-HSA-1280215	1
+R-HSA-8987039	BlackBoxEvent	JAK1 binds IL20RA	R-HSA-1280215	3
+R-HSA-8987040	Reaction	IFNL1:IFNLR1:p-JAK1:IL10RB:p-TYK2 phosphorylates IFNLR1	R-HSA-1280215	2
+R-HSA-8987042	BlackBoxEvent	IL22:IL22RA1:JAK1:IL10RB:TYK2 phosphorylates JAK1,TYK2	R-HSA-1280215	1
+R-HSA-8987043	Reaction	IL22RA1 binds JAK1	R-HSA-1280215	1
+R-HSA-8987052	BlackBoxEvent	p-STAT3 dimer translocates from cytosol to nucleoplasm	R-HSA-1280215	1
+R-HSA-8987063	BlackBoxEvent	IL24:IL22RA1:p-JAK1:IL20RB binds STAT3	R-HSA-1280215	3
+R-HSA-8987070	Reaction	IL22:p-Y251,p-Y301-IL22RA1:p-JAK1:IL10RB:p-TYK2:STAT3 phosphorylates STAT3	R-HSA-1280215	1
+R-HSA-8987080	BlackBoxEvent	IL26:IL10RB:p-TYK2:IL20RA:p-JAK1 binds STAT1, STAT3	R-HSA-1280215	1
+R-HSA-8987084	BlackBoxEvent	IL19:IL20RA:JAK1:IL20RB phosphorylates JAK1	R-HSA-1280215	3
+R-HSA-8987096	BlackBoxEvent	IL24:IL22RA1:p-JAK1:IL20RB:STAT3 phosphorylates STAT3	R-HSA-1280215	3
+R-HSA-8987097	BlackBoxEvent	IL24:p-IL20RA:p-JAK1:IL20RB binds STAT1,STAT3	R-HSA-1280215	2
+R-HSA-8987104	BlackBoxEvent	IL20:IL20RA:JAK1:IL20RB:p‑JAK2,p‑JAK3 binds STAT3	R-HSA-1280215	2
+R-HSA-8987105	BlackBoxEvent	IFNL2,IFNL3 bind IL10RB:TYK2 and IFNLR1:JAK1	R-HSA-1280215	2
+R-HSA-8987120	Reaction	JAK1 binds IFNLR1	R-HSA-1280215	1
+R-HSA-8987129	Reaction	JAK1 in IL24:IL20RA:JAK1:IL20RB is phosphorylated	R-HSA-1280215	1
+R-HSA-8987132	Reaction	IL22:p‑Y251,p‑Y301‑IL22RA1:p‑JAK1:PTPN11:IL10RB:p‑TYK2 binds PTPN11	R-HSA-1280215	1
+R-HSA-8987141	Reaction	IL20:IL20RA:JAK1:IL20RB:p-JAK3,p-JAK2:STAT3 phosphorylates STAT3	R-HSA-1280215	1
+R-HSA-8987150	BlackBoxEvent	IL24:IL20RA:p-JAK1:IL20RB:STAT1,STAT3 phosphorylates STAT1 or STAT3	R-HSA-1280215	2
+R-HSA-8987156	BlackBoxEvent	p-STAT3 dissociates from IL20:IL20RA:JAK1:IL20RB:p-Y1007,Y1008-JAK2,p-JAK3	R-HSA-1280215	1
+R-HSA-8987161	BlackBoxEvent	p-STAT3 dissociates from IL24:IL22RA1:p‑JAK1:IL20RB:p‑STAT3	R-HSA-1280215	2
+R-HSA-8987179	BlackBoxEvent	IL20:IL20RA:JAK1:IL20RB:JAK2,JAK3 phosphorylates JAK2,JAK3	R-HSA-1280215	2
+R-HSA-8987202	BlackBoxEvent	IFNL1:IFNLR1:JAK1:IL10RB:TYK2 phosphorylates JAK1,TYK2	R-HSA-1280215	2
+R-HSA-8987214	BlackBoxEvent	p-STAT3 dimerizes	R-HSA-1280215	1
+R-HSA-8987218	BlackBoxEvent	p-STAT1 dimer translocates from the cytosol to the nucleoplasm	R-HSA-1280215	1
+R-HSA-8987220	BlackBoxEvent	IL20:IL20RA:JAK1:IL20RB binds JAK2,JAK3	R-HSA-1280215	2
+R-HSA-8987223	Reaction	IL10RB binds TYK2	R-HSA-1280215	2
+R-HSA-8987230	BlackBoxEvent	p-STAT1 and p-STAT3 dissociates from IL26:IL10RB:p-TYK2:IL20RA:p-JAK1	R-HSA-1280215	1
+R-HSA-8987236	BlackBoxEvent	p-Y705-STAT3 dissociates from  IL22:p-Y251,p-Y301-IL22RA1:p-JAK1:IL10RB:p-TYK2:p-Y705-STAT3	R-HSA-1280215	2
+R-HSA-8987255	BlackBoxEvent	IL26:IL10RB:p-TYK2:IL20RA:p-JAK1:STAT1,STAT3  phosphorylates STAT1,STAT3	R-HSA-1280215	1
+R-HSA-8987266	BlackBoxEvent	IFNL1:p-Y434,Y517-IFNLR1:p-JAK1:IL10RB:p-TYK2 binds STAT1, STAT2, STAT3, STAT4, STAT5	R-HSA-1280215	1
+R-HSA-8987270	BlackBoxEvent	p-STAT1,p-STAT3 dissociate from IL24:IL20RA:p-Y1022,Y1023-JAK1:IL20RB:p-STAT1, p-STAT3	R-HSA-1280215	1
+R-HSA-9005340	BlackBoxEvent	Expression of SOCS3	R-HSA-1280215	1
+R-HSA-9005980	BlackBoxEvent	IL21 binds IL21R:JAK1	R-HSA-1280215	1
+R-HSA-9006431	BlackBoxEvent	Expression of IFNG gene	R-HSA-1280215	1
+R-HSA-9006844	BlackBoxEvent	IL21:IL21R:JAK1 binds IL2RG:JAK3	R-HSA-1280215	3
+R-HSA-9006850	BlackBoxEvent	IL21 receptor JAK phosphorylation	R-HSA-1280215	2
+R-HSA-9006870	BlackBoxEvent	IL21 receptor STAT phosphorylation	R-HSA-1280215	6
+R-HSA-9006873	BlackBoxEvent	IL21 receptor STAT binding	R-HSA-1280215	6
+R-HSA-9007882	BlackBoxEvent	IL1F10 is cleaved	R-HSA-1280215	1
+R-HSA-9007901	Reaction	IL1F10 binds IL1RL2	R-HSA-1280215	2
+R-HSA-9008043	BlackBoxEvent	MAPK8 phosphorylation	R-HSA-1280215	4
+R-HSA-9008052	Reaction	IL1F10(?-152) binds IL1RAPL1	R-HSA-1280215	1
+R-HSA-9008054	Reaction	IL1F10 binds IL1RAPL1	R-HSA-1280215	1
+R-HSA-9008577	Reaction	IL37:IL18R1 binds SIGIRR	R-HSA-1280215	1
+R-HSA-9008587	Reaction	IL37, IL37(?-218) binds IL18BP	R-HSA-1280215	1
+R-HSA-9008684	BlackBoxEvent	TBK1 phosphorylation	R-HSA-1280215	1
+R-HSA-9008692	Reaction	IL37(?-218) binds SMAD3	R-HSA-1280215	2
+R-HSA-9008694	Reaction	IL37, IL37(?-218) translocates from cytosol to extracellular region	R-HSA-1280215	1
+R-HSA-9008696	BlackBoxEvent	IL37(?-218) translocates from the cytosol to the nucleus	R-HSA-1280215	1
+R-HSA-9008894	BlackBoxEvent	PTPNs gene transcription and translation	R-HSA-1280215	1
+R-HSA-9008928	BlackBoxEvent	IL37(?-218):p-S423,S425-SMAD3 translocates to the nucleus	R-HSA-1280215	3
+R-HSA-9009072	BlackBoxEvent	STAT3 phosphorylation	R-HSA-1280215	1
+R-HSA-9009227	BlackBoxEvent	IL20 binds to IL22RA1:JAK1:IL20RB	R-HSA-1280215	1
+R-HSA-9009485	BlackBoxEvent	IL34:CSF1 binds CSF1R	R-HSA-1280215	1
+R-HSA-9009488	Reaction	IL34 binds CSF1	R-HSA-1280215	1
+R-HSA-9009554	BlackBoxEvent	IL34 dimer:SDC1 binds CSF1R	R-HSA-1280215	1
+R-HSA-9009558	Reaction	IL34 dimer binds SDC1	R-HSA-1280215	1
+R-HSA-9009700	BlackBoxEvent	IL2RB and IL2RG are phosphorylated	R-HSA-1280215	0
+R-HSA-9009910	Reaction	IL37(?-218) binds p-S423,S425-SMAD3	R-HSA-1280215	2
+R-HSA-9009936	BlackBoxEvent	RNASEL cleaves cellular ssRNA	R-HSA-1280215	2
+R-HSA-9009941	BlackBoxEvent	RNASEL cleaves viral ssRNA	R-HSA-1280215	1
+R-HSA-9009950	Depolymerisation	PDE12 cleaves 2'-5' oligoadenylates 	R-HSA-1280215	2
+R-HSA-9011748	Reaction	IL9R binds JAK1	R-HSA-1280215	1
+R-HSA-9012542	BlackBoxEvent	IL37 binds 2x(CASP1(120-197):CASP1(317-404))	R-HSA-1280215	4
+R-HSA-9012556	BlackBoxEvent	IL37:2x(CASP1(120-197):CASP1(317-404)) cleaves IL37	R-HSA-1280215	4
+R-HSA-9012671	BlackBoxEvent	p-STAT5 binds CISH, SOCS1 and SOCS2 gene	R-HSA-1280215	1
+R-HSA-9012689	BlackBoxEvent	IL37(1-?) and IL37 (?-) dissocates from IL37(1-?):IL37(?-218):CASP1(120-197):CASP1(317-404)	R-HSA-1280215	4
+R-HSA-9013869	Reaction	DDX41 binds bacterial c-di-AMP, c-di-GMP  	R-HSA-168249	2
+R-HSA-9013889	Reaction	TLR3-induced ripoptosome assembly	R-HSA-168249	7
+R-HSA-9013895	Reaction	Caspase-8 processing within TLR3 complex	R-HSA-168249	7
+R-HSA-9013963	Reaction	RIP3 binds TICAM1 within TLR3 complex to mediate necroptosis 	R-HSA-168249	4
+R-HSA-9013974	BlackBoxEvent	Auto-ubiquitination of TRAF3 within activated TLR3 complex	R-HSA-168249	1
+R-HSA-9013978	Reaction	Phosphorylation of IRF-3/IRF7 and their release from the activated TLR3 complex 	R-HSA-168249	3
+R-HSA-9013979	Reaction	IRF3/IRF7 recruitment to p-TBK1/p-IKK epsilon bound to the activated TLR3	R-HSA-168249	4
+R-HSA-9013985	Reaction	TANK binds K63-poly-Ub-TRAF3:TICAM1:activated TLR3	R-HSA-168249	2
+R-HSA-9013990	BlackBoxEvent	TANK is ubiquitinated within TANK:K63polyUb-TRAF3:TICAM1:TLR3:viral dsRNA	R-HSA-168249	1
+R-HSA-9013992	Reaction	TRAF3 binds to TRIF:activated TLR3 complex	R-HSA-168249	3
+R-HSA-9014052	Reaction	TXLNA (IL14) binds syntaxin3	R-HSA-1280215	1
+R-HSA-9014074	Reaction	TXLNA (IL14) binds syntaxin4	R-HSA-1280215	1
+R-HSA-9014320	Reaction	SARM binds viral dsRNA:TLR3:TICAM1	R-HSA-168249	1
+R-HSA-9014342	Reaction	K63-linked ubiquitination of RIP1 bound to the activated TLR complex	R-HSA-168249	3
+R-HSA-9014343	Reaction	IKBKG subunit of IKK complex binds K63pUb- RIP1 within the TLR3 complex	R-HSA-168249	2
+R-HSA-9021306	Reaction	C1-Inh binds and inactivates C1r, C1s	R-HSA-168249	1
+R-HSA-9025969	BlackBoxEvent	IL7:p-Y449-IL7R:JAK1:IL2RG:p-JAK3 binds STAT5	R-HSA-1280215	2
+R-HSA-909552	Reaction	Phosphorylation of STAT1 at Ser727	R-HSA-1280215	2
+R-HSA-909718	Reaction	Formation of p-STAT1 homodimer	R-HSA-1280215	1
+R-HSA-909719	Reaction	Recruitment of STAT2 to p-IFNAR1	R-HSA-1280215	2
+R-HSA-909720	Reaction	IFN alpha/beta binds to IFNAR2	R-HSA-1280215	7
+R-HSA-909721	Reaction	Translocation of ISGF3 complex to nucleus	R-HSA-1280215	1
+R-HSA-909722	Reaction	Release of p-STAT2:p-STAT1 dimer	R-HSA-1280215	2
+R-HSA-909724	Reaction	Recruitment of IFNAR1	R-HSA-1280215	4
+R-HSA-909725	Reaction	Interaction of IRF9 with p-STAT2:p-STAT1	R-HSA-1280215	3
+R-HSA-909726	Reaction	Phosphorylation of STAT1	R-HSA-1280215	2
+R-HSA-909729	Reaction	Activation of JAK kinases	R-HSA-1280215	2
+R-HSA-909730	Reaction	Phosphorylation of INFAR1 by TYK2	R-HSA-1280215	2
+R-HSA-909732	Reaction	Phosphorylation of STAT2	R-HSA-1280215	3
+R-HSA-909738	Reaction	SHP1 and SHP2 bind the common beta chain	R-HSA-1280215	1
+R-HSA-912527	BlackBoxEvent	SHC1 mediates cytokine-induced phosphorylation of GAB2	R-HSA-1280215	2
+R-HSA-912627	BlackBoxEvent	CBL ubiquitinates PI3K	R-HSA-1280215	1
+R-HSA-912629	Reaction	CBL is tyrosine phosphorylated	R-HSA-1280215	2
+R-HSA-912680	Reaction	Inhibition of JAK kinase activity by SOCS1/3	R-HSA-1280215	0
+R-HSA-912685	Reaction	UBP43 binds IFNAR2 and prevents JAK1 interaction	R-HSA-1280215	1
+R-HSA-912724	Reaction	CBL binds B-cell linker protein	R-HSA-1280215	1
+R-HSA-912727	Reaction	CBL binds VAV	R-HSA-1280215	2
+R-HSA-912734	Reaction	CBL:CRKL binds RAPGEF1	R-HSA-1280215	1
+R-HSA-912757	Reaction	p-S585-IL3RB binds 14-3-3 proteins	R-HSA-1280215	1
+R-HSA-912790	Reaction	CBL binds CRK	R-HSA-1280215	2
+R-HSA-913360	Reaction	GM-CSF receptor alpha subunit binds GM-CSF	R-HSA-1280215	1
+R-HSA-913370	Reaction	Interleukin-5:Interleukin-5 receptor alpha binds IL3RB:JAK2	R-HSA-1280215	2
+R-HSA-913371	Reaction	GM-CSF receptor alpha:GM-CSF binds Bc	R-HSA-1280215	3
+R-HSA-913374	Reaction	Phosphorylated SHC1 recruits SHIP	R-HSA-1280215	3
+R-HSA-913424	Reaction	The SHC1:SHIP1 complex is stabilized by GRB2	R-HSA-1280215	2
+R-HSA-913446	Reaction	Interleukin-5 is a homodimer	R-HSA-1280215	1
+R-HSA-913451	Reaction	IL3RB is phosphorylated on Ser-585	R-HSA-1280215	2
+R-HSA-913456	Reaction	Interleukin-5 receptor alpha subunit binds Interleukin-5	R-HSA-1280215	1
+R-HSA-913529	Reaction	Translocation of p-STAT1:p-STAT1 dimer to nucleus	R-HSA-1280215	1
+R-HSA-913725	Reaction	viral dsRNA binds IFIH1:TKFC	R-HSA-168249	3
+R-HSA-913993	Reaction	14-3-3 proteins beta and zeta bind and inhibit Rap1Gap2	R-HSA-1280218	1
+R-HSA-913996	Reaction	PKA/PKG phosphorylate Rap1GAP2	R-HSA-1280218	1
+R-HSA-914022	Reaction	SHP2 can recruit GRB2	R-HSA-1280215	0
+R-HSA-914036	Reaction	SHP1 and SHP2 dephosphorylate Y628 of IL3RB	R-HSA-1280215	1
+R-HSA-914182	Reaction	14-3-3 zeta binding allows recruitment of PI3K	R-HSA-1280215	1
+R-HSA-918224	Reaction	DDX58 is K63 polyubiquitinated	R-HSA-168249	5
+R-HSA-918225	Reaction	TBK1/IKK epsilon complex interacts with MAVS bound TRAF3	R-HSA-168249	2
+R-HSA-918227	Reaction	Recruitment of TRAF3 to MAVS	R-HSA-168249	3
+R-HSA-918229	Reaction	Phosphorylation and release of IRF3/IRF7	R-HSA-168249	5
+R-HSA-918230	Reaction	Recruitment of TRAF6/TRAF2 to MAVS	R-HSA-168249	2
+R-HSA-918232	Reaction	Recruitment of IRF3,IRF7	R-HSA-168249	3
+R-HSA-919404	Reaction	Phosphorylated STAT5 is released	R-HSA-1280215	1
+R-HSA-921155	Reaction	p-STAT5 dissociates from the receptor complex	R-HSA-1280215	1
+R-HSA-933523	Reaction	Dimerzation of procaspase-8, procaspase-10	R-HSA-168249	5
+R-HSA-933525	Reaction	Phosphorylation and release of IRF7	R-HSA-168249	1
+R-HSA-933526	Reaction	Recruitment of caspase-8 and -10 to FADD complex	R-HSA-168249	6
+R-HSA-933527	Reaction	Recruitment of TBK1/IKK epsilon complex to TANK:TRAF6	R-HSA-168249	3
+R-HSA-933528	Reaction	Interaction of MEKK1 with TRAF6	R-HSA-168249	0
+R-HSA-933530	Reaction	Activation of IKK by MEKK1	R-HSA-168249	4
+R-HSA-933531	Reaction	Translocation of p-IRF7:p-IRF7 to nucleus	R-HSA-168249	2
+R-HSA-933532	Reaction	Processing of caspases	R-HSA-168249	5
+R-HSA-933533	Reaction	Dimerization of p-IRF7	R-HSA-168249	2
+R-HSA-933536	Reaction	p-IRF7 dimer interacts with coactivator CBP/p300	R-HSA-168249	1
+R-HSA-933537	Reaction	Recruitment of TANK to TRAF6	R-HSA-168249	3
+R-HSA-933538	Reaction	Recruitment of IRF7 to TRAF6	R-HSA-168249	2
+R-HSA-933539	Reaction	Recruitment of IKK complex	R-HSA-168249	1
+R-HSA-936378	Reaction	Inhibition of DDX58/IFIH1 signaling by ATG5:ATG12:MAVS	R-HSA-168249	0
+R-HSA-936380	Reaction	Interaction of PIN1 with p-IRF3	R-HSA-168249	3
+R-HSA-936381	Reaction	OTUD5 deubiquitinates TRAF3	R-HSA-168249	1
+R-HSA-936390	BlackBoxEvent	CYLD mediated deubiquitination of DDX58 (RIG-I)	R-HSA-168249	2
+R-HSA-936412	BlackBoxEvent	RNF125 mediated ubiquitination of DDX58, IFIH1 and MAVS	R-HSA-168249	0
+R-HSA-936462	BlackBoxEvent	PIN1 mediated IRF3 degradation	R-HSA-1280215|R-HSA-168249	3
+R-HSA-936475	BlackBoxEvent	Negative regulation of DDX58/IFIH1 signaling by RNF216	R-HSA-168249	1
+R-HSA-936563	Reaction	ISGylation of DDX58	R-HSA-168249	1
+R-HSA-936564	Reaction	NLRX1 inhibits MAVS-DDX58 interaction	R-HSA-168249	1
+R-HSA-936942	BlackBoxEvent	Auto ubiquitination of oligo-TRAF6 bound to p-IRAK2	R-HSA-168249	1
+R-HSA-936947	Reaction	Activated TLR4:TICAM1:K63pUb-TRAF6 recruits TAK1complex	R-HSA-168249	3
+R-HSA-936951	Reaction	Activation of TAK1 complex bound to activated TLR4 complex	R-HSA-168249	4
+R-HSA-936952	BlackBoxEvent	Auto ubiquitination of TRAF6 bound to the activated TLR4 complex	R-HSA-168249	1
+R-HSA-936960	Reaction	Activated TRAF6:p-IRAK2 interacts with TAK1 complex	R-HSA-168249	4
+R-HSA-936963	Reaction	IRAK2 induces TRAF6 oligomerization	R-HSA-168249	1
+R-HSA-936985	Reaction	Activated TLR4:TICAM1 recruits TRAF6	R-HSA-168249	5
+R-HSA-936986	Polymerisation	Activated TRAF6 synthesizes unanchored polyubiquitin chains	R-HSA-168249	1
+R-HSA-936991	Reaction	Auto phosphorylation of TAK1 bound to p-IRAK2:pUb oligo-TRAF6: free K63 pUb:TAB1:TAB2/TAB3 	R-HSA-168249	7
+R-HSA-937022	Reaction	IRAK4 autophosphorylation in the complex with activated TLR:MyD88:TIRAP	R-HSA-168249	2
+R-HSA-937029	Reaction	IKBKG subunit of IKK complex binds polyubiquinated RIP1	R-HSA-168249	2
+R-HSA-937032	Reaction	NEMO subunit of IKK complex binds to activated IRAK1	R-HSA-168249	3
+R-HSA-937034	Reaction	IRAK1 phosphorylates Pellino	R-HSA-168249	3
+R-HSA-937044	Reaction	Pellino binds hp-IRAK1:TRAF6	R-HSA-168249	2
+R-HSA-937050	Reaction	Pellino ubiquitinates hp-IRAK1	R-HSA-168249	4
+R-HSA-937059	Reaction	Phosphorylation of IRAK2 bound to the activated IRAK4:MyD88 oligomer:TIRAP:activated TLR complex	R-HSA-168249	1
+R-HSA-937075	Reaction	Phosphorylated TAK1 leaves activated TLR receptor complex	R-HSA-168249	2
+R-HSA-937079	Reaction	MyD88 oligomerization within the complex of activated TLR:TIRAP:MyD88	R-HSA-168249	3
+R-HSA-937337	Reaction	TAX1BP1:A20 inhibit TBK1/IKKi K63-polyubiquitination	R-HSA-168249	1
+R-HSA-937343	Reaction	NLRC5 interacts with DDX58/IFIH1	R-HSA-168249	1
+R-HSA-939265	Reaction	Activation of Rap1 by membrane-associated GEFs	R-HSA-1280218	4
+R-HSA-9603905	BlackBoxEvent	Expression of NLRP3 gene	R-HSA-168249	2
+R-HSA-9604480	Reaction	NFkB complex translocates from the cytosol to the nucleus	R-HSA-168249	4
+R-HSA-9604487	Reaction	p-IRF7:p-IRF7 translocates to the nucleus	R-HSA-168249	3
+R-HSA-9604499	BlackBoxEvent	Expression of Interferon-alpha and beta mediated by VAF/pIRF7:CBP/p300	R-HSA-168249	2
+R-HSA-9604738	Reaction	Active FLT3 dimer binds GRB2	R-HSA-1280215	2
+R-HSA-9604767	BlackBoxEvent	FLT3LG dimer:FLT3 dimer autophosphorylates	R-HSA-1280215	3
+R-HSA-9604969	Reaction	Active FLT3 binds PTPN11	R-HSA-1280215	4
+R-HSA-9605259	Reaction	Active FLT3 binds FYN	R-HSA-1280215	2
+R-HSA-9606151	Reaction	Phosphorylated BLNK (SLP65, in Antigen:p-BCR:p-SYK:p-BLNK:CIN85:GRB2:SOS1) binds BTK, PLCG2, VAV1, NCK1	R-HSA-1280218	7
+R-HSA-9606159	Reaction	BTK autophosphorylates	R-HSA-1280218	3
+R-HSA-9606160	Reaction	p-PIK3AP1 (p-BCAP) binds PIK3CD:PIK3R1 (PI3K delta)	R-HSA-1280218	0
+R-HSA-9606162	Reaction	Phosphorylated BTK phosphorylates PLCG2	R-HSA-1280218	5
+R-HSA-9606163	BlackBoxEvent	p-SYK and LYN phosphorylate BTK	R-HSA-1280218	4
+R-HSA-9606622	BlackBoxEvent	GAB2 in Active FLT3:GRB2:GAB2 is phosphorylated	R-HSA-1280215	3
+R-HSA-9606624	Reaction	Active FLT3:GRB2 binds GAB2	R-HSA-1280215	3
+R-HSA-9606784	BlackBoxEvent	Active FLT3:GRB2:p-Y-GAB2 binds PTPN11	R-HSA-1280215	2
+R-HSA-9606883	BlackBoxEvent	CD19 is phosphorylated	R-HSA-1280218	1
+R-HSA-9606884	BlackBoxEvent	PI(3,4,5)P3 (PIP3) binds DAPP1 (BAM32) and DAPP1 is phosphorylated	R-HSA-1280218	4
+R-HSA-9606887	Reaction	p-CD19:VAV binds PI3K and GRB2	R-HSA-1280218	6
+R-HSA-9606894	Reaction	p-DAPP1 (p-BAM32) binds PLCG2	R-HSA-1280218	1
+R-HSA-9607224	Reaction	Active FLT3:GRB2:p-Y-GAB2 binds PIK3R1	R-HSA-1280215	2
+R-HSA-9607301	Reaction	Active FLT3:GRB2 binds SOS1	R-HSA-1280215	1
+R-HSA-9607304	Reaction	SOS1-mediated nucleotide exchange of RAS downstream of FLT3	R-HSA-1280215	1
+R-HSA-9609274	BlackBoxEvent	Active FLT3 binds HCK	R-HSA-1280215	2
+R-HSA-9615042	Depolymerisation	Viral 2',5'-PDE cleaves 2'-5' oligoadenylates 	R-HSA-1280215	2
+R-HSA-9617941	BlackBoxEvent	Expression of superoxide dismutase 2	R-HSA-1280215	1
+R-HSA-9625540	Reaction	Cys-sulfenyl chloride is converted to Cys-sulfenic acid	R-HSA-168249	3
+R-HSA-9625548	Reaction	Hypochlorous acid (HOCL) oxidizes Cys residues to form Cys-sulfenyl chloride	R-HSA-168249	3
+R-HSA-9625904	Reaction	Hypochlorous acid (HOCL) reacts with Lys residue to form Lys-monochloramine	R-HSA-168249	2
+R-HSA-9625913	Reaction	Hypochlorous acid (HOCL) reacts with Lys-monochloramine	R-HSA-168249	2
+R-HSA-9626753	Reaction	H2O2 oxidizes Cys residues to form Cys-sulfenic acid	R-HSA-168249	1
+R-HSA-9628444	Polymerisation	Activated TRAF6 synthesizes unanchored polyubiquitin chains upon TLR3 stimulation 	R-HSA-168249	1
+R-HSA-9630923	Reaction	NF-kappa-B inhibitor binds NF-kappa-B complex	R-HSA-1280215|R-HSA-168249	1
+R-HSA-9645126	Reaction	Activators bind STAT5	R-HSA-1280215	1
+R-HSA-9645134	Reaction	p-STAT5 dissociates from activator:STAT5 complex	R-HSA-1280215	1
+R-HSA-9645137	Reaction	Activator phosphorylates STAT5	R-HSA-1280215	1
+R-HSA-9645394	Polymerisation	Activated TRAF6 synthesizes unanchored polyubiquitin chains upon ALPK1:ADP-heptose stimulation 	R-HSA-168249	1
+R-HSA-9645406	Reaction	ALPK1:ADP-heptose:p-T9-TIFA oligomer:K63pUb-TRAF6 oligomer recruits MAP3K7 (TAK1)	R-HSA-168249	3
+R-HSA-9645414	BlackBoxEvent	Auto ubiquitination of TRAF6 bound to ALPK1:ADP-heptose:TIFA oligomer	R-HSA-168249	1
+R-HSA-9645428	Reaction	ALPK1 binds ADP-heptose	R-HSA-168249	2
+R-HSA-9645442	Reaction	Auto phosphorylation of TAK1 within the ALPK1:ADP-heptose:p-T9-TIFA:pUb-TRAF6: free K63 pUb:TAB1:TAB2/TAB3 :MAP3K7 complex	R-HSA-168249	7
+R-HSA-9645481	Reaction	TIFA oligomerization	R-HSA-168249	1
+R-HSA-9645501	Reaction	TRAF6 oligomerizes within the ALPK1:ADP-heptose:TIFA oligomer complex	R-HSA-168249	1
+R-HSA-9645520	Reaction	ALPK1:ADP-heptose:TIFA oligomer recruits TRAF6	R-HSA-168249	2
+R-HSA-9645524	Reaction	ALPK1:ADP-heptose binds TIFA	R-HSA-168249	1
+R-HSA-9645535	Reaction	ALPK1 phosphorylates TIFA	R-HSA-168249	1
+R-HSA-964811	Reaction	C5AR2 binds anaphylatoxins and thier desArginated derivatives	R-HSA-168249	2
+R-HSA-9650473	BlackBoxEvent	SERPING1 is secreted	R-HSA-168249	2
+R-HSA-9653879	Reaction	factor XIIa binds HRG 	R-HSA-168249	2
+R-HSA-9655840	Reaction	FXIIa is cleaved to β-FXIIa	R-HSA-168249	5
+R-HSA-9655850	Reaction	prekallikrein:kininogen:C1QBP, C1QBP:KRT1, PLAUR:KRT1-> kallikrein:kininogen:C1QBP, C1QBP:KRT1, PLAUR:KRT1 (FXIIa catalyst)	R-HSA-168249	1
+R-HSA-9674542	Reaction	p-Y-STAT1,3,5 dimerize	R-HSA-1280215	3
+R-HSA-9674546	BlackBoxEvent	CSF3 dimer:2xCSF3R:LYN:JAK1 induces phosphorylation of JAK1	R-HSA-1280215	5
+R-HSA-9674550	BlackBoxEvent	p-Y-STAT1,3,5 dimer translocates from the cytosol to the nucleoplasm	R-HSA-1280215	3
+R-HSA-9674558	Reaction	p-Y-JAK1 phosphorylates CSF3R in CSF3 dimer:2xCSF3R:LYN:p-Y-JAK1	R-HSA-1280215	2
+R-HSA-9674562	Reaction	CSF3 dimer:2xp-4Y-CSF3R:LYN:p-Y-JAK1:p-JAK2:p-SYK:p-HCK:p-TYK2 binds STAT1,3,5	R-HSA-1280215	4
+R-HSA-9674563	Reaction	CSF3 dimer:2xp-4Y-CSF3R:LYN:p-Y-JAK1:p-JAK2:p-SYK:p-HCK:p-TYK2:p-Y-STAT1,3,5 dissociates yielding CSF3 dimer:2xp-4Y-CSF3R:LYN:p-Y-JAK1:p-JAK2:p-SYK:p-HCK:p-TYK2 and p-Y-STAT1,3,5	R-HSA-1280215	3
+R-HSA-9674567	Reaction	p-Y-JAK1,2 phosphorylates STAT1,3,5 in CSF3 dimer:2xp-4Y-CSF3R:LYN:p-Y-JAK1:p-Y-JAK2:p-TYK2	R-HSA-1280215	6
+R-HSA-9674808	BlackBoxEvent	CSF3 dimer:2xp-4Y-CSF3R:LYN:p-Y-JAK1:p-JAK2:p-TYK2 binds and phosphorylates SHC1, GRB2, GAB2, and PTPN11 (SHP2)	R-HSA-1280215	1
+R-HSA-9674816	Reaction	p-Y546,Y584-PTPN11 (in CSF3 dimer:2xp-4Y-CSF3R:LYN:p-Y-JAK1:p-JAK2:p-SYK:p-HCK:p-TYK2:SHC:GRB2:PTPN11) dephosphorylates KRAS	R-HSA-1280215	1
+R-HSA-9676071	BlackBoxEvent	CSF3 dimer:2xp-4Y-CSF3R:LYN:p-Y-JAK1 binds and activates JAK2, TYK2, SYK, and HCK	R-HSA-1280215	3
+R-HSA-9676160	Reaction	AAMP binds NOD2	R-HSA-168249	1
+R-HSA-9677579	Reaction	CSF3 dimer (GCSF dimer) binds CSF3R:JAK1:LYN	R-HSA-1280215	7
+R-HSA-9677585	Reaction	CSF3 dimer:CSFR:LYN:JAK1 binds CSFR:LYN:JAK1	R-HSA-1280215	5
+R-HSA-9678561	Reaction	IFNGR1:JAK1:INFGR2:JAK2 binds JAK1,2 inhibitors	R-HSA-1280215	4
+R-HSA-9678737	Reaction	IFNAR1:TYK2 binds TYK2 inhibitors	R-HSA-1280215	4
+R-HSA-9678935	Reaction	IFNAR2:JAK1:STAT2 binds JAK1,2 inhibitors	R-HSA-1280215	4
+R-HSA-9679028	Reaction	JAK3 binds JAK3 inhibitors	R-HSA-1280215	5
+R-HSA-9679029	Reaction	C-ter TLR7 dimer binds HCQ	R-HSA-168249	3
+R-HSA-9679045	Reaction	C-ter TLR9 dimer binds HCQ	R-HSA-168249	2
+R-HSA-9679421	Reaction	PDCD1 binds PDCD1 inhibitors	R-HSA-1280218	7
+R-HSA-9679740	Reaction	ITGA4:ITGB1 binds natalizumab	R-HSA-1280218	1
+R-HSA-9679819	Reaction	TBK1 binds amlexanox	R-HSA-168249	1
+R-HSA-9680348	BlackBoxEvent	PIK3R1:PIK3CA,B,D (PI3K), PLCG2 (PLCgamma2), SHC1 (SHC), PTPN11 (SHP2), GRB2:GAB2, GRB2:GAB3, GRAP2 (MONA), CBL:GRB2, INPP5D (SHIP1), INPPL1 (SHIP2) bind PolyUb,p-8Y-CSF1R and are activated	R-HSA-1280215	6
+R-HSA-9680349	Reaction	CSF1R dimerizes	R-HSA-1280215	2
+R-HSA-9680385	Reaction	CSF1R-associated SOS1 mediates exchange of GTP for GDP bound to RAS	R-HSA-1280215	0
+R-HSA-9680388	Reaction	CSF1R-associated PLCG2 hydrolyzes phosphatidylcholine	R-HSA-1280215	3
+R-HSA-9680389	Reaction	CSF1R-associated phosphatidylinositol 3-kinase (PI3K) phosphorylates PI(4,5)P2	R-HSA-1280215	1
+R-HSA-9681294	Reaction	IL6R binds IL6R inhibitors	R-HSA-1280215	3
+R-HSA-9681763	Reaction	IL1R1 binds IL1R1 inhibitors	R-HSA-1280215	3
+R-HSA-9684033	Reaction	nsp16 acts as a cap 2'-O-methyltransferase to modify SARS-CoV-1 mRNAs	R-HSA-1280215	2
+R-HSA-9684484	Reaction	IFIT1 binds viral 5'-ppp-RNA	R-HSA-1280215	4
+R-HSA-9684493	Reaction	IFIT1:IFIT3 binds viral m7G(5')pppN-mRNA 	R-HSA-1280215	3
+R-HSA-9684497	Reaction	IFIT1 binds IFIT2 and IFIT3	R-HSA-1280215	2
+R-HSA-9684498	Reaction	IFIT1 binds IFIT3	R-HSA-1280215	2
+R-HSA-9684518	Reaction	IFIT5 binds viral 5'-ppp-RNA	R-HSA-1280215	2
+R-HSA-9686096	Reaction	CASP4 binds LPS micelles	R-HSA-168249	2
+R-HSA-9686100	Reaction	CASP5 binds LPS micelles	R-HSA-168249	4
+R-HSA-9686271	Polymerisation	CASP4 dimerizes	R-HSA-168249	2
+R-HSA-9689680	Reaction	IFNG dimer binds IFNG inhibitors	R-HSA-1280215	2
+R-HSA-9690461	Reaction	FKBP1A binds tacrolimus	R-HSA-1280218	3
+R-HSA-9690681	Reaction	IFIT1:IFIT2:IFIT3 binds viral m7G(5')pppN-mRNA 	R-HSA-1280215	2
+R-HSA-9690683	Reaction	IFIT5 binds tRNA	R-HSA-1280215	3
+R-HSA-9691204	Reaction	TLR8 dimer binds TLR7, TLR8 ligands	R-HSA-168249	6
+R-HSA-9691267	Reaction	WNV NS5 acts as a cap 2'-O-methyltransferase to modify WNV mRNAs	R-HSA-1280215	2
+R-HSA-9691276	Reaction	VACV C9L interacts with IFITs, CUL1, SKP1	R-HSA-1280215	1
+R-HSA-9691421	Reaction	BTK binds BTK inhibitors	R-HSA-1280218	1
+R-HSA-9691467	Reaction	IFIT1 binds HPV18 E1 protein	R-HSA-1280215	2
+R-HSA-9691495	BlackBoxEvent	Viral stem-loop 5'-UTR RNA does not bind IFIT1	R-HSA-1280215	1
+R-HSA-9691621	Reaction	C5 binds C5 inhibitors	R-HSA-168249	7
+R-HSA-9694499	Reaction	nsp16 acts as a cap 2'-O-methyltransferase to modify SARS-CoV-2 mRNAs	R-HSA-1280215	5
+R-HSA-9695828	Reaction	FLT3 binds type I TKI	R-HSA-1280215	3
+R-HSA-9695831	Reaction	FLT3 binds type II TKI	R-HSA-1280215	3
+R-HSA-9696179	Reaction	IFNAR2:JAK1:STAT2 binds type 1 interferon analogs	R-HSA-1280215	11
+R-HSA-9698170	Reaction	Active FLT3:GRB2:p-GAB2:PIK3R1 binds PIK3CA	R-HSA-1280215	6
+R-HSA-9698408	Reaction	PTPRJ dephosphorylates active FLT3	R-HSA-1280215	7
+R-HSA-9699574	BlackBoxEvent	FOXO3-dependent BCL2L11 gene expression	R-HSA-1280215	4
+R-HSA-9699575	BlackBoxEvent	FOXO3-dependent CDKN1B gene expression	R-HSA-1280215	8
+R-HSA-9699578	Reaction	Active FLT3 phosphorylates CDKN1B	R-HSA-1280215	3
+R-HSA-9699579	Reaction	AKT phosphorylates FOXO3 downstream of FLT3 	R-HSA-1280215	6
+R-HSA-9699581	BlackBoxEvent	AKT-phosphorylated FOXO3 translocates to cytosol	R-HSA-1280215	4
+R-HSA-9705137	Reaction	TBK1 or IKBKE forms homodimers	R-HSA-168249	3
+R-HSA-9705145	Reaction	TBK1, IKBKE form homodimers	R-HSA-168249	3
+R-HSA-9705320	Reaction	TBK1, IKBKE are autophosphorylated at Ser172	R-HSA-168249	3
+R-HSA-9705323	Reaction	Phosphorylation of TBK1/IKBKE	R-HSA-168249	3
+R-HSA-9705458	BlackBoxEvent	p-Y-STAT1,3,5 dimer enhances expression of SOCS3	R-HSA-1280215	0
+R-HSA-9705461	Reaction	p-Y-STAT1,3,5 dimer binds SOCS1 gene	R-HSA-1280215	0
+R-HSA-9705465	Reaction	p-Y-STAT1,3,5 dimer binds SOCS3 gene	R-HSA-1280215	0
+R-HSA-9705466	BlackBoxEvent	p-Y-STAT1,3,5 dimer enhances expression of SOCS1	R-HSA-1280215	0
+R-HSA-9705467	Reaction	SOCS1,3 binds p-4Y-CSF3R:CSF3 dimer:LYN:p-Y-JAK1:p-JAK2:p-SYK:p-HCK:p-TYK2	R-HSA-1280215	2
+R-HSA-9705726	BlackBoxEvent	SOCS1,3:p-4Y-CSF3R:CSF3 dimer:LYN:p-Y-JAK1:p-JAK2:p-SYK:p-HCK:p-TYK2 is endocytosed	R-HSA-1280215	3
+R-HSA-9705729	Reaction	SOCS1,3:p-4Y-CSF3R:CSF3 dimer:LYN:p-Y-JAK1:p-JAK2:p-SYK:p-HCK:p-TYK2 binds CUL5, ELOB, ELOC, RNF7	R-HSA-1280215	1
+R-HSA-9705738	BlackBoxEvent	SOCS1,3 ubiquitinates CSF3R in SOCS1,3:p-4Y-CSF3R:CSF3 dimer:LYN:p-Y-JAK1:p-JAK2:p-SYK:p-HCK:p-TYK2:CUL5:ELOB:ELOC:RNF7	R-HSA-1280215	2
+R-HSA-9706287	Reaction	Active FLT3 binds to ABL2	R-HSA-1280215	1
+R-HSA-9706293	Reaction	Active FLT3 binds to CBL	R-HSA-1280215	4
+R-HSA-9706298	Reaction	Active FLT3 binds to CSK	R-HSA-1280215	1
+R-HSA-9706304	Reaction	Active FLT3 binds to GRAP2	R-HSA-1280215	2
+R-HSA-9706308	Reaction	Active FLT3 binds to GRB10	R-HSA-1280215	2
+R-HSA-9706312	Reaction	Active FLT3 binds to LCK	R-HSA-1280215	1
+R-HSA-9706315	Reaction	Active FLT3 binds to SH2B3	R-HSA-1280215	3
+R-HSA-9706319	Reaction	Active FLT3 binds to SLA	R-HSA-1280215	3
+R-HSA-9706323	Reaction	Active FLT3 binds to SLA2	R-HSA-1280215	3
+R-HSA-9706328	Reaction	Active FLT3 binds to SOCS2	R-HSA-1280215	2
+R-HSA-9706330	Reaction	Active FLT3 binds to SOCS6	R-HSA-1280215	2
+R-HSA-9706336	Reaction	Active FLT3 binds to SYK	R-HSA-1280215	1
+R-HSA-9706340	Reaction	Active FLT3:p-Y-GRB10 binds PIK3R1	R-HSA-1280215	1
+R-HSA-9706344	Reaction	FLT3 phosphorylates GRB10	R-HSA-1280215	1
+R-HSA-9706345	Reaction	Active FLT3:p-Y GRB10:PIK3R1 binds PIK3CA	R-HSA-1280215	2
+R-HSA-9706350	Reaction	FLT3 phosphorylates CBL	R-HSA-1280215	3
+R-HSA-9706354	BlackBoxEvent	Ubiquitination of FLT3	R-HSA-1280215	5
+R-HSA-9706364	BlackBoxEvent	Internalization of ubiquitinated FLT3	R-HSA-1280215	3
+R-HSA-9707977	BlackBoxEvent	CSF3 dimer:2xK48polyUb-K655,p-4Y-CSF3R:LYN:p-Y-JAK1:p-JAK2:p-Y-SYK:p-HCK:p-TYK2 translocates from the endocytic vesicle membrane to the lysosomal membrane	R-HSA-1280215	3
+R-HSA-9709831	Reaction	HSP90 binds TBK1 and IRF3	R-HSA-168249	1
+R-HSA-9709842	Reaction	MAVS binds TOMM70	R-HSA-168249	1
+R-HSA-9709852	Reaction	MAVS:TOMM70 recruits HSP90:TBK1:IRF3	R-HSA-168249	2
+R-HSA-9710959	Reaction	p-STAT1 dimer binds KPNA1	R-HSA-1280215	1
+R-HSA-9710963	Reaction	p-STAT1dimer:KPNA1 binds KPNB1	R-HSA-1280215	1
+R-HSA-9714959	Reaction	TNF-alpha inhibitors bind to TNF(1-233) trimer	R-HSA-1280215	2
+R-HSA-9724670	Reaction	C-ter TLR7 dimer binds imiquimod	R-HSA-168249	4
+R-HSA-9724685	Reaction	IgE binds omalizumab	R-HSA-168249	2
+R-HSA-9725206	Reaction	IgE binds FCERI	R-HSA-168249	1
+R-HSA-9730967	BlackBoxEvent	STAT1 stimulates SMAD7 gene transcription	R-HSA-1280215	4
+R-HSA-9732729	Reaction	Activated JAK1 binds RAF1	R-HSA-1280215	1
+R-HSA-9732738	BlackBoxEvent	JAK1-mediated phosphorylation of RAF1	R-HSA-1280215	1
+R-HSA-9732753	BlackBoxEvent	JAK1-activated RAF1 phosphorylates MAPKs	R-HSA-1280215	1
+R-HSA-9733314	Reaction	CSF1R trans-autophosphorylates on tyrosine-561	R-HSA-1280215	0
+R-HSA-9733316	BlackBoxEvent	p-Y-CBL autoubiquitinates and multiubiquitinates p-Y561-CSF1R in CSF1 dimer:p-Y561-CSF1R dimer:p-Y-CBL	R-HSA-1280215	0
+R-HSA-9733323	Reaction	Src family kinases phosphorylate CBL in CSF1 dimer:p-Y561-CSF1R dimer:CBL	R-HSA-1280215	0
+R-HSA-9733330	Reaction	CSF1 dimer,IL34 dimer:p-Y561-CSF1R dimer:SFK binds GRB2:SOS1	R-HSA-1280215	0
+R-HSA-9733331	Reaction	CSF1 dimer,IL34 dimer:p-Y561-CSF1R:GRB2:SOS1 dissociates yielding CSF1 dimer,IL34 dimer:p-Y561-CSF1R:SFK and GRB2:SOS1	R-HSA-1280215	0
+R-HSA-9734547	BlackBoxEvent	JAK2-activated MAPKs phosphorylate YBX1	R-HSA-1280215	0
+R-HSA-9736836	BlackBoxEvent	Phosphorylated YBX1 translocates to the nucleus	R-HSA-1280215	2
+R-HSA-9749464	Reaction	TP53 binds the IKBIP gene promoter	R-HSA-1280215|R-HSA-168249	1
+R-HSA-9749471	Reaction	NLRX1 binds CHUK:IKBKB:IKBKG	R-HSA-1280215|R-HSA-168249	1
+R-HSA-9749487	BlackBoxEvent	TP53 stimulates IKBIP gene expression	R-HSA-1280215|R-HSA-168249	1
+R-HSA-9749494	Reaction	IKBIP binds IKBKB and CHUK	R-HSA-1280215|R-HSA-168249	1
+R-HSA-9749505	Reaction	LRRC14 binds IKBKB and CHUK	R-HSA-1280215|R-HSA-168249	1
+R-HSA-9750226	Reaction	NLRC5 binds IKBKB and CHUK	R-HSA-1280215|R-HSA-168249	1
+R-HSA-9750942	BlackBoxEvent	USP14 deubiquitinates NLRC5	R-HSA-1280215|R-HSA-168249	1
+R-HSA-9750946	BlackBoxEvent	TRAF2,6 ubiquitinates NLRC5	R-HSA-1280215|R-HSA-168249	1
+R-HSA-975097	Reaction	Activated TRAF6:p-IRAK2 interacts with TAK1 complex upon TLR7/8 or 9 stimulation	R-HSA-168249	3
+R-HSA-975098	Reaction	MyD88 oligomerization within the complex of activated TLR 7/8 or 9 : MyD88	R-HSA-168249	3
+R-HSA-975100	Reaction	Dissociation of hp-IRAK1/or IRAK2:TRAF6-oligomer from the p-IRAK4 :oligo-Myd88:activated TLR7/8 or 9 complex	R-HSA-168249	2
+R-HSA-975103	Reaction	Auto phosphorylation of TAK1 bound to p-IRAK2:pUb oligo-TRAF6: free K63 pUb:TAB1:TAB2/TAB3  upon TLR7/8 or 9 activation	R-HSA-168249	3
+R-HSA-975106	Reaction	Phosphorylation and release of IRF7 upon TLR7/8 or 9 activation	R-HSA-168249	2
+R-HSA-975111	Reaction	TRAF6 binds to hp- IRAK1/or p-IRAK2:p-IRAK4:MyD88:activated TLR7/8 or 9  	R-HSA-168249	4
+R-HSA-975115	Reaction	IRAK1/or IRAK2 binds to the activated IRAK4 :MyD88:activated TLR 7/8 or 9	R-HSA-168249	4
+R-HSA-975118	BlackBoxEvent	TRAF6 ubiquitinqtes IRF7 within the activated TLR7/8 or 9 complex	R-HSA-168249	2
+R-HSA-975119	Reaction	NEMO subunit of IKK complex binds to activated IRAK1 upon stimulation of TLR7/8 or 9	R-HSA-168249	3
+R-HSA-975122	Reaction	Pellino ubiquitinates hp-IRAK1 upon TLR7/8 or 9 activation<br>	R-HSA-168249	3
+R-HSA-975125	Reaction	Multiple IRAK1 autophosphorylation steps within the complex pIRAK4:MyD88:activated TLR7/8 or 9	R-HSA-168249	1
+R-HSA-975134	Reaction	Second phosphorylation of IRAK1 by IRAK4 bound to MyD88: activated TLR 7/8 or 9	R-HSA-168249	1
+R-HSA-975139	Reaction	IRAK1 phosphorylates Pellino upon TLR7/8 or 9 activation 	R-HSA-168249	3
+R-HSA-975142	Reaction	Pellino binds hp-IRAK1:TRAF6 upon TLR7/8 or 9 activation	R-HSA-168249	2
+R-HSA-975147	BlackBoxEvent	Auto ubiquitination of oligo-TRAF6 bound to p-IRAK2 at endosome membrane	R-HSA-168249	1
+R-HSA-975156	Reaction	IRAK4 binds to the activated TLR7/8 or 9 receptor:MyD88 complex 	R-HSA-168249	4
+R-HSA-975160	Reaction	Phosphorylation of IRAK2 bound to the activated IRAK4:MyD88 oligomer:activated TLR 7/8 or 9	R-HSA-168249	1
+R-HSA-975170	Reaction	IRAK4 autophosphorylation in the complex with MyD88:activated TLR 7/8 or 9	R-HSA-168249	2
+R-HSA-975175	Reaction	MyD88 interacts with the activated TLR receptor 7, 8 or 9 	R-HSA-168249	4
+R-HSA-975180	Reaction	First phosphorylation of IRAK1 by IRAK4 bound to MyD88:activated TLR 7/8 or 9	R-HSA-168249	2
+R-HSA-975185	Reaction	IRAK2 induces TRAF6 oligomerization initiated from endosomal compartments	R-HSA-168249	1
+R-HSA-975188	Reaction	TRAF6 interacts with IRF7 upon TLR7/8 or 9 activation	R-HSA-168249	3
+R-HSA-9757951	BlackBoxEvent	CASP8 cleaves N4BP1 at D424, D490	R-HSA-1280215|R-HSA-168249	1
+R-HSA-9757954	Reaction	N4BP1 binds IKBKG	R-HSA-1280215|R-HSA-168249	1
+R-HSA-975852	Reaction	IRAK1/or IRAK2 binds to the activated IRAK4 :oligo MyD88:activated TLR5 or 10 complex	R-HSA-168249	3
+R-HSA-975853	Reaction	Multiple IRAK1 autophosphorylation within the complex p-IRAK4:oligo MyD88:activated TLR	R-HSA-168249	1
+R-HSA-975857	Reaction	TRAF6 binds to hp- IRAK1 or p-IRAK2	R-HSA-168249	4
+R-HSA-9758604	BlackBoxEvent	Ubiquitination of IKBKG by TRAF6	R-HSA-1280215|R-HSA-168249	2
+R-HSA-975861	Reaction	Phosphorylation of IRAK2 bound to the activated IRAK4:MyD88 oligomerl:activated TLR5 or 10 complex	R-HSA-168249	1
+R-HSA-975865	Reaction	IRAK4 autophosphorylation within the complex activated TLR:MyD88	R-HSA-168249	2
+R-HSA-975866	Reaction	MyD88 forms a complex with the activated TLR receptor	R-HSA-168249	2
+R-HSA-975873	Reaction	IRAK4 binds to MyD88 bound to the activated TLR5 or 10 receptor	R-HSA-168249	2
+R-HSA-975874	Reaction	Second phosphorylation of IRAK1 by IRAK4 bound to MyD88:activated TLR complex	R-HSA-168249	1
+R-HSA-975878	Reaction	First phosphorylation of IRAK1 by IRAK4 bound to MyD88:activated TLR	R-HSA-168249	2
+R-HSA-975879	Reaction	Dissociation of hp-IRAK1:TRAF6 or IRAK2:TRAF6-oligomer from the activated TLR5 or 10:oligo-Myd88:p-IRAK4 complex	R-HSA-168249	2
+R-HSA-975880	Reaction	MyD88 oligomerization within the complex of activated TLR:MyD88	R-HSA-168249	2
+R-HSA-9761344	Reaction	USP18 binds IKBKG within IKK complex	R-HSA-1280215|R-HSA-168249	1
+R-HSA-976743	Reaction	Factor I inactivates plasma Factor H-bound C3b	R-HSA-168249	1
+R-HSA-976768	Reaction	Factor H binds to C3b	R-HSA-168249	2
+R-HSA-976801	Reaction	Complement factor I complex formation	R-HSA-168249	2
+R-HSA-976810	Reaction	Complement factor I binds to extracellular Factor H:C3b	R-HSA-168249	1
+R-HSA-976991	Reaction	Prolactin receptor ligands bind the prolactin receptor	R-HSA-1280215	1
+R-HSA-977359	Reaction	Complement factor I binds to membrane-associated Factor H:C3b	R-HSA-168249	1
+R-HSA-977363	Reaction	Factor H binds to C3bBb	R-HSA-168249	2
+R-HSA-977371	Reaction	Factor I inactivates Factor H-boundC3b	R-HSA-168249	2
+R-HSA-977375	Reaction	CR1 binds C3bBb/C4bC2a	R-HSA-168249	1
+R-HSA-9773803	Reaction	Active IKBKB phosphorylates NF-kappa-B inhibitor 	R-HSA-1280215|R-HSA-168249	3
+R-HSA-977602	Reaction	Complement factor I binds to MCP, CR1:C4b, C3b	R-HSA-168249	2
+R-HSA-977605	Reaction	Factor H displaces Bb	R-HSA-168249	1
+R-HSA-977615	Reaction	Factor I inactivates MCP/CR1-bound C4b/C3b	R-HSA-168249	3
+R-HSA-977619	Reaction	CD55 (DAF) promotes C3bBb/C4bC2a dissociation	R-HSA-168249	2
+R-HSA-977626	Reaction	C4b-binding protein binds C4b	R-HSA-168249	3
+R-HSA-977629	Reaction	Displacement of C2a/Bb by CR1	R-HSA-168249	3
+R-HSA-981535	Reaction	CD55 (DAF) binds C3bBb, C4bC2a	R-HSA-168249	3
+R-HSA-981539	Reaction	C3b binds to cell surface	R-HSA-168249	1
+R-HSA-981621	Reaction	C3 convertases spontaneously dissociate	R-HSA-168249	2
+R-HSA-981637	Reaction	Complement factor I inactivates C4BP-bound C4b	R-HSA-168249	1
+R-HSA-981648	BlackBoxEvent	C4b binding protein binds C4bC2a	R-HSA-168249	1
+R-HSA-981658	Reaction	Complement factor I binds C4BP	R-HSA-168249	2
+R-HSA-981665	Reaction	C4b binding protein binds Protein S	R-HSA-168249	1
+R-HSA-981680	BlackBoxEvent	C4b binding protein displaces C2a	R-HSA-168249	1
+R-HSA-981713	Reaction	C4b binds to cell surface	R-HSA-168249	2
+R-HSA-981728	Reaction	Factor H binds to membrane-associated C3b	R-HSA-168249	1
+R-HSA-9817983	Reaction	CSF1 dimer,IL34 dimer:p-Y561-CSF1R dimer:SFK binds CBL	R-HSA-1280215	0
+R-HSA-9818010	Reaction	CSF1 dimer,IL34 dimer:p-Y561-CSF1R dimer binds SRC family kinases FYN,HCK,SRC,YES1	R-HSA-1280215	0
+R-HSA-9823904	BlackBoxEvent	TBK1 is ubiquitinated within TBK1:K63polyUb-TANK:K63polyUb-TRAF3:TRIF:activated TLR4	R-HSA-168249	4
+R-HSA-9823906	Reaction	TBK1 is phosphorylated within the activated TLR4 complex	R-HSA-168249	4
+R-HSA-9823910	Reaction	Recruitment of TBK1 to K63polyUb-TANK:K63polyUb-TRAF3:TRIF:activated TLR4 	R-HSA-168249	5
+R-HSA-9823932	Reaction	Recruitment of IKKε (IKBKE) to K63polyUb-TANK:K63polyUb-TRAF3:TRIF:activated TLR4 	R-HSA-168249	3
+R-HSA-9823934	Reaction	OPTN binds TBK1 within the activated TLR4 complex	R-HSA-168249	2
+R-HSA-9823939	BlackBoxEvent	IKKε (IKBKE) is ubiquitinated within the activated TLR4	R-HSA-168249	2
+R-HSA-9824732	Reaction	G or G analog binds C-ter TLR7 dimer	R-HSA-168249	4
+R-HSA-9824882	Reaction	IKKε (IKBKE) is phosphorylated within the activated TLR4 complex	R-HSA-168249	4
+R-HSA-982765	Polymerisation	Growth hormone forms dimers and oligomers	R-HSA-1280215	1
+R-HSA-982768	BlackBoxEvent	GH:GHR:JAK2 complex undergoes a conformational change	R-HSA-1280215	1
+R-HSA-982775	Reaction	Growth hormone receptor dimerizes	R-HSA-1280215	1
+R-HSA-982778	Reaction	Growth hormone binds the growth hormone receptor	R-HSA-1280215	1
+R-HSA-982792	Reaction	Growth hormone receptor binds JAK2	R-HSA-1280215	1
+R-HSA-982807	Reaction	JAK2 phosphorylation of GHR	R-HSA-1280215	2
+R-HSA-982810	BlackBoxEvent	JAK2 phosphorylation	R-HSA-1280215	2
+R-HSA-9828196	Reaction	TBK1 binds K63-pUb-TANK:K63-pUb-TRAF3:TRIF:activated TLR3 	R-HSA-168249	4
+R-HSA-9828200	BlackBoxEvent	TBK1 is ubiquitinated within TBK1:K63polyUb-TANK:K63polyUb-TRAF3:TRIF:activated TLR3	R-HSA-168249	4
+R-HSA-9828204	Reaction	IKKε (IKBKE) binds K63-pUb-TANK:K63-pUb-TRAF3:TRIF:activated TLR3 	R-HSA-168249	5
+R-HSA-9828205	Reaction	TBK1 is phosphorylated within the activated TLR3 complex	R-HSA-168249	5
+R-HSA-9828209	Reaction	OPTN binds TBK1 within the activated TLR3 complex	R-HSA-168249	2
+R-HSA-9830706	Reaction	IKKε (IKBKE) is phosphorylated within the activated TLR3 complex	R-HSA-168249	4
+R-HSA-9830710	BlackBoxEvent	IKKε (IKBKE) is ubiquitinated within the activated TLR3 complex	R-HSA-168249	2
+R-HSA-983138	Reaction	Transport of MHC heterotrimer to ER exit site	R-HSA-1280218	4
+R-HSA-983140	Reaction	Transfer of Ub from E2 to substrate and release of E2	R-HSA-1280218	3
+R-HSA-983142	Reaction	Formation of peptide loading complex (PLC)	R-HSA-1280218	6
+R-HSA-983144	Reaction	Transport of Antigen peptide in to ER	R-HSA-1280218	4
+R-HSA-983145	Reaction	Binding of newly synthesized MHC class I heavy chain (HC) with calnexin	R-HSA-1280218	6
+R-HSA-983146	Reaction	Interaction of beta-2-microglobulin (B2M) chain with  class I HC	R-HSA-1280218	3
+R-HSA-983147	Reaction	Release of E3 from polyubiquitinated substrate	R-HSA-1280218	3
+R-HSA-983148	Reaction	Interaction of Erp57 with MHC class I HC	R-HSA-1280218	0
+R-HSA-983150	BlackBoxEvent	Proteasomal cleavage of substrate	R-HSA-1280218	6
+R-HSA-983152	Reaction	Transfer of ubiquitin from E1 to E2	R-HSA-1280218	3
+R-HSA-983153	Reaction	E1 mediated ubiquitin activation	R-HSA-1280218	3
+R-HSA-983156	BlackBoxEvent	Polyubiquitination of substrate	R-HSA-1280218	4
+R-HSA-983157	Reaction	Interaction of E3 with substrate and E2-Ub complex	R-HSA-1280218	4
+R-HSA-983158	BlackBoxEvent	Trimming of peptides in ER	R-HSA-1280218	3
+R-HSA-983161	Reaction	Dissociation of the Antigenic peptide:MHC:B2M peptide loading complex	R-HSA-1280218	5
+R-HSA-983162	BlackBoxEvent	Trimming of N-ter extended precursor fragments by cytosolic aminopeptidases	R-HSA-1280218	5
+R-HSA-9833436	Reaction	RSV N binds PKR	R-HSA-1280215	1
+R-HSA-9833635	BlackBoxEvent	p-PKR dimer localizes to the nucleus	R-HSA-1280215	8
+R-HSA-9833723	Reaction	PKR forms a dimer	R-HSA-1280215	6
+R-HSA-9833777	Reaction	PKR binds activating host RNA	R-HSA-1280215	14
+R-HSA-9833820	Reaction	PKR dimer autophosphorylates	R-HSA-1280215	10
+R-HSA-9833973	BlackBoxEvent	ISGylation of PKR	R-HSA-1280215	1
+R-HSA-983421	BlackBoxEvent	Journey of cargo through Golgi complex	R-HSA-1280218	4
+R-HSA-983422	Reaction	Disassembly of COPII coated vesicle	R-HSA-1280218	3
+R-HSA-983424	Reaction	Budding of COPII coated vesicle	R-HSA-1280218	2
+R-HSA-983425	Reaction	Recruitment of Sec31p:Sec13p to prebudding complex and formation of COPII vesicle	R-HSA-1280218	2
+R-HSA-983426	Reaction	Capturing cargo and formation of prebudding complex	R-HSA-1280218	3
+R-HSA-983427	BlackBoxEvent	Expression of peptide bound class I MHC on cell surface	R-HSA-1280218	3
+R-HSA-9834807	Reaction	ILF3 binds PKR	R-HSA-1280215	5
+R-HSA-9834809	BlackBoxEvent	SUMOylation of PKR	R-HSA-1280215	2
+R-HSA-9834821	Reaction	p-PRKRA dimer binds PKR	R-HSA-1280215	5
+R-HSA-9835121	Reaction	Heparin binds PKR	R-HSA-1280215	4
+R-HSA-9835189	Reaction	NCK1 binds PKR	R-HSA-1280215	1
+R-HSA-9835328	Reaction	NPM binds PKR	R-HSA-1280215	1
+R-HSA-9835358	Reaction	p-TARBP2 binds PKR	R-HSA-1280215	8
+R-HSA-9835385	Reaction	DUS2 binds PKR	R-HSA-1280215	1
+R-HSA-9835411	Reaction	FA core complex:HSP70s binds PKR	R-HSA-1280215	4
+R-HSA-9835443	Reaction	STAT1,STAT3 binds PKR	R-HSA-1280215	3
+R-HSA-9835454	Reaction	DNAJC3 binds PKR	R-HSA-1280215	4
+R-HSA-9835885	Reaction	p-PKR dimer phosphorylates eIF2-alpha	R-HSA-1280215	4
+R-HSA-9835940	Reaction	HCMV TRS1 binds PKR dimer	R-HSA-1280215	2
+R-HSA-9835944	Reaction	ADAR1 binds PKR	R-HSA-1280215	8
+R-HSA-9835949	Reaction	HIV Tat72 binds PKR	R-HSA-1280215	4
+R-HSA-9835992	Reaction	VTRNA2-1 binds PKR	R-HSA-1280215	8
+R-HSA-9836159	BlackBoxEvent	p-PKR dimer phosphorylates DHX9	R-HSA-1280215	2
+R-HSA-9836184	Reaction	p-PKR dimer phosphorylates CDK1	R-HSA-1280215	2
+R-HSA-9836322	Reaction	p-PKR dimer phosphorylates MKK6	R-HSA-1280215	2
+R-HSA-9836362	Reaction	p-PKR dimer phosphorylates TP53 tetramer	R-HSA-1280215	7
+R-HSA-9836383	Reaction	p-PKR dimer phosphorylates ILF3:ILF2	R-HSA-1280215	3
+R-HSA-9836404	Reaction	p-PKR dimer phosphorylates MAPT	R-HSA-1280215	1
+R-HSA-9836435	Reaction	p-PKR dimer phosphorylates SNCA	R-HSA-1280215	2
+R-HSA-9836449	Reaction	p-PKR dimer phosphorylates HIV tat	R-HSA-1280215	3
+R-HSA-9836500	Reaction	IKK complex is activated by PKR	R-HSA-1280215	5
+R-HSA-9836515	Reaction	p-PKR dimer phosphorylates PTPN2	R-HSA-1280215	1
+R-HSA-9836606	Reaction	SPHK1 binds PKR	R-HSA-1280215	1
+R-HSA-9836617	Reaction	p-PKR dimer phosphorylates SPHK1	R-HSA-1280215	1
+R-HSA-9836621	BlackBoxEvent	p-S225-SPHK1 localizes to cytosol	R-HSA-1280215	1
+R-HSA-9836664	Reaction	p-PKR dimer phosphorylates PPP2R5A	R-HSA-1280215	4
+R-HSA-9836702	Reaction	PKR inhibitors bind PKR	R-HSA-1280215	4
+R-HSA-983696	Reaction	The Immunoglobulin of the BCR binds antigen	R-HSA-1280218	11
+R-HSA-983700	Reaction	SYK binds the activated BCR	R-HSA-1280218	4
+R-HSA-983703	Reaction	p-6Y-SYK phosphorylates BLNK (SLP65)	R-HSA-1280218	9
+R-HSA-983707	Reaction	SYK autophosphorylates at the activated BCR	R-HSA-1280218	8
+R-HSA-983709	Reaction	LYN, FYN, BLK phosphorylate ITAMs of Ig-alpha (CD79A) and Ig-beta (CD79B)	R-HSA-1280218	7
+R-HSA-9839016	Reaction	PKR binds viral dsRNA	R-HSA-1280215	6
+R-HSA-9839025	Reaction	HIV TAR RNA binds PKR	R-HSA-1280215	2
+R-HSA-9855685	Reaction	factor XII + prekallikrein:kininogen:cell surface receptor -> prekallikrein:kininogen:cell surface receptor:factor XII	R-HSA-168249	5
+R-HSA-9855705	Reaction	factor XII + polyanionic activator -> factor XII:polyanionic activator (in plasma)	R-HSA-168249	6
+R-HSA-9855735	Reaction	factor XII:polyanionic activator -> factor XIIa + polyanionic activator (autocatalysis)	R-HSA-168249	5
+R-HSA-9857814	Reaction	prekallikrein:kininogen:cell surface receptor:factor XII -> factor XIIa + prekallikrein:kininogen:cell surface receptor (FXII autocatalysis on the cell surface)	R-HSA-168249	9
+R-HSA-9857939	Reaction	prekallikrein + kininogen -> prekallikrein:kininogen 	R-HSA-168249	6
+R-HSA-9857945	Reaction	prekallikrein:kininogen:C1QBP, C1QBP:KRT1, PLAUR:KRT1-> kallikrein:kininogen:C1QBP, C1QBP:KRT1, PLAUR:KRT1 (PRCP catalyst) 	R-HSA-168249	1
+R-HSA-9857952	Reaction	prekallikrein:kininogen binds cell surface receptors 	R-HSA-168249	8
+R-HSA-9860264	Reaction	TASL is phosphorylated	R-HSA-168249	1
+R-HSA-9860273	Reaction	Dimerization of p-S446-IRF5	R-HSA-168249	2
+R-HSA-9860278	BlackBoxEvent	p-S446-IRF5 dimer translocates to the nucleus	R-HSA-168249	1
+R-HSA-9860290	Reaction	TASL recruits IRF5	R-HSA-168249	1
+R-HSA-9860292	Reaction	Activated IKBKB phosphorylates IRF5	R-HSA-168249	3
+R-HSA-9860295	Reaction	SLC15A4 binds TASL	R-HSA-168249	3
+R-HSA-990526	BlackBoxEvent	Recruitment of ITCH and K48 ubiquitination of MAVS	R-HSA-168249	1
+R-HSA-990528	Reaction	Interaction of PCBP2 with MAVS	R-HSA-168249	1
+R-HSA-9909046	Reaction	kallikrein:kininogen:cell surface receptor:factor XII -> kallikrein:kininogen:cell surface receptor + factor XIIa (kallikrein catalyst)	R-HSA-168249	6
+R-HSA-9909048	Reaction	prekallikrein:kininogen:cell surface receptor:factor XII -> kallikrein:kininogen:cell surface receptor:factor XII (FXII catalyst)	R-HSA-168249	6
+R-HSA-9909510	Reaction	FKBP5 binds CHUK:IKBKB:IKBKG	R-HSA-1280215	2
+R-HSA-9909519	Reaction	IFI44, IFI44L binds FKBP5	R-HSA-1280215	2
+R-HSA-9909594	Reaction	ATF3 binding to CD274 gene	R-HSA-1280218	2
+R-HSA-9909602	Reaction	MYC,MYCN binding to CD274 gene	R-HSA-1280218	3
+R-HSA-9909604	Reaction	CD274 gene binding to Nucleosome	R-HSA-1280218	3
+R-HSA-9909608	Reaction	IRF1 binding to CD274 promoter	R-HSA-1280218	3
+R-HSA-9909609	Reaction	STAT3 dimer binding to CD274 gene	R-HSA-1280218	3
+R-HSA-9909610	Reaction	AP-1 binding to CD274 gene	R-HSA-1280218	2
+R-HSA-9909611	Reaction	PRC2(EZH2) core binding to CD274 gene promoter	R-HSA-1280218	2
+R-HSA-9909618	Reaction	HIF1A,EPAS1 binding to CD274 gene	R-HSA-1280218	3
+R-HSA-9909622	Reaction	NFKB_complex binding to CD274 gene	R-HSA-1280218	3
+R-HSA-9909623	BlackBoxEvent	CD274 Transcription	R-HSA-1280218	5
+R-HSA-9909628	Reaction	Trimethylation of CD274 gene chromatin by MLL1/3 complex	R-HSA-1280218	2
+R-HSA-9909631	Reaction	Trimethylation of CD274 gene promoter by EZH2	R-HSA-1280218	2
+R-HSA-9909632	Reaction	CTNNB1 binding to CD274 gene	R-HSA-1280218	3
+R-HSA-9909635	Reaction	BRD4 binding to CD274 gene chromatin	R-HSA-1280218	3
+R-HSA-9909646	Reaction	MLL1,MLL3 complex binding to CD274 gene chromatin	R-HSA-1280218	2
+R-HSA-9909652	Reaction	NFE2L2 binding to CD274 gene	R-HSA-1280218	3
+R-HSA-9909654	Reaction	YAP1/TAZ binding to CD274 gene	R-HSA-1280218	3
+R-HSA-9909657	Reaction	STAT1 dimer binding to CD274 gene	R-HSA-1280218	2
+R-HSA-9912636	BlackBoxEvent	Proteasomal cleavage of intracellular substrate (PA28-alpha-beta-20S proteasome catalyst)	R-HSA-1280218	1
+R-HSA-9912655	BlackBoxEvent	Proteasomal cleavage of intracellular substrate (immunoproteasome catalyst)	R-HSA-1280218	5
+R-HSA-9912747	BlackBoxEvent	Proteasomal clevage of exogenous antigen (immunoproteasome catalyst)	R-HSA-1280218	2
+R-HSA-9912751	BlackBoxEvent	Proteasomal cleavage of partially digested antigen (immunoproteasome catalyst)	R-HSA-1280218	2
+R-HSA-9921802	Reaction	IFI6 binds HSPA5	R-HSA-1280215	1
+R-HSA-9921830	Reaction	IFI6, IFI27 binds DDX58	R-HSA-1280215	2
+R-HSA-9924831	Reaction	IFI27 binds IFIH1	R-HSA-1280215	0
+R-HSA-9924908	Reaction	CD274 mRNA binds miR-93 RISC	R-HSA-1280218	2
+R-HSA-9924921	Reaction	CD274 mRNA binds miR-34 RISC	R-HSA-1280218	2
+R-HSA-9924968	Reaction	CD274 mRNA binds miR-429 RISC	R-HSA-1280218	2
+R-HSA-9925087	Reaction	CD274 mRNA binds miR-138-5p RISC	R-HSA-1280218	2
+R-HSA-9925095	Reaction	CD274 mRNA binds miR-340 RISC	R-HSA-1280218	1
+R-HSA-9925158	Reaction	CD274 mRNA binds miR-152 RISC	R-HSA-1280218	2
+R-HSA-9925159	Reaction	CD274 mRNA binds miR-140 RISC	R-HSA-1280218	2
+R-HSA-9925190	BlackBoxEvent	CD274 translation	R-HSA-1280218	5
+R-HSA-9925246	Reaction	CD274 mRNA binds miR-Let7-a1 RISC	R-HSA-1280218	2
+R-HSA-9925270	Reaction	CD274 mRNA binds miR-148a-3p RISC	R-HSA-1280218	2
+R-HSA-9925289	Reaction	CD274 mRNA binds miR-424 RISC	R-HSA-1280218	2
+R-HSA-9925320	Reaction	CD274 mRNA binds miR-142-5p RISC	R-HSA-1280218	3
+R-HSA-9925324	Reaction	CD274 mRNA binds miR-200B/C RISC	R-HSA-1280218	2
+R-HSA-9927247	Reaction	ISGylation of DDX58 (RIG-I)	R-HSA-1280215	1
+R-HSA-9929350	Reaction	Ubiquitination of CD274 by BTRC-SCF E3-ligase complex	R-HSA-1280218	1
+R-HSA-9929352	Reaction	Ubiquitinated CD274 is degraded by the 26S proteasome	R-HSA-1280218	1
+R-HSA-9929353	Reaction	Deubiquitination of CD274	R-HSA-1280218	2
+R-HSA-9929357	Reaction	p-S184,T180-CD274 binds to BTRC-SCF E3 ubiquitin ligase complex	R-HSA-1280218	1
+R-HSA-9929360	Reaction	GSK3B phosphorylates CD274	R-HSA-1280218	3
+R-HSA-9929482	Reaction	CDK4:CCND1 phosphorylates SPOP	R-HSA-1280218	1
+R-HSA-9929484	Reaction	SPOP:CUL3:RBX1 binds to CD274	R-HSA-1280218	2
+R-HSA-9929486	Reaction	SPOP-mediated degradation of CD274 by 26S Proteosome	R-HSA-1280218	2
+R-HSA-9929487	Reaction	p-S6-SPOP binds YWHAG	R-HSA-1280218	1
+R-HSA-9929490	Reaction	CD274 ubiquitination by SPOP:CUL3:RBX1 complex	R-HSA-1280218	2
+R-HSA-9931262	BlackBoxEvent	Transport of N-glycosylated CD274 to Golgi	R-HSA-1280218	1
+R-HSA-9931264	Reaction	Active transport of ubiquitinated CD274 from ER to cytosol	R-HSA-1280218	1
+R-HSA-9931286	Reaction	CD274 N-linked glycosylation in ER	R-HSA-1280218	2
+R-HSA-9931288	Reaction	K63-Ub-polyLacNac-Glycosylated CD274 transport to plasma membrane	R-HSA-1280218	1
+R-HSA-9931290	Reaction	IL6-activated JAK1 phosphorylates CD274	R-HSA-1280218	1
+R-HSA-9931292	Reaction	AMPK phosphorylates CD274	R-HSA-1280218	2
+R-HSA-9931297	Reaction	B3GNT3 mediated CD274 glycosylation in Golgi	R-HSA-1280218	2
+R-HSA-9931298	Reaction	Ubiquitination of CD274 by ERAD complex	R-HSA-1280218	1
+R-HSA-9931313	Reaction	p-S195-CD274 binds ERAD complex	R-HSA-1280218	1
+R-HSA-9931314	Reaction	Proteasomal degradation of polyUb-p-S195-CD274	R-HSA-1280218	1
+R-HSA-9931409	Reaction	NEK2 phosphorylates CD274	R-HSA-1280218	1
+R-HSA-9931418	Reaction	CK2 phosphorylates CD274	R-HSA-1280218	1
+R-HSA-9931419	BlackBoxEvent	Transport of p-S184,T180-CD274 to cytosol	R-HSA-1280218	1
+R-HSA-9931430	Reaction	MIB2-mediated K63-ubiquitination of CD274	R-HSA-1280218	1
+R-HSA-9936162	Reaction	PD-1 binds PD-L1,PD-L2	R-HSA-1280218	1
+R-HSA-9938014	Reaction	BCL6 and BACH2:MAFK bind the PRDM1 (BLIMP1) gene	R-HSA-1280218	1
+R-HSA-9938034	Reaction	BATF, CEBPA, HOXC4, RELA:NFKB1, NFKB2:RELB, TCF3:E2F2, PAX5, IRF8, STAT6, MYB, and E2F5,7,8 bind the AICDA gene	R-HSA-1280218	1
+R-HSA-9938539	Reaction	kallikrein:kininogen:cell surface receptor -> kallikrein + cleaved kininogen:cell surface receptor + bradykinin	R-HSA-168249	4
+R-HSA-9940496	Reaction	PAX5, BAF, TFIID, CREBBP, and MLL3,4 complex bind the BACH2 gene	R-HSA-1280218	0
+R-HSA-9940501	BlackBoxEvent	PAX5 positively regulates the expression of BACH2	R-HSA-1280218	0
+R-HSA-9940541	BlackBoxEvent	B cell receptor (BCR) extracts antigen from follicular dendritic cell	R-HSA-1280218	0
+R-HSA-9940542	BlackBoxEvent	AICDA translocates from the cytosol to the nucleus	R-HSA-1280218	2
+R-HSA-9940572	BlackBoxEvent	BATF, CEBPA, HOXC4, RELA:NFKB1, NFKB2:RELB, TCF3:E2F2, PAX5, IRF8, STAT6 positively regulate expression of AICDA	R-HSA-1280218	1
+R-HSA-9940575	Reaction	B cell receptor of germinal B cell binds antigen presented by follicular dendritic cell	R-HSA-1280218	4
+R-HSA-9941556	BlackBoxEvent	Endocytosis of BCR:Antigen	R-HSA-1280218	0
+R-HSA-9941587	Reaction	Germinal center B cell interacts with T follicular helper (Tfh) cell	R-HSA-1280218	0
+R-HSA-9942221	BlackBoxEvent	Expression of IL4 in T follicular help cells	R-HSA-1280218	0
+R-HSA-9942251	BlackBoxEvent	Expression of IL21 in T follicular helper (Tfh) cells	R-HSA-1280218	0
+R-HSA-9942461	BlackBoxEvent	STAT3 and FOSB:JUND (AP-1) positively regulate expression of BCL6 in germinal center B cells	R-HSA-1280218	0
+R-HSA-9943048	Reaction	AICDA binds immunoglobulin gene variable region	R-HSA-1280218	4
+R-HSA-9943255	Reaction	AICDA at immunoglobulin variable region deaminates deoxycytidine yielding deoxyuridine	R-HSA-1280218	4
+R-HSA-9943316	BlackBoxEvent	PCNA, APEX2, and error-prone DNA polymerase (POLH, POLI, POLZ, REV1) bind dsDNA with a deoxyribose phosphate residue (abasic site, apurinic/apyrimidinic site, AP site)	R-HSA-1280218	7
+R-HSA-9943320	Reaction	APEX2 endonucleolytically cleaves deoxyribose phosphate residue (dRP, abasic site, apurinic/apyrimidinic site, AP site)	R-HSA-1280218	3
+R-HSA-9943321	Reaction	UNG hydrolyzes 2'-deoxyuridine in DNA yielding an abasic site	R-HSA-1280218	4
+R-HSA-9943350	Reaction	APEX2 excises 10-12 nucleotides of single-stranded DNA from nicked double-stranded DNA	R-HSA-1280218	3
+R-HSA-9946710	Reaction	BCL6 binds the TP53 (p53) gene	R-HSA-1280218	1
+R-HSA-9946713	Reaction	BCL6 and ZBTB17 bind the CDKN1A gene	R-HSA-1280218	1
+R-HSA-9946714	Reaction	BCL6 binds the ATR gene	R-HSA-1280218	1
+R-HSA-9946736	Reaction	BCL6 binds the CHEK1 gene	R-HSA-1280218	1
+R-HSA-9946750	Reaction	p-Y-STAT3 dimer and FOSB:JUND (AP-1) bind the BCL6 gene	R-HSA-1280218	1
+R-HSA-9946883	Reaction	BATF:IRF4, STAT3, and STAT6 bind the IL4 gene	R-HSA-1280218	0
+R-HSA-9946887	Reaction	MAF (c-MAF) binds the IL21 gene	R-HSA-1280218	0
+R-HSA-9947306	BlackBoxEvent	Error-prone DNA polymerase (REV1, POLH, POLI, POLZ) synthesizes DNA across the short single-stranded lesion	R-HSA-1280218	7
+R-HSA-9947312	BlackBoxEvent	dsDNA containing uridine is replicated to yield dsDNA containing a C:G to A:T transition	R-HSA-1280218	0
+R-HSA-9947842	Polymerisation	GBP1 hydrolyzes GTP forming GBP1 oligomers	R-HSA-1280215	5
+R-HSA-9947849	BlackBoxEvent	CASP5 autocatalysis on LPS micelles	R-HSA-168249	1
+R-HSA-9947861	BlackBoxEvent	CASP4 autocatalysis on LPS micelles	R-HSA-168249	3
+R-HSA-9947876	Polymerisation	GBP1:GBP2:GBP3:GBP4 forms higher-order structures	R-HSA-1280215	3
+R-HSA-9947887	Reaction	GBP1 hydrolyzes GDP	R-HSA-1280215	4
+R-HSA-9947908	Reaction	CASP4 autocatalysis on the bacterial surface	R-HSA-168249	2
+R-HSA-9947932	Reaction	GBP1:GTP binds LPS on the bacterial surface	R-HSA-1280215	6
+R-HSA-9947934	Reaction	CASP4 binds exposed LPS on the bacterial surface	R-HSA-168249	3
+R-HSA-9947937	Polymerisation	CASP5 dimerizes	R-HSA-168249	1
+R-HSA-9947940	Polymerisation	CASP4 forms dimers on the bacterial surface	R-HSA-168249	1
+R-HSA-9947946	Reaction	GBP2, GBP3, GBP4 bind to GBP1 oligomer on the bacterial surface	R-HSA-1280215	1
+R-HSA-9947978	BlackBoxEvent	CASP5 cleaves IL18 at D36	R-HSA-168249	3
+R-HSA-9947987	BlackBoxEvent	CASP4 cleaves IL18 at D36 	R-HSA-168249	3
+R-HSA-9947997	BlackBoxEvent	CASP5 cleaves GSDMD	R-HSA-168249	5
+R-HSA-9947999	Reaction	FNTA:PGGT1B geranylgeranylates GBP2	R-HSA-1280215	1
+R-HSA-9948016	Reaction	FNTA:FNTB transfers farnesyl to GBP1	R-HSA-1280215	7
+R-HSA-9948146	BlackBoxEvent	CASP4 cleaves GSDMD	R-HSA-168249	5
+R-HSA-9948160	Reaction	SERPINB1 binds CASP4	R-HSA-168249	1
+R-HSA-9953173	Reaction	GMP dissociates from the GBP1 oligomer	R-HSA-1280215	4
+R-HSA-9954195	Reaction	FNTA:PGGT1B geranylgeranylates GBP5	R-HSA-1280215	1
+R-HSA-9954237	Reaction	PIM1 phosphorylates GBP1	R-HSA-1280215	1
+R-HSA-9954252	Reaction	GGC-GBP2, GGC-GBP5 bind furin	R-HSA-1280215	2
+R-HSA-9954260	Reaction	SFN binds S-farn-C589,p-S156,T590-GBP1	R-HSA-1280215	1
+R-HSA-9956706	Reaction	GBP1 binds actin	R-HSA-1280215	2
+R-HSA-9956714	Reaction	CASP1 cleaves GBP1	R-HSA-1280215	2
+R-HSA-9957021	Reaction	C3 binds C3 inhibitors	R-HSA-168249	2
+R-HSA-9957405	Reaction	C5a binds C5a inhibitor	R-HSA-168249	3
+R-HSA-9957423	Reaction	C5AR1 binds C5AR1 antagonist	R-HSA-168249	2
+R-HSA-9958657	BlackBoxEvent	CASP4 cleaves IL1B at D27	R-HSA-168249	1
+R-HSA-9960522	BlackBoxEvent	CASP5 cleaves IL1B at D27	R-HSA-168249	1
+R-HSA-9960526	BlackBoxEvent	CASP4 cleaves IL1B at D116	R-HSA-168249	2
+R-HSA-9962853	Reaction	IAV AU-rich mRNA binds IFIT2	R-HSA-1280215	1
+R-HSA-9962876	Reaction	IFIT2 binds AU-rich mRNA	R-HSA-1280215	2
+R-HSA-9962890	Reaction	IFIT1 binds EIF3E within the 40S:eIF3:eIF1A complex	R-HSA-1280215	3
+R-HSA-9963956	Reaction	IFIT1 binds viral m7G(5')pppN-mRNA 	R-HSA-1280215	3
+R-HSA-9968296	Reaction	MLH1:PMS2 makes a single-stranded nick near U:G mismatch	R-HSA-1280218	2
+R-HSA-9968300	Reaction	MSH2:MSH6 bound to U:G mismatch exchanges ADP for ATP	R-HSA-1280218	5
+R-HSA-9968303	BlackBoxEvent	Error-prone DNA polymerase (REV1, POLH, POLI, POLZ) synthesizes DNA across single strand gap	R-HSA-1280218	10
+R-HSA-9968305	Reaction	MSH2:MSH6:ADP binds U:G mismatch in dsDNA	R-HSA-1280218	9
+R-HSA-9968306	Reaction	MSH2:MSH6:ATP bound to U:G mismatch binds MLH1:PMS2	R-HSA-1280218	4
+R-HSA-9968308	BlackBoxEvent	EXO1 excises single strand DNA surrounding a U:G mismatch	R-HSA-1280218	9
+R-HSA-9968310	Reaction	EXO1 binds MLH1:PMS2:MSH2:MSH6:ATP:nicked (Ura:Gua)-dsDNA	R-HSA-1280218	1
+R-HSA-9968553	Reaction	GBP1 binds GTP	R-HSA-1280215	4
+R-HSA-9968753	BlackBoxEvent	Ligation of DNA containing a nick after error-prone base excision repair	R-HSA-1280218	1
+R-HSA-9968754	BlackBoxEvent	Ligation of DNA containing a nick after error-prone mismatch repair	R-HSA-1280218	1
+R-HSA-997309	Reaction	Dephosphorylation of STAT1 by SHP2	R-HSA-1280215	2
+R-HSA-997311	Reaction	Dephosphorylation of TYK2 by PTP1B	R-HSA-1280215	1
+R-HSA-997314	Reaction	Dephosphorylation of JAK1 by SHP1	R-HSA-1280215	2
+R-HSA-997326	Reaction	Dephosphorylation of p-STAT1 dimer by nuclear isoform of TCPTP	R-HSA-1280215	2
+R-HSA-9985784	Polymerisation	SARS-CoV-2 dsRNA-bound GGC-OAS1 oligomerizes	R-HSA-1280215	2
+R-HSA-9985802	Reaction	SARS-CoV-2 dsRNA-bound GGC-OAS1 produces 2'-5' oligoadenylates	R-HSA-1280215	4
+R-HSA-9985953	Polymerisation	Flavivirus dsRNA-bound GGC-OAS1 oligomerizes	R-HSA-1280215	2
+R-HSA-9985962	Reaction	OAS3 binds IAV dsRNA intermediate	R-HSA-1280215	2
+R-HSA-9985987	Reaction	GGC-C397-OAS1 binds SARS-CoV-2 dsRNA intermediate form	R-HSA-1280215	2
+R-HSA-9985994	Reaction	FNTA:PGGT1B geranylgeranylates OAS1	R-HSA-1280215	2
+R-HSA-9986014	Reaction	Flavivirus dsRNA-bound GGC-OAS1 produces 2'-5' oligoadenylates	R-HSA-1280215	1
+R-HSA-9986021	Reaction	GGC-C397-OAS1 binds flavivirus dsRNA	R-HSA-1280215	1
+R-HSA-9992169	BlackBoxEvent	FCGR3A (FcγRIIIa, CD16A) signalling induces VAV1 tyrosine phosphorylation downstream of rituximab-engaged FCGR3A	R-HSA-1280218	1
+R-HSA-9992176	BlackBoxEvent	SYK and ZAP70 are tyrosine-phosphorylated and activated downstream of rituximab-engaged FCGR3A (FcγRIIIa, CD16A)	R-HSA-1280218	3
+R-HSA-9992177	Reaction	FCGR3A (CD16A) associates with immunoreceptor tyrosine-based activation motif (ITAM)-bearing adaptor chains CD247 (CD3ζ) and/or FCER1G (FcRγ) at the NK cell plasma membrane	R-HSA-1280218	5
+R-HSA-9992191	BlackBoxEvent	FCGR3A (FcγRIIIa) signalling induces PLCG2 (PLCγ2) tyrosine phosphorylation downstream of activated SYK and ZAP70	R-HSA-1280218	2
+R-HSA-9992238	BlackBoxEvent	Src-family kinases phosphorylate ITAMs on CD247 (CD3ζ) and/or FCER1G (FcRγ) downstream of FCGR3A (FcγRIIIa, CD16A) engagement	R-HSA-1280218	1
+R-HSA-9992239	Reaction	Rituximab binds MS4A1 (CD20) on B cell membrane	R-HSA-1280218	3
+R-HSA-9992272	Reaction	ITAM-coupled FCGR3A (FcγRIIIa, CD16A) engages Fc of the B-cell–bound Rituximab:MS4A1 immune complex	R-HSA-1280218	2
+R-HSA-9992279	Reaction	SYK and ZAP70 bind phosphorylated ITAMs in FCGR3A-associated CD247 (CD3ζ) and FCER1G (FcRγ)	R-HSA-1280218	3
+R-HSA-9992432	Reaction	MS4A1 (CD20) positively regulates translocation of calcium from the extracellular region to the cytosol	R-HSA-1280218	5

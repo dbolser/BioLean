@@ -218,6 +218,10 @@ def write_verdicts(path: pathlib.Path, verdicts: dict[tuple[str, str], dict[str,
             w.writerow(verdicts[k])
 
 
+def _show(path: pathlib.Path) -> str:
+    return str(path.relative_to(ROOT)) if path.is_relative_to(ROOT) else str(path)
+
+
 def cmd_run(args: argparse.Namespace) -> None:
     rows = load_rows()
     todo = sample_rows(rows, args.sample) if args.sample else judgeable(rows)
@@ -225,6 +229,7 @@ def cmd_run(args: argparse.Namespace) -> None:
         todo = [r for r in todo if r.board == args.board]
     out = pathlib.Path(args.out).resolve()
     JUDGE_DIR.mkdir(parents=True, exist_ok=True)
+    board_wording()  # fail before any paid call if the wording to check reasons against is missing
     verdicts = load_verdicts(out)
     others = {v["model"] for v in verdicts.values() if args.model not in v["model"]}
     if others and not args.mix_models:
@@ -257,7 +262,7 @@ def cmd_run(args: argparse.Namespace) -> None:
                     print(f"  {i}/{len(futures)}")
     write_verdicts(out, verdicts, rows)
     cost = sum(float(verdicts[r.key]["cost_usd"]) for r in todo if r.key in verdicts)
-    print(f"wrote {out.relative_to(ROOT)}; total cost of these {len(todo)} rows ${cost:.4f}; {failures} failed")
+    print(f"wrote {_show(out)}; total cost of these {len(todo)} rows ${cost:.4f}; {failures} failed")
     counts = collections.Counter(verdicts[r.key]["verdict"] for r in todo if r.key in verdicts)
     print("verdicts: " + ", ".join(f"{v} {counts[v]}" for v in VERDICTS))
     if failures:
@@ -276,7 +281,7 @@ def cmd_redact(args: argparse.Namespace) -> None:
     for p in args.files:
         path = pathlib.Path(p).resolve()
         write_verdicts(path, load_verdicts(path), rows)
-        print(f"checked {path.relative_to(ROOT)}")
+        print(f"checked {_show(path)}")
 
 
 def cmd_agree(args: argparse.Namespace) -> None:
