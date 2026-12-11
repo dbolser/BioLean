@@ -3,8 +3,10 @@
 ## Answer first
 
 **G1 is 0 percent.** None of the 301 AQA 7402 knowledge rows is said whole by its compiled Lean
-claims when those claims are read back in English. 56 rows (18.6 percent) are said in part, 56 have
-mapped claims that say none of the row, and 189 have no mapped claim at all. OCR A is the same:
+claims when those claims are read back in English. 54 rows (17.9 percent) are said in part, 58 have
+mapped claims that say none of the row, and 189 have no mapped claim at all. (Before required facts,
+task G1.13 below, it was 56 and 56: two heading rows fell from "in part" to "none" once their
+content was pinned.) OCR A is the same:
 0 of 193 whole, 41 in part.
 
 The G1.1 baseline of 17.6 percent (53 rows) was the keyword mapper's "covered". The judge reads
@@ -60,8 +62,130 @@ pinned by any file. Mark schemes (task G1.7) are the nearest thing to a pinned a
 - **The mapper, not only the library, limits the number.** The mapper picks up to 8 claims by shared
   terms. A better-chosen set may already exist among the 1,965 compiled statements. Retrieval with
   the judge in the loop would show how much (new task G1.12).
-- **Heading rows need a fixed answer list** before the judge can be trusted on them: about a third
-  of AQA knowledge rows on this sample.
+- **Heading rows need a fixed answer list** before the judge can be trusted on them: 121 of the 301
+  AQA knowledge rows (next section).
 - **Rows are coarse and claims are thin.** A typical row needs 3 to 10 facts; the library holds 1 or
   2 relations about the topic. Writing claims per row from the specification (task G1.4) is the
   way to move the number, not more keyword mapping.
+
+## Heading rows and required facts (task G1.13)
+
+**121 of the 301 AQA knowledge rows (40 percent) are headings**: the paraphrase names a topic or
+sets a task and does not state the biology. For 11 of them, all of section 3.1 (biological
+molecules), the expected content is now pinned as 69 required facts, and the judge marks each fact.
+The other 110 heading rows are still judged as before, with the judge supplying the content.
+
+```bash
+uv run python scripts/coverage/facts.py           # heading rows and pinned facts, by section
+uv run python scripts/coverage/facts.py --list    # every heading row
+```
+
+| section | knowledge rows | heading rows | with required facts | facts |
+|---|---:|---:|---:|---:|
+| 3.1 biological molecules | 53 | 11 | 11 | 69 |
+| 3.2 cells | 41 | 20 | 0 | |
+| 3.3 exchange | 26 | 21 | 0 | |
+| 3.4 genetic information | 44 | 10 | 0 | |
+| 3.5 energy transfers | 26 | 6 | 0 | |
+| 3.6 response | 42 | 28 | 0 | |
+| 3.7 genetics, populations | 31 | 12 | 0 | |
+| 3.8 gene expression | 38 | 13 | 0 | |
+| all | 301 | 121 | 11 | 69 |
+
+### Which rows are headings
+
+`scripts/coverage/facts.py`, `is_heading`: a rule over our own paraphrase, so it needs no model and
+no board wording, and it applies to a paraphrase written later.
+
+1. The paraphrase opens with a question word or an instruction: how, why, what, explain, outline,
+   account for, use, identify, and so on. "Understand that" and "recognise that" go on to state
+   something, so only their "how", "why" and "which" forms count. 81 rows.
+2. Or it opens with a noun that only names a topic (structure of, key features of, principles of)
+   and has no colon or semicolon bringing in the content. 18 more rows.
+3. All 301 rows were then read by hand. 23 headings the two patterns miss are listed by id with the
+   reason ("Allopatric speciation and sympatric speciation."), and 1 row they catch is listed as a
+   statement ("How fast an impulse travels depends on ...").
+
+The first-sight estimate of a third (16 to 17 of 50) was low because the sample held only rows that
+already had mapped claims.
+
+About 12 of the 121 are skills filed as knowledge ("tell apart a correlation from a cause-and-effect
+link", three times; "fill in diagrams of the chromosomes"). Their facts can only be the knowledge
+under the skill. Whether they belong in the G1 denominator is part of Dan's open question on skills.
+
+### The file
+
+`data/alevel/required_facts.tsv`: `board`, `spec_id`, `fact_id` (F1, F2, ... within a row), `fact`.
+Rules for a fact, enforced by `tests/test_coverage_g1.py` where a test can:
+
+- One sentence of at most 30 words that states one true thing at A-level depth: a structure, a
+  relation, a cause, a quantity. No instructions.
+- It stands alone. "This uptake" pointing at the fact before it is not allowed, because the judge
+  marks each fact separately (Opus caught one such fact in the control below).
+- Only what the row asks for. Each extra fact makes the row harder to say whole.
+- Our own words, written from biology knowledge, not from the board, a textbook or a mark scheme.
+  The copy test in `tests/test_alevel.py` now reads this file too; it caught one seven-word run.
+- A section is written whole or not at all, so the file says which sections are done.
+
+Section 3.1 was written by hand (Fable 5.2), 4 to 11 facts a row, 6.3 on average. Two rows ask
+nearly the same thing (how the structures of triglycerides and phospholipids give their properties;
+account for the contrast), so their lists overlap. One row is open ("proteins met across the
+course"); its six facts are a choice: enzyme, antibody, haemoglobin, channel, carrier, receptor.
+
+### How the judge uses it
+
+For a heading row with required facts the judge reads the row, the numbered facts and the claims,
+and returns the ids of the facts the claims state. The verdict is then a rule, not the model's call:
+"yes" when every fact is stated, "no" when none is, "partly" otherwise. `verdicts.tsv` has a new
+column `facts_stated`. Plain rows, and heading rows with no facts yet, are judged exactly as before
+and keep their saved verdicts: the hash covers the facts, so pinning or editing a row's facts makes
+only that row stale. The fact prompt has its own version (`g1-facts-v1`).
+
+Result on section 3.1: 5 of the 11 rows have mapped claims; 0 of their 38 facts are stated. Two of
+the five had been "in part" under the old judging: a claim that the plant cell wall has a
+beta-glucan part, and a claim that temperature raises reaction rate. Neither states a whole fact.
+
+### Is Haiku good enough for facts (rule 5)
+
+Two controls on the 11 rows, where the right answer is known (`data/alevel/judge/facts-*.tsv`):
+
+| control | what the judge reads as claims | right answer | Haiku | Opus |
+|---|---|---|---|---|
+| whole | the row's own facts | every fact stated | 11 of 11 | not run |
+| drop one | the facts with one left out | only that fact missing | 11 of 11 | 11 of 11 |
+
+Cost for the 11 rows: Haiku $0.009, Opus $0.25. Haiku stays the judge. The controls use plain
+English claims; they do not test stilted read-backs, where the 50-row comparison above still stands.
+
+### Finishing the other seven sections (110 rows)
+
+A blind trial on section 3.1: each model wrote facts for the 11 rows from the paraphrase alone, and
+the Opus fact judge marked how many of the 69 hand-written facts each list states.
+
+| writer | facts written | hand-written facts it states | cost of 11 rows |
+|---|---:|---:|---:|
+| Haiku | 94 | 39 of 69 (57 percent) | $0.01 |
+| Sonnet | 107 | 55 of 69 (80 percent; 54 of 63 without the open row) | $0.13 |
+
+- **Haiku is not good enough.** It misses close to half of the content.
+- **Sonnet's facts were correct but too many and too wide**: 9.7 a row against 6.3, with material
+  past A-level (glycine in collagen, Chargaff's ratios) and off the row (denaturation under "why
+  enzymes are specific"). A longer list makes a row harder to say whole, so this lowers G1 unfairly.
+- **Cost is not the constraint.** Sonnet writing 110 rows is about $1.30. An Opus pass that prunes
+  and repairs each row is about $3.30. The two controls with Haiku are about $0.20. About $5 in all;
+  writing with Opus instead would cost about the same as the Opus pass.
+
+Recommended route, one section per task:
+
+1. Sonnet writes, with the rules above and the 3.1 file as the example of grain, capped at 8 facts.
+2. Opus reviews each row against the rules: drop anything past A-level or off the row, split
+   compound facts, fix facts that lean on a neighbour.
+3. Run the two Haiku controls and the copy test. Any row that fails "drop one" has facts that
+   overlap or lean on each other: fix it.
+4. Before the first bulk section, a small sample: Sonnet plus Opus redo section 3.1 blind, and the
+   result is scored against the hand-written file. Go ahead if it states at least 90 percent of the
+   hand-written facts with at most 8 facts a row; record the result in `TODO.md`.
+5. A person reads 20 rows across sections once (Dan's standing item: no person has checked yet).
+
+Mark-scheme points (task G1.7) stay a separate check: they must not be committed, so they cannot be
+the pinned list.

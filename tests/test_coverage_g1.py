@@ -2,11 +2,12 @@
 from __future__ import annotations
 
 import collections
+import dataclasses
 import re
 
 import pytest
 
-from scripts.coverage import g1, judge, readback
+from scripts.coverage import facts, g1, judge, readback
 
 
 def test_every_textbook_statement_reads_back() -> None:
@@ -66,14 +67,15 @@ def test_verdicts_are_fresh_and_cover_every_judgeable_row() -> None:
 @pytest.mark.parametrize("name", ["sample50-opus", "sample50-sonnet", "sample50-haiku"])
 def test_validation_sample_is_the_seeded_sample(name: str) -> None:
     rows = judge.load_rows()
-    sample = judge.sample_rows(rows, 50)
+    # The judge-choice runs predate required facts (G1.13): they read every row as a plain row.
+    sample = [dataclasses.replace(r, facts=()) for r in judge.sample_rows(rows, 50)]
     got = judge.load_verdicts(judge.JUDGE_DIR / f"{name}.tsv")
     assert [r.key for r in sample] == list(got)
     assert all(got[r.key]["input_sha256"] == judge.input_sha256(r) for r in sample)
 
 
 def test_control_inputs_hold_only_the_paraphrase() -> None:
-    row = judge.sample_rows(judge.load_rows(), 50)[0]
+    row = dataclasses.replace(judge.sample_rows(judge.load_rows(), 50)[0], facts=())
     assert judge.judge_input(row, control=True).endswith(f"Claims:\n1. {row.paraphrase}")
     got = judge.load_verdicts(judge.JUDGE_DIR / "control50-haiku.tsv")
     assert got[row.key]["input_sha256"] == judge.input_sha256(row, control=True)
@@ -114,6 +116,9 @@ def test_prompt_changes_bump_the_version() -> None:
     text = judge.SYSTEM_PROMPT + json.dumps(judge.SCHEMA, sort_keys=True)
     assert judge.PROMPT_VERSION == "g1-judge-v1"
     assert hashlib.sha256(text.encode()).hexdigest() == "b8311b61d943c2b7378c1d61c81c8f2e6989d3ae7d2f9ce084e4a28564e27675"
+    text = judge.FACTS_SYSTEM_PROMPT + json.dumps(judge.facts_schema(("F1", "F2")), sort_keys=True)
+    assert judge.FACTS_PROMPT_VERSION == "g1-facts-v1"
+    assert hashlib.sha256(text.encode()).hexdigest() == "a208a6477f9a27d36ef5746aa8430b119397fa3eebce1fda20cc2df32e627cf4"
 
 
 def test_inverse_and_quantified_forms() -> None:
@@ -128,3 +133,105 @@ def test_inverse_and_quantified_forms() -> None:
 def test_quality_label_ending_in_of() -> None:
     src = '.measure e_CL_0000000 e_PATO_0001555 40 60 "molecules"'
     assert readback.render_claim(readback.parse(src)) == "the has number of every cell is between 40 and 60 molecules"
+
+
+# Heading rows and required facts (task G1.13)
+
+
+def test_heading_rule() -> None:
+    assert facts.is_heading("AQA", "x", "How arteries, arterioles and veins are built to suit their jobs.")
+    assert facts.is_heading("AQA", "x", "Explain how the results of mitosis and meiosis differ.")
+    assert facts.is_heading("AQA", "x", "Basic structure of the Pacinian corpuscle.")
+    assert facts.is_heading("AQA", "x", "Understand how surface area to volume ratio relates to metabolic rate.")
+    assert not facts.is_heading("AQA", "x", "Understand that enzymes drive a broad range of reactions.")
+    assert not facts.is_heading("AQA", "x", "A polymer is a molecule built by linking many monomers.")
+    # A topic noun followed by its content is a statement; the same noun alone is a heading.
+    assert not facts.is_heading("AQA", "x", "Structure of ATP: one ribose, one adenine and three phosphate groups.")
+    assert facts.is_heading("AQA", "3.7.3-7", "Allopatric speciation and sympatric speciation.")  # listed by hand
+    assert not facts.is_heading("AQA", "3.6.2.1-6", "How fast an impulse travels depends on myelination.")
+
+
+def test_heading_count_is_pinned() -> None:
+    res = facts.summary("AQA")
+    assert sum(s["rows"] for s in res.values()) == 301
+    assert {k: s["headings"] for k, s in res.items()} == {
+        "3.1": 11, "3.2": 20, "3.3": 21, "3.4": 10, "3.5": 6, "3.6": 28, "3.7": 12, "3.8": 13,
+    }  # fmt: skip
+    assert sum(s["headings"] for s in res.values()) == 121
+    spec_ids = {r["spec_id"] for r in facts._read_tsv(facts.SPEC_TSV) if r["board"] == "AQA"}
+    assert {i for _, i in facts.ALSO_HEADING | facts.NOT_HEADING} <= spec_ids
+
+
+def test_required_facts_file() -> None:
+    rows = facts._read_tsv(facts.FACTS_TSV)
+    assert list(rows[0]) == facts.FACT_COLUMNS
+    headings = {(r["board"], r["spec_id"]) for r in facts.heading_rows("AQA")}
+    by_row = facts.load_facts()
+    assert set(by_row) <= headings, "facts are pinned only for heading rows"
+    for key, fs in by_row.items():
+        assert [fid for fid, _ in fs] == [f"F{i}" for i in range(1, len(fs) + 1)], key
+        assert len(fs) >= 2, key
+        texts = [fact for _, fact in fs]
+        assert len(set(texts)) == len(texts), key
+        for fact in texts:
+            assert fact == fact.strip() and fact.endswith("."), (key, fact)
+            assert 4 <= len(fact.split()) <= facts.MAX_FACT_WORDS, (key, fact)
+            # A fact must stand alone, so the judge can mark it without its neighbours.
+            assert not re.match(r"(This|These|Those|It|They|Such)\b", fact), (key, fact)
+    # A section is written whole or not at all, so "3.1 is done" can be read off the file.
+    res = facts.summary("AQA")
+    assert all(s["pinned"] in (0, s["headings"]) for s in res.values())
+    assert {k for k, s in res.items() if s["pinned"]} == {"3.1"}
+    assert sum(s["facts"] for s in res.values()) == len(rows) == 69
+
+
+def test_judge_input_for_a_row_with_required_facts() -> None:
+    rows = {r.key: r for r in judge.load_rows()}
+    row = rows[("AQA", "3.1.4.2-4")]
+    assert [f for f, _ in row.facts] == ["F1", "F2", "F3", "F4"]
+    text = judge.judge_input(row, control=True)
+    assert "Required facts:\nF1. " in text
+    assert text.endswith(f"4. {row.facts[3][1]}")
+    dropped = judge.dropped_fact(row)
+    assert dict(row.facts)[dropped] not in judge.judge_input(row, control=True, drop_one=True).split("Claims:")[1]
+    # Pinning facts changes what the judge reads, so the old verdict goes stale; plain rows keep theirs.
+    assert judge.input_sha256(row) != judge.input_sha256(dataclasses.replace(row, facts=()))
+    plain = rows[("AQA", "3.1.1-3")]
+    assert plain.facts == () and "Required facts" not in judge.judge_input(plain)
+    # A heading row with no pinned facts yet is judged as a plain row.
+    unpinned = rows[("AQA", "3.3.4.1-6")]
+    assert facts.is_heading(*unpinned.key, unpinned.paraphrase) and unpinned.facts == ()
+
+
+def test_verdict_follows_from_the_facts_stated() -> None:
+    ids = ("F1", "F2", "F3")
+    assert judge.verdict_from_facts(["F1", "F2", "F3"], ids) == "yes"
+    assert judge.verdict_from_facts(["F2"], ids) == "partly"
+    assert judge.verdict_from_facts([], ids) == "no"
+    rows = {r.key: r for r in judge.load_rows()}
+    for key, v in judge.load_verdicts(g1.VERDICTS_TSV).items():
+        ids = tuple(f for f, _ in rows[key].facts)
+        stated = [f for f in v.get("facts_stated", "").split(";") if f]
+        assert set(stated) <= set(ids), key
+        if ids:
+            assert v["verdict"] == judge.verdict_from_facts(stated, ids), key
+
+
+@pytest.mark.parametrize("name", ["facts-control-haiku", "facts-drop-haiku", "facts-drop-opus"])
+def test_fact_controls(name: str) -> None:
+    """Claims are the row's own facts: all of them (every fact found), or all but one (only that
+    one missing). Both judges pass every row of section 3.1."""
+    drop = "drop" in name
+    rows = [r for r in judge.load_rows() if r.facts]
+    got = judge.load_verdicts(judge.JUDGE_DIR / f"{name}.tsv")
+    assert [r.key for r in rows] == list(got)
+    for r in rows:
+        assert got[r.key]["input_sha256"] == judge.input_sha256(r, control=True, drop_one=drop)
+        want = [f for f, _ in r.facts if not (drop and f == judge.dropped_fact(r))]
+        assert got[r.key]["facts_stated"].split(";") == want, r.key
+
+
+def test_g1_reports_heading_rows() -> None:
+    meta = g1.counts()["_meta"]
+    assert (meta["heading_rows"], meta["heading_rows_pinned"], meta["required_facts"]) == (121, 11, 69)
+    assert meta["facts_stated"] <= meta["facts_judged"]
