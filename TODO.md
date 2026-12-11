@@ -40,7 +40,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - **C4** Evidence-code table. Opus 5.5 (personal), delegated worktree, started 2026-12-11 22:55 UTC.
   Rule 4 answer: import the GO-to-ECO mapping file the ECO project publishes (gaf-eco-mapping) instead of mapping by hand.
 - **G2.2** Import Cell Ontology immune cells. Opus 5.5 (personal), delegated worktree, started 2026-12-12 00:10 UTC.
-- **G3.3** DisMech file to an unsigned skeleton in Lean. Fable 5.2, delegated worktree, started 2026-12-12 00:10 UTC.
+- **G3.3** DisMech file to an unsigned skeleton in Lean. Fable 5.2 run failed part-way; Opus 5.5 (personal) finishing it in a delegated worktree, restarted 2026-12-11 23:51 UTC.
 - **G1.13** A fixed answer list for heading rows. Fable 5.2, delegated worktree, started 2026-12-12 00:50 UTC.
 
 ## Ready
@@ -143,6 +143,10 @@ Any time:
   cell signals to which, only molecule pairs. Option: about 300 CellPhoneDB v5 cytokine and chemokine
   pairs with PMIDs, checked against `data/immunology/genes.tsv`. First confirm CellPhoneDB's data
   licence (its data repository states none). Not part of the G2 measure.
+- **G1.14 Heading rows from an open textbook's objectives** (code, small; coordinator step-out
+  2026-12-11). Before hand-writing more facts for heading rows (G1.13), test whether OpenStax
+  Biology 2e section learning objectives and key terms (CC BY) already list what a heading row
+  needs: match 20 heading rows, report how many are fully listed.
 - **Q1. Quality debt** in `QUALITY.md`: small, independent fixes. Good filler for a spare agent.
 - **P12.next. Program 12** (Parkinson's): next experiments are in
   `docs/programs/12-disease-pathophysiology.md` section 7.
