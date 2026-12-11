@@ -147,7 +147,9 @@ def test_no_committed_text_copies_the_specification() -> None:
     committed += [(f"mapping.tsv {r['board']} {r['spec_id']}", r["paraphrase"]) for r in _read_tsv(MAPPING_TSV)]
     for r in _read_tsv(SAMPLE_TSV):
         committed += [(f"validation sample {r['spec_id']} {col}", r[col]) for col in ("paraphrase", "note")]
-    for doc in ("docs/alevel-baseline.md", "data/alevel/README.md", "CHANGELOG.md", "TODO.md"):
+    for p in sorted((ROOT / "data/alevel/judge").glob("*.tsv")):
+        committed += [(f"{p.name} {r['spec_id']} reason", r["reason"]) for r in _read_tsv(p)]
+    for doc in ("docs/alevel-baseline.md", "docs/g1-judge.md", "data/alevel/README.md", "CHANGELOG.md", "TODO.md"):
         committed.append((doc, (ROOT / doc).read_text(encoding="utf-8")))
 
     # Any committed text is checked against every statement, so a row quoted under the wrong id is caught too.

@@ -157,7 +157,7 @@ Coverage = covered items ÷ items on an outside list.
 | unit | one content statement of the AQA 7402 specification, sections 3.1 to 3.8; one row of `data/alevel/spec.tsv` (task G1.1) |
 | denominator | rows tagged "knowledge". Rows that are skills (practical work, maths skills, "evaluate") are tagged, counted and left out |
 | covered | (a) every atomic claim written for the row compiles in the default build; and (b) a second model reads only the Lean claims, rendered in English, and judges that they say the whole row. Only "whole" counts; "part" is reported beside |
-| script | `scripts/alevel/coverage.py` (task G1.2) |
+| script | `scripts/coverage/g1.py` (task G1.2; `docs/g1-judge.md`) |
 | now | unknown until G1.1. The nearest number: 34 percent of the claims in 7 textbook chapters compile |
 
 Where it is ill-defined, and what I propose:

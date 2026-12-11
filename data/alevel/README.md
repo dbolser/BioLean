@@ -20,6 +20,7 @@ exact wording has not been downloaded).
 - `spec.tsv`: 713 assessable statements (405 AQA, 308 OCR). Columns: `board`, `spec_id`, `topic` (section number and our own short title), `kind` (`fact`, `process`, `quantity`, `skill/practical`, `maths`), `statement_sha256` (SHA-256 of the exact statement, to detect a changed specification), `paraphrase` (our own words, hand-written, keeping the biology needed to judge coverage).
 - `mapping.tsv`: per-statement coverage (matched on the exact wording, written with the paraphrase) against compiled Lean textbook claims (`BioLean/Lib/TextbookClaimsR2` and `R3`, 1,965 statements) and all extracted OpenStax claims (`data/textbook/claims/*.json`, 4,695 claims).
 - `validation_sample_30.tsv`: blind hand-checked audit of 30 randomly sampled statements (`random.Random(20261211)`).
+- `judge/verdicts.tsv`: G1's reading-back judge (task G1.2, `docs/g1-judge.md`): per row with mapped compiled claims, whether the claims read back in English say the whole row (`yes`, `partly`, `no`), the model, the cost, a short reason in the model's words, and a hash of exactly what it read. `judge/sample50-*.tsv` and `judge/control50-*.tsv` are the judge-choice runs. The judge reads only our paraphrase; reasons are checked against the exact wording and any 8-word run it shares is replaced by `[...]` before saving, so `judge.py` needs `source/spec_verbatim.tsv`.
 
 ## Reproduce
 
@@ -32,6 +33,8 @@ curl -sL "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pd
 
 uv run python scripts/alevel/extract_spec.py   # writes source/spec_verbatim.tsv and spec.tsv
 uv run python scripts/alevel/map_claims.py
+uv run python scripts/coverage/judge.py run --model haiku --out data/alevel/judge/verdicts.tsv  # only rows whose input changed
+uv run python scripts/coverage/g1.py
 ```
 
 `extract_spec.py` keeps each paraphrase while its statement's hash is unchanged. If a board revises
