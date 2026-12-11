@@ -6,7 +6,7 @@ import pytest
 DIR = pathlib.Path(__file__).parents[1] / 'data' / 'immunology'
 MANIFEST = json.loads((DIR / 'manifest.json').read_text())
 ID = {'cells': r'CL:\d{7}', 'processes': r'GO:\d{7}', 'genes': r'(UniProtKB:[A-Z0-9-]+|RNAcentral:URS[0-9A-F]+_9606)',
-      'reactions': r'R-HSA-\d+', 'iei': r'\S.* / \S.*'}
+      'reactions': r'R-HSA-\d+', 'iei': r'\S.* / \S.* / T\d+(\.\d+)?'}
 REQUIRED = {'cells': 'label', 'processes': 'label', 'genes': 'symbol', 'reactions': 'name', 'iei': 'disease'}
 
 

@@ -10,8 +10,9 @@ Lists (plan: docs/plan-2026-12-goals.md section 2.3):
   reactions  Reactome: every reaction-like event (Reaction, BlackBoxEvent, Polymerisation, Depolymerisation) under
              Immune System (R-HSA-168256), human, with the number of PMIDs Reactome cites for it.
   iei        Inborn errors of immunity: the IUIS 2024 classification table (July 2024, the table behind Poli et al.
-             2025, J Hum Immunity), one row per disease and genetic defect; inheritances are joined. `gene` is the first
-             token of the defect when it looks like a gene symbol, else empty (e.g. "Large (3Mb) deletion of 22q11.2").
+             2025, J Hum Immunity), one row per disease, genetic defect and IUIS (sub)table; inheritances are joined. `gene` is the
+             defect when it names one gene (an alias in brackets or "GOF" may follow), else empty (e.g. "Large (3Mb)
+             deletion of 22q11.2", "CFHR1 CFHR2. CFHR3 CFHR4 CFHR5"). `omim` keeps only six-digit ids.
              iuis.org blocks scripts, so the file's sha256 is pinned and checked.
 
 Every source is pinned. Reactome's content service only serves the current release, so the script refuses to run
@@ -167,13 +168,16 @@ def iei_list(path):
         r += [''] * (len(head) - len(r))
         disease, defect = r[at['Disease']], r[at['Genetic defect']]
         if not disease: continue
-        first = defect.split(' ')[0]
-        e = found.setdefault((defect, disease), {
-            'id': f'{defect} / {disease}', 'disease': disease,
-            'gene': first if re.fullmatch(r'[A-Z][A-Z0-9-]*[A-Z0-9]|C\d+orf\d+', first) else '', 'defect': defect,
-            'inheritance': set(), 'omim': set(), 'category': r[at['Major category']],
-            'subcategory': r[at['Subcategory']], 'hpo': set()})
-        e['inheritance'].add(r[at['Inheritance']]); e['omim'].add(r[at['OMIM']])
+        cat, sub = r[at['Major category']], r[at['Subcategory']]
+        tag = 'T' + '.'.join(m[1] for m in (re.match(r'Table (\d+)', cat), re.match(r'Subtable (\d+)', sub)) if m)
+        # tag "T4.3" is IUIS table 4, subtable 3
+        symbol = re.sub(r' (\([A-Z0-9]+\)|GOF)$', '', defect)  # "CD40 (TNFRSF5)" and "PIK3CD GOF" name one gene
+        e = found.setdefault((defect, disease, cat, sub), {
+            'id': f'{defect} / {disease} / {tag}', 'disease': disease,
+            'gene': symbol if re.fullmatch(r'[A-Z][A-Z0-9-]*[A-Z0-9]|C\d+orf\d+', symbol) else '', 'defect': defect,
+            'inheritance': set(), 'omim': set(), 'category': cat, 'subcategory': sub, 'hpo': set()})
+        e['inheritance'].add(r[at['Inheritance']])
+        e['omim'].update(re.findall(r'(?<!\d)\d{6}(?!\d)', r[at['OMIM']]))
         e['hpo'].update(h for i in hpo for h in re.findall(r'HP:\d{7}', r[i]))
     join = lambda xs: '|'.join(sorted(x for x in xs if x))
     return [{**e, 'inheritance': join(e['inheritance']), 'omim': join(e['omim']), 'hpo': join(e['hpo'])}

@@ -16,7 +16,7 @@ download date and the row count. `tests/test_immunology_lists.py` checks the fil
 | processes | `processes.tsv` | 662 | immune system process (GO:0002376) or a descendant by is_a or part_of | GO release 2026-08-05 (ontology 2026-07-26) |
 | genes | `genes.tsv` | 1,364 | a human gene product (1,326 proteins, 38 miRNAs) with an experimental GO annotation to an immune process | GO release 2026-08-05, human UniProt annotations |
 | reactions | `reactions.tsv` | 1,917 | a reaction-like event under Immune System (R-HSA-168256) | Reactome release 98 |
-| iei | `iei.tsv` | 555 | an inborn error of immunity: one disease with one genetic defect | IUIS classification, 2024 update (table of July 2024) |
+| iei | `iei.tsv` | 559 | an inborn error of immunity: one disease, genetic defect and IUIS table | IUIS classification, 2024 update (table of July 2024) |
 
 Notes on each list:
 
@@ -35,11 +35,13 @@ Notes on each list:
   R-HSA-1280215 Cytokine Signaling (831); 71 sit under more than one. 119 reactions cite no PMID in
   Reactome's ReactionPMIDS file. Reactome's content service serves only the current release, so the
   script stops if the live release is not 98.
-- **iei.** 582 table rows, one per disease, defect and inheritance, merged to 555 disease and defect
-  pairs (the paper reports 559 disorders). 499 distinct genes; 14 rows have no single gene (7
-  "Unknown", 2 "Unknown / environment", 5 deletions or two-gene defects) and an empty `gene`. 109
-  rows have no OMIM id. `hpo` joins the HPO ids IUIS gives. iuis.org refuses scripts; the file is
-  fetched from IUIS's own storage, and its sha256 is pinned. No licence is stated in the file.
+- **iei.** 582 table rows, one per disease, defect and inheritance, merged to 559 rows of disease,
+  defect and IUIS table (the paper's count of disorders). The id ends in the table, e.g. `T4.4` is
+  table 4, subtable 4; four disorders (RIPK1, TBK1, TLR7, UNC93B1) sit in two tables, one per
+  inheritance. 498 distinct genes. `gene` is empty for 15 rows with no single gene (7 "Unknown",
+  2 "Unknown / environment", 6 deletions or multi-gene defects). `omim` keeps six-digit ids only; 116
+  rows have none. `hpo` joins the HPO ids IUIS gives. iuis.org refuses scripts; the file is fetched
+  from IUIS's own storage, and its sha256 is pinned. No licence is stated in the file.
 
 ## A sixth list: signals between cells
 

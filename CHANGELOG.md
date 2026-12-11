@@ -7,7 +7,7 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
 Pinned in `data/immunology/` (README there): 576 immune cell types (CL), 662 immune processes
 (GO), 1,364 human gene products with an experimental immune GO annotation (859 inside the 662
 processes; the rest only via regulation terms), 1,917 Reactome immune reactions (119 with no
-PMID), 555 inborn errors of immunity (IUIS 2024 table, 499 genes). No source says which cell
+PMID), 559 inborn errors of immunity (IUIS 2024 table, 498 genes). No source says which cell
 signals to which; a sixth list (about 300 CellPhoneDB cytokine pairs) is not worth adding yet.
 
 ## 2026-12-11 (which sources to import first)
