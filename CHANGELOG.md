@@ -13,6 +13,7 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
   Haiku kept: $0.0008 a row against Opus $0.019. A positive control (the row's own paraphrase as the
   claim) agreed on 48 of 50 and showed that about a third of the paraphrases are topic headings that
   state no biology, so "the whole row" for them is the judge's idea of the A-level answer.
+
 ## 2026-12-11 (G2: the five immunology lists, counted)
 
 Pinned in `data/immunology/` (README there): 576 immune cell types (CL), 662 immune processes
