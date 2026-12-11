@@ -98,7 +98,7 @@ def test_g1_counts_add_up() -> None:
 
 
 def test_redact_masks_runs_shared_with_board_wording(monkeypatch: pytest.MonkeyPatch) -> None:
-    runs = {tuple(["one", "two", "three", "four", "five", "six", "seven", "eight"])}
+    runs = {("one", "two", "three", "four", "five", "six", "seven", "eight")}
     monkeypatch.setattr(judge, "board_wording", lambda: (runs, {8}))
     text = "Missing: One two three four five six seven eight nine, and more."
     assert judge.redact(text) == "Missing: [...] nine, and more."
