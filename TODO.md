@@ -41,6 +41,8 @@ script prints them yet (tasks G1.2, G3.2, C5).
   Rule 4 answer: import the GO-to-ECO mapping file the ECO project publishes (gaf-eco-mapping) instead of mapping by hand.
 - **G1.2** G1 coverage script and reading-back judge. Opus 5.5, delegated worktree, started 2026-12-11 23:40 UTC.
 - **G3.2** G3 coverage script; Parkinson's baseline. Neon (gemini-4-neon), delegated worktree, started 2026-12-11 23:40 UTC.
+- **G2.2** Import Cell Ontology immune cells. Opus 5.5 (personal), delegated worktree, started 2026-12-12 00:10 UTC.
+- **G3.3** DisMech file to an unsigned skeleton in Lean. Fable 5.2, delegated worktree, started 2026-12-12 00:10 UTC.
 
 ## Ready
 
