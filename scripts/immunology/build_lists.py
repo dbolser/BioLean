@@ -9,14 +9,18 @@ Lists (plan: docs/plan-2026-12-goals.md section 2.3):
              Column `core` says whether any such annotation hits the processes list itself (no regulates step).
   reactions  Reactome: every reaction-like event (Reaction, BlackBoxEvent, Polymerisation, Depolymerisation) under
              Immune System (R-HSA-168256), human, with the number of PMIDs Reactome cites for it.
-  iei        Inborn errors of immunity: see IEI below.
+  iei        Inborn errors of immunity: the IUIS 2024 classification table (July 2024, the table behind Poli et al.
+             2025, J Hum Immunity), one row per disease and genetic defect; inheritances are joined. `gene` is the first
+             token of the defect when it looks like a gene symbol, else empty (e.g. "Large (3Mb) deletion of 22q11.2").
+             iuis.org blocks scripts, so the file's sha256 is pinned and checked.
 
 Every source is pinned. Reactome's content service only serves the current release, so the script refuses to run
 when it is not REACTOME_RELEASE (bump the pin and re-check the counts instead).
 Downloads are cached in $XDG_CACHE_HOME/biolean/immunology (default ~/.cache/...). Standard library only.
 Usage: uv run python scripts/immunology/build_lists.py [--out data/immunology]
 """
-import argparse, collections, csv, datetime, gzip, hashlib, io, json, os, pathlib, sys, urllib.request
+import argparse, collections, csv, datetime, gzip, hashlib, json, os, pathlib, re, sys, urllib.request, zipfile
+import xml.etree.ElementTree as ET
 
 sys.path.insert(0, str(pathlib.Path(__file__).parents[1] / 'ontology'))
 import obo  # noqa: E402
@@ -31,7 +35,9 @@ URL = {
     'reactome_version': 'https://reactome.org/ContentService/data/database/version',
     'reactome_tree': 'https://reactome.org/ContentService/data/eventsHierarchy/9606',
     'reactome_pmids': f'https://download.reactome.org/{REACTOME_RELEASE}/ReactionPMIDS.txt',
+    'iuis': 'https://wp-iuis.s3.eu-west-1.amazonaws.com/app/uploads/2024/10/30094653/IUIS-IEI-list-for-web-site-July-2024V2.xlsx',
 }
+IUIS_SHA256 = '6e56ea25ef7601d72951289cda77293230f8f9add05d6a502ba126ffe35ad82b'
 CELL_ROOT, PROCESS_ROOT, REACTOME_ROOT = 'CL:0000738', 'GO:0002376', 'R-HSA-168256'
 EXPERIMENTAL = {'EXP', 'IDA', 'IPI', 'IMP', 'IGI', 'IEP', 'HTP', 'HDA', 'HMP', 'HGI', 'HEP'}
 REACTION_TYPES = {'Reaction', 'BlackBoxEvent', 'Polymerisation', 'Depolymerisation'}
@@ -129,6 +135,50 @@ def reaction_list(tree_path, pmid_path):
             for k, (t, n, b) in sorted(found.items())]
 
 
+def xlsx_rows(path):
+    """Rows of the first sheet of an .xlsx file as lists of stripped strings (standard library only)."""
+    ns = {'m': 'http://schemas.openxmlformats.org/spreadsheetml/2006/main'}
+    col = lambda ref: sum((ord(ch) - 64) * 26 ** i for i, ch in enumerate(reversed(re.match(r'[A-Z]+', ref)[0]))) - 1
+    with zipfile.ZipFile(path) as z:
+        shared = [''.join(t.text or '' for t in si.iter(f'{{{ns["m"]}}}t'))
+                  for si in ET.fromstring(z.read('xl/sharedStrings.xml')).findall('m:si', ns)]
+        sheet = ET.fromstring(z.read('xl/worksheets/sheet1.xml'))
+    for row in sheet.iter(f'{{{ns["m"]}}}row'):
+        cells = {}
+        for c in row.findall('m:c', ns):
+            v = c.find('m:v', ns)
+            text = c.find('m:is/m:t', ns)
+            val = shared[int(v.text)] if c.get('t') == 's' and v is not None else (
+                text.text if text is not None else (v.text if v is not None else ''))
+            cells[col(c.get('r'))] = ' '.join((val or '').split())
+        yield [cells.get(i, '') for i in range(max(cells, default=-1) + 1)]
+
+
+def iei_list(path):
+    if sha256(path) != IUIS_SHA256: sys.exit(f'{path}: sha256 differs from the pinned IUIS table')
+    rows = iter(xlsx_rows(path))
+    head = next(rows)
+    at = {h: head.index(h) for h in ('Disease', 'Genetic defect', 'Inheritance', 'OMIM', 'Major category',
+                                     'Subcategory')}
+    hpo = [i for i, h in enumerate(head) if h.startswith('HPO')]
+    found = {}
+    for r in rows:
+        r += [''] * (len(head) - len(r))
+        disease, defect = r[at['Disease']], r[at['Genetic defect']]
+        if not disease: continue
+        first = defect.split(' ')[0]
+        e = found.setdefault((defect, disease), {
+            'id': f'{defect} / {disease}', 'disease': disease,
+            'gene': first if re.fullmatch(r'[A-Z][A-Z0-9-]*[A-Z0-9]|C\d+orf\d+', first) else '', 'defect': defect,
+            'inheritance': set(), 'omim': set(), 'category': r[at['Major category']],
+            'subcategory': r[at['Subcategory']], 'hpo': set()})
+        e['inheritance'].add(r[at['Inheritance']]); e['omim'].add(r[at['OMIM']])
+        e['hpo'].update(h for i in hpo for h in re.findall(r'HP:\d{7}', r[i]))
+    join = lambda xs: '|'.join(sorted(x for x in xs if x))
+    return [{**e, 'inheritance': join(e['inheritance']), 'omim': join(e['omim']), 'hpo': join(e['hpo'])}
+            for _, e in sorted(found.items())]
+
+
 def write_tsv(path, rows):
     with open(path, 'w', newline='', encoding='utf-8') as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0]), delimiter='\t', lineterminator='\n')
@@ -144,6 +194,7 @@ def main():
     if live != REACTOME_RELEASE:
         sys.exit(f'Reactome serves release {live}, pinned {REACTOME_RELEASE}: bump REACTOME_RELEASE and re-check counts')
     cl, go, gaf = fetch('cl'), fetch('go'), fetch('gaf')
+    iuis = fetch('iuis')
     tree, pmids = fetch('reactome_tree', f'eventsHierarchy-9606-r{REACTOME_RELEASE}.json'), fetch('reactome_pmids')
 
     lists = [
@@ -153,6 +204,8 @@ def main():
          [URL['go'], URL['gaf']], f'GO {obo.version(go)}, GO release {GO_RELEASE}', [go, gaf]),
         ('reactions', 'a Reactome reaction-like event under Immune System', reaction_list(tree, pmids),
          [URL['reactome_tree'], URL['reactome_pmids']], f'Reactome release {REACTOME_RELEASE}', [tree, pmids]),
+        ('iei', 'an inborn error of immunity (disease and genetic defect)', iei_list(iuis), [URL['iuis']],
+         'IUIS IEI classification, 2024 update (table of July 2024, file V2 of 2024-10-30)', [iuis]),
     ]
     manifest = []
     for name, unit, rows, urls, version, paths in lists:

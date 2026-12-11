@@ -70,5 +70,21 @@
   "downloaded": [
    "2026-12-11"
   ]
+ },
+ {
+  "list": "iei",
+  "file": "iei.tsv",
+  "unit": "an inborn error of immunity (disease and genetic defect)",
+  "rows": 555,
+  "version": "IUIS IEI classification, 2024 update (table of July 2024, file V2 of 2024-10-30)",
+  "sources": [
+   {
+    "url": "https://wp-iuis.s3.eu-west-1.amazonaws.com/app/uploads/2024/10/30094653/IUIS-IEI-list-for-web-site-July-2024V2.xlsx",
+    "sha256": "6e56ea25ef7601d72951289cda77293230f8f9add05d6a502ba126ffe35ad82b"
+   }
+  ],
+  "downloaded": [
+   "2026-12-11"
+  ]
  }
 ]

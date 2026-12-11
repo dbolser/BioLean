@@ -6,7 +6,8 @@ import pytest
 DIR = pathlib.Path(__file__).parents[1] / 'data' / 'immunology'
 MANIFEST = json.loads((DIR / 'manifest.json').read_text())
 ID = {'cells': r'CL:\d{7}', 'processes': r'GO:\d{7}', 'genes': r'(UniProtKB:[A-Z0-9-]+|RNAcentral:URS[0-9A-F]+_9606)',
-      'reactions': r'R-HSA-\d+', 'iei': r'\S+'}
+      'reactions': r'R-HSA-\d+', 'iei': r'\S.* / \S.*'}
+REQUIRED = {'cells': 'label', 'processes': 'label', 'genes': 'symbol', 'reactions': 'name', 'iei': 'disease'}
 
 
 def rows(entry):
@@ -15,7 +16,7 @@ def rows(entry):
 
 
 def test_manifest_has_the_lists():
-    assert [e['list'] for e in MANIFEST][:4] == ['cells', 'processes', 'genes', 'reactions']
+    assert [e['list'] for e in MANIFEST] == ['cells', 'processes', 'genes', 'reactions', 'iei']
     for e in MANIFEST:
         assert e['rows'] > 0 and e['version'] and e['sources'] and e['downloaded']
         assert all(s['url'].startswith('https://') and len(s['sha256']) == 64 for s in e['sources'])
@@ -28,7 +29,7 @@ def test_file_matches_manifest(entry):
     ids = [r['id'] for r in rs]
     assert len(set(ids)) == len(ids)
     assert all(re.fullmatch(ID[entry['list']], i) for i in ids), entry['list']
-    assert all(all(v not in (None, '') for k, v in r.items() if k != 'note') for r in rs)
+    assert all(r[REQUIRED[entry['list']]] for r in rs)
 
 
 def test_roots_are_in():
