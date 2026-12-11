@@ -36,7 +36,7 @@ to define it.
 
 ## In progress
 
-- **S2. Import before annotate.** GPT-6.2 Astra, `t3/survey-biology-databases`, 2026-12-11. Survey sources against BioLean claim and evidence types.
+(none)
 
 ## Ready
 
@@ -53,6 +53,16 @@ to define it.
 - **G3.1 Disease list and measure.** Pick the 10 large diseases and the 100 smaller ones (MONDO
   ids; DisMech coverage noted); define coverage (for example: fraction of DisMech links with a
   checked citation and a compiled statement). Defines the G3 measure.
+- **I1. SIGNOR.** Compile and check 25 direct human immune-signalling effects with PMIDs.
+  [Source survey](docs/research/sources-2026-12.md)
+- **I2. HPO and Mondo.** Import PMID-backed phenotypes for 10 exact-matched diseases. Preserve
+  frequency, onset and exclusions. [Source survey](docs/research/sources-2026-12.md)
+- **I3. Human GO annotations and CL.** Compile 25 experimental immune-process annotations with
+  references and cell context where supplied. [Source survey](docs/research/sources-2026-12.md)
+- **I4. Reactome.** Compile cited inputs and outputs of one human respiration pathway and map them
+  to A-level outcomes. [Source survey](docs/research/sources-2026-12.md)
+- **I5. GO-CAM.** Compile asserted RO edges in the human T cell receptor signalling model. Keep
+  edge-level ECO and references. [Source survey](docs/research/sources-2026-12.md)
 - **Q1. Quality debt** in `QUALITY.md`: small, independent fixes. Good filler for a spare agent.
 - **P12.next. Program 12** (Parkinson's): next experiments are in
   `docs/programs/12-disease-pathophysiology.md` section 7.
@@ -65,6 +75,7 @@ to define it.
 
 ## Done (last 7 days)
 
+- 2026-12-11 **S2.** [Surveyed 18 sources](docs/research/sources-2026-12.md). SIGNOR and HPO offer the quickest PMID-backed imports.
 - 2026-12-09 pull request 9: evidence de-duplication keys on PMID and polarity.
 - 2026-12-09 pull request 8: read-outs beside a derivation's opinion.
 - 2026-12-09 pull requests 6 and 7: Parkinson's quote check and chain derived on the core.
