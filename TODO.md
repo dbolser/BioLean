@@ -40,6 +40,8 @@ script prints them yet (tasks G1.2, G3.2, C5).
 - **G2.1** The five immunology lists as data. Opus 5.5, delegated worktree, started 2026-12-11 22:55 UTC.
 - **C4** Evidence-code table. Opus 5.5 (personal), delegated worktree, started 2026-12-11 22:55 UTC.
   Rule 4 answer: import the GO-to-ECO mapping file the ECO project publishes (gaf-eco-mapping) instead of mapping by hand.
+- **G1.2** G1 coverage script and reading-back judge. Opus 5.5, delegated worktree, started 2026-12-11 23:40 UTC.
+- **G3.2** G3 coverage script; Parkinson's baseline. Neon (gemini-4-neon), delegated worktree, started 2026-12-11 23:40 UTC.
 
 ## Ready
 
