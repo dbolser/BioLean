@@ -1,0 +1,59 @@
+# The five G2 immunology lists
+
+The outside lists that goal G2 (human immunology) is measured against. G2's score is the lowest of
+the five shares. Plan: `docs/plan-2026-12-goals.md` section 2.3. Generated; do not edit by hand.
+
+Regenerate (about 15 seconds after the first download, about 50 MB cached in `~/.cache/biolean/immunology`):
+
+    uv run python scripts/immunology/build_lists.py
+
+`manifest.json` records, per list, the source URLs, release, sha256 of each downloaded file, the
+download date and the row count. `tests/test_immunology_lists.py` checks the files against it.
+
+| list | file | rows | one row is | source (pinned) |
+|---|---|---:|---|---|
+| cells | `cells.tsv` | 576 | leukocyte (CL:0000738) or a descendant by is_a or part_of | Cell Ontology release 2026-11-13 |
+| processes | `processes.tsv` | 662 | immune system process (GO:0002376) or a descendant by is_a or part_of | GO release 2026-08-05 (ontology 2026-07-26) |
+| genes | `genes.tsv` | 1,364 | a human gene product (1,326 proteins, 38 miRNAs) with an experimental GO annotation to an immune process | GO release 2026-08-05, human UniProt annotations |
+| reactions | `reactions.tsv` | 1,917 | a reaction-like event under Immune System (R-HSA-168256) | Reactome release 98 |
+| iei | `iei.tsv` | 559 | an inborn error of immunity: one disease, genetic defect and IUIS table | IUIS classification, 2024 update (table of July 2024) |
+
+Notes on each list:
+
+- **cells.** 575 descendants plus leukocyte itself, as the plan counted.
+- **processes.** The plan counted 673 in OLS4 (a newer GO); this release gives 662 including the root.
+  Regulation terms ("regulation of T cell activation") are not in this list: GO links them by
+  `regulates`, not is_a or part_of.
+- **genes.** Experimental means EXP, IDA, IPI, IMP, IGI, IEP and the high-throughput HTP, HDA, HMP,
+  HGI, HEP; NOT annotations are dropped. "Immune process" here uses GO's regulates closure (is_a,
+  part_of and the three regulates relations), which adds 937 regulation terms, because a gene that
+  regulates an immune process is an immune gene. Column `core` is `yes` for the 859 gene products
+  with an annotation inside the 662-term processes list itself. 51 protein complexes are left out.
+  `n_pmids` counts the distinct papers behind the gene's immune annotations.
+- **reactions.** 1,433 Reaction, 460 BlackBoxEvent, 22 Polymerisation, 2 Depolymerisation. `branches`
+  names the top branches each sits under: R-HSA-168249 Innate (782), R-HSA-1280218 Adaptive (376),
+  R-HSA-1280215 Cytokine Signaling (831); 71 sit under more than one. 119 reactions cite no PMID in
+  Reactome's ReactionPMIDS file. Reactome's content service serves only the current release, so the
+  script stops if the live release is not 98.
+- **iei.** 582 table rows, one per disease, defect and inheritance, merged to 559 rows of disease,
+  defect and IUIS table (the paper's count of disorders). The id ends in the table, e.g. `T4.4` is
+  table 4, subtable 4; four disorders (RIPK1, TBK1, TLR7, UNC93B1) sit in two tables, one per
+  inheritance. 498 distinct genes. `gene` is empty for 15 rows with no single gene (7 "Unknown",
+  2 "Unknown / environment", 6 deletions or multi-gene defects). `omim` keeps six-digit ids only; 116
+  rows have none. `hpo` joins the HPO ids IUIS gives. iuis.org refuses scripts; the file is fetched
+  from IUIS's own storage, and its sha256 is pinned. No licence is stated in the file.
+
+## A sixth list: signals between cells
+
+Checked 2026-12-11. No source says which cell sends a signal and which cell answers; every source is
+a list of ligand and receptor molecule pairs, and tools infer the cells from expression data.
+
+- Reactome's Cytokine Signaling in Immune system (831 reaction-like events) is already inside the reactions list.
+- CellPhoneDB v5.0.0 (2023-10-31): 2,911 curated interactions, 1,042 with a PMID; about 160 to 350
+  cytokine and chemokine pairs. Pinnable; the data repository states no licence.
+- OmniPath ligand-receptor (6,658 human pairs, 5,064 with references): a live server, no release
+  to pin. CellChatDB: GPL-3.0, R data only. Guide to Pharmacology now needs an API key.
+  ImmuneXpresso: offline, text-mined, no PMIDs.
+
+Verdict: not worth a sixth headline list now. If wanted later, a narrow list of about 300 CellPhoneDB
+cytokine and chemokine pairs with PMIDs, checked against `genes.tsv`, after its licence is confirmed.

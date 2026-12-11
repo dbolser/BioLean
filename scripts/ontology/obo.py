@@ -1,6 +1,6 @@
 """Minimal OBO reader, and the textbook-claims CURIE collector, shared by ic.py and concept_drift.py.
 `terms(path)` yields one dict per [Term] stanza.
-Keeps only what we use: id, name, namespace, def (text only), is_a, part_of, alt_id, synonyms, obsolete, replaced_by,
+Keeps only what we use: id, name, namespace, def (text only), is_a, part_of, regulates (any sign), alt_id, synonyms, obsolete, replaced_by,
 consider, creation_date. Repeated tags become lists. Standard library only."""
 import re, json, glob, urllib.request
 
@@ -26,12 +26,13 @@ def terms(path):
 
 
 def _finish(t):
-    first = lambda s: re.split(r'[\s{!]', s, 1)[0]
+    first = lambda s: re.split(r'[\s{!]', s, maxsplit=1)[0]
     rel = [r.split() for r in t.get('relationship', [])]
     return dict(
         id=t['id'], name=t.get('name'), namespace=t.get('namespace'), definition=re.sub(r'\s*\[[^\]]*\]\s*$', '', t.get('def', '')).replace('\\', '').strip('"'),
         is_a=[first(x) for x in t.get('is_a', [])],
         part_of=[r[1] for r in rel if len(r) > 1 and r[0] in ('part_of', 'BFO:0000050')],
+        regulates=[r[1] for r in rel if len(r) > 1 and r[0] in ('regulates', 'positively_regulates', 'negatively_regulates')],
         alt_id=[first(x) for x in t.get('alt_id', [])],
         synonyms=[tuple(re.match(r'"(.*)" (\w+)', s).groups()) for s in t.get('synonym', []) if re.match(r'"(.*)" (\w+)', s)],
         obsolete=t.get('is_obsolete') == 'true',
