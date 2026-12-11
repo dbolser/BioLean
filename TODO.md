@@ -36,7 +36,7 @@ to define it.
 
 ## In progress
 
-(none)
+- **S2. Import before annotate.** GPT-6.2 Astra, `t3/survey-biology-databases`, 2026-12-11. Survey sources against BioLean claim and evidence types.
 
 ## Ready
 
@@ -44,11 +44,6 @@ to define it.
   complexity in the formal system at this scale: what is imported, what is curated, what the unit
   of coverage is, and which core changes the goals force. Output: `docs/plan-2026-12-goals.md`
   and a seeded task list on this board.
-- **S2. Import before annotate** (Astra or Carbon, research). Survey sources that already hold
-  the content: Monarch and DisMech (all diseases), Reactome, GO-CAM, SIGNOR, IEDB, ImmPort,
-  ImmuneXpresso, Cell Ontology immune branch, GO immune process branch, HPO, MONDO, Orphanet, AOP
-  wiki, CTD. For each: licence, size, what maps onto `Claim`, evidence attached. Output:
-  `docs/research/sources-2026-12.md`.
 - **G1.1 A-level specification as data** (research then tedious). Fetch the AQA 7402 and OCR A
   H420 specifications; turn each learning outcome into a row in `data/alevel/spec.tsv`; map each
   row to existing textbook claims; report the baseline coverage. Defines the G1 measure.
