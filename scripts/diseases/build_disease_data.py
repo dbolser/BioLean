@@ -68,6 +68,13 @@ DISMECH_RAW_BASE = (
 CHEMBL_STATUS_URL = "https://www.ebi.ac.uk/chembl/api/data/status.json"
 CHEMBL_API_BASE = "https://www.ebi.ac.uk/chembl/api/data"
 
+# ChEMBL indication rows known to be wrong upstream, as (parent ChEMBL id, MeSH id) -> reason.
+# Excluded from the checklists and listed in the manifest.
+CHEMBL_KNOWN_BAD_INDICATIONS: dict[tuple[str, str], str] = {
+    ("CHEMBL1447", "D009103"): "lincomycin for MS cites only FDA label 214962, the fingolimod (Tascenso ODT) label",
+    ("CHEMBL866", "D009103"): "mycophenolic acid for MS cites only FDA label 214962, the fingolimod (Tascenso ODT) label",
+}
+
 IEI_ROOT_MONDO = "MONDO:0003778"  # inborn error of immunity
 VALID_GENE_CLASSES = {"Definitive", "Strong"}
 
@@ -131,13 +138,21 @@ def fetch_to_cache(url: str, path: Path, refresh: bool = False) -> Path:
     if path.exists() and not refresh:
         return path
     req = urllib.request.Request(url, headers={"User-Agent": "BioLean/0.1 (G3.1 disease lists)"})
-    with urllib.request.urlopen(req, timeout=120) as resp, path.open("wb") as out:
+    # Download to a temporary file so an interrupted run never leaves a partial cache entry.
+    tmp_path = path.with_name(path.name + ".tmp")
+    with urllib.request.urlopen(req, timeout=120) as resp, tmp_path.open("wb") as out:
         while True:
             chunk = resp.read(1024 * 256)
             if not chunk:
                 break
             out.write(chunk)
+    tmp_path.replace(path)
     return path
+
+
+def cache_date(path: Path) -> str:
+    """UTC date a cached file was downloaded (its modification time)."""
+    return datetime.fromtimestamp(path.stat().st_mtime, tz=timezone.utc).strftime("%Y-%m-%d")
 
 
 def norm_key(text: str) -> str:
@@ -429,6 +444,11 @@ def count_hpo_symptoms_for_mondo(
 
 
 def build_all(cache_dir: Path, out_dir: Path, refresh: bool = False) -> dict[str, Any]:
+    out_dir = out_dir.resolve()
+    try:
+        out_dir.relative_to(REPO_ROOT)
+    except ValueError as exc:
+        raise ValueError(f"--out-dir must be inside the repository ({REPO_ROOT})") from exc
     print("1. Fetching / loading pinned reference datasets...")
     mondo_path = fetch_to_cache(MONDO_OBO_URL, cache_dir / "mondo.obo", refresh)
     hpoa_path = fetch_to_cache(HPO_HPOA_URL, cache_dir / "phenotype.hpoa", refresh)
@@ -642,6 +662,8 @@ def build_all(cache_dir: Path, out_dir: Path, refresh: bool = False) -> dict[str
         for ind in chembl_indications_by_slug[slug]:
             pid = ind.get("parent_molecule_chembl_id") or ind.get("molecule_chembl_id")
             if not pid:
+                continue
+            if (pid, ind.get("mesh_id", mesh_id)) in CHEMBL_KNOWN_BAD_INDICATIONS:
                 continue
             entry = drug_agg.get(pid)
             if entry is None:
@@ -966,8 +988,8 @@ def build_all(cache_dir: Path, out_dir: Path, refresh: bool = False) -> dict[str
             },
             "gencc": {
                 "name": "Gene Curation Coalition (GenCC) submissions export",
-                "version": f"export-{generated_date}",
-                "date": generated_date,
+                "version": f"export-{cache_date(gencc_path)}",
+                "date": cache_date(gencc_path),
                 "url": GENCC_URL,
                 "license": "CC0 1.0",
             },
@@ -980,6 +1002,10 @@ def build_all(cache_dir: Path, out_dir: Path, refresh: bool = False) -> dict[str
             },
             "chembl": {
                 "name": "ChEMBL Drug Indications (max_phase_for_ind=4)",
+                "excluded_known_bad": [
+                    {"chembl_id": c, "mesh_id": f"MESH:{m}", "reason": r}
+                    for (c, m), r in sorted(CHEMBL_KNOWN_BAD_INDICATIONS.items())
+                ],
                 "version": chembl_status.get("chembl_db_version", "ChEMBL_37"),
                 "date": chembl_status.get("chembl_release_date", "2026-05-01"),
                 "url": f"{CHEMBL_API_BASE}/drug_indication.json",

@@ -33,6 +33,18 @@
     },
     "chembl": {
       "name": "ChEMBL Drug Indications (max_phase_for_ind=4)",
+      "excluded_known_bad": [
+        {
+          "chembl_id": "CHEMBL1447",
+          "mesh_id": "MESH:D009103",
+          "reason": "lincomycin for MS cites only FDA label 214962, the fingolimod (Tascenso ODT) label"
+        },
+        {
+          "chembl_id": "CHEMBL866",
+          "mesh_id": "MESH:D009103",
+          "reason": "mycophenolic acid for MS cites only FDA label 214962, the fingolimod (Tascenso ODT) label"
+        }
+      ],
       "version": "ChEMBL_37",
       "date": "2026-05-01",
       "url": "https://www.ebi.ac.uk/chembl/api/data/drug_indication.json",
@@ -259,8 +271,8 @@
       "treatments": {
         "path": "data/diseases/checklists/multiple_sclerosis/treatments.tsv",
         "status": "imported",
-        "row_count": 33,
-        "unique_item_count": 33,
+        "row_count": 31,
+        "unique_item_count": 31,
         "source": "chembl"
       },
       "steps": {
