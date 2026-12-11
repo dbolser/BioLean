@@ -1,0 +1,151 @@
+"""Tests for the DisMech-to-Lean skeleton converter (task G3.3)."""
+
+from __future__ import annotations
+
+import csv
+import sys
+from pathlib import Path
+
+import pytest
+import yaml
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(REPO_ROOT / "scripts" / "diseases"))
+import dismech_skeleton as ds  # noqa: E402
+
+DOC = yaml.safe_load(
+    r"""
+name: Toy Disease
+disease_term: {preferred_term: toy, term: {id: "MONDO:0000001", label: toy disease}}
+pathophysiology:
+  - name: One Term
+    biological_processes:
+      - {preferred_term: Autophagy, term: {id: "GO:0006914", label: autophagy}, modifier: DECREASED}
+    cell_types:
+      - {term: {id: "CL:0000700", label: dopaminergic neuron}}
+    locations:
+      - {term: {id: "UBERON:0002038", label: substantia nigra}}
+      - {term: {id: "UBERON:0002435", label: striatum}}
+    downstream:
+      - target: Two Terms
+        causal_link_type: DIRECT
+        evidence:
+          - {reference: "PMID:111", supports: SUPPORT, snippet: "a \"quoted\" back\\slash\nand a new line"}
+          - {reference: "PMID:222", supports: REFUTE, snippet: against}
+          - {reference: "DOI:10.1/x", supports: SUPPORT}
+      - target: Tremor
+      - target: A Marker
+      - target: Nowhere
+  - name: Two Terms
+    biological_processes:
+      - {term: {id: "GO:0000001", label: first}}
+      - {term: {id: "GO:0000002", label: second}}
+  - name: No Term
+    cell_types:
+      - {term: {id: "CL:0000700", label: dopaminergic neuron}}
+  - name: A Chemical
+    chemical_entities:
+      - {term: {id: "CHEBI:18243", label: dopamine}}
+    locations:
+      - {term: {id: "UBERON:0002435", label: striatum}}
+    downstream:
+      - target: Tremor
+phenotypes:
+  - name: Tremor
+    phenotype_term: {term: {id: "HP:0002322", label: Resting tremor}}
+  - name: Odd Sign
+biochemical:
+  - name: A Marker
+genetic:
+  - name: SNCA
+    gene_term: {term: {id: "hgnc:11138", label: SNCA}}
+  - name: no term
+"""
+)
+
+
+@pytest.fixture(scope="module")
+def sk() -> ds.Skeleton:
+    return ds.convert(DOC, "toy", "Toy.yaml")
+
+
+def test_grounding_rule(sk):
+    one, two, none, chem = sk.steps
+    assert (one.grounding, one.kind) == ("term", "process")
+    # One cell type is context; two sites single none out, so no site.
+    assert "cellType := some" in one.lean and "anatomy" not in one.lean
+    assert one.curie == "GO:0006914&BFO:0000066=(CL:0000700)"
+    assert (two.grounding, two.curie) == ("severalTerms", "BIOLEAN:toy.two_terms")
+    assert (none.grounding, none.kind) == ("noTerm", "phenotype")
+    assert (chem.kind, chem.target) == ("chemical", ".amount s_aChemical")
+    # Every term DisMech gives stays on the step, with its modifier.
+    assert ("biological_processes", "GO:0006914", "autophagy", "DECREASED") in one.annotations
+    assert len(two.annotations) == 2
+
+
+def test_links_are_unsigned_with_candidates(sk):
+    to_step, to_symptom, to_other, unresolved, chem = sk.links
+    assert [link.target.node_kind for link in sk.links] == ["step", "symptom", "other", "unresolved", "symptom"]
+    assert [(c[0], c[1]) for c in to_step.candidates] == [(111, "supports"), (222, "refutes")]
+    assert to_step.other_refs == ["DOI:10.1/x"]
+    assert to_symptom.target.curie == "HP:0002322" and not to_symptom.candidates
+    assert to_other.target.curie == "BIOLEAN:toy.biochemical.a_marker"
+    assert unresolved.target.curie == "BIOLEAN:toy.unresolved.nowhere"
+    stats = sk.stats()
+    assert (stats["steps"], stats["grounded"], stats["local_no_term"], stats["local_several_terms"]) == (4, 2, 1, 1)
+    assert (stats["links"], stats["candidates"], stats["links_without_candidate"], stats["other_refs"]) == (5, 2, 4, 1)
+    assert (stats["symptoms"], stats["local_symptoms"], stats["genes"]) == (2, 1, 1)
+
+
+def test_render(sk):
+    text = ds.render(sk, "test")
+    assert "namespace BioLean.Diseases.Toy" in text
+    # No sign, no `Statement` and no `Evidence` anywhere in a generated module.
+    for word in (".pos", ".neg", "Statement", "evidence :=", "kind :="):
+        assert word not in text
+    assert r'snippet := "a \"quoted\" back\\slash and a new line"' in text
+    assert 'def g_snca : Entity .gene := ⟨"HGNC:11138", "SNCA"⟩' in text
+    assert "(4, 2, 1, 1, 0, 2, 1, 1)" in text and "(5, 1, 2, 1, 1, 2, 4)" in text
+    # Lean names are unique.
+    names = [line.split()[1] for line in text.splitlines() if line.startswith("def ")]
+    assert len(names) == len(set(names))
+
+
+def test_names_do_not_collide():
+    doc = {"pathophysiology": [{"name": "A b"}, {"name": "A-B"}], "phenotypes": [{"name": "A b"}]}
+    sk = ds.convert(doc, "x", "x.yaml")
+    assert [s.ident for s in sk.steps] == ["s_aB", "s_aB_2"]
+    assert sk.symptoms[0].ident == "p_aB"
+
+
+def test_pinned_twenty():
+    picked = ds.pinned_diseases()
+    assert len(picked) == 20 and len({p[0] for p in picked}) == 20 and len({p[2] for p in picked}) == 20
+    assert sum(p[1] == "large" for p in picked) == 10
+
+
+def test_stats_table_matches_modules():
+    with ds.STATS_PATH.open(encoding="utf-8") as fh:
+        rows = list(csv.DictReader(fh, delimiter="\t"))
+    assert [(r["slug"], r["size"], r["dismech_file"]) for r in rows] == ds.pinned_diseases()
+    for row in rows:
+        assert row["compiles"] == "yes", row["slug"]
+        text = (ds.LEAN_DIR / f"{ds.module_name(row['slug'])}.lean").read_text(encoding="utf-8")
+        # The module pins the same counts with `#guard`, so the table cannot drift from the Lean.
+        assert (f"({row['steps']}, {row['grounded']}, {row['local_no_term']}, {row['local_several_terms']}, "
+                f"{row['shared_ids']}, {row['symptoms']}, {row['local_symptoms']}, {row['genes']})") in text
+        assert int(row["steps"]) == sum(int(row[k]) for k in ("grounded", "local_no_term", "local_several_terms"))
+        assert int(row["links"]) == sum(
+            int(row[k]) for k in ("links_to_step", "links_to_symptom", "links_to_other", "links_unresolved"))
+
+
+def test_modules_regenerate_from_cache():
+    """With the pinned DisMech files in the local cache, the committed modules are what the script writes."""
+    cache = ds.DEFAULT_CACHE_DIR / "dismech"
+    picked = ds.pinned_diseases()
+    if not all((cache / p[2]).exists() for p in picked):
+        pytest.skip("DisMech files not cached; run scripts/diseases/dismech_skeleton.py")
+    for slug, _, dismech_file in picked:
+        doc = yaml.safe_load((cache / dismech_file).read_text(encoding="utf-8"))
+        text = ds.render(ds.convert(doc, slug, dismech_file), f"commit {ds.DISMECH_COMMIT[:7]}")
+        assert text == (ds.LEAN_DIR / f"{ds.module_name(slug)}.lean").read_text(encoding="utf-8"), slug

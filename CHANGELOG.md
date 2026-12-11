@@ -2,6 +2,16 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-12 (G3.3: DisMech files as unsigned skeletons)
+
+`scripts/diseases/dismech_skeleton.py` turns a DisMech disease file into a Lean module: one entity
+per step, one link per DisMech link with no sign and no belief, DisMech's PMIDs as candidates
+(`BioLean/Lib/Diseases/`, `docs/disease-skeletons.md`). On 20 diseases (10 large, 10 small): 20 of
+20 modules compile; 290 steps, 536 links. **184 of 290 steps (63 percent) need a local id**: 82
+have no process, function or chemical term in DisMech, 102 have several and single none out.
+DisMech's terms annotate a step, they do not name it: of 14 Parkinson's steps that got an id, 7
+name the step's normal process. 187 links (35 percent) cite no paper.
+
 ## 2026-12-12 (G2.2: Cell Ontology immune cells in Lean)
 
 - `scripts/immunology/import_cl.py` turns the CL axioms (release 2026-11-13, full `cl.obo`) of the
