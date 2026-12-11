@@ -979,9 +979,11 @@ def write_spec_tsv(rows: list[SpecRow], out_path: pathlib.Path = DEFAULT_OUT_TSV
     """Committed table: ids, own-words topic titles and paraphrases, hash of the exact statement.
 
     Topic titles (keyed by section number) and paraphrases (kept while the statement hash is
-    unchanged) carry over from the existing file. Returns the keys that need a new paraphrase.
+    unchanged, even if the id shifts) carry over from the existing file. Returns the keys that need a new paraphrase.
     """
-    old = {(r["board"], r["spec_id"]): r for r in _read_tsv(out_path)}
+    old_rows = _read_tsv(out_path)
+    old = {(r["board"], r["spec_id"]): r for r in old_rows}
+    by_hash = {(r["board"], r["statement_sha256"]): r["paraphrase"] for r in old_rows if r["paraphrase"]}
     titles = {(r["board"], section_code(r["topic"])): r["topic"] for r in old.values()}
     stale: list[str] = []
     out_path.parent.mkdir(parents=True, exist_ok=True)
@@ -992,7 +994,9 @@ def write_spec_tsv(rows: list[SpecRow], out_path: pathlib.Path = DEFAULT_OUT_TSV
             assert r.kind in VALID_KINDS, f"Invalid kind {r.kind} on {r}"
             digest = statement_sha256(r.statement)
             prev = old.get((r.board, r.spec_id))
+            # Same id and text keeps the paraphrase; so does the same text under a shifted id.
             paraphrase = prev["paraphrase"] if prev and prev["statement_sha256"] == digest else ""
+            paraphrase = paraphrase or by_hash.get((r.board, digest), "")
             if not paraphrase:
                 stale.append(f"{r.board} {r.spec_id}")
             topic = titles.get((r.board, section_code(r.topic)), section_code(r.topic))

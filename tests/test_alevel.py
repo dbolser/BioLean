@@ -151,8 +151,17 @@ def test_no_committed_text_copies_the_specification() -> None:
         committed.append((doc, (ROOT / doc).read_text(encoding="utf-8")))
 
     # Any committed text is checked against every statement, so a row quoted under the wrong id is caught too.
-    source_grams = {g: key for key, stmt in verbatim.items() for g in _ngrams(stmt)}
+    # A statement shorter than the window (5 to 7 words) fails if it appears whole.
+    source = {g: key for key, stmt in verbatim.items() for g in _ngrams(stmt)}
+    source |= {tuple(_words(stmt)): key for key, stmt in verbatim.items() if 5 <= len(_words(stmt)) <= MAX_SHARED_WORDS}
+    sizes = {len(g) for g in source}
     failures = sorted(
-        {f"{where}: copies '{' '.join(g)}' from {source_grams[g]}" for where, text in committed for g in _ngrams(text) if g in source_grams}
+        {
+            f"{where}: copies '{' '.join(g)}' from {source[g]}"
+            for where, text in committed
+            for n in sizes
+            for g in _ngrams(text, n)
+            if g in source
+        }
     )
     assert not failures, "\n".join(failures)
