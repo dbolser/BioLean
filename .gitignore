@@ -3,6 +3,7 @@ data/demo/ontology_uniprot.parquet
 data/lookup/
 data/ro.owl
 data/textbook/source/
+data/alevel/source/
 .lake/
 *.olean
 __pycache__/
