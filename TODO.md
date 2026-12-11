@@ -33,14 +33,13 @@ script prints them yet (tasks G1.2, G3.2, C5).
 |---|---|---|---|
 | G1 | Formalise 90 percent of A-level biology in Lean | share of AQA 7402 knowledge rows (`data/alevel/spec.tsv`) whose claims all compile and, read back in English, say the whole row. OCR A and 200 mark-scheme points are checks we do not tune to | baseline (G1.1, keyword mapper, not yet the read-back judge): 17.6 percent of AQA knowledge rows covered by compiled claims (53 of 301 `fact`/`process`/`quantity` rows; `docs/alevel-baseline.md`) |
 | G2 | Capture 90 percent of human immunology, with evidence, in a formal model | the lowest of five shares, each stated in Lean with a paper: immune cells (CL, 576), processes (GO, 662), genes (GO annotation, 1,364), reactions (Reactome, 1,917), inborn errors (IUIS, 559); lists in `data/immunology/` | 0 |
-| G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | Parkinson's: one 7-link chain, belief 0.19 (program 12) |
+| G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 0 of 100 small. Parkinson's lowest share 0 (genes, treatments); steps 15.8 percent |
 
 ## In progress
 
 - **C4** Evidence-code table. Opus 5.5 (personal), delegated worktree, started 2026-12-11 22:55 UTC.
   Rule 4 answer: import the GO-to-ECO mapping file the ECO project publishes (gaf-eco-mapping) instead of mapping by hand.
 - **G1.2** G1 coverage script and reading-back judge. Opus 5.5, delegated worktree, started 2026-12-11 23:40 UTC.
-- **G3.2** G3 coverage script; Parkinson's baseline. Neon (gemini-4-neon), delegated worktree, started 2026-12-11 23:40 UTC.
 - **G2.2** Import Cell Ontology immune cells. Opus 5.5 (personal), delegated worktree, started 2026-12-12 00:10 UTC.
 - **G3.3** DisMech file to an unsigned skeleton in Lean. Fable 5.2, delegated worktree, started 2026-12-12 00:10 UTC.
 
@@ -170,6 +169,9 @@ Any time:
 
 ## Done (last 7 days)
 
+- 2026-12-12 pull request 13 (G3.2, Neon): `scripts/coverage/g3.py`. Parkinson's: symptoms 3.2 percent
+  (4 of 124 common HPO terms), genes 0 of 15, treatments 0 of 29, steps 15.8 percent (6 of 38); lowest 0.
+  G3: 0 of 10 large, 0 of 100 small at 90 percent. Only effect claims count; transported derivations do not.
 - 2026-12-11 pull request 10 (G2.1, Opus 5.5): `data/immunology/`, five pinned lists and a manifest,
   `scripts/immunology/build_lists.py` regenerates them. Cells 576, processes 662, genes 1,364 (859
   inside the 662 processes; the rest via regulation terms, GO's regulates closure), reactions 1,917
