@@ -31,13 +31,12 @@ script prints them yet (tasks G1.2, G3.2, C5).
 
 | id | goal | measure | now |
 |---|---|---|---|
-| G1 | Formalise 90 percent of A-level biology in Lean | share of AQA 7402 knowledge rows (`data/alevel/spec.tsv`) whose claims all compile and, read back in English, say the whole row. OCR A and 200 mark-scheme points are checks we do not tune to | unknown; textbook proxy: 34 percent of 7 OpenStax chapters compile |
+| G1 | Formalise 90 percent of A-level biology in Lean | share of AQA 7402 knowledge rows (`data/alevel/spec.tsv`) whose claims all compile and, read back in English, say the whole row. OCR A and 200 mark-scheme points are checks we do not tune to | baseline (G1.1, keyword mapper, not yet the read-back judge): 17.6 percent of AQA knowledge rows covered by compiled claims (53 of 301 `fact`/`process`/`quantity` rows; `docs/alevel-baseline.md`) |
 | G2 | Capture 90 percent of human immunology, with evidence, in a formal model | the lowest of five shares, each stated in Lean with a paper: immune cells (CL, 575), processes (GO, 673), genes (GO annotation), reactions (Reactome, 1,917), inborn errors (IUIS, about 485) | 0 |
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | Parkinson's: one 7-link chain, belief 0.19 (program 12) |
 
 ## In progress
 
-- **G1.1** A-level specification as data. Carbon (gemini-4-carbon), delegated thread, started 2026-12-11 21:51 UTC.
 - **G2.1** The five immunology lists as data. Opus 5.5, delegated worktree, started 2026-12-11 22:55 UTC.
 - **C4** Evidence-code table. Opus 5.5 (personal), delegated worktree, started 2026-12-11 22:55 UTC.
   Rule 4 answer: import the GO-to-ECO mapping file the ECO project publishes (gaf-eco-mapping) instead of mapping by hand.
@@ -48,8 +47,9 @@ Seeded by S1 from `docs/plan-2026-12-goals.md` section 4, which has the order, w
 needs first, and the model tier. "after X" means X must be merged first.
 
 Days 1 to 3:
-- **G1.1 A-level specification as data** (bulk, then code). AQA 7402 and OCR A H420 as rows in
-  `data/alevel/spec.tsv`, tagged knowledge or skill; map rows to textbook claims; baseline.
+- **G1.2 G1 coverage script and the reading-back judge** (code, bulk; next: G1.1 is merged).
+  Two judges on 50 rows; keep the cheaper if they agree on 45. Judges read our paraphrase in
+  `data/alevel/spec.tsv`; the exact wording is local only (`data/alevel/README.md`).
 - **G2.1 The five immunology lists as data** (code). Pinned files with sizes under
   `data/immunology/`; count the gene list; say whether a sixth list (signals between cells) exists.
 - **G3.1 Disease lists and checklists as data** (code). 10 large and 100 small (MONDO ids, DisMech
@@ -69,8 +69,6 @@ Days 1 to 3:
   compile rate and how many steps need a local id.
 
 Days 3 to 6:
-- **G1.2 G1 coverage script and the reading-back judge** (code, bulk; after G1.1). Two judges on
-  50 rows; keep the cheaper if they agree on 45.
 - **G1.3 Blockers ranked** (bulk; after G1.2). Tag each uncovered AQA row with one of the 12
   fixed blockers.
 - **G1.4 One AQA section end to end** (bulk, deep review; after G1.2). 3.1 biological molecules,
@@ -106,6 +104,12 @@ Days 6 to 10:
 Days 10 to 14:
 - **G1.7 Mark-scheme check** (bulk; after G1.4). 200 marking points, not committed.
 - **G1.8 Equations and "about" numbers** (deep; after G1.3). List them; prototype beside the core.
+  G1.1 found 66 `maths` rows (34 AQA): magnification, RQ, Q10, NPP = GPP - R, Hardy–Weinberg, Simpson's index.
+- **G1.10 OpenStax chapters for untouched A-level topics** (bulk; after G1.2). The 7 extracted
+  chapters reach at most 29.2 percent of AQA knowledge rows even if every claim compiled; extract
+  Ch 2, 8, 10, 11–12, 14 and 19–21 (`docs/alevel-baseline.md` section 5).
+- **G1.11 Compile the A-level rows OpenStax already states** (code; after G1.2). Rows with
+  `all_textbook_status=covered` but Lean `status` not `covered` in `data/alevel/mapping.tsv`.
 - **G1.9 AQA sections 3.2 to 3.8** (bulk; after G1.4, C6). One task each, a to g.
 - **G2.10 Open immunology chapters as a check** (bulk; after G2.3, G2.8).
 - **G3.9 Ten inborn errors of immunity end to end** (bulk; after G2.9, G3.6). Cost per disease.
@@ -155,6 +159,11 @@ Any time:
 - Evidence kinds: keep the 13 kinds, store the ECO code, weights from a table (task C4).
 
 ## Done (last 7 days)
+
+- 2026-12-11 pull request 12 (G1.1): `data/alevel/spec.tsv`, 713 rows (405 AQA 7402, 308 OCR A),
+  ids and our own paraphrases only; exact wording kept local with a SHA-256 per row and a test
+  against copying. Baseline: AQA knowledge rows 17.6 percent covered by compiled claims (53 of 301);
+  all OpenStax claims would reach 29.2 percent; 83.3 percent agreement on a 30-row hand check.
 
 - 2026-12-11 pull request 11 (G3.1, Neon): `data/diseases/`, 10 large and 100 small diseases with MONDO ids;
   four imported checklists per large disease. Treatments and steps 10 of 10; symptoms 7 of 10 (HPO
