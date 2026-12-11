@@ -55,6 +55,10 @@ Days 1 to 3:
   `data/immunology/`; count the gene list; say whether a sixth list (signals between cells) exists.
 - **G3.1 Disease lists and checklists as data** (code). 10 large and 100 small (MONDO ids, DisMech
   file); the four checklists per large disease. Plan 2.4; Dan's decision 5 sets the ten.
+- **G3.1b Fill the empty checklists** (code; after PR 11). G3.1 left 6 of 10 gene lists empty (only
+  Mendelian GenCC/ClinGen) and 3 symptom lists empty (asthma, MS, TB not in HPO annotations). Import
+  genes from Open Targets or the GWAS Catalog with a stated score cut, and symptoms from DisMech
+  phenotypes or the Monarch graph. Rule 4 answer: import, do not hand-write.
 - **C1 Scale test** (code). 10,000 and 100,000 made-up statements: time the build against a
   compiled checker; recommend one.
 - **C2 One database record must not establish a claim** (code). Lower the curated weight or need
