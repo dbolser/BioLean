@@ -37,7 +37,11 @@ script prints them yet (tasks G1.2, G3.2, C5).
 
 ## In progress
 
-(none)
+- **G1.1** A-level specification as data. Carbon (gemini-4-carbon), delegated thread, started 2026-12-11 21:51 UTC.
+- **G2.1** The five immunology lists as data. Opus 5.5, delegated worktree, started 2026-12-11 22:55 UTC.
+- **G3.1** Disease lists and checklists as data. Neon (gemini-4-neon), delegated worktree, started 2026-12-11 22:55 UTC.
+- **C4** Evidence-code table. Opus 5.5 (personal), delegated worktree, started 2026-12-11 22:55 UTC.
+  Rule 4 answer: import the GO-to-ECO mapping file the ECO project publishes (gaf-eco-mapping) instead of mapping by hand.
 
 ## Ready
 
