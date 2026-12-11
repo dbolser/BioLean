@@ -43,6 +43,19 @@ Notes on each list:
   rows have none. `hpo` joins the HPO ids IUIS gives. iuis.org refuses scripts; the file is fetched
   from IUIS's own storage, and its sha256 is pinned. No licence is stated in the file.
 
+## The cells in Lean (G2.2)
+
+`cells_stated.tsv` counts, per cell, the statements imported into `BioLean/Lib/Immune/Cells.lean` from
+the Cell Ontology's own axioms on that cell: `lineage` (is_a, develops_from), `markers` (has, lacks,
+high or low plasma membrane part; expresses) and `functions` (capable_of). Regenerate both, and print
+the cells share, with
+
+    uv run python scripts/immunology/import_cl.py
+
+It reads the full `cl.obo` of the same release (sha256 pinned in the script; `cl-basic.obo` drops the
+marker axioms). Share on 2026-12-11: 576 of 576 cells with lineage, 349 with markers, 113 with
+functions, 64 with all three.
+
 ## A sixth list: signals between cells
 
 Checked 2026-12-11. No source says which cell sends a signal and which cell answers; every source is

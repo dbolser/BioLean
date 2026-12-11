@@ -2,6 +2,17 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-12 (G2.2: Cell Ontology immune cells in Lean)
+
+`scripts/immunology/import_cl.py` turns the CL axioms (release 2026-11-13, full `cl.obo`) of the 576
+G2 immune cells into 2,034 Lean statements (`BioLean/Lib/Immune/`), each citing its CL term and
+release as one curated-database item (ECO:0000305, via the C4 table). Cells share: **576 of 576** stated with their lineage
+(is_a, develops_from); 349 (60.6 percent) also with a marker (plasma membrane parts present,
+absent, high or low; expresses); 113 (19.6 percent) with a function (capable_of); 64 (11.1
+percent) with all three. CL states no marker for T cell itself, and no function for most
+subtypes, so lineage alone flatters this share. Left out: part_of, has_part, in_taxon and eleven
+smaller relations (420 axioms). No new kind or relation was needed: all six RO relations were
+already in our RO import, and `lacks_plasma_membrane_part` became `notRel`.
 ## 2026-12-12 (G1.13a2: atomic facts, run twice)
 - **No-go, and worse.** Asking for atomic facts (one statement, about 20 words) made the merge route
   state fewer of the 73 hand-written facts on section 3.1: 58 and 60 in two runs (79.5 and 82.2
@@ -57,6 +68,7 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
   Haiku kept: $0.0008 a row against Opus $0.019. A positive control (the row's own paraphrase as the
   claim) agreed on 48 of 50 and showed that about a third of the paraphrases are topic headings that
   state no biology, so "the whole row" for them is the judge's idea of the A-level answer.
+||||||| parent of 7352748 (G2.2: import the Cell Ontology axioms of the 576 immune cells into Lean)
 
 ## 2026-12-11 (G2: the five immunology lists, counted)
 
