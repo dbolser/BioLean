@@ -300,13 +300,17 @@ def _show(path: pathlib.Path) -> str:
 
 def cmd_run(args: argparse.Namespace) -> None:
     rows = load_rows()
-    todo = sample_rows(rows, args.sample) if args.sample else judgeable(rows)
-    if args.board:
-        todo = [r for r in todo if r.board == args.board]
-    if args.facts_only:  # every row with pinned facts, mapped claims or not: a control needs no claims
-        todo = [r for r in rows if r.facts] if args.control else [r for r in todo if r.facts]
     if args.drop_one and not (args.control and args.facts_only):
         sys.exit("--drop-one needs --control and --facts-only")
+    if args.facts_only and args.control and args.sample:
+        sys.exit("--facts-only --control reads every row with required facts; it takes no --sample")
+    if args.facts_only and args.control:  # a control needs no mapped claims
+        todo = [r for r in rows if r.facts]
+    else:
+        todo = sample_rows(rows, args.sample) if args.sample else judgeable(rows)
+        todo = [r for r in todo if r.facts] if args.facts_only else todo
+    if args.board:
+        todo = [r for r in todo if r.board == args.board]
     mode = (args.control, args.drop_one)
     out = pathlib.Path(args.out).resolve()
     JUDGE_DIR.mkdir(parents=True, exist_ok=True)

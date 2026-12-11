@@ -155,7 +155,7 @@ def test_heading_count_is_pinned() -> None:
     res = facts.summary("AQA")
     assert sum(s["rows"] for s in res.values()) == 301
     assert {k: s["headings"] for k, s in res.items()} == {
-        "3.1": 11, "3.2": 20, "3.3": 21, "3.4": 10, "3.5": 6, "3.6": 28, "3.7": 12, "3.8": 13,
+        "3.1": 12, "3.2": 20, "3.3": 21, "3.4": 10, "3.5": 5, "3.6": 28, "3.7": 12, "3.8": 13,
     }  # fmt: skip
     assert sum(s["headings"] for s in res.values()) == 121
     spec_ids = {r["spec_id"] for r in facts._read_tsv(facts.SPEC_TSV) if r["board"] == "AQA"}
@@ -177,12 +177,12 @@ def test_required_facts_file() -> None:
             assert fact == fact.strip() and fact.endswith("."), (key, fact)
             assert 4 <= len(fact.split()) <= facts.MAX_FACT_WORDS, (key, fact)
             # A fact must stand alone, so the judge can mark it without its neighbours.
-            assert not re.match(r"(This|These|Those|It|They|Such)\b", fact), (key, fact)
+            assert not re.match(r"(This|These|Those|It|They|Such|So|Therefore|Thus|Hence)\b", fact), (key, fact)
     # A section is written whole or not at all, so "3.1 is done" can be read off the file.
     res = facts.summary("AQA")
     assert all(s["pinned"] in (0, s["headings"]) for s in res.values())
     assert {k for k, s in res.items() if s["pinned"]} == {"3.1"}
-    assert sum(s["facts"] for s in res.values()) == len(rows) == 69
+    assert sum(s["facts"] for s in res.values()) == len(rows) == 73
 
 
 def test_judge_input_for_a_row_with_required_facts() -> None:
@@ -211,7 +211,7 @@ def test_verdict_follows_from_the_facts_stated() -> None:
     rows = {r.key: r for r in judge.load_rows()}
     for key, v in judge.load_verdicts(g1.VERDICTS_TSV).items():
         ids = tuple(f for f, _ in rows[key].facts)
-        stated = [f for f in v.get("facts_stated", "").split(";") if f]
+        stated = [f for f in (v.get("facts_stated") or "").split(";") if f]
         assert set(stated) <= set(ids), key
         if ids:
             assert v["verdict"] == judge.verdict_from_facts(stated, ids), key
@@ -220,7 +220,7 @@ def test_verdict_follows_from_the_facts_stated() -> None:
 @pytest.mark.parametrize("name", ["facts-control-haiku", "facts-drop-haiku", "facts-drop-opus"])
 def test_fact_controls(name: str) -> None:
     """Claims are the row's own facts: all of them (every fact found), or all but one (only that
-    one missing). Both judges pass every row of section 3.1."""
+    one missing). Both judges pass every pinned row of section 3.1."""
     drop = "drop" in name
     rows = [r for r in judge.load_rows() if r.facts]
     got = judge.load_verdicts(judge.JUDGE_DIR / f"{name}.tsv")
@@ -233,5 +233,5 @@ def test_fact_controls(name: str) -> None:
 
 def test_g1_reports_heading_rows() -> None:
     meta = g1.counts()["_meta"]
-    assert (meta["heading_rows"], meta["heading_rows_pinned"], meta["required_facts"]) == (121, 11, 69)
-    assert meta["facts_stated"] <= meta["facts_judged"]
+    assert (meta["heading_rows"], meta["heading_rows_pinned"], meta["required_facts"]) == (121, 12, 73)
+    assert (meta["pinned_rows_judged"], meta["facts_judged"], meta["facts_stated"]) == (5, 39, 0)

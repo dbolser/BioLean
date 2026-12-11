@@ -1,4 +1,8 @@
 board	spec_id	fact_id	fact
+AQA	3.1.2-4	F1	Glucose is a hexose sugar with the formula C6H12O6.
+AQA	3.1.2-4	F2	A glucose molecule forms a ring of five carbon atoms and one oxygen atom, with the sixth carbon outside the ring.
+AQA	3.1.2-4	F3	In α-glucose the hydroxyl group on carbon 1 points below the plane of the ring; in β-glucose it points above.
+AQA	3.1.2-4	F4	α-glucose and β-glucose are isomers: they have the same formula and differ only in the position of the hydroxyl group on carbon 1.
 AQA	3.1.2-8	F1	Starch is the storage carbohydrate of plant cells.
 AQA	3.1.2-8	F2	Starch is a mixture of amylose and amylopectin, which are both polymers of α-glucose.
 AQA	3.1.2-8	F3	Amylose is an unbranched chain of α-glucose joined by 1,4 glycosidic bonds; it coils into a helix, which makes it compact.
@@ -23,7 +27,6 @@ AQA	3.1.4.1-6	F1	The tertiary structure of a protein is the three-dimensional fo
 AQA	3.1.4.1-6	F2	Hydrogen bonds between polar R groups help hold the tertiary structure; each one is weak, but there are many.
 AQA	3.1.4.1-6	F3	Ionic bonds form between R groups of opposite charge and are disrupted by a change in pH.
 AQA	3.1.4.1-6	F4	A disulfide bridge is a strong covalent bond between the sulfur atoms of two cysteine R groups.
-AQA	3.1.4.1-6	F5	When the bonds that hold the tertiary structure break, the protein loses its shape, which is called denaturation.
 AQA	3.1.4.1-7	F1	Proteins act as enzymes, antibodies, membrane transport proteins, hormones and structural materials.
 AQA	3.1.4.1-7	F2	The primary structure of a protein is the order of amino acids in its polypeptide chain.
 AQA	3.1.4.1-7	F3	The secondary structure is the folding of the chain into α-helices or β-pleated sheets, held by hydrogen bonds between groups of the backbone.
@@ -40,12 +43,12 @@ AQA	3.1.4.1-9	F6	A receptor protein has a binding site whose shape fits one sign
 AQA	3.1.4.2-2	F1	Before the substrate binds, the active site of an enzyme does not fit the substrate exactly.
 AQA	3.1.4.2-2	F2	As the substrate binds, the active site changes shape and moulds around it.
 AQA	3.1.4.2-2	F3	The enzyme and its bound substrate form an enzyme-substrate complex.
-AQA	3.1.4.2-2	F4	The change of shape strains bonds in the substrate, which lowers the activation energy of the reaction.
+AQA	3.1.4.2-2	F4	The change in shape of the active site strains bonds in the substrate, which lowers the activation energy of the reaction.
 AQA	3.1.4.2-2	F5	Once the products leave, the active site returns to its first shape and the enzyme can act again.
 AQA	3.1.4.2-4	F1	The active site of an enzyme has a specific shape, which comes from the tertiary structure of the enzyme.
 AQA	3.1.4.2-4	F2	The tertiary structure of an enzyme is set by its sequence of amino acids.
 AQA	3.1.4.2-4	F3	Only a substrate whose shape is complementary to the active site can bind it and form an enzyme-substrate complex.
-AQA	3.1.4.2-4	F4	So each enzyme catalyses only one reaction, or one type of reaction.
+AQA	3.1.4.2-4	F4	Each enzyme catalyses only one reaction, or one type of reaction, because only its own substrate fits its active site.
 AQA	3.1.4.2-5	F1	Below the optimum temperature, a rise in temperature raises the rate of an enzyme-catalysed reaction.
 AQA	3.1.4.2-5	F2	At a higher temperature molecules have more kinetic energy, so enzyme and substrate collide more often and form more enzyme-substrate complexes.
 AQA	3.1.4.2-5	F3	Above the optimum temperature, bonds that hold the tertiary structure break, the active site changes shape and the rate falls: the enzyme is denatured.
@@ -53,14 +56,15 @@ AQA	3.1.4.2-5	F4	Each enzyme has an optimum pH at which its rate is highest; the
 AQA	3.1.4.2-5	F5	A pH away from the optimum changes the charges on R groups, which breaks ionic and hydrogen bonds and changes the shape of the active site.
 AQA	3.1.4.2-5	F6	When substrate is in excess, the rate rises in proportion to the enzyme concentration, because there are more active sites.
 AQA	3.1.4.2-5	F7	With a fixed amount of enzyme, the rate rises with substrate concentration until every active site is occupied, and then stays level.
-AQA	3.1.4.2-5	F8	A competitive inhibitor has a shape like that of the substrate and binds the active site, which keeps the substrate out.
+AQA	3.1.4.2-5	F8	A competitive inhibitor has a shape like that of the substrate and binds the active site, which keeps the substrate out and lowers the rate.
 AQA	3.1.4.2-5	F9	Raising the substrate concentration reduces the effect of a competitive inhibitor.
-AQA	3.1.4.2-5	F10	A non-competitive inhibitor binds the enzyme away from the active site and changes the shape of the active site.
+AQA	3.1.4.2-5	F10	A non-competitive inhibitor binds the enzyme away from the active site and changes the shape of the active site, which lowers the rate.
 AQA	3.1.4.2-5	F11	Raising the substrate concentration does not reduce the effect of a non-competitive inhibitor.
+AQA	3.1.4.2-5	F12	The higher the concentration of an inhibitor, the lower the rate of the reaction.
 AQA	3.1.5.1-6	F1	DNA is built from only four kinds of nucleotide.
-AQA	3.1.5.1-6	F2	Proteins are built from twenty kinds of amino acid, so they are far more varied than DNA.
+AQA	3.1.5.1-6	F2	Proteins are built from twenty kinds of amino acid, so a chain of a given length has far more possible sequences than a DNA strand of the same length.
 AQA	3.1.5.1-6	F3	Chromosomes contain both DNA and protein, so either could have been the genetic material.
-AQA	3.1.5.1-6	F4	Many scientists therefore thought DNA too simple to carry genetic information, and expected protein to carry it.
+AQA	3.1.5.1-6	F4	Many scientists once thought DNA too simple to carry genetic information and expected protein to carry it.
 AQA	3.1.8-3	F1	The concentration of hydrogen ions sets the pH of a solution: the higher the concentration, the lower the pH.
 AQA	3.1.8-3	F2	The pH of a solution affects the shape of proteins, and so the activity of enzymes.
 AQA	3.1.8-3	F3	Each haem group of haemoglobin holds an iron ion (Fe2+), which binds oxygen.

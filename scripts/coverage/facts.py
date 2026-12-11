@@ -54,6 +54,7 @@ _INTRODUCES_CONTENT = re.compile(r"[:;]")
 
 # 3. Rows that neither pattern catches: all 301 AQA knowledge rows were read by hand (2026-12-12).
 ALSO_HEADING = frozenset(("AQA", i) for i in (
+    "3.1.2-4",     # says the two glucose isomers exist and that "their structures should be known"
     "3.1.4.1-7",   # asks to connect function to the four levels of structure, which it does not describe
     "3.1.4.2-2",   # "Enzyme action as described by the induced-fit model."
     "3.1.4.2-5",   # "Effect on rate ... of:" a list of factors with no effects
@@ -80,6 +81,7 @@ ALSO_HEADING = frozenset(("AQA", i) for i in (
 ))  # fmt: skip
 # 4. Rows the patterns catch that do state their biology, checked by hand.
 NOT_HEADING = frozenset({
+    ("AQA", "3.5.3-9"),    # "Understand how farming methods ... by cutting ... and by lowering ..." says how
     ("AQA", "3.6.2.1-6"),  # "How fast an impulse travels depends on ..." is a statement
 })
 

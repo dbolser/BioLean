@@ -71,7 +71,7 @@ def counts(verdicts_path: pathlib.Path = VERDICTS_TSV) -> dict[str, dict]:
         "required_facts": sum(s["facts"] for s in head.values()),
         "pinned_rows_judged": len(pinned),
         "facts_judged": sum(len(r.facts) for r in pinned),
-        "facts_stated": sum(len([f for f in verdicts[r.key].get("facts_stated", "").split(";") if f]) for r in pinned),
+        "facts_stated": sum(len([f for f in (verdicts[r.key].get("facts_stated") or "").split(";") if f]) for r in pinned),
     }
     return out
 
