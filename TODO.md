@@ -128,23 +128,24 @@ Any time:
 
 ## Blocked on Dan
 
-From S1 (`docs/plan-2026-12-goals.md` section 5); each line ends with the recommendation:
-- **G1 list:** which specification is the 90 percent list. Recommend AQA 7402, with OCR A as a check.
-- **G1 meaning:** does "formalise" mean state or derive. Recommend state; count derivations beside.
-- **G1 text:** commit the exam boards' text? Recommend no: ids and our own paraphrase only.
-- **G2 measure:** one list or five. Recommend five, headline the lowest; leave out single
-  epitopes and HLA alleles.
-- **G3 ten large diseases.** Recommend Parkinson's, Alzheimer's, type 2 diabetes, type 1 diabetes,
-  rheumatoid arthritis, multiple sclerosis, asthma, coronary artery disease, tuberculosis,
-  colorectal cancer. Small ones: about 50 inborn errors of immunity, the A-level diseases, and
-  single-gene diseases with a DisMech file.
-- **G3 bar:** sound quotes per link. Recommend 2 from different papers (large), 1 (small).
 - **A person checks the agents' marks:** 50 marks, about an hour, once per line before a bulk run.
-  Recommend Dan or a specialist does it; no person has checked a mark yet.
-- Open decisions in `STATUS.md` ("Open decisions"): null results against a claim (recommend the
-  three-rival rule, after task C3); evidence kinds as ECO (recommend keep the 13 kinds, store the
-  ECO code, weights from a table: task C4); base rate per claim (no goal needs it; leave open).
+  Dan or a specialist. No person has checked a mark yet.
 - Pull request 2 (IPF side quest, draft): keep as a record, merge, or close?
+- Open decision in `STATUS.md`: base rate per claim (no goal needs it; left open).
+
+## Decided (Dan, 2026-12-11; recommendations from S1 accepted)
+
+- G1 list: AQA 7402 is the 90 percent list; OCR A is a check we do not tune to.
+- G1 meaning: "formalise" means state in Lean; derivations are counted beside.
+- G1 text: do not commit the exam boards' text; ids and our own paraphrase only.
+- G2 measure: five lists, headline the lowest; single epitopes and HLA alleles left out.
+- G3 ten large diseases: Parkinson's, Alzheimer's, type 2 diabetes, type 1 diabetes, rheumatoid
+  arthritis, multiple sclerosis, asthma, coronary artery disease, tuberculosis, colorectal cancer.
+  Small ones: about 50 inborn errors of immunity, the A-level diseases, and single-gene diseases
+  with a DisMech file.
+- G3 bar: 2 sound quotes from different papers per link (large diseases), 1 (small).
+- Null results against a claim: the three-rival rule, after task C3.
+- Evidence kinds: keep the 13 kinds, store the ECO code, weights from a table (task C4).
 
 ## Done (last 7 days)
 

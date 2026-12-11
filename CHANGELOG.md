@@ -8,6 +8,11 @@ SIGNOR has 11,976 direct human activity-effect rows with a numeric PMID. HPO has
 phenotype rows citing PMIDs for 6,403 disease IDs. These are the first two pilots
 in the [18-source import survey](docs/research/sources-2026-12.md).
 
+## 2026-12-11 (three goals; decisions)
+- Decision (Dan): goals G1 (A-level biology), G2 (human immunology), G3 (10 large and 100 small
+  diseases). Accepted all S1 recommendations (`docs/plan-2026-12-goals.md` section 5), listed in
+  TODO.md "Decided". TODO.md is now the hand-off board; an hourly coordinator run reads it.
+
 ## 2026-12-09 (evidence de-duplication keys on PMID and polarity)
 - Fixed: `Statement.distinctEvidence` kept one item per PMID whatever its polarity, so a paper that
   both supports and refutes lost whichever came second. It now keeps one item per PMID and polarity,
