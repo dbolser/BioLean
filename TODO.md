@@ -25,14 +25,15 @@ between agents. Keep each item to one or two lines with a pointer to where the d
 
 ## Goals (Dan, 2026-12-11)
 
-Each goal needs a measure that a script can compute. Until the measure exists, its first task is
-to define it.
+Each goal needs a measure that a script can compute. The measures below are proposed in
+`docs/plan-2026-12-goals.md` section 2 (task S1); Dan confirms them under "Blocked on Dan". No
+script prints them yet (tasks G1.2, G3.2, C5).
 
 | id | goal | measure | now |
 |---|---|---|---|
-| G1 | Formalise 90 percent of A-level biology in Lean | not defined yet (task G1.1) | unknown; textbook proxy: 34 percent of 7 OpenStax chapters compile |
-| G2 | Capture 90 percent of human immunology, with evidence, in a formal model | not defined yet (task G2.1) | 0 |
-| G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | not defined yet (task G3.1) | Parkinson's: one 7-link chain, belief 0.19 (program 12) |
+| G1 | Formalise 90 percent of A-level biology in Lean | share of AQA 7402 knowledge rows (`data/alevel/spec.tsv`) whose claims all compile and, read back in English, say the whole row. OCR A and 200 mark-scheme points are checks we do not tune to | unknown; textbook proxy: 34 percent of 7 OpenStax chapters compile |
+| G2 | Capture 90 percent of human immunology, with evidence, in a formal model | the lowest of five shares, each stated in Lean with a paper: immune cells (CL, 575), processes (GO, 673), genes (GO annotation), reactions (Reactome, 1,917), inborn errors (IUIS, about 485) | 0 |
+| G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | Parkinson's: one 7-link chain, belief 0.19 (program 12) |
 
 ## In progress
 
@@ -40,19 +41,75 @@ to define it.
 
 ## Ready
 
-- **S1. Strategy across the three goals** (Fable, deep design). How to capture biology's
-  complexity in the formal system at this scale: what is imported, what is curated, what the unit
-  of coverage is, and which core changes the goals force. Output: `docs/plan-2026-12-goals.md`
-  and a seeded task list on this board.
-- **G1.1 A-level specification as data** (research then tedious). Fetch the AQA 7402 and OCR A
-  H420 specifications; turn each learning outcome into a row in `data/alevel/spec.tsv`; map each
-  row to existing textbook claims; report the baseline coverage. Defines the G1 measure.
-- **G2.1 Immunology scope and measure.** What "90 percent of human immunology" counts: GO immune
-  system process terms, CL immune cells, a textbook (open ones?), or curated pathways. Defines the
-  G2 measure.
-- **G3.1 Disease list and measure.** Pick the 10 large diseases and the 100 smaller ones (MONDO
-  ids; DisMech coverage noted); define coverage (for example: fraction of DisMech links with a
-  checked citation and a compiled statement). Defines the G3 measure.
+Seeded by S1 from `docs/plan-2026-12-goals.md` section 4, which has the order, what each task
+needs first, and the model tier. "after X" means X must be merged first.
+
+Days 1 to 3:
+- **G1.1 A-level specification as data** (bulk, then code). AQA 7402 and OCR A H420 as rows in
+  `data/alevel/spec.tsv`, tagged knowledge or skill; map rows to textbook claims; baseline.
+- **G2.1 The five immunology lists as data** (code). Pinned files with sizes under
+  `data/immunology/`; count the gene list; say whether a sixth list (signals between cells) exists.
+- **G3.1 Disease lists and checklists as data** (code). 10 large and 100 small (MONDO ids, DisMech
+  file); the four checklists per large disease. Plan 2.4; Dan's decision 5 sets the ten.
+- **C1 Scale test** (code). 10,000 and 100,000 made-up statements: time the build against a
+  compiled checker; recommend one.
+- **C2 One database record must not establish a claim** (code). Lower the curated weight or need
+  two papers; list every pinned result that moves.
+- **C4 Evidence-code table** (code). ECO and GO evidence codes to our 13 kinds, with tests.
+- **G2.2 Import Cell Ontology immune cells** (code). Lineage, markers, functions; print the cells
+  share.
+- **G3.3 DisMech file to an unsigned skeleton in Lean** (code). Run on 20 disorders; report the
+  compile rate and how many steps need a local id.
+
+Days 3 to 6:
+- **G1.2 G1 coverage script and the reading-back judge** (code, bulk; after G1.1). Two judges on
+  50 rows; keep the cheaper if they agree on 45.
+- **G1.3 Blockers ranked** (bulk; after G1.2). Tag each uncovered AQA row with one of the 12
+  fixed blockers.
+- **G1.4 One AQA section end to end** (bulk, deep review; after G1.2). 3.1 biological molecules,
+  from the specification; cost per row.
+- **G2.3 Import human experimental GO annotations, immune branch** (code; after C4, G2.1). Print
+  the processes and genes shares.
+- **G2.4 Evidence by species** (code; after G2.1). Human against other species in the immune
+  annotations and Reactome reactions.
+- **G2.6 Reactome probe** (deep). 100 random immune reactions: stated, with loss, cannot be
+  stated; choose the import route (GO-CAM export or direct).
+- **G3.2 G3 coverage script; Parkinson's baseline** (code; after G3.1).
+- **G3.4 Signs for Parkinson's 68 links** (bulk, deep; after G3.3). Two models; report agreement.
+- **G3.5 The evidence search as one script** (code). A link in; searchers, checker, quote match;
+  marks and Lean evidence out (program 12's method).
+- **C3 Null results** (deep). 30 sourced cases and a prototype beside the core: "raises", "lowers"
+  and "no effect" as three rivals.
+- **C5 One coverage report** (code; after G1.2, G2.1, G3.2). `scripts/coverage/report.py` fills
+  the "now" column above.
+
+Days 6 to 10:
+- **G2.5 GO-CAM importer** (code; after C4). **G2.8 Reactome importer** (code; after G2.6, C1).
+- **G2.7 Does the cited paper say it?** (bulk, deep; after G2.3, G2.6). 100 rows per source, two
+  checkers; a source below 80 percent does not count as evidence.
+- **G2.9 Inborn errors of immunity as rows** (code, bulk; after G2.1). Gene, broken step, symptom.
+- **G3.6 Cheap-model check for the evidence search** (bulk; after G3.5). 20 Parkinson's links with
+  known marks; agreement and cost per sound quote. Record the result here.
+- **G3.7 Parkinson's: the other 56 links** (bulk; after G3.4, G3.6). Three batches: a, b, c.
+- **G3.8 Parkinson's genes and treatments joined to the model** (deep, bulk; after G3.2).
+- **G1.5 Hard-topic probe** (deep; after G1.2). 40 rows from genetics, populations, ecosystems.
+- **G1.6 OCR A as the untuned check** (bulk; after G1.4).
+- **C6 More ontologies on existing kinds; local-term table and lint** (code; after G3.3).
+
+Days 10 to 14:
+- **G1.7 Mark-scheme check** (bulk; after G1.4). 200 marking points, not committed.
+- **G1.8 Equations and "about" numbers** (deep; after G1.3). List them; prototype beside the core.
+- **G1.9 AQA sections 3.2 to 3.8** (bulk; after G1.4, C6). One task each, a to g.
+- **G2.10 Open immunology chapters as a check** (bulk; after G2.3, G2.8).
+- **G3.9 Ten inborn errors of immunity end to end** (bulk; after G2.9, G3.6). Cost per disease.
+- **G3.10 Second large disease: rheumatoid arthritis baseline** (code, bulk; after G3.3, G3.2).
+- **C7 Evidence across species and conditions** (deep; after G2.4). Prototype one rule.
+- **S3 Re-rank and re-plan** (deep; after the probes). Update plan section 3, this board, and the
+  time to 90 percent for each goal.
+
+Pilots from S2 (the source survey). Each is the small first run of an importer below: I3 of
+G2.2 and G2.3, I4 of G2.6 and G2.8, I5 of G2.5, I2 of G3.1's symptom checklists. Do the pilot
+first; the larger task then scales it up.
 - **I1. SIGNOR.** Compile and check 25 direct human immune-signalling effects with PMIDs.
   [Source survey](docs/research/sources-2026-12.md)
 - **I2. HPO and Mondo.** Import PMID-backed phenotypes for 10 exact-matched diseases. Preserve
@@ -63,19 +120,39 @@ to define it.
   to A-level outcomes. [Source survey](docs/research/sources-2026-12.md)
 - **I5. GO-CAM.** Compile asserted RO edges in the human T cell receptor signalling model. Keep
   edge-level ECO and references. [Source survey](docs/research/sources-2026-12.md)
+
+Any time:
 - **Q1. Quality debt** in `QUALITY.md`: small, independent fixes. Good filler for a spare agent.
 - **P12.next. Program 12** (Parkinson's): next experiments are in
   `docs/programs/12-disease-pathophysiology.md` section 7.
 
 ## Blocked on Dan
 
-- Open decisions in `STATUS.md` ("Open decisions"): null results against a claim; evidence kinds
-  as ECO; base rate per claim.
+From S1 (`docs/plan-2026-12-goals.md` section 5); each line ends with the recommendation:
+- **G1 list:** which specification is the 90 percent list. Recommend AQA 7402, with OCR A as a check.
+- **G1 meaning:** does "formalise" mean state or derive. Recommend state; count derivations beside.
+- **G1 text:** commit the exam boards' text? Recommend no: ids and our own paraphrase only.
+- **G2 measure:** one list or five. Recommend five, headline the lowest; leave out single
+  epitopes and HLA alleles.
+- **G3 ten large diseases.** Recommend Parkinson's, Alzheimer's, type 2 diabetes, type 1 diabetes,
+  rheumatoid arthritis, multiple sclerosis, asthma, coronary artery disease, tuberculosis,
+  colorectal cancer. Small ones: about 50 inborn errors of immunity, the A-level diseases, and
+  single-gene diseases with a DisMech file.
+- **G3 bar:** sound quotes per link. Recommend 2 from different papers (large), 1 (small).
+- **A person checks the agents' marks:** 50 marks, about an hour, once per line before a bulk run.
+  Recommend Dan or a specialist does it; no person has checked a mark yet.
+- Open decisions in `STATUS.md` ("Open decisions"): null results against a claim (recommend the
+  three-rival rule, after task C3); evidence kinds as ECO (recommend keep the 13 kinds, store the
+  ECO code, weights from a table: task C4); base rate per claim (no goal needs it; leave open).
 - Pull request 2 (IPF side quest, draft): keep as a record, merge, or close?
 
 ## Done (last 7 days)
 
 - 2026-12-11 **S2.** [Surveyed 18 sources](docs/research/sources-2026-12.md). SIGNOR and HPO offer the quickest PMID-backed imports.
+- 2026-12-11 S1 (Fable, straight to main): `docs/plan-2026-12-goals.md`. One library counted three
+  ways; import names and curated facts, spend agents on causal links and checked quotes; measures
+  proposed for G1 to G3; nine core changes ranked; 34 new tasks seeded above. Rule 4 answer: the
+  relations the goals need are already in our RO import, so no new relation is needed yet.
 - 2026-12-09 pull request 9: evidence de-duplication keys on PMID and polarity.
 - 2026-12-09 pull request 8: read-outs beside a derivation's opinion.
 - 2026-12-09 pull requests 6 and 7: Parkinson's quote check and chain derived on the core.
