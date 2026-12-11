@@ -1,0 +1,495 @@
+hpo_id	hpo_label	database_id	disease_name	match_scope	mondo_id	frequency	onset	evidence	reference
+HP:0000011	Neurogenic bladder	ORPHA:171695	Parkinsonian-pyramidal syndrome	subtype	MONDO:0009830	HP:0040282		TAS	ORPHA:171695
+HP:0000012	Urinary urgency	OMIM:168600	Parkinson disease, late-onset	subtype	MONDO:0008199			TAS	OMIM:168600
+HP:0000012	Urinary urgency	OMIM:168601	Parkinson disease 1, autosomal dominant	subtype	MONDO:0008200			TAS	OMIM:168601
+HP:0000012	Urinary urgency	OMIM:605909	Parkinson disease 6, autosomal recessive early-onset	subtype	MONDO:0011613			IEA	OMIM:605909
+HP:0000017	Nocturia	OMIM:612953	Parkinson disease 14, autosomal recessive	subtype	MONDO:0013060	1/3		PCS	PMID:18570303
+HP:0000020	Urinary incontinence	OMIM:616840	Parkinson disease 23, early onset	subtype	MONDO:0014796	1/3		PCS	PMID:26942284
+HP:0000020	Urinary incontinence	ORPHA:306674	Kufor-Rakeb syndrome	subtype	MONDO:0011706	HP:0040282		TAS	ORPHA:306674
+HP:0000183	Tongue muscle weakness	ORPHA:306674	Kufor-Rakeb syndrome	subtype	MONDO:0011706	HP:0040282		TAS	ORPHA:306674
+HP:0000298	Mask-like facies	OMIM:168600	Parkinson disease, late-onset	subtype	MONDO:0008199			IEA	OMIM:168600
+HP:0000298	Mask-like facies	OMIM:606693	Kufor-Rakeb syndrome	subtype	MONDO:0011706	1/2		PCS	PMID:20853184
+HP:0000338	Hypomimic face	OMIM:260300	Parkinson disease 15	subtype	MONDO:0009830	3/10		PCS	PMID:18513678
+HP:0000338	Hypomimic face	OMIM:612953	Parkinson disease 14, autosomal recessive	subtype	MONDO:0013060	1/3		PCS	PMID:18570303
+HP:0000338	Hypomimic face	OMIM:615528	Parkinson disease 19a, juvenile-onset	subtype	MONDO:0014231	2/2		PCS	PMID:22563501
+HP:0000338	Hypomimic face	ORPHA:171695	Parkinsonian-pyramidal syndrome	subtype	MONDO:0009830	HP:0040282		TAS	ORPHA:171695
+HP:0000338	Hypomimic face	ORPHA:199351	PLA2G6-related neurodegeneration, adult-onset	subtype	MONDO:0013060	HP:0040282		TAS	ORPHA:199351
+HP:0000338	Hypomimic face	ORPHA:306674	Kufor-Rakeb syndrome	subtype	MONDO:0011706	HP:0040282		TAS	ORPHA:306674
+HP:0000338	Hypomimic face	ORPHA:411602	Hereditary late-onset Parkinson disease	subtype	MONDO:0008199	HP:0040283		TAS	ORPHA:411602
+HP:0000458	Anosmia	OMIM:606693	Kufor-Rakeb syndrome	subtype	MONDO:0011706			TAS	OMIM:606693
+HP:0000473	Torticollis	OMIM:606693	Kufor-Rakeb syndrome	subtype	MONDO:0011706			TAS	OMIM:606693
+HP:0000511	Vertical supranuclear gaze palsy	OMIM:612953	Parkinson disease 14, autosomal recessive	subtype	MONDO:0013060	1/2		PCS	PMID:18570303
+HP:0000511	Vertical supranuclear gaze palsy	ORPHA:306674	Kufor-Rakeb syndrome	subtype	MONDO:0011706	HP:0040283		TAS	ORPHA:306674
+HP:0000514	Slow saccadic eye movements	OMIM:260300	Parkinson disease 15	subtype	MONDO:0009830			IEA	OMIM:260300
+HP:0000514	Slow saccadic eye movements	OMIM:606693	Kufor-Rakeb syndrome	subtype	MONDO:0011706	3/5		PCS	PMID:16964263;PMID:20853184
+HP:0000514	Slow saccadic eye movements	ORPHA:171695	Parkinsonian-pyramidal syndrome	subtype	MONDO:0009830	HP:0040282		TAS	ORPHA:171695
+HP:0000514	Slow saccadic eye movements	ORPHA:306674	Kufor-Rakeb syndrome	subtype	MONDO:0011706	HP:0040281		TAS	ORPHA:306674
+HP:0000551	Color vision defect	ORPHA:2828	Young-onset Parkinson disease	subtype	MONDO:0017279	HP:0040283		TAS	ORPHA:2828
+HP:0000571	Hypometric saccades	OMIM:615528	Parkinson disease 19a, juvenile-onset	subtype	MONDO:0014231	1/2		PCS	PMID:22563501
+HP:0000571	Hypometric saccades	ORPHA:199351	PLA2G6-related neurodegeneration, adult-onset	subtype	MONDO:0013060	HP:0040282		TAS	ORPHA:199351
+HP:0000605	Supranuclear gaze palsy	OMIM:606693	Kufor-Rakeb syndrome	subtype	MONDO:0011706	5/6		PCS	PMID:16964263;PMID:20853184
+HP:0000605	Supranuclear gaze palsy	OMIM:615530	Parkinson disease 20, early-onset	subtype	MONDO:0014233	1/2		PCS	PMID:23804577
+HP:0000605	Supranuclear gaze palsy	ORPHA:199351	PLA2G6-related neurodegeneration, adult-onset	subtype	MONDO:0013060	HP:0040283		TAS	ORPHA:199351
+HP:0000605	Supranuclear gaze palsy	ORPHA:306674	Kufor-Rakeb syndrome	subtype	MONDO:0011706	HP:0040281		TAS	ORPHA:306674
+HP:0000639	Nystagmus	OMIM:612953	Parkinson disease 14, autosomal recessive	subtype	MONDO:0013060	1/3		PCS	PMID:18570303
+HP:0000639	Nystagmus	ORPHA:306674	Kufor-Rakeb syndrome	subtype	MONDO:0011706	HP:0040283		TAS	ORPHA:306674
+HP:0000643	Blepharospasm	OMIM:606324	Parkinson disease 7, autosomal recessive early-onset	subtype	MONDO:0011658	1/4		PCS	PMID:11462174
+HP:0000643	Blepharospasm	ORPHA:306674	Kufor-Rakeb syndrome	subtype	MONDO:0011706	HP:0040283		TAS	ORPHA:306674
+HP:0000651	Diplopia	ORPHA:2828	Young-onset Parkinson disease	subtype	MONDO:0017279	HP:0040284		TAS	ORPHA:2828
+HP:0000651	Diplopia	ORPHA:411602	Hereditary late-onset Parkinson disease	subtype	MONDO:0008199	HP:0040282		TAS	ORPHA:411602
+HP:0000658	Eyelid apraxia	OMIM:612953	Parkinson disease 14, autosomal recessive	subtype	MONDO:0013060	1/3		PCS	PMID:18570303
+HP:0000658	Eyelid apraxia	OMIM:615530	Parkinson disease 20, early-onset	subtype	MONDO:0014233	1/2		PCS	PMID:23804577
+HP:0000658	Eyelid apraxia	ORPHA:199351	PLA2G6-related neurodegeneration, adult-onset	subtype	MONDO:0013060	HP:0040282		TAS	ORPHA:199351
+HP:0000658	Eyelid apraxia	ORPHA:306674	Kufor-Rakeb syndrome	subtype	MONDO:0011706	HP:0040283		TAS	ORPHA:306674
+HP:0000713	Agitation	ORPHA:2828	Young-onset Parkinson disease	subtype	MONDO:0017279	HP:0040284		TAS	ORPHA:2828
+HP:0000713	Agitation	ORPHA:411602	Hereditary late-onset Parkinson disease	subtype	MONDO:0008199	HP:0040283		TAS	ORPHA:411602
+HP:0000716	Depression	OMIM:168600	Parkinson disease, late-onset	subtype	MONDO:0008199			IEA	OMIM:168600
+HP:0000716	Depression	OMIM:168601	Parkinson disease 1, autosomal dominant	subtype	MONDO:0008200			TAS	OMIM:168601
+HP:0000716	Depression	OMIM:605909	Parkinson disease 6, autosomal recessive early-onset	subtype	MONDO:0011613			IEA	OMIM:605909
+HP:0000716	Depression	OMIM:612953	Parkinson disease 14, autosomal recessive	subtype	MONDO:0013060	1/2		PCS	PMID:18570303
+HP:0000716	Depression	OMIM:616710	Parkinson disease 22, autosomal dominant	subtype	MONDO:0014742	1/12		PCS	PMID:12244316
+HP:0000716	Depression	OMIM:616840	Parkinson disease 23, early onset	subtype	MONDO:0014796	1/3		PCS	PMID:26942284
+HP:0000716	Depression	OMIM:620482	Parkinson disease 25, autosomal recessive early-onset, with impaired intellectual development	subtype	MONDO:0957576	1/4		PCS	PMID:36073231
+HP:0000716	Depression	ORPHA:199351	PLA2G6-related neurodegeneration, adult-onset	subtype	MONDO:0013060	HP:0040283		TAS	ORPHA:199351
+HP:0000716	Depression	ORPHA:2828	Young-onset Parkinson disease	subtype	MONDO:0017279	HP:0040282		TAS	ORPHA:2828
+HP:0000716	Depression	ORPHA:314632	CLN12 disease	subtype	MONDO:0017809	HP:0040284		TAS	ORPHA:314632
+HP:0000716	Depression	ORPHA:411602	Hereditary late-onset Parkinson disease	subtype	MONDO:0008199	HP:0040283		TAS	ORPHA:411602
+HP:0000718	Aggressive behavior	OMIM:606693	Kufor-Rakeb syndrome	subtype	MONDO:0011706			IEA	OMIM:606693
+HP:0000718	Aggressive behavior	OMIM:612953	Parkinson disease 14, autosomal recessive	subtype	MONDO:0013060	1/2		PCS	PMID:18570303
+HP:0000725	Psychotic episodes	OMIM:606324	Parkinson disease 7, autosomal recessive early-onset	subtype	MONDO:0011658	1/4		PCS	PMID:11462174
+HP:0000725	Psychotic episodes	OMIM:606693	Kufor-Rakeb syndrome	subtype	MONDO:0011706			IEA	OMIM:606693
+HP:0000726	Dementia	OMIM:168600	Parkinson disease, late-onset	subtype	MONDO:0008199			IEA	OMIM:168600
+HP:0000726	Dementia	OMIM:168601	Parkinson disease 1, autosomal dominant	subtype	MONDO:0008200			IEA	OMIM:168601
+HP:0000726	Dementia	OMIM:600116	Parkinson disease, juvenile, type 2	subtype	MONDO:0010820	0/10		PCS	PMID:16328510
+HP:0000726	Dementia	OMIM:605543	Parkinson disease 4	subtype	MONDO:0011562			TAS	OMIM:605543
+HP:0000726	Dementia	OMIM:605909	Parkinson disease 6, autosomal recessive early-onset	subtype	MONDO:0011613			IEA	OMIM:605909
+HP:0000726	Dementia	OMIM:606693	Kufor-Rakeb syndrome	subtype	MONDO:0011706	3/3		PCS	PMID:16964263
+HP:0000726	Dementia	OMIM:607060	Parkinson disease 8, autosomal dominant	subtype	MONDO:0011764			IEA	OMIM:607060
+HP:0000726	Dementia	OMIM:616710	Parkinson disease 22, autosomal dominant	subtype	MONDO:0014742	0/12		PCS	PMID:12244316
+HP:0000726	Dementia	OMIM:616840	Parkinson disease 23, early onset	subtype	MONDO:0014796	3/3		PCS	PMID:26942284
+HP:0000726	Dementia	ORPHA:171695	Parkinsonian-pyramidal syndrome	subtype	MONDO:0009830	HP:0040283		TAS	ORPHA:171695
+HP:0000726	Dementia	ORPHA:2828	Young-onset Parkinson disease	subtype	MONDO:0017279	HP:0040283		TAS	ORPHA:2828
+HP:0000726	Dementia	ORPHA:306674	Kufor-Rakeb syndrome	subtype	MONDO:0011706	HP:0040281		TAS	ORPHA:306674
+HP:0000726	Dementia	ORPHA:411602	Hereditary late-onset Parkinson disease	subtype	MONDO:0008199	HP:0040284		TAS	ORPHA:411602
+HP:0000727	Frontal lobe dementia	ORPHA:2828	Young-onset Parkinson disease	subtype	MONDO:0017279	HP:0040284		TAS	ORPHA:2828
+HP:0000734	Disinhibition	OMIM:620482	Parkinson disease 25, autosomal recessive early-onset, with impaired intellectual development	subtype	MONDO:0957576	1/4		PCS	PMID:36073231
+HP:0000736	Short attention span	ORPHA:2828	Young-onset Parkinson disease	subtype	MONDO:0017279	HP:0040283		TAS	ORPHA:2828
+HP:0000736	Short attention span	ORPHA:306674	Kufor-Rakeb syndrome	subtype	MONDO:0011706	HP:0040282		TAS	ORPHA:306674
+HP:0000738	Hallucinations	OMIM:168600	Parkinson disease, late-onset	subtype	MONDO:0008199	HP:0040283		TAS	OMIM:168600
+HP:0000738	Hallucinations	OMIM:168601	Parkinson disease 1, autosomal dominant	subtype	MONDO:0008200	1/3		PCS	PMID:23526723
+HP:0000738	Hallucinations	OMIM:605543	Parkinson disease 4	subtype	MONDO:0011562			TAS	OMIM:605543
+HP:0000738	Hallucinations	OMIM:606693	Kufor-Rakeb syndrome	subtype	MONDO:0011706	2/4		PCS	PMID:16964263
+HP:0000738	Hallucinations	OMIM:615528	Parkinson disease 19a, juvenile-onset	subtype	MONDO:0014231			TAS	OMIM:615528
+HP:0000738	Hallucinations	OMIM:616710	Parkinson disease 22, autosomal dominant	subtype	MONDO:0014742	0/12		PCS	PMID:12244316
+HP:0000738	Hallucinations	OMIM:616840	Parkinson disease 23, early onset	subtype	MONDO:0014796	1/3		PCS	PMID:26942284
+HP:0000738	Hallucinations	ORPHA:2828	Young-onset Parkinson disease	subtype	MONDO:0017279	HP:0040282		TAS	ORPHA:2828
+HP:0000739	Anxiety	OMIM:605909	Parkinson disease 6, autosomal recessive early-onset	subtype	MONDO:0011613			IEA	OMIM:605909
+HP:0000739	Anxiety	OMIM:606324	Parkinson disease 7, autosomal recessive early-onset	subtype	MONDO:0011658	2/2		PCS	PMID:12953260
+HP:0000739	Anxiety	OMIM:620482	Parkinson disease 25, autosomal recessive early-onset, with impaired intellectual development	subtype	MONDO:0957576	1/4		PCS	PMID:36073231
+HP:0000739	Anxiety	ORPHA:2828	Young-onset Parkinson disease	subtype	MONDO:0017279	HP:0040283		TAS	ORPHA:2828
+HP:0000741	Apathy	OMIM:616840	Parkinson disease 23, early onset	subtype	MONDO:0014796	1/3		PCS	PMID:26942284
+HP:0000741	Apathy	ORPHA:2828	Young-onset Parkinson disease	subtype	MONDO:0017279	HP:0040282		TAS	ORPHA:2828
+HP:0000741	Apathy	ORPHA:306674	Kufor-Rakeb syndrome	subtype	MONDO:0011706	HP:0040283		TAS	ORPHA:306674
+HP:0000741	Apathy	ORPHA:411602	Hereditary late-onset Parkinson disease	subtype	MONDO:0008199	HP:0040283		TAS	ORPHA:411602
+HP:0000744	Low frustration tolerance	ORPHA:411602	Hereditary late-onset Parkinson disease	subtype	MONDO:0008199	HP:0040283		TAS	ORPHA:411602
+HP:0000746	Delusion	ORPHA:199351	PLA2G6-related neurodegeneration, adult-onset	subtype	MONDO:0013060	HP:0040283		TAS	ORPHA:199351
+HP:0000751	Personality changes	OMIM:168600	Parkinson disease, late-onset	subtype	MONDO:0008199			IEA	OMIM:168600
+HP:0000751	Personality changes	OMIM:612953	Parkinson disease 14, autosomal recessive	subtype	MONDO:0013060	1/2		PCS	PMID:18570303
+HP:0000751	Personality changes	ORPHA:199351	PLA2G6-related neurodegeneration, adult-onset	subtype	MONDO:0013060	HP:0040283		TAS	ORPHA:199351
+HP:0001167	Abnormal finger morphology	ORPHA:306674	Kufor-Rakeb syndrome	subtype	MONDO:0011706	HP:0040282		TAS	ORPHA:306674
+HP:0001249	Intellectual disability	OMIM:260300	Parkinson disease 15	subtype	MONDO:0009830	2/2		PCS	PMID:25085748
+HP:0001249	Intellectual disability	OMIM:615528	Parkinson disease 19a, juvenile-onset	subtype	MONDO:0014231	HP:0040283		TAS	OMIM:615528
+HP:0001249	Intellectual disability	OMIM:620482	Parkinson disease 25, autosomal recessive early-onset, with impaired intellectual development	subtype	MONDO:0957576	4/4		PCS	PMID:36073231
+HP:0001250	Seizure	OMIM:606693	Kufor-Rakeb syndrome	subtype	MONDO:0011706	HP:0040283		TAS	OMIM:606693
+HP:0001250	Seizure	OMIM:615528	Parkinson disease 19a, juvenile-onset	subtype	MONDO:0014231	HP:0040283		TAS	OMIM:615528
+HP:0001250	Seizure	ORPHA:199351	PLA2G6-related neurodegeneration, adult-onset	subtype	MONDO:0013060	HP:0040283		TAS	ORPHA:199351
+HP:0001251	Ataxia	OMIM:606693	Kufor-Rakeb syndrome	subtype	MONDO:0011706			TAS	OMIM:606693
+HP:0001254	Lethargy	ORPHA:306674	Kufor-Rakeb syndrome	subtype	MONDO:0011706	HP:0040282		TAS	ORPHA:306674
+HP:0001256	Mild intellectual disability	OMIM:606693	Kufor-Rakeb syndrome	subtype	MONDO:0011706	2/2		PCS	PMID:20853184
+HP:0001257	Spasticity	OMIM:606693	Kufor-Rakeb syndrome	subtype	MONDO:0011706			IEA	OMIM:606693
+HP:0001257	Spasticity	OMIM:612953	Parkinson disease 14, autosomal recessive	subtype	MONDO:0013060	1/2		PCS	PMID:18570303
+HP:0001257	Spasticity	OMIM:615528	Parkinson disease 19a, juvenile-onset	subtype	MONDO:0014231			TAS	OMIM:615528
+HP:0001257	Spasticity	OMIM:616840	Parkinson disease 23, early onset	subtype	MONDO:0014796	1/3		PCS	PMID:26942284
+HP:0001257	Spasticity	ORPHA:171695	Parkinsonian-pyramidal syndrome	subtype	MONDO:0009830	HP:0040282		TAS	ORPHA:171695
+HP:0001257	Spasticity	ORPHA:199351	PLA2G6-related neurodegeneration, adult-onset	subtype	MONDO:0013060	HP:0040282		TAS	ORPHA:199351
+HP:0001257	Spasticity	ORPHA:2828	Young-onset Parkinson disease	subtype	MONDO:0017279	HP:0040283		TAS	ORPHA:2828
+HP:0001258	Spastic paraplegia	OMIM:606693	Kufor-Rakeb syndrome	subtype	MONDO:0011706			TAS	OMIM:606693
+HP:0001260	Dysarthria	OMIM:168600	Parkinson disease, late-onset	subtype	MONDO:0008199			IEA	OMIM:168600
+HP:0001260	Dysarthria	OMIM:168601	Parkinson disease 1, autosomal dominant	subtype	MONDO:0008200			TAS	OMIM:168601
+HP:0001260	Dysarthria	OMIM:260300	Parkinson disease 15	subtype	MONDO:0009830	12/12		PCS	PMID:25085748;OMIM:260300
+HP:0001260	Dysarthria	OMIM:606693	Kufor-Rakeb syndrome	subtype	MONDO:0011706	1/2		PCS	PMID:20853184
+HP:0001260	Dysarthria	OMIM:612953	Parkinson disease 14, autosomal recessive	subtype	MONDO:0013060	1/2		PCS	PMID:18570303
+HP:0001260	Dysarthria	OMIM:615528	Parkinson disease 19a, juvenile-onset	subtype	MONDO:0014231	2/2		PCS	PMID:22563501
+HP:0001260	Dysarthria	OMIM:615530	Parkinson disease 20, early-onset	subtype	MONDO:0014233	2/2		PCS	PMID:23804577
+HP:0001260	Dysarthria	ORPHA:199351	PLA2G6-related neurodegeneration, adult-onset	subtype	MONDO:0013060	HP:0040282		TAS	ORPHA:199351
+HP:0001260	Dysarthria	ORPHA:306674	Kufor-Rakeb syndrome	subtype	MONDO:0011706	HP:0040283		TAS	ORPHA:306674
+HP:0001260	Dysarthria	ORPHA:314632	CLN12 disease	subtype	MONDO:0017809	HP:0040283		TAS	ORPHA:314632
+HP:0001263	Global developmental delay	ORPHA:199351	PLA2G6-related neurodegeneration, adult-onset	subtype	MONDO:0013060	HP:0040283		TAS	ORPHA:199351
+HP:0001268	Mental deterioration	OMIM:168601	Parkinson disease 1, autosomal dominant	subtype	MONDO:0008200			TAS	OMIM:168601
+HP:0001268	Mental deterioration	OMIM:612953	Parkinson disease 14, autosomal recessive	subtype	MONDO:0013060	2/2		PCS	PMID:18570303
+HP:0001268	Mental deterioration	OMIM:615530	Parkinson disease 20, early-onset	subtype	MONDO:0014233	1/2		PCS	PMID:23804577
+HP:0001268	Mental deterioration	OMIM:616840	Parkinson disease 23, early onset	subtype	MONDO:0014796	3/3		PCS	PMID:26942284
+HP:0001268	Mental deterioration	ORPHA:306674	Kufor-Rakeb syndrome	subtype	MONDO:0011706	HP:0040283		TAS	ORPHA:306674
+HP:0001268	Mental deterioration	ORPHA:411602	Hereditary late-onset Parkinson disease	subtype	MONDO:0008199	HP:0040283		TAS	ORPHA:411602
+HP:0001269	Hemiparesis	OMIM:612953	Parkinson disease 14, autosomal recessive	subtype	MONDO:0013060	1/2		PCS	PMID:18570303
+HP:0001276	Hypertonia	OMIM:606693	Kufor-Rakeb syndrome	subtype	MONDO:0011706	4/4		PCS	PMID:16964263
+HP:0001276	Hypertonia	ORPHA:306674	Kufor-Rakeb syndrome	subtype	MONDO:0011706	HP:0040283		TAS	ORPHA:306674
+HP:0001278	Orthostatic hypotension	OMIM:605543	Parkinson disease 4	subtype	MONDO:0011562			TAS	OMIM:605543
+HP:0001278	Orthostatic hypotension	OMIM:616710	Parkinson disease 22, autosomal dominant	subtype	MONDO:0014742	2/12		PCS	PMID:12244316
+HP:0001288	Gait disturbance	OMIM:168601	Parkinson disease 1, autosomal dominant	subtype	MONDO:0008200			TAS	OMIM:168601
+HP:0001288	Gait disturbance	OMIM:600116	Parkinson disease, juvenile, type 2	subtype	MONDO:0010820	3/3		PCS	PMID:11222808
+HP:0001288	Gait disturbance	OMIM:606693	Kufor-Rakeb syndrome	subtype	MONDO:0011706	1/2		PCS	PMID:20853184
+HP:0001288	Gait disturbance	OMIM:615530	Parkinson disease 20, early-onset	subtype	MONDO:0014233	1/2		PCS	PMID:23804577
+HP:0001288	Gait disturbance	OMIM:616710	Parkinson disease 22, autosomal dominant	subtype	MONDO:0014742	12/12		PCS	PMID:12244316
+HP:0001288	Gait disturbance	ORPHA:306674	Kufor-Rakeb syndrome	subtype	MONDO:0011706	HP:0040282		TAS	ORPHA:306674
+HP:0001288	Gait disturbance	ORPHA:314632	CLN12 disease	subtype	MONDO:0017809	HP:0040283		TAS	ORPHA:314632
+HP:0001289	Confusion	OMIM:616840	Parkinson disease 23, early onset	subtype	MONDO:0014796	1/3		PCS	PMID:26942284
+HP:0001289	Confusion	ORPHA:306674	Kufor-Rakeb syndrome	subtype	MONDO:0011706	HP:0040282		TAS	ORPHA:306674
+HP:0001300	Parkinsonism	OMIM:168600	Parkinson disease, late-onset	subtype	MONDO:0008199			IEA	OMIM:168600
+HP:0001300	Parkinsonism	OMIM:168601	Parkinson disease 1, autosomal dominant	subtype	MONDO:0008200	4/4		PCS	PMID:23526723
+HP:0001300	Parkinsonism	OMIM:260300	Parkinson disease 15	subtype	MONDO:0009830	3/10		PCS	PMID:18513678
+HP:0001300	Parkinsonism	OMIM:600116	Parkinson disease, juvenile, type 2	subtype	MONDO:0010820	13/13		PCS	PMID:11222808;PMID:16328510
+HP:0001300	Parkinsonism	OMIM:605543	Parkinson disease 4	subtype	MONDO:0011562			TAS	OMIM:605543
+HP:0001300	Parkinsonism	OMIM:605909	Parkinson disease 6, autosomal recessive early-onset	subtype	MONDO:0011613			IEA	OMIM:605909
+HP:0001300	Parkinsonism	OMIM:606693	Kufor-Rakeb syndrome	subtype	MONDO:0011706			IEA	OMIM:606693
+HP:0001300	Parkinsonism	OMIM:607060	Parkinson disease 8, autosomal dominant	subtype	MONDO:0011764			IEA	OMIM:607060
+HP:0001300	Parkinsonism	OMIM:612953	Parkinson disease 14, autosomal recessive	subtype	MONDO:0013060	3/3		PCS	PMID:18570303
+HP:0001300	Parkinsonism	OMIM:614203	Parkinson disease 17	subtype	MONDO:0013625			TAS	OMIM:614203
+HP:0001300	Parkinsonism	OMIM:615528	Parkinson disease 19a, juvenile-onset	subtype	MONDO:0014231			TAS	OMIM:615528
+HP:0001300	Parkinsonism	OMIM:615530	Parkinson disease 20, early-onset	subtype	MONDO:0014233	2/2		PCS	PMID:23804577
+HP:0001300	Parkinsonism	OMIM:616361	Parkinson disease 21	subtype	MONDO:0014604			TAS	OMIM:616361
+HP:0001300	Parkinsonism	ORPHA:171695	Parkinsonian-pyramidal syndrome	subtype	MONDO:0009830	HP:0040280		TAS	ORPHA:171695
+HP:0001300	Parkinsonism	ORPHA:306674	Kufor-Rakeb syndrome	subtype	MONDO:0011706	HP:0040281		TAS	ORPHA:306674
+HP:0001300	Parkinsonism	ORPHA:411602	Hereditary late-onset Parkinson disease	subtype	MONDO:0008199	HP:0040280		TAS	ORPHA:411602
+HP:0001324	Muscle weakness	ORPHA:314632	CLN12 disease	subtype	MONDO:0017809	HP:0040283		TAS	ORPHA:314632
+HP:0001332	Dystonia	OMIM:168600	Parkinson disease, late-onset	subtype	MONDO:0008199			TAS	OMIM:168600
+HP:0001332	Dystonia	OMIM:168601	Parkinson disease 1, autosomal dominant	subtype	MONDO:0008200			TAS	OMIM:168601
+HP:0001332	Dystonia	OMIM:260300	Parkinson disease 15	subtype	MONDO:0009830			IEA	OMIM:260300
+HP:0001332	Dystonia	OMIM:600116	Parkinson disease, juvenile, type 2	subtype	MONDO:0010820	1/10		PCS	PMID:16328510
+HP:0001332	Dystonia	OMIM:605909	Parkinson disease 6, autosomal recessive early-onset	subtype	MONDO:0011613			TAS	OMIM:605909
+HP:0001332	Dystonia	OMIM:606693	Kufor-Rakeb syndrome	subtype	MONDO:0011706	1/2		PCS	PMID:20853184
+HP:0001332	Dystonia	OMIM:612953	Parkinson disease 14, autosomal recessive	subtype	MONDO:0013060	3/3		PCS	PMID:18570303
+HP:0001332	Dystonia	OMIM:615528	Parkinson disease 19a, juvenile-onset	subtype	MONDO:0014231	HP:0040283		TAS	OMIM:615528
+HP:0001332	Dystonia	OMIM:615530	Parkinson disease 20, early-onset	subtype	MONDO:0014233	2/2		PCS	PMID:23804577
+HP:0001332	Dystonia	ORPHA:171695	Parkinsonian-pyramidal syndrome	subtype	MONDO:0009830	HP:0040282		TAS	ORPHA:171695
+HP:0001332	Dystonia	ORPHA:199351	PLA2G6-related neurodegeneration, adult-onset	subtype	MONDO:0013060	HP:0040283		TAS	ORPHA:199351
+HP:0001332	Dystonia	ORPHA:2828	Young-onset Parkinson disease	subtype	MONDO:0017279	HP:0040283		TAS	ORPHA:2828
+HP:0001332	Dystonia	ORPHA:314632	CLN12 disease	subtype	MONDO:0017809	HP:0040282		TAS	ORPHA:314632
+HP:0001332	Dystonia	ORPHA:411602	Hereditary late-onset Parkinson disease	subtype	MONDO:0008199	HP:0040283		TAS	ORPHA:411602
+HP:0001336	Myoclonus	OMIM:168601	Parkinson disease 1, autosomal dominant	subtype	MONDO:0008200			TAS	OMIM:168601
+HP:0001336	Myoclonus	OMIM:606693	Kufor-Rakeb syndrome	subtype	MONDO:0011706	3/4		PCS	PMID:16964263
+HP:0001336	Myoclonus	ORPHA:171695	Parkinsonian-pyramidal syndrome	subtype	MONDO:0009830	HP:0040282		TAS	ORPHA:171695
+HP:0001336	Myoclonus	ORPHA:199351	PLA2G6-related neurodegeneration, adult-onset	subtype	MONDO:0013060	HP:0040283		TAS	ORPHA:199351
+HP:0001336	Myoclonus	ORPHA:306674	Kufor-Rakeb syndrome	subtype	MONDO:0011706	HP:0040282		TAS	ORPHA:306674
+HP:0001336	Myoclonus	ORPHA:314632	CLN12 disease	subtype	MONDO:0017809	HP:0040282		TAS	ORPHA:314632
+HP:0001337	Tremor	OMIM:168600	Parkinson disease, late-onset	subtype	MONDO:0008199			IEA	OMIM:168600
+HP:0001337	Tremor	OMIM:600116	Parkinson disease, juvenile, type 2	subtype	MONDO:0010820	12/13		PCS	PMID:11222808;PMID:16328510
+HP:0001337	Tremor	OMIM:606693	Kufor-Rakeb syndrome	subtype	MONDO:0011706	4/4		PCS	PMID:16964263
+HP:0001337	Tremor	OMIM:612953	Parkinson disease 14, autosomal recessive	subtype	MONDO:0013060	2/2		PCS	PMID:18570303
+HP:0001337	Tremor	OMIM:614203	Parkinson disease 17	subtype	MONDO:0013625			TAS	OMIM:614203
+HP:0001337	Tremor	OMIM:615530	Parkinson disease 20, early-onset	subtype	MONDO:0014233	1/2		PCS	PMID:23804577
+HP:0001337	Tremor	OMIM:616361	Parkinson disease 21	subtype	MONDO:0014604			TAS	OMIM:616361
+HP:0001337	Tremor	ORPHA:199351	PLA2G6-related neurodegeneration, adult-onset	subtype	MONDO:0013060	HP:0040282		TAS	ORPHA:199351
+HP:0001337	Tremor	ORPHA:2828	Young-onset Parkinson disease	subtype	MONDO:0017279	HP:0040282		TAS	ORPHA:2828
+HP:0001337	Tremor	ORPHA:314632	CLN12 disease	subtype	MONDO:0017809	HP:0040282		TAS	ORPHA:314632
+HP:0001347	Hyperreflexia	OMIM:260300	Parkinson disease 15	subtype	MONDO:0009830	10/10		PCS	PMID:18513678
+HP:0001347	Hyperreflexia	OMIM:600116	Parkinson disease, juvenile, type 2	subtype	MONDO:0010820	3/3		PCS	PMID:11222808
+HP:0001347	Hyperreflexia	OMIM:605909	Parkinson disease 6, autosomal recessive early-onset	subtype	MONDO:0011613			IEA	OMIM:605909
+HP:0001347	Hyperreflexia	OMIM:606693	Kufor-Rakeb syndrome	subtype	MONDO:0011706			IEA	OMIM:606693
+HP:0001347	Hyperreflexia	OMIM:612953	Parkinson disease 14, autosomal recessive	subtype	MONDO:0013060	1/2		PCS	PMID:18570303
+HP:0001347	Hyperreflexia	OMIM:616710	Parkinson disease 22, autosomal dominant	subtype	MONDO:0014742	4/12		PCS	PMID:12244316
+HP:0001347	Hyperreflexia	OMIM:616840	Parkinson disease 23, early onset	subtype	MONDO:0014796	1/3		PCS	PMID:26942284
+HP:0001347	Hyperreflexia	ORPHA:171695	Parkinsonian-pyramidal syndrome	subtype	MONDO:0009830	HP:0040282		TAS	ORPHA:171695
+HP:0001347	Hyperreflexia	ORPHA:199351	PLA2G6-related neurodegeneration, adult-onset	subtype	MONDO:0013060	HP:0040282		TAS	ORPHA:199351
+HP:0001347	Hyperreflexia	ORPHA:2828	Young-onset Parkinson disease	subtype	MONDO:0017279	HP:0040283		TAS	ORPHA:2828
+HP:0001348	Brisk reflexes	OMIM:606324	Parkinson disease 7, autosomal recessive early-onset	subtype	MONDO:0011658	3/4		PCS	PMID:11462174
+HP:0001348	Brisk reflexes	OMIM:606693	Kufor-Rakeb syndrome	subtype	MONDO:0011706	2/2		IEA	PMID:20853184
+HP:0001348	Brisk reflexes	OMIM:612953	Parkinson disease 14, autosomal recessive	subtype	MONDO:0013060	1/3		PCS	PMID:18570303
+HP:0001350	Slurred speech	OMIM:616840	Parkinson disease 23, early onset	subtype	MONDO:0014796	2/2		PCS	PMID:26942284
+HP:0001621	Weak voice	OMIM:168600	Parkinson disease, late-onset	subtype	MONDO:0008199			IEA	OMIM:168600
+HP:0001621	Weak voice	OMIM:615530	Parkinson disease 20, early-onset	subtype	MONDO:0014233	1/2		PCS	PMID:23804577
+HP:0001760	Abnormal foot morphology	ORPHA:306674	Kufor-Rakeb syndrome	subtype	MONDO:0011706	HP:0040283		TAS	ORPHA:306674
+HP:0001762	Talipes equinovarus	OMIM:260300	Parkinson disease 15	subtype	MONDO:0009830	10/10	HP:0011463	PCS	PMID:18513678
+HP:0001762	Talipes equinovarus	ORPHA:171695	Parkinsonian-pyramidal syndrome	subtype	MONDO:0009830	HP:0040282		TAS	ORPHA:171695
+HP:0001824	Weight loss	OMIM:605543	Parkinson disease 4	subtype	MONDO:0011562			TAS	OMIM:605543
+HP:0001824	Weight loss	ORPHA:411602	Hereditary late-onset Parkinson disease	subtype	MONDO:0008199	HP:0040283		TAS	ORPHA:411602
+HP:0001945	Fever	ORPHA:306674	Kufor-Rakeb syndrome	subtype	MONDO:0011706	HP:0040283		TAS	ORPHA:306674
+HP:0002014	Diarrhea	ORPHA:2828	Young-onset Parkinson disease	subtype	MONDO:0017279	HP:0040283		TAS	ORPHA:2828
+HP:0002015	Dysphagia	OMIM:168600	Parkinson disease, late-onset	subtype	MONDO:0008199			TAS	OMIM:168600
+HP:0002015	Dysphagia	OMIM:168601	Parkinson disease 1, autosomal dominant	subtype	MONDO:0008200			TAS	OMIM:168601
+HP:0002015	Dysphagia	OMIM:606693	Kufor-Rakeb syndrome	subtype	MONDO:0011706	1/2		PCS	PMID:20853184
+HP:0002015	Dysphagia	OMIM:615530	Parkinson disease 20, early-onset	subtype	MONDO:0014233	2/2		PCS	PMID:23804577
+HP:0002015	Dysphagia	OMIM:616840	Parkinson disease 23, early onset	subtype	MONDO:0014796	1/3		PCS	PMID:26942284
+HP:0002015	Dysphagia	ORPHA:171695	Parkinsonian-pyramidal syndrome	subtype	MONDO:0009830	HP:0040282		TAS	ORPHA:171695
+HP:0002015	Dysphagia	ORPHA:199351	PLA2G6-related neurodegeneration, adult-onset	subtype	MONDO:0013060	HP:0040282		TAS	ORPHA:199351
+HP:0002015	Dysphagia	ORPHA:306674	Kufor-Rakeb syndrome	subtype	MONDO:0011706	HP:0040283		TAS	ORPHA:306674
+HP:0002015	Dysphagia	ORPHA:411602	Hereditary late-onset Parkinson disease	subtype	MONDO:0008199	HP:0040282		TAS	ORPHA:411602
+HP:0002018	Nausea	ORPHA:2828	Young-onset Parkinson disease	subtype	MONDO:0017279	HP:0040283		TAS	ORPHA:2828
+HP:0002019	Constipation	OMIM:168600	Parkinson disease, late-onset	subtype	MONDO:0008199			TAS	OMIM:168600
+HP:0002019	Constipation	OMIM:616710	Parkinson disease 22, autosomal dominant	subtype	MONDO:0014742	6/12		PCS	PMID:12244316
+HP:0002019	Constipation	ORPHA:2828	Young-onset Parkinson disease	subtype	MONDO:0017279	HP:0040283		TAS	ORPHA:2828
+HP:0002059	Cerebral atrophy	OMIM:600116	Parkinson disease, juvenile, type 2	subtype	MONDO:0010820	1/10		PCS	PMID:16328510
+HP:0002061	Lower limb spasticity	OMIM:260300	Parkinson disease 15	subtype	MONDO:0009830	10/10	HP:0011462	TAS	OMIM:260300
+HP:0002063	Rigidity	OMIM:168600	Parkinson disease, late-onset	subtype	MONDO:0008199			IEA	OMIM:168600
+HP:0002063	Rigidity	OMIM:168601	Parkinson disease 1, autosomal dominant	subtype	MONDO:0008200	4/4		PCS	PMID:23526723
+HP:0002063	Rigidity	OMIM:260300	Parkinson disease 15	subtype	MONDO:0009830	5/12		PCS	PMID:18513678;PMID:25085748
+HP:0002063	Rigidity	OMIM:600116	Parkinson disease, juvenile, type 2	subtype	MONDO:0010820	11/13		PCS	PMID:11222808;PMID:16328510
+HP:0002063	Rigidity	OMIM:605909	Parkinson disease 6, autosomal recessive early-onset	subtype	MONDO:0011613			IEA	OMIM:605909
+HP:0002063	Rigidity	OMIM:606324	Parkinson disease 7, autosomal recessive early-onset	subtype	MONDO:0011658	4/4		PCS	PMID:11462174
+HP:0002063	Rigidity	OMIM:606693	Kufor-Rakeb syndrome	subtype	MONDO:0011706	4/4		PCS	PMID:16964263
+HP:0002063	Rigidity	OMIM:607060	Parkinson disease 8, autosomal dominant	subtype	MONDO:0011764			IEA	OMIM:607060
+HP:0002063	Rigidity	OMIM:612953	Parkinson disease 14, autosomal recessive	subtype	MONDO:0013060	1/2		PCS	PMID:18570303
+HP:0002063	Rigidity	OMIM:614203	Parkinson disease 17	subtype	MONDO:0013625			TAS	OMIM:614203
+HP:0002063	Rigidity	OMIM:615528	Parkinson disease 19a, juvenile-onset	subtype	MONDO:0014231	1/2		PCS	PMID:22563501
+HP:0002063	Rigidity	OMIM:615530	Parkinson disease 20, early-onset	subtype	MONDO:0014233	1/2		PCS	PMID:23804577
+HP:0002063	Rigidity	OMIM:616361	Parkinson disease 21	subtype	MONDO:0014604			TAS	OMIM:616361
+HP:0002063	Rigidity	OMIM:616710	Parkinson disease 22, autosomal dominant	subtype	MONDO:0014742	10/12		PCS	PMID:12244316
+HP:0002063	Rigidity	OMIM:616840	Parkinson disease 23, early onset	subtype	MONDO:0014796	3/3		PCS	PMID:26942284
+HP:0002063	Rigidity	OMIM:620482	Parkinson disease 25, autosomal recessive early-onset, with impaired intellectual development	subtype	MONDO:0957576	1/4		PCS	PMID:36073231
+HP:0002063	Rigidity	ORPHA:171695	Parkinsonian-pyramidal syndrome	subtype	MONDO:0009830	HP:0040282		TAS	ORPHA:171695
+HP:0002063	Rigidity	ORPHA:199351	PLA2G6-related neurodegeneration, adult-onset	subtype	MONDO:0013060	HP:0040282		TAS	ORPHA:199351
+HP:0002063	Rigidity	ORPHA:2828	Young-onset Parkinson disease	subtype	MONDO:0017279	HP:0040281		TAS	ORPHA:2828
+HP:0002063	Rigidity	ORPHA:306674	Kufor-Rakeb syndrome	subtype	MONDO:0011706	HP:0040281		TAS	ORPHA:306674
+HP:0002063	Rigidity	ORPHA:314632	CLN12 disease	subtype	MONDO:0017809	HP:0040281		TAS	ORPHA:314632
+HP:0002063	Rigidity	ORPHA:411602	Hereditary late-onset Parkinson disease	subtype	MONDO:0008199	HP:0040283		TAS	ORPHA:411602
+HP:0002066	Gait ataxia	OMIM:600116	Parkinson disease, juvenile, type 2	subtype	MONDO:0010820	1/3		PCS	PMID:11222808
+HP:0002067	Bradykinesia	OMIM:168600	Parkinson disease, late-onset	subtype	MONDO:0008199			IEA	OMIM:168600
+HP:0002067	Bradykinesia	OMIM:168601	Parkinson disease 1, autosomal dominant	subtype	MONDO:0008200	4/4		PCS	PMID:23526723
+HP:0002067	Bradykinesia	OMIM:260300	Parkinson disease 15	subtype	MONDO:0009830	5/12		PCS	PMID:18513678;PMID:25085748
+HP:0002067	Bradykinesia	OMIM:600116	Parkinson disease, juvenile, type 2	subtype	MONDO:0010820	10/10		PCS	PMID:16328510
+HP:0002067	Bradykinesia	OMIM:605909	Parkinson disease 6, autosomal recessive early-onset	subtype	MONDO:0011613			IEA	OMIM:605909
+HP:0002067	Bradykinesia	OMIM:606324	Parkinson disease 7, autosomal recessive early-onset	subtype	MONDO:0011658	4/4		PCS	PMID:11462174
+HP:0002067	Bradykinesia	OMIM:606693	Kufor-Rakeb syndrome	subtype	MONDO:0011706	4/4		PCS	PMID:16964263
+HP:0002067	Bradykinesia	OMIM:607060	Parkinson disease 8, autosomal dominant	subtype	MONDO:0011764			IEA	OMIM:607060
+HP:0002067	Bradykinesia	OMIM:612953	Parkinson disease 14, autosomal recessive	subtype	MONDO:0013060	3/3		PCS	PMID:18570303
+HP:0002067	Bradykinesia	OMIM:614203	Parkinson disease 17	subtype	MONDO:0013625			TAS	OMIM:614203
+HP:0002067	Bradykinesia	OMIM:615528	Parkinson disease 19a, juvenile-onset	subtype	MONDO:0014231	2/2		PCS	PMID:22563501
+HP:0002067	Bradykinesia	OMIM:615530	Parkinson disease 20, early-onset	subtype	MONDO:0014233	2/2		PCS	PMID:23804577
+HP:0002067	Bradykinesia	OMIM:616361	Parkinson disease 21	subtype	MONDO:0014604			TAS	OMIM:616361
+HP:0002067	Bradykinesia	OMIM:616710	Parkinson disease 22, autosomal dominant	subtype	MONDO:0014742	10/12		PCS	PMID:12244316
+HP:0002067	Bradykinesia	OMIM:620482	Parkinson disease 25, autosomal recessive early-onset, with impaired intellectual development	subtype	MONDO:0957576	3/4		PCS	PMID:36073231
+HP:0002067	Bradykinesia	ORPHA:171695	Parkinsonian-pyramidal syndrome	subtype	MONDO:0009830	HP:0040282		TAS	ORPHA:171695
+HP:0002067	Bradykinesia	ORPHA:199351	PLA2G6-related neurodegeneration, adult-onset	subtype	MONDO:0013060	HP:0040282		TAS	ORPHA:199351
+HP:0002067	Bradykinesia	ORPHA:2828	Young-onset Parkinson disease	subtype	MONDO:0017279	HP:0040283		TAS	ORPHA:2828
+HP:0002067	Bradykinesia	ORPHA:306674	Kufor-Rakeb syndrome	subtype	MONDO:0011706	HP:0040283		TAS	ORPHA:306674
+HP:0002067	Bradykinesia	ORPHA:314632	CLN12 disease	subtype	MONDO:0017809	HP:0040282		TAS	ORPHA:314632
+HP:0002067	Bradykinesia	ORPHA:411602	Hereditary late-onset Parkinson disease	subtype	MONDO:0008199	HP:0040283		TAS	ORPHA:411602
+HP:0002071	Abnormality of extrapyramidal motor function	OMIM:260300	Parkinson disease 15	subtype	MONDO:0009830			TAS	OMIM:260300
+HP:0002080	Intention tremor	ORPHA:171695	Parkinsonian-pyramidal syndrome	subtype	MONDO:0009830	HP:0040282		TAS	ORPHA:171695
+HP:0002120	Cerebral cortical atrophy	OMIM:615530	Parkinson disease 20, early-onset	subtype	MONDO:0014233	2/2		PCS	PMID:23804577
+HP:0002120	Cerebral cortical atrophy	OMIM:616840	Parkinson disease 23, early onset	subtype	MONDO:0014796	1/3		PCS	PMID:26942284
+HP:0002120	Cerebral cortical atrophy	ORPHA:306674	Kufor-Rakeb syndrome	subtype	MONDO:0011706	HP:0040282		TAS	ORPHA:306674
+HP:0002120	Cerebral cortical atrophy	ORPHA:411602	Hereditary late-onset Parkinson disease	subtype	MONDO:0008199	HP:0040283		TAS	ORPHA:411602
+HP:0002141	Gait imbalance	OMIM:260300	Parkinson disease 15	subtype	MONDO:0009830	2/2		PCS	PMID:25085748
+HP:0002141	Gait imbalance	ORPHA:2828	Young-onset Parkinson disease	subtype	MONDO:0017279	HP:0040283		TAS	ORPHA:2828
+HP:0002145	Frontotemporal dementia	OMIM:612953	Parkinson disease 14, autosomal recessive	subtype	MONDO:0013060			TAS	OMIM:612953
+HP:0002145	Frontotemporal dementia	ORPHA:199351	PLA2G6-related neurodegeneration, adult-onset	subtype	MONDO:0013060	HP:0040282		TAS	ORPHA:199351
+HP:0002171	Gliosis	OMIM:168601	Parkinson disease 1, autosomal dominant	subtype	MONDO:0008200			IEA	OMIM:168601
+HP:0002171	Gliosis	ORPHA:411602	Hereditary late-onset Parkinson disease	subtype	MONDO:0008199	HP:0040283		TAS	ORPHA:411602
+HP:0002172	Postural instability	OMIM:168600	Parkinson disease, late-onset	subtype	MONDO:0008199			TAS	OMIM:168600
+HP:0002172	Postural instability	OMIM:168601	Parkinson disease 1, autosomal dominant	subtype	MONDO:0008200			TAS	OMIM:168601
+HP:0002172	Postural instability	OMIM:260300	Parkinson disease 15	subtype	MONDO:0009830	12/12		PCS	PMID:25085748;OMIM:260300
+HP:0002172	Postural instability	OMIM:600116	Parkinson disease, juvenile, type 2	subtype	MONDO:0010820	1/3		PCS	PMID:11222808
+HP:0002172	Postural instability	OMIM:605909	Parkinson disease 6, autosomal recessive early-onset	subtype	MONDO:0011613			IEA	OMIM:605909
+HP:0002172	Postural instability	OMIM:606693	Kufor-Rakeb syndrome	subtype	MONDO:0011706			TAS	OMIM:606693
+HP:0002172	Postural instability	OMIM:607060	Parkinson disease 8, autosomal dominant	subtype	MONDO:0011764			IEA	OMIM:607060
+HP:0002172	Postural instability	OMIM:612953	Parkinson disease 14, autosomal recessive	subtype	MONDO:0013060	1/2		PCS	PMID:18570303
+HP:0002172	Postural instability	OMIM:614203	Parkinson disease 17	subtype	MONDO:0013625			TAS	OMIM:614203
+HP:0002172	Postural instability	OMIM:615528	Parkinson disease 19a, juvenile-onset	subtype	MONDO:0014231	2/2		PCS	PMID:22563501
+HP:0002172	Postural instability	OMIM:615530	Parkinson disease 20, early-onset	subtype	MONDO:0014233			TAS	OMIM:615530
+HP:0002172	Postural instability	OMIM:616361	Parkinson disease 21	subtype	MONDO:0014604			TAS	OMIM:616361
+HP:0002172	Postural instability	OMIM:616710	Parkinson disease 22, autosomal dominant	subtype	MONDO:0014742	6/12		PCS	PMID:12244316
+HP:0002172	Postural instability	OMIM:616840	Parkinson disease 23, early onset	subtype	MONDO:0014796	1/3		PCS	PMID:26942284
+HP:0002172	Postural instability	ORPHA:171695	Parkinsonian-pyramidal syndrome	subtype	MONDO:0009830	HP:0040282		TAS	ORPHA:171695
+HP:0002172	Postural instability	ORPHA:199351	PLA2G6-related neurodegeneration, adult-onset	subtype	MONDO:0013060	HP:0040282		TAS	ORPHA:199351
+HP:0002172	Postural instability	ORPHA:2828	Young-onset Parkinson disease	subtype	MONDO:0017279	HP:0040282		TAS	ORPHA:2828
+HP:0002172	Postural instability	ORPHA:314632	CLN12 disease	subtype	MONDO:0017809	HP:0040282		TAS	ORPHA:314632
+HP:0002172	Postural instability	ORPHA:411602	Hereditary late-onset Parkinson disease	subtype	MONDO:0008199	HP:0040283		TAS	ORPHA:411602
+HP:0002174	Postural tremor	OMIM:600116	Parkinson disease, juvenile, type 2	subtype	MONDO:0010820	1/3		PCS	PMID:11222808
+HP:0002174	Postural tremor	OMIM:606324	Parkinson disease 7, autosomal recessive early-onset	subtype	MONDO:0011658	3/4		PCS	PMID:11462174
+HP:0002174	Postural tremor	ORPHA:314632	CLN12 disease	subtype	MONDO:0017809	HP:0040284		TAS	ORPHA:314632
+HP:0002185	Neurofibrillary tangles	OMIM:616840	Parkinson disease 23, early onset	subtype	MONDO:0014796	1/1		PCS	PMID:26942284
+HP:0002185	Neurofibrillary tangles	ORPHA:199351	PLA2G6-related neurodegeneration, adult-onset	subtype	MONDO:0013060	HP:0040282		TAS	ORPHA:199351
+HP:0002283	Global brain atrophy	OMIM:168601	Parkinson disease 1, autosomal dominant	subtype	MONDO:0008200	2/3	HP:0003584	PCS	PMID:23526723
+HP:0002283	Global brain atrophy	OMIM:612953	Parkinson disease 14, autosomal recessive	subtype	MONDO:0013060	1/2		PCS	PMID:18570303
+HP:0002304	Akinesia	OMIM:606693	Kufor-Rakeb syndrome	subtype	MONDO:0011706			IEA	OMIM:606693
+HP:0002304	Akinesia	OMIM:614203	Parkinson disease 17	subtype	MONDO:0013625			TAS	OMIM:614203
+HP:0002304	Akinesia	OMIM:616840	Parkinson disease 23, early onset	subtype	MONDO:0014796	3/3		PCS	PMID:26942284
+HP:0002304	Akinesia	ORPHA:411602	Hereditary late-onset Parkinson disease	subtype	MONDO:0008199	HP:0040282		TAS	ORPHA:411602
+HP:0002307	Drooling	OMIM:620482	Parkinson disease 25, autosomal recessive early-onset, with impaired intellectual development	subtype	MONDO:0957576	1/4		PCS	PMID:36073231
+HP:0002312	Clumsiness	OMIM:612953	Parkinson disease 14, autosomal recessive	subtype	MONDO:0013060	1/2		PCS	PMID:18570303
+HP:0002312	Clumsiness	ORPHA:199351	PLA2G6-related neurodegeneration, adult-onset	subtype	MONDO:0013060	HP:0040282		TAS	ORPHA:199351
+HP:0002322	Resting tremor	OMIM:168600	Parkinson disease, late-onset	subtype	MONDO:0008199			TAS	OMIM:168600
+HP:0002322	Resting tremor	OMIM:168601	Parkinson disease 1, autosomal dominant	subtype	MONDO:0008200	2/4		PCS	PMID:23526723
+HP:0002322	Resting tremor	OMIM:260300	Parkinson disease 15	subtype	MONDO:0009830	1/2		PCS	PMID:25085748
+HP:0002322	Resting tremor	OMIM:600116	Parkinson disease, juvenile, type 2	subtype	MONDO:0010820	1/3		PCS	PMID:11222808
+HP:0002322	Resting tremor	OMIM:605909	Parkinson disease 6, autosomal recessive early-onset	subtype	MONDO:0011613			IEA	OMIM:605909
+HP:0002322	Resting tremor	OMIM:606324	Parkinson disease 7, autosomal recessive early-onset	subtype	MONDO:0011658	1/4		PCS	PMID:11462174
+HP:0002322	Resting tremor	OMIM:607060	Parkinson disease 8, autosomal dominant	subtype	MONDO:0011764			IEA	OMIM:607060
+HP:0002322	Resting tremor	OMIM:612953	Parkinson disease 14, autosomal recessive	subtype	MONDO:0013060	1/2		PCS	PMID:18570303
+HP:0002322	Resting tremor	OMIM:614203	Parkinson disease 17	subtype	MONDO:0013625			TAS	OMIM:614203
+HP:0002322	Resting tremor	OMIM:616710	Parkinson disease 22, autosomal dominant	subtype	MONDO:0014742	10/12		PCS	PMID:12244316
+HP:0002322	Resting tremor	OMIM:616840	Parkinson disease 23, early onset	subtype	MONDO:0014796	3/3		PCS	PMID:26942284
+HP:0002322	Resting tremor	OMIM:620482	Parkinson disease 25, autosomal recessive early-onset, with impaired intellectual development	subtype	MONDO:0957576	2/4		PCS	PMID:36073231
+HP:0002322	Resting tremor	ORPHA:411602	Hereditary late-onset Parkinson disease	subtype	MONDO:0008199	HP:0040282		TAS	ORPHA:411602
+HP:0002339	Abnormal caudate nucleus morphology	ORPHA:314632	CLN12 disease	subtype	MONDO:0017809	HP:0040283		TAS	ORPHA:314632
+HP:0002359	Frequent falls	ORPHA:411602	Hereditary late-onset Parkinson disease	subtype	MONDO:0008199	HP:0040282		TAS	ORPHA:411602
+HP:0002360	Sleep disturbance	OMIM:168600	Parkinson disease, late-onset	subtype	MONDO:0008199			TAS	OMIM:168600
+HP:0002360	Sleep disturbance	OMIM:168601	Parkinson disease 1, autosomal dominant	subtype	MONDO:0008200			TAS	OMIM:168601
+HP:0002360	Sleep disturbance	ORPHA:171695	Parkinsonian-pyramidal syndrome	subtype	MONDO:0009830	HP:0040282		TAS	ORPHA:171695
+HP:0002360	Sleep disturbance	ORPHA:411602	Hereditary late-onset Parkinson disease	subtype	MONDO:0008199	HP:0040283		TAS	ORPHA:411602
+HP:0002362	Shuffling gait	OMIM:168601	Parkinson disease 1, autosomal dominant	subtype	MONDO:0008200			TAS	OMIM:168601
+HP:0002362	Shuffling gait	OMIM:600116	Parkinson disease, juvenile, type 2	subtype	MONDO:0010820	1/3		PCS	PMID:11222808
+HP:0002362	Shuffling gait	OMIM:615528	Parkinson disease 19a, juvenile-onset	subtype	MONDO:0014231			TAS	OMIM:615528
+HP:0002362	Shuffling gait	OMIM:615530	Parkinson disease 20, early-onset	subtype	MONDO:0014233			TAS	OMIM:615530
+HP:0002362	Shuffling gait	ORPHA:171695	Parkinsonian-pyramidal syndrome	subtype	MONDO:0009830	HP:0040282		TAS	ORPHA:171695
+HP:0002362	Shuffling gait	ORPHA:411602	Hereditary late-onset Parkinson disease	subtype	MONDO:0008199	HP:0040283		TAS	ORPHA:411602
+HP:0002367	Visual hallucination	ORPHA:171695	Parkinsonian-pyramidal syndrome	subtype	MONDO:0009830	HP:0040282		TAS	ORPHA:171695
+HP:0002367	Visual hallucination	ORPHA:306674	Kufor-Rakeb syndrome	subtype	MONDO:0011706	HP:0040282		TAS	ORPHA:306674
+HP:0002367	Visual hallucination	ORPHA:411602	Hereditary late-onset Parkinson disease	subtype	MONDO:0008199	HP:0040283		TAS	ORPHA:411602
+HP:0002375	Hypokinesia	OMIM:168601	Parkinson disease 1, autosomal dominant	subtype	MONDO:0008200			TAS	OMIM:168601
+HP:0002375	Hypokinesia	OMIM:600116	Parkinson disease, juvenile, type 2	subtype	MONDO:0010820	3/3		PCS	PMID:11222808
+HP:0002375	Hypokinesia	OMIM:606693	Kufor-Rakeb syndrome	subtype	MONDO:0011706	1/2		PCS	PMID:20853184
+HP:0002378	Hand tremor	OMIM:612953	Parkinson disease 14, autosomal recessive	subtype	MONDO:0013060	1/2		PCS	PMID:18570303
+HP:0002385	Paraparesis	OMIM:606693	Kufor-Rakeb syndrome	subtype	MONDO:0011706			IEA	OMIM:606693
+HP:0002395	Lower limb hyperreflexia	ORPHA:306674	Kufor-Rakeb syndrome	subtype	MONDO:0011706	HP:0040281		TAS	ORPHA:306674
+HP:0002396	Cogwheel rigidity	OMIM:600116	Parkinson disease, juvenile, type 2	subtype	MONDO:0010820	1/3		PCS	PMID:11222808
+HP:0002425	Anarthria	OMIM:606693	Kufor-Rakeb syndrome	subtype	MONDO:0011706			IEA	OMIM:606693
+HP:0002425	Anarthria	ORPHA:306674	Kufor-Rakeb syndrome	subtype	MONDO:0011706	HP:0040282		TAS	ORPHA:306674
+HP:0002451	Limb dystonia	OMIM:616840	Parkinson disease 23, early onset	subtype	MONDO:0014796	2/3		PCS	PMID:26942284
+HP:0002493	Upper motor neuron dysfunction	ORPHA:306674	Kufor-Rakeb syndrome	subtype	MONDO:0011706	HP:0040283		TAS	ORPHA:306674
+HP:0002505	Loss of ambulation	OMIM:168601	Parkinson disease 1, autosomal dominant	subtype	MONDO:0008200	4/4	HP:0003584	PCS	PMID:23526723
+HP:0002505	Loss of ambulation	OMIM:600116	Parkinson disease, juvenile, type 2	subtype	MONDO:0010820	1/3		PCS	PMID:11222808
+HP:0002505	Loss of ambulation	OMIM:612953	Parkinson disease 14, autosomal recessive	subtype	MONDO:0013060	1/3		PCS	PMID:18570303
+HP:0002505	Loss of ambulation	OMIM:615528	Parkinson disease 19a, juvenile-onset	subtype	MONDO:0014231	2/2		PCS	PMID:22563501
+HP:0002505	Loss of ambulation	OMIM:616840	Parkinson disease 23, early onset	subtype	MONDO:0014796	3/3		PCS	PMID:26942284
+HP:0002506	Diffuse cerebral atrophy	ORPHA:314632	CLN12 disease	subtype	MONDO:0017809	HP:0040282		TAS	ORPHA:314632
+HP:0002509	Limb hypertonia	OMIM:615528	Parkinson disease 19a, juvenile-onset	subtype	MONDO:0014231	2/2		PCS	PMID:22563501
+HP:0002527	Falls	OMIM:616840	Parkinson disease 23, early onset	subtype	MONDO:0014796	2/3		PCS	PMID:26942284
+HP:0002529	Neuronal loss in central nervous system	OMIM:168600	Parkinson disease, late-onset	subtype	MONDO:0008199			TAS	OMIM:168600
+HP:0002529	Neuronal loss in central nervous system	OMIM:616840	Parkinson disease 23, early onset	subtype	MONDO:0014796	1/1		PCS	PMID:26942284
+HP:0002530	Axial dystonia	OMIM:612953	Parkinson disease 14, autosomal recessive	subtype	MONDO:0013060	1/2		PCS	PMID:18570303
+HP:0002548	Parkinsonism with favorable response to dopaminergic medication	OMIM:260300	Parkinson disease 15	subtype	MONDO:0009830	2/2		PCS	PMID:18513678;PMID:25085748
+HP:0002548	Parkinsonism with favorable response to dopaminergic medication	OMIM:606324	Parkinson disease 7, autosomal recessive early-onset	subtype	MONDO:0011658	4/4		PCS	PMID:11462174;PMID:12953260
+HP:0002548	Parkinsonism with favorable response to dopaminergic medication	OMIM:606693	Kufor-Rakeb syndrome	subtype	MONDO:0011706			TAS	OMIM:606693
+HP:0002548	Parkinsonism with favorable response to dopaminergic medication	OMIM:607060	Parkinson disease 8, autosomal dominant	subtype	MONDO:0011764			IEA	OMIM:607060
+HP:0002548	Parkinsonism with favorable response to dopaminergic medication	OMIM:616710	Parkinson disease 22, autosomal dominant	subtype	MONDO:0014742	8/12		PCS	PMID:12244316
+HP:0002548	Parkinsonism with favorable response to dopaminergic medication	OMIM:616840	Parkinson disease 23, early onset	subtype	MONDO:0014796	3/3		PCS	PMID:26942284
+HP:0002548	Parkinsonism with favorable response to dopaminergic medication	OMIM:620482	Parkinson disease 25, autosomal recessive early-onset, with impaired intellectual development	subtype	MONDO:0957576	4/4		PCS	PMID:36073231
+HP:0002548	Parkinsonism with favorable response to dopaminergic medication	ORPHA:199351	PLA2G6-related neurodegeneration, adult-onset	subtype	MONDO:0013060	HP:0040282		TAS	ORPHA:199351
+HP:0002548	Parkinsonism with favorable response to dopaminergic medication	ORPHA:314632	CLN12 disease	subtype	MONDO:0017809	HP:0040282		TAS	ORPHA:314632
+HP:0002548	Parkinsonism with favorable response to dopaminergic medication	ORPHA:411602	Hereditary late-onset Parkinson disease	subtype	MONDO:0008199	HP:0040282		TAS	ORPHA:411602
+HP:0002578	Gastroparesis	ORPHA:2828	Young-onset Parkinson disease	subtype	MONDO:0017279	HP:0040283		TAS	ORPHA:2828
+HP:0002607	Bowel incontinence	ORPHA:306674	Kufor-Rakeb syndrome	subtype	MONDO:0011706	HP:0040283		TAS	ORPHA:306674
+HP:0002936	Distal sensory impairment	OMIM:606693	Kufor-Rakeb syndrome	subtype	MONDO:0011706	HP:0040283		TAS	OMIM:606693
+HP:0003236	Elevated circulating creatine kinase activity	OMIM:612953	Parkinson disease 14, autosomal recessive	subtype	MONDO:0013060	1/2		PCS	PMID:18570303
+HP:0003324	Generalized muscle weakness	ORPHA:306674	Kufor-Rakeb syndrome	subtype	MONDO:0011706	HP:0040283		TAS	ORPHA:306674
+HP:0003394	Muscle spasm	ORPHA:2828	Young-onset Parkinson disease	subtype	MONDO:0017279	HP:0040283		TAS	ORPHA:2828
+HP:0003394	Muscle spasm	ORPHA:411602	Hereditary late-onset Parkinson disease	subtype	MONDO:0008199	HP:0040283		TAS	ORPHA:411602
+HP:0003487	Babinski sign	OMIM:260300	Parkinson disease 15	subtype	MONDO:0009830	10/10	HP:0011462	PCS	PMID:18513678
+HP:0003487	Babinski sign	OMIM:260300	Parkinson disease 15	subtype	MONDO:0009830	0/1		PCS	PMID:25085748
+HP:0003487	Babinski sign	OMIM:600116	Parkinson disease, juvenile, type 2	subtype	MONDO:0010820	2/3		PCS	PMID:11222808
+HP:0003487	Babinski sign	OMIM:606693	Kufor-Rakeb syndrome	subtype	MONDO:0011706	5/6		PCS	PMID:16964263;PMID:20853184
+HP:0003487	Babinski sign	ORPHA:171695	Parkinsonian-pyramidal syndrome	subtype	MONDO:0009830	HP:0040282		TAS	ORPHA:171695
+HP:0003487	Babinski sign	ORPHA:306674	Kufor-Rakeb syndrome	subtype	MONDO:0011706	HP:0040281		TAS	ORPHA:306674
+HP:0003487	Babinski sign	ORPHA:314632	CLN12 disease	subtype	MONDO:0017809	HP:0040282		TAS	ORPHA:314632
+HP:0004305	Involuntary movements	OMIM:615530	Parkinson disease 20, early-onset	subtype	MONDO:0014233	2/2		PCS	PMID:23804577
+HP:0004326	Cachexia	OMIM:616840	Parkinson disease 23, early onset	subtype	MONDO:0014796	1/3		PCS	PMID:26942284
+HP:0004373	Focal dystonia	OMIM:600116	Parkinson disease, juvenile, type 2	subtype	MONDO:0010820	1/3		PCS	PMID:11222808
+HP:0004373	Focal dystonia	ORPHA:199351	PLA2G6-related neurodegeneration, adult-onset	subtype	MONDO:0013060	HP:0040282		TAS	ORPHA:199351
+HP:0004409	Hyposmia	OMIM:606693	Kufor-Rakeb syndrome	subtype	MONDO:0011706			TAS	OMIM:606693
+HP:0004409	Hyposmia	OMIM:607060	Parkinson disease 8, autosomal dominant	subtype	MONDO:0011764			IEA	OMIM:607060
+HP:0004409	Hyposmia	ORPHA:2828	Young-onset Parkinson disease	subtype	MONDO:0017279	HP:0040283		TAS	ORPHA:2828
+HP:0004409	Hyposmia	ORPHA:411602	Hereditary late-onset Parkinson disease	subtype	MONDO:0008199	HP:0040282		TAS	ORPHA:411602
+HP:0004926	Orthostatic hypotension due to autonomic dysfunction	ORPHA:411602	Hereditary late-onset Parkinson disease	subtype	MONDO:0008199	HP:0040283		TAS	ORPHA:411602
+HP:0005340	Spastic/hyperactive bladder	ORPHA:411602	Hereditary late-onset Parkinson disease	subtype	MONDO:0008199	HP:0040282		TAS	ORPHA:411602
+HP:0006892	Frontotemporal cerebral atrophy	OMIM:612953	Parkinson disease 14, autosomal recessive	subtype	MONDO:0013060			TAS	OMIM:612953
+HP:0006892	Frontotemporal cerebral atrophy	ORPHA:199351	PLA2G6-related neurodegeneration, adult-onset	subtype	MONDO:0013060	HP:0040282		TAS	ORPHA:199351
+HP:0007058	Generalized cerebral atrophy/hypoplasia	ORPHA:199351	PLA2G6-related neurodegeneration, adult-onset	subtype	MONDO:0013060	HP:0040282		TAS	ORPHA:199351
+HP:0007083	Hyperactive patellar reflex	ORPHA:306674	Kufor-Rakeb syndrome	subtype	MONDO:0011706	HP:0040283		TAS	ORPHA:306674
+HP:0007153	Progressive extrapyramidal movement disorder	ORPHA:199351	PLA2G6-related neurodegeneration, adult-onset	subtype	MONDO:0013060	HP:0040282		TAS	ORPHA:199351
+HP:0007256	Abnormal pyramidal sign	OMIM:615528	Parkinson disease 19a, juvenile-onset	subtype	MONDO:0014231	HP:0040283		TAS	OMIM:615528
+HP:0007256	Abnormal pyramidal sign	OMIM:616840	Parkinson disease 23, early onset	subtype	MONDO:0014796	1/3		PCS	PMID:26942284
+HP:0007256	Abnormal pyramidal sign	ORPHA:171695	Parkinsonian-pyramidal syndrome	subtype	MONDO:0009830	HP:0040280		TAS	ORPHA:171695
+HP:0007256	Abnormal pyramidal sign	ORPHA:306674	Kufor-Rakeb syndrome	subtype	MONDO:0011706	HP:0040281		TAS	ORPHA:306674
+HP:0007311	Short stepped shuffling gait	OMIM:168600	Parkinson disease, late-onset	subtype	MONDO:0008199			IEA	OMIM:168600
+HP:0007311	Short stepped shuffling gait	OMIM:615530	Parkinson disease 20, early-onset	subtype	MONDO:0014233	2/2		PCS	PMID:23804577
+HP:0007350	Upper limb hyperreflexia	ORPHA:306674	Kufor-Rakeb syndrome	subtype	MONDO:0011706	HP:0040281		TAS	ORPHA:306674
+HP:0007351	Upper limb postural tremor	OMIM:612953	Parkinson disease 14, autosomal recessive	subtype	MONDO:0013060	1/2		PCS	PMID:18570303
+HP:0008969	Leg muscle stiffness	OMIM:606693	Kufor-Rakeb syndrome	subtype	MONDO:0011706	1/2		IEA	PMID:20853184
+HP:0008969	Leg muscle stiffness	OMIM:615530	Parkinson disease 20, early-onset	subtype	MONDO:0014233	1/2		PCS	PMID:23804577
+HP:0008969	Leg muscle stiffness	ORPHA:306674	Kufor-Rakeb syndrome	subtype	MONDO:0011706	HP:0040282		TAS	ORPHA:306674
+HP:0010522	Dyslexia	ORPHA:199351	PLA2G6-related neurodegeneration, adult-onset	subtype	MONDO:0013060	HP:0040282		TAS	ORPHA:199351
+HP:0010553	Oculogyric crisis	ORPHA:306674	Kufor-Rakeb syndrome	subtype	MONDO:0011706	HP:0040282		TAS	ORPHA:306674
+HP:0011446	Abnormality of mental function	ORPHA:306674	Kufor-Rakeb syndrome	subtype	MONDO:0011706	HP:0040282		TAS	ORPHA:306674
+HP:0011448	Ankle clonus	OMIM:612953	Parkinson disease 14, autosomal recessive	subtype	MONDO:0013060	2/3		PCS	PMID:18570303
+HP:0011468	Facial tics	OMIM:612953	Parkinson disease 14, autosomal recessive	subtype	MONDO:0013060	1/3		PCS	PMID:18570303
+HP:0011960	Substantia nigra gliosis	OMIM:168600	Parkinson disease, late-onset	subtype	MONDO:0008199			TAS	OMIM:168600
+HP:0011960	Substantia nigra gliosis	OMIM:600116	Parkinson disease, juvenile, type 2	subtype	MONDO:0010820	1/1		PCS	PMID:11222808
+HP:0011960	Substantia nigra gliosis	OMIM:607060	Parkinson disease 8, autosomal dominant	subtype	MONDO:0011764			TAS	OMIM:607060
+HP:0011960	Substantia nigra gliosis	ORPHA:171695	Parkinsonian-pyramidal syndrome	subtype	MONDO:0009830	HP:0040282		TAS	ORPHA:171695
+HP:0011999	Paranoia	OMIM:605543	Parkinson disease 4	subtype	MONDO:0011562			TAS	OMIM:605543
+HP:0011999	Paranoia	ORPHA:199351	PLA2G6-related neurodegeneration, adult-onset	subtype	MONDO:0013060	HP:0040283		TAS	ORPHA:199351
+HP:0012332	Abnormal autonomic nervous system physiology	OMIM:168600	Parkinson disease, late-onset	subtype	MONDO:0008199	HP:0040283		TAS	OMIM:168600
+HP:0012332	Abnormal autonomic nervous system physiology	OMIM:605543	Parkinson disease 4	subtype	MONDO:0011562			TAS	OMIM:605543
+HP:0012332	Abnormal autonomic nervous system physiology	OMIM:616840	Parkinson disease 23, early onset	subtype	MONDO:0014796	2/3		PCS	PMID:26942284
+HP:0012332	Abnormal autonomic nervous system physiology	ORPHA:171695	Parkinsonian-pyramidal syndrome	subtype	MONDO:0009830	HP:0040282		TAS	ORPHA:171695
+HP:0012332	Abnormal autonomic nervous system physiology	ORPHA:2828	Young-onset Parkinson disease	subtype	MONDO:0017279	HP:0040283		TAS	ORPHA:2828
+HP:0012378	Fatigue	OMIM:606693	Kufor-Rakeb syndrome	subtype	MONDO:0011706			PCS	PMID:16964263
+HP:0012378	Fatigue	OMIM:615530	Parkinson disease 20, early-onset	subtype	MONDO:0014233	1/2		PCS	PMID:23804577
+HP:0012378	Fatigue	ORPHA:306674	Kufor-Rakeb syndrome	subtype	MONDO:0011706	HP:0040282		TAS	ORPHA:306674
+HP:0012378	Fatigue	ORPHA:314632	CLN12 disease	subtype	MONDO:0017809	HP:0040283		TAS	ORPHA:314632
+HP:0012407	Scissor gait	OMIM:260300	Parkinson disease 15	subtype	MONDO:0009830	10/11		PCS	PMID:18513678;PMID:25085748
+HP:0012450	Chronic constipation	ORPHA:411602	Hereditary late-onset Parkinson disease	subtype	MONDO:0008199	HP:0040282		TAS	ORPHA:411602
+HP:0012452	Restless legs	OMIM:616710	Parkinson disease 22, autosomal dominant	subtype	MONDO:0014742	0/12		PCS	PMID:12244316
+HP:0012452	Restless legs	OMIM:620482	Parkinson disease 25, autosomal recessive early-onset, with impaired intellectual development	subtype	MONDO:0957576	1/4		PCS	PMID:36073231
+HP:0012452	Restless legs	ORPHA:2828	Young-onset Parkinson disease	subtype	MONDO:0017279	HP:0040283		TAS	ORPHA:2828
+HP:0012675	Iron accumulation in brain	ORPHA:199351	PLA2G6-related neurodegeneration, adult-onset	subtype	MONDO:0013060	HP:0040283		TAS	ORPHA:199351
+HP:0012760	Reduced social reciprocity	ORPHA:2828	Young-onset Parkinson disease	subtype	MONDO:0017279	HP:0040283		TAS	ORPHA:2828
+HP:0025097	Eyelid myoclonus	OMIM:612953	Parkinson disease 14, autosomal recessive	subtype	MONDO:0013060	1/3		PCS	PMID:18570303
+HP:0025262	Stiff hip	ORPHA:199351	PLA2G6-related neurodegeneration, adult-onset	subtype	MONDO:0013060	HP:0040282		TAS	ORPHA:199351
+HP:0025269	Panic attack	ORPHA:2828	Young-onset Parkinson disease	subtype	MONDO:0017279	HP:0040283		TAS	ORPHA:2828
+HP:0025331	Upgaze palsy	ORPHA:314632	CLN12 disease	subtype	MONDO:0017809	HP:0040282		TAS	ORPHA:314632
+HP:0025387	Pill-rolling tremor	OMIM:600116	Parkinson disease, juvenile, type 2	subtype	MONDO:0010820	3/3		PCS	PMID:11222808
+HP:0025387	Pill-rolling tremor	OMIM:612953	Parkinson disease 14, autosomal recessive	subtype	MONDO:0013060	1/3		PCS	PMID:18570303
+HP:0025387	Pill-rolling tremor	OMIM:615528	Parkinson disease 19a, juvenile-onset	subtype	MONDO:0014231	2/2		PCS	PMID:22563501
+HP:0025401	Staring gaze	OMIM:615530	Parkinson disease 20, early-onset	subtype	MONDO:0014233	2/2		PCS	PMID:23804577
+HP:0025403	Stooped posture	OMIM:615530	Parkinson disease 20, early-onset	subtype	MONDO:0014233	2/2		PCS	PMID:23804577
+HP:0025403	Stooped posture	ORPHA:306674	Kufor-Rakeb syndrome	subtype	MONDO:0011706	HP:0040283		TAS	ORPHA:306674
+HP:0030014	Female sexual dysfunction	ORPHA:2828	Young-onset Parkinson disease	subtype	MONDO:0017279	HP:0040283		TAS	ORPHA:2828
+HP:0030902	Palmomental reflex	OMIM:606693	Kufor-Rakeb syndrome	subtype	MONDO:0011706	3/4		PCS	PMID:16964263
+HP:0030904	Glabellar reflex	OMIM:615528	Parkinson disease 19a, juvenile-onset	subtype	MONDO:0014231	2/2		PCS	PMID:22563501
+HP:0031008	Lingual dystonia	ORPHA:306674	Kufor-Rakeb syndrome	subtype	MONDO:0011706	HP:0040283		TAS	ORPHA:306674
+HP:0031435	Monotonic speech	OMIM:260300	Parkinson disease 15	subtype	MONDO:0009830	2/9		PCS	PMID:18513678
+HP:0031435	Monotonic speech	ORPHA:171695	Parkinsonian-pyramidal syndrome	subtype	MONDO:0009830	HP:0040282		TAS	ORPHA:171695
+HP:0031435	Monotonic speech	ORPHA:411602	Hereditary late-onset Parkinson disease	subtype	MONDO:0008199	HP:0040283		TAS	ORPHA:411602
+HP:0031825	Freezing of gait	OMIM:616840	Parkinson disease 23, early onset	subtype	MONDO:0014796	2/3		PCS	PMID:26942284
+HP:0031833	Hypometric upward saccades	OMIM:612953	Parkinson disease 14, autosomal recessive	subtype	MONDO:0013060	1/3		PCS	PMID:18570303
+HP:0031908	Micrographia	OMIM:168600	Parkinson disease, late-onset	subtype	MONDO:0008199			IEA	OMIM:168600
+HP:0031908	Micrographia	OMIM:168601	Parkinson disease 1, autosomal dominant	subtype	MONDO:0008200			IEA	OMIM:168601
+HP:0031959	Leg dystonia	OMIM:606324	Parkinson disease 7, autosomal recessive early-onset	subtype	MONDO:0011658	1/2		PCS	PMID:12953260
+HP:0040081	Abnormal circulating creatine kinase activity	ORPHA:199351	PLA2G6-related neurodegeneration, adult-onset	subtype	MONDO:0013060	HP:0040282		TAS	ORPHA:199351
+HP:0040307	Male sexual dysfunction	ORPHA:2828	Young-onset Parkinson disease	subtype	MONDO:0017279	HP:0040283		TAS	ORPHA:2828
+HP:0100315	Lewy bodies	OMIM:168600	Parkinson disease, late-onset	subtype	MONDO:0008199			TAS	OMIM:168600
+HP:0100315	Lewy bodies	OMIM:168601	Parkinson disease 1, autosomal dominant	subtype	MONDO:0008200			IEA	OMIM:168601
+HP:0100315	Lewy bodies	OMIM:600116	Parkinson disease, juvenile, type 2	subtype	MONDO:0010820	0/1		PCS	PMID:11222808
+HP:0100315	Lewy bodies	OMIM:605543	Parkinson disease 4	subtype	MONDO:0011562			PCS	PMID:14593171
+HP:0100315	Lewy bodies	OMIM:607060	Parkinson disease 8, autosomal dominant	subtype	MONDO:0011764			TAS	OMIM:607060
+HP:0100315	Lewy bodies	OMIM:616361	Parkinson disease 21	subtype	MONDO:0014604			TAS	OMIM:616361
+HP:0100315	Lewy bodies	OMIM:616840	Parkinson disease 23, early onset	subtype	MONDO:0014796	1/1		PCS	PMID:26942284
+HP:0100315	Lewy bodies	ORPHA:171695	Parkinsonian-pyramidal syndrome	subtype	MONDO:0009830	HP:0040283		TAS	ORPHA:171695
+HP:0100315	Lewy bodies	ORPHA:411602	Hereditary late-onset Parkinson disease	subtype	MONDO:0008199	HP:0040283		TAS	ORPHA:411602
+HP:0100543	Cognitive impairment	OMIM:615528	Parkinson disease 19a, juvenile-onset	subtype	MONDO:0014231			TAS	OMIM:615528
+HP:0100543	Cognitive impairment	ORPHA:171695	Parkinsonian-pyramidal syndrome	subtype	MONDO:0009830	HP:0040282		TAS	ORPHA:171695
+HP:0100543	Cognitive impairment	ORPHA:2828	Young-onset Parkinson disease	subtype	MONDO:0017279	HP:0040283		TAS	ORPHA:2828
+HP:0100543	Cognitive impairment	ORPHA:314632	CLN12 disease	subtype	MONDO:0017809	HP:0040282		TAS	ORPHA:314632
+HP:0100660	Dyskinesia	OMIM:606324	Parkinson disease 7, autosomal recessive early-onset	subtype	MONDO:0011658	1/2		TAS	PMID:12953260
+HP:0100660	Dyskinesia	OMIM:612953	Parkinson disease 14, autosomal recessive	subtype	MONDO:0013060	2/2		PCS	PMID:18570303
+HP:0100660	Dyskinesia	OMIM:614203	Parkinson disease 17	subtype	MONDO:0013625			TAS	OMIM:614203
+HP:0100660	Dyskinesia	ORPHA:2828	Young-onset Parkinson disease	subtype	MONDO:0017279	HP:0040282		TAS	ORPHA:2828
+HP:0100660	Dyskinesia	ORPHA:306674	Kufor-Rakeb syndrome	subtype	MONDO:0011706	HP:0040282		TAS	ORPHA:306674
+HP:0100660	Dyskinesia	ORPHA:411602	Hereditary late-onset Parkinson disease	subtype	MONDO:0008199	HP:0040283		TAS	ORPHA:411602
+HP:0100710	Impulsivity	ORPHA:2828	Young-onset Parkinson disease	subtype	MONDO:0017279	HP:0040284		TAS	ORPHA:2828
+HP:0100710	Impulsivity	ORPHA:411602	Hereditary late-onset Parkinson disease	subtype	MONDO:0008199	HP:0040283		TAS	ORPHA:411602
+HP:0100753	Schizophrenia	ORPHA:411602	Hereditary late-onset Parkinson disease	subtype	MONDO:0008199	HP:0040284		TAS	ORPHA:411602
+HP:0100785	Insomnia	ORPHA:2828	Young-onset Parkinson disease	subtype	MONDO:0017279	HP:0040283		TAS	ORPHA:2828

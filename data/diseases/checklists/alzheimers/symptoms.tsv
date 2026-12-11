@@ -1,0 +1,96 @@
+hpo_id	hpo_label	database_id	disease_name	match_scope	mondo_id	frequency	onset	evidence	reference
+HP:0000504	Abnormality of vision	ORPHA:1020	Early-onset autosomal dominant Alzheimer disease	subtype	MONDO:0015140	HP:0040283		TAS	ORPHA:1020
+HP:0000657	Oculomotor apraxia	ORPHA:1020	Early-onset autosomal dominant Alzheimer disease	subtype	MONDO:0015140	HP:0040283		TAS	ORPHA:1020
+HP:0000713	Agitation	ORPHA:1020	Early-onset autosomal dominant Alzheimer disease	subtype	MONDO:0015140	HP:0040281		TAS	ORPHA:1020
+HP:0000718	Aggressive behavior	OMIM:606889	Alzheimer disease-4	subtype	MONDO:0011743	1/2		PCS	PMID:30104866;PMID:12925374
+HP:0000726	Dementia	OMIM:104300	Alzheimer disease	subtype	MONDO:0007088			TAS	OMIM:104300
+HP:0000726	Dementia	OMIM:104310	Alzheimer disease 2	subtype	MONDO:0007089			IEA	OMIM:104310
+HP:0000726	Dementia	OMIM:606889	Alzheimer disease-4	subtype	MONDO:0011743	1/2		PCS	PMID:12925374
+HP:0000726	Dementia	OMIM:606889	Alzheimer disease-4	subtype	MONDO:0011743	1/1		PCS	PMID:30104866
+HP:0000726	Dementia	OMIM:606889	Alzheimer disease-4	subtype	MONDO:0011743	3/5	HP:0003596	PCS	PMID:9007102
+HP:0000726	Dementia	OMIM:607822	Alzheimer disease 3	subtype	MONDO:0011913			IEA	OMIM:607822
+HP:0000726	Dementia	OMIM:609636	Alzheimer disease 10	subtype	MONDO:0012321			IEA	OMIM:609636
+HP:0000726	Dementia	OMIM:615080	Alzheimer disease 17, susceptibility to	subtype	MONDO:0014036			TAS	OMIM:615080
+HP:0000726	Dementia	ORPHA:1020	Early-onset autosomal dominant Alzheimer disease	subtype	MONDO:0015140	HP:0040281		TAS	ORPHA:1020
+HP:0000734	Disinhibition	ORPHA:1020	Early-onset autosomal dominant Alzheimer disease	subtype	MONDO:0015140	HP:0040282		TAS	ORPHA:1020
+HP:0000738	Hallucinations	ORPHA:1020	Early-onset autosomal dominant Alzheimer disease	subtype	MONDO:0015140	HP:0040281		TAS	ORPHA:1020
+HP:0000741	Apathy	OMIM:606889	Alzheimer disease-4	subtype	MONDO:0011743	1/1		PCS	PMID:30104866
+HP:0000751	Personality changes	OMIM:607822	Alzheimer disease 3	subtype	MONDO:0011913			IEA	OMIM:607822
+HP:0000751	Personality changes	OMIM:609636	Alzheimer disease 10	subtype	MONDO:0012321			IEA	OMIM:609636
+HP:0001249	Intellectual disability	ORPHA:1020	Early-onset autosomal dominant Alzheimer disease	subtype	MONDO:0015140	HP:0040283		TAS	ORPHA:1020
+HP:0001250	Seizure	OMIM:605055	Alzheimer disease, familial early-onset, with coexisting amyloid and prion pathology	subtype	MONDO:0011513			IEA	OMIM:605055
+HP:0001250	Seizure	OMIM:607822	Alzheimer disease 3	subtype	MONDO:0011913			IEA	OMIM:607822
+HP:0001250	Seizure	ORPHA:1020	Early-onset autosomal dominant Alzheimer disease	subtype	MONDO:0015140	HP:0040281		TAS	ORPHA:1020
+HP:0001251	Ataxia	ORPHA:1020	Early-onset autosomal dominant Alzheimer disease	subtype	MONDO:0015140	HP:0040283		TAS	ORPHA:1020
+HP:0001260	Dysarthria	OMIM:607822	Alzheimer disease 3	subtype	MONDO:0011913			IEA	OMIM:607822
+HP:0001276	Hypertonia	ORPHA:1020	Early-onset autosomal dominant Alzheimer disease	subtype	MONDO:0015140	HP:0040281		TAS	ORPHA:1020
+HP:0001285	Spastic tetraparesis	OMIM:607822	Alzheimer disease 3	subtype	MONDO:0011913			IEA	OMIM:607822
+HP:0001288	Gait disturbance	OMIM:607822	Alzheimer disease 3	subtype	MONDO:0011913			IEA	OMIM:607822
+HP:0001289	Confusion	OMIM:606889	Alzheimer disease-4	subtype	MONDO:0011743	1/2		PCS	PMID:12925374
+HP:0001289	Confusion	ORPHA:1020	Early-onset autosomal dominant Alzheimer disease	subtype	MONDO:0015140	HP:0040281		TAS	ORPHA:1020
+HP:0001300	Parkinsonism	OMIM:104300	Alzheimer disease	subtype	MONDO:0007088			TAS	OMIM:104300
+HP:0001300	Parkinsonism	OMIM:104310	Alzheimer disease 2	subtype	MONDO:0007089			IEA	OMIM:104310
+HP:0001300	Parkinsonism	ORPHA:1020	Early-onset autosomal dominant Alzheimer disease	subtype	MONDO:0015140	HP:0040281		TAS	ORPHA:1020
+HP:0001332	Dystonia	OMIM:607822	Alzheimer disease 3	subtype	MONDO:0011913			IEA	OMIM:607822
+HP:0001336	Myoclonus	OMIM:606889	Alzheimer disease-4	subtype	MONDO:0011743	1/2		PCS	PMID:12925374
+HP:0001336	Myoclonus	OMIM:607822	Alzheimer disease 3	subtype	MONDO:0011913			IEA	OMIM:607822
+HP:0001336	Myoclonus	ORPHA:1020	Early-onset autosomal dominant Alzheimer disease	subtype	MONDO:0015140	HP:0040281		TAS	ORPHA:1020
+HP:0002015	Dysphagia	OMIM:607822	Alzheimer disease 3	subtype	MONDO:0011913			IEA	OMIM:607822
+HP:0002071	Abnormality of extrapyramidal motor function	OMIM:607822	Alzheimer disease 3	subtype	MONDO:0011913			IEA	OMIM:607822
+HP:0002120	Cerebral cortical atrophy	OMIM:607822	Alzheimer disease 3	subtype	MONDO:0011913			IEA	OMIM:607822
+HP:0002120	Cerebral cortical atrophy	OMIM:609636	Alzheimer disease 10	subtype	MONDO:0012321			IEA	OMIM:609636
+HP:0002120	Cerebral cortical atrophy	ORPHA:1020	Early-onset autosomal dominant Alzheimer disease	subtype	MONDO:0015140	HP:0040281		TAS	ORPHA:1020
+HP:0002167	Abnormal speech pattern	OMIM:609636	Alzheimer disease 10	subtype	MONDO:0012321			IEA	OMIM:609636
+HP:0002185	Neurofibrillary tangles	OMIM:104300	Alzheimer disease	subtype	MONDO:0007088			TAS	OMIM:104300
+HP:0002185	Neurofibrillary tangles	OMIM:104310	Alzheimer disease 2	subtype	MONDO:0007089	20/20		TAS	OMIM:104310
+HP:0002185	Neurofibrillary tangles	OMIM:605055	Alzheimer disease, familial early-onset, with coexisting amyloid and prion pathology	subtype	MONDO:0011513			IEA	OMIM:605055
+HP:0002185	Neurofibrillary tangles	OMIM:606889	Alzheimer disease-4	subtype	MONDO:0011743			PCS	PMID:9450781
+HP:0002185	Neurofibrillary tangles	OMIM:607822	Alzheimer disease 3	subtype	MONDO:0011913			IEA	OMIM:607822
+HP:0002185	Neurofibrillary tangles	OMIM:615080	Alzheimer disease 17, susceptibility to	subtype	MONDO:0014036			TAS	OMIM:615080
+HP:0002185	Neurofibrillary tangles	ORPHA:1020	Early-onset autosomal dominant Alzheimer disease	subtype	MONDO:0015140	HP:0040281		TAS	ORPHA:1020
+HP:0002186	Apraxia	OMIM:606889	Alzheimer disease-4	subtype	MONDO:0011743	2/5	HP:0003596	PCS	PMID:9007102
+HP:0002186	Apraxia	OMIM:607822	Alzheimer disease 3	subtype	MONDO:0011913			IEA	OMIM:607822
+HP:0002186	Apraxia	ORPHA:1020	Early-onset autosomal dominant Alzheimer disease	subtype	MONDO:0015140	HP:0040283		TAS	ORPHA:1020
+HP:0002197	Generalized-onset seizure	OMIM:606889	Alzheimer disease-4	subtype	MONDO:0011743	1/3		PCS	PMID:30104866;PMID:12925374
+HP:0002354	Memory impairment	OMIM:606889	Alzheimer disease-4	subtype	MONDO:0011743	2/2		PCS	PMID:12925374
+HP:0002354	Memory impairment	OMIM:606889	Alzheimer disease-4	subtype	MONDO:0011743	1/1		PCS	PMID:30104866
+HP:0002354	Memory impairment	OMIM:606889	Alzheimer disease-4	subtype	MONDO:0011743	2/5	HP:0003596	PCS	PMID:9007102
+HP:0002354	Memory impairment	OMIM:607822	Alzheimer disease 3	subtype	MONDO:0011913			IEA	OMIM:607822
+HP:0002354	Memory impairment	OMIM:609636	Alzheimer disease 10	subtype	MONDO:0012321			IEA	OMIM:609636
+HP:0002354	Memory impairment	ORPHA:1020	Early-onset autosomal dominant Alzheimer disease	subtype	MONDO:0015140	HP:0040281		TAS	ORPHA:1020
+HP:0002381	Aphasia	ORPHA:1020	Early-onset autosomal dominant Alzheimer disease	subtype	MONDO:0015140	HP:0040283		TAS	ORPHA:1020
+HP:0002395	Lower limb hyperreflexia	OMIM:607822	Alzheimer disease 3	subtype	MONDO:0011913			IEA	OMIM:607822
+HP:0002423	Long-tract sign	OMIM:104300	Alzheimer disease	subtype	MONDO:0007088			TAS	OMIM:104300
+HP:0002423	Long-tract sign	OMIM:104310	Alzheimer disease 2	subtype	MONDO:0007089			IEA	OMIM:104310
+HP:0002463	Language impairment	ORPHA:1020	Early-onset autosomal dominant Alzheimer disease	subtype	MONDO:0015140	HP:0040281		TAS	ORPHA:1020
+HP:0002511	Alzheimer disease	OMIM:104300	Alzheimer disease	subtype	MONDO:0007088			TAS	OMIM:104300
+HP:0002511	Alzheimer disease	OMIM:104310	Alzheimer disease 2	subtype	MONDO:0007089			TAS	OMIM:104310
+HP:0002511	Alzheimer disease	OMIM:602096	Alzheimer disease 5	subtype	MONDO:0011194		HP:0003584	TAS	OMIM:602096
+HP:0002511	Alzheimer disease	OMIM:605055	Alzheimer disease, familial early-onset, with coexisting amyloid and prion pathology	subtype	MONDO:0011513			IEA	OMIM:605055
+HP:0002511	Alzheimer disease	OMIM:606889	Alzheimer disease-4	subtype	MONDO:0011743	2/3		PCS	PMID:30104866;PMID:12925374
+HP:0002511	Alzheimer disease	OMIM:607822	Alzheimer disease 3	subtype	MONDO:0011913		HP:0003593	IEA	OMIM:607822
+HP:0002511	Alzheimer disease	OMIM:609636	Alzheimer disease 10	subtype	MONDO:0012321			IEA	OMIM:609636
+HP:0002511	Alzheimer disease	OMIM:615080	Alzheimer disease 17, susceptibility to	subtype	MONDO:0014036			TAS	OMIM:615080
+HP:0003487	Babinski sign	OMIM:607822	Alzheimer disease 3	subtype	MONDO:0011913			IEA	OMIM:607822
+HP:0003791	Deposits immunoreactive to beta-amyloid protein	OMIM:615080	Alzheimer disease 17, susceptibility to	subtype	MONDO:0014036			TAS	OMIM:615080
+HP:0003791	Deposits immunoreactive to beta-amyloid protein	ORPHA:1020	Early-onset autosomal dominant Alzheimer disease	subtype	MONDO:0015140	HP:0040281		TAS	ORPHA:1020
+HP:0006790	Cerebral cortex with spongiform changes	OMIM:605055	Alzheimer disease, familial early-onset, with coexisting amyloid and prion pathology	subtype	MONDO:0011513			IEA	OMIM:605055
+HP:0006979	Sleep-wake cycle disturbance	OMIM:606889	Alzheimer disease-4	subtype	MONDO:0011743			TAS	OMIM:606889
+HP:0007112	Temporal cortical atrophy	OMIM:606889	Alzheimer disease-4	subtype	MONDO:0011743	1/1		PCS	PMID:30104866
+HP:0010524	Disturbed sensory perception	OMIM:607822	Alzheimer disease 3	subtype	MONDO:0011913	HP:0040283		TAS	OMIM:607822
+HP:0010525	Finger agnosia	ORPHA:1020	Early-onset autosomal dominant Alzheimer disease	subtype	MONDO:0015140	HP:0040283		TAS	ORPHA:1020
+HP:0010526	Dysgraphia	ORPHA:1020	Early-onset autosomal dominant Alzheimer disease	subtype	MONDO:0015140	HP:0040283		TAS	ORPHA:1020
+HP:0011446	Abnormality of mental function	ORPHA:1020	Early-onset autosomal dominant Alzheimer disease	subtype	MONDO:0015140	HP:0040283		TAS	ORPHA:1020
+HP:0011970	Cerebral amyloid angiopathy	OMIM:606889	Alzheimer disease-4	subtype	MONDO:0011743	4/4	HP:0003584	PCS	PMID:9450781
+HP:0012433	Abnormal social behavior	ORPHA:1020	Early-onset autosomal dominant Alzheimer disease	subtype	MONDO:0015140	HP:0040281		TAS	ORPHA:1020
+HP:0012662	Parietal hypometabolism in FDG PET	OMIM:606889	Alzheimer disease-4	subtype	MONDO:0011743			PCS	PMID:19073399
+HP:0012759	Neurodevelopmental abnormality	ORPHA:1020	Early-onset autosomal dominant Alzheimer disease	subtype	MONDO:0015140	HP:0040281		TAS	ORPHA:1020
+HP:0030219	Semantic dementia	ORPHA:1020	Early-onset autosomal dominant Alzheimer disease	subtype	MONDO:0015140	HP:0040283		TAS	ORPHA:1020
+HP:0030784	Anomic aphasia	OMIM:606889	Alzheimer disease-4	subtype	MONDO:0011743	1/2		PCS	PMID:12925374
+HP:0031058	Impairment of activities of daily living	OMIM:606889	Alzheimer disease-4	subtype	MONDO:0011743	2/3		PCS	PMID:30104866;PMID:12925374
+HP:0031868	Optic ataxia	OMIM:607822	Alzheimer disease 3	subtype	MONDO:0011913			IEA	OMIM:607822
+HP:0100256	Senile plaques	OMIM:605055	Alzheimer disease, familial early-onset, with coexisting amyloid and prion pathology	subtype	MONDO:0011513			IEA	OMIM:605055
+HP:0100256	Senile plaques	OMIM:606889	Alzheimer disease-4	subtype	MONDO:0011743			PCS	PMID:9450781
+HP:0100256	Senile plaques	OMIM:615080	Alzheimer disease 17, susceptibility to	subtype	MONDO:0014036			TAS	OMIM:615080
+HP:0100543	Cognitive impairment	OMIM:606889	Alzheimer disease-4	subtype	MONDO:0011743			PCS	PMID:19073399
+HP:0410054	Decreased circulating GABA concentration	OMIM:104300	Alzheimer disease	subtype	MONDO:0007088			PCS	PMID:17031479

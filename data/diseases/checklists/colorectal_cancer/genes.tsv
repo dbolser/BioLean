@@ -1,0 +1,16 @@
+gene_symbol	hgnc_id	mondo_id	disease_title	match_scope	classification	moi	sources	submitters
+EPCAM	HGNC:11529	MONDO:0005835	Lynch syndrome	subtype	Definitive	AD; Autosomal dominant	ClinGen; GenCC	ClinGen; Hereditary Cancer Gene Curation Expert Panel
+EPCAM	HGNC:11529	MONDO:0013196	Lynch syndrome 8	subtype	Definitive	Autosomal dominant	GenCC	Ambry Genetics; G2P; Genomics England PanelApp; Labcorp Genetics (formerly Invitae)
+MLH1	HGNC:7127	MONDO:0005835	Lynch syndrome	subtype	Definitive	AD; Autosomal dominant	ClinGen; GenCC	ClinGen; G2P; Hereditary Cancer Gene Curation Expert Panel
+MLH1	HGNC:7127	MONDO:0008018	Muir-Torre syndrome	subtype	Definitive	Autosomal dominant	GenCC	G2P; Genomics England PanelApp
+MLH1	HGNC:7127	MONDO:0012249	Lynch syndrome 2	subtype	Definitive	Autosomal dominant	GenCC	Ambry Genetics; Genomics England PanelApp
+MSH2	HGNC:7325	MONDO:0005835	Lynch syndrome	subtype	Definitive	AD; Autosomal dominant	ClinGen; GenCC	ClinGen; G2P; Hereditary Cancer Gene Curation Expert Panel
+MSH2	HGNC:7325	MONDO:0007356	Lynch syndrome 1	subtype	Definitive	Autosomal dominant	GenCC	Ambry Genetics; Genomics England PanelApp; Labcorp Genetics (formerly Invitae)
+MSH6	HGNC:7329	MONDO:0005835	Lynch syndrome	subtype	Definitive	AD; Autosomal dominant	ClinGen; GenCC	ClinGen; G2P; Hereditary Cancer Gene Curation Expert Panel
+MSH6	HGNC:7329	MONDO:0013710	Lynch syndrome 5	subtype	Definitive	Autosomal dominant	GenCC	Genomics England PanelApp; Labcorp Genetics (formerly Invitae); Laboratory for Molecular Medicine
+PMS2	HGNC:9122	MONDO:0005835	Lynch syndrome	subtype	Definitive	AD; Autosomal dominant	ClinGen; GenCC	ClinGen; Hereditary Cancer Gene Curation Expert Panel
+PMS2	HGNC:9122	MONDO:0013699	Lynch syndrome 4	subtype	Definitive	Autosomal dominant	GenCC	G2P; Genomics England PanelApp; Labcorp Genetics (formerly Invitae)
+POLE	HGNC:9177	MONDO:0100287	POLE-related polyposis and colorectal cancer syndrome	subtype	Definitive	AD; Autosomal dominant	ClinGen; GenCC	ClinGen; Hereditary Cancer Gene Curation Expert Panel; PanelApp Australia
+MLH1	HGNC:7127	MONDO:0007356	Lynch syndrome 1	subtype	Strong	Autosomal dominant	GenCC	Labcorp Genetics (formerly Invitae)
+MSH2	HGNC:7325	MONDO:0008018	Muir-Torre syndrome	subtype	Strong	Autosomal dominant	GenCC	Genomics England PanelApp
+POLD1	HGNC:9175	MONDO:0012953	POLD1-related polyposis and colorectal cancer syndrome	subtype	Strong	Autosomal dominant	GenCC	Genomics England PanelApp; Labcorp Genetics (formerly Invitae)

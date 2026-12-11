@@ -1,0 +1,6 @@
+gene_symbol	hgnc_id	mondo_id	disease_title	match_scope	classification	moi	sources	submitters
+APOE	HGNC:613	MONDO:0007089	Alzheimer disease 2	subtype	Definitive	Autosomal dominant	GenCC	Ambry Genetics
+APP	HGNC:620	MONDO:0007088	Alzheimer disease type 1	subtype	Strong	Autosomal dominant	GenCC	Genomics England PanelApp; Labcorp Genetics (formerly Invitae)
+PSEN1	HGNC:9508	MONDO:0011913	Alzheimer disease 3	subtype	Strong	Autosomal dominant	GenCC	Ambry Genetics; Genomics England PanelApp; Labcorp Genetics (formerly Invitae)
+PSEN2	HGNC:9509	MONDO:0011743	Alzheimer disease 4	subtype	Strong	Autosomal dominant	GenCC	Genomics England PanelApp; Labcorp Genetics (formerly Invitae)
+TREM2	HGNC:17761	MONDO:0014036	Alzheimer disease 17	subtype	Strong	Autosomal recessive	GenCC	PanelApp Australia

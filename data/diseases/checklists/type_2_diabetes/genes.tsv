@@ -1,0 +1,2 @@
+gene_symbol	hgnc_id	mondo_id	disease_title	match_scope	classification	moi	sources	submitters
+GCK	HGNC:4195	MONDO:0005148	type 2 diabetes mellitus	exact	Strong	Autosomal dominant	GenCC	PanelApp Australia
