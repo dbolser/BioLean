@@ -32,12 +32,11 @@ script prints them yet (tasks G1.2, G3.2, C5).
 | id | goal | measure | now |
 |---|---|---|---|
 | G1 | Formalise 90 percent of A-level biology in Lean | share of AQA 7402 knowledge rows (`data/alevel/spec.tsv`) whose claims all compile and, read back in English, say the whole row. OCR A and 200 mark-scheme points are checks we do not tune to | baseline (G1.1, keyword mapper, not yet the read-back judge): 17.6 percent of AQA knowledge rows covered by compiled claims (53 of 301 `fact`/`process`/`quantity` rows; `docs/alevel-baseline.md`) |
-| G2 | Capture 90 percent of human immunology, with evidence, in a formal model | the lowest of five shares, each stated in Lean with a paper: immune cells (CL, 575), processes (GO, 673), genes (GO annotation), reactions (Reactome, 1,917), inborn errors (IUIS, about 485) | 0 |
+| G2 | Capture 90 percent of human immunology, with evidence, in a formal model | the lowest of five shares, each stated in Lean with a paper: immune cells (CL, 576), processes (GO, 662), genes (GO annotation, 1,364), reactions (Reactome, 1,917), inborn errors (IUIS, 559); lists in `data/immunology/` | 0 |
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | Parkinson's: one 7-link chain, belief 0.19 (program 12) |
 
 ## In progress
 
-- **G2.1** The five immunology lists as data. Opus 5.5, delegated worktree, started 2026-12-11 22:55 UTC.
 - **C4** Evidence-code table. Opus 5.5 (personal), delegated worktree, started 2026-12-11 22:55 UTC.
   Rule 4 answer: import the GO-to-ECO mapping file the ECO project publishes (gaf-eco-mapping) instead of mapping by hand.
 - **G1.2** G1 coverage script and reading-back judge. Opus 5.5, delegated worktree, started 2026-12-11 23:40 UTC.
@@ -52,8 +51,6 @@ Days 1 to 3:
 - **G1.2 G1 coverage script and the reading-back judge** (code, bulk; next: G1.1 is merged).
   Two judges on 50 rows; keep the cheaper if they agree on 45. Judges read our paraphrase in
   `data/alevel/spec.tsv`; the exact wording is local only (`data/alevel/README.md`).
-- **G2.1 The five immunology lists as data** (code). Pinned files with sizes under
-  `data/immunology/`; count the gene list; say whether a sixth list (signals between cells) exists.
 - **G3.1 Disease lists and checklists as data** (code). 10 large and 100 small (MONDO ids, DisMech
   file); the four checklists per large disease. Plan 2.4; Dan's decision 5 sets the ten.
 - **G3.1b Fill the empty checklists** (code; after PR 11). G3.1 left 6 of 10 gene lists empty (only
@@ -77,7 +74,7 @@ Days 3 to 6:
   from the specification; cost per row.
 - **G2.3 Import human experimental GO annotations, immune branch** (code; after C4, G2.1). Print
   the processes and genes shares.
-- **G2.4 Evidence by species** (code; after G2.1). Human against other species in the immune
+- **G2.4 Evidence by species** (code; G2.1 merged). Human against other species in the immune
   annotations and Reactome reactions.
 - **G2.6 Reactome probe** (deep). 100 random immune reactions: stated, with loss, cannot be
   stated; choose the import route (GO-CAM export or direct).
@@ -94,7 +91,8 @@ Days 6 to 10:
 - **G2.5 GO-CAM importer** (code; after C4). **G2.8 Reactome importer** (code; after G2.6, C1).
 - **G2.7 Does the cited paper say it?** (bulk, deep; after G2.3, G2.6). 100 rows per source, two
   checkers; a source below 80 percent does not count as evidence.
-- **G2.9 Inborn errors of immunity as rows** (code, bulk; after G2.1). Gene, broken step, symptom.
+- **G2.9 Inborn errors of immunity as rows** (code, bulk; G2.1 merged: start from
+  `data/immunology/iei.tsv`, 559 rows with gene, OMIM and HPO ids). Gene, broken step, symptom.
 - **G3.6 Cheap-model check for the evidence search** (bulk; after G3.5). 20 Parkinson's links with
   known marks; agreement and cost per sound quote. Record the result here.
 - **G3.7 Parkinson's: the other 56 links** (bulk; after G3.4, G3.6). Three batches: a, b, c.
@@ -135,6 +133,10 @@ first; the larger task then scales it up.
   edge-level ECO and references. [Source survey](docs/research/sources-2026-12.md)
 
 Any time:
+- **G2.11 Signals between cells, if wanted** (code, small). G2.1 found no source that says which
+  cell signals to which, only molecule pairs. Option: about 300 CellPhoneDB v5 cytokine and chemokine
+  pairs with PMIDs, checked against `data/immunology/genes.tsv`. First confirm CellPhoneDB's data
+  licence (its data repository states none). Not part of the G2 measure.
 - **Q1. Quality debt** in `QUALITY.md`: small, independent fixes. Good filler for a spare agent.
 - **P12.next. Program 12** (Parkinson's): next experiments are in
   `docs/programs/12-disease-pathophysiology.md` section 7.
@@ -166,6 +168,11 @@ Any time:
 
 ## Done (last 7 days)
 
+- 2026-12-11 pull request 10 (G2.1, Opus 5.5): `data/immunology/`, five pinned lists and a manifest,
+  `scripts/immunology/build_lists.py` regenerates them. Cells 576, processes 662, genes 1,364 (859
+  inside the 662 processes; the rest via regulation terms, GO's regulates closure), reactions 1,917
+  (119 cite no PMID), inborn errors 559 (IUIS 2024, 498 genes). Sixth list: not worth adding yet
+  (README there). Rule 4: all five imported, none by hand.
 - 2026-12-11 pull request 12 (G1.1): `data/alevel/spec.tsv`, 713 rows (405 AQA 7402, 308 OCR A),
   ids and our own paraphrases only; exact wording kept local with a SHA-256 per row and a test
   against copying. Baseline: AQA knowledge rows 17.6 percent covered by compiled claims (53 of 301);
