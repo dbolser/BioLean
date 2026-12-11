@@ -2,6 +2,20 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-12 (G1.13: heading rows and required facts)
+- **121 of the 301 AQA knowledge rows (40 percent) are headings**: the paraphrase names a topic and
+  does not state the biology, so the judge was supplying the expected content itself. The rule is
+  in `scripts/coverage/facts.py` (two patterns plus 26 rows listed by hand after reading all 301).
+- `data/alevel/required_facts.tsv` pins that content. Section 3.1 is written by hand: 12 rows, 73
+  facts. The judge now marks each fact, and the verdict is a rule: "yes" only when every fact is
+  stated. G1 stays 0 of 301; rows said in part fall from 56 to 54, because two 3.1 rows whose claims
+  only touched the topic now read "none". 0 of 39 facts are stated on the 5 rows that have claims.
+- Haiku is a sound fact judge on a control with a known answer (one fact left out of each of 12 rows:
+  Haiku and Opus both find exactly the missing fact in 12 of 12).
+- Writing the facts: Haiku states 57 percent of the hand-written facts, Sonnet 80 percent but with
+  half as many facts again and some past A-level. The other 109 rows cost about $5 with Sonnet
+  writing and Opus pruning (`docs/g1-judge.md`).
+
 ## 2026-12-11 (G1.2: G1 coverage script and the reading-back judge)
 - `scripts/coverage/g1.py` prints G1 from files: **0 of 301 AQA knowledge rows (0 percent)** are said
   whole by their compiled claims read back in English; 56 in part, 56 not at all, 189 with no mapped

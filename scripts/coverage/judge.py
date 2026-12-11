@@ -6,11 +6,18 @@ and the read-back of each claim (`readback.py`, built from the Lean term, never 
 sentence), and answers yes, partly or no. Verdicts are saved with a hash of exactly what the judge
 read, so `g1.py` counts from files and flags a verdict whose row or claims have since changed.
 
+Heading rows (`facts.py`: the paraphrase names a topic, it does not state the biology) are judged
+against their pinned required facts in `data/alevel/required_facts.tsv` when they have them: the
+judge says which facts the claims state, and the verdict follows by rule (yes when every fact is
+stated, no when none is, partly otherwise). Heading rows without pinned facts yet, and all plain
+rows, are judged as before.
+
 The judge runs through the `claude` CLI (`claude -p`), which reports the cost of each call.
 
 Usage:
     uv run python scripts/coverage/judge.py run --model haiku --out data/alevel/judge/verdicts.tsv
     uv run python scripts/coverage/judge.py run --model opus --sample 50 --out data/alevel/judge/sample50-opus.tsv
+    uv run python scripts/coverage/judge.py run --model haiku --facts-only --control --drop-one --out data/alevel/judge/facts-drop-haiku.tsv
     uv run python scripts/coverage/judge.py agree data/alevel/judge/sample50-opus.tsv data/alevel/judge/sample50-haiku.tsv
 """
 from __future__ import annotations
@@ -31,20 +38,22 @@ from dataclasses import dataclass
 from functools import cache
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import facts as facts_mod
 import readback
 
 ROOT = readback.ROOT
 SPEC_TSV = ROOT / "data/alevel/spec.tsv"
 MAPPING_TSV = ROOT / "data/alevel/mapping.tsv"
 JUDGE_DIR = ROOT / "data/alevel/judge"
-VERDICT_COLUMNS = ["board", "spec_id", "input_sha256", "model", "verdict", "cost_usd", "reason"]
+VERDICT_COLUMNS = ["board", "spec_id", "input_sha256", "model", "verdict", "cost_usd", "reason", "facts_stated"]
 VERDICTS = ("yes", "partly", "no")
 VERBATIM_TSV = ROOT / "data/alevel/source/spec_verbatim.tsv"  # git-ignored board wording
 COPY_WINDOW = 8
 _WORD = re.compile(r"[a-z0-9]+")
-KNOWLEDGE_KINDS = ("fact", "process", "quantity")
+KNOWLEDGE_KINDS = facts_mod.KNOWLEDGE_KINDS
 SAMPLE_SEED = 20261212
 PROMPT_VERSION = "g1-judge-v1"
+FACTS_PROMPT_VERSION = "g1-facts-v1"
 
 SYSTEM_PROMPT = """\
 You check whether formal claims say the whole of one row of an A-level biology specification.
@@ -66,6 +75,37 @@ do not matter.
 Rows that say "describe", "explain" or "know" ask for the biology they name; judge that biology. \
 Give a reason of one or two short sentences, in your own words: what is stated and what is missing."""
 
+FACTS_SYSTEM_PROMPT = """\
+You check which required facts of one row of an A-level biology specification are stated by formal \
+claims.
+
+You get the row (for context only), its required facts (F1, F2, ...) and numbered claims. Each \
+claim is a mechanical English rendering of a statement in a formal language, built from ontology \
+terms and relations, so the wording can be stilted and the labels technical (for example "has part", \
+"capable of", "has input", "located in"; "hydron" for H+). Treat an ontology label and its everyday \
+name as the same thing.
+
+Judge only what the claims literally say. A fact is stated when the claims, taken together, say \
+all of it: each thing, relation, quantity, condition and reason the fact gives. A claim about a \
+different or more general thing does not state the fact, and neither does a claim that says only \
+part of it. Do not fill a gap from the row's text, from another required fact or from your own \
+knowledge. Wording does not matter: a claim may state a fact in other words.
+
+Return the ids of the facts that are stated (an empty list if none) and a reason of one or two \
+short sentences, in your own words: which facts are missing and why."""
+
+
+def facts_schema(fact_ids: tuple[str, ...]) -> dict:
+    return {
+        "type": "object",
+        "properties": {
+            "stated": {"type": "array", "items": {"type": "string", "enum": list(fact_ids)}},
+            "reason": {"type": "string"},
+        },
+        "required": ["stated", "reason"],
+    }
+
+
 SCHEMA = {
     "type": "object",
     "properties": {
@@ -84,6 +124,7 @@ class Row:
     kind: str
     paraphrase: str
     claim_ids: tuple[str, ...]
+    facts: tuple[tuple[str, str], ...] = ()  # (fact_id, fact); empty unless a heading row with pinned facts
 
     @property
     def key(self) -> tuple[str, str]:
@@ -97,12 +138,15 @@ def read_tsv(path: pathlib.Path) -> list[dict[str, str]]:
 
 def load_rows() -> list[Row]:
     spec = read_tsv(SPEC_TSV)
+    pinned = facts_mod.load_facts()
     mapping = {(r["board"], r["spec_id"]): r for r in read_tsv(MAPPING_TSV)}
     rows = []
     for s in spec:
         m = mapping[(s["board"], s["spec_id"])]
         ids = tuple(x for x in m["matching_claim_ids"].split(";") if x)
-        rows.append(Row(s["board"], s["spec_id"], s["topic"], s["kind"], s["paraphrase"], ids))
+        key = (s["board"], s["spec_id"])
+        fs = pinned.get(key, ()) if facts_mod.is_heading(*key, s["paraphrase"]) else ()
+        rows.append(Row(s["board"], s["spec_id"], s["topic"], s["kind"], s["paraphrase"], ids, fs))
     return rows
 
 
@@ -111,17 +155,41 @@ def claims_compile(row: Row) -> bool:
     return bool(row.claim_ids) and all(c in st and st[c].compiled for c in row.claim_ids)
 
 
-def judge_input(row: Row, control: bool = False) -> str:
-    """Exactly what the judge reads, besides the fixed system prompt. With `control`, the only
-    claim is the row's own paraphrase: a positive control that a judge must answer "yes"."""
-    claims = [row.paraphrase] if control else [readback.readback(c) for c in row.claim_ids]
-    lines = [f"Row ({row.board} {row.spec_id}, topic {row.topic}): {row.paraphrase}", "", "Claims:"]
-    lines += [f"{i}. {c}" for i, c in enumerate(claims, 1)]
+def dropped_fact(row: Row) -> str:
+    """The one fact the drop-one control leaves out, fixed by the row id."""
+    n = int(hashlib.sha256(f"{row.board} {row.spec_id}".encode()).hexdigest(), 16) % len(row.facts)
+    return row.facts[n][0]
+
+
+def judge_input(row: Row, control: bool = False, drop_one: bool = False) -> str:
+    """Exactly what the judge reads, besides the fixed system prompt.
+
+    With `control`, the claims are the row itself instead of read-backs: its paraphrase for a plain
+    row (a judge must answer "yes"), its required facts for a row that has them (a judge must find
+    every fact stated). `drop_one` leaves one fact out of those claims, so a judge must find exactly
+    that fact missing."""
+    lines = [f"Row ({row.board} {row.spec_id}, topic {row.topic}): {row.paraphrase}", ""]
+    if row.facts:
+        lines += ["Required facts:", *(f"{fid}. {fact}" for fid, fact in row.facts), ""]
+        skip = dropped_fact(row) if drop_one else None
+        claims = [fact for fid, fact in row.facts if fid != skip] if control else None
+    else:
+        claims = [row.paraphrase] if control else None
+    if claims is None:
+        claims = [readback.readback(c) for c in row.claim_ids]
+    lines += ["Claims:", *(f"{i}. {c}" for i, c in enumerate(claims, 1))]
     return "\n".join(lines)
 
 
-def input_sha256(row: Row, control: bool = False) -> str:
-    return hashlib.sha256(f"{PROMPT_VERSION}\n{judge_input(row, control)}".encode()).hexdigest()
+def input_sha256(row: Row, control: bool = False, drop_one: bool = False) -> str:
+    version = FACTS_PROMPT_VERSION if row.facts else PROMPT_VERSION
+    return hashlib.sha256(f"{version}\n{judge_input(row, control, drop_one)}".encode()).hexdigest()
+
+
+def verdict_from_facts(stated: list[str], fact_ids: tuple[str, ...]) -> str:
+    """The rule for a row with required facts: yes when every fact is stated, no when none is."""
+    n = len(set(stated) & set(fact_ids))
+    return "yes" if n == len(fact_ids) else "partly" if n else "no"
 
 
 def judgeable(rows: list[Row]) -> list[Row]:
@@ -136,28 +204,36 @@ def sample_rows(rows: list[Row], n: int) -> list[Row]:
     return sorted(picked, key=lambda r: [int(x) if x.isdigit() else x for x in r.spec_id.replace("-", ".").split(".")])
 
 
-def call_claude(model: str, prompt: str) -> tuple[str, str, float, str]:
-    """One judge call. Returns (verdict, reason, cost in USD, resolved model id)."""
+def call_claude(model: str, prompt: str, fact_ids: tuple[str, ...] = ()) -> tuple[str, str, float, str, str]:
+    """One judge call. Returns (verdict, reason, cost in USD, resolved model id, fact ids stated).
+    With `fact_ids` the judge marks each required fact and the verdict follows by rule."""
     cmd = [
         "claude", "-p", prompt,
         "--model", model,
-        "--system-prompt", SYSTEM_PROMPT,
+        "--system-prompt", FACTS_SYSTEM_PROMPT if fact_ids else SYSTEM_PROMPT,
         "--tools", "",
         "--setting-sources", "",
         "--no-session-persistence",
         "--output-format", "json",
-        "--json-schema", json.dumps(SCHEMA),
+        "--json-schema", json.dumps(facts_schema(fact_ids) if fact_ids else SCHEMA),
     ]  # fmt: skip
     proc = subprocess.run(cmd, check=False, capture_output=True, text=True, timeout=600, cwd=JUDGE_DIR)
     if proc.returncode != 0:
         raise RuntimeError(f"claude exited {proc.returncode}: {proc.stderr[-500:]}")
     out = json.loads(proc.stdout)
     so = out.get("structured_output") or json.loads(out["result"])
-    if so["verdict"] not in VERDICTS:
+    if fact_ids:
+        if not set(so["stated"]) <= set(fact_ids):
+            raise RuntimeError(f"unknown fact id in {so!r}")
+        stated = [f for f in fact_ids if f in so["stated"]]
+        verdict = verdict_from_facts(stated, fact_ids)
+    else:
+        stated, verdict = [], so["verdict"]
+    if verdict not in VERDICTS:
         raise RuntimeError(f"bad verdict {so!r}")
     resolved = ",".join(sorted(out.get("modelUsage", {}))) or model
     reason = " ".join(so["reason"].split())
-    return so["verdict"], reason, float(out.get("total_cost_usd", 0.0)), resolved
+    return verdict, reason, float(out.get("total_cost_usd", 0.0)), resolved, ";".join(stated)
 
 
 def load_verdicts(path: pathlib.Path) -> dict[tuple[str, str], dict[str, str]]:
@@ -212,7 +288,7 @@ def write_verdicts(path: pathlib.Path, verdicts: dict[tuple[str, str], dict[str,
         v["reason"] = redact(v["reason"])
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", encoding="utf-8", newline="") as f:
-        w = csv.DictWriter(f, VERDICT_COLUMNS, delimiter="\t", lineterminator="\n")
+        w = csv.DictWriter(f, VERDICT_COLUMNS, delimiter="\t", lineterminator="\n", restval="")
         w.writeheader()
         for k in sorted(verdicts, key=lambda k: rank.get(k, len(rank))):
             w.writerow(verdicts[k])
@@ -224,9 +300,18 @@ def _show(path: pathlib.Path) -> str:
 
 def cmd_run(args: argparse.Namespace) -> None:
     rows = load_rows()
-    todo = sample_rows(rows, args.sample) if args.sample else judgeable(rows)
+    if args.drop_one and not (args.control and args.facts_only):
+        sys.exit("--drop-one needs --control and --facts-only")
+    if args.facts_only and args.control and args.sample:
+        sys.exit("--facts-only --control reads every row with required facts; it takes no --sample")
+    if args.facts_only and args.control:  # a control needs no mapped claims
+        todo = [r for r in rows if r.facts]
+    else:
+        todo = sample_rows(rows, args.sample) if args.sample else judgeable(rows)
+        todo = [r for r in todo if r.facts] if args.facts_only else todo
     if args.board:
         todo = [r for r in todo if r.board == args.board]
+    mode = (args.control, args.drop_one)
     out = pathlib.Path(args.out).resolve()
     JUDGE_DIR.mkdir(parents=True, exist_ok=True)
     board_wording()  # fail before any paid call if the wording to check reasons against is missing
@@ -235,27 +320,28 @@ def cmd_run(args: argparse.Namespace) -> None:
     if others and not args.mix_models:
         sys.exit(f"{out.name} holds verdicts by {', '.join(sorted(others))}; one file, one judge "
                  "(pass --mix-models to override)")
-    pending = [r for r in todo if verdicts.get(r.key, {}).get("input_sha256") != input_sha256(r, args.control)]
+    pending = [r for r in todo if verdicts.get(r.key, {}).get("input_sha256") != input_sha256(r, *mode)]
     print(f"{len(todo)} rows; {len(todo) - len(pending)} already judged; {len(pending)} to judge with {args.model}")
     lock = threading.Lock()
     failures = 0
 
-    def one(r: Row) -> tuple[Row, tuple[str, str, float, str]]:
-        return r, call_claude(args.model, judge_input(r, args.control))
+    def one(r: Row) -> tuple[Row, tuple[str, str, float, str, str]]:
+        return r, call_claude(args.model, judge_input(r, *mode), tuple(f for f, _ in r.facts))
 
     with ThreadPoolExecutor(max_workers=args.jobs) as pool:
         futures = [pool.submit(one, r) for r in pending]
         for i, fut in enumerate(as_completed(futures), 1):
             try:
-                r, (verdict, reason, cost, resolved) = fut.result()
+                r, (verdict, reason, cost, resolved, stated) = fut.result()
             except Exception as e:  # noqa: BLE001 - a failed call is retried on the next run
                 failures += 1
                 print(f"  failed: {e}", file=sys.stderr)
                 continue
             with lock:
                 verdicts[r.key] = {
-                    "board": r.board, "spec_id": r.spec_id, "input_sha256": input_sha256(r, args.control),
+                    "board": r.board, "spec_id": r.spec_id, "input_sha256": input_sha256(r, *mode),
                     "model": resolved, "verdict": verdict, "cost_usd": f"{cost:.6f}", "reason": reason,
+                    "facts_stated": stated,
                 }  # fmt: skip
                 if i % 10 == 0 or i == len(futures):
                     write_verdicts(out, verdicts, rows)
@@ -312,7 +398,11 @@ def main(argv: list[str] | None = None) -> None:
     r.add_argument("--out", required=True)
     r.add_argument("--sample", type=int, default=0, help="judge only the fixed validation sample of this size")
     r.add_argument("--board", choices=["AQA", "OCR"])
-    r.add_argument("--control", action="store_true", help="positive control: the row's paraphrase is the only claim")
+    r.add_argument("--control", action="store_true",
+                   help="positive control: the claims are the row's own paraphrase, or its required facts")
+    r.add_argument("--facts-only", action="store_true", help="only rows that have pinned required facts")
+    r.add_argument("--drop-one", action="store_true",
+                   help="with --control --facts-only: leave one fact out of the claims; the judge must miss exactly it")
     r.add_argument("--jobs", type=int, default=6)
     r.add_argument("--mix-models", action="store_true", help="allow a file to hold verdicts by several models")
     r.set_defaults(func=cmd_run)

@@ -7,6 +7,11 @@ is a statement in the default Lean build, and (c) the saved judge verdict
 read-backs the judge saw. A verdict whose input has since changed is stale and does not count;
 rerun `judge.py run` to refresh it. No model is called here.
 
+A heading row (its paraphrase names a topic and does not state the biology; `facts.py`) is judged
+against its pinned required facts in `data/alevel/required_facts.tsv` when it has them, and counts
+as whole only when every fact is stated. Heading rows with no pinned facts yet are judged as plain
+rows, where the judge supplies the expected content itself; the count of those is printed.
+
 Knowledge rows are `fact`, `process` and `quantity`. Dan has not yet decided whether skills and
 maths rows join the denominator, so they are printed separately, with all AQA rows and with OCR A
 (a check we do not tune to).
@@ -23,6 +28,7 @@ import pathlib
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import facts
 import judge
 
 VERDICTS_TSV = judge.JUDGE_DIR / "verdicts.tsv"
@@ -55,7 +61,18 @@ def counts(verdicts_path: pathlib.Path = VERDICTS_TSV) -> dict[str, dict]:
         out[name] = {"rows": len(sel), **{o: c[o] for o in OUTCOMES}}
         out[name]["share"] = c["whole"] / len(sel) if sel else 0.0
     models = sorted({v["model"] for v in verdicts.values()})
-    out["_meta"] = {"verdicts": str(verdicts_path.relative_to(judge.ROOT)), "judge_models": models}
+    head = facts.summary("AQA")
+    pinned = [r for r in rows if r.facts and outcome(r, verdicts) in ("whole", "part", "none")]
+    out["_meta"] = {
+        "verdicts": str(verdicts_path.relative_to(judge.ROOT)),
+        "judge_models": models,
+        "heading_rows": sum(s["headings"] for s in head.values()),
+        "heading_rows_pinned": sum(s["pinned"] for s in head.values()),
+        "required_facts": sum(s["facts"] for s in head.values()),
+        "pinned_rows_judged": len(pinned),
+        "facts_judged": sum(len(r.facts) for r in pinned),
+        "facts_stated": sum(len([f for f in (verdicts[r.key].get("facts_stated") or "").split(";") if f]) for r in pinned),
+    }
     return out
 
 
@@ -74,6 +91,12 @@ def main(argv: list[str] | None = None) -> None:
         f"are said whole by their compiled Lean claims, read back in English."
     )
     print(f"Judge: {', '.join(meta['judge_models']) or 'none'} ({meta['verdicts']}).")
+    print(
+        f"Heading rows: {meta['heading_rows']} of {g1['rows']} name a topic without stating it; "
+        f"{meta['heading_rows_pinned']} have pinned required facts ({meta['required_facts']} facts). "
+        f"Of the {meta['pinned_rows_judged']} pinned rows with claims, {meta['facts_stated']} of "
+        f"{meta['facts_judged']} facts are stated."
+    )
     print()
     print("whole: the read-back says the whole row; part: some of it; none: none of it;")
     print("no claims: no claim is mapped to the row, or a mapped claim does not compile;")
