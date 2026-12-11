@@ -39,7 +39,6 @@ script prints them yet (tasks G1.2, G3.2, C5).
 
 - **G1.1** A-level specification as data. Carbon (gemini-4-carbon), delegated thread, started 2026-12-11 21:51 UTC.
 - **G2.1** The five immunology lists as data. Opus 5.5, delegated worktree, started 2026-12-11 22:55 UTC.
-- **G3.1** Disease lists and checklists as data. Neon (gemini-4-neon), delegated worktree, started 2026-12-11 22:55 UTC.
 - **C4** Evidence-code table. Opus 5.5 (personal), delegated worktree, started 2026-12-11 22:55 UTC.
   Rule 4 answer: import the GO-to-ECO mapping file the ECO project publishes (gaf-eco-mapping) instead of mapping by hand.
 
@@ -157,6 +156,10 @@ Any time:
 
 ## Done (last 7 days)
 
+- 2026-12-11 pull request 11 (G3.1, Neon): `data/diseases/`, 10 large and 100 small diseases with MONDO ids;
+  four imported checklists per large disease. Treatments and steps 10 of 10; symptoms 7 of 10 (HPO
+  lacks asthma, MS, TB); genes 4 of 10 (Mendelian sources only). Gaps go to G3.1b. Two mis-cited
+  ChEMBL rows excluded. G3.2 is now unblocked.
 - 2026-12-11 **S2.** [Surveyed 18 sources](docs/research/sources-2026-12.md). SIGNOR and HPO offer the quickest PMID-backed imports.
 - 2026-12-11 S1 (Fable, straight to main): `docs/plan-2026-12-goals.md`. One library counted three
   ways; import names and curated facts, spend agents on causal links and checked quotes; measures
