@@ -41,12 +41,11 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | id | goal | measure | now |
 |---|---|---|---|
 | G1 | Formalise 90 percent of A-level biology in Lean | share of AQA 7402 knowledge rows (`data/alevel/spec.tsv`) whose claims all compile and, read back in English, say the whole row. OCR A and 200 mark-scheme points are checks we do not tune to | 63.8 percent: 192 of 301 AQA knowledge rows said whole by their compiled claims read back in English; 63 in part, 14 not at all, 32 with no claim (`scripts/coverage/g1.py`, Haiku judge, each row the vote of 3 draws since G1.12f; the 16 rows whose draws split on whole take one Opus draw since G1.12h, `docs/g1-judge.md`). Every plain row of 3.2 to 3.8 is whole, and 40 of 41 of 3.1 (3.1.4.2-6, history of ideas, has no claim); 1,575 claims on 944 terms, 565 local, no claim has evidence yet. Of the 109 rows not whole, 108 are topic headings: 100 in 3.2 to 3.8 wait for required facts (G1.13b to h, Dan's call), 8 are 3.1's pinned rows (63 of 73 facts stated). Before G1.4: 0.3 percent |
-| G2 | Capture 90 percent of human immunology, with evidence, in a formal model | the lowest of five shares, each stated in Lean with a paper: immune cells (CL, 576), processes (GO, 662), genes (GO annotation, 1,364), reactions (Reactome, 1,917), inborn errors (IUIS, 559); lists in `data/immunology/` | 17.4 percent, set by cells: cells 100 of 576 (17.4; 87 without mouse evidence), processes 258 of 662 (39.0), genes 1,364 of 1,364 (by construction), reactions 1,894 of 1,917 (98.8; 505 in full), inborn errors 466 of 559 (83.4). PRs 29 to 35, 39, 43, 48, 49, 51, 52, 54, 55, 57, 66, 71, 72, 78, 83 and 86 |
+| G2 | Capture 90 percent of human immunology, with evidence, in a formal model | the lowest of five shares, each stated in Lean with a paper: immune cells (CL, 576), processes (GO, 662), genes (GO annotation, 1,364), reactions (Reactome, 1,917), inborn errors (IUIS, 559); lists in `data/immunology/` | 18.4 percent, set by cells: cells 106 of 576 (18.4; 89 without mouse evidence), processes 258 of 662 (39.0), genes 1,364 of 1,364 (by construction), reactions 1,894 of 1,917 (98.8; 505 in full), inborn errors 466 of 559 (83.4). PRs 29 to 35, 39, 43, 48, 49, 51, 52, 54, 55, 57, 66, 71, 72, 78, 83, 84 and 86 |
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 0 of 100 small. Parkinson's lowest share 15.3 percent (symptoms, 19 of 124; 15 before G3.13c, G3.13d joined none; ceiling 83 while the checklist keeps 41 non-Parkinson's signs of atypical subtypes); steps 15.8, treatments 62.1, genes 73.3 percent. Rheumatoid arthritis (second model, DisMech skeleton): lowest 0 percent (genes 0 of 72, treatments 0 of 55); symptoms 3 of 45 (6.7), steps 3 of 16 (18.8) after G3.10b. Small: 21 have checklists (13 complete, G3.12b), none a model yet |
 
 ## In progress
 
-- G2.16b checked lineage quotes for the 33 cells: Opus, delegated thread, 2026-12-12 16:42 UTC.
 - G3.8c RA genes and treatments: Opus, delegated thread, 2026-12-12 18:53 UTC.
 - G3.12d first small disease models (aHUS, sickle cell, hemophilia A): Opus, delegated thread, 2026-12-12 21:3x UTC.
 - G1.12j claims for what Opus finds missing on the 9 margin rows: Opus, delegated thread, 2026-12-12 21:5x UTC.
@@ -130,13 +129,15 @@ Days 1 to 3:
   data show the step?
 - **G2.9i Three remaining ambiguous rows** (from G2.9g and G2.13c). POLR3A and SH2B3 fit no available candidate
   by inheritance. TRAF3 awaits the OMIM override decision under Blocked on Dan.
-- **G2.16b Checked quotes for the 33 cells' lineage (and markers)** (code; after G2.16; still needed after G2.16c,
-  PR 72). 33 cells now have all three but no paper on their lineage (`import_cl.py` prints them): G2.16's 18, plus 7
-  that HuBMAP gave their first marker (B cell, monocyte, regulatory T cell, leukocyte, ...) and 8 from later function
-  imports. HuBMAP closed none: 13 of the 33 already have a cited marker (`hubmap_markers` in `cells_stated.tsv`), so
-  they need only one is_a statement. Adapt the G3.5 search and checker (`scripts/evidence/link_evidence.py`, built
-  for causal links) to one is_a and, for the other 20, one marker statement per cell; a sound quote is a paper for that
-  statement. Skip if Dan allows the parent or child stand-in below.
+- **G2.16d The 27 cells G2.16b left out** (bulk; from G2.16b, PR 84). Cells with CL lineage, a marker and a function
+  but no definition paper, still out of the share: 14 lack only a lineage quote (neutrophil, monocyte, B cell,
+  regulatory T cell, CD4-positive alpha-beta T cell, ...), 3 only a marker quote, 6 both, 4 also a function with a
+  paper (`import_cl.py` prints them; `data/evidence/immune_cells/summary.json` has each statement's papers and quotes).
+  Papers rarely say "a neutrophil is a granulocyte": they assume it. Step out first: review articles do say it; try
+  queries aimed at reviews (`PUB_TYPE:review`) and `--max-papers 48` on the 20 is_a statements (cached papers cost
+  nothing), Haiku then Opus as in G2.16b. Opus kept 40 of Haiku's 91 sound quotes, so keep the recheck. Up to 27 cells.
+- **G2.7 note from G2.16b:** sample the 37 confirmed quotes in `data/immunology/cell_quotes.tsv`. 19 are about mouse
+  cells, 13 name no species; several state the cell's lineage only through a list of subsets ("divided into DN1 to DN4").
 - **G2.17h Papers for the functions of the 12 cells HuBMAP gave their first marker** (step out first; from G2.17g).
   Centroblast, centrocyte, T follicular regulatory cell, monocytoid B cell, thymic medullary and cortical macrophages,
   immature NK T cell, 5 thymocyte stages: none of their CL definitions states a function, and GO, GO-CAM and MGI give
@@ -144,7 +145,8 @@ Days 1 to 3:
   suppression of the germinal centre response (T follicular regulatory cell), phagocytosis of apoptotic thymocytes
   (thymic macrophages). The 5 thymocyte stages have only development (beta selection), so they wait on G2.17f. Ask
   Dan first about the parent stand-in (G2.17e): T follicular regulatory cell would take regulatory T cell's function.
-  Otherwise adapt G2.16b's search and checker to one `capable_of` statement per cell. Up to 7 cells.
+  Otherwise use `link_evidence.py`'s cell mode (G2.16b): one `function` statement per cell, built as
+  `scripts/immunology/cell_quotes.py` does. Up to 7 cells.
 - **G2.17j T1 B cell and tonsil centroblast** (decision; from G2.17d). T1 B cell's papers call the cells "recent bone
   marrow emigrants", which Haiku and Opus read as origin, not migration as a function: no sound quote in 24 papers.
   Tonsil centroblast's 3 Haiku-sound quotes are about centroblasts or dark-zone B cells in general; Opus rejected all
@@ -381,7 +383,7 @@ Any time:
   alpha-beta T cell, ...). Their own CL definitions cite only textbooks, GO curators or web pages. The paper of an is_a parent's definition
   would cover 5 of them, a child's 10, either 14 (share 69 to up to 83 of 576). Recommendation: no. A child's paper
   defines the child, and a parent's paper does not mention the cell, so neither says the statement. Try checked
-  quotes first (G2.16b).
+  quotes first (G2.16b). G2.16b (PR 84) closed 6 of the 33 such cells with checked quotes; 27 remain (G2.16d).
 
 - **Do functions inherited down is_a count for the cells share (from G2.14)?** In CL's reading ("every cell of the
   type is capable of"), `capable_of` passes down is_a, and all 173 cells that have a definition paper and a marker
@@ -470,6 +472,12 @@ Any time:
 
 ## Done (last 7 days)
 
+- 2026-12-12 pull request 84 (G2.16b, Opus 5.5): checked quotes for the cells with no definition paper. **Cells share
+  100 to 106 of 576 (18.4 percent; 87 to 89 without mouse evidence); G2 moves with it.** `link_evidence.py` gained a
+  cell mode (is_a, marker, function; the checker names the CL object and the species). 58 statements on 33 cells,
+  seeded with 299 papers already here (7 of 37 confirmed quotes came from them), then Europe PMC: 277 quotes, Haiku
+  91 sound, Opus kept 40, 3 more rejected in review; 37 count (19 mouse, 13 no species, 4 human). The 6: dendritic
+  cell, gamma-delta T cell, alveolar macrophage, DN3 and double-positive thymocytes, CD11b-positive dendritic cell.
 - 2026-12-12 pull request 88 (G1.12h and G1.12i, Opus 5.5): Opus settles the judge's margin rows. **G1 199 to 192 of 301
   (66.1 to 63.8 percent).** The 16 AQA rows whose 3 Haiku draws split on whole take one Opus draw (`judge.py
   --tiebreak`, default opus; `--rows` added). Picked over 5 draws on a 6-row trial: 5 Haiku draws stayed split on all 6

@@ -1,0 +1,4 @@
+link	pmid	reason	by
+CL_0002467-isa	22039302	names CD11b+ Gr1-high cells but does not say they are myeloid suppressor cells	Opus 5.5 (G2.16b orchestrator, spot check of the 38)
+CL_0000583-isa	43086401	about fetal-derived alveolar macrophages, a narrower population than alveolar macrophages	Codex review on PR 84
+CL_0000927-function	40387952	says CD4+ NKT cells, the whole NKT population, not type I (invariant) NKT cells	CodeRabbit review on PR 84
