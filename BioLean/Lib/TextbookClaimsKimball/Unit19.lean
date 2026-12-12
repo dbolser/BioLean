@@ -176,24 +176,12 @@ def kimball_19_2A_s157_2 : Statement where
   text := "Borrelia burgdorferi causes Lyme disease"
   claim := .rel ⟨.ro, 3302, false⟩ e_NCBITaxon_139 e_MONDO_0019632
   evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.02%3A_Microbes/19.2A%3A_Bacteria sentence 157: Borrelia burgdorferi is transmitted to humans through the bite of a deer tick causing Lyme disease (over 30,000 cases — the largest number up to then — were reported in the U.S. in 2009)." }]
-/-- Untreated chlamydia infections in females are a major cause of pelvic inflammatory disease [weakening; not expressed: quantity] -/
-def kimball_19_2A_s164_3 : Statement where
-  id := "kimball-19.2A-s164-3"
-  text := "Untreated chlamydia infections in females are a major cause of pelvic inflammatory disease [weakening; not expressed: quantity]"
-  claim := .rel ⟨.ro, 3302, false⟩ (e_NCBITaxon_810.inCtx { condition := some (.organism e_PATO_0000383) }) e_MONDO_0000922
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.02%3A_Microbes/19.2A%3A_Bacteria sentence 164: It is easily cured if diagnosed, but many infections remain untreated and, in females, are a major cause of pelvic inflammatory disease." }]
 /-- Pelvic inflammatory disease often results in infertility [weakening; not expressed: quantity] -/
 def kimball_19_2A_s165_2 : Statement where
   id := "kimball-19.2A-s165-2"
   text := "Pelvic inflammatory disease often results in infertility [weakening; not expressed: quantity]"
   claim := .quant .some (.effect e_MONDO_0000922 .pos (.phenotype e_HP_0000789))
   evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.02%3A_Microbes/19.2A%3A_Bacteria sentence 165: This causes scarring of the uterus and fallopian tubes and often results in infertility." }]
-/-- Chlamydia in newborns causes serious eye disease and pneumonia [weakening; not expressed: compound_sentence] -/
-def kimball_19_2A_s166_2 : Statement where
-  id := "kimball-19.2A-s166-2"
-  text := "Chlamydia in newborns causes serious eye disease and pneumonia [weakening; not expressed: compound_sentence]"
-  claim := .effect e_NCBITaxon_810 .pos (.disease e_MONDO_0005249)
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.02%3A_Microbes/19.2A%3A_Bacteria sentence 166: Mothers can pass the infection on to their newborn babies causing serious eye disease and pneumonia." }]
 /-- Chlamydia psittaci can infect human contacts of birds, causing psittacosis -/
 def kimball_19_2A_s168_2 : Statement where
   id := "kimball-19.2A-s168-2"
@@ -206,18 +194,6 @@ def kimball_19_2C_s3_1 : Statement where
   text := "Cyanide is lethal to bacteria."
   claim := .effect e_CHEBI_17514 .neg (.amount e_NCBITaxon_2)
   evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.02%3A_Microbes/19.2C%3A_Antibiotics sentence 3: There are many chemicals that are lethal to bacteria - cyanide does a good job — but they cannot be used to cure infections because they are lethal to the host as well." }]
-/-- Colonies of Penicillium notatum inhibit bacterial growth on agar in a culture dish. -/
-def kimball_19_2C_s10_1 : Statement where
-  id := "kimball-19.2C-s10-1"
-  text := "Colonies of Penicillium notatum inhibit bacterial growth on agar in a culture dish."
-  claim := .effect e_NCBITaxon_5076 .neg (.amount e_NCBITaxon_2)
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.02%3A_Microbes/19.2C%3A_Antibiotics sentence 10: The photo (courtesy of Merck & Co., Inc.) shows how the growth of bacteria on the agar in a culture dish has been inhibited by the three circular colonies of the fungus Penicillium notatum." }]
-/-- Penicillin inhibits bacterial growth. -/
-def kimball_19_2C_s11_1 : Statement where
-  id := "kimball-19.2C-s11-1"
-  text := "Penicillin inhibits bacterial growth."
-  claim := .effect e_CHEBI_17334 .neg (.amount e_NCBITaxon_2)
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.02%3A_Microbes/19.2C%3A_Antibiotics sentence 11: The antibiotic penicillin, diffusing outward from the colonies, is responsible for this effect." }]
 /-- Beta-lactams interfere with bacterial cell wall synthesis. -/
 def kimball_19_2C_s27_6 : Statement where
   id := "kimball-19.2C-s27-6"
@@ -302,18 +278,6 @@ def kimball_19_3A_s12_3 : Statement where
   text := "HIV-1 causes AIDS."
   claim := .rel ⟨.ro, 3302, false⟩ e_NCBITaxon_11676 e_MONDO_0012268
   evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.03%3A_Viruses/19.3A%3A_Viruses sentence 12: Example: HIV-1, the cause of AIDS, binds to the chemokine receptor CCR5 found on human lymphocytes and macrophages." }]
-/-- Varicella-zoster causes chickenpox on first infection. [weakening; not expressed: sequence_or_ordering] -/
-def kimball_19_3A_s25_2 : Statement where
-  id := "kimball-19.3A-s25-2"
-  text := "Varicella-zoster causes chickenpox on first infection. [weakening; not expressed: sequence_or_ordering]"
-  claim := .rel ⟨.ro, 3302, false⟩ e_NCBITaxon_10335 e_MONDO_0005700
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.03%3A_Viruses/19.3A%3A_Viruses sentence 25: vaccinia (used to immunize against smallpox until the disease was eliminated from the planet) varicella-zoster (causes chicken pox the first time; shingles the second); herpesviruses; herpes simplex viruses; HSV-1 - usually infects the trigeminal nerves periodically causing \"cold sores\" on the lips and face; HSV-2 - usually infects the genitals; KSHV; causes Kaposi's sarcoma in AIDS patients and other people with suppressed immune systems." }]
-/-- Varicella-zoster causes shingles on second infection. [weakening; not expressed: sequence_or_ordering] -/
-def kimball_19_3A_s25_3 : Statement where
-  id := "kimball-19.3A-s25-3"
-  text := "Varicella-zoster causes shingles on second infection. [weakening; not expressed: sequence_or_ordering]"
-  claim := .rel ⟨.ro, 3302, false⟩ e_NCBITaxon_10335 e_MONDO_0005609
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.03%3A_Viruses/19.3A%3A_Viruses sentence 25: vaccinia (used to immunize against smallpox until the disease was eliminated from the planet) varicella-zoster (causes chicken pox the first time; shingles the second); herpesviruses; herpes simplex viruses; HSV-1 - usually infects the trigeminal nerves periodically causing \"cold sores\" on the lips and face; HSV-2 - usually infects the genitals; KSHV; causes Kaposi's sarcoma in AIDS patients and other people with suppressed immune systems." }]
 /-- HSV-1 usually infects the trigeminal nerves. [weakening; not expressed: other] -/
 def kimball_19_3A_s25_5 : Statement where
   id := "kimball-19.3A-s25-5"
@@ -362,24 +326,6 @@ def kimball_19_3A_s44_2 : Statement where
   text := "HIV-1 and HIV-2 cause AIDS."
   claim := .rel ⟨.ro, 3302, false⟩ e_NCBITaxon_11709 e_MONDO_0012268
   evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.03%3A_Viruses/19.3A%3A_Viruses sentence 44: The Rous sarcoma virus (RSV); HIV-1 and HIV-2, that cause AIDS; HTLV-1 and HTLV-2." }]
-/-- Latent EBV infection of B cells predisposes a person to lymphoma. [weakening; not expressed: other] -/
-def kimball_19_3A_s70_3 : Statement where
-  id := "kimball-19.3A-s70-3"
-  text := "Latent EBV infection of B cells predisposes a person to lymphoma. [weakening; not expressed: other]"
-  claim := .effect (e_NCBITaxon_10376.inCtx { cellType := e_CL_0000236 }) .pos (.disease e_MONDO_0005062)
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.03%3A_Viruses/19.3A%3A_Viruses sentence 70: In these cases, the word fulfills both of its biological meanings: \"transformed\" by the incorporation of new DNA; \"transformed\" as it becomes cancerous.; lytic infections of plasma cells by the Epstein-Barr virus (EBV) occur in mononucleosis; latent infections of B cells by EBV predispose the person to lymphoma.; lytic infections by human papilloma virus (HPV) cause genital warts; latent infections by some strains of HPV lead to cervical cancer.; while most CD4+ T cells infected by the retrovirus HIV-1 are killed (causing AIDS), HIV-1 integrates as a provirus into the DNA of a few memory CD4+ T cells where it can persist for years with the potential of creating active disease in the future." }]
-/-- Lytic human papillomavirus infection causes genital warts. [weakening; not expressed: other] -/
-def kimball_19_3A_s70_4 : Statement where
-  id := "kimball-19.3A-s70-4"
-  text := "Lytic human papillomavirus infection causes genital warts. [weakening; not expressed: other]"
-  claim := .effect e_NCBITaxon_10566 .pos (.phenotype e_HP_0032301)
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.03%3A_Viruses/19.3A%3A_Viruses sentence 70: In these cases, the word fulfills both of its biological meanings: \"transformed\" by the incorporation of new DNA; \"transformed\" as it becomes cancerous.; lytic infections of plasma cells by the Epstein-Barr virus (EBV) occur in mononucleosis; latent infections of B cells by EBV predispose the person to lymphoma.; lytic infections by human papilloma virus (HPV) cause genital warts; latent infections by some strains of HPV lead to cervical cancer.; while most CD4+ T cells infected by the retrovirus HIV-1 are killed (causing AIDS), HIV-1 integrates as a provirus into the DNA of a few memory CD4+ T cells where it can persist for years with the potential of creating active disease in the future." }]
-/-- Latent infection by some HPV strains leads to cervical cancer. [weakening; not expressed: other] -/
-def kimball_19_3A_s70_5 : Statement where
-  id := "kimball-19.3A-s70-5"
-  text := "Latent infection by some HPV strains leads to cervical cancer. [weakening; not expressed: other]"
-  claim := .quant .some (.effect e_NCBITaxon_10566 .pos (.disease e_MONDO_0002974))
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.03%3A_Viruses/19.3A%3A_Viruses sentence 70: In these cases, the word fulfills both of its biological meanings: \"transformed\" by the incorporation of new DNA; \"transformed\" as it becomes cancerous.; lytic infections of plasma cells by the Epstein-Barr virus (EBV) occur in mononucleosis; latent infections of B cells by EBV predispose the person to lymphoma.; lytic infections by human papilloma virus (HPV) cause genital warts; latent infections by some strains of HPV lead to cervical cancer.; while most CD4+ T cells infected by the retrovirus HIV-1 are killed (causing AIDS), HIV-1 integrates as a provirus into the DNA of a few memory CD4+ T cells where it can persist for years with the potential of creating active disease in the future." }]
 /-- HIV-1 kills most infected CD4+ T cells, causing AIDS. [weakening; not expressed: compound_sentence] -/
 def kimball_19_3A_s70_9 : Statement where
   id := "kimball-19.3A-s70-9"

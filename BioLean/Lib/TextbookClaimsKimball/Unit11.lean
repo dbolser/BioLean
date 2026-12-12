@@ -26,12 +26,6 @@ def kimball_11_3_s39_2 : Statement where
   text := "IL-2 stimulates T cells to proliferate."
   claim := .effect e_PR_000001379 .pos (.process (e_GO_0042098.inCtx { cellType := e_CL_0000084 }))
   evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.03%3A_Gene_Therapy_-_Methods_and_Prospects sentence 39: The T cells were: placed in tissue culture; stimulated to proliferate (by treating them with the lymphokine, Interleukin 2 (IL-2); infected with the retroviral vector; returned, in a series of treatments, to the child The children developed improved immune function but the injections had to be repeated because T cells live for only 6–12 months in the blood." }]
-/-- Synthetic insulin brought blood glucose back down to normal levels. -/
-def kimball_11_4_s25_2 : Statement where
-  id := "kimball-11.4-s25-2"
-  text := "Synthetic insulin brought blood glucose back down to normal levels."
-  claim := .effect e_CHEBI_749524 .neg (.amount (e_CHEBI_17234.inCtx { anatomy := e_UBERON_0000178 }))
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.04%3A_Recent_Advances_in_Gene_Therapy sentence 25: When given glucose, they proceeded to synthesize the synthetic insulin which then brought their blood glucose back down to normal levels." }]
 /-- Herpes simplex virus causes cold sores. -/
 def kimball_11_6_s52_3 : Statement where
   id := "kimball-11.6-s52-3"

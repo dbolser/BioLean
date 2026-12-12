@@ -252,7 +252,7 @@ round-2 fields and a Lean pass are next (board).
 
 ## G1.11b: the `now` and `with_context` claims to Lean (2026-12-12, Opus 5.5)
 
-**171 of the 1,944 claims compile** (117 of 908 `now`, 54 of 1,036 `with_context`), in
+**161 of the 1,944 claims compile** (115 of 908 `now`, 46 of 1,036 `with_context`), in
 `BioLean/Lib/TextbookClaimsKimball/` (one module per unit, at most 66 statements; a default build target).
 The bulk run's bins said 1,944 "fit the core", but its records had no CURIEs and no subject, sign or target;
 grounding, not the logic, is what stops the rest. Pipeline (`scripts/textbook/kimball_lean.py`):
@@ -283,23 +283,27 @@ grounding, not the logic, is what stops the rest. Pipeline (`scripts/textbook/ki
    lifespan", Prx1 "increases forelimb", cholera bacteria "decrease salt", omega-3 with its "some studies suggest"
    dropped, and "DNA has part uracil"). The script calls Opus for this; the `claude` CLI login had expired, so this
    run was done by hand by the agent and is marked so in `data/textbook/kimball/lean/check.tsv`.
-7. CodeRabbit's review of PR 41 found 10 more that say more than their sentence, all where the core has no form
+7. CodeRabbit's review of PR 41 found 20 more that say more than their sentence, all where the core has no form
    for what the sentence says: gene expression or transcription read as the protein's amount (AP1 twice, FT
-   twice), inhibition of a chemical read as less of it (ABA and gibberellic acid, twice), efflux read as less
-   tetracycline with no compartment, every dsRNA for an mRNA-antisense duplex, carbohydrate for glycoproteins'
-   carbohydrate, and far-red light without the night interruption it follows. Marked unsound in `check.tsv` (by
+   twice), inhibition read as less of the thing (ABA and gibberellic acid twice, penicillin and bacterial growth
+   twice), efflux read as less tetracycline with no compartment, an infection's state or history dropped (latent
+   or lytic EBV and HPV, three; chickenpox on first and shingles on second infection; untreated chlamydia; newborns'
+   pneumonia), every dsRNA for an mRNA-antisense duplex, carbohydrate for glycoproteins' carbohydrate, an engineered
+   insulin analogue for human insulin, and far-red light without the night interruption it follows. Unit 19
+   (microbes and disease) had 11 of the 20: its sentences carry conditions the round-3 fields drop. Marked unsound in `check.tsv` (by
    hand) and left out. One "most" that quantified ATP's activities, not the cases, was dropped from the record. A
    rejection now holds only for the record it was made on (`record_sha256`), so a corrected record is emitted and
-   checked again; `check` fails if a batch leaves a statement without a verdict.
+   checked again; `check` fails if a batch leaves a statement without a verdict, or if the Lean on disk is not
+   what the current records give (run `emit` and build first).
 
 Why the other 1,763 were dropped: 1,509 have a thing no term fits (plant anatomy, which needs PO; soils, food
 chains and habitats, ENVO; genes and loci, SO; lab apparatus; hydrogen bonds and electronegativity); 90 "other";
 41 need a context the fields cannot hold (11 with no statement, 30 with one); 21 no sign; 21 a process description;
 14 a quantity; 24 orderings, compound sentences, necessity, disjunctions or definitions; 3 label mismatches; then the
 round-3 reader dropped 15 effects whose target did not fit the object's kind and 4 disjunctions; Lean rejected 1;
-review left out 12; the read-back check 8; CodeRabbit's review 10.
+review left out 12; the read-back check 8; CodeRabbit's review 20.
 
-**Signed effects in the `now` claims** (PR 37 review; counted at 189 statements, before the last 18 cuts): of 908 `now` claims, 128 compile: 64 effects with a sign,
+**Signed effects in the `now` claims** (PR 37 review; counted at 189 statements, before the last 28 cuts): of 908 `now` claims, 128 compile: 64 effects with a sign,
 53 relations and 11 quantified statements. 16 `now` claims state an effect with no direction ("regulates",
 "affects"): dropped as `no_sign`. 35 of the 53 relations are "X causes disease Y", stated as RO's "causes or
 contributes to condition", which has no sign; that is the honest form. 10 are "interacts with".
