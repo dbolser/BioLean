@@ -9,7 +9,7 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
   prunes, states 63 (86.3). Opus as judge is stricter: 59 and 56. The trial cost $4.40.
 - The models miss different facts: two lists together state 70 of 73. My own check counts 4 of the
   merged list's 9 misses as real and 5 as close calls on exact detail.
-- Model facts are about 1.3 times as long (23 to 24 words against 18) and pack two or three
+- Model facts are about 1.3 times as long (about 23 words against 18) and pack two or three
   statements into one fact to stay under the cap. The hand-written list states only 41 percent of
   the merged facts. Fat facts also make a row harder to state whole in Lean. Next: atomic facts and
   a cap that follows the row (`docs/g1-judge.md`).

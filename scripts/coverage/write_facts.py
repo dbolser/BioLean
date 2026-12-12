@@ -201,6 +201,7 @@ def cmd_write(args: argparse.Namespace) -> None:
     rows = section_rows(args.section, args.board)
     if args.only:
         rows = [r for r in rows if r["spec_id"] in set(args.only)]
+    judge.board_wording()  # fail before any paid call if facts cannot be checked for copied wording
     system, version = WRITE_SYSTEM_PROMPT, WRITE_PROMPT_VERSION
     if args.examples:  # every pinned row not being written is an example; never the row itself
         pinned = facts_mod.load_facts(pathlib.Path(args.examples).resolve())
@@ -242,6 +243,7 @@ def cmd_prune(args: argparse.Namespace) -> None:
     if any(set(d) != set(keys) for d in drafts):
         sys.exit("the drafts cover different rows")
     system, version = (PRUNE_SYSTEM_PROMPT, PRUNE_PROMPT_VERSION) if len(drafts) == 1 else (MERGE_SYSTEM_PROMPT, MERGE_PROMPT_VERSION)
+    judge.board_wording()  # fail before any paid call if facts cannot be checked for copied wording
     spec = {(r["board"], r["spec_id"]): r for r in read_tsv(facts_mod.SPEC_TSV)}
     notes: list[dict[str, str]] = []
 
@@ -274,14 +276,14 @@ def cmd_score(args: argparse.Namespace) -> None:
     draft = load_draft(pathlib.Path(args.draft))
     pinned = facts_mod.load_facts()
     spec = {(r["board"], r["spec_id"]): r for r in read_tsv(facts_mod.SPEC_TSV)}
+    if missing := [k for k in draft if k not in pinned]:
+        print(f"no pinned facts to score against for {len(missing)} rows: {missing}", file=sys.stderr)
     if args.reverse:  # the draft's facts become the required facts, the pinned facts the claims
         draft, pinned = (
             {k: [{"fact": f} for _, f in pinned[k]] for k in draft if k in pinned},
             {k: tuple((d["fact_id"], d["fact"]) for d in v) for k, v in draft.items()},
         )
     keys = [k for k in draft if k in pinned]
-    if missing := [k for k in draft if k not in pinned]:
-        print(f"no pinned facts to score against for {len(missing)} rows: {missing}", file=sys.stderr)
     judge.board_wording()  # fail before any paid call if reasons cannot be checked
 
     def one(key: tuple[str, str]) -> dict[str, str]:

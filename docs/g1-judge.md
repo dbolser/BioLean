@@ -219,7 +219,7 @@ is kept in `data/alevel/trials/`, and `tests/test_write_facts.py` pins the numbe
 | with half of 3.1 as examples ("xfold"): Sonnet writes | 88 | 9 | 56 (76.7 percent) | $0.25 |
 | xfold: Opus writes | 88 | 8 | 60 (82.2 percent) | $0.54 |
 | xfold: Sonnet writes, Opus prunes | 89 | 9 | 59 (80.8 percent) | $0.77 |
-| xfold: Sonnet and Opus write, Opus merges | 85 | 8 | **65 (89.0 percent)** | $1.33 |
+| xfold: Sonnet and Opus write, Opus merges | 85 | 8 | **65 (89.0 percent)** | $1.34 |
 
 "xfold" is the planned condition for sections 3.2 to 3.8, where the writer sees a section already
 pinned as its example of grain. To keep 3.1 blind, it was split by topic: the 3.1.4 rows were
@@ -240,8 +240,8 @@ with every mark but one, which was lenient ("barrier to water-soluble substances
 molecules").
 
 **Why: the model facts are fatter.** The models stay under the cap of 8 a row by packing two or
-three statements into one fact. Their facts average 23 to 24 words; the hand-written facts average
-18 words. Each list totals about 2,000 words, against 1,300 for the hand-written list. Turned the
+three statements into one fact. Their facts average about 23 words (22.6 to 24.5); the hand-written
+facts average 18 words. Some break the 30-word limit: 9 of Sonnet's blind facts, 5 of its xfold facts. Each list totals about 2,000 words, against 1,300 for the hand-written list. Turned the
 other way round, the hand-written list states only 35 of the 86 merged facts (41 percent; Haiku,
 `3.1-merged-opus-reverse-haiku.tsv`), because each model fact carries extra detail. This matters
 beyond the trial: G1 counts a row only when every fact is stated in Lean, and every extra clause is
