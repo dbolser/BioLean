@@ -103,6 +103,11 @@ Days 1 to 3:
   dendritic cell, alpha-beta T cell and 14 others have all three but no paper (`import_cl.py` prints them). Adapt the
   G3.5 search and checker (`scripts/evidence/link_evidence.py`, built for causal links) to one is_a and one marker statement per cell; a
   sound quote is a paper for that statement. Up to 18 cells. Skip if Dan allows the parent or child stand-in below.
+- **G2.16c HuBMAP ASCT+B tables as the paper for cell markers** (code, small; step out for G2.16b and G2.17e,
+  coordinator rule 4, 2026-12-12 14:0x UTC). HuBMAP's ASCT+B tables (CC BY 4.0, `hubmapconsortium.github.io/ccf-asct-reporter`,
+  blood, lymph node, spleen, thymus, bone marrow) give each cell type its CL id, marker genes (HGNC) and the DOIs that
+  support them. Count how many of the 576 immune cells, and of G2.16b's 18, gain a cited marker; CellMarker was set
+  aside for its licence (PR 39), these are not. Do this before G2.16b's search.
 - **G2.17d Papers for the 11 functions the definitions state but their cited abstracts do not show** (bulk, small;
   from G2.17b, PR 52). Plasmablast and splenic marginal zone macrophage (no cited abstract says it), mature
   conventional dendritic cell, natural and CD8 CD25 regulatory T cells, tonsil centroblast, transitional and T1 B cells,
