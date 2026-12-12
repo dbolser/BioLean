@@ -16,13 +16,13 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
 - **Each statement cites the row's own reference, never the table's general publications:** `cell expresses gene`
   (RO:0002292, HGNC gene), ECO:0000304, one evidence item per paper and table, noting whether the table lists it as a
   protein or RNA marker and the paper's species. 932 statements on 74 cells, 95 papers; 30 of the 74 had no CL marker.
-  Species by PubMed MeSH, per evidence item: human 1,654, human and mouse (or rat) 304, mouse or rat only 78, not given
+  Species by PubMed MeSH, per evidence item: human 1,654, human with mouse or rat 304, mouse or rat only 78, not given
   130 (no MeSH yet). The papers are cited for the row; that each shows the marker is G2.7's check.
 - **DOI-only references do not count.** 140 of 149 references have a PubMed record (131 of 138 DOIs, all PMIDs and
   PMCIDs). The 7 other DOIs are two bioRxiv preprints, an ASH meeting abstract, two books, a JCI DOI PubMed does not
   index, and a Biologia paper; with 2 ISBNs and 6 web pages they are kept in `asctb_refs.tsv` but not cited. Evidence
   keys a paper by PMID, as G2.16 did for definition refs, and most of these are not peer-reviewed papers.
-  Six malformed DOIs were repaired by rule (stray spaces, `%2f`, Elsevier PIIs without their parentheses).
+  Hand-typed links are read by rule: stray spaces, journal and PMC URLs, `%2f`, Elsevier PIIs without their parentheses.
 - **G2.16b's 18 cells: none closed.** Dendritic cell, neutrophil and precursor B cell gain a cited marker, but their
   lineage still has no paper, which the bar needs. HuBMAP's CT columns nest cell types, but the row's reference is cited
   for the markers, so they were not used as lineage. Cells with all three and no lineage paper are now 33 (7 more, which
