@@ -2,6 +2,26 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-12 (C8: shared build cache)
+- **A new worktree now builds in seconds, not about an hour.** Lake 5's local artifact cache
+  (`enableArtifactCache`, `restoreAllArtifacts` in `lakefile.toml`; `scripts/dev/lake.sh` sets them
+  for older branches too) stores every built module once, keyed by a hash of its inputs, and
+  hard-links it into any checkout with the same inputs. Module hashes do not depend on the
+  checkout's path, so the cache serves every worktree.
+- Measured through the lock: an empty worktree at main ran the whole `lake build` (3,227 jobs) in
+  4.5 seconds, compiling nothing; a one-line change to a leaf module, 3.8 seconds (1 module); no
+  change, 2.8 seconds. Before, each new worktree compiled its own copy; a full build of a fresh
+  worktree held the lock 30 to 60 minutes, and one agent waited 80 minutes in the queue.
+- What the cache cannot save: a change to a core file still recompiles everything that imports it.
+  The `Evidence.lean` change of PR 17 recompiled 72 modules in 63 minutes; `Attack2.Neurogenesis`
+  alone took 28 minutes, `Attack2.Junkdna` 17 and `Attack2.Amyloid` 15. Each such change is now
+  compiled once on the machine, not once per worktree.
+- **Peak memory of one `lean` process: 20.8 GB** (`/usr/bin/time`, during that build), not the 7 to 11
+  GB in rule 6. A second build slot is not safe on a 30 GB machine; one lock stays.
+- Copying main's `.lake/build` into a worktree also works (3,224 of 3,227 modules reused), but needs
+  main to be built and current; the cache needs neither. There is no CI in the repository, so
+  "leave the full build to CI" was not an option.
+
 ## 2026-12-12 (G2.9: inborn errors of immunity as Lean rows)
 
 - **Inborn-errors share: 176 of 559 (31.5 percent)**, up from 0: rows with a broken step and an immune symptom,

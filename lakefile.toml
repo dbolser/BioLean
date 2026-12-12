@@ -1,6 +1,10 @@
 name = "BioLean"
 version = "0.1.0"
 defaultTargets = ["BioLean", "BioLeanLib", "TextbookR2", "TextbookR3"]
+# Share built modules between checkouts (TODO.md rule 6): Lake keeps each output in
+# ~/.elan/toolchains/<toolchain>/lake/cache keyed by a hash of its inputs, and hard-links it back.
+enableArtifactCache = true
+restoreAllArtifacts = true
 
 [leanOptions]
 pp.unicode.fun = true
