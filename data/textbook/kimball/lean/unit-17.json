@@ -19673,7 +19673,7 @@
   "prompt_version": "kimball-claims-v1",
   "m3": {
    "ctor": "effect",
-   "quant": null,
+   "quant": "some",
    "subject": "NCBITaxon:2093",
    "relation": null,
    "object": "PATO:0000273",

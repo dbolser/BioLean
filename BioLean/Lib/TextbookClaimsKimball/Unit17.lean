@@ -48,7 +48,7 @@ def kimball_17_3B_s79_2 : Statement where
 def kimball_17_3B_s108_5 : Statement where
   id := "kimball-17.3B-s108-5"
   text := "The mycoplasma reduces house finch fecundity."
-  claim := .effect (e_NCBITaxon_2093.inCtx { taxon := e_NCBITaxon_30427 }) .neg (.phenotype e_PATO_0000273)
+  claim := .quant .some (.effect (e_NCBITaxon_2093.inCtx { taxon := e_NCBITaxon_30427 }) .neg (.phenotype e_PATO_0000273))
   evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/17%3A_Ecology/17.03%3A_The_Growth_of_Populations/17.3B%3A_Principles_of_Population_Growth sentence 108: The house finch, Carpodacus mexicanus, — native to western North America — is a recent immigrant to the eastern United States where it is parasitized by a mycoplasma that reduces the lifespan and fecundity of the birds." }]
 /-- Tetanus toxin interferes with synaptic transmission. -/
 def kimball_17_4A_s48_4 : Statement where

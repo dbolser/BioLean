@@ -168,7 +168,7 @@ def kimball_16_5B_s50_1 : Statement where
 def kimball_16_5B_s54_1 : Statement where
   id := "kimball-16.5B-s54-1"
   text := "Treating cuttings with a synthetic auxin solution or powder often hastens adventitious root formation. [weakening; not expressed: quantity]"
-  claim := .effect e_CHEBI_26841 .pos (.process e_GO_0048830)
+  claim := .quant .some (.effect e_CHEBI_26841 .pos (.process e_GO_0048830))
   evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/16%3A_The_Anatomy_and_Physiology_of_Plants/16.05%3A_Plant_Development_-_Hormones/16.5B%3A_Auxin sentence 54: The process can often be hastened by treating the cuttings with a solution or powder containing a synthetic auxin." }]
 /-- The TIR1 pathway triggers destruction of Aux/IAA proteins by proteasomes. [weakening; not expressed: other] -/
 def kimball_16_5B_s69_1 : Statement where

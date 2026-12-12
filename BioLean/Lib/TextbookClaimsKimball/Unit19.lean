@@ -152,12 +152,6 @@ def kimball_19_2A_s134_2 : Statement where
   text := "Haemophilus influenzae causes bacterial meningitis"
   claim := .rel ⟨.ro, 3302, false⟩ e_NCBITaxon_727 e_MONDO_0006670
   evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.02%3A_Microbes/19.2A%3A_Bacteria sentence 134: It does not, but it can cause bacterial meningitis and middle ear infections in children and pneumonia in adults — especially those whose resistance is lowered by other diseases (e.g., AIDS)." }]
-/-- Haemophilus influenzae causes pneumonia in adults whose resistance is lowered by other diseases -/
-def kimball_19_2A_s134_4 : Statement where
-  id := "kimball-19.2A-s134-4"
-  text := "Haemophilus influenzae causes pneumonia in adults whose resistance is lowered by other diseases"
-  claim := .rel ⟨.ro, 3302, false⟩ (e_NCBITaxon_727.inCtx { lifeStage := e_UBERON_0007023 }) e_MONDO_0005249
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.02%3A_Microbes/19.2A%3A_Bacteria sentence 134: It does not, but it can cause bacterial meningitis and middle ear infections in children and pneumonia in adults — especially those whose resistance is lowered by other diseases (e.g., AIDS)." }]
 /-- Helicobacter pylori is the main cause of stomach ulcers [weakening; not expressed: quantity] -/
 def kimball_19_2A_s153_2 : Statement where
   id := "kimball-19.2A-s153-2"
@@ -260,12 +254,6 @@ def kimball_19_2C_s105_1 : Statement where
   text := "Synthesis of cephalosporinases defeats cephalosporins. [weakening; not expressed: other]"
   claim := .effect e_PR_000022095 .neg (.amount e_CHEBI_23066)
   evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.02%3A_Microbes/19.2C%3A_Antibiotics sentence 105: Likewise synthesis of cephalosporinases defeats the cephalosporins." }]
-/-- Antibiotic diffusing out from its disk inhibits growth of susceptible bacteria. -/
-def kimball_19_2C_s114_2 : Statement where
-  id := "kimball-19.2C-s114-2"
-  text := "Antibiotic diffusing out from its disk inhibits growth of susceptible bacteria."
-  claim := .effect (e_CHEBI_33281.inCtx { taxon := e_NCBITaxon_2 }) .neg (.process e_GO_0040007)
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.02%3A_Microbes/19.2C%3A_Antibiotics sentence 114: Incubate overnight.; The bacteria will grown into a \"lawn\" except where an antibiotic to which they are sensitive has diffused out from its disk.; Measure the diameter of any zones of inhibition that are formed." }]
 /-- Pithovirus sibericum infects amoebae. [weakening; not expressed: other] -/
 def kimball_19_3A_s7_3 : Statement where
   id := "kimball-19.3A-s7-3"

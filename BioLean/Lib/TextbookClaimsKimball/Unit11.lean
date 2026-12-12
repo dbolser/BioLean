@@ -90,7 +90,7 @@ def kimball_11_11_s12_1 : Statement where
 def kimball_11_12_s12_3 : Statement where
   id := "kimball-11.12-s12-3"
   text := "Antisense oligonucleotide binding to mRNA decreases gene expression."
-  claim := .effect e_CHEBI_76720 .neg (.process e_GO_0010467)
+  claim := .quant .some (.effect e_CHEBI_76720 .neg (.process e_GO_0010467))
   evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.12%3A_Forward_and_Reverse_genetics sentence 12: For example, the function of a mysterious gene sequence in Danio can be studied by synthesizing a short antisense oligonucleotide complementary to a section of the gene.; The oligonucleotide is chemically-modified to make it more stable than a fragment of RNA.; Binding to its complementary sequence on the messenger RNA (mRNA) produced by transcription of the animal's gene, blocks (\"knocks down\") gene expression by preventing translation or disrupting normal splicing of the mRNA." }]
 
 end BioLean.Textbook.Kimball.Unit11

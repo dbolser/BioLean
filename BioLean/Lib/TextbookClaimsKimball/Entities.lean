@@ -30,7 +30,6 @@ def e_CHEBI_27902 : Entity .chemical := ⟨"CHEBI:27902", "tetracycline"⟩
 def e_CHEBI_27933 : Entity .chemical := ⟨"CHEBI:27933", "beta-lactam antibiotic"⟩
 def e_CHEBI_28077 : Entity .chemical := ⟨"CHEBI:28077", "rifampicin"⟩
 def e_CHEBI_30089 : Entity .chemical := ⟨"CHEBI:30089", "acetate"⟩
-def e_CHEBI_33281 : Entity .chemical := ⟨"CHEBI:33281", "antimicrobial agent"⟩
 def e_CHEBI_35627 : Entity .chemical := ⟨"CHEBI:35627", "beta-lactam"⟩
 def e_CHEBI_35664 : Entity .chemical := ⟨"CHEBI:35664", "EC 1.1.1.34/EC 1.1.1.88 (hydroxymethylglutaryl-CoA reductase) inhibitor"⟩
 def e_CHEBI_44747 : Entity .chemical := ⟨"CHEBI:44747", "homogentisic acid"⟩
@@ -99,7 +98,6 @@ def e_MONDO_0005077 : Entity .disease := ⟨"MONDO:0005077", "pertussis"⟩
 def e_MONDO_0005119 : Entity .disease := ⟨"MONDO:0005119", "anthrax infection"⟩
 def e_MONDO_0005124 : Entity .disease := ⟨"MONDO:0005124", "leprosy"⟩
 def e_MONDO_0005231 : Entity .disease := ⟨"MONDO:0005231", "hepatitis C virus infection"⟩
-def e_MONDO_0005249 : Entity .disease := ⟨"MONDO:0005249", "pneumonia"⟩
 def e_MONDO_0005311 : Entity .disease := ⟨"MONDO:0005311", "atherosclerosis"⟩
 def e_MONDO_0005504 : Entity .disease := ⟨"MONDO:0005504", "diphtheria"⟩
 def e_MONDO_0005526 : Entity .disease := ⟨"MONDO:0005526", "tetanus"⟩
@@ -201,7 +199,6 @@ def e_PR_P04958 : Entity .protein := ⟨"PR:P04958", "tetanus toxin (Clostridium
 def e_PR_Q9SV72 : Entity .protein := ⟨"PR:Q9SV72", "EPIDERMAL PATTERNING FACTOR-like protein 9 (Arabidopsis thaliana)"⟩
 def e_UBERON_0001057 : Entity .anatomy := ⟨"UBERON:0001057", "corpus allatum"⟩
 def e_UBERON_0001645 : Entity .anatomy := ⟨"UBERON:0001645", "trigeminal nerve"⟩
-def e_UBERON_0007023 : Entity .anatomy := ⟨"UBERON:0007023", "adult organism"⟩
 def e_UBERON_0010210 : Entity .anatomy := ⟨"UBERON:0010210", "blood clot"⟩
 
 end BioLean.Textbook.Kimball
