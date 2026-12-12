@@ -157,7 +157,7 @@ Days 10 to 14:
   units 5, 8, 11, 16, 17 (the untouched AQA topics). Also add pages 7.6, 15.11 and 20.5 (needs a
   page-level option in `extract_kimball.py`, which now fetches whole units).
 - **G1.11b Compile the `now` and `with_context` Kimball claims** (code; after G1.11). 908 + 1,036 claims fit
-  the Lean core now; compile them as G1.11 does for OpenStax, then count AQA rows newly said whole.
+  the Lean core now; compile them as G1.11 does for OpenStax (check each `now` claim has a signed effect; review found a few that do not), then count AQA rows newly said whole.
 - **G1.11 Compile the A-level rows OpenStax already states** (code; after G1.2). Rows with
   `all_textbook_status=covered` but Lean `status` not `covered` in `data/alevel/mapping.tsv`.
 - **G1.9 AQA sections 3.2 to 3.8** (bulk; after G1.4, C6). One task each, a to g.

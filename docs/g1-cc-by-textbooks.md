@@ -239,6 +239,13 @@ with a wide margin (the judge's own noise was about 3 in 30 in PR 28). Lists are
 extractor joins list items with ";" into one sentence, and the claims follow the list items (16.5C
 cytokinin signalling gives 7 claims from one "sentence").
 
+**What review found.** CodeRabbit left 27 minor comments on single claims (of 8,621): about half ask for
+a qualifier kept (a condition, a comparison's baseline), a few say a `now` claim has no signed effect
+(binding, participation), one says a name stayed unresolved. Same kinds of fault as the 3 untrue claims
+above, at a similar rate. Two were new: **19 of the 5,639 sentences (0.3 percent; 7 in unit 1, 11 in
+2.10, 1 in unit 17) got no record at all**, not even `not_claim`; and `bin` is the weakest label, so a
+compile pass over the `now` claims must check each has a signed effect.
+
 **Not done:** 7.6, 15.11 and 20.5 (sex linkage, taxes and kineses, chi-squared). The extractor fetches
 whole units, so these need a page-level option or a small fetch of units 7, 15 and 20. Grounding,
 round-2 fields and a Lean pass are next (board).
