@@ -67,7 +67,6 @@ Judge noise is about 3 claims in 30 between two runs. Detail: `docs/g1-cc-by-tex
   encephalitis row under frontotemporal dementia (found by the Codex review).
 - 297 of 559 rows have no step (280 whose gene has no experimental immune GO annotation, 2 unresolved
   symbols, 15 with no single gene), against 208 with no symptom: the step layer caps this share. 101 of the 176 rows rest their symptoms on a single paper (task C2).
-||||||| parent of 74e2ffb (G1.10: page lists of the target units and the rule 5 sample result)
 ## 2026-12-12 (G3.1b: the empty disease checklists filled by import)
 
 `scripts/diseases/build_disease_data.py` now falls back to a second import when the first source has
@@ -97,7 +96,6 @@ DisMech's terms annotate a step, they do not name it: of 14 Parkinson's steps th
 name the step's normal process. 187 links (35 percent) cite no paper. Every ontology id DisMech gives a
 symptom or link target is kept; 5 of 364 symptoms have none. Nothing of DisMech's becomes a sign or
 a belief: its 433 PMIDs are candidates, and a link with no checked evidence is proved vacuous.
-||||||| parent of ab9f275 (G2.9: inborn errors of immunity as Lean rows (gene, step, symptom))
 
 ## 2026-12-12 (G2.2: Cell Ontology immune cells in Lean)
 
