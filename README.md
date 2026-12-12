@@ -32,7 +32,8 @@ See `BioLean/Examples/Ozempic.lean`.
 ```bash
 # Lean (needs elan; Mathlib cache is large)
 lake exe cache get
-lake build
+lake build                    # default targets; agents use scripts/dev/lake.sh build (TODO.md rule 6)
+lake build Attack2 Diseases   # on request: program 11b's stress studies (slow, up to 21 GB), disease skeletons
 lake env lean BioLean/Examples/Ozempic.lean   # prints the reports
 
 # Python

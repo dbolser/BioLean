@@ -2899,4 +2899,2760 @@ def gocam_CL_0002427 : List Statement := [
     [cam0000314 8459213 1993 "" "685de18700005170",
      cam0000314 10721994 2000 "" "685de18700005170"]]
 
+/-! ## Functions from mouse GO annotations (task G2.17)
+
+The same reading of MGI's GAF (`MOUSE-mod.gaf.gz`, GO release 2026-08-05): a line whose extension says its term
+`occurs_in` one of the cells, citing a PMID, gives `capable_of term` with the cell in a mouse context as subject
+(`in_taxon` Mus musculus), and each evidence item sets `taxon := mouse`, so `Statement.taxonConsistent` holds. Whether
+a mouse paper counts for human immunology is task G2.4's question; the cells share is pinned with and without these.
+917 statements on 69 cells, from 9 GO codes. -/
+
+def mgiRelease : String := "MGI GAF, GO release 2026-08-05"
+
+/-- GO IC (mouse): curator inference used in manual assertion (ECO:0000305). -/
+def mgiIC (pmid year : Nat) (gene qual : String) : Evidence :=
+  { pmid, year, kind := .curatedDb, eco := some "ECO:0000305", taxon := some Taxa.mouse,
+    note := s!"GO IC: {gene} {qual} this term, occurs_in this cell; {mgiRelease}" }
+
+/-- GO IDA (mouse): direct assay evidence used in manual assertion (ECO:0000314). -/
+def mgiIDA (pmid year : Nat) (gene qual : String) : Evidence :=
+  { pmid, year, kind := .inVitro, eco := some "ECO:0000314", taxon := some Taxa.mouse,
+    note := s!"GO IDA: {gene} {qual} this term, occurs_in this cell; {mgiRelease}" }
+
+/-- GO IEP (mouse): expression pattern evidence used in manual assertion (ECO:0000270). -/
+def mgiIEP (pmid year : Nat) (gene qual : String) : Evidence :=
+  { pmid, year, kind := .observational, eco := some "ECO:0000270", taxon := some Taxa.mouse,
+    note := s!"GO IEP: {gene} {qual} this term, occurs_in this cell; {mgiRelease}" }
+
+/-- GO IGI (mouse): genetic interaction evidence used in manual assertion (ECO:0000316). -/
+def mgiIGI (pmid year : Nat) (gene qual : String) : Evidence :=
+  { pmid, year, kind := .mechanistic, eco := some "ECO:0000316", taxon := some Taxa.mouse,
+    note := s!"GO IGI: {gene} {qual} this term, occurs_in this cell; {mgiRelease}" }
+
+/-- GO IMP (mouse): mutant phenotype evidence used in manual assertion (ECO:0000315). -/
+def mgiIMP (pmid year : Nat) (gene qual : String) : Evidence :=
+  { pmid, year, kind := .mechanistic, eco := some "ECO:0000315", taxon := some Taxa.mouse,
+    note := s!"GO IMP: {gene} {qual} this term, occurs_in this cell; {mgiRelease}" }
+
+/-- GO IPI (mouse): physical interaction evidence used in manual assertion (ECO:0000353). -/
+def mgiIPI (pmid year : Nat) (gene qual : String) : Evidence :=
+  { pmid, year, kind := .inVitro, eco := some "ECO:0000353", taxon := some Taxa.mouse,
+    note := s!"GO IPI: {gene} {qual} this term, occurs_in this cell; {mgiRelease}" }
+
+/-- GO ISO (mouse): sequence orthology evidence used in manual assertion (ECO:0000266). -/
+def mgiISO (pmid year : Nat) (gene qual : String) : Evidence :=
+  { pmid, year, kind := .crossSpecies, eco := some "ECO:0000266", taxon := some Taxa.mouse,
+    note := s!"GO ISO: {gene} {qual} this term, occurs_in this cell; {mgiRelease}" }
+
+/-- GO ISS (mouse): sequence similarity evidence used in manual assertion (ECO:0000250). -/
+def mgiISS (pmid year : Nat) (gene qual : String) : Evidence :=
+  { pmid, year, kind := .crossSpecies, eco := some "ECO:0000250", taxon := some Taxa.mouse,
+    note := s!"GO ISS: {gene} {qual} this term, occurs_in this cell; {mgiRelease}" }
+
+/-- GO TAS (mouse): author statement supported by traceable reference used in manual assertion (ECO:0000304). -/
+def mgiTAS (pmid year : Nat) (gene qual : String) : Evidence :=
+  { pmid, year, kind := .review, eco := some "ECO:0000304", taxon := some Taxa.mouse,
+    note := s!"GO TAS: {gene} {qual} this term, occurs_in this cell; {mgiRelease}" }
+
+/-- A cell type in a mouse context: `cell ⊓ in_taxon Mus musculus`. -/
+def inMouse (a : Entity .cellType) : Entity .cellType := a.inCtx { taxon := Taxa.mouse }
+
+def mgiStmt (c : Claim) (ev : List Evidence) : Statement :=
+  { id := s!"MGI-CL:{c}", text := toString c, claim := c, evidence := ev }
+
+def mgiCapableOfP (a : Entity .cellType) (b : Entity .process) := mgiStmt (.rel Rel.capableOf (inMouse a) b)
+def mgiCapableOfF (a : Entity .cellType) (b : Entity .function) := mgiStmt (.rel Rel.capableOf (inMouse a) b)
+
+/-- T cell -/
+def mgi_CL_0000084 : List Statement := [
+  mgiCapableOfP CL_0000084 GO_0000122
+    [mgiIDA 15356574 2004 "MGI:MGI:98919" "acts_upstream_of_or_within",
+     mgiIDA 16769892 2006 "MGI:MGI:1891436" "acts_upstream_of_or_within",
+     mgiIDA 18373498 2008 "MGI:MGI:1313259" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000084 GO_0000209
+    [mgiIMP 21874024 2011 "MGI:MGI:1914495" "acts_upstream_of_or_within"],
+  mgiCapableOfF CL_0000084 GO_0000978
+    [mgiIDA 16809611 2006 "MGI:MGI:1929913" "enables"],
+  mgiCapableOfP CL_0000084 GO_0001818
+    [mgiIMP 17081782 2006 "MGI:MGI:1347245" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000084 GO_0001954
+    [mgiIGI 12652296 2003 "MGI:MGI:88332" "involved_in"],
+  mgiCapableOfP CL_0000084 GO_0002224
+    [mgiIMP 16415873 2006 "MGI:MGI:1859307" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000084 GO_0002360
+    [mgiIMP 8788039 1996 "MGI:MGI:104779" "acts_upstream_of_or_within",
+     mgiIMP 8788039 1996 "MGI:MGI:88138" "acts_upstream_of_or_within",
+     mgiIMP 8788039 1996 "MGI:MGI:97849" "acts_upstream_of_or_within",
+     mgiIMP 8788039 1996 "MGI:MGI:98834" "acts_upstream_of_or_within",
+     mgiIMP 9252127 1997 "MGI:MGI:96561" "acts_upstream_of_or_within",
+     mgiIMP 11120788 2000 "MGI:MGI:98553" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000084 GO_0002718
+    [mgiIGI 28052249 2017 "MGI:MGI:1314883" "involved_in"],
+  mgiCapableOfP CL_0000084 GO_0002765
+    [mgiIMP 19124723 2009 "MGI:MGI:2143266" "acts_upstream_of_or_within"],
+  mgiCapableOfF CL_0000084 GO_0003700
+    [mgiIDA 23583643 2013 "MGI:MGI:103289" "enables"],
+  mgiCapableOfF CL_0000084 GO_0004582
+    [mgiIMP 9535917 1998 "MGI:MGI:1330239" "enables"],
+  mgiCapableOfF CL_0000084 GO_0004674
+    [mgiIMP 27400149 2016 "MGI:MGI:2442092" "enables"],
+  mgiCapableOfF CL_0000084 GO_0004713
+    [mgiIDA 8022486 1994 "MGI:MGI:99928" "enables",
+     mgiIDA 8175795 1994 "MGI:MGI:95602" "enables",
+     mgiIDA 8175795 1994 "MGI:MGI:96756" "enables",
+     mgiIMP 9208839 1997 "MGI:MGI:99613" "enables"],
+  mgiCapableOfF CL_0000084 GO_0004725
+    [mgiIDA 15661907 2005 "MGI:MGI:97810" "enables"],
+  mgiCapableOfF CL_0000084 GO_0004888
+    [mgiIDA 12421911 2002 "MGI:MGI:106588" "enables"],
+  mgiCapableOfF CL_0000084 GO_0004911
+    [mgiIMP 7584142 1995 "MGI:MGI:96549" "enables"],
+  mgiCapableOfF CL_0000084 GO_0005125
+    [mgiIDA 1588041 1992 "MGI:MGI:96548" "enables",
+     mgiIDA 1588041 1992 "MGI:MGI:96556" "enables",
+     mgiIDA 9841920 1998 "MGI:MGI:96556" "enables",
+     mgiIDA 10485657 1999 "MGI:MGI:96548" "enables",
+     mgiIDA 10485657 1999 "MGI:MGI:96556" "enables",
+     mgiIDA 11057672 2000 "MGI:MGI:96539" "contributes_to",
+     mgiIDA 11057672 2000 "MGI:MGI:96540" "contributes_to",
+     mgiIMP 12874832 2003 "MGI:MGI:96548" "enables"],
+  mgiCapableOfF CL_0000084 GO_0005134
+    [mgiIDA 1588041 1992 "MGI:MGI:96548" "enables",
+     mgiIDA 7584142 1995 "MGI:MGI:96548" "enables"],
+  mgiCapableOfF CL_0000084 GO_0005515
+    [mgiIPI 9064344 1996 "MGI:MGI:88340" "enables",
+     mgiIPI 11673522 2001 "MGI:MGI:1096398" "enables",
+     mgiIPI 11673522 2001 "MGI:MGI:2154090" "enables",
+     mgiIPI 15136728 2004 "MGI:MGI:1861457" "enables",
+     mgiIPI 15568026 2005 "MGI:MGI:99511" "enables",
+     mgiIPI 15661907 2005 "MGI:MGI:96756" "enables",
+     mgiIPI 17137798 2006 "MGI:MGI:1929601" "enables",
+     mgiIPI 21670307 2011 "MGI:MGI:97464" "enables",
+     mgiIPI 21874024 2011 "MGI:MGI:1914495" "enables",
+     mgiIPI 21874024 2011 "MGI:MGI:97897" "enables"],
+  mgiCapableOfP CL_0000084 GO_0006281
+    [mgiIMP 9661901 1998 "MGI:MGI:99135" "acts_upstream_of_or_within",
+     mgiIMP 15480418 2004 "MGI:MGI:104288" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000084 GO_0006468
+    [mgiIDA 15937334 2005 "MGI:MGI:1346865" "acts_upstream_of_or_within",
+     mgiIDA 15937334 2005 "MGI:MGI:87986" "acts_upstream_of_or_within",
+     mgiIDA 15937334 2005 "MGI:MGI:98397" "acts_upstream_of_or_within",
+     mgiIMP 15937334 2005 "MGI:MGI:1346865" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000084 GO_0006470
+    [mgiIMP 9064344 1996 "MGI:MGI:96055" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000084 GO_0006506
+    [mgiIMP 9535917 1998 "MGI:MGI:1330239" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000084 GO_0006509
+    [mgiIMP 17286969 2006 "MGI:MGI:1339957" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000084 GO_0006511
+    [mgiIMP 18931680 2008 "MGI:MGI:97297" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000084 GO_0006649
+    [mgiIMP 12370338 2002 "MGI:MGI:1339957" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000084 GO_0006650
+    [mgiIMP 18971390 2008 "MGI:MGI:109162" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000084 GO_0006816
+    [mgiIMP 12370338 2002 "MGI:MGI:1339957" "acts_upstream_of_or_within",
+     mgiIDA 16002666 2005 "MGI:MGI:1926218" "acts_upstream_of_or_within",
+     mgiIMP 18199416 2008 "MGI:MGI:1345961" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000084 GO_0006915
+    [mgiIMP 8372353 1993 "MGI:MGI:88138" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000084 GO_0006924
+    [mgiIMP 7584142 1995 "MGI:MGI:96549" "acts_upstream_of_or_within",
+     mgiIMP 7602121 1995 "MGI:MGI:95484" "acts_upstream_of_or_within",
+     mgiIMP 8640868 1996 "MGI:MGI:95484" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000084 GO_0006935
+    [mgiIDA 16002666 2005 "MGI:MGI:1926218" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000084 GO_0007005
+    [mgiIMP 21402742 2011 "MGI:MGI:1921494" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000084 GO_0007015
+    [mgiIMP 18199416 2008 "MGI:MGI:1345961" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000084 GO_0007166
+    [mgiIDA 7630421 1995 "MGI:MGI:88332" "acts_upstream_of_or_within",
+     mgiIDA 7790813 1995 "MGI:MGI:98384" "acts_upstream_of_or_within",
+     mgiIDA 8943715 1996 "MGI:MGI:88332" "acts_upstream_of_or_within",
+     mgiIDA 9208839 1997 "MGI:MGI:88335" "acts_upstream_of_or_within",
+     mgiIDA 9208839 1997 "MGI:MGI:88346" "acts_upstream_of_or_within",
+     mgiIDA 12421911 2002 "MGI:MGI:106588" "acts_upstream_of_or_within",
+     mgiIDA 15568026 2005 "MGI:MGI:2658978" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000084 GO_0007167
+    [mgiIDA 8022486 1994 "MGI:MGI:96628" "acts_upstream_of_or_within",
+     mgiIDA 8022486 1994 "MGI:MGI:96629" "acts_upstream_of_or_within",
+     mgiIDA 8022486 1994 "MGI:MGI:99928" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000084 GO_0007189
+    [mgiIDA 9269779 1997 "MGI:MGI:99402" "acts_upstream_of_or_within",
+     mgiIDA 19723499 2009 "MGI:MGI:97799" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000084 GO_0007259
+    [mgiIDA 10485657 1999 "MGI:MGI:103035" "acts_upstream_of_or_within",
+     mgiIDA 10485657 1999 "MGI:MGI:103036" "acts_upstream_of_or_within"],
+  mgiCapableOfF CL_0000084 GO_0008009
+    [mgiIMP 27400149 2016 "MGI:MGI:1349183" "enables"],
+  mgiCapableOfF CL_0000084 GO_0008017
+    [mgiIDA 16832056 2006 "MGI:MGI:1197519" "enables"],
+  mgiCapableOfP CL_0000084 GO_0008637
+    [mgiIDA 14707049 2004 "MGI:MGI:88323" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000084 GO_0010332
+    [mgiIMP 8170972 1994 "MGI:MGI:88138" "acts_upstream_of_or_within",
+     mgiIMP 8372353 1993 "MGI:MGI:88138" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000084 GO_0010467
+    [mgiIMP 7602121 1995 "MGI:MGI:95484" "acts_upstream_of_or_within",
+     mgiIMP 16002666 2005 "MGI:MGI:1342293" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000084 GO_0010468
+    [mgiIMP 9252127 1997 "MGI:MGI:96561" "acts_upstream_of_or_within",
+     mgiIMP 9916699 1999 "MGI:MGI:96551" "acts_upstream_of_or_within",
+     mgiIDA 16491076 2006 "MGI:MGI:1891832" "acts_upstream_of_or_within",
+     mgiIMP 18097009 2008 "MGI:MGI:107163" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000084 GO_0010818
+    [mgiIMP 27400149 2016 "MGI:MGI:101924" "involved_in"],
+  mgiCapableOfP CL_0000084 GO_0010820
+    [mgiIMP 27400149 2016 "MGI:MGI:1349183" "involved_in",
+     mgiIMP 27400149 2016 "MGI:MGI:1917378" "involved_in"],
+  mgiCapableOfP CL_0000084 GO_0012501
+    [mgiIMP 16116196 2005 "MGI:MGI:1339957" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000084 GO_0018108
+    [mgiIDA 8175795 1994 "MGI:MGI:95602" "acts_upstream_of_or_within",
+     mgiIDA 8175795 1994 "MGI:MGI:96756" "acts_upstream_of_or_within",
+     mgiIMP 9208839 1997 "MGI:MGI:99613" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000084 GO_0019221
+    [mgiIDA 8022486 1994 "MGI:MGI:96628" "acts_upstream_of_or_within",
+     mgiIDA 8022486 1994 "MGI:MGI:99928" "acts_upstream_of_or_within",
+     mgiIDA 10485657 1999 "MGI:MGI:103035" "acts_upstream_of_or_within",
+     mgiIDA 10485657 1999 "MGI:MGI:103036" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000084 GO_0019886
+    [mgiIMP 16415873 2006 "MGI:MGI:1859307" "acts_upstream_of_or_within"],
+  mgiCapableOfF CL_0000084 GO_0019899
+    [mgiIPI 21670307 2011 "MGI:MGI:109496" "enables",
+     mgiIPI 21670307 2011 "MGI:MGI:96612" "enables"],
+  mgiCapableOfF CL_0000084 GO_0019901
+    [mgiIPI 15661907 2005 "MGI:MGI:97810" "enables",
+     mgiIPI 15661907 2005 "MGI:MGI:98354" "enables"],
+  mgiCapableOfF CL_0000084 GO_0019903
+    [mgiIPI 24714587 2014 "MGI:MGI:96756" "enables"],
+  mgiCapableOfF CL_0000084 GO_0030246
+    [mgiIMP 21670307 2011 "MGI:MGI:109496" "enables"],
+  mgiCapableOfP CL_0000084 GO_0030262
+    [mgiIDA 14707049 2004 "MGI:MGI:88323" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000084 GO_0031579
+    [mgiIMP 15699074 2005 "MGI:MGI:107231" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000084 GO_0032147
+    [mgiIMP 17187070 2007 "MGI:MGI:107231" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000084 GO_0032703
+    [mgiIGI 15661907 2005 "MGI:MGI:97810" "involved_in",
+     mgiIMP 17081782 2006 "MGI:MGI:1347245" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000084 GO_0032729
+    [mgiIGI 18025176 2007 "MGI:MGI:87859" "acts_upstream_of_or_within",
+     mgiIGI 18025176 2007 "MGI:MGI:87860" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000084 GO_0032743
+    [mgiIGI 15661907 2005 "MGI:MGI:97810" "involved_in",
+     mgiIGI 18025176 2007 "MGI:MGI:87859" "acts_upstream_of_or_within",
+     mgiIGI 18025176 2007 "MGI:MGI:87860" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000084 GO_0033153
+    [mgiIMP 10911993 2000 "MGI:MGI:1335098" "acts_upstream_of_or_within",
+     mgiIMP 12717433 2003 "MGI:MGI:1929913" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000084 GO_0033173
+    [mgiIGI 16648267 2006 "MGI:MGI:1858219" "acts_upstream_of_or_within",
+     mgiIGI 16648267 2006 "MGI:MGI:1890564" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000084 GO_0033198
+    [mgiIDA 15914561 2005 "MGI:MGI:98279" "acts_upstream_of_or_within",
+     mgiIMP 15937334 2005 "MGI:MGI:1339957" "acts_upstream_of_or_within",
+     mgiIMP 16116196 2005 "MGI:MGI:1339957" "acts_upstream_of_or_within",
+     mgiIMP 17286969 2006 "MGI:MGI:1339957" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000084 GO_0033634
+    [mgiIGI 12652296 2003 "MGI:MGI:88332" "involved_in"],
+  mgiCapableOfP CL_0000084 GO_0034097
+    [mgiIMP 18097009 2008 "MGI:MGI:107163" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000084 GO_0035556
+    [mgiIMP 7630421 1995 "MGI:MGI:99613" "acts_upstream_of_or_within",
+     mgiIDA 8022486 1994 "MGI:MGI:96628" "acts_upstream_of_or_within",
+     mgiIDA 8022486 1994 "MGI:MGI:96629" "acts_upstream_of_or_within",
+     mgiIDA 8022486 1994 "MGI:MGI:99928" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000084 GO_0038061
+    [mgiIDA 23583643 2013 "MGI:MGI:103289" "involved_in",
+     mgiIDA 23583643 2013 "MGI:MGI:1099800" "involved_in"],
+  mgiCapableOfP CL_0000084 GO_0038116
+    [mgiIMP 27400149 2016 "MGI:MGI:1349183" "involved_in",
+     mgiIMP 27400149 2016 "MGI:MGI:1917378" "involved_in",
+     mgiIMP 27400149 2016 "MGI:MGI:2442092" "involved_in"],
+  mgiCapableOfP CL_0000084 GO_0042130
+    [mgiIMP 17081782 2006 "MGI:MGI:1347245" "acts_upstream_of_or_within"],
+  mgiCapableOfF CL_0000084 GO_0042289
+    [mgiIDA 12421911 2002 "MGI:MGI:106588" "enables"],
+  mgiCapableOfP CL_0000084 GO_0042743
+    [mgiIMP 15259009 2004 "MGI:MGI:109486" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000084 GO_0043048
+    [mgiIMP 9535917 1998 "MGI:MGI:1330239" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000084 GO_0043066
+    [mgiIMP 20080761 2010 "MGI:MGI:1921494" "involved_in"],
+  mgiCapableOfP CL_0000084 GO_0043123
+    [mgiIDA 12054681 2002 "MGI:MGI:107420" "acts_upstream_of_or_within",
+     mgiIGI 18025176 2007 "MGI:MGI:87859" "acts_upstream_of_or_within",
+     mgiIGI 18025176 2007 "MGI:MGI:87860" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000084 GO_0043488
+    [mgiIDA 15356574 2004 "MGI:MGI:98919" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000084 GO_0044855
+    [mgiIGI 15661907 2005 "MGI:MGI:97810" "involved_in"],
+  mgiCapableOfP CL_0000084 GO_0045185
+    [mgiIDA 21670307 2011 "MGI:MGI:109496" "involved_in"],
+  mgiCapableOfP CL_0000084 GO_0045944
+    [mgiIDA 8668213 1996 "MGI:MGI:102463" "acts_upstream_of_or_within",
+     mgiIDA 25065622 2014 "MGI:MGI:1201674" "involved_in"],
+  mgiCapableOfP CL_0000084 GO_0046329
+    [mgiIMP 17081782 2006 "MGI:MGI:1347245" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000084 GO_0046777
+    [mgiIDA 8175795 1994 "MGI:MGI:95602" "acts_upstream_of_or_within",
+     mgiIDA 8175795 1994 "MGI:MGI:96756" "acts_upstream_of_or_within",
+     mgiIMP 9208839 1997 "MGI:MGI:99613" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000084 GO_0046931
+    [mgiIMP 12370338 2002 "MGI:MGI:1339957" "acts_upstream_of_or_within",
+     mgiIMP 15937334 2005 "MGI:MGI:1339957" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000084 GO_0050665
+    [mgiIMP 15258578 2004 "MGI:MGI:88574" "acts_upstream_of_or_within",
+     mgiIMP 15258578 2004 "MGI:MGI:97283" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000084 GO_0050852
+    [mgiIMP 9208839 1997 "MGI:MGI:99613" "acts_upstream_of_or_within",
+     mgiIDA 10485657 1999 "MGI:MGI:88332" "acts_upstream_of_or_within",
+     mgiIMP 11894098 2002 "MGI:MGI:1891456" "acts_upstream_of_or_within",
+     mgiIMP 17028169 2006 "MGI:MGI:103301" "acts_upstream_of_or_within",
+     mgiIMP 27400149 2016 "MGI:MGI:2442092" "involved_in"],
+  mgiCapableOfP CL_0000084 GO_0050856
+    [mgiIGI 15661907 2005 "MGI:MGI:97810" "involved_in"],
+  mgiCapableOfP CL_0000084 GO_0051058
+    [mgiIMP 27400149 2016 "MGI:MGI:2442092" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000084 GO_0051726
+    [mgiIMP 10811619 2000 "MGI:MGI:106203" "acts_upstream_of_or_within"],
+  mgiCapableOfF CL_0000084 GO_0060090
+    [mgiIMP 15699074 2005 "MGI:MGI:107231" "enables"],
+  mgiCapableOfP CL_0000084 GO_0060284
+    [mgiIMP 20080761 2010 "MGI:MGI:1921494" "involved_in"],
+  mgiCapableOfP CL_0000084 GO_0070373
+    [mgiIGI 15661907 2005 "MGI:MGI:97810" "involved_in",
+     mgiIMP 23109291 2012 "MGI:MGI:1922072" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000084 GO_0070374
+    [mgiIGI 15661907 2005 "MGI:MGI:97810" "involved_in"],
+  mgiCapableOfP CL_0000084 GO_0070498
+    [mgiIDA 12054681 2002 "MGI:MGI:107420" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000084 GO_0070885
+    [mgiIMP 23109291 2012 "MGI:MGI:1922072" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000084 GO_0071353
+    [mgiIDA 18997793 2008 "MGI:MGI:95663" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000084 GO_0097021
+    [mgiIMP 37330909 2023 "MGI:MGI:2443132" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000084 GO_0097022
+    [mgiIMP 27400149 2016 "MGI:MGI:2442092" "involved_in"],
+  mgiCapableOfP CL_0000084 GO_0097190
+    [mgiIDA 7511063 1994 "MGI:MGI:95484" "acts_upstream_of_or_within",
+     mgiIDA 8943715 1996 "MGI:MGI:88323" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000084 GO_0097191
+    [mgiIMP 17286969 2006 "MGI:MGI:1339957" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000084 GO_0098609
+    [mgiIGI 12652296 2003 "MGI:MGI:96606" "involved_in",
+     mgiIGI 12652296 2003 "MGI:MGI:96611" "involved_in"],
+  mgiCapableOfP CL_0000084 GO_0098727
+    [mgiIMP 29718959 2018 "MGI:MGI:1918876" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000084 GO_0120117
+    [mgiIMP 25083865 2014 "MGI:MGI:1927091" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000084 GO_1901223
+    [mgiIMP 21874024 2011 "MGI:MGI:1914495" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000084 GO_1901224
+    [mgiIDA 23583643 2013 "MGI:MGI:2442789" "acts_upstream_of_or_within",
+     mgiIDA 23583643 2013 "MGI:MGI:2685397" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000084 GO_1903706
+    [mgiIMP 20080761 2010 "MGI:MGI:1921494" "involved_in"],
+  mgiCapableOfF CL_0000084 GO_1990782
+    [mgiIPI 24714587 2014 "MGI:MGI:1915926" "enables"],
+  mgiCapableOfP CL_0000084 GO_1990869
+    [mgiIMP 27400149 2016 "MGI:MGI:101924" "involved_in",
+     mgiIMP 27400149 2016 "MGI:MGI:1349183" "involved_in",
+     mgiIMP 27400149 2016 "MGI:MGI:1917378" "involved_in",
+     mgiIMP 27400149 2016 "MGI:MGI:2442092" "involved_in"],
+  mgiCapableOfP CL_0000084 GO_2000145
+    [mgiIGI 11673522 2001 "MGI:MGI:1096398" "acts_upstream_of_or_within",
+     mgiIGI 11673522 2001 "MGI:MGI:2154090" "acts_upstream_of_or_within"]]
+
+/-- Kupffer cell -/
+def mgi_CL_0000091 : List Statement := [
+  mgiCapableOfP CL_0000091 GO_0000122
+    [mgiIMP 25860887 2015 "MGI:MGI:1916835" "involved_in"],
+  mgiCapableOfP CL_0000091 GO_0000226
+    [mgiIMP 22073305 2011 "MGI:MGI:109520" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000091 GO_0001775
+    [mgiIMP 33961837 2021 "MGI:MGI:98898" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000091 GO_0007040
+    [mgiIMP 8789434 1996 "MGI:MGI:96074" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000091 GO_0045944
+    [mgiIMP 25860887 2015 "MGI:MGI:1919003" "involved_in"]]
+
+/-- osteoclast -/
+def mgi_CL_0000092 : List Statement := [
+  mgiCapableOfF CL_0000092 GO_0003993
+    [mgiIMP 8898228 1996 "MGI:MGI:87883" "enables"],
+  mgiCapableOfF CL_0000092 GO_0004725
+    [mgiIMP 23149425 2013 "MGI:MGI:1920078" "enables"],
+  mgiCapableOfF CL_0000092 GO_0004963
+    [mgiIDA 16630814 2006 "MGI:MGI:95583" "enables"],
+  mgiCapableOfF CL_0000092 GO_0005080
+    [mgiIPI 16014375 2005 "MGI:MGI:96612" "enables"],
+  mgiCapableOfF CL_0000092 GO_0005096
+    [mgiIMP 17053831 2006 "MGI:MGI:97306" "enables"],
+  mgiCapableOfF CL_0000092 GO_0005178
+    [mgiIPI 16014375 2005 "MGI:MGI:97595" "enables"],
+  mgiCapableOfF CL_0000092 GO_0005515
+    [mgiIPI 22073305 2011 "MGI:MGI:107743" "enables",
+     mgiIPI 23395171 2013 "MGI:MGI:2140359" "enables",
+     mgiIPI 27505886 2016 "MGI:MGI:2153044" "enables",
+     mgiIPI 27505886 2016 "MGI:MGI:2443012" "enables",
+     mgiIPI 27505886 2016 "MGI:MGI:2652871" "enables",
+     mgiIPI 27505886 2016 "MGI:MGI:96612" "enables"],
+  mgiCapableOfP CL_0000092 GO_0006897
+    [mgiIMP 25811986 2015 "MGI:MGI:1919232" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000092 GO_0007193
+    [mgiIDA 16630814 2006 "MGI:MGI:95583" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000092 GO_0009306
+    [mgiIMP 22073305 2011 "MGI:MGI:109520" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000092 GO_0009968
+    [mgiIMP 23149425 2013 "MGI:MGI:1920078" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000092 GO_0010468
+    [mgiIMP 12086670 2002 "MGI:MGI:104554" "acts_upstream_of_or_within"],
+  mgiCapableOfF CL_0000092 GO_0016791
+    [mgiIMP 25260930 2014 "MGI:MGI:97370" "enables"],
+  mgiCapableOfP CL_0000092 GO_0035556
+    [mgiIGI 23526378 2013 "MGI:MGI:98397" "acts_upstream_of_or_within"],
+  mgiCapableOfF CL_0000092 GO_0042288
+    [mgiIDA 18802077 2008 "MGI:MGI:2450532" "enables"],
+  mgiCapableOfP CL_0000092 GO_0045453
+    [mgiIMP 25811986 2015 "MGI:MGI:1919232" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000092 GO_0045780
+    [mgiIMP 16014375 2005 "MGI:MGI:97595" "involved_in"],
+  mgiCapableOfP CL_0000092 GO_0046785
+    [mgiIMP 36870066 2023 "MGI:MGI:1920407" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000092 GO_0048872
+    [mgiIMP 27692945 2016 "MGI:MGI:95872" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000092 GO_0050731
+    [mgiIMP 23526378 2013 "MGI:MGI:2142227" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000092 GO_0050732
+    [mgiIMP 23526378 2013 "MGI:MGI:2142227" "acts_upstream_of_or_within"],
+  mgiCapableOfF CL_0000092 GO_0051015
+    [mgiIDA 16765662 2006 "MGI:MGI:1890149" "enables",
+     mgiIDA 16765662 2006 "MGI:MGI:2449202" "enables",
+     mgiIDA 16765662 2006 "MGI:MGI:98809" "enables"],
+  mgiCapableOfP CL_0000092 GO_0051480
+    [mgiIMP 23395171 2013 "MGI:MGI:2140359" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000092 GO_0071800
+    [mgiIMP 27505886 2016 "MGI:MGI:2443012" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000092 GO_0072673
+    [mgiIGI 16995821 2006 "MGI:MGI:96610" "involved_in"],
+  mgiCapableOfP CL_0000092 GO_0097178
+    [mgiIMP 25811986 2015 "MGI:MGI:1919232" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000092 GO_1902533
+    [mgiIGI 23526378 2013 "MGI:MGI:2142227" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000092 GO_2000689
+    [mgiIMP 36870066 2023 "MGI:MGI:1920407" "acts_upstream_of_or_within"]]
+
+/-- granulocyte -/
+def mgi_CL_0000094 : List Statement := [
+  mgiCapableOfF CL_0000094 GO_0000978
+    [mgiIDA 15845452 2005 "MGI:MGI:97312" "enables"],
+  mgiCapableOfP CL_0000094 GO_0002679
+    [mgiIMP 10714686 2000 "MGI:MGI:97283" "acts_upstream_of_or_within"],
+  mgiCapableOfF CL_0000094 GO_0003677
+    [mgiIDA 15845452 2005 "MGI:MGI:103290" "enables"],
+  mgiCapableOfP CL_0000094 GO_0006911
+    [mgiIMP 16522634 2006 "MGI:MGI:103555" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000094 GO_0045730
+    [mgiIMP 15626477 2005 "MGI:MGI:97283" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000094 GO_1903428
+    [mgiIMP 16522634 2006 "MGI:MGI:103555" "acts_upstream_of_or_within"]]
+
+/-- mast cell -/
+def mgi_CL_0000097 : List Statement := [
+  mgiCapableOfF CL_0000097 GO_0001609
+    [mgiIDA 12817016 2003 "MGI:MGI:104847" "enables"],
+  mgiCapableOfP CL_0000097 GO_0001820
+    [mgiIDA 9000133 1996 "MGI:MGI:2685746" "acts_upstream_of_or_within",
+     mgiIDA 9000133 1996 "MGI:MGI:95494" "acts_upstream_of_or_within",
+     mgiIMP 9000133 1996 "MGI:MGI:99515" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000097 GO_0001973
+    [mgiIMP 12817016 2003 "MGI:MGI:104847" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000097 GO_0002431
+    [mgiIMP 14764707 2004 "MGI:MGI:95496" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000097 GO_0002552
+    [mgiIDA 12874256 2003 "MGI:MGI:2443411" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000097 GO_0002553
+    [mgiIDA 12817016 2003 "MGI:MGI:104847" "acts_upstream_of_or_within",
+     mgiIDA 12817016 2003 "MGI:MGI:2685746" "acts_upstream_of_or_within",
+     mgiIMP 12817016 2003 "MGI:MGI:104847" "acts_upstream_of_or_within"],
+  mgiCapableOfF CL_0000097 GO_0003823
+    [mgiIDA 12817016 2003 "MGI:MGI:2685746" "enables"],
+  mgiCapableOfF CL_0000097 GO_0004672
+    [mgiIDA 9000133 1996 "MGI:MGI:96892" "enables"],
+  mgiCapableOfF CL_0000097 GO_0005096
+    [mgiIMP 11435472 2001 "MGI:MGI:97306" "enables"],
+  mgiCapableOfF CL_0000097 GO_0005125
+    [mgiIDA 10872802 2000 "MGI:MGI:96552" "enables",
+     mgiIDA 12714518 2003 "MGI:MGI:96552" "enables",
+     mgiIDA 12714518 2003 "MGI:MGI:96974" "enables"],
+  mgiCapableOfF CL_0000097 GO_0005173
+    [mgiIDA 10872802 2000 "MGI:MGI:96974" "enables"],
+  mgiCapableOfP CL_0000097 GO_0006887
+    [mgiIMP 10551807 1999 "MGI:MGI:1349480" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000097 GO_0007166
+    [mgiIDA 9000133 1996 "MGI:MGI:95494" "acts_upstream_of_or_within",
+     mgiIDA 9000133 1996 "MGI:MGI:95495" "acts_upstream_of_or_within",
+     mgiIEP 9000133 1996 "MGI:MGI:95496" "acts_upstream_of_or_within",
+     mgiIMP 9000133 1996 "MGI:MGI:99515" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000097 GO_0007265
+    [mgiIMP 11435472 2001 "MGI:MGI:97306" "acts_upstream_of_or_within"],
+  mgiCapableOfF CL_0000097 GO_0008083
+    [mgiIDA 12714518 2003 "MGI:MGI:96552" "enables"],
+  mgiCapableOfF CL_0000097 GO_0008233
+    [mgiIDA 23624557 2013 "MGI:MGI:88479" "enables",
+     mgiIDA 23624557 2013 "MGI:MGI:96940" "enables",
+     mgiIDA 23624557 2013 "MGI:MGI:96942" "enables"],
+  mgiCapableOfP CL_0000097 GO_0008625
+    [mgiIDA 15039234 2004 "MGI:MGI:95484" "acts_upstream_of_or_within",
+     mgiIDA 15039234 2004 "MGI:MGI:99255" "acts_upstream_of_or_within",
+     mgiIGI 15039234 2004 "MGI:MGI:97306" "acts_upstream_of_or_within",
+     mgiIGI 15039234 2004 "MGI:MGI:97583" "acts_upstream_of_or_within",
+     mgiIMP 15039234 2004 "MGI:MGI:97306" "acts_upstream_of_or_within",
+     mgiIMP 15039234 2004 "MGI:MGI:97583" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000097 GO_0019221
+    [mgiIDA 10872802 2000 "MGI:MGI:1345171" "acts_upstream_of_or_within",
+     mgiIDA 10872802 2000 "MGI:MGI:96677" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000097 GO_0019370
+    [mgiIDA 9000133 1996 "MGI:MGI:2685746" "acts_upstream_of_or_within",
+     mgiIDA 9000133 1996 "MGI:MGI:95494" "acts_upstream_of_or_within",
+     mgiIMP 9000133 1996 "MGI:MGI:99515" "acts_upstream_of_or_within"],
+  mgiCapableOfF CL_0000097 GO_0019767
+    [mgiIDA 9000133 1996 "MGI:MGI:95494" "enables",
+     mgiIDA 14764707 2004 "MGI:MGI:95496" "enables",
+     mgiIMP 14764707 2004 "MGI:MGI:95496" "enables"],
+  mgiCapableOfF CL_0000097 GO_0019863
+    [mgiIDA 14764707 2004 "MGI:MGI:95495" "contributes_to",
+     mgiIDA 14764707 2004 "MGI:MGI:95496" "contributes_to",
+     mgiIMP 14764707 2004 "MGI:MGI:95496" "contributes_to"],
+  mgiCapableOfP CL_0000097 GO_0032252
+    [mgiIMP 17190838 2007 "MGI:MGI:1314635" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000097 GO_0033364
+    [mgiIMP 624833 1978 "MGI:MGI:107448" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000097 GO_0035556
+    [mgiIDA 9000133 1996 "MGI:MGI:96892" "acts_upstream_of_or_within",
+     mgiIMP 9000133 1996 "MGI:MGI:99515" "acts_upstream_of_or_within",
+     mgiIDA 10872802 2000 "MGI:MGI:96677" "acts_upstream_of_or_within"],
+  mgiCapableOfF CL_0000097 GO_0042288
+    [mgiIDA 18802077 2008 "MGI:MGI:2450532" "enables"],
+  mgiCapableOfP CL_0000097 GO_0043406
+    [mgiIDA 9000133 1996 "MGI:MGI:2685746" "acts_upstream_of_or_within",
+     mgiIDA 9000133 1996 "MGI:MGI:95494" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000097 GO_0043410
+    [mgiIMP 9000133 1996 "MGI:MGI:99515" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000097 GO_0043507
+    [mgiIDA 9000133 1996 "MGI:MGI:2685746" "acts_upstream_of_or_within",
+     mgiIMP 9000133 1996 "MGI:MGI:99515" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000097 GO_0046777
+    [mgiIDA 9000133 1996 "MGI:MGI:96892" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000097 GO_0047496
+    [mgiIMP 17190838 2007 "MGI:MGI:1314635" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000097 GO_0048468
+    [mgiIMP 23624557 2013 "MGI:MGI:2444945" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000097 GO_0048469
+    [mgiIMP 28947740 2017 "MGI:MGI:2444945" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000097 GO_0071277
+    [mgiIDA 23219532 2013 "MGI:MGI:103296" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000097 GO_0090238
+    [mgiIDA 10946309 2000 "MGI:MGI:102468" "involved_in"],
+  mgiCapableOfP CL_0000097 GO_0090630
+    [mgiIMP 17190838 2007 "MGI:MGI:1314635" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000097 GO_0097192
+    [mgiIDA 15039234 2004 "MGI:MGI:96974" "acts_upstream_of_or_within"]]
+
+/-- mononuclear phagocyte -/
+def mgi_CL_0000113 : List Statement := [
+  mgiCapableOfP CL_0000113 GO_0032731
+    [mgiIGI 22198949 2012 "MGI:MGI:1346060" "involved_in"],
+  mgiCapableOfP CL_0000113 GO_0032760
+    [mgiIGI 22198949 2012 "MGI:MGI:1346060" "involved_in"],
+  mgiCapableOfP CL_0000113 GO_0050729
+    [mgiIGI 22198949 2012 "MGI:MGI:1346060" "involved_in"]]
+
+/-- microglial cell -/
+def mgi_CL_0000129 : List Statement := [
+  mgiCapableOfF CL_0000129 GO_0001540
+    [mgiIGI 11240025 2001 "MGI:MGI:98257" "enables",
+     mgiIMP 18981818 2008 "MGI:MGI:96611" "enables",
+     mgiIDA 22198949 2012 "MGI:MGI:1346060" "enables"],
+  mgiCapableOfP CL_0000129 GO_0001774
+    [mgiIGI 7715705 1995 "MGI:MGI:107656" "involved_in",
+     mgiIGI 26227742 2015 "MGI:MGI:107656" "involved_in",
+     mgiIGI 26227742 2015 "MGI:MGI:96629" "involved_in",
+     mgiIGI 29518356 2018 "MGI:MGI:1913150" "involved_in"],
+  mgiCapableOfF CL_0000129 GO_0001851
+    [mgiIGI 20199584 2011 "ComplexPortal:CPX-3129" "enables",
+     mgiIGI 20199584 2011 "MGI:MGI:96607" "enables",
+     mgiIGI 20199584 2011 "MGI:MGI:96611" "enables"],
+  mgiCapableOfP CL_0000129 GO_0002282
+    [mgiIMP 25690660 2015 "MGI:MGI:1277211" "involved_in"],
+  mgiCapableOfP CL_0000129 GO_0002430
+    [mgiIMP 22632727 2012 "MGI:MGI:88227" "involved_in",
+     mgiIMP 22632727 2012 "MGI:MGI:96607" "involved_in"],
+  mgiCapableOfP CL_0000129 GO_0002437
+    [mgiIDA 16157452 2005 "MGI:MGI:88342" "involved_in",
+     mgiIMP 25306442 2014 "MGI:MGI:96157" "involved_in"],
+  mgiCapableOfP CL_0000129 GO_0002724
+    [mgiIMP 28052249 2017 "MGI:MGI:1314883" "involved_in"],
+  mgiCapableOfP CL_0000129 GO_0002862
+    [mgiIMP 29663649 2019 "MGI:MGI:1913150" "involved_in"],
+  mgiCapableOfF CL_0000129 GO_0004175
+    [mgiIMP 25049354 2014 "MGI:MGI:1202395" "enables"],
+  mgiCapableOfF CL_0000129 GO_0004869
+    [mgiIMP 28251676 2017 "MGI:MGI:1298217" "enables"],
+  mgiCapableOfF CL_0000129 GO_0005102
+    [mgiIPI 29518356 2018 "MGI:MGI:1277211" "enables"],
+  mgiCapableOfF CL_0000129 GO_0005125
+    [mgiIDA 26227742 2015 "MGI:MGI:107656" "enables"],
+  mgiCapableOfP CL_0000129 GO_0006898
+    [mgiIMP 20199584 2011 "ComplexPortal:CPX-3129" "involved_in",
+     mgiIMP 20199584 2011 "MGI:MGI:96607" "involved_in",
+     mgiIMP 20199584 2011 "MGI:MGI:96611" "involved_in",
+     mgiIGI 22438044 2012 "MGI:MGI:98257" "involved_in",
+     mgiIMP 22438044 2012 "MGI:MGI:96607" "involved_in"],
+  mgiCapableOfP CL_0000129 GO_0006909
+    [mgiIMP 31197172 2019 "MGI:MGI:1923714" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000129 GO_0006911
+    [mgiIMP 20199584 2011 "ComplexPortal:CPX-3129" "involved_in",
+     mgiIMP 20199584 2011 "MGI:MGI:96607" "involved_in",
+     mgiIMP 20199584 2011 "MGI:MGI:96611" "involved_in",
+     mgiIGI 22438044 2012 "MGI:MGI:98257" "involved_in",
+     mgiIMP 22438044 2012 "MGI:MGI:96607" "involved_in",
+     mgiIMP 22632727 2012 "MGI:MGI:96607" "involved_in"],
+  mgiCapableOfP CL_0000129 GO_0006954
+    [mgiIMP 32102934 2020 "MGI:MGI:95872" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000129 GO_0007040
+    [mgiIGI 9184660 1997 "MGI:MGI:96073" "acts_upstream_of_or_within",
+     mgiIGI 9184660 1997 "MGI:MGI:96074" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000129 GO_0007259
+    [mgiIGI 26227742 2015 "MGI:MGI:107656" "involved_in",
+     mgiIGI 26227742 2015 "MGI:MGI:96629" "involved_in"],
+  mgiCapableOfP CL_0000129 GO_0008284
+    [mgiTAS 26049140 2015 "MGI:MGI:98953" "involved_in"],
+  mgiCapableOfP CL_0000129 GO_0010468
+    [mgiIGI 29518356 2018 "MGI:MGI:1913150" "involved_in"],
+  mgiCapableOfP CL_0000129 GO_0010507
+    [mgiIGI 28802038 2017 "MGI:MGI:1913150" "involved_in"],
+  mgiCapableOfP CL_0000129 GO_0010508
+    [mgiIDA 30208760 2019 "MGI:MGI:1924290" "involved_in"],
+  mgiCapableOfP CL_0000129 GO_0010628
+    [mgiIDA 18941241 2008 "MGI:MGI:104798" "involved_in",
+     mgiIGI 20037584 2010 "MGI:MGI:108005" "involved_in",
+     mgiIGI 20037584 2010 "MGI:MGI:1341296" "involved_in",
+     mgiIGI 20037584 2010 "MGI:MGI:2147032" "involved_in",
+     mgiIGI 20037584 2010 "MGI:MGI:96824" "involved_in",
+     mgiIMP 25690660 2015 "MGI:MGI:1277211" "involved_in",
+     mgiIMP 28628103 2017 "MGI:MGI:98282" "involved_in",
+     mgiIDA 29061364 2018 "MGI:MGI:107656" "involved_in",
+     mgiIDA 29061364 2018 "MGI:MGI:96556" "involved_in",
+     mgiIGI 29073081 2017 "MGI:MGI:1913150" "involved_in"],
+  mgiCapableOfP CL_0000129 GO_0010629
+    [mgiIMP 11240025 2001 "MGI:MGI:98257" "involved_in",
+     mgiIMP 28628103 2017 "MGI:MGI:98282" "involved_in",
+     mgiIDA 29061364 2018 "MGI:MGI:107656" "involved_in"],
+  mgiCapableOfP CL_0000129 GO_0010812
+    [mgiIMP 18981818 2008 "MGI:MGI:1096342" "involved_in"],
+  mgiCapableOfP CL_0000129 GO_0010875
+    [mgiIMP 31902528 2020 "MGI:MGI:1913150" "involved_in",
+     mgiIMP 31902528 2020 "MGI:MGI:88057" "involved_in"],
+  mgiCapableOfP CL_0000129 GO_0014015
+    [mgiIMP 26134658 2015 "MGI:MGI:96559" "involved_in"],
+  mgiCapableOfF CL_0000129 GO_0022857
+    [mgiIDA 28543680 2017 "MGI:MGI:1333817" "enables"],
+  mgiCapableOfP CL_0000129 GO_0030163
+    [mgiIMP 20876579 2010 "MGI:MGI:96412" "involved_in"],
+  mgiCapableOfF CL_0000129 GO_0030546
+    [mgiIDA 11316806 2001 "MGI:MGI:88059" "enables",
+     mgiIDA 26227742 2015 "MGI:MGI:96629" "enables"],
+  mgiCapableOfP CL_0000129 GO_0030900
+    [mgiIDA 18685038 2008 "MGI:MGI:1277211" "involved_in",
+     mgiIDA 18685038 2008 "MGI:MGI:96607" "involved_in"],
+  mgiCapableOfP CL_0000129 GO_0031641
+    [mgiIGI 28052249 2017 "MGI:MGI:1314883" "involved_in"],
+  mgiCapableOfP CL_0000129 GO_0032008
+    [mgiIGI 28802038 2017 "MGI:MGI:1913150" "involved_in"],
+  mgiCapableOfP CL_0000129 GO_0032496
+    [mgiIMP 25158758 2014 "MGI:MGI:109496" "involved_in",
+     mgiIMP 25306442 2014 "MGI:MGI:96157" "involved_in"],
+  mgiCapableOfP CL_0000129 GO_0032675
+    [mgiIGI 29518356 2018 "MGI:MGI:1913150" "involved_in"],
+  mgiCapableOfP CL_0000129 GO_0032680
+    [mgiIGI 23499256 2013 "MGI:MGI:1333815" "involved_in"],
+  mgiCapableOfP CL_0000129 GO_0032693
+    [mgiIMP 25690660 2015 "MGI:MGI:1277211" "involved_in"],
+  mgiCapableOfP CL_0000129 GO_0032720
+    [mgiIDA 29061364 2018 "MGI:MGI:96556" "involved_in"],
+  mgiCapableOfP CL_0000129 GO_0032731
+    [mgiIMP 25690660 2015 "MGI:MGI:1277211" "involved_in",
+     mgiIDA 26227742 2015 "MGI:MGI:107656" "involved_in",
+     mgiIGI 26227742 2015 "MGI:MGI:96629" "involved_in"],
+  mgiCapableOfP CL_0000129 GO_0032755
+    [mgiIMP 25690660 2015 "MGI:MGI:1277211" "involved_in"],
+  mgiCapableOfP CL_0000129 GO_0032760
+    [mgiIGI 7715705 1995 "MGI:MGI:107656" "involved_in",
+     mgiIMP 25049354 2014 "MGI:MGI:1202395" "involved_in",
+     mgiIMP 25690660 2015 "MGI:MGI:1277211" "involved_in",
+     mgiIGI 26227742 2015 "MGI:MGI:107656" "involved_in",
+     mgiIGI 26227742 2015 "MGI:MGI:96629" "involved_in",
+     mgiIDA 29061364 2018 "MGI:MGI:107656" "involved_in"],
+  mgiCapableOfP CL_0000129 GO_0032911
+    [mgiIMP 25690660 2015 "MGI:MGI:1277211" "involved_in"],
+  mgiCapableOfP CL_0000129 GO_0032930
+    [mgiIDA 18685038 2008 "MGI:MGI:1277211" "involved_in",
+     mgiIDA 18685038 2008 "MGI:MGI:96607" "involved_in"],
+  mgiCapableOfP CL_0000129 GO_0034138
+    [mgiIMP 25158758 2014 "MGI:MGI:101773" "involved_in"],
+  mgiCapableOfP CL_0000129 GO_0034351
+    [mgiIMP 29663649 2019 "MGI:MGI:1913150" "involved_in"],
+  mgiCapableOfF CL_0000129 GO_0038023
+    [mgiIMP 29518356 2018 "MGI:MGI:1913150" "enables"],
+  mgiCapableOfF CL_0000129 GO_0038024
+    [mgiIMP 20199584 2011 "ComplexPortal:CPX-3129" "enables",
+     mgiIMP 20199584 2011 "MGI:MGI:96607" "contributes_to",
+     mgiIMP 20199584 2011 "MGI:MGI:96611" "contributes_to",
+     mgiIGI 22438044 2012 "MGI:MGI:96607" "enables",
+     mgiIGI 22438044 2012 "MGI:MGI:98257" "enables"],
+  mgiCapableOfP CL_0000129 GO_0042129
+    [mgiIMP 28052249 2017 "MGI:MGI:1314883" "involved_in"],
+  mgiCapableOfP CL_0000129 GO_0042177
+    [mgiIMP 20876579 2010 "MGI:MGI:106040" "involved_in",
+     mgiIMP 20876579 2010 "MGI:MGI:96159" "involved_in"],
+  mgiCapableOfP CL_0000129 GO_0042554
+    [mgiIMP 11156938 2001 "MGI:MGI:97283" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000129 GO_0043124
+    [mgiIMP 29663649 2019 "MGI:MGI:1913150" "involved_in"],
+  mgiCapableOfP CL_0000129 GO_0043268
+    [mgiIMP 29518356 2018 "MGI:MGI:1913150" "involved_in"],
+  mgiCapableOfP CL_0000129 GO_0044794
+    [mgiIGI 20889566 2010 "MGI:MGI:107656" "involved_in",
+     mgiIGI 20889566 2010 "MGI:MGI:1339758" "involved_in"],
+  mgiCapableOfF CL_0000129 GO_0044877
+    [mgiIPI 22198949 2012 "MGI:MGI:1346060" "enables"],
+  mgiCapableOfP CL_0000129 GO_0045087
+    [mgiIC 23499256 2013 "MGI:MGI:1333815" "involved_in"],
+  mgiCapableOfP CL_0000129 GO_0045348
+    [mgiIGI 26227742 2015 "MGI:MGI:107656" "involved_in",
+     mgiIGI 26227742 2015 "MGI:MGI:96629" "involved_in"],
+  mgiCapableOfP CL_0000129 GO_0045428
+    [mgiIGI 23499256 2013 "MGI:MGI:1333815" "involved_in"],
+  mgiCapableOfP CL_0000129 GO_0045429
+    [mgiIGI 20037584 2010 "MGI:MGI:107899" "involved_in",
+     mgiIGI 20037584 2010 "MGI:MGI:1341296" "involved_in",
+     mgiIGI 20037584 2010 "MGI:MGI:96824" "involved_in"],
+  mgiCapableOfP CL_0000129 GO_0045728
+    [mgiIMP 30548312 2019 "MGI:MGI:1913150" "involved_in"],
+  mgiCapableOfP CL_0000129 GO_0045821
+    [mgiIDA 29061364 2018 "MGI:MGI:107656" "involved_in"],
+  mgiCapableOfP CL_0000129 GO_0045944
+    [mgiIGI 26227742 2015 "MGI:MGI:107656" "involved_in",
+     mgiIGI 26227742 2015 "MGI:MGI:96629" "involved_in",
+     mgiIDA 29061364 2018 "MGI:MGI:107656" "involved_in"],
+  mgiCapableOfP CL_0000129 GO_0048260
+    [mgiIDA 18941241 2008 "MGI:MGI:96556" "involved_in",
+     mgiIGI 20199584 2011 "MGI:MGI:88227" "involved_in",
+     mgiIMP 22438044 2012 "MGI:MGI:88227" "involved_in"],
+  mgiCapableOfP CL_0000129 GO_0048678
+    [mgiIMP 25690660 2015 "MGI:MGI:1277211" "involved_in"],
+  mgiCapableOfP CL_0000129 GO_0050709
+    [mgiIMP 20876579 2010 "MGI:MGI:106040" "involved_in",
+     mgiIMP 20876579 2010 "MGI:MGI:96159" "involved_in"],
+  mgiCapableOfP CL_0000129 GO_0050765
+    [mgiIMP 21401967 2011 "MGI:MGI:108563" "involved_in"],
+  mgiCapableOfP CL_0000129 GO_0050766
+    [mgiIGI 25381879 2015 "MGI:MGI:98351" "involved_in",
+     mgiIMP 29663649 2019 "MGI:MGI:1913150" "involved_in"],
+  mgiCapableOfP CL_0000129 GO_0050866
+    [mgiIDA 29407460 2018 "MGI:MGI:1913150" "involved_in"],
+  mgiCapableOfP CL_0000129 GO_0050918
+    [mgiIGI 11316806 2001 "MGI:MGI:1278319" "involved_in"],
+  mgiCapableOfP CL_0000129 GO_0050921
+    [mgiIGI 28483841 2017 "MGI:MGI:1913150" "involved_in"],
+  mgiCapableOfP CL_0000129 GO_0051898
+    [mgiIMP 29663649 2019 "MGI:MGI:1913150" "involved_in"],
+  mgiCapableOfP CL_0000129 GO_0060075
+    [mgiIMP 29518356 2018 "MGI:MGI:1913150" "involved_in"],
+  mgiCapableOfP CL_0000129 GO_0060100
+    [mgiIGI 20199584 2011 "MGI:MGI:88227" "involved_in",
+     mgiIMP 22438044 2012 "MGI:MGI:88227" "involved_in",
+     mgiIMP 22632727 2012 "MGI:MGI:88227" "involved_in"],
+  mgiCapableOfP CL_0000129 GO_0060101
+    [mgiIDA 24227736 2013 "MGI:MGI:1932475" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000129 GO_0071222
+    [mgiIDA 16157452 2005 "MGI:MGI:88342" "involved_in",
+     mgiIGI 23499256 2013 "MGI:MGI:1333815" "involved_in",
+     mgiIMP 25049354 2014 "MGI:MGI:1202395" "involved_in",
+     mgiIDA 28096568 2016 "MGI:MGI:96113" "involved_in",
+     mgiIDA 28096568 2016 "MGI:MGI:96824" "involved_in"],
+  mgiCapableOfP CL_0000129 GO_0071640
+    [mgiIGI 29518356 2018 "MGI:MGI:1913150" "involved_in"],
+  mgiCapableOfP CL_0000129 GO_0097242
+    [mgiIMP 11240025 2001 "MGI:MGI:98257" "involved_in",
+     mgiIGI 20199584 2011 "MGI:MGI:88227" "involved_in",
+     mgiIGI 20199584 2011 "MGI:MGI:96607" "involved_in",
+     mgiIMP 20199584 2011 "ComplexPortal:CPX-3129" "involved_in",
+     mgiIMP 20199584 2011 "MGI:MGI:96611" "involved_in",
+     mgiIMP 20876579 2010 "MGI:MGI:96412" "involved_in",
+     mgiIGI 22438044 2012 "MGI:MGI:98257" "involved_in",
+     mgiIMP 22438044 2012 "MGI:MGI:88227" "involved_in",
+     mgiIMP 22438044 2012 "MGI:MGI:96607" "involved_in",
+     mgiIMP 27033548 2016 "ComplexPortal:CPX-3129" "involved_in"],
+  mgiCapableOfP CL_0000129 GO_0098657
+    [mgiIGI 29073081 2017 "MGI:MGI:1913150" "involved_in"],
+  mgiCapableOfP CL_0000129 GO_0120035
+    [mgiIMP 28483841 2017 "MGI:MGI:1913150" "involved_in"],
+  mgiCapableOfP CL_0000129 GO_0140052
+    [mgiIDA 16157452 2005 "MGI:MGI:88342" "involved_in"],
+  mgiCapableOfF CL_0000129 GO_0140315
+    [mgiIMP 29624734 2018 "MGI:MGI:1351641" "enables"],
+  mgiCapableOfP CL_0000129 GO_0140420
+    [mgiIMP 35714613 2022 "MGI:MGI:1351872" "acts_upstream_of_or_within",
+     mgiISS 35714613 2022 "MGI:MGI:1351872" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000129 GO_0150063
+    [mgiIGI 26948129 2016 "MGI:MGI:1918089" "involved_in"],
+  mgiCapableOfP CL_0000129 GO_0150077
+    [mgiIGI 28052249 2017 "MGI:MGI:1314883" "involved_in"],
+  mgiCapableOfP CL_0000129 GO_0150078
+    [mgiIMP 25049354 2014 "MGI:MGI:1202395" "involved_in"],
+  mgiCapableOfP CL_0000129 GO_1900015
+    [mgiIMP 29663649 2019 "MGI:MGI:1913150" "involved_in"],
+  mgiCapableOfP CL_0000129 GO_1900222
+    [mgiIGI 17255335 2007 "MGI:MGI:104798" "involved_in",
+     mgiIGI 17255335 2007 "MGI:MGI:107655" "involved_in",
+     mgiIGI 17255335 2007 "MGI:MGI:107656" "involved_in",
+     mgiIMP 20876579 2010 "MGI:MGI:106040" "involved_in",
+     mgiIMP 20876579 2010 "MGI:MGI:96159" "involved_in",
+     mgiIDA 29061364 2018 "MGI:MGI:107656" "involved_in"],
+  mgiCapableOfP CL_0000129 GO_1900223
+    [mgiIDA 18941241 2008 "MGI:MGI:96556" "involved_in",
+     mgiIMP 26949937 2016 "MGI:MGI:1913150" "involved_in"],
+  mgiCapableOfP CL_0000129 GO_1900272
+    [mgiIMP 15601948 2004 "MGI:MGI:1277211" "involved_in"],
+  mgiCapableOfP CL_0000129 GO_1901800
+    [mgiIMP 29518356 2018 "MGI:MGI:1913150" "involved_in"],
+  mgiCapableOfP CL_0000129 GO_1901857
+    [mgiIDA 29061364 2018 "MGI:MGI:96556" "involved_in"],
+  mgiCapableOfP CL_0000129 GO_1902533
+    [mgiIGI 29518356 2018 "MGI:MGI:1913150" "involved_in"],
+  mgiCapableOfP CL_0000129 GO_1903265
+    [mgiIMP 25049354 2014 "MGI:MGI:1202395" "involved_in"],
+  mgiCapableOfP CL_0000129 GO_1903980
+    [mgiIMP 25049354 2014 "MGI:MGI:1202395" "acts_upstream_of"],
+  mgiCapableOfP CL_0000129 GO_1904093
+    [mgiIGI 28802038 2017 "MGI:MGI:1913150" "involved_in"],
+  mgiCapableOfP CL_0000129 GO_1904141
+    [mgiIGI 28483841 2017 "MGI:MGI:1913150" "involved_in",
+     mgiIMP 28483841 2017 "MGI:MGI:1913150" "involved_in",
+     mgiIGI 29518356 2018 "MGI:MGI:1913150" "involved_in"],
+  mgiCapableOfP CL_0000129 GO_1904645
+    [mgiIDA 28912710 2017 "MGI:MGI:97009" "involved_in",
+     mgiIDA 28912710 2017 "MGI:MGI:97011" "involved_in"],
+  mgiCapableOfP CL_0000129 GO_1904646
+    [mgiIDA 11316806 2001 "MGI:MGI:1278319" "involved_in",
+     mgiIGI 29518356 2018 "MGI:MGI:1913150" "involved_in"],
+  mgiCapableOfP CL_0000129 GO_1905291
+    [mgiIGI 28802038 2017 "MGI:MGI:1913150" "involved_in"],
+  mgiCapableOfF CL_0000129 GO_1990782
+    [mgiIPI 29518356 2018 "MGI:MGI:1913150" "enables"],
+  mgiCapableOfP CL_0000129 GO_2001171
+    [mgiIMP 28802038 2017 "MGI:MGI:1913150" "involved_in",
+     mgiIDA 29061364 2018 "MGI:MGI:96556" "involved_in"],
+  mgiCapableOfP CL_0000129 GO_2001238
+    [mgiIGI 20037584 2010 "MGI:MGI:1341296" "involved_in",
+     mgiIGI 20037584 2010 "MGI:MGI:96824" "involved_in"]]
+
+/-- macrophage -/
+def mgi_CL_0000235 : List Statement := [
+  mgiCapableOfP CL_0000235 GO_0000045
+    [mgiIDA 16888103 2006 "MGI:MGI:107567" "involved_in"],
+  mgiCapableOfP CL_0000235 GO_0000122
+    [mgiIMP 19299558 2009 "MGI:MGI:1337080" "acts_upstream_of_or_within",
+     mgiIMP 19299558 2009 "MGI:MGI:1349717" "acts_upstream_of_or_within",
+     mgiIMP 24035364 2013 "MGI:MGI:107931" "acts_upstream_of_or_within"],
+  mgiCapableOfF CL_0000235 GO_0000981
+    [mgiIDA 16025117 2005 "MGI:MGI:103038" "enables",
+     mgiTAS 29435413 2018 "MGI:MGI:103290" "contributes_to"],
+  mgiCapableOfF CL_0000235 GO_0000987
+    [mgiIDA 16886906 2006 "MGI:MGI:101786" "enables"],
+  mgiCapableOfF CL_0000235 GO_0001227
+    [mgiIDA 24675724 2014 "MGI:MGI:99150" "enables"],
+  mgiCapableOfF CL_0000235 GO_0001567
+    [mgiIDA 29033131 2017 "MGI:MGI:1333869" "enables"],
+  mgiCapableOfP CL_0000235 GO_0001819
+    [mgiIMP 20937702 2010 "MGI:MGI:109496" "involved_in",
+     mgiIMP 20937702 2010 "MGI:MGI:2159682" "involved_in"],
+  mgiCapableOfP CL_0000235 GO_0001845
+    [mgiIMP 11544318 2001 "MGI:MGI:1339957" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000235 GO_0001878
+    [mgiIMP 22041900 2011 "MGI:MGI:1861231" "involved_in",
+     mgiIMP 22041900 2011 "MGI:MGI:97616" "involved_in"],
+  mgiCapableOfP CL_0000235 GO_0001879
+    [mgiIMP 22041900 2011 "MGI:MGI:1861231" "involved_in"],
+  mgiCapableOfP CL_0000235 GO_0002223
+    [mgiIMP 22041900 2011 "MGI:MGI:1861231" "involved_in",
+     mgiIMP 22041900 2011 "MGI:MGI:97616" "involved_in"],
+  mgiCapableOfP CL_0000235 GO_0002281
+    [mgiIMP 22041900 2011 "MGI:MGI:97616" "involved_in"],
+  mgiCapableOfP CL_0000235 GO_0002438
+    [mgiIMP 30248149 2018 "MGI:MGI:2141990" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000235 GO_0002526
+    [mgiIMP 17932563 2007 "MGI:MGI:1353448" "acts_upstream_of_or_within",
+     mgiIDA 30248149 2018 "MGI:MGI:2653833" "acts_upstream_of_or_within",
+     mgiIMP 30248149 2018 "MGI:MGI:2141990" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000235 GO_0002720
+    [mgiIMP 22733818 2012 "MGI:MGI:108046" "involved_in"],
+  mgiCapableOfP CL_0000235 GO_0002724
+    [mgiIMP 28052249 2017 "MGI:MGI:1314883" "involved_in"],
+  mgiCapableOfP CL_0000235 GO_0002755
+    [mgiIGI 12719478 2003 "MGI:MGI:108005" "acts_upstream_of_or_within",
+     mgiIGI 12719478 2003 "MGI:MGI:1346060" "acts_upstream_of_or_within",
+     mgiIMP 12872135 2003 "MGI:MGI:108005" "acts_upstream_of_or_within",
+     mgiIMP 14764662 2004 "MGI:MGI:108005" "acts_upstream_of_or_within",
+     mgiIGI 20037584 2010 "MGI:MGI:1341296" "involved_in",
+     mgiIGI 20037584 2010 "MGI:MGI:96824" "involved_in"],
+  mgiCapableOfP CL_0000235 GO_0002756
+    [mgiIMP 12872135 2003 "MGI:MGI:2147032" "acts_upstream_of_or_within"],
+  mgiCapableOfF CL_0000235 GO_0003677
+    [mgiIDA 16886906 2006 "MGI:MGI:98372" "enables",
+     mgiIDA 23980096 2013 "MGI:MGI:97312" "enables"],
+  mgiCapableOfF CL_0000235 GO_0003985
+    [mgiIDA 32513690 2020 "MGI:MGI:2136381" "enables"],
+  mgiCapableOfF CL_0000235 GO_0004222
+    [mgiIMP 24990232 2014 "MGI:MGI:101900" "enables"],
+  mgiCapableOfF CL_0000235 GO_0004672
+    [mgiIMP 23100514 2012 "MGI:MGI:98397" "enables"],
+  mgiCapableOfF CL_0000235 GO_0004713
+    [mgiIDA 23100514 2012 "MGI:MGI:87859" "enables",
+     mgiIDA 23100514 2012 "MGI:MGI:87860" "enables"],
+  mgiCapableOfF CL_0000235 GO_0004715
+    [mgiIDA 16025117 2005 "MGI:MGI:96629" "enables"],
+  mgiCapableOfF CL_0000235 GO_0004864
+    [mgiIMP 17954568 2007 "MGI:MGI:108563" "enables"],
+  mgiCapableOfF CL_0000235 GO_0004888
+    [mgiIDA 16025117 2005 "MGI:MGI:99779" "enables",
+     mgiIDA 20706987 2010 "MGI:MGI:99779" "enables"],
+  mgiCapableOfF CL_0000235 GO_0004930
+    [mgiISO 25411203 2015 "MGI:MGI:1929509" "enables"],
+  mgiCapableOfF CL_0000235 GO_0005031
+    [mgiIMP 11588035 2001 "MGI:MGI:1314884" "enables"],
+  mgiCapableOfF CL_0000235 GO_0005041
+    [mgiIMP 17148552 2007 "MGI:MGI:96765" "enables"],
+  mgiCapableOfF CL_0000235 GO_0005102
+    [mgiIPI 15331634 2004 "MGI:MGI:95713" "enables"],
+  mgiCapableOfF CL_0000235 GO_0005384
+    [mgiIMP 11067873 2000 "MGI:MGI:1345275" "enables"],
+  mgiCapableOfF CL_0000235 GO_0005515
+    [mgiIPI 15331634 2004 "MGI:MGI:1339957" "enables",
+     mgiIPI 17543387 2008 "MGI:MGI:2442358" "enables",
+     mgiIPI 17543387 2008 "MGI:MGI:95496" "enables",
+     mgiIPI 17954568 2007 "MGI:MGI:96055" "enables",
+     mgiIPI 17954568 2007 "MGI:MGI:99511" "enables",
+     mgiIPI 20530874 2010 "MGI:MGI:103038" "enables",
+     mgiIPI 20530874 2010 "MGI:MGI:1315204" "enables",
+     mgiIPI 26642356 2016 "MGI:MGI:1890645" "enables",
+     mgiIPI 26642356 2016 "MGI:MGI:2653833" "enables",
+     mgiIPI 31076723 2020 "MGI:MGI:1924983" "enables",
+     mgiIPI 31076723 2020 "MGI:MGI:2156367" "enables"],
+  mgiCapableOfP CL_0000235 GO_0006308
+    [mgiIMP 15568025 2005 "MGI:MGI:1329019" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000235 GO_0006357
+    [mgiTAS 29435413 2018 "MGI:MGI:103290" "involved_in"],
+  mgiCapableOfP CL_0000235 GO_0006606
+    [mgiIMP 22042868 2011 "MGI:MGI:97362" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000235 GO_0006828
+    [mgiIMP 11067873 2000 "MGI:MGI:1345275" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000235 GO_0006879
+    [mgiIMP 17632513 2007 "MGI:MGI:1920075" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000235 GO_0006909
+    [mgiIMP 17420270 2007 "MGI:MGI:1917700" "acts_upstream_of_or_within",
+     mgiIMP 17932563 2007 "MGI:MGI:1353448" "acts_upstream_of_or_within",
+     mgiIMP 22665498 2012 "MGI:MGI:87859" "acts_upstream_of_or_within",
+     mgiIMP 22665498 2012 "MGI:MGI:87860" "acts_upstream_of_or_within",
+     mgiIGI 23100514 2012 "MGI:MGI:87859" "acts_upstream_of_or_within",
+     mgiIGI 23100514 2012 "MGI:MGI:87860" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000235 GO_0006911
+    [mgiIMP 10878804 2000 "MGI:MGI:99607" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000235 GO_0006935
+    [mgiIMP 30952817 2019 "MGI:MGI:88170" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000235 GO_0006950
+    [mgiIMP 35757735 2022 "MGI:MGI:1925000" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000235 GO_0006954
+    [mgiIMP 30952817 2019 "MGI:MGI:88170" "acts_upstream_of_or_within",
+     mgiIMP 31980577 2020 "MGI:MGI:1915864" "acts_upstream_of_or_within",
+     mgiIMP 33080044 2021 "MGI:MGI:1914695" "acts_upstream_of_or_within",
+     mgiIMP 35757735 2022 "MGI:MGI:1925000" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000235 GO_0006955
+    [mgiIMP 22042868 2011 "MGI:MGI:88170" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000235 GO_0006986
+    [mgiIMP 30880003 2019 "MGI:MGI:2135962" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000235 GO_0007040
+    [mgiIGI 8896570 1996 "MGI:MGI:96073" "acts_upstream_of_or_within",
+     mgiIGI 8896570 1996 "MGI:MGI:96074" "acts_upstream_of_or_within",
+     mgiIGI 9184660 1997 "MGI:MGI:96073" "acts_upstream_of_or_within",
+     mgiIGI 9184660 1997 "MGI:MGI:96074" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000235 GO_0007204
+    [mgiISO 25411203 2015 "MGI:MGI:1929509" "involved_in",
+     mgiISO 25411203 2015 "MGI:MGI:2387642" "involved_in"],
+  mgiCapableOfP CL_0000235 GO_0007252
+    [mgiIDA 18820689 2008 "MGI:MGI:98223" "acts_upstream_of_or_within",
+     mgiIMP 18820689 2008 "MGI:MGI:96824" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000235 GO_0007259
+    [mgiIDA 20530874 2010 "MGI:MGI:1933533" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000235 GO_0007266
+    [mgiIGI 15860730 2005 "MGI:MGI:107187" "acts_upstream_of_or_within"],
+  mgiCapableOfF CL_0000235 GO_0008009
+    [mgiISO 25411203 2015 "MGI:MGI:2387642" "enables"],
+  mgiCapableOfP CL_0000235 GO_0008228
+    [mgiIDA 14691481 2004 "MGI:MGI:1923724" "acts_upstream_of_or_within",
+     mgiIMP 14691481 2004 "MGI:MGI:1923724" "acts_upstream_of_or_within"],
+  mgiCapableOfF CL_0000235 GO_0008320
+    [mgiIMP 29937375 2018 "MGI:MGI:99607" "enables"],
+  mgiCapableOfP CL_0000235 GO_0009306
+    [mgiIMP 17632513 2007 "MGI:MGI:1920075" "acts_upstream_of_or_within",
+     mgiIMP 29937375 2018 "MGI:MGI:99607" "involved_in"],
+  mgiCapableOfP CL_0000235 GO_0010467
+    [mgiIMP 22042868 2011 "MGI:MGI:97362" "acts_upstream_of_or_within",
+     mgiIMP 29431742 2018 "MGI:MGI:1914290" "involved_in",
+     mgiIMP 29431742 2018 "MGI:MGI:98214" "involved_in",
+     mgiIMP 30952817 2019 "MGI:MGI:88170" "acts_upstream_of_or_within",
+     mgiIMP 32513690 2020 "MGI:MGI:2136381" "involved_in"],
+  mgiCapableOfP CL_0000235 GO_0010508
+    [mgiIMP 16888103 2006 "MGI:MGI:107567" "involved_in",
+     mgiIMP 17658277 2007 "MGI:MGI:2147032" "involved_in"],
+  mgiCapableOfP CL_0000235 GO_0010628
+    [mgiIGI 20037584 2010 "MGI:MGI:1341296" "involved_in",
+     mgiIGI 20037584 2010 "MGI:MGI:96824" "involved_in",
+     mgiIMP 20037584 2010 "MGI:MGI:107899" "involved_in",
+     mgiIMP 20037584 2010 "MGI:MGI:108005" "involved_in",
+     mgiIMP 20037584 2010 "MGI:MGI:1341296" "involved_in",
+     mgiIMP 20037584 2010 "MGI:MGI:2147032" "involved_in",
+     mgiIMP 20037584 2010 "MGI:MGI:96824" "involved_in"],
+  mgiCapableOfP CL_0000235 GO_0010629
+    [mgiIMP 20978343 2010 "MGI:MGI:107899" "involved_in"],
+  mgiCapableOfP CL_0000235 GO_0010875
+    [mgiIMP 28082258 2017 "MGI:MGI:1914734" "involved_in"],
+  mgiCapableOfP CL_0000235 GO_0015031
+    [mgiIMP 17632513 2007 "MGI:MGI:1920075" "acts_upstream_of_or_within"],
+  mgiCapableOfF CL_0000235 GO_0015232
+    [mgiIMP 31571584 2019 "MGI:MGI:1914989" "enables"],
+  mgiCapableOfP CL_0000235 GO_0016236
+    [mgiIMP 24035364 2013 "MGI:MGI:1921494" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000235 GO_0019221
+    [mgiIMP 11588035 2001 "MGI:MGI:1314884" "acts_upstream_of_or_within",
+     mgiIDA 12872135 2003 "MGI:MGI:103063" "acts_upstream_of_or_within"],
+  mgiCapableOfF CL_0000235 GO_0019901
+    [mgiIPI 17954568 2007 "MGI:MGI:99511" "enables"],
+  mgiCapableOfF CL_0000235 GO_0019903
+    [mgiIPI 17954568 2007 "MGI:MGI:108563" "enables",
+     mgiIPI 17954568 2007 "MGI:MGI:1338071" "enables",
+     mgiIPI 17954568 2007 "MGI:MGI:1929658" "enables"],
+  mgiCapableOfP CL_0000235 GO_0023061
+    [mgiIMP 29937375 2018 "MGI:MGI:99607" "involved_in"],
+  mgiCapableOfP CL_0000235 GO_0030036
+    [mgiIMP 15860730 2005 "MGI:MGI:107187" "acts_upstream_of_or_within",
+     mgiIGI 17116687 2007 "MGI:MGI:107771" "acts_upstream_of_or_within",
+     mgiIGI 17116687 2007 "MGI:MGI:88141" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000235 GO_0030301
+    [mgiIMP 17148552 2007 "MGI:MGI:96765" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000235 GO_0030837
+    [mgiIGI 22198949 2012 "MGI:MGI:1346060" "involved_in"],
+  mgiCapableOfF CL_0000235 GO_0031490
+    [mgiIDA 29431742 2018 "MGI:MGI:1352463" "enables",
+     mgiIDA 29431742 2018 "MGI:MGI:98214" "enables",
+     mgiIDA 29431742 2018 "MGI:MGI:98215" "enables",
+     mgiIMP 29431742 2018 "MGI:MGI:1352462" "enables"],
+  mgiCapableOfP CL_0000235 GO_0031663
+    [mgiIMP 11894098 2002 "MGI:MGI:1891456" "acts_upstream_of_or_within",
+     mgiIDA 12855817 2003 "MGI:MGI:107420" "acts_upstream_of_or_within",
+     mgiIDA 12855817 2003 "MGI:MGI:1859179" "acts_upstream_of_or_within",
+     mgiIDA 12872135 2003 "MGI:MGI:103063" "acts_upstream_of_or_within",
+     mgiIDA 12872135 2003 "MGI:MGI:104741" "acts_upstream_of_or_within",
+     mgiIDA 12872135 2003 "MGI:MGI:1346858" "acts_upstream_of_or_within",
+     mgiIDA 12872135 2003 "MGI:MGI:1346859" "acts_upstream_of_or_within",
+     mgiIDA 12872135 2003 "MGI:MGI:1346865" "acts_upstream_of_or_within",
+     mgiIDA 12872135 2003 "MGI:MGI:1859179" "acts_upstream_of_or_within",
+     mgiIMP 12872135 2003 "MGI:MGI:2147032" "acts_upstream_of_or_within",
+     mgiIDA 18261938 2008 "MGI:MGI:104741" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000235 GO_0031665
+    [mgiIGI 17954568 2007 "MGI:MGI:96055" "involved_in",
+     mgiIMP 17954568 2007 "MGI:MGI:108563" "involved_in"],
+  mgiCapableOfP CL_0000235 GO_0031666
+    [mgiIMP 17954568 2007 "MGI:MGI:99511" "involved_in"],
+  mgiCapableOfP CL_0000235 GO_0032060
+    [mgiIMP 25651887 2015 "MGI:MGI:1339957" "involved_in",
+     mgiIMP 25651887 2015 "MGI:MGI:2145890" "involved_in"],
+  mgiCapableOfP CL_0000235 GO_0032369
+    [mgiIDA 24675724 2014 "MGI:MGI:894659" "involved_in"],
+  mgiCapableOfP CL_0000235 GO_0032495
+    [mgiIDA 12527755 2003 "MGI:MGI:103290" "acts_upstream_of_or_within",
+     mgiIMP 14560001 2003 "MGI:MGI:2429397" "acts_upstream_of_or_within",
+     mgiIDA 15220916 2004 "MGI:MGI:2429397" "acts_upstream_of_or_within",
+     mgiIMP 15220916 2004 "MGI:MGI:2429397" "acts_upstream_of_or_within",
+     mgiIDA 15692051 2005 "MGI:MGI:104741" "acts_upstream_of_or_within",
+     mgiIDA 15692051 2005 "MGI:MGI:1346865" "acts_upstream_of_or_within",
+     mgiIMP 15692051 2005 "MGI:MGI:2429397" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000235 GO_0032496
+    [mgiIMP 10607756 2000 "MGI:MGI:108005" "acts_upstream_of_or_within",
+     mgiIMP 10607756 2000 "MGI:MGI:96824" "acts_upstream_of_or_within",
+     mgiIMP 12719478 2003 "MGI:MGI:108005" "acts_upstream_of_or_within",
+     mgiIDA 12855817 2003 "MGI:MGI:107420" "acts_upstream_of_or_within",
+     mgiIDA 12855817 2003 "MGI:MGI:1859179" "acts_upstream_of_or_within",
+     mgiIMP 12855817 2003 "MGI:MGI:2147032" "acts_upstream_of_or_within",
+     mgiIDA 12872135 2003 "MGI:MGI:103063" "acts_upstream_of_or_within",
+     mgiIDA 12872135 2003 "MGI:MGI:104741" "acts_upstream_of_or_within",
+     mgiIDA 12872135 2003 "MGI:MGI:1346858" "acts_upstream_of_or_within",
+     mgiIDA 12872135 2003 "MGI:MGI:1346859" "acts_upstream_of_or_within",
+     mgiIDA 12872135 2003 "MGI:MGI:1346865" "acts_upstream_of_or_within",
+     mgiIDA 12872135 2003 "MGI:MGI:1859179" "acts_upstream_of_or_within",
+     mgiIGI 12872135 2003 "MGI:MGI:108005" "acts_upstream_of_or_within",
+     mgiIGI 12872135 2003 "MGI:MGI:2147032" "acts_upstream_of_or_within",
+     mgiIMP 12872135 2003 "MGI:MGI:108005" "acts_upstream_of_or_within",
+     mgiIMP 12872135 2003 "MGI:MGI:2147032" "acts_upstream_of_or_within",
+     mgiIDA 15240711 2004 "MGI:MGI:1339957" "acts_upstream_of_or_within",
+     mgiIMP 15692051 2005 "MGI:MGI:2429397" "acts_upstream_of_or_within",
+     mgiIDA 22042868 2011 "MGI:MGI:88170" "acts_upstream_of_or_within",
+     mgiIMP 31980577 2020 "MGI:MGI:1915864" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000235 GO_0032680
+    [mgiIGI 24020373 2013 "MGI:MGI:1926245" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000235 GO_0032688
+    [mgiIMP 17954568 2007 "MGI:MGI:108563" "involved_in",
+     mgiIMP 24670807 2014 "MGI:MGI:2138446" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000235 GO_0032715
+    [mgiIGI 17954568 2007 "MGI:MGI:96055" "involved_in",
+     mgiIMP 17954568 2007 "MGI:MGI:108563" "involved_in",
+     mgiIMP 23303671 2013 "MGI:MGI:1859547" "involved_in",
+     mgiIMP 25063865 2014 "MGI:MGI:1859547" "involved_in"],
+  mgiCapableOfP CL_0000235 GO_0032720
+    [mgiIGI 17954568 2007 "MGI:MGI:96055" "involved_in",
+     mgiIMP 17954568 2007 "MGI:MGI:108563" "involved_in",
+     mgiIGI 22198949 2012 "MGI:MGI:1341296" "involved_in",
+     mgiIMP 23303671 2013 "MGI:MGI:1859547" "involved_in",
+     mgiIMP 25063865 2014 "MGI:MGI:1859547" "involved_in"],
+  mgiCapableOfP CL_0000235 GO_0032722
+    [mgiIMP 20937702 2010 "MGI:MGI:109496" "involved_in",
+     mgiIMP 20937702 2010 "MGI:MGI:2159682" "involved_in",
+     mgiIMP 26432893 2015 "MGI:MGI:1915529" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000235 GO_0032728
+    [mgiIMP 17954568 2007 "MGI:MGI:99511" "involved_in"],
+  mgiCapableOfP CL_0000235 GO_0032731
+    [mgiIGI 22963823 2012 "MGI:MGI:96820" "involved_in",
+     mgiISO 28094437 2017 "MGI:MGI:1922333" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000235 GO_0032732
+    [mgiIMP 20937702 2010 "MGI:MGI:109496" "involved_in",
+     mgiIMP 20937702 2010 "MGI:MGI:2159682" "involved_in"],
+  mgiCapableOfP CL_0000235 GO_0032733
+    [mgiIMP 22041900 2011 "MGI:MGI:97616" "involved_in"],
+  mgiCapableOfP CL_0000235 GO_0032735
+    [mgiIMP 22041900 2011 "MGI:MGI:97616" "involved_in",
+     mgiIMP 22733818 2012 "MGI:MGI:108046" "involved_in"],
+  mgiCapableOfP CL_0000235 GO_0032755
+    [mgiIDA 14691481 2004 "MGI:MGI:1923724" "acts_upstream_of_or_within",
+     mgiIMP 14691481 2004 "MGI:MGI:96824" "acts_upstream_of_or_within",
+     mgiIMP 22041900 2011 "MGI:MGI:97616" "involved_in",
+     mgiIMP 22733818 2012 "MGI:MGI:108046" "involved_in",
+     mgiIGI 22963823 2012 "MGI:MGI:96820" "involved_in"],
+  mgiCapableOfP CL_0000235 GO_0032760
+    [mgiIDA 14691481 2004 "MGI:MGI:1923724" "acts_upstream_of_or_within",
+     mgiIGI 17954568 2007 "MGI:MGI:99511" "involved_in",
+     mgiIMP 22041900 2011 "MGI:MGI:97616" "involved_in",
+     mgiIGI 22198949 2012 "MGI:MGI:1346060" "involved_in",
+     mgiIGI 22963823 2012 "MGI:MGI:96820" "involved_in",
+     mgiIMP 24020373 2013 "MGI:MGI:109298" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000235 GO_0032880
+    [mgiIMP 22190682 2012 "MGI:MGI:1926235" "involved_in"],
+  mgiCapableOfP CL_0000235 GO_0033198
+    [mgiIMP 11544318 2001 "MGI:MGI:1339957" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000235 GO_0033344
+    [mgiIMP 17148552 2007 "MGI:MGI:1097712" "acts_upstream_of_or_within",
+     mgiIMP 17148552 2007 "MGI:MGI:99607" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000235 GO_0034097
+    [mgiIDA 8200916 1994 "MGI:MGI:87883" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000235 GO_0034139
+    [mgiIMP 28970238 2017 "MGI:MGI:1915183" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000235 GO_0034142
+    [mgiIMP 11894098 2002 "MGI:MGI:1891456" "acts_upstream_of_or_within",
+     mgiIDA 18261938 2008 "MGI:MGI:104741" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000235 GO_0035063
+    [mgiISO 28094437 2017 "MGI:MGI:1922333" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000235 GO_0035556
+    [mgiIDA 15123631 2004 "MGI:MGI:2444824" "acts_upstream_of_or_within",
+     mgiIMP 22041900 2011 "MGI:MGI:97616" "involved_in"],
+  mgiCapableOfP CL_0000235 GO_0035666
+    [mgiIMP 17658277 2007 "MGI:MGI:2147032" "involved_in",
+     mgiIGI 20037584 2010 "MGI:MGI:1341296" "involved_in",
+     mgiIGI 20037584 2010 "MGI:MGI:96824" "involved_in"],
+  mgiCapableOfF CL_0000235 GO_0038187
+    [mgiIMP 22033934 2011 "MGI:MGI:1346060" "enables",
+     mgiIMP 22033934 2011 "MGI:MGI:2429397" "enables",
+     mgiIMP 22041900 2011 "MGI:MGI:1861231" "enables"],
+  mgiCapableOfP CL_0000235 GO_0042116
+    [mgiTAS 29435413 2018 "MGI:MGI:103290" "involved_in",
+     mgiTAS 29435413 2018 "MGI:MGI:96824" "involved_in"],
+  mgiCapableOfP CL_0000235 GO_0042129
+    [mgiIMP 28052249 2017 "MGI:MGI:1314883" "involved_in"],
+  mgiCapableOfP CL_0000235 GO_0042742
+    [mgiIMP 14691481 2004 "MGI:MGI:1923724" "acts_upstream_of_or_within"],
+  mgiCapableOfF CL_0000235 GO_0042802
+    [mgiIPI 12855817 2003 "MGI:MGI:1859179" "enables",
+     mgiIPI 12872135 2003 "MGI:MGI:1859179" "enables"],
+  mgiCapableOfP CL_0000235 GO_0042953
+    [mgiIMP 17148552 2007 "MGI:MGI:98257" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000235 GO_0043032
+    [mgiIMP 20937702 2010 "MGI:MGI:109496" "involved_in",
+     mgiIMP 20937702 2010 "MGI:MGI:2159682" "involved_in"],
+  mgiCapableOfP CL_0000235 GO_0043065
+    [mgiIMP 25651887 2015 "MGI:MGI:2145890" "involved_in"],
+  mgiCapableOfP CL_0000235 GO_0043122
+    [mgiIMP 22041900 2011 "MGI:MGI:97616" "involved_in"],
+  mgiCapableOfP CL_0000235 GO_0043123
+    [mgiIMP 15220916 2004 "MGI:MGI:2429397" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000235 GO_0043124
+    [mgiIMP 15220916 2004 "MGI:MGI:2429397" "acts_upstream_of_or_within",
+     mgiIMP 17954568 2007 "MGI:MGI:108563" "involved_in",
+     mgiIDA 20706987 2010 "MGI:MGI:99779" "involved_in"],
+  mgiCapableOfP CL_0000235 GO_0043254
+    [mgiIMP 24107315 2014 "MGI:MGI:2673064" "involved_in"],
+  mgiCapableOfP CL_0000235 GO_0043330
+    [mgiIMP 12855817 2003 "MGI:MGI:2147032" "acts_upstream_of_or_within",
+     mgiIMP 12855817 2003 "MGI:MGI:2156367" "acts_upstream_of_or_within",
+     mgiIDA 12872135 2003 "MGI:MGI:103063" "acts_upstream_of_or_within",
+     mgiIDA 12872135 2003 "MGI:MGI:104741" "acts_upstream_of_or_within",
+     mgiIDA 12872135 2003 "MGI:MGI:1346858" "acts_upstream_of_or_within",
+     mgiIDA 12872135 2003 "MGI:MGI:1346859" "acts_upstream_of_or_within",
+     mgiIDA 12872135 2003 "MGI:MGI:1859179" "acts_upstream_of_or_within",
+     mgiIDA 12872135 2003 "MGI:MGI:2147032" "acts_upstream_of_or_within",
+     mgiIMP 12872135 2003 "MGI:MGI:2147032" "acts_upstream_of_or_within",
+     mgiIMP 15692051 2005 "MGI:MGI:2429397" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000235 GO_0043410
+    [mgiIMP 19136564 2009 "MGI:MGI:97616" "involved_in",
+     mgiIMP 22041900 2011 "MGI:MGI:97616" "involved_in",
+     mgiIMP 22733818 2012 "MGI:MGI:108046" "involved_in"],
+  mgiCapableOfF CL_0000235 GO_0044389
+    [mgiIPI 31076723 2020 "MGI:MGI:2156367" "enables"],
+  mgiCapableOfP CL_0000235 GO_0045019
+    [mgiIMP 17954568 2007 "MGI:MGI:108563" "involved_in"],
+  mgiCapableOfP CL_0000235 GO_0045089
+    [mgiIMP 20937702 2010 "MGI:MGI:109496" "involved_in",
+     mgiIMP 20937702 2010 "MGI:MGI:2159682" "involved_in"],
+  mgiCapableOfP CL_0000235 GO_0045428
+    [mgiIDA 16055727 2005 "MGI:MGI:96617" "involved_in"],
+  mgiCapableOfP CL_0000235 GO_0045730
+    [mgiIMP 15626477 2005 "MGI:MGI:97283" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000235 GO_0045794
+    [mgiIMP 25651887 2015 "MGI:MGI:1339957" "involved_in",
+     mgiIMP 25651887 2015 "MGI:MGI:2145890" "involved_in"],
+  mgiCapableOfP CL_0000235 GO_0045944
+    [mgiIDA 24012418 2013 "MGI:MGI:2183158" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000235 GO_0046329
+    [mgiIMP 17954568 2007 "MGI:MGI:108563" "involved_in"],
+  mgiCapableOfP CL_0000235 GO_0046718
+    [mgiIDA 12526741 2003 "MGI:MGI:1298220" "acts_upstream_of_or_within",
+     mgiIMP 12526741 2003 "MGI:MGI:1298220" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000235 GO_0048260
+    [mgiIDA 9664069 1998 "MGI:MGI:1931523" "involved_in"],
+  mgiCapableOfP CL_0000235 GO_0050729
+    [mgiIGI 20037584 2010 "MGI:MGI:1341296" "involved_in",
+     mgiIGI 20037584 2010 "MGI:MGI:96824" "involved_in",
+     mgiIGI 22963823 2012 "MGI:MGI:96820" "involved_in"],
+  mgiCapableOfP CL_0000235 GO_0050765
+    [mgiIMP 18276788 2008 "MGI:MGI:1349385" "acts_upstream_of_or_within",
+     mgiIMP 22198949 2012 "MGI:MGI:1346060" "involved_in",
+     mgiIMP 23303671 2013 "MGI:MGI:1859547" "involved_in",
+     mgiIMP 24035364 2013 "MGI:MGI:1921494" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000235 GO_0050766
+    [mgiIMP 24803656 2014 "MGI:MGI:1918252" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000235 GO_0050832
+    [mgiIMP 14691481 2004 "MGI:MGI:1923724" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000235 GO_0051170
+    [mgiIMP 30455376 2019 "MGI:MGI:1920692" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000235 GO_0051279
+    [mgiIMP 15905535 2005 "MGI:MGI:97599" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000235 GO_0060335
+    [mgiIMP 16888103 2006 "MGI:MGI:107567" "involved_in"],
+  mgiCapableOfP CL_0000235 GO_0060907
+    [mgiIMP 22733818 2012 "MGI:MGI:108046" "involved_in"],
+  mgiCapableOfF CL_0000235 GO_0061459
+    [mgiIMP 11278602 2001 "MGI:MGI:99828" "enables"],
+  mgiCapableOfF CL_0000235 GO_0061630
+    [mgiIDA 35710596 2022 "MGI:MGI:1891731" "enables"],
+  mgiCapableOfP CL_0000235 GO_0061760
+    [mgiIMP 22041900 2011 "MGI:MGI:1861231" "involved_in",
+     mgiIMP 22041900 2011 "MGI:MGI:97616" "involved_in"],
+  mgiCapableOfP CL_0000235 GO_0070098
+    [mgiISO 25411203 2015 "MGI:MGI:1929509" "involved_in",
+     mgiISO 25411203 2015 "MGI:MGI:2387642" "involved_in"],
+  mgiCapableOfP CL_0000235 GO_0070266
+    [mgiIMP 30248149 2018 "MGI:MGI:2141990" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000235 GO_0070269
+    [mgiIMP 22753929 2012 "MGI:MGI:3582959" "acts_upstream_of_or_within",
+     mgiIMP 29887864 2018 "MGI:MGI:1913150" "acts_upstream_of_or_within_negative_effect",
+     mgiIMP 30248149 2018 "MGI:MGI:2141990" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000235 GO_0070373
+    [mgiIMP 17954568 2007 "MGI:MGI:108563" "involved_in"],
+  mgiCapableOfP CL_0000235 GO_0070374
+    [mgiIMP 22033934 2011 "MGI:MGI:1346060" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000235 GO_0070427
+    [mgiIMP 11894098 2002 "MGI:MGI:1891456" "acts_upstream_of_or_within",
+     mgiIDA 18261938 2008 "MGI:MGI:104741" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000235 GO_0070431
+    [mgiIMP 11894098 2002 "MGI:MGI:1891456" "acts_upstream_of_or_within",
+     mgiIDA 18261938 2008 "MGI:MGI:104741" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000235 GO_0070536
+    [mgiIDA 24012418 2013 "MGI:MGI:1196377" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000235 GO_0071221
+    [mgiIMP 15690042 2005 "MGI:MGI:107899" "acts_upstream_of_or_within",
+     mgiIMP 15690042 2005 "MGI:MGI:1346060" "acts_upstream_of_or_within",
+     mgiIMP 15690042 2005 "MGI:MGI:2152213" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000235 GO_0071222
+    [mgiIMP 11894097 2002 "MGI:MGI:1891456" "acts_upstream_of_or_within",
+     mgiIMP 11894098 2002 "MGI:MGI:1891456" "acts_upstream_of_or_within",
+     mgiIDA 14691481 2004 "MGI:MGI:1923724" "acts_upstream_of_or_within",
+     mgiIMP 14691481 2004 "MGI:MGI:1923724" "acts_upstream_of_or_within",
+     mgiIDA 14764662 2004 "MGI:MGI:109431" "acts_upstream_of_or_within",
+     mgiIDA 14764662 2004 "MGI:MGI:109432" "acts_upstream_of_or_within",
+     mgiIDA 14764662 2004 "MGI:MGI:109477" "acts_upstream_of_or_within",
+     mgiIMP 17658277 2007 "MGI:MGI:2147032" "involved_in",
+     mgiTAS 24054139 2013 "MGI:MGI:95675" "involved_in",
+     mgiTAS 29435413 2018 "MGI:MGI:103290" "involved_in",
+     mgiTAS 29435413 2018 "MGI:MGI:96824" "involved_in",
+     mgiIDA 31786261 2020 "MGI:MGI:101924" "involved_in",
+     mgiIDA 31786261 2020 "MGI:MGI:97312" "involved_in",
+     mgiIDA 32513690 2020 "MGI:MGI:2136381" "involved_in"],
+  mgiCapableOfP CL_0000235 GO_0071223
+    [mgiIMP 11894098 2002 "MGI:MGI:1891456" "acts_upstream_of_or_within",
+     mgiIDA 15690042 2005 "MGI:MGI:107899" "acts_upstream_of_or_within",
+     mgiIMP 15690042 2005 "MGI:MGI:107899" "acts_upstream_of_or_within",
+     mgiIMP 15690042 2005 "MGI:MGI:1346060" "acts_upstream_of_or_within",
+     mgiIMP 15690042 2005 "MGI:MGI:2152213" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000235 GO_0071224
+    [mgiIMP 11894098 2002 "MGI:MGI:1891456" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000235 GO_0071360
+    [mgiIDA 14764662 2004 "MGI:MGI:109431" "acts_upstream_of_or_within",
+     mgiIDA 14764662 2004 "MGI:MGI:109432" "acts_upstream_of_or_within",
+     mgiIDA 14764662 2004 "MGI:MGI:109477" "acts_upstream_of_or_within",
+     mgiIDA 28970238 2017 "MGI:MGI:2156367" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000235 GO_0071639
+    [mgiIGI 24995813 2014 "MGI:MGI:893592" "acts_upstream_of_or_within",
+     mgiIMP 26432893 2015 "MGI:MGI:1915529" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000235 GO_0071641
+    [mgiIMP 17954568 2007 "MGI:MGI:108563" "involved_in"],
+  mgiCapableOfP CL_0000235 GO_0071642
+    [mgiIMP 26432893 2015 "MGI:MGI:1915529" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000235 GO_0071650
+    [mgiIMP 17954568 2007 "MGI:MGI:108563" "involved_in"],
+  mgiCapableOfP CL_0000235 GO_0071651
+    [mgiIMP 26432893 2015 "MGI:MGI:1915529" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000235 GO_0071806
+    [mgiIMP 29937375 2018 "MGI:MGI:99607" "involved_in"],
+  mgiCapableOfP CL_0000235 GO_0071929
+    [mgiIMP 23502856 2013 "MGI:MGI:1913869" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000235 GO_0090026
+    [mgiIDA 25651887 2015 "MGI:MGI:98259" "involved_in",
+     mgiIMP 25651887 2015 "MGI:MGI:2145890" "involved_in"],
+  mgiCapableOfP CL_0000235 GO_0090042
+    [mgiIMP 23502856 2013 "MGI:MGI:1927664" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000235 GO_0090382
+    [mgiIMP 23197834 2012 "MGI:MGI:1342278" "involved_in"],
+  mgiCapableOfP CL_0000235 GO_0097190
+    [mgiIMP 12872135 2003 "MGI:MGI:2147032" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000235 GO_0097191
+    [mgiIDA 12426001 2002 "MGI:MGI:96629" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000235 GO_0097193
+    [mgiIGI 16954213 2006 "MGI:MGI:96224" "acts_upstream_of_or_within",
+     mgiIMP 16954213 2006 "MGI:MGI:109326" "acts_upstream_of_or_within",
+     mgiIMP 16954213 2006 "MGI:MGI:96224" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000235 GO_0097300
+    [mgiIMP 23770239 2013 "MGI:MGI:1859179" "acts_upstream_of_or_within"],
+  mgiCapableOfF CL_0000235 GO_0106222
+    [mgiIDA 29431742 2018 "MGI:MGI:1914290" "enables"],
+  mgiCapableOfP CL_0000235 GO_0140052
+    [mgiIGI 20037584 2010 "MGI:MGI:1341296" "involved_in",
+     mgiIGI 20037584 2010 "MGI:MGI:96824" "involved_in",
+     mgiIMP 20037584 2010 "MGI:MGI:108005" "involved_in",
+     mgiIMP 20037584 2010 "MGI:MGI:2147032" "involved_in"],
+  mgiCapableOfP CL_0000235 GO_0140115
+    [mgiIMP 29937375 2018 "MGI:MGI:99607" "involved_in"],
+  mgiCapableOfF CL_0000235 GO_0140311
+    [mgiIDA 20706987 2010 "MGI:MGI:103038" "enables"],
+  mgiCapableOfP CL_0000235 GO_0150077
+    [mgiIGI 28052249 2017 "MGI:MGI:1314883" "involved_in"],
+  mgiCapableOfP CL_0000235 GO_1900016
+    [mgiIMP 17954568 2007 "MGI:MGI:108563" "involved_in",
+     mgiIGI 23562609 2013 "MGI:MGI:108563" "involved_in"],
+  mgiCapableOfP CL_0000235 GO_1900017
+    [mgiIGI 20037584 2010 "MGI:MGI:1341296" "involved_in",
+     mgiIGI 20037584 2010 "MGI:MGI:96824" "involved_in",
+     mgiIMP 20037584 2010 "MGI:MGI:108005" "involved_in",
+     mgiIMP 20037584 2010 "MGI:MGI:2147032" "involved_in"],
+  mgiCapableOfP CL_0000235 GO_1900226
+    [mgiIMP 23502856 2013 "MGI:MGI:1927664" "acts_upstream_of_or_within",
+     mgiIMP 29887864 2018 "MGI:MGI:1913150" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000235 GO_1900227
+    [mgiIMP 23502856 2013 "MGI:MGI:1913869" "acts_upstream_of_or_within",
+     mgiIDA 26642356 2016 "MGI:MGI:1890645" "involved_in",
+     mgiISO 28094437 2017 "MGI:MGI:1922333" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000235 GO_1900424
+    [mgiIMP 23303671 2013 "MGI:MGI:1859547" "involved_in"],
+  mgiCapableOfP CL_0000235 GO_1900426
+    [mgiIMP 20937702 2010 "MGI:MGI:109496" "involved_in",
+     mgiIMP 20937702 2010 "MGI:MGI:2159682" "involved_in",
+     mgiIDA 23197834 2012 "MGI:MGI:104606" "involved_in",
+     mgiIMP 23197834 2012 "MGI:MGI:1342278" "involved_in"],
+  mgiCapableOfP CL_0000235 GO_1901098
+    [mgiIDA 16888103 2006 "MGI:MGI:107567" "involved_in"],
+  mgiCapableOfP CL_0000235 GO_1901224
+    [mgiIMP 22033934 2011 "MGI:MGI:2429397" "involved_in",
+     mgiIMP 22733818 2012 "MGI:MGI:108046" "involved_in"],
+  mgiCapableOfP CL_0000235 GO_1902533
+    [mgiIMP 22033934 2011 "MGI:MGI:1346060" "involved_in",
+     mgiIMP 22041900 2011 "MGI:MGI:1861231" "involved_in"],
+  mgiCapableOfP CL_0000235 GO_1902615
+    [mgiIMP 28970238 2017 "MGI:MGI:1915183" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000235 GO_1902894
+    [mgiIDA 24675724 2014 "MGI:MGI:99150" "involved_in",
+     mgiIGI 24675724 2014 "MGI:MGI:1097691" "involved_in",
+     mgiIGI 24675724 2014 "MGI:MGI:3036234" "involved_in",
+     mgiIMP 24675724 2014 "MGI:MGI:1097691" "involved_in",
+     mgiIMP 24675724 2014 "MGI:MGI:3036234" "involved_in"],
+  mgiCapableOfP CL_0000235 GO_1903265
+    [mgiIMP 22733818 2012 "MGI:MGI:108046" "involved_in"],
+  mgiCapableOfP CL_0000235 GO_1903427
+    [mgiIDA 24675724 2014 "MGI:MGI:894659" "involved_in"],
+  mgiCapableOfP CL_0000235 GO_1903428
+    [mgiIMP 20037584 2010 "MGI:MGI:107899" "involved_in",
+     mgiIMP 20037584 2010 "MGI:MGI:1341296" "involved_in",
+     mgiIMP 20037584 2010 "MGI:MGI:96824" "involved_in",
+     mgiIMP 22041900 2011 "MGI:MGI:97616" "acts_upstream_of"],
+  mgiCapableOfP CL_0000235 GO_1903826
+    [mgiIMP 11278602 2001 "MGI:MGI:99828" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000235 GO_1904417
+    [mgiIMP 22033934 2011 "MGI:MGI:1341839" "acts_upstream_of_or_within",
+     mgiIMP 22033934 2011 "MGI:MGI:1346060" "acts_upstream_of_or_within",
+     mgiIMP 22033934 2011 "MGI:MGI:1891456" "acts_upstream_of_or_within",
+     mgiIMP 22033934 2011 "MGI:MGI:2429397" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000235 GO_1905171
+    [mgiIMP 23197834 2012 "MGI:MGI:104606" "involved_in",
+     mgiIMP 23303671 2013 "MGI:MGI:1859547" "involved_in"],
+  mgiCapableOfP CL_0000235 GO_1905517
+    [mgiIDA 29435413 2018 "MGI:MGI:3036269" "acts_upstream_of_or_within_negative_effect"],
+  mgiCapableOfF CL_0000235 GO_1990756
+    [mgiIDA 35710596 2022 "MGI:MGI:2679683" "enables"],
+  mgiCapableOfF CL_0000235 GO_1990841
+    [mgiIDA 18802055 2008 "MGI:MGI:109349" "enables",
+     mgiIDA 18802055 2008 "MGI:MGI:1201674" "enables",
+     mgiIDA 18802055 2008 "MGI:MGI:1859179" "enables"],
+  mgiCapableOfP CL_0000235 GO_2000341
+    [mgiIMP 26432893 2015 "MGI:MGI:1915529" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000235 GO_2000343
+    [mgiIGI 22963823 2012 "MGI:MGI:96820" "involved_in",
+     mgiIMP 26432893 2015 "MGI:MGI:1915529" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000235 GO_2001171
+    [mgiIMP 28802038 2017 "MGI:MGI:1913150" "involved_in"]]
+
+/-- B cell -/
+def mgi_CL_0000236 : List Statement := [
+  mgiCapableOfP CL_0000236 GO_0000165
+    [mgiIDA 9254656 1997 "MGI:MGI:1346858" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000236 GO_0001783
+    [mgiIMP 12970677 2004 "MGI:MGI:97250" "acts_upstream_of_or_within",
+     mgiIGI 16055554 2005 "MGI:MGI:1097161" "acts_upstream_of_or_within",
+     mgiIGI 16055554 2005 "MGI:MGI:99702" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000236 GO_0002322
+    [mgiIMP 8806812 1996 "MGI:MGI:87859" "acts_upstream_of_or_within"],
+  mgiCapableOfF CL_0000236 GO_0004566
+    [mgiIDA 32102934 2020 "MGI:MGI:95872" "enables"],
+  mgiCapableOfF CL_0000236 GO_0004707
+    [mgiIDA 9254656 1997 "MGI:MGI:1346858" "enables"],
+  mgiCapableOfF CL_0000236 GO_0004713
+    [mgiIDA 7499277 1995 "MGI:MGI:96756" "enables",
+     mgiIDA 7499277 1995 "MGI:MGI:96892" "enables",
+     mgiIDA 7499277 1995 "MGI:MGI:99515" "enables"],
+  mgiCapableOfF CL_0000236 GO_0004725
+    [mgiIDA 25074919 2014 "MGI:MGI:97810" "enables"],
+  mgiCapableOfF CL_0000236 GO_0004844
+    [mgiIMP 15494304 2004 "MGI:MGI:109352" "enables"],
+  mgiCapableOfF CL_0000236 GO_0005125
+    [mgiIDA 7736574 1995 "MGI:MGI:96552" "enables",
+     mgiIDA 10549626 1999 "MGI:MGI:96556" "enables",
+     mgiIDA 10872802 2000 "MGI:MGI:96552" "enables",
+     mgiIDA 10872802 2000 "MGI:MGI:96557" "enables",
+     mgiIDA 10979977 2000 "MGI:MGI:96556" "enables"],
+  mgiCapableOfF CL_0000236 GO_0005385
+    [mgiIMP 25074919 2014 "MGI:MGI:1914515" "enables"],
+  mgiCapableOfF CL_0000236 GO_0005515
+    [mgiIPI 8626447 1996 "MGI:MGI:101774" "enables",
+     mgiIPI 8626447 1996 "MGI:MGI:96431" "enables",
+     mgiIPI 11754812 2001 "MGI:MGI:96534" "enables",
+     mgiIPI 15196959 2004 "MGI:MGI:1346858" "enables",
+     mgiIPI 15196959 2004 "MGI:MGI:2447162" "enables",
+     mgiIPI 15196959 2004 "MGI:MGI:88216" "enables",
+     mgiIPI 15196959 2004 "MGI:MGI:96878" "enables",
+     mgiIPI 22732588 2012 "MGI:MGI:1342293" "enables",
+     mgiIPI 22732588 2012 "MGI:MGI:2443552" "enables",
+     mgiIPI 22732588 2012 "MGI:MGI:2446213" "enables",
+     mgiIPI 22732588 2012 "MGI:MGI:95805" "enables",
+     mgiIPI 22732588 2012 "MGI:MGI:98354" "enables",
+     mgiIPI 22732588 2012 "MGI:MGI:98923" "enables",
+     mgiIPI 34435359 2022 "MGI:MGI:3652329" "enables"],
+  mgiCapableOfP CL_0000236 GO_0006310
+    [mgiIMP 12504013 2002 "MGI:MGI:2441769" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000236 GO_0006887
+    [mgiIMP 24310084 2014 "MGI:MGI:1927091" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000236 GO_0006909
+    [mgiIMP 24310084 2014 "MGI:MGI:1927091" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000236 GO_0006915
+    [mgiIMP 8372353 1993 "MGI:MGI:88138" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000236 GO_0007166
+    [mgiIDA 8117278 1994 "MGI:MGI:88323" "acts_upstream_of_or_within",
+     mgiIDA 8117278 1994 "MGI:MGI:96606" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000236 GO_0008361
+    [mgiIGI 15909309 2005 "MGI:MGI:98936" "acts_upstream_of_or_within",
+     mgiIGI 15909309 2005 "MGI:MGI:98937" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000236 GO_0010332
+    [mgiIMP 8372353 1993 "MGI:MGI:88138" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000236 GO_0010468
+    [mgiIMP 12928432 2003 "MGI:MGI:97616" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000236 GO_0016446
+    [mgiIGI 15494304 2004 "MGI:MGI:101816" "acts_upstream_of_or_within",
+     mgiIGI 15494304 2004 "MGI:MGI:109352" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000236 GO_0016447
+    [mgiIMP 11828012 2002 "MGI:MGI:101816" "acts_upstream_of_or_within",
+     mgiIMP 11828012 2002 "MGI:MGI:101938" "acts_upstream_of_or_within",
+     mgiIMP 11828012 2002 "MGI:MGI:104288" "acts_upstream_of_or_within",
+     mgiIMP 14563316 2003 "MGI:MGI:101816" "acts_upstream_of_or_within",
+     mgiIGI 15494304 2004 "MGI:MGI:101816" "acts_upstream_of_or_within",
+     mgiIGI 15494304 2004 "MGI:MGI:109352" "acts_upstream_of_or_within",
+     mgiIMP 15494304 2004 "MGI:MGI:109352" "acts_upstream_of_or_within",
+     mgiIMP 15955838 2005 "MGI:MGI:101816" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000236 GO_0016485
+    [mgiIMP 12970677 2004 "MGI:MGI:97250" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000236 GO_0018108
+    [mgiIDA 7499277 1995 "MGI:MGI:96756" "acts_upstream_of_or_within",
+     mgiIDA 7499277 1995 "MGI:MGI:96892" "acts_upstream_of_or_within",
+     mgiIDA 7499277 1995 "MGI:MGI:99515" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000236 GO_0030036
+    [mgiIMP 14993264 2004 "MGI:MGI:1345171" "acts_upstream_of_or_within",
+     mgiIMP 18566413 2008 "MGI:MGI:1914449" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000236 GO_0031589
+    [mgiIMP 24310084 2014 "MGI:MGI:1927091" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000236 GO_0031663
+    [mgiIGI 10880523 2000 "MGI:MGI:96824" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000236 GO_0033138
+    [mgiIMP 24657168 2014 "MGI:MGI:1923750" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000236 GO_0033260
+    [mgiIMP 25404367 2015 "MGI:MGI:2442925" "involved_in"],
+  mgiCapableOfP CL_0000236 GO_0043406
+    [mgiIMP 9254656 1997 "MGI:MGI:97810" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000236 GO_0043410
+    [mgiIDA 9254656 1997 "MGI:MGI:96448" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000236 GO_0045190
+    [mgiIMP 15280420 2004 "MGI:MGI:95412" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000236 GO_0046330
+    [mgiIDA 12832451 2003 "MGI:MGI:1347245" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000236 GO_0046777
+    [mgiIDA 7499277 1995 "MGI:MGI:96892" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000236 GO_0048298
+    [mgiIGI 10430621 1999 "MGI:MGI:104288" "involved_in",
+     mgiIMP 10430621 1999 "MGI:MGI:101816" "involved_in",
+     mgiIMP 10430621 1999 "MGI:MGI:101938" "involved_in",
+     mgiIMP 10430621 1999 "MGI:MGI:104288" "involved_in"],
+  mgiCapableOfP CL_0000236 GO_0048304
+    [mgiIGI 10430621 1999 "MGI:MGI:104288" "involved_in",
+     mgiIMP 10430621 1999 "MGI:MGI:101816" "involved_in",
+     mgiIMP 10430621 1999 "MGI:MGI:101938" "involved_in",
+     mgiIMP 10430621 1999 "MGI:MGI:104288" "involved_in"],
+  mgiCapableOfP CL_0000236 GO_0050821
+    [mgiIMP 24657168 2014 "MGI:MGI:1923750" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000236 GO_0050850
+    [mgiIGI 18249142 2008 "MGI:MGI:104574" "involved_in",
+     mgiIGI 18249142 2008 "MGI:MGI:97810" "involved_in"],
+  mgiCapableOfP CL_0000236 GO_0050851
+    [mgiIDA 10872802 2000 "MGI:MGI:1345171" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000236 GO_0050853
+    [mgiIDA 7499277 1995 "MGI:MGI:96448" "acts_upstream_of_or_within",
+     mgiIDA 7499277 1995 "MGI:MGI:96756" "acts_upstream_of_or_within",
+     mgiIDA 7499277 1995 "MGI:MGI:96892" "acts_upstream_of_or_within",
+     mgiIDA 7499277 1995 "MGI:MGI:99515" "acts_upstream_of_or_within",
+     mgiIMP 7499277 1995 "MGI:MGI:97810" "acts_upstream_of_or_within",
+     mgiIDA 8626447 1996 "MGI:MGI:101774" "acts_upstream_of_or_within",
+     mgiIDA 8626447 1996 "MGI:MGI:96431" "acts_upstream_of_or_within",
+     mgiIDA 9254656 1997 "MGI:MGI:1346858" "acts_upstream_of_or_within",
+     mgiIDA 9254656 1997 "MGI:MGI:88319" "acts_upstream_of_or_within",
+     mgiIDA 9254656 1997 "MGI:MGI:96448" "acts_upstream_of_or_within",
+     mgiIMP 9254656 1997 "MGI:MGI:96055" "acts_upstream_of_or_within",
+     mgiIGI 23509253 2013 "MGI:MGI:96055" "acts_upstream_of_or_within",
+     mgiIGI 23509253 2013 "MGI:MGI:96892" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000236 GO_0050869
+    [mgiIGI 23109291 2012 "MGI:MGI:1922072" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000236 GO_0051281
+    [mgiIGI 19228876 2009 "MGI:MGI:87859" "acts_upstream_of_or_within",
+     mgiIGI 19228876 2009 "MGI:MGI:88319" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000236 GO_0051726
+    [mgiIGI 16055554 2005 "MGI:MGI:1097161" "acts_upstream_of_or_within",
+     mgiIGI 16055554 2005 "MGI:MGI:99702" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000236 GO_0060284
+    [mgiIMP 20080761 2010 "MGI:MGI:1921494" "involved_in"],
+  mgiCapableOfP CL_0000236 GO_0070373
+    [mgiIMP 23109291 2012 "MGI:MGI:1922072" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000236 GO_0070885
+    [mgiIMP 23109291 2012 "MGI:MGI:1922072" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000236 GO_0071219
+    [mgiIMP 12385742 2002 "MGI:MGI:95499" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000236 GO_0071222
+    [mgiIMP 8806812 1996 "MGI:MGI:87859" "acts_upstream_of_or_within",
+     mgiIDA 10880523 2000 "MGI:MGI:96824" "acts_upstream_of_or_within",
+     mgiIMP 10880523 2000 "MGI:MGI:1194924" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000236 GO_0071976
+    [mgiIMP 24310084 2014 "MGI:MGI:1927091" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000236 GO_0090118
+    [mgiIMP 18948618 2008 "MGI:MGI:1298218" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000236 GO_0098727
+    [mgiIMP 29718959 2018 "MGI:MGI:1918876" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000236 GO_1903706
+    [mgiIMP 20080761 2010 "MGI:MGI:1921494" "involved_in"]]
+
+/-- dendritic cell -/
+def mgi_CL_0000451 : List Statement := [
+  mgiCapableOfP CL_0000451 GO_0000122
+    [mgiIDA 17505015 2007 "MGI:MGI:95661" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000451 GO_0001775
+    [mgiIDA 19136564 2009 "MGI:MGI:1861431" "involved_in",
+     mgiIMP 19136564 2009 "MGI:MGI:97616" "involved_in",
+     mgiIMP 19136564 2009 "MGI:MGI:99515" "involved_in"],
+  mgiCapableOfF CL_0000451 GO_0001786
+    [mgiIDA 21238931 2011 "MGI:MGI:105384" "enables"],
+  mgiCapableOfP CL_0000451 GO_0001878
+    [mgiIDA 19136564 2009 "MGI:MGI:1861431" "involved_in"],
+  mgiCapableOfP CL_0000451 GO_0001879
+    [mgiIDA 19136564 2009 "MGI:MGI:1861431" "involved_in"],
+  mgiCapableOfP CL_0000451 GO_0002223
+    [mgiIDA 19136564 2009 "MGI:MGI:1861431" "involved_in",
+     mgiIMP 19136564 2009 "MGI:MGI:97616" "involved_in",
+     mgiIMP 19136564 2009 "MGI:MGI:99515" "involved_in"],
+  mgiCapableOfP CL_0000451 GO_0002224
+    [mgiIMP 19136564 2009 "MGI:MGI:97616" "involved_in",
+     mgiIMP 22560444 2012 "MGI:MGI:1333879" "involved_in"],
+  mgiCapableOfP CL_0000451 GO_0002230
+    [mgiIMP 23871208 2013 "MGI:MGI:107170" "involved_in"],
+  mgiCapableOfP CL_0000451 GO_0002291
+    [mgiIDA 16715077 2006 "MGI:MGI:107685" "involved_in"],
+  mgiCapableOfP CL_0000451 GO_0002407
+    [mgiIMP 23159814 2012 "MGI:MGI:2145890" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000451 GO_0002495
+    [mgiIMP 22560444 2012 "MGI:MGI:1333879" "involved_in"],
+  mgiCapableOfP CL_0000451 GO_0002605
+    [mgiIMP 21572087 2011 "MGI:MGI:88342" "involved_in"],
+  mgiCapableOfF CL_0000451 GO_0003682
+    [mgiIDA 17505015 2007 "MGI:MGI:95661" "enables"],
+  mgiCapableOfF CL_0000451 GO_0005229
+    [mgiIMP 23159814 2012 "MGI:MGI:2145890" "enables"],
+  mgiCapableOfF CL_0000451 GO_0005515
+    [mgiIPI 16715077 2006 "MGI:MGI:107685" "enables"],
+  mgiCapableOfP CL_0000451 GO_0006821
+    [mgiIMP 23159814 2012 "MGI:MGI:2145890" "acts_upstream_of_or_within"],
+  mgiCapableOfF CL_0000451 GO_0017154
+    [mgiIDA 16715077 2006 "MGI:MGI:1913150" "enables"],
+  mgiCapableOfP CL_0000451 GO_0019221
+    [mgiIMP 33087566 2020 "MGI:MGI:108005" "acts_upstream_of_or_within",
+     mgiIMP 33087566 2020 "MGI:MGI:97312" "acts_upstream_of_or_within"],
+  mgiCapableOfF CL_0000451 GO_0030215
+    [mgiIPI 16715077 2006 "MGI:MGI:1913150" "enables"],
+  mgiCapableOfP CL_0000451 GO_0032733
+    [mgiIMP 19136564 2009 "MGI:MGI:1861431" "involved_in",
+     mgiIMP 19136564 2009 "MGI:MGI:97616" "involved_in"],
+  mgiCapableOfP CL_0000451 GO_0032743
+    [mgiIMP 19136564 2009 "MGI:MGI:1861431" "involved_in",
+     mgiIMP 19136564 2009 "MGI:MGI:97616" "involved_in"],
+  mgiCapableOfP CL_0000451 GO_0032747
+    [mgiIMP 19136564 2009 "MGI:MGI:1861431" "involved_in",
+     mgiIMP 19136564 2009 "MGI:MGI:97616" "involved_in"],
+  mgiCapableOfP CL_0000451 GO_0032755
+    [mgiIMP 19136564 2009 "MGI:MGI:1861431" "involved_in",
+     mgiIMP 19136564 2009 "MGI:MGI:97616" "involved_in"],
+  mgiCapableOfP CL_0000451 GO_0032760
+    [mgiIMP 19136564 2009 "MGI:MGI:1861431" "involved_in",
+     mgiIMP 19136564 2009 "MGI:MGI:97616" "involved_in"],
+  mgiCapableOfP CL_0000451 GO_0034142
+    [mgiIMP 22560444 2012 "MGI:MGI:1333879" "involved_in"],
+  mgiCapableOfP CL_0000451 GO_0035556
+    [mgiIMP 19136564 2009 "MGI:MGI:97616" "involved_in",
+     mgiIMP 19136564 2009 "MGI:MGI:99515" "involved_in"],
+  mgiCapableOfP CL_0000451 GO_0035567
+    [mgiIDA 23677472 2013 "MGI:MGI:98958" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000451 GO_0035711
+    [mgiIMP 22560444 2012 "MGI:MGI:1333879" "involved_in"],
+  mgiCapableOfP CL_0000451 GO_0036258
+    [mgiIMP 21238931 2011 "MGI:MGI:1100499" "involved_in",
+     mgiIMP 21238931 2011 "MGI:MGI:1890520" "involved_in"],
+  mgiCapableOfP CL_0000451 GO_0038061
+    [mgiIMP 25367573 2014 "MGI:MGI:2154952" "acts_upstream_of_or_within_positive_effect"],
+  mgiCapableOfF CL_0000451 GO_0038187
+    [mgiIDA 19136564 2009 "MGI:MGI:1861431" "enables"],
+  mgiCapableOfP CL_0000451 GO_0043122
+    [mgiIDA 19136564 2009 "MGI:MGI:1861431" "involved_in",
+     mgiIMP 19136564 2009 "MGI:MGI:97616" "involved_in"],
+  mgiCapableOfP CL_0000451 GO_0043372
+    [mgiIMP 22560444 2012 "MGI:MGI:1333879" "involved_in"],
+  mgiCapableOfP CL_0000451 GO_0043410
+    [mgiIMP 19136564 2009 "MGI:MGI:1861431" "involved_in"],
+  mgiCapableOfP CL_0000451 GO_0050850
+    [mgiIDA 19136564 2009 "MGI:MGI:1861431" "acts_upstream_of",
+     mgiIMP 19136564 2009 "MGI:MGI:97616" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000451 GO_0060070
+    [mgiIDA 23677472 2013 "MGI:MGI:98956" "involved_in"],
+  mgiCapableOfP CL_0000451 GO_0061738
+    [mgiIMP 21238931 2011 "MGI:MGI:105384" "involved_in",
+     mgiIMP 21238931 2011 "MGI:MGI:1100499" "involved_in",
+     mgiIMP 21238931 2011 "MGI:MGI:1890520" "involved_in"],
+  mgiCapableOfP CL_0000451 GO_0061760
+    [mgiIDA 19136564 2009 "MGI:MGI:1861431" "involved_in"],
+  mgiCapableOfP CL_0000451 GO_0070884
+    [mgiIMP 19136564 2009 "MGI:MGI:1861431" "acts_upstream_of_or_within",
+     mgiIMP 19136564 2009 "MGI:MGI:97616" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000451 GO_0070886
+    [mgiIMP 19136564 2009 "MGI:MGI:1861431" "involved_in"],
+  mgiCapableOfP CL_0000451 GO_0071345
+    [mgiIMP 20861349 2010 "MGI:MGI:2676630" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000451 GO_0071526
+    [mgiIDA 16715077 2006 "MGI:MGI:1913150" "involved_in"],
+  mgiCapableOfP CL_0000451 GO_0098586
+    [mgiIMP 27285980 2016 "MGI:MGI:3618735" "involved_in",
+     mgiIMP 27285980 2016 "MGI:MGI:3629633" "involved_in"],
+  mgiCapableOfP CL_0000451 GO_0140459
+    [mgiIMP 22560444 2012 "MGI:MGI:1333879" "involved_in"],
+  mgiCapableOfP CL_0000451 GO_1904417
+    [mgiIGI 22033934 2011 "MGI:MGI:1346859" "acts_upstream_of_or_within",
+     mgiIMP 22033934 2011 "MGI:MGI:2429397" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000451 GO_1990182
+    [mgiIMP 18617898 2008 "MGI:MGI:1915678" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000451 GO_1990858
+    [mgiIMP 19136564 2009 "MGI:MGI:97616" "involved_in",
+     mgiIMP 19136564 2009 "MGI:MGI:99515" "involved_in"]]
+
+/-- CD4-positive helper T cell -/
+def mgi_CL_0000492 : List Statement := [
+  mgiCapableOfP CL_0000492 GO_0002725
+    [mgiIMP 25642768 2015 "MGI:MGI:1100518" "involved_in"],
+  mgiCapableOfP CL_0000492 GO_0050852
+    [mgiIMP 22732588 2012 "MGI:MGI:2446213" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000492 GO_2000320
+    [mgiIMP 25642768 2015 "MGI:MGI:1100518" "involved_in"]]
+
+/-- lymphocyte -/
+def mgi_CL_0000542 : List Statement := [
+  mgiCapableOfF CL_0000542 GO_0003682
+    [mgiIDA 16618598 2006 "MGI:MGI:1343961" "enables"],
+  mgiCapableOfF CL_0000542 GO_0004883
+    [mgiIDA 9237103 1997 "MGI:MGI:95824" "enables"],
+  mgiCapableOfP CL_0000542 GO_0006884
+    [mgiIDA 18097031 2008 "MGI:MGI:1339957" "acts_upstream_of_or_within",
+     mgiIMP 18097031 2008 "MGI:MGI:1277957" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000542 GO_0006915
+    [mgiIMP 8170972 1994 "MGI:MGI:88138" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000542 GO_0007009
+    [mgiIDA 18097031 2008 "MGI:MGI:1339957" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000542 GO_0012501
+    [mgiIDA 18097031 2008 "MGI:MGI:1339957" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000542 GO_0016446
+    [mgiIMP 16618598 2006 "MGI:MGI:1343961" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000542 GO_0033198
+    [mgiIMP 12055263 2002 "MGI:MGI:1339957" "acts_upstream_of_or_within",
+     mgiIMP 18097031 2008 "MGI:MGI:1339957" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000542 GO_0045190
+    [mgiIMP 16618598 2006 "MGI:MGI:1343961" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000542 GO_0045332
+    [mgiIDA 18097031 2008 "MGI:MGI:1339957" "acts_upstream_of_or_within",
+     mgiIMP 18097031 2008 "MGI:MGI:1277957" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000542 GO_0050901
+    [mgiIMP 14597732 2003 "MGI:MGI:1349479" "acts_upstream_of_or_within"]]
+
+/-- T-helper 1 cell -/
+def mgi_CL_0000545 : List Statement := [
+  mgiCapableOfF CL_0000545 GO_0003677
+    [mgiIDA 10227969 1999 "MGI:MGI:103290" "enables"],
+  mgiCapableOfP CL_0000545 GO_0019221
+    [mgiIDA 11894097 2002 "MGI:MGI:103062" "acts_upstream_of_or_within"],
+  mgiCapableOfF CL_0000545 GO_0043565
+    [mgiIDA 11894097 2002 "MGI:MGI:103062" "enables"]]
+
+/-- T-helper 2 cell -/
+def mgi_CL_0000546 : List Statement := [
+  mgiCapableOfP CL_0000546 GO_0071345
+    [mgiIDA 19666510 2009 "MGI:MGI:95663" "acts_upstream_of_or_within",
+     mgiIDA 19666510 2009 "MGI:MGI:96541" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000546 GO_2000406
+    [mgiIDA 21670307 2011 "MGI:MGI:96612" "involved_in"]]
+
+/-- monocyte -/
+def mgi_CL_0000576 : List Statement := [
+  mgiCapableOfF CL_0000576 GO_0000987
+    [mgiIDA 30355733 2018 "MGI:MGI:98282" "enables"],
+  mgiCapableOfF CL_0000576 GO_0004312
+    [mgiTAS 25565205 2015 "MGI:MGI:95485" "enables"],
+  mgiCapableOfF CL_0000576 GO_0004566
+    [mgiIDA 32102934 2020 "MGI:MGI:95872" "enables"],
+  mgiCapableOfP CL_0000576 GO_0007166
+    [mgiIDA 9177270 1997 "MGI:MGI:88323" "acts_upstream_of_or_within",
+     mgiIDA 9177270 1997 "MGI:MGI:95602" "acts_upstream_of_or_within",
+     mgiIDA 9177270 1997 "MGI:MGI:96756" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000576 GO_0008611
+    [mgiIMP 25565205 2015 "MGI:MGI:95485" "involved_in"],
+  mgiCapableOfP CL_0000576 GO_0033198
+    [mgiIMP 12055263 2002 "MGI:MGI:1339957" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000576 GO_0034097
+    [mgiIMP 10395695 1999 "MGI:MGI:88123" "acts_upstream_of_or_within",
+     mgiIMP 11489994 2001 "MGI:MGI:1270861" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000576 GO_0035195
+    [mgiIDA 24882011 2014 "MGI:MGI:3619335" "acts_upstream_of_or_within"],
+  mgiCapableOfF CL_0000576 GO_0042008
+    [mgiIMP 10227969 1999 "MGI:MGI:105383" "enables"],
+  mgiCapableOfP CL_0000576 GO_0043254
+    [mgiIMP 24107315 2014 "MGI:MGI:2673064" "involved_in"],
+  mgiCapableOfP CL_0000576 GO_0050728
+    [mgiIGI 25381879 2015 "MGI:MGI:98351" "involved_in"],
+  mgiCapableOfP CL_0000576 GO_0050765
+    [mgiIMP 18276788 2008 "MGI:MGI:1349385" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000576 GO_0060326
+    [mgiISO 31040128 2019 "MGI:MGI:1344405" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000576 GO_0070433
+    [mgiIMP 23991106 2013 "MGI:MGI:107170" "involved_in"]]
+
+/-- peritoneal macrophage -/
+def mgi_CL_0000581 : List Statement := [
+  mgiCapableOfF CL_0000581 GO_0000987
+    [mgiIDA 30718772 2019 "MGI:MGI:98282" "enables"],
+  mgiCapableOfF CL_0000581 GO_0003993
+    [mgiIDA 11168643 2001 "MGI:MGI:87882" "enables",
+     mgiIDA 11168643 2001 "MGI:MGI:87883" "enables",
+     mgiIMP 11168643 2001 "MGI:MGI:87883" "enables"],
+  mgiCapableOfF CL_0000581 GO_0004672
+    [mgiIDA 10549626 1999 "MGI:MGI:107420" "enables"],
+  mgiCapableOfF CL_0000581 GO_0005102
+    [mgiIPI 15331634 2004 "MGI:MGI:95713" "enables"],
+  mgiCapableOfF CL_0000581 GO_0005515
+    [mgiIPI 15331634 2004 "MGI:MGI:1339957" "enables"],
+  mgiCapableOfF CL_0000581 GO_0008233
+    [mgiIDA 18490713 2008 "MGI:MGI:96544" "enables"],
+  mgiCapableOfP CL_0000581 GO_0009410
+    [mgiIMP 17187069 2007 "MGI:MGI:2685628" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000581 GO_0010468
+    [mgiIMP 17720994 2007 "MGI:MGI:88057" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000581 GO_0016485
+    [mgiIDA 11016935 2001 "MGI:MGI:96544" "acts_upstream_of_or_within",
+     mgiIMP 11016935 2001 "MGI:MGI:1339957" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000581 GO_0030036
+    [mgiIGI 17116687 2007 "MGI:MGI:107771" "acts_upstream_of_or_within",
+     mgiIGI 17116687 2007 "MGI:MGI:88141" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000581 GO_0031663
+    [mgiIDA 10549626 1999 "MGI:MGI:107420" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000581 GO_0032495
+    [mgiIMP 17187069 2007 "MGI:MGI:2685628" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000581 GO_0032496
+    [mgiIDA 10549626 1999 "MGI:MGI:107420" "acts_upstream_of_or_within",
+     mgiIMP 10549626 1999 "MGI:MGI:96824" "acts_upstream_of_or_within",
+     mgiIMP 11168643 2001 "MGI:MGI:87883" "acts_upstream_of_or_within",
+     mgiIDA 18490713 2008 "MGI:MGI:96543" "acts_upstream_of_or_within",
+     mgiIMP 18490713 2008 "MGI:MGI:96543" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000581 GO_0032930
+    [mgiIDA 10725737 2000 "MGI:MGI:108068" "involved_in"],
+  mgiCapableOfP CL_0000581 GO_0033198
+    [mgiIMP 11016935 2001 "MGI:MGI:1339957" "acts_upstream_of_or_within",
+     mgiIDA 18490713 2008 "MGI:MGI:96543" "acts_upstream_of_or_within",
+     mgiIMP 18490713 2008 "MGI:MGI:1339957" "acts_upstream_of_or_within",
+     mgiIMP 18490713 2008 "MGI:MGI:1860055" "acts_upstream_of_or_within",
+     mgiIMP 18490713 2008 "MGI:MGI:96543" "acts_upstream_of_or_within",
+     mgiIMP 18490713 2008 "MGI:MGI:96544" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000581 GO_0033344
+    [mgiIMP 15520449 2005 "MGI:MGI:99607" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000581 GO_0033700
+    [mgiIMP 15520449 2005 "MGI:MGI:99607" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000581 GO_0034134
+    [mgiIDA 10549626 1999 "MGI:MGI:107420" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000581 GO_0034142
+    [mgiIDA 10549626 1999 "MGI:MGI:107420" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000581 GO_0042159
+    [mgiIMP 17720994 2007 "MGI:MGI:88057" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000581 GO_0043032
+    [mgiIMP 20937702 2010 "MGI:MGI:109496" "involved_in",
+     mgiIMP 20937702 2010 "MGI:MGI:2159682" "involved_in"],
+  mgiCapableOfP CL_0000581 GO_0043330
+    [mgiIMP 17187069 2007 "MGI:MGI:2685628" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000581 GO_0045944
+    [mgiIMP 30718772 2019 "MGI:MGI:98282" "involved_in"],
+  mgiCapableOfP CL_0000581 GO_0046777
+    [mgiIDA 10549626 1999 "MGI:MGI:107420" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000581 GO_0051651
+    [mgiIMP 17720994 2007 "MGI:MGI:88057" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000581 GO_0071222
+    [mgiIMP 9348310 1997 "MGI:MGI:96395" "acts_upstream_of_or_within",
+     mgiIMP 16061696 2005 "MGI:MGI:107899" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000581 GO_0071223
+    [mgiIMP 10549626 1999 "MGI:MGI:96824" "acts_upstream_of_or_within"],
+  mgiCapableOfF CL_0000581 GO_0120014
+    [mgiIMP 15520449 2005 "MGI:MGI:99607" "enables"],
+  mgiCapableOfF CL_0000581 GO_0120020
+    [mgiIMP 15520449 2005 "MGI:MGI:99607" "enables"]]
+
+/-- alveolar macrophage -/
+def mgi_CL_0000583 : List Statement := [
+  mgiCapableOfP CL_0000583 GO_0043032
+    [mgiIMP 20937702 2010 "MGI:MGI:109496" "involved_in",
+     mgiIMP 20937702 2010 "MGI:MGI:2159682" "involved_in"],
+  mgiCapableOfP CL_0000583 GO_0045944
+    [mgiIMP 22014525 2011 "MGI:MGI:99423" "acts_upstream_of_or_within"]]
+
+/-- natural killer cell -/
+def mgi_CL_0000623 : List Statement := [
+  mgiCapableOfP CL_0000623 GO_0002223
+    [mgiIDA 14707119 2004 "MGI:MGI:2662547" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000623 GO_0002347
+    [mgiIMP 31024568 2019 "MGI:MGI:2145579" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000623 GO_0002769
+    [mgiIMP 16127454 2005 "MGI:MGI:1349420" "acts_upstream_of_or_within"],
+  mgiCapableOfF CL_0000623 GO_0004888
+    [mgiIDA 14707119 2004 "MGI:MGI:2662547" "enables"],
+  mgiCapableOfF CL_0000623 GO_0005125
+    [mgiIDA 11894098 2002 "MGI:MGI:107936" "enables",
+     mgiIDA 14607906 2003 "MGI:MGI:103014" "enables"],
+  mgiCapableOfF CL_0000623 GO_0005515
+    [mgiIPI 16127454 2005 "MGI:MGI:109294" "enables",
+     mgiIPI 16127454 2005 "MGI:MGI:1349420" "enables",
+     mgiIPI 16127454 2005 "MGI:MGI:3622649" "enables"],
+  mgiCapableOfP CL_0000623 GO_0009615
+    [mgiIMP 31024568 2019 "MGI:MGI:2145579" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000623 GO_0010467
+    [mgiIMP 31024568 2019 "MGI:MGI:2145579" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000623 GO_0018108
+    [mgiIDA 16127454 2005 "MGI:MGI:1349420" "acts_upstream_of_or_within",
+     mgiIDA 16127454 2005 "MGI:MGI:3622649" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000623 GO_0032689
+    [mgiIMP 30248149 2018 "MGI:MGI:2141990" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000623 GO_0032729
+    [mgiIMP 24658051 2014 "MGI:MGI:3039602" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000623 GO_0032815
+    [mgiIMP 16439675 2006 "MGI:MGI:1351468" "involved_in",
+     mgiIMP 16439675 2006 "MGI:MGI:95527" "involved_in"],
+  mgiCapableOfP CL_0000623 GO_0043320
+    [mgiIMP 23042080 2013 "MGI:MGI:1921982" "acts_upstream_of_or_within",
+     mgiIMP 23190531 2013 "MGI:MGI:1921982" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000623 GO_0048469
+    [mgiIMP 31024568 2019 "MGI:MGI:2145579" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000623 GO_0050830
+    [mgiIMP 30248149 2018 "MGI:MGI:107656" "acts_upstream_of_or_within"]]
+
+/-- CD4-positive, alpha-beta T cell -/
+def mgi_CL_0000624 : List Statement := [
+  mgiCapableOfP CL_0000624 GO_0000122
+    [mgiIDA 17028180 2006 "MGI:MGI:1891436" "acts_upstream_of_or_within"],
+  mgiCapableOfF CL_0000624 GO_0000981
+    [mgiIDA 17028180 2006 "MGI:MGI:1891436" "enables"],
+  mgiCapableOfP CL_0000624 GO_0001768
+    [mgiIMP 15064761 2004 "MGI:MGI:107717" "acts_upstream_of_or_within"],
+  mgiCapableOfF CL_0000624 GO_0003700
+    [mgiIDA 17028180 2006 "MGI:MGI:1891436" "enables"],
+  mgiCapableOfF CL_0000624 GO_0005024
+    [mgiIDA 25065622 2014 "MGI:MGI:98728" "enables"],
+  mgiCapableOfF CL_0000624 GO_0005125
+    [mgiIDA 28811323 2017 "MGI:MGI:1355307" "enables"],
+  mgiCapableOfP CL_0000624 GO_0006338
+    [mgiIDA 17028180 2006 "MGI:MGI:1891436" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000624 GO_0035556
+    [mgiIMP 12867038 2003 "MGI:MGI:97601" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000624 GO_0042098
+    [mgiIMP 28169274 2017 "MGI:MGI:2384586" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000624 GO_0043367
+    [mgiIMP 28169274 2017 "MGI:MGI:2384586" "acts_upstream_of_or_within"],
+  mgiCapableOfF CL_0000624 GO_0043565
+    [mgiIDA 17028180 2006 "MGI:MGI:1891436" "enables"],
+  mgiCapableOfP CL_0000624 GO_0048870
+    [mgiIMP 15064761 2004 "MGI:MGI:107717" "acts_upstream_of_or_within"]]
+
+/-- CD8-positive, alpha-beta T cell -/
+def mgi_CL_0000625 : List Statement := [
+  mgiCapableOfP CL_0000625 GO_0010468
+    [mgiIMP 11359801 2001 "MGI:MGI:96590" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000625 GO_0010628
+    [mgiIMP 23871208 2013 "MGI:MGI:107170" "involved_in"],
+  mgiCapableOfF CL_0000625 GO_0031490
+    [mgiIDA 17125145 2006 "MGI:MGI:107187" "enables"],
+  mgiCapableOfP CL_0000625 GO_0032700
+    [mgiIMP 25470037 2015 "MGI:MGI:1859615" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000625 GO_0050852
+    [mgiIMP 22732588 2012 "MGI:MGI:2446213" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000625 GO_0071663
+    [mgiIMP 23871208 2013 "MGI:MGI:107170" "involved_in"],
+  mgiCapableOfP CL_0000625 GO_0090717
+    [mgiIMP 35482418 2022 "MGI:MGI:1859920" "acts_upstream_of_or_within"]]
+
+/-- leukocyte -/
+def mgi_CL_0000738 : List Statement := [
+  mgiCapableOfF CL_0000738 GO_0004731
+    [mgiIMP 2516826 1989 "MGI:MGI:97365" "enables",
+     mgiIMP 7918681 1994 "MGI:MGI:97365" "enables"],
+  mgiCapableOfP CL_0000738 GO_0009101
+    [mgiIMP 12714507 2003 "MGI:MGI:95705" "acts_upstream_of_or_within"],
+  mgiCapableOfF CL_0000738 GO_0042056
+    [mgiIDA 21148126 2010 "MGI:MGI:2687194" "enables"],
+  mgiCapableOfP CL_0000738 GO_0042278
+    [mgiIMP 2516826 1989 "MGI:MGI:97365" "acts_upstream_of_or_within",
+     mgiIMP 7918681 1994 "MGI:MGI:97365" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000738 GO_0051881
+    [mgiIMP 22513871 2012 "MGI:MGI:1931086" "acts_upstream_of_or_within"]]
+
+/-- basophil -/
+def mgi_CL_0000767 : List Statement := [
+  mgiCapableOfP CL_0000767 GO_0051608
+    [mgiIMP 16061728 2005 "MGI:MGI:1333817" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000767 GO_0051615
+    [mgiIMP 16061728 2005 "MGI:MGI:1333817" "acts_upstream_of_or_within"]]
+
+/-- eosinophil -/
+def mgi_CL_0000771 : List Statement := [
+  mgiCapableOfF CL_0000771 GO_0004601
+    [mgiIDA 8773591 1996 "MGI:MGI:107569" "enables"]]
+
+/-- neutrophil -/
+def mgi_CL_0000775 : List Statement := [
+  mgiCapableOfP CL_0000775 GO_0000122
+    [mgiIMP 30911105 2019 "MGI:MGI:98282" "involved_in"],
+  mgiCapableOfF CL_0000775 GO_0000140
+    [mgiTAS 25565205 2015 "MGI:MGI:2384931" "enables"],
+  mgiCapableOfP CL_0000775 GO_0002679
+    [mgiIMP 10085024 1999 "MGI:MGI:97137" "acts_upstream_of_or_within"],
+  mgiCapableOfF CL_0000775 GO_0003682
+    [mgiIMP 30911105 2019 "MGI:MGI:98282" "enables"],
+  mgiCapableOfF CL_0000775 GO_0004312
+    [mgiTAS 25565205 2015 "MGI:MGI:95485" "enables"],
+  mgiCapableOfF CL_0000775 GO_0004601
+    [mgiIDA 10085024 1999 "MGI:MGI:97137" "enables",
+     mgiIMP 10085024 1999 "MGI:MGI:97137" "enables"],
+  mgiCapableOfF CL_0000775 GO_0005096
+    [mgiIGI 19703997 2009 "MGI:MGI:107771" "enables"],
+  mgiCapableOfF CL_0000775 GO_0005515
+    [mgiIPI 30911105 2019 "MGI:MGI:108086" "enables"],
+  mgiCapableOfP CL_0000775 GO_0006874
+    [mgiIMP 12925567 2003 "MGI:MGI:1316650" "acts_upstream_of_or_within",
+     mgiIMP 16891306 2006 "MGI:MGI:1316650" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000775 GO_0006909
+    [mgiIMP 8986723 1996 "MGI:MGI:96607" "involved_in"],
+  mgiCapableOfP CL_0000775 GO_0007186
+    [mgiIGI 21178006 2011 "MGI:MGI:3040696" "acts_upstream_of_or_within",
+     mgiIGI 21178006 2011 "MGI:MGI:97845" "acts_upstream_of_or_within",
+     mgiIGI 21178006 2011 "MGI:MGI:97846" "acts_upstream_of_or_within",
+     mgiIGI 21178006 2011 "MGI:MGI:98923" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000775 GO_0008611
+    [mgiIMP 25565205 2015 "MGI:MGI:2384931" "involved_in",
+     mgiIMP 25565205 2015 "MGI:MGI:95485" "involved_in"],
+  mgiCapableOfP CL_0000775 GO_0010629
+    [mgiIMP 25056700 2014 "MGI:MGI:1926189" "involved_in"],
+  mgiCapableOfP CL_0000775 GO_0032930
+    [mgiIGI 11316806 2001 "MGI:MGI:1278319" "involved_in"],
+  mgiCapableOfP CL_0000775 GO_0034097
+    [mgiIMP 10395695 1999 "MGI:MGI:88123" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000775 GO_0042744
+    [mgiIDA 10085024 1999 "MGI:MGI:97137" "acts_upstream_of_or_within",
+     mgiIMP 10085024 1999 "MGI:MGI:97137" "acts_upstream_of_or_within"],
+  mgiCapableOfF CL_0000775 GO_0042826
+    [mgiIPI 30911105 2019 "MGI:MGI:98282" "enables"],
+  mgiCapableOfP CL_0000775 GO_0043312
+    [mgiIMP 17023661 2006 "MGI:MGI:107711" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000775 GO_0043547
+    [mgiIGI 21178006 2011 "MGI:MGI:3040696" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000775 GO_0045730
+    [mgiIMP 16891306 2006 "MGI:MGI:1316650" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000775 GO_0050918
+    [mgiIGI 11316806 2001 "MGI:MGI:1278319" "involved_in"],
+  mgiCapableOfP CL_0000775 GO_0070266
+    [mgiIMP 30248149 2018 "MGI:MGI:2141990" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000775 GO_0070269
+    [mgiIMP 30248149 2018 "MGI:MGI:2141990" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000775 GO_0070782
+    [mgiIMP 29440417 2018 "MGI:MGI:2685877" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000775 GO_0071345
+    [mgiIMP 20861349 2010 "MGI:MGI:2676630" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000775 GO_0072593
+    [mgiIGI 21178006 2011 "MGI:MGI:98923" "acts_upstream_of_or_within",
+     mgiIGI 21179475 2010 "MGI:MGI:3040696" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000775 GO_0120186
+    [mgiIMP 30911105 2019 "MGI:MGI:98282" "involved_in"],
+  mgiCapableOfP CL_0000775 GO_1904646
+    [mgiIDA 11316806 2001 "MGI:MGI:1278319" "involved_in"],
+  mgiCapableOfP CL_0000775 GO_1905036
+    [mgiIMP 30911105 2019 "MGI:MGI:98282" "involved_in"]]
+
+/-- myeloid dendritic cell -/
+def mgi_CL_0000782 : List Statement := [
+  mgiCapableOfF CL_0000782 GO_0000987
+    [mgiIDA 28338898 2017 "MGI:MGI:98282" "enables",
+     mgiIMP 30413670 2018 "MGI:MGI:1096873" "enables",
+     mgiIMP 30413670 2018 "MGI:MGI:98282" "enables",
+     mgiIDA 30718772 2019 "MGI:MGI:98282" "enables",
+     mgiIDA 31314592 2019 "MGI:MGI:98282" "enables"],
+  mgiCapableOfP CL_0000782 GO_0002768
+    [mgiIDA 15240714 2004 "MGI:MGI:88336" "acts_upstream_of_or_within"],
+  mgiCapableOfF CL_0000782 GO_0003700
+    [mgiIMP 28338898 2017 "MGI:MGI:98282" "enables",
+     mgiIDA 30413670 2018 "MGI:MGI:98282" "enables",
+     mgiIMP 30718772 2019 "MGI:MGI:98282" "enables",
+     mgiIMP 31314592 2019 "MGI:MGI:98282" "enables"],
+  mgiCapableOfF CL_0000782 GO_0003713
+    [mgiIDA 30413670 2018 "MGI:MGI:1096873" "enables"],
+  mgiCapableOfF CL_0000782 GO_0004725
+    [mgiIDA 8566025 1995 "MGI:MGI:97810" "enables"],
+  mgiCapableOfP CL_0000782 GO_0007179
+    [mgiIMP 31314592 2019 "MGI:MGI:98282" "involved_in"],
+  mgiCapableOfP CL_0000782 GO_0010628
+    [mgiIMP 23871208 2013 "MGI:MGI:107170" "involved_in",
+     mgiIMP 23991106 2013 "MGI:MGI:107170" "involved_in"],
+  mgiCapableOfP CL_0000782 GO_0010629
+    [mgiIMP 23991106 2013 "MGI:MGI:107170" "involved_in"],
+  mgiCapableOfP CL_0000782 GO_0031663
+    [mgiIMP 30718772 2019 "MGI:MGI:98282" "involved_in"],
+  mgiCapableOfP CL_0000782 GO_0032715
+    [mgiIMP 23991106 2013 "MGI:MGI:107170" "involved_in"],
+  mgiCapableOfP CL_0000782 GO_0032717
+    [mgiIMP 23991106 2013 "MGI:MGI:107170" "involved_in"],
+  mgiCapableOfP CL_0000782 GO_0032720
+    [mgiIMP 23991106 2013 "MGI:MGI:107170" "involved_in"],
+  mgiCapableOfP CL_0000782 GO_0034145
+    [mgiIMP 23871208 2013 "MGI:MGI:107170" "involved_in"],
+  mgiCapableOfP CL_0000782 GO_0034157
+    [mgiIMP 23871208 2013 "MGI:MGI:107170" "involved_in"],
+  mgiCapableOfP CL_0000782 GO_0034165
+    [mgiIMP 23871208 2013 "MGI:MGI:107170" "involved_in"],
+  mgiCapableOfP CL_0000782 GO_0045892
+    [mgiIMP 31314592 2019 "MGI:MGI:98282" "involved_in"],
+  mgiCapableOfP CL_0000782 GO_0045893
+    [mgiIGI 28338898 2017 "MGI:MGI:1096873" "involved_in",
+     mgiIDA 30413670 2018 "MGI:MGI:1096873" "involved_in"],
+  mgiCapableOfP CL_0000782 GO_0045944
+    [mgiIGI 28338898 2017 "MGI:MGI:98282" "involved_in",
+     mgiIMP 28338898 2017 "MGI:MGI:98282" "involved_in",
+     mgiIDA 30413670 2018 "MGI:MGI:98282" "involved_in",
+     mgiIMP 31314592 2019 "MGI:MGI:98282" "involved_in"],
+  mgiCapableOfP CL_0000782 GO_0070374
+    [mgiIMP 23991106 2013 "MGI:MGI:107170" "involved_in"],
+  mgiCapableOfP CL_0000782 GO_0071225
+    [mgiIDA 23991106 2013 "MGI:MGI:107170" "involved_in"],
+  mgiCapableOfP CL_0000782 GO_1901222
+    [mgiIMP 23991106 2013 "MGI:MGI:107170" "involved_in"],
+  mgiCapableOfP CL_0000782 GO_1903753
+    [mgiIMP 23991106 2013 "MGI:MGI:107170" "involved_in"]]
+
+/-- plasmacytoid dendritic cell -/
+def mgi_CL_0000784 : List Statement := [
+  mgiCapableOfP CL_0000784 GO_0002230
+    [mgiIMP 23871208 2013 "MGI:MGI:107170" "involved_in"],
+  mgiCapableOfP CL_0000784 GO_0006898
+    [mgiIDA 16397130 2006 "MGI:MGI:2443256" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000784 GO_0032727
+    [mgiIMP 23871208 2013 "MGI:MGI:107170" "involved_in"],
+  mgiCapableOfF CL_0000784 GO_0038024
+    [mgiIDA 16397130 2006 "MGI:MGI:2443256" "enables"]]
+
+/-- mature B cell -/
+def mgi_CL_0000785 : List Statement := [
+  mgiCapableOfP CL_0000785 GO_0006303
+    [mgiIMP 17713479 2007 "MGI:MGI:1333799" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000785 GO_0045190
+    [mgiIMP 17713479 2007 "MGI:MGI:1333799" "acts_upstream_of_or_within",
+     mgiIMP 17713479 2007 "MGI:MGI:1335098" "acts_upstream_of_or_within",
+     mgiIMP 17713479 2007 "MGI:MGI:1342279" "acts_upstream_of_or_within"]]
+
+/-- plasma cell -/
+def mgi_CL_0000786 : List Statement := [
+  mgiCapableOfP CL_0000786 GO_0006096
+    [mgiIMP 29259245 2017 "MGI:MGI:97370" "involved_in"],
+  mgiCapableOfP CL_0000786 GO_0098708
+    [mgiIMP 29259245 2017 "MGI:MGI:97370" "involved_in"]]
+
+/-- alpha-beta T cell -/
+def mgi_CL_0000789 : List Statement := [
+  mgiCapableOfF CL_0000789 GO_0005515
+    [mgiIPI 9064344 1996 "MGI:MGI:96055" "enables"]]
+
+/-- immature alpha-beta T cell -/
+def mgi_CL_0000790 : List Statement := [
+  mgiCapableOfP CL_0000790 GO_0000165
+    [mgiIDA 9064344 1996 "MGI:MGI:1346858" "acts_upstream_of_or_within"],
+  mgiCapableOfF CL_0000790 GO_0001609
+    [mgiIMP 10845921 2000 "MGI:MGI:99402" "enables"],
+  mgiCapableOfP CL_0000790 GO_0001973
+    [mgiIMP 10845921 2000 "MGI:MGI:99402" "acts_upstream_of_or_within"],
+  mgiCapableOfF CL_0000790 GO_0004707
+    [mgiIDA 9064344 1996 "MGI:MGI:1346858" "enables"],
+  mgiCapableOfP CL_0000790 GO_0006183
+    [mgiIMP 10859343 2000 "MGI:MGI:97365" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000790 GO_0007005
+    [mgiIDA 16325464 2006 "MGI:MGI:1339957" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000790 GO_0007189
+    [mgiIMP 10845921 2000 "MGI:MGI:99402" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000790 GO_0010332
+    [mgiIMP 10859343 2000 "MGI:MGI:97365" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000790 GO_0033198
+    [mgiIMP 16325464 2006 "MGI:MGI:1339957" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000790 GO_0046070
+    [mgiIMP 9122228 1997 "MGI:MGI:97365" "acts_upstream_of_or_within",
+     mgiIMP 10859343 2000 "MGI:MGI:97365" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000790 GO_0046513
+    [mgiIDA 16325464 2006 "MGI:MGI:1098235" "acts_upstream_of_or_within",
+     mgiIDA 16325464 2006 "MGI:MGI:1339957" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000790 GO_0050852
+    [mgiIDA 9064344 1996 "MGI:MGI:1346858" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000790 GO_0097190
+    [mgiIDA 8666928 1996 "MGI:MGI:88332" "acts_upstream_of_or_within",
+     mgiIDA 8666928 1996 "MGI:MGI:95484" "acts_upstream_of_or_within"]]
+
+/-- CD8-positive, alpha-beta cytotoxic T cell -/
+def mgi_CL_0000794 : List Statement := [
+  mgiCapableOfP CL_0000794 GO_0001775
+    [mgiIMP 29093272 2017 "MGI:MGI:1100885" "acts_upstream_of_or_within"]]
+
+/-- DN3 thymocyte -/
+def mgi_CL_0000807 : List Statement := [
+  mgiCapableOfP CL_0000807 GO_0012501
+    [mgiIMP 14761980 2004 "MGI:MGI:1339957" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000807 GO_0033198
+    [mgiIMP 14761980 2004 "MGI:MGI:1339957" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000807 GO_0097190
+    [mgiIDA 14707049 2004 "MGI:MGI:88323" "acts_upstream_of_or_within"]]
+
+/-- DN4 thymocyte -/
+def mgi_CL_0000808 : List Statement := [
+  mgiCapableOfP CL_0000808 GO_0097190
+    [mgiIDA 14707049 2004 "MGI:MGI:88323" "acts_upstream_of_or_within"]]
+
+/-- double-positive, alpha-beta thymocyte -/
+def mgi_CL_0000809 : List Statement := [
+  mgiCapableOfP CL_0000809 GO_0050852
+    [mgiIGI 21487392 2011 "MGI:MGI:1341870" "acts_upstream_of_or_within",
+     mgiIMP 21487392 2011 "MGI:MGI:1341870" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000809 GO_0051306
+    [mgiIMP 27737961 2016 "MGI:MGI:1289164" "involved_in"],
+  mgiCapableOfP CL_0000809 GO_0097190
+    [mgiIDA 14707049 2004 "MGI:MGI:88323" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000809 GO_2000060
+    [mgiIMP 18619870 2008 "MGI:MGI:108046" "involved_in"]]
+
+/-- memory T cell -/
+def mgi_CL_0000813 : List Statement := [
+  mgiCapableOfP CL_0000813 GO_0070233
+    [mgiIC 11567634 2001 "MGI:MGI:104511" "involved_in"]]
+
+/-- regulatory T cell -/
+def mgi_CL_0000815 : List Statement := [
+  mgiCapableOfF CL_0000815 GO_0004722
+    [mgiIMP 26974206 2016 "MGI:MGI:1321159" "enables"],
+  mgiCapableOfP CL_0000815 GO_0043065
+    [mgiIMP 23636058 2013 "MGI:MGI:104879" "acts_upstream_of_or_within"],
+  mgiCapableOfF CL_0000815 GO_0045125
+    [mgiIMP 26077720 2015 "MGI:MGI:2685222" "enables"],
+  mgiCapableOfP CL_0000815 GO_2000562
+    [mgiIMP 25065622 2014 "MGI:MGI:109496" "involved_in"]]
+
+/-- precursor B cell -/
+def mgi_CL_0000817 : List Statement := [
+  mgiCapableOfP CL_0000817 GO_0001783
+    [mgiIGI 18329372 2008 "MGI:MGI:2676844" "acts_upstream_of_or_within",
+     mgiIGI 18329372 2008 "MGI:MGI:2676872" "acts_upstream_of_or_within",
+     mgiIGI 18329372 2008 "MGI:MGI:3618743" "acts_upstream_of_or_within",
+     mgiIGI 18329372 2008 "MGI:MGI:3619065" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000817 GO_0006338
+    [mgiIMP 16428437 2006 "MGI:MGI:98510" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000817 GO_0006935
+    [mgiIDA 10518929 1999 "MGI:MGI:104593" "acts_upstream_of_or_within",
+     mgiIDA 10518929 1999 "MGI:MGI:1346338" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000817 GO_0009267
+    [mgiIMP 22608497 2012 "MGI:MGI:2444668" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000817 GO_0009410
+    [mgiIDA 16428437 2006 "MGI:MGI:1316689" "acts_upstream_of_or_within",
+     mgiIMP 16428437 2006 "MGI:MGI:98510" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000817 GO_0010332
+    [mgiIDA 14744935 2004 "MGI:MGI:1355321" "acts_upstream_of_or_within",
+     mgiIDA 14744935 2004 "MGI:MGI:98834" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000817 GO_0030183
+    [mgiIMP 15688343 2005 "MGI:MGI:1095414" "involved_in"],
+  mgiCapableOfP CL_0000817 GO_0032496
+    [mgiIDA 16428437 2006 "MGI:MGI:1316689" "acts_upstream_of_or_within",
+     mgiIMP 16428437 2006 "MGI:MGI:98510" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000817 GO_0033152
+    [mgiIMP 16428437 2006 "MGI:MGI:98510" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000817 GO_0034097
+    [mgiIDA 10518929 1999 "MGI:MGI:1346338" "acts_upstream_of_or_within"],
+  mgiCapableOfF CL_0000817 GO_0043565
+    [mgiIDA 16428437 2006 "MGI:MGI:98510" "enables"],
+  mgiCapableOfP CL_0000817 GO_0051209
+    [mgiIDA 10518929 1999 "MGI:MGI:104593" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000817 GO_0097190
+    [mgiIDA 8920854 1996 "MGI:MGI:88323" "acts_upstream_of_or_within"]]
+
+/-- B-1 B cell -/
+def mgi_CL_0000819 : List Statement := [
+  mgiCapableOfP CL_0000819 GO_0030888
+    [mgiIGI 20200274 2010 "MGI:MGI:2443630" "involved_in",
+     mgiIGI 20200274 2010 "MGI:MGI:88322" "involved_in",
+     mgiIMP 20200274 2010 "MGI:MGI:2443630" "involved_in"],
+  mgiCapableOfP CL_0000819 GO_0043491
+    [mgiIDA 16546095 2006 "MGI:MGI:88336" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000819 GO_1900745
+    [mgiIMP 32022930 2020 "MGI:MGI:2447166" "acts_upstream_of_or_within"]]
+
+/-- B-1a B cell -/
+def mgi_CL_0000820 : List Statement := [
+  mgiCapableOfP CL_0000820 GO_0030888
+    [mgiIGI 20200274 2010 "MGI:MGI:2443630" "involved_in",
+     mgiIGI 20200274 2010 "MGI:MGI:88322" "involved_in",
+     mgiIMP 20200274 2010 "MGI:MGI:2443630" "involved_in"],
+  mgiCapableOfP CL_0000820 GO_0050849
+    [mgiIGI 20200274 2010 "MGI:MGI:2443630" "involved_in",
+     mgiIGI 20200274 2010 "MGI:MGI:88322" "involved_in"]]
+
+/-- B-2 B cell -/
+def mgi_CL_0000822 : List Statement := [
+  mgiCapableOfP CL_0000822 GO_0030888
+    [mgiIGI 20200274 2010 "MGI:MGI:2443630" "involved_in",
+     mgiIGI 20200274 2010 "MGI:MGI:88322" "involved_in"],
+  mgiCapableOfP CL_0000822 GO_0050849
+    [mgiIGI 20200274 2010 "MGI:MGI:2443630" "involved_in",
+     mgiIGI 20200274 2010 "MGI:MGI:88322" "involved_in"]]
+
+/-- mature natural killer cell -/
+def mgi_CL_0000824 : List Statement := [
+  mgiCapableOfP CL_0000824 GO_0048468
+    [mgiIGI 17452521 2007 "MGI:MGI:96397" "acts_upstream_of_or_within",
+     mgiIGI 17452521 2007 "MGI:MGI:98510" "acts_upstream_of_or_within"]]
+
+/-- follicular B cell -/
+def mgi_CL_0000843 : List Statement := [
+  mgiCapableOfP CL_0000843 GO_0030888
+    [mgiIGI 20200274 2010 "MGI:MGI:2443630" "involved_in",
+     mgiIGI 20200274 2010 "MGI:MGI:88322" "involved_in"]]
+
+/-- germinal center B cell -/
+def mgi_CL_0000844 : List Statement := [
+  mgiCapableOfP CL_0000844 GO_0006366
+    [mgiIDA 33193409 2020 "MGI:MGI:2685460" "acts_upstream_of_or_within",
+     mgiIMP 33193409 2020 "MGI:MGI:2685460" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000844 GO_0010467
+    [mgiIMP 33193409 2020 "MGI:MGI:2685460" "acts_upstream_of_or_within"]]
+
+/-- marginal zone B cell of spleen -/
+def mgi_CL_0000845 : List Statement := [
+  mgiCapableOfP CL_0000845 GO_0030888
+    [mgiIGI 20200274 2010 "MGI:MGI:2443630" "involved_in",
+     mgiIGI 20200274 2010 "MGI:MGI:88322" "involved_in"]]
+
+/-- M1 macrophage -/
+def mgi_CL_0000863 : List Statement := [
+  mgiCapableOfP CL_0000863 GO_0010467
+    [mgiIMP 31408278 2019 "MGI:MGI:103034" "involved_in"],
+  mgiCapableOfP CL_0000863 GO_1903979
+    [mgiIDA 25595455 2015 "MGI:MGI:3046463" "acts_upstream_of_or_within"]]
+
+/-- M2 macrophage -/
+def mgi_CL_0000890 : List Statement := [
+  mgiCapableOfP CL_0000890 GO_0042116
+    [mgiIDA 26828067 2016 "MGI:MGI:1347522" "acts_upstream_of_or_within",
+     mgiIDA 28947740 2017 "MGI:MGI:2444945" "acts_upstream_of_or_within",
+     mgiIDA 31544253 2019 "MGI:MGI:2444389" "acts_upstream_of_or_within",
+     mgiIMP 31544253 2019 "MGI:MGI:3629955" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000890 GO_1903980
+    [mgiIDA 25595455 2015 "MGI:MGI:3046463" "acts_upstream_of_or_within"]]
+
+/-- thymocyte -/
+def mgi_CL_0000893 : List Statement := [
+  mgiCapableOfP CL_0000893 GO_0001866
+    [mgiIMP 19423665 2009 "MGI:MGI:97250" "involved_in"],
+  mgiCapableOfF CL_0000893 GO_0003730
+    [mgiIDA 38467629 2024 "MGI:MGI:107562" "enables"],
+  mgiCapableOfF CL_0000893 GO_0005515
+    [mgiIPI 11931770 2002 "MGI:MGI:103289" "enables",
+     mgiIPI 11931770 2002 "MGI:MGI:3041243" "enables",
+     mgiIPI 22732588 2012 "MGI:MGI:1342293" "enables",
+     mgiIPI 22732588 2012 "MGI:MGI:2443552" "enables",
+     mgiIPI 22732588 2012 "MGI:MGI:2446213" "enables",
+     mgiIPI 22732588 2012 "MGI:MGI:95805" "enables",
+     mgiIPI 22732588 2012 "MGI:MGI:98354" "enables",
+     mgiIPI 22732588 2012 "MGI:MGI:98923" "enables"],
+  mgiCapableOfP CL_0000893 GO_0006175
+    [mgiIMP 12163459 2002 "MGI:MGI:87930" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000893 GO_0006816
+    [mgiIMP 18836449 2008 "MGI:MGI:1345961" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000893 GO_0006874
+    [mgiIMP 12646629 2003 "MGI:MGI:98725" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000893 GO_0006915
+    [mgiIGI 15967824 2005 "MGI:MGI:1097161" "acts_upstream_of_or_within",
+     mgiIMP 18614044 2008 "MGI:MGI:1355321" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000893 GO_0007223
+    [mgiIMP 18070933 2007 "MGI:MGI:98958" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000893 GO_0008630
+    [mgiIGI 15967824 2005 "MGI:MGI:1097161" "acts_upstream_of_or_within",
+     mgiIGI 15967824 2005 "MGI:MGI:1197519" "acts_upstream_of_or_within",
+     mgiIGI 15967824 2005 "MGI:MGI:99702" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000893 GO_0019221
+    [mgiIDA 18958875 2008 "MGI:MGI:98608" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000893 GO_0034097
+    [mgiIMP 18836449 2008 "MGI:MGI:1345961" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000893 GO_0050852
+    [mgiIDA 11435465 2001 "MGI:MGI:88334" "acts_upstream_of_or_within"],
+  mgiCapableOfF CL_0000893 GO_0051059
+    [mgiIPI 11931770 2002 "MGI:MGI:3041243" "enables"],
+  mgiCapableOfP CL_0000893 GO_0097192
+    [mgiIGI 15967824 2005 "MGI:MGI:1097161" "acts_upstream_of_or_within",
+     mgiIGI 15967824 2005 "MGI:MGI:1197519" "acts_upstream_of_or_within",
+     mgiIGI 15967824 2005 "MGI:MGI:99702" "acts_upstream_of_or_within",
+     mgiIMP 15967824 2005 "MGI:MGI:1197519" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000893 GO_0097193
+    [mgiIMP 18614044 2008 "MGI:MGI:1351625" "acts_upstream_of_or_within"]]
+
+/-- naive thymus-derived CD4-positive, alpha-beta T cell -/
+def mgi_CL_0000895 : List Statement := [
+  mgiCapableOfF CL_0000895 GO_0043539
+    [mgiIDA 25065622 2014 "MGI:MGI:109496" "enables",
+     mgiIDA 25065622 2014 "MGI:MGI:98725" "enables"],
+  mgiCapableOfP CL_0000895 GO_0045944
+    [mgiIDA 25065622 2014 "MGI:MGI:1201674" "involved_in"]]
+
+/-- T-helper 17 cell -/
+def mgi_CL_0000899 : List Statement := [
+  mgiCapableOfP CL_0000899 GO_0032700
+    [mgiIGI 22927332 2012 "MGI:MGI:1355318" "involved_in",
+     mgiIGI 25470037 2015 "MGI:MGI:1859615" "acts_upstream_of_or_within",
+     mgiIGI 25470037 2015 "MGI:MGI:1918040" "acts_upstream_of_or_within",
+     mgiIMP 25470037 2015 "MGI:MGI:1340806" "acts_upstream_of_or_within",
+     mgiIMP 25470037 2015 "MGI:MGI:1859615" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000899 GO_0032715
+    [mgiIGI 22927332 2012 "MGI:MGI:1355318" "involved_in"],
+  mgiCapableOfP CL_0000899 GO_0032720
+    [mgiIGI 22927332 2012 "MGI:MGI:1355318" "involved_in"],
+  mgiCapableOfP CL_0000899 GO_0071347
+    [mgiIDA 19666510 2009 "MGI:MGI:107364" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000899 GO_0071351
+    [mgiIDA 19666510 2009 "MGI:MGI:107656" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000899 GO_2000317
+    [mgiIGI 22927332 2012 "MGI:MGI:1355318" "involved_in"],
+  mgiCapableOfP CL_0000899 GO_2000408
+    [mgiIGI 22927332 2012 "MGI:MGI:1355318" "involved_in"]]
+
+/-- Tr1 cell -/
+def mgi_CL_0000901 : List Statement := [
+  mgiCapableOfP CL_0000901 GO_0043066
+    [mgiIMP 23636058 2013 "MGI:MGI:104879" "acts_upstream_of_or_within"]]
+
+/-- induced T-regulatory cell -/
+def mgi_CL_0000902 : List Statement := [
+  mgiCapableOfF CL_0000902 GO_0000977
+    [mgiIDA 25065622 2014 "MGI:MGI:1201674" "enables"],
+  mgiCapableOfF CL_0000902 GO_0005102
+    [mgiIPI 25065622 2014 "MGI:MGI:109496" "enables",
+     mgiIPI 25065622 2014 "MGI:MGI:98728" "enables"],
+  mgiCapableOfF CL_0000902 GO_0005114
+    [mgiIPI 25065622 2014 "MGI:MGI:88338" "enables"],
+  mgiCapableOfF CL_0000902 GO_0005515
+    [mgiIPI 25065622 2014 "MGI:MGI:88338" "enables"],
+  mgiCapableOfF CL_0000902 GO_0016936
+    [mgiIMP 25065622 2014 "MGI:MGI:109496" "enables"],
+  mgiCapableOfP CL_0000902 GO_0032700
+    [mgiIMP 25470037 2015 "MGI:MGI:1340806" "acts_upstream_of_or_within",
+     mgiIMP 25470037 2015 "MGI:MGI:1859615" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000902 GO_0032733
+    [mgiIMP 25065622 2014 "MGI:MGI:109496" "involved_in"],
+  mgiCapableOfP CL_0000902 GO_0043113
+    [mgiIDA 25065622 2014 "MGI:MGI:109496" "involved_in"],
+  mgiCapableOfP CL_0000902 GO_0045591
+    [mgiIMP 25065622 2014 "MGI:MGI:98725" "involved_in"],
+  mgiCapableOfP CL_0000902 GO_0045944
+    [mgiIDA 25065622 2014 "MGI:MGI:1201674" "involved_in"],
+  mgiCapableOfP CL_0000902 GO_0050728
+    [mgiIMP 25065622 2014 "MGI:MGI:88338" "involved_in"],
+  mgiCapableOfP CL_0000902 GO_0060391
+    [mgiIMP 25065622 2014 "MGI:MGI:109496" "involved_in"]]
+
+/-- CD8-positive, alpha-beta memory T cell -/
+def mgi_CL_0000909 : List Statement := [
+  mgiCapableOfP CL_0000909 GO_1904100
+    [mgiIMP 24509081 2014 "MGI:MGI:103014" "acts_upstream_of_or_within"]]
+
+/-- cytotoxic T cell -/
+def mgi_CL_0000910 : List Statement := [
+  mgiCapableOfP CL_0000910 GO_0001771
+    [mgiIMP 27169488 2016 "MGI:MGI:1354388" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000910 GO_0006897
+    [mgiIMP 39694922 2024 "MGI:MGI:1924317" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000910 GO_0043316
+    [mgiIMP 23042080 2013 "MGI:MGI:1921982" "acts_upstream_of_or_within",
+     mgiIMP 23190531 2013 "MGI:MGI:1921982" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000910 GO_0140507
+    [mgiIMP 16618603 2006 "MGI:MGI:109267" "acts_upstream_of_or_within"]]
+
+/-- effector T cell -/
+def mgi_CL_0000911 : List Statement := [
+  mgiCapableOfP CL_0000911 GO_2001256
+    [mgiIMP 26929330 2016 "MGI:MGI:2443113" "acts_upstream_of_or_within"]]
+
+/-- helper T cell -/
+def mgi_CL_0000912 : List Statement := [
+  mgiCapableOfP CL_0000912 GO_0030865
+    [mgiIMP 22232702 2012 "MGI:MGI:1335094" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000912 GO_0031270
+    [mgiIMP 22232702 2012 "MGI:MGI:1335094" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0000912 GO_2000060
+    [mgiIMP 18619870 2008 "MGI:MGI:108046" "involved_in"]]
+
+/-- CD4-positive type I NK T cell -/
+def mgi_CL_0000923 : List Statement := [
+  mgiCapableOfP CL_0000923 GO_0002729
+    [mgiIMP 16439675 2006 "MGI:MGI:1351468" "involved_in"]]
+
+/-- large pre-B-II cell -/
+def mgi_CL_0000957 : List Statement := [
+  mgiCapableOfP CL_0000957 GO_0140646
+    [mgiIMP 22949502 2012 "MGI:MGI:108046" "involved_in"]]
+
+/-- myeloid dendritic cell, human -/
+def mgi_CL_0001057 : List Statement := [
+  mgiCapableOfP CL_0001057 GO_0045944
+    [mgiIMP 30718772 2019 "MGI:MGI:98282" "involved_in"]]
+
+/-- group 3 innate lymphoid cell -/
+def mgi_CL_0001071 : List Statement := [
+  mgiCapableOfP CL_0001071 GO_0030098
+    [mgiIMP 20818394 2010 "MGI:MGI:2181659" "acts_upstream_of_or_within"]]
+
+/-- decidual natural killer cell, human -/
+def mgi_CL_0002343 : List Statement := [
+  mgiCapableOfP CL_0002343 GO_0060135
+    [mgiIDA 25578313 2016 "MGI:MGI:2159682" "involved_in"]]
+
+/-- fetal thymocyte -/
+def mgi_CL_0002404 : List Statement := [
+  mgiCapableOfF CL_0002404 GO_0005229
+    [mgiIDA 23532839 2013 "MGI:MGI:2142149" "enables",
+     mgiIDA 23532839 2013 "MGI:MGI:2387214" "enables"],
+  mgiCapableOfP CL_0002404 GO_0006821
+    [mgiIDA 23532839 2013 "MGI:MGI:2142149" "acts_upstream_of_or_within",
+     mgiIDA 23532839 2013 "MGI:MGI:2387214" "acts_upstream_of_or_within"],
+  mgiCapableOfF CL_0002404 GO_0017128
+    [mgiIDA 23532839 2013 "MGI:MGI:1918595" "enables",
+     mgiIDA 23532839 2013 "MGI:MGI:2145890" "enables",
+     mgiIDA 23532839 2013 "MGI:MGI:2443344" "enables",
+     mgiIDA 23532839 2013 "MGI:MGI:3052714" "enables",
+     mgiIDA 23532839 2013 "MGI:MGI:3613666" "enables",
+     mgiIMP 23532839 2013 "MGI:MGI:2145890" "enables"],
+  mgiCapableOfP CL_0002404 GO_0061588
+    [mgiIMP 23532839 2013 "MGI:MGI:2145890" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0002404 GO_0061589
+    [mgiIDA 23532839 2013 "MGI:MGI:1918595" "acts_upstream_of_or_within",
+     mgiIDA 23532839 2013 "MGI:MGI:2145890" "acts_upstream_of_or_within",
+     mgiIDA 23532839 2013 "MGI:MGI:2443344" "acts_upstream_of_or_within",
+     mgiIDA 23532839 2013 "MGI:MGI:3052714" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0002404 GO_0061590
+    [mgiIDA 23532839 2013 "MGI:MGI:1918595" "acts_upstream_of_or_within",
+     mgiIDA 23532839 2013 "MGI:MGI:2145890" "acts_upstream_of_or_within",
+     mgiIDA 23532839 2013 "MGI:MGI:2443344" "acts_upstream_of_or_within",
+     mgiIDA 23532839 2013 "MGI:MGI:3052714" "acts_upstream_of_or_within",
+     mgiIDA 23532839 2013 "MGI:MGI:3613666" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0002404 GO_0061591
+    [mgiIDA 23532839 2013 "MGI:MGI:1918595" "acts_upstream_of_or_within",
+     mgiIDA 23532839 2013 "MGI:MGI:2145890" "acts_upstream_of_or_within",
+     mgiIDA 23532839 2013 "MGI:MGI:2443344" "acts_upstream_of_or_within",
+     mgiIDA 23532839 2013 "MGI:MGI:3052714" "acts_upstream_of_or_within",
+     mgiIDA 23532839 2013 "MGI:MGI:3613666" "acts_upstream_of_or_within"]]
+
+/-- immature T cell -/
+def mgi_CL_0002420 : List Statement := [
+  mgiCapableOfP CL_0002420 GO_0007091
+    [mgiIMP 16025118 2005 "MGI:MGI:88039" "acts_upstream_of_or_within"]]
+
+/-- CD11b-positive dendritic cell -/
+def mgi_CL_0002465 : List Statement := [
+  mgiCapableOfP CL_0002465 GO_0008285
+    [mgiIMP 11099416 2000 "MGI:MGI:1196990" "involved_in"]]
+
+/-- Gr1-high myeloid suppressor cell -/
+def mgi_CL_0002467 : List Statement := [
+  mgiCapableOfF CL_0002467 GO_0003682
+    [mgiIDA 24768298 2014 "MGI:MGI:3036234" "enables"]]
+
+/-- bone marrow macrophage -/
+def mgi_CL_0002476 : List Statement := [
+  mgiCapableOfP CL_0002476 GO_0000122
+    [mgiIGI 23907535 2013 "MGI:MGI:104819" "acts_upstream_of_or_within",
+     mgiIGI 23907535 2013 "MGI:MGI:1330294" "acts_upstream_of_or_within"],
+  mgiCapableOfF CL_0002476 GO_0000987
+    [mgiIDA 30718772 2019 "MGI:MGI:98282" "enables"],
+  mgiCapableOfP CL_0002476 GO_0002281
+    [mgiIMP 29849090 2019 "MGI:MGI:104798" "involved_in"],
+  mgiCapableOfF CL_0002476 GO_0003682
+    [mgiIDA 24768298 2014 "MGI:MGI:103290" "enables"],
+  mgiCapableOfF CL_0002476 GO_0003700
+    [mgiIMP 30718772 2019 "MGI:MGI:98282" "enables"],
+  mgiCapableOfF CL_0002476 GO_0003723
+    [mgiIPI 23907535 2013 "MGI:MGI:1330294" "enables"],
+  mgiCapableOfP CL_0002476 GO_0006468
+    [mgiIMP 24768298 2014 "MGI:MGI:1341870" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0002476 GO_0006816
+    [mgiIMP 21849499 2011 "MGI:MGI:1931466" "acts_upstream_of_or_within"],
+  mgiCapableOfF CL_0002476 GO_0008233
+    [mgiIDA 21849499 2011 "MGI:MGI:88264" "enables"],
+  mgiCapableOfP CL_0002476 GO_0010507
+    [mgiIMP 28802038 2017 "MGI:MGI:1913150" "involved_in"],
+  mgiCapableOfP CL_0002476 GO_0010560
+    [mgiIDA 26936882 2016 "MGI:MGI:1924375" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0002476 GO_0010628
+    [mgiIMP 23871208 2013 "MGI:MGI:107170" "involved_in",
+     mgiIDA 26936882 2016 "MGI:MGI:1924375" "acts_upstream_of_or_within",
+     mgiIDA 29061364 2018 "MGI:MGI:107656" "involved_in"],
+  mgiCapableOfP CL_0002476 GO_0010629
+    [mgiIDA 29061364 2018 "MGI:MGI:107656" "involved_in"],
+  mgiCapableOfP CL_0002476 GO_0010887
+    [mgiIMP 31902528 2020 "MGI:MGI:1913150" "involved_in"],
+  mgiCapableOfP CL_0002476 GO_0010891
+    [mgiIMP 31902528 2020 "MGI:MGI:1913150" "involved_in"],
+  mgiCapableOfP CL_0002476 GO_0030316
+    [mgiIDA 17442941 2007 "MGI:MGI:1100089" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0002476 GO_0031663
+    [mgiIMP 30718772 2019 "MGI:MGI:98282" "involved_in"],
+  mgiCapableOfP CL_0002476 GO_0032006
+    [mgiIMP 28802038 2017 "MGI:MGI:1913150" "involved_in"],
+  mgiCapableOfP CL_0002476 GO_0032728
+    [mgiIMP 23871208 2013 "MGI:MGI:107170" "involved_in"],
+  mgiCapableOfP CL_0002476 GO_0032731
+    [mgiIMP 28094437 2017 "MGI:MGI:1922333" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0002476 GO_0032741
+    [mgiIMP 28094437 2017 "MGI:MGI:1922333" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0002476 GO_0032755
+    [mgiIMP 21220695 2011 "MGI:MGI:1931466" "involved_in",
+     mgiIDA 26936882 2016 "MGI:MGI:1924375" "acts_upstream_of",
+     mgiIDA 26936882 2016 "MGI:MGI:1924375" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0002476 GO_0032760
+    [mgiIGI 18249142 2008 "MGI:MGI:104574" "involved_in",
+     mgiIGI 18249142 2008 "MGI:MGI:97810" "involved_in",
+     mgiIMP 21220695 2011 "MGI:MGI:1931466" "involved_in",
+     mgiIGI 22198949 2012 "MGI:MGI:1346060" "involved_in",
+     mgiIDA 26936882 2016 "MGI:MGI:1924375" "acts_upstream_of",
+     mgiIDA 26936882 2016 "MGI:MGI:1924375" "acts_upstream_of_or_within",
+     mgiIDA 29061364 2018 "MGI:MGI:107656" "involved_in"],
+  mgiCapableOfP CL_0002476 GO_0033031
+    [mgiIMP 21957127 2012 "MGI:MGI:96819" "involved_in"],
+  mgiCapableOfP CL_0002476 GO_0033344
+    [mgiIMP 21481393 2011 "MGI:MGI:107704" "involved_in",
+     mgiIMP 21481393 2011 "MGI:MGI:893578" "involved_in"],
+  mgiCapableOfP CL_0002476 GO_0034122
+    [mgiIDA 23907535 2013 "MGI:MGI:2443180" "acts_upstream_of_or_within",
+     mgiIMP 23907535 2013 "MGI:MGI:2443180" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0002476 GO_0034141
+    [mgiIMP 23871208 2013 "MGI:MGI:107170" "involved_in"],
+  mgiCapableOfP CL_0002476 GO_0034145
+    [mgiIMP 23871208 2013 "MGI:MGI:107170" "involved_in"],
+  mgiCapableOfP CL_0002476 GO_0034375
+    [mgiIMP 21481393 2011 "MGI:MGI:107704" "involved_in",
+     mgiIMP 21481393 2011 "MGI:MGI:893578" "involved_in"],
+  mgiCapableOfP CL_0002476 GO_0043032
+    [mgiIMP 21131957 2011 "MGI:MGI:99480" "involved_in",
+     mgiIDA 26936882 2016 "MGI:MGI:1924375" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0002476 GO_0045345
+    [mgiIDA 26936882 2016 "MGI:MGI:1924375" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0002476 GO_0045348
+    [mgiIDA 26936882 2016 "MGI:MGI:1924375" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0002476 GO_0045671
+    [mgiIDA 17442941 2007 "MGI:MGI:107656" "acts_upstream_of_or_within",
+     mgiIDA 17442941 2007 "MGI:MGI:107657" "acts_upstream_of_or_within",
+     mgiIDA 17442941 2007 "MGI:MGI:1913126" "acts_upstream_of_or_within",
+     mgiIMP 17442941 2007 "MGI:MGI:1913126" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0002476 GO_0045728
+    [mgiIMP 21220695 2011 "MGI:MGI:1931466" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0002476 GO_0045821
+    [mgiIDA 29061364 2018 "MGI:MGI:107656" "involved_in"],
+  mgiCapableOfP CL_0002476 GO_0045944
+    [mgiIDA 29061364 2018 "MGI:MGI:107656" "involved_in",
+     mgiIMP 30718772 2019 "MGI:MGI:98282" "involved_in"],
+  mgiCapableOfP CL_0002476 GO_0050766
+    [mgiIGI 18249142 2008 "MGI:MGI:104574" "involved_in",
+     mgiIGI 18249142 2008 "MGI:MGI:97810" "involved_in"],
+  mgiCapableOfP CL_0002476 GO_0070269
+    [mgiIMP 22002608 2011 "MGI:MGI:107700" "acts_upstream_of_or_within",
+     mgiIMP 22002608 2011 "MGI:MGI:96544" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0002476 GO_0070508
+    [mgiIMP 21481393 2011 "MGI:MGI:893578" "involved_in"],
+  mgiCapableOfP CL_0002476 GO_0071222
+    [mgiIMP 29849090 2019 "MGI:MGI:104798" "involved_in"],
+  mgiCapableOfP CL_0002476 GO_0071346
+    [mgiIMP 29849090 2019 "MGI:MGI:104798" "involved_in"],
+  mgiCapableOfP CL_0002476 GO_0120042
+    [mgiIDA 26936882 2016 "MGI:MGI:1924375" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0002476 GO_0140367
+    [mgiIDA 26936882 2016 "MGI:MGI:1924375" "involved_in"],
+  mgiCapableOfP CL_0002476 GO_1900182
+    [mgiIMP 24768298 2014 "MGI:MGI:1341870" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0002476 GO_1900227
+    [mgiIMP 28094437 2017 "MGI:MGI:1922333" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0002476 GO_1901857
+    [mgiIDA 29061364 2018 "MGI:MGI:107656" "involved_in"],
+  mgiCapableOfP CL_0002476 GO_1902523
+    [mgiIMP 23871208 2013 "MGI:MGI:107170" "involved_in"]]
+
+/-- adipose macrophage -/
+def mgi_CL_0002477 : List Statement := [
+  mgiCapableOfP CL_0002477 GO_0050921
+    [mgiIMP 28382382 2017 "MGI:MGI:1934135" "acts_upstream_of_or_within"]]
+
+/-- mature microglial cell -/
+def mgi_CL_0002629 : List Statement := [
+  mgiCapableOfP CL_0002629 GO_0006909
+    [mgiIMP 22102906 2011 "MGI:MGI:2144765" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0002629 GO_0034136
+    [mgiIMP 31134514 2019 "MGI:MGI:1913150" "involved_in"],
+  mgiCapableOfP CL_0002629 GO_0034144
+    [mgiIMP 31134514 2019 "MGI:MGI:1913150" "involved_in"],
+  mgiCapableOfP CL_0002629 GO_0034151
+    [mgiIMP 31134514 2019 "MGI:MGI:1913150" "involved_in"],
+  mgiCapableOfP CL_0002629 GO_0050766
+    [mgiIMP 31370707 2019 "MGI:MGI:1913150" "involved_in"],
+  mgiCapableOfP CL_0002629 GO_0150076
+    [mgiIGI 21206757 2010 "MGI:MGI:109284" "acts_upstream_of_or_within",
+     mgiIMP 21206757 2010 "MGI:MGI:109284" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_0002629 GO_0150079
+    [mgiIMP 31134514 2019 "MGI:MGI:1913150" "involved_in",
+     mgiIMP 31900229 2020 "MGI:MGI:1913150" "involved_in"],
+  mgiCapableOfP CL_0002629 GO_0150094
+    [mgiIMP 31134514 2019 "MGI:MGI:1913150" "involved_in"],
+  mgiCapableOfP CL_0002629 GO_1903753
+    [mgiIMP 31900229 2020 "MGI:MGI:1913150" "involved_in"]]
+
+/-- mononuclear cell of bone marrow -/
+def mgi_CL_0010004 : List Statement := [
+  mgiCapableOfP CL_0010004 GO_1903672
+    [mgiIMP 26235810 2015 "MGI:MGI:96537" "involved_in"]]
+
+/-- splenocyte -/
+def mgi_CL_2000074 : List Statement := [
+  mgiCapableOfP CL_2000074 GO_0006468
+    [mgiIMP 29718959 2018 "MGI:MGI:1918876" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_2000074 GO_0008283
+    [mgiIDA 15843532 2005 "MGI:MGI:107936" "acts_upstream_of_or_within",
+     mgiIDA 15843532 2005 "MGI:MGI:96539" "acts_upstream_of_or_within",
+     mgiIDA 15843532 2005 "MGI:MGI:96540" "acts_upstream_of_or_within",
+     mgiIGI 15843532 2005 "MGI:MGI:107936" "acts_upstream_of_or_within",
+     mgiIGI 15843532 2005 "MGI:MGI:96539" "acts_upstream_of_or_within",
+     mgiIGI 15843532 2005 "MGI:MGI:96540" "acts_upstream_of_or_within",
+     mgiIMP 15843532 2005 "MGI:MGI:1338888" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_2000074 GO_0010467
+    [mgiIMP 29718959 2018 "MGI:MGI:1918876" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_2000074 GO_0050869
+    [mgiIMP 20519653 2010 "MGI:MGI:108046" "involved_in"],
+  mgiCapableOfP CL_2000074 GO_0070782
+    [mgiIMP 29440417 2018 "MGI:MGI:2685877" "acts_upstream_of_or_within"],
+  mgiCapableOfP CL_2000074 GO_1900016
+    [mgiIMP 17114484 2006 "MGI:MGI:107490" "involved_in"],
+  mgiCapableOfP CL_2000074 GO_2000646
+    [mgiIMP 20519653 2010 "MGI:MGI:108046" "involved_in"]]
+
+/-! Every mouse function names the mouse as its subject's taxon, as its evidence does. A lint run at build time:
+`taxonConsistent` reads curies as strings, which the kernel does not reduce. -/
+#guard (mgi_CL_0000084 ++ mgi_CL_0000091 ++ mgi_CL_0000092 ++ mgi_CL_0000094 ++ mgi_CL_0000097 ++ mgi_CL_0000113 ++ mgi_CL_0000129 ++ mgi_CL_0000235 ++ mgi_CL_0000236 ++ mgi_CL_0000451 ++ mgi_CL_0000492 ++ mgi_CL_0000542 ++ mgi_CL_0000545 ++ mgi_CL_0000546 ++ mgi_CL_0000576 ++ mgi_CL_0000581 ++ mgi_CL_0000583 ++ mgi_CL_0000623 ++ mgi_CL_0000624 ++ mgi_CL_0000625 ++ mgi_CL_0000738 ++ mgi_CL_0000767 ++ mgi_CL_0000771 ++ mgi_CL_0000775 ++ mgi_CL_0000782 ++ mgi_CL_0000784 ++ mgi_CL_0000785 ++ mgi_CL_0000786 ++ mgi_CL_0000789 ++ mgi_CL_0000790 ++ mgi_CL_0000794 ++ mgi_CL_0000807 ++ mgi_CL_0000808 ++ mgi_CL_0000809 ++ mgi_CL_0000813 ++ mgi_CL_0000815 ++ mgi_CL_0000817 ++ mgi_CL_0000819 ++ mgi_CL_0000820 ++ mgi_CL_0000822 ++ mgi_CL_0000824 ++ mgi_CL_0000843 ++ mgi_CL_0000844 ++ mgi_CL_0000845 ++ mgi_CL_0000863 ++ mgi_CL_0000890 ++ mgi_CL_0000893 ++ mgi_CL_0000895 ++ mgi_CL_0000899 ++ mgi_CL_0000901 ++ mgi_CL_0000902 ++ mgi_CL_0000909 ++ mgi_CL_0000910 ++ mgi_CL_0000911 ++ mgi_CL_0000912 ++ mgi_CL_0000923 ++ mgi_CL_0000957 ++ mgi_CL_0001057 ++ mgi_CL_0001071 ++ mgi_CL_0002343 ++ mgi_CL_0002404 ++ mgi_CL_0002420 ++ mgi_CL_0002465 ++ mgi_CL_0002467 ++ mgi_CL_0002476 ++ mgi_CL_0002477 ++ mgi_CL_0002629 ++ mgi_CL_0010004 ++ mgi_CL_2000074).all Statement.taxonConsistent
+
 end BioLean.Immune.CL
