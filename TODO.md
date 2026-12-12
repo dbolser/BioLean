@@ -45,6 +45,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
+- **G3.8** Parkinson's genes and treatments joined to the model. Fable 5.2, branch `g3.8-parkinsons-joins`, started 2026-12-12.
 - **G1.10b** Kimball bulk claims run. Sonnet 5.5 driving Haiku, delegated worktree, started 2026-12-12 06:xx UTC.
 
 ## Ready
