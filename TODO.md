@@ -48,7 +48,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 - **G1.9c AQA section 3.4 plain rows** (Opus 5.5 delegate, 2026-12-12 11:5x UTC; judged with the C13 subagent route).
 - **G3.12 ChEMBL drug-to-target links for every disease** (PR 60, Opus 5.5 delegate, 2026-12-12 12:0x UTC; checks green, babysitting).
-- **G2.9e IUIS cell columns as cell links** (PR 58; Sol delegate rebasing onto PR 57, whose `import_iei.py` and `IEI.lean` changes overlap, 2026-12-12 13:xx UTC).
 - **G1.11b Compile the Kimball claims** (PR 41; Opus review-fix agent for its 13 CodeRabbit threads, 2026-12-12 09:5x UTC).
 
 ## Ready
@@ -363,6 +362,9 @@ Any time:
 
 ## Done (last 7 days)
 
+- 2026-12-12 pull request 58 (G2.9e, Codex GPT-6.2 Sol): IUIS T, B, NK and neutrophil count fields as 1,110 cell
+  links on 461 inborn errors (45 with NK), each naming its column and citing PMID 41608114. Shares unchanged (cells
+  83 of 576, inborn errors 420 of 559): the links describe the diseases, they do not add a cell function.
 - 2026-12-12 pull request 59 (C11b, Sol): nine round-1 studies and `Proto.AttackRules` moved to `Attack2`.
   An `Evidence.lean` edit rebuilt the default targets in 9 min 37 s, about 12 min 22 s below C11's run.
 
