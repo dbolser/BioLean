@@ -1,0 +1,2229 @@
+[
+ {
+  "id": "kimball-1.5-s1-1",
+  "page": "1.5",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.05%3A_Hydrogen_Bonds",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 1,
+  "heading": "Hydrogen Bonds",
+  "source": "Polar molecules, such as water molecules, have a weak, partial negative charge at one region of the molecule (the oxygen atom in water) and a partial positive charge elsewhere (the hydrogen atoms in water).",
+  "claim": "A polar molecule has a weak partial negative charge at one region and a partial positive charge at another region.",
+  "kind": "structural",
+  "bin": "missing_construct",
+  "missing_construct": "has_property (charge distribution)",
+  "entities": [
+   {
+    "text": "polar molecule",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "has_part",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "cost_usd": 0.08969079999999999
+ },
+ {
+  "id": "kimball-1.5-s1-2",
+  "page": "1.5",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.05%3A_Hydrogen_Bonds",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 1,
+  "heading": "Hydrogen Bonds",
+  "source": "Polar molecules, such as water molecules, have a weak, partial negative charge at one region of the molecule (the oxygen atom in water) and a partial positive charge elsewhere (the hydrogen atoms in water).",
+  "claim": "Water molecule is a polar molecule.",
+  "kind": "definitional",
+  "bin": "missing_construct",
+  "missing_construct": "is_a",
+  "entities": [
+   {
+    "text": "water molecule",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "polar molecule",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "is_a",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-1.5-s1-3",
+  "page": "1.5",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.05%3A_Hydrogen_Bonds",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 1,
+  "heading": "Hydrogen Bonds",
+  "source": "Polar molecules, such as water molecules, have a weak, partial negative charge at one region of the molecule (the oxygen atom in water) and a partial positive charge elsewhere (the hydrogen atoms in water).",
+  "claim": "In a water molecule, the oxygen atom carries a partial negative charge.",
+  "kind": "structural",
+  "bin": "missing_construct",
+  "missing_construct": "located_in / has_property",
+  "entities": [
+   {
+    "text": "water molecule",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "oxygen atom",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "has_property",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-1.5-s1-4",
+  "page": "1.5",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.05%3A_Hydrogen_Bonds",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 1,
+  "heading": "Hydrogen Bonds",
+  "source": "Polar molecules, such as water molecules, have a weak, partial negative charge at one region of the molecule (the oxygen atom in water) and a partial positive charge elsewhere (the hydrogen atoms in water).",
+  "claim": "In a water molecule, the hydrogen atoms carry a partial positive charge.",
+  "kind": "structural",
+  "bin": "missing_construct",
+  "missing_construct": "located_in / has_property",
+  "entities": [
+   {
+    "text": "water molecule",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "hydrogen atom",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "has_property",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-1.5-s2-1",
+  "page": "1.5",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.05%3A_Hydrogen_Bonds",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 2,
+  "heading": "Hydrogen Bonds",
+  "source": "Thus when water molecules are close together, their positive and negative regions are attracted to the oppositely-charged regions of nearby molecules.",
+  "claim": "When water molecules are close together, the positive and negative regions of each water molecule are attracted to the oppositely charged regions of nearby water molecules.",
+  "kind": "other",
+  "bin": "missing_construct",
+  "missing_construct": "attraction between molecular regions",
+  "entities": [
+   {
+    "text": "water molecule",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "is attracted to",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-1.5-s3-1",
+  "page": "1.5",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.05%3A_Hydrogen_Bonds",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 3,
+  "heading": "Hydrogen Bonds",
+  "source": "The force of attraction, shown here as a dotted line, is called a hydrogen bond.",
+  "claim": "The force of attraction between oppositely charged regions of nearby polar molecules is called a hydrogen bond.",
+  "kind": "definitional",
+  "bin": "missing_construct",
+  "missing_construct": "is_a",
+  "entities": [
+   {
+    "text": "hydrogen bond",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "polar molecule",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "is_a",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-1.5-s4-1",
+  "page": "1.5",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.05%3A_Hydrogen_Bonds",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 4,
+  "heading": "Hydrogen Bonds",
+  "source": "Each water molecule is hydrogen bonded to four others.",
+  "claim": "Each water molecule is hydrogen bonded to four other water molecules.",
+  "kind": "quantitative",
+  "bin": "missing_construct",
+  "missing_construct": "cardinality",
+  "entities": [
+   {
+    "text": "water molecule",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "hydrogen bond",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "hydrogen bonded to",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-1.5-s5-1",
+  "page": "1.5",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.05%3A_Hydrogen_Bonds",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 5,
+  "heading": "Hydrogen Bonds",
+  "source": "The hydrogen bonds that form between water molecules account for some of the essential — and unique — properties of water.",
+  "claim": "Hydrogen bonds between water molecules account for some of the essential and unique properties of water.",
+  "kind": "other",
+  "bin": "missing_construct",
+  "missing_construct": "explains / underlies",
+  "entities": [
+   {
+    "text": "hydrogen bond",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "water",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "accounts for",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-1.5-s6-1",
+  "page": "1.5",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.05%3A_Hydrogen_Bonds",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 6,
+  "heading": "Hydrogen Bonds",
+  "source": "The attraction created by hydrogen bonds keeps water liquid over a wider range of temperature than is found for any other molecule its size.",
+  "claim": "The attraction created by hydrogen bonds keeps water liquid over a wider range of temperature than is found for any other molecule of its size.",
+  "kind": "other",
+  "bin": "missing_construct",
+  "missing_construct": "comparison",
+  "entities": [
+   {
+    "text": "hydrogen bond",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "water",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "keeps liquid over wider temperature range",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-1.5-s7-1",
+  "page": "1.5",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.05%3A_Hydrogen_Bonds",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 7,
+  "heading": "Hydrogen Bonds",
+  "source": "The energy required to break multiple hydrogen bonds causes water to have a high heat of vaporization; that is, a large amount of energy is needed to convert liquid water, where the molecules are attracted through their hydrogen bonds, to water vapor, where they are not.",
+  "claim": "The energy required to break multiple hydrogen bonds causes water to have a high heat of vaporization.",
+  "kind": "effect",
+  "bin": "now",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "hydrogen bond",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "water",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "heat of vaporization",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "increases",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-1.5-s7-2",
+  "page": "1.5",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.05%3A_Hydrogen_Bonds",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 7,
+  "heading": "Hydrogen Bonds",
+  "source": "The energy required to break multiple hydrogen bonds causes water to have a high heat of vaporization; that is, a large amount of energy is needed to convert liquid water, where the molecules are attracted through their hydrogen bonds, to water vapor, where they are not.",
+  "claim": "A high heat of vaporization means a large amount of energy is needed to convert liquid water to water vapor.",
+  "kind": "definitional",
+  "bin": "missing_construct",
+  "missing_construct": "definition",
+  "entities": [
+   {
+    "text": "heat of vaporization",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "liquid water",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "water vapor",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "is_defined_as",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-1.5-s7-3",
+  "page": "1.5",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.05%3A_Hydrogen_Bonds",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 7,
+  "heading": "Hydrogen Bonds",
+  "source": "The energy required to break multiple hydrogen bonds causes water to have a high heat of vaporization; that is, a large amount of energy is needed to convert liquid water, where the molecules are attracted through their hydrogen bonds, to water vapor, where they are not.",
+  "claim": "In liquid water, water molecules are attracted to each other through hydrogen bonds.",
+  "kind": "structural",
+  "bin": "missing_construct",
+  "missing_construct": "has_property",
+  "entities": [
+   {
+    "text": "liquid water",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "water molecule",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "hydrogen bond",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "attracted through",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-1.5-s7-4",
+  "page": "1.5",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.05%3A_Hydrogen_Bonds",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 7,
+  "heading": "Hydrogen Bonds",
+  "source": "The energy required to break multiple hydrogen bonds causes water to have a high heat of vaporization; that is, a large amount of energy is needed to convert liquid water, where the molecules are attracted through their hydrogen bonds, to water vapor, where they are not.",
+  "claim": "In water vapor, water molecules are not attracted to each other through hydrogen bonds.",
+  "kind": "structural",
+  "bin": "missing_construct",
+  "missing_construct": "negation",
+  "entities": [
+   {
+    "text": "water vapor",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "water molecule",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "hydrogen bond",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "not attracted through",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-1.5-s8-1",
+  "page": "1.5",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.05%3A_Hydrogen_Bonds",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 8,
+  "heading": "Hydrogen Bonds",
+  "source": "The evaporation of sweat, used by many mammals to cool themselves, cools by the large amount of heat needed to break the hydrogen bonds between water molecules.",
+  "claim": "Many mammals use the evaporation of sweat to cool themselves.",
+  "kind": "effect",
+  "bin": "with_context",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "sweat evaporation",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "mammal",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "body temperature",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "decreases",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-1.5-s8-2",
+  "page": "1.5",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.05%3A_Hydrogen_Bonds",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 8,
+  "heading": "Hydrogen Bonds",
+  "source": "The evaporation of sweat, used by many mammals to cool themselves, cools by the large amount of heat needed to break the hydrogen bonds between water molecules.",
+  "claim": "Sweat evaporation cools by the large amount of heat needed to break the hydrogen bonds between water molecules.",
+  "kind": "process_description",
+  "bin": "missing_construct",
+  "missing_construct": "mechanism",
+  "entities": [
+   {
+    "text": "sweat evaporation",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "hydrogen bond",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "water molecule",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "heat",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "cools by",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-1.5-s9-1",
+  "page": "1.5",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.05%3A_Hydrogen_Bonds",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 9,
+  "heading": "Hydrogen Bonds",
+  "source": "Reduction of temperature extremes near large bodies of water like the ocean.",
+  "claim": "Large bodies of water such as the ocean reduce temperature extremes near them.",
+  "kind": "effect",
+  "bin": "with_context",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "large body of water",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "ocean",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "temperature extreme",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "decreases",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-1.5-s10-1",
+  "page": "1.5",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.05%3A_Hydrogen_Bonds",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 10,
+  "heading": "Hydrogen Bonds",
+  "source": "The hydrogen bond has only 5% or so of the strength of a covalent bond.",
+  "claim": "A hydrogen bond has only about 5% of the strength of a covalent bond.",
+  "kind": "quantitative",
+  "bin": "missing_construct",
+  "missing_construct": "ratio",
+  "entities": [
+   {
+    "text": "hydrogen bond",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "covalent bond",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "has relative strength",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-1.5-s11-1",
+  "page": "1.5",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.05%3A_Hydrogen_Bonds",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 11,
+  "heading": "Hydrogen Bonds",
+  "source": "However, when many hydrogen bonds can form between two molecules (or parts of the same molecule), the resulting union can be sufficiently strong as to be quite stable.",
+  "claim": "When many hydrogen bonds form between two molecules or parts of the same molecule, the resulting union can be strong enough to be quite stable.",
+  "kind": "effect",
+  "bin": "now",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "hydrogen bond",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "molecular union stability",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "increases",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-1.5-s12-1",
+  "page": "1.5",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.05%3A_Hydrogen_Bonds",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 12,
+  "heading": "Hydrogen Bonds",
+  "source": "hold the two strands of the DNA double helix together hold polypeptides together in such secondary structures as the alpha helix and the beta conformation; help enzymes bind to their substrate; help antibodies bind to their antigen; help transcription factors bind to each other; help transcription factors bind to DNA",
+  "claim": "Hydrogen bonds hold the two strands of the DNA double helix together.",
+  "kind": "structural",
+  "bin": "missing_construct",
+  "missing_construct": "holds together",
+  "entities": [
+   {
+    "text": "hydrogen bond",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "DNA double helix",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "DNA strand",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "holds together",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-1.5-s12-2",
+  "page": "1.5",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.05%3A_Hydrogen_Bonds",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 12,
+  "heading": "Hydrogen Bonds",
+  "source": "hold the two strands of the DNA double helix together hold polypeptides together in such secondary structures as the alpha helix and the beta conformation; help enzymes bind to their substrate; help antibodies bind to their antigen; help transcription factors bind to each other; help transcription factors bind to DNA",
+  "claim": "Hydrogen bonds hold polypeptides together in the alpha helix secondary structure.",
+  "kind": "structural",
+  "bin": "missing_construct",
+  "missing_construct": "holds together",
+  "entities": [
+   {
+    "text": "hydrogen bond",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "polypeptide",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "alpha helix",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "holds together",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-1.5-s12-3",
+  "page": "1.5",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.05%3A_Hydrogen_Bonds",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 12,
+  "heading": "Hydrogen Bonds",
+  "source": "hold the two strands of the DNA double helix together hold polypeptides together in such secondary structures as the alpha helix and the beta conformation; help enzymes bind to their substrate; help antibodies bind to their antigen; help transcription factors bind to each other; help transcription factors bind to DNA",
+  "claim": "Hydrogen bonds hold polypeptides together in the beta conformation secondary structure.",
+  "kind": "structural",
+  "bin": "missing_construct",
+  "missing_construct": "holds together",
+  "entities": [
+   {
+    "text": "hydrogen bond",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "polypeptide",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "beta conformation",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "holds together",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-1.5-s12-4",
+  "page": "1.5",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.05%3A_Hydrogen_Bonds",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 12,
+  "heading": "Hydrogen Bonds",
+  "source": "hold the two strands of the DNA double helix together hold polypeptides together in such secondary structures as the alpha helix and the beta conformation; help enzymes bind to their substrate; help antibodies bind to their antigen; help transcription factors bind to each other; help transcription factors bind to DNA",
+  "claim": "Hydrogen bonds help enzymes bind to their substrate.",
+  "kind": "effect",
+  "bin": "now",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "hydrogen bond",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "enzyme",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "substrate",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "promotes binding",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-1.5-s12-5",
+  "page": "1.5",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.05%3A_Hydrogen_Bonds",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 12,
+  "heading": "Hydrogen Bonds",
+  "source": "hold the two strands of the DNA double helix together hold polypeptides together in such secondary structures as the alpha helix and the beta conformation; help enzymes bind to their substrate; help antibodies bind to their antigen; help transcription factors bind to each other; help transcription factors bind to DNA",
+  "claim": "Hydrogen bonds help antibodies bind to their antigen.",
+  "kind": "effect",
+  "bin": "now",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "hydrogen bond",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "antibody",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "antigen",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "promotes binding",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-1.5-s12-6",
+  "page": "1.5",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.05%3A_Hydrogen_Bonds",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 12,
+  "heading": "Hydrogen Bonds",
+  "source": "hold the two strands of the DNA double helix together hold polypeptides together in such secondary structures as the alpha helix and the beta conformation; help enzymes bind to their substrate; help antibodies bind to their antigen; help transcription factors bind to each other; help transcription factors bind to DNA",
+  "claim": "Hydrogen bonds help transcription factors bind to each other.",
+  "kind": "effect",
+  "bin": "now",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "hydrogen bond",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "transcription factor",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "promotes binding",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-1.5-s12-7",
+  "page": "1.5",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.05%3A_Hydrogen_Bonds",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 12,
+  "heading": "Hydrogen Bonds",
+  "source": "hold the two strands of the DNA double helix together hold polypeptides together in such secondary structures as the alpha helix and the beta conformation; help enzymes bind to their substrate; help antibodies bind to their antigen; help transcription factors bind to each other; help transcription factors bind to DNA",
+  "claim": "Hydrogen bonds help transcription factors bind to DNA.",
+  "kind": "effect",
+  "bin": "now",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "hydrogen bond",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "transcription factor",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "DNA",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "promotes binding",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-1.6-s1-1",
+  "page": "1.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.06%3A_Acids_and_Bases",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 1,
+  "heading": "Acids",
+  "source": "Acids are substances that donate protons (hydrogen ions, H+) to bases.",
+  "claim": "Acids are substances that donate protons to bases.",
+  "kind": "definitional",
+  "bin": "missing_construct",
+  "missing_construct": "is_a / definition",
+  "entities": [
+   {
+    "text": "acid",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "proton",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "base",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "donates proton to",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "cost_usd": 0.09974349999999998
+ },
+ {
+  "id": "kimball-1.6-s1-2",
+  "page": "1.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.06%3A_Acids_and_Bases",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 1,
+  "heading": "Acids",
+  "source": "Acids are substances that donate protons (hydrogen ions, H+) to bases.",
+  "claim": "A proton is a hydrogen ion (H+).",
+  "kind": "definitional",
+  "bin": "missing_construct",
+  "missing_construct": "is_a",
+  "entities": [
+   {
+    "text": "proton",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "hydrogen ion",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "is_a",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-1.6-s2-1",
+  "page": "1.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.06%3A_Acids_and_Bases",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 2,
+  "heading": "Bases",
+  "source": "Bases are substances that accept protons from acids.",
+  "claim": "Bases are substances that accept protons from acids.",
+  "kind": "definitional",
+  "bin": "missing_construct",
+  "missing_construct": "is_a / definition",
+  "entities": [
+   {
+    "text": "base",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "proton",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "acid",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "accepts proton from",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-1.6-s3-1",
+  "page": "1.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.06%3A_Acids_and_Bases",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 3,
+  "heading": "Example of Acid and Base formation",
+  "source": "Hydrogen chloride (HCl) is a gas.",
+  "claim": "Hydrogen chloride (HCl) is a gas.",
+  "kind": "definitional",
+  "bin": "missing_construct",
+  "missing_construct": "is_a / physical state",
+  "entities": [
+   {
+    "text": "hydrogen chloride",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "is_a",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-1.6-s4-1",
+  "page": "1.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.06%3A_Acids_and_Bases",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 4,
+  "heading": "Example of Acid and Base formation",
+  "source": "Its two atoms are held together by a shared pair of electrons.",
+  "claim": "The hydrogen and chlorine atoms of hydrogen chloride are held together by a shared pair of electrons.",
+  "kind": "structural",
+  "bin": "missing_construct",
+  "missing_construct": "has_part / bond",
+  "entities": [
+   {
+    "text": "hydrogen chloride",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "hydrogen atom",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "chlorine atom",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "electron pair",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "bonded by",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-1.6-s5-1",
+  "page": "1.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.06%3A_Acids_and_Bases",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 5,
+  "heading": "Example of Acid and Base formation",
+  "source": "However, the chlorine atom is so much more electronegative than hydrogen, that the bond between them is polar covalent.",
+  "claim": "The chlorine atom is much more electronegative than the hydrogen atom.",
+  "kind": "other",
+  "bin": "missing_construct",
+  "missing_construct": "comparison",
+  "entities": [
+   {
+    "text": "chlorine atom",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "hydrogen atom",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "electronegativity",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "more electronegative than",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-1.6-s5-2",
+  "page": "1.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.06%3A_Acids_and_Bases",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 5,
+  "heading": "Example of Acid and Base formation",
+  "source": "However, the chlorine atom is so much more electronegative than hydrogen, that the bond between them is polar covalent.",
+  "claim": "Because chlorine is much more electronegative than hydrogen, the bond in hydrogen chloride is polar covalent.",
+  "kind": "structural",
+  "bin": "missing_construct",
+  "missing_construct": "causation / bond type",
+  "entities": [
+   {
+    "text": "hydrogen chloride",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "polar covalent bond",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "electronegativity",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "has bond type",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-1.6-s6-1",
+  "page": "1.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.06%3A_Acids_and_Bases",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 6,
+  "heading": "Example of Acid and Base formation",
+  "source": "When hydrogen chloride is bubbled through water, the nucleus of the hydrogen atom leaves and takes up residence at one of the unshared pairs of electrons in the water molecule.",
+  "claim": "When hydrogen chloride is bubbled through water, the hydrogen nucleus leaves HCl and binds to an unshared electron pair of a water molecule.",
+  "kind": "process_description",
+  "bin": "missing_construct",
+  "missing_construct": "process / transfer",
+  "entities": [
+   {
+    "text": "hydrogen chloride",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "hydrogen nucleus",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "water molecule",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "unshared electron pair",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "transfers to",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-1.6-s7-1",
+  "page": "1.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.06%3A_Acids_and_Bases",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 7,
+  "heading": "Example of Acid and Base formation",
+  "source": "However, its electron remains behind still attached to the chlorine atom.",
+  "claim": "When hydrogen chloride ionizes in water, the hydrogen's electron remains attached to the chlorine atom.",
+  "kind": "process_description",
+  "bin": "missing_construct",
+  "missing_construct": "process / located_on",
+  "entities": [
+   {
+    "text": "electron",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "chlorine atom",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "hydrogen chloride",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "remains attached to",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-1.6-s8-1",
+  "page": "1.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.06%3A_Acids_and_Bases",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 8,
+  "heading": "Example of Acid and Base formation",
+  "source": "\"1\" This ionization produces: a chloride ion (Cl−); a hydronium ion (H3O+).",
+  "claim": "Ionization of hydrogen chloride in water produces a chloride ion (Cl−).",
+  "kind": "process_description",
+  "bin": "missing_construct",
+  "missing_construct": "produces",
+  "entities": [
+   {
+    "text": "hydrogen chloride",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "water",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "chloride ion",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "produces",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-1.6-s8-2",
+  "page": "1.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.06%3A_Acids_and_Bases",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 8,
+  "heading": "Example of Acid and Base formation",
+  "source": "\"1\" This ionization produces: a chloride ion (Cl−); a hydronium ion (H3O+).",
+  "claim": "Ionization of hydrogen chloride in water produces a hydronium ion (H3O+).",
+  "kind": "process_description",
+  "bin": "missing_construct",
+  "missing_construct": "produces",
+  "entities": [
+   {
+    "text": "hydrogen chloride",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "water",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "hydronium ion",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "produces",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-1.6-s9-1",
+  "page": "1.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.06%3A_Acids_and_Bases",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 9,
+  "heading": "Example of Acid and Base formation",
+  "source": "\"2\" The resulting mixture is called hydrochloric acid.",
+  "claim": "The mixture resulting from hydrogen chloride ionizing in water is called hydrochloric acid.",
+  "kind": "definitional",
+  "bin": "missing_construct",
+  "missing_construct": "is_a / naming",
+  "entities": [
+   {
+    "text": "hydrochloric acid",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "hydrogen chloride",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "water",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "is called",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-1.6-s10-1",
+  "page": "1.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.06%3A_Acids_and_Bases",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 10,
+  "heading": "Example of Acid and Base formation",
+  "source": "Now let us bubble ammonia gas (NH3) through the hydrochloric acid.",
+  "claim": null,
+  "kind": "other",
+  "bin": "not_claim",
+  "missing_construct": null,
+  "entities": [],
+  "relation": null,
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-1.6-s11-1",
+  "page": "1.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.06%3A_Acids_and_Bases",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 11,
+  "heading": "Example of Acid and Base formation",
+  "source": "Ammonia molecules have one pair of unshared electrons and these have a greater affinity for a proton than do the unshared electrons in the water molecule.",
+  "claim": "Ammonia molecules have one pair of unshared electrons.",
+  "kind": "structural",
+  "bin": "missing_construct",
+  "missing_construct": "has_part",
+  "entities": [
+   {
+    "text": "ammonia",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "unshared electron pair",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "has_part",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-1.6-s11-2",
+  "page": "1.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.06%3A_Acids_and_Bases",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 11,
+  "heading": "Example of Acid and Base formation",
+  "source": "Ammonia molecules have one pair of unshared electrons and these have a greater affinity for a proton than do the unshared electrons in the water molecule.",
+  "claim": "The unshared electrons of ammonia have a greater affinity for a proton than the unshared electrons of water.",
+  "kind": "other",
+  "bin": "missing_construct",
+  "missing_construct": "comparison",
+  "entities": [
+   {
+    "text": "ammonia",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "water molecule",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "proton",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "unshared electron pair",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "greater proton affinity than",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-1.6-s12-1",
+  "page": "1.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.06%3A_Acids_and_Bases",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 12,
+  "heading": "Example of Acid and Base formation",
+  "source": "Consequently, the proton shifts again (\"3\") to form a new ion, the ammonium ion (NH4+) and water (\"4\").",
+  "claim": "When ammonia is bubbled through hydrochloric acid, the proton shifts from hydronium to ammonia, forming the ammonium ion (NH4+) and water.",
+  "kind": "process_description",
+  "bin": "missing_construct",
+  "missing_construct": "process / produces",
+  "entities": [
+   {
+    "text": "ammonia",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "hydronium ion",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "proton",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "ammonium ion",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "water",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "forms",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-1.6-s13-1",
+  "page": "1.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.06%3A_Acids_and_Bases",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 13,
+  "heading": "Example of Acid and Base formation",
+  "source": "Because both the HCl molecule and the hydronium ion are proton donors, they meet the definition of an acid.",
+  "claim": "The HCl molecule is an acid because it is a proton donor.",
+  "kind": "definitional",
+  "bin": "missing_construct",
+  "missing_construct": "is_a",
+  "entities": [
+   {
+    "text": "hydrogen chloride",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "acid",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "proton",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "is_a",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-1.6-s13-2",
+  "page": "1.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.06%3A_Acids_and_Bases",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 13,
+  "heading": "Example of Acid and Base formation",
+  "source": "Because both the HCl molecule and the hydronium ion are proton donors, they meet the definition of an acid.",
+  "claim": "The hydronium ion is an acid because it is a proton donor.",
+  "kind": "definitional",
+  "bin": "missing_construct",
+  "missing_construct": "is_a",
+  "entities": [
+   {
+    "text": "hydronium ion",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "acid",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "proton",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "is_a",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-1.6-s14-1",
+  "page": "1.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.06%3A_Acids_and_Bases",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 14,
+  "heading": "Example of Acid and Base formation",
+  "source": "The water molecule in the first example and the ammonia in the second example accept protons; therefore each is a base.",
+  "claim": "Water acts as a base when it accepts a proton from HCl.",
+  "kind": "definitional",
+  "bin": "missing_construct",
+  "missing_construct": "is_a",
+  "entities": [
+   {
+    "text": "water molecule",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "base",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "proton",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "hydrogen chloride",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "is_a",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-1.6-s14-2",
+  "page": "1.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.06%3A_Acids_and_Bases",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 14,
+  "heading": "Example of Acid and Base formation",
+  "source": "The water molecule in the first example and the ammonia in the second example accept protons; therefore each is a base.",
+  "claim": "Ammonia is a base because it accepts protons.",
+  "kind": "definitional",
+  "bin": "missing_construct",
+  "missing_construct": "is_a",
+  "entities": [
+   {
+    "text": "ammonia",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "base",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "proton",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "is_a",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-1.6-s15-1",
+  "page": "1.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.06%3A_Acids_and_Bases",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 15,
+  "heading": "Example of Acid and Base formation",
+  "source": "While HCl is found in living systems (e.g., the gastric juice secreted by the stomach), the most common acids in biology are those containing the carboxyl group (\"5\").",
+  "claim": "HCl is found in living systems, for example in the gastric juice secreted by the stomach.",
+  "kind": "structural",
+  "bin": "missing_construct",
+  "missing_construct": "located_in",
+  "entities": [
+   {
+    "text": "hydrogen chloride",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "gastric juice",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "stomach",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "located_in",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-1.6-s15-2",
+  "page": "1.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.06%3A_Acids_and_Bases",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 15,
+  "heading": "Example of Acid and Base formation",
+  "source": "While HCl is found in living systems (e.g., the gastric juice secreted by the stomach), the most common acids in biology are those containing the carboxyl group (\"5\").",
+  "claim": "The stomach secretes gastric juice.",
+  "kind": "structural",
+  "bin": "missing_construct",
+  "missing_construct": "secretes",
+  "entities": [
+   {
+    "text": "stomach",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "gastric juice",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "secretes",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-1.6-s15-3",
+  "page": "1.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.06%3A_Acids_and_Bases",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 15,
+  "heading": "Example of Acid and Base formation",
+  "source": "While HCl is found in living systems (e.g., the gastric juice secreted by the stomach), the most common acids in biology are those containing the carboxyl group (\"5\").",
+  "claim": "The most common acids in biology are those containing the carboxyl group.",
+  "kind": "quantitative",
+  "bin": "missing_construct",
+  "missing_construct": "frequency / has_part",
+  "entities": [
+   {
+    "text": "acid",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "carboxyl group",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "most common contain",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-1.6-s16-1",
+  "page": "1.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.06%3A_Acids_and_Bases",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 16,
+  "heading": "Example of Acid and Base formation",
+  "source": "The proton of the carboxyl group is easily removed forming the carboxyl ion (\"6\").",
+  "claim": "The proton of the carboxyl group is easily removed, forming the carboxyl ion.",
+  "kind": "process_description",
+  "bin": "missing_construct",
+  "missing_construct": "process / produces",
+  "entities": [
+   {
+    "text": "carboxyl group",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "proton",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "carboxyl ion",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "forms",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-1.6-s17-1",
+  "page": "1.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.06%3A_Acids_and_Bases",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 17,
+  "heading": "Example of Acid and Base formation",
+  "source": "Acetic acid (CH3COOH) is a common example of a carboxylic acid.",
+  "claim": "Acetic acid (CH3COOH) is a carboxylic acid.",
+  "kind": "definitional",
+  "bin": "missing_construct",
+  "missing_construct": "is_a",
+  "entities": [
+   {
+    "text": "acetic acid",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "carboxylic acid",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "is_a",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-1.6-s17-2",
+  "page": "1.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.06%3A_Acids_and_Bases",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 17,
+  "heading": "Example of Acid and Base formation",
+  "source": "Acetic acid (CH3COOH) is a common example of a carboxylic acid.",
+  "claim": "Acetic acid is a common carboxylic acid.",
+  "kind": "quantitative",
+  "bin": "missing_construct",
+  "missing_construct": "frequency",
+  "entities": [
+   {
+    "text": "acetic acid",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "carboxylic acid",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "is common example of",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-1.6-s18-1",
+  "page": "1.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.06%3A_Acids_and_Bases",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 18,
+  "heading": "Example of Acid and Base formation",
+  "source": "When mixed with water, some of the protons on its -COOH group are attracted to the unshared electron pairs of water molecules.",
+  "claim": "When acetic acid is mixed with water, some protons on its -COOH group are attracted to the unshared electron pairs of water molecules.",
+  "kind": "process_description",
+  "bin": "missing_construct",
+  "missing_construct": "process / attraction",
+  "entities": [
+   {
+    "text": "acetic acid",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "carboxyl group",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "proton",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "water molecule",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "unshared electron pair",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "attracted to",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-1.6-s19-1",
+  "page": "1.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.06%3A_Acids_and_Bases",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 19,
+  "heading": "Example of Acid and Base formation",
+  "source": "Hydronium ions (H3O+) and acetate ions (CH3COO−) result.",
+  "claim": "Mixing acetic acid with water produces hydronium ions (H3O+).",
+  "kind": "process_description",
+  "bin": "missing_construct",
+  "missing_construct": "produces",
+  "entities": [
+   {
+    "text": "acetic acid",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "water",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "hydronium ion",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "produces",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-1.6-s19-2",
+  "page": "1.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.06%3A_Acids_and_Bases",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 19,
+  "heading": "Example of Acid and Base formation",
+  "source": "Hydronium ions (H3O+) and acetate ions (CH3COO−) result.",
+  "claim": "Mixing acetic acid with water produces acetate ions (CH3COO−).",
+  "kind": "process_description",
+  "bin": "missing_construct",
+  "missing_construct": "produces",
+  "entities": [
+   {
+    "text": "acetic acid",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "water",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "acetate ion",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "produces",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-1.6-s20-1",
+  "page": "1.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.06%3A_Acids_and_Bases",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 20,
+  "heading": "Example of Acid and Base formation",
+  "source": "Vinegar is a dilute solution of acetic acid.",
+  "claim": "Vinegar is a dilute solution of acetic acid.",
+  "kind": "definitional",
+  "bin": "missing_construct",
+  "missing_construct": "is_a / made_of",
+  "entities": [
+   {
+    "text": "vinegar",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "acetic acid",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "is_a",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-1.6-s21-1",
+  "page": "1.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.06%3A_Acids_and_Bases",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 21,
+  "heading": "Example of Acid and Base formation",
+  "source": "Ammonia is also found (in low concentrations) in living matter.",
+  "claim": "Ammonia is found in low concentrations in living matter.",
+  "kind": "structural",
+  "bin": "missing_construct",
+  "missing_construct": "located_in / concentration",
+  "entities": [
+   {
+    "text": "ammonia",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "living matter",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "located_in",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-1.6-s22-1",
+  "page": "1.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.06%3A_Acids_and_Bases",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 22,
+  "heading": "Example of Acid and Base formation",
+  "source": "But the most common bases are those molecules that contain an amino group (\"7\").",
+  "claim": "The most common bases in biology are molecules that contain an amino group.",
+  "kind": "quantitative",
+  "bin": "missing_construct",
+  "missing_construct": "frequency / has_part",
+  "entities": [
+   {
+    "text": "base",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "amino group",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "most common contain",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-1.6-s23-1",
+  "page": "1.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.06%3A_Acids_and_Bases",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 23,
+  "heading": "Example of Acid and Base formation",
+  "source": "The unshared pair of electrons serves as a proton acceptor, as it does in the ammonia molecule.",
+  "claim": "The unshared electron pair of the amino group serves as a proton acceptor.",
+  "kind": "structural",
+  "bin": "missing_construct",
+  "missing_construct": "function / role",
+  "entities": [
+   {
+    "text": "amino group",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "unshared electron pair",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "proton",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "accepts proton",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-1.6-s23-2",
+  "page": "1.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.06%3A_Acids_and_Bases",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 23,
+  "heading": "Example of Acid and Base formation",
+  "source": "The unshared pair of electrons serves as a proton acceptor, as it does in the ammonia molecule.",
+  "claim": "The unshared electron pair of the ammonia molecule serves as a proton acceptor.",
+  "kind": "structural",
+  "bin": "missing_construct",
+  "missing_construct": "function / role",
+  "entities": [
+   {
+    "text": "ammonia",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "unshared electron pair",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "proton",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "accepts proton",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-1.6-s24-1",
+  "page": "1.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.06%3A_Acids_and_Bases",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 24,
+  "heading": "Example of Acid and Base formation",
+  "source": "Bicarbonate ions (\"8\") also serve as an important base in living tissue.",
+  "claim": "Bicarbonate ions serve as an important base in living tissue.",
+  "kind": "definitional",
+  "bin": "missing_construct",
+  "missing_construct": "is_a / located_in",
+  "entities": [
+   {
+    "text": "bicarbonate ion",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "base",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "living tissue",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "is_a",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ }
+]

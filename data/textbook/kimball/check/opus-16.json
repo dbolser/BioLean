@@ -1,0 +1,1516 @@
+[
+ {
+  "id": "kimball-16.2C-s1-1",
+  "page": "16.2C",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/16%3A_The_Anatomy_and_Physiology_of_Plants/16.02%3A_Plant_Physiology/16.2C%3A_Transpiration",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 1,
+  "heading": "",
+  "source": "Transpiration is the evaporation of water from plants.",
+  "claim": "Transpiration is the evaporation of water from plants.",
+  "kind": "definitional",
+  "bin": "missing_construct",
+  "missing_construct": "is_a",
+  "entities": [
+   {
+    "text": "transpiration",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "water",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "plant",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "is_a",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "cost_usd": 0.0926693
+ },
+ {
+  "id": "kimball-16.2C-s2-1",
+  "page": "16.2C",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/16%3A_The_Anatomy_and_Physiology_of_Plants/16.02%3A_Plant_Physiology/16.2C%3A_Transpiration",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 2,
+  "heading": "",
+  "source": "It occurs chiefly at the leaves while their stomata are open for the passage of CO2 and O2 during photosynthesis.",
+  "claim": "Transpiration occurs chiefly at the leaves.",
+  "kind": "structural",
+  "bin": "missing_construct",
+  "missing_construct": "located_in",
+  "entities": [
+   {
+    "text": "transpiration",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "leaf",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "located_in",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-16.2C-s2-2",
+  "page": "16.2C",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/16%3A_The_Anatomy_and_Physiology_of_Plants/16.02%3A_Plant_Physiology/16.2C%3A_Transpiration",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 2,
+  "heading": "",
+  "source": "It occurs chiefly at the leaves while their stomata are open for the passage of CO2 and O2 during photosynthesis.",
+  "claim": "Transpiration occurs while leaf stomata are open for passage of CO2 and O2 during photosynthesis.",
+  "kind": "process_description",
+  "bin": "missing_construct",
+  "missing_construct": "temporal condition",
+  "entities": [
+   {
+    "text": "transpiration",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "stoma",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "carbon dioxide",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "oxygen",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "photosynthesis",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "occurs during",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-16.2C-s3-1",
+  "page": "16.2C",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/16%3A_The_Anatomy_and_Physiology_of_Plants/16.02%3A_Plant_Physiology/16.2C%3A_Transpiration",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 3,
+  "heading": "",
+  "source": "But air that is not fully saturated with water vapor (100% relative humidity) will dry the surfaces of cells with which it comes in contact.",
+  "claim": "Air that is not fully saturated with water vapor dries the surfaces of cells it contacts.",
+  "kind": "effect",
+  "bin": "with_context",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "unsaturated air",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "cell surface",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "dries",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-16.2C-s4-1",
+  "page": "16.2C",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/16%3A_The_Anatomy_and_Physiology_of_Plants/16.02%3A_Plant_Physiology/16.2C%3A_Transpiration",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 4,
+  "heading": "",
+  "source": "So the photosynthesizing leaf loses substantial amount of water by evaporation.",
+  "claim": "The photosynthesizing leaf loses a substantial amount of water by evaporation.",
+  "kind": "effect",
+  "bin": "with_context",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "photosynthesizing leaf",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "water",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "loses",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-16.2C-s5-1",
+  "page": "16.2C",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/16%3A_The_Anatomy_and_Physiology_of_Plants/16.02%3A_Plant_Physiology/16.2C%3A_Transpiration",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 5,
+  "heading": "",
+  "source": "This transpired water must be replaced by the transport of more water from the soil to the leaves through the xylem of the roots and stem.",
+  "claim": "Transpired water must be replaced by transport of water from the soil to the leaves.",
+  "kind": "process_description",
+  "bin": "missing_construct",
+  "missing_construct": "necessity",
+  "entities": [
+   {
+    "text": "transpired water",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "soil",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "leaf",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "replaced by",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-16.2C-s5-2",
+  "page": "16.2C",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/16%3A_The_Anatomy_and_Physiology_of_Plants/16.02%3A_Plant_Physiology/16.2C%3A_Transpiration",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 5,
+  "heading": "",
+  "source": "This transpired water must be replaced by the transport of more water from the soil to the leaves through the xylem of the roots and stem.",
+  "claim": "Water is transported from the soil to the leaves through the xylem of the roots and stem.",
+  "kind": "structural",
+  "bin": "missing_construct",
+  "missing_construct": "transport path",
+  "entities": [
+   {
+    "text": "water",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "xylem",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "root",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "stem",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "leaf",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "transported through",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-16.2C-s6-1",
+  "page": "16.2C",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/16%3A_The_Anatomy_and_Physiology_of_Plants/16.02%3A_Plant_Physiology/16.2C%3A_Transpiration",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 6,
+  "heading": "",
+  "source": "Transpiration is not simply a hazard of plant life.",
+  "claim": "Transpiration is not simply a hazard of plant life.",
+  "kind": "other",
+  "bin": "missing_construct",
+  "missing_construct": "negation",
+  "entities": [
+   {
+    "text": "transpiration",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "plant",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": null,
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-16.2C-s7-1",
+  "page": "16.2C",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/16%3A_The_Anatomy_and_Physiology_of_Plants/16.02%3A_Plant_Physiology/16.2C%3A_Transpiration",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 7,
+  "heading": "",
+  "source": "It is the \"engine\" that pulls water up from the roots to: supply photosynthesis (1%-2% of the total); bring minerals from the roots for biosynthesis within the leaf; cool the leaf Using a potometer (above), one can study the effect of various environmental factors on the rate of transpiration.",
+  "claim": "Transpiration pulls water up from the roots.",
+  "kind": "effect",
+  "bin": "now",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "transpiration",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "water uptake from root",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "increases",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-16.2C-s7-2",
+  "page": "16.2C",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/16%3A_The_Anatomy_and_Physiology_of_Plants/16.02%3A_Plant_Physiology/16.2C%3A_Transpiration",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 7,
+  "heading": "",
+  "source": "It is the \"engine\" that pulls water up from the roots to: supply photosynthesis (1%-2% of the total); bring minerals from the roots for biosynthesis within the leaf; cool the leaf Using a potometer (above), one can study the effect of various environmental factors on the rate of transpiration.",
+  "claim": "Water pulled up by transpiration supplies photosynthesis.",
+  "kind": "effect",
+  "bin": "missing_construct",
+  "missing_construct": "function/purpose",
+  "entities": [
+   {
+    "text": "transpiration",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "photosynthesis",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "supplies",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-16.2C-s7-3",
+  "page": "16.2C",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/16%3A_The_Anatomy_and_Physiology_of_Plants/16.02%3A_Plant_Physiology/16.2C%3A_Transpiration",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 7,
+  "heading": "",
+  "source": "It is the \"engine\" that pulls water up from the roots to: supply photosynthesis (1%-2% of the total); bring minerals from the roots for biosynthesis within the leaf; cool the leaf Using a potometer (above), one can study the effect of various environmental factors on the rate of transpiration.",
+  "claim": "Photosynthesis uses 1%-2% of the total water pulled up by transpiration.",
+  "kind": "quantitative",
+  "bin": "missing_construct",
+  "missing_construct": "ratio",
+  "entities": [
+   {
+    "text": "photosynthesis",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "water",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "uses fraction",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-16.2C-s7-4",
+  "page": "16.2C",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/16%3A_The_Anatomy_and_Physiology_of_Plants/16.02%3A_Plant_Physiology/16.2C%3A_Transpiration",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 7,
+  "heading": "",
+  "source": "It is the \"engine\" that pulls water up from the roots to: supply photosynthesis (1%-2% of the total); bring minerals from the roots for biosynthesis within the leaf; cool the leaf Using a potometer (above), one can study the effect of various environmental factors on the rate of transpiration.",
+  "claim": "Transpiration brings minerals from the roots for biosynthesis within the leaf.",
+  "kind": "effect",
+  "bin": "missing_construct",
+  "missing_construct": "function/purpose",
+  "entities": [
+   {
+    "text": "transpiration",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "mineral",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "root",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "leaf",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "biosynthesis",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "transports",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-16.2C-s7-5",
+  "page": "16.2C",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/16%3A_The_Anatomy_and_Physiology_of_Plants/16.02%3A_Plant_Physiology/16.2C%3A_Transpiration",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 7,
+  "heading": "",
+  "source": "It is the \"engine\" that pulls water up from the roots to: supply photosynthesis (1%-2% of the total); bring minerals from the roots for biosynthesis within the leaf; cool the leaf Using a potometer (above), one can study the effect of various environmental factors on the rate of transpiration.",
+  "claim": "Transpiration cools the leaf.",
+  "kind": "effect",
+  "bin": "now",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "transpiration",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "leaf temperature",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "decreases",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-16.2C-s7-6",
+  "page": "16.2C",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/16%3A_The_Anatomy_and_Physiology_of_Plants/16.02%3A_Plant_Physiology/16.2C%3A_Transpiration",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 7,
+  "heading": "",
+  "source": "It is the \"engine\" that pulls water up from the roots to: supply photosynthesis (1%-2% of the total); bring minerals from the roots for biosynthesis within the leaf; cool the leaf Using a potometer (above), one can study the effect of various environmental factors on the rate of transpiration.",
+  "claim": "A potometer can be used to study the effect of environmental factors on the rate of transpiration.",
+  "kind": "procedural",
+  "bin": "missing_construct",
+  "missing_construct": "method",
+  "entities": [
+   {
+    "text": "potometer",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "transpiration rate",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "measures",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-16.2C-s8-1",
+  "page": "16.2C",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/16%3A_The_Anatomy_and_Physiology_of_Plants/16.02%3A_Plant_Physiology/16.2C%3A_Transpiration",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 8,
+  "heading": "",
+  "source": "As water is transpired or otherwise used by the plant, it is replaced from the reservoir on the right.",
+  "claim": "In a potometer, water transpired or used by the plant is replaced from a reservoir.",
+  "kind": "procedural",
+  "bin": "missing_construct",
+  "missing_construct": "method",
+  "entities": [
+   {
+    "text": "potometer",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "water",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "plant",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "replaced from",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-16.2C-s9-1",
+  "page": "16.2C",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/16%3A_The_Anatomy_and_Physiology_of_Plants/16.02%3A_Plant_Physiology/16.2C%3A_Transpiration",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 9,
+  "heading": "",
+  "source": "This pushes the air bubble to the left providing a precise measure of the volume of water used.",
+  "claim": "In a potometer, movement of an air bubble measures the volume of water used by the plant.",
+  "kind": "procedural",
+  "bin": "missing_construct",
+  "missing_construct": "method",
+  "entities": [
+   {
+    "text": "potometer",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "air bubble",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "water",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "measures",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-16.2C-s10-1",
+  "page": "16.2C",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/16%3A_The_Anatomy_and_Physiology_of_Plants/16.02%3A_Plant_Physiology/16.2C%3A_Transpiration",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 10,
+  "heading": "Environmental factors that affect the rate of transpiration",
+  "source": "1.",
+  "claim": null,
+  "kind": "other",
+  "bin": "not_claim",
+  "missing_construct": null,
+  "entities": [],
+  "relation": null,
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-16.2C-s11-1",
+  "page": "16.2C",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/16%3A_The_Anatomy_and_Physiology_of_Plants/16.02%3A_Plant_Physiology/16.2C%3A_Transpiration",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 11,
+  "heading": "Environmental factors that affect the rate of transpiration",
+  "source": "Light Plants transpire more rapidly in the light than in the dark.",
+  "claim": "Plants transpire more rapidly in the light than in the dark.",
+  "kind": "effect",
+  "bin": "now",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "light",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "transpiration rate",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "increases",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-16.2C-s12-1",
+  "page": "16.2C",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/16%3A_The_Anatomy_and_Physiology_of_Plants/16.02%3A_Plant_Physiology/16.2C%3A_Transpiration",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 12,
+  "heading": "Environmental factors that affect the rate of transpiration",
+  "source": "This is largely because light stimulates the opening of the stomata (mechanism).",
+  "claim": "Light stimulates the opening of stomata.",
+  "kind": "effect",
+  "bin": "now",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "light",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "stomatal opening",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "increases",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-16.2C-s12-2",
+  "page": "16.2C",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/16%3A_The_Anatomy_and_Physiology_of_Plants/16.02%3A_Plant_Physiology/16.2C%3A_Transpiration",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 12,
+  "heading": "Environmental factors that affect the rate of transpiration",
+  "source": "This is largely because light stimulates the opening of the stomata (mechanism).",
+  "claim": "Light increases transpiration largely through stimulating stomatal opening.",
+  "kind": "effect",
+  "bin": "missing_construct",
+  "missing_construct": "mediation",
+  "entities": [
+   {
+    "text": "light",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "stomatal opening",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "transpiration rate",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "mediated by",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-16.2C-s13-1",
+  "page": "16.2C",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/16%3A_The_Anatomy_and_Physiology_of_Plants/16.02%3A_Plant_Physiology/16.2C%3A_Transpiration",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 13,
+  "heading": "Environmental factors that affect the rate of transpiration",
+  "source": "Light also speeds up transpiration by warming the leaf.",
+  "claim": "Light warms the leaf.",
+  "kind": "effect",
+  "bin": "now",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "light",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "leaf temperature",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "increases",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-16.2C-s13-2",
+  "page": "16.2C",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/16%3A_The_Anatomy_and_Physiology_of_Plants/16.02%3A_Plant_Physiology/16.2C%3A_Transpiration",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 13,
+  "heading": "Environmental factors that affect the rate of transpiration",
+  "source": "Light also speeds up transpiration by warming the leaf.",
+  "claim": "Light speeds up transpiration by warming the leaf.",
+  "kind": "effect",
+  "bin": "missing_construct",
+  "missing_construct": "mediation",
+  "entities": [
+   {
+    "text": "light",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "leaf temperature",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "transpiration rate",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "mediated by",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-16.2C-s14-1",
+  "page": "16.2C",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/16%3A_The_Anatomy_and_Physiology_of_Plants/16.02%3A_Plant_Physiology/16.2C%3A_Transpiration",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 14,
+  "heading": "Environmental factors that affect the rate of transpiration",
+  "source": "2.",
+  "claim": null,
+  "kind": "other",
+  "bin": "not_claim",
+  "missing_construct": null,
+  "entities": [],
+  "relation": null,
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-16.2C-s15-1",
+  "page": "16.2C",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/16%3A_The_Anatomy_and_Physiology_of_Plants/16.02%3A_Plant_Physiology/16.2C%3A_Transpiration",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 15,
+  "heading": "Environmental factors that affect the rate of transpiration",
+  "source": "Temperature Plants transpire more rapidly at higher temperatures because water evaporates more rapidly as the temperature rises.",
+  "claim": "Plants transpire more rapidly at higher temperatures.",
+  "kind": "effect",
+  "bin": "now",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "temperature",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "transpiration rate",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "increases",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-16.2C-s15-2",
+  "page": "16.2C",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/16%3A_The_Anatomy_and_Physiology_of_Plants/16.02%3A_Plant_Physiology/16.2C%3A_Transpiration",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 15,
+  "heading": "Environmental factors that affect the rate of transpiration",
+  "source": "Temperature Plants transpire more rapidly at higher temperatures because water evaporates more rapidly as the temperature rises.",
+  "claim": "Water evaporates more rapidly as temperature rises.",
+  "kind": "effect",
+  "bin": "now",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "temperature",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "water evaporation rate",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "increases",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-16.2C-s16-1",
+  "page": "16.2C",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/16%3A_The_Anatomy_and_Physiology_of_Plants/16.02%3A_Plant_Physiology/16.2C%3A_Transpiration",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 16,
+  "heading": "Environmental factors that affect the rate of transpiration",
+  "source": "At 30°C, a leaf may transpire three times as fast as it does at 20°C.",
+  "claim": "At 30°C, a leaf may transpire three times as fast as at 20°C.",
+  "kind": "quantitative",
+  "bin": "missing_construct",
+  "missing_construct": "ratio",
+  "entities": [
+   {
+    "text": "leaf",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "transpiration rate",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "temperature",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "rate ratio",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-16.2C-s17-1",
+  "page": "16.2C",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/16%3A_The_Anatomy_and_Physiology_of_Plants/16.02%3A_Plant_Physiology/16.2C%3A_Transpiration",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 17,
+  "heading": "Environmental factors that affect the rate of transpiration",
+  "source": "3.",
+  "claim": null,
+  "kind": "other",
+  "bin": "not_claim",
+  "missing_construct": null,
+  "entities": [],
+  "relation": null,
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-16.2C-s18-1",
+  "page": "16.2C",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/16%3A_The_Anatomy_and_Physiology_of_Plants/16.02%3A_Plant_Physiology/16.2C%3A_Transpiration",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 18,
+  "heading": "Environmental factors that affect the rate of transpiration",
+  "source": "Humidity The rate of diffusion of any substance increases as the difference in concentration of the substances in the two regions increases.When the surrounding air is dry, diffusion of water out of the leaf goes on more rapidly.",
+  "claim": "The rate of diffusion of a substance increases as the concentration difference between two regions increases.",
+  "kind": "effect",
+  "bin": "now",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "concentration difference",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "diffusion rate",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "increases",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-16.2C-s18-2",
+  "page": "16.2C",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/16%3A_The_Anatomy_and_Physiology_of_Plants/16.02%3A_Plant_Physiology/16.2C%3A_Transpiration",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 18,
+  "heading": "Environmental factors that affect the rate of transpiration",
+  "source": "Humidity The rate of diffusion of any substance increases as the difference in concentration of the substances in the two regions increases.When the surrounding air is dry, diffusion of water out of the leaf goes on more rapidly.",
+  "claim": "When the surrounding air is dry, diffusion of water out of the leaf is more rapid.",
+  "kind": "effect",
+  "bin": "now",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "air dryness",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "water diffusion out of leaf",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "increases",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-16.2C-s19-1",
+  "page": "16.2C",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/16%3A_The_Anatomy_and_Physiology_of_Plants/16.02%3A_Plant_Physiology/16.2C%3A_Transpiration",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 19,
+  "heading": "Environmental factors that affect the rate of transpiration",
+  "source": "4.",
+  "claim": null,
+  "kind": "other",
+  "bin": "not_claim",
+  "missing_construct": null,
+  "entities": [],
+  "relation": null,
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-16.2C-s20-1",
+  "page": "16.2C",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/16%3A_The_Anatomy_and_Physiology_of_Plants/16.02%3A_Plant_Physiology/16.2C%3A_Transpiration",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 20,
+  "heading": "Environmental factors that affect the rate of transpiration",
+  "source": "Wind When there is no breeze, the air surrounding a leaf becomes increasingly humid thus reducing the rate of transpiration.",
+  "claim": "When there is no breeze, the air surrounding a leaf becomes increasingly humid.",
+  "kind": "effect",
+  "bin": "with_context",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "still air",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "humidity around leaf",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "increases",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-16.2C-s20-2",
+  "page": "16.2C",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/16%3A_The_Anatomy_and_Physiology_of_Plants/16.02%3A_Plant_Physiology/16.2C%3A_Transpiration",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 20,
+  "heading": "Environmental factors that affect the rate of transpiration",
+  "source": "Wind When there is no breeze, the air surrounding a leaf becomes increasingly humid thus reducing the rate of transpiration.",
+  "claim": "Humid air surrounding a leaf reduces the rate of transpiration.",
+  "kind": "effect",
+  "bin": "now",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "humidity around leaf",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "transpiration rate",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "decreases",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-16.2C-s21-1",
+  "page": "16.2C",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/16%3A_The_Anatomy_and_Physiology_of_Plants/16.02%3A_Plant_Physiology/16.2C%3A_Transpiration",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 21,
+  "heading": "Environmental factors that affect the rate of transpiration",
+  "source": "When a breeze is present, the humid air is carried away and replaced by drier air.",
+  "claim": "A breeze carries away humid air around the leaf and replaces it with drier air.",
+  "kind": "effect",
+  "bin": "now",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "wind",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "humidity around leaf",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "decreases",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-16.2C-s22-1",
+  "page": "16.2C",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/16%3A_The_Anatomy_and_Physiology_of_Plants/16.02%3A_Plant_Physiology/16.2C%3A_Transpiration",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 22,
+  "heading": "Environmental factors that affect the rate of transpiration",
+  "source": "5.",
+  "claim": null,
+  "kind": "other",
+  "bin": "not_claim",
+  "missing_construct": null,
+  "entities": [],
+  "relation": null,
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-16.2C-s23-1",
+  "page": "16.2C",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/16%3A_The_Anatomy_and_Physiology_of_Plants/16.02%3A_Plant_Physiology/16.2C%3A_Transpiration",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 23,
+  "heading": "Environmental factors that affect the rate of transpiration",
+  "source": "Soil water A plant cannot continue to transpire rapidly if its water loss is not made up by replacement from the soil.",
+  "claim": "A plant cannot continue to transpire rapidly if its water loss is not replaced from the soil.",
+  "kind": "other",
+  "bin": "missing_construct",
+  "missing_construct": "necessity",
+  "entities": [
+   {
+    "text": "plant",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "transpiration",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "soil water",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "requires",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-16.2C-s24-1",
+  "page": "16.2C",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/16%3A_The_Anatomy_and_Physiology_of_Plants/16.02%3A_Plant_Physiology/16.2C%3A_Transpiration",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 24,
+  "heading": "Environmental factors that affect the rate of transpiration",
+  "source": "When absorption of water by the roots fails to keep up with the rate of transpiration, loss of turgor occurs, and the stomata close.",
+  "claim": "When root water absorption fails to keep up with transpiration, loss of turgor occurs.",
+  "kind": "effect",
+  "bin": "with_context",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "root water absorption deficit",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "turgor",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "decreases",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-16.2C-s24-2",
+  "page": "16.2C",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/16%3A_The_Anatomy_and_Physiology_of_Plants/16.02%3A_Plant_Physiology/16.2C%3A_Transpiration",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 24,
+  "heading": "Environmental factors that affect the rate of transpiration",
+  "source": "When absorption of water by the roots fails to keep up with the rate of transpiration, loss of turgor occurs, and the stomata close.",
+  "claim": "Loss of turgor causes stomata to close.",
+  "kind": "effect",
+  "bin": "now",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "turgor loss",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "stomatal closure",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "causes",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-16.2C-s25-1",
+  "page": "16.2C",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/16%3A_The_Anatomy_and_Physiology_of_Plants/16.02%3A_Plant_Physiology/16.2C%3A_Transpiration",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 25,
+  "heading": "Environmental factors that affect the rate of transpiration",
+  "source": "This immediately reduces the rate of transpiration (as well as of photosynthesis).",
+  "claim": "Stomatal closure reduces the rate of transpiration.",
+  "kind": "effect",
+  "bin": "now",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "stomatal closure",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "transpiration rate",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "decreases",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-16.2C-s25-2",
+  "page": "16.2C",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/16%3A_The_Anatomy_and_Physiology_of_Plants/16.02%3A_Plant_Physiology/16.2C%3A_Transpiration",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 25,
+  "heading": "Environmental factors that affect the rate of transpiration",
+  "source": "This immediately reduces the rate of transpiration (as well as of photosynthesis).",
+  "claim": "Stomatal closure reduces the rate of photosynthesis.",
+  "kind": "effect",
+  "bin": "now",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "stomatal closure",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "photosynthesis rate",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "decreases",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-16.2C-s26-1",
+  "page": "16.2C",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/16%3A_The_Anatomy_and_Physiology_of_Plants/16.02%3A_Plant_Physiology/16.2C%3A_Transpiration",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 26,
+  "heading": "Environmental factors that affect the rate of transpiration",
+  "source": "If the loss of turgor extends to the rest of the leaf and stem, the plant wilts.",
+  "claim": "If loss of turgor extends to the rest of the leaf and stem, the plant wilts.",
+  "kind": "effect",
+  "bin": "with_context",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "turgor loss",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "leaf",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "stem",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "wilting",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "causes",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-16.2C-s27-1",
+  "page": "16.2C",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/16%3A_The_Anatomy_and_Physiology_of_Plants/16.02%3A_Plant_Physiology/16.2C%3A_Transpiration",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 27,
+  "heading": "Environmental factors that affect the rate of transpiration",
+  "source": "The volume of water lost in transpiration can be very high.",
+  "claim": "The volume of water lost in transpiration can be very high.",
+  "kind": "quantitative",
+  "bin": "missing_construct",
+  "missing_construct": "quantity",
+  "entities": [
+   {
+    "text": "transpiration",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "water",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "amount",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-16.2C-s28-1",
+  "page": "16.2C",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/16%3A_The_Anatomy_and_Physiology_of_Plants/16.02%3A_Plant_Physiology/16.2C%3A_Transpiration",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 28,
+  "heading": "Environmental factors that affect the rate of transpiration",
+  "source": "It has been estimated that over the growing season, one acre of corn (maize) plants may transpire 400,000 gallons (1.5 million liters) of water.",
+  "claim": "Over the growing season, one acre of corn plants may transpire 400,000 gallons (1.5 million liters) of water.",
+  "kind": "quantitative",
+  "bin": "missing_construct",
+  "missing_construct": "quantity",
+  "entities": [
+   {
+    "text": "Zea mays",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "water",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "transpiration",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "transpires amount",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-16.2C-s29-1",
+  "page": "16.2C",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/16%3A_The_Anatomy_and_Physiology_of_Plants/16.02%3A_Plant_Physiology/16.2C%3A_Transpiration",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 29,
+  "heading": "Environmental factors that affect the rate of transpiration",
+  "source": "As liquid water, this would cover the field with a lake 15 inches (38 cm) deep.",
+  "claim": "The water transpired by one acre of corn in a growing season would cover the field 15 inches (38 cm) deep.",
+  "kind": "quantitative",
+  "bin": "missing_construct",
+  "missing_construct": "quantity",
+  "entities": [
+   {
+    "text": "Zea mays",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "water",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "equivalent depth",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-16.2C-s30-1",
+  "page": "16.2C",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/16%3A_The_Anatomy_and_Physiology_of_Plants/16.02%3A_Plant_Physiology/16.2C%3A_Transpiration",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 30,
+  "heading": "Environmental factors that affect the rate of transpiration",
+  "source": "An acre of forest probably does even better.",
+  "claim": "An acre of forest probably transpires more water than an acre of corn.",
+  "kind": "quantitative",
+  "bin": "missing_construct",
+  "missing_construct": "comparison",
+  "entities": [
+   {
+    "text": "forest",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "Zea mays",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "transpiration",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "greater than",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ }
+]

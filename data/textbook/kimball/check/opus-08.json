@@ -1,0 +1,1324 @@
+[
+ {
+  "id": "kimball-8.2-s1-1",
+  "page": "8.2",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.02%3A_Crossing_Over_and_Genetic_Recombination_in_Meiosis",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 1,
+  "heading": "",
+  "source": "Crossing over occurs between equivalent portions of two nonsister chromatids.",
+  "claim": "Crossing over occurs between equivalent portions of two nonsister chromatids.",
+  "kind": "structural",
+  "bin": "missing_construct",
+  "missing_construct": "occurs_between",
+  "entities": [
+   {
+    "text": "crossing over",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "nonsister chromatid",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "occurs between",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "cost_usd": 0.0325757
+ },
+ {
+  "id": "kimball-8.2-s2-1",
+  "page": "8.2",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.02%3A_Crossing_Over_and_Genetic_Recombination_in_Meiosis",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 2,
+  "heading": "",
+  "source": "Each chromatid contains a single molecule of DNA.",
+  "claim": "Each chromatid contains a single molecule of DNA.",
+  "kind": "quantitative",
+  "bin": "missing_construct",
+  "missing_construct": "has_part with cardinality",
+  "entities": [
+   {
+    "text": "chromatid",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "DNA molecule",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "contains exactly one",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.2-s3-1",
+  "page": "8.2",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.02%3A_Crossing_Over_and_Genetic_Recombination_in_Meiosis",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 3,
+  "heading": "",
+  "source": "So the problem of crossing over is really a problem of swapping portions of adjacent DNA molecules.",
+  "claim": "Crossing over is the swapping of portions of adjacent DNA molecules.",
+  "kind": "definitional",
+  "bin": "missing_construct",
+  "missing_construct": "is_a",
+  "entities": [
+   {
+    "text": "crossing over",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "DNA molecule",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "is_a",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.2-s4-1",
+  "page": "8.2",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.02%3A_Crossing_Over_and_Genetic_Recombination_in_Meiosis",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 4,
+  "heading": "",
+  "source": "It must be done with great precision so that neither chromatid gains or loses any genes.",
+  "claim": "Crossing over must be precise enough that neither chromatid gains or loses any genes.",
+  "kind": "other",
+  "bin": "missing_construct",
+  "missing_construct": "necessity",
+  "entities": [
+   {
+    "text": "crossing over",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "chromatid",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "gene",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "requires precision",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.2-s5-1",
+  "page": "8.2",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.02%3A_Crossing_Over_and_Genetic_Recombination_in_Meiosis",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 5,
+  "heading": "",
+  "source": "In fact, crossing over has to be sufficiently precise that not a single nucleotide is lost or added at the crossover point if it occurs within a gene.",
+  "claim": "When crossing over occurs within a gene, not a single nucleotide may be lost or added at the crossover point.",
+  "kind": "other",
+  "bin": "missing_construct",
+  "missing_construct": "necessity",
+  "entities": [
+   {
+    "text": "crossing over",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "nucleotide",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "crossover point",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "gene",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "requires no nucleotide loss or gain",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.2-s6-1",
+  "page": "8.2",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.02%3A_Crossing_Over_and_Genetic_Recombination_in_Meiosis",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 6,
+  "heading": "",
+  "source": "Otherwise a frameshift would result and the resulting gene would produce a defective product or, more likely, no product at all.",
+  "claim": "Loss or addition of a nucleotide at a crossover point within a gene causes a frameshift.",
+  "kind": "effect",
+  "bin": "with_context",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "nucleotide",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "crossover point",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "gene",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "frameshift",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "causes",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.2-s6-2",
+  "page": "8.2",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.02%3A_Crossing_Over_and_Genetic_Recombination_in_Meiosis",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 6,
+  "heading": "",
+  "source": "Otherwise a frameshift would result and the resulting gene would produce a defective product or, more likely, no product at all.",
+  "claim": "A gene with a frameshift produces a defective product or, more likely, no product at all.",
+  "kind": "effect",
+  "bin": "missing_construct",
+  "missing_construct": "disjunction",
+  "entities": [
+   {
+    "text": "frameshift",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "gene",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "gene product",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "results in defective or no product",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.5-s1-1",
+  "page": "8.5",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.05%3A_Gene_Mapping_with_Three-point_Crosses",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 1,
+  "heading": "",
+  "source": "Mechanisms discussed previously show how carrying out three different dihybrid test crosses in the corn plant reveals the order of the gene loci and the distance between them (in centimorgans, cM).",
+  "claim": "Three different dihybrid test crosses in corn reveal the order of the gene loci.",
+  "kind": "procedural",
+  "bin": "missing_construct",
+  "missing_construct": "method reveals",
+  "entities": [
+   {
+    "text": "dihybrid test cross",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "corn",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "gene locus",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "reveals",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "cost_usd": 0.0836132
+ },
+ {
+  "id": "kimball-8.5-s1-2",
+  "page": "8.5",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.05%3A_Gene_Mapping_with_Three-point_Crosses",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 1,
+  "heading": "",
+  "source": "Mechanisms discussed previously show how carrying out three different dihybrid test crosses in the corn plant reveals the order of the gene loci and the distance between them (in centimorgans, cM).",
+  "claim": "Three different dihybrid test crosses in corn reveal the distance between gene loci in centimorgans.",
+  "kind": "procedural",
+  "bin": "missing_construct",
+  "missing_construct": "method reveals",
+  "entities": [
+   {
+    "text": "dihybrid test cross",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "corn",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "gene locus",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "centimorgan",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "reveals",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.5-s2-1",
+  "page": "8.5",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.05%3A_Gene_Mapping_with_Three-point_Crosses",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 2,
+  "heading": "",
+  "source": "Here we shall see how a single test cross of a trihybrid corn plant; that is, one parent is heterozygous for three linked alleles (C,Sh, Bz, on one chromosome; c,sh,bz on the other) and the other parent is homozygous for the recessive version of all three genes (c,c,sh,sh,bz,bz) reveals the gene order and gives a more accurate measurement of the distance in cM separating the outermost loci (in this case C and Bz) than a dihybrid cross involving those loci would.",
+  "claim": "In corn, the C, Sh and Bz genes are linked on one chromosome.",
+  "kind": "structural",
+  "bin": "missing_construct",
+  "missing_construct": "located_on",
+  "entities": [
+   {
+    "text": "C gene",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "Sh gene",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "Bz gene",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "chromosome",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "corn",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "linked on",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.5-s2-2",
+  "page": "8.5",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.05%3A_Gene_Mapping_with_Three-point_Crosses",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 2,
+  "heading": "",
+  "source": "Here we shall see how a single test cross of a trihybrid corn plant; that is, one parent is heterozygous for three linked alleles (C,Sh, Bz, on one chromosome; c,sh,bz on the other) and the other parent is homozygous for the recessive version of all three genes (c,c,sh,sh,bz,bz) reveals the gene order and gives a more accurate measurement of the distance in cM separating the outermost loci (in this case C and Bz) than a dihybrid cross involving those loci would.",
+  "claim": "In a trihybrid test cross, one parent is heterozygous for three linked genes and the other parent is homozygous recessive for all three genes.",
+  "kind": "definitional",
+  "bin": "missing_construct",
+  "missing_construct": "is_a",
+  "entities": [
+   {
+    "text": "trihybrid test cross",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "heterozygote",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "homozygous recessive",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "is_a",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.5-s2-3",
+  "page": "8.5",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.05%3A_Gene_Mapping_with_Three-point_Crosses",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 2,
+  "heading": "",
+  "source": "Here we shall see how a single test cross of a trihybrid corn plant; that is, one parent is heterozygous for three linked alleles (C,Sh, Bz, on one chromosome; c,sh,bz on the other) and the other parent is homozygous for the recessive version of all three genes (c,c,sh,sh,bz,bz) reveals the gene order and gives a more accurate measurement of the distance in cM separating the outermost loci (in this case C and Bz) than a dihybrid cross involving those loci would.",
+  "claim": "A single test cross of a trihybrid corn plant reveals the order of the three gene loci.",
+  "kind": "procedural",
+  "bin": "missing_construct",
+  "missing_construct": "method reveals",
+  "entities": [
+   {
+    "text": "trihybrid test cross",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "corn",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "gene locus",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "reveals",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.5-s2-4",
+  "page": "8.5",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.05%3A_Gene_Mapping_with_Three-point_Crosses",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 2,
+  "heading": "",
+  "source": "Here we shall see how a single test cross of a trihybrid corn plant; that is, one parent is heterozygous for three linked alleles (C,Sh, Bz, on one chromosome; c,sh,bz on the other) and the other parent is homozygous for the recessive version of all three genes (c,c,sh,sh,bz,bz) reveals the gene order and gives a more accurate measurement of the distance in cM separating the outermost loci (in this case C and Bz) than a dihybrid cross involving those loci would.",
+  "claim": "A trihybrid test cross gives a more accurate measurement of the map distance between the outermost loci than a dihybrid cross involving those loci.",
+  "kind": "procedural",
+  "bin": "missing_construct",
+  "missing_construct": "comparison of accuracy",
+  "entities": [
+   {
+    "text": "trihybrid test cross",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "dihybrid cross",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "map distance",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "more accurate than",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.5-s3-1",
+  "page": "8.5",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.05%3A_Gene_Mapping_with_Three-point_Crosses",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 3,
+  "heading": "",
+  "source": "Hypothetical breeding data are shown in Table 8.5.1.",
+  "claim": null,
+  "kind": "other",
+  "bin": "not_claim",
+  "missing_construct": null,
+  "entities": [],
+  "relation": null,
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.5-s4-1",
+  "page": "8.5",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.05%3A_Gene_Mapping_with_Three-point_Crosses",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 4,
+  "heading": "",
+  "source": "Eight different phenotypes — representing the 8 possible genotypes (23 = 8) are produced.",
+  "claim": "A trihybrid test cross produces eight different phenotypes.",
+  "kind": "quantitative",
+  "bin": "missing_construct",
+  "missing_construct": "count",
+  "entities": [
+   {
+    "text": "trihybrid test cross",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "phenotype",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "produces",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.5-s4-2",
+  "page": "8.5",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.05%3A_Gene_Mapping_with_Three-point_Crosses",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 4,
+  "heading": "",
+  "source": "Eight different phenotypes — representing the 8 possible genotypes (23 = 8) are produced.",
+  "claim": "The eight phenotypes of a trihybrid test cross represent the 8 (2^3) possible genotypes.",
+  "kind": "quantitative",
+  "bin": "missing_construct",
+  "missing_construct": "count",
+  "entities": [
+   {
+    "text": "phenotype",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "genotype",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "represents",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.5-s5-1",
+  "page": "8.5",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.05%3A_Gene_Mapping_with_Three-point_Crosses",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 5,
+  "heading": "",
+  "source": "Scoring them reveals The percentage of recombinants between C and Sh is 3.0%: 28/1000 of single recombinants plus 2/1000 double recombinants.; That between Sh and Bz is 2.0%: 18/1000 single recombinants plus 2/1000 double recombinants.; That between C and Bz is 4.6%: 28 + 18 = 46/1000.",
+  "claim": "In the hypothetical corn data, the recombinant percentage between C and Sh is 3.0%.",
+  "kind": "quantitative",
+  "bin": "missing_construct",
+  "missing_construct": "percentage",
+  "entities": [
+   {
+    "text": "C gene",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "Sh gene",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "recombinant",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "recombination frequency",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.5-s5-2",
+  "page": "8.5",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.05%3A_Gene_Mapping_with_Three-point_Crosses",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 5,
+  "heading": "",
+  "source": "Scoring them reveals The percentage of recombinants between C and Sh is 3.0%: 28/1000 of single recombinants plus 2/1000 double recombinants.; That between Sh and Bz is 2.0%: 18/1000 single recombinants plus 2/1000 double recombinants.; That between C and Bz is 4.6%: 28 + 18 = 46/1000.",
+  "claim": "The C–Sh recombinant percentage is the sum of 28/1000 single recombinants and 2/1000 double recombinants.",
+  "kind": "quantitative",
+  "bin": "missing_construct",
+  "missing_construct": "sum",
+  "entities": [
+   {
+    "text": "single recombinant",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "double recombinant",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "C gene",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "Sh gene",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "sum of",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.5-s5-3",
+  "page": "8.5",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.05%3A_Gene_Mapping_with_Three-point_Crosses",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 5,
+  "heading": "",
+  "source": "Scoring them reveals The percentage of recombinants between C and Sh is 3.0%: 28/1000 of single recombinants plus 2/1000 double recombinants.; That between Sh and Bz is 2.0%: 18/1000 single recombinants plus 2/1000 double recombinants.; That between C and Bz is 4.6%: 28 + 18 = 46/1000.",
+  "claim": "In the hypothetical corn data, the recombinant percentage between Sh and Bz is 2.0%.",
+  "kind": "quantitative",
+  "bin": "missing_construct",
+  "missing_construct": "percentage",
+  "entities": [
+   {
+    "text": "Sh gene",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "Bz gene",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "recombinant",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "recombination frequency",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.5-s5-4",
+  "page": "8.5",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.05%3A_Gene_Mapping_with_Three-point_Crosses",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 5,
+  "heading": "",
+  "source": "Scoring them reveals The percentage of recombinants between C and Sh is 3.0%: 28/1000 of single recombinants plus 2/1000 double recombinants.; That between Sh and Bz is 2.0%: 18/1000 single recombinants plus 2/1000 double recombinants.; That between C and Bz is 4.6%: 28 + 18 = 46/1000.",
+  "claim": "The Sh–Bz recombinant percentage is the sum of 18/1000 single recombinants and 2/1000 double recombinants.",
+  "kind": "quantitative",
+  "bin": "missing_construct",
+  "missing_construct": "sum",
+  "entities": [
+   {
+    "text": "single recombinant",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "double recombinant",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "Sh gene",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "Bz gene",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "sum of",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.5-s5-5",
+  "page": "8.5",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.05%3A_Gene_Mapping_with_Three-point_Crosses",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 5,
+  "heading": "",
+  "source": "Scoring them reveals The percentage of recombinants between C and Sh is 3.0%: 28/1000 of single recombinants plus 2/1000 double recombinants.; That between Sh and Bz is 2.0%: 18/1000 single recombinants plus 2/1000 double recombinants.; That between C and Bz is 4.6%: 28 + 18 = 46/1000.",
+  "claim": "In the hypothetical corn data, the scored recombinant percentage between C and Bz is 4.6% (28 + 18 = 46/1000).",
+  "kind": "quantitative",
+  "bin": "missing_construct",
+  "missing_construct": "percentage",
+  "entities": [
+   {
+    "text": "C gene",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "Bz gene",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "recombinant",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "recombination frequency",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.5-s6-1",
+  "page": "8.5",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.05%3A_Gene_Mapping_with_Three-point_Crosses",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 6,
+  "heading": "",
+  "source": "But adding the distances between C and Sh and Sh and Bz gives a map distance between C and Bz of 5.0 cM not the 4.6 cM revealed by the data (and the same number that a C,c,Bz,bz dihybrid cross would have produced).",
+  "claim": "Adding the C–Sh and Sh–Bz distances gives a C–Bz map distance of 5.0 cM.",
+  "kind": "quantitative",
+  "bin": "missing_construct",
+  "missing_construct": "sum",
+  "entities": [
+   {
+    "text": "C gene",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "Sh gene",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "Bz gene",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "map distance",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "sum of",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.5-s6-2",
+  "page": "8.5",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.05%3A_Gene_Mapping_with_Three-point_Crosses",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 6,
+  "heading": "",
+  "source": "But adding the distances between C and Sh and Sh and Bz gives a map distance between C and Bz of 5.0 cM not the 4.6 cM revealed by the data (and the same number that a C,c,Bz,bz dihybrid cross would have produced).",
+  "claim": "The scored data give a C–Bz map distance of 4.6 cM rather than 5.0 cM.",
+  "kind": "quantitative",
+  "bin": "missing_construct",
+  "missing_construct": "measurement",
+  "entities": [
+   {
+    "text": "C gene",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "Bz gene",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "map distance",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "measures",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.5-s6-3",
+  "page": "8.5",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.05%3A_Gene_Mapping_with_Three-point_Crosses",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 6,
+  "heading": "",
+  "source": "But adding the distances between C and Sh and Sh and Bz gives a map distance between C and Bz of 5.0 cM not the 4.6 cM revealed by the data (and the same number that a C,c,Bz,bz dihybrid cross would have produced).",
+  "claim": "A C,c,Bz,bz dihybrid cross would give a C–Bz map distance of 4.6 cM.",
+  "kind": "quantitative",
+  "bin": "missing_construct",
+  "missing_construct": "measurement",
+  "entities": [
+   {
+    "text": "dihybrid cross",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "C gene",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "Bz gene",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "map distance",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "measures",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.5-s7-1",
+  "page": "8.5",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.05%3A_Gene_Mapping_with_Three-point_Crosses",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 7,
+  "heading": "",
+  "source": "Why the discrepancy?",
+  "claim": null,
+  "kind": "other",
+  "bin": "not_claim",
+  "missing_construct": null,
+  "entities": [],
+  "relation": null,
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.5-s8-1",
+  "page": "8.5",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.05%3A_Gene_Mapping_with_Three-point_Crosses",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 8,
+  "heading": "",
+  "source": "Because the double recombinants restored the parental configuration, they were missed in the scoring.",
+  "claim": "Double recombinants restore the parental configuration of the outer loci C and Bz.",
+  "kind": "effect",
+  "bin": "missing_construct",
+  "missing_construct": "restores configuration",
+  "entities": [
+   {
+    "text": "double recombinant",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "parental configuration",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "C gene",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "Bz gene",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "restores",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.5-s8-2",
+  "page": "8.5",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.05%3A_Gene_Mapping_with_Three-point_Crosses",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 8,
+  "heading": "",
+  "source": "Because the double recombinants restored the parental configuration, they were missed in the scoring.",
+  "claim": "Double recombinants are missed when scoring recombinants between C and Bz because they restore the parental configuration.",
+  "kind": "procedural",
+  "bin": "missing_construct",
+  "missing_construct": "causal explanation of scoring error",
+  "entities": [
+   {
+    "text": "double recombinant",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "C gene",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "Bz gene",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "missed in scoring",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.5-s9-1",
+  "page": "8.5",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.05%3A_Gene_Mapping_with_Three-point_Crosses",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 9,
+  "heading": "",
+  "source": "So the two rare classes of double recombinants need to be added (twice) to the data.",
+  "claim": "To get the true C–Bz map distance, the two double recombinant classes must be added twice to the recombinant count.",
+  "kind": "procedural",
+  "bin": "missing_construct",
+  "missing_construct": "calculation rule",
+  "entities": [
+   {
+    "text": "double recombinant",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "map distance",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "C gene",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "Bz gene",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "added twice",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.5-s10-1",
+  "page": "8.5",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.05%3A_Gene_Mapping_with_Three-point_Crosses",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 10,
+  "heading": "",
+  "source": "to get the true value.",
+  "claim": null,
+  "kind": "other",
+  "bin": "not_claim",
+  "missing_construct": null,
+  "entities": [],
+  "relation": null,
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.5-s11-1",
+  "page": "8.5",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.05%3A_Gene_Mapping_with_Three-point_Crosses",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 11,
+  "heading": "",
+  "source": "So the map of this region of the chromosome is: This exercise underscores the rule that the closer the intervals examined, the more accurate the map.",
+  "claim": "The closer the intervals examined, the more accurate the genetic map.",
+  "kind": "procedural",
+  "bin": "missing_construct",
+  "missing_construct": "inverse relation of interval size and accuracy",
+  "entities": [
+   {
+    "text": "genetic map",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "map interval",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "increases accuracy",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.5-s12-1",
+  "page": "8.5",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.05%3A_Gene_Mapping_with_Three-point_Crosses",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 12,
+  "heading": "",
+  "source": "A three-point cross also gives the gene order immediately.",
+  "claim": "A three-point cross gives the gene order immediately.",
+  "kind": "procedural",
+  "bin": "missing_construct",
+  "missing_construct": "method reveals",
+  "entities": [
+   {
+    "text": "three-point cross",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "gene order",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "reveals",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.5-s13-1",
+  "page": "8.5",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.05%3A_Gene_Mapping_with_Three-point_Crosses",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 13,
+  "heading": "",
+  "source": "The procedure is: Determine the rarest classes (here, C,sh,Bz and c,Sh,bz) because two crossovers between a pair of loci will be rarer than one.; In these two groups, the alleles that specify the trait that was not seen in the parents (sh and Sh) occupy the middle locus.",
+  "claim": "In a three-point cross, the rarest phenotypic classes are the double recombinants (here C,sh,Bz and c,Sh,bz).",
+  "kind": "procedural",
+  "bin": "missing_construct",
+  "missing_construct": "identification rule",
+  "entities": [
+   {
+    "text": "three-point cross",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "double recombinant",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "is_a",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.5-s13-2",
+  "page": "8.5",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.05%3A_Gene_Mapping_with_Three-point_Crosses",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 13,
+  "heading": "",
+  "source": "The procedure is: Determine the rarest classes (here, C,sh,Bz and c,Sh,bz) because two crossovers between a pair of loci will be rarer than one.; In these two groups, the alleles that specify the trait that was not seen in the parents (sh and Sh) occupy the middle locus.",
+  "claim": "Two crossovers between a pair of loci are rarer than one crossover.",
+  "kind": "quantitative",
+  "bin": "missing_construct",
+  "missing_construct": "frequency comparison",
+  "entities": [
+   {
+    "text": "crossover",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "gene locus",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "rarer than",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.5-s13-3",
+  "page": "8.5",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.05%3A_Gene_Mapping_with_Three-point_Crosses",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 13,
+  "heading": "",
+  "source": "The procedure is: Determine the rarest classes (here, C,sh,Bz and c,Sh,bz) because two crossovers between a pair of loci will be rarer than one.; In these two groups, the alleles that specify the trait that was not seen in the parents (sh and Sh) occupy the middle locus.",
+  "claim": "In the double recombinant classes, the alleles whose combination was not seen in the parents occupy the middle locus.",
+  "kind": "procedural",
+  "bin": "missing_construct",
+  "missing_construct": "identification rule",
+  "entities": [
+   {
+    "text": "double recombinant",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "allele",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "middle locus",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "occupies",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.5-s13-4",
+  "page": "8.5",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.05%3A_Gene_Mapping_with_Three-point_Crosses",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 13,
+  "heading": "",
+  "source": "The procedure is: Determine the rarest classes (here, C,sh,Bz and c,Sh,bz) because two crossovers between a pair of loci will be rarer than one.; In these two groups, the alleles that specify the trait that was not seen in the parents (sh and Sh) occupy the middle locus.",
+  "claim": "Sh lies at the middle locus between C and Bz.",
+  "kind": "structural",
+  "bin": "missing_construct",
+  "missing_construct": "sequence",
+  "entities": [
+   {
+    "text": "Sh gene",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "C gene",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "Bz gene",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "located between",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ }
+]

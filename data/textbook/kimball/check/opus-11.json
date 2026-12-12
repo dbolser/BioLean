@@ -1,0 +1,1878 @@
+[
+ {
+  "id": "kimball-11.2-s1-1",
+  "page": "11.2",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.02%3A_Polymerase_Chain_Reaction",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 1,
+  "heading": "",
+  "source": "The polymerase chain reaction is a technique for quickly \"cloning\" a particular piece of DNA in the test tube (rather than in living cells like E. coli).",
+  "claim": "The polymerase chain reaction is a technique for quickly cloning a particular piece of DNA in the test tube.",
+  "kind": "definitional",
+  "bin": "missing_construct",
+  "missing_construct": "is_a",
+  "entities": [
+   {
+    "text": "polymerase chain reaction",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "DNA",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "is_a",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "cost_usd": 0.0721699
+ },
+ {
+  "id": "kimball-11.2-s1-2",
+  "page": "11.2",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.02%3A_Polymerase_Chain_Reaction",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 1,
+  "heading": "",
+  "source": "The polymerase chain reaction is a technique for quickly \"cloning\" a particular piece of DNA in the test tube (rather than in living cells like E. coli).",
+  "claim": "The polymerase chain reaction clones DNA in vitro rather than in living cells such as E. coli.",
+  "kind": "procedural",
+  "bin": "missing_construct",
+  "missing_construct": "located_in / contrast",
+  "entities": [
+   {
+    "text": "polymerase chain reaction",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "DNA",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "Escherichia coli",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "performed in",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-11.2-s2-1",
+  "page": "11.2",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.02%3A_Polymerase_Chain_Reaction",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 2,
+  "heading": "",
+  "source": "Thanks to this procedure, one can make virtually unlimited copies of a single DNA molecule even though it is initially present in a mixture containing many different DNA molecules.",
+  "claim": "PCR can make virtually unlimited copies of a single DNA molecule.",
+  "kind": "quantitative",
+  "bin": "missing_construct",
+  "missing_construct": "capability",
+  "entities": [
+   {
+    "text": "polymerase chain reaction",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "DNA molecule",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "produces copies of",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-11.2-s2-2",
+  "page": "11.2",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.02%3A_Polymerase_Chain_Reaction",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 2,
+  "heading": "",
+  "source": "Thanks to this procedure, one can make virtually unlimited copies of a single DNA molecule even though it is initially present in a mixture containing many different DNA molecules.",
+  "claim": "PCR can copy a single DNA molecule even when it is initially present in a mixture containing many different DNA molecules.",
+  "kind": "procedural",
+  "bin": "missing_construct",
+  "missing_construct": "capability under condition",
+  "entities": [
+   {
+    "text": "polymerase chain reaction",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "DNA molecule",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "selectively amplifies",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-11.2-s3-1",
+  "page": "11.2",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.02%3A_Polymerase_Chain_Reaction",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 3,
+  "heading": "Procedure",
+  "source": "To perform PCR, you must know at least a portion of the sequence of the DNA molecule that you wish to replicate.",
+  "claim": "Performing PCR requires knowing at least a portion of the sequence of the DNA molecule to be replicated.",
+  "kind": "procedural",
+  "bin": "missing_construct",
+  "missing_construct": "necessity",
+  "entities": [
+   {
+    "text": "polymerase chain reaction",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "DNA sequence",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "requires",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-11.2-s4-1",
+  "page": "11.2",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.02%3A_Polymerase_Chain_Reaction",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 4,
+  "heading": "Procedure",
+  "source": "You must then synthesize primers: short oligonucleotides (containing about two dozen nucleotides) that are precisely complementary to the sequence at the 3' end of each strand of the DNA you wish to amplify.",
+  "claim": "PCR requires synthesized primers.",
+  "kind": "procedural",
+  "bin": "missing_construct",
+  "missing_construct": "necessity",
+  "entities": [
+   {
+    "text": "polymerase chain reaction",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "primer",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "requires",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-11.2-s4-2",
+  "page": "11.2",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.02%3A_Polymerase_Chain_Reaction",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 4,
+  "heading": "Procedure",
+  "source": "You must then synthesize primers: short oligonucleotides (containing about two dozen nucleotides) that are precisely complementary to the sequence at the 3' end of each strand of the DNA you wish to amplify.",
+  "claim": "PCR primers are short oligonucleotides.",
+  "kind": "definitional",
+  "bin": "missing_construct",
+  "missing_construct": "is_a",
+  "entities": [
+   {
+    "text": "primer",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "oligonucleotide",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "is_a",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-11.2-s4-3",
+  "page": "11.2",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.02%3A_Polymerase_Chain_Reaction",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 4,
+  "heading": "Procedure",
+  "source": "You must then synthesize primers: short oligonucleotides (containing about two dozen nucleotides) that are precisely complementary to the sequence at the 3' end of each strand of the DNA you wish to amplify.",
+  "claim": "PCR primers contain about two dozen nucleotides.",
+  "kind": "quantitative",
+  "bin": "missing_construct",
+  "missing_construct": "size quantity",
+  "entities": [
+   {
+    "text": "primer",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "nucleotide",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "has_length",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-11.2-s4-4",
+  "page": "11.2",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.02%3A_Polymerase_Chain_Reaction",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 4,
+  "heading": "Procedure",
+  "source": "You must then synthesize primers: short oligonucleotides (containing about two dozen nucleotides) that are precisely complementary to the sequence at the 3' end of each strand of the DNA you wish to amplify.",
+  "claim": "PCR primers are precisely complementary to the sequence at the 3' end of each strand of the DNA to be amplified.",
+  "kind": "structural",
+  "bin": "missing_construct",
+  "missing_construct": "complementary_to",
+  "entities": [
+   {
+    "text": "primer",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "DNA strand",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "3' end",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "complementary to",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-11.2-s5-1",
+  "page": "11.2",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.02%3A_Polymerase_Chain_Reaction",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 5,
+  "heading": "Procedure",
+  "source": "The DNA sample is heated to separate its strands and mixed with the primers.",
+  "claim": "In PCR, the DNA sample is heated to separate its strands.",
+  "kind": "process_description",
+  "bin": "missing_construct",
+  "missing_construct": "process step",
+  "entities": [
+   {
+    "text": "DNA",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "DNA strand",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "heat",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "separates",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-11.2-s5-2",
+  "page": "11.2",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.02%3A_Polymerase_Chain_Reaction",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 5,
+  "heading": "Procedure",
+  "source": "The DNA sample is heated to separate its strands and mixed with the primers.",
+  "claim": "In PCR, the heated DNA sample is mixed with the primers.",
+  "kind": "process_description",
+  "bin": "missing_construct",
+  "missing_construct": "process step",
+  "entities": [
+   {
+    "text": "DNA",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "primer",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "mixed with",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-11.2-s6-1",
+  "page": "11.2",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.02%3A_Polymerase_Chain_Reaction",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 6,
+  "heading": "Procedure",
+  "source": "If the primers find their complementary sequences in the DNA, they bind to them; synthesis begins (as always 5' -> 3') using the original strand as the template.",
+  "claim": "PCR primers bind to their complementary sequences in the DNA.",
+  "kind": "process_description",
+  "bin": "missing_construct",
+  "missing_construct": "binds_to",
+  "entities": [
+   {
+    "text": "primer",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "DNA",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "binds to",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-11.2-s6-2",
+  "page": "11.2",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.02%3A_Polymerase_Chain_Reaction",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 6,
+  "heading": "Procedure",
+  "source": "If the primers find their complementary sequences in the DNA, they bind to them; synthesis begins (as always 5' -> 3') using the original strand as the template.",
+  "claim": "After primer binding, DNA synthesis begins using the original strand as the template.",
+  "kind": "process_description",
+  "bin": "missing_construct",
+  "missing_construct": "sequence / template_of",
+  "entities": [
+   {
+    "text": "primer",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "DNA synthesis",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "template strand",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "uses as template",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-11.2-s6-3",
+  "page": "11.2",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.02%3A_Polymerase_Chain_Reaction",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 6,
+  "heading": "Procedure",
+  "source": "If the primers find their complementary sequences in the DNA, they bind to them; synthesis begins (as always 5' -> 3') using the original strand as the template.",
+  "claim": "DNA synthesis always proceeds in the 5' to 3' direction.",
+  "kind": "structural",
+  "bin": "missing_construct",
+  "missing_construct": "directionality",
+  "entities": [
+   {
+    "text": "DNA synthesis",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "proceeds in direction",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-11.2-s7-1",
+  "page": "11.2",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.02%3A_Polymerase_Chain_Reaction",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 7,
+  "heading": "Procedure",
+  "source": "The reaction mixture must contain all four deoxynucleotide triphosphates (dATP, dCTP, dGTP, dTTP), and a DNA polymerase.",
+  "claim": "The PCR reaction mixture must contain all four deoxynucleotide triphosphates: dATP, dCTP, dGTP and dTTP.",
+  "kind": "procedural",
+  "bin": "missing_construct",
+  "missing_construct": "necessity",
+  "entities": [
+   {
+    "text": "polymerase chain reaction",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "dATP",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "dCTP",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "dGTP",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "dTTP",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "requires",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-11.2-s7-2",
+  "page": "11.2",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.02%3A_Polymerase_Chain_Reaction",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 7,
+  "heading": "Procedure",
+  "source": "The reaction mixture must contain all four deoxynucleotide triphosphates (dATP, dCTP, dGTP, dTTP), and a DNA polymerase.",
+  "claim": "The PCR reaction mixture must contain a DNA polymerase.",
+  "kind": "procedural",
+  "bin": "missing_construct",
+  "missing_construct": "necessity",
+  "entities": [
+   {
+    "text": "polymerase chain reaction",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "DNA polymerase",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "requires",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-11.2-s8-1",
+  "page": "11.2",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.02%3A_Polymerase_Chain_Reaction",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 8,
+  "heading": "Procedure",
+  "source": "It helps to use a DNA polymerase that is not denatured by the high temperature needed to separate the DNA strands.",
+  "claim": "It helps PCR to use a DNA polymerase that is not denatured by the high temperature needed to separate the DNA strands.",
+  "kind": "procedural",
+  "bin": "missing_construct",
+  "missing_construct": "property preference",
+  "entities": [
+   {
+    "text": "DNA polymerase",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "polymerase chain reaction",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "high temperature",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "benefits from",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-11.2-s8-2",
+  "page": "11.2",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.02%3A_Polymerase_Chain_Reaction",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 8,
+  "heading": "Procedure",
+  "source": "It helps to use a DNA polymerase that is not denatured by the high temperature needed to separate the DNA strands.",
+  "claim": "High temperature is needed to separate DNA strands.",
+  "kind": "effect",
+  "bin": "missing_construct",
+  "missing_construct": "necessity",
+  "entities": [
+   {
+    "text": "high temperature",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "DNA strand",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "separates",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-11.2-s9-1",
+  "page": "11.2",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.02%3A_Polymerase_Chain_Reaction",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 9,
+  "heading": "Procedure",
+  "source": "Polymerization continues until each newly-synthesized strand has proceeded far enough to contain the site recognized by the other primer.",
+  "claim": "In PCR, polymerization continues until each newly synthesized strand contains the site recognized by the other primer.",
+  "kind": "process_description",
+  "bin": "missing_construct",
+  "missing_construct": "termination condition",
+  "entities": [
+   {
+    "text": "polymerization",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "DNA strand",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "primer",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "continues until",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-11.2-s10-1",
+  "page": "11.2",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.02%3A_Polymerase_Chain_Reaction",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 10,
+  "heading": "Procedure",
+  "source": "Now you have two DNA molecules identical to the original molecule.",
+  "claim": "One PCR cycle produces two DNA molecules identical to the original molecule.",
+  "kind": "quantitative",
+  "bin": "missing_construct",
+  "missing_construct": "count / produces",
+  "entities": [
+   {
+    "text": "polymerase chain reaction",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "DNA molecule",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "produces",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-11.2-s11-1",
+  "page": "11.2",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.02%3A_Polymerase_Chain_Reaction",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 11,
+  "heading": "Procedure",
+  "source": "You take these two molecules, heat them to separate their strands, and repeat the process.",
+  "claim": "In PCR, the two product molecules are heated to separate their strands and the process is repeated.",
+  "kind": "process_description",
+  "bin": "missing_construct",
+  "missing_construct": "sequence / iteration",
+  "entities": [
+   {
+    "text": "DNA molecule",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "DNA strand",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "repeated",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-11.2-s12-1",
+  "page": "11.2",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.02%3A_Polymerase_Chain_Reaction",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 12,
+  "heading": "Procedure",
+  "source": "Each cycle doubles the number of DNA molecules.",
+  "claim": "Each PCR cycle doubles the number of DNA molecules.",
+  "kind": "quantitative",
+  "bin": "missing_construct",
+  "missing_construct": "ratio",
+  "entities": [
+   {
+    "text": "PCR cycle",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "DNA molecule",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "doubles",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-11.2-s13-1",
+  "page": "11.2",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.02%3A_Polymerase_Chain_Reaction",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 13,
+  "heading": "Procedure",
+  "source": "Using automated equipment, each cycle of replication can be completed in less than 5 minutes.",
+  "claim": "Using automated equipment, each PCR cycle can be completed in less than 5 minutes.",
+  "kind": "quantitative",
+  "bin": "missing_construct",
+  "missing_construct": "duration",
+  "entities": [
+   {
+    "text": "PCR cycle",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "has_duration",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-11.2-s14-1",
+  "page": "11.2",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.02%3A_Polymerase_Chain_Reaction",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 14,
+  "heading": "Procedure",
+  "source": "After 30 cycles, what began as a single molecule of DNA has been amplified into more than a billion copies (\\(2^{30} = 1.02 \\times 10^9\\)).",
+  "claim": "After 30 PCR cycles, a single DNA molecule is amplified into more than a billion copies (2^30 = 1.02 x 10^9).",
+  "kind": "quantitative",
+  "bin": "missing_construct",
+  "missing_construct": "exponential quantity",
+  "entities": [
+   {
+    "text": "PCR cycle",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "DNA molecule",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "amplifies to",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-11.2-s15-1",
+  "page": "11.2",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.02%3A_Polymerase_Chain_Reaction",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 15,
+  "heading": "Procedure",
+  "source": "With PCR, it is routinely possible to amplify enough DNA from a single hair follicle for DNA typing.",
+  "claim": "With PCR, it is routinely possible to amplify enough DNA from a single hair follicle for DNA typing.",
+  "kind": "procedural",
+  "bin": "missing_construct",
+  "missing_construct": "capability",
+  "entities": [
+   {
+    "text": "polymerase chain reaction",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "hair follicle",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "DNA typing",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "enables",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-11.2-s16-1",
+  "page": "11.2",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.02%3A_Polymerase_Chain_Reaction",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 16,
+  "heading": "Procedure",
+  "source": "Some workers have successfully amplified DNA from a single sperm cell.",
+  "claim": "DNA has been successfully amplified from a single sperm cell.",
+  "kind": "procedural",
+  "bin": "missing_construct",
+  "missing_construct": "capability",
+  "entities": [
+   {
+    "text": "polymerase chain reaction",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "sperm cell",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "DNA",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "amplifies from",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-11.2-s17-1",
+  "page": "11.2",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.02%3A_Polymerase_Chain_Reaction",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 17,
+  "heading": "Procedure",
+  "source": "The PCR technique has even made it possible to analyze DNA from microscope slides of tissue preserved years before.",
+  "claim": "PCR has made it possible to analyze DNA from microscope slides of tissue preserved years before.",
+  "kind": "procedural",
+  "bin": "missing_construct",
+  "missing_construct": "capability",
+  "entities": [
+   {
+    "text": "polymerase chain reaction",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "preserved tissue",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "DNA",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "enables analysis of",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-11.2-s18-1",
+  "page": "11.2",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.02%3A_Polymerase_Chain_Reaction",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 18,
+  "heading": "Procedure",
+  "source": "However, the great sensitivity of PCR makes contamination by extraneous DNA a constant problem.",
+  "claim": "The great sensitivity of PCR makes contamination by extraneous DNA a constant problem.",
+  "kind": "effect",
+  "bin": "missing_construct",
+  "missing_construct": "causes problem",
+  "entities": [
+   {
+    "text": "polymerase chain reaction",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "extraneous DNA",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "contamination",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "makes problematic",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-11.8-s1-1",
+  "page": "11.8",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.08%3A_Gel_Blotting",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 1,
+  "heading": "",
+  "source": "Gel blotting is a technique for visualizing a particular subset of macromolecules — proteins, or fragments of DNA or RNA — initially present in a complex mixture.",
+  "claim": "Gel blotting is a technique for visualizing a particular subset of macromolecules initially present in a complex mixture.",
+  "kind": "definitional",
+  "bin": "missing_construct",
+  "missing_construct": "is_a",
+  "entities": [
+   {
+    "text": "gel blotting",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "macromolecule",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "is_a",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "cost_usd": 0.0628169
+ },
+ {
+  "id": "kimball-11.8-s1-2",
+  "page": "11.8",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.08%3A_Gel_Blotting",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 1,
+  "heading": "",
+  "source": "Gel blotting is a technique for visualizing a particular subset of macromolecules — proteins, or fragments of DNA or RNA — initially present in a complex mixture.",
+  "claim": "Gel blotting can visualize proteins, DNA fragments or RNA fragments.",
+  "kind": "procedural",
+  "bin": "missing_construct",
+  "missing_construct": "disjunction",
+  "entities": [
+   {
+    "text": "gel blotting",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "protein",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "DNA fragment",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "RNA fragment",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "visualizes",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-11.8-s2-1",
+  "page": "11.8",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.08%3A_Gel_Blotting",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 2,
+  "heading": "",
+  "source": "The steps: Separate the molecules by electrophoresis.",
+  "claim": "The first step of gel blotting is separating the molecules by electrophoresis.",
+  "kind": "procedural",
+  "bin": "missing_construct",
+  "missing_construct": "sequence",
+  "entities": [
+   {
+    "text": "gel blotting",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "electrophoresis",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "has_step",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-11.8-s3-1",
+  "page": "11.8",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.08%3A_Gel_Blotting",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 3,
+  "heading": "",
+  "source": "This is done in a gel which allows the molecules to migrate under the influence of the electric field.; \"Blot\" them with a nitrocellulose filter.",
+  "claim": "Electrophoresis is done in a gel that allows molecules to migrate under the influence of an electric field.",
+  "kind": "procedural",
+  "bin": "missing_construct",
+  "missing_construct": "located_in",
+  "entities": [
+   {
+    "text": "electrophoresis",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "gel",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "electric field",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "performed_in",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-11.8-s3-2",
+  "page": "11.8",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.08%3A_Gel_Blotting",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 3,
+  "heading": "",
+  "source": "This is done in a gel which allows the molecules to migrate under the influence of the electric field.; \"Blot\" them with a nitrocellulose filter.",
+  "claim": "In gel blotting, the separated molecules are blotted with a nitrocellulose filter.",
+  "kind": "procedural",
+  "bin": "missing_construct",
+  "missing_construct": "sequence",
+  "entities": [
+   {
+    "text": "gel blotting",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "nitrocellulose filter",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "has_step",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-11.8-s4-1",
+  "page": "11.8",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.08%3A_Gel_Blotting",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 4,
+  "heading": "",
+  "source": "For unknown reasons, the molecules stick tightly to the filter and will retain their relative positions when flooded with fluid at the next step.; Bathe the filter with a solution containing a \"probe\": a molecule that will combine specifically with the target molecules; that is, the one(s) you are looking for and carries a mean of visualization, e.g. a radioactive or fluorescent marker.",
+  "claim": "In gel blotting, the molecules stick tightly to the nitrocellulose filter for unknown reasons.",
+  "kind": "procedural",
+  "bin": "missing_construct",
+  "missing_construct": "binds_to",
+  "entities": [
+   {
+    "text": "nitrocellulose filter",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "macromolecule",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "binds_to",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-11.8-s4-2",
+  "page": "11.8",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.08%3A_Gel_Blotting",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 4,
+  "heading": "",
+  "source": "For unknown reasons, the molecules stick tightly to the filter and will retain their relative positions when flooded with fluid at the next step.; Bathe the filter with a solution containing a \"probe\": a molecule that will combine specifically with the target molecules; that is, the one(s) you are looking for and carries a mean of visualization, e.g. a radioactive or fluorescent marker.",
+  "claim": "Molecules on the nitrocellulose filter keep their relative positions when the filter is flooded with fluid.",
+  "kind": "procedural",
+  "bin": "missing_construct",
+  "missing_construct": "persistence",
+  "entities": [
+   {
+    "text": "nitrocellulose filter",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "macromolecule",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "retains position",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-11.8-s4-3",
+  "page": "11.8",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.08%3A_Gel_Blotting",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 4,
+  "heading": "",
+  "source": "For unknown reasons, the molecules stick tightly to the filter and will retain their relative positions when flooded with fluid at the next step.; Bathe the filter with a solution containing a \"probe\": a molecule that will combine specifically with the target molecules; that is, the one(s) you are looking for and carries a mean of visualization, e.g. a radioactive or fluorescent marker.",
+  "claim": "In gel blotting, the filter is bathed with a solution containing a probe.",
+  "kind": "procedural",
+  "bin": "missing_construct",
+  "missing_construct": "sequence",
+  "entities": [
+   {
+    "text": "gel blotting",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "probe",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "nitrocellulose filter",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "has_step",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-11.8-s4-4",
+  "page": "11.8",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.08%3A_Gel_Blotting",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 4,
+  "heading": "",
+  "source": "For unknown reasons, the molecules stick tightly to the filter and will retain their relative positions when flooded with fluid at the next step.; Bathe the filter with a solution containing a \"probe\": a molecule that will combine specifically with the target molecules; that is, the one(s) you are looking for and carries a mean of visualization, e.g. a radioactive or fluorescent marker.",
+  "claim": "A probe is a molecule that combines specifically with the target molecules.",
+  "kind": "definitional",
+  "bin": "missing_construct",
+  "missing_construct": "is_a",
+  "entities": [
+   {
+    "text": "probe",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "target molecule",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "binds specifically",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-11.8-s4-5",
+  "page": "11.8",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.08%3A_Gel_Blotting",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 4,
+  "heading": "",
+  "source": "For unknown reasons, the molecules stick tightly to the filter and will retain their relative positions when flooded with fluid at the next step.; Bathe the filter with a solution containing a \"probe\": a molecule that will combine specifically with the target molecules; that is, the one(s) you are looking for and carries a mean of visualization, e.g. a radioactive or fluorescent marker.",
+  "claim": "A probe carries a means of visualization, such as a radioactive or fluorescent marker.",
+  "kind": "structural",
+  "bin": "missing_construct",
+  "missing_construct": "has_part",
+  "entities": [
+   {
+    "text": "probe",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "radioactive marker",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "fluorescent marker",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "has_part",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-11.8-s5-1",
+  "page": "11.8",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.08%3A_Gel_Blotting",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 5,
+  "heading": "Southern Blot",
+  "source": "The diagram illustrates the procedure for detecting DNA fragments containing a particular sequence.",
+  "claim": null,
+  "kind": "other",
+  "bin": "not_claim",
+  "missing_construct": null,
+  "entities": [],
+  "relation": null,
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-11.8-s6-1",
+  "page": "11.8",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.08%3A_Gel_Blotting",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 6,
+  "heading": "Southern Blot",
+  "source": "DNA is extracted from the cell and is partially digested by a restriction endonuclease.",
+  "claim": "In a Southern blot, DNA is extracted from the cell.",
+  "kind": "procedural",
+  "bin": "missing_construct",
+  "missing_construct": "sequence",
+  "entities": [
+   {
+    "text": "Southern blot",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "DNA",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "cell",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "has_step",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-11.8-s6-2",
+  "page": "11.8",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.08%3A_Gel_Blotting",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 6,
+  "heading": "Southern Blot",
+  "source": "DNA is extracted from the cell and is partially digested by a restriction endonuclease.",
+  "claim": "In a Southern blot, extracted DNA is partially digested by a restriction endonuclease.",
+  "kind": "procedural",
+  "bin": "missing_construct",
+  "missing_construct": "sequence",
+  "entities": [
+   {
+    "text": "Southern blot",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "DNA",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "restriction endonuclease",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "digests",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-11.8-s7-1",
+  "page": "11.8",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.08%3A_Gel_Blotting",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 7,
+  "heading": "Southern Blot",
+  "source": "The resulting DNA fragments are separated by electrophoresis and then denatured to form single-stranded molecules (ssDNA).",
+  "claim": "In a Southern blot, the DNA fragments are separated by electrophoresis.",
+  "kind": "procedural",
+  "bin": "missing_construct",
+  "missing_construct": "sequence",
+  "entities": [
+   {
+    "text": "Southern blot",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "DNA fragment",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "electrophoresis",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "has_step",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-11.8-s7-2",
+  "page": "11.8",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.08%3A_Gel_Blotting",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 7,
+  "heading": "Southern Blot",
+  "source": "The resulting DNA fragments are separated by electrophoresis and then denatured to form single-stranded molecules (ssDNA).",
+  "claim": "In a Southern blot, the separated DNA fragments are denatured to form single-stranded DNA.",
+  "kind": "procedural",
+  "bin": "missing_construct",
+  "missing_construct": "sequence",
+  "entities": [
+   {
+    "text": "Southern blot",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "DNA fragment",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "single-stranded DNA",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "denatured into",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-11.8-s8-1",
+  "page": "11.8",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.08%3A_Gel_Blotting",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 8,
+  "heading": "Southern Blot",
+  "source": "Without altering their positions, the separated bands of ssDNA are transferred to a nitrocellulose filter and exposed to radiolabeled cDNA or RNA.",
+  "claim": "In a Southern blot, the separated bands of ssDNA are transferred to a nitrocellulose filter without altering their positions.",
+  "kind": "procedural",
+  "bin": "missing_construct",
+  "missing_construct": "sequence",
+  "entities": [
+   {
+    "text": "Southern blot",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "single-stranded DNA",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "nitrocellulose filter",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "transferred to",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-11.8-s8-2",
+  "page": "11.8",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.08%3A_Gel_Blotting",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 8,
+  "heading": "Southern Blot",
+  "source": "Without altering their positions, the separated bands of ssDNA are transferred to a nitrocellulose filter and exposed to radiolabeled cDNA or RNA.",
+  "claim": "In a Southern blot, the ssDNA on the filter is exposed to radiolabeled cDNA or RNA.",
+  "kind": "procedural",
+  "bin": "missing_construct",
+  "missing_construct": "disjunction",
+  "entities": [
+   {
+    "text": "Southern blot",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "single-stranded DNA",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "cDNA",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "RNA",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "exposed to",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-11.8-s9-1",
+  "page": "11.8",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.08%3A_Gel_Blotting",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 9,
+  "heading": "Southern Blot",
+  "source": "If the probe detects complementary DNA sequences, it will bind to them.",
+  "claim": "A Southern blot probe binds to complementary DNA sequences.",
+  "kind": "structural",
+  "bin": "missing_construct",
+  "missing_construct": "binds_to",
+  "entities": [
+   {
+    "text": "probe",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "complementary DNA sequence",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "binds_to",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-11.8-s10-1",
+  "page": "11.8",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.08%3A_Gel_Blotting",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 10,
+  "heading": "Southern Blot",
+  "source": "The presence of the probe in a particular band is revealed by autoradiography.",
+  "claim": "In a Southern blot, the presence of the probe in a band is revealed by autoradiography.",
+  "kind": "procedural",
+  "bin": "missing_construct",
+  "missing_construct": "detected_by",
+  "entities": [
+   {
+    "text": "Southern blot",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "probe",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "autoradiography",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "detected_by",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-11.8-s11-1",
+  "page": "11.8",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.08%3A_Gel_Blotting",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 11,
+  "heading": "Southern Blot",
+  "source": "This procedure was developed by E.",
+  "claim": null,
+  "kind": "other",
+  "bin": "not_claim",
+  "missing_construct": null,
+  "entities": [],
+  "relation": null,
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-11.8-s12-1",
+  "page": "11.8",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.08%3A_Gel_Blotting",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 12,
+  "heading": "Southern Blot",
+  "source": "M.",
+  "claim": null,
+  "kind": "other",
+  "bin": "not_claim",
+  "missing_construct": null,
+  "entities": [],
+  "relation": null,
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-11.8-s13-1",
+  "page": "11.8",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.08%3A_Gel_Blotting",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 13,
+  "heading": "Southern Blot",
+  "source": "Southern and the finished product is called a \"Southern blot\".",
+  "claim": null,
+  "kind": "other",
+  "bin": "not_claim",
+  "missing_construct": null,
+  "entities": [],
+  "relation": null,
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-11.8-s14-1",
+  "page": "11.8",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.08%3A_Gel_Blotting",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 14,
+  "heading": "Southern Blot",
+  "source": "The same basic procedure can also be used to separate and visualize RNA molecules and protein molecules.",
+  "claim": "The basic blotting procedure can be used to separate and visualize RNA molecules.",
+  "kind": "procedural",
+  "bin": "missing_construct",
+  "missing_construct": "used_for",
+  "entities": [
+   {
+    "text": "gel blotting",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "RNA",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "visualizes",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-11.8-s14-2",
+  "page": "11.8",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.08%3A_Gel_Blotting",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 14,
+  "heading": "Southern Blot",
+  "source": "The same basic procedure can also be used to separate and visualize RNA molecules and protein molecules.",
+  "claim": "The basic blotting procedure can be used to separate and visualize protein molecules.",
+  "kind": "procedural",
+  "bin": "missing_construct",
+  "missing_construct": "used_for",
+  "entities": [
+   {
+    "text": "gel blotting",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "protein",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "visualizes",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-11.8-s15-1",
+  "page": "11.8",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.08%3A_Gel_Blotting",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 15,
+  "heading": "Southern Blot",
+  "source": "As a humorous extension of the term \"Southern blot\", these have been dubbed \"Northern\" and \"Western\" blots, respectively (Table \\(\\PageIndex{1}\\)).",
+  "claim": "A Northern blot is a blot used to separate and visualize RNA molecules.",
+  "kind": "definitional",
+  "bin": "missing_construct",
+  "missing_construct": "is_a",
+  "entities": [
+   {
+    "text": "Northern blot",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "RNA",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "is_a",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-11.8-s15-2",
+  "page": "11.8",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.08%3A_Gel_Blotting",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 15,
+  "heading": "Southern Blot",
+  "source": "As a humorous extension of the term \"Southern blot\", these have been dubbed \"Northern\" and \"Western\" blots, respectively (Table \\(\\PageIndex{1}\\)).",
+  "claim": "A Western blot is a blot used to separate and visualize protein molecules.",
+  "kind": "definitional",
+  "bin": "missing_construct",
+  "missing_construct": "is_a",
+  "entities": [
+   {
+    "text": "Western blot",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "protein",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "is_a",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ }
+]
