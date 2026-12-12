@@ -171,7 +171,8 @@ def test_cache_makes_a_rerun_free(tmp_path: pathlib.Path, links_file: pathlib.Pa
     web = FakeWeb()
     cache = le.Cache(tmp_path / "cache")
     s, c = FakeModel("searcher", searcher_answer), FakeModel("checker", checker_answer)
-    cs, cc = le.CachedModel(s, cache), le.CachedModel(c, cache)
+    calls = le.model_calls(cache.root, run=lambda m, sy, p, sc: {"s": s, "c": c}[m](sy, p, sc))
+    cs, cc = le.CachedModel("s", calls), le.CachedModel("c", calls)
     first = le.cmd_run(args(tmp_path, links_file), cs, cc, le.EuropePMC(cache, web))
     n_web, n_s, n_c = len(web.calls), len(s.calls), len(c.calls)
     second = le.cmd_run(args(tmp_path, links_file), cs, cc, le.EuropePMC(cache, web))
@@ -328,3 +329,92 @@ def test_a_rejection_counts_before_the_seed_decision(tmp_path: pathlib.Path) -> 
     summary = le.cmd_run(args(tmp_path, _seeded_links(tmp_path, ["111", "333"]), rejected=str(rej)), s, c,
                          le.EuropePMC(le.Cache(tmp_path / "cache"), web))  # fmt: skip
     assert summary["links"][0]["settled_by_seeds"] is False
+
+
+# ---------------------------------------------------------------------------
+# C13b: the pending route (subagents answer the model calls)
+# ---------------------------------------------------------------------------
+
+
+def _agents_answer(pending: pathlib.Path, tmp: pathlib.Path) -> int:
+    """Stand-in for the subagents: answer every pending call with the fakes' answers, then `fill` per model."""
+    from biolean import model_calls as mc
+
+    calls = json.loads(pending.read_text())
+    for m in {c["model"] for c in calls}:
+        answer = searcher_answer if m == "s" else checker_answer
+        ans = tmp / f"answers-{m}.json"
+        ans.write_text(json.dumps([{"key": c["key"], "answer": answer(c["system"], c["prompt"])}
+                                   for c in calls if c["model"] == m]))  # fmt: skip
+        mc.fill(pending, ans, m)
+    return len(calls)
+
+
+def test_old_cache_entries_still_answer(tmp_path: pathlib.Path) -> None:
+    """Replies cached before C13b (by `Cache.put` under `[name, CACHE_VERSION, system, prompt, schema]`, field
+    "output") are found by the new route, and new replies are written the same way."""
+    cache = le.Cache(tmp_path)
+    key = le._key(["haiku", le.CACHE_VERSION, "sys", "prompt", le.CHECK_SCHEMA])
+    cache.put("model", key, {"output": {"x": 1}, "cost": 0.02, "model": "claude-haiku"})
+    calls = le.model_calls(tmp_path, run=lambda *_: pytest.fail("cached call ran"))
+    r = le.CachedModel("haiku", calls)("sys", "prompt", le.CHECK_SCHEMA)
+    assert (r.output, r.cost, r.model) == ({"x": 1}, 0.02, "claude-haiku")
+    new = le.model_calls(tmp_path, run=lambda *_: le.Reply({"y": 2}, 0.03, "m"))
+    le.CachedModel("opus", new)("sys", "p2", le.QUERY_SCHEMA)
+    assert cache.get("model", le._key(["opus", le.CACHE_VERSION, "sys", "p2", le.QUERY_SCHEMA]))["output"] == {"y": 2}
+
+
+def test_pending_run_takes_three_rounds_and_matches_a_direct_run(tmp_path: pathlib.Path) -> None:
+    """A seeded link short of the bar (seed extraction, seed check, search, extraction, check) through the pending
+    route: three rounds of answers, no marks for the link while it waits, its earlier rows kept, then the same
+    marks as a direct run, and a fourth run with nothing pending."""
+    links = _seeded_links(tmp_path, ["111"])
+    direct = le.cmd_run(args(tmp_path, links, out=str(tmp_path / "direct"), lean=None, cache=str(tmp_path / "c0")),
+                        FakeModel("s", searcher_answer), FakeModel("c", checker_answer),
+                        le.EuropePMC(le.Cache(tmp_path / "c0"), FakeWeb()))  # fmt: skip
+    out, pend = tmp_path / "out", tmp_path / "pending.json"
+    out.mkdir()
+    earlier = {c: "" for c in le.MARK_COLUMNS} | {"id": "X1-01", "link": "X1", "pmid": "1", "sound": "no"}
+    le.write_marks(out / "marks.tsv", [earlier])
+    a = args(tmp_path, links, lean=None, pending=str(pend))
+    rounds = []
+    for _ in range(4):
+        # the script's own models (no fakes): in pending mode an uncached call is recorded, never run
+        summary = le.cmd_run(a, epmc=le.EuropePMC(le.Cache(tmp_path / "cache"), FakeWeb()))
+        rounds.append(summary["calls_pending"])
+        if not summary["calls_pending"]:
+            break
+        assert summary["links_pending"] == 1 and summary["links"] == [{"link": "X1", "pending": True,
+                                                                       "earlier_rows_kept": 1}]  # fmt: skip
+        assert le.read_tsv(out / "marks.tsv") == [earlier]
+        _agents_answer(pend, tmp_path)
+    assert len(rounds) == 4 and rounds[-1] == 0 and json.loads(pend.read_text()) == []
+    assert rounds[0] == 2  # seed extraction and the search queries, asked side by side
+    assert summary["links_pending"] == 0 and summary["cost_total_usd"] == 0
+    ours, ref = le.read_tsv(out / "marks.tsv"), le.read_tsv(tmp_path / "direct" / "marks.tsv")
+    keep = [c for c in le.MARK_COLUMNS if c not in ("searcher_model", "checker_model", "checker_cost_usd")]
+    assert [{k: r[k] for k in keep} for r in ours] == [{k: r[k] for k in keep} for r in ref]
+    assert {r["checker_model"] for r in ours if r["checker_model"]} == {"c (agent)"}
+    assert summary["links"][0]["papers_with_sound_support"] == direct["links"][0]["papers_with_sound_support"]
+
+
+def test_pending_check_mode(tmp_path: pathlib.Path, links_file: pathlib.Path) -> None:
+    known = tmp_path / "known.tsv"
+    known.write_text("link\tpmid\tquote\tstance\nX1\t222\tLysosomal failure did not change synuclein aggregation in "
+                     "mice.\toppose\n")  # fmt: skip
+    pend = tmp_path / "pending.json"
+    a = args(tmp_path, links_file, quotes=str(known), lean=None, pending=str(pend))
+    first = le.cmd_check(a, epmc=le.EuropePMC(le.Cache(tmp_path / "cache"), FakeWeb()))
+    assert (first["links_pending"], first["calls_pending"]) == (1, 1)
+    assert le.read_tsv(tmp_path / "out" / "marks.tsv") == []
+    _agents_answer(pend, tmp_path)
+    second = le.cmd_check(a, epmc=le.EuropePMC(le.Cache(tmp_path / "cache"), FakeWeb()))
+    assert (second["links_pending"], second["calls_pending"]) == (0, 0)
+    [row] = le.read_tsv(tmp_path / "out" / "marks.tsv")
+    assert (row["mark"], row["sound"], row["checker_model"]) == ("refutes", "yes", "c (agent)")
+
+
+def test_pending_needs_the_cache(tmp_path: pathlib.Path, links_file: pathlib.Path) -> None:
+    with pytest.raises(SystemExit, match="needs the cache"):
+        le.cmd_run(args(tmp_path, links_file, no_cache=True, pending=str(tmp_path / "p.json")),
+                   epmc=le.EuropePMC(le.Cache(None), FakeWeb()))
