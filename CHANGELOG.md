@@ -6,8 +6,9 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
 
 At 20,000 synthetic statements shaped like the Reactome probe, one Lean module took 57.53 s
 and peaked at 4.80 GiB. Four 5,000-statement modules and an umbrella took 61.35 s and peaked at
-3.61 GiB. Use that sharded layout for G2.8 and keep each module's checks local.
-`docs/c1-scale-test.md` records the run and how to reproduce it.
+3.61 GiB. Use that sharded layout for G2.8 and keep each module's checks local. At 100,000
+statements, one module took 314.65 s at 11.58 GiB and 2,000-statement modules took 403.53 s at
+3.37 GiB. See `docs/c1-scale-test.md` for the results and commands.
 
 ## 2026-12-12 (G2.12: papers for the cells from CL's own definitions)
 
