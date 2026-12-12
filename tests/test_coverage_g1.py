@@ -310,8 +310,8 @@ def test_a_new_candidate_may_only_join_a_selection(monkeypatch: pytest.MonkeyPat
     _, kept, new = select_claims.plan(row, saved[ROW])
     assert new == ["test-related"]
     out = tmp_path / "selected.tsv"
-    monkeypatch.setattr(judge, "board_wording", lambda: (set(), set()))
-    monkeypatch.setattr(judge, "redact", lambda text: text)
+    monkeypatch.setattr(select_claims.judge, "board_wording", lambda: (set(), set()))  # the module it imported
+    monkeypatch.setattr(select_claims.judge, "redact", lambda text: text)
     with out.open("w", encoding="utf-8") as f:
         f.write("\t".join(select_claims.COLUMNS) + "\n" + "\t".join(saved[ROW][c] for c in select_claims.COLUMNS) + "\n")
     first_only = lambda model, r, c: ([c[0]] + [x for x in c if x == "test-related"], "test", 0.0, "fake")  # noqa: E731
