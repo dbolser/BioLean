@@ -21,11 +21,21 @@ Models run through the `claude` CLI (`claude -p`, no tools), which reports the c
 Any object with the `Model` call signature can stand in (the tests use fakes). Europe PMC responses
 and model replies are cached on disk, so a rerun costs nothing and gives the same marks.
 
+When the CLI cannot run, `run` and `check` take `--pending FILE`: uncached model calls go to FILE
+instead (biolean/model_calls.py: `split` it for subagents, `fill` their answers, rerun). A link
+whose calls wait writes no marks row (its rows from an earlier marks.tsv are kept) and the summary
+counts it in `links_waiting`. The stages depend on each other (queries, then extraction of the
+papers they find, then the checker on the quotes found), so a run needs up to three rounds of
+answers per link, five when it has seed papers that leave it short of the bar.
+
 Usage:
     uv run python scripts/evidence/link_evidence.py run --links data/evidence/parkinsons_links.json \\
         --out data/evidence/parkinsons --lean BioLean/Stress/Parkinsons/Searched.lean
     uv run python scripts/evidence/link_evidence.py check --links data/evidence/parkinsons_links.json \\
         --quotes data/stress/12/chain/marks.tsv --out data/evidence/parkinsons-known
+    uv run python scripts/evidence/link_evidence.py run --links ... --out ... --pending /tmp/pending.json
+    uv run python -m biolean.model_calls split /tmp/pending.json /tmp/batches   # then subagents, then:
+    uv run python -m biolean.model_calls fill /tmp/pending.json ANSWERS --model sonnet   # rerun until 0 pending
     uv run python scripts/evidence/link_evidence.py compare --known data/stress/12/chain/marks.tsv \\
         --ours data/evidence/parkinsons-known/marks.tsv
 """
@@ -52,7 +62,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Callable, Protocol
 
-from biolean.model_calls import Reply, claude_cli
+from biolean.model_calls import ModelCalls, Pending, Reply, claude_cli
 
 ROOT = Path(__file__).resolve().parents[2]
 EPMC = "https://www.ebi.ac.uk/europepmc/webservices/rest"
@@ -132,16 +142,20 @@ class Cache:
     def __init__(self, root: Path | None):
         self.root = root
 
+    def path(self, ns: str, key: str) -> Path:
+        assert self.root is not None
+        return self.root / ns / key[:2] / f"{key}.json"
+
     def get(self, ns: str, key: str) -> Any | None:
         if self.root is None:
             return None
-        p = self.root / ns / key[:2] / f"{key}.json"
+        p = self.path(ns, key)
         return json.loads(p.read_text(encoding="utf-8")) if p.exists() else None
 
     def put(self, ns: str, key: str, value: Any) -> None:
         if self.root is None:
             return
-        p = self.root / ns / key[:2] / f"{key}.json"
+        p = self.path(ns, key)
         p.parent.mkdir(parents=True, exist_ok=True)
         tmp = p.with_suffix(f".{os.getpid()}.{threading.get_ident()}.tmp")  # one per writer
         tmp.write_text(json.dumps(value, ensure_ascii=False), encoding="utf-8")
@@ -224,20 +238,27 @@ class ClaudeCLI:
         return claude_cli(self.name, system, prompt, schema, self.timeout)
 
 
-class CachedModel:
-    """Wraps a model; a repeated (model, system, prompt, schema) is answered from disk at its first cost."""
+def model_calls(cache: Cache) -> ModelCalls | None:
+    """The shared cached-call helper on this script's own cache layout: file `model/<key[:2]>/<key>.json`, key the
+    hash of [model, CACHE_VERSION, system, prompt, schema], answer in field "output". None without a cache."""
+    if cache.root is None:
+        return None
+    return ModelCalls(cache.root, CACHE_VERSION, field="output",
+                      locate=lambda m, s, p, sc: cache.path("model", _key([m, CACHE_VERSION, s, p, sc])))  # fmt: skip
 
-    def __init__(self, inner: Model, cache: Cache):
-        self.inner, self.cache, self.name = inner, cache, inner.name
+
+class CachedModel:
+    """Wraps a model; a repeated (model, system, prompt, schema) is answered from disk at its first cost. Models that
+    share `calls` share one pending list: in pending mode an uncached call is recorded and raises `Pending`."""
+
+    def __init__(self, inner: Model, cache: Cache, calls: ModelCalls | None = None):
+        self.inner, self.name = inner, inner.name
+        self.calls = calls or model_calls(cache)
 
     def __call__(self, system: str, prompt: str, schema: dict[str, Any]) -> Reply:
-        key = _key([self.name, CACHE_VERSION, system, prompt, schema])
-        hit = self.cache.get("model", key)
-        if hit is not None:
-            return Reply(hit["output"], hit["cost"], hit["model"])
-        r = self.inner(system, prompt, schema)
-        self.cache.put("model", key, {"output": r.output, "cost": r.cost, "model": r.model})
-        return r
+        if self.calls is None:
+            return self.inner(system, prompt, schema)
+        return self.calls(self.name, system, prompt, schema, run=lambda _m, s, p, sc: self.inner(s, p, sc))
 
 
 # ---------------------------------------------------------------------------
@@ -503,14 +524,21 @@ def search_papers(link: Link, searcher: Model, epmc: EuropePMC, costs: Costs, *,
 def extract_quotes(link: Link, papers: list[Paper], searcher: Model, costs: Costs, batch: int) -> list[Candidate]:
     out: list[Candidate] = []
     by_pmid = {p.pmid: p for p in papers}
+    waiting = None
     for i in range(0, len(papers), batch):
         chunk = papers[i : i + batch]
-        r = searcher(EXTRACT_SYSTEM, extract_prompt(link, chunk), EXTRACT_SCHEMA)
+        try:
+            r = searcher(EXTRACT_SYSTEM, extract_prompt(link, chunk), EXTRACT_SCHEMA)
+        except Pending as e:  # record every batch's call in this round, then wait
+            waiting = e
+            continue
         costs.searcher += r.cost
         for q in r.output["quotes"]:
             pmid = str(q["pmid"]).strip()
             if pmid in by_pmid and q["quote"].strip():
                 out.append(Candidate(link.id, pmid, " ".join(q["quote"].split()), q["stance"]))
+    if waiting is not None:
+        raise waiting
     return out
 
 
@@ -542,8 +570,13 @@ def check_quote(link: Link, paper: Paper | None, cand: Candidate, checker: Model
 
 def check_all(link: Link, papers: dict[str, Paper], cands: list[Candidate], checker: Model,
               workers: int) -> list[dict[str, str]]:  # fmt: skip
+    """Every quote is checked (or its call recorded) before a pending call raises `Pending`."""
     with ThreadPoolExecutor(max_workers=max(1, workers)) as ex:
-        return list(ex.map(lambda c: check_quote(link, papers.get(c.pmid), c, checker), cands))
+        futures = [ex.submit(check_quote, link, papers.get(c.pmid), c, checker) for c in cands]
+    waiting = [f.exception() for f in futures if isinstance(f.exception(), Pending)]
+    if waiting:
+        raise waiting[0]
+    return [f.result() for f in futures]
 
 
 def dedupe(cands: list[Candidate]) -> list[Candidate]:
@@ -753,7 +786,40 @@ def compare(known: list[dict[str, str]], ours: list[dict[str, str]], links: list
 
 
 def make_models(a: argparse.Namespace, cache: Cache) -> tuple[Model, Model]:
-    return CachedModel(ClaudeCLI(a.searcher_model), cache), CachedModel(ClaudeCLI(a.checker_model), cache)
+    calls = model_calls(cache)  # one pending list for both models
+    return (CachedModel(ClaudeCLI(a.searcher_model), cache, calls),
+            CachedModel(ClaudeCLI(a.checker_model), cache, calls))  # fmt: skip
+
+
+def start_pending(a: argparse.Namespace, *models: Model) -> ModelCalls | None:
+    """With `--pending`, the models' shared call helper switched to pending mode; else None."""
+    if not getattr(a, "pending", None):
+        return None
+    calls = {getattr(m, "calls", None) for m in models}
+    if len(calls) != 1 or None in calls:
+        sys.exit("--pending needs the disk cache (not --no-cache) and cached models sharing one call helper")
+    [c] = calls
+    c.pending()
+    return c
+
+
+def earlier_rows(out: Path, waiting: set[str]) -> list[dict[str, str]]:
+    """The rows an earlier marks.tsv in `out` holds for links that now wait, so a pending round deletes nothing."""
+    p = out / "marks.tsv"
+    return [r for r in read_tsv(p) if r["link"] in waiting] if waiting and p.exists() else []
+
+
+def waiting_summary(link: Link, kept: list[dict[str, str]]) -> dict[str, Any]:
+    return {"link": link.id, "statement": f"{link.agent} {link.effect} {link.target}", "waiting": True,
+            "earlier_rows_kept": sum(r["link"] == link.id for r in kept)}  # fmt: skip
+
+
+def end_pending(a: argparse.Namespace, calls: ModelCalls | None, summary: dict[str, Any], waiting: list[str]) -> None:
+    summary["links_waiting"] = len(waiting)
+    if calls is not None:
+        n = calls.write_pending(Path(a.pending))
+        summary.update(pending_calls=n, pending_file=str(a.pending))
+        print(f"{len(waiting)} links wait on {n} model calls, written to {a.pending}", file=sys.stderr)
 
 
 def finish(out: Path, links: list[Link], rows: list[dict[str, str]], summary: dict[str, Any], lean_cfg: dict[str, Any],
@@ -761,9 +827,10 @@ def finish(out: Path, links: list[Link], rows: list[dict[str, str]], summary: di
     write_marks(out / "marks.tsv", rows)
     sound = sum(r["sound"] == "yes" for r in rows)
     total = summary["cost_searcher_usd"] + summary["cost_checker_usd"]
+    per_quote = sound and not summary.get("links_waiting")  # a waiting link's cost so far is not counted
     summary.update(sound_quotes=sound, cost_total_usd=round(total, 6),
-                   cost_per_sound_quote_usd=round(total / sound, 6) if sound else None,
-                   checker_cost_per_sound_quote_usd=round(summary["cost_checker_usd"] / sound, 6) if sound else None)  # fmt: skip
+                   cost_per_sound_quote_usd=round(total / sound, 6) if per_quote else None,
+                   checker_cost_per_sound_quote_usd=round(summary["cost_checker_usd"] / sound, 6) if per_quote else None)  # fmt: skip
     (out / "summary.json").write_text(json.dumps(summary, indent=1) + "\n", encoding="utf-8")
     if lean_path is not None:
         src = (out / "marks.tsv").resolve()
@@ -781,22 +848,35 @@ def cmd_run(a: argparse.Namespace, searcher: Model | None = None, checker: Model
         searcher, checker = make_models(a, cache)
     epmc = epmc or EuropePMC(cache)
     rejected = load_rejections(Path(a.rejected) if getattr(a, "rejected", None) else None)
+    calls = start_pending(a, searcher, checker)
     rows, per_link, c_s, c_c = [], [], 0.0, 0.0
-    def one(link: Link) -> tuple[list[dict[str, str]], Costs, int, dict[str, Any]]:
-        out = run_link(link, searcher, checker, epmc, a, rejected)
+    def one(link: Link) -> tuple[list[dict[str, str]], Costs, int, dict[str, Any]] | None:
+        try:
+            out = run_link(link, searcher, checker, epmc, a, rejected)
+        except Pending:
+            print(f"{link.id}: waits on model calls", file=sys.stderr)
+            return None
         print(f"{link.id}: {out[2]} papers, {len(out[0])} quotes, {sum(x['sound'] == 'yes' for x in out[0])} sound",
               file=sys.stderr)  # fmt: skip
         return out
 
     with ThreadPoolExecutor(max_workers=max(1, a.link_workers)) as ex:
         done = list(ex.map(one, links))  # links in parallel; results kept in the links file's order
-    for link, (r, costs, n, seed_info) in zip(links, done):
+    waiting = [k.id for k, d in zip(links, done) if d is None]
+    kept = earlier_rows(Path(a.out), set(waiting))
+    for link, d in zip(links, done):
+        if d is None:
+            rows += apply_rejections([r for r in kept if r["link"] == link.id], rejected)
+            per_link.append(waiting_summary(link, kept))
+            continue
+        r, costs, n, seed_info = d
         rows += r
         per_link.append(link_summary(link, r, costs, n) | (seed_info if link.seed_pmids else {}))
         c_s, c_c = c_s + costs.searcher, c_c + costs.checker
     summary = {"mode": "run", "prompt_version": PROMPT_VERSION, "searcher_model": searcher.name,
                "checker_model": checker.name, "links": per_link,
                "cost_searcher_usd": round(c_s, 6), "cost_checker_usd": round(c_c, 6)}  # fmt: skip
+    end_pending(a, calls, summary, waiting)
     finish(Path(a.out), links, rows, summary, lean_cfg, Path(a.lean) if a.lean else None)
     return summary
 
@@ -809,7 +889,8 @@ def cmd_check(a: argparse.Namespace, checker: Model | None = None, epmc: EuropeP
         checker = CachedModel(ClaudeCLI(a.checker_model), cache)
     epmc = epmc or EuropePMC(cache)
     given = [r for r in read_tsv(Path(a.quotes)) if r["link"] in {k.id for k in links}]
-    rows, per_link = [], []
+    calls = start_pending(a, checker)
+    rows, per_link, waiting = [], [], []
     for link in links:
         cands = [Candidate(link.id, r["pmid"], " ".join(r["quote"].split()),
                            r.get("stance") or r.get("proposed_stance", ""), r.get("id", ""))
@@ -824,13 +905,21 @@ def cmd_check(a: argparse.Namespace, checker: Model | None = None, epmc: EuropeP
                     xml = epmc.full_text(p.pmcid)  # try even when not flagged open access
                     p.full_text = full_text_paragraphs(xml) if xml else []
                 papers[pmid] = p
-        r = check_all(link, papers, cands, checker, a.workers)
+        try:
+            r = check_all(link, papers, cands, checker, a.workers)
+        except Pending:
+            waiting.append(link.id)
+            mine = earlier_rows(Path(a.out), {link.id})
+            rows += mine
+            per_link.append(waiting_summary(link, mine))
+            continue
         costs = Costs(checker=sum(float(x["checker_cost_usd"]) for x in r))
         rows += r
         per_link.append(link_summary(link, r, costs, None))
     summary = {"mode": "check", "prompt_version": PROMPT_VERSION, "checker_model": checker.name,
                "quotes_from": a.quotes, "links": per_link, "cost_searcher_usd": 0.0,
-               "cost_checker_usd": round(sum(x["cost_checker_usd"] for x in per_link), 6)}  # fmt: skip
+               "cost_checker_usd": round(sum(x.get("cost_checker_usd", 0.0) for x in per_link), 6)}  # fmt: skip
+    end_pending(a, calls, summary, waiting)
     finish(Path(a.out), links, rows, summary, lean_cfg, Path(a.lean) if a.lean else None)
     return summary
 
@@ -854,6 +943,8 @@ def parser() -> argparse.ArgumentParser:
         s.add_argument("--workers", type=int, default=4, help="checker calls in parallel")
         s.add_argument("--cache", default=str(DEFAULT_CACHE))
         s.add_argument("--no-cache", action="store_true")
+        s.add_argument("--pending", help="write uncached model calls to this file instead of running them "
+                                         "(biolean/model_calls.py); links that wait write no marks")  # fmt: skip
         if name == "run":
             s.add_argument("--searcher-model", default="sonnet", help="claude CLI model alias or id (default sonnet)")
             s.add_argument("--link-workers", type=int, default=1, help="links searched in parallel (default 1)")
