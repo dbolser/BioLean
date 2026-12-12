@@ -934,3 +934,4 @@ very_low	phenotype	BLN:very_low	very low
 gene_expression_regulation	process	GO:0010468	regulation of gene expression
 silent_mutation	process	BLN:silent_mutation	gene mutation that leaves the encoded amino acid unchanged
 cloning_host	cellType	BLN:cloning_host	host cell receiving a vector
+cellulose_synthesis	process	GO:0030244	cellulose biosynthetic process

@@ -652,6 +652,7 @@ def e_GO_0019068 : Entity .process := ⟨"GO:0019068", "virion assembly"⟩
 def e_GO_0019660 : Entity .process := ⟨"GO:0019660", "pyruvate fermentation"⟩
 def e_GO_0019685 : Entity .process := ⟨"GO:0019685", "photosynthesis, dark reaction"⟩
 def e_GO_0030154 : Entity .process := ⟨"GO:0030154", "cell differentiation"⟩
+def e_GO_0030244 : Entity .process := ⟨"GO:0030244", "cellulose biosynthetic process"⟩
 def e_GO_0031090 : Entity .component := ⟨"GO:0031090", "organelle membrane"⟩
 def e_GO_0032259 : Entity .process := ⟨"GO:0032259", "methylation"⟩
 def e_GO_0032502 : Entity .process := ⟨"GO:0032502", "developmental process"⟩
