@@ -5,8 +5,9 @@ Reads a links file whose links are a DisMech skeleton's (`data/evidence/<slug>_l
 search rendered for it (`scripts/evidence/link_evidence.py run --lean ...`). For each link to a symptom
 (a `p_` entity) that has a statement, it writes one derivation: the link chained onto the longest run of
 stated links that leads to its agent from a step nothing leads to (`viaProcess`, `viaPhenotype`,
-`viaActivity` or `viaAmount` by the kind of the step between). A link with no statement breaks the chain there, so the
-derivation starts at the first stated step. `scripts/coverage/g3.py` then counts the symptom, and every
+`viaActivity` or `viaAmount` by the kind of the step between). When several such roots reach the link (G3.12e: C3 gain of
+function and DGKE loss), it writes one derivation per root, so each root's steps join. A link with no statement breaks
+the chain there, so the derivation starts at the first stated step. `scripts/coverage/g3.py` then counts the symptom, and every
 step on the chain, once each link holds the bar's sound quotes.
 
     uv run python scripts/diseases/skeleton_chains.py data/evidence/X_links.json \\
@@ -28,7 +29,9 @@ def stated_names(statements: str) -> set[str]:
 
 
 def chains(links: list[dict], stated: set[str]) -> list[tuple[str, str]]:
-    """(name, derivation term) for each stated link to a symptom."""
+    """(name, derivation term) for each stated link to a symptom, one per root that reaches it.
+
+    With several roots the name carries the root (`<link>_from_<root>`), so each cause has its own chain."""
     edges = []  # (agent, target, kind, statement name)
     for link in links:
         m = CLAIM.match(link["lean"]["claim"])
@@ -49,21 +52,25 @@ def chains(links: list[dict], stated: set[str]) -> list[tuple[str, str]]:
             raise SystemExit(f"{name}: no chaining rule through a step of kind {kind_of[mid]}")
         return f"{VIA[kind_of[mid]]} ({before}) (lit {name})"
 
-    def term(agent: str, seen: frozenset[str]) -> tuple[int, str | None]:
-        """Longest stated derivation ending at `agent` (length, term), or (0, None)."""
-        best: tuple[int, str | None] = (0, None)
+    def roots(agent: str, seen: frozenset[str]) -> dict[str, tuple[int, str | None]]:
+        """For each root (a step no stated link leads into) that reaches `agent`, the longest stated
+        derivation from it ending at `agent` (length, term); `agent` itself when nothing leads in."""
+        best: dict[str, tuple[int, str | None]] = {}
         for a, _, _, name in into.get(agent, []):
             if a in seen:
                 continue
-            n, before = term(a, seen | {a})
-            if n + 1 > best[0]:
-                best = (n + 1, via(a, before, name))
-        return best
+            for root, (n, before) in roots(a, seen | {a}).items():
+                if root not in best or n + 1 > best[root][0]:
+                    best[root] = (n + 1, via(a, before, name))
+        return best or {agent: (0, None)}
 
     out = []
     for a, t, _, name in edges:
         if name in stated and t.startswith("p_"):
-            out.append((name, via(a, term(a, frozenset({a}))[1], name)))
+            found = roots(a, frozenset({a}))
+            for root, (_, before) in found.items():
+                suffix = f"_from_{root}" if len(found) > 1 else ""
+                out.append((name + suffix, via(a, before, name)))
     return out
 
 
@@ -74,7 +81,7 @@ def render(links_path: Path, statements_path: Path) -> str:
     ns = data["lean"]["namespace"]
     lines = [f"import {module}", "",
              f"/-! Rendered by `scripts/diseases/skeleton_chains.py` from `{links_path}`. Do not edit by hand.",
-             "One derivation per stated link to a symptom, chained from the first stated step that leads to it. -/",
+             "One derivation per stated link to a symptom and per first stated step (root) that leads to it. -/",
              "", f"namespace {ns}", "open Derivation", ""]
     for name, t in chains(data["links"], stated_names(stmt_text)):
         lines.append(f"def chain_{name} := {t}")
