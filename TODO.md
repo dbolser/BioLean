@@ -41,7 +41,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 ## In progress
 
 - **C8** Build queue bottleneck. Opus 5.5, delegated worktree, started 2026-12-12 02:52 UTC. Note: GitHub has no Lean build check today (only bot reviews), so "leave the full build to CI" needs a CI job first.
-- **C9** Full build of main after PRs 19 to 21. Opus 5.5, delegated worktree, started 2026-12-12 04:1x UTC.
 - **G2.9** Inborn errors of immunity as rows. Opus 5.5, delegated worktree, started 2026-12-12 04:1x UTC.
 - **G2.6** Reactome probe. Fable 5.2, delegated worktree, started 2026-12-12 04:1x UTC.
 - **G1.10** Kimball extractor and 30-claim sample. Opus 5.5, delegated worktree, started 2026-12-12 05:xx UTC.
@@ -58,6 +57,7 @@ Days 1 to 3:
   on this machine's one build lock, two of them for full builds. A CI job that runs the full
   `lake build` (with a Mathlib cache) on every PR would let agents build only the modules they touch
   locally. Check runner memory against the 12 GB Stress/Attack2 modules first; coordinate with C8.
+  C9 found main broken by a review-fix commit that no one built (PR 24): this job would have caught it.
 - **G2.10 Papers for the cells from CL's own definitions** (code, small; coordinator rule 4 check,
   2026-12-12). G2.2 found the cells share is at most 64 of 576 because CL axioms cite no papers. But CL
   term definitions often carry `PMID:` xrefs in `def:` lines of `cl.obo`. Count how many of the 576
@@ -215,6 +215,11 @@ Any time:
 
 ## Done (last 7 days)
 
+- 2026-12-12 pull request 24 (C9, Opus 5.5): main builds after PRs 19 to 21. **Main was broken**: PR 21's
+  review-fix commit left two doc comments in a row in `BioLean/Lib/Immune/Cells.lean` (generator and file
+  fixed). After the fix, at ac5110e: `lake build` 3,237 jobs, `lake build Diseases` 3,171 jobs, `uv run pytest`
+  195 passed, 2 skipped. Modules unchanged since the main checkout's last build were replayed (lake checks
+  input hashes), so the default build took seconds once it got the lock. PR 19 and PR 20 built cleanly.
 - 2026-12-12 G1.15 (Fable 5.2, docs only): **use Kimball's *Biology*** (CC BY 3.0, one author, not
   OpenStax, no AI clause on its own site or on LibreTexts); by page titles 31 of 39 AQA topics in full, 8
   in part. OpenStax's notice dates from between 9 December 2023 and 24 February 2024 and its licence
