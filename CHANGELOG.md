@@ -2,6 +2,16 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-12 (G2.12: papers for the cells from CL's own definitions)
+
+CL axioms cite no papers, but CL's text definitions do: 358 of the 576 G2 immune cells have a `def:` line
+citing at least one PubMed id (329 distinct papers; 218 cite none, mostly GOC curator ids and textbooks by
+ISBN). `scripts/immunology/import_cl.py` now adds each paper to every statement of its cell in
+`BioLean.Lib.Immune.Cells` (ECO:0000304, kind `review`). **Cells share: 52 of 576 (9.0 percent)** with
+lineage, a marker and a function, each with a paper; the upper bound from CL axioms alone was 64. Functions
+are the limit: 87 of the 358 cells with a paper have one. Not checked: that a definition's paper supports
+each statement it is now attached to (task G2.7).
+
 ## 2026-12-12 (G2.9b: steps for the inborn errors without one)
 
 - **Inborn-errors share: 314 of 559 (56.2 percent)**, up from 176 (31.5 percent). A gene with no experimental immune

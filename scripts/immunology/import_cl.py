@@ -12,6 +12,12 @@ An axiom counts whether CL states it as a `relationship` (subclass axiom) or as 
 equivalence axiom (`intersection_of`): a defining condition is also a necessary one. Each statement keeps its
 source, the CL term and release, as one evidence item with ECO:0000305; the C4 table gives its kind (`curatedDb`).
 
+Papers (task G2.12): CL axioms cite none, but a term's text definition (`def:` line) often cites papers as `PMID:`
+xrefs. Each such paper is added to every statement of that cell as a second kind of evidence item, ECO:0000304 (author
+statement supported by traceable reference used in manual assertion, as GO maps TAS); its note says the paper is cited
+by the definition and has not been checked against the statement (that check belongs to task G2.7). PMID years are
+pinned in data/immunology/cells_pmid_years.tsv (fetched once from PubMed by import_go.years; `--check` is offline).
+
 Other CL relations on these cells (part_of, has_part, in_taxon, output_of, participates_in, ...) are not imported;
 the script prints how many were left out. Source: the full cl.obo of the pinned release (cl-basic.obo, which
 build_lists.py uses, drops the marker axioms). Standard library only.
@@ -24,17 +30,20 @@ import argparse, collections, csv, hashlib, io, os, pathlib, re, sys, tempfile
 ROOT = pathlib.Path(__file__).parents[2]
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 import build_lists as bl  # noqa: E402
+import import_go  # noqa: E402
 sys.path.insert(0, str(ROOT))
 from biolean.evidence import lookup  # noqa: E402
 
 # A CL axiom is a curator's assertion with no evidence code of its own; ECO's nearest term, through the C4 table.
 ECO = 'ECO:0000305'  # curator inference used in manual assertion
+DEF_ECO = 'ECO:0000304'  # a paper a curator cites for a statement (TAS)
 
 CL_URL = f'https://github.com/obophenotype/cell-ontology/releases/download/{bl.CL_RELEASE}/cl.obo'
 CL_SHA256 = 'f6c5911182da822693ac55e5cc3ca240301ac93e9a0b2494e87909705c852941'
 RELEASE = 'releases/2026-11-13'
 CELLS = ROOT / 'data' / 'immunology' / 'cells.tsv'
 OUT_TSV = ROOT / 'data' / 'immunology' / 'cells_stated.tsv'
+YEARS = ROOT / 'data' / 'immunology' / 'cells_pmid_years.tsv'
 OUT_LEAN = ROOT / 'BioLean' / 'Lib' / 'Immune'
 
 # CL relation -> (group, Lean helper stem, English, negated?)
@@ -117,6 +126,17 @@ def axioms(cid, terms):
     return [(r, o, how) for (r, o), how in seen.items()]
 
 
+def def_pmids(stanza):
+    """The PMIDs a term's text definition cites (`def: "..." [xref, ...]`), in CL's order, without repeats."""
+    for tag, val in stanza['lines']:
+        if tag != 'def': continue
+        m = re.fullmatch(r'"(?:[^"\\]|\\.)*"\s*\[(.*?)\]\s*(\{.*\})?', val)
+        if not m: sys.exit(f'cannot parse def: {val}')
+        refs = [x.strip() for x in m[1].split(',')]
+        return list(dict.fromkeys(int(x[5:]) for x in refs if x.startswith('PMID:')))
+    return []
+
+
 def lean_name(curie): return re.sub(r'\W', '_', curie)
 
 
@@ -143,7 +163,8 @@ def build(path):
             facts[cid][group].append((r, o, how, stem + HELPERS[(stem, k)], neg))
     for f in facts.values():
         for g in GROUPS: f[g].sort(key=lambda x: (list(RELS).index(x[0]), x[1]))
-    return terms, cells, facts, entities, left_out
+    papers = {cid: def_pmids(terms[cid]) for cid in cells}
+    return terms, cells, facts, entities, left_out, papers
 
 
 HEADER = '''/-! # Cell Ontology immune cells: {what}
@@ -166,8 +187,8 @@ def emit_entities(terms, entities, sha):
     return out.getvalue()
 
 
-def emit_cells(terms, cells, facts, sha, counts):
-    n, ev = len(cells), lookup(ECO)
+def emit_cells(terms, cells, facts, sha, counts, papers, years):
+    n, ev, dev = len(cells), lookup(ECO), lookup(DEF_ECO)
     out = io.StringIO()
     out.write('import BioLean.Lib.Immune.CellEntities\n\n')
     out.write(HEADER.format(what='lineage, markers and functions', release=RELEASE, sha=sha[:12], doc=f'''
@@ -176,14 +197,20 @@ lineage (is_a, develops_from), markers (plasma membrane parts, present, absent, 
 functions (capable_of). `lacks_plasma_membrane_part` is CL's shortcut for a negation and is stated as
 `notRel has_plasma_membrane_part`. Each statement has one evidence item, kind `curatedDb`, whose note names the CL
 term, how CL states it (`How`: a subclass axiom, part of the term's equivalence axiom, or an edge CL's reasoner
-inferred from its curated axioms) and the release. No item carries a paper id.
+inferred from its curated axioms) and the release. That item carries no paper id.
+
+Papers (task G2.12): when the cell's CL text definition cites papers (`PMID:` xrefs on its `def:` line), `Cell.cite`
+adds each to every statement of the cell, as a second evidence item: {DEF_ECO}, {dev.eco_label}.
+The paper is cited for the definition as a whole; that it supports each statement has not been checked (task G2.7).
 
 The relation and kinds of each statement are fixed by its helper, so `Rel.accepts` is decided once per helper,
 not once per statement: that keeps this file quick to build.
 
 Stated, by CL axioms only: {counts["lineage"]} of {n} cells with their lineage; {counts["markers"]} with a marker,
 {counts["functions"]} with a function, {counts["all"]} with all three. The plan's G2 cells layer counts a cell when all
-three are stated, each with a paper id or checked quote (`docs/plan-2026-12-goals.md` 2.3): not yet measured.'''))
+three are stated, each with a paper id or checked quote (`docs/plan-2026-12-goals.md` 2.3).
+{counts["paper"]} of {n} cells have a definition citing a paper; with all three and a paper, the G2 cells share:
+{counts["all_paper"]} of {n} (`with_all_paper`).'''))
     out.write('''
 namespace BioLean.Immune.CL
 open BioLean
@@ -208,6 +235,11 @@ def src (cell : Entity .cellType) (h : How) : Evidence :=
 
 def stmt (cell : Entity .cellType) (h : How) (c : Claim) : Statement :=
   { id := s!"CL:{c}", text := toString c, claim := c, evidence := [src cell h] }
+
+/-- A paper the CL text definition of a cell cites. ''' + f'{DEF_ECO} gives the kind:\n{dev.eco_label}.' + ''' -/
+def defPaper (cell : Entity .cellType) (pmid year : Nat) : Evidence :=
+  { pmid, year, kind := .''' + dev.kind + ''', eco := some "''' + DEF_ECO + '''",
+    note := s!"cited by the CL definition of {cell.curie}, {release}; not checked against this statement" }
 
 def hasPMPart : Rel := ⟨.ro, 2104, false⟩
 def hasPMHigh : Rel := ⟨.ro, 15015, false⟩
@@ -237,10 +269,21 @@ structure Cell where
   markers : List Statement
   functions : List Statement
 
+/-- Add the papers (PMID, year) the cell's CL definition cites to every statement of the cell. -/
+def Cell.cite (papers : List (Nat × Nat)) (c : Cell) : Cell :=
+  let add (s : Statement) : Statement := { s with evidence := s.evidence ++ papers.map fun (p, y) => defPaper c.cell p y }
+  { c with lineage := c.lineage.map add, markers := c.markers.map add, functions := c.functions.map add }
+
+def hasPaper (l : List Statement) : Bool := l.any (·.evidence.any (·.pmid != 0))
+
+/-- The G2 bar for a cell: lineage, a marker and a function, each with a paper. -/
+def Cell.withPaper (c : Cell) : Bool := hasPaper c.lineage && hasPaper c.markers && hasPaper c.functions
+
 ''')
     for cid in cells:
         c = lean_name(cid)
-        out.write(f'/-- {terms[cid]["name"]} -/\ndef cell_{c} : Cell := ⟨{c},\n')
+        cite = f'Cell.cite [{", ".join(f"({p}, {years[p]})" for p in papers[cid])}] ' if papers[cid] else ''
+        out.write(f'/-- {terms[cid]["name"]} -/\ndef cell_{c} : Cell := {cite}⟨{c},\n')
         for i, g in enumerate(GROUPS):
             items = [f'{"no" + h[0].upper() + h[1:] if neg else h} {"." + how} {c} '
                      f'{lean_name(o)}' for r, o, how, h, neg in facts[cid][g]]
@@ -257,6 +300,8 @@ theorem with_markers : (cells.filter (!·.markers.isEmpty)).length = {counts["ma
 theorem with_functions : (cells.filter (!·.functions.isEmpty)).length = {counts["functions"]} := by decide +kernel
 theorem with_all : (cells.filter fun c => !c.lineage.isEmpty && !c.markers.isEmpty && !c.functions.isEmpty).length =
     {counts["all"]} := by decide +kernel
+theorem with_paper : (cells.filter (hasPaper ·.lineage)).length = {counts["paper"]} := by decide +kernel
+theorem with_all_paper : (cells.filter Cell.withPaper).length = {counts["all_paper"]} := by decide +kernel
 
 end BioLean.Immune.CL
 ''')
@@ -269,17 +314,24 @@ def main():
     check = ap.parse_args().check
     path = fetch()
     sha = bl.sha256(path)
-    terms, cells, facts, entities, left_out = build(path)
+    terms, cells, facts, entities, left_out, papers = build(path)
     has = {g: {c for c in cells if facts[c][g]} for g in GROUPS}
     counts = {g: len(has[g]) for g in GROUPS}
-    counts['all'] = len(has['lineage'] & has['markers'] & has['functions'])
+    all3 = has['lineage'] & has['markers'] & has['functions']
+    counts['all'] = len(all3)
+    # as `hasPaper` and `Cell.withPaper` in Lean: every statement of a cell carries its definition's papers
+    counts['paper'] = sum(1 for c in has['lineage'] if papers[c])
+    counts['all_paper'] = sum(1 for c in all3 if papers[c])
+    pmids = sorted({p for ps in papers.values() for p in ps})
+    years = import_go.years(pmids, check, YEARS)
     stmts = collections.Counter((g, r) for c in cells for g in GROUPS for r, *_ in facts[c][g])
     rows = io.StringIO()
     w = csv.writer(rows, delimiter='\t', lineterminator='\n')
-    w.writerow(['id', 'label', 'lineage', 'markers', 'functions'])
-    for c in cells: w.writerow([c, terms[c]['name']] + [len(facts[c][g]) for g in GROUPS])
+    w.writerow(['id', 'label', 'lineage', 'markers', 'functions', 'def_pmids'])
+    for c in cells: w.writerow([c, terms[c]['name']] + [len(facts[c][g]) for g in GROUPS] + ['|'.join(map(str, papers[c]))])
     files = {OUT_TSV: rows.getvalue(), OUT_LEAN / 'CellEntities.lean': emit_entities(terms, entities, sha),
-             OUT_LEAN / 'Cells.lean': emit_cells(terms, cells, facts, sha, counts)}
+             OUT_LEAN / 'Cells.lean': emit_cells(terms, cells, facts, sha, counts, papers, years),
+             YEARS: 'pmid\tyear\n' + ''.join(f'{p}\t{years[p]}\n' for p in pmids)}
     if check:
         stale = [str(p.relative_to(ROOT)) for p, s in files.items() if not p.exists() or p.read_text() != s]
         if stale: sys.exit(f'stale, re-run the script: {stale}')
@@ -293,8 +345,10 @@ def main():
     for g in ('markers', 'functions', 'all'):
         print(f'  also with {"markers, functions" if g == "all" else g}{" and lineage" if g == "all" else ""}: '
               f'{counts[g]} of {n}, {pct(counts[g])}')
-    print(f'G2 cells layer as the plan defines it (all three, each with a paper id or checked quote): not yet measured; '
-          f'the structural upper bound is {counts["all"]} of {n}, {pct(counts["all"])}')
+    print(f'With a paper the CL definition cites (G2.12): {counts["paper"]} of {n}, {pct(counts["paper"])}; '
+          f'{len(pmids)} distinct papers')
+    print(f'G2 cells share (lineage, markers and functions, each with a paper id): {counts["all_paper"]} of {n}, '
+          f'{pct(counts["all_paper"])}; the papers are not yet checked against the statements (G2.7)')
     print('statements by relation:', ', '.join(f'{RELS[r][2]} {k}' for (g, r), k in sorted(stmts.items())))
     print('left out:', ', '.join(f'{r} {k}' for r, k in left_out.most_common()))
 
