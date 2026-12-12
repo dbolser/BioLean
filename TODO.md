@@ -28,7 +28,8 @@ between agents. Keep each item to one or two lines with a pointer to where the d
    also links main's `.lake/packages` into a new worktree and turns on Lake's shared artifact cache,
    so a new worktree compiles only the modules its change touches (and what imports them); modules
    any checkout has built are hard-linked in. A change to a core file is still slow: editing
-   `Evidence.lean` recompiles 72 modules and held the lock 63 minutes; prove such changes once.
+   `Evidence.lean` recompiles 109 modules in 22 minutes (C11); prove such changes once. The program 11b
+   studies are not in the default build: `scripts/dev/lake.sh build Attack2` when you touch them or what they import.
 7. Findings go in `CHANGELOG.md`; direction in `ROADMAP.md`; code debt in `QUALITY.md`.
 
 ## Goals (Dan, 2026-12-11)
@@ -44,7 +45,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 0 of 100 small. Parkinson's lowest share 3.2 percent (symptoms, 4 of 124); steps 15.8, treatments 62.1, genes 73.3 percent |
 
 ## In progress
-
 
 ## Ready
 
@@ -63,19 +63,15 @@ Days 1 to 3:
   G2.9b (PR 30) left 59 rows whose gene has no experimental GO process. UniProt's reviewed entries carry "Function" and
   "Involvement in disease" notes with PMID evidence (ECO:0000269) for most IEI genes. Count how many of the
   59 step-less rows' genes have one; if many, import them as cited steps instead of curating by hand.
-- **C11 The Attack2 stress files dominate every core change** (code, small; from C8). Of the 63
-  minutes the `Evidence.lean` change of PR 17 cost, `Attack2.Neurogenesis`, `Junkdna` and `Amyloid`
-  took 28, 17 and 15, and Neurogenesis peaked at 20.8 GB. Split them, find the slow `decide`, or move
-  the Attack2 programs out of `defaultTargets` into a target built on request. The shared cache
-  (`~/.elan/toolchains/<toolchain>/lake/cache`, 3.1 GB, mostly hard links) is never pruned: note its size.
-- **C10 Full Lean build in GitHub Actions** (code; coordinator, 2026-12-12). Four agents queued an hour
-  on this machine's one build lock, two of them for full builds. A CI job that runs the full
-  `lake build` (with a Mathlib cache) on every PR would let agents build only the modules they touch
-  locally. Check runner memory against the 12 GB Stress/Attack2 modules first; coordinate with C8.
-  C9 found main broken by a review-fix commit that no one built (PR 24): this job would have caught it.
-  C8 measured one `lean` at 20.8 GB (`Attack2.Neurogenesis`); a standard GitHub runner has 16 GB, so
-  this needs C11 first or a larger runner. With C8's cache a local full build of an unchanged tree
-  takes seconds, so CI is for catching unbuilt merges like the one C9 found, not for speed.
+- **C10 Full Lean build in GitHub Actions** (code; coordinator, 2026-12-12; C11 merged, ready). A CI job that runs
+  the default `lake build` (with a Mathlib cache) on every PR would catch unbuilt merges like the one C9 found (PR 24).
+  After C11 a core change builds 109 modules in 22 minutes with one `lean` at 12.1 GB at most, so a standard 16 GB
+  runner should fit the default target; first check that with `LEAN_NUM_THREADS=2`. Leave `Attack2` out of CI or put it
+  on a larger runner. A cold CI build compiles all of BioLean, not only what changed: time it.
+- **C11b Round-1 Attack studies out of the default build too, if wanted** (code, small; after C11). They now take
+  most of a core change: `Stress.Attack.Neurogenesis` 7.3 minutes, `Amyloid` 6.4, `Sirtuins` 3.8, `Chemiosmosis09`
+  2.5. Only `Attack2` imports them. Moving them with `Proto.AttackRules` into the `Attack2` target (or `Attack`)
+  would cut a core change further.
 - **G2.16b Checked quotes for the 18 cells' lineage and markers** (code; after G2.16). Neutrophil, granulocyte,
   dendritic cell, alpha-beta T cell and 14 others have all three but no paper (`import_cl.py` prints them). Adapt the
   G3.5 search and checker (`scripts/evidence/link_evidence.py`, built for causal links) to one is_a and one marker statement per cell; a
@@ -308,6 +304,10 @@ Any time:
 
 ## Done (last 7 days)
 
+- 2026-12-12 pull request 46 (C11, Opus 5.5): the nine Attack2 studies left `defaultTargets` for a target `Attack2`
+  built on request. **A core change: 63 to 22 minutes, peak `lean` 20.8 to 12.1 GB** (one definition added to
+  `Evidence.lean`, reverted; 109 modules). Round-1 Attack studies are now the slow part (C11b). Shared cache
+  3.8 GB, 25,912 files, 3,624 linked from no checkout; not pruned.
 - 2026-12-12 pull request 43 (G2.17, Opus 5.5): functions for the other cells. **Cells share 69 to 77 of 576 (13.4
   percent); 69 without mouse evidence.** Rule 4 on the 185 cells with a paper and a marker but no function: CL axioms 0,
   human GAF 0, GO-CAM 0, GO logical definitions 1, IEDB 1, HPA 0, CellMarker 0; MGI's mouse GAF 8. Imported MGI (917

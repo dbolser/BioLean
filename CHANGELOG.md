@@ -2,6 +2,17 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-12 (C11: Attack2 out of the default build)
+
+- **A core change now costs 22 minutes, not 63, and one `lean` peaks at 12.1 GB, not 20.8.** The nine Attack2
+  studies of program 11b moved from `BioLeanLib` to their own target `Attack2`, built on request
+  (`scripts/dev/lake.sh build Attack2`); nothing in the default targets imports them. Measured by adding one
+  definition to `Evidence.lean` (reverted): 109 modules recompiled in 21 min 59 s, peak resident memory 12.1 GB.
+- **The round-1 Attack studies are now the slow part:** `Stress.Attack.Neurogenesis` 7.3 minutes, `Amyloid` 6.4,
+  `Sirtuins` 3.8, `Chemiosmosis09` 2.5, the other five 1 to 2 each. Only Attack2 imports them.
+- The shared cache (`~/.elan/toolchains/leanprover--lean4---v4.35.0/lake/cache`) holds 3.8 GB in 25,912 files;
+  3,624 of them are linked from no checkout. Not pruned.
+
 ## 2026-12-12 (G2.17: functions for the other cells)
 
 - **Cells share: 69 to 77 of 576 (13.4 percent); 69 without mouse evidence.** 185 cells (the board said 173) had a
