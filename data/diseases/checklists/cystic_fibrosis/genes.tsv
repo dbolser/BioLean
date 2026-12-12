@@ -1,0 +1,2 @@
+gene_symbol	hgnc_id	mondo_id	disease_title	match_scope	classification	moi	sources	submitters	score
+CFTR	HGNC:1884	MONDO:0009061	cystic fibrosis	exact	Definitive	AR; Autosomal recessive	ClinGen; GenCC	ClinGen; General Gene Curation Expert Panel; Labcorp Genetics (formerly Invitae); Laboratory for Molecular Medicine; Myriad Women's Health; Natera	

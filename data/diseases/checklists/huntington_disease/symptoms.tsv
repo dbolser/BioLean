@@ -1,0 +1,90 @@
+hpo_id	hpo_label	database_id	disease_name	match_scope	mondo_id	frequency	onset	evidence	reference
+HP:0000496	Abnormality of eye movement	OMIM:143100	Huntington disease	exact	MONDO:0007739			IEA	OMIM:143100
+HP:0000496	Abnormality of eye movement	ORPHA:399	Huntington disease	exact	MONDO:0007739	HP:0040282		TAS	ORPHA:399
+HP:0000713	Agitation	ORPHA:399	Huntington disease	exact	MONDO:0007739	HP:0040282		TAS	ORPHA:399
+HP:0000716	Depression	OMIM:143100	Huntington disease	exact	MONDO:0007739			IEA	OMIM:143100
+HP:0000716	Depression	ORPHA:399	Huntington disease	exact	MONDO:0007739	HP:0040282		TAS	ORPHA:399
+HP:0000718	Aggressive behavior	ORPHA:399	Huntington disease	exact	MONDO:0007739	HP:0040282		TAS	ORPHA:399
+HP:0000722	Compulsive behaviors	ORPHA:399	Huntington disease	exact	MONDO:0007739	HP:0040282		TAS	ORPHA:399
+HP:0000726	Dementia	OMIM:143100	Huntington disease	exact	MONDO:0007739			IEA	OMIM:143100
+HP:0000734	Disinhibition	ORPHA:399	Huntington disease	exact	MONDO:0007739	HP:0040282		TAS	ORPHA:399
+HP:0000737	Irritability	ORPHA:399	Huntington disease	exact	MONDO:0007739	HP:0040282		TAS	ORPHA:399
+HP:0000738	Hallucinations	ORPHA:399	Huntington disease	exact	MONDO:0007739	HP:0040282		TAS	ORPHA:399
+HP:0000739	Anxiety	ORPHA:399	Huntington disease	exact	MONDO:0007739	HP:0040282		TAS	ORPHA:399
+HP:0000741	Apathy	ORPHA:399	Huntington disease	exact	MONDO:0007739	HP:0040282		TAS	ORPHA:399
+HP:0000746	Delusion	ORPHA:399	Huntington disease	exact	MONDO:0007739	HP:0040282		TAS	ORPHA:399
+HP:0000751	Personality changes	OMIM:143100	Huntington disease	exact	MONDO:0007739			IEA	OMIM:143100
+HP:0001250	Seizure	OMIM:143100	Huntington disease	exact	MONDO:0007739			TAS	OMIM:143100
+HP:0001250	Seizure	ORPHA:399	Huntington disease	exact	MONDO:0007739	HP:0040282		TAS	ORPHA:399
+HP:0001262	Excessive daytime somnolence	ORPHA:399	Huntington disease	exact	MONDO:0007739	HP:0040283		TAS	ORPHA:399
+HP:0001268	Mental deterioration	ORPHA:399	Huntington disease	exact	MONDO:0007739	HP:0040281		TAS	ORPHA:399
+HP:0001272	Cerebellar atrophy	OMIM:143100	Huntington disease	exact	MONDO:0007739			TAS	OMIM:143100
+HP:0001288	Gait disturbance	ORPHA:399	Huntington disease	exact	MONDO:0007739	HP:0040282		TAS	ORPHA:399
+HP:0001332	Dystonia	ORPHA:399	Huntington disease	exact	MONDO:0007739	HP:0040282		TAS	ORPHA:399
+HP:0001336	Myoclonus	ORPHA:399	Huntington disease	exact	MONDO:0007739	HP:0040282		TAS	ORPHA:399
+HP:0001347	Hyperreflexia	OMIM:143100	Huntington disease	exact	MONDO:0007739			IEA	OMIM:143100
+HP:0001347	Hyperreflexia	ORPHA:399	Huntington disease	exact	MONDO:0007739	HP:0040281		TAS	ORPHA:399
+HP:0001824	Weight loss	ORPHA:399	Huntington disease	exact	MONDO:0007739	HP:0040282		TAS	ORPHA:399
+HP:0002059	Cerebral atrophy	ORPHA:399	Huntington disease	exact	MONDO:0007739	HP:0040283		TAS	ORPHA:399
+HP:0002063	Rigidity	OMIM:143100	Huntington disease	exact	MONDO:0007739	HP:0040283		TAS	OMIM:143100
+HP:0002063	Rigidity	ORPHA:399	Huntington disease	exact	MONDO:0007739	HP:0040283		TAS	ORPHA:399
+HP:0002066	Gait ataxia	OMIM:143100	Huntington disease	exact	MONDO:0007739			TAS	OMIM:143100
+HP:0002067	Bradykinesia	OMIM:143100	Huntington disease	exact	MONDO:0007739			IEA	OMIM:143100
+HP:0002067	Bradykinesia	ORPHA:399	Huntington disease	exact	MONDO:0007739	HP:0040282		TAS	ORPHA:399
+HP:0002072	Chorea	OMIM:143100	Huntington disease	exact	MONDO:0007739			IEA	OMIM:143100
+HP:0002072	Chorea	ORPHA:399	Huntington disease	exact	MONDO:0007739	HP:0040281		TAS	ORPHA:399
+HP:0002141	Gait imbalance	ORPHA:399	Huntington disease	exact	MONDO:0007739	HP:0040282		TAS	ORPHA:399
+HP:0002169	Clonus	ORPHA:399	Huntington disease	exact	MONDO:0007739	HP:0040283		TAS	ORPHA:399
+HP:0002171	Gliosis	OMIM:143100	Huntington disease	exact	MONDO:0007739			TAS	OMIM:143100
+HP:0002300	Mutism	ORPHA:399	Huntington disease	exact	MONDO:0007739	HP:0040283		TAS	ORPHA:399
+HP:0002312	Clumsiness	ORPHA:399	Huntington disease	exact	MONDO:0007739	HP:0040282		TAS	ORPHA:399
+HP:0002340	Caudate atrophy	ORPHA:399	Huntington disease	exact	MONDO:0007739	HP:0040283		TAS	ORPHA:399
+HP:0002354	Memory impairment	ORPHA:399	Huntington disease	exact	MONDO:0007739	HP:0040282		TAS	ORPHA:399
+HP:0002375	Hypokinesia	ORPHA:399	Huntington disease	exact	MONDO:0007739	HP:0040282		TAS	ORPHA:399
+HP:0002500	Abnormal cerebral white matter morphology	ORPHA:399	Huntington disease	exact	MONDO:0007739	HP:0040283		TAS	ORPHA:399
+HP:0002529	Neuronal loss in central nervous system	OMIM:143100	Huntington disease	exact	MONDO:0007739			TAS	OMIM:143100
+HP:0002540	Inability to walk	ORPHA:399	Huntington disease	exact	MONDO:0007739	HP:0040283		TAS	ORPHA:399
+HP:0002591	Polyphagia	ORPHA:399	Huntington disease	exact	MONDO:0007739	HP:0040283		TAS	ORPHA:399
+HP:0003107	Abnormal circulating cholesterol concentration	ORPHA:399	Huntington disease	exact	MONDO:0007739	HP:0040283		TAS	ORPHA:399
+HP:0003324	Generalized muscle weakness	ORPHA:399	Huntington disease	exact	MONDO:0007739	HP:0040282		TAS	ORPHA:399
+HP:0003487	Babinski sign	ORPHA:399	Huntington disease	exact	MONDO:0007739	HP:0040283		TAS	ORPHA:399
+HP:0004305	Involuntary movements	ORPHA:399	Huntington disease	exact	MONDO:0007739	HP:0040282		TAS	ORPHA:399
+HP:0004408	Abnormality of the sense of smell	ORPHA:399	Huntington disease	exact	MONDO:0007739	HP:0040282		TAS	ORPHA:399
+HP:0007010	Poor fine motor coordination	ORPHA:399	Huntington disease	exact	MONDO:0007739	HP:0040282		TAS	ORPHA:399
+HP:0009088	Speech articulation difficulties	ORPHA:399	Huntington disease	exact	MONDO:0007739	HP:0040282		TAS	ORPHA:399
+HP:0010794	Impaired visuospatial constructive cognition	ORPHA:399	Huntington disease	exact	MONDO:0007739	HP:0040283		TAS	ORPHA:399
+HP:0025401	Staring gaze	ORPHA:399	Huntington disease	exact	MONDO:0007739	HP:0040282		TAS	ORPHA:399
+HP:0030842	Choking episodes	ORPHA:399	Huntington disease	exact	MONDO:0007739	HP:0040283		TAS	ORPHA:399
+HP:0030955	Addictive alcohol use	ORPHA:399	Huntington disease	exact	MONDO:0007739	HP:0040283		TAS	ORPHA:399
+HP:0031473	Anger	ORPHA:399	Huntington disease	exact	MONDO:0007739	HP:0040282		TAS	ORPHA:399
+HP:0031589	Suicidal ideation	ORPHA:399	Huntington disease	exact	MONDO:0007739	HP:0040283		TAS	ORPHA:399
+HP:0031843	Abnormally slow thought process	ORPHA:399	Huntington disease	exact	MONDO:0007739	HP:0040282		TAS	ORPHA:399
+HP:0031845	Abnormal libido	ORPHA:399	Huntington disease	exact	MONDO:0007739	HP:0040282		TAS	ORPHA:399
+HP:0040140	Degeneration of the striatum	ORPHA:399	Huntington disease	exact	MONDO:0007739	HP:0040283		TAS	ORPHA:399
+HP:0045082	Decreased body mass index	ORPHA:399	Huntington disease	exact	MONDO:0007739	HP:0040283		TAS	ORPHA:399
+HP:0100785	Insomnia	ORPHA:399	Huntington disease	exact	MONDO:0007739	HP:0040283		TAS	ORPHA:399
+HP:0200136	Oral-pharyngeal dysphagia	ORPHA:399	Huntington disease	exact	MONDO:0007739	HP:0040283		TAS	ORPHA:399
+HP:0000708	Atypical behavior	ORPHA:248111	Juvenile Huntington disease	subtype	MONDO:0016621	HP:0040282		TAS	ORPHA:248111
+HP:0000716	Depression	ORPHA:248111	Juvenile Huntington disease	subtype	MONDO:0016621	HP:0040282		TAS	ORPHA:248111
+HP:0000726	Dementia	ORPHA:248111	Juvenile Huntington disease	subtype	MONDO:0016621	HP:0040282		TAS	ORPHA:248111
+HP:0000737	Irritability	ORPHA:248111	Juvenile Huntington disease	subtype	MONDO:0016621	HP:0040282		TAS	ORPHA:248111
+HP:0000752	Hyperactivity	ORPHA:248111	Juvenile Huntington disease	subtype	MONDO:0016621	HP:0040282		TAS	ORPHA:248111
+HP:0001250	Seizure	ORPHA:248111	Juvenile Huntington disease	subtype	MONDO:0016621	HP:0040282		TAS	ORPHA:248111
+HP:0001251	Ataxia	ORPHA:248111	Juvenile Huntington disease	subtype	MONDO:0016621	HP:0040282		TAS	ORPHA:248111
+HP:0001272	Cerebellar atrophy	ORPHA:248111	Juvenile Huntington disease	subtype	MONDO:0016621	HP:0040283		TAS	ORPHA:248111
+HP:0001332	Dystonia	ORPHA:248111	Juvenile Huntington disease	subtype	MONDO:0016621	HP:0040282		TAS	ORPHA:248111
+HP:0001336	Myoclonus	ORPHA:248111	Juvenile Huntington disease	subtype	MONDO:0016621	HP:0040283		TAS	ORPHA:248111
+HP:0001347	Hyperreflexia	ORPHA:248111	Juvenile Huntington disease	subtype	MONDO:0016621	HP:0040282		TAS	ORPHA:248111
+HP:0001824	Weight loss	ORPHA:248111	Juvenile Huntington disease	subtype	MONDO:0016621	HP:0040282		TAS	ORPHA:248111
+HP:0002063	Rigidity	ORPHA:248111	Juvenile Huntington disease	subtype	MONDO:0016621	HP:0040282		TAS	ORPHA:248111
+HP:0002066	Gait ataxia	ORPHA:248111	Juvenile Huntington disease	subtype	MONDO:0016621	HP:0040282		TAS	ORPHA:248111
+HP:0002067	Bradykinesia	ORPHA:248111	Juvenile Huntington disease	subtype	MONDO:0016621	HP:0040282		TAS	ORPHA:248111
+HP:0002072	Chorea	ORPHA:248111	Juvenile Huntington disease	subtype	MONDO:0016621	HP:0040282		TAS	ORPHA:248111
+HP:0002073	Progressive cerebellar ataxia	ORPHA:248111	Juvenile Huntington disease	subtype	MONDO:0016621	HP:0040283		TAS	ORPHA:248111
+HP:0002119	Ventriculomegaly	ORPHA:248111	Juvenile Huntington disease	subtype	MONDO:0016621	HP:0040283		TAS	ORPHA:248111
+HP:0002136	Broad-based gait	ORPHA:248111	Juvenile Huntington disease	subtype	MONDO:0016621	HP:0040282		TAS	ORPHA:248111
+HP:0002500	Abnormal cerebral white matter morphology	ORPHA:248111	Juvenile Huntington disease	subtype	MONDO:0016621	HP:0040282		TAS	ORPHA:248111
+HP:0006855	Cerebellar vermis atrophy	ORPHA:248111	Juvenile Huntington disease	subtype	MONDO:0016621	HP:0040283		TAS	ORPHA:248111
+HP:0012547	Abnormal involuntary eye movements	ORPHA:248111	Juvenile Huntington disease	subtype	MONDO:0016621	HP:0040282		TAS	ORPHA:248111
+HP:0030190	Oral motor hypotonia	ORPHA:248111	Juvenile Huntington disease	subtype	MONDO:0016621	HP:0040282		TAS	ORPHA:248111
+HP:0200147	Neuronal loss in basal ganglia	ORPHA:248111	Juvenile Huntington disease	subtype	MONDO:0016621	HP:0040282		TAS	ORPHA:248111

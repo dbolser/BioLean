@@ -430,6 +430,64 @@ bacterial process. Multiple sclerosis drugs act on immune receptors and transpor
 integrins, CD52), but its specific step processes are not where GO puts those proteins. Type 1 diabetes has
 6 drugs, all insulins, and only 5 of its 13 steps carry a GO process.
 
+## G3.12b: checklists for the 21 small diseases with an approved drug
+
+**All four checklists come from the imports G3.1 and G3.1b use for a large disease; nothing is curated.**
+`scripts/diseases/build_disease_data.py` now builds a disease's checklists in one function (`write_disease_checklists`)
+and calls it for the 10 large diseases and for each small disease with an approved drug. Rerunning it left every
+large checklist, `large.tsv` and `small.tsv` byte-identical. Treatments are ChEMBL's approved indications for the
+disease's MeSH ids, the same rows G3.12 wrote to `small_treatments.tsv` (a test checks they match). Steps are the
+disease's DisMech file. Where it has none, a subtype's file named in `SMALL_DISMECH_SUBTYPES` is used, as CAD and
+colorectal cancer do. The build checks the file's disease is a MONDO subtype: AIDS (MONDO:0012268) for HIV, and
+paralytic poliomyelitis (MONDO:0000341) for poliomyelitis. No rule picks these: each disease has a sibling subtype
+file for a complication (HIV wasting syndrome, postpoliomyelitis syndrome), and taking the nearest subtype by name
+chose graphite pneumoconiosis for pulmonary fibrosis. MONDO puts idiopathic pulmonary fibrosis under interstitial lung
+disease, not pulmonary fibrosis, so pulmonary fibrosis has no steps. Open Targets has no disease record for cholera or
+influenza; their gene checklists are empty and say so.
+
+Counts as `g3.py` counts them (symptoms: frequent or no frequency). A dash is a checklist with no import, which keeps
+the disease from counting toward G3. Every share is 0: no small disease has a Lean model yet. "Drugs joined" is
+`target_steps.py`'s candidate join of drug to step through the drug's ChEMBL target (`chembl_target_steps.tsv`).
+"DisMech step to symptom" counts the file's own downstream edges from a step to one of its phenotypes (not to a name that is also a step,
+which the skeleton reads as a step). These are
+the links a skeleton would import, as Parkinson's 14 were.
+
+| disease | symptoms | genes | treatments | steps | drugs joined | DisMech step to symptom |
+|---|---|---|---|---|---|---|
+| atypical hemolytic uremic syndrome | 21 | 7 | 1 | 8 | 1 of 1 | 12 edges, 12 of 13 phenotypes |
+| sickle cell disease | 28 | 1 | 7 | 7 | 3 of 7 | 22 edges, 21 of 21 |
+| hemophilia A | 24 | 1 | 19 | 6 | 19 of 19 | 15 edges, 14 of 18 |
+| phenylketonuria | 36 | 1 | 2 | 17 | 1 of 2 | 25 edges, 25 of 26 |
+| cerebrotendinous xanthomatosis | 67 | 1 | 1 | 11 | 1 of 1 | 52 edges, 48 of 48 |
+| Duchenne muscular dystrophy | 39 | 1 | 9 | 19 | 2 of 9 | 16 edges, 16 of 17 |
+| chronic granulomatous disease | 60 | 6 | 1 | 8 | 1 of 1 | 15 edges, 14 of 16 |
+| cystic fibrosis | 37 | 1 | 12 | 29 | 3 of 12 | 21 edges, 21 of 26 |
+| Huntington disease | 47 | 1 | 1 | 21 | 0 of 1 | 37 edges, 36 of 43 |
+| malaria | 15 | 1 | 20 | 14 | 0 of 20 | 6 edges, 6 of 11 |
+| Smith-Magenis syndrome | 109 | 1 | 1 | 5 | 1 of 1 | 28 edges, 27 of 29 |
+| neurofibromatosis type 1 | 99 | 1 | 1 | 12 | 1 of 1 | 11 edges, 9 of 18 |
+| COPD | 27 | 29 | 20 | 16 | 0 of 20 | 0 |
+| measles | 9 | - | 1 | 6 | 0 of 1 | 5 edges, 5 of 9 |
+| cholera | 14 | - | 4 | 9 | 0 of 4 | 0 |
+| HIV infectious disease | 8 | - | 41 | 10 (AIDS) | 2 of 41 | 6 edges, 6 of 6 |
+| influenza | 14 | - | 20 | 7 | 0 of 20 | 0 |
+| poliomyelitis | 29 | - | 2 | 6 (paralytic) | 0 of 2 | 0 |
+| pulmonary fibrosis | 29 | 7 | 1 | - | - | - |
+| pulmonary emphysema | 11 | 1 | 12 | - | - | - |
+| atherosclerosis | - | 59 | 7 | - | - | - |
+
+**13 of the 21 have all four checklists; 8 cannot count toward G3 as the measure stands.** The 5 infections have no
+gene import (GenCC and ClinGen list no Mendelian gene; Open Targets has none at 0.7 or no record), and 3 common
+diseases have no DisMech file (atherosclerosis also has no HPO or DisMech symptoms).
+
+**Nearest to 90 percent: atypical hemolytic uremic syndrome, sickle cell disease and hemophilia A.** Each has a small,
+complete set (37, 43 and 50 items), DisMech edges from steps to nearly all of its own phenotypes, and a drug join
+for every drug (all 19 hemophilia A drugs reach a step, through F8, F9, F7, VWF, TFPI or PLG; most land on factor VIII deficiency and impaired thrombin generation) or most steps (sickle cell
+5 of 7). Phenylketonuria and cerebrotendinous xanthomatosis come next: DisMech step edges reach 25 of 26 and 48 of 48 of
+their phenotypes, but they have 17 and 11 steps and 36 and 67 symptoms. The gap to close for each: a skeleton model (`dismech_skeleton.py`, as G3.3
+built for cholera, malaria and cystic fibrosis, which are not yet registered as models), then one sound quote per link.
+DisMech's phenotypes are not the HPO checklist, so some checklist symptoms will still need a link of their own.
+
 ## G3.10: rheumatoid arthritis baseline
 
 **Every checklist and the model came from imports; nothing was curated by hand.** G3.1 and G3.1b had already

@@ -1,0 +1,185 @@
+hpo_id	hpo_label	database_id	disease_name	match_scope	mondo_id	frequency	onset	evidence	reference
+HP:0000069	Abnormality of the ureter	ORPHA:819	Smith-Magenis syndrome	exact	MONDO:0008434	HP:0040283		TAS	ORPHA:819
+HP:0000079	Abnormality of the urinary system	OMIM:182290	Smith-Magenis syndrome	exact	MONDO:0008434	HP:0040283		PCS	PMID:20301487
+HP:0000119	Abnormality of the genitourinary system	ORPHA:819	Smith-Magenis syndrome	exact	MONDO:0008434	HP:0040283		TAS	ORPHA:819
+HP:0000164	Abnormality of the dentition	OMIM:182290	Smith-Magenis syndrome	exact	MONDO:0008434	25/46		PCS	PMID:17539903
+HP:0000164	Abnormality of the dentition	ORPHA:819	Smith-Magenis syndrome	exact	MONDO:0008434	HP:0040281		TAS	ORPHA:819
+HP:0000175	Cleft palate	ORPHA:819	Smith-Magenis syndrome	exact	MONDO:0008434	HP:0040283		TAS	ORPHA:819
+HP:0000194	Open mouth	ORPHA:819	Smith-Magenis syndrome	exact	MONDO:0008434	HP:0040282		TAS	ORPHA:819
+HP:0000202	Orofacial cleft	OMIM:182290	Smith-Magenis syndrome	exact	MONDO:0008434	HP:0040283		PCS	PMID:20301487
+HP:0000204	Cleft upper lip	ORPHA:819	Smith-Magenis syndrome	exact	MONDO:0008434	HP:0040283		TAS	ORPHA:819
+HP:0000220	Velopharyngeal insufficiency	OMIM:182290	Smith-Magenis syndrome	exact	MONDO:0008434	HP:0040282		PCS	PMID:20301487
+HP:0000220	Velopharyngeal insufficiency	ORPHA:819	Smith-Magenis syndrome	exact	MONDO:0008434	HP:0040282		TAS	ORPHA:819
+HP:0000248	Brachycephaly	OMIM:182290	Smith-Magenis syndrome	exact	MONDO:0008434	7/12		PCS	PMID:20932317;PMID:20301487
+HP:0000248	Brachycephaly	ORPHA:819	Smith-Magenis syndrome	exact	MONDO:0008434	HP:0040281		TAS	ORPHA:819
+HP:0000252	Microcephaly	ORPHA:819	Smith-Magenis syndrome	exact	MONDO:0008434	HP:0040283		TAS	ORPHA:819
+HP:0000272	Malar flattening	OMIM:182290	Smith-Magenis syndrome	exact	MONDO:0008434	24/26		PCS	PMID:1746552
+HP:0000280	Coarse facial features	ORPHA:819	Smith-Magenis syndrome	exact	MONDO:0008434	HP:0040282		TAS	ORPHA:819
+HP:0000283	Broad face	OMIM:182290	Smith-Magenis syndrome	exact	MONDO:0008434	7/12		PCS	PMID:20932317;PMID:20301487
+HP:0000303	Mandibular prognathia	OMIM:182290	Smith-Magenis syndrome	exact	MONDO:0008434	15/26	HP:0003584	PCS	PMID:1746552
+HP:0000303	Mandibular prognathia	OMIM:182290	Smith-Magenis syndrome	exact	MONDO:0008434	0/2		PCS	PMID:20932317
+HP:0000303	Mandibular prognathia	ORPHA:819	Smith-Magenis syndrome	exact	MONDO:0008434	HP:0040282		TAS	ORPHA:819
+HP:0000316	Hypertelorism	ORPHA:819	Smith-Magenis syndrome	exact	MONDO:0008434	HP:0040282		TAS	ORPHA:819
+HP:0000321	Square face	OMIM:182290	Smith-Magenis syndrome	exact	MONDO:0008434	2/2		PCS	PMID:20932317
+HP:0000321	Square face	ORPHA:819	Smith-Magenis syndrome	exact	MONDO:0008434	HP:0040282		TAS	ORPHA:819
+HP:0000322	Short philtrum	ORPHA:819	Smith-Magenis syndrome	exact	MONDO:0008434	HP:0040282		TAS	ORPHA:819
+HP:0000337	Broad forehead	ORPHA:819	Smith-Magenis syndrome	exact	MONDO:0008434	HP:0040281		TAS	ORPHA:819
+HP:0000347	Micrognathia	ORPHA:819	Smith-Magenis syndrome	exact	MONDO:0008434	HP:0040282		TAS	ORPHA:819
+HP:0000356	Abnormality of the outer ear	OMIM:182290	Smith-Magenis syndrome	exact	MONDO:0008434	HP:0040282		TAS	OMIM:182290
+HP:0000365	Hearing impairment	OMIM:182290	Smith-Magenis syndrome	exact	MONDO:0008434	52/85		PCS	PMID:20932317;PMID:17539903
+HP:0000389	Chronic otitis media	OMIM:182290	Smith-Magenis syndrome	exact	MONDO:0008434	1/2		PCS	PMID:20932317
+HP:0000403	Recurrent otitis media	ORPHA:819	Smith-Magenis syndrome	exact	MONDO:0008434	HP:0040281		TAS	ORPHA:819
+HP:0000405	Conductive hearing impairment	ORPHA:819	Smith-Magenis syndrome	exact	MONDO:0008434	HP:0040282		TAS	ORPHA:819
+HP:0000431	Wide nasal bridge	OMIM:182290	Smith-Magenis syndrome	exact	MONDO:0008434	23/26		PCS	PMID:1746552
+HP:0000431	Wide nasal bridge	ORPHA:819	Smith-Magenis syndrome	exact	MONDO:0008434	HP:0040281		TAS	ORPHA:819
+HP:0000463	Anteverted nares	ORPHA:819	Smith-Magenis syndrome	exact	MONDO:0008434	HP:0040282		TAS	ORPHA:819
+HP:0000478	Abnormality of the eye	OMIM:182290	Smith-Magenis syndrome	exact	MONDO:0008434	HP:0040282		PCS	PMID:20301487
+HP:0000482	Microcornea	ORPHA:819	Smith-Magenis syndrome	exact	MONDO:0008434	HP:0040282		TAS	ORPHA:819
+HP:0000486	Strabismus	OMIM:182290	Smith-Magenis syndrome	exact	MONDO:0008434	2/2		PCS	PMID:20932317
+HP:0000486	Strabismus	ORPHA:819	Smith-Magenis syndrome	exact	MONDO:0008434	HP:0040282		TAS	ORPHA:819
+HP:0000490	Deeply set eye	OMIM:182290	Smith-Magenis syndrome	exact	MONDO:0008434	HP:0040282		PCS	PMID:20301487
+HP:0000490	Deeply set eye	ORPHA:819	Smith-Magenis syndrome	exact	MONDO:0008434	HP:0040281		TAS	ORPHA:819
+HP:0000541	Retinal detachment	OMIM:182290	Smith-Magenis syndrome	exact	MONDO:0008434	HP:0040283		PCS	PMID:20301487
+HP:0000541	Retinal detachment	ORPHA:819	Smith-Magenis syndrome	exact	MONDO:0008434	HP:0040283		TAS	ORPHA:819
+HP:0000545	Myopia	OMIM:182290	Smith-Magenis syndrome	exact	MONDO:0008434	1/2		PCS	PMID:20932317
+HP:0000545	Myopia	ORPHA:819	Smith-Magenis syndrome	exact	MONDO:0008434	HP:0040282		TAS	ORPHA:819
+HP:0000582	Upslanted palpebral fissure	OMIM:182290	Smith-Magenis syndrome	exact	MONDO:0008434	1/2		PCS	PMID:20932317
+HP:0000582	Upslanted palpebral fissure	ORPHA:819	Smith-Magenis syndrome	exact	MONDO:0008434	HP:0040281		TAS	ORPHA:819
+HP:0000664	Synophrys	OMIM:182290	Smith-Magenis syndrome	exact	MONDO:0008434	6/12		PCS	PMID:20932317;PMID:20301487
+HP:0000664	Synophrys	ORPHA:819	Smith-Magenis syndrome	exact	MONDO:0008434	HP:0040281		TAS	ORPHA:819
+HP:0000679	Taurodontia	ORPHA:819	Smith-Magenis syndrome	exact	MONDO:0008434	HP:0040281		TAS	ORPHA:819
+HP:0000680	Delayed eruption of primary teeth	ORPHA:819	Smith-Magenis syndrome	exact	MONDO:0008434	HP:0040281		TAS	ORPHA:819
+HP:0000708	Atypical behavior	OMIM:182290	Smith-Magenis syndrome	exact	MONDO:0008434	HP:0040282		PCS	PMID:20301487
+HP:0000733	Motor stereotypy	DECIPHER:8	Smith-Magenis syndrome	exact	MONDO:0008434			IEA	DECIPHER:8
+HP:0000733	Motor stereotypy	OMIM:182290	Smith-Magenis syndrome	exact	MONDO:0008434	35/59		PCS	PMID:17539903
+HP:0000733	Motor stereotypy	OMIM:182290	Smith-Magenis syndrome	exact	MONDO:0008434	HP:0040282	HP:0003593	PCS	PMID:20301487
+HP:0000733	Motor stereotypy	ORPHA:819	Smith-Magenis syndrome	exact	MONDO:0008434	HP:0040281		TAS	ORPHA:819
+HP:0000739	Anxiety	ORPHA:819	Smith-Magenis syndrome	exact	MONDO:0008434	HP:0040281		TAS	ORPHA:819
+HP:0000742	Self-mutilation	DECIPHER:8	Smith-Magenis syndrome	exact	MONDO:0008434			IEA	DECIPHER:8
+HP:0000742	Self-mutilation	OMIM:182290	Smith-Magenis syndrome	exact	MONDO:0008434	77/86		PCS	PMID:17539903
+HP:0000750	Delayed speech and language development	OMIM:182290	Smith-Magenis syndrome	exact	MONDO:0008434	7/12		PCS	PMID:20932317;PMID:20301487
+HP:0000750	Delayed speech and language development	ORPHA:819	Smith-Magenis syndrome	exact	MONDO:0008434	HP:0040281		TAS	ORPHA:819
+HP:0000752	Hyperactivity	DECIPHER:8	Smith-Magenis syndrome	exact	MONDO:0008434			IEA	DECIPHER:8
+HP:0000752	Hyperactivity	OMIM:182290	Smith-Magenis syndrome	exact	MONDO:0008434	49/66		PCS	PMID:17539903
+HP:0000820	Abnormality of the thyroid gland	OMIM:182290	Smith-Magenis syndrome	exact	MONDO:0008434	HP:0040282		PCS	PMID:20301487
+HP:0000821	Hypothyroidism	ORPHA:819	Smith-Magenis syndrome	exact	MONDO:0008434	HP:0040283		TAS	ORPHA:819
+HP:0000823	Delayed puberty	ORPHA:819	Smith-Magenis syndrome	exact	MONDO:0008434	HP:0040283		TAS	ORPHA:819
+HP:0000826	Precocious puberty	ORPHA:819	Smith-Magenis syndrome	exact	MONDO:0008434	HP:0040283		TAS	ORPHA:819
+HP:0001156	Brachydactyly	DECIPHER:8	Smith-Magenis syndrome	exact	MONDO:0008434			IEA	DECIPHER:8
+HP:0001156	Brachydactyly	OMIM:182290	Smith-Magenis syndrome	exact	MONDO:0008434	22/27		PCS	PMID:1746552;PMID:20932317
+HP:0001156	Brachydactyly	ORPHA:819	Smith-Magenis syndrome	exact	MONDO:0008434	HP:0040281		TAS	ORPHA:819
+HP:0001161	Hand polydactyly	ORPHA:819	Smith-Magenis syndrome	exact	MONDO:0008434	HP:0040283		TAS	ORPHA:819
+HP:0001169	Broad palm	OMIM:182290	Smith-Magenis syndrome	exact	MONDO:0008434	HP:0040282		PCS	PMID:20301487
+HP:0001169	Broad palm	ORPHA:819	Smith-Magenis syndrome	exact	MONDO:0008434	HP:0040282		TAS	ORPHA:819
+HP:0001249	Intellectual disability	DECIPHER:8	Smith-Magenis syndrome	exact	MONDO:0008434			IEA	DECIPHER:8
+HP:0001249	Intellectual disability	OMIM:182290	Smith-Magenis syndrome	exact	MONDO:0008434	2/2		PCS	PMID:20932317
+HP:0001249	Intellectual disability	ORPHA:819	Smith-Magenis syndrome	exact	MONDO:0008434	HP:0040281		TAS	ORPHA:819
+HP:0001250	Seizure	OMIM:182290	Smith-Magenis syndrome	exact	MONDO:0008434	27/104		PCS	PMID:1746552;PMID:17539903
+HP:0001250	Seizure	ORPHA:819	Smith-Magenis syndrome	exact	MONDO:0008434	HP:0040283		TAS	ORPHA:819
+HP:0001252	Hypotonia	DECIPHER:8	Smith-Magenis syndrome	exact	MONDO:0008434			IEA	DECIPHER:8
+HP:0001252	Hypotonia	OMIM:182290	Smith-Magenis syndrome	exact	MONDO:0008434	2/2		PCS	PMID:20932317
+HP:0001252	Hypotonia	ORPHA:819	Smith-Magenis syndrome	exact	MONDO:0008434	HP:0040281		TAS	ORPHA:819
+HP:0001263	Global developmental delay	OMIM:182290	Smith-Magenis syndrome	exact	MONDO:0008434	105/105		PCS	PMID:17539903
+HP:0001263	Global developmental delay	ORPHA:819	Smith-Magenis syndrome	exact	MONDO:0008434	HP:0040281		TAS	ORPHA:819
+HP:0001265	Hyporeflexia	OMIM:182290	Smith-Magenis syndrome	exact	MONDO:0008434	10/16		PCS	PMID:1746552
+HP:0001265	Hyporeflexia	ORPHA:819	Smith-Magenis syndrome	exact	MONDO:0008434	HP:0040281		TAS	ORPHA:819
+HP:0001270	Motor delay	OMIM:182290	Smith-Magenis syndrome	exact	MONDO:0008434	1/2		PCS	PMID:20932317
+HP:0001284	Areflexia	OMIM:182290	Smith-Magenis syndrome	exact	MONDO:0008434			TAS	OMIM:182290
+HP:0001288	Gait disturbance	ORPHA:819	Smith-Magenis syndrome	exact	MONDO:0008434	HP:0040282		TAS	ORPHA:819
+HP:0001290	Generalized hypotonia	OMIM:182290	Smith-Magenis syndrome	exact	MONDO:0008434	HP:0040282	HP:0003593	PCS	PMID:20301487
+HP:0001387	Joint stiffness	ORPHA:819	Smith-Magenis syndrome	exact	MONDO:0008434	HP:0040283		TAS	ORPHA:819
+HP:0001508	Failure to thrive	OMIM:182290	Smith-Magenis syndrome	exact	MONDO:0008434	1/2		PCS	PMID:20932317
+HP:0001513	Obesity	ORPHA:819	Smith-Magenis syndrome	exact	MONDO:0008434	HP:0040281		TAS	ORPHA:819
+HP:0001531	Failure to thrive in infancy	ORPHA:819	Smith-Magenis syndrome	exact	MONDO:0008434	HP:0040282		TAS	ORPHA:819
+HP:0001558	Decreased fetal movement	ORPHA:819	Smith-Magenis syndrome	exact	MONDO:0008434	HP:0040282		TAS	ORPHA:819
+HP:0001600	Abnormality of the larynx	OMIM:182290	Smith-Magenis syndrome	exact	MONDO:0008434	HP:0040282		PCS	PMID:20301487
+HP:0001609	Hoarse voice	DECIPHER:8	Smith-Magenis syndrome	exact	MONDO:0008434			IEA	DECIPHER:8
+HP:0001609	Hoarse voice	OMIM:182290	Smith-Magenis syndrome	exact	MONDO:0008434	68/84		PCS	PMID:20932317;PMID:17539903;PMID:20301487
+HP:0001609	Hoarse voice	ORPHA:819	Smith-Magenis syndrome	exact	MONDO:0008434	HP:0040281		TAS	ORPHA:819
+HP:0001627	Abnormal heart morphology	OMIM:182290	Smith-Magenis syndrome	exact	MONDO:0008434			TAS	OMIM:182290
+HP:0001627	Abnormal heart morphology	ORPHA:819	Smith-Magenis syndrome	exact	MONDO:0008434	HP:0040282		TAS	ORPHA:819
+HP:0001763	Pes planus	OMIM:182290	Smith-Magenis syndrome	exact	MONDO:0008434	12/20		PCS	PMID:1746552;PMID:20932317
+HP:0001763	Pes planus	ORPHA:819	Smith-Magenis syndrome	exact	MONDO:0008434	HP:0040282		TAS	ORPHA:819
+HP:0001770	Toe syndactyly	ORPHA:819	Smith-Magenis syndrome	exact	MONDO:0008434	HP:0040282		TAS	ORPHA:819
+HP:0001956	Truncal obesity	OMIM:182290	Smith-Magenis syndrome	exact	MONDO:0008434	2/2		PCS	PMID:20932317
+HP:0002007	Frontal bossing	ORPHA:819	Smith-Magenis syndrome	exact	MONDO:0008434	HP:0040281		TAS	ORPHA:819
+HP:0002019	Constipation	OMIM:182290	Smith-Magenis syndrome	exact	MONDO:0008434	HP:0040282		PCS	PMID:20301487
+HP:0002019	Constipation	ORPHA:819	Smith-Magenis syndrome	exact	MONDO:0008434	HP:0040282		TAS	ORPHA:819
+HP:0002020	Gastroesophageal reflux	OMIM:182290	Smith-Magenis syndrome	exact	MONDO:0008434	1/2		PCS	PMID:20932317
+HP:0002020	Gastroesophageal reflux	ORPHA:819	Smith-Magenis syndrome	exact	MONDO:0008434	HP:0040282		TAS	ORPHA:819
+HP:0002108	Spontaneous pneumothorax	OMIM:182290	Smith-Magenis syndrome	exact	MONDO:0008434	1/2		PCS	PMID:20932317
+HP:0002119	Ventriculomegaly	OMIM:182290	Smith-Magenis syndrome	exact	MONDO:0008434	HP:0040282		PCS	PMID:20301487
+HP:0002119	Ventriculomegaly	ORPHA:819	Smith-Magenis syndrome	exact	MONDO:0008434	HP:0040282		TAS	ORPHA:819
+HP:0002121	Generalized non-motor (absence) seizure	OMIM:182290	Smith-Magenis syndrome	exact	MONDO:0008434	1/2		PCS	PMID:20932317
+HP:0002155	Hypertriglyceridemia	OMIM:182290	Smith-Magenis syndrome	exact	MONDO:0008434	HP:0040282		PCS	PMID:20301487
+HP:0002155	Hypertriglyceridemia	ORPHA:819	Smith-Magenis syndrome	exact	MONDO:0008434	HP:0040282		TAS	ORPHA:819
+HP:0002167	Abnormal speech pattern	ORPHA:819	Smith-Magenis syndrome	exact	MONDO:0008434	HP:0040281		TAS	ORPHA:819
+HP:0002353	EEG abnormality	OMIM:182290	Smith-Magenis syndrome	exact	MONDO:0008434	HP:0040282		PCS	PMID:20301487
+HP:0002353	EEG abnormality	ORPHA:819	Smith-Magenis syndrome	exact	MONDO:0008434	HP:0040282		TAS	ORPHA:819
+HP:0002360	Sleep disturbance	DECIPHER:8	Smith-Magenis syndrome	exact	MONDO:0008434			IEA	DECIPHER:8
+HP:0002360	Sleep disturbance	OMIM:182290	Smith-Magenis syndrome	exact	MONDO:0008434	46/52		PCS	PMID:20932317;PMID:17539903
+HP:0002360	Sleep disturbance	ORPHA:819	Smith-Magenis syndrome	exact	MONDO:0008434	HP:0040281		TAS	ORPHA:819
+HP:0002650	Scoliosis	OMIM:182290	Smith-Magenis syndrome	exact	MONDO:0008434	38/108		PCS	PMID:1746552;PMID:20932317;PMID:17539903
+HP:0002650	Scoliosis	ORPHA:819	Smith-Magenis syndrome	exact	MONDO:0008434	HP:0040282		TAS	ORPHA:819
+HP:0002714	Downturned corners of mouth	OMIM:182290	Smith-Magenis syndrome	exact	MONDO:0008434	1/2		PCS	PMID:20932317
+HP:0002715	Abnormality of the immune system	OMIM:182290	Smith-Magenis syndrome	exact	MONDO:0008434	HP:0040282		PCS	PMID:20301487
+HP:0002720	Decreased circulating IgA concentration	ORPHA:819	Smith-Magenis syndrome	exact	MONDO:0008434	HP:0040283		TAS	ORPHA:819
+HP:0002788	Recurrent upper respiratory tract infections	ORPHA:819	Smith-Magenis syndrome	exact	MONDO:0008434	HP:0040282		TAS	ORPHA:819
+HP:0002973	Abnormal forearm morphology	OMIM:182290	Smith-Magenis syndrome	exact	MONDO:0008434	HP:0040283		PCS	PMID:20301487
+HP:0003124	Hypercholesterolemia	OMIM:182290	Smith-Magenis syndrome	exact	MONDO:0008434	7/17		PCS	PMID:17539903
+HP:0003124	Hypercholesterolemia	ORPHA:819	Smith-Magenis syndrome	exact	MONDO:0008434	HP:0040282		TAS	ORPHA:819
+HP:0003196	Short nose	ORPHA:819	Smith-Magenis syndrome	exact	MONDO:0008434	HP:0040282		TAS	ORPHA:819
+HP:0004209	Clinodactyly of the 5th finger	OMIM:182290	Smith-Magenis syndrome	exact	MONDO:0008434	1/2		PCS	PMID:20932317
+HP:0004209	Clinodactyly of the 5th finger	ORPHA:819	Smith-Magenis syndrome	exact	MONDO:0008434	HP:0040282		TAS	ORPHA:819
+HP:0004220	Short middle phalanx of the 5th finger	OMIM:182290	Smith-Magenis syndrome	exact	MONDO:0008434	1/2		PCS	PMID:20932317
+HP:0004279	Short palm	OMIM:182290	Smith-Magenis syndrome	exact	MONDO:0008434	HP:0040282		PCS	PMID:20301487
+HP:0004322	Short stature	DECIPHER:8	Smith-Magenis syndrome	exact	MONDO:0008434			IEA	DECIPHER:8
+HP:0004322	Short stature	OMIM:182290	Smith-Magenis syndrome	exact	MONDO:0008434	57/77		PCS	PMID:1746552;PMID:20932317;PMID:17539903
+HP:0004322	Short stature	ORPHA:819	Smith-Magenis syndrome	exact	MONDO:0008434	HP:0040282		TAS	ORPHA:819
+HP:0004324	Increased body weight	OMIM:182290	Smith-Magenis syndrome	exact	MONDO:0008434	10/30		PCS	PMID:17539903
+HP:0005280	Depressed nasal bridge	ORPHA:819	Smith-Magenis syndrome	exact	MONDO:0008434	HP:0040281		TAS	ORPHA:819
+HP:0005607	Abnormal tracheobronchial morphology	OMIM:182290	Smith-Magenis syndrome	exact	MONDO:0008434	HP:0040282		PCS	PMID:20301487
+HP:0005607	Abnormal tracheobronchial morphology	ORPHA:819	Smith-Magenis syndrome	exact	MONDO:0008434	HP:0040281		TAS	ORPHA:819
+HP:0006979	Sleep-wake cycle disturbance	ORPHA:819	Smith-Magenis syndrome	exact	MONDO:0008434	HP:0040282		TAS	ORPHA:819
+HP:0007018	Attention deficit hyperactivity disorder	ORPHA:819	Smith-Magenis syndrome	exact	MONDO:0008434	HP:0040281		TAS	ORPHA:819
+HP:0007021	Pain insensitivity	OMIM:182290	Smith-Magenis syndrome	exact	MONDO:0008434	8/16		PCS	PMID:1746552
+HP:0007328	Impaired pain sensation	OMIM:182290	Smith-Magenis syndrome	exact	MONDO:0008434	HP:0040282		TAS	OMIM:182290
+HP:0007328	Impaired pain sensation	ORPHA:819	Smith-Magenis syndrome	exact	MONDO:0008434	HP:0040282		TAS	ORPHA:819
+HP:0007370	Aplasia/Hypoplasia of the corpus callosum	ORPHA:819	Smith-Magenis syndrome	exact	MONDO:0008434	HP:0040282		TAS	ORPHA:819
+HP:0008609	Abnormal middle ear morphology	OMIM:182290	Smith-Magenis syndrome	exact	MONDO:0008434	HP:0040282		PCS	PMID:20301487
+HP:0008678	Renal hypoplasia/aplasia	ORPHA:819	Smith-Magenis syndrome	exact	MONDO:0008434	HP:0040283		TAS	ORPHA:819
+HP:0008872	Feeding difficulties in infancy	ORPHA:819	Smith-Magenis syndrome	exact	MONDO:0008434	HP:0040282		TAS	ORPHA:819
+HP:0009830	Peripheral neuropathy	OMIM:182290	Smith-Magenis syndrome	exact	MONDO:0008434	HP:0040282		PCS	PMID:20301487
+HP:0009830	Peripheral neuropathy	ORPHA:819	Smith-Magenis syndrome	exact	MONDO:0008434	HP:0040282		TAS	ORPHA:819
+HP:0010535	Sleep apnea	ORPHA:819	Smith-Magenis syndrome	exact	MONDO:0008434	HP:0040283		TAS	ORPHA:819
+HP:0010780	Hyperacusis	OMIM:182290	Smith-Magenis syndrome	exact	MONDO:0008434	HP:0040282		PCS	PMID:20301487
+HP:0010780	Hyperacusis	ORPHA:819	Smith-Magenis syndrome	exact	MONDO:0008434	HP:0040282		TAS	ORPHA:819
+HP:0010803	Everted upper lip vermilion	OMIM:182290	Smith-Magenis syndrome	exact	MONDO:0008434	HP:0040282		PCS	PMID:20301487
+HP:0010804	Tented upper lip vermilion	ORPHA:819	Smith-Magenis syndrome	exact	MONDO:0008434	HP:0040281		TAS	ORPHA:819
+HP:0011220	Prominent forehead	OMIM:182290	Smith-Magenis syndrome	exact	MONDO:0008434	16/26		PCS	PMID:1746552
+HP:0011342	Mild global developmental delay	OMIM:182290	Smith-Magenis syndrome	exact	MONDO:0008434	2/2		PCS	PMID:20932317
+HP:0011675	Arrhythmia	ORPHA:819	Smith-Magenis syndrome	exact	MONDO:0008434	HP:0040283		TAS	ORPHA:819
+HP:0011800	Midface retrusion	OMIM:182290	Smith-Magenis syndrome	exact	MONDO:0008434	2/2		PCS	PMID:20932317
+HP:0011800	Midface retrusion	ORPHA:819	Smith-Magenis syndrome	exact	MONDO:0008434	HP:0040281		TAS	ORPHA:819
+HP:0012168	Head-banging	OMIM:182290	Smith-Magenis syndrome	exact	MONDO:0008434	1/2		PCS	PMID:20932317
+HP:0012210	Abnormal renal morphology	OMIM:182290	Smith-Magenis syndrome	exact	MONDO:0008434			TAS	OMIM:182290
+HP:0012689	Abnormal pineal melatonin secretion	ORPHA:819	Smith-Magenis syndrome	exact	MONDO:0008434	HP:0040281		TAS	ORPHA:819
+HP:0025160	Abnormal temper tantrums	ORPHA:819	Smith-Magenis syndrome	exact	MONDO:0008434	HP:0040282		TAS	ORPHA:819
+HP:0030051	Tip-toe gait	ORPHA:819	Smith-Magenis syndrome	exact	MONDO:0008434	HP:0040282		TAS	ORPHA:819
+HP:0030680	Abnormal cardiovascular system morphology	OMIM:182290	Smith-Magenis syndrome	exact	MONDO:0008434	HP:0040282		PCS	PMID:20301487
+HP:0030680	Abnormal cardiovascular system morphology	ORPHA:819	Smith-Magenis syndrome	exact	MONDO:0008434	HP:0040282		TAS	ORPHA:819
+HP:0031849	Sleep-wake inversion	OMIM:182290	Smith-Magenis syndrome	exact	MONDO:0008434			PCS	PMID:11445803
+HP:0032041	Vocal cord polyp	ORPHA:819	Smith-Magenis syndrome	exact	MONDO:0008434	HP:0040282		TAS	ORPHA:819
+HP:0032508	Polyembolokoilamania	OMIM:182290	Smith-Magenis syndrome	exact	MONDO:0008434	1/2		PCS	PMID:20932317
+HP:0032508	Polyembolokoilamania	ORPHA:819	Smith-Magenis syndrome	exact	MONDO:0008434	HP:0040282		TAS	ORPHA:819
+HP:0032509	Onychotillomania	OMIM:182290	Smith-Magenis syndrome	exact	MONDO:0008434	1/2		PCS	PMID:20932317
+HP:0032509	Onychotillomania	ORPHA:819	Smith-Magenis syndrome	exact	MONDO:0008434	HP:0040282		TAS	ORPHA:819
+HP:0032521	Self hugging	OMIM:182290	Smith-Magenis syndrome	exact	MONDO:0008434			PCS	PMID:17539903
+HP:0034819	Iris nodule	ORPHA:819	Smith-Magenis syndrome	exact	MONDO:0008434	HP:0040283		TAS	ORPHA:819
+HP:0040129	Abnormal nerve conduction velocity	OMIM:182290	Smith-Magenis syndrome	exact	MONDO:0008434	0/11		PCS	PMID:1746552
+HP:0100542	Abnormal localization of kidney	ORPHA:819	Smith-Magenis syndrome	exact	MONDO:0008434	HP:0040283		TAS	ORPHA:819
+HP:0100543	Cognitive impairment	ORPHA:819	Smith-Magenis syndrome	exact	MONDO:0008434	HP:0040282		TAS	ORPHA:819
+HP:0100710	Impulsivity	ORPHA:819	Smith-Magenis syndrome	exact	MONDO:0008434	HP:0040282		TAS	ORPHA:819
+HP:0100716	Self-injurious behavior	ORPHA:819	Smith-Magenis syndrome	exact	MONDO:0008434	HP:0040281		TAS	ORPHA:819
+HP:0100729	Large face	ORPHA:819	Smith-Magenis syndrome	exact	MONDO:0008434	HP:0040281		TAS	ORPHA:819
+HP:5200360	Short REM sleep	ORPHA:819	Smith-Magenis syndrome	exact	MONDO:0008434	HP:0040282		TAS	ORPHA:819

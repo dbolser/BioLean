@@ -1,0 +1,3 @@
+gene_symbol	hgnc_id	mondo_id	disease_title	match_scope	classification	moi	sources	submitters	score
+PAH	HGNC:8582	MONDO:0009861	phenylketonuria	exact	Definitive	AR; Autosomal recessive	ClinGen; GenCC	Aminoacidopathy Gene Curation Expert Panel; ClinGen; G2P; Labcorp Genetics (formerly Invitae); Myriad Women's Health; PanelApp Australia	
+PAH	HGNC:8582	MONDO:0019259	classic phenylketonuria	subtype	Definitive	Autosomal recessive	GenCC	Natera	

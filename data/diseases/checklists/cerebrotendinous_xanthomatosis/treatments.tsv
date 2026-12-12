@@ -1,0 +1,2 @@
+parent_molecule_chembl_id	molecule_name	max_phase_for_ind	mesh_id	mesh_heading	efo_id	ref_types	refs
+CHEMBL240597	CHENODIOL	4.0	MESH:D019294	Xanthomatosis, Cerebrotendinous	MONDO:0008948	ClinicalTrials; EMA	EMA:EMEA/H/C/004061

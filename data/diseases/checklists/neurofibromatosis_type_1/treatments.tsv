@@ -1,0 +1,2 @@
+parent_molecule_chembl_id	molecule_name	max_phase_for_ind	mesh_id	mesh_heading	efo_id	ref_types	refs
+CHEMBL1614701	SELUMETINIB	4.0	MESH:D009456	Neurofibromatosis 1	MONDO:0018975	EMA; FDA	EMA:EMEA/H/C/005244; FDA:label/2020/213756s000lbl.pdf

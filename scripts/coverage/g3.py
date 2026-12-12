@@ -1419,9 +1419,11 @@ def format_report(report: G3Report, verbose: bool = False) -> str:
             f"{len(with_chk_small)} with checklists, {len(modeled_small)} with Lean models, "
             f"{report.small_at_90} at >= 90%."
         )
-        for d in modeled_small:
+        for d in report.small_diseases:
+            if not (d.has_model or d in with_chk_small):
+                continue
             lines.append(
-                f"  {d.slug:<25} "
+                f"  {d.slug:<36} "
                 f"{_fmt_cell(d.checklists['symptoms']):<18} "
                 f"{_fmt_cell(d.checklists['genes']):<15} "
                 f"{_fmt_cell(d.checklists['treatments']):<15} "

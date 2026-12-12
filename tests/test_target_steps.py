@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import csv
+import json
 import sys
 from pathlib import Path
 
@@ -39,11 +40,13 @@ def test_step_terms_and_target_row(tmp_path: Path) -> None:
     assert mondo_mesh(obo, {"MONDO:1"}) == {"MONDO:1": ["MESH:D1"]}
 
 
-def test_every_large_disease_has_mechanisms_and_a_summary_row() -> None:
+def test_every_disease_with_steps_has_mechanisms_and_a_summary_row() -> None:
     summary = {r["slug"]: r for r in read(JOINS / "chembl_target_steps_summary.tsv")}
-    large = [r["slug"] for r in read(REPO_ROOT / "data/diseases/large.tsv")]
-    assert sorted(summary) == sorted(large)
-    for slug in large:
+    checklists = json.loads((REPO_ROOT / "data/diseases/manifest.json").read_text(encoding="utf-8"))["checklists"]
+    with_steps = [slug for slug, c in checklists.items() if c["steps"]["status"] == "imported"]
+    assert {r["slug"] for r in read(REPO_ROOT / "data/diseases/large.tsv")} <= set(with_steps)
+    assert sorted(summary) == sorted(with_steps)
+    for slug in with_steps:
         assert (JOINS / f"{slug}_treatment_mechanisms.tsv").exists()
         s = summary[slug]
         n = [int(s[k]) for k in ("treatments", "with_target", "with_human_target", "joined", "joined_curated_part")]

@@ -1,0 +1,74 @@
+hpo_id	hpo_label	database_id	disease_name	match_scope	mondo_id	frequency	onset	evidence	reference
+HP:0000093	Proteinuria	ORPHA:2134	Atypical hemolytic uremic syndrome	exact	MONDO:0016244	HP:0040281		TAS	ORPHA:2134
+HP:0000790	Hematuria	ORPHA:2134	Atypical hemolytic uremic syndrome	exact	MONDO:0016244	HP:0040281		TAS	ORPHA:2134
+HP:0001871	Abnormality of blood and blood-forming tissues	ORPHA:2134	Atypical hemolytic uremic syndrome	exact	MONDO:0016244	HP:0040281		TAS	ORPHA:2134
+HP:0001873	Thrombocytopenia	ORPHA:2134	Atypical hemolytic uremic syndrome	exact	MONDO:0016244	HP:0040281		TAS	ORPHA:2134
+HP:0001919	Acute kidney injury	ORPHA:2134	Atypical hemolytic uremic syndrome	exact	MONDO:0016244	HP:0040281		TAS	ORPHA:2134
+HP:0001937	Microangiopathic hemolytic anemia	ORPHA:2134	Atypical hemolytic uremic syndrome	exact	MONDO:0016244	HP:0040281		TAS	ORPHA:2134
+HP:0001939	Abnormality of metabolism/homeostasis	ORPHA:2134	Atypical hemolytic uremic syndrome	exact	MONDO:0016244	HP:0040281		TAS	ORPHA:2134
+HP:0004431	Reduced circulating complement concentration	ORPHA:2134	Atypical hemolytic uremic syndrome	exact	MONDO:0016244	HP:0040282		TAS	ORPHA:2134
+HP:0005339	Abnormality of complement system	ORPHA:2134	Atypical hemolytic uremic syndrome	exact	MONDO:0016244	HP:0040282		TAS	ORPHA:2134
+HP:0005356	Decreased circulating complement factor I concentration	ORPHA:2134	Atypical hemolytic uremic syndrome	exact	MONDO:0016244	HP:0040282		TAS	ORPHA:2134
+HP:0005416	Decreased circulating complement factor B concentration	ORPHA:2134	Atypical hemolytic uremic syndrome	exact	MONDO:0016244	HP:0040282		TAS	ORPHA:2134
+HP:0040229	Decreased level of thrombomodulin	ORPHA:2134	Atypical hemolytic uremic syndrome	exact	MONDO:0016244	HP:0040282		TAS	ORPHA:2134
+HP:0045040	Abnormal circulating lactate dehydrogenase concentration	ORPHA:2134	Atypical hemolytic uremic syndrome	exact	MONDO:0016244	HP:0040281		TAS	ORPHA:2134
+HP:0000093	Proteinuria	OMIM:612922	Hemolytic uremic syndrome, atypical, susceptibility to, 2	subtype	MONDO:0013040			TAS	OMIM:612922
+HP:0000093	Proteinuria	OMIM:612923	Hemolytic uremic syndrome, atypical, susceptibility to, 3	subtype	MONDO:0013041			TAS	OMIM:612923
+HP:0000093	Proteinuria	OMIM:612924	Hemolytic uremic syndrome, atypical, susceptibility to, 4	subtype	MONDO:0013042			TAS	OMIM:612924
+HP:0000093	Proteinuria	OMIM:612925	Hemolytic uremic syndrome, atypical, susceptibility to, 5	subtype	MONDO:0013043			TAS	OMIM:612925
+HP:0000093	Proteinuria	OMIM:612926	Hemolytic uremic syndrome, atypical, susceptibility to, 6	subtype	MONDO:0013044			TAS	OMIM:612926
+HP:0000790	Hematuria	OMIM:612922	Hemolytic uremic syndrome, atypical, susceptibility to, 2	subtype	MONDO:0013040			TAS	OMIM:612922
+HP:0000790	Hematuria	OMIM:612923	Hemolytic uremic syndrome, atypical, susceptibility to, 3	subtype	MONDO:0013041			TAS	OMIM:612923
+HP:0000790	Hematuria	OMIM:612924	Hemolytic uremic syndrome, atypical, susceptibility to, 4	subtype	MONDO:0013042			TAS	OMIM:612924
+HP:0000790	Hematuria	OMIM:612925	Hemolytic uremic syndrome, atypical, susceptibility to, 5	subtype	MONDO:0013043			TAS	OMIM:612925
+HP:0000790	Hematuria	OMIM:612926	Hemolytic uremic syndrome, atypical, susceptibility to, 6	subtype	MONDO:0013044			TAS	OMIM:612926
+HP:0000822	Hypertension	OMIM:612922	Hemolytic uremic syndrome, atypical, susceptibility to, 2	subtype	MONDO:0013040	HP:0040282		TAS	OMIM:612922
+HP:0000822	Hypertension	OMIM:612923	Hemolytic uremic syndrome, atypical, susceptibility to, 3	subtype	MONDO:0013041	HP:0040282		TAS	OMIM:612923
+HP:0000822	Hypertension	OMIM:612924	Hemolytic uremic syndrome, atypical, susceptibility to, 4	subtype	MONDO:0013042	HP:0040282		TAS	OMIM:612924
+HP:0000822	Hypertension	OMIM:612925	Hemolytic uremic syndrome, atypical, susceptibility to, 5	subtype	MONDO:0013043	HP:0040282		TAS	OMIM:612925
+HP:0000822	Hypertension	OMIM:612926	Hemolytic uremic syndrome, atypical, susceptibility to, 6	subtype	MONDO:0013044	HP:0040282		TAS	OMIM:612926
+HP:0001873	Thrombocytopenia	OMIM:612922	Hemolytic uremic syndrome, atypical, susceptibility to, 2	subtype	MONDO:0013040			TAS	OMIM:612922
+HP:0001873	Thrombocytopenia	OMIM:612923	Hemolytic uremic syndrome, atypical, susceptibility to, 3	subtype	MONDO:0013041			TAS	OMIM:612923
+HP:0001873	Thrombocytopenia	OMIM:612924	Hemolytic uremic syndrome, atypical, susceptibility to, 4	subtype	MONDO:0013042			TAS	OMIM:612924
+HP:0001873	Thrombocytopenia	OMIM:612925	Hemolytic uremic syndrome, atypical, susceptibility to, 5	subtype	MONDO:0013043			TAS	OMIM:612925
+HP:0001873	Thrombocytopenia	OMIM:612926	Hemolytic uremic syndrome, atypical, susceptibility to, 6	subtype	MONDO:0013044			TAS	OMIM:612926
+HP:0001903	Anemia	OMIM:612922	Hemolytic uremic syndrome, atypical, susceptibility to, 2	subtype	MONDO:0013040			TAS	OMIM:612922
+HP:0001903	Anemia	OMIM:612923	Hemolytic uremic syndrome, atypical, susceptibility to, 3	subtype	MONDO:0013041			TAS	OMIM:612923
+HP:0001903	Anemia	OMIM:612924	Hemolytic uremic syndrome, atypical, susceptibility to, 4	subtype	MONDO:0013042			TAS	OMIM:612924
+HP:0001903	Anemia	OMIM:612925	Hemolytic uremic syndrome, atypical, susceptibility to, 5	subtype	MONDO:0013043			TAS	OMIM:612925
+HP:0001903	Anemia	OMIM:612926	Hemolytic uremic syndrome, atypical, susceptibility to, 6	subtype	MONDO:0013044			TAS	OMIM:612926
+HP:0001919	Acute kidney injury	OMIM:612922	Hemolytic uremic syndrome, atypical, susceptibility to, 2	subtype	MONDO:0013040	2/2		PCS	PMID:14615110
+HP:0001919	Acute kidney injury	OMIM:612923	Hemolytic uremic syndrome, atypical, susceptibility to, 3	subtype	MONDO:0013041			TAS	OMIM:612923
+HP:0001919	Acute kidney injury	OMIM:612924	Hemolytic uremic syndrome, atypical, susceptibility to, 4	subtype	MONDO:0013042			PCS	PMID:17182750
+HP:0001919	Acute kidney injury	OMIM:612925	Hemolytic uremic syndrome, atypical, susceptibility to, 5	subtype	MONDO:0013043			TAS	OMIM:612925
+HP:0001919	Acute kidney injury	OMIM:612926	Hemolytic uremic syndrome, atypical, susceptibility to, 6	subtype	MONDO:0013044			TAS	OMIM:612926
+HP:0001937	Microangiopathic hemolytic anemia	OMIM:612922	Hemolytic uremic syndrome, atypical, susceptibility to, 2	subtype	MONDO:0013040	2/2		PCS	PMID:14615110
+HP:0001937	Microangiopathic hemolytic anemia	OMIM:612923	Hemolytic uremic syndrome, atypical, susceptibility to, 3	subtype	MONDO:0013041	3/5		PCS	PMID:15173250
+HP:0001937	Microangiopathic hemolytic anemia	OMIM:612924	Hemolytic uremic syndrome, atypical, susceptibility to, 4	subtype	MONDO:0013042			TAS	OMIM:612924
+HP:0001937	Microangiopathic hemolytic anemia	OMIM:612925	Hemolytic uremic syndrome, atypical, susceptibility to, 5	subtype	MONDO:0013043			TAS	OMIM:612925
+HP:0001937	Microangiopathic hemolytic anemia	OMIM:612926	Hemolytic uremic syndrome, atypical, susceptibility to, 6	subtype	MONDO:0013044			TAS	OMIM:612926
+HP:0003138	Increased blood urea nitrogen	OMIM:612922	Hemolytic uremic syndrome, atypical, susceptibility to, 2	subtype	MONDO:0013040			TAS	OMIM:612922
+HP:0003138	Increased blood urea nitrogen	OMIM:612923	Hemolytic uremic syndrome, atypical, susceptibility to, 3	subtype	MONDO:0013041			TAS	OMIM:612923
+HP:0003138	Increased blood urea nitrogen	OMIM:612924	Hemolytic uremic syndrome, atypical, susceptibility to, 4	subtype	MONDO:0013042			TAS	OMIM:612924
+HP:0003138	Increased blood urea nitrogen	OMIM:612925	Hemolytic uremic syndrome, atypical, susceptibility to, 5	subtype	MONDO:0013043			TAS	OMIM:612925
+HP:0003138	Increased blood urea nitrogen	OMIM:612926	Hemolytic uremic syndrome, atypical, susceptibility to, 6	subtype	MONDO:0013044			TAS	OMIM:612926
+HP:0003259	Elevated circulating creatinine concentration	OMIM:612922	Hemolytic uremic syndrome, atypical, susceptibility to, 2	subtype	MONDO:0013040			TAS	OMIM:612922
+HP:0003259	Elevated circulating creatinine concentration	OMIM:612923	Hemolytic uremic syndrome, atypical, susceptibility to, 3	subtype	MONDO:0013041			TAS	OMIM:612923
+HP:0003259	Elevated circulating creatinine concentration	OMIM:612924	Hemolytic uremic syndrome, atypical, susceptibility to, 4	subtype	MONDO:0013042			TAS	OMIM:612924
+HP:0003259	Elevated circulating creatinine concentration	OMIM:612925	Hemolytic uremic syndrome, atypical, susceptibility to, 5	subtype	MONDO:0013043			TAS	OMIM:612925
+HP:0003259	Elevated circulating creatinine concentration	OMIM:612926	Hemolytic uremic syndrome, atypical, susceptibility to, 6	subtype	MONDO:0013044			TAS	OMIM:612926
+HP:0003774	Stage 5 chronic kidney disease	OMIM:612925	Hemolytic uremic syndrome, atypical, susceptibility to, 5	subtype	MONDO:0013043	8/14		PCS	PMID:18796626
+HP:0005421	Decreased circulating complement C3 concentration	OMIM:612922	Hemolytic uremic syndrome, atypical, susceptibility to, 2	subtype	MONDO:0013040	1/2		PCS	PMID:14615110
+HP:0005421	Decreased circulating complement C3 concentration	OMIM:612923	Hemolytic uremic syndrome, atypical, susceptibility to, 3	subtype	MONDO:0013041	2/3		PCS	PMID:15173250
+HP:0005421	Decreased circulating complement C3 concentration	OMIM:612925	Hemolytic uremic syndrome, atypical, susceptibility to, 5	subtype	MONDO:0013043	14/14		PCS	PMID:18796626
+HP:0005421	Decreased circulating complement C3 concentration	OMIM:612926	Hemolytic uremic syndrome, atypical, susceptibility to, 6	subtype	MONDO:0013044	3/7		PCS	PMID:19625716
+HP:0005575	Hemolytic-uremic syndrome	OMIM:612922	Hemolytic uremic syndrome, atypical, susceptibility to, 2	subtype	MONDO:0013040	2/2		PCS	PMID:14615110
+HP:0005575	Hemolytic-uremic syndrome	OMIM:612923	Hemolytic uremic syndrome, atypical, susceptibility to, 3	subtype	MONDO:0013041	3/5		PCS	PMID:15173250
+HP:0005575	Hemolytic-uremic syndrome	OMIM:612924	Hemolytic uremic syndrome, atypical, susceptibility to, 4	subtype	MONDO:0013042	9/12		PCS	PMID:17182750
+HP:0005575	Hemolytic-uremic syndrome	OMIM:612925	Hemolytic uremic syndrome, atypical, susceptibility to, 5	subtype	MONDO:0013043			PCS	PMID:18796626
+HP:0005575	Hemolytic-uremic syndrome	OMIM:612926	Hemolytic uremic syndrome, atypical, susceptibility to, 6	subtype	MONDO:0013044	7/7		PCS	PMID:19625716
+HP:0100519	Anuria	OMIM:612922	Hemolytic uremic syndrome, atypical, susceptibility to, 2	subtype	MONDO:0013040			TAS	OMIM:612922
+HP:0100519	Anuria	OMIM:612923	Hemolytic uremic syndrome, atypical, susceptibility to, 3	subtype	MONDO:0013041			TAS	OMIM:612923
+HP:0100519	Anuria	OMIM:612924	Hemolytic uremic syndrome, atypical, susceptibility to, 4	subtype	MONDO:0013042			TAS	OMIM:612924
+HP:0100519	Anuria	OMIM:612925	Hemolytic uremic syndrome, atypical, susceptibility to, 5	subtype	MONDO:0013043			TAS	OMIM:612925
+HP:0100519	Anuria	OMIM:612926	Hemolytic uremic syndrome, atypical, susceptibility to, 6	subtype	MONDO:0013044			TAS	OMIM:612926

@@ -1,0 +1,95 @@
+hpo_id	hpo_label	database_id	disease_name	match_scope	mondo_id	frequency	onset	evidence	reference
+HP:0000225	Gingival bleeding	OMIM:306700	Hemophilia A	exact	MONDO:0010602	39/151		PCS	PMID:34017743
+HP:0000421	Epistaxis	OMIM:306700	Hemophilia A	exact	MONDO:0010602	21/151		PCS	PMID:34017743
+HP:0000967	Petechiae	OMIM:306700	Hemophilia A	exact	MONDO:0010602	7/151		PCS	PMID:34017743
+HP:0000978	Bruising susceptibility	OMIM:306700	Hemophilia A	exact	MONDO:0010602	132/151		PCS	PMID:34017743
+HP:0000979	Purpura	OMIM:306700	Hemophilia A	exact	MONDO:0010602	7/151		PCS	PMID:34017743
+HP:0001386	Joint swelling	ORPHA:98878	Hemophilia A	exact	MONDO:0010602	HP:0040281		TAS	ORPHA:98878
+HP:0001892	Abnormal bleeding	OMIM:134500	Factor VIII deficiency	exact	MONDO:0010602			IEA	OMIM:134500
+HP:0001907	Thromboembolism	ORPHA:98878	Hemophilia A	exact	MONDO:0010602	HP:0040282		TAS	ORPHA:98878
+HP:0001934	Persistent bleeding after trauma	OMIM:306700	Hemophilia A	exact	MONDO:0010602	116/151		PCS	PMID:34017743
+HP:0002170	Intracranial hemorrhage	ORPHA:98878	Hemophilia A	exact	MONDO:0010602	HP:0040284		TAS	ORPHA:98878
+HP:0002239	Gastrointestinal hemorrhage	ORPHA:98878	Hemophilia A	exact	MONDO:0010602	HP:0040283		TAS	ORPHA:98878
+HP:0002248	Hematemesis	OMIM:306700	Hemophilia A	exact	MONDO:0010602	19/151		PCS	PMID:34017743
+HP:0002249	Melena	OMIM:306700	Hemophilia A	exact	MONDO:0010602	19/151		PCS	PMID:34017743
+HP:0002758	Osteoarthritis	OMIM:306700	Hemophilia A	exact	MONDO:0010602			IEA	OMIM:306700
+HP:0002829	Arthralgia	ORPHA:98878	Hemophilia A	exact	MONDO:0010602	HP:0040281		TAS	ORPHA:98878
+HP:0003125	Reduced factor VIII activity	OMIM:134500	Factor VIII deficiency	exact	MONDO:0010602			IEA	OMIM:134500
+HP:0003125	Reduced factor VIII activity	OMIM:306700	Hemophilia A	exact	MONDO:0010602			PCS	PMID:8259143
+HP:0003125	Reduced factor VIII activity	ORPHA:98878	Hemophilia A	exact	MONDO:0010602	HP:0040281		TAS	ORPHA:98878
+HP:0003645	Prolonged partial thromboplastin time	OMIM:306700	Hemophilia A	exact	MONDO:0010602			PCS	PMID:8259143
+HP:0005261	Joint hemorrhage	OMIM:306700	Hemophilia A	exact	MONDO:0010602	96/151		PCS	PMID:34017743
+HP:0005261	Joint hemorrhage	ORPHA:98878	Hemophilia A	exact	MONDO:0010602	HP:0040283		TAS	ORPHA:98878
+HP:0007420	Spontaneous hematomas	ORPHA:98878	Hemophilia A	exact	MONDO:0010602	HP:0040282		TAS	ORPHA:98878
+HP:0009811	Abnormality of the elbow	ORPHA:98878	Hemophilia A	exact	MONDO:0010602	HP:0040283		TAS	ORPHA:98878
+HP:0011889	Bleeding with minor or no trauma	ORPHA:98878	Hemophilia A	exact	MONDO:0010602	HP:0040281		TAS	ORPHA:98878
+HP:0012223	Splenic rupture	ORPHA:98878	Hemophilia A	exact	MONDO:0010602	HP:0040284		TAS	ORPHA:98878
+HP:0012233	Intramuscular hematoma	ORPHA:98878	Hemophilia A	exact	MONDO:0010602	HP:0040283		TAS	ORPHA:98878
+HP:0030140	Oral cavity bleeding	ORPHA:98878	Hemophilia A	exact	MONDO:0010602	HP:0040282		TAS	ORPHA:98878
+HP:0030746	Intraventricular hemorrhage	ORPHA:98878	Hemophilia A	exact	MONDO:0010602	HP:0040283		TAS	ORPHA:98878
+HP:0040242	Muscle hemorrhage	OMIM:306700	Hemophilia A	exact	MONDO:0010602			PCS	PMID:8259143
+HP:0000132	Menorrhagia	ORPHA:169802	Severe hemophilia A	subtype	MONDO:0015719	HP:0040283		TAS	ORPHA:169802
+HP:0000132	Menorrhagia	ORPHA:177926	Bleeding disorder in hemophilia A carriers	subtype	MONDO:0015787	HP:0040282		TAS	ORPHA:177926
+HP:0000225	Gingival bleeding	ORPHA:169805	Moderate hemophilia A	subtype	MONDO:0015720	HP:0040282		TAS	ORPHA:169805
+HP:0000421	Epistaxis	ORPHA:169802	Severe hemophilia A	subtype	MONDO:0015719	HP:0040282		TAS	ORPHA:169802
+HP:0000421	Epistaxis	ORPHA:177926	Bleeding disorder in hemophilia A carriers	subtype	MONDO:0015787	HP:0040282		TAS	ORPHA:177926
+HP:0000790	Hematuria	ORPHA:169805	Moderate hemophilia A	subtype	MONDO:0015720	HP:0040283		TAS	ORPHA:169805
+HP:0000978	Bruising susceptibility	ORPHA:169802	Severe hemophilia A	subtype	MONDO:0015719	HP:0040282		TAS	ORPHA:169802
+HP:0000978	Bruising susceptibility	ORPHA:177926	Bleeding disorder in hemophilia A carriers	subtype	MONDO:0015787	HP:0040281		TAS	ORPHA:177926
+HP:0001058	Poor wound healing	ORPHA:169802	Severe hemophilia A	subtype	MONDO:0015719	HP:0040282		TAS	ORPHA:169802
+HP:0001250	Seizure	ORPHA:169805	Moderate hemophilia A	subtype	MONDO:0015720	HP:0040284		TAS	ORPHA:169805
+HP:0001376	Limitation of joint mobility	ORPHA:169802	Severe hemophilia A	subtype	MONDO:0015719	HP:0040283		TAS	ORPHA:169802
+HP:0001376	Limitation of joint mobility	ORPHA:169805	Moderate hemophilia A	subtype	MONDO:0015720	HP:0040283		TAS	ORPHA:169805
+HP:0001386	Joint swelling	ORPHA:169802	Severe hemophilia A	subtype	MONDO:0015719	HP:0040282		TAS	ORPHA:169802
+HP:0001386	Joint swelling	ORPHA:169805	Moderate hemophilia A	subtype	MONDO:0015720	HP:0040283		TAS	ORPHA:169805
+HP:0001892	Abnormal bleeding	ORPHA:169805	Moderate hemophilia A	subtype	MONDO:0015720	HP:0040281		TAS	ORPHA:169805
+HP:0001892	Abnormal bleeding	ORPHA:177926	Bleeding disorder in hemophilia A carriers	subtype	MONDO:0015787	HP:0040282		TAS	ORPHA:177926
+HP:0001903	Anemia	ORPHA:169802	Severe hemophilia A	subtype	MONDO:0015719	HP:0040283		TAS	ORPHA:169802
+HP:0001933	Subcutaneous hemorrhage	ORPHA:169805	Moderate hemophilia A	subtype	MONDO:0015720	HP:0040282		TAS	ORPHA:169805
+HP:0001934	Persistent bleeding after trauma	ORPHA:169802	Severe hemophilia A	subtype	MONDO:0015719	HP:0040282		TAS	ORPHA:169802
+HP:0002170	Intracranial hemorrhage	ORPHA:169802	Severe hemophilia A	subtype	MONDO:0015719	HP:0040283		TAS	ORPHA:169802
+HP:0002170	Intracranial hemorrhage	ORPHA:169805	Moderate hemophilia A	subtype	MONDO:0015720	HP:0040283		TAS	ORPHA:169805
+HP:0002239	Gastrointestinal hemorrhage	ORPHA:169802	Severe hemophilia A	subtype	MONDO:0015719	HP:0040283		TAS	ORPHA:169802
+HP:0002239	Gastrointestinal hemorrhage	ORPHA:169805	Moderate hemophilia A	subtype	MONDO:0015720	HP:0040283		TAS	ORPHA:169805
+HP:0002315	Headache	ORPHA:169802	Severe hemophilia A	subtype	MONDO:0015719	HP:0040283		TAS	ORPHA:169802
+HP:0002315	Headache	ORPHA:169805	Moderate hemophilia A	subtype	MONDO:0015720	HP:0040283		TAS	ORPHA:169805
+HP:0002829	Arthralgia	ORPHA:169802	Severe hemophilia A	subtype	MONDO:0015719	HP:0040283		TAS	ORPHA:169802
+HP:0002829	Arthralgia	ORPHA:169805	Moderate hemophilia A	subtype	MONDO:0015720	HP:0040282		TAS	ORPHA:169805
+HP:0003040	Arthropathy	ORPHA:169805	Moderate hemophilia A	subtype	MONDO:0015720	HP:0040283		TAS	ORPHA:169805
+HP:0003121	Limb joint contracture	ORPHA:169802	Severe hemophilia A	subtype	MONDO:0015719	HP:0040283		TAS	ORPHA:169802
+HP:0003125	Reduced factor VIII activity	ORPHA:169802	Severe hemophilia A	subtype	MONDO:0015719	HP:0040281		TAS	ORPHA:169802
+HP:0003125	Reduced factor VIII activity	ORPHA:169805	Moderate hemophilia A	subtype	MONDO:0015720	HP:0040281		TAS	ORPHA:169805
+HP:0003125	Reduced factor VIII activity	ORPHA:177926	Bleeding disorder in hemophilia A carriers	subtype	MONDO:0015787	HP:0040281		TAS	ORPHA:177926
+HP:0003273	Hip contracture	ORPHA:169805	Moderate hemophilia A	subtype	MONDO:0015720	HP:0040284		TAS	ORPHA:169805
+HP:0003645	Prolonged partial thromboplastin time	ORPHA:169802	Severe hemophilia A	subtype	MONDO:0015719	HP:0040281		TAS	ORPHA:169802
+HP:0003645	Prolonged partial thromboplastin time	ORPHA:169805	Moderate hemophilia A	subtype	MONDO:0015720	HP:0040281		TAS	ORPHA:169805
+HP:0003645	Prolonged partial thromboplastin time	ORPHA:177926	Bleeding disorder in hemophilia A carriers	subtype	MONDO:0015787	HP:0040283		TAS	ORPHA:177926
+HP:0004846	Prolonged bleeding after surgery	ORPHA:169802	Severe hemophilia A	subtype	MONDO:0015719	HP:0040282		TAS	ORPHA:169802
+HP:0004846	Prolonged bleeding after surgery	ORPHA:169805	Moderate hemophilia A	subtype	MONDO:0015720	HP:0040283		TAS	ORPHA:169805
+HP:0004846	Prolonged bleeding after surgery	ORPHA:177926	Bleeding disorder in hemophilia A carriers	subtype	MONDO:0015787	HP:0040282		TAS	ORPHA:177926
+HP:0005187	Progressive joint destruction	ORPHA:169802	Severe hemophilia A	subtype	MONDO:0015719	HP:0040283		TAS	ORPHA:169802
+HP:0005261	Joint hemorrhage	ORPHA:169802	Severe hemophilia A	subtype	MONDO:0015719	HP:0040282		TAS	ORPHA:169802
+HP:0005261	Joint hemorrhage	ORPHA:169805	Moderate hemophilia A	subtype	MONDO:0015720	HP:0040282		TAS	ORPHA:169805
+HP:0005261	Joint hemorrhage	ORPHA:177926	Bleeding disorder in hemophilia A carriers	subtype	MONDO:0015787	HP:0040283		TAS	ORPHA:177926
+HP:0006298	Prolonged bleeding after dental extraction	ORPHA:169805	Moderate hemophilia A	subtype	MONDO:0015720	HP:0040283		TAS	ORPHA:169805
+HP:0006298	Prolonged bleeding after dental extraction	ORPHA:177926	Bleeding disorder in hemophilia A carriers	subtype	MONDO:0015787	HP:0040282		TAS	ORPHA:177926
+HP:0007420	Spontaneous hematomas	ORPHA:169805	Moderate hemophilia A	subtype	MONDO:0015720	HP:0040284		TAS	ORPHA:169805
+HP:0007420	Spontaneous hematomas	ORPHA:177926	Bleeding disorder in hemophilia A carriers	subtype	MONDO:0015787	HP:0040284		TAS	ORPHA:177926
+HP:0008330	Reduced von Willebrand factor activity	ORPHA:169802	Severe hemophilia A	subtype	MONDO:0015719	HP:0040283		TAS	ORPHA:169802
+HP:0011889	Bleeding with minor or no trauma	ORPHA:169805	Moderate hemophilia A	subtype	MONDO:0015720	HP:0040282		TAS	ORPHA:169805
+HP:0011890	Prolonged bleeding following procedure	ORPHA:177926	Bleeding disorder in hemophilia A carriers	subtype	MONDO:0015787	HP:0040282		TAS	ORPHA:177926
+HP:0011891	Post-partum hemorrhage	ORPHA:177926	Bleeding disorder in hemophilia A carriers	subtype	MONDO:0015787	HP:0040282		TAS	ORPHA:177926
+HP:0012233	Intramuscular hematoma	ORPHA:169802	Severe hemophilia A	subtype	MONDO:0015719	HP:0040283		TAS	ORPHA:169802
+HP:0012233	Intramuscular hematoma	ORPHA:169805	Moderate hemophilia A	subtype	MONDO:0015720	HP:0040282		TAS	ORPHA:169805
+HP:0012541	Cephalohematoma	ORPHA:169802	Severe hemophilia A	subtype	MONDO:0015719	HP:0040283		TAS	ORPHA:169802
+HP:0012587	Macroscopic hematuria	ORPHA:169802	Severe hemophilia A	subtype	MONDO:0015719	HP:0040283		TAS	ORPHA:169802
+HP:0030137	Prolonged bleeding following circumcision	ORPHA:169802	Severe hemophilia A	subtype	MONDO:0015719	HP:0040283		TAS	ORPHA:169802
+HP:0030140	Oral cavity bleeding	ORPHA:169802	Severe hemophilia A	subtype	MONDO:0015719	HP:0040282		TAS	ORPHA:169802
+HP:0030746	Intraventricular hemorrhage	ORPHA:169805	Moderate hemophilia A	subtype	MONDO:0015720	HP:0040284		TAS	ORPHA:169805
+HP:0100309	Subdural hemorrhage	ORPHA:169802	Severe hemophilia A	subtype	MONDO:0015719	HP:0040283		TAS	ORPHA:169802
+HP:0100309	Subdural hemorrhage	ORPHA:169805	Moderate hemophilia A	subtype	MONDO:0015720	HP:0040283		TAS	ORPHA:169805
+HP:0100310	Epidural hemorrhage	ORPHA:169802	Severe hemophilia A	subtype	MONDO:0015719	HP:0040283		TAS	ORPHA:169802
+HP:0100310	Epidural hemorrhage	ORPHA:169805	Moderate hemophilia A	subtype	MONDO:0015720	HP:0040284		TAS	ORPHA:169805
+HP:0100769	Synovitis	ORPHA:169802	Severe hemophilia A	subtype	MONDO:0015719	HP:0040283		TAS	ORPHA:169802
+HP:0100769	Synovitis	ORPHA:169805	Moderate hemophilia A	subtype	MONDO:0015720	HP:0040283		TAS	ORPHA:169805
+HP:0100773	Cartilage destruction	ORPHA:169805	Moderate hemophilia A	subtype	MONDO:0015720	HP:0040283		TAS	ORPHA:169805

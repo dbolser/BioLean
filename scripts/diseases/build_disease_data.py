@@ -33,6 +33,7 @@ import re
 import urllib.parse
 import urllib.request
 from collections import defaultdict
+from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -133,6 +134,16 @@ LARGE_DISEASES: list[tuple[str, str, str, str, str, str]] = [
         "subtype",
     ),
 ]
+
+# Small diseases with no DisMech file of their own whose steps come from a subtype's file (G3.12b), as CAD's and
+# colorectal cancer's do. Checked at build time: the file's disease must be a MONDO descendant of the disease. Each has
+# a sibling file too (HIV wasting syndrome, postpoliomyelitis syndrome: a complication, not the disease), so no rule
+# picks the file. Pulmonary fibrosis has none: its only subtype file is graphite pneumoconiosis, and MONDO files
+# idiopathic pulmonary fibrosis under interstitial lung disease, not pulmonary fibrosis.
+SMALL_DISMECH_SUBTYPES: dict[str, str] = {
+    "hiv_infectious_disease": "Acquired_Immunodeficiency_Syndrome.yaml",  # AIDS, MONDO:0012268
+    "poliomyelitis": "Paralytic_Poliomyelitis.yaml",  # MONDO:0000341
+}
 
 # Diseases named in A-level biology (AQA 7402 / OCR A H420), excluding the 6
 # already in LARGE_DISEASES (type 1 & 2 diabetes, asthma, CAD, TB, colorectal cancer).
@@ -512,8 +523,10 @@ def fetch_opentargets_genetic_targets(
     index, size = 0, 200
     while True:
         disease = ot_graphql(OT_ASSOC_QUERY, {"id": ot_id, "index": index, "size": size})["disease"]
-        if disease is None:
+        if disease is None and ot_id in OT_DISEASE_ID_OVERRIDES.values():
             raise RuntimeError(f"Open Targets has no disease {ot_id} (for {mondo_id})")
+        if disease is None:  # Open Targets leaves out some MONDO diseases (cholera): no genes from it
+            disease = {"id": ot_id, "name": "", "associatedTargets": {"rows": []}}
         batch = disease["associatedTargets"]["rows"]
         rows.extend(batch)
         if not batch or genetic_score(batch[-1]) < OT_GENETIC_CUT:
@@ -661,6 +674,320 @@ def count_hpo_symptoms_for_mondo(
     return len({r["hpo_id"] for db in db_ids for r in hpo_by_db.get(db, ())})
 
 
+@dataclass
+class Sources:
+    """The parsed pinned imports one disease's checklists are built from."""
+
+    cache_dir: Path
+    refresh: bool
+    mondo_terms: dict[str, dict[str, Any]]
+    mondo_children: dict[str, set[str]]
+    hpo_labels: dict[str, str]
+    hpo_by_db: dict[str, list[dict[str, str]]]
+    hpoa_version: str
+    gencc_by_mondo: dict[str, list[dict[str, str]]]
+    clingen_by_mondo: dict[str, list[dict[str, str]]]
+    ot_version: str
+
+
+def load_dismech(dismech_file: str, cache_dir: Path, refresh: bool) -> tuple[dict[str, Any], str]:
+    """A DisMech YAML file at the pinned commit, and the MONDO id of its disease term."""
+    dm_cache = cache_dir / "dismech_yaml" / dismech_file
+    fetch_to_cache(f"{DISMECH_RAW_BASE}/{dismech_file}", dm_cache, refresh)
+    dm_doc = yaml.safe_load(dm_cache.read_text(encoding="utf-8"))
+    dm_term = (dm_doc.get("disease_term") or {}).get("term") or {}
+    return dm_doc, dm_term.get("id", "")
+
+
+def symptom_checklist(
+    src: Sources, mondo_id: str, dm_doc: dict[str, Any] | None, dismech_file: str, dm_mondo_id: str
+) -> tuple[list[dict[str, Any]], str, list[str]]:
+    """HPO phenotype.hpoa rows for the disease and its MONDO subtypes; else the DisMech file's HPO-coded
+    phenotypes (G3.1b). Returns the rows, their source, and DisMech phenotype names with no HPO term."""
+    rows: list[dict[str, Any]] = []
+    seen: set[tuple[str, str, str]] = set()
+    for mid in sorted(get_descendants(mondo_id, src.mondo_children)):
+        scope = "exact" if mid == mondo_id else "subtype"
+        for db_id in sorted(xrefs_to_hpo_db_ids(src.mondo_terms[mid]["exact_xrefs"])):
+            for rec in src.hpo_by_db.get(db_id, ()):
+                key = (rec["hpo_id"], rec["database_id"], rec["reference"])
+                if key in seen:
+                    continue
+                seen.add(key)
+                rows.append(
+                    {
+                        "hpo_id": rec["hpo_id"],
+                        "hpo_label": src.hpo_labels.get(rec["hpo_id"], ""),
+                        "database_id": rec["database_id"],
+                        "disease_name": rec["disease_name"],
+                        "match_scope": scope,
+                        "mondo_id": mid,
+                        "frequency": rec["frequency"],
+                        "onset": rec["onset"],
+                        "evidence": rec["evidence"],
+                        "reference": rec["reference"],
+                    }
+                )
+    source, unmapped = "hpo", []
+    if not rows and dm_doc is not None:
+        rows, unmapped = dismech_symptom_rows(dm_doc, dismech_file, mondo_id, dm_mondo_id)
+        source = "dismech"
+    rows.sort(
+        key=lambda r: (0 if r["match_scope"] == "exact" else 1, r["hpo_id"], r["database_id"], r["reference"])
+    )
+    return rows, source, unmapped
+
+
+def gene_checklist(src: Sources, mondo_id: str) -> tuple[list[dict[str, Any]], str, dict[str, Any] | None]:
+    """GenCC and ClinGen Definitive or Strong genes of the disease and its MONDO subtypes; else Open Targets genes
+    at or above the genetic association cut (G3.1b). Returns the rows, their source and the Open Targets answer."""
+    gene_agg: dict[tuple[str, str], dict[str, Any]] = {}
+    for mid in sorted(get_descendants(mondo_id, src.mondo_children)):
+        scope = "exact" if mid == mondo_id else "subtype"
+        for rec in src.gencc_by_mondo.get(mid, []) + src.clingen_by_mondo.get(mid, []):
+            gsym = rec["gene_symbol"]
+            if not gsym:
+                continue
+            entry = gene_agg.setdefault(
+                (gsym, mid),
+                {
+                    "gene_symbol": gsym,
+                    "hgnc_id": rec["hgnc_id"],
+                    "mondo_id": mid,
+                    "disease_title": rec["disease_title"],
+                    "match_scope": scope,
+                    "classifications": set(),
+                    "mois": set(),
+                    "sources": set(),
+                    "submitters": set(),
+                },
+            )
+            if not entry["hgnc_id"] and rec["hgnc_id"]:
+                entry["hgnc_id"] = rec["hgnc_id"]
+            entry["classifications"].add(rec["classification"])
+            if rec["moi"]:
+                entry["mois"].add(rec["moi"])
+            entry["sources"].add(rec["source"])
+            if rec["submitter"]:
+                entry["submitters"].add(rec["submitter"])
+    rows: list[dict[str, Any]] = [
+        {
+            "gene_symbol": e["gene_symbol"],
+            "hgnc_id": e["hgnc_id"],
+            "mondo_id": e["mondo_id"],
+            "disease_title": e["disease_title"],
+            "match_scope": e["match_scope"],
+            "classification": "Definitive" if "Definitive" in e["classifications"] else "Strong",
+            "moi": "; ".join(sorted(e["mois"])),
+            "sources": "; ".join(sorted(e["sources"])),
+            "submitters": "; ".join(sorted(e["submitters"])),
+        }
+        for e in gene_agg.values()
+    ]
+    rows.sort(
+        key=lambda r: (
+            0 if r["match_scope"] == "exact" else 1,
+            0 if r["classification"] == "Definitive" else 1,
+            r["gene_symbol"],
+            r["mondo_id"],
+        )
+    )
+    if rows:
+        return rows, "gencc+clingen", None
+    ot_disease = fetch_opentargets_genetic_targets(mondo_id, src.cache_dir, src.refresh)
+    return opentargets_gene_rows(ot_disease, mondo_id, src.ot_version), "opentargets", ot_disease
+
+
+def treatment_checklist(
+    indications: list[dict[str, Any]], chembl_names: dict[str, str]
+) -> list[dict[str, Any]]:
+    """One row per approved drug (ChEMBL indications, max_phase_for_ind=4), pooled over the disease's MeSH ids."""
+    drug_agg: dict[str, dict[str, Any]] = {}
+    for ind in indications:
+        pid = ind.get("parent_molecule_chembl_id") or ind.get("molecule_chembl_id")
+        if not pid or (pid, ind.get("mesh_id", "")) in CHEMBL_KNOWN_BAD_INDICATIONS:
+            continue
+        entry = drug_agg.setdefault(
+            pid,
+            {
+                "parent_molecule_chembl_id": pid,
+                "molecule_name": chembl_names.get(pid, pid),
+                "max_phase_for_ind": str(ind.get("max_phase_for_ind", "4.0")),
+                "mesh_ids": set(),
+                "mesh_heading": ind.get("mesh_heading") or "",
+                "efo_ids": set(),
+                "ref_types": set(),
+                "refs": set(),
+            },
+        )
+        entry["mesh_ids"].add(f"MESH:{ind['mesh_id']}")
+        if ind.get("efo_id"):
+            entry["efo_ids"].add(ind["efo_id"])
+        for ref in ind.get("indication_refs") or []:
+            rt = ref.get("ref_type")
+            rid = ref.get("ref_id")
+            if rt:
+                entry["ref_types"].add(rt)
+            # Keep concise regulatory refs (skip long ClinicalTrials NCT / DailyMed UUID lists)
+            if rt in {"ATC", "EMA", "FDA"} and rid:
+                entry["refs"].add(f"{rt}:{rid}")
+    rows = [
+        {
+            "parent_molecule_chembl_id": e["parent_molecule_chembl_id"],
+            "molecule_name": e["molecule_name"],
+            "max_phase_for_ind": e["max_phase_for_ind"],
+            "mesh_id": "; ".join(sorted(e["mesh_ids"])),
+            "mesh_heading": e["mesh_heading"],
+            "efo_id": "; ".join(sorted(e["efo_ids"])),
+            "ref_types": "; ".join(sorted(e["ref_types"])),
+            "refs": "; ".join(sorted(e["refs"])),
+        }
+        for e in drug_agg.values()
+    ]
+    rows.sort(key=lambda r: (r["molecule_name"].lower(), r["parent_molecule_chembl_id"]))
+    return rows
+
+
+def step_checklist(dm_doc: dict[str, Any] | None, dismech_file: str, dismech_match: str) -> list[dict[str, Any]]:
+    """One row per DisMech pathophysiology entry, in file order."""
+    rows: list[dict[str, Any]] = []
+    for idx, step in enumerate((dm_doc or {}).get("pathophysiology") or [], start=1):
+        if not isinstance(step, dict):
+            continue
+        downstream = [
+            d.get("target", "") for d in (step.get("downstream") or []) if isinstance(d, dict) and d.get("target")
+        ]
+        rows.append(
+            {
+                "step_index": idx,
+                "name": (step.get("name") or "").strip(),
+                "biological_scale": (step.get("biological_scale") or "").strip(),
+                "cell_types": format_term_list(step.get("cell_types")),
+                "locations": format_term_list(step.get("locations")),
+                "biological_processes": format_term_list(step.get("biological_processes")),
+                "downstream_targets": "; ".join(downstream),
+                "dismech_file": dismech_file,
+                "dismech_match": dismech_match,
+            }
+        )
+    return rows
+
+
+SYMPTOM_COLUMNS = ["hpo_id", "hpo_label", "database_id", "disease_name", "match_scope", "mondo_id", "frequency",
+                   "onset", "evidence", "reference"]  # fmt: skip
+GENE_COLUMNS = ["gene_symbol", "hgnc_id", "mondo_id", "disease_title", "match_scope", "classification", "moi",
+                "sources", "submitters", "score"]  # fmt: skip
+TREATMENT_COLUMNS = ["parent_molecule_chembl_id", "molecule_name", "max_phase_for_ind", "mesh_id", "mesh_heading",
+                     "efo_id", "ref_types", "refs"]  # fmt: skip
+STEP_COLUMNS = ["step_index", "name", "biological_scale", "cell_types", "locations", "biological_processes",
+                "downstream_targets", "dismech_file", "dismech_match"]  # fmt: skip
+
+
+def write_disease_checklists(
+    src: Sources,
+    out_dir: Path,
+    slug: str,
+    display_name: str,
+    mondo_id: str,
+    dismech_file: str,
+    dismech_match: str,
+    indications: list[dict[str, Any]],
+    chembl_names: dict[str, str],
+) -> dict[str, Any]:
+    """Write a disease's four checklists to `checklists/<slug>/` and return its manifest entry.
+
+    `dismech_file` may be empty (no DisMech file for the disease or a MONDO subtype): the steps checklist is then
+    empty and says so, and symptoms have no DisMech fallback.
+    """
+    dm_doc, dm_mondo_id = load_dismech(dismech_file, src.cache_dir, src.refresh) if dismech_file else (None, "")
+    chk_dir = out_dir / "checklists" / slug
+
+    def entry(kind: str, rows: list[dict[str, Any]], unique_col: str, source: str) -> dict[str, Any]:
+        path = chk_dir / f"{kind}.tsv"
+        write_tsv(path, CHECKLIST_COLUMNS[kind], rows)
+        return {
+            "path": str(path.relative_to(REPO_ROOT)),
+            "status": "imported" if rows else "no_good_import",
+            "row_count": len(rows),
+            "unique_item_count": len({r[unique_col] for r in rows}),
+            "source": source,
+        }
+
+    symptom_rows, symptom_source, dm_unmapped = symptom_checklist(src, mondo_id, dm_doc, dismech_file, dm_mondo_id)
+    sym_entry = entry("symptoms", symptom_rows, "hpo_id", symptom_source)
+    if symptom_source == "dismech":
+        sym_entry["note"] = (
+            f"HPO phenotype.hpoa ({src.hpoa_version}) has no rows for {mondo_id} or its MONDO "
+            f"descendants, so symptoms are the HPO-coded phenotypes of DisMech {dismech_file}"
+            + (
+                f"; DisMech phenotypes without an HPO term left out: {', '.join(dm_unmapped)}"
+                if dm_unmapped
+                else ""
+            )
+            + "."
+        )
+    if not symptom_rows:
+        sym_entry["note"] = (
+            f"No phenotype-aspect rows in HPO phenotype.hpoa ({src.hpoa_version}) for "
+            f"{mondo_id} or its MONDO descendants; HPO annotates OMIM/ORPHA/DECIPHER "
+            "rare/Mendelian diseases rather than common complex or infectious diseases."
+            + ("" if dismech_file else " No DisMech file to fall back on.")
+        )
+
+    gene_rows, gene_source, ot_disease = gene_checklist(src, mondo_id)
+    gene_entry = entry("genes", gene_rows, "gene_symbol", gene_source)
+    if ot_disease is not None:
+        gene_entry["opentargets_id"] = ot_disease["ot_id"]
+        gene_entry["note"] = (
+            f"No Definitive or Strong Mendelian gene-disease validity records in GenCC "
+            f"or ClinGen for {mondo_id} or its MONDO descendants, so genes are Open Targets {src.ot_version} "
+            f"targets of {ot_disease['ot_id']} ({ot_disease['name']}, indirect evidence included) "
+            f"with genetic_association score >= {OT_GENETIC_CUT}."
+        )
+        if not ot_disease["name"]:
+            gene_entry["note"] = (
+                f"No Definitive or Strong Mendelian gene-disease validity records in GenCC or ClinGen for {mondo_id} "
+                f"or its MONDO descendants, and Open Targets {src.ot_version} has no disease {ot_disease['ot_id']}."
+            )
+        elif not gene_rows:
+            gene_entry["note"] += " Open Targets has no target at or above the cut either."
+
+    treatment_rows = treatment_checklist(indications, chembl_names)
+    treat_entry = entry("treatments", treatment_rows, "parent_molecule_chembl_id", "chembl")
+
+    step_rows = step_checklist(dm_doc, dismech_file, dismech_match)
+    step_entry = entry("steps", step_rows, "step_index", "dismech")
+    if dismech_file:
+        step_entry |= {"dismech_file": dismech_file, "dismech_match": dismech_match}
+    if dismech_match == "subtype":
+        step_entry["note"] = (
+            f"DisMech has no exact file for {mondo_id}; imported closest DisMech subtype "
+            f"{dismech_file} ({dm_mondo_id})."
+        )
+    if not dismech_file:
+        step_entry["note"] = (
+            f"DisMech (commit {DISMECH_COMMIT[:7]}) has no file named for {mondo_id}, and no subtype's file is "
+            "named for it in SMALL_DISMECH_SUBTYPES (scripts/diseases/build_disease_data.py)."
+        )
+
+    return {
+        "name": display_name,
+        "mondo_id": mondo_id,
+        "symptoms": sym_entry,
+        "genes": gene_entry,
+        "treatments": treat_entry,
+        "steps": step_entry,
+    }
+
+
+CHECKLIST_COLUMNS = {
+    "symptoms": SYMPTOM_COLUMNS,
+    "genes": GENE_COLUMNS,
+    "treatments": TREATMENT_COLUMNS,
+    "steps": STEP_COLUMNS,
+}
+
+
 def build_all(cache_dir: Path, out_dir: Path, refresh: bool = False) -> dict[str, Any]:
     out_dir = out_dir.resolve()
     try:
@@ -685,6 +1012,19 @@ def build_all(cache_dir: Path, out_dir: Path, refresh: bool = False) -> dict[str
     hpo_by_db, hpoa_version = parse_hpoa(hpoa_path)
     gencc_by_mondo = parse_gencc(gencc_path)
     clingen_by_mondo, clingen_date = parse_clingen(clingen_path)
+    src = Sources(
+        cache_dir=cache_dir,
+        refresh=refresh,
+        mondo_terms=mondo_terms,
+        mondo_children=mondo_children,
+        hpo_labels=hpo_labels,
+        hpo_by_db=hpo_by_db,
+        hpoa_version=hpoa_version,
+        gencc_by_mondo=gencc_by_mondo,
+        clingen_by_mondo=clingen_by_mondo,
+        ot_version=ot_version,
+    )
+
 
     dismech_tree = json.loads(dismech_tree_path.read_text(encoding="utf-8"))["tree"]
     dismech_yamls = sorted(e["path"] for e in dismech_tree if e["path"].endswith(".yaml"))
@@ -726,12 +1066,7 @@ def build_all(cache_dir: Path, out_dir: Path, refresh: bool = False) -> dict[str
         large_mondo_ids.add(mondo_id)
         mondo_label = mondo_terms[mondo_id]["name"]
 
-        # Fetch DisMech YAML
-        dm_cache = cache_dir / "dismech_yaml" / dismech_file
-        fetch_to_cache(f"{DISMECH_RAW_BASE}/{dismech_file}", dm_cache, refresh)
-        dm_doc = yaml.safe_load(dm_cache.read_text(encoding="utf-8"))
-        dm_term = (dm_doc.get("disease_term") or {}).get("term") or {}
-        dm_mondo_id = dm_term.get("id", "")
+        _dm_doc, dm_mondo_id = load_dismech(dismech_file, cache_dir, refresh)
 
         large_rows.append(
             {
@@ -745,332 +1080,10 @@ def build_all(cache_dir: Path, out_dir: Path, refresh: bool = False) -> dict[str
                 "dismech_match": dismech_match,
             }
         )
-
-        desc = get_descendants(mondo_id, mondo_children)
-        chk_dir = out_dir / "checklists" / slug
-
-        # 2a. Symptoms (HPO phenotype.hpoa)
-        symptom_seen: set[tuple[str, str, str]] = set()
-        symptom_rows: list[dict[str, Any]] = []
-        for mid in sorted(desc):
-            scope = "exact" if mid == mondo_id else "subtype"
-            db_ids = xrefs_to_hpo_db_ids(mondo_terms[mid]["exact_xrefs"])
-            for db_id in sorted(db_ids):
-                for rec in hpo_by_db.get(db_id, ()):
-                    key = (rec["hpo_id"], rec["database_id"], rec["reference"])
-                    if key in symptom_seen:
-                        continue
-                    symptom_seen.add(key)
-                    symptom_rows.append(
-                        {
-                            "hpo_id": rec["hpo_id"],
-                            "hpo_label": hpo_labels.get(rec["hpo_id"], ""),
-                            "database_id": rec["database_id"],
-                            "disease_name": rec["disease_name"],
-                            "match_scope": scope,
-                            "mondo_id": mid,
-                            "frequency": rec["frequency"],
-                            "onset": rec["onset"],
-                            "evidence": rec["evidence"],
-                            "reference": rec["reference"],
-                        }
-                    )
-        symptom_source = "hpo"
-        dm_unmapped_phenotypes: list[str] = []
-        if not symptom_rows:
-            symptom_rows, dm_unmapped_phenotypes = dismech_symptom_rows(
-                dm_doc, dismech_file, mondo_id, dm_mondo_id
-            )
-            symptom_source = "dismech"
-        symptom_rows.sort(
-            key=lambda r: (
-                0 if r["match_scope"] == "exact" else 1,
-                r["hpo_id"],
-                r["database_id"],
-                r["reference"],
-            )
-        )
-        symptoms_path = chk_dir / "symptoms.tsv"
-        write_tsv(
-            symptoms_path,
-            [
-                "hpo_id",
-                "hpo_label",
-                "database_id",
-                "disease_name",
-                "match_scope",
-                "mondo_id",
-                "frequency",
-                "onset",
-                "evidence",
-                "reference",
-            ],
-            symptom_rows,
-        )
-        unique_hpos = {r["hpo_id"] for r in symptom_rows}
-
-        # 2b. Causal genes (GenCC + ClinGen, Definitive or Strong)
-        gene_agg: dict[tuple[str, str], dict[str, Any]] = {}
-        for mid in sorted(desc):
-            scope = "exact" if mid == mondo_id else "subtype"
-            for rec in gencc_by_mondo.get(mid, []) + clingen_by_mondo.get(mid, []):
-                gsym = rec["gene_symbol"]
-                if not gsym:
-                    continue
-                key = (gsym, mid)
-                entry = gene_agg.get(key)
-                if entry is None:
-                    entry = {
-                        "gene_symbol": gsym,
-                        "hgnc_id": rec["hgnc_id"],
-                        "mondo_id": mid,
-                        "disease_title": rec["disease_title"],
-                        "match_scope": scope,
-                        "classifications": set(),
-                        "mois": set(),
-                        "sources": set(),
-                        "submitters": set(),
-                    }
-                    gene_agg[key] = entry
-                if not entry["hgnc_id"] and rec["hgnc_id"]:
-                    entry["hgnc_id"] = rec["hgnc_id"]
-                entry["classifications"].add(rec["classification"])
-                if rec["moi"]:
-                    entry["mois"].add(rec["moi"])
-                entry["sources"].add(rec["source"])
-                if rec["submitter"]:
-                    entry["submitters"].add(rec["submitter"])
-
-        gene_rows: list[dict[str, Any]] = []
-        for entry in gene_agg.values():
-            best_cls = "Definitive" if "Definitive" in entry["classifications"] else "Strong"
-            gene_rows.append(
-                {
-                    "gene_symbol": entry["gene_symbol"],
-                    "hgnc_id": entry["hgnc_id"],
-                    "mondo_id": entry["mondo_id"],
-                    "disease_title": entry["disease_title"],
-                    "match_scope": entry["match_scope"],
-                    "classification": best_cls,
-                    "moi": "; ".join(sorted(entry["mois"])),
-                    "sources": "; ".join(sorted(entry["sources"])),
-                    "submitters": "; ".join(sorted(entry["submitters"])),
-                }
-            )
-        gene_rows.sort(
-            key=lambda r: (
-                0 if r["match_scope"] == "exact" else 1,
-                0 if r["classification"] == "Definitive" else 1,
-                r["gene_symbol"],
-                r["mondo_id"],
-            )
-        )
-        gene_source = "gencc+clingen"
-        ot_disease: dict[str, Any] | None = None
-        if not gene_rows:
-            ot_disease = fetch_opentargets_genetic_targets(mondo_id, cache_dir, refresh)
-            gene_rows = opentargets_gene_rows(ot_disease, mondo_id, ot_version)
-            gene_source = "opentargets"
-        genes_path = chk_dir / "genes.tsv"
-        write_tsv(
-            genes_path,
-            [
-                "gene_symbol",
-                "hgnc_id",
-                "mondo_id",
-                "disease_title",
-                "match_scope",
-                "classification",
-                "moi",
-                "sources",
-                "submitters",
-                "score",
-            ],
-            gene_rows,
-        )
-        unique_genes = {r["gene_symbol"] for r in gene_rows}
-
-        # 2c. Treatments (ChEMBL approved drugs, max_phase_for_ind=4)
-        drug_agg: dict[str, dict[str, Any]] = {}
-        for ind in chembl_indications_by_slug[slug]:
-            pid = ind.get("parent_molecule_chembl_id") or ind.get("molecule_chembl_id")
-            if not pid:
-                continue
-            if (pid, ind.get("mesh_id", mesh_id)) in CHEMBL_KNOWN_BAD_INDICATIONS:
-                continue
-            entry = drug_agg.get(pid)
-            if entry is None:
-                entry = {
-                    "parent_molecule_chembl_id": pid,
-                    "molecule_name": chembl_names.get(pid, pid),
-                    "max_phase_for_ind": str(ind.get("max_phase_for_ind", "4.0")),
-                    "mesh_id": f"MESH:{ind.get('mesh_id', mesh_id)}",
-                    "mesh_heading": ind.get("mesh_heading") or "",
-                    "efo_ids": set(),
-                    "ref_types": set(),
-                    "refs": set(),
-                }
-                drug_agg[pid] = entry
-            if ind.get("efo_id"):
-                entry["efo_ids"].add(ind["efo_id"])
-            for ref in ind.get("indication_refs") or []:
-                rt = ref.get("ref_type")
-                rid = ref.get("ref_id")
-                if rt:
-                    entry["ref_types"].add(rt)
-                if rt and rid:
-                    # Keep concise regulatory refs (skip long ClinicalTrials NCT / DailyMed UUID lists)
-                    if rt in {"ATC", "EMA", "FDA"}:
-                        entry["refs"].add(f"{rt}:{rid}")
-        treatment_rows = [
-            {
-                "parent_molecule_chembl_id": e["parent_molecule_chembl_id"],
-                "molecule_name": e["molecule_name"],
-                "max_phase_for_ind": e["max_phase_for_ind"],
-                "mesh_id": e["mesh_id"],
-                "mesh_heading": e["mesh_heading"],
-                "efo_id": "; ".join(sorted(e["efo_ids"])),
-                "ref_types": "; ".join(sorted(e["ref_types"])),
-                "refs": "; ".join(sorted(e["refs"])),
-            }
-            for e in drug_agg.values()
-        ]
-        treatment_rows.sort(key=lambda r: (r["molecule_name"].lower(), r["parent_molecule_chembl_id"]))
-        treatments_path = chk_dir / "treatments.tsv"
-        write_tsv(
-            treatments_path,
-            [
-                "parent_molecule_chembl_id",
-                "molecule_name",
-                "max_phase_for_ind",
-                "mesh_id",
-                "mesh_heading",
-                "efo_id",
-                "ref_types",
-                "refs",
-            ],
-            treatment_rows,
-        )
-
-        # 2d. Steps (DisMech pathophysiology)
-        step_rows: list[dict[str, Any]] = []
-        for idx, step in enumerate(dm_doc.get("pathophysiology") or [], start=1):
-            if not isinstance(step, dict):
-                continue
-            downstream = [
-                d.get("target", "")
-                for d in (step.get("downstream") or [])
-                if isinstance(d, dict) and d.get("target")
-            ]
-            step_rows.append(
-                {
-                    "step_index": idx,
-                    "name": (step.get("name") or "").strip(),
-                    "biological_scale": (step.get("biological_scale") or "").strip(),
-                    "cell_types": format_term_list(step.get("cell_types")),
-                    "locations": format_term_list(step.get("locations")),
-                    "biological_processes": format_term_list(step.get("biological_processes")),
-                    "downstream_targets": "; ".join(downstream),
-                    "dismech_file": dismech_file,
-                    "dismech_match": dismech_match,
-                }
-            )
-        steps_path = chk_dir / "steps.tsv"
-        write_tsv(
-            steps_path,
-            [
-                "step_index",
-                "name",
-                "biological_scale",
-                "cell_types",
-                "locations",
-                "biological_processes",
-                "downstream_targets",
-                "dismech_file",
-                "dismech_match",
-            ],
-            step_rows,
-        )
-
-        # Manifest entries for this disease
-        sym_entry: dict[str, Any] = {
-            "path": str(symptoms_path.relative_to(REPO_ROOT)),
-            "status": "imported" if symptom_rows else "no_good_import",
-            "row_count": len(symptom_rows),
-            "unique_item_count": len(unique_hpos),
-            "source": symptom_source,
-        }
-        if symptom_source == "dismech":
-            sym_entry["note"] = (
-                f"HPO phenotype.hpoa ({hpoa_version}) has no rows for {mondo_id} or its MONDO "
-                f"descendants, so symptoms are the HPO-coded phenotypes of DisMech {dismech_file}"
-                + (
-                    f"; DisMech phenotypes without an HPO term "
-                    f"left out: {', '.join(dm_unmapped_phenotypes)}"
-                    if dm_unmapped_phenotypes
-                    else ""
-                )
-                + "."
-            )
-        if not symptom_rows:
-            sym_entry["note"] = (
-                f"No phenotype-aspect rows in HPO phenotype.hpoa ({hpoa_version}) for "
-                f"{mondo_id} or its MONDO descendants; HPO annotates OMIM/ORPHA/DECIPHER "
-                "rare/Mendelian diseases rather than common complex or infectious diseases."
-            )
-
-        gene_entry: dict[str, Any] = {
-            "path": str(genes_path.relative_to(REPO_ROOT)),
-            "status": "imported" if gene_rows else "no_good_import",
-            "row_count": len(gene_rows),
-            "unique_item_count": len(unique_genes),
-            "source": gene_source,
-        }
-        no_mendelian = (
-            f"No Definitive or Strong Mendelian gene-disease validity records in GenCC "
-            f"or ClinGen for {mondo_id} or its MONDO descendants"
-        )
-        if ot_disease is not None:
-            gene_entry["opentargets_id"] = ot_disease["ot_id"]
-            gene_entry["note"] = (
-                f"{no_mendelian}, so genes are Open Targets {ot_version} targets of "
-                f"{ot_disease['ot_id']} ({ot_disease['name']}, indirect evidence included) "
-                f"with genetic_association score >= {OT_GENETIC_CUT}."
-            )
-            if not gene_rows:
-                gene_entry["note"] += " Open Targets has no target at or above the cut either."
-
-        treat_entry: dict[str, Any] = {
-            "path": str(treatments_path.relative_to(REPO_ROOT)),
-            "status": "imported" if treatment_rows else "no_good_import",
-            "row_count": len(treatment_rows),
-            "unique_item_count": len(treatment_rows),
-            "source": "chembl",
-        }
-
-        step_entry: dict[str, Any] = {
-            "path": str(steps_path.relative_to(REPO_ROOT)),
-            "status": "imported" if step_rows else "no_good_import",
-            "row_count": len(step_rows),
-            "unique_item_count": len(step_rows),
-            "source": "dismech",
-            "dismech_file": dismech_file,
-            "dismech_match": dismech_match,
-        }
-        if dismech_match == "subtype":
-            step_entry["note"] = (
-                f"DisMech has no exact file for {mondo_id}; imported closest DisMech subtype "
-                f"{dismech_file} ({dm_mondo_id})."
-            )
-
-        checklist_manifest[slug] = {
-            "name": display_name,
-            "mondo_id": mondo_id,
-            "symptoms": sym_entry,
-            "genes": gene_entry,
-            "treatments": treat_entry,
-            "steps": step_entry,
-        }
+        checklist_manifest[slug] = write_disease_checklists(
+            src, out_dir, slug, display_name, mondo_id, dismech_file, dismech_match,
+            chembl_indications_by_slug[slug], chembl_names,
+        )  # fmt: skip
 
     large_path = out_dir / "large.tsv"
     write_tsv(
@@ -1216,6 +1229,43 @@ def build_all(cache_dir: Path, out_dir: Path, refresh: bool = False) -> dict[str
     for r in small_rows:
         by_category[r["category"]] += 1
 
+    # 3d. Checklists for the small diseases with an approved drug (G3.12b). Treatments are ChEMBL's approved
+    # indications for the disease's MeSH ids (MONDO equivalentTo xrefs), as chembl_mechanisms.py imports them; steps
+    # are the disease's DisMech file, else the file of its nearest MONDO subtype (as CAD and colorectal cancer use).
+    print("3d. Building checklists for the small diseases with an approved drug...")
+    small_indications: dict[str, list[dict[str, Any]]] = {}
+    for r in small_rows:
+        meshes = sorted(x for x in mondo_terms[r["mondo_id"]]["exact_xrefs"] if x.startswith("MESH:"))
+        inds = [ind for m in meshes for ind in fetch_chembl_approved_drugs(m.removeprefix("MESH:"), cache_dir, refresh)]
+        if any(
+            (ind.get("parent_molecule_chembl_id") or ind.get("molecule_chembl_id"), ind.get("mesh_id", ""))
+            not in CHEMBL_KNOWN_BAD_INDICATIONS
+            for ind in inds
+        ):
+            small_indications[r["slug"]] = inds
+    small_names = fetch_chembl_molecule_names(
+        [ind.get("parent_molecule_chembl_id") or ind.get("molecule_chembl_id") for v in small_indications.values()
+         for ind in v],
+        cache_dir,
+        refresh,
+    )  # fmt: skip
+    for r in small_rows:
+        if r["slug"] not in small_indications:
+            continue
+        dismech_file, dismech_match = r["dismech_file"], "exact" if r["dismech_file"] else ""
+        if not dismech_file and r["slug"] in SMALL_DISMECH_SUBTYPES:
+            dismech_file, dismech_match = SMALL_DISMECH_SUBTYPES[r["slug"]], "subtype"
+            assert dismech_file in dismech_set, f"DisMech file not found: {dismech_file}"
+            _dm_doc, dm_mondo_id = load_dismech(dismech_file, cache_dir, refresh)
+            assert dm_mondo_id in get_descendants(r["mondo_id"], mondo_children) - {r["mondo_id"]}, (
+                f"{dismech_file} ({dm_mondo_id}) is not a MONDO subtype of {r['mondo_id']}"
+            )
+        checklist_manifest[r["slug"]] = write_disease_checklists(
+            src, out_dir, r["slug"], r["name"], r["mondo_id"], dismech_file, dismech_match,
+            small_indications[r["slug"]], small_names,
+        )  # fmt: skip
+    print(f"   {len(small_indications)} of {len(small_rows)} small diseases have an approved drug")
+
     # 4. Write manifest.json
     print("4. Writing manifest.json...")
     generated_date = datetime.now(timezone.utc).strftime("%Y-%m-%d")
@@ -1297,7 +1347,7 @@ def build_all(cache_dir: Path, out_dir: Path, refresh: bool = False) -> dict[str
     }
     manifest_path = out_dir / "manifest.json"
     manifest_path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
-    print(f"Done! Wrote {large_path}, {small_path}, 40 checklist TSVs, and {manifest_path}.")
+    print(f"Done! Wrote {large_path}, {small_path}, {4 * len(checklist_manifest)} checklist TSVs, and {manifest_path}.")
     return manifest
 
 

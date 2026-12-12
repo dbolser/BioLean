@@ -1,0 +1,8 @@
+step_index	name	biological_scale	cell_types	locations	biological_processes	downstream_targets	dismech_file	dismech_match
+1	Respiratory Epithelial Infection and Cytopathic Effect		CL:0002632|epithelial cell of lower respiratory tract; CL:0000583|alveolar macrophage	UBERON:0002048|lung; UBERON:0001004|respiratory system	GO:0019079|viral genome replication; GO:0051607|defense response to virus		Influenza.yaml	exact
+2	Progeny Virion Assembly, Budding and Neuraminidase-Mediated Release		CL:0002632|epithelial cell of lower respiratory tract	UBERON:0001004|respiratory system	GO:0019068|virion assembly; GO:0046755|viral budding; GO:0019076|viral release from host cell	Respiratory Epithelial Infection and Cytopathic Effect	Influenza.yaml	exact
+3	Toll-like Receptor Signaling and Innate Immune Activation		CL:0000451|dendritic cell; CL:0000235|macrophage; CL:0000775|neutrophil		GO:0002224|toll-like receptor signaling pathway; GO:0034340|response to type I interferon		Influenza.yaml	exact
+4	Inflammasome Activation and Cytokine Storm		CL:0000235|macrophage		GO:0070269|pyroptotic inflammatory response		Influenza.yaml	exact
+5	PANoptosis and Inflammatory Cell Death				GO:0070266|necroptotic process; GO:0097300|programmed necrotic cell death		Influenza.yaml	exact
+6	Endothelial Dysfunction and Thromboinflammation					Triggering of Acute Myocardial Infarction	Influenza.yaml	exact
+7	Triggering of Acute Myocardial Infarction		CL:0000115|endothelial cell; CL:0000233|platelet	UBERON:0000948|heart; UBERON:0001621|coronary artery	GO:0006954|inflammatory response; GO:0030168|platelet activation; GO:0007596|blood coagulation		Influenza.yaml	exact

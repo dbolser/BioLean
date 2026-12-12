@@ -1,0 +1,8 @@
+gene_symbol	hgnc_id	mondo_id	disease_title	match_scope	classification	moi	sources	submitters	score
+NAF1	HGNC:25126	MONDO:0957261	pulmonary fibrosis and/or bone marrow failure syndrome, telomere-related, 7	subtype	Definitive	AD; Autosomal dominant	ClinGen; GenCC	ClinGen; Interstitial Lung Disease Gene Curation Expert Panel; PanelApp Australia	
+PARN	HGNC:8609	MONDO:0014612	pulmonary fibrosis and/or bone marrow failure, Telomere-related, 4	subtype	Definitive	Autosomal dominant; SD; Semidominant	ClinGen; GenCC	ClinGen; Interstitial Lung Disease Gene Curation Expert Panel; Labcorp Genetics (formerly Invitae); PanelApp Australia	
+RTEL1	HGNC:15888	MONDO:0014613	pulmonary fibrosis and/or bone marrow failure, Telomere-related, 3	subtype	Definitive	Autosomal dominant; SD; Semidominant	ClinGen; GenCC	Ambry Genetics; ClinGen; Interstitial Lung Disease Gene Curation Expert Panel; Labcorp Genetics (formerly Invitae); PanelApp Australia	
+TERT	HGNC:11730	MONDO:0013878	pulmonary fibrosis and/or bone marrow failure, Telomere-related, 1	subtype	Definitive	Autosomal dominant	GenCC	Ambry Genetics; Labcorp Genetics (formerly Invitae); PanelApp Australia	
+POT1	HGNC:17284	MONDO:0957263	pulmonary fibrosis and/or bone marrow failure syndrome, telomere-related, 8	subtype	Strong	Autosomal dominant	GenCC	Labcorp Genetics (formerly Invitae)	
+RPA1	HGNC:10289	MONDO:0030690	pulmonary fibrosis and/or bone marrow failure, telomere-related, 6	subtype	Strong	Autosomal dominant	GenCC	Labcorp Genetics (formerly Invitae); PanelApp Australia	
+ZCCHC8	HGNC:25265	MONDO:0000148	pulmonary fibrosis and/or bone marrow failure, telomere-related	subtype	Strong	Autosomal dominant	GenCC	PanelApp Australia	

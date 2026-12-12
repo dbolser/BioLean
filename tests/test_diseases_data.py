@@ -183,10 +183,13 @@ def test_small_diseases_list_matches_manifest() -> None:
         assert int(row["hpo_symptom_count"]) >= 0
 
 
-def test_large_disease_checklists_match_manifest() -> None:
+def test_disease_checklists_match_manifest() -> None:
     manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
     checklists = manifest["checklists"]
-    assert set(checklists.keys()) == EXPECTED_LARGE_SLUGS
+    _, small_rows = read_tsv(REPO_ROOT / manifest["lists"]["small"]["path"])
+    assert EXPECTED_LARGE_SLUGS <= set(checklists)
+    # G3.12b: the other checklists are the small diseases with an approved drug.
+    assert set(checklists) - EXPECTED_LARGE_SLUGS <= {r["slug"] for r in small_rows}
 
     for slug, entry in checklists.items():
         assert MONDO_RE.match(entry["mondo_id"])
@@ -205,3 +208,17 @@ def test_large_disease_checklists_match_manifest() -> None:
                 assert meta.get("note"), f"Empty checklist must include a note: {slug}/{kind}"
             else:
                 assert meta["status"] == "imported", f"Non-empty checklist must say imported: {slug}/{kind}"
+
+
+def test_small_checklists_are_the_small_diseases_with_an_approved_drug() -> None:
+    """G3.12b: one checklist set per small disease with a drug, and the drugs are G3.12's ChEMBL import."""
+    manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
+    small = set(manifest["checklists"]) - EXPECTED_LARGE_SLUGS
+    _, drug_rows = read_tsv(DISEASES_DIR / "small_treatments.tsv")
+    drugs: dict[str, set[str]] = {}
+    for r in drug_rows:
+        drugs.setdefault(r["slug"], set()).add(r["parent_molecule_chembl_id"])
+    assert small == set(drugs)
+    for slug in small:
+        _, rows = read_tsv(REPO_ROOT / manifest["checklists"][slug]["treatments"]["path"])
+        assert {r["parent_molecule_chembl_id"] for r in rows} == drugs[slug], slug

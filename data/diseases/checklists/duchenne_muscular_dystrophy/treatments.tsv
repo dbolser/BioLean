@@ -1,0 +1,10 @@
+parent_molecule_chembl_id	molecule_name	max_phase_for_ind	mesh_id	mesh_heading	efo_id	ref_types	refs
+CHEMBL256997	ATALUREN	4.0	MESH:D020388	Muscular Dystrophy, Duchenne	MONDO:0010311; MONDO:0010679	ClinicalTrials; EMA	EMA:EMEA/H/C/002720
+CHEMBL4297566	CASIMERSEN	4.0	MESH:D020388	Muscular Dystrophy, Duchenne	MONDO:0010679	ClinicalTrials; FDA; USAN	FDA:label/2021/213026lbl.pdf
+CHEMBL1201891	DEFLAZACORT	4.0	MESH:D020388	Muscular Dystrophy, Duchenne	MONDO:0010679	ClinicalTrials; DailyMed; FDA	FDA:label/2017/208684s000,208685s000lbl.pdf
+CHEMBL4650241	DELANDISTROGENE MOXEPARVOVEC	4.0	MESH:D020388	Muscular Dystrophy, Duchenne	MONDO:0010311; MONDO:0010679	FDA; USAN	FDA:https://www.fda.gov/vaccines-blood-biologics/elevidys
+CHEMBL2108278	ETEPLIRSEN	4.0	MESH:D020388	Muscular Dystrophy, Duchenne	MONDO:0010679	ClinicalTrials; FDA	FDA:label/2016/206488lbl.pdf
+CHEMBL1213492	GIVINOSTAT	4.0	MESH:D020388	Muscular Dystrophy, Duchenne	MONDO:0010679	FDA; USAN	FDA:label/2024/217865Orig1s000lbl.pdf
+CHEMBL4297762	GOLODIRSEN	4.0	MESH:D020388	Muscular Dystrophy, Duchenne	MONDO:0010679	ClinicalTrials; FDA; USAN	FDA:label/2019/211970s000lbl.pdf
+CHEMBL2348780	VAMOROLONE	4.0	MESH:D020388	Muscular Dystrophy, Duchenne	MONDO:0010311; MONDO:0010679	ClinicalTrials; EMA; FDA	EMA:EMEA/H/C/005679; FDA:label/2023/215239s000lbl.pdf
+CHEMBL4298062	VILTOLARSEN	4.0	MESH:D020388	Muscular Dystrophy, Duchenne	MONDO:0010679	ClinicalTrials; FDA; USAN	FDA:label/2020/212154s000lbl.pdf

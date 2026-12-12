@@ -1,0 +1,57 @@
+hpo_id	hpo_label	database_id	disease_name	match_scope	mondo_id	frequency	onset	evidence	reference
+HP:0000083	Renal insufficiency	OMIM:603903	Sickle cell anemia	exact	MONDO:0011382			TAS	OMIM:603903
+HP:0000488	Retinopathy	OMIM:603903	Sickle cell anemia	exact	MONDO:0011382			TAS	OMIM:603903
+HP:0000488	Retinopathy	ORPHA:232	Sickle cell anemia	exact	MONDO:0011382	HP:0040282		TAS	ORPHA:232
+HP:0000707	Abnormality of the nervous system	ORPHA:232	Sickle cell anemia	exact	MONDO:0011382	HP:0040283		TAS	ORPHA:232
+HP:0000790	Hematuria	OMIM:603903	Sickle cell anemia	exact	MONDO:0011382			TAS	OMIM:603903
+HP:0000822	Hypertension	OMIM:603903	Sickle cell anemia	exact	MONDO:0011382			IEA	OMIM:603903
+HP:0000939	Osteoporosis	ORPHA:232	Sickle cell anemia	exact	MONDO:0011382	HP:0040282		TAS	ORPHA:232
+HP:0000952	Jaundice	OMIM:603903	Sickle cell anemia	exact	MONDO:0011382			TAS	OMIM:603903
+HP:0000952	Jaundice	ORPHA:232	Sickle cell anemia	exact	MONDO:0011382	HP:0040282		TAS	ORPHA:232
+HP:0001081	Cholelithiasis	OMIM:603903	Sickle cell anemia	exact	MONDO:0011382			TAS	OMIM:603903
+HP:0001081	Cholelithiasis	ORPHA:232	Sickle cell anemia	exact	MONDO:0011382	HP:0040283		TAS	ORPHA:232
+HP:0001297	Stroke	OMIM:603903	Sickle cell anemia	exact	MONDO:0011382			TAS	OMIM:603903
+HP:0001406	Intrahepatic cholestasis	ORPHA:232	Sickle cell anemia	exact	MONDO:0011382	HP:0040283		TAS	ORPHA:232
+HP:0001640	Cardiomegaly	OMIM:603903	Sickle cell anemia	exact	MONDO:0011382			TAS	OMIM:603903
+HP:0001743	Abnormality of the spleen	ORPHA:232	Sickle cell anemia	exact	MONDO:0011382	HP:0040282		TAS	ORPHA:232
+HP:0001744	Splenomegaly	OMIM:603903	Sickle cell anemia	exact	MONDO:0011382			TAS	OMIM:603903
+HP:0001878	Hemolytic anemia	OMIM:603903	Sickle cell anemia	exact	MONDO:0011382			TAS	OMIM:603903
+HP:0001878	Hemolytic anemia	ORPHA:232	Sickle cell anemia	exact	MONDO:0011382	HP:0040281		TAS	ORPHA:232
+HP:0001891	Iron deficiency anemia	ORPHA:232	Sickle cell anemia	exact	MONDO:0011382	HP:0040282		TAS	ORPHA:232
+HP:0001894	Thrombocytosis	ORPHA:232	Sickle cell anemia	exact	MONDO:0011382	HP:0040282		TAS	ORPHA:232
+HP:0001923	Reticulocytosis	ORPHA:232	Sickle cell anemia	exact	MONDO:0011382	HP:0040282		TAS	ORPHA:232
+HP:0001931	Hypochromic anemia	ORPHA:232	Sickle cell anemia	exact	MONDO:0011382	HP:0040284		TAS	ORPHA:232
+HP:0001935	Microcytic anemia	ORPHA:232	Sickle cell anemia	exact	MONDO:0011382	HP:0040284		TAS	ORPHA:232
+HP:0001974	Increased total leukocyte count	OMIM:603903	Sickle cell anemia	exact	MONDO:0011382			TAS	OMIM:603903
+HP:0001974	Increased total leukocyte count	ORPHA:232	Sickle cell anemia	exact	MONDO:0011382	HP:0040282		TAS	ORPHA:232
+HP:0002027	Abdominal pain	OMIM:603903	Sickle cell anemia	exact	MONDO:0011382			TAS	OMIM:603903
+HP:0002092	Pulmonary arterial hypertension	ORPHA:232	Sickle cell anemia	exact	MONDO:0011382	HP:0040283		TAS	ORPHA:232
+HP:0002140	Ischemic stroke	ORPHA:232	Sickle cell anemia	exact	MONDO:0011382	HP:0040283		TAS	ORPHA:232
+HP:0002240	Hepatomegaly	OMIM:603903	Sickle cell anemia	exact	MONDO:0011382			TAS	OMIM:603903
+HP:0002597	Abnormality of the vasculature	ORPHA:232	Sickle cell anemia	exact	MONDO:0011382	HP:0040283		TAS	ORPHA:232
+HP:0002718	Recurrent bacterial infections	OMIM:603903	Sickle cell anemia	exact	MONDO:0011382			TAS	OMIM:603903
+HP:0002719	Recurrent infections	ORPHA:232	Sickle cell anemia	exact	MONDO:0011382	HP:0040281		TAS	ORPHA:232
+HP:0002754	Osteomyelitis	ORPHA:232	Sickle cell anemia	exact	MONDO:0011382	HP:0040282		TAS	ORPHA:232
+HP:0003259	Elevated circulating creatinine concentration	ORPHA:232	Sickle cell anemia	exact	MONDO:0011382	HP:0040283		TAS	ORPHA:232
+HP:0004870	Chronic hemolytic anemia	ORPHA:232	Sickle cell anemia	exact	MONDO:0011382	HP:0040280		TAS	ORPHA:232
+HP:0005518	Increased mean corpuscular volume	ORPHA:232	Sickle cell anemia	exact	MONDO:0011382	HP:0040284		TAS	ORPHA:232
+HP:0008282	Unconjugated hyperbilirubinemia	ORPHA:232	Sickle cell anemia	exact	MONDO:0011382	HP:0040283		TAS	ORPHA:232
+HP:0008346	Increased red cell sickling tendency	OMIM:603903	Sickle cell anemia	exact	MONDO:0011382			TAS	OMIM:603903
+HP:0010885	Avascular necrosis	ORPHA:232	Sickle cell anemia	exact	MONDO:0011382	HP:0040282		TAS	ORPHA:232
+HP:0011886	Hyphema	ORPHA:232	Sickle cell anemia	exact	MONDO:0011382	HP:0040283		TAS	ORPHA:232
+HP:0011904	Persistence of hemoglobin F	ORPHA:232	Sickle cell anemia	exact	MONDO:0011382	HP:0040283		TAS	ORPHA:232
+HP:0011981	Pigment gallstones	ORPHA:232	Sickle cell anemia	exact	MONDO:0011382	HP:0040282		TAS	ORPHA:232
+HP:0012418	Hypoxemia	OMIM:603903	Sickle cell anemia	exact	MONDO:0011382			TAS	OMIM:603903
+HP:0012418	Hypoxemia	ORPHA:232	Sickle cell anemia	exact	MONDO:0011382	HP:0040283		TAS	ORPHA:232
+HP:0012531	Pain	ORPHA:232	Sickle cell anemia	exact	MONDO:0011382	HP:0040281		TAS	ORPHA:232
+HP:0012622	Chronic kidney disease	ORPHA:232	Sickle cell anemia	exact	MONDO:0011382	HP:0040282		TAS	ORPHA:232
+HP:0025326	Retinal arterial occlusion	ORPHA:232	Sickle cell anemia	exact	MONDO:0011382	HP:0040283		TAS	ORPHA:232
+HP:0025435	Increased circulating lactate dehydrogenase concentration	ORPHA:232	Sickle cell anemia	exact	MONDO:0011382	HP:0040283		TAS	ORPHA:232
+HP:0031090	Finger dactylitis	ORPHA:232	Sickle cell anemia	exact	MONDO:0011382	HP:0040283		TAS	ORPHA:232
+HP:0034280	Target cells	OMIM:603903	Sickle cell anemia	exact	MONDO:0011382			PCS	PMID:27372866
+HP:0034336	Splenic infarction	OMIM:603903	Sickle cell anemia	exact	MONDO:0011382			PCS	PMID:22084706
+HP:0034336	Splenic infarction	ORPHA:232	Sickle cell anemia	exact	MONDO:0011382	HP:0040283		TAS	ORPHA:232
+HP:0100749	Chest pain	ORPHA:232	Sickle cell anemia	exact	MONDO:0011382	HP:0040282		TAS	ORPHA:232
+HP:0200023	Priapism	OMIM:603903	Sickle cell anemia	exact	MONDO:0011382			TAS	OMIM:603903
+HP:0200023	Priapism	ORPHA:232	Sickle cell anemia	exact	MONDO:0011382	HP:0040283		TAS	ORPHA:232
+HP:0200042	Skin ulcer	ORPHA:232	Sickle cell anemia	exact	MONDO:0011382	HP:0040283		TAS	ORPHA:232

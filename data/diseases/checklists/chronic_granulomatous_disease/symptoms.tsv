@@ -1,0 +1,173 @@
+hpo_id	hpo_label	database_id	disease_name	match_scope	mondo_id	frequency	onset	evidence	reference
+HP:0000230	Gingivitis	ORPHA:379	Chronic granulomatous disease	exact	MONDO:0018305	HP:0040283		TAS	ORPHA:379
+HP:0000246	Sinusitis	ORPHA:379	Chronic granulomatous disease	exact	MONDO:0018305	HP:0040281		TAS	ORPHA:379
+HP:0000388	Otitis media	ORPHA:379	Chronic granulomatous disease	exact	MONDO:0018305	HP:0040281		TAS	ORPHA:379
+HP:0000964	Eczematoid dermatitis	ORPHA:379	Chronic granulomatous disease	exact	MONDO:0018305	HP:0040283		TAS	ORPHA:379
+HP:0000992	Cutaneous photosensitivity	ORPHA:379	Chronic granulomatous disease	exact	MONDO:0018305	HP:0040281		TAS	ORPHA:379
+HP:0001034	Hypermelanotic macule	ORPHA:379	Chronic granulomatous disease	exact	MONDO:0018305	HP:0040281		TAS	ORPHA:379
+HP:0001287	Meningitis	ORPHA:379	Chronic granulomatous disease	exact	MONDO:0018305	HP:0040283		TAS	ORPHA:379
+HP:0001744	Splenomegaly	ORPHA:379	Chronic granulomatous disease	exact	MONDO:0018305	HP:0040283		TAS	ORPHA:379
+HP:0001874	Abnormality of neutrophils	ORPHA:379	Chronic granulomatous disease	exact	MONDO:0018305	HP:0040281		TAS	ORPHA:379
+HP:0001945	Fever	ORPHA:379	Chronic granulomatous disease	exact	MONDO:0018305	HP:0040281		TAS	ORPHA:379
+HP:0002021	Pyloric stenosis	ORPHA:379	Chronic granulomatous disease	exact	MONDO:0018305	HP:0040281		TAS	ORPHA:379
+HP:0002024	Malabsorption	ORPHA:379	Chronic granulomatous disease	exact	MONDO:0018305	HP:0040281		TAS	ORPHA:379
+HP:0002205	Recurrent respiratory infections	ORPHA:379	Chronic granulomatous disease	exact	MONDO:0018305	HP:0040281		TAS	ORPHA:379
+HP:0002240	Hepatomegaly	ORPHA:379	Chronic granulomatous disease	exact	MONDO:0018305	HP:0040281		TAS	ORPHA:379
+HP:0002575	Tracheoesophageal fistula	ORPHA:379	Chronic granulomatous disease	exact	MONDO:0018305	HP:0040281		TAS	ORPHA:379
+HP:0006510	Chronic pulmonary obstruction	ORPHA:379	Chronic granulomatous disease	exact	MONDO:0018305	HP:0040281		TAS	ORPHA:379
+HP:0012733	Macule	ORPHA:379	Chronic granulomatous disease	exact	MONDO:0018305	HP:0040281		TAS	ORPHA:379
+HP:0100523	Liver abscess	ORPHA:379	Chronic granulomatous disease	exact	MONDO:0018305	HP:0040283		TAS	ORPHA:379
+HP:0100533	Inflammatory abnormality of the eye	ORPHA:379	Chronic granulomatous disease	exact	MONDO:0018305	HP:0040283		TAS	ORPHA:379
+HP:0100721	Mediastinal lymphadenopathy	ORPHA:379	Chronic granulomatous disease	exact	MONDO:0018305	HP:0040281		TAS	ORPHA:379
+HP:0100806	Sepsis	ORPHA:379	Chronic granulomatous disease	exact	MONDO:0018305	HP:0040283		TAS	ORPHA:379
+HP:0200042	Skin ulcer	ORPHA:379	Chronic granulomatous disease	exact	MONDO:0018305	HP:0040283		TAS	ORPHA:379
+HP:0000010	Recurrent urinary tract infections	OMIM:233710	Chronic granulomatous disease 2, autosomal recessive	subtype	MONDO:0009310	1/7		PCS	PMID:7795241;PMID:10498624
+HP:0000100	Nephrotic syndrome	OMIM:618935	Chronic granulomatous disease 5, autosomal recessive	subtype	MONDO:0030066	1/8		PCS	PMID:30361506
+HP:0000155	Oral ulcer	OMIM:618935	Chronic granulomatous disease 5, autosomal recessive	subtype	MONDO:0030066	1/8		PCS	PMID:30361506
+HP:0000964	Eczematoid dermatitis	OMIM:233690	GRANULOMATOUS DISEASE, CHRONIC, AUTOSOMAL RECESSIVE, CYTOCHROME b-NEGATIVE	subtype	MONDO:0009308			IEA	OMIM:233690
+HP:0000964	Eczematoid dermatitis	OMIM:233700	Granulomatous disease, chronic, autosomal recessive, cytochrome b-positive, type I	subtype	MONDO:0009309			IEA	OMIM:233700
+HP:0000964	Eczematoid dermatitis	OMIM:233710	Chronic granulomatous disease 2, autosomal recessive	subtype	MONDO:0009310			IEA	OMIM:233710
+HP:0000964	Eczematoid dermatitis	OMIM:306400	Chronic granulomatous disease, X-linked	subtype	MONDO:0010600			IEA	OMIM:306400
+HP:0000964	Eczematoid dermatitis	OMIM:618935	Chronic granulomatous disease 5, autosomal recessive	subtype	MONDO:0030066	1/8		PCS	PMID:30361506
+HP:0001433	Hepatosplenomegaly	OMIM:618935	Chronic granulomatous disease 5, autosomal recessive	subtype	MONDO:0030066	1/8		PCS	PMID:30361506
+HP:0001508	Failure to thrive	OMIM:233710	Chronic granulomatous disease 2, autosomal recessive	subtype	MONDO:0009310	1/4		PCS	PMID:7795241;PMID:10498624
+HP:0001541	Ascites	OMIM:306400	Chronic granulomatous disease, X-linked	subtype	MONDO:0010600	1/1		PCS	PMID:24991462
+HP:0001735	Acute pancreatitis	OMIM:618935	Chronic granulomatous disease 5, autosomal recessive	subtype	MONDO:0030066	2/8		PCS	PMID:30361506
+HP:0001744	Splenomegaly	OMIM:233690	GRANULOMATOUS DISEASE, CHRONIC, AUTOSOMAL RECESSIVE, CYTOCHROME b-NEGATIVE	subtype	MONDO:0009308			IEA	OMIM:233690
+HP:0001744	Splenomegaly	OMIM:233700	Granulomatous disease, chronic, autosomal recessive, cytochrome b-positive, type I	subtype	MONDO:0009309			IEA	OMIM:233700
+HP:0001744	Splenomegaly	OMIM:233710	Chronic granulomatous disease 2, autosomal recessive	subtype	MONDO:0009310			IEA	OMIM:233710
+HP:0001744	Splenomegaly	OMIM:306400	Chronic granulomatous disease, X-linked	subtype	MONDO:0010600			IEA	OMIM:306400
+HP:0001744	Splenomegaly	OMIM:618935	Chronic granulomatous disease 5, autosomal recessive	subtype	MONDO:0030066	1/1		PCS	PMID:30312704
+HP:0001878	Hemolytic anemia	OMIM:618935	Chronic granulomatous disease 5, autosomal recessive	subtype	MONDO:0030066	1/1		PCS	PMID:30312704
+HP:0001888	Decreased total lymphocyte count	OMIM:618935	Chronic granulomatous disease 5, autosomal recessive	subtype	MONDO:0030066	1/1		PCS	PMID:30312704
+HP:0001945	Fever	OMIM:306400	Chronic granulomatous disease, X-linked	subtype	MONDO:0010600	1/1		PCS	PMID:24991462
+HP:0001945	Fever	OMIM:618935	Chronic granulomatous disease 5, autosomal recessive	subtype	MONDO:0030066	1/1		PCS	PMID:30312704
+HP:0002014	Diarrhea	OMIM:613960	Chronic granulomatous disease 3, autosomal recessive	subtype	MONDO:0013507	1/1		PCS	PMID:19692703
+HP:0002027	Abdominal pain	OMIM:613960	Chronic granulomatous disease 3, autosomal recessive	subtype	MONDO:0013507	1/1		PCS	PMID:19692703
+HP:0002037	Inflammation of the large intestine	OMIM:233710	Chronic granulomatous disease 2, autosomal recessive	subtype	MONDO:0009310	1/1		PCS	PMID:10498624
+HP:0002202	Pleural effusion	OMIM:306400	Chronic granulomatous disease, X-linked	subtype	MONDO:0010600	1/1		PCS	PMID:24991462
+HP:0002202	Pleural effusion	OMIM:618935	Chronic granulomatous disease 5, autosomal recessive	subtype	MONDO:0030066	1/1		PCS	PMID:30312704
+HP:0002206	Pulmonary fibrosis	OMIM:618935	Chronic granulomatous disease 5, autosomal recessive	subtype	MONDO:0030066	1/8		PCS	PMID:30361506
+HP:0002240	Hepatomegaly	OMIM:233690	GRANULOMATOUS DISEASE, CHRONIC, AUTOSOMAL RECESSIVE, CYTOCHROME b-NEGATIVE	subtype	MONDO:0009308			IEA	OMIM:233690
+HP:0002240	Hepatomegaly	OMIM:233700	Granulomatous disease, chronic, autosomal recessive, cytochrome b-positive, type I	subtype	MONDO:0009309			IEA	OMIM:233700
+HP:0002240	Hepatomegaly	OMIM:233710	Chronic granulomatous disease 2, autosomal recessive	subtype	MONDO:0009310			IEA	OMIM:233710
+HP:0002240	Hepatomegaly	OMIM:306400	Chronic granulomatous disease, X-linked	subtype	MONDO:0010600	1/1		PCS	PMID:24991462
+HP:0002583	Colitis	OMIM:613960	Chronic granulomatous disease 3, autosomal recessive	subtype	MONDO:0013507	1/1		PCS	PMID:19692703
+HP:0002586	Peritonitis	OMIM:233710	Chronic granulomatous disease 2, autosomal recessive	subtype	MONDO:0009310	1/4		PCS	PMID:7795241;PMID:10498624
+HP:0002716	Lymphadenopathy	OMIM:233690	GRANULOMATOUS DISEASE, CHRONIC, AUTOSOMAL RECESSIVE, CYTOCHROME b-NEGATIVE	subtype	MONDO:0009308			IEA	OMIM:233690
+HP:0002716	Lymphadenopathy	OMIM:233700	Granulomatous disease, chronic, autosomal recessive, cytochrome b-positive, type I	subtype	MONDO:0009309			IEA	OMIM:233700
+HP:0002716	Lymphadenopathy	OMIM:233710	Chronic granulomatous disease 2, autosomal recessive	subtype	MONDO:0009310			PCS	PMID:10498624
+HP:0002716	Lymphadenopathy	OMIM:306400	Chronic granulomatous disease, X-linked	subtype	MONDO:0010600			IEA	OMIM:306400
+HP:0002716	Lymphadenopathy	OMIM:618935	Chronic granulomatous disease 5, autosomal recessive	subtype	MONDO:0030066	1/1		PCS	PMID:30312704
+HP:0002719	Recurrent infections	OMIM:233710	Chronic granulomatous disease 2, autosomal recessive	subtype	MONDO:0009310	2/2		PCS	PMID:7795241;PMID:10498624
+HP:0002719	Recurrent infections	OMIM:613960	Chronic granulomatous disease 3, autosomal recessive	subtype	MONDO:0013507			TAS	OMIM:613960
+HP:0002719	Recurrent infections	OMIM:618935	Chronic granulomatous disease 5, autosomal recessive	subtype	MONDO:0030066			PCS	PMID:30361506
+HP:0002721	Immunodeficiency	OMIM:233690	GRANULOMATOUS DISEASE, CHRONIC, AUTOSOMAL RECESSIVE, CYTOCHROME b-NEGATIVE	subtype	MONDO:0009308			IEA	OMIM:233690
+HP:0002721	Immunodeficiency	OMIM:233700	Granulomatous disease, chronic, autosomal recessive, cytochrome b-positive, type I	subtype	MONDO:0009309			IEA	OMIM:233700
+HP:0002721	Immunodeficiency	OMIM:233710	Chronic granulomatous disease 2, autosomal recessive	subtype	MONDO:0009310			PCS	PMID:10498624
+HP:0002721	Immunodeficiency	OMIM:306400	Chronic granulomatous disease, X-linked	subtype	MONDO:0010600			TAS	OMIM:306400
+HP:0002722	Recurrent abscess formation	OMIM:233710	Chronic granulomatous disease 2, autosomal recessive	subtype	MONDO:0009310	3/3		PCS	PMID:10498624
+HP:0002723	Absence of bactericidal oxidative respiratory burst in phagocytes	OMIM:233690	GRANULOMATOUS DISEASE, CHRONIC, AUTOSOMAL RECESSIVE, CYTOCHROME b-NEGATIVE	subtype	MONDO:0009308			IEA	OMIM:233690
+HP:0002723	Absence of bactericidal oxidative respiratory burst in phagocytes	OMIM:233700	Granulomatous disease, chronic, autosomal recessive, cytochrome b-positive, type I	subtype	MONDO:0009309			IEA	OMIM:233700
+HP:0002723	Absence of bactericidal oxidative respiratory burst in phagocytes	OMIM:233710	Chronic granulomatous disease 2, autosomal recessive	subtype	MONDO:0009310			IEA	OMIM:233710
+HP:0002723	Absence of bactericidal oxidative respiratory burst in phagocytes	OMIM:306400	Chronic granulomatous disease, X-linked	subtype	MONDO:0010600			IEA	OMIM:306400
+HP:0002724	Recurrent Aspergillus infection	OMIM:233690	GRANULOMATOUS DISEASE, CHRONIC, AUTOSOMAL RECESSIVE, CYTOCHROME b-NEGATIVE	subtype	MONDO:0009308			IEA	OMIM:233690
+HP:0002724	Recurrent Aspergillus infection	OMIM:233700	Granulomatous disease, chronic, autosomal recessive, cytochrome b-positive, type I	subtype	MONDO:0009309			IEA	OMIM:233700
+HP:0002724	Recurrent Aspergillus infection	OMIM:233710	Chronic granulomatous disease 2, autosomal recessive	subtype	MONDO:0009310			IEA	OMIM:233710
+HP:0002724	Recurrent Aspergillus infection	OMIM:306400	Chronic granulomatous disease, X-linked	subtype	MONDO:0010600			IEA	OMIM:306400
+HP:0002726	Recurrent Staphylococcus aureus infection	OMIM:233690	GRANULOMATOUS DISEASE, CHRONIC, AUTOSOMAL RECESSIVE, CYTOCHROME b-NEGATIVE	subtype	MONDO:0009308			IEA	OMIM:233690
+HP:0002726	Recurrent Staphylococcus aureus infection	OMIM:233700	Granulomatous disease, chronic, autosomal recessive, cytochrome b-positive, type I	subtype	MONDO:0009309			IEA	OMIM:233700
+HP:0002726	Recurrent Staphylococcus aureus infection	OMIM:233710	Chronic granulomatous disease 2, autosomal recessive	subtype	MONDO:0009310			IEA	OMIM:233710
+HP:0002726	Recurrent Staphylococcus aureus infection	OMIM:306400	Chronic granulomatous disease, X-linked	subtype	MONDO:0010600			IEA	OMIM:306400
+HP:0002740	Recurrent Escherichia coli infection	OMIM:233690	GRANULOMATOUS DISEASE, CHRONIC, AUTOSOMAL RECESSIVE, CYTOCHROME b-NEGATIVE	subtype	MONDO:0009308			IEA	OMIM:233690
+HP:0002740	Recurrent Escherichia coli infection	OMIM:233700	Granulomatous disease, chronic, autosomal recessive, cytochrome b-positive, type I	subtype	MONDO:0009309			IEA	OMIM:233700
+HP:0002740	Recurrent Escherichia coli infection	OMIM:233710	Chronic granulomatous disease 2, autosomal recessive	subtype	MONDO:0009310			IEA	OMIM:233710
+HP:0002740	Recurrent Escherichia coli infection	OMIM:306400	Chronic granulomatous disease, X-linked	subtype	MONDO:0010600			IEA	OMIM:306400
+HP:0002741	Recurrent Serratia infection	OMIM:233690	GRANULOMATOUS DISEASE, CHRONIC, AUTOSOMAL RECESSIVE, CYTOCHROME b-NEGATIVE	subtype	MONDO:0009308			IEA	OMIM:233690
+HP:0002741	Recurrent Serratia infection	OMIM:233700	Granulomatous disease, chronic, autosomal recessive, cytochrome b-positive, type I	subtype	MONDO:0009309			IEA	OMIM:233700
+HP:0002741	Recurrent Serratia infection	OMIM:233710	Chronic granulomatous disease 2, autosomal recessive	subtype	MONDO:0009310			IEA	OMIM:233710
+HP:0002741	Recurrent Serratia infection	OMIM:306400	Chronic granulomatous disease, X-linked	subtype	MONDO:0010600			IEA	OMIM:306400
+HP:0002742	Recurrent Klebsiella infection	OMIM:233690	GRANULOMATOUS DISEASE, CHRONIC, AUTOSOMAL RECESSIVE, CYTOCHROME b-NEGATIVE	subtype	MONDO:0009308			IEA	OMIM:233690
+HP:0002742	Recurrent Klebsiella infection	OMIM:233700	Granulomatous disease, chronic, autosomal recessive, cytochrome b-positive, type I	subtype	MONDO:0009309			IEA	OMIM:233700
+HP:0002742	Recurrent Klebsiella infection	OMIM:233710	Chronic granulomatous disease 2, autosomal recessive	subtype	MONDO:0009310			IEA	OMIM:233710
+HP:0002742	Recurrent Klebsiella infection	OMIM:306400	Chronic granulomatous disease, X-linked	subtype	MONDO:0010600			IEA	OMIM:306400
+HP:0002754	Osteomyelitis	OMIM:233690	GRANULOMATOUS DISEASE, CHRONIC, AUTOSOMAL RECESSIVE, CYTOCHROME b-NEGATIVE	subtype	MONDO:0009308			IEA	OMIM:233690
+HP:0002754	Osteomyelitis	OMIM:233700	Granulomatous disease, chronic, autosomal recessive, cytochrome b-positive, type I	subtype	MONDO:0009309			IEA	OMIM:233700
+HP:0002754	Osteomyelitis	OMIM:233710	Chronic granulomatous disease 2, autosomal recessive	subtype	MONDO:0009310	1/7		PCS	PMID:7795241;PMID:10498624
+HP:0002754	Osteomyelitis	OMIM:306400	Chronic granulomatous disease, X-linked	subtype	MONDO:0010600	1/1		PCS	PMID:24991462
+HP:0002840	Lymphadenitis	OMIM:233690	GRANULOMATOUS DISEASE, CHRONIC, AUTOSOMAL RECESSIVE, CYTOCHROME b-NEGATIVE	subtype	MONDO:0009308			IEA	OMIM:233690
+HP:0002840	Lymphadenitis	OMIM:233700	Granulomatous disease, chronic, autosomal recessive, cytochrome b-positive, type I	subtype	MONDO:0009309			IEA	OMIM:233700
+HP:0002840	Lymphadenitis	OMIM:233710	Chronic granulomatous disease 2, autosomal recessive	subtype	MONDO:0009310			IEA	OMIM:233710
+HP:0002840	Lymphadenitis	OMIM:306400	Chronic granulomatous disease, X-linked	subtype	MONDO:0010600			IEA	OMIM:306400
+HP:0002840	Lymphadenitis	OMIM:618935	Chronic granulomatous disease 5, autosomal recessive	subtype	MONDO:0030066	1/8		PCS	PMID:30361506
+HP:0002842	Recurrent Burkholderia cepacia infection	OMIM:233690	GRANULOMATOUS DISEASE, CHRONIC, AUTOSOMAL RECESSIVE, CYTOCHROME b-NEGATIVE	subtype	MONDO:0009308			IEA	OMIM:233690
+HP:0002842	Recurrent Burkholderia cepacia infection	OMIM:233700	Granulomatous disease, chronic, autosomal recessive, cytochrome b-positive, type I	subtype	MONDO:0009309			IEA	OMIM:233700
+HP:0002842	Recurrent Burkholderia cepacia infection	OMIM:233710	Chronic granulomatous disease 2, autosomal recessive	subtype	MONDO:0009310			IEA	OMIM:233710
+HP:0002842	Recurrent Burkholderia cepacia infection	OMIM:306400	Chronic granulomatous disease, X-linked	subtype	MONDO:0010600			IEA	OMIM:306400
+HP:0002923	Rheumatoid factor positive	OMIM:618935	Chronic granulomatous disease 5, autosomal recessive	subtype	MONDO:0030066	1/8		PCS	PMID:30361506
+HP:0002955	Granulomatosis	OMIM:233690	GRANULOMATOUS DISEASE, CHRONIC, AUTOSOMAL RECESSIVE, CYTOCHROME b-NEGATIVE	subtype	MONDO:0009308			IEA	OMIM:233690
+HP:0002955	Granulomatosis	OMIM:233700	Granulomatous disease, chronic, autosomal recessive, cytochrome b-positive, type I	subtype	MONDO:0009309			IEA	OMIM:233700
+HP:0002955	Granulomatosis	OMIM:233710	Chronic granulomatous disease 2, autosomal recessive	subtype	MONDO:0009310			IEA	OMIM:233710
+HP:0002955	Granulomatosis	OMIM:306400	Chronic granulomatous disease, X-linked	subtype	MONDO:0010600			IEA	OMIM:306400
+HP:0003203	Decreased neutrophil oxidative burst	OMIM:233690	GRANULOMATOUS DISEASE, CHRONIC, AUTOSOMAL RECESSIVE, CYTOCHROME b-NEGATIVE	subtype	MONDO:0009308			IEA	OMIM:233690
+HP:0003203	Decreased neutrophil oxidative burst	OMIM:233700	Granulomatous disease, chronic, autosomal recessive, cytochrome b-positive, type I	subtype	MONDO:0009309	6/6		PCS	PMID:11133775
+HP:0003203	Decreased neutrophil oxidative burst	OMIM:233710	Chronic granulomatous disease 2, autosomal recessive	subtype	MONDO:0009310	7/7		PCS	PMID:7795241;PMID:10498624
+HP:0003203	Decreased neutrophil oxidative burst	OMIM:306400	Chronic granulomatous disease, X-linked	subtype	MONDO:0010600			IEA	OMIM:306400
+HP:0003203	Decreased neutrophil oxidative burst	OMIM:618935	Chronic granulomatous disease 5, autosomal recessive	subtype	MONDO:0030066	3/3		PCS	PMID:30361506
+HP:0003206	Decreased activity of NADPH oxidase	OMIM:233690	GRANULOMATOUS DISEASE, CHRONIC, AUTOSOMAL RECESSIVE, CYTOCHROME b-NEGATIVE	subtype	MONDO:0009308			IEA	OMIM:233690
+HP:0003206	Decreased activity of NADPH oxidase	OMIM:233700	Granulomatous disease, chronic, autosomal recessive, cytochrome b-positive, type I	subtype	MONDO:0009309			IEA	OMIM:233700
+HP:0003206	Decreased activity of NADPH oxidase	OMIM:233710	Chronic granulomatous disease 2, autosomal recessive	subtype	MONDO:0009310			IEA	OMIM:233710
+HP:0003206	Decreased activity of NADPH oxidase	OMIM:306400	Chronic granulomatous disease, X-linked	subtype	MONDO:0010600			IEA	OMIM:306400
+HP:0003514	Deficiency or absence of cytochrome b(-245)	OMIM:233690	GRANULOMATOUS DISEASE, CHRONIC, AUTOSOMAL RECESSIVE, CYTOCHROME b-NEGATIVE	subtype	MONDO:0009308			IEA	OMIM:233690
+HP:0003514	Deficiency or absence of cytochrome b(-245)	OMIM:306400	Chronic granulomatous disease, X-linked	subtype	MONDO:0010600			IEA	OMIM:306400
+HP:0003565	Elevated erythrocyte sedimentation rate	OMIM:613960	Chronic granulomatous disease 3, autosomal recessive	subtype	MONDO:0013507	1/1		PCS	PMID:19692703
+HP:0004322	Short stature	OMIM:618935	Chronic granulomatous disease 5, autosomal recessive	subtype	MONDO:0030066	1/1		PCS	PMID:30312704
+HP:0005218	Anoperineal fistula	OMIM:613960	Chronic granulomatous disease 3, autosomal recessive	subtype	MONDO:0013507	1/1		PCS	PMID:19692703
+HP:0005224	Rectal abscess	OMIM:233690	GRANULOMATOUS DISEASE, CHRONIC, AUTOSOMAL RECESSIVE, CYTOCHROME b-NEGATIVE	subtype	MONDO:0009308			IEA	OMIM:233690
+HP:0005224	Rectal abscess	OMIM:233700	Granulomatous disease, chronic, autosomal recessive, cytochrome b-positive, type I	subtype	MONDO:0009309			IEA	OMIM:233700
+HP:0005224	Rectal abscess	OMIM:233710	Chronic granulomatous disease 2, autosomal recessive	subtype	MONDO:0009310			TAS	OMIM:233710
+HP:0005224	Rectal abscess	OMIM:306400	Chronic granulomatous disease, X-linked	subtype	MONDO:0010600			IEA	OMIM:306400
+HP:0005406	Recurrent bacterial skin infections	OMIM:233690	GRANULOMATOUS DISEASE, CHRONIC, AUTOSOMAL RECESSIVE, CYTOCHROME b-NEGATIVE	subtype	MONDO:0009308			IEA	OMIM:233690
+HP:0005406	Recurrent bacterial skin infections	OMIM:233700	Granulomatous disease, chronic, autosomal recessive, cytochrome b-positive, type I	subtype	MONDO:0009309			IEA	OMIM:233700
+HP:0005406	Recurrent bacterial skin infections	OMIM:233710	Chronic granulomatous disease 2, autosomal recessive	subtype	MONDO:0009310	1/7		PCS	PMID:7795241;PMID:10498624
+HP:0005406	Recurrent bacterial skin infections	OMIM:306400	Chronic granulomatous disease, X-linked	subtype	MONDO:0010600			IEA	OMIM:306400
+HP:0006532	Recurrent pneumonia	OMIM:233690	GRANULOMATOUS DISEASE, CHRONIC, AUTOSOMAL RECESSIVE, CYTOCHROME b-NEGATIVE	subtype	MONDO:0009308			IEA	OMIM:233690
+HP:0006532	Recurrent pneumonia	OMIM:233700	Granulomatous disease, chronic, autosomal recessive, cytochrome b-positive, type I	subtype	MONDO:0009309			IEA	OMIM:233700
+HP:0006532	Recurrent pneumonia	OMIM:233710	Chronic granulomatous disease 2, autosomal recessive	subtype	MONDO:0009310			IEA	OMIM:233710
+HP:0006532	Recurrent pneumonia	OMIM:306400	Chronic granulomatous disease, X-linked	subtype	MONDO:0010600	1/1		PCS	PMID:24991462
+HP:0006532	Recurrent pneumonia	OMIM:618935	Chronic granulomatous disease 5, autosomal recessive	subtype	MONDO:0030066	1/1		PCS	PMID:30312704
+HP:0007417	Discoid lupus rash	OMIM:233690	GRANULOMATOUS DISEASE, CHRONIC, AUTOSOMAL RECESSIVE, CYTOCHROME b-NEGATIVE	subtype	MONDO:0009308			IEA	OMIM:233690
+HP:0007417	Discoid lupus rash	OMIM:233700	Granulomatous disease, chronic, autosomal recessive, cytochrome b-positive, type I	subtype	MONDO:0009309			IEA	OMIM:233700
+HP:0007417	Discoid lupus rash	OMIM:233710	Chronic granulomatous disease 2, autosomal recessive	subtype	MONDO:0009310			IEA	OMIM:233710
+HP:0007417	Discoid lupus rash	OMIM:306400	Chronic granulomatous disease, X-linked	subtype	MONDO:0010600			IEA	OMIM:306400
+HP:0009098	Recurrent oral thrush	OMIM:233710	Chronic granulomatous disease 2, autosomal recessive	subtype	MONDO:0009310	1/7		PCS	PMID:7795241;PMID:10498624
+HP:0009789	Perianal abscess	OMIM:233710	Chronic granulomatous disease 2, autosomal recessive	subtype	MONDO:0009310	1/7		PCS	PMID:7795241;PMID:10498624
+HP:0009789	Perianal abscess	OMIM:618935	Chronic granulomatous disease 5, autosomal recessive	subtype	MONDO:0030066	2/8		PCS	PMID:30361506
+HP:0011107	Recurrent aphthous stomatitis	OMIM:613960	Chronic granulomatous disease 3, autosomal recessive	subtype	MONDO:0013507	1/1		PCS	PMID:19692703
+HP:0011108	Recurrent sinusitis	OMIM:613960	Chronic granulomatous disease 3, autosomal recessive	subtype	MONDO:0013507			TAS	OMIM:613960
+HP:0011110	Recurrent tonsillitis	OMIM:618935	Chronic granulomatous disease 5, autosomal recessive	subtype	MONDO:0030066	1/1		PCS	PMID:30312704
+HP:0011127	Perioral eczema	OMIM:613960	Chronic granulomatous disease 3, autosomal recessive	subtype	MONDO:0013507	1/1		PCS	PMID:19692703
+HP:0011227	Elevated circulating C-reactive protein concentration	OMIM:613960	Chronic granulomatous disease 3, autosomal recessive	subtype	MONDO:0013507	1/1		PCS	PMID:19692703
+HP:0012203	Unusual fungal nail infection	OMIM:618935	Chronic granulomatous disease 5, autosomal recessive	subtype	MONDO:0030066	1/8		PCS	PMID:30361506
+HP:0012390	Anal fissure	OMIM:618935	Chronic granulomatous disease 5, autosomal recessive	subtype	MONDO:0030066	2/8		PCS	PMID:30361506
+HP:0012735	Cough	OMIM:306400	Chronic granulomatous disease, X-linked	subtype	MONDO:0010600	1/1		PCS	PMID:24991462
+HP:0025044	Lung abscess	OMIM:233710	Chronic granulomatous disease 2, autosomal recessive	subtype	MONDO:0009310	1/7		PCS	PMID:7795241;PMID:10498624
+HP:0025289	Cervical lymphadenopathy	OMIM:233710	Chronic granulomatous disease 2, autosomal recessive	subtype	MONDO:0009310	1/1		PCS	PMID:10498624
+HP:0025615	Abscess	OMIM:618935	Chronic granulomatous disease 5, autosomal recessive	subtype	MONDO:0030066	1/1		PCS	PMID:30312704
+HP:0032252	Granuloma	OMIM:306400	Chronic granulomatous disease, X-linked	subtype	MONDO:0010600	1/1		PCS	PMID:24991462
+HP:0032252	Granuloma	OMIM:618935	Chronic granulomatous disease 5, autosomal recessive	subtype	MONDO:0030066	1/1		PCS	PMID:30312704
+HP:0033608	Pulmonary nodule	OMIM:233710	Chronic granulomatous disease 2, autosomal recessive	subtype	MONDO:0009310	1/1		PCS	PMID:10498624
+HP:0033662	Air bronchogram	OMIM:306400	Chronic granulomatous disease, X-linked	subtype	MONDO:0010600	1/1		PCS	PMID:24991462
+HP:0034752	Axillary lymphadenopathy	OMIM:233710	Chronic granulomatous disease 2, autosomal recessive	subtype	MONDO:0009310	1/1		PCS	PMID:10498624
+HP:0100279	Ulcerative colitis	OMIM:618935	Chronic granulomatous disease 5, autosomal recessive	subtype	MONDO:0030066	1/8		PCS	PMID:30361506
+HP:0100280	Crohn's disease	OMIM:618935	Chronic granulomatous disease 5, autosomal recessive	subtype	MONDO:0030066	4/8		PCS	PMID:30361506
+HP:0100523	Liver abscess	OMIM:233690	GRANULOMATOUS DISEASE, CHRONIC, AUTOSOMAL RECESSIVE, CYTOCHROME b-NEGATIVE	subtype	MONDO:0009308			PCS	PMID:18422995
+HP:0100523	Liver abscess	OMIM:233700	Granulomatous disease, chronic, autosomal recessive, cytochrome b-positive, type I	subtype	MONDO:0009309			PCS	PMID:19329991
+HP:0100523	Liver abscess	OMIM:233710	Chronic granulomatous disease 2, autosomal recessive	subtype	MONDO:0009310	1/6		PCS	PMID:10498624
+HP:0100523	Liver abscess	OMIM:306400	Chronic granulomatous disease, X-linked	subtype	MONDO:0010600			TAS	OMIM:306400
+HP:0100658	Cellulitis	OMIM:233690	GRANULOMATOUS DISEASE, CHRONIC, AUTOSOMAL RECESSIVE, CYTOCHROME b-NEGATIVE	subtype	MONDO:0009308			TAS	OMIM:233690
+HP:0100658	Cellulitis	OMIM:233700	Granulomatous disease, chronic, autosomal recessive, cytochrome b-positive, type I	subtype	MONDO:0009309			TAS	OMIM:233700
+HP:0100658	Cellulitis	OMIM:233710	Chronic granulomatous disease 2, autosomal recessive	subtype	MONDO:0009310			TAS	OMIM:233710
+HP:0100658	Cellulitis	OMIM:306400	Chronic granulomatous disease, X-linked	subtype	MONDO:0010600			TAS	OMIM:306400
+HP:0100721	Mediastinal lymphadenopathy	OMIM:233710	Chronic granulomatous disease 2, autosomal recessive	subtype	MONDO:0009310	1/1		PCS	PMID:10498624
+HP:0100750	Atelectasis	OMIM:306400	Chronic granulomatous disease, X-linked	subtype	MONDO:0010600	1/1		PCS	PMID:24991462

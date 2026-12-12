@@ -1,0 +1,8 @@
+parent_molecule_chembl_id	molecule_name	max_phase_for_ind	mesh_id	mesh_heading	efo_id	ref_types	refs
+CHEMBL2109540	ALIROCUMAB	4.0	MESH:D050197	Atherosclerosis	EFO:0003914	ClinicalTrials; EMA	EMA:EMEA/H/C/003882
+CHEMBL3545313	BEMPEDOIC ACID	4.0	MESH:D050197	Atherosclerosis	EFO:0003914	DailyMed	
+CHEMBL5095052	INCLISIRAN SODIUM	4.0	MESH:D050197	Atherosclerosis	EFO:0003914	FDA	FDA:label/2021/214012lbl.pdf
+CHEMBL503	LOVASTATIN	4.0	MESH:D050197	Atherosclerosis	EFO:0003914	DailyMed	
+CHEMBL573	NIACIN	4.0	MESH:D050197	Atherosclerosis	EFO:0003914	ClinicalTrials; DailyMed	
+CHEMBL1144	PRAVASTATIN	4.0	MESH:D050197	Atherosclerosis	EFO:0003914	DailyMed	
+CHEMBL1496	ROSUVASTATIN	4.0	MESH:D050197	Atherosclerosis	EFO:0003914	ClinicalTrials; DailyMed	

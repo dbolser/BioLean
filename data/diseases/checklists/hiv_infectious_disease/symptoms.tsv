@@ -1,0 +1,9 @@
+hpo_id	hpo_label	database_id	disease_name	match_scope	mondo_id	frequency	onset	evidence	reference
+HP:0001824	Weight loss	ORPHA:90081	AIDS wasting syndrome	subtype	MONDO:0005797	HP:0040282		TAS	ORPHA:90081
+HP:0002024	Malabsorption	ORPHA:90081	AIDS wasting syndrome	subtype	MONDO:0005797	HP:0040282		TAS	ORPHA:90081
+HP:0002039	Anorexia	ORPHA:90081	AIDS wasting syndrome	subtype	MONDO:0005797	HP:0040282		TAS	ORPHA:90081
+HP:0002721	Immunodeficiency	ORPHA:90081	AIDS wasting syndrome	subtype	MONDO:0005797	HP:0040282		TAS	ORPHA:90081
+HP:0003202	Skeletal muscle atrophy	ORPHA:90081	AIDS wasting syndrome	subtype	MONDO:0005797	HP:0040282		TAS	ORPHA:90081
+HP:0004326	Cachexia	ORPHA:90081	AIDS wasting syndrome	subtype	MONDO:0005797	HP:0040282		TAS	ORPHA:90081
+HP:0004395	Malnutrition	ORPHA:90081	AIDS wasting syndrome	subtype	MONDO:0005797	HP:0040282		TAS	ORPHA:90081
+HP:0500012	Abnormal gonadotropin-releasing hormone concentration	ORPHA:90081	AIDS wasting syndrome	subtype	MONDO:0005797	HP:0040282		TAS	ORPHA:90081

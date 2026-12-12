@@ -1,0 +1,15 @@
+step_index	name	biological_scale	cell_types	locations	biological_processes	downstream_targets	dismech_file	dismech_match
+1	Mosquito inoculation and sporozoite skin-to-liver migration					CSP-mediated hepatocyte invasion and hepatic schizogony	Malaria.yaml	exact
+2	CSP-mediated hepatocyte invasion and hepatic schizogony		CL:0000182|hepatocyte	UBERON:0002107|liver		Infected erythrocyte sequestration and cytoadherence; Hypnozoite persistence and vivax relapse; Erythrocytic schizont rupture and malaria paroxysm	Malaria.yaml	exact
+3	Erythrocytic schizont rupture and malaria paroxysm		CL:0000232|erythrocyte	UBERON:0000178|blood		Fever; Chills	Malaria.yaml	exact
+4	Infected erythrocyte sequestration and cytoadherence		CL:0000232|erythrocyte; CL:0000115|endothelial cell	UBERON:0000178|blood	GO:0007155|cell adhesion	Blood-brain barrier dysfunction in cerebral malaria; EPCR-associated endothelial pathology	Malaria.yaml	exact
+5	Blood-brain barrier dysfunction in cerebral malaria		CL:0000115|endothelial cell	UBERON:0000955|brain	GO:0006954|inflammatory response	Coma; Seizure	Malaria.yaml	exact
+6	EPCR-associated endothelial pathology		CL:0000115|endothelial cell		GO:0006954|inflammatory response		Malaria.yaml	exact
+7	Cerebrovascular CD8-positive T-cell engagement		CL:0000084|T cell	UBERON:0000955|brain	GO:0006954|inflammatory response		Malaria.yaml	exact
+8	ABO-dependent rosetting and severe malaria risk		CL:0000232|erythrocyte	UBERON:0000178|blood	GO:0007155|cell adhesion	Infected erythrocyte sequestration and cytoadherence	Malaria.yaml	exact
+9	Bystander Destruction of Uninfected Erythrocytes in Severe Malarial Anemia	CELLULAR	CL:0000232|erythrocyte; CL:0000235|macrophage	UBERON:0002106|spleen	GO:0006909|phagocytosis	Anemia	Malaria.yaml	exact
+10	Hypnozoite persistence and vivax relapse			UBERON:0002107|liver		Relapsing vivax fever episodes	Malaria.yaml	exact
+11	Reduced K13 Abundance and Hemoglobin Endocytosis	MOLECULAR			GO:0006897|endocytosis	Artemisinin Partial Resistance	Malaria.yaml	exact
+12	Raised Baseline Parasite Stress Response	MOLECULAR			GO:0033554|cellular response to stress	Artemisinin Partial Resistance	Malaria.yaml	exact
+13	Artemisinin Partial Resistance	CELLULAR					Malaria.yaml	exact
+14	Placental Sequestration via VAR2CSA-CSA Binding	TISSUE	CL:0000232|erythrocyte				Malaria.yaml	exact

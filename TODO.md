@@ -42,13 +42,12 @@ Each goal needs a measure that a script can compute. The measures below are prop
 |---|---|---|---|
 | G1 | Formalise 90 percent of A-level biology in Lean | share of AQA 7402 knowledge rows (`data/alevel/spec.tsv`) whose claims all compile and, read back in English, say the whole row. OCR A and 200 mark-scheme points are checks we do not tune to | 66.1 percent: 199 of 301 AQA knowledge rows said whole by their compiled claims read back in English; 57 in part, 13 not at all, 32 with no claim (`scripts/coverage/g1.py`, Haiku judge, each row the vote of 3 draws since G1.12f, `docs/g1-judge.md`; 188 rows are whole in all 3 draws, 204 in at least one, so about 8 rows either way are the judge's luck). Every plain row of 3.2 to 3.8 is whole, and 40 of 41 of 3.1 (3.1.4.2-6, history of ideas, has no claim); 1,575 claims on 944 terms, 565 local, no claim has evidence yet. Of the 107 rows not whole, 106 are topic headings: 97 in 3.2 to 3.8 wait for required facts (G1.13b to h, Dan's call), 9 are 3.1's pinned rows (65 of 73 facts stated). Before G1.4: 0.3 percent |
 | G2 | Capture 90 percent of human immunology, with evidence, in a formal model | the lowest of five shares, each stated in Lean with a paper: immune cells (CL, 576), processes (GO, 662), genes (GO annotation, 1,364), reactions (Reactome, 1,917), inborn errors (IUIS, 559); lists in `data/immunology/` | 17.4 percent, set by cells: cells 100 of 576 (17.4; 87 without mouse evidence), processes 258 of 662 (39.0), genes 1,364 of 1,364 (by construction), reactions 1,894 of 1,917 (98.8; 505 in full), inborn errors 466 of 559 (83.4). PRs 29 to 35, 39, 43, 48, 49, 51, 52, 54, 55, 57, 66, 71, 72, 78, 83 and 86 |
-| G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 0 of 100 small. Parkinson's lowest share 15.3 percent (symptoms, 19 of 124; 15 before G3.13c, G3.13d joined none; ceiling 83 while the checklist keeps 41 non-Parkinson's signs of atypical subtypes); steps 15.8, treatments 62.1, genes 73.3 percent. Rheumatoid arthritis (second model, DisMech skeleton): lowest 0 percent (genes 0 of 72, treatments 0 of 55); symptoms 3 of 45 (6.7), steps 3 of 16 (18.8) after G3.10b |
+| G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 0 of 100 small. Parkinson's lowest share 15.3 percent (symptoms, 19 of 124; 15 before G3.13c, G3.13d joined none; ceiling 83 while the checklist keeps 41 non-Parkinson's signs of atypical subtypes); steps 15.8, treatments 62.1, genes 73.3 percent. Rheumatoid arthritis (second model, DisMech skeleton): lowest 0 percent (genes 0 of 72, treatments 0 of 55); symptoms 3 of 45 (6.7), steps 3 of 16 (18.8) after G3.10b. Small: 21 have checklists (13 complete, G3.12b), none a model yet |
 
 ## In progress
 
 - G2.16b checked lineage quotes for the 33 cells: Opus, delegated thread, 2026-12-12 16:42 UTC.
 - G3.8c RA genes and treatments: Opus, delegated thread, 2026-12-12 18:53 UTC.
-- G3.12b step checklists for the 21 small diseases with a drug: Opus, delegated thread, 2026-12-12 19:50 UTC.
 - G1.12h settle the AQA rows split on whole (then G1.12i): Opus, delegated thread, 2026-12-12 21:0x UTC.
 
 ## Ready
@@ -235,11 +234,13 @@ Days 6 to 10:
   serotonergic route (DisMech's raphe table); (3) stooped posture, glabellar reflex. Do not search the narrow signs
   again until Dan rules on the is_a question (Blocked): papers name the syndrome or the mechanism, not HPO's term.
   Hyposmia, hypometric saccades and neurogenic bladder are one paper short (`docs/g3-joins.md`, "G3.13d").
-- **G3.12b Step checklists for the 21 small diseases with an approved drug** (code, small; from G3.12). G3.12 imported
-  their drugs and mechanisms (`data/diseases/small_treatments.tsv`, `joins/<slug>_treatment_mechanisms.tsv`). They
-  have no `steps.tsv` (G3.1 built checklists for the 10 large only), so `target_steps.py` skips them. Build the
-  four checklists for small diseases as G3.1 does (DisMech steps exist for most), add them to the manifest, then
-  rerun `target_steps.py`. HIV, malaria, influenza and cholera drugs act on pathogen proteins, as TB's do (below).
+- **G3.12d First small disease models: atypical HUS, sickle cell, hemophilia A** (code then bulk, small; from G3.12b).
+  The nearest of the 21 small diseases with checklists (`docs/g3-joins.md`, "G3.12b"): complete sets of 37, 43 and 50
+  items, DisMech edges from steps to 12 of 13, 21 of 21 and 14 of 18 of their own phenotypes, and a candidate drug
+  join for every aHUS and hemophilia A drug. Build each skeleton (`dismech_skeleton.py`, G3.3; add the three to
+  `skeletons.tsv`) and register it in `lean_models.json` as G3.10 did for RA, then run `g3.py` for the "in the model"
+  counts. Next: sign the links and search one sound quote each (the G3.7 recipe, 1-quote bar). Then phenylketonuria
+  and cerebrotendinous xanthomatosis. Cholera, malaria and cystic fibrosis already have skeletons, not registered.
 - **G3.12c Joins G3.12 cannot make** (code, small; from G3.12). (1) Pathogen targets: 14 of 16 TB drugs, and the
   HIV, malaria and influenza drugs, act on non-human proteins, and no step is a pathogen process. Map the target's
   organism process (UniProt GO of the bacterial protein) to a pathogen step. (2) MAO-B inhibitors: MAOB works in dopamine
@@ -336,6 +337,13 @@ Any time:
 
 ## Blocked on Dan
 
+- **8 of the 21 small diseases with a drug can never reach G3's bar (from G3.12b).** A disease counts only when all
+  four checklists are imported. Cholera, HIV, influenza, measles and poliomyelitis have no gene import (no Mendelian
+  gene, and Open Targets has none at 0.7 or no record); atherosclerosis, pulmonary emphysema and pulmonary fibrosis
+  have no DisMech file (atherosclerosis has no symptoms either). Options: count an infection on three checklists, or
+  host susceptibility genes below the 0.7 cut; take idiopathic pulmonary fibrosis's DisMech file for pulmonary
+  fibrosis though MONDO files it elsewhere; or swap these 8 for small diseases with full imports. Until then, G3.12d
+  works on the 13 complete ones.
 - **Should Parkinson's symptom checklist keep the atypical subtypes' own signs (from G3.13c)?** All 124 terms come
   from HPO's annotations of 23 subtypes. 66 come only from atypical monogenic syndromes (Kufor-Rakeb, PLA2G6, FBXO7,
   CLN12, DNAJC6, SYNJ1, VPS13C, PARK25), and 41 of those are not Parkinson's features (spastic paraplegia, gaze
@@ -461,12 +469,20 @@ Any time:
 
 ## Done (last 7 days)
 
+- 2026-12-12 pull request 87 (G3.12b, Opus 5.5): four checklists for the 21 small diseases with an approved drug,
+  from the same imports as the large ones (`build_disease_data.py` now builds both through one function; large
+  checklists unchanged). **13 of 21 have all four; 8 cannot count** (5 infections have no gene import; atherosclerosis,
+  emphysema and pulmonary fibrosis have no DisMech file). Steps for HIV and poliomyelitis come from the AIDS and
+  paralytic poliomyelitis files. `target_steps.py` now joins every disease with steps: 152 new rows; 35 of the 163 drugs
+  of the 18 small diseases with steps reach one (all 19 of hemophilia A's). Shares stay 0 (no small disease has a model; G3 0 of 100). Nearest:
+  atypical HUS, sickle cell, hemophilia A (G3.12d). `docs/g3-joins.md`, "G3.12b".
 - 2026-12-12 pull request 86 (G2.17i, Opus 5.5): the two uterine NK cells by their decidual names. **Cells share 99 to
   100 of 576 (17.2 to 17.4 percent; without mouse 86 to 87).** The links now name dNK1 and dNK2 (Vento-Tormo 2018); the
   other 9 links came from cache. uNK2 gained chemokine production: Haiku found 2 sound quotes (dNK2 makes XCL1, PMIDs
   42212143 and 42942017, both reviews citing earlier work), Opus kept both, both human. uNK1 found no quote in 24 papers.
   CL already has "decidual natural killer cell 1/2" as NARROW synonyms; only the abbreviations dNK1/dNK2 are missing
   (draft issue for CL in the PR). PR 84 regenerates the same CL outputs: the second to merge reruns `import_cl.py`.
+
 - 2026-12-12 pull request 85 (G3.13d, Opus 5.5): Parkinson's symptoms, import first. **No share moves: symptoms 19 of
   124 (15.3 percent), genes 11 of 15, treatments 18 of 29, steps 6 of 38, before and after.** DisMech has no hyposmia
   edge and an UNKNOWN-type constipation edge; its quoted orthostatic hypotension chain (steps 35, 37, 38) ends at terms

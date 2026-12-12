@@ -1,0 +1,3 @@
+parent_molecule_chembl_id	molecule_name	max_phase_for_ind	mesh_id	mesh_heading	efo_id	ref_types	refs
+CHEMBL4297973	HEPATITIS B VIRUS HBSAG SURFACE PROTEIN ANTIGEN	4.0	MESH:D011051	Poliomyelitis	EFO:0007450	EMA	EMA:EMEA/H/C/000295
+CHEMBL1437	NOREPINEPHRINE	4.0	MESH:D011051	Poliomyelitis	EFO:0007450	DailyMed	

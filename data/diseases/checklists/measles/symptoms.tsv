@@ -1,0 +1,10 @@
+hpo_id	hpo_label	database_id	disease_name	match_scope	mondo_id	frequency	onset	evidence	reference
+HP:0000388	Otitis media	DisMech:Measles.yaml	measles	exact	MONDO:0004619			DisMech: Otitis media	PMID:15106083
+HP:0000509	Conjunctivitis	DisMech:Measles.yaml	measles	exact	MONDO:0004619	HP:0040281		DisMech: Conjunctivitis	PMID:28673424
+HP:0001945	Fever	DisMech:Measles.yaml	measles	exact	MONDO:0004619	HP:0040281		DisMech: Fever	PMID:28673424
+HP:0002090	Pneumonia	DisMech:Measles.yaml	measles	exact	MONDO:0004619			DisMech: Pneumonia	PMID:28673424
+HP:0007305	CNS demyelination	DisMech:Measles.yaml	measles	exact	MONDO:0004619			DisMech: Acute disseminated encephalomyelitis (ADEM)	PMID:18657725
+HP:0012282	Morbilliform rash	DisMech:Measles.yaml	measles	exact	MONDO:0004619	HP:0040281		DisMech: Maculopapular exanthem	PMID:28673424
+HP:0012735	Cough	DisMech:Measles.yaml	measles	exact	MONDO:0004619	HP:0040281		DisMech: Cough	PMID:28673424
+HP:0033026	White oral mucosal macule	DisMech:Measles.yaml	measles	exact	MONDO:0004619			DisMech: Koplik spots	PMID:22421609
+HP:0033993	Viral encephalitis	DisMech:Measles.yaml	measles	exact	MONDO:0004619			DisMech: Subacute sclerosing panencephalitis	PMID:30220445

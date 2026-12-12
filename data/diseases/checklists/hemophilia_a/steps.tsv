@@ -1,0 +1,7 @@
+step_index	name	biological_scale	cell_types	locations	biological_processes	downstream_targets	dismech_file	dismech_match
+1	Factor VIII Deficiency		CL:1000398|endothelial cell of hepatic sinusoid		GO:0007596|blood coagulation; GO:0007597|blood coagulation, intrinsic pathway	Intrinsic Tenase Dysfunction; Prolonged aPTT	Hemophilia_A.yaml	exact
+2	Alloimmune FVIII Inhibitor Response				GO:0006955|immune response; GO:0002377|immunoglobulin production	FVIII Inhibitor Development	Hemophilia_A.yaml	exact
+3	Impaired Thrombin Generation				GO:0007596|blood coagulation	Unstable Fibrin Clot Formation; Defective TAFI Activation and Premature Fibrinolysis	Hemophilia_A.yaml	exact
+4	Defective TAFI Activation and Premature Fibrinolysis				GO:0042730|fibrinolysis; GO:0051918|negative regulation of fibrinolysis	Hemarthrosis	Hemophilia_A.yaml	exact
+5	Intrinsic Tenase Dysfunction				GO:0007597|blood coagulation, intrinsic pathway	Impaired Thrombin Generation	Hemophilia_A.yaml	exact
+6	Unstable Fibrin Clot Formation				GO:0072378|blood coagulation, fibrin clot formation	Hemarthrosis; Prolonged Bleeding; Easy Bruising; Muscle Hematomas; Prolonged Bleeding After Dental Extraction; Prolonged Bleeding After Surgery; Intracranial Hemorrhage; Oral Cavity Bleeding; Menorrhagia; Post-partum Hemorrhage; Epistaxis; Gastrointestinal Hemorrhage	Hemophilia_A.yaml	exact

@@ -1,0 +1,85 @@
+hpo_id	hpo_label	database_id	disease_name	match_scope	mondo_id	frequency	onset	evidence	reference
+HP:0000246	Sinusitis	ORPHA:586	Cystic fibrosis	exact	MONDO:0009061	HP:0040283		TAS	ORPHA:586
+HP:0000365	Hearing impairment	ORPHA:586	Cystic fibrosis	exact	MONDO:0009061	HP:0040284		TAS	ORPHA:586
+HP:0000716	Depression	ORPHA:586	Cystic fibrosis	exact	MONDO:0009061	HP:0040283		TAS	ORPHA:586
+HP:0000739	Anxiety	ORPHA:586	Cystic fibrosis	exact	MONDO:0009061	HP:0040283		TAS	ORPHA:586
+HP:0000787	Kidney stone	ORPHA:586	Cystic fibrosis	exact	MONDO:0009061	HP:0040284		TAS	ORPHA:586
+HP:0000938	Osteopenia	ORPHA:586	Cystic fibrosis	exact	MONDO:0009061	HP:0040283		TAS	ORPHA:586
+HP:0000939	Osteoporosis	ORPHA:586	Cystic fibrosis	exact	MONDO:0009061	HP:0040284		TAS	ORPHA:586
+HP:0001392	Abnormality of the liver	ORPHA:586	Cystic fibrosis	exact	MONDO:0009061	HP:0040283		TAS	ORPHA:586
+HP:0001394	Cirrhosis	OMIM:219700	Cystic fibrosis	exact	MONDO:0009061	2/71		PCS	PMID:30558651
+HP:0001394	Cirrhosis	ORPHA:586	Cystic fibrosis	exact	MONDO:0009061	HP:0040284		TAS	ORPHA:586
+HP:0001433	Hepatosplenomegaly	OMIM:219700	Cystic fibrosis	exact	MONDO:0009061	2/71		PCS	PMID:30558651
+HP:0001508	Failure to thrive	OMIM:219700	Cystic fibrosis	exact	MONDO:0009061	8/21		PCS	PMID:26826884
+HP:0001508	Failure to thrive	ORPHA:586	Cystic fibrosis	exact	MONDO:0009061	HP:0040282		TAS	ORPHA:586
+HP:0001648	Cor pulmonale	OMIM:219700	Cystic fibrosis	exact	MONDO:0009061	1/7		PCS	PMID:10777364
+HP:0001733	Pancreatitis	OMIM:219700	Cystic fibrosis	exact	MONDO:0009061	2/21		PCS	PMID:26826884
+HP:0001738	Exocrine pancreatic insufficiency	OMIM:219700	Cystic fibrosis	exact	MONDO:0009061	11/27		PCS	PMID:10777364;PMID:32539862
+HP:0001738	Exocrine pancreatic insufficiency	ORPHA:586	Cystic fibrosis	exact	MONDO:0009061	HP:0040281		TAS	ORPHA:586
+HP:0001944	Dehydration	OMIM:219700	Cystic fibrosis	exact	MONDO:0009061	HP:0040283		TAS	OMIM:219700
+HP:0002014	Diarrhea	OMIM:219700	Cystic fibrosis	exact	MONDO:0009061	15/71		PCS	PMID:30558651
+HP:0002020	Gastroesophageal reflux	ORPHA:586	Cystic fibrosis	exact	MONDO:0009061	HP:0040283		TAS	ORPHA:586
+HP:0002024	Malabsorption	ORPHA:586	Cystic fibrosis	exact	MONDO:0009061	HP:0040281		TAS	ORPHA:586
+HP:0002035	Rectal prolapse	OMIM:219700	Cystic fibrosis	exact	MONDO:0009061			IEA	OMIM:219700
+HP:0002035	Rectal prolapse	ORPHA:586	Cystic fibrosis	exact	MONDO:0009061	HP:0040283		TAS	ORPHA:586
+HP:0002099	Asthma	OMIM:219700	Cystic fibrosis	exact	MONDO:0009061			IEA	OMIM:219700
+HP:0002099	Asthma	ORPHA:586	Cystic fibrosis	exact	MONDO:0009061	HP:0040283		TAS	ORPHA:586
+HP:0002105	Hemoptysis	OMIM:219700	Cystic fibrosis	exact	MONDO:0009061	3/21		PCS	PMID:26826884
+HP:0002105	Hemoptysis	ORPHA:586	Cystic fibrosis	exact	MONDO:0009061	HP:0040284		TAS	ORPHA:586
+HP:0002107	Pneumothorax	ORPHA:586	Cystic fibrosis	exact	MONDO:0009061	HP:0040284		TAS	ORPHA:586
+HP:0002110	Bronchiectasis	OMIM:219700	Cystic fibrosis	exact	MONDO:0009061	106/111		PCS	PMID:26826884;PMID:32539862;PMID:30558651
+HP:0002110	Bronchiectasis	ORPHA:586	Cystic fibrosis	exact	MONDO:0009061	HP:0040281		TAS	ORPHA:586
+HP:0002150	Hypercalciuria	OMIM:219700	Cystic fibrosis	exact	MONDO:0009061			IEA	OMIM:219700
+HP:0002205	Recurrent respiratory infections	ORPHA:586	Cystic fibrosis	exact	MONDO:0009061	HP:0040281		TAS	ORPHA:586
+HP:0002240	Hepatomegaly	OMIM:219700	Cystic fibrosis	exact	MONDO:0009061	1/71		PCS	PMID:30558651
+HP:0002570	Steatorrhea	OMIM:219700	Cystic fibrosis	exact	MONDO:0009061	3/21		PCS	PMID:26826884
+HP:0002570	Steatorrhea	ORPHA:586	Cystic fibrosis	exact	MONDO:0009061	HP:0040283		TAS	ORPHA:586
+HP:0002595	Ileus	OMIM:219700	Cystic fibrosis	exact	MONDO:0009061	3/71		PCS	PMID:30558651
+HP:0002613	Biliary cirrhosis	OMIM:219700	Cystic fibrosis	exact	MONDO:0009061			IEA	OMIM:219700
+HP:0002724	Recurrent Aspergillus infection	ORPHA:586	Cystic fibrosis	exact	MONDO:0009061	HP:0040283		TAS	ORPHA:586
+HP:0002726	Recurrent Staphylococcus aureus infection	ORPHA:586	Cystic fibrosis	exact	MONDO:0009061	HP:0040283		TAS	ORPHA:586
+HP:0002783	Recurrent lower respiratory tract infections	ORPHA:586	Cystic fibrosis	exact	MONDO:0009061	HP:0040283		TAS	ORPHA:586
+HP:0002842	Recurrent Burkholderia cepacia infection	ORPHA:586	Cystic fibrosis	exact	MONDO:0009061	HP:0040284		TAS	ORPHA:586
+HP:0002910	Elevated circulating hepatic transaminase concentration	ORPHA:586	Cystic fibrosis	exact	MONDO:0009061	HP:0040283		TAS	ORPHA:586
+HP:0003251	Male infertility	OMIM:219700	Cystic fibrosis	exact	MONDO:0009061			IEA	OMIM:219700
+HP:0003251	Male infertility	ORPHA:586	Cystic fibrosis	exact	MONDO:0009061	HP:0040282		TAS	ORPHA:586
+HP:0004401	Meconium ileus	OMIM:219700	Cystic fibrosis	exact	MONDO:0009061			IEA	OMIM:219700
+HP:0004401	Meconium ileus	ORPHA:586	Cystic fibrosis	exact	MONDO:0009061	HP:0040283		TAS	ORPHA:586
+HP:0005376	Recurrent Haemophilus influenzae infection	ORPHA:586	Cystic fibrosis	exact	MONDO:0009061	HP:0040283		TAS	ORPHA:586
+HP:0006528	Chronic lung disease	OMIM:219700	Cystic fibrosis	exact	MONDO:0009061			IEA	OMIM:219700
+HP:0006532	Recurrent pneumonia	OMIM:219700	Cystic fibrosis	exact	MONDO:0009061	8/21		PCS	PMID:26826884
+HP:0006536	Airway obstruction	ORPHA:586	Cystic fibrosis	exact	MONDO:0009061	HP:0040281		TAS	ORPHA:586
+HP:0006538	Recurrent bronchopulmonary infections	OMIM:219700	Cystic fibrosis	exact	MONDO:0009061			IEA	OMIM:219700
+HP:0011109	Chronic sinusitis	OMIM:219700	Cystic fibrosis	exact	MONDO:0009061	59/112		PCS	PMID:26826884;PMID:32539862;PMID:30558651
+HP:0012236	Elevated sweat chloride	OMIM:219700	Cystic fibrosis	exact	MONDO:0009061	77/77		PCS	PMID:10777364;PMID:32539862;PMID:30558651
+HP:0012236	Elevated sweat chloride	ORPHA:586	Cystic fibrosis	exact	MONDO:0009061	HP:0040281		TAS	ORPHA:586
+HP:0012873	Absent vas deferens	ORPHA:586	Cystic fibrosis	exact	MONDO:0009061	HP:0040281		TAS	ORPHA:586
+HP:0032261	Nontuberculous mycobacterial pulmonary infection	ORPHA:586	Cystic fibrosis	exact	MONDO:0009061	HP:0040284		TAS	ORPHA:586
+HP:0032341	Reduced forced vital capacity	OMIM:219700	Cystic fibrosis	exact	MONDO:0009061	5/21		PCS	PMID:26826884
+HP:0032342	Reduced forced expiratory volume in one second	OMIM:219700	Cystic fibrosis	exact	MONDO:0009061	26/39		PCS	PMID:26826884;PMID:32539862
+HP:0032342	Reduced forced expiratory volume in one second	ORPHA:586	Cystic fibrosis	exact	MONDO:0009061	HP:0040283		TAS	ORPHA:586
+HP:0032359	Decreased forced expiratory flow 25-75%	OMIM:219700	Cystic fibrosis	exact	MONDO:0009061	15/21		PCS	PMID:26826884
+HP:0045082	Decreased body mass index	ORPHA:586	Cystic fibrosis	exact	MONDO:0009061	HP:0040283		TAS	ORPHA:586
+HP:0100582	Nasal polyposis	OMIM:219700	Cystic fibrosis	exact	MONDO:0009061	1/21		PCS	PMID:26826884
+HP:0100582	Nasal polyposis	ORPHA:586	Cystic fibrosis	exact	MONDO:0009061	HP:0040284		TAS	ORPHA:586
+HP:0100759	Clubbing of fingers	OMIM:219700	Cystic fibrosis	exact	MONDO:0009061	9/21		PCS	PMID:26826884
+HP:6000100	Hyperpolarized transepithelial nasal potential difference	OMIM:219700	Cystic fibrosis	exact	MONDO:0009061			PCS	PMID:21594779
+HP:6000725	Salty tasting skin	OMIM:219700	Cystic fibrosis	exact	MONDO:0009061	21/49		PCS	PMID:25640976
+HP:0000047	Hypospadias	ORPHA:2575	Cystic fibrosis-gastritis-megaloblastic anemia syndrome	subtype	MONDO:0009062	HP:0040282		TAS	ORPHA:2575
+HP:0000049	Shawl scrotum	ORPHA:2575	Cystic fibrosis-gastritis-megaloblastic anemia syndrome	subtype	MONDO:0009062	HP:0040282		TAS	ORPHA:2575
+HP:0000100	Nephrotic syndrome	ORPHA:2575	Cystic fibrosis-gastritis-megaloblastic anemia syndrome	subtype	MONDO:0009062	HP:0040282		TAS	ORPHA:2575
+HP:0000316	Hypertelorism	ORPHA:2575	Cystic fibrosis-gastritis-megaloblastic anemia syndrome	subtype	MONDO:0009062	HP:0040281		TAS	ORPHA:2575
+HP:0000347	Micrognathia	ORPHA:2575	Cystic fibrosis-gastritis-megaloblastic anemia syndrome	subtype	MONDO:0009062	HP:0040282		TAS	ORPHA:2575
+HP:0000400	Macrotia	ORPHA:2575	Cystic fibrosis-gastritis-megaloblastic anemia syndrome	subtype	MONDO:0009062	HP:0040281		TAS	ORPHA:2575
+HP:0000431	Wide nasal bridge	ORPHA:2575	Cystic fibrosis-gastritis-megaloblastic anemia syndrome	subtype	MONDO:0009062	HP:0040281		TAS	ORPHA:2575
+HP:0000490	Deeply set eye	ORPHA:2575	Cystic fibrosis-gastritis-megaloblastic anemia syndrome	subtype	MONDO:0009062	HP:0040281		TAS	ORPHA:2575
+HP:0000506	Telecanthus	ORPHA:2575	Cystic fibrosis-gastritis-megaloblastic anemia syndrome	subtype	MONDO:0009062	HP:0040281		TAS	ORPHA:2575
+HP:0000807	Glanular hypospadias	ORPHA:2575	Cystic fibrosis-gastritis-megaloblastic anemia syndrome	subtype	MONDO:0009062	HP:0040282		TAS	ORPHA:2575
+HP:0001249	Intellectual disability	ORPHA:2575	Cystic fibrosis-gastritis-megaloblastic anemia syndrome	subtype	MONDO:0009062	HP:0040281		TAS	ORPHA:2575
+HP:0001877	Abnormal erythrocyte morphology	ORPHA:2575	Cystic fibrosis-gastritis-megaloblastic anemia syndrome	subtype	MONDO:0009062	HP:0040281		TAS	ORPHA:2575
+HP:0001889	Megaloblastic anemia	ORPHA:2575	Cystic fibrosis-gastritis-megaloblastic anemia syndrome	subtype	MONDO:0009062	HP:0040281		TAS	ORPHA:2575
+HP:0002007	Frontal bossing	ORPHA:2575	Cystic fibrosis-gastritis-megaloblastic anemia syndrome	subtype	MONDO:0009062	HP:0040281		TAS	ORPHA:2575
+HP:0002014	Diarrhea	ORPHA:2575	Cystic fibrosis-gastritis-megaloblastic anemia syndrome	subtype	MONDO:0009062	HP:0040281		TAS	ORPHA:2575
+HP:0002205	Recurrent respiratory infections	ORPHA:2575	Cystic fibrosis-gastritis-megaloblastic anemia syndrome	subtype	MONDO:0009062	HP:0040281		TAS	ORPHA:2575
+HP:0004826	Folate-unresponsive megaloblastic anemia	ORPHA:2575	Cystic fibrosis-gastritis-megaloblastic anemia syndrome	subtype	MONDO:0009062	HP:0040281		TAS	ORPHA:2575
+HP:0005263	Gastritis	ORPHA:2575	Cystic fibrosis-gastritis-megaloblastic anemia syndrome	subtype	MONDO:0009062	HP:0040281		TAS	ORPHA:2575

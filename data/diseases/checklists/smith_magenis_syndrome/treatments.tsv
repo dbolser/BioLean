@@ -1,0 +1,2 @@
+parent_molecule_chembl_id	molecule_name	max_phase_for_ind	mesh_id	mesh_heading	efo_id	ref_types	refs
+CHEMBL2103822	TASIMELTEON	4.0	MESH:D058496	Smith-Magenis Syndrome	MONDO:0008434; Orphanet:68335	ClinicalTrials; DailyMed	
