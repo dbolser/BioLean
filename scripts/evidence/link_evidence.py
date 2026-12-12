@@ -689,6 +689,15 @@ def link_summary(link: Link, rows: list[dict[str, str]], costs: Costs, n_papers:
     }  # fmt: skip
 
 
+def retained_summary(link: Link, old: dict[str, Any], rows: list[dict[str, str]]) -> dict[str, Any]:
+    """A link `--ids` left out: its evidence fields from its kept rows (after today's rejections), its
+    papers read and costs from the earlier run."""
+    costs = Costs(old.get("cost_searcher_usd") or 0.0, old.get("cost_checker_usd") or 0.0)
+    fresh = link_summary(link, rows, costs, old.get("papers_read"))
+    keep = {"papers_read", "cost_searcher_usd", "cost_checker_usd"}
+    return old | {k: v for k, v in fresh.items() if k not in keep} | {k: old[k] for k in keep if k in old}
+
+
 def lean_str(text: str) -> str:
     return '"' + " ".join(text.split()).replace("\\", "\\\\").replace('"', "'") + '"'
 
@@ -885,9 +894,10 @@ def cmd_run(a: argparse.Namespace, searcher: Model | None = None, checker: Model
     result = {k.id: d for k, d in zip(links, done)}
     for link in every:
         if link.id in not_run:
-            rows += apply_rejections([r for r in kept if r["link"] == link.id], rejected)
+            mine = apply_rejections([r for r in kept if r["link"] == link.id], rejected)
+            rows += mine
             if link.id in before:
-                per_link.append(before[link.id])
+                per_link.append(retained_summary(link, before[link.id], mine))
             continue
         d = result[link.id]
         if d is None:
