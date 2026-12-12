@@ -41,12 +41,11 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | id | goal | measure | now |
 |---|---|---|---|
 | G1 | Formalise 90 percent of A-level biology in Lean | share of AQA 7402 knowledge rows (`data/alevel/spec.tsv`) whose claims all compile and, read back in English, say the whole row. OCR A and 200 mark-scheme points are checks we do not tune to | 64.5 percent: 194 of 301 AQA knowledge rows said whole by their compiled claims read back in English; 62 in part, 13 not at all, 32 with no claim (`scripts/coverage/g1.py`, Haiku judge, `docs/g1-judge.md`; a selector rerun moves it by a few rows: G1.9m lost 3 that way). Every plain row of 3.2 to 3.8 is whole, and 40 of 41 of 3.1 (3.1.4.2-6, history of ideas, has no claim); 1,575 claims on 944 terms, 565 local, no claim has evidence yet. Of the 107 rows not whole, 106 are topic headings: 97 in 3.2 to 3.8 wait for required facts (G1.13b to h, Dan's call), 9 are 3.1's pinned rows (62 of 73 facts stated). Before G1.4: 0.3 percent |
-| G2 | Capture 90 percent of human immunology, with evidence, in a formal model | the lowest of five shares, each stated in Lean with a paper: immune cells (CL, 576), processes (GO, 662), genes (GO annotation, 1,364), reactions (Reactome, 1,917), inborn errors (IUIS, 559); lists in `data/immunology/` | 16.0 percent, set by cells: cells 92 of 576 (16.0; 81 without mouse evidence), processes 258 of 662 (39.0), genes 1,364 of 1,364 (by construction), reactions 1,894 of 1,917 (98.8; 505 in full), inborn errors 438 of 559 (78.4). PRs 29 to 35, 39, 43, 48, 49, 51, 52, 54, 55, 57, 66, 71 and 72 |
+| G2 | Capture 90 percent of human immunology, with evidence, in a formal model | the lowest of five shares, each stated in Lean with a paper: immune cells (CL, 576), processes (GO, 662), genes (GO annotation, 1,364), reactions (Reactome, 1,917), inborn errors (IUIS, 559); lists in `data/immunology/` | 16.0 percent, set by cells: cells 92 of 576 (16.0; 81 without mouse evidence), processes 258 of 662 (39.0), genes 1,364 of 1,364 (by construction), reactions 1,894 of 1,917 (98.8; 505 in full), inborn errors 466 of 559 (83.4). PRs 29 to 35, 39, 43, 48, 49, 51, 52, 54, 55, 57, 66, 71, 72 and 78 |
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 0 of 100 small. Parkinson's lowest share 15.3 percent (symptoms, 19 of 124; 15 before G3.13c; ceiling 83 while the checklist keeps 41 non-Parkinson's signs of atypical subtypes); steps 15.8, treatments 62.1, genes 73.3 percent. Rheumatoid arthritis (second model, DisMech skeleton): 0 percent on all four (symptoms 0 of 45, genes 0 of 72, treatments 0 of 55, steps 0 of 16) |
 
 ## In progress
 
-- G2.9f papers for the 46 OMIM-disease inborn-error rows: Opus, delegated thread, 2026-12-12 14:40 UTC.
 - G2.16b checked lineage quotes for the 33 cells: Opus, delegated thread, 2026-12-12 16:42 UTC.
 - G3.10b RA step-to-symptom links: Fable, delegated thread, 2026-12-12 17:5x UTC.
 - G1.12d steadier selector: Opus, delegated thread, 2026-12-12 18:4x UTC.
@@ -97,15 +96,16 @@ A link takes up to 3 rounds (queries, extraction, checker), 5 with seed papers; 
 Days 1 to 3:
 - **C10b Opt-in Attack2 CI on a larger runner** (code, small; after C11b). Try a manual `Attack2` job on a
   runner sized for the measured 20.8 GB Lean peak. The default CI runner measured in C10 has 15,700 MiB.
-- **G2.9f Papers for the 46 OMIM-disease rows still without a cited symptom** (bulk; from G2.9d, shrunk by G2.9j, PR 66).
-  55 rows have an OMIM disease but no symptom with a paper; G2.9j gave 9 a GeneReviews symptom. Of the 46 left, 5
-  had a chapter that states no candidate (FANCL, RAD51C, XRCC2, BRCA1 Fanconi subtypes; RNASEH2B Aicardi-Goutieres 2:
-  `iei_genereviews.tsv`), 2 are G2.13e's inheritance conflicts, and most are complement, MHC and combined
-  immunodeficiencies with no chapter. `iei_stated.tsv`: `symptom_papers` 0 and an OMIM disease. Search Europe PMC for
-  one (disease, term) pair per row with the G3.5 checker (`scripts/evidence/link_evidence.py`); no longer waits on the
-  login: pending route (top of Ready). Rows with a step gain.
-  Step out (coordinator rule 4, 2026-12-12 15:5x UTC): before a Europe PMC search, seed each row with the case-report
-  PMIDs UniProt cites for the same OMIM disease (`iei_uniprot.tsv` `mim`, `pmids`); case reports state symptoms.
+- **G2.9l A second term for the 15 OMIM-only rows G2.9f left without a symptom** (bulk, small; from G2.9f, PR 78).
+  C9, CCR2, CD59, FANCL, FANCM, LSM11, NLRP1 (vitiligo row), PSMB4, RAD51C, RNASEH2B, THBD, XRCC2 found no sound quote;
+  BRCA1, CSF2RA, RANBP2 lost theirs to Opus. Several picks were weak (`iei_symptom_picks.tsv` says why). Pick another
+  term from the papers the run already read (`data/immunology/symptom_papers/haiku/marks.tsv`, quotes Haiku marked
+  irrelevant often name another feature), then rerun `symptom_papers.py links` and the same route; the cache makes the
+  15 done links free. THBD (thrombophilia) and FANCM (ovarian failure) may have no immune feature at all: say so.
+  Up to 15 rows gain.
+- **G2.7 note from G2.9f:** check DBR1's accepted quote (PMID 39636299): it describes a patient of the DBR1 brainstem
+  encephalitis series (Zhang 2018), while the row's OMIM disease is the xerosis and growth failure syndrome (620510).
+  31 of G2.9f's 85 accepted papers are author statements (`EPR`); sample them too.
 - **G2.9h Symptoms from case reports for the 37 inborn errors with a step but no disease** (bulk; from G2.9g).
   No database has a disease for them (OMIM, MONDO, Orphanet June 2026; `iei_stated.tsv` `none`, `conflict`,
   `ambiguous` with `step_papers` > 0). Find the gene's first case report in Europe PMC and check one immune symptom
@@ -449,6 +449,10 @@ Any time:
 
 ## Done (last 7 days)
 
+- 2026-12-12 pull request 78 (G2.9f, Opus 5.5): papers for the OMIM-only inborn-error symptoms. **Inborn-errors share
+  438 to 466 of 559 (83.4 percent).** 29 of 44 rows gained a symptom quote that Haiku and then Opus marked sound (28 with a
+  step). Rule 4 paid for a third: 11 links rest on a seed paper from HPO or UniProt. Opus kept 93 of 113 quotes.
+  Europe PMC's long 503 outages now get about 4 minutes of backoff. 15 rows left: G2.9l.
 - 2026-12-12 pull request 79 (G1.9m, Opus 5.5): principles of PCR as 37 claims for 3.8.4.1-4 (three steps in order,
   temperatures, heat-stable polymerase, 1 fragment in and 2 out per cycle). **Opus in part to whole; Haiku whole, now
   for the right reason.** Other 3.8.4.1 rows and 3.8.4.3-2 unchanged for both. **G1 194 of 301 (was 197)**: selector
