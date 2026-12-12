@@ -280,7 +280,7 @@ Any time:
 
 ## Done (last 7 days)
 
-- 2026-12-12 pull request PRNUM (G1.9a, Opus 5.5): AQA section 3.2 plain rows written row by row. **G1 12.6 to 20.3
+- 2026-12-12 pull request 44 (G1.9a, Opus 5.5): AQA section 3.2 plain rows written row by row. **G1 12.6 to 20.3
   percent (61 of 301); all 21 plain rows of 3.2 said whole** (Haiku; Opus as second judge 20, same verdict on 36 of
   37). 148 claims, all compiled first time; 3 rows of the gain are selector noise elsewhere. **Rule 5 sample: Opus is
   good enough as the writer** (21 of 21, 1.1 new local terms a row, 11 minutes to the judged result; Fable on 3.1: 35
