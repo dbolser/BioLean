@@ -45,7 +45,10 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
-(none)
+- **G2.10** (to be renamed G2.12) CL definition papers for cells. Opus 5.5, delegated worktree, started 2026-12-12 06:xx UTC.
+- **G1.10b** Kimball bulk claims run. Sonnet 5.5 driving Haiku, delegated worktree, started 2026-12-12 06:xx UTC.
+- **C1** Scale test. Sol (gpt-6.2-sol), delegated worktree, started 2026-12-12 06:xx UTC.
+- **G2.9c** Match the 65 unmatched inborn errors. Opus 5.5, delegated worktree, started 2026-12-12 07:xx UTC.
 
 ## Ready
 
