@@ -52,6 +52,10 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## Ready
 
+- **G1.9m Claims for the principles of PCR** (small; from G1.11e, Codex on PR 77). Haiku now calls 3.8.4.1-4 whole
+  though its own reason says nothing about how PCR works is stated; Opus says in part. So G1's 197 counts one lenient
+  row. Write the principles as claims (heat separates DNA strands, primers anneal, DNA polymerase extends, cycles
+  repeat and double the copies), rerun the selector and both judges on 3.8.4.1.
 - **G1.12d A steadier selector** (code, small; from G1.11e). Each rerun changes the chosen claims of about 90 rows and
   moves 2 to 4 rows either way, more than Kimball's whole effect. Heading rows flip most, because they borrow claims
   written for a neighbouring plain row: 3.8.2.2-2 (epigenetics) fell from whole to not at all when the selector kept 1
