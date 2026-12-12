@@ -2,6 +2,24 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-12 (G2.17d: papers for the functions CL definitions state but their cited abstracts do not show)
+
+- **Cells share 92 to 99 of 576 (16.0 to 17.2 percent); without mouse evidence 81 to 86.** G2 is still set by cells.
+  7 of the 11 cells gained `cell capable_of process` with a searched paper: transitional stage B cell (leukocyte
+  migration), mature conventional dendritic cell (antigen processing and presentation), CD8-positive CD25-positive
+  regulatory T cell (negative regulation of immune system process), plasmablast (immunoglobulin production), human MAIT
+  cell (cytokine production), all with a human paper; splenic marginal zone macrophage (phagocytosis) and natural
+  regulatory T cell (regulation of immune system process) on mouse papers only.
+- **Method.** One link per cell, the G3.5 search with no seeds (the definition's papers were read in G2.17b), Haiku
+  as searcher and checker, Opus rechecking every quote Haiku passed, all through the pending route (4 Haiku rounds, 2
+  Opus). Haiku passed 40 quotes on 8 cells; Opus kept 31 on 7. The checker names no species, so Opus 5.5 read it from
+  each kept quote's abstract or full text and pinned it (`cell_function_species.tsv`); 17 quotes name human or mouse
+  cells and count, the rest (mostly reviews) name none. Lean: `fnpaper_` lists in `CellGOFunctions.lean`.
+- **Why 4 cells did not gain.** Uterine NK 1 and 2: the literature calls them dNK1 and dNK2 (Vento-Tormo 2018, which the
+  definition cites) and CL lists no such synonym, so Opus rejected the one uNK2 quote (dNK2 makes XCL1) on its name and
+  uNK1 found none. T1 B cell: papers call them "recent bone marrow emigrants", an origin, not migration as a function.
+  Tonsil centroblast: every quote is about centroblasts in general, a broader population (the parent stand-in question).
+
 ## 2026-12-12 (G1.12f: judge votes)
 
 - **G1 197 to 199 of 301 (65.4 to 66.1 percent), each row now the vote of 3 Haiku judge draws.** A plain row takes

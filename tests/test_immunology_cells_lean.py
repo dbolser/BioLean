@@ -15,7 +15,7 @@ MARK = r'(?:Cell\.mark \w+ <\| )?'  # G2.16c: HuBMAP markers, added last
 
 def has_function(r):
     return any(int(r[k]) > 0 for k in ('functions', 'go_functions', 'gocam_functions', 'mouse_go_functions',
-                                       'def_text_functions', 'logdef_functions'))
+                                       'def_text_functions', 'search_functions', 'logdef_functions'))
 
 
 def has_marker(r):
@@ -75,7 +75,7 @@ def test_definition_papers_are_cited():
         got = cited[r['id'].replace(':', '_')]
         assert [p for p, _ in got] == want, r['id']
         assert all(years[p] == y for p, y in got), r['id']
-    go_pmids = set(re.findall(r'\b(?:go[A-Z]+|cam\d{7}|mgi[A-Z]+|defText|ld[A-Z]+) ([1-9]\d*) \d{4} "', GO_LEAN.read_text()))
+    go_pmids = set(re.findall(r'\b(?:go[A-Z]+|cam\d{7}|mgi[A-Z]+|defText|fnPaper|ld[A-Z]+) ([1-9]\d*) \d{4} "', GO_LEAN.read_text()))
     go_pmids |= set(re.findall(r'\bhub ([1-9]\d*) \d{4} "', MARK_LEAN.read_text()))
     assert set(years) == {p for r in stated for p in r['def_pmids'].split('|') if p} | go_pmids
     pinned = dict(re.findall(r'theorem with_(\w+) : .* = (\d+) := by decide', lean))
@@ -119,9 +119,11 @@ def test_mouse_functions():
     assert re.search(r'^#guard \((mgi_CL_\d{7}( \+\+ )?)+\)\.all Statement\.taxonConsistent$', go, re.M)
     stated_rows = tsv('cells_stated.tsv')
     pinned = dict(re.findall(r'theorem with_(\w+) : .* = (\d+) :=', lean))
-    with open(DATA / 'cell_def_functions.tsv', newline='', encoding='utf-8') as f:
-        human_def = {r['id'] for r in csv.DictReader((l for l in f if not l.startswith('#')), delimiter='\t')
-                     if r['verdict'] == 'accepted' and r['taxon'] == 'human'}
+    human_def = set()
+    for name in ('cell_def_functions.tsv', 'cell_function_papers.tsv'):  # G2.17b, and G2.17d's searched papers
+        with open(DATA / name, newline='', encoding='utf-8') as f:
+            human_def |= {r['id'] for r in csv.DictReader((l for l in f if not l.startswith('#')), delimiter='\t')
+                          if r['verdict'] == 'accepted' and r['taxon'] == 'human'}
     base = lambda r: bool(r['def_pmids']) and int(r['lineage']) > 0 and has_marker(r)
     # functions with a paper for sure (CL axioms carry the definition's; GO annotations, logical definitions and human
     # definition text their own)

@@ -20,7 +20,8 @@ The paper is cited for the definition as a whole; that it supports each statemen
 Functions from GO annotations (task G2.14, `CellGOFunctions.lean`): `Cell.go` adds them after `Cell.cite`, so they
 carry their own papers and not the definition's. 48 cells have one from the human GAF; 69 from
 MGI's mouse GAF (task G2.17), stated for the cell in a mouse context with mouse evidence; 6 from their own
-definition's text, checked against a cited abstract (task G2.17b); 28 through GO's logical definitions,
+definition's text, checked against a cited abstract (task G2.17b); 7 from the same text, with a paper
+found by a search (task G2.17d); 28 through GO's logical definitions,
 from human GAF lines to a process GO defines on the cell (task G2.17c).
 
 Markers from HuBMAP's ASCT+B tables (task G2.16c, `CellMarkers.lean`): `Cell.mark` adds them after `Cell.cite`, so they
@@ -31,10 +32,10 @@ The relation and kinds of each statement are fixed by its helper, so `Rel.accept
 not once per statement: that keeps this file quick to build.
 
 Stated, by CL axioms and GO annotations: 576 of 576 cells with their lineage; 379 with a
-marker, 193 with a function, 125 with all three. The plan's G2 cells layer counts a cell when all
+marker, 200 with a function, 132 with all three. The plan's G2 cells layer counts a cell when all
 three are stated, each with a paper id or checked quote (`docs/plan-2026-12-goals.md` 2.3).
 375 of 576 cells have a definition citing a paper; with all three and a paper, the G2 cells share:
-92 of 576 (`with_all_paper`); without the mouse functions, 81. -/
+99 of 576 (`with_all_paper`); without the mouse functions, 86. -/
 
 namespace BioLean.Immune.CL
 open BioLean
@@ -868,7 +869,7 @@ def cell_CL_0000817 : Cell := Cell.mark hubmap_CL_0000817 <| Cell.go (go_CL_0000
   []⟩
 
 /-- transitional stage B cell -/
-def cell_CL_0000818 : Cell := Cell.mark hubmap_CL_0000818 <| Cell.cite [(12810111, 2003), (22343568, 2012)] ⟨CL_0000818,
+def cell_CL_0000818 : Cell := Cell.mark hubmap_CL_0000818 <| Cell.go fnpaper_CL_0000818 <| Cell.cite [(12810111, 2003), (22343568, 2012)] ⟨CL_0000818,
   [isA .inferred CL_0000818 CL_0001201,
    developsFrom .subclass CL_0000818 CL_0000816],
   [pmPartC .subclass CL_0000818 GO_0071753,
@@ -931,7 +932,7 @@ def cell_CL_0000840 : Cell := Cell.mark hubmap_CL_0000840 <| Cell.go go_CL_00008
   []⟩
 
 /-- mature conventional dendritic cell -/
-def cell_CL_0000841 : Cell := Cell.cite [(9521319, 1998)] ⟨CL_0000841,
+def cell_CL_0000841 : Cell := Cell.go fnpaper_CL_0000841 <| Cell.cite [(9521319, 1998)] ⟨CL_0000841,
   [isA .subclass CL_0000841 CL_0000766,
    isA .inferred CL_0000841 CL_0000990,
    developsFrom .subclass CL_0000841 CL_0000840],
@@ -1069,7 +1070,7 @@ def cell_CL_0000871 : Cell := Cell.cite [(15771589, 2005), (16322748, 2005)] ⟨
   [capableOfP .subclass CL_0000871 GO_0034102]⟩
 
 /-- splenic marginal zone macrophage -/
-def cell_CL_0000872 : Cell := Cell.mark hubmap_CL_0000872 <| Cell.cite [(16861066, 2006)] ⟨CL_0000872,
+def cell_CL_0000872 : Cell := Cell.mark hubmap_CL_0000872 <| Cell.go fnpaper_CL_0000872 <| Cell.cite [(16861066, 2006)] ⟨CL_0000872,
   [isA .inferred CL_0000872 CL_0000871],
   [pmPartP .subclass CL_0000872 PR_000001806,
    pmPartP .subclass CL_0000872 PR_000001884,
@@ -1289,7 +1290,7 @@ def cell_CL_0000902 : Cell := Cell.go (go_CL_0000902 ++ gocam_CL_0000902 ++ mgi_
   []⟩
 
 /-- natural T-regulatory cell -/
-def cell_CL_0000903 : Cell := Cell.cite [(19464985, 2009)] ⟨CL_0000903,
+def cell_CL_0000903 : Cell := Cell.go fnpaper_CL_0000903 <| Cell.cite [(19464985, 2009)] ⟨CL_0000903,
   [isA .inferred CL_0000903 CL_0000792,
    developsFrom .subclass CL_0000903 CL_0000809],
   [pmPartP .subclass CL_0000903 PR_000001318,
@@ -1413,7 +1414,7 @@ def cell_CL_0000918 : Cell := Cell.cite [(9914231, 1998)] ⟨CL_0000918,
   [capableOfP .subclass CL_0000918 GO_0032633]⟩
 
 /-- CD8-positive, CD25-positive, alpha-beta regulatory T cell -/
-def cell_CL_0000919 : Cell := Cell.cite [(19118505, 2008)] ⟨CL_0000919,
+def cell_CL_0000919 : Cell := Cell.go fnpaper_CL_0000919 <| Cell.cite [(19118505, 2008)] ⟨CL_0000919,
   [isA .inferred CL_0000919 CL_0000795,
    developsFrom .subclass CL_0000919 CL_0000906],
   [pmPartP .subclass CL_0000919 PR_000001380],
@@ -1881,7 +1882,7 @@ def cell_CL_0000979 : Cell := ⟨CL_0000979,
   []⟩
 
 /-- plasmablast -/
-def cell_CL_0000980 : Cell := Cell.mark hubmap_CL_0000980 <| Cell.cite [(19059880, 2009)] ⟨CL_0000980,
+def cell_CL_0000980 : Cell := Cell.mark hubmap_CL_0000980 <| Cell.go fnpaper_CL_0000980 <| Cell.cite [(19059880, 2009)] ⟨CL_0000980,
   [isA .inferred CL_0000980 CL_0000785,
    isA .subclass CL_0000980 CL_0000946,
    developsFrom .subclass CL_0000980 CL_0000785],
@@ -4086,7 +4087,7 @@ def cell_CL_0020001 : Cell := Cell.cite [(25991474, 2015), (29680462, 2018), (35
   []⟩
 
 /-- mucosal-associated invariant T cell, human -/
-def cell_CL_0020002 : Cell := Cell.cite [(26382249, 2015), (33352411, 2021), (35641678, 2022), (40781543, 2025)] ⟨CL_0020002,
+def cell_CL_0020002 : Cell := Cell.go fnpaper_CL_0020002 <| Cell.cite [(26382249, 2015), (33352411, 2021), (35641678, 2022), (40781543, 2025)] ⟨CL_0020002,
   [isA .subclass CL_0020002 CL_0000814,
    isA .subclass CL_0020002 CL_0000940],
   [pmPartP .subclass CL_0020002 PR_A0A0B4J238,
@@ -5152,12 +5153,12 @@ def cells : List Cell := [
 theorem cells_length : cells.length = 576 := by decide +kernel
 theorem with_lineage : (cells.filter (!·.lineage.isEmpty)).length = 576 := by decide +kernel
 theorem with_markers : (cells.filter (!·.markers.isEmpty)).length = 379 := by decide +kernel
-theorem with_functions : (cells.filter (!·.functions.isEmpty)).length = 193 := by decide +kernel
+theorem with_functions : (cells.filter (!·.functions.isEmpty)).length = 200 := by decide +kernel
 theorem with_all : (cells.filter fun c => !c.lineage.isEmpty && !c.markers.isEmpty && !c.functions.isEmpty).length =
-    125 := by decide +kernel
+    132 := by decide +kernel
 theorem with_paper : (cells.filter (hasPaper ·.lineage)).length = 375 := by decide +kernel
-theorem with_all_paper : (cells.filter Cell.withPaper).length = 92 := by decide +kernel
-theorem with_all_paper_no_mouse : (cells.filter Cell.withPaperNoMouse).length = 81 :=
+theorem with_all_paper : (cells.filter Cell.withPaper).length = 99 := by decide +kernel
+theorem with_all_paper_no_mouse : (cells.filter Cell.withPaperNoMouse).length = 86 :=
   by decide +kernel
 
 end BioLean.Immune.CL
