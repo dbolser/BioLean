@@ -46,6 +46,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
+- G1.11e Kimball claims selectable by the G1 selector: Opus, branch t3/enable-kimball-claims-selector, 2026-12-12.
 - G2.9f papers for the 46 OMIM-disease inborn-error rows: Opus, delegated thread, 2026-12-12 14:40 UTC.
 - G2.16b checked lineage quotes for the 33 cells: Opus, delegated thread, 2026-12-12 16:42 UTC.
 - G3.10b RA step-to-symptom links: Fable, delegated thread, 2026-12-12 17:5x UTC.
@@ -53,9 +54,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## Ready
 
-- **G1.11e Let the G1 selector use the 152 Kimball claims** (code, small; from G1.11b, PR 41). Empty
-  `NOT_YET_SELECTABLE` in `scripts/coverage/select_claims.py`, rerun the selector and judges on stale rows through
-  C13's subagent route, report rows moved. Run it when no G1.9 section agent is mid-judge.
 - **G1.9j 3.4's claims use the rank "species" as a taxon** (code, tiny; from G1.9f). TAXRANK:0000006 is the rank; claims
   3.4.5-1 to -4 ("a species is a taxon", "a species is inside a genus", "Homo sapiens is a species") read it as a class
   of organisms. Switch them to `BLN:species` (G1.9f) or state "has rank"; rerun selector and judges on 3.4.5.
