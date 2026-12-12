@@ -269,7 +269,7 @@ Any time:
 
 ## Done (last 7 days)
 
-- 2026-12-12 pull request PRNUM (G1.11b, Opus 5.5): Kimball `now` and `with_context` claims to Lean. **230 of 1,944
+- 2026-12-12 pull request 41 (G1.11b, Opus 5.5): Kimball `now` and `with_context` claims to Lean. **230 of 1,944
   compile** (128 of 908 `now`, 102 of 1,036 `with_context`; `BioLean/Lib/TextbookClaimsKimball/`, $7.32 Sonnet);
   1,509 dropped for a thing no ontology term fits (plants, habitats, genes), 16 `now` effects with no sign. **G1 0.3
   to 0.7 percent** (2 of 301 whole; in part 97 to 104). `docs/g1-cc-by-textbooks.md`, "G1.11b".
