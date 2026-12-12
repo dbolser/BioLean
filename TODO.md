@@ -492,7 +492,7 @@ Any time:
 
 ## Done (last 7 days)
 
-- 2026-12-12 pull request PRNUM (G1.12k, Opus 5.5): what Opus found missing on 7 more heading rows, written. **G1 201 to
+- 2026-12-12 pull request 91 (G1.12k, Opus 5.5): what Opus found missing on 7 more heading rows, written. **G1 201 to
   207 of 301 (66.8 to 68.8 percent).** 88 claims (17 local terms, 24 ontology terms) plus 4 earlier claims tagged; no
   new construct. All 7 whole for the Haiku vote and for Opus: 3.2.4-11 memory cells (in part to whole, by the
   tie-break), 3.6.4.2-7 diabetes (in part to whole), 3.6.4.1-3 why glucose stays steady (in part to whole), 3.4.3-5
