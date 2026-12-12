@@ -54,6 +54,11 @@ Seeded by S1 from `docs/plan-2026-12-goals.md` section 4, which has the order, w
 needs first, and the model tier. "after X" means X must be merged first.
 
 Days 1 to 3:
+- **C13 Subagent route for every `claude -p` script** (code, small; coordinator rule 4, 2026-12-12 12:0x UTC). The
+  expired `claude` CLI login blocks G1.9b, G2.9f, G2.9h, G2.13d, G2.17d, G3.7, G3.8b, G3.13b. G2.17b's workaround
+  (`scripts/immunology/def_functions.py run --pending`, `fill --model`) lets workflow subagents answer the uncached
+  calls. Move it into one shared helper and use it in `scripts/coverage/judge.py` first (proof: G1.9b's judge rerun on
+  3.3), then `scripts/evidence/link_evidence.py`. Removes the wait on Dan for all of them.
 - **G1.9b AQA section 3.3 plain rows: finish** (code, small; waits on the `claude` CLI login, under Blocked). Branch
   `t3/aqa-3-3-organisms-exchange` (pushed, rebased on main): only 5 of 3.3's 26 knowledge rows are plain; 92 claims
   written, `ALevel` builds. Next step: rerun the selector, the Haiku judge and Opus as second judge on 3.3; update the
