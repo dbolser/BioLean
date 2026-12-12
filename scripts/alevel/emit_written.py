@@ -58,6 +58,7 @@ RELATIONS = {  # name -> Lean term; labels are RO's (`BioLean/RO.lean`)
     "particip": "⟨.ro, 56, false⟩",  # participates in
     "hasp": "⟨.ro, 57, false⟩",  # has participant
     "regulates": "⟨.ro, 2211, false⟩",  # regulates
+    "product": "⟨.ro, 2205, false⟩",  # has gene product
 }  # fmt: skip
 ENTITY_COLUMNS = ["alias", "kind", "curie", "label"]
 CLAIM_COLUMNS = ["id", "rows", "claim", "text"]

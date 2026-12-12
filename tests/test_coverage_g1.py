@@ -13,7 +13,7 @@ from scripts.coverage import facts, g1, judge, readback, select_claims
 def test_every_textbook_statement_reads_back() -> None:
     st = readback.statements()
     written = [s for s in st.values() if s.module.startswith("BioLean.Lib.ALevel.")]
-    assert len(written) == 540  # claims written per specification row: 391 for 3.1 (G1.4), 149 for 3.2 (G1.9a)
+    assert len(written) == 753  # claims written per specification row: 391 for 3.1 (G1.4), 149 for 3.2 (G1.9a), 213 for 3.4 (G1.9c)
     assert len(st) - len(written) == 1965  # 2,071 definitions; 106 ids restated in round 3 replace round 2's
     assert all(s.compiled for s in st.values())
     for sid in st:
@@ -285,7 +285,7 @@ def test_rows_read_mapper_claims_then_chosen_then_written_ones() -> None:
 
 def test_g1_after_selection() -> None:
     g = g1.counts()["AQA knowledge rows (G1)"]
-    assert (g["whole"], g["part"], g["none"], g["no claims"]) == (61, 90, 28, 122)  # after G1.9a (section 3.2 plain rows); 38 after G1.4
+    assert (g["whole"], g["part"], g["none"], g["no claims"]) == (94, 79, 24, 104)  # after G1.9c (section 3.4 plain rows); 61 after G1.9a, 38 after G1.4
 
 
 def test_select_prompt_changes_bump_the_version() -> None:
@@ -319,6 +319,10 @@ def test_written_claims_are_emitted_compiled_and_mapped() -> None:
     rows = [r for r in spec.values() if r.board == "AQA" and r.spec_id.startswith("3.2.") and r.kind in judge.KNOWLEDGE_KINDS]
     plain = [r.spec_id for r in rows if not facts.is_heading(*r.key, r.paraphrase)]
     assert len(plain) == 21 and {r for f in claims if f["file"] == "aqa-3.2" for r in f["rows"]} == set(plain)
+    # Section 3.4 (G1.9c): the same.
+    rows = [r for r in spec.values() if r.board == "AQA" and r.spec_id.startswith("3.4.") and r.kind in judge.KNOWLEDGE_KINDS]
+    plain = [r.spec_id for r in rows if not facts.is_heading(*r.key, r.paraphrase)]
+    assert len(plain) == 34 and {r for f in claims if f["file"] == "aqa-3.4" for r in f["rows"]} == set(plain)
 
 
 def test_local_terms_name_things_not_facts() -> None:
@@ -326,7 +330,7 @@ def test_local_terms_name_things_not_facts() -> None:
     from scripts.alevel import emit_written
 
     ents = emit_written.read_tsv(emit_written.ENTITIES_TSV)
-    assert sum(e["curie"].startswith("BLN:") for e in ents) == 205 and len(ents) == 357
+    assert sum(e["curie"].startswith("BLN:") for e in ents) == 283 and len(ents) == 489
     for e in ents:
         assert not e["label"].endswith(".") and len(e["label"].split()) <= 12, e
         assert not re.search(r"\b(is|are|has|have|because|so that|therefore|which)\b", e["label"]), e
@@ -351,3 +355,11 @@ def test_second_judge_on_the_written_sections() -> None:
     assert sum(v["verdict"] == "yes" for v in opus.values()) == 20
     assert sum(haiku[k]["verdict"] == "yes" for k in opus) == 21
     assert sum(haiku[k]["verdict"] == v["verdict"] for k, v in opus.items()) == 36
+    # Section 3.4 (G1.9c), judged by Haiku and Opus subagents (C13's route, model "<m> (agent)"): Opus 34 whole of
+    # 40 judgeable rows (all 34 plain rows), Haiku 34 (33 plain rows, 3.4.2-1 in part, and heading row 3.4.3-5);
+    # same verdict on 37 of 40.
+    opus34 = judge.load_verdicts(judge.JUDGE_DIR / "written-3.4-opus.tsv")
+    assert len(opus34) == 40 and all(v["input_sha256"] == judge.input_sha256(rows[k]) for k, v in opus34.items())
+    assert sum(v["verdict"] == "yes" for v in opus34.values()) == 34
+    assert sum(haiku[k]["verdict"] == "yes" for k in opus34) == 34
+    assert sum(haiku[k]["verdict"] == v["verdict"] for k, v in opus34.items()) == 37
