@@ -607,6 +607,22 @@ route (`biolean/model_calls.py`): 10 Haiku subagent batches for the selector, 7 
 Answers are recorded as model `haiku (agent)` or `opus (agent)` at cost 0. The first reading above was done the same
 way by hand before C13 merged.
 
+```bash
+P=/tmp/g1   # any scratch directory
+uv run python scripts/coverage/select_claims.py run --model haiku --pending $P/sel.json
+uv run python -m biolean.model_calls split $P/sel.json $P/sel --size 27   # prints one subagent brief per batch
+# one Haiku subagent per batch writes <batch>.answers.json; join them into $P/sel-answers.json
+uv run python -m biolean.model_calls fill $P/sel.json $P/sel-answers.json --model haiku
+uv run python scripts/coverage/select_claims.py run --model haiku --pending $P/sel.json   # 0 pending: selected.tsv
+# then the same four steps for the judges:
+uv run python scripts/coverage/judge.py run --model haiku --out data/alevel/judge/verdicts.tsv --pending $P/jh.json
+uv run python scripts/coverage/judge.py run --model opus --board AQA --section 3.4 \
+    --out data/alevel/judge/written-3.4-opus.tsv --pending $P/jo.json
+```
+
+A `--section` run does not drop the verdict of a row that has lost its claims (3.4.3-7 here); drop it by hand, as a
+full run does.
+
 ### Rule 5: Opus as writer, again
 
 | | G1.9a, section 3.2 | G1.9c, section 3.4 |
