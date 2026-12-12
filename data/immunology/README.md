@@ -366,3 +366,15 @@ regenerates offline.
 pinned in the script) and writes `asctb_markers.tsv` (one row per cell, HGNC gene and table: marker type, the PMIDs the
 rows cite, their species, refs with no PubMed record) and `asctb_refs.tsv` (each reference: PMID or empty, year, species
 from MeSH). `import_cl.py` states each marker with a PMID as `cell expresses gene` (`BioLean/Lib/Immune/CellMarkers.lean`).
+
+## Checked quotes for the cells with no definition paper (task G2.16b)
+
+`scripts/immunology/cell_quotes.py links` writes `cell_quote_links.json`: for each cell with lineage, a marker and a
+function in CL but no definition paper, one statement for the G3.5 evidence search in cell mode
+(`scripts/evidence/link_evidence.py`, `"kind": "cell"`): its is_a parents, and where no marker or function has a paper,
+its CL markers or functions (any one object will do), seeded with the papers already here (kin's definition papers, CL
+comment PMIDs, HuBMAP row papers, GO function papers). Haiku's marks are in `data/evidence/immune_cells/`, Opus's recheck
+of every quote Haiku marked sound in `data/evidence/immune_cells-opus/`. `cell_quotes.py pin` writes `cell_quotes.tsv`:
+the quotes both mark sound, with the object, the paper and the species of the cells the quote is about. `import_cl.py`
+states each as the cell's CL statement with that paper (`BioLean/Lib/Immune/CellQuotes.lean`); mouse quotes in a mouse
+context.

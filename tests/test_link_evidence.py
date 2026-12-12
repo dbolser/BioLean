@@ -246,7 +246,10 @@ def test_full_text_server_error_falls_back_to_the_abstract(tmp_path: pathlib.Pat
         raise urllib.error.HTTPError(url, 500, "", None, None)  # type: ignore[arg-type]
 
     cache = le.Cache(tmp_path)
-    assert le.EuropePMC(cache, fetch).full_text("PMC1") is None
+    calls = []
+    epmc = le.EuropePMC(cache, lambda url: (calls.append(url), fetch(url))[1])
+    assert epmc.full_text("PMC1") is None and epmc.full_text("PMC1") is None
+    assert len(calls) == 1  # within one run a failed full text is not asked for again
     # The failure is not cached: a later run asks again and gets the text.
     assert le.EuropePMC(cache, lambda url: "<article/>").full_text("PMC1") == "<article/>"
 
@@ -535,3 +538,110 @@ def test_a_rejection_on_a_link_left_out_by_ids_updates_its_summary(tmp_path: pat
     assert x2["papers_with_sound_support"] == 1 and x2["meets_g3_large_bar"] is False
     assert x2["sound_supports"] == 1 and x2["quotes_proposed"] == 2
     assert x2["cost_per_sound_quote_usd"] == 0.75
+
+
+# ---------------------------------------------------------------------------
+# Cell statements (G2.16b)
+# ---------------------------------------------------------------------------
+
+NEUTRO = "Neutrophils are the most abundant granulocytes in human blood and kill bacteria by phagocytosis."
+
+
+def _cell_links(tmp_path: pathlib.Path, **kw) -> pathlib.Path:
+    p = tmp_path / "cells.json"
+    link = {"id": "CL_0000775-isa", "kind": "cell", "agent": "neutrophil", "effect": "is_a",
+            "targets": ["granulocyte", "myeloid leukocyte"], "need": 1, "seed_pmids": ["333"],
+            "meaning": "A granular leukocyte.", "cell": "CL:0000775"} | kw  # fmt: skip
+    p.write_text(json.dumps({"context": "immune cell types", "links": [link]}))
+    return p
+
+
+def cell_checker(obj: str = "granulocyte", species: str = "human", says: str = "yes"):
+    return FakeModel("checker", lambda s, p: {"study_type": "review", "says_link": says, "right_direction": "yes",
+                                              "mark": "supports", "sound": True, "reason": "says it",
+                                              "object": obj, "species": species})  # fmt: skip
+
+
+def test_cell_links_load_and_validate(tmp_path: pathlib.Path) -> None:
+    [link], _ = le.load_links(_cell_links(tmp_path))
+    assert (link.kind, link.need, link.targets) == ("cell", 1, ("granulocyte", "myeloid leukocyte"))
+    assert link.target == "granulocyte; myeloid leukocyte"
+    text = le.link_text(link)
+    assert "the neutrophil is a kind of cell listed here" in text and "- myeloid leukocyte" in text and "Disease" not in text
+    with pytest.raises(ValueError, match="effect must be one of"):
+        le.load_links(_cell_links(tmp_path, effect="raises"))
+    with pytest.raises(ValueError, match="needs targets"):
+        le.load_links(_cell_links(tmp_path, targets=[]))
+    with pytest.raises(ValueError, match="kind must be"):
+        le.load_links(_cell_links(tmp_path, kind="other"))
+
+
+def test_cell_check_uses_cell_prompts_and_names_object_and_species(tmp_path: pathlib.Path) -> None:
+    [link], _ = le.load_links(_cell_links(tmp_path))
+    paper = le.Paper.from_epmc(epmc_record("333", NEUTRO))
+    cand = le.Candidate(link.id, "333", NEUTRO, "support")
+    seen = []
+
+    def model(obj: str, species: str = "human") -> FakeModel:
+        m = cell_checker(obj, species)
+        inner = m.answer
+        m.answer = lambda s, p: (seen.append((s, p)), inner(s, p))[1]
+        return m
+
+    row = le.check_quote(link, paper, cand, model("granulocyte", "not stated"))
+    assert (row["sound"], row["object"], row["species"]) == ("yes", "granulocyte", "not stated")
+    assert seen[0][0] == le.CELL_CHECK_SYSTEM and "Statement CL_0000775-isa" in seen[0][1]
+    schema = le.check_schema(link)
+    assert schema["properties"]["object"]["enum"] == ["granulocyte", "myeloid leukocyte", "none"]
+    assert {"object", "species"} <= set(schema["required"]) and le.check_schema(LINK) is le.CHECK_SCHEMA
+    # a quote for no listed object is never sound, whatever the checker says
+    assert le.check_quote(link, paper, cand, model("none"))["sound"] == "no"
+    with pytest.raises(RuntimeError):
+        le.check_quote(link, paper, cand, model("platelet"))
+    # the causal checker's rules still hold: says the statement only partly, not sound
+    assert le.check_quote(link, paper, cand, cell_checker(says="partly"))["sound"] == "no"
+
+
+def test_cell_run_settles_on_one_seed_paper_and_writes_cell_columns(tmp_path: pathlib.Path) -> None:
+    """need 1: one sound seed paper settles the statement, so no search is run; marks carry object and species."""
+    web = FakeWeb()
+    web.records["333"] = epmc_record("333", NEUTRO)
+
+    def searcher(system: str, prompt: str) -> dict:
+        assert system == le.CELL_EXTRACT_SYSTEM, "a settled statement is not searched"
+        return {"quotes": [{"pmid": "333", "quote": NEUTRO, "stance": "support"}]}
+
+    summary = le.cmd_run(args(tmp_path, _cell_links(tmp_path), lean=None), FakeModel("s", searcher), cell_checker(),
+                         le.EuropePMC(le.Cache(tmp_path / "cache"), web))  # fmt: skip
+    link = summary["links"][0]
+    assert link["settled_by_seeds"] is True and link["meets_bar"] is True and link["meets_g3_large_bar"] is False
+    header = (tmp_path / "out" / "marks.tsv").read_text().splitlines()[0].split("\t")
+    assert header == le.MARK_COLUMNS + le.CELL_COLUMNS
+    [row] = le.read_tsv(tmp_path / "out" / "marks.tsv")
+    assert (row["object"], row["species"], row["sound"]) == ("granulocyte", "human", "yes")
+
+
+def test_cell_run_searches_with_cell_prompts_when_seeds_fall_short(tmp_path: pathlib.Path) -> None:
+    web = FakeWeb()
+    web.records["333"] = epmc_record("333", NEUTRO)
+    systems = []
+
+    def searcher(system: str, prompt: str) -> dict:
+        systems.append(system)
+        if system == le.CELL_QUERY_SYSTEM:
+            assert "against" not in prompt
+            return {"queries": [{"query": "neutrophil granulocyte", "angle": "for"},
+                                {"query": "neutrophil", "angle": "for"}]}  # fmt: skip
+        return {"quotes": []}
+
+    le.cmd_run(args(tmp_path, _cell_links(tmp_path), lean=None), FakeModel("s", searcher), cell_checker(),
+               le.EuropePMC(le.Cache(tmp_path / "cache"), web))  # fmt: skip
+    assert systems[0] == le.CELL_EXTRACT_SYSTEM and le.CELL_QUERY_SYSTEM in systems
+    assert le.QUERY_SYSTEM not in systems and le.EXTRACT_SYSTEM not in systems
+
+
+def test_causal_marks_keep_their_columns(tmp_path: pathlib.Path, links_file: pathlib.Path) -> None:
+    web = FakeWeb()
+    s, c = FakeModel("searcher", searcher_answer), FakeModel("checker", checker_answer)
+    le.cmd_run(args(tmp_path, links_file), s, c, le.EuropePMC(le.Cache(tmp_path / "cache"), web))
+    assert (tmp_path / "out" / "marks.tsv").read_text().splitlines()[0].split("\t") == le.MARK_COLUMNS

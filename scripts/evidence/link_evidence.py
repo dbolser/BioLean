@@ -28,6 +28,13 @@ counts it in `links_waiting`. The stages depend on each other (queries, then ext
 papers they find, then the checker on the quotes found), so a run needs up to three rounds of
 answers per link, five when it has seed papers that leave it short of the bar.
 
+Cell statements (task G2.16b): a link with `"kind": "cell"` states one fact about an immune cell type instead of a
+causal link: `"effect"` is "is_a" (its parent type), "marker" (a marker it carries) or "function" (what it can do), and
+`"targets"` lists the objects CL gives it (any one will do). The same steps run with prompts for that statement: a sound
+quote names that very cell type, not a broader or narrower population, and one of the targets; the checker also names
+the object the quote states and the species it is about (columns `object` and `species`). `"need"` sets how many papers
+with a sound quote settle the link from its seed papers (default 2, as G3's bar; 1 for cells).
+
 Usage:
     uv run python scripts/evidence/link_evidence.py run --links data/evidence/parkinsons_links.json \\
         --out data/evidence/parkinsons --lean BioLean/Stress/Parkinsons/Searched.lean
@@ -80,6 +87,9 @@ MARK_COLUMNS = [
     "study_type", "says_link", "right_direction", "mark", "sound", "reason",
     "searcher_model", "checker_model", "checker_cost_usd",
 ]  # fmt: skip
+CELL_COLUMNS = ["object", "species"]  # cell statements only (G2.16b)
+CELL_EFFECTS = {"is_a": "is a kind of cell", "marker": "carries a marker", "function": "can do something"}
+SPECIES = ("human", "mouse", "rat", "other", "not stated")
 
 
 # ---------------------------------------------------------------------------
@@ -94,7 +104,10 @@ class Link:
     `effect` is "raises" or "lowers". `lean` (optional) gives the Lean statement's name, text and
     claim term; without it no Lean declaration is written for the link. `seed_pmids` (optional) are
     papers to read before any search, e.g. the PMIDs an outside annotation cites (HPO's
-    phenotype.hpoa for a symptom); when they give the link 2 sound papers, no search is run."""
+    phenotype.hpoa for a symptom); when they give the link `need` sound papers (default 2), no search is run.
+
+    `kind` "cell" (G2.16b) makes it a statement about a cell type: `agent` is the cell, `effect` one of
+    CELL_EFFECTS, `targets` the objects any one of which the quote may state (`target` joins them)."""
 
     id: str
     agent: str
@@ -104,6 +117,9 @@ class Link:
     meaning: str = ""
     lean: dict[str, str] = field(default_factory=dict)
     seed_pmids: tuple[str, ...] = ()
+    kind: str = "causal"
+    targets: tuple[str, ...] = ()
+    need: int = 2
 
     def sentence(self) -> str:
         return f"{self.agent} {self.effect} {self.target} (context: {self.context})"
@@ -114,11 +130,21 @@ def load_links(path: Path, ids: list[str] | None = None) -> tuple[list[Link], di
     data = json.loads(path.read_text(encoding="utf-8"))
     links = []
     for d in data["links"]:
-        if d["effect"] not in ("raises", "lowers"):
+        kind = d.get("kind", "causal")
+        if kind == "cell":
+            if d["effect"] not in CELL_EFFECTS:
+                raise ValueError(f"{d['id']}: a cell statement's effect must be one of {list(CELL_EFFECTS)}, not {d['effect']!r}")
+            if not d.get("targets"):
+                raise ValueError(f"{d['id']}: a cell statement needs targets")
+        elif kind != "causal":
+            raise ValueError(f"{d['id']}: kind must be causal or cell, not {kind!r}")
+        elif d["effect"] not in ("raises", "lowers"):
             raise ValueError(f"{d['id']}: effect must be raises or lowers, not {d['effect']!r}")
-        links.append(Link(id=d["id"], agent=d["agent"], effect=d["effect"], target=d["target"],
+        targets = tuple(d.get("targets", ()))
+        links.append(Link(id=d["id"], agent=d["agent"], effect=d["effect"], target=d.get("target") or "; ".join(targets),
                           context=d.get("context", data.get("context", "")), meaning=d.get("meaning", ""),
-                          lean=d.get("lean", {}), seed_pmids=tuple(str(p) for p in d.get("seed_pmids", []))))  # fmt: skip
+                          lean=d.get("lean", {}), seed_pmids=tuple(str(p) for p in d.get("seed_pmids", [])),
+                          kind=kind, targets=targets, need=int(d.get("need", 2))))  # fmt: skip
     if ids:
         missing = set(ids) - {k.id for k in links}
         if missing:
@@ -194,6 +220,7 @@ class EuropePMC:
 
     def __init__(self, cache: Cache, fetch: Fetch = urllib_fetch):
         self.cache, self.fetch = cache, fetch
+        self.failed: set[str] = set()  # full texts the server failed to serve in this run: not asked again
 
     def _get(self, url: str) -> str | None:
         key = _key(url)
@@ -220,10 +247,13 @@ class EuropePMC:
 
     def full_text(self, pmcid: str) -> str | None:
         """The full-text XML, or None when Europe PMC cannot serve it (the abstract is then all we read).
-        A server error is not cached, so a later run asks again."""
+        A server error is not cached, so a later run asks again; within one run it is not asked twice."""
+        if pmcid in self.failed:
+            return None
         try:
             return self._get(f"{EPMC}/{pmcid}/fullTextXML")
         except (urllib.error.URLError, TimeoutError) as e:  # HTTPError is a URLError
+            self.failed.add(pmcid)
             print(f"Europe PMC: no full text for {pmcid} ({e}); using the abstract", file=sys.stderr)
             return None
 
@@ -459,12 +489,86 @@ CHECK_SCHEMA = {
 }
 
 
+# Cell statements (G2.16b): one fact about one cell type, so no direction of cause and no queries against it.
+CELL_QUERY_SYSTEM = """\
+You search the biomedical literature for papers that state one fact about one immune cell type: \
+what kind of cell it is (its parent type), a marker it carries, or what it can do. You write \
+queries for Europe PMC (its syntax: AND, OR, quoted phrases, parentheses; TITLE: and ABSTRACT: \
+fields allowed). Write queries that find primary studies and reviews whose abstracts state the fact \
+for this very cell type, under the names papers use for it (abbreviations such as Tregs or DN3 \
+thymocytes, CD names for markers). Each query must return papers on its own: not too narrow (no \
+more than three AND-joined concepts)."""
+
+CELL_EXTRACT_SYSTEM = """\
+You read papers and pick quotes that state one fact about one immune cell type. For each paper, \
+give at most two quotes. Copy each quote exactly, character for character, from the text given: \
+one contiguous span of one to three sentences, no ellipsis, no added or changed words, no section \
+labels. Prefer sentences that name the cell type itself (not a broader or narrower population) \
+and say that it is the stated kind of cell, carries the stated marker, or does the stated thing. \
+Stance: "support" if the quote states the fact; "oppose" if it reports that the cell type is not \
+that kind of cell, lacks the marker, or cannot do it. Skip papers with nothing on the fact; an \
+empty list is a good answer."""
+
+CELL_CHECK_SYSTEM = """\
+You check one quoted sentence against one statement about an immune cell type, with a strict test.
+
+The quote is sound only if all three hold:
+1. it comes from the paper shown (you get the paper's title and abstract, and the full-text \
+paragraph when the quote is from the full text);
+2. it says this statement of this very cell type: the quote itself names the cell type (or a name \
+the paper uses for it, such as "Tregs" for regulatory T cells) and one of the allowed objects (or \
+a clear synonym, such as CD66b for CEACAM8). A broader population (leukocytes, when the cell is \
+the neutrophil), a narrower one (activated or tumour-infiltrating cells of the type, one subset), \
+a precursor or a neighbouring cell type is not the cell type. For a parent type, the quote must \
+say the cell is a kind, type, subset or member of the parent ("neutrophils, the most abundant \
+granulocytes" counts; "neutrophils and eosinophils" does not). For a marker, the quote must say the \
+cell type expresses or carries it, at a high or low level where the statement says so; a cell \
+name that contains the marker ("CD4+ T cells") counts only if the quote also says the cells carry \
+it. For a function, the quote must say the cell type does it or can do it. A list of cell types \
+side by side, a time order, or a statement about the tissue or the disease is not the statement;
+3. the direction is right: the cell is the kind of the parent (not the parent a kind of the cell), \
+and the cell carries the marker or does the function (not the reverse).
+
+Mark:
+- supports: the quote states the statement, in the stated direction;
+- refutes: the quote states that the cell type is not that kind, lacks the marker, or cannot do it;
+- irrelevant: neither.
+Object: the allowed object the quote states, exactly as listed, or "none". Species: the species \
+of the cells the quote is about, from the quote and the abstract: human, mouse, rat, other, or \
+"not stated" (a general statement, as in a review, with no species). Study type: human (patients \
+or human tissue), animal, cell (cell or tissue culture, including human cells), review, other. \
+Give a reason of one or two sentences, quoting the words that decide it."""
+
+
+def check_schema(link: Link) -> dict[str, Any]:
+    """The checker's answer schema: CHECK_SCHEMA, plus the object and species for a cell statement."""
+    if link.kind != "cell":
+        return CHECK_SCHEMA
+    props = CHECK_SCHEMA["properties"] | {"object": {"type": "string", "enum": [*link.targets, "none"]},
+                                          "species": {"type": "string", "enum": list(SPECIES)}}  # fmt: skip
+    return {"type": "object", "properties": props, "required": [*CHECK_SCHEMA["required"], "object", "species"]}
+
+
+def systems(link: Link) -> tuple[str, str, str]:
+    """(query, extract, check) system prompts for the link's kind."""
+    if link.kind == "cell":
+        return CELL_QUERY_SYSTEM, CELL_EXTRACT_SYSTEM, CELL_CHECK_SYSTEM
+    return QUERY_SYSTEM, EXTRACT_SYSTEM, CHECK_SYSTEM
+
+
 def link_text(link: Link) -> str:
+    if link.kind == "cell":
+        objs = "\n".join(f"- {t}" for t in link.targets)
+        s = (f"Statement {link.id}: the {link.agent} {CELL_EFFECTS[link.effect]} listed here (any one will do):\n{objs}"
+             f"\nCell type: {link.agent}.")  # fmt: skip
+        return s + (f"\nWhat the cell type is: {link.meaning}" if link.meaning else "")
     s = f"Link {link.id}: {link.agent} {link.effect} {link.target}.\nDisease context: {link.context}."
     return s + (f"\nWhat the link means: {link.meaning}" if link.meaning else "")
 
 
 def query_prompt(link: Link, n: int) -> str:
+    if link.kind == "cell":
+        return f"{link_text(link)}\n\nWrite {n} queries for papers that state it."
     return f"{link_text(link)}\n\nWrite {n} queries: about two thirds for the link, the rest against it."
 
 
@@ -513,7 +617,7 @@ def search_papers(link: Link, searcher: Model, epmc: EuropePMC, costs: Costs, *,
     """Run the searcher's queries; take papers round-robin across queries, first seen first.
     Europe PMC's relevance order favours recent papers, so by default each query is also run most
     cited first and the two orders are interleaved."""
-    r = searcher(QUERY_SYSTEM, query_prompt(link, n_queries), QUERY_SCHEMA)
+    r = searcher(systems(link)[0], query_prompt(link, n_queries), QUERY_SCHEMA)
     costs.searcher += r.cost
     orders = {"relevance": [""], "cited": ["CITED desc"], "both": ["", "CITED desc"]}[sort]
     results = [epmc.search(q["query"], per_query, o) for q in r.output["queries"] for o in orders]
@@ -534,7 +638,7 @@ def extract_quotes(link: Link, papers: list[Paper], searcher: Model, costs: Cost
     for i in range(0, len(papers), batch):
         chunk = papers[i : i + batch]
         try:
-            r = searcher(EXTRACT_SYSTEM, extract_prompt(link, chunk), EXTRACT_SCHEMA)
+            r = searcher(systems(link)[1], extract_prompt(link, chunk), EXTRACT_SCHEMA)
         except Pending as e:  # record every batch's call in this round, then wait
             waiting = e
             continue
@@ -562,12 +666,17 @@ def check_quote(link: Link, paper: Paper | None, cand: Candidate, checker: Model
     if not where:
         row.update(mark="irrelevant", sound="no", reason="quote not found word for word in the paper's text")
         return row
-    r = checker(CHECK_SYSTEM, check_prompt(link, paper, cand.quote), CHECK_SCHEMA)
+    r = checker(systems(link)[2], check_prompt(link, paper, cand.quote), check_schema(link))
     o = r.output
     if o["mark"] not in MARKS or o["study_type"] not in STUDY_TYPES:
         raise RuntimeError(f"bad checker output {o!r}")
     sound = (bool(o["sound"]) and o["mark"] != "irrelevant" and o["says_link"] == "yes"
              and (o["mark"] == "refutes" or o["right_direction"] == "yes"))
+    if link.kind == "cell":  # a cell statement is sound only for a listed object
+        if o["object"] not in (*link.targets, "none") or o["species"] not in SPECIES:
+            raise RuntimeError(f"bad checker output {o!r}")
+        sound = sound and o["object"] != "none"
+        row.update(object=o["object"], species=o["species"])
     row.update(study_type=o["study_type"], says_link=o["says_link"], right_direction=o["right_direction"],
                mark=o["mark"], sound="yes" if sound else "no", reason=" ".join(o["reason"].split()),
                checker_model=r.model, checker_cost_usd=f"{r.cost:.6f}")  # fmt: skip
@@ -622,7 +731,7 @@ def run_link(link: Link, searcher: Model, checker: Model, epmc: EuropePMC, a: ar
     seeds = [p for p in seeds if p.pmid and p.abstract]
     rows = apply_rejections(read_papers(link, seeds, searcher, checker, epmc, a, costs, seen), rejected or {}) if seeds else []
     seed_sound = sound_pmids(rows, link.id, "supports")
-    settled = len(seed_sound) >= 2
+    settled = len(seed_sound) >= link.need
     papers = list(seeds)
     if not settled:
         have = {p.pmid for p in seeds}
@@ -640,10 +749,12 @@ def run_link(link: Link, searcher: Model, checker: Model, epmc: EuropePMC, a: ar
 # ---------------------------------------------------------------------------
 
 
-def write_marks(path: Path, rows: list[dict[str, str]]) -> None:
+def write_marks(path: Path, rows: list[dict[str, str]], cells: bool = False) -> None:
+    """The marks file; with `cells`, also the cell statements' object and species columns."""
     path.parent.mkdir(parents=True, exist_ok=True)
+    cols = MARK_COLUMNS + CELL_COLUMNS * cells
     with path.open("w", encoding="utf-8", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=MARK_COLUMNS, delimiter="\t", lineterminator="\n", extrasaction="ignore")
+        w = csv.DictWriter(f, fieldnames=cols, delimiter="\t", lineterminator="\n", extrasaction="ignore")
         w.writeheader()
         w.writerows(rows)
 
@@ -684,6 +795,7 @@ def link_summary(link: Link, rows: list[dict[str, str]], costs: Costs, n_papers:
         "sound_supports": len([r for r in sound if r["mark"] == "supports"]),
         "sound_refutes": len([r for r in sound if r["mark"] == "refutes"]),
         "papers_with_sound_support": len(sup), "meets_g3_large_bar": len(sup) >= 2,
+        **({"meets_bar": len(sup) >= link.need} if link.kind == "cell" else {}),
         "cost_searcher_usd": round(costs.searcher, 6), "cost_checker_usd": round(costs.checker, 6),
         "cost_per_sound_quote_usd": round(costs.total / len(sound), 6) if sound else None,
     }  # fmt: skip
@@ -848,7 +960,7 @@ def end_pending(a: argparse.Namespace, calls: ModelCalls | None, summary: dict[s
 
 def finish(out: Path, links: list[Link], rows: list[dict[str, str]], summary: dict[str, Any], lean_cfg: dict[str, Any],
            lean_path: Path | None) -> None:  # fmt: skip
-    write_marks(out / "marks.tsv", rows)
+    write_marks(out / "marks.tsv", rows, any(k.kind == "cell" for k in links))
     sound = sum(r["sound"] == "yes" for r in rows)
     total = summary["cost_searcher_usd"] + summary["cost_checker_usd"]
     per_quote = sound and not summary.get("links_waiting") and not summary.get("links_not_run")  # their cost is not counted

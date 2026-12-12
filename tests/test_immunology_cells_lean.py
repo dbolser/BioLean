@@ -10,7 +10,9 @@ GO_LEAN = ROOT / 'BioLean' / 'Lib' / 'Immune' / 'CellGOFunctions.lean'
 MARK_LEAN = ROOT / 'BioLean' / 'Lib' / 'Immune' / 'CellMarkers.lean'
 SCRIPT = ROOT / 'scripts' / 'immunology' / 'import_cl.py'
 ASCTB = ROOT / 'scripts' / 'immunology' / 'import_asctb.py'
-MARK = r'(?:Cell\.mark \w+ <\| )?'  # G2.16c: HuBMAP markers, added last
+QUOTE_LEAN = ROOT / 'BioLean' / 'Lib' / 'Immune' / 'CellQuotes.lean'
+QUOTES = ROOT / 'scripts' / 'immunology' / 'cell_quotes.py'
+MARK = r'(?:Cell\.quote \w+ <\| )?(?:Cell\.mark \w+ <\| )?'  # G2.16b quotes, G2.16c HuBMAP markers: added last
 
 
 def has_function(r):
@@ -77,12 +79,19 @@ def test_definition_papers_are_cited():
         assert all(years[p] == y for p, y in got), r['id']
     go_pmids = set(re.findall(r'\b(?:go[A-Z]+|cam\d{7}|mgi[A-Z]+|defText|ld[A-Z]+) ([1-9]\d*) \d{4} "', GO_LEAN.read_text()))
     go_pmids |= set(re.findall(r'\bhub ([1-9]\d*) \d{4} "', MARK_LEAN.read_text()))
+    go_pmids |= set(re.findall(r'\bquote ([1-9]\d*) \d{4} "', QUOTE_LEAN.read_text()))
     assert set(years) == {p for r in stated for p in r['def_pmids'].split('|') if p} | go_pmids
     pinned = dict(re.findall(r'theorem with_(\w+) : .* = (\d+) := by decide', lean))
-    assert int(pinned['paper']) == sum(bool(r['def_pmids']) for r in stated)
+    # cells whose lineage has a paper: the definition's, or a checked quote (G2.16b)
+    assert int(pinned['paper']) == sum(bool(r['def_pmids']) or int(r['quoted_lineage']) > 0 for r in stated)
     all_paper = sum(bool(r['def_pmids']) and int(r['lineage']) > 0 and has_marker(r) and has_function(r)
                     for r in stated)
-    assert int(pinned['all_paper']) == all_paper
+    # G2.16b: a cell with no definition paper counts when quotes (or HuBMAP, GO) give each group a paper
+    fn_paper = ('go_functions', 'mouse_go_functions', 'def_text_functions', 'logdef_functions', 'quoted_functions')
+    quoted = sum(not r['def_pmids'] and int(r['quoted_lineage']) > 0 and has_marker(r) and has_function(r)
+                 and (int(r['hubmap_markers']) > 0 or int(r['quoted_markers']) > 0)
+                 and any(int(r[k]) > 0 for k in fn_paper) for r in stated)
+    assert int(pinned['all_paper']) == all_paper + quoted
 
 
 def test_go_functions():
@@ -131,6 +140,8 @@ def test_mouse_functions():
     # plus GO-CAM functions, whose items may cite only a GO_REF
     most = sum(base(r) and (int(r['functions']) > 0 or int(r['go_functions']) > 0 or int(r['gocam_functions']) > 0
                             or int(r['logdef_functions']) > 0 or r['id'] in human_def) for r in stated_rows)
+    # plus cells with no definition paper whose lineage has a checked quote (G2.16b; some may be mouse quotes)
+    most += sum(not r['def_pmids'] and int(r['quoted_lineage']) > 0 for r in stated_rows)
     assert sure <= int(pinned['all_paper_no_mouse']) <= most < int(pinned['all_paper'])
 
 
@@ -222,7 +233,7 @@ def test_hubmap_markers():
     `cell expresses gene` per HGNC gene, citing exactly the PMIDs asctb_markers.tsv gives it, each with its species."""
     lean, mark = LEAN.read_text(), MARK_LEAN.read_text()
     stated = {r['id'].replace(':', '_'): int(r['hubmap_markers']) for r in tsv('cells_stated.tsv')}
-    used = dict(re.findall(r'^def cell_(CL_\d{7}) : Cell := Cell\.mark hubmap_(CL_\d{7}) <\|', lean, re.M))
+    used = dict(re.findall(r'^def cell_(CL_\d{7}) : Cell := (?:Cell\.quote \w+ <\| )?Cell\.mark hubmap_(CL_\d{7}) <\|', lean, re.M))
     assert all(k == v for k, v in used.items()) and set(used) == {c for c, n in stated.items() if n}
     want = {}
     for r in tsv('asctb_markers.tsv'):
@@ -273,3 +284,54 @@ def test_asctb_files_are_current():
         if not (a.bl.CACHE / hashlib.sha256(u.encode()).hexdigest()[:12] / u.rsplit('/', 1)[-1]).exists():
             pytest.skip('ASCT+B tables not cached; run scripts/immunology/import_asctb.py once')
     subprocess.run([sys.executable, str(ASCTB), '--check'], check=True, capture_output=True)
+
+
+def test_checked_quotes():
+    """G2.16b: each pinned quote is one evidence item of its cell's CL statement in `CellQuotes.lean`, through
+    `Cell.quote`; mouse quotes state it in a mouse context, and only cells with no definition paper have quotes."""
+    lean, ql = LEAN.read_text(), QUOTE_LEAN.read_text()
+    with open(DATA / 'cell_quotes.tsv', newline='', encoding='utf-8') as f:
+        rows = list(csv.DictReader((l for l in f if not l.startswith('#')), delimiter='\t'))
+    stated = {r['id']: r for r in tsv('cells_stated.tsv')}
+    kept = [r for r in rows if r['species'] in ('human', 'not stated', 'mouse')]
+    cells = {r['cell'] for r in kept}
+    assert all(not stated[c]['def_pmids'] for c in cells)
+    used = set(re.findall(r'^def cell_(CL_\d{7}) : Cell := Cell\.quote quoted_(CL_\d{7}) <\|', lean, re.M))
+    assert {a for a, b in used if a == b} == {c.replace(':', '_') for c in cells} and all(a == b for a, b in used)
+    for r in kept:
+        c, o, mouse = r['cell'].replace(':', '_'), r['object'].replace(':', '_'), r['species'] == 'mouse'
+        body = re.search(rf'^def quoted_{c} : .*?\n\n', ql, re.M | re.S)[0]
+        # the item's evidence runs to the next helper (a quote may hold brackets)
+        item = re.search(rf'q{"Mouse" if mouse else "(?!Mouse)"}[A-Z]\w+ {c} {o}\n    \[(.*?)(?=\n   (?:\[?q[A-Z])|\)\n)', body, re.S)
+        assert item and f'quote {r["pmid"]} ' in item[1], (c, o, r['pmid'])
+        assert r['quote'].replace('"', '\\"')[:40] in item[1]
+    for g, col in (('lineage', 'quoted_lineage'), ('markers', 'quoted_markers'), ('functions', 'quoted_functions')):
+        want = {(r['cell'], r['rel'], r['object'], r['species'] == 'mouse') for r in kept
+                if {'is_a': 'lineage', 'marker': 'markers', 'function': 'functions'}[r['statement']] == g}
+        for cid, r in stated.items():
+            assert int(r[col]) == sum(w[0] == cid for w in want), (cid, col)
+    if kept:
+        assert re.search(r'^#guard \(.*\)\.all Statement\.taxonConsistent$', ql, re.M)
+
+
+def test_cell_quotes_confirmed_needs_both_models():
+    sys.path.insert(0, str(QUOTES.parent))
+    import cell_quotes as cq
+    links = [{'id': 'CL_1-isa', 'cell': 'CL:1', 'agent': 'x cell', 'effect': 'is_a',
+              'objects': {'y cell': {'rel': 'is_a', 'curie': 'CL:2'}}}]
+    base = {'link': 'CL_1-isa', 'pmid': '5', 'quote': 'q', 'year': '2001', 'reason': 'r', 'mark': 'supports',
+            'object': 'y cell', 'species': 'mouse', 'sound': 'yes'}
+    haiku = [base, base | {'pmid': '6'}, base | {'pmid': '7', 'sound': 'no'}]
+    opus = [base, base | {'pmid': '6', 'sound': 'no'}, base | {'pmid': '7'}, base | {'pmid': '8', 'object': 'none'}]
+    got = cq.confirmed(links, haiku, opus)
+    assert [(r['pmid'], r['rel'], r['object'], r['species']) for r in got] == [('5', 'is_a', 'CL:2', 'mouse')]
+    assert cq.confirmed(links, haiku, opus, {('CL_1-isa', '5')}) == []
+
+
+def test_cell_quote_links_are_current():
+    """The links file is what `cell_quotes.py links` writes from the cached sources; skipped without them."""
+    sys.path.insert(0, str(SCRIPT.parent))
+    import import_cl
+    cached = import_cl.bl.CACHE / hashlib.sha256(import_cl.CL_URL.encode()).hexdigest()[:12] / 'cl.obo'
+    if not cached.exists(): pytest.skip('cl.obo not cached; run scripts/immunology/import_cl.py once')
+    subprocess.run([sys.executable, str(QUOTES), 'links', '--check'], check=True, capture_output=True)
