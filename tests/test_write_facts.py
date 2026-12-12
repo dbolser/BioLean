@@ -19,7 +19,7 @@ ROW = {"board": "AQA", "spec_id": "3.1.4.2-4", "topic": "3.1.4 Protein structure
 def test_prompts_carry_the_rules_and_no_pinned_facts() -> None:
     pinned = {f for v in facts_mod.load_facts().values() for _, f in v}
     for prompt in (wf.WRITE_SYSTEM_PROMPT, wf.PRUNE_SYSTEM_PROMPT, wf.MERGE_SYSTEM_PROMPT):
-        assert f"At most {wf.MAX_FACTS} facts" in prompt
+        assert f"Usually {wf.MAX_FACTS} or fewer" in prompt and "Atomic:" in prompt
         assert not any(f in prompt for f in pinned)
 
 
