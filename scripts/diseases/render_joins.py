@@ -1,4 +1,4 @@
-"""G3.8: the derivations that join a disease's checklist genes and treatments to its model.
+"""G3.8, G3.13: the derivations that join a disease's checklist genes, treatments and symptoms to its model.
 
 Reads a join links file (`data/evidence/<slug>_join_links.json`) and the statements the evidence
 search rendered for it (`scripts/evidence/link_evidence.py run --lean ...`), and writes one
@@ -8,7 +8,11 @@ derivation per link that has a statement:
 * a treatment whose target is the amount of another checklist drug that has its own statement
   ("entacapone raises the amount of levodopa"): `viaAmount (lit <statement>) (lit <other>)`;
 * any other treatment: no derivation. Its statement alone joins it, and a derivation from a drug to
-  a symptom would make `scripts/coverage/g3.py` count the symptom as explained by a cause.
+  a symptom would make `scripts/coverage/g3.py` count the symptom as explained by a cause;
+* a symptom (G3.13): the statement "step raises symptom", chained onto the derivation that leads to
+  the step when the link names one (`lean.via`: `rule`, `viaPhenotype` or `viaProcess` by the kind
+  of the step, and `from`, the derivation of the step), so the symptom is reached from a cause; else
+  `lit <statement>`. Modules the `from` derivations need are listed in the file's `lean.join_imports`.
 
 `scripts/coverage/g3.py` counts a gene or treatment as joined when each link used holds 2 sound
 quotes from different papers.
@@ -35,19 +39,25 @@ def render(links_path: Path, statements_path: Path) -> str:
     module = ".".join(statements_path.with_suffix("").parts)
     claims = {}
     genes = {link["lean"]["name"] for link in data["links"] if link.get("checklist") == "genes"}
+    via = {link["lean"]["name"]: link["lean"].get("via") for link in data["links"] if link.get("checklist") == "symptoms"}
     for link in data["links"]:
         m = CLAIM.match(link["lean"]["claim"])
         if m is None:
             raise ValueError(f"{link['id']}: cannot read claim {link['lean']['claim']!r}")
         claims[link["lean"]["name"]] = m.groups()
     by_agent = {agent: name for name, (agent, _, kind, _) in claims.items() if kind != "amount" and name in stated}
-    out = [f"import {module}", "",
+    imports = [module] + data["lean"].get("join_imports", [])
+    out = [*(f"import {m}" for m in imports), "",
            f"/-! Rendered by `scripts/diseases/render_joins.py` from `{links_path}`. Do not edit by hand.",
-           "One derivation per checklist gene or treatment whose link has a statement (task G3.8). -/", "",
+           "One derivation per checklist gene, treatment or symptom whose link has a statement (tasks G3.8, G3.13). -/", "",
            f"namespace {ns}", "open Derivation", ""]  # fmt: skip
     for name, (agent, sign, kind, target) in claims.items():
         if name not in stated:
             out.append(f"-- {name}: no statement, no join.")
+        elif name in via and via[name]:
+            out.append(f"def join_{name} :=\n  {via[name]['rule']} ({via[name]['from']}) (lit {name})")
+        elif name in via:
+            out.append(f"def join_{name} : Derivation ({data_claim(agent, sign, kind, target)}) := lit {name}")
         elif kind != "amount" and name not in genes:
             out.append(f"-- {name}: a treatment stated directly on its target; the statement is the join.")
         elif kind != "amount":

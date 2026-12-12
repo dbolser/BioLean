@@ -1,0 +1,236 @@
+import BioLean
+import BioLean.Stress.Parkinsons.SymptomEntities
+
+/-! Rendered by `scripts/evidence/link_evidence.py` from `data/evidence/parkinsons/symptoms/marks.tsv`. Do not edit by hand.
+Only quotes the checker marked sound are used; each note is the quote, found word for word in
+the cited paper. No person has checked these marks. -/
+
+namespace BioLean.Stress.Parkinsons
+
+def circuit_parkinsonism : Statement where
+  id := "circuit_parkinsonism"
+  text := "basal ganglia circuit dysfunction raises parkinsonism"
+  claim := .effect circuitDysfunction .pos (.phenotype parkinsonism)
+  evidence := [
+    { pmid := 20613723, year := 2010, kind := .mechanistic, polarity := .supports, note := "Bilateral excitation of indirect-pathway MSNs elicited a parkinsonian state, distinguished by increased freezing, bradykinesia and decreased locomotor initiations." },
+    { pmid := 42192116, year := 2026, kind := .observational, polarity := .supports, note := "In PD, dopaminergic neuron loss upsets this balance, leading to excessive inhibition of the thalamus and reduced cortical activation, manifesting as bradykinesia12." },
+    { pmid := 42422531, year := 2026, kind := .observational, polarity := .supports, note := "impaired beta desynchronization functionally represents excessive net inhibitory output from the basal ganglia to cortical motor areas. This excessive inhibition could manifest clinically as akinesia, bradykinesia and rigidity.14,17" },
+    { pmid := 42614481, year := 2026, kind := .review, polarity := .supports, note := "Motor impairment in PD arises from dysfunction of basal ganglia–thalamocortical circuits that normally integrate excitatory glutamatergic and inhibitory GABAergic signaling under DA modulation [13]." },
+    { pmid := 43048387, year := 2026, kind := .review, polarity := .supports, note := "Denervation of the nigrostriatal pathway and subsequent dopamine depletion within the striatum, consequent to the loss of nigral dopaminergic neurons, are posited to perturb the equilibrium between the direct and indirect basal ganglia pathways. This cascade ultimately manifests as the characteristic motor symptoms, including bradykinesia, rigidity, and resting tremor." }
+  ]
+
+def circuit_dystonia : Statement where
+  id := "circuit_dystonia"
+  text := "basal ganglia circuit dysfunction raises dystonia"
+  claim := .effect circuitDysfunction .pos (.phenotype dystonia)
+  evidence := [
+    { pmid := 42581342, year := 2026, kind := .review, polarity := .supports, note := "Its primary pathophysiological cause is dysfunction of the basal ganglia, specifically in circuits that mediate inhibitory control of motor output, such as those involving the putamen, globus pallidus, and supplementary motor areas. When this regulatory system becomes disinhibited, aberrant firing patterns emerge, leading to excessive muscle contractions characteristic of dystonia." }
+  ]
+
+def circuit_anyTremor : Statement where
+  id := "circuit_anyTremor"
+  text := "basal ganglia circuit dysfunction raises tremor"
+  claim := .effect circuitDysfunction .pos (.phenotype tremor)
+  evidence := [
+    { pmid := 40867132, year := 2025, kind := .review, polarity := .supports, note := "Specifically, the “dimmer-switch” model posits that the basal ganglia initiate tremor episodes, while the cerebellum circuit sustains them [22]." },
+    { pmid := 42097154, year := 2026, kind := .review, polarity := .supports, note := "Parkinson's disease tremor typically presents as a unilateral 4 to 6 Hz rest tremor, with re-emergent postural components or pure postural in some, driven by abnormal pallido-thalamo-cortical (PTC) oscillations and modulated by cerebellar inputs." },
+    { pmid := 42255498, year := 2026, kind := .review, polarity := .supports, note := "Parkinson tremor is produced by increased pallidal and subthalamic oscillation combined with thalamocortical resonance in response to a loss of dopaminergic modulation." },
+    { pmid := 42656305, year := 2026, kind := .observational, polarity := .supports, note := "The pathophysiology of tremor in PD is complex and attributed to abnormal high-power oscillations in the cortical-basal ganglia and cerebello-thalamo-cortical circuits (19). An interaction of these circuits has been proposed in the “dimmer-switch model,” where the basal ganglia trigger tremor episodes, and the cerebello-thalamo-cortical circuit controls its amplitude (19)." }
+  ]
+
+def circuit_dysarthria : Statement where
+  id := "circuit_dysarthria"
+  text := "basal ganglia circuit dysfunction raises dysarthria"
+  claim := .effect circuitDysfunction .pos (.phenotype dysarthria)
+  evidence := [
+    { pmid := 42185736, year := 2026, kind := .review, polarity := .supports, note := "Hypokinetic dysarthria (HKD), the characteristic motor speech impairment in PD, primarily arises from basal ganglia dysfunction. Loss of dopamine in the substantia nigra degenerates the nigrostriatal pathway, disrupting striatal input to the basal ganglia motor circuit and dysregulating the initiation, amplitude, and speed of speech movements.3,28" },
+    { pmid := 43088368, year := 2026, kind := .review, polarity := .supports, note := "Dysarthria in patients with PD stems from the dysfunction of the basal ganglia, which results in abnormal muscle tone of the muscles related to articulation and phonation, making it impossible to precisely regulate sensorimotor function." }
+  ]
+
+def circuit_gaitDisturbance : Statement where
+  id := "circuit_gaitDisturbance"
+  text := "basal ganglia circuit dysfunction raises gait disturbance"
+  claim := .effect circuitDysfunction .pos (.phenotype gaitDisturbance)
+  evidence := [
+    { pmid := 18930430, year := 2009, kind := .review, polarity := .supports, note := "In patients with PD, the loss of striatal dopamine coupled with the limited repertoire of the output nuclei within these pathways allows for an element of 'cross-talk' between competing inputs, which in turn could lead to a paroxysmal excessive inhibition of the thalamus and pedunculopontine nucleus triggering freezing of gait." },
+    { pmid := 42403079, year := 2026, kind := .review, polarity := .supports, note := "This insightful description points to what is now referred to as the interference model, which indicates that dopaminergic loss creates a vulnerable context in which cognitive overload of inputs to the basal ganglia disrupts information processing, leading to crosstalk between normally segregated motor and cognitive circuits and increased inhibitory output from the basal ganglia, culminating in FOG (Lewis and Barker 2009; Nieuwboer and Giladi 2013)." },
+    { pmid := 42430674, year := 2026, kind := .observational, polarity := .supports, note := "These findings support a dual-pathway model of gait regulation in patients with de novo PD, where striatal dopaminergic denervation directly affects gait rhythmicity, whereas limbic system atrophy affects gait through direct and cognition-mediated pathways." },
+    { pmid := 42968793, year := 2026, kind := .review, polarity := .supports, note := "In PD, loss of dopamine leads to overactivity of the STN due to disinhibition from the external pallidus, which in turn overdrives the SNr.40 Pathologically, hyperactive SNr neurons send excessive inhibition to the PPN and other brainstem locomotor centres. This overinhibition of the PPN is thought to underlie gait freezing and other axial motor deficits in PD.41" }
+  ]
+
+def circuit_hypomimicFace : Statement where
+  id := "circuit_hypomimicFace"
+  text := "basal ganglia circuit dysfunction raises hypomimic face"
+  claim := .effect circuitDysfunction .pos (.phenotype hypomimicFace)
+  evidence := [
+    { pmid := 42955392, year := 2026, kind := .observational, polarity := .supports, note := "Parkinson disease (PD) causes hypomimia, an early manifestation driven by motor, limbic and basal ganglia dysfunction that impairs nonverbal communication." }
+  ]
+
+def circuit_shufflingGait : Statement where
+  id := "circuit_shufflingGait"
+  text := "basal ganglia circuit dysfunction raises shuffling gait"
+  claim := .effect circuitDysfunction .pos (.phenotype shufflingGait)
+  evidence := [
+    { pmid := 42873566, year := 2026, kind := .review, polarity := .supports, note := "In Parkinsonism, loss of SNc dopaminergic neurons shifts the striatal output toward activation of the indirect pathway, classically presenting with a shuffling, rigid gait." }
+  ]
+
+def circuit_akinesia : Statement where
+  id := "circuit_akinesia"
+  text := "basal ganglia circuit dysfunction raises akinesia"
+  claim := .effect circuitDysfunction .pos (.phenotype akinesia)
+  evidence := [
+    { pmid := 23404337, year := 2013, kind := .review, polarity := .supports, note := "Because the supplementary motor cortex is a critical component in effectively initiating movements, and particularly for those that are internally generated (Deiberet al., 1991, 1996;Playfordet al., 1992;Jahanshahiet al., 1995;Jenkinset al., 2000;Tanji and Hoshi, 2001), an impaired striato-thalamo-cortical pathway secondary to dopamine depletion is likely to be an important explanation underlying akinesia in Parkinson’s disease." }
+  ]
+
+def circuit_hypokinesia : Statement where
+  id := "circuit_hypokinesia"
+  text := "basal ganglia circuit dysfunction raises hypokinesia"
+  claim := .effect circuitDysfunction .pos (.phenotype hypokinesia)
+  evidence := [
+    { pmid := 42059057, year := 2026, kind := .observational, polarity := .supports, note := "The overactivation of this indirect pathway in PD thus results in excessive inhibitory outflow from the basal ganglia to sensorimotor cortex, suppressing the movement." }
+  ]
+
+def circuit_pillRollingTremor : Statement where
+  id := "circuit_pillRollingTremor"
+  text := "basal ganglia circuit dysfunction raises pill-rolling tremor"
+  claim := .effect circuitDysfunction .pos (.phenotype pillRollingTremor)
+  evidence := [
+    { pmid := 22382359, year := 2012, kind := .review, polarity := .refutes, note := "These findings suggest that the basal ganglia cannot be the driving force behind resting tremor (Zaidel et al., 2009)." }
+  ]
+
+def circuit_monotonicSpeech : Statement where
+  id := "circuit_monotonicSpeech"
+  text := "basal ganglia circuit dysfunction raises monotonic speech"
+  claim := .effect circuitDysfunction .pos (.phenotype monotonicSpeech)
+  evidence := [
+    { pmid := 43088368, year := 2026, kind := .review, polarity := .supports, note := "The main characteristics of hypomotoric dysarthria include: reduced volume, monotonous pitch/auditory intensity, unclear pronunciation, abnormal rhythm, and changes in speech rate. These impairments result from the speech–motor network dysfunction secondary to basal ganglia pathology and dopaminergic degeneration." }
+  ]
+
+def circuit_micrographia : Statement where
+  id := "circuit_micrographia"
+  text := "basal ganglia circuit dysfunction raises micrographia"
+  claim := .effect circuitDysfunction .pos (.phenotype micrographia)
+  evidence := [
+    { pmid := 42312129, year := 2026, kind := .observational, polarity := .supports, note := "Bradykinesia—reduced movement velocity and amplitude scaling due to basal ganglia output circuit dysfunction, resulting in progressive micrographia and variable stroke pressure;" }
+  ]
+
+def circuit_freezingOfGait : Statement where
+  id := "circuit_freezingOfGait"
+  text := "basal ganglia circuit dysfunction raises freezing of gait"
+  claim := .effect circuitDysfunction .pos (.phenotype freezingOfGait)
+  evidence := [
+    { pmid := 42445620, year := 2026, kind := .review, polarity := .supports, note := "A defining pathological feature of PD is the progressive loss of dopaminergic neurons in the SNc, leading to marked dopamine depletion in the dorsal striatum, which directly impairs the release of motor programmes and contributes to bradykinesia, akinesia, and freezing of gait.7" },
+    { pmid := 42483310, year := 2026, kind := .review, polarity := .supports, note := "The cross‐talk model proposes that FOG arises from excessive interaction between normally segregated basal ganglia circuits, resulting in information overload within the striatum and overstimulation of basal ganglia output nuclei [28, 29]." }
+  ]
+
+-- circuit_stoopedPosture: no sound quote, no statement.
+
+-- circuit_maskLikeFacies: no sound quote, no statement.
+
+def circuit_weakVoice : Statement where
+  id := "circuit_weakVoice"
+  text := "basal ganglia circuit dysfunction raises weak voice"
+  claim := .effect circuitDysfunction .pos (.phenotype weakVoice)
+  evidence := [
+    { pmid := 42875899, year := 2026, kind := .observational, polarity := .supports, note := "For instance, altered functional connectivity between the basal ganglia and periaqueductal gray regions, which is critical for motor‐sensory integration, may underlie the reduced voice loudness observed in IwPD (Rektorova et al. 2012)." }
+  ]
+
+-- circuit_cogwheelRigidity: no sound quote, no statement.
+
+-- dopamine_dopaResponsiveParkinsonism: no sound quote, no statement.
+
+def dopamine_apathy : Statement where
+  id := "dopamine_apathy"
+  text := "striatal dopamine signalling lowers apathy"
+  claim := .effect striatalDopamine .neg (.phenotype apathy)
+  evidence := [
+    { pmid := 40966690, year := 2026, kind := .review, polarity := .supports, note := "Additionally, reduced dorsal striatal DAT binding, indicative of presynaptic neuronal death, is related to anhedonia and apathy.120,212" },
+    { pmid := 42000098, year := 2026, kind := .review, polarity := .supports, note := "This finding aligns with earlier reports that striatal DAT levels are reduced in PD patients experiencing self-reported apathy within two years of diagnosis. However, it contrasts with other evidence that found no significant differences in DAT binding in PD patients with self-rated apathy (Chung et al., 2016)." },
+    { pmid := 42185338, year := 2026, kind := .observational, polarity := .refutes, note := "Contrary to previous literature29,43 and our expectations, we found no correlation between DAT binding and self-reported apathy or anhedonia." }
+  ]
+
+def dopamine_urinaryUrgency : Statement where
+  id := "dopamine_urinaryUrgency"
+  text := "striatal dopamine signalling lowers urinary urgency"
+  claim := .effect striatalDopamine .neg (.phenotype urinaryUrgency)
+  evidence := [
+    { pmid := 41459336, year := 2025, kind := .observational, polarity := .supports, note := "Although the exact pathophysiology remains unclear, evidence has suggested that degeneration of the nigrostriatal dopaminergic system impairs the inhibitory control of the micturition reflex, resulting in detrusor overactivity (Sakakibara et al., 2014; Qin et al., 2021)." }
+  ]
+
+def aggregation_lewyBodies : Statement where
+  id := "aggregation_lewyBodies"
+  text := "alpha-synuclein aggregation raises lewy bodies"
+  claim := .effect inclusionAssembly .pos (.phenotype lewyBodies)
+  evidence := [
+    { pmid := 21982369, year := 2011, kind := .inVitro, polarity := .supports, note := "Here, we demonstrate that preformed fibrils generated from full-length and truncated recombinant α-syn enter primary neurons, probably by adsorptive-mediated endocytosis, and promote recruitment of soluble endogenous α-syn into insoluble PD-like LBs and LNs." },
+    { pmid := 26093169, year := 2015, kind := .mechanistic, polarity := .supports, note := "Previous studies demonstrate that intrastriatal injections of fibrillar alpha-synuclein (α-syn) into mice induce Parkinson's disease (PD)-like Lewy body (LB) pathology formed by aggregated α-syn in anatomically interconnected regions and significant nigrostriatal degeneration." },
+    { pmid := 40253030, year := 2025, kind := .review, polarity := .supports, note := "Lewy Bodies are predominantly composed of α-synuclein amyloid fibrils." },
+    { pmid := 41882374, year := 2026, kind := .review, polarity := .supports, note := "Parkinson's disease (PD) is a prevalent, age-associated neurodegenerative disorder characterized by the loss of dopaminergic neurons and the accumulation of intracellular Lewy bodies, primarily composed of aggregated α-synuclein protein." }
+  ]
+
+def aggregation_dementia : Statement where
+  id := "aggregation_dementia"
+  text := "alpha-synuclein aggregation raises dementia"
+  claim := .effect inclusionAssembly .pos (.phenotype dementia)
+  evidence := [
+    { pmid := 41889331, year := 2026, kind := .observational, polarity := .supports, note := "High Lewy pathology stages, increased cortical Lewy burden and advancing Alzheimer’s disease (AD) co-pathology are associated with higher dementia risk.3,4" }
+  ]
+
+def aggregation_hallucinations : Statement where
+  id := "aggregation_hallucinations"
+  text := "alpha-synuclein aggregation raises hallucinations"
+  claim := .effect inclusionAssembly .pos (.phenotype hallucinations)
+  evidence := [
+    { pmid := 42477717, year := 2026, kind := .observational, polarity := .supports, note := "However, pS129-aSyn pathology and LB density in the basal and cortical nucleus, and LB density in the PHA correlated positively with the presence of hallucinations (r ≥ 0.37, FDR-corrected p = 0.008 to p = 0.094)." }
+  ]
+
+-- aggregation_visualHallucination: no sound quote, no statement.
+
+def aggregation_cognitiveImpairment : Statement where
+  id := "aggregation_cognitiveImpairment"
+  text := "alpha-synuclein aggregation raises cognitive impairment"
+  claim := .effect inclusionAssembly .pos (.phenotype cognitiveImpairment)
+  evidence := [
+    { pmid := 23900411, year := 2013, kind := .review, polarity := .supports, note := "The spread of fibrillar α-synuclein (α-syn) pathology from the brainstem to limbic and neocortical structures seems to be the strongest neuropathological correlate of emerging dementia in PD." },
+    { pmid := 28257128, year := 2017, kind := .review, polarity := .supports, note := "In addition to limbic and cortical spread of Lewy pathology, several other mechanisms are likely to contribute to cognitive decline in PD, and a variety of biomarker studies, some using novel structural and functional imaging techniques, have documented in vivo brain changes associated with cognitive impairment." },
+    { pmid := 42992306, year := 2026, kind := .observational, polarity := .supports, note := "Lewy pathology is present in many regions outside the substantia nigra, and cortical Lewy pathology is the best correlate of cognitive decline in individuals who develop dementia." },
+    { pmid := 43070417, year := 2026, kind := .review, polarity := .supports, note := "Post-mortem and CSF biomarker studies support the hypothesis that this accelerated cognitive deterioration in PD GBA1 is primarily driven by a greater burden of cortical α-synuclein pathology." }
+  ]
+
+def aggregation_mentalDeterioration : Statement where
+  id := "aggregation_mentalDeterioration"
+  text := "alpha-synuclein aggregation raises mental deterioration"
+  claim := .effect inclusionAssembly .pos (.phenotype mentalDeterioration)
+  evidence := [
+    { pmid := 42028419, year := 2026, kind := .review, polarity := .supports, note := "Additionally, the aggregation of α‐synuclein protein in Lewy bodies contributes to cognitive decline by disrupting synaptic function and promoting neuroinflammation." }
+  ]
+
+def aggregation_hyposmia : Statement where
+  id := "aggregation_hyposmia"
+  text := "alpha-synuclein aggregation raises hyposmia"
+  claim := .effect inclusionAssembly .pos (.phenotype hyposmia)
+  evidence := [
+    { pmid := 27503075, year := 2016, kind := .mechanistic, polarity := .supports, note := "The spreading α-syn pathology induces progressive and specific olfactory deficits. Thus, we demonstrate that propagating α-syn pathology triggered in the OB is functionally detrimental." }
+  ]
+
+def aggregation_anosmia : Statement where
+  id := "aggregation_anosmia"
+  text := "alpha-synuclein aggregation raises anosmia"
+  claim := .effect inclusionAssembly .pos (.phenotype anosmia)
+  evidence := [
+    { pmid := 42441366, year := 2026, kind := .review, polarity := .supports, note := "Hyposmia or anosmia is reported in most patients with established PD and alpha-synuclein pathology in the olfactory bulb [4,14,60]." }
+  ]
+
+-- aggregation_constipation: no sound quote, no statement.
+
+def aggregation_dysphagia : Statement where
+  id := "aggregation_dysphagia"
+  text := "alpha-synuclein aggregation raises dysphagia"
+  claim := .effect inclusionAssembly .pos (.phenotype dysphagia)
+  evidence := [
+    { pmid := 40847092, year := 2026, kind := .observational, polarity := .supports, note := "Notably, PD patients with dysphagia had higher density of PAS lesions in the pharyngeal nerves as compared with those without dysphagia. These findings suggest that PAS pathology in the PNS controlling the upper aerodigestive tract contributes, at least in part, to SSV disorders in PD." }
+  ]
+
+-- aggregation_autonomicDysfunction: no sound quote, no statement.
+
+end BioLean.Stress.Parkinsons

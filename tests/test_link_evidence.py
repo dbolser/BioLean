@@ -261,3 +261,70 @@ def test_reviewer_rejection_overrides_a_sound_mark(tmp_path: pathlib.Path) -> No
     assert [r["sound"] for r in out] == ["no", "yes", "yes"]
     assert out[0]["reason"].startswith("rejected in review (a reviewer): says alters, not lowers")
     assert le.load_rejections(None) == {}
+
+
+def _seeded_links(tmp_path: pathlib.Path, seeds: list[str]) -> pathlib.Path:
+    p = tmp_path / "seeded.json"
+    p.write_text(json.dumps({"context": "Parkinson's disease", "lean": {"imports": ["BioLean"], "namespace": "T"},
+                             "links": [{"id": "X1", "agent": LINK.agent, "effect": "raises", "target": LINK.target,
+                                        "lean": LINK.lean, "seed_pmids": seeds}]}))  # fmt: skip
+    return p
+
+
+def test_seed_papers_are_read_first_and_can_settle_a_link(tmp_path: pathlib.Path) -> None:
+    """Two seed papers each with a sound supporting quote: no search is run."""
+    web = FakeWeb()
+    web.records["333"] = epmc_record("333", "Lysosome failure raised synuclein aggregation in patient neurons today.")
+
+    def answer(system: str, prompt: str) -> dict:
+        if system == le.QUERY_SYSTEM:
+            raise AssertionError("a settled link is not searched")
+        return {"quotes": [
+            {"pmid": "111", "quote": "Loss of glucocerebrosidase caused lysosome failure, which led to accumulation of "
+                                     "α-synuclein aggregates in cultured neurons.", "stance": "support"},
+            {"pmid": "333", "quote": "Lysosome failure raised synuclein aggregation in patient neurons today.",
+             "stance": "support"}]}  # fmt: skip
+
+    s, c = FakeModel("searcher", answer), FakeModel("checker", checker_answer)
+    summary = le.cmd_run(args(tmp_path, _seeded_links(tmp_path, ["111", "333", "404"])), s, c,
+                         le.EuropePMC(le.Cache(tmp_path / "cache"), web))  # fmt: skip
+    link = summary["links"][0]
+    assert link["settled_by_seeds"] is True and link["meets_g3_large_bar"] is True
+    assert (link["seed_pmids"], link["seed_papers_read"], link["seed_papers_with_sound_support"]) == (3, 2, 2)
+    assert not [u for u in web.calls if "EXT_ID" not in urllib.parse.unquote_plus(u) and "fullTextXML" not in u]
+
+
+def test_seed_papers_short_of_the_bar_fall_back_to_the_search(tmp_path: pathlib.Path) -> None:
+    """One sound seed paper: the search runs, skips the seed paper, and ids continue across both."""
+    web = FakeWeb()
+    s, c = FakeModel("searcher", searcher_answer), FakeModel("checker", checker_answer)
+    summary = le.cmd_run(args(tmp_path, _seeded_links(tmp_path, ["111"])), s, c,
+                         le.EuropePMC(le.Cache(tmp_path / "cache"), web))  # fmt: skip
+    link = summary["links"][0]
+    assert link["settled_by_seeds"] is False and link["seed_papers_with_sound_support"] == 1
+    rows = le.read_tsv(tmp_path / "out" / "marks.tsv")
+    ids = [r["id"] for r in rows]
+    assert ids == [f"X1-{i:02d}" for i in range(1, len(ids) + 1)]
+    assert len({(r["pmid"], r["quote"]) for r in rows}) == len(rows)  # seed quotes are not proposed twice
+    assert {r["pmid"] for r in rows} == {"111", "222"}
+    assert link["papers_read"] == 2
+
+
+def test_a_rejection_counts_before_the_seed_decision(tmp_path: pathlib.Path) -> None:
+    web = FakeWeb()
+    web.records["333"] = epmc_record("333", "Lysosome failure raised synuclein aggregation in patient neurons today.")
+    rej = tmp_path / "rejected.tsv"
+    rej.write_text("link\tpmid\treason\tby\nX1\t333\tnot the link\treviewer\n")
+
+    def answer(system: str, prompt: str) -> dict:
+        if system == le.QUERY_SYSTEM:
+            return {"queries": [{"query": "lysosome", "angle": "for"}]}
+        return {"quotes": [{"pmid": "333", "quote": "Lysosome failure raised synuclein aggregation in patient "
+                                                    "neurons today.", "stance": "support"},
+                           {"pmid": "111", "quote": "Loss of glucocerebrosidase caused lysosome failure",
+                            "stance": "support"}]}  # fmt: skip
+
+    s, c = FakeModel("searcher", answer), FakeModel("checker", checker_answer)
+    summary = le.cmd_run(args(tmp_path, _seeded_links(tmp_path, ["111", "333"]), rejected=str(rej)), s, c,
+                         le.EuropePMC(le.Cache(tmp_path / "cache"), web))  # fmt: skip
+    assert summary["links"][0]["settled_by_seeds"] is False

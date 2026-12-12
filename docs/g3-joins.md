@@ -1,4 +1,4 @@
-# G3.8: joining a disease's genes and treatments to its model
+# G3.8 and G3.13: joining a disease's genes, treatments and symptoms to its model
 
 A disease model in BioLean is a chain of steps from causes to symptoms. Two of G3's four outside
 checklists, genes and treatments, are not steps: they act on steps. This note says how each is
@@ -121,7 +121,79 @@ What to know about the quotes:
   abstract only instead of stopping (`EuropePMC.full_text`). 14 searches side by side made
   Europe PMC answer 503 for several minutes; 5 side by side ran clean.
 
-## How to rerun
+## G3.13: symptoms
+
+A symptom is part of the model, so it joins by a step, not beside one: one statement, *step raises
+symptom*, chained onto the derivation that reaches the step. `scripts/coverage/g3.py` counts a
+symptom when a derivation whose every link has 2 sound papers ends at it.
+
+    def circuit_dysarthria : Statement where
+      claim := .effect circuitDysfunction .pos (.phenotype dysarthria)
+    def join_circuit_dysarthria :=
+      viaPhenotype (viaProcess (lit neuronLoss_dopamine) (lit dopamine_circuit)) (lit circuit_dysarthria)
+
+| step (DisMech) | symptoms linked | derivation |
+|---|---|---|
+| basal ganglia circuit dysfunction (3) | 17 motor signs (parkinsonism, tremor, dysarthria, gait, freezing, ...) | from nigral neuron loss, as `neuronLossToBradykinesia` |
+| striatal dopamine deficiency (2) | dopamine-responsive parkinsonism, apathy, urinary urgency | from nigral neuron loss |
+| alpha-synuclein aggregation (4) | Lewy bodies, dementia, cognitive impairment, hallucinations, smell, constipation, dysphagia, autonomic | `lit` |
+| neuroinflammation (8) | nigral gliosis, depression | `lit` (not run yet) |
+
+Links: `data/evidence/parkinsons_symptom_links.json` (33, the most common and cardinal of the 124
+first, ranked by how many of the 23 Parkinson's subtypes HPO annotates with the term). No new step,
+relation or core change; the symptom entities are in `SymptomEntities.lean`.
+
+**Rule 4: HPO's own papers first.** The checklist keeps HPO's `reference` column, and for 87 of the
+124 terms it cites at least one PubMed id. `scripts/diseases/symptom_seeds.py` writes them into the
+links as `seed_pmids`, and `link_evidence.py` reads those papers before any search and skips the
+search when they give 2 sound papers. **They settled none.** 25 links had seeds, but only 16
+distinct papers between them, and those are family and case reports that list a subtype's
+features ("the patient had dystonia"). Not one gave a sound quote: none says what causes the symptom.
+HPO is the right source for which symptoms belong to the disease, not for why.
+
+**Result (2026-12-12, 31 of the 33 links run).** Sonnet 5.5 searched and extracted, Haiku 5.5 checked.
+
+| | before | after |
+|---|---|---|
+| symptoms at the 2-paper bar | 4 of 124 | **12 of 124 (9.7 percent)** |
+| Parkinson's lowest share | 3.2 percent (symptoms) | **9.7 percent (symptoms)**; steps 15.8 |
+
+- **Joined (8):** parkinsonism, tremor, dysarthria, gait disturbance, freezing of gait (circuit); apathy
+  (striatal dopamine); Lewy bodies, cognitive impairment (aggregation).
+- **Below the bar after review (3):** dementia and akinesia have 1 paper; pill-rolling tremor has
+  none for and 1 against. **One paper short (13):** dystonia, hypomimic face, shuffling gait, hypokinesia, monotonic speech,
+  micrographia, weak voice, urinary urgency, hallucinations, mental deterioration, hyposmia, anosmia,
+  dysphagia. **No sound quote (7):** stooped posture, mask-like facies, cogwheel rigidity,
+  dopamine-responsive parkinsonism, visual hallucination, constipation, autonomic dysfunction.
+- **Not run (2):** nigral gliosis and depression. The `claude` CLI login that runs the models
+  expired mid-run ("this login reached its time limit"); the CLI's message now shows in the error.
+- 169 quotes proposed, all found word for word, 53 marked sound by the checker. Two reviews turned
+  down 8 (`data/evidence/parkinsons/symptoms/rejected.tsv`): Opus 5.5, told to reject, 3 of the 39 on
+  the then 11 joined links; Codex on the pull request 4 more, and Opus 1 more by the same rule. The
+  rule: the quote must name the symptom itself, not a broader or neighbouring one. Pill-rolling tremor's
+  three quotes say only "tremor"; dementia's second says "cognitive decline"; akinesia's second says
+  "inhibiting the initiation of movement" in a paper on psychomotor retardation. That took those three
+  links below the bar. The checker accepts a neighbouring symptom too readily when the link is a narrow
+  HPO term. 44 quotes kept in Lean on 24 statements.
+- **Cost $7.01:** $0.88 a joined symptom, $0.16 a sound quote after review, $0.23 a link.
+- **Cautions.** 26 of the 44 kept quotes are from reviews and 32 are dated 2026, as for G3.8. Pill-rolling
+  tremor and apathy each carry a sound quote against (the basal ganglia "cannot be the driving force"
+  of resting tremor; no correlation of striatal DAT binding with apathy). Tremor's support is the
+  dimmer-switch model, in which the basal ganglia only trigger tremor. Steps do not move: every
+  symptom joined hangs off a step already covered.
+
+Rerun (cached, so free):
+
+    uv run python scripts/diseases/symptom_seeds.py data/evidence/parkinsons_symptom_links.json \
+        data/diseases/checklists/parkinsons/symptoms.tsv
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/parkinsons_symptom_links.json \
+        --out data/evidence/parkinsons/symptoms --rejected data/evidence/parkinsons/symptoms/rejected.tsv \
+        --lean BioLean/Stress/Parkinsons/SymptomStatements.lean
+    uv run python scripts/diseases/render_joins.py data/evidence/parkinsons_symptom_links.json \
+        BioLean/Stress/Parkinsons/SymptomStatements.lean BioLean/Stress/Parkinsons/SymptomJoins.lean
+    scripts/dev/lake.sh build BioLean.Stress.Parkinsons.SymptomJoins
+
+## How to rerun (genes and treatments)
 
     uv run python scripts/diseases/chembl_mechanisms.py parkinsons
     uv run python scripts/evidence/link_evidence.py run --links data/evidence/parkinsons_join_links.json \

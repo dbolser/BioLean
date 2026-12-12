@@ -26,7 +26,7 @@ roots = ["BioLean.Lib.GLP1", "BioLean.Examples.Ozempic", "BioLean.Lib.Textbook",
   "BioLean.Stress.Attack.Amyloid", "BioLean.Stress.Attack.Sirtuins", "BioLean.Stress.Attack.Junkdna",
   "BioLean.Proto.AttackRules",
   "BioLean.Stress.Parkinsons", "BioLean.Stress.Parkinsons.Searched",
-  "BioLean.Stress.Parkinsons.Joins",
+  "BioLean.Stress.Parkinsons.Joins", "BioLean.Stress.Parkinsons.SymptomJoins",
   "BioLean.Lib.Immune.GOAnnotations", "BioLean.Lib.Immune.Cells", "BioLean.Lib.Immune.IEI", "BioLean.Lib.Immune.GOCAM",
   "BioLean.Examples.ReactomeProbe", "BioLean.Lib.Immune.Reactome",
   "BioLean.Tests.RO", "BioLean.Tests.Context", "BioLean.Tests.IsA"]
