@@ -1,0 +1,149 @@
+id	rows	claim	text
+aqa-3.2.1.1-2.a	3.2.1.1-2	.rel #part @multicellular_organism @eukaryotic_cell	A many-celled organism is made of eukaryotic cells
+aqa-3.2.1.1-2.b	3.2.1.1-2	.quant .some (.rel #cap @eukaryotic_cell @cell_differentiation)	Some eukaryotic cells become specialised
+aqa-3.2.1.1-2.c	3.2.1.1-2	.rel #out @cell_differentiation @specialised_cell	Differentiation gives specialised cells
+aqa-3.2.1.1-2.d	3.2.1.1-2	.rel #part @multicellular_organism @specialised_cell	A many-celled organism has specialised cells
+aqa-3.2.1.1-2.e	3.2.1.1-2	.rel #part @tissue @specialised_cell	A tissue is made of specialised cells
+aqa-3.2.1.1-2.f	3.2.1.1-2	.rel #part @organ @tissue	An organ is made of tissues
+aqa-3.2.1.1-2.g	3.2.1.1-2	.atLeast @organ @tissue 2	An organ has more than one tissue
+aqa-3.2.1.1-2.h	3.2.1.1-2	.rel #part @organ_system @organ	An organ system is made of organs
+aqa-3.2.1.1-2.i	3.2.1.1-2	.atLeast @organ_system @organ 2	An organ system has more than one organ
+aqa-3.2.1.2-1.a	3.2.1.2-1	.less @prokaryotic_cell @eukaryotic_cell @size	A prokaryotic cell is smaller than a eukaryotic cell
+aqa-3.2.1.2-1.b	3.2.1.2-1	.notRel #part @prokaryotic_cell @membrane_bounded_organelle	A prokaryotic cell has no membrane-bound organelles
+aqa-3.2.1.2-1.c	3.2.1.2-1	.rel #part @eukaryotic_cell @membrane_bounded_organelle	A eukaryotic cell has membrane-bound organelles
+aqa-3.2.1.2-1.d	3.2.1.2-1	.less (@ribosome.inCtx { cellType := @prokaryotic_cell }) (@ribosome.inCtx { cellType := @eukaryotic_cell }) @size	Prokaryotic ribosomes are smaller than eukaryotic ones
+aqa-3.2.1.2-1.e	3.2.1.2-1	.notRel #part @prokaryotic_cell @nucleus	A prokaryotic cell has no nucleus
+aqa-3.2.1.2-1.f	3.2.1.2-1	.count @prokaryotic_cell (@chromosome.inCtx { cellType := @prokaryotic_cell }) 1	A prokaryotic cell has one chromosome
+aqa-3.2.1.2-1.g	3.2.1.2-1	.rel #char (@chromosome.inCtx { cellType := @prokaryotic_cell }) @circular	The prokaryotic chromosome is circular
+aqa-3.2.1.2-1.h	3.2.1.2-1	.rel #composed (@chromosome.inCtx { cellType := @prokaryotic_cell }) @dna	The prokaryotic chromosome is a DNA molecule
+aqa-3.2.1.2-1.i	3.2.1.2-1	.rel #loc (@chromosome.inCtx { cellType := @prokaryotic_cell }) @cytoplasm	The prokaryotic DNA lies free in the cytoplasm
+aqa-3.2.1.2-1.j	3.2.1.2-1	.notRel #noncov (@chromosome.inCtx { cellType := @prokaryotic_cell }) @protein	The prokaryotic DNA has no proteins bound to it
+aqa-3.2.1.2-1.k	3.2.1.2-1	.rel #part @prokaryotic_cell @cell_wall	A prokaryotic cell has a cell wall
+aqa-3.2.1.2-1.l	3.2.1.2-1	.rel #composed (@cell_wall.inCtx { cellType := @prokaryotic_cell }) @peptidoglycan	The prokaryotic cell wall is murein
+aqa-3.2.1.2-2.a	3.2.1.2-2	.quant .some (.atLeast @prokaryotic_cell @plasmid 1)	Some prokaryotic cells have plasmids
+aqa-3.2.1.2-2.b	3.2.1.2-2	.quant .some (.atLeast @prokaryotic_cell @plasmid 2)	Some prokaryotic cells have several plasmids
+aqa-3.2.1.2-2.c	3.2.1.2-2	.quant .some (.rel #part @prokaryotic_cell @capsule)	Some prokaryotic cells have a capsule
+aqa-3.2.1.2-2.d	3.2.1.2-2	.quant .some (.rel #surrounded @prokaryotic_cell @capsule)	In those cells the capsule encloses the cell
+aqa-3.2.1.2-2.e	3.2.1.2-2	.quant .some (.atLeast @prokaryotic_cell @flagellum 1)	Some prokaryotic cells have flagella
+aqa-3.2.1.2-2.f	3.2.1.2-2	.quant .some (.atLeast @prokaryotic_cell @flagellum 2)	Some prokaryotic cells have several flagella
+aqa-3.2.1.2-3.a	3.2.1.2-3	.notRel #isa @virus_particle @cell	A virus particle is not a cell
+aqa-3.2.1.2-3.b	3.2.1.2-3	.notRel #isa @viruses @organisms	Viruses are not cellular organisms
+aqa-3.2.1.2-3.c	3.2.1.2-3;3.2.2-11	.notRel #char @virus_particle @alive	A virus particle is not alive
+aqa-3.2.1.2-3.d	3.2.1.2-3	.rel #part @virus_particle @nucleic_acid	A virus particle has genetic material
+aqa-3.2.1.2-3.e	3.2.1.2-3	.rel #part @virus_particle @capsid	A virus particle has a capsid
+aqa-3.2.1.2-3.f	3.2.1.2-3	.rel #part @virus_particle @attachment_protein	A virus particle has attachment proteins
+aqa-3.2.1.2-3.g	3.2.1.2-3	.rel #part @capsid @protein	A capsid is made of protein
+aqa-3.2.1.3-5.a	3.2.1.3-5	.quant .some (.notRel #isa @micrograph_structure @organelle)	Some structures seen in micrographs are not organelles
+aqa-3.2.1.3-5.b	3.2.1.3-5	.quant .some (.rel #isa @micrograph_structure @preparation_artefact)	Some are artefacts of how the specimen was prepared
+aqa-3.2.1.3-5.c	3.2.1.3-5	.rel #out @specimen_preparation @preparation_artefact	Preparing a specimen can make artefacts
+aqa-3.2.2-1.a	3.2.2-1	.quant .some (.notRel #cap (@cell.inCtx { anatomy := @multicellular_organism }) @cell_division)	In a many-celled organism some cells cannot divide
+aqa-3.2.2-1.b	3.2.2-1	.quant .some (.notRel #cap @specialised_cell @cell_division)	Some specialised cells can no longer divide
+aqa-3.2.2-1.c	3.2.2-1	.quant .some (.rel #cap (@cell.inCtx { anatomy := @multicellular_organism }) @cell_division)	In a many-celled organism other cells can divide
+aqa-3.2.2-2.a	3.2.2-2	.rel #particip (@eukaryotic_cell.refine #cap @cell_division) @mitotic_cell_cycle	A eukaryotic cell that can divide goes through the cell cycle
+aqa-3.2.2-2.b	3.2.2-2	.rel #part @mitotic_cell_cycle @interphase	The cell cycle includes interphase
+aqa-3.2.2-2.c	3.2.2-2	.rel #part @mitotic_cell_cycle @mitosis	The cell cycle includes mitosis
+aqa-3.2.2-3.a	3.2.2-3	.rel #during @dna_replication @interphase	DNA is copied during interphase
+aqa-3.2.2-3.b	3.2.2-3	.rel #partof @dna_replication @interphase	DNA replication is part of interphase
+aqa-3.2.2-4.a	3.2.2-4	.rel #partof @mitosis @mitotic_cell_cycle	Mitosis is a stage of the cell cycle
+aqa-3.2.2-4.b	3.2.2-4	.rel #after @mitosis @dna_replication	Mitosis comes after DNA replication
+aqa-3.2.2-4.c	3.2.2-4	.rel #provides @dna_replication @mitosis	DNA replication supplies the copied DNA that mitosis shares out
+aqa-3.2.2-4.d	3.2.2-4	.consumes @mitosis @nucleus 1	Mitosis divides one nucleus
+aqa-3.2.2-4.e	3.2.2-4	.produces @mitosis @nucleus 2	Mitosis gives two nuclei
+aqa-3.2.2-4.f	3.2.2-4	.consumes (@cell_division.inCtx { cellType := @eukaryotic_cell }) @eukaryotic_cell 1	One parent cell divides
+aqa-3.2.2-4.g	3.2.2-4	.produces (@cell_division.inCtx { cellType := @eukaryotic_cell }) @eukaryotic_cell 2	Division gives two daughter cells
+aqa-3.2.2-4.h	3.2.2-4	.rel #part (@cell_division.inCtx { cellType := @eukaryotic_cell }) @mitosis	Division of a eukaryotic cell includes mitosis
+aqa-3.2.2-4.i	3.2.2-4	.rel #char (@cell.refine #formed @mitosis) @genetic_identity	The daughter cells of mitosis are genetically identical to the parent
+aqa-3.2.2-4.j	3.2.2-4	.rel #derives (@chromosome.refine #formed @mitosis) @dna_replication	Each daughter gets a copy made in replication
+aqa-3.2.2-6.a	3.2.2-6	.rel #in @cytokinesis @cytoplasm	Cytokinesis divides the cytoplasm
+aqa-3.2.2-6.b	3.2.2-6	.quant .most (.rel #precedes @mitosis @cytokinesis)	Cytokinesis usually follows mitosis
+aqa-3.2.2-6.c	3.2.2-6	.produces @cytokinesis @cell 2	Cytokinesis gives two new cells
+aqa-3.2.2-6.d	3.2.2-6	.consumes @cytokinesis @cell 1	Cytokinesis splits one cell
+aqa-3.2.2-6.e	3.2.2-6	.rel #part (@cell_division.inCtx { cellType := @eukaryotic_cell }) @cytokinesis	Cell division includes cytokinesis
+aqa-3.2.2-9.a	3.2.2-9	.rel #regulates @mitotic_cc_regulation @mitotic_cell_cycle	Mitosis and the cell cycle are regulated
+aqa-3.2.2-9.b	3.2.2-9	.effect @mitotic_cc_regulation .neg (.process @uncontrolled_division)	Control of the cell cycle prevents uncontrolled division
+aqa-3.2.2-9.c	3.2.2-9	.effect @uncontrolled_division .pos (.disease @neoplasm)	Uncontrolled cell division can give a tumour
+aqa-3.2.2-9.d	3.2.2-9	.effect @uncontrolled_division .pos (.disease @cancer)	Uncontrolled cell division can give cancer
+aqa-3.2.2-9.e	3.2.2-9	.quant .some (.effect @antineoplastic .neg (.process @cell_division))	Many cancer treatments slow cell division
+aqa-3.2.2-9.f	3.2.2-9	.quant .some (.mediatedBy @antineoplastic .neg (.disease @cancer) (.process @cell_division))	They treat cancer by limiting how fast cells divide
+aqa-3.2.2-10.a	3.2.2-10	.rel #isa @binary_fission @cell_division	Binary fission is cell division
+aqa-3.2.2-10.b	3.2.2-10	.consumes @binary_fission @prokaryotic_cell 1	Binary fission splits one prokaryotic cell
+aqa-3.2.2-10.c	3.2.2-10	.produces @binary_fission @prokaryotic_cell 2	Binary fission gives two daughter cells
+aqa-3.2.2-10.d	3.2.2-10	.rel #part @binary_fission (@dna_replication.refine #in (@chromosome.inCtx { cellType := @prokaryotic_cell }))	The circular DNA is copied in binary fission
+aqa-3.2.2-10.e	3.2.2-10	.rel #part @binary_fission (@dna_replication.refine #in @plasmid)	The plasmids are copied in binary fission
+aqa-3.2.2-10.f	3.2.2-10	.rel #part @binary_fission @cytokinesis	The cytoplasm divides in binary fission
+aqa-3.2.2-10.g	3.2.2-10	.rel #precedes (@dna_replication.inCtx { stage := @binary_fission }) (@cytokinesis.inCtx { stage := @binary_fission })	The DNA is copied before the cytoplasm divides
+aqa-3.2.2-10.h	3.2.2-10	.count (@prokaryotic_cell.refine #formed @binary_fission) (@chromosome.inCtx { cellType := @prokaryotic_cell }) 1	Each daughter cell has one copy of the circular DNA
+aqa-3.2.2-10.i	3.2.2-10	.quant .some (.count (@prokaryotic_cell.refine #formed @binary_fission) @plasmid 1)	Some daughter cells get one plasmid copy
+aqa-3.2.2-10.j	3.2.2-10	.quant .some (.atLeast (@prokaryotic_cell.refine #formed @binary_fission) @plasmid 2)	Others get several plasmid copies
+aqa-3.2.2-11.a	3.2.2-11	.notRel #cap @virus_particle @cell_division	A virus particle does not divide
+aqa-3.2.2-11.b	3.2.2-11	.rel #in @viral_entry @nucleic_acid	The virus puts its nucleic acid into the host cell
+aqa-3.2.2-11.c	3.2.2-11	.rel #occurs @virion_assembly @host_cell	New virus particles are made in the host cell
+aqa-3.2.2-11.d	3.2.2-11	.rel #out @virion_assembly @virus_particle	Virion assembly gives virus particles
+aqa-3.2.2-11.e	3.2.2-11	.rel #after @virion_assembly @viral_entry	Virus particles are made after the nucleic acid enters
+aqa-3.2.3-1.a	3.2.3-1	.rel #isa @plasma_membrane @membrane	The cell-surface membrane is a membrane
+aqa-3.2.3-1.b	3.2.3-1	.rel #isa @organelle_membrane @membrane	Organelle membranes are membranes
+aqa-3.2.3-1.c	3.2.3-1	.rel #part @plasma_membrane @lipid_bilayer	The cell-surface membrane is a phospholipid bilayer
+aqa-3.2.3-1.d	3.2.3-1	.rel #part @organelle_membrane @lipid_bilayer	Organelle membranes are phospholipid bilayers
+aqa-3.2.3-1.e	3.2.3-1	.rel #part @membrane @lipid_bilayer	Every membrane is a phospholipid bilayer
+aqa-3.2.3-1.f	3.2.3-1	.rel #part @membrane @phospholipid	Every membrane has phospholipids
+aqa-3.2.3-1.g	3.2.3-1	.rel #part @membrane @protein	Every membrane has proteins
+aqa-3.2.3-3.a	3.2.3-3	.rel #isa @simple_diffusion @membrane_transport	Simple diffusion is a way across a membrane
+aqa-3.2.3-3.b	3.2.3-3	.notRel #in @simple_diffusion @atp	Simple diffusion uses no ATP
+aqa-3.2.3-3.c	3.2.3-3	.quant .some (.effect @bilayer_core .neg (.process @simple_diffusion))	The bilayer's hydrophobic interior limits what can diffuse through
+aqa-3.2.3-3.d	3.2.3-3	.rel #isa @facilitated_diffusion @membrane_transport	Facilitated diffusion is a way across a membrane
+aqa-3.2.3-3.e	3.2.3-3	.quant .some (.rel #hasp @facilitated_diffusion @channel_protein)	Facilitated diffusion can use channel proteins
+aqa-3.2.3-3.f	3.2.3-3	.quant .some (.rel #hasp @facilitated_diffusion @carrier_protein)	Facilitated diffusion can use carrier proteins
+aqa-3.2.3-3.g	3.2.3-3	.notRel #in @facilitated_diffusion @atp	Facilitated diffusion uses no ATP
+aqa-3.2.3-3.h	3.2.3-3	.rel #isa @osmosis @membrane_transport	Osmosis is a way across a membrane
+aqa-3.2.3-3.i	3.2.3-3	.rel #in @osmosis @water	Osmosis moves water
+aqa-3.2.3-3.j	3.2.3-3	.effect @wp_difference .pos (.process @osmosis)	A water potential difference drives osmosis
+aqa-3.2.3-3.k	3.2.3-3	.rel #isa @active_transport @membrane_transport	Active transport is a way across a membrane
+aqa-3.2.3-3.l	3.2.3-3	.rel #hasp @active_transport @carrier_protein	Active transport uses carrier proteins
+aqa-3.2.3-3.m	3.2.3-3	.rel #part @active_transport @atp_hydrolysis	Active transport uses ATP hydrolysis
+aqa-3.2.3-3.n	3.2.3-3	.rel #isa @na_glucose_cotransport @membrane_transport	Co-transport is a way across a membrane
+aqa-3.2.3-3.o	3.2.3-3	.rel #occurs @na_glucose_cotransport (@intestinal_epithelial_cell.inCtx { anatomy := @ileum, taxon := @mammalia })	Ileum epithelial cells of mammals take up glucose by co-transport
+aqa-3.2.3-3.p	3.2.3-3	.rel #in @na_glucose_cotransport @glucose	Co-transport here moves glucose
+aqa-3.2.3-3.q	3.2.3-3	.rel #in @na_glucose_cotransport @sodium	Co-transport here moves sodium ions
+aqa-3.2.3-4.a	3.2.3-4	.effect (@surface_area.inCtx { component := @membrane }) .pos (.phenotype @transport_rate)	More membrane surface area speeds transport
+aqa-3.2.3-4.b	3.2.3-4	.effect @channel_protein .pos (.phenotype @transport_rate)	More channel proteins speed transport
+aqa-3.2.3-4.c	3.2.3-4	.effect @carrier_protein .pos (.phenotype @transport_rate)	More carrier proteins speed transport
+aqa-3.2.3-4.d	3.2.3-4	.effect @microvillus .pos (.phenotype (@surface_area.inCtx { component := @plasma_membrane }))	Microvilli add membrane surface area
+aqa-3.2.3-4.e	3.2.3-4	.quant .some (.rel #part @plasma_membrane @microvillus)	Some cells are adapted with microvilli
+aqa-3.2.4-1.a	3.2.4-1	.rel #part @cell @antigen	Every cell has its own surface molecules
+aqa-3.2.4-1.b	3.2.4-1	.rel #loc (@antigen.refine #partof @cell) @cell_surface	They sit on the cell surface
+aqa-3.2.4-1.c	3.2.4-1	.quant .some (.rel #isa @antigen @protein)	Some of them are proteins
+aqa-3.2.4-1.d	3.2.4-1	.effect @antigen .pos (.process @immune_response)	The immune system responds to them
+aqa-3.2.4-1.e	3.2.4-1	.rel #part @pathogen @antigen	Pathogens carry antigens
+aqa-3.2.4-1.f	3.2.4-1	.quant .some (.rel #isa @toxin @antigen)	Toxins can be antigens
+aqa-3.2.4-1.g	3.2.4-1	.rel #part @malignant_cell @antigen	Abnormal body cells carry antigens
+aqa-3.2.4-1.h	3.2.4-1	.rel #part @foreign_cell @antigen	Cells from other people carry antigens
+aqa-3.2.4-1.i	3.2.4-1	.effect @pathogen .pos (.process @immune_response)	The immune system detects pathogens
+aqa-3.2.4-1.j	3.2.4-1	.effect @toxin .pos (.process @immune_response)	The immune system detects toxins
+aqa-3.2.4-1.k	3.2.4-1	.effect @malignant_cell .pos (.process @immune_response)	The immune system detects abnormal body cells
+aqa-3.2.4-1.l	3.2.4-1	.effect @foreign_cell .pos (.process @immune_response)	The immune system detects cells from other people
+aqa-3.2.4-1.m	3.2.4-1	.rel #part @immune_system @phagocyte	The immune system includes phagocytes
+aqa-3.2.4-1.n	3.2.4-1	.rel #char (@antigen.refine #partof @cell) @cell_type_specific	The surface molecules of a cell are specific to its cell type
+aqa-3.2.4-1.o	3.2.4-1	.rel #det (@antigen.refine #partof @cell) @cell_identity	The surface molecules identify the cell to the immune system
+aqa-3.2.4-3.a	3.2.4-3	.rel #cap @phagocyte @phagocytosis	Phagocytes engulf things
+aqa-3.2.4-3.b	3.2.4-3	.rel #in @phagocytosis @pathogen	Phagocytes engulf pathogens
+aqa-3.2.4-3.c	3.2.4-3	.rel #precedes @phagocytosis @phagolysosome_fusion	Lysosomes then join the engulfed pathogen
+aqa-3.2.4-3.d	3.2.4-3	.effect @lysozyme .neg (.amount (@pathogen.inCtx { cellType := @phagocyte }))	Lysozymes destroy the ingested pathogen
+aqa-3.2.4-3.e	3.2.4-3	.rel #part @phagocyte @lysozyme	Phagocytes have lysozymes
+aqa-3.2.4-6.a	3.2.4-6	.effect @helper_t .pos (.process (@cell_activation.inCtx { cellType := @cytotoxic_t }))	Helper T cells activate cytotoxic T cells
+aqa-3.2.4-6.b	3.2.4-6	.effect @helper_t .pos (.process (@cell_activation.inCtx { cellType := @b_cell }))	Helper T cells activate B cells
+aqa-3.2.4-6.c	3.2.4-6	.effect @helper_t .pos (.process (@cell_activation.inCtx { cellType := @phagocyte }))	Helper T cells activate phagocytes
+aqa-3.2.4-10.a	3.2.4-10	.rel #molint @antibody @antigen	Antibodies bind antigens
+aqa-3.2.4-10.b	3.2.4-10	.rel #part @ag_ab_complex @antibody	An antigen-antibody complex has antibody
+aqa-3.2.4-10.c	3.2.4-10	.rel #part @ag_ab_complex @antigen	An antigen-antibody complex has antigen
+aqa-3.2.4-10.d	3.2.4-10	.effect @ag_ab_complex .neg (.amount @antigen)	The complexes lead to the antigen being destroyed
+aqa-3.2.4-10.e	3.2.4-10	.effect @antibody .pos (.process (@agglutination.inCtx { taxon := @bacteria }))	Antibodies clump bacteria together
+aqa-3.2.4-10.f	3.2.4-10	.atLeast @antibody @antigen_binding_site 2	Each antibody has two or more binding sites
+aqa-3.2.4-10.g	3.2.4-10	.effect (@agglutination.inCtx { taxon := @bacteria }) .pos (.process @phagocytosis)	Clumped bacteria are engulfed by phagocytes
+aqa-3.2.4-10.h	3.2.4-10	.effect @ag_ab_complex .pos (.process @phagocytosis)	Antibodies bound to bacteria lead to their phagocytosis
+aqa-3.2.4-16.a	3.2.4-16	.rel #isa @monoclonal_antibody @antibody	A monoclonal antibody is an antibody
+aqa-3.2.4-16.b	3.2.4-16	.rel #role @monoclonal_antibody @diagnostic_agent	Monoclonal antibodies are used in medical diagnosis
+aqa-3.2.4-16.c	3.2.4-16	.rel #part @antibody_drug_conjugate @monoclonal_antibody	A drug can be joined to a monoclonal antibody
+aqa-3.2.4-16.d	3.2.4-16	.rel #part @antibody_drug_conjugate @drug	The joined molecule carries a drug
+aqa-3.2.4-16.e	3.2.4-16	.rel #cov @drug @monoclonal_antibody	The drug is bonded to the antibody
+aqa-3.2.4-16.f	3.2.4-16	.rel #molint @monoclonal_antibody (@antigen.refine #partof @target_cell)	The antibody binds an antigen on the chosen cell type
+aqa-3.2.4-16.g	3.2.4-16	.effect @antibody_drug_conjugate .pos (.amount (@drug.inCtx { cellType := @target_cell }))	The antibody carries the drug to the chosen cells

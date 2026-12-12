@@ -53,6 +53,11 @@ RELATIONS = {  # name -> Lean term; labels are RO's (`BioLean/RO.lean`)
     "mono": "⟨.ro, 20337, false⟩",  # has constituent monomer
     "cov": "⟨.ro, 20338, false⟩",  # covalently bound to
     "noncov": "⟨.ro, 20339, false⟩",  # non-covalently bound to
+    "partof": "Rel.partOf", "occurs": "Rel.occursIn", "during": "Rel.happensDuring",
+    "precedes": "Rel.precedes", "after": "Rel.precededBy", "surrounded": "Rel.surroundedBy",
+    "particip": "⟨.ro, 56, false⟩",  # participates in
+    "hasp": "⟨.ro, 57, false⟩",  # has participant
+    "regulates": "⟨.ro, 2211, false⟩",  # regulates
 }  # fmt: skip
 ENTITY_COLUMNS = ["alias", "kind", "curie", "label"]
 CLAIM_COLUMNS = ["id", "rows", "claim", "text"]

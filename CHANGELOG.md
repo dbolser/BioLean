@@ -2,6 +2,17 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-12 (G1.9a: AQA section 3.2 plain rows; Opus as writer)
+
+- **G1 is 20.3 percent: 61 of 301 AQA knowledge rows said whole** (12.6 before). 148 claims for the 21 plain rows
+  of section 3.2 (cells) state all 21 whole (Haiku judge; Opus as second judge 20, the same verdict on 36 of 37
+  rows). 20 rows are new; 3 more came from selector noise elsewhere. The 20 heading rows wait for required facts.
+- **Rule 5: Opus is good enough as the writer** for sections 3.3 to 3.8: 21 of 21 plain rows, 1.1 new local terms a
+  row (Fable on 3.1: 35 of 41, 3.4), 11 minutes to the judged result. 3.2's plain rows are easier than 3.1's (lists of
+  parts and steps), so this flatters the comparison. Context (`inCtx`, `refine`) stood in for most would-be local terms.
+- The one row Opus marks in part (3.2.1.3-5) is history of ideas; 3.2.2-11 still lacks its "because" (C12).
+  `docs/g1-judge.md`, "Section 3.2, plain rows".
+
 ## 2026-12-12 (G1.4: AQA section 3.1 written row by row)
 
 - **G1 is 12.6 percent: 38 of 301 AQA knowledge rows said whole** (0.3 before). 391 claims written in the existing
