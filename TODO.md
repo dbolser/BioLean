@@ -446,7 +446,7 @@ Any time:
 
 ## Done (last 7 days)
 
-- 2026-12-12 pull request PRNUM (G1.12d, Opus 5.5): a steadier selector. A row keeps its choice while its text is
+- 2026-12-12 pull request 80 (G1.12d, Opus 5.5): a steadier selector. A row keeps its choice while its text is
   unchanged; only a claim never offered to it triggers a call, and only such claims may join (also settles G1.12c).
   Replaying G1.9m from G1.11e's choices: 25 rows asked (G1.9m reselected 84, 59 of them only reordered), 2 changed
   (G1.9m: 45), both only by gaining claims. **G1 194 to 197 of 301**; 3.1 facts 62 to 65 of 73; Opus 3.6.4.1-2 whole
