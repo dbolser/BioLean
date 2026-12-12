@@ -1,6 +1,7 @@
 """The fact-writing trial (task G1.13a): prompts, inputs and the recorded results. No model is called."""
 from __future__ import annotations
 
+import collections
 import pathlib
 import sys
 
@@ -18,9 +19,18 @@ ROW = {"board": "AQA", "spec_id": "3.1.4.2-4", "topic": "3.1.4 Protein structure
 
 def test_prompts_carry_the_rules_and_no_pinned_facts() -> None:
     pinned = {f for v in facts_mod.load_facts().values() for _, f in v}
-    for prompt in (wf.WRITE_SYSTEM_PROMPT, wf.PRUNE_SYSTEM_PROMPT, wf.MERGE_SYSTEM_PROMPT):
-        assert f"Usually {wf.MAX_FACTS} or fewer" in prompt and "Atomic:" in prompt
-        assert not any(f in prompt for f in pinned)
+    for atomic in (False, True):
+        for prompt in (wf.write_prompt(atomic), wf.prune_prompt(atomic), wf.merge_prompt(atomic)):
+            assert (f"Usually {wf.MAX_FACTS} or fewer" in prompt and "Atomic:" in prompt) == atomic
+            assert (f"At most {wf.MAX_FACTS} facts" in prompt) != atomic
+            assert not any(f in prompt for f in pinned)
+
+
+def test_trial_files_record_their_prompt_version() -> None:
+    for p in sorted(TRIALS.glob("3.1-*.tsv")):
+        rows = wf.read_tsv(p)
+        if rows and "prompt_version" in rows[0]:
+            assert {r["prompt_version"][-2:] for r in rows} == {"v2" if "-atomic-" in p.name else "v1"}, p.name
 
 
 def test_examples_prompt_replaces_the_xylem_row() -> None:
@@ -54,6 +64,15 @@ RECORDED = [
     ("3.1-xfold-written-opus", "haiku", 88, 8, 60),
     ("3.1-xfold-pruned-opus", "haiku", 89, 9, 59),
     ("3.1-xfold-merged-opus", "haiku", 85, 8, 65),
+    # G1.13a2: atomic-fact prompts (v2), the merge route run twice; "haiku2" is a second Haiku pass on the same list
+    ("3.1-atomic-r1-written-sonnet", "haiku", 113, 16, 57),
+    ("3.1-atomic-r1-written-opus", "haiku", 120, 14, 56),
+    ("3.1-atomic-r1-merged-opus", "haiku", 123, 17, 58),
+    ("3.1-atomic-r1-merged-opus", "haiku2", 123, 17, 60),
+    ("3.1-atomic-r2-written-sonnet", "haiku", 112, 15, 59),
+    ("3.1-atomic-r2-written-opus", "haiku", 131, 19, 58),
+    ("3.1-atomic-r2-merged-opus", "haiku", 128, 19, 60),
+    ("3.1-atomic-r2-merged-opus", "haiku2", 128, 19, 59),
 ]
 
 
@@ -66,10 +85,35 @@ def test_recorded_trial_results(draft: str, judge: str, n_facts: int, most: int,
 def test_trial_files_are_well_formed() -> None:
     pinned = facts_mod.load_facts()
     for p in sorted(TRIALS.glob("3.1-*.tsv")):
-        if p.stem.endswith("-notes") or "-score-" in p.stem or "-reverse-" in p.stem:
+        if p.stem.endswith(("-notes", "-offrow", "-misses")) or "-score-" in p.stem or "-reverse-" in p.stem:
             continue
         draft = wf.load_draft(p)
         assert set(draft) == set(pinned), p.name  # the 12 rows of section 3.1, no more
         for rows in draft.values():
             assert [r["fact_id"] for r in rows] == [f"F{i}" for i in range(1, len(rows) + 1)], p.name
             assert all(r["fact"].strip() for r in rows)
+
+
+@pytest.mark.parametrize(("run", "rows_over", "reverse"), [(1, 8, (72, 123)), (2, 8, (72, 128))])
+def test_atomic_runs_fail_the_go_bar(run: int, rows_over: int, reverse: tuple[int, int]) -> None:
+    """G1.13a2's bar: 90 percent of the 73 pinned facts and no row over 1.5 times its pinned count.
+    Both runs miss both parts. Reverse: how many of the draft's facts the pinned list states."""
+    name = f"3.1-atomic-r{run}-merged-opus"
+    res = wf.summarise(TRIALS / f"{name}.tsv", TRIALS / f"{name}-score-haiku.tsv")
+    assert res["share"] < 0.9 and res["rows_over"] == rows_over
+    rev = wf.read_tsv(TRIALS / f"{name}-reverse-haiku.tsv")
+    assert (sum(int(r["stated"]) for r in rev), sum(int(r["pinned"]) for r in rev)) == reverse
+
+
+@pytest.mark.parametrize(("run", "off_row", "verdicts"), [
+    (1, (4, 0, 0), {"close-call": 12, "really-missing": 3}),
+    (2, (2, 1, 1), {"close-call": 10, "really-missing": 2, "judge-wrong": 1}),
+])  # fmt: skip
+def test_atomic_runs_read_by_hand(run: int, off_row: tuple[int, int, int], verdicts: dict[str, int]) -> None:
+    """Two readers labelled every merged fact (a strict one and a teacher); off_row is (strict,
+    teacher, both). A third reader checked each pinned fact the Haiku judge marked as missed."""
+    labels = wf.read_tsv(TRIALS / f"3.1-atomic-r{run}-merged-opus-offrow.tsv")
+    strict, teacher = ({i for i, r in enumerate(labels) if r[col] != "on-row"} for col in ("strict", "teacher"))
+    assert (len(strict), len(teacher), len(strict & teacher)) == off_row
+    misses = wf.read_tsv(TRIALS / f"3.1-atomic-r{run}-merged-opus-misses.tsv")
+    assert collections.Counter(r["verdict"] for r in misses) == verdicts
