@@ -46,7 +46,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
-
 ## Ready
 
 Seeded by S1 from `docs/plan-2026-12-goals.md` section 4, which has the order, what each task
