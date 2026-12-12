@@ -41,7 +41,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | id | goal | measure | now |
 |---|---|---|---|
 | G1 | Formalise 90 percent of A-level biology in Lean | share of AQA 7402 knowledge rows (`data/alevel/spec.tsv`) whose claims all compile and, read back in English, say the whole row. OCR A and 200 mark-scheme points are checks we do not tune to | 69.8 percent: 210 of 301 AQA knowledge rows said whole by their compiled claims read back in English; 50 in part, 10 not at all, 31 with no claim (`scripts/coverage/g1.py`, Haiku judge, each row the vote of 3 draws since G1.12f; the 6 rows whose draws split on whole take one Opus draw since G1.12h, `docs/g1-judge.md`). Every plain row of 3.2 to 3.8 is whole, and 40 of 41 of 3.1 (3.1.4.2-6, history of ideas, has no claim); 1,775 claims on 1,032 terms, 605 local, no claim has evidence yet. Of the 91 rows not whole, 90 are topic headings: 84 in 3.2 to 3.8 wait for required facts (G1.13b to h, Dan's call), 6 are 3.1's pinned rows (66 of 73 facts stated). Before G1.4: 0.3 percent |
-| G2 | Capture 90 percent of human immunology, with evidence, in a formal model | the lowest of five shares, each stated in Lean with a paper: immune cells (CL, 576), processes (GO, 662), genes (GO annotation, 1,364), reactions (Reactome, 1,917), inborn errors (IUIS, 559); lists in `data/immunology/` | 19.4 percent, set by cells: cells 112 of 576 (19.4; 93 without mouse evidence), processes 258 of 662 (39.0), genes 1,364 of 1,364 (by construction), reactions 1,894 of 1,917 (98.8; 505 in full), inborn errors 466 of 559 (83.4). PRs 29 to 35, 39, 43, 48, 49, 51, 52, 54, 55, 57, 66, 71, 72, 78, 83, 84, 86 and G2.16d |
+| G2 | Capture 90 percent of human immunology, with evidence, in a formal model | the lowest of five shares, each stated in Lean with a paper: immune cells (CL, 576), processes (GO, 662), genes (GO annotation, 1,364), reactions (Reactome, 1,917), inborn errors (IUIS, 559); lists in `data/immunology/` | 19.3 percent, set by cells: cells 111 of 576 (19.3; 92 without mouse evidence), processes 258 of 662 (39.0), genes 1,364 of 1,364 (by construction), reactions 1,894 of 1,917 (98.8; 505 in full), inborn errors 466 of 559 (83.4). PRs 29 to 35, 39, 43, 48, 49, 51, 52, 54, 55, 57, 66, 71, 72, 78, 83, 84, 86 and G2.16d |
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 0 of 100 small. Parkinson's lowest share 15.3 percent (symptoms, 19 of 124; 15 before G3.13c, G3.13d joined none; ceiling 83 while the checklist keeps 41 non-Parkinson's signs of atypical subtypes); steps 15.8, treatments 62.1, genes 73.3 percent. Rheumatoid arthritis (second model, DisMech skeleton): lowest 9.7 percent (genes, 7 of 72); symptoms 10 of 45 (22.2) after G3.10d, treatments 30 of 55 (54.5); steps 4 of 16 (25.0). Small: 21 have checklists (13 complete, G3.12b), none a model yet |
 
 ## In progress
@@ -122,16 +122,16 @@ Days 1 to 3:
   data show the step?
 - **G2.9i Three remaining ambiguous rows** (from G2.9g and G2.13c). POLR3A and SH2B3 fit no available candidate
   by inheritance. TRAF3 awaits the OMIM override decision under Blocked on Dan.
-- **G2.16e The 21 cells G2.16d left out** (bulk; from G2.16d). Still out: 18 lack a lineage quote (8 nothing else:
+- **G2.16e The 22 cells G2.16d left out** (bulk; from G2.16d). Still out: 19 lack a lineage quote (9 nothing else:
   mature eosinophil, B cell, CD4-positive helper T cell, CD8-positive alpha-beta T cell, mature NK T cell, precursor B
-  cell, activated CD4-positive alpha-beta T cell, leukocyte), 13 a marker quote, 4 a function quote (`import_cl.py`
-  prints them). Reviews (`PUB_TYPE:review`, 48 papers) closed 6 of 24 is_a statements; Opus called 19 of Haiku's 38 sound quotes
+  cell, activated CD4-positive alpha-beta T cell, leukocyte, regulatory T cell), 13 a marker quote, 4 a function quote (`import_cl.py`
+  prints them). Reviews (`PUB_TYPE:review`, 48 papers) closed 5 of 24 is_a statements; Opus called 19 of Haiku's 38 sound quotes
   partial, mostly subset lists ("T cells are divided into CD4 and CD8"). Next: (1) the same review round on the 13
   marker statements (`cell_quotes.py reviews` takes is_a only; add marker), which with lineage would close CD4-positive
   alpha-beta T cell, mature T cell and others; (2) the 3 double-positive thymocyte subsets and Gr1-high myeloid
-  suppressor cell found few reviews: they wait on Dan's stand-in question (Blocked). Up to 21 cells.
-- **G2.7 note from G2.16b and G2.16d:** sample the 50 stated quotes in `data/immunology/cell_quotes.tsv` (52 less 2
-  other species). 19 are about mouse cells, 21 name no species; several state the cell's lineage only through a list of
+  suppressor cell found few reviews: they wait on Dan's stand-in question (Blocked). Up to 22 cells.
+- **G2.7 note from G2.16b and G2.16d:** sample the 49 stated quotes in `data/immunology/cell_quotes.tsv` (51 less 2
+  other species). 19 are about mouse cells, 20 name no species; several state the cell's lineage only through a list of
   subsets ("divided into DN1 to DN4", "T cells are divided into alpha-beta or gamma-delta"). G2.16d's
   cytotoxic T cell quote (PMID 42953139) says "CD8 T cells", not alpha-beta, and names no species though marked human.
 - **G2.17h Papers for the functions of the 12 cells HuBMAP gave their first marker** (step out first; from G2.17g).
@@ -400,7 +400,7 @@ Any time:
   alpha-beta T cell, ...). Their own CL definitions cite only textbooks, GO curators or web pages. The paper of an is_a parent's definition
   would cover 5 of them, a child's 10, either 14 (share 69 to up to 83 of 576). Recommendation: no. A child's paper
   defines the child, and a parent's paper does not mention the cell, so neither says the statement. Try checked
-  quotes first (G2.16b). G2.16b (PR 84) closed 6 of the 33 such cells with checked quotes, G2.16d 6 more with reviews; 21 remain (G2.16e).
+  quotes first (G2.16b). G2.16b (PR 84) closed 6 of the 33 such cells with checked quotes, G2.16d 5 more with reviews; 22 remain (G2.16e).
 
 - **Do functions inherited down is_a count for the cells share (from G2.14)?** In CL's reading ("every cell of the
   type is capable of"), `capable_of` passes down is_a, and all 173 cells that have a definition paper and a marker
@@ -490,11 +490,11 @@ Any time:
 ## Done (last 7 days)
 
 - 2026-12-12 pull request 95 (G2.16d, Opus 5.5): reviews state the lineage primary papers assume. **Cells share 106
-  to 112 of 576 (19.4 percent; 89 to 93 without mouse evidence); G2 moves with it.** `link_evidence.py` links files
+  to 111 of 576 (19.3 percent; 89 to 92 without mouse evidence); G2 moves with it.** `link_evidence.py` links files
   take a `query_filter` (here `PUB_TYPE:review`); 24 is_a statements, 1,058 reviews read, Haiku 38 sound of 240, Opus
-  kept 17 on 8 statements, review rejected 2 (leukocyte, CD19-positive B cell); 15 count (9 no species, 5 human, 1 pig
-  left out). The 6: follicular dendritic cell, monocyte, neutrophil, alpha-beta T cell, CD8-positive alpha-beta
-  cytotoxic T cell, regulatory T cell.
+  kept 17 on 8 statements, review rejected 3 (leukocyte, CD19-positive B cell, regulatory T cell: a CD25+CD4+ subset); 14 count (8 no species,
+  5 human, 1 pig left out). The 5: follicular dendritic cell, monocyte, neutrophil, alpha-beta T cell, CD8-positive
+  alpha-beta cytotoxic T cell.
 
 - 2026-12-12 pull request 94 (G3.10d, Opus 5.5): rheumatoid arthritis symptom search finished. **Symptoms 3 to 10 of 45
   (6.7 to 22.2 percent), steps 3 to 4 of 16; RA's lowest share 6.7 to 9.7 percent (genes now).** Joined: arthritis,

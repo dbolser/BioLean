@@ -81,7 +81,7 @@ CL:0000810	CD4-positive, alpha-beta thymocyte	3	2	0	0	0	0	0	0	0	0	0	0	0
 CL:0000811	CD8-positive, alpha-beta thymocyte	3	2	0	0	0	0	0	0	0	0	0	0	0	
 CL:0000813	memory T cell	1	0	0	3	0	1	0	0	2	0	0	0	0	
 CL:0000814	mature NK T cell	2	1	2	2	9	0	0	0	1	0	0	1	0	
-CL:0000815	regulatory T cell	1	0	1	2	0	4	0	0	0	9	1	0	0	
+CL:0000815	regulatory T cell	1	0	1	2	0	4	0	0	0	9	0	0	0	
 CL:0000816	immature B cell	2	3	0	0	0	0	0	0	0	9	0	0	0	20081059|20839338
 CL:0000817	precursor B cell	1	2	0	1	0	13	0	0	0	7	0	0	0	
 CL:0000818	transitional stage B cell	2	4	0	0	0	0	0	3	0	37	0	0	0	12810111|22343568
