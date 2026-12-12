@@ -2,6 +2,19 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-12 (G1.9b, AQA section 3.3 plain rows)
+
+- **G1 33.9 to 37.2 percent (102 to 112 of 301 AQA knowledge rows).** All 5 plain rows of section 3.3 (organisms
+  exchange substances) are said whole by Haiku and by Opus; 91 claims, all compiled. The other 21 of 3.3's 26 knowledge
+  rows are headings (G1.13c).
+- **The gain of 10:** 5 plain rows, 2 heading rows of 3.3, 4 rows elsewhere moved by the selector rerun, less
+  3.1.5.1-1. Facts stated in 3.1: 59 to 62 of 73.
+- **Bare claims are universal, a third time.** One Opus reviewer found 25 claims false for some member ("every large
+  organism has a lower ratio than every small one", "starch hydrolysis is part of digestion", "every dipeptidase is in
+  the gut membrane"); fixed by "in most cases" / "in some cases" or by narrowing to mammals. 3 declined.
+- **A paraphrase can be the error.** Haiku marked the digestion row in part because our paraphrase put "attached to
+  membranes" where it could govern all three peptidases; AQA says only dipeptidases. Fixing the paraphrase (not the
+  claims) made it whole for both judges. `docs/g1-judge.md`, "Section 3.3, plain rows".
 ## 2026-12-12 (G1.11b: Kimball claims to Lean)
 
 - **152 of Kimball's 1,944 `now` and `with_context` claims compile** (112 and 40), in
@@ -179,7 +192,6 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
   versus dopaminergic neuron loss). No link skips the search.
 - Exact endpoint comparison leaves 58 pending links in the Program 12 DisMech snapshot and
   59 in the current skeleton, where the board had estimated 56. See `docs/g3-joins.md`.
->>>>>>> origin/main
 
 ## 2026-12-12 (G2.9g: the inborn errors with no disease)
 

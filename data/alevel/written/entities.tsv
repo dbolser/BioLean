@@ -489,3 +489,55 @@ genetically_uniform	phenotype	BLN:genetically_uniform	genetically uniform
 ecosystem	anatomy	ENVO:01001110	ecosystem
 mrna_transcription	process	BLN:mrna_transcription	transcription of a protein-coding gene
 diversity_measure	phenotype	BLN:diversity_measure	measure of genetic diversity
+body_size	phenotype	BLN:body_size	size of the organism
+sa_v_ratio	phenotype	BLN:sa_v_ratio	ratio of surface area to volume
+exchange_per_volume	phenotype	BLN:exchange_per_volume	rate of exchange per unit of body volume
+flattened	phenotype	PATO:0002254	flattened
+large_organism	taxon	BLN:large_organism	large multicellular organism
+small_organism	taxon	BLN:small_organism	very small or single-celled organism
+exchange_surface	anatomy	BLN:exchange_surface	specialised exchange surface
+transport_system	anatomy	BLN:transport_system	mass transport system
+mass_transport	process	BLN:mass_transport	mass transport of substances around the body
+diffusion_distance	phenotype	BLN:diffusion_distance	diffusion distance between the exchange surface and the cells
+digestion	process	GO:0007586	digestion
+intestinal_absorption	process	GO:0050892	intestinal absorption
+small_molecule	chemical	BLN:small_molecule	small molecule
+carbohydrate_digestion	process	BLN:carbohydrate_digestion	digestion of carbohydrates
+lipid_digestion	process	GO:0044241	lipid digestion
+protein_digestion	process	GO:0044256	protein digestion
+amylase	protein	BLN:amylase	amylase
+disaccharidase	protein	BLN:disaccharidase	disaccharidase
+lipase	protein	BLN:lipase	lipase
+endopeptidase	protein	BLN:endopeptidase	endopeptidase
+exopeptidase	protein	BLN:exopeptidase	exopeptidase
+dipeptidase	protein	BLN:dipeptidase	dipeptidase
+starch_hydrolysis	process	BLN:starch_hydrolysis	hydrolysis of starch
+disaccharide_hydrolysis	process	BLN:disaccharide_hydrolysis	hydrolysis of a disaccharide
+lipid_hydrolysis	process	BLN:lipid_hydrolysis	hydrolysis of a triglyceride
+internal_hydrolysis	process	BLN:internal_hydrolysis	hydrolysis of a peptide bond inside a polypeptide
+terminal_hydrolysis	process	BLN:terminal_hydrolysis	hydrolysis of a peptide bond at the end of a polypeptide
+dipeptide_hydrolysis	process	BLN:dipeptide_hydrolysis	hydrolysis of a dipeptide
+internal_peptide_bond	chemical	BLN:internal_peptide_bond	peptide bond inside a polypeptide chain
+terminal_peptide_bond	chemical	BLN:terminal_peptide_bond	peptide bond at either end of a polypeptide chain
+peptide	chemical	CHEBI:16670	peptide
+monoglyceride	chemical	CHEBI:17408	monoacylglycerol
+bile_salt	chemical	CHEBI:22868	bile salt
+emulsification	process	BLN:emulsification	emulsification of lipids
+emulsion_droplet	chemical	BLN:emulsion_droplet	small lipid droplet of an emulsion
+lipid_surface	phenotype	BLN:lipid_surface	surface area of lipid open to lipase
+globin	chemical	CHEBI:5386	globin
+adult_hb	chemical	BLN:adult_hb	adult haemoglobin
+fetal_hb	chemical	BLN:fetal_hb	fetal haemoglobin
+quaternary_structure	phenotype	BLN:quaternary_structure	quaternary structure of a protein
+metazoa	taxon	NCBITaxon:33208	Metazoa
+vertebrata	taxon	NCBITaxon:7742	Vertebrata
+annelida	taxon	NCBITaxon:6340	Annelida
+fabaceae	taxon	NCBITaxon:3803	Fabaceae
+o2_affinity	phenotype	BLN:o2_affinity	affinity of haemoglobin for oxygen
+o2_loading	process	BLN:o2_loading	loading of oxygen onto haemoglobin
+o2_unloading	process	BLN:o2_unloading	unloading of oxygen from haemoglobin
+low_po2	phenotype	BLN:low_po2	low partial pressure of oxygen
+low_o2_animal	taxon	BLN:low_o2_animal	animal of an oxygen-poor habitat
+active_animal	taxon	BLN:active_animal	animal with a high metabolic rate
+high_o2_animal	taxon	BLN:high_o2_animal	animal of an oxygen-rich habitat
+inactive_animal	taxon	BLN:inactive_animal	animal with a low metabolic rate
