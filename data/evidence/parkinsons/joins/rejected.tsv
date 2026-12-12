@@ -1,0 +1,2 @@
+link	pmid	reason	by
+G-LRRK2	43133572	The quote says the G2019S mutation 'alters autophagic vesicle dynamics and maturation'; it does not say autophagy is lowered, and the checker's own reason infers the direction from the surrounding text.	Codex review of pull request 42

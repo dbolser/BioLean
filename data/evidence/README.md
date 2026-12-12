@@ -21,6 +21,8 @@ statement each one's sound quotes go into.
 | `parkinsons/search` | the whole search (Sonnet searcher, Haiku checker) on L4, L8a, L8c; Europe PMC relevance and most-cited orders | v2 |
 | `parkinsons/search-relevance` | first whole search, relevance order only | v1 |
 | `parkinsons/dismech` | the checker alone (Haiku) on DisMech's own 61 quotes for all 69 skeleton links (G3.11, `scripts/evidence/dismech_quotes.py`); `report.json` counts links at the bar | v2 |
+| `parkinsons/joins` | the whole search (Sonnet searcher, Haiku checker) on the gene and treatment links of `parkinsons_join_links.json` (G3.8, `docs/g3-joins.md`) | v2 |
 
-The sound quotes of `parkinsons/search` are rendered in `BioLean/Stress/Parkinsons/Searched.lean`.
+The sound quotes of `parkinsons/search` are rendered in `BioLean/Stress/Parkinsons/Searched.lean`, those of
+`parkinsons/joins` in `BioLean/Stress/Parkinsons/JoinStatements.lean`.
 Results: `docs/programs/12-disease-pathophysiology.md`, section 16.
