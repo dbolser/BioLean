@@ -153,12 +153,14 @@ Days 6 to 10:
 - **G2.7 Does the cited paper say it?** (bulk, deep; after G2.3, G2.6). 100 rows per source, two
   checkers; a source below 80 percent does not count as evidence.
 
-- **G3.7 Parkinson's: the other 56 links** (bulk; after G3.4, G3.6). Three batches: a, b, c. Start each link's
+- **G3.7 Parkinson's: the other 59 links** (bulk; after G3.4, G3.6). Three batches: a, b, c. Start each link's
   reading from the papers DisMech cites (`data/evidence/parkinsons/dismech/quotes.tsv`: 57 of 61 snippets are in
   their paper, but only 3 say the link): extract a stricter quote from those papers before searching Europe PMC.
   One link (reactive astrogliosis raises oxidative stress) already has 1 sound paper.
+  A matching PMID-cited SIGNOR edge needs only the quote check. G3.14 found zero, so search all 59 pending links
+  (the earlier estimate was 56; see `docs/g3-joins.md`).
   Models (G3.6): `run --searcher-model haiku --checker-model haiku --link-workers 5`, then Opus re-checks the
-  quotes marked sound (`check --checker-model opus`); about $2 search and $4 re-check for 56 links.
+  quotes marked sound (`check --checker-model opus`); about $2 search and $4 re-check for the batch.
 - **G3.8b Parkinson's: the last genes and treatments** (bulk; G3.8 merged, ready). Genes 11 of 15, treatments 18 of
   29. One paper short: LRRK2, FBXO7, VPS13C, MAPT, ropinirole, biperiden. No sound quote: istradefylline,
   trihexyphenidyl, benztropine. Not searched: atropine, ethopropazine, methixene, orphenadrine, procyclidine.

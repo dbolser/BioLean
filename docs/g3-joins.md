@@ -204,3 +204,42 @@ Rerun (cached, so free):
     uv run python scripts/coverage/g3.py --disease parkinsons
 
 Model replies and Europe PMC responses are cached, so a rerun costs nothing and gives the same marks.
+
+## G3.14 Parkinson's pathway in SIGNOR
+
+The [SIGNOR-PD pathway API](https://signor.uniroma2.it/getPathwayData.php?pathway=SIGNOR-PD&relations=only)
+returned 35 signed, PMID-cited records on 2026-12-12. **None of the pending G3.7 links has a
+PMID-cited SIGNOR edge with both model endpoints in the right direction.** There are zero agreeing
+and zero opposing signs. The Europe PMC search and quote check still apply to the whole batch.
+
+The original estimate of 56 subtracted 12 Program 12 links from 68 DisMech links. Only 10 of
+the 12 have the same ordered endpoints in the pinned Program 12 DisMech file. Program 12's
+mitochondria-to-vesicle-trafficking link has no counterpart there, and its
+vesicle-trafficking-to-autophagy link uses a broader agent than DisMech's LRRK2 GTPase domain
+dysregulation. This leaves 58 exact pending links in the old skeleton. The current skeleton in
+[`data/diseases/skeletons.tsv`](../data/diseases/skeletons.tsv) has 69 links because DisMech
+split aggregation-to-dysphagia at pharyngeal peripheral nerve pathology. Its
+[evidence list](../data/evidence/parkinsons/dismech/links.json) therefore leaves 59 pending links
+by the same rule. SIGNOR gives zero matches in either set.
+
+SIGNOR supplies UniProt proteins, SIGNOR phenotypes and SIGNOR stimuli on these edges. The
+download has no ChEBI entities or SIGNOR complex endpoints. The mapper keys on the database
+and accession together. Proteins named in a step's annotations establish a connection to
+the step, but a change in a protein's activity or quantity can differ from a change in the step.
+For instance, LRRK2 regulating AKT1 does not say what LRRK2 GTPase domain dysregulation does to
+the autophagy–lysosome pathway. ER stress maps by identity, but the SIGNOR edge into it starts
+at SNCA protein and there is no corresponding DisMech pair.
+
+The [TSV](../data/evidence/parkinsons/signor.tsv) preserves the two related records and their PMIDs
+for inspection. The source data are [SIGNOR 4.0, CC BY 4.0](https://signor.uniroma2.it/documentation/).
+Both SIGNOR effects are positive toward their own targets, with sign agreement unassessable for the
+model links.
+
+| DisMech link | SIGNOR edge | PMID |
+|---|---|---|
+| Oxidative stress → alpha-synuclein aggregation | ROS raises SNCA quantity. Accumulation of protein and aggregation are distinct outcomes. | [16000336](https://pubmed.ncbi.nlm.nih.gov/16000336/) |
+| Alpha-synuclein aggregation → dopaminergic neuron loss | Lewy body formation up-regulates generic apoptosis. The target lacks dopaminergic neuron specificity. | [20479780](https://pubmed.ncbi.nlm.nih.gov/20479780/) |
+
+Run `uv run python scripts/diseases/signor_parkinsons.py` to download and compare.
+For a saved API response, add `--input PATH`. The input used here had SHA-256
+`8f45c22ad026113f5cd159c06859be33997c2c10c1c9e89909528eb2fede1cd5`.
