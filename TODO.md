@@ -42,13 +42,12 @@ Each goal needs a measure that a script can compute. The measures below are prop
 |---|---|---|---|
 | G1 | Formalise 90 percent of A-level biology in Lean | share of AQA 7402 knowledge rows (`data/alevel/spec.tsv`) whose claims all compile and, read back in English, say the whole row. OCR A and 200 mark-scheme points are checks we do not tune to | 69.8 percent: 210 of 301 AQA knowledge rows said whole by their compiled claims read back in English; 50 in part, 10 not at all, 31 with no claim (`scripts/coverage/g1.py`, Haiku judge, each row the vote of 3 draws since G1.12f; the 6 rows whose draws split on whole take one Opus draw since G1.12h, `docs/g1-judge.md`). Every plain row of 3.2 to 3.8 is whole, and 40 of 41 of 3.1 (3.1.4.2-6, history of ideas, has no claim); 1,775 claims on 1,032 terms, 605 local, no claim has evidence yet. Of the 91 rows not whole, 90 are topic headings: 84 in 3.2 to 3.8 wait for required facts (G1.13b to h, Dan's call), 6 are 3.1's pinned rows (66 of 73 facts stated). Before G1.4: 0.3 percent |
 | G2 | Capture 90 percent of human immunology, with evidence, in a formal model | the lowest of five shares, each stated in Lean with a paper: immune cells (CL, 576), processes (GO, 662), genes (GO annotation, 1,364), reactions (Reactome, 1,917), inborn errors (IUIS, 559); lists in `data/immunology/` | 18.4 percent, set by cells: cells 106 of 576 (18.4; 89 without mouse evidence), processes 258 of 662 (39.0), genes 1,364 of 1,364 (by construction), reactions 1,894 of 1,917 (98.8; 505 in full), inborn errors 466 of 559 (83.4). PRs 29 to 35, 39, 43, 48, 49, 51, 52, 54, 55, 57, 66, 71, 72, 78, 83, 84 and 86 |
-| G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 0 of 100 small. Parkinson's lowest share 15.3 percent (symptoms, 19 of 124; 15 before G3.13c, G3.13d joined none; ceiling 83 while the checklist keeps 41 non-Parkinson's signs of atypical subtypes); steps 15.8, treatments 62.1, genes 73.3 percent. Rheumatoid arthritis (second model, DisMech skeleton): lowest 6.7 percent (symptoms, 3 of 45); genes 7 of 72 (9.7), treatments 30 of 55 (54.5) after G3.8c; steps 3 of 16 (18.8). Small: 21 have checklists (13 complete, G3.12b), none a model yet |
+| G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 0 of 100 small. Parkinson's lowest share 15.3 percent (symptoms, 19 of 124; 15 before G3.13c, G3.13d joined none; ceiling 83 while the checklist keeps 41 non-Parkinson's signs of atypical subtypes); steps 15.8, treatments 62.1, genes 73.3 percent. Rheumatoid arthritis (second model, DisMech skeleton): lowest 9.7 percent (genes, 7 of 72); symptoms 10 of 45 (22.2) after G3.10d, treatments 30 of 55 (54.5); steps 4 of 16 (25.0). Small: 21 have checklists (13 complete, G3.12b), none a model yet |
 
 ## In progress
 
 - G3.12d first small disease models (aHUS, sickle cell, hemophilia A): Opus, delegated thread, 2026-12-12 20:07 UTC. PR 93 open; sent back 21:55 to rebase and triage 5 CodeRabbit findings.
 - G2.16d the 27 cells G2.16b left out (reviews first): Opus, delegated thread, 2026-12-12 20:37 UTC; stopped 21:32 on the Claude 5-hour limit, resumed 21:55.
-- G3.10d RA symptom search (small batches, Opus recheck): Opus, delegated thread, 2026-12-12 20:37 UTC; stopped 21:31 on the Claude 5-hour limit, resumed 21:55.
 - G3.10c sign RA's 12 DisMech links and search their quotes: Opus, delegated thread, 2026-12-12 21:21 UTC; stopped 21:36 on the Claude 5-hour limit, resumed 21:55.
 
 ## Ready
@@ -252,7 +251,8 @@ Days 6 to 10:
   narrowest step (`chembl_target_steps.tsv`) as a start: for RA it was "cytokine production" by `regulates` for 33 of
   34 drugs, and the target said more (`docs/g3-joins.md`, "G3.8c"). Haiku for every role, extraction in batches of 2
   calls; most of the wall clock is Europe PMC (fetching 62 links took about 20 minutes).
-- **G3.8d Rheumatoid arthritis: the last treatments and genes** (bulk; from G3.8c). One paper short: oxaprozin,
+- **G3.8d Rheumatoid arthritis: the last treatments and genes** (bulk; from G3.8c; genes are RA's lowest share since
+  G3.10d). One paper short: oxaprozin,
   ibuprofen, piroxicam, aceclofenac, methylprednisolone hemisuccinate, hydrocortisone, IL6R, PADI2; no sound quote: 9
   NSAIDs, triamcinolone acetonide, cortisone acetate, prednisone, methylprednisolone, penicillamine, ETS1, STAT4, REL.
   (1) Rerun the short ones at `--max-papers 48` (cached papers are free; commands in `docs/g3-joins.md`, "G3.8c").
@@ -304,15 +304,14 @@ Days 10 to 14:
   it; G1.9d moved the context onto the filler instead. Parse it, or make `emit_written.py` reject it with a clear error.
 - **G2.10 Open immunology chapters as a check** (bulk; after G2.3, G2.8).
 - **G3.9 Ten inborn errors of immunity end to end** (bulk; after G3.6; G2.9 merged). Cost per disease.
-- **G3.10d Rheumatoid arthritis: finish the symptom search** (bulk; from G3.10b). 24 links are written
-  (`data/evidence/rheumatoid_arthritis_symptom_links.json`); 12 were searched, 3 joined. Next: (1) rerun extraction
-  for the 9 searched but unjoined with batches of 1 or 2 calls (`model_calls split --size 2`; the 4-call Sonnet
-  batches probably skimmed: 2.6 quotes a link against Parkinson's 5.5), then `--max-papers 48`; arthritis and
-  vasculitis are one paper short. (2) Run the 12 unrun links (joint stiffness, weight loss, fever, ESR,
-  polyarthritis, synovitis, erosions, tenosynovitis, osteolysis, joint mobility, nodule, neutrophil count). Rerun
-  commands: `docs/g3-joins.md`, "G3.10b". Allow 25 minutes for Europe PMC per 12 links.
+- **G3.10f Rheumatoid arthritis: the 7 symptoms one paper short** (bulk, small; from G3.10d). Abnormal joint
+  morphology, raised CRP, raised ESR, synovitis, limitation of joint mobility, subcutaneous nodule (all at 48 papers),
+  and joint swelling has none. The 9 G3.10b links still search with Sonnet's queries: let Opus write new ones
+  (`--searcher-model opus --keep-earlier`, a new query set means new papers) and try review-aimed queries. CRP's and
+  ESR's quotes say IL-6 drives the acute-phase response: a link from JAK/STAT (step 8) to ESR, as for CRP, may fit the
+  papers better than cytokine production. Commands: `docs/g3-joins.md`, "G3.10d". Up to 7 symptoms.
 - **G3.10e Rheumatoid arthritis: the 11 symptoms that need no step link** (deep, small; from G3.10b). 8 Felty
-  infections (recurrent infections, pneumonia, sinusitis, ...) follow from the low neutrophil count: write
+  infections (recurrent infections, pneumonia, sinusitis, ...) follow from the low neutrophil count (joined since G3.10d): write
   symptom-to-symptom links *neutropenia raises infection* chained on the B cell link, as G3.13 chains motor signs.
   3 are a step or the disease itself (autoimmunity is step 1, abnormal TNF secretion is step 2, the term "Rheumatoid
   arthritis"): decide whether a mapping row may count them (`g3.py` counts a symptom only at the end of a derivation).
@@ -488,6 +487,13 @@ Any time:
 
 ## Done (last 7 days)
 
+- 2026-12-12 pull request PRNUM (G3.10d, Opus 5.5): rheumatoid arthritis symptom search finished. **Symptoms 3 to 10 of 45
+  (6.7 to 22.2 percent), steps 3 to 4 of 16; RA's lowest share 6.7 to 9.7 percent (genes now).** Joined: arthritis,
+  vasculitis, fever, weight loss, joint stiffness, low neutrophil count, osteolysis (synovial hyperplasia). Opus
+  rereading G3.10b's 24 papers in batches of 2 added only 13 quotes to Sonnet's 18 (2 sound); reading to 48 papers found
+  most of the rest. Haiku checked; Opus rechecked all 40
+  Haiku-sound quotes and kept 35 (all 10 of G3.10b's). 7 links one paper short, 8 with none. `link_evidence.py` gains
+  `--extractor-model`, `--keep-earlier` and quote-level rejections. `docs/g3-joins.md`, "G3.10d".
 - 2026-12-12 pull request 92 (G1.12l, Opus 5.5): the T and B cell responses, written. **G1 207 to 210 of 301 (68.8 to
   69.8 percent).** 52 claims (9 local terms, 14 ontology terms) plus 7 earlier claims tagged; no new construct.
   3.2.4-4 T cells (Haiku not at all, Opus in part), 3.2.4-7 B cells (in part for both) and 3.2.4-5 antigen-presenting

@@ -2,6 +2,15 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-12 (G3.10d: rheumatoid arthritis, the symptom search finished)
+
+- **Symptoms 3 to 10 of 45 (6.7 to 22.2 percent), steps 3 to 4 of 16; RA's lowest share 6.7 to 9.7 percent (genes
+  now).** Joined: arthritis, vasculitis, fever, weight loss, joint stiffness, low neutrophil count, osteolysis (synovial
+  hyperplasia, a new step). Opus rereading G3.10b's 24 papers in batches of 2 added only 13
+  quotes to Sonnet's 18 (2 sound): the skimming G3.10b feared was small. The gain came from reading to 48 papers. Opus kept 35 of Haiku's 40 sound quotes (all 10 of
+  G3.10b's). 7 links are one paper short at 48 papers; 8 have no sound quote. `link_evidence.py` gains
+  `--extractor-model`, `--keep-earlier` and quote-level rejections. `docs/g3-joins.md`, "G3.10d".
+
 ## 2026-12-12 (G1.12l: the T and B cell responses, written)
 
 - **G1 207 to 210 of 301 (68.8 to 69.8 percent).** 52 claims state what Opus found missing on the two immune heading

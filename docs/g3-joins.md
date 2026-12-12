@@ -599,6 +599,66 @@ Rerun (cached, so free):
     scripts/dev/lake.sh build BioLean.Lib.Diseases.RheumatoidArthritis.SymptomJoins
     uv run python scripts/coverage/g3.py --disease rheumatoid_arthritis
 
+## G3.10d: rheumatoid arthritis, the symptom search finished
+
+**Route.** All through the pending route, answered by subagents (no `claude` CLI, no Sonnet): Opus 5.5 read the papers
+for quotes (batches of 2 calls) and wrote the queries for the new links, Haiku 5.5 checked (batches of 4), Opus 5.5
+rechecked every quote Haiku marked sound (`data/evidence/rheumatoid_arthritis/symptoms-opus/`), G3.10b's 10 included.
+Opus's turn-downs are in `symptoms/rejected.tsv`, now one row per quote (a new optional `quote` column), so a paper with
+another kept quote keeps it.
+
+- **The 9 searched but unjoined links:** the Sonnet queries (and so the papers) were kept; Opus reread the same 24
+  papers and 24 more (`--extractor-model opus --keep-earlier --max-papers 48`, both new in `link_evidence.py`; Sonnet's
+  18 quotes on these links were kept and checked again from the cache). Opus added 49 quotes: 13 on the same 24
+  papers (2 sound) and 36 on papers 25 to 48. So G3.10b's guess that the 4-call Sonnet batches skimmed explains little;
+  reading further is what found the new papers.
+- **The 12 unrun links:** Opus queries and extraction at 24 papers; the 10 still short read to 48.
+
+| | before (G3.10b, G3.8c) | after |
+|---|---|---|
+| symptoms at the 2-paper bar | 3 of 45 (6.7 percent) | **10 of 45 (22.2 percent)** |
+| genes | 7 of 72 (9.7) | 7 of 72 (9.7) |
+| treatments | 30 of 55 (54.5) | 30 of 55 (54.5) |
+| steps on a derivation to a symptom | 3 of 16 (18.8) | **4 of 16 (25.0)** |
+| rheumatoid arthritis's lowest share | 6.7 percent (symptoms) | **9.7 percent (genes)** |
+
+- **Joined (7 new):** arthritis (cytokines, 4 papers), vasculitis (B and plasma cells, 4: immune complexes of RF and
+  other autoantibodies), fever (3), weight loss (2), joint stiffness (2: the morning cytokine surge), low neutrophil count
+  (B and plasma cells, 3: anti-neutrophil and anti-G-CSF antibodies), osteolysis (synovial hyperplasia, 2: pannus
+  erodes bone). Osteolysis covers step 6, synovial hyperplasia.
+- **One paper short (7):** abnormal joint morphology, raised CRP, raised ESR, synovitis, limitation of joint mobility,
+  subcutaneous nodule; all read 48 papers. **No sound quote (8):** joint swelling, swan neck deformity, fatigue,
+  lymphadenopathy, arthralgia (23 quotes, all associations or treatment effects), polyarticular arthritis, erosions of
+  the interphalangeal joints, digital flexor tenosynovitis. The last two had almost no causal literature in Europe PMC.
+- **Opus kept 35 of Haiku's 40 sound quotes** (all 10 of G3.10b's). Turned down: IL-1 "inflammation" with no joint
+  named (2), "inflammatory responses" in arthritis models (1), a drug-induced lung nodule for a subcutaneous nodule (1),
+  granulocyte destruction without naming neutropenia (1).
+- **Cautions.** 25 of the 35 kept quotes are from papers dated 2026 and 25 are reviews. Several state the cytokine to
+  symptom step outside RA (fever from tumour necrosis, weight loss in cancer cachexia, IL-1 fever in mice, CRP in liver
+  fibrosis); the neutropenia quotes are about Felty syndrome and autoimmune neutropenia; one vasculitis quote is about
+  lupus-type immune complexes in general. No person has checked the marks.
+- **Cost:** 160 Opus extraction calls, 12 query calls, 130 Haiku checks, 40 Opus rechecks, all by subagents (about 4.5
+  million subagent tokens); Europe PMC took about 11 minutes per 9 links for papers 25 to 48.
+
+Rerun (cached, so free):
+
+    L=data/evidence/rheumatoid_arthritis_symptom_links.json; D=data/evidence/rheumatoid_arthritis/symptoms
+    COMMON="--links $L --out $D --checker-model haiku --rejected $D/rejected.tsv --pending FILE \
+        --lean BioLean/Lib/Diseases/RheumatoidArthritis/SymptomStatements.lean"
+    # G3.10b's 12 links: the command above under "G3.10b", then the 9 unjoined reread:
+    uv run python scripts/evidence/link_evidence.py run $COMMON --searcher-model sonnet --extractor-model opus \
+        --keep-earlier --max-papers 48 --ids S-jointSwelling,S-arthritis,S-jointDeformity,S-swanNeck,S-fatigue,S-vasculitis,S-lymphadenopathy,S-arthralgia,S-crp
+    # the 12 new links at 24 papers, then the 10 short ones at 48:
+    uv run python scripts/evidence/link_evidence.py run $COMMON --searcher-model opus \
+        --ids S-jointStiffness,S-weightLoss,S-fever,S-esr,S-polyarthritis,S-synovitis,S-ipErosions,S-tenosynovitis,S-osteolysis,S-limitedMobility,S-nodule,S-neutropenia
+    uv run python scripts/evidence/link_evidence.py run $COMMON --searcher-model opus --keep-earlier --max-papers 48 \
+        --ids S-jointStiffness,S-esr,S-polyarthritis,S-synovitis,S-ipErosions,S-tenosynovitis,S-osteolysis,S-limitedMobility,S-nodule,S-neutropenia
+    # Opus recheck of every Haiku-sound quote; its turn-downs go to $D/rejected.tsv (one row per quote)
+    uv run python scripts/evidence/link_evidence.py check --links $L --quotes $D-opus/haiku-sound.tsv --out $D-opus --checker-model opus
+    uv run python scripts/diseases/render_joins.py $L BioLean/Lib/Diseases/RheumatoidArthritis/SymptomStatements.lean \
+        BioLean/Lib/Diseases/RheumatoidArthritis/SymptomJoins.lean
+    uv run python scripts/coverage/g3.py --disease rheumatoid_arthritis
+
 ## G3.8c: rheumatoid arthritis, genes and treatments
 
 **Step out (rule 4).** ChEMBL's mechanism of action gives drug to target for 50 of the 55 checklist drugs, and G3.12
