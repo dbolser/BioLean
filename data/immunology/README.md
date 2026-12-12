@@ -79,6 +79,35 @@ if anything differs. Anatomy labels come from UBERON v2026-06-23 (`uberon-basic.
 - **One paper:** 2,556 of the 2,856 statements (89.5 percent) cite a single paper; 108 of the 258 stated processes and
   857 of the 1,364 gene products rest on one paper. Task C2 (one record must not establish a claim) moves these.
 
+## Inborn errors of immunity in Lean (task G2.9)
+
+`scripts/immunology/import_iei.py` turns each of the 559 IUIS rows into a Lean `Row` (`BioLean/Lib/Immune/IEI*.lean`,
+in the default build) of gene, OMIM disease, broken step and immune symptom, and writes `iei_stated.tsv` (one line per
+row: match, steps, symptoms, distinct papers, stated) and `iei_pmid_years.tsv` (589 papers, PubMed year). `--check`
+regenerates offline. Sources, all pinned by sha256 in the script:
+
+- **Rows:** the IUIS table. It cites no paper per row and gives no symptoms per disease (its HPO columns are one term
+  per IUIS table), so the cause `gene is causal germline mutation in disease` cites the IUIS paper (PMID 41608114).
+- **Gene symbols:** HGNC monthly archive 2026-12-01 (approved, then a unique previous symbol, then a unique alias; 13
+  IUIS symbols renamed, e.g. TNFRSF6 to FAS; 2 IUIS typos unresolved, NCKAPIL and PSEN). The NCBI Gene id names the
+  gene; HGNC's UniProt ids find its GO gene products.
+- **Disease:** OMIM, through HPO v2026-12-09 `genes_to_disease.txt` (Mendelian links to diseases HPO annotates). The
+  IUIS OMIM column is mostly the gene's MIM number, so each row is matched: `omim` (an IUIS OMIM id is a disease of
+  this gene or of no gene) 130, `gene` (one disease) 234, `inheritance` (one of several shares the IUIS inheritance)
+  38, `name` (one shares most name words) 20; unmatched: `ambiguous` 51, `conflict` (the one disease has another
+  inheritance, e.g. C1R and Ehlers-Danlos) 13, `none` 73.
+- **Symptom:** HPO `phenotype.hpoa` annotations of the disease under Abnormality of the immune system (HP:0002715),
+  manual evidence (PCS, TAS) with a PMID: `disease has phenotype term`, 2,834 statements on 340 diseases. Left out, of
+  the 413 matched diseases' immune annotations: automatic (IEA) 342, OMIM-only references 208.
+- **Step:** reused, not redefined: the row's `steps` are `BioLean.Immune.GO.gene_UniProtKB_...statements`, the gene's
+  experimental GO immune annotations from task G2.3. A step is "a GO immune process this gene acts in", not the one
+  step the disease breaks.
+
+**Inborn-errors share: 174 of 559 (31.1 percent)** have a step and an immune symptom, each with a paper (checked by
+the kernel, `IEI.with_paper`). Beside it: 262 rows with a step (297 without: 280 whose gene has no experimental
+immune GO annotation, 2 unresolved symbols, 15 with no single gene); 348 with a symptom (137 rows have no OMIM
+disease; 74 have one with no immune HPO annotation citing a paper). 100 of the 174 rest their symptoms on one paper.
+
 ## A sixth list: signals between cells
 
 Checked 2026-12-11. No source says which cell sends a signal and which cell answers; every source is
