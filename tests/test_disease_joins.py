@@ -120,3 +120,27 @@ def test_rheumatoid_arthritis_symptom_links_name_checklist_symptoms_and_model_en
         agent, _, _, target = CLAIM.match(k["lean"]["claim"]).groups()
         assert agent.startswith("s_") and f"def {agent} :" in src, k["id"]
         assert f'def {target} : Entity .phenotype := ⟨"{k["item_id"]}"' in src, k["id"]
+
+
+def test_rheumatoid_arthritis_treatment_links_name_checklist_drugs_and_model_entities() -> None:
+    """G3.8c: every RA treatment link is one checklist drug (and gene link one checklist gene), with a CHEMBL.COMPOUND entity, on a step or symptom."""
+    links = json.loads((REPO_ROOT / "data/evidence/rheumatoid_arthritis_join_links.json").read_text(encoding="utf-8"))["links"]
+    genes = [k for k in links if k["checklist"] == "genes"]
+    links = [k for k in links if k["checklist"] == "treatments"]
+    with (REPO_ROOT / "data/diseases/checklists/rheumatoid_arthritis/genes.tsv").open(encoding="utf-8") as f:
+        assert {k["item_id"] for k in genes} <= {r["hgnc_id"] for r in csv.DictReader(f, delimiter="\t")}
+    with (REPO_ROOT / "data/diseases/checklists/rheumatoid_arthritis/treatments.tsv").open(encoding="utf-8") as f:
+        ids = {r["parent_molecule_chembl_id"] for r in csv.DictReader(f, delimiter="\t")}
+    assert len({k["item_id"] for k in links}) == len(links) and {k["item_id"] for k in links} <= ids
+    assert len({k["lean"]["name"] for k in links}) == len(links)
+    lean = REPO_ROOT / "BioLean/Lib/Diseases"
+    src = (lean / "RheumatoidArthritis.lean").read_text(encoding="utf-8")
+    src += (lean / "RheumatoidArthritis/SymptomEntities.lean").read_text(encoding="utf-8")
+    ents = (lean / "RheumatoidArthritis/JoinEntities.lean").read_text(encoding="utf-8")
+    for k in links:
+        agent, sign, _, target = CLAIM.match(k["lean"]["claim"]).groups()
+        assert sign == "neg" and f'def {agent} : Entity .chemical := ⟨"CHEMBL.COMPOUND:{k["item_id"]}"' in ents, k["id"]
+        assert f"def {target} :" in src, k["id"]
+    for k in genes:
+        agent, _, _, target = CLAIM.match(k["lean"]["claim"]).groups()
+        assert f'def {agent} : Entity .gene := ⟨"{k["item_id"]}"' in src and f"def {target} :" in src, k["id"]

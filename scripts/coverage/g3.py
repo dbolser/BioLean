@@ -1236,8 +1236,9 @@ def evaluate_disease(
             covered_tx: list[str] = []
             mapped_uncov_tx: list[str] = []
             for cid, mname in sorted(unique_tx.items()):
+                # A drug entity carries its ChEMBL id as `CHEMBL.COMPOUND:<id>` (G3.8), so no mapping row is needed.
                 ent_names = _resolve_item_entities(
-                    "treatments", cid, [cid], mappings, model
+                    "treatments", cid, [cid, f"CHEMBL.COMPOUND:{cid}"], mappings, model
                 )
                 if not ent_names:
                     continue

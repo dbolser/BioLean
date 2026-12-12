@@ -598,3 +598,86 @@ Rerun (cached, so free):
         BioLean/Lib/Diseases/RheumatoidArthritis/SymptomStatements.lean BioLean/Lib/Diseases/RheumatoidArthritis/SymptomJoins.lean
     scripts/dev/lake.sh build BioLean.Lib.Diseases.RheumatoidArthritis.SymptomJoins
     uv run python scripts/coverage/g3.py --disease rheumatoid_arthritis
+
+## G3.8c: rheumatoid arthritis, genes and treatments
+
+**Step out (rule 4).** ChEMBL's mechanism of action gives drug to target for 50 of the 55 checklist drugs, and G3.12
+(`chembl_target_steps.tsv`) gives 34 of them a candidate step. DisMech names a gene on a step for 9 checklist genes
+(PTPN22, CTLA4 on the autoimmune response; STAT4, IL6R, TYK2 on JAK/STAT signalling; TNFAIP3, REL on NF-kB activation;
+PADI4 on NET formation; PADI2 on mucosal origins). Open Targets gives gene to disease only. None gives a quote, so the
+quotes come from the G3.5 search, as for Parkinson's.
+
+**The links** (`data/evidence/rheumatoid_arthritis_join_links.json`; drug entities in
+`BioLean/Lib/Diseases/RheumatoidArthritis/JoinEntities.lean`, each with its `CHEMBL.COMPOUND` id, which `g3.py` now
+matches without a mapping row). The narrowest G3.12 step is "inflammatory cytokine production" (GO:0001816, 22
+proteins) for 33 of the 34 joined drugs, reached mostly by `regulates`: a candidate, not a mechanism. Where the
+ChEMBL target says more, the link follows the target:
+
+| class (ChEMBL action and target) | drugs | step or symptom | sign |
+|---|---|---|---|
+| TNF-alpha inhibitors, IL-6 receptor antagonists, IL-1 receptor antagonist, JAK inhibitors | 12 | step 8 (Lean process: cytokine-mediated signalling, GO:0019221; DisMech names it JAK/STAT) | lowers |
+| glucocorticoid receptor agonists; hydroxychloroquine (TLR7, TLR9); methotrexate; sulfasalazine; auranofin | 14 | step 2, inflammatory cytokine production | lowers |
+| abatacept (CD80, CD86), cyclosporine (cyclophilin), leflunomide (DHODH), azathioprine | 4 | step 1, autoimmune response (T-cell activation, lymphocyte proliferation) | lowers |
+| rituximab (CD20) | 1 | step 11, B cell and plasma cell responses | lowers |
+| cyclooxygenase inhibitors (NSAIDs) | 18 | arthralgia (a symptom; no step is prostaglandin synthesis) | lowers |
+| penicillamine (copper chelator) | 1 | rheumatoid factor positivity (a symptom) | lowers |
+
+Step 8 is cut from G3.12's join as broad (GO:0019221 has more than 1 percent of proteins), which is why the cytokine
+blockers' narrowest G3.12 step is step 2; TNF signalling is not JAK/STAT, but the step's Lean process covers it.
+**Not linked (5):** esomeprazole and famotidine (stomach protection in combined NSAID products), isopropyl alcohol,
+trientine and prasterone: label rows with no RA mechanism (G3.10), so the treatments ceiling is 50 of 55 (91 percent).
+
+**Genes (12 links):** the 9 DisMech genes on their DisMech step, plus BACH2 and ETS1 (restrain effector and Th17 T
+cells: step 1) and IRF4 (plasma cell differentiation: step 11), the other checklist genes already in the skeleton.
+Sign by G3.8's convention (the gene's normal product). The other 60 checklist genes are association signals with no
+entity in the model yet.
+
+**Search (2026-12-12): all 62 links**, pending route, Haiku 5.5 subagents for every role: queries (batches of 10),
+extraction (batches of 2 calls, as G3.10b advised: no skimming), checker (batches of 4). 12 papers per link, then 24
+for the 14 links one paper short. 302 quotes, all found word for word in their paper; Haiku marked 142 sound. This
+agent (Opus 5.5) read every sound quote and rejected 3 (`data/evidence/rheumatoid_arthritis/joins/rejected.tsv`):
+two IL6R quotes about tocilizumab, not the gene, and one oxaprozin quote about a rat tablet test. 139 kept; 126 in
+Lean (one per paper per link) on 46 statements. No person has checked the marks.
+
+| | before | after |
+|---|---|---|
+| treatments at the 2-paper bar | 0 of 55 | **30 of 55 (54.5 percent)** |
+| genes at the 2-paper bar | 0 of 72 | **7 of 72 (9.7 percent)** |
+| symptoms | 3 of 45 | 3 of 45 (6.7 percent) |
+| steps | 3 of 16 | 3 of 16 (18.8 percent) |
+| rheumatoid arthritis's lowest share | 0 (genes, treatments) | **6.7 percent (symptoms)** |
+
+- **Treatments joined (30):** all 12 cytokine blockers (5 TNF inhibitors, tocilizumab, sarilumab, anakinra, 4 JAK
+  inhibitors); rituximab; abatacept, cyclosporine, leflunomide, azathioprine; methotrexate, hydroxychloroquine,
+  sulfasalazine, auranofin; prednisolone, dexamethasone, dexamethasone phosphate, methylprednisolone acetate; and 5 of
+  the 18 NSAIDs on arthralgia (nabumetone, fenoprofen, etodolac, celecoxib, naproxen).
+- **One paper short (6):** oxaprozin, ibuprofen, piroxicam, aceclofenac, methylprednisolone hemisuccinate,
+  hydrocortisone. **No sound quote (14):** tolmetin, diclofenac, sulindac, meclofenamic acid, ketoprofen, meloxicam,
+  indomethacin, valdecoxib, diflunisal, triamcinolone acetonide, cortisone acetate, prednisone, methylprednisolone,
+  penicillamine.
+- **NSAIDs are the hard class.** The papers Europe PMC ranks first are pharmacology, formulation and side-effect
+  studies; few abstracts say the drug relieves joint pain. One RA pain meta-analysis (PMID 41108024) gives sound quotes
+  *against*: ibuprofen and ketoprofen "showed little to no improvement in pain scores". Glucocorticoids by their parent
+  name (prednisone, methylprednisolone) found no quote that names them and a cytokine; their esters fared better.
+- **Genes joined (7):** PTPN22, CTLA4, BACH2 (autoimmune response); TYK2 (cytokine signalling); TNFAIP3 (NF-kB
+  activation); PADI4 (NET formation); IRF4 (B and plasma cells). **One paper short:** IL6R (both rejected quotes were
+  about tocilizumab), PADI2. **None:** ETS1, STAT4, REL.
+- **Steps and symptoms do not move.** A treatment's statement alone joins it, and the gene statements are `lit`: RA's
+  DisMech step-to-step links still have no statement (G3.10c), so nothing chains a gene through to a symptom.
+- **Cautions.** 70 of the 139 sound quotes are from papers dated 2026 and 55 are from reviews, as for Parkinson's.
+  Many mechanism quotes come from other diseases (hydroxychloroquine in a pig virus, auranofin in fatty liver,
+  sulfasalazine in placenta): they state the drug's action, not its action in RA synovium.
+
+Rerun (cached, so free; the 14 short links read 24 papers, the rest 12):
+
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/rheumatoid_arthritis_join_links.json \
+        --out data/evidence/rheumatoid_arthritis/joins --searcher-model haiku --checker-model haiku --max-papers 12 \
+        --rejected data/evidence/rheumatoid_arthritis/joins/rejected.tsv --pending FILE \
+        --lean BioLean/Lib/Diseases/RheumatoidArthritis/JoinStatements.lean [--ids SHORT_IDS --max-papers 24]
+    uv run python scripts/diseases/render_joins.py data/evidence/rheumatoid_arthritis_join_links.json \
+        BioLean/Lib/Diseases/RheumatoidArthritis/JoinStatements.lean BioLean/Lib/Diseases/RheumatoidArthritis/Joins.lean
+    uv run python scripts/coverage/g3.py --disease rheumatoid_arthritis
+
+Run `--ids` with the 14 short links (T-aceclofenac, T-anakinra, T-celecoxib, T-golimumab, T-hydrocortisone,
+T-ketoprofen, T-methylprednisoloneAcetate, T-methylprednisoloneHemisuccinate, T-naproxen, T-oxaprozin, T-piroxicam,
+G-IL6R, G-PADI2, G-TYK2) separately at `--max-papers 24`; a whole-file run at 24 would read 12 new papers for every link.

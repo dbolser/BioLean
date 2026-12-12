@@ -2,6 +2,19 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-12 (G3.8c: rheumatoid arthritis genes and treatments)
+
+- **Rheumatoid arthritis treatments 0 to 30 of 55 (54.5 percent), genes 0 to 7 of 72 (9.7 percent); its lowest share
+  0 to 6.7 percent (now symptoms, 3 of 45).** 62 links (50 drugs, 12 genes), searched entirely by Haiku subagents
+  through the pending route; 139 sound quotes kept of 142 (3 rejected in review), 126 in Lean on 46 statements.
+- **ChEMBL's target beats G3.12's narrowest step for RA.** 33 of the 34 G3.12-joined drugs have "inflammatory cytokine
+  production" as their narrowest step, mostly by `regulates`, while TNF, IL-6 receptor, IL-1 receptor and JAK blockers
+  act on cytokine signalling (step 8, cut from G3.12 as broad), and abatacept, rituximab and the antimetabolites act on
+  T cells, B cells and lymphocyte proliferation. The links follow the target; the G3.12 step was a starting point.
+- **NSAIDs are the hard class** (5 of 18): top-ranked papers are pharmacology, formulation and safety studies, and an
+  RA pain meta-analysis gives sound quotes against ibuprofen and ketoprofen. 5 checklist rows (esomeprazole,
+  famotidine, isopropyl alcohol, trientine, prasterone) have no RA mechanism: treatments ceiling 50 of 55.
+- `g3.py` now matches a drug entity by `CHEMBL.COMPOUND:<id>`, so a disease needs no mapping row per drug.
 ## 2026-12-12 (G2.16b: checked quotes for the cells whose definition cites no paper)
 
 - **Cells share: 100 to 106 of 576 (18.4 percent); without mouse evidence 87 to 89** (on top of G2.17d and G2.17i). G2's headline moves with it. The 6 cells: dendritic cell, gamma-delta T cell (both on quotes about
@@ -111,6 +124,7 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
 - **Voting moved Haiku slightly away from Opus** (the same verdict on 246 of 269 rows, 249 before). Majority voting
   steadies a judge; it does not make it agree with a stronger one.
 - The cache key gained a draw index (`biolean/model_calls.py`); draw 0 keeps every earlier answer.
+
 
 ## 2026-12-12 (G1.12d: a steadier selector)
 

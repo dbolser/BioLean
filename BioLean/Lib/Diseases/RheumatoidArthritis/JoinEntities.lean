@@ -1,0 +1,66 @@
+import BioLean
+import BioLean.Lib.Diseases.RheumatoidArthritis.SymptomEntities
+
+/-!
+# Entities for joining rheumatoid arthritis's checklist treatments to its model (task G3.8c)
+
+One chemical entity per checklist drug with a link in `data/evidence/rheumatoid_arthritis_join_links.json`,
+carrying its ChEMBL compound id (`data/diseases/checklists/rheumatoid_arthritis/treatments.tsv`). The coverage
+script finds a treatment by that id. Steps and symptoms come from `RheumatoidArthritis.lean` and
+`SymptomEntities.lean`.
+-/
+
+namespace BioLean.Diseases.RheumatoidArthritis
+
+def tolmetin : Entity .chemical := ⟨"CHEMBL.COMPOUND:CHEMBL1020", "tolmetin"⟩
+def nabumetone : Entity .chemical := ⟨"CHEMBL.COMPOUND:CHEMBL1070", "nabumetone"⟩
+def oxaprozin : Entity .chemical := ⟨"CHEMBL.COMPOUND:CHEMBL1071", "oxaprozin"⟩
+def celecoxib : Entity .chemical := ⟨"CHEMBL.COMPOUND:CHEMBL118", "celecoxib"⟩
+def diclofenac : Entity .chemical := ⟨"CHEMBL.COMPOUND:CHEMBL139", "diclofenac"⟩
+def fenoprofen : Entity .chemical := ⟨"CHEMBL.COMPOUND:CHEMBL1297", "fenoprofen"⟩
+def naproxen : Entity .chemical := ⟨"CHEMBL.COMPOUND:CHEMBL154", "naproxen"⟩
+def sulindac : Entity .chemical := ⟨"CHEMBL.COMPOUND:CHEMBL15770", "sulindac"⟩
+def meclofenamicAcid : Entity .chemical := ⟨"CHEMBL.COMPOUND:CHEMBL509", "meclofenamic acid"⟩
+def ibuprofen : Entity .chemical := ⟨"CHEMBL.COMPOUND:CHEMBL521", "ibuprofen"⟩
+def piroxicam : Entity .chemical := ⟨"CHEMBL.COMPOUND:CHEMBL527", "piroxicam"⟩
+def ketoprofen : Entity .chemical := ⟨"CHEMBL.COMPOUND:CHEMBL571", "ketoprofen"⟩
+def meloxicam : Entity .chemical := ⟨"CHEMBL.COMPOUND:CHEMBL599", "meloxicam"⟩
+def indomethacin : Entity .chemical := ⟨"CHEMBL.COMPOUND:CHEMBL6", "indomethacin"⟩
+def etodolac : Entity .chemical := ⟨"CHEMBL.COMPOUND:CHEMBL622", "etodolac"⟩
+def valdecoxib : Entity .chemical := ⟨"CHEMBL.COMPOUND:CHEMBL865", "valdecoxib"⟩
+def diflunisal : Entity .chemical := ⟨"CHEMBL.COMPOUND:CHEMBL898", "diflunisal"⟩
+def aceclofenac : Entity .chemical := ⟨"CHEMBL.COMPOUND:CHEMBL93645", "aceclofenac"⟩
+def methylprednisoloneHemisuccinate : Entity .chemical := ⟨"CHEMBL.COMPOUND:CHEMBL1201265", "methylprednisolone hemisuccinate"⟩
+def dexamethasonePhosphoricAcid : Entity .chemical := ⟨"CHEMBL.COMPOUND:CHEMBL1201302", "dexamethasone phosphoric acid"⟩
+def prednisolone : Entity .chemical := ⟨"CHEMBL.COMPOUND:CHEMBL131", "prednisolone"⟩
+def methylprednisoloneAcetate : Entity .chemical := ⟨"CHEMBL.COMPOUND:CHEMBL1364144", "methylprednisolone acetate"⟩
+def triamcinoloneAcetonide : Entity .chemical := ⟨"CHEMBL.COMPOUND:CHEMBL1504", "triamcinolone acetonide"⟩
+def cortisoneAcetate : Entity .chemical := ⟨"CHEMBL.COMPOUND:CHEMBL1650", "cortisone acetate"⟩
+def dexamethasone : Entity .chemical := ⟨"CHEMBL.COMPOUND:CHEMBL384467", "dexamethasone"⟩
+def hydrocortisone : Entity .chemical := ⟨"CHEMBL.COMPOUND:CHEMBL389621", "hydrocortisone"⟩
+def prednisone : Entity .chemical := ⟨"CHEMBL.COMPOUND:CHEMBL635", "prednisone"⟩
+def methylprednisolone : Entity .chemical := ⟨"CHEMBL.COMPOUND:CHEMBL650", "methylprednisolone"⟩
+def etanercept : Entity .chemical := ⟨"CHEMBL.COMPOUND:CHEMBL1201572", "etanercept"⟩
+def adalimumab : Entity .chemical := ⟨"CHEMBL.COMPOUND:CHEMBL1201580", "adalimumab"⟩
+def infliximab : Entity .chemical := ⟨"CHEMBL.COMPOUND:CHEMBL1201581", "infliximab"⟩
+def certolizumabPegol : Entity .chemical := ⟨"CHEMBL.COMPOUND:CHEMBL1201831", "certolizumab pegol"⟩
+def golimumab : Entity .chemical := ⟨"CHEMBL.COMPOUND:CHEMBL1201833", "golimumab"⟩
+def tocilizumab : Entity .chemical := ⟨"CHEMBL.COMPOUND:CHEMBL1237022", "tocilizumab"⟩
+def sarilumab : Entity .chemical := ⟨"CHEMBL.COMPOUND:CHEMBL2108730", "sarilumab"⟩
+def anakinra : Entity .chemical := ⟨"CHEMBL.COMPOUND:CHEMBL1201570", "anakinra"⟩
+def baricitinib : Entity .chemical := ⟨"CHEMBL.COMPOUND:CHEMBL2105759", "baricitinib"⟩
+def tofacitinib : Entity .chemical := ⟨"CHEMBL.COMPOUND:CHEMBL221959", "tofacitinib"⟩
+def filgotinib : Entity .chemical := ⟨"CHEMBL.COMPOUND:CHEMBL3301607", "filgotinib"⟩
+def upadacitinib : Entity .chemical := ⟨"CHEMBL.COMPOUND:CHEMBL3622821", "upadacitinib"⟩
+def hydroxychloroquine : Entity .chemical := ⟨"CHEMBL.COMPOUND:CHEMBL1535", "hydroxychloroquine"⟩
+def methotrexate : Entity .chemical := ⟨"CHEMBL.COMPOUND:CHEMBL34259", "methotrexate"⟩
+def sulfasalazine : Entity .chemical := ⟨"CHEMBL.COMPOUND:CHEMBL421", "sulfasalazine"⟩
+def auranofin : Entity .chemical := ⟨"CHEMBL.COMPOUND:CHEMBL1366", "auranofin"⟩
+def abatacept : Entity .chemical := ⟨"CHEMBL.COMPOUND:CHEMBL1201823", "abatacept"⟩
+def leflunomide : Entity .chemical := ⟨"CHEMBL.COMPOUND:CHEMBL960", "leflunomide"⟩
+def azathioprine : Entity .chemical := ⟨"CHEMBL.COMPOUND:CHEMBL1542", "azathioprine"⟩
+def cyclosporine : Entity .chemical := ⟨"CHEMBL.COMPOUND:CHEMBL160", "cyclosporine"⟩
+def rituximab : Entity .chemical := ⟨"CHEMBL.COMPOUND:CHEMBL1201576", "rituximab"⟩
+def penicillamine : Entity .chemical := ⟨"CHEMBL.COMPOUND:CHEMBL1430", "penicillamine"⟩
+
+end BioLean.Diseases.RheumatoidArthritis
