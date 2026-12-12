@@ -19,6 +19,14 @@ Sources (rule 4: imported, not hand-written):
                            inheritance annotations)
               modes        the IUIS row merges several inheritances (AD|AR), and each has exactly one candidate of
                            that inheritance alone: one disease per inheritance, all kept (task G2.9d)
+              subtable     (task G2.9g) of those, exactly one has the IUIS subtable's own HPO term (the `hpo`
+                           column, past Abnormality of the immune system), or a term under it, in HPO (any
+                           evidence): it agrees with 12 of the 14 earlier Orphanet and model picks it replaces, and is
+                           more specific for RAC2 and RFX5. A pick another row of the gene shares is dropped (IKZF2;
+                           TRAF3's herpes simplex encephalitis row, whose disease IUIS's OMIM column gives its
+                           haploinsufficiency row)
+              modes        (task G2.9g, after the subtable) as `modes`, among the candidates sharing the most words
+                           with the IUIS name: CLCN7's AD|AR osteopetrosis, not its AD hypopigmentation disease
               ambiguous    several, and neither picks one: no disease, so no symptoms
               none         no OMIM disease for the gene (or no single gene)
             A row left ambiguous, conflict or none is then matched through Orphanet (task G2.9c; Orphadata release
@@ -43,6 +51,14 @@ Sources (rule 4: imported, not hand-written):
                            `modes`, among those with an immune phenotype in HPO (any evidence). Many IUIS rows of
                            Table 6 are such susceptibilities (TLR3, UNC93B1, CD46, IL18BP).
                            A pick another row of the gene shares is dropped, as for Orphanet.
+              mondo        (task G2.9g, last) a row with no disease yet takes MONDO's gene links instead of HPO's
+                           (MONDO release v2026-12-01, `has material basis in germline mutation in` an HGNC gene):
+                           the OMIM diseases equivalent to those MONDO diseases (xref MONDO:equivalentTo) with an
+                           immune phenotype in HPO (any evidence), by the same rules from `gene` to `modes`, for a gene HPO's genes_to_disease.txt
+                           links to no OMIM disease (PSMB10). A pick another row of the gene shares is dropped.
+                           Most new IUIS genes (ATG4A, CRACR2A, ERN1, GINS4, IRAK1) have no MONDO disease either; the
+                           MONDO diseases with no OMIM or Orphanet equivalent (TNFSF13, SH2B3, POLR3A) have no HPO
+                           annotations, so no symptoms. Orphadata had no release newer than 2026-06-23 on 2026-12-12.
             The `orphanet` column of iei_stated.tsv records the Orphanet disorders of every row (for a row matched
             to OMIM, the gene's disorders that map exactly or narrower to its OMIM diseases), for symptoms (G2.9d).
   symptom   HPO annotations (phenotype.hpoa) of that disease: phenotype terms under Abnormality of the immune system
@@ -71,7 +87,7 @@ A row is stated with a paper when it has a step and a symptom, each with a PMID;
 Usage: uv run python scripts/immunology/import_iei.py [--check]
   --check   regenerate in memory and fail if the committed files differ; offline, it stops if a download is not cached.
 """
-import argparse, collections, csv, gzip, io, pathlib, re, sys, types
+import argparse, collections, csv, functools, gzip, io, pathlib, re, sys, types
 import xml.etree.ElementTree as ET
 
 ROOT = pathlib.Path(__file__).parents[2]
@@ -105,6 +121,9 @@ PINS = {
     'orpha_immune': (ORPHA_BASE + 'en_product3_195.xml', 'c3d1a40af2ddd9943f19e7c5dc00389c8f1eb3932805f8729e2f05210ed23c24'),
     # product 4, phenotypes (HPO terms, frequency, and the disorder's source papers), for symptoms (G2.9d)
     'orpha_pheno': (ORPHA_BASE + 'en_product4.xml', '4f44e8a61201399911aa1ba44a293c0ccaa5ce11272c47d40862255cb72f6b32'),
+    # MONDO, for its gene links (G2.9g)
+    'mondo': ('https://github.com/monarch-initiative/mondo/releases/download/v2026-12-01/mondo.obo',
+              '925a531c463303ea2c00e00ba9c9b36a9651ffcea288134f0bc5c40ee50d65b9'),
     'hgnc': ('https://storage.googleapis.com/public-download-files/hgnc/archive/archive/monthly/tsv/'
              'hgnc_complete_set_2026-12-01.tsv', '93072525b78fe9af096a1ce20faf94aaa2f82344ee45bf690bd7111cf8937d6f'),
     # the G2.3 sources (data/immunology/manifest.json; UBERON as import_go.py pins it), for the other GO steps
@@ -124,8 +143,8 @@ ORPHA_ECO = 'ECO:0000304'  # Orphanet's annotation set, curated from the disorde
 ORPHA_RELEASE = '2026-06-23'
 HPO_INHERITANCE = {'HP:0000006': 'AD', 'HP:0000007': 'AR', 'HP:0001419': 'XL', 'HP:0001423': 'XL',
                    'HP:0001417': 'XL'}
-MATCHES = ('omim', 'gene', 'name', 'immune', 'inheritance', 'modes', 'orphanet', 'model', 'susceptibility', 'ambiguous',
-           'conflict', 'none')
+MATCHES = ('omim', 'gene', 'name', 'immune', 'inheritance', 'modes', 'subtable', 'orphanet', 'model', 'susceptibility',
+           'mondo', 'ambiguous', 'conflict', 'none')
 ORPHA_INHERITANCE = {'Autosomal dominant': 'AD', 'Autosomal recessive': 'AR', 'X-linked recessive': 'XL',
                      'X-linked dominant': 'XL'}
 # words that do not tell one disease of a gene from another
@@ -142,20 +161,22 @@ def tsv(path):
 
 def immune_terms(hp_path):
     """HPO terms under Abnormality of the immune system by is_a, those a symptom may be (with MARROW_ROOT's), their
-    labels, and {alt id: primary id}."""
+    labels, {alt id: primary id}, and `below(t)`: t and the terms under it."""
     kids, labels, alt = collections.defaultdict(set), {}, {}
     for t in bl.obo.terms(hp_path):
         labels[t['id']] = t['name']
         alt.update((a, t['id']) for a in t['alt_id'])
         for p in t.get('is_a', []): kids[p.split()[0]].add(t['id'])
     immune = bl.closure(IMMUNE_ROOT, kids)
-    return immune, immune | bl.closure(MARROW_ROOT, kids), labels, alt
+    return immune, immune | bl.closure(MARROW_ROOT, kids), labels, alt, functools.cache(lambda t: bl.closure(t, kids))
 
 
 def read_hpo(hpoa_path, immune, symptom_terms):
     """Disease names, inheritances, and immune symptoms {disease: {term: {(pmid, code)}}} (`symptom_terms`) from
-    phenotype.hpoa; the OMIM and the Orphanet diseases with an immune phenotype (`immune`) by any evidence."""
+    phenotype.hpoa; the OMIM and the Orphanet diseases with an immune phenotype (`immune`) by any evidence; every OMIM
+    disease's phenotypes by any evidence."""
     names, inherit, symptoms, immune_any = {}, collections.defaultdict(set), collections.defaultdict(dict), set()
+    phenotypes = collections.defaultdict(set)
     orpha_immune = set()
     skipped = collections.defaultdict(collections.Counter)  # per disease: immune annotations left out, by reason
     for r in tsv(hpoa_path):
@@ -165,6 +186,7 @@ def read_hpo(hpoa_path, immune, symptom_terms):
         if not d.startswith('OMIM:'): continue
         names[d] = r['disease_name']
         if r['aspect'] == 'I' and r['hpo_id'] in HPO_INHERITANCE: inherit[d].add(HPO_INHERITANCE[r['hpo_id']])
+        if r['aspect'] == 'P' and r['qualifier'] != 'NOT': phenotypes[d].add(r['hpo_id'])
         if r['aspect'] != 'P' or r['hpo_id'] not in symptom_terms: continue
         if r['qualifier'] != 'NOT' and r['hpo_id'] in immune: immune_any.add(d)  # an immune disease, by any evidence
         # a reference may list several sources, "OMIM:1;PMID:2;PMID:3": keep the papers
@@ -174,7 +196,7 @@ def read_hpo(hpoa_path, immune, symptom_terms):
         elif not pmids: skipped[d][f'reference {r["reference"].split(":")[0]}'] += 1
         else:
             for pmid in pmids: symptoms[d].setdefault(r['hpo_id'], set()).add((pmid, r['evidence']))
-    return names, inherit, symptoms, skipped, immune_any, orpha_immune
+    return names, inherit, symptoms, skipped, immune_any, orpha_immune, phenotypes
 
 
 def read_orphanet(paths, hpo_immune, immune, hp_alt):
@@ -275,8 +297,9 @@ def fitting(cands, modes, inherit):
     return [d for d in cands if not inherit[d] or not modes or inherit[d] & modes]
 
 
-def match(row, symbol, gene_diseases, disease_genes, names, inherit, immune_any):
-    """(match kind, OMIM diseases) for one IUIS row; the kinds are in the module docstring."""
+def match(row, symbol, gene_diseases, disease_genes, names, inherit, immune_any, phenotypes, below):
+    """(match kind, OMIM diseases) for one IUIS row; the kinds are in the module docstring. `phenotypes` are each
+    disease's HPO phenotypes (any evidence), `below(t)` the HPO terms under t."""
     cands = sorted(gene_diseases.get(symbol, ()))
     om = {f'OMIM:{o}' for o in row['omim'].split('|') if o}
     # an IUIS OMIM id counts if it is a disease of this gene, or a disease OMIM links to no gene (a deletion)
@@ -298,6 +321,13 @@ def match(row, symbol, gene_diseases, disease_genes, names, inherit, immune_any)
     # a merged IUIS row (AD|AR): one candidate of each inheritance alone, one disease per inheritance
     per = {m: [d for d in fits if inherit[d] == {m}] for m in modes}
     if len(modes) > 1 and all(len(v) == 1 for v in per.values()): return 'modes', sorted(v[0] for v in per.values())
+    # G2.9g: the candidate with the IUIS subtable's own HPO term, else `modes` among the best name matches
+    own = {t for t in row['hpo'].split('|') if t and t != IMMUNE_ROOT}
+    sub = [d for d in fits if own and any(phenotypes.get(d, set()) & below(t) for t in own)]
+    if len(sub) == 1: return 'subtable', sub
+    per = {m: [d for d in hit if inherit[d] == {m}] for m in modes}
+    if best and len(modes) > 1 and all(len(v) == 1 for v in per.values()):
+        return 'modes', sorted(v[0] for v in per.values())
     return 'ambiguous', []
 
 
@@ -492,9 +522,11 @@ def disease_rows(paths, picks):
     """The IUIS rows with gene, match kind, diseases and Orphanet disorders (module docstring), and what was read to
     match them. `picks` are the model's picks for rows neither OMIM nor Orphanet matches (G2.9c, iei_model_picks.tsv)."""
     src = types.SimpleNamespace()
-    src.immune, symptom_terms, src.hp_labels, hp_alt = immune_terms(paths['hp'])
-    src.names, src.inherit, src.symptoms, src.skipped, immune_any, orpha_immune = read_hpo(paths['hpoa'], src.immune,
-                                                                                          symptom_terms)
+    src.immune, symptom_terms, src.hp_labels, hp_alt, below = immune_terms(paths['hp'])
+    (src.names, src.inherit, src.symptoms, src.skipped, immune_any, orpha_immune,
+     phenotypes) = read_hpo(paths['hpoa'], src.immune, symptom_terms)
+    rule = lambda r, symbol, links, genes: match(r, symbol, links, genes, src.names, src.inherit, immune_any, phenotypes,
+                                                 below)
     orpha = src.orpha = read_orphanet(paths, orpha_immune, symptom_terms, hp_alt)
     gene_diseases, disease_genes = collections.defaultdict(set), collections.defaultdict(set)
     gene_susceptible, susceptible_genes = collections.defaultdict(set), collections.defaultdict(set)  # G2.9d
@@ -516,7 +548,7 @@ def disease_rows(paths, picks):
         symbol, g, ups = (resolve(r['gene']) if r['gene'] else None) or (r['gene'], None, [])
         counts['symbol renamed'] += bool(r['gene'] and symbol != r['gene'])
         counts['symbol unresolved'] += bool(r['gene'] and not g)
-        how, diseases = match(r, symbol, gene_diseases, disease_genes, src.names, src.inherit, immune_any)
+        how, diseases = rule(r, symbol, gene_diseases, disease_genes)
         if diseases:  # the gene's Orphanet disorders that map exactly or narrower to the OMIM diseases
             orphas = sorted({o for o in orpha['genes'].get(symbol, ()) for d in diseases
                              if orpha['omim'][o].get(d) in ('E', 'NTBT')})
@@ -528,6 +560,13 @@ def disease_rows(paths, picks):
     # or names it better
     by_gene = collections.defaultdict(list)
     for _, r in rows: by_gene[r['symbol']].append(r)
+    # a subtable pick another row of the gene shares is dropped (G2.9g; both IKZF2 rows' subtables name the same disease)
+    shared = [r for _, r in rows if r['match'] == 'subtable'
+              and any(set(r['diseases']) & set(x['diseases']) for x in by_gene[r['symbol']] if x is not r)]
+    for r in shared:
+        r['match'], r['diseases'], r['by_orphanet'] = 'ambiguous', [], True
+        r['orphanet'] = orphanet_match(r, r['symbol'], orpha)
+    counts['subtable dropped, same gene'] = len(shared)
     for _, r in rows:
         if not (r['by_orphanet'] and r['orphanet']): continue
         modes = set(re.findall(r'XL|AD|AR', r['inheritance']))
@@ -549,22 +588,55 @@ def disease_rows(paths, picks):
             omim = [c for c in pick if c.startswith('OMIM:')]
             r['orphanet'] = [c for c in pick if c.startswith('ORPHA:')]
             if pick: r['match'], r['diseases'] = 'model', omim or r['orphanet']
-    # last (G2.9d): a row with no disease tries the gene's OMIM susceptibilities, unless another row of the gene
-    # gets the same
-    tried, any_genes = {}, {d: disease_genes[d] | susceptible_genes[d] for d in set(disease_genes) | set(susceptible_genes)}
-    for _, r in rows:
-        if r['diseases'] or not r['gene']: continue
-        how, ds = match(r, r['symbol'], gene_susceptible, any_genes, src.names, src.inherit, immune_any)
-        if ds: tried[r['id']] = ds
-    for _, r in rows:
-        ds = tried.get(r['id'])
-        if not ds or any(set(ds) & set(x['diseases'] + tried.get(x['id'], [])) for x in by_gene[r['symbol']] if x is not r):
-            counts['susceptibility dropped, same gene'] += bool(ds)
-            continue
-        r['match'], r['diseases'] = 'susceptibility', ds
-        r['orphanet'] = sorted({o for o in orpha['genes'].get(r['symbol'], ()) for d in ds
-                                if orpha['omim'][o].get(d) in ('E', 'NTBT')})
+    def last(kind, links, genes):
+        """A row with no disease tries other gene links by the same rules, unless another row of the gene gets the same."""
+        tried = {}
+        for _, r in rows:
+            if r['diseases'] or not r['gene']: continue
+            how, ds = rule(r, r['symbol'], links, genes)
+            if ds: tried[r['id']] = ds
+        for _, r in rows:
+            ds = tried.get(r['id'])
+            if not ds or any(set(ds) & set(x['diseases'] + tried.get(x['id'], [])) for x in by_gene[r['symbol']]
+                             if x is not r):
+                counts[f'{kind} dropped, same gene'] += bool(ds)
+                continue
+            r['match'], r['diseases'] = kind, ds
+            r['orphanet'] = sorted({o for o in orpha['genes'].get(r['symbol'], ()) for d in ds
+                                    if orpha['omim'][o].get(d) in ('E', 'NTBT')})
+    # last (G2.9d): the gene's OMIM susceptibilities
+    last('susceptibility', gene_susceptible,
+         {d: disease_genes[d] | susceptible_genes[d] for d in set(disease_genes) | set(susceptible_genes)})
+    # after that (G2.9g): MONDO's gene links, for a gene HPO links to no OMIM disease
+    mondo = mondo_links(paths['mondo'], paths['hgnc'], src.names)
+    # immune ones only, as for susceptibilities (APOL1's is a kidney disease)
+    mondo = {g: ds & immune_any for g, ds in mondo.items() if g not in gene_diseases and ds & immune_any}
+    mondo_genes = collections.defaultdict(set)
+    for g, ds in mondo.items():
+        for d in ds: mondo_genes[d].add(g)
+    last('mondo', mondo, {d: disease_genes[d] | mondo_genes[d] for d in set(disease_genes) | set(mondo_genes)})
     return rows, counts, src
+
+
+def mondo_links(mondo_path, hgnc_path, names):
+    """{HGNC symbol: OMIM diseases HPO annotates} from MONDO: a disease with `has material basis in germline mutation
+    in` the gene, through its OMIM equivalents (xref with source MONDO:equivalentTo); somatic ones left out, as above."""
+    symbol = {r['hgnc_id']: r['symbol'] for r in tsv(hgnc_path) if r['status'] == 'Approved'}
+    links, genes, omim, live = collections.defaultdict(set), [], [], True
+    def flush():
+        for g in genes:
+            if live and g in symbol:
+                links[symbol[g]] |= {d for d in omim if 'somatic' not in names.get(d, 'somatic').lower()}
+    for line in open(mondo_path, encoding='utf-8'):
+        if line.startswith('['):
+            flush()
+            genes, omim, live = [], [], line.startswith('[Term]')
+        elif line.startswith('is_obsolete: true'): live = False
+        elif m := re.match(r'relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/(\d+)', line):
+            genes.append(f'HGNC:{m[1]}')
+        elif m := re.match(r'xref: (OMIM:\d+) .*source="MONDO:equivalentTo"', line): omim.append(m[1])
+    flush()
+    return {g: ds for g, ds in links.items() if ds}
 
 
 def candidates(r, src):
@@ -728,6 +800,9 @@ def main():
     print(f'G2.9d: {counts["match modes"]} rows matched one disease per inheritance, {counts["match susceptibility"]} '
           f'to an OMIM susceptibility ({counts["susceptibility dropped, same gene"]} dropped: another row of the gene '
           f'has it); {counts["symptoms orphanet"]} rows take their symptoms from Orphanet product 4')
+    print(f'G2.9g: {counts["match subtable"]} rows matched by the IUIS subtable\'s HPO term '
+          f'({counts["subtable dropped, same gene"]} dropped: another row of the gene has it), {counts["match mondo"]} through '
+          f'MONDO\'s gene links ({counts["mondo dropped, same gene"]} dropped: another row of the gene has it)')
     print(f'rows with an immune symptom with a paper: {pct(counts["symptoms"], len(rows))} '
           f'(HPO {counts["symptoms hpo"]}, Orphanet {counts["symptoms orphanet"]})')
     print(f'G2 inborn-errors share (step and symptom, each with a paper): {pct(counts["stated"], len(rows))}')
