@@ -336,6 +336,9 @@ first; the larger task then scales it up.
   [Source survey](docs/research/sources-2026-12.md)
 - **I2. HPO and Mondo.** Import PMID-backed phenotypes for 10 exact-matched diseases. Preserve
   frequency, onset and exclusions. [Source survey](docs/research/sources-2026-12.md)
+  Step-out note (coordinator, 2026-12-12): run I2 on the 10 large diseases first (RA, Parkinson's,
+  then G3.8c's list). G3.10d and G3.13e search papers symptom by symptom; HPO's phenotype.hpoa
+  rows with a PMID would seed those searches and leave only the gaps for the model.
 - **I3. Human GO annotations and CL.** Compile 25 experimental immune-process annotations with
   references and cell context where supplied. [Source survey](docs/research/sources-2026-12.md)
 - **I4. Reactome.** Compile cited inputs and outputs of one human respiration pathway and map them
