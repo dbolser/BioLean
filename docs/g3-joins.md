@@ -81,15 +81,15 @@ Sonnet 5.5 searched and extracted, Haiku 5.5 checked. No person has checked thes
 
 | | before | after |
 |---|---|---|
-| genes joined at the 2-paper bar | 0 of 15 | **12 of 15 (80.0 percent)** |
+| genes joined at the 2-paper bar | 0 of 15 | **11 of 15 (73.3 percent)** |
 | treatments joined at the 2-paper bar | 0 of 29 | **18 of 29 (62.1 percent)** |
 | Parkinson's lowest share | 0 (genes, treatments) | **3.2 percent (symptoms, 4 of 124)** |
 
-- 258 quotes proposed (all found word for word in their paper), 157 marked sound, 144 kept in Lean (one per paper per link) on 35 statements.
-  30 of 38 links meet the bar. Cost $11.03 in all: $0.29 a link, $0.07 a sound quote.
-- **Genes joined (12):** SNCA to aggregation; GBA1, LRRK2, VPS35, ATP13A2 to autophagy; PINK1, PRKN,
+- 258 quotes proposed (all found word for word in their paper), 157 marked sound by the checker, 1 of those rejected in review, 143 kept in Lean (one per
+  paper per link) on 35 statements. 29 of 38 links meet the bar. Cost $11.03 in all: $0.29 a link, $0.07 a sound quote.
+- **Genes joined (11):** SNCA to aggregation; GBA1, VPS35, ATP13A2 to autophagy; PINK1, PRKN,
   CHCHD2, PLA2G6 to mitochondrial respiration; PARK7 to oxidative stress; DNAJC6, SYNJ1 to the
-  synaptic vesicle cycle. **One paper short (3):** FBXO7 (1 for, 1 against), VPS13C, MAPT.
+  synaptic vesicle cycle. **One paper short (4):** LRRK2, FBXO7 (1 for, 1 against), VPS13C, MAPT.
 - **Treatments joined (18):** 16 on a step. Levodopa, 7 dopamine agonists (apomorphine,
   bromocriptine, cabergoline, pergolide, piribedil, pramipexole, rotigotine), 3 MAO-B inhibitors and
   amantadine on dopaminergic transmission; entacapone, opicapone, tolcapone and carbidopa through the
@@ -108,12 +108,15 @@ Sonnet 5.5 searched and extracted, Haiku 5.5 checked. No person has checked thes
 
 What to know about the quotes:
 
-- 91 of the 144 are from reviews, and 96 are from papers dated 2026: Europe PMC's relevance order
+- 90 of the 143 are from reviews, and 95 are from papers dated 2026: Europe PMC's relevance order
   favours recent papers, and recent reviews restate the textbook mechanism in one sentence, which
   is exactly what the checker asks for. The primary papers are mostly not among them.
 - Some sound marks are loose. Cabergoline's first quote is from a heart-valve cell study that names
-  its "strong D2L R agonist activity" in passing; LRRK2's says the mutation "alters autophagic
-  vesicle dynamics", not that it lowers autophagy. The person check (TODO.md, Blocked on Dan) covers this.
+  its "strong D2L R agonist activity" in passing. A review of this pull request rejected one: LRRK2's
+  second quote says the mutation "alters autophagic vesicle dynamics", not that it lowers autophagy,
+  which took LRRK2 below the bar. Rejections are recorded in `data/evidence/parkinsons/joins/rejected.tsv`
+  and override the checker on every rerun (`--rejected`). The person check (TODO.md, Blocked on Dan)
+  covers the rest.
 - Two papers' full text gets HTTP 500 from Europe PMC every time; the search now reads their
   abstract only instead of stopping (`EuropePMC.full_text`). 14 searches side by side made
   Europe PMC answer 503 for several minutes; 5 side by side ran clean.
@@ -122,7 +125,7 @@ What to know about the quotes:
 
     uv run python scripts/diseases/chembl_mechanisms.py parkinsons
     uv run python scripts/evidence/link_evidence.py run --links data/evidence/parkinsons_join_links.json \
-        --out data/evidence/parkinsons/joins --lean BioLean/Stress/Parkinsons/JoinStatements.lean
+        --out data/evidence/parkinsons/joins --rejected data/evidence/parkinsons/joins/rejected.tsv --lean BioLean/Stress/Parkinsons/JoinStatements.lean
     uv run python scripts/diseases/render_joins.py data/evidence/parkinsons_join_links.json \
         BioLean/Stress/Parkinsons/JoinStatements.lean BioLean/Stress/Parkinsons/Joins.lean
     scripts/dev/lake.sh build BioLean.Stress.Parkinsons.Joins

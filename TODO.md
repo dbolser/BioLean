@@ -41,7 +41,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 |---|---|---|---|
 | G1 | Formalise 90 percent of A-level biology in Lean | share of AQA 7402 knowledge rows (`data/alevel/spec.tsv`) whose claims all compile and, read back in English, say the whole row. OCR A and 200 mark-scheme points are checks we do not tune to | 12.6 percent: 38 of 301 AQA knowledge rows said whole by their compiled claims read back in English; 105 in part, 30 not at all, 128 with no claim (`scripts/coverage/g1.py`, Haiku judge, `docs/g1-judge.md`; a rerun moves it by about 2 rows). 37 of the 38 are in section 3.1, written row by row (G1.4: 37 of 53 rows; 181 of its 276 terms are local and no claim has evidence yet). 121 rows are topic headings; 12 (section 3.1) are judged against 73 pinned required facts, 58 stated. Before G1.4: 0.3 percent |
 | G2 | Capture 90 percent of human immunology, with evidence, in a formal model | the lowest of five shares, each stated in Lean with a paper: immune cells (CL, 576), processes (GO, 662), genes (GO annotation, 1,364), reactions (Reactome, 1,917), inborn errors (IUIS, 559); lists in `data/immunology/` | 12.0 percent, set by cells: cells 69 of 576 (12.0), processes 258 of 662 (39.0), genes 1,364 of 1,364 (by construction), reactions 1,894 of 1,917 (98.8; 505 in full), inborn errors 344 of 559 (61.5). PRs 29 to 35 and 39 |
-| G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 0 of 100 small. Parkinson's lowest share 3.2 percent (symptoms, 4 of 124); steps 15.8, treatments 62.1, genes 80.0 percent |
+| G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 0 of 100 small. Parkinson's lowest share 3.2 percent (symptoms, 4 of 124); steps 15.8, treatments 62.1, genes 73.3 percent |
 
 ## In progress
 
@@ -142,11 +142,11 @@ Days 6 to 10:
   reading from the papers DisMech cites (`data/evidence/parkinsons/dismech/quotes.tsv`: 57 of 61 snippets are in
   their paper, but only 3 say the link): extract a stricter quote from those papers before searching Europe PMC.
   One link (reactive astrogliosis raises oxidative stress) already has 1 sound paper.
-- **G3.8b Parkinson's: the last genes and treatments** (bulk; G3.8 merged, ready). Genes 12 of 15, treatments 18 of
-  29. One paper short: FBXO7, VPS13C, MAPT, ropinirole, biperiden. No sound quote: istradefylline,
+- **G3.8b Parkinson's: the last genes and treatments** (bulk; G3.8 merged, ready). Genes 11 of 15, treatments 18 of
+  29. One paper short: LRRK2, FBXO7, VPS13C, MAPT, ropinirole, biperiden. No sound quote: istradefylline,
   trihexyphenidyl, benztropine. Not searched: atropine, ethopropazine, methixene, orphenadrine, procyclidine.
   Next step: add the 5 unsearched drugs to `data/evidence/parkinsons_join_links.json` (resting tremor, as
-  trihexyphenidyl), rerun with `--max-papers 48` for the 8 short links (cached papers cost nothing), at most 5
+  trihexyphenidyl), rerun with `--max-papers 48` for the 9 short links (cached papers cost nothing), at most 5
   searches side by side (Europe PMC answered 503 at 14). Commands: `docs/g3-joins.md`, "How to rerun".
 - **G3.8c Genes and treatments for the other large diseases** (bulk; after G3.10 gives a second model). The G3.8
   design and scripts take any disease: `chembl_mechanisms.py <slug>`, a `<slug>_join_links.json`, `render_joins.py`.
@@ -298,11 +298,11 @@ Any time:
 
 - 2026-12-12 pull request 42 (G3.8, Fable 5.2): Parkinson's genes and treatments joined to the model
   (`docs/g3-joins.md`). One statement each, in the existing core: gene or drug has a signed effect on a step;
-  COMT and decarboxylase inhibitors go through the amount of levodopa (`viaAmount`). **Genes 0 to 12 of 15 (80.0
+  COMT and decarboxylase inhibitors go through the amount of levodopa (`viaAmount`). **Genes 0 to 11 of 15 (73.3
   percent), treatments 0 to 18 of 29 (62.1 percent); Parkinson's lowest share 0 to 3.2 percent (symptoms).** 38
-  links searched, 30 at the 2-paper bar, 157 sound quotes, $11.03 ($0.07 a sound quote). Rule 4: ChEMBL
+  links searched, 29 at the 2-paper bar, 156 sound quotes (1 more rejected in review, `rejected.tsv`), $11.03 ($0.07 a sound quote). Rule 4: ChEMBL
   mechanism of action gives drug to target for 27 of 29 drugs and picks the step, but no quotes; GenCC, DisMech
-  and Open Targets state no gene-to-step link. 91 of 144 kept quotes are from reviews. Works under either
+  and Open Targets state no gene-to-step link. 90 of 143 kept quotes are from reviews. Works under either
   meaning of the gene checklist (match is by HGNC id; only the denominator changes).
 - 2026-12-12 pull request 40 (G1.4, Fable 5.2): AQA section 3.1 written row by row. **G1 0.3 to 12.6 percent (38 of
   301); 37 of the 53 rows of 3.1 said whole**, 15 in part, 1 with no claim; 58 of 73 required facts. 391 claims in

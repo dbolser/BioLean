@@ -99,7 +99,7 @@ def test_real_repo_g3_baseline() -> None:
     assert pd.checklists["symptoms"].covered == 4
     assert pd.checklists["symptoms"].total == 124
     assert pd.checklists["symptoms"].unfiltered_total == 164
-    assert pd.checklists["genes"].covered == 12  # G3.8
+    assert pd.checklists["genes"].covered == 11  # G3.8
     assert pd.checklists["genes"].total == 15
     assert pd.checklists["treatments"].covered == 18  # G3.8; 2 of them joined to a symptom only
     # A drug stated on a symptom must not make the symptom count as explained by a cause.
@@ -111,7 +111,7 @@ def test_real_repo_g3_baseline() -> None:
 
     assert pd.readouts is not None
     assert pd.readouts.statement_count == 47  # 12 of program 12, 35 gene and treatment joins (G3.8)
-    assert pd.readouts.qualifying_link_count == 42
+    assert pd.readouts.qualifying_link_count == 41
     assert pd.readouts.verdicts == {
         "established": 32,
         "unsupported": 13,
@@ -120,7 +120,7 @@ def test_real_repo_g3_baseline() -> None:
     }
     assert pd.readouts.links_with_sound_quote_against == 6
     assert pd.readouts.human_evidence_count == 28
-    assert pd.readouts.evidence_count == 203
+    assert pd.readouts.evidence_count == 202
 
     # G3.1b filled MS from DisMech phenotypes and Open Targets genes.
     ms = by_slug["multiple_sclerosis"]

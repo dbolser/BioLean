@@ -32,8 +32,7 @@ def gene_LRRK2_autophagy : Statement where
   text := "LRRK2 kinase activity lowers autophagy and lysosomal function"
   claim := .effect g_LRRK2 .neg (.process autophagy)
   evidence := [
-    { pmid := 42745943, year := 2026, kind := .review, polarity := .supports, note := "As further genetic evidence, LRRK2 familial PD mutations have been shown to cause defective autophagic vacuole acidification [103]." },
-    { pmid := 43133572, year := 2026, kind := .review, polarity := .supports, note := "Among these, the LRRK2 G2019S gain-of-function mutation enhances kinase activity and alters autophagic vesicle dynamics and maturation while impairing axonal transport in primary G2019S knock-in (KI) neurons and in human iPSC-derived neurons gene edited to express the G2019S mutation [64]." }
+    { pmid := 42745943, year := 2026, kind := .review, polarity := .supports, note := "As further genetic evidence, LRRK2 familial PD mutations have been shown to cause defective autophagic vacuole acidification [103]." }
   ]
 
 def gene_PINK1_oxPhos : Statement where

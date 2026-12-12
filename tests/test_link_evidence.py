@@ -237,3 +237,15 @@ def test_full_text_server_error_falls_back_to_the_abstract(tmp_path: pathlib.Pat
     assert le.EuropePMC(cache, fetch).full_text("PMC1") is None
     # The failure is not cached: a later run asks again and gets the text.
     assert le.EuropePMC(cache, lambda url: "<article/>").full_text("PMC1") == "<article/>"
+
+
+def test_reviewer_rejection_overrides_a_sound_mark(tmp_path: pathlib.Path) -> None:
+    p = tmp_path / "rejected.tsv"
+    p.write_text("link\tpmid\treason\tby\nL1\t111\tsays alters, not lowers\ta reviewer\n", encoding="utf-8")
+    rows = [{"link": "L1", "pmid": "111", "sound": "yes", "reason": "ok"},
+            {"link": "L1", "pmid": "222", "sound": "yes", "reason": "ok"},
+            {"link": "L2", "pmid": "111", "sound": "yes", "reason": "ok"}]  # fmt: skip
+    out = le.apply_rejections(rows, le.load_rejections(p))
+    assert [r["sound"] for r in out] == ["no", "yes", "yes"]
+    assert out[0]["reason"].startswith("rejected in review (a reviewer): says alters, not lowers")
+    assert le.load_rejections(None) == {}

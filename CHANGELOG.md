@@ -4,7 +4,7 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
 
 ## 2026-12-12 (G3.8: Parkinson's genes and treatments joined to the model)
 
-- **Genes joined: 12 of 15 (80.0 percent), from 0. Treatments joined: 18 of 29 (62.1 percent), from 0.
+- **Genes joined: 11 of 15 (73.3 percent), from 0. Treatments joined: 18 of 29 (62.1 percent), from 0.
   Parkinson's lowest share: 3.2 percent (symptoms, 4 of 124), from 0.** Steps stay at 6 of 38.
 - **Design, no core change** (`docs/g3-joins.md`). A gene joins by one statement, "gene has a signed effect on a
   step", about the gene's normal product (loss-of-function evidence that worsens a step is a positive effect on
@@ -16,13 +16,14 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
   (`scripts/diseases/chembl_mechanisms.py`); it picks the step and sign but its references are drug labels, so it
   gives no quotes. GenCC, ClinGen, DisMech and Open Targets state no gene-to-step or drug-to-step link.
 - **Evidence search** (`link_evidence.py`, Sonnet 5.5 and Haiku 5.5, prompt v2): 38 links, 258 quotes proposed, all
-  found word for word, 157 sound, 30 links at the 2-paper bar. $11.03: $0.29 a link, $0.07 a sound quote (G3.5
+  found word for word, 157 marked sound, 29 links at the 2-paper bar. $11.03: $0.29 a link, $0.07 a sound quote (G3.5
   paid $0.22). Naming the gene or drug makes the link easy to state in one sentence.
-- **Not joined.** One paper short: FBXO7, VPS13C, MAPT, ropinirole, biperiden. No sound quote: istradefylline,
+- **Not joined.** One paper short: LRRK2, FBXO7, VPS13C, MAPT, ropinirole, biperiden. No sound quote: istradefylline,
   trihexyphenidyl, benztropine. Not searched: five old muscarinic antagonists. Ioflupane is a diagnostic agent
   and cannot be joined.
-- **Cautions.** 91 of the 144 quotes kept in Lean are from reviews and 96 are dated 2026; some sound marks are
-  loose. Two treatments (pimavanserin, rivastigmine) are joined to a symptom, not a step. No person has checked
+- **Cautions.** 90 of the 143 quotes kept in Lean are from reviews and 95 are dated 2026; some sound marks are
+  loose. A review of the pull request rejected one (LRRK2 "alters autophagic vesicle dynamics", no direction), which
+  took LRRK2 below the bar; rejections now live in `rejected.tsv` and override the checker (`--rejected`). Two treatments (pimavanserin, rivastigmine) are joined to a symptom, not a step. No person has checked
   these marks.
 - Europe PMC answered 503 for several minutes with 14 searches side by side; 5 ran clean. A full text it
   cannot serve (HTTP 500) now falls back to the abstract instead of stopping the link.

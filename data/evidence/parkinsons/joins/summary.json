@@ -38,13 +38,13 @@
    "papers_read": 24,
    "quotes_proposed": 4,
    "quotes_found_in_paper": 4,
-   "sound_supports": 2,
+   "sound_supports": 1,
    "sound_refutes": 0,
-   "papers_with_sound_support": 2,
-   "meets_g3_large_bar": true,
+   "papers_with_sound_support": 1,
+   "meets_g3_large_bar": false,
    "cost_searcher_usd": 0.423676,
    "cost_checker_usd": 0.005982,
-   "cost_per_sound_quote_usd": 0.214829
+   "cost_per_sound_quote_usd": 0.429658
   },
   {
    "link": "G-PINK1",
@@ -539,8 +539,8 @@
  ],
  "cost_searcher_usd": 10.710215,
  "cost_checker_usd": 0.321517,
- "sound_quotes": 157,
+ "sound_quotes": 156,
  "cost_total_usd": 11.031732,
- "cost_per_sound_quote_usd": 0.070266,
- "checker_cost_per_sound_quote_usd": 0.002048
+ "cost_per_sound_quote_usd": 0.070716,
+ "checker_cost_per_sound_quote_usd": 0.002061
 }
