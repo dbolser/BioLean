@@ -300,6 +300,34 @@ def test_seed_papers_are_read_first_and_can_settle_a_link(tmp_path: pathlib.Path
     assert not [u for u in web.calls if "EXT_ID" not in urllib.parse.unquote_plus(u) and "fullTextXML" not in u]
 
 
+def test_kept_seed_quotes_still_settle_a_link(tmp_path: pathlib.Path) -> None:
+    """`--keep-earlier` with a new extractor: the earlier seed quotes count before the search decision (Codex, PR 94)."""
+    web = FakeWeb()
+    web.records["333"] = epmc_record("333", "Lysosome failure raised synuclein aggregation in patient neurons today.")
+
+    def first(system: str, prompt: str) -> dict:
+        assert system != le.QUERY_SYSTEM
+        return {"quotes": [
+            {"pmid": "111", "quote": "Loss of glucocerebrosidase caused lysosome failure, which led to accumulation of "
+                                     "α-synuclein aggregates in cultured neurons.", "stance": "support"},
+            {"pmid": "333", "quote": "Lysosome failure raised synuclein aggregation in patient neurons today.",
+             "stance": "support"}]}  # fmt: skip
+
+    def again(system: str, prompt: str) -> dict:
+        if system == le.QUERY_SYSTEM:
+            raise AssertionError("a link its kept seed quotes settle is not searched")
+        return {"quotes": []}
+
+    links, epmc = _seeded_links(tmp_path, ["111", "333"]), le.EuropePMC(le.Cache(tmp_path / "cache"), web)
+    c = FakeModel("checker", checker_answer)
+    le.cmd_run(args(tmp_path, links), FakeModel("searcher", first), c, epmc)
+    summary = le.cmd_run(args(tmp_path, links, keep_earlier=True), FakeModel("searcher", again), c, epmc,
+                         FakeModel("extractor", again))  # fmt: skip
+    link = summary["links"][0]
+    assert link["settled_by_seeds"] is True and link["seed_papers_with_sound_support"] == 2
+    assert [r["id"] for r in le.read_tsv(tmp_path / "out" / "marks.tsv")] == ["X1-01", "X1-02"]
+
+
 def test_seed_papers_short_of_the_bar_fall_back_to_the_search(tmp_path: pathlib.Path) -> None:
     """One sound seed paper: the search runs, skips the seed paper, and ids continue across both."""
     web = FakeWeb()

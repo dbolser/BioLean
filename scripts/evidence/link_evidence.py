@@ -762,8 +762,16 @@ def run_link(link: Link, searcher: Model, checker: Model, epmc: EuropePMC, a: ar
     costs, seen, extractor = Costs(), list(earlier), extractor or searcher
     seeds = [Paper.from_epmc(r) for r in (epmc.paper(p) for p in dict.fromkeys(link.seed_pmids)) if r]
     seeds = [p for p in seeds if p.pmid and p.abstract]
+    old = []  # earlier quotes, checked first so those from seed papers count toward settling the link
+    if earlier:
+        have = {p.pmid: p for p in seeds}
+        for pmid in dict.fromkeys(c.pmid for c in earlier if c.pmid not in have):
+            if (hit := epmc.paper(pmid)) is not None:
+                have[pmid] = Paper.from_epmc(hit)
+                load_full_text(epmc, have[pmid], link, a.paragraphs)
+        old = apply_rejections(check_cands(link, have, list(earlier), checker, a, costs), rejected or {})
     rows = apply_rejections(read_papers(link, seeds, extractor, checker, epmc, a, costs, seen), rejected or {}) if seeds else []
-    seed_sound = sound_pmids(rows, link.id, "supports")
+    seed_sound = sound_pmids(rows + [r for r in old if r["pmid"] in {p.pmid for p in seeds}], link.id, "supports")
     settled = len(seed_sound) >= link.need
     papers = list(seeds)
     if not settled:
@@ -772,13 +780,7 @@ def run_link(link: Link, searcher: Model, checker: Model, epmc: EuropePMC, a: ar
                                           max_papers=a.max_papers, sort=a.sort) if p.pmid not in have]  # fmt: skip
         rows += apply_rejections(read_papers(link, found, extractor, checker, epmc, a, costs, seen), rejected or {})
         papers += found
-    if earlier:
-        have = {p.pmid: p for p in papers}
-        for pmid in dict.fromkeys(c.pmid for c in earlier if c.pmid not in have):
-            if (hit := epmc.paper(pmid)) is not None:
-                have[pmid] = Paper.from_epmc(hit)
-                load_full_text(epmc, have[pmid], link, a.paragraphs)
-        rows = apply_rejections(check_cands(link, have, list(earlier), checker, a, costs), rejected or {}) + rows
+    rows = old + rows
     seed_info = {"seed_pmids": len(link.seed_pmids), "seed_papers_read": len(seeds),
                  "seed_papers_with_sound_support": len(seed_sound), "settled_by_seeds": settled}  # fmt: skip
     return rows, costs, len(papers), seed_info
