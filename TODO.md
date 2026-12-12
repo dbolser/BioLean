@@ -45,14 +45,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
-- **G1.10b** Kimball bulk claims run. Sonnet 5.5 driving Haiku, delegated worktree, started 2026-12-12 06:xx UTC.
-  Plan (G1.10 merged): `uv run python scripts/textbook/extract_kimball.py --units 1 2 5 8 11 16 17 18 19` (text cached
-  locally, else about 15 min), then `kimball_claims.py extract --model claude-haiku-5-5` per unit over the
-  pages in `data/textbook/kimball/pages.tsv` (158 pages, 136,000 words). Cost about $1.60 at $0.012 per
-  1,000 words, plus about $2.50 for `compare` on 30 claims a unit with an Opus reference and judge; stop a
-  unit below 25 of 30 true to text. Skip past-A-level pages (8.3, 8.7, 8.8, most of 19's organism profiles).
-  Consider adding 7.6 (sex linkage), 15.11 (taxes and kineses), 20.5 (chi-squared). Then grounding and
-  the round-2 fields as for OpenStax. `docs/g1-cc-by-textbooks.md`, "G1.10".
 - **G3.8** Parkinson's genes and treatments joined to the model. Fable 5.2, delegated worktree, started 2026-12-12 06:51 UTC.
 
 ## Ready
@@ -158,6 +150,12 @@ Days 10 to 14:
 - **G1.16 G1 script follows the 2026-12-12 headline** (code, small). Headline = AQA knowledge rows
   plus biology-formula maths rows; practical skills and the about 12 skill-like knowledge rows
   reported beside. Update the G1 coverage script from G1.2 and the Goals table's G1 cells.
+- **G1.10c Kimball grounding and round-2 fields** (code, then bulk; G1.10b merged). Ground the 8,621 claims'
+  entities (GILDA, OLS) and add the round-2 fields as for OpenStax (`scripts/textbook/`). Start with
+  units 5, 8, 11, 16, 17 (the untouched AQA topics). Also add pages 7.6, 15.11 and 20.5 (needs a
+  page-level option in `extract_kimball.py`, which now fetches whole units).
+- **G1.11b Compile the `now` and `with_context` Kimball claims** (code; after G1.11). 908 + 1,036 claims fit
+  the Lean core now; compile them as G1.11 does for OpenStax (check each `now` claim has a signed effect; review found a few that do not), then count AQA rows newly said whole.
 - **G1.11 Compile the A-level rows OpenStax already states** (code; after G1.2). Rows with
   `all_textbook_status=covered` but Lean `status` not `covered` in `data/alevel/mapping.tsv`.
 - **G1.9 AQA sections 3.2 to 3.8** (bulk; after G1.4, C6). One task each, a to g.
@@ -270,6 +268,12 @@ Any time:
   (14 of 16; `cells_def_refs.tsv`). **Cells share 64 to 69 of 576 (12.0 percent)**; 17 cells gain a paper, 5 with all three.
   18 still have none: their definitions cite only textbooks. Rule 4: no source cites lineage; CellMarker 2.0 states
   no data licence and markers alone move no cell, so not imported. Stand-in question under Blocked; G2.16b in Ready.
+- 2026-12-12 pull request 37 (G1.10b, Sonnet 5.5): Kimball bulk run. Haiku 5.5 made **8,621 claims** from 124 pages
+  of the nine units for $1.39 (`data/textbook/kimball/claims/unit-NN.json`; 908 `now`, 1,036 `with_context`,
+  6,677 `missing_construct`). Per-unit check on 30 Opus claims each: Haiku states 256 of 270, and 262 of its
+  265 claims on those sentences are true to text; every unit at 27 or more of 30, none stopped. Checks $4.05,
+  total $5.44. Left out: 8.3, 8.7, 8.8, 23 organism-profile pages of unit 19. Not done: 7.6, 15.11, 20.5.
+  `docs/g1-cc-by-textbooks.md`, "G1.10b".
 - 2026-12-12 pull request 38 (G1.12, Opus 5.5): claims chosen per row with the judge in the loop (BM25 top 20 plus
   the mapper's, Haiku picks, ordinary judge rules). **G1 0 to 0.3 percent (1 of 301 whole)**; in part 54 to 97, no
   claim 189 to 153. Cost $0.35. The library, not the mapper, limits G1: writing claims per row (G1.4) is the lever.

@@ -1,0 +1,2080 @@
+[
+ {
+  "id": "kimball-5.4-s1-1",
+  "page": "5.4",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/05%3A_DNA/5.04%3A_Base_Pairing_in_DNA_and_RNA",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 1,
+  "heading": "Rules of Base Pairing",
+  "source": "The rules of base pairing (or nucleotide pairing) are: A with T: the purine adenine (A) always pairs with the pyrimidine thymine (T); C with G: the pyrimidine cytosine (C) always pairs with the purine guanine (G) This is consistent with there not being enough space (20 Å) for two purines to fit within the helix and too much space for two pyrimidines to get close enough to each other to form hydrogen bonds between them.",
+  "claim": "Adenine pairs with thymine in DNA.",
+  "kind": "structural",
+  "bin": "missing_construct",
+  "missing_construct": "pairs_with",
+  "entities": [
+   {
+    "text": "adenine",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "thymine",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "DNA",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "pairs with",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "cost_usd": 0.0608675
+ },
+ {
+  "id": "kimball-5.4-s1-2",
+  "page": "5.4",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/05%3A_DNA/5.04%3A_Base_Pairing_in_DNA_and_RNA",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 1,
+  "heading": "Rules of Base Pairing",
+  "source": "The rules of base pairing (or nucleotide pairing) are: A with T: the purine adenine (A) always pairs with the pyrimidine thymine (T); C with G: the pyrimidine cytosine (C) always pairs with the purine guanine (G) This is consistent with there not being enough space (20 Å) for two purines to fit within the helix and too much space for two pyrimidines to get close enough to each other to form hydrogen bonds between them.",
+  "claim": "Adenine is a purine.",
+  "kind": "definitional",
+  "bin": "missing_construct",
+  "missing_construct": "is_a",
+  "entities": [
+   {
+    "text": "adenine",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "purine",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "is_a",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-5.4-s1-3",
+  "page": "5.4",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/05%3A_DNA/5.04%3A_Base_Pairing_in_DNA_and_RNA",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 1,
+  "heading": "Rules of Base Pairing",
+  "source": "The rules of base pairing (or nucleotide pairing) are: A with T: the purine adenine (A) always pairs with the pyrimidine thymine (T); C with G: the pyrimidine cytosine (C) always pairs with the purine guanine (G) This is consistent with there not being enough space (20 Å) for two purines to fit within the helix and too much space for two pyrimidines to get close enough to each other to form hydrogen bonds between them.",
+  "claim": "Thymine is a pyrimidine.",
+  "kind": "definitional",
+  "bin": "missing_construct",
+  "missing_construct": "is_a",
+  "entities": [
+   {
+    "text": "thymine",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "pyrimidine",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "is_a",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-5.4-s1-4",
+  "page": "5.4",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/05%3A_DNA/5.04%3A_Base_Pairing_in_DNA_and_RNA",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 1,
+  "heading": "Rules of Base Pairing",
+  "source": "The rules of base pairing (or nucleotide pairing) are: A with T: the purine adenine (A) always pairs with the pyrimidine thymine (T); C with G: the pyrimidine cytosine (C) always pairs with the purine guanine (G) This is consistent with there not being enough space (20 Å) for two purines to fit within the helix and too much space for two pyrimidines to get close enough to each other to form hydrogen bonds between them.",
+  "claim": "Cytosine pairs with guanine in DNA.",
+  "kind": "structural",
+  "bin": "missing_construct",
+  "missing_construct": "pairs_with",
+  "entities": [
+   {
+    "text": "cytosine",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "guanine",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "DNA",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "pairs with",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-5.4-s1-5",
+  "page": "5.4",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/05%3A_DNA/5.04%3A_Base_Pairing_in_DNA_and_RNA",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 1,
+  "heading": "Rules of Base Pairing",
+  "source": "The rules of base pairing (or nucleotide pairing) are: A with T: the purine adenine (A) always pairs with the pyrimidine thymine (T); C with G: the pyrimidine cytosine (C) always pairs with the purine guanine (G) This is consistent with there not being enough space (20 Å) for two purines to fit within the helix and too much space for two pyrimidines to get close enough to each other to form hydrogen bonds between them.",
+  "claim": "Cytosine is a pyrimidine.",
+  "kind": "definitional",
+  "bin": "missing_construct",
+  "missing_construct": "is_a",
+  "entities": [
+   {
+    "text": "cytosine",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "pyrimidine",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "is_a",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-5.4-s1-6",
+  "page": "5.4",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/05%3A_DNA/5.04%3A_Base_Pairing_in_DNA_and_RNA",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 1,
+  "heading": "Rules of Base Pairing",
+  "source": "The rules of base pairing (or nucleotide pairing) are: A with T: the purine adenine (A) always pairs with the pyrimidine thymine (T); C with G: the pyrimidine cytosine (C) always pairs with the purine guanine (G) This is consistent with there not being enough space (20 Å) for two purines to fit within the helix and too much space for two pyrimidines to get close enough to each other to form hydrogen bonds between them.",
+  "claim": "Guanine is a purine.",
+  "kind": "definitional",
+  "bin": "missing_construct",
+  "missing_construct": "is_a",
+  "entities": [
+   {
+    "text": "guanine",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "purine",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "is_a",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-5.4-s1-7",
+  "page": "5.4",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/05%3A_DNA/5.04%3A_Base_Pairing_in_DNA_and_RNA",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 1,
+  "heading": "Rules of Base Pairing",
+  "source": "The rules of base pairing (or nucleotide pairing) are: A with T: the purine adenine (A) always pairs with the pyrimidine thymine (T); C with G: the pyrimidine cytosine (C) always pairs with the purine guanine (G) This is consistent with there not being enough space (20 Å) for two purines to fit within the helix and too much space for two pyrimidines to get close enough to each other to form hydrogen bonds between them.",
+  "claim": "The DNA double helix does not have enough space (20 Å) for two purines to fit together within it.",
+  "kind": "quantitative",
+  "bin": "missing_construct",
+  "missing_construct": "spatial constraint / measurement",
+  "entities": [
+   {
+    "text": "DNA double helix",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "purine",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "cannot accommodate",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-5.4-s1-8",
+  "page": "5.4",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/05%3A_DNA/5.04%3A_Base_Pairing_in_DNA_and_RNA",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 1,
+  "heading": "Rules of Base Pairing",
+  "source": "The rules of base pairing (or nucleotide pairing) are: A with T: the purine adenine (A) always pairs with the pyrimidine thymine (T); C with G: the pyrimidine cytosine (C) always pairs with the purine guanine (G) This is consistent with there not being enough space (20 Å) for two purines to fit within the helix and too much space for two pyrimidines to get close enough to each other to form hydrogen bonds between them.",
+  "claim": "Two pyrimidines within the DNA double helix are too far apart to form hydrogen bonds with each other.",
+  "kind": "structural",
+  "bin": "missing_construct",
+  "missing_construct": "spatial constraint / negation",
+  "entities": [
+   {
+    "text": "DNA double helix",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "pyrimidine",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "hydrogen bond",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "cannot form",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-5.4-s2-1",
+  "page": "5.4",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/05%3A_DNA/5.04%3A_Base_Pairing_in_DNA_and_RNA",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 2,
+  "heading": "Rules of Base Pairing",
+  "source": "But why not A with C and G with T?",
+  "claim": null,
+  "kind": "other",
+  "bin": "not_claim",
+  "missing_construct": null,
+  "entities": [],
+  "relation": null,
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-5.4-s3-1",
+  "page": "5.4",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/05%3A_DNA/5.04%3A_Base_Pairing_in_DNA_and_RNA",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 3,
+  "heading": "Rules of Base Pairing",
+  "source": "The answer: only with A & T and with C & G are there opportunities to establish hydrogen bonds (shown here as dotted lines) between them (two between A & T; three between C & G).",
+  "claim": "Hydrogen bonds can form between base pairs only for A with T and C with G.",
+  "kind": "structural",
+  "bin": "missing_construct",
+  "missing_construct": "exclusivity / necessity",
+  "entities": [
+   {
+    "text": "hydrogen bond",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "adenine",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "thymine",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "cytosine",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "guanine",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "forms only between",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-5.4-s3-2",
+  "page": "5.4",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/05%3A_DNA/5.04%3A_Base_Pairing_in_DNA_and_RNA",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 3,
+  "heading": "Rules of Base Pairing",
+  "source": "The answer: only with A & T and with C & G are there opportunities to establish hydrogen bonds (shown here as dotted lines) between them (two between A & T; three between C & G).",
+  "claim": "Adenine and thymine are joined by two hydrogen bonds.",
+  "kind": "quantitative",
+  "bin": "missing_construct",
+  "missing_construct": "count",
+  "entities": [
+   {
+    "text": "adenine",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "thymine",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "hydrogen bond",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "joined by",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-5.4-s3-3",
+  "page": "5.4",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/05%3A_DNA/5.04%3A_Base_Pairing_in_DNA_and_RNA",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 3,
+  "heading": "Rules of Base Pairing",
+  "source": "The answer: only with A & T and with C & G are there opportunities to establish hydrogen bonds (shown here as dotted lines) between them (two between A & T; three between C & G).",
+  "claim": "Cytosine and guanine are joined by three hydrogen bonds.",
+  "kind": "quantitative",
+  "bin": "missing_construct",
+  "missing_construct": "count",
+  "entities": [
+   {
+    "text": "cytosine",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "guanine",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "hydrogen bond",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "joined by",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-5.4-s4-1",
+  "page": "5.4",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/05%3A_DNA/5.04%3A_Base_Pairing_in_DNA_and_RNA",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 4,
+  "heading": "Rules of Base Pairing",
+  "source": "These relationships are often called the rules of Watson-Crick base pairing, named after the two scientists who discovered their structural basis.",
+  "claim": "The A–T and C–G base pairing rules are called the rules of Watson-Crick base pairing.",
+  "kind": "definitional",
+  "bin": "missing_construct",
+  "missing_construct": "naming / synonym",
+  "entities": [
+   {
+    "text": "Watson-Crick base pairing",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "is called",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-5.4-s5-1",
+  "page": "5.4",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/05%3A_DNA/5.04%3A_Base_Pairing_in_DNA_and_RNA",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 5,
+  "heading": "Rules of Base Pairing",
+  "source": "The rules of base pairing tell us that if we can \"read\" the sequence of nucleotides on one strand of DNA, we can immediately deduce the complementary sequence on the other strand.",
+  "claim": "The nucleotide sequence of one DNA strand determines the complementary sequence of the other strand.",
+  "kind": "structural",
+  "bin": "missing_construct",
+  "missing_construct": "complementarity / sequence",
+  "entities": [
+   {
+    "text": "DNA strand",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "nucleotide sequence",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "complementary sequence",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "determines",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-5.4-s6-1",
+  "page": "5.4",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/05%3A_DNA/5.04%3A_Base_Pairing_in_DNA_and_RNA",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 6,
+  "heading": "Rules of Base Pairing",
+  "source": "The rules of base pairing explain the phenomenon that whatever the amount of adenine (A) in the DNA of an organism, the amount of thymine (T) is the same (called Chargaff's rule).",
+  "claim": "In the DNA of an organism, the amount of adenine equals the amount of thymine.",
+  "kind": "quantitative",
+  "bin": "missing_construct",
+  "missing_construct": "equality / ratio",
+  "entities": [
+   {
+    "text": "DNA",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "adenine",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "thymine",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "equals",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-5.4-s6-2",
+  "page": "5.4",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/05%3A_DNA/5.04%3A_Base_Pairing_in_DNA_and_RNA",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 6,
+  "heading": "Rules of Base Pairing",
+  "source": "The rules of base pairing explain the phenomenon that whatever the amount of adenine (A) in the DNA of an organism, the amount of thymine (T) is the same (called Chargaff's rule).",
+  "claim": "Equality of adenine and thymine amounts in DNA is called Chargaff's rule.",
+  "kind": "definitional",
+  "bin": "missing_construct",
+  "missing_construct": "naming",
+  "entities": [
+   {
+    "text": "Chargaff's rule",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "adenine",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "thymine",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "is called",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-5.4-s6-3",
+  "page": "5.4",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/05%3A_DNA/5.04%3A_Base_Pairing_in_DNA_and_RNA",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 6,
+  "heading": "Rules of Base Pairing",
+  "source": "The rules of base pairing explain the phenomenon that whatever the amount of adenine (A) in the DNA of an organism, the amount of thymine (T) is the same (called Chargaff's rule).",
+  "claim": "Base pairing rules explain the equal amounts of adenine and thymine in DNA.",
+  "kind": "other",
+  "bin": "missing_construct",
+  "missing_construct": "explanation",
+  "entities": [
+   {
+    "text": "base pairing",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "adenine",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "thymine",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "DNA",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "explains",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-5.4-s7-1",
+  "page": "5.4",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/05%3A_DNA/5.04%3A_Base_Pairing_in_DNA_and_RNA",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 7,
+  "heading": "Rules of Base Pairing",
+  "source": "Similarly, whatever the amount of guanine (G), the amount of cytosine (C) is the same.",
+  "claim": "In the DNA of an organism, the amount of guanine equals the amount of cytosine.",
+  "kind": "quantitative",
+  "bin": "missing_construct",
+  "missing_construct": "equality / ratio",
+  "entities": [
+   {
+    "text": "DNA",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "guanine",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "cytosine",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "equals",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-5.4-s8-1",
+  "page": "5.4",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/05%3A_DNA/5.04%3A_Base_Pairing_in_DNA_and_RNA",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 8,
+  "heading": "Rules of Base Pairing",
+  "source": "The C+G:A+T ratio varies from organism to organism, particularly among the bacteria, but within the limits of the experimental error, A=T and C=G.",
+  "claim": "The C+G:A+T ratio of DNA varies among organisms, particularly among bacteria.",
+  "kind": "quantitative",
+  "bin": "missing_construct",
+  "missing_construct": "ratio / variation",
+  "entities": [
+   {
+    "text": "DNA",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "GC content",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "bacterium",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "varies among",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-5.4-s8-2",
+  "page": "5.4",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/05%3A_DNA/5.04%3A_Base_Pairing_in_DNA_and_RNA",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 8,
+  "heading": "Rules of Base Pairing",
+  "source": "The C+G:A+T ratio varies from organism to organism, particularly among the bacteria, but within the limits of the experimental error, A=T and C=G.",
+  "claim": "Within experimental error, A equals T and C equals G in DNA.",
+  "kind": "quantitative",
+  "bin": "missing_construct",
+  "missing_construct": "equality",
+  "entities": [
+   {
+    "text": "adenine",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "thymine",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "cytosine",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "guanine",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "DNA",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "equals",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-5.5-s1-1",
+  "page": "5.5",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/05%3A_DNA/5.05%3A_DNA_Replication",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 1,
+  "heading": "",
+  "source": "With their multiple origins, how does the eukaryotic cell know which origins have been already replicated and which still await replication?",
+  "claim": null,
+  "kind": "other",
+  "bin": "not_claim",
+  "missing_construct": null,
+  "entities": [],
+  "relation": null,
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "cost_usd": 0.08496089999999999
+ },
+ {
+  "id": "kimball-5.5-s2-1",
+  "page": "5.5",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/05%3A_DNA/5.05%3A_DNA_Replication",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 2,
+  "heading": "",
+  "source": "An observation: When a cell in G2 of the cell cycle is fused with a cell in S phase, the DNA of the G2 nucleus does not begin replicating again even though replication is proceeding normally in the S-phase nucleus.",
+  "claim": "When a G2-phase cell is fused with an S-phase cell, the DNA of the G2 nucleus does not begin replicating again.",
+  "kind": "procedural",
+  "bin": "missing_construct",
+  "missing_construct": "experimental condition outcome",
+  "entities": [
+   {
+    "text": "G2 phase",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "S phase",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "cell fusion",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "nucleus",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "DNA replication",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "does not undergo",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-5.5-s2-2",
+  "page": "5.5",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/05%3A_DNA/5.05%3A_DNA_Replication",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 2,
+  "heading": "",
+  "source": "An observation: When a cell in G2 of the cell cycle is fused with a cell in S phase, the DNA of the G2 nucleus does not begin replicating again even though replication is proceeding normally in the S-phase nucleus.",
+  "claim": "When a G2-phase cell is fused with an S-phase cell, DNA replication proceeds normally in the S-phase nucleus.",
+  "kind": "procedural",
+  "bin": "missing_construct",
+  "missing_construct": "experimental condition outcome",
+  "entities": [
+   {
+    "text": "S phase",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "G2 phase",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "cell fusion",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "nucleus",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "DNA replication",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "proceeds in",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-5.5-s3-1",
+  "page": "5.5",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/05%3A_DNA/5.05%3A_DNA_Replication",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 3,
+  "heading": "",
+  "source": "Not until mitosis is completed, can freshly-synthesized DNA be replicated again.",
+  "claim": "Freshly synthesized DNA cannot be replicated again until mitosis is completed.",
+  "kind": "other",
+  "bin": "missing_construct",
+  "missing_construct": "temporal precondition",
+  "entities": [
+   {
+    "text": "DNA",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "DNA replication",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "mitosis",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "requires completion of",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-5.5-s4-1",
+  "page": "5.5",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/05%3A_DNA/5.05%3A_DNA_Replication",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 4,
+  "heading": "",
+  "source": "Two control mechanisms have been identified — one positive and one negative.",
+  "claim": "Two control mechanisms that prevent re-replication of DNA have been identified.",
+  "kind": "quantitative",
+  "bin": "missing_construct",
+  "missing_construct": "count",
+  "entities": [
+   {
+    "text": "DNA replication",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "control mechanism",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "has count",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-5.5-s4-2",
+  "page": "5.5",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/05%3A_DNA/5.05%3A_DNA_Replication",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 4,
+  "heading": "",
+  "source": "Two control mechanisms have been identified — one positive and one negative.",
+  "claim": "One control mechanism of DNA re-replication is positive and the other is negative.",
+  "kind": "definitional",
+  "bin": "missing_construct",
+  "missing_construct": "is_a classification",
+  "entities": [
+   {
+    "text": "control mechanism",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "DNA replication",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "is_a",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-5.5-s5-1",
+  "page": "5.5",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/05%3A_DNA/5.05%3A_DNA_Replication",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 5,
+  "heading": "",
+  "source": "This redundancy probably reflects the crucial importance of precise replication to the integrity of the genome.",
+  "claim": "The redundancy of replication control mechanisms probably reflects the crucial importance of precise replication to genome integrity.",
+  "kind": "other",
+  "bin": "missing_construct",
+  "missing_construct": "hedged explanation",
+  "entities": [
+   {
+    "text": "DNA replication",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "genome integrity",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "reflects",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-5.5-s6-1",
+  "page": "5.5",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/05%3A_DNA/5.05%3A_DNA_Replication",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 6,
+  "heading": "Licensing: positive control of replication",
+  "source": "In order to be replicated, each origin of replication must be bound by: an Origin Recognition Complex of proteins (ORC).",
+  "claim": "Each origin of replication must be bound by an Origin Recognition Complex (ORC) in order to be replicated.",
+  "kind": "structural",
+  "bin": "missing_construct",
+  "missing_construct": "necessity",
+  "entities": [
+   {
+    "text": "origin of replication",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "origin recognition complex",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "DNA replication",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "requires binding by",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-5.5-s7-1",
+  "page": "5.5",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/05%3A_DNA/5.05%3A_DNA_Replication",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 7,
+  "heading": "Licensing: positive control of replication",
+  "source": "These remain on the DNA throughout the process.; Accessory proteins called licensing factors.",
+  "claim": "The Origin Recognition Complex remains on the DNA throughout the replication process.",
+  "kind": "structural",
+  "bin": "missing_construct",
+  "missing_construct": "located_in with temporal scope",
+  "entities": [
+   {
+    "text": "origin recognition complex",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "DNA",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "DNA replication",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "remains bound to",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-5.5-s7-2",
+  "page": "5.5",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/05%3A_DNA/5.05%3A_DNA_Replication",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 7,
+  "heading": "Licensing: positive control of replication",
+  "source": "These remain on the DNA throughout the process.; Accessory proteins called licensing factors.",
+  "claim": "Each origin of replication must be bound by licensing factors in order to be replicated.",
+  "kind": "structural",
+  "bin": "missing_construct",
+  "missing_construct": "necessity",
+  "entities": [
+   {
+    "text": "origin of replication",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "licensing factor",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "DNA replication",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "requires binding by",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-5.5-s7-3",
+  "page": "5.5",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/05%3A_DNA/5.05%3A_DNA_Replication",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 7,
+  "heading": "Licensing: positive control of replication",
+  "source": "These remain on the DNA throughout the process.; Accessory proteins called licensing factors.",
+  "claim": "Licensing factors are accessory proteins.",
+  "kind": "definitional",
+  "bin": "missing_construct",
+  "missing_construct": "is_a",
+  "entities": [
+   {
+    "text": "licensing factor",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "accessory protein",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "is_a",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-5.5-s8-1",
+  "page": "5.5",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/05%3A_DNA/5.05%3A_DNA_Replication",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 8,
+  "heading": "Licensing: positive control of replication",
+  "source": "These accumulate in the nucleus during G1 of the cell cycle.",
+  "claim": "Licensing factors accumulate in the nucleus during G1 of the cell cycle.",
+  "kind": "structural",
+  "bin": "missing_construct",
+  "missing_construct": "located_in with temporal scope",
+  "entities": [
+   {
+    "text": "licensing factor",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "nucleus",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "G1 phase",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "accumulates in",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-5.5-s9-1",
+  "page": "5.5",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/05%3A_DNA/5.05%3A_DNA_Replication",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 9,
+  "heading": "Licensing: positive control of replication",
+  "source": "They include: Cdc-6 and Cdt-1, which bind to the ORC and are essential for coating the DNA with; MCM proteins.",
+  "claim": "Licensing factors include Cdc-6 and Cdt-1.",
+  "kind": "definitional",
+  "bin": "missing_construct",
+  "missing_construct": "is_a",
+  "entities": [
+   {
+    "text": "licensing factor",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "Cdc-6",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "Cdt-1",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "includes",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-5.5-s9-2",
+  "page": "5.5",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/05%3A_DNA/5.05%3A_DNA_Replication",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 9,
+  "heading": "Licensing: positive control of replication",
+  "source": "They include: Cdc-6 and Cdt-1, which bind to the ORC and are essential for coating the DNA with; MCM proteins.",
+  "claim": "Cdc-6 and Cdt-1 bind to the Origin Recognition Complex.",
+  "kind": "structural",
+  "bin": "missing_construct",
+  "missing_construct": "binds_to",
+  "entities": [
+   {
+    "text": "Cdc-6",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "Cdt-1",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "origin recognition complex",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "binds to",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-5.5-s9-3",
+  "page": "5.5",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/05%3A_DNA/5.05%3A_DNA_Replication",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 9,
+  "heading": "Licensing: positive control of replication",
+  "source": "They include: Cdc-6 and Cdt-1, which bind to the ORC and are essential for coating the DNA with; MCM proteins.",
+  "claim": "Cdc-6 and Cdt-1 are essential for coating the DNA with MCM proteins.",
+  "kind": "effect",
+  "bin": "missing_construct",
+  "missing_construct": "necessity",
+  "entities": [
+   {
+    "text": "Cdc-6",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "Cdt-1",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "DNA",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "MCM protein",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "essential for",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-5.5-s10-1",
+  "page": "5.5",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/05%3A_DNA/5.05%3A_DNA_Replication",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 10,
+  "heading": "Licensing: positive control of replication",
+  "source": "Only DNA coated with MCM proteins (there are 6 of them) can be replicated.; Cdc-6 and Cdt-1 leave the ORCs (the latter by ubiquination and destruction in proteasomes).; The MCM proteins leave in front of the advancing replication fork.",
+  "claim": "Only DNA coated with MCM proteins can be replicated.",
+  "kind": "other",
+  "bin": "missing_construct",
+  "missing_construct": "necessity",
+  "entities": [
+   {
+    "text": "DNA",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "MCM protein",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "DNA replication",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "required for",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-5.5-s10-2",
+  "page": "5.5",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/05%3A_DNA/5.05%3A_DNA_Replication",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 10,
+  "heading": "Licensing: positive control of replication",
+  "source": "Only DNA coated with MCM proteins (there are 6 of them) can be replicated.; Cdc-6 and Cdt-1 leave the ORCs (the latter by ubiquination and destruction in proteasomes).; The MCM proteins leave in front of the advancing replication fork.",
+  "claim": "There are 6 MCM proteins.",
+  "kind": "quantitative",
+  "bin": "missing_construct",
+  "missing_construct": "count",
+  "entities": [
+   {
+    "text": "MCM protein",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "has count",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-5.5-s10-3",
+  "page": "5.5",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/05%3A_DNA/5.05%3A_DNA_Replication",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 10,
+  "heading": "Licensing: positive control of replication",
+  "source": "Only DNA coated with MCM proteins (there are 6 of them) can be replicated.; Cdc-6 and Cdt-1 leave the ORCs (the latter by ubiquination and destruction in proteasomes).; The MCM proteins leave in front of the advancing replication fork.",
+  "claim": "Cdc-6 and Cdt-1 leave the Origin Recognition Complexes.",
+  "kind": "process_description",
+  "bin": "missing_construct",
+  "missing_construct": "dissociation event",
+  "entities": [
+   {
+    "text": "Cdc-6",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "Cdt-1",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "origin recognition complex",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "dissociates from",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-5.5-s10-4",
+  "page": "5.5",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/05%3A_DNA/5.05%3A_DNA_Replication",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 10,
+  "heading": "Licensing: positive control of replication",
+  "source": "Only DNA coated with MCM proteins (there are 6 of them) can be replicated.; Cdc-6 and Cdt-1 leave the ORCs (the latter by ubiquination and destruction in proteasomes).; The MCM proteins leave in front of the advancing replication fork.",
+  "claim": "Cdt-1 leaves the Origin Recognition Complex by ubiquitination and destruction in proteasomes.",
+  "kind": "process_description",
+  "bin": "missing_construct",
+  "missing_construct": "mechanism (by means of)",
+  "entities": [
+   {
+    "text": "Cdt-1",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "origin recognition complex",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "ubiquitination",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "proteasome",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "removed by",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-5.5-s10-5",
+  "page": "5.5",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/05%3A_DNA/5.05%3A_DNA_Replication",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 10,
+  "heading": "Licensing: positive control of replication",
+  "source": "Only DNA coated with MCM proteins (there are 6 of them) can be replicated.; Cdc-6 and Cdt-1 leave the ORCs (the latter by ubiquination and destruction in proteasomes).; The MCM proteins leave in front of the advancing replication fork.",
+  "claim": "Proteasomes destroy Cdt-1.",
+  "kind": "effect",
+  "bin": "now",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "proteasome",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "Cdt-1",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "decreases",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-5.5-s10-6",
+  "page": "5.5",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/05%3A_DNA/5.05%3A_DNA_Replication",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 10,
+  "heading": "Licensing: positive control of replication",
+  "source": "Only DNA coated with MCM proteins (there are 6 of them) can be replicated.; Cdc-6 and Cdt-1 leave the ORCs (the latter by ubiquination and destruction in proteasomes).; The MCM proteins leave in front of the advancing replication fork.",
+  "claim": "MCM proteins leave the DNA in front of the advancing replication fork.",
+  "kind": "process_description",
+  "bin": "missing_construct",
+  "missing_construct": "spatial dissociation event",
+  "entities": [
+   {
+    "text": "MCM protein",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "DNA",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "replication fork",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "dissociates ahead of",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-5.6-s1-1",
+  "page": "5.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/05%3A_DNA/5.06%3A_The_Meselson_-_Stahl_Experiment",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 1,
+  "heading": "DNA Replication is Semiconservative",
+  "source": "The structure of DNA suggested to Watson and Crick the mechanism by which DNA — hence genes — could be copied faithfully.",
+  "claim": null,
+  "kind": "other",
+  "bin": "not_claim",
+  "missing_construct": null,
+  "entities": [],
+  "relation": null,
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "cost_usd": 0.0521644
+ },
+ {
+  "id": "kimball-5.6-s2-1",
+  "page": "5.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/05%3A_DNA/5.06%3A_The_Meselson_-_Stahl_Experiment",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 2,
+  "heading": "DNA Replication is Semiconservative",
+  "source": "They proposed that when the time came for DNA to be replicated, the two strands of the molecule separated from each other but; remained intact as each served as the template for the synthesis of; a complementary strand.",
+  "claim": "During DNA replication, the two strands of the DNA molecule separate from each other.",
+  "kind": "process_description",
+  "bin": "missing_construct",
+  "missing_construct": "process step",
+  "entities": [
+   {
+    "text": "DNA replication",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "DNA strand",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "separate during",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-5.6-s2-2",
+  "page": "5.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/05%3A_DNA/5.06%3A_The_Meselson_-_Stahl_Experiment",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 2,
+  "heading": "DNA Replication is Semiconservative",
+  "source": "They proposed that when the time came for DNA to be replicated, the two strands of the molecule separated from each other but; remained intact as each served as the template for the synthesis of; a complementary strand.",
+  "claim": "During DNA replication, each parental DNA strand remains intact.",
+  "kind": "process_description",
+  "bin": "missing_construct",
+  "missing_construct": "process step",
+  "entities": [
+   {
+    "text": "DNA replication",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "DNA strand",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "remains intact during",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-5.6-s2-3",
+  "page": "5.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/05%3A_DNA/5.06%3A_The_Meselson_-_Stahl_Experiment",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 2,
+  "heading": "DNA Replication is Semiconservative",
+  "source": "They proposed that when the time came for DNA to be replicated, the two strands of the molecule separated from each other but; remained intact as each served as the template for the synthesis of; a complementary strand.",
+  "claim": "During DNA replication, each parental DNA strand serves as the template for synthesis of a complementary strand.",
+  "kind": "process_description",
+  "bin": "missing_construct",
+  "missing_construct": "template_for",
+  "entities": [
+   {
+    "text": "DNA strand",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "complementary strand",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "template for",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-5.6-s3-1",
+  "page": "5.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/05%3A_DNA/5.06%3A_The_Meselson_-_Stahl_Experiment",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 3,
+  "heading": "DNA Replication is Semiconservative",
+  "source": "As this interpretative figure indicates, their results show that DNA molecules are not degraded and reformed from free nucleotides between cell divisions, but instead, each original strand remains intact as it builds a complementary strand from the nucleotides available to it.",
+  "claim": "DNA molecules are not degraded and reformed from free nucleotides between cell divisions.",
+  "kind": "process_description",
+  "bin": "missing_construct",
+  "missing_construct": "negation",
+  "entities": [
+   {
+    "text": "DNA molecule",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "nucleotide",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "cell division",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "not degraded between",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-5.6-s3-2",
+  "page": "5.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/05%3A_DNA/5.06%3A_The_Meselson_-_Stahl_Experiment",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 3,
+  "heading": "DNA Replication is Semiconservative",
+  "source": "As this interpretative figure indicates, their results show that DNA molecules are not degraded and reformed from free nucleotides between cell divisions, but instead, each original strand remains intact as it builds a complementary strand from the nucleotides available to it.",
+  "claim": "Each original DNA strand remains intact as it builds a complementary strand from available nucleotides.",
+  "kind": "process_description",
+  "bin": "missing_construct",
+  "missing_construct": "template_for",
+  "entities": [
+   {
+    "text": "DNA strand",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "complementary strand",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "nucleotide",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "builds from",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-5.6-s4-1",
+  "page": "5.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/05%3A_DNA/5.06%3A_The_Meselson_-_Stahl_Experiment",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 4,
+  "heading": "DNA Replication is Semiconservative",
+  "source": "This is called semiconservative replication because each daughter DNA molecule is one-half \"old\" and one-half \"new\".",
+  "claim": "Semiconservative replication is DNA replication in which each daughter DNA molecule is one-half old and one-half new.",
+  "kind": "definitional",
+  "bin": "missing_construct",
+  "missing_construct": "is_a",
+  "entities": [
+   {
+    "text": "semiconservative replication",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "daughter DNA molecule",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "is_a",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-5.6-s4-2",
+  "page": "5.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/05%3A_DNA/5.06%3A_The_Meselson_-_Stahl_Experiment",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 4,
+  "heading": "DNA Replication is Semiconservative",
+  "source": "This is called semiconservative replication because each daughter DNA molecule is one-half \"old\" and one-half \"new\".",
+  "claim": "Each daughter DNA molecule consists of one old strand and one new strand.",
+  "kind": "structural",
+  "bin": "missing_construct",
+  "missing_construct": "has_part",
+  "entities": [
+   {
+    "text": "daughter DNA molecule",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "DNA strand",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "has_part",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-5.6-s5-1",
+  "page": "5.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/05%3A_DNA/5.06%3A_The_Meselson_-_Stahl_Experiment",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 5,
+  "heading": "DNA Replication is Semiconservative",
+  "source": "Immortal strands.",
+  "claim": null,
+  "kind": "other",
+  "bin": "not_claim",
+  "missing_construct": null,
+  "entities": [],
+  "relation": null,
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-5.6-s6-1",
+  "page": "5.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/05%3A_DNA/5.06%3A_The_Meselson_-_Stahl_Experiment",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 6,
+  "heading": "DNA Replication is Semiconservative",
+  "source": "Note that the \"old\" strand (the red one in the top half of the figure) is immortal because — barring mutations or genetic recombination — it will continue to serve as an unchanging template down through the generations.",
+  "claim": "Barring mutation or genetic recombination, the old DNA strand continues to serve as an unchanging template through successive generations.",
+  "kind": "other",
+  "bin": "missing_construct",
+  "missing_construct": "persistence under condition",
+  "entities": [
+   {
+    "text": "DNA strand",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "mutation",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "genetic recombination",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "serves as template",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-5.6-s6-2",
+  "page": "5.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/05%3A_DNA/5.06%3A_The_Meselson_-_Stahl_Experiment",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 6,
+  "heading": "DNA Replication is Semiconservative",
+  "source": "Note that the \"old\" strand (the red one in the top half of the figure) is immortal because — barring mutations or genetic recombination — it will continue to serve as an unchanging template down through the generations.",
+  "claim": "The old template DNA strand is an immortal strand.",
+  "kind": "definitional",
+  "bin": "missing_construct",
+  "missing_construct": "is_a",
+  "entities": [
+   {
+    "text": "DNA strand",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "immortal strand",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "is_a",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-5.6-s7-1",
+  "page": "5.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/05%3A_DNA/5.06%3A_The_Meselson_-_Stahl_Experiment",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 7,
+  "heading": "DNA Replication is Semiconservative",
+  "source": "E. coli is a bacterium, but semiconservative replication of DNA also occurs in eukaryotes.",
+  "claim": "Escherichia coli is a bacterium.",
+  "kind": "definitional",
+  "bin": "missing_construct",
+  "missing_construct": "is_a",
+  "entities": [
+   {
+    "text": "Escherichia coli",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "bacterium",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "is_a",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-5.6-s7-2",
+  "page": "5.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/05%3A_DNA/5.06%3A_The_Meselson_-_Stahl_Experiment",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 7,
+  "heading": "DNA Replication is Semiconservative",
+  "source": "E. coli is a bacterium, but semiconservative replication of DNA also occurs in eukaryotes.",
+  "claim": "Semiconservative DNA replication occurs in eukaryotes.",
+  "kind": "other",
+  "bin": "missing_construct",
+  "missing_construct": "occurs_in",
+  "entities": [
+   {
+    "text": "semiconservative replication",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "eukaryote",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "occurs in",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-5.6-s8-1",
+  "page": "5.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/05%3A_DNA/5.06%3A_The_Meselson_-_Stahl_Experiment",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 8,
+  "heading": "DNA Replication is Semiconservative",
+  "source": "And because each DNA molecule in a eukaryote is incorporated in one chromosome, the replication of entire chromosomes is semiconservative as well.",
+  "claim": "In eukaryotes, each DNA molecule is incorporated in one chromosome.",
+  "kind": "structural",
+  "bin": "missing_construct",
+  "missing_construct": "part_of",
+  "entities": [
+   {
+    "text": "DNA molecule",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "chromosome",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "eukaryote",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "part_of",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-5.6-s8-2",
+  "page": "5.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/05%3A_DNA/5.06%3A_The_Meselson_-_Stahl_Experiment",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 8,
+  "heading": "DNA Replication is Semiconservative",
+  "source": "And because each DNA molecule in a eukaryote is incorporated in one chromosome, the replication of entire chromosomes is semiconservative as well.",
+  "claim": "In eukaryotes, replication of entire chromosomes is semiconservative.",
+  "kind": "other",
+  "bin": "missing_construct",
+  "missing_construct": "is_a",
+  "entities": [
+   {
+    "text": "chromosome replication",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "semiconservative replication",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "eukaryote",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "is_a",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-5.6-s9-1",
+  "page": "5.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/05%3A_DNA/5.06%3A_The_Meselson_-_Stahl_Experiment",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 9,
+  "heading": "DNA Replication is Semiconservative",
+  "source": "This also means that the eukaryotic chromosome contains one \"immortal strand\" of DNA.",
+  "claim": "The eukaryotic chromosome contains one immortal strand of DNA.",
+  "kind": "structural",
+  "bin": "missing_construct",
+  "missing_construct": "has_part",
+  "entities": [
+   {
+    "text": "eukaryotic chromosome",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "immortal strand",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "has_part",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ }
+]

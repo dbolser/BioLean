@@ -178,3 +178,75 @@ bulk run should check 30 claims a unit the same way, and stop if a unit falls be
 Cost at Haiku's rate ($0.012 per 1,000 words): about **$1.60 for the 136,000 words** of the nine units,
 plus about $2.50 for a 30-claim Opus check per unit. Fetching the text takes about 15 minutes (done
 for these units; cached locally).
+
+## G1.10b: the bulk run (2026-12-12, Sonnet 5.5 ran it)
+
+Haiku 5.5, one call a page, current `kimball_claims.py` (sentence splitter that keeps "e.g." whole).
+Claims are in `data/textbook/kimball/claims/unit-NN.json`, in the OpenStax record shape; grounding and
+round-2 fields are empty. The text was refetched first (the cache was gone); 15 of the 158 pages changed
+by a few words since PR 28, so `pages.tsv` is updated.
+
+**What was run:** 124 pages, 115,600 words. Left out: 8.3, 8.7 and 8.8 (past A-level), 23 of unit 19's
+30 pages (organism profiles; kept 19.1.1 taxonomy, 19.1.9 barcoding, 19.2A bacteria, 19.2B archaea,
+19.2C antibiotics, 19.3A viruses, 19.3E retroviruses) and the 11 pages with no text. Cost **$1.39**
+($0.012 per 1,000 words, as estimated).
+
+| unit | pages | records | claims | cost |
+|---|---:|---:|---:|---:|
+| 1 Chemical basis | 8 | 423 | 411 | $0.06 |
+| 2 Molecules of life | 14 | 584 | 569 | $0.09 |
+| 5 DNA | 15 | 653 | 602 | $0.11 |
+| 8 Meiosis | 5 | 232 | 206 | $0.04 |
+| 11 Genomics | 13 | 1,154 | 1,092 | $0.19 |
+| 16 Plants | 29 | 1,928 | 1,822 | $0.30 |
+| 17 Ecology | 21 | 1,694 | 1,540 | $0.25 |
+| 18 Evolution | 12 | 1,431 | 1,334 | $0.21 |
+| 19 Diversity | 7 | 1,105 | 1,045 | $0.15 |
+| **all** | **124** | **9,204** | **8,621** | **$1.39** |
+
+By `bin`: missing_construct 6,677 (77 percent), with_context 1,036, now 908 (so only 11 percent of these
+claims already fit the Lean core). 583 records are `not_claim`.
+
+**Per-unit check (rule 5).** For each unit, Opus 5.5 made claims from one to three pages of the topic
+(the 30 reference claims are its first 30 in order), and Opus judged, per sentence (seeing the two
+sentences before), which reference claims Haiku also states and whether each Haiku claim is true to the
+sentence. Files: `data/textbook/kimball/check/`.
+
+| unit | pages checked | reference claims Haiku states (of 30) | Haiku's claims on those sentences true to text |
+|---|---|---:|---:|
+| 1 | 1.5, 1.6 | 27 | 27 of 27 |
+| 2 | 2.3 | 29 | 30 of 30 |
+| 5 | 5.4, 5.5, 5.6 | 27 | 23 of 23 |
+| 8 | 8.2, 8.5 | 29 | 26 of 26 |
+| 11 | 11.2, 11.8 | 28 | 27 of 27 |
+| 16 | 16.2C | 28 | 26 of 28 |
+| 17 | 17.1A | 29 | 28 of 29 |
+| 18 | 18.6 | 29 | 41 of 41 |
+| 19 | 19.1.9 | 30 | 34 of 34 |
+| **all** | | **256 of 270 (95 percent)** | **262 of 265 (99 percent)** |
+
+No unit is below 25 of 30 on either reading of the board's rule (states the reference claim; claim true
+to text), so none was stopped. The 3 untrue claims: 16.2C moved "largely" from "because light largely
+stimulates opening" onto the stimulation, and swapped the bubble's direction in a potometer sentence;
+17.1A dropped "estimated" from "humans appropriate about 20 percent of net productivity". The 14 misses
+are mostly short definitions inside a longer sentence ("a proton is a hydrogen ion", "water is a polar
+molecule") and one hedged restatement. Cost of the checks: **$4.05** (Opus reference $1.32, judge
+$2.73), more than the $2.50 estimated because the judge runs about $0.30 a unit. Total spend $5.44.
+
+**Reading the numbers.** The check samples 14 to 23 sentences a unit from one topic page, so it
+catches a unit-wide failure but not a rare one: 3 untrue claims in 265 is a rate of about 1 percent,
+with a wide margin (the judge's own noise was about 3 in 30 in PR 28). Lists are one sentence: the
+extractor joins list items with ";" into one sentence, and the claims follow the list items (16.5C
+cytokinin signalling gives 7 claims from one "sentence").
+
+**What review found.** CodeRabbit left 27 minor comments on single claims (of 8,621): about half ask for
+a qualifier kept (a condition, a comparison's baseline), a few say a `now` claim has no signed effect
+(binding, participation), one says a name stayed unresolved. Same kinds of fault as the 3 untrue claims
+above, at a similar rate. Two were new: **19 of the 5,639 sentences (0.3 percent; 7 in unit 1, 11 in
+2.10, 1 in unit 17) got no record at all**, not even `not_claim`; and `bin` is the weakest label, so a
+compile pass over the `now` claims must check each has a signed effect.
+
+**Not done:** 7.6, 15.11 and 20.5 (sex linkage, taxes and kineses, chi-squared). The extractor fetches
+whole units, so these need a page-level option or a small fetch of units 7, 15 and 20. Grounding,
+round-2 fields and a Lean pass are next (board).
+

@@ -18,6 +18,17 @@ no cell while lineage has no paper, so it was not imported. A parent's or child'
 of the 18 (parent 5, child 10); that is Dan's call (TODO.md, Blocked on Dan). CL comments cite 17 more PMIDs
 (mostly the dendritic-cell ontology paper, PMID 19243617); none would move a cell, so they are left out.
 
+## 2026-12-12 (G1.10b: Kimball bulk run)
+
+Haiku 5.5 made **8,621 atomic claims** from 124 pages of Kimball's *Biology* (units 1, 2, 5, 8, 11,
+16, 17, 18 and 19; CC BY 3.0) for $1.39: `data/textbook/kimball/claims/`. Only 908 (11 percent) are `now`
+effects that fit the Lean core as they stand; 77 percent are `missing_construct`.
+Per-unit check against Opus on 30 claims each: Haiku states 256 of 270 reference claims and 262 of its 265
+claims on those sentences are true to the text (3 untrue: a moved "largely", a swapped direction, a dropped
+"estimated"); every unit is at 27 or more of 30, so none was stopped. Checks cost $4.05, total $5.44.
+The cached text was gone and was refetched; 15 pages had changed by a few words. 7.6, 15.11 and 20.5 are
+not in yet (the extractor fetches whole units).
+
 ## 2026-12-12 (G1.12: choosing claims with the judge in the loop)
 
 - **G1 is 0.3 percent: 1 of 301 AQA knowledge rows is said whole** by its compiled claims read back in English, after
