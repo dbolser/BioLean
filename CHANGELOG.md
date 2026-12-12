@@ -2,6 +2,27 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-12 (G3.13: Parkinson's symptoms joined to the model)
+
+- **Symptoms joined: 15 of 124 (12.1 percent), from 4. Parkinson's lowest share: 12.1 percent, from 3.2 (still
+  symptoms; steps 15.8).** Newly joined: parkinsonism, tremor, pill-rolling tremor, akinesia, dysarthria, gait
+  disturbance, freezing of gait, apathy, Lewy bodies, dementia, cognitive impairment.
+- **Design, no core change** (`docs/g3-joins.md`, "G3.13"). One statement per symptom, "step raises symptom", from the
+  step DisMech or the field names: motor signs from basal ganglia circuit dysfunction, chained from nigral neuron loss;
+  apathy and urinary urgency from striatal dopamine loss; cognitive, olfactory and autonomic symptoms from
+  alpha-synuclein aggregation.
+- **Rule 4: HPO's papers settled nothing.** The checklist cites PubMed ids for 87 of 124 terms. The search now reads a
+  link's `seed_pmids` first and skips Europe PMC when they give 2 sound papers. 25 links had seeds (16 distinct papers);
+  none gave a sound quote. They are family and case reports that list features; they say which symptoms a subtype
+  has, not what causes them.
+- **Evidence search** (Sonnet 5.5, Haiku 5.5, prompt v2): 31 links, 169 quotes, all found word for word, 53 sound, 11
+  links at the bar, 13 one paper short, 7 with none. $7.01: $0.64 a joined symptom, $0.14 a sound quote. A review told
+  to reject turned down 3 of the 39 sound quotes on the joined links (`rejected.tsv`); none fell below the bar.
+- **Cautions.** 30 of 49 kept quotes are from reviews and 36 are dated 2026. Pill-rolling tremor and apathy each carry a
+  sound quote against. Tremor rests on the dimmer-switch model, where the basal ganglia only trigger tremor.
+- The `claude` CLI login expired mid-run, so nigral gliosis and depression were not searched; the CLI's own message
+  (printed on stdout) now shows in the error instead of an empty string.
+
 ## 2026-12-12 (G3.8: Parkinson's genes and treatments joined to the model)
 
 - **Genes joined: 11 of 15 (73.3 percent), from 0. Treatments joined: 18 of 29 (62.1 percent), from 0.

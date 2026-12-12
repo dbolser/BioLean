@@ -4,10 +4,11 @@
     "parkinsons": {
       "lean_modules": [
         "BioLean.Stress.Parkinsons",
-        "BioLean.Stress.Parkinsons.Joins"
+        "BioLean.Stress.Parkinsons.Joins",
+        "BioLean.Stress.Parkinsons.SymptomJoins"
       ],
       "mapping_file": "data/diseases/mappings/parkinsons.tsv",
-      "notes": "Program 12 Parkinson's chain (12 statements, 59 checked quotes; 7-link main chain to 4 motor symptoms plus 2-link disconnected side branch). G3.8 adds BioLean.Stress.Parkinsons.Joins: one derivation per checklist gene or treatment joined to a step or symptom."
+      "notes": "Program 12 Parkinson's chain (12 statements, 59 checked quotes; 7-link main chain to 4 motor symptoms plus 2-link disconnected side branch). G3.8 adds BioLean.Stress.Parkinsons.Joins: one derivation per checklist gene or treatment joined to a step or symptom. G3.13 adds BioLean.Stress.Parkinsons.SymptomJoins: one derivation per checklist symptom joined to the step that causes it, chained from nigral neuron loss for motor signs."
     }
   }
 }

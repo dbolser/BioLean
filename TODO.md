@@ -41,12 +41,10 @@ Each goal needs a measure that a script can compute. The measures below are prop
 |---|---|---|---|
 | G1 | Formalise 90 percent of A-level biology in Lean | share of AQA 7402 knowledge rows (`data/alevel/spec.tsv`) whose claims all compile and, read back in English, say the whole row. OCR A and 200 mark-scheme points are checks we do not tune to | 12.6 percent: 38 of 301 AQA knowledge rows said whole by their compiled claims read back in English; 105 in part, 30 not at all, 128 with no claim (`scripts/coverage/g1.py`, Haiku judge, `docs/g1-judge.md`; a rerun moves it by about 2 rows). 37 of the 38 are in section 3.1, written row by row (G1.4: 37 of 53 rows; 181 of its 276 terms are local and no claim has evidence yet). 121 rows are topic headings; 12 (section 3.1) are judged against 73 pinned required facts, 58 stated. Before G1.4: 0.3 percent |
 | G2 | Capture 90 percent of human immunology, with evidence, in a formal model | the lowest of five shares, each stated in Lean with a paper: immune cells (CL, 576), processes (GO, 662), genes (GO annotation, 1,364), reactions (Reactome, 1,917), inborn errors (IUIS, 559); lists in `data/immunology/` | 12.0 percent, set by cells: cells 69 of 576 (12.0), processes 258 of 662 (39.0), genes 1,364 of 1,364 (by construction), reactions 1,894 of 1,917 (98.8; 505 in full), inborn errors 344 of 559 (61.5). PRs 29 to 35 and 39 |
-| G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 0 of 100 small. Parkinson's lowest share 3.2 percent (symptoms, 4 of 124); steps 15.8, treatments 62.1, genes 73.3 percent |
+| G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 0 of 100 small. Parkinson's lowest share 12.1 percent (symptoms, 15 of 124); steps 15.8, treatments 62.1, genes 73.3 percent |
 
 ## In progress
 
-- **G3.13 Parkinson's symptoms joined to the model** (Opus 5.5, branch g3.13-parkinsons-symptoms, 2026-12-12).
-  Each checklist symptom linked to the step that causes it, 2 sound quotes from 2 papers; HPO's PMIDs read first.
 
 ## Ready
 
@@ -150,6 +148,14 @@ Days 6 to 10:
   Next step: add the 5 unsearched drugs to `data/evidence/parkinsons_join_links.json` (resting tremor, as
   trihexyphenidyl), rerun with `--max-papers 48` for the 9 short links (cached papers cost nothing), at most 5
   searches side by side (Europe PMC answered 503 at 14). Commands: `docs/g3-joins.md`, "How to rerun".
+- **G3.13b Parkinson's: the next symptoms** (bulk; G3.13 merged; needs the `claude` CLI login, under Blocked).
+  Next step: run the 2 links that did not run (`--ids S-nigralGliosis,S-depression`), then the 13 one paper short
+  (dystonia, hypomimic face, shuffling gait, hypokinesia, monotonic speech, micrographia, weak voice, urinary urgency,
+  hallucinations, mental deterioration, hyposmia, anosmia, dysphagia) with `--max-papers 48` (cached papers are free).
+  Then add links for the next symptoms by HPO subtype count (`docs/g3-joins.md`, "G3.13"): sleep disturbance, anxiety,
+  fatigue, dyskinesia; the pyramidal signs (hyperreflexia, Babinski, spasticity) come from monogenic subtypes and have
+  no step in the model. About $0.64 a joined symptom. HPO's cited papers settled none, so skip `symptom_seeds.py` for
+  new diseases unless a disease's HPO papers are mechanistic.
 - **G3.8c Genes and treatments for the other large diseases** (bulk; after G3.10 gives a second model). The G3.8
   design and scripts take any disease: `chembl_mechanisms.py <slug>`, a `<slug>_join_links.json`, `render_joins.py`.
   About $0.29 a link.
@@ -215,6 +221,9 @@ Any time:
 
 ## Blocked on Dan
 
+- **The `claude` CLI login has expired (from G3.13, 2026-12-12).** Every evidence search and judge script calls
+  `claude -p`; it now answers "this login reached its time limit and cannot be renewed". Run `claude auth login`, or
+  `claude setup-token` and set `CLAUDE_CODE_OAUTH_TOKEN` for unattended jobs. G3.13b, G3.8b and G3.7 wait on it.
 - **May a parent's or child's definition paper stand in for a cell's own (from G2.16)?** 18 immune cells with
   lineage, markers and a function have no paper on lineage or markers (neutrophil, granulocyte, dendritic cell,
   alpha-beta T cell, ...). Their own CL definitions cite only textbooks, GO curators or web pages. The paper of an is_a parent's definition
@@ -298,6 +307,14 @@ Any time:
 
 ## Done (last 7 days)
 
+- 2026-12-12 pull request PRNUM (G3.13, Opus 5.5): Parkinson's symptoms joined to the model (`docs/g3-joins.md`, "G3.13").
+  One statement per symptom, "step raises symptom", chained from nigral neuron loss for motor signs; no core change.
+  **Symptoms 4 to 15 of 124 (12.1 percent); Parkinson's lowest share 3.2 to 12.1 percent (still symptoms; steps 15.8).**
+  31 of 33 links run, 11 at the 2-paper bar, 13 one paper short. $7.01 ($0.64 a joined symptom, $0.14 a sound
+  quote). Rule 4: HPO cites PubMed ids for 87 of 124 terms; read first, they **settled 0 links** (16 case and family
+  reports that list features, never a cause). Review rejected 3 of 39 sound quotes, none below the bar. G3.6 had no
+  result on the board, so Sonnet searched and Haiku checked. 2 links (nigral gliosis, depression) did not run: the
+  `claude` CLI login expired mid-run.
 - 2026-12-12 pull request 42 (G3.8, Fable 5.2): Parkinson's genes and treatments joined to the model
   (`docs/g3-joins.md`). One statement each, in the existing core: gene or drug has a signed effect on a step;
   COMT and decarboxylase inhibitors go through the amount of levodopa (`viaAmount`). **Genes 0 to 11 of 15 (73.3
