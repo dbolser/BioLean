@@ -48,10 +48,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 - **G1.11b Compile the Kimball claims** (PR 41; Opus review-fix agent for its 13 CodeRabbit threads, 2026-12-12 09:5x UTC).
 
-- **C10 Full Lean build in GitHub Actions** (Codex GPT-6.2 Sol, `t3/github-actions-lean-build`, 2026-12-12).
-  PR 53's first cold build ended with SIGTERM at 3,252 of 3,274 jobs after 10 min 35 s. Use one Lean runtime
-  thread to serialize Lake's compiler invocations. Next step: record the instrumented cold run.
-
 ## Ready
 
 Seeded by S1 from `docs/plan-2026-12-goals.md` section 4, which has the order, what each task
@@ -355,6 +351,10 @@ Any time:
 - Evidence kinds: keep the 13 kinds, store the ECO code, weights from a table (task C4).
 
 ## Done (last 7 days)
+
+- 2026-12-12 pull request 53 (C10, Codex GPT-6.2 Sol): the [cold default Lean build](https://github.com/dbolser/BioLean/actions/runs/48967279795)
+  passed on `ubuntu-latest` with one Lean runtime thread. Build 21 min 46 s, job 23 min 48 s, peak sampled RAM
+  12,750 of 15,700 MiB, zero swap used. Mathlib cache only.
 
 - 2026-12-12 pull request 52 (G2.17b, Opus 5.5): functions from the CL definitions' own text. **Cells share 77 to 83
   of 576 (14.4 percent); 72 without mouse evidence.** Only 17 of the 177 definitions state a function at all (160 give
