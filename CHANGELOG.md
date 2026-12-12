@@ -85,6 +85,23 @@ signals to which; a sixth list (about 300 CellPhoneDB cytokine pairs) is not wor
   biology rows), leaving ecology/nutrient cycles, Mendelian inheritance, evolution/biodiversity,
   plant transport and biotechnology untouched.
 
+## 2026-12-11 (evidence codes to our 13 kinds, task C4)
+- `data/evidence/evidence_codes.tsv` maps all 26 GO evidence codes and 2,200 of 2,217 live ECO
+  terms to an `EvidenceKind` and its weight. GO codes come from the ECO project's own
+  `gaf-eco-mapping.txt` (pinned copy); ECO terms take their kind from 16 hand-chosen anchor terms by
+  walking up ECO is_a (`data/evidence/eco_anchors.tsv`). Importers call `biolean.evidence.lookup`;
+  an unmapped code raises. `Evidence` gained `eco : Option String` to keep the code as provenance.
+- Weights: IMP and IGI 0.7 (mechanistic); EXP, IDA, IPI 0.5 (in vitro); IEP and every
+  high-throughput code 0.5 (observational); TAS 0.6; IC 0.8 (curated); similarity codes (ISS, ISO,
+  IBA ...) 0.3; IEA and RCA 0.3; NAS 0 (hypothesis); ND dropped.
+- The weight comes from the kind, so two codes of one kind cannot differ. A per-code weight needs a
+  weight on the item, which is a core change.
+- 17 ECO terms have no anchor and are rejected. They are the roots, the "used in manual assertion"
+  axis, and combinatorial terms that ECO defines only by intersection, with no is_a parent.
+- ECO's "in vivo assay evidence" is defined as tissue grown in a medium, and the "in vivo X assay"
+  terms are not below it. So ECO cannot tell an in vivo direct assay from an in vitro one, and both
+  get the in vitro weight.
+
 ## 2026-12-11 (which sources to import first)
 
 SIGNOR has 11,976 direct human activity-effect rows with a numeric PMID. HPO has

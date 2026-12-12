@@ -1,0 +1,26 @@
+# Hand-chosen ECO anchors: the only hand-made part of the evidence-code table (task C4).
+# An ECO term takes the kind of its anchors, found by walking up ECO is_a (scripts/evidence/build_table.py):
+#   1. an override anchor anywhere above the term (or the term itself) wins; several: the lowest weight;
+#   2. otherwise the nearest anchor; ties: the lowest weight, then the earlier row here.
+# ECO's 'in vivo assay evidence' (ECO:0000178) is defined as tissue grown in a medium and has no
+# in vivo X assay terms below it, so it gets no anchor; it stays inVitro through direct assay.
+# Terms with no anchor above them are left out of the table, so a lookup of them fails loudly.
+# kind is a BioLean EvidenceKind (BioLean/Evidence.lean); "-" means drop the item: it is not evidence.
+# Columns: eco_id, eco_label, kind, override, why
+eco_id	eco_label	kind	override	why
+ECO:0000035	no evidence data found	-	yes	ND: the curator found nothing; never evidence
+ECO:0000501	evidence used in automatic assertion	textMined	yes	IEA: no person checked it; same weight as other machine-made relations
+ECO:0006055	high throughput evidence	observational	yes	HTP, HDA, HMP, HGI, HEP: screens, one gene among thousands; weaker than the matching small-scale code
+ECO:0000034	author statement without traceable support	hypothesis	yes	NAS: an author says so with no traceable data; recorded, contributes no belief
+ECO:0000006	experimental evidence	inVitro	no	EXP and any experiment of unstated design: the lowest experimental weight
+ECO:0000059	experimental phenotypic evidence	mechanistic	no	IMP, IGI: perturb a gene, see the phenotype
+ECO:0000179	animal model system study evidence	mechanistic	no	in vivo study in an animal model
+ECO:0000002	direct assay evidence	inVitro	no	IDA, IPI: an assay; most GO direct assays are in vitro or in cells
+ECO:0000008	expression pattern evidence	observational	no	IEP: where or when a gene is expressed; correlation, not cause
+ECO:0000180	clinical study evidence	observational	no	clinical study of unstated design; a trial needs its own record to count as rct
+ECO:0000041	similarity evidence	crossSpecies	no	ISS, ISO, ISA, ISM, IGC, IBA, IBD, IKR, IRD: inferred from another gene or taxon by similarity
+ECO:0007672	computational evidence	textMined	no	other predictions: machine-made, weight as text mining (ISM ties here with similarity at the same weight)
+ECO:0000212	combinatorial evidence	textMined	no	RCA: computational integration of several data sets
+ECO:0006151	documented statement evidence	review	no	TAS: an author statement with a traceable reference
+ECO:0000311	imported information	curatedDb	no	imported from another curated database
+ECO:0000361	inferential evidence	curatedDb	no	IC: a curator infers it from other annotations
