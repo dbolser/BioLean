@@ -48,8 +48,8 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 - G3.12e aHUS: the broken link and the other checklists: Opus, delegated thread, 2026-12-12 22:30 UTC.
 - G3.8d RA genes and last treatments: Opus, delegated thread, 2026-12-12 22:13 UTC.
-- G2.16e The 22 cells G2.16d left out: Opus, delegated thread, 2026-12-12 22:23 UTC (PR 97 open).
 - G3.12f Sign and search hemophilia A, then sickle cell: Opus, delegated thread, 2026-12-12 22:49 UTC.
+- G3.8c Type 2 diabetes genes and treatments: Opus, delegated thread, 2026-12-12 23:05 UTC.
 
 ## Ready
 
