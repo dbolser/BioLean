@@ -39,7 +39,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 | id | goal | measure | now |
 |---|---|---|---|
-| G1 | Formalise 90 percent of A-level biology in Lean | share of AQA 7402 knowledge rows (`data/alevel/spec.tsv`) whose claims all compile and, read back in English, say the whole row. OCR A and 200 mark-scheme points are checks we do not tune to | 20.3 percent: 61 of 301 AQA knowledge rows said whole by their compiled claims read back in English; 89 in part, 30 not at all, 121 with no claim (`scripts/coverage/g1.py`, Haiku judge, `docs/g1-judge.md`; a selector rerun moves it by 2 or 3 rows). 59 of the 61 were written row by row: 38 of 53 rows of section 3.1 (G1.4) and all 21 plain rows of 3.2 (G1.9a); 204 of the 356 terms are local and no claim has evidence yet. 121 rows are topic headings; 12 (section 3.1) are judged against 73 pinned required facts, 57 stated. Before G1.4: 0.3 percent |
+| G1 | Formalise 90 percent of A-level biology in Lean | share of AQA 7402 knowledge rows (`data/alevel/spec.tsv`) whose claims all compile and, read back in English, say the whole row. OCR A and 200 mark-scheme points are checks we do not tune to | 20.3 percent: 61 of 301 AQA knowledge rows said whole by their compiled claims read back in English; 90 in part, 28 not at all, 122 with no claim (`scripts/coverage/g1.py`, Haiku judge, `docs/g1-judge.md`; a selector rerun moves it by 2 or 3 rows). 59 of the 61 were written row by row: 38 of 53 rows of section 3.1 (G1.4) and all 21 plain rows of 3.2 (G1.9a); 205 of the 357 terms are local and no claim has evidence yet. 121 rows are topic headings; 12 (section 3.1) are judged against 73 pinned required facts, 57 stated. Before G1.4: 0.3 percent |
 | G2 | Capture 90 percent of human immunology, with evidence, in a formal model | the lowest of five shares, each stated in Lean with a paper: immune cells (CL, 576), processes (GO, 662), genes (GO annotation, 1,364), reactions (Reactome, 1,917), inborn errors (IUIS, 559); lists in `data/immunology/` | 12.0 percent, set by cells: cells 69 of 576 (12.0), processes 258 of 662 (39.0), genes 1,364 of 1,364 (by construction), reactions 1,894 of 1,917 (98.8; 505 in full), inborn errors 344 of 559 (61.5). PRs 29 to 35 and 39 |
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 0 of 100 small. Parkinson's lowest share 0 (genes, treatments); steps 15.8 percent |
 
@@ -284,7 +284,9 @@ Any time:
   percent (61 of 301); all 21 plain rows of 3.2 said whole** (Haiku; Opus as second judge 20, same verdict on 36 of
   37). 148 claims, all compiled first time; 3 rows of the gain are selector noise elsewhere. **Rule 5 sample: Opus is
   good enough as the writer** (21 of 21, 1.1 new local terms a row, 11 minutes to the judged result; Fable on 3.1: 35
-  of 41, 3.4, 25 minutes), though 3.2's plain rows are easier than 3.1's. About $2 of model calls.
+  of 41, 3.4, 25 minutes), though 3.2's plain rows are easier than 3.1's. About $2 of model calls. Review fixes (bare claims are universal): the
+  mitosis, drug-antibody and daughter-chromosome claims scoped, osmosis made a local term under GO water transport;
+  149 claims, G1 unchanged.
 
 - 2026-12-12 pull request 40 (G1.4, Fable 5.2): AQA section 3.1 written row by row. **G1 0.3 to 12.6 percent (38 of
   301); 37 of the 53 rows of 3.1 said whole**, 15 in part, 1 with no claim; 58 of 73 required facts. 391 claims in

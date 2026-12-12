@@ -49,11 +49,11 @@ aqa-3.2.2-4.b	3.2.2-4	.rel #after @mitosis @dna_replication	Mitosis comes after 
 aqa-3.2.2-4.c	3.2.2-4	.rel #provides @dna_replication @mitosis	DNA replication supplies the copied DNA that mitosis shares out
 aqa-3.2.2-4.d	3.2.2-4	.consumes @mitosis @nucleus 1	Mitosis divides one nucleus
 aqa-3.2.2-4.e	3.2.2-4	.produces @mitosis @nucleus 2	Mitosis gives two nuclei
-aqa-3.2.2-4.f	3.2.2-4	.consumes (@cell_division.inCtx { cellType := @eukaryotic_cell }) @eukaryotic_cell 1	One parent cell divides
-aqa-3.2.2-4.g	3.2.2-4	.produces (@cell_division.inCtx { cellType := @eukaryotic_cell }) @eukaryotic_cell 2	Division gives two daughter cells
-aqa-3.2.2-4.h	3.2.2-4	.rel #part (@cell_division.inCtx { cellType := @eukaryotic_cell }) @mitosis	Division of a eukaryotic cell includes mitosis
+aqa-3.2.2-4.f	3.2.2-4	.consumes (@cell_division.refine #partof @mitotic_cell_cycle) @eukaryotic_cell 1	One parent cell divides
+aqa-3.2.2-4.g	3.2.2-4	.produces (@cell_division.refine #partof @mitotic_cell_cycle) @eukaryotic_cell 2	Division gives two daughter cells
+aqa-3.2.2-4.h	3.2.2-4	.rel #part (@cell_division.refine #partof @mitotic_cell_cycle) @mitosis	Mitotic cell division includes mitosis
 aqa-3.2.2-4.i	3.2.2-4	.rel #char (@cell.refine #formed @mitosis) @genetic_identity	The daughter cells of mitosis are genetically identical to the parent
-aqa-3.2.2-4.j	3.2.2-4	.rel #derives (@chromosome.refine #formed @mitosis) @dna_replication	Each daughter gets a copy made in replication
+aqa-3.2.2-4.j	3.2.2-4	.rel #part (@cell.refine #formed @mitosis) (@chromosome.refine #formed @dna_replication)	Each daughter cell has a chromosome copy made in replication
 aqa-3.2.2-6.a	3.2.2-6	.rel #in @cytokinesis @cytoplasm	Cytokinesis divides the cytoplasm
 aqa-3.2.2-6.b	3.2.2-6	.quant .most (.rel #precedes @mitosis @cytokinesis)	Cytokinesis usually follows mitosis
 aqa-3.2.2-6.c	3.2.2-6	.produces @cytokinesis @cell 2	Cytokinesis gives two new cells
@@ -104,6 +104,7 @@ aqa-3.2.3-3.n	3.2.3-3	.rel #isa @na_glucose_cotransport @membrane_transport	Co-t
 aqa-3.2.3-3.o	3.2.3-3	.rel #occurs @na_glucose_cotransport (@intestinal_epithelial_cell.inCtx { anatomy := @ileum, taxon := @mammalia })	Ileum epithelial cells of mammals take up glucose by co-transport
 aqa-3.2.3-3.p	3.2.3-3	.rel #in @na_glucose_cotransport @glucose	Co-transport here moves glucose
 aqa-3.2.3-3.q	3.2.3-3	.rel #in @na_glucose_cotransport @sodium	Co-transport here moves sodium ions
+aqa-3.2.3-3.r	3.2.3-3	.rel #isa @osmosis @water_transport	Osmosis is a kind of water transport
 aqa-3.2.3-4.a	3.2.3-4	.effect (@surface_area.inCtx { component := @membrane }) .pos (.phenotype @transport_rate)	More membrane surface area speeds transport
 aqa-3.2.3-4.b	3.2.3-4	.effect @channel_protein .pos (.phenotype @transport_rate)	More channel proteins speed transport
 aqa-3.2.3-4.c	3.2.3-4	.effect @carrier_protein .pos (.phenotype @transport_rate)	More carrier proteins speed transport
@@ -144,6 +145,6 @@ aqa-3.2.4-16.a	3.2.4-16	.rel #isa @monoclonal_antibody @antibody	A monoclonal an
 aqa-3.2.4-16.b	3.2.4-16	.rel #role @monoclonal_antibody @diagnostic_agent	Monoclonal antibodies are used in medical diagnosis
 aqa-3.2.4-16.c	3.2.4-16	.rel #part @antibody_drug_conjugate @monoclonal_antibody	A drug can be joined to a monoclonal antibody
 aqa-3.2.4-16.d	3.2.4-16	.rel #part @antibody_drug_conjugate @drug	The joined molecule carries a drug
-aqa-3.2.4-16.e	3.2.4-16	.rel #cov @drug @monoclonal_antibody	The drug is bonded to the antibody
+aqa-3.2.4-16.e	3.2.4-16	.rel #cov (@drug.refine #partof @antibody_drug_conjugate) @monoclonal_antibody	The drug is bonded to the antibody
 aqa-3.2.4-16.f	3.2.4-16	.rel #molint @monoclonal_antibody (@antigen.refine #partof @target_cell)	The antibody binds an antigen on the chosen cell type
 aqa-3.2.4-16.g	3.2.4-16	.effect @antibody_drug_conjugate .pos (.amount (@drug.inCtx { cellType := @target_cell }))	The antibody carries the drug to the chosen cells

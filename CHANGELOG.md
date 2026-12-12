@@ -12,6 +12,11 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
   parts and steps), so this flatters the comparison. Context (`inCtx`, `refine`) stood in for most would-be local terms.
 - The one row Opus marks in part (3.2.1.3-5) is history of ideas; 3.2.2-11 still lacks its "because" (C12).
   `docs/g1-judge.md`, "Section 3.2, plain rows".
+- Review fixes: three claims stated too broadly for a universal reading are scoped (division that includes
+  mitosis is now mitotic cell division, not all eukaryotic division; only the drug in an antibody-drug conjugate is
+  bonded to the antibody; each daughter cell has a chromosome made in replication). Osmosis was GO:0006833 "water
+  transport", which includes transpiration; it is now a local term, a kind of water transport. 149 claims; G1 stays
+  61 of 301, all four rows keep their verdicts.
 
 ## 2026-12-12 (G1.4: AQA section 3.1 written row by row)
 

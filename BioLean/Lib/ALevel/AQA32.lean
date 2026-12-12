@@ -311,19 +311,19 @@ def aqa_3_2_2_4_e : Statement where
 def aqa_3_2_2_4_f : Statement where
   id := "aqa-3.2.2-4.f"
   text := "One parent cell divides"
-  claim := .consumes (e_GO_0051301.inCtx { cellType := e_CL_0000255 }) e_CL_0000255 1
+  claim := .consumes (e_GO_0051301.refine Rel.partOf e_GO_0000278) e_CL_0000255 1
   evidence := []
 /-- Division gives two daughter cells -/
 def aqa_3_2_2_4_g : Statement where
   id := "aqa-3.2.2-4.g"
   text := "Division gives two daughter cells"
-  claim := .produces (e_GO_0051301.inCtx { cellType := e_CL_0000255 }) e_CL_0000255 2
+  claim := .produces (e_GO_0051301.refine Rel.partOf e_GO_0000278) e_CL_0000255 2
   evidence := []
-/-- Division of a eukaryotic cell includes mitosis -/
+/-- Mitotic cell division includes mitosis -/
 def aqa_3_2_2_4_h : Statement where
   id := "aqa-3.2.2-4.h"
-  text := "Division of a eukaryotic cell includes mitosis"
-  claim := .rel Rel.hasPart (e_GO_0051301.inCtx { cellType := e_CL_0000255 }) e_GO_0140014
+  text := "Mitotic cell division includes mitosis"
+  claim := .rel Rel.hasPart (e_GO_0051301.refine Rel.partOf e_GO_0000278) e_GO_0140014
   evidence := []
 /-- The daughter cells of mitosis are genetically identical to the parent -/
 def aqa_3_2_2_4_i : Statement where
@@ -331,11 +331,11 @@ def aqa_3_2_2_4_i : Statement where
   text := "The daughter cells of mitosis are genetically identical to the parent"
   claim := .rel ⟨.ro, 53, false⟩ (e_CL_0000000.refine ⟨.ro, 2354, false⟩ e_GO_0140014) e_BLN_genetic_identity
   evidence := []
-/-- Each daughter gets a copy made in replication -/
+/-- Each daughter cell has a chromosome copy made in replication -/
 def aqa_3_2_2_4_j : Statement where
   id := "aqa-3.2.2-4.j"
-  text := "Each daughter gets a copy made in replication"
-  claim := .rel ⟨.ro, 1000, false⟩ (e_GO_0005694.refine ⟨.ro, 2354, false⟩ e_GO_0140014) e_GO_0006260
+  text := "Each daughter cell has a chromosome copy made in replication"
+  claim := .rel Rel.hasPart (e_CL_0000000.refine ⟨.ro, 2354, false⟩ e_GO_0140014) (e_GO_0005694.refine ⟨.ro, 2354, false⟩ e_GO_0006260)
   evidence := []
 /-- Cytokinesis divides the cytoplasm -/
 def aqa_3_2_2_6_a : Statement where
@@ -581,19 +581,19 @@ def aqa_3_2_3_3_g : Statement where
 def aqa_3_2_3_3_h : Statement where
   id := "aqa-3.2.3-3.h"
   text := "Osmosis is a way across a membrane"
-  claim := .rel Rel.isA e_GO_0006833 e_BLN_membrane_transport
+  claim := .rel Rel.isA e_BLN_osmosis e_BLN_membrane_transport
   evidence := []
 /-- Osmosis moves water -/
 def aqa_3_2_3_3_i : Statement where
   id := "aqa-3.2.3-3.i"
   text := "Osmosis moves water"
-  claim := .rel Rel.hasInput e_GO_0006833 e_CHEBI_15377
+  claim := .rel Rel.hasInput e_BLN_osmosis e_CHEBI_15377
   evidence := []
 /-- A water potential difference drives osmosis -/
 def aqa_3_2_3_3_j : Statement where
   id := "aqa-3.2.3-3.j"
   text := "A water potential difference drives osmosis"
-  claim := .effect e_BLN_wp_difference .pos (.process e_GO_0006833)
+  claim := .effect e_BLN_wp_difference .pos (.process e_BLN_osmosis)
   evidence := []
 /-- Active transport is a way across a membrane -/
 def aqa_3_2_3_3_k : Statement where
@@ -636,6 +636,12 @@ def aqa_3_2_3_3_q : Statement where
   id := "aqa-3.2.3-3.q"
   text := "Co-transport here moves sodium ions"
   claim := .rel Rel.hasInput e_BLN_na_glucose_cotransport e_CHEBI_29101
+  evidence := []
+/-- Osmosis is a kind of water transport -/
+def aqa_3_2_3_3_r : Statement where
+  id := "aqa-3.2.3-3.r"
+  text := "Osmosis is a kind of water transport"
+  claim := .rel Rel.isA e_BLN_osmosis e_GO_0006833
   evidence := []
 /-- More membrane surface area speeds transport -/
 def aqa_3_2_3_4_a : Statement where
@@ -881,7 +887,7 @@ def aqa_3_2_4_16_d : Statement where
 def aqa_3_2_4_16_e : Statement where
   id := "aqa-3.2.4-16.e"
   text := "The drug is bonded to the antibody"
-  claim := .rel ⟨.ro, 20338, false⟩ e_CHEBI_23888 e_BLN_monoclonal_antibody
+  claim := .rel ⟨.ro, 20338, false⟩ (e_CHEBI_23888.refine Rel.partOf e_BLN_antibody_drug_conjugate) e_BLN_monoclonal_antibody
   evidence := []
 /-- The antibody binds an antigen on the chosen cell type -/
 def aqa_3_2_4_16_f : Statement where

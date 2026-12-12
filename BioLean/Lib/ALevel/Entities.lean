@@ -136,6 +136,7 @@ def e_BLN_noncomp_inhibition : Entity .phenotype := ⟨"BLN:noncomp_inhibition",
 def e_BLN_noncompetitive_inhibitor : Entity .chemical := ⟨"BLN:noncompetitive_inhibitor", "non-competitive inhibitor"⟩
 def e_BLN_nonpolar : Entity .phenotype := ⟨"BLN:nonpolar", "non-polar"⟩
 def e_BLN_nt_condensation : Entity .process := ⟨"BLN:nt_condensation", "condensation of two nucleotides"⟩
+def e_BLN_osmosis : Entity .process := ⟨"BLN:osmosis", "osmosis"⟩
 def e_BLN_other_molecule : Entity .chemical := ⟨"BLN:other_molecule", "molecule not complementary in shape to the active site"⟩
 def e_BLN_pathogen : Entity .taxon := ⟨"BLN:pathogen", "pathogen"⟩
 def e_BLN_peptide_bond : Entity .chemical := ⟨"BLN:peptide_bond", "peptide bond"⟩

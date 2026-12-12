@@ -13,7 +13,7 @@ from scripts.coverage import facts, g1, judge, readback, select_claims
 def test_every_textbook_statement_reads_back() -> None:
     st = readback.statements()
     written = [s for s in st.values() if s.module.startswith("BioLean.Lib.ALevel.")]
-    assert len(written) == 539  # claims written per specification row: 391 for 3.1 (G1.4), 148 for 3.2 (G1.9a)
+    assert len(written) == 540  # claims written per specification row: 391 for 3.1 (G1.4), 149 for 3.2 (G1.9a)
     assert len(st) - len(written) == 1965  # 2,071 definitions; 106 ids restated in round 3 replace round 2's
     assert all(s.compiled for s in st.values())
     for sid in st:
@@ -285,7 +285,7 @@ def test_rows_read_mapper_claims_then_chosen_then_written_ones() -> None:
 
 def test_g1_after_selection() -> None:
     g = g1.counts()["AQA knowledge rows (G1)"]
-    assert (g["whole"], g["part"], g["none"], g["no claims"]) == (61, 89, 30, 121)  # after G1.9a (section 3.2 plain rows); 38 after G1.4
+    assert (g["whole"], g["part"], g["none"], g["no claims"]) == (61, 90, 28, 122)  # after G1.9a (section 3.2 plain rows); 38 after G1.4
 
 
 def test_select_prompt_changes_bump_the_version() -> None:
@@ -326,7 +326,7 @@ def test_local_terms_name_things_not_facts() -> None:
     from scripts.alevel import emit_written
 
     ents = emit_written.read_tsv(emit_written.ENTITIES_TSV)
-    assert sum(e["curie"].startswith("BLN:") for e in ents) == 204 and len(ents) == 356
+    assert sum(e["curie"].startswith("BLN:") for e in ents) == 205 and len(ents) == 357
     for e in ents:
         assert not e["label"].endswith(".") and len(e["label"].split()) <= 12, e
         assert not re.search(r"\b(is|are|has|have|because|so that|therefore|which)\b", e["label"]), e

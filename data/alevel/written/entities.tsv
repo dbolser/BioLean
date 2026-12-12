@@ -309,7 +309,8 @@ host_cell	component	GO:0043657	host cell
 viral_entry	process	GO:0046718	symbiont entry into host cell
 plasma_membrane	component	GO:0005886	plasma membrane
 organelle_membrane	component	GO:0031090	organelle membrane
-osmosis	process	GO:0006833	water transport
+osmosis	process	BLN:osmosis	osmosis
+water_transport	process	GO:0006833	water transport
 ileum	anatomy	UBERON:0002116	ileum
 intestinal_epithelial_cell	cellType	CL:0002563	intestinal epithelial cell
 mammalia	taxon	NCBITaxon:40674	Mammalia
