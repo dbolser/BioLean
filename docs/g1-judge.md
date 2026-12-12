@@ -577,18 +577,20 @@ How the cell rows were written, for the next sections:
 ## Section 3.4, plain rows (task G1.9c; Opus as writer)
 
 **Answer: all 34 plain rows of section 3.4 (genetic information, variation and relationships between organisms) are
-said whole, by Haiku and by Opus, and G1 goes from 20.3 to 34.6 percent (104 of 301).** 213 claims in
+said whole, by Haiku and by Opus, and G1 goes from 20.3 to 33.9 percent (102 of 301).** 208 claims in
 `data/alevel/written/aqa-3.4.tsv`, all compiled at the first build. The 10 heading rows of 3.4 wait for their required
 facts (G1.13d); two of them (3.4.3-6, mitosis against meiosis, and 3.4.4-10, selection in an unfamiliar case) are now
-said whole by Haiku through claims the selector took from the new rows, and one (3.4.3-5) fell to in part.
+said whole by Haiku through claims the selector took from the new rows (Opus: 3.4.4-10 only), and one (3.4.3-5) fell
+to in part.
 
 | section 3.4 | rows | whole (Haiku) | whole (Opus) |
 |---|---:|---:|---:|
 | plain rows | 34 | 34 | 34 |
-| heading rows judged as plain | 8 | 2 | 2 |
+| heading rows judged as plain | 8 | 2 | 1 |
 
-**The gain of 43 rows:** the 34 plain rows of 3.4 (none was whole before), 2 heading rows of 3.4, and 8 rows elsewhere that the selector rerun moved to whole (3.1.4.1-1, 3.1.4.1-9, 3.3.3-1, 3.5.2-4,
-3.6.4.2-1, 3.7.1-3, 3.7.3-3, 3.8.1-3), less 3.4.3-5. Required facts stated in 3.1 went from 57 to 60.
+**The gain of 41 rows:** the 34 plain rows of 3.4 (none was whole before), 2 heading rows of 3.4, and 7 rows elsewhere
+that the selector rerun moved to whole (3.1.4.1-1, 3.1.4.1-9, 3.5.2-4, 3.6.4.2-1, 3.7.1-3, 3.7.3-3, 3.8.1-3), less
+3.1.4.1-7 and 3.4.3-5. Required facts stated in 3.1 went from 57 to 59. A selector rerun moves a few rows either way.
 
 **First reading and one round of fixes.** Before the selector rerun, Haiku said 30 of the 34 plain rows whole and Opus
 30. Six rows were short for one judge or both, and one round closed them: "large parts" of nuclear DNA are non-coding
@@ -601,6 +603,17 @@ sequencing (assessment by sequencing came after assessment from characteristics)
 **Section 3.2's second judge, re-run.** The selector rerun changed the claims of 16 judgeable rows of 3.2; Opus read
 them again (`written-3.2-opus.tsv`): 21 of 21 plain rows whole, the same verdict as Haiku on all 35 judgeable rows
 (3.2.1.3-5, the history-of-science row Opus held back before, is now whole for both).
+
+**Review of the claims (bare claims are universal).** Two Opus reviewers read all 213 claims against their intended
+meaning and found 33 points; 31 were fixed and 2 declined (AQA itself says adaptation drives evolution, and "has
+characteristic" is the core's nearest relation for a species' binomial name). Most were bare claims false for some
+member: "transcription outputs mRNA" (not for rRNA or tRNA genes; now said of transcription of a protein-coding gene,
+in a prokaryote directly, in a eukaryotic nucleus via pre-mRNA), "every DNA triplet codes for an amino acid" (stop
+triplets; now "in most cases"), universal length comparisons between DNA of different origins (ciliate
+nanochromosomes, plant mitochondria), "every mating gives fertile offspring", "every assessment of diversity uses all
+four kinds of data", and "agriculture lowers biodiversity" (now "in most cases"). Five claims were dropped as wrong or
+redundant (an allele is not a gene; the habitat and ecosystem size order is not the row's). 208 claims remain; the
+selector and both judges were rerun on every row whose input changed, and no row of 3.4 was lost.
 
 **Route.** The `claude` CLI login has expired, so the selector (261 rows) and both judges ran through C13's pending
 route (`biolean/model_calls.py`): 10 Haiku subagent batches for the selector, 7 Haiku and 2 Opus batches for the judge.
@@ -628,9 +641,9 @@ full run does.
 | | G1.9a, section 3.2 | G1.9c, section 3.4 |
 |---|---|---|
 | plain rows whole (Haiku / Opus) | 21 / 20 of 21 | 34 / 34 of 34 |
-| claims per row | 7.0 | 6.3 |
-| new terms per row | 3.8 (80) | 3.9 (132) |
-| new local terms per row | 1.1 (23) | 2.3 (78) |
+| claims per row | 7.0 | 6.1 |
+| new terms per row | 3.8 (80) | 3.9 (133) |
+| new local terms per row | 1.1 (23) | 2.3 (79) |
 
 3.4 needed more local terms than 3.2. Population genetics, selection and classification have no ontology a pinned
 import covers: natural selection, evolution, adaptation, genetic diversity, allele frequency, biodiversity, species
@@ -650,5 +663,5 @@ How the rows were written, for the next sections:
 
 ### Cost
 
-- Model calls: none paid. 261 selector calls, 170 Haiku and 100 Opus judge calls (with the first reading and the
-  re-judged 3.2 rows), all answered by subagents in about 4 minutes of wall time.
+- Model calls: none paid. 397 selector calls, 224 Haiku and 132 Opus judge calls, and 2 Opus reviewers, all answered by
+  subagents.

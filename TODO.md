@@ -40,7 +40,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 | id | goal | measure | now |
 |---|---|---|---|
-| G1 | Formalise 90 percent of A-level biology in Lean | share of AQA 7402 knowledge rows (`data/alevel/spec.tsv`) whose claims all compile and, read back in English, say the whole row. OCR A and 200 mark-scheme points are checks we do not tune to | 34.6 percent: 104 of 301 AQA knowledge rows said whole by their compiled claims read back in English; 87 in part, 18 not at all, 92 with no claim (`scripts/coverage/g1.py`, Haiku judge, `docs/g1-judge.md`; a selector rerun moves it by a few rows). 95 of the 104 were written row by row: 40 of 53 rows of section 3.1 (G1.4), all 21 plain rows of 3.2 (G1.9a) and all 34 of 3.4 (G1.9c); 283 of the 489 terms are local and no claim has evidence yet. 121 rows are topic headings; 12 (section 3.1) are judged against 73 pinned required facts, 60 stated. Before G1.4: 0.3 percent |
+| G1 | Formalise 90 percent of A-level biology in Lean | share of AQA 7402 knowledge rows (`data/alevel/spec.tsv`) whose claims all compile and, read back in English, say the whole row. OCR A and 200 mark-scheme points are checks we do not tune to | 33.9 percent: 102 of 301 AQA knowledge rows said whole by their compiled claims read back in English; 88 in part, 16 not at all, 95 with no claim (`scripts/coverage/g1.py`, Haiku judge, `docs/g1-judge.md`; a selector rerun moves it by a few rows). 94 of the 102 were written row by row: 39 of 53 rows of section 3.1 (G1.4), all 21 plain rows of 3.2 (G1.9a) and all 34 of 3.4 (G1.9c); 284 of the 490 terms are local and no claim has evidence yet. 121 rows are topic headings; 12 (section 3.1) are judged against 73 pinned required facts, 59 stated. Before G1.4: 0.3 percent |
 | G2 | Capture 90 percent of human immunology, with evidence, in a formal model | the lowest of five shares, each stated in Lean with a paper: immune cells (CL, 576), processes (GO, 662), genes (GO annotation, 1,364), reactions (Reactome, 1,917), inborn errors (IUIS, 559); lists in `data/immunology/` | 14.4 percent, set by cells: cells 83 of 576 (14.4; 73 without mouse evidence), processes 258 of 662 (39.0), genes 1,364 of 1,364 (by construction), reactions 1,894 of 1,917 (98.8; 505 in full), inborn errors 420 of 559 (75.1). PRs 29 to 35, 39, 43, 48, 49, 51, 52, 54, 55 and 57 |
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 0 of 100 small. Parkinson's lowest share 9.7 percent (symptoms, 12 of 124); steps 15.8, treatments 62.1, genes 73.3 percent |
 
@@ -133,6 +133,10 @@ Days 1 to 3:
 
 - **C2 One database record must not establish a claim** (code). Lower the curated weight or need
   two papers; list every pinned result that moves.
+- **G1.12c Selector hash should cover claim ids** (code, tiny; from G1.9c). `select_claims.py` hashes the candidates'
+  read-backs, not their ids, so when a candidate is replaced by another with identical English the row is skipped and
+  `selected.tsv` keeps the old id (G1.9c: 3.4.2-2; `test_selections_are_fresh...` caught it, fixed by deleting the row
+  and rerunning from cache). Add the ids to `input_sha256` (bump `PROMPT_VERSION` only if the prompt changes; it does not).
 - **G1.12b Deeper retrieval, if worth $0.30** (code, small; from G1.12). Of the 181 claims the selector added, 17
   came from candidates ranked 16 to 20; rerun `select_claims.py` with 40 candidates and see if any row moves. Not
   likely to add "yes" rows: for 175 rows the selector chose nothing from 20 (`docs/g1-judge.md`).
@@ -226,7 +230,7 @@ Days 10 to 14:
   g 3.8 25; c 3.4 done, PR 61; b 3.3 has its own entry; heading rows wait on G1.13c to h). One task each by the G1.4
   route (`data/alevel/written/aqa-<section>.tsv`, `emit_written.py`, add the module to `ALevel`'s roots in
   `lakefile.toml`). **Writer: Opus** (rule 5, G1.9a: 21 of 21 plain rows of 3.2; G1.9c: 34 of 34 of 3.4 after one round
-  of fixes, 30 at first reading, 2.3 new local terms a row). Use context (`inCtx`, `refine`) before a local term. Then,
+  of fixes, 30 at first reading, 2.3 new local terms a row; have Opus review the claims as universals before judging). Use context (`inCtx`, `refine`) before a local term. Then,
   through C13's subagent route (no `claude -p`): the selector on every stale row, the Haiku judge on every stale row, and
   Opus as second judge on the section and on any written section whose Opus file went stale (`docs/g1-judge.md`,
   "Section 3.4, plain rows", has the commands' order). Fix the rows either judge finds short, once. Sections that
@@ -364,11 +368,11 @@ Any time:
 
 ## Done (last 7 days)
 
-- 2026-12-12 pull request 61 (G1.9c, Opus 5.5): AQA section 3.4 plain rows written row by row. **G1 20.3 to 34.6
-  percent (61 to 104 of 301); all 34 plain rows of 3.4 said whole** by Haiku and by Opus (second judge, same verdict on
-  39 of 42). 213 claims, all compiled first time; 2.3 new local terms a row. Gain of 43: 34 plain rows, 2 heading rows
-  of 3.4, 8 rows elsewhere from the selector rerun, less 3.4.3-5. First G1 run wholly on C13's subagent route (selector
-  261 rows, judges 130 + 38 + 16 rows), nothing paid.
+- 2026-12-12 pull request 61 (G1.9c, Opus 5.5): AQA section 3.4 plain rows written row by row. **G1 20.3 to 33.9
+  percent (61 to 102 of 301); all 34 plain rows of 3.4 said whole** by Haiku and by Opus (second judge, same verdict on
+  40 of 42). 208 claims, all compiled first time; 2.3 new local terms a row. An Opus review found 31 claims false as
+  universals (fixed, no row lost). Gain of 41: 34 plain rows, 2 heading rows of 3.4, 7 rows elsewhere from the selector
+  rerun, less 2. First G1 run wholly on C13's subagent route, nothing paid.
 - 2026-12-12 pull request 58 (G2.9e, Codex GPT-6.2 Sol): IUIS T, B, NK and neutrophil count fields as 1,110 cell
   links on 461 inborn errors (45 with NK), each naming its column and citing PMID 41608114. Shares unchanged (cells
   83 of 576, inborn errors 420 of 559): the links describe the diseases, they do not add a cell function.

@@ -23,7 +23,7 @@ def aqa_3_4_1_1_b : Statement where
 def aqa_3_4_1_1_c : Statement where
   id := "aqa-3.4.1-1.c"
   text := "Prokaryotic DNA is shorter than eukaryotic nuclear DNA"
-  claim := .less (e_CHEBI_16991.inCtx { cellType := e_CL_0000520 }) (e_CHEBI_16991.inCtx { cellType := e_CL_0000255, component := e_GO_0005634 }) e_PATO_0000122
+  claim := .quant .most (.less (e_CHEBI_16991.inCtx { cellType := e_CL_0000520 }) (e_CHEBI_16991.inCtx { cellType := e_CL_0000255, component := e_GO_0005634 }) e_PATO_0000122)
   evidence := []
 /-- No proteins are bound to prokaryotic DNA -/
 def aqa_3_4_1_1_d : Statement where
@@ -61,11 +61,11 @@ def aqa_3_4_1_2_d : Statement where
   text := "Histones are proteins"
   claim := .rel Rel.isA e_PR_000041244 e_CHEBI_36080
   evidence := []
-/-- A eukaryotic chromosome holds one DNA molecule -/
+/-- A eukaryotic chromosome (unreplicated) holds one DNA molecule -/
 def aqa_3_4_1_2_e : Statement where
   id := "aqa-3.4.1-2.e"
-  text := "A eukaryotic chromosome holds one DNA molecule"
-  claim := .count (e_GO_0005694.inCtx { cellType := e_CL_0000255, component := e_GO_0005634 }) e_CHEBI_16991 1
+  text := "A eukaryotic chromosome (unreplicated) holds one DNA molecule"
+  claim := .quant .most (.count (e_GO_0005694.inCtx { cellType := e_CL_0000255, component := e_GO_0005634 }) e_CHEBI_16991 1)
   evidence := []
 /-- A eukaryotic chromosome includes histone proteins -/
 def aqa_3_4_1_2_f : Statement where
@@ -113,13 +113,13 @@ def aqa_3_4_1_3_f : Statement where
 def aqa_3_4_1_3_g : Statement where
   id := "aqa-3.4.1-3.g"
   text := "Mitochondrial DNA is shorter than nuclear DNA"
-  claim := .less (e_CHEBI_16991.inCtx { component := e_GO_0005739 }) (e_CHEBI_16991.inCtx { cellType := e_CL_0000255, component := e_GO_0005634 }) e_PATO_0000122
+  claim := .quant .most (.less (e_CHEBI_16991.inCtx { component := e_GO_0005739 }) (e_CHEBI_16991.inCtx { cellType := e_CL_0000255, component := e_GO_0005634 }) e_PATO_0000122)
   evidence := []
 /-- Chloroplast DNA is shorter than nuclear DNA -/
 def aqa_3_4_1_3_h : Statement where
   id := "aqa-3.4.1-3.h"
   text := "Chloroplast DNA is shorter than nuclear DNA"
-  claim := .less (e_CHEBI_16991.inCtx { component := e_GO_0009507 }) (e_CHEBI_16991.inCtx { cellType := e_CL_0000255, component := e_GO_0005634 }) e_PATO_0000122
+  claim := .quant .most (.less (e_CHEBI_16991.inCtx { component := e_GO_0009507 }) (e_CHEBI_16991.inCtx { cellType := e_CL_0000255, component := e_GO_0005634 }) e_PATO_0000122)
   evidence := []
 /-- No proteins are bound to mitochondrial DNA -/
 def aqa_3_4_1_3_i : Statement where
@@ -217,17 +217,17 @@ def aqa_3_4_1_6_a : Statement where
   text := "A DNA triplet is three bases"
   claim := .count e_BLN_base_triplet e_CHEBI_18282 3
   evidence := []
-/-- Triplets make up the coding sequence of a gene -/
+/-- A protein-coding gene is read as triplets -/
 def aqa_3_4_1_6_b : Statement where
   id := "aqa-3.4.1-6.b"
-  text := "Triplets make up the coding sequence of a gene"
-  claim := .rel Rel.partOf e_BLN_base_triplet e_SO_0001217
+  text := "A protein-coding gene is read as triplets"
+  claim := .rel Rel.hasPart e_SO_0001217 e_BLN_base_triplet
   evidence := []
-/-- A DNA triplet specifies an amino acid -/
+/-- A DNA triplet (other than a stop triplet) specifies an amino acid -/
 def aqa_3_4_1_6_c : Statement where
   id := "aqa-3.4.1-6.c"
-  text := "A DNA triplet specifies an amino acid"
-  claim := .rel ⟨.ro, 2508, false⟩ e_BLN_base_triplet e_CHEBI_33709
+  text := "A DNA triplet (other than a stop triplet) specifies an amino acid"
+  claim := .quant .most (.rel ⟨.ro, 2508, false⟩ e_BLN_base_triplet e_CHEBI_33709)
   evidence := []
 /-- There are 64 different triplets -/
 def aqa_3_4_1_6_d : Statement where
@@ -240,12 +240,6 @@ def aqa_3_4_1_6_e : Statement where
   id := "aqa-3.4.1-6.e"
   text := "There are 20 amino acids in proteins"
   claim := .cardinality e_BLN_proteinogenic_aa 20
-  evidence := []
-/-- Some amino acids are coded by more than one triplet -/
-def aqa_3_4_1_6_f : Statement where
-  id := "aqa-3.4.1-6.f"
-  text := "Some amino acids are coded by more than one triplet"
-  claim := .quant .some (.atLeast e_CHEBI_33709 e_BLN_base_triplet 2)
   evidence := []
 /-- The genetic code is degenerate -/
 def aqa_3_4_1_6_g : Statement where
@@ -313,11 +307,11 @@ def aqa_3_4_1_7_g : Statement where
   text := "Introns lie between exons"
   claim := .rel ⟨.ro, 2220, false⟩ e_SO_0000188 e_SO_0000147
   evidence := []
-/-- Exons code for the amino acid sequence -/
+/-- Exons of protein-coding genes code for the amino acid sequence -/
 def aqa_3_4_1_7_h : Statement where
   id := "aqa-3.4.1-7.h"
-  text := "Exons code for the amino acid sequence"
-  claim := .rel ⟨.ro, 2508, false⟩ e_SO_0000147 e_BLN_aa_order
+  text := "Exons of protein-coding genes code for the amino acid sequence"
+  claim := .quant .most (.rel ⟨.ro, 2508, false⟩ (e_SO_0000147.refine Rel.partOf e_SO_0001217) e_BLN_aa_order)
   evidence := []
 /-- Introns do not code for amino acids -/
 def aqa_3_4_1_7_i : Statement where
@@ -325,23 +319,17 @@ def aqa_3_4_1_7_i : Statement where
   text := "Introns do not code for amino acids"
   claim := .notRel ⟨.ro, 2508, false⟩ e_SO_0000188 e_BLN_aa_order
   evidence := []
-/-- An intron is non-coding DNA -/
-def aqa_3_4_1_7_j : Statement where
-  id := "aqa-3.4.1-7.j"
-  text := "An intron is non-coding DNA"
-  claim := .rel Rel.isA e_SO_0000188 e_BLN_noncoding_dna
-  evidence := []
 /-- Most of the DNA in a eukaryotic nucleus is non-coding -/
 def aqa_3_4_1_7_k : Statement where
   id := "aqa-3.4.1-7.k"
   text := "Most of the DNA in a eukaryotic nucleus is non-coding"
   claim := .quant .most (.rel Rel.isA (e_BLN_dna_base_sequence.inCtx { cellType := e_CL_0000255, component := e_GO_0005634 }) e_BLN_noncoding_dna)
   evidence := []
-/-- Introns lie inside genes, interrupting the exons -/
+/-- Introns in nuclear DNA lie inside genes, interrupting the exons -/
 def aqa_3_4_1_7_l : Statement where
   id := "aqa-3.4.1-7.l"
-  text := "Introns lie inside genes, interrupting the exons"
-  claim := .rel Rel.partOf e_SO_0000188 (e_SO_0000704.inCtx { cellType := e_CL_0000255, component := e_GO_0005634 })
+  text := "Introns in nuclear DNA lie inside genes, interrupting the exons"
+  claim := .rel Rel.partOf (e_SO_0000188.inCtx { cellType := e_CL_0000255, component := e_GO_0005634 }) e_SO_0000704
   evidence := []
 /-- A cell has a genome -/
 def aqa_3_4_2_1_a : Statement where
@@ -354,12 +342,6 @@ def aqa_3_4_2_1_b : Statement where
   id := "aqa-3.4.2-1.b"
   text := "The genome is made of genes"
   claim := .rel Rel.hasPart e_SO_0001026 e_SO_0000704
-  evidence := []
-/-- Every gene of the cell is in its genome -/
-def aqa_3_4_2_1_c : Statement where
-  id := "aqa-3.4.2-1.c"
-  text := "Every gene of the cell is in its genome"
-  claim := .rel Rel.partOf e_SO_0000704 e_SO_0001026
   evidence := []
 /-- The proteome is the proteins a cell makes -/
 def aqa_3_4_2_1_d : Statement where
@@ -385,11 +367,23 @@ def aqa_3_4_2_1_g : Statement where
   text := "Every gene of a cell is in its genome"
   claim := .rel Rel.partOf (e_SO_0000704.inCtx { cellType := e_CL_0000000 }) e_SO_0001026
   evidence := []
-/-- Transcription makes mRNA -/
+/-- Transcribing a protein-coding gene is a transcription -/
 def aqa_3_4_2_3_a : Statement where
   id := "aqa-3.4.2-3.a"
-  text := "Transcription makes mRNA"
-  claim := .rel Rel.hasOutput e_GO_0006351 e_CHEBI_33699
+  text := "Transcribing a protein-coding gene is a transcription"
+  claim := .rel Rel.isA e_BLN_mrna_transcription e_GO_0006351
+  evidence := []
+/-- It transcribes a protein-coding gene -/
+def aqa_3_4_2_3_i : Statement where
+  id := "aqa-3.4.2-3.i"
+  text := "It transcribes a protein-coding gene"
+  claim := .rel ⟨.ro, 57, false⟩ e_BLN_mrna_transcription e_SO_0001217
+  evidence := []
+/-- Transcription makes mRNA (directly in prokaryotes) -/
+def aqa_3_4_2_3_j : Statement where
+  id := "aqa-3.4.2-3.j"
+  text := "Transcription makes mRNA (directly in prokaryotes)"
+  claim := .quant .some (.rel Rel.hasOutput e_BLN_mrna_transcription e_CHEBI_33699)
   evidence := []
 /-- Transcription reads a DNA template strand -/
 def aqa_3_4_2_3_b : Statement where
@@ -437,13 +431,13 @@ def aqa_3_4_2_3_h : Statement where
 def aqa_3_4_2_4_a : Statement where
   id := "aqa-3.4.2-4.a"
   text := "In prokaryotes transcription gives mRNA directly"
-  claim := .rel Rel.hasOutput (e_GO_0006351.inCtx { cellType := e_CL_0000520 }) e_CHEBI_33699
+  claim := .rel Rel.hasOutput (e_BLN_mrna_transcription.inCtx { cellType := e_CL_0000520 }) e_CHEBI_33699
   evidence := []
 /-- In prokaryotes transcription gives no pre-mRNA -/
 def aqa_3_4_2_4_b : Statement where
   id := "aqa-3.4.2-4.b"
   text := "In prokaryotes transcription gives no pre-mRNA"
-  claim := .notRel Rel.hasOutput (e_GO_0006351.inCtx { cellType := e_CL_0000520 }) e_SO_0000120
+  claim := .notRel Rel.hasOutput (e_BLN_mrna_transcription.inCtx { cellType := e_CL_0000520 }) e_SO_0000120
   evidence := []
 /-- Prokaryotic cells do not splice mRNA -/
 def aqa_3_4_2_4_c : Statement where
@@ -455,19 +449,19 @@ def aqa_3_4_2_4_c : Statement where
 def aqa_3_4_2_4_d : Statement where
   id := "aqa-3.4.2-4.d"
   text := "In prokaryotes the transcribed mRNA goes straight to translation"
-  claim := .rel ⟨.ro, 2413, false⟩ (e_GO_0006351.inCtx { cellType := e_CL_0000520 }) (e_GO_0006412.inCtx { cellType := e_CL_0000520 })
+  claim := .rel ⟨.ro, 2413, false⟩ (e_BLN_mrna_transcription.inCtx { cellType := e_CL_0000520 }) (e_GO_0006412.inCtx { cellType := e_CL_0000520 })
   evidence := []
 /-- In eukaryotes transcription gives pre-mRNA -/
 def aqa_3_4_2_5_a : Statement where
   id := "aqa-3.4.2-5.a"
   text := "In eukaryotes transcription gives pre-mRNA"
-  claim := .rel Rel.hasOutput (e_GO_0006351.inCtx { cellType := e_CL_0000255 }) e_SO_0000120
+  claim := .rel Rel.hasOutput (e_BLN_mrna_transcription.inCtx { cellType := e_CL_0000255, component := e_GO_0005634 }) e_SO_0000120
   evidence := []
 /-- In eukaryotes transcription does not itself give mature mRNA -/
 def aqa_3_4_2_5_b : Statement where
   id := "aqa-3.4.2-5.b"
   text := "In eukaryotes transcription does not itself give mature mRNA"
-  claim := .notRel Rel.hasOutput (e_GO_0006351.inCtx { cellType := e_CL_0000255 }) e_CHEBI_33699
+  claim := .notRel Rel.hasOutput (e_BLN_mrna_transcription.inCtx { cellType := e_CL_0000255, component := e_GO_0005634 }) e_CHEBI_33699
   evidence := []
 /-- Splicing takes in pre-mRNA -/
 def aqa_3_4_2_5_c : Statement where
@@ -485,13 +479,13 @@ def aqa_3_4_2_5_d : Statement where
 def aqa_3_4_2_5_e : Statement where
   id := "aqa-3.4.2-5.e"
   text := "Splicing follows transcription in eukaryotes"
-  claim := .rel Rel.precedes (e_GO_0006351.inCtx { cellType := e_CL_0000255 }) e_GO_0000398
+  claim := .quant .most (.rel Rel.precedes (e_BLN_mrna_transcription.inCtx { cellType := e_CL_0000255, component := e_GO_0005634 }) e_GO_0000398)
   evidence := []
-/-- Pre-mRNA has introns -/
+/-- Pre-mRNA usually has introns -/
 def aqa_3_4_2_5_f : Statement where
   id := "aqa-3.4.2-5.f"
-  text := "Pre-mRNA has introns"
-  claim := .rel Rel.hasPart e_SO_0000120 e_SO_0000188
+  text := "Pre-mRNA usually has introns"
+  claim := .quant .most (.rel Rel.hasPart e_SO_0000120 e_SO_0000188)
   evidence := []
 /-- Mature mRNA has no introns -/
 def aqa_3_4_2_5_g : Statement where
@@ -641,19 +635,13 @@ def aqa_3_4_3_2_b : Statement where
 def aqa_3_4_3_2_c : Statement where
   id := "aqa-3.4.3-2.c"
   text := "Non-disjunction in meiosis happens spontaneously"
-  claim := .rel ⟨.ro, 53, false⟩ (e_BLN_nondisjunction.inCtx { stage := e_GO_0051321 }) e_BLN_spontaneous
+  claim := .quant .some (.rel ⟨.ro, 53, false⟩ (e_BLN_nondisjunction.inCtx { stage := e_GO_0051321 }) e_BLN_spontaneous)
   evidence := []
 /-- Non-disjunction is of chromosomes -/
 def aqa_3_4_3_2_d : Statement where
   id := "aqa-3.4.3-2.d"
   text := "Non-disjunction is of chromosomes"
   claim := .rel ⟨.ro, 57, false⟩ e_BLN_nondisjunction e_GO_0005694
-  evidence := []
-/-- Cells made by meiosis differ genetically from one another -/
-def aqa_3_4_3_3_a : Statement where
-  id := "aqa-3.4.3-3.a"
-  text := "Cells made by meiosis differ genetically from one another"
-  claim := .rel ⟨.ro, 2426, false⟩ (e_CL_0000000.refine ⟨.ro, 2354, false⟩ e_GO_0051321) e_BLN_genetic_makeup
   evidence := []
 /-- Cells made by meiosis are not genetically identical to the parent -/
 def aqa_3_4_3_3_b : Statement where
@@ -697,11 +685,11 @@ def aqa_3_4_3_4_e : Statement where
   text := "Meiosis starts from one diploid cell"
   claim := .consumes e_GO_0051321 e_CL_0000415 1
   evidence := []
-/-- Meiosis gives four haploid cells -/
+/-- Meiosis usually gives four haploid cells -/
 def aqa_3_4_3_4_f : Statement where
   id := "aqa-3.4.3-4.f"
-  text := "Meiosis gives four haploid cells"
-  claim := .produces e_GO_0051321 e_CL_0000413 4
+  text := "Meiosis usually gives four haploid cells"
+  claim := .quant .most (.produces e_GO_0051321 e_CL_0000413 4)
   evidence := []
 /-- Independent segregation happens in meiosis I -/
 def aqa_3_4_3_4_g : Statement where
@@ -762,12 +750,6 @@ def aqa_3_4_4_1_c : Statement where
   id := "aqa-3.4.4-1.c"
   text := "More alleles means more genetic diversity"
   claim := .effect e_BLN_allele_count .pos (.phenotype e_BLN_genetic_diversity)
-  evidence := []
-/-- An allele is a version of a gene -/
-def aqa_3_4_4_1_d : Statement where
-  id := "aqa-3.4.4-1.d"
-  text := "An allele is a version of a gene"
-  claim := .rel Rel.isA e_SO_0001023 e_SO_0000704
   evidence := []
 /-- Genetic diversity allows natural selection -/
 def aqa_3_4_4_2_a : Statement where
@@ -845,7 +827,7 @@ def aqa_3_4_4_5_d : Statement where
 def aqa_3_4_4_6_a : Statement where
   id := "aqa-3.4.4-6.a"
   text := "The advantageous allele is passed to offspring"
-  claim := .rel ⟨.ro, 57, false⟩ e_BLN_allele_inheritance (e_BLN_new_allele.refine ⟨.ro, 53, false⟩ e_BLN_advantageous)
+  claim := .quant .some (.rel ⟨.ro, 57, false⟩ e_BLN_allele_inheritance (e_BLN_new_allele.refine ⟨.ro, 53, false⟩ e_BLN_advantageous))
   evidence := []
 /-- Passing on alleles is part of reproduction -/
 def aqa_3_4_4_6_b : Statement where
@@ -869,7 +851,7 @@ def aqa_3_4_4_7_a : Statement where
 def aqa_3_4_4_7_b : Statement where
   id := "aqa-3.4.4-7.b"
   text := "Over more generations it becomes more common"
-  claim := .effect e_BLN_generations .pos (.phenotype e_BLN_adv_allele_frequency)
+  claim := .quant .most (.effect e_BLN_generations .pos (.phenotype e_BLN_adv_allele_frequency))
   evidence := []
 /-- Natural selection raises the frequency of advantageous alleles -/
 def aqa_3_4_4_7_c : Statement where
@@ -941,7 +923,7 @@ def aqa_3_4_4_12_d : Statement where
 def aqa_3_4_5_1_a : Statement where
   id := "aqa-3.4.5-1.a"
   text := "Mating within a species gives fertile offspring"
-  claim := .rel Rel.hasOutput (e_GO_0007618.inCtx { taxon := e_TAXRANK_0000006 }) (e_BLN_offspring.refine ⟨.ro, 53, false⟩ e_PATO_0000955)
+  claim := .quant .some (.rel Rel.hasOutput (e_GO_0007618.inCtx { taxon := e_TAXRANK_0000006 }) (e_BLN_offspring.refine ⟨.ro, 53, false⟩ e_PATO_0000955))
   evidence := []
 /-- Mating between different species gives no fertile offspring -/
 def aqa_3_4_5_1_b : Statement where
@@ -1123,23 +1105,11 @@ def aqa_3_4_6_1_d : Statement where
   text := "Local habitats are smaller than the whole Earth"
   claim := .less e_BLN_local_habitat e_BLN_whole_earth e_PATO_0000117
   evidence := []
-/-- An ecosystem, a scale in between, has a biodiversity -/
+/-- An ecosystem has a biodiversity -/
 def aqa_3_4_6_1_e : Statement where
   id := "aqa-3.4.6-1.e"
-  text := "An ecosystem, a scale in between, has a biodiversity"
+  text := "An ecosystem has a biodiversity"
   claim := .rel ⟨.ro, 53, false⟩ e_ENVO_01001110 e_BLN_biodiversity
-  evidence := []
-/-- A local habitat is smaller than an ecosystem -/
-def aqa_3_4_6_1_f : Statement where
-  id := "aqa-3.4.6-1.f"
-  text := "A local habitat is smaller than an ecosystem"
-  claim := .less e_BLN_local_habitat e_ENVO_01001110 e_PATO_0000117
-  evidence := []
-/-- An ecosystem is smaller than the whole Earth -/
-def aqa_3_4_6_1_g : Statement where
-  id := "aqa-3.4.6-1.g"
-  text := "An ecosystem is smaller than the whole Earth"
-  claim := .less e_ENVO_01001110 e_BLN_whole_earth e_PATO_0000117
   evidence := []
 /-- A community has a species richness -/
 def aqa_3_4_6_2_a : Statement where
@@ -1175,7 +1145,7 @@ def aqa_3_4_6_3_c : Statement where
 def aqa_3_4_6_5_a : Statement where
   id := "aqa-3.4.6-5.a"
   text := "Farming lowers biodiversity"
-  claim := .effect e_BLN_agriculture .neg (.phenotype e_BLN_biodiversity)
+  claim := .quant .most (.effect e_BLN_agriculture .neg (.phenotype e_BLN_biodiversity))
   evidence := []
 /-- Conservation raises biodiversity -/
 def aqa_3_4_6_5_b : Statement where
@@ -1199,31 +1169,31 @@ def aqa_3_4_6_5_d : Statement where
 def aqa_3_4_7_1_a : Statement where
   id := "aqa-3.4.7-1.a"
   text := "Genetic diversity can be assessed"
-  claim := .rel Rel.hasOutput e_BLN_diversity_assessment e_BLN_genetic_diversity
+  claim := .rel Rel.hasOutput e_BLN_diversity_assessment e_BLN_diversity_measure
   evidence := []
 /-- By comparing how often characteristics occur -/
 def aqa_3_4_7_1_b : Statement where
   id := "aqa-3.4.7-1.b"
   text := "By comparing how often characteristics occur"
-  claim := .rel Rel.hasInput e_BLN_diversity_assessment e_BLN_trait_frequency
+  claim := .quant .some (.rel Rel.hasInput e_BLN_diversity_assessment e_BLN_trait_frequency)
   evidence := []
 /-- By comparing DNA base sequences -/
 def aqa_3_4_7_1_c : Statement where
   id := "aqa-3.4.7-1.c"
   text := "By comparing DNA base sequences"
-  claim := .rel Rel.hasInput e_BLN_diversity_assessment e_BLN_dna_base_sequence
+  claim := .quant .some (.rel Rel.hasInput e_BLN_diversity_assessment e_BLN_dna_base_sequence)
   evidence := []
 /-- By comparing mRNA base sequences -/
 def aqa_3_4_7_1_d : Statement where
   id := "aqa-3.4.7-1.d"
   text := "By comparing mRNA base sequences"
-  claim := .rel Rel.hasInput e_BLN_diversity_assessment e_BLN_mrna_base_sequence
+  claim := .quant .some (.rel Rel.hasInput e_BLN_diversity_assessment e_BLN_mrna_base_sequence)
   evidence := []
 /-- By comparing amino acid sequences of proteins -/
 def aqa_3_4_7_1_e : Statement where
   id := "aqa-3.4.7-1.e"
   text := "By comparing amino acid sequences of proteins"
-  claim := .rel Rel.hasInput e_BLN_diversity_assessment e_BLN_aa_order
+  claim := .quant .some (.rel Rel.hasInput e_BLN_diversity_assessment e_BLN_aa_order)
   evidence := []
 /-- Genetic diversity exists within a species -/
 def aqa_3_4_7_1_f : Statement where

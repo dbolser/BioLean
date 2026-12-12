@@ -4,11 +4,17 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
 
 ## 2026-12-12 (G1.9c, AQA section 3.4 plain rows)
 
-- **G1 20.3 to 34.6 percent (61 to 104 of 301 AQA knowledge rows).** 213 claims written by Opus for the 34 plain rows
+- **G1 20.3 to 33.9 percent (61 to 102 of 301 AQA knowledge rows).** 208 claims written by Opus for the 34 plain rows
   of section 3.4 (genetic information, variation, relationships between organisms), all compiled at the first build.
-  All 34 are said whole by Haiku and by Opus (second judge; the same verdict on 39 of 42 judgeable rows of 3.4).
-- **The gain of 43:** 34 plain rows, 2 heading rows of 3.4 now carried by claims the selector took from them, and 8
-  rows in other sections moved by the selector rerun; 3.4.3-5 fell to in part. Facts stated in 3.1: 57 to 60 of 73.
+  All 34 are said whole by Haiku and by Opus (second judge; the same verdict on 40 of 42 judgeable rows of 3.4).
+- **The gain of 41:** 34 plain rows, 2 heading rows of 3.4 now carried by claims the selector took from them, and 7
+  rows in other sections moved by the selector rerun; 3.1.4.1-7 and 3.4.3-5 fell to in part. Facts stated in 3.1: 57
+  to 59 of 73.
+- **Bare claims are universal, again.** Two Opus reviewers found 31 claims false for some member of their class
+  ("transcription outputs mRNA", "every triplet codes for an amino acid", "every mating gives fertile offspring");
+  fixed by narrowing the subject or adding "in most cases" / "in some cases", without losing a row.
+- **Selector bug found:** its input hash covers read-back text, not claim ids, so a candidate replaced by another with
+  the same English keeps the old id in `selected.tsv` (one row here; the test caught it; the judge input is the same).
 - **First end-to-end use of C13's subagent route for G1:** the selector (261 rows) and the judges (Haiku on 130 rows,
   Opus on 3.4 and on 16 changed rows of 3.2) ran with no `claude -p` call. Nothing paid.
 - **Rule 5 again: Opus is good enough as the writer** (34 of 34 after one round of fixes on 6 rows; 30 of 34 at the

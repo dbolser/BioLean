@@ -435,7 +435,6 @@ spontaneous	phenotype	BLN:spontaneous	spontaneous
 mutation_rate	phenotype	BLN:mutation_rate	rate of gene mutation
 nondisjunction	process	BLN:nondisjunction	non-disjunction of chromosomes
 chromosome_number	phenotype	BLN:chromosome_number	number of chromosomes in a cell
-genetic_makeup	phenotype	BLN:genetic_makeup	genetic make-up
 homologous_chromosome	component	BLN:homologous_chromosome	homologous chromosome
 independent_segregation	process	BLN:independent_segregation	independent segregation of homologous chromosomes
 genetic_variation	phenotype	BLN:genetic_variation	genetic variation
@@ -467,7 +466,7 @@ shared_ancestry	phenotype	BLN:shared_ancestry	shared ancestry and evolutionary r
 nested	phenotype	BLN:nested	nested
 binomial_name	phenotype	BLN:binomial_name	binomial name
 genus_name	phenotype	BLN:genus_name	genus name
-specific_name	phenotype	BLN:specific_name	species name
+specific_name	phenotype	BLN:specific_name	specific epithet
 name_part	phenotype	BLN:name_part	part of a name
 internationally_recognised	phenotype	BLN:internationally_recognised	internationally recognised
 biodiversity	phenotype	BLN:biodiversity	biodiversity
@@ -488,3 +487,5 @@ dna_difference	phenotype	BLN:dna_difference	difference between DNA base sequence
 sibling_identity	phenotype	BLN:sibling_identity	genetic identity with the other cells from the same division
 genetically_uniform	phenotype	BLN:genetically_uniform	genetically uniform
 ecosystem	anatomy	ENVO:01001110	ecosystem
+mrna_transcription	process	BLN:mrna_transcription	transcription of a protein-coding gene
+diversity_measure	phenotype	BLN:diversity_measure	measure of genetic diversity
