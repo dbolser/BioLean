@@ -2,6 +2,36 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-12 (G3.11: DisMech's own quotes for Parkinson's links)
+
+DisMech cites 61 quotes on 46 of the 69 Parkinson's skeleton links; it offers 2 or more supporting papers on
+only 7. Through the G3.5 checker (`scripts/evidence/dismech_quotes.py`, Haiku 5.5, prompt v2): **57 of 61
+quotes are in their paper word for word** (47 in the abstract, 10 in the full text; 3 not found: 1 abridged
+by DisMech with an ellipsis, 2 table rows written as one line; 1 paper not in Europe PMC), **but only 3 say the link** in their own words.
+33 say it in part: a model agent in place of the step (6-OHDA for dopamine deficiency), a neighbouring target
+(accumulation for aggregation, microglial activation for neuroinflammation), an association, or a hedge.
+**No link reaches the 2-paper bar from DisMech alone**; 3 links are one paper short, and 2 of those
+(M3, M4) already meet the bar from program 12. Of the 59 links without known marks, one paper is saved
+(reactive astrogliosis raises oxidative stress), so the planned search for G3.4 and G3.7 is not reduced.
+DisMech's cited papers remain useful as a starting set for that search. Parkinson's steps share stays at 6 of 38
+(no new link enters the compiled model). Checker cost $0.06 in total ($0.001 a quote, $0.02 a sound quote).
+Output: `data/evidence/parkinsons/dismech/`. No person has checked these marks.
+
+## 2026-12-12 (G2.14: functions for the cells, with papers)
+
+- **Cells share: 64 of 576 (11.1 percent)**, up from 52 (9.0 percent). Both rule 4 imports were used, in order.
+- **GO annotations:** every human GAF line (not only the immune ones) whose extension says the term `occurs_in` one of
+  the 576 cells, and that cites a PMID, now gives `cell capable_of term` with that paper
+  (`BioLean/Lib/Immune/CellGOFunctions.lean`): 739 statements on 48 cells, 283 papers, mostly IDA and IMP. This adds
+  8 cells to the share. GO names few cells: the 48 are mostly broad types (macrophage, T cell, monocyte, microglia).
+- **CL `participates_in`:** 23 axioms on 22 cells, added as functions; 4 more cells.
+- **What limits the share now:** 185 cells with a definition paper and a marker still have no function from either
+  source. 23 cells have all three but no definition paper, so their lineage and markers carry none; GO doubled this
+  group (was 12) and it now holds neutrophil, B cell and dendritic cell.
+- **Not used, a measure question:** under CL's reading ("every cell of the type is capable of"), `capable_of` passes
+  down `is_a`, and all 173 of the remaining cells with a paper and a marker have an ancestor with a function. Counting
+  inherited functions would add them, but the paper would back the ancestor's statement, not the cell's.
+
 ## 2026-12-12 (C1: Lean build scale for the Reactome importer)
 
 At 20,000 synthetic statements shaped like the Reactome probe, one Lean module took 57.53 s
@@ -19,6 +49,22 @@ ISBN). `scripts/immunology/import_cl.py` now adds each paper to every statement 
 lineage, a marker and a function, each with a paper; the upper bound from CL axioms alone was 64. Functions
 are the limit: 87 of the 358 cells with a paper have one. Not checked: that a definition's paper supports
 each statement it is now attached to (task G2.7).
+
+## 2026-12-12 (G2.9c: the unmatched inborn errors matched to a disease)
+
+- **Inborn-errors share: 344 of 559 (61.5 percent)**, up from 314. Of the 65 rows HPO's OMIM links left ambiguous (52)
+  or in conflict on inheritance (13), 49 now have a disease: 22 through Orphanet, 27 by the model fallback; 30 of them
+  gain a stated row. 16 stay unmatched (7 ambiguous, 9 conflict), mostly correctly: OAS1, RNASEL, STING1 and others
+  have no record of their IUIS disease. 12 of the 73 rows with no OMIM disease get an Orphanet disorder.
+- Rule 4: Orphanet has no IUIS codes in Orphadata, but its gene links, OMIM mappings, inheritance and immunology
+  classification settle 22 rows (`import_iei.py`, pinned Orphadata of 2026-06-23). Names and inheritance cannot tell
+  a gain-of-function row from a loss-of-function row of one gene (STAT1, STAT2, STAT3, CARD11, RAC2), so a pick
+  another row of the gene shares is dropped. MONDO was not needed.
+- Rule 5: Haiku picking from the gene's OMIM and Orphanet records agreed with Opus 5.5's blind reference on 18 of 20
+  sampled rows ($0.02); the one clear error was CHUK, given fetal encasement syndrome. The other 23 rows cost $0.03;
+  checked by eye, no wrong pick, two cautious "none" (TRAF3, ZAP70 GOF).
+- HPO's 116,661 Orphanet annotations cite Orphanet, never a paper, so they cannot give the G2.9d rows a symptom
+  with a paper. 294 rows now carry Orphanet ids in `iei_stated.tsv` for that task.
 
 ## 2026-12-12 (G2.9b: steps for the inborn errors without one)
 
