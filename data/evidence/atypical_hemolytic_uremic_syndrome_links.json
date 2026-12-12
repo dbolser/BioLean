@@ -1,10 +1,10 @@
 {
- "_about": "G3.12d: the 19 DisMech links of atypical HUS (BioLean/Lib/Diseases/AtypicalHemolyticUremicSyndrome.lean), each as DisMech states it (agent raises target, by step name) for the search, and as a signed claim on the skeleton's entities for Lean. Two steps are named for a loss while their entity is the normal function (negative regulation of complement activation; diacylglycerol kinase activity), so those claims are 'lowers'. Seeds are DisMech's own cited PMIDs (rule 4). Small disease: 1 sound paper a link (`need`: seeds with 1 sound paper settle a link).",
+ "_about": "G3.12d: the 19 DisMech links of atypical HUS (BioLean/Lib/Diseases/AtypicalHemolyticUremicSyndrome.lean), each as DisMech states it (agent raises target, by step name) for the search, and as a signed claim on the skeleton's entities for Lean. Two steps are named for a loss while their entity is the normal function (negative regulation of complement activation; diacylglycerol kinase activity), so those claims are 'lowers'. Seeds are DisMech's own cited PMIDs (rule 4). Small disease: 1 sound paper a link (`need`: seeds with 1 sound paper settle a link). G3.12e adds 14 links, one per checklist symptom the skeleton lacks (entities in AtypicalHemolyticUremicSyndrome/JoinEntities.lean), each from the step (or gene) that causes it, and loosens the platelet-to-renal link's target to renal thrombotic microangiopathy.",
  "context": "atypical hemolytic uremic syndrome",
  "lean": {
   "imports": [
    "BioLean",
-   "BioLean.Lib.Diseases.AtypicalHemolyticUremicSyndrome"
+   "BioLean.Lib.Diseases.AtypicalHemolyticUremicSyndrome.JoinEntities"
   ],
   "namespace": "BioLean.Diseases.AtypicalHemolyticUremicSyndrome"
  },
@@ -94,7 +94,7 @@
    "agent": "Platelet Aggregation and Microthrombus Formation",
    "effect": "raises",
    "target": "Renal Microvascular Thrombosis",
-   "meaning": "Platelet aggregates and microthrombi occlude the glomerular capillaries and arterioles in aHUS. The quote must say platelet aggregation or microthrombi occur in or occlude renal (glomerular) microvessels.",
+   "meaning": "Platelet activation and aggregation with microthrombus formation is the thrombotic part of the renal thrombotic microangiopathy (TMA) of aHUS: platelet-fibrin thrombi in glomerular capillaries and arterioles. The quote must say that platelet activation, platelet aggregation, platelet consumption or microthrombi form, cause or make up the thrombotic microangiopathy of the kidney (renal TMA, glomerular thrombi, renal microvascular thrombosis) in aHUS or complement-mediated TMA. A quote that names TMA in general counts when the kidney is named in the same quote. A list of aHUS features alone is not the link.",
    "seed_pmids": [],
    "lean": {
     "name": "st_plateletAggregationAndMicrothrombusFormation_renalMicrovascularThrombosis",
@@ -108,7 +108,7 @@
    "agent": "Platelet Aggregation and Microthrombus Formation",
    "effect": "raises",
    "target": "Systemic TMA and Extrarenal Organ Involvement",
-   "meaning": "Microthrombi also form outside the kidney (brain, gut, heart) in aHUS, giving extrarenal thrombotic microangiopathy. The quote must say microvascular thrombosis or TMA involves organs other than the kidney.",
+   "meaning": "Platelet activation, aggregation and microthrombi also form outside the kidney in aHUS (brain, gut, heart, lungs), giving extrarenal thrombotic microangiopathy. The quote must say that platelet activation, aggregation or microthrombi cause or make up thrombotic microangiopathy or microvascular thrombosis in an organ other than the kidney, or systemic TMA, in aHUS or complement-mediated TMA.",
    "seed_pmids": [],
    "lean": {
     "name": "st_plateletAggregationAndMicrothrombusFormation_systemicTMAAndExtrarenalOrganInvolvement",
@@ -290,6 +290,244 @@
     "name": "st_renalMicrovascularThrombosis_reducedHaptoglobin",
     "text": "renal microvascular thrombosis raises reduced haptoglobin level",
     "claim": ".effect s_renalMicrovascularThrombosis .pos (.phenotype p_reducedHaptoglobin)"
+   },
+   "need": 1
+  },
+  {
+   "id": "systemicTMA_bloodAbnormality",
+   "checklist": "symptoms",
+   "item_id": "HP:0001871",
+   "item_label": "Abnormality of blood and blood-forming tissues",
+   "agent": "Systemic TMA and Extrarenal Organ Involvement",
+   "effect": "raises",
+   "target": "Abnormality of blood (haemolytic anaemia, thrombocytopenia)",
+   "meaning": "Thrombotic microangiopathy (microvascular thrombosis in small vessels throughout the body) consumes platelets and fragments red cells, giving the blood abnormalities of aHUS. The quote must say that TMA, microthrombi or damaged microvessels cause haemolysis, red cell fragmentation, anaemia or platelet consumption (thrombocytopenia). A list of aHUS features alone is not the link.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_systemicTMA_bloodAbnormality",
+    "text": "systemic thrombotic microangiopathy raises abnormality of blood",
+    "claim": ".effect s_systemicTMAAndExtrarenalOrganInvolvement .pos (.phenotype p_bloodAbnormality)"
+   },
+   "need": 1
+  },
+  {
+   "id": "renalTMA_metabolismAbnormality",
+   "checklist": "symptoms",
+   "item_id": "HP:0001939",
+   "item_label": "Abnormality of metabolism/homeostasis",
+   "agent": "Renal Microvascular Thrombosis",
+   "effect": "raises",
+   "target": "Abnormality of metabolism or homeostasis (uraemia, acidosis, electrolyte or fluid disturbance)",
+   "meaning": "The kidney failure of renal thrombotic microangiopathy in aHUS disturbs metabolic homeostasis. The quote must say that renal TMA, aHUS or its acute kidney injury causes uraemia, metabolic acidosis, an electrolyte disturbance (such as hyperkalaemia) or fluid overload.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_renalTMA_metabolismAbnormality",
+    "text": "renal microvascular thrombosis raises abnormality of metabolism or homeostasis",
+    "claim": ".effect s_renalMicrovascularThrombosis .pos (.phenotype p_metabolismAbnormality)"
+   },
+   "need": 1
+  },
+  {
+   "id": "renalTMA_anemia",
+   "checklist": "symptoms",
+   "item_id": "HP:0001903",
+   "item_label": "Anemia",
+   "agent": "Renal Microvascular Thrombosis",
+   "effect": "raises",
+   "target": "Anaemia",
+   "meaning": "Red cells sheared on microthrombi in small vessels are destroyed, so aHUS patients are anaemic. The quote must say that haemolysis, red cell fragmentation or destruction in TMA or aHUS causes anaemia (a fall in haemoglobin).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_renalTMA_anemia",
+    "text": "renal microvascular thrombosis raises anemia",
+    "claim": ".effect s_renalMicrovascularThrombosis .pos (.phenotype p_anemia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "renalTMA_increasedBUN",
+   "checklist": "symptoms",
+   "item_id": "HP:0003138",
+   "item_label": "Increased blood urea nitrogen",
+   "agent": "Renal Microvascular Thrombosis",
+   "effect": "raises",
+   "target": "Increased blood urea",
+   "meaning": "Renal thrombotic microangiopathy lowers glomerular filtration, so urea accumulates (uraemia) in aHUS. The quote must say that renal TMA, aHUS or its kidney injury raises blood urea, urea nitrogen or causes uraemia.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_renalTMA_increasedBUN",
+    "text": "renal microvascular thrombosis raises blood urea nitrogen",
+    "claim": ".effect s_renalMicrovascularThrombosis .pos (.phenotype p_increasedBUN)"
+   },
+   "need": 1
+  },
+  {
+   "id": "renalTMA_elevatedCreatinine",
+   "checklist": "symptoms",
+   "item_id": "HP:0003259",
+   "item_label": "Elevated circulating creatinine concentration",
+   "agent": "Renal Microvascular Thrombosis",
+   "effect": "raises",
+   "target": "Elevated serum creatinine",
+   "meaning": "Renal thrombotic microangiopathy lowers glomerular filtration, so serum creatinine rises in aHUS. The quote must say that renal TMA, aHUS or its kidney injury raises serum creatinine. A creatinine value in a case or cohort description counts only if the quote ties it to the renal injury of aHUS or TMA.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_renalTMA_elevatedCreatinine",
+    "text": "renal microvascular thrombosis raises circulating creatinine",
+    "claim": ".effect s_renalMicrovascularThrombosis .pos (.phenotype p_elevatedCreatinine)"
+   },
+   "need": 1
+  },
+  {
+   "id": "renalTMA_anuria",
+   "checklist": "symptoms",
+   "item_id": "HP:0100519",
+   "item_label": "Anuria",
+   "agent": "Renal Microvascular Thrombosis",
+   "effect": "raises",
+   "target": "Anuria or oliguria",
+   "meaning": "Severe renal thrombotic microangiopathy stops urine output (oligoanuria) in aHUS. The quote must say that renal TMA, aHUS or its acute kidney injury causes anuria or oliguria (oligoanuria).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_renalTMA_anuria",
+    "text": "renal microvascular thrombosis raises anuria",
+    "claim": ".effect s_renalMicrovascularThrombosis .pos (.phenotype p_anuria)"
+   },
+   "need": 1
+  },
+  {
+   "id": "renalTMA_abnormalLDH",
+   "checklist": "symptoms",
+   "item_id": "HP:0045040",
+   "item_label": "Abnormal circulating lactate dehydrogenase concentration",
+   "agent": "Renal Microvascular Thrombosis",
+   "effect": "raises",
+   "target": "Raised lactate dehydrogenase",
+   "meaning": "Intravascular haemolysis and ischaemic tissue injury in thrombotic microangiopathy release lactate dehydrogenase, so LDH is raised in aHUS. The quote must link haemolysis, TMA or tissue ischaemia to raised (elevated, high) LDH.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_renalTMA_abnormalLDH",
+    "text": "renal microvascular thrombosis raises abnormal lactate dehydrogenase",
+    "claim": ".effect s_renalMicrovascularThrombosis .pos (.phenotype p_abnormalLDH)"
+   },
+   "need": 1
+  },
+  {
+   "id": "complementDysregulation_hus",
+   "checklist": "symptoms",
+   "item_id": "HP:0005575",
+   "item_label": "Hemolytic-uremic syndrome",
+   "agent": "Alternative Complement Pathway Dysregulation",
+   "effect": "raises",
+   "target": "Haemolytic uraemic syndrome",
+   "meaning": "Uncontrolled activation of the alternative complement pathway on endothelium causes atypical haemolytic uraemic syndrome. The quote must say that dysregulated, uncontrolled or excessive alternative complement pathway activation causes, drives or underlies (atypical) HUS.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_complementDysregulation_hus",
+    "text": "alternative complement pathway dysregulation raises hemolytic-uremic syndrome",
+    "claim": ".effect s_alternativeComplementPathwayDysregulation .pos (.phenotype p_hemolyticUremicSyndrome)"
+   },
+   "need": 1
+  },
+  {
+   "id": "complementDysregulation_reducedComplement",
+   "checklist": "symptoms",
+   "item_id": "HP:0004431",
+   "item_label": "Reduced circulating complement concentration",
+   "agent": "Alternative Complement Pathway Dysregulation",
+   "effect": "raises",
+   "target": "Low plasma complement",
+   "meaning": "Uncontrolled alternative pathway activation consumes complement proteins, so their plasma levels fall in aHUS. The quote must say that complement activation or consumption lowers circulating complement (C3, factor B, CH50, AH50, or complement in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_complementDysregulation_reducedComplement",
+    "text": "alternative complement pathway dysregulation raises reduced circulating complement",
+    "claim": ".effect s_alternativeComplementPathwayDysregulation .pos (.phenotype p_reducedComplement)"
+   },
+   "need": 1
+  },
+  {
+   "id": "complementDysregulation_decreasedC3",
+   "checklist": "symptoms",
+   "item_id": "HP:0005421",
+   "item_label": "Decreased circulating complement C3 concentration",
+   "agent": "Alternative Complement Pathway Dysregulation",
+   "effect": "raises",
+   "target": "Low plasma C3",
+   "meaning": "Uncontrolled alternative pathway activation consumes C3, so plasma C3 is low in many aHUS patients. The quote must say that complement activation, consumption or a complement mutation lowers plasma or serum C3.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_complementDysregulation_decreasedC3",
+    "text": "alternative complement pathway dysregulation raises decreased circulating C3",
+    "claim": ".effect s_alternativeComplementPathwayDysregulation .pos (.phenotype p_decreasedC3)"
+   },
+   "need": 1
+  },
+  {
+   "id": "c3GainOfFunction_decreasedFactorB",
+   "checklist": "symptoms",
+   "item_id": "HP:0005416",
+   "item_label": "Decreased circulating complement factor B concentration",
+   "agent": "Gain-of-Function C3 Convertase Activity",
+   "effect": "raises",
+   "target": "Low plasma factor B",
+   "meaning": "A hyperactive alternative pathway C3 convertase (gain-of-function factor B or C3) consumes factor B, so plasma factor B is low. The quote must say that alternative pathway activation, a gain-of-function CFB or C3 mutation, or complement consumption lowers plasma factor B.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_c3GainOfFunction_decreasedFactorB",
+    "text": "gain-of-function C3 convertase activity raises decreased circulating factor B",
+    "claim": ".effect s_gainOfFunctionC3ConvertaseActivity .pos (.phenotype p_decreasedFactorB)"
+   },
+   "need": 1
+  },
+  {
+   "id": "lossOfRegulation_complementAbnormality",
+   "checklist": "symptoms",
+   "item_id": "HP:0005339",
+   "item_label": "Abnormality of complement system",
+   "agent": "Loss of Surface Complement Regulation",
+   "effect": "lowers",
+   "target": "Abnormal complement system (uncontrolled activation)",
+   "meaning": "The step is complement regulation itself (negative regulation of the alternative pathway); its loss (mutant or absent factor H, factor I or CD46/MCP, or anti-factor H antibodies) leaves complement activation abnormal and uncontrolled. Sign: regulation lowers the abnormality; evidence that loss of a regulator causes abnormal, uncontrolled or excessive complement activation counts. The quote must name a regulator's loss, mutation or blockade and its effect on complement activation.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_lossOfRegulation_complementAbnormality",
+    "text": "negative regulation of complement activation lowers abnormality of complement system",
+    "claim": ".effect s_lossOfSurfaceComplementRegulation .neg (.phenotype p_complementAbnormality)"
+   },
+   "need": 1
+  },
+  {
+   "id": "cfi_decreasedFactorI",
+   "checklist": "symptoms",
+   "item_id": "HP:0005356",
+   "item_label": "Decreased circulating complement factor I concentration",
+   "agent": "CFI (complement factor I)",
+   "effect": "lowers",
+   "target": "Low plasma factor I",
+   "meaning": "Sign convention: the statement is about the normal gene. Many aHUS CFI mutations block factor I secretion, so plasma factor I is low (type I, quantitative deficiency). The quote must say that CFI mutations (or one copy of CFI lost) lower plasma or serum factor I, or cause factor I deficiency.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_cfi_decreasedFactorI",
+    "text": "CFI lowers decreased circulating factor I",
+    "claim": ".effect g_cfi .neg (.phenotype p_decreasedFactorI)"
+   },
+   "need": 1
+  },
+  {
+   "id": "thbd_decreasedThrombomodulin",
+   "checklist": "symptoms",
+   "item_id": "HP:0040229",
+   "item_label": "Decreased level of thrombomodulin",
+   "agent": "THBD (thrombomodulin)",
+   "effect": "lowers",
+   "target": "Low thrombomodulin",
+   "meaning": "Sign convention: the statement is about the normal gene. aHUS THBD mutations can lower thrombomodulin expression on cells or in plasma. The quote must say that THBD mutations or THBD loss lower thrombomodulin levels or expression (on cells, endothelium, or in plasma).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_thbd_decreasedThrombomodulin",
+    "text": "THBD lowers decreased level of thrombomodulin",
+    "claim": ".effect g_thbd .neg (.phenotype p_decreasedThrombomodulin)"
    },
    "need": 1
   }

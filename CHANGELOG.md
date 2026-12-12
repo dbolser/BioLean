@@ -23,8 +23,15 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
   and neutrophil hypercitrullination on a derivation to a joined symptom (anemia, osteolysis, ACPA, rheumatoid factor). No gene link chains through a
   step link to a symptom at the bar: only PADI2's would, and PADI2 is one paper short. 24 of the 28 kept quotes are
   from reviews; one is about osteoarthritis. `docs/g3-joins.md`, "G3.10c".
-||||||| parent of fa4df45 (G3.8d: RA genes from GO annotations, trial seeds for treatments (genes 7 to 16 of 72))
 
+## 2026-12-12 (G3.12e: atypical HUS, genes, eculizumab and the other symptoms)
+
+- **aHUS lowest share 0 to 57.1 percent: symptoms 4 to 12 of 21, genes 0 to 7 of 7, eculizumab joined, steps 1 to 8
+  of 8.** 7 gene links and eculizumab (on step 5, the membrane attack complex) as G3.8; 14 new symptom links for the
+  checklist symptoms DisMech lacks. Opus kept 86 of Haiku's 98 sound quotes. The platelet-to-renal-thrombosis link
+  stays unsound at 48 papers with renal TMA as the target (its 4 quotes name thrombi, not platelets), so steps 7 and 8
+  join only through `lit` links. 9 symptoms are short: papers list low C3, LDH, urea and proteinuria as features,
+  not effects. `skeleton_chains.py` writes one chain per root. `docs/g3-joins.md`, "G3.12e".
 
 ## 2026-12-12 (G3.10d: rheumatoid arthritis, the symptom search finished)
 

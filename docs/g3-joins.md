@@ -871,7 +871,6 @@ Rerun (cached, so free):
         --out BioLean/Lib/Diseases/RheumatoidArthritis/Chains.lean
     scripts/dev/lake.sh build BioLean.Lib.Diseases.RheumatoidArthritis.Chains
     uv run python scripts/coverage/g3.py --disease rheumatoid_arthritis
-||||||| parent of fa4df45 (G3.8d: RA genes from GO annotations, trial seeds for treatments (genes 7 to 16 of 72))
 
 
 ## G3.8d: rheumatoid arthritis, the last genes and treatments
@@ -957,3 +956,65 @@ Rerun (cached, so free):
 
 Trial seeds come from a live Europe PMC search, so a rerun of `trial_seeds.py` may add new trials; the links file
 keeps the seeds used here.
+## G3.12e: atypical HUS, genes, eculizumab and the other symptoms
+
+**aHUS lowest share 0 to 57.1 percent (symptoms, 12 of 21); genes 7 of 7, treatment 1 of 1, steps 8 of 8.** All model
+calls through the pending route, answered by subagents: Opus 5.5 wrote the queries and read the papers (batches of 2
+calls), Haiku 5.5 checked (batches of 4), Opus 5.5 rechecked every quote Haiku marked sound (`opus/`, `joins-opus/`)
+and kept 86 of 98; its 12 turn-downs are in `rejected.tsv` and `joins/rejected.tsv`, one row per quote.
+
+| | before (G3.12d) | after |
+|---|---|---|
+| symptoms (1 sound paper a link) | 4 of 21 (19.0 percent) | **12 of 21 (57.1)** |
+| genes | 0 of 7 | **7 of 7** |
+| treatments | 0 of 1 | **1 of 1** (eculizumab, 10 papers) |
+| steps on a derivation to a symptom | 1 of 8 (12.5) | **8 of 8** |
+
+- **Gene and drug joins** (`data/evidence/atypical_hemolytic_uremic_syndrome_join_links.json`, `JoinStatements.lean`,
+  `Joins.lean`; eculizumab's entity in `JoinEntities.lean`): CFH, CD46, CFI on step 1 and CFB, C3 on step 2 (DisMech's
+  steps), DGKE on step 3, THBD on step 1 by hand (thrombomodulin speeds factor I's inactivation of C3b). Eculizumab
+  lowers step 5 (C5b-9), not the steps 2 and 4 G3.12 gave C5: its block is terminal. 3 to 6 papers a gene; DGKE 1.
+- **14 symptom links** for the checklist symptoms DisMech lacks, added to the main links file (so they chain):
+  joined are abnormality of blood (systemic TMA, 3 papers), anaemia, raised creatinine (renal TMA), HUS (alternative
+  pathway dysregulation, 6), abnormality of complement (loss of regulation, 4), low factor I (CFI, 3), low
+  thrombomodulin (THBD, 2). Thrombocytopenia joins through the DisMech link (platelet consumption, 3 papers).
+- **Not joined (9):** proteinuria, haematuria (DisMech links, 48 papers each), low C3, reduced complement, low factor B,
+  raised LDH, raised urea, anuria, abnormality of metabolism (48 papers each). The checker wants the cause in the
+  quote's own words; papers list these as features ("permanent activation of the alternative pathway with very low
+  C3", "C3 levels are typically reduced ... reflecting alternative pathway activation"), which it reads as association.
+  Low factor B had 2 Haiku-sound quotes; Opus turned both down (normal turnover; factor H loss, upstream of the step).
+- **The broken link stays broken.** "Platelet aggregation raises renal microvascular thrombosis", searched again with
+  renal TMA as the target, read 48 papers: 4 quotes, none sound (they name glomerular thrombi or TMA, not platelets).
+  Its extrarenal twin also has none. So no chain runs from a cause through step 6 to a kidney symptom; steps 7 and 8
+  join only through `lit` links whose agent is the step (abnormality of blood; AKI, ESRD, hypertension, MAHA, anaemia,
+  creatinine). Steps 1 to 6 join on chains from a root to thrombocytopenia and HUS. Loss of regulation to
+  dysregulation now has 1 sound paper (2 of 3 Haiku-sound quotes turned down by Opus).
+- **One derivation per root** (`skeleton_chains.py`): a symptom link that several roots reach gets one chain each,
+  named `<link>_from_<root>`. Thrombocytopenia has three (DGKE loss; loss of regulation; C3 gain of function), HUS two.
+- **Cautions.** Steps 7 and 8 are one Lean entity (GO:0007596, G3.12g). Several joined symptoms are close to
+  definitional (HUS from complement dysregulation, abnormality of complement from loss of regulation). Two gene-agent
+  symptom links (CFI to low factor I, THBD to low thrombomodulin) follow G3.8's sign convention, so their claims read
+  "CFI lowers decreased factor I". No person has checked the marks.
+- **Cost:** about 130 Opus extraction calls, 22 query calls, 270 Haiku checks and 84 Opus rechecks, all by subagents
+  (about 8 million subagent tokens).
+
+Rerun (cached, so free; the 14 links the first command names read 48 papers, the rest 24):
+
+    D=data/evidence/atypical_hemolytic_uremic_syndrome; LEAN=BioLean/Lib/Diseases/AtypicalHemolyticUremicSyndrome
+    COMMON="--checker-model haiku --searcher-model opus --extractor-model opus --pending FILE"
+    uv run python scripts/evidence/link_evidence.py run --links ${D}_links.json --out $D/links --rejected $D/rejected.tsv \
+        $COMMON --keep-earlier --max-papers 48 --lean $LEAN/Statements.lean --ids SHORT_IDS
+    uv run python scripts/evidence/link_evidence.py run --links ${D}_links.json --out $D/links --rejected $D/rejected.tsv \
+        $COMMON --keep-earlier --lean $LEAN/Statements.lean --ids OTHER_NEW_IDS
+    uv run python scripts/evidence/link_evidence.py run --links ${D}_join_links.json --out $D/joins \
+        --rejected $D/joins/rejected.tsv $COMMON --lean $LEAN/JoinStatements.lean
+    uv run python scripts/evidence/link_evidence.py check --links ${D}_links.json --quotes $D/sound.tsv --out $D/opus --checker-model opus
+    uv run python scripts/evidence/link_evidence.py check --links ${D}_join_links.json --quotes $D/joins/haiku-sound.tsv \
+        --out $D/joins-opus --checker-model opus
+    uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $LEAN/Statements.lean $LEAN/Chains.lean
+    uv run python scripts/diseases/render_joins.py ${D}_join_links.json $LEAN/JoinStatements.lean $LEAN/Joins.lean
+    uv run python scripts/coverage/g3.py --disease atypical_hemolytic_uremic_syndrome
+
+SHORT_IDS: the 6 G3.12d links rerun (both platelet-to-TMA links, loss of regulation, thrombocytopenia, proteinuria,
+haematuria) and the 8 new links still short (`metabolismAbnormality`, `increasedBUN`, `elevatedCreatinine`, `anuria`,
+`abnormalLDH`, `reducedComplement`, `decreasedC3`, `decreasedFactorB`). OTHER_NEW_IDS: the other 6 new links.

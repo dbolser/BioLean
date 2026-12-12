@@ -1,5 +1,5 @@
 import BioLean
-import BioLean.Lib.Diseases.AtypicalHemolyticUremicSyndrome
+import BioLean.Lib.Diseases.AtypicalHemolyticUremicSyndrome.JoinEntities
 
 /-! Rendered by `scripts/evidence/link_evidence.py` from `data/evidence/atypical_hemolytic_uremic_syndrome/links/marks.tsv`. Do not edit by hand.
 Only quotes the checker marked sound are used; each note is the quote, found word for word in
@@ -7,7 +7,13 @@ the cited paper. No person has checked these marks. -/
 
 namespace BioLean.Diseases.AtypicalHemolyticUremicSyndrome
 
--- st_lossOfSurfaceComplementRegulation_alternativeComplementPathwayDysregulation: no sound quote, no statement.
+def st_lossOfSurfaceComplementRegulation_alternativeComplementPathwayDysregulation : Statement where
+  id := "st_lossOfSurfaceComplementRegulation_alternativeComplementPathwayDysregulation"
+  text := "negative regulation of complement activation, alternative pathway lowers alternative complement pathway dysregulation"
+  claim := .effect s_lossOfSurfaceComplementRegulation .neg (.phenotype s_alternativeComplementPathwayDysregulation)
+  evidence := [
+    { pmid := 42433350, year := 2026, kind := .review, polarity := .supports, note := "Recent studies have highlighted that impaired CFH-mediated regulation of the alternative pathway promotes excessive complement activation and endothelial injury, providing a mechanistic basis for complement dysregulation in pregnancy complications including preeclampsia (16)." }
+  ]
 
 def st_gainOfFunctionC3ConvertaseActivity_alternativeComplementPathwayDysregulation : Statement where
   id := "st_gainOfFunctionC3ConvertaseActivity_alternativeComplementPathwayDysregulation"
@@ -48,7 +54,15 @@ def st_macMediatedEndothelialActivation_plateletAggregationAndMicrothrombusForma
 
 -- st_plateletAggregationAndMicrothrombusFormation_systemicTMAAndExtrarenalOrganInvolvement: no sound quote, no statement.
 
--- st_plateletAggregationAndMicrothrombusFormation_thrombocytopenia: no sound quote, no statement.
+def st_plateletAggregationAndMicrothrombusFormation_thrombocytopenia : Statement where
+  id := "st_plateletAggregationAndMicrothrombusFormation_thrombocytopenia"
+  text := "platelet aggregation and microthrombus formation raises thrombocytopenia"
+  claim := .effect s_plateletAggregationAndMicrothrombusFormation .pos (.phenotype p_thrombocytopenia)
+  evidence := [
+    { pmid := 33214651, year := 2021, kind := .review, polarity := .supports, note := "With platelet hyperactivation, apoptosis and increased thrombus formation, platelet clearance and consumption are higher, leading to thrombocytopenia." },
+    { pmid := 34824200, year := 2021, kind := .review, polarity := .supports, note := "Subsequent induction of calcium influx promote activation of αIIbβ3 on platelets, together with specific binding to a platelet receptor or fibrinogen facilitated by histone, were responsible for the formation of large platelet aggregates that cause profound thrombocytopenia." },
+    { pmid := 42942177, year := 2026, kind := .review, polarity := .supports, note := "The massive consumption of platelets within these microthrombi generates severe thrombocytopenia, often with a platelet count < 20,000/µL." }
+  ]
 
 -- st_systemicTMAAndExtrarenalOrganInvolvement_diarrhea: no sound quote, no statement.
 
@@ -107,5 +121,89 @@ def st_renalMicrovascularThrombosis_schistocytosis : Statement where
   ]
 
 -- st_renalMicrovascularThrombosis_reducedHaptoglobin: no sound quote, no statement.
+
+def st_systemicTMA_bloodAbnormality : Statement where
+  id := "st_systemicTMA_bloodAbnormality"
+  text := "systemic thrombotic microangiopathy raises abnormality of blood"
+  claim := .effect s_systemicTMAAndExtrarenalOrganInvolvement .pos (.phenotype p_bloodAbnormality)
+  evidence := [
+    { pmid := 38565561, year := 2024, kind := .review, polarity := .supports, note := "TMA is thought to result from endothelial injury with concomitant platelet aggregation, causing the formation of microthrombi, thrombocytopenia, end organ damage through ischemia, and possible death." },
+    { pmid := 42819333, year := 2026, kind := .observational, polarity := .supports, note := "The unifying morphological hallmark is the schistocyte, a fragmented erythrocyte generated as red cells are sheared within partially occluded microvessels [1,2]." },
+    { pmid := 42942177, year := 2026, kind := .review, polarity := .supports, note := "In the setting of this deficiency, ultra-large multimers of von Willebrand factor persist and accumulate in the bloodstream, promoting spontaneous platelet aggregation, which contributes to the formation of disseminated microthrombi that occlude microcirculation [1,2,3]. The immediate clinical consequences are massive platelet consumption and mechanical shearing of red blood cells, culminating in acute organ ischemia [4]." }
+  ]
+
+-- st_renalTMA_metabolismAbnormality: no sound quote, no statement.
+
+def st_renalTMA_anemia : Statement where
+  id := "st_renalTMA_anemia"
+  text := "renal microvascular thrombosis raises anemia"
+  claim := .effect s_renalMicrovascularThrombosis .pos (.phenotype p_anemia)
+  evidence := [
+    { pmid := 42908048, year := 2026, kind := .observational, polarity := .supports, note := "Class IV lupus nephritis is the most severe form and sometimes complicated by thrombotic microangiopathy (TMA), leading to microangiopathic hemolytic anemia, thrombocytopenia and acute kidney injury (AKI)." }
+  ]
+
+-- st_renalTMA_increasedBUN: no sound quote, no statement.
+
+def st_renalTMA_elevatedCreatinine : Statement where
+  id := "st_renalTMA_elevatedCreatinine"
+  text := "renal microvascular thrombosis raises circulating creatinine"
+  claim := .effect s_renalMicrovascularThrombosis .pos (.phenotype p_elevatedCreatinine)
+  evidence := [
+    { pmid := 21902819, year := 2011, kind := .review, polarity := .supports, note := "Some patients have no anemia or thrombocytopenia and the only manifestations of renal TMA are arterial hypertension, proteinuria and a progressive increase of serum creatinine." },
+    { pmid := 43047983, year := 2026, kind := .review, polarity := .supports, note := "Characteristic laboratory features of TMA include thrombocytopenia and microangiopathic hemolytic anemia, demonstrated by the presence of schistocytes on peripheral smear, and elevated serum creatinine due to its renal involvement." }
+  ]
+
+-- st_renalTMA_anuria: no sound quote, no statement.
+
+-- st_renalTMA_abnormalLDH: no sound quote, no statement.
+
+def st_complementDysregulation_hus : Statement where
+  id := "st_complementDysregulation_hus"
+  text := "alternative complement pathway dysregulation raises hemolytic-uremic syndrome"
+  claim := .effect s_alternativeComplementPathwayDysregulation .pos (.phenotype p_hemolyticUremicSyndrome)
+  evidence := [
+    { pmid := 24172683, year := 2013, kind := .review, polarity := .supports, note := "C3 glomerulopathy is distinct from atypical hemolytic uremic syndrome although both diseases are due to abnormal control of the alternative pathway. In atypical hemolytic uremic syndrome, activation of complement occurs on glomerular or microvascular endothelium causing a thrombotic microangiopathy; in most cases, no electron-dense deposits are seen on EM and glomerular C3 is not detected on IHC/IF." },
+    { pmid := 26074922, year := 2015, kind := .review, polarity := .supports, note := "Within the last decade, complement AP dysregulation has emerged as the cause of aHUS (207, 210). In this disease, complement induces glomerular endothelium damage, secondary to unrestricted complement activation with C5b–9 deposits on the endothelial cells surface." },
+    { pmid := 38408703, year := 2024, kind := .review, polarity := .supports, note := "Atypical hemolytic uremic syndrome is a complement-mediated thrombotic microangiopathy caused by uncontrolled activation of the alternative complement pathway in the setting of autoantibodies to or rare pathogenic genetic variants in complement proteins." },
+    { pmid := 42226822, year := 2026, kind := .observational, polarity := .supports, note := "Atypical hemolytic uremic syndrome (aHUS) is a rare, life-threatening thrombotic microangiopathy (TMA) driven by dysregulation of the alternative complement pathway." },
+    { pmid := 42742155, year := 2026, kind := .review, polarity := .supports, note := "aHUS is driven by uncontrolled activation of the alternative complement pathway, leading to endothelial injury and microvascular thrombosis." },
+    { pmid := 43169744, year := 2026, kind := .observational, polarity := .supports, note := "TTP is driven by severe deficiency of ADAMTS13, the enzyme that cleaves von Willebrand factor multimers, whereas HUS includes Shiga toxin-associated HUS and complement-mediated HUS (CM-HUS), the latter driven by dysregulation of the alternative complement pathway [4]." }
+  ]
+
+-- st_complementDysregulation_reducedComplement: no sound quote, no statement.
+
+-- st_complementDysregulation_decreasedC3: no sound quote, no statement.
+
+-- st_c3GainOfFunction_decreasedFactorB: no sound quote, no statement.
+
+def st_lossOfRegulation_complementAbnormality : Statement where
+  id := "st_lossOfRegulation_complementAbnormality"
+  text := "negative regulation of complement activation lowers abnormality of complement system"
+  claim := .effect s_lossOfSurfaceComplementRegulation .neg (.phenotype p_complementAbnormality)
+  evidence := [
+    { pmid := 21902819, year := 2011, kind := .review, polarity := .supports, note := "It has been proposed that the mutations identified in aHUS patients in the genes CFH, MCP, CFI and THBD induce a defect of the protection of endothelial cells towards complement activation [46,49-51]. Altogether, all identified genetic defects end up in an amplified generation of C3 convertase and secondarily the generation of C5 convertase and thus the cleavage of C5." },
+    { pmid := 42433350, year := 2026, kind := .review, polarity := .supports, note := "Recent studies have highlighted that impaired CFH-mediated regulation of the alternative pathway promotes excessive complement activation and endothelial injury, providing a mechanistic basis for complement dysregulation in pregnancy complications including preeclampsia (16)." },
+    { pmid := 42953245, year := 2026, kind := .observational, polarity := .supports, note := "CFH normally regulates the alternative complement pathway by limiting complement activation on host cell surfaces; loss or dysfunction of CFH-mediated regulation can result in uncontrolled complement activation, endothelial injury, and subsequent TMA." },
+    { pmid := 43065411, year := 2026, kind := .observational, polarity := .supports, note := "These findings suggest that the aberrant splicing in the patient resulted in reduced CD46 protein synthesis and decreased cell-surface expression, leading to dysregulated complement activation and the development of aHUS." }
+  ]
+
+def st_cfi_decreasedFactorI : Statement where
+  id := "st_cfi_decreasedFactorI"
+  text := "CFI lowers decreased circulating factor I"
+  claim := .effect g_cfi .neg (.phenotype p_decreasedFactorI)
+  evidence := [
+    { pmid := 38852887, year := 2024, kind := .observational, polarity := .supports, note := "Importantly, 2015, 2020, and 2022 studies in distinct European and US cohorts revealed that rare CFI variants that resulted in haploinsufficiency (low antigenic levels in serum, referred to as “type I” variants) were strongly associated with advanced AMD with odd ratios (ORs) >10 (36, 37) and ORs 3.1 to 7.8 (38)." },
+    { pmid := 40602690, year := 2025, kind := .observational, polarity := .supports, note := "Biallelic loss-of-function (LOF) CFI gene variants cause CFI deficiency, an ultrarare disorder affecting less than 1 of every 1 million live births." },
+    { pmid := 42239491, year := 2026, kind := .observational, polarity := .supports, note := "The CFI c.328+42G>A variant causes aberrant splicing and nearly complete loss of FI protein production. Besides causing FI deficiency in compound heterozygous form, this variant may contribute to the development of aHUS in heterozygotes." }
+  ]
+
+def st_thbd_decreasedThrombomodulin : Statement where
+  id := "st_thbd_decreasedThrombomodulin"
+  text := "THBD lowers decreased level of thrombomodulin"
+  claim := .effect g_thbd .neg (.phenotype p_decreasedThrombomodulin)
+  evidence := [
+    { pmid := 41607355, year := 2026, kind := .inVitro, polarity := .supports, note := "We confirm that the density of membrane‐bound TM is reduced on ECFC surfaces carrying the THBD variant and that TM is released in excess from these cells (Figure 2)." },
+    { pmid := 42569427, year := 2026, kind := .inVitro, polarity := .supports, note := "In patient-derived endothelial cells, THBD-C256S exhibited impaired glycosylation, increased intracellular retention, and reduced cell surface levels of THBD." }
+  ]
 
 end BioLean.Diseases.AtypicalHemolyticUremicSyndrome
