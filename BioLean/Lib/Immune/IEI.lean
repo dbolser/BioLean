@@ -1,4 +1,5 @@
 import BioLean.Lib.Immune.GOAnnotations
+import BioLean.Lib.Immune.IEIUniProt
 import BioLean.Lib.Immune.IEISteps1
 import BioLean.Lib.Immune.IEISteps2
 import BioLean.Lib.Immune.IEISymptoms1
@@ -11,12 +12,13 @@ v2026-12-09 (`phenotype.hpoa`, `genes_to_disease.txt`, `hp-base.obo`) and Orphad
 
 The 559 inborn errors of the G2 list, one `Row` each, in the order of `data/immunology/iei.tsv`.
 Steps reuse the GO immune statements of task G2.3 by name (`GO.gene_...`); a gene with none takes its other
-experimental GO process statements (`GO.other_...`, task G2.9b). Symptoms are the HPO statements of the matched OMIM
+experimental GO process statements (`GO.other_...`, task G2.9b); a gene with neither, the cited text of its UniProt
+Function note (`GO.uniprot_...`, task G2.13). Symptoms are the HPO statements of the matched OMIM
 disease; a row with none takes Orphanet's own annotations of its Orphanet disorders (task G2.9d).
 
-G2 inborn-errors share: 381 of 559 rows have a broken step and an immune symptom, each with a paper.
-Beside it: 483 rows with a step (262 from immune GO processes, 221 from the gene's other
-GO processes), 428 with a symptom (410 from HPO, 18 from Orphanet). -/
+G2 inborn-errors share: 409 of 559 rows have a broken step and an immune symptom, each with a paper.
+Beside it: 517 rows with a step (262 from immune GO processes, 221 from the gene's other
+GO processes, 34 from UniProt), 428 with a symptom (410 from HPO, 18 from Orphanet). -/
 
 namespace BioLean.Immune.IEI
 open BioLean
@@ -46,7 +48,7 @@ def row003 : Row :=
 def row004 : Row :=
   { id := "ACP5 / Spondyloenchondro-dysplasia with immune dysregulation (SPENCD) / T7.1", gene := some NCBIGene_54, diseases := [OMIM_607944],
     cause := [causes NCBIGene_54 OMIM_607944 [iuis "gene"]],
-    steps := [],
+    steps := GO.uniprot_UniProtKB_P13686.statements,
     symptoms := symptoms_OMIM_607944 }
 
 /-- ACTB / b actin deficiency / T5.2 -/
@@ -102,7 +104,7 @@ def row011 : Row :=
 def row012 : Row :=
   { id := "AK2 / Reticular dysgenesis / T1.2", gene := some NCBIGene_204, diseases := [OMIM_267500],
     cause := [causes NCBIGene_204 OMIM_267500 [iuis "gene"]],
-    steps := [],
+    steps := GO.uniprot_UniProtKB_P54819.statements,
     symptoms := symptoms_OMIM_267500 }
 
 /-- ALPI / ALPI deficiency / T7.3 -/
@@ -592,14 +594,14 @@ def row081 : Row :=
 def row082 : Row :=
   { id := "CD79A / Iga deficiency / T3.1", gene := some NCBIGene_973, diseases := [OMIM_613501],
     cause := [causes NCBIGene_973 OMIM_613501 [iuis "gene"]],
-    steps := [],
+    steps := GO.uniprot_UniProtKB_P11912.statements,
     symptoms := symptoms_OMIM_613501 }
 
 /-- CD79B / Igb deficiency / T3.1 -/
 def row083 : Row :=
   { id := "CD79B / Igb deficiency / T3.1", gene := some NCBIGene_974, diseases := [OMIM_612692],
     cause := [causes NCBIGene_974 OMIM_612692 [iuis "gene"]],
-    steps := [],
+    steps := GO.uniprot_UniProtKB_P40259.statements,
     symptoms := symptoms_OMIM_612692 }
 
 /-- CD81 / CD81 deficiency / T3.2 -/
@@ -753,7 +755,7 @@ def row104 : Row :=
 def row105 : Row :=
   { id := "COPG1 / COPG1 deficiency / T1.3", gene := some NCBIGene_22820, diseases := [OMIM_620983],
     cause := [causes NCBIGene_22820 OMIM_620983 [iuis "gene"]],
-    steps := [],
+    steps := GO.uniprot_UniProtKB_Q9Y678.statements,
     symptoms := symptoms_OMIM_620983 }
 
 /-- CORO1A / Coronin-1A deficiency / T1.1 -/
@@ -788,7 +790,7 @@ def row109 : Row :=
 def row110 : Row :=
   { id := "CSF3R / G-CSF receptor deficiency / T5.1", gene := some NCBIGene_1441, diseases := [OMIM_617014],
     cause := [causes NCBIGene_1441 OMIM_617014 [iuis "immune"]],
-    steps := [],
+    steps := GO.uniprot_UniProtKB_Q99062.statements,
     symptoms := symptoms_OMIM_617014 }
 
 /-- CTC1 / Coats plus syndrome due to CTC1 deficiency / T9 -/
@@ -872,7 +874,7 @@ def row121 : Row :=
 def row122 : Row :=
   { id := "DBF4 / DBF4 deficiency / T5.1", gene := some NCBIGene_10926, diseases := [],
     cause := [],
-    steps := [],
+    steps := GO.uniprot_UniProtKB_Q9UBU7.statements,
     symptoms := [] }
 
 /-- DBR1 / DBR1 deficiency / T6.4 -/
@@ -893,7 +895,7 @@ def row124 : Row :=
 def row125 : Row :=
   { id := "DCLRE1C / DCLRE1C (Artemis) deficiency / T1.2", gene := some NCBIGene_64421, diseases := [OMIM_602450],
     cause := [causes NCBIGene_64421 OMIM_602450 [iuis "orphanet"]],
-    steps := [],
+    steps := GO.uniprot_UniProtKB_Q96SD1.statements,
     symptoms := symptoms_OMIM_602450 }
 
 /-- DEF6 / DEF6 deficiency / T4.3 -/
@@ -921,7 +923,7 @@ def row128 : Row :=
 def row129 : Row :=
   { id := "DNAJC21 / Schwachman Diamond syndrome due to DNAJC21 deficiency / T5.1", gene := some NCBIGene_134218, diseases := [OMIM_617052],
     cause := [causes NCBIGene_134218 OMIM_617052 [iuis "gene"]],
-    steps := [],
+    steps := GO.uniprot_UniProtKB_Q5F1R6.statements,
     symptoms := symptoms_OMIM_617052 }
 
 /-- DNASE1L3 / DNASE1L3 deficiency / T7.1 -/
@@ -956,7 +958,7 @@ def row133 : Row :=
 def row134 : Row :=
   { id := "DOCK2 / DOCK2 deficiency / T1.3", gene := some NCBIGene_1794, diseases := [OMIM_616433],
     cause := [causes NCBIGene_1794 OMIM_616433 [iuis "gene"]],
-    steps := [],
+    steps := GO.uniprot_UniProtKB_Q92608.statements,
     symptoms := symptoms_OMIM_616433 }
 
 /-- DOCK8 / DOCK8 deficiency / T1.3 -/
@@ -1075,14 +1077,14 @@ def row150 : Row :=
 def row151 : Row :=
   { id := "FANCB / Fanconi Anemia Type B / T9", gene := some NCBIGene_2187, diseases := [OMIM_300514],
     cause := [causes NCBIGene_2187 OMIM_300514 [iuis "omim"]],
-    steps := [],
+    steps := GO.uniprot_UniProtKB_Q8NB91.statements,
     symptoms := symptoms_OMIM_300514 }
 
 /-- FANCC / Fanconi Anemia Type C / T9 -/
 def row152 : Row :=
   { id := "FANCC / Fanconi Anemia Type C / T9", gene := some NCBIGene_2176, diseases := [OMIM_227645],
     cause := [causes NCBIGene_2176 OMIM_227645 [iuis "omim"]],
-    steps := [],
+    steps := GO.uniprot_UniProtKB_Q00597.statements,
     symptoms := symptoms_OMIM_227645 }
 
 /-- FANCD2 / Fanconi Anemia Type D2 / T9 -/
@@ -1096,7 +1098,7 @@ def row153 : Row :=
 def row154 : Row :=
   { id := "FANCE / Fanconi Anemia Type E / T9", gene := some NCBIGene_2178, diseases := [OMIM_600901],
     cause := [causes NCBIGene_2178 OMIM_600901 [iuis "omim"]],
-    steps := [],
+    steps := GO.uniprot_UniProtKB_Q9HB96.statements,
     symptoms := [] }
 
 /-- FANCF / Fanconi Anemia Type F / T9 -/
@@ -1222,7 +1224,7 @@ def row171 : Row :=
 def row172 : Row :=
   { id := "G6PC3 / G6PC3 deficiency (SCN4) / T5.1", gene := some NCBIGene_92579, diseases := [OMIM_612541],
     cause := [causes NCBIGene_92579 OMIM_612541 [iuis "gene"]],
-    steps := [],
+    steps := GO.uniprot_UniProtKB_Q9BUM1.statements,
     symptoms := symptoms_OMIM_612541 }
 
 /-- G6PD / G6PD deficiency Class I / T5.3 -/
@@ -1257,7 +1259,7 @@ def row176 : Row :=
 def row177 : Row :=
   { id := "GIMAP5 / GIMAP5 deficiency / T4.4", gene := some NCBIGene_55340, diseases := [OMIM_619463],
     cause := [causes NCBIGene_55340 OMIM_619463 [iuis "gene"]],
-    steps := [],
+    steps := GO.uniprot_UniProtKB_Q96F15.statements,
     symptoms := symptoms_OMIM_619463 }
 
 /-- GIMAP6 / GIMAP6 deficiency / T4.2 -/
@@ -1411,7 +1413,7 @@ def row198 : Row :=
 def row199 : Row :=
   { id := "IGLL1 / l5 deficiency / T3.1", gene := some NCBIGene_3543, diseases := [OMIM_613500],
     cause := [causes NCBIGene_3543 OMIM_613500 [iuis "gene"]],
-    steps := [],
+    steps := GO.uniprot_UniProtKB_P15814.statements,
     symptoms := symptoms_OMIM_613500 }
 
 /-- IKBKB / EDA-ID due to IKBKB GOF mutation / T2.7 -/
@@ -1474,14 +1476,14 @@ def row207 : Row :=
 def row208 : Row :=
   { id := "IKZF2 / IKZF2 DN / T2.1", gene := some NCBIGene_22807, diseases := [OMIM_621234],
     cause := [causes NCBIGene_22807 OMIM_621234 [iuis "model"]],
-    steps := [],
+    steps := GO.uniprot_UniProtKB_Q9UKS7.statements,
     symptoms := symptoms_OMIM_621234 }
 
 /-- IKZF2 / IKZF2 deficiency / T1.3 -/
 def row209 : Row :=
   { id := "IKZF2 / IKZF2 deficiency / T1.3", gene := some NCBIGene_22807, diseases := [OMIM_621233],
     cause := [causes NCBIGene_22807 OMIM_621233 [iuis "model"]],
-    steps := [],
+    steps := GO.uniprot_UniProtKB_Q9UKS7.statements,
     symptoms := symptoms_OMIM_621233 }
 
 /-- IKZF3 / AIOLOS deficiency / T2.9 -/
@@ -1768,7 +1770,7 @@ def row249 : Row :=
 def row250 : Row :=
   { id := "ITK / ITK deficiency / T1.3", gene := some NCBIGene_3702, diseases := [OMIM_613011],
     cause := [causes NCBIGene_3702 OMIM_613011 [iuis "gene"]],
-    steps := [],
+    steps := GO.uniprot_UniProtKB_Q08881.statements,
     symptoms := symptoms_OMIM_613011 }
 
 /-- ITPKB / ITPKB deficiency / T1.1 -/
@@ -1824,7 +1826,7 @@ def row257 : Row :=
 def row258 : Row :=
   { id := "KDM6A / Kabuki Syndrome 2 due to KDM6A deficiency / T2.9", gene := some NCBIGene_7403, diseases := [OMIM_300867],
     cause := [causes NCBIGene_7403 OMIM_300867 [iuis "gene"]],
-    steps := [],
+    steps := GO.uniprot_UniProtKB_O15550.statements,
     symptoms := symptoms_OMIM_300867 }
 
 /-- KMT2A / Widemann-Steiner syndrome / T2.9 -/
@@ -2034,7 +2036,7 @@ def row287 : Row :=
 def row288 : Row :=
   { id := "MOGS (GCS1) / Mannosyl-oligosaccharide glucosidase deficiency (MOGS) / T3.2", gene := some NCBIGene_7841, diseases := [OMIM_606056],
     cause := [causes NCBIGene_7841 OMIM_606056 [iuis "gene"]],
-    steps := [],
+    steps := GO.uniprot_UniProtKB_Q13724.statements,
     symptoms := symptoms_OMIM_606056 }
 
 /-- MRTFA / Neutropenia with combined immune deficiency due to MKL1 deficiency / T5.2 -/
@@ -2370,7 +2372,7 @@ def row335 : Row :=
 def row336 : Row :=
   { id := "PAX5 / PAX5 deficiency / T3.1", gene := some NCBIGene_5079, diseases := [],
     cause := [],
-    steps := [],
+    steps := GO.uniprot_UniProtKB_Q02548.statements,
     symptoms := [] }
 
 /-- PDCD1 / PD1 deficiency / T4.4 -/
@@ -2629,7 +2631,7 @@ def row372 : Row :=
 def row373 : Row :=
   { id := "PSMD12 / PSMD12 disorder / T7.3", gene := some NCBIGene_5718, diseases := [],
     cause := [],
-    steps := [],
+    steps := GO.uniprot_UniProtKB_O00232.statements,
     symptoms := [] }
 
 /-- PSMG2 / CANDLE (chronic atypical neutrophilic dermatitis with lipodystrophy) / T7.3 -/
@@ -2643,7 +2645,7 @@ def row374 : Row :=
 def row375 : Row :=
   { id := "PSTPIP1 / Pyogenic sterile arthritis, pyoderma gangrenosum, acne (PAPA) syndrome, hyperzincemia and hypercalprotectinemia / T7.3", gene := some NCBIGene_9051, diseases := [OMIM_604416],
     cause := [causes NCBIGene_9051 OMIM_604416 [iuis "omim"]],
-    steps := [],
+    steps := GO.uniprot_UniProtKB_O43586.statements,
     symptoms := symptoms_OMIM_604416 }
 
 /-- PTCRA / PTCRA deficiency / T2.9 -/
@@ -3028,7 +3030,7 @@ def row429 : Row :=
 def row430 : Row :=
   { id := "SH3BP2 / Cherubism / T7.3", gene := some NCBIGene_6452, diseases := [OMIM_118400],
     cause := [causes NCBIGene_6452 OMIM_118400 [iuis "omim"]],
-    steps := [],
+    steps := GO.uniprot_UniProtKB_P78314.statements,
     symptoms := symptoms_OMIM_118400 }
 
 /-- SH3KBP1 / SH3KBP1 (CIN85) deficiency / T3.2 -/
@@ -3182,14 +3184,14 @@ def row451 : Row :=
 def row452 : Row :=
   { id := "SRP72 / BMFS1 (SRP72-deficiency) / T9", gene := some NCBIGene_6731, diseases := [OMIM_614675],
     cause := [causes NCBIGene_6731 OMIM_614675 [iuis "gene"]],
-    steps := [],
+    steps := GO.uniprot_UniProtKB_O76094.statements,
     symptoms := symptoms_OMIM_614675 }
 
 /-- SRPRA / SRPRA deficiency / T5.1 -/
 def row453 : Row :=
   { id := "SRPRA / SRPRA deficiency / T5.1", gene := some NCBIGene_6734, diseases := [],
     cause := [],
-    steps := [],
+    steps := GO.uniprot_UniProtKB_P08240.statements,
     symptoms := [] }
 
 /-- STAT1 / STAT1 GOF / T6.6 -/
@@ -3385,7 +3387,7 @@ def row480 : Row :=
 def row481 : Row :=
   { id := "TCIRG1 / TCIRG1 deficiency associated osteopetrosis / T6.8", gene := some NCBIGene_10312, diseases := [OMIM_259700],
     cause := [causes NCBIGene_10312 OMIM_259700 [iuis "gene"]],
-    steps := [],
+    steps := GO.uniprot_UniProtKB_Q13488.statements,
     symptoms := symptoms_OMIM_259700 }
 
 /-- TCN2 / Transcobalamin 2 deficiency / T2.6 -/
@@ -3546,14 +3548,14 @@ def row503 : Row :=
 def row504 : Row :=
   { id := "TNFRSF13B / TACI deficiency / T3.2", gene := some NCBIGene_23495, diseases := [OMIM_240500],
     cause := [causes NCBIGene_23495 OMIM_240500 [iuis "inheritance"]],
-    steps := [],
+    steps := GO.uniprot_UniProtKB_O14836.statements,
     symptoms := symptoms_OMIM_240500 }
 
 /-- TNFRSF13C / BAFF receptor deficiency / T3.2 -/
 def row505 : Row :=
   { id := "TNFRSF13C / BAFF receptor deficiency / T3.2", gene := some NCBIGene_115650, diseases := [OMIM_613494],
     cause := [causes NCBIGene_115650 OMIM_613494 [iuis "gene"]],
-    steps := [],
+    steps := GO.uniprot_UniProtKB_Q96RJ3.statements,
     symptoms := symptoms_OMIM_613494 }
 
 /-- TNFRSF1A / TNF receptor-associated periodic syndrome (TRAPS) / T7.3 -/
@@ -3567,7 +3569,7 @@ def row506 : Row :=
 def row507 : Row :=
   { id := "TNFRSF4 / OX40 deficiency / T1.3", gene := some NCBIGene_7293, diseases := [OMIM_615593],
     cause := [causes NCBIGene_7293 OMIM_615593 [iuis "omim"]],
-    steps := [],
+    steps := GO.uniprot_UniProtKB_P43489.statements,
     symptoms := symptoms_OMIM_615593 }
 
 /-- TNFRSF6 / ALPS-FAS / T4.6 -/
@@ -3616,7 +3618,7 @@ def row513 : Row :=
 def row514 : Row :=
   { id := "TNFSF9 / 4-1 BBL deficiency / T4.7", gene := some NCBIGene_8744, diseases := [],
     cause := [],
-    steps := [],
+    steps := GO.uniprot_UniProtKB_P41273.statements,
     symptoms := [] }
 
 /-- TOP2B / Hoffman syndrome/TOP2B deficiency / T3.1 -/
@@ -3868,7 +3870,7 @@ def row549 : Row :=
 def row550 : Row :=
   { id := "WIPF1 / WIP deficiency / T2.1", gene := some NCBIGene_7456, diseases := [OMIM_614493],
     cause := [causes NCBIGene_7456 OMIM_614493 [iuis "gene"]],
-    steps := [],
+    steps := GO.uniprot_UniProtKB_O43516.statements,
     symptoms := symptoms_OMIM_614493 }
 
 /-- WRAP53 / DKCB3 / T9 -/
@@ -3924,7 +3926,7 @@ def row557 : Row :=
 def row558 : Row :=
   { id := "ZNF341 / ZNF341 deficiency AR-HIES / T2.5", gene := some NCBIGene_84905, diseases := [OMIM_618282],
     cause := [causes NCBIGene_84905 OMIM_618282 [iuis "omim"]],
-    steps := [],
+    steps := GO.uniprot_UniProtKB_Q9BYN7.statements,
     symptoms := symptoms_OMIM_618282 }
 
 /-- ZNFX1 / ZNFX1 deficiency / T6.3 -/
@@ -4498,8 +4500,8 @@ def rows : List Row := [
 
 /-! The counts the script printed, checked by the kernel. -/
 theorem rows_length : rows.length = 559 := by decide +kernel
-theorem with_steps : (rows.filter (hasPaper ·.steps)).length = 483 := by decide +kernel
+theorem with_steps : (rows.filter (hasPaper ·.steps)).length = 517 := by decide +kernel
 theorem with_symptoms : (rows.filter (hasPaper ·.symptoms)).length = 428 := by decide +kernel
-theorem with_paper : (rows.filter Row.withPaper).length = 381 := by decide +kernel
+theorem with_paper : (rows.filter Row.withPaper).length = 409 := by decide +kernel
 
 end BioLean.Immune.IEI

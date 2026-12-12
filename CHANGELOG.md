@@ -2,6 +2,20 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-12 (G2.13: UniProt Function notes as steps)
+
+- **Inborn-errors share: 409 of 559 (73.2 percent)**, up from 381. Rows with a step: 483 to 517. Rule 4 paid off:
+  of the 59 rows whose gene has no experimental GO process, 34 have a UniProt Function note citing a paper with
+  experimental evidence (ECO:0000269); 28 of them already had an immune symptom. Imported as `protein enables
+  function`, the function a local entity labelled with UniProt's text (`IEIUniProt.lean`), not a GO term.
+- Not counted: Function notes whose only evidence is "by similarity" (RAG2, FANCA, IL21R and 16 more genes) or none,
+  and the 5 RNA genes. The step layer is now nearly done; symptoms (131 rows without) cap the share.
+- UniProt's disease notes name the row's OMIM disease, with a paper, for 470 of the 479 rows that have one. For the 37
+  rows with a step but no disease (G2.9h), 11 genes have a cited disease note (`iei_uniprot.tsv`); several are not the
+  IUIS disease (APOL1, PMVK), so each still needs reading. For 4 of the 8 `conflict` rows (STING1, OAS1, OAS2,
+  IL1R1) UniProt cites a paper for an immune disease of the gene: the inheritance check, not a missing disease, keeps
+  them out (G2.9h should look at these first).
+
 ## 2026-12-12 (G3.14: SIGNOR's Parkinson pathway)
 
 - The 35 signed, PMID-cited SIGNOR-PD records match none of the pending G3.7 links. Two are
