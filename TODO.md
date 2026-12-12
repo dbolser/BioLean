@@ -46,7 +46,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
-- G1.9f AQA 3.7 plain rows: Opus, delegated thread from the coordinator, 2026-12-12 14:39 UTC.
 - G3.13b Parkinson's next symptoms (16 short links): Opus, delegated thread, 2026-12-12 14:39 UTC.
 - G2.9f papers for the 46 OMIM-disease inborn-error rows: Opus, delegated thread, 2026-12-12 14:40 UTC.
 - G2.13d steps for the 9 step-less inborn errors: Opus, delegated thread, 2026-12-12 14:40 UTC.
@@ -266,7 +265,7 @@ Days 10 to 14:
   `data/alevel/source/spec_verbatim.tsv` (ignored; copy it from a worktree that has it, or regenerate per
   `data/alevel/README.md`) and fix any paraphrase that misstates the row, in `spec.tsv` and `mapping.tsv`. Rejudge
   only those rows. Do not edit a correct paraphrase to please a judge.
-- **G1.9g AQA section 3.8, plain rows** (bulk; ready, 25 plain rows; f 3.7 done, PR (this) (19 of 19; TAXRANK:0000006 is the
+- **G1.9g AQA section 3.8, plain rows** (bulk; ready, 25 plain rows; f 3.7 done, PR 68 (19 of 19; TAXRANK:0000006 is the
   rank, not a species: use `BLN:species`); e 3.6 done,
   PR 67 (14 of 14; check each reused id's read-back: PR:000009054 reads "preproinsulin"); d 3.5 done, PR 65 (21 of 21, 12 claims a row: process rows need every step); c 3.4 done, PR 61; b 3.3 done, PR 63; heading rows wait on G1.13c to h). One task each by the G1.4
   route (`data/alevel/written/aqa-<section>.tsv`, `emit_written.py`, add the module to `ALevel`'s roots in
@@ -419,6 +418,12 @@ Any time:
 - Evidence kinds: keep the 13 kinds, store the ECO code, weights from a table (task C4).
 
 ## Done (last 7 days)
+
+- 2026-12-12 pull request 68 (G1.9f, Opus 5.5): AQA section 3.7 plain rows. **G1 48.5 to 54.8 percent (146 to 165
+  of 301); all 19 plain rows of 3.7 said whole** by Haiku and by Opus. 116 claims, all compiled at the first build;
+  66 new terms (55 local). Two Opus reviewers (universals; rows whole): 17 points, 16 fixed, 1 declined. TAXRANK:0000006
+  is the rank "species", not a species (3.4 still uses it: G1.9j). One fix round (3.7.4-3: competition and predation
+  change the carrying capacity). No plain row needed a formula; Hardy-Weinberg rows are maths rows.
 
 - 2026-12-12 pull request 67 (G1.9e, Opus 5.5): AQA section 3.6 plain rows. **G1 44.2 to 48.5 percent (133 to 146
   of 301); all 14 plain rows of 3.6 said whole** by Haiku and by Opus. 120 claims, all compiled at the first build;
