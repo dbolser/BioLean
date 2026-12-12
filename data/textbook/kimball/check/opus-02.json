@@ -1,0 +1,1591 @@
+[
+ {
+  "id": "kimball-2.3-s1-1",
+  "page": "2.3",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/02%3A_The_Molecules_of_Life/2.03%3A_Fats",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 1,
+  "heading": "",
+  "source": "Fat molecules are made up of four parts: a molecule of glycerol (on the right) and three molecules of fatty acids.",
+  "claim": "A fat molecule is made up of one glycerol molecule and three fatty acid molecules.",
+  "kind": "structural",
+  "bin": "missing_construct",
+  "missing_construct": "has_part with cardinality",
+  "entities": [
+   {
+    "text": "fat molecule",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "glycerol",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "fatty acid",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "has_part",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "cost_usd": 0.1241509
+ },
+ {
+  "id": "kimball-2.3-s2-1",
+  "page": "2.3",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/02%3A_The_Molecules_of_Life/2.03%3A_Fats",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 2,
+  "heading": "",
+  "source": "Each fatty acid consists of a hydrocarbon chain with a carboxyl group at one end.",
+  "claim": "A fatty acid consists of a hydrocarbon chain.",
+  "kind": "structural",
+  "bin": "missing_construct",
+  "missing_construct": "has_part",
+  "entities": [
+   {
+    "text": "fatty acid",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "hydrocarbon chain",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "has_part",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-2.3-s2-2",
+  "page": "2.3",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/02%3A_The_Molecules_of_Life/2.03%3A_Fats",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 2,
+  "heading": "",
+  "source": "Each fatty acid consists of a hydrocarbon chain with a carboxyl group at one end.",
+  "claim": "A fatty acid has a carboxyl group at one end of its hydrocarbon chain.",
+  "kind": "structural",
+  "bin": "missing_construct",
+  "missing_construct": "has_part with position",
+  "entities": [
+   {
+    "text": "fatty acid",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "carboxyl group",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "hydrocarbon chain",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "has_part",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-2.3-s3-1",
+  "page": "2.3",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/02%3A_The_Molecules_of_Life/2.03%3A_Fats",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 3,
+  "heading": "",
+  "source": "The glycerol molecule has three hydroxyl groups, each able to interact with the carboxyl group of a fatty acid.",
+  "claim": "A glycerol molecule has three hydroxyl groups.",
+  "kind": "structural",
+  "bin": "missing_construct",
+  "missing_construct": "has_part with cardinality",
+  "entities": [
+   {
+    "text": "glycerol",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "hydroxyl group",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "has_part",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-2.3-s3-2",
+  "page": "2.3",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/02%3A_The_Molecules_of_Life/2.03%3A_Fats",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 3,
+  "heading": "",
+  "source": "The glycerol molecule has three hydroxyl groups, each able to interact with the carboxyl group of a fatty acid.",
+  "claim": "Each hydroxyl group of glycerol can interact with the carboxyl group of a fatty acid.",
+  "kind": "structural",
+  "bin": "missing_construct",
+  "missing_construct": "interacts_with",
+  "entities": [
+   {
+    "text": "glycerol",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "hydroxyl group",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "carboxyl group",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "fatty acid",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "interacts with",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-2.3-s4-1",
+  "page": "2.3",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/02%3A_The_Molecules_of_Life/2.03%3A_Fats",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 4,
+  "heading": "",
+  "source": "Removal of a water molecule at each of the three positions forms a triglyceride.",
+  "claim": "A triglyceride forms by removal of a water molecule at each of the three glycerol–fatty acid linkage positions.",
+  "kind": "process_description",
+  "bin": "missing_construct",
+  "missing_construct": "process with output",
+  "entities": [
+   {
+    "text": "triglyceride",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "water",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "glycerol",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "fatty acid",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "forms by dehydration",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-2.3-s5-1",
+  "page": "2.3",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/02%3A_The_Molecules_of_Life/2.03%3A_Fats",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 5,
+  "heading": "",
+  "source": "The three fatty acids in a single fat molecule may be all alike (as shown here for tristearin) or they may be different.",
+  "claim": "The three fatty acids in a single fat molecule may be all alike or may be different.",
+  "kind": "structural",
+  "bin": "missing_construct",
+  "missing_construct": "disjunction",
+  "entities": [
+   {
+    "text": "fat molecule",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "fatty acid",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "has_part",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-2.3-s5-2",
+  "page": "2.3",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/02%3A_The_Molecules_of_Life/2.03%3A_Fats",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 5,
+  "heading": "",
+  "source": "The three fatty acids in a single fat molecule may be all alike (as shown here for tristearin) or they may be different.",
+  "claim": "In tristearin, the three fatty acids are all alike.",
+  "kind": "structural",
+  "bin": "missing_construct",
+  "missing_construct": "has_part",
+  "entities": [
+   {
+    "text": "tristearin",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "fatty acid",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "has_part",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-2.3-s6-1",
+  "page": "2.3",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/02%3A_The_Molecules_of_Life/2.03%3A_Fats",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 6,
+  "heading": "",
+  "source": "They may contain as few as 4 carbon atoms or as many as 24.",
+  "claim": "Fatty acids in fat molecules contain from 4 to 24 carbon atoms.",
+  "kind": "quantitative",
+  "bin": "missing_construct",
+  "missing_construct": "numeric range",
+  "entities": [
+   {
+    "text": "fatty acid",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "carbon atom",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "has count range",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-2.3-s7-1",
+  "page": "2.3",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/02%3A_The_Molecules_of_Life/2.03%3A_Fats",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 7,
+  "heading": "",
+  "source": "Because fatty acids are synthesized from fragments containing two carbon atoms, the number of carbon atoms in the chain is almost always an even number.",
+  "claim": "Fatty acids are synthesized from fragments containing two carbon atoms.",
+  "kind": "process_description",
+  "bin": "missing_construct",
+  "missing_construct": "synthesized_from",
+  "entities": [
+   {
+    "text": "fatty acid",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "two-carbon fragment",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "synthesized from",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-2.3-s7-2",
+  "page": "2.3",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/02%3A_The_Molecules_of_Life/2.03%3A_Fats",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 7,
+  "heading": "",
+  "source": "Because fatty acids are synthesized from fragments containing two carbon atoms, the number of carbon atoms in the chain is almost always an even number.",
+  "claim": "The number of carbon atoms in a fatty acid chain is almost always even.",
+  "kind": "quantitative",
+  "bin": "missing_construct",
+  "missing_construct": "numeric property with quantifier",
+  "entities": [
+   {
+    "text": "fatty acid",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "carbon atom",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "has even count",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-2.3-s8-1",
+  "page": "2.3",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/02%3A_The_Molecules_of_Life/2.03%3A_Fats",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 8,
+  "heading": "",
+  "source": "In animal fats, 16-carbon (palmitic acid) and 18-carbon (stearic acid - shown here) fatty acids are the most common.",
+  "claim": "In animal fats, 16-carbon palmitic acid and 18-carbon stearic acid are the most common fatty acids.",
+  "kind": "quantitative",
+  "bin": "missing_construct",
+  "missing_construct": "relative abundance",
+  "entities": [
+   {
+    "text": "animal fat",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "palmitic acid",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "stearic acid",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "fatty acid",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "most common in",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-2.3-s8-2",
+  "page": "2.3",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/02%3A_The_Molecules_of_Life/2.03%3A_Fats",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 8,
+  "heading": "",
+  "source": "In animal fats, 16-carbon (palmitic acid) and 18-carbon (stearic acid - shown here) fatty acids are the most common.",
+  "claim": "Palmitic acid is a 16-carbon fatty acid.",
+  "kind": "definitional",
+  "bin": "missing_construct",
+  "missing_construct": "is_a with count",
+  "entities": [
+   {
+    "text": "palmitic acid",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "fatty acid",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "is_a",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-2.3-s8-3",
+  "page": "2.3",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/02%3A_The_Molecules_of_Life/2.03%3A_Fats",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 8,
+  "heading": "",
+  "source": "In animal fats, 16-carbon (palmitic acid) and 18-carbon (stearic acid - shown here) fatty acids are the most common.",
+  "claim": "Stearic acid is an 18-carbon fatty acid.",
+  "kind": "definitional",
+  "bin": "missing_construct",
+  "missing_construct": "is_a with count",
+  "entities": [
+   {
+    "text": "stearic acid",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "fatty acid",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "is_a",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-2.3-s9-1",
+  "page": "2.3",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/02%3A_The_Molecules_of_Life/2.03%3A_Fats",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 9,
+  "heading": "Unsaturated Fats",
+  "source": "Some fatty acids have one or more double bonds between their carbon atoms.",
+  "claim": "Some fatty acids have one or more double bonds between their carbon atoms.",
+  "kind": "structural",
+  "bin": "missing_construct",
+  "missing_construct": "has_part with quantifier",
+  "entities": [
+   {
+    "text": "fatty acid",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "double bond",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "carbon atom",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "has_part",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-2.3-s10-1",
+  "page": "2.3",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/02%3A_The_Molecules_of_Life/2.03%3A_Fats",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 10,
+  "heading": "Unsaturated Fats",
+  "source": "They are called unsaturated because they could hold more hydrogen atoms than they do.",
+  "claim": "Fatty acids with double bonds are called unsaturated because they could hold more hydrogen atoms than they do.",
+  "kind": "definitional",
+  "bin": "missing_construct",
+  "missing_construct": "definition",
+  "entities": [
+   {
+    "text": "unsaturated fatty acid",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "double bond",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "hydrogen atom",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "is defined as",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-2.3-s11-1",
+  "page": "2.3",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/02%3A_The_Molecules_of_Life/2.03%3A_Fats",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 11,
+  "heading": "Unsaturated Fats",
+  "source": "Monounsaturated fats have a single double bond in their fatty acids and polyunsaturated fats, such as trilinolein shown here, have two or more.",
+  "claim": "Monounsaturated fats have a single double bond in their fatty acids.",
+  "kind": "definitional",
+  "bin": "missing_construct",
+  "missing_construct": "definition",
+  "entities": [
+   {
+    "text": "monounsaturated fat",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "double bond",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "fatty acid",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "is defined as",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-2.3-s11-2",
+  "page": "2.3",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/02%3A_The_Molecules_of_Life/2.03%3A_Fats",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 11,
+  "heading": "Unsaturated Fats",
+  "source": "Monounsaturated fats have a single double bond in their fatty acids and polyunsaturated fats, such as trilinolein shown here, have two or more.",
+  "claim": "Polyunsaturated fats have two or more double bonds in their fatty acids.",
+  "kind": "definitional",
+  "bin": "missing_construct",
+  "missing_construct": "definition",
+  "entities": [
+   {
+    "text": "polyunsaturated fat",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "double bond",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "fatty acid",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "is defined as",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-2.3-s11-3",
+  "page": "2.3",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/02%3A_The_Molecules_of_Life/2.03%3A_Fats",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 11,
+  "heading": "Unsaturated Fats",
+  "source": "Monounsaturated fats have a single double bond in their fatty acids and polyunsaturated fats, such as trilinolein shown here, have two or more.",
+  "claim": "Trilinolein is a polyunsaturated fat.",
+  "kind": "definitional",
+  "bin": "missing_construct",
+  "missing_construct": "is_a",
+  "entities": [
+   {
+    "text": "trilinolein",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "polyunsaturated fat",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "is_a",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-2.3-s12-1",
+  "page": "2.3",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/02%3A_The_Molecules_of_Life/2.03%3A_Fats",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 12,
+  "heading": "Unsaturated Fats",
+  "source": "Double bonds are rigid and those in natural fats introduce a kink in the molecule.",
+  "claim": "Double bonds are rigid.",
+  "kind": "other",
+  "bin": "missing_construct",
+  "missing_construct": "property",
+  "entities": [
+   {
+    "text": "double bond",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "has property",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-2.3-s12-2",
+  "page": "2.3",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/02%3A_The_Molecules_of_Life/2.03%3A_Fats",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 12,
+  "heading": "Unsaturated Fats",
+  "source": "Double bonds are rigid and those in natural fats introduce a kink in the molecule.",
+  "claim": "Double bonds in natural fats introduce a kink in the fatty acid molecule.",
+  "kind": "structural",
+  "bin": "missing_construct",
+  "missing_construct": "causes structural feature",
+  "entities": [
+   {
+    "text": "double bond",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "natural fat",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "fatty acid",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "introduces kink",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-2.3-s13-1",
+  "page": "2.3",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/02%3A_The_Molecules_of_Life/2.03%3A_Fats",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 13,
+  "heading": "Unsaturated Fats",
+  "source": "This prevents the fatty acids from packing close together and as a result, unsaturated fats have a lower melting point than do saturated fats.",
+  "claim": "Kinks from double bonds prevent fatty acids from packing close together.",
+  "kind": "effect",
+  "bin": "now",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "double bond",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "fatty acid",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "decreases packing",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-2.3-s13-2",
+  "page": "2.3",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/02%3A_The_Molecules_of_Life/2.03%3A_Fats",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 13,
+  "heading": "Unsaturated Fats",
+  "source": "This prevents the fatty acids from packing close together and as a result, unsaturated fats have a lower melting point than do saturated fats.",
+  "claim": "Unsaturated fats have a lower melting point than saturated fats.",
+  "kind": "quantitative",
+  "bin": "missing_construct",
+  "missing_construct": "comparison",
+  "entities": [
+   {
+    "text": "unsaturated fat",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "saturated fat",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "melting point",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "lower than",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-2.3-s14-1",
+  "page": "2.3",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/02%3A_The_Molecules_of_Life/2.03%3A_Fats",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 14,
+  "heading": "Unsaturated Fats",
+  "source": "Because most of them are liquid at room temperature, we call them oils.",
+  "claim": "Most unsaturated fats are liquid at room temperature.",
+  "kind": "other",
+  "bin": "missing_construct",
+  "missing_construct": "property with quantifier and condition",
+  "entities": [
+   {
+    "text": "unsaturated fat",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "has state",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-2.3-s14-2",
+  "page": "2.3",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/02%3A_The_Molecules_of_Life/2.03%3A_Fats",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 14,
+  "heading": "Unsaturated Fats",
+  "source": "Because most of them are liquid at room temperature, we call them oils.",
+  "claim": "Unsaturated fats that are liquid at room temperature are called oils.",
+  "kind": "definitional",
+  "bin": "missing_construct",
+  "missing_construct": "definition",
+  "entities": [
+   {
+    "text": "unsaturated fat",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "oil",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "is called",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-2.3-s15-1",
+  "page": "2.3",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/02%3A_The_Molecules_of_Life/2.03%3A_Fats",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 15,
+  "heading": "Unsaturated Fats",
+  "source": "Corn oil, canola oil, cottonseed oil, peanut oil, and olive oil are common examples.",
+  "claim": "Corn oil, canola oil, cottonseed oil, peanut oil, and olive oil are common examples of oils.",
+  "kind": "definitional",
+  "bin": "missing_construct",
+  "missing_construct": "is_a",
+  "entities": [
+   {
+    "text": "corn oil",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "canola oil",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "cottonseed oil",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "peanut oil",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "olive oil",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "oil",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "is_a",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-2.3-s16-1",
+  "page": "2.3",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/02%3A_The_Molecules_of_Life/2.03%3A_Fats",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 16,
+  "heading": "Unsaturated Fats",
+  "source": "As this list suggests, plant fats tend to be unsaturated (therefore \"oils\").",
+  "claim": "Plant fats tend to be unsaturated.",
+  "kind": "other",
+  "bin": "missing_construct",
+  "missing_construct": "tendency property",
+  "entities": [
+   {
+    "text": "plant fat",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "unsaturated fat",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "tends to be",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-2.3-s17-1",
+  "page": "2.3",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/02%3A_The_Molecules_of_Life/2.03%3A_Fats",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 17,
+  "heading": "Unsaturated Fats",
+  "source": "Fats from such animals as cattle tend to be saturated.",
+  "claim": "Fats from animals such as cattle tend to be saturated.",
+  "kind": "other",
+  "bin": "missing_construct",
+  "missing_construct": "tendency property",
+  "entities": [
+   {
+    "text": "animal fat",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "cattle",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "saturated fat",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "tends to be",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-2.3-s18-1",
+  "page": "2.3",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/02%3A_The_Molecules_of_Life/2.03%3A_Fats",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 18,
+  "heading": "Trans Fatty Acids",
+  "source": "The most abundant (and least expensive) source of fat is from plant oils but many cooking applications, particularly baked products, need solid fats.",
+  "claim": "Plant oils are the most abundant and least expensive source of fat.",
+  "kind": "other",
+  "bin": "missing_construct",
+  "missing_construct": "comparison",
+  "entities": [
+   {
+    "text": "plant oil",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "fat",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "most abundant source of",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-2.3-s18-2",
+  "page": "2.3",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/02%3A_The_Molecules_of_Life/2.03%3A_Fats",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 18,
+  "heading": "Trans Fatty Acids",
+  "source": "The most abundant (and least expensive) source of fat is from plant oils but many cooking applications, particularly baked products, need solid fats.",
+  "claim": null,
+  "kind": "other",
+  "bin": "not_claim",
+  "missing_construct": null,
+  "entities": [],
+  "relation": null,
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-2.3-s19-1",
+  "page": "2.3",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/02%3A_The_Molecules_of_Life/2.03%3A_Fats",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 19,
+  "heading": "Trans Fatty Acids",
+  "source": "The food industry uses hydrogenated oils for things like shortening and margarine.",
+  "claim": null,
+  "kind": "other",
+  "bin": "not_claim",
+  "missing_construct": null,
+  "entities": [],
+  "relation": null,
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-2.3-s20-1",
+  "page": "2.3",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/02%3A_The_Molecules_of_Life/2.03%3A_Fats",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 20,
+  "heading": "Trans Fatty Acids",
+  "source": "In hydrogenation, plant oils are exposed to hydrogen at a high temperature and in the presence of a catalyst.",
+  "claim": "In hydrogenation, plant oils are exposed to hydrogen at high temperature in the presence of a catalyst.",
+  "kind": "procedural",
+  "bin": "missing_construct",
+  "missing_construct": "process conditions",
+  "entities": [
+   {
+    "text": "hydrogenation",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "plant oil",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "hydrogen",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "catalyst",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "exposed to",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-2.3-s21-1",
+  "page": "2.3",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/02%3A_The_Molecules_of_Life/2.03%3A_Fats",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 21,
+  "heading": "Trans Fatty Acids",
+  "source": "Two things result:(1) some double bonds are converted into single bonds and (2) other double bonds are converted from cis to trans configuration.",
+  "claim": "Hydrogenation converts some double bonds in plant oils into single bonds.",
+  "kind": "process_description",
+  "bin": "missing_construct",
+  "missing_construct": "converts_to",
+  "entities": [
+   {
+    "text": "hydrogenation",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "double bond",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "single bond",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "plant oil",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "converts to",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-2.3-s21-2",
+  "page": "2.3",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/02%3A_The_Molecules_of_Life/2.03%3A_Fats",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 21,
+  "heading": "Trans Fatty Acids",
+  "source": "Two things result:(1) some double bonds are converted into single bonds and (2) other double bonds are converted from cis to trans configuration.",
+  "claim": "Hydrogenation converts other double bonds in plant oils from cis to trans configuration.",
+  "kind": "process_description",
+  "bin": "missing_construct",
+  "missing_construct": "converts_to",
+  "entities": [
+   {
+    "text": "hydrogenation",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "cis double bond",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "trans double bond",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "plant oil",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "converts to",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-2.3-s22-1",
+  "page": "2.3",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/02%3A_The_Molecules_of_Life/2.03%3A_Fats",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 22,
+  "heading": "Trans Fatty Acids",
+  "source": "Both these effects straighten out the molecules so they can lie closer together and become solid rather than liquid.",
+  "claim": "Conversion of double bonds to single bonds and of cis to trans double bonds straightens fatty acid molecules.",
+  "kind": "effect",
+  "bin": "with_context",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "single bond",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "trans double bond",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "fatty acid",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "straightens",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-2.3-s22-2",
+  "page": "2.3",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/02%3A_The_Molecules_of_Life/2.03%3A_Fats",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 22,
+  "heading": "Trans Fatty Acids",
+  "source": "Both these effects straighten out the molecules so they can lie closer together and become solid rather than liquid.",
+  "claim": "Straightened fatty acid molecules can lie closer together and become solid rather than liquid.",
+  "kind": "effect",
+  "bin": "now",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "fatty acid",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "increases packing",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-2.3-s23-1",
+  "page": "2.3",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/02%3A_The_Molecules_of_Life/2.03%3A_Fats",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 23,
+  "heading": "Omega fatty acids",
+  "source": "One system for naming unsaturated fatty acids is to indicate the position of the first double bond counting from the opposite end from the carboxyl group.",
+  "claim": "One naming system for unsaturated fatty acids indicates the position of the first double bond counting from the end opposite the carboxyl group.",
+  "kind": "definitional",
+  "bin": "missing_construct",
+  "missing_construct": "naming convention",
+  "entities": [
+   {
+    "text": "unsaturated fatty acid",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "double bond",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "carboxyl group",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "named by",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-2.3-s24-1",
+  "page": "2.3",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/02%3A_The_Molecules_of_Life/2.03%3A_Fats",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 24,
+  "heading": "Omega fatty acids",
+  "source": "That terminal carbon atom (shown here in blue) is called the omega carbon atom.",
+  "claim": "The terminal carbon atom at the end of a fatty acid opposite the carboxyl group is called the omega carbon atom.",
+  "kind": "definitional",
+  "bin": "missing_construct",
+  "missing_construct": "definition",
+  "entities": [
+   {
+    "text": "omega carbon atom",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "fatty acid",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "carboxyl group",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "is called",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-2.3-s25-1",
+  "page": "2.3",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/02%3A_The_Molecules_of_Life/2.03%3A_Fats",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 25,
+  "heading": "Omega fatty acids",
+  "source": "Thus a monounsaturated fatty acid with its single double bond after carbon #3 (counting from and including the omega carbon) is called an omega-3 fatty acid.",
+  "claim": "A monounsaturated fatty acid with its single double bond after carbon 3, counting from and including the omega carbon, is called an omega-3 fatty acid.",
+  "kind": "definitional",
+  "bin": "missing_construct",
+  "missing_construct": "definition",
+  "entities": [
+   {
+    "text": "monounsaturated fatty acid",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "omega-3 fatty acid",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "omega carbon atom",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "is_a",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-2.3-s26-1",
+  "page": "2.3",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/02%3A_The_Molecules_of_Life/2.03%3A_Fats",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 26,
+  "heading": "Omega fatty acids",
+  "source": "But so is a polyunsaturated fatty acid, such as linolenic acid (shown here), if its first double bond is in that position.",
+  "claim": "A polyunsaturated fatty acid whose first double bond is after carbon 3 from the omega carbon is an omega-3 fatty acid.",
+  "kind": "definitional",
+  "bin": "missing_construct",
+  "missing_construct": "definition",
+  "entities": [
+   {
+    "text": "polyunsaturated fatty acid",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "omega-3 fatty acid",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "is_a",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-2.3-s26-2",
+  "page": "2.3",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/02%3A_The_Molecules_of_Life/2.03%3A_Fats",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 26,
+  "heading": "Omega fatty acids",
+  "source": "But so is a polyunsaturated fatty acid, such as linolenic acid (shown here), if its first double bond is in that position.",
+  "claim": "Linolenic acid is a polyunsaturated omega-3 fatty acid.",
+  "kind": "definitional",
+  "bin": "missing_construct",
+  "missing_construct": "is_a",
+  "entities": [
+   {
+    "text": "linolenic acid",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "omega-3 fatty acid",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "polyunsaturated fatty acid",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "is_a",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-2.3-s27-1",
+  "page": "2.3",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/02%3A_The_Molecules_of_Life/2.03%3A_Fats",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 27,
+  "heading": "Omega fatty acids",
+  "source": "Some studies have suggested that omega-3 fatty acids help protect against cardiovascular disease.",
+  "claim": "Some studies suggest omega-3 fatty acids help protect against cardiovascular disease.",
+  "kind": "effect",
+  "bin": "now",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "omega-3 fatty acid",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "cardiovascular disease",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "decreases",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-2.3-s28-1",
+  "page": "2.3",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/02%3A_The_Molecules_of_Life/2.03%3A_Fats",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 28,
+  "heading": "Omega fatty acids",
+  "source": "For this reason, a Dietary Reference Intake (DRI) of 1.1 grams/day for women (1.6 for men) was established in September 2002.",
+  "claim": "The Dietary Reference Intake of omega-3 fatty acids is 1.1 grams/day for women.",
+  "kind": "quantitative",
+  "bin": "missing_construct",
+  "missing_construct": "quantity value",
+  "entities": [
+   {
+    "text": "omega-3 fatty acid",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "Dietary Reference Intake",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "has value",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-2.3-s28-2",
+  "page": "2.3",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/02%3A_The_Molecules_of_Life/2.03%3A_Fats",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 28,
+  "heading": "Omega fatty acids",
+  "source": "For this reason, a Dietary Reference Intake (DRI) of 1.1 grams/day for women (1.6 for men) was established in September 2002.",
+  "claim": "The Dietary Reference Intake of omega-3 fatty acids is 1.6 grams/day for men.",
+  "kind": "quantitative",
+  "bin": "missing_construct",
+  "missing_construct": "quantity value",
+  "entities": [
+   {
+    "text": "omega-3 fatty acid",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "Dietary Reference Intake",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "has value",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ }
+]

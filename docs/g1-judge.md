@@ -509,6 +509,6 @@ of rows?
 - Finish section 3.1: three rows need only better claims (3.1.2-1: say that glucose, galactose and
   fructose are monomers of carbohydrates; 3.1.4.2-2: the active site moulds round the substrate and
   the enzyme is free to act again; 3.1.5.1-5: RNA is short). The other 12 wait on the gaps above.
-- Attach a source to each written claim (Kimball, once PR 37 is merged).
+- Attach a source to each written claim (Kimball, `data/textbook/kimball/claims/`, merged since as PR 37).
 - Sections 3.2 to 3.8 need their required facts first (G1.13b to h, Dan's call) for 109 heading rows;
   their 139 plain rows can be written now.

@@ -1,0 +1,2553 @@
+{
+ "summary": {
+  "reference_claims": 30,
+  "stated_by_candidate": 27,
+  "candidate_claims": 23,
+  "candidate_faithful": 23,
+  "one_to_one_pairs": 26,
+  "same_kind": 18,
+  "same_bin": 25,
+  "sentences": 14,
+  "candidate_not_claim_records": 0,
+  "judge_cost_usd": 0.2687
+ },
+ "sentences": [
+  {
+   "page": "5.4",
+   "sentence": 1,
+   "source": "The rules of base pairing (or nucleotide pairing) are: A with T: the purine adenine (A) always pairs with the pyrimidine thymine (T); C with G: the pyrimidine cytosine (C) always pairs with the purine guanine (G) This is consistent with there not being enough space (20 Å) for two purines to fit within the helix and too much space for two pyrimidines to get close enough to each other to form hydrogen bonds between them.",
+   "reference": [
+    {
+     "id": "kimball-5.4-s1-1",
+     "page": "5.4",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/05%3A_DNA/5.04%3A_Base_Pairing_in_DNA_and_RNA",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 1,
+     "heading": "Rules of Base Pairing",
+     "source": "The rules of base pairing (or nucleotide pairing) are: A with T: the purine adenine (A) always pairs with the pyrimidine thymine (T); C with G: the pyrimidine cytosine (C) always pairs with the purine guanine (G) This is consistent with there not being enough space (20 Å) for two purines to fit within the helix and too much space for two pyrimidines to get close enough to each other to form hydrogen bonds between them.",
+     "claim": "Adenine pairs with thymine in DNA.",
+     "kind": "structural",
+     "bin": "missing_construct",
+     "missing_construct": "pairs_with",
+     "entities": [
+      {
+       "text": "adenine",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "thymine",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "DNA",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "pairs with",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1",
+     "cost_usd": 0.0608675
+    },
+    {
+     "id": "kimball-5.4-s1-2",
+     "page": "5.4",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/05%3A_DNA/5.04%3A_Base_Pairing_in_DNA_and_RNA",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 1,
+     "heading": "Rules of Base Pairing",
+     "source": "The rules of base pairing (or nucleotide pairing) are: A with T: the purine adenine (A) always pairs with the pyrimidine thymine (T); C with G: the pyrimidine cytosine (C) always pairs with the purine guanine (G) This is consistent with there not being enough space (20 Å) for two purines to fit within the helix and too much space for two pyrimidines to get close enough to each other to form hydrogen bonds between them.",
+     "claim": "Adenine is a purine.",
+     "kind": "definitional",
+     "bin": "missing_construct",
+     "missing_construct": "is_a",
+     "entities": [
+      {
+       "text": "adenine",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "purine",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "is_a",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-5.4-s1-3",
+     "page": "5.4",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/05%3A_DNA/5.04%3A_Base_Pairing_in_DNA_and_RNA",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 1,
+     "heading": "Rules of Base Pairing",
+     "source": "The rules of base pairing (or nucleotide pairing) are: A with T: the purine adenine (A) always pairs with the pyrimidine thymine (T); C with G: the pyrimidine cytosine (C) always pairs with the purine guanine (G) This is consistent with there not being enough space (20 Å) for two purines to fit within the helix and too much space for two pyrimidines to get close enough to each other to form hydrogen bonds between them.",
+     "claim": "Thymine is a pyrimidine.",
+     "kind": "definitional",
+     "bin": "missing_construct",
+     "missing_construct": "is_a",
+     "entities": [
+      {
+       "text": "thymine",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "pyrimidine",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "is_a",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-5.4-s1-4",
+     "page": "5.4",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/05%3A_DNA/5.04%3A_Base_Pairing_in_DNA_and_RNA",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 1,
+     "heading": "Rules of Base Pairing",
+     "source": "The rules of base pairing (or nucleotide pairing) are: A with T: the purine adenine (A) always pairs with the pyrimidine thymine (T); C with G: the pyrimidine cytosine (C) always pairs with the purine guanine (G) This is consistent with there not being enough space (20 Å) for two purines to fit within the helix and too much space for two pyrimidines to get close enough to each other to form hydrogen bonds between them.",
+     "claim": "Cytosine pairs with guanine in DNA.",
+     "kind": "structural",
+     "bin": "missing_construct",
+     "missing_construct": "pairs_with",
+     "entities": [
+      {
+       "text": "cytosine",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "guanine",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "DNA",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "pairs with",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-5.4-s1-5",
+     "page": "5.4",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/05%3A_DNA/5.04%3A_Base_Pairing_in_DNA_and_RNA",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 1,
+     "heading": "Rules of Base Pairing",
+     "source": "The rules of base pairing (or nucleotide pairing) are: A with T: the purine adenine (A) always pairs with the pyrimidine thymine (T); C with G: the pyrimidine cytosine (C) always pairs with the purine guanine (G) This is consistent with there not being enough space (20 Å) for two purines to fit within the helix and too much space for two pyrimidines to get close enough to each other to form hydrogen bonds between them.",
+     "claim": "Cytosine is a pyrimidine.",
+     "kind": "definitional",
+     "bin": "missing_construct",
+     "missing_construct": "is_a",
+     "entities": [
+      {
+       "text": "cytosine",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "pyrimidine",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "is_a",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-5.4-s1-6",
+     "page": "5.4",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/05%3A_DNA/5.04%3A_Base_Pairing_in_DNA_and_RNA",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 1,
+     "heading": "Rules of Base Pairing",
+     "source": "The rules of base pairing (or nucleotide pairing) are: A with T: the purine adenine (A) always pairs with the pyrimidine thymine (T); C with G: the pyrimidine cytosine (C) always pairs with the purine guanine (G) This is consistent with there not being enough space (20 Å) for two purines to fit within the helix and too much space for two pyrimidines to get close enough to each other to form hydrogen bonds between them.",
+     "claim": "Guanine is a purine.",
+     "kind": "definitional",
+     "bin": "missing_construct",
+     "missing_construct": "is_a",
+     "entities": [
+      {
+       "text": "guanine",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "purine",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "is_a",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-5.4-s1-7",
+     "page": "5.4",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/05%3A_DNA/5.04%3A_Base_Pairing_in_DNA_and_RNA",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 1,
+     "heading": "Rules of Base Pairing",
+     "source": "The rules of base pairing (or nucleotide pairing) are: A with T: the purine adenine (A) always pairs with the pyrimidine thymine (T); C with G: the pyrimidine cytosine (C) always pairs with the purine guanine (G) This is consistent with there not being enough space (20 Å) for two purines to fit within the helix and too much space for two pyrimidines to get close enough to each other to form hydrogen bonds between them.",
+     "claim": "The DNA double helix does not have enough space (20 Å) for two purines to fit together within it.",
+     "kind": "quantitative",
+     "bin": "missing_construct",
+     "missing_construct": "spatial constraint / measurement",
+     "entities": [
+      {
+       "text": "DNA double helix",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "purine",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "cannot accommodate",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-5.4-s1-8",
+     "page": "5.4",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/05%3A_DNA/5.04%3A_Base_Pairing_in_DNA_and_RNA",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 1,
+     "heading": "Rules of Base Pairing",
+     "source": "The rules of base pairing (or nucleotide pairing) are: A with T: the purine adenine (A) always pairs with the pyrimidine thymine (T); C with G: the pyrimidine cytosine (C) always pairs with the purine guanine (G) This is consistent with there not being enough space (20 Å) for two purines to fit within the helix and too much space for two pyrimidines to get close enough to each other to form hydrogen bonds between them.",
+     "claim": "Two pyrimidines within the DNA double helix are too far apart to form hydrogen bonds with each other.",
+     "kind": "structural",
+     "bin": "missing_construct",
+     "missing_construct": "spatial constraint / negation",
+     "entities": [
+      {
+       "text": "DNA double helix",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "pyrimidine",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "hydrogen bond",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "cannot form",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "candidate": [
+    {
+     "id": "kimball-5.4-s1-1",
+     "page": "5.4",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/05%3A_DNA/5.04%3A_Base_Pairing_in_DNA_and_RNA",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 1,
+     "heading": "Rules of Base Pairing",
+     "source": "The rules of base pairing (or nucleotide pairing) are: A with T: the purine adenine (A) always pairs with the pyrimidine thymine (T); C with G: the pyrimidine cytosine (C) always pairs with the purine guanine (G) This is consistent with there not being enough space (20 Å) for two purines to fit within the helix and too much space for two pyrimidines to get close enough to each other to form hydrogen bonds between them.",
+     "claim": "Adenine (purine) always pairs with thymine (pyrimidine).",
+     "kind": "structural",
+     "bin": "missing_construct",
+     "missing_construct": "pairing specificity",
+     "entities": [
+      {
+       "text": "adenine",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "thymine",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "pairs_with",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1",
+     "cost_usd": 0.0021405799999999996
+    },
+    {
+     "id": "kimball-5.4-s1-2",
+     "page": "5.4",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/05%3A_DNA/5.04%3A_Base_Pairing_in_DNA_and_RNA",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 1,
+     "heading": "Rules of Base Pairing",
+     "source": "The rules of base pairing (or nucleotide pairing) are: A with T: the purine adenine (A) always pairs with the pyrimidine thymine (T); C with G: the pyrimidine cytosine (C) always pairs with the purine guanine (G) This is consistent with there not being enough space (20 Å) for two purines to fit within the helix and too much space for two pyrimidines to get close enough to each other to form hydrogen bonds between them.",
+     "claim": "Cytosine (pyrimidine) always pairs with guanine (purine).",
+     "kind": "structural",
+     "bin": "missing_construct",
+     "missing_construct": "pairing specificity",
+     "entities": [
+      {
+       "text": "cytosine",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "guanine",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "pairs_with",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-5.4-s1-3",
+     "page": "5.4",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/05%3A_DNA/5.04%3A_Base_Pairing_in_DNA_and_RNA",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 1,
+     "heading": "Rules of Base Pairing",
+     "source": "The rules of base pairing (or nucleotide pairing) are: A with T: the purine adenine (A) always pairs with the pyrimidine thymine (T); C with G: the pyrimidine cytosine (C) always pairs with the purine guanine (G) This is consistent with there not being enough space (20 Å) for two purines to fit within the helix and too much space for two pyrimidines to get close enough to each other to form hydrogen bonds between them.",
+     "claim": "The helix (about 20 Å wide) has not enough space for two purines to fit.",
+     "kind": "quantitative",
+     "bin": "missing_construct",
+     "missing_construct": "necessity",
+     "entities": [
+      {
+       "text": "purine",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "DNA helix",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "constrains",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-5.4-s1-4",
+     "page": "5.4",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/05%3A_DNA/5.04%3A_Base_Pairing_in_DNA_and_RNA",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 1,
+     "heading": "Rules of Base Pairing",
+     "source": "The rules of base pairing (or nucleotide pairing) are: A with T: the purine adenine (A) always pairs with the pyrimidine thymine (T); C with G: the pyrimidine cytosine (C) always pairs with the purine guanine (G) This is consistent with there not being enough space (20 Å) for two purines to fit within the helix and too much space for two pyrimidines to get close enough to each other to form hydrogen bonds between them.",
+     "claim": "Two pyrimidines are too far apart to form hydrogen bonds between them.",
+     "kind": "structural",
+     "bin": "missing_construct",
+     "missing_construct": "necessity",
+     "entities": [
+      {
+       "text": "pyrimidine",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "hydrogen bond",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "prevents",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "judge": {
+    "reference": [
+     {
+      "id": "kimball-5.4-s1-1",
+      "stated_by": [
+       "kimball-5.4-s1-1"
+      ]
+     },
+     {
+      "id": "kimball-5.4-s1-2",
+      "stated_by": [
+       "kimball-5.4-s1-1"
+      ]
+     },
+     {
+      "id": "kimball-5.4-s1-3",
+      "stated_by": [
+       "kimball-5.4-s1-1"
+      ]
+     },
+     {
+      "id": "kimball-5.4-s1-4",
+      "stated_by": [
+       "kimball-5.4-s1-2"
+      ]
+     },
+     {
+      "id": "kimball-5.4-s1-5",
+      "stated_by": [
+       "kimball-5.4-s1-2"
+      ]
+     },
+     {
+      "id": "kimball-5.4-s1-6",
+      "stated_by": [
+       "kimball-5.4-s1-2"
+      ]
+     },
+     {
+      "id": "kimball-5.4-s1-7",
+      "stated_by": [
+       "kimball-5.4-s1-3"
+      ]
+     },
+     {
+      "id": "kimball-5.4-s1-8",
+      "stated_by": [
+       "kimball-5.4-s1-4"
+      ]
+     }
+    ],
+    "candidate": [
+     {
+      "id": "kimball-5.4-s1-1",
+      "faithful": true,
+      "reason": "Directly stated: purine A always pairs with pyrimidine T."
+     },
+     {
+      "id": "kimball-5.4-s1-2",
+      "faithful": true,
+      "reason": "Directly stated: pyrimidine C always pairs with purine G."
+     },
+     {
+      "id": "kimball-5.4-s1-3",
+      "faithful": true,
+      "reason": "Sentence says there is not enough space (20 Å) for two purines within the helix; reading 20 Å as the helix width is a fair reading."
+     },
+     {
+      "id": "kimball-5.4-s1-4",
+      "faithful": true,
+      "reason": "Sentence says there is too much space for two pyrimidines to get close enough to form hydrogen bonds."
+     }
+    ]
+   },
+   "judge_model": "claude-haiku-5-5,claude-opus-5-5",
+   "cost_usd": 0.0428969
+  },
+  {
+   "page": "5.4",
+   "sentence": 3,
+   "source": "The answer: only with A & T and with C & G are there opportunities to establish hydrogen bonds (shown here as dotted lines) between them (two between A & T; three between C & G).",
+   "reference": [
+    {
+     "id": "kimball-5.4-s3-1",
+     "page": "5.4",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/05%3A_DNA/5.04%3A_Base_Pairing_in_DNA_and_RNA",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 3,
+     "heading": "Rules of Base Pairing",
+     "source": "The answer: only with A & T and with C & G are there opportunities to establish hydrogen bonds (shown here as dotted lines) between them (two between A & T; three between C & G).",
+     "claim": "Hydrogen bonds can form between base pairs only for A with T and C with G.",
+     "kind": "structural",
+     "bin": "missing_construct",
+     "missing_construct": "exclusivity / necessity",
+     "entities": [
+      {
+       "text": "hydrogen bond",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "adenine",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "thymine",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "cytosine",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "guanine",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "forms only between",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-5.4-s3-2",
+     "page": "5.4",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/05%3A_DNA/5.04%3A_Base_Pairing_in_DNA_and_RNA",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 3,
+     "heading": "Rules of Base Pairing",
+     "source": "The answer: only with A & T and with C & G are there opportunities to establish hydrogen bonds (shown here as dotted lines) between them (two between A & T; three between C & G).",
+     "claim": "Adenine and thymine are joined by two hydrogen bonds.",
+     "kind": "quantitative",
+     "bin": "missing_construct",
+     "missing_construct": "count",
+     "entities": [
+      {
+       "text": "adenine",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "thymine",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "hydrogen bond",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "joined by",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-5.4-s3-3",
+     "page": "5.4",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/05%3A_DNA/5.04%3A_Base_Pairing_in_DNA_and_RNA",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 3,
+     "heading": "Rules of Base Pairing",
+     "source": "The answer: only with A & T and with C & G are there opportunities to establish hydrogen bonds (shown here as dotted lines) between them (two between A & T; three between C & G).",
+     "claim": "Cytosine and guanine are joined by three hydrogen bonds.",
+     "kind": "quantitative",
+     "bin": "missing_construct",
+     "missing_construct": "count",
+     "entities": [
+      {
+       "text": "cytosine",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "guanine",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "hydrogen bond",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "joined by",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "candidate": [
+    {
+     "id": "kimball-5.4-s3-1",
+     "page": "5.4",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/05%3A_DNA/5.04%3A_Base_Pairing_in_DNA_and_RNA",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 3,
+     "heading": "Rules of Base Pairing",
+     "source": "The answer: only with A & T and with C & G are there opportunities to establish hydrogen bonds (shown here as dotted lines) between them (two between A & T; three between C & G).",
+     "claim": "Only A with T and C with G can establish hydrogen bonds between bases.",
+     "kind": "structural",
+     "bin": "missing_construct",
+     "missing_construct": "disjunction",
+     "entities": [
+      {
+       "text": "adenine",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "thymine",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "cytosine",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "guanine",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "hydrogen bond",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "enables",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-5.4-s3-2",
+     "page": "5.4",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/05%3A_DNA/5.04%3A_Base_Pairing_in_DNA_and_RNA",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 3,
+     "heading": "Rules of Base Pairing",
+     "source": "The answer: only with A & T and with C & G are there opportunities to establish hydrogen bonds (shown here as dotted lines) between them (two between A & T; three between C & G).",
+     "claim": "A and T form two hydrogen bonds between them.",
+     "kind": "quantitative",
+     "bin": "missing_construct",
+     "missing_construct": "ratio",
+     "entities": [
+      {
+       "text": "adenine",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "thymine",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "hydrogen bond",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "forms",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-5.4-s3-3",
+     "page": "5.4",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/05%3A_DNA/5.04%3A_Base_Pairing_in_DNA_and_RNA",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 3,
+     "heading": "Rules of Base Pairing",
+     "source": "The answer: only with A & T and with C & G are there opportunities to establish hydrogen bonds (shown here as dotted lines) between them (two between A & T; three between C & G).",
+     "claim": "C and G form three hydrogen bonds between them.",
+     "kind": "quantitative",
+     "bin": "missing_construct",
+     "missing_construct": "ratio",
+     "entities": [
+      {
+       "text": "cytosine",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "guanine",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "hydrogen bond",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "forms",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "judge": {
+    "reference": [
+     {
+      "id": "kimball-5.4-s3-1",
+      "stated_by": [
+       "kimball-5.4-s3-1"
+      ]
+     },
+     {
+      "id": "kimball-5.4-s3-2",
+      "stated_by": [
+       "kimball-5.4-s3-2"
+      ]
+     },
+     {
+      "id": "kimball-5.4-s3-3",
+      "stated_by": [
+       "kimball-5.4-s3-3"
+      ]
+     }
+    ],
+    "candidate": [
+     {
+      "id": "kimball-5.4-s3-1",
+      "faithful": true,
+      "reason": "The sentence says only A & T and C & G have opportunities to form hydrogen bonds."
+     },
+     {
+      "id": "kimball-5.4-s3-2",
+      "faithful": true,
+      "reason": "The sentence says there are two hydrogen bonds between A & T."
+     },
+     {
+      "id": "kimball-5.4-s3-3",
+      "faithful": true,
+      "reason": "The sentence says there are three hydrogen bonds between C & G."
+     }
+    ]
+   },
+   "judge_model": "claude-haiku-5-5,claude-opus-5-5",
+   "cost_usd": 0.0245577
+  },
+  {
+   "page": "5.4",
+   "sentence": 4,
+   "source": "These relationships are often called the rules of Watson-Crick base pairing, named after the two scientists who discovered their structural basis.",
+   "reference": [
+    {
+     "id": "kimball-5.4-s4-1",
+     "page": "5.4",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/05%3A_DNA/5.04%3A_Base_Pairing_in_DNA_and_RNA",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 4,
+     "heading": "Rules of Base Pairing",
+     "source": "These relationships are often called the rules of Watson-Crick base pairing, named after the two scientists who discovered their structural basis.",
+     "claim": "The A–T and C–G base pairing rules are called the rules of Watson-Crick base pairing.",
+     "kind": "definitional",
+     "bin": "missing_construct",
+     "missing_construct": "naming / synonym",
+     "entities": [
+      {
+       "text": "Watson-Crick base pairing",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "is called",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "candidate": [
+    {
+     "id": "kimball-5.4-s4-1",
+     "page": "5.4",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/05%3A_DNA/5.04%3A_Base_Pairing_in_DNA_and_RNA",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 4,
+     "heading": "Rules of Base Pairing",
+     "source": "These relationships are often called the rules of Watson-Crick base pairing, named after the two scientists who discovered their structural basis.",
+     "claim": "The base pairing rules are called Watson-Crick base pairing rules.",
+     "kind": "definitional",
+     "bin": "missing_construct",
+     "missing_construct": "is_a",
+     "entities": [
+      {
+       "text": "base pairing rule",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "Watson-Crick base pairing",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "is_named",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "judge": {
+    "reference": [
+     {
+      "id": "kimball-5.4-s4-1",
+      "stated_by": [
+       "kimball-5.4-s4-1"
+      ]
+     }
+    ],
+    "candidate": [
+     {
+      "id": "kimball-5.4-s4-1",
+      "faithful": true,
+      "reason": "The sentence says these pairing relationships (A–T, C–G) are called the rules of Watson-Crick base pairing. The candidate says the same, with the pairs implied by context."
+     }
+    ]
+   },
+   "judge_model": "claude-haiku-5-5,claude-opus-5-5",
+   "cost_usd": 0.0214663
+  },
+  {
+   "page": "5.4",
+   "sentence": 5,
+   "source": "The rules of base pairing tell us that if we can \"read\" the sequence of nucleotides on one strand of DNA, we can immediately deduce the complementary sequence on the other strand.",
+   "reference": [
+    {
+     "id": "kimball-5.4-s5-1",
+     "page": "5.4",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/05%3A_DNA/5.04%3A_Base_Pairing_in_DNA_and_RNA",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 5,
+     "heading": "Rules of Base Pairing",
+     "source": "The rules of base pairing tell us that if we can \"read\" the sequence of nucleotides on one strand of DNA, we can immediately deduce the complementary sequence on the other strand.",
+     "claim": "The nucleotide sequence of one DNA strand determines the complementary sequence of the other strand.",
+     "kind": "structural",
+     "bin": "missing_construct",
+     "missing_construct": "complementarity / sequence",
+     "entities": [
+      {
+       "text": "DNA strand",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "nucleotide sequence",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "complementary sequence",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "determines",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "candidate": [
+    {
+     "id": "kimball-5.4-s5-1",
+     "page": "5.4",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/05%3A_DNA/5.04%3A_Base_Pairing_in_DNA_and_RNA",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 5,
+     "heading": "Rules of Base Pairing",
+     "source": "The rules of base pairing tell us that if we can \"read\" the sequence of nucleotides on one strand of DNA, we can immediately deduce the complementary sequence on the other strand.",
+     "claim": "The nucleotide sequence of one DNA strand determines the complementary sequence on the other strand.",
+     "kind": "structural",
+     "bin": "missing_construct",
+     "missing_construct": "sequence complementarity",
+     "entities": [
+      {
+       "text": "DNA strand",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "nucleotide sequence",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "determines",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "judge": {
+    "reference": [
+     {
+      "id": "kimball-5.4-s5-1",
+      "stated_by": [
+       "kimball-5.4-s5-1"
+      ]
+     }
+    ],
+    "candidate": [
+     {
+      "id": "kimball-5.4-s5-1",
+      "faithful": true,
+      "reason": "The sentence says that reading one strand's sequence lets you deduce the complementary sequence on the other strand, so one strand determines the other."
+     }
+    ]
+   },
+   "judge_model": "claude-haiku-5-5,claude-opus-5-5",
+   "cost_usd": 0.0198417
+  },
+  {
+   "page": "5.4",
+   "sentence": 6,
+   "source": "The rules of base pairing explain the phenomenon that whatever the amount of adenine (A) in the DNA of an organism, the amount of thymine (T) is the same (called Chargaff's rule).",
+   "reference": [
+    {
+     "id": "kimball-5.4-s6-1",
+     "page": "5.4",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/05%3A_DNA/5.04%3A_Base_Pairing_in_DNA_and_RNA",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 6,
+     "heading": "Rules of Base Pairing",
+     "source": "The rules of base pairing explain the phenomenon that whatever the amount of adenine (A) in the DNA of an organism, the amount of thymine (T) is the same (called Chargaff's rule).",
+     "claim": "In the DNA of an organism, the amount of adenine equals the amount of thymine.",
+     "kind": "quantitative",
+     "bin": "missing_construct",
+     "missing_construct": "equality / ratio",
+     "entities": [
+      {
+       "text": "DNA",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "adenine",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "thymine",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "equals",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-5.4-s6-2",
+     "page": "5.4",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/05%3A_DNA/5.04%3A_Base_Pairing_in_DNA_and_RNA",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 6,
+     "heading": "Rules of Base Pairing",
+     "source": "The rules of base pairing explain the phenomenon that whatever the amount of adenine (A) in the DNA of an organism, the amount of thymine (T) is the same (called Chargaff's rule).",
+     "claim": "Equality of adenine and thymine amounts in DNA is called Chargaff's rule.",
+     "kind": "definitional",
+     "bin": "missing_construct",
+     "missing_construct": "naming",
+     "entities": [
+      {
+       "text": "Chargaff's rule",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "adenine",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "thymine",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "is called",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-5.4-s6-3",
+     "page": "5.4",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/05%3A_DNA/5.04%3A_Base_Pairing_in_DNA_and_RNA",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 6,
+     "heading": "Rules of Base Pairing",
+     "source": "The rules of base pairing explain the phenomenon that whatever the amount of adenine (A) in the DNA of an organism, the amount of thymine (T) is the same (called Chargaff's rule).",
+     "claim": "Base pairing rules explain the equal amounts of adenine and thymine in DNA.",
+     "kind": "other",
+     "bin": "missing_construct",
+     "missing_construct": "explanation",
+     "entities": [
+      {
+       "text": "base pairing",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "adenine",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "thymine",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "DNA",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "explains",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "candidate": [
+    {
+     "id": "kimball-5.4-s6-1",
+     "page": "5.4",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/05%3A_DNA/5.04%3A_Base_Pairing_in_DNA_and_RNA",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 6,
+     "heading": "Rules of Base Pairing",
+     "source": "The rules of base pairing explain the phenomenon that whatever the amount of adenine (A) in the DNA of an organism, the amount of thymine (T) is the same (called Chargaff's rule).",
+     "claim": "The base pairing rules explain Chargaff's rule.",
+     "kind": "other",
+     "bin": "missing_construct",
+     "missing_construct": "explanation",
+     "entities": [
+      {
+       "text": "base pairing rule",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "Chargaff's rule",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "explains",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-5.4-s6-2",
+     "page": "5.4",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/05%3A_DNA/5.04%3A_Base_Pairing_in_DNA_and_RNA",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 6,
+     "heading": "Rules of Base Pairing",
+     "source": "The rules of base pairing explain the phenomenon that whatever the amount of adenine (A) in the DNA of an organism, the amount of thymine (T) is the same (called Chargaff's rule).",
+     "claim": "In DNA, the amount of adenine equals the amount of thymine in any organism.",
+     "kind": "quantitative",
+     "bin": "missing_construct",
+     "missing_construct": "ratio",
+     "entities": [
+      {
+       "text": "DNA",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "adenine",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "thymine",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "equals",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "judge": {
+    "reference": [
+     {
+      "id": "kimball-5.4-s6-1",
+      "stated_by": [
+       "kimball-5.4-s6-2"
+      ]
+     },
+     {
+      "id": "kimball-5.4-s6-2",
+      "stated_by": []
+     },
+     {
+      "id": "kimball-5.4-s6-3",
+      "stated_by": [
+       "kimball-5.4-s6-1"
+      ]
+     }
+    ],
+    "candidate": [
+     {
+      "id": "kimball-5.4-s6-1",
+      "faithful": true,
+      "reason": "The sentence says base pairing rules explain the phenomenon called Chargaff's rule."
+     },
+     {
+      "id": "kimball-5.4-s6-2",
+      "faithful": true,
+      "reason": "'Whatever the amount of A in the DNA of an organism, the amount of T is the same' matches this claim."
+     }
+    ]
+   },
+   "judge_model": "claude-haiku-5-5,claude-opus-5-5",
+   "cost_usd": 0.0266324
+  },
+  {
+   "page": "5.4",
+   "sentence": 7,
+   "source": "Similarly, whatever the amount of guanine (G), the amount of cytosine (C) is the same.",
+   "reference": [
+    {
+     "id": "kimball-5.4-s7-1",
+     "page": "5.4",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/05%3A_DNA/5.04%3A_Base_Pairing_in_DNA_and_RNA",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 7,
+     "heading": "Rules of Base Pairing",
+     "source": "Similarly, whatever the amount of guanine (G), the amount of cytosine (C) is the same.",
+     "claim": "In the DNA of an organism, the amount of guanine equals the amount of cytosine.",
+     "kind": "quantitative",
+     "bin": "missing_construct",
+     "missing_construct": "equality / ratio",
+     "entities": [
+      {
+       "text": "DNA",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "guanine",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "cytosine",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "equals",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "candidate": [
+    {
+     "id": "kimball-5.4-s7-1",
+     "page": "5.4",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/05%3A_DNA/5.04%3A_Base_Pairing_in_DNA_and_RNA",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 7,
+     "heading": "Rules of Base Pairing",
+     "source": "Similarly, whatever the amount of guanine (G), the amount of cytosine (C) is the same.",
+     "claim": "In DNA, the amount of guanine equals the amount of cytosine in any organism.",
+     "kind": "quantitative",
+     "bin": "missing_construct",
+     "missing_construct": "ratio",
+     "entities": [
+      {
+       "text": "DNA",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "guanine",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "cytosine",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "equals",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "judge": {
+    "reference": [
+     {
+      "id": "kimball-5.4-s7-1",
+      "stated_by": [
+       "kimball-5.4-s7-1"
+      ]
+     }
+    ],
+    "candidate": [
+     {
+      "id": "kimball-5.4-s7-1",
+      "faithful": true,
+      "reason": "The sentence says G equals C in the DNA of an organism, whatever the amount. Saying this holds for any organism follows directly from that."
+     }
+    ]
+   },
+   "judge_model": "claude-haiku-5-5,claude-opus-5-5",
+   "cost_usd": 0.013404700000000002
+  },
+  {
+   "page": "5.4",
+   "sentence": 8,
+   "source": "The C+G:A+T ratio varies from organism to organism, particularly among the bacteria, but within the limits of the experimental error, A=T and C=G.",
+   "reference": [
+    {
+     "id": "kimball-5.4-s8-1",
+     "page": "5.4",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/05%3A_DNA/5.04%3A_Base_Pairing_in_DNA_and_RNA",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 8,
+     "heading": "Rules of Base Pairing",
+     "source": "The C+G:A+T ratio varies from organism to organism, particularly among the bacteria, but within the limits of the experimental error, A=T and C=G.",
+     "claim": "The C+G:A+T ratio of DNA varies among organisms, particularly among bacteria.",
+     "kind": "quantitative",
+     "bin": "missing_construct",
+     "missing_construct": "ratio / variation",
+     "entities": [
+      {
+       "text": "DNA",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "GC content",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "bacterium",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "varies among",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-5.4-s8-2",
+     "page": "5.4",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/05%3A_DNA/5.04%3A_Base_Pairing_in_DNA_and_RNA",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 8,
+     "heading": "Rules of Base Pairing",
+     "source": "The C+G:A+T ratio varies from organism to organism, particularly among the bacteria, but within the limits of the experimental error, A=T and C=G.",
+     "claim": "Within experimental error, A equals T and C equals G in DNA.",
+     "kind": "quantitative",
+     "bin": "missing_construct",
+     "missing_construct": "equality",
+     "entities": [
+      {
+       "text": "adenine",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "thymine",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "cytosine",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "guanine",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "DNA",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "equals",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "candidate": [
+    {
+     "id": "kimball-5.4-s8-1",
+     "page": "5.4",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/05%3A_DNA/5.04%3A_Base_Pairing_in_DNA_and_RNA",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 8,
+     "heading": "Rules of Base Pairing",
+     "source": "The C+G:A+T ratio varies from organism to organism, particularly among the bacteria, but within the limits of the experimental error, A=T and C=G.",
+     "claim": "The C+G:A+T ratio varies from organism to organism.",
+     "kind": "quantitative",
+     "bin": "missing_construct",
+     "missing_construct": "ratio",
+     "entities": [
+      {
+       "text": "DNA",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "cytosine",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "guanine",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "adenine",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "thymine",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "varies_between",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-5.4-s8-2",
+     "page": "5.4",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/05%3A_DNA/5.04%3A_Base_Pairing_in_DNA_and_RNA",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 8,
+     "heading": "Rules of Base Pairing",
+     "source": "The C+G:A+T ratio varies from organism to organism, particularly among the bacteria, but within the limits of the experimental error, A=T and C=G.",
+     "claim": "The C+G:A+T ratio varies particularly among bacteria.",
+     "kind": "quantitative",
+     "bin": "missing_construct",
+     "missing_construct": "ratio",
+     "entities": [
+      {
+       "text": "bacteria",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "DNA",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "varies_among",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-5.4-s8-3",
+     "page": "5.4",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/05%3A_DNA/5.04%3A_Base_Pairing_in_DNA_and_RNA",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 8,
+     "heading": "Rules of Base Pairing",
+     "source": "The C+G:A+T ratio varies from organism to organism, particularly among the bacteria, but within the limits of the experimental error, A=T and C=G.",
+     "claim": "Within experimental error, A equals T and C equals G.",
+     "kind": "quantitative",
+     "bin": "missing_construct",
+     "missing_construct": "ratio",
+     "entities": [
+      {
+       "text": "adenine",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "thymine",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "cytosine",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "guanine",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "equals",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "judge": {
+    "reference": [
+     {
+      "id": "kimball-5.4-s8-1",
+      "stated_by": [
+       "kimball-5.4-s8-1",
+       "kimball-5.4-s8-2"
+      ]
+     },
+     {
+      "id": "kimball-5.4-s8-2",
+      "stated_by": [
+       "kimball-5.4-s8-3"
+      ]
+     }
+    ],
+    "candidate": [
+     {
+      "id": "kimball-5.4-s8-1",
+      "faithful": true,
+      "reason": "Stated directly."
+     },
+     {
+      "id": "kimball-5.4-s8-2",
+      "faithful": true,
+      "reason": "Stated: varies particularly among the bacteria."
+     },
+     {
+      "id": "kimball-5.4-s8-3",
+      "faithful": true,
+      "reason": "Stated directly."
+     }
+    ]
+   },
+   "judge_model": "claude-haiku-5-5,claude-opus-5-5",
+   "cost_usd": 0.0161042
+  },
+  {
+   "page": "5.5",
+   "sentence": 2,
+   "source": "An observation: When a cell in G2 of the cell cycle is fused with a cell in S phase, the DNA of the G2 nucleus does not begin replicating again even though replication is proceeding normally in the S-phase nucleus.",
+   "reference": [
+    {
+     "id": "kimball-5.5-s2-1",
+     "page": "5.5",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/05%3A_DNA/5.05%3A_DNA_Replication",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 2,
+     "heading": "",
+     "source": "An observation: When a cell in G2 of the cell cycle is fused with a cell in S phase, the DNA of the G2 nucleus does not begin replicating again even though replication is proceeding normally in the S-phase nucleus.",
+     "claim": "When a G2-phase cell is fused with an S-phase cell, the DNA of the G2 nucleus does not begin replicating again.",
+     "kind": "procedural",
+     "bin": "missing_construct",
+     "missing_construct": "experimental condition outcome",
+     "entities": [
+      {
+       "text": "G2 phase",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "S phase",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "cell fusion",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "nucleus",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "DNA replication",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "does not undergo",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-5.5-s2-2",
+     "page": "5.5",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/05%3A_DNA/5.05%3A_DNA_Replication",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 2,
+     "heading": "",
+     "source": "An observation: When a cell in G2 of the cell cycle is fused with a cell in S phase, the DNA of the G2 nucleus does not begin replicating again even though replication is proceeding normally in the S-phase nucleus.",
+     "claim": "When a G2-phase cell is fused with an S-phase cell, DNA replication proceeds normally in the S-phase nucleus.",
+     "kind": "procedural",
+     "bin": "missing_construct",
+     "missing_construct": "experimental condition outcome",
+     "entities": [
+      {
+       "text": "S phase",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "G2 phase",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "cell fusion",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "nucleus",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "DNA replication",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "proceeds in",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "candidate": [
+    {
+     "id": "kimball-5.5-s2-1",
+     "page": "5.5",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/05%3A_DNA/5.05%3A_DNA_Replication",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 2,
+     "heading": "",
+     "source": "An observation: When a cell in G2 of the cell cycle is fused with a cell in S phase, the DNA of the G2 nucleus does not begin replicating again even though replication is proceeding normally in the S-phase nucleus.",
+     "claim": "A G2 nucleus fused with an S-phase cell does not begin replicating its DNA again.",
+     "kind": "effect",
+     "bin": "with_context",
+     "missing_construct": null,
+     "entities": [
+      {
+       "text": "G2 nucleus",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "S-phase cell",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "does not induce re-replication",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "judge": {
+    "reference": [
+     {
+      "id": "kimball-5.5-s2-1",
+      "stated_by": [
+       "kimball-5.5-s2-1"
+      ]
+     },
+     {
+      "id": "kimball-5.5-s2-2",
+      "stated_by": []
+     }
+    ],
+    "candidate": [
+     {
+      "id": "kimball-5.5-s2-1",
+      "faithful": true,
+      "reason": "The sentence says this directly about the G2 nucleus after the fusion."
+     }
+    ]
+   },
+   "judge_model": "claude-haiku-5-5,claude-opus-5-5",
+   "cost_usd": 0.013728599999999999
+  },
+  {
+   "page": "5.5",
+   "sentence": 3,
+   "source": "Not until mitosis is completed, can freshly-synthesized DNA be replicated again.",
+   "reference": [
+    {
+     "id": "kimball-5.5-s3-1",
+     "page": "5.5",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/05%3A_DNA/5.05%3A_DNA_Replication",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 3,
+     "heading": "",
+     "source": "Not until mitosis is completed, can freshly-synthesized DNA be replicated again.",
+     "claim": "Freshly synthesized DNA cannot be replicated again until mitosis is completed.",
+     "kind": "other",
+     "bin": "missing_construct",
+     "missing_construct": "temporal precondition",
+     "entities": [
+      {
+       "text": "DNA",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "DNA replication",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "mitosis",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "requires completion of",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "candidate": [
+    {
+     "id": "kimball-5.5-s3-1",
+     "page": "5.5",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/05%3A_DNA/5.05%3A_DNA_Replication",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 3,
+     "heading": "",
+     "source": "Not until mitosis is completed, can freshly-synthesized DNA be replicated again.",
+     "claim": "Freshly synthesized DNA cannot be replicated again until mitosis is completed.",
+     "kind": "other",
+     "bin": "missing_construct",
+     "missing_construct": "necessity (temporal constraint)",
+     "entities": [
+      {
+       "text": "freshly synthesized DNA",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "mitosis",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "cannot replicate until completion of",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "judge": {
+    "reference": [
+     {
+      "id": "kimball-5.5-s3-1",
+      "stated_by": [
+       "kimball-5.5-s3-1"
+      ]
+     }
+    ],
+    "candidate": [
+     {
+      "id": "kimball-5.5-s3-1",
+      "faithful": true,
+      "reason": "It restates the sentence directly."
+     }
+    ]
+   },
+   "judge_model": "claude-haiku-5-5,claude-opus-5-5",
+   "cost_usd": 0.012615000000000001
+  },
+  {
+   "page": "5.5",
+   "sentence": 4,
+   "source": "Two control mechanisms have been identified — one positive and one negative.",
+   "reference": [
+    {
+     "id": "kimball-5.5-s4-1",
+     "page": "5.5",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/05%3A_DNA/5.05%3A_DNA_Replication",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 4,
+     "heading": "",
+     "source": "Two control mechanisms have been identified — one positive and one negative.",
+     "claim": "Two control mechanisms that prevent re-replication of DNA have been identified.",
+     "kind": "quantitative",
+     "bin": "missing_construct",
+     "missing_construct": "count",
+     "entities": [
+      {
+       "text": "DNA replication",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "control mechanism",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "has count",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-5.5-s4-2",
+     "page": "5.5",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/05%3A_DNA/5.05%3A_DNA_Replication",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 4,
+     "heading": "",
+     "source": "Two control mechanisms have been identified — one positive and one negative.",
+     "claim": "One control mechanism of DNA re-replication is positive and the other is negative.",
+     "kind": "definitional",
+     "bin": "missing_construct",
+     "missing_construct": "is_a classification",
+     "entities": [
+      {
+       "text": "control mechanism",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "DNA replication",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "is_a",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "candidate": [
+    {
+     "id": "kimball-5.5-s4-1",
+     "page": "5.5",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/05%3A_DNA/5.05%3A_DNA_Replication",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 4,
+     "heading": "",
+     "source": "Two control mechanisms have been identified — one positive and one negative.",
+     "claim": "DNA replication is controlled by two mechanisms, one positive and one negative.",
+     "kind": "structural",
+     "bin": "missing_construct",
+     "missing_construct": "has_part",
+     "entities": [
+      {
+       "text": "DNA replication control",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "positive control mechanism",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "negative control mechanism",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "has_part",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "judge": {
+    "reference": [
+     {
+      "id": "kimball-5.5-s4-1",
+      "stated_by": [
+       "kimball-5.5-s4-1"
+      ]
+     },
+     {
+      "id": "kimball-5.5-s4-2",
+      "stated_by": [
+       "kimball-5.5-s4-1"
+      ]
+     }
+    ],
+    "candidate": [
+     {
+      "id": "kimball-5.5-s4-1",
+      "faithful": true,
+      "reason": "The sentence says two control mechanisms, one positive and one negative, have been identified. The earlier sentences show they govern DNA replication (preventing re-replication)."
+     }
+    ]
+   },
+   "judge_model": "claude-haiku-5-5,claude-opus-5-5",
+   "cost_usd": 0.0217397
+  },
+  {
+   "page": "5.5",
+   "sentence": 5,
+   "source": "This redundancy probably reflects the crucial importance of precise replication to the integrity of the genome.",
+   "reference": [
+    {
+     "id": "kimball-5.5-s5-1",
+     "page": "5.5",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/05%3A_DNA/5.05%3A_DNA_Replication",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 5,
+     "heading": "",
+     "source": "This redundancy probably reflects the crucial importance of precise replication to the integrity of the genome.",
+     "claim": "The redundancy of replication control mechanisms probably reflects the crucial importance of precise replication to genome integrity.",
+     "kind": "other",
+     "bin": "missing_construct",
+     "missing_construct": "hedged explanation",
+     "entities": [
+      {
+       "text": "DNA replication",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "genome integrity",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "reflects",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "candidate": [
+    {
+     "id": "kimball-5.5-s5-1",
+     "page": "5.5",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/05%3A_DNA/5.05%3A_DNA_Replication",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 5,
+     "heading": "",
+     "source": "This redundancy probably reflects the crucial importance of precise replication to the integrity of the genome.",
+     "claim": "Redundancy in replication control probably reflects the importance of precise replication for genome integrity.",
+     "kind": "other",
+     "bin": "missing_construct",
+     "missing_construct": "hedged causal explanation",
+     "entities": [
+      {
+       "text": "replication control redundancy",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "precise replication",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "genome integrity",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "probably reflects",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "judge": {
+    "reference": [
+     {
+      "id": "kimball-5.5-s5-1",
+      "stated_by": [
+       "kimball-5.5-s5-1"
+      ]
+     }
+    ],
+    "candidate": [
+     {
+      "id": "kimball-5.5-s5-1",
+      "faithful": true,
+      "reason": "It restates the sentence, keeping the hedge 'probably', and correctly reads 'redundancy' as the two replication control mechanisms from the previous sentence. Leaving out 'crucial' doesn't change what it says."
+     }
+    ]
+   },
+   "judge_model": "claude-haiku-5-5,claude-opus-5-5",
+   "cost_usd": 0.0157577
+  },
+  {
+   "page": "5.5",
+   "sentence": 6,
+   "source": "In order to be replicated, each origin of replication must be bound by: an Origin Recognition Complex of proteins (ORC).",
+   "reference": [
+    {
+     "id": "kimball-5.5-s6-1",
+     "page": "5.5",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/05%3A_DNA/5.05%3A_DNA_Replication",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 6,
+     "heading": "Licensing: positive control of replication",
+     "source": "In order to be replicated, each origin of replication must be bound by: an Origin Recognition Complex of proteins (ORC).",
+     "claim": "Each origin of replication must be bound by an Origin Recognition Complex (ORC) in order to be replicated.",
+     "kind": "structural",
+     "bin": "missing_construct",
+     "missing_construct": "necessity",
+     "entities": [
+      {
+       "text": "origin of replication",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "origin recognition complex",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "DNA replication",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "requires binding by",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "candidate": [
+    {
+     "id": "kimball-5.5-s6-1",
+     "page": "5.5",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/05%3A_DNA/5.05%3A_DNA_Replication",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 6,
+     "heading": "Licensing: positive control of replication",
+     "source": "In order to be replicated, each origin of replication must be bound by: an Origin Recognition Complex of proteins (ORC).",
+     "claim": "Each origin of replication must be bound by an Origin Recognition Complex (ORC) to be replicated.",
+     "kind": "other",
+     "bin": "missing_construct",
+     "missing_construct": "necessity",
+     "entities": [
+      {
+       "text": "origin of replication",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "Origin Recognition Complex",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "must be bound by",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "judge": {
+    "reference": [
+     {
+      "id": "kimball-5.5-s6-1",
+      "stated_by": [
+       "kimball-5.5-s6-1"
+      ]
+     }
+    ],
+    "candidate": [
+     {
+      "id": "kimball-5.5-s6-1",
+      "faithful": true,
+      "reason": "Restates the sentence directly."
+     }
+    ]
+   },
+   "judge_model": "claude-haiku-5-5,claude-opus-5-5",
+   "cost_usd": 0.0118457
+  },
+  {
+   "page": "5.5",
+   "sentence": 7,
+   "source": "These remain on the DNA throughout the process.; Accessory proteins called licensing factors.",
+   "reference": [
+    {
+     "id": "kimball-5.5-s7-1",
+     "page": "5.5",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/05%3A_DNA/5.05%3A_DNA_Replication",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 7,
+     "heading": "Licensing: positive control of replication",
+     "source": "These remain on the DNA throughout the process.; Accessory proteins called licensing factors.",
+     "claim": "The Origin Recognition Complex remains on the DNA throughout the replication process.",
+     "kind": "structural",
+     "bin": "missing_construct",
+     "missing_construct": "located_in with temporal scope",
+     "entities": [
+      {
+       "text": "origin recognition complex",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "DNA",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "DNA replication",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "remains bound to",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-5.5-s7-2",
+     "page": "5.5",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/05%3A_DNA/5.05%3A_DNA_Replication",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 7,
+     "heading": "Licensing: positive control of replication",
+     "source": "These remain on the DNA throughout the process.; Accessory proteins called licensing factors.",
+     "claim": "Each origin of replication must be bound by licensing factors in order to be replicated.",
+     "kind": "structural",
+     "bin": "missing_construct",
+     "missing_construct": "necessity",
+     "entities": [
+      {
+       "text": "origin of replication",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "licensing factor",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "DNA replication",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "requires binding by",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-5.5-s7-3",
+     "page": "5.5",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/05%3A_DNA/5.05%3A_DNA_Replication",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 7,
+     "heading": "Licensing: positive control of replication",
+     "source": "These remain on the DNA throughout the process.; Accessory proteins called licensing factors.",
+     "claim": "Licensing factors are accessory proteins.",
+     "kind": "definitional",
+     "bin": "missing_construct",
+     "missing_construct": "is_a",
+     "entities": [
+      {
+       "text": "licensing factor",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "accessory protein",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "is_a",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "candidate": [
+    {
+     "id": "kimball-5.5-s7-1",
+     "page": "5.5",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/05%3A_DNA/5.05%3A_DNA_Replication",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 7,
+     "heading": "Licensing: positive control of replication",
+     "source": "These remain on the DNA throughout the process.; Accessory proteins called licensing factors.",
+     "claim": "The Origin Recognition Complex remains on the DNA throughout replication.",
+     "kind": "structural",
+     "bin": "missing_construct",
+     "missing_construct": "temporal persistence (located_in)",
+     "entities": [
+      {
+       "text": "Origin Recognition Complex",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "DNA",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "remains on",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-5.5-s7-2",
+     "page": "5.5",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/05%3A_DNA/5.05%3A_DNA_Replication",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 7,
+     "heading": "Licensing: positive control of replication",
+     "source": "These remain on the DNA throughout the process.; Accessory proteins called licensing factors.",
+     "claim": "Licensing factors are accessory proteins.",
+     "kind": "definitional",
+     "bin": "missing_construct",
+     "missing_construct": "is_a",
+     "entities": [
+      {
+       "text": "licensing factor",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "accessory protein",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "is_a",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "judge": {
+    "reference": [
+     {
+      "id": "kimball-5.5-s7-1",
+      "stated_by": [
+       "kimball-5.5-s7-1"
+      ]
+     },
+     {
+      "id": "kimball-5.5-s7-2",
+      "stated_by": []
+     },
+     {
+      "id": "kimball-5.5-s7-3",
+      "stated_by": [
+       "kimball-5.5-s7-2"
+      ]
+     }
+    ],
+    "candidate": [
+     {
+      "id": "kimball-5.5-s7-1",
+      "faithful": true,
+      "reason": "The sentence says the ORC proteins stay on the DNA throughout the process."
+     },
+     {
+      "id": "kimball-5.5-s7-2",
+      "faithful": true,
+      "reason": "The sentence calls licensing factors accessory proteins."
+     }
+    ]
+   },
+   "judge_model": "claude-haiku-5-5,claude-opus-5-5",
+   "cost_usd": 0.0154857
+  },
+  {
+   "page": "5.5",
+   "sentence": 8,
+   "source": "These accumulate in the nucleus during G1 of the cell cycle.",
+   "reference": [
+    {
+     "id": "kimball-5.5-s8-1",
+     "page": "5.5",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/05%3A_DNA/5.05%3A_DNA_Replication",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 8,
+     "heading": "Licensing: positive control of replication",
+     "source": "These accumulate in the nucleus during G1 of the cell cycle.",
+     "claim": "Licensing factors accumulate in the nucleus during G1 of the cell cycle.",
+     "kind": "structural",
+     "bin": "missing_construct",
+     "missing_construct": "located_in with temporal scope",
+     "entities": [
+      {
+       "text": "licensing factor",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "nucleus",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "G1 phase",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "accumulates in",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "candidate": [
+    {
+     "id": "kimball-5.5-s8-1",
+     "page": "5.5",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/05%3A_DNA/5.05%3A_DNA_Replication",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 8,
+     "heading": "Licensing: positive control of replication",
+     "source": "These accumulate in the nucleus during G1 of the cell cycle.",
+     "claim": "Licensing factors accumulate in the nucleus during G1 of the cell cycle.",
+     "kind": "structural",
+     "bin": "missing_construct",
+     "missing_construct": "located_in (temporal)",
+     "entities": [
+      {
+       "text": "licensing factor",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "nucleus",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "G1 phase",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "accumulates in",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "judge": {
+    "reference": [
+     {
+      "id": "kimball-5.5-s8-1",
+      "stated_by": [
+       "kimball-5.5-s8-1"
+      ]
+     }
+    ],
+    "candidate": [
+     {
+      "id": "kimball-5.5-s8-1",
+      "faithful": true,
+      "reason": "The sentence says this directly. 'These' means the licensing factors named in the sentence before."
+     }
+    ]
+   },
+   "judge_model": "claude-haiku-5-5,claude-opus-5-5",
+   "cost_usd": 0.0126096
+  }
+ ]
+}

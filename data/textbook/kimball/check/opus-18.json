@@ -1,0 +1,4483 @@
+[
+ {
+  "id": "kimball-18.6-s1-1",
+  "page": "18.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 1,
+  "heading": "",
+  "source": "If two individuals mate that are heterozygous (e.g., Bb) for a trait, we find that 25% of their offspring are homozygous for the dominant allele (BB); 50% are heterozygous like their parents (Bb); 25% are homozygous for the recessive allele (bb) and thus, unlike their parents, express the recessive phenotype.",
+  "claim": "A cross between two heterozygous (Bb) individuals produces 25% BB offspring, 50% Bb offspring and 25% bb offspring.",
+  "kind": "quantitative",
+  "bin": "missing_construct",
+  "missing_construct": "ratio",
+  "entities": [
+   {
+    "text": "heterozygote",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "offspring",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "genotype",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "produces in ratio",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "cost_usd": 0.29498170000000007
+ },
+ {
+  "id": "kimball-18.6-s1-2",
+  "page": "18.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 1,
+  "heading": "",
+  "source": "If two individuals mate that are heterozygous (e.g., Bb) for a trait, we find that 25% of their offspring are homozygous for the dominant allele (BB); 50% are heterozygous like their parents (Bb); 25% are homozygous for the recessive allele (bb) and thus, unlike their parents, express the recessive phenotype.",
+  "claim": "Offspring homozygous for the recessive allele (bb) express the recessive phenotype.",
+  "kind": "effect",
+  "bin": "missing_construct",
+  "missing_construct": "genotype-phenotype mapping",
+  "entities": [
+   {
+    "text": "homozygous recessive genotype",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "recessive phenotype",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "expresses",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-18.6-s2-1",
+  "page": "18.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 2,
+  "heading": "",
+  "source": "This is what Mendel found when he crossed monohybrids.",
+  "claim": null,
+  "kind": "other",
+  "bin": "not_claim",
+  "missing_construct": null,
+  "entities": [],
+  "relation": null,
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-18.6-s3-1",
+  "page": "18.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 3,
+  "heading": "",
+  "source": "It occurs because meiosis separates the two alleles of each heterozygous parent so that 50% of the gametes will carry one allele and 50% the other and when the gametes are brought together at random, each B (or b)-carrying egg will have a 1 in 2 probability of being fertilized by a sperm carrying B (or b).",
+  "claim": "Meiosis separates the two alleles of a heterozygous parent so that 50% of gametes carry one allele and 50% carry the other.",
+  "kind": "process_description",
+  "bin": "missing_construct",
+  "missing_construct": "ratio",
+  "entities": [
+   {
+    "text": "meiosis",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "allele",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "gamete",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "heterozygote",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "separates",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-18.6-s3-2",
+  "page": "18.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 3,
+  "heading": "",
+  "source": "It occurs because meiosis separates the two alleles of each heterozygous parent so that 50% of the gametes will carry one allele and 50% the other and when the gametes are brought together at random, each B (or b)-carrying egg will have a 1 in 2 probability of being fertilized by a sperm carrying B (or b).",
+  "claim": "When gametes unite at random, each egg has a 1 in 2 probability of being fertilized by a sperm carrying a given allele from a heterozygous parent.",
+  "kind": "quantitative",
+  "bin": "missing_construct",
+  "missing_construct": "probability",
+  "entities": [
+   {
+    "text": "egg",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "sperm",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "allele",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "fertilization",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "has probability",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-18.6-s4-1",
+  "page": "18.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 4,
+  "heading": "",
+  "source": "(Left table) However, the frequency of two alleles in an entire population of organisms is unlikely to be exactly the same.",
+  "claim": "The frequencies of two alleles in an entire population are unlikely to be exactly equal.",
+  "kind": "quantitative",
+  "bin": "missing_construct",
+  "missing_construct": "comparison of frequencies",
+  "entities": [
+   {
+    "text": "allele frequency",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "population",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "unequal",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-18.6-s5-1",
+  "page": "18.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 5,
+  "heading": "",
+  "source": "Let us take as a hypothetical case, a population of hamsters in which 80% of all the gametes in the population carry a dominant allele for black coat (B) and 20% carry the recessive allele for gray coat (b).",
+  "claim": "In the hypothetical hamster population, 80% of gametes carry the dominant black-coat allele B and 20% carry the recessive gray-coat allele b.",
+  "kind": "quantitative",
+  "bin": "missing_construct",
+  "missing_construct": "frequency",
+  "entities": [
+   {
+    "text": "hamster",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "gamete",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "black coat allele",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "gray coat allele",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "has frequency",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-18.6-s6-1",
+  "page": "18.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 6,
+  "heading": "",
+  "source": "Random union of these gametes (right table) will produce a generation: 64% homozygous for BB (0.8 x 0.8 = 0.64); 32% Bb heterozygotes (0.8 x 0.2 x 2 = 0.32); 4% homozygous (bb) for gray coat (0.2 x 0.2 = 0.04) So 96% of this generation will have black coats; only 4% gray coats.",
+  "claim": "Random union of gametes with B frequency 0.8 and b frequency 0.2 produces 64% BB, 32% Bb and 4% bb offspring.",
+  "kind": "quantitative",
+  "bin": "missing_construct",
+  "missing_construct": "ratio",
+  "entities": [
+   {
+    "text": "gamete",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "genotype frequency",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "hamster",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "produces in ratio",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-18.6-s6-2",
+  "page": "18.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 6,
+  "heading": "",
+  "source": "Random union of these gametes (right table) will produce a generation: 64% homozygous for BB (0.8 x 0.8 = 0.64); 32% Bb heterozygotes (0.8 x 0.2 x 2 = 0.32); 4% homozygous (bb) for gray coat (0.2 x 0.2 = 0.04) So 96% of this generation will have black coats; only 4% gray coats.",
+  "claim": "In that hamster generation, 96% have black coats and 4% have gray coats.",
+  "kind": "quantitative",
+  "bin": "missing_construct",
+  "missing_construct": "frequency",
+  "entities": [
+   {
+    "text": "hamster",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "black coat",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "gray coat",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "has frequency",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-18.6-s7-1",
+  "page": "18.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 7,
+  "heading": "",
+  "source": "Will gray coated hamsters eventually disappear?",
+  "claim": null,
+  "kind": "other",
+  "bin": "not_claim",
+  "missing_construct": null,
+  "entities": [],
+  "relation": null,
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-18.6-s8-1",
+  "page": "18.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 8,
+  "heading": "",
+  "source": "No.",
+  "claim": "Gray-coated hamsters will not eventually disappear from the population.",
+  "kind": "other",
+  "bin": "missing_construct",
+  "missing_construct": "persistence over generations",
+  "entities": [
+   {
+    "text": "hamster",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "gray coat",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "persists",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-18.6-s9-1",
+  "page": "18.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 9,
+  "heading": "",
+  "source": "Let's see why not.",
+  "claim": null,
+  "kind": "other",
+  "bin": "not_claim",
+  "missing_construct": null,
+  "entities": [],
+  "relation": null,
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-18.6-s10-1",
+  "page": "18.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 10,
+  "heading": "",
+  "source": "All the gametes formed by BB hamsters will contain allele B as will one-half the gametes formed by heterozygous (Bb) hamsters.",
+  "claim": "All gametes formed by BB hamsters contain allele B.",
+  "kind": "structural",
+  "bin": "missing_construct",
+  "missing_construct": "has_part",
+  "entities": [
+   {
+    "text": "gamete",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "homozygous dominant",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "B allele",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "contains",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-18.6-s10-2",
+  "page": "18.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 10,
+  "heading": "",
+  "source": "All the gametes formed by BB hamsters will contain allele B as will one-half the gametes formed by heterozygous (Bb) hamsters.",
+  "claim": "One-half of the gametes formed by heterozygous (Bb) hamsters contain allele B.",
+  "kind": "quantitative",
+  "bin": "missing_construct",
+  "missing_construct": "ratio",
+  "entities": [
+   {
+    "text": "gamete",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "heterozygote",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "B allele",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "contains",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-18.6-s11-1",
+  "page": "18.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 11,
+  "heading": "",
+  "source": "So, 80% (0.64 + .5*0.32) of the pool of gametes formed by this generation with contain B.",
+  "claim": "80% (0.64 + 0.5 x 0.32) of the gametes formed by that generation contain B.",
+  "kind": "quantitative",
+  "bin": "missing_construct",
+  "missing_construct": "frequency",
+  "entities": [
+   {
+    "text": "gamete",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "B allele",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "has frequency",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-18.6-s12-1",
+  "page": "18.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 12,
+  "heading": "",
+  "source": "All the gametes of the gray (bb) hamsters (4%) will contain b but one-half of the gametes of the heterozygous hamsters will as well.",
+  "claim": "All gametes of gray (bb) hamsters contain allele b.",
+  "kind": "structural",
+  "bin": "missing_construct",
+  "missing_construct": "has_part",
+  "entities": [
+   {
+    "text": "gamete",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "homozygous recessive",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "b allele",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "contains",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-18.6-s12-2",
+  "page": "18.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 12,
+  "heading": "",
+  "source": "All the gametes of the gray (bb) hamsters (4%) will contain b but one-half of the gametes of the heterozygous hamsters will as well.",
+  "claim": "One-half of the gametes of heterozygous hamsters contain allele b.",
+  "kind": "quantitative",
+  "bin": "missing_construct",
+  "missing_construct": "ratio",
+  "entities": [
+   {
+    "text": "gamete",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "heterozygote",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "b allele",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "contains",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-18.6-s13-1",
+  "page": "18.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 13,
+  "heading": "",
+  "source": "So 20% (0.04 + .5*0.32) of the gametes will contain b.",
+  "claim": "20% (0.04 + 0.5 x 0.32) of the gametes contain b.",
+  "kind": "quantitative",
+  "bin": "missing_construct",
+  "missing_construct": "frequency",
+  "entities": [
+   {
+    "text": "gamete",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "b allele",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "has frequency",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-18.6-s14-1",
+  "page": "18.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 14,
+  "heading": "",
+  "source": "So we have duplicated the initial situation exactly.",
+  "claim": "The gamete allele frequencies of the new generation duplicate the initial frequencies exactly.",
+  "kind": "quantitative",
+  "bin": "missing_construct",
+  "missing_construct": "equality across generations",
+  "entities": [
+   {
+    "text": "allele frequency",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "gamete",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "equals",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-18.6-s15-1",
+  "page": "18.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 15,
+  "heading": "",
+  "source": "The proportion of allele b in the population has remained the same.",
+  "claim": "The proportion of allele b in the population remains the same across generations.",
+  "kind": "quantitative",
+  "bin": "missing_construct",
+  "missing_construct": "constancy over time",
+  "entities": [
+   {
+    "text": "b allele",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "population",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "remains constant",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-18.6-s16-1",
+  "page": "18.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 16,
+  "heading": "",
+  "source": "The heterozygous hamsters ensure that each generation will contain 4% gray hamsters.",
+  "claim": "Heterozygous hamsters ensure that each generation contains 4% gray hamsters.",
+  "kind": "effect",
+  "bin": "missing_construct",
+  "missing_construct": "maintenance over generations",
+  "entities": [
+   {
+    "text": "heterozygote",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "gray coat",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "hamster",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "maintains",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-18.6-s17-1",
+  "page": "18.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 17,
+  "heading": "",
+  "source": "Now let us look at an algebraic analysis of the same problem using the expansion of the binomial (p+q)2.",
+  "claim": "The allele problem can be analyzed algebraically using the binomial expansion (p+q)^2.",
+  "kind": "procedural",
+  "bin": "missing_construct",
+  "missing_construct": "method",
+  "entities": [
+   {
+    "text": "binomial expansion",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "allele frequency",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "analyzed by",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-18.6-s18-1",
+  "page": "18.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 18,
+  "heading": "",
+  "source": "The total number of genes in a population is its gene pool.",
+  "claim": "The gene pool of a population is the total number of genes in that population.",
+  "kind": "definitional",
+  "bin": "missing_construct",
+  "missing_construct": "is_a",
+  "entities": [
+   {
+    "text": "gene pool",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "gene",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "population",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "is defined as",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-18.6-s19-1",
+  "page": "18.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 19,
+  "heading": "",
+  "source": "Let \\(p\\) represent the frequency of one gene in the pool and \\(q\\) the frequency of its single allele.",
+  "claim": "p represents the frequency of one gene in the gene pool and q the frequency of its single allele.",
+  "kind": "definitional",
+  "bin": "missing_construct",
+  "missing_construct": "variable definition",
+  "entities": [
+   {
+    "text": "allele frequency",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "gene pool",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "represents",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-18.6-s20-1",
+  "page": "18.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 20,
+  "heading": "",
+  "source": "So, \\(p + q = 1\\); In our example, p = 0.8, q = 0.2, and thus \\[(0.8 + 0.2)^2 = (0.8)^2 + 2(0.8)(0.2) + (0.2)^2 = 064 + 0.32 + 0.04\\] The algebraic method enables us to work backward as well as forward.",
+  "claim": "The frequencies of a gene and its single allele sum to 1 (p + q = 1).",
+  "kind": "quantitative",
+  "bin": "missing_construct",
+  "missing_construct": "equation",
+  "entities": [
+   {
+    "text": "allele frequency",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "sums to",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-18.6-s20-2",
+  "page": "18.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 20,
+  "heading": "",
+  "source": "So, \\(p + q = 1\\); In our example, p = 0.8, q = 0.2, and thus \\[(0.8 + 0.2)^2 = (0.8)^2 + 2(0.8)(0.2) + (0.2)^2 = 064 + 0.32 + 0.04\\] The algebraic method enables us to work backward as well as forward.",
+  "claim": "In the hamster example, (0.8 + 0.2)^2 = 0.64 + 0.32 + 0.04.",
+  "kind": "quantitative",
+  "bin": "missing_construct",
+  "missing_construct": "equation",
+  "entities": [
+   {
+    "text": "allele frequency",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "genotype frequency",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "expands to",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-18.6-s20-3",
+  "page": "18.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 20,
+  "heading": "",
+  "source": "So, \\(p + q = 1\\); In our example, p = 0.8, q = 0.2, and thus \\[(0.8 + 0.2)^2 = (0.8)^2 + 2(0.8)(0.2) + (0.2)^2 = 064 + 0.32 + 0.04\\] The algebraic method enables us to work backward as well as forward.",
+  "claim": "The algebraic method allows calculation from genotype frequencies back to allele frequencies as well as forward.",
+  "kind": "procedural",
+  "bin": "missing_construct",
+  "missing_construct": "method",
+  "entities": [
+   {
+    "text": "allele frequency",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "genotype frequency",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "enables calculation",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-18.6-s21-1",
+  "page": "18.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 21,
+  "heading": "",
+  "source": "In fact, because we chose to make B fully dominant, the only way that the frequency of B and b in the gene pool could be known is by determining the frequency of the recessive phenotype (gray) and computing from it the value of q.",
+  "claim": "When B is fully dominant, the frequencies of B and b in the gene pool can be known only by determining the frequency of the recessive phenotype and computing q from it.",
+  "kind": "procedural",
+  "bin": "missing_construct",
+  "missing_construct": "necessity",
+  "entities": [
+   {
+    "text": "recessive phenotype",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "allele frequency",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "gene pool",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "determined from",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-18.6-s22-1",
+  "page": "18.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 22,
+  "heading": "",
+  "source": "q2 = 0.04, so q = 0.2, the frequency of the b allele in the gene pool.",
+  "claim": "Since q^2 = 0.04, q = 0.2 is the frequency of the b allele in the gene pool.",
+  "kind": "quantitative",
+  "bin": "missing_construct",
+  "missing_construct": "equation",
+  "entities": [
+   {
+    "text": "b allele",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "gene pool",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "has frequency",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-18.6-s23-1",
+  "page": "18.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 23,
+  "heading": "",
+  "source": "Since p + q = 1, p = 0.8 and allele B makes up 80% of the gene pool.",
+  "claim": "Since p + q = 1, p = 0.8 and allele B makes up 80% of the gene pool.",
+  "kind": "quantitative",
+  "bin": "missing_construct",
+  "missing_construct": "equation",
+  "entities": [
+   {
+    "text": "B allele",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "gene pool",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "has frequency",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-18.6-s24-1",
+  "page": "18.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 24,
+  "heading": "",
+  "source": "Because B is completely dominant over b, we cannot distinguish the Bb hamsters from the BB ones by their phenotype.",
+  "claim": "Because B is completely dominant over b, Bb hamsters cannot be distinguished from BB hamsters by phenotype.",
+  "kind": "other",
+  "bin": "missing_construct",
+  "missing_construct": "indistinguishability",
+  "entities": [
+   {
+    "text": "heterozygote",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "homozygous dominant",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "phenotype",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "complete dominance",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "indistinguishable by",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-18.6-s25-1",
+  "page": "18.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 25,
+  "heading": "",
+  "source": "But substituting in the middle term (2pq) of the expansion gives the percentage of heterozygous hamsters.",
+  "claim": "The middle term (2pq) of the binomial expansion gives the frequency of heterozygotes.",
+  "kind": "quantitative",
+  "bin": "missing_construct",
+  "missing_construct": "equation",
+  "entities": [
+   {
+    "text": "heterozygote",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "binomial expansion",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "equals",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-18.6-s26-1",
+  "page": "18.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 26,
+  "heading": "",
+  "source": "2pq = (2)(0.8)(0.2) = 0.32 So, recessive genes do not tend to be lost from a population no matter how small their representation.",
+  "claim": "In the hamster example, 2pq = (2)(0.8)(0.2) = 0.32.",
+  "kind": "quantitative",
+  "bin": "missing_construct",
+  "missing_construct": "equation",
+  "entities": [
+   {
+    "text": "heterozygote",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "hamster",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "equals",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-18.6-s26-2",
+  "page": "18.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 26,
+  "heading": "",
+  "source": "2pq = (2)(0.8)(0.2) = 0.32 So, recessive genes do not tend to be lost from a population no matter how small their representation.",
+  "claim": "Recessive genes do not tend to be lost from a population no matter how small their representation.",
+  "kind": "other",
+  "bin": "missing_construct",
+  "missing_construct": "persistence over generations",
+  "entities": [
+   {
+    "text": "recessive allele",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "population",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "persists in",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-18.6-s27-1",
+  "page": "18.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 27,
+  "heading": "Hardy-Weinberg law",
+  "source": "So long as certain conditions are met (discussed below), gene frequencies and genotype ratios in a randomly-breeding population remain constant from generation to generation.",
+  "claim": "So long as certain conditions are met, gene frequencies in a randomly breeding population remain constant from generation to generation.",
+  "kind": "other",
+  "bin": "missing_construct",
+  "missing_construct": "constancy under conditions",
+  "entities": [
+   {
+    "text": "allele frequency",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "population",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "remains constant",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-18.6-s27-2",
+  "page": "18.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 27,
+  "heading": "Hardy-Weinberg law",
+  "source": "So long as certain conditions are met (discussed below), gene frequencies and genotype ratios in a randomly-breeding population remain constant from generation to generation.",
+  "claim": "So long as certain conditions are met, genotype ratios in a randomly breeding population remain constant from generation to generation.",
+  "kind": "other",
+  "bin": "missing_construct",
+  "missing_construct": "constancy under conditions",
+  "entities": [
+   {
+    "text": "genotype frequency",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "population",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "remains constant",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-18.6-s28-1",
+  "page": "18.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 28,
+  "heading": "Hardy-Weinberg law",
+  "source": "This is known as the Hardy-Weinberg law.",
+  "claim": "The constancy of gene frequencies and genotype ratios in a randomly breeding population is known as the Hardy-Weinberg law.",
+  "kind": "definitional",
+  "bin": "missing_construct",
+  "missing_construct": "is_a",
+  "entities": [
+   {
+    "text": "Hardy-Weinberg law",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "is_a",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-18.6-s29-1",
+  "page": "18.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 29,
+  "heading": "Hardy-Weinberg law",
+  "source": "The Hardy-Weinberg law is named in honor of the two men who first realized the significance of the binomial expansion to population genetics and hence to evolution.",
+  "claim": null,
+  "kind": "other",
+  "bin": "not_claim",
+  "missing_construct": null,
+  "entities": [],
+  "relation": null,
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-18.6-s30-1",
+  "page": "18.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 30,
+  "heading": "Hardy-Weinberg law",
+  "source": "Evolution involves changes in the gene pool.",
+  "claim": "Evolution involves changes in the gene pool.",
+  "kind": "definitional",
+  "bin": "missing_construct",
+  "missing_construct": "involves",
+  "entities": [
+   {
+    "text": "evolution",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "gene pool",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "involves change in",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-18.6-s31-1",
+  "page": "18.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 31,
+  "heading": "Hardy-Weinberg law",
+  "source": "A population in Hardy-Weinberg equilibrium shows no change.",
+  "claim": "A population in Hardy-Weinberg equilibrium shows no change in its gene pool.",
+  "kind": "other",
+  "bin": "missing_construct",
+  "missing_construct": "constancy",
+  "entities": [
+   {
+    "text": "Hardy-Weinberg equilibrium",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "population",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "gene pool",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "shows no change",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-18.6-s32-1",
+  "page": "18.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 32,
+  "heading": "Hardy-Weinberg law",
+  "source": "What the law tells us is that populations are able to maintain a reservoir of variability so that if future conditions require it, the gene pool can change.",
+  "claim": "Populations are able to maintain a reservoir of genetic variability so that the gene pool can change if future conditions require it.",
+  "kind": "other",
+  "bin": "missing_construct",
+  "missing_construct": "capability",
+  "entities": [
+   {
+    "text": "population",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "genetic variability",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "gene pool",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "maintains",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-18.6-s33-1",
+  "page": "18.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 33,
+  "heading": "Hardy-Weinberg law",
+  "source": "If recessive alleles were continually tending to disappear, the population would soon become homozygous.",
+  "claim": "If recessive alleles continually tended to disappear, the population would soon become homozygous.",
+  "kind": "other",
+  "bin": "missing_construct",
+  "missing_construct": "counterfactual conditional",
+  "entities": [
+   {
+    "text": "recessive allele",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "population",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "homozygosity",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "would lead to",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-18.6-s34-1",
+  "page": "18.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 34,
+  "heading": "Hardy-Weinberg law",
+  "source": "Under Hardy-Weinberg conditions, genes that have no present selective value will nonetheless be retained.",
+  "claim": "Under Hardy-Weinberg conditions, genes that have no present selective value are retained in the population.",
+  "kind": "other",
+  "bin": "missing_construct",
+  "missing_construct": "persistence under condition",
+  "entities": [
+   {
+    "text": "gene",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "selective value",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "Hardy-Weinberg equilibrium",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "retained",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-18.6-s35-1",
+  "page": "18.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 35,
+  "heading": "When the Hardy-Weinberg Law Fails",
+  "source": "To see what forces lead to evolutionary change, we must examine the circumstances in which the Hardy-Weinberg law may fail to apply.",
+  "claim": "The forces that lead to evolutionary change are found in circumstances in which the Hardy-Weinberg law fails to apply.",
+  "kind": "other",
+  "bin": "missing_construct",
+  "missing_construct": "condition",
+  "entities": [
+   {
+    "text": "evolution",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "Hardy-Weinberg law",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "identified by violation of",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-18.6-s36-1",
+  "page": "18.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 36,
+  "heading": "When the Hardy-Weinberg Law Fails",
+  "source": "There are five: mutation; gene flow; genetic drift; nonrandom mating; natural selection",
+  "claim": "There are five circumstances in which the Hardy-Weinberg law fails: mutation, gene flow, genetic drift, nonrandom mating and natural selection.",
+  "kind": "structural",
+  "bin": "missing_construct",
+  "missing_construct": "enumeration",
+  "entities": [
+   {
+    "text": "Hardy-Weinberg law",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "mutation",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "gene flow",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "genetic drift",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "nonrandom mating",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "natural selection",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "violated by",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-18.6-s37-1",
+  "page": "18.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 37,
+  "heading": "Mutation",
+  "source": "The frequency of gene B and its allele b will not remain in Hardy-Weinberg equilibrium if the rate of mutation of B -> b (or vice versa) changes.",
+  "claim": "A change in the rate of mutation of B to b (or vice versa) takes the frequencies of B and b out of Hardy-Weinberg equilibrium.",
+  "kind": "effect",
+  "bin": "missing_construct",
+  "missing_construct": "disruption of equilibrium",
+  "entities": [
+   {
+    "text": "mutation rate",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "allele frequency",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "Hardy-Weinberg equilibrium",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "disrupts",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-18.6-s38-1",
+  "page": "18.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 38,
+  "heading": "Mutation",
+  "source": "By itself, this type of mutation probably plays only a minor role in evolution; the rates are simply too low.",
+  "claim": "By itself, point mutation between alleles probably plays only a minor role in evolution because mutation rates are too low.",
+  "kind": "other",
+  "bin": "missing_construct",
+  "missing_construct": "degree of contribution",
+  "entities": [
+   {
+    "text": "mutation",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "evolution",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "mutation rate",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "contributes minorly to",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-18.6-s39-1",
+  "page": "18.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 39,
+  "heading": "Mutation",
+  "source": "However, gene (and whole genome) duplication - a form of mutation - probably has played a major role in evolution.",
+  "claim": "Gene duplication is a form of mutation.",
+  "kind": "definitional",
+  "bin": "missing_construct",
+  "missing_construct": "is_a",
+  "entities": [
+   {
+    "text": "gene duplication",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "mutation",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "is_a",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-18.6-s39-2",
+  "page": "18.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 39,
+  "heading": "Mutation",
+  "source": "However, gene (and whole genome) duplication - a form of mutation - probably has played a major role in evolution.",
+  "claim": "Whole genome duplication is a form of mutation.",
+  "kind": "definitional",
+  "bin": "missing_construct",
+  "missing_construct": "is_a",
+  "entities": [
+   {
+    "text": "whole genome duplication",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "mutation",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "is_a",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-18.6-s39-3",
+  "page": "18.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 39,
+  "heading": "Mutation",
+  "source": "However, gene (and whole genome) duplication - a form of mutation - probably has played a major role in evolution.",
+  "claim": "Gene and whole genome duplication probably have played a major role in evolution.",
+  "kind": "other",
+  "bin": "missing_construct",
+  "missing_construct": "degree of contribution",
+  "entities": [
+   {
+    "text": "gene duplication",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "whole genome duplication",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "evolution",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "contributes majorly to",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-18.6-s40-1",
+  "page": "18.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 40,
+  "heading": "Mutation",
+  "source": "In any case, evolution absolutely depends on mutations because this is the only way that new alleles are created.",
+  "claim": "Mutation is the only way that new alleles are created.",
+  "kind": "other",
+  "bin": "missing_construct",
+  "missing_construct": "exclusivity",
+  "entities": [
+   {
+    "text": "mutation",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "allele",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "only source of",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-18.6-s40-2",
+  "page": "18.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 40,
+  "heading": "Mutation",
+  "source": "In any case, evolution absolutely depends on mutations because this is the only way that new alleles are created.",
+  "claim": "Evolution absolutely depends on mutations.",
+  "kind": "other",
+  "bin": "missing_construct",
+  "missing_construct": "necessity",
+  "entities": [
+   {
+    "text": "evolution",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "mutation",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "requires",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-18.6-s41-1",
+  "page": "18.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 41,
+  "heading": "Mutation",
+  "source": "After being shuffled in various combinations with the rest of the gene pool, these provide the raw material on which natural selection can act.",
+  "claim": "After being shuffled with the rest of the gene pool, new alleles provide the raw material on which natural selection acts.",
+  "kind": "other",
+  "bin": "missing_construct",
+  "missing_construct": "substrate_of",
+  "entities": [
+   {
+    "text": "allele",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "gene pool",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "natural selection",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "substrate for",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-18.6-s42-1",
+  "page": "18.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 42,
+  "heading": "Gene Flow",
+  "source": "Many species are made up of local populations whose members tend to breed within the group.",
+  "claim": "Many species are made up of local populations whose members tend to breed within the group.",
+  "kind": "structural",
+  "bin": "missing_construct",
+  "missing_construct": "has_part",
+  "entities": [
+   {
+    "text": "species",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "local population",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "composed of",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-18.6-s43-1",
+  "page": "18.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 43,
+  "heading": "Gene Flow",
+  "source": "Each local population can develop a gene pool distinct from that of other local populations.",
+  "claim": "Each local population can develop a gene pool distinct from that of other local populations.",
+  "kind": "other",
+  "bin": "missing_construct",
+  "missing_construct": "capability",
+  "entities": [
+   {
+    "text": "local population",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "gene pool",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "can develop",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-18.6-s44-1",
+  "page": "18.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 44,
+  "heading": "Gene Flow",
+  "source": "However, members of one population may breed with occasional immigrants from an adjacent population of the same species.",
+  "claim": "Members of one population may breed with occasional immigrants from an adjacent population of the same species.",
+  "kind": "process_description",
+  "bin": "missing_construct",
+  "missing_construct": "possibility",
+  "entities": [
+   {
+    "text": "population",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "immigrant",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "species",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "breeds with",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-18.6-s45-1",
+  "page": "18.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 45,
+  "heading": "Gene Flow",
+  "source": "This can introduce new genes or alter existing gene frequencies in the residents.",
+  "claim": "Breeding with immigrants can introduce new genes into the resident population.",
+  "kind": "effect",
+  "bin": "missing_construct",
+  "missing_construct": "introduction",
+  "entities": [
+   {
+    "text": "immigrant",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "gene",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "resident population",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "introduces",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-18.6-s45-2",
+  "page": "18.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 45,
+  "heading": "Gene Flow",
+  "source": "This can introduce new genes or alter existing gene frequencies in the residents.",
+  "claim": "Breeding with immigrants can alter existing gene frequencies in the resident population.",
+  "kind": "effect",
+  "bin": "missing_construct",
+  "missing_construct": "unsigned change",
+  "entities": [
+   {
+    "text": "immigrant",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "allele frequency",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "resident population",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "alters",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-18.6-s46-1",
+  "page": "18.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 46,
+  "heading": "Gene Flow",
+  "source": "In many plants and some animals, gene flow can occur not only between subpopulations of the same species but also between different (but still related) species.",
+  "claim": "In many plants and some animals, gene flow can occur between different but related species.",
+  "kind": "other",
+  "bin": "missing_construct",
+  "missing_construct": "possibility in taxa",
+  "entities": [
+   {
+    "text": "gene flow",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "species",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "plant",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "animal",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "occurs between",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-18.6-s47-1",
+  "page": "18.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 47,
+  "heading": "Gene Flow",
+  "source": "This is called hybridization.",
+  "claim": "Gene flow between different related species is called hybridization.",
+  "kind": "definitional",
+  "bin": "missing_construct",
+  "missing_construct": "is_a",
+  "entities": [
+   {
+    "text": "hybridization",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "gene flow",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "species",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "is defined as",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-18.6-s48-1",
+  "page": "18.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 48,
+  "heading": "Gene Flow",
+  "source": "If the hybrids later breed with one of the parental types, new genes are passed into the gene pool of that parent population.",
+  "claim": "If hybrids later breed with one of the parental types, new genes are passed into the gene pool of that parent population.",
+  "kind": "process_description",
+  "bin": "missing_construct",
+  "missing_construct": "conditional transfer",
+  "entities": [
+   {
+    "text": "hybrid",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "gene",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "gene pool",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "parent population",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "passes genes into",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-18.6-s49-1",
+  "page": "18.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 49,
+  "heading": "Gene Flow",
+  "source": "This process is called introgression.",
+  "claim": "The passing of genes into a parental gene pool by hybrids backcrossing with a parental type is called introgression.",
+  "kind": "definitional",
+  "bin": "missing_construct",
+  "missing_construct": "is_a",
+  "entities": [
+   {
+    "text": "introgression",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "hybrid",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "is defined as",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-18.6-s50-1",
+  "page": "18.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 50,
+  "heading": "Gene Flow",
+  "source": "It is simply gene flow between species rather than within them.",
+  "claim": "Introgression is gene flow between species rather than within them.",
+  "kind": "definitional",
+  "bin": "missing_construct",
+  "missing_construct": "is_a",
+  "entities": [
+   {
+    "text": "introgression",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "gene flow",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "species",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "is_a",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-18.6-s51-1",
+  "page": "18.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 51,
+  "heading": "Gene Flow",
+  "source": "Comparison of the genomes of contemporary humans with the genome recovered from Neanderthal remains shows that from 1–3% of our genes were acquired by introgression following mating between members of the two populations tens of thousands of years ago.",
+  "claim": "From 1-3% of the genes of contemporary humans were acquired by introgression from Neanderthals.",
+  "kind": "quantitative",
+  "bin": "missing_construct",
+  "missing_construct": "proportion",
+  "entities": [
+   {
+    "text": "Homo sapiens",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "Neanderthal",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "introgression",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "gene",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "acquired by",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-18.6-s51-2",
+  "page": "18.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 51,
+  "heading": "Gene Flow",
+  "source": "Comparison of the genomes of contemporary humans with the genome recovered from Neanderthal remains shows that from 1–3% of our genes were acquired by introgression following mating between members of the two populations tens of thousands of years ago.",
+  "claim": "Human-Neanderthal introgression followed mating between members of the two populations tens of thousands of years ago.",
+  "kind": "other",
+  "bin": "missing_construct",
+  "missing_construct": "temporal event",
+  "entities": [
+   {
+    "text": "Homo sapiens",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "Neanderthal",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "introgression",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "occurred",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-18.6-s52-1",
+  "page": "18.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 52,
+  "heading": "Gene Flow",
+  "source": "Whether within a species or between species, gene flow increases the variability of the gene pool.",
+  "claim": "Gene flow, within or between species, increases the variability of the gene pool.",
+  "kind": "effect",
+  "bin": "now",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "gene flow",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "gene pool variability",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "increases",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-18.6-s53-1",
+  "page": "18.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 53,
+  "heading": "Genetic Drift",
+  "source": "As we have seen, interbreeding often is limited to the members of local populations.",
+  "claim": "Interbreeding often is limited to the members of local populations.",
+  "kind": "other",
+  "bin": "missing_construct",
+  "missing_construct": "restriction",
+  "entities": [
+   {
+    "text": "interbreeding",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "local population",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "limited to",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-18.6-s54-1",
+  "page": "18.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 54,
+  "heading": "Genetic Drift",
+  "source": "If the population is small, Hardy-Weinberg may be violated.",
+  "claim": "In a small population, Hardy-Weinberg equilibrium may be violated.",
+  "kind": "effect",
+  "bin": "missing_construct",
+  "missing_construct": "disruption of equilibrium",
+  "entities": [
+   {
+    "text": "small population",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "Hardy-Weinberg equilibrium",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "may violate",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-18.6-s55-1",
+  "page": "18.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 55,
+  "heading": "Genetic Drift",
+  "source": "Chance alone may eliminate certain members out of proportion to their numbers in the population.",
+  "claim": "In a small population, chance alone may eliminate certain members out of proportion to their numbers.",
+  "kind": "other",
+  "bin": "missing_construct",
+  "missing_construct": "stochastic elimination",
+  "entities": [
+   {
+    "text": "chance",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "small population",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "eliminates",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-18.6-s56-1",
+  "page": "18.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 56,
+  "heading": "Genetic Drift",
+  "source": "In such cases, the frequency of an allele may begin to drift toward higher or lower values.",
+  "claim": "In a small population, the frequency of an allele may drift toward higher or lower values by chance.",
+  "kind": "other",
+  "bin": "missing_construct",
+  "missing_construct": "disjunction",
+  "entities": [
+   {
+    "text": "allele frequency",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "genetic drift",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "small population",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "drifts",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-18.6-s57-1",
+  "page": "18.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 57,
+  "heading": "Genetic Drift",
+  "source": "Ultimately, the allele may represent 100% of the gene pool or, just as likely, disappear from it.",
+  "claim": "Under genetic drift, an allele may ultimately reach 100% of the gene pool or, just as likely, disappear from it.",
+  "kind": "other",
+  "bin": "missing_construct",
+  "missing_construct": "disjunction",
+  "entities": [
+   {
+    "text": "allele",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "gene pool",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "genetic drift",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "fixes or is lost",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-18.6-s58-1",
+  "page": "18.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 58,
+  "heading": "Genetic Drift",
+  "source": "Drift produces evolutionary change, but there is no guarantee that the new population will be more fit than the original one.",
+  "claim": "Genetic drift produces evolutionary change.",
+  "kind": "effect",
+  "bin": "missing_construct",
+  "missing_construct": "causes",
+  "entities": [
+   {
+    "text": "genetic drift",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "evolution",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "produces",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-18.6-s58-2",
+  "page": "18.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 58,
+  "heading": "Genetic Drift",
+  "source": "Drift produces evolutionary change, but there is no guarantee that the new population will be more fit than the original one.",
+  "claim": "Genetic drift does not guarantee that the new population is more fit than the original.",
+  "kind": "other",
+  "bin": "missing_construct",
+  "missing_construct": "negated guarantee",
+  "entities": [
+   {
+    "text": "genetic drift",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "fitness",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "does not guarantee",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-18.6-s59-1",
+  "page": "18.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 59,
+  "heading": "Genetic Drift",
+  "source": "Evolution by drift is aimless, not adaptive.",
+  "claim": "Evolution by genetic drift is aimless, not adaptive.",
+  "kind": "other",
+  "bin": "missing_construct",
+  "missing_construct": "property",
+  "entities": [
+   {
+    "text": "genetic drift",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "evolution",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "adaptation",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "is not adaptive",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-18.6-s60-1",
+  "page": "18.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 60,
+  "heading": "Nonrandom Mating",
+  "source": "One of the cornerstones of the Hardy-Weinberg equilibrium is that mating in the population must be random.",
+  "claim": "Hardy-Weinberg equilibrium requires that mating in the population be random.",
+  "kind": "other",
+  "bin": "missing_construct",
+  "missing_construct": "necessity",
+  "entities": [
+   {
+    "text": "Hardy-Weinberg equilibrium",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "random mating",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "requires",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-18.6-s61-1",
+  "page": "18.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 61,
+  "heading": "Nonrandom Mating",
+  "source": "If individuals (usually females) are choosy in their selection of mates, the gene frequencies may become altered.",
+  "claim": "If individuals (usually females) are choosy in their selection of mates, gene frequencies may become altered.",
+  "kind": "effect",
+  "bin": "missing_construct",
+  "missing_construct": "unsigned change",
+  "entities": [
+   {
+    "text": "mate choice",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "female",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "allele frequency",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "alters",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-18.6-s62-1",
+  "page": "18.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 62,
+  "heading": "Nonrandom Mating",
+  "source": "Darwin called this sexual selection.",
+  "claim": "Mate choice that alters gene frequencies is called sexual selection.",
+  "kind": "definitional",
+  "bin": "missing_construct",
+  "missing_construct": "is_a",
+  "entities": [
+   {
+    "text": "sexual selection",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "mate choice",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "is defined as",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-18.6-s63-1",
+  "page": "18.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 63,
+  "heading": "Nonrandom Mating",
+  "source": "Nonrandom mating seems to be quite common.",
+  "claim": "Nonrandom mating seems to be quite common.",
+  "kind": "other",
+  "bin": "missing_construct",
+  "missing_construct": "prevalence",
+  "entities": [
+   {
+    "text": "nonrandom mating",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "is common",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-18.6-s64-1",
+  "page": "18.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 64,
+  "heading": "Nonrandom Mating",
+  "source": "Breeding territories, courtship displays, \"pecking orders\" can all lead to it.",
+  "claim": "Breeding territories can lead to nonrandom mating.",
+  "kind": "effect",
+  "bin": "missing_construct",
+  "missing_construct": "causes",
+  "entities": [
+   {
+    "text": "breeding territory",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "nonrandom mating",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "causes",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-18.6-s64-2",
+  "page": "18.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 64,
+  "heading": "Nonrandom Mating",
+  "source": "Breeding territories, courtship displays, \"pecking orders\" can all lead to it.",
+  "claim": "Courtship displays can lead to nonrandom mating.",
+  "kind": "effect",
+  "bin": "missing_construct",
+  "missing_construct": "causes",
+  "entities": [
+   {
+    "text": "courtship display",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "nonrandom mating",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "causes",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-18.6-s64-3",
+  "page": "18.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 64,
+  "heading": "Nonrandom Mating",
+  "source": "Breeding territories, courtship displays, \"pecking orders\" can all lead to it.",
+  "claim": "Pecking orders can lead to nonrandom mating.",
+  "kind": "effect",
+  "bin": "missing_construct",
+  "missing_construct": "causes",
+  "entities": [
+   {
+    "text": "pecking order",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "nonrandom mating",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "causes",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-18.6-s65-1",
+  "page": "18.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 65,
+  "heading": "Nonrandom Mating",
+  "source": "In each case certain individuals do not get to make their proportionate contribution to the next generation.",
+  "claim": "Under nonrandom mating, certain individuals do not make their proportionate contribution to the next generation.",
+  "kind": "other",
+  "bin": "missing_construct",
+  "missing_construct": "disproportionate contribution",
+  "entities": [
+   {
+    "text": "nonrandom mating",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "next generation",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "prevents proportionate contribution",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-18.6-s66-1",
+  "page": "18.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 66,
+  "heading": "Assortative mating",
+  "source": "Humans seldom mate at random preferring phenotypes like themselves (e.g., size, age, ethnicity).",
+  "claim": "Humans seldom mate at random, preferring mates with phenotypes like themselves such as size, age and ethnicity.",
+  "kind": "other",
+  "bin": "missing_construct",
+  "missing_construct": "preference",
+  "entities": [
+   {
+    "text": "Homo sapiens",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "phenotype",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "mate choice",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "prefers similar",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-18.6-s67-1",
+  "page": "18.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 67,
+  "heading": "Assortative mating",
+  "source": "This is called assortative mating.",
+  "claim": "Preferential mating with individuals of similar phenotype is called assortative mating.",
+  "kind": "definitional",
+  "bin": "missing_construct",
+  "missing_construct": "is_a",
+  "entities": [
+   {
+    "text": "assortative mating",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "phenotype",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "is defined as",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-18.6-s68-1",
+  "page": "18.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 68,
+  "heading": "Assortative mating",
+  "source": "Marriage between close relatives is a special case of assortative mating.",
+  "claim": "Marriage between close relatives is a special case of assortative mating.",
+  "kind": "definitional",
+  "bin": "missing_construct",
+  "missing_construct": "is_a",
+  "entities": [
+   {
+    "text": "consanguineous mating",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "assortative mating",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "is_a",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-18.6-s69-1",
+  "page": "18.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 69,
+  "heading": "Assortative mating",
+  "source": "The closer the kinship, the more alleles shared and the greater the degree of inbreeding.",
+  "claim": "The closer the kinship between mates, the more alleles they share.",
+  "kind": "effect",
+  "bin": "now",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "kinship",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "shared allele",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "increases",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-18.6-s69-2",
+  "page": "18.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 69,
+  "heading": "Assortative mating",
+  "source": "The closer the kinship, the more alleles shared and the greater the degree of inbreeding.",
+  "claim": "The closer the kinship between mates, the greater the degree of inbreeding.",
+  "kind": "effect",
+  "bin": "now",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "kinship",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "inbreeding",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "increases",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-18.6-s70-1",
+  "page": "18.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 70,
+  "heading": "Assortative mating",
+  "source": "Inbreeding can alter the gene pool.",
+  "claim": "Inbreeding can alter the gene pool.",
+  "kind": "effect",
+  "bin": "missing_construct",
+  "missing_construct": "unsigned change",
+  "entities": [
+   {
+    "text": "inbreeding",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "gene pool",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "alters",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-18.6-s71-1",
+  "page": "18.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 71,
+  "heading": "Assortative mating",
+  "source": "This is because it predisposes to homozygosity.",
+  "claim": "Inbreeding increases homozygosity.",
+  "kind": "effect",
+  "bin": "now",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "inbreeding",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "homozygosity",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "increases",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-18.6-s72-1",
+  "page": "18.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 72,
+  "heading": "Assortative mating",
+  "source": "Potentially harmful recessive alleles — invisible in the parents — become exposed to the forces of natural selection in the children.",
+  "claim": "Inbreeding exposes potentially harmful recessive alleles, invisible in the parents, to natural selection in the children.",
+  "kind": "effect",
+  "bin": "missing_construct",
+  "missing_construct": "exposure to selection",
+  "entities": [
+   {
+    "text": "inbreeding",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "recessive allele",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "natural selection",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "exposes to",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-18.6-s73-1",
+  "page": "18.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 73,
+  "heading": "Assortative mating",
+  "source": "It turns out that many species - plants as well as animals - have mechanisms be which they avoid inbreeding.",
+  "claim": "Many species of plants and animals have mechanisms by which they avoid inbreeding.",
+  "kind": "other",
+  "bin": "missing_construct",
+  "missing_construct": "has_mechanism",
+  "entities": [
+   {
+    "text": "plant",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "animal",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "inbreeding avoidance",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "has mechanism for",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-18.6-s74-1",
+  "page": "18.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 74,
+  "heading": "Assortative mating",
+  "source": "Examples: Link to discussion of self-incompatibility in plants.; Male mice use olfactory cues to discriminate against close relatives when selecting mates.",
+  "claim": "Self-incompatibility in plants is a mechanism of inbreeding avoidance.",
+  "kind": "definitional",
+  "bin": "missing_construct",
+  "missing_construct": "is_a",
+  "entities": [
+   {
+    "text": "self-incompatibility",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "plant",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "inbreeding avoidance",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "is_a",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-18.6-s74-2",
+  "page": "18.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 74,
+  "heading": "Assortative mating",
+  "source": "Examples: Link to discussion of self-incompatibility in plants.; Male mice use olfactory cues to discriminate against close relatives when selecting mates.",
+  "claim": "Male mice use olfactory cues to discriminate against close relatives when selecting mates.",
+  "kind": "other",
+  "bin": "missing_construct",
+  "missing_construct": "behavior uses cue",
+  "entities": [
+   {
+    "text": "Mus musculus",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "olfactory cue",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "mate choice",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "kin",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "discriminates against",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-18.6-s75-1",
+  "page": "18.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 75,
+  "heading": "Assortative mating",
+  "source": "The preference is learned in infancy - an example of imprinting.",
+  "claim": "The mate preference of male mice against close relatives is learned in infancy.",
+  "kind": "other",
+  "bin": "missing_construct",
+  "missing_construct": "developmental timing",
+  "entities": [
+   {
+    "text": "Mus musculus",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "mate preference",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "infancy",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "learned during",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-18.6-s75-2",
+  "page": "18.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 75,
+  "heading": "Assortative mating",
+  "source": "The preference is learned in infancy - an example of imprinting.",
+  "claim": "Learning of kin-avoidance mate preference in mice is an example of imprinting.",
+  "kind": "definitional",
+  "bin": "missing_construct",
+  "missing_construct": "is_a",
+  "entities": [
+   {
+    "text": "mate preference",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "imprinting",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "is_a",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-18.6-s76-1",
+  "page": "18.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 76,
+  "heading": "Assortative mating",
+  "source": "The distinguishing odors are controlled by the MHC alleles of the mice and are detected by the vomeronasal organ (VNO).",
+  "claim": "The distinguishing odors used in mouse kin discrimination are controlled by the MHC alleles of the mice.",
+  "kind": "effect",
+  "bin": "missing_construct",
+  "missing_construct": "controls",
+  "entities": [
+   {
+    "text": "MHC allele",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "odor",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "Mus musculus",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "controls",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-18.6-s76-2",
+  "page": "18.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 76,
+  "heading": "Assortative mating",
+  "source": "The distinguishing odors are controlled by the MHC alleles of the mice and are detected by the vomeronasal organ (VNO).",
+  "claim": "The distinguishing odors in mice are detected by the vomeronasal organ.",
+  "kind": "other",
+  "bin": "missing_construct",
+  "missing_construct": "detects",
+  "entities": [
+   {
+    "text": "vomeronasal organ",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "odor",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "Mus musculus",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "detects",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-18.6-s77-1",
+  "page": "18.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 77,
+  "heading": "Natural Selection",
+  "source": "If individuals having certain genes are better able to produce mature offspring than those without them, the frequency of those genes will increase.",
+  "claim": "If individuals with certain genes are better able to produce mature offspring than those without them, the frequency of those genes increases.",
+  "kind": "effect",
+  "bin": "now",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "reproductive success",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "allele frequency",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "increases",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-18.6-s78-1",
+  "page": "18.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 78,
+  "heading": "Natural Selection",
+  "source": "This is simply expressing Darwin's natural selection in terms of alterations in the gene pool.",
+  "claim": "Increase in frequency of genes conferring reproductive success is Darwin's natural selection expressed in terms of gene pool alterations.",
+  "kind": "definitional",
+  "bin": "missing_construct",
+  "missing_construct": "is_a",
+  "entities": [
+   {
+    "text": "natural selection",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "gene pool",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "is_a",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-18.6-s79-1",
+  "page": "18.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 79,
+  "heading": "Natural Selection",
+  "source": "(Darwin knew nothing of genes.)",
+  "claim": null,
+  "kind": "other",
+  "bin": "not_claim",
+  "missing_construct": null,
+  "entities": [],
+  "relation": null,
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-18.6-s80-1",
+  "page": "18.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 80,
+  "heading": "Natural Selection",
+  "source": "Natural selection results from differential mortality and/or differential fecundity.",
+  "claim": "Natural selection results from differential mortality and/or differential fecundity.",
+  "kind": "effect",
+  "bin": "missing_construct",
+  "missing_construct": "disjunction of causes",
+  "entities": [
+   {
+    "text": "natural selection",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "differential mortality",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "differential fecundity",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "results from",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-18.6-s81-1",
+  "page": "18.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 81,
+  "heading": "Mortality Selection",
+  "source": "Certain genotypes are less successful than others in surviving through to the end of their reproductive period.",
+  "claim": "Certain genotypes are less successful than others in surviving to the end of their reproductive period.",
+  "kind": "other",
+  "bin": "missing_construct",
+  "missing_construct": "comparison",
+  "entities": [
+   {
+    "text": "genotype",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "survival",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "reproductive period",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "less successful at",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-18.6-s82-1",
+  "page": "18.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 82,
+  "heading": "Mortality Selection",
+  "source": "The evolutionary impact of mortality selection can be felt anytime from the formation of a new zygote to the end (if there is one) of the organism's period of fertility.",
+  "claim": "Mortality selection can act anytime from the formation of a zygote to the end of the organism's period of fertility.",
+  "kind": "other",
+  "bin": "missing_construct",
+  "missing_construct": "temporal window",
+  "entities": [
+   {
+    "text": "mortality selection",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "zygote",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "fertility period",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "acts during",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-18.6-s83-1",
+  "page": "18.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 83,
+  "heading": "Mortality Selection",
+  "source": "Mortality selection is simply another way of describing Darwin's criteria of fitness: survival.",
+  "claim": "Mortality selection corresponds to Darwin's fitness criterion of survival.",
+  "kind": "definitional",
+  "bin": "missing_construct",
+  "missing_construct": "is_a",
+  "entities": [
+   {
+    "text": "mortality selection",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "fitness",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "survival",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "equivalent to",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-18.6-s84-1",
+  "page": "18.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 84,
+  "heading": "Fecundity Selection",
+  "source": "Certain phenotypes (thus genotypes) may make a disproportionate contribution to the gene pool of the next generation by producing a disproportionate number of young.",
+  "claim": "Certain phenotypes, and thus genotypes, may make a disproportionate contribution to the next generation's gene pool by producing a disproportionate number of young.",
+  "kind": "other",
+  "bin": "missing_construct",
+  "missing_construct": "disproportionate contribution",
+  "entities": [
+   {
+    "text": "phenotype",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "genotype",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "gene pool",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "offspring number",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "contributes disproportionately",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-18.6-s85-1",
+  "page": "18.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 85,
+  "heading": "Fecundity Selection",
+  "source": "Such fecundity selection is another way of describing another criterion of fitness described by Darwin: family size.",
+  "claim": "Fecundity selection corresponds to Darwin's fitness criterion of family size.",
+  "kind": "definitional",
+  "bin": "missing_construct",
+  "missing_construct": "is_a",
+  "entities": [
+   {
+    "text": "fecundity selection",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "fitness",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "family size",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "equivalent to",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-18.6-s86-1",
+  "page": "18.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 86,
+  "heading": "Fecundity Selection",
+  "source": "In each of these examples of natural selection, certain phenotypes are better able than others to contribute their genes to the next generation.",
+  "claim": "In natural selection, certain phenotypes are better able than others to contribute their genes to the next generation.",
+  "kind": "other",
+  "bin": "missing_construct",
+  "missing_construct": "comparison",
+  "entities": [
+   {
+    "text": "natural selection",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "phenotype",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "next generation",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "contributes more",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-18.6-s87-1",
+  "page": "18.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 87,
+  "heading": "Fecundity Selection",
+  "source": "Thus, by Darwin's standards, they are more fit.",
+  "claim": "Phenotypes better able to contribute genes to the next generation are more fit by Darwin's standards.",
+  "kind": "definitional",
+  "bin": "missing_construct",
+  "missing_construct": "is_a",
+  "entities": [
+   {
+    "text": "phenotype",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "fitness",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "defined as more fit",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-18.6-s88-1",
+  "page": "18.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 88,
+  "heading": "Fecundity Selection",
+  "source": "The outcome is a gradual change in the gene frequencies in that population.",
+  "claim": "Natural selection results in a gradual change in the gene frequencies of a population.",
+  "kind": "effect",
+  "bin": "missing_construct",
+  "missing_construct": "unsigned change",
+  "entities": [
+   {
+    "text": "natural selection",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "allele frequency",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "population",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "changes",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-18.6-s89-1",
+  "page": "18.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 89,
+  "heading": "Calculating the Effect of Natural Selection on Gene Frequencies",
+  "source": "The effect of natural selection on gene frequencies can be quantified.",
+  "claim": "The effect of natural selection on gene frequencies can be quantified.",
+  "kind": "procedural",
+  "bin": "missing_construct",
+  "missing_construct": "method",
+  "entities": [
+   {
+    "text": "natural selection",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "allele frequency",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "quantifiable",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-18.6-s90-1",
+  "page": "18.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 90,
+  "heading": "Calculating the Effect of Natural Selection on Gene Frequencies",
+  "source": "Let us assume a population containing 36% homozygous dominants (AA); 48% heterozygotes (Aa) and 16% homozygous recessives (aa) The gene frequencies in this population are \\(p = 0.6\\) and \\(q = 0.4\\).",
+  "claim": "In the example population of 36% AA, 48% Aa and 16% aa, the gene frequencies are p = 0.6 and q = 0.4.",
+  "kind": "quantitative",
+  "bin": "missing_construct",
+  "missing_construct": "frequency",
+  "entities": [
+   {
+    "text": "genotype frequency",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "allele frequency",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "has frequency",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-18.6-s91-1",
+  "page": "18.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 91,
+  "heading": "Calculating the Effect of Natural Selection on Gene Frequencies",
+  "source": "The heterozygotes are just as successful at reproducing themselves as the homozygous dominants, but the homozygous recessives are only 80% as successful.",
+  "claim": "In the example, heterozygotes reproduce as successfully as homozygous dominants, while homozygous recessives are only 80% as successful.",
+  "kind": "quantitative",
+  "bin": "missing_construct",
+  "missing_construct": "ratio",
+  "entities": [
+   {
+    "text": "heterozygote",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "homozygous dominant",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "homozygous recessive",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "reproductive success",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "relative success",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-18.6-s92-1",
+  "page": "18.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 92,
+  "heading": "Calculating the Effect of Natural Selection on Gene Frequencies",
+  "source": "That is, for every 100 AA (or Aa) individuals that reproduce successfully only 80 of the aa individuals succeed in doing so.",
+  "claim": "In the example, for every 100 AA or Aa individuals that reproduce successfully, only 80 aa individuals do.",
+  "kind": "quantitative",
+  "bin": "missing_construct",
+  "missing_construct": "ratio",
+  "entities": [
+   {
+    "text": "homozygous recessive",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "homozygous dominant",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "heterozygote",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "reproductive success",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "ratio",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-18.6-s93-1",
+  "page": "18.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 93,
+  "heading": "Calculating the Effect of Natural Selection on Gene Frequencies",
+  "source": "The fitness (\\(w\\)) of the recessive phenotype is thus 80% or 0.8.",
+  "claim": "In the example, the fitness (w) of the recessive phenotype is 0.8.",
+  "kind": "quantitative",
+  "bin": "missing_construct",
+  "missing_construct": "value",
+  "entities": [
+   {
+    "text": "fitness",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "recessive phenotype",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "equals",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-18.6-s94-1",
+  "page": "18.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 94,
+  "heading": "Calculating the Effect of Natural Selection on Gene Frequencies",
+  "source": "Their relative disadvantage can also be expressed as a selection coefficient, \\(s\\), where \\[s = 1 − w\\] In this case, \\[s = 1 − 0.8 = 0.2.\\] The change in frequency of the dominant allele (\\(Δp\\)) after one generation is expressed by the equation \\[Δp = \\dfrac{s p_0 q_0^2}{1 - s q_0^2}\\] where \\(p_0\\) and \\(q_0\\) are the initial frequencies of the dominant and recessive alleles respectively.",
+  "claim": "The selection coefficient s equals 1 minus fitness w.",
+  "kind": "definitional",
+  "bin": "missing_construct",
+  "missing_construct": "equation",
+  "entities": [
+   {
+    "text": "selection coefficient",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "fitness",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "equals",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-18.6-s94-2",
+  "page": "18.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 94,
+  "heading": "Calculating the Effect of Natural Selection on Gene Frequencies",
+  "source": "Their relative disadvantage can also be expressed as a selection coefficient, \\(s\\), where \\[s = 1 − w\\] In this case, \\[s = 1 − 0.8 = 0.2.\\] The change in frequency of the dominant allele (\\(Δp\\)) after one generation is expressed by the equation \\[Δp = \\dfrac{s p_0 q_0^2}{1 - s q_0^2}\\] where \\(p_0\\) and \\(q_0\\) are the initial frequencies of the dominant and recessive alleles respectively.",
+  "claim": "In the example, s = 1 - 0.8 = 0.2.",
+  "kind": "quantitative",
+  "bin": "missing_construct",
+  "missing_construct": "equation",
+  "entities": [
+   {
+    "text": "selection coefficient",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "equals",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-18.6-s94-3",
+  "page": "18.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 94,
+  "heading": "Calculating the Effect of Natural Selection on Gene Frequencies",
+  "source": "Their relative disadvantage can also be expressed as a selection coefficient, \\(s\\), where \\[s = 1 − w\\] In this case, \\[s = 1 − 0.8 = 0.2.\\] The change in frequency of the dominant allele (\\(Δp\\)) after one generation is expressed by the equation \\[Δp = \\dfrac{s p_0 q_0^2}{1 - s q_0^2}\\] where \\(p_0\\) and \\(q_0\\) are the initial frequencies of the dominant and recessive alleles respectively.",
+  "claim": "With selection against the recessive homozygote, the change in dominant allele frequency per generation is Δp = s p0 q0^2 / (1 - s q0^2).",
+  "kind": "quantitative",
+  "bin": "missing_construct",
+  "missing_construct": "equation",
+  "entities": [
+   {
+    "text": "allele frequency",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "selection coefficient",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "equals",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-18.6-s95-1",
+  "page": "18.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 95,
+  "heading": "Calculating the Effect of Natural Selection on Gene Frequencies",
+  "source": "Substituting, we get \\[\\begin{align} Δp & = \\dfrac{(0.2)(0.6)(0.4)^2}{1 − (0.2)(0.4)^2} \\\\[5pt] &=\\dfrac{0.019}{0.968} \\\\[5pt] &=0.02 \\end{align}\\] So, in one generation, the frequency of allele A rises from its initial value of 0.6 to 0.62 and that of allele a declines from 0.4 to 0.38 (\\(q = 1 − p\\)).",
+  "claim": "In the example, Δp = (0.2)(0.6)(0.4)^2 / (1 - (0.2)(0.4)^2) = 0.02.",
+  "kind": "quantitative",
+  "bin": "missing_construct",
+  "missing_construct": "equation",
+  "entities": [
+   {
+    "text": "allele frequency",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "equals",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-18.6-s95-2",
+  "page": "18.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 95,
+  "heading": "Calculating the Effect of Natural Selection on Gene Frequencies",
+  "source": "Substituting, we get \\[\\begin{align} Δp & = \\dfrac{(0.2)(0.6)(0.4)^2}{1 − (0.2)(0.4)^2} \\\\[5pt] &=\\dfrac{0.019}{0.968} \\\\[5pt] &=0.02 \\end{align}\\] So, in one generation, the frequency of allele A rises from its initial value of 0.6 to 0.62 and that of allele a declines from 0.4 to 0.38 (\\(q = 1 − p\\)).",
+  "claim": "In one generation, the frequency of allele A rises from 0.6 to 0.62 and that of allele a declines from 0.4 to 0.38.",
+  "kind": "quantitative",
+  "bin": "missing_construct",
+  "missing_construct": "change in value",
+  "entities": [
+   {
+    "text": "dominant allele",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "recessive allele",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "allele frequency",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "changes from to",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-18.6-s96-1",
+  "page": "18.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 96,
+  "heading": "Calculating the Effect of Natural Selection on Gene Frequencies",
+  "source": "The new equilibrium produces a population of 38.4% homozygous dominants (an increase of 2.4%) (p2 = 0.384); 47.1% heterozygotes (a decline of 0.9%)(2pq = 0.471) and 14.4% homozygous recessives (a decline of 1.6%)(q2 = 0.144) If the fitness of the homozygous recessives continues unchanged, the calculations can be reiterated for any number of generations.",
+  "claim": "After one generation of selection, the population has 38.4% AA (an increase of 2.4%), 47.1% Aa (a decline of 0.9%) and 14.4% aa (a decline of 1.6%).",
+  "kind": "quantitative",
+  "bin": "missing_construct",
+  "missing_construct": "frequency",
+  "entities": [
+   {
+    "text": "genotype frequency",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "homozygous dominant",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "heterozygote",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "homozygous recessive",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "has frequency",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-18.6-s96-2",
+  "page": "18.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 96,
+  "heading": "Calculating the Effect of Natural Selection on Gene Frequencies",
+  "source": "The new equilibrium produces a population of 38.4% homozygous dominants (an increase of 2.4%) (p2 = 0.384); 47.1% heterozygotes (a decline of 0.9%)(2pq = 0.471) and 14.4% homozygous recessives (a decline of 1.6%)(q2 = 0.144) If the fitness of the homozygous recessives continues unchanged, the calculations can be reiterated for any number of generations.",
+  "claim": "If the fitness of homozygous recessives remains unchanged, the calculation can be repeated for any number of generations.",
+  "kind": "procedural",
+  "bin": "missing_construct",
+  "missing_construct": "method",
+  "entities": [
+   {
+    "text": "fitness",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "homozygous recessive",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "iterable",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-18.6-s97-1",
+  "page": "18.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 97,
+  "heading": "Calculating the Effect of Natural Selection on Gene Frequencies",
+  "source": "If you do so, you will find that although the frequency of the recessive genotype declines, the rate at which a is removed from the gene pool declines; that is, the process becomes less efficient at purging allele a.",
+  "claim": "Under continued selection against the recessive homozygote, the frequency of the recessive genotype declines.",
+  "kind": "effect",
+  "bin": "missing_construct",
+  "missing_construct": "change over generations",
+  "entities": [
+   {
+    "text": "natural selection",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "homozygous recessive",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "genotype frequency",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "decreases",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-18.6-s97-2",
+  "page": "18.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 97,
+  "heading": "Calculating the Effect of Natural Selection on Gene Frequencies",
+  "source": "If you do so, you will find that although the frequency of the recessive genotype declines, the rate at which a is removed from the gene pool declines; that is, the process becomes less efficient at purging allele a.",
+  "claim": "Under continued selection against the recessive homozygote, the rate at which allele a is removed from the gene pool declines over generations.",
+  "kind": "effect",
+  "bin": "missing_construct",
+  "missing_construct": "rate change over time",
+  "entities": [
+   {
+    "text": "natural selection",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "recessive allele",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "gene pool",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "removal rate decreases",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-18.6-s98-1",
+  "page": "18.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 98,
+  "heading": "Calculating the Effect of Natural Selection on Gene Frequencies",
+  "source": "This is because when present in the heterozygote, a is protected from the effects of selection.",
+  "claim": "A recessive allele present in a heterozygote is protected from the effects of selection.",
+  "kind": "effect",
+  "bin": "missing_construct",
+  "missing_construct": "protection from",
+  "entities": [
+   {
+    "text": "recessive allele",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "heterozygote",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "natural selection",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "protected from",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-18.6-s98-2",
+  "page": "18.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 98,
+  "heading": "Calculating the Effect of Natural Selection on Gene Frequencies",
+  "source": "This is because when present in the heterozygote, a is protected from the effects of selection.",
+  "claim": "Protection of allele a in heterozygotes causes the declining rate of removal of a from the gene pool.",
+  "kind": "effect",
+  "bin": "missing_construct",
+  "missing_construct": "explains",
+  "entities": [
+   {
+    "text": "heterozygote",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "recessive allele",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "gene pool",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "causes",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ }
+]

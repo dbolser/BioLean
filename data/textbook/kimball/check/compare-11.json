@@ -1,0 +1,2704 @@
+{
+ "summary": {
+  "reference_claims": 30,
+  "stated_by_candidate": 28,
+  "candidate_claims": 27,
+  "candidate_faithful": 27,
+  "one_to_one_pairs": 27,
+  "same_kind": 19,
+  "same_bin": 23,
+  "sentences": 19,
+  "candidate_not_claim_records": 1,
+  "judge_cost_usd": 0.3201
+ },
+ "sentences": [
+  {
+   "page": "11.2",
+   "sentence": 1,
+   "source": "The polymerase chain reaction is a technique for quickly \"cloning\" a particular piece of DNA in the test tube (rather than in living cells like E. coli).",
+   "reference": [
+    {
+     "id": "kimball-11.2-s1-1",
+     "page": "11.2",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.02%3A_Polymerase_Chain_Reaction",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 1,
+     "heading": "",
+     "source": "The polymerase chain reaction is a technique for quickly \"cloning\" a particular piece of DNA in the test tube (rather than in living cells like E. coli).",
+     "claim": "The polymerase chain reaction is a technique for quickly cloning a particular piece of DNA in the test tube.",
+     "kind": "definitional",
+     "bin": "missing_construct",
+     "missing_construct": "is_a",
+     "entities": [
+      {
+       "text": "polymerase chain reaction",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "DNA",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "is_a",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1",
+     "cost_usd": 0.0721699
+    },
+    {
+     "id": "kimball-11.2-s1-2",
+     "page": "11.2",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.02%3A_Polymerase_Chain_Reaction",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 1,
+     "heading": "",
+     "source": "The polymerase chain reaction is a technique for quickly \"cloning\" a particular piece of DNA in the test tube (rather than in living cells like E. coli).",
+     "claim": "The polymerase chain reaction clones DNA in vitro rather than in living cells such as E. coli.",
+     "kind": "procedural",
+     "bin": "missing_construct",
+     "missing_construct": "located_in / contrast",
+     "entities": [
+      {
+       "text": "polymerase chain reaction",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "DNA",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "Escherichia coli",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "performed in",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "candidate": [
+    {
+     "id": "kimball-11.2-s1-1",
+     "page": "11.2",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.02%3A_Polymerase_Chain_Reaction",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 1,
+     "heading": "",
+     "source": "The polymerase chain reaction is a technique for quickly \"cloning\" a particular piece of DNA in the test tube (rather than in living cells like E. coli).",
+     "claim": "Polymerase chain reaction is a technique for quickly cloning a particular piece of DNA in a test tube.",
+     "kind": "definitional",
+     "bin": "missing_construct",
+     "missing_construct": "is_a",
+     "entities": [
+      {
+       "text": "polymerase chain reaction",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "DNA",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "is_a",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1",
+     "cost_usd": 0.0037508800000000003
+    },
+    {
+     "id": "kimball-11.2-s1-2",
+     "page": "11.2",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.02%3A_Polymerase_Chain_Reaction",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 1,
+     "heading": "",
+     "source": "The polymerase chain reaction is a technique for quickly \"cloning\" a particular piece of DNA in the test tube (rather than in living cells like E. coli).",
+     "claim": "Polymerase chain reaction clones DNA in a test tube rather than in living cells.",
+     "kind": "definitional",
+     "bin": "missing_construct",
+     "missing_construct": "is_a",
+     "entities": [
+      {
+       "text": "polymerase chain reaction",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "DNA",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "living cell",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "contrasts_with",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "judge": {
+    "reference": [
+     {
+      "id": "kimball-11.2-s1-1",
+      "stated_by": [
+       "kimball-11.2-s1-1"
+      ]
+     },
+     {
+      "id": "kimball-11.2-s1-2",
+      "stated_by": [
+       "kimball-11.2-s1-2"
+      ]
+     }
+    ],
+    "candidate": [
+     {
+      "id": "kimball-11.2-s1-1",
+      "faithful": true,
+      "reason": "Restates the sentence's main definition."
+     },
+     {
+      "id": "kimball-11.2-s1-2",
+      "faithful": true,
+      "reason": "The sentence says this directly in its parenthetical. It leaves out the E. coli example but adds nothing new."
+     }
+    ]
+   },
+   "judge_model": "claude-haiku-5-5,claude-opus-5-5",
+   "cost_usd": 0.0172971
+  },
+  {
+   "page": "11.2",
+   "sentence": 2,
+   "source": "Thanks to this procedure, one can make virtually unlimited copies of a single DNA molecule even though it is initially present in a mixture containing many different DNA molecules.",
+   "reference": [
+    {
+     "id": "kimball-11.2-s2-1",
+     "page": "11.2",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.02%3A_Polymerase_Chain_Reaction",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 2,
+     "heading": "",
+     "source": "Thanks to this procedure, one can make virtually unlimited copies of a single DNA molecule even though it is initially present in a mixture containing many different DNA molecules.",
+     "claim": "PCR can make virtually unlimited copies of a single DNA molecule.",
+     "kind": "quantitative",
+     "bin": "missing_construct",
+     "missing_construct": "capability",
+     "entities": [
+      {
+       "text": "polymerase chain reaction",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "DNA molecule",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "produces copies of",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-11.2-s2-2",
+     "page": "11.2",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.02%3A_Polymerase_Chain_Reaction",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 2,
+     "heading": "",
+     "source": "Thanks to this procedure, one can make virtually unlimited copies of a single DNA molecule even though it is initially present in a mixture containing many different DNA molecules.",
+     "claim": "PCR can copy a single DNA molecule even when it is initially present in a mixture containing many different DNA molecules.",
+     "kind": "procedural",
+     "bin": "missing_construct",
+     "missing_construct": "capability under condition",
+     "entities": [
+      {
+       "text": "polymerase chain reaction",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "DNA molecule",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "selectively amplifies",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "candidate": [
+    {
+     "id": "kimball-11.2-s2-1",
+     "page": "11.2",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.02%3A_Polymerase_Chain_Reaction",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 2,
+     "heading": "",
+     "source": "Thanks to this procedure, one can make virtually unlimited copies of a single DNA molecule even though it is initially present in a mixture containing many different DNA molecules.",
+     "claim": "Polymerase chain reaction can make virtually unlimited copies of a single DNA molecule from a mixture of many DNA molecules.",
+     "kind": "effect",
+     "bin": "missing_construct",
+     "missing_construct": "quantitative amplification",
+     "entities": [
+      {
+       "text": "polymerase chain reaction",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "DNA molecule",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "amplifies",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "judge": {
+    "reference": [
+     {
+      "id": "kimball-11.2-s2-1",
+      "stated_by": [
+       "kimball-11.2-s2-1"
+      ]
+     },
+     {
+      "id": "kimball-11.2-s2-2",
+      "stated_by": [
+       "kimball-11.2-s2-1"
+      ]
+     }
+    ],
+    "candidate": [
+     {
+      "id": "kimball-11.2-s2-1",
+      "faithful": true,
+      "reason": "The sentence says this procedure (PCR, from the context) can make virtually unlimited copies of a single DNA molecule even when it starts in a mixture of many different DNA molecules. The claim states this accurately."
+     }
+    ]
+   },
+   "judge_model": "claude-haiku-5-5,claude-opus-5-5",
+   "cost_usd": 0.0213284
+  },
+  {
+   "page": "11.2",
+   "sentence": 3,
+   "source": "To perform PCR, you must know at least a portion of the sequence of the DNA molecule that you wish to replicate.",
+   "reference": [
+    {
+     "id": "kimball-11.2-s3-1",
+     "page": "11.2",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.02%3A_Polymerase_Chain_Reaction",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 3,
+     "heading": "Procedure",
+     "source": "To perform PCR, you must know at least a portion of the sequence of the DNA molecule that you wish to replicate.",
+     "claim": "Performing PCR requires knowing at least a portion of the sequence of the DNA molecule to be replicated.",
+     "kind": "procedural",
+     "bin": "missing_construct",
+     "missing_construct": "necessity",
+     "entities": [
+      {
+       "text": "polymerase chain reaction",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "DNA sequence",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "requires",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "candidate": [
+    {
+     "id": "kimball-11.2-s3-1",
+     "page": "11.2",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.02%3A_Polymerase_Chain_Reaction",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 3,
+     "heading": "Procedure",
+     "source": "To perform PCR, you must know at least a portion of the sequence of the DNA molecule that you wish to replicate.",
+     "claim": "Performing polymerase chain reaction requires knowing at least a portion of the sequence of the target DNA molecule.",
+     "kind": "procedural",
+     "bin": "missing_construct",
+     "missing_construct": "necessity",
+     "entities": [
+      {
+       "text": "polymerase chain reaction",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "target DNA molecule",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "DNA sequence",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "requires",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "judge": {
+    "reference": [
+     {
+      "id": "kimball-11.2-s3-1",
+      "stated_by": [
+       "kimball-11.2-s3-1"
+      ]
+     }
+    ],
+    "candidate": [
+     {
+      "id": "kimball-11.2-s3-1",
+      "faithful": true,
+      "reason": "Restates the sentence: PCR requires knowing part of the sequence of the DNA to be replicated (the target)."
+     }
+    ]
+   },
+   "judge_model": "claude-haiku-5-5,claude-opus-5-5",
+   "cost_usd": 0.012312400000000001
+  },
+  {
+   "page": "11.2",
+   "sentence": 4,
+   "source": "You must then synthesize primers: short oligonucleotides (containing about two dozen nucleotides) that are precisely complementary to the sequence at the 3' end of each strand of the DNA you wish to amplify.",
+   "reference": [
+    {
+     "id": "kimball-11.2-s4-1",
+     "page": "11.2",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.02%3A_Polymerase_Chain_Reaction",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 4,
+     "heading": "Procedure",
+     "source": "You must then synthesize primers: short oligonucleotides (containing about two dozen nucleotides) that are precisely complementary to the sequence at the 3' end of each strand of the DNA you wish to amplify.",
+     "claim": "PCR requires synthesized primers.",
+     "kind": "procedural",
+     "bin": "missing_construct",
+     "missing_construct": "necessity",
+     "entities": [
+      {
+       "text": "polymerase chain reaction",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "primer",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "requires",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-11.2-s4-2",
+     "page": "11.2",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.02%3A_Polymerase_Chain_Reaction",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 4,
+     "heading": "Procedure",
+     "source": "You must then synthesize primers: short oligonucleotides (containing about two dozen nucleotides) that are precisely complementary to the sequence at the 3' end of each strand of the DNA you wish to amplify.",
+     "claim": "PCR primers are short oligonucleotides.",
+     "kind": "definitional",
+     "bin": "missing_construct",
+     "missing_construct": "is_a",
+     "entities": [
+      {
+       "text": "primer",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "oligonucleotide",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "is_a",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-11.2-s4-3",
+     "page": "11.2",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.02%3A_Polymerase_Chain_Reaction",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 4,
+     "heading": "Procedure",
+     "source": "You must then synthesize primers: short oligonucleotides (containing about two dozen nucleotides) that are precisely complementary to the sequence at the 3' end of each strand of the DNA you wish to amplify.",
+     "claim": "PCR primers contain about two dozen nucleotides.",
+     "kind": "quantitative",
+     "bin": "missing_construct",
+     "missing_construct": "size quantity",
+     "entities": [
+      {
+       "text": "primer",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "nucleotide",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "has_length",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-11.2-s4-4",
+     "page": "11.2",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.02%3A_Polymerase_Chain_Reaction",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 4,
+     "heading": "Procedure",
+     "source": "You must then synthesize primers: short oligonucleotides (containing about two dozen nucleotides) that are precisely complementary to the sequence at the 3' end of each strand of the DNA you wish to amplify.",
+     "claim": "PCR primers are precisely complementary to the sequence at the 3' end of each strand of the DNA to be amplified.",
+     "kind": "structural",
+     "bin": "missing_construct",
+     "missing_construct": "complementary_to",
+     "entities": [
+      {
+       "text": "primer",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "DNA strand",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "3' end",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "complementary to",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "candidate": [
+    {
+     "id": "kimball-11.2-s4-1",
+     "page": "11.2",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.02%3A_Polymerase_Chain_Reaction",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 4,
+     "heading": "Procedure",
+     "source": "You must then synthesize primers: short oligonucleotides (containing about two dozen nucleotides) that are precisely complementary to the sequence at the 3' end of each strand of the DNA you wish to amplify.",
+     "claim": "Primers must be synthesized for polymerase chain reaction.",
+     "kind": "procedural",
+     "bin": "missing_construct",
+     "missing_construct": "necessity",
+     "entities": [
+      {
+       "text": "primer",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "polymerase chain reaction",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "requires",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-11.2-s4-2",
+     "page": "11.2",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.02%3A_Polymerase_Chain_Reaction",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 4,
+     "heading": "Procedure",
+     "source": "You must then synthesize primers: short oligonucleotides (containing about two dozen nucleotides) that are precisely complementary to the sequence at the 3' end of each strand of the DNA you wish to amplify.",
+     "claim": "A primer is a short oligonucleotide.",
+     "kind": "definitional",
+     "bin": "missing_construct",
+     "missing_construct": "is_a",
+     "entities": [
+      {
+       "text": "primer",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "oligonucleotide",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "is_a",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-11.2-s4-3",
+     "page": "11.2",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.02%3A_Polymerase_Chain_Reaction",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 4,
+     "heading": "Procedure",
+     "source": "You must then synthesize primers: short oligonucleotides (containing about two dozen nucleotides) that are precisely complementary to the sequence at the 3' end of each strand of the DNA you wish to amplify.",
+     "claim": "Primers contain about two dozen nucleotides.",
+     "kind": "quantitative",
+     "bin": "missing_construct",
+     "missing_construct": "quantitative value",
+     "entities": [
+      {
+       "text": "primer",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "nucleotide",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "has_length",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-11.2-s4-4",
+     "page": "11.2",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.02%3A_Polymerase_Chain_Reaction",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 4,
+     "heading": "Procedure",
+     "source": "You must then synthesize primers: short oligonucleotides (containing about two dozen nucleotides) that are precisely complementary to the sequence at the 3' end of each strand of the DNA you wish to amplify.",
+     "claim": "Primers are precisely complementary to the sequence at the 3' end of each strand of the DNA to be amplified.",
+     "kind": "structural",
+     "bin": "missing_construct",
+     "missing_construct": "complementarity relation",
+     "entities": [
+      {
+       "text": "primer",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "DNA strand",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "3' end",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "complementary_to",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "judge": {
+    "reference": [
+     {
+      "id": "kimball-11.2-s4-1",
+      "stated_by": [
+       "kimball-11.2-s4-1"
+      ]
+     },
+     {
+      "id": "kimball-11.2-s4-2",
+      "stated_by": [
+       "kimball-11.2-s4-2"
+      ]
+     },
+     {
+      "id": "kimball-11.2-s4-3",
+      "stated_by": [
+       "kimball-11.2-s4-3"
+      ]
+     },
+     {
+      "id": "kimball-11.2-s4-4",
+      "stated_by": [
+       "kimball-11.2-s4-4"
+      ]
+     }
+    ],
+    "candidate": [
+     {
+      "id": "kimball-11.2-s4-1",
+      "faithful": true,
+      "reason": "The sentence says primers must be synthesized for PCR."
+     },
+     {
+      "id": "kimball-11.2-s4-2",
+      "faithful": true,
+      "reason": "The sentence calls primers short oligonucleotides."
+     },
+     {
+      "id": "kimball-11.2-s4-3",
+      "faithful": true,
+      "reason": "The sentence gives the size as about two dozen nucleotides."
+     },
+     {
+      "id": "kimball-11.2-s4-4",
+      "faithful": true,
+      "reason": "This repeats the sentence's statement about where primers are complementary."
+     }
+    ]
+   },
+   "judge_model": "claude-haiku-5-5,claude-opus-5-5",
+   "cost_usd": 0.0202484
+  },
+  {
+   "page": "11.2",
+   "sentence": 5,
+   "source": "The DNA sample is heated to separate its strands and mixed with the primers.",
+   "reference": [
+    {
+     "id": "kimball-11.2-s5-1",
+     "page": "11.2",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.02%3A_Polymerase_Chain_Reaction",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 5,
+     "heading": "Procedure",
+     "source": "The DNA sample is heated to separate its strands and mixed with the primers.",
+     "claim": "In PCR, the DNA sample is heated to separate its strands.",
+     "kind": "process_description",
+     "bin": "missing_construct",
+     "missing_construct": "process step",
+     "entities": [
+      {
+       "text": "DNA",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "DNA strand",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "heat",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "separates",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-11.2-s5-2",
+     "page": "11.2",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.02%3A_Polymerase_Chain_Reaction",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 5,
+     "heading": "Procedure",
+     "source": "The DNA sample is heated to separate its strands and mixed with the primers.",
+     "claim": "In PCR, the heated DNA sample is mixed with the primers.",
+     "kind": "process_description",
+     "bin": "missing_construct",
+     "missing_construct": "process step",
+     "entities": [
+      {
+       "text": "DNA",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "primer",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "mixed with",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "candidate": [
+    {
+     "id": "kimball-11.2-s5-1",
+     "page": "11.2",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.02%3A_Polymerase_Chain_Reaction",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 5,
+     "heading": "Procedure",
+     "source": "The DNA sample is heated to separate its strands and mixed with the primers.",
+     "claim": "Heating DNA separates its strands.",
+     "kind": "process_description",
+     "bin": "missing_construct",
+     "missing_construct": "process step",
+     "entities": [
+      {
+       "text": "DNA",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "DNA strand",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "separates",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-11.2-s5-2",
+     "page": "11.2",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.02%3A_Polymerase_Chain_Reaction",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 5,
+     "heading": "Procedure",
+     "source": "The DNA sample is heated to separate its strands and mixed with the primers.",
+     "claim": "The DNA sample is mixed with the primers.",
+     "kind": "process_description",
+     "bin": "missing_construct",
+     "missing_construct": "process step",
+     "entities": [
+      {
+       "text": "DNA sample",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "primer",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "mixed_with",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "judge": {
+    "reference": [
+     {
+      "id": "kimball-11.2-s5-1",
+      "stated_by": [
+       "kimball-11.2-s5-1"
+      ]
+     },
+     {
+      "id": "kimball-11.2-s5-2",
+      "stated_by": [
+       "kimball-11.2-s5-2"
+      ]
+     }
+    ],
+    "candidate": [
+     {
+      "id": "kimball-11.2-s5-1",
+      "faithful": true,
+      "reason": "The sentence says the sample is heated to separate its strands, which directly implies that heating separates DNA strands."
+     },
+     {
+      "id": "kimball-11.2-s5-2",
+      "faithful": true,
+      "reason": "The sentence directly states this."
+     }
+    ]
+   },
+   "judge_model": "claude-haiku-5-5,claude-opus-5-5",
+   "cost_usd": 0.019570799999999996
+  },
+  {
+   "page": "11.2",
+   "sentence": 6,
+   "source": "If the primers find their complementary sequences in the DNA, they bind to them; synthesis begins (as always 5' -> 3') using the original strand as the template.",
+   "reference": [
+    {
+     "id": "kimball-11.2-s6-1",
+     "page": "11.2",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.02%3A_Polymerase_Chain_Reaction",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 6,
+     "heading": "Procedure",
+     "source": "If the primers find their complementary sequences in the DNA, they bind to them; synthesis begins (as always 5' -> 3') using the original strand as the template.",
+     "claim": "PCR primers bind to their complementary sequences in the DNA.",
+     "kind": "process_description",
+     "bin": "missing_construct",
+     "missing_construct": "binds_to",
+     "entities": [
+      {
+       "text": "primer",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "DNA",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "binds to",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-11.2-s6-2",
+     "page": "11.2",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.02%3A_Polymerase_Chain_Reaction",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 6,
+     "heading": "Procedure",
+     "source": "If the primers find their complementary sequences in the DNA, they bind to them; synthesis begins (as always 5' -> 3') using the original strand as the template.",
+     "claim": "After primer binding, DNA synthesis begins using the original strand as the template.",
+     "kind": "process_description",
+     "bin": "missing_construct",
+     "missing_construct": "sequence / template_of",
+     "entities": [
+      {
+       "text": "primer",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "DNA synthesis",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "template strand",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "uses as template",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-11.2-s6-3",
+     "page": "11.2",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.02%3A_Polymerase_Chain_Reaction",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 6,
+     "heading": "Procedure",
+     "source": "If the primers find their complementary sequences in the DNA, they bind to them; synthesis begins (as always 5' -> 3') using the original strand as the template.",
+     "claim": "DNA synthesis always proceeds in the 5' to 3' direction.",
+     "kind": "structural",
+     "bin": "missing_construct",
+     "missing_construct": "directionality",
+     "entities": [
+      {
+       "text": "DNA synthesis",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "proceeds in direction",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "candidate": [
+    {
+     "id": "kimball-11.2-s6-1",
+     "page": "11.2",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.02%3A_Polymerase_Chain_Reaction",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 6,
+     "heading": "Procedure",
+     "source": "If the primers find their complementary sequences in the DNA, they bind to them; synthesis begins (as always 5' -> 3') using the original strand as the template.",
+     "claim": "If a primer finds its complementary sequence in the DNA, the primer binds to it.",
+     "kind": "process_description",
+     "bin": "missing_construct",
+     "missing_construct": "conditional",
+     "entities": [
+      {
+       "text": "primer",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "DNA",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "binds",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-11.2-s6-2",
+     "page": "11.2",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.02%3A_Polymerase_Chain_Reaction",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 6,
+     "heading": "Procedure",
+     "source": "If the primers find their complementary sequences in the DNA, they bind to them; synthesis begins (as always 5' -> 3') using the original strand as the template.",
+     "claim": "DNA synthesis begins at a bound primer and proceeds 5' to 3' using the original strand as template.",
+     "kind": "process_description",
+     "bin": "missing_construct",
+     "missing_construct": "sequence",
+     "entities": [
+      {
+       "text": "DNA synthesis",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "primer",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "original strand",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "DNA template",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "uses_template",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "judge": {
+    "reference": [
+     {
+      "id": "kimball-11.2-s6-1",
+      "stated_by": [
+       "kimball-11.2-s6-1"
+      ]
+     },
+     {
+      "id": "kimball-11.2-s6-2",
+      "stated_by": [
+       "kimball-11.2-s6-2"
+      ]
+     },
+     {
+      "id": "kimball-11.2-s6-3",
+      "stated_by": []
+     }
+    ],
+    "candidate": [
+     {
+      "id": "kimball-11.2-s6-1",
+      "faithful": true,
+      "reason": "Restates the sentence's conditional clause about binding."
+     },
+     {
+      "id": "kimball-11.2-s6-2",
+      "faithful": true,
+      "reason": "Synthesis begins 5' to 3' using the original strand as template; starting at the bound primer follows from the sentence."
+     }
+    ]
+   },
+   "judge_model": "claude-haiku-5-5,claude-opus-5-5",
+   "cost_usd": 0.0277976
+  },
+  {
+   "page": "11.2",
+   "sentence": 7,
+   "source": "The reaction mixture must contain all four deoxynucleotide triphosphates (dATP, dCTP, dGTP, dTTP), and a DNA polymerase.",
+   "reference": [
+    {
+     "id": "kimball-11.2-s7-1",
+     "page": "11.2",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.02%3A_Polymerase_Chain_Reaction",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 7,
+     "heading": "Procedure",
+     "source": "The reaction mixture must contain all four deoxynucleotide triphosphates (dATP, dCTP, dGTP, dTTP), and a DNA polymerase.",
+     "claim": "The PCR reaction mixture must contain all four deoxynucleotide triphosphates: dATP, dCTP, dGTP and dTTP.",
+     "kind": "procedural",
+     "bin": "missing_construct",
+     "missing_construct": "necessity",
+     "entities": [
+      {
+       "text": "polymerase chain reaction",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "dATP",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "dCTP",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "dGTP",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "dTTP",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "requires",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-11.2-s7-2",
+     "page": "11.2",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.02%3A_Polymerase_Chain_Reaction",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 7,
+     "heading": "Procedure",
+     "source": "The reaction mixture must contain all four deoxynucleotide triphosphates (dATP, dCTP, dGTP, dTTP), and a DNA polymerase.",
+     "claim": "The PCR reaction mixture must contain a DNA polymerase.",
+     "kind": "procedural",
+     "bin": "missing_construct",
+     "missing_construct": "necessity",
+     "entities": [
+      {
+       "text": "polymerase chain reaction",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "DNA polymerase",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "requires",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "candidate": [
+    {
+     "id": "kimball-11.2-s7-1",
+     "page": "11.2",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.02%3A_Polymerase_Chain_Reaction",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 7,
+     "heading": "Procedure",
+     "source": "The reaction mixture must contain all four deoxynucleotide triphosphates (dATP, dCTP, dGTP, dTTP), and a DNA polymerase.",
+     "claim": "The polymerase chain reaction mixture must contain all four deoxynucleotide triphosphates (dATP, dCTP, dGTP, dTTP).",
+     "kind": "procedural",
+     "bin": "missing_construct",
+     "missing_construct": "necessity",
+     "entities": [
+      {
+       "text": "polymerase chain reaction mixture",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "deoxynucleotide triphosphate",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "dATP",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "dCTP",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "dGTP",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "dTTP",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "requires",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-11.2-s7-2",
+     "page": "11.2",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.02%3A_Polymerase_Chain_Reaction",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 7,
+     "heading": "Procedure",
+     "source": "The reaction mixture must contain all four deoxynucleotide triphosphates (dATP, dCTP, dGTP, dTTP), and a DNA polymerase.",
+     "claim": "The polymerase chain reaction mixture must contain a DNA polymerase.",
+     "kind": "procedural",
+     "bin": "missing_construct",
+     "missing_construct": "necessity",
+     "entities": [
+      {
+       "text": "polymerase chain reaction mixture",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "DNA polymerase",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "requires",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "judge": {
+    "reference": [
+     {
+      "id": "kimball-11.2-s7-1",
+      "stated_by": [
+       "kimball-11.2-s7-1"
+      ]
+     },
+     {
+      "id": "kimball-11.2-s7-2",
+      "stated_by": [
+       "kimball-11.2-s7-2"
+      ]
+     }
+    ],
+    "candidate": [
+     {
+      "id": "kimball-11.2-s7-1",
+      "faithful": true,
+      "reason": "The sentence says this directly, and the earlier context about primers and strand separation shows the mixture is a PCR mixture."
+     },
+     {
+      "id": "kimball-11.2-s7-2",
+      "faithful": true,
+      "reason": "The sentence says directly that the reaction mixture must contain a DNA polymerase."
+     }
+    ]
+   },
+   "judge_model": "claude-haiku-5-5,claude-opus-5-5",
+   "cost_usd": 0.0165364
+  },
+  {
+   "page": "11.2",
+   "sentence": 8,
+   "source": "It helps to use a DNA polymerase that is not denatured by the high temperature needed to separate the DNA strands.",
+   "reference": [
+    {
+     "id": "kimball-11.2-s8-1",
+     "page": "11.2",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.02%3A_Polymerase_Chain_Reaction",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 8,
+     "heading": "Procedure",
+     "source": "It helps to use a DNA polymerase that is not denatured by the high temperature needed to separate the DNA strands.",
+     "claim": "It helps PCR to use a DNA polymerase that is not denatured by the high temperature needed to separate the DNA strands.",
+     "kind": "procedural",
+     "bin": "missing_construct",
+     "missing_construct": "property preference",
+     "entities": [
+      {
+       "text": "DNA polymerase",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "polymerase chain reaction",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "high temperature",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "benefits from",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-11.2-s8-2",
+     "page": "11.2",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.02%3A_Polymerase_Chain_Reaction",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 8,
+     "heading": "Procedure",
+     "source": "It helps to use a DNA polymerase that is not denatured by the high temperature needed to separate the DNA strands.",
+     "claim": "High temperature is needed to separate DNA strands.",
+     "kind": "effect",
+     "bin": "missing_construct",
+     "missing_construct": "necessity",
+     "entities": [
+      {
+       "text": "high temperature",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "DNA strand",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "separates",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "candidate": [
+    {
+     "id": "kimball-11.2-s8-1",
+     "page": "11.2",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.02%3A_Polymerase_Chain_Reaction",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 8,
+     "heading": "Procedure",
+     "source": "It helps to use a DNA polymerase that is not denatured by the high temperature needed to separate the DNA strands.",
+     "claim": "It helps to use a DNA polymerase that is not denatured by the high temperature needed to separate DNA strands.",
+     "kind": "procedural",
+     "bin": "missing_construct",
+     "missing_construct": "necessity",
+     "entities": [
+      {
+       "text": "DNA polymerase",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "DNA strand",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "preferred_property",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "judge": {
+    "reference": [
+     {
+      "id": "kimball-11.2-s8-1",
+      "stated_by": [
+       "kimball-11.2-s8-1"
+      ]
+     },
+     {
+      "id": "kimball-11.2-s8-2",
+      "stated_by": [
+       "kimball-11.2-s8-1"
+      ]
+     }
+    ],
+    "candidate": [
+     {
+      "id": "kimball-11.2-s8-1",
+      "faithful": true,
+      "reason": "Closely paraphrases the sentence."
+     }
+    ]
+   },
+   "judge_model": "claude-haiku-5-5,claude-opus-5-5",
+   "cost_usd": 0.0211684
+  },
+  {
+   "page": "11.2",
+   "sentence": 9,
+   "source": "Polymerization continues until each newly-synthesized strand has proceeded far enough to contain the site recognized by the other primer.",
+   "reference": [
+    {
+     "id": "kimball-11.2-s9-1",
+     "page": "11.2",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.02%3A_Polymerase_Chain_Reaction",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 9,
+     "heading": "Procedure",
+     "source": "Polymerization continues until each newly-synthesized strand has proceeded far enough to contain the site recognized by the other primer.",
+     "claim": "In PCR, polymerization continues until each newly synthesized strand contains the site recognized by the other primer.",
+     "kind": "process_description",
+     "bin": "missing_construct",
+     "missing_construct": "termination condition",
+     "entities": [
+      {
+       "text": "polymerization",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "DNA strand",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "primer",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "continues until",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "candidate": [
+    {
+     "id": "kimball-11.2-s9-1",
+     "page": "11.2",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.02%3A_Polymerase_Chain_Reaction",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 9,
+     "heading": "Procedure",
+     "source": "Polymerization continues until each newly-synthesized strand has proceeded far enough to contain the site recognized by the other primer.",
+     "claim": "Polymerization continues until each newly synthesized strand contains the site recognized by the other primer.",
+     "kind": "process_description",
+     "bin": "missing_construct",
+     "missing_construct": "sequence",
+     "entities": [
+      {
+       "text": "newly synthesized strand",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "primer",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "recognition site",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "continues_until",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "judge": {
+    "reference": [
+     {
+      "id": "kimball-11.2-s9-1",
+      "stated_by": [
+       "kimball-11.2-s9-1"
+      ]
+     }
+    ],
+    "candidate": [
+     {
+      "id": "kimball-11.2-s9-1",
+      "faithful": true,
+      "reason": "It restates the sentence: polymerization continues until each new strand contains the site recognized by the other primer."
+     }
+    ]
+   },
+   "judge_model": "claude-haiku-5-5,claude-opus-5-5",
+   "cost_usd": 0.0147697
+  },
+  {
+   "page": "11.2",
+   "sentence": 10,
+   "source": "Now you have two DNA molecules identical to the original molecule.",
+   "reference": [
+    {
+     "id": "kimball-11.2-s10-1",
+     "page": "11.2",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.02%3A_Polymerase_Chain_Reaction",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 10,
+     "heading": "Procedure",
+     "source": "Now you have two DNA molecules identical to the original molecule.",
+     "claim": "One PCR cycle produces two DNA molecules identical to the original molecule.",
+     "kind": "quantitative",
+     "bin": "missing_construct",
+     "missing_construct": "count / produces",
+     "entities": [
+      {
+       "text": "polymerase chain reaction",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "DNA molecule",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "produces",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "candidate": [
+    {
+     "id": "kimball-11.2-s10-1",
+     "page": "11.2",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.02%3A_Polymerase_Chain_Reaction",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 10,
+     "heading": "Procedure",
+     "source": "Now you have two DNA molecules identical to the original molecule.",
+     "claim": "One cycle yields two DNA molecules identical to the original molecule.",
+     "kind": "process_description",
+     "bin": "missing_construct",
+     "missing_construct": "quantitative ratio",
+     "entities": [
+      {
+       "text": "DNA molecule",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "produces",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "judge": {
+    "reference": [
+     {
+      "id": "kimball-11.2-s10-1",
+      "stated_by": [
+       "kimball-11.2-s10-1"
+      ]
+     }
+    ],
+    "candidate": [
+     {
+      "id": "kimball-11.2-s10-1",
+      "faithful": true,
+      "reason": "The procedure context covers one cycle (denaturing, then polymerization), and that cycle gives two molecules identical to the original."
+     }
+    ]
+   },
+   "judge_model": "claude-haiku-5-5,claude-opus-5-5",
+   "cost_usd": 0.0127375
+  },
+  {
+   "page": "11.2",
+   "sentence": 11,
+   "source": "You take these two molecules, heat them to separate their strands, and repeat the process.",
+   "reference": [
+    {
+     "id": "kimball-11.2-s11-1",
+     "page": "11.2",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.02%3A_Polymerase_Chain_Reaction",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 11,
+     "heading": "Procedure",
+     "source": "You take these two molecules, heat them to separate their strands, and repeat the process.",
+     "claim": "In PCR, the two product molecules are heated to separate their strands and the process is repeated.",
+     "kind": "process_description",
+     "bin": "missing_construct",
+     "missing_construct": "sequence / iteration",
+     "entities": [
+      {
+       "text": "DNA molecule",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "DNA strand",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "repeated",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "candidate": [
+    {
+     "id": "kimball-11.2-s11-1",
+     "page": "11.2",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.02%3A_Polymerase_Chain_Reaction",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 11,
+     "heading": "Procedure",
+     "source": "You take these two molecules, heat them to separate their strands, and repeat the process.",
+     "claim": "The two product DNA molecules are heated to separate their strands and the process is repeated.",
+     "kind": "process_description",
+     "bin": "missing_construct",
+     "missing_construct": "cycle",
+     "entities": [
+      {
+       "text": "DNA molecule",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "DNA strand",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "repeats",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "judge": {
+    "reference": [
+     {
+      "id": "kimball-11.2-s11-1",
+      "stated_by": [
+       "kimball-11.2-s11-1"
+      ]
+     }
+    ],
+    "candidate": [
+     {
+      "id": "kimball-11.2-s11-1",
+      "faithful": true,
+      "reason": "Restates the sentence: the two molecules are heated to separate their strands, then the process is repeated."
+     }
+    ]
+   },
+   "judge_model": "claude-haiku-5-5,claude-opus-5-5",
+   "cost_usd": 0.012532999999999999
+  },
+  {
+   "page": "11.2",
+   "sentence": 12,
+   "source": "Each cycle doubles the number of DNA molecules.",
+   "reference": [
+    {
+     "id": "kimball-11.2-s12-1",
+     "page": "11.2",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.02%3A_Polymerase_Chain_Reaction",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 12,
+     "heading": "Procedure",
+     "source": "Each cycle doubles the number of DNA molecules.",
+     "claim": "Each PCR cycle doubles the number of DNA molecules.",
+     "kind": "quantitative",
+     "bin": "missing_construct",
+     "missing_construct": "ratio",
+     "entities": [
+      {
+       "text": "PCR cycle",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "DNA molecule",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "doubles",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "candidate": [
+    {
+     "id": "kimball-11.2-s12-1",
+     "page": "11.2",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.02%3A_Polymerase_Chain_Reaction",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 12,
+     "heading": "Procedure",
+     "source": "Each cycle doubles the number of DNA molecules.",
+     "claim": "Each polymerase chain reaction cycle doubles the number of DNA molecules.",
+     "kind": "quantitative",
+     "bin": "missing_construct",
+     "missing_construct": "quantitative ratio",
+     "entities": [
+      {
+       "text": "polymerase chain reaction",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "DNA molecule",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "doubles",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "judge": {
+    "reference": [
+     {
+      "id": "kimball-11.2-s12-1",
+      "stated_by": [
+       "kimball-11.2-s12-1"
+      ]
+     }
+    ],
+    "candidate": [
+     {
+      "id": "kimball-11.2-s12-1",
+      "faithful": true,
+      "reason": "The sentence says each cycle doubles the number of DNA molecules. Calling the procedure PCR comes from the context: heating to separate strands and repeating the cycle."
+     }
+    ]
+   },
+   "judge_model": "claude-haiku-5-5,claude-opus-5-5",
+   "cost_usd": 0.0133062
+  },
+  {
+   "page": "11.2",
+   "sentence": 13,
+   "source": "Using automated equipment, each cycle of replication can be completed in less than 5 minutes.",
+   "reference": [
+    {
+     "id": "kimball-11.2-s13-1",
+     "page": "11.2",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.02%3A_Polymerase_Chain_Reaction",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 13,
+     "heading": "Procedure",
+     "source": "Using automated equipment, each cycle of replication can be completed in less than 5 minutes.",
+     "claim": "Using automated equipment, each PCR cycle can be completed in less than 5 minutes.",
+     "kind": "quantitative",
+     "bin": "missing_construct",
+     "missing_construct": "duration",
+     "entities": [
+      {
+       "text": "PCR cycle",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "has_duration",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "candidate": [
+    {
+     "id": "kimball-11.2-s13-1",
+     "page": "11.2",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.02%3A_Polymerase_Chain_Reaction",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 13,
+     "heading": "Procedure",
+     "source": "Using automated equipment, each cycle of replication can be completed in less than 5 minutes.",
+     "claim": "With automated equipment, each polymerase chain reaction cycle can be completed in less than 5 minutes.",
+     "kind": "quantitative",
+     "bin": "missing_construct",
+     "missing_construct": "quantitative bound",
+     "entities": [
+      {
+       "text": "polymerase chain reaction cycle",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "automated equipment",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "duration_less_than",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "judge": {
+    "reference": [
+     {
+      "id": "kimball-11.2-s13-1",
+      "stated_by": [
+       "kimball-11.2-s13-1"
+      ]
+     }
+    ],
+    "candidate": [
+     {
+      "id": "kimball-11.2-s13-1",
+      "faithful": true,
+      "reason": "The candidate says the same thing as the sentence: with automated equipment, each cycle takes under 5 minutes. The context identifies the replication cycle as PCR."
+     }
+    ]
+   },
+   "judge_model": "claude-haiku-5-5,claude-opus-5-5",
+   "cost_usd": 0.013045099999999999
+  },
+  {
+   "page": "11.2",
+   "sentence": 14,
+   "source": "After 30 cycles, what began as a single molecule of DNA has been amplified into more than a billion copies (\\(2^{30} = 1.02 \\times 10^9\\)).",
+   "reference": [
+    {
+     "id": "kimball-11.2-s14-1",
+     "page": "11.2",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.02%3A_Polymerase_Chain_Reaction",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 14,
+     "heading": "Procedure",
+     "source": "After 30 cycles, what began as a single molecule of DNA has been amplified into more than a billion copies (\\(2^{30} = 1.02 \\times 10^9\\)).",
+     "claim": "After 30 PCR cycles, a single DNA molecule is amplified into more than a billion copies (2^30 = 1.02 x 10^9).",
+     "kind": "quantitative",
+     "bin": "missing_construct",
+     "missing_construct": "exponential quantity",
+     "entities": [
+      {
+       "text": "PCR cycle",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "DNA molecule",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "amplifies to",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "candidate": [
+    {
+     "id": "kimball-11.2-s14-1",
+     "page": "11.2",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.02%3A_Polymerase_Chain_Reaction",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 14,
+     "heading": "Procedure",
+     "source": "After 30 cycles, what began as a single molecule of DNA has been amplified into more than a billion copies (\\(2^{30} = 1.02 \\times 10^9\\)).",
+     "claim": "After 30 polymerase chain reaction cycles, a single DNA molecule is amplified into more than a billion copies.",
+     "kind": "quantitative",
+     "bin": "missing_construct",
+     "missing_construct": "quantitative value",
+     "entities": [
+      {
+       "text": "polymerase chain reaction",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "DNA molecule",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "amplifies_to",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-11.2-s14-2",
+     "page": "11.2",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.02%3A_Polymerase_Chain_Reaction",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 14,
+     "heading": "Procedure",
+     "source": "After 30 cycles, what began as a single molecule of DNA has been amplified into more than a billion copies (\\(2^{30} = 1.02 \\times 10^9\\)).",
+     "claim": "2^30 equals 1.02 × 10^9.",
+     "kind": "quantitative",
+     "bin": "missing_construct",
+     "missing_construct": "quantitative value",
+     "entities": [
+      {
+       "text": "doubling cycles",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "equals",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "judge": {
+    "reference": [
+     {
+      "id": "kimball-11.2-s14-1",
+      "stated_by": [
+       "kimball-11.2-s14-1",
+       "kimball-11.2-s14-2"
+      ]
+     }
+    ],
+    "candidate": [
+     {
+      "id": "kimball-11.2-s14-1",
+      "faithful": true,
+      "reason": "Matches the sentence's main claim. The earlier sentences about doubling cycles on automated equipment show the procedure is PCR."
+     },
+     {
+      "id": "kimball-11.2-s14-2",
+      "faithful": true,
+      "reason": "Repeats the bracketed equation from the sentence exactly."
+     }
+    ]
+   },
+   "judge_model": "claude-haiku-5-5,claude-opus-5-5",
+   "cost_usd": 0.0213437
+  },
+  {
+   "page": "11.2",
+   "sentence": 15,
+   "source": "With PCR, it is routinely possible to amplify enough DNA from a single hair follicle for DNA typing.",
+   "reference": [
+    {
+     "id": "kimball-11.2-s15-1",
+     "page": "11.2",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.02%3A_Polymerase_Chain_Reaction",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 15,
+     "heading": "Procedure",
+     "source": "With PCR, it is routinely possible to amplify enough DNA from a single hair follicle for DNA typing.",
+     "claim": "With PCR, it is routinely possible to amplify enough DNA from a single hair follicle for DNA typing.",
+     "kind": "procedural",
+     "bin": "missing_construct",
+     "missing_construct": "capability",
+     "entities": [
+      {
+       "text": "polymerase chain reaction",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "hair follicle",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "DNA typing",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "enables",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "candidate": [
+    {
+     "id": "kimball-11.2-s15-1",
+     "page": "11.2",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.02%3A_Polymerase_Chain_Reaction",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 15,
+     "heading": "Procedure",
+     "source": "With PCR, it is routinely possible to amplify enough DNA from a single hair follicle for DNA typing.",
+     "claim": "Polymerase chain reaction routinely amplifies enough DNA from a single hair follicle for DNA typing.",
+     "kind": "effect",
+     "bin": "with_context",
+     "missing_construct": null,
+     "entities": [
+      {
+       "text": "polymerase chain reaction",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "DNA",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "hair follicle",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "DNA typing",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "amplifies",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "judge": {
+    "reference": [
+     {
+      "id": "kimball-11.2-s15-1",
+      "stated_by": [
+       "kimball-11.2-s15-1"
+      ]
+     }
+    ],
+    "candidate": [
+     {
+      "id": "kimball-11.2-s15-1",
+      "faithful": true,
+      "reason": "Restates the sentence: PCR (written out in full) routinely lets you amplify enough DNA from one hair follicle for DNA typing. 'Routinely amplifies' is a close paraphrase of 'routinely possible to amplify'."
+     }
+    ]
+   },
+   "judge_model": "claude-haiku-5-5,claude-opus-5-5",
+   "cost_usd": 0.021423499999999998
+  },
+  {
+   "page": "11.2",
+   "sentence": 16,
+   "source": "Some workers have successfully amplified DNA from a single sperm cell.",
+   "reference": [
+    {
+     "id": "kimball-11.2-s16-1",
+     "page": "11.2",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.02%3A_Polymerase_Chain_Reaction",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 16,
+     "heading": "Procedure",
+     "source": "Some workers have successfully amplified DNA from a single sperm cell.",
+     "claim": "DNA has been successfully amplified from a single sperm cell.",
+     "kind": "procedural",
+     "bin": "missing_construct",
+     "missing_construct": "capability",
+     "entities": [
+      {
+       "text": "polymerase chain reaction",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "sperm cell",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "DNA",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "amplifies from",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "candidate": [
+    {
+     "id": "kimball-11.2-s16-1",
+     "page": "11.2",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.02%3A_Polymerase_Chain_Reaction",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 16,
+     "heading": "Procedure",
+     "source": "Some workers have successfully amplified DNA from a single sperm cell.",
+     "claim": "Some workers have amplified DNA from a single sperm cell using polymerase chain reaction.",
+     "kind": "effect",
+     "bin": "with_context",
+     "missing_construct": null,
+     "entities": [
+      {
+       "text": "DNA",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "sperm cell",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "polymerase chain reaction",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "amplifies",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "judge": {
+    "reference": [
+     {
+      "id": "kimball-11.2-s16-1",
+      "stated_by": [
+       "kimball-11.2-s16-1"
+      ]
+     }
+    ],
+    "candidate": [
+     {
+      "id": "kimball-11.2-s16-1",
+      "faithful": true,
+      "reason": "The sentence says some workers amplified DNA from a single sperm cell. 'Using PCR' is directly implied, because the sentences before it are about PCR amplification."
+     }
+    ]
+   },
+   "judge_model": "claude-haiku-5-5,claude-opus-5-5",
+   "cost_usd": 0.013983100000000002
+  },
+  {
+   "page": "11.2",
+   "sentence": 17,
+   "source": "The PCR technique has even made it possible to analyze DNA from microscope slides of tissue preserved years before.",
+   "reference": [
+    {
+     "id": "kimball-11.2-s17-1",
+     "page": "11.2",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.02%3A_Polymerase_Chain_Reaction",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 17,
+     "heading": "Procedure",
+     "source": "The PCR technique has even made it possible to analyze DNA from microscope slides of tissue preserved years before.",
+     "claim": "PCR has made it possible to analyze DNA from microscope slides of tissue preserved years before.",
+     "kind": "procedural",
+     "bin": "missing_construct",
+     "missing_construct": "capability",
+     "entities": [
+      {
+       "text": "polymerase chain reaction",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "preserved tissue",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "DNA",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "enables analysis of",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "candidate": [
+    {
+     "id": "kimball-11.2-s17-1",
+     "page": "11.2",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.02%3A_Polymerase_Chain_Reaction",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 17,
+     "heading": "Procedure",
+     "source": "The PCR technique has even made it possible to analyze DNA from microscope slides of tissue preserved years before.",
+     "claim": "Polymerase chain reaction makes it possible to analyze DNA from microscope slides of tissue preserved for years.",
+     "kind": "effect",
+     "bin": "with_context",
+     "missing_construct": null,
+     "entities": [
+      {
+       "text": "polymerase chain reaction",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "DNA",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "tissue",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "microscope slide",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "enables_analysis_of",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "judge": {
+    "reference": [
+     {
+      "id": "kimball-11.2-s17-1",
+      "stated_by": [
+       "kimball-11.2-s17-1"
+      ]
+     }
+    ],
+    "candidate": [
+     {
+      "id": "kimball-11.2-s17-1",
+      "faithful": true,
+      "reason": "It restates the sentence: PCR makes it possible to analyze DNA from microscope slides of tissue preserved years earlier. The wording differs, but it means the same thing."
+     }
+    ]
+   },
+   "judge_model": "claude-haiku-5-5,claude-opus-5-5",
+   "cost_usd": 0.0138284
+  },
+  {
+   "page": "11.2",
+   "sentence": 18,
+   "source": "However, the great sensitivity of PCR makes contamination by extraneous DNA a constant problem.",
+   "reference": [
+    {
+     "id": "kimball-11.2-s18-1",
+     "page": "11.2",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.02%3A_Polymerase_Chain_Reaction",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 18,
+     "heading": "Procedure",
+     "source": "However, the great sensitivity of PCR makes contamination by extraneous DNA a constant problem.",
+     "claim": "The great sensitivity of PCR makes contamination by extraneous DNA a constant problem.",
+     "kind": "effect",
+     "bin": "missing_construct",
+     "missing_construct": "causes problem",
+     "entities": [
+      {
+       "text": "polymerase chain reaction",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "extraneous DNA",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "contamination",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "makes problematic",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "candidate": [
+    {
+     "id": "kimball-11.2-s18-1",
+     "page": "11.2",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.02%3A_Polymerase_Chain_Reaction",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 18,
+     "heading": "Procedure",
+     "source": "However, the great sensitivity of PCR makes contamination by extraneous DNA a constant problem.",
+     "claim": "The high sensitivity of polymerase chain reaction makes contamination by extraneous DNA a constant problem.",
+     "kind": "effect",
+     "bin": "now",
+     "missing_construct": null,
+     "entities": [
+      {
+       "text": "polymerase chain reaction",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "extraneous DNA",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "contamination",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "increases",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "judge": {
+    "reference": [
+     {
+      "id": "kimball-11.2-s18-1",
+      "stated_by": [
+       "kimball-11.2-s18-1"
+      ]
+     }
+    ],
+    "candidate": [
+     {
+      "id": "kimball-11.2-s18-1",
+      "faithful": true,
+      "reason": "Paraphrase of the sentence: 'high' stands in for 'great', and PCR is written out in full."
+     }
+    ]
+   },
+   "judge_model": "claude-haiku-5-5,claude-opus-5-5",
+   "cost_usd": 0.012788200000000001
+  },
+  {
+   "page": "11.8",
+   "sentence": 1,
+   "source": "Gel blotting is a technique for visualizing a particular subset of macromolecules — proteins, or fragments of DNA or RNA — initially present in a complex mixture.",
+   "reference": [
+    {
+     "id": "kimball-11.8-s1-1",
+     "page": "11.8",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.08%3A_Gel_Blotting",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 1,
+     "heading": "",
+     "source": "Gel blotting is a technique for visualizing a particular subset of macromolecules — proteins, or fragments of DNA or RNA — initially present in a complex mixture.",
+     "claim": "Gel blotting is a technique for visualizing a particular subset of macromolecules initially present in a complex mixture.",
+     "kind": "definitional",
+     "bin": "missing_construct",
+     "missing_construct": "is_a",
+     "entities": [
+      {
+       "text": "gel blotting",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "macromolecule",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "is_a",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1",
+     "cost_usd": 0.0628169
+    },
+    {
+     "id": "kimball-11.8-s1-2",
+     "page": "11.8",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.08%3A_Gel_Blotting",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 1,
+     "heading": "",
+     "source": "Gel blotting is a technique for visualizing a particular subset of macromolecules — proteins, or fragments of DNA or RNA — initially present in a complex mixture.",
+     "claim": "Gel blotting can visualize proteins, DNA fragments or RNA fragments.",
+     "kind": "procedural",
+     "bin": "missing_construct",
+     "missing_construct": "disjunction",
+     "entities": [
+      {
+       "text": "gel blotting",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "protein",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "DNA fragment",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "RNA fragment",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "visualizes",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "candidate": [
+    {
+     "id": "kimball-11.8-s1-1",
+     "page": "11.8",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.08%3A_Gel_Blotting",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 1,
+     "heading": "",
+     "source": "Gel blotting is a technique for visualizing a particular subset of macromolecules — proteins, or fragments of DNA or RNA — initially present in a complex mixture.",
+     "claim": "Gel blotting is a technique for visualizing a subset of macromolecules initially present in a complex mixture",
+     "kind": "definitional",
+     "bin": "missing_construct",
+     "missing_construct": "is_a",
+     "entities": [
+      {
+       "text": "gel blotting",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "macromolecule",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "complex mixture",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "is_a",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1",
+     "cost_usd": 0.0030902800000000004
+    }
+   ],
+   "judge": {
+    "reference": [
+     {
+      "id": "kimball-11.8-s1-1",
+      "stated_by": [
+       "kimball-11.8-s1-1"
+      ]
+     },
+     {
+      "id": "kimball-11.8-s1-2",
+      "stated_by": []
+     }
+    ],
+    "candidate": [
+     {
+      "id": "kimball-11.8-s1-1",
+      "faithful": true,
+      "reason": "Restates the sentence's definition; leaving out 'particular' does not change the meaning."
+     }
+    ]
+   },
+   "judge_model": "claude-haiku-5-5,claude-opus-5-5",
+   "cost_usd": 0.014099700000000001
+  }
+ ]
+}
