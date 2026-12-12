@@ -294,7 +294,7 @@ hand-written count.
 | atomic, run 1 | 123 | 17 | 8 | 58 (79.5 percent); 60 | 72 of 123 (58.5 percent) | $1.04 |
 | atomic, run 2 | 128 | 19 | 8 | 60 (82.2 percent); 59 | 72 of 128 (56.2 percent) | $1.06 |
 
-Single writers, atomic: Sonnet 57 and 59, Opus 56 and 58. The trial cost $2.27 in API calls
+Single writers, atomic: Sonnet 57 and 59, Opus 56 and 58. The trial cost $2.26 in API calls
 (writing, merging and all scoring). Every list, note and score is in `data/alevel/trials/`
 (`3.1-atomic-r1-*`, `3.1-atomic-r2-*`), and `tests/test_write_facts.py` pins the numbers.
 

@@ -60,6 +60,7 @@ RECORDED = [
     ("3.1-written-opus", "haiku", 88, 8, 62),
     ("3.1-merged-opus", "haiku", 86, 8, 64),
     ("3.1-merged-opus", "opus", 86, 8, 59),
+    ("3.1-merged-opus", "haiku2", 86, 8, 64),  # second Haiku pass, run in G1.13a2
     ("3.1-xfold-written-sonnet", "haiku", 88, 9, 56),
     ("3.1-xfold-written-opus", "haiku", 88, 8, 60),
     ("3.1-xfold-pruned-opus", "haiku", 89, 9, 59),
@@ -115,5 +116,11 @@ def test_atomic_runs_read_by_hand(run: int, off_row: tuple[int, int, int], verdi
     labels = wf.read_tsv(TRIALS / f"3.1-atomic-r{run}-merged-opus-offrow.tsv")
     strict, teacher = ({i for i, r in enumerate(labels) if r[col] != "on-row"} for col in ("strict", "teacher"))
     assert (len(strict), len(teacher), len(strict & teacher)) == off_row
+    draft = wf.read_tsv(TRIALS / f"3.1-atomic-r{run}-merged-opus.tsv")
+    assert [(r["spec_id"], r["fact_id"]) for r in labels] == [(r["spec_id"], r["fact_id"]) for r in draft]
     misses = wf.read_tsv(TRIALS / f"3.1-atomic-r{run}-merged-opus-misses.tsv")
+    score = wf.read_tsv(TRIALS / f"3.1-atomic-r{run}-merged-opus-score-haiku.tsv")
+    stated = {(r["spec_id"], f) for r in score for f in r["facts_stated"].split(";") if f}
+    pinned = {(spec_id, fid) for (_, spec_id), facts in facts_mod.load_facts().items() for fid, _ in facts}
+    assert {(r["spec_id"], r["fact_id"]) for r in misses} == pinned - stated  # every miss checked, no more
     assert collections.Counter(r["verdict"] for r in misses) == verdicts

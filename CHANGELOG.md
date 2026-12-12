@@ -6,7 +6,7 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
 - **No-go, and worse.** Asking for atomic facts (one statement, about 20 words) made the merge route
   state fewer of the 73 hand-written facts on section 3.1: 58 and 60 in two runs (79.5 and 82.2
   percent) against 64 before. Lists grew to 1.7 times the hand-written count; 8 of 12 rows break
-  the 1.5 times bar. Cost $2.27.
+  the 1.5 times bar. Cost $2.26.
 - Noise: the two runs differ by 2 in total, but 14 facts are stated in one run only; rescoring
   moves the total by 1 or 2. 88 against 90 percent is within the noise.
 - Readers checking the misses found 2 or 3 really missing a run and the rest close calls on detail;
