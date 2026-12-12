@@ -3,7 +3,8 @@
 ## Answer first
 
 **Update, G1.11b (2026-12-12): G1 is 13.6 percent (41 of 301 rows whole; 104 in part, 27 none, 129 no
-claim)** after 189 Kimball claims joined the library and the selector and judge were rerun; one of the three new
+claim)** after 189 Kimball claims joined the library and the selector and judge were rerun (181 after a
+last check; the rerun for those is pending); one of the three new
 whole rows is Kimball's, two are rerun noise. `docs/g1-cc-by-textbooks.md`, "G1.11b".
 
 **G1 is 12.6 percent (38 of 301 rows), after claims were written row by row for section 3.1

@@ -252,7 +252,7 @@ round-2 fields and a Lean pass are next (board).
 
 ## G1.11b: the `now` and `with_context` claims to Lean (2026-12-12, Opus 5.5)
 
-**189 of the 1,944 claims compile** (128 of 908 `now`, 61 of 1,036 `with_context`), in
+**181 of the 1,944 claims compile** (123 of 908 `now`, 58 of 1,036 `with_context`), in
 `BioLean/Lib/TextbookClaimsKimball/` (one module per unit, at most 66 statements; a default build target).
 The bulk run's bins said 1,944 "fit the core", but its records had no CURIEs and no subject, sign or target;
 grounding, not the logic, is what stops the rest. Pipeline (`scripts/textbook/kimball_lean.py`):
@@ -277,13 +277,19 @@ grounding, not the logic, is what stops the rest. Pipeline (`scripts/textbook/ki
    two gene-transplant results, and a germfree-mouse finding stated for all organisms. A scan of every compiled
    claim whose sentence describes an experiment found these; the rest state what the sentence states. Most compound-sentence claims are sound (one conjunct of an
    "and" is a true weakening); joint agents are not, and the round-3 fields cannot state them.
+6. `check`: each compiled statement's English read-back is read beside its sentence; one not implied by it is left out.
+   Review kept finding one or two per round, so all 189 were checked: 8 unsound (a vacuous "cell increases the amount
+   of atom", an unstated temperature effect, ozone from nitrogen oxide alone, lifespan as "determination of adult
+   lifespan", Prx1 "increases forelimb", cholera bacteria "decrease salt", omega-3 with its "some studies suggest"
+   dropped, and "DNA has part uracil"). The script calls Opus for this; the `claude` CLI login had expired, so this
+   run was done by hand by the agent and is marked so in `data/textbook/kimball/lean/check.tsv`.
 
-Why the other 1,755 were dropped: 1,509 have a thing no term fits (plant anatomy, which needs PO; soils, food
+Why the other 1,763 were dropped: 1,509 have a thing no term fits (plant anatomy, which needs PO; soils, food
 chains and habitats, ENVO; genes and loci, SO; lab apparatus; hydrogen bonds and electronegativity); 90 "other";
 41 need a context the fields cannot hold (11 with no statement, 30 with one); 21 no sign; 21 a process description;
 14 a quantity; 24 orderings, compound sentences, necessity, disjunctions or definitions; 3 label mismatches; then the
 round-3 reader dropped 15 effects whose target did not fit the object's kind and 4 disjunctions; Lean rejected 1;
-review left out 12.
+review left out 12; the read-back check 8.
 
 **Signed effects in the `now` claims** (PR 37 review): of 908 `now` claims, 128 compile: 64 effects with a sign,
 53 relations and 11 quantified statements. 16 `now` claims state an effect with no direction ("regulates",
@@ -294,7 +300,8 @@ contributes to condition", which has no sign; that is the honest form. 10 are "i
 transplant with its context on the wrong entity; "glucose increases insulin", true in general but the sentence was
 about an experiment).
 
-**G1 after rerunning the selector and the judge on main with G1.4's written claims: 12.6 to 13.6 percent (38 to 41
+**G1, measured with 189 statements before the read-back check cut 8 (rerun pending: the `claude` login expired),
+after rerunning the selector and the judge on main with G1.4's written claims: 12.6 to 13.6 percent (38 to 41
 of 301 rows whole).** One of the three is Kimball's: row 3.6.4.2-1 (what changes blood glucose) is whole with
 Kimball's "insulin lowers blood glucose" beside OpenStax's adrenaline and glucagon claims. The other two (3.1.8-3
 and 3.4.2-3 to whole) are selector reruns, which G1.4 also saw move about 2 rows: adding claims shifts the retriever's weights, so 17 of

@@ -46,6 +46,14 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
+- **G1.11b** Kimball claims to Lean. Opus 5.5, PR 41 open (branch t3/compile-kimball-claims), started 2026-12-12.
+  **Next step:** the `claude` CLI login on this machine expired ("cannot be renewed"), so the G1 rerun for the final
+  181 statements has not run and the G1 tests fail as stale. Run `claude auth login`, then
+  `uv run python scripts/coverage/select_claims.py run --model haiku` and
+  `uv run python scripts/coverage/judge.py run --model haiku --out data/alevel/judge/verdicts.tsv`; drop verdicts for rows
+  that no longer have claims (`judge.write_verdicts` over `judge.judgeable`); set the counts in `tests/test_coverage_g1.py`
+  (G1 tuple, facts stated, the Opus second-judge numbers), the TODO G1 cell, CHANGELOG, `docs/g1-cc-by-textbooks.md` and
+  `docs/g1-judge.md`; ask Codex to review again (`@codex review`), merge, and remove this line.
 ## Ready
 
 Seeded by S1 from `docs/plan-2026-12-goals.md` section 4, which has the order, what each task
@@ -309,10 +317,10 @@ Any time:
 
 ## Done (last 7 days)
 
-- 2026-12-12 pull request 41 (G1.11b, Opus 5.5): Kimball `now` and `with_context` claims to Lean. **189 of 1,944
-  compile** (128 of 908 `now`, 61 of 1,036 `with_context`; `BioLean/Lib/TextbookClaimsKimball/`, $7.32 Sonnet);
+- 2026-12-12 pull request 41 (G1.11b, Opus 5.5): Kimball `now` and `with_context` claims to Lean. **181 of 1,944
+  compile** (123 of 908 `now`, 58 of 1,036 `with_context`; `BioLean/Lib/TextbookClaimsKimball/`, $7.32 Sonnet);
   1,509 dropped for a thing no ontology term fits (plants, habitats, genes), 41 for a context the fields cannot hold,
-  16 `now` effects with no sign, 12 in review (agent or condition changed). **G1 12.6 to 13.6 percent** (38 to 41 whole; one row is Kimball's, two
+  16 `now` effects with no sign, 20 in review (agent or condition changed, or not implied by the sentence). **G1 12.6 to 13.6 percent** with 189 statements, before the last 8 were cut (38 to 41 whole; one row is Kimball's, two
   rerun noise). `docs/g1-cc-by-textbooks.md`, "G1.11b".
 - 2026-12-12 pull request 46 (C11, Opus 5.5): the nine Attack2 studies left `defaultTargets` for a target `Attack2`
   built on request. **A core change: 63 to 22 minutes, peak `lean` 20.8 to 12.1 GB** (one definition added to

@@ -4,11 +4,12 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
 
 ## 2026-12-12 (G1.11b: Kimball claims to Lean)
 
-- **189 of Kimball's 1,944 `now` and `with_context` claims compile** (128 and 61), in
+- **181 of Kimball's 1,944 `now` and `with_context` claims compile** (123 and 58), in
   `BioLean/Lib/TextbookClaimsKimball/`. OLS4 candidates per mention, one Sonnet pass for the round-3 fields ($7.32),
   every CURIE checked in OLS4 by label or synonym, emitted by the OpenStax round-3 reader; Lean rejected 1. Claims that
   need a context the fields cannot hold are dropped, not stated without it (30), and 12 whose agent or experimental condition changed (LEAFY without UFO, a taxon for its
-  mutation, engineered mice stated as mice) are left out (Codex's review of PR 41).
+  mutation, engineered mice stated as mice) are left out (Codex's review of PR 41), and 8 more that a check of every
+  read-back against its sentence found unsound (a hedge dropped, a process for a quantity, a false "DNA has part uracil").
 - **Grounding, not logic, stops the rest.** 1,509 claims name something no term in our ten ontologies fits: plant
   anatomy (PO), habitats and soils (ENVO), genes and loci (SO), apparatus, physical chemistry. The bulk run's "fits
   the core" bin ignored grounding. A plant kind (PO) and an environment kind (ENVO) are the next lever.
