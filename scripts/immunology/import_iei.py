@@ -697,7 +697,7 @@ def emit_symptoms(i, diseases, symptoms, years_, gr):
                      'for a row with neither, an OMIM disease\'s are those its GeneReviews chapter states (task G2.9j).'))
     out.write('\nnamespace BioLean.Immune.IEI\nopen BioLean\n\n')
     for d in diseases:
-        ev = lambda t, p, code: (f'GR {p} {gr[d][t][1]} {lean_str(gr[d][t][2])} {lean_str(gr[d][t][3])}' if code == 'GR'
+        ev = lambda t, p, code: (f'GR {p} {gr[d][t][p][0]} {lean_str(gr[d][t][p][1])} {lean_str(gr[d][t][p][2])}' if code == 'GR'
                                  else f'{code} {p} {years_[p]}')
         lines = [f'hasPhenotype {lean_name(d)} {lean_name(t)} ['
                  + ', '.join(ev(t, p, code) for p, code in sorted(symptoms[d][t])) + ']'
@@ -961,14 +961,15 @@ def candidates(r, src):
 
 
 def genereviews():
-    """The accepted GeneReviews checks (G2.9j): {OMIM disease: {HPO term: (pmid, year, NBK id, quote)}}."""
+    """The accepted GeneReviews checks (G2.9j): {OMIM disease: {HPO term: {pmid: (year, NBK id, quote)}}}, one entry
+    per chapter that states the term."""
     if not GENEREVIEWS.exists(): return {}
-    out = collections.defaultdict(dict)
+    out = collections.defaultdict(lambda: collections.defaultdict(dict))
     with open(GENEREVIEWS, newline='', encoding='utf-8') as f:
         for r in csv.DictReader((l for l in f if not l.startswith('#')), delimiter='\t'):
             if r['verdict'] == 'accepted':
-                out[r['omim']][r['hpo_id']] = (int(r['pmid']), int(r['year']), r['nbk'], r['quote'])
-    return dict(out)
+                out[r['omim']][r['hpo_id']][int(r['pmid'])] = (int(r['year']), r['nbk'], r['quote'])
+    return {d: dict(v) for d, v in out.items()}
 
 
 def read_picks():
@@ -1021,7 +1022,7 @@ def main():
         used |= set(r['symptoms_from'])
     gr_used = {d: v for d, v in gr.items() if d in used}
     # keys differ: OMIM from HPO, ORPHA from Orphanet; a GeneReviews disease has no HPO symptom with a paper
-    symptoms = {**symptoms, **orpha_symptoms, **{d: {t: {(p, 'GR')} for t, (p, *_) in v.items()} for d, v in gr_used.items()}}
+    symptoms = {**symptoms, **orpha_symptoms, **{d: {t: {(p, 'GR') for p in ps} for t, ps in v.items()} for d, v in gr_used.items()}}
     for d in used:
         for t in symptoms[d]: ents[t] = ('phenotype', hp_labels[t])
 
@@ -1188,7 +1189,7 @@ def main():
           f'(HPO {counts["symptoms hpo"]}, Orphanet {counts["symptoms orphanet"]}, '
           f'GeneReviews {counts["symptoms genereviews"]})')
     print(f'G2.9j: {counts["symptoms genereviews"]} rows take their symptoms from GeneReviews ({len(gr_used)} OMIM diseases, '
-          f'{sum(map(len, gr_used.values()))} symptoms, {len({v[2] for x in gr_used.values() for v in x.values()})} chapters)')
+          f'{sum(map(len, gr_used.values()))} symptoms, {len({c[1] for x in gr_used.values() for ps in x.values() for c in ps.values()})} chapters)')
     print(f'G2 inborn-errors share (step and symptom, each with a paper): {pct(counts["stated"], len(rows))}')
     print(f'IUIS count entries: {counts["cell count entries"]} in {counts["rows with cell counts"]} rows')
     print(f'immune annotations of the {len(matched)} matched diseases left out:',

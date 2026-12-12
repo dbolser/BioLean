@@ -43,7 +43,7 @@ def test_accepted_checks_are_the_genereviews_symptoms_in_lean():
         for d, t, items in re.findall(r'^  hasPhenotype (OMIM_\d+) (HP_\d+) \[(.*)\]\]?,?$', p.read_text(), re.M):
             gr = re.findall(r'GR (\d+) (\d{4}) "(NBK\d+)" "((?:[^"\\]|\\.)*)"', items)
             if gr: lean[(d.replace('_', ':'), t.replace('_', ':'))] = (gr, items)
-    assert lean.keys() == accepted.keys()
+    assert accepted and lean.keys() == accepted.keys()
     for k, (gr, items) in lean.items():
         r = accepted[k]
         assert [x[:3] for x in gr] == [(r['pmid'], r['year'], r['nbk'])]

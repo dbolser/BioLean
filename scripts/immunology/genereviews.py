@@ -31,7 +31,7 @@ Usage:
   uv run python scripts/immunology/genereviews.py run [--model haiku --recheck opus] [--pending FILE]
 When `claude -p` cannot run, add `--pending FILE` and answer FILE with subagents (biolean/model_calls.py).
 """
-import argparse, collections, csv, json, pathlib, sys, tarfile, time, urllib.parse
+import argparse, collections, csv, hashlib, inspect, json, pathlib, sys, tarfile, time, urllib.parse
 import xml.etree.ElementTree as ET
 
 ROOT = pathlib.Path(__file__).parents[2]
@@ -161,18 +161,21 @@ def chapter(xml_bytes):
 
 
 def chapters(shorts):
-    """{short name: chapter()} for the chapters named, read from the pinned archive (once, then cached as JSON)."""
-    want = sorted(shorts)
-    p = CACHE / 'chapters' / f'{PINS["gr_text"][1][:12]}-{"-".join(want)}.json'
-    if p.exists(): return json.loads(p.read_text(encoding='utf-8'))
-    out = {}
-    with tarfile.open(fetch('gr_text')) as tar:
-        for m in tar:
-            short = m.name.rsplit('/', 1)[-1].removesuffix('.nxml')
-            if m.name.endswith('.nxml') and short in shorts: out[short] = chapter(tar.extractfile(m).read())
+    """{short name: chapter()} for the chapters named, read from the pinned archive once, then cached one JSON file a
+    chapter, keyed by the archive and by the extraction code (so a change to it is never hidden by the cache)."""
+    code = hashlib.sha256(''.join(inspect.getsource(f) for f in (text_of, pieces, chapter)).encode()
+                          + repr(SECTIONS).encode()).hexdigest()[:12]
+    path = lambda short: CACHE / 'chapters' / f'{PINS["gr_text"][1][:12]}-{code}' / f'{short}.json'
+    out = {s: json.loads(path(s).read_text(encoding='utf-8')) for s in shorts if path(s).exists()}
+    if todo_ := set(shorts) - out.keys():
+        with tarfile.open(fetch('gr_text')) as tar:
+            for m in tar:
+                short = m.name.rsplit('/', 1)[-1].removesuffix('.nxml')
+                if m.name.endswith('.nxml') and short in todo_:
+                    out[short] = chapter(tar.extractfile(m).read())
+                    path(short).parent.mkdir(parents=True, exist_ok=True)
+                    path(short).write_text(json.dumps(out[short], ensure_ascii=False), encoding='utf-8')
     if missing := set(shorts) - out.keys(): sys.exit(f'chapters not in the archive: {sorted(missing)}')
-    p.parent.mkdir(parents=True, exist_ok=True)
-    p.write_text(json.dumps(out, ensure_ascii=False), encoding='utf-8')
     return out
 
 
@@ -283,11 +286,11 @@ def run(a):
             try:
                 got = one(d, diseases[d], nbk, short, chs[short], labels, defs, a.model, a.recheck)
             except Pending:
-                pending.add(d); continue
+                pending.add((d, nbk)); continue
             pmid = pmid_of(nbk)
             for g in got: g.update(pmid=pmid, year=chs[short]['year'])
             out += got
-    old = [r for r in read() if r['omim'] in pending]  # a disease still waiting on a call keeps its earlier rows
+    old = [r for r in read() if (r['omim'], r['nbk']) in pending]  # a chapter still waiting on a call keeps its rows
     out = sorted(out + old, key=lambda r: (r['omim'], r['nbk'], r['hpo_id']))
     with open(OUT, 'w', newline='', encoding='utf-8') as f:
         f.write(f'# G2.9j GeneReviews checks (scripts/immunology/genereviews.py, {PROMPT_VERSION}); read by import_iei.py\n')
@@ -295,7 +298,7 @@ def run(a):
         w.writeheader(); w.writerows(out)
     if a.pending:
         n = MODEL.write_pending(a.pending)
-        print(f'{n} model calls pending ({len(pending)} diseases), written to {a.pending}; answer them, then '
+        print(f'{n} model calls pending ({len(pending)} disease-chapter pairs), written to {a.pending}; answer them, then '
               f'`uv run python -m biolean.model_calls fill {a.pending} ANSWERS --model M` and rerun')
     rows_ch = [r for r in rows if any(by_omim.get(d) for d in r['diseases'].split('|'))]
     acc = {r['omim'] for r in out if r['verdict'] == 'accepted'}
