@@ -111,7 +111,7 @@ relationship: RO:0002104 PR:1 ! stated twice
 relationship: RO:0002215 GO:1 {comment="x"} ! capable of
 relationship: part_of UBERON:1
 relationship: RO:0000056 GO:2 ! participates in
-def: "A cell, [sic] \\"quoted\\"." [GOC:x, PMID:2, PMID:1, PMID:2, ISBN:1] {comment="y"}
+def: "A cell, [sic] \\"quoted\\"." [GOC:x, PMID:2, PMID:1, PMID:2, ISBN:1, PMCID:PMC3, doi:/10.1/x, DOI:10.1/x] {comment="y"}
 """
 
 
@@ -123,4 +123,4 @@ def test_axioms_parse(tmp_path):
     assert got == [('CL:4030046', 'PR:2', 'equivalence'), ('RO:0000056', 'GO:2', 'subclass'),
                    ('RO:0002104', 'PR:1', 'subclass'), ('RO:0002215', 'GO:1', 'subclass'), ('is_a', 'CL:1', 'inferred'), ('part_of', 'UBERON:1', 'subclass')]
     assert import_cl.RELS['CL:4030046'][3] is True  # lacks_plasma_membrane_part is a negation
-    assert import_cl.def_pmids(import_cl.stanzas(tmp_path / 'x.obo')['CL:9']) == [2, 1]
+    assert import_cl.def_refs(import_cl.stanzas(tmp_path / 'x.obo')['CL:9']) == [2, 1, 'PMCID:PMC3', 'DOI:10.1/x']

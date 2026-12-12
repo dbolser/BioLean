@@ -6,7 +6,7 @@ CL:0000091	Kupffer cell	1	4	1	0	15771589|17105582
 CL:0000092	osteoclast	4	2	1	3	10428500|15055519|17380158
 CL:0000094	granulocyte	2	7	1	7	
 CL:0000096	mature neutrophil	2	6	3	4	11138776|12560239|15514007|7880385
-CL:0000097	mast cell	3	5	6	10	15153310|16455980|19671378|21236338|9354811
+CL:0000097	mast cell	3	5	6	10	16330751|18483499|15153310|16455980|19671378|21236338|9354811
 CL:0000113	mononuclear phagocyte	2	0	0	4	
 CL:0000129	microglial cell	3	3	1	95	11517395|12430718|14561199|14612429|16177057|19461673|2089275
 CL:0000145	professional antigen presenting cell	1	0	1	1	
@@ -14,7 +14,7 @@ CL:0000235	macrophage	4	0	3	129	16213494|1919437
 CL:0000236	B cell	1	0	1	24	
 CL:0000442	follicular dendritic cell	1	0	0	0	
 CL:0000451	dendritic cell	2	5	4	49	
-CL:0000453	Langerhans cell	3	1	1	0	17850486
+CL:0000453	Langerhans cell	3	1	1	0	18082389|17850486
 CL:0000484	connective tissue type mast cell	2	0	0	0	19923473|9354811
 CL:0000485	mucosal type mast cell	1	0	1	0	19923473|9354811
 CL:0000492	CD4-positive helper T cell	2	0	1	11	
@@ -36,11 +36,11 @@ CL:0000625	CD8-positive, alpha-beta T cell	1	2	0	0
 CL:0000647	multinucleated giant cell	3	0	2	0	33348900
 CL:0000738	leukocyte	5	0	1	6	
 CL:0000766	myeloid leukocyte	3	0	0	0	
-CL:0000767	basophil	1	5	0	0	11927641|19741522|21236338|9933081
+CL:0000767	basophil	1	5	0	0	19114669|11927641|19741522|21236338|9933081
 CL:0000768	immature basophil	2	0	0	0	
 CL:0000769	basophilic metamyelocyte	3	6	0	0	18466030
 CL:0000770	band form basophil	2	0	0	0	18466030
-CL:0000771	eosinophil	1	5	0	6	10914487|1662676
+CL:0000771	eosinophil	1	5	0	6	19114669|10914487|1662676
 CL:0000772	immature eosinophil	2	0	0	0	
 CL:0000773	eosinophilic metamyelocyte	3	6	0	0	19622087
 CL:0000774	band form eosinophil	2	0	0	0	19622087
@@ -52,7 +52,7 @@ CL:0000779	multinuclear osteoclast	4	0	0	0	12713016|29379067|38903088|9415452
 CL:0000780	multinuclear odontoclast	3	0	0	0	9415452
 CL:0000781	mononuclear odontoclast	2	0	0	0	9415452
 CL:0000782	myeloid dendritic cell	3	1	0	10	10449155|17332250|9521319
-CL:0000784	plasmacytoid dendritic cell	1	0	1	0	15549123|17332250|17850486|20304825
+CL:0000784	plasmacytoid dendritic cell	1	0	1	0	17893202|15596797|15549123|17332250|17850486|20304825
 CL:0000785	mature B cell	3	0	2	0	
 CL:0000786	plasma cell	2	4	0	0	19447676|20081059|20839338|20951740
 CL:0000787	memory B cell	1	3	0	0	20081059|20839338
@@ -94,7 +94,7 @@ CL:0000824	mature natural killer cell	2	0	0	0	14685782
 CL:0000840	immature conventional dendritic cell	3	3	0	4	9521319
 CL:0000841	mature conventional dendritic cell	3	4	0	0	9521319
 CL:0000842	mononuclear leukocyte	2	0	0	10	
-CL:0000843	follicular B cell	1	8	0	0	20933013
+CL:0000843	follicular B cell	1	8	0	0	12515816|20933013
 CL:0000844	germinal center B cell	2	1	0	0	19447676|20933013
 CL:0000845	marginal zone B cell of spleen	2	5	1	0	10933592|20933013
 CL:0000860	classical monocyte	1	4	3	0	16322748|18303997|20628149|20870168
@@ -191,8 +191,8 @@ CL:0000954	small pre-B-II cell	1	2	1	0	16551251|18432934|9785673
 CL:0000955	pre-B-II cell	1	1	0	0	9785673
 CL:0000956	pre-B-I cell	1	3	1	0	16551251|18432934|20839338|9785673
 CL:0000957	large pre-B-II cell	1	0	1	0	16551251|18432934|9785673
-CL:0000958	T1 B cell	1	5	0	0	12810111
-CL:0000959	T2 B cell	2	6	0	0	12810111
+CL:0000958	T1 B cell	1	5	0	0	12515816|12810111
+CL:0000959	T2 B cell	2	6	0	0	12515816|12810111
 CL:0000960	T3 B cell	2	5	1	0	12810111|17174121
 CL:0000961	Bm1 B cell	1	3	0	0	11564773|17992590|18432934|19350211|31681331|8006591
 CL:0000962	Bm2 B cell	2	3	0	0	11564773|17992590|18432934|19350211|31681331|8006591
@@ -213,7 +213,7 @@ CL:0000976	IgA short lived plasma cell	1	0	0	0
 CL:0000977	IgG short lived plasma cell	1	0	0	0	
 CL:0000978	IgM short lived plasma cell	1	0	0	0	
 CL:0000979	IgG memory B cell	1	1	0	0	
-CL:0000980	plasmablast	3	4	0	0	
+CL:0000980	plasmablast	3	4	0	0	19059880
 CL:0000981	double negative memory B cell	1	2	0	0	
 CL:0000982	IgG plasmablast	1	0	0	0	
 CL:0000983	IgM plasmablast	1	0	0	0	
@@ -228,27 +228,27 @@ CL:0000992	immature CD11c-low plasmacytoid dendritic cell	3	2	0	0	15771572|17850
 CL:0000993	mature CD11c-low plasmacytoid dendritic cell	3	4	0	0	15771572|17850486
 CL:0000994	immature CD11c-negative plasmacytoid dendritic cell	2	3	1	0	15771572|17850486
 CL:0000996	mature CD11c-negative plasmacytoid dendritic cell	2	4	0	0	15771572|17850486
-CL:0000997	immature CD8-alpha-negative CD11b-positive dendritic cell	2	3	0	0	
-CL:0000998	CD8-alpha-negative CD11b-negative dendritic cell	3	4	1	0	
-CL:0000999	CD4-positive CD11b-positive dendritic cell	3	3	2	0	
-CL:0001000	CD8-alpha-positive CD11b-negative dendritic cell	3	4	3	0	
-CL:0001001	immature CD8-alpha-negative CD11b-negative dendritic cell	2	3	0	0	
-CL:0001002	mature CD8-alpha-negative CD11b-negative dendritic cell	3	4	1	0	
-CL:0001003	mature CD8-alpha-negative CD11b-positive dendritic cell	3	4	0	0	
-CL:0001004	immature CD8-alpha-positive CD11b-negative dendritic cell	2	3	0	0	
-CL:0001005	mature CD8-alpha-positive CD11b-negative dendritic cell	3	4	0	0	
-CL:0001006	dermal dendritic cell	1	3	0	0	
+CL:0000997	immature CD8-alpha-negative CD11b-positive dendritic cell	2	3	0	0	18082389
+CL:0000998	CD8-alpha-negative CD11b-negative dendritic cell	3	4	1	0	18082389
+CL:0000999	CD4-positive CD11b-positive dendritic cell	3	3	2	0	18082389
+CL:0001000	CD8-alpha-positive CD11b-negative dendritic cell	3	4	3	0	18082389
+CL:0001001	immature CD8-alpha-negative CD11b-negative dendritic cell	2	3	0	0	18082389
+CL:0001002	mature CD8-alpha-negative CD11b-negative dendritic cell	3	4	1	0	18082389
+CL:0001003	mature CD8-alpha-negative CD11b-positive dendritic cell	3	4	0	0	18082389
+CL:0001004	immature CD8-alpha-positive CD11b-negative dendritic cell	2	3	0	0	18082389
+CL:0001005	mature CD8-alpha-positive CD11b-negative dendritic cell	3	4	0	0	18082389
+CL:0001006	dermal dendritic cell	1	3	0	0	18082389
 CL:0001007	interstitial dendritic cell	1	5	0	0	17850486
-CL:0001009	immature dermal dendritic cell	2	3	0	0	
-CL:0001010	mature dermal dendritic cell	3	4	0	0	
+CL:0001009	immature dermal dendritic cell	2	3	0	0	18082389
+CL:0001010	mature dermal dendritic cell	3	4	0	0	18082389
 CL:0001011	immature interstitial dendritic cell	2	3	0	0	17850486
 CL:0001013	mature interstitial dendritic cell	3	4	0	0	17850486
 CL:0001014	CD1a-positive Langerhans cell	1	2	0	0	17850486
-CL:0001015	CD8-alpha-low Langerhans cell	1	2	0	0	
+CL:0001015	CD8-alpha-low Langerhans cell	1	2	0	0	18082389
 CL:0001016	immature CD1a-positive Langerhans cell	2	3	0	0	17850486
 CL:0001017	mature CD1a-positive Langerhans cell	3	4	0	0	17850486
-CL:0001018	immature CD8-alpha-low Langerhans cell	2	3	0	0	
-CL:0001020	mature CD8-alpha-low Langerhans cell	3	4	0	0	
+CL:0001018	immature CD8-alpha-low Langerhans cell	2	3	0	0	18082389
+CL:0001020	mature CD8-alpha-low Langerhans cell	3	4	0	0	18082389
 CL:0001022	CD115-positive monocyte	4	2	0	0	17952047
 CL:0001041	CD8-positive, CXCR3-positive, alpha-beta regulatory T cell	1	1	3	0	19609979
 CL:0001042	T-helper 22 cell	1	0	1	0	19578368|19578369
@@ -355,7 +355,7 @@ CL:0002348	CD27-low, CD11b-high natural killer cell, mouse	2	2	0	0	1994922
 CL:0002349	CD27-high, CD11b-low natural killer cell, mouse	2	2	0	0	1994922
 CL:0002378	immature Vgamma2-positive fetal thymocyte	1	0	0	0	
 CL:0002393	intermediate monocyte	2	4	0	0	20628149|20870168
-CL:0002394	CD141-positive myeloid dendritic cell	1	1	3	0	17332250|20628149
+CL:0002394	CD141-positive myeloid dendritic cell	1	1	3	0	20479116|20479115|17332250|20628149
 CL:0002395	Gr1-high classical monocyte	2	6	0	0	20628149|27098205|8890901
 CL:0002396	CD14-low, CD16-positive monocyte	3	2	0	0	20870168
 CL:0002397	CD14-positive, CD16-positive monocyte	1	2	0	0	20628149|21937707|22343568
@@ -502,13 +502,13 @@ CL:0017009	Axl+ dendritic cell, human	1	2	0	0	28428369|29221729|31156637
 CL:0019015	lung parenchyma resident eosinophil	1	0	0	0	27548519
 CL:0020001	V1delta gamma-delta T cell	1	0	0	0	25991474|29680462|35637401|37989744
 CL:0020002	mucosal-associated invariant T cell, human	2	2	0	0	26382249|33352411|35641678|40781543
-CL:0020017	M0 macrophage	1	0	0	0	30861466
+CL:0020017	M0 macrophage	1	0	0	0	35854246|30861466
 CL:0020030	CD4-positive exhausted alpha-beta T cell	2	1	0	0	31207603|31390978|36907685|38166256
 CL:0020031	CD8-positive exhausted alpha-beta T cell	2	1	0	0	31207603|36907685|38166256
 CL:0020033	stem cell memory CD4-positive, alpha-beta T cell	1	0	0	0	19525962|21926977|28060797
 CL:0020034	stem cell memory CD8-positive, alpha-beta T cell	1	0	0	0	19525962|21926977|28060797
 CL:0020035	intestinal intraepithelial lymphocyte	1	0	1	0	29674648
-CL:0020080	iron-recycling macrophage	1	1	2	0	
+CL:0020080	iron-recycling macrophage	1	1	2	0	39415002|35549310|29354481
 CL:0020084	tonsil centroblast	2	1	0	0	31586401|32172287|32603407|34623901|8477815|9814604
 CL:1000695	kidney interstitial alternatively activated macrophage	2	0	0	0	
 CL:1000696	kidney interstitial inflammatory macrophage	2	0	0	0	

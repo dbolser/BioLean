@@ -14,7 +14,8 @@ equivalence axiom (`intersection_of`): a defining condition is also a necessary 
 source, the CL term and release, as one evidence item with ECO:0000305; the C4 table gives its kind (`curatedDb`).
 
 Papers (task G2.12): CL axioms cite none, but a term's text definition (`def:` line) often cites papers as `PMID:`
-xrefs. Each such paper is added to every statement of that cell as a second kind of evidence item, ECO:0000304 (author
+xrefs, and sometimes as `PMCID:` or `DOI:` xrefs (task G2.16), which NCBI and Europe PMC turn into PMIDs once (pinned in
+data/immunology/cells_def_refs.tsv; a ref with no PubMed record, such as a preprint, is left out). Each such paper is added to every statement of that cell as a second kind of evidence item, ECO:0000304 (author
 statement supported by traceable reference used in manual assertion, as GO maps TAS); its note says the paper is cited
 by the definition and has not been checked against the statement (that check belongs to task G2.7). PMID years are
 pinned in data/immunology/cells_pmid_years.tsv (fetched once from PubMed by import_go.years; `--check` is offline).
@@ -35,7 +36,8 @@ build_lists.py uses, drops the marker axioms). Standard library only.
 Usage: uv run python scripts/immunology/import_cl.py [--check]
   --check   regenerate in memory and fail if the committed files differ.
 """
-import argparse, collections, csv, gzip, hashlib, io, json, os, pathlib, re, sys, tempfile
+import argparse, collections, csv, gzip, hashlib, io, json, os, pathlib, re, sys, tempfile, time
+import urllib.parse, urllib.request
 
 ROOT = pathlib.Path(__file__).parents[2]
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
@@ -54,6 +56,9 @@ RELEASE = 'releases/2026-11-13'
 CELLS = ROOT / 'data' / 'immunology' / 'cells.tsv'
 OUT_TSV = ROOT / 'data' / 'immunology' / 'cells_stated.tsv'
 YEARS = ROOT / 'data' / 'immunology' / 'cells_pmid_years.tsv'
+DEF_REFS = ROOT / 'data' / 'immunology' / 'cells_def_refs.tsv'
+EPMC = 'https://www.ebi.ac.uk/europepmc/webservices/rest/search'
+IDCONV = 'https://pmc.ncbi.nlm.nih.gov/tools/idconv/api/v1/articles/'
 OUT_LEAN = ROOT / 'BioLean' / 'Lib' / 'Immune'
 
 # CL relation -> (group, Lean helper stem, English, negated?)
@@ -139,15 +144,59 @@ def axioms(cid, terms):
     return [(r, o, how) for (r, o), how in seen.items()]
 
 
-def def_pmids(stanza):
-    """The PMIDs a term's text definition cites (`def: "..." [xref, ...]`), in CL's order, without repeats."""
+def def_refs(stanza):
+    """The papers a term's text definition cites (`def: "..." [xref, ...]`), in CL's order, without repeats: PMIDs as
+    ints, PMCIDs and DOIs as their xref strings (`PMCID:PMC...`, `DOI:10...`), which `resolve` turns into PMIDs."""
     for tag, val in stanza['lines']:
         if tag != 'def': continue
         m = re.fullmatch(r'"(?:[^"\\]|\\.)*"\s*\[(.*?)\]\s*(\{.*\})?', val)
         if not m: sys.exit(f'cannot parse def: {val}')
         refs = [x.strip() for x in m[1].split(',')]
-        return list(dict.fromkeys(int(x[5:]) for x in refs if x.startswith('PMID:')))
+        return list(dict.fromkeys(int(x[5:]) if x.startswith('PMID:') else
+                                  'DOI:' + x.split(':', 1)[1].lstrip('/') if x.lower().startswith('doi:') else x
+                                  for x in refs if x.startswith(('PMID:', 'PMCID:')) or x.lower().startswith('doi:')))
     return []
+
+
+def get_json(url):
+    """GET a JSON answer, retrying a stalled or refused request (both services sometimes drop one)."""
+    for attempt in range(4):
+        try:
+            req = urllib.request.Request(url, headers={'User-Agent': 'biolean-cl-import'})
+            with urllib.request.urlopen(req, timeout=30) as r: return json.load(r)
+        except (OSError, ValueError):
+            if attempt == 3: raise
+            time.sleep(5 * (attempt + 1))
+
+
+def resolve(refs, check):
+    """PMCID or DOI xref -> PMID (None when there is no PubMed record), from the pinned file DEF_REFS; missing refs are
+    looked up once (task G2.16) and pinned: PMCIDs with NCBI's PMC id converter, DOIs with Europe PMC (exact DOI match).
+    `--check` is offline."""
+    have = {}
+    if DEF_REFS.exists():
+        with open(DEF_REFS, newline='', encoding='utf-8') as f:
+            have = {r['ref']: int(r['pmid']) if r['pmid'] else None for r in csv.DictReader(f, delimiter='\t')}
+    missing = sorted(set(refs) - have.keys())
+    if missing and check: sys.exit(f'{len(missing)} definition refs have no pinned PMID; run without --check')
+    pmcids = [r.partition(':')[2] for r in missing if r.startswith('PMCID:')]
+    if pmcids:
+        q = urllib.parse.urlencode({'ids': ','.join(pmcids), 'format': 'json', 'tool': 'biolean'})
+        recs = {x['requested-id']: x.get('pmid') for x in get_json(f'{IDCONV}?{q}')['records']}
+        for v in pmcids: have[f'PMCID:{v}'] = int(recs[v]) if recs.get(v) else None
+    for ref in (r for r in missing if r.startswith('DOI:')):
+        val = ref.partition(':')[2]
+        q = urllib.parse.urlencode({'query': f'DOI:"{val}"', 'format': 'json', 'resultType': 'lite'})
+        hits = get_json(f'{EPMC}?{q}')['resultList']['result']
+        pm = {int(h['pmid']) for h in hits if h.get('pmid') and h.get('doi', '').lower() == val.lower()}
+        if len(pm) > 1: sys.exit(f'{ref}: more than one PubMed record {pm}')
+        have[ref] = pm.pop() if pm else None
+        time.sleep(0.2)
+    if missing:
+        with open(DEF_REFS, 'w', newline='', encoding='utf-8') as f:
+            f.write('ref\tpmid\n')
+            for r in sorted(have): f.write(f'{r}\t{have[r] or ""}\n')
+    return have
 
 
 def go_functions(cells, check):
@@ -210,13 +259,18 @@ def build(path, check=False):
             facts[cid][group].append((r, o, how, stem + HELPERS[(stem, k)], neg))
     for f in facts.values():
         for g in GROUPS: f[g].sort(key=lambda x: (list(RELS).index(x[0]), x[1]))
-    papers = {cid: def_pmids(terms[cid]) for cid in cells}
+    refs = {cid: def_refs(terms[cid]) for cid in cells}
+    pmid_of = resolve({r for rs in refs.values() for r in rs if isinstance(r, str)}, check)
+    papers = {cid: list(dict.fromkeys(r if isinstance(r, int) else pmid_of[r] for r in rs
+                                      if isinstance(r, int) or pmid_of[r])) for cid, rs in refs.items()}
+    by_ref = {cid for cid, rs in refs.items() if any(isinstance(r, str) and pmid_of[r] for r in rs)
+              and not any(isinstance(r, int) for r in rs)}  # cells whose only papers come as a PMCID or DOI (G2.16)
     gofn, go_terms, go_left = go_functions(cells, check)
     for d in gofn.values():
         for g in d:
             entities[g] = GO_KIND[go_terms[g]['namespace']]
             if g not in terms: terms[g] = {'name': go_terms[g]['name'], 'lines': []}  # label from GO, for CellEntities
-    return terms, cells, facts, entities, left_out, papers, gofn, go_left
+    return terms, cells, facts, entities, left_out, papers, gofn, go_left, by_ref, pmid_of
 
 
 HEADER = '''/-! # Cell Ontology immune cells: {what}
@@ -300,7 +354,8 @@ functions (capable_of, participates_in). `lacks_plasma_membrane_part` is CL's sh
 term, how CL states it (`How`: a subclass axiom, part of the term's equivalence axiom, or an edge CL's reasoner
 inferred from its curated axioms) and the release. That item carries no paper id.
 
-Papers (task G2.12): when the cell's CL text definition cites papers (`PMID:` xrefs on its `def:` line), `Cell.cite`
+Papers (task G2.12): when the cell's CL text definition cites papers (`PMID:` xrefs on its `def:` line; or `PMCID:` or
+`DOI:` xrefs with a PubMed record, task G2.16), `Cell.cite`
 adds each to every statement of the cell, as a second evidence item: {DEF_ECO}, {dev.eco_label}.
 The paper is cited for the definition as a whole; that it supports each statement has not been checked (task G2.7).
 
@@ -424,7 +479,7 @@ def main():
     check = ap.parse_args().check
     path = fetch()
     sha = bl.sha256(path)
-    terms, cells, facts, entities, left_out, papers, gofn, go_left = build(path, check)
+    terms, cells, facts, entities, left_out, papers, gofn, go_left, by_ref, pmid_of = build(path, check)
     has = {g: {c for c in cells if facts[c][g]} for g in GROUPS}
     cl_fn = set(has['functions'])
     has['functions'] |= gofn.keys()
@@ -470,6 +525,10 @@ def main():
           f'on {len(gofn)} cells ({len(gofn.keys() - cl_fn)} with no CL function), {len(go_pm)} papers; evidence items '
           'by GO code: ' + ', '.join(f'{k} {v}' for k, v in go_codes.most_common()))
     print('  left out of the GAF lines naming a cell:', ', '.join(f'{r} {k}' for r, k in go_left.most_common()))
+    got = sorted(by_ref & all3)
+    print(f'Definitions citing a paper only as a PMCID or DOI (G2.16): {sum(1 for v in pmid_of.values() if v)} of '
+          f'{len(pmid_of)} refs have a PubMed record; {len(by_ref)} cells gain a paper, {len(got)} of them with all three ('
+          + ', '.join(terms[c]['name'] for c in got) + ')')
     no_def = [c for c in all3 if not papers[c]]
     print(f'With all three but no definition paper: {len(no_def)} (' + ', '.join(terms[c]['name'] for c in no_def) + ')')
     print(f'G2 cells share (lineage, markers and functions, each with a paper id): {counts["all_paper"]} of {n}, '
