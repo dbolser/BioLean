@@ -39,6 +39,7 @@ import json
 import os
 import re
 import subprocess
+import threading
 import sys
 import time
 import unicodedata
@@ -138,7 +139,7 @@ class Cache:
             return
         p = self.root / ns / key[:2] / f"{key}.json"
         p.parent.mkdir(parents=True, exist_ok=True)
-        tmp = p.with_suffix(".tmp")
+        tmp = p.with_suffix(f".{os.getpid()}.{threading.get_ident()}.tmp")  # one per writer
         tmp.write_text(json.dumps(value, ensure_ascii=False), encoding="utf-8")
         tmp.replace(p)
 
@@ -256,7 +257,8 @@ class CachedModel:
 # Text and quote matching
 # ---------------------------------------------------------------------------
 
-_TAG = re.compile(r"</?[A-Za-z][A-Za-z0-9]*(?:\s[^<>]*)?/?>")  # a tag, not "P < 0.001"
+# The markup Europe PMC puts in titles and abstracts; anything else with < and > is text ("P < 0.001").
+_TAG = re.compile(r"</?(?:h[1-6]|i|b|u|em|strong|sup|sub|p|br|span|sc|inline-formula|mml:[a-z]+)(?:\s[^<>]*)?/?>", re.I)
 _TRANS = str.maketrans({
     "‐": "-", "‑": "-", "‒": "-", "–": "-", "—": "-", "−": "-",
     "‘": "'", "’": "'", "‚": "'", "′": "'", "“": '"', "”": '"', "„": '"',
@@ -277,13 +279,14 @@ def norm(text: str) -> str:
     return re.sub(r"\s+(?=[,.;:)\]])|(?<=[(\[])\s+", "", t)
 
 
-def find_quote(quote: str, sections: dict[str, str]) -> str:
-    """The first section (abstract, full text) holding the quote word for word, or ""."""
+def find_quote(quote: str, sections: dict[str, list[str]]) -> str:
+    """The first section (abstract, full text) with one piece (the abstract, one paragraph) that
+    holds the quote word for word, or "". A quote never matches across two paragraphs."""
     q = norm(quote).strip(" .")
     if len(q) < 20:
         return ""
-    for name, text in sections.items():
-        if q in norm(text):
+    for name, pieces in sections.items():
+        if any(q in norm(t) for t in pieces):
             return name
     return ""
 
@@ -338,10 +341,10 @@ class Paper:
                    title=plain(r.get("title", "")), abstract=plain(r.get("abstractText", "")),
                    open_access=r.get("isOpenAccess") == "Y")  # fmt: skip
 
-    def sections(self) -> dict[str, str]:
-        s = {"abstract": self.abstract}
+    def sections(self) -> dict[str, list[str]]:
+        s = {"abstract": [self.abstract]}
         if self.full_text:
-            s["full text"] = "\n\n".join(self.full_text)
+            s["full text"] = self.full_text
         return s
 
     def context_for(self, quote: str) -> str:
@@ -542,7 +545,8 @@ def check_quote(link: Link, paper: Paper | None, cand: Candidate, checker: Model
     o = r.output
     if o["mark"] not in MARKS or o["study_type"] not in STUDY_TYPES:
         raise RuntimeError(f"bad checker output {o!r}")
-    sound = bool(o["sound"]) and o["mark"] != "irrelevant" and o["says_link"] == "yes"
+    sound = (bool(o["sound"]) and o["mark"] != "irrelevant" and o["says_link"] == "yes"
+             and (o["mark"] == "refutes" or o["right_direction"] == "yes"))
     row.update(study_type=o["study_type"], says_link=o["says_link"], right_direction=o["right_direction"],
                mark=o["mark"], sound="yes" if sound else "no", reason=" ".join(o["reason"].split()),
                checker_model=r.model, checker_cost_usd=f"{r.cost:.6f}")  # fmt: skip
@@ -776,6 +780,7 @@ def cmd_check(a: argparse.Namespace, checker: Model | None = None, epmc: EuropeP
         cands = [Candidate(link.id, r["pmid"], " ".join(r["quote"].split()),
                            r.get("stance") or r.get("proposed_stance", ""), r.get("id", ""))
                  for r in given if r["link"] == link.id]  # fmt: skip
+        cands = dedupe(cands)
         papers: dict[str, Paper] = {}
         for pmid in dict.fromkeys(c.pmid for c in cands):
             hit = epmc.paper(pmid)

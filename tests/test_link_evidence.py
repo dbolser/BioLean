@@ -107,13 +107,17 @@ def links_file(tmp_path: pathlib.Path) -> pathlib.Path:
 
 def test_norm_and_find_quote() -> None:
     assert le.norm("α‐synuclein  “x” – y (a )") == 'α-synuclein "x" - y (a)'
-    secs = {"abstract": le.plain(ABSTRACT_1)}
+    secs = {"abstract": [le.plain(ABSTRACT_1)]}
     assert le.find_quote("which led to accumulation of α-synuclein aggregates", secs) == "abstract"
     assert le.find_quote("which led to accumulation of alpha-synuclein aggregates", secs) == ""
     assert le.find_quote("Background: We knocked out GBA1 in neurons.", secs) == ""  # section label is not text
     assert le.find_quote("short", secs) == ""  # too short to count
     stats = le.plain("<h4>Results</h4>Fewer cells (P < 0.001 and P > 0.2) died.<sup>®</sup> <i>In vivo</i> too.")
     assert stats == "Results Fewer cells (P < 0.001 and P > 0.2) died. ® In vivo too."
+    assert le.plain("x <y than z> w") == "x <y than z> w"
+    two = {"full text": ["The first paragraph ends here.", "Second unrelated one starts now."]}
+    assert le.find_quote("first paragraph ends here. Second unrelated one starts", two) == ""
+    assert le.find_quote("Second unrelated one starts", two) == "full text"
 
 
 def test_full_text_paragraphs_and_pick() -> None:
@@ -198,3 +202,25 @@ def test_links_file_is_valid() -> None:
     assert all(k.lean["claim"].startswith(".effect ") for k in links)
     with pytest.raises(ValueError):
         le.load_links(ROOT / "data/evidence/parkinsons_links.json", ["nope"])
+
+
+def test_sound_needs_the_right_direction_for_support() -> None:
+    paper = le.Paper.from_epmc(epmc_record("222", ABSTRACT_2))
+    cand = le.Candidate("X1", "222", "Lysosomal failure did not change synuclein aggregation in mice.", "support")
+
+    def answer(mark: str, direction: str):
+        return FakeModel("c", lambda s, p: {"study_type": "animal", "says_link": "yes", "right_direction": direction,
+                                            "mark": mark, "sound": True, "reason": "r"})  # fmt: skip
+
+    assert le.check_quote(LINK, paper, cand, answer("supports", "no"))["sound"] == "no"
+    assert le.check_quote(LINK, paper, cand, answer("supports", "yes"))["sound"] == "yes"
+    assert le.check_quote(LINK, paper, cand, answer("refutes", "not applicable"))["sound"] == "yes"
+
+
+def test_check_mode_drops_duplicate_quotes(tmp_path: pathlib.Path, links_file: pathlib.Path) -> None:
+    known = tmp_path / "known.tsv"
+    row = "K\tX1\t222\toppose\tyes\tno\tLysosomal failure did not change synuclein aggregation in mice.\n"
+    known.write_text("id\tlink\tpmid\tstance\tsays_link\tsound\tquote\n" + row + row)
+    c = FakeModel("checker", checker_answer)
+    le.cmd_check(args(tmp_path, links_file, quotes=str(known), lean=None), c, le.EuropePMC(le.Cache(None), FakeWeb()))
+    assert len(le.read_tsv(tmp_path / "out" / "marks.tsv")) == 1 and len(c.calls) == 1
