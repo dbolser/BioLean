@@ -46,6 +46,12 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
+- **G3.13 Parkinson's symptoms joined** (Opus, delegated thread, 2026-12-12 08:19 UTC).
+- **G1.11b Compile the Kimball claims** (Opus, PR 41, 2026-12-12 07:20 UTC).
+- **G1.9a review fixes** (Opus, PR 44, 2026-12-12 08:28 UTC).
+- **G2.17b Functions from the CL definitions' own text** (Opus, delegated, 2026-12-12 09:0x UTC).
+- **G1.9b AQA section 3.3 plain rows** (Opus, delegated, 2026-12-12 09:0x UTC).
+
 ## Ready
 
 Seeded by S1 from `docs/plan-2026-12-goals.md` section 4, which has the order, what each task
@@ -160,6 +166,10 @@ Days 6 to 10:
   <slug>`; Parkinson's: a target for 27 of 29 drugs, 17 PubMed ids, mostly labels) and used it to pick each drug's
   step by hand from its class. Left to do: run it for all 110 diseases and link each target gene to its model step
   via GO or Reactome; count how many treatment rows it closes.
+- **G3.14 SIGNOR's Parkinson's pathway against the 56 links** (code, small; coordinator rule 4 check, 2026-12-12
+  09:xx UTC; do before G3.7). SIGNOR curates a Parkinson's disease pathway as causal edges (up or down regulates),
+  each with a PubMed id. Map its entities to the model's steps and count how many of the 56 unsigned links it states
+  with a paper; those skip the Europe PMC search and need only the quote check.
 - **G1.5 Hard-topic probe** (deep; after G1.2). 40 rows from genetics, populations, ecosystems.
 - **G1.6 OCR A as the untuned check** (bulk; after G1.4).
 - **C6 More ontologies on existing kinds; local-term table and lint** (code; G3.3 merged, ready). Start
