@@ -40,14 +40,13 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 | id | goal | measure | now |
 |---|---|---|---|
-| G1 | Formalise 90 percent of A-level biology in Lean | share of AQA 7402 knowledge rows (`data/alevel/spec.tsv`) whose claims all compile and, read back in English, say the whole row. OCR A and 200 mark-scheme points are checks we do not tune to | 64.8 percent: 195 of 301 AQA knowledge rows said whole by their compiled claims read back in English; 58 in part, 13 not at all, 35 with no claim (`scripts/coverage/g1.py`, Haiku judge, `docs/g1-judge.md`; a selector rerun moves it by a few rows). Every plain row of 3.2 to 3.8 is whole (3.1: 36 of 41 plain rows); 1,530 claims on 935 terms, 558 local, no claim has evidence yet. Of the 106 rows not whole, 101 are topic headings: 95 in 3.2 to 3.8 wait for required facts (G1.13b to h, Dan's call), 6 are 3.1's pinned rows (66 of 73 facts stated). Before G1.4: 0.3 percent |
+| G1 | Formalise 90 percent of A-level biology in Lean | share of AQA 7402 knowledge rows (`data/alevel/spec.tsv`) whose claims all compile and, read back in English, say the whole row. OCR A and 200 mark-scheme points are checks we do not tune to | 65.4 percent: 197 of 301 AQA knowledge rows said whole by their compiled claims read back in English; 57 in part, 13 not at all, 34 with no claim (`scripts/coverage/g1.py`, Haiku judge, `docs/g1-judge.md`; a selector rerun moves it by a few rows). Every plain row of 3.2 to 3.8 is whole, and 40 of 41 of 3.1 (3.1.4.2-6, history of ideas, has no claim); 1,538 claims on 936 terms, 558 local, no claim has evidence yet. Of the 104 rows not whole, 103 are topic headings: 95 in 3.2 to 3.8 wait for required facts (G1.13b to h, Dan's call), 8 are 3.1's pinned rows (64 of 73 facts stated). Before G1.4: 0.3 percent |
 | G2 | Capture 90 percent of human immunology, with evidence, in a formal model | the lowest of five shares, each stated in Lean with a paper: immune cells (CL, 576), processes (GO, 662), genes (GO annotation, 1,364), reactions (Reactome, 1,917), inborn errors (IUIS, 559); lists in `data/immunology/` | 16.0 percent, set by cells: cells 92 of 576 (16.0; 81 without mouse evidence), processes 258 of 662 (39.0), genes 1,364 of 1,364 (by construction), reactions 1,894 of 1,917 (98.8; 505 in full), inborn errors 438 of 559 (78.4). PRs 29 to 35, 39, 43, 48, 49, 51, 52, 54, 55, 57, 66, 71 and 72 |
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 0 of 100 small. Parkinson's lowest share 12.1 percent (symptoms, 15 of 124; 12 before G3.13b); steps 15.8, treatments 62.1, genes 73.3 percent |
 
 ## In progress
 
 - G2.9f papers for the 46 OMIM-disease inborn-error rows: Opus, delegated thread, 2026-12-12 14:40 UTC.
-- G1.4b finish AQA section 3.1: Opus, delegated thread, 2026-12-12 16:05 UTC; PR 73 open, merged with main by the coordinator.
 - G3.13c Parkinson's new symptom links: Opus, delegated thread, 2026-12-12 16:00 UTC; PR 74 open.
 - G2.16b checked lineage quotes for the 33 cells: Opus, delegated thread, 2026-12-12 16:42 UTC.
 - G2.17g definition-text functions for the 12 HuBMAP-marker cells: Opus, delegated thread, 2026-12-12 17:0x UTC.
@@ -66,6 +65,13 @@ Each goal needs a measure that a script can compute. The measures below are prop
   3.8.2.3-1 (benign against malignant) has no claim: both are headings, so they wait on G1.13h's facts, but the claims
   are plain biology (an oncogene raises cell division; a tumour suppressor gene lowers it; methylation of a tumour
   suppressor gene silences it). Write them with the 3.8 file if Dan's G1.13 call is slow.
+- **G1.4c 3.1's pinned rows the G1.4b rerun lost** (small; from G1.4b). The selector rerun cost 3.1.3-6 its F3 (many
+  energy-rich C-H bonds make a compact store; both judges) and 3.1.3-9 its F1 (Haiku only; Opus whole). F3 is a "so"
+  (C12); F1 flips with the selector. Facts stated 66 to 64 of 73. Try a claim that says many C-H bonds per mass
+  without a "count" (counts are parts) before waiting on C12; rerun the selector and both judges on 3.1.3.
+- **G1.9l History of ideas has no read-back** (deep, tiny; from G1.4b). 3.1.4.2-6 (ideas about enzymes revised: lock
+  and key to induced fit) is the last plain row of 3.1 with no claim, and 3.1.5.1-6 (DNA once doubted) needs the same.
+  The `Rivalry` layer holds this but is not a claim; weigh a read-back for a superseded hypothesis beside C12.
 - **G1.9i A difference of quantities** (deep, small; from G1.9d and G1.9e). 3.5.3-5 (NPP = GPP - R) moves between
   whole and in part with the selector, because the core states equations only as signs (`determined by` plus signed
   effects). A `difference` claim form (Q = A - B, with read-back) would settle it and 3.5.3-7 (N = I - (F + R)); weigh
@@ -160,18 +166,14 @@ Days 1 to 3:
 - **G1.12b Deeper retrieval, if worth $0.30** (code, small; from G1.12). Of the 181 claims the selector added, 17
   came from candidates ranked 16 to 20; rerun `select_claims.py` with 40 candidates and see if any row moves. Not
   likely to add "yes" rows: for 175 rows the selector chose nothing from 20 (`docs/g1-judge.md`).
-- **G1.13b to h Required facts for the other heading rows** (bulk; not ready: waits on Dan's call on the v1 merge route, under Blocked; **now the main block on G1**: with every plain row of 3.2 to 3.8 whole (G1.9g), 95 of the 106 rows not whole are these headings, 6 are 3.1's pinned rows and 5 are plain rows of 3.1). One task per
+- **G1.13b to h Required facts for the other heading rows** (bulk; not ready: waits on Dan's call on the v1 merge route, under Blocked; **now the main block on G1**: with every plain row of 3.2 to 3.8 whole (G1.9g) and 40 of 41 of 3.1 (G1.4b), 95 of the 104 rows not whole are these headings, 8 are 3.1's pinned rows and 1 is 3.1's history row 3.1.4.2-6). One task per
   section, 109 rows: b 3.2 cells (20 heading rows), c 3.3 exchange (21), d 3.4 genetic information
   (10), e 3.5 energy transfers (5), f 3.6 response (28), g 3.7 genetics and populations (12), h 3.8
   gene expression (13). Write the whole section, run both Haiku controls and the copy test, rerun
   the judge. About 12 of these rows are skills filed as knowledge (see "G1 denominator").
 - **G1.3 Blockers ranked** (bulk; after G1.2). Tag each uncovered AQA row with one of the 12
   fixed blockers.
-- **G1.4b Finish section 3.1** (code, small; from G1.4, PR 40). Three rows need only better claims: 3.1.2-1
-  (glucose, galactose, fructose as monomers of carbohydrates), 3.1.4.2-2 (the site moulds round the substrate; the
-  enzyme is free to act again), 3.1.5.1-5 (RNA is short). Edit `data/alevel/written/aqa-3.1.tsv`, run
-  `scripts/alevel/emit_written.py`, build `ALevel`, rerun selector and judge. The other 12 rows wait on C12; judge noise moves 3.1.3-5 and 3.1.3-9 between whole and in part (G1.9a run: 3.1.3-5 whole, 3.1.3-9 in part).
-- **G1.17 A source for each written claim** (bulk; ready: Kimball claims are in `data/textbook/kimball/claims/`, PR 37). The 391 statements of
+- **G1.17 A source for each written claim** (bulk; ready: Kimball claims are in `data/textbook/kimball/claims/`, PR 37). The 399 statements of
   `BioLean/Lib/ALevel/AQA31.lean` carry no evidence. Match each to a Kimball sentence (or a ChEBI or GO axiom) and
   emit it as evidence; report how many find one.
 - **C12 A reason link between two claims** (deep; prototype beside the core; from G1.4). "C1 because C2" over
@@ -419,6 +421,12 @@ Any time:
 - Evidence kinds: keep the 13 kinds, store the ECO code, weights from a table (task C4).
 
 ## Done (last 7 days)
+
+- 2026-12-12 pull request 73 (G1.4b, Opus 5.5): the last plain rows of AQA 3.1. **G1 64.8 to 65.4 percent (195 to 197
+  of 301); 40 of 3.1's 41 plain rows whole** for Haiku and Opus. 8 claims: cellulose named via GO:0030244 (ChEBI's label
+  is the glucan), DNA as every cellular genome, RNA 20 to 10,000 nucleotides, ATP synthase in both processes. Opus review:
+  1 false (RNA virus genomes in cells), 1 softened. 3.1.4.2-6 (history of ideas) keeps no claim (G1.9l). The selector
+  rerun cost 3.1.3-6 and 3.1.3-9 a fact each (G1.4c); 3.1.3-5 stayed whole.
 
 - 2026-12-12 pull request 72 (G2.16c, Opus 5.5): HuBMAP ASCT+B tables as the paper for cell markers. **Cells share 83
   to 92 of 576 (16.0 percent; 73 to 81 without mouse evidence); G2 moves with it.** 916 `cell expresses gene`
