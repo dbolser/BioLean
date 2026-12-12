@@ -45,7 +45,9 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
-(none)
+- **G1.10b** Kimball bulk claims run. Sonnet 5.5 driving Haiku, delegated worktree, started 2026-12-12 06:xx UTC.
+- **C1** Scale test. Sol (gpt-6.2-sol), delegated worktree, started 2026-12-12 06:xx UTC.
+- **G2.9c** Match the 65 unmatched inborn errors. Opus 5.5, delegated worktree, started 2026-12-12 07:xx UTC.
 
 ## Ready
 
@@ -53,14 +55,15 @@ Seeded by S1 from `docs/plan-2026-12-goals.md` section 4, which has the order, w
 needs first, and the model tier. "after X" means X must be merged first.
 
 Days 1 to 3:
-- **G2.9b Steps for the inborn errors without one** (code; after G2.9). 297 of 559 IUIS rows have no
-  step, 280 because the gene has no experimental immune GO annotation. Rule 4 options, in order: the gene's
-  other experimental GO process annotations (not only immune), Reactome (after G2.8), GO-CAM (G2.5). Also
-  link IUIS's own cell columns (T, B, NK, neutrophil counts) to the CL cells as cited to the IUIS paper.
+- **G2.9d Symptoms for the inborn errors without one** (code; G2.9b merged). Symptoms now cap the inborn-errors
+  share: 208 of 559 rows have none (138 with no OMIM disease, 70 whose disease has no immune HPO annotation citing a
+  paper); steps cap only 76. Rule 4: Orphanet's HPO annotations (orphadata) for rows with no OMIM match, after G2.9c.
+- **G2.9e IUIS cell columns as cell links** (code, small). Link IUIS's own T, B, NK and neutrophil count columns to
+  the CL cells (`BioLean.Immune.CL`), cited to the IUIS paper (PMID 41608114). Left over from G2.9b.
 - **G2.13 UniProt function notes as steps** (code, small; coordinator rule 4 check, 2026-12-12 06:xx UTC).
-  If G2.9b leaves genes with no experimental GO process, UniProt's reviewed entries carry "Function" and
+  G2.9b (PR 30) left 59 rows whose gene has no experimental GO process. UniProt's reviewed entries carry "Function" and
   "Involvement in disease" notes with PMID evidence (ECO:0000269) for most IEI genes. Count how many of the
-  280 step-less genes have one; if many, import them as cited steps instead of curating by hand.
+  59 step-less rows' genes have one; if many, import them as cited steps instead of curating by hand.
 - **G2.9c Match the 65 unmatched inborn errors to a disease** (code, small; after G2.9). 52 ambiguous
   between OMIM diseases of one gene and 13 conflicting on inheritance (`data/immunology/iei_stated.tsv`,
   `match`). Rule 4: try Orphanet's IUIS-coded classification or MONDO's OMIM and Orphanet xrefs before a
@@ -276,6 +279,10 @@ Any time:
   A fresh worktree's full build: 4.5 seconds, nothing compiled (before: every worktree compiled its own
   copy, 30 to 60 minutes under the lock); a one-line leaf change 3.8 seconds. A core-file change still
   costs: `Evidence.lean` recompiled 72 modules in 63 minutes. One `lean` peaked at 20.8 GB, so one lock slot.
+- 2026-12-12 pull request 30 (G2.9b, Opus 5.5): steps for the inborn errors without one. **Share 314 of 559
+  (56.2 percent)**, up from 176. A gene with no experimental immune GO annotation takes its other experimental GO
+  process annotations (221 rows gain a step; 215 proteins, 1,140 statements). Weaker meaning for those rows ("a process
+  the gene acts in"); `iei_stated.tsv` `step_source` marks them. 76 rows still have no step; symptoms now cap (G2.9d).
 - 2026-12-12 pull request 27 (G2.9, Opus 5.5): inborn errors of immunity as Lean rows
   (`BioLean/Lib/Immune/IEI*.lean`, `scripts/immunology/import_iei.py`). **Share 176 of 559 (31.5 percent)**: a
   broken step (G2.3's GO statements, reused) and an immune symptom (HPO phenotype.hpoa, PMID), each with a paper.
@@ -307,7 +314,7 @@ Any time:
 - 2026-12-12 pull request 21 (G2.2, Opus 5.5): Cell Ontology immune cells in Lean
   (`BioLean/Lib/Immune/Cells.lean`, `data/immunology/cells_stated.tsv`). From CL axioms: lineage for 576 of
   576 cells, a marker for 349, a function for 113, all three for 64. CL axioms cite no papers, so the cells
-  share with a paper is not measured: at most 64 (11.1 percent). See G2.10.
+  share with a paper is not measured: at most 64 (11.1 percent). See G2.12 (PR 29).
 - 2026-12-12 pull request 20 (G2.3, Opus 5.5): human experimental GO immune annotations in Lean. Processes
   258 of 662 (39.0 percent) stated; genes 1,364 of 1,364 (true by construction). 89.5 percent of the 2,856
   statements rest on one paper (C2 moves these).

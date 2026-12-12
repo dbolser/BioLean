@@ -91,7 +91,8 @@ if anything differs. Anatomy labels come from UBERON v2026-06-23 (`uberon-basic.
 
 `scripts/immunology/import_iei.py` turns each of the 559 IUIS rows into a Lean `Row` (`BioLean/Lib/Immune/IEI*.lean`,
 in the default build) of gene, OMIM disease, broken step and immune symptom, and writes `iei_stated.tsv` (one line per
-row: match, steps, symptoms, distinct papers, stated) and `iei_pmid_years.tsv` (595 papers, PubMed year). `--check`
+row: match, step source, steps, symptoms, distinct papers, stated) and `iei_pmid_years.tsv` (1,395 papers, PubMed
+year). `--check`
 regenerates offline. Sources, all pinned by sha256 in the script:
 
 - **Rows:** the IUIS table. It cites no paper per row and gives no symptoms per disease (its HPO columns are one term
@@ -109,13 +110,18 @@ regenerates offline. Sources, all pinned by sha256 in the script:
   manual evidence (PCS, TAS) with a PMID: `disease has phenotype term`, 2,874 statements on 343 diseases. Left out, of
   the 412 matched diseases' immune annotations: automatic (IEA) 343, OMIM-only references 208.
 - **Step:** reused, not redefined: the row's `steps` are `BioLean.Immune.GO.gene_UniProtKB_...statements`, the gene's
-  experimental GO immune annotations from task G2.3. A step is "a GO immune process this gene acts in", not the one
-  step the disease breaks.
+  experimental GO immune annotations from task G2.3 (262 rows). A gene with none takes its other experimental GO
+  process annotations (task G2.9b, 221 rows): the same GAF and filter without the immune branch, stated the same way
+  as `GO.other_UniProtKB_...` (`IEISteps*.lean`; 215 proteins, 1,140 statements, 835 papers). Their new terms and
+  makers are in `IEIStepTerms.lean` in the GO namespace, so each term is one constant. A step is "a GO process this
+  gene acts in", not the one step the disease breaks; for the 221 it is not an immune process (ACTB: actin
+  filament organisation).
 
-**Inborn-errors share: 176 of 559 (31.5 percent)** have a step and an immune symptom, each with a paper (checked by
-the kernel, `IEI.with_paper`). Beside it: 262 rows with a step (297 without: 280 whose gene has no experimental
-immune GO annotation, 2 unresolved symbols, 15 with no single gene); 351 with a symptom (138 rows have no OMIM
-disease; 70 have one with no immune HPO annotation citing a paper). 101 of the 176 rest their symptoms on one paper.
+**Inborn-errors share: 314 of 559 (56.2 percent)** have a step and an immune symptom, each with a paper (checked by
+the kernel, `IEI.with_paper`): 176 with an immune step, 138 with another GO process step. Beside it: 483 rows with a
+step (76 without: 59 whose gene has no experimental GO process annotation at all, 2 unresolved symbols, 15 with no
+single gene); 351 with a symptom (138 rows have no OMIM disease; 70 have one with no immune HPO annotation citing a
+paper). The symptom layer now caps the share. 56 of the 221 other-step rows rest their steps on one paper.
 
 ## A sixth list: signals between cells
 
