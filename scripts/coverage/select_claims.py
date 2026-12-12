@@ -258,9 +258,10 @@ def cmd_run(args: argparse.Namespace) -> None:
                 print(f"  failed: {e}", file=sys.stderr)
                 continue
             _, kept, new = plans[r.key]
-            if kept or new != c:  # an earlier choice stands: only claims new to the row may join it
+            fresh_row = r.key in stale  # text changed, --fresh, or never selected: no history to keep
+            if not fresh_row:  # an earlier choice stands: only claims new to the row may join it
                 chosen = kept + [x for x in chosen if x in new and x not in kept]
-            old = saved.get(r.key) if not args.fresh and new != c else None
+            old = None if fresh_row else saved.get(r.key)
             saved[r.key] = {
                 "board": r.board, "spec_id": r.spec_id, "input_sha256": input_sha256(r), "model": resolved,
                 "cost_usd": f"{cost:.6f}", "chosen_ids": ";".join(chosen), "candidate_ids": merge(old, c),

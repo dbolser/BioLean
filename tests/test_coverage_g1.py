@@ -322,6 +322,24 @@ def test_a_new_candidate_may_only_join_a_selection(monkeypatch: pytest.MonkeyPat
     assert "test-related" in select_claims.ids(after["candidate_ids"])
 
 
+def test_history_survives_when_every_candidate_is_new(monkeypatch: pytest.MonkeyPatch, tmp_path) -> None:
+    """An unchanged row with no kept claim whose candidates are all new keeps its earlier offers (Codex, PR 80), so a
+    candidate it once rejected is not new when it comes back."""
+    row = next(r for r in select_claims.mapped_rows() if r.key == ROW)
+    saved = dict(select_claims.load()[ROW], chosen_ids="", candidate_ids="old-a;old-b")
+    out = tmp_path / "selected.tsv"
+    monkeypatch.setattr(select_claims.judge, "board_wording", lambda: (set(), set()))
+    monkeypatch.setattr(select_claims.judge, "redact", lambda text: text)
+    with out.open("w", encoding="utf-8") as f:
+        f.write("\t".join(select_claims.COLUMNS) + "\n" + "\t".join(saved[c] for c in select_claims.COLUMNS) + "\n")
+    monkeypatch.setattr(select_claims, "candidates", lambda r, keep=(): ["new-c"])
+    monkeypatch.setattr(select_claims, "call", lambda model, r, c: (["new-c"], "test", 0.0, "fake"))
+    select_claims.main(["run", "--model", "fake", "--rows", ROW[1], "--out", str(out)])
+    after = select_claims.load(out)[ROW]
+    assert select_claims.ids(after["chosen_ids"]) == ["new-c"]
+    assert select_claims.ids(after["candidate_ids"]) == ["new-c", "old-a", "old-b"]
+
+
 def test_rows_read_mapper_claims_then_chosen_then_written_ones() -> None:
     mapped = {r.key: r for r in judge.load_rows(selected=False)}
     both = {r.key: r for r in judge.load_rows()}
