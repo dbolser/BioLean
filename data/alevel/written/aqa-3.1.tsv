@@ -1,0 +1,393 @@
+id	rows	claim	text
+aqa-3.1.1-1.a	3.1.1-1	.rel #char @organisms @diversity	Living things are diverse in form
+aqa-3.1.1-1.b	3.1.1-1	.rel #part @organisms @nucleic_acid	Every organism has nucleic acid
+aqa-3.1.1-1.c	3.1.1-1	.rel #part @organisms @protein	Every organism has protein
+aqa-3.1.1-1.d	3.1.1-1	.rel #part @organisms @carbohydrate	Every organism has carbohydrate
+aqa-3.1.1-1.e	3.1.1-1	.rel #part @organisms @lipid	Every organism has lipid
+aqa-3.1.1-1.f	3.1.1-1	.rel #cap @organisms @translation	Every organism makes protein by translation
+aqa-3.1.1-2.a	3.1.1-2;3.1.1-3	.rel #mono @polymer @monomer	A polymer is built from monomer units
+aqa-3.1.1-2.b	3.1.1-2	.less @monomer @polymer @size	A monomer is smaller than a polymer
+aqa-3.1.1-2.c	3.1.1-2;3.1.1-3	.rel #in @polymerisation @monomer	Polymerisation takes in monomers
+aqa-3.1.1-2.d	3.1.1-2;3.1.1-3	.rel #out @polymerisation @polymer	Polymerisation gives a polymer
+aqa-3.1.1-2.e	3.1.1-2	.rel #mono @macromolecule @monomer	A large molecule is built from monomer units
+aqa-3.1.1-3.a	3.1.1-3	.atLeast @polymer @monomer 2	A polymer has two or more monomers
+aqa-3.1.1-3.b	3.1.1-3	.rel #cov (@monomer.refine Rel.partOf @polymer) @monomer	In a polymer each monomer is covalently bonded to another
+aqa-3.1.1-4.a	3.1.1-4	.rel #isa @nucleotide @monomer	A nucleotide is a monomer
+aqa-3.1.1-4.b	3.1.1-4	.rel #isa @amino_acid @monomer	An amino acid is a monomer
+aqa-3.1.1-4.c	3.1.1-4	.rel #isa @monosaccharide @monomer	A monosaccharide is a monomer
+aqa-3.1.1-5.a	3.1.1-5	.consumes @condensation @molecule 2	A condensation reaction uses two molecules
+aqa-3.1.1-5.b	3.1.1-5	.produces @condensation @chemical_bond 1	A condensation reaction makes one chemical bond
+aqa-3.1.1-5.c	3.1.1-5;3.1.7-1	.produces @condensation @water 1	A condensation reaction releases one molecule of water
+aqa-3.1.1-5.d	3.1.1-5	.rel #synth @condensation @chemical_bond	A condensation reaction forms a chemical bond
+aqa-3.1.1-5.e	3.1.1-5	.produces @condensation @molecule 1	A condensation reaction gives one joined molecule
+aqa-3.1.1-6.a	3.1.1-6;3.1.7-1	.consumes @hydrolysis @water 1	A hydrolysis reaction uses one molecule of water
+aqa-3.1.1-6.b	3.1.1-6	.rel #break @hydrolysis @chemical_bond	A hydrolysis reaction breaks a chemical bond
+aqa-3.1.1-6.c	3.1.1-6	.produces @hydrolysis @molecule 2	A hydrolysis reaction gives two molecules
+aqa-3.1.1-6.d	3.1.1-6	.consumes @hydrolysis @molecule 1	A hydrolysis reaction splits one molecule
+aqa-3.1.2-1.a	3.1.2-1	.rel #mono @polysaccharide @monosaccharide	A polysaccharide is built from monosaccharides
+aqa-3.1.2-1.b	3.1.2-1	.rel #mono @disaccharide @monosaccharide	A disaccharide is built from monosaccharides
+aqa-3.1.2-1.c	3.1.2-1	.rel #isa @glucose @monosaccharide	Glucose is a monosaccharide
+aqa-3.1.2-1.d	3.1.2-1	.rel #isa @galactose @monosaccharide	Galactose is a monosaccharide
+aqa-3.1.2-1.e	3.1.2-1	.rel #isa @fructose @monosaccharide	Fructose is a monosaccharide
+aqa-3.1.2-1.f	3.1.2-1	.rel #isa @polysaccharide @carbohydrate	A polysaccharide is a carbohydrate
+aqa-3.1.2-1.g	3.1.2-1	.rel #isa @disaccharide @carbohydrate	A disaccharide is a carbohydrate
+aqa-3.1.2-1.h	3.1.2-1	.less @monosaccharide @polysaccharide @size	A monosaccharide is smaller than a polysaccharide
+aqa-3.1.2-2.a	3.1.2-2;3.1.2-3	.rel #isa @mono_condensation @condensation	Joining two monosaccharides is a condensation reaction
+aqa-3.1.2-2.b	3.1.2-2;3.1.2-3	.consumes @mono_condensation @monosaccharide 2	It uses two monosaccharides
+aqa-3.1.2-2.c	3.1.2-2	.produces @mono_condensation @glycosidic_bond 1	It makes one glycosidic bond
+aqa-3.1.2-2.d	3.1.2-2	.count @disaccharide @glycosidic_bond 1	A disaccharide has one glycosidic bond
+aqa-3.1.2-2.e	3.1.2-2	.rel #cov (@monosaccharide.refine Rel.partOf @disaccharide) @monosaccharide	A glycosidic bond joins two monosaccharides covalently
+aqa-3.1.2-3.a	3.1.2-3	.produces @mono_condensation @disaccharide 1	Condensation of two monosaccharides gives one disaccharide
+aqa-3.1.2-3.b	3.1.2-3	.count @maltose @glucose 2	Maltose is two glucose units
+aqa-3.1.2-3.c	3.1.2-3	.count @sucrose @glucose 1	Sucrose has one glucose unit
+aqa-3.1.2-3.d	3.1.2-3	.count @sucrose @fructose 1	Sucrose has one fructose unit
+aqa-3.1.2-3.e	3.1.2-3	.count @lactose @glucose 1	Lactose has one glucose unit
+aqa-3.1.2-3.f	3.1.2-3	.count @lactose @galactose 1	Lactose has one galactose unit
+aqa-3.1.2-3.g	3.1.2-3	.rel #formed @maltose @mono_condensation	Maltose is formed by condensation of two monosaccharides
+aqa-3.1.2-3.h	3.1.2-3	.rel #formed @sucrose @mono_condensation	Sucrose is formed by condensation of two monosaccharides
+aqa-3.1.2-3.i	3.1.2-3	.rel #formed @lactose @mono_condensation	Lactose is formed by condensation of two monosaccharides
+aqa-3.1.2-3.j	3.1.2-3	.rel #isa @maltose @disaccharide	Maltose is a disaccharide
+aqa-3.1.2-3.k	3.1.2-3	.rel #isa @sucrose @disaccharide	Sucrose is a disaccharide
+aqa-3.1.2-3.l	3.1.2-3	.rel #isa @lactose @disaccharide	Lactose is a disaccharide
+aqa-3.1.2-4.a	3.1.2-4	.rel #isa @glucose @hexose	Glucose is a hexose
+aqa-3.1.2-4.b	3.1.2-4	.count @glucose @carbon_atom 6	Glucose has six carbon atoms
+aqa-3.1.2-4.c	3.1.2-4	.count @glucose @hydrogen_atom 12	Glucose has twelve hydrogen atoms
+aqa-3.1.2-4.d	3.1.2-4	.count @glucose @oxygen_atom 6	Glucose has six oxygen atoms
+aqa-3.1.2-4.e	3.1.2-4	.count @glucose @glucose_ring 1	A glucose molecule has one ring
+aqa-3.1.2-4.f	3.1.2-4	.count @glucose_ring @carbon_atom 5	The ring holds five carbon atoms
+aqa-3.1.2-4.g	3.1.2-4	.count @glucose_ring @oxygen_atom 1	The ring holds one oxygen atom
+aqa-3.1.2-4.h	3.1.2-4	.notRel Rel.partOf @glucose_c6 @glucose_ring	Carbon 6 is outside the ring
+aqa-3.1.2-4.i	3.1.2-4	.rel #isa @alpha_glucose @glucose	Alpha-glucose is a form of glucose
+aqa-3.1.2-4.j	3.1.2-4	.rel #isa @beta_glucose @glucose	Beta-glucose is a form of glucose
+aqa-3.1.2-5.a	3.1.2-5;3.1.2-6;3.1.2-7	.rel #isa @glc_condensation @condensation	Joining many glucose molecules is a condensation reaction
+aqa-3.1.2-5.b	3.1.2-5	.rel #in @glc_condensation @glucose	It takes in glucose
+aqa-3.1.2-5.c	3.1.2-5	.rel #out @glc_condensation @polysaccharide	It gives a polysaccharide
+aqa-3.1.2-5.d	3.1.2-5	.rel #mono (@polysaccharide.refine #formed @glc_condensation) @glucose	A polysaccharide made this way is built from glucose
+aqa-3.1.2-6.a	3.1.2-6;3.1.2-8	.rel #mono @glycogen @alpha_glucose	Glycogen is built from alpha-glucose
+aqa-3.1.2-6.b	3.1.2-6	.rel #mono @starch @alpha_glucose	Starch is built from alpha-glucose
+aqa-3.1.2-6.c	3.1.2-6	.rel #formed @glycogen @glc_condensation	Glycogen is formed by condensation of many glucose molecules
+aqa-3.1.2-6.d	3.1.2-6	.rel #formed @starch @glc_condensation	Starch is formed by condensation of many glucose molecules
+aqa-3.1.2-6.e	3.1.2-6	.rel #isa @glycogen @polysaccharide	Glycogen is a polysaccharide
+aqa-3.1.2-6.f	3.1.2-6	.rel #isa @starch @polysaccharide	Starch is a polysaccharide
+aqa-3.1.2-7.a	3.1.2-7;3.1.2-8	.rel #mono @cellulose @beta_glucose	Cellulose is built from beta-glucose
+aqa-3.1.2-7.b	3.1.2-7	.rel #formed @cellulose @glc_condensation	Cellulose is formed by condensation of many glucose molecules
+aqa-3.1.2-7.c	3.1.2-7	.rel #isa @cellulose @polysaccharide	Cellulose is a polysaccharide
+aqa-3.1.2-8.a	3.1.2-8	.rel #role (@starch.inCtx { cellType := @plant_cell }) @storage_carbohydrate	Starch is the storage carbohydrate of plant cells
+aqa-3.1.2-8.b	3.1.2-8	.rel #part @starch @amylose	Starch contains amylose
+aqa-3.1.2-8.c	3.1.2-8	.rel #part @starch @amylopectin	Starch contains amylopectin
+aqa-3.1.2-8.d	3.1.2-8	.rel #mono @amylose @alpha_glucose	Amylose is built from alpha-glucose
+aqa-3.1.2-8.e	3.1.2-8	.rel #mono @amylopectin @alpha_glucose	Amylopectin is built from alpha-glucose
+aqa-3.1.2-8.f	3.1.2-8	.rel #char @amylose @unbranched	Amylose is unbranched
+aqa-3.1.2-8.g	3.1.2-8	.rel #part @amylose @a14	Amylose has 1,4 glycosidic bonds
+aqa-3.1.2-8.h	3.1.2-8	.rel #char @amylose @coiled	Amylose coils into a helix
+aqa-3.1.2-8.i	3.1.2-8	.mediatedBy @amylose .pos (.phenotype @compactness) (.phenotype @coiled)	Coiling makes amylose compact
+aqa-3.1.2-8.j	3.1.2-8	.rel #char @amylopectin @branched	Amylopectin is branched
+aqa-3.1.2-8.k	3.1.2-8	.rel #part @amylopectin @a14	Amylopectin has 1,4 glycosidic bonds
+aqa-3.1.2-8.l	3.1.2-8	.rel #part @amylopectin @a16	Amylopectin has 1,6 glycosidic bonds at its branches
+aqa-3.1.2-8.m	3.1.2-8	.rel #part @amylopectin @branch_end	Amylopectin has branch ends
+aqa-3.1.2-8.n	3.1.2-8	.effect @branch_end .pos (.phenotype @release_rate)	More branch ends let enzymes release glucose faster
+aqa-3.1.2-8.o	3.1.2-8	.rel #role (@glycogen.inCtx { cellType := @animal_cell }) @storage_carbohydrate	Glycogen is the storage carbohydrate of animal cells
+aqa-3.1.2-8.p	3.1.2-8	.rel #part @glycogen @a14	Glycogen has 1,4 glycosidic bonds
+aqa-3.1.2-8.q	3.1.2-8	.rel #part @glycogen @a16	Glycogen has 1,6 glycosidic bonds
+aqa-3.1.2-8.r	3.1.2-8	.less @amylopectin @glycogen @branching	Glycogen is more branched than amylopectin
+aqa-3.1.2-8.s	3.1.2-8	.less @amylopectin @glycogen @release_rate	Glucose is released faster from glycogen than from amylopectin
+aqa-3.1.2-8.t	3.1.2-8	.rel #char @starch @large	Starch molecules are large
+aqa-3.1.2-8.u	3.1.2-8	.rel #char @starch @insoluble	Starch is insoluble
+aqa-3.1.2-8.v	3.1.2-8	.rel #char @glycogen @large	Glycogen molecules are large
+aqa-3.1.2-8.w	3.1.2-8	.rel #char @glycogen @insoluble	Glycogen is insoluble
+aqa-3.1.2-8.x	3.1.2-8	.noEffect @starch (.phenotype @water_potential)	Starch does not change the water potential of the cell
+aqa-3.1.2-8.y	3.1.2-8	.noEffect @glycogen (.phenotype @water_potential)	Glycogen does not change the water potential of the cell
+aqa-3.1.2-8.z	3.1.2-8	.notRel #in @diffusion_out @starch	Starch does not diffuse out of the cell
+aqa-3.1.2-8.za	3.1.2-8	.notRel #in @diffusion_out @glycogen	Glycogen does not diffuse out of the cell
+aqa-3.1.2-8.zb	3.1.2-8	.effect @cellulose .pos (.phenotype (@strength.inCtx { component := @plant_cell_wall }))	Cellulose gives strength to plant cell walls
+aqa-3.1.2-8.zc	3.1.2-8	.rel #char @cellulose @unbranched	Cellulose is unbranched
+aqa-3.1.2-8.zd	3.1.2-8	.rel #part @cellulose @b14	Cellulose has beta-1,4 glycosidic bonds
+aqa-3.1.2-8.ze	3.1.2-8	.rel #char @cellulose @straight	Cellulose chains are straight
+aqa-3.1.2-8.zf	3.1.2-8	.rel #part @microfibril @cellulose	A microfibril is made of cellulose chains
+aqa-3.1.2-8.zg	3.1.2-8	.rel #part @microfibril @hydrogen_bond	Hydrogen bonds hold the chains of a microfibril together
+aqa-3.1.2-8.zh	3.1.2-8	.rel #noncov (@cellulose.refine Rel.partOf @microfibril) @cellulose	In a microfibril neighbouring cellulose chains are bound non-covalently
+aqa-3.1.2-8.zi	3.1.2-8	.rel #char @microfibril @tensile_strength	Microfibrils have high tensile strength
+aqa-3.1.3-1.a	3.1.3-1	.rel #isa @triglyceride @lipid	Triglycerides are lipids
+aqa-3.1.3-1.b	3.1.3-1	.rel #isa @phospholipid @lipid	Phospholipids are lipids
+aqa-3.1.3-2.a	3.1.3-2;3.1.3-3	.rel #isa @tg_formation @condensation	Making a triglyceride is a condensation reaction
+aqa-3.1.3-2.b	3.1.3-2	.consumes @tg_formation @glycerol 1	It uses one glycerol
+aqa-3.1.3-2.c	3.1.3-2	.consumes @tg_formation @fatty_acid 3	It uses three fatty acids
+aqa-3.1.3-2.d	3.1.3-2	.produces @tg_formation @triglyceride 1	It gives one triglyceride
+aqa-3.1.3-3.a	3.1.3-3	.rel #isa @esterification @condensation	Glycerol joining a fatty acid is a condensation reaction
+aqa-3.1.3-3.b	3.1.3-3	.consumes @esterification @glycerol 1	It uses one glycerol
+aqa-3.1.3-3.c	3.1.3-3	.consumes @esterification @fatty_acid 1	It uses one fatty acid
+aqa-3.1.3-3.d	3.1.3-3	.produces @esterification @ester_bond 1	It makes one ester bond
+aqa-3.1.3-3.e	3.1.3-3	.rel #part @fatty_acid @carboxy_group	A fatty acid has a carboxyl group
+aqa-3.1.3-3.f	3.1.3-3	.rel #part @fatty_acid @fa_r_group	A fatty acid has an R group
+aqa-3.1.3-4.a	3.1.3-4	.rel #isa @saturated_chain @fa_r_group	A saturated chain is one kind of fatty acid R group
+aqa-3.1.3-4.b	3.1.3-4	.rel #isa @unsaturated_chain @fa_r_group	An unsaturated chain is one kind of fatty acid R group
+aqa-3.1.3-4.c	3.1.3-4	.rel #part @saturated_fa @saturated_chain	A saturated fatty acid has a saturated R group
+aqa-3.1.3-4.d	3.1.3-4	.rel #part @unsaturated_fa @unsaturated_chain	An unsaturated fatty acid has an unsaturated R group
+aqa-3.1.3-4.e	3.1.3-4	.rel #isa @saturated_fa @fatty_acid	A saturated fatty acid is a fatty acid
+aqa-3.1.3-4.f	3.1.3-4	.rel #isa @unsaturated_fa @fatty_acid	An unsaturated fatty acid is a fatty acid
+aqa-3.1.3-5.a	3.1.3-5;3.1.3-9	.count @triglyceride @glycerol 1	A triglyceride has one glycerol
+aqa-3.1.3-5.b	3.1.3-5;3.1.3-9;3.1.3-6	.count @triglyceride @fatty_acid 3	A triglyceride has three fatty acids
+aqa-3.1.3-5.c	3.1.3-5;3.1.3-9	.count @phospholipid @glycerol 1	A phospholipid has one glycerol
+aqa-3.1.3-5.d	3.1.3-5;3.1.3-9;3.1.3-6	.count @phospholipid @fatty_acid 2	A phospholipid has two fatty acids
+aqa-3.1.3-5.e	3.1.3-5;3.1.3-9	.count @phospholipid @phosphate_group 1	A phospholipid has one phosphate group
+aqa-3.1.3-5.f	3.1.3-5;3.1.3-9	.notRel #part @triglyceride @phosphate_group	A triglyceride has no phosphate group
+aqa-3.1.3-6.a	3.1.3-6	.count @triglyceride @fa_tail 3	A triglyceride has three fatty acid tails
+aqa-3.1.3-6.b	3.1.3-6	.notRel #part @triglyceride @charged_group	A triglyceride has no charged group
+aqa-3.1.3-6.c	3.1.3-6	.rel #char @triglyceride @nonpolar	A triglyceride is non-polar
+aqa-3.1.3-6.d	3.1.3-6	.rel #char @triglyceride @hydrophobic	A triglyceride is hydrophobic
+aqa-3.1.3-6.e	3.1.3-6	.rel #char @triglyceride @insoluble	Triglycerides are insoluble in water
+aqa-3.1.3-6.f	3.1.3-6	.noEffect @triglyceride (.phenotype @water_potential)	Stored triglyceride does not change the water potential of the cell
+aqa-3.1.3-6.g	3.1.3-6	.rel #part @triglyceride @ch_bond	A triglyceride has carbon-hydrogen bonds
+aqa-3.1.3-6.h	3.1.3-6	.less @carbohydrate @triglyceride @energy_per_mass	A triglyceride stores more energy per unit mass than a carbohydrate
+aqa-3.1.3-6.i	3.1.3-6;3.1.3-9	.rel #role @triglyceride @energy_store	Triglycerides are energy stores
+aqa-3.1.3-6.j	3.1.3-6	.count @phospholipid @phosphate_head 1	A phospholipid has one phosphate head
+aqa-3.1.3-6.k	3.1.3-6;3.1.3-9	.rel #char @phosphate_head @hydrophilic	The phosphate head is hydrophilic
+aqa-3.1.3-6.l	3.1.3-6	.count @phospholipid @fa_tail 2	A phospholipid has two fatty acid tails
+aqa-3.1.3-6.m	3.1.3-6	.rel #char @fa_tail @hydrophobic	Fatty acid tails are hydrophobic
+aqa-3.1.3-6.n	3.1.3-6;3.1.3-9	.rel Rel.partOf (@phospholipid.inCtx { condition := some (.environment @water) }) @lipid_bilayer	In water phospholipids form a bilayer
+aqa-3.1.3-6.o	3.1.3-6	.rel #loc (@phosphate_head.inCtx { component := @lipid_bilayer }) @bilayer_surface	In a bilayer the heads are at the surface
+aqa-3.1.3-6.p	3.1.3-6	.rel #adj @bilayer_surface @water	The surface of a bilayer faces the water
+aqa-3.1.3-6.q	3.1.3-6	.rel #loc (@fa_tail.inCtx { component := @lipid_bilayer }) @bilayer_core	In a bilayer the tails face inwards
+aqa-3.1.3-6.r	3.1.3-6	.effect @bilayer_core .neg (.process @ion_diffusion)	The hydrophobic interior of a bilayer blocks ions
+aqa-3.1.3-6.s	3.1.3-6	.effect @bilayer_core .neg (.process @polar_diffusion)	The hydrophobic interior of a bilayer blocks polar molecules
+aqa-3.1.3-9.a	3.1.3-9	.rel #char @phosphate_head @charged	The phosphate group of a phospholipid is charged
+aqa-3.1.3-9.b	3.1.3-9	.notRel #char @triglyceride @hydrophilic	No part of a triglyceride attracts water
+aqa-3.1.3-9.c	3.1.3-9	.rel Rel.partOf (@triglyceride.inCtx { condition := some (.environment @water) }) @lipid_droplet	In water triglycerides gather into droplets
+aqa-3.1.3-9.d	3.1.3-9	.rel #part @membrane @phospholipid	Membranes are made of phospholipids
+aqa-3.1.3-9.e	3.1.3-9	.rel #cov (@glycerol.refine Rel.partOf @triglyceride) @fatty_acid	In a triglyceride glycerol is bonded to fatty acids
+aqa-3.1.3-9.f	3.1.3-9	.rel #cov (@glycerol.refine Rel.partOf @phospholipid) @fatty_acid	In a phospholipid glycerol is bonded to fatty acids
+aqa-3.1.3-9.g	3.1.3-9	.rel #cov (@glycerol.refine Rel.partOf @phospholipid) @phosphate_group	In a phospholipid glycerol is bonded to a phosphate group
+aqa-3.1.4.1-1.a	3.1.4.1-1	.rel #mono @protein @amino_acid	Proteins are built from amino acids
+aqa-3.1.4.1-1.b	3.1.4.1-1	.rel #isa @protein @polymer	A protein is a polymer
+aqa-3.1.4.1-1.c	3.1.4.1-1	.count @amino_acid @amino_group 1	An amino acid has one amine group
+aqa-3.1.4.1-1.d	3.1.4.1-1	.count @amino_acid @carboxy_group 1	An amino acid has one carboxyl group
+aqa-3.1.4.1-1.e	3.1.4.1-1	.count @amino_acid @r_group 1	An amino acid has one R group
+aqa-3.1.4.1-1.f	3.1.4.1-1;3.1.5.1-6	.cardinality @proteinogenic_aa 20	There are twenty amino acids in proteins
+aqa-3.1.4.1-1.g	3.1.4.1-1	.rel #part @organisms @proteinogenic_aa	All organisms have these amino acids
+aqa-3.1.4.1-1.h	3.1.4.1-1	.rel #diff @proteinogenic_aa @r_group	These amino acids differ in their R group
+aqa-3.1.4.1-2.a	3.1.4.1-2;3.1.4.1-3	.rel #isa @aa_condensation @condensation	Joining two amino acids is a condensation reaction
+aqa-3.1.4.1-2.b	3.1.4.1-2;3.1.4.1-3	.consumes @aa_condensation @amino_acid 2	It uses two amino acids
+aqa-3.1.4.1-2.c	3.1.4.1-2	.produces @aa_condensation @peptide_bond 1	It makes one peptide bond
+aqa-3.1.4.1-2.d	3.1.4.1-2	.rel #cov (@amino_acid.refine Rel.partOf @dipeptide) @amino_acid	A peptide bond joins two amino acids
+aqa-3.1.4.1-3.a	3.1.4.1-3	.produces @aa_condensation @dipeptide 1	It gives one dipeptide
+aqa-3.1.4.1-3.b	3.1.4.1-3	.count @dipeptide @amino_acid 2	A dipeptide has two amino acids
+aqa-3.1.4.1-4.a	3.1.4.1-4	.rel #isa @aa_polymerisation @condensation	Joining many amino acids is a condensation reaction
+aqa-3.1.4.1-4.b	3.1.4.1-4	.rel #in @aa_polymerisation @amino_acid	It takes in amino acids
+aqa-3.1.4.1-4.c	3.1.4.1-4	.rel #out @aa_polymerisation @polypeptide	It gives a polypeptide
+aqa-3.1.4.1-4.d	3.1.4.1-4	.rel #mono @polypeptide @amino_acid	A polypeptide is built from amino acids
+aqa-3.1.4.1-5.a	3.1.4.1-5	.atLeast @functional_protein @polypeptide 1	A functional protein has at least one polypeptide
+aqa-3.1.4.1-5.b	3.1.4.1-5	.quant .some (.count @functional_protein @polypeptide 1)	Some functional proteins are one polypeptide
+aqa-3.1.4.1-5.c	3.1.4.1-5	.quant .some (.atLeast @functional_protein @polypeptide 2)	Some functional proteins are several polypeptides
+aqa-3.1.4.1-6.a	3.1.4.1-6	.rel #char @polypeptide @tertiary_structure	A polypeptide has a tertiary structure
+aqa-3.1.4.1-6.b	3.1.4.1-6;3.1.4.1-7	.rel #isa @tertiary_structure @specific_3d	Tertiary structure is the three-dimensional folding of the chain
+aqa-3.1.4.1-6.c	3.1.4.1-6;3.1.4.1-7	.rel #detby @tertiary_structure @r_group_bond	Tertiary structure is held by bonds between R groups
+aqa-3.1.4.1-6.d	3.1.4.1-6	.rel #isa @hbond_r @r_group_bond	Hydrogen bonds between polar R groups are among these bonds
+aqa-3.1.4.1-6.e	3.1.4.1-6	.effect @hbond_r .pos (.phenotype @tertiary_stability)	Hydrogen bonds between polar R groups help hold the tertiary structure
+aqa-3.1.4.1-6.f	3.1.4.1-6	.less @hbond_r @covalent_bond @bond_strength	A hydrogen bond is weaker than a covalent bond
+aqa-3.1.4.1-6.g	3.1.4.1-6	.rel #isa @ionic_r @r_group_bond	Ionic bonds between oppositely charged R groups are among these bonds
+aqa-3.1.4.1-6.h	3.1.4.1-6	.effect @ph_change .neg (.amount @ionic_r)	A change in pH disrupts these ionic bonds
+aqa-3.1.4.1-6.i	3.1.4.1-6	.rel #isa @disulfide @covalent_bond	A disulfide bridge is a covalent bond
+aqa-3.1.4.1-6.j	3.1.4.1-6	.count @disulfide @sulfur_cys 2	A disulfide bridge joins the sulfur atoms of two cysteine R groups
+aqa-3.1.4.1-6.k	3.1.4.1-6	.less @hbond_r @disulfide @bond_strength	A disulfide bridge is stronger than a hydrogen bond
+aqa-3.1.4.1-6.l	3.1.4.1-6	.rel #isa @disulfide @r_group_bond	Disulfide bridges are among the bonds between R groups
+aqa-3.1.4.1-7.a	3.1.4.1-7	.rel #isa @enzyme @protein	Enzymes are proteins
+aqa-3.1.4.1-7.b	3.1.4.1-7	.rel #isa @antibody @protein	Antibodies are proteins
+aqa-3.1.4.1-7.c	3.1.4.1-7	.rel #isa @transport_protein @protein	Membrane transport proteins are proteins
+aqa-3.1.4.1-7.d	3.1.4.1-7	.rel #isa @protein_hormone @protein	Some hormones are proteins
+aqa-3.1.4.1-7.e	3.1.4.1-7	.rel #isa @structural_protein @protein	Structural materials include proteins
+aqa-3.1.4.1-7.f	3.1.4.1-7	.rel #isa @primary_structure @aa_order	Primary structure is the order of amino acids
+aqa-3.1.4.1-7.g	3.1.4.1-7	.rel #isa @alpha_helix @secondary_structure	An alpha helix is secondary structure
+aqa-3.1.4.1-7.h	3.1.4.1-7	.rel #isa @beta_sheet @secondary_structure	A beta-pleated sheet is secondary structure
+aqa-3.1.4.1-7.i	3.1.4.1-7	.rel #detby @secondary_structure @backbone_hbond	Secondary structure is held by hydrogen bonds of the backbone
+aqa-3.1.4.1-7.j	3.1.4.1-7	.atLeast @quaternary_protein @polypeptide 2	A protein with quaternary structure has two or more polypeptides
+aqa-3.1.4.1-7.k	3.1.4.1-7	.quant .some (.rel #part @quaternary_protein @prosthetic_group)	Some such proteins have a non-protein group
+aqa-3.1.4.1-7.l	3.1.4.1-7	.rel #det @primary_structure @tertiary_structure	Primary structure decides tertiary structure
+aqa-3.1.4.1-7.m	3.1.4.1-7	.rel #det @primary_structure @r_group_bond	Primary structure decides where bonds between R groups form
+aqa-3.1.4.1-7.n	3.1.4.1-7	.rel #det @protein_shape @protein_function	The shape of a protein decides what it does
+aqa-3.1.4.1-7.o	3.1.4.1-7	.rel #det (@shape.inCtx { component := @binding_site }) @binding_specificity	The shape of a binding site decides which molecule it binds
+aqa-3.1.4.1-9.a	3.1.4.1-9	.rel #isa @enzyme @globular_protein	An enzyme is a globular protein
+aqa-3.1.4.1-9.b	3.1.4.1-9	.rel #part @enzyme @active_site	An enzyme has an active site
+aqa-3.1.4.1-9.c	3.1.4.1-9;3.1.4.2-3;3.1.4.2-4	.rel #char @active_site @comp_substrate	The active site has a shape complementary to the substrate
+aqa-3.1.4.1-9.d	3.1.4.1-9	.rel #part @antibody @variable_region	An antibody has variable regions
+aqa-3.1.4.1-9.e	3.1.4.1-9	.rel #part @variable_region @antigen_binding_site	Variable regions form the antigen-binding sites
+aqa-3.1.4.1-9.f	3.1.4.1-9	.rel #char @antigen_binding_site @comp_antigen	Each antigen-binding site fits one antigen
+aqa-3.1.4.1-9.g	3.1.4.1-9	.count @hemoglobin @polypeptide 4	Haemoglobin has four polypeptide chains
+aqa-3.1.4.1-9.h	3.1.4.1-9;3.1.8-3	.count @hemoglobin @heme 4	Haemoglobin has four haem groups
+aqa-3.1.4.1-9.i	3.1.4.1-9;3.1.8-3	.count @heme @iron2 1	Each haem group holds one iron ion
+aqa-3.1.4.1-9.j	3.1.4.1-9;3.1.8-3	.rel #molint (@iron2.refine Rel.partOf @heme) @dioxygen	The iron ion of a haem group binds one oxygen molecule
+aqa-3.1.4.1-9.k	3.1.4.1-9	.rel #loc @channel_protein @membrane	A channel protein sits in a membrane
+aqa-3.1.4.1-9.l	3.1.4.1-9	.rel #part @channel_protein @pore	A channel protein has a water-filled pore
+aqa-3.1.4.1-9.m	3.1.4.1-9	.rel #cap @channel_protein @ion_diffusion	A channel protein lets ions cross the membrane
+aqa-3.1.4.1-9.n	3.1.4.1-9	.rel #cap @channel_protein @polar_diffusion	A channel protein lets polar molecules cross the membrane
+aqa-3.1.4.1-9.o	3.1.4.1-9	.rel #molint @carrier_protein @transported_solute	A carrier protein binds what it carries
+aqa-3.1.4.1-9.p	3.1.4.1-9	.mediatedBy @carrier_protein .pos (.process @membrane_transport) (.process @conformational_change)	A carrier protein moves it across the membrane by changing shape
+aqa-3.1.4.1-9.q	3.1.4.1-9	.rel #part @receptor_protein @binding_site	A receptor protein has a binding site
+aqa-3.1.4.1-9.r	3.1.4.1-9	.rel #char @binding_site @comp_signal	The binding site fits one signalling molecule
+aqa-3.1.4.1-9.s	3.1.4.1-9	.rel #isa @hormone @signalling_molecule	A hormone is a signalling molecule
+aqa-3.1.4.1-9.t	3.1.4.1-9	.rel #molint @active_site @substrate	The active site binds the substrate
+aqa-3.1.4.2-1.a	3.1.4.2-1	.effect @enzyme .neg (.phenotype @activation_energy)	An enzyme reduces how much activation energy its reaction needs
+aqa-3.1.4.2-1.b	3.1.4.2-1	.rel #cap @enzyme @catalysis	An enzyme catalyses a reaction
+aqa-3.1.4.2-2.a	3.1.4.2-2	.notRel #char @active_site @exact_fit	Before binding the active site does not fit the substrate exactly
+aqa-3.1.4.2-2.b	3.1.4.2-2	.effect @substrate_binding .pos (.process @site_change)	As the substrate binds the active site changes shape
+aqa-3.1.4.2-2.c	3.1.4.2-2;3.1.4.2-3;3.1.4.2-4	.rel #formed @es_complex @substrate_binding	Binding gives an enzyme-substrate complex
+aqa-3.1.4.2-2.d	3.1.4.2-2;3.1.4.2-3	.rel #part @es_complex @enzyme	The complex contains the enzyme
+aqa-3.1.4.2-2.e	3.1.4.2-2;3.1.4.2-3	.rel #part @es_complex @substrate	The complex contains the substrate
+aqa-3.1.4.2-2.f	3.1.4.2-2	.mediatedBy @site_change .neg (.phenotype @activation_energy) (.phenotype @bond_strain)	The shape change strains bonds in the substrate, which lowers the activation energy
+aqa-3.1.4.2-2.g	3.1.4.2-2	.effect @site_change .pos (.phenotype @bond_strain)	The shape change strains bonds in the substrate
+aqa-3.1.4.2-2.h	3.1.4.2-2	.rel Rel.precedes @product_release @site_return	After the products leave the active site returns to its first shape
+aqa-3.1.4.2-2.i	3.1.4.2-2	.effect @site_return .pos (.process @catalysis)	Once it has returned the enzyme can act again
+aqa-3.1.4.2-3.a	3.1.4.2-3	.rel #detby @enzyme_properties @site_tertiary	An enzyme's properties depend on the tertiary structure of its active site
+aqa-3.1.4.2-3.b	3.1.4.2-3	.rel #molint @active_site @substrate	The active site binds the complementary substrate
+aqa-3.1.4.2-4.a	3.1.4.2-4	.rel #detby @site_shape @enzyme_tertiary	The shape of the active site comes from the tertiary structure of the enzyme
+aqa-3.1.4.2-4.b	3.1.4.2-4	.rel #detby @enzyme_tertiary @aa_order	The tertiary structure is set by the sequence of amino acids
+aqa-3.1.4.2-4.c	3.1.4.2-4	.notRel #molint @active_site @other_molecule	A molecule that is not complementary cannot bind the active site
+aqa-3.1.4.2-4.d	3.1.4.2-4	.rel #molint @active_site @substrate	The complementary substrate binds the active site
+aqa-3.1.4.2-4.e	3.1.4.2-4	.count @enzyme @catalysed_reaction 1	Each enzyme catalyses one kind of reaction
+aqa-3.1.4.2-4.f	3.1.4.2-4	.rel #char @active_site @site_shape	The active site has a specific shape
+aqa-3.1.4.2-5.a	3.1.4.2-5	.effect @temp_below .pos (.phenotype @rate)	Below the optimum a rise in temperature raises the rate
+aqa-3.1.4.2-5.b	3.1.4.2-5	.effect @temp_rise .pos (.phenotype @kinetic_energy)	A rise in temperature gives molecules more kinetic energy
+aqa-3.1.4.2-5.c	3.1.4.2-5	.mediatedBy @temp_rise .pos (.amount @es_complex) (.phenotype @collisions)	More collisions between enzyme and substrate form more complexes
+aqa-3.1.4.2-5.d	3.1.4.2-5	.effect @temp_above .neg (.amount @r_group_bond)	Above the optimum bonds holding the tertiary structure break
+aqa-3.1.4.2-5.e	3.1.4.2-5	.effect @temp_above .pos (.process @site_change)	Above the optimum the active site changes shape
+aqa-3.1.4.2-5.f	3.1.4.2-5	.effect @temp_above .neg (.phenotype @rate)	Above the optimum the rate falls
+aqa-3.1.4.2-5.g	3.1.4.2-5	.effect @temp_above .pos (.process @denaturation)	Above the optimum the enzyme is denatured
+aqa-3.1.4.2-5.h	3.1.4.2-5	.effect @ph_off .neg (.phenotype @rate)	The rate falls at a pH above or below the optimum
+aqa-3.1.4.2-5.i	3.1.4.2-5	.effect @ph_off .pos (.phenotype @r_charge)	A pH away from the optimum changes the charges on R groups
+aqa-3.1.4.2-5.j	3.1.4.2-5	.effect @ph_off .neg (.amount @ionic_r)	A pH away from the optimum breaks ionic bonds
+aqa-3.1.4.2-5.k	3.1.4.2-5	.effect @ph_off .neg (.amount @hbond_r)	A pH away from the optimum breaks hydrogen bonds
+aqa-3.1.4.2-5.l	3.1.4.2-5	.effect @ph_off .pos (.process @site_change)	A pH away from the optimum changes the shape of the active site
+aqa-3.1.4.2-5.m	3.1.4.2-5	.effect @enzyme_conc .pos (.phenotype @rate)	With substrate in excess more enzyme raises the rate
+aqa-3.1.4.2-5.n	3.1.4.2-5	.effect @enzyme_conc .pos (.amount @active_site)	More enzyme means more active sites
+aqa-3.1.4.2-5.o	3.1.4.2-5	.effect @substrate_conc_low .pos (.phenotype @rate)	Below saturation more substrate raises the rate
+aqa-3.1.4.2-5.p	3.1.4.2-5	.noEffect @substrate_conc_sat (.phenotype @rate)	Once every active site is occupied more substrate does not change the rate
+aqa-3.1.4.2-5.q	3.1.4.2-5	.rel #char @competitive_inhibitor @like_substrate	A competitive inhibitor has a shape like the substrate
+aqa-3.1.4.2-5.r	3.1.4.2-5	.rel #molint @competitive_inhibitor @active_site	A competitive inhibitor binds the active site
+aqa-3.1.4.2-5.s	3.1.4.2-5	.effect @competitive_inhibitor .neg (.process @substrate_binding)	A competitive inhibitor keeps the substrate out
+aqa-3.1.4.2-5.t	3.1.4.2-5	.effect @competitive_inhibitor .neg (.phenotype @rate)	A competitive inhibitor lowers the rate
+aqa-3.1.4.2-5.u	3.1.4.2-5	.effect @substrate_conc .neg (.phenotype @comp_inhibition)	More substrate reduces the effect of a competitive inhibitor
+aqa-3.1.4.2-5.v	3.1.4.2-5	.rel #molint @noncompetitive_inhibitor @allosteric_site	A non-competitive inhibitor binds away from the active site
+aqa-3.1.4.2-5.w	3.1.4.2-5	.effect @noncompetitive_inhibitor .pos (.process @site_change)	A non-competitive inhibitor changes the shape of the active site
+aqa-3.1.4.2-5.x	3.1.4.2-5	.effect @noncompetitive_inhibitor .neg (.phenotype @rate)	A non-competitive inhibitor lowers the rate
+aqa-3.1.4.2-5.y	3.1.4.2-5	.noEffect @substrate_conc (.phenotype @noncomp_inhibition)	More substrate does not reduce the effect of a non-competitive inhibitor
+aqa-3.1.4.2-5.z	3.1.4.2-5	.effect @inhibitor_conc .neg (.phenotype @rate)	The more inhibitor the lower the rate
+aqa-3.1.4.2-7.a	3.1.4.2-7	.rel #cap @enzyme @intracellular_reaction	Enzymes catalyse reactions inside cells
+aqa-3.1.4.2-7.b	3.1.4.2-7	.rel #cap @enzyme @extracellular_reaction	Enzymes catalyse reactions outside cells
+aqa-3.1.4.2-7.c	3.1.4.2-7	.rel #det @enzyme_reactions @structure_function	Enzyme-catalysed reactions decide structure and function from cell to organism
+aqa-3.1.4.2-7.d	3.1.4.2-7	.quant .some (.rel #loc @enzyme @intracellular)	Some enzymes work inside cells
+aqa-3.1.4.2-7.e	3.1.4.2-7	.quant .some (.rel #loc @enzyme @extracellular)	Some enzymes work outside cells
+aqa-3.1.5.1-1.a	3.1.5.1-1	.rel #carrier @dna @genetic_information	DNA carries genetic information
+aqa-3.1.5.1-1.b	3.1.5.1-1	.rel #carrier @rna @genetic_information	RNA carries genetic information
+aqa-3.1.5.1-1.c	3.1.5.1-1	.rel #carrier (@dna.inCtx { cellType := @cell }) @genetic_information	In every cell DNA holds the genetic information
+aqa-3.1.5.1-1.d	3.1.5.1-1	.rel #cap @rna @info_transfer	RNA takes genetic information from DNA to the ribosomes
+aqa-3.1.5.1-1.e	3.1.5.1-1	.rel #part @cell @dna	Every cell has DNA
+aqa-3.1.5.1-2.a	3.1.5.1-2	.rel #part @ribosome @rna	A ribosome contains RNA
+aqa-3.1.5.1-2.b	3.1.5.1-2	.rel #part @ribosome @protein	A ribosome contains protein
+aqa-3.1.5.1-3.a	3.1.5.1-3	.rel #mono @dna @deoxyribonucleotide	DNA is built from nucleotides
+aqa-3.1.5.1-3.b	3.1.5.1-3	.rel #mono @rna @ribonucleotide	RNA is built from nucleotides
+aqa-3.1.5.1-3.c	3.1.5.1-3	.rel #isa @dna @polymer	DNA is a polymer
+aqa-3.1.5.1-3.d	3.1.5.1-3	.rel #isa @rna @polymer	RNA is a polymer
+aqa-3.1.5.1-3.e	3.1.5.1-3	.count @nucleotide @pentose 1	A nucleotide has one pentose
+aqa-3.1.5.1-3.f	3.1.5.1-3	.count @nucleotide @phosphate_group 1	A nucleotide has one phosphate group
+aqa-3.1.5.1-3.g	3.1.5.1-3	.count @nucleotide @nucleobase 1	A nucleotide has one base
+aqa-3.1.5.1-3.h	3.1.5.1-3	.rel #isa @deoxyribonucleotide @nucleotide	A DNA nucleotide is a nucleotide
+aqa-3.1.5.1-3.i	3.1.5.1-3	.rel #isa @ribonucleotide @nucleotide	An RNA nucleotide is a nucleotide
+aqa-3.1.5.1-3.j	3.1.5.1-3	.count @deoxyribonucleotide @deoxyribose 1	A DNA nucleotide has deoxyribose
+aqa-3.1.5.1-3.k	3.1.5.1-3;3.1.8-3	.count @deoxyribonucleotide @phosphate_group 1	A DNA nucleotide has one phosphate group
+aqa-3.1.5.1-3.l	3.1.5.1-3	.quant .some (.rel #part @deoxyribonucleotide @adenine)	Some DNA nucleotides have adenine
+aqa-3.1.5.1-3.m	3.1.5.1-3	.quant .some (.rel #part @deoxyribonucleotide @cytosine)	Some DNA nucleotides have cytosine
+aqa-3.1.5.1-3.n	3.1.5.1-3	.quant .some (.rel #part @deoxyribonucleotide @guanine)	Some DNA nucleotides have guanine
+aqa-3.1.5.1-3.o	3.1.5.1-3	.quant .some (.rel #part @deoxyribonucleotide @thymine)	Some DNA nucleotides have thymine
+aqa-3.1.5.1-3.p	3.1.5.1-3	.count @ribonucleotide @ribose 1	An RNA nucleotide has ribose
+aqa-3.1.5.1-3.q	3.1.5.1-3	.count @ribonucleotide @phosphate_group 1	An RNA nucleotide has one phosphate group
+aqa-3.1.5.1-3.r	3.1.5.1-3	.quant .some (.rel #part @ribonucleotide @adenine)	Some RNA nucleotides have adenine
+aqa-3.1.5.1-3.s	3.1.5.1-3	.quant .some (.rel #part @ribonucleotide @cytosine)	Some RNA nucleotides have cytosine
+aqa-3.1.5.1-3.t	3.1.5.1-3	.quant .some (.rel #part @ribonucleotide @guanine)	Some RNA nucleotides have guanine
+aqa-3.1.5.1-3.u	3.1.5.1-3	.quant .some (.rel #part @ribonucleotide @uracil)	Some RNA nucleotides have uracil
+aqa-3.1.5.1-3.v	3.1.5.1-3	.rel #isa @nt_condensation @condensation	Joining two nucleotides is a condensation reaction
+aqa-3.1.5.1-3.w	3.1.5.1-3	.consumes @nt_condensation @nucleotide 2	It uses two nucleotides
+aqa-3.1.5.1-3.x	3.1.5.1-3	.produces @nt_condensation @phosphodiester_bond 1	It makes one phosphodiester bond
+aqa-3.1.5.1-3.y	3.1.5.1-3	.rel #isa @deoxyribose @pentose	Deoxyribose is a pentose
+aqa-3.1.5.1-3.z	3.1.5.1-3	.rel #isa @ribose @pentose	Ribose is a pentose
+aqa-3.1.5.1-4.a	3.1.5.1-4	.rel #char @dna @double_helix	DNA is a double helix
+aqa-3.1.5.1-4.b	3.1.5.1-4	.count @dna @dna_strand 2	A DNA molecule has two polynucleotide strands
+aqa-3.1.5.1-4.c	3.1.5.1-4	.rel #part @dna @base_pair_hbond	The strands are held by hydrogen bonds between complementary bases
+aqa-3.1.5.1-4.d	3.1.5.1-4	.rel #noncov (@adenine.refine Rel.partOf @dna) @thymine	In DNA adenine pairs with thymine
+aqa-3.1.5.1-4.e	3.1.5.1-4	.rel #noncov (@guanine.refine Rel.partOf @dna) @cytosine	In DNA guanine pairs with cytosine
+aqa-3.1.5.1-4.f	3.1.5.1-4	.rel #noncov (@dna_strand.refine Rel.partOf @dna) @dna_strand	Hydrogen bonds between base pairs hold the two strands together
+aqa-3.1.5.1-4.g	3.1.5.1-4	.rel #isa @dna_strand @polynucleotide	Each strand is a polynucleotide
+aqa-3.1.5.1-5.a	3.1.5.1-5	.rel #isa @rna @polynucleotide	RNA is a polynucleotide
+aqa-3.1.5.1-5.b	3.1.5.1-5	.less @rna @dna @length	RNA is shorter than DNA
+aqa-3.1.5.1-6.a	3.1.5.1-6	.cardinality @deoxyribonucleotide 4	DNA has only four kinds of nucleotide
+aqa-3.1.5.1-6.b	3.1.5.1-6	.less @dna_strand @polypeptide @sequences	A polypeptide has far more possible sequences than a DNA strand of the same length
+aqa-3.1.5.1-6.c	3.1.5.1-6	.rel #part @chromosome @dna	Chromosomes contain DNA
+aqa-3.1.5.1-6.d	3.1.5.1-6	.rel #part @chromosome @protein	Chromosomes contain protein
+aqa-3.1.5.2-1.a	3.1.5.2-1	.effect @semicons .pos (.phenotype @continuity)	Semi-conservative replication keeps genetic continuity between generations of cells
+aqa-3.1.5.2-2.a	3.1.5.2-2	.rel Rel.hasPart @semicons @duplex_unwinding	Replication includes unwinding of the double helix
+aqa-3.1.5.2-2.b	3.1.5.2-2	.rel Rel.hasPart @semicons @base_hbond_breaking	Replication includes breaking hydrogen bonds between complementary bases
+aqa-3.1.5.2-2.c	3.1.5.2-2	.effect @dna_helicase .pos (.process @duplex_unwinding)	DNA helicase unwinds the double helix
+aqa-3.1.5.2-2.d	3.1.5.2-2	.effect @dna_helicase .pos (.process @base_hbond_breaking)	DNA helicase breaks the hydrogen bonds
+aqa-3.1.5.2-2.e	3.1.5.2-2	.rel Rel.hasPart @semicons @base_pairing	Free DNA nucleotides pair with exposed bases
+aqa-3.1.5.2-2.f	3.1.5.2-2	.rel #in @base_pairing @free_dna_nucleotide	Pairing takes in free DNA nucleotides
+aqa-3.1.5.2-2.g	3.1.5.2-2	.rel #noncov @free_dna_nucleotide @template_base	Free nucleotides are attracted to exposed bases on the template strands
+aqa-3.1.5.2-2.h	3.1.5.2-2	.rel Rel.hasPart @semicons @strand_joining	Replication includes joining adjacent nucleotides
+aqa-3.1.5.2-2.i	3.1.5.2-2	.rel #isa @strand_joining @condensation	Joining adjacent nucleotides is a condensation reaction
+aqa-3.1.5.2-2.j	3.1.5.2-2	.effect @dna_polymerase .pos (.process @strand_joining)	DNA polymerase catalyses the joining
+aqa-3.1.5.2-2.k	3.1.5.2-2	.rel #cap @dna_polymerase @strand_joining	DNA polymerase can join adjacent nucleotides
+aqa-3.1.6-1.a	3.1.6-1	.rel #derives @atp @nucleotide	ATP is a nucleotide derivative
+aqa-3.1.6-1.b	3.1.6-1	.count @atp @ribose 1	ATP has one ribose
+aqa-3.1.6-1.c	3.1.6-1	.count @atp @adenine 1	ATP has one adenine
+aqa-3.1.6-1.d	3.1.6-1;3.1.8-3	.count @atp @phosphate_group 3	ATP has three phosphate groups
+aqa-3.1.6-2.a	3.1.6-2;3.1.6-3	.rel #isa @atp_hydrolysis @hydrolysis	ATP hydrolysis is a hydrolysis reaction
+aqa-3.1.6-2.b	3.1.6-2	.consumes @atp_hydrolysis @atp 1	It uses one ATP
+aqa-3.1.6-2.c	3.1.6-2	.produces @atp_hydrolysis @adp 1	It gives one ADP
+aqa-3.1.6-2.d	3.1.6-2;3.1.6-4	.produces @atp_hydrolysis @phosphate 1	It gives one inorganic phosphate
+aqa-3.1.6-2.e	3.1.6-2	.rel #cap @atp_hydrolase @atp_hydrolysis	ATP hydrolase catalyses it
+aqa-3.1.6-2.f	3.1.6-2	.effect @atp_hydrolase .pos (.process @atp_hydrolysis)	ATP hydrolase speeds it up
+aqa-3.1.6-3.a	3.1.6-3;3.1.8-3	.rel #char @atp_hydrolysis @energy_releasing	ATP hydrolysis releases energy
+aqa-3.1.6-3.b	3.1.6-3	.quant .some (.rel #provides @atp_hydrolysis @energy_requiring)	ATP hydrolysis can be coupled to energy-requiring reactions
+aqa-3.1.6-3.c	3.1.6-3	.rel Rel.occursIn @atp_hydrolysis @cell	ATP hydrolysis happens in cells
+aqa-3.1.6-3.d	3.1.6-3	.quant .some (.effect @atp_hydrolysis .pos (.process @energy_requiring))	ATP hydrolysis can drive energy-requiring reactions
+aqa-3.1.6-4.a	3.1.6-4	.rel #in @phosphorylation @phosphate	Phosphorylation uses inorganic phosphate
+aqa-3.1.6-4.b	3.1.6-4	.quant .most (.effect @phosphorylation .pos (.phenotype @reactivity))	Phosphorylation often makes a compound more reactive
+aqa-3.1.6-4.c	3.1.6-4	.rel #provides @atp_hydrolysis @phosphorylation	Phosphate from ATP hydrolysis can phosphorylate other compounds
+aqa-3.1.6-5.a	3.1.6-5	.rel #isa @atp_resynthesis @condensation	Remaking ATP is a condensation reaction
+aqa-3.1.6-5.b	3.1.6-5	.consumes @atp_resynthesis @adp 1	It uses one ADP
+aqa-3.1.6-5.c	3.1.6-5	.consumes @atp_resynthesis @phosphate 1	It uses one inorganic phosphate
+aqa-3.1.6-5.d	3.1.6-5	.produces @atp_resynthesis @atp 1	It gives one ATP
+aqa-3.1.6-5.e	3.1.6-5	.rel #cap @atp_synthase @atp_resynthesis	ATP synthase catalyses it
+aqa-3.1.6-5.f	3.1.6-5	.rel Rel.hasPart @photosynthesis @atp_resynthesis	It happens in photosynthesis
+aqa-3.1.6-5.g	3.1.6-5	.rel Rel.hasPart @respiration @atp_resynthesis	It happens in respiration
+aqa-3.1.7-1.a	3.1.7-1	.rel #composed @cytoplasm @water	Cells are mostly water
+aqa-3.1.7-1.b	3.1.7-1	.rel #role @water @metabolite	Water is a metabolite
+aqa-3.1.7-1.c	3.1.7-1	.rel #role (@water.inCtx { cellType := @cell }) @solvent	In cells water is the solvent
+aqa-3.1.7-1.e	3.1.7-1	.rel #char @water @heat_capacity	Water has a high heat capacity
+aqa-3.1.7-1.f	3.1.7-1	.mediatedBy @water .neg (.phenotype @temp_change) (.phenotype @heat_capacity)	Its heat capacity buffers changes in temperature
+aqa-3.1.7-1.g	3.1.7-1	.rel #char @water @latent_heat	Water has a high latent heat of vaporisation
+aqa-3.1.7-1.h	3.1.7-1	.effect @evaporation .neg (.phenotype @body_temp)	Evaporation of water cools
+aqa-3.1.7-1.i	3.1.7-1	.effect @latent_heat .neg (.phenotype @water_loss)	A high latent heat means little water is lost for the cooling
+aqa-3.1.7-1.j	3.1.7-1	.rel #char @water @cohesion	Water molecules cohere strongly
+aqa-3.1.7-1.k	3.1.7-1	.effect @cohesion .pos (.amount (@water_column.inCtx { anatomy := @xylem }))	Cohesion supports columns of water in xylem
+aqa-3.1.7-1.l	3.1.7-1	.effect @cohesion .pos (.phenotype @surface_tension)	Cohesion gives surface tension where water meets air
+aqa-3.1.7-1.m	3.1.7-1	.rel #part @cell @water	Every cell contains water
+aqa-3.1.8-1.a	3.1.8-1	.rel #loc @dissolved_ion @cytoplasm	Dissolved inorganic ions occur in the cytoplasm
+aqa-3.1.8-1.b	3.1.8-1	.rel #loc @dissolved_ion @body_fluid	Dissolved inorganic ions occur in body fluids
+aqa-3.1.8-1.c	3.1.8-1	.quant .some (.rel #char @dissolved_ion @high_conc)	Some ions are at high concentration
+aqa-3.1.8-1.d	3.1.8-1	.quant .some (.rel #char @dissolved_ion @low_conc)	Some ions are at very low concentration
+aqa-3.1.8-1.e	3.1.8-1	.rel #isa @dissolved_ion @inorganic_ion	A dissolved inorganic ion is an inorganic ion
+aqa-3.1.8-2.a	3.1.8-2	.rel #det @ion_properties @ion_role	The properties of an ion decide its role
+aqa-3.1.8-3.a	3.1.8-3	.rel #det @h_conc @ph	Hydrogen ion concentration sets the pH
+aqa-3.1.8-3.b	3.1.8-3	.effect @h_conc .neg (.phenotype @ph)	The more hydrogen ions the lower the pH
+aqa-3.1.8-3.c	3.1.8-3	.rel #det @ph @protein_shape	pH affects the shape of proteins
+aqa-3.1.8-3.d	3.1.8-3	.mediatedBy @ph_change .neg (.activity @enzyme) (.phenotype @protein_shape)	pH affects enzyme activity through protein shape
+aqa-3.1.8-3.e	3.1.8-3	.rel #cap @cotransport_protein @na_glucose_cotransport	Co-transport proteins carry sodium ions and glucose into cells together
+aqa-3.1.8-3.f	3.1.8-3	.rel #in @na_glucose_cotransport @sodium	Co-transport with glucose carries sodium ions
+aqa-3.1.8-3.g	3.1.8-3	.rel #in @na_glucose_cotransport @glucose	Co-transport with sodium carries glucose
+aqa-3.1.8-3.h	3.1.8-3	.rel #cap @cotransport_protein @na_aa_cotransport	Co-transport proteins carry sodium ions and amino acids into cells together
+aqa-3.1.8-3.i	3.1.8-3	.rel #in @na_aa_cotransport @sodium	Co-transport with amino acids carries sodium ions
+aqa-3.1.8-3.j	3.1.8-3	.rel #in @na_aa_cotransport @amino_acid	Co-transport with sodium carries amino acids
+aqa-3.1.8-3.k	3.1.8-3	.effect @na_export .pos (.phenotype @na_gradient)	Active transport of sodium out of the cell keeps up the sodium gradient
+aqa-3.1.8-3.l	3.1.8-3	.mediatedBy @na_export .pos (.process @na_glucose_cotransport) (.phenotype @na_gradient)	The sodium gradient drives entry of glucose
+aqa-3.1.8-3.m	3.1.8-3	.mediatedBy @na_export .pos (.process @na_aa_cotransport) (.phenotype @na_gradient)	The sodium gradient drives entry of amino acids
+aqa-3.1.8-3.n	3.1.8-3	.rel #part @backbone @phosphate_group	The backbone of a DNA strand has phosphate groups
+aqa-3.1.8-3.o	3.1.8-3	.rel #cov (@phosphate_group.refine Rel.partOf @backbone) @deoxyribose	In the backbone a phosphate group joins the sugars
+aqa-3.1.8-3.p	3.1.8-3	.rel #break @atp_hydrolysis @terminal_phosphate_bond	ATP hydrolysis breaks the bond to the last phosphate
