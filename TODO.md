@@ -48,8 +48,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 - **G1.11b Compile the Kimball claims** (PR 41; Opus review-fix agent for its 13 CodeRabbit threads, 2026-12-12 09:5x UTC).
 - **G2.17b Functions from the CL definitions' own text** (Opus, delegated, 2026-12-12 09:0x UTC).
-- **G1.9b AQA section 3.3 plain rows** (Opus, delegated, 2026-12-12 08:53 UTC). Claims written and built (5 plain
-  rows); stalled since 08:59 on the expired `claude` CLI login, which the selector and judge need (see Blocked).
 - **G2.13 UniProt function notes as steps** (Opus, delegated, 2026-12-12 09:5x UTC).
 
 ## Ready
@@ -58,6 +56,10 @@ Seeded by S1 from `docs/plan-2026-12-goals.md` section 4, which has the order, w
 needs first, and the model tier. "after X" means X must be merged first.
 
 Days 1 to 3:
+- **G1.9b AQA section 3.3 plain rows: finish** (code, small; waits on the `claude` CLI login, under Blocked). Branch
+  `t3/aqa-3-3-organisms-exchange` (pushed, rebased on main): only 5 of 3.3's 26 knowledge rows are plain; 92 claims
+  written, `ALevel` builds. Next step: rerun the selector, the Haiku judge and Opus as second judge on 3.3; update the
+  4 count tests, `docs/g1-judge.md`, CHANGELOG, STATUS; open the PR.
 - **G2.9f Papers for the 53 OMIM diseases whose immune symptoms cite only OMIM** (bulk; from G2.9d). Symptoms still
   cap the inborn-errors share: 131 rows have none, 76 have no step. 53 rows' OMIM diseases have immune HPO annotations,
   but they are automatic (IEA) or cite OMIM only. Search Europe PMC for one (disease, term) pair per row with the G3.5
@@ -246,7 +248,7 @@ Any time:
   file) would also let TRAF3's encephalitis row take 614849 (+1 share). Recommendation: yes, with the correction cited.
 - **The `claude` CLI login has expired (from G3.13, 2026-12-12).** Every evidence search and judge script calls
   `claude -p`; it now answers "this login reached its time limit and cannot be renewed". Run `claude auth login`, or
-  `claude setup-token` and set `CLAUDE_CODE_OAUTH_TOKEN` for unattended jobs. G3.13b, G3.8b and G3.7 wait on it.
+  `claude setup-token` and set `CLAUDE_CODE_OAUTH_TOKEN` for unattended jobs. G3.13b, G3.8b, G3.7 and every G1 judge rerun (G1.9b) wait on it.
 - **Do mouse papers count for the cells share (from G2.17)?** MGI's GO annotations give 8 more cells a function, each
   stated for the cell in mouse with mouse evidence (share 69 to 77). The plan (2.3) proposed counting a human statement
   only with a human paper or a mouse paper plus a transfer step, pending G2.4; many CL definition papers already
