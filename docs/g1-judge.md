@@ -893,7 +893,7 @@ part for both: competition and predation lowered population size, but nothing sa
 itself. Three effects on carrying capacity closed it.
 
 **Review of the claims (bare claims are universal).** Two Opus reviewers, one reading the claims as universals and
-one reading each row whole, found 11 and 6 points; 17 were fixed and 1 declined.
+one reading each row whole, found 11 and 8 points (one shared); 17 were fixed and 1 declined.
 
 - TAXRANK:0000006 is the taxonomic rank "species", not a species: "every species rank has a population" is a category
   error the read-back hides (it says only "species"). 3.7 now uses a local species taxon (`BLN:species`); 3.4's claims

@@ -421,7 +421,7 @@ Any time:
 
 - 2026-12-12 pull request 68 (G1.9f, Opus 5.5): AQA section 3.7 plain rows. **G1 48.5 to 54.8 percent (146 to 165
   of 301); all 19 plain rows of 3.7 said whole** by Haiku and by Opus. 116 claims, all compiled at the first build;
-  66 new terms (55 local). Two Opus reviewers (universals; rows whole): 17 points, 16 fixed, 1 declined. TAXRANK:0000006
+  66 new terms (55 local). Two Opus reviewers (universals; rows whole): 18 points, 17 fixed, 1 declined. TAXRANK:0000006
   is the rank "species", not a species (3.4 still uses it: G1.9j). One fix round (3.7.4-3: competition and predation
   change the carrying capacity). No plain row needed a formula; Hardy-Weinberg rows are maths rows.
 

@@ -13,7 +13,7 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
 - **TAXRANK:0000006 is the rank, not a species.** One Opus reviewer read the claims as universals and found 11 points:
   "species" (the rank) used as a taxon in 6 claims, two bare "adaptation is determined by abiotic (biotic) conditions"
   (warning colouration; antifreeze proteins), "two alleles at a locus" read as two kinds of allele, competition for
-  mates filed under competition for survival. A second read the rows whole and found 6 gaps (favourable alleles, wide
+  mates filed under competition for survival. A second read the rows whole and found 8 points, 7 new (favourable alleles, wide
   variation, one species per population). 17 fixed with a local species taxon, the niche (not each adaptation) set by
   both conditions, allele copies, and new claims; 1 declined (the phenotype depends on the environment is AQA's
   definition). 3.4's claims still use the rank (G1.9j).
