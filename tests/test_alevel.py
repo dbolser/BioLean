@@ -151,6 +151,9 @@ def test_no_committed_text_copies_the_specification() -> None:
         committed += [(f"{p.name} {r['spec_id']} reason", r["reason"]) for r in _read_tsv(p)]
     facts_tsv = ROOT / "data/alevel/required_facts.tsv"
     committed += [(f"required_facts.tsv {r['spec_id']} {r['fact_id']}", r["fact"]) for r in _read_tsv(facts_tsv)]
+    for p in sorted((ROOT / "data/alevel/trials").glob("*.tsv")):  # model-written facts, notes, judge reasons
+        committed += [(f"trials/{p.name} {r['spec_id']} {col}", r[col]) for r in _read_tsv(p)
+                      for col in ("fact", "reason", "dropped") if col in r]
     for doc in ("docs/alevel-baseline.md", "docs/g1-judge.md", "data/alevel/README.md", "CHANGELOG.md", "TODO.md"):
         committed.append((doc, (ROOT / doc).read_text(encoding="utf-8")))
 
