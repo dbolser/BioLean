@@ -41,12 +41,11 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | id | goal | measure | now |
 |---|---|---|---|
 | G1 | Formalise 90 percent of A-level biology in Lean | share of AQA 7402 knowledge rows (`data/alevel/spec.tsv`) whose claims all compile and, read back in English, say the whole row. OCR A and 200 mark-scheme points are checks we do not tune to | 20.3 percent: 61 of 301 AQA knowledge rows said whole by their compiled claims read back in English; 90 in part, 28 not at all, 122 with no claim (`scripts/coverage/g1.py`, Haiku judge, `docs/g1-judge.md`; a selector rerun moves it by 2 or 3 rows). 59 of the 61 were written row by row: 38 of 53 rows of section 3.1 (G1.4) and all 21 plain rows of 3.2 (G1.9a); 205 of the 357 terms are local and no claim has evidence yet. 121 rows are topic headings; 12 (section 3.1) are judged against 73 pinned required facts, 57 stated. Before G1.4: 0.3 percent |
-| G2 | Capture 90 percent of human immunology, with evidence, in a formal model | the lowest of five shares, each stated in Lean with a paper: immune cells (CL, 576), processes (GO, 662), genes (GO annotation, 1,364), reactions (Reactome, 1,917), inborn errors (IUIS, 559); lists in `data/immunology/` | 14.4 percent, set by cells: cells 83 of 576 (14.4; 73 without mouse evidence), processes 258 of 662 (39.0), genes 1,364 of 1,364 (by construction), reactions 1,894 of 1,917 (98.8; 505 in full), inborn errors 419 of 559 (75.0). PRs 29 to 35, 39, 43, 48, 49, 51, 52, 54 and 55 |
+| G2 | Capture 90 percent of human immunology, with evidence, in a formal model | the lowest of five shares, each stated in Lean with a paper: immune cells (CL, 576), processes (GO, 662), genes (GO annotation, 1,364), reactions (Reactome, 1,917), inborn errors (IUIS, 559); lists in `data/immunology/` | 14.4 percent, set by cells: cells 83 of 576 (14.4; 73 without mouse evidence), processes 258 of 662 (39.0), genes 1,364 of 1,364 (by construction), reactions 1,894 of 1,917 (98.8; 505 in full), inborn errors 420 of 559 (75.1). PRs 29 to 35, 39, 43, 48, 49, 51, 52, 54, 55 and 57 |
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 0 of 100 small. Parkinson's lowest share 9.7 percent (symptoms, 12 of 124); steps 15.8, treatments 62.1, genes 73.3 percent |
 
 ## In progress
 
-- **G2.13c UniProt disease notes against the 8 `conflict` rows** (Codex GPT-6.2 Sol, `t3/uniprot-disease-notes`, 2026-12-12).
 - **G1.11b Compile the Kimball claims** (PR 41; Opus review-fix agent for its 13 CodeRabbit threads, 2026-12-12 09:5x UTC).
 
 ## Ready
@@ -86,14 +85,17 @@ Days 1 to 3:
   `mim`, `pmids`); the other 28 genes have none, so Europe PMC is still needed for them. Some notes name a non-immune
   disease (APOL1 glomerulosclerosis, PMVK porokeratosis, PSMD12 Stankiewicz-Isidor): check fit before use.
   G2.13b (PR 54): the set is now 45 rows (ALPI, RHBDF2 and SRP19 gained a Reactome step).
+  G2.13c (PR 57): 42 remain. Start OAS1, OAS2 and RNASEL deficiency from their shared MIS-C report (PMID 36538032).
+- **G2.13e Symptoms for the two reviewed inheritance conflicts** (small, from G2.13c). Check HPO or DisMech for
+  phenotypes specific to IL1R1 CRMO3 (PMID 37315560) and recessive STING1 SAVI (PMID 36275728). Up to 2 rows gain.
 - **G2.13d Steps from papers for the last 9 step-less inborn errors with a symptom** (bulk, small; from G2.13b). FAT4,
   PAX1, SAMD9L, SASH3, SP110, ZBTB24 (no experimental GO, no cited UniProt Function note, no Reactome reaction) and the
   RNA genes RNU4ATAC, RNU7-1, SNORA31 (GO has only IEA lines or none). Each needs one paper showing what the gene
   product does, checked with the G3.5 checker (`scripts/evidence/link_evidence.py`); needs the `claude` CLI login or C13b.
   Step out first: UniProt's disease notes for these genes cite the case reports (`iei_uniprot.tsv`), which often
   show the molecular defect. Up to 9 rows gain.
-- **G2.9i ZAP70 hypomorphic GOF row and the other 3 ambiguous rows** (code, tiny; from G2.9g). ZAP70's second row is
-  OMIM 617006 by reading, but no rule picks it; POLR3A and SH2B3 fit no candidate by inheritance (correctly none).
+- **G2.9i Three remaining ambiguous rows** (from G2.9g and G2.13c). POLR3A and SH2B3 fit no available candidate
+  by inheritance. TRAF3 awaits the OMIM override decision under Blocked on Dan.
 - **G2.9e IUIS cell columns as cell links** (code, small). Link IUIS's own T, B, NK and neutrophil count columns to
   the CL cells (`BioLean.Immune.CL`), cited to the IUIS paper (PMID 41608114). Left over from G2.9b.
 - **C11b Round-1 Attack studies out of the default build too, if wanted** (code, small; after C11). They now take
@@ -364,6 +366,9 @@ Any time:
 
 ## Done (last 7 days)
 
+- 2026-12-12 pull request 57 (G2.13c and the ZAP70 part of G2.9i, Codex GPT-6.2 Sol): **share 419 to 420 of 559
+  (75.1 percent)**. ZAP70 hypomorphic GOF gains OMIM:617006 and cited symptoms. IL1R1 and recessive STING1 gain
+  disease links and need row-specific symptoms (G2.13e). Six inheritance conflicts remain.
 - 2026-12-12 pull request 56 (C13, Opus 5.5): one shared helper for model calls, `biolean/model_calls.py`: cache,
   `--pending FILE` (uncached calls written to a file), `split` (per-model batches with a subagent brief), `fill`
   (answers checked against each call's schema and model, then cached). `def_functions.py` (same cache keys),

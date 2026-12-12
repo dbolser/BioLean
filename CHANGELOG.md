@@ -4,10 +4,11 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
 
 ## 2026-12-12 (G2.13c, G2.9i: reviewed matches from UniProt disease notes)
 
-- **Inborn-errors share rose from 419 to 420 of 559 (75.1 percent).** The IUIS hypomorphic and activating ZAP70
-  row names OMIM:617006 in the [phenotypic classification](https://pmc.ncbi.nlm.nih.gov/articles/PMC12829316/).
+- **Inborn-errors share rose from 419 to 420 of 559 (75.1 percent).** The IUIS phenotypic classification gives
+  OMIM:617006 for the hypomorphic and activating ZAP70 row.
   The UniProt note cites the compound heterozygous cases (PMID 26783323), which supply five immune HPO terms.
   The separate ZAP70 loss-of-function row remains on OMIM:269840.
+  [IUIS phenotypic classification](https://pmc.ncbi.nlm.nih.gov/articles/PMC12829316/)
 - Two of the eight HPO conflicts gain disease links. IL1R1 CRMO3 is dominant in IUIS and in the paper cited by
   UniProt (PMID 37315560). HPO records recessive inheritance and cites a general CRMO series (PMID 30532310)
   for its phenotypes. For STING1, UniProt and HPO identify OMIM:615934 as SAVI, and a separate case series
