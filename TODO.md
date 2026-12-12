@@ -46,6 +46,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
+- G2.16b checked quotes for the 33 cells' lineage and markers: Opus, delegated thread, branch `t3/checked-immune-cell-quotes`, 2026-12-12.
 - G2.9f papers for the 46 OMIM-disease inborn-error rows: Opus, delegated thread, 2026-12-12 14:40 UTC.
 
 ## Ready
@@ -112,13 +113,6 @@ Days 1 to 3:
   data show the step?
 - **G2.9i Three remaining ambiguous rows** (from G2.9g and G2.13c). POLR3A and SH2B3 fit no available candidate
   by inheritance. TRAF3 awaits the OMIM override decision under Blocked on Dan.
-- **G2.16b Checked quotes for the 33 cells' lineage (and markers)** (code; after G2.16; still needed after G2.16c,
-  PR 72). 33 cells now have all three but no paper on their lineage (`import_cl.py` prints them): G2.16's 18, plus 7
-  that HuBMAP gave their first marker (B cell, monocyte, regulatory T cell, leukocyte, ...) and 8 from later function
-  imports. HuBMAP closed none: 13 of the 33 already have a cited marker (`hubmap_markers` in `cells_stated.tsv`), so
-  they need only one is_a statement. Adapt the G3.5 search and checker (`scripts/evidence/link_evidence.py`, built
-  for causal links) to one is_a and, for the other 20, one marker statement per cell; a sound quote is a paper for that
-  statement. Skip if Dan allows the parent or child stand-in below.
 - **G2.17g Definition-text functions for the 12 cells HuBMAP gave their first marker** (small; from G2.16c, PR 72).
   Centroblast, centrocyte, T follicular regulatory cell, monocytoid B cell, thymic medullary and cortical macrophages,
   immature NK T cell, 5 thymocyte stages: definition paper and a cited marker, no function. `def_functions.py`'s
