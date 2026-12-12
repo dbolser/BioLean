@@ -239,19 +239,19 @@ regenerates offline. Sources, all pinned by sha256 in the script:
   have such reactions (40 reactions, 108 papers): ALPI, FANCA, FANCF, IL21R, LPIN2, PSMB10, RAG2, RHBDF2, SRP19,
   TNFRSF9, VPS45. The other 8 (FAT4, GIMAP6, MAP1LC3B2, PAX1, SAMD9L, SASH3, SP110, ZBTB24) are in no Reactome reaction
   with a paper. A Reactome step is "a reaction the protein takes part in", not the one the disease breaks.
-- **UniProt disease notes (task G2.13, for G2.9h):** `iei_uniprot.tsv` also holds the "Involvement in disease" notes of
-  every row's proteins (491), with their MIM id and ECO:0000269 papers. For 470 of the 479 rows with an OMIM disease,
-  a note names that disease and cites a paper (`iei_stated.tsv` `uniprot_disease_papers`). Of the 37 rows with a step
-  but no disease (G2.9h; 42 after G2.13), 15 genes have a disease note, 14 with a paper; several name a disease that is not the IUIS
-  one (APOL1: focal segmental glomerulosclerosis; PMVK: porokeratosis).
+- **UniProt disease notes (G2.13, G2.13c):** `iei_uniprot.tsv` holds the "Involvement in disease" notes for the
+  rows' proteins (491), with MIM ids and ECO:0000269 papers. A cited note names the matched disease for 473 of the
+  482 rows with an OMIM disease (`iei_stated.tsv` `uniprot_disease_papers`). For an unresolved row, `uniprot`
+  requires a correspondence checked against a paper (`iei_uniprot_matches.tsv`), agreement with IUIS inheritance
+  and a cited note naming the gene's OMIM disease. A conflict needs a sole OMIM candidate and contributes a disease
+  link only. IL1R1 CRMO3 and recessive STING1 SAVI gain links. The ambiguous ZAP70 hypomorphic GOF row gains
+  OMIM:617006 and five HPO phenotypes from the case report (PMID 26783323).
 
-**Inborn-errors share: 419 of 559 (75.0 percent)** have a step and an immune symptom, each with a paper (checked by
+**Inborn-errors share: 420 of 559 (75.1 percent)** have a step and an immune symptom, each with a paper (checked by
 the kernel, `IEI.with_paper`). Beside it: 531 rows with a step (28 without: 11 whose gene has none of the step
 sources above, 2 unresolved symbols, 15 with no single gene);
-428 with a symptom (410 from HPO, 18 from
-Orphanet; 131 without: 63 with no disease, 15 with only an Orphanet disorder that has no immune annotation with a
-paper, 53 whose OMIM disease has no immune HPO annotation citing a paper). The symptom layer still caps the share.
-Before G2.13b: 409 (G2.13); before G2.13: 381 (G2.9g); before G2.9g: 379 (G2.9d), 344 (G2.9c), 314 (G2.9b), 176 (G2.9).
+429 with a symptom (411 from HPO, 18 from Orphanet), 130 without. The symptom layer still caps the share.
+Before G2.13c: 419 (G2.13b), 409 (G2.13), 381 (G2.9g), 379 (G2.9d), 344 (G2.9c), 314 (G2.9b), 176 (G2.9).
 
 ## A sixth list: signals between cells
 

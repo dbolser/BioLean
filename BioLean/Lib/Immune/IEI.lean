@@ -17,9 +17,9 @@ Function note (`GO.uniprot_...`, task G2.13); a protein with none of these, the 
 (`GO.reactome_...`, task G2.13b). Symptoms are the HPO statements of the matched OMIM
 disease; a row with none takes Orphanet's own annotations of its Orphanet disorders (task G2.9d).
 
-G2 inborn-errors share: 419 of 559 rows have a broken step and an immune symptom, each with a paper.
+G2 inborn-errors share: 420 of 559 rows have a broken step and an immune symptom, each with a paper.
 Beside it: 531 rows with a step (262 from immune GO processes, 223 from the gene's other
-GO processes, 34 from UniProt, 12 from Reactome), 428 with a symptom (410 from HPO, 18 from Orphanet). -/
+GO processes, 34 from UniProt, 12 from Reactome), 429 with a symptom (411 from HPO, 18 from Orphanet). -/
 
 namespace BioLean.Immune.IEI
 open BioLean
@@ -1566,8 +1566,8 @@ def row220 : Row :=
 
 /-- IL1R1 / CRMO3 IL1R1 disorder / T7.3 -/
 def row221 : Row :=
-  { id := "IL1R1 / CRMO3 IL1R1 disorder / T7.3", gene := some NCBIGene_3554, diseases := [],
-    cause := [],
+  { id := "IL1R1 / CRMO3 IL1R1 disorder / T7.3", gene := some NCBIGene_3554, diseases := [OMIM_259680],
+    cause := [causes NCBIGene_3554 OMIM_259680 [iuis "uniprot", reviewedUniProt 37315560 2023]],
     steps := GO.gene_UniProtKB_P14778.statements,
     symptoms := [] }
 
@@ -3281,8 +3281,8 @@ def row465 : Row :=
 
 /-- STING1 / STING-like disease / T7.1 -/
 def row466 : Row :=
-  { id := "STING1 / STING-like disease / T7.1", gene := some NCBIGene_340061, diseases := [],
-    cause := [],
+  { id := "STING1 / STING-like disease / T7.1", gene := some NCBIGene_340061, diseases := [OMIM_615934],
+    cause := [causes NCBIGene_340061 OMIM_615934 [iuis "uniprot", reviewedUniProt 36275728 2022]],
     steps := GO.gene_UniProtKB_Q86WV6.statements,
     symptoms := [] }
 
@@ -3911,10 +3911,10 @@ def row555 : Row :=
 
 /-- ZAP70 / ZAP70 combined hypomorphic GOF / T1.3 -/
 def row556 : Row :=
-  { id := "ZAP70 / ZAP70 combined hypomorphic GOF / T1.3", gene := some NCBIGene_7535, diseases := [],
-    cause := [],
+  { id := "ZAP70 / ZAP70 combined hypomorphic GOF / T1.3", gene := some NCBIGene_7535, diseases := [OMIM_617006],
+    cause := [causes NCBIGene_7535 OMIM_617006 [iuis "uniprot", reviewedUniProt 26783323 2016]],
     steps := GO.gene_UniProtKB_P43403.statements,
-    symptoms := [] }
+    symptoms := symptoms_OMIM_617006 }
 
 /-- ZBTB24 / Immunodeficiency with centromeric instability and facial anomalies, ICF2 / T2.2 -/
 def row557 : Row :=
@@ -4502,7 +4502,7 @@ def rows : List Row := [
 /-! The counts the script printed, checked by the kernel. -/
 theorem rows_length : rows.length = 559 := by decide +kernel
 theorem with_steps : (rows.filter (hasPaper ·.steps)).length = 531 := by decide +kernel
-theorem with_symptoms : (rows.filter (hasPaper ·.symptoms)).length = 428 := by decide +kernel
-theorem with_paper : (rows.filter Row.withPaper).length = 419 := by decide +kernel
+theorem with_symptoms : (rows.filter (hasPaper ·.symptoms)).length = 429 := by decide +kernel
+theorem with_paper : (rows.filter Row.withPaper).length = 420 := by decide +kernel
 
 end BioLean.Immune.IEI

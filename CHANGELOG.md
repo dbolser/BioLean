@@ -2,6 +2,25 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-12 (G2.13c, G2.9i: reviewed matches from UniProt disease notes)
+
+- **Inborn-errors share rose from 419 to 420 of 559 (75.1 percent).** The IUIS phenotypic classification gives
+  OMIM:617006 for the hypomorphic and activating ZAP70 row.
+  The UniProt note cites the compound heterozygous cases (PMID 26783323), which supply five immune HPO terms.
+  The separate ZAP70 loss-of-function row remains on OMIM:269840.
+  [IUIS phenotypic classification](https://pmc.ncbi.nlm.nih.gov/articles/PMC12829316/)
+- Two of the eight HPO conflicts gain disease links. IL1R1 CRMO3 is dominant in IUIS and in the paper cited by
+  UniProt (PMID 37315560). HPO records recessive inheritance and cites a general CRMO series (PMID 30532310)
+  for its phenotypes. For STING1, UniProt and HPO identify OMIM:615934 as SAVI, and a separate case series
+  establishes recessive SAVI (PMID 36275728). HPO's symptom papers describe dominant SAVI. Both rows need
+  phenotype evidence specific to the IUIS row before they count toward the share.
+- OAS1 OMIM:618042 and OAS2 OMIM:621409 describe dominant diseases (PMIDs 34145065 and 40412389). The
+  recessive IUIS OAS1, OAS2 and RNASEL deficiencies are reported in post-infectious MIS-C (PMID 36538032).
+  The RNASEL note names hereditary prostate cancer and has no paper. The PMVK, PSMD12 and RHBDF2 notes
+  describe dominant porokeratosis, Stankiewicz-Isidor syndrome and tylosis, respectively. Those six rows
+  remain conflicts. The reviewed rule requires a cited UniProt MIM id and a paper supporting the IUIS row's
+  disease and inheritance before it can use the gene's sole OMIM candidate.
+
 ## 2026-12-12 (C13, model calls through subagents when `claude -p` cannot log in)
 
 - **One helper, `biolean/model_calls.py`, holds the route** PR 52 built for `def_functions.py`: a run with

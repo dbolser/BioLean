@@ -59,6 +59,10 @@ Sources (rule 4: imported, not hand-written):
                            Most new IUIS genes (ATG4A, CRACR2A, ERN1, GINS4, IRAK1) have no MONDO disease either; the
                            MONDO diseases with no OMIM or Orphanet equivalent (TNFSF13, SH2B3, POLR3A) have no HPO
                            annotations, so no symptoms. Orphadata had no release newer than 2026-06-23 on 2026-12-12.
+              uniprot      (G2.13c) an unresolved row has a reviewed, paper-backed match to a cited UniProt disease
+                           note (iei_uniprot_matches.tsv). For a conflict this must be the gene's sole OMIM disease.
+                           Keep the disease link, but withhold HPO and Orphanet symptoms when HPO's inheritance
+                           conflicts with IUIS's: those annotations have not been checked for that IUIS row.
             The `orphanet` column of iei_stated.tsv records the Orphanet disorders of every row (for a row matched
             to OMIM, the gene's disorders that map exactly or narrower to its OMIM diseases), for symptoms (G2.9d).
   symptom   HPO annotations (phenotype.hpoa) of that disease: phenotype terms under Abnormality of the immune system
@@ -93,7 +97,7 @@ Sources (rule 4: imported, not hand-written):
             UniProt's "Involvement in disease" notes of every row's proteins are recorded in iei_uniprot.tsv too (with
             their ECO:0000269 papers), and iei_stated.tsv counts those naming the row's OMIM disease (for G2.9h).
   cause     `gene is causal germline mutation in (RO:0004013) disease`, cited to the IUIS paper, its note naming
-            the match above.
+            the match above. A UniProt match also cites the paper that supports the reviewed mapping.
 
 A row is stated with a paper when it has a step and a symptom, each with a PMID; that count is the G2 share.
 
@@ -117,6 +121,7 @@ PICKS = DATA / 'iei_model_picks.tsv'  # G2.9c fallback, written by pick_iei.py
 PICK_REFERENCE = DATA / 'iei_pick_reference.tsv'  # its rule 5 check sample
 OUT_TSV = DATA / 'iei_stated.tsv'
 UNIPROT = DATA / 'iei_uniprot.tsv'  # G2.13: UniProt Function and disease notes, pinned as fetched
+UNIPROT_MATCHES = DATA / 'iei_uniprot_matches.tsv'  # G2.13c: IUIS row correspondences checked against papers
 UNIPROT_REST = 'https://rest.uniprot.org/uniprotkb/stream'
 UNIPROT_RELEASE = '2026_04'  # the release iei_uniprot.tsv was fetched from; a fetch from another one stops
 UNIPROT_ECO = 'ECO:0000269'  # experimental evidence used in manual assertion: the only UniProt citation counted
@@ -170,7 +175,7 @@ ORPHA_RELEASE = '2026-06-23'
 HPO_INHERITANCE = {'HP:0000006': 'AD', 'HP:0000007': 'AR', 'HP:0001419': 'XL', 'HP:0001423': 'XL',
                    'HP:0001417': 'XL'}
 MATCHES = ('omim', 'gene', 'name', 'immune', 'inheritance', 'modes', 'subtable', 'orphanet', 'model', 'susceptibility',
-           'mondo', 'ambiguous', 'conflict', 'none')
+           'mondo', 'uniprot', 'ambiguous', 'conflict', 'none')
 ORPHA_INHERITANCE = {'Autosomal dominant': 'AD', 'Autosomal recessive': 'AR', 'X-linked recessive': 'XL',
                      'X-linked dominant': 'XL'}
 # words that do not tell one disease of a gene from another
@@ -181,6 +186,10 @@ lean_name, lean_str = import_go.lean_name, import_go.lean_str
 
 
 def is_rna(product): return product.startswith('RNAcentral:')
+
+
+def inheritance_modes(row):
+    return set(re.findall(r'XL|AD|AR', row['inheritance']))
 
 
 def gaf_type(product):
@@ -271,7 +280,7 @@ def read_orphanet(paths, hpo_immune, immune, hp_alt):
 
 def orphanet_match(row, symbol, orpha):
     """The Orphanet disorders a row is matched to (see the module docstring), before the same-gene check."""
-    modes = set(re.findall(r'XL|AD|AR', row['inheritance']))
+    modes = inheritance_modes(row)
     fits = sorted({o for o in orpha['genes'].get(symbol, ()) if o in orpha['immune']
                    and (not modes or not orpha['inherit'].get(o) or orpha['inherit'][o] & modes)})
     if len(fits) <= 1: return fits
@@ -346,7 +355,7 @@ def match(row, symbol, gene_diseases, disease_genes, names, inherit, immune_any,
     direct = sorted(d for d in om if d in cands or (d in names and not disease_genes.get(d)))
     if direct: return 'omim', direct
     if not cands: return 'none', []
-    modes = set(re.findall(r'XL|AD|AR', row['inheritance']))
+    modes = inheritance_modes(row)
     fits = fitting(cands, modes, inherit)
     if len(cands) == 1: return ('gene', fits) if fits else ('conflict', [])
     # several: the one sharing most words with the IUIS name, else the one HPO gives an immune phenotype
@@ -425,6 +434,38 @@ def uniprot_notes(function_accs, disease_accs, check):
                 for mim, text, pmids in have[(a, k)] or [('', '', [])]:
                     w.writerow([a, sym, k, mim, '|'.join(map(str, pmids)), text])
     return have
+
+
+def apply_uniprot_matches(rows, by_gene, src, check):
+    """Apply reviewed IUIS correspondences to cited UniProt disease notes after the other matchers. The notes of the
+    reviewed rows' proteins are fetched first if not pinned, so deleting iei_uniprot.tsv to refetch still works."""
+    reviewed = {r['id']: r for r in tsv(UNIPROT_MATCHES)}
+    accs = {u.removeprefix('UniProtKB:') for _, r in rows if r['id'] in reviewed for u in r['products'] if not is_rna(u)}
+    cited = collections.defaultdict(set)
+    for (a, kind), notes in uniprot_notes(set(), accs, check).items():
+        if kind == 'disease':
+            cited['UniProtKB:' + a] |= {'OMIM:' + mim for mim, _, pmids in notes if mim and pmids}
+    for _, row in rows:
+        if row['match'] not in ('conflict', 'ambiguous') or row['id'] not in reviewed: continue
+        pick = reviewed[row['id']]
+        disease = pick['disease']
+        candidates = src.gene_diseases[row['symbol']]
+        modes = inheritance_modes(row)
+        conflict = row['match'] == 'conflict'
+        if (disease not in candidates or (conflict and candidates != {disease})
+                or not (inheritance_modes(pick) & modes)
+                or not any(disease in cited.get(product, ()) for product in row['products'])):
+            sys.exit(f'{row["id"]}: reviewed UniProt match no longer agrees with its OMIM candidates, inheritance or notes')
+        for sibling in by_gene[row['symbol']]:
+            if disease in sibling['diseases'] and (not conflict or not inheritance_modes(sibling)
+                                                    or modes & inheritance_modes(sibling)):
+                sys.exit(f'{row["id"]}: reviewed UniProt disease already matched another row of the same gene')
+        row['match'], row['diseases'] = 'uniprot', [disease]
+        row['review_pmid'] = int(pick['pmid'])
+        row['inheritance_conflict'] = conflict
+        orpha = src.orpha
+        row['orphanet'] = [] if conflict else sorted(o for o in orpha['genes'].get(row['symbol'], ())
+                                                     if orpha['omim'][o].get(disease) in ('E', 'NTBT'))
 
 
 UNIPROT_HEADER = '''/-! # Inborn errors of immunity: steps from UniProt's Function notes
@@ -560,6 +601,10 @@ annotation sources (task G2.9d; kind and ECO id from the C4 table,
               'was matched to its OMIM disease. -/\n'
               f'def iuis (how : String) : Evidence :=\n  {{ pmid := {IUIS_PMID}, year := {IUIS_YEAR}, kind := {e.lean_kind}, '
               f'eco := some {lean_str(e.eco_id)},\n    note := s!"IUIS 2024 table; disease matched by {{how}}" }}\n\n')
+    out.write('/-- Paper supporting a reviewed match between a UniProt disease and an IUIS row. -/\n'
+              'def reviewedUniProt (pmid year : Nat) : Evidence :=\n'
+              f'  {{ pmid, year, kind := {e.lean_kind}, eco := some {lean_str(e.eco_id)},\n'
+              '    note := "Paper supporting the reviewed UniProt disease match" }\n\n')
     for code, eco in HPO_ECO.items():
         e = lookup(eco)
         out.write(f'/-- HPO {code}: {e.eco_label} ({e.eco_id}). -/\n'
@@ -674,7 +719,7 @@ def emit_steps(i, gene_ids, by_gene, symbols, years_):
     return out.getvalue()
 
 
-def emit_index(nparts, nsteps, rows, counts):
+def emit_index(nparts, nsteps, rows, counts, years_):
     out = io.StringIO()
     out.write('import BioLean.Lib.Immune.GOAnnotations\nimport BioLean.Lib.Immune.IEIReactome\n'
               + ''.join(f'import BioLean.Lib.Immune.IEISteps{i}\n' for i in range(1, nsteps + 1))
@@ -691,10 +736,13 @@ Beside it: {counts["steps"]} rows with a step ({counts["steps immune"]} from imm
 GO processes, {counts["steps uniprot"]} from UniProt, {counts["steps reactome"]} from Reactome), {counts["symptoms"]} with a symptom ({counts["symptoms hpo"]} from HPO, {counts["symptoms orphanet"]} from Orphanet).'''))
     out.write('\nnamespace BioLean.Immune.IEI\nopen BioLean\n\n')
     for name, r in rows:
+        cause_ev = f'iuis "{r["match"]}"'
+        if pmid := r.get('review_pmid'):
+            cause_ev += f', reviewedUniProt {pmid} {years_[pmid]}'
         out.write(f'/-- {r["id"]} -/\ndef {name} : Row :=\n  {{ id := {lean_str(r["id"])}, gene := '
                   + (f'some {lean_name(r["ncbi"])}' if r['ncbi'] else 'none')
                   + ', diseases := [' + ', '.join(map(lean_name, r['diseases'])) + '],\n'
-                  + '    cause := [' + ', '.join(f'causes {lean_name(r["ncbi"])} {lean_name(d)} [iuis "{r["match"]}"]'
+                  + '    cause := [' + ', '.join(f'causes {lean_name(r["ncbi"])} {lean_name(d)} [{cause_ev}]'
                                              for d in r['diseases'] if r['ncbi']) + '],\n'
                   + '    steps := ' + (' ++ '.join(f'GO.{pre}_{lean_name(u)}.statements' for pre, u in r['steps']) or '[]')
                   + ',\n    symptoms := ' + (' ++ '.join(f'symptoms_{lean_name(d)}' for d in r['symptoms_from']) or '[]')
@@ -724,7 +772,7 @@ def sources(check):
     return paths
 
 
-def disease_rows(paths, picks):
+def disease_rows(paths, picks, check):
     """The IUIS rows with gene, match kind, diseases and Orphanet disorders (module docstring), and what was read to
     match them. `picks` are the model's picks for rows neither OMIM nor Orphanet matches (G2.9c, iei_model_picks.tsv)."""
     src = types.SimpleNamespace()
@@ -775,7 +823,7 @@ def disease_rows(paths, picks):
     counts['subtable dropped, same gene'] = len(shared)
     for _, r in rows:
         if not (r['by_orphanet'] and r['orphanet']): continue
-        modes = set(re.findall(r'XL|AD|AR', r['inheritance']))
+        modes = inheritance_modes(r)
         r['omim_via'] = sorted({d for o in r['orphanet'] for d in orpha['omim'][o]}
                                & set(fitting(sorted(gene_diseases.get(r['symbol'], ())), modes, inherit=src.inherit)))
     picked = lambda x: set(x['orphanet'] + x['diseases'] + x.get('omim_via', []))
@@ -821,6 +869,7 @@ def disease_rows(paths, picks):
     for g, ds in mondo.items():
         for d in ds: mondo_genes[d].add(g)
     last('mondo', mondo, {d: disease_genes[d] | mondo_genes[d] for d in set(disease_genes) | set(mondo_genes)})
+    apply_uniprot_matches(rows, by_gene, src, check)
     return rows, counts, src
 
 
@@ -865,7 +914,7 @@ def main():
     ap.add_argument('--check', action='store_true')
     check = ap.parse_args().check
     paths = sources(check)
-    rows, counts, src = disease_rows(paths, read_picks())
+    rows, counts, src = disease_rows(paths, read_picks(), check)
     names, symptoms, skipped, orpha, hp_labels = src.names, src.symptoms, src.skipped, src.orpha, src.hp_labels
     go_genes = {r['id'] for r in tsv(DATA / 'genes.tsv')}  # the gene products G2.3 put in Lean
     go_counts, gene_papers = {}, {}  # per GO gene product in Lean (G2.3): statements, distinct papers
@@ -885,7 +934,7 @@ def main():
         if any(lean_name(u) not in go_counts for u in ids): sys.exit(f'{ids}: not in the GO Lean; run import_go.py')
         g, diseases = r['ncbi'], r['diseases']
         if g: ents[g] = ('gene', r['symbol'])
-        r['symptoms_from'] = [d for d in diseases if symptoms.get(d)]
+        r['symptoms_from'] = [] if r.get('inheritance_conflict') else [d for d in diseases if symptoms.get(d)]
         r['symptom_source'] = 'hpo' if r['symptoms_from'] else ''
         if not r['symptoms_from']:
             for o in sorted(set(r['orphanet']) | {d for d in diseases if d.startswith('ORPHA:')}):
@@ -961,7 +1010,9 @@ def main():
                    if u in rx_by and lean_name(u) not in defined | {lean_name('UniProtKB:' + a) for a in up_proteins}}
 
     # the Orphanet papers PubMed does not know stay pinned (year 0), so --check needs no lookup
-    pmids = sorted({p for d in used for ev in symptoms[d].values() for p, _ in ev} | step_pmids | orpha_pmids | up_pmids | rx_pmids)
+    review_pmids = {r['review_pmid'] for _, r in rows if 'review_pmid' in r}
+    pmids = sorted({p for d in used for ev in symptoms[d].values() for p, _ in ev}
+                   | step_pmids | orpha_pmids | up_pmids | rx_pmids | review_pmids)
     years_ = import_go.years(pmids, check, YEARS)
     matched = {d for _, r in rows for d in r['diseases']}
     left_out = sum((skipped[d] for d in matched), collections.Counter())
@@ -1016,7 +1067,7 @@ def main():
              OUT_LEAN / 'IEIStepTerms.lean': emit_step_terms(codes, helpers, step_ents),
              OUT_LEAN / 'IEIUniProt.lean': emit_uniprot_steps({acc(u): v for u, v in up_by.items()}, up_proteins, years_),
              OUT_LEAN / 'IEIReactome.lean': emit_reactome_steps(rx_by, rx_proteins, years_),
-             OUT_LEAN / 'IEI.lean': emit_index(len(chunks), len(step_chunks), rows, counts)}
+             OUT_LEAN / 'IEI.lean': emit_index(len(chunks), len(step_chunks), rows, counts, years_)}
     for i, ds in enumerate(chunks, 1):
         files[OUT_LEAN / f'IEISymptoms{i}.lean'] = emit_symptoms(i, ds, symptoms, years_)
     for i, gs in enumerate(step_chunks, 1):

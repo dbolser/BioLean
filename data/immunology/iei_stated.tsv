@@ -219,7 +219,7 @@ IL17F / IL-17F deficiency / T6.6	IL17F	IL17F	gene	OMIM:613956		other	12	3	hpo	1	
 IL17RA / IL-17RA deficiency / T6.6	IL17RA	IL17RA	gene	OMIM:613953		other	9	4	hpo	17	2	yes	1
 IL17RC / IL-17RC deficiency / T6.6	IL17RC	IL17RC	gene	OMIM:616445		other	1	1	hpo	4	1	yes	1
 IL18BP / IL-18BP deficiency / T6.9	IL18BP	IL18BP	susceptibility	OMIM:618549		immune	1	1	hpo	2	1	yes	1
-IL1R1 / CRMO3 IL1R1 disorder / T7.3	IL1R1	IL1R1	conflict			immune	1	1		0	0	no	0
+IL1R1 / CRMO3 IL1R1 disorder / T7.3	IL1R1	IL1R1	uniprot	OMIM:259680		immune	1	1		0	0	no	1
 IL1RN / DIRA (Deficiency of the Interleukin 1 Receptor Antagonist) / T7.3	IL1RN	IL1RN	omim	OMIM:612852	ORPHA:210115	other	4	4	hpo	5	4	yes	1
 IL21 / IL-21 deficiency / T1.3	IL21	IL21	omim	OMIM:615767	ORPHA:477661	immune	4	3	hpo	7	1	yes	1
 IL21R / IL-21R deficiency / T1.3	IL21R	IL21R	omim	OMIM:615207	ORPHA:357329	reactome	5	7	hpo	11	2	yes	1
@@ -464,7 +464,7 @@ STAT5B / STAT5b deficiency / T2.9	STAT5B	STAT5B	omim	OMIM:245590		immune	1	1		0	
 STAT6 / STAT6 disorder / T2.5	STAT6	STAT6	omim	OMIM:620532		other	6	7	hpo	10	1	yes	3
 STIM1 / STIM1 deficiency / T2.8	STIM1	STIM1	immune	OMIM:612783	ORPHA:317430	other	8	8	hpo	17	1	yes	2
 STING1 / STING--associated vasculopathy, infantile-onset / T7.1	STING1	STING1	gene	OMIM:615934	ORPHA:425120	immune	8	24	hpo	17	2	yes	5
-STING1 / STING-like disease / T7.1	STING1	STING1	conflict			immune	8	24		0	0	no	0
+STING1 / STING-like disease / T7.1	STING1	STING1	uniprot	OMIM:615934		immune	8	24		0	0	no	5
 STK4 / MST1 deficiency / T1.3	STK4	STK4	omim	OMIM:614868	ORPHA:314689	other	15	9	hpo	17	2	yes	1
 STN1 / Coats plus syndrome due to STN1 deficiency / T9	STN1	STN1	gene	OMIM:617341		other	3	3	hpo	3	1	yes	1
 STX11 / Syntaxin 11 deficiency (FHL4) / T4.1	STX11	STX11	gene	OMIM:603552		immune	1	4	hpo	6	2	yes	3
@@ -554,7 +554,7 @@ XIAP / XIAP deficiency (XLP2) / T4.7	XIAP	XIAP	gene	OMIM:300635	ORPHA:538934	imm
 XRCC2 / Fanconi Anemia Type U / T9	XRCC2	XRCC2	omim	OMIM:617247		other	6	5		0	0	no	1
 XRCC9 / Fanconi Anemia Type G / T9	XRCC9	FANCG	omim	OMIM:614082		other	1	1	hpo	2	1	yes	2
 ZAP70 / ZAP-70 deficiency (ZAP70 LOF) / T1.3	ZAP70	ZAP70	model	OMIM:269840	ORPHA:911	immune	5	6	hpo	16	3	yes	5
-ZAP70 / ZAP70 combined hypomorphic GOF / T1.3	ZAP70	ZAP70	ambiguous			immune	5	6		0	0	no	0
+ZAP70 / ZAP70 combined hypomorphic GOF / T1.3	ZAP70	ZAP70	uniprot	OMIM:617006		immune	5	6	hpo	5	1	yes	1
 ZBTB24 / Immunodeficiency with centromeric instability and facial anomalies, ICF2 / T2.2	ZBTB24	ZBTB24	gene	OMIM:614069			0	0	hpo	8	1	no	1
 ZNF341 / ZNF341 deficiency AR-HIES / T2.5	ZNF341	ZNF341	omim	OMIM:618282	ORPHA:641368	uniprot	1	2	hpo	13	1	yes	2
 ZNFX1 / ZNFX1 deficiency / T6.3	ZNFX1	ZNFX1	gene	OMIM:619644		immune	1	1	hpo	12	1	yes	4
