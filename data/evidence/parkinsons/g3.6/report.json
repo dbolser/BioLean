@@ -1,0 +1,271 @@
+{
+ "reference": "opus",
+ "checkers": {
+  "haiku": {
+   "model": "haiku",
+   "cost_usd": 0.162169,
+   "cost_per_quote_usd": 0.0012,
+   "program12_held_out": {
+    "quotes": 89,
+    "agree": 74,
+    "kappa": 0.66,
+    "both_sound": 34,
+    "false_sound": 5,
+    "missed_sound": 10
+   },
+   "program12_tuned": {
+    "quotes": 32,
+    "agree": 26,
+    "kappa": 0.59,
+    "both_sound": 8,
+    "false_sound": 2,
+    "missed_sound": 4
+   }
+  },
+  "sonnet": {
+   "model": "sonnet",
+   "cost_usd": 1.414783,
+   "cost_per_quote_usd": 0.0106,
+   "program12_held_out": {
+    "quotes": 89,
+    "agree": 72,
+    "kappa": 0.62,
+    "both_sound": 35,
+    "false_sound": 8,
+    "missed_sound": 9
+   },
+   "program12_tuned": {
+    "quotes": 32,
+    "agree": 24,
+    "kappa": 0.52,
+    "both_sound": 11,
+    "false_sound": 7,
+    "missed_sound": 1
+   }
+  }
+ },
+ "searches": {
+  "haiku": {
+   "searcher": "haiku",
+   "checker": "haiku",
+   "links": 20,
+   "papers_read": 480,
+   "quotes_proposed": 273,
+   "quotes_found_in_paper": 270,
+   "sound": 48,
+   "checked_by_reference": 48,
+   "confirmed_sound": 42,
+   "false_sound": 6,
+   "links_with_confirmed_sound": 15,
+   "links_at_bar_checker": 11,
+   "links_at_bar_confirmed": 9,
+   "cost_searcher_usd": 0.432368,
+   "cost_checker_usd": 0.328349,
+   "cost_total_usd": 0.760717,
+   "cost_per_sound_quote_usd": 0.016,
+   "cost_per_confirmed_sound_quote_usd": 0.018,
+   "vs_program12": {
+    "links": 12,
+    "quotes_in_common": 5,
+    "sound_agree": 3,
+    "links_at_bar_program12": 12,
+    "links_at_bar_search": 6,
+    "links_bar_agree": 6,
+    "papers_in_common": 2
+   },
+   "per_link": {
+    "L1": {
+     "sound_papers": 6,
+     "confirmed_papers": 5
+    },
+    "L2": {
+     "sound_papers": 0,
+     "confirmed_papers": 0
+    },
+    "L3": {
+     "sound_papers": 4,
+     "confirmed_papers": 3
+    },
+    "L4": {
+     "sound_papers": 1,
+     "confirmed_papers": 1
+    },
+    "L8a": {
+     "sound_papers": 2,
+     "confirmed_papers": 2
+    },
+    "L8b": {
+     "sound_papers": 2,
+     "confirmed_papers": 2
+    },
+    "L8c": {
+     "sound_papers": 0,
+     "confirmed_papers": 0
+    },
+    "L8d": {
+     "sound_papers": 0,
+     "confirmed_papers": 0
+    },
+    "M1": {
+     "sound_papers": 8,
+     "confirmed_papers": 8
+    },
+    "M2": {
+     "sound_papers": 0,
+     "confirmed_papers": 0
+    },
+    "M3": {
+     "sound_papers": 1,
+     "confirmed_papers": 1
+    },
+    "M4": {
+     "sound_papers": 7,
+     "confirmed_papers": 6
+    },
+    "alphaSynucleinAggregation__dopaminergicNeuronLoss": {
+     "sound_papers": 2,
+     "confirmed_papers": 1
+    },
+    "basalGangliaCircuitDysfunction__freezingOfGait": {
+     "sound_papers": 2,
+     "confirmed_papers": 2
+    },
+    "entericAlphaSynucleinSeeding__constipation": {
+     "sound_papers": 0,
+     "confirmed_papers": 0
+    },
+    "gutMicrobiomeDysbiosis__intestinalInflammationAndBarrierDysfunction": {
+     "sound_papers": 3,
+     "confirmed_papers": 2
+    },
+    "mitochondrialDysfunction__dopaminergicNeuronLoss": {
+     "sound_papers": 2,
+     "confirmed_papers": 1
+    },
+    "nigralCellularSenescence__dopaminergicNeuronLoss": {
+     "sound_papers": 1,
+     "confirmed_papers": 1
+    },
+    "reactiveAstrogliosis__oxidativeStress": {
+     "sound_papers": 3,
+     "confirmed_papers": 3
+    },
+    "serotonergicRapheNeuronLoss__anxiety": {
+     "sound_papers": 0,
+     "confirmed_papers": 0
+    }
+   }
+  },
+  "sonnet": {
+   "searcher": "sonnet",
+   "checker": "haiku",
+   "links": 20,
+   "papers_read": 480,
+   "quotes_proposed": 175,
+   "quotes_found_in_paper": 175,
+   "sound": 40,
+   "checked_by_reference": 40,
+   "confirmed_sound": 34,
+   "false_sound": 6,
+   "links_with_confirmed_sound": 14,
+   "links_at_bar_checker": 10,
+   "links_at_bar_confirmed": 8,
+   "cost_searcher_usd": 5.044966,
+   "cost_checker_usd": 0.22583,
+   "cost_total_usd": 5.270796,
+   "cost_per_sound_quote_usd": 0.132,
+   "cost_per_confirmed_sound_quote_usd": 0.155,
+   "vs_program12": {
+    "links": 12,
+    "quotes_in_common": 0,
+    "sound_agree": 0,
+    "links_at_bar_program12": 12,
+    "links_at_bar_search": 7,
+    "links_bar_agree": 7,
+    "papers_in_common": 0
+   },
+   "per_link": {
+    "L1": {
+     "sound_papers": 3,
+     "confirmed_papers": 3
+    },
+    "L2": {
+     "sound_papers": 0,
+     "confirmed_papers": 0
+    },
+    "L3": {
+     "sound_papers": 2,
+     "confirmed_papers": 2
+    },
+    "L4": {
+     "sound_papers": 2,
+     "confirmed_papers": 2
+    },
+    "L8a": {
+     "sound_papers": 1,
+     "confirmed_papers": 1
+    },
+    "L8b": {
+     "sound_papers": 1,
+     "confirmed_papers": 1
+    },
+    "L8c": {
+     "sound_papers": 0,
+     "confirmed_papers": 0
+    },
+    "L8d": {
+     "sound_papers": 0,
+     "confirmed_papers": 0
+    },
+    "M1": {
+     "sound_papers": 4,
+     "confirmed_papers": 3
+    },
+    "M2": {
+     "sound_papers": 2,
+     "confirmed_papers": 1
+    },
+    "M3": {
+     "sound_papers": 2,
+     "confirmed_papers": 2
+    },
+    "M4": {
+     "sound_papers": 6,
+     "confirmed_papers": 6
+    },
+    "alphaSynucleinAggregation__dopaminergicNeuronLoss": {
+     "sound_papers": 1,
+     "confirmed_papers": 0
+    },
+    "basalGangliaCircuitDysfunction__freezingOfGait": {
+     "sound_papers": 1,
+     "confirmed_papers": 1
+    },
+    "entericAlphaSynucleinSeeding__constipation": {
+     "sound_papers": 0,
+     "confirmed_papers": 0
+    },
+    "gutMicrobiomeDysbiosis__intestinalInflammationAndBarrierDysfunction": {
+     "sound_papers": 2,
+     "confirmed_papers": 1
+    },
+    "mitochondrialDysfunction__dopaminergicNeuronLoss": {
+     "sound_papers": 3,
+     "confirmed_papers": 2
+    },
+    "nigralCellularSenescence__dopaminergicNeuronLoss": {
+     "sound_papers": 1,
+     "confirmed_papers": 1
+    },
+    "reactiveAstrogliosis__oxidativeStress": {
+     "sound_papers": 5,
+     "confirmed_papers": 5
+    },
+    "serotonergicRapheNeuronLoss__anxiety": {
+     "sound_papers": 0,
+     "confirmed_papers": 0
+    }
+   }
+  }
+ }
+}

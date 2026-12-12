@@ -90,7 +90,7 @@ def checker_answer(system: str, prompt: str) -> dict:
 def args(tmp: pathlib.Path, links: pathlib.Path, **kw) -> object:
     base = dict(links=str(links), ids=None, out=str(tmp / "out"), lean=str(tmp / "Out.lean"), cache=str(tmp / "cache"),
                 no_cache=False, workers=2, queries=2, per_query=5, max_papers=10, batch=6, paragraphs=3,
-                searcher_model="s", checker_model="c", sort="both")  # fmt: skip
+                searcher_model="s", checker_model="c", sort="both", link_workers=1)  # fmt: skip
     base.update(kw)
     return type("A", (), base)()
 
@@ -153,6 +153,18 @@ def test_run_end_to_end(tmp_path: pathlib.Path, links_file: pathlib.Path) -> Non
     assert "kind := .inVitro" in lean and "kind := .mechanistic" in lean
     assert "made up" not in lean and "drives" not in lean
     assert lean.startswith("import BioLean\n") and lean.rstrip().endswith("end T")
+
+
+def test_links_in_parallel_keep_their_order(tmp_path: pathlib.Path) -> None:
+    p = tmp_path / "links.json"
+    p.write_text(json.dumps({"context": "Parkinson's disease", "links": [
+        {"id": i, "agent": LINK.agent, "effect": "raises", "target": LINK.target} for i in ("X1", "X2", "X3")]}))
+    s, c = FakeModel("searcher", searcher_answer), FakeModel("checker", checker_answer)
+    summary = le.cmd_run(args(tmp_path, p, link_workers=3, lean=None), s, c,
+                         le.EuropePMC(le.Cache(tmp_path / "cache"), FakeWeb()))  # fmt: skip
+    assert [x["link"] for x in summary["links"]] == ["X1", "X2", "X3"]
+    ids = [r["id"] for r in le.read_tsv(tmp_path / "out" / "marks.tsv")]
+    assert ids == [f"{k}-0{i}" for k in ("X1", "X2", "X3") for i in range(1, 5)]
 
 
 def test_cache_makes_a_rerun_free(tmp_path: pathlib.Path, links_file: pathlib.Path) -> None:
@@ -224,3 +236,28 @@ def test_check_mode_drops_duplicate_quotes(tmp_path: pathlib.Path, links_file: p
     c = FakeModel("checker", checker_answer)
     le.cmd_check(args(tmp_path, links_file, quotes=str(known), lean=None), c, le.EuropePMC(le.Cache(None), FakeWeb()))
     assert len(le.read_tsv(tmp_path / "out" / "marks.tsv")) == 1 and len(c.calls) == 1
+
+
+def test_full_text_server_error_falls_back_to_the_abstract(tmp_path: pathlib.Path) -> None:
+    """Europe PMC answers some full texts with HTTP 500 every time; that must not stop the link (G3.8)."""
+    import urllib.error
+
+    def fetch(url: str) -> str | None:
+        raise urllib.error.HTTPError(url, 500, "", None, None)  # type: ignore[arg-type]
+
+    cache = le.Cache(tmp_path)
+    assert le.EuropePMC(cache, fetch).full_text("PMC1") is None
+    # The failure is not cached: a later run asks again and gets the text.
+    assert le.EuropePMC(cache, lambda url: "<article/>").full_text("PMC1") == "<article/>"
+
+
+def test_reviewer_rejection_overrides_a_sound_mark(tmp_path: pathlib.Path) -> None:
+    p = tmp_path / "rejected.tsv"
+    p.write_text("link\tpmid\treason\tby\nL1\t111\tsays alters, not lowers\ta reviewer\n", encoding="utf-8")
+    rows = [{"link": "L1", "pmid": "111", "sound": "yes", "reason": "ok"},
+            {"link": "L1", "pmid": "222", "sound": "yes", "reason": "ok"},
+            {"link": "L2", "pmid": "111", "sound": "yes", "reason": "ok"}]  # fmt: skip
+    out = le.apply_rejections(rows, le.load_rejections(p))
+    assert [r["sound"] for r in out] == ["no", "yes", "yes"]
+    assert out[0]["reason"].startswith("rejected in review (a reviewer): says alters, not lowers")
+    assert le.load_rejections(None) == {}

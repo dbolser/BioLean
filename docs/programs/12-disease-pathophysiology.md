@@ -590,3 +590,44 @@ Reading:
 
 Limits: three links; one run each, no repeat to measure run-to-run noise; the stricter prompt was
 tuned on the comparison set.
+
+## 17. Cheap-model check for the evidence search (G3.6, 2026-12-12)
+
+Before G3.4 and G3.7 run the search over Parkinson's links in bulk: is Haiku good enough? 20 links
+(`data/evidence/parkinsons/g3.6/links.json`): program 12's 12 links with known marks, and 8 DisMech links
+from G3.7's set. Report: `data/evidence/parkinsons/g3.6/report.json`, written by
+`scripts/evidence/cheap_model_check.py`. "False sound" means a quote marked sound that the reference marks
+not sound. It is the costly error, because a sound quote becomes evidence in Lean.
+
+**The checker alone, on program 12's 89 quotes for the 9 links the prompt was not tuned on:**
+
+| checker | agrees on sound | Cohen's kappa | marked sound | false sound | missed sound | cost per quote |
+|---|---:|---:|---:|---:|---:|---:|
+| Haiku 5.5 | 74 of 89 | 0.66 | 39 | 5 | 10 | $0.0012 |
+| Sonnet 5.5 | 72 of 89 | 0.62 | 43 | 8 | 9 | $0.011 |
+
+The stricter prompt holds on links it was not written for (kappa 0.66, against 0.59 on the 32 it was
+tuned on). Sonnet is again no better, at nine times the cost.
+
+**The whole search, on all 20 links** (24 papers read per link; Haiku as checker in both runs; Opus 5.5
+re-checked every quote marked sound):
+
+| searcher | quotes proposed | marked sound | confirmed by Opus | false sound | links at the bar of 2 papers (confirmed) | cost | cost per confirmed sound quote |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Haiku 5.5 | 273 | 48 | 42 | 6 (12.5 percent) | 9 of 20 | $0.76 | **$0.018** |
+| Sonnet 5.5 | 175 | 40 | 34 | 6 (15 percent) | 8 of 20 | $5.27 | $0.155 |
+
+Haiku proposes more quotes, finds more sound ones, and reaches the bar on as many links, at a seventh of
+the cost. The two searchers share 8 confirmed papers; together they reach the bar on 13 links. On
+program 12's 12 links (all at the bar there), Haiku reaches it on 6 and Sonnet on 7, with 2 and 0 papers
+in common with program 12. The search finds its own papers rather than program 12's. Opus's re-check
+cost $0.03 per quote: $1.47 for Haiku's 48.
+
+**Recommendation for G3.4 and G3.7:** Haiku as searcher and checker, then Opus re-checks the quotes
+Haiku marks sound and only Opus-confirmed quotes count. That removes most of the 12.5 percent false
+sound. For G3.7's 56 links this should cost about $2 for the search and $4 for the re-check.
+
+Limits: Opus as reference was not itself checked against program 12 (budget). Quotes Haiku marked
+not sound were not re-checked, so recall is not measured. One run per searcher. The 8 DisMech links'
+known marks are Haiku's own (G3.11). Total spend $9.35 (the Sonnet search's $5.27 includes $0.64 for
+3 links cached from G3.5).

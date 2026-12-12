@@ -195,7 +195,13 @@ class EuropePMC:
         return hits[0] if hits and str(hits[0].get("pmid")) == str(pmid) else None
 
     def full_text(self, pmcid: str) -> str | None:
-        return self._get(f"{EPMC}/{pmcid}/fullTextXML")
+        """The full-text XML, or None when Europe PMC cannot serve it (the abstract is then all we read).
+        A server error is not cached, so a later run asks again."""
+        try:
+            return self._get(f"{EPMC}/{pmcid}/fullTextXML")
+        except (urllib.error.URLError, TimeoutError) as e:  # HTTPError is a URLError
+            print(f"Europe PMC: no full text for {pmcid} ({e}); using the abstract", file=sys.stderr)
+            return None
 
 
 @dataclass
@@ -603,6 +609,22 @@ def read_tsv(path: Path) -> list[dict[str, str]]:
         return list(csv.DictReader(f, delimiter="\t"))
 
 
+def load_rejections(path: Path | None) -> dict[tuple[str, str], str]:
+    """A reviewer's rejections: TSV with link, pmid, reason, by. Each overrides the checker's mark for
+    that paper on that link, so a sound mark a reviewer found wrong stops counting on every rerun."""
+    if path is None:
+        return {}
+    return {(r["link"], r["pmid"]): f"rejected in review ({r['by']}): {r['reason']}" for r in read_tsv(path)}
+
+
+def apply_rejections(rows: list[dict[str, str]], rejected: dict[tuple[str, str], str]) -> list[dict[str, str]]:
+    for r in rows:
+        why = rejected.get((r["link"], r["pmid"]))
+        if why and r["sound"] == "yes":
+            r.update(sound="no", reason=f"{why} Checker's reason: {r['reason']}")
+    return rows
+
+
 def sound_pmids(rows: list[dict[str, str]], link: str, mark: str) -> set[str]:
     return {r["pmid"] for r in rows if r["link"] == link and r["sound"] == "yes" and r["mark"] == mark}
 
@@ -753,13 +775,21 @@ def cmd_run(a: argparse.Namespace, searcher: Model | None = None, checker: Model
     if searcher is None or checker is None:
         searcher, checker = make_models(a, cache)
     epmc = epmc or EuropePMC(cache)
+    rejected = load_rejections(Path(a.rejected) if getattr(a, "rejected", None) else None)
     rows, per_link, c_s, c_c = [], [], 0.0, 0.0
-    for link in links:
-        r, costs, n = run_link(link, searcher, checker, epmc, a)
+    def one(link: Link) -> tuple[list[dict[str, str]], Costs, int]:
+        out = run_link(link, searcher, checker, epmc, a)
+        print(f"{link.id}: {out[2]} papers, {len(out[0])} quotes, {sum(x['sound'] == 'yes' for x in out[0])} sound",
+              file=sys.stderr)  # fmt: skip
+        return out
+
+    with ThreadPoolExecutor(max_workers=max(1, a.link_workers)) as ex:
+        done = list(ex.map(one, links))  # links in parallel; results kept in the links file's order
+    for link, (r, costs, n) in zip(links, done):
+        r = apply_rejections(r, rejected)
         rows += r
         per_link.append(link_summary(link, r, costs, n))
         c_s, c_c = c_s + costs.searcher, c_c + costs.checker
-        print(f"{link.id}: {n} papers, {len(r)} quotes, {sum(x['sound'] == 'yes' for x in r)} sound", file=sys.stderr)
     summary = {"mode": "run", "prompt_version": PROMPT_VERSION, "searcher_model": searcher.name,
                "checker_model": checker.name, "links": per_link,
                "cost_searcher_usd": round(c_s, 6), "cost_checker_usd": round(c_c, 6)}  # fmt: skip
@@ -822,6 +852,8 @@ def parser() -> argparse.ArgumentParser:
         s.add_argument("--no-cache", action="store_true")
         if name == "run":
             s.add_argument("--searcher-model", default="sonnet", help="claude CLI model alias or id (default sonnet)")
+            s.add_argument("--link-workers", type=int, default=1, help="links searched in parallel (default 1)")
+            s.add_argument("--rejected", help="TSV (link, pmid, reason, by) of sound marks a reviewer rejected")
             s.add_argument("--queries", type=int, default=4, help="queries the searcher writes per link")
             s.add_argument("--per-query", type=int, default=8, help="Europe PMC hits read per query")
             s.add_argument("--max-papers", type=int, default=24, help="papers read per link")

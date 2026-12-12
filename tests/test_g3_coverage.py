@@ -94,31 +94,33 @@ def test_real_repo_g3_baseline() -> None:
     assert pd.has_model is True
     assert pd.all_checklists_imported is True
     assert pd.meets_headline is False
-    assert pd.lowest_share == 0.0
+    assert pd.lowest_share == 4 / 124  # symptoms; genes and treatments were 0 before G3.8
 
     assert pd.checklists["symptoms"].covered == 4
     assert pd.checklists["symptoms"].total == 124
     assert pd.checklists["symptoms"].unfiltered_total == 164
-    assert pd.checklists["genes"].covered == 0
+    assert pd.checklists["genes"].covered == 11  # G3.8
     assert pd.checklists["genes"].total == 15
-    assert pd.checklists["treatments"].covered == 0
+    assert pd.checklists["treatments"].covered == 18  # G3.8; 2 of them joined to a symptom only
+    # A drug stated on a symptom must not make the symptom count as explained by a cause.
+    assert len(pd.checklists["symptoms"].mapped_uncovered_items) == 2
     assert pd.checklists["treatments"].total == 29
     assert pd.checklists["steps"].covered == 6
     assert pd.checklists["steps"].total == 38
     assert len(pd.checklists["steps"].mapped_uncovered_items) == 3
 
     assert pd.readouts is not None
-    assert pd.readouts.statement_count == 12
-    assert pd.readouts.qualifying_link_count == 12
+    assert pd.readouts.statement_count == 47  # 12 of program 12, 35 gene and treatment joins (G3.8)
+    assert pd.readouts.qualifying_link_count == 41
     assert pd.readouts.verdicts == {
-        "established": 7,
-        "unsupported": 4,
-        "contested": 1,
+        "established": 32,
+        "unsupported": 13,
+        "contested": 2,
         "refuted": 0,
     }
-    assert pd.readouts.links_with_sound_quote_against == 4
-    assert pd.readouts.human_evidence_count == 8
-    assert pd.readouts.evidence_count == 59
+    assert pd.readouts.links_with_sound_quote_against == 6
+    assert pd.readouts.human_evidence_count == 28
+    assert pd.readouts.evidence_count == 202
 
     # G3.1b filled MS from DisMech phenotypes and Open Targets genes.
     ms = by_slug["multiple_sclerosis"]

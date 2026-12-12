@@ -8,3 +8,26 @@ steps	8	Neuroinflammation	neuroinflammation	GO:0150076	DisMech step 8; grounded 
 steps	13	Autophagy-Lysosome Pathway Dysfunction	autophagy	GO:0006914	DisMech step 13; grounded in Lean as autophagy (normal-sense process)
 steps	25	Oxidative Stress	oxidativeStress	HP:0025464	DisMech step 25; on disconnected side branch (stressToVesicles), does not reach a symptom
 steps	28	Synaptic Dysfunction	synapticVesicleCycle	GO:0099504	DisMech step 28; on disconnected side branch (stressToVesicles), does not reach a symptom
+treatments	CHEMBL1009	LEVODOPA	levodopa	CHEMBL.COMPOUND:CHEMBL1009	G3.8; ChEMBL compound id as the entity's curie
+treatments	CHEMBL53	APOMORPHINE	apomorphine	CHEMBL.COMPOUND:CHEMBL53	G3.8; ChEMBL compound id as the entity's curie
+treatments	CHEMBL493	BROMOCRIPTINE	bromocriptine	CHEMBL.COMPOUND:CHEMBL493	G3.8; ChEMBL compound id as the entity's curie
+treatments	CHEMBL1201087	CABERGOLINE	cabergoline	CHEMBL.COMPOUND:CHEMBL1201087	G3.8; ChEMBL compound id as the entity's curie
+treatments	CHEMBL531	PERGOLIDE	pergolide	CHEMBL.COMPOUND:CHEMBL531	G3.8; ChEMBL compound id as the entity's curie
+treatments	CHEMBL1371770	PIRIBEDIL	piribedil	CHEMBL.COMPOUND:CHEMBL1371770	G3.8; ChEMBL compound id as the entity's curie
+treatments	CHEMBL301265	PRAMIPEXOLE	pramipexole	CHEMBL.COMPOUND:CHEMBL301265	G3.8; ChEMBL compound id as the entity's curie
+treatments	CHEMBL589	ROPINIROLE	ropinirole	CHEMBL.COMPOUND:CHEMBL589	G3.8; ChEMBL compound id as the entity's curie
+treatments	CHEMBL1303	ROTIGOTINE	rotigotine	CHEMBL.COMPOUND:CHEMBL1303	G3.8; ChEMBL compound id as the entity's curie
+treatments	CHEMBL887	RASAGILINE	rasagiline	CHEMBL.COMPOUND:CHEMBL887	G3.8; ChEMBL compound id as the entity's curie
+treatments	CHEMBL972	SELEGILINE	selegiline	CHEMBL.COMPOUND:CHEMBL972	G3.8; ChEMBL compound id as the entity's curie
+treatments	CHEMBL396778	SAFINAMIDE	safinamide	CHEMBL.COMPOUND:CHEMBL396778	G3.8; ChEMBL compound id as the entity's curie
+treatments	CHEMBL660	AMANTADINE	amantadine	CHEMBL.COMPOUND:CHEMBL660	G3.8; ChEMBL compound id as the entity's curie
+treatments	CHEMBL953	ENTACAPONE	entacapone	CHEMBL.COMPOUND:CHEMBL953	G3.8; ChEMBL compound id as the entity's curie
+treatments	CHEMBL1089318	OPICAPONE	opicapone	CHEMBL.COMPOUND:CHEMBL1089318	G3.8; ChEMBL compound id as the entity's curie
+treatments	CHEMBL1324	TOLCAPONE	tolcapone	CHEMBL.COMPOUND:CHEMBL1324	G3.8; ChEMBL compound id as the entity's curie
+treatments	CHEMBL1201236	CARBIDOPA ANHYDROUS	carbidopa	CHEMBL.COMPOUND:CHEMBL1201236	G3.8; ChEMBL compound id as the entity's curie
+treatments	CHEMBL431770	ISTRADEFYLLINE	istradefylline	CHEMBL.COMPOUND:CHEMBL431770	G3.8; ChEMBL compound id as the entity's curie
+treatments	CHEMBL1490	TRIHEXYPHENIDYL	trihexyphenidyl	CHEMBL.COMPOUND:CHEMBL1490	G3.8; ChEMBL compound id as the entity's curie
+treatments	CHEMBL1201203	BENZTROPINE	benztropine	CHEMBL.COMPOUND:CHEMBL1201203	G3.8; ChEMBL compound id as the entity's curie
+treatments	CHEMBL1101	BIPERIDEN	biperiden	CHEMBL.COMPOUND:CHEMBL1101	G3.8; ChEMBL compound id as the entity's curie
+treatments	CHEMBL2111101	PIMAVANSERIN	pimavanserin	CHEMBL.COMPOUND:CHEMBL2111101	G3.8; ChEMBL compound id as the entity's curie
+treatments	CHEMBL636	RIVASTIGMINE	rivastigmine	CHEMBL.COMPOUND:CHEMBL636	G3.8; ChEMBL compound id as the entity's curie
