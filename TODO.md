@@ -45,6 +45,8 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
+- **G3.13 Parkinson's symptoms joined to the model** (Opus 5.5, branch g3.13-parkinsons-symptoms, 2026-12-12).
+  Each checklist symptom linked to the step that causes it, 2 sound quotes from 2 papers; HPO's PMIDs read first.
 
 ## Ready
 
