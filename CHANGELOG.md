@@ -2,6 +2,34 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-12 (G2.16c: HuBMAP ASCT+B tables as the paper for cell markers)
+
+- **Cells share: 83 to 92 of 576 (16.0 percent); without mouse evidence 73 to 81.** G2's headline moves with it. The
+  9 cells had a definition paper, lineage and a function but no CL marker axiom: macrophage, thymic macrophage, lymph
+  node tingible body macrophage, CD8-positive alpha-beta memory T cell (its function is mouse only, so not in the 81),
+  cytotoxic T cell, CD4-positive alpha-beta cytotoxic T cell, MAIT cell, monocyte-derived dendritic cell, cycling B cell.
+  Each has at least one marker paper whose MeSH says Humans.
+- **Source:** HuBMAP's ASCT+B tables, CC BY 4.0, latest on lod.humanatlas.io on 2026-12-12, pinned by sha256: blood
+  (`blood-pelvis` v1.4, the only blood table), bone marrow v1.6 and `bonemarrow-pelvis` v1.3, lymph node v1.4, spleen
+  v1.6, thymus v1.5, and palatine tonsil v1.2 as a sixth lymphoid organ. 301 rows name one of the 576 cells (84 cells);
+  75 of those cells have a row with a reference.
+- **Each statement cites the row's own reference, never the table's general publications:** `cell expresses gene`
+  (RO:0002292, HGNC gene), ECO:0000304, one evidence item per paper and table, noting whether the table lists it as a
+  protein or RNA marker and the paper's species. 932 statements on 74 cells, 95 papers; 30 of the 74 had no CL marker.
+  Species by PubMed MeSH, per evidence item: human 1,654, human and mouse (or rat) 304, mouse or rat only 78, not given
+  130 (no MeSH yet). The papers are cited for the row; that each shows the marker is G2.7's check.
+- **DOI-only references do not count.** 140 of 149 references have a PubMed record (131 of 138 DOIs, all PMIDs and
+  PMCIDs). The 7 other DOIs are two bioRxiv preprints, an ASH meeting abstract, two books, a JCI DOI PubMed does not
+  index, and a Biologia paper; with 2 ISBNs and 6 web pages they are kept in `asctb_refs.tsv` but not cited. Evidence
+  keys a paper by PMID, as G2.16 did for definition refs, and most of these are not peer-reviewed papers.
+  Six malformed DOIs were repaired by rule (stray spaces, `%2f`, Elsevier PIIs without their parentheses).
+- **G2.16b's 18 cells: none closed.** Dendritic cell, neutrophil and precursor B cell gain a cited marker, but their
+  lineage still has no paper, which the bar needs. HuBMAP's CT columns nest cell types, but the row's reference is cited
+  for the markers, so they were not used as lineage. Cells with all three and no lineage paper are now 33 (7 more, which
+  HuBMAP gave their first marker: B cell, monocyte, regulatory T cell, leukocyte and 3 others); 13 of the 33 have a
+  cited marker, so G2.16b's search needs only the is_a statement for them.
+- PubMed, not Europe PMC, resolves the refs (`import_asctb.py`): Europe PMC took 20 to 30 s a query today.
+
 ## 2026-12-12 (G1.9g, AQA section 3.8 plain rows)
 
 - **G1 54.8 to 64.8 percent (165 to 195 of 301 AQA knowledge rows).** All 25 plain rows of section 3.8 (the control
