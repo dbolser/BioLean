@@ -1248,3 +1248,34 @@ of 269 rows (246 before), of which 240 of the other 253 are two independent read
 **OCR A to 3 draws (task G1.12i).** The 79 judgeable OCR A rows now have 3 Haiku draws too (158 calls through the
 subagent route). None of them is whole in any draw, so no row needed Opus. In part 41 to 50, not at all 38 to 29: 13
 rows rose from not at all to in part and 4 fell; the draws disagree on 21 of the 79.
+
+## What Opus found missing, written (task G1.12j)
+
+Each of the 9 margin rows the Opus tie-break left short (above) got claims for the gap Opus named, 60 in all (14 new
+local terms, 10 new ontology terms), written in `data/alevel/written/` and tagged with the row; 16 earlier claims that
+already state part of a row were tagged with it too (the mitosis claims of 3.2.2-4 for 3.4.3-6, for example). None
+needed a new construct. What each gap became:
+
+| row | gap | claims (read back) |
+|---|---|---|
+| 3.1.4.1-7 | F7, binding sites in general | an active site, an antigen-binding site and a receptor's site are each a binding site of a protein; the folded shape determines a binding site's shape, which determines what it binds |
+| 3.1.4.1-9 | F3, F4 | every polypeptide of haemoglobin has exactly 1 haem; fully loaded haemoglobin has 4 oxygen, 1 per haem; a channel protein spans the membrane and is selective for particular ions or molecules |
+| 3.2.4-8 | specific to one antigen; made by plasma cells in response | plasma cells derive from B cells and make immunoglobulin; an antigen increases immunoglobulin production; an antibody is specific to one antigen |
+| 3.2.4-9 | 4 chains, heavy and light; constant region; disulfide bridges | most antibodies have 4 polypeptides, 2 heavy and 2 light (the light lighter); each chain has a variable and a constant region; variable regions differ in amino acid order; disulfide bridges bond light to heavy and heavy to heavy |
+| 3.3.1-3 | metabolic rate | size lowers metabolic rate per unit mass; a larger ratio raises heat loss per unit volume, and so (mammals, birds) metabolic rate per unit mass; that raises oxygen use per unit mass |
+| 3.4.3-6 | 2 against 4 cells; ploidy kept | cells from mitosis keep the parent's chromosome number, cells from meiosis have half; a mitotic cycle has 1 nuclear division (and the earlier 2 cells, 4 haploid cells, 2 divisions) |
+| 3.6.1.2-1 | responds only to mechanical stimuli | a Pacinian corpuscle is specific to one kind of stimulus and detects neither light, chemicals nor temperature; most sensory receptors are specific to one kind |
+| 3.6.4.2-1 | sources and sinks of blood glucose | carbohydrate digestion, glucose absorption, liver glycogenolysis and gluconeogenesis raise blood glucose; glucose import into cells, glycogenesis, respiration and insulin lower it |
+| 3.6.4.2-2 | glycogenesis in the liver; what gluconeogenesis makes | liver glycogenesis takes glucose and gives glycogen, and insulin speeds it; liver gluconeogenesis gives glucose, from glycerol or amino acids |
+
+"Most" on the antibody counts because IgM and secretory IgA join several 4-chain units.
+
+**Selector.** 70 rows met a new candidate; 11 gained claims and none lost one (G1.12d's rule). Besides the 9 rows:
+3.1.2-6, 3.2.4-11, 3.4.3-5, 3.6.4.1-3 and 3.6.4.2-7.
+
+**Result. G1 192 to 201 of 301 (63.8 to 66.8 percent; in part 63 to 57, not at all 14 to 11).** 14 rows were judged again
+(3 Haiku draws each, 42 calls; 14 Opus second-judge calls, all through the subagent route). All 9 margin rows are now
+whole: 8 on all 3 Haiku draws, and 3.1.4.1-9 (yes, yes, partly) by the Opus tie-break. Opus as second judge, read
+independently on the same inputs, also says whole on all 9. 3.1's pinned rows state 66 of 73 facts (63 before). Of the
+other 5 rows, 3.2.4-11 and 3.6.4.2-7 rose from not at all to in part (one new claim each, not the row's topic) and the
+other 3 kept their verdicts. 8 rows now take the Opus tie-break, down from 16.

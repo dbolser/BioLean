@@ -105,14 +105,14 @@ aqa-3.4.3-2.a	3.4.3-2	.rel #diff (@cell.refine #formed (@nondisjunction.inCtx { 
 aqa-3.4.3-2.b	3.4.3-2	.rel #char (@gamete.refine #formed (@nondisjunction.inCtx { stage := @meiosis })) @aneuploid	Gametes from it have an abnormal chromosome number
 aqa-3.4.3-2.c	3.4.3-2	.quant .some (.rel #char (@nondisjunction.inCtx { stage := @meiosis }) @spontaneous)	Non-disjunction in meiosis happens spontaneously
 aqa-3.4.3-2.d	3.4.3-2	.rel #hasp @nondisjunction @chromosome	Non-disjunction is of chromosomes
-aqa-3.4.3-3.b	3.4.3-3	.notRel #char (@cell.refine #formed @meiosis) @genetic_identity	Cells made by meiosis are not genetically identical to the parent
+aqa-3.4.3-3.b	3.4.3-3;3.4.3-6	.notRel #char (@cell.refine #formed @meiosis) @genetic_identity	Cells made by meiosis are not genetically identical to the parent
 aqa-3.4.3-3.c	3.4.3-3	.notRel #char (@cell.refine #formed @meiosis) @sibling_identity	Cells made by meiosis are not genetically identical to one another
-aqa-3.4.3-4.a	3.4.3-4	.count @meiosis @nuclear_division 2	Meiosis has two nuclear divisions
+aqa-3.4.3-4.a	3.4.3-4;3.4.3-6	.count @meiosis @nuclear_division 2	Meiosis has two nuclear divisions
 aqa-3.4.3-4.b	3.4.3-4	.rel #part @meiosis @meiosis_i	Meiosis includes meiosis I
 aqa-3.4.3-4.c	3.4.3-4	.rel #part @meiosis @meiosis_ii	Meiosis includes meiosis II
 aqa-3.4.3-4.d	3.4.3-4	.rel #precedes @meiosis_i @meiosis_ii	Meiosis I comes before meiosis II
-aqa-3.4.3-4.e	3.4.3-4	.consumes @meiosis @diploid_cell 1	Meiosis starts from one diploid cell
-aqa-3.4.3-4.f	3.4.3-4	.quant .most (.produces @meiosis @haploid_cell 4)	Meiosis usually gives four haploid cells
+aqa-3.4.3-4.e	3.4.3-4;3.4.3-6	.consumes @meiosis @diploid_cell 1	Meiosis starts from one diploid cell
+aqa-3.4.3-4.f	3.4.3-4;3.4.3-6	.quant .most (.produces @meiosis @haploid_cell 4)	Meiosis usually gives four haploid cells
 aqa-3.4.3-4.g	3.4.3-4	.rel #partof @independent_segregation @meiosis_i	Independent segregation happens in meiosis I
 aqa-3.4.3-4.h	3.4.3-4	.rel #isa @independent_segregation @homolog_segregation	It is a segregation of homologous chromosomes
 aqa-3.4.3-4.i	3.4.3-4	.rel #hasp @independent_segregation @homologous_chromosome	It acts on homologous chromosomes
@@ -120,6 +120,10 @@ aqa-3.4.3-4.j	3.4.3-4;3.4.3-3	.effect @independent_segregation .pos (.phenotype 
 aqa-3.4.3-4.k	3.4.3-4	.rel #partof @crossing_over @meiosis_i	Crossing over happens in meiosis I
 aqa-3.4.3-4.l	3.4.3-4	.rel #hasp @crossing_over @homologous_chromosome	Crossing over is between homologous chromosomes
 aqa-3.4.3-4.m	3.4.3-4;3.4.3-3	.effect @crossing_over .pos (.phenotype @genetic_variation)	Crossing over adds genetic variation
+aqa-3.4.3-6.a	3.4.3-6	.rel #char (@cell.refine #formed @mitosis) @parent_chromosome_number	Cells made by mitosis have the parent cell's chromosome number
+aqa-3.4.3-6.b	3.4.3-6	.rel #char (@cell.refine #formed @meiosis) @half_chromosome_number	Cells made by meiosis have half the parent cell's chromosome number
+aqa-3.4.3-6.c	3.4.3-6	.notRel #char (@cell.refine #formed @meiosis) @parent_chromosome_number	Cells made by meiosis do not keep the parent's chromosome number
+aqa-3.4.3-6.d	3.4.3-6	.count @mitotic_cell_cycle @nuclear_division 1	Mitosis has one nuclear division
 aqa-3.4.4-1.a	3.4.4-1	.rel #char @population @genetic_diversity	A population has a genetic diversity
 aqa-3.4.4-1.b	3.4.4-1	.rel #isa @genetic_diversity @allele_count	Genetic diversity is the number of different alleles in a population
 aqa-3.4.4-1.c	3.4.4-1	.effect @allele_count .pos (.phenotype @genetic_diversity)	More alleles means more genetic diversity

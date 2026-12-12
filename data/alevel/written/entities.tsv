@@ -943,3 +943,27 @@ primer	gene	SO:0000112	primer
 thermostable_dna_pol	protein	BLN:thermostable_dna_pol	heat-stable DNA polymerase
 reaction_temp	phenotype	BLN:reaction_temp	temperature
 temp_fall	phenotype	BLN:temp_fall	fall in temperature
+protein_binding_site	component	BLN:protein_binding_site	binding site of a protein
+oxyhemoglobin	chemical	BLN:oxyhemoglobin	haemoglobin fully loaded with oxygen
+transmembrane	phenotype	BLN:transmembrane	spanning a membrane from one side to the other
+transport_selectivity	phenotype	BLN:transport_selectivity	selectivity for particular ions or molecules
+plasma_cell	cellType	CL:0000786	plasma cell
+ig_production	process	GO:0002377	immunoglobulin production
+antigen_specific	phenotype	BLN:antigen_specific	specific to one antigen
+heavy_chain	chemical	BLN:heavy_chain	heavy polypeptide chain of an antibody
+light_chain	chemical	BLN:light_chain	light polypeptide chain of an antibody
+constant_region	component	BLN:constant_region	constant region of an antibody
+mass	phenotype	PATO:0000125	mass
+specific_metabolic_rate	phenotype	BLN:specific_metabolic_rate	metabolic rate per unit of body mass
+heat_loss_per_volume	phenotype	BLN:heat_loss_per_volume	rate of heat loss per unit of body volume
+o2_use_per_mass	phenotype	BLN:o2_use_per_mass	oxygen use per unit of body mass
+aves	taxon	NCBITaxon:8782	Aves
+parent_chromosome_number	phenotype	BLN:parent_chromosome_number	chromosome number equal to the parent cell's
+half_chromosome_number	phenotype	BLN:half_chromosome_number	half the chromosome number of the parent cell
+stimulus_specific	phenotype	BLN:stimulus_specific	specific to one kind of stimulus
+light_detection	process	GO:0009583	detection of light stimulus
+chemical_detection	process	GO:0009593	detection of chemical stimulus
+temperature_detection	process	GO:0016048	detection of temperature stimulus
+sensory_receptor	anatomy	UBERON:0012451	sensory receptor
+blood	anatomy	UBERON:0000178	blood
+glucose_absorption	process	GO:0001951	intestinal D-glucose absorption

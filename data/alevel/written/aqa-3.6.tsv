@@ -25,12 +25,17 @@ aqa-3.6.1.1-4.f	3.6.1.1-4	.rel #part @kinesis @rate_change	A kinesis is a change
 aqa-3.6.1.1-4.f2	3.6.1.1-4	.notRel #part @kinesis @directional_movement	A kinesis is not movement towards or away from the stimulus
 aqa-3.6.1.1-4.g	3.6.1.1-4	.effect @taxis .pos (.phenotype @favourable_time)	A taxis keeps the organism in favourable surroundings
 aqa-3.6.1.1-4.h	3.6.1.1-4	.effect @kinesis .pos (.phenotype @favourable_time)	A kinesis keeps the organism in favourable surroundings
+aqa-3.6.1.2-1.a	3.6.1.2-1	.rel #char @pacinian @stimulus_specific	A Pacinian corpuscle responds to one kind of stimulus only
+aqa-3.6.1.2-1.b	3.6.1.2-1	.notRel #cap @pacinian @light_detection	A Pacinian corpuscle does not detect light
+aqa-3.6.1.2-1.c	3.6.1.2-1	.notRel #cap @pacinian @chemical_detection	A Pacinian corpuscle does not detect chemicals
+aqa-3.6.1.2-1.d	3.6.1.2-1	.notRel #cap @pacinian @temperature_detection	A Pacinian corpuscle does not detect temperature
+aqa-3.6.1.2-1.e	3.6.1.2-1	.quant .most (.rel #char @sensory_receptor @stimulus_specific)	Most sensory receptors respond to one kind of stimulus only
 aqa-3.6.1.2-3.a	3.6.1.2-3	.rel #part (@plasma_membrane.inCtx { anatomy := @pacinian, cellType := @sensory_neuron }) @stretch_channel	The membrane of the sensory neurone in a Pacinian corpuscle has stretch-mediated sodium ion channels
 aqa-3.6.1.2-3.b	3.6.1.2-3	.rel #isa @stretch_channel @channel_protein	A stretch-mediated sodium ion channel is a channel protein
-aqa-3.6.1.2-3.c	3.6.1.2-3	.rel #cap @pacinian @mech_detection	A Pacinian corpuscle detects mechanical stimuli
+aqa-3.6.1.2-3.c	3.6.1.2-3;3.6.1.2-1	.rel #cap @pacinian @mech_detection	A Pacinian corpuscle detects mechanical stimuli
 aqa-3.6.1.2-3.d	3.6.1.2-3	.effect @pressure .pos (.process (@channel_deformation.inCtx { anatomy := @pacinian }))	Pressure on the corpuscle deforms its stretch-mediated sodium ion channels
 aqa-3.6.1.2-3.e	3.6.1.2-3	.effect @channel_deformation .pos (.phenotype @na_permeability)	Deforming the channels makes the membrane more permeable to sodium ions
-aqa-3.6.1.2-3.f	3.6.1.2-3	.mediatedBy (@channel_deformation.inCtx { anatomy := @pacinian }) .pos (.process @generator_potential) (.process @na_import)	The deformation sets up a generator potential by letting sodium ions in
+aqa-3.6.1.2-3.f	3.6.1.2-3;3.6.1.2-1	.mediatedBy (@channel_deformation.inCtx { anatomy := @pacinian }) .pos (.process @generator_potential) (.process @na_import)	The deformation sets up a generator potential by letting sodium ions in
 aqa-3.6.1.2-3.g	3.6.1.2-3	.rel #isa (@generator_potential.inCtx { anatomy := @pacinian }) @depolarization	In a Pacinian corpuscle a generator potential is a depolarisation
 aqa-3.6.2.1-3.a	3.6.2.1-3	.effect @vgsc .pos (.phenotype @na_permeability)	Voltage-gated sodium channels opening raises the membrane's permeability to sodium ions
 aqa-3.6.2.1-3.b	3.6.2.1-3	.effect @na_permeability .pos (.process @depolarization)	Higher permeability to sodium ions depolarises the membrane
@@ -76,6 +81,20 @@ aqa-3.6.4.1-5.f	3.6.4.1-5	.effect @fb_rise .neg (.phenotype @rise_above)	That me
 aqa-3.6.4.1-5.g	3.6.4.1-5	.effect @fall_below .pos (.process @fb_fall)	A fall sets off the mechanism for falls
 aqa-3.6.4.1-5.h	3.6.4.1-5	.effect @fb_fall .neg (.phenotype @fall_below)	That mechanism corrects the fall
 aqa-3.6.4.1-5.i	3.6.4.1-5	.effect @separate_mechanisms .pos (.phenotype @degree_of_control)	Separate mechanisms for departures in each direction give tighter control
+aqa-3.6.4.2-1.a	3.6.4.2-1	.effect @carbohydrate_digestion .pos (.amount (@glucose.inCtx { anatomy := @blood }))	Digesting carbohydrate in the diet raises blood glucose
+aqa-3.6.4.2-1.b	3.6.4.2-1	.effect @glucose_absorption .pos (.amount (@glucose.inCtx { anatomy := @blood }))	Absorbing glucose from the gut raises blood glucose
+aqa-3.6.4.2-1.c	3.6.4.2-1	.effect (@glycogenolysis.inCtx { cellType := @hepatocyte }) .pos (.amount (@glucose.inCtx { anatomy := @blood }))	Glycogen breakdown in the liver raises blood glucose
+aqa-3.6.4.2-1.d	3.6.4.2-1	.effect (@gluconeogenesis.inCtx { cellType := @hepatocyte }) .pos (.amount (@glucose.inCtx { anatomy := @blood }))	Gluconeogenesis in the liver raises blood glucose
+aqa-3.6.4.2-1.e	3.6.4.2-1	.effect @glucose_import .neg (.amount (@glucose.inCtx { anatomy := @blood }))	Glucose taken into cells lowers blood glucose
+aqa-3.6.4.2-1.f	3.6.4.2-1	.effect @glycogenesis .neg (.amount (@glucose.inCtx { anatomy := @blood }))	Making glycogen from glucose lowers blood glucose
+aqa-3.6.4.2-1.g	3.6.4.2-1	.effect @respiration .neg (.amount (@glucose.inCtx { anatomy := @blood }))	Respiration uses glucose and lowers blood glucose
+aqa-3.6.4.2-1.h	3.6.4.2-1	.effect @insulin .neg (.amount (@glucose.inCtx { anatomy := @blood }))	Insulin lowers blood glucose
+aqa-3.6.4.2-2.a	3.6.4.2-2	.rel #in (@glycogenesis.inCtx { cellType := @hepatocyte }) @glucose	In liver cells glycogenesis starts from glucose
+aqa-3.6.4.2-2.b	3.6.4.2-2	.rel #out (@glycogenesis.inCtx { cellType := @hepatocyte }) @glycogen	In liver cells glycogenesis gives glycogen
+aqa-3.6.4.2-2.c	3.6.4.2-2	.rel #out (@gluconeogenesis.inCtx { cellType := @hepatocyte }) @glucose	In liver cells gluconeogenesis gives glucose
+aqa-3.6.4.2-2.d	3.6.4.2-2	.rel #in @gluconeogenesis @glycerol	Gluconeogenesis can start from glycerol
+aqa-3.6.4.2-2.e	3.6.4.2-2	.rel #in @gluconeogenesis @proteinogenic_aa	Gluconeogenesis can start from amino acids
+aqa-3.6.4.2-2.f	3.6.4.2-2	.effect @insulin .pos (.process (@glycogenesis.inCtx { cellType := @hepatocyte }))	Insulin speeds glycogenesis in liver cells
 aqa-3.6.4.2-3.a	3.6.4.2-3	.rel #molint @insulin @insulin_receptor	Insulin binds the insulin receptor
 aqa-3.6.4.2-3.b	3.6.4.2-3	.rel #isa @insulin_receptor @receptor_protein	The insulin receptor is a receptor protein
 aqa-3.6.4.2-3.c	3.6.4.2-3	.rel #part (@plasma_membrane.inCtx { cellType := @insulin_target }) @insulin_receptor	Target cells of insulin have insulin receptors in their cell-surface membrane
@@ -96,17 +115,17 @@ aqa-3.6.4.2-4.c	3.6.4.2-4	.rel #part (@plasma_membrane.inCtx { cellType := @gluc
 aqa-3.6.4.2-4.d	3.6.4.2-4;3.6.4.2-5	.rel #isa @glycogen_phosphorylase @enzyme	Glycogen phosphorylase is an enzyme
 aqa-3.6.4.2-4.e	3.6.4.2-4;3.6.4.2-5	.rel #cap @glycogen_phosphorylase @glycogenolysis	Glycogen phosphorylase breaks down glycogen
 aqa-3.6.4.2-4.f	3.6.4.2-4;3.6.4.2-5	.rel #in @glycogenolysis @glycogen	Glycogenolysis starts from glycogen
-aqa-3.6.4.2-4.g	3.6.4.2-4;3.6.4.2-5	.rel #out (@glycogenolysis.inCtx { cellType := @hepatocyte }) @glucose	In liver cells glycogenolysis gives glucose
+aqa-3.6.4.2-4.g	3.6.4.2-4;3.6.4.2-5;3.6.4.2-2	.rel #out (@glycogenolysis.inCtx { cellType := @hepatocyte }) @glucose	In liver cells glycogenolysis gives glucose
 aqa-3.6.4.2-4.h	3.6.4.2-4	.effect @glucagon .pos (.activity (@glycogen_phosphorylase.inCtx { cellType := @hepatocyte }))	Glucagon activates glycogen phosphorylase in liver cells
 aqa-3.6.4.2-4.i	3.6.4.2-4	.mediatedBy @glucagon .pos (.process (@glycogenolysis.inCtx { cellType := @hepatocyte })) (.activity (@glycogen_phosphorylase.inCtx { cellType := @hepatocyte }))	So glucagon speeds the breakdown of glycogen in liver cells
 aqa-3.6.4.2-4.j	3.6.4.2-4	.rel #isa @gng_enzyme @enzyme	An enzyme of gluconeogenesis is an enzyme
 aqa-3.6.4.2-4.k	3.6.4.2-4	.rel #particip @gng_enzyme @gluconeogenesis	It takes part in gluconeogenesis
 aqa-3.6.4.2-4.l	3.6.4.2-4	.rel #isa @gng_glycerol @gluconeogenesis	Making glucose from glycerol is gluconeogenesis
 aqa-3.6.4.2-4.m	3.6.4.2-4	.rel #in @gng_glycerol @glycerol	It starts from glycerol
-aqa-3.6.4.2-4.n	3.6.4.2-4	.rel #out @gng_glycerol @glucose	It gives glucose
+aqa-3.6.4.2-4.n	3.6.4.2-4;3.6.4.2-2	.rel #out @gng_glycerol @glucose	It gives glucose
 aqa-3.6.4.2-4.o	3.6.4.2-4	.rel #isa @gng_aa @gluconeogenesis	Making glucose from amino acids is gluconeogenesis
 aqa-3.6.4.2-4.p	3.6.4.2-4	.rel #in @gng_aa @proteinogenic_aa	It starts from amino acids
-aqa-3.6.4.2-4.q	3.6.4.2-4	.rel #out @gng_aa @glucose	It gives glucose
+aqa-3.6.4.2-4.q	3.6.4.2-4;3.6.4.2-2	.rel #out @gng_aa @glucose	It gives glucose
 aqa-3.6.4.2-4.r	3.6.4.2-4	.effect @glucagon .pos (.activity (@gng_enzyme.inCtx { cellType := @hepatocyte }))	Glucagon activates the enzymes specific to gluconeogenesis in liver cells
 aqa-3.6.4.2-4.s	3.6.4.2-4	.mediatedBy @glucagon .pos (.process (@gluconeogenesis.inCtx { cellType := @hepatocyte })) (.activity (@gng_enzyme.inCtx { cellType := @hepatocyte }))	So glucagon speeds gluconeogenesis in liver cells
 aqa-3.6.4.2-4.t	3.6.4.2-4	.effect @glucagon .pos (.process (@gng_glycerol.inCtx { cellType := @hepatocyte }))	Glucagon speeds glucose formation from glycerol

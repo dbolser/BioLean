@@ -1249,6 +1249,36 @@ def aqa_3_1_4_1_7_o : Statement where
   text := "The shape of a binding site decides which molecule it binds"
   claim := .rel ⟨.ro, 2508, false⟩ (e_PATO_0000052.inCtx { component := e_BLN_binding_site }) e_BLN_binding_specificity
   evidence := []
+/-- An enzyme's active site is a binding site -/
+def aqa_3_1_4_1_7_p : Statement where
+  id := "aqa-3.1.4.1-7.p"
+  text := "An enzyme's active site is a binding site"
+  claim := .rel Rel.isA e_BLN_active_site e_BLN_protein_binding_site
+  evidence := []
+/-- An antibody's antigen-binding site is a binding site -/
+def aqa_3_1_4_1_7_q : Statement where
+  id := "aqa-3.1.4.1-7.q"
+  text := "An antibody's antigen-binding site is a binding site"
+  claim := .rel Rel.isA e_BLN_antigen_binding_site e_BLN_protein_binding_site
+  evidence := []
+/-- A receptor's binding site is a binding site -/
+def aqa_3_1_4_1_7_r : Statement where
+  id := "aqa-3.1.4.1-7.r"
+  text := "A receptor's binding site is a binding site"
+  claim := .rel Rel.isA e_BLN_binding_site e_BLN_protein_binding_site
+  evidence := []
+/-- The folded shape of a protein decides the shape of its binding site -/
+def aqa_3_1_4_1_7_s : Statement where
+  id := "aqa-3.1.4.1-7.s"
+  text := "The folded shape of a protein decides the shape of its binding site"
+  claim := .rel ⟨.ro, 2508, false⟩ e_BLN_specific_3d (e_PATO_0000052.inCtx { component := e_BLN_protein_binding_site })
+  evidence := []
+/-- The shape of any binding site decides which molecule it binds -/
+def aqa_3_1_4_1_7_t : Statement where
+  id := "aqa-3.1.4.1-7.t"
+  text := "The shape of any binding site decides which molecule it binds"
+  claim := .rel ⟨.ro, 2508, false⟩ (e_PATO_0000052.inCtx { component := e_BLN_protein_binding_site }) e_BLN_binding_specificity
+  evidence := []
 /-- An enzyme is a globular protein -/
 def aqa_3_1_4_1_9_a : Statement where
   id := "aqa-3.1.4.1-9.a"
@@ -1368,6 +1398,42 @@ def aqa_3_1_4_1_9_t : Statement where
   id := "aqa-3.1.4.1-9.t"
   text := "The active site binds the substrate"
   claim := .rel ⟨.ro, 2436, false⟩ e_BLN_active_site e_BLN_substrate
+  evidence := []
+/-- Each polypeptide chain of haemoglobin carries one haem group -/
+def aqa_3_1_4_1_9_u : Statement where
+  id := "aqa-3.1.4.1-9.u"
+  text := "Each polypeptide chain of haemoglobin carries one haem group"
+  claim := .count (e_CHEBI_15841.refine Rel.partOf e_CHEBI_35143) e_CHEBI_30413 1
+  evidence := []
+/-- Oxyhaemoglobin is haemoglobin -/
+def aqa_3_1_4_1_9_v : Statement where
+  id := "aqa-3.1.4.1-9.v"
+  text := "Oxyhaemoglobin is haemoglobin"
+  claim := .rel Rel.isA e_BLN_oxyhemoglobin e_CHEBI_35143
+  evidence := []
+/-- Fully loaded haemoglobin carries four oxygen molecules -/
+def aqa_3_1_4_1_9_w : Statement where
+  id := "aqa-3.1.4.1-9.w"
+  text := "Fully loaded haemoglobin carries four oxygen molecules"
+  claim := .count e_BLN_oxyhemoglobin e_CHEBI_15379 4
+  evidence := []
+/-- Each haem group carries one oxygen molecule -/
+def aqa_3_1_4_1_9_x : Statement where
+  id := "aqa-3.1.4.1-9.x"
+  text := "Each haem group carries one oxygen molecule"
+  claim := .count (e_CHEBI_30413.refine Rel.partOf e_BLN_oxyhemoglobin) e_CHEBI_15379 1
+  evidence := []
+/-- A channel protein spans the membrane -/
+def aqa_3_1_4_1_9_y : Statement where
+  id := "aqa-3.1.4.1-9.y"
+  text := "A channel protein spans the membrane"
+  claim := .rel ⟨.ro, 53, false⟩ e_BLN_channel_protein e_BLN_transmembrane
+  evidence := []
+/-- A channel protein lets only particular ions or molecules through -/
+def aqa_3_1_4_1_9_z : Statement where
+  id := "aqa-3.1.4.1-9.z"
+  text := "A channel protein lets only particular ions or molecules through"
+  claim := .rel ⟨.ro, 53, false⟩ e_BLN_channel_protein e_BLN_transport_selectivity
   evidence := []
 /-- An enzyme reduces how much activation energy its reaction needs -/
 def aqa_3_1_4_2_1_a : Statement where

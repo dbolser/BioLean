@@ -811,6 +811,126 @@ def aqa_3_2_4_6_c : Statement where
   text := "Helper T cells activate phagocytes"
   claim := .effect e_CL_0000912 .pos (.process (e_GO_0001775.inCtx { cellType := e_CL_0000234 }))
   evidence := []
+/-- Plasma cells come from B cells -/
+def aqa_3_2_4_8_a : Statement where
+  id := "aqa-3.2.4-8.a"
+  text := "Plasma cells come from B cells"
+  claim := .rel ⟨.ro, 1000, false⟩ e_CL_0000786 e_CL_0000236
+  evidence := []
+/-- Plasma cells make antibodies -/
+def aqa_3_2_4_8_b : Statement where
+  id := "aqa-3.2.4-8.b"
+  text := "Plasma cells make antibodies"
+  claim := .rel Rel.capableOf e_CL_0000786 e_GO_0002377
+  evidence := []
+/-- Making immunoglobulin gives antibodies -/
+def aqa_3_2_4_8_c : Statement where
+  id := "aqa-3.2.4-8.c"
+  text := "Making immunoglobulin gives antibodies"
+  claim := .rel Rel.hasOutput e_GO_0002377 e_BLN_antibody
+  evidence := []
+/-- An antigen sets off the making of antibodies -/
+def aqa_3_2_4_8_d : Statement where
+  id := "aqa-3.2.4-8.d"
+  text := "An antigen sets off the making of antibodies"
+  claim := .effect e_CHEBI_59132 .pos (.process e_GO_0002377)
+  evidence := []
+/-- An antibody is specific to one antigen -/
+def aqa_3_2_4_8_e : Statement where
+  id := "aqa-3.2.4-8.e"
+  text := "An antibody is specific to one antigen"
+  claim := .rel ⟨.ro, 53, false⟩ e_BLN_antibody e_BLN_antigen_specific
+  evidence := []
+/-- An antibody is usually four polypeptide chains -/
+def aqa_3_2_4_9_a : Statement where
+  id := "aqa-3.2.4-9.a"
+  text := "An antibody is usually four polypeptide chains"
+  claim := .quant .most (.count e_BLN_antibody e_CHEBI_15841 4)
+  evidence := []
+/-- Two of them are heavy chains -/
+def aqa_3_2_4_9_b : Statement where
+  id := "aqa-3.2.4-9.b"
+  text := "Two of them are heavy chains"
+  claim := .quant .most (.count e_BLN_antibody e_BLN_heavy_chain 2)
+  evidence := []
+/-- Two of them are light chains -/
+def aqa_3_2_4_9_c : Statement where
+  id := "aqa-3.2.4-9.c"
+  text := "Two of them are light chains"
+  claim := .quant .most (.count e_BLN_antibody e_BLN_light_chain 2)
+  evidence := []
+/-- A heavy chain is a polypeptide -/
+def aqa_3_2_4_9_d : Statement where
+  id := "aqa-3.2.4-9.d"
+  text := "A heavy chain is a polypeptide"
+  claim := .rel Rel.isA e_BLN_heavy_chain e_CHEBI_15841
+  evidence := []
+/-- A light chain is a polypeptide -/
+def aqa_3_2_4_9_e : Statement where
+  id := "aqa-3.2.4-9.e"
+  text := "A light chain is a polypeptide"
+  claim := .rel Rel.isA e_BLN_light_chain e_CHEBI_15841
+  evidence := []
+/-- A light chain is smaller than a heavy chain -/
+def aqa_3_2_4_9_f : Statement where
+  id := "aqa-3.2.4-9.f"
+  text := "A light chain is smaller than a heavy chain"
+  claim := .less e_BLN_light_chain e_BLN_heavy_chain e_PATO_0000125
+  evidence := []
+/-- A heavy chain has a variable region -/
+def aqa_3_2_4_9_g : Statement where
+  id := "aqa-3.2.4-9.g"
+  text := "A heavy chain has a variable region"
+  claim := .rel Rel.hasPart e_BLN_heavy_chain e_BLN_variable_region
+  evidence := []
+/-- A light chain has a variable region -/
+def aqa_3_2_4_9_h : Statement where
+  id := "aqa-3.2.4-9.h"
+  text := "A light chain has a variable region"
+  claim := .rel Rel.hasPart e_BLN_light_chain e_BLN_variable_region
+  evidence := []
+/-- A heavy chain has a constant region -/
+def aqa_3_2_4_9_i : Statement where
+  id := "aqa-3.2.4-9.i"
+  text := "A heavy chain has a constant region"
+  claim := .rel Rel.hasPart e_BLN_heavy_chain e_BLN_constant_region
+  evidence := []
+/-- A light chain has a constant region -/
+def aqa_3_2_4_9_j : Statement where
+  id := "aqa-3.2.4-9.j"
+  text := "A light chain has a constant region"
+  claim := .rel Rel.hasPart e_BLN_light_chain e_BLN_constant_region
+  evidence := []
+/-- An antibody has a constant region -/
+def aqa_3_2_4_9_k : Statement where
+  id := "aqa-3.2.4-9.k"
+  text := "An antibody has a constant region"
+  claim := .rel Rel.hasPart e_BLN_antibody e_BLN_constant_region
+  evidence := []
+/-- Variable regions differ in amino acid sequence between antibodies -/
+def aqa_3_2_4_9_l : Statement where
+  id := "aqa-3.2.4-9.l"
+  text := "Variable regions differ in amino acid sequence between antibodies"
+  claim := .rel ⟨.ro, 2426, false⟩ e_BLN_variable_region e_BLN_aa_order
+  evidence := []
+/-- An antibody has disulfide bridges -/
+def aqa_3_2_4_9_m : Statement where
+  id := "aqa-3.2.4-9.m"
+  text := "An antibody has disulfide bridges"
+  claim := .rel Rel.hasPart e_BLN_antibody e_BLN_disulfide
+  evidence := []
+/-- Each light chain is bonded to a heavy chain -/
+def aqa_3_2_4_9_n : Statement where
+  id := "aqa-3.2.4-9.n"
+  text := "Each light chain is bonded to a heavy chain"
+  claim := .rel ⟨.ro, 20338, false⟩ e_BLN_light_chain e_BLN_heavy_chain
+  evidence := []
+/-- The heavy chains are bonded to each other -/
+def aqa_3_2_4_9_o : Statement where
+  id := "aqa-3.2.4-9.o"
+  text := "The heavy chains are bonded to each other"
+  claim := .rel ⟨.ro, 20338, false⟩ e_BLN_heavy_chain e_BLN_heavy_chain
+  evidence := []
 /-- Antibodies bind antigens -/
 def aqa_3_2_4_10_a : Statement where
   id := "aqa-3.2.4-10.a"

@@ -163,6 +163,36 @@ def aqa_3_6_1_1_4_h : Statement where
   text := "A kinesis keeps the organism in favourable surroundings"
   claim := .effect e_GO_0042465 .pos (.phenotype e_BLN_favourable_time)
   evidence := []
+/-- A Pacinian corpuscle responds to one kind of stimulus only -/
+def aqa_3_6_1_2_1_a : Statement where
+  id := "aqa-3.6.1.2-1.a"
+  text := "A Pacinian corpuscle responds to one kind of stimulus only"
+  claim := .rel ⟨.ro, 53, false⟩ e_UBERON_0003719 e_BLN_stimulus_specific
+  evidence := []
+/-- A Pacinian corpuscle does not detect light -/
+def aqa_3_6_1_2_1_b : Statement where
+  id := "aqa-3.6.1.2-1.b"
+  text := "A Pacinian corpuscle does not detect light"
+  claim := .notRel Rel.capableOf e_UBERON_0003719 e_GO_0009583
+  evidence := []
+/-- A Pacinian corpuscle does not detect chemicals -/
+def aqa_3_6_1_2_1_c : Statement where
+  id := "aqa-3.6.1.2-1.c"
+  text := "A Pacinian corpuscle does not detect chemicals"
+  claim := .notRel Rel.capableOf e_UBERON_0003719 e_GO_0009593
+  evidence := []
+/-- A Pacinian corpuscle does not detect temperature -/
+def aqa_3_6_1_2_1_d : Statement where
+  id := "aqa-3.6.1.2-1.d"
+  text := "A Pacinian corpuscle does not detect temperature"
+  claim := .notRel Rel.capableOf e_UBERON_0003719 e_GO_0016048
+  evidence := []
+/-- Most sensory receptors respond to one kind of stimulus only -/
+def aqa_3_6_1_2_1_e : Statement where
+  id := "aqa-3.6.1.2-1.e"
+  text := "Most sensory receptors respond to one kind of stimulus only"
+  claim := .quant .most (.rel ⟨.ro, 53, false⟩ e_UBERON_0012451 e_BLN_stimulus_specific)
+  evidence := []
 /-- The membrane of the sensory neurone in a Pacinian corpuscle has stretch-mediated sodium ion channels -/
 def aqa_3_6_1_2_3_a : Statement where
   id := "aqa-3.6.1.2-3.a"
@@ -468,6 +498,90 @@ def aqa_3_6_4_1_5_i : Statement where
   id := "aqa-3.6.4.1-5.i"
   text := "Separate mechanisms for departures in each direction give tighter control"
   claim := .effect e_BLN_separate_mechanisms .pos (.phenotype e_BLN_degree_of_control)
+  evidence := []
+/-- Digesting carbohydrate in the diet raises blood glucose -/
+def aqa_3_6_4_2_1_a : Statement where
+  id := "aqa-3.6.4.2-1.a"
+  text := "Digesting carbohydrate in the diet raises blood glucose"
+  claim := .effect e_BLN_carbohydrate_digestion .pos (.amount (e_CHEBI_17234.inCtx { anatomy := e_UBERON_0000178 }))
+  evidence := []
+/-- Absorbing glucose from the gut raises blood glucose -/
+def aqa_3_6_4_2_1_b : Statement where
+  id := "aqa-3.6.4.2-1.b"
+  text := "Absorbing glucose from the gut raises blood glucose"
+  claim := .effect e_GO_0001951 .pos (.amount (e_CHEBI_17234.inCtx { anatomy := e_UBERON_0000178 }))
+  evidence := []
+/-- Glycogen breakdown in the liver raises blood glucose -/
+def aqa_3_6_4_2_1_c : Statement where
+  id := "aqa-3.6.4.2-1.c"
+  text := "Glycogen breakdown in the liver raises blood glucose"
+  claim := .effect (e_GO_0005980.inCtx { cellType := e_CL_0000182 }) .pos (.amount (e_CHEBI_17234.inCtx { anatomy := e_UBERON_0000178 }))
+  evidence := []
+/-- Gluconeogenesis in the liver raises blood glucose -/
+def aqa_3_6_4_2_1_d : Statement where
+  id := "aqa-3.6.4.2-1.d"
+  text := "Gluconeogenesis in the liver raises blood glucose"
+  claim := .effect (e_GO_0006094.inCtx { cellType := e_CL_0000182 }) .pos (.amount (e_CHEBI_17234.inCtx { anatomy := e_UBERON_0000178 }))
+  evidence := []
+/-- Glucose taken into cells lowers blood glucose -/
+def aqa_3_6_4_2_1_e : Statement where
+  id := "aqa-3.6.4.2-1.e"
+  text := "Glucose taken into cells lowers blood glucose"
+  claim := .effect e_GO_0098708 .neg (.amount (e_CHEBI_17234.inCtx { anatomy := e_UBERON_0000178 }))
+  evidence := []
+/-- Making glycogen from glucose lowers blood glucose -/
+def aqa_3_6_4_2_1_f : Statement where
+  id := "aqa-3.6.4.2-1.f"
+  text := "Making glycogen from glucose lowers blood glucose"
+  claim := .effect e_GO_0005978 .neg (.amount (e_CHEBI_17234.inCtx { anatomy := e_UBERON_0000178 }))
+  evidence := []
+/-- Respiration uses glucose and lowers blood glucose -/
+def aqa_3_6_4_2_1_g : Statement where
+  id := "aqa-3.6.4.2-1.g"
+  text := "Respiration uses glucose and lowers blood glucose"
+  claim := .effect e_GO_0045333 .neg (.amount (e_CHEBI_17234.inCtx { anatomy := e_UBERON_0000178 }))
+  evidence := []
+/-- Insulin lowers blood glucose -/
+def aqa_3_6_4_2_1_h : Statement where
+  id := "aqa-3.6.4.2-1.h"
+  text := "Insulin lowers blood glucose"
+  claim := .effect e_CHEBI_145810 .neg (.amount (e_CHEBI_17234.inCtx { anatomy := e_UBERON_0000178 }))
+  evidence := []
+/-- In liver cells glycogenesis starts from glucose -/
+def aqa_3_6_4_2_2_a : Statement where
+  id := "aqa-3.6.4.2-2.a"
+  text := "In liver cells glycogenesis starts from glucose"
+  claim := .rel Rel.hasInput (e_GO_0005978.inCtx { cellType := e_CL_0000182 }) e_CHEBI_17234
+  evidence := []
+/-- In liver cells glycogenesis gives glycogen -/
+def aqa_3_6_4_2_2_b : Statement where
+  id := "aqa-3.6.4.2-2.b"
+  text := "In liver cells glycogenesis gives glycogen"
+  claim := .rel Rel.hasOutput (e_GO_0005978.inCtx { cellType := e_CL_0000182 }) e_CHEBI_28087
+  evidence := []
+/-- In liver cells gluconeogenesis gives glucose -/
+def aqa_3_6_4_2_2_c : Statement where
+  id := "aqa-3.6.4.2-2.c"
+  text := "In liver cells gluconeogenesis gives glucose"
+  claim := .rel Rel.hasOutput (e_GO_0006094.inCtx { cellType := e_CL_0000182 }) e_CHEBI_17234
+  evidence := []
+/-- Gluconeogenesis can start from glycerol -/
+def aqa_3_6_4_2_2_d : Statement where
+  id := "aqa-3.6.4.2-2.d"
+  text := "Gluconeogenesis can start from glycerol"
+  claim := .rel Rel.hasInput e_GO_0006094 e_CHEBI_17754
+  evidence := []
+/-- Gluconeogenesis can start from amino acids -/
+def aqa_3_6_4_2_2_e : Statement where
+  id := "aqa-3.6.4.2-2.e"
+  text := "Gluconeogenesis can start from amino acids"
+  claim := .rel Rel.hasInput e_GO_0006094 e_BLN_proteinogenic_aa
+  evidence := []
+/-- Insulin speeds glycogenesis in liver cells -/
+def aqa_3_6_4_2_2_f : Statement where
+  id := "aqa-3.6.4.2-2.f"
+  text := "Insulin speeds glycogenesis in liver cells"
+  claim := .effect e_CHEBI_145810 .pos (.process (e_GO_0005978.inCtx { cellType := e_CL_0000182 }))
   evidence := []
 /-- Insulin binds the insulin receptor -/
 def aqa_3_6_4_2_3_a : Statement where

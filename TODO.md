@@ -40,23 +40,22 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 | id | goal | measure | now |
 |---|---|---|---|
-| G1 | Formalise 90 percent of A-level biology in Lean | share of AQA 7402 knowledge rows (`data/alevel/spec.tsv`) whose claims all compile and, read back in English, say the whole row. OCR A and 200 mark-scheme points are checks we do not tune to | 63.8 percent: 192 of 301 AQA knowledge rows said whole by their compiled claims read back in English; 63 in part, 14 not at all, 32 with no claim (`scripts/coverage/g1.py`, Haiku judge, each row the vote of 3 draws since G1.12f; the 16 rows whose draws split on whole take one Opus draw since G1.12h, `docs/g1-judge.md`). Every plain row of 3.2 to 3.8 is whole, and 40 of 41 of 3.1 (3.1.4.2-6, history of ideas, has no claim); 1,575 claims on 944 terms, 565 local, no claim has evidence yet. Of the 109 rows not whole, 108 are topic headings: 100 in 3.2 to 3.8 wait for required facts (G1.13b to h, Dan's call), 8 are 3.1's pinned rows (63 of 73 facts stated). Before G1.4: 0.3 percent |
+| G1 | Formalise 90 percent of A-level biology in Lean | share of AQA 7402 knowledge rows (`data/alevel/spec.tsv`) whose claims all compile and, read back in English, say the whole row. OCR A and 200 mark-scheme points are checks we do not tune to | 66.8 percent: 201 of 301 AQA knowledge rows said whole by their compiled claims read back in English; 57 in part, 11 not at all, 32 with no claim (`scripts/coverage/g1.py`, Haiku judge, each row the vote of 3 draws since G1.12f; the 8 rows whose draws split on whole take one Opus draw since G1.12h, `docs/g1-judge.md`). Every plain row of 3.2 to 3.8 is whole, and 40 of 41 of 3.1 (3.1.4.2-6, history of ideas, has no claim); 1,635 claims on 968 terms, 579 local, no claim has evidence yet. Of the 100 rows not whole, 99 are topic headings: 93 in 3.2 to 3.8 wait for required facts (G1.13b to h, Dan's call), 6 are 3.1's pinned rows (66 of 73 facts stated). Before G1.4: 0.3 percent |
 | G2 | Capture 90 percent of human immunology, with evidence, in a formal model | the lowest of five shares, each stated in Lean with a paper: immune cells (CL, 576), processes (GO, 662), genes (GO annotation, 1,364), reactions (Reactome, 1,917), inborn errors (IUIS, 559); lists in `data/immunology/` | 18.4 percent, set by cells: cells 106 of 576 (18.4; 89 without mouse evidence), processes 258 of 662 (39.0), genes 1,364 of 1,364 (by construction), reactions 1,894 of 1,917 (98.8; 505 in full), inborn errors 466 of 559 (83.4). PRs 29 to 35, 39, 43, 48, 49, 51, 52, 54, 55, 57, 66, 71, 72, 78, 83, 84 and 86 |
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 0 of 100 small. Parkinson's lowest share 15.3 percent (symptoms, 19 of 124; 15 before G3.13c, G3.13d joined none; ceiling 83 while the checklist keeps 41 non-Parkinson's signs of atypical subtypes); steps 15.8, treatments 62.1, genes 73.3 percent. Rheumatoid arthritis (second model, DisMech skeleton): lowest 6.7 percent (symptoms, 3 of 45); genes 7 of 72 (9.7), treatments 30 of 55 (54.5) after G3.8c; steps 3 of 16 (18.8). Small: 21 have checklists (13 complete, G3.12b), none a model yet |
 
 ## In progress
 
 - G3.12d first small disease models (aHUS, sickle cell, hemophilia A): Opus, delegated thread, 2026-12-12 21:3x UTC.
-- G1.12j claims for what Opus finds missing on the 9 margin rows: Opus, delegated thread, 2026-12-12 21:5x UTC.
 
 ## Ready
 
-- **G1.12j Write what Opus finds missing on the 9 margin rows** (small; from G1.12h). The tie-break turned 8 rows from
-  whole to in part and 3.3.1-3 to not at all; Opus's reason in `verdicts.tsv` names each gap (`docs/g1-judge.md`,
-  "Margin rows settled by Opus"): antibody specificity and its 4 chains (3.2.4-8, -9), metabolic rate (3.3.1-3), 2 against
-  4 cells and ploidy kept (3.4.3-6), a Pacinian corpuscle's specificity (3.6.1.2-1), the sources and sinks of blood
-  glucose (3.6.4.2-1, -2), binding sites in general (3.1.4.1-7 F7), haem per chain and channels (3.1.4.1-9 F3, F4). Add
-  claims to `data/alevel/written/`, emit, rejudge those rows. Up to 9 rows back, and steadier than before.
+- **G1.12k Write what Opus finds missing on 4 more heading rows** (small; from G1.12j). The same recipe on the rows
+  whose reasons name a plain gap (`verdicts.tsv`, `written-3.x-opus.tsv`): 3.2.4-11 memory cells and the primary
+  against secondary response (none for Opus), 3.6.4.2-7 the causes of type I and II diabetes and their management
+  (none for Opus), 3.4.3-5 the cells after each meiotic division and two chromatids after meiosis I (whole for Haiku, in
+  part for Opus), 3.6.4.1-3 why blood glucose must stay steady (substrate supply, water potential). Then the 8 rows that
+  still take the tie-break (3.1.4.1-9 among them, Opus whole). Up to 3 rows, and steadier ones.
 - **G1.12g Retire stale selector choices** (tiny; from G1.12d). A kept choice never leaves while the row's text is
   unchanged, so a weak early pick stays. Before a big rewrite of a section's claims, run
   `select_claims.py run --fresh --rows ...` on that section only and rejudge, rather than all 301 rows.
@@ -482,6 +481,12 @@ Any time:
 
 ## Done (last 7 days)
 
+- 2026-12-12 pull request 90 (G1.12j, Opus 5.5): what Opus found missing on the 9 margin rows, written. **G1 192 to 201
+  of 301 (63.8 to 66.8 percent).** 60 claims (14 local terms, 10 ontology terms) plus 16 earlier claims tagged to the
+  rows; no gap needed a new construct. All 9 rows whole: 8 on all 3 Haiku draws, 3.1.4.1-9 by the Opus tie-break, and
+  Opus as second judge says whole on all 9. 3.1's facts 63 to 66 of 73. Selector: 11 rows gained claims, none lost;
+  3.2.4-11 and 3.6.4.2-7 rose from not at all to in part. Tie-broken rows 16 to 8. 112 Haiku calls (70 selector, 42 judge) and 14 Opus, subagent route.
+
 - 2026-12-12 pull request 89 (G3.8c, Opus 5.5): rheumatoid arthritis genes and treatments. **Treatments 0 to 30 of 55
   (54.5 percent), genes 0 to 7 of 72 (9.7 percent); RA's lowest share 0 to 6.7 percent (now symptoms, 3 of 45); steps
   stay 3 of 16.** Rule 4: ChEMBL gives drug to target for 50 of 55 (5 label rows have no RA mechanism), DisMech gene to
@@ -489,6 +494,7 @@ Any time:
   302 quotes, 142 marked sound, 3 rejected in review, 139 kept. Joined: all 12 cytokine blockers, rituximab, abatacept,
   4 antimetabolites, 4 steroids, 5 of 18 NSAIDs; PTPN22, CTLA4, BACH2, TYK2, TNFAIP3, PADI4, IRF4. `g3.py` matches drugs
   by `CHEMBL.COMPOUND` id. `docs/g3-joins.md`, "G3.8c".
+
 - 2026-12-12 pull request 84 (G2.16b, Opus 5.5): checked quotes for the cells with no definition paper. **Cells share
   100 to 106 of 576 (18.4 percent; 87 to 89 without mouse evidence); G2 moves with it.** `link_evidence.py` gained a
   cell mode (is_a, marker, function; the checker names the CL object and the species). 58 statements on 33 cells,
