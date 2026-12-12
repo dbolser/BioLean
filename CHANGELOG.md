@@ -2,6 +2,16 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-12 (G3.6: cheap-model check for the evidence search)
+
+**Haiku 5.5 is good enough for the evidence search; Sonnet is not better.** On 20 Parkinson's links, with Opus 5.5
+re-checking every quote marked sound, Haiku as searcher found 42 confirmed sound quotes (6 false sound of 48) and
+reached the 2-paper bar on 9 links for $0.76, which is $0.018 per confirmed sound quote. Sonnet as searcher found 34 (6
+false of 40) and reached the bar on 8 links for $5.27 ($0.155). As checker on program 12's 89 quotes the prompt was not
+tuned on, Haiku agrees on 74 (kappa 0.66), Sonnet on 72 (0.62) at nine times the cost. G3.4 and G3.7 use Haiku
+for both steps and count only quotes Opus confirms (about $0.03 per quote). Opus itself was not checked
+against program 12, and recall was not measured. Section 17 of `docs/programs/12-disease-pathophysiology.md`.
+
 ## 2026-12-12 (G2.16: papers for the cells with all three but no definition paper)
 
 **Cells share: 64 to 69 of 576 (12.0 percent).** CL definitions also cite papers as `PMCID:` (10 distinct) and
