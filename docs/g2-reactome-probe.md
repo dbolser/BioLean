@@ -24,7 +24,7 @@ It reads each from Reactome's content service and follows every participant down
 (about 1,650 records, cached). One row per reaction is in `data/immunology/reactome_probe_sample.tsv`; the
 counts below are in `reactome_probe_summary.json`. `--check` recomputes both offline from the cache.
 
-Nine of the 100 are written by hand in Lean, in `BioLean/Examples/ReactomeProbe.lean` (100
+Nine of the 100 are written by hand in Lean, in `BioLean/Examples/ReactomeProbe.lean` (98
 statements, in the default build). They fix what the three verdicts mean:
 
 | verdict | meaning | of 100 | 95 percent interval |

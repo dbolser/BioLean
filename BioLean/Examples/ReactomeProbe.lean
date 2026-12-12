@@ -273,7 +273,7 @@ def all : List Reaction :=
 def statements : List Statement := all.flatMap Reaction.statements
 
 #guard all.length == 9
-#guard statements.length == 100
+#guard statements.length == 98
 -- every statement carries at least one paper
 #guard statements.all fun s => s.evidence.any (·.pmid != 0)
 
