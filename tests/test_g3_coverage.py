@@ -129,26 +129,28 @@ def test_real_repo_g3_baseline() -> None:
     # 30 treatments (drug entities match by CHEMBL.COMPOUND id, no mapping file). G3.10d (Opus rereads, Haiku checks,
     # Opus rechecks) joins 7 more symptoms and synovial hyperplasia (osteolysis); genes are now the lowest share.
     # G3.10c signs the 12 DisMech step-to-step links; chained onto the joined symptoms they put more steps on a derivation.
+    # G3.8d places 10 more checklist genes on a step by their GO annotations (9 genes join, STAT4 among them) and joins
+    # 3 more treatments; links with a first sound quote gain a statement (86 in all).
     ra = by_slug["rheumatoid_arthritis"]
     assert ra.has_model is True
     assert ra.all_checklists_imported is True
-    assert ra.lowest_share == 7 / 72
+    assert ra.lowest_share == 16 / 72  # genes and symptoms tie (G3.8d)
     in_model = {
         k: len(c.covered_items) + len(c.mapped_uncovered_items) for k, c in ra.checklists.items()
     }
     assert {k: (c.covered, c.total) for k, c in ra.checklists.items()} == {
         "symptoms": (10, 45),
-        "genes": (7, 72),
-        "treatments": (30, 55),
+        "genes": (16, 72),
+        "treatments": (33, 55),
         "steps": (9, 16),
     }
     assert ra.checklists["symptoms"].unfiltered_total == 74
-    assert in_model == {"symptoms": 24, "genes": 12, "treatments": 50, "steps": 16}
+    assert in_model == {"symptoms": 24, "genes": 22, "treatments": 50, "steps": 16}
     assert ra.readouts is not None
     # 16 symptom statements (5 G3.10b, 11 more G3.10d), 46 gene or treatment statements (G3.8c) and 10 step statements
     # (G3.10c, all at the bar). Skeleton's `UnsignedLink.statement` is a function, not a link.
-    assert ra.readouts.statement_count == 72
-    assert ra.readouts.qualifying_link_count == 57
+    assert ra.readouts.statement_count == 86
+    assert ra.readouts.qualifying_link_count == 69
     assert ra.readouts.unsigned_link_count == 12
 
     # G3.1b filled MS from DisMech phenotypes and Open Targets genes.

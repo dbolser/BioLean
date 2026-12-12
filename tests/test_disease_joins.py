@@ -143,7 +143,9 @@ def test_rheumatoid_arthritis_treatment_links_name_checklist_drugs_and_model_ent
         assert f"def {target} :" in src, k["id"]
     for k in genes:
         agent, _, _, target = CLAIM.match(k["lean"]["claim"]).groups()
-        assert f'def {agent} : Entity .gene := ⟨"{k["item_id"]}"' in src and f"def {target} :" in src, k["id"]
+        # the skeleton's genes, or (G3.8d) a GO-placed gene the skeleton lacks, in JoinEntities.lean
+        assert f'def {agent} : Entity .gene := ⟨"{k["item_id"]}"' in (ents if k.get("go_step") else src), k["id"]
+        assert f"def {target} :" in src, k["id"]
 
 
 def test_render_step_chains(tmp_path: Path) -> None:
