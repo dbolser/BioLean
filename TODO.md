@@ -40,13 +40,12 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 | id | goal | measure | now |
 |---|---|---|---|
-| G1 | Formalise 90 percent of A-level biology in Lean | share of AQA 7402 knowledge rows (`data/alevel/spec.tsv`) whose claims all compile and, read back in English, say the whole row. OCR A and 200 mark-scheme points are checks we do not tune to | 20.3 percent: 61 of 301 AQA knowledge rows said whole by their compiled claims read back in English; 90 in part, 28 not at all, 122 with no claim (`scripts/coverage/g1.py`, Haiku judge, `docs/g1-judge.md`; a selector rerun moves it by 2 or 3 rows). 59 of the 61 were written row by row: 38 of 53 rows of section 3.1 (G1.4) and all 21 plain rows of 3.2 (G1.9a); 205 of the 357 terms are local and no claim has evidence yet. 121 rows are topic headings; 12 (section 3.1) are judged against 73 pinned required facts, 57 stated. Before G1.4: 0.3 percent |
+| G1 | Formalise 90 percent of A-level biology in Lean | share of AQA 7402 knowledge rows (`data/alevel/spec.tsv`) whose claims all compile and, read back in English, say the whole row. OCR A and 200 mark-scheme points are checks we do not tune to | 34.6 percent: 104 of 301 AQA knowledge rows said whole by their compiled claims read back in English; 87 in part, 18 not at all, 92 with no claim (`scripts/coverage/g1.py`, Haiku judge, `docs/g1-judge.md`; a selector rerun moves it by a few rows). 95 of the 104 were written row by row: 40 of 53 rows of section 3.1 (G1.4), all 21 plain rows of 3.2 (G1.9a) and all 34 of 3.4 (G1.9c); 283 of the 489 terms are local and no claim has evidence yet. 121 rows are topic headings; 12 (section 3.1) are judged against 73 pinned required facts, 60 stated. Before G1.4: 0.3 percent |
 | G2 | Capture 90 percent of human immunology, with evidence, in a formal model | the lowest of five shares, each stated in Lean with a paper: immune cells (CL, 576), processes (GO, 662), genes (GO annotation, 1,364), reactions (Reactome, 1,917), inborn errors (IUIS, 559); lists in `data/immunology/` | 14.4 percent, set by cells: cells 83 of 576 (14.4; 73 without mouse evidence), processes 258 of 662 (39.0), genes 1,364 of 1,364 (by construction), reactions 1,894 of 1,917 (98.8; 505 in full), inborn errors 420 of 559 (75.1). PRs 29 to 35, 39, 43, 48, 49, 51, 52, 54, 55 and 57 |
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 0 of 100 small. Parkinson's lowest share 9.7 percent (symptoms, 12 of 124); steps 15.8, treatments 62.1, genes 73.3 percent |
 
 ## In progress
 
-- **G1.9c AQA section 3.4 plain rows** (Opus 5.5 delegate, 2026-12-12 11:5x UTC; judged with the C13 subagent route).
 - **G3.12 ChEMBL drug-to-target links for every disease** (PR 60, Opus 5.5 delegate, 2026-12-12 12:0x UTC; checks green, babysitting).
 - **G1.11b Compile the Kimball claims** (PR 41; Opus review-fix agent for its 13 CodeRabbit threads, 2026-12-12 09:5x UTC).
 
@@ -67,8 +66,9 @@ Days 1 to 3:
   how many links wait.
 - **G1.9b AQA section 3.3 plain rows: finish** (code, small; ready, subagent route). Branch
   `t3/aqa-3-3-organisms-exchange` (pushed): only 5 of 3.3's 26 knowledge rows are plain; 92 claims written, `ALevel`
-  builds. Rebase on main first (C13 adds `--pending` to `select_claims.py` and `judge.py`). Next step: rerun the
-  selector (188 of 301 rows have new candidates: `select_claims.py run --model haiku --pending FILE`, about 10 Haiku
+  builds. Rebase on main first (C13 adds `--pending` to `select_claims.py` and `judge.py`; G1.9c adds 3.4's claims
+  and its own selector rerun, so `entities.tsv`, `lakefile.toml`, the judge files and the count tests will conflict:
+  keep both sides, rerun `emit_written.py`). Next step: rerun the selector (most of 301 rows will have new candidates: `select_claims.py run --model haiku --pending FILE`, about 10 Haiku
   subagent batches), then the Haiku judge on every stale row and Opus as second judge on 3.3, each through the pending
   route (`biolean/model_calls.py` docstring: `split` gives each batch file and its subagent brief, `fill` caches the
   answers); update the 4 count tests, `docs/g1-judge.md`, CHANGELOG, STATUS; open the PR. C13's proof judged 3.3's 18
@@ -222,13 +222,15 @@ Days 10 to 14:
   the Lean core now; compile them as G1.11 does for OpenStax (check each `now` claim has a signed effect; review found a few that do not), then count AQA rows newly said whole.
 - **G1.11 Compile the A-level rows OpenStax already states** (code; after G1.2). Rows with
   `all_textbook_status=covered` but Lean `status` not `covered` in `data/alevel/mapping.tsv`.
-- **G1.9b to g AQA sections 3.3 to 3.8, plain rows** (bulk; ready, 118 plain rows; heading rows wait on G1.13c to h).
-  One task each (b 3.3, c 3.4, d 3.5, e 3.6, f 3.7, g 3.8) by the G1.4 route (`data/alevel/written/aqa-<section>.tsv`,
-  `emit_written.py`, add the module to `ALevel`'s roots in `lakefile.toml`). **Writer: Opus** (rule 5 sample, G1.9a:
-  21 of 21 plain rows of 3.2 whole, 1.1 new local terms a row, 11 minutes; Fable on 3.1: 35 of 41). Use context
-  (`inCtx`, `refine`) before a local term, and run Opus as second judge on the section (`judge.py run --model opus
-  --board AQA --section 3.x --out data/alevel/judge/written-3.x-opus.tsv`) to catch rows Haiku passes too easily.
-  Expect harder rows in 3.3 to 3.8 (reasons, quantities) than 3.2's lists. `docs/g1-judge.md`, "Section 3.2, plain rows".
+- **G1.9d to g AQA sections 3.5 to 3.8, plain rows** (bulk; ready, 79 plain rows: d 3.5 21, e 3.6 14, f 3.7 19,
+  g 3.8 25; c 3.4 done, PR GPR; b 3.3 has its own entry; heading rows wait on G1.13c to h). One task each by the G1.4
+  route (`data/alevel/written/aqa-<section>.tsv`, `emit_written.py`, add the module to `ALevel`'s roots in
+  `lakefile.toml`). **Writer: Opus** (rule 5, G1.9a: 21 of 21 plain rows of 3.2; G1.9c: 34 of 34 of 3.4 after one round
+  of fixes, 30 at first reading, 2.3 new local terms a row). Use context (`inCtx`, `refine`) before a local term. Then,
+  through C13's subagent route (no `claude -p`): the selector on every stale row, the Haiku judge on every stale row, and
+  Opus as second judge on the section and on any written section whose Opus file went stale (`docs/g1-judge.md`,
+  "Section 3.4, plain rows", has the commands' order). Fix the rows either judge finds short, once. Sections that
+  merge first make the others rerun the selector: rebase, rerun, rejudge the stale rows.
 - **G2.10 Open immunology chapters as a check** (bulk; after G2.3, G2.8).
 - **G3.9 Ten inborn errors of immunity end to end** (bulk; after G3.6; G2.9 merged). Cost per disease.
 - **G3.10 Second large disease: rheumatoid arthritis baseline** (code, bulk; G3.3 and G3.2 merged, ready).

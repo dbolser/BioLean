@@ -2,6 +2,18 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-12 (G1.9c, AQA section 3.4 plain rows)
+
+- **G1 20.3 to 34.6 percent (61 to 104 of 301 AQA knowledge rows).** 213 claims written by Opus for the 34 plain rows
+  of section 3.4 (genetic information, variation, relationships between organisms), all compiled at the first build.
+  All 34 are said whole by Haiku and by Opus (second judge; the same verdict on 39 of 42 judgeable rows of 3.4).
+- **The gain of 43:** 34 plain rows, 2 heading rows of 3.4 now carried by claims the selector took from them, and 8
+  rows in other sections moved by the selector rerun; 3.4.3-5 fell to in part. Facts stated in 3.1: 57 to 60 of 73.
+- **First end-to-end use of C13's subagent route for G1:** the selector (261 rows) and the judges (Haiku on 130 rows,
+  Opus on 3.4 and on 16 changed rows of 3.2) ran with no `claude -p` call. Nothing paid.
+- **Rule 5 again: Opus is good enough as the writer** (34 of 34 after one round of fixes on 6 rows; 30 of 34 at the
+  first reading). 3.4 needed 2.3 new local terms a row (3.2: 1.1): selection, evolution, diversity and classification
+  have no pinned ontology. `docs/g1-judge.md`, "Section 3.4, plain rows".
 ## 2026-12-12 (C11b: round-1 Attack studies out of the default build)
 
 - All nine round-1 studies and `BioLean.Proto.AttackRules` now build through `scripts/dev/lake.sh build Attack2`

@@ -236,8 +236,9 @@ def test_fact_controls(name: str) -> None:
 def test_g1_reports_heading_rows() -> None:
     meta = g1.counts()["_meta"]
     assert (meta["heading_rows"], meta["heading_rows_pinned"], meta["required_facts"]) == (121, 12, 73)
-    # Claims written for section 3.1 (G1.4) state 57 of its 73 facts (58 on G1.4's own run); before, none was stated.
-    assert (meta["pinned_rows_judged"], meta["facts_judged"], meta["facts_stated"]) == (12, 73, 57)
+    # Claims written for section 3.1 (G1.4) state 60 of its 73 facts after the G1.9c selector rerun (57 before, 58 on
+    # G1.4's own run); before G1.4, none was stated.
+    assert (meta["pinned_rows_judged"], meta["facts_judged"], meta["facts_stated"]) == (12, 73, 60)
 
 
 # Choosing claims with the judge in the loop (task G1.12)
@@ -285,7 +286,7 @@ def test_rows_read_mapper_claims_then_chosen_then_written_ones() -> None:
 
 def test_g1_after_selection() -> None:
     g = g1.counts()["AQA knowledge rows (G1)"]
-    assert (g["whole"], g["part"], g["none"], g["no claims"]) == (94, 79, 24, 104)  # after G1.9c (section 3.4 plain rows); 61 after G1.9a, 38 after G1.4
+    assert (g["whole"], g["part"], g["none"], g["no claims"]) == (104, 87, 18, 92)  # after G1.9c (section 3.4 plain rows); 61 after G1.9a, 38 after G1.4
 
 
 def test_select_prompt_changes_bump_the_version() -> None:
@@ -344,22 +345,22 @@ def test_refinement_reads_back() -> None:
 def test_second_judge_on_the_written_sections() -> None:
     """Opus as a second judge. Section 3.1 (G1.4): 39 whole against Haiku's 37, the same verdict on 44 of 52; a
     record of that run, since the selector reruns have changed some rows' claims. Section 3.2 (G1.9a), current
-    inputs: 20 whole against Haiku's 21 (all plain rows; Opus marks the history-of-science row 3.2.1.3-5 in
-    part), the same verdict on 36 of 37."""
+    inputs: 21 whole, as Haiku (all plain rows), the same verdict on all 35 judgeable rows. Before the G1.9c
+    selector rerun Opus marked the history-of-science row 3.2.1.3-5 in part (20 of 37, 36 the same); the rerun
+    re-judged the 16 rows whose claims changed."""
     rows = {r.key: r for r in judge.load_rows()}
     opus31 = judge.load_verdicts(judge.JUDGE_DIR / "written-3.1-opus.tsv")
     assert len(opus31) == 52 and sum(v["verdict"] == "yes" for v in opus31.values()) == 39
     opus = judge.load_verdicts(judge.JUDGE_DIR / "written-3.2-opus.tsv")
     haiku = judge.load_verdicts(g1.VERDICTS_TSV)
-    assert len(opus) == 37 and all(v["input_sha256"] == judge.input_sha256(rows[k]) for k, v in opus.items())
-    assert sum(v["verdict"] == "yes" for v in opus.values()) == 20
+    assert len(opus) == 35 and all(v["input_sha256"] == judge.input_sha256(rows[k]) for k, v in opus.items())
+    assert sum(v["verdict"] == "yes" for v in opus.values()) == 21
     assert sum(haiku[k]["verdict"] == "yes" for k in opus) == 21
-    assert sum(haiku[k]["verdict"] == v["verdict"] for k, v in opus.items()) == 36
-    # Section 3.4 (G1.9c), judged by Haiku and Opus subagents (C13's route, model "<m> (agent)"): Opus 34 whole of
-    # 40 judgeable rows (all 34 plain rows), Haiku 34 (33 plain rows, 3.4.2-1 in part, and heading row 3.4.3-5);
-    # same verdict on 37 of 40.
+    assert sum(haiku[k]["verdict"] == v["verdict"] for k, v in opus.items()) == 35
+    # Section 3.4 (G1.9c), selector and judges run through C13's subagent route (model "<m> (agent)"): Opus 36 whole
+    # of 42 judgeable rows (all 34 plain rows), Haiku 36 too; the same verdict on 39 of 42.
     opus34 = judge.load_verdicts(judge.JUDGE_DIR / "written-3.4-opus.tsv")
-    assert len(opus34) == 40 and all(v["input_sha256"] == judge.input_sha256(rows[k]) for k, v in opus34.items())
-    assert sum(v["verdict"] == "yes" for v in opus34.values()) == 34
-    assert sum(haiku[k]["verdict"] == "yes" for k in opus34) == 34
-    assert sum(haiku[k]["verdict"] == v["verdict"] for k, v in opus34.items()) == 37
+    assert len(opus34) == 42 and all(v["input_sha256"] == judge.input_sha256(rows[k]) for k, v in opus34.items())
+    assert sum(v["verdict"] == "yes" for v in opus34.values()) == 36
+    assert sum(haiku[k]["verdict"] == "yes" for k in opus34) == 36
+    assert sum(haiku[k]["verdict"] == v["verdict"] for k, v in opus34.items()) == 39
