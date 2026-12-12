@@ -58,3 +58,11 @@ def test_accepted_quotes_are_the_searched_functions_in_lean():
         helper = 'fnMouseCapableOfP' if r['taxon'] == 'mouse' else 'fnCapableOfP'
         assert f'{helper} {c} {r["go_id"].replace(":", "_")}\n    [fnPaper {r["pmid"]} {r["year"]} ' in body, c
         assert r['quote'].replace('"', '\\"') in body, c
+
+
+def test_decidual_names_only_on_the_two_uterine_nk_links():
+    """G2.17i: dNK1 and dNK2 (Vento-Tormo 2018) are named on uNK1 and uNK2's links only, so the other links stay cached."""
+    named = {k['cell']: k for k in links() if 'decidua of pregnancy' in k['agent']}
+    assert set(named) == {'CL:4052051', 'CL:4052052'}
+    for cell, n in (('CL:4052051', 'dNK1'), ('CL:4052052', 'dNK2')):
+        assert n in named[cell]['agent'] and f'a quote about {n} cells names this cell type' in named[cell]['meaning']

@@ -20,7 +20,7 @@ The paper is cited for the definition as a whole; that it supports each statemen
 Functions from GO annotations (task G2.14, `CellGOFunctions.lean`): `Cell.go` adds them after `Cell.cite`, so they
 carry their own papers and not the definition's. 48 cells have one from the human GAF; 69 from
 MGI's mouse GAF (task G2.17), stated for the cell in a mouse context with mouse evidence; 6 from their own
-definition's text, checked against a cited abstract (task G2.17b); 7 from the same text, with a paper
+definition's text, checked against a cited abstract (task G2.17b); 8 from the same text, with a paper
 found by a search (task G2.17d); 28 through GO's logical definitions,
 from human GAF lines to a process GO defines on the cell (task G2.17c).
 
@@ -32,10 +32,10 @@ The relation and kinds of each statement are fixed by its helper, so `Rel.accept
 not once per statement: that keeps this file quick to build.
 
 Stated, by CL axioms and GO annotations: 576 of 576 cells with their lineage; 379 with a
-marker, 200 with a function, 132 with all three. The plan's G2 cells layer counts a cell when all
+marker, 201 with a function, 133 with all three. The plan's G2 cells layer counts a cell when all
 three are stated, each with a paper id or checked quote (`docs/plan-2026-12-goals.md` 2.3).
 375 of 576 cells have a definition citing a paper; with all three and a paper, the G2 cells share:
-99 of 576 (`with_all_paper`); without the mouse functions, 86. -/
+100 of 576 (`with_all_paper`); without the mouse functions, 87. -/
 
 namespace BioLean.Immune.CL
 open BioLean
@@ -4503,7 +4503,7 @@ def cell_CL_4052051 : Cell := Cell.cite [(30429548, 2018), (34512661, 2021), (34
   []⟩
 
 /-- uterine natural killer cell 2, human -/
-def cell_CL_4052052 : Cell := Cell.cite [(30429548, 2018), (34857954, 2021), (35784314, 2022), (39198675, 2024)] ⟨CL_4052052,
+def cell_CL_4052052 : Cell := Cell.go fnpaper_CL_4052052 <| Cell.cite [(30429548, 2018), (34857954, 2021), (35784314, 2022), (39198675, 2024)] ⟨CL_4052052,
   [isA .subclass CL_4052052 CL_4052028],
   [pmPartP .subclass CL_4052052 PR_P56199,
    noPmPartP .subclass CL_4052052 PR_O95971,
@@ -5153,12 +5153,12 @@ def cells : List Cell := [
 theorem cells_length : cells.length = 576 := by decide +kernel
 theorem with_lineage : (cells.filter (!·.lineage.isEmpty)).length = 576 := by decide +kernel
 theorem with_markers : (cells.filter (!·.markers.isEmpty)).length = 379 := by decide +kernel
-theorem with_functions : (cells.filter (!·.functions.isEmpty)).length = 200 := by decide +kernel
+theorem with_functions : (cells.filter (!·.functions.isEmpty)).length = 201 := by decide +kernel
 theorem with_all : (cells.filter fun c => !c.lineage.isEmpty && !c.markers.isEmpty && !c.functions.isEmpty).length =
-    132 := by decide +kernel
+    133 := by decide +kernel
 theorem with_paper : (cells.filter (hasPaper ·.lineage)).length = 375 := by decide +kernel
-theorem with_all_paper : (cells.filter Cell.withPaper).length = 99 := by decide +kernel
-theorem with_all_paper_no_mouse : (cells.filter Cell.withPaperNoMouse).length = 86 :=
+theorem with_all_paper : (cells.filter Cell.withPaper).length = 100 := by decide +kernel
+theorem with_all_paper_no_mouse : (cells.filter Cell.withPaperNoMouse).length = 87 :=
   by decide +kernel
 
 end BioLean.Immune.CL
