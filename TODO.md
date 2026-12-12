@@ -45,7 +45,11 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
-(none)
+- **G2.9b Steps for the inborn errors without one** (code; after G2.9). 297 of 559 IUIS rows have no
+  step, 280 because the gene has no experimental immune GO annotation. Rule 4 options, in order: the gene's
+  other experimental GO process annotations (not only immune), Reactome (after G2.8), GO-CAM (G2.5). Also
+  link IUIS's own cell columns (T, B, NK, neutrophil counts) to the CL cells as cited to the IUIS paper.
+  Claimed by Opus 5.5, branch `t3/iei-broken-step-annotations`, 2026-12-12.
 
 ## Ready
 
@@ -53,10 +57,6 @@ Seeded by S1 from `docs/plan-2026-12-goals.md` section 4, which has the order, w
 needs first, and the model tier. "after X" means X must be merged first.
 
 Days 1 to 3:
-- **G2.9b Steps for the inborn errors without one** (code; after G2.9). 297 of 559 IUIS rows have no
-  step, 280 because the gene has no experimental immune GO annotation. Rule 4 options, in order: the gene's
-  other experimental GO process annotations (not only immune), Reactome (after G2.8), GO-CAM (G2.5). Also
-  link IUIS's own cell columns (T, B, NK, neutrophil counts) to the CL cells as cited to the IUIS paper.
 - **G2.9c Match the 65 unmatched inborn errors to a disease** (code, small; after G2.9). 52 ambiguous
   between OMIM diseases of one gene and 13 conflicting on inheritance (`data/immunology/iei_stated.tsv`,
   `match`). Rule 4: try Orphanet's IUIS-coded classification or MONDO's OMIM and Orphanet xrefs before a
