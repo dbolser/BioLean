@@ -422,6 +422,12 @@ Any time:
 
 ## Done (last 7 days)
 
+- 2026-12-12 pull request 73 (G1.4b, Opus 5.5): the last plain rows of AQA 3.1. **G1 64.8 to 65.4 percent (195 to 197
+  of 301); 40 of 3.1's 41 plain rows whole** for Haiku and Opus. 8 claims: cellulose named via GO:0030244 (ChEBI's label
+  is the glucan), DNA as every cellular genome, RNA 20 to 10,000 nucleotides, ATP synthase in both processes. Opus review:
+  1 false (RNA virus genomes in cells), 1 softened. 3.1.4.2-6 (history of ideas) keeps no claim (G1.9l). The selector
+  rerun cost 3.1.3-6 and 3.1.3-9 a fact each (G1.4c); 3.1.3-5 stayed whole.
+
 - 2026-12-12 pull request 72 (G2.16c, Opus 5.5): HuBMAP ASCT+B tables as the paper for cell markers. **Cells share 83
   to 92 of 576 (16.0 percent; 73 to 81 without mouse evidence); G2 moves with it.** 916 `cell expresses gene`
   statements on 74 cells, each cited to its row's own reference (95 PubMed papers, species from MeSH); 7 tables
