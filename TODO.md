@@ -45,7 +45,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - **G2.9** Inborn errors of immunity as rows. Opus 5.5, delegated worktree, started 2026-12-12 04:1x UTC.
 - **G2.6** Reactome probe. Fable 5.2, delegated worktree, started 2026-12-12 04:1x UTC.
 - **G1.15** CC BY textbook search. Fable 5.2, delegated worktree, started 2026-12-12 04:5x UTC.
-- **G3.1b** Fill the empty checklists. Opus 5.5, delegated worktree, started 2026-12-12 04:5x UTC.
 - Coordinator note 04:52 UTC: C8, C9, G2.9 and G2.6 all wait on the one build lock. C8's full build
   has held it 52 min (Stress/Attack2 modules, 5 to 8 GB each). No new Lean-building task until C8 lands.
 
@@ -67,10 +66,9 @@ Days 1 to 3:
   `BioLean.Immune.GO` (G2.3) each define their own constants for the same CL cells (CL_0000084 and
   others). Make the GO import reuse the CL entities so one cell is one constant.
 
-- **G3.1b Fill the empty checklists** (code; after PR 11). G3.1 left 6 of 10 gene lists empty (only
-  Mendelian GenCC/ClinGen) and 3 symptom lists empty (asthma, MS, TB not in HPO annotations). Import
-  genes from Open Targets or the GWAS Catalog with a stated score cut, and symptoms from DisMech
-  phenotypes or the Monarch graph. Rule 4 answer: import, do not hand-write.
+- **G3.1c Symptom mappings for asthma, MS and TB** (code, small; after PR 23). Their symptom lists
+  now hold DisMech-coded HPO terms (8, 22 and 5 frequent or more). Check that `data/diseases/mappings/`
+  can join them to the skeleton entities from G3.3, which use the same DisMech terms.
 - **C1 Scale test** (code). 10,000 and 100,000 made-up statements: time the build against a
   compiled checker; recommend one.
 - **C2 One database record must not establish a claim** (code). Lower the curated weight or need
@@ -167,6 +165,13 @@ Any time:
 
 ## Blocked on Dan
 
+- **What a disease's gene checklist means (G3.1b, PR 23).** Now Mendelian validity (GenCC/ClinGen) for
+  Parkinson's, Alzheimer's, type 2 diabetes (1 gene) and colorectal cancer, but Open Targets genetic
+  association at 0.7 or more for the other five (15 to 154 genes). Tuberculosis has none at 0.7 (5 at
+  0.5). Options: keep it as is; use Open Targets for all 10 (one meaning); or change the cut (counts
+  at 0.5, 0.7 and 0.8 are in `CHANGELOG.md`). Recommendation: Open Targets for all 10 at 0.7,
+  keeping the Mendelian genes as a marked subset, so every disease's list means the same thing.
+
 - **A person checks the agents' marks:** 50 marks, about an hour, once per line before a bulk run.
   Dan or a specialist. No person has checked a mark yet.
 - **Copied exam text on GitHub:** Dan is emailing GitHub Support (2026-12-12) to purge commits
@@ -207,6 +212,10 @@ Any time:
 
 ## Done (last 7 days)
 
+- 2026-12-12 pull request 23 (G3.1b, Opus 5.5): empty checklists filled by import. Symptoms from DisMech
+  HPO-coded phenotypes (asthma 10, MS 22, TB 10); genes from Open Targets 26.09 genetic_association
+  of 0.7 or more (type 1 diabetes 31, RA 72, MS 15, asthma 124, CAD 154). **9 of 10 large diseases now
+  have all four checklists**; TB genes stay empty (no target reaches 0.7). MS is `EFO_0803536` in Open Targets.
 - 2026-12-12 pull request 22 (G3.3, Fable 5.2 then Opus 5.5): `scripts/diseases/dismech_skeleton.py`
   turns a DisMech file into an unsigned Lean skeleton (`BioLean/Lib/Diseases/`, non-default `Diseases`
   lib; `data/diseases/skeletons.tsv`). **20 of 20 modules compile** (`lake build Diseases`, 3.4 GB peak).
