@@ -1,0 +1,2 @@
+parent_molecule_chembl_id	molecule_name	max_phase_for_ind	mesh_id	mesh_heading	efo_id	ref_types	refs
+CHEMBL1201564	INTERFERON GAMMA-1B	4.0	MESH:D006105	Granulomatous Disease, Chronic	MONDO:0018305	ClinicalTrials; DailyMed	

@@ -1,0 +1,20 @@
+step_index	name	biological_scale	cell_types	locations	biological_processes	downstream_targets	dismech_file	dismech_match
+1	DMD Loss-of-Function Variants					Dystrophin Deficiency; Exon-Skipping-Amenable DMD Pre-mRNA Processing Vulnerability; CNS Dystrophin Isoform Deficiency	Duchenne_Muscular_Dystrophy.yaml	exact
+2	Exon-Skipping-Amenable DMD Pre-mRNA Processing Vulnerability	MOLECULAR			GO:0008380|RNA splicing	DMD ASO-Directed Exon Skipping	Duchenne_Muscular_Dystrophy.yaml	exact
+3	DMD ASO-Directed Exon Skipping	MOLECULAR			GO:0008380|RNA splicing	Restored In-Frame DMD Transcript and Dystrophin Expression	Duchenne_Muscular_Dystrophy.yaml	exact
+4	Restored In-Frame DMD Transcript and Dystrophin Expression	MOLECULAR			GO:0006412|translation		Duchenne_Muscular_Dystrophy.yaml	exact
+5	CNS Dystrophin Isoform Deficiency		CL:0000540|neuron		GO:0050890|cognition	Delayed Speech and Language Development; Global Developmental Delay; Specific Learning Disability; Cognitive Impairment	Duchenne_Muscular_Dystrophy.yaml	exact
+6	Dystrophin Deficiency		CL:0000188|cell of skeletal muscle; CL:0000746|cardiac muscle cell		GO:0007009|plasma membrane organization	Dystrophin-Glycoprotein Complex Destabilization	Duchenne_Muscular_Dystrophy.yaml	exact
+7	Dystrophin-Glycoprotein Complex Destabilization		CL:0000188|cell of skeletal muscle; CL:0000746|cardiac muscle cell		GO:0007009|plasma membrane organization	Sarcolemmal Fragility; Cardiac Myocyte Injury	Duchenne_Muscular_Dystrophy.yaml	exact
+8	Sarcolemmal Fragility		CL:0000188|cell of skeletal muscle; CL:0000746|cardiac muscle cell		GO:0007009|plasma membrane organization	Calcium Influx; TRPC/SOCE-mediated Calcium Entry	Duchenne_Muscular_Dystrophy.yaml	exact
+9	Calcium Influx		CL:0000188|cell of skeletal muscle; CL:0000746|cardiac muscle cell		GO:0060402|calcium ion transport into cytosol	Myofiber Necrosis; Mitochondrial Dysfunction	Duchenne_Muscular_Dystrophy.yaml	exact
+10	Mitochondrial Dysfunction		CL:0000188|cell of skeletal muscle; CL:0000746|cardiac muscle cell		GO:0006851|mitochondrial calcium ion transmembrane transport; GO:0006754|ATP biosynthetic process	Myofiber Necrosis	Duchenne_Muscular_Dystrophy.yaml	exact
+11	TRPC/SOCE-mediated Calcium Entry		CL:0000188|cell of skeletal muscle; CL:0000746|cardiac muscle cell		GO:0002115|store-operated calcium entry; GO:0070588|calcium ion transmembrane transport	Myofiber Necrosis	Duchenne_Muscular_Dystrophy.yaml	exact
+12	Myofiber Necrosis		CL:0000188|cell of skeletal muscle			Failed Satellite Cell Regeneration; Chronic Muscle Inflammation	Duchenne_Muscular_Dystrophy.yaml	exact
+13	Failed Satellite Cell Regeneration		CL:0008011|skeletal muscle satellite stem cell			Progressive Muscle Degeneration	Duchenne_Muscular_Dystrophy.yaml	exact
+14	Chronic Muscle Inflammation		CL:0000235|macrophage		GO:0006954|inflammatory response	Fibrofatty Muscle Replacement	Duchenne_Muscular_Dystrophy.yaml	exact
+15	Fibrofatty Muscle Replacement		CL:0000057|fibroblast; CL:0000136|adipocyte		GO:0030198|extracellular matrix organization	Progressive Muscle Degeneration; Pseudohypertrophy of Calves	Duchenne_Muscular_Dystrophy.yaml	exact
+16	Progressive Muscle Degeneration		CL:0000188|cell of skeletal muscle		GO:0003009|skeletal muscle contraction	Progressive Muscle Weakness; Gowers Sign; Respiratory Muscle Weakness; Loss of ambulation; Motor Delay; Proximal Muscle Weakness; Waddling Gait; Skeletal Muscle Atrophy; Flexion Contracture; Scoliosis	Duchenne_Muscular_Dystrophy.yaml	exact
+17	Respiratory Muscle Weakness		CL:0000188|cell of skeletal muscle		GO:0003009|skeletal muscle contraction	Respiratory Insufficiency	Duchenne_Muscular_Dystrophy.yaml	exact
+18	Cardiac Myocyte Injury		CL:0000746|cardiac muscle cell		GO:0060048|cardiac muscle contraction	Myocardial Fibrosis	Duchenne_Muscular_Dystrophy.yaml	exact
+19	Myocardial Fibrosis		CL:0000746|cardiac muscle cell; CL:0000057|fibroblast		GO:0030198|extracellular matrix organization	Cardiomyopathy	Duchenne_Muscular_Dystrophy.yaml	exact

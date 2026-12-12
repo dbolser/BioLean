@@ -1,0 +1,2 @@
+gene_symbol	hgnc_id	mondo_id	disease_title	match_scope	classification	moi	sources	submitters	score
+NF1	HGNC:7765	MONDO:0018975	neurofibromatosis type 1	exact	Definitive	AD; Autosomal dominant	ClinGen; GenCC	ClinGen; G2P; General Gene Curation Expert Panel; Genomics England PanelApp; Labcorp Genetics (formerly Invitae); PanelApp Australia	

@@ -1,0 +1,21 @@
+parent_molecule_chembl_id	molecule_name	max_phase_for_ind	mesh_id	mesh_heading	efo_id	ref_types	refs
+CHEMBL1194325	ACLIDINIUM	4.0	MESH:D029424	Pulmonary Disease, Chronic Obstructive	EFO:0000341	ClinicalTrials; EMA; FDA	EMA:EMEA/H/C/002211; FDA:label/2012/202450s000lbl.pdf
+CHEMBL714	ALBUTEROL	4.0	MESH:D029424	Pulmonary Disease, Chronic Obstructive	EFO:0000341	ClinicalTrials; DailyMed; FDA	FDA:label/2012/021527s021lbl.pdf
+CHEMBL1363	ARFORMOTEROL	4.0	MESH:D029424	Pulmonary Disease, Chronic Obstructive	EFO:0000341	ClinicalTrials; DailyMed	
+CHEMBL529	AZITHROMYCIN	4.0	MESH:D029424	Pulmonary Disease, Chronic Obstructive	EFO:0000341	ClinicalTrials; DailyMed	
+CHEMBL1370	BUDESONIDE	4.0	MESH:D029424	Pulmonary Disease, Chronic Obstructive	EFO:0000341	ClinicalTrials; DailyMed	
+CHEMBL4594287	ENSIFENTRINE	4.0	MESH:D029424	Pulmonary Disease, Chronic Obstructive	EFO:0000341; MONDO:0005002	ClinicalTrials; FDA; USAN	FDA:label/2024/217389s000lbl.pdf
+CHEMBL1676	FLUTICASONE FUROATE	4.0	MESH:D029424	Pulmonary Disease, Chronic Obstructive	EFO:0000341	ClinicalTrials; DailyMed	
+CHEMBL1473	FLUTICASONE PROPIONATE	4.0	MESH:D029424	Pulmonary Disease, Chronic Obstructive	EFO:0000341	ClinicalTrials; DailyMed	
+CHEMBL1256786	FORMOTEROL	4.0	MESH:D029424	Pulmonary Disease, Chronic Obstructive	EFO:0000341	ClinicalTrials; DailyMed	
+CHEMBL1201335	GLYCOPYRRONIUM	4.0	MESH:D029424	Pulmonary Disease, Chronic Obstructive	EFO:0000341	ClinicalTrials; DailyMed; EMA	EMA:EMEA/H/C/002430; EMA:EMEA/H/C/003883
+CHEMBL1095777	INDACATEROL	4.0	MESH:D029424	Pulmonary Disease, Chronic Obstructive	EFO:0000341	ClinicalTrials; DailyMed; EMA	EMA:EMEA/H/C/001114
+CHEMBL1621597	IPRATROPIUM	4.0	MESH:D029424	Pulmonary Disease, Chronic Obstructive	EFO:0000341	ClinicalTrials; DailyMed; FDA	FDA:label/2012/021527s021lbl.pdf
+CHEMBL605846	OLODATEROL	4.0	MESH:D029424	Pulmonary Disease, Chronic Obstructive	EFO:0000341	DailyMed	
+CHEMBL1201231	PREDNISOLONE PHOSPHORIC ACID	4.0	MESH:D029424	Pulmonary Disease, Chronic Obstructive	EFO:0000341	DailyMed; FDA	FDA:label/2010/021959s004lbl.pdf
+CHEMBL3833319	REVEFENACIN	4.0	MESH:D029424	Pulmonary Disease, Chronic Obstructive	EFO:0000341	ClinicalTrials; DailyMed; FDA	FDA:label/2018/210598s000lbl.pdf
+CHEMBL193240	ROFLUMILAST	4.0	MESH:D029424	Pulmonary Disease, Chronic Obstructive	EFO:0000341	ClinicalTrials; EMA; FDA	EMA:EMEA/H/C/001179; FDA:label/2011/022522s000lbl.pdf
+CHEMBL1263	SALMETEROL	4.0	MESH:D029424	Pulmonary Disease, Chronic Obstructive	EFO:0000341	ClinicalTrials; DailyMed	
+CHEMBL1900528	TIOTROPIUM	4.0	MESH:D029424	Pulmonary Disease, Chronic Obstructive	EFO:0000341	ClinicalTrials; DailyMed	
+CHEMBL1187833	UMECLIDINIUM	4.0	MESH:D029424	Pulmonary Disease, Chronic Obstructive	EFO:0000341	ClinicalTrials; DailyMed; EMA	EMA:EMEA/H/C/002809; EMA:EMEA/H/C/004654
+CHEMBL1198857	VILANTEROL	4.0	MESH:D029424	Pulmonary Disease, Chronic Obstructive	EFO:0000341	ClinicalTrials; DailyMed	

@@ -1,0 +1,129 @@
+hpo_id	hpo_label	database_id	disease_name	match_scope	mondo_id	frequency	onset	evidence	reference
+HP:0000464	Abnormality of the neck	ORPHA:909	Cerebrotendinous xanthomatosis	exact	MONDO:0008948	HP:0040283		TAS	ORPHA:909
+HP:0000492	Abnormal eyelid morphology	ORPHA:909	Cerebrotendinous xanthomatosis	exact	MONDO:0008948	HP:0040283		TAS	ORPHA:909
+HP:0000505	Visual impairment	ORPHA:909	Cerebrotendinous xanthomatosis	exact	MONDO:0008948	HP:0040281		TAS	ORPHA:909
+HP:0000518	Cataract	OMIM:213700	Cerebrotendinous xanthomatosis	exact	MONDO:0008948			PCS	PMID:10775536
+HP:0000520	Proptosis	ORPHA:909	Cerebrotendinous xanthomatosis	exact	MONDO:0008948	HP:0040283		TAS	ORPHA:909
+HP:0000543	Optic disc pallor	OMIM:213700	Cerebrotendinous xanthomatosis	exact	MONDO:0008948			PCS	PMID:11804206
+HP:0000543	Optic disc pallor	ORPHA:909	Cerebrotendinous xanthomatosis	exact	MONDO:0008948	HP:0040282		TAS	ORPHA:909
+HP:0000639	Nystagmus	ORPHA:909	Cerebrotendinous xanthomatosis	exact	MONDO:0008948	HP:0040282		TAS	ORPHA:909
+HP:0000648	Optic atrophy	ORPHA:909	Cerebrotendinous xanthomatosis	exact	MONDO:0008948	HP:0040283		TAS	ORPHA:909
+HP:0000649	Abnormality of visual evoked potentials	ORPHA:909	Cerebrotendinous xanthomatosis	exact	MONDO:0008948	HP:0040282		TAS	ORPHA:909
+HP:0000708	Atypical behavior	ORPHA:909	Cerebrotendinous xanthomatosis	exact	MONDO:0008948	HP:0040282		TAS	ORPHA:909
+HP:0000713	Agitation	ORPHA:909	Cerebrotendinous xanthomatosis	exact	MONDO:0008948	HP:0040283		TAS	ORPHA:909
+HP:0000716	Depression	ORPHA:909	Cerebrotendinous xanthomatosis	exact	MONDO:0008948	HP:0040283		TAS	ORPHA:909
+HP:0000717	Autism	ORPHA:909	Cerebrotendinous xanthomatosis	exact	MONDO:0008948	HP:0040283		TAS	ORPHA:909
+HP:0000718	Aggressive behavior	ORPHA:909	Cerebrotendinous xanthomatosis	exact	MONDO:0008948	HP:0040283		TAS	ORPHA:909
+HP:0000726	Dementia	OMIM:213700	Cerebrotendinous xanthomatosis	exact	MONDO:0008948			PCS	PMID:10775536
+HP:0000736	Short attention span	ORPHA:909	Cerebrotendinous xanthomatosis	exact	MONDO:0008948	HP:0040283		TAS	ORPHA:909
+HP:0000738	Hallucinations	OMIM:213700	Cerebrotendinous xanthomatosis	exact	MONDO:0008948			TAS	OMIM:213700
+HP:0000738	Hallucinations	ORPHA:909	Cerebrotendinous xanthomatosis	exact	MONDO:0008948	HP:0040283		TAS	ORPHA:909
+HP:0000746	Delusion	OMIM:213700	Cerebrotendinous xanthomatosis	exact	MONDO:0008948			TAS	OMIM:213700
+HP:0000762	Decreased nerve conduction velocity	ORPHA:909	Cerebrotendinous xanthomatosis	exact	MONDO:0008948	HP:0040282		TAS	ORPHA:909
+HP:0000821	Hypothyroidism	ORPHA:909	Cerebrotendinous xanthomatosis	exact	MONDO:0008948	HP:0040283		TAS	ORPHA:909
+HP:0000938	Osteopenia	ORPHA:909	Cerebrotendinous xanthomatosis	exact	MONDO:0008948	HP:0040283		TAS	ORPHA:909
+HP:0000939	Osteoporosis	OMIM:213700	Cerebrotendinous xanthomatosis	exact	MONDO:0008948			IEA	OMIM:213700
+HP:0000939	Osteoporosis	ORPHA:909	Cerebrotendinous xanthomatosis	exact	MONDO:0008948	HP:0040282		TAS	ORPHA:909
+HP:0000991	Xanthomatosis	OMIM:213700	Cerebrotendinous xanthomatosis	exact	MONDO:0008948	1/1		PCS	PMID:33655933
+HP:0001081	Cholelithiasis	OMIM:213700	Cerebrotendinous xanthomatosis	exact	MONDO:0008948			PCS	PMID:20301583
+HP:0001081	Cholelithiasis	ORPHA:909	Cerebrotendinous xanthomatosis	exact	MONDO:0008948	HP:0040283		TAS	ORPHA:909
+HP:0001114	Xanthelasma	OMIM:213700	Cerebrotendinous xanthomatosis	exact	MONDO:0008948			TAS	OMIM:213700
+HP:0001118	Juvenile cataract	ORPHA:909	Cerebrotendinous xanthomatosis	exact	MONDO:0008948	HP:0040281		TAS	ORPHA:909
+HP:0001138	Optic neuropathy	ORPHA:909	Cerebrotendinous xanthomatosis	exact	MONDO:0008948	HP:0040282		TAS	ORPHA:909
+HP:0001155	Abnormality of the hand	ORPHA:909	Cerebrotendinous xanthomatosis	exact	MONDO:0008948	HP:0040283		TAS	ORPHA:909
+HP:0001167	Abnormal finger morphology	ORPHA:909	Cerebrotendinous xanthomatosis	exact	MONDO:0008948	HP:0040282		TAS	ORPHA:909
+HP:0001249	Intellectual disability	OMIM:213700	Cerebrotendinous xanthomatosis	exact	MONDO:0008948			IEA	OMIM:213700
+HP:0001249	Intellectual disability	ORPHA:909	Cerebrotendinous xanthomatosis	exact	MONDO:0008948	HP:0040282		TAS	ORPHA:909
+HP:0001250	Seizure	OMIM:213700	Cerebrotendinous xanthomatosis	exact	MONDO:0008948			PCS	PMID:10775536
+HP:0001250	Seizure	ORPHA:909	Cerebrotendinous xanthomatosis	exact	MONDO:0008948	HP:0040282		TAS	ORPHA:909
+HP:0001251	Ataxia	OMIM:213700	Cerebrotendinous xanthomatosis	exact	MONDO:0008948			PCS	PMID:10775536
+HP:0001251	Ataxia	ORPHA:909	Cerebrotendinous xanthomatosis	exact	MONDO:0008948	HP:0040282		TAS	ORPHA:909
+HP:0001257	Spasticity	OMIM:213700	Cerebrotendinous xanthomatosis	exact	MONDO:0008948			IEA	OMIM:213700
+HP:0001257	Spasticity	ORPHA:909	Cerebrotendinous xanthomatosis	exact	MONDO:0008948	HP:0040282		TAS	ORPHA:909
+HP:0001260	Dysarthria	ORPHA:909	Cerebrotendinous xanthomatosis	exact	MONDO:0008948	HP:0040282		TAS	ORPHA:909
+HP:0001272	Cerebellar atrophy	OMIM:213700	Cerebrotendinous xanthomatosis	exact	MONDO:0008948	1/1		PCS	PMID:33655933
+HP:0001272	Cerebellar atrophy	ORPHA:909	Cerebrotendinous xanthomatosis	exact	MONDO:0008948	HP:0040283		TAS	ORPHA:909
+HP:0001288	Gait disturbance	OMIM:213700	Cerebrotendinous xanthomatosis	exact	MONDO:0008948	1/1		PCS	PMID:33655933
+HP:0001288	Gait disturbance	ORPHA:909	Cerebrotendinous xanthomatosis	exact	MONDO:0008948	HP:0040282		TAS	ORPHA:909
+HP:0001300	Parkinsonism	ORPHA:909	Cerebrotendinous xanthomatosis	exact	MONDO:0008948	HP:0040283		TAS	ORPHA:909
+HP:0001317	Abnormal cerebellum morphology	ORPHA:909	Cerebrotendinous xanthomatosis	exact	MONDO:0008948	HP:0040282		TAS	ORPHA:909
+HP:0001328	Specific learning disability	ORPHA:909	Cerebrotendinous xanthomatosis	exact	MONDO:0008948	HP:0040282		TAS	ORPHA:909
+HP:0001332	Dystonia	ORPHA:909	Cerebrotendinous xanthomatosis	exact	MONDO:0008948	HP:0040282		TAS	ORPHA:909
+HP:0001347	Hyperreflexia	ORPHA:909	Cerebrotendinous xanthomatosis	exact	MONDO:0008948	HP:0040282		TAS	ORPHA:909
+HP:0001658	Myocardial infarction	OMIM:213700	Cerebrotendinous xanthomatosis	exact	MONDO:0008948			IEA	OMIM:213700
+HP:0001681	Angina pectoris	OMIM:213700	Cerebrotendinous xanthomatosis	exact	MONDO:0008948			TAS	OMIM:213700
+HP:0001761	Pes cavus	ORPHA:909	Cerebrotendinous xanthomatosis	exact	MONDO:0008948	HP:0040282		TAS	ORPHA:909
+HP:0002014	Diarrhea	OMIM:213700	Cerebrotendinous xanthomatosis	exact	MONDO:0008948			PCS	PMID:10775536
+HP:0002028	Chronic diarrhea	ORPHA:909	Cerebrotendinous xanthomatosis	exact	MONDO:0008948	HP:0040282		TAS	ORPHA:909
+HP:0002059	Cerebral atrophy	OMIM:213700	Cerebrotendinous xanthomatosis	exact	MONDO:0008948	1/1		PCS	PMID:33655933
+HP:0002071	Abnormality of extrapyramidal motor function	ORPHA:909	Cerebrotendinous xanthomatosis	exact	MONDO:0008948	HP:0040282		TAS	ORPHA:909
+HP:0002088	Abnormal lung morphology	ORPHA:909	Cerebrotendinous xanthomatosis	exact	MONDO:0008948	HP:0040284		TAS	ORPHA:909
+HP:0002093	Respiratory insufficiency	OMIM:213700	Cerebrotendinous xanthomatosis	exact	MONDO:0008948			IEA	OMIM:213700
+HP:0002151	Increased circulating lactate concentration	ORPHA:909	Cerebrotendinous xanthomatosis	exact	MONDO:0008948	HP:0040283		TAS	ORPHA:909
+HP:0002171	Gliosis	ORPHA:909	Cerebrotendinous xanthomatosis	exact	MONDO:0008948	HP:0040283		TAS	ORPHA:909
+HP:0002196	Myelopathy	ORPHA:909	Cerebrotendinous xanthomatosis	exact	MONDO:0008948	HP:0040284		TAS	ORPHA:909
+HP:0002283	Global brain atrophy	ORPHA:909	Cerebrotendinous xanthomatosis	exact	MONDO:0008948	HP:0040283		TAS	ORPHA:909
+HP:0002310	Orofacial dyskinesia	ORPHA:909	Cerebrotendinous xanthomatosis	exact	MONDO:0008948	HP:0040282		TAS	ORPHA:909
+HP:0002313	Spastic paraparesis	ORPHA:909	Cerebrotendinous xanthomatosis	exact	MONDO:0008948	HP:0040284		TAS	ORPHA:909
+HP:0002322	Resting tremor	ORPHA:909	Cerebrotendinous xanthomatosis	exact	MONDO:0008948	HP:0040283		TAS	ORPHA:909
+HP:0002385	Paraparesis	ORPHA:909	Cerebrotendinous xanthomatosis	exact	MONDO:0008948	HP:0040282		TAS	ORPHA:909
+HP:0002423	Long-tract sign	ORPHA:909	Cerebrotendinous xanthomatosis	exact	MONDO:0008948	HP:0040283		TAS	ORPHA:909
+HP:0002453	Abnormal globus pallidus morphology	ORPHA:909	Cerebrotendinous xanthomatosis	exact	MONDO:0008948	HP:0040282		TAS	ORPHA:909
+HP:0002518	Abnormal periventricular white matter morphology	OMIM:213700	Cerebrotendinous xanthomatosis	exact	MONDO:0008948			PCS	PMID:10775536
+HP:0002659	Increased susceptibility to fractures	ORPHA:909	Cerebrotendinous xanthomatosis	exact	MONDO:0008948	HP:0040283		TAS	ORPHA:909
+HP:0002823	Abnormal femur morphology	ORPHA:909	Cerebrotendinous xanthomatosis	exact	MONDO:0008948	HP:0040283		TAS	ORPHA:909
+HP:0002942	Thoracic kyphosis	ORPHA:909	Cerebrotendinous xanthomatosis	exact	MONDO:0008948	HP:0040283		TAS	ORPHA:909
+HP:0002992	Abnormal tibia morphology	ORPHA:909	Cerebrotendinous xanthomatosis	exact	MONDO:0008948	HP:0040282		TAS	ORPHA:909
+HP:0003107	Abnormal circulating cholesterol concentration	OMIM:213700	Cerebrotendinous xanthomatosis	exact	MONDO:0008948			TAS	OMIM:213700
+HP:0003474	Somatic sensory dysfunction	ORPHA:909	Cerebrotendinous xanthomatosis	exact	MONDO:0008948	HP:0040284		TAS	ORPHA:909
+HP:0003482	EMG: axonal abnormality	OMIM:213700	Cerebrotendinous xanthomatosis	exact	MONDO:0008948			PCS	PMID:10775536
+HP:0003487	Babinski sign	OMIM:213700	Cerebrotendinous xanthomatosis	exact	MONDO:0008948	1/1		PCS	PMID:33655933
+HP:0003487	Babinski sign	ORPHA:909	Cerebrotendinous xanthomatosis	exact	MONDO:0008948	HP:0040282		TAS	ORPHA:909
+HP:0003693	Distal amyotrophy	ORPHA:909	Cerebrotendinous xanthomatosis	exact	MONDO:0008948	HP:0040282		TAS	ORPHA:909
+HP:0004416	Precocious atherosclerosis	ORPHA:909	Cerebrotendinous xanthomatosis	exact	MONDO:0008948	HP:0040283		TAS	ORPHA:909
+HP:0005109	Abnormal Achilles tendon morphology	ORPHA:909	Cerebrotendinous xanthomatosis	exact	MONDO:0008948	HP:0040282		TAS	ORPHA:909
+HP:0005181	Premature coronary artery atherosclerosis	ORPHA:909	Cerebrotendinous xanthomatosis	exact	MONDO:0008948	HP:0040283		TAS	ORPHA:909
+HP:0006480	Spontaneous tooth loss	ORPHA:909	Cerebrotendinous xanthomatosis	exact	MONDO:0008948	HP:0040283		TAS	ORPHA:909
+HP:0006579	Prolonged neonatal jaundice	ORPHA:909	Cerebrotendinous xanthomatosis	exact	MONDO:0008948	HP:0040283		TAS	ORPHA:909
+HP:0006958	Abnormal auditory evoked potentials	ORPHA:909	Cerebrotendinous xanthomatosis	exact	MONDO:0008948	HP:0040282		TAS	ORPHA:909
+HP:0007018	Attention deficit hyperactivity disorder	ORPHA:909	Cerebrotendinous xanthomatosis	exact	MONDO:0008948	HP:0040283		TAS	ORPHA:909
+HP:0007024	Pseudobulbar paralysis	OMIM:213700	Cerebrotendinous xanthomatosis	exact	MONDO:0008948			IEA	OMIM:213700
+HP:0007256	Abnormal pyramidal sign	OMIM:213700	Cerebrotendinous xanthomatosis	exact	MONDO:0008948			PCS	PMID:10775536
+HP:0007256	Abnormal pyramidal sign	ORPHA:909	Cerebrotendinous xanthomatosis	exact	MONDO:0008948	HP:0040282		TAS	ORPHA:909
+HP:0007272	Progressive psychomotor deterioration	ORPHA:909	Cerebrotendinous xanthomatosis	exact	MONDO:0008948	HP:0040282		TAS	ORPHA:909
+HP:0007305	CNS demyelination	ORPHA:909	Cerebrotendinous xanthomatosis	exact	MONDO:0008948	HP:0040283		TAS	ORPHA:909
+HP:0007340	Lower limb muscle weakness	OMIM:213700	Cerebrotendinous xanthomatosis	exact	MONDO:0008948	1/1		PCS	PMID:33655933
+HP:0007377	Abnormality of somatosensory evoked potentials	ORPHA:909	Cerebrotendinous xanthomatosis	exact	MONDO:0008948	HP:0040282		TAS	ORPHA:909
+HP:0007495	Prematurely aged appearance	ORPHA:909	Cerebrotendinous xanthomatosis	exact	MONDO:0008948	HP:0040283		TAS	ORPHA:909
+HP:0007922	Hypermyelinated retinal nerve fibers	ORPHA:909	Cerebrotendinous xanthomatosis	exact	MONDO:0008948	HP:0040283		TAS	ORPHA:909
+HP:0008046	Abnormal retinal vascular morphology	ORPHA:909	Cerebrotendinous xanthomatosis	exact	MONDO:0008948	HP:0040282		TAS	ORPHA:909
+HP:0008516	Abnormality of the vertebral spinous processes	ORPHA:909	Cerebrotendinous xanthomatosis	exact	MONDO:0008948	HP:0040283		TAS	ORPHA:909
+HP:0009811	Abnormality of the elbow	ORPHA:909	Cerebrotendinous xanthomatosis	exact	MONDO:0008948	HP:0040283		TAS	ORPHA:909
+HP:0009830	Peripheral neuropathy	OMIM:213700	Cerebrotendinous xanthomatosis	exact	MONDO:0008948			PCS	PMID:10775536
+HP:0009830	Peripheral neuropathy	ORPHA:909	Cerebrotendinous xanthomatosis	exact	MONDO:0008948	HP:0040282		TAS	ORPHA:909
+HP:0010530	Palatal tremor	ORPHA:909	Cerebrotendinous xanthomatosis	exact	MONDO:0008948	HP:0040284		TAS	ORPHA:909
+HP:0010845	EEG with generalized slow activity	OMIM:213700	Cerebrotendinous xanthomatosis	exact	MONDO:0008948	1/1		PCS	PMID:33655933
+HP:0010874	Tendon xanthomatosis	OMIM:213700	Cerebrotendinous xanthomatosis	exact	MONDO:0008948			PCS	PMID:10775536
+HP:0010874	Tendon xanthomatosis	ORPHA:909	Cerebrotendinous xanthomatosis	exact	MONDO:0008948	HP:0040282		TAS	ORPHA:909
+HP:0011448	Ankle clonus	OMIM:213700	Cerebrotendinous xanthomatosis	exact	MONDO:0008948	1/1		PCS	PMID:33655933
+HP:0011931	Abnormal cerebellar peduncle morphology	ORPHA:909	Cerebrotendinous xanthomatosis	exact	MONDO:0008948	HP:0040282		TAS	ORPHA:909
+HP:0011994	Abnormal atrial septum morphology	ORPHA:909	Cerebrotendinous xanthomatosis	exact	MONDO:0008948	HP:0040283		TAS	ORPHA:909
+HP:0012075	Personality disorder	ORPHA:909	Cerebrotendinous xanthomatosis	exact	MONDO:0008948	HP:0040283		TAS	ORPHA:909
+HP:0012379	Abnormal circulating enzyme concentration or activity	ORPHA:909	Cerebrotendinous xanthomatosis	exact	MONDO:0008948	HP:0040281		TAS	ORPHA:909
+HP:0012706	Elevated brain choline level by MRS	ORPHA:909	Cerebrotendinous xanthomatosis	exact	MONDO:0008948	HP:0040283		TAS	ORPHA:909
+HP:0012707	Elevated brain lactate level by MRS	ORPHA:909	Cerebrotendinous xanthomatosis	exact	MONDO:0008948	HP:0040283		TAS	ORPHA:909
+HP:0012758	Neurodevelopmental delay	ORPHA:909	Cerebrotendinous xanthomatosis	exact	MONDO:0008948	HP:0040282		TAS	ORPHA:909
+HP:0012896	Abnormal motor evoked potentials	ORPHA:909	Cerebrotendinous xanthomatosis	exact	MONDO:0008948	HP:0040282		TAS	ORPHA:909
+HP:0030890	Hyperintensity of cerebral white matter on MRI	ORPHA:909	Cerebrotendinous xanthomatosis	exact	MONDO:0008948	HP:0040282		TAS	ORPHA:909
+HP:0031290	Tuberous xanthoma	OMIM:213700	Cerebrotendinous xanthomatosis	exact	MONDO:0008948			IEA	OMIM:213700
+HP:0031589	Suicidal ideation	ORPHA:909	Cerebrotendinous xanthomatosis	exact	MONDO:0008948	HP:0040283		TAS	ORPHA:909
+HP:0040078	Axonal degeneration	ORPHA:909	Cerebrotendinous xanthomatosis	exact	MONDO:0008948	HP:0040283		TAS	ORPHA:909
+HP:0100291	Delayed somatosensory central conduction time	OMIM:213700	Cerebrotendinous xanthomatosis	exact	MONDO:0008948			PCS	PMID:10775536
+HP:0100321	Abnormal dentate nucleus morphology	OMIM:213700	Cerebrotendinous xanthomatosis	exact	MONDO:0008948			PCS	PMID:10775536
+HP:0100321	Abnormal dentate nucleus morphology	ORPHA:909	Cerebrotendinous xanthomatosis	exact	MONDO:0008948	HP:0040283		TAS	ORPHA:909
+HP:0100543	Cognitive impairment	ORPHA:909	Cerebrotendinous xanthomatosis	exact	MONDO:0008948	HP:0040282		TAS	ORPHA:909
+HP:0100872	Abnormality of the plantar skin of foot	ORPHA:909	Cerebrotendinous xanthomatosis	exact	MONDO:0008948	HP:0040282		TAS	ORPHA:909
+HP:0200125	Mitochondrial respiratory chain defects	ORPHA:909	Cerebrotendinous xanthomatosis	exact	MONDO:0008948	HP:0040283		TAS	ORPHA:909
+HP:6000203	Elevated CSF cholestanol concentration	OMIM:213700	Cerebrotendinous xanthomatosis	exact	MONDO:0008948	2/2		PCS	PMID:33509302
+HP:6000821	Elevated circulating bile alcohol concentration	OMIM:213700	Cerebrotendinous xanthomatosis	exact	MONDO:0008948			PCS	PMID:20301583
+HP:6001007	Elevated urinary bile alcohol level	OMIM:213700	Cerebrotendinous xanthomatosis	exact	MONDO:0008948			PCS	PMID:20301583

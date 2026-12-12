@@ -1,0 +1,3 @@
+parent_molecule_chembl_id	molecule_name	max_phase_for_ind	mesh_id	mesh_heading	efo_id	ref_types	refs
+CHEMBL4297802	PEGVALIASE	4.0	MESH:D010661	Phenylketonurias	MONDO:0009861	ClinicalTrials; DailyMed; EMA; FDA	EMA:EMEA/H/C/004744; FDA:label/2018/761079s000lbl.pdf
+CHEMBL1201774	SAPROPTERIN	4.0	MESH:D010661	Phenylketonurias	MONDO:0009861; Orphanet:238583	ClinicalTrials; DailyMed; EMA	EMA:EMEA/H/C/000943; EMA:EMEA/H/C/005646

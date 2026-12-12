@@ -1,0 +1,2 @@
+parent_molecule_chembl_id	molecule_name	max_phase_for_ind	mesh_id	mesh_heading	efo_id	ref_types	refs
+CHEMBL117785	TETRABENAZINE	4.0	MESH:D006816	Huntington Disease	MONDO:0007739	ClinicalTrials; DailyMed	

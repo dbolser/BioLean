@@ -1,0 +1,17 @@
+hpo_id	hpo_label	database_id	disease_name	match_scope	mondo_id	frequency	onset	evidence	reference
+HP:0000488	Retinopathy	ORPHA:673	Malaria	exact	MONDO:0005136	HP:0040283		TAS	ORPHA:673
+HP:0001871	Abnormality of blood and blood-forming tissues	ORPHA:673	Malaria	exact	MONDO:0005136	HP:0040282		TAS	ORPHA:673
+HP:0001873	Thrombocytopenia	ORPHA:673	Malaria	exact	MONDO:0005136	HP:0040282		TAS	ORPHA:673
+HP:0001903	Anemia	ORPHA:673	Malaria	exact	MONDO:0005136	HP:0040281		TAS	ORPHA:673
+HP:0001919	Acute kidney injury	ORPHA:673	Malaria	exact	MONDO:0005136	HP:0040281		TAS	ORPHA:673
+HP:0001945	Fever	ORPHA:673	Malaria	exact	MONDO:0005136	HP:0040281		TAS	ORPHA:673
+HP:0002011	Morphological central nervous system abnormality	ORPHA:673	Malaria	exact	MONDO:0005136	HP:0040281		TAS	ORPHA:673
+HP:0002017	Nausea and vomiting	ORPHA:673	Malaria	exact	MONDO:0005136	HP:0040281		TAS	ORPHA:673
+HP:0002098	Respiratory distress	ORPHA:673	Malaria	exact	MONDO:0005136	HP:0040282		TAS	ORPHA:673
+HP:0002141	Gait imbalance	ORPHA:673	Malaria	exact	MONDO:0005136	HP:0040282		TAS	ORPHA:673
+HP:0002315	Headache	ORPHA:673	Malaria	exact	MONDO:0005136	HP:0040281		TAS	ORPHA:673
+HP:0002904	Hyperbilirubinemia	ORPHA:673	Malaria	exact	MONDO:0005136	HP:0040282		TAS	ORPHA:673
+HP:0003326	Myalgia	ORPHA:673	Malaria	exact	MONDO:0005136	HP:0040282		TAS	ORPHA:673
+HP:0004372	Reduced consciousness	ORPHA:673	Malaria	exact	MONDO:0005136	HP:0040282		TAS	ORPHA:673
+HP:0011227	Elevated circulating C-reactive protein concentration	ORPHA:673	Malaria	exact	MONDO:0005136	HP:0040281		TAS	ORPHA:673
+HP:0100543	Cognitive impairment	ORPHA:673	Malaria	exact	MONDO:0005136	HP:0040282		TAS	ORPHA:673

@@ -1,0 +1,30 @@
+step_index	name	biological_scale	cell_types	locations	biological_processes	downstream_targets	dismech_file	dismech_match
+1	CFTR Dysfunction		CL:0000066|epithelial cell		GO:0006821|chloride transport; GO:0015701|bicarbonate transport	Airway Surface Liquid Depletion; Airway Surface Liquid Acidification; Macrophage CFTR Dysfunction; ENaC Hyperactivity and Sodium Hyperabsorption; Impaired Pancreatic Organogenesis; Pancreatic Duct Obstruction; Intestinal Obstruction; Sweat Gland Dysfunction; Vas Deferens Agenesis; Hepatobiliary Obstruction; Sinonasal Disease; Reduced Female Fertility	Cystic_Fibrosis.yaml	exact
+2	ENaC Hyperactivity and Sodium Hyperabsorption		CL:0002328|bronchial epithelial cell		GO:0006814|sodium ion transport	Airway Surface Liquid Depletion	Cystic_Fibrosis.yaml	exact
+3	Airway Surface Liquid Depletion		CL:0002328|bronchial epithelial cell	UBERON:0002048|lung	GO:0070254|mucus secretion	Impaired Mucociliary Clearance	Cystic_Fibrosis.yaml	exact
+4	Airway Surface Liquid Acidification	TISSUE	CL:0002328|bronchial epithelial cell	UBERON:0002048|lung	GO:0015701|bicarbonate transport; GO:0042742|defense response to bacterium	Chronic Bacterial Infection	Cystic_Fibrosis.yaml	exact
+5	Impaired Mucociliary Clearance				GO:0120197|mucociliary clearance	Mucus Plugging; Chronic Productive Cough	Cystic_Fibrosis.yaml	exact
+6	Mucus Plugging		CL:0002328|bronchial epithelial cell		GO:0070254|mucus secretion	Small-Airway Obstruction; Chronic Bacterial Infection; Allergic Bronchopulmonary Aspergillosis	Cystic_Fibrosis.yaml	exact
+7	Small-Airway Obstruction			UBERON:0002048|lung		Bronchiectasis	Cystic_Fibrosis.yaml	exact
+8	Chronic Bacterial Infection				GO:0042742|defense response to bacterium	Neutrophilic Airway Inflammation; Bronchiectasis; Recurrent Respiratory Infections	Cystic_Fibrosis.yaml	exact
+9	Macrophage CFTR Dysfunction	CELLULAR	CL:0000235|macrophage		GO:0006909|phagocytosis	Chronic Bacterial Infection	Cystic_Fibrosis.yaml	exact
+10	Neutrophilic Airway Inflammation		CL:0000775|neutrophil		GO:0006954|inflammatory response; GO:0030593|neutrophil chemotaxis	Neutrophil Elastase-Mediated Tissue Injury	Cystic_Fibrosis.yaml	exact
+11	Neutrophil Elastase-Mediated Tissue Injury				GO:0006508|proteolysis	Airway Remodeling	Cystic_Fibrosis.yaml	exact
+12	Airway Remodeling			UBERON:0002048|lung	GO:0030198|extracellular matrix organization	Bronchiectasis	Cystic_Fibrosis.yaml	exact
+13	Bronchiectasis			UBERON:0002048|lung		Respiratory Failure; Hemoptysis; Pneumothorax	Cystic_Fibrosis.yaml	exact
+14	Respiratory Failure					Digital Clubbing	Cystic_Fibrosis.yaml	exact
+15	Impaired Pancreatic Organogenesis		CL:0002079|pancreatic ductal cell; CL:0002064|pancreatic acinar cell; CL:0000169|type B pancreatic cell	UBERON:0001264|pancreas	GO:0031016|pancreas development	CF-Related Diabetes	Cystic_Fibrosis.yaml	exact
+16	Pancreatic Duct Obstruction		CL:0002079|pancreatic ductal cell	UBERON:0001264|pancreas	GO:0015701|bicarbonate transport	Exocrine Pancreatic Tissue Destruction; Exocrine Pancreatic Insufficiency	Cystic_Fibrosis.yaml	exact
+17	Exocrine Pancreatic Tissue Destruction		CL:0002064|pancreatic acinar cell	UBERON:0001264|pancreas	GO:0006508|proteolysis	Exocrine Pancreatic Insufficiency; CF-Related Diabetes	Cystic_Fibrosis.yaml	exact
+18	Exocrine Pancreatic Insufficiency					Fat Malabsorption; Fat-Soluble Vitamin Deficiency; Protein-Calorie Malnutrition	Cystic_Fibrosis.yaml	exact
+19	Fat Malabsorption				GO:0044241|lipid digestion	Fat-Soluble Vitamin Deficiency; Protein-Calorie Malnutrition; Steatorrhea	Cystic_Fibrosis.yaml	exact
+20	Fat-Soluble Vitamin Deficiency					CF Bone Disease	Cystic_Fibrosis.yaml	exact
+21	Protein-Calorie Malnutrition					CF Bone Disease; Rectal Prolapse; Gastroesophageal Reflux; Delayed Puberty; Failure to Thrive; Short Stature	Cystic_Fibrosis.yaml	exact
+22	CF-Related Diabetes		CL:0000169|type B pancreatic cell	UBERON:0001264|pancreas			Cystic_Fibrosis.yaml	exact
+23	Intestinal Obstruction					Meconium Ileus; Distal Intestinal Obstruction Syndrome	Cystic_Fibrosis.yaml	exact
+24	Hepatobiliary Obstruction		CL:1000488|cholangiocyte	UBERON:0002107|liver		Focal Biliary Cirrhosis; Portal Hypertension	Cystic_Fibrosis.yaml	exact
+25	Sweat Gland Dysfunction				GO:0006821|chloride transport	Hyponatremic Dehydration	Cystic_Fibrosis.yaml	exact
+26	Hyponatremic Dehydration						Cystic_Fibrosis.yaml	exact
+27	Vas Deferens Agenesis					Male Infertility	Cystic_Fibrosis.yaml	exact
+28	Sinonasal Disease					Nasal Polyposis; Chronic Sinusitis	Cystic_Fibrosis.yaml	exact
+29	CF Bone Disease					Osteoporosis	Cystic_Fibrosis.yaml	exact

@@ -1,0 +1,387 @@
+hpo_id	hpo_label	database_id	disease_name	match_scope	mondo_id	frequency	onset	evidence	reference
+HP:0000028	Cryptorchidism	ORPHA:636	Neurofibromatosis type 1	exact	MONDO:0018975	HP:0040282		TAS	ORPHA:636
+HP:0000098	Tall stature	ORPHA:636	Neurofibromatosis type 1	exact	MONDO:0018975	HP:0040282		TAS	ORPHA:636
+HP:0000238	Hydrocephalus	OMIM:162200	Neurofibromatosis, type 1	exact	MONDO:0018975			IEA	OMIM:162200
+HP:0000238	Hydrocephalus	ORPHA:636	Neurofibromatosis type 1	exact	MONDO:0018975	HP:0040283		TAS	ORPHA:636
+HP:0000256	Macrocephaly	OMIM:162200	Neurofibromatosis, type 1	exact	MONDO:0018975	48/128		PCS	PMID:31326214
+HP:0000256	Macrocephaly	ORPHA:636	Neurofibromatosis type 1	exact	MONDO:0018975	HP:0040283		TAS	ORPHA:636
+HP:0000280	Coarse facial features	DECIPHER:15	Nf1-Microdeletion syndrome	exact	MONDO:0018975			IEA	DECIPHER:15
+HP:0000316	Hypertelorism	DECIPHER:15	Nf1-Microdeletion syndrome	exact	MONDO:0018975			IEA	DECIPHER:15
+HP:0000316	Hypertelorism	OMIM:162200	Neurofibromatosis, type 1	exact	MONDO:0018975	3/15		PCS	PMID:38596211
+HP:0000364	Hearing abnormality	ORPHA:636	Neurofibromatosis type 1	exact	MONDO:0018975	HP:0040282		TAS	ORPHA:636
+HP:0000365	Hearing impairment	ORPHA:636	Neurofibromatosis type 1	exact	MONDO:0018975	HP:0040282		TAS	ORPHA:636
+HP:0000369	Low-set ears	OMIM:162200	Neurofibromatosis, type 1	exact	MONDO:0018975	2/15		PCS	PMID:38596211
+HP:0000465	Webbed neck	OMIM:162200	Neurofibromatosis, type 1	exact	MONDO:0018975	1/15		PCS	PMID:38596211
+HP:0000478	Abnormality of the eye	ORPHA:636	Neurofibromatosis type 1	exact	MONDO:0018975	HP:0040282		TAS	ORPHA:636
+HP:0000492	Abnormal eyelid morphology	ORPHA:636	Neurofibromatosis type 1	exact	MONDO:0018975	HP:0040283		TAS	ORPHA:636
+HP:0000494	Downslanted palpebral fissures	OMIM:162200	Neurofibromatosis, type 1	exact	MONDO:0018975	4/15		PCS	PMID:38596211
+HP:0000501	Glaucoma	OMIM:162200	Neurofibromatosis, type 1	exact	MONDO:0018975			PCS	PMID:22138687
+HP:0000501	Glaucoma	ORPHA:636	Neurofibromatosis type 1	exact	MONDO:0018975	HP:0040283		TAS	ORPHA:636
+HP:0000504	Abnormality of vision	ORPHA:636	Neurofibromatosis type 1	exact	MONDO:0018975	HP:0040282		TAS	ORPHA:636
+HP:0000505	Visual impairment	ORPHA:636	Neurofibromatosis type 1	exact	MONDO:0018975	HP:0040283		TAS	ORPHA:636
+HP:0000512	Abnormal electroretinogram	ORPHA:636	Neurofibromatosis type 1	exact	MONDO:0018975	HP:0040283		TAS	ORPHA:636
+HP:0000518	Cataract	ORPHA:636	Neurofibromatosis type 1	exact	MONDO:0018975	HP:0040283		TAS	ORPHA:636
+HP:0000520	Proptosis	ORPHA:636	Neurofibromatosis type 1	exact	MONDO:0018975	HP:0040282		TAS	ORPHA:636
+HP:0000545	Myopia	ORPHA:636	Neurofibromatosis type 1	exact	MONDO:0018975	HP:0040283		TAS	ORPHA:636
+HP:0000567	Chorioretinal coloboma	ORPHA:636	Neurofibromatosis type 1	exact	MONDO:0018975	HP:0040283		TAS	ORPHA:636
+HP:0000707	Abnormality of the nervous system	ORPHA:636	Neurofibromatosis type 1	exact	MONDO:0018975	HP:0040281		TAS	ORPHA:636
+HP:0000729	Autistic behavior	ORPHA:636	Neurofibromatosis type 1	exact	MONDO:0018975	HP:0040283		TAS	ORPHA:636
+HP:0000767	Pectus excavatum	OMIM:162200	Neurofibromatosis, type 1	exact	MONDO:0018975	24/439		PCS	PMID:7607663;PMID:26178382;PMID:36659944;PMID:38596211;PMID:9101303;PMID:8664912;PMID:29618358;PMID:29290338;PMID:17160901
+HP:0000768	Pectus carinatum	OMIM:162200	Neurofibromatosis, type 1	exact	MONDO:0018975	13/274		PCS	PMID:26178382;PMID:38596211;PMID:29290338
+HP:0000818	Abnormality of the endocrine system	ORPHA:636	Neurofibromatosis type 1	exact	MONDO:0018975	HP:0040283		TAS	ORPHA:636
+HP:0000822	Hypertension	OMIM:162200	Neurofibromatosis, type 1	exact	MONDO:0018975	10/238		PCS	OMIM:162200;PMID:26178382;PMID:29290338
+HP:0000822	Hypertension	ORPHA:636	Neurofibromatosis type 1	exact	MONDO:0018975	HP:0040283		TAS	ORPHA:636
+HP:0000823	Delayed puberty	ORPHA:636	Neurofibromatosis type 1	exact	MONDO:0018975	HP:0040281		TAS	ORPHA:636
+HP:0000826	Precocious puberty	ORPHA:636	Neurofibromatosis type 1	exact	MONDO:0018975	HP:0040283		TAS	ORPHA:636
+HP:0000924	Abnormality of the skeletal system	ORPHA:636	Neurofibromatosis type 1	exact	MONDO:0018975	HP:0040283		TAS	ORPHA:636
+HP:0000938	Osteopenia	ORPHA:636	Neurofibromatosis type 1	exact	MONDO:0018975	HP:0040283		TAS	ORPHA:636
+HP:0000957	Cafe-au-lait spot	DECIPHER:15	Nf1-Microdeletion syndrome	exact	MONDO:0018975			IEA	DECIPHER:15
+HP:0000995	Melanocytic nevus	ORPHA:636	Neurofibromatosis type 1	exact	MONDO:0018975	HP:0040281		TAS	ORPHA:636
+HP:0000997	Axillary freckling	OMIM:162200	Neurofibromatosis, type 1	exact	MONDO:0018975	435/546		PCS	PMID:7607663;PMID:26178382;PMID:36659944;PMID:38596211;PMID:9101303;PMID:8664912;PMID:10204844;PMID:29290338
+HP:0000997	Axillary freckling	ORPHA:636	Neurofibromatosis type 1	exact	MONDO:0018975	HP:0040282		TAS	ORPHA:636
+HP:0001012	Multiple lipomas	ORPHA:636	Neurofibromatosis type 1	exact	MONDO:0018975	HP:0040281		TAS	ORPHA:636
+HP:0001053	Hypopigmented skin patches	ORPHA:636	Neurofibromatosis type 1	exact	MONDO:0018975	HP:0040283		TAS	ORPHA:636
+HP:0001067	Neurofibroma	DECIPHER:15	Nf1-Microdeletion syndrome	exact	MONDO:0018975			IEA	DECIPHER:15
+HP:0001067	Neurofibroma	OMIM:162200	Neurofibromatosis, type 1	exact	MONDO:0018975	297/457		PCS	PMID:7607663;PMID:20513137;PMID:26178382;PMID:38596211;PMID:9101303;PMID:8664912;PMID:10204844;PMID:29290338
+HP:0001100	Heterochromia iridis	ORPHA:636	Neurofibromatosis type 1	exact	MONDO:0018975	HP:0040282		TAS	ORPHA:636
+HP:0001249	Intellectual disability	DECIPHER:15	Nf1-Microdeletion syndrome	exact	MONDO:0018975			IEA	DECIPHER:15
+HP:0001250	Seizure	OMIM:162200	Neurofibromatosis, type 1	exact	MONDO:0018975	19/437		PCS	PMID:29566708
+HP:0001250	Seizure	ORPHA:636	Neurofibromatosis type 1	exact	MONDO:0018975	HP:0040283		TAS	ORPHA:636
+HP:0001251	Ataxia	ORPHA:636	Neurofibromatosis type 1	exact	MONDO:0018975	HP:0040282		TAS	ORPHA:636
+HP:0001256	Mild intellectual disability	OMIM:162200	Neurofibromatosis, type 1	exact	MONDO:0018975			IEA	OMIM:162200
+HP:0001256	Mild intellectual disability	ORPHA:636	Neurofibromatosis type 1	exact	MONDO:0018975	HP:0040281		TAS	ORPHA:636
+HP:0001328	Specific learning disability	OMIM:162200	Neurofibromatosis, type 1	exact	MONDO:0018975	186/300		PCS	PMID:10204844
+HP:0001328	Specific learning disability	ORPHA:636	Neurofibromatosis type 1	exact	MONDO:0018975	HP:0040281		TAS	ORPHA:636
+HP:0001387	Joint stiffness	ORPHA:636	Neurofibromatosis type 1	exact	MONDO:0018975	HP:0040283		TAS	ORPHA:636
+HP:0001480	Freckling	OMIM:162200	Neurofibromatosis, type 1	exact	MONDO:0018975	146/224		PCS	PMID:20513137;PMID:26178382;PMID:29290338;PMID:17160901
+HP:0001482	Subcutaneous nodule	ORPHA:636	Neurofibromatosis type 1	exact	MONDO:0018975	HP:0040281		TAS	ORPHA:636
+HP:0001548	Overgrowth	OMIM:162200	Neurofibromatosis, type 1	exact	MONDO:0018975			IEA	OMIM:162200
+HP:0001627	Abnormal heart morphology	DECIPHER:15	Nf1-Microdeletion syndrome	exact	MONDO:0018975			IEA	DECIPHER:15
+HP:0001629	Ventricular septal defect	OMIM:162200	Neurofibromatosis, type 1	exact	MONDO:0018975	2/223		PCS	PMID:26178382;PMID:29290338
+HP:0001631	Atrial septal defect	OMIM:162200	Neurofibromatosis, type 1	exact	MONDO:0018975	3/267		PCS	PMID:26178382;PMID:29290338;PMID:17160901
+HP:0001639	Hypertrophic cardiomyopathy	OMIM:162200	Neurofibromatosis, type 1	exact	MONDO:0018975	1/118		PCS	PMID:29290338
+HP:0001642	Pulmonic stenosis	OMIM:162200	Neurofibromatosis, type 1	exact	MONDO:0018975	18/267		PCS	PMID:26178382;PMID:29290338;PMID:17160901
+HP:0001680	Coarctation of aorta	OMIM:162200	Neurofibromatosis, type 1	exact	MONDO:0018975	1/118		PCS	PMID:29290338
+HP:0001701	Pericarditis	OMIM:162200	Neurofibromatosis, type 1	exact	MONDO:0018975	1/118		PCS	PMID:29290338
+HP:0001718	Mitral stenosis	OMIM:162200	Neurofibromatosis, type 1	exact	MONDO:0018975	1/118		PCS	PMID:29290338
+HP:0001909	Leukemia	ORPHA:636	Neurofibromatosis type 1	exact	MONDO:0018975	HP:0040284		TAS	ORPHA:636
+HP:0001920	Renal artery stenosis	OMIM:162200	Neurofibromatosis, type 1	exact	MONDO:0018975	4/641		PCS	PMID:10204844;PMID:29290338
+HP:0002086	Abnormality of the respiratory system	ORPHA:636	Neurofibromatosis type 1	exact	MONDO:0018975	HP:0040283		TAS	ORPHA:636
+HP:0002167	Abnormal speech pattern	ORPHA:636	Neurofibromatosis type 1	exact	MONDO:0018975	HP:0040282		TAS	ORPHA:636
+HP:0002315	Headache	ORPHA:636	Neurofibromatosis type 1	exact	MONDO:0018975	HP:0040282		TAS	ORPHA:636
+HP:0002354	Memory impairment	ORPHA:636	Neurofibromatosis type 1	exact	MONDO:0018975	HP:0040282		TAS	ORPHA:636
+HP:0002410	Aqueductal stenosis	OMIM:162200	Neurofibromatosis, type 1	exact	MONDO:0018975			IEA	OMIM:162200
+HP:0002414	Spina bifida	OMIM:162200	Neurofibromatosis, type 1	exact	MONDO:0018975	151/357		IEA	OMIM:162200
+HP:0002521	Hypsarrhythmia	OMIM:162200	Neurofibromatosis, type 1	exact	MONDO:0018975			PCS	PMID:18802710
+HP:0002650	Scoliosis	OMIM:162200	Neurofibromatosis, type 1	exact	MONDO:0018975	56/365		PCS	PMID:7607663;PMID:20513137;PMID:26178382;PMID:36659944;PMID:38596211;PMID:9101303;PMID:8664912;PMID:29290338;PMID:17160901
+HP:0002650	Scoliosis	ORPHA:636	Neurofibromatosis type 1	exact	MONDO:0018975	HP:0040283		TAS	ORPHA:636
+HP:0002652	Skeletal dysplasia	ORPHA:636	Neurofibromatosis type 1	exact	MONDO:0018975	HP:0040282		TAS	ORPHA:636
+HP:0002664	Neoplasm	ORPHA:636	Neurofibromatosis type 1	exact	MONDO:0018975	HP:0040283		TAS	ORPHA:636
+HP:0002666	Pheochromocytoma	OMIM:162200	Neurofibromatosis, type 1	exact	MONDO:0018975	3/3		PCS	PMID:25130111
+HP:0002666	Pheochromocytoma	ORPHA:636	Neurofibromatosis type 1	exact	MONDO:0018975	HP:0040283		TAS	ORPHA:636
+HP:0002757	Recurrent fractures	ORPHA:636	Neurofibromatosis type 1	exact	MONDO:0018975	HP:0040282		TAS	ORPHA:636
+HP:0002808	Kyphosis	OMIM:162200	Neurofibromatosis, type 1	exact	MONDO:0018975	2/145		PCS	PMID:7607663;PMID:26178382;PMID:38596211;PMID:36659944;PMID:9101303;PMID:8664912
+HP:0002808	Kyphosis	ORPHA:636	Neurofibromatosis type 1	exact	MONDO:0018975	HP:0040283		TAS	ORPHA:636
+HP:0002857	Genu valgum	OMIM:162200	Neurofibromatosis, type 1	exact	MONDO:0018975			IEA	OMIM:162200
+HP:0002857	Genu valgum	ORPHA:636	Neurofibromatosis type 1	exact	MONDO:0018975	HP:0040282		TAS	ORPHA:636
+HP:0002858	Meningioma	OMIM:162200	Neurofibromatosis, type 1	exact	MONDO:0018975			IEA	OMIM:162200
+HP:0002858	Meningioma	ORPHA:636	Neurofibromatosis type 1	exact	MONDO:0018975	HP:0040281		TAS	ORPHA:636
+HP:0002859	Rhabdomyosarcoma	OMIM:162200	Neurofibromatosis, type 1	exact	MONDO:0018975			IEA	OMIM:162200
+HP:0002859	Rhabdomyosarcoma	ORPHA:636	Neurofibromatosis type 1	exact	MONDO:0018975	HP:0040284		TAS	ORPHA:636
+HP:0002865	Medullary thyroid carcinoma	OMIM:162200	Neurofibromatosis, type 1	exact	MONDO:0018975	1/148		PCS	PMID:7607663;PMID:36659944;PMID:9101303;PMID:8664912;PMID:29290338
+HP:0002897	Parathyroid adenoma	OMIM:162200	Neurofibromatosis, type 1	exact	MONDO:0018975			IEA	OMIM:162200
+HP:0002970	Genu varum	ORPHA:636	Neurofibromatosis type 1	exact	MONDO:0018975	HP:0040283		TAS	ORPHA:636
+HP:0003002	Breast carcinoma	OMIM:162200	Neurofibromatosis, type 1	exact	MONDO:0018975	1/148		PCS	PMID:7607663;PMID:36659944;PMID:9101303;PMID:8664912;PMID:29290338
+HP:0003003	Colon cancer	OMIM:162200	Neurofibromatosis, type 1	exact	MONDO:0018975	1/148		PCS	PMID:7607663;PMID:36659944;PMID:9101303;PMID:8664912;PMID:29290338
+HP:0003100	Slender long bone	ORPHA:636	Neurofibromatosis type 1	exact	MONDO:0018975	HP:0040282		TAS	ORPHA:636
+HP:0003272	Abnormal hip bone morphology	ORPHA:636	Neurofibromatosis type 1	exact	MONDO:0018975	HP:0040283		TAS	ORPHA:636
+HP:0003401	Paresthesia	ORPHA:636	Neurofibromatosis type 1	exact	MONDO:0018975	HP:0040282		TAS	ORPHA:636
+HP:0004322	Short stature	OMIM:162200	Neurofibromatosis, type 1	exact	MONDO:0018975	50/385		PCS	PMID:11106357
+HP:0004322	Short stature	ORPHA:636	Neurofibromatosis type 1	exact	MONDO:0018975	HP:0040283		TAS	ORPHA:636
+HP:0005506	Chronic myelogenous leukemia	ORPHA:636	Neurofibromatosis type 1	exact	MONDO:0018975	HP:0040283		TAS	ORPHA:636
+HP:0006743	Embryonal rhabdomyosarcoma	OMIM:162200	Neurofibromatosis, type 1	exact	MONDO:0018975	3/148		PCS	PMID:7607663;PMID:36659944;PMID:9101303;PMID:8664912;PMID:29290338
+HP:0007018	Attention deficit hyperactivity disorder	ORPHA:636	Neurofibromatosis type 1	exact	MONDO:0018975	HP:0040282		TAS	ORPHA:636
+HP:0007378	Neoplasm of the gastrointestinal tract	ORPHA:636	Neurofibromatosis type 1	exact	MONDO:0018975	HP:0040283		TAS	ORPHA:636
+HP:0007429	Few cafe-au-lait spots	OMIM:162200	Neurofibromatosis, type 1	exact	MONDO:0018975	48/56		PCS	PMID:20513137;PMID:26178382;PMID:38596211;PMID:29290338
+HP:0007440	Generalized hyperpigmentation	ORPHA:636	Neurofibromatosis type 1	exact	MONDO:0018975	HP:0040281		TAS	ORPHA:636
+HP:0007565	Multiple cafe-au-lait spots	OMIM:162200	Neurofibromatosis, type 1	exact	MONDO:0018975	677/781		PCS	PMID:7607663;PMID:20513137;PMID:26178382;PMID:36659944;PMID:38596211;PMID:9101303;PMID:8664912;PMID:10204844;PMID:29290338
+HP:0007565	Multiple cafe-au-lait spots	ORPHA:636	Neurofibromatosis type 1	exact	MONDO:0018975	HP:0040281		TAS	ORPHA:636
+HP:0007703	Abnormal retinal pigmentation	ORPHA:636	Neurofibromatosis type 1	exact	MONDO:0018975	HP:0040283		TAS	ORPHA:636
+HP:0007957	Corneal opacity	ORPHA:636	Neurofibromatosis type 1	exact	MONDO:0018975	HP:0040283		TAS	ORPHA:636
+HP:0008069	Neoplasm of the skin	ORPHA:636	Neurofibromatosis type 1	exact	MONDO:0018975	HP:0040281		TAS	ORPHA:636
+HP:0009592	Astrocytoma	OMIM:162200	Neurofibromatosis, type 1	exact	MONDO:0018975	2/137		PCS	PMID:26178382;PMID:29290338
+HP:0009592	Astrocytoma	ORPHA:636	Neurofibromatosis type 1	exact	MONDO:0018975	HP:0040281		TAS	ORPHA:636
+HP:0009732	Plexiform neurofibroma	OMIM:162200	Neurofibromatosis, type 1	exact	MONDO:0018975	139/554		PCS	PMID:7607663;PMID:20513137;PMID:23035791;PMID:26178382;PMID:36659944;PMID:38596211;PMID:9101303;PMID:8664912;PMID:29290338;PMID:17160901
+HP:0009732	Plexiform neurofibroma	ORPHA:636	Neurofibromatosis type 1	exact	MONDO:0018975	HP:0040281		TAS	ORPHA:636
+HP:0009733	Glioma	OMIM:162200	Neurofibromatosis, type 1	exact	MONDO:0018975	2/2		PCS	PMID:26178382;PMID:38596211
+HP:0009734	Optic nerve glioma	OMIM:162200	Neurofibromatosis, type 1	exact	MONDO:0018975	64/476		PCS	PMID:20513137;PMID:26178382;PMID:38596211;PMID:8664912;PMID:10204844;PMID:29290338
+HP:0009734	Optic nerve glioma	ORPHA:636	Neurofibromatosis type 1	exact	MONDO:0018975	HP:0040283		TAS	ORPHA:636
+HP:0009735	Spinal neurofibroma	OMIM:162200	Neurofibromatosis, type 1	exact	MONDO:0018975	34/354		PCS	PMID:10204844;PMID:29290338
+HP:0009735	Spinal neurofibroma	ORPHA:636	Neurofibromatosis type 1	exact	MONDO:0018975	HP:0040283		TAS	ORPHA:636
+HP:0009736	Tibial pseudarthrosis	OMIM:162200	Neurofibromatosis, type 1	exact	MONDO:0018975	10/300		PCS	PMID:10204844
+HP:0009737	Lisch nodules	OMIM:162200	Neurofibromatosis, type 1	exact	MONDO:0018975	240/533		PCS	PMID:7607663;PMID:20513137;PMID:26178382;PMID:38596211;PMID:36659944;PMID:8664912;PMID:10204844;PMID:29290338;PMID:17160901
+HP:0009737	Lisch nodules	ORPHA:636	Neurofibromatosis type 1	exact	MONDO:0018975	HP:0040281		TAS	ORPHA:636
+HP:0010786	Urinary tract neoplasm	ORPHA:636	Neurofibromatosis type 1	exact	MONDO:0018975	HP:0040283		TAS	ORPHA:636
+HP:0010795	Cerebellar glioma	OMIM:162200	Neurofibromatosis, type 1	exact	MONDO:0018975	2/163		PCS	PMID:7607663;PMID:38596211;PMID:36659944;PMID:9101303;PMID:8664912;PMID:29290338
+HP:0010935	Abnormality of the upper urinary tract	ORPHA:636	Neurofibromatosis type 1	exact	MONDO:0018975	HP:0040283		TAS	ORPHA:636
+HP:0011362	Abnormal hair quantity	ORPHA:636	Neurofibromatosis type 1	exact	MONDO:0018975	HP:0040283		TAS	ORPHA:636
+HP:0012032	Lipoma	OMIM:162200	Neurofibromatosis, type 1	exact	MONDO:0018975	9/328		PCS	PMID:7607663;PMID:26178382;PMID:36659944;PMID:9101303;PMID:8664912;PMID:29290338;PMID:17160901
+HP:0012733	Macule	ORPHA:636	Neurofibromatosis type 1	exact	MONDO:0018975	HP:0040281		TAS	ORPHA:636
+HP:0020073	Hypopigmented macule	OMIM:162200	Neurofibromatosis, type 1	exact	MONDO:0018975			PCS	PMID:17105749
+HP:0030052	Inguinal freckling	OMIM:162200	Neurofibromatosis, type 1	exact	MONDO:0018975	151/357	HP:0011463	PCS	PMID:10204844
+HP:0030052	Inguinal freckling	OMIM:162200	Neurofibromatosis, type 1	exact	MONDO:0018975	8/22		PCS	PMID:26178382
+HP:0030052	Inguinal freckling	OMIM:162200	Neurofibromatosis, type 1	exact	MONDO:0018975	69/130		PCS	PMID:29290338
+HP:0030052	Inguinal freckling	OMIM:162200	Neurofibromatosis, type 1	exact	MONDO:0018975	1/1		PCS	PMID:36659944
+HP:0030052	Inguinal freckling	OMIM:162200	Neurofibromatosis, type 1	exact	MONDO:0018975	11/15		PCS	PMID:38596211
+HP:0030052	Inguinal freckling	OMIM:162200	Neurofibromatosis, type 1	exact	MONDO:0018975	2/2		PCS	PMID:8664912
+HP:0030052	Inguinal freckling	OMIM:162200	Neurofibromatosis, type 1	exact	MONDO:0018975	1/1		PCS	PMID:9101303
+HP:0030052	Inguinal freckling	ORPHA:636	Neurofibromatosis type 1	exact	MONDO:0018975	HP:0040282		TAS	ORPHA:636
+HP:0033680	Pilocytic astrocytoma	OMIM:162200	Neurofibromatosis, type 1	exact	MONDO:0018975	1/148		PCS	PMID:7607663;PMID:36659944;PMID:9101303;PMID:8664912;PMID:29290338
+HP:0100013	Neoplasm of the breast	ORPHA:636	Neurofibromatosis type 1	exact	MONDO:0018975	HP:0040283		TAS	ORPHA:636
+HP:0100242	Sarcoma	ORPHA:636	Neurofibromatosis type 1	exact	MONDO:0018975	HP:0040283		TAS	ORPHA:636
+HP:0100545	Arterial stenosis	ORPHA:636	Neurofibromatosis type 1	exact	MONDO:0018975	HP:0040283		TAS	ORPHA:636
+HP:0100570	Carcinoid tumor	ORPHA:636	Neurofibromatosis type 1	exact	MONDO:0018975	HP:0040284		TAS	ORPHA:636
+HP:0100697	Malignant peripheral nerve sheath tumor	OMIM:162200	Neurofibromatosis, type 1	exact	MONDO:0018975			PCS	OMIM:162200
+HP:0100723	Gastrointestinal stroma tumor	ORPHA:636	Neurofibromatosis type 1	exact	MONDO:0018975	HP:0040283		TAS	ORPHA:636
+HP:6001124	Sphenoid wing dysplasia	OMIM:162200	Neurofibromatosis, type 1	exact	MONDO:0018975			TAS	OMIM:162200
+HP:0000098	Tall stature	OMIM:613675	Chromosome 17q11.2 deletion syndrome, 1.4-mb	subtype	MONDO:0013357	13/28		PCS	PMID:20543202
+HP:0000098	Tall stature	ORPHA:137634	Overgrowth-macrocephaly-facial dysmorphism syndrome	subtype	MONDO:0013357	HP:0040281		TAS	ORPHA:137634
+HP:0000126	Hydronephrosis	ORPHA:363700	Neurofibromatosis type 1 due to NF1 mutation or intragenic deletion	subtype	MONDO:0018208	HP:0040284		TAS	ORPHA:363700
+HP:0000179	Thick lower lip vermilion	ORPHA:137634	Overgrowth-macrocephaly-facial dysmorphism syndrome	subtype	MONDO:0013357	HP:0040281		TAS	ORPHA:137634
+HP:0000218	High palate	ORPHA:363700	Neurofibromatosis type 1 due to NF1 mutation or intragenic deletion	subtype	MONDO:0018208	HP:0040283		TAS	ORPHA:363700
+HP:0000219	Thin upper lip vermilion	ORPHA:137634	Overgrowth-macrocephaly-facial dysmorphism syndrome	subtype	MONDO:0013357	HP:0040281		TAS	ORPHA:137634
+HP:0000238	Hydrocephalus	ORPHA:363700	Neurofibromatosis type 1 due to NF1 mutation or intragenic deletion	subtype	MONDO:0018208	HP:0040284		TAS	ORPHA:363700
+HP:0000246	Sinusitis	ORPHA:363700	Neurofibromatosis type 1 due to NF1 mutation or intragenic deletion	subtype	MONDO:0018208	HP:0040284		TAS	ORPHA:363700
+HP:0000256	Macrocephaly	OMIM:613675	Chromosome 17q11.2 deletion syndrome, 1.4-mb	subtype	MONDO:0013357	9/23		PCS	PMID:20543202
+HP:0000256	Macrocephaly	ORPHA:137634	Overgrowth-macrocephaly-facial dysmorphism syndrome	subtype	MONDO:0013357	HP:0040281		TAS	ORPHA:137634
+HP:0000256	Macrocephaly	ORPHA:363700	Neurofibromatosis type 1 due to NF1 mutation or intragenic deletion	subtype	MONDO:0018208	HP:0040282		TAS	ORPHA:363700
+HP:0000267	Cranial asymmetry	ORPHA:137634	Overgrowth-macrocephaly-facial dysmorphism syndrome	subtype	MONDO:0013357	HP:0040283		TAS	ORPHA:137634
+HP:0000271	Abnormality of the face	ORPHA:97685	17q11 microdeletion syndrome	subtype	MONDO:0013357	HP:0040282		TAS	ORPHA:97685
+HP:0000276	Long face	ORPHA:363700	Neurofibromatosis type 1 due to NF1 mutation or intragenic deletion	subtype	MONDO:0018208	HP:0040283		TAS	ORPHA:363700
+HP:0000280	Coarse facial features	OMIM:613675	Chromosome 17q11.2 deletion syndrome, 1.4-mb	subtype	MONDO:0013357	17/29		PCS	PMID:20543202
+HP:0000280	Coarse facial features	ORPHA:363700	Neurofibromatosis type 1 due to NF1 mutation or intragenic deletion	subtype	MONDO:0018208	HP:0040282		TAS	ORPHA:363700
+HP:0000286	Epicanthus	ORPHA:363700	Neurofibromatosis type 1 due to NF1 mutation or intragenic deletion	subtype	MONDO:0018208	HP:0040283		TAS	ORPHA:363700
+HP:0000316	Hypertelorism	OMIM:613675	Chromosome 17q11.2 deletion syndrome, 1.4-mb	subtype	MONDO:0013357	25/29		PCS	PMID:20543202
+HP:0000316	Hypertelorism	ORPHA:363700	Neurofibromatosis type 1 due to NF1 mutation or intragenic deletion	subtype	MONDO:0018208	HP:0040281		TAS	ORPHA:363700
+HP:0000316	Hypertelorism	ORPHA:97685	17q11 microdeletion syndrome	subtype	MONDO:0013357	HP:0040284		TAS	ORPHA:97685
+HP:0000324	Facial asymmetry	OMIM:613675	Chromosome 17q11.2 deletion syndrome, 1.4-mb	subtype	MONDO:0013357	8/29		PCS	PMID:20543202
+HP:0000324	Facial asymmetry	ORPHA:363700	Neurofibromatosis type 1 due to NF1 mutation or intragenic deletion	subtype	MONDO:0018208	HP:0040283		TAS	ORPHA:363700
+HP:0000337	Broad forehead	ORPHA:137634	Overgrowth-macrocephaly-facial dysmorphism syndrome	subtype	MONDO:0013357	HP:0040281		TAS	ORPHA:137634
+HP:0000337	Broad forehead	ORPHA:97685	17q11 microdeletion syndrome	subtype	MONDO:0013357	HP:0040283		TAS	ORPHA:97685
+HP:0000341	Narrow forehead	ORPHA:363700	Neurofibromatosis type 1 due to NF1 mutation or intragenic deletion	subtype	MONDO:0018208	HP:0040283		TAS	ORPHA:363700
+HP:0000343	Long philtrum	ORPHA:137634	Overgrowth-macrocephaly-facial dysmorphism syndrome	subtype	MONDO:0013357	HP:0040281		TAS	ORPHA:137634
+HP:0000343	Long philtrum	ORPHA:363700	Neurofibromatosis type 1 due to NF1 mutation or intragenic deletion	subtype	MONDO:0018208	HP:0040283		TAS	ORPHA:363700
+HP:0000347	Micrognathia	ORPHA:363700	Neurofibromatosis type 1 due to NF1 mutation or intragenic deletion	subtype	MONDO:0018208	HP:0040283		TAS	ORPHA:363700
+HP:0000365	Hearing impairment	OMIM:613675	Chromosome 17q11.2 deletion syndrome, 1.4-mb	subtype	MONDO:0013357	3/29		PCS	PMID:20543202
+HP:0000365	Hearing impairment	ORPHA:137634	Overgrowth-macrocephaly-facial dysmorphism syndrome	subtype	MONDO:0013357	HP:0040283		TAS	ORPHA:137634
+HP:0000369	Low-set ears	OMIM:613675	Chromosome 17q11.2 deletion syndrome, 1.4-mb	subtype	MONDO:0013357	4/29		PCS	PMID:20543202
+HP:0000369	Low-set ears	ORPHA:97685	17q11 microdeletion syndrome	subtype	MONDO:0013357	HP:0040284		TAS	ORPHA:97685
+HP:0000411	Protruding ear	ORPHA:363700	Neurofibromatosis type 1 due to NF1 mutation or intragenic deletion	subtype	MONDO:0018208	HP:0040283		TAS	ORPHA:363700
+HP:0000455	Broad nasal tip	ORPHA:137634	Overgrowth-macrocephaly-facial dysmorphism syndrome	subtype	MONDO:0013357	HP:0040281		TAS	ORPHA:137634
+HP:0000465	Webbed neck	ORPHA:97685	17q11 microdeletion syndrome	subtype	MONDO:0013357	HP:0040284		TAS	ORPHA:97685
+HP:0000475	Broad neck	OMIM:613675	Chromosome 17q11.2 deletion syndrome, 1.4-mb	subtype	MONDO:0013357	9/29		PCS	PMID:20543202
+HP:0000475	Broad neck	ORPHA:363700	Neurofibromatosis type 1 due to NF1 mutation or intragenic deletion	subtype	MONDO:0018208	HP:0040282		TAS	ORPHA:363700
+HP:0000486	Strabismus	OMIM:613675	Chromosome 17q11.2 deletion syndrome, 1.4-mb	subtype	MONDO:0013357	4/29		PCS	PMID:20543202
+HP:0000486	Strabismus	ORPHA:137634	Overgrowth-macrocephaly-facial dysmorphism syndrome	subtype	MONDO:0013357	HP:0040283		TAS	ORPHA:137634
+HP:0000486	Strabismus	ORPHA:97685	17q11 microdeletion syndrome	subtype	MONDO:0013357	HP:0040283		TAS	ORPHA:97685
+HP:0000490	Deeply set eye	ORPHA:97685	17q11 microdeletion syndrome	subtype	MONDO:0013357	HP:0040283		TAS	ORPHA:97685
+HP:0000494	Downslanted palpebral fissures	ORPHA:137634	Overgrowth-macrocephaly-facial dysmorphism syndrome	subtype	MONDO:0013357	HP:0040281		TAS	ORPHA:137634
+HP:0000494	Downslanted palpebral fissures	ORPHA:97685	17q11 microdeletion syndrome	subtype	MONDO:0013357	HP:0040284		TAS	ORPHA:97685
+HP:0000501	Glaucoma	ORPHA:97685	17q11 microdeletion syndrome	subtype	MONDO:0013357	HP:0040283		TAS	ORPHA:97685
+HP:0000520	Proptosis	ORPHA:97685	17q11 microdeletion syndrome	subtype	MONDO:0013357	HP:0040283		TAS	ORPHA:97685
+HP:0000529	Progressive visual loss	ORPHA:97685	17q11 microdeletion syndrome	subtype	MONDO:0013357	HP:0040282		TAS	ORPHA:97685
+HP:0000601	Hypotelorism	ORPHA:363700	Neurofibromatosis type 1 due to NF1 mutation or intragenic deletion	subtype	MONDO:0018208	HP:0040283		TAS	ORPHA:363700
+HP:0000609	Optic nerve hypoplasia	ORPHA:137634	Overgrowth-macrocephaly-facial dysmorphism syndrome	subtype	MONDO:0013357	HP:0040283		TAS	ORPHA:137634
+HP:0000610	Abnormal choroid morphology	ORPHA:97685	17q11 microdeletion syndrome	subtype	MONDO:0013357	HP:0040283		TAS	ORPHA:97685
+HP:0000618	Blindness	ORPHA:97685	17q11 microdeletion syndrome	subtype	MONDO:0013357	HP:0040283		TAS	ORPHA:97685
+HP:0000708	Atypical behavior	ORPHA:97685	17q11 microdeletion syndrome	subtype	MONDO:0013357	HP:0040282		TAS	ORPHA:97685
+HP:0000729	Autistic behavior	ORPHA:137634	Overgrowth-macrocephaly-facial dysmorphism syndrome	subtype	MONDO:0013357	HP:0040283		TAS	ORPHA:137634
+HP:0000729	Autistic behavior	ORPHA:97685	17q11 microdeletion syndrome	subtype	MONDO:0013357	HP:0040283		TAS	ORPHA:97685
+HP:0000736	Short attention span	OMIM:613675	Chromosome 17q11.2 deletion syndrome, 1.4-mb	subtype	MONDO:0013357	16/22		PCS	PMID:20543202
+HP:0000736	Short attention span	ORPHA:97685	17q11 microdeletion syndrome	subtype	MONDO:0013357	HP:0040281		TAS	ORPHA:97685
+HP:0000750	Delayed speech and language development	OMIM:613675	Chromosome 17q11.2 deletion syndrome, 1.4-mb	subtype	MONDO:0013357	14/29		PCS	PMID:20543202
+HP:0000766	Abnormal sternum morphology	ORPHA:137634	Overgrowth-macrocephaly-facial dysmorphism syndrome	subtype	MONDO:0013357	HP:0040283		TAS	ORPHA:137634
+HP:0000767	Pectus excavatum	OMIM:613675	Chromosome 17q11.2 deletion syndrome, 1.4-mb	subtype	MONDO:0013357	9/29		PCS	PMID:20543202
+HP:0000767	Pectus excavatum	ORPHA:363700	Neurofibromatosis type 1 due to NF1 mutation or intragenic deletion	subtype	MONDO:0018208	HP:0040283		TAS	ORPHA:363700
+HP:0000768	Pectus carinatum	ORPHA:137634	Overgrowth-macrocephaly-facial dysmorphism syndrome	subtype	MONDO:0013357	HP:0040283		TAS	ORPHA:137634
+HP:0000822	Hypertension	ORPHA:97685	17q11 microdeletion syndrome	subtype	MONDO:0013357	HP:0040282		TAS	ORPHA:97685
+HP:0000823	Delayed puberty	ORPHA:97685	17q11 microdeletion syndrome	subtype	MONDO:0013357	HP:0040283		TAS	ORPHA:97685
+HP:0000826	Precocious puberty	ORPHA:97685	17q11 microdeletion syndrome	subtype	MONDO:0013357	HP:0040284		TAS	ORPHA:97685
+HP:0000924	Abnormality of the skeletal system	ORPHA:363700	Neurofibromatosis type 1 due to NF1 mutation or intragenic deletion	subtype	MONDO:0018208	HP:0040282		TAS	ORPHA:363700
+HP:0000925	Abnormality of the vertebral column	ORPHA:97685	17q11 microdeletion syndrome	subtype	MONDO:0013357	HP:0040283		TAS	ORPHA:97685
+HP:0000935	Thickened cortex of long bones	ORPHA:97685	17q11 microdeletion syndrome	subtype	MONDO:0013357	HP:0040283		TAS	ORPHA:97685
+HP:0000938	Osteopenia	ORPHA:97685	17q11 microdeletion syndrome	subtype	MONDO:0013357	HP:0040283		TAS	ORPHA:97685
+HP:0000939	Osteoporosis	ORPHA:97685	17q11 microdeletion syndrome	subtype	MONDO:0013357	HP:0040283		TAS	ORPHA:97685
+HP:0000957	Cafe-au-lait spot	OMIM:162210	Neurofibromatosis, familial spinal	subtype	MONDO:0008078	5/8		PCS	PMID:11704931;PMID:9529361
+HP:0000957	Cafe-au-lait spot	OMIM:613675	Chromosome 17q11.2 deletion syndrome, 1.4-mb	subtype	MONDO:0013357	27/29		PCS	PMID:20543202
+HP:0000957	Cafe-au-lait spot	ORPHA:363700	Neurofibromatosis type 1 due to NF1 mutation or intragenic deletion	subtype	MONDO:0018208	HP:0040281		TAS	ORPHA:363700
+HP:0000997	Axillary freckling	OMIM:613675	Chromosome 17q11.2 deletion syndrome, 1.4-mb	subtype	MONDO:0013357	28/29		PCS	PMID:20543202
+HP:0000997	Axillary freckling	ORPHA:363700	Neurofibromatosis type 1 due to NF1 mutation or intragenic deletion	subtype	MONDO:0018208	HP:0040282		TAS	ORPHA:363700
+HP:0001028	Hemangioma	ORPHA:363700	Neurofibromatosis type 1 due to NF1 mutation or intragenic deletion	subtype	MONDO:0018208	HP:0040284		TAS	ORPHA:363700
+HP:0001034	Hypermelanotic macule	ORPHA:97685	17q11 microdeletion syndrome	subtype	MONDO:0013357	HP:0040283		TAS	ORPHA:97685
+HP:0001067	Neurofibroma	OMIM:162210	Neurofibromatosis, familial spinal	subtype	MONDO:0008078	1/5		PCS	PMID:9529361
+HP:0001067	Neurofibroma	OMIM:613675	Chromosome 17q11.2 deletion syndrome, 1.4-mb	subtype	MONDO:0013357	25/29		PCS	PMID:20543202
+HP:0001072	Thickened skin	ORPHA:97685	17q11 microdeletion syndrome	subtype	MONDO:0013357	HP:0040282		TAS	ORPHA:97685
+HP:0001176	Large hands	OMIM:613675	Chromosome 17q11.2 deletion syndrome, 1.4-mb	subtype	MONDO:0013357	13/28		PCS	PMID:20543202
+HP:0001176	Large hands	ORPHA:363700	Neurofibromatosis type 1 due to NF1 mutation or intragenic deletion	subtype	MONDO:0018208	HP:0040282		TAS	ORPHA:363700
+HP:0001176	Large hands	ORPHA:97685	17q11 microdeletion syndrome	subtype	MONDO:0013357	HP:0040283		TAS	ORPHA:97685
+HP:0001249	Intellectual disability	OMIM:613675	Chromosome 17q11.2 deletion syndrome, 1.4-mb	subtype	MONDO:0013357	38%		TAS	OMIM:613675
+HP:0001249	Intellectual disability	ORPHA:363700	Neurofibromatosis type 1 due to NF1 mutation or intragenic deletion	subtype	MONDO:0018208	HP:0040283		TAS	ORPHA:363700
+HP:0001249	Intellectual disability	ORPHA:97685	17q11 microdeletion syndrome	subtype	MONDO:0013357	HP:0040283		TAS	ORPHA:97685
+HP:0001250	Seizure	OMIM:613675	Chromosome 17q11.2 deletion syndrome, 1.4-mb	subtype	MONDO:0013357	2/29		PCS	PMID:20543202
+HP:0001250	Seizure	ORPHA:363700	Neurofibromatosis type 1 due to NF1 mutation or intragenic deletion	subtype	MONDO:0018208	HP:0040283		TAS	ORPHA:363700
+HP:0001250	Seizure	ORPHA:97685	17q11 microdeletion syndrome	subtype	MONDO:0013357	HP:0040283		TAS	ORPHA:97685
+HP:0001252	Hypotonia	OMIM:613675	Chromosome 17q11.2 deletion syndrome, 1.4-mb	subtype	MONDO:0013357	13/29		PCS	PMID:20543202
+HP:0001252	Hypotonia	ORPHA:363700	Neurofibromatosis type 1 due to NF1 mutation or intragenic deletion	subtype	MONDO:0018208	HP:0040282		TAS	ORPHA:363700
+HP:0001256	Mild intellectual disability	ORPHA:137634	Overgrowth-macrocephaly-facial dysmorphism syndrome	subtype	MONDO:0013357	HP:0040283		TAS	ORPHA:137634
+HP:0001263	Global developmental delay	OMIM:613675	Chromosome 17q11.2 deletion syndrome, 1.4-mb	subtype	MONDO:0013357	14/29		PCS	PMID:20543202
+HP:0001263	Global developmental delay	ORPHA:363700	Neurofibromatosis type 1 due to NF1 mutation or intragenic deletion	subtype	MONDO:0018208	HP:0040283		TAS	ORPHA:363700
+HP:0001263	Global developmental delay	ORPHA:97685	17q11 microdeletion syndrome	subtype	MONDO:0013357	HP:0040283		TAS	ORPHA:97685
+HP:0001271	Polyneuropathy	ORPHA:97685	17q11 microdeletion syndrome	subtype	MONDO:0013357	HP:0040283		TAS	ORPHA:97685
+HP:0001290	Generalized hypotonia	OMIM:613675	Chromosome 17q11.2 deletion syndrome, 1.4-mb	subtype	MONDO:0013357			TAS	OMIM:613675
+HP:0001297	Stroke	ORPHA:97685	17q11 microdeletion syndrome	subtype	MONDO:0013357	HP:0040283		TAS	ORPHA:97685
+HP:0001328	Specific learning disability	OMIM:613675	Chromosome 17q11.2 deletion syndrome, 1.4-mb	subtype	MONDO:0013357	13/29		PCS	PMID:20543202
+HP:0001328	Specific learning disability	ORPHA:363700	Neurofibromatosis type 1 due to NF1 mutation or intragenic deletion	subtype	MONDO:0018208	HP:0040282		TAS	ORPHA:363700
+HP:0001328	Specific learning disability	ORPHA:97685	17q11 microdeletion syndrome	subtype	MONDO:0013357	HP:0040282		TAS	ORPHA:97685
+HP:0001382	Joint hypermobility	OMIM:613675	Chromosome 17q11.2 deletion syndrome, 1.4-mb	subtype	MONDO:0013357	21/29		PCS	PMID:20543202
+HP:0001382	Joint hypermobility	ORPHA:363700	Neurofibromatosis type 1 due to NF1 mutation or intragenic deletion	subtype	MONDO:0018208	HP:0040282		TAS	ORPHA:363700
+HP:0001480	Freckling	OMIM:162210	Neurofibromatosis, familial spinal	subtype	MONDO:0008078	0/3		PCS	PMID:11704931
+HP:0001480	Freckling	ORPHA:97685	17q11 microdeletion syndrome	subtype	MONDO:0013357	HP:0040281		TAS	ORPHA:97685
+HP:0001511	Fetal growth restriction	ORPHA:97685	17q11 microdeletion syndrome	subtype	MONDO:0013357	HP:0040283		TAS	ORPHA:97685
+HP:0001520	Large for gestational age	ORPHA:137634	Overgrowth-macrocephaly-facial dysmorphism syndrome	subtype	MONDO:0013357	HP:0040281		TAS	ORPHA:137634
+HP:0001548	Overgrowth	OMIM:613675	Chromosome 17q11.2 deletion syndrome, 1.4-mb	subtype	MONDO:0013357			TAS	OMIM:613675
+HP:0001548	Overgrowth	ORPHA:137634	Overgrowth-macrocephaly-facial dysmorphism syndrome	subtype	MONDO:0013357	HP:0040281		TAS	ORPHA:137634
+HP:0001627	Abnormal heart morphology	OMIM:613675	Chromosome 17q11.2 deletion syndrome, 1.4-mb	subtype	MONDO:0013357			TAS	OMIM:613675
+HP:0001627	Abnormal heart morphology	ORPHA:363700	Neurofibromatosis type 1 due to NF1 mutation or intragenic deletion	subtype	MONDO:0018208	HP:0040282		TAS	ORPHA:363700
+HP:0001627	Abnormal heart morphology	ORPHA:97685	17q11 microdeletion syndrome	subtype	MONDO:0013357	HP:0040282		TAS	ORPHA:97685
+HP:0001629	Ventricular septal defect	ORPHA:363700	Neurofibromatosis type 1 due to NF1 mutation or intragenic deletion	subtype	MONDO:0018208	HP:0040284		TAS	ORPHA:363700
+HP:0001631	Atrial septal defect	ORPHA:363700	Neurofibromatosis type 1 due to NF1 mutation or intragenic deletion	subtype	MONDO:0018208	HP:0040284		TAS	ORPHA:363700
+HP:0001634	Mitral valve prolapse	ORPHA:363700	Neurofibromatosis type 1 due to NF1 mutation or intragenic deletion	subtype	MONDO:0018208	HP:0040284		TAS	ORPHA:363700
+HP:0001639	Hypertrophic cardiomyopathy	ORPHA:363700	Neurofibromatosis type 1 due to NF1 mutation or intragenic deletion	subtype	MONDO:0018208	HP:0040284		TAS	ORPHA:363700
+HP:0001639	Hypertrophic cardiomyopathy	ORPHA:97685	17q11 microdeletion syndrome	subtype	MONDO:0013357	HP:0040283		TAS	ORPHA:97685
+HP:0001641	Abnormal pulmonary valve morphology	ORPHA:137634	Overgrowth-macrocephaly-facial dysmorphism syndrome	subtype	MONDO:0013357	HP:0040283		TAS	ORPHA:137634
+HP:0001642	Pulmonic stenosis	ORPHA:137634	Overgrowth-macrocephaly-facial dysmorphism syndrome	subtype	MONDO:0013357	HP:0040283		TAS	ORPHA:137634
+HP:0001642	Pulmonic stenosis	ORPHA:363700	Neurofibromatosis type 1 due to NF1 mutation or intragenic deletion	subtype	MONDO:0018208	HP:0040284		TAS	ORPHA:363700
+HP:0001642	Pulmonic stenosis	ORPHA:97685	17q11 microdeletion syndrome	subtype	MONDO:0013357	HP:0040283		TAS	ORPHA:97685
+HP:0001653	Mitral regurgitation	ORPHA:363700	Neurofibromatosis type 1 due to NF1 mutation or intragenic deletion	subtype	MONDO:0018208	HP:0040284		TAS	ORPHA:363700
+HP:0001655	Patent foramen ovale	ORPHA:363700	Neurofibromatosis type 1 due to NF1 mutation or intragenic deletion	subtype	MONDO:0018208	HP:0040284		TAS	ORPHA:363700
+HP:0001680	Coarctation of aorta	ORPHA:97685	17q11 microdeletion syndrome	subtype	MONDO:0013357	HP:0040283		TAS	ORPHA:97685
+HP:0001761	Pes cavus	OMIM:613675	Chromosome 17q11.2 deletion syndrome, 1.4-mb	subtype	MONDO:0013357	5/29		PCS	PMID:20543202
+HP:0001761	Pes cavus	ORPHA:363700	Neurofibromatosis type 1 due to NF1 mutation or intragenic deletion	subtype	MONDO:0018208	HP:0040283		TAS	ORPHA:363700
+HP:0001833	Long foot	OMIM:613675	Chromosome 17q11.2 deletion syndrome, 1.4-mb	subtype	MONDO:0013357	46%		TAS	OMIM:613675
+HP:0001833	Long foot	ORPHA:363700	Neurofibromatosis type 1 due to NF1 mutation or intragenic deletion	subtype	MONDO:0018208	HP:0040282		TAS	ORPHA:363700
+HP:0001833	Long foot	ORPHA:97685	17q11 microdeletion syndrome	subtype	MONDO:0013357	HP:0040283		TAS	ORPHA:97685
+HP:0001909	Leukemia	ORPHA:97685	17q11 microdeletion syndrome	subtype	MONDO:0013357	HP:0040284		TAS	ORPHA:97685
+HP:0001920	Renal artery stenosis	ORPHA:97685	17q11 microdeletion syndrome	subtype	MONDO:0013357	HP:0040283		TAS	ORPHA:97685
+HP:0001999	Abnormal facial shape	ORPHA:137634	Overgrowth-macrocephaly-facial dysmorphism syndrome	subtype	MONDO:0013357	HP:0040281		TAS	ORPHA:137634
+HP:0001999	Abnormal facial shape	ORPHA:363700	Neurofibromatosis type 1 due to NF1 mutation or intragenic deletion	subtype	MONDO:0018208	HP:0040282		TAS	ORPHA:363700
+HP:0001999	Abnormal facial shape	ORPHA:97685	17q11 microdeletion syndrome	subtype	MONDO:0013357	HP:0040282		TAS	ORPHA:97685
+HP:0002011	Morphological central nervous system abnormality	OMIM:613675	Chromosome 17q11.2 deletion syndrome, 1.4-mb	subtype	MONDO:0013357	5/29		PCS	PMID:20543202
+HP:0002057	Prominent glabella	ORPHA:363700	Neurofibromatosis type 1 due to NF1 mutation or intragenic deletion	subtype	MONDO:0018208	HP:0040283		TAS	ORPHA:363700
+HP:0002076	Migraine	ORPHA:97685	17q11 microdeletion syndrome	subtype	MONDO:0013357	HP:0040282		TAS	ORPHA:97685
+HP:0002079	Hypoplasia of the corpus callosum	ORPHA:363700	Neurofibromatosis type 1 due to NF1 mutation or intragenic deletion	subtype	MONDO:0018208	HP:0040283		TAS	ORPHA:363700
+HP:0002088	Abnormal lung morphology	ORPHA:97685	17q11 microdeletion syndrome	subtype	MONDO:0013357	HP:0040283		TAS	ORPHA:97685
+HP:0002092	Pulmonary arterial hypertension	ORPHA:97685	17q11 microdeletion syndrome	subtype	MONDO:0013357	HP:0040283		TAS	ORPHA:97685
+HP:0002315	Headache	ORPHA:363700	Neurofibromatosis type 1 due to NF1 mutation or intragenic deletion	subtype	MONDO:0018208	HP:0040284		TAS	ORPHA:363700
+HP:0002315	Headache	ORPHA:97685	17q11 microdeletion syndrome	subtype	MONDO:0013357	HP:0040282		TAS	ORPHA:97685
+HP:0002354	Memory impairment	ORPHA:97685	17q11 microdeletion syndrome	subtype	MONDO:0013357	HP:0040282		TAS	ORPHA:97685
+HP:0002360	Sleep disturbance	ORPHA:97685	17q11 microdeletion syndrome	subtype	MONDO:0013357	HP:0040282		TAS	ORPHA:97685
+HP:0002385	Paraparesis	OMIM:162210	Neurofibromatosis, familial spinal	subtype	MONDO:0008078	2/5		PCS	PMID:9529361
+HP:0002463	Language impairment	ORPHA:97685	17q11 microdeletion syndrome	subtype	MONDO:0013357	HP:0040282		TAS	ORPHA:97685
+HP:0002650	Scoliosis	OMIM:613675	Chromosome 17q11.2 deletion syndrome, 1.4-mb	subtype	MONDO:0013357	12/28		PCS	PMID:20543202
+HP:0002650	Scoliosis	ORPHA:363700	Neurofibromatosis type 1 due to NF1 mutation or intragenic deletion	subtype	MONDO:0018208	HP:0040282		TAS	ORPHA:363700
+HP:0002650	Scoliosis	ORPHA:97685	17q11 microdeletion syndrome	subtype	MONDO:0013357	HP:0040283		TAS	ORPHA:97685
+HP:0002666	Pheochromocytoma	ORPHA:97685	17q11 microdeletion syndrome	subtype	MONDO:0013357	HP:0040284		TAS	ORPHA:97685
+HP:0002751	Kyphoscoliosis	ORPHA:363700	Neurofibromatosis type 1 due to NF1 mutation or intragenic deletion	subtype	MONDO:0018208	HP:0040284		TAS	ORPHA:363700
+HP:0002797	Osteolysis	ORPHA:97685	17q11 microdeletion syndrome	subtype	MONDO:0013357	HP:0040283		TAS	ORPHA:97685
+HP:0002808	Kyphosis	ORPHA:97685	17q11 microdeletion syndrome	subtype	MONDO:0013357	HP:0040283		TAS	ORPHA:97685
+HP:0002857	Genu valgum	ORPHA:363700	Neurofibromatosis type 1 due to NF1 mutation or intragenic deletion	subtype	MONDO:0018208	HP:0040283		TAS	ORPHA:363700
+HP:0002859	Rhabdomyosarcoma	ORPHA:97685	17q11 microdeletion syndrome	subtype	MONDO:0013357	HP:0040284		TAS	ORPHA:97685
+HP:0002863	Myelodysplasia	ORPHA:97685	17q11 microdeletion syndrome	subtype	MONDO:0013357	HP:0040284		TAS	ORPHA:97685
+HP:0002979	Bowing of the legs	ORPHA:97685	17q11 microdeletion syndrome	subtype	MONDO:0013357	HP:0040284		TAS	ORPHA:97685
+HP:0002992	Abnormal tibia morphology	ORPHA:363700	Neurofibromatosis type 1 due to NF1 mutation or intragenic deletion	subtype	MONDO:0018208	HP:0040284		TAS	ORPHA:363700
+HP:0003001	Glomus jugular tumor	ORPHA:97685	17q11 microdeletion syndrome	subtype	MONDO:0013357	HP:0040284		TAS	ORPHA:97685
+HP:0003002	Breast carcinoma	ORPHA:97685	17q11 microdeletion syndrome	subtype	MONDO:0013357	HP:0040284		TAS	ORPHA:97685
+HP:0003165	Elevated circulating parathyroid hormone level	ORPHA:97685	17q11 microdeletion syndrome	subtype	MONDO:0013357	HP:0040283		TAS	ORPHA:97685
+HP:0003307	Hyperlordosis	ORPHA:363700	Neurofibromatosis type 1 due to NF1 mutation or intragenic deletion	subtype	MONDO:0018208	HP:0040284		TAS	ORPHA:363700
+HP:0004322	Short stature	ORPHA:363700	Neurofibromatosis type 1 due to NF1 mutation or intragenic deletion	subtype	MONDO:0018208	HP:0040283		TAS	ORPHA:363700
+HP:0004322	Short stature	ORPHA:97685	17q11 microdeletion syndrome	subtype	MONDO:0013357	HP:0040283		TAS	ORPHA:97685
+HP:0004562	Beaking of vertebral bodies T12-L3	ORPHA:97685	17q11 microdeletion syndrome	subtype	MONDO:0013357	HP:0040282		TAS	ORPHA:97685
+HP:0004944	Dilatation of the cerebral artery	ORPHA:97685	17q11 microdeletion syndrome	subtype	MONDO:0013357	HP:0040283		TAS	ORPHA:97685
+HP:0005280	Depressed nasal bridge	ORPHA:97685	17q11 microdeletion syndrome	subtype	MONDO:0013357	HP:0040284		TAS	ORPHA:97685
+HP:0005616	Accelerated skeletal maturation	ORPHA:137634	Overgrowth-macrocephaly-facial dysmorphism syndrome	subtype	MONDO:0013357	HP:0040283		TAS	ORPHA:137634
+HP:0006479	Abnormal dental pulp morphology	ORPHA:363700	Neurofibromatosis type 1 due to NF1 mutation or intragenic deletion	subtype	MONDO:0018208	HP:0040283		TAS	ORPHA:363700
+HP:0006610	Wide intermamillary distance	ORPHA:97685	17q11 microdeletion syndrome	subtype	MONDO:0013357	HP:0040284		TAS	ORPHA:97685
+HP:0006851	Symmetric spinal nerve root neurofibromas	OMIM:162210	Neurofibromatosis, familial spinal	subtype	MONDO:0008078			IEA	OMIM:162210
+HP:0007018	Attention deficit hyperactivity disorder	OMIM:613675	Chromosome 17q11.2 deletion syndrome, 1.4-mb	subtype	MONDO:0013357	8/24		PCS	PMID:20543202
+HP:0007018	Attention deficit hyperactivity disorder	ORPHA:363700	Neurofibromatosis type 1 due to NF1 mutation or intragenic deletion	subtype	MONDO:0018208	HP:0040282		TAS	ORPHA:363700
+HP:0007183	Focal T2 hyperintense basal ganglia lesion	OMIM:613675	Chromosome 17q11.2 deletion syndrome, 1.4-mb	subtype	MONDO:0013357	13/29		PCS	PMID:20543202
+HP:0007236	Recurrent subcortical infarcts	ORPHA:97685	17q11 microdeletion syndrome	subtype	MONDO:0013357	HP:0040283		TAS	ORPHA:97685
+HP:0007340	Lower limb muscle weakness	OMIM:162210	Neurofibromatosis, familial spinal	subtype	MONDO:0008078			TAS	OMIM:162210
+HP:0007359	Focal-onset seizure	ORPHA:97685	17q11 microdeletion syndrome	subtype	MONDO:0013357	HP:0040283		TAS	ORPHA:97685
+HP:0007524	Atypical neurofibromatosis	ORPHA:97685	17q11 microdeletion syndrome	subtype	MONDO:0013357	HP:0040283		TAS	ORPHA:97685
+HP:0007565	Multiple cafe-au-lait spots	ORPHA:97685	17q11 microdeletion syndrome	subtype	MONDO:0013357	HP:0040281		TAS	ORPHA:97685
+HP:0008058	Aplasia/Hypoplasia of the optic nerve	ORPHA:137634	Overgrowth-macrocephaly-facial dysmorphism syndrome	subtype	MONDO:0013357	HP:0040283		TAS	ORPHA:137634
+HP:0008678	Renal hypoplasia/aplasia	ORPHA:363700	Neurofibromatosis type 1 due to NF1 mutation or intragenic deletion	subtype	MONDO:0018208	HP:0040284		TAS	ORPHA:363700
+HP:0009088	Speech articulation difficulties	ORPHA:363700	Neurofibromatosis type 1 due to NF1 mutation or intragenic deletion	subtype	MONDO:0018208	HP:0040282		TAS	ORPHA:363700
+HP:0009732	Plexiform neurofibroma	OMIM:162210	Neurofibromatosis, familial spinal	subtype	MONDO:0008078	1/5		PCS	PMID:9529361
+HP:0009732	Plexiform neurofibroma	OMIM:613675	Chromosome 17q11.2 deletion syndrome, 1.4-mb	subtype	MONDO:0013357	22/29		PCS	PMID:20543202
+HP:0009732	Plexiform neurofibroma	ORPHA:97685	17q11 microdeletion syndrome	subtype	MONDO:0013357	HP:0040282		TAS	ORPHA:97685
+HP:0009733	Glioma	ORPHA:97685	17q11 microdeletion syndrome	subtype	MONDO:0013357	HP:0040283		TAS	ORPHA:97685
+HP:0009734	Optic nerve glioma	OMIM:613675	Chromosome 17q11.2 deletion syndrome, 1.4-mb	subtype	MONDO:0013357	5/27		PCS	PMID:20543202
+HP:0009734	Optic nerve glioma	ORPHA:363700	Neurofibromatosis type 1 due to NF1 mutation or intragenic deletion	subtype	MONDO:0018208	HP:0040283		TAS	ORPHA:363700
+HP:0009734	Optic nerve glioma	ORPHA:97685	17q11 microdeletion syndrome	subtype	MONDO:0013357	HP:0040283		TAS	ORPHA:97685
+HP:0009735	Spinal neurofibroma	OMIM:162210	Neurofibromatosis, familial spinal	subtype	MONDO:0008078	8/8		PCS	PMID:11704931;PMID:9529361
+HP:0009735	Spinal neurofibroma	OMIM:613675	Chromosome 17q11.2 deletion syndrome, 1.4-mb	subtype	MONDO:0013357	9/14		PCS	PMID:20543202
+HP:0009735	Spinal neurofibroma	ORPHA:363700	Neurofibromatosis type 1 due to NF1 mutation or intragenic deletion	subtype	MONDO:0018208	HP:0040283		TAS	ORPHA:363700
+HP:0009737	Lisch nodules	OMIM:162210	Neurofibromatosis, familial spinal	subtype	MONDO:0008078	2/5		PCS	PMID:11704931;PMID:9529361
+HP:0009737	Lisch nodules	OMIM:613675	Chromosome 17q11.2 deletion syndrome, 1.4-mb	subtype	MONDO:0013357	27/29		PCS	PMID:20543202
+HP:0009737	Lisch nodules	ORPHA:363700	Neurofibromatosis type 1 due to NF1 mutation or intragenic deletion	subtype	MONDO:0018208	HP:0040282		TAS	ORPHA:363700
+HP:0009737	Lisch nodules	ORPHA:97685	17q11 microdeletion syndrome	subtype	MONDO:0013357	HP:0040282		TAS	ORPHA:97685
+HP:0010794	Impaired visuospatial constructive cognition	ORPHA:363700	Neurofibromatosis type 1 due to NF1 mutation or intragenic deletion	subtype	MONDO:0018208	HP:0040283		TAS	ORPHA:363700
+HP:0010795	Cerebellar glioma	ORPHA:97685	17q11 microdeletion syndrome	subtype	MONDO:0013357	HP:0040283		TAS	ORPHA:97685
+HP:0010796	Brainstem glioma	ORPHA:97685	17q11 microdeletion syndrome	subtype	MONDO:0013357	HP:0040283		TAS	ORPHA:97685
+HP:0011098	Speech apraxia	ORPHA:137634	Overgrowth-macrocephaly-facial dysmorphism syndrome	subtype	MONDO:0013357	HP:0040283		TAS	ORPHA:137634
+HP:0011407	Proportionate tall stature	ORPHA:363700	Neurofibromatosis type 1 due to NF1 mutation or intragenic deletion	subtype	MONDO:0018208	HP:0040282		TAS	ORPHA:363700
+HP:0011442	Abnormal central motor function	ORPHA:97685	17q11 microdeletion syndrome	subtype	MONDO:0013357	HP:0040282		TAS	ORPHA:97685
+HP:0012062	Bone cyst	OMIM:613675	Chromosome 17q11.2 deletion syndrome, 1.4-mb	subtype	MONDO:0013357	8/16		PCS	PMID:20543202
+HP:0012062	Bone cyst	ORPHA:363700	Neurofibromatosis type 1 due to NF1 mutation or intragenic deletion	subtype	MONDO:0018208	HP:0040282		TAS	ORPHA:363700
+HP:0012210	Abnormal renal morphology	ORPHA:363700	Neurofibromatosis type 1 due to NF1 mutation or intragenic deletion	subtype	MONDO:0018208	HP:0040283		TAS	ORPHA:363700
+HP:0012471	Thick vermilion border	ORPHA:363700	Neurofibromatosis type 1 due to NF1 mutation or intragenic deletion	subtype	MONDO:0018208	HP:0040283		TAS	ORPHA:363700
+HP:0012492	Cerebral artery stenosis	ORPHA:97685	17q11 microdeletion syndrome	subtype	MONDO:0013357	HP:0040283		TAS	ORPHA:97685
+HP:0012531	Pain	ORPHA:97685	17q11 microdeletion syndrome	subtype	MONDO:0013357	HP:0040283		TAS	ORPHA:97685
+HP:0012733	Macule	ORPHA:363700	Neurofibromatosis type 1 due to NF1 mutation or intragenic deletion	subtype	MONDO:0018208	HP:0040284		TAS	ORPHA:363700
+HP:0012741	Unilateral cryptorchidism	ORPHA:137634	Overgrowth-macrocephaly-facial dysmorphism syndrome	subtype	MONDO:0013357	HP:0040283		TAS	ORPHA:137634
+HP:0012758	Neurodevelopmental delay	ORPHA:363700	Neurofibromatosis type 1 due to NF1 mutation or intragenic deletion	subtype	MONDO:0018208	HP:0040282		TAS	ORPHA:363700
+HP:0012760	Reduced social reciprocity	ORPHA:97685	17q11 microdeletion syndrome	subtype	MONDO:0013357	HP:0040281		TAS	ORPHA:97685
+HP:0020035	Lower limb dysmetria	ORPHA:363700	Neurofibromatosis type 1 due to NF1 mutation or intragenic deletion	subtype	MONDO:0018208	HP:0040284		TAS	ORPHA:363700
+HP:0025105	Nevus anemicus	ORPHA:97685	17q11 microdeletion syndrome	subtype	MONDO:0013357	HP:0040282		TAS	ORPHA:97685
+HP:0030052	Inguinal freckling	OMIM:613675	Chromosome 17q11.2 deletion syndrome, 1.4-mb	subtype	MONDO:0013357			TAS	OMIM:613675
+HP:0030052	Inguinal freckling	ORPHA:363700	Neurofibromatosis type 1 due to NF1 mutation or intragenic deletion	subtype	MONDO:0018208	HP:0040282		TAS	ORPHA:363700
+HP:0030426	Ossifying fibroma	ORPHA:363700	Neurofibromatosis type 1 due to NF1 mutation or intragenic deletion	subtype	MONDO:0018208	HP:0040284		TAS	ORPHA:363700
+HP:0030666	Retinal neovascularization	ORPHA:97685	17q11 microdeletion syndrome	subtype	MONDO:0013357	HP:0040283		TAS	ORPHA:97685
+HP:0030680	Abnormal cardiovascular system morphology	OMIM:613675	Chromosome 17q11.2 deletion syndrome, 1.4-mb	subtype	MONDO:0013357	8/28		PCS	PMID:20543202
+HP:0030680	Abnormal cardiovascular system morphology	ORPHA:137634	Overgrowth-macrocephaly-facial dysmorphism syndrome	subtype	MONDO:0013357	HP:0040283		TAS	ORPHA:137634
+HP:0030692	Brain neoplasm	ORPHA:97685	17q11 microdeletion syndrome	subtype	MONDO:0013357	HP:0040283		TAS	ORPHA:97685
+HP:0031023	Multiple mucosal neuromas	ORPHA:97685	17q11 microdeletion syndrome	subtype	MONDO:0013357	HP:0040283		TAS	ORPHA:97685
+HP:0032252	Granuloma	ORPHA:363700	Neurofibromatosis type 1 due to NF1 mutation or intragenic deletion	subtype	MONDO:0018208	HP:0040284		TAS	ORPHA:363700
+HP:0032458	Narrowing of medullary canal	ORPHA:97685	17q11 microdeletion syndrome	subtype	MONDO:0013357	HP:0040283		TAS	ORPHA:97685
+HP:0100008	Schwannoma	ORPHA:363700	Neurofibromatosis type 1 due to NF1 mutation or intragenic deletion	subtype	MONDO:0018208	HP:0040284		TAS	ORPHA:363700
+HP:0100008	Schwannoma	ORPHA:97685	17q11 microdeletion syndrome	subtype	MONDO:0013357	HP:0040283		TAS	ORPHA:97685
+HP:0100252	Diaphyseal dysplasia	ORPHA:97685	17q11 microdeletion syndrome	subtype	MONDO:0013357	HP:0040284		TAS	ORPHA:97685
+HP:0100543	Cognitive impairment	OMIM:613675	Chromosome 17q11.2 deletion syndrome, 1.4-mb	subtype	MONDO:0013357	27/29		PCS	PMID:20543202
+HP:0100585	Telangiectasia of the skin	ORPHA:97685	17q11 microdeletion syndrome	subtype	MONDO:0013357	HP:0040282		TAS	ORPHA:97685
+HP:0100697	Malignant peripheral nerve sheath tumor	OMIM:613675	Chromosome 17q11.2 deletion syndrome, 1.4-mb	subtype	MONDO:0013357	6/29		PCS	PMID:20543202
+HP:0100697	Malignant peripheral nerve sheath tumor	ORPHA:363700	Neurofibromatosis type 1 due to NF1 mutation or intragenic deletion	subtype	MONDO:0018208	HP:0040283		TAS	ORPHA:363700
+HP:0100697	Malignant peripheral nerve sheath tumor	ORPHA:97685	17q11 microdeletion syndrome	subtype	MONDO:0013357	HP:0040283		TAS	ORPHA:97685
+HP:0100698	Subcutaneous neurofibroma	OMIM:613675	Chromosome 17q11.2 deletion syndrome, 1.4-mb	subtype	MONDO:0013357	22/29		PCS	PMID:20543202
+HP:0100698	Subcutaneous neurofibroma	ORPHA:363700	Neurofibromatosis type 1 due to NF1 mutation or intragenic deletion	subtype	MONDO:0018208	HP:0040282		TAS	ORPHA:363700
+HP:0100723	Gastrointestinal stroma tumor	ORPHA:97685	17q11 microdeletion syndrome	subtype	MONDO:0013357	HP:0040284		TAS	ORPHA:97685
+HP:0100775	Dural ectasia	ORPHA:97685	17q11 microdeletion syndrome	subtype	MONDO:0013357	HP:0040284		TAS	ORPHA:97685
+HP:0100817	Renovascular hypertension	ORPHA:97685	17q11 microdeletion syndrome	subtype	MONDO:0013357	HP:0040283		TAS	ORPHA:97685
+HP:0200034	Papule	ORPHA:97685	17q11 microdeletion syndrome	subtype	MONDO:0013357	HP:0040282		TAS	ORPHA:97685
+HP:0410263	Brain imaging abnormality	ORPHA:363700	Neurofibromatosis type 1 due to NF1 mutation or intragenic deletion	subtype	MONDO:0018208	HP:0040282		TAS	ORPHA:363700
+HP:0410263	Brain imaging abnormality	ORPHA:97685	17q11 microdeletion syndrome	subtype	MONDO:0013357	HP:0040282		TAS	ORPHA:97685
+HP:0430022	Abnormality of the sphenoid sinus	ORPHA:363700	Neurofibromatosis type 1 due to NF1 mutation or intragenic deletion	subtype	MONDO:0018208	HP:0040283		TAS	ORPHA:363700
+HP:0430022	Abnormality of the sphenoid sinus	ORPHA:97685	17q11 microdeletion syndrome	subtype	MONDO:0013357	HP:0040283		TAS	ORPHA:97685
+HP:3000062	Abnormal internal carotid artery morphology	ORPHA:97685	17q11 microdeletion syndrome	subtype	MONDO:0013357	HP:0040283		TAS	ORPHA:97685

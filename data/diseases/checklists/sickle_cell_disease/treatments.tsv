@@ -1,0 +1,8 @@
+parent_molecule_chembl_id	molecule_name	max_phase_for_ind	mesh_id	mesh_heading	efo_id	ref_types	refs
+CHEMBL4297734	CRIZANLIZUMAB	4.0	MESH:D000755	Anemia, Sickle Cell	MONDO:0011382	ClinicalTrials; DailyMed; EMA	EMA:EMEA/H/C/004874
+CHEMBL70927	DEFERIPRONE	4.0	MESH:D000755	Anemia, Sickle Cell	MONDO:0011382	ClinicalTrials; DailyMed	
+CHEMBL5095474	EXAGAMGLOGENE AUTOTEMCEL	4.0	MESH:D000755	Anemia, Sickle Cell	MONDO:0011382	EMA; FDA; USAN	EMA:EMEA/H/C/005763; FDA:https://www.fda.gov/vaccines-blood-biologics/casgevy
+CHEMBL930	GLUTAMINE	4.0	MESH:D000755	Anemia, Sickle Cell	MONDO:0011382	ClinicalTrials; DailyMed	
+CHEMBL467	HYDROXYUREA	4.0	MESH:D000755	Anemia, Sickle Cell	MONDO:0011382	ClinicalTrials; DailyMed; EMA	EMA:EMEA/H/C/000689
+CHEMBL4650269	LOVOTIBEGLOGENE AUTOTEMCEL	4.0	MESH:D000755	Anemia, Sickle Cell	MONDO:0011382	FDA; USAN	FDA:https://www.fda.gov/vaccines-blood-biologics/lyfgenia
+CHEMBL4101807	VOXELOTOR	4.0	MESH:D000755	Anemia, Sickle Cell	MONDO:0011382	ClinicalTrials; DailyMed; EMA; FDA	EMA:EMEA/H/C/004869; FDA:label/2019/213137s000lbl.pdf

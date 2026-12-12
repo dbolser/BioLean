@@ -1,0 +1,53 @@
+hpo_id	hpo_label	database_id	disease_name	match_scope	mondo_id	frequency	onset	evidence	reference
+HP:0000252	Microcephaly	OMIM:261600	Phenylketonuria	exact	MONDO:0009861			IEA	OMIM:261600
+HP:0000252	Microcephaly	ORPHA:716	Phenylketonuria	exact	MONDO:0009861	HP:0040282		TAS	ORPHA:716
+HP:0000518	Cataract	OMIM:261600	Phenylketonuria	exact	MONDO:0009861			IEA	OMIM:261600
+HP:0000635	Blue irides	OMIM:261600	Phenylketonuria	exact	MONDO:0009861			IEA	OMIM:261600
+HP:0000708	Atypical behavior	ORPHA:716	Phenylketonuria	exact	MONDO:0009861	HP:0040282		TAS	ORPHA:716
+HP:0000709	Psychosis	OMIM:261600	Phenylketonuria	exact	MONDO:0009861			TAS	OMIM:261600
+HP:0000716	Depression	OMIM:261600	Phenylketonuria	exact	MONDO:0009861			TAS	OMIM:261600
+HP:0000716	Depression	ORPHA:716	Phenylketonuria	exact	MONDO:0009861	HP:0040283		TAS	ORPHA:716
+HP:0000718	Aggressive behavior	OMIM:261600	Phenylketonuria	exact	MONDO:0009861			TAS	OMIM:261600
+HP:0000722	Compulsive behaviors	OMIM:261600	Phenylketonuria	exact	MONDO:0009861			TAS	OMIM:261600
+HP:0000726	Dementia	ORPHA:716	Phenylketonuria	exact	MONDO:0009861	HP:0040283		TAS	ORPHA:716
+HP:0000736	Short attention span	ORPHA:716	Phenylketonuria	exact	MONDO:0009861	HP:0040283		TAS	ORPHA:716
+HP:0000737	Irritability	OMIM:261600	Phenylketonuria	exact	MONDO:0009861			TAS	OMIM:261600
+HP:0000739	Anxiety	OMIM:261600	Phenylketonuria	exact	MONDO:0009861			TAS	OMIM:261600
+HP:0000739	Anxiety	ORPHA:716	Phenylketonuria	exact	MONDO:0009861	HP:0040283		TAS	ORPHA:716
+HP:0000742	Self-mutilation	OMIM:261600	Phenylketonuria	exact	MONDO:0009861			TAS	OMIM:261600
+HP:0000752	Hyperactivity	OMIM:261600	Phenylketonuria	exact	MONDO:0009861			TAS	OMIM:261600
+HP:0000938	Osteopenia	ORPHA:716	Phenylketonuria	exact	MONDO:0009861	HP:0040282		TAS	ORPHA:716
+HP:0000958	Dry skin	OMIM:261600	Phenylketonuria	exact	MONDO:0009861			IEA	OMIM:261600
+HP:0000964	Eczematoid dermatitis	OMIM:261600	Phenylketonuria	exact	MONDO:0009861			IEA	OMIM:261600
+HP:0000964	Eczematoid dermatitis	ORPHA:716	Phenylketonuria	exact	MONDO:0009861	HP:0040282		TAS	ORPHA:716
+HP:0001010	Hypopigmentation of the skin	ORPHA:716	Phenylketonuria	exact	MONDO:0009861	HP:0040282		TAS	ORPHA:716
+HP:0001249	Intellectual disability	OMIM:261600	Phenylketonuria	exact	MONDO:0009861			IEA	OMIM:261600
+HP:0001250	Seizure	OMIM:261600	Phenylketonuria	exact	MONDO:0009861			IEA	OMIM:261600
+HP:0001250	Seizure	ORPHA:716	Phenylketonuria	exact	MONDO:0009861	HP:0040282		TAS	ORPHA:716
+HP:0001251	Ataxia	ORPHA:716	Phenylketonuria	exact	MONDO:0009861	HP:0040283		TAS	ORPHA:716
+HP:0001263	Global developmental delay	ORPHA:716	Phenylketonuria	exact	MONDO:0009861	HP:0040282		TAS	ORPHA:716
+HP:0001298	Encephalopathy	ORPHA:716	Phenylketonuria	exact	MONDO:0009861	HP:0040283		TAS	ORPHA:716
+HP:0001328	Specific learning disability	ORPHA:716	Phenylketonuria	exact	MONDO:0009861	HP:0040282		TAS	ORPHA:716
+HP:0001337	Tremor	ORPHA:716	Phenylketonuria	exact	MONDO:0009861	HP:0040283		TAS	ORPHA:716
+HP:0001347	Hyperreflexia	OMIM:261600	Phenylketonuria	exact	MONDO:0009861			IEA	OMIM:261600
+HP:0001510	Growth delay	ORPHA:716	Phenylketonuria	exact	MONDO:0009861	HP:0040282		TAS	ORPHA:716
+HP:0002061	Lower limb spasticity	ORPHA:716	Phenylketonuria	exact	MONDO:0009861	HP:0040283		TAS	ORPHA:716
+HP:0002286	Fair hair	OMIM:261600	Phenylketonuria	exact	MONDO:0009861			IEA	OMIM:261600
+HP:0002353	EEG abnormality	ORPHA:716	Phenylketonuria	exact	MONDO:0009861	HP:0040282		TAS	ORPHA:716
+HP:0002500	Abnormal cerebral white matter morphology	ORPHA:716	Phenylketonuria	exact	MONDO:0009861	HP:0040282		TAS	ORPHA:716
+HP:0002514	Cerebral calcification	OMIM:261600	Phenylketonuria	exact	MONDO:0009861			IEA	OMIM:261600
+HP:0004920	Phenylpyruvic acidemia	OMIM:261600	Phenylketonuria	exact	MONDO:0009861			IEA	OMIM:261600
+HP:0004923	Hyperphenylalaninemia	OMIM:261600	Phenylketonuria	exact	MONDO:0009861			PCS	OMIM:261600
+HP:0004923	Hyperphenylalaninemia	ORPHA:716	Phenylketonuria	exact	MONDO:0009861	HP:0040282		TAS	ORPHA:716
+HP:0005982	Reduced phenylalanine hydroxylase level	OMIM:261600	Phenylketonuria	exact	MONDO:0009861			PCS	OMIM:261600
+HP:0007018	Attention deficit hyperactivity disorder	OMIM:261600	Phenylketonuria	exact	MONDO:0009861			TAS	OMIM:261600
+HP:0007513	Generalized hypopigmentation	OMIM:261600	Phenylketonuria	exact	MONDO:0009861			IEA	OMIM:261600
+HP:0010864	Severe intellectual disability	ORPHA:716	Phenylketonuria	exact	MONDO:0009861	HP:0040282		TAS	ORPHA:716
+HP:0030680	Abnormal cardiovascular system morphology	ORPHA:716	Phenylketonuria	exact	MONDO:0009861	HP:0040283		TAS	ORPHA:716
+HP:0032351	Phenylalaninuria	ORPHA:716	Phenylketonuria	exact	MONDO:0009861	HP:0040281		TAS	ORPHA:716
+HP:0034458	Elevated urinary phenylpyruvic acid level	OMIM:261600	Phenylketonuria	exact	MONDO:0009861			TAS	OMIM:261600
+HP:0100324	Scleroderma	OMIM:261600	Phenylketonuria	exact	MONDO:0009861			TAS	OMIM:261600
+HP:0100704	Cerebral visual impairment	ORPHA:716	Phenylketonuria	exact	MONDO:0009861	HP:0040283		TAS	ORPHA:716
+HP:0410021	Musty odor	ORPHA:716	Phenylketonuria	exact	MONDO:0009861	HP:0040282		TAS	ORPHA:716
+HP:0410066	Increased level of hippuric acid in urine	OMIM:261600	Phenylketonuria	exact	MONDO:0009861	20/20		PCS	PMID:22626821;PMID:19551947
+HP:6000281	Elevated urinary gamma-glutamylphenylalanine level	OMIM:261600	Phenylketonuria	exact	MONDO:0009861	12/12	HP:0003577	PCS	PMID:466810

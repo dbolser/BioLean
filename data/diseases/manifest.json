@@ -441,6 +441,739 @@
         "dismech_match": "subtype",
         "note": "DisMech has no exact file for MONDO:0005575; imported closest DisMech subtype Colon_Adenocarcinoma.yaml (MONDO:0002271)."
       }
+    },
+    "chronic_granulomatous_disease": {
+      "name": "chronic granulomatous disease",
+      "mondo_id": "MONDO:0018305",
+      "symptoms": {
+        "path": "data/diseases/checklists/chronic_granulomatous_disease/symptoms.tsv",
+        "status": "imported",
+        "row_count": 172,
+        "unique_item_count": 84,
+        "source": "hpo"
+      },
+      "genes": {
+        "path": "data/diseases/checklists/chronic_granulomatous_disease/genes.tsv",
+        "status": "imported",
+        "row_count": 6,
+        "unique_item_count": 6,
+        "source": "gencc+clingen"
+      },
+      "treatments": {
+        "path": "data/diseases/checklists/chronic_granulomatous_disease/treatments.tsv",
+        "status": "imported",
+        "row_count": 1,
+        "unique_item_count": 1,
+        "source": "chembl"
+      },
+      "steps": {
+        "path": "data/diseases/checklists/chronic_granulomatous_disease/steps.tsv",
+        "status": "imported",
+        "row_count": 8,
+        "unique_item_count": 8,
+        "source": "dismech",
+        "dismech_file": "Chronic_Granulomatous_Disease.yaml",
+        "dismech_match": "exact"
+      }
+    },
+    "atypical_hemolytic_uremic_syndrome": {
+      "name": "atypical hemolytic-uremic syndrome",
+      "mondo_id": "MONDO:0016244",
+      "symptoms": {
+        "path": "data/diseases/checklists/atypical_hemolytic_uremic_syndrome/symptoms.tsv",
+        "status": "imported",
+        "row_count": 73,
+        "unique_item_count": 21,
+        "source": "hpo"
+      },
+      "genes": {
+        "path": "data/diseases/checklists/atypical_hemolytic_uremic_syndrome/genes.tsv",
+        "status": "imported",
+        "row_count": 9,
+        "unique_item_count": 7,
+        "source": "gencc+clingen"
+      },
+      "treatments": {
+        "path": "data/diseases/checklists/atypical_hemolytic_uremic_syndrome/treatments.tsv",
+        "status": "imported",
+        "row_count": 1,
+        "unique_item_count": 1,
+        "source": "chembl"
+      },
+      "steps": {
+        "path": "data/diseases/checklists/atypical_hemolytic_uremic_syndrome/steps.tsv",
+        "status": "imported",
+        "row_count": 8,
+        "unique_item_count": 8,
+        "source": "dismech",
+        "dismech_file": "Atypical_Hemolytic_Uremic_Syndrome.yaml",
+        "dismech_match": "exact"
+      }
+    },
+    "cholera": {
+      "name": "Cholera",
+      "mondo_id": "MONDO:0015766",
+      "symptoms": {
+        "path": "data/diseases/checklists/cholera/symptoms.tsv",
+        "status": "imported",
+        "row_count": 33,
+        "unique_item_count": 33,
+        "source": "hpo"
+      },
+      "genes": {
+        "path": "data/diseases/checklists/cholera/genes.tsv",
+        "status": "no_good_import",
+        "row_count": 0,
+        "unique_item_count": 0,
+        "source": "opentargets",
+        "opentargets_id": "MONDO_0015766",
+        "note": "No Definitive or Strong Mendelian gene-disease validity records in GenCC or ClinGen for MONDO:0015766 or its MONDO descendants, and Open Targets 26.09 has no disease MONDO_0015766."
+      },
+      "treatments": {
+        "path": "data/diseases/checklists/cholera/treatments.tsv",
+        "status": "imported",
+        "row_count": 4,
+        "unique_item_count": 4,
+        "source": "chembl"
+      },
+      "steps": {
+        "path": "data/diseases/checklists/cholera/steps.tsv",
+        "status": "imported",
+        "row_count": 9,
+        "unique_item_count": 9,
+        "source": "dismech",
+        "dismech_file": "Cholera.yaml",
+        "dismech_match": "exact"
+      }
+    },
+    "hiv_infectious_disease": {
+      "name": "HIV infectious disease",
+      "mondo_id": "MONDO:0005109",
+      "symptoms": {
+        "path": "data/diseases/checklists/hiv_infectious_disease/symptoms.tsv",
+        "status": "imported",
+        "row_count": 8,
+        "unique_item_count": 8,
+        "source": "hpo"
+      },
+      "genes": {
+        "path": "data/diseases/checklists/hiv_infectious_disease/genes.tsv",
+        "status": "no_good_import",
+        "row_count": 0,
+        "unique_item_count": 0,
+        "source": "opentargets",
+        "opentargets_id": "MONDO_0005109",
+        "note": "No Definitive or Strong Mendelian gene-disease validity records in GenCC or ClinGen for MONDO:0005109 or its MONDO descendants, so genes are Open Targets 26.09 targets of MONDO_0005109 (HIV infectious disease, indirect evidence included) with genetic_association score >= 0.7. Open Targets has no target at or above the cut either."
+      },
+      "treatments": {
+        "path": "data/diseases/checklists/hiv_infectious_disease/treatments.tsv",
+        "status": "imported",
+        "row_count": 41,
+        "unique_item_count": 41,
+        "source": "chembl"
+      },
+      "steps": {
+        "path": "data/diseases/checklists/hiv_infectious_disease/steps.tsv",
+        "status": "imported",
+        "row_count": 10,
+        "unique_item_count": 10,
+        "source": "dismech",
+        "dismech_file": "Acquired_Immunodeficiency_Syndrome.yaml",
+        "dismech_match": "subtype",
+        "note": "DisMech has no exact file for MONDO:0005109; imported closest DisMech subtype Acquired_Immunodeficiency_Syndrome.yaml (MONDO:0012268)."
+      }
+    },
+    "malaria": {
+      "name": "Malaria",
+      "mondo_id": "MONDO:0005136",
+      "symptoms": {
+        "path": "data/diseases/checklists/malaria/symptoms.tsv",
+        "status": "imported",
+        "row_count": 16,
+        "unique_item_count": 16,
+        "source": "hpo"
+      },
+      "genes": {
+        "path": "data/diseases/checklists/malaria/genes.tsv",
+        "status": "imported",
+        "row_count": 1,
+        "unique_item_count": 1,
+        "source": "opentargets",
+        "opentargets_id": "MONDO_0005136",
+        "note": "No Definitive or Strong Mendelian gene-disease validity records in GenCC or ClinGen for MONDO:0005136 or its MONDO descendants, so genes are Open Targets 26.09 targets of MONDO_0005136 (malaria, indirect evidence included) with genetic_association score >= 0.7."
+      },
+      "treatments": {
+        "path": "data/diseases/checklists/malaria/treatments.tsv",
+        "status": "imported",
+        "row_count": 20,
+        "unique_item_count": 20,
+        "source": "chembl"
+      },
+      "steps": {
+        "path": "data/diseases/checklists/malaria/steps.tsv",
+        "status": "imported",
+        "row_count": 14,
+        "unique_item_count": 14,
+        "source": "dismech",
+        "dismech_file": "Malaria.yaml",
+        "dismech_match": "exact"
+      }
+    },
+    "cystic_fibrosis": {
+      "name": "Cystic fibrosis",
+      "mondo_id": "MONDO:0009061",
+      "symptoms": {
+        "path": "data/diseases/checklists/cystic_fibrosis/symptoms.tsv",
+        "status": "imported",
+        "row_count": 84,
+        "unique_item_count": 69,
+        "source": "hpo"
+      },
+      "genes": {
+        "path": "data/diseases/checklists/cystic_fibrosis/genes.tsv",
+        "status": "imported",
+        "row_count": 1,
+        "unique_item_count": 1,
+        "source": "gencc+clingen"
+      },
+      "treatments": {
+        "path": "data/diseases/checklists/cystic_fibrosis/treatments.tsv",
+        "status": "imported",
+        "row_count": 12,
+        "unique_item_count": 12,
+        "source": "chembl"
+      },
+      "steps": {
+        "path": "data/diseases/checklists/cystic_fibrosis/steps.tsv",
+        "status": "imported",
+        "row_count": 29,
+        "unique_item_count": 29,
+        "source": "dismech",
+        "dismech_file": "Cystic_Fibrosis.yaml",
+        "dismech_match": "exact"
+      }
+    },
+    "sickle_cell_disease": {
+      "name": "Sickle cell disease",
+      "mondo_id": "MONDO:0011382",
+      "symptoms": {
+        "path": "data/diseases/checklists/sickle_cell_disease/symptoms.tsv",
+        "status": "imported",
+        "row_count": 56,
+        "unique_item_count": 48,
+        "source": "hpo"
+      },
+      "genes": {
+        "path": "data/diseases/checklists/sickle_cell_disease/genes.tsv",
+        "status": "imported",
+        "row_count": 1,
+        "unique_item_count": 1,
+        "source": "gencc+clingen"
+      },
+      "treatments": {
+        "path": "data/diseases/checklists/sickle_cell_disease/treatments.tsv",
+        "status": "imported",
+        "row_count": 7,
+        "unique_item_count": 7,
+        "source": "chembl"
+      },
+      "steps": {
+        "path": "data/diseases/checklists/sickle_cell_disease/steps.tsv",
+        "status": "imported",
+        "row_count": 7,
+        "unique_item_count": 7,
+        "source": "dismech",
+        "dismech_file": "Sickle_Cell_Disease.yaml",
+        "dismech_match": "exact"
+      }
+    },
+    "hemophilia_a": {
+      "name": "Hemophilia A",
+      "mondo_id": "MONDO:0010602",
+      "symptoms": {
+        "path": "data/diseases/checklists/hemophilia_a/symptoms.tsv",
+        "status": "imported",
+        "row_count": 94,
+        "unique_item_count": 50,
+        "source": "hpo"
+      },
+      "genes": {
+        "path": "data/diseases/checklists/hemophilia_a/genes.tsv",
+        "status": "imported",
+        "row_count": 1,
+        "unique_item_count": 1,
+        "source": "gencc+clingen"
+      },
+      "treatments": {
+        "path": "data/diseases/checklists/hemophilia_a/treatments.tsv",
+        "status": "imported",
+        "row_count": 19,
+        "unique_item_count": 19,
+        "source": "chembl"
+      },
+      "steps": {
+        "path": "data/diseases/checklists/hemophilia_a/steps.tsv",
+        "status": "imported",
+        "row_count": 6,
+        "unique_item_count": 6,
+        "source": "dismech",
+        "dismech_file": "Hemophilia_A.yaml",
+        "dismech_match": "exact"
+      }
+    },
+    "phenylketonuria": {
+      "name": "Phenylketonuria",
+      "mondo_id": "MONDO:0009861",
+      "symptoms": {
+        "path": "data/diseases/checklists/phenylketonuria/symptoms.tsv",
+        "status": "imported",
+        "row_count": 52,
+        "unique_item_count": 46,
+        "source": "hpo"
+      },
+      "genes": {
+        "path": "data/diseases/checklists/phenylketonuria/genes.tsv",
+        "status": "imported",
+        "row_count": 2,
+        "unique_item_count": 1,
+        "source": "gencc+clingen"
+      },
+      "treatments": {
+        "path": "data/diseases/checklists/phenylketonuria/treatments.tsv",
+        "status": "imported",
+        "row_count": 2,
+        "unique_item_count": 2,
+        "source": "chembl"
+      },
+      "steps": {
+        "path": "data/diseases/checklists/phenylketonuria/steps.tsv",
+        "status": "imported",
+        "row_count": 17,
+        "unique_item_count": 17,
+        "source": "dismech",
+        "dismech_file": "Phenylketonuria.yaml",
+        "dismech_match": "exact"
+      }
+    },
+    "huntington_disease": {
+      "name": "Huntington disease",
+      "mondo_id": "MONDO:0007739",
+      "symptoms": {
+        "path": "data/diseases/checklists/huntington_disease/symptoms.tsv",
+        "status": "imported",
+        "row_count": 89,
+        "unique_item_count": 68,
+        "source": "hpo"
+      },
+      "genes": {
+        "path": "data/diseases/checklists/huntington_disease/genes.tsv",
+        "status": "imported",
+        "row_count": 1,
+        "unique_item_count": 1,
+        "source": "gencc+clingen"
+      },
+      "treatments": {
+        "path": "data/diseases/checklists/huntington_disease/treatments.tsv",
+        "status": "imported",
+        "row_count": 1,
+        "unique_item_count": 1,
+        "source": "chembl"
+      },
+      "steps": {
+        "path": "data/diseases/checklists/huntington_disease/steps.tsv",
+        "status": "imported",
+        "row_count": 21,
+        "unique_item_count": 21,
+        "source": "dismech",
+        "dismech_file": "Huntington_Disease.yaml",
+        "dismech_match": "exact"
+      }
+    },
+    "pulmonary_fibrosis": {
+      "name": "Pulmonary fibrosis",
+      "mondo_id": "MONDO:0002771",
+      "symptoms": {
+        "path": "data/diseases/checklists/pulmonary_fibrosis/symptoms.tsv",
+        "status": "imported",
+        "row_count": 96,
+        "unique_item_count": 49,
+        "source": "hpo"
+      },
+      "genes": {
+        "path": "data/diseases/checklists/pulmonary_fibrosis/genes.tsv",
+        "status": "imported",
+        "row_count": 7,
+        "unique_item_count": 7,
+        "source": "gencc+clingen"
+      },
+      "treatments": {
+        "path": "data/diseases/checklists/pulmonary_fibrosis/treatments.tsv",
+        "status": "imported",
+        "row_count": 1,
+        "unique_item_count": 1,
+        "source": "chembl"
+      },
+      "steps": {
+        "path": "data/diseases/checklists/pulmonary_fibrosis/steps.tsv",
+        "status": "no_good_import",
+        "row_count": 0,
+        "unique_item_count": 0,
+        "source": "dismech",
+        "note": "DisMech (commit 6785e66) has no file named for MONDO:0002771, and no subtype's file is named for it in SMALL_DISMECH_SUBTYPES (scripts/diseases/build_disease_data.py)."
+      }
+    },
+    "pulmonary_emphysema": {
+      "name": "Pulmonary emphysema",
+      "mondo_id": "MONDO:0004849",
+      "symptoms": {
+        "path": "data/diseases/checklists/pulmonary_emphysema/symptoms.tsv",
+        "status": "imported",
+        "row_count": 18,
+        "unique_item_count": 16,
+        "source": "hpo"
+      },
+      "genes": {
+        "path": "data/diseases/checklists/pulmonary_emphysema/genes.tsv",
+        "status": "imported",
+        "row_count": 1,
+        "unique_item_count": 1,
+        "source": "opentargets",
+        "opentargets_id": "MONDO_0004849",
+        "note": "No Definitive or Strong Mendelian gene-disease validity records in GenCC or ClinGen for MONDO:0004849 or its MONDO descendants, so genes are Open Targets 26.09 targets of MONDO_0004849 (pulmonary emphysema, indirect evidence included) with genetic_association score >= 0.7."
+      },
+      "treatments": {
+        "path": "data/diseases/checklists/pulmonary_emphysema/treatments.tsv",
+        "status": "imported",
+        "row_count": 12,
+        "unique_item_count": 12,
+        "source": "chembl"
+      },
+      "steps": {
+        "path": "data/diseases/checklists/pulmonary_emphysema/steps.tsv",
+        "status": "no_good_import",
+        "row_count": 0,
+        "unique_item_count": 0,
+        "source": "dismech",
+        "note": "DisMech (commit 6785e66) has no file named for MONDO:0004849, and no subtype's file is named for it in SMALL_DISMECH_SUBTYPES (scripts/diseases/build_disease_data.py)."
+      }
+    },
+    "copd": {
+      "name": "Chronic obstructive pulmonary disease",
+      "mondo_id": "MONDO:0005002",
+      "symptoms": {
+        "path": "data/diseases/checklists/copd/symptoms.tsv",
+        "status": "imported",
+        "row_count": 57,
+        "unique_item_count": 40,
+        "source": "hpo"
+      },
+      "genes": {
+        "path": "data/diseases/checklists/copd/genes.tsv",
+        "status": "imported",
+        "row_count": 29,
+        "unique_item_count": 29,
+        "source": "opentargets",
+        "opentargets_id": "MONDO_0005002",
+        "note": "No Definitive or Strong Mendelian gene-disease validity records in GenCC or ClinGen for MONDO:0005002 or its MONDO descendants, so genes are Open Targets 26.09 targets of MONDO_0005002 (chronic obstructive pulmonary disease, indirect evidence included) with genetic_association score >= 0.7."
+      },
+      "treatments": {
+        "path": "data/diseases/checklists/copd/treatments.tsv",
+        "status": "imported",
+        "row_count": 20,
+        "unique_item_count": 20,
+        "source": "chembl"
+      },
+      "steps": {
+        "path": "data/diseases/checklists/copd/steps.tsv",
+        "status": "imported",
+        "row_count": 16,
+        "unique_item_count": 16,
+        "source": "dismech",
+        "dismech_file": "Chronic_Obstructive_Pulmonary_Disease.yaml",
+        "dismech_match": "exact"
+      }
+    },
+    "atherosclerosis": {
+      "name": "Atherosclerosis",
+      "mondo_id": "MONDO:0005311",
+      "symptoms": {
+        "path": "data/diseases/checklists/atherosclerosis/symptoms.tsv",
+        "status": "no_good_import",
+        "row_count": 0,
+        "unique_item_count": 0,
+        "source": "hpo",
+        "note": "No phenotype-aspect rows in HPO phenotype.hpoa (2026-12-09) for MONDO:0005311 or its MONDO descendants; HPO annotates OMIM/ORPHA/DECIPHER rare/Mendelian diseases rather than common complex or infectious diseases. No DisMech file to fall back on."
+      },
+      "genes": {
+        "path": "data/diseases/checklists/atherosclerosis/genes.tsv",
+        "status": "imported",
+        "row_count": 59,
+        "unique_item_count": 59,
+        "source": "opentargets",
+        "opentargets_id": "MONDO_0005311",
+        "note": "No Definitive or Strong Mendelian gene-disease validity records in GenCC or ClinGen for MONDO:0005311 or its MONDO descendants, so genes are Open Targets 26.09 targets of MONDO_0005311 (atherosclerosis, indirect evidence included) with genetic_association score >= 0.7."
+      },
+      "treatments": {
+        "path": "data/diseases/checklists/atherosclerosis/treatments.tsv",
+        "status": "imported",
+        "row_count": 7,
+        "unique_item_count": 7,
+        "source": "chembl"
+      },
+      "steps": {
+        "path": "data/diseases/checklists/atherosclerosis/steps.tsv",
+        "status": "no_good_import",
+        "row_count": 0,
+        "unique_item_count": 0,
+        "source": "dismech",
+        "note": "DisMech (commit 6785e66) has no file named for MONDO:0005311, and no subtype's file is named for it in SMALL_DISMECH_SUBTYPES (scripts/diseases/build_disease_data.py)."
+      }
+    },
+    "duchenne_muscular_dystrophy": {
+      "name": "Duchenne muscular dystrophy",
+      "mondo_id": "MONDO:0010679",
+      "symptoms": {
+        "path": "data/diseases/checklists/duchenne_muscular_dystrophy/symptoms.tsv",
+        "status": "imported",
+        "row_count": 45,
+        "unique_item_count": 39,
+        "source": "hpo"
+      },
+      "genes": {
+        "path": "data/diseases/checklists/duchenne_muscular_dystrophy/genes.tsv",
+        "status": "imported",
+        "row_count": 1,
+        "unique_item_count": 1,
+        "source": "gencc+clingen"
+      },
+      "treatments": {
+        "path": "data/diseases/checklists/duchenne_muscular_dystrophy/treatments.tsv",
+        "status": "imported",
+        "row_count": 9,
+        "unique_item_count": 9,
+        "source": "chembl"
+      },
+      "steps": {
+        "path": "data/diseases/checklists/duchenne_muscular_dystrophy/steps.tsv",
+        "status": "imported",
+        "row_count": 19,
+        "unique_item_count": 19,
+        "source": "dismech",
+        "dismech_file": "Duchenne_Muscular_Dystrophy.yaml",
+        "dismech_match": "exact"
+      }
+    },
+    "influenza": {
+      "name": "Influenza",
+      "mondo_id": "MONDO:0005812",
+      "symptoms": {
+        "path": "data/diseases/checklists/influenza/symptoms.tsv",
+        "status": "imported",
+        "row_count": 40,
+        "unique_item_count": 40,
+        "source": "hpo"
+      },
+      "genes": {
+        "path": "data/diseases/checklists/influenza/genes.tsv",
+        "status": "no_good_import",
+        "row_count": 0,
+        "unique_item_count": 0,
+        "source": "opentargets",
+        "opentargets_id": "MONDO_0005812",
+        "note": "No Definitive or Strong Mendelian gene-disease validity records in GenCC or ClinGen for MONDO:0005812 or its MONDO descendants, and Open Targets 26.09 has no disease MONDO_0005812."
+      },
+      "treatments": {
+        "path": "data/diseases/checklists/influenza/treatments.tsv",
+        "status": "imported",
+        "row_count": 20,
+        "unique_item_count": 20,
+        "source": "chembl"
+      },
+      "steps": {
+        "path": "data/diseases/checklists/influenza/steps.tsv",
+        "status": "imported",
+        "row_count": 7,
+        "unique_item_count": 7,
+        "source": "dismech",
+        "dismech_file": "Influenza.yaml",
+        "dismech_match": "exact"
+      }
+    },
+    "measles": {
+      "name": "Measles",
+      "mondo_id": "MONDO:0004619",
+      "symptoms": {
+        "path": "data/diseases/checklists/measles/symptoms.tsv",
+        "status": "imported",
+        "row_count": 9,
+        "unique_item_count": 9,
+        "source": "dismech",
+        "note": "HPO phenotype.hpoa (2026-12-09) has no rows for MONDO:0004619 or its MONDO descendants, so symptoms are the HPO-coded phenotypes of DisMech Measles.yaml."
+      },
+      "genes": {
+        "path": "data/diseases/checklists/measles/genes.tsv",
+        "status": "no_good_import",
+        "row_count": 0,
+        "unique_item_count": 0,
+        "source": "opentargets",
+        "opentargets_id": "MONDO_0004619",
+        "note": "No Definitive or Strong Mendelian gene-disease validity records in GenCC or ClinGen for MONDO:0004619 or its MONDO descendants, so genes are Open Targets 26.09 targets of MONDO_0004619 (measles, indirect evidence included) with genetic_association score >= 0.7. Open Targets has no target at or above the cut either."
+      },
+      "treatments": {
+        "path": "data/diseases/checklists/measles/treatments.tsv",
+        "status": "imported",
+        "row_count": 1,
+        "unique_item_count": 1,
+        "source": "chembl"
+      },
+      "steps": {
+        "path": "data/diseases/checklists/measles/steps.tsv",
+        "status": "imported",
+        "row_count": 6,
+        "unique_item_count": 6,
+        "source": "dismech",
+        "dismech_file": "Measles.yaml",
+        "dismech_match": "exact"
+      }
+    },
+    "poliomyelitis": {
+      "name": "Poliomyelitis",
+      "mondo_id": "MONDO:0017373",
+      "symptoms": {
+        "path": "data/diseases/checklists/poliomyelitis/symptoms.tsv",
+        "status": "imported",
+        "row_count": 70,
+        "unique_item_count": 62,
+        "source": "hpo"
+      },
+      "genes": {
+        "path": "data/diseases/checklists/poliomyelitis/genes.tsv",
+        "status": "no_good_import",
+        "row_count": 0,
+        "unique_item_count": 0,
+        "source": "opentargets",
+        "opentargets_id": "MONDO_0017373",
+        "note": "No Definitive or Strong Mendelian gene-disease validity records in GenCC or ClinGen for MONDO:0017373 or its MONDO descendants, so genes are Open Targets 26.09 targets of MONDO_0017373 (poliomyelitis, indirect evidence included) with genetic_association score >= 0.7. Open Targets has no target at or above the cut either."
+      },
+      "treatments": {
+        "path": "data/diseases/checklists/poliomyelitis/treatments.tsv",
+        "status": "imported",
+        "row_count": 2,
+        "unique_item_count": 2,
+        "source": "chembl"
+      },
+      "steps": {
+        "path": "data/diseases/checklists/poliomyelitis/steps.tsv",
+        "status": "imported",
+        "row_count": 6,
+        "unique_item_count": 6,
+        "source": "dismech",
+        "dismech_file": "Paralytic_Poliomyelitis.yaml",
+        "dismech_match": "subtype",
+        "note": "DisMech has no exact file for MONDO:0017373; imported closest DisMech subtype Paralytic_Poliomyelitis.yaml (MONDO:0000341)."
+      }
+    },
+    "smith_magenis_syndrome": {
+      "name": "Smith-Magenis syndrome",
+      "mondo_id": "MONDO:0008434",
+      "symptoms": {
+        "path": "data/diseases/checklists/smith_magenis_syndrome/symptoms.tsv",
+        "status": "imported",
+        "row_count": 184,
+        "unique_item_count": 131,
+        "source": "hpo"
+      },
+      "genes": {
+        "path": "data/diseases/checklists/smith_magenis_syndrome/genes.tsv",
+        "status": "imported",
+        "row_count": 1,
+        "unique_item_count": 1,
+        "source": "gencc+clingen"
+      },
+      "treatments": {
+        "path": "data/diseases/checklists/smith_magenis_syndrome/treatments.tsv",
+        "status": "imported",
+        "row_count": 1,
+        "unique_item_count": 1,
+        "source": "chembl"
+      },
+      "steps": {
+        "path": "data/diseases/checklists/smith_magenis_syndrome/steps.tsv",
+        "status": "imported",
+        "row_count": 5,
+        "unique_item_count": 5,
+        "source": "dismech",
+        "dismech_file": "Smith-Magenis_Syndrome.yaml",
+        "dismech_match": "exact"
+      }
+    },
+    "neurofibromatosis_type_1": {
+      "name": "neurofibromatosis type 1",
+      "mondo_id": "MONDO:0018975",
+      "symptoms": {
+        "path": "data/diseases/checklists/neurofibromatosis_type_1/symptoms.tsv",
+        "status": "imported",
+        "row_count": 386,
+        "unique_item_count": 230,
+        "source": "hpo"
+      },
+      "genes": {
+        "path": "data/diseases/checklists/neurofibromatosis_type_1/genes.tsv",
+        "status": "imported",
+        "row_count": 1,
+        "unique_item_count": 1,
+        "source": "gencc+clingen"
+      },
+      "treatments": {
+        "path": "data/diseases/checklists/neurofibromatosis_type_1/treatments.tsv",
+        "status": "imported",
+        "row_count": 1,
+        "unique_item_count": 1,
+        "source": "chembl"
+      },
+      "steps": {
+        "path": "data/diseases/checklists/neurofibromatosis_type_1/steps.tsv",
+        "status": "imported",
+        "row_count": 12,
+        "unique_item_count": 12,
+        "source": "dismech",
+        "dismech_file": "Neurofibromatosis_Type_1.yaml",
+        "dismech_match": "exact"
+      }
+    },
+    "cerebrotendinous_xanthomatosis": {
+      "name": "cerebrotendinous xanthomatosis",
+      "mondo_id": "MONDO:0008948",
+      "symptoms": {
+        "path": "data/diseases/checklists/cerebrotendinous_xanthomatosis/symptoms.tsv",
+        "status": "imported",
+        "row_count": 128,
+        "unique_item_count": 113,
+        "source": "hpo"
+      },
+      "genes": {
+        "path": "data/diseases/checklists/cerebrotendinous_xanthomatosis/genes.tsv",
+        "status": "imported",
+        "row_count": 1,
+        "unique_item_count": 1,
+        "source": "gencc+clingen"
+      },
+      "treatments": {
+        "path": "data/diseases/checklists/cerebrotendinous_xanthomatosis/treatments.tsv",
+        "status": "imported",
+        "row_count": 1,
+        "unique_item_count": 1,
+        "source": "chembl"
+      },
+      "steps": {
+        "path": "data/diseases/checklists/cerebrotendinous_xanthomatosis/steps.tsv",
+        "status": "imported",
+        "row_count": 11,
+        "unique_item_count": 11,
+        "source": "dismech",
+        "dismech_file": "Cerebrotendinous_Xanthomatosis.yaml",
+        "dismech_match": "exact"
+      }
     }
   }
 }

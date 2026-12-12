@@ -1,0 +1,2 @@
+gene_symbol	hgnc_id	mondo_id	disease_title	match_scope	classification	moi	sources	submitters	score
+DMD	HGNC:2928	MONDO:0010679	Duchenne muscular dystrophy	exact	Definitive	X-linked; X-linked recessive	GenCC	Ambry Genetics; G2P; Labcorp Genetics (formerly Invitae); Natera	

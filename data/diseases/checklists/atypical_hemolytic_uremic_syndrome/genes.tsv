@@ -1,0 +1,10 @@
+gene_symbol	hgnc_id	mondo_id	disease_title	match_scope	classification	moi	sources	submitters	score
+CD46	HGNC:6953	MONDO:0016244	atypical hemolytic-uremic syndrome	exact	Definitive	SD; Semidominant	ClinGen; GenCC	ClinGen; Complement-Mediated Kidney Diseases Gene Curation Expert Panel	
+CFH	HGNC:4883	MONDO:0016244	atypical hemolytic-uremic syndrome	exact	Definitive	SD; Semidominant	ClinGen; GenCC	ClinGen; Complement-Mediated Kidney Diseases Gene Curation Expert Panel	
+CFI	HGNC:5394	MONDO:0016244	atypical hemolytic-uremic syndrome	exact	Definitive	AD; Autosomal dominant	ClinGen; GenCC	ClinGen; Complement-Mediated Kidney Diseases Gene Curation Expert Panel	
+C3	HGNC:1318	MONDO:0013043	atypical hemolytic-uremic syndrome with C3 anomaly	subtype	Definitive	AD; Autosomal dominant	ClinGen; GenCC	ClinGen; Complement-Mediated Kidney Diseases Gene Curation Expert Panel; Labcorp Genetics (formerly Invitae)	
+CD46	HGNC:6953	MONDO:0013040	atypical hemolytic-uremic syndrome with MCP/CD46 anomaly	subtype	Definitive	Autosomal dominant; Autosomal recessive; Semidominant	GenCC	Ambry Genetics; Labcorp Genetics (formerly Invitae); Laboratory for Molecular Medicine	
+DGKE	HGNC:2852	MONDO:0018159	atypical hemolytic-uremic syndrome with DGKE deficiency	subtype	Definitive	AR; Autosomal recessive	ClinGen; GenCC	ClinGen; Complement-Mediated Kidney Diseases Gene Curation Expert Panel	
+CFB	HGNC:1037	MONDO:0013042	atypical hemolytic-uremic syndrome with B factor anomaly	subtype	Strong	Autosomal dominant	GenCC	Labcorp Genetics (formerly Invitae)	
+CFI	HGNC:5394	MONDO:0013041	atypical hemolytic-uremic syndrome with I factor anomaly	subtype	Strong	Autosomal dominant	GenCC	Labcorp Genetics (formerly Invitae)	
+THBD	HGNC:11784	MONDO:0013044	atypical hemolytic-uremic syndrome with thrombomodulin anomaly	subtype	Strong	Autosomal dominant	GenCC	Labcorp Genetics (formerly Invitae); PanelApp Australia	

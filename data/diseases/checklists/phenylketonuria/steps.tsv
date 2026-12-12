@@ -1,0 +1,18 @@
+step_index	name	biological_scale	cell_types	locations	biological_processes	downstream_targets	dismech_file	dismech_match
+1	Biallelic PAH Pathogenic Variant Burden					Near-Complete PAH Activity Loss; Residual PAH Activity and BH4 Responsiveness	Phenylketonuria.yaml	exact
+2	Near-Complete PAH Activity Loss				GO:0006559|L-phenylalanine catabolic process	Hepatic PAH Enzyme Deficiency	Phenylketonuria.yaml	exact
+3	Residual PAH Activity and BH4 Responsiveness				GO:0006559|L-phenylalanine catabolic process	Hepatic PAH Enzyme Deficiency	Phenylketonuria.yaml	exact
+4	Hepatic PAH Enzyme Deficiency		CL:0000182|hepatocyte	UBERON:0002107|liver	GO:0006559|L-phenylalanine catabolic process	Hyperphenylalaninemia; Relative Tyrosine Deficiency	Phenylketonuria.yaml	exact
+5	Hyperphenylalaninemia				GO:0006558|L-phenylalanine metabolic process	Blood Phenylalanine; Phenylalanine to Tyrosine Ratio; Competitive Large Neutral Amino Acid Transport at the Blood-Brain Barrier; Brain Phenylalanine Toxicity; Phenylketone Accumulation; Protein Insufficiency During Dietary Therapy; Reduced Bone Mineral Density in PKU; Maternal Hyperphenylalaninemia Teratogenicity	Phenylketonuria.yaml	exact
+6	Protein Insufficiency During Dietary Therapy				GO:0040015|negative regulation of multicellular organism growth	Growth Delay; Plasma Prealbumin	Phenylketonuria.yaml	exact
+7	Reduced Bone Mineral Density in PKU				GO:0030282|bone mineralization	Osteopenia; Bone Mineral Density Z-score	Phenylketonuria.yaml	exact
+8	Maternal Hyperphenylalaninemia Teratogenicity				GO:0007507|heart development	Abnormal Cardiovascular System Morphology	Phenylketonuria.yaml	exact
+9	Relative Tyrosine Deficiency				GO:0006570|tyrosine metabolic process	Blood Tyrosine; Phenylalanine to Tyrosine Ratio; Impaired Melanin Biosynthesis; Reduced Dopamine Biosynthesis	Phenylketonuria.yaml	exact
+10	Competitive Large Neutral Amino Acid Transport at the Blood-Brain Barrier			UBERON:0000120|blood brain barrier	GO:0015804|neutral amino acid transport	Reduced Serotonin Biosynthesis; Reduced Dopamine Biosynthesis	Phenylketonuria.yaml	exact
+11	Reduced Serotonin Biosynthesis				GO:0042427|serotonin biosynthetic process	Neurocognitive Dysfunction	Phenylketonuria.yaml	exact
+12	Reduced Dopamine Biosynthesis				GO:0042416|dopamine biosynthetic process	Neurocognitive Dysfunction; Hypertonia	Phenylketonuria.yaml	exact
+13	Brain Phenylalanine Toxicity			UBERON:0000955|brain	GO:0007399|nervous system development	White Matter and Subcortical Structural Injury; Microcephaly; Neurocognitive Dysfunction; Encephalopathy; EEG Abnormality; Tremor; Ataxia	Phenylketonuria.yaml	exact
+14	White Matter and Subcortical Structural Injury		CL:0000128|oligodendrocyte	UBERON:0002316|white matter	GO:0042552|myelination	Neurocognitive Dysfunction; Abnormal Cerebral White Matter Morphology; Lower Limb Spasticity; Cerebral Visual Impairment	Phenylketonuria.yaml	exact
+15	Neurocognitive Dysfunction		CL:0000540|neuron			Intellectual Disability; Seizures; Global Developmental Delay; Specific Learning Disability; Short Attention Span; Atypical Behavior; Anxiety; Depression; Dementia	Phenylketonuria.yaml	exact
+16	Impaired Melanin Biosynthesis				GO:0042438|melanin biosynthetic process	Hypopigmentation	Phenylketonuria.yaml	exact
+17	Phenylketone Accumulation					Musty Odor; Eczema; Phenylalaninuria; Phenylpyruvic Acid	Phenylketonuria.yaml	exact

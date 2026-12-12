@@ -1,0 +1,7 @@
+gene_symbol	hgnc_id	mondo_id	disease_title	match_scope	classification	moi	sources	submitters	score
+CYBA	HGNC:2577	MONDO:0009308	granulomatous disease, chronic, autosomal recessive, cytochrome b-negative	subtype	Definitive	Autosomal recessive	GenCC	G2P; Labcorp Genetics (formerly Invitae); Natera	
+CYBB	HGNC:2578	MONDO:0010600	granulomatous disease, chronic, X-linked	subtype	Definitive	X-linked; X-linked recessive	GenCC	Ambry Genetics; G2P; Labcorp Genetics (formerly Invitae); Natera	
+NCF2	HGNC:7661	MONDO:0009310	granulomatous disease, chronic, autosomal recessive, cytochrome b-positive, type 2	subtype	Definitive	Autosomal recessive	GenCC	Ambry Genetics; Labcorp Genetics (formerly Invitae); PanelApp Australia	
+CYBC1	HGNC:28672	MONDO:0030066	granulomatous disease, chronic, autosomal recessive, 5	subtype	Strong	Autosomal recessive	GenCC	Labcorp Genetics (formerly Invitae)	
+NCF1	HGNC:7660	MONDO:0009309	granulomatous disease, chronic, autosomal recessive, cytochrome b-positive, type 1	subtype	Strong	Autosomal recessive	GenCC	Labcorp Genetics (formerly Invitae); PanelApp Australia	
+NCF4	HGNC:7662	MONDO:0013507	granulomatous disease, chronic, autosomal recessive, cytochrome b-positive, type 3	subtype	Strong	Autosomal recessive	GenCC	Labcorp Genetics (formerly Invitae); PanelApp Australia	

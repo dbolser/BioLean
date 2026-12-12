@@ -1,0 +1,71 @@
+hpo_id	hpo_label	database_id	disease_name	match_scope	mondo_id	frequency	onset	evidence	reference
+HP:0000713	Agitation	ORPHA:2912	Poliomyelitis	exact	MONDO:0017373	HP:0040284		TAS	ORPHA:2912
+HP:0000737	Irritability	ORPHA:2912	Poliomyelitis	exact	MONDO:0017373	HP:0040284		TAS	ORPHA:2912
+HP:0000822	Hypertension	ORPHA:2912	Poliomyelitis	exact	MONDO:0017373	HP:0040284		TAS	ORPHA:2912
+HP:0001259	Coma	ORPHA:2912	Poliomyelitis	exact	MONDO:0017373	HP:0040284		TAS	ORPHA:2912
+HP:0001283	Bulbar palsy	ORPHA:2912	Poliomyelitis	exact	MONDO:0017373	HP:0040283		TAS	ORPHA:2912
+HP:0001284	Areflexia	ORPHA:2912	Poliomyelitis	exact	MONDO:0017373	HP:0040282		TAS	ORPHA:2912
+HP:0001287	Meningitis	ORPHA:2912	Poliomyelitis	exact	MONDO:0017373	HP:0040282		TAS	ORPHA:2912
+HP:0001289	Confusion	ORPHA:2912	Poliomyelitis	exact	MONDO:0017373	HP:0040284		TAS	ORPHA:2912
+HP:0001324	Muscle weakness	ORPHA:2912	Poliomyelitis	exact	MONDO:0017373	HP:0040281		TAS	ORPHA:2912
+HP:0001348	Brisk reflexes	ORPHA:2912	Poliomyelitis	exact	MONDO:0017373	HP:0040282		TAS	ORPHA:2912
+HP:0001618	Dysphonia	ORPHA:2912	Poliomyelitis	exact	MONDO:0017373	HP:0040283		TAS	ORPHA:2912
+HP:0001945	Fever	ORPHA:2912	Poliomyelitis	exact	MONDO:0017373	HP:0040282		TAS	ORPHA:2912
+HP:0002013	Vomiting	ORPHA:2912	Poliomyelitis	exact	MONDO:0017373	HP:0040282		TAS	ORPHA:2912
+HP:0002015	Dysphagia	ORPHA:2912	Poliomyelitis	exact	MONDO:0017373	HP:0040283		TAS	ORPHA:2912
+HP:0002018	Nausea	ORPHA:2912	Poliomyelitis	exact	MONDO:0017373	HP:0040282		TAS	ORPHA:2912
+HP:0002039	Anorexia	ORPHA:2912	Poliomyelitis	exact	MONDO:0017373	HP:0040282		TAS	ORPHA:2912
+HP:0002315	Headache	ORPHA:2912	Poliomyelitis	exact	MONDO:0017373	HP:0040282		TAS	ORPHA:2912
+HP:0002374	Diminished movement	ORPHA:2912	Poliomyelitis	exact	MONDO:0017373	HP:0040283		TAS	ORPHA:2912
+HP:0002380	Fasciculations	ORPHA:2912	Poliomyelitis	exact	MONDO:0017373	HP:0040283		TAS	ORPHA:2912
+HP:0002383	Infectious encephalitis	ORPHA:2912	Poliomyelitis	exact	MONDO:0017373	HP:0040284		TAS	ORPHA:2912
+HP:0002385	Paraparesis	ORPHA:2912	Poliomyelitis	exact	MONDO:0017373	HP:0040283		TAS	ORPHA:2912
+HP:0002483	Bulbar signs	ORPHA:2912	Poliomyelitis	exact	MONDO:0017373	HP:0040283		TAS	ORPHA:2912
+HP:0002487	Hyperkinetic movements	ORPHA:2912	Poliomyelitis	exact	MONDO:0017373	HP:0040283		TAS	ORPHA:2912
+HP:0002540	Inability to walk	ORPHA:2912	Poliomyelitis	exact	MONDO:0017373	HP:0040283		TAS	ORPHA:2912
+HP:0002590	Paralytic ileus	ORPHA:2912	Poliomyelitis	exact	MONDO:0017373	HP:0040283		TAS	ORPHA:2912
+HP:0002615	Hypotension	ORPHA:2912	Poliomyelitis	exact	MONDO:0017373	HP:0040284		TAS	ORPHA:2912
+HP:0002721	Immunodeficiency	ORPHA:2912	Poliomyelitis	exact	MONDO:0017373	HP:0040283		TAS	ORPHA:2912
+HP:0002829	Arthralgia	ORPHA:2912	Poliomyelitis	exact	MONDO:0017373	HP:0040282		TAS	ORPHA:2912
+HP:0002878	Respiratory failure	ORPHA:2912	Poliomyelitis	exact	MONDO:0017373	HP:0040283		TAS	ORPHA:2912
+HP:0003202	Skeletal muscle atrophy	ORPHA:2912	Poliomyelitis	exact	MONDO:0017373	HP:0040282		TAS	ORPHA:2912
+HP:0003326	Myalgia	ORPHA:2912	Poliomyelitis	exact	MONDO:0017373	HP:0040282		TAS	ORPHA:2912
+HP:0003401	Paresthesia	ORPHA:2912	Poliomyelitis	exact	MONDO:0017373	HP:0040283		TAS	ORPHA:2912
+HP:0003470	Paralysis	ORPHA:2912	Poliomyelitis	exact	MONDO:0017373	HP:0040282		TAS	ORPHA:2912
+HP:0003484	Upper limb muscle weakness	ORPHA:2912	Poliomyelitis	exact	MONDO:0017373	HP:0040283		TAS	ORPHA:2912
+HP:0003546	Exercise intolerance	ORPHA:2912	Poliomyelitis	exact	MONDO:0017373	HP:0040282		TAS	ORPHA:2912
+HP:0004302	Functional motor deficit	ORPHA:2912	Poliomyelitis	exact	MONDO:0017373	HP:0040282		TAS	ORPHA:2912
+HP:0004887	Respiratory failure requiring assisted ventilation	ORPHA:2912	Poliomyelitis	exact	MONDO:0017373	HP:0040283		TAS	ORPHA:2912
+HP:0006824	Cranial nerve paralysis	ORPHA:2912	Poliomyelitis	exact	MONDO:0017373	HP:0040283		TAS	ORPHA:2912
+HP:0007340	Lower limb muscle weakness	ORPHA:2912	Poliomyelitis	exact	MONDO:0017373	HP:0040282		TAS	ORPHA:2912
+HP:0009004	Hypoplasia of the musculature	ORPHA:2912	Poliomyelitis	exact	MONDO:0017373	HP:0040282		TAS	ORPHA:2912
+HP:0010547	Muscle flaccidity	ORPHA:2912	Poliomyelitis	exact	MONDO:0017373	HP:0040282		TAS	ORPHA:2912
+HP:0011805	Abnormal skeletal muscle morphology	ORPHA:2912	Poliomyelitis	exact	MONDO:0017373	HP:0040282		TAS	ORPHA:2912
+HP:0012378	Fatigue	ORPHA:2912	Poliomyelitis	exact	MONDO:0017373	HP:0040282		TAS	ORPHA:2912
+HP:0012486	Myelitis	ORPHA:2912	Poliomyelitis	exact	MONDO:0017373	HP:0040282		TAS	ORPHA:2912
+HP:0012531	Pain	ORPHA:2912	Poliomyelitis	exact	MONDO:0017373	HP:0040281		TAS	ORPHA:2912
+HP:0025258	Stiff neck	ORPHA:2912	Poliomyelitis	exact	MONDO:0017373	HP:0040282		TAS	ORPHA:2912
+HP:0025439	Pharyngitis	ORPHA:2912	Poliomyelitis	exact	MONDO:0017373	HP:0040282		TAS	ORPHA:2912
+HP:0030196	Fatigable weakness of respiratory muscles	ORPHA:2912	Poliomyelitis	exact	MONDO:0017373	HP:0040283		TAS	ORPHA:2912
+HP:0030813	Absent tonsils	ORPHA:2912	Poliomyelitis	exact	MONDO:0017373	HP:0040283		TAS	ORPHA:2912
+HP:0031058	Impairment of activities of daily living	ORPHA:2912	Poliomyelitis	exact	MONDO:0017373	HP:0040283		TAS	ORPHA:2912
+HP:0031274	Hypovolemic shock	ORPHA:2912	Poliomyelitis	exact	MONDO:0017373	HP:0040284		TAS	ORPHA:2912
+HP:0031469	Low self-esteem	ORPHA:2912	Poliomyelitis	exact	MONDO:0017373	HP:0040282		TAS	ORPHA:2912
+HP:0040131	Abnormal motor nerve conduction velocity	ORPHA:2912	Poliomyelitis	exact	MONDO:0017373	HP:0040282		TAS	ORPHA:2912
+HP:0001260	Dysarthria	ORPHA:2942	Postpoliomyelitis syndrome	subtype	MONDO:0017416	HP:0040283		TAS	ORPHA:2942
+HP:0001262	Excessive daytime somnolence	ORPHA:2942	Postpoliomyelitis syndrome	subtype	MONDO:0017416	HP:0040282		TAS	ORPHA:2942
+HP:0001324	Muscle weakness	ORPHA:2942	Postpoliomyelitis syndrome	subtype	MONDO:0017416	HP:0040281		TAS	ORPHA:2942
+HP:0001367	Abnormal joint morphology	ORPHA:2942	Postpoliomyelitis syndrome	subtype	MONDO:0017416	HP:0040283		TAS	ORPHA:2942
+HP:0002015	Dysphagia	ORPHA:2942	Postpoliomyelitis syndrome	subtype	MONDO:0017416	HP:0040283		TAS	ORPHA:2942
+HP:0002093	Respiratory insufficiency	ORPHA:2942	Postpoliomyelitis syndrome	subtype	MONDO:0017416	HP:0040283		TAS	ORPHA:2942
+HP:0002360	Sleep disturbance	ORPHA:2942	Postpoliomyelitis syndrome	subtype	MONDO:0017416	HP:0040283		TAS	ORPHA:2942
+HP:0002380	Fasciculations	ORPHA:2942	Postpoliomyelitis syndrome	subtype	MONDO:0017416	HP:0040283		TAS	ORPHA:2942
+HP:0002791	Hypoventilation	ORPHA:2942	Postpoliomyelitis syndrome	subtype	MONDO:0017416	HP:0040284		TAS	ORPHA:2942
+HP:0002829	Arthralgia	ORPHA:2942	Postpoliomyelitis syndrome	subtype	MONDO:0017416	HP:0040282		TAS	ORPHA:2942
+HP:0003202	Skeletal muscle atrophy	ORPHA:2942	Postpoliomyelitis syndrome	subtype	MONDO:0017416	HP:0040283		TAS	ORPHA:2942
+HP:0003326	Myalgia	ORPHA:2942	Postpoliomyelitis syndrome	subtype	MONDO:0017416	HP:0040282		TAS	ORPHA:2942
+HP:0003394	Muscle spasm	ORPHA:2942	Postpoliomyelitis syndrome	subtype	MONDO:0017416	HP:0040283		TAS	ORPHA:2942
+HP:0003551	Difficulty climbing stairs	ORPHA:2942	Postpoliomyelitis syndrome	subtype	MONDO:0017416	HP:0040282		TAS	ORPHA:2942
+HP:0011446	Abnormality of mental function	ORPHA:2942	Postpoliomyelitis syndrome	subtype	MONDO:0017416	HP:0040282		TAS	ORPHA:2942
+HP:0012378	Fatigue	ORPHA:2942	Postpoliomyelitis syndrome	subtype	MONDO:0017416	HP:0040282		TAS	ORPHA:2942
+HP:0012531	Pain	ORPHA:2942	Postpoliomyelitis syndrome	subtype	MONDO:0017416	HP:0040281		TAS	ORPHA:2942
