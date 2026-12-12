@@ -2,6 +2,22 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-12 (G1.9d, AQA section 3.5 plain rows)
+
+- **G1 37.2 to 44.2 percent (112 to 133 of 301 AQA knowledge rows).** All 21 plain rows of section 3.5 (energy
+  transfers: photosynthesis, respiration, productivity, nutrient cycles) are said whole by Haiku and by Opus; 252 claims
+  written by Opus, all compiled at the first build. The gain of 21: 20 plain rows (fermentation was already whole) and
+  3.4.3-5; none lost.
+- **Steps are `has part` of their pathway, not `part of`.** "Every glucose phosphorylation is part of glycolysis" is
+  false (glycogen synthesis); 11 such claims were turned round and 3 step orders narrowed before review. One Opus reviewer then found 9 claims false
+  as universals (glycolysis feeding a mitochondrion in bacteria, every pyruvate fermentation regenerating NAD, 3 NADH per
+  Krebs turn in E. coli, every calorimetry measuring chemical energy); fixed by narrowing or "in most/some cases".
+- **Equations are stated as signs only.** NPP = GPP - R and N = I - (F + R) are `determined by` plus signed effects;
+  the judges accepted them, but the core cannot state a difference of quantities.
+- **Two faults in the subagent route:** Opus answered 6 fact-listing calls with verdicts (`fill` refused them), and a
+  Haiku selector answer named out-of-range claims, which `fill` accepted and the selector then failed on until the cache
+  file was deleted. `docs/g1-judge.md`, "Section 3.5, plain rows".
+
 ## 2026-12-12 (G1.9b, AQA section 3.3 plain rows)
 
 - **G1 33.9 to 37.2 percent (102 to 112 of 301 AQA knowledge rows).** All 5 plain rows of section 3.3 (organisms
