@@ -47,7 +47,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 ## In progress
 
 - G2.16b checked lineage quotes for the 33 cells: Opus, delegated thread, 2026-12-12 16:42 UTC.
-- G3.10b RA step-to-symptom links: Fable, delegated thread, 2026-12-12 17:5x UTC.
 - G2.17d papers for the 11 definition-stated cell functions: Opus, delegated thread, 2026-12-12 19:0x UTC.
 
 ## Ready
@@ -452,7 +451,7 @@ Any time:
 
 ## Done (last 7 days)
 
-- 2026-12-12 pull request PRNUM (G3.10b, Fable 5.2): rheumatoid arthritis step-to-symptom links. **Symptoms 0 to 3 of
+- 2026-12-12 pull request 81 (G3.10b, Fable 5.2): rheumatoid arthritis step-to-symptom links. **Symptoms 0 to 3 of
   45 (6.7 percent), steps 0 to 3 of 16 (18.8 percent); lowest share stays 0 (genes, treatments).** Rule 4: nothing to
   import (DisMech's 32 RA phenotypes name no causing step, only free-text notes; HPO names no cause), so 24 links are
   hand-written from 8 steps; 21 symptoms have none (8 Felty infections, 3 that are a step or the disease, 8 psoriasis
