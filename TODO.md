@@ -199,9 +199,21 @@ Days 6 to 10:
   fatigue, dyskinesia; the pyramidal signs (hyperreflexia, Babinski, spasticity) come from monogenic subtypes and have
   no step in the model. Use G3.6's setup (Haiku searcher, Opus re-check of sound quotes). About $0.64 a joined symptom with Sonnet. HPO's cited papers settled none, so skip `symptom_seeds.py` for
   new diseases unless a disease's HPO papers are mechanistic.
+- **G3.12b Step checklists for the 21 small diseases with an approved drug** (code, small; from G3.12). G3.12 imported
+  their drugs and mechanisms (`data/diseases/small_treatments.tsv`, `joins/<slug>_treatment_mechanisms.tsv`). They
+  have no `steps.tsv` (G3.1 built checklists for the 10 large only), so `target_steps.py` skips them. Build the
+  four checklists for small diseases as G3.1 does (DisMech steps exist for most), add them to the manifest, then
+  rerun `target_steps.py`. HIV, malaria, influenza and cholera drugs act on pathogen proteins, as TB's do (below).
+- **G3.12c Joins G3.12 cannot make** (code, small; from G3.12). (1) Pathogen targets: 14 of 16 TB drugs, and the
+  HIV, malaria and influenza drugs, act on non-human proteins, and no step is a pathogen process. Map the target's
+  organism process (UniProt GO of the bacterial protein) to a pathogen step. (2) MAO-B inhibitors: MAOB works in dopamine
+  catabolism, which is not below step 2. Add a "dopamine metabolic process" link to the step, or a rule for
+  enzymes that remove the step's molecule. (3) Multiple sclerosis joins 4 of 31: check its step processes against
+  S1P receptor, integrin and CD52 annotations.
 - **G3.8c Genes and treatments for the other large diseases** (bulk; after G3.10 gives a second model). The G3.8
   design and scripts take any disease: `chembl_mechanisms.py <slug>`, a `<slug>_join_links.json`, `render_joins.py`.
-  About $0.29 a link.
+  About $0.29 a link. G3.12 gives each treatment its candidate steps (`data/diseases/joins/chembl_target_steps.tsv`;
+  121 of 282 large-disease rows): start each treatment link from the narrowest step process there.
 - **G1.5 Hard-topic probe** (deep; after G1.2). 40 rows from genetics, populations, ecosystems.
 - **G1.6 OCR A as the untuned check** (bulk; after G1.4).
 - **C6 More ontologies on existing kinds; local-term table and lint** (code; G3.3 merged, ready). Start
@@ -361,6 +373,14 @@ Any time:
 - Evidence kinds: keep the 13 kinds, store the ECO code, weights from a table (task C4).
 
 ## Done (last 7 days)
+
+- 2026-12-12 pull request PRNUM (G3.12, Opus 5.5): ChEMBL drug-to-target for all 110 diseases, and target to
+  step through GO and Reactome (`scripts/diseases/chembl_mechanisms.py --all`, `target_steps.py`; `docs/g3-joins.md`,
+  "G3.12"). **121 of the 282 treatment rows of the 10 large diseases gain a candidate step** (106 with curated
+  evidence and part_of alone). Rows covered: 0, because G3 needs quotes. Small diseases: 21 of 100 have an approved
+  drug (183 rows), and 79 have none. They have no step checklist, so none is joined (G3.12b). A step process counts
+  only if at most 1 percent of human proteins sit at or below it; without that cut, "metabolic process" joins
+  everything. Against G3.8's hand picks: 8 of 13. No model calls.
 
 - 2026-12-12 pull request 58 (G2.9e, Codex GPT-6.2 Sol): IUIS T, B, NK and neutrophil count fields as 1,110 cell
   links on 461 inborn errors (45 with NK), each naming its column and citing PMID 41608114. Shares unchanged (cells

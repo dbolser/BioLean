@@ -1,0 +1,19 @@
+parent_molecule_chembl_id	molecule_name	action_type	target_chembl_id	mechanism_of_action	pubmed_refs	other_refs
+CHEMBL1169	AMINOSALICYLIC ACID	INHIBITOR	CHEMBL6065	Dihydrofolate reductase inhibitor	12208114; 23779105	
+CHEMBL1378024	PROTIONAMIDE					
+CHEMBL1441	ETHIONAMIDE	INHIBITOR	CHEMBL1849	Enoyl-[acyl-carrier-protein] reductase inhibitor	8284673; 12406221; 14638486	
+CHEMBL1660	RIFAPENTINE	INHIBITOR	CHEMBL2364672	Bacterial DNA-directed RNA polymerase inhibitor	9661035; 20185278	
+CHEMBL218650	DELAMANID	INHIBITOR	CHEMBL2111188	Mycobacterium tuberculosis H37Rv inhibitor	17132069	Other:http://www.ema.europa.eu/docs/en_GB/document_library/EPAR_-_Product_Information/human/002552/WC500166232.pdf; PMC:PMC4156838
+CHEMBL2221250	CAPREOMYCIN	INHIBITOR	CHEMBL2363965	70S ribosome inhibitor	16857584; 20154709	
+CHEMBL227875	PRETOMANID			Unknown	19641733; 29572459	Other:https://www.tballiance.org/sites/default/files/assets/Pretomanid_Full-Prescribing-Information.pdf
+CHEMBL372795	STREPTOMYCIN	INHIBITOR	CHEMBL2363135	Bacterial 70S ribosome inhibitor	17967466	FDA:label/2012/064210s009lbl.pdf
+CHEMBL374478	RIFAMPIN	INHIBITOR	CHEMBL2364672	Bacterial DNA-directed RNA polymerase inhibitor	4942761; 11290327; 20185278	Wikipedia:Rifampin#Mechanism_of_action
+CHEMBL376488	BEDAQUILINE	INHIBITOR	CHEMBL2364166	ATP synthase inhibitor	15591164	DailyMed:setid=1534c9ae-4948-4cf4-9f66-222a99db6d0e
+CHEMBL437765	RIFAMYCIN	INHIBITOR	CHEMBL4296169	DNA-directed RNA polymerase inhibitor		FDA:label/2018/210910s000lbl.pdf
+CHEMBL444633	RIFABUTIN	INHIBITOR	CHEMBL2364672	Bacterial DNA-directed RNA polymerase inhibitor	7849340	
+CHEMBL44884	ETHAMBUTOL	INHIBITOR	CHEMBL1877	Arabinosyltransferase A inhibitor	11854934; 16127055; 16595677; 16641474; 17630736; 19596878	Wikipedia:Ethambutol_hydrochloride#Mechanism_of_action
+CHEMBL614	PYRAZINAMIDE	INHIBITOR	CHEMBL2011	Fatty acid synthase inhibitor	17101678	Wikipedia:Pyrazinamide#Mechanism_of_action
+CHEMBL614	PYRAZINAMIDE	INHIBITOR	CHEMBL2363965	70S ribosome inhibitor	21835980	Wikipedia:Pyrazinamide#Mechanism_of_action
+CHEMBL64	ISONIAZID	INHIBITOR	CHEMBL1849	Enoyl-[acyl-carrier-protein] reductase inhibitor	15273113	
+CHEMBL771	CYCLOSERINE	INHIBITOR	CHEMBL2030	D-alanylalanine synthetase inhibitor	23316042	ISBN:9780702034718 PP. 635
+CHEMBL771	CYCLOSERINE	INHIBITOR	CHEMBL2031	Alanine racemase inhibitor	23316042	ISBN:9780702034718 PP. 635

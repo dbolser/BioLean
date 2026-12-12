@@ -1,0 +1,48 @@
+parent_molecule_chembl_id	molecule_name	action_type	target_chembl_id	mechanism_of_action	pubmed_refs	other_refs
+CHEMBL114	SAQUINAVIR	INHIBITOR	CHEMBL243	Human immunodeficiency virus type 1 protease inhibitor		DailyMed:setid=c00d1607-ac36-457b-a34b-75ad74f9cf0a
+CHEMBL115	INDINAVIR ANHYDROUS	INHIBITOR	CHEMBL243	Human immunodeficiency virus type 1 protease inhibitor		DailyMed:setid=e19405d9-d9a1-4072-5b9e-40cd3ae4bf1f; EMA:https://www.ema.europa.eu/en/documents/product-information/crixivan-epar-product-information_en.pdf
+CHEMBL116	AMPRENAVIR	INHIBITOR	CHEMBL243	Human immunodeficiency virus type 1 protease inhibitor		FDA:label/2005/021007s017lbl.pdf
+CHEMBL1163	ATAZANAVIR	INHIBITOR	CHEMBL243	Human immunodeficiency virus type 1 protease inhibitor		DailyMed:setid=165cff62-b284-4a27-a65d-9ec8a5bfcdd8
+CHEMBL1201565	EPOETIN ALFA	AGONIST	CHEMBL1817	Erythropoietin receptor agonist		FDA:label/2013/103234s5323lbl.pdf
+CHEMBL1201621	SOMATROPIN	AGONIST	CHEMBL1976	Growth hormone receptor agonist		DailyMed:setid=ffebf88b-d257-4542-9808-74d9b7167765; ISBN:9780702034718 PP. 396
+CHEMBL1201688	FOMIVIRSEN	ANTISENSE INHIBITOR	CHEMBL2364186	Major intermediate early region 2 mRNA antisense inhibitor		FDA:nda/98/20961_Vitravene_prntlbl.pdf
+CHEMBL1229211	DOLUTEGRAVIR	INHIBITOR	CHEMBL3471	Human immunodeficiency virus type 1 integrase inhibitor	24052331	DailyMed:63df5af3-b8ac-4e76-9830-2dbb340af922
+CHEMBL129	ZIDOVUDINE	INHIBITOR	CHEMBL247	Human immunodeficiency virus type 1 reverse transcriptase inhibitor		DailyMed:setid=6df09f15-b102-431c-adde-d7aeef6f5d84
+CHEMBL1323	DARUNAVIR	INHIBITOR	CHEMBL243	Human immunodeficiency virus type 1 protease inhibitor		DailyMed:setid=814301f9-c990-46a5-b481-2879a521a16f; FDA:label/2012/021976s021lbl.pdf
+CHEMBL1380	ABACAVIR	INHIBITOR	CHEMBL247	Human immunodeficiency virus type 1 reverse transcriptase inhibitor		DailyMed:setid=80c1702a-973c-436a-90f8-69b29674dca0
+CHEMBL141	LAMIVUDINE	INHIBITOR	CHEMBL2362994	DNA polymerase/reverse transcriptase inhibitor		DailyMed:setid=bc62b38c-4cc9-4e64-8852-1a0be6d36d8e
+CHEMBL141	LAMIVUDINE	INHIBITOR	CHEMBL2363046	DNA inhibitor		DailyMed:setid=bc62b38c-4cc9-4e64-8852-1a0be6d36d8e
+CHEMBL141	LAMIVUDINE	INHIBITOR	CHEMBL2363047	DNA inhibitor		DailyMed:setid=bc62b38c-4cc9-4e64-8852-1a0be6d36d8e
+CHEMBL141	LAMIVUDINE	INHIBITOR	CHEMBL2363048	DNA inhibitor		DailyMed:setid=bc62b38c-4cc9-4e64-8852-1a0be6d36d8e
+CHEMBL141	LAMIVUDINE	INHIBITOR	CHEMBL247	Human immunodeficiency virus type 1 reverse transcriptase inhibitor		DailyMed:setid=bc62b38c-4cc9-4e64-8852-1a0be6d36d8e
+CHEMBL1460	DIDANOSINE	INHIBITOR	CHEMBL247	Human immunodeficiency virus type 1 reverse transcriptase inhibitor		DailyMed:setid=22e2ca82-c7b5-4f03-9a81-81e130237565
+CHEMBL1538	TENOFOVIR DISOPROXIL	INHIBITOR	CHEMBL2362994	DNA polymerase/reverse transcriptase inhibitor		EMA:https://www.ema.europa.eu/en/medicines/human/EPAR/tenofovir-disoproxil-mylan; EMA:https://www.ema.europa.eu/en/medicines/human/EPAR/tenofovir-disoproxil-zentiva
+CHEMBL1538	TENOFOVIR DISOPROXIL	INHIBITOR	CHEMBL247	Human immunodeficiency virus type 1 reverse transcriptase inhibitor		DailyMed:setid=33fd6418-fbdc-42ca-a50d-ce2a476a5418; EMA:https://www.ema.europa.eu/en/medicines/human/EPAR/tenofovir-disoproxil-mylan; EMA:https://www.ema.europa.eu/en/medicines/human/EPAR/tenofovir-disoproxil-zentiva
+CHEMBL163	RITONAVIR	INHIBITOR	CHEMBL2364675	Cytochrome P450 3A inhibitor		FDA:label/2000/21226lbl.pdf
+CHEMBL163	RITONAVIR	INHIBITOR	CHEMBL243	Human immunodeficiency virus type 1 protease inhibitor		DailyMed:setid=13b059c6-0c6c-49a5-b985-a4b05caf9ac9
+CHEMBL1664	FOSAMPRENAVIR	INHIBITOR	CHEMBL243	Human immunodeficiency virus type 1 protease inhibitor		FDA:label/2015/021548s035,022116s019lbl.pdf
+CHEMBL1743029	IBALIZUMAB	INHIBITOR	CHEMBL2754	T-cell surface antigen CD4 inhibitor	19015347; 21134642	
+CHEMBL175691	RILPIVIRINE	INHIBITOR	CHEMBL247	Human immunodeficiency virus type 1 reverse transcriptase inhibitor		DailyMed:setid=03880372-2c68-45c6-a53a-f420c49541d6
+CHEMBL182	GANCICLOVIR	INHIBITOR	CHEMBL1872	Human herpesvirus 1 DNA polymerase inhibitor		DailyMed:setid=b47f5d1c-36b8-49b6-a410-3b3f4661dde7
+CHEMBL204656	ELVITEGRAVIR	INHIBITOR	CHEMBL3471	Human immunodeficiency virus type 1 integrase inhibitor		DailyMed:setid=74ae2a93-b267-444c-8f0f-a2a6522260ee
+CHEMBL2095208	COBICISTAT	INHIBITOR	CHEMBL2364675	Cytochrome P450 3A inhibitor		DOI:10.1021/ml1000257; DailyMed:setid=74ae2a93-b267-444c-8f0f-a2a6522260ee
+CHEMBL2107825	TENOFOVIR ALAFENAMIDE	INHIBITOR	CHEMBL247	Human immunodeficiency virus type 1 reverse transcriptase inhibitor		DailyMed:setid=34784acf-15ed-4715-b504-eb30430518e9; FDA:label/2018/210251s000lbl.pdf
+CHEMBL222559	TIPRANAVIR	INHIBITOR	CHEMBL243	Human immunodeficiency virus type 1 protease inhibitor		DailyMed:setid=08982e49-d2eb-4b25-b01a-1be52fd669ef
+CHEMBL223228	EFAVIRENZ	INHIBITOR	CHEMBL247	Human immunodeficiency virus type 1 reverse transcriptase inhibitor		DailyMed:setid=32d6371e-ba56-4294-b732-6d43627c5c47
+CHEMBL2364608	DORAVIRINE	NEGATIVE ALLOSTERIC MODULATOR	CHEMBL247	Human immunodeficiency virus type 1 reverse transcriptase negative allosteric modulator	27124362	FDA:label/2018/210806s000lbl.pdf
+CHEMBL2403238	CABOTEGRAVIR	INHIBITOR	CHEMBL3471	Human immunodeficiency virus type 1 integrase inhibitor	25367908	EMA:https://www.ema.europa.eu/en/documents/product-information/vocabria-epar-product-information_en.pdf; FDA:label/2021/212888s000lbl.pdf
+CHEMBL254316	RALTEGRAVIR	INHIBITOR	CHEMBL3471	Human immunodeficiency virus type 1 integrase inhibitor		DailyMed:setid=89a5ec53-d956-4329-8004-0f40f51c88a3
+CHEMBL256907	MARAVIROC	ANTAGONIST	CHEMBL274	C-C chemokine receptor type 5 antagonist		DailyMed:setid=a94a9a2b-337b-4c13-8622-fc392194dc21
+CHEMBL308954	ETRAVIRINE	INHIBITOR	CHEMBL247	Human immunodeficiency virus type 1 reverse transcriptase inhibitor		DailyMed:setid=6a9cbc29-9f15-4b24-8d86-206b82887f3d
+CHEMBL3301594	FOSTEMSAVIR	INHIBITOR	CHEMBL3520	Envelope polyprotein GP160 inhibitor		FDA:label/2020/212950s000lbl.pdf
+CHEMBL3989866	BICTEGRAVIR	INHIBITOR	CHEMBL3471	Human immunodeficiency virus type 1 integrase inhibitor	29769116	FDA:label/2018/210251s000lbl.pdf
+CHEMBL444633	RIFABUTIN	INHIBITOR	CHEMBL2364672	Bacterial DNA-directed RNA polymerase inhibitor	7849340	
+CHEMBL4594438	LENACAPAVIR	INHIBITOR	CHEMBL2366504	Structural capsid protein inhibitor	31501601	FDA:label/2022/215973s000lbl.pdf
+CHEMBL525076	ENFUVIRTIDE	INHIBITOR	CHEMBL2362987	Transmembrane glycoprotein gp41 inhibitor		DailyMed:setid=6935e846-d5a1-49e5-89a2-f8ebe4d5590d
+CHEMBL529	AZITHROMYCIN	INHIBITOR	CHEMBL2363135	Bacterial 70S ribosome inhibitor	12623020; 15851032; 19071138	
+CHEMBL57	NEVIRAPINE	INHIBITOR	CHEMBL247	Human immunodeficiency virus type 1 reverse transcriptase inhibitor		DailyMed:setid=8dfe86aa-ea5d-48d2-94a8-1a5506055d70
+CHEMBL584	NELFINAVIR	INHIBITOR	CHEMBL243	Human immunodeficiency virus type 1 protease inhibitor		DailyMed:setid=e72c2bc6-9462-4a2e-8e1d-b97592376cbd
+CHEMBL64	ISONIAZID	INHIBITOR	CHEMBL1849	Enoyl-[acyl-carrier-protein] reductase inhibitor	15273113	
+CHEMBL729	LOPINAVIR	INHIBITOR	CHEMBL243	Human immunodeficiency virus type 1 protease inhibitor		FDA:label/2015/021906s042,021251s049lbl.pdf
+CHEMBL885	EMTRICITABINE	INHIBITOR	CHEMBL247	Human immunodeficiency virus type 1 reverse transcriptase inhibitor		DailyMed:setid=d6599395-3944-44f9-97f2-e0424c6b6a1f
+CHEMBL991	STAVUDINE	INHIBITOR	CHEMBL247	Human immunodeficiency virus type 1 reverse transcriptase inhibitor		FDA:label/2011/020412s038,020413s030lbl.pdf

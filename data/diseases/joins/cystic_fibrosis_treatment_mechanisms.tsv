@@ -1,0 +1,16 @@
+parent_molecule_chembl_id	molecule_name	action_type	target_chembl_id	mechanism_of_action	pubmed_refs	other_refs
+CHEMBL1201431	DORNASE ALFA	HYDROLYTIC ENZYME	CHEMBL2311221	DNA hydrolytic enzyme		DailyMed:setid=d8c78a7e-ff99-48f3-8952-643ec2ea0f86#nlm34090-1
+CHEMBL1550	PHYTONADIONE					
+CHEMBL158	AZTREONAM	INHIBITOR	CHEMBL2354204	Bacterial penicillin-binding protein inhibitor		DailyMed:setid=d598f95b-92dd-4ef5-ae97-d68972258e44; EMA:https://www.ema.europa.eu/en/documents/product-information/cayston-epar-product-information_en.pdf
+CHEMBL1747	TOBRAMYCIN	INHIBITOR	CHEMBL2364022	70S ribosome inhibitor	20108982	FDA:label/2013/201688s000lbl.pdf; Wikipedia:Tobramycin#Mechanism_of_action
+CHEMBL2010601	IVACAFTOR	ACTIVATOR	CHEMBL4051	Cystic fibrosis transmembrane conductance regulator activator		FDA:label/2024/218730s000lbl.pdf
+CHEMBL2010601	IVACAFTOR	POSITIVE MODULATOR	CHEMBL4051	Cystic fibrosis transmembrane conductance regulator positive modulator		DailyMed:setid=0ab0c9f8-3eee-4e0f-9f3f-c1e16aaffe25#nlm34090-1
+CHEMBL2103870	LUMACAFTOR	STABILISER	CHEMBL4051	Cystic fibrosis transmembrane conductance regulator stabiliser		FDA:label/2015/206038Orig1s000lbl.pdf
+CHEMBL33	LEVOFLOXACIN ANHYDROUS	INHIBITOR	CHEMBL2311225	DNA gyrase inhibitor		DailyMed:setid=a1f01e8e-97e9-11de-b91d-553856d89593
+CHEMBL33	LEVOFLOXACIN ANHYDROUS	INHIBITOR	CHEMBL2363033	Topoisomerase IV inhibitor		DailyMed:setid=a1f01e8e-97e9-11de-b91d-553856d89593
+CHEMBL3544914	TEZACAFTOR	POSITIVE MODULATOR	CHEMBL4051	Cystic fibrosis transmembrane conductance regulator positive modulator	24392786; 25083129	
+CHEMBL529	AZITHROMYCIN	INHIBITOR	CHEMBL2363135	Bacterial 70S ribosome inhibitor	12623020; 15851032; 19071138	
+CHEMBL600	ACETYLCYSTEINE			Glutathione precursor	2546864; 18046889; 26855777	DailyMed:archives/fdaDrugInfo.cfm?archiveid=323452; DailyMed:archives/fdaDrugInfo.cfm?archiveid=438110; FDA:label/2004/21539_N-acetylcysteine_lbl.pdf; FDA:label/2024/215040s000lbl.pdf
+CHEMBL6067483	COLISTIMETHATE	DISRUPTING AGENT	CHEMBL2364031	Cell membrane disrupting agent	25697677	
+CHEMBL6067483	COLISTIMETHATE	INHIBITOR	CHEMBL2364031	Cell membrane inhibitor		DailyMed:setid=dddcd6e6-09dd-4523-802e-21765e7abb5d#nlm34090-1
+CHEMBL689	MANNITOL			Unknown		EMA:https://www.ema.europa.eu/en/documents/product-information/bronchitol-epar-product-information_en.pdf

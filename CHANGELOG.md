@@ -2,6 +2,21 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-12 (G3.12: drug to step through ChEMBL targets)
+
+- **ChEMBL mechanisms imported for all 110 diseases.** The 10 large diseases have 282 drugs, and 255 have a target
+  (236 human). The small diseases had no treatments list. By MONDO's MeSH xrefs and ChEMBL approved indications,
+  21 of 100 have an approved drug (183 rows), and 79 have none.
+- **121 of the 282 large-disease treatment rows gain a candidate step** through the target's GO annotations or
+  Reactome events. 106 of them hold with curated (non-IEA) evidence and part_of alone. No row is covered yet: G3
+  needs sound quotes. A join names the step to search for.
+- **Broad step processes would make the join meaningless.** Most steps carry a broad GO process ("metabolic
+  process", "immune response"). A step process counts only if at most 1 percent of annotated human proteins
+  sit at or below it.
+- **Check against G3.8's hand picks:** dopaminergic transmission for 8 of 13 Parkinson's drugs. MAO-B
+  inhibitors, amantadine and drugs that act on another drug's amount (COMT and decarboxylase inhibitors) need
+  the hand rule. `docs/g3-joins.md`, "G3.12".
+
 ## 2026-12-12 (C11b: round-1 Attack studies out of the default build)
 
 - All nine round-1 studies and `BioLean.Proto.AttackRules` now build through `scripts/dev/lake.sh build Attack2`

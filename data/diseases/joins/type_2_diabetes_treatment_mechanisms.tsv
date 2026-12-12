@@ -1,0 +1,54 @@
+parent_molecule_chembl_id	molecule_name	action_type	target_chembl_id	mechanism_of_action	pubmed_refs	other_refs
+CHEMBL1073	GLIPIZIDE	BLOCKER	CHEMBL2096972	Sulfonylurea receptor 1, Kir6.2 blocker	22260657	DailyMed:setid=07374dc6-a912-45a1-a758-9d0cdca77d5e#nlm34090-1
+CHEMBL1200711	OMEGA-3-ACID ETHYL ESTERS			Unknown		DailyMed:setid=5ada82f0-a5fd-46c9-aecc-f106f614c9f0
+CHEMBL1201497	INSULIN GLARGINE	AGONIST	CHEMBL1981	Insulin receptor agonist		DailyMed:setid=b861fdd9-e134-436e-8c0c-a60dd0006dd3
+CHEMBL1201631	INSULIN HUMAN	AGONIST	CHEMBL1981	Insulin receptor agonist		DailyMed:setid=457531f0-9331-47fe-90b5-b31f284044dc
+CHEMBL121	ROSIGLITAZONE	AGONIST	CHEMBL235	Peroxisome proliferator-activated receptor gamma agonist	14642684	DailyMed:setid=28c31e58-0b27-43e2-bae0-9bbb21420e9f
+CHEMBL1272	REPAGLINIDE	BLOCKER	CHEMBL2096972	Sulfonylurea receptor 1, Kir6.2 blocker	10773014; 11716850; 12196472; 15219283	
+CHEMBL1364	PYRIDOXINE			Supplement		BNF:https://bnf.nice.org.uk/drug/pyridoxine-hydrochloride.html; DailyMed:setid=a56d11c0-b033-4201-85ff-fc710506481a; DailyMed:setid=cca3c335-f43c-4053-b757-5ec48cf103c5
+CHEMBL1422	SITAGLIPTIN	INHIBITOR	CHEMBL284	Dipeptidyl peptidase IV inhibitor		DailyMed:setid=f85a48d0-0407-4c50-b0fa-7673a160bf01; EMA:https://www.ema.europa.eu/en/documents/product-information/sitagliptin-sun-epar-product-information_en.pdf; EMA:https://www.ema.europa.eu/en/medicines/human/EPAR/sitagliptin-accord
+CHEMBL142703	VILDAGLIPTIN	INHIBITOR	CHEMBL284	Dipeptidyl peptidase IV inhibitor	15886245	Other:http://www.ema.europa.eu/ema/index.jsp?curl=pages/medicines/human/medicines/000771/human_med_000803.jsp&mid=WC0b01ac058001d124
+CHEMBL1431	METFORMIN	INHIBITOR	CHEMBL2363065	Mitochondrial complex I (NADH dehydrogenase) inhibitor	23277337; 23358356; 25017630	
+CHEMBL1431	METFORMIN	INHIBITOR	CHEMBL3391681	Mitochondrial glycerol-3-phosphate dehydrogenase inhibitor	24847880	
+CHEMBL1481	GLIMEPIRIDE	BLOCKER	CHEMBL2096972	Sulfonylurea receptor 1, Kir6.2 blocker	8172912; 8529521; 8911984	DailyMed:setid=222b630b-7e09-43b4-9894-3d87f10add91
+CHEMBL1513	IRBESARTAN	ANTAGONIST	CHEMBL227	Type-1 angiotensin II receptor antagonist		EMA:https://www.ema.europa.eu/en/medicines/human/EPAR/ifirmasta; FDA:label/2016/020757s059s067lbl.pdf
+CHEMBL1561	MIGLITOL	INHIBITOR	CHEMBL2074	Maltase-glucoamylase inhibitor	23185202	DailyMed:setid=75711d16-2d27-476e-a312-d5af448a0e25#nlm34090-1
+CHEMBL1561	MIGLITOL	INHIBITOR	CHEMBL2608	Lysosomal alpha-glucosidase inhibitor	23185202	DailyMed:setid=75711d16-2d27-476e-a312-d5af448a0e25#nlm34090-1
+CHEMBL1622	FOLIC ACID					
+CHEMBL1770248	ERTUGLIFLOZIN	INHIBITOR	CHEMBL3884	Sodium/glucose cotransporter 2 inhibitor	21690265	EMA:https://www.ema.europa.eu/en/documents/product-information/segluromet-epar-product-information_en.pdf
+CHEMBL1808388	BEXAGLIFLOZIN	INHIBITOR	CHEMBL3884	Sodium/glucose cotransporter 2 inhibitor		Other:http://adisinsight.springer.com/drugs/800035524; Other:http://www.theracos.com/sglt2-inhibitors/
+CHEMBL2048484	CANAGLIFLOZIN ANHYDROUS	INHIBITOR	CHEMBL3884	Sodium/glucose cotransporter 2 inhibitor		DailyMed:setid=b9057d3b-b104-4f09-8a61-c61ef9d4a3f3#nlm34090-1
+CHEMBL2104391	INSULIN DETEMIR	AGONIST	CHEMBL1981	Insulin receptor agonist		DailyMed:setid=2b8d9730-686b-444b-9941-7b5877255924
+CHEMBL2107830	EMPAGLIFLOZIN	INHIBITOR	CHEMBL3884	Sodium/glucose cotransporter 2 inhibitor		FDA:label/2014/204629s000lbl.pdf
+CHEMBL2107841	ALBIGLUTIDE	AGONIST	CHEMBL1784	Glucagon-like peptide 1 receptor agonist		FDA:label/2014/125431s000lbl.pdf
+CHEMBL2108027	DULAGLUTIDE	AGONIST	CHEMBL1784	Glucagon-like peptide 1 receptor agonist		DailyMed:setid=463050bd-2b1c-40f5-b3c3-0a04bb433309
+CHEMBL2108336	LIXISENATIDE	AGONIST	CHEMBL1784	Glucagon-like peptide 1 receptor agonist		FDA:label/2016/208471Orig1s000lbl.pdf
+CHEMBL2108724	SEMAGLUTIDE	AGONIST	CHEMBL1784	Glucagon-like peptide 1 receptor agonist	22918257; 24608440	
+CHEMBL2110563	CYANOCOBALAMIN			Supplement		DailyMed:setid=2fb653d6-e2b2-4969-831b-c0dc37b9c0cc; FDA:https://www.accessdata.fda.gov/drugsatfda_docs/nda/pre96/016635Orig1s000.pdf
+CHEMBL2181927	FINERENONE	ANTAGONIST	CHEMBL1994	Mineralocorticoid receptor antagonist	24621652	
+CHEMBL237500	LINAGLIPTIN	INHIBITOR	CHEMBL284	Dipeptidyl peptidase IV inhibitor		DailyMed:setid=f6dd9b86-0d18-95d4-2bc7-05591bfdd597
+CHEMBL3039507	SOTAGLIFLOZIN	INHIBITOR	CHEMBL3884	Sodium/glucose cotransporter 2 inhibitor	22739142	
+CHEMBL3039507	SOTAGLIFLOZIN	INHIBITOR	CHEMBL4979	Sodium/glucose cotransporter 1 inhibitor	22739142	
+CHEMBL376359	ALOGLIPTIN	INHIBITOR	CHEMBL284	Dipeptidyl peptidase IV inhibitor		DailyMed:setid=a3768c7e-aa4c-44d3-bc53-43bb7346c0b0
+CHEMBL385517	SAXAGLIPTIN ANHYDROUS	INHIBITOR	CHEMBL284	Dipeptidyl peptidase IV inhibitor		DailyMed:setid=ba48ac4b-9503-4006-f6e2-3b8a83059c03
+CHEMBL398435	TICAGRELOR	NEGATIVE ALLOSTERIC MODULATOR	CHEMBL2001	Purinergic receptor P2Y12 negative allosteric modulator		FDA:label/2011/022433s000lbl.pdf
+CHEMBL404271	ACARBOSE	INHIBITOR	CHEMBL2045	Pancreatic alpha-amylase inhibitor		DailyMed:setid=29a6f213-bc93-4dbd-bab0-744722b6f0b8
+CHEMBL404271	ACARBOSE	INHIBITOR	CHEMBL2074	Maltase-glucoamylase inhibitor		DailyMed:setid=29a6f213-bc93-4dbd-bab0-744722b6f0b8; InterPro:IPR000322
+CHEMBL4084119	LIRAGLUTIDE	AGONIST	CHEMBL1784	Glucagon-like peptide 1 receptor agonist		DailyMed:setid=5a9ef4ea-c76a-4d34-a604-27c5b505f5a4
+CHEMBL414357	EXENATIDE	AGONIST	CHEMBL1784	Glucagon-like peptide 1 receptor agonist		FDA:label/2015/022200s015s016s017s018lbl.pdf
+CHEMBL4297839	TIRZEPATIDE	AGONIST	CHEMBL1784	Glucagon-like peptide 1 receptor agonist	33325008	
+CHEMBL4297839	TIRZEPATIDE	AGONIST	CHEMBL4383	Gastric inhibitory polypeptide receptor agonist	33325008	
+CHEMBL429910	DAPAGLIFLOZIN	INHIBITOR	CHEMBL3884	Sodium/glucose cotransporter 2 inhibitor		DailyMed:setid=fc6ae30e-868b-4ac9-b69d-900922503998
+CHEMBL4594581	INSULIN ICODEC	AGONIST	CHEMBL1981	Insulin receptor agonist		EMA:https://www.ema.europa.eu/en/medicines/human/EPAR/awiqli
+CHEMBL472	GLYBURIDE	BLOCKER	CHEMBL2096972	Sulfonylurea receptor 1, Kir6.2 blocker		FDA:label/2015/020051s021lbl.pdf; Wikipedia:Glyburide#Mechanism_of_action
+CHEMBL493	BROMOCRIPTINE	AGONIST	CHEMBL2331075	D2-like dopamine receptor agonist	17016425	DailyMed:setid=93a0696b-b261-4262-9e06-f3180b419f8f#nlm34090-1
+CHEMBL498	CHLORPROPAMIDE	BLOCKER	CHEMBL2096972	Sulfonylurea receptor 1, Kir6.2 blocker	10194514; 22260657	FDA:label/2011/011641s066lbl.pdf; Wikipedia:Chlorpropamide
+CHEMBL595	PIOGLITAZONE	AGONIST	CHEMBL235	Peroxisome proliferator-activated receptor gamma agonist		DailyMed:setid=d2ddc491-88a9-4063-9150-443b4fa4330c
+CHEMBL6068331	COLESEVELAM	SEQUESTERING AGENT	CHEMBL2364175	Bile acids sequestering agent		DailyMed:setid=4a06d3b2-7229-4398-baba-5d0a72f63821#nlm34090-1
+CHEMBL672	FENOFIBRATE	AGONIST	CHEMBL239	Peroxisome proliferator-activated receptor alpha agonist		DailyMed:setid=24790a18-0291-4b88-a724-acac43b616ce
+CHEMBL782	TOLBUTAMIDE	BLOCKER	CHEMBL2096972	Sulfonylurea receptor 1, Kir6.2 blocker	9647478; 10455193; 11226127; 18220763	
+CHEMBL783	NATEGLINIDE	BLOCKER	CHEMBL2096972	Sulfonylurea receptor 1, Kir6.2 blocker	10773014; 11716850; 12196472; 12604678	
+CHEMBL817	TOLAZAMIDE	BLOCKER	CHEMBL2096972	Sulfonylurea receptor 1, Kir6.2 blocker	8799949; 10354277	
+CHEMBL857	BIOTIN					
+CHEMBL925	TYROSINE					
+CHEMBL981	FENOFIBRIC ACID	AGONIST	CHEMBL239	Peroxisome proliferator-activated receptor alpha agonist		DailyMed:setid=86c49aff-0a4a-46b5-ac6e-26789bf17c9b

@@ -1,0 +1,28 @@
+parent_molecule_chembl_id	molecule_name	action_type	target_chembl_id	mechanism_of_action	pubmed_refs	other_refs
+CHEMBL1064	SIMVASTATIN	INHIBITOR	CHEMBL402	HMG-CoA reductase inhibitor		DailyMed:setid=e9e50cdb-4cef-4d03-9fb6-973d0c2bf293
+CHEMBL1144	PRAVASTATIN	INHIBITOR	CHEMBL402	HMG-CoA reductase inhibitor		DailyMed:setid=897ad8b7-921d-eb02-a61c-3419e662a2da
+CHEMBL1160819	AMMONIA SOLUTION, STRONG			Diagnostic agent		DailyMed:setid=a4a2bb1a-1ecc-48e4-a87b-60fc583f61ce
+CHEMBL1168	RAMIPRIL	INHIBITOR	CHEMBL1808	Angiotensin-converting enzyme inhibitor		FDA:label/2015/019901s065lbl.pdf
+CHEMBL1311	ISOSORBIDE MONONITRATE	ACTIVATOR	CHEMBL2111348	Soluble guanylate cyclase activator		FDA:nda/98/75041_Isosorbide%20Mononitrate_prntlbl.pdf; ISBN:9780702034718 PP. 260-261
+CHEMBL1487	ATORVASTATIN	INHIBITOR	CHEMBL402	HMG-CoA reductase inhibitor		DailyMed:setid=6ccdb6f3-22c7-5b48-46bc-ce4a4c65eb4d#section-13
+CHEMBL1491	AMLODIPINE	BLOCKER	CHEMBL2095229	Voltage-gated L-type calcium channel blocker		DailyMed:setid=15416229-d7d3-5bfb-a373-71575c36d5cf#section-13; FDA:label/2019/211340s000lbl.pdf; Wikipedia:Amlodipine; Wikipedia:Dihydropyridine; Wikipedia:L-type_calcium_channel; Wikipedia:Voltage-dependent_calcium_channel
+CHEMBL1496	ROSUVASTATIN	INHIBITOR	CHEMBL402	HMG-CoA reductase inhibitor		DailyMed:setid=e498b80d-7177-4f9d-8471-2e8f913196af
+CHEMBL1581	PERINDOPRIL	INHIBITOR	CHEMBL1808	Angiotensin-converting enzyme inhibitor		FDA:label/2015/020184s022lbl.pdf; FDA:label/2015/205003s001lbl.pdf
+CHEMBL198362	RIVAROXABAN	INHIBITOR	CHEMBL244	Coagulation factor X inhibitor		DailyMed:setid=10db92f9-2300-4a80-836b-673e1ae91610#nlm34090-1
+CHEMBL2109540	ALIROCUMAB	INHIBITOR	CHEMBL2929	Subtilisin/kexin type 9 inhibitor		DailyMed:setid=446f6b5c-0dd4-44ff-9bc2-c2b41f2806b4
+CHEMBL2110557	RUBIDIUM CHLORIDE					
+CHEMBL2364655	EVOLOCUMAB	INHIBITOR	CHEMBL2929	Subtilisin/kexin type 9 inhibitor		DailyMed:setid=709338ae-ab8f-44a9-b7d5-abaabec3493a
+CHEMBL24	ATENOLOL	ANTAGONIST	CHEMBL213	Beta-1 adrenergic receptor antagonist		DailyMed:setid=f36d4ed3-dcbb-4465-9fa6-1da811f555e6
+CHEMBL25	ASPIRIN	INHIBITOR	CHEMBL2094253	Cyclooxygenase inhibitor	17131625; 17258197	Wikipedia:Aspirin#Mechanism_of_action
+CHEMBL27	PROPRANOLOL	ANTAGONIST	CHEMBL210	Beta-2 adrenergic receptor antagonist		DailyMed:setid=fce692df-1e68-465e-8dda-0cb01320608c; Wikipedia:Propranolol
+CHEMBL27	PROPRANOLOL	ANTAGONIST	CHEMBL213	Beta-1 adrenergic receptor antagonist		DailyMed:setid=fce692df-1e68-465e-8dda-0cb01320608c; Wikipedia:Propranolol
+CHEMBL3545313	BEMPEDOIC ACID	INHIBITOR	CHEMBL3720	ATP-citrate synthase inhibitor		FDA:label/2020/211616s000lbl.pdf
+CHEMBL398435	TICAGRELOR	NEGATIVE ALLOSTERIC MODULATOR	CHEMBL2001	Purinergic receptor P2Y12 negative allosteric modulator		FDA:label/2011/022433s000lbl.pdf
+CHEMBL4302512	THALLOUS CHLORIDE					
+CHEMBL503	LOVASTATIN	INHIBITOR	CHEMBL402	HMG-CoA reductase inhibitor		DailyMed:setid=10a557fe-6620-4b15-862a-d3ff5dece612
+CHEMBL573	NIACIN					
+CHEMBL6069485	TECHNETIUM SESTAMIBI			Diagnostic agent		DailyMed:setid=07c893fc-cfba-1d98-0232-6448463afb87
+CHEMBL6622	ISOSORBIDE DINITRATE	ACTIVATOR	CHEMBL2111348	Soluble guanylate cyclase activator		DailyMed:setid=7ec5ba03-6164-4199-a333-7cd8d7c75e17; Wikipedia:Isosorbide_dinitrate; Wikipedia:Nitric_oxide; Wikipedia:Nitrovasodilator; Wikipedia:Soluble_guanylyl_cyclase
+CHEMBL730	NITROGLYCERIN	ACTIVATOR	CHEMBL2111348	Soluble guanylate cyclase activator		FDA:label/2016/021780s007lbl.pdf; Wikipedia:Nitric_oxide; Wikipedia:Nitroglycerin; Wikipedia:Nitrovasodilator; Wikipedia:Soluble_guanylyl_cyclase
+CHEMBL932	DIPYRIDAMOLE	INHIBITOR	CHEMBL1997	Equilibrative nucleoside transporter 1 inhibitor		DailyMed:setid=ae7585ec-1280-40fe-b888-613b8a0e6ef6; UniProt:Q99808#section_comments
+CHEMBL932	DIPYRIDAMOLE	INHIBITOR	CHEMBL2363066	3',5'-cyclic phosphodiesterase inhibitor	15672122	DailyMed:setid=ae7585ec-1280-40fe-b888-613b8a0e6ef6; Wikipedia:Dipyridamole#Mechanism_and_effects

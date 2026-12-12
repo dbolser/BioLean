@@ -1,0 +1,9 @@
+parent_molecule_chembl_id	molecule_name	action_type	target_chembl_id	mechanism_of_action	pubmed_refs	other_refs
+CHEMBL1433	DOXYCYCLINE ANHYDROUS	INHIBITOR	CHEMBL2363135	Bacterial 70S ribosome inhibitor	27246781	DailyMed:setid=bfd09049-1777-43e7-bf79-ceea4bdce13b
+CHEMBL1433	DOXYCYCLINE ANHYDROUS	INHIBITOR	CHEMBL280	Matrix metalloproteinase 13 inhibitor	17199549; 20370419; 20592239	DailyMed:setid=3105a84b-655e-4940-9d11-4209cdb05d6b
+CHEMBL1433	DOXYCYCLINE ANHYDROUS	INHIBITOR	CHEMBL332	Matrix metalloproteinase-1 inhibitor	17199549; 20370419; 20592239	DailyMed:setid=3105a84b-655e-4940-9d11-4209cdb05d6b
+CHEMBL1433	DOXYCYCLINE ANHYDROUS	INHIBITOR	CHEMBL4073	Matrix metalloproteinase 7 inhibitor	17199549; 20370419; 20592239	DailyMed:setid=3105a84b-655e-4940-9d11-4209cdb05d6b
+CHEMBL1433	DOXYCYCLINE ANHYDROUS	INHIBITOR	CHEMBL4588	Matrix metalloproteinase 8 inhibitor	17199549; 20370419; 20592239	DailyMed:setid=3105a84b-655e-4940-9d11-4209cdb05d6b
+CHEMBL2108939	VIBRIO CHOLERAE, LIVE ATTENUATED			Biological vaccine - induces immune response		BNF:https://bnf.nice.org.uk/drug/cholera-vaccine.html
+CHEMBL6068352	VIBRIO CHOLERAE TOXIN B SUBUNIT	VACCINE ANTIGEN	CHEMBL5500284	Cholera enterotoxin subunit B vaccine antigen		EMA:https://www.ema.europa.eu/en/medicines/human/EPAR/dukoral
+CHEMBL6068353	VIBRIO CHOLERAE, INACTIVATED			Biological vaccine - induces immune response		EMA:https://www.ema.europa.eu/en/medicines/human/EPAR/dukoral
