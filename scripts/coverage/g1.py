@@ -73,6 +73,8 @@ def counts(verdicts_path: pathlib.Path = VERDICTS_TSV) -> dict[str, dict]:
         "facts_judged": sum(len(r.facts) for r in pinned),
         "split_votes": sum(r.board == "AQA" and r.kind in judge.KNOWLEDGE_KINDS and r.key in verdicts
                            and len(set((verdicts[r.key].get("draw_verdicts") or "").split(";"))) > 1 for r in rows),
+        "tiebreaks": sum(r.board == "AQA" and r.kind in judge.KNOWLEDGE_KINDS and bool(verdicts.get(r.key, {}).get("tiebreak"))
+                         for r in rows),
         "facts_stated": sum(len([f for f in (verdicts[r.key].get("facts_stated") or "").split(";") if f]) for r in pinned),
     }
     return out
@@ -100,7 +102,8 @@ def main(argv: list[str] | None = None) -> None:
         f"{meta['facts_judged']} facts are stated."
     )
     print(f"Each verdict is the vote of up to {judge.DRAWS} judge draws; on {meta['split_votes']} of G1's rows the "
-          "draws disagreed.")
+          f"draws disagreed, and on {meta['tiebreaks']} of them they split on whole, so one {judge.TIEBREAK} draw "
+          "settled the row.")
     print()
     print("whole: the read-back says the whole row; part: some of it; none: none of it;")
     print("no claims: no claim is mapped to the row, or a mapped claim does not compile;")
