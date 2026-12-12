@@ -129,7 +129,10 @@ def main():
     else:
         eco_obo = Path("/tmp") / f"eco-{ECO_RELEASE}.obo"
         if not eco_obo.exists():
-            urllib.request.urlretrieve(ECO_URL, eco_obo)
+            # Download beside the target, then rename, so a broken download is never cached.
+            partial = eco_obo.with_name(eco_obo.name + ".part")
+            urllib.request.urlretrieve(ECO_URL, partial)
+            partial.replace(eco_obo)
     sha = hashlib.sha256(eco_obo.read_bytes()).hexdigest()
     if sha != ECO_SHA256:
         raise SystemExit(f"{eco_obo}: sha256 {sha}, expected the pinned {ECO_SHA256}")
