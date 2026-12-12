@@ -40,11 +40,10 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
-- **C4** Evidence-code table. Opus 5.5 (personal), delegated worktree, started 2026-12-11 22:55 UTC.
-  Rule 4 answer: import the GO-to-ECO mapping file the ECO project publishes (gaf-eco-mapping) instead of mapping by hand.
 - **G2.2** Import Cell Ontology immune cells. Opus 5.5 (personal), delegated worktree, started 2026-12-12 00:10 UTC.
 - **G3.3** DisMech file to an unsigned skeleton in Lean. Fable 5.2 run failed part-way; Opus 5.5 (personal) finishing it in a delegated worktree, restarted 2026-12-11 23:51 UTC.
 - **G3.5** The evidence search as one script. Opus 5.5, delegated worktree, started 2026-12-12 00:45 UTC.
+- **G2.3** Import human experimental GO annotations, immune branch. Opus 5.5, delegated worktree, started 2026-12-12 01:20 UTC.
 
 ## Ready
 
@@ -82,7 +81,7 @@ Days 3 to 6:
   fixed blockers.
 - **G1.4 One AQA section end to end** (bulk, deep review; after G1.2). 3.1 biological molecules,
   from the specification; cost per row.
-- **G2.3 Import human experimental GO annotations, immune branch** (code; after C4, G2.1). Print
+- **G2.3 Import human experimental GO annotations, immune branch** (code; C4 and G2.1 merged, ready). Print
   the processes and genes shares.
 - **G2.4 Evidence by species** (code; G2.1 merged). Human against other species in the immune
   annotations and Reactome reactions.
@@ -98,7 +97,7 @@ Days 3 to 6:
   the "now" column above.
 
 Days 6 to 10:
-- **G2.5 GO-CAM importer** (code; after C4). **G2.8 Reactome importer** (code; after G2.6, C1).
+- **G2.5 GO-CAM importer** (code; C4 merged, ready). **G2.8 Reactome importer** (code; after G2.6, C1).
 - **G2.7 Does the cited paper say it?** (bulk, deep; after G2.3, G2.6). 100 rows per source, two
   checkers; a source below 80 percent does not count as evidence.
 - **G2.9 Inborn errors of immunity as rows** (code, bulk; G2.1 merged: start from
@@ -203,6 +202,9 @@ Any time:
 
 ## Done (last 7 days)
 
+- 2026-12-12 pull request 17 (C4, Opus): `data/evidence/evidence_codes.tsv` and `biolean.evidence.lookup`.
+  26 GO codes and 2,200 of 2,217 ECO terms mapped to our 13 kinds, from ECO's own GO-to-ECO file; Lean
+  `Evidence` keeps the ECO code. ECO cannot tell in vivo from in vitro direct assays. G2.3 and G2.5 unblocked.
 - 2026-12-12 pull request 18 (G1.13a2, Opus 5.5): **no-go; atomic facts are worse.** Section 3.1, 12
   heading rows, merge route run twice with atomic-fact prompts (`write_facts.py --atomic`). Haiku judge:
   run 1 states 58 of 73 hand-written facts (79.5 percent), run 2 60 (82.2), against 64 with the v1 prompts.
