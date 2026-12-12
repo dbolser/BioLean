@@ -46,6 +46,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
+- **G2.17c Human functions through GO's logical definitions** (Opus 5.5, branch `t3/human-go-functions`, 2026-12-12).
 - **G1.11b Compile the Kimball claims** (PR 41; Opus review-fix agent for its 13 CodeRabbit threads, 2026-12-12 09:5x UTC).
 
 ## Ready
@@ -110,10 +111,6 @@ Days 1 to 3:
   for them (G2.17, G2.17b). Most are marker-defined subsets (CD38-positive naive B cell, DN2b thymocyte). Before any
   search, ask Dan whether a marker-defined subset may take its parent's function (the is_a question under Blocked): it
   would cover most of the 160 at once.
-- **G2.17c Human functions through GO's logical definitions** (code, small; from G2.17). Annotations to a GO term
-  defined on a cell (occurs_in, process has causal agent, results in movement of; go-plus) give `cell capable_of term`
-  with human papers. For the 185 it adds only basophil (chemotaxis, PMID 17082651), but it adds human evidence to cells
-  that now have only mouse functions; count that first.
 - **G2.7 note from G2.12:** CL definition papers are now attached to every statement of their cell
   (`BioLean.Lib.Immune.Cells`, ECO:0000304). Add them to G2.7's sample: does the paper support the
   definition, and the attached statement (an inferred is_a or a marker may not be in the paper)?
