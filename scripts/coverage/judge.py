@@ -46,6 +46,7 @@ SPEC_TSV = ROOT / "data/alevel/spec.tsv"
 MAPPING_TSV = ROOT / "data/alevel/mapping.tsv"
 JUDGE_DIR = ROOT / "data/alevel/judge"
 SELECTED_TSV = JUDGE_DIR / "selected.tsv"
+WRITTEN_DIR = ROOT / "data/alevel/written"
 VERDICT_COLUMNS = ["board", "spec_id", "input_sha256", "model", "verdict", "cost_usd", "reason", "facts_stated"]
 VERDICTS = ("yes", "partly", "no")
 VERBATIM_TSV = ROOT / "data/alevel/source/spec_verbatim.tsv"  # git-ignored board wording
@@ -145,20 +146,36 @@ def load_selected(path: pathlib.Path | None = None) -> dict[tuple[str, str], tup
     return {(r["board"], r["spec_id"]): tuple(x for x in r["chosen_ids"].split(";") if x) for r in read_tsv(path)}
 
 
+def load_written() -> dict[tuple[str, str], tuple[str, ...]]:
+    """Claims written for a row by hand (task G1.4): `data/alevel/written/<board>-<section>.tsv`,
+    whose `rows` column names the rows each claim was written for."""
+    out: dict[tuple[str, str], tuple[str, ...]] = {}
+    for p in sorted(WRITTEN_DIR.glob("*.tsv")):
+        if p.name == "entities.tsv":
+            continue
+        board = p.stem.split("-")[0].upper()
+        for r in read_tsv(p):
+            for spec_id in r["rows"].split(";"):
+                out[(board, spec_id)] = (*out.get((board, spec_id), ()), r["id"])
+    return out
+
+
 def load_rows(selected: bool = True) -> list[Row]:
-    """Every specification row. A row's claims are the keyword mapper's (`mapping.tsv`) followed by
-    any more the selector chose (`selected.tsv`); `selected=False` gives the mapper's alone, which
-    the judge-choice runs of G1.2 read."""
+    """Every specification row. A row's claims are the keyword mapper's (`mapping.tsv`), then any
+    more the selector chose (`selected.tsv`), then the ones written for the row (`written/`);
+    `selected=False` gives the mapper's alone, which the judge-choice runs of G1.2 read."""
     spec = read_tsv(SPEC_TSV)
     pinned = facts_mod.load_facts()
     mapping = {(r["board"], r["spec_id"]): r for r in read_tsv(MAPPING_TSV)}
     chosen = load_selected() if selected else {}
+    written = load_written() if selected else {}
     rows = []
     for s in spec:
         m = mapping[(s["board"], s["spec_id"])]
-        ids = tuple(x for x in m["matching_claim_ids"].split(";") if x)
-        ids += tuple(x for x in chosen.get((s["board"], s["spec_id"]), ()) if x not in ids)
         key = (s["board"], s["spec_id"])
+        ids = tuple(x for x in m["matching_claim_ids"].split(";") if x)
+        for more in (chosen.get(key, ()), written.get(key, ())):
+            ids += tuple(x for x in more if x not in ids)
         fs = pinned.get(key, ()) if facts_mod.is_heading(*key, s["paraphrase"]) else ()
         rows.append(Row(s["board"], s["spec_id"], s["topic"], s["kind"], s["paraphrase"], ids, fs))
     return rows
@@ -333,6 +350,8 @@ def cmd_run(args: argparse.Namespace) -> None:
         todo = [r for r in todo if r.facts] if args.facts_only else todo
     if args.board:
         todo = [r for r in todo if r.board == args.board]
+    if args.section:
+        todo = [r for r in todo if r.spec_id.startswith(args.section + ".")]
     mode = (args.control, args.drop_one)
     out = pathlib.Path(args.out).resolve()
     JUDGE_DIR.mkdir(parents=True, exist_ok=True)
@@ -420,6 +439,7 @@ def main(argv: list[str] | None = None) -> None:
     r.add_argument("--out", required=True)
     r.add_argument("--sample", type=int, default=0, help="judge only the fixed validation sample of this size")
     r.add_argument("--board", choices=["AQA", "OCR"])
+    r.add_argument("--section", help="only rows of this section, by spec id prefix (3.1)")
     r.add_argument("--control", action="store_true",
                    help="positive control: the claims are the row's own paraphrase, or its required facts")
     r.add_argument("--facts-only", action="store_true", help="only rows that have pinned required facts")
