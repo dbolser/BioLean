@@ -454,7 +454,7 @@ Any time:
 
 ## Done (last 7 days)
 
-- 2026-12-12 pull request PRNUM (G1.12f, Opus 5.5): judge votes. **G1 197 to 199 of 301 (65.4 to 66.1 percent).** Each
+- 2026-12-12 pull request 82 (G1.12f, Opus 5.5): judge votes. **G1 197 to 199 of 301 (65.4 to 66.1 percent).** Each
   AQA row is now the vote of 3 Haiku draws (median verdict; a required fact counts when 2 of 3 draws state it); the
   cache key gained a draw index (`biolean/model_calls.py`), draw 0 keeps every earlier answer. 538 calls through the
   subagent route. 5 rows move: 3.2.4-8, 3.2.4-9, 3.6.1.2-1 to whole; 3.4.2-2 whole to in part; 3.5.4-5 none to in part.
