@@ -541,3 +541,119 @@ low_o2_animal	taxon	BLN:low_o2_animal	animal of an oxygen-poor habitat
 active_animal	taxon	BLN:active_animal	animal with a high metabolic rate
 high_o2_animal	taxon	BLN:high_o2_animal	animal of an oxygen-rich habitat
 inactive_animal	taxon	BLN:inactive_animal	animal with a low metabolic rate
+photon	chemical	CHEBI:30212	photon
+co2	chemical	CHEBI:16526	carbon dioxide
+electron	chemical	CHEBI:10545	electron
+hydron	chemical	CHEBI:15378	hydron
+nadp	chemical	CHEBI:18009	NADP(+)
+nadph	chemical	CHEBI:16474	NADPH
+nad	chemical	CHEBI:15846	NAD(+)
+nadh	chemical	CHEBI:16908	NADH
+fad	chemical	CHEBI:16238	FAD
+fadh2	chemical	CHEBI:17877	FADH2
+chlorophyll	chemical	CHEBI:28966	chlorophyll
+rubp	chemical	CHEBI:16710	D-ribulose 1,5-bisphosphate
+gp	chemical	CHEBI:17050	3-phosphoglyceric acid
+triose_phosphate	chemical	CHEBI:17138	glyceraldehyde 3-phosphate
+glucose_phosphate	chemical	CHEBI:21008	glucose phosphate
+pyruvate	chemical	CHEBI:15361	pyruvate
+lactate	chemical	CHEBI:24996	lactate
+ethanol	chemical	CHEBI:16236	ethanol
+coenzyme_a	chemical	CHEBI:15346	coenzyme A
+acetyl_coa	chemical	CHEBI:15351	acetyl-CoA
+acetyl_group	chemical	CHEBI:40574	acetyl group
+oxaloacetate	chemical	CHEBI:16452	oxaloacetate(2-)
+citrate	chemical	CHEBI:16947	citrate(3-)
+organic_compound	chemical	CHEBI:50860	organic molecular entity
+nitrate	chemical	CHEBI:17632	nitrate
+fertiliser	chemical	CHEBI:33287	fertilizer
+nitrogen_atom	chemical	CHEBI:25555	nitrogen atom
+phosphorus_atom	chemical	CHEBI:28659	phosphorus atom
+thylakoid_membrane	component	GO:0042651	thylakoid membrane
+chloroplast_stroma	component	GO:0009570	chloroplast stroma
+inner_mito_membrane	component	GO:0005743	mitochondrial inner membrane
+mito_matrix	component	GO:0005759	mitochondrial matrix
+light_absorption	process	GO:0016037	light absorption
+light_reaction	process	GO:0019684	photosynthesis, light reaction
+dark_reaction	process	GO:0019685	photosynthesis, dark reaction
+photo_etc	process	GO:0009767	photosynthetic electron transport chain
+photophosphorylation	process	GO:0009777	photosynthetic phosphorylation
+etc_proton_transport	process	GO:0015990	electron transport coupled proton transport
+pmf_atp_synthesis	process	GO:0015986	proton motive force-driven ATP synthesis
+mito_atp_synthesis	process	GO:0042776	proton motive force-driven mitochondrial ATP synthesis
+calvin_cycle	process	GO:0019253	reductive pentose-phosphate cycle
+glycolysis	process	GO:0006096	glycolytic process
+aerobic_respiration	process	GO:0009060	aerobic respiration
+fermentation	process	GO:0006113	fermentation
+pyruvate_fermentation	process	GO:0019660	pyruvate fermentation
+lactate_fermentation	process	GO:0019244	pyruvate fermentation to lactate
+ethanol_fermentation	process	GO:0019655	pyruvate fermentation to ethanol
+pyruvate_import	process	GO:0006850	pyruvate import into mitochondria
+link_reaction	process	GO:0006086	pyruvate decarboxylation to acetyl-CoA
+krebs_cycle	process	GO:0006099	tricarboxylic acid cycle
+oxphos	process	GO:0006119	oxidative phosphorylation
+resp_etc	process	GO:0022904	respiratory electron transport chain
+lipid_catabolism	process	GO:0016042	lipid catabolic process
+aa_catabolism	process	GO:0009063	amino acid catabolic process
+biosynthesis	process	GO:0009058	biosynthetic process
+growth	process	GO:0040007	growth
+calorimetry	process	CHMO:0000682	calorimetry
+biogeochemical_cycling	process	ENVO:02500009	biogeochemical cycling
+nitrogen_cycling	process	ENVO:01001330	nitrogen cycling
+phosphorus_cycling	process	ENVO:01001332	phosphorous cycling
+harvest	process	AGRO:00000025	harvest process
+plants	taxon	NCBITaxon:33090	Viridiplantae
+air	anatomy	ENVO:00002005	air
+soil	anatomy	ENVO:00001998	soil
+detritus	anatomy	ENVO:01001103	detritus
+animal_manure	anatomy	ENVO:00003031	animal manure
+rate_quality	phenotype	PATO:0000161	rate
+photoionisation	process	BLN:photoionisation	photoionisation of chlorophyll
+photolysis	process	BLN:photolysis	photolysis of water
+rubp_carboxylation	process	BLN:rubp_carboxylation	carboxylation of ribulose bisphosphate
+gp_reduction	process	BLN:gp_reduction	reduction of glycerate 3-phosphate to triose phosphate
+rubp_regeneration	process	BLN:rubp_regeneration	regeneration of ribulose bisphosphate from triose phosphate
+glucose_phosphorylation	process	BLN:glucose_phosphorylation	phosphorylation of glucose using ATP
+tp_formation	process	BLN:tp_formation	splitting of phosphorylated hexose into triose phosphate
+tp_oxidation	process	BLN:tp_oxidation	oxidation of triose phosphate to pyruvate
+pyruvate_oxidation	process	BLN:pyruvate_oxidation	oxidation of pyruvate to an acetyl group
+acetyl_coa_formation	process	BLN:acetyl_coa_formation	joining of an acetyl group to coenzyme A
+citrate_formation	process	BLN:citrate_formation	reaction of acetyl-CoA with oxaloacetate
+substrate_level_phos	process	BLN:substrate_level_phos	substrate-level phosphorylation
+fertiliser_application	process	BLN:fertiliser_application	application of fertiliser to land
+livestock_removal	process	BLN:livestock_removal	removal of livestock from land
+food_web_simplification	process	BLN:food_web_simplification	simplification of the food web of farmland
+livestock_confinement	process	BLN:livestock_confinement	keeping livestock warm and restricting their movement
+rubisco	protein	BLN:rubisco	rubisco (ribulose bisphosphate carboxylase)
+artificial_fertiliser	chemical	BLN:artificial_fertiliser	artificial (inorganic) fertiliser
+herbivores	taxon	BLN:herbivores	herbivores
+decomposers	taxon	BLN:decomposers	decomposers
+consumers	taxon	BLN:consumers	consumers (organisms that feed on other organisms)
+microorganisms	taxon	BLN:microorganisms	microorganisms
+biomass	anatomy	BLN:biomass	biomass
+dry_biomass	anatomy	BLN:dry_biomass	dry biomass
+chem_energy	phenotype	BLN:chem_energy	chemical energy content
+carbon_mass_per_area	phenotype	BLN:carbon_mass_per_area	mass of carbon per unit area
+dry_mass_per_area	phenotype	BLN:dry_mass_per_area	dry mass per unit area
+energy_per_area	phenotype	BLN:energy_per_area	chemical energy per unit area or volume
+gpp	phenotype	BLN:gpp	gross primary production (GPP)
+npp	phenotype	BLN:npp	net primary production (NPP)
+plant_resp_loss	phenotype	BLN:plant_resp_loss	energy lost to the environment by plant respiration (R)
+primary_production	phenotype	BLN:primary_production	primary production
+secondary_production	phenotype	BLN:secondary_production	secondary production
+consumer_net_production	phenotype	BLN:consumer_net_production	net production of a consumer (N)
+food_energy_intake	phenotype	BLN:food_energy_intake	chemical energy a consumer takes in as food (I)
+faeces_urine_loss	phenotype	BLN:faeces_urine_loss	chemical energy lost in faeces and urine (F)
+consumer_resp_loss	phenotype	BLN:consumer_resp_loss	energy lost by a consumer's respiration (R)
+primary_productivity	phenotype	BLN:primary_productivity	primary productivity
+secondary_productivity	phenotype	BLN:secondary_productivity	secondary productivity
+per_area_per_time	phenotype	BLN:per_area_per_time	amount of biomass or energy per unit area per unit time
+herbivore_intake	phenotype	BLN:herbivore_intake	chemical energy herbivores take in as food
+decomposer_intake	phenotype	BLN:decomposer_intake	chemical energy decomposers take in from dead matter
+energy_lost_other_chains	phenotype	BLN:energy_lost_other_chains	energy lost to food chains that do not lead to humans
+resp_loss_human_chain	phenotype	BLN:resp_loss_human_chain	energy lost by respiration along a human food chain
+transfer_efficiency	phenotype	BLN:transfer_efficiency	efficiency of energy transfer to humans
+feces	anatomy	UBERON:0001988	feces
+urine	anatomy	UBERON:0001088	urine
+phospho_sugar	chemical	CHEBI:33447	phospho sugar
+aldotriose_phosphate	chemical	CHEBI:35142	aldotriose phosphate
