@@ -46,6 +46,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
+- **G2.13b The last 25 step-less inborn errors** (Opus 5.5, branch `t3/g2-13b-step-less-inborn-errors`, 2026-12-12).
 - **G1.11b Compile the Kimball claims** (PR 41; Opus review-fix agent for its 13 CodeRabbit threads, 2026-12-12 09:5x UTC).
 
 ## Ready
@@ -76,10 +77,6 @@ Days 1 to 3:
   OMIM 617006 by reading, but no rule picks it; POLR3A and SH2B3 fit no candidate by inheritance (correctly none).
 - **G2.9e IUIS cell columns as cell links** (code, small). Link IUIS's own T, B, NK and neutrophil count columns to
   the CL cells (`BioLean.Immune.CL`), cited to the IUIS paper (PMID 41608114). Left over from G2.9b.
-- **G2.13b The last 25 step-less inborn errors** (code, small; from G2.13). 20 rows of 19 genes have a UniProt
-  Function note with only "by similarity" (ECO:0000250) evidence or none (RAG2, FANCA, FANCF, IL21R, TNFRSF9 ...);
-  5 are RNA genes (RMRP, RNU4ATAC, RNU7-1, SNORA31, TERC) that the protein-only GAF filter skips. Rule 4 first: GO's
-  RNAcentral annotations for the RNA genes; Reactome reactions of the 19 proteins. Of the 25, count those with a symptom.
 - **G2.13c UniProt disease notes against the 8 `conflict` rows** (code, tiny; from G2.13). For STING1, OAS1, OAS2 and
   IL1R1, UniProt cites a paper for an immune disease of the gene that HPO's inheritance check rejects. Compare
   UniProt's and IUIS's inheritance; a rule may take UniProt's disease when its MIM id is the gene's one OMIM disease.
