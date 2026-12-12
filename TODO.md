@@ -445,7 +445,7 @@ Any time:
 
 ## Done (last 7 days)
 
-- 2026-12-12 pull request PRNUM (G1.11e, Opus 5.5): Kimball claims selectable. **G1 unchanged, 197 of 301 whole** (58 in
+- 2026-12-12 pull request 77 (G1.11e, Opus 5.5): Kimball claims selectable. **G1 unchanged, 197 of 301 whole** (58 in
   part, 14 not at all, 32 no claim; was 57, 13, 34). A Kimball claim was a candidate for 53 rows, chosen for 3: 3.2.4-12
   vaccination gained its first claim (in part, both judges), 3.2.4-15 HIV no to in part for Opus, 3.3.4.2-1 unchanged.
   None made a row worse. Selector noise on our own claims: 3.1.3-9 and 3.8.4.1-4 to whole, 3.3.2-4 and 3.8.2.2-2 lost
