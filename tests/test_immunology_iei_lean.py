@@ -1,0 +1,79 @@
+"""G2.9: every IUIS inborn error is a Lean row; steps reuse the G2.3 GO statements; symptoms carry HPO papers; the
+summary the script printed agrees with the Lean it generated."""
+import csv, pathlib, re, subprocess, sys
+
+import pytest
+
+from biolean.evidence import lookup
+
+ROOT = pathlib.Path(__file__).parents[1]
+DATA = ROOT / 'data' / 'immunology'
+LEAN = ROOT / 'BioLean' / 'Lib' / 'Immune'
+SCRIPT = ROOT / 'scripts' / 'immunology' / 'import_iei.py'
+ROW = re.compile(r'^def (row\d{3}) : Row :=\n  \{ id := "(.*)", gene := (.*), diseases := \[(.*)\],\n'
+                 r'    cause := \[(.*)\],\n    steps := (.*),\n    symptoms := (.*) \}$', re.M)
+
+
+def tsv(name):
+    with open(DATA / name, newline='', encoding='utf-8') as f:
+        return list(csv.DictReader(f, delimiter='\t'))
+
+
+def rows():
+    return ROW.findall((LEAN / 'IEI.lean').read_text())
+
+
+def test_every_iuis_row_is_a_lean_row_in_list_order():
+    ids = [r['id'] for r in tsv('iei.tsv')]
+    assert [r[1] for r in rows()] == ids
+    listed = re.search(r'^def rows : List Row := \[\n(.*?)\]$', (LEAN / 'IEI.lean').read_text(), re.M | re.S)[1]
+    assert re.findall(r'row\d{3}', listed) == [r[0] for r in rows()]
+    assert [r['id'] for r in tsv('iei_stated.tsv')] == ids
+
+
+def test_steps_reuse_the_go_statements():
+    go = {m for p in LEAN.glob('GOAnnotations[0-9]*.lean') for m in re.findall(r'^def (gene_\S+) : Gene', p.read_text(), re.M)}
+    for r in rows():  # steps are GO gene products' statements and nothing else
+        assert re.fullmatch(r'\[\]|GO\.gene_\S+\.statements( \+\+ GO\.gene_\S+\.statements)*', r[5]), r[5]
+    used = {g for r in rows() for g in re.findall(r'GO\.(gene_\S+)\.statements', r[5])}
+    assert used and used <= go
+    # nothing of GO's or CL's is redefined here
+    assert not re.search(r'^def (GO|CL|UniProtKB)_', (LEAN / 'IEIEntities.lean').read_text(), re.M)
+
+
+def test_summary_tsv_matches_the_lean():
+    stated = tsv('iei_stated.tsv')
+    lean = rows()
+    for s, (_, _, gene, diseases, _, steps, symptoms) in zip(stated, lean):
+        assert (steps != '[]') == (int(s['step_papers']) > 0), s['id']
+        assert (symptoms != '[]') == (int(s['symptom_papers']) > 0), s['id']
+        assert (diseases.split(', ') if diseases else []) == [d.replace(':', '_') for d in s['diseases'].split('|') if d]
+        assert (s['stated'] == 'yes') == (steps != '[]' and symptoms != '[]')
+    index = (LEAN / 'IEI.lean').read_text()
+    pinned = dict(re.findall(r'theorem (\w+) : .* = (\d+) := by decide', index))
+    assert int(pinned['rows_length']) == len(stated)
+    assert int(pinned['with_steps']) == sum(int(s['step_papers']) > 0 for s in stated)
+    assert int(pinned['with_symptoms']) == sum(int(s['symptom_papers']) > 0 for s in stated)
+    assert int(pinned['with_paper']) == sum(s['stated'] == 'yes' for s in stated)
+
+
+def test_symptom_evidence_uses_the_c4_table_and_pinned_years():
+    ents = (LEAN / 'IEIEntities.lean').read_text()
+    makers = re.findall(r'def (\w+) \(pmid year : Nat\) : Evidence :=\n  \{ pmid, year, kind := \.(\w+), '
+                        r'eco := some "(ECO:\d{7})"', ents)
+    assert {m[0] for m in makers} == {'PCS', 'TAS'}
+    for _, kind, eco in makers: assert lookup(eco).kind == kind
+    years = {r['pmid']: r['year'] for r in tsv('iei_pmid_years.tsv')}
+    items = [m for p in LEAN.glob('IEISymptoms*.lean') for m in re.findall(r'\b(PCS|TAS) (\d+) (\d{4})\b', p.read_text())]
+    assert items and all(years[pmid] == year for _, pmid, year in items)
+
+
+def test_generated_files_are_current():
+    """Regenerates from the cached downloads; skipped when they are not cached."""
+    sys.path.insert(0, str(SCRIPT.parent))
+    import import_iei
+    bl = import_iei.bl
+    for url, _ in import_iei.PINS.values():
+        if not (bl.CACHE / bl.hashlib.sha256(url.encode()).hexdigest()[:12] / url.rsplit('/', 1)[-1]).exists():
+            pytest.skip(f'{url} not cached; run scripts/immunology/import_iei.py once')
+    subprocess.run([sys.executable, str(SCRIPT), '--check'], check=True, capture_output=True)

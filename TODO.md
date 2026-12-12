@@ -41,7 +41,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 ## In progress
 
 - **C8** Build queue bottleneck. Opus 5.5, delegated worktree, started 2026-12-12 02:52 UTC. Note: GitHub has no Lean build check today (only bot reviews), so "leave the full build to CI" needs a CI job first.
-- **G2.9** Inborn errors of immunity as rows. Opus 5.5, delegated worktree, started 2026-12-12 04:1x UTC.
 - **G2.6** Reactome probe. Fable 5.2, delegated worktree, started 2026-12-12 04:1x UTC.
 - **G1.10** Kimball extractor and 30-claim sample. Opus 5.5, delegated worktree, started 2026-12-12 05:xx UTC.
 - Coordinator note 04:52 UTC: C8, C9, G2.9 and G2.6 all wait on the one build lock. C8's full build
@@ -53,6 +52,14 @@ Seeded by S1 from `docs/plan-2026-12-goals.md` section 4, which has the order, w
 needs first, and the model tier. "after X" means X must be merged first.
 
 Days 1 to 3:
+- **G2.9b Steps for the inborn errors without one** (code; after G2.9). 297 of 559 IUIS rows have no
+  step, 280 because the gene has no experimental immune GO annotation. Rule 4 options, in order: the gene's
+  other experimental GO process annotations (not only immune), Reactome (after G2.8), GO-CAM (G2.5). Also
+  link IUIS's own cell columns (T, B, NK, neutrophil counts) to the CL cells as cited to the IUIS paper.
+- **G2.9c Match the 65 unmatched inborn errors to a disease** (code, small; after G2.9). 52 ambiguous
+  between OMIM diseases of one gene and 13 conflicting on inheritance (`data/immunology/iei_stated.tsv`,
+  `match`). Rule 4: try Orphanet's IUIS-coded classification or MONDO's OMIM and Orphanet xrefs before a
+  model; a cheap model picking from the candidate list is the fallback (sample 20 first, rule 5).
 - **C10 Full Lean build in GitHub Actions** (code; coordinator, 2026-12-12). Four agents queued an hour
   on this machine's one build lock, two of them for full builds. A CI job that runs the full
   `lake build` (with a Mathlib cache) on every PR would let agents build only the modules they touch
@@ -128,7 +135,7 @@ Days 10 to 14:
   `all_textbook_status=covered` but Lean `status` not `covered` in `data/alevel/mapping.tsv`.
 - **G1.9 AQA sections 3.2 to 3.8** (bulk; after G1.4, C6). One task each, a to g.
 - **G2.10 Open immunology chapters as a check** (bulk; after G2.3, G2.8).
-- **G3.9 Ten inborn errors of immunity end to end** (bulk; after G2.9, G3.6). Cost per disease.
+- **G3.9 Ten inborn errors of immunity end to end** (bulk; after G3.6; G2.9 merged). Cost per disease.
 - **G3.10 Second large disease: rheumatoid arthritis baseline** (code, bulk; G3.3 and G3.2 merged, ready).
 - **C7 Evidence across species and conditions** (deep; after G2.4). Prototype one rule.
 - **S3 Re-rank and re-plan** (deep; after the probes). Update plan section 3, this board, and the
@@ -214,6 +221,13 @@ Any time:
 - Evidence kinds: keep the 13 kinds, store the ECO code, weights from a table (task C4).
 
 ## Done (last 7 days)
+
+- 2026-12-12 pull request 27 (G2.9, Opus 5.5): inborn errors of immunity as Lean rows
+  (`BioLean/Lib/Immune/IEI*.lean`, `scripts/immunology/import_iei.py`). **Share 176 of 559 (31.5 percent)**: a
+  broken step (G2.3's GO statements, reused) and an immune symptom (HPO phenotype.hpoa, PMID), each with a paper.
+  Rule 4: the IUIS table has no papers or per-disease symptoms; HPO annotations do (Monarch's are the same). The
+  join is the hard part: 421 rows match an OMIM disease by rule, 65 do not (G2.9c). Steps cap it: 297 rows have
+  none (G2.9b). 101 of the 176 rest their symptoms on one paper (C2).
 
 - 2026-12-12 pull request 24 (C9, Opus 5.5): main builds after PRs 19 to 21. **Main was broken**: PR 21's
   review-fix commit left two doc comments in a row in `BioLean/Lib/Immune/Cells.lean` (generator and file

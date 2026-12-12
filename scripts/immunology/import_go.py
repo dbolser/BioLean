@@ -115,11 +115,11 @@ def read(go_path, gaf_path):
     return stmts, genes, terms, down, dropped, lines
 
 
-def years(pmids, offline):
-    """PMID -> publication year, from the pinned file; missing PMIDs are fetched from PubMed and pinned."""
+def years(pmids, offline, path=YEARS):
+    """PMID -> publication year, from the pinned file `path`; missing PMIDs are fetched from PubMed and pinned."""
     have = {}
-    if YEARS.exists():
-        with open(YEARS, newline='', encoding='utf-8') as f:
+    if path.exists():
+        with open(path, newline='', encoding='utf-8') as f:
             have = {int(r['pmid']): int(r['year']) for r in csv.DictReader(f, delimiter='\t')}
     missing = sorted(set(pmids) - have.keys())
     if missing and offline: sys.exit(f'{len(missing)} PMIDs have no pinned year; run without --check')
@@ -136,7 +136,7 @@ def years(pmids, offline):
             have[p] = int(m[1])
         time.sleep(0.4)  # NCBI asks for at most 3 requests a second without a key
     if missing:
-        with open(YEARS, 'w', newline='', encoding='utf-8') as f:
+        with open(path, 'w', newline='', encoding='utf-8') as f:
             f.write('pmid\tyear\n')
             for p in sorted(have): f.write(f'{p}\t{have[p]}\n')
     return have
