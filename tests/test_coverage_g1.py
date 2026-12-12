@@ -75,6 +75,7 @@ def test_verdicts_are_fresh_and_cover_every_judgeable_row() -> None:
         v = verdicts[k]
         assert bool(v["tiebreak"]) == judge.split_on_whole(v["draw_verdicts"].split(";")), k
         assert not v["tiebreak"] or v["verdict"] == v["tiebreak"], k
+        assert v["tiebreak_model"] == (judge.TIEBREAK if v["tiebreak"] else ""), k
     assert sum(bool(verdicts[k]["tiebreak"]) for k in g1_rows) == 16
 
 

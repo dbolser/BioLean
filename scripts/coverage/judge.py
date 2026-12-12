@@ -18,7 +18,7 @@ stated when more than half the draws state it, the verdict following by rule. `d
 `draw_facts`) keep every draw's answer, so a reader sees which rows were the judge's luck.
 
 A row whose draws split on whole (some say yes, some do not) is settled by one draw of `--tiebreak` (default Opus,
-task G1.12h): its answer is the row's verdict, and `tiebreak` saves it. More Haiku draws would not settle these rows:
+task G1.12h): its answer is the row's verdict, `tiebreak` saves it and `tiebreak_model` the model. More Haiku draws would not settle these rows:
 Haiku says yes to them about half the time, while Opus agrees with itself on them and with Haiku's unanimous rows.
 
 The judge runs through the `claude` CLI (`claude -p`), which reports the cost of each call. Answers
@@ -60,7 +60,7 @@ JUDGE_DIR = ROOT / "data/alevel/judge"
 SELECTED_TSV = JUDGE_DIR / "selected.tsv"
 WRITTEN_DIR = ROOT / "data/alevel/written"
 VERDICT_COLUMNS = ["board", "spec_id", "input_sha256", "model", "verdict", "cost_usd", "reason", "facts_stated",
-                   "draw_verdicts", "draw_facts", "tiebreak"]  # fmt: skip
+                   "draw_verdicts", "draw_facts", "tiebreak", "tiebreak_model"]  # fmt: skip
 VERDICTS = ("yes", "partly", "no")
 DRAWS = 3  # independent judge draws per row; the saved verdict is their vote (G1.12f)
 TIEBREAK = "opus"  # one draw of this model settles a row whose draws split on whole (G1.12h)
@@ -410,8 +410,9 @@ def cmd_run(args: argparse.Namespace) -> None:
         v = verdicts.get(r.key)
         if v is None or v["input_sha256"] != input_sha256(r, *mode) or drawn(v) != args.draws:
             return False
-        wants_tb = bool(args.tiebreak) and split_on_whole(v["draw_verdicts"].split(";"))
-        return wants_tb == bool(v.get("tiebreak"))
+        # A legacy one-draw file has no `draw_verdicts`; a changed tie-break model asks again.
+        wants_tb = bool(args.tiebreak) and split_on_whole((v.get("draw_verdicts") or "").split(";"))
+        return (v.get("tiebreak_model") or "") == (args.tiebreak if wants_tb else "")
 
     pending = [r for r in todo if not done(r)]
     print(f"{len(todo)} rows; {len(todo) - len(pending)} already judged; {len(pending)} to judge with {args.model}"
@@ -456,6 +457,7 @@ def cmd_run(args: argparse.Namespace) -> None:
                     "draw_verdicts": ";".join(d[0] for d in draws) if len(draws) > 1 else "",
                     "draw_facts": ";".join(d[4].replace(";", ",") for d in draws) if len(draws) > 1 and r.facts else "",
                     "tiebreak": tb[0] if tb else "",
+                    "tiebreak_model": args.tiebreak if tb else "",
                 }  # fmt: skip
                 if i % 10 == 0 or i == len(futures):
                     write_verdicts(out, verdicts, rows)
