@@ -374,7 +374,7 @@ def summarise(draft_path: pathlib.Path, score_path: pathlib.Path) -> dict:
     res = {
         "rows": len(draft), "facts": sum(sizes), "max_per_row": max(sizes), "pinned": pinned, "stated": stated,
         "share": stated / pinned if pinned else 0.0,
-        "max_ratio": max(ratios.values()), "rows_over": sum(r > MAX_RATIO for r in ratios.values()),
+        "max_ratio": max(ratios.values(), default=0.0), "rows_over": sum(r > MAX_RATIO for r in ratios.values()),
         "draft_cost": sum(float(d["cost_usd"]) for v in draft.values() for d in v),
         "score_cost": sum(float(s["cost_usd"]) for s in score),
         "origins": dict(collections.Counter(d["origin"] for v in draft.values() for d in v)),
