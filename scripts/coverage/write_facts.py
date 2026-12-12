@@ -185,6 +185,8 @@ def draft_rows(r: dict[str, str], facts: list[tuple[str, str]], model: str, vers
     """One TSV line per fact; the row's cost goes on its first line so a column sum gives the total.
     A run of words a model happens to share with a board statement is replaced by "[...]" (`judge.redact`),
     so the copy test flags nothing; such a fact must be reworded before it is pinned."""
+    if not facts:  # a row with no lines would vanish from the file, and its cost with it
+        raise RuntimeError(f"{r['spec_id']}: the model returned no facts")
     return [
         {"board": r["board"], "spec_id": r["spec_id"], "fact_id": f"F{i}", "fact": judge.redact(clean(fact)), "origin": origin,
          "model": model, "prompt_version": version, "cost_usd": f"{cost:.6f}" if i == 1 else "0"}
@@ -297,6 +299,8 @@ def cmd_score(args: argparse.Namespace) -> None:
     write_tsv(pathlib.Path(args.out), SCORE_COLUMNS, out)
     if args.reverse:
         n, m = sum(int(o["stated"]) for o in out), sum(int(o["pinned"]) for o in out)
+        if not m:
+            sys.exit("reverse: no row of the draft has pinned facts to compare")
         print(f"reverse: the pinned facts state {n} of {m} draft facts ({100 * n / m:.1f} percent); "
               f"scoring ${sum(float(o['cost_usd']) for o in out):.4f}")
         return
