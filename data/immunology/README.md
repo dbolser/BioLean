@@ -53,8 +53,9 @@ the cells share, with
     uv run python scripts/immunology/import_cl.py
 
 It reads the full `cl.obo` of the same release (sha256 pinned in the script; `cl-basic.obo` drops the
-marker axioms). Share on 2026-12-11: 576 of 576 cells with lineage, 349 with markers, 113 with
-functions, 64 with all three.
+marker axioms). Stated on 2026-12-12: 576 of 576 cells with lineage, 349 with markers, 113 with
+functions, 64 with all three. The plan's cells layer also needs a paper id or checked quote for
+each, which CL axioms do not give: not yet measured, at most 64.
 
 ## A sixth list: signals between cells
 

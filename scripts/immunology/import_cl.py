@@ -19,7 +19,7 @@ build_lists.py uses, drops the marker axioms). Standard library only.
 Usage: uv run python scripts/immunology/import_cl.py [--check]
   --check   regenerate in memory and fail if the committed files differ.
 """
-import argparse, collections, csv, hashlib, io, pathlib, re, sys, urllib.request
+import argparse, collections, csv, hashlib, io, os, pathlib, re, sys, tempfile
 
 ROOT = pathlib.Path(__file__).parents[2]
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
@@ -49,6 +49,7 @@ RELS = {
     'RO:0002215': ('functions', 'capableOf', 'is capable of', False),
 }
 GROUPS = ['lineage', 'markers', 'functions']
+HOW = ['subclass', 'equivalence', 'inferred']
 # object kind by prefix (GO by namespace)
 GO_KIND = {'cellular_component': 'component', 'biological_process': 'process', 'molecular_function': 'function'}
 # Lean helpers: (stem, object kind) -> suffix. Only these pairs are emitted; others are counted as left out.
@@ -63,7 +64,12 @@ def fetch():
     if not path.exists():
         path.parent.mkdir(parents=True, exist_ok=True)
         print(f'downloading {CL_URL}', file=sys.stderr)
-        tmp = path.with_suffix('.part'); tmp.write_bytes(bl.get(CL_URL)); tmp.rename(path)
+        fd, tmp = tempfile.mkstemp(dir=path.parent, suffix='.part')  # one per run: two runs never share it
+        try:
+            with os.fdopen(fd, 'wb') as f: f.write(bl.get(CL_URL))
+            os.replace(tmp, path)
+        finally:
+            if os.path.exists(tmp): os.remove(tmp)
     if bl.sha256(path) != CL_SHA256: sys.exit(f'{path}: sha256 differs from the pinned cl.obo')
     return path
 
@@ -96,15 +102,18 @@ def kind(curie, terms):
 
 
 def axioms(cid, terms):
-    """(relation, object, how) of a cell's own axioms, deduplicated; `how` is 'subclass' or 'equivalence'."""
+    """(relation, object, how) of a cell's own axioms, deduplicated. `how`: 'subclass' (asserted), 'equivalence'
+    (a differentia of the term's equivalence axiom) or 'inferred' (an edge CL's reasoner added, `is_inferred="true"`).
+    An axiom stated more than one way keeps the first of that order."""
     seen = {}
     for tag, val in terms[cid]['lines']:
         tok = val.split()
-        if tag == 'is_a': r, o, how = 'is_a', tok[0], 'subclass'
+        if tag == 'is_a': r, o, how = 'is_a', tok[0], 'inferred' if 'is_inferred="true"' in val else 'subclass'
         elif tag in ('relationship', 'intersection_of') and len(tok) > 1 and re.match(r'\w+:\w', tok[1]):
-            r, o, how = tok[0], tok[1], 'subclass' if tag == 'relationship' else 'equivalence'
+            r, o, how = tok[0], tok[1], 'equivalence'
+            if tag == 'relationship': how = 'inferred' if 'is_inferred="true"' in val else 'subclass'
         else: continue
-        if seen.get((r, o)) != 'subclass': seen[(r, o)] = how  # stated both ways: call it a subclass axiom
+        if (r, o) not in seen or HOW.index(how) < HOW.index(seen[(r, o)]): seen[(r, o)] = how
     return [(r, o, how) for (r, o), how in seen.items()]
 
 
@@ -166,13 +175,15 @@ For each of the {n} immune cells of the G2 list (`data/immunology/cells.tsv`), t
 lineage (is_a, develops_from), markers (plasma membrane parts, present, absent, high or low; expresses) and
 functions (capable_of). `lacks_plasma_membrane_part` is CL's shortcut for a negation and is stated as
 `notRel has_plasma_membrane_part`. Each statement has one evidence item, kind `curatedDb`, whose note names the CL
-term, whether the axiom is a subclass axiom or part of the term's equivalence axiom, and the release.
+term, how CL states it (`How`: a subclass axiom, part of the term's equivalence axiom, or an edge CL's reasoner
+inferred from its curated axioms) and the release. No item carries a paper id.
 
 The relation and kinds of each statement are fixed by its helper, so `Rel.accepts` is decided once per helper,
 not once per statement: that keeps this file quick to build.
 
-Cells share (G2): {counts["lineage"]} of {n} cells stated with their lineage; {counts["markers"]} also with a
-marker, {counts["functions"]} with a function, {counts["all"]} with all three.'''))
+Stated, by CL axioms only: {counts["lineage"]} of {n} cells with their lineage; {counts["markers"]} with a marker,
+{counts["functions"]} with a function, {counts["all"]} with all three. The plan's G2 cells layer counts a cell when all
+three are stated, each with a paper id or checked quote (`docs/plan-2026-12-goals.md` 2.3): not yet measured.'''))
     out.write('''
 namespace BioLean.Immune.CL
 open BioLean
@@ -180,12 +191,23 @@ open BioLean
 def release : String := "Cell Ontology ''' + RELEASE + '''"
 
 /-- One CL axiom as evidence: the cell's term, which axiom, and the release. ''' + f'{ECO} ({ev.eco_label}) gives the kind, by `data/evidence/evidence_codes.tsv`.' + ''' -/
-def src (cell : Entity .cellType) (equiv : Bool) : Evidence :=
-  { pmid := 0, year := 2026, kind := .''' + ev.kind + ''', eco := some "''' + ECO + '''",
-    note := s!"{cell.curie} {if equiv then "equivalence axiom" else "subclass axiom"}, {release}" }
+/-- How CL states an axiom. -/
+inductive How
+  | subclass     -- asserted on the term
+  | equivalence  -- a differentia of the term's equivalence axiom: defining, hence also necessary
+  | inferred     -- an edge CL's reasoner added from its curated axioms (`is_inferred="true"`)
 
-def stmt (cell : Entity .cellType) (equiv : Bool) (c : Claim) : Statement :=
-  { id := s!"CL:{c}", text := toString c, claim := c, evidence := [src cell equiv] }
+def How.note : How → String
+  | .subclass => "subclass axiom"
+  | .equivalence => "equivalence axiom"
+  | .inferred => "inferred by the CL reasoner"
+
+def src (cell : Entity .cellType) (h : How) : Evidence :=
+  { pmid := 0, year := 2026, kind := .''' + ev.kind + ''', eco := some "''' + ECO + '''",
+    note := s!"{cell.curie} {h.note}, {release}" }
+
+def stmt (cell : Entity .cellType) (h : How) (c : Claim) : Statement :=
+  { id := s!"CL:{c}", text := toString c, claim := c, evidence := [src cell h] }
 
 def hasPMPart : Rel := ⟨.ro, 2104, false⟩
 def hasPMHigh : Rel := ⟨.ro, 15015, false⟩
@@ -194,19 +216,19 @@ def expressesR : Rel := ⟨.ro, 2292, false⟩
 def developsFromR : Rel := ⟨.ro, 2202, false⟩
 
 abbrev E := Entity
-def isA (e : Bool) (a b : E .cellType) := stmt a e (.rel Rel.isA a b)
-def developsFrom (e : Bool) (a b : E .cellType) := stmt a e (.rel developsFromR a b)
-def pmPartP (e : Bool) (a : E .cellType) (b : E .protein) := stmt a e (.rel hasPMPart a b)
-def pmPartC (e : Bool) (a : E .cellType) (b : E .component) := stmt a e (.rel hasPMPart a b)
-def noPmPartP (e : Bool) (a : E .cellType) (b : E .protein) := stmt a e (.notRel hasPMPart a b)
-def noPmPartC (e : Bool) (a : E .cellType) (b : E .component) := stmt a e (.notRel hasPMPart a b)
-def pmHighP (e : Bool) (a : E .cellType) (b : E .protein) := stmt a e (.rel hasPMHigh a b)
-def pmHighC (e : Bool) (a : E .cellType) (b : E .component) := stmt a e (.rel hasPMHigh a b)
-def pmLowP (e : Bool) (a : E .cellType) (b : E .protein) := stmt a e (.rel hasPMLow a b)
-def pmLowC (e : Bool) (a : E .cellType) (b : E .component) := stmt a e (.rel hasPMLow a b)
-def expressesP (e : Bool) (a : E .cellType) (b : E .protein) := stmt a e (.rel expressesR a b)
-def capableOfP (e : Bool) (a : E .cellType) (b : E .process) := stmt a e (.rel Rel.capableOf a b)
-def capableOfF (e : Bool) (a : E .cellType) (b : E .function) := stmt a e (.rel Rel.capableOf a b)
+def isA (e : How) (a b : E .cellType) := stmt a e (.rel Rel.isA a b)
+def developsFrom (e : How) (a b : E .cellType) := stmt a e (.rel developsFromR a b)
+def pmPartP (e : How) (a : E .cellType) (b : E .protein) := stmt a e (.rel hasPMPart a b)
+def pmPartC (e : How) (a : E .cellType) (b : E .component) := stmt a e (.rel hasPMPart a b)
+def noPmPartP (e : How) (a : E .cellType) (b : E .protein) := stmt a e (.notRel hasPMPart a b)
+def noPmPartC (e : How) (a : E .cellType) (b : E .component) := stmt a e (.notRel hasPMPart a b)
+def pmHighP (e : How) (a : E .cellType) (b : E .protein) := stmt a e (.rel hasPMHigh a b)
+def pmHighC (e : How) (a : E .cellType) (b : E .component) := stmt a e (.rel hasPMHigh a b)
+def pmLowP (e : How) (a : E .cellType) (b : E .protein) := stmt a e (.rel hasPMLow a b)
+def pmLowC (e : How) (a : E .cellType) (b : E .component) := stmt a e (.rel hasPMLow a b)
+def expressesP (e : How) (a : E .cellType) (b : E .protein) := stmt a e (.rel expressesR a b)
+def capableOfP (e : How) (a : E .cellType) (b : E .process) := stmt a e (.rel Rel.capableOf a b)
+def capableOfF (e : How) (a : E .cellType) (b : E .function) := stmt a e (.rel Rel.capableOf a b)
 
 /-- One immune cell and its imported statements. -/
 structure Cell where
@@ -220,7 +242,7 @@ structure Cell where
         c = lean_name(cid)
         out.write(f'/-- {terms[cid]["name"]} -/\ndef cell_{c} : Cell := ⟨{c},\n')
         for i, g in enumerate(GROUPS):
-            items = [f'{"no" + h[0].upper() + h[1:] if neg else h} {"true" if how == "equivalence" else "false"} {c} '
+            items = [f'{"no" + h[0].upper() + h[1:] if neg else h} {"." + how} {c} '
                      f'{lean_name(o)}' for r, o, how, h, neg in facts[cid][g]]
             sep = ',\n' if i < 2 else '⟩\n'
             out.write('  [' + ',\n   '.join(items) + ']' + sep)
@@ -233,6 +255,8 @@ theorem cells_length : cells.length = {n} := by decide +kernel
 theorem with_lineage : (cells.filter (!·.lineage.isEmpty)).length = {counts["lineage"]} := by decide +kernel
 theorem with_markers : (cells.filter (!·.markers.isEmpty)).length = {counts["markers"]} := by decide +kernel
 theorem with_functions : (cells.filter (!·.functions.isEmpty)).length = {counts["functions"]} := by decide +kernel
+theorem with_all : (cells.filter fun c => !c.lineage.isEmpty && !c.markers.isEmpty && !c.functions.isEmpty).length =
+    {counts["all"]} := by decide +kernel
 
 end BioLean.Immune.CL
 ''')
@@ -265,10 +289,12 @@ def main():
     n = len(cells)
     pct = lambda k: f'{100 * k / n:.1f} percent'
     print(f'Cell Ontology {RELEASE}: {n} immune cells, {sum(stmts.values())} statements, {len(entities)} entities')
-    print(f'G2 cells share (stated in Lean with their lineage): {counts["lineage"]} of {n}, {pct(counts["lineage"])}')
+    print(f'Stated in Lean from CL axioms (no paper ids): with lineage {counts["lineage"]} of {n}, {pct(counts["lineage"])}')
     for g in ('markers', 'functions', 'all'):
         print(f'  also with {"markers, functions" if g == "all" else g}{" and lineage" if g == "all" else ""}: '
               f'{counts[g]} of {n}, {pct(counts[g])}')
+    print(f'G2 cells layer as the plan defines it (all three, each with a paper id or checked quote): not yet measured; '
+          f'the structural upper bound is {counts["all"]} of {n}, {pct(counts["all"])}')
     print('statements by relation:', ', '.join(f'{RELS[r][2]} {k}' for (g, r), k in sorted(stmts.items())))
     print('left out:', ', '.join(f'{r} {k}' for r, k in left_out.most_common()))
 
