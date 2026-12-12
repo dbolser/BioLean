@@ -19,7 +19,8 @@ Lines that give the same claim are one statement with all their evidence. Protei
 is a molecule and BioLean has no RNA kind, so miRNAs are `Kind.chemical`.
 
 PMID years are pinned in data/immunology/go_pmid_years.tsv. A PMID missing there is looked up with NCBI E-utilities
-(esummary) and added; `--check` never touches the network. Standard library plus `biolean.evidence`.
+(esummary) and added; `--check` never touches the network. The year is PubMed's sort date, the year of the issue: a
+paper online in one year and printed in the next gets the later year. Standard library plus `biolean.evidence`.
 
 Usage: uv run python scripts/immunology/import_go.py [--check]
   --check   regenerate in memory and fail if the committed files differ; offline, it stops if a download is not cached.
@@ -36,7 +37,7 @@ DATA = ROOT / 'data' / 'immunology'
 YEARS = DATA / 'go_pmid_years.tsv'
 OUT_TSV = DATA / 'go_stated.tsv'
 OUT_LEAN = ROOT / 'BioLean' / 'Lib' / 'Immune'
-PARTS = 4  # statement modules; one module of all 2,874 statements is avoidable build memory
+PARTS = 4  # statement modules; one module of all 2,856 statements is avoidable build memory
 ESUMMARY = 'https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi'
 # Labels of the anatomy in annotation extensions: the UBERON release before GO 2026-08-05.
 UBERON_URL = 'https://github.com/obophenotype/uberon/releases/download/v2026-06-23/uberon-basic.obo'
@@ -335,7 +336,7 @@ def main():
                                                 collections.Counter(k[1] for k in stmts).most_common()))
     print('with context:', ', '.join(f'{s} {n}' for s, n in collections.Counter(
         s for k in stmts for s, _ in k[3]).most_common()))
-    print('extensions dropped:', ', '.join(f'{r} {n}' for r, n in dropped.most_common()))
+    print('extension parts dropped (once per alternative):', ', '.join(f'{r} {n}' for r, n in dropped.most_common()))
 
 
 if __name__ == '__main__':

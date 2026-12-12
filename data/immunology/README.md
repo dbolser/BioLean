@@ -48,15 +48,16 @@ Notes on each list:
 `scripts/immunology/import_go.py` turns the GAF lines behind the genes list into Lean
 (`BioLean/Lib/Immune/GO*.lean`, in the default build) and writes `go_stated.tsv`: per process of the 662 and per gene
 product of the 1,364, how many statements name it and how many distinct papers they cite. `go_pmid_years.tsv` pins the
-publication year of each of the 1,784 papers (PubMed esummary, fetched once); `--check` regenerates offline and fails
+publication year of each of the 1,784 papers (PubMed esummary, fetched once; the issue year, so a paper online
+before print can carry the next year); `--check` regenerates offline and fails
 if anything differs. Anatomy labels come from UBERON v2026-06-23 (`uberon-basic.obo`, sha256 pinned in the script).
 
 - 3,598 GAF lines become 2,856 statements `gene product <relation> process`: involved in 2,756, acts upstream of or
   within 65, acts upstream of 30, acts upstream of with positive effect 5. Lines that give the same claim share one
   statement; each paper and GO code is one evidence item with the ECO id and kind from `biolean.evidence.lookup`.
 - Context: an `occurs_in` cell type (139 statements), anatomy (59) or GO component (8) in the annotation extension
-  refines the process. Other extension parts are dropped (part_of a GO process 120, has_input 69, and 64 others, 9
-  of them a second filler for one slot); dropping a conjunct only weakens the claim.
+  refines the process. Other extension parts are dropped (counted once per alternative: part_of a GO process 120,
+  has_input 69, and 64 others, 9 of them a second filler for one slot); dropping a conjunct only weakens the claim.
 - **Processes share: 258 of 662 (39.0 percent)** have a statement naming them. Another 88 follow from an involved_in
   statement on a descendant by is_a or part_of (346, 52.3 percent), but are not stated.
 - **Genes share: 1,364 of 1,364.** This is true by construction: the genes list was built from these same lines. The
