@@ -991,6 +991,228 @@ def aqa_3_8_4_1_3_e : Statement where
   text := "It is done in vivo"
   claim := .rel ⟨.ro, 53, false⟩ e_BLN_in_vivo_cloning e_BLN_in_vivo
   evidence := []
+/-- PCR is made of cycles -/
+def aqa_3_8_4_1_4_a : Statement where
+  id := "aqa-3.8.4.1-4.a"
+  text := "PCR is made of cycles"
+  claim := .rel Rel.hasPart e_OBI_0000415 e_BLN_pcr_cycle
+  evidence := []
+/-- A PCR run usually repeats the cycle 20 to 40 times -/
+def aqa_3_8_4_1_4_b : Statement where
+  id := "aqa-3.8.4.1-4.b"
+  text := "A PCR run usually repeats the cycle 20 to 40 times"
+  claim := .quant .most (.countBetween e_OBI_0000415 e_BLN_pcr_cycle 20 40)
+  evidence := []
+/-- The DNA one cycle makes is the template for the next -/
+def aqa_3_8_4_1_4_c : Statement where
+  id := "aqa-3.8.4.1-4.c"
+  text := "The DNA one cycle makes is the template for the next"
+  claim := .rel ⟨.ro, 2413, false⟩ e_BLN_pcr_cycle e_BLN_pcr_cycle
+  evidence := []
+/-- Each cycle takes one copy of the fragment -/
+def aqa_3_8_4_1_4_d : Statement where
+  id := "aqa-3.8.4.1-4.d"
+  text := "Each cycle takes one copy of the fragment"
+  claim := .consumes e_BLN_pcr_cycle e_BLN_dna_fragment 1
+  evidence := []
+/-- And gives two: the copies double each cycle -/
+def aqa_3_8_4_1_4_e : Statement where
+  id := "aqa-3.8.4.1-4.e"
+  text := "And gives two: the copies double each cycle"
+  claim := .produces e_BLN_pcr_cycle e_BLN_dna_fragment 2
+  evidence := []
+/-- Each cycle raises the amount of the fragment -/
+def aqa_3_8_4_1_4_f : Statement where
+  id := "aqa-3.8.4.1-4.f"
+  text := "Each cycle raises the amount of the fragment"
+  claim := .effect e_BLN_pcr_cycle .pos (.amount e_BLN_dna_fragment)
+  evidence := []
+/-- A cycle separates the strands -/
+def aqa_3_8_4_1_4_g : Statement where
+  id := "aqa-3.8.4.1-4.g"
+  text := "A cycle separates the strands"
+  claim := .rel Rel.hasPart e_BLN_pcr_cycle e_BLN_pcr_denaturation
+  evidence := []
+/-- A cycle anneals primers -/
+def aqa_3_8_4_1_4_h : Statement where
+  id := "aqa-3.8.4.1-4.h"
+  text := "A cycle anneals primers"
+  claim := .rel Rel.hasPart e_BLN_pcr_cycle e_BLN_primer_annealing
+  evidence := []
+/-- A cycle extends the primers -/
+def aqa_3_8_4_1_4_i : Statement where
+  id := "aqa-3.8.4.1-4.i"
+  text := "A cycle extends the primers"
+  claim := .rel Rel.hasPart e_BLN_pcr_cycle e_BLN_pcr_extension
+  evidence := []
+/-- Strands separate before primers anneal -/
+def aqa_3_8_4_1_4_j : Statement where
+  id := "aqa-3.8.4.1-4.j"
+  text := "Strands separate before primers anneal"
+  claim := .rel Rel.precedes e_BLN_pcr_denaturation e_BLN_primer_annealing
+  evidence := []
+/-- Primers anneal before they are extended -/
+def aqa_3_8_4_1_4_k : Statement where
+  id := "aqa-3.8.4.1-4.k"
+  text := "Primers anneal before they are extended"
+  claim := .rel Rel.precedes e_BLN_primer_annealing e_BLN_pcr_extension
+  evidence := []
+/-- PCR starts from the DNA fragment -/
+def aqa_3_8_4_1_4_l : Statement where
+  id := "aqa-3.8.4.1-4.l"
+  text := "PCR starts from the DNA fragment"
+  claim := .rel Rel.hasInput e_OBI_0000415 e_BLN_dna_fragment
+  evidence := []
+/-- PCR uses primers -/
+def aqa_3_8_4_1_4_m : Statement where
+  id := "aqa-3.8.4.1-4.m"
+  text := "PCR uses primers"
+  claim := .rel Rel.hasInput e_OBI_0000415 e_SO_0000112
+  evidence := []
+/-- PCR uses free DNA nucleotides -/
+def aqa_3_8_4_1_4_n : Statement where
+  id := "aqa-3.8.4.1-4.n"
+  text := "PCR uses free DNA nucleotides"
+  claim := .rel Rel.hasInput e_OBI_0000415 e_BLN_free_dna_nucleotide
+  evidence := []
+/-- PCR uses a heat-stable DNA polymerase -/
+def aqa_3_8_4_1_4_o : Statement where
+  id := "aqa-3.8.4.1-4.o"
+  text := "PCR uses a heat-stable DNA polymerase"
+  claim := .rel ⟨.ro, 57, false⟩ e_OBI_0000415 e_BLN_thermostable_dna_pol
+  evidence := []
+/-- It is a DNA polymerase -/
+def aqa_3_8_4_1_4_p : Statement where
+  id := "aqa-3.8.4.1-4.p"
+  text := "It is a DNA polymerase"
+  claim := .rel Rel.isA e_BLN_thermostable_dna_pol e_BLN_dna_polymerase
+  evidence := []
+/-- Strands separate at about 95 °C -/
+def aqa_3_8_4_1_4_q : Statement where
+  id := "aqa-3.8.4.1-4.q"
+  text := "Strands separate at about 95 °C"
+  claim := .quant .most (.measure e_BLN_pcr_denaturation e_BLN_reaction_temp 90 98 "°C")
+  evidence := []
+/-- Heating separates the strands -/
+def aqa_3_8_4_1_4_r : Statement where
+  id := "aqa-3.8.4.1-4.r"
+  text := "Heating separates the strands"
+  claim := .effect e_BLN_temp_rise .pos (.process e_BLN_pcr_denaturation)
+  evidence := []
+/-- Separation breaks the hydrogen bonds between complementary bases -/
+def aqa_3_8_4_1_4_s : Statement where
+  id := "aqa-3.8.4.1-4.s"
+  text := "Separation breaks the hydrogen bonds between complementary bases"
+  claim := .rel Rel.hasPart e_BLN_pcr_denaturation e_BLN_base_hbond_breaking
+  evidence := []
+/-- Separation takes the double-stranded fragment -/
+def aqa_3_8_4_1_4_t : Statement where
+  id := "aqa-3.8.4.1-4.t"
+  text := "Separation takes the double-stranded fragment"
+  claim := .rel Rel.hasInput e_BLN_pcr_denaturation e_BLN_dna_fragment
+  evidence := []
+/-- It gives two single template strands -/
+def aqa_3_8_4_1_4_u : Statement where
+  id := "aqa-3.8.4.1-4.u"
+  text := "It gives two single template strands"
+  claim := .produces e_BLN_pcr_denaturation e_BLN_template_strand 2
+  evidence := []
+/-- Primers anneal at about 55 °C -/
+def aqa_3_8_4_1_4_v : Statement where
+  id := "aqa-3.8.4.1-4.v"
+  text := "Primers anneal at about 55 °C"
+  claim := .quant .most (.measure e_BLN_primer_annealing e_BLN_reaction_temp 50 65 "°C")
+  evidence := []
+/-- Cooling lets the primers anneal -/
+def aqa_3_8_4_1_4_w : Statement where
+  id := "aqa-3.8.4.1-4.w"
+  text := "Cooling lets the primers anneal"
+  claim := .effect e_BLN_temp_fall .pos (.process e_BLN_primer_annealing)
+  evidence := []
+/-- Annealing takes primers -/
+def aqa_3_8_4_1_4_x : Statement where
+  id := "aqa-3.8.4.1-4.x"
+  text := "Annealing takes primers"
+  claim := .rel Rel.hasInput e_BLN_primer_annealing e_SO_0000112
+  evidence := []
+/-- Annealing takes the template strands -/
+def aqa_3_8_4_1_4_y : Statement where
+  id := "aqa-3.8.4.1-4.y"
+  text := "Annealing takes the template strands"
+  claim := .rel Rel.hasInput e_BLN_primer_annealing e_BLN_template_strand
+  evidence := []
+/-- An annealed primer is held to its template strand -/
+def aqa_3_8_4_1_4_z : Statement where
+  id := "aqa-3.8.4.1-4.z"
+  text := "An annealed primer is held to its template strand"
+  claim := .rel ⟨.ro, 20339, false⟩ (e_SO_0000112.refine ⟨.ro, 56, false⟩ e_BLN_primer_annealing) e_BLN_template_strand
+  evidence := []
+/-- Annealing forms hydrogen bonds between complementary bases -/
+def aqa_3_8_4_1_4_za : Statement where
+  id := "aqa-3.8.4.1-4.za"
+  text := "Annealing forms hydrogen bonds between complementary bases"
+  claim := .rel Rel.hasOutput e_BLN_primer_annealing e_BLN_base_pair_hbond
+  evidence := []
+/-- Each cycle uses two primers, one per strand -/
+def aqa_3_8_4_1_4_zb : Statement where
+  id := "aqa-3.8.4.1-4.zb"
+  text := "Each cycle uses two primers, one per strand"
+  claim := .consumes e_BLN_pcr_cycle e_SO_0000112 2
+  evidence := []
+/-- Extension runs at about 72 °C -/
+def aqa_3_8_4_1_4_zc : Statement where
+  id := "aqa-3.8.4.1-4.zc"
+  text := "Extension runs at about 72 °C"
+  claim := .quant .most (.measure e_BLN_pcr_extension e_BLN_reaction_temp 70 75 "°C")
+  evidence := []
+/-- Extension uses the heat-stable DNA polymerase -/
+def aqa_3_8_4_1_4_zd : Statement where
+  id := "aqa-3.8.4.1-4.zd"
+  text := "Extension uses the heat-stable DNA polymerase"
+  claim := .rel ⟨.ro, 57, false⟩ e_BLN_pcr_extension e_BLN_thermostable_dna_pol
+  evidence := []
+/-- The polymerase drives extension -/
+def aqa_3_8_4_1_4_ze : Statement where
+  id := "aqa-3.8.4.1-4.ze"
+  text := "The polymerase drives extension"
+  claim := .effect e_BLN_thermostable_dna_pol .pos (.process e_BLN_pcr_extension)
+  evidence := []
+/-- Extension starts from the primer -/
+def aqa_3_8_4_1_4_zf : Statement where
+  id := "aqa-3.8.4.1-4.zf"
+  text := "Extension starts from the primer"
+  claim := .rel Rel.hasInput e_BLN_pcr_extension e_SO_0000112
+  evidence := []
+/-- Extension takes free DNA nucleotides -/
+def aqa_3_8_4_1_4_zg : Statement where
+  id := "aqa-3.8.4.1-4.zg"
+  text := "Extension takes free DNA nucleotides"
+  claim := .rel Rel.hasInput e_BLN_pcr_extension e_BLN_free_dna_nucleotide
+  evidence := []
+/-- Extension copies the template strand -/
+def aqa_3_8_4_1_4_zh : Statement where
+  id := "aqa-3.8.4.1-4.zh"
+  text := "Extension copies the template strand"
+  claim := .rel Rel.hasInput e_BLN_pcr_extension e_BLN_template_strand
+  evidence := []
+/-- Free nucleotides pair with the template's bases -/
+def aqa_3_8_4_1_4_zi : Statement where
+  id := "aqa-3.8.4.1-4.zi"
+  text := "Free nucleotides pair with the template's bases"
+  claim := .rel Rel.hasPart e_BLN_pcr_extension e_BLN_base_pairing
+  evidence := []
+/-- The polymerase joins adjacent nucleotides -/
+def aqa_3_8_4_1_4_zj : Statement where
+  id := "aqa-3.8.4.1-4.zj"
+  text := "The polymerase joins adjacent nucleotides"
+  claim := .rel Rel.hasPart e_BLN_pcr_extension e_BLN_strand_joining
+  evidence := []
+/-- Extension makes a new complementary strand -/
+def aqa_3_8_4_1_4_zk : Statement where
+  id := "aqa-3.8.4.1-4.zk"
+  text := "Extension makes a new complementary strand"
+  claim := .rel Rel.hasOutput e_BLN_pcr_extension e_BLN_dna_strand
+  evidence := []
 /-- The in vivo method grows transformed host cells in culture -/
 def aqa_3_8_4_1_5_a : Statement where
   id := "aqa-3.8.4.1-5.a"

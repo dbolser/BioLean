@@ -1091,3 +1091,34 @@ which wait on required facts (G1.13b to h). G1.11c and G1.11d would grow the poo
 12 fact-listing calls with the plain-verdict shape (`verdict`, `reason` in place of `stated`); `fill` refused the
 batch, so the 5 valid answers were kept and the 7 re-asked with a note on the schema.
 
+
+## The principles of PCR as claims (task G1.9m)
+
+Codex noted on PR 77 that Haiku called 3.8.4.1-4 (principles of PCR) whole while its own reason said nothing about how
+PCR works was stated; Opus said in part. The row had no claims of its own, only 3.8.4.1-3's two (PCR is an in vitro
+amplification). 37 claims now state it (`aqa-3.8.4.1-4.*` in `data/alevel/written/aqa-3.8.tsv`, 7 new local terms, SO's
+primer reused): PCR is cycles, usually 20 to 40; a cycle has a strand separation, a primer annealing and an extension
+step, in that order; heating separates the strands (most runs 90 to 98 °C), breaking the hydrogen bonds between
+complementary bases and giving two template strands; cooling lets primers anneal (50 to 65 °C), each held to its
+template strand; a heat-stable DNA polymerase extends them (70 to 75 °C) from free nucleotides, pairing and joining
+them into a new strand; one run of a cycle uses 1 fragment and 2 primers and makes 2 fragments, and its output is the
+next cycle's input. The doubling is `consumes 1` plus `produces 2`; the temperatures are `measure` ranges under "most".
+
+| row | Haiku before | Haiku after | Opus before | Opus after |
+|---|---|---|---|---|
+| 3.8.4.1-4 principles of PCR | whole (lenient: "nothing about how PCR works is stated") | whole (three steps, temperatures, cycles) | in part (denaturation, annealing, extension, cycles missing) | whole |
+
+**Neighbours.** Every other row of 3.8.4.1 (-1 to -8, -12) kept both verdicts; 3.8.4.3-2 (fingerprinting of PCR-cloned
+fragments, heading) stays not at all for both. A PCR claim was a candidate for 10 rows and chosen only for 3.8.4.1-4.
+
+**G1 194 of 301 (was 197): selector noise, not the PCR claims.** 37 new claims change the retriever's statistics, so 75
+rows were reselected and 46 changed their chosen set. Haiku moved 3.1.4.1-7 (F1, proteins' roles) and 3.1.4.1-9 (F3,
+one oxygen per iron) whole to in part, though both only gained claims, and 3.6.4.2-2 (liver glucose) whole to in part
+after swapping two claims; 3.5.4-5 (nitrogen cycle) went not at all to in part. No PCR claim was a candidate for any of
+them. Required facts stated in 3.1: 65 to 62 of 73. Opus: 3.6 15 to 14 whole (3.6.4.1-2, homeostasis and enzymes, to in
+part), 3.8 26 to 27 (3.8.4.1-4); 3.1 to 3.5 and 3.7 kept every verdict. G1.12d (a steadier selector) is the fix.
+
+**Route.** C13's subagent route: 3 Haiku selector batches (75 calls), 1 Haiku judge batch (24), 3 Opus judge batches
+(28 calls across the eight written sections). Every pending step ended at 0 wait on its first fill.
+`data/alevel/source/spec_verbatim.tsv` was missing in the worktree and was regenerated from the pinned PDFs (hashes
+matched, `spec.tsv` unchanged).

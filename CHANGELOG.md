@@ -2,6 +2,16 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-12 (G1.9m: the principles of PCR as claims)
+
+- **3.8.4.1-4 (principles of PCR) is whole for both judges on its own claims.** 37 claims state the three steps of a
+  cycle in order, their temperatures, a heat-stable DNA polymerase extending primers, and the doubling (one cycle uses
+  1 fragment and makes 2). Opus moved from in part to whole; Haiku stays whole, now with a reason that names the steps.
+  The other rows of 3.8.4.1 kept both verdicts.
+- **G1 194 of 301 (64.5 percent; was 197).** The loss is selector noise: the new claims reshuffled the retriever, 46
+  rows changed their chosen claims, and Haiku moved 3.1.4.1-7, 3.1.4.1-9 and 3.6.4.2-2 from whole to in part (none had
+  a PCR claim as a candidate). G1.12d (a steadier selector) is now worth more than further single-row claims.
+
 ## 2026-12-12 (G1.11e: the Kimball claims are selectable)
 
 - **G1 unchanged: 197 of 301 AQA knowledge rows whole (65.4 percent).** The selector now offers G1.11b's 152 Kimball
