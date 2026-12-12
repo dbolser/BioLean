@@ -665,3 +665,47 @@ How the rows were written, for the next sections:
 
 - Model calls: none paid. 397 selector calls, 224 Haiku and 132 Opus judge calls, and 2 Opus reviewers, all answered by
   subagents.
+
+## Section 3.3, plain rows (task G1.9b; Opus as writer)
+
+**Answer: all 5 plain rows of section 3.3 (organisms exchange substances with their environment) are said whole, by
+Haiku and by Opus, and G1 goes from 33.9 to 37.2 percent (112 of 301).** Only 5 of 3.3's 26 knowledge rows are plain;
+the other 21 are topic headings and wait for their required facts (G1.13c). 91 claims in
+`data/alevel/written/aqa-3.3.tsv`, all compiled.
+
+| section 3.3 | rows | whole (Haiku) | whole (Opus) |
+|---|---:|---:|---:|
+| plain rows | 5 | 5 | 5 |
+| heading rows judged as plain | 14 | 2 | 1 |
+
+**The gain of 10 rows:** the 5 plain rows (none was whole before), 2 heading rows of 3.3 (3.3.1-1, surface area to
+volume, both judges; 3.3.2-4, the alveolar epithelium, Haiku only), and 4 rows elsewhere that the selector rerun moved
+to whole (3.1.3-9, 3.1.4.1-7, 3.2.3-6, 3.4.2-7), less 3.1.5.1-1. Required facts stated in 3.1 went from 59 to 62 of 73.
+
+**Review of the claims (bare claims are universal).** One Opus reviewer read the 92 claims as universals and found 28
+points; 25 were fixed and 3 declined. Most were bare claims false for some member: "every large organism has a lower
+surface area to volume ratio than every small one" (kelp blades; now "in most cases"), "every large organism has
+specialised exchange surfaces" and "a mass transport system" (flatworms, sponges), "starch hydrolysis is part of
+digestion" (germinating seeds; now said of mammalian carbohydrate digestion), the same for triglyceride and peptide
+bond hydrolysis (fat tissue, lysosomes), "every exopeptidase cuts a terminal bond" (dipeptidyl peptidases), "every
+dipeptidase is in the gut-lining membrane" (many are cytosolic; now "in some cases", as AQA's "membrane-bound" picks out
+a subset), and the haemoglobin affinity comparisons (now within humans, or "in most cases" across species). Two claims
+repeated another row's word for word and were merged; one was added (exchange surfaces raise exchange per unit volume).
+Declined: fetal haemoglobin's higher affinity in blood comes from weak 2,3-BPG binding (AQA states the comparison), and
+a meal may carry almost no carbohydrate (too fine to matter).
+
+**One paraphrase fixed.** Haiku twice marked 3.3.3-2 (mammalian digestion) in part, reading our paraphrase's "held in
+membranes" and "attached to membranes" as applying to amylase and to all three peptidases. AQA's wording says only
+disaccharidases and dipeptidases are membrane-bound, so the paraphrase was wrong, not the claims. Rewritten to
+"carbohydrates are broken down by amylases and by membrane-bound disaccharidases; ...; proteins by endopeptidases, by
+exopeptidases and by membrane-bound dipeptidases" (in `spec.tsv` and `mapping.tsv`); both judges then said it whole.
+Opus said it whole on every version.
+
+**Second judge on 3.2 and 3.4, re-run.** The selector rerun changed the claims of 11 judgeable rows of 3.2 and 10 of
+3.4; Opus read them again. 3.2: 21 of 21 plain rows whole, the same verdict as Haiku on 34 of 35 judgeable rows (the
+heading row 3.2.3-6 is whole for Haiku only). 3.4: 34 of 34 plain rows whole, Opus 36 and Haiku 37 of 42, the same
+verdict on 40.
+
+**Route.** As for 3.4 (commands above): 7 Haiku subagent batches for the selector (170 rows), 4 Haiku batches for the
+judge (70 stale rows) and one Opus batch each for 3.3 (19 rows) and for the changed rows of 3.2 and 3.4 (18 calls). No
+`claude -p` call.
