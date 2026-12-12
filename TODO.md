@@ -28,7 +28,8 @@ between agents. Keep each item to one or two lines with a pointer to where the d
    also links main's `.lake/packages` into a new worktree and turns on Lake's shared artifact cache,
    so a new worktree compiles only the modules its change touches (and what imports them); modules
    any checkout has built are hard-linked in. A change to a core file is still slow: editing
-   `Evidence.lean` recompiles 72 modules and held the lock 63 minutes; prove such changes once.
+   `Evidence.lean` recompiles 109 modules in 22 minutes (C11); prove such changes once. The program 11b
+   studies are not in the default build: `scripts/dev/lake.sh build Attack2` when you touch them or what they import.
 7. Findings go in `CHANGELOG.md`; direction in `ROADMAP.md`; code debt in `QUALITY.md`.
 
 ## Goals (Dan, 2026-12-11)
@@ -40,12 +41,10 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | id | goal | measure | now |
 |---|---|---|---|
 | G1 | Formalise 90 percent of A-level biology in Lean | share of AQA 7402 knowledge rows (`data/alevel/spec.tsv`) whose claims all compile and, read back in English, say the whole row. OCR A and 200 mark-scheme points are checks we do not tune to | 20.3 percent: 61 of 301 AQA knowledge rows said whole by their compiled claims read back in English; 90 in part, 28 not at all, 122 with no claim (`scripts/coverage/g1.py`, Haiku judge, `docs/g1-judge.md`; a selector rerun moves it by 2 or 3 rows). 59 of the 61 were written row by row: 38 of 53 rows of section 3.1 (G1.4) and all 21 plain rows of 3.2 (G1.9a); 205 of the 357 terms are local and no claim has evidence yet. 121 rows are topic headings; 12 (section 3.1) are judged against 73 pinned required facts, 57 stated. Before G1.4: 0.3 percent |
-| G2 | Capture 90 percent of human immunology, with evidence, in a formal model | the lowest of five shares, each stated in Lean with a paper: immune cells (CL, 576), processes (GO, 662), genes (GO annotation, 1,364), reactions (Reactome, 1,917), inborn errors (IUIS, 559); lists in `data/immunology/` | 12.0 percent, set by cells: cells 69 of 576 (12.0), processes 258 of 662 (39.0), genes 1,364 of 1,364 (by construction), reactions 1,894 of 1,917 (98.8; 505 in full), inborn errors 344 of 559 (61.5). PRs 29 to 35 and 39 |
-| G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 0 of 100 small. Parkinson's lowest share 0 (genes, treatments); steps 15.8 percent |
+| G2 | Capture 90 percent of human immunology, with evidence, in a formal model | the lowest of five shares, each stated in Lean with a paper: immune cells (CL, 576), processes (GO, 662), genes (GO annotation, 1,364), reactions (Reactome, 1,917), inborn errors (IUIS, 559); lists in `data/immunology/` | 13.4 percent, set by cells: cells 77 of 576 (13.4; 69 without mouse evidence), processes 258 of 662 (39.0), genes 1,364 of 1,364 (by construction), reactions 1,894 of 1,917 (98.8; 505 in full), inborn errors 344 of 559 (61.5). PRs 29 to 35, 39 and 43 |
+| G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 0 of 100 small. Parkinson's lowest share 3.2 percent (symptoms, 4 of 124); steps 15.8, treatments 62.1, genes 73.3 percent |
 
 ## In progress
-
-- **G3.8** Parkinson's genes and treatments joined to the model. Fable 5.2, delegated worktree, started 2026-12-12 06:51 UTC.
 
 ## Ready
 
@@ -64,27 +63,27 @@ Days 1 to 3:
   G2.9b (PR 30) left 59 rows whose gene has no experimental GO process. UniProt's reviewed entries carry "Function" and
   "Involvement in disease" notes with PMID evidence (ECO:0000269) for most IEI genes. Count how many of the
   59 step-less rows' genes have one; if many, import them as cited steps instead of curating by hand.
-- **C11 The Attack2 stress files dominate every core change** (code, small; from C8). Of the 63
-  minutes the `Evidence.lean` change of PR 17 cost, `Attack2.Neurogenesis`, `Junkdna` and `Amyloid`
-  took 28, 17 and 15, and Neurogenesis peaked at 20.8 GB. Split them, find the slow `decide`, or move
-  the Attack2 programs out of `defaultTargets` into a target built on request. The shared cache
-  (`~/.elan/toolchains/<toolchain>/lake/cache`, 3.1 GB, mostly hard links) is never pruned: note its size.
-- **C10 Full Lean build in GitHub Actions** (code; coordinator, 2026-12-12). Four agents queued an hour
-  on this machine's one build lock, two of them for full builds. A CI job that runs the full
-  `lake build` (with a Mathlib cache) on every PR would let agents build only the modules they touch
-  locally. Check runner memory against the 12 GB Stress/Attack2 modules first; coordinate with C8.
-  C9 found main broken by a review-fix commit that no one built (PR 24): this job would have caught it.
-  C8 measured one `lean` at 20.8 GB (`Attack2.Neurogenesis`); a standard GitHub runner has 16 GB, so
-  this needs C11 first or a larger runner. With C8's cache a local full build of an unchanged tree
-  takes seconds, so CI is for catching unbuilt merges like the one C9 found, not for speed.
+- **C10 Full Lean build in GitHub Actions** (code; coordinator, 2026-12-12; C11 merged, ready). A CI job that runs
+  the default `lake build` (with a Mathlib cache) on every PR would catch unbuilt merges like the one C9 found (PR 24).
+  After C11 a core change builds 109 modules in 22 minutes with one `lean` at 12.1 GB at most, so a standard 16 GB
+  runner should fit the default target; first check that with `LEAN_NUM_THREADS=2`. Leave `Attack2` out of CI or put it
+  on a larger runner. A cold CI build compiles all of BioLean, not only what changed: time it.
+- **C11b Round-1 Attack studies out of the default build too, if wanted** (code, small; after C11). They now take
+  most of a core change: `Stress.Attack.Neurogenesis` 7.3 minutes, `Amyloid` 6.4, `Sirtuins` 3.8, `Chemiosmosis09`
+  2.5. Only `Attack2` imports them. Moving them with `Proto.AttackRules` into the `Attack2` target (or `Attack`)
+  would cut a core change further.
 - **G2.16b Checked quotes for the 18 cells' lineage and markers** (code; after G2.16). Neutrophil, granulocyte,
   dendritic cell, alpha-beta T cell and 14 others have all three but no paper (`import_cl.py` prints them). Adapt the
   G3.5 search and checker (`scripts/evidence/link_evidence.py`, built for causal links) to one is_a and one marker statement per cell; a
   sound quote is a paper for that statement. Up to 18 cells. Skip if Dan allows the parent or child stand-in below.
-- **G2.17 Functions for the other 173 cells** (code). 173 cells (the script's count; the board said 185) with a
-  definition paper and a marker still have no function. G2.5 checked GO-CAM: its `occurs_in` a cell edges give 132
-  functions on 22 cells, but none of the 173 (all broad types that already had one). Next options: inherited
-  functions (Dan's call, Blocked), or a cell-function source keyed by fine CL types (CellMarker 2.0, HPA single cell).
+- **G2.17b Functions from the CL definitions' own text** (bulk, small; from G2.17). 177 cells with a paper and a marker
+  still have no function; no database states one. Their CL definitions often say what the cell does ("secretes
+  antibody", "presents antigen") and cite the paper. Sample 20 with a cheap model: extract one GO process per
+  definition, check it against the cited abstract, report agreement and how many cells it would add.
+- **G2.17c Human functions through GO's logical definitions** (code, small; from G2.17). Annotations to a GO term
+  defined on a cell (occurs_in, process has causal agent, results in movement of; go-plus) give `cell capable_of term`
+  with human papers. For the 185 it adds only basophil (chemotaxis, PMID 17082651), but it adds human evidence to cells
+  that now have only mouse functions; count that first.
 - **G2.7 note from G2.12:** CL definition papers are now attached to every statement of their cell
   (`BioLean.Lib.Immune.Cells`, ECO:0000304). Add them to G2.7's sample: does the paper support the
   definition, and the attached statement (an inferred is_a or a marker may not be in the paper)?
@@ -121,6 +120,8 @@ Days 1 to 3:
   annotations and Reactome reactions.
 
 - **G3.4 Signs for Parkinson's 68 links** (bulk, deep; G3.3 merged, ready). Two models; report agreement.
+  Evidence search: Haiku as searcher and checker, then `check --checker-model opus` on the quotes marked sound;
+  count only Opus-confirmed quotes (G3.6). `--link-workers 5` runs links in parallel.
   G3.11 (PR 34) settled no link from DisMech's own quotes, so the full search stays.
 - **C3 Null results** (deep). 30 sourced cases and a prototype beside the core: "raises", "lowers"
   and "no effect" as three rivals.
@@ -137,17 +138,28 @@ Days 6 to 10:
 - **G2.7 Does the cited paper say it?** (bulk, deep; after G2.3, G2.6). 100 rows per source, two
   checkers; a source below 80 percent does not count as evidence.
 
-- **G3.6 Cheap-model check for the evidence search** (bulk; after G3.5). 20 Parkinson's links with
-  known marks; agreement and cost per sound quote. Record the result here.
 - **G3.7 Parkinson's: the other 56 links** (bulk; after G3.4, G3.6). Three batches: a, b, c. Start each link's
   reading from the papers DisMech cites (`data/evidence/parkinsons/dismech/quotes.tsv`: 57 of 61 snippets are in
   their paper, but only 3 say the link): extract a stricter quote from those papers before searching Europe PMC.
   One link (reactive astrogliosis raises oxidative stress) already has 1 sound paper.
+  Models (G3.6): `run --searcher-model haiku --checker-model haiku --link-workers 5`, then Opus re-checks the
+  quotes marked sound (`check --checker-model opus`); about $2 search and $4 re-check for 56 links.
+- **G3.8b Parkinson's: the last genes and treatments** (bulk; G3.8 merged, ready). Genes 11 of 15, treatments 18 of
+  29. One paper short: LRRK2, FBXO7, VPS13C, MAPT, ropinirole, biperiden. No sound quote: istradefylline,
+  trihexyphenidyl, benztropine. Not searched: atropine, ethopropazine, methixene, orphenadrine, procyclidine.
+  Next step: add the 5 unsearched drugs to `data/evidence/parkinsons_join_links.json` (resting tremor, as
+  trihexyphenidyl), rerun with `--max-papers 48` for the 9 short links (cached papers cost nothing), at most 5
+  searches side by side (Europe PMC answered 503 at 14). Commands: `docs/g3-joins.md`, "How to rerun".
+- **G3.8c Genes and treatments for the other large diseases** (bulk; after G3.10 gives a second model). The G3.8
+  design and scripts take any disease: `chembl_mechanisms.py <slug>`, a `<slug>_join_links.json`, `render_joins.py`.
+  About $0.29 a link.
 - **G3.12 Drug-to-target links from ChEMBL for every disease** (code; after G3.8; coordinator rule 4 check,
   2026-12-12 07:xx UTC). The treatments checklist needs each drug joined to a step it acts on. ChEMBL's
   `drug_mechanism` table gives drug, target and action type, with `mechanism_refs` (PubMed, FDA label) as
-  citations, for all approved drugs. If G3.8 joined Parkinson's drugs by hand, import this once for all 110
-  diseases and link each target gene to its model step via GO or Reactome; count how many treatment rows it closes.
+  citations, for all approved drugs. G3.8 (PR 42) imports it per disease (`scripts/diseases/chembl_mechanisms.py
+  <slug>`; Parkinson's: a target for 27 of 29 drugs, 17 PubMed ids, mostly labels) and used it to pick each drug's
+  step by hand from its class. Left to do: run it for all 110 diseases and link each target gene to its model step
+  via GO or Reactome; count how many treatment rows it closes.
 - **G1.5 Hard-topic probe** (deep; after G1.2). 40 rows from genetics, populations, ecosystems.
 - **G1.6 OCR A as the untuned check** (bulk; after G1.4).
 - **C6 More ontologies on existing kinds; local-term table and lint** (code; G3.3 merged, ready). Start
@@ -205,6 +217,12 @@ Any time:
 
 ## Blocked on Dan
 
+- **Do mouse papers count for the cells share (from G2.17)?** MGI's GO annotations give 8 more cells a function, each
+  stated for the cell in mouse with mouse evidence (share 69 to 77). The plan (2.3) proposed counting a human statement
+  only with a human paper or a mouse paper plus a transfer step, pending G2.4; many CL definition papers already
+  counted are mouse papers. Recommendation: yes for the cells layer, which is CL's species-neutral cell types, and print
+  the no-mouse number beside (pinned: `with_all_paper_no_mouse`).
+
 - **May a parent's or child's definition paper stand in for a cell's own (from G2.16)?** 18 immune cells with
   lineage, markers and a function have no paper on lineage or markers (neutrophil, granulocyte, dendritic cell,
   alpha-beta T cell, ...). Their own CL definitions cite only textbooks, GO curators or web pages. The paper of an is_a parent's definition
@@ -231,6 +249,14 @@ Any time:
   at 0.5, 0.7 and 0.8 are in `CHANGELOG.md`). Recommendation: Open Targets for all 10 at 0.7,
   keeping the Mendelian genes as a marked subset, so every disease's list means the same thing.
 
+- **Ioflupane on Parkinson's treatment checklist (from G3.8).** ChEMBL lists it as approved for Parkinson's, but
+  it is a diagnostic imaging agent (ChEMBL mechanism: "Diagnostic agent"), so it can never be joined to a step
+  and caps the treatments share at 28 of 29 (96.6 percent). Recommendation: drop drugs whose only ChEMBL
+  mechanism is "Diagnostic agent" from every treatments checklist, in `build_disease_data.py`.
+- **Do drugs joined only to a symptom count (from G3.8)?** Pimavanserin (hallucinations) and rivastigmine
+  (dementia) relieve a symptom without acting on a modelled step; `g3.py` counts them (2 of the 18).
+  Recommendation: yes, count them, reported apart, since the checklist is approved treatments, not
+  disease-modifying ones.
 - **A person checks the agents' marks:** 50 marks, about an hour, once per line before a bulk run.
   Dan or a specialist. No person has checked a mark yet.
 - **Copied exam text on GitHub:** Dan is emailing GitHub Support (2026-12-12) to purge commits
@@ -287,7 +313,28 @@ Any time:
   of 41, 3.4, 25 minutes), though 3.2's plain rows are easier than 3.1's. About $2 of model calls. Review fixes (bare claims are universal): the
   mitosis, drug-antibody and daughter-chromosome claims scoped, osmosis made a local term under GO water transport;
   149 claims, G1 unchanged.
-
+- 2026-12-12 pull request 46 (C11, Opus 5.5): the nine Attack2 studies left `defaultTargets` for a target `Attack2`
+  built on request. **A core change: 63 to 22 minutes, peak `lean` 20.8 to 12.1 GB** (one definition added to
+  `Evidence.lean`, reverted; 109 modules). Round-1 Attack studies are now the slow part (C11b). Shared cache
+  3.8 GB, 25,912 files, 3,624 linked from no checkout; not pruned.
+- 2026-12-12 pull request 43 (G2.17, Opus 5.5): functions for the other cells. **Cells share 69 to 77 of 576 (13.4
+  percent); 69 without mouse evidence.** Rule 4 on the 185 cells with a paper and a marker but no function: CL axioms 0,
+  human GAF 0, GO-CAM 0, GO logical definitions 1, IEDB 1, HPA 0, CellMarker 0; MGI's mouse GAF 8. Imported MGI (917
+  statements on 69 cells, 466 papers), each stated for the cell in mouse with mouse evidence. 177 still have none.
+- 2026-12-12 pull request 45 (G3.6, Opus 5.5): cheap-model check for the evidence search on 20 Parkinson's links
+  (12 program 12, 8 DisMech). **Rule 5 sample: Haiku is good enough.** As checker on program 12's 89 held-out
+  quotes, Haiku agrees on 74 (kappa 0.66; 5 false sound), Sonnet on 72 (0.62; 8 false sound) at 9 times the cost.
+  Whole search, Opus re-checking every quote marked sound: Haiku searcher 42 of 48 confirmed, 9 links at the bar,
+  **$0.018 per confirmed sound quote**; Sonnet searcher 34 of 40, 8 links, $0.155. Use Haiku plus an Opus re-check
+  of sound quotes ($0.03 each). Spend $9.35. `docs/programs/12-disease-pathophysiology.md` section 17.
+- 2026-12-12 pull request 42 (G3.8, Fable 5.2): Parkinson's genes and treatments joined to the model
+  (`docs/g3-joins.md`). One statement each, in the existing core: gene or drug has a signed effect on a step;
+  COMT and decarboxylase inhibitors go through the amount of levodopa (`viaAmount`). **Genes 0 to 11 of 15 (73.3
+  percent), treatments 0 to 18 of 29 (62.1 percent); Parkinson's lowest share 0 to 3.2 percent (symptoms).** 38
+  links searched, 29 at the 2-paper bar, 156 sound quotes (1 more rejected in review, `rejected.tsv`), $11.03 ($0.07 a sound quote). Rule 4: ChEMBL
+  mechanism of action gives drug to target for 27 of 29 drugs and picks the step, but no quotes; GenCC, DisMech
+  and Open Targets state no gene-to-step link. 90 of 143 kept quotes are from reviews. Works under either
+  meaning of the gene checklist (match is by HGNC id; only the denominator changes).
 - 2026-12-12 pull request 40 (G1.4, Fable 5.2): AQA section 3.1 written row by row. **G1 0.3 to 12.6 percent (38 of
   301); 37 of the 53 rows of 3.1 said whole**, 15 in part, 1 with no claim; 58 of 73 required facts. 391 claims in
   the existing core (`BioLean/Lib/ALevel/`, from `data/alevel/written/`), no core change. Opus as second judge: 39

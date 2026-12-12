@@ -18,6 +18,73 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
   transport", which includes transpiration; it is now a local term, a kind of water transport. 149 claims; G1 stays
   61 of 301, all four rows keep their verdicts.
 
+## 2026-12-12 (C11: Attack2 out of the default build)
+
+- **A core change now costs 22 minutes, not 63, and one `lean` peaks at 12.1 GB, not 20.8.** The nine Attack2
+  studies of program 11b moved from `BioLeanLib` to their own target `Attack2`, built on request
+  (`scripts/dev/lake.sh build Attack2`); nothing in the default targets imports them. Measured by adding one
+  definition to `Evidence.lean` (reverted): 109 modules recompiled in 21 min 59 s, peak resident memory 12.1 GB.
+- **The round-1 Attack studies are now the slow part:** `Stress.Attack.Neurogenesis` 7.3 minutes, `Amyloid` 6.4,
+  `Sirtuins` 3.8, `Chemiosmosis09` 2.5, the other five 1 to 2 each. Only Attack2 imports them.
+- The shared cache (`~/.elan/toolchains/leanprover--lean4---v4.35.0/lake/cache`) holds 3.8 GB in 25,912 files;
+  3,624 of them are linked from no checkout. Not pruned.
+
+## 2026-12-12 (G2.17: functions for the other cells)
+
+- **Cells share: 69 to 77 of 576 (13.4 percent); 69 without mouse evidence.** 185 cells (the board said 173) had a
+  definition paper and a marker but no function.
+- **Rule 4, how many of the 185 each source gives a function with a paper:** CL axioms 0 (no `capable_of` or
+  `capable_of_part_of` on any of them; CL axioms cite no papers); human GO annotations 0 (3 cells named by
+  `occurs_in`, GO_REF only); GO-CAM 0 (G2.5); GO's logical definitions (`go-plus`) 1 (basophil chemotaxis, one human
+  paper; the other 9 cells appear only in "X cell differentiation" terms); IEDB 1 (basophil; its effector cells are
+  broad types such as CD8-positive T cell and PBMC); HPA single cell 0 (expression, no papers); CellMarker 2.0 0
+  (markers only, no data licence); **mouse GO annotations (MGI) 8**.
+- **Imported: MGI's GAF, read as the human one.** 917 statements on 69 cells, 466 papers, each `cell in mouse
+  capable_of term` with mouse evidence (`taxon := mouse`; `Statement.taxonConsistent` holds for all). 8 of the 185
+  gain a function: basophil, plasma cell, B-1a, B-2, follicular and germinal center B cells, naive CD4-positive
+  alpha-beta T cell, CD4-positive type I NK T cell.
+- **The plan's open question now matters:** "coverage counts a human statement as evidenced only if a human paper
+  supports it, or a mouse paper plus a stated transfer step" (`docs/plan-2026-12-goals.md` 2.3) was never settled
+  (G2.4). The headline counts them; both numbers are pinned in Lean. Many CL definition papers already counted are mouse
+  papers too. Most of the 177 still without a function are fine mouse or human subsets (Bm1 to Bm5 B cells, memory B
+  cell subsets by CD38 and IgG, dendritic-cell subsets) that no source states a function for.
+
+
+## 2026-12-12 (G3.6: cheap-model check for the evidence search)
+
+**Haiku 5.5 is good enough for the evidence search; Sonnet is not better.** On 20 Parkinson's links, with Opus 5.5
+re-checking every quote marked sound, Haiku as searcher found 42 confirmed sound quotes (6 false sound of 48) and
+reached the 2-paper bar on 9 links for $0.76, which is $0.018 per confirmed sound quote. Sonnet as searcher found 34 (6
+false of 40) and reached the bar on 8 links for $5.27 ($0.155). As checker on program 12's 89 quotes the prompt was not
+tuned on, Haiku agrees on 74 (kappa 0.66), Sonnet on 72 (0.62) at nine times the cost. G3.4 and G3.7 use Haiku
+for both steps and count only quotes Opus confirms (about $0.03 per quote). Opus itself was not checked
+against program 12, and recall was not measured. Section 17 of `docs/programs/12-disease-pathophysiology.md`.
+
+## 2026-12-12 (G3.8: Parkinson's genes and treatments joined to the model)
+
+- **Genes joined: 11 of 15 (73.3 percent), from 0. Treatments joined: 18 of 29 (62.1 percent), from 0.
+  Parkinson's lowest share: 3.2 percent (symptoms, 4 of 124), from 0.** Steps stay at 6 of 38.
+- **Design, no core change** (`docs/g3-joins.md`). A gene joins by one statement, "gene has a signed effect on a
+  step", about the gene's normal product (loss-of-function evidence that worsens a step is a positive effect on
+  the step's process). A treatment joins by one statement, "drug has a signed effect on the step it acts on". A
+  drug that acts through another drug takes two, joined by `viaAmount` (entacapone raises the amount of levodopa;
+  levodopa raises dopaminergic transmission). The match is by HGNC id, so either meaning of the gene checklist
+  works; only the denominator changes.
+- **Rule 4.** ChEMBL mechanism of action gives a target protein and action type for 27 of 29 drugs
+  (`scripts/diseases/chembl_mechanisms.py`); it picks the step and sign but its references are drug labels, so it
+  gives no quotes. GenCC, ClinGen, DisMech and Open Targets state no gene-to-step or drug-to-step link.
+- **Evidence search** (`link_evidence.py`, Sonnet 5.5 and Haiku 5.5, prompt v2): 38 links, 258 quotes proposed, all
+  found word for word, 157 marked sound, 29 links at the 2-paper bar. $11.03: $0.29 a link, $0.07 a sound quote (G3.5
+  paid $0.22). Naming the gene or drug makes the link easy to state in one sentence.
+- **Not joined.** One paper short: LRRK2, FBXO7, VPS13C, MAPT, ropinirole, biperiden. No sound quote: istradefylline,
+  trihexyphenidyl, benztropine. Not searched: five old muscarinic antagonists. Ioflupane is a diagnostic agent
+  and cannot be joined.
+- **Cautions.** 90 of the 143 quotes kept in Lean are from reviews and 95 are dated 2026; some sound marks are
+  loose. A review of the pull request rejected one (LRRK2 "alters autophagic vesicle dynamics", no direction), which
+  took LRRK2 below the bar; rejections now live in `rejected.tsv` and override the checker (`--rejected`). Two treatments (pimavanserin, rivastigmine) are joined to a symptom, not a step. No person has checked
+  these marks.
+- Europe PMC answered 503 for several minutes with 14 searches side by side; 5 ran clean. A full text it
+  cannot serve (HTTP 500) now falls back to the abstract instead of stopping the link.
 ## 2026-12-12 (G1.4: AQA section 3.1 written row by row)
 
 - **G1 is 12.6 percent: 38 of 301 AQA knowledge rows said whole** (0.3 before). 391 claims written in the existing

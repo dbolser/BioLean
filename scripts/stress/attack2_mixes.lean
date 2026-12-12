@@ -15,7 +15,7 @@ predicted beforehand. It prints one line per case and mix:
 (`data/stress/11b/mixes_evaluated.tsv`): the mark of a run setting when the observation is the same
 as under that setting, otherwise the case's registered rule.
 
-Run, from the repository root, after `lake build`:
+Run, from the repository root, after `scripts/dev/lake.sh build Attack2` (not a default target):
 
   lake env lean scripts/stress/attack2_mixes.lean > /tmp/mixes.txt
   uv run python scripts/stress/attack2_score.py --mixes /tmp/mixes.txt

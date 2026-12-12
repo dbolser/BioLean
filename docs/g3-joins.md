@@ -1,0 +1,134 @@
+# G3.8: joining a disease's genes and treatments to its model
+
+A disease model in BioLean is a chain of steps from causes to symptoms. Two of G3's four outside
+checklists, genes and treatments, are not steps: they act on steps. This note says how each is
+joined to the Parkinson's model in the existing core, and what the first run found.
+
+## The design
+
+No new relation, claim or rule is needed.
+
+**A gene** joins by one statement: *gene has a signed effect on a step*.
+
+    def gene_PINK1_oxPhos : Statement where
+      claim := .effect g_PINK1 .pos (.process oxPhos)
+
+- The agent is the gene itself (`Entity .gene`, HGNC id), so the coverage script finds it by its id.
+- The target is a step already in the model (a mapped DisMech step).
+- The statement is about the gene's normal product. Most evidence is loss of function ("loss of
+  PINK1 impairs complex I"), which reads as a positive effect on the step's normal-sense process.
+  Gain-of-function evidence keeps its own sign (raised LRRK2 kinase activity lowers autophagy).
+- The join is the derivation `lit gene_PINK1_oxPhos`. Where the step already leads to a symptom,
+  the gene's statement composes with the chain by the existing rules (`viaProcess`,
+  `viaPhenotype`), so the gene becomes a cause on a derivation to the symptom.
+
+**A treatment** joins by one statement: *drug has a signed effect on the step it acts on*.
+
+    def drug_pramipexole_dopaminergicTransmission : Statement where
+      claim := .effect pramipexole .pos (.process dopaminergicTransmission)
+
+- The step and sign come from an import: ChEMBL's mechanism of action gives the drug's target
+  protein and action type (`scripts/diseases/chembl_mechanisms.py`,
+  `data/diseases/joins/parkinsons_treatment_mechanisms.tsv`). The drug class fixes the step:
+
+  | class (ChEMBL action and target) | step it acts on | sign |
+  |---|---|---|
+  | dopamine precursor, dopamine receptor agonists, MAO-B inhibitors, amantadine | dopaminergic transmission (step 2, striatal dopamine deficiency) | raises |
+  | COMT inhibitors, DOPA decarboxylase inhibitor | the amount of levodopa, then levodopa's own statement (`viaAmount`) | raises |
+  | adenosine A2A antagonist | basal ganglia circuit dysfunction (step 3) | lowers |
+  | muscarinic antagonists | resting tremor (a symptom; no step in the model is theirs) | lowers |
+  | 5-HT2A inverse agonist, cholinesterase inhibitor | hallucinations, dementia (symptoms) | lowers |
+
+- A drug that acts through another drug takes two statements: "entacapone raises the amount of
+  levodopa", then levodopa's statement, joined by `viaAmount`. Both links must meet the quote bar.
+- A drug stated directly on its target gets no derivation: the statement is the join. A derivation
+  from a drug to a symptom would make the coverage script count the symptom as explained by a cause.
+- A drug joined only to a symptom relieves the symptom without acting on a modelled step. The
+  coverage script counts it (symptoms are part of the model); the counts below report it apart.
+
+**Entities.** Genes carry HGNC ids. Drugs carry ChEMBL compound ids (`CHEMBL.COMPOUND:CHEMBL1009`),
+the checklist's own ids, with a row each in `data/diseases/mappings/parkinsons.tsv`.
+
+## Either meaning of the gene checklist works
+
+The open question (TODO.md, "What a disease's gene checklist means") is whether the gene list is
+Mendelian (GenCC/ClinGen, 15 genes for Parkinson's) or Open Targets genetic association at 0.7 or
+more. The join does not depend on the answer: a statement is about a gene and a step, not about the
+list, and the coverage script matches by HGNC id. Under the Mendelian meaning every gene has
+loss- or gain-of-function biology to quote. Under the association meaning some genes are known only
+as risk loci, with no mechanism in the literature; those stay unjoined until a functional paper
+exists, and that is the honest reading. Only the denominator changes.
+
+## Rule 4: what could be imported
+
+| source | gives | used for |
+|---|---|---|
+| ChEMBL mechanism of action | drug, action type, target protein for 27 of 29 drugs (ioflupane is a diagnostic agent, piribedil has no row); references are mostly drug labels, 17 PubMed ids in all | choosing the step and sign |
+| GenCC/ClinGen | gene to disease, validity class | already the checklist; says nothing about steps |
+| DisMech | 69 step-to-step links; G3.11 found 3 of its 61 quotes sound | names of steps |
+| Open Targets | gene and drug to disease scores | no step |
+
+None states gene to step or drug to step with a quote, so the quotes come from the evidence search
+(`scripts/evidence/link_evidence.py`, Sonnet searches and extracts, Haiku checks, prompt v2). Each
+link's meaning tells the checker what counts: the quote itself must name the gene or drug and the
+step, and say one changes the other. A quote that only says a drug improves symptoms, or only
+names its class, is not the link.
+
+## Result of the first run
+
+38 links searched (15 genes, 23 of the 29 treatments), 24 papers read per link, 2026-12-12.
+Sonnet 5.5 searched and extracted, Haiku 5.5 checked. No person has checked these marks.
+
+| | before | after |
+|---|---|---|
+| genes joined at the 2-paper bar | 0 of 15 | **11 of 15 (73.3 percent)** |
+| treatments joined at the 2-paper bar | 0 of 29 | **18 of 29 (62.1 percent)** |
+| Parkinson's lowest share | 0 (genes, treatments) | **3.2 percent (symptoms, 4 of 124)** |
+
+- 258 quotes proposed (all found word for word in their paper), 157 marked sound by the checker, 1 of those rejected in review, 143 kept in Lean (one per
+  paper per link) on 35 statements. 29 of 38 links meet the bar. Cost $11.03 in all: $0.29 a link, $0.07 a sound quote.
+- **Genes joined (11):** SNCA to aggregation; GBA1, VPS35, ATP13A2 to autophagy; PINK1, PRKN,
+  CHCHD2, PLA2G6 to mitochondrial respiration; PARK7 to oxidative stress; DNAJC6, SYNJ1 to the
+  synaptic vesicle cycle. **One paper short (4):** LRRK2, FBXO7 (1 for, 1 against), VPS13C, MAPT.
+- **Treatments joined (18):** 16 on a step. Levodopa, 7 dopamine agonists (apomorphine,
+  bromocriptine, cabergoline, pergolide, piribedil, pramipexole, rotigotine), 3 MAO-B inhibitors and
+  amantadine on dopaminergic transmission; entacapone, opicapone, tolcapone and carbidopa through the
+  amount of levodopa. 2 on a symptom only: pimavanserin (hallucinations), rivastigmine (dementia).
+- **Searched, not joined (5):** ropinirole and biperiden have 1 paper each; istradefylline,
+  trihexyphenidyl and benztropine have none. For istradefylline the checker turned down five quotes
+  that name the drug class or the receptor but never say the drug changes the indirect pathway.
+- **Not searched (6):** atropine, ethopropazine, methixene, orphenadrine, procyclidine (muscarinic
+  antagonists, mostly old drugs with few abstracts) and ioflupane. Ioflupane is a diagnostic imaging
+  agent (ChEMBL: "Diagnostic agent"), not a treatment: it can never be joined, so the treatments
+  share cannot pass 28 of 29 unless it leaves the checklist.
+- **Symptoms are not inflated.** Hallucinations and dementia now have statements (a drug lowers
+  them) but stay uncovered: only a derivation from a cause counts for a symptom.
+- **Steps do not move** (6 of 38). The joined genes sit upstream of steps already in the model;
+  mitochondrial dysfunction, oxidative stress and synaptic dysfunction still do not reach a symptom.
+
+What to know about the quotes:
+
+- 90 of the 143 are from reviews, and 95 are from papers dated 2026: Europe PMC's relevance order
+  favours recent papers, and recent reviews restate the textbook mechanism in one sentence, which
+  is exactly what the checker asks for. The primary papers are mostly not among them.
+- Some sound marks are loose. Cabergoline's first quote is from a heart-valve cell study that names
+  its "strong D2L R agonist activity" in passing. A review of this pull request rejected one: LRRK2's
+  second quote says the mutation "alters autophagic vesicle dynamics", not that it lowers autophagy,
+  which took LRRK2 below the bar. Rejections are recorded in `data/evidence/parkinsons/joins/rejected.tsv`
+  and override the checker on every rerun (`--rejected`). The person check (TODO.md, Blocked on Dan)
+  covers the rest.
+- Two papers' full text gets HTTP 500 from Europe PMC every time; the search now reads their
+  abstract only instead of stopping (`EuropePMC.full_text`). 14 searches side by side made
+  Europe PMC answer 503 for several minutes; 5 side by side ran clean.
+
+## How to rerun
+
+    uv run python scripts/diseases/chembl_mechanisms.py parkinsons
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/parkinsons_join_links.json \
+        --out data/evidence/parkinsons/joins --rejected data/evidence/parkinsons/joins/rejected.tsv --lean BioLean/Stress/Parkinsons/JoinStatements.lean
+    uv run python scripts/diseases/render_joins.py data/evidence/parkinsons_join_links.json \
+        BioLean/Stress/Parkinsons/JoinStatements.lean BioLean/Stress/Parkinsons/Joins.lean
+    scripts/dev/lake.sh build BioLean.Stress.Parkinsons.Joins
+    uv run python scripts/coverage/g3.py --disease parkinsons
+
+Model replies and Europe PMC responses are cached, so a rerun costs nothing and gives the same marks.

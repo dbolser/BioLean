@@ -1,0 +1,37 @@
+parent_molecule_chembl_id	molecule_name	action_type	target_chembl_id	mechanism_of_action	pubmed_refs	other_refs
+CHEMBL1009	LEVODOPA	AGONIST	CHEMBL234	Dopamine D3 receptor agonist	9633680; 11978145; 18549347	DailyMed:setid=3c768639-8a70-4d12-ad93-827bb42ec6b7; Wikipedia:Levodopa#Biological_role
+CHEMBL1089318	OPICAPONE	INHIBITOR	CHEMBL2023	Catechol O-methyltransferase inhibitor		FDA:label/2020/212489s000lbl.pdf
+CHEMBL1101	BIPERIDEN	ANTAGONIST	CHEMBL216	Muscarinic acetylcholine receptor M1 antagonist		DailyMed:archiveid=1345; ISBN:9780702034718 PP. 153; Wikipedia:Biperiden#Pharmacology
+CHEMBL1201087	CABERGOLINE	AGONIST	CHEMBL217	Dopamine D2 receptor agonist		FDA:label/2014/020664s013lbl.pdf; Wikipedia:Cabergoline
+CHEMBL1201203	BENZTROPINE	ANTAGONIST	CHEMBL216	Muscarinic acetylcholine receptor M1 antagonist		FDA:label/2013/012015s026lbl.pdf; ISBN:9780702034718 PP. 162
+CHEMBL1201236	CARBIDOPA ANHYDROUS	INHIBITOR	CHEMBL1843	DOPA decarboxylase inhibitor	11106255	DailyMed:setid=ff8e105b-7415-42d4-bbb2-b36cfb8945a5#nlm34090-1
+CHEMBL1201342	METHIXENE	ANTAGONIST	CHEMBL216	Muscarinic acetylcholine receptor M1 antagonist	3353357	ISBN:9780702034718 PP. 153, 162
+CHEMBL1201342	METHIXENE	ANTAGONIST	CHEMBL225	Serotonin 2c (5-HT2c) receptor antagonist	3353357	ISBN:9780702034718 PP. 153, 162
+CHEMBL1206	ETHOPROPAZINE	ANTAGONIST	CHEMBL216	Muscarinic acetylcholine receptor M1 antagonist	2236897	ISBN:0865778434 PP. 188; Wikipedia:Benzatropine; Wikipedia:Ethopropazine
+CHEMBL1303	ROTIGOTINE	AGONIST	CHEMBL2331075	D2-like dopamine receptor agonist		FDA:label/2012/021829s001lbl.pdf
+CHEMBL1324	TOLCAPONE	INHIBITOR	CHEMBL2023	Catechol O-methyltransferase inhibitor		DailyMed:setid=a0e47a9d-78e7-4523-983a-aa259f221736#nlm34090-1
+CHEMBL1371770	PIRIBEDIL					
+CHEMBL1490	TRIHEXYPHENIDYL	ANTAGONIST	CHEMBL216	Muscarinic acetylcholine receptor M1 antagonist	2432979; 9721037	ISBN:9780702034718 PP. 162, 153; Wikipedia:Trihexyphenidyl
+CHEMBL1945778	IOFLUPANE			Diagnostic agent		DailyMed:setid=ef7804d7-c691-495b-8aaf-5bc54fd5d9f6
+CHEMBL2111101	PIMAVANSERIN	INVERSE AGONIST	CHEMBL224	Serotonin 2a (5-HT2a) receptor inverse agonist	7806373; 16469866	Other:http://www.acadia-pharm.com/pipeline/nuplazid-pdp/; Wikipedia:Pimavanserin
+CHEMBL301265	PRAMIPEXOLE	AGONIST	CHEMBL2331075	D2-like dopamine receptor agonist		DailyMed:setid=688fa4d7-de12-4930-8bc5-0169297c1da6#nlm34090-1
+CHEMBL396778	SAFINAMIDE	INHIBITOR	CHEMBL2039	Monoamine oxidase B inhibitor		FDA:label/2017/207145lbl.pdf; Other:http://www.ema.europa.eu/docs/en_GB/document_library/EPAR_-_Product_Information/human/002396/WC500184965.pdf
+CHEMBL431770	ISTRADEFYLLINE	ANTAGONIST	CHEMBL251	Adenosine A2a receptor antagonist	26415982	
+CHEMBL493	BROMOCRIPTINE	AGONIST	CHEMBL2331075	D2-like dopamine receptor agonist	17016425	DailyMed:setid=93a0696b-b261-4262-9e06-f3180b419f8f#nlm34090-1
+CHEMBL517712	ATROPINE	ANTAGONIST	CHEMBL211	Muscarinic acetylcholine receptor M2 antagonist		FDA:label/2004/17106s032lbl.pdf; ISBN:9780702034718 PP. 159; Wikipedia:Atropine
+CHEMBL517712	ATROPINE	ANTAGONIST	CHEMBL216	Muscarinic acetylcholine receptor M1 antagonist		FDA:label/2004/17106s032lbl.pdf; ISBN:9780702034718 PP. 159; Wikipedia:Atropine
+CHEMBL517712	ATROPINE	ANTAGONIST	CHEMBL245	Muscarinic acetylcholine receptor M3 antagonist		FDA:label/2004/17106s032lbl.pdf; ISBN:9780702034718 PP. 159; Wikipedia:Atropine
+CHEMBL53	APOMORPHINE	AGONIST	CHEMBL2331075	D2-like dopamine receptor agonist		DailyMed:setid=ab5d4084-3121-4043-bc88-a77c5277bc35; ISBN:0443-059748 PP. 511
+CHEMBL531	PERGOLIDE	AGONIST	CHEMBL2096905	Dopamine receptor agonist		DailyMed:setid=a26390e8-eb86-4623-8cdd-45b24b14df74#nlm34090-1
+CHEMBL589	ROPINIROLE	AGONIST	CHEMBL2331075	D2-like dopamine receptor agonist		DailyMed:setid=de0bb94f-4fd8-4f27-5ba6-6f392dd5160f#nlm34090-1
+CHEMBL636	RIVASTIGMINE	INHIBITOR	CHEMBL2095233	Cholinesterases; ACHE & BCHE inhibitor		FDA:label/2006/020823s016,021025s008lbl.pdf
+CHEMBL660	AMANTADINE	ANTAGONIST	CHEMBL2094124	Glutamate [NMDA] receptor antagonist		DailyMed:setid=a2caed21-e9a3-228e-70a8-de30a1b368be; Wikipedia:Amantadine#Dosage_and_mechanism_of_action
+CHEMBL660	AMANTADINE	INHIBITOR	CHEMBL1932894	Matrix protein 2 inhibitor		DailyMed:setid=a2caed21-e9a3-228e-70a8-de30a1b368be; Wikipedia:Amantadine#Dosage_and_mechanism_of_action
+CHEMBL86715	PROCYCLIDINE	ANTAGONIST	CHEMBL216	Muscarinic acetylcholine receptor M1 antagonist	10952768	ISBN:9780702034718 PP. 153
+CHEMBL887	RASAGILINE	INHIBITOR	CHEMBL2039	Monoamine oxidase B inhibitor		EMA:https://www.ema.europa.eu/en/documents/product-information/rasagiline-mylan-epar-product-information_en.pdf; FDA:label/2009/021641s002s003s004s005s007s008s010lbl.pdf
+CHEMBL900	ORPHENADRINE	ANTAGONIST	CHEMBL2094124	Glutamate [NMDA] receptor antagonist	8788072; 19217209; 20716669	
+CHEMBL900	ORPHENADRINE	ANTAGONIST	CHEMBL231	Histamine H1 receptor antagonist	19217209	
+CHEMBL900	ORPHENADRINE	BLOCKER	CHEMBL2331043	Sodium channel alpha subunit blocker	19217209	
+CHEMBL900	ORPHENADRINE	INHIBITOR	CHEMBL222	Norepinephrine transporter inhibitor	10344632; 19217209	
+CHEMBL953	ENTACAPONE	INHIBITOR	CHEMBL2023	Catechol O-methyltransferase inhibitor		DailyMed:setid=95976f1d-1b36-4f08-a98f-36d5d7883d7b#nlm34090-1
+CHEMBL972	SELEGILINE	INHIBITOR	CHEMBL2039	Monoamine oxidase B inhibitor		FDA:label/2008/021479s003s004lbl.pdf
