@@ -104,12 +104,6 @@ def kimball_16_4_s10_2 : Statement where
   text := "Detection of far-red light activates auxin production."
   claim := .effect e_GO_0010218 .pos (.process e_GO_0009851)
   evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/16%3A_The_Anatomy_and_Physiology_of_Plants/16.04%3A_Plant_Development_-_Fundamentals sentence 10: Additionally, the shade-avoidance response enables plants to grow towards light by activating auxin production when far-red light is detected." }]
-/-- Low temperature gradually breaks down the seed inhibitor (probably abscisic acid, ABA). [weakening; not expressed: other] -/
-def kimball_16_4B_s6_1 : Statement where
-  id := "kimball-16.4B-s6-1"
-  text := "Low temperature gradually breaks down the seed inhibitor (probably abscisic acid, ABA). [weakening; not expressed: other]"
-  claim := .effect e_PATO_0001306 .neg (.amount e_CHEBI_2365)
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/16%3A_The_Anatomy_and_Physiology_of_Plants/16.04%3A_Plant_Development_-_Fundamentals/16.4B%3A_Germination_of_Seeds sentence 6: An inhibitor within the seed (probably abscisic acid - ABA) is gradually broken down at low temperatures until finally there is not enough to prevent germination when other conditions become favorable." }]
 /-- Light too dim for photosynthesis still halts etiolation. [weakening; not expressed: quantity] -/
 def kimball_16_4C_s7_2 : Statement where
   id := "kimball-16.4C-s7-2"
@@ -230,12 +224,6 @@ def kimball_16_5D_s8_8 : Statement where
   text := "Ethylene promotes breakdown of abscisic acid (ABA) in rice."
   claim := .effect (e_CHEBI_18153.inCtx { taxon := e_NCBITaxon_4530 }) .neg (.amount e_CHEBI_2365)
   evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/16%3A_The_Anatomy_and_Physiology_of_Plants/16.05%3A_Plant_Development_-_Hormones/16.5D%3A_Ethylene sentence 8: Ethylene also affects many other plant functions such as: abscission of leaves, fruits, and flower petals; drooping of leaves; sprouting of potato buds; seed germination; stem elongation in rice (by promoting the breakdown of abscisic acid (ABA) and thus relieving ABA's inhibition of gibberellic acid); flower formation in some species" }]
-/-- Low-concentration GA applied to dwarf bean induces rapid stem growth. [weakening; not expressed: other] -/
-def kimball_16_5E_s6_1 : Statement where
-  id := "kimball-16.5E-s6-1"
-  text := "Low-concentration GA applied to dwarf bean induces rapid stem growth. [weakening; not expressed: other]"
-  claim := .effect (e_CHEBI_86644.inCtx { taxon := e_NCBITaxon_3885 }) .pos (.process e_GO_0040007)
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/16%3A_The_Anatomy_and_Physiology_of_Plants/16.05%3A_Plant_Development_-_Hormones/16.5E%3A_Gibberellins sentence 6: When applied in low concentrations to a bush or \"dwarf\" bean, the stem begins to grow rapidly." }]
 /-- Strigolactones promote germination of some plant seeds -/
 def kimball_16_5F_s1_3 : Statement where
   id := "kimball-16.5F-s1-3"

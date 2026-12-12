@@ -13525,7 +13525,7 @@
   "prompt_version": "kimball-claims-v1",
   "m3": {
    "ctor": "effect",
-   "quant": null,
+   "quant": "some",
    "subject": "CHEBI:75896",
    "relation": null,
    "object": "CHEBI:30089",
@@ -16055,7 +16055,7 @@
   "prompt_version": "kimball-claims-v1",
   "m3": {
    "ctor": "rel",
-   "quant": null,
+   "quant": "some",
    "subject": "GO:0009056",
    "relation": "has output",
    "object": "CHEBI:16526",

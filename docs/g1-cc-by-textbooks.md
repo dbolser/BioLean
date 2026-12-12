@@ -252,7 +252,7 @@ round-2 fields and a Lean pass are next (board).
 
 ## G1.11b: the `now` and `with_context` claims to Lean (2026-12-12, Opus 5.5)
 
-**156 of the 1,944 claims compile** (113 of 908 `now`, 43 of 1,036 `with_context`), in
+**152 of the 1,944 claims compile** (112 of 908 `now`, 40 of 1,036 `with_context`), in
 `BioLean/Lib/TextbookClaimsKimball/` (one module per unit, at most 66 statements; a default build target).
 The bulk run's bins said 1,944 "fit the core", but its records had no CURIEs and no subject, sign or target;
 grounding, not the logic, is what stops the rest. Pipeline (`scripts/textbook/kimball_lean.py`):
@@ -294,7 +294,10 @@ grounding, not the logic, is what stops the rest. Pipeline (`scripts/textbook/ki
    the blastula). Unit 19
    (microbes and disease) had 13 of the 25: its sentences carry conditions the round-3 fields drop. Marked unsound in `check.tsv` (by
    hand) and left out. One "most" that quantified ATP's activities, not the cases, was dropped from the record, and three bare
-   (universal) claims from "a mycoplasma", "can often" and one oligonucleotide were weakened to "some" and rechecked. A
+   (universal) claims from "a mycoplasma", "can often" and one oligonucleotide were weakened to "some" and rechecked.
+   A scan of all 156 left by then for the same faults found 4 more (alkaptonuria dropped from "the kidney
+   excretes homogentisic acid", "probably" dropped before ABA, dwarf beans stated as beans, every carbamate for
+   carbamate insecticides; left out) and 3 more bare claims (weakened to "some"). A
    rejection now holds only for the record it was made on (`record_sha256`), so a corrected record is emitted and
    checked again; `check` fails if a batch leaves a statement without a verdict, or if the Lean on disk is not
    what the current records give (run `emit` and build first).
@@ -304,9 +307,9 @@ chains and habitats, ENVO; genes and loci, SO; lab apparatus; hydrogen bonds and
 41 need a context the fields cannot hold (11 with no statement, 30 with one); 21 no sign; 21 a process description;
 14 a quantity; 24 orderings, compound sentences, necessity, disjunctions or definitions; 3 label mismatches; then the
 round-3 reader dropped 15 effects whose target did not fit the object's kind and 4 disjunctions; Lean rejected 1;
-review left out 12; the read-back check 8; CodeRabbit's reviews 25.
+review left out 12; the read-back check 8; CodeRabbit's reviews 25; the agent's scan 4.
 
-**Signed effects in the `now` claims** (PR 37 review; counted at 189 statements, before the last 33 cuts): of 908 `now` claims, 128 compile: 64 effects with a sign,
+**Signed effects in the `now` claims** (PR 37 review; counted at 189 statements, before the last 37 cuts): of 908 `now` claims, 128 compile: 64 effects with a sign,
 53 relations and 11 quantified statements. 16 `now` claims state an effect with no direction ("regulates",
 "affects"): dropped as `no_sign`. 35 of the 53 relations are "X causes disease Y", stated as RO's "causes or
 contributes to condition", which has no sign; that is the honest form. 10 are "interacts with".

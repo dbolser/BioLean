@@ -38,12 +38,6 @@ def kimball_11_6_s52_4 : Statement where
   text := "Ebola virus causes Ebola hemorrhagic fever."
   claim := .rel ⟨.ro, 3302, false⟩ e_NCBITaxon_1570291 e_MONDO_0005737
   evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.06%3A_Transgenic_Plants sentence 52: human growth hormone with the gene inserted into the chloroplast DNA of tobacco plants humanized antibodies against such infectious agents as; HIV; respiratory syncytial virus (RSV); sperm (a possible contraceptive); herpes simplex virus, HSV, the cause of \"cold sores\"; Ebola virus, the cause of the often-fatal Ebola hemorrhagic fever; protein antigens to be used in vaccines; An example: patient-specific antilymphoma (a cancer) vaccines." }]
-/-- The kidney excretes excess homogentisic acid in urine [weakening; not expressed: other] -/
-def kimball_11_9_s20_1 : Statement where
-  id := "kimball-11.9-s20-1"
-  text := "The kidney excretes excess homogentisic acid in urine [weakening; not expressed: other]"
-  claim := .effect e_UBERON_0002113 .pos (.amount (e_CHEBI_44747.inCtx { anatomy := e_UBERON_0001088 }))
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.09%3A_Genetic_Screening_for_Phenylketonuria sentence 20: The kidney excretes this excess in the urine, and oxidation of homogentisic acid by the air turns the urine black." }]
 /-- Ethylene synthesized by tomato causes tomatoes to ripen -/
 def kimball_11_10_s11_1 : Statement where
   id := "kimball-11.10-s11-1"

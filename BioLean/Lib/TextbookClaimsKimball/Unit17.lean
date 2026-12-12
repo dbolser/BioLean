@@ -18,7 +18,7 @@ def kimball_17_2A_s35_5 : Statement where
 def kimball_17_2B_s35_2 : Statement where
   id := "kimball-17.2B-s35-2"
   text := "Crenarchaeota convert ammonia to nitrites."
-  claim := .rel ⟨.ro, 3000, false⟩ e_NCBITaxon_28889 e_CHEBI_16301
+  claim := .quant .some (.rel ⟨.ro, 3000, false⟩ e_NCBITaxon_28889 e_CHEBI_16301)
   evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/17%3A_Ecology/17.02%3A_Cycles_of_Matter_in_the_Biosphere/17.2B%3A_Nitrogen_Cycle sentence 35: In addition, both soil and the ocean contain archaeal microbes, assigned to the Crenarchaeota, that convert ammonia to nitrites." }]
 /-- Many legumes also perform nitrification, converting some of their organic nitrogen to nitrites and nitrates. [weakening; not expressed: compound_sentence] -/
 def kimball_17_2B_s37_1 : Statement where
@@ -92,12 +92,6 @@ def kimball_17_4B_s38_2 : Statement where
   text := "Acetylcholinesterase inactivates acetylcholine at neuromuscular junctions and certain synapses in the central and peripheral nervous systems."
   claim := .effect e_PR_000003626 .neg (.amount (e_CHEBI_15355.inCtx { component := e_GO_0045202 }))
   evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/17%3A_Ecology/17.04%3A_Interactions_between_Species/17.4B%3A_Insecticides sentence 38: They react irreversibly with the enzyme acetylcholinesterase, which is responsible for inactivating acetylcholine (ACh) at neuromuscular junctions and at certain synapses in the central and peripheral nervous systems. malathion; diazinon; phosmet (Imidan®); chlorpyrifos (Lorsban®) Some of the organophosphates are very toxic." }]
-/-- Carbamate insecticides inhibit acetylcholinesterase. -/
-def kimball_17_4B_s51_1 : Statement where
-  id := "kimball-17.4B-s51-1"
-  text := "Carbamate insecticides inhibit acetylcholinesterase."
-  claim := .effect e_CHEBI_13941 .neg (.activity e_PR_000003626)
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/17%3A_Ecology/17.04%3A_Interactions_between_Species/17.4B%3A_Insecticides sentence 51: Carbamate insecticides are also inhibitors of acetylcholinesterase, but their action is reversible. carbaryl (Sevin®); aldicarb (Temik®); methomyl (Lannate®) Features: These compounds are rapidly detoxified and excreted so their risk to warm-blooded animals is less than the other agents we have looked at.; They are degraded rapidly in the environment so persistence is not a problem.; They are, however, a danger to many useful insects, especially honeybees." }]
 /-- Chitin inhibitors interfere with chitin synthesis. -/
 def kimball_17_4B_s54_1 : Statement where
   id := "kimball-17.4B-s54-1"

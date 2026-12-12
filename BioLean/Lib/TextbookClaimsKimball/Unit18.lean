@@ -24,13 +24,13 @@ def kimball_18_3_s53_2 : Statement where
 def kimball_18_9_s29_1 : Statement where
   id := "kimball-18.9-s29-1"
   text := "Iron sulfides can catalyze the formation of simple organic molecules such as acetate."
-  claim := .effect e_CHEBI_75896 .pos (.amount e_CHEBI_30089)
+  claim := .quant .some (.effect e_CHEBI_75896 .pos (.amount e_CHEBI_30089))
   evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.09%3A_The_Origin_of_Life sentence 29: These can catalyze the formation of simple organic molecules like acetate." }]
 /-- CO2 is an expected product of catabolism. [weakening; not expressed: other] -/
 def kimball_18_10_s25_3 : Statement where
   id := "kimball-18.10-s25-3"
   text := "CO2 is an expected product of catabolism. [weakening; not expressed: other]"
-  claim := .rel ⟨.ro, 2234, false⟩ e_GO_0009056 e_CHEBI_16526
+  claim := .quant .some (.rel ⟨.ro, 2234, false⟩ e_GO_0009056 e_CHEBI_16526)
   evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.10%3A_Mars sentence 25: This soon subsided.; smaller amounts of CO2 (an expected product of catabolism).; One week later, more nutrient broth was added; this time directly to the soil." }]
 /-- Antibiotics such as streptomycin block protein synthesis in bacteria. -/
 def kimball_18_11_s9_1 : Statement where

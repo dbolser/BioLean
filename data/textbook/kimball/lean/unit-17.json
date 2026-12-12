@@ -6230,7 +6230,7 @@
   "prompt_version": "kimball-claims-v1",
   "m3": {
    "ctor": "rel",
-   "quant": null,
+   "quant": "some",
    "subject": "NCBITaxon:28889",
    "relation": "produces",
    "object": "CHEBI:16301",
