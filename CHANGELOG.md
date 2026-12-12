@@ -18,6 +18,26 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
 - Left out: part_of, has_part, in_taxon and eleven smaller relations (420 axioms). No new kind or
   relation was needed; `lacks_plasma_membrane_part` became `notRel`.
 
+## 2026-12-12 (G2.3: human experimental GO immune annotations in Lean)
+- **Processes 258 of 662 (39.0 percent); genes 1,364 of 1,364.** 3,598 experimental GAF lines (GO release
+  2026-08-05) are 2,856 Lean statements citing 1,784 papers, with the GAF qualifier as the RO relation, cell and
+  anatomy context from the annotation extension, and kind and ECO id from the C4 table. The genes share is full by
+  construction (the list came from the same lines); the processes share is the real G2 number from this source.
+- 88 more processes follow from statements about their parts or subclasses (52.3 percent), but are not stated.
+- **Most of it rests on one paper.** 89.5 percent of statements cite a single paper; 108 of the 258 stated
+  processes and 857 of the 1,364 genes have one paper behind them. Under task C2 most of this would not count.
+- 73 percent of annotation lines are IDA, which the C4 table weighs as in vitro (1/2): ECO cannot tell an in vivo
+  direct assay from an in vitro one.
+
+## 2026-12-12 (G3.5: the evidence search as one script)
+- `scripts/evidence/link_evidence.py`: one link in; Europe PMC search, quotes checked word for word,
+  a checker model's marks, Lean statements out. Models pluggable, replies cached.
+- Checker alone on program 12's 32 quotes for three Parkinson's links: Haiku agrees on sound for
+  26 (kappa 0.59), Sonnet for 24, at $0.004 and $0.020 per sound quote.
+- Whole search on the same three links: 3 sound quotes, $0.22 each; meets G3's bar of 2 papers on 1
+  link where program 12 met it on 3; no paper in common with program 12's agent searchers. The
+  search, not the checker, is the weak step (`docs/programs/12-disease-pathophysiology.md`, section 16).
+
 ## 2026-12-12 (G1.13a2: atomic facts, run twice)
 - **No-go, and worse.** Asking for atomic facts (one statement, about 20 words) made the merge route
   state fewer of the 73 hand-written facts on section 3.1: 58 and 60 in two runs (79.5 and 82.2
