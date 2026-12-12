@@ -356,3 +356,136 @@ antibody_drug_conjugate	chemical	BLN:antibody_drug_conjugate	antibody-drug conju
 target_cell	cellType	BLN:target_cell	cell bearing the antigen of a monoclonal antibody
 cell_type_specific	phenotype	BLN:cell_type_specific	specific to one cell type
 cell_identity	phenotype	BLN:cell_identity	identity of a cell to the immune system
+histone	protein	PR:000041244	histone
+mitochondrion	component	GO:0005739	mitochondrion
+chloroplast	component	GO:0009507	chloroplast
+gene	gene	SO:0000704	gene
+genome	gene	SO:0001026	genome
+mrna	chemical	CHEBI:33699	messenger RNA
+trna	chemical	CHEBI:17843	transfer RNA
+rrna	chemical	CHEBI:18111	ribosomal RNA
+transcription	process	GO:0006351	DNA-templated transcription
+mrna_splicing	process	GO:0000398	mRNA splicing, via spliceosome
+meiosis	process	GO:0051321	meiotic cell cycle
+meiosis_i	process	GO:0007127	meiosis I
+meiosis_ii	process	GO:0007135	meiosis II
+nuclear_division	process	GO:0000280	nuclear division
+crossing_over	process	GO:0007131	reciprocal meiotic recombination
+homolog_segregation	process	GO:0045143	homologous chromosome segregation
+diploid_cell	cellType	CL:0000415	diploid cell
+haploid_cell	cellType	CL:0000413	haploid cell
+gamete	cellType	CL:0000300	gamete
+aneuploid	phenotype	PATO:0001385	aneuploid
+codon	gene	SO:0000360	codon
+anticodon	gene	SO:0001174	anticodon
+intron	gene	SO:0000188	intron
+exon	gene	SO:0000147	exon
+allele	gene	SO:0001023	allele
+repeat_region	gene	SO:0000657	repeat_region
+intergenic_region	gene	SO:0000605	intergenic_region
+protein_coding_gene	gene	SO:0001217	protein_coding_gene
+ncrna_gene	gene	SO:0001263	ncRNA_gene
+pre_mrna	chemical	SO:0000120	pre-mRNA (protein-coding primary transcript)
+mutagen	chemical	CHEBI:25435	mutagen
+long	phenotype	PATO:0000573	increased length
+short	phenotype	PATO:0000574	decreased length
+linear	phenotype	PATO:0001199	linear
+fertile	phenotype	PATO:0000955	fertile
+mating	process	GO:0007618	mating
+courtship	process	GO:0007619	courtship behavior
+reproduction	process	GO:0022414	reproductive process
+population	taxon	PCO:0000001	population of organisms
+community	taxon	PCO:0000002	ecological community
+habitat	anatomy	ENVO:01000739	habitat
+environment	anatomy	ENVO:01000254	environmental system
+humans	taxon	NCBITaxon:9606	humans
+homo	taxon	NCBITaxon:9605	Homo
+species_rank	taxon	TAXRANK:0000006	species
+genus_rank	taxon	TAXRANK:0000005	genus
+family_rank	taxon	TAXRANK:0000004	family
+order_rank	taxon	TAXRANK:0000003	order
+class_rank	taxon	TAXRANK:0000002	class
+phylum_rank	taxon	TAXRANK:0000001	phylum
+kingdom_rank	taxon	TAXRANK:0000017	kingdom
+domain_rank	taxon	TAXRANK:0000037	domain
+dna_sequencing	process	OBI:0000626	DNA sequencing assay
+rna_polymerase	protein	BLN:rna_polymerase	RNA polymerase
+dna_base_sequence	gene	BLN:dna_base_sequence	base sequence of DNA
+mrna_base_sequence	gene	BLN:mrna_base_sequence	base sequence of mRNA
+functional_rna	chemical	BLN:functional_rna	functional RNA
+locus	gene	BLN:locus	locus of a gene
+fixed_position	phenotype	BLN:fixed_position	fixed position on a DNA molecule
+base_triplet	gene	BLN:base_triplet	DNA base triplet
+genetic_code	gene	BLN:genetic_code	genetic code
+degenerate	phenotype	BLN:degenerate	degenerate
+universal	phenotype	BLN:universal	universal to all organisms
+non_overlapping	phenotype	BLN:non_overlapping	non-overlapping
+noncoding_dna	gene	BLN:noncoding_dna	non-coding DNA
+proteome	chemical	BLN:proteome	proteome
+template_strand	chemical	BLN:template_strand	template strand of DNA
+rna_nt_joining	process	BLN:rna_nt_joining	condensation of adjacent RNA nucleotides
+intron_removal	process	BLN:intron_removal	removal of introns
+exon_joining	process	BLN:exon_joining	joining of exons
+codon_sequence	phenotype	BLN:codon_sequence	sequence of codons on an mRNA
+base_sequence	phenotype	BLN:base_sequence	base sequence
+gene_mutation	process	BLN:gene_mutation	gene mutation
+base_deletion	process	BLN:base_deletion	deletion of a base
+base_substitution	process	BLN:base_substitution	substitution of one base for another
+spontaneous	phenotype	BLN:spontaneous	spontaneous
+mutation_rate	phenotype	BLN:mutation_rate	rate of gene mutation
+nondisjunction	process	BLN:nondisjunction	non-disjunction of chromosomes
+chromosome_number	phenotype	BLN:chromosome_number	number of chromosomes in a cell
+homologous_chromosome	component	BLN:homologous_chromosome	homologous chromosome
+independent_segregation	process	BLN:independent_segregation	independent segregation of homologous chromosomes
+genetic_variation	phenotype	BLN:genetic_variation	genetic variation
+genetic_diversity	phenotype	BLN:genetic_diversity	genetic diversity
+allele_count	phenotype	BLN:allele_count	count of distinct alleles in a population
+natural_selection	process	BLN:natural_selection	natural selection
+new_allele	gene	BLN:new_allele	new allele
+random	phenotype	BLN:random	random
+harmful	phenotype	BLN:harmful	harmful to the organism
+advantageous	phenotype	BLN:advantageous	advantageous to the organism
+reproductive_success	phenotype	BLN:reproductive_success	reproductive success
+allele_inheritance	process	BLN:allele_inheritance	passing of an allele to offspring
+adv_allele_frequency	phenotype	BLN:adv_allele_frequency	frequency of an advantageous allele in a population
+generations	phenotype	BLN:generations	number of generations
+environmental_fit	phenotype	BLN:environmental_fit	fit between an organism and its environment
+adaptation	phenotype	BLN:adaptation	adaptation
+anatomical_adaptation	phenotype	BLN:anatomical_adaptation	anatomical adaptation
+physiological_adaptation	phenotype	BLN:physiological_adaptation	physiological adaptation
+behavioural_adaptation	phenotype	BLN:behavioural_adaptation	behavioural adaptation
+evolution	process	BLN:evolution	evolution
+offspring	taxon	BLN:offspring	offspring
+interspecies_mating	process	BLN:interspecies_mating	mating between members of different species
+species_recognition	process	BLN:species_recognition	recognition of a member of the same species
+mating_success	phenotype	BLN:mating_success	success of mating
+phylogenetic_classification	process	BLN:phylogenetic_classification	phylogenetic classification
+taxon	taxon	BLN:taxon	taxon
+taxonomic_hierarchy	taxon	BLN:taxonomic_hierarchy	taxonomic hierarchy
+shared_ancestry	phenotype	BLN:shared_ancestry	shared ancestry and evolutionary relationship
+nested	phenotype	BLN:nested	nested
+binomial_name	phenotype	BLN:binomial_name	binomial name
+genus_name	phenotype	BLN:genus_name	genus name
+specific_name	phenotype	BLN:specific_name	specific epithet
+name_part	phenotype	BLN:name_part	part of a name
+internationally_recognised	phenotype	BLN:internationally_recognised	internationally recognised
+biodiversity	phenotype	BLN:biodiversity	biodiversity
+local_habitat	anatomy	BLN:local_habitat	small local habitat
+whole_earth	anatomy	BLN:whole_earth	the whole Earth
+species_richness	phenotype	BLN:species_richness	species richness
+species_count	phenotype	BLN:species_count	number of different species
+diversity_index	phenotype	BLN:diversity_index	index of diversity
+individuals_per_species	phenotype	BLN:individuals_per_species	number of individuals of each species
+agriculture	process	BLN:agriculture	agricultural practice
+conservation	process	BLN:conservation	conservation of biodiversity
+agricultural_production	phenotype	BLN:agricultural_production	agricultural production
+diversity_assessment	process	BLN:diversity_assessment	assessment of genetic diversity
+trait_frequency	phenotype	BLN:trait_frequency	frequency of an observable or measurable characteristic
+gene_technology	process	BLN:gene_technology	gene technology
+trait_inference	process	BLN:trait_inference	inference of DNA differences from observable characteristics
+dna_difference	phenotype	BLN:dna_difference	difference between DNA base sequences
+sibling_identity	phenotype	BLN:sibling_identity	genetic identity with the other cells from the same division
+genetically_uniform	phenotype	BLN:genetically_uniform	genetically uniform
+ecosystem	anatomy	ENVO:01001110	ecosystem
+mrna_transcription	process	BLN:mrna_transcription	transcription of a protein-coding gene
+diversity_measure	phenotype	BLN:diversity_measure	measure of genetic diversity
