@@ -18,16 +18,17 @@ The paper is cited for the definition as a whole; that it supports each statemen
 
 Functions from GO annotations (task G2.14, `CellGOFunctions.lean`): `Cell.go` adds them after `Cell.cite`, so they
 carry their own papers and not the definition's. 48 cells have one from the human GAF; 69 from
-MGI's mouse GAF (task G2.17), stated for the cell in a mouse context with mouse evidence.
+MGI's mouse GAF (task G2.17), stated for the cell in a mouse context with mouse evidence; 6 from their own
+definition's text, checked against a cited abstract (task G2.17b).
 
 The relation and kinds of each statement are fixed by its helper, so `Rel.accepts` is decided once per helper,
 not once per statement: that keeps this file quick to build.
 
 Stated, by CL axioms and GO annotations: 576 of 576 cells with their lineage; 349 with a
-marker, 184 with a function, 102 with all three. The plan's G2 cells layer counts a cell when all
+marker, 190 with a function, 108 with all three. The plan's G2 cells layer counts a cell when all
 three are stated, each with a paper id or checked quote (`docs/plan-2026-12-goals.md` 2.3).
 375 of 576 cells have a definition citing a paper; with all three and a paper, the G2 cells share:
-77 of 576 (`with_all_paper`); without the mouse functions, 69. -/
+83 of 576 (`with_all_paper`); without the mouse functions, 72. -/
 
 namespace BioLean.Immune.CL
 open BioLean
@@ -1828,7 +1829,7 @@ def cell_CL_0000973 : Cell := ⟨CL_0000973,
   []⟩
 
 /-- long lived plasma cell -/
-def cell_CL_0000974 : Cell := Cell.cite [(16014527, 2005)] ⟨CL_0000974,
+def cell_CL_0000974 : Cell := Cell.go deftext_CL_0000974 <| Cell.cite [(16014527, 2005)] ⟨CL_0000974,
   [isA .inferred CL_0000974 CL_0000786,
    developsFrom .subclass CL_0000974 CL_0000975],
   [noPmPartC .equivalence CL_0000974 GO_0019814,
@@ -3791,7 +3792,7 @@ def cell_CL_0002678 : Cell := Cell.cite [(21739668, 2011)] ⟨CL_0002678,
   []⟩
 
 /-- natural helper lymphocyte -/
-def cell_CL_0002679 : Cell := Cell.cite [(20023630, 2010)] ⟨CL_0002679,
+def cell_CL_0002679 : Cell := Cell.go deftext_CL_0002679 <| Cell.cite [(20023630, 2010)] ⟨CL_0002679,
   [isA .inferred CL_0002679 CL_0000542],
   [pmPartP .subclass CL_0002679 PR_000002065,
    pmPartP .subclass CL_0002679 PR_000002979,
@@ -4012,7 +4013,7 @@ def cell_CL_0010004 : Cell := Cell.go (go_CL_0010004 ++ mgi_CL_0010004) <| ⟨CL
   []⟩
 
 /-- lymphoid tissue–inducer cell -/
-def cell_CL_0011018 : Cell := Cell.cite [(19029905, 2009), (21601793, 2011), (27935637, 2017), (29454785, 2018), (9354470, 1997)] ⟨CL_0011018,
+def cell_CL_0011018 : Cell := Cell.go deftext_CL_0011018 <| Cell.cite [(19029905, 2009), (21601793, 2011), (27935637, 2017), (29454785, 2018), (9354470, 1997)] ⟨CL_0011018,
   [isA .subclass CL_0011018 CL_0001071],
   [pmPartP .subclass CL_0011018 PR_000001869],
   []⟩
@@ -4433,7 +4434,7 @@ def cell_CL_4047003 : Cell := Cell.cite [(34497389, 2021)] ⟨CL_4047003,
   [participatesInP .subclass CL_4047003 GO_0022402]⟩
 
 /-- TREM2-positive macrophage -/
-def cell_CL_4047053 : Cell := Cell.cite [(33033253, 2020), (33628208, 2021), (35746551, 2022), (36750615, 2023), (39369473, 2024)] ⟨CL_4047053,
+def cell_CL_4047053 : Cell := Cell.go deftext_CL_4047053 <| Cell.cite [(33033253, 2020), (33628208, 2021), (35746551, 2022), (36750615, 2023), (39369473, 2024)] ⟨CL_4047053,
   [isA .subclass CL_4047053 CL_0000235],
   [expressesP .subclass CL_4047053 PR_000016626],
   []⟩
@@ -4465,7 +4466,7 @@ def cell_CL_4052020 : Cell := ⟨CL_4052020,
   []⟩
 
 /-- granzyme K-associated CD8 T cell -/
-def cell_CL_4052021 : Cell := Cell.cite [(35704599, 2022), (37449888, 2023)] ⟨CL_4052021,
+def cell_CL_4052021 : Cell := Cell.go deftext_CL_4052021 <| Cell.cite [(35704599, 2022), (37449888, 2023)] ⟨CL_4052021,
   [isA .subclass CL_4052021 CL_0000909],
   [expressesP .subclass CL_4052021 PR_000003472],
   []⟩
@@ -4501,7 +4502,7 @@ def cell_CL_4052052 : Cell := Cell.cite [(30429548, 2018), (34857954, 2021), (35
   []⟩
 
 /-- uterine natural killer cell 3, human -/
-def cell_CL_4052053 : Cell := Cell.cite [(30429548, 2018), (31959757, 2020), (34857954, 2021), (35784314, 2022), (39198675, 2024)] ⟨CL_4052053,
+def cell_CL_4052053 : Cell := Cell.go deftext_CL_4052053 <| Cell.cite [(30429548, 2018), (31959757, 2020), (34857954, 2021), (35784314, 2022), (39198675, 2024)] ⟨CL_4052053,
   [isA .subclass CL_4052053 CL_4052028],
   [pmPartP .subclass CL_4052053 PR_O95971,
    pmPartP .subclass CL_4052053 PR_P38570,
@@ -5142,12 +5143,12 @@ def cells : List Cell := [
 theorem cells_length : cells.length = 576 := by decide +kernel
 theorem with_lineage : (cells.filter (!·.lineage.isEmpty)).length = 576 := by decide +kernel
 theorem with_markers : (cells.filter (!·.markers.isEmpty)).length = 349 := by decide +kernel
-theorem with_functions : (cells.filter (!·.functions.isEmpty)).length = 184 := by decide +kernel
+theorem with_functions : (cells.filter (!·.functions.isEmpty)).length = 190 := by decide +kernel
 theorem with_all : (cells.filter fun c => !c.lineage.isEmpty && !c.markers.isEmpty && !c.functions.isEmpty).length =
-    102 := by decide +kernel
+    108 := by decide +kernel
 theorem with_paper : (cells.filter (hasPaper ·.lineage)).length = 375 := by decide +kernel
-theorem with_all_paper : (cells.filter Cell.withPaper).length = 77 := by decide +kernel
-theorem with_all_paper_no_mouse : (cells.filter Cell.withPaperNoMouse).length = 69 :=
+theorem with_all_paper : (cells.filter Cell.withPaper).length = 83 := by decide +kernel
+theorem with_all_paper_no_mouse : (cells.filter Cell.withPaperNoMouse).length = 72 :=
   by decide +kernel
 
 end BioLean.Immune.CL

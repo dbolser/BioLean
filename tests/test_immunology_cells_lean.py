@@ -11,7 +11,8 @@ SCRIPT = ROOT / 'scripts' / 'immunology' / 'import_cl.py'
 
 
 def has_function(r):
-    return any(int(r[k]) > 0 for k in ('functions', 'go_functions', 'gocam_functions', 'mouse_go_functions'))
+    return any(int(r[k]) > 0 for k in ('functions', 'go_functions', 'gocam_functions', 'mouse_go_functions',
+                                       'def_text_functions'))
 
 
 def tsv(name):
@@ -67,7 +68,7 @@ def test_definition_papers_are_cited():
         got = cited[r['id'].replace(':', '_')]
         assert [p for p, _ in got] == want, r['id']
         assert all(years[p] == y for p, y in got), r['id']
-    go_pmids = set(re.findall(r'\b(?:go[A-Z]+|cam\d{7}|mgi[A-Z]+) ([1-9]\d*) \d{4} "', GO_LEAN.read_text()))
+    go_pmids = set(re.findall(r'\b(?:go[A-Z]+|cam\d{7}|mgi[A-Z]+|defText) ([1-9]\d*) \d{4} "', GO_LEAN.read_text()))
     assert set(years) == {p for r in stated for p in r['def_pmids'].split('|') if p} | go_pmids
     pinned = dict(re.findall(r'theorem with_(\w+) : .* = (\d+) := by decide', lean))
     assert int(pinned['paper']) == sum(bool(r['def_pmids']) for r in stated)
@@ -110,10 +111,39 @@ def test_mouse_functions():
     assert re.search(r'^#guard \((mgi_CL_\d{7}( \+\+ )?)+\)\.all Statement\.taxonConsistent$', go, re.M)
     stated_rows = tsv('cells_stated.tsv')
     pinned = dict(re.findall(r'theorem with_(\w+) : .* = (\d+) :=', lean))
-    no_mouse = sum(bool(r['def_pmids']) and int(r['lineage']) > 0 and int(r['markers']) > 0 and
-                   (int(r['functions']) > 0 or int(r['go_functions']) > 0 or int(r['gocam_functions']) > 0)
-                   for r in stated_rows)
-    assert int(pinned['all_paper_no_mouse']) <= no_mouse <= int(pinned['all_paper'])
+    with open(DATA / 'cell_def_functions.tsv', newline='', encoding='utf-8') as f:
+        human_def = {r['id'] for r in csv.DictReader((l for l in f if not l.startswith('#')), delimiter='\t')
+                     if r['verdict'] == 'accepted' and r['taxon'] == 'human'}
+    base = lambda r: bool(r['def_pmids']) and int(r['lineage']) > 0 and int(r['markers']) > 0
+    # functions with a paper for sure (CL axioms carry the definition's; GO annotations and human definition text their own)
+    sure = sum(base(r) and (int(r['functions']) > 0 or int(r['go_functions']) > 0 or r['id'] in human_def)
+               for r in stated_rows)
+    # plus GO-CAM functions, whose items may cite only a GO_REF
+    most = sum(base(r) and (int(r['functions']) > 0 or int(r['go_functions']) > 0 or int(r['gocam_functions']) > 0
+                            or r['id'] in human_def) for r in stated_rows)
+    assert sure <= int(pinned['all_paper_no_mouse']) <= most < int(pinned['all_paper'])
+
+
+def test_definition_text_functions():
+    """G2.17b: each accepted row of cell_def_functions.tsv is one `cell capable_of process` in the cell's `deftext_` list,
+    last in `Cell.go`, citing the row's paper with its quote; mouse-evidence rows are stated in a mouse context."""
+    lean, go = LEAN.read_text(), GO_LEAN.read_text()
+    with open(DATA / 'cell_def_functions.tsv', newline='', encoding='utf-8') as f:
+        rows = [r for r in csv.DictReader((l for l in f if not l.startswith('#')), delimiter='\t')]
+    acc = [r for r in rows if r['verdict'] == 'accepted']
+    assert acc and all(r['pmid'] and r['quote'] and r['go_id'].startswith('GO:') for r in acc)
+    stated = {r['id'].replace(':', '_'): int(r['def_text_functions']) for r in tsv('cells_stated.tsv')}
+    assert {c for c, n in stated.items() if n} == {r['id'].replace(':', '_') for r in acc}
+    used = dict(re.findall(r'^def cell_(CL_\d{7}) : Cell := Cell\.go \(?(?:\w+ \+\+ )*deftext_(CL_\d{7})\)? <\|', lean, re.M))
+    assert all(k == v for k, v in used.items()) and set(used) == {c for c, n in stated.items() if n}
+    for r in acc:
+        c = r['id'].replace(':', '_')
+        body = re.search(rf'^def deftext_{c} : List Statement := \[\n(.*?)\]\n\n', go, re.M | re.S)[1]
+        helper = 'defMouseCapableOfP' if r['taxon'] == 'mouse' else 'defCapableOfP'
+        assert f'{helper} {c} {r["go_id"].replace(":", "_")}\n    [defText {r["pmid"]} ' in body, c
+        assert r['quote'].replace('"', '\\"') in body, c
+        assert body.rstrip().endswith('(some Taxa.mouse)]') == (r['taxon'] == 'mouse'), c
+    assert re.search(r'^#guard \((deftext_CL_\d{7}( \+\+ )?)+\)\.all Statement\.taxonConsistent$', go, re.M)
 
 
 def test_generated_files_are_current():
