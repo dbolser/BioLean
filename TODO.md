@@ -41,7 +41,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | id | goal | measure | now |
 |---|---|---|---|
 | G1 | Formalise 90 percent of A-level biology in Lean | share of AQA 7402 knowledge rows (`data/alevel/spec.tsv`) whose claims all compile and, read back in English, say the whole row. OCR A and 200 mark-scheme points are checks we do not tune to | 20.3 percent: 61 of 301 AQA knowledge rows said whole by their compiled claims read back in English; 90 in part, 28 not at all, 122 with no claim (`scripts/coverage/g1.py`, Haiku judge, `docs/g1-judge.md`; a selector rerun moves it by 2 or 3 rows). 59 of the 61 were written row by row: 38 of 53 rows of section 3.1 (G1.4) and all 21 plain rows of 3.2 (G1.9a); 205 of the 357 terms are local and no claim has evidence yet. 121 rows are topic headings; 12 (section 3.1) are judged against 73 pinned required facts, 57 stated. Before G1.4: 0.3 percent |
-| G2 | Capture 90 percent of human immunology, with evidence, in a formal model | the lowest of five shares, each stated in Lean with a paper: immune cells (CL, 576), processes (GO, 662), genes (GO annotation, 1,364), reactions (Reactome, 1,917), inborn errors (IUIS, 559); lists in `data/immunology/` | 13.4 percent, set by cells: cells 77 of 576 (13.4; 69 without mouse evidence), processes 258 of 662 (39.0), genes 1,364 of 1,364 (by construction), reactions 1,894 of 1,917 (98.8; 505 in full), inborn errors 344 of 559 (61.5). PRs 29 to 35, 39 and 43 |
+| G2 | Capture 90 percent of human immunology, with evidence, in a formal model | the lowest of five shares, each stated in Lean with a paper: immune cells (CL, 576), processes (GO, 662), genes (GO annotation, 1,364), reactions (Reactome, 1,917), inborn errors (IUIS, 559); lists in `data/immunology/` | 13.4 percent, set by cells: cells 77 of 576 (13.4; 69 without mouse evidence), processes 258 of 662 (39.0), genes 1,364 of 1,364 (by construction), reactions 1,894 of 1,917 (98.8; 505 in full), inborn errors 379 of 559 (67.8). PRs 29 to 35, 39, 43 and 48 |
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 0 of 100 small. Parkinson's lowest share 9.7 percent (symptoms, 12 of 124); steps 15.8, treatments 62.1, genes 73.3 percent |
 
 ## In progress
@@ -56,11 +56,13 @@ Seeded by S1 from `docs/plan-2026-12-goals.md` section 4, which has the order, w
 needs first, and the model tier. "after X" means X must be merged first.
 
 Days 1 to 3:
-- **G2.9d Symptoms for the inborn errors without one** (code; G2.9c merged). Symptoms cap the inborn-errors
-  share: 175 of 559 rows have none (77 with no disease, 19 with only an Orphanet disorder, 79 whose OMIM disease has
-  no immune HPO annotation citing a paper); steps cap 76. G2.9c found HPO's Orphanet annotations cite no paper
-  (all 116,661 are TAS to Orphanet), so they cannot count. Rule 4 next: Orphanet's own product 4 or ClinVar or
-  UniProt "Involvement in disease" notes (PMID evidence) for symptoms; Orphanet ids per row are in `iei_stated.tsv`.
+- **G2.9f Papers for the 53 OMIM diseases whose immune symptoms cite only OMIM** (bulk; from G2.9d). Symptoms still
+  cap the inborn-errors share: 135 rows have none, 76 have no step. 53 rows' OMIM diseases have immune HPO annotations,
+  but they are automatic (IEA) or cite OMIM only. Search Europe PMC for one (disease, term) pair per row with the G3.5
+  checker (`scripts/evidence/link_evidence.py`); needs the `claude` CLI login. Up to 46 rows gain (those with a step).
+- **G2.9g The 66 inborn errors with no disease** (code, small; from G2.9d). 53 `none`, 8 `conflict`, 5 `ambiguous`
+  (`iei_stated.tsv`). Many are new IUIS genes OMIM has no entry for (ATG4A, CRACR2A, ERN1, GINS4, IRAK1). Try MONDO's
+  gene links and Orphanet's newest release before any model; report how many gain a disease with an immune symptom.
 - **G2.9e IUIS cell columns as cell links** (code, small). Link IUIS's own T, B, NK and neutrophil count columns to
   the CL cells (`BioLean.Immune.CL`), cited to the IUIS paper (PMID 41608114). Left over from G2.9b.
 - **G2.13 UniProt function notes as steps** (code, small; coordinator rule 4 check, 2026-12-12 06:xx UTC).
@@ -325,6 +327,10 @@ Any time:
 
 ## Done (last 7 days)
 
+- 2026-12-12 pull request 48 (G2.9d, Opus 5.5): symptoms for the inborn errors without one, by rule only.
+  **Share 344 to 379 of 559 (67.8 percent).** Orphanet product 4 cites papers per disorder (HPO's copy does not): +17
+  rows as a fallback; bone marrow failure (HP:0012145) counted as immune: +9; OMIM susceptibilities and merged AD|AR rows
+  in matching: +9. UniProt and ClinVar give diseases, not symptoms. 135 rows still lack a symptom (G2.9f, G2.9g).
 - 2026-12-12 pull request 47 (G3.13, Opus 5.5): Parkinson's symptoms joined to the model (`docs/g3-joins.md`, "G3.13").
   One statement per symptom, "step raises symptom", chained from nigral neuron loss for motor signs; no core change.
   **Symptoms 4 to 12 of 124 (9.7 percent); Parkinson's lowest share 3.2 to 9.7 percent (still symptoms; steps 15.8).**

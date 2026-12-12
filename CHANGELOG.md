@@ -2,6 +2,29 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-12 (G2.9d: symptoms for the inborn errors without one)
+
+- **Inborn-errors share: 379 of 559 (67.8 percent)**, up from 344. Rows with a symptom backed by a paper: 384 to 424.
+  All by rule, no model calls. Gains: 17 from Orphanet's own phenotype annotations, 9 from bone marrow failure counted
+  as an immune symptom, 9 from disease matches made by two new rules (`import_iei.py`, `data/immunology/README.md`).
+- Rule 4, Orphanet: HPO's copy of Orphanet's annotations cites only Orphanet (G2.9c), but Orphanet's own product 4
+  lists, for 2,959 of its 4,357 disorders, the papers the annotation set was curated from. The list is per disorder,
+  not per term, so each paper goes on each term (ECO:0000304, as G2.12 does for CL definitions); G2.7 should sample
+  whether the papers say the terms. Used only where HPO gives a row nothing.
+- Rule 4, filter: the immune filter was too strict for one case. IUIS Table 9 is bone marrow failure, but HPO files
+  pancytopenia, aplastic anaemia and bone marrow hypocellularity under blood, not immune. Symptoms now also count
+  under HP:0012145 (several bone marrow lineages): Fanconi anaemia and dyskeratosis congenita rows. Widening to all of
+  blood would admit anaemia and thrombosis; IUIS's own table terms would admit short stature and developmental delay.
+- Disease matching was too strict in two places. OMIM susceptibilities (mim2gene_medgen POLYGENIC) were dropped, but
+  many IUIS Table 6 rows are exactly those: herpes simplex encephalitis for TLR3, TICAM1, UNC93B1, TBK1 and SNORA31,
+  aHUS for C3 GOF and CD46. And a merged AD|AR row (IFNGR1) was called ambiguous when each inheritance has its own
+  disease.
+- Rule 4, not useful: UniProt "Involvement in disease" gives diseases, not symptoms; matching HPO labels in its
+  disease text is noisy (FOXN1 got atopic dermatitis), and for genes with several diseases it repeats G2.9c's
+  gain-of-function against loss-of-function problem (C3 GOF would get C3 deficiency). ClinVar gives conditions, not
+  symptoms. Left without a symptom: 135 rows (66 with no disease, 53 OMIM diseases whose immune annotations cite only
+  OMIM or are automatic, 16 Orphanet disorders with none).
+
 ## 2026-12-12 (G3.13: Parkinson's symptoms joined to the model)
 
 - **Symptoms joined: 12 of 124 (9.7 percent), from 4. Parkinson's lowest share: 9.7 percent, from 3.2 (still

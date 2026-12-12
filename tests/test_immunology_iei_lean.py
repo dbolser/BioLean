@@ -71,11 +71,35 @@ def test_symptom_evidence_uses_the_c4_table_and_pinned_years():
     ents = (LEAN / 'IEIEntities.lean').read_text()
     makers = re.findall(r'def (\w+) \(pmid year : Nat\) : Evidence :=\n  \{ pmid, year, kind := \.(\w+), '
                         r'eco := some "(ECO:\d{7})"', ents)
-    assert {m[0] for m in makers} == {'PCS', 'TAS'}
+    assert {m[0] for m in makers} == {'PCS', 'TAS', 'ORPHA'}
     for _, kind, eco in makers: assert lookup(eco).kind == kind
     years = {r['pmid']: r['year'] for r in tsv('iei_pmid_years.tsv')}
-    items = [m for p in LEAN.glob('IEISymptoms*.lean') for m in re.findall(r'\b(PCS|TAS) (\d+) (\d{4})\b', p.read_text())]
+    items = [m for p in LEAN.glob('IEISymptoms*.lean')
+             for m in re.findall(r'\b(PCS|TAS|ORPHA) (\d+) (\d{4})\b', p.read_text())]
     assert items and all(years[pmid] == year for _, pmid, year in items)
+    assert {code for code, _, _ in items} == {'PCS', 'TAS', 'ORPHA'}
+
+
+def test_g29d_symptom_sources():
+    """G2.9d: HPO first; Orphanet's own annotations (ORPHA evidence, on an Orphanet disorder) only for a row HPO gives
+    no symptom with a paper; OMIM susceptibilities and merged inheritances only where nothing else matched."""
+    stated = tsv('iei_stated.tsv')
+    for s, (_, _, _, _, _, _, symptoms) in zip(stated, rows()):
+        assert s['symptom_source'] == ('' if s['symptom_papers'] == '0' else s['symptom_source']), s['id']
+        if s['symptom_source'] == 'orphanet':
+            assert re.fullmatch(r'symptoms_ORPHA_\d+( \+\+ symptoms_ORPHA_\d+)*', symptoms), s['id']
+        elif s['symptom_source'] == 'hpo':
+            assert re.fullmatch(r'symptoms_OMIM_\d+( \+\+ symptoms_OMIM_\d+)*', symptoms), s['id']
+        else: assert symptoms == '[]', s['id']
+    sources = {s['symptom_source'] for s in stated}
+    assert sources == {'', 'hpo', 'orphanet'}
+    for p in LEAN.glob('IEISymptoms*.lean'):  # ORPHA evidence on Orphanet disorders only, HPO's on OMIM diseases only
+        for subject, items in re.findall(r'^  hasPhenotype (\S+) \S+ \[(.*)\]', p.read_text(), re.M):
+            codes = set(re.findall(r'\b(PCS|TAS|ORPHA) \d+', items))
+            assert codes == {'ORPHA'} if subject.startswith('ORPHA_') else codes <= {'PCS', 'TAS'}, subject
+    by_match = {m: [s for s in stated if s['match'] == m] for m in ('modes', 'susceptibility')}
+    assert all(len(s['diseases'].split('|')) >= 2 for s in by_match['modes'])
+    assert all(s['diseases'].startswith('OMIM:') for s in by_match['susceptibility'])
 
 
 def test_other_step_evidence_is_experimental_with_pinned_years():
