@@ -11,7 +11,8 @@ A treatment row of a disease's checklist needs the drug joined to a step of the 
 
 A step's GO processes are the `biological_processes` column of `data/diseases/checklists/<slug>/steps.tsv` (DisMech).
 A broad process (more than MAX_SHARE of annotated human proteins at or below it) is left out: it would join any drug.
-Only the 10 large diseases have step checklists; small diseases have none yet, so they are left out.
+Every disease with a step checklist in `data/diseases/manifest.json` is joined: the 10 large diseases, and since
+G3.12b the small diseases with an approved drug.
 
 A row joined here is a candidate, not a covered row: the G3 measure (`scripts/coverage/g3.py`) counts a treatment
 only when the model states the link with sound quotes. The join names the step a quote must be found for.
@@ -26,6 +27,7 @@ from __future__ import annotations
 
 import csv
 import gzip
+import json
 import sys
 from collections import defaultdict
 from pathlib import Path
@@ -148,7 +150,8 @@ def write_tsv(path: Path, columns: list[str], rows: list[dict[str, str]]) -> Non
 
 
 def main() -> int:
-    slugs = [r["slug"] for r in read_tsv(DATA / "large.tsv")]
+    checklists = json.loads((DATA / "manifest.json").read_text(encoding="utf-8"))["checklists"]
+    slugs = [slug for slug, c in checklists.items() if c["steps"]["status"] == "imported"]
     targets = {r["target_chembl_id"]: r for r in read_tsv(JOINS / "chembl_targets.tsv")}
     human = {t: r for t, r in targets.items() if r["tax_id"] == "9606" and r["accessions"]}
     accessions = {a for r in human.values() for a in r["accessions"].split("; ")}
