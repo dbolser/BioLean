@@ -12,6 +12,11 @@ judge says which facts the claims state, and the verdict follows by rule (yes wh
 stated, no when none is, partly otherwise). Heading rows without pinned facts yet, and all plain
 rows, are judged as before.
 
+Each row is judged in `--draws` independent draws (default 3, task G1.12f): a plain row takes the median
+verdict (the majority when two agree; "partly" when all three differ), and a required fact counts as
+stated when more than half the draws state it, the verdict following by rule. `draw_verdicts` (and
+`draw_facts`) keep every draw's answer, so a reader sees which rows were the judge's luck.
+
 The judge runs through the `claude` CLI (`claude -p`), which reports the cost of each call. Answers
 are cached; when the CLI cannot run, `run --pending FILE` writes the uncached calls to FILE for
 subagents to answer (`biolean/model_calls.py`: `split`, then `fill`), and a rerun reads their answers.
@@ -50,8 +55,10 @@ MAPPING_TSV = ROOT / "data/alevel/mapping.tsv"
 JUDGE_DIR = ROOT / "data/alevel/judge"
 SELECTED_TSV = JUDGE_DIR / "selected.tsv"
 WRITTEN_DIR = ROOT / "data/alevel/written"
-VERDICT_COLUMNS = ["board", "spec_id", "input_sha256", "model", "verdict", "cost_usd", "reason", "facts_stated"]
+VERDICT_COLUMNS = ["board", "spec_id", "input_sha256", "model", "verdict", "cost_usd", "reason", "facts_stated",
+                   "draw_verdicts", "draw_facts"]  # fmt: skip
 VERDICTS = ("yes", "partly", "no")
+DRAWS = 3  # independent judge draws per row; the saved verdict is their vote (G1.12f)
 VERBATIM_TSV = ROOT / "data/alevel/source/spec_verbatim.tsv"  # git-ignored board wording
 COPY_WINDOW = 8
 _WORD = re.compile(r"[a-z0-9]+")
@@ -242,18 +249,18 @@ CACHE_DIR = pathlib.Path(os.environ.get("XDG_CACHE_HOME", pathlib.Path.home() / 
 MODEL = ModelCalls(CACHE_DIR, "g1-judge")  # every judge and selector call, cached; `--pending` records uncached ones
 
 
-def run_claude(model: str, prompt: str, system: str, schema: dict) -> tuple[dict, float, str]:
+def run_claude(model: str, prompt: str, system: str, schema: dict, draw: int = 0) -> tuple[dict, float, str]:
     """One cached model call (biolean/model_calls.py). Returns (structured output, cost in USD, resolved model id).
-    Raises `Pending` when `--pending` is set and the call is not cached."""
-    r = MODEL(model, system, prompt, schema)
+    Raises `Pending` when `--pending` is set and the call is not cached. `draw` > 0 is another independent answer."""
+    r = MODEL(model, system, prompt, schema, draw=draw)
     return r.output, r.cost, r.model
 
 
-def call_claude(model: str, prompt: str, fact_ids: tuple[str, ...] = ()) -> tuple[str, str, float, str, str]:
+def call_claude(model: str, prompt: str, fact_ids: tuple[str, ...] = (), draw: int = 0) -> tuple[str, str, float, str, str]:
     """One judge call. Returns (verdict, reason, cost in USD, resolved model id, fact ids stated).
     With `fact_ids` the judge marks each required fact and the verdict follows by rule."""
     system = FACTS_SYSTEM_PROMPT if fact_ids else SYSTEM_PROMPT
-    so, cost, resolved = run_claude(model, prompt, system, facts_schema(fact_ids) if fact_ids else SCHEMA)
+    so, cost, resolved = run_claude(model, prompt, system, facts_schema(fact_ids) if fact_ids else SCHEMA, draw)
     if fact_ids:
         if not set(so["stated"]) <= set(fact_ids):
             raise RuntimeError(f"unknown fact id in {so!r}")
@@ -265,6 +272,27 @@ def call_claude(model: str, prompt: str, fact_ids: tuple[str, ...] = ()) -> tupl
         raise RuntimeError(f"bad verdict {so!r}")
     reason = " ".join(so["reason"].split())
     return verdict, reason, cost, resolved, ";".join(stated)
+
+
+def vote(draws: list[tuple[str, str, float, str, str]], fact_ids: tuple[str, ...] = ()) -> tuple[str, str, float, str, str]:
+    """Join several draws of one judge call (each as `call_claude` returns it) into one, in the same shape.
+
+    With `fact_ids`, a fact is stated when more than half the draws state it, and the verdict follows by rule.
+    Otherwise the verdict is the median draw's (yes > partly > no): the majority when one exists. The reason is the
+    first draw's that agrees with the vote; the cost is the sum; the models are every one that answered."""
+    if fact_ids:
+        stated = [f for f in fact_ids if 2 * sum(f in d[4].split(";") for d in draws) > len(draws)]
+        verdict = verdict_from_facts(stated, fact_ids)
+    else:
+        stated, verdict = [], sorted((d[0] for d in draws), key=VERDICTS.index)[len(draws) // 2]
+    reason = next((d[1] for d in draws if d[0] == verdict), draws[0][1])
+    models = ",".join(sorted({m for d in draws for m in d[3].split(",")}))
+    return verdict, reason, sum(d[2] for d in draws), models, ";".join(stated)
+
+
+def drawn(v: dict[str, str]) -> int:
+    """How many judge draws a saved verdict is the vote of (verdicts saved before G1.12f are one draw)."""
+    return len(v["draw_verdicts"].split(";")) if v.get("draw_verdicts") else 1
 
 
 def load_verdicts(path: pathlib.Path) -> dict[tuple[str, str], dict[str, str]]:
@@ -357,21 +385,34 @@ def cmd_run(args: argparse.Namespace) -> None:
     if others and not args.mix_models:
         sys.exit(f"{out.name} holds verdicts by {', '.join(sorted(others))}; one file, one judge "
                  "(pass --mix-models to override)")
-    pending = [r for r in todo if verdicts.get(r.key, {}).get("input_sha256") != input_sha256(r, *mode)]
-    print(f"{len(todo)} rows; {len(todo) - len(pending)} already judged; {len(pending)} to judge with {args.model}")
+    def done(r: Row) -> bool:
+        v = verdicts.get(r.key)
+        return v is not None and v["input_sha256"] == input_sha256(r, *mode) and drawn(v) == args.draws
+
+    pending = [r for r in todo if not done(r)]
+    print(f"{len(todo)} rows; {len(todo) - len(pending)} already judged; {len(pending)} to judge with {args.model}"
+          f" ({args.draws} draws a row)")
     lock = threading.Lock()
     failures = waiting = 0
     if args.pending:
         MODEL.pending()
 
-    def one(r: Row) -> tuple[Row, tuple[str, str, float, str, str]]:
-        return r, call_claude(args.model, judge_input(r, *mode), tuple(f for f, _ in r.facts))
+    def one(r: Row) -> tuple[Row, tuple[str, str, float, str, str], list]:
+        fact_ids, draws, waits = tuple(f for f, _ in r.facts), [], 0
+        for d in range(args.draws):  # record every uncached draw before giving up on the row
+            try:
+                draws.append(call_claude(args.model, judge_input(r, *mode), fact_ids, draw=d))
+            except Pending:
+                waits += 1
+        if waits:
+            raise Pending(f"{r.spec_id}: {waits} draws")
+        return r, vote(draws, fact_ids), draws
 
     with ThreadPoolExecutor(max_workers=args.jobs) as pool:
         futures = [pool.submit(one, r) for r in pending]
         for i, fut in enumerate(as_completed(futures), 1):
             try:
-                r, (verdict, reason, cost, resolved, stated) = fut.result()
+                r, (verdict, reason, cost, resolved, stated), draws = fut.result()
             except Pending:
                 waiting += 1
                 continue
@@ -384,6 +425,8 @@ def cmd_run(args: argparse.Namespace) -> None:
                     "board": r.board, "spec_id": r.spec_id, "input_sha256": input_sha256(r, *mode),
                     "model": resolved, "verdict": verdict, "cost_usd": f"{cost:.6f}", "reason": reason,
                     "facts_stated": stated,
+                    "draw_verdicts": ";".join(d[0] for d in draws) if len(draws) > 1 else "",
+                    "draw_facts": ";".join(d[4].replace(";", ",") for d in draws) if len(draws) > 1 and r.facts else "",
                 }  # fmt: skip
                 if i % 10 == 0 or i == len(futures):
                     write_verdicts(out, verdicts, rows)
@@ -449,6 +492,7 @@ def main(argv: list[str] | None = None) -> None:
     r.add_argument("--facts-only", action="store_true", help="only rows that have pinned required facts")
     r.add_argument("--drop-one", action="store_true",
                    help="with --control --facts-only: leave one fact out of the claims; the judge must miss exactly it")
+    r.add_argument("--draws", type=int, default=DRAWS, help=f"independent judge draws a row, voted (default {DRAWS})")
     r.add_argument("--jobs", type=int, default=6)
     r.add_argument("--mix-models", action="store_true", help="allow a file to hold verdicts by several models")
     r.add_argument("--pending", type=pathlib.Path, help="write uncached model calls here instead of running them")
