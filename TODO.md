@@ -46,8 +46,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
-- **C13b Subagent route for `link_evidence.py`** (PR 62; Opus, 2026-12-12 12:57 UTC). A second copy (PR 64) was
-  closed as a duplicate at 13:5x. CodeRabbit is out of free reviews, so the agent may wait on a review that never comes.
 - **G1.9e AQA section 3.6 plain rows** (Opus, branch `g1.9e-aqa-3.6`, 2026-12-12 13:43 UTC).
 - **G2.9j GeneReviews as the paper for OMIM-only symptoms** (Opus, 2026-12-12 13:43 UTC).
 
