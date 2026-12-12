@@ -53,6 +53,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
   unit below 25 of 30 true to text. Skip past-A-level pages (8.3, 8.7, 8.8, most of 19's organism profiles).
   Consider adding 7.6 (sex linkage), 15.11 (taxes and kineses), 20.5 (chi-squared). Then grounding and
   the round-2 fields as for OpenStax. `docs/g1-cc-by-textbooks.md`, "G1.10".
+- **G1.4** One AQA section end to end (3.1 biological molecules). Fable 5.2, branch `t3/aqa-biological-molecules`, started 2026-12-12.
 - **G3.8** Parkinson's genes and treatments joined to the model. Fable 5.2, delegated worktree, started 2026-12-12 06:51 UTC.
 
 ## Ready
