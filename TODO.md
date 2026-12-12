@@ -45,7 +45,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - **G2.2** Import Cell Ontology immune cells. Opus 5.5 (personal), delegated worktree, started 2026-12-12 00:10 UTC.
 - **G3.3** DisMech file to an unsigned skeleton in Lean. Fable 5.2 run failed part-way; Opus 5.5 (personal) finishing it in a delegated worktree, restarted 2026-12-11 23:51 UTC.
 - **G3.5** The evidence search as one script. Opus 5.5, delegated worktree, started 2026-12-12 00:45 UTC.
-- **G1.13a2** Required facts, second sample. Opus 5.5 runs Sonnet and Opus, delegated worktree, started 2026-12-12 01:00 UTC.
 
 ## Ready
 
@@ -74,14 +73,7 @@ Days 3 to 6:
   mapper picks up to 8 claims by shared terms; the judge says they rarely state the row. Retrieve
   the top 20 compiled claims per row, let the Haiku judge pick the set, and see whether any row
   reaches "yes" from claims we already have (`docs/g1-judge.md`).
-- **G1.13a2 Required facts: atomic facts, second sample** (bulk, deep check; G1.13a was no-go).
-  The models packed 2 or 3 statements into each fact to stay under 8 a row. Ask the writers and the
-  merger for atomic facts (one statement, about 20 words at most). Let a row that names many items
-  have more than 8 facts (the hand-written list has 10 and 12 on two rows). Rerun the merge route
-  (`scripts/coverage/write_facts.py`: Sonnet and Opus write, Opus merges, Haiku scores) on 3.1
-  twice, to see the run-to-run noise. Same bar. Or Dan accepts the merge route at 88 to 89 percent
-  plus the person check. `docs/g1-judge.md`, last section.
-- **G1.13b to h Required facts for the other heading rows** (bulk; after G1.13a2 is go; not ready). One task per
+- **G1.13b to h Required facts for the other heading rows** (bulk; not ready: waits on Dan's call on the v1 merge route, under Blocked). One task per
   section, 109 rows: b 3.2 cells (20 heading rows), c 3.3 exchange (21), d 3.4 genetic information
   (10), e 3.5 energy transfers (5), f 3.6 response (28), g 3.7 genetics and populations (12), h 3.8
   gene expression (13). Write the whole section, run both Haiku controls and the copy test, rerun
@@ -175,6 +167,12 @@ Any time:
   Dan or a specialist. No person has checked a mark yet.
 - **Copied exam text on GitHub:** Dan is emailing GitHub Support (2026-12-12) to purge commits
   4951c06 and e97a9d0 (PR 12 history). Nothing for agents to do; do not rewrite history.
+- **Required facts for 109 heading rows (G1.13b to h): accept the merge route at about 88 percent?**
+  Atomic facts (G1.13a2) did not reach the 90 percent bar. Recommendation: yes. Use the G1.13a route
+  with v1 prompts (Sonnet and Opus write, Opus merges, Haiku scores; `write_facts.py` defaults), plus the
+  person check of 20 rows. In substance it misses 2 to 4 of 73 facts; the gap to 90 is grain and judge
+  strictness, inside run-to-run noise. Cost about $10 for the 109 rows plus $0.20 of controls. Hand-writing
+  (Fable plus review, as for 3.1) only matches one author's grain. If yes, G1.13b to h go to Ready.
 - Pull request 2 (IPF side quest, draft): keep as a record, merge, or close?
 - Open decision in `STATUS.md`: base rate per claim (no goal needs it; left open).
 
@@ -204,6 +202,16 @@ Any time:
 - Evidence kinds: keep the 13 kinds, store the ECO code, weights from a table (task C4).
 
 ## Done (last 7 days)
+
+- 2026-12-12 pull request 18 (G1.13a2, Opus 5.5): **no-go; atomic facts are worse.** Section 3.1, 12
+  heading rows, merge route run twice with atomic-fact prompts (`write_facts.py --atomic`). Haiku judge:
+  run 1 states 58 of 73 hand-written facts (79.5 percent), run 2 60 (82.2), against 64 with the v1 prompts.
+  Lists grew to 123 and 128 facts. 8 of 12 rows are over 1.5 times their hand-written count in each run.
+  - Reverse: the hand-written list states 72 of 123 and 72 of 128 merged facts (41 percent before).
+  - Off-row facts 0 to 4 a run (two readers); misses are mostly close calls on detail (2 or 3 really missing).
+  - Noise: 14 facts stated in one run only; rescoring moves the total by 1 or 2. Cost $2.26.
+  - Rule 5 result: no route reaches 90 percent. The v1 merge route at 88 percent plus the person check
+    beats hand-writing; Dan's call is under Blocked. `docs/g1-judge.md`, last section.
 
 - 2026-12-12 pull request 16 (G1.13a, Opus 5.5): **no-go for bulk fact-writing.** Section 3.1, 12
   heading rows, models writing blind. Score against the 73 hand-written facts, Haiku judge:
