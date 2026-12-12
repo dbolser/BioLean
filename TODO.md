@@ -243,7 +243,7 @@ Any time:
 
 ## Done (last 7 days)
 
-- 2026-12-12 pull request PRNUM (G1.10b, Sonnet 5.5): Kimball bulk run. Haiku 5.5 made **8,621 claims** from 124 pages
+- 2026-12-12 pull request 37 (G1.10b, Sonnet 5.5): Kimball bulk run. Haiku 5.5 made **8,621 claims** from 124 pages
   of the nine units for $1.39 (`data/textbook/kimball/claims/unit-NN.json`; 908 `now`, 1,036 `with_context`,
   6,677 `missing_construct`). Per-unit check on 30 Opus claims each: Haiku states 256 of 270, and 262 of its
   265 claims on those sentences are true to text; every unit at 27 or more of 30, none stopped. Checks $4.05,
