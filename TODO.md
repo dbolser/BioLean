@@ -46,6 +46,9 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
+- **G1.9c AQA section 3.4 plain rows** (Opus 5.5 delegate, 2026-12-12 11:5x UTC; judged with the C13 subagent route).
+- **G3.12 ChEMBL drug-to-target links for every disease** (PR 60, Opus 5.5 delegate, 2026-12-12 12:0x UTC; checks green, babysitting).
+- **G2.9e IUIS cell columns as cell links** (PR 58; Sol delegate rebasing onto PR 57, whose `import_iei.py` and `IEI.lean` changes overlap, 2026-12-12 13:xx UTC).
 - **G1.11b Compile the Kimball claims** (PR 41; Opus review-fix agent for its 13 CodeRabbit threads, 2026-12-12 09:5x UTC).
 
 ## Ready
@@ -72,6 +75,11 @@ Days 1 to 3:
   answers); update the 4 count tests, `docs/g1-judge.md`, CHANGELOG, STATUS; open the PR. C13's proof judged 3.3's 18
   judgeable rows on the old selection (Haiku 4 yes, Opus 5 yes, agree on 14 of 18); those answers are cached in
   `~/.cache/biolean/judge` but the selector rerun will change most inputs.
+- **G2.9j GeneReviews as the paper for OMIM-only symptoms** (code, small; step out for G2.9f, coordinator rule 4,
+  2026-12-12 13:xx UTC). NCBI's GeneReviews files (`ftp.ncbi.nlm.nih.gov/pub/GeneReviews/`: `NBKid_shortname_OMIM.txt`,
+  `GRshortname_NBKid_genesymbol_dzname.txt`) map OMIM diseases to chapters, each with a PMID and a clinical description.
+  Count how many of G2.9f's 53 rows have a chapter; for those, the checker reads the chapter instead of a Europe PMC
+  search. Do this before G2.9f.
 - **G2.9f Papers for the 53 OMIM diseases whose immune symptoms cite only OMIM** (bulk; from G2.9d). Symptoms still
   cap the inborn-errors share: 131 rows have none, 76 have no step. 53 rows' OMIM diseases have immune HPO annotations,
   but they are automatic (IEA) or cite OMIM only. Search Europe PMC for one (disease, term) pair per row with the G3.5
@@ -98,8 +106,6 @@ Days 1 to 3:
   show the molecular defect. Up to 9 rows gain.
 - **G2.9i Three remaining ambiguous rows** (from G2.9g and G2.13c). POLR3A and SH2B3 fit no available candidate
   by inheritance. TRAF3 awaits the OMIM override decision under Blocked on Dan.
-- **G2.9e IUIS cell columns as cell links** (code, small). Link IUIS's own T, B, NK and neutrophil count columns to
-  the CL cells (`BioLean.Immune.CL`), cited to the IUIS paper (PMID 41608114). Left over from G2.9b.
 - **G2.16b Checked quotes for the 18 cells' lineage and markers** (code; after G2.16). Neutrophil, granulocyte,
   dendritic cell, alpha-beta T cell and 14 others have all three but no paper (`import_cl.py` prints them). Adapt the
   G3.5 search and checker (`scripts/evidence/link_evidence.py`, built for causal links) to one is_a and one marker statement per cell; a
@@ -197,13 +203,6 @@ Days 6 to 10:
 - **G3.8c Genes and treatments for the other large diseases** (bulk; after G3.10 gives a second model). The G3.8
   design and scripts take any disease: `chembl_mechanisms.py <slug>`, a `<slug>_join_links.json`, `render_joins.py`.
   About $0.29 a link.
-- **G3.12 Drug-to-target links from ChEMBL for every disease** (code; after G3.8; coordinator rule 4 check,
-  2026-12-12 07:xx UTC). The treatments checklist needs each drug joined to a step it acts on. ChEMBL's
-  `drug_mechanism` table gives drug, target and action type, with `mechanism_refs` (PubMed, FDA label) as
-  citations, for all approved drugs. G3.8 (PR 42) imports it per disease (`scripts/diseases/chembl_mechanisms.py
-  <slug>`; Parkinson's: a target for 27 of 29 drugs, 17 PubMed ids, mostly labels) and used it to pick each drug's
-  step by hand from its class. Left to do: run it for all 110 diseases and link each target gene to its model step
-  via GO or Reactome; count how many treatment rows it closes.
 - **G1.5 Hard-topic probe** (deep; after G1.2). 40 rows from genetics, populations, ecosystems.
 - **G1.6 OCR A as the untuned check** (bulk; after G1.4).
 - **C6 More ontologies on existing kinds; local-term table and lint** (code; G3.3 merged, ready). Start
