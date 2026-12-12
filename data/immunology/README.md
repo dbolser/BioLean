@@ -40,7 +40,8 @@ Notes on each list:
   table 4, subtable 4; four disorders (RIPK1, TBK1, TLR7, UNC93B1) sit in two tables, one per
   inheritance. 498 distinct genes. `gene` is empty for 15 rows with no single gene (7 "Unknown",
   2 "Unknown / environment", 6 deletions or multi-gene defects). `omim` keeps six-digit ids only; 116
-  rows have none. `hpo` joins the HPO ids IUIS gives. iuis.org refuses scripts; the file is fetched
+  rows have none. `hpo` joins the HPO ids IUIS gives. The last six fields hold cell-count descriptions,
+  pipe-separated if merged workbook rows supply distinct entries. iuis.org refuses scripts; the file is fetched
   from IUIS's own storage, and its sha256 is pinned. No licence is stated in the file.
 
 ## The cells in Lean (G2.2)
@@ -157,8 +158,13 @@ row: match, diseases, Orphanet disorders, step source, steps, symptoms, distinct
 `iei_pmid_years.tsv` (PubMed year per paper). `--check`
 regenerates offline. Sources, all pinned by sha256 in the script:
 
-- **Rows:** the IUIS table. It cites no paper per row and gives no symptoms per disease (its HPO columns are one term
-  per IUIS table), so the cause `gene is causal germline mutation in disease` cites the IUIS paper (PMID 41608114).
+- **Rows:** the IUIS table. Its HPO columns describe tables and subtables. The cause
+  `gene is causal germline mutation in disease` cites the IUIS paper (PMID 41608114).
+- **Cell counts (G2.9e):** `Row.cellCounts` links the T-cell, B-cell, neutrophil and NK descriptions to the existing
+  `BioLean.Immune.CL` entities. Each entry carries the workbook column and cites PMID 41608114. T, B and neutrophil
+  fields retain the workbook wording when it supplies a description. NK entries come from explicit count descriptions
+  in `T cell count`, `Other affected cells` and `Associated features`. The import yields 1,110 entries in 461 rows,
+  including NK counts in 45 rows. The inborn-errors and cells scores continue to use their existing evidence criteria.
 - **Gene symbols:** HGNC monthly archive 2026-12-01 (approved, then a unique previous symbol, then a unique alias; 13
   IUIS symbols renamed, e.g. TNFRSF6 to FAS; 2 IUIS typos unresolved, NCKAPIL and PSEN). The NCBI Gene id names the
   gene; HGNC's UniProt ids find its GO gene products.

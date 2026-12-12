@@ -3,8 +3,12 @@ step and immune symptom, and print the G2 inborn-errors share (task G2.9; plan d
 
 Sources (rule 4: imported, not hand-written):
   rows      the IUIS 2024 table (data/immunology/iei.tsv). It gives gene, disease, inheritance and OMIM ids, but no
-            paper per row and no per-disease symptoms: its HPO columns are one term per IUIS table and subtable. The
+            paper per row; its HPO columns are one term per IUIS table and subtable. The
             table as a whole is cited as the IUIS paper, Poli et al. 2025 (PMID 41608114).
+  cells     the workbook's T-cell, B-cell and neutrophil count columns and explicit NK count descriptions in its
+            other fields (G2.9e, extracted by build_lists.py). Each row links the available descriptions to the
+            corresponding CL cell types and cites the IUIS paper. These entries are separate from the HPO and
+            Orphanet symptoms used to score the row.
   gene      the IUIS symbol resolved by HGNC (approved, then a unique previous symbol, then a unique alias): the
             NCBI Gene id names the gene, HGNC's UniProt ids find its GO gene products.
   disease   OMIM, through the HPO release's genes_to_disease.txt (NCBI mim2gene_medgen, Mendelian links to diseases
@@ -164,6 +168,12 @@ PINS = {
     'reactome_pmids': (bl.URL['reactome_pmids'], '3b2169fc94cbe51b3eea84e28c11c37512ebd834c7bca97f18719f0027a5abf8'),
 }
 IUIS_PMID, IUIS_YEAR, IUIS_ECO = 41608114, 2025, 'ECO:0000304'  # Poli et al. 2025, J Hum Immun
+IUIS_CELL_COLUMNS = {
+    't_cell_count': 'CL:0000084',
+    'b_cell_count': 'CL:0000236',
+    'neutrophil_count': 'CL:0000775',
+    **dict.fromkeys(bl.IEI_NK_COLUMNS, 'CL:0000623'),
+}
 IMMUNE_ROOT = 'HP:0002715'  # Abnormality of the immune system
 # symptoms only (G2.9d): a failure of several bone marrow lineages (pancytopenia, aplastic anemia, bone marrow
 # hypocellularity) takes the white cell lineages with it, which is why IUIS lists bone marrow failure (Table 9); HPO files
@@ -597,10 +607,12 @@ annotation sources (task G2.9d; kind and ECO id from the C4 table,
     out.write('\nnamespace BioLean.Immune.IEI\nopen BioLean\n\n')
     out.write(f'def hpoRelease : String := "HPO {HPO_RELEASE}"\n\n')
     e = lookup(IUIS_ECO)
-    out.write(f'/-- The IUIS 2024 classification (Poli et al. 2025), {e.eco_label} ({e.eco_id}); `how` says how the row\n'
-              'was matched to its OMIM disease. -/\n'
-              f'def iuis (how : String) : Evidence :=\n  {{ pmid := {IUIS_PMID}, year := {IUIS_YEAR}, kind := {e.lean_kind}, '
-              f'eco := some {lean_str(e.eco_id)},\n    note := s!"IUIS 2024 table; disease matched by {{how}}" }}\n\n')
+    out.write(f'/-- The IUIS 2024 classification (Poli et al. 2025), {e.eco_label} ({e.eco_id}). -/\n'
+              f'def iuisEvidence (note : String) : Evidence :=\n  {{ pmid := {IUIS_PMID}, year := {IUIS_YEAR}, '
+              f'kind := {e.lean_kind}, eco := some {lean_str(e.eco_id)}, note }}\n\n'
+              '/-- Evidence for the cause, with the method used to match the row to its disease. -/\n'
+              'def iuis (how : String) : Evidence :=\n'
+              '  iuisEvidence s!"IUIS 2024 table; disease matched by {how}"\n\n')
     out.write('/-- Paper supporting a reviewed match between a UniProt disease and an IUIS row. -/\n'
               'def reviewedUniProt (pmid year : Nat) : Evidence :=\n'
               f'  {{ pmid, year, kind := {e.lean_kind}, eco := some {lean_str(e.eco_id)},\n'
@@ -626,8 +638,19 @@ def causes (a : E .gene) (b : E .disease) := stmt (.rel ⟨.ro, 4013, false⟩ a
 /-- `disease` has phenotype (RO:0002200) `term`. -/
 def hasPhenotype (a : E .disease) (b : E .phenotype) := stmt (.rel ⟨.ro, 2200, false⟩ a b)
 
-/-- One inborn error of immunity: the IUIS row, its gene, OMIM disease(s), the cause, the broken steps (the gene's
-GO immune statements, reused from `BioLean.Immune.GO`) and the immune symptoms (HPO). -/
+/-- An IUIS table entry linked to its CL cell type. The description preserves the language of the source field,
+including qualifiers, subsets and function notes. -/
+structure CellCount where
+  cell : E .cellType
+  column : String
+  description : String
+  evidence : Evidence
+
+def cellCount (cell : E .cellType) (column description : String) : CellCount :=
+  ⟨cell, column, description, iuisEvidence s!"IUIS 2024 table; {column}"⟩
+
+/-- One inborn error of immunity: the IUIS row, its gene, matched diseases, cause, broken steps,
+immune symptoms and IUIS cell-count entries. -/
 structure Row where
   id : String
   gene : Option (E .gene)
@@ -635,6 +658,7 @@ structure Row where
   cause : List Statement
   steps : List Statement
   symptoms : List Statement
+  cellCounts : List CellCount
 
 def hasPaper (l : List Statement) : Bool := l.any (·.evidence.any (·.pmid != 0))
 
@@ -719,9 +743,17 @@ def emit_steps(i, gene_ids, by_gene, symbols, years_):
     return out.getvalue()
 
 
+def cell_counts(row):
+    """The imported descriptions as (CL CURIE, source column, text)."""
+    columns = bl.IEI_COUNT_COLUMNS | bl.IEI_NK_COLUMNS
+    return [(cell, columns[key], text) for key, cell in IUIS_CELL_COLUMNS.items()
+            for text in row[key].split('|') if text]
+
+
 def emit_index(nparts, nsteps, rows, counts, years_):
     out = io.StringIO()
-    out.write('import BioLean.Lib.Immune.GOAnnotations\nimport BioLean.Lib.Immune.IEIReactome\n'
+    out.write('import BioLean.Lib.Immune.CellEntities\n'
+              'import BioLean.Lib.Immune.GOAnnotations\nimport BioLean.Lib.Immune.IEIReactome\n'
               + ''.join(f'import BioLean.Lib.Immune.IEISteps{i}\n' for i in range(1, nsteps + 1))
               + ''.join(f'import BioLean.Lib.Immune.IEISymptoms{i}\n' for i in range(1, nparts + 1)) + '\n')
     out.write(header('rows', f'''The {counts["rows"]} inborn errors of the G2 list, one `Row` each, in the order of `data/immunology/iei.tsv`.
@@ -730,6 +762,7 @@ experimental GO process statements (`GO.other_...`, task G2.9b); a gene with nei
 Function note (`GO.uniprot_...`, task G2.13); a protein with none of these, the reactions Reactome curates it in
 (`GO.reactome_...`, task G2.13b). Symptoms are the HPO statements of the matched OMIM
 disease; a row with none takes Orphanet's own annotations of its Orphanet disorders (task G2.9d).
+Cell counts link entries from the IUIS workbook to the existing CL types (task G2.9e).
 
 G2 inborn-errors share: {counts["stated"]} of {counts["rows"]} rows have a broken step and an immune symptom, each with a paper.
 Beside it: {counts["steps"]} rows with a step ({counts["steps immune"]} from immune GO processes, {counts["steps other"]} from the gene's other
@@ -739,6 +772,8 @@ GO processes, {counts["steps uniprot"]} from UniProt, {counts["steps reactome"]}
         cause_ev = f'iuis "{r["match"]}"'
         if pmid := r.get('review_pmid'):
             cause_ev += f', reviewedUniProt {pmid} {years_[pmid]}'
+        cells = [f'cellCount CL.{lean_name(cell)} {lean_str(column)} {lean_str(text)}'
+                 for cell, column, text in cell_counts(r)]
         out.write(f'/-- {r["id"]} -/\ndef {name} : Row :=\n  {{ id := {lean_str(r["id"])}, gene := '
                   + (f'some {lean_name(r["ncbi"])}' if r['ncbi'] else 'none')
                   + ', diseases := [' + ', '.join(map(lean_name, r['diseases'])) + '],\n'
@@ -746,6 +781,7 @@ GO processes, {counts["steps uniprot"]} from UniProt, {counts["steps reactome"]}
                                              for d in r['diseases'] if r['ncbi']) + '],\n'
                   + '    steps := ' + (' ++ '.join(f'GO.{pre}_{lean_name(u)}.statements' for pre, u in r['steps']) or '[]')
                   + ',\n    symptoms := ' + (' ++ '.join(f'symptoms_{lean_name(d)}' for d in r['symptoms_from']) or '[]')
+                  + ',\n    cellCounts := [' + (('\n      ' + ',\n      '.join(cells)) if cells else '') + ']'
                   + ' }\n\n')
     out.write('/-- Every row, in the order of the G2 list. -/\ndef rows : List Row := [\n  '
               + ',\n  '.join(n for n, _ in rows) + ']\n\n')
@@ -754,6 +790,8 @@ theorem rows_length : rows.length = {counts["rows"]} := by decide +kernel
 theorem with_steps : (rows.filter (hasPaper ·.steps)).length = {counts["steps"]} := by decide +kernel
 theorem with_symptoms : (rows.filter (hasPaper ·.symptoms)).length = {counts["symptoms"]} := by decide +kernel
 theorem with_paper : (rows.filter Row.withPaper).length = {counts["stated"]} := by decide +kernel
+theorem with_cell_counts : (rows.filter (! ·.cellCounts.isEmpty)).length = {counts["rows with cell counts"]} := by decide +kernel
+theorem cell_count_entries : (rows.flatMap Row.cellCounts).length = {counts["cell count entries"]} := by decide +kernel
 
 end BioLean.Immune.IEI
 ''')
@@ -1024,6 +1062,9 @@ def main():
                 'symptom_source', 'symptoms', 'symptom_papers', 'stated', 'uniprot_disease_papers'])
     counts['rows'] = len(rows)
     for _, r in rows:
+        cells = cell_counts(r)
+        counts['rows with cell counts'] += bool(cells)
+        counts['cell count entries'] += len(cells)
         if r['uniprot']:
             source = 'immune'
             steps = sum(go_counts[lean_name(u)] for u in r['uniprot'])
@@ -1110,6 +1151,7 @@ def main():
     print(f'rows with an immune symptom with a paper: {pct(counts["symptoms"], len(rows))} '
           f'(HPO {counts["symptoms hpo"]}, Orphanet {counts["symptoms orphanet"]})')
     print(f'G2 inborn-errors share (step and symptom, each with a paper): {pct(counts["stated"], len(rows))}')
+    print(f'IUIS count entries: {counts["cell count entries"]} in {counts["rows with cell counts"]} rows')
     print(f'immune annotations of the {len(matched)} matched diseases left out:',
           ', '.join(f'{k} {n}' for k, n in left_out.most_common()))
 

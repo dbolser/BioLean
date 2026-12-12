@@ -1,7 +1,7 @@
 """G2.9: every IUIS inborn error is a Lean row; steps reuse the G2.3 GO statements, or (G2.9b) the gene's other
 experimental GO process statements; symptoms carry HPO papers; the summary the script printed agrees with the Lean it
 generated."""
-import csv, pathlib, re, subprocess, sys
+import csv, json, pathlib, re, subprocess, sys
 
 import pytest
 
@@ -12,7 +12,8 @@ DATA = ROOT / 'data' / 'immunology'
 LEAN = ROOT / 'BioLean' / 'Lib' / 'Immune'
 SCRIPT = ROOT / 'scripts' / 'immunology' / 'import_iei.py'
 ROW = re.compile(r'^def (row\d{3}) : Row :=\n  \{ id := "(.*)", gene := (.*), diseases := \[(.*)\],\n'
-                 r'    cause := \[(.*)\],\n    steps := (.*),\n    symptoms := (.*) \}$', re.M)
+                 r'    cause := \[(.*)\],\n    steps := (.*),\n    symptoms := (.*),\n'
+                 r'    cellCounts := \[([^\n]*(?:\n      [^\n]*)*)\] \}$', re.M)
 
 
 def tsv(name):
@@ -61,7 +62,7 @@ def test_steps_reuse_the_go_statements():
 def test_summary_tsv_matches_the_lean():
     stated = tsv('iei_stated.tsv')
     lean = rows()
-    for s, (_, _, gene, diseases, _, steps, symptoms) in zip(stated, lean):
+    for s, (_, _, gene, diseases, _, steps, symptoms, _) in zip(stated, lean):
         assert (steps != '[]') == (int(s['step_papers']) > 0), s['id']
         assert s['step_source'] == ('immune' if 'GO.gene_' in steps else 'other' if 'GO.other_' in steps
                                     else 'uniprot' if 'GO.uniprot_' in steps
@@ -75,6 +76,40 @@ def test_summary_tsv_matches_the_lean():
     assert int(pinned['with_steps']) == sum(int(s['step_papers']) > 0 for s in stated)
     assert int(pinned['with_symptoms']) == sum(int(s['symptom_papers']) > 0 for s in stated)
     assert int(pinned['with_paper']) == sum(s['stated'] == 'yes' for s in stated)
+
+
+def test_iuis_cell_counts_link_each_source_entry_to_its_cl_type():
+    columns = [
+        ('t_cell_count', '0000084', 'T cell count'),
+        ('b_cell_count', '0000236', 'B cell count'),
+        ('neutrophil_count', '0000775', 'Neutrophil count'),
+        ('nk_t_cell_count', '0000623', 'T cell count'),
+        ('nk_other_affected_cells', '0000623', 'Other affected cells'),
+        ('nk_associated_features', '0000623', 'Associated features'),
+    ]
+    quoted = r'"(?:[^"\\]|\\.)*"'
+    entry = re.compile(rf'cellCount CL\.CL_(\d+) ({quoted}) ({quoted})')
+    source_rows = tsv('iei.tsv')
+    for source, (_, row_id, *_, body) in zip(source_rows, rows(), strict=True):
+        expected = [(cl, column, text) for key, cl, column in columns for text in source[key].split('|') if text]
+        assert [(cl, json.loads(col), json.loads(text)) for cl, col, text in entry.findall(body)] == expected, row_id
+    by_defect = {row['defect']: row for row in source_rows}
+    assert by_defect['IL2RG']['nk_other_affected_cells'] == 'Low NK'
+    assert by_defect['CRACR2A']['nk_t_cell_count'] == 'Normal NK cell numbers'
+    assert not any(by_defect['FCGR3A'][key] for key, cl, _ in columns if cl == '0000623')
+    helpers = (LEAN / 'IEIEntities.lean').read_text()
+    assert 'pmid := 41608114, year := 2025' in helpers
+    assert 'iuisEvidence s!"IUIS 2024 table; {column}"' in helpers
+
+
+def test_iuis_cell_counts_rebuild_from_the_pinned_workbook():
+    sys.path.insert(0, str(SCRIPT.parent))
+    import build_lists as bl
+    url = bl.URL['iuis']
+    workbook = bl.CACHE / bl.hashlib.sha256(url.encode()).hexdigest()[:12] / url.rsplit('/', 1)[-1]
+    if not workbook.exists():
+        pytest.skip('IUIS workbook not cached')
+    assert bl.iei_list(workbook) == tsv('iei.tsv')
 
 
 def test_symptom_evidence_uses_the_c4_table_and_pinned_years():
@@ -94,7 +129,7 @@ def test_g29d_symptom_sources():
     """G2.9d: HPO first; Orphanet's own annotations (ORPHA evidence, on an Orphanet disorder) only for a row HPO gives
     no symptom with a paper; OMIM susceptibilities and merged inheritances only where nothing else matched."""
     stated = tsv('iei_stated.tsv')
-    for s, (_, _, _, _, _, _, symptoms) in zip(stated, rows()):
+    for s, (_, _, _, _, _, _, symptoms, _) in zip(stated, rows()):
         assert s['symptom_source'] == ('' if s['symptom_papers'] == '0' else s['symptom_source']), s['id']
         if s['symptom_source'] == 'orphanet':
             assert re.fullmatch(r'symptoms_ORPHA_\d+( \+\+ symptoms_ORPHA_\d+)*', symptoms), s['id']
