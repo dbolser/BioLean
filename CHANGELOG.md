@@ -2,6 +2,17 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-12 (G2.8: Reactome's immune reactions in Lean)
+
+All 1,917 reactions of the G2 list are stated from Reactome's BioPAX file (release 98) and `ReactionPMIDS.txt`, with
+the flags BioPAX drops pinned from the content service: 55,539 statements in 12 modules of at most 5,000 (C1's
+layout; full build 87 s, about 3.5 GB per module). **Reactions share: 1,894 of 1,917 (98.8 percent)** stated with a
+paper; 1,788 (93.3 percent) with the reaction's own human papers, the rest from the mouse, rat or other reaction
+Reactome inferred them from; 505 (26.3 percent) stated in full. Losses: residue position 989 reactions, fragment
+range 510, entity without an outside id 387, polymer unit 136, "required" 4. The probe's 100 rebuilt from BioPAX
+agree on participants, stoichiometry, catalysis and papers for all 100; BioPAX writes Reactome polymers as bare
+entities without their unit, which the probe did not list. `docs/g2-reactome-import.md`.
+
 ## 2026-12-12 (G3.11: DisMech's own quotes for Parkinson's links)
 
 DisMech cites 61 quotes on 46 of the 69 Parkinson's skeleton links; it offers 2 or more supporting papers on
