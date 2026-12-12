@@ -670,7 +670,7 @@ How the rows were written, for the next sections:
 
 **Answer: all 5 plain rows of section 3.3 (organisms exchange substances with their environment) are said whole, by
 Haiku and by Opus, and G1 goes from 33.9 to 37.2 percent (112 of 301).** Only 5 of 3.3's 26 knowledge rows are plain;
-the other 21 are topic headings and wait for their required facts (G1.13d). 91 claims in
+the other 21 are topic headings and wait for their required facts (G1.13c). 91 claims in
 `data/alevel/written/aqa-3.3.tsv`, all compiled.
 
 | section 3.3 | rows | whole (Haiku) | whole (Opus) |

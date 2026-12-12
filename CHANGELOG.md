@@ -6,7 +6,7 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
 
 - **G1 33.9 to 37.2 percent (102 to 112 of 301 AQA knowledge rows).** All 5 plain rows of section 3.3 (organisms
   exchange substances) are said whole by Haiku and by Opus; 91 claims, all compiled. The other 21 of 3.3's 26 knowledge
-  rows are headings (G1.13d).
+  rows are headings (G1.13c).
 - **The gain of 10:** 5 plain rows, 2 heading rows of 3.3, 4 rows elsewhere moved by the selector rerun, less
   3.1.5.1-1. Facts stated in 3.1: 59 to 62 of 73.
 - **Bare claims are universal, a third time.** One Opus reviewer found 25 claims false for some member ("every large
