@@ -39,13 +39,12 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 | id | goal | measure | now |
 |---|---|---|---|
-| G1 | Formalise 90 percent of A-level biology in Lean | share of AQA 7402 knowledge rows (`data/alevel/spec.tsv`) whose claims all compile and, read back in English, say the whole row. OCR A and 200 mark-scheme points are checks we do not tune to | 0.3 percent: 1 of 301 AQA knowledge rows said whole by their compiled claims read back in English; 97 in part, 50 not at all, 153 with no claim (`scripts/coverage/g1.py`, Haiku judge, `docs/g1-judge.md`; claims chosen with the judge in the loop, G1.12). 121 rows are topic headings; 12 (section 3.1) are judged against 73 pinned required facts. The G1.1 keyword baseline was 17.6 percent |
+| G1 | Formalise 90 percent of A-level biology in Lean | share of AQA 7402 knowledge rows (`data/alevel/spec.tsv`) whose claims all compile and, read back in English, say the whole row. OCR A and 200 mark-scheme points are checks we do not tune to | 0.7 percent: 2 of 301 AQA knowledge rows said whole by their compiled claims read back in English; 104 in part, 48 not at all, 147 with no claim (`scripts/coverage/g1.py`, Haiku judge, `docs/g1-judge.md`; claims chosen with the judge in the loop, G1.12; 230 Kimball claims added, G1.11b). 121 rows are topic headings; 12 (section 3.1) are judged against 73 pinned required facts. The G1.1 keyword baseline was 17.6 percent |
 | G2 | Capture 90 percent of human immunology, with evidence, in a formal model | the lowest of five shares, each stated in Lean with a paper: immune cells (CL, 576), processes (GO, 662), genes (GO annotation, 1,364), reactions (Reactome, 1,917), inborn errors (IUIS, 559); lists in `data/immunology/` | 11.1 percent, set by cells: cells 64 of 576 (11.1), processes 258 of 662 (39.0), genes 1,364 of 1,364 (by construction), reactions 1,894 of 1,917 (98.8; 505 in full), inborn errors 344 of 559 (61.5). PRs 29 to 35 |
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 0 of 100 small. Parkinson's lowest share 0 (genes, treatments); steps 15.8 percent |
 
 ## In progress
 
-- **G1.11b** Compile the `now` and `with_context` Kimball claims. Opus 5.5, branch t3/compile-kimball-claims, started 2026-12-12.
 - **G3.8** Parkinson's genes and treatments joined to the model. Fable 5.2, delegated worktree, started 2026-12-12 06:51 UTC.
 
 ## Ready
@@ -156,8 +155,13 @@ Days 10 to 14:
   entities (GILDA, OLS) and add the round-2 fields as for OpenStax (`scripts/textbook/`). Start with
   units 5, 8, 11, 16, 17 (the untouched AQA topics). Also add pages 7.6, 15.11 and 20.5 (needs a
   page-level option in `extract_kimball.py`, which now fetches whole units).
-- **G1.11b Compile the `now` and `with_context` Kimball claims** (code; after G1.11). 908 + 1,036 claims fit
-  the Lean core now; compile them as G1.11 does for OpenStax (check each `now` claim has a signed effect; review found a few that do not), then count AQA rows newly said whole.
+- **G1.11c Plant and environment kinds for the Kimball claims** (code, then core; from G1.11b). 1,509 of 1,944
+  Kimball claims name something no term in our ten ontologies fits. Count by missing ontology (PO plant anatomy,
+  ENVO habitats and soils, SO genes and loci) from `data/textbook/kimball/lean/unit-NN.json` (`blocker`
+  `ungrounded_entity`) and the candidates file; if PO and ENVO dominate, add the kinds (core change, prove once,
+  rule 6) and rerun `kimball_lean.py structure` on those claims only. The units 16 to 19 rows of AQA 3.5 to 3.7 need them.
+- **G1.11d Kimball `missing_construct` claims through the same path** (code; after G1.11c). 6,677 claims; round 3 also
+  states relations (has part, located in), counts and context, so many fit the core. Same three steps; about $25 with Sonnet.
 - **G1.11 Compile the A-level rows OpenStax already states** (code; after G1.2). Rows with
   `all_textbook_status=covered` but Lean `status` not `covered` in `data/alevel/mapping.tsv`.
 - **G1.9 AQA sections 3.2 to 3.8** (bulk; after G1.4, C6). One task each, a to g.
@@ -259,6 +263,10 @@ Any time:
 
 ## Done (last 7 days)
 
+- 2026-12-12 pull request PRNUM (G1.11b, Opus 5.5): Kimball `now` and `with_context` claims to Lean. **230 of 1,944
+  compile** (128 of 908 `now`, 102 of 1,036 `with_context`; `BioLean/Lib/TextbookClaimsKimball/`, $7.32 Sonnet);
+  1,509 dropped for a thing no ontology term fits (plants, habitats, genes), 16 `now` effects with no sign. **G1 0.3
+  to 0.7 percent** (2 of 301 whole; in part 97 to 104). `docs/g1-cc-by-textbooks.md`, "G1.11b".
 - 2026-12-12 pull request 37 (G1.10b, Sonnet 5.5): Kimball bulk run. Haiku 5.5 made **8,621 claims** from 124 pages
   of the nine units for $1.39 (`data/textbook/kimball/claims/unit-NN.json`; 908 `now`, 1,036 `with_context`,
   6,677 `missing_construct`). Per-unit check on 30 Opus claims each: Haiku states 256 of 270, and 262 of its

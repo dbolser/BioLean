@@ -2,6 +2,10 @@
 
 ## Answer first
 
+**Update, G1.11b (2026-12-12): G1 is 0.7 percent (2 of 301 rows whole; 104 in part, 48 none, 147 no claim)**
+after 230 Kimball claims joined the library; `docs/g1-cc-by-textbooks.md`, "G1.11b". The rest of this
+section is as of G1.12.
+
 **G1 is 0.3 percent (1 of 301 rows), after choosing claims with the judge in the loop (task G1.12,
 below).** One AQA 7402 knowledge row is said whole by its compiled Lean claims read back in English:
 "copying of DNA happens during interphase". 97 rows (32.2 percent) are said in part, 50 have claims

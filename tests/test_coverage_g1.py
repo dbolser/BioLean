@@ -280,7 +280,7 @@ def test_rows_read_mapper_claims_then_chosen_ones() -> None:
 
 def test_g1_after_selection() -> None:
     g = g1.counts()["AQA knowledge rows (G1)"]
-    assert (g["whole"], g["part"], g["none"], g["no claims"]) == (1, 97, 50, 153)
+    assert (g["whole"], g["part"], g["none"], g["no claims"]) == (2, 104, 48, 147)  # after G1.11b (Kimball)
 
 
 def test_select_prompt_changes_bump_the_version() -> None:

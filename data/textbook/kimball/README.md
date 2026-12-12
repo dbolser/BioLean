@@ -19,6 +19,11 @@ CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/). Not OpenStax. Why this
   of the nine units, made by Haiku 5.5. `check/`: the per-unit rule 5 check (`opus-NN.json` the Opus
   reference claims, `compare-NN.json` the judge's marks). Result: `docs/g1-cc-by-textbooks.md`, "G1.10b".
 
+- `lean/` (task G1.11b): the `now` and `with_context` claims made Lean by `scripts/textbook/kimball_lean.py`.
+  `candidates.json` the OLS4 search hits per entity mention; `unit-NN.json` each claim with the round-3 fields
+  (`m3`) Sonnet gave it; `terms.tsv` every CURIE used, as OLS4 has it; `skip.tsv` ids Lean rejected. Result:
+  `docs/g1-cc-by-textbooks.md`, "G1.11b". The Lean modules are `BioLean/Lib/TextbookClaimsKimball/`.
+
 Each claim record quotes its source sentence. Attribution for those quotes: John W. Kimball,
 *Kimball's Biology Pages* (LibreTexts), CC BY 3.0. Changes: split into sentences, and claims
 rewritten from them by language models.
