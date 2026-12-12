@@ -64,9 +64,10 @@ def conflicts():
 def todo():
     """G2.9f's rows, their OMIM diseases and candidate terms (genereviews.todo), less the inheritance conflicts and the
     rows GeneReviews gave a symptom; with hp labels and definitions, and immune symptom terms."""
-    rows, diseases, labels, defs = gr.todo()
+    rows, diseases, labels, defs = gr.todo(sources=('', 'genereviews', 'papers'))
     skip = conflicts()
-    rows = [r for r in rows if r['symptom_source'] == '' and r['id'] not in skip]
+    # 'papers' is what this step's own import writes; keeping those rows makes links and pin rerun the same after it
+    rows = [r for r in rows if r['symptom_source'] in ('', 'papers') and r['id'] not in skip]
     _, symptom_terms, _, _, _ = ii.immune_terms(ii.sources(check=True)['hp'])
     return rows, diseases, labels, defs, symptom_terms
 

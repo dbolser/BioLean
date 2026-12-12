@@ -563,3 +563,7 @@ def test_fetch_retries_a_busy_server_with_backoff() -> None:
     with pytest.raises(urllib.error.HTTPError):
         le.urllib_fetch("https://x", tries=3, sleep=waits.append, open_url=opener([503, 503, 503]))
     assert waits == [1.0, 2.0]
+    waits.clear()
+    with pytest.raises(urllib.error.HTTPError):  # busy, then other errors: still raises, never a cached None
+        le.urllib_fetch("https://x", sleep=waits.append, open_url=opener([503, 503, 503, 500, 500, 500, "never"]))
+    assert waits == [1.0, 2.0, 4.0, 8.0, 16.0]

@@ -175,8 +175,10 @@ def urllib_fetch(url: str, tries: int = 8, other_tries: int = 3, sleep: Callable
     503 for minutes at a time under load. Any other error (a 500, which Europe PMC gives for some full texts every
     time, a dropped connection, a timeout) is tried `other_tries` times. The last error is raised."""
     req = urllib.request.Request(url, headers={"User-Agent": "biolean-evidence/0.1"})
+    others = 0  # non-busy failures so far; counted apart, so a mix of busy and other errors still ends in a raise
     for attempt in range(tries):
         wait = min(60.0, 2.0**attempt)
+        last = attempt == tries - 1
         try:
             with (open_url or urllib.request.urlopen)(req, timeout=60) as r:
                 return r.read().decode("utf-8")
@@ -184,17 +186,19 @@ def urllib_fetch(url: str, tries: int = 8, other_tries: int = 3, sleep: Callable
             if e.code in (400, 404):
                 return None
             busy = e.code in BUSY
-            if attempt == (tries if busy else other_tries) - 1:
+            others += not busy
+            if last or others >= other_tries:
                 raise
             after = (e.headers or {}).get("Retry-After", "")
             if busy and after.isdigit():
                 wait = max(wait, min(60.0, float(after)))
         except (urllib.error.URLError, TimeoutError):
-            if attempt == other_tries - 1:
+            others += 1
+            if last or others >= other_tries:
                 raise
         print(f"Europe PMC: no answer ({url[:80]}); retry {attempt + 1} in {wait:.0f} s", file=sys.stderr)
         sleep(wait)
-    return None
+    raise AssertionError("unreachable: the last attempt returns or raises")
 
 
 class EuropePMC:
