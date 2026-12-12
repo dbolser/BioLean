@@ -39,17 +39,22 @@ def defs(glob):
 def test_steps_reuse_the_go_statements():
     go, other = set(defs('GOAnnotations[0-9]*.lean')), set(defs('IEISteps[0-9]*.lean'))
     up = {d for d in defs('IEIUniProt.lean') if d.startswith('uniprot_')}
+    rx = {d for d in defs('IEIReactome.lean') if d.startswith('reactome_')}
     for r in rows():  # steps are one kind of GO gene products' statements and nothing else
-        assert re.fullmatch(r'\[\]|GO\.(gene|other|uniprot)_\S+\.statements( \+\+ GO\.\1_\S+\.statements)*', r[5]), r[5]
-    used = {g for r in rows() for g in re.findall(r'GO\.((?:gene|other|uniprot)_\S+)\.statements', r[5])}
-    assert used & go and used & other and used & up and used <= go | other | up
+        assert re.fullmatch(r'\[\]|GO\.(gene|other|uniprot|reactome)_\S+\.statements( \+\+ GO\.\1_\S+\.statements)*',
+                            r[5]), r[5]
+    used = {g for r in rows() for g in re.findall(r'GO\.((?:gene|other|uniprot|reactome)_\S+)\.statements', r[5])}
+    assert used & go and used & other and used & up and used & rx and used <= go | other | up | rx
     # an other step only for a gene with no immune statement; a UniProt step (G2.13) only for a gene with neither
     strip = lambda s, pre: {g.removeprefix(pre) for g in s}
     assert not strip(other, 'other_') & strip(go, 'gene_')
     assert not strip(up, 'uniprot_') & (strip(go, 'gene_') | strip(other, 'other_'))
+    # a Reactome step (G2.13b) only for a protein with none of the three
+    assert not strip(rx, 'reactome_') & (strip(go, 'gene_') | strip(other, 'other_') | strip(up, 'uniprot_'))
     # nothing of GO's or CL's is redefined here, and the step terms add to the GO namespace, never repeat it
     assert not re.search(r'^def (GO|CL|UniProtKB)_', (LEAN / 'IEIEntities.lean').read_text(), re.M)
-    shared = defs('GOEntities.lean') + defs('GOHelpers.lean') + defs('IEIStepTerms.lean') + defs('IEIUniProt.lean')
+    shared = (defs('GOEntities.lean') + defs('GOHelpers.lean') + defs('IEIStepTerms.lean') + defs('IEIUniProt.lean')
+              + defs('IEIReactome.lean'))
     assert len(shared) == len(set(shared))
 
 
@@ -59,7 +64,8 @@ def test_summary_tsv_matches_the_lean():
     for s, (_, _, gene, diseases, _, steps, symptoms) in zip(stated, lean):
         assert (steps != '[]') == (int(s['step_papers']) > 0), s['id']
         assert s['step_source'] == ('immune' if 'GO.gene_' in steps else 'other' if 'GO.other_' in steps
-                                    else 'uniprot' if 'GO.uniprot_' in steps else ''), s['id']
+                                    else 'uniprot' if 'GO.uniprot_' in steps
+                                    else 'reactome' if 'GO.reactome_' in steps else ''), s['id']
         assert (symptoms != '[]') == (int(s['symptom_papers']) > 0), s['id']
         assert (diseases.split(', ') if diseases else []) == [d.replace(':', '_') for d in s['diseases'].split('|') if d]
         assert (s['stated'] == 'yes') == (steps != '[]' and symptoms != '[]')
@@ -112,8 +118,26 @@ def test_other_step_evidence_is_experimental_with_pinned_years():
     items = [m for p in LEAN.glob('IEISteps[0-9]*.lean') for m in re.findall(rf'\b({codes}) (\d+) (\d{{4}})\b', p.read_text())]
     assert items and all(years[pmid] == year for _, pmid, year in items)
     for p in LEAN.glob('IEISteps[0-9]*.lean'):  # every statement carries at least one such item
-        for line in re.findall(r'^  \w+P UniProtKB_.*$', p.read_text(), re.M):
-            assert re.search(rf'\[({codes}) \d+ \d{{4}}', line), line
+        lines = re.findall(r'^  \w+[PR] (?:UniProtKB|RNAcentral)_.*$', p.read_text(), re.M)
+        assert lines
+        for line in lines: assert re.search(rf'\[({codes}) \d+ \d{{4}}', line), line
+    # G2.13b: RNA genes' steps (RNAcentral, stated as chemicals as G2.3 states miRNAs)
+    assert re.search(r'^def other_RNAcentral_\S+ : Gene', (LEAN / 'IEISteps1.lean').read_text(), re.M)
+
+
+def test_reactome_steps_cite_reactome_papers_with_pinned_years():
+    """G2.13b: each Reactome step is `protein participates in reaction` with the reaction's papers, as Reactome's
+    traceable author statements (TAS, ECO:0000304)."""
+    text = (LEAN / 'IEIReactome.lean').read_text()
+    kind, eco = re.search(r'def RX \(pmid year : Nat\) : Evidence :=\n  \{ pmid, year, kind := \.(\w+), '
+                          r'eco := some "(ECO:\d{7})"', text).groups()
+    assert eco == 'ECO:0000304' and lookup(eco).kind == kind
+    years = {r['pmid']: r['year'] for r in tsv('iei_pmid_years.tsv')}
+    lines = re.findall(r'^  participatesRX UniProtKB_\w+ Reactome_R_HSA_\d+ \[(.*)\]', text, re.M)
+    assert lines
+    for items in lines:
+        pairs = re.findall(r'RX (\d+) (\d{4})', items)
+        assert pairs and all(years[p] == y for p, y in pairs), items
 
 
 def test_generated_files_are_current():

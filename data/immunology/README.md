@@ -113,6 +113,16 @@ functions are. The 40-cell rule 5 sample is in `cell_def_functions_reference.tsv
 **Cells share: 83 of 576 (14.4 percent); without the mouse functions 72.** Column `def_text_functions` of
 `cells_stated.tsv` counts them.
 
+Functions through GO's logical definitions (task G2.17c). go-plus (`go-plus.json.gz`, same GO release, sha256 pinned in
+`import_cl.py`) defines 273 GO terms on a G2 cell. A human GAF line annotated to such a term itself, citing a PMID,
+gives `cell capable_of process` (occurs in, results in movement of, process has causal agent, has participant: the cell
+does it or it happens in the cell) or `cell participates_in process` (has primary input, acts on population of:
+activation, costimulation, proliferation, homeostasis). Differentiation, development and commitment terms are left out
+(243 lines): they make the cell. 90 statements on 28 cells, 422 papers. None of the cells of the share gains its first
+function (the 2 that would, immature B cell and mature conventional dendritic cell, have only differentiation terms);
+basophil gains its first human one (chemotaxis, activation). **Cells share: 83 of 576 (14.4 percent); without the mouse
+functions 73.** Column `logdef_functions` of `cells_stated.tsv` counts them.
+
     uv run python scripts/immunology/def_functions.py run [--sample 20 --seed 1] [--pending calls.json]
     uv run python scripts/immunology/def_functions.py fill calls.json answers.json --model haiku [--model-used ...]
     uv run python scripts/immunology/def_functions.py agree
@@ -203,8 +213,9 @@ regenerates offline. Sources, all pinned by sha256 in the script:
   `symptom_source` marks the rows (hpo, orphanet).
 - **Step:** reused, not redefined: the row's `steps` are `BioLean.Immune.GO.gene_UniProtKB_...statements`, the gene's
   experimental GO immune annotations from task G2.3 (262 rows). A gene with none takes its other experimental GO
-  process annotations (task G2.9b, 221 rows): the same GAF and filter without the immune branch, stated the same way
-  as `GO.other_UniProtKB_...` (`IEISteps*.lean`; 215 proteins, 1,140 statements, 835 papers). Their new terms and
+  process annotations (task G2.9b, 223 rows, 2 of them RNA genes since G2.13b): the same GAF and filter without the
+  immune branch, stated the same way as `GO.other_UniProtKB_...` (`IEISteps*.lean`; 217 gene products, 1,146
+  statements, 835 papers). Their new terms and
   makers are in `IEIStepTerms.lean` in the GO namespace, so each term is one constant. A step is "a GO process this
   gene acts in", not the one step the disease breaks; for the 221 it is not an immune process (ACTB: actin
   filament organisation).
@@ -217,19 +228,30 @@ regenerates offline. Sources, all pinned by sha256 in the script:
   blocks, 73 papers); 25 do not (20 rows of 19 genes with no cited Function note, and 5 RNA genes: RMRP, RNU4ATAC,
   RNU7-1, SNORA31, TERC).
   The step is "what UniProt says the protein does", free text, not a GO term.
+- **Steps for the last 25 (task G2.13b), rule 4 first.** RNA genes: GO's RNAcentral annotations (UniProt-GOA
+  `goa_human_rna.gaf.249`, 2026-11-30, pinned) give experimental processes for TERC (telomere maintenance via
+  telomerase and 2 more; IDA, IMP) and RMRP (3, IDA), stated as `GO.other_RNAcentral_...` like a miRNA in G2.3 (a
+  chemical). The GO release's own GAF has RMRP's lines but not TERC's. RNU4ATAC and SNORA31 have only automatic (IEA)
+  lines; RNU7-1 has none. Proteins: a protein with no step of the kinds above takes the human reactions Reactome
+  release 98 lists it in (`UniProt2ReactomeReactions.txt`), Reactome's own curation (TAS) only, never a reaction
+  inferred from another species (IEA), and only those citing a paper (`ReactionPMIDS.txt`): `protein participates in
+  (RO:0000056) reaction`, one evidence item (`RX`, ECO:0000304) per paper (`IEIReactome.lean`). 11 of the 19 proteins
+  have such reactions (40 reactions, 108 papers): ALPI, FANCA, FANCF, IL21R, LPIN2, PSMB10, RAG2, RHBDF2, SRP19,
+  TNFRSF9, VPS45. The other 8 (FAT4, GIMAP6, MAP1LC3B2, PAX1, SAMD9L, SASH3, SP110, ZBTB24) are in no Reactome reaction
+  with a paper. A Reactome step is "a reaction the protein takes part in", not the one the disease breaks.
 - **UniProt disease notes (task G2.13, for G2.9h):** `iei_uniprot.tsv` also holds the "Involvement in disease" notes of
   every row's proteins (491), with their MIM id and ECO:0000269 papers. For 470 of the 479 rows with an OMIM disease,
   a note names that disease and cites a paper (`iei_stated.tsv` `uniprot_disease_papers`). Of the 37 rows with a step
   but no disease (G2.9h; 42 after G2.13), 15 genes have a disease note, 14 with a paper; several name a disease that is not the IUIS
   one (APOL1: focal segmental glomerulosclerosis; PMVK: porokeratosis).
 
-**Inborn-errors share: 409 of 559 (73.2 percent)** have a step and an immune symptom, each with a paper (checked by
-the kernel, `IEI.with_paper`). Beside it: 517 rows with a step (42 without: 25 whose gene has neither an
-experimental GO process annotation nor a cited UniProt Function note, 2 unresolved symbols, 15 with no single gene);
+**Inborn-errors share: 419 of 559 (75.0 percent)** have a step and an immune symptom, each with a paper (checked by
+the kernel, `IEI.with_paper`). Beside it: 531 rows with a step (28 without: 11 whose gene has none of the step
+sources above, 2 unresolved symbols, 15 with no single gene);
 428 with a symptom (410 from HPO, 18 from
 Orphanet; 131 without: 63 with no disease, 15 with only an Orphanet disorder that has no immune annotation with a
 paper, 53 whose OMIM disease has no immune HPO annotation citing a paper). The symptom layer still caps the share.
-Before G2.13: 381 (G2.9g); before G2.9g: 379 (G2.9d), 344 (G2.9c), 314 (G2.9b), 176 (G2.9).
+Before G2.13b: 409 (G2.13); before G2.13: 381 (G2.9g); before G2.9g: 379 (G2.9d), 344 (G2.9c), 314 (G2.9b), 176 (G2.9).
 
 ## A sixth list: signals between cells
 
