@@ -534,7 +534,7 @@ Any time:
 
 ## Done (last 7 days)
 
-- 2026-12-13 pull request PRNUM (G3.8d, Opus 5.5): rheumatoid arthritis's genes and last treatments. **Genes 7 to 16 of 72
+- 2026-12-13 pull request 98 (G3.8d, Opus 5.5): rheumatoid arthritis's genes and last treatments. **Genes 7 to 16 of 72
   (9.7 to 22.2 percent), treatments 30 to 33 of 55; RA's lowest share 9.7 to 22.2 percent (genes and symptoms tie).**
   Rule 4: the 60 unjoined genes were never searched (no entity in the model). GWAS Catalog, Open Targets, DisGeNET (now
   licence-only) and ClinVar give gene to disease, not gene to step; GO annotations do. New `gene_steps.py` places 29 of
