@@ -1,0 +1,2909 @@
+{
+ "summary": {
+  "reference_claims": 30,
+  "stated_by_candidate": 30,
+  "candidate_claims": 34,
+  "candidate_faithful": 34,
+  "one_to_one_pairs": 27,
+  "same_kind": 21,
+  "same_bin": 26,
+  "sentences": 18,
+  "candidate_not_claim_records": 0,
+  "judge_cost_usd": 0.2855
+ },
+ "sentences": [
+  {
+   "page": "19.1.9",
+   "sentence": 1,
+   "source": "Barcoding is the term applied to a technology that is being developed to speed the identification of specimens of living things.",
+   "reference": [
+    {
+     "id": "kimball-19.1.9-s1-1",
+     "page": "19.1.9",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.01%3A_Eukaryotic_Life/19.1.09%3A_Barcoding",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 1,
+     "heading": "",
+     "source": "Barcoding is the term applied to a technology that is being developed to speed the identification of specimens of living things.",
+     "claim": "Barcoding is a technology being developed to speed the identification of specimens of living things.",
+     "kind": "definitional",
+     "bin": "missing_construct",
+     "missing_construct": "is_a",
+     "entities": [
+      {
+       "text": "barcoding",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "specimen",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "is_a",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1",
+     "cost_usd": 0.0830344
+    }
+   ],
+   "candidate": [
+    {
+     "id": "kimball-19.1.9-s1-1",
+     "page": "19.1.9",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.01%3A_Eukaryotic_Life/19.1.09%3A_Barcoding",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 1,
+     "heading": "",
+     "source": "Barcoding is the term applied to a technology that is being developed to speed the identification of specimens of living things.",
+     "claim": "Barcoding is a term for a technology being developed to speed identification of specimens of living things",
+     "kind": "definitional",
+     "bin": "missing_construct",
+     "missing_construct": "is_a",
+     "entities": [
+      {
+       "text": "barcoding",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "specimen",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "is_a",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1",
+     "cost_usd": 0.00609788
+    }
+   ],
+   "judge": {
+    "reference": [
+     {
+      "id": "kimball-19.1.9-s1-1",
+      "stated_by": [
+       "kimball-19.1.9-s1-1"
+      ]
+     }
+    ],
+    "candidate": [
+     {
+      "id": "kimball-19.1.9-s1-1",
+      "faithful": true,
+      "reason": "Restates the sentence: barcoding is the term for a technology being developed to speed identification of specimens."
+     }
+    ]
+   },
+   "judge_model": "claude-haiku-5-5,claude-opus-5-5",
+   "cost_usd": 0.0121624
+  },
+  {
+   "page": "19.1.9",
+   "sentence": 2,
+   "source": "So far, identification and classification of animals has progressed furthest.",
+   "reference": [
+    {
+     "id": "kimball-19.1.9-s2-1",
+     "page": "19.1.9",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.01%3A_Eukaryotic_Life/19.1.09%3A_Barcoding",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 2,
+     "heading": "",
+     "source": "So far, identification and classification of animals has progressed furthest.",
+     "claim": "Barcoding-based identification and classification has progressed furthest for animals.",
+     "kind": "other",
+     "bin": "missing_construct",
+     "missing_construct": "comparative progress",
+     "entities": [
+      {
+       "text": "barcoding",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "animal",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "progressed furthest in",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "candidate": [
+    {
+     "id": "kimball-19.1.9-s2-1",
+     "page": "19.1.9",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.01%3A_Eukaryotic_Life/19.1.09%3A_Barcoding",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 2,
+     "heading": "",
+     "source": "So far, identification and classification of animals has progressed furthest.",
+     "claim": "Identification and classification of animals has progressed furthest among barcoding targets",
+     "kind": "other",
+     "bin": "missing_construct",
+     "missing_construct": "comparison",
+     "entities": [
+      {
+       "text": "animal",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "barcoding",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "progressed furthest",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "judge": {
+    "reference": [
+     {
+      "id": "kimball-19.1.9-s2-1",
+      "stated_by": [
+       "kimball-19.1.9-s2-1"
+      ]
+     }
+    ],
+    "candidate": [
+     {
+      "id": "kimball-19.1.9-s2-1",
+      "faithful": true,
+      "reason": "The sentence, read in its barcoding context, says that animal identification and classification has progressed furthest so far."
+     }
+    ]
+   },
+   "judge_model": "claude-haiku-5-5,claude-opus-5-5",
+   "cost_usd": 0.012423200000000002
+  },
+  {
+   "page": "19.1.9",
+   "sentence": 3,
+   "source": "Although each individual in most species has a unique genome sequence, the differences between individuals of one species are much smaller than the differences between individuals of different species.",
+   "reference": [
+    {
+     "id": "kimball-19.1.9-s3-1",
+     "page": "19.1.9",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.01%3A_Eukaryotic_Life/19.1.09%3A_Barcoding",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 3,
+     "heading": "",
+     "source": "Although each individual in most species has a unique genome sequence, the differences between individuals of one species are much smaller than the differences between individuals of different species.",
+     "claim": "Each individual in most species has a unique genome sequence.",
+     "kind": "structural",
+     "bin": "missing_construct",
+     "missing_construct": "has_property",
+     "entities": [
+      {
+       "text": "individual",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "genome sequence",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "has unique",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-19.1.9-s3-2",
+     "page": "19.1.9",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.01%3A_Eukaryotic_Life/19.1.09%3A_Barcoding",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 3,
+     "heading": "",
+     "source": "Although each individual in most species has a unique genome sequence, the differences between individuals of one species are much smaller than the differences between individuals of different species.",
+     "claim": "Genome sequence differences between individuals of one species are much smaller than differences between individuals of different species.",
+     "kind": "quantitative",
+     "bin": "missing_construct",
+     "missing_construct": "comparison",
+     "entities": [
+      {
+       "text": "genome sequence",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "species",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "smaller than",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "candidate": [
+    {
+     "id": "kimball-19.1.9-s3-1",
+     "page": "19.1.9",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.01%3A_Eukaryotic_Life/19.1.09%3A_Barcoding",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 3,
+     "heading": "",
+     "source": "Although each individual in most species has a unique genome sequence, the differences between individuals of one species are much smaller than the differences between individuals of different species.",
+     "claim": "Individuals of most species have a unique genome sequence",
+     "kind": "structural",
+     "bin": "missing_construct",
+     "missing_construct": "quantifier",
+     "entities": [
+      {
+       "text": "genome sequence",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "species",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "has unique",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-19.1.9-s3-2",
+     "page": "19.1.9",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.01%3A_Eukaryotic_Life/19.1.09%3A_Barcoding",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 3,
+     "heading": "",
+     "source": "Although each individual in most species has a unique genome sequence, the differences between individuals of one species are much smaller than the differences between individuals of different species.",
+     "claim": "Genome sequence differences between individuals of one species are much smaller than differences between individuals of different species",
+     "kind": "quantitative",
+     "bin": "missing_construct",
+     "missing_construct": "comparison",
+     "entities": [
+      {
+       "text": "genome sequence",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "species",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "smaller than",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "judge": {
+    "reference": [
+     {
+      "id": "kimball-19.1.9-s3-1",
+      "stated_by": [
+       "kimball-19.1.9-s3-1"
+      ]
+     },
+     {
+      "id": "kimball-19.1.9-s3-2",
+      "stated_by": [
+       "kimball-19.1.9-s3-2"
+      ]
+     }
+    ],
+    "candidate": [
+     {
+      "id": "kimball-19.1.9-s3-1",
+      "faithful": true,
+      "reason": "Matches what the sentence says: each individual in most species has a unique genome sequence."
+     },
+     {
+      "id": "kimball-19.1.9-s3-2",
+      "faithful": true,
+      "reason": "Matches the sentence's comparison of differences within one species and between different species."
+     }
+    ]
+   },
+   "judge_model": "claude-haiku-5-5,claude-opus-5-5",
+   "cost_usd": 0.0153387
+  },
+  {
+   "page": "19.1.9",
+   "sentence": 4,
+   "source": "Thus determining the genome sequence of a specimen should enable it to be positively classified if the sequences of other members of its species are already in a database.",
+   "reference": [
+    {
+     "id": "kimball-19.1.9-s4-1",
+     "page": "19.1.9",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.01%3A_Eukaryotic_Life/19.1.09%3A_Barcoding",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 4,
+     "heading": "",
+     "source": "Thus determining the genome sequence of a specimen should enable it to be positively classified if the sequences of other members of its species are already in a database.",
+     "claim": "Determining the genome sequence of a specimen should enable it to be positively classified if sequences of other members of its species are already in a database.",
+     "kind": "procedural",
+     "bin": "missing_construct",
+     "missing_construct": "conditional enablement",
+     "entities": [
+      {
+       "text": "genome sequence",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "specimen",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "database",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "enables classification",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "candidate": [
+    {
+     "id": "kimball-19.1.9-s4-1",
+     "page": "19.1.9",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.01%3A_Eukaryotic_Life/19.1.09%3A_Barcoding",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 4,
+     "heading": "",
+     "source": "Thus determining the genome sequence of a specimen should enable it to be positively classified if the sequences of other members of its species are already in a database.",
+     "claim": "Determining a specimen's genome sequence should allow positive classification if other members' sequences of its species are in a database",
+     "kind": "procedural",
+     "bin": "missing_construct",
+     "missing_construct": "conditional",
+     "entities": [
+      {
+       "text": "genome sequence",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "specimen",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "database",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "enables classification",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "judge": {
+    "reference": [
+     {
+      "id": "kimball-19.1.9-s4-1",
+      "stated_by": [
+       "kimball-19.1.9-s4-1"
+      ]
+     }
+    ],
+    "candidate": [
+     {
+      "id": "kimball-19.1.9-s4-1",
+      "faithful": true,
+      "reason": "Rewords the sentence and keeps the same meaning and the same hedge (\"should\")."
+     }
+    ]
+   },
+   "judge_model": "claude-haiku-5-5,claude-opus-5-5",
+   "cost_usd": 0.0130205
+  },
+  {
+   "page": "19.1.9",
+   "sentence": 5,
+   "source": "However, sequencing entire genomes of animals is an enormous undertaking.",
+   "reference": [
+    {
+     "id": "kimball-19.1.9-s5-1",
+     "page": "19.1.9",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.01%3A_Eukaryotic_Life/19.1.09%3A_Barcoding",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 5,
+     "heading": "",
+     "source": "However, sequencing entire genomes of animals is an enormous undertaking.",
+     "claim": "Sequencing entire genomes of animals is an enormous undertaking.",
+     "kind": "other",
+     "bin": "missing_construct",
+     "missing_construct": "feasibility",
+     "entities": [
+      {
+       "text": "genome",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "animal",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": null,
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "candidate": [
+    {
+     "id": "kimball-19.1.9-s5-1",
+     "page": "19.1.9",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.01%3A_Eukaryotic_Life/19.1.09%3A_Barcoding",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 5,
+     "heading": "",
+     "source": "However, sequencing entire genomes of animals is an enormous undertaking.",
+     "claim": "Sequencing entire animal genomes is an enormous undertaking",
+     "kind": "other",
+     "bin": "missing_construct",
+     "missing_construct": "assessment",
+     "entities": [
+      {
+       "text": "animal genome",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "is an undertaking",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "judge": {
+    "reference": [
+     {
+      "id": "kimball-19.1.9-s5-1",
+      "stated_by": [
+       "kimball-19.1.9-s5-1"
+      ]
+     }
+    ],
+    "candidate": [
+     {
+      "id": "kimball-19.1.9-s5-1",
+      "faithful": true,
+      "reason": "Rewords the sentence and keeps its meaning."
+     }
+    ]
+   },
+   "judge_model": "claude-haiku-5-5,claude-opus-5-5",
+   "cost_usd": 0.0125495
+  },
+  {
+   "page": "19.1.9",
+   "sentence": 6,
+   "source": "(Most mammals have some 3 billion base pairs of DNA.)",
+   "reference": [
+    {
+     "id": "kimball-19.1.9-s6-1",
+     "page": "19.1.9",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.01%3A_Eukaryotic_Life/19.1.09%3A_Barcoding",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 6,
+     "heading": "",
+     "source": "(Most mammals have some 3 billion base pairs of DNA.)",
+     "claim": "Most mammals have some 3 billion base pairs of DNA.",
+     "kind": "quantitative",
+     "bin": "missing_construct",
+     "missing_construct": "quantity",
+     "entities": [
+      {
+       "text": "mammal",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "DNA",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "base pair",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "has size",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "candidate": [
+    {
+     "id": "kimball-19.1.9-s6-1",
+     "page": "19.1.9",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.01%3A_Eukaryotic_Life/19.1.09%3A_Barcoding",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 6,
+     "heading": "",
+     "source": "(Most mammals have some 3 billion base pairs of DNA.)",
+     "claim": "Most mammals have some 3 billion base pairs of DNA",
+     "kind": "quantitative",
+     "bin": "missing_construct",
+     "missing_construct": "quantity",
+     "entities": [
+      {
+       "text": "mammal",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "DNA",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "has",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "judge": {
+    "reference": [
+     {
+      "id": "kimball-19.1.9-s6-1",
+      "stated_by": [
+       "kimball-19.1.9-s6-1"
+      ]
+     }
+    ],
+    "candidate": [
+     {
+      "id": "kimball-19.1.9-s6-1",
+      "faithful": true,
+      "reason": "Matches the sentence word for word."
+     }
+    ]
+   },
+   "judge_model": "claude-haiku-5-5,claude-opus-5-5",
+   "cost_usd": 0.012195000000000001
+  },
+  {
+   "page": "19.1.9",
+   "sentence": 7,
+   "source": "A more practical approach is to settle on the sequence of a single gene that is found in all animal life.",
+   "reference": [
+    {
+     "id": "kimball-19.1.9-s7-1",
+     "page": "19.1.9",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.01%3A_Eukaryotic_Life/19.1.09%3A_Barcoding",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 7,
+     "heading": "",
+     "source": "A more practical approach is to settle on the sequence of a single gene that is found in all animal life.",
+     "claim": "A more practical barcoding approach is to use the sequence of a single gene found in all animal life.",
+     "kind": "procedural",
+     "bin": "missing_construct",
+     "missing_construct": "method choice",
+     "entities": [
+      {
+       "text": "gene",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "animal",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": null,
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "candidate": [
+    {
+     "id": "kimball-19.1.9-s7-1",
+     "page": "19.1.9",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.01%3A_Eukaryotic_Life/19.1.09%3A_Barcoding",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 7,
+     "heading": "",
+     "source": "A more practical approach is to settle on the sequence of a single gene that is found in all animal life.",
+     "claim": "Sequencing a single gene found in all animal life is a more practical approach than sequencing whole genomes",
+     "kind": "other",
+     "bin": "missing_construct",
+     "missing_construct": "comparison",
+     "entities": [
+      {
+       "text": "gene",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "animal",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "more practical than",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "judge": {
+    "reference": [
+     {
+      "id": "kimball-19.1.9-s7-1",
+      "stated_by": [
+       "kimball-19.1.9-s7-1"
+      ]
+     }
+    ],
+    "candidate": [
+     {
+      "id": "kimball-19.1.9-s7-1",
+      "faithful": true,
+      "reason": "The sentence says a single gene found in all animal life is the more practical approach. The comparison to sequencing whole genomes comes from the sentences before it."
+     }
+    ]
+   },
+   "judge_model": "claude-haiku-5-5,claude-opus-5-5",
+   "cost_usd": 0.0185616
+  },
+  {
+   "page": "19.1.9",
+   "sentence": 8,
+   "source": "The one that has been chosen for animals is the gene, COI, encoding the largest subunit of cytochrome c oxidase.",
+   "reference": [
+    {
+     "id": "kimball-19.1.9-s8-1",
+     "page": "19.1.9",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.01%3A_Eukaryotic_Life/19.1.09%3A_Barcoding",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 8,
+     "heading": "",
+     "source": "The one that has been chosen for animals is the gene, COI, encoding the largest subunit of cytochrome c oxidase.",
+     "claim": "The gene chosen for barcoding animals is COI.",
+     "kind": "procedural",
+     "bin": "missing_construct",
+     "missing_construct": "method choice",
+     "entities": [
+      {
+       "text": "COI",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "animal",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "used as barcode",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-19.1.9-s8-2",
+     "page": "19.1.9",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.01%3A_Eukaryotic_Life/19.1.09%3A_Barcoding",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 8,
+     "heading": "",
+     "source": "The one that has been chosen for animals is the gene, COI, encoding the largest subunit of cytochrome c oxidase.",
+     "claim": "COI encodes the largest subunit of cytochrome c oxidase.",
+     "kind": "structural",
+     "bin": "missing_construct",
+     "missing_construct": "encodes",
+     "entities": [
+      {
+       "text": "COI",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "cytochrome c oxidase",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "encodes",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "candidate": [
+    {
+     "id": "kimball-19.1.9-s8-1",
+     "page": "19.1.9",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.01%3A_Eukaryotic_Life/19.1.09%3A_Barcoding",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 8,
+     "heading": "",
+     "source": "The one that has been chosen for animals is the gene, COI, encoding the largest subunit of cytochrome c oxidase.",
+     "claim": "COI is the gene chosen as the barcode for animals",
+     "kind": "other",
+     "bin": "missing_construct",
+     "missing_construct": "designation",
+     "entities": [
+      {
+       "text": "COI",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "animal",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "chosen for",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-19.1.9-s8-2",
+     "page": "19.1.9",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.01%3A_Eukaryotic_Life/19.1.09%3A_Barcoding",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 8,
+     "heading": "",
+     "source": "The one that has been chosen for animals is the gene, COI, encoding the largest subunit of cytochrome c oxidase.",
+     "claim": "COI encodes the largest subunit of cytochrome c oxidase",
+     "kind": "definitional",
+     "bin": "missing_construct",
+     "missing_construct": "encodes",
+     "entities": [
+      {
+       "text": "COI",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "cytochrome c oxidase",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "encodes",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "judge": {
+    "reference": [
+     {
+      "id": "kimball-19.1.9-s8-1",
+      "stated_by": [
+       "kimball-19.1.9-s8-1"
+      ]
+     },
+     {
+      "id": "kimball-19.1.9-s8-2",
+      "stated_by": [
+       "kimball-19.1.9-s8-2"
+      ]
+     }
+    ],
+    "candidate": [
+     {
+      "id": "kimball-19.1.9-s8-1",
+      "faithful": true,
+      "reason": "The sentence says COI is the gene chosen for animals. Calling it a barcode fits the context about using a single gene's sequence."
+     },
+     {
+      "id": "kimball-19.1.9-s8-2",
+      "faithful": true,
+      "reason": "The sentence states this directly."
+     }
+    ]
+   },
+   "judge_model": "claude-haiku-5-5,claude-opus-5-5",
+   "cost_usd": 0.016166200000000002
+  },
+  {
+   "page": "19.1.9",
+   "sentence": 9,
+   "source": "It is a mitochondrial gene and thus each cell has hundreds-to-thousands of copies of it as opposed to only two copies of each of its nuclear genes.",
+   "reference": [
+    {
+     "id": "kimball-19.1.9-s9-1",
+     "page": "19.1.9",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.01%3A_Eukaryotic_Life/19.1.09%3A_Barcoding",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 9,
+     "heading": "Advantages",
+     "source": "It is a mitochondrial gene and thus each cell has hundreds-to-thousands of copies of it as opposed to only two copies of each of its nuclear genes.",
+     "claim": "COI is a mitochondrial gene.",
+     "kind": "structural",
+     "bin": "missing_construct",
+     "missing_construct": "located_in",
+     "entities": [
+      {
+       "text": "COI",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "mitochondrion",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "located_in",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-19.1.9-s9-2",
+     "page": "19.1.9",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.01%3A_Eukaryotic_Life/19.1.09%3A_Barcoding",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 9,
+     "heading": "Advantages",
+     "source": "It is a mitochondrial gene and thus each cell has hundreds-to-thousands of copies of it as opposed to only two copies of each of its nuclear genes.",
+     "claim": "Each cell has hundreds-to-thousands of copies of COI.",
+     "kind": "quantitative",
+     "bin": "missing_construct",
+     "missing_construct": "copy number",
+     "entities": [
+      {
+       "text": "COI",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "cell",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "copy number",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-19.1.9-s9-3",
+     "page": "19.1.9",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.01%3A_Eukaryotic_Life/19.1.09%3A_Barcoding",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 9,
+     "heading": "Advantages",
+     "source": "It is a mitochondrial gene and thus each cell has hundreds-to-thousands of copies of it as opposed to only two copies of each of its nuclear genes.",
+     "claim": "Each cell has only two copies of each of its nuclear genes.",
+     "kind": "quantitative",
+     "bin": "missing_construct",
+     "missing_construct": "copy number",
+     "entities": [
+      {
+       "text": "nuclear gene",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "cell",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "copy number",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "candidate": [
+    {
+     "id": "kimball-19.1.9-s9-1",
+     "page": "19.1.9",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.01%3A_Eukaryotic_Life/19.1.09%3A_Barcoding",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 9,
+     "heading": "Advantages",
+     "source": "It is a mitochondrial gene and thus each cell has hundreds-to-thousands of copies of it as opposed to only two copies of each of its nuclear genes.",
+     "claim": "COI is a mitochondrial gene",
+     "kind": "structural",
+     "bin": "missing_construct",
+     "missing_construct": "located_in",
+     "entities": [
+      {
+       "text": "COI",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "mitochondrion",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "located_in",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-19.1.9-s9-2",
+     "page": "19.1.9",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.01%3A_Eukaryotic_Life/19.1.09%3A_Barcoding",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 9,
+     "heading": "Advantages",
+     "source": "It is a mitochondrial gene and thus each cell has hundreds-to-thousands of copies of it as opposed to only two copies of each of its nuclear genes.",
+     "claim": "Each cell has hundreds to thousands of COI copies, versus two copies of each nuclear gene",
+     "kind": "quantitative",
+     "bin": "missing_construct",
+     "missing_construct": "ratio",
+     "entities": [
+      {
+       "text": "COI",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "cell",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "nuclear gene",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "copy number",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "judge": {
+    "reference": [
+     {
+      "id": "kimball-19.1.9-s9-1",
+      "stated_by": [
+       "kimball-19.1.9-s9-1"
+      ]
+     },
+     {
+      "id": "kimball-19.1.9-s9-2",
+      "stated_by": [
+       "kimball-19.1.9-s9-2"
+      ]
+     },
+     {
+      "id": "kimball-19.1.9-s9-3",
+      "stated_by": [
+       "kimball-19.1.9-s9-2"
+      ]
+     }
+    ],
+    "candidate": [
+     {
+      "id": "kimball-19.1.9-s9-1",
+      "faithful": true,
+      "reason": "The sentence says this directly (\"It\" refers to COI)."
+     },
+     {
+      "id": "kimball-19.1.9-s9-2",
+      "faithful": true,
+      "reason": "It correctly states the copy-number contrast given in the sentence."
+     }
+    ]
+   },
+   "judge_model": "claude-haiku-5-5,claude-opus-5-5",
+   "cost_usd": 0.0156764
+  },
+  {
+   "page": "19.1.9",
+   "sentence": 10,
+   "source": "It has no introns (in animals).; Thanks to the redundancy of the genetic code, it can mutate quite freely, especially in the third position of its codons.; Furthermore mitochondrial gene sequences vary more between related species than their nuclear genes do.",
+   "reference": [
+    {
+     "id": "kimball-19.1.9-s10-1",
+     "page": "19.1.9",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.01%3A_Eukaryotic_Life/19.1.09%3A_Barcoding",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 10,
+     "heading": "Advantages",
+     "source": "It has no introns (in animals).; Thanks to the redundancy of the genetic code, it can mutate quite freely, especially in the third position of its codons.; Furthermore mitochondrial gene sequences vary more between related species than their nuclear genes do.",
+     "claim": "COI has no introns in animals.",
+     "kind": "structural",
+     "bin": "missing_construct",
+     "missing_construct": "lacks part",
+     "entities": [
+      {
+       "text": "COI",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "intron",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "animal",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "lacks",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-19.1.9-s10-2",
+     "page": "19.1.9",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.01%3A_Eukaryotic_Life/19.1.09%3A_Barcoding",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 10,
+     "heading": "Advantages",
+     "source": "It has no introns (in animals).; Thanks to the redundancy of the genetic code, it can mutate quite freely, especially in the third position of its codons.; Furthermore mitochondrial gene sequences vary more between related species than their nuclear genes do.",
+     "claim": "Due to redundancy of the genetic code, COI can mutate quite freely, especially in the third codon position.",
+     "kind": "other",
+     "bin": "missing_construct",
+     "missing_construct": "enabling cause",
+     "entities": [
+      {
+       "text": "COI",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "genetic code",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "codon",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "permits mutation",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-19.1.9-s10-3",
+     "page": "19.1.9",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.01%3A_Eukaryotic_Life/19.1.09%3A_Barcoding",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 10,
+     "heading": "Advantages",
+     "source": "It has no introns (in animals).; Thanks to the redundancy of the genetic code, it can mutate quite freely, especially in the third position of its codons.; Furthermore mitochondrial gene sequences vary more between related species than their nuclear genes do.",
+     "claim": "Mitochondrial gene sequences vary more between related species than nuclear genes do.",
+     "kind": "quantitative",
+     "bin": "missing_construct",
+     "missing_construct": "comparison",
+     "entities": [
+      {
+       "text": "mitochondrial gene",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "nuclear gene",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "species",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "vary more than",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "candidate": [
+    {
+     "id": "kimball-19.1.9-s10-1",
+     "page": "19.1.9",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.01%3A_Eukaryotic_Life/19.1.09%3A_Barcoding",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 10,
+     "heading": "Advantages",
+     "source": "It has no introns (in animals).; Thanks to the redundancy of the genetic code, it can mutate quite freely, especially in the third position of its codons.; Furthermore mitochondrial gene sequences vary more between related species than their nuclear genes do.",
+     "claim": "COI has no introns in animals",
+     "kind": "structural",
+     "bin": "missing_construct",
+     "missing_construct": "has_part",
+     "entities": [
+      {
+       "text": "COI",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "intron",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "animal",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "lacks",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-19.1.9-s10-2",
+     "page": "19.1.9",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.01%3A_Eukaryotic_Life/19.1.09%3A_Barcoding",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 10,
+     "heading": "Advantages",
+     "source": "It has no introns (in animals).; Thanks to the redundancy of the genetic code, it can mutate quite freely, especially in the third position of its codons.; Furthermore mitochondrial gene sequences vary more between related species than their nuclear genes do.",
+     "claim": "Redundancy of the genetic code lets COI mutate quite freely, especially at the third codon position",
+     "kind": "effect",
+     "bin": "missing_construct",
+     "missing_construct": "causal relation",
+     "entities": [
+      {
+       "text": "genetic code",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "COI",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "codon",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "enables mutation",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-19.1.9-s10-3",
+     "page": "19.1.9",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.01%3A_Eukaryotic_Life/19.1.09%3A_Barcoding",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 10,
+     "heading": "Advantages",
+     "source": "It has no introns (in animals).; Thanks to the redundancy of the genetic code, it can mutate quite freely, especially in the third position of its codons.; Furthermore mitochondrial gene sequences vary more between related species than their nuclear genes do.",
+     "claim": "Mitochondrial gene sequences vary more between related species than nuclear genes do",
+     "kind": "quantitative",
+     "bin": "with_context",
+     "missing_construct": null,
+     "entities": [
+      {
+       "text": "mitochondrial gene",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "nuclear gene",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "related species",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "varies more than",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "judge": {
+    "reference": [
+     {
+      "id": "kimball-19.1.9-s10-1",
+      "stated_by": [
+       "kimball-19.1.9-s10-1"
+      ]
+     },
+     {
+      "id": "kimball-19.1.9-s10-2",
+      "stated_by": [
+       "kimball-19.1.9-s10-2"
+      ]
+     },
+     {
+      "id": "kimball-19.1.9-s10-3",
+      "stated_by": [
+       "kimball-19.1.9-s10-3"
+      ]
+     }
+    ],
+    "candidate": [
+     {
+      "id": "kimball-19.1.9-s10-1",
+      "faithful": true,
+      "reason": "The sentence says this directly."
+     },
+     {
+      "id": "kimball-19.1.9-s10-2",
+      "faithful": true,
+      "reason": "This is a close paraphrase of the sentence."
+     },
+     {
+      "id": "kimball-19.1.9-s10-3",
+      "faithful": true,
+      "reason": "The sentence says this directly."
+     }
+    ]
+   },
+   "judge_model": "claude-haiku-5-5,claude-opus-5-5",
+   "cost_usd": 0.0173456
+  },
+  {
+   "page": "19.1.9",
+   "sentence": 11,
+   "source": "For example, while the sequence differences between the nuclear genes of humans and chimpanzee is only about 1%, the difference between their mitochondrial gene sequences is some 9%.; Within a species, however, there is little variation from specimen to specimen in their mitochondrial gene sequences.",
+   "reference": [
+    {
+     "id": "kimball-19.1.9-s11-1",
+     "page": "19.1.9",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.01%3A_Eukaryotic_Life/19.1.09%3A_Barcoding",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 11,
+     "heading": "Advantages",
+     "source": "For example, while the sequence differences between the nuclear genes of humans and chimpanzee is only about 1%, the difference between their mitochondrial gene sequences is some 9%.; Within a species, however, there is little variation from specimen to specimen in their mitochondrial gene sequences.",
+     "claim": "Nuclear gene sequences of humans and chimpanzees differ by about 1%.",
+     "kind": "quantitative",
+     "bin": "missing_construct",
+     "missing_construct": "percentage",
+     "entities": [
+      {
+       "text": "nuclear gene",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "Homo sapiens",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "chimpanzee",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "differ by",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-19.1.9-s11-2",
+     "page": "19.1.9",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.01%3A_Eukaryotic_Life/19.1.09%3A_Barcoding",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 11,
+     "heading": "Advantages",
+     "source": "For example, while the sequence differences between the nuclear genes of humans and chimpanzee is only about 1%, the difference between their mitochondrial gene sequences is some 9%.; Within a species, however, there is little variation from specimen to specimen in their mitochondrial gene sequences.",
+     "claim": "Mitochondrial gene sequences of humans and chimpanzees differ by some 9%.",
+     "kind": "quantitative",
+     "bin": "missing_construct",
+     "missing_construct": "percentage",
+     "entities": [
+      {
+       "text": "mitochondrial gene",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "Homo sapiens",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "chimpanzee",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "differ by",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-19.1.9-s11-3",
+     "page": "19.1.9",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.01%3A_Eukaryotic_Life/19.1.09%3A_Barcoding",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 11,
+     "heading": "Advantages",
+     "source": "For example, while the sequence differences between the nuclear genes of humans and chimpanzee is only about 1%, the difference between their mitochondrial gene sequences is some 9%.; Within a species, however, there is little variation from specimen to specimen in their mitochondrial gene sequences.",
+     "claim": "Within a species there is little variation from specimen to specimen in mitochondrial gene sequences.",
+     "kind": "quantitative",
+     "bin": "missing_construct",
+     "missing_construct": "variation level",
+     "entities": [
+      {
+       "text": "mitochondrial gene",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "species",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "varies little",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "candidate": [
+    {
+     "id": "kimball-19.1.9-s11-1",
+     "page": "19.1.9",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.01%3A_Eukaryotic_Life/19.1.09%3A_Barcoding",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 11,
+     "heading": "Advantages",
+     "source": "For example, while the sequence differences between the nuclear genes of humans and chimpanzee is only about 1%, the difference between their mitochondrial gene sequences is some 9%.; Within a species, however, there is little variation from specimen to specimen in their mitochondrial gene sequences.",
+     "claim": "Human and chimpanzee nuclear gene sequences differ by about 1%",
+     "kind": "quantitative",
+     "bin": "missing_construct",
+     "missing_construct": "quantity",
+     "entities": [
+      {
+       "text": "Homo sapiens",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "Pan troglodytes",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "nuclear gene",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "differs by",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-19.1.9-s11-2",
+     "page": "19.1.9",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.01%3A_Eukaryotic_Life/19.1.09%3A_Barcoding",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 11,
+     "heading": "Advantages",
+     "source": "For example, while the sequence differences between the nuclear genes of humans and chimpanzee is only about 1%, the difference between their mitochondrial gene sequences is some 9%.; Within a species, however, there is little variation from specimen to specimen in their mitochondrial gene sequences.",
+     "claim": "Human and chimpanzee mitochondrial gene sequences differ by some 9%",
+     "kind": "quantitative",
+     "bin": "missing_construct",
+     "missing_construct": "quantity",
+     "entities": [
+      {
+       "text": "Homo sapiens",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "Pan troglodytes",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "mitochondrial gene",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "differs by",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-19.1.9-s11-3",
+     "page": "19.1.9",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.01%3A_Eukaryotic_Life/19.1.09%3A_Barcoding",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 11,
+     "heading": "Advantages",
+     "source": "For example, while the sequence differences between the nuclear genes of humans and chimpanzee is only about 1%, the difference between their mitochondrial gene sequences is some 9%.; Within a species, however, there is little variation from specimen to specimen in their mitochondrial gene sequences.",
+     "claim": "Within a species, mitochondrial gene sequences vary little from specimen to specimen",
+     "kind": "other",
+     "bin": "missing_construct",
+     "missing_construct": "comparison",
+     "entities": [
+      {
+       "text": "mitochondrial gene sequence",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "specimen",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "species",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "varies little",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "judge": {
+    "reference": [
+     {
+      "id": "kimball-19.1.9-s11-1",
+      "stated_by": [
+       "kimball-19.1.9-s11-1"
+      ]
+     },
+     {
+      "id": "kimball-19.1.9-s11-2",
+      "stated_by": [
+       "kimball-19.1.9-s11-2"
+      ]
+     },
+     {
+      "id": "kimball-19.1.9-s11-3",
+      "stated_by": [
+       "kimball-19.1.9-s11-3"
+      ]
+     }
+    ],
+    "candidate": [
+     {
+      "id": "kimball-19.1.9-s11-1",
+      "faithful": true,
+      "reason": "The sentence says this directly."
+     },
+     {
+      "id": "kimball-19.1.9-s11-2",
+      "faithful": true,
+      "reason": "The sentence says this directly."
+     },
+     {
+      "id": "kimball-19.1.9-s11-3",
+      "faithful": true,
+      "reason": "This rewords the second sentence."
+     }
+    ]
+   },
+   "judge_model": "claude-haiku-5-5,claude-opus-5-5",
+   "cost_usd": 0.0182573
+  },
+  {
+   "page": "19.1.9",
+   "sentence": 12,
+   "source": "A fragment from the 5' end of COI (~648 base pairs) is isolated (the entire gene has ~1500 base pairs).",
+   "reference": [
+    {
+     "id": "kimball-19.1.9-s12-1",
+     "page": "19.1.9",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.01%3A_Eukaryotic_Life/19.1.09%3A_Barcoding",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 12,
+     "heading": "Procedure",
+     "source": "A fragment from the 5' end of COI (~648 base pairs) is isolated (the entire gene has ~1500 base pairs).",
+     "claim": "In barcoding, a fragment of about 648 base pairs from the 5' end of COI is isolated.",
+     "kind": "procedural",
+     "bin": "missing_construct",
+     "missing_construct": "sequence step",
+     "entities": [
+      {
+       "text": "COI",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "isolated",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-19.1.9-s12-2",
+     "page": "19.1.9",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.01%3A_Eukaryotic_Life/19.1.09%3A_Barcoding",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 12,
+     "heading": "Procedure",
+     "source": "A fragment from the 5' end of COI (~648 base pairs) is isolated (the entire gene has ~1500 base pairs).",
+     "claim": "The entire COI gene has about 1500 base pairs.",
+     "kind": "quantitative",
+     "bin": "missing_construct",
+     "missing_construct": "length",
+     "entities": [
+      {
+       "text": "COI",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "has length",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "candidate": [
+    {
+     "id": "kimball-19.1.9-s12-1",
+     "page": "19.1.9",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.01%3A_Eukaryotic_Life/19.1.09%3A_Barcoding",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 12,
+     "heading": "Procedure",
+     "source": "A fragment from the 5' end of COI (~648 base pairs) is isolated (the entire gene has ~1500 base pairs).",
+     "claim": "A fragment of about 648 base pairs from the 5' end of COI is isolated",
+     "kind": "procedural",
+     "bin": "missing_construct",
+     "missing_construct": "procedure",
+     "entities": [
+      {
+       "text": "COI",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "isolated from",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-19.1.9-s12-2",
+     "page": "19.1.9",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.01%3A_Eukaryotic_Life/19.1.09%3A_Barcoding",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 12,
+     "heading": "Procedure",
+     "source": "A fragment from the 5' end of COI (~648 base pairs) is isolated (the entire gene has ~1500 base pairs).",
+     "claim": "The COI gene has about 1500 base pairs",
+     "kind": "quantitative",
+     "bin": "missing_construct",
+     "missing_construct": "quantity",
+     "entities": [
+      {
+       "text": "COI",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "has length",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "judge": {
+    "reference": [
+     {
+      "id": "kimball-19.1.9-s12-1",
+      "stated_by": [
+       "kimball-19.1.9-s12-1"
+      ]
+     },
+     {
+      "id": "kimball-19.1.9-s12-2",
+      "stated_by": [
+       "kimball-19.1.9-s12-2"
+      ]
+     }
+    ],
+    "candidate": [
+     {
+      "id": "kimball-19.1.9-s12-1",
+      "faithful": true,
+      "reason": "Matches the sentence: a fragment of about 648 bp from the 5' end of COI is isolated."
+     },
+     {
+      "id": "kimball-19.1.9-s12-2",
+      "faithful": true,
+      "reason": "The sentence says the entire gene has about 1500 bp."
+     }
+    ]
+   },
+   "judge_model": "claude-haiku-5-5,claude-opus-5-5",
+   "cost_usd": 0.0189061
+  },
+  {
+   "page": "19.1.9",
+   "sentence": 13,
+   "source": "The fragment is amplified by PCR using readily-available primers.",
+   "reference": [
+    {
+     "id": "kimball-19.1.9-s13-1",
+     "page": "19.1.9",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.01%3A_Eukaryotic_Life/19.1.09%3A_Barcoding",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 13,
+     "heading": "Procedure",
+     "source": "The fragment is amplified by PCR using readily-available primers.",
+     "claim": "The COI fragment is amplified by PCR using readily-available primers.",
+     "kind": "procedural",
+     "bin": "missing_construct",
+     "missing_construct": "sequence step",
+     "entities": [
+      {
+       "text": "COI",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "PCR",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "primer",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "amplified by",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "candidate": [
+    {
+     "id": "kimball-19.1.9-s13-1",
+     "page": "19.1.9",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.01%3A_Eukaryotic_Life/19.1.09%3A_Barcoding",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 13,
+     "heading": "Procedure",
+     "source": "The fragment is amplified by PCR using readily-available primers.",
+     "claim": "The COI fragment is amplified by PCR using readily available primers",
+     "kind": "procedural",
+     "bin": "missing_construct",
+     "missing_construct": "sequence",
+     "entities": [
+      {
+       "text": "COI fragment",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "PCR",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "primer",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "amplified by",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "judge": {
+    "reference": [
+     {
+      "id": "kimball-19.1.9-s13-1",
+      "stated_by": [
+       "kimball-19.1.9-s13-1"
+      ]
+     }
+    ],
+    "candidate": [
+     {
+      "id": "kimball-19.1.9-s13-1",
+      "faithful": true,
+      "reason": "The sentence says the fragment, which the sentence before identifies as the COI fragment, is amplified by PCR using readily-available primers."
+     }
+    ]
+   },
+   "judge_model": "claude-haiku-5-5,claude-opus-5-5",
+   "cost_usd": 0.0126415
+  },
+  {
+   "page": "19.1.9",
+   "sentence": 14,
+   "source": "The sequence is determined and compared with those already in a database.",
+   "reference": [
+    {
+     "id": "kimball-19.1.9-s14-1",
+     "page": "19.1.9",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.01%3A_Eukaryotic_Life/19.1.09%3A_Barcoding",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 14,
+     "heading": "Procedure",
+     "source": "The sequence is determined and compared with those already in a database.",
+     "claim": "The COI fragment sequence is determined and compared with sequences already in a database.",
+     "kind": "procedural",
+     "bin": "missing_construct",
+     "missing_construct": "sequence step",
+     "entities": [
+      {
+       "text": "COI",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "database",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "compared with",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "candidate": [
+    {
+     "id": "kimball-19.1.9-s14-1",
+     "page": "19.1.9",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.01%3A_Eukaryotic_Life/19.1.09%3A_Barcoding",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 14,
+     "heading": "Procedure",
+     "source": "The sequence is determined and compared with those already in a database.",
+     "claim": "The COI fragment sequence is determined and compared with sequences in a database",
+     "kind": "procedural",
+     "bin": "missing_construct",
+     "missing_construct": "sequence",
+     "entities": [
+      {
+       "text": "COI fragment",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "database",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "compared with",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "judge": {
+    "reference": [
+     {
+      "id": "kimball-19.1.9-s14-1",
+      "stated_by": [
+       "kimball-19.1.9-s14-1"
+      ]
+     }
+    ],
+    "candidate": [
+     {
+      "id": "kimball-19.1.9-s14-1",
+      "faithful": true,
+      "reason": "Matches the sentence: the sequence of the COI fragment (named in the earlier sentences) is determined and compared with sequences in a database."
+     }
+    ]
+   },
+   "judge_model": "claude-haiku-5-5,claude-opus-5-5",
+   "cost_usd": 0.014395599999999998
+  },
+  {
+   "page": "19.1.9",
+   "sentence": 15,
+   "source": "Barcoding analysis of several hundred different birds has shown that barcode results usually reflect the species identification based on more conventional criteria.",
+   "reference": [
+    {
+     "id": "kimball-19.1.9-s15-1",
+     "page": "19.1.9",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.01%3A_Eukaryotic_Life/19.1.09%3A_Barcoding",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 15,
+     "heading": "Early Results",
+     "source": "Barcoding analysis of several hundred different birds has shown that barcode results usually reflect the species identification based on more conventional criteria.",
+     "claim": "Barcoding of several hundred bird species usually reflects species identification based on conventional criteria.",
+     "kind": "other",
+     "bin": "missing_construct",
+     "missing_construct": "agreement",
+     "entities": [
+      {
+       "text": "barcoding",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "bird",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "species",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "agrees with",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "candidate": [
+    {
+     "id": "kimball-19.1.9-s15-1",
+     "page": "19.1.9",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.01%3A_Eukaryotic_Life/19.1.09%3A_Barcoding",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 15,
+     "heading": "Early Results",
+     "source": "Barcoding analysis of several hundred different birds has shown that barcode results usually reflect the species identification based on more conventional criteria.",
+     "claim": "Barcoding analysis was performed on several hundred different birds",
+     "kind": "procedural",
+     "bin": "missing_construct",
+     "missing_construct": "procedure",
+     "entities": [
+      {
+       "text": "bird",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "barcoding",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "analyzed",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-19.1.9-s15-2",
+     "page": "19.1.9",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.01%3A_Eukaryotic_Life/19.1.09%3A_Barcoding",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 15,
+     "heading": "Early Results",
+     "source": "Barcoding analysis of several hundred different birds has shown that barcode results usually reflect the species identification based on more conventional criteria.",
+     "claim": "Barcode results usually reflect species identification based on conventional criteria in birds",
+     "kind": "other",
+     "bin": "missing_construct",
+     "missing_construct": "correspondence",
+     "entities": [
+      {
+       "text": "barcode",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "bird",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "species identification",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "reflects",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "judge": {
+    "reference": [
+     {
+      "id": "kimball-19.1.9-s15-1",
+      "stated_by": [
+       "kimball-19.1.9-s15-1",
+       "kimball-19.1.9-s15-2"
+      ]
+     }
+    ],
+    "candidate": [
+     {
+      "id": "kimball-19.1.9-s15-1",
+      "faithful": true,
+      "reason": "The sentence says barcoding analysis of several hundred different birds was done."
+     },
+     {
+      "id": "kimball-19.1.9-s15-2",
+      "faithful": true,
+      "reason": "The sentence says barcode results usually reflect species identification based on more conventional criteria, and this was found in birds."
+     }
+    ]
+   },
+   "judge_model": "claude-haiku-5-5,claude-opus-5-5",
+   "cost_usd": 0.0158181
+  },
+  {
+   "page": "19.1.9",
+   "sentence": 16,
+   "source": "However, a few cases have arisen where: specimens thought to belong to the same species differ substantially in the COI sequence and thus probably represent convergent evolution.; specimens thought to belong to different species have similar COI sequences and thus are probably local variants of what is actually a single species.",
+   "reference": [
+    {
+     "id": "kimball-19.1.9-s16-1",
+     "page": "19.1.9",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.01%3A_Eukaryotic_Life/19.1.09%3A_Barcoding",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 16,
+     "heading": "Early Results",
+     "source": "However, a few cases have arisen where: specimens thought to belong to the same species differ substantially in the COI sequence and thus probably represent convergent evolution.; specimens thought to belong to different species have similar COI sequences and thus are probably local variants of what is actually a single species.",
+     "claim": "Some specimens thought to belong to the same bird species differ substantially in COI sequence and probably represent convergent evolution.",
+     "kind": "other",
+     "bin": "missing_construct",
+     "missing_construct": "inference",
+     "entities": [
+      {
+       "text": "COI",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "bird",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "convergent evolution",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "indicates",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-19.1.9-s16-2",
+     "page": "19.1.9",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.01%3A_Eukaryotic_Life/19.1.09%3A_Barcoding",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 16,
+     "heading": "Early Results",
+     "source": "However, a few cases have arisen where: specimens thought to belong to the same species differ substantially in the COI sequence and thus probably represent convergent evolution.; specimens thought to belong to different species have similar COI sequences and thus are probably local variants of what is actually a single species.",
+     "claim": "Some specimens thought to belong to different bird species have similar COI sequences and are probably local variants of a single species.",
+     "kind": "other",
+     "bin": "missing_construct",
+     "missing_construct": "inference",
+     "entities": [
+      {
+       "text": "COI",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "bird",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "species",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "indicates",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "candidate": [
+    {
+     "id": "kimball-19.1.9-s16-1",
+     "page": "19.1.9",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.01%3A_Eukaryotic_Life/19.1.09%3A_Barcoding",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 16,
+     "heading": "Early Results",
+     "source": "However, a few cases have arisen where: specimens thought to belong to the same species differ substantially in the COI sequence and thus probably represent convergent evolution.; specimens thought to belong to different species have similar COI sequences and thus are probably local variants of what is actually a single species.",
+     "claim": "In a few cases, specimens thought to belong to the same species differ substantially in COI sequence",
+     "kind": "other",
+     "bin": "missing_construct",
+     "missing_construct": "exception",
+     "entities": [
+      {
+       "text": "specimen",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "COI",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "differs in",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-19.1.9-s16-2",
+     "page": "19.1.9",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.01%3A_Eukaryotic_Life/19.1.09%3A_Barcoding",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 16,
+     "heading": "Early Results",
+     "source": "However, a few cases have arisen where: specimens thought to belong to the same species differ substantially in the COI sequence and thus probably represent convergent evolution.; specimens thought to belong to different species have similar COI sequences and thus are probably local variants of what is actually a single species.",
+     "claim": "Substantial COI sequence differences between specimens of one species probably reflect convergent evolution",
+     "kind": "other",
+     "bin": "missing_construct",
+     "missing_construct": "causation",
+     "entities": [
+      {
+       "text": "COI",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "convergent evolution",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "probably reflects",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-19.1.9-s16-3",
+     "page": "19.1.9",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.01%3A_Eukaryotic_Life/19.1.09%3A_Barcoding",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 16,
+     "heading": "Early Results",
+     "source": "However, a few cases have arisen where: specimens thought to belong to the same species differ substantially in the COI sequence and thus probably represent convergent evolution.; specimens thought to belong to different species have similar COI sequences and thus are probably local variants of what is actually a single species.",
+     "claim": "In a few cases, specimens thought to belong to different species have similar COI sequences",
+     "kind": "other",
+     "bin": "missing_construct",
+     "missing_construct": "exception",
+     "entities": [
+      {
+       "text": "specimen",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "COI",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "similar to",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-19.1.9-s16-4",
+     "page": "19.1.9",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.01%3A_Eukaryotic_Life/19.1.09%3A_Barcoding",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 16,
+     "heading": "Early Results",
+     "source": "However, a few cases have arisen where: specimens thought to belong to the same species differ substantially in the COI sequence and thus probably represent convergent evolution.; specimens thought to belong to different species have similar COI sequences and thus are probably local variants of what is actually a single species.",
+     "claim": "Similar COI sequences in specimens of different species probably reflect local variants of a single species",
+     "kind": "other",
+     "bin": "missing_construct",
+     "missing_construct": "causation",
+     "entities": [
+      {
+       "text": "COI",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "species",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "probably reflects",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "judge": {
+    "reference": [
+     {
+      "id": "kimball-19.1.9-s16-1",
+      "stated_by": [
+       "kimball-19.1.9-s16-1",
+       "kimball-19.1.9-s16-2"
+      ]
+     },
+     {
+      "id": "kimball-19.1.9-s16-2",
+      "stated_by": [
+       "kimball-19.1.9-s16-3",
+       "kimball-19.1.9-s16-4"
+      ]
+     }
+    ],
+    "candidate": [
+     {
+      "id": "kimball-19.1.9-s16-1",
+      "faithful": true,
+      "reason": "The sentence says this directly: a few cases where specimens thought to be one species differ substantially in COI."
+     },
+     {
+      "id": "kimball-19.1.9-s16-2",
+      "faithful": true,
+      "reason": "The sentence's 'thus probably represent convergent evolution' supports this, though it drops 'thought to belong'."
+     },
+     {
+      "id": "kimball-19.1.9-s16-3",
+      "faithful": true,
+      "reason": "The sentence says this directly."
+     },
+     {
+      "id": "kimball-19.1.9-s16-4",
+      "faithful": true,
+      "reason": "The sentence's 'thus are probably local variants of a single species' supports this."
+     }
+    ]
+   },
+   "judge_model": "claude-haiku-5-5,claude-opus-5-5",
+   "cost_usd": 0.023684900000000002
+  },
+  {
+   "page": "19.1.9",
+   "sentence": 17,
+   "source": "Development of appropriate barcoding genes for plants (whose COI genes vary little) and fungi (whose COI genes are interrupted by introns).",
+   "reference": [
+    {
+     "id": "kimball-19.1.9-s17-1",
+     "page": "19.1.9",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.01%3A_Eukaryotic_Life/19.1.09%3A_Barcoding",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 17,
+     "heading": "Looking Ahead",
+     "source": "Development of appropriate barcoding genes for plants (whose COI genes vary little) and fungi (whose COI genes are interrupted by introns).",
+     "claim": "COI genes of plants vary little.",
+     "kind": "quantitative",
+     "bin": "missing_construct",
+     "missing_construct": "variation level",
+     "entities": [
+      {
+       "text": "COI",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "plant",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "varies little",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-19.1.9-s17-2",
+     "page": "19.1.9",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.01%3A_Eukaryotic_Life/19.1.09%3A_Barcoding",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 17,
+     "heading": "Looking Ahead",
+     "source": "Development of appropriate barcoding genes for plants (whose COI genes vary little) and fungi (whose COI genes are interrupted by introns).",
+     "claim": "COI genes of fungi are interrupted by introns.",
+     "kind": "structural",
+     "bin": "missing_construct",
+     "missing_construct": "has_part",
+     "entities": [
+      {
+       "text": "COI",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "fungus",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "intron",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "has_part",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "candidate": [
+    {
+     "id": "kimball-19.1.9-s17-1",
+     "page": "19.1.9",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.01%3A_Eukaryotic_Life/19.1.09%3A_Barcoding",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 17,
+     "heading": "Looking Ahead",
+     "source": "Development of appropriate barcoding genes for plants (whose COI genes vary little) and fungi (whose COI genes are interrupted by introns).",
+     "claim": "Plant COI genes vary little",
+     "kind": "other",
+     "bin": "missing_construct",
+     "missing_construct": "comparison",
+     "entities": [
+      {
+       "text": "plant",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "COI gene",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "varies little",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-19.1.9-s17-2",
+     "page": "19.1.9",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.01%3A_Eukaryotic_Life/19.1.09%3A_Barcoding",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 17,
+     "heading": "Looking Ahead",
+     "source": "Development of appropriate barcoding genes for plants (whose COI genes vary little) and fungi (whose COI genes are interrupted by introns).",
+     "claim": "Fungal COI genes are interrupted by introns",
+     "kind": "structural",
+     "bin": "missing_construct",
+     "missing_construct": "has_part",
+     "entities": [
+      {
+       "text": "fungus",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "COI gene",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "intron",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "interrupted by",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-19.1.9-s17-3",
+     "page": "19.1.9",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.01%3A_Eukaryotic_Life/19.1.09%3A_Barcoding",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 17,
+     "heading": "Looking Ahead",
+     "source": "Development of appropriate barcoding genes for plants (whose COI genes vary little) and fungi (whose COI genes are interrupted by introns).",
+     "claim": "Barcoding genes need to be developed for plants and fungi",
+     "kind": "other",
+     "bin": "missing_construct",
+     "missing_construct": "necessity",
+     "entities": [
+      {
+       "text": "plant",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "fungus",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "barcoding gene",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "needs development",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "judge": {
+    "reference": [
+     {
+      "id": "kimball-19.1.9-s17-1",
+      "stated_by": [
+       "kimball-19.1.9-s17-1"
+      ]
+     },
+     {
+      "id": "kimball-19.1.9-s17-2",
+      "stated_by": [
+       "kimball-19.1.9-s17-2"
+      ]
+     }
+    ],
+    "candidate": [
+     {
+      "id": "kimball-19.1.9-s17-1",
+      "faithful": true,
+      "reason": "Stated in parenthetical."
+     },
+     {
+      "id": "kimball-19.1.9-s17-2",
+      "faithful": true,
+      "reason": "Stated in parenthetical."
+     },
+     {
+      "id": "kimball-19.1.9-s17-3",
+      "faithful": true,
+      "reason": "Under 'Looking Ahead', the sentence presents development of appropriate barcoding genes for plants and fungi as a future need."
+     }
+    ]
+   },
+   "judge_model": "claude-haiku-5-5,claude-opus-5-5",
+   "cost_usd": 0.0208315
+  },
+  {
+   "page": "19.1.9",
+   "sentence": 18,
+   "source": "One promising candidate for plants is the chloroplast gene rbcL which encodes the large subunit of RUBISCO.",
+   "reference": [
+    {
+     "id": "kimball-19.1.9-s18-1",
+     "page": "19.1.9",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.01%3A_Eukaryotic_Life/19.1.09%3A_Barcoding",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 18,
+     "heading": "Looking Ahead",
+     "source": "One promising candidate for plants is the chloroplast gene rbcL which encodes the large subunit of RUBISCO.",
+     "claim": "The chloroplast gene rbcL is a promising barcoding candidate for plants.",
+     "kind": "other",
+     "bin": "missing_construct",
+     "missing_construct": "candidacy",
+     "entities": [
+      {
+       "text": "rbcL",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "plant",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "barcoding",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "candidate for",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-19.1.9-s18-2",
+     "page": "19.1.9",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.01%3A_Eukaryotic_Life/19.1.09%3A_Barcoding",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 18,
+     "heading": "Looking Ahead",
+     "source": "One promising candidate for plants is the chloroplast gene rbcL which encodes the large subunit of RUBISCO.",
+     "claim": "rbcL is a chloroplast gene.",
+     "kind": "structural",
+     "bin": "missing_construct",
+     "missing_construct": "located_in",
+     "entities": [
+      {
+       "text": "rbcL",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "chloroplast",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "located_in",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "candidate": [
+    {
+     "id": "kimball-19.1.9-s18-1",
+     "page": "19.1.9",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.01%3A_Eukaryotic_Life/19.1.09%3A_Barcoding",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 18,
+     "heading": "Looking Ahead",
+     "source": "One promising candidate for plants is the chloroplast gene rbcL which encodes the large subunit of RUBISCO.",
+     "claim": "The chloroplast gene rbcL is a promising barcoding candidate for plants",
+     "kind": "other",
+     "bin": "missing_construct",
+     "missing_construct": "candidate_for",
+     "entities": [
+      {
+       "text": "rbcL",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "plant",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "candidate for",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-19.1.9-s18-2",
+     "page": "19.1.9",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.01%3A_Eukaryotic_Life/19.1.09%3A_Barcoding",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 18,
+     "heading": "Looking Ahead",
+     "source": "One promising candidate for plants is the chloroplast gene rbcL which encodes the large subunit of RUBISCO.",
+     "claim": "rbcL is a chloroplast gene",
+     "kind": "structural",
+     "bin": "missing_construct",
+     "missing_construct": "located_in",
+     "entities": [
+      {
+       "text": "rbcL",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "chloroplast",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "located_in",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-19.1.9-s18-3",
+     "page": "19.1.9",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.01%3A_Eukaryotic_Life/19.1.09%3A_Barcoding",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 18,
+     "heading": "Looking Ahead",
+     "source": "One promising candidate for plants is the chloroplast gene rbcL which encodes the large subunit of RUBISCO.",
+     "claim": "rbcL encodes the large subunit of RUBISCO",
+     "kind": "definitional",
+     "bin": "missing_construct",
+     "missing_construct": "encodes",
+     "entities": [
+      {
+       "text": "rbcL",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "RUBISCO",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "encodes",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "judge": {
+    "reference": [
+     {
+      "id": "kimball-19.1.9-s18-1",
+      "stated_by": [
+       "kimball-19.1.9-s18-1"
+      ]
+     },
+     {
+      "id": "kimball-19.1.9-s18-2",
+      "stated_by": [
+       "kimball-19.1.9-s18-2"
+      ]
+     }
+    ],
+    "candidate": [
+     {
+      "id": "kimball-19.1.9-s18-1",
+      "faithful": true,
+      "reason": "The sentence states this directly."
+     },
+     {
+      "id": "kimball-19.1.9-s18-2",
+      "faithful": true,
+      "reason": "The sentence states this directly."
+     },
+     {
+      "id": "kimball-19.1.9-s18-3",
+      "faithful": true,
+      "reason": "The sentence states this directly."
+     }
+    ]
+   },
+   "judge_model": "claude-haiku-5-5,claude-opus-5-5",
+   "cost_usd": 0.015570600000000002
+  }
+ ]
+}
