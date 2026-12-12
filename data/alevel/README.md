@@ -25,12 +25,12 @@ exact wording has not been downloaded).
 - `judge/verdicts.tsv`: G1's reading-back judge (task G1.2, `docs/g1-judge.md`): per row with mapped compiled claims, whether the claims read back in English say the whole row (`yes`, `partly`, `no`), the model, the cost, a short reason in the model's words, and a hash of exactly what it read. `facts_stated` lists the required facts found, for rows that have them. `judge/sample50-*.tsv` and `judge/control50-*.tsv` are the judge-choice runs; `judge/facts-*.tsv` are the two controls for fact judging. The judge reads only our paraphrase; reasons are checked against the exact wording and any 8-word run it shares is replaced by `[...]` before saving, so `judge.py` needs `source/spec_verbatim.tsv`.
 - `judge/selected.tsv`: the claims chosen for each AQA knowledge row with the judge in the loop (task G1.12, `scripts/coverage/select_claims.py`): the candidates (the mapper's claims, then the BM25 top 20), the ones the selector chose, its model, cost, reason and a hash of what it read. `judge.py` adds the chosen claims to the mapper's.
 
-- `written/`: claims written by hand to state specification rows whole (task G1.4; section 3.1 so far).
+- `written/`: claims written by hand to state specification rows whole (task G1.4 for section 3.1; G1.9a for the plain rows of 3.2).
   `aqa-3.1.tsv`: `id`, `rows` (the rows a claim was written for), `claim` (the Lean term, with `@alias` for
   entities and `#name` for relations), `text` (what it is meant to say, our own words). `entities.tsv`: `alias`,
   `kind`, `curie`, `label`; a `BLN:` curie is a local term. `scripts/alevel/emit_written.py` writes
   `BioLean/Lib/ALevel/*.lean` from them and `judge.py` adds each claim to its rows. The copy test reads both files.
-- `judge/written-3.1-opus.tsv`: Opus as a second judge on the section 3.1 rows after G1.4.
+- `judge/written-3.1-opus.tsv`: Opus as a second judge on the section 3.1 rows after G1.4 (a record: the selector has since changed some rows' claims). `judge/written-3.2-opus.tsv`: the same for section 3.2 after G1.9a.
 
 ## Reproduce
 

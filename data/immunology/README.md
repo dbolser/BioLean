@@ -86,6 +86,21 @@ and pins the answer in `cells_def_refs.tsv` (empty `pmid`: no PubMed record, suc
 one; 17 cells gain a definition paper (375 of 576 in all), 5 of them with all three. **Cells share: 69 of 576 (12.0
 percent).** The other 18 with all three cite only textbooks, GO curators or web pages in their definitions.
 
+Functions for the other cells (task G2.17). Of the 185 cells with a definition paper and a marker but no function, rule
+4 sources in order: CL states no `capable_of` or `capable_of_part_of` on any of them and its axioms cite no papers (0);
+human GAF lines name 3 of them by `occurs_in` but cite only a GO_REF (0); GO-CAM 0; GO's own logical definitions
+(`go-plus`) name 10, but 9 as "X cell differentiation" (how the cell arises, not what it does) and the tenth, basophil,
+has one human annotation (basophil chemotaxis, VEGFA, PMID 17082651); IEDB's T cell assays use broad effector cells
+(CD4-positive, CD8-positive, PBMC) and reach only basophil; HPA single cell gives expression with no paper; CellMarker
+2.0 gives markers and states no data licence. **MGI's mouse GAF** (`MOUSE-mod.gaf.gz`, same GO release, sha256 pinned in
+the script), read as the human GAF is, gives 917 statements on 69 cells, 466 papers (IMP 793, IDA 442, IGI 220, IPI
+84, others 25), and 8 of the 185 gain a function: basophil, plasma cell, B-1a, B-2, follicular and germinal center B
+cells, naive CD4-positive alpha-beta T cell, CD4-positive type I NK T cell. Each is stated for the cell in a mouse
+context (`inMouse cell capable_of term`, the cell refined by `in_taxon` Mus musculus) with `taxon := mouse` on every
+evidence item, so `Statement.taxonConsistent` holds (a `#guard` checks all of them). **Cells share: 77 of 576 (13.4
+percent); without the mouse functions 69** (`with_all_paper_no_mouse`). Column `mouse_go_functions` of
+`cells_stated.tsv` counts them per cell.
+
 ## GO annotations stated in Lean (task G2.3)
 
 `scripts/immunology/import_go.py` turns the GAF lines behind the genes list into Lean

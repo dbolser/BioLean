@@ -518,3 +518,58 @@ of rows?
 - Attach a source to each written claim (Kimball, `data/textbook/kimball/claims/`, merged since as PR 37).
 - Sections 3.2 to 3.8 need their required facts first (G1.13b to h, Dan's call) for 109 heading rows;
   their 139 plain rows can be written now.
+
+## Section 3.2, plain rows (task G1.9a; Opus as writer)
+
+**Answer: all 21 plain rows of section 3.2 (cells) are said whole, and G1 goes from 12.6 to 20.3 percent
+(61 of 301).** 148 claims in `data/alevel/written/aqa-3.2.tsv`, written by Opus 5.5 by the G1.4 route; all
+compile at the first build. 20 of the 21 rows are new (3.2.2-3, "DNA is copied in interphase", was whole
+before). The 20 heading rows of 3.2 wait for their required facts (G1.13b).
+
+| section 3.2 | rows | whole (Haiku) | whole (Opus) |
+|---|---:|---:|---:|
+| plain rows | 21 | 21 | 20 |
+
+**Second judge.** Opus read all 37 judgeable rows of 3.2 (`data/alevel/judge/written-3.2-opus.tsv`): the same
+verdict as Haiku on 36. The one difference is 3.2.1.3-5 ("scientists long had to tell organelles from
+artefacts"): the claims say some structures in micrographs are artefacts of preparation, not that it was a
+problem for scientists over time. That is history of ideas, which the core cannot say (as 3.1.4.2-6).
+
+Opus's first reading found two more rows short, and one round of fixes closed them: 3.2.2-11 now also says a
+virus particle is not alive (the row gives it as the reason viruses do not divide; the "because" is still
+missing, C12), and 3.2.4-1 now says a cell's surface molecules are specific to its cell type and identify it.
+
+**Noise.** The selector reruns over every row when the library grows, so other rows move: 3.1.3-5, 3.1.8-3,
+3.4.3-5 and 3.6.4.1-2 went to whole and 3.1.3-9 from whole to in part; required facts stated in 3.1 went from 58
+to 57. G1's 61 is 38 + 20 + 3 of this noise. `judge.py run` now drops the verdict of a row left with no claim.
+
+### Rule 5: Opus as writer
+
+| | G1.4, section 3.1 (Fable 5.2) | G1.9a, section 3.2 (Opus 5.5) |
+|---|---|---|
+| plain rows whole (Haiku) | 35 of 41 | 21 of 21 (Opus judge: 20) |
+| claims per row | 7.4 | 7.0 |
+| new local terms per row | 3.4 (181 over 53 rows) | 1.1 (23 over 21 rows) |
+| time to the judged result | 25 minutes | 11 minutes (about 5 reading, 6 writing and running) |
+
+Opus is good enough as the writer for sections 3.3 to 3.8. The comparison flatters 3.2: its plain rows are
+mostly lists of parts and steps (what a prokaryote has, what binary fission does), which the core says directly,
+while 3.1's harder plain rows needed reasons and positions inside molecules. Most new terms here are ontology
+terms (57 of 80: CL cells, GO processes and components, CHEBI roles, PATO qualities; ids outside the pinned closure checked in OLS),
+and the local ones are processes no ontology names ("simple diffusion across a membrane", "binary fission") and
+a few classes ("pathogen", "monoclonal antibody").
+
+How the cell rows were written, for the next sections:
+
+- Context, not new terms: "prokaryotic ribosome" is `ribosome.inCtx { cellType := prokaryotic cell }`, "new
+  daughter cell" is `prokaryotic cell.refine formed_as_result_of binary fission`, "T cell activation" is `cell
+  activation.inCtx { cellType := cytotoxic T cell }`.
+- Scope claims that would clash: "cell division makes two eukaryotic cells" is stated for cell division in a
+  eukaryotic cell, since binary fission is a cell division too.
+- `emit_written.py` gained nine relation names (`partof`, `occurs`, `during`, `precedes`, `after`, `surrounded`,
+  `particip`, `hasp` for has participant, `regulates`).
+
+### Cost
+
+- Model calls: selector over all 301 rows twice ($0.28 each), the Haiku judge on the rows whose claims changed,
+  and Opus on 37 rows ($0.80): about $2 in all.

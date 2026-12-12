@@ -357,7 +357,11 @@ def cmd_run(args: argparse.Namespace) -> None:
     JUDGE_DIR.mkdir(parents=True, exist_ok=True)
     board_wording()  # fail before any paid call if the wording to check reasons against is missing
     verdicts = load_verdicts(out)
-    others = {v["model"] for v in verdicts.values() if args.model not in v["model"]}
+    if not (args.sample or args.board or args.section or args.control or args.facts_only):
+        # A full run: drop the verdict of a row that has no compiled claim any more (the selector chose none).
+        keep = {r.key for r in todo}
+        verdicts = {k: v for k, v in verdicts.items() if k in keep}
+    others ={v["model"] for v in verdicts.values() if args.model not in v["model"]}
     if others and not args.mix_models:
         sys.exit(f"{out.name} holds verdicts by {', '.join(sorted(others))}; one file, one judge "
                  "(pass --mix-models to override)")

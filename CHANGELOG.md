@@ -20,8 +20,68 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
   to reject turned down 3 of the 39 sound quotes on the joined links (`rejected.tsv`); none fell below the bar.
 - **Cautions.** 30 of 49 kept quotes are from reviews and 36 are dated 2026. Pill-rolling tremor and apathy each carry a
   sound quote against. Tremor rests on the dimmer-switch model, where the basal ganglia only trigger tremor.
+- G3.6 (pull request 45, Haiku searcher plus an Opus re-check is good enough, $0.018 a confirmed quote) merged
+  while this ran; this batch used the earlier default (Sonnet searcher). The next batch should use G3.6's setup.
 - The `claude` CLI login expired mid-run, so nigral gliosis and depression were not searched; the CLI's own message
   (printed on stdout) now shows in the error instead of an empty string.
+
+## 2026-12-12 (G1.9a: AQA section 3.2 plain rows; Opus as writer)
+
+- **G1 is 20.3 percent: 61 of 301 AQA knowledge rows said whole** (12.6 before). 148 claims for the 21 plain rows
+  of section 3.2 (cells) state all 21 whole (Haiku judge; Opus as second judge 20, the same verdict on 36 of 37
+  rows). 20 rows are new; 3 more came from selector noise elsewhere. The 20 heading rows wait for required facts.
+- **Rule 5: Opus is good enough as the writer** for sections 3.3 to 3.8: 21 of 21 plain rows, 1.1 new local terms a
+  row (Fable on 3.1: 35 of 41, 3.4), 11 minutes to the judged result. 3.2's plain rows are easier than 3.1's (lists of
+  parts and steps), so this flatters the comparison. Context (`inCtx`, `refine`) stood in for most would-be local terms.
+- The one row Opus marks in part (3.2.1.3-5) is history of ideas; 3.2.2-11 still lacks its "because" (C12).
+  `docs/g1-judge.md`, "Section 3.2, plain rows".
+- Review fixes: three claims stated too broadly for a universal reading are scoped (division that includes
+  mitosis is now mitotic cell division, not all eukaryotic division; only the drug in an antibody-drug conjugate is
+  bonded to the antibody; each daughter cell has a chromosome made in replication). Osmosis was GO:0006833 "water
+  transport", which includes transpiration; it is now a local term, a kind of water transport. 149 claims; G1 stays
+  61 of 301, all four rows keep their verdicts.
+
+## 2026-12-12 (C11: Attack2 out of the default build)
+
+- **A core change now costs 22 minutes, not 63, and one `lean` peaks at 12.1 GB, not 20.8.** The nine Attack2
+  studies of program 11b moved from `BioLeanLib` to their own target `Attack2`, built on request
+  (`scripts/dev/lake.sh build Attack2`); nothing in the default targets imports them. Measured by adding one
+  definition to `Evidence.lean` (reverted): 109 modules recompiled in 21 min 59 s, peak resident memory 12.1 GB.
+- **The round-1 Attack studies are now the slow part:** `Stress.Attack.Neurogenesis` 7.3 minutes, `Amyloid` 6.4,
+  `Sirtuins` 3.8, `Chemiosmosis09` 2.5, the other five 1 to 2 each. Only Attack2 imports them.
+- The shared cache (`~/.elan/toolchains/leanprover--lean4---v4.35.0/lake/cache`) holds 3.8 GB in 25,912 files;
+  3,624 of them are linked from no checkout. Not pruned.
+
+## 2026-12-12 (G2.17: functions for the other cells)
+
+- **Cells share: 69 to 77 of 576 (13.4 percent); 69 without mouse evidence.** 185 cells (the board said 173) had a
+  definition paper and a marker but no function.
+- **Rule 4, how many of the 185 each source gives a function with a paper:** CL axioms 0 (no `capable_of` or
+  `capable_of_part_of` on any of them; CL axioms cite no papers); human GO annotations 0 (3 cells named by
+  `occurs_in`, GO_REF only); GO-CAM 0 (G2.5); GO's logical definitions (`go-plus`) 1 (basophil chemotaxis, one human
+  paper; the other 9 cells appear only in "X cell differentiation" terms); IEDB 1 (basophil; its effector cells are
+  broad types such as CD8-positive T cell and PBMC); HPA single cell 0 (expression, no papers); CellMarker 2.0 0
+  (markers only, no data licence); **mouse GO annotations (MGI) 8**.
+- **Imported: MGI's GAF, read as the human one.** 917 statements on 69 cells, 466 papers, each `cell in mouse
+  capable_of term` with mouse evidence (`taxon := mouse`; `Statement.taxonConsistent` holds for all). 8 of the 185
+  gain a function: basophil, plasma cell, B-1a, B-2, follicular and germinal center B cells, naive CD4-positive
+  alpha-beta T cell, CD4-positive type I NK T cell.
+- **The plan's open question now matters:** "coverage counts a human statement as evidenced only if a human paper
+  supports it, or a mouse paper plus a stated transfer step" (`docs/plan-2026-12-goals.md` 2.3) was never settled
+  (G2.4). The headline counts them; both numbers are pinned in Lean. Many CL definition papers already counted are mouse
+  papers too. Most of the 177 still without a function are fine mouse or human subsets (Bm1 to Bm5 B cells, memory B
+  cell subsets by CD38 and IgG, dendritic-cell subsets) that no source states a function for.
+
+
+## 2026-12-12 (G3.6: cheap-model check for the evidence search)
+
+**Haiku 5.5 is good enough for the evidence search; Sonnet is not better.** On 20 Parkinson's links, with Opus 5.5
+re-checking every quote marked sound, Haiku as searcher found 42 confirmed sound quotes (6 false sound of 48) and
+reached the 2-paper bar on 9 links for $0.76, which is $0.018 per confirmed sound quote. Sonnet as searcher found 34 (6
+false of 40) and reached the bar on 8 links for $5.27 ($0.155). As checker on program 12's 89 quotes the prompt was not
+tuned on, Haiku agrees on 74 (kappa 0.66), Sonnet on 72 (0.62) at nine times the cost. G3.4 and G3.7 use Haiku
+for both steps and count only quotes Opus confirms (about $0.03 per quote). Opus itself was not checked
+against program 12, and recall was not measured. Section 17 of `docs/programs/12-disease-pathophysiology.md`.
 
 ## 2026-12-12 (G3.8: Parkinson's genes and treatments joined to the model)
 

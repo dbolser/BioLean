@@ -805,12 +805,18 @@ def cmd_run(a: argparse.Namespace, searcher: Model | None = None, checker: Model
     epmc = epmc or EuropePMC(cache)
     rejected = load_rejections(Path(a.rejected) if getattr(a, "rejected", None) else None)
     rows, per_link, c_s, c_c = [], [], 0.0, 0.0
-    for link in links:
-        r, costs, n, seed_info = run_link(link, searcher, checker, epmc, a, rejected)
+    def one(link: Link) -> tuple[list[dict[str, str]], Costs, int, dict[str, Any]]:
+        out = run_link(link, searcher, checker, epmc, a, rejected)
+        print(f"{link.id}: {out[2]} papers, {len(out[0])} quotes, {sum(x['sound'] == 'yes' for x in out[0])} sound",
+              file=sys.stderr)  # fmt: skip
+        return out
+
+    with ThreadPoolExecutor(max_workers=max(1, a.link_workers)) as ex:
+        done = list(ex.map(one, links))  # links in parallel; results kept in the links file's order
+    for link, (r, costs, n, seed_info) in zip(links, done):
         rows += r
         per_link.append(link_summary(link, r, costs, n) | (seed_info if link.seed_pmids else {}))
         c_s, c_c = c_s + costs.searcher, c_c + costs.checker
-        print(f"{link.id}: {n} papers, {len(r)} quotes, {sum(x['sound'] == 'yes' for x in r)} sound", file=sys.stderr)
     summary = {"mode": "run", "prompt_version": PROMPT_VERSION, "searcher_model": searcher.name,
                "checker_model": checker.name, "links": per_link,
                "cost_searcher_usd": round(c_s, 6), "cost_checker_usd": round(c_c, 6)}  # fmt: skip
@@ -873,6 +879,7 @@ def parser() -> argparse.ArgumentParser:
         s.add_argument("--no-cache", action="store_true")
         if name == "run":
             s.add_argument("--searcher-model", default="sonnet", help="claude CLI model alias or id (default sonnet)")
+            s.add_argument("--link-workers", type=int, default=1, help="links searched in parallel (default 1)")
             s.add_argument("--rejected", help="TSV (link, pmid, reason, by) of sound marks a reviewer rejected")
             s.add_argument("--queries", type=int, default=4, help="queries the searcher writes per link")
             s.add_argument("--per-query", type=int, default=8, help="Europe PMC hits read per query")

@@ -13,7 +13,7 @@ from scripts.coverage import facts, g1, judge, readback, select_claims
 def test_every_textbook_statement_reads_back() -> None:
     st = readback.statements()
     written = [s for s in st.values() if s.module.startswith("BioLean.Lib.ALevel.")]
-    assert len(written) == 391  # claims written per specification row (task G1.4)
+    assert len(written) == 540  # claims written per specification row: 391 for 3.1 (G1.4), 149 for 3.2 (G1.9a)
     assert len(st) - len(written) == 1965  # 2,071 definitions; 106 ids restated in round 3 replace round 2's
     assert all(s.compiled for s in st.values())
     for sid in st:
@@ -236,8 +236,8 @@ def test_fact_controls(name: str) -> None:
 def test_g1_reports_heading_rows() -> None:
     meta = g1.counts()["_meta"]
     assert (meta["heading_rows"], meta["heading_rows_pinned"], meta["required_facts"]) == (121, 12, 73)
-    # Claims written for section 3.1 (G1.4) state 58 of its 73 facts; before, none was stated.
-    assert (meta["pinned_rows_judged"], meta["facts_judged"], meta["facts_stated"]) == (12, 73, 58)
+    # Claims written for section 3.1 (G1.4) state 57 of its 73 facts (58 on G1.4's own run); before, none was stated.
+    assert (meta["pinned_rows_judged"], meta["facts_judged"], meta["facts_stated"]) == (12, 73, 57)
 
 
 # Choosing claims with the judge in the loop (task G1.12)
@@ -285,7 +285,7 @@ def test_rows_read_mapper_claims_then_chosen_then_written_ones() -> None:
 
 def test_g1_after_selection() -> None:
     g = g1.counts()["AQA knowledge rows (G1)"]
-    assert (g["whole"], g["part"], g["none"], g["no claims"]) == (38, 105, 30, 128)  # after G1.4
+    assert (g["whole"], g["part"], g["none"], g["no claims"]) == (61, 90, 28, 122)  # after G1.9a (section 3.2 plain rows); 38 after G1.4
 
 
 def test_select_prompt_changes_bump_the_version() -> None:
@@ -315,6 +315,10 @@ def test_written_claims_are_emitted_compiled_and_mapped() -> None:
     # Section 3.1: every knowledge row but one (the history of ideas about enzymes) has written claims.
     rows = [r for r in spec.values() if r.board == "AQA" and r.spec_id.startswith("3.1.") and r.kind in judge.KNOWLEDGE_KINDS]
     assert [r.spec_id for r in rows if r.key not in judge.load_written()] == ["3.1.4.2-6"]
+    # Section 3.2 (G1.9a): every plain row has written claims; the heading rows wait for their required facts.
+    rows = [r for r in spec.values() if r.board == "AQA" and r.spec_id.startswith("3.2.") and r.kind in judge.KNOWLEDGE_KINDS]
+    plain = [r.spec_id for r in rows if not facts.is_heading(*r.key, r.paraphrase)]
+    assert len(plain) == 21 and {r for f in claims if f["file"] == "aqa-3.2" for r in f["rows"]} == set(plain)
 
 
 def test_local_terms_name_things_not_facts() -> None:
@@ -322,7 +326,7 @@ def test_local_terms_name_things_not_facts() -> None:
     from scripts.alevel import emit_written
 
     ents = emit_written.read_tsv(emit_written.ENTITIES_TSV)
-    assert sum(e["curie"].startswith("BLN:") for e in ents) == 181 and len(ents) == 276
+    assert sum(e["curie"].startswith("BLN:") for e in ents) == 205 and len(ents) == 357
     for e in ents:
         assert not e["label"].endswith(".") and len(e["label"].split()) <= 12, e
         assert not re.search(r"\b(is|are|has|have|because|so that|therefore|which)\b", e["label"]), e
@@ -333,12 +337,17 @@ def test_refinement_reads_back() -> None:
     assert readback.render_claim(readback.parse(src)) == "cell (part of cell) is a water"
 
 
-def test_second_judge_on_the_written_section() -> None:
-    """Opus read the same section 3.1 rows as the Haiku judge: 39 whole against 37, the same verdict on 44 of 52."""
+def test_second_judge_on_the_written_sections() -> None:
+    """Opus as a second judge. Section 3.1 (G1.4): 39 whole against Haiku's 37, the same verdict on 44 of 52; a
+    record of that run, since the selector reruns have changed some rows' claims. Section 3.2 (G1.9a), current
+    inputs: 20 whole against Haiku's 21 (all plain rows; Opus marks the history-of-science row 3.2.1.3-5 in
+    part), the same verdict on 36 of 37."""
     rows = {r.key: r for r in judge.load_rows()}
-    opus = judge.load_verdicts(judge.JUDGE_DIR / "written-3.1-opus.tsv")
+    opus31 = judge.load_verdicts(judge.JUDGE_DIR / "written-3.1-opus.tsv")
+    assert len(opus31) == 52 and sum(v["verdict"] == "yes" for v in opus31.values()) == 39
+    opus = judge.load_verdicts(judge.JUDGE_DIR / "written-3.2-opus.tsv")
     haiku = judge.load_verdicts(g1.VERDICTS_TSV)
-    assert len(opus) == 52 and all(v["input_sha256"] == judge.input_sha256(rows[k]) for k, v in opus.items())
-    assert sum(v["verdict"] == "yes" for v in opus.values()) == 39
-    assert sum(haiku[k]["verdict"] == "yes" for k in opus) == 37
-    assert sum(haiku[k]["verdict"] == v["verdict"] for k, v in opus.items()) == 44
+    assert len(opus) == 37 and all(v["input_sha256"] == judge.input_sha256(rows[k]) for k, v in opus.items())
+    assert sum(v["verdict"] == "yes" for v in opus.values()) == 20
+    assert sum(haiku[k]["verdict"] == "yes" for k in opus) == 21
+    assert sum(haiku[k]["verdict"] == v["verdict"] for k, v in opus.items()) == 36
