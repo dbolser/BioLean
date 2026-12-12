@@ -12,6 +12,45 @@ tuned on, Haiku agrees on 74 (kappa 0.66), Sonnet on 72 (0.62) at nine times the
 for both steps and count only quotes Opus confirms (about $0.03 per quote). Opus itself was not checked
 against program 12, and recall was not measured. Section 17 of `docs/programs/12-disease-pathophysiology.md`.
 
+## 2026-12-12 (G3.8: Parkinson's genes and treatments joined to the model)
+
+- **Genes joined: 11 of 15 (73.3 percent), from 0. Treatments joined: 18 of 29 (62.1 percent), from 0.
+  Parkinson's lowest share: 3.2 percent (symptoms, 4 of 124), from 0.** Steps stay at 6 of 38.
+- **Design, no core change** (`docs/g3-joins.md`). A gene joins by one statement, "gene has a signed effect on a
+  step", about the gene's normal product (loss-of-function evidence that worsens a step is a positive effect on
+  the step's process). A treatment joins by one statement, "drug has a signed effect on the step it acts on". A
+  drug that acts through another drug takes two, joined by `viaAmount` (entacapone raises the amount of levodopa;
+  levodopa raises dopaminergic transmission). The match is by HGNC id, so either meaning of the gene checklist
+  works; only the denominator changes.
+- **Rule 4.** ChEMBL mechanism of action gives a target protein and action type for 27 of 29 drugs
+  (`scripts/diseases/chembl_mechanisms.py`); it picks the step and sign but its references are drug labels, so it
+  gives no quotes. GenCC, ClinGen, DisMech and Open Targets state no gene-to-step or drug-to-step link.
+- **Evidence search** (`link_evidence.py`, Sonnet 5.5 and Haiku 5.5, prompt v2): 38 links, 258 quotes proposed, all
+  found word for word, 157 marked sound, 29 links at the 2-paper bar. $11.03: $0.29 a link, $0.07 a sound quote (G3.5
+  paid $0.22). Naming the gene or drug makes the link easy to state in one sentence.
+- **Not joined.** One paper short: LRRK2, FBXO7, VPS13C, MAPT, ropinirole, biperiden. No sound quote: istradefylline,
+  trihexyphenidyl, benztropine. Not searched: five old muscarinic antagonists. Ioflupane is a diagnostic agent
+  and cannot be joined.
+- **Cautions.** 90 of the 143 quotes kept in Lean are from reviews and 95 are dated 2026; some sound marks are
+  loose. A review of the pull request rejected one (LRRK2 "alters autophagic vesicle dynamics", no direction), which
+  took LRRK2 below the bar; rejections now live in `rejected.tsv` and override the checker (`--rejected`). Two treatments (pimavanserin, rivastigmine) are joined to a symptom, not a step. No person has checked
+  these marks.
+- Europe PMC answered 503 for several minutes with 14 searches side by side; 5 ran clean. A full text it
+  cannot serve (HTTP 500) now falls back to the abstract instead of stopping the link.
+## 2026-12-12 (G1.4: AQA section 3.1 written row by row)
+
+- **G1 is 12.6 percent: 38 of 301 AQA knowledge rows said whole** (0.3 before). 391 claims written in the existing
+  core for section 3.1 (biological molecules) state 37 of its 53 knowledge rows whole, 15 in part, 1 not at all; 58 of
+  the 73 required facts. Opus as a second judge: 39 whole, same verdict on 44 of 52 rows. No core file changed.
+  A rerun of the selector moved 2 rows from whole to in part with their claims unchanged: read the count as give or take 2.
+- **The result rests on local terms.** 181 of the 276 terms are local and 277 of the 391 claims use one; a claim is
+  often one relation between two descriptive labels. The statements carry no evidence yet.
+- **Rule 4.** A reason link between two claims ("so", "because") is the one construct worth a prototype (4 rows here,
+  and "structure suits function" rows elsewhere). A reaction former and a condition on a quantity would remove about
+  35 local terms but no rows. Position inside a molecule, numbers on relations other than "has part", "only", and history of ideas held back 9 rows.
+- **Cost:** 25 minutes of one Fable session and about $1.85 of model calls ($0.40 without the Opus check).
+  `docs/g1-judge.md`, "Claims written per row".
+
 ## 2026-12-12 (G2.16: papers for the cells with all three but no definition paper)
 
 **Cells share: 64 to 69 of 576 (12.0 percent).** CL definitions also cite papers as `PMCID:` (10 distinct) and

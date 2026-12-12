@@ -1,0 +1,277 @@
+alias	kind	curie	label
+water	chemical	CHEBI:15377	water
+dioxygen	chemical	CHEBI:15379	oxygen
+atp	chemical	CHEBI:15422	ATP
+adp	chemical	CHEBI:16761	ADP
+polypeptide	chemical	CHEBI:15841	polypeptide
+dna	chemical	CHEBI:16991	DNA
+rna	chemical	CHEBI:33697	RNA
+glucose	chemical	CHEBI:17234	glucose
+maltose	chemical	CHEBI:17306	maltose
+lactose	chemical	CHEBI:17716	lactose
+sucrose	chemical	CHEBI:17992	sucrose
+galactose	chemical	CHEBI:28260	galactose
+fructose	chemical	CHEBI:28757	fructose
+glycerol	chemical	CHEBI:17754	glycerol
+triglyceride	chemical	CHEBI:17855	triglycerides
+phospholipid	chemical	CHEBI:16247	phospholipid
+lipid	chemical	CHEBI:18059	lipid
+fatty_acid	chemical	CHEBI:35366	fatty acid
+polysaccharide	chemical	CHEBI:18154	polysaccharide
+monosaccharide	chemical	CHEBI:35381	simple sugars
+disaccharide	chemical	CHEBI:36233	disaccharide
+glycogen	chemical	CHEBI:28087	Glycogen
+carbohydrate	chemical	CHEBI:16646	sugars
+polymer	chemical	CHEBI:60027	polymer
+nucleotide	chemical	CHEBI:36976	nucleotides
+amino_acid	chemical	CHEBI:33709	dietary amino acids
+protein	chemical	CHEBI:36080	proteins
+nucleic_acid	chemical	CHEBI:33696	nucleic acid
+adenine	chemical	CHEBI:16708	adenine
+cytosine	chemical	CHEBI:16040	cytosine
+guanine	chemical	CHEBI:16235	guanine
+thymine	chemical	CHEBI:17821	thymine
+uracil	chemical	CHEBI:17568	uracil
+ribose	chemical	CHEBI:33942	ribose
+deoxyribose	chemical	CHEBI:28816	2-deoxy-D-ribose
+phosphate_group	chemical	CHEBI:32958	phosphate group
+phosphate	chemical	CHEBI:26020	phosphate group
+nucleobase	chemical	CHEBI:18282	nitrogenous base
+inorganic_ion	chemical	CHEBI:36914	inorganic ions
+sodium	chemical	CHEBI:29101	sodium
+hemoglobin	chemical	CHEBI:35143	hemoglobin
+carbon_atom	chemical	CHEBI:27594	carbon atoms
+hydrogen_atom	chemical	CHEBI:49637	hydrogen atoms
+oxygen_atom	chemical	CHEBI:25805	oxygen atom
+metabolite	chemical	CHEBI:25212	products of the cellular metabolic reactions
+ribonucleotide	chemical	CHEBI:26561	ribonucleotide
+hormone	chemical	CHEBI:24621	hormone
+ribosome	component	GO:0005840	ribosomes
+cytoplasm	component	GO:0005737	cytoplasm
+membrane	component	GO:0016020	membrane
+plant_cell_wall	component	GO:0009505	plant cell wall
+chromosome	component	GO:0005694	chromosome
+cell	cellType	CL:0000000	cells
+animal_cell	cellType	CL:0000548	Animal cells
+organisms	taxon	NCBITaxon:131567	living organisms
+translation	process	GO:0006412	synthesize proteins
+photosynthesis	process	GO:0015979	photosynthesis
+respiration	process	GO:0045333	cellular respiration
+denaturation	process	GO:0030164	denature
+hydrophobic	phenotype	PATO:0001885	hydrophobic
+hydrophilic	phenotype	PATO:0001887	hydrophilic
+size	phenotype	PATO:0000117	PATO:0000117
+length	phenotype	PATO:0000122	PATO:0000122
+alpha_glucose	chemical	CHEBI:17925	alpha-D-glucose
+beta_glucose	chemical	CHEBI:15903	beta-D-glucose
+starch	chemical	CHEBI:28017	starch
+amylose	chemical	CHEBI:28102	amylose
+amylopectin	chemical	CHEBI:28057	amylopectin
+cellulose	chemical	CHEBI:18246	cellulose
+hexose	chemical	CHEBI:18133	hexose
+pentose	chemical	CHEBI:25901	pentose
+molecule	chemical	CHEBI:25367	molecule
+dipeptide	chemical	CHEBI:46761	dipeptide
+saturated_fa	chemical	CHEBI:26607	saturated fatty acid
+unsaturated_fa	chemical	CHEBI:27208	unsaturated fatty acid
+amino_group	chemical	BLN:amino_group	amine group (NH2)
+carboxy_group	chemical	CHEBI:46883	carboxy group
+heme	chemical	CHEBI:30413	heme
+iron2	chemical	CHEBI:29033	iron(2+)
+solvent	chemical	CHEBI:46787	solvent
+polynucleotide	chemical	CHEBI:15986	polynucleotide
+deoxyribonucleotide	chemical	CHEBI:4431	deoxyribonucleotide
+macromolecule	chemical	CHEBI:33839	macromolecule
+plant_cell	cellType	PO:0009002	plant cell
+xylem	anatomy	PO:0005352	xylem
+body_fluid	anatomy	UBERON:0006314	bodily fluid
+extracellular	component	GO:0005576	extracellular region
+intracellular	component	GO:0005622	intracellular anatomical structure
+lipid_droplet	component	GO:0005811	lipid droplet
+lipid_bilayer	component	BLN:lipid_bilayer	lipid bilayer
+phosphorylation	process	GO:0016310	phosphorylation
+duplex_unwinding	process	BLN:duplex_unwinding	unwinding of the DNA double helix
+strength	phenotype	PATO:0001230	strength
+branched	phenotype	PATO:0000402	branched
+unbranched	phenotype	PATO:0000414	unbranched
+coiled	phenotype	PATO:0000404	coiled
+straight	phenotype	PATO:0002180	straight
+shape	phenotype	PATO:0000052	shape
+monomer	chemical	BLN:monomer	monomer
+chemical_bond	chemical	BLN:chemical_bond	chemical bond
+covalent_bond	chemical	BLN:covalent_bond	covalent bond
+glycosidic_bond	chemical	BLN:glycosidic_bond	glycosidic bond
+a14	chemical	BLN:a14	alpha-1,4 glycosidic bond
+a16	chemical	BLN:a16	alpha-1,6 glycosidic bond
+b14	chemical	BLN:b14	beta-1,4 glycosidic bond
+ester_bond	chemical	BLN:ester_bond	ester bond
+peptide_bond	chemical	BLN:peptide_bond	peptide bond
+phosphodiester_bond	chemical	BLN:phosphodiester_bond	phosphodiester bond
+hydrogen_bond	chemical	BLN:hydrogen_bond	hydrogen bond
+disulfide	chemical	BLN:disulfide	disulfide bridge
+ch_bond	chemical	BLN:ch_bond	carbon-hydrogen bond
+glucose_ring	chemical	BLN:glucose_ring	ring of a glucose molecule
+glucose_c6	chemical	BLN:glucose_c6	carbon atom 6 of glucose
+storage_carbohydrate	chemical	BLN:storage_carbohydrate	storage carbohydrate
+energy_store	chemical	BLN:energy_store	energy store
+branch_end	chemical	BLN:branch_end	branch end of a polysaccharide chain
+microfibril	chemical	BLN:microfibril	cellulose microfibril
+r_group	chemical	BLN:r_group	R group (amino acid side chain)
+fa_r_group	chemical	BLN:fa_r_group	fatty acid R group (hydrocarbon chain)
+saturated_chain	chemical	BLN:saturated_chain	saturated hydrocarbon chain
+unsaturated_chain	chemical	BLN:unsaturated_chain	unsaturated hydrocarbon chain
+fa_tail	chemical	BLN:fa_tail	fatty acid tail
+phosphate_head	chemical	BLN:phosphate_head	phosphate head of a phospholipid
+charged_group	chemical	BLN:charged_group	charged group
+proteinogenic_aa	chemical	BLN:proteinogenic_aa	amino acid found in proteins
+r_group_bond	chemical	BLN:r_group_bond	bond between R groups
+hbond_r	chemical	BLN:hbond_r	hydrogen bond between polar R groups
+ionic_r	chemical	BLN:ionic_r	ionic bond between R groups of opposite charge
+backbone_hbond	chemical	BLN:backbone_hbond	hydrogen bond between groups of the polypeptide backbone
+sulfur_cys	chemical	BLN:sulfur_cys	sulfur atom of a cysteine R group
+prosthetic_group	chemical	BLN:prosthetic_group	non-protein (prosthetic) group
+substrate	chemical	BLN:substrate	substrate of the enzyme
+other_molecule	chemical	BLN:other_molecule	molecule not complementary in shape to the active site
+competitive_inhibitor	chemical	BLN:competitive_inhibitor	competitive inhibitor
+noncompetitive_inhibitor	chemical	BLN:noncompetitive_inhibitor	non-competitive inhibitor
+signalling_molecule	chemical	BLN:signalling_molecule	signalling molecule
+transported_solute	chemical	BLN:transported_solute	molecule or ion carried by the carrier protein
+dna_strand	chemical	BLN:dna_strand	polynucleotide strand of DNA
+base_pair_hbond	chemical	BLN:base_pair_hbond	hydrogen bond between complementary bases
+free_dna_nucleotide	chemical	BLN:free_dna_nucleotide	free DNA nucleotide
+template_base	chemical	BLN:template_base	exposed base on a template strand
+terminal_phosphate_bond	chemical	BLN:terminal_phosphate_bond	bond to the terminal phosphate group of ATP
+backbone	chemical	BLN:backbone	sugar-phosphate backbone of a DNA strand
+dissolved_ion	chemical	BLN:dissolved_ion	dissolved inorganic ion
+water_column	chemical	BLN:water_column	continuous column of water
+enzyme	protein	BLN:enzyme	enzyme
+functional_protein	protein	BLN:functional_protein	functional protein
+quaternary_protein	protein	BLN:quaternary_protein	protein with a quaternary structure
+globular_protein	protein	BLN:globular_protein	globular protein
+antibody	protein	BLN:antibody	antibody
+transport_protein	protein	BLN:transport_protein	membrane transport protein
+protein_hormone	protein	BLN:protein_hormone	protein hormone
+structural_protein	protein	BLN:structural_protein	structural protein
+channel_protein	protein	BLN:channel_protein	channel protein
+carrier_protein	protein	BLN:carrier_protein	carrier protein
+receptor_protein	protein	BLN:receptor_protein	receptor protein
+cotransport_protein	protein	BLN:cotransport_protein	co-transport protein
+dna_helicase	protein	BLN:dna_helicase	DNA helicase
+dna_polymerase	protein	BLN:dna_polymerase	DNA polymerase
+atp_hydrolase	protein	BLN:atp_hydrolase	ATP hydrolase
+atp_synthase	protein	BLN:atp_synthase	ATP synthase
+active_site	component	BLN:active_site	active site of an enzyme
+allosteric_site	component	BLN:allosteric_site	site on an enzyme away from the active site
+es_complex	component	BLN:es_complex	enzyme-substrate complex
+variable_region	component	BLN:variable_region	variable region of an antibody
+antigen_binding_site	component	BLN:antigen_binding_site	antigen-binding site
+binding_site	component	BLN:binding_site	binding site of a receptor protein
+pore	component	BLN:pore	water-filled pore
+bilayer_surface	component	BLN:bilayer_surface	surface of a phospholipid bilayer
+bilayer_core	component	BLN:bilayer_core	hydrophobic interior of a phospholipid bilayer
+polymerisation	process	BLN:polymerisation	polymerisation
+condensation	process	BLN:condensation	condensation reaction
+hydrolysis	process	BLN:hydrolysis	hydrolysis reaction
+mono_condensation	process	BLN:mono_condensation	condensation of two monosaccharides
+glc_condensation	process	BLN:glc_condensation	condensation of many glucose molecules
+tg_formation	process	BLN:tg_formation	condensation of glycerol with three fatty acids
+esterification	process	BLN:esterification	condensation of glycerol with a fatty acid
+aa_condensation	process	BLN:aa_condensation	condensation of two amino acids
+aa_polymerisation	process	BLN:aa_polymerisation	condensation of many amino acids
+nt_condensation	process	BLN:nt_condensation	condensation of two nucleotides
+catalysis	process	BLN:catalysis	catalysis of a reaction
+substrate_binding	process	BLN:substrate_binding	binding of the substrate to the active site
+site_change	process	BLN:site_change	change in shape of the active site
+site_return	process	BLN:site_return	return of the active site to its original shape
+product_release	process	BLN:product_release	release of the products from the active site
+intracellular_reaction	process	BLN:intracellular_reaction	reaction inside a cell
+extracellular_reaction	process	BLN:extracellular_reaction	reaction outside a cell
+enzyme_reactions	process	BLN:enzyme_reactions	enzyme-catalysed reactions
+conformational_change	process	BLN:conformational_change	change of shape of the protein
+ion_diffusion	process	BLN:ion_diffusion	diffusion of ions across a membrane
+polar_diffusion	process	BLN:polar_diffusion	diffusion of polar molecules across a membrane
+diffusion_out	process	BLN:diffusion_out	diffusion out of the cell
+info_transfer	process	BLN:info_transfer	transfer of genetic information from DNA to ribosomes
+semicons	process	BLN:semicons	semi-conservative replication of DNA
+base_hbond_breaking	process	BLN:base_hbond_breaking	breaking of hydrogen bonds between complementary bases
+base_pairing	process	BLN:base_pairing	pairing of free DNA nucleotides with complementary exposed bases
+strand_joining	process	BLN:strand_joining	condensation of adjacent DNA nucleotides
+atp_hydrolysis	process	BLN:atp_hydrolysis	hydrolysis of ATP
+atp_resynthesis	process	BLN:atp_resynthesis	condensation of ADP and inorganic phosphate
+energy_requiring	process	BLN:energy_requiring	energy-requiring reaction
+evaporation	process	BLN:evaporation	evaporation of water
+na_glucose_cotransport	process	BLN:na_glucose_cotransport	co-transport of sodium ions and glucose into a cell
+na_aa_cotransport	process	BLN:na_aa_cotransport	co-transport of sodium ions and amino acids into a cell
+na_export	process	BLN:na_export	active transport of sodium ions out of the cell
+membrane_transport	process	BLN:membrane_transport	transport of a molecule or ion across a membrane
+compactness	phenotype	BLN:compactness	compactness
+branching	phenotype	BLN:branching	degree of branching
+release_rate	phenotype	BLN:release_rate	rate of release of glucose by enzymes
+large	phenotype	BLN:large	large molecular size
+insoluble	phenotype	BLN:insoluble	insoluble in water
+water_potential	phenotype	BLN:water_potential	water potential of the cell
+tensile_strength	phenotype	BLN:tensile_strength	high tensile strength
+nonpolar	phenotype	BLN:nonpolar	non-polar
+charged	phenotype	BLN:charged	electrically charged
+energy_per_mass	phenotype	BLN:energy_per_mass	energy stored per unit mass
+bond_strength	phenotype	BLN:bond_strength	bond strength
+ph_change	phenotype	BLN:ph_change	change in pH
+ph_off	phenotype	BLN:ph_off	pH above or below the optimum of the enzyme
+primary_structure	phenotype	BLN:primary_structure	primary structure of a protein
+aa_order	phenotype	BLN:aa_order	order of amino acids in a polypeptide chain
+secondary_structure	phenotype	BLN:secondary_structure	secondary structure of a protein
+alpha_helix	phenotype	BLN:alpha_helix	alpha helix
+beta_sheet	phenotype	BLN:beta_sheet	beta-pleated sheet
+tertiary_structure	phenotype	BLN:tertiary_structure	tertiary structure of a protein
+specific_3d	phenotype	BLN:specific_3d	specific three-dimensional shape of a folded polypeptide
+protein_function	phenotype	BLN:protein_function	function of a protein
+binding_specificity	phenotype	BLN:binding_specificity	binding specificity of a binding site
+site_shape	phenotype	BLN:site_shape	shape of the active site
+site_tertiary	phenotype	BLN:site_tertiary	tertiary structure of the active site
+enzyme_tertiary	phenotype	BLN:enzyme_tertiary	tertiary structure of the enzyme
+enzyme_properties	phenotype	BLN:enzyme_properties	properties of an enzyme
+comp_substrate	phenotype	BLN:comp_substrate	shape complementary to the substrate
+comp_antigen	phenotype	BLN:comp_antigen	shape complementary to one antigen
+comp_signal	phenotype	BLN:comp_signal	shape complementary to one signalling molecule
+exact_fit	phenotype	BLN:exact_fit	exact fit to the substrate before binding
+like_substrate	phenotype	BLN:like_substrate	shape similar to the substrate
+activation_energy	phenotype	BLN:activation_energy	activation energy of the catalysed reaction
+bond_strain	phenotype	BLN:bond_strain	strain on bonds in the substrate
+rate	phenotype	BLN:rate	rate of an enzyme-catalysed reaction
+temp_below	phenotype	BLN:temp_below	rise in temperature below the optimum
+temp_rise	phenotype	BLN:temp_rise	rise in temperature
+temp_above	phenotype	BLN:temp_above	temperature above the optimum
+kinetic_energy	phenotype	BLN:kinetic_energy	kinetic energy of molecules
+collisions	phenotype	BLN:collisions	frequency of collisions between enzyme and substrate
+enzyme_conc	phenotype	BLN:enzyme_conc	enzyme concentration with substrate in excess
+substrate_conc_low	phenotype	BLN:substrate_conc_low	substrate concentration below saturation of the active sites
+substrate_conc_sat	phenotype	BLN:substrate_conc_sat	substrate concentration above saturation of the active sites
+substrate_conc	phenotype	BLN:substrate_conc	substrate concentration
+inhibitor_conc	phenotype	BLN:inhibitor_conc	inhibitor concentration
+comp_inhibition	phenotype	BLN:comp_inhibition	inhibition by a competitive inhibitor
+noncomp_inhibition	phenotype	BLN:noncomp_inhibition	inhibition by a non-competitive inhibitor
+r_charge	phenotype	BLN:r_charge	change in the charges on R groups
+genetic_information	phenotype	BLN:genetic_information	genetic information
+double_helix	phenotype	BLN:double_helix	double helix
+sequences	phenotype	BLN:sequences	number of possible sequences for a given chain length
+continuity	phenotype	BLN:continuity	genetic continuity between generations of cells
+energy_releasing	phenotype	BLN:energy_releasing	energy-releasing
+reactivity	phenotype	BLN:reactivity	reactivity of the phosphorylated compound
+heat_capacity	phenotype	BLN:heat_capacity	high specific heat capacity
+temp_change	phenotype	BLN:temp_change	change in temperature
+latent_heat	phenotype	BLN:latent_heat	high latent heat of vaporisation
+water_loss	phenotype	BLN:water_loss	water lost per unit of cooling by evaporation
+body_temp	phenotype	BLN:body_temp	body temperature
+cohesion	phenotype	BLN:cohesion	strong cohesion between water molecules
+surface_tension	phenotype	BLN:surface_tension	surface tension where water meets air
+high_conc	phenotype	BLN:high_conc	high concentration
+low_conc	phenotype	BLN:low_conc	very low concentration
+ion_properties	phenotype	BLN:ion_properties	properties of an ion
+ion_role	phenotype	BLN:ion_role	role of an ion in an organism
+h_conc	phenotype	BLN:h_conc	concentration of hydrogen ions
+ph	phenotype	BLN:ph	pH
+protein_shape	phenotype	BLN:protein_shape	shape of a protein
+na_gradient	phenotype	BLN:na_gradient	concentration gradient of sodium ions
+diversity	phenotype	BLN:diversity	diversity of form
+structure_function	phenotype	BLN:structure_function	structure and function of cells and whole organisms
+tertiary_stability	phenotype	BLN:tertiary_stability	stability of the tertiary structure of a protein

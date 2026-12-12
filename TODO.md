@@ -39,13 +39,12 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 | id | goal | measure | now |
 |---|---|---|---|
-| G1 | Formalise 90 percent of A-level biology in Lean | share of AQA 7402 knowledge rows (`data/alevel/spec.tsv`) whose claims all compile and, read back in English, say the whole row. OCR A and 200 mark-scheme points are checks we do not tune to | 0.3 percent: 1 of 301 AQA knowledge rows said whole by their compiled claims read back in English; 97 in part, 50 not at all, 153 with no claim (`scripts/coverage/g1.py`, Haiku judge, `docs/g1-judge.md`; claims chosen with the judge in the loop, G1.12). 121 rows are topic headings; 12 (section 3.1) are judged against 73 pinned required facts. The G1.1 keyword baseline was 17.6 percent |
+| G1 | Formalise 90 percent of A-level biology in Lean | share of AQA 7402 knowledge rows (`data/alevel/spec.tsv`) whose claims all compile and, read back in English, say the whole row. OCR A and 200 mark-scheme points are checks we do not tune to | 12.6 percent: 38 of 301 AQA knowledge rows said whole by their compiled claims read back in English; 105 in part, 30 not at all, 128 with no claim (`scripts/coverage/g1.py`, Haiku judge, `docs/g1-judge.md`; a rerun moves it by about 2 rows). 37 of the 38 are in section 3.1, written row by row (G1.4: 37 of 53 rows; 181 of its 276 terms are local and no claim has evidence yet). 121 rows are topic headings; 12 (section 3.1) are judged against 73 pinned required facts, 58 stated. Before G1.4: 0.3 percent |
 | G2 | Capture 90 percent of human immunology, with evidence, in a formal model | the lowest of five shares, each stated in Lean with a paper: immune cells (CL, 576), processes (GO, 662), genes (GO annotation, 1,364), reactions (Reactome, 1,917), inborn errors (IUIS, 559); lists in `data/immunology/` | 12.0 percent, set by cells: cells 69 of 576 (12.0), processes 258 of 662 (39.0), genes 1,364 of 1,364 (by construction), reactions 1,894 of 1,917 (98.8; 505 in full), inborn errors 344 of 559 (61.5). PRs 29 to 35 and 39 |
-| G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 0 of 100 small. Parkinson's lowest share 0 (genes, treatments); steps 15.8 percent |
+| G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 0 of 100 small. Parkinson's lowest share 3.2 percent (symptoms, 4 of 124); steps 15.8, treatments 62.1, genes 73.3 percent |
 
 ## In progress
 
-- **G3.8** Parkinson's genes and treatments joined to the model. Fable 5.2, delegated worktree, started 2026-12-12 06:51 UTC.
 
 ## Ready
 
@@ -105,8 +104,18 @@ Days 1 to 3:
   the judge. About 12 of these rows are skills filed as knowledge (see "G1 denominator").
 - **G1.3 Blockers ranked** (bulk; after G1.2). Tag each uncovered AQA row with one of the 12
   fixed blockers.
-- **G1.4 One AQA section end to end** (bulk, deep review; after G1.2). 3.1 biological molecules,
-  from the specification; cost per row.
+- **G1.4b Finish section 3.1** (code, small; from G1.4, PR 40). Three rows need only better claims: 3.1.2-1
+  (glucose, galactose, fructose as monomers of carbohydrates), 3.1.4.2-2 (the site moulds round the substrate; the
+  enzyme is free to act again), 3.1.5.1-5 (RNA is short). Edit `data/alevel/written/aqa-3.1.tsv`, run
+  `scripts/alevel/emit_written.py`, build `ALevel`, rerun selector and judge. The other 12 rows wait on C12; 3.1.3-5 fell to "in part" on a rerun (say "a phosphate group replaces one fatty acid" outright).
+- **G1.17 A source for each written claim** (bulk; ready: Kimball claims are in `data/textbook/kimball/claims/`, PR 37). The 391 statements of
+  `BioLean/Lib/ALevel/AQA31.lean` carry no evidence. Match each to a Kimball sentence (or a ChEBI or GO axiom) and
+  emit it as evidence; report how many find one.
+- **C12 A reason link between two claims** (deep; prototype beside the core; from G1.4). "C1 because C2" over
+  existing claims: `mediatedBy` covers only effects. It held back 4 of the 16 unfinished rows of section 3.1 and
+  "how structure suits function" rows recur in 3.2, 3.3 and 3.6. Also weigh a reaction former (a process named by
+  its inputs and outputs) and a condition on a quantity: together about 35 of G1.4's 181 local terms.
+  `docs/g1-judge.md`, "What the core could not say".
 - **G2.4 Evidence by species** (code; G2.1 merged). Human against other species in the immune
   annotations and Reactome reactions.
 
@@ -135,11 +144,22 @@ Days 6 to 10:
   One link (reactive astrogliosis raises oxidative stress) already has 1 sound paper.
   Models (G3.6): `run --searcher-model haiku --checker-model haiku --link-workers 5`, then Opus re-checks the
   quotes marked sound (`check --checker-model opus`); about $2 search and $4 re-check for 56 links.
+- **G3.8b Parkinson's: the last genes and treatments** (bulk; G3.8 merged, ready). Genes 11 of 15, treatments 18 of
+  29. One paper short: LRRK2, FBXO7, VPS13C, MAPT, ropinirole, biperiden. No sound quote: istradefylline,
+  trihexyphenidyl, benztropine. Not searched: atropine, ethopropazine, methixene, orphenadrine, procyclidine.
+  Next step: add the 5 unsearched drugs to `data/evidence/parkinsons_join_links.json` (resting tremor, as
+  trihexyphenidyl), rerun with `--max-papers 48` for the 9 short links (cached papers cost nothing), at most 5
+  searches side by side (Europe PMC answered 503 at 14). Commands: `docs/g3-joins.md`, "How to rerun".
+- **G3.8c Genes and treatments for the other large diseases** (bulk; after G3.10 gives a second model). The G3.8
+  design and scripts take any disease: `chembl_mechanisms.py <slug>`, a `<slug>_join_links.json`, `render_joins.py`.
+  About $0.29 a link.
 - **G3.12 Drug-to-target links from ChEMBL for every disease** (code; after G3.8; coordinator rule 4 check,
   2026-12-12 07:xx UTC). The treatments checklist needs each drug joined to a step it acts on. ChEMBL's
   `drug_mechanism` table gives drug, target and action type, with `mechanism_refs` (PubMed, FDA label) as
-  citations, for all approved drugs. If G3.8 joined Parkinson's drugs by hand, import this once for all 110
-  diseases and link each target gene to its model step via GO or Reactome; count how many treatment rows it closes.
+  citations, for all approved drugs. G3.8 (PR 42) imports it per disease (`scripts/diseases/chembl_mechanisms.py
+  <slug>`; Parkinson's: a target for 27 of 29 drugs, 17 PubMed ids, mostly labels) and used it to pick each drug's
+  step by hand from its class. Left to do: run it for all 110 diseases and link each target gene to its model step
+  via GO or Reactome; count how many treatment rows it closes.
 - **G1.5 Hard-topic probe** (deep; after G1.2). 40 rows from genetics, populations, ecosystems.
 - **G1.6 OCR A as the untuned check** (bulk; after G1.4).
 - **C6 More ontologies on existing kinds; local-term table and lint** (code; G3.3 merged, ready). Start
@@ -160,7 +180,11 @@ Days 10 to 14:
   the Lean core now; compile them as G1.11 does for OpenStax (check each `now` claim has a signed effect; review found a few that do not), then count AQA rows newly said whole.
 - **G1.11 Compile the A-level rows OpenStax already states** (code; after G1.2). Rows with
   `all_textbook_status=covered` but Lean `status` not `covered` in `data/alevel/mapping.tsv`.
-- **G1.9 AQA sections 3.2 to 3.8** (bulk; after G1.4, C6). One task each, a to g.
+- **G1.9 AQA sections 3.2 to 3.8** (bulk; G1.4 merged; ready for the 139 plain rows, heading rows wait on G1.13b to h).
+  One task each, a to g, by the G1.4 route (`data/alevel/written/<board>-<section>.tsv`, `emit_written.py`).
+  Measured on 3.1: 25 minutes of one Fable session and $0.40 of selector and judge calls for 53 rows, 7.4 claims
+  and 3.4 new local terms a row; 35 of 41 plain rows and 2 of 12 heading rows came out whole. Reuse
+  `written/entities.tsv` before adding a local term. Rule 5: try Opus or Sonnet as the writer on one section first.
 - **G2.10 Open immunology chapters as a check** (bulk; after G2.3, G2.8).
 - **G3.9 Ten inborn errors of immunity end to end** (bulk; after G3.6; G2.9 merged). Cost per disease.
 - **G3.10 Second large disease: rheumatoid arthritis baseline** (code, bulk; G3.3 and G3.2 merged, ready).
@@ -217,6 +241,14 @@ Any time:
   at 0.5, 0.7 and 0.8 are in `CHANGELOG.md`). Recommendation: Open Targets for all 10 at 0.7,
   keeping the Mendelian genes as a marked subset, so every disease's list means the same thing.
 
+- **Ioflupane on Parkinson's treatment checklist (from G3.8).** ChEMBL lists it as approved for Parkinson's, but
+  it is a diagnostic imaging agent (ChEMBL mechanism: "Diagnostic agent"), so it can never be joined to a step
+  and caps the treatments share at 28 of 29 (96.6 percent). Recommendation: drop drugs whose only ChEMBL
+  mechanism is "Diagnostic agent" from every treatments checklist, in `build_disease_data.py`.
+- **Do drugs joined only to a symptom count (from G3.8)?** Pimavanserin (hallucinations) and rivastigmine
+  (dementia) relieve a symptom without acting on a modelled step; `g3.py` counts them (2 of the 18).
+  Recommendation: yes, count them, reported apart, since the checklist is approved treatments, not
+  disease-modifying ones.
 - **A person checks the agents' marks:** 50 marks, about an hour, once per line before a bulk run.
   Dan or a specialist. No person has checked a mark yet.
 - **Copied exam text on GitHub:** Dan is emailing GitHub Support (2026-12-12) to purge commits
@@ -272,6 +304,22 @@ Any time:
   Whole search, Opus re-checking every quote marked sound: Haiku searcher 42 of 48 confirmed, 9 links at the bar,
   **$0.018 per confirmed sound quote**; Sonnet searcher 34 of 40, 8 links, $0.155. Use Haiku plus an Opus re-check
   of sound quotes ($0.03 each). Spend $9.35. `docs/programs/12-disease-pathophysiology.md` section 17.
+- 2026-12-12 pull request 42 (G3.8, Fable 5.2): Parkinson's genes and treatments joined to the model
+  (`docs/g3-joins.md`). One statement each, in the existing core: gene or drug has a signed effect on a step;
+  COMT and decarboxylase inhibitors go through the amount of levodopa (`viaAmount`). **Genes 0 to 11 of 15 (73.3
+  percent), treatments 0 to 18 of 29 (62.1 percent); Parkinson's lowest share 0 to 3.2 percent (symptoms).** 38
+  links searched, 29 at the 2-paper bar, 156 sound quotes (1 more rejected in review, `rejected.tsv`), $11.03 ($0.07 a sound quote). Rule 4: ChEMBL
+  mechanism of action gives drug to target for 27 of 29 drugs and picks the step, but no quotes; GenCC, DisMech
+  and Open Targets state no gene-to-step link. 90 of 143 kept quotes are from reviews. Works under either
+  meaning of the gene checklist (match is by HGNC id; only the denominator changes).
+- 2026-12-12 pull request 40 (G1.4, Fable 5.2): AQA section 3.1 written row by row. **G1 0.3 to 12.6 percent (38 of
+  301); 37 of the 53 rows of 3.1 said whole**, 15 in part, 1 with no claim; 58 of 73 required facts. 391 claims in
+  the existing core (`BioLean/Lib/ALevel/`, from `data/alevel/written/`), no core change. Opus as second judge: 39
+  whole, same verdict on 44 of 52; a rerun moved 2 rows. **Soft spot:** 181 of 276 terms are local and 277 claims use one; no evidence
+  attached. Cost: 25 minutes, $1.85 of model calls ($0.40 without the Opus check). Rule 4: a reason link between
+  claims is the construct worth a prototype (C12); a reaction former and a quantity condition would remove local
+  terms, not rows. Kimball (PR 37) merged after the claims were written, so no source sentences were used.
+
 - 2026-12-12 pull request 39 (G2.16, Opus 5.5): CL definition papers cited as PMCID or DOI, turned into PMIDs
   (14 of 16; `cells_def_refs.tsv`). **Cells share 64 to 69 of 576 (12.0 percent)**; 17 cells gain a paper, 5 with all three.
   18 still have none: their definitions cite only textbooks. Rule 4: no source cites lineage; CellMarker 2.0 states

@@ -1,0 +1,644 @@
+{
+ "_about": "G3.8: one link per Parkinson's checklist gene or treatment, joining it to a step (or symptom) of the model. Gene links are worded as the literature words them (loss of the gene raises the step's failure); 'lean' is the statement about the gene's normal product, so its sign can be the other way round. Treatment links name the step the drug acts on, chosen from the ChEMBL mechanism of action (data/diseases/joins/parkinsons_treatment_mechanisms.tsv).",
+ "context": "Parkinson's disease",
+ "lean": {
+  "imports": [
+   "BioLean",
+   "BioLean.Stress.Parkinsons.JoinEntities"
+  ],
+  "namespace": "BioLean.Stress.Parkinsons"
+ },
+ "links": [
+  {
+   "id": "G-SNCA",
+   "checklist": "genes",
+   "item_id": "HGNC:11138",
+   "item_label": "SNCA",
+   "dismech_step": "4",
+   "agent": "SNCA (alpha-synuclein gene) multiplication or pathogenic mutation",
+   "effect": "raises",
+   "target": "Alpha-Synuclein Aggregation",
+   "meaning": "More alpha-synuclein from the SNCA gene (duplication, triplication, overexpression) or a pathogenic SNCA point mutation (A53T, A30P, E46K) drives alpha-synuclein to aggregate into oligomers, fibrils or Lewy-like inclusions. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function mutation, deficiency) counts when the loss worsens the step; evidence from gain of function counts when the gain worsens the step. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with Parkinson's disease alone is not the link.",
+   "lean": {
+    "name": "gene_SNCA_inclusionAssembly",
+    "text": "SNCA raises alpha-synuclein aggregation",
+    "claim": ".effect g_SNCA .pos (.process inclusionAssembly)"
+   }
+  },
+  {
+   "id": "G-GBA1",
+   "checklist": "genes",
+   "item_id": "HGNC:4177",
+   "item_label": "GBA1",
+   "dismech_step": "13",
+   "agent": "Loss of GBA1 (glucocerebrosidase, GCase) function",
+   "effect": "raises",
+   "target": "Autophagy-Lysosome Pathway Dysfunction",
+   "meaning": "Autophagy-lysosome pathway dysfunction means impaired autophagy, autophagic flux, lysosomal function or lysosomal protein degradation. Accumulation of alpha-synuclein alone is not the target. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function mutation, deficiency) counts when the loss worsens the step; evidence from gain of function counts when the gain worsens the step. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with Parkinson's disease alone is not the link.",
+   "lean": {
+    "name": "gene_GBA1_autophagy",
+    "text": "GBA1 supports autophagy and lysosomal degradation",
+    "claim": ".effect g_GBA1 .pos (.process autophagy)"
+   }
+  },
+  {
+   "id": "G-LRRK2",
+   "checklist": "genes",
+   "item_id": "HGNC:18618",
+   "item_label": "LRRK2",
+   "dismech_step": "13",
+   "agent": "LRRK2 pathogenic mutation (such as G2019S; raised LRRK2 kinase activity)",
+   "effect": "raises",
+   "target": "Autophagy-Lysosome Pathway Dysfunction",
+   "meaning": "Autophagy-lysosome pathway dysfunction means impaired autophagy, autophagic flux, lysosomal function or lysosomal protein degradation. Accumulation of alpha-synuclein alone is not the target. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function mutation, deficiency) counts when the loss worsens the step; evidence from gain of function counts when the gain worsens the step. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with Parkinson's disease alone is not the link.",
+   "lean": {
+    "name": "gene_LRRK2_autophagy",
+    "text": "LRRK2 kinase activity lowers autophagy and lysosomal function",
+    "claim": ".effect g_LRRK2 .neg (.process autophagy)"
+   }
+  },
+  {
+   "id": "G-PINK1",
+   "checklist": "genes",
+   "item_id": "HGNC:14581",
+   "item_label": "PINK1",
+   "dismech_step": "5",
+   "agent": "Loss of PINK1 function",
+   "effect": "raises",
+   "target": "Mitochondrial Dysfunction",
+   "meaning": "Mitochondrial dysfunction here means impaired mitochondrial respiration: lower complex I or respiratory chain activity, oxygen consumption, ATP production or membrane potential. Impaired mitophagy alone, or altered mitochondrial shape alone, is not the target. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function mutation, deficiency) counts when the loss worsens the step; evidence from gain of function counts when the gain worsens the step. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with Parkinson's disease alone is not the link.",
+   "lean": {
+    "name": "gene_PINK1_oxPhos",
+    "text": "PINK1 supports mitochondrial respiration",
+    "claim": ".effect g_PINK1 .pos (.process oxPhos)"
+   }
+  },
+  {
+   "id": "G-PRKN",
+   "checklist": "genes",
+   "item_id": "HGNC:8607",
+   "item_label": "PRKN",
+   "dismech_step": "5",
+   "agent": "Loss of parkin (PRKN, PARK2) function",
+   "effect": "raises",
+   "target": "Mitochondrial Dysfunction",
+   "meaning": "Mitochondrial dysfunction here means impaired mitochondrial respiration: lower complex I or respiratory chain activity, oxygen consumption, ATP production or membrane potential. Impaired mitophagy alone, or altered mitochondrial shape alone, is not the target. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function mutation, deficiency) counts when the loss worsens the step; evidence from gain of function counts when the gain worsens the step. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with Parkinson's disease alone is not the link.",
+   "lean": {
+    "name": "gene_PRKN_oxPhos",
+    "text": "PRKN (parkin) supports mitochondrial respiration",
+    "claim": ".effect g_PRKN .pos (.process oxPhos)"
+   }
+  },
+  {
+   "id": "G-PARK7",
+   "checklist": "genes",
+   "item_id": "HGNC:16369",
+   "item_label": "PARK7",
+   "dismech_step": "25",
+   "agent": "Loss of DJ-1 (PARK7) function",
+   "effect": "raises",
+   "target": "Oxidative Stress",
+   "meaning": "Oxidative stress means raised reactive oxygen species or oxidative damage in cells. Raised sensitivity to an oxidant toxin, with cell death as the only readout, is not the target. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function mutation, deficiency) counts when the loss worsens the step; evidence from gain of function counts when the gain worsens the step. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with Parkinson's disease alone is not the link.",
+   "lean": {
+    "name": "gene_PARK7_oxidativeStress",
+    "text": "PARK7 (DJ-1) lowers oxidative stress",
+    "claim": ".effect g_PARK7 .neg (.phenotype oxidativeStress)"
+   }
+  },
+  {
+   "id": "G-VPS35",
+   "checklist": "genes",
+   "item_id": "HGNC:13487",
+   "item_label": "VPS35",
+   "dismech_step": "13",
+   "agent": "VPS35 pathogenic mutation (D620N) or loss of VPS35",
+   "effect": "raises",
+   "target": "Autophagy-Lysosome Pathway Dysfunction",
+   "meaning": "Autophagy-lysosome pathway dysfunction means impaired autophagy, autophagic flux, lysosomal function or lysosomal protein degradation. Accumulation of alpha-synuclein alone is not the target. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function mutation, deficiency) counts when the loss worsens the step; evidence from gain of function counts when the gain worsens the step. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with Parkinson's disease alone is not the link.",
+   "lean": {
+    "name": "gene_VPS35_autophagy",
+    "text": "VPS35 supports autophagy and lysosomal degradation",
+    "claim": ".effect g_VPS35 .pos (.process autophagy)"
+   }
+  },
+  {
+   "id": "G-ATP13A2",
+   "checklist": "genes",
+   "item_id": "HGNC:30213",
+   "item_label": "ATP13A2",
+   "dismech_step": "13",
+   "agent": "Loss of ATP13A2 (PARK9) function",
+   "effect": "raises",
+   "target": "Autophagy-Lysosome Pathway Dysfunction",
+   "meaning": "Autophagy-lysosome pathway dysfunction means impaired autophagy, autophagic flux, lysosomal function or lysosomal protein degradation. Accumulation of alpha-synuclein alone is not the target. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function mutation, deficiency) counts when the loss worsens the step; evidence from gain of function counts when the gain worsens the step. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with Parkinson's disease alone is not the link.",
+   "lean": {
+    "name": "gene_ATP13A2_autophagy",
+    "text": "ATP13A2 supports autophagy and lysosomal degradation",
+    "claim": ".effect g_ATP13A2 .pos (.process autophagy)"
+   }
+  },
+  {
+   "id": "G-CHCHD2",
+   "checklist": "genes",
+   "item_id": "HGNC:21645",
+   "item_label": "CHCHD2",
+   "dismech_step": "5",
+   "agent": "Loss or pathogenic mutation of CHCHD2",
+   "effect": "raises",
+   "target": "Mitochondrial Dysfunction",
+   "meaning": "Mitochondrial dysfunction here means impaired mitochondrial respiration: lower complex I or respiratory chain activity, oxygen consumption, ATP production or membrane potential. Impaired mitophagy alone, or altered mitochondrial shape alone, is not the target. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function mutation, deficiency) counts when the loss worsens the step; evidence from gain of function counts when the gain worsens the step. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with Parkinson's disease alone is not the link.",
+   "lean": {
+    "name": "gene_CHCHD2_oxPhos",
+    "text": "CHCHD2 supports mitochondrial respiration",
+    "claim": ".effect g_CHCHD2 .pos (.process oxPhos)"
+   }
+  },
+  {
+   "id": "G-FBXO7",
+   "checklist": "genes",
+   "item_id": "HGNC:13586",
+   "item_label": "FBXO7",
+   "dismech_step": "5",
+   "agent": "Loss of FBXO7 (PARK15) function",
+   "effect": "raises",
+   "target": "Mitochondrial Dysfunction",
+   "meaning": "Mitochondrial dysfunction here means impaired mitochondrial respiration: lower complex I or respiratory chain activity, oxygen consumption, ATP production or membrane potential. Impaired mitophagy alone, or altered mitochondrial shape alone, is not the target. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function mutation, deficiency) counts when the loss worsens the step; evidence from gain of function counts when the gain worsens the step. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with Parkinson's disease alone is not the link.",
+   "lean": {
+    "name": "gene_FBXO7_oxPhos",
+    "text": "FBXO7 supports mitochondrial respiration",
+    "claim": ".effect g_FBXO7 .pos (.process oxPhos)"
+   }
+  },
+  {
+   "id": "G-PLA2G6",
+   "checklist": "genes",
+   "item_id": "HGNC:9039",
+   "item_label": "PLA2G6",
+   "dismech_step": "5",
+   "agent": "Loss of PLA2G6 (iPLA2-beta, PARK14) function",
+   "effect": "raises",
+   "target": "Mitochondrial Dysfunction",
+   "meaning": "Mitochondrial dysfunction here means impaired mitochondrial respiration: lower complex I or respiratory chain activity, oxygen consumption, ATP production or membrane potential. Impaired mitophagy alone, or altered mitochondrial shape alone, is not the target. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function mutation, deficiency) counts when the loss worsens the step; evidence from gain of function counts when the gain worsens the step. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with Parkinson's disease alone is not the link.",
+   "lean": {
+    "name": "gene_PLA2G6_oxPhos",
+    "text": "PLA2G6 supports mitochondrial respiration",
+    "claim": ".effect g_PLA2G6 .pos (.process oxPhos)"
+   }
+  },
+  {
+   "id": "G-DNAJC6",
+   "checklist": "genes",
+   "item_id": "HGNC:15469",
+   "item_label": "DNAJC6",
+   "dismech_step": "28",
+   "agent": "Loss of auxilin (DNAJC6) function",
+   "effect": "raises",
+   "target": "Synaptic Dysfunction",
+   "meaning": "Synaptic dysfunction here means an impaired synaptic vesicle cycle: defective synaptic vesicle endocytosis, recycling or uncoating at nerve terminals. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function mutation, deficiency) counts when the loss worsens the step; evidence from gain of function counts when the gain worsens the step. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with Parkinson's disease alone is not the link.",
+   "lean": {
+    "name": "gene_DNAJC6_synapticVesicleCycle",
+    "text": "DNAJC6 (auxilin) supports the synaptic vesicle cycle",
+    "claim": ".effect g_DNAJC6 .pos (.process synapticVesicleCycle)"
+   }
+  },
+  {
+   "id": "G-SYNJ1",
+   "checklist": "genes",
+   "item_id": "HGNC:11503",
+   "item_label": "SYNJ1",
+   "dismech_step": "28",
+   "agent": "Loss or pathogenic mutation of synaptojanin 1 (SYNJ1)",
+   "effect": "raises",
+   "target": "Synaptic Dysfunction",
+   "meaning": "Synaptic dysfunction here means an impaired synaptic vesicle cycle: defective synaptic vesicle endocytosis, recycling or uncoating at nerve terminals. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function mutation, deficiency) counts when the loss worsens the step; evidence from gain of function counts when the gain worsens the step. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with Parkinson's disease alone is not the link.",
+   "lean": {
+    "name": "gene_SYNJ1_synapticVesicleCycle",
+    "text": "SYNJ1 (synaptojanin 1) supports the synaptic vesicle cycle",
+    "claim": ".effect g_SYNJ1 .pos (.process synapticVesicleCycle)"
+   }
+  },
+  {
+   "id": "G-VPS13C",
+   "checklist": "genes",
+   "item_id": "HGNC:23594",
+   "item_label": "VPS13C",
+   "dismech_step": "13",
+   "agent": "Loss of VPS13C function",
+   "effect": "raises",
+   "target": "Autophagy-Lysosome Pathway Dysfunction",
+   "meaning": "Autophagy-lysosome pathway dysfunction means impaired autophagy, autophagic flux, lysosomal function or lysosomal protein degradation. Accumulation of alpha-synuclein alone is not the target. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function mutation, deficiency) counts when the loss worsens the step; evidence from gain of function counts when the gain worsens the step. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with Parkinson's disease alone is not the link.",
+   "lean": {
+    "name": "gene_VPS13C_autophagy",
+    "text": "VPS13C supports autophagy and lysosomal function",
+    "claim": ".effect g_VPS13C .pos (.process autophagy)"
+   }
+  },
+  {
+   "id": "G-MAPT",
+   "checklist": "genes",
+   "item_id": "HGNC:6893",
+   "item_label": "MAPT",
+   "dismech_step": "1",
+   "agent": "MAPT (tau) pathogenic mutation or tau pathology",
+   "effect": "raises",
+   "target": "Dopaminergic Neuron Loss",
+   "meaning": "Mutant or aggregated tau from the MAPT gene causes loss of dopaminergic neurons in the substantia nigra. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function mutation, deficiency) counts when the loss worsens the step; evidence from gain of function counts when the gain worsens the step. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with Parkinson's disease alone is not the link.",
+   "lean": {
+    "name": "gene_MAPT_nigralNeuronLoss",
+    "text": "MAPT (tau) raises loss of nigral dopaminergic neurons",
+    "claim": ".effect g_MAPT .pos (.phenotype nigralNeuronLoss)"
+   }
+  },
+  {
+   "id": "T-levodopa",
+   "checklist": "treatments",
+   "item_id": "CHEMBL1009",
+   "item_label": "LEVODOPA",
+   "dismech_step": "2",
+   "drug_class": "dopamine precursor",
+   "agent": "Levodopa (L-DOPA)",
+   "effect": "raises",
+   "target": "Dopaminergic Transmission (brain dopamine levels or dopamine receptor stimulation)",
+   "meaning": "The drug restores dopaminergic transmission in the brain: it is converted to dopamine, raises dopamine levels or release, slows dopamine breakdown, or directly stimulates dopamine receptors. The quote itself must name the drug and say that it does one of these. A quote that only says the drug improves motor symptoms, or only names its drug class (for example 'a MAO-B inhibitor') without saying what that does to dopamine, is not the link.",
+   "lean": {
+    "name": "drug_levodopa_dopaminergicTransmission",
+    "text": "levodopa raises dopaminergic transmission",
+    "claim": ".effect levodopa .pos (.process dopaminergicTransmission)"
+   }
+  },
+  {
+   "id": "T-apomorphine",
+   "checklist": "treatments",
+   "item_id": "CHEMBL53",
+   "item_label": "APOMORPHINE",
+   "dismech_step": "2",
+   "drug_class": "dopamine receptor agonist",
+   "agent": "Apomorphine",
+   "effect": "raises",
+   "target": "Dopaminergic Transmission (brain dopamine levels or dopamine receptor stimulation)",
+   "meaning": "The drug restores dopaminergic transmission in the brain: it is converted to dopamine, raises dopamine levels or release, slows dopamine breakdown, or directly stimulates dopamine receptors. The quote itself must name the drug and say that it does one of these. A quote that only says the drug improves motor symptoms, or only names its drug class (for example 'a MAO-B inhibitor') without saying what that does to dopamine, is not the link.",
+   "lean": {
+    "name": "drug_apomorphine_dopaminergicTransmission",
+    "text": "apomorphine raises dopaminergic transmission",
+    "claim": ".effect apomorphine .pos (.process dopaminergicTransmission)"
+   }
+  },
+  {
+   "id": "T-bromocriptine",
+   "checklist": "treatments",
+   "item_id": "CHEMBL493",
+   "item_label": "BROMOCRIPTINE",
+   "dismech_step": "2",
+   "drug_class": "dopamine receptor agonist",
+   "agent": "Bromocriptine",
+   "effect": "raises",
+   "target": "Dopaminergic Transmission (brain dopamine levels or dopamine receptor stimulation)",
+   "meaning": "The drug restores dopaminergic transmission in the brain: it is converted to dopamine, raises dopamine levels or release, slows dopamine breakdown, or directly stimulates dopamine receptors. The quote itself must name the drug and say that it does one of these. A quote that only says the drug improves motor symptoms, or only names its drug class (for example 'a MAO-B inhibitor') without saying what that does to dopamine, is not the link.",
+   "lean": {
+    "name": "drug_bromocriptine_dopaminergicTransmission",
+    "text": "bromocriptine raises dopaminergic transmission",
+    "claim": ".effect bromocriptine .pos (.process dopaminergicTransmission)"
+   }
+  },
+  {
+   "id": "T-cabergoline",
+   "checklist": "treatments",
+   "item_id": "CHEMBL1201087",
+   "item_label": "CABERGOLINE",
+   "dismech_step": "2",
+   "drug_class": "dopamine receptor agonist",
+   "agent": "Cabergoline",
+   "effect": "raises",
+   "target": "Dopaminergic Transmission (brain dopamine levels or dopamine receptor stimulation)",
+   "meaning": "The drug restores dopaminergic transmission in the brain: it is converted to dopamine, raises dopamine levels or release, slows dopamine breakdown, or directly stimulates dopamine receptors. The quote itself must name the drug and say that it does one of these. A quote that only says the drug improves motor symptoms, or only names its drug class (for example 'a MAO-B inhibitor') without saying what that does to dopamine, is not the link.",
+   "lean": {
+    "name": "drug_cabergoline_dopaminergicTransmission",
+    "text": "cabergoline raises dopaminergic transmission",
+    "claim": ".effect cabergoline .pos (.process dopaminergicTransmission)"
+   }
+  },
+  {
+   "id": "T-pergolide",
+   "checklist": "treatments",
+   "item_id": "CHEMBL531",
+   "item_label": "PERGOLIDE",
+   "dismech_step": "2",
+   "drug_class": "dopamine receptor agonist",
+   "agent": "Pergolide",
+   "effect": "raises",
+   "target": "Dopaminergic Transmission (brain dopamine levels or dopamine receptor stimulation)",
+   "meaning": "The drug restores dopaminergic transmission in the brain: it is converted to dopamine, raises dopamine levels or release, slows dopamine breakdown, or directly stimulates dopamine receptors. The quote itself must name the drug and say that it does one of these. A quote that only says the drug improves motor symptoms, or only names its drug class (for example 'a MAO-B inhibitor') without saying what that does to dopamine, is not the link.",
+   "lean": {
+    "name": "drug_pergolide_dopaminergicTransmission",
+    "text": "pergolide raises dopaminergic transmission",
+    "claim": ".effect pergolide .pos (.process dopaminergicTransmission)"
+   }
+  },
+  {
+   "id": "T-piribedil",
+   "checklist": "treatments",
+   "item_id": "CHEMBL1371770",
+   "item_label": "PIRIBEDIL",
+   "dismech_step": "2",
+   "drug_class": "dopamine receptor agonist",
+   "agent": "Piribedil",
+   "effect": "raises",
+   "target": "Dopaminergic Transmission (brain dopamine levels or dopamine receptor stimulation)",
+   "meaning": "The drug restores dopaminergic transmission in the brain: it is converted to dopamine, raises dopamine levels or release, slows dopamine breakdown, or directly stimulates dopamine receptors. The quote itself must name the drug and say that it does one of these. A quote that only says the drug improves motor symptoms, or only names its drug class (for example 'a MAO-B inhibitor') without saying what that does to dopamine, is not the link.",
+   "lean": {
+    "name": "drug_piribedil_dopaminergicTransmission",
+    "text": "piribedil raises dopaminergic transmission",
+    "claim": ".effect piribedil .pos (.process dopaminergicTransmission)"
+   }
+  },
+  {
+   "id": "T-pramipexole",
+   "checklist": "treatments",
+   "item_id": "CHEMBL301265",
+   "item_label": "PRAMIPEXOLE",
+   "dismech_step": "2",
+   "drug_class": "dopamine receptor agonist",
+   "agent": "Pramipexole",
+   "effect": "raises",
+   "target": "Dopaminergic Transmission (brain dopamine levels or dopamine receptor stimulation)",
+   "meaning": "The drug restores dopaminergic transmission in the brain: it is converted to dopamine, raises dopamine levels or release, slows dopamine breakdown, or directly stimulates dopamine receptors. The quote itself must name the drug and say that it does one of these. A quote that only says the drug improves motor symptoms, or only names its drug class (for example 'a MAO-B inhibitor') without saying what that does to dopamine, is not the link.",
+   "lean": {
+    "name": "drug_pramipexole_dopaminergicTransmission",
+    "text": "pramipexole raises dopaminergic transmission",
+    "claim": ".effect pramipexole .pos (.process dopaminergicTransmission)"
+   }
+  },
+  {
+   "id": "T-ropinirole",
+   "checklist": "treatments",
+   "item_id": "CHEMBL589",
+   "item_label": "ROPINIROLE",
+   "dismech_step": "2",
+   "drug_class": "dopamine receptor agonist",
+   "agent": "Ropinirole",
+   "effect": "raises",
+   "target": "Dopaminergic Transmission (brain dopamine levels or dopamine receptor stimulation)",
+   "meaning": "The drug restores dopaminergic transmission in the brain: it is converted to dopamine, raises dopamine levels or release, slows dopamine breakdown, or directly stimulates dopamine receptors. The quote itself must name the drug and say that it does one of these. A quote that only says the drug improves motor symptoms, or only names its drug class (for example 'a MAO-B inhibitor') without saying what that does to dopamine, is not the link.",
+   "lean": {
+    "name": "drug_ropinirole_dopaminergicTransmission",
+    "text": "ropinirole raises dopaminergic transmission",
+    "claim": ".effect ropinirole .pos (.process dopaminergicTransmission)"
+   }
+  },
+  {
+   "id": "T-rotigotine",
+   "checklist": "treatments",
+   "item_id": "CHEMBL1303",
+   "item_label": "ROTIGOTINE",
+   "dismech_step": "2",
+   "drug_class": "dopamine receptor agonist",
+   "agent": "Rotigotine",
+   "effect": "raises",
+   "target": "Dopaminergic Transmission (brain dopamine levels or dopamine receptor stimulation)",
+   "meaning": "The drug restores dopaminergic transmission in the brain: it is converted to dopamine, raises dopamine levels or release, slows dopamine breakdown, or directly stimulates dopamine receptors. The quote itself must name the drug and say that it does one of these. A quote that only says the drug improves motor symptoms, or only names its drug class (for example 'a MAO-B inhibitor') without saying what that does to dopamine, is not the link.",
+   "lean": {
+    "name": "drug_rotigotine_dopaminergicTransmission",
+    "text": "rotigotine raises dopaminergic transmission",
+    "claim": ".effect rotigotine .pos (.process dopaminergicTransmission)"
+   }
+  },
+  {
+   "id": "T-rasagiline",
+   "checklist": "treatments",
+   "item_id": "CHEMBL887",
+   "item_label": "RASAGILINE",
+   "dismech_step": "2",
+   "drug_class": "MAO-B inhibitor",
+   "agent": "Rasagiline",
+   "effect": "raises",
+   "target": "Dopaminergic Transmission (brain dopamine levels or dopamine receptor stimulation)",
+   "meaning": "The drug restores dopaminergic transmission in the brain: it is converted to dopamine, raises dopamine levels or release, slows dopamine breakdown, or directly stimulates dopamine receptors. The quote itself must name the drug and say that it does one of these. A quote that only says the drug improves motor symptoms, or only names its drug class (for example 'a MAO-B inhibitor') without saying what that does to dopamine, is not the link.",
+   "lean": {
+    "name": "drug_rasagiline_dopaminergicTransmission",
+    "text": "rasagiline raises dopaminergic transmission",
+    "claim": ".effect rasagiline .pos (.process dopaminergicTransmission)"
+   }
+  },
+  {
+   "id": "T-selegiline",
+   "checklist": "treatments",
+   "item_id": "CHEMBL972",
+   "item_label": "SELEGILINE",
+   "dismech_step": "2",
+   "drug_class": "MAO-B inhibitor",
+   "agent": "Selegiline",
+   "effect": "raises",
+   "target": "Dopaminergic Transmission (brain dopamine levels or dopamine receptor stimulation)",
+   "meaning": "The drug restores dopaminergic transmission in the brain: it is converted to dopamine, raises dopamine levels or release, slows dopamine breakdown, or directly stimulates dopamine receptors. The quote itself must name the drug and say that it does one of these. A quote that only says the drug improves motor symptoms, or only names its drug class (for example 'a MAO-B inhibitor') without saying what that does to dopamine, is not the link.",
+   "lean": {
+    "name": "drug_selegiline_dopaminergicTransmission",
+    "text": "selegiline raises dopaminergic transmission",
+    "claim": ".effect selegiline .pos (.process dopaminergicTransmission)"
+   }
+  },
+  {
+   "id": "T-safinamide",
+   "checklist": "treatments",
+   "item_id": "CHEMBL396778",
+   "item_label": "SAFINAMIDE",
+   "dismech_step": "2",
+   "drug_class": "MAO-B inhibitor",
+   "agent": "Safinamide",
+   "effect": "raises",
+   "target": "Dopaminergic Transmission (brain dopamine levels or dopamine receptor stimulation)",
+   "meaning": "The drug restores dopaminergic transmission in the brain: it is converted to dopamine, raises dopamine levels or release, slows dopamine breakdown, or directly stimulates dopamine receptors. The quote itself must name the drug and say that it does one of these. A quote that only says the drug improves motor symptoms, or only names its drug class (for example 'a MAO-B inhibitor') without saying what that does to dopamine, is not the link.",
+   "lean": {
+    "name": "drug_safinamide_dopaminergicTransmission",
+    "text": "safinamide raises dopaminergic transmission",
+    "claim": ".effect safinamide .pos (.process dopaminergicTransmission)"
+   }
+  },
+  {
+   "id": "T-amantadine",
+   "checklist": "treatments",
+   "item_id": "CHEMBL660",
+   "item_label": "AMANTADINE",
+   "dismech_step": "2",
+   "drug_class": "NMDA receptor antagonist",
+   "agent": "Amantadine",
+   "effect": "raises",
+   "target": "Dopaminergic Transmission (brain dopamine levels or dopamine receptor stimulation)",
+   "meaning": "The drug restores dopaminergic transmission in the brain: it is converted to dopamine, raises dopamine levels or release, slows dopamine breakdown, or directly stimulates dopamine receptors. The quote itself must name the drug and say that it does one of these. A quote that only says the drug improves motor symptoms, or only names its drug class (for example 'a MAO-B inhibitor') without saying what that does to dopamine, is not the link.",
+   "lean": {
+    "name": "drug_amantadine_dopaminergicTransmission",
+    "text": "amantadine raises dopaminergic transmission",
+    "claim": ".effect amantadine .pos (.process dopaminergicTransmission)"
+   }
+  },
+  {
+   "id": "T-entacapone",
+   "checklist": "treatments",
+   "item_id": "CHEMBL953",
+   "item_label": "ENTACAPONE",
+   "dismech_step": "2 (via levodopa)",
+   "drug_class": "COMT inhibitor",
+   "agent": "Entacapone",
+   "effect": "raises",
+   "target": "Levodopa Availability (plasma levodopa levels, half-life or brain delivery)",
+   "meaning": "The drug raises the amount of levodopa that reaches the brain: it inhibits levodopa's breakdown outside the brain, so plasma levodopa levels, half-life, bioavailability or brain delivery go up. The quote itself must name the drug and say this of levodopa. A quote that only says the drug improves symptoms or 'off' time is not the link.",
+   "lean": {
+    "name": "drug_entacapone_levodopa",
+    "text": "entacapone raises the amount of levodopa",
+    "claim": ".effect entacapone .pos (.amount levodopa)"
+   }
+  },
+  {
+   "id": "T-opicapone",
+   "checklist": "treatments",
+   "item_id": "CHEMBL1089318",
+   "item_label": "OPICAPONE",
+   "dismech_step": "2 (via levodopa)",
+   "drug_class": "COMT inhibitor",
+   "agent": "Opicapone",
+   "effect": "raises",
+   "target": "Levodopa Availability (plasma levodopa levels, half-life or brain delivery)",
+   "meaning": "The drug raises the amount of levodopa that reaches the brain: it inhibits levodopa's breakdown outside the brain, so plasma levodopa levels, half-life, bioavailability or brain delivery go up. The quote itself must name the drug and say this of levodopa. A quote that only says the drug improves symptoms or 'off' time is not the link.",
+   "lean": {
+    "name": "drug_opicapone_levodopa",
+    "text": "opicapone raises the amount of levodopa",
+    "claim": ".effect opicapone .pos (.amount levodopa)"
+   }
+  },
+  {
+   "id": "T-tolcapone",
+   "checklist": "treatments",
+   "item_id": "CHEMBL1324",
+   "item_label": "TOLCAPONE",
+   "dismech_step": "2 (via levodopa)",
+   "drug_class": "COMT inhibitor",
+   "agent": "Tolcapone",
+   "effect": "raises",
+   "target": "Levodopa Availability (plasma levodopa levels, half-life or brain delivery)",
+   "meaning": "The drug raises the amount of levodopa that reaches the brain: it inhibits levodopa's breakdown outside the brain, so plasma levodopa levels, half-life, bioavailability or brain delivery go up. The quote itself must name the drug and say this of levodopa. A quote that only says the drug improves symptoms or 'off' time is not the link.",
+   "lean": {
+    "name": "drug_tolcapone_levodopa",
+    "text": "tolcapone raises the amount of levodopa",
+    "claim": ".effect tolcapone .pos (.amount levodopa)"
+   }
+  },
+  {
+   "id": "T-carbidopa",
+   "checklist": "treatments",
+   "item_id": "CHEMBL1201236",
+   "item_label": "CARBIDOPA ANHYDROUS",
+   "dismech_step": "2 (via levodopa)",
+   "drug_class": "DOPA decarboxylase inhibitor",
+   "agent": "Carbidopa",
+   "effect": "raises",
+   "target": "Levodopa Availability (plasma levodopa levels, half-life or brain delivery)",
+   "meaning": "The drug raises the amount of levodopa that reaches the brain: it inhibits levodopa's breakdown outside the brain, so plasma levodopa levels, half-life, bioavailability or brain delivery go up. The quote itself must name the drug and say this of levodopa. A quote that only says the drug improves symptoms or 'off' time is not the link.",
+   "lean": {
+    "name": "drug_carbidopa_levodopa",
+    "text": "carbidopa raises the amount of levodopa",
+    "claim": ".effect carbidopa .pos (.amount levodopa)"
+   }
+  },
+  {
+   "id": "T-istradefylline",
+   "checklist": "treatments",
+   "item_id": "CHEMBL431770",
+   "item_label": "ISTRADEFYLLINE",
+   "dismech_step": "3",
+   "drug_class": "adenosine A2A receptor antagonist",
+   "agent": "Istradefylline",
+   "effect": "lowers",
+   "target": "Basal Ganglia Circuit Dysfunction",
+   "meaning": "Istradefylline blocks adenosine A2A receptors on striatal neurons of the indirect pathway and so reduces the overactivity of the striatopallidal (indirect) output pathway of the basal ganglia. The quote itself must name the drug (or adenosine A2A antagonists with the drug as the named example) and say it acts on the indirect pathway or basal ganglia output. A quote that only says the drug reduces 'off' time is not the link.",
+   "lean": {
+    "name": "drug_istradefylline_circuitDysfunction",
+    "text": "istradefylline lowers basal ganglia circuit dysfunction",
+    "claim": ".effect istradefylline .neg (.phenotype circuitDysfunction)"
+   }
+  },
+  {
+   "id": "T-trihexyphenidyl",
+   "checklist": "treatments",
+   "item_id": "CHEMBL1490",
+   "item_label": "TRIHEXYPHENIDYL",
+   "dismech_step": "symptom HP:0002322",
+   "drug_class": "muscarinic receptor antagonist",
+   "agent": "Trihexyphenidyl",
+   "effect": "lowers",
+   "target": "Resting Tremor",
+   "meaning": "The anticholinergic drug reduces parkinsonian tremor in patients with Parkinson's disease or in an animal model of parkinsonian tremor. The quote itself must name the drug and say it reduces tremor.",
+   "lean": {
+    "name": "drug_trihexyphenidyl_restingTremor",
+    "text": "trihexyphenidyl lowers resting tremor",
+    "claim": ".effect trihexyphenidyl .neg (.phenotype restingTremor)"
+   }
+  },
+  {
+   "id": "T-benztropine",
+   "checklist": "treatments",
+   "item_id": "CHEMBL1201203",
+   "item_label": "BENZTROPINE",
+   "dismech_step": "symptom HP:0002322",
+   "drug_class": "muscarinic receptor antagonist",
+   "agent": "Benztropine",
+   "effect": "lowers",
+   "target": "Resting Tremor",
+   "meaning": "The anticholinergic drug reduces parkinsonian tremor in patients with Parkinson's disease or in an animal model of parkinsonian tremor. The quote itself must name the drug and say it reduces tremor.",
+   "lean": {
+    "name": "drug_benztropine_restingTremor",
+    "text": "benztropine lowers resting tremor",
+    "claim": ".effect benztropine .neg (.phenotype restingTremor)"
+   }
+  },
+  {
+   "id": "T-biperiden",
+   "checklist": "treatments",
+   "item_id": "CHEMBL1101",
+   "item_label": "BIPERIDEN",
+   "dismech_step": "symptom HP:0002322",
+   "drug_class": "muscarinic receptor antagonist",
+   "agent": "Biperiden",
+   "effect": "lowers",
+   "target": "Resting Tremor",
+   "meaning": "The anticholinergic drug reduces parkinsonian tremor in patients with Parkinson's disease or in an animal model of parkinsonian tremor. The quote itself must name the drug and say it reduces tremor.",
+   "lean": {
+    "name": "drug_biperiden_restingTremor",
+    "text": "biperiden lowers resting tremor",
+    "claim": ".effect biperiden .neg (.phenotype restingTremor)"
+   }
+  },
+  {
+   "id": "T-pimavanserin",
+   "checklist": "treatments",
+   "item_id": "CHEMBL2111101",
+   "item_label": "PIMAVANSERIN",
+   "dismech_step": "symptom HP:0000738",
+   "drug_class": "5-HT2A receptor inverse agonist",
+   "agent": "Pimavanserin",
+   "effect": "lowers",
+   "target": "Hallucinations (Parkinson's disease psychosis)",
+   "meaning": "Pimavanserin reduces hallucinations or psychosis in patients with Parkinson's disease. The quote itself must name the drug and say it reduces psychosis or hallucinations.",
+   "lean": {
+    "name": "drug_pimavanserin_hallucinations",
+    "text": "pimavanserin lowers hallucinations",
+    "claim": ".effect pimavanserin .neg (.phenotype hallucinations)"
+   }
+  },
+  {
+   "id": "T-rivastigmine",
+   "checklist": "treatments",
+   "item_id": "CHEMBL636",
+   "item_label": "RIVASTIGMINE",
+   "dismech_step": "symptom HP:0000726",
+   "drug_class": "cholinesterase inhibitor",
+   "agent": "Rivastigmine",
+   "effect": "lowers",
+   "target": "Dementia (Parkinson's disease dementia)",
+   "meaning": "Rivastigmine improves cognition or reduces dementia severity in patients with Parkinson's disease dementia. The quote itself must name the drug and say it improves cognition or dementia in these patients.",
+   "lean": {
+    "name": "drug_rivastigmine_dementia",
+    "text": "rivastigmine lowers dementia",
+    "claim": ".effect rivastigmine .neg (.phenotype dementia)"
+   }
+  }
+ ]
+}
