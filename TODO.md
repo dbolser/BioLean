@@ -47,7 +47,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 ## In progress
 
 - G2.9f papers for the 46 OMIM-disease inborn-error rows: Opus, delegated thread, 2026-12-12 14:40 UTC.
-- G3.13c Parkinson's new symptom links: Opus, delegated thread, 2026-12-12 16:00 UTC; PR 74 open.
 - G2.16b checked lineage quotes for the 33 cells: Opus, delegated thread, 2026-12-12 16:42 UTC.
 - G2.17g definition-text functions for the 12 HuBMAP-marker cells: Opus, delegated thread, 2026-12-12 17:0x UTC.
 - G3.10 rheumatoid arthritis baseline (import-first): Opus, delegated thread, 2026-12-12 17:0x UTC.
@@ -430,6 +429,11 @@ Any time:
 
 ## Done (last 7 days)
 
+- 2026-12-12 pull request 74 (G3.13c, Opus 5.5): Parkinson's new symptom links. **Symptoms 15 to 19 of 124 (12.1 to
+  15.3 percent), still Parkinson's lowest share; steps stay 6 of 38.** Sleep disturbance (aggregation; RBD quotes),
+  anxiety and fatigue (lowered serotonergic transmission; Codex: the quotes measure SERT, not raphe neuron loss) and
+  dyskinesia (levodopa, a treatment-to-symptom link) joined; Opus kept 22 of 25 sound quotes. Step out: 41 of the 124
+  are atypical-subtype signs no step reaches, so the ceiling is 83 (67 percent): question under Blocked.
 - 2026-12-12 pull request 73 (G1.4b, Opus 5.5): the last plain rows of AQA 3.1. **G1 64.8 to 65.4 percent (195 to 197
   of 301); 40 of 3.1's 41 plain rows whole** for Haiku and Opus. 8 claims: cellulose named via GO:0030244 (ChEBI's label
   is the glucan), DNA as every cellular genome, RNA 20 to 10,000 nucleotides, ATP synthase in both processes. Opus review:
