@@ -121,7 +121,14 @@ Days 10 to 14:
 - **G1.7 Mark-scheme check** (bulk; after G1.4). 200 marking points, not committed.
 - **G1.8 Equations and "about" numbers** (deep; after G1.3). List them; prototype beside the core.
   G1.1 found 66 `maths` rows (34 AQA): magnification, RQ, Q10, NPP = GPP - R, Hardy–Weinberg, Simpson's index.
-- **G1.10 OpenStax chapters for untouched A-level topics** (bulk; after G1.2). The 7 extracted
+- **G1.15 A CC BY biology textbook with no AI clause** (research; Dan 2026-12-12). Find open
+  textbooks under plain CC BY (or CC0) whose terms do not forbid language-model use: check
+  LibreTexts biology books, OER Commons, BCcampus, Open Textbook Library, and older OpenStax
+  editions released before the clause. Per book: licence, any AI clause, A-level topics it covers.
+  Also say whether the Concepts of Biology claims in `data/textbook/` were made under terms that
+  allowed it (dates in `docs/g1-openstax-check.md`). Output: `docs/g1-cc-by-textbooks.md`, then
+  update G1.10 to use the chosen book.
+- **G1.10 Textbook chapters for untouched A-level topics** (bulk; after G1.15). The 7 extracted
   chapters reach at most 29.2 percent of AQA knowledge rows even if every claim compiled; extract
   Ch 2, 8, 10, 11–12, 14 and 19–21 (`docs/alevel-baseline.md` section 5).
 - **G1.11 Compile the A-level rows OpenStax already states** (code; after G1.2). Rows with
@@ -159,20 +166,23 @@ Any time:
 
 ## Blocked on Dan
 
-- **OpenStax terms (G1.14):** Biology 2e and Concepts of Biology are CC BY-NC-SA, and the preface now
-  forbids feeding the books to language models without OpenStax's written permission. Ask OpenStax
-  (preface form), try a CC BY textbook without that clause, or drop textbooks? Also decide whether the
-  Concepts of Biology claims already made by Claude (`data/textbook/`) need permission; G1.10 waits on
-  this. `docs/g1-openstax-check.md`.
 - **A person checks the agents' marks:** 50 marks, about an hour, once per line before a bulk run.
   Dan or a specialist. No person has checked a mark yet.
-- **G1 denominator:** skills and maths are 31 percent of A-level rows (219 of 713). Count them in G1
-  (caps coverage near 69 percent until skills can be stated) or measure knowledge rows only? G1.13 adds:
-  about 12 of the 301 knowledge rows are skills too ("tell apart a correlation from a cause"); keep or move them?
-- **Copied exam text on GitHub:** commits 4951c06 and e97a9d0 (PR 12 history) still hold board wording.
-  Ask GitHub Support to purge them, or accept it.
+- **Copied exam text on GitHub:** Dan is emailing GitHub Support (2026-12-12) to purge commits
+  4951c06 and e97a9d0 (PR 12 history). Nothing for agents to do; do not rewrite history.
 - Pull request 2 (IPF side quest, draft): keep as a record, merge, or close?
 - Open decision in `STATUS.md`: base rate per claim (no goal needs it; left open).
+
+## Decided (Dan, 2026-12-12)
+
+- Textbooks: use a CC BY textbook with no clause against feeding it to language models, if one
+  exists (task G1.15). Do not feed OpenStax books with that clause to models. G1.10 waits on G1.15.
+- G1 headline counts AQA knowledge rows plus the maths rows that are biology formulas (Q10,
+  Hardy-Weinberg, Simpson's index, magnification; task G1.8). Practical and data-handling skills are
+  reported beside it, not in the headline. The about 12 knowledge rows that are really skills
+  ("tell apart a correlation from a cause") move to the skills count. Reason: a practical skill is
+  not a claim, so counting skills would cap G1 near 69 percent with nothing that could move it.
+  (Dan asked the coordinator to pick.)
 
 ## Decided (Dan, 2026-12-11; recommendations from S1 accepted)
 

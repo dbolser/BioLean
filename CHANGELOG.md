@@ -16,6 +16,12 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
   half as many facts again and some past A-level. The other 109 rows cost about $5 with Sonnet
   writing and Opus pruning (`docs/g1-judge.md`).
 
+## 2026-12-12 (textbook licence; G1 headline)
+- Decision (Dan): use a CC BY textbook with no clause against language-model use (task G1.15);
+  OpenStax books with that clause are not fed to models.
+- Decision (coordinator, at Dan's request): the G1 headline counts AQA knowledge rows and the maths rows
+  that are biology formulas; practical skills are reported beside, not in the headline.
+
 ## 2026-12-11 (G1.2: G1 coverage script and the reading-back judge)
 - `scripts/coverage/g1.py` prints G1 from files: **0 of 301 AQA knowledge rows (0 percent)** are said
   whole by their compiled claims read back in English; 56 in part, 56 not at all, 189 with no mapped
