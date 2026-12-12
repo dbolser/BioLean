@@ -114,7 +114,7 @@ Days 1 to 3:
   the judge. About 12 of these rows are skills filed as knowledge (see "G1 denominator").
 - **G1.3 Blockers ranked** (bulk; after G1.2). Tag each uncovered AQA row with one of the 12
   fixed blockers.
-- **G1.4b Finish section 3.1** (code, small; from G1.4, PR PRNUM). Three rows need only better claims: 3.1.2-1
+- **G1.4b Finish section 3.1** (code, small; from G1.4, PR 40). Three rows need only better claims: 3.1.2-1
   (glucose, galactose, fructose as monomers of carbohydrates), 3.1.4.2-2 (the site moulds round the substrate; the
   enzyme is free to act again), 3.1.5.1-5 (RNA is short). Edit `data/alevel/written/aqa-3.1.tsv`, run
   `scripts/alevel/emit_written.py`, build `ALevel`, rerun selector and judge. The other 12 rows wait on C12.
@@ -274,7 +274,7 @@ Any time:
 
 ## Done (last 7 days)
 
-- 2026-12-12 pull request PRNUM (G1.4, Fable 5.2): AQA section 3.1 written row by row. **G1 0.3 to 13.3 percent (40 of
+- 2026-12-12 pull request 40 (G1.4, Fable 5.2): AQA section 3.1 written row by row. **G1 0.3 to 13.3 percent (40 of
   301); 38 of the 53 rows of 3.1 said whole**, 14 in part, 1 with no claim; 58 of 73 required facts. 392 claims in
   the existing core (`BioLean/Lib/ALevel/`, from `data/alevel/written/`), no core change. Opus as second judge: 39
   whole, same verdict on 45 of 52. **Soft spot:** 182 of 277 terms are local and 278 claims use one; no evidence
