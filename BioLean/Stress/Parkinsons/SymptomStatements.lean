@@ -243,4 +243,51 @@ def aggregation_dysphagia : Statement where
 
 -- inflammation_depression: no sound quote, no statement.
 
+def aggregation_sleepDisturbance : Statement where
+  id := "aggregation_sleepDisturbance"
+  text := "alpha-synuclein aggregation raises sleep disturbance"
+  claim := .effect inclusionAssembly .pos (.phenotype sleepDisturbance)
+  evidence := [
+    { pmid := 7723959, year := 1995, kind := .observational, polarity := .supports, note := "These histologic findings represent the first documented evidence of a loss of brainstem monoaminergic neurons in clinically idiopathic RBD and suggest that Lewy body disease might provide an explanation for idiopathic RBD in the aged." },
+    { pmid := 17157062, year := 2007, kind := .observational, polarity := .supports, note := "Conclusions This case represents another example of Lewy body disease associated with RBD." },
+    { pmid := 41548850, year := 2026, kind := .mechanistic, polarity := .supports, note := "We microinjected G51D mutant α-syn fibrils into the pontine tegmental area of the brainstem in mice, a region critically involved in REM sleep regulation, and evaluated the effects on sleep architecture, pathologic progression, and motor function. Our results revealed that microinjection of G51D fibrils into the brainstem induces more extensive pathologic changes compared with wild-type fibrils and leads to the sequential emergence of RBD-like behaviors, motor deficits, and dopaminergic neuronal loss." },
+    { pmid := 42997636, year := 2026, kind := .mechanistic, polarity := .supports, note := "A recently developed G51D alpha-synuclein fibril mouse model demonstrates that alpha-synuclein pathology within pontine REM-regulatory nuclei produces early REM sleep without atonia prior to motor decline, closely paralleling the temporal pattern seen in prodromal iRBD [13]." }
+  ]
+
+def serotonin_anxiety : Statement where
+  id := "serotonin_anxiety"
+  text := "serotonergic synaptic transmission lowers anxiety"
+  claim := .effect serotonergicTransmission .neg (.phenotype anxiety)
+  evidence := [
+    { pmid := 41618568, year := 2026, kind := .observational, polarity := .supports, note := "Results Cross-sectionally, depression was associated with reduced ventral striatum (VS) binding at 2- and 4-year and dorsal raphe (DRN) at 4-year follow-up (P FWE < 0.05); trait anxiety was associated with reduced DRN binding at 4-year follow-up (P FWE < 0.05)." },
+    { pmid := 41904982, year := 2026, kind := .observational, polarity := .supports, note := "In de novo PD patients, serotonergic dysfunction, not dopaminergic degeneration, was found to be the primary determinant of apathy, depression, and anxiety." },
+    { pmid := 42064680, year := 2026, kind := .review, polarity := .supports, note := "Additionally, double-tracer PET studies assessing both DAT and SERT have highlighted the significant contribution of SERT dysfunction within the limbic system to the development of apathy, depression, and anxiety in de novo and moderate-to-advanced PD (Maillet et al., 2016, 2021)." }
+  ]
+
+def serotonin_fatigue : Statement where
+  id := "serotonin_fatigue"
+  text := "serotonergic synaptic transmission lowers fatigue"
+  claim := .effect serotonergicTransmission .neg (.phenotype fatigue)
+  evidence := [
+    { pmid := 40493307, year := 2025, kind := .observational, polarity := .supports, note := "The authors concluded that PD-related fatigue is associated with a decrease in serotonergic function within the basal ganglia and limbic structures." },
+    { pmid := 40652712, year := 2025, kind := .review, polarity := .supports, note := "Generally, lower SERT levels negatively correlate with tremors and fatigue, as well as with mental activity behavior and mood in patients with PD." },
+    { pmid := 41904982, year := 2026, kind := .review, polarity := .refutes, note := "Reduced raphe SERT availability was correlated with the severity of resting tremor but not with nonmotor symptoms such as fatigue, depression, or sleep disturbances." }
+  ]
+
+def levodopa_dyskinesia : Statement where
+  id := "levodopa_dyskinesia"
+  text := "levodopa raises dyskinesia"
+  claim := .effect levodopa .pos (.phenotype dyskinesia)
+  evidence := [
+    { pmid := 23630119, year := 2013, kind := .observational, polarity := .supports, note := "The risk of developing dyskinesia and wearing-off increased in an l-dopa dose-dependent manner (P<0.001 for both)." },
+    { pmid := 40439072, year := 2025, kind := .observational, polarity := .supports, note := "Prolonged use of levodopa (l‐dopa), the most effective drug in the treatment of Parkinson's disease (PD), can lead to complications, mainly motor/nonmotor fluctuations and dyskinesia, which are one of the main causes of disability among patients." },
+    { pmid := 41790955, year := 2026, kind := .observational, polarity := .supports, note := "It is believed that LID results from fluctuations in dopamine levels in the brain due to pulsatile stimulation from levodopa therapy (Hansen et al., 2022)." },
+    { pmid := 41893061, year := 2026, kind := .review, polarity := .supports, note := "It is known that young, so-called “early-onset” PD patients with longer L-dopa lifetime exposure and/or higher oral L-dopa dosing obviously develop dyskinesia more frequently." },
+    { pmid := 42318242, year := 2026, kind := .review, polarity := .supports, note := "In clinical practice, this presents a therapeutic dilemma when patients experience wearing-off but further escalation of levodopa therapy would likely worsen dyskinesia." },
+    { pmid := 42455901, year := 2026, kind := .mechanistic, polarity := .supports, note := "For Parkinson's disease (PD), l-3,4-dihydroxyphenylalanine (l-dopa) is the most effective treatment available, but chronic use is associated with periods of reduced efficacy (motor fluctuations) and the debilitating on-target side effect of l-dopa-induced dyskinesia." },
+    { pmid := 42571824, year := 2026, kind := .mechanistic, polarity := .supports, note := "Chronic L-3,4-dihydroxyphenylalanine (L-DOPA) administration in patients with Parkinson's disease (PD) inevitably leads to L-DOPA-induced dyskinesia (LID), which can be more disabling than PD itself." },
+    { pmid := 42822679, year := 2026, kind := .mechanistic, polarity := .supports, note := "L-DOPA remains the most effective therapy for Parkinson's disease (PD), yet its chronic use often induces involuntary movements known as L-DOPA-induced dyskinesia (LID)." },
+    { pmid := 43020057, year := 2026, kind := .mechanistic, polarity := .supports, note := "Levodopa (L-DOPA) is the standard treatment, but its effectiveness wanes over time and prolonged use can cause L-DOPA-induced dyskinesia (LID)." }
+  ]
+
 end BioLean.Stress.Parkinsons

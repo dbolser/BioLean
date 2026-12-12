@@ -12,6 +12,27 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
   Opus recheck ran. `def_functions.py`'s `todo()` now counts a HuBMAP marker as a marker (189 cells, was 177).
 - **Next:** these cells need a paper search for a function (G2.17h), or Dan's parent stand-in ruling (G2.17e).
 
+## 2026-12-12 (G3.13c: Parkinson's new symptom links, and the checklist's ceiling)
+
+- **Parkinson's symptoms 15 to 19 of 124 (12.1 to 15.3 percent), still Parkinson's lowest share.** Sleep
+  disturbance (alpha-synuclein aggregation, 4 papers), anxiety (lowered serotonergic transmission, 3), fatigue
+  (serotonergic transmission, 2) and dyskinesia (levodopa, 9) joined. DisMech's step for anxiety is raphe neuron loss
+  (step 11), but the quotes measure serotonergic function (transporter binding), so Lean states that, as it does
+  striatal dopamine; step 11 does not count (Codex review). Steps stay 6 of 38.
+- **Dyskinesia is a treatment-to-symptom link.** In Parkinson's it is levodopa-induced, so the model now explains it by
+  its cause; a drug that treats a symptom (pimavanserin, hallucinations) still explains nothing.
+- **Sleep disturbance rests on REM sleep behaviour disorder**, which HPO files under it: a cause of the narrower
+  disorder is a cause of the parent, so the PR 47 rule holds. Two of its four papers are mouse, two idiopathic RBD.
+- **Opus kept 22 of Haiku's 25 sound quotes.** Beside the bar, sleep and dyskinesia read established, anxiety
+  unsupported, fatigue contested (raphe SERT binding not correlated with fatigue in de novo patients). A quote that
+  RBD can arise without alpha-synuclein was turned down as a refutation (Codex): another cause refutes nothing.
+- **The symptoms checklist cannot reach 90 percent as built.** All 124 terms come from HPO's annotations of subtypes;
+  66 only from atypical monogenic syndromes (Kufor-Rakeb, PLA2G6, FBXO7 and others), and 41 of those are not
+  Parkinson's features (spasticity, supranuclear gaze palsy, intellectual disability, raised creatine kinase), so no
+  step of the model reaches them: ceiling 83 of 124 (67 percent). 18 unjoined terms sit under a joined parent in HPO.
+  No source (DisMech, HPO's papers, Monarch) joins many at once. Question for Dan under Blocked. `docs/g3-joins.md`,
+  "G3.13c" and "Step out".
+
 ## 2026-12-12 (G1.4b, the last plain rows of AQA section 3.1)
 
 - **G1 64.8 to 65.4 percent (195 to 197 of 301 AQA knowledge rows).** 40 of 3.1's 41 plain rows are now said whole by
