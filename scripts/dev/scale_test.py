@@ -9,8 +9,10 @@ import signal
 import subprocess
 import tempfile
 import time
+from typing import TextIO
 
 CLAIMS_PER_REACTION = 10
+REACTIONS_PER_LIST = 2_000
 MAX_SECONDS = 30 * 60
 MAX_RSS_KIB = 16_000_000_000 // 1024
 
@@ -32,6 +34,15 @@ def r{index} : Reaction :=
 """
 
 
+def write_reaction_list(source: TextIO, name: str, indices: range) -> None:
+    source.write(f"\ndef {name} : List Reaction := #[\n")
+    for first in range(indices.start, indices.stop, 10):
+        last = min(first + 10, indices.stop)
+        source.write("  " + ", ".join(f"r{i}" for i in range(first, last)))
+        source.write(",\n" if first + 10 < indices.stop else "\n")
+    source.write("].toList\n")
+
+
 def write_module(directory: Path, name: str, indices: range) -> None:
     with (directory / f"{name}.lean").open("w") as source:
         source.write(f"""import BioLean.Examples.ReactomeProbe
@@ -46,13 +57,20 @@ def paper (pmid year : Nat) : Evidence :=
 """)
         for index in indices:
             source.write(reaction(index))
-        source.write("\ndef reactions : List Reaction := #[\n")
-        for first in range(indices.start, indices.stop, 10):
-            last = min(first + 10, indices.stop)
-            source.write("  " + ", ".join(f"r{i}" for i in range(first, last)))
-            source.write(",\n" if first + 10 < indices.stop else "\n")
-        source.write(f"""].toList
+        if len(indices) <= REACTIONS_PER_LIST:
+            write_reaction_list(source, "reactions", indices)
+        else:
+            # Bound the size of each literal so the single-module baseline can reach the
+            # resource limits without raising Lean's elaborator recursion limit.
+            batches = []
+            for start in range(indices.start, indices.stop, REACTIONS_PER_LIST):
+                batch = f"batch{start}"
+                stop = min(start + REACTIONS_PER_LIST, indices.stop)
+                write_reaction_list(source, batch, range(start, stop))
+                batches.append(batch)
+            source.write(f"\ndef reactions : List Reaction := [{', '.join(batches)}].flatten\n")
 
+        source.write(f"""
 def statements : List Statement := reactions.flatMap Reaction.statements
 
 #guard statements.length == {len(indices) * CLAIMS_PER_REACTION}
