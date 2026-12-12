@@ -1,0 +1,2 @@
+parent_molecule_chembl_id	molecule_name	action_type	target_chembl_id	mechanism_of_action	pubmed_refs	other_refs
+CHEMBL240597	CHENODIOL	AGONIST	CHEMBL2047	Bile acid receptor FXR agonist	21596890	DailyMed:setid=b8b4539b-31d1-40cb-b284-86cf8b16522a#nlm34090-1

@@ -1,0 +1,13 @@
+parent_molecule_chembl_id	molecule_name	action_type	target_chembl_id	mechanism_of_action	pubmed_refs	other_refs
+CHEMBL1908906	FLORBETABEN			Diagnostic agent		DailyMed:setid=b0915068-cfd4-4d72-b9f8-7e31fe83cd1e
+CHEMBL1908919	FLORBETAPIR			Diagnostic agent		DailyMed:setid=bb5a5043-0f51-11df-8a39-0800200c9a66
+CHEMBL1945778	IOFLUPANE			Diagnostic agent		DailyMed:setid=ef7804d7-c691-495b-8aaf-5bc54fd5d9f6
+CHEMBL3039540	ADUCANUMAB	BINDING AGENT	CHEMBL2487	Amyloid-beta A4 protein binding agent	27582220	
+CHEMBL3546271	FLORTAUCIPIR			Diagnostic agent		FDA:label/2020/212123s000lbl.pdf
+CHEMBL3833321	LECANEMAB	INHIBITOR	CHEMBL2487	Amyloid-beta A4 protein inhibitor	25031633	
+CHEMBL4297245	DONANEMAB	DISRUPTING AGENT	CHEMBL2487	Amyloid-beta A4 protein disrupting agent	33614890	Other:https://investor.lilly.com/news-releases/news-release-details/lillys-donanemab-slowed-alzheimers-disease-progression-phase-2; Other:https://www.alzforum.org/therapeutics/donanemab
+CHEMBL502	DONEPEZIL	INHIBITOR	CHEMBL220	Acetylcholinesterase inhibitor		DailyMed:setid=2b1b7b5f-2f20-418c-b1ac-794c2ef1ce5e
+CHEMBL579205	FLUTEMETAMOL			Diagnostic agent		DailyMed:setid=b3558f16-8f9a-4e55-8d9c-836427ebaa57
+CHEMBL636	RIVASTIGMINE	INHIBITOR	CHEMBL2095233	Cholinesterases; ACHE & BCHE inhibitor		FDA:label/2006/020823s016,021025s008lbl.pdf
+CHEMBL659	GALANTAMINE	INHIBITOR	CHEMBL220	Acetylcholinesterase inhibitor		DailyMed:setid=bbdaf2f2-14e6-45c4-b807-5b22955444b0
+CHEMBL807	MEMANTINE	NEGATIVE ALLOSTERIC MODULATOR	CHEMBL2094124	Glutamate [NMDA] receptor negative allosteric modulator		FDA:label/2003/021487lbl.pdf; Wikipedia:Memantine

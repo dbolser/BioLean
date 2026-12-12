@@ -1,0 +1,2 @@
+parent_molecule_chembl_id	molecule_name	action_type	target_chembl_id	mechanism_of_action	pubmed_refs	other_refs
+CHEMBL1201828	ECULIZUMAB	INHIBITOR	CHEMBL2364163	Complement C5 inhibitor		DailyMed:setid=ebcd67fa-b4d1-4a22-b33d-ee8bf6b9c722

@@ -1,0 +1,3 @@
+parent_molecule_chembl_id	molecule_name	action_type	target_chembl_id	mechanism_of_action	pubmed_refs	other_refs
+CHEMBL1614701	SELUMETINIB	INHIBITOR	CHEMBL2964	Dual specificity mitogen-activated protein kinase kinase 2 inhibitor	17332304; 17699718	FDA:label/2020/213756s000lbl.pdf
+CHEMBL1614701	SELUMETINIB	INHIBITOR	CHEMBL3587	Dual specificity mitogen-activated protein kinase kinase 1 inhibitor	17332304; 17699718	FDA:label/2020/213756s000lbl.pdf

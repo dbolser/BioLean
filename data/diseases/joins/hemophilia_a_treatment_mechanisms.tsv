@@ -1,0 +1,20 @@
+parent_molecule_chembl_id	molecule_name	action_type	target_chembl_id	mechanism_of_action	pubmed_refs	other_refs
+CHEMBL2108175	HUMAN COAGULATION FACTOR VIII	EXOGENOUS PROTEIN	CHEMBL3143	Coagulation factor VIII exogenous protein		EMA:https://www.ema.europa.eu/en/documents/product-information/voncento-epar-product-information_en.pdf
+CHEMBL2108286	TUROCTOCOG ALFA	EXOGENOUS PROTEIN	CHEMBL3143	Coagulation factor VIII exogenous protein		EMA:https://www.ema.europa.eu/en/documents/product-information/novoeight-epar-product-information_en.pdf
+CHEMBL2108319	SIMOCTOCOG ALFA	EXOGENOUS PROTEIN	CHEMBL3143	Coagulation factor VIII exogenous protein		EMA:https://www.ema.europa.eu/en/documents/product-information/nuwiq-epar-product-information_en.pdf
+CHEMBL2108334	EPTACOG ALFA (ACTIVATED)	EXOGENOUS PROTEIN	CHEMBL3991	Coagulation factor VII exogenous protein		EMA:https://www.ema.europa.eu/en/documents/product-information/novoseven-epar-product-information_en.pdf
+CHEMBL2109137	MOROCTOCOG ALFA	EXOGENOUS PROTEIN	CHEMBL3143	Coagulation factor VIII exogenous protein		EMA:https://www.ema.europa.eu/en/documents/product-information/refacto-af-epar-product-information_en.pdf
+CHEMBL3833393	EMICIZUMAB	OTHER	CHEMBL2111424	Coagulation factor IX and X other	24738137; 27223146	
+CHEMBL3990039	MARSTACIMAB	INHIBITOR	CHEMBL3713062	Tissue factor pathway inhibitor inhibitor	29908043	Other:https://ashpublications.org/blood/article/128/22/2566/98634/An-Antibody-to-Tissue-Factor-Pathway-Inhibitor-PF; Other:https://ashpublications.org/blood/article/134/Supplement_1/2391/422792/In-Vitro-and-In-Vivo-Characterization-of
+CHEMBL4297579	VALOCTOCOGENE ROXAPARVOVEC	EXOGENOUS PROTEIN	CHEMBL2016	Coagulation factor IX exogenous protein		EMA:https://www.ema.europa.eu/en/documents/product-information/roctavian-epar-product-information_en.pdf
+CHEMBL4297873	OCTOCOG ALFA	EXOGENOUS PROTEIN	CHEMBL3143	Coagulation factor VIII exogenous protein		EMA:https://www.ema.europa.eu/en/documents/scientific-discussion/advate-epar-scientific-discussion_en.pdf
+CHEMBL4297945	EFMOROCTOCOG ALFA	EXOGENOUS PROTEIN	CHEMBL3143	Coagulation factor VIII exogenous protein		EMA:https://www.ema.europa.eu/en/documents/assessment-report/elocta-epar-public-assessment-report_en.pdf
+CHEMBL4298126	VON WILLEBRAND FACTOR HUMAN	EXOGENOUS PROTEIN	CHEMBL2021748	von Willebrand factor exogenous protein		EMA:https://www.ema.europa.eu/en/documents/assessment-report/veyvondi-epar-public-assessment-report_en.pdf; EMA:https://www.ema.europa.eu/en/documents/product-information/voncento-epar-product-information_en.pdf
+CHEMBL4594584	ANTIHEMOPHILIC FACTOR, PEGYLATED (MW 20000) HUMAN SEQUENCE RECOMBINANT	EXOGENOUS PROTEIN	CHEMBL3143	Coagulation factor VIII exogenous protein		FDA:https://www.fda.gov/media/78280/download
+CHEMBL4594603	LONOCTOCOG ALFA	EXOGENOUS PROTEIN	CHEMBL3143	Coagulation factor VIII exogenous protein		EMA:https://www.ema.europa.eu/en/documents/product-information/afstyla-epar-product-information_en.pdf
+CHEMBL5095275	EFANESOCTOCOG ALFA	EXOGENOUS PROTEIN	CHEMBL3143	Coagulation factor VIII exogenous protein		EMA:https://www.ema.europa.eu/en/medicines/human/EPAR/altuvoct
+CHEMBL5315069	DAMOCTOCOG ALFA PEGOL	EXOGENOUS PROTEIN	CHEMBL3143	Coagulation factor VIII exogenous protein		EMA:https://www.ema.europa.eu/en/documents/product-information/jivi-epar-product-information_en.pdf
+CHEMBL5315071	TUROCTOCOG ALFA PEGOL	EXOGENOUS PROTEIN	CHEMBL3143	Coagulation factor VIII exogenous protein		EMA:https://www.ema.europa.eu/en/documents/product-information/esperoct-epar-product-information_en.pdf
+CHEMBL5315075	SUSOCTOCOG ALFA	EXOGENOUS PROTEIN	CHEMBL3143	Coagulation factor VIII exogenous protein		EMA:https://www.ema.europa.eu/en/documents/product-information/obizur-epar-product-information_en.pdf
+CHEMBL5315078	EPTACOG BETA (ACTIVATED)	EXOGENOUS PROTEIN	CHEMBL3991	Coagulation factor VII exogenous protein		FDA:https://www.fda.gov/media/136610/download
+CHEMBL877	TRANEXAMIC ACID	INHIBITOR	CHEMBL1801	Plasminogen inhibitor		DailyMed:setid=6e89a7d9-4da4-42aa-b7f8-c602c24eefe5#nlm34090-1

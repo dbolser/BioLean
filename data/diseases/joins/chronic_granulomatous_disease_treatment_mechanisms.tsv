@@ -1,0 +1,2 @@
+parent_molecule_chembl_id	molecule_name	action_type	target_chembl_id	mechanism_of_action	pubmed_refs	other_refs
+CHEMBL1201564	INTERFERON GAMMA-1B	AGONIST	CHEMBL2364171	Interferon gamma receptor agonist	7617032	FDA:label/2015/103836s5182lbl.pdf

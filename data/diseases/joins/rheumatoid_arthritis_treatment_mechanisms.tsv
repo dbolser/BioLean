@@ -1,0 +1,69 @@
+parent_molecule_chembl_id	molecule_name	action_type	target_chembl_id	mechanism_of_action	pubmed_refs	other_refs
+CHEMBL1020	TOLMETIN	INHIBITOR	CHEMBL2094253	Cyclooxygenase inhibitor	10377455; 15458776	
+CHEMBL1070	NABUMETONE	INHIBITOR	CHEMBL230	Cyclooxygenase-2 inhibitor		DailyMed:setid=e21f89cf-ec07-4b07-9c9b-796b0111df39; Wikipedia:Nabumetone#Introduction
+CHEMBL1071	OXAPROZIN	INHIBITOR	CHEMBL2094253	Cyclooxygenase inhibitor	9831331; 12065695; 15324530; 19338579; 19952416	DailyMed:setid=ea1de47e-3101-4414-817c-0a098af8988c
+CHEMBL118	CELECOXIB	INHIBITOR	CHEMBL230	Cyclooxygenase-2 inhibitor		DailyMed:setid=90f074fa-f205-4039-822e-d09049812237
+CHEMBL1201265	METHYLPREDNISOLONE HEMISUCCINATE	AGONIST	CHEMBL2034	Glucocorticoid receptor agonist		FDA:label/2014/011856s123lbl.pdf
+CHEMBL1201302	DEXAMETHASONE PHOSPHORIC ACID	AGONIST	CHEMBL2034	Glucocorticoid receptor agonist		DailyMed:setid=5564ee46-7bd7-4b2a-ad51-d01f7fda0461#nlm34090-1
+CHEMBL1201320	ESOMEPRAZOLE	INHIBITOR	CHEMBL2095173	Potassium-transporting ATPase inhibitor		DailyMed:setid=61a5a84e-0194-4f11-91f8-83d7ac404932; DailyMed:setid=f4853677-1622-4037-688b-fdf533a11d96
+CHEMBL1201570	ANAKINRA	ANTAGONIST	CHEMBL1959	Interleukin-1 receptor antagonist		DailyMed:setid=d9d74915-6606-4570-9c52-c4001d3177de
+CHEMBL1201572	ETANERCEPT	INHIBITOR	CHEMBL1825	TNF-alpha inhibitor	10090426	DailyMed:setid=a002b40c-097d-47a5-957f-7a7b1807af7f
+CHEMBL1201576	RITUXIMAB	BINDING AGENT	CHEMBL2058	B-lymphocyte antigen CD20 binding agent		DailyMed:setid=b172773b-3905-4a1c-ad95-bab4b6126563
+CHEMBL1201580	ADALIMUMAB	INHIBITOR	CHEMBL1825	TNF-alpha inhibitor		DailyMed:setid=608d4f0d-b19f-46d3-749a-7159aa5f933d
+CHEMBL1201581	INFLIXIMAB	INHIBITOR	CHEMBL1825	TNF-alpha inhibitor		DailyMed:setid=a0a046c1-056d-45a9-bfd9-13b47c24f257
+CHEMBL1201823	ABATACEPT	INHIBITOR	CHEMBL2364156	T-lymphocyte activation antigen CD86 inhibitor		DailyMed:setid=0836c6ac-ee37-5640-2fed-a3185a0b16eb
+CHEMBL1201823	ABATACEPT	INHIBITOR	CHEMBL2364157	T-lymphocyte activation antigen CD80 inhibitor		DailyMed:setid=0836c6ac-ee37-5640-2fed-a3185a0b16eb
+CHEMBL1201831	CERTOLIZUMAB PEGOL	INHIBITOR	CHEMBL1825	TNF-alpha inhibitor		DailyMed:setid=b4c2c9dc-a0bb-4d64-a667-a67ebe88392d
+CHEMBL1201833	GOLIMUMAB	INHIBITOR	CHEMBL1825	TNF-alpha inhibitor		DailyMed:setid=f86cb4a7-c358-4136-ae57-b32bda9bba00
+CHEMBL1237022	TOCILIZUMAB	INHIBITOR	CHEMBL2364155	Interleukin-6 receptor alpha subunit inhibitor		DailyMed:setid=2e5365ff-cb2a-4b16-b2c7-e35c6bf2de13
+CHEMBL1297	FENOPROFEN	INHIBITOR	CHEMBL2094253	Cyclooxygenase inhibitor	17050798	DailyMed:setid=f90becaa-a4f3-44aa-ac8c-c69935c5ddb2
+CHEMBL131	PREDNISOLONE	AGONIST	CHEMBL2034	Glucocorticoid receptor agonist	2879901; 19482847	
+CHEMBL1364144	METHYLPREDNISOLONE ACETATE	AGONIST	CHEMBL2034	Glucocorticoid receptor agonist	17016711; 17068119; 17251323	
+CHEMBL1366	AURANOFIN			Unknown	12754408; 17034761	
+CHEMBL139	DICLOFENAC	INHIBITOR	CHEMBL2094253	Cyclooxygenase inhibitor	12534640; 12713596; 12925531	FDA:label/2013/204592s000lbl.pdf; Wikipedia:Diclofenac#Mechanism_of_action
+CHEMBL1430	PENICILLAMINE	CHELATING AGENT	CHEMBL2363057	Copper chelating agent		DailyMed:setid=80e736d3-2017-4d68-94b4-38255c3c59c6
+CHEMBL1504	TRIAMCINOLONE ACETONIDE	AGONIST	CHEMBL2034	Glucocorticoid receptor agonist		DailyMed:setid=dbdc8273-3224-4557-b509-f3cf8ce6ccf8#nlm34090-1; Wikipedia:Corticosteroid; Wikipedia:Triamcinolone_acetonide
+CHEMBL1535	HYDROXYCHLOROQUINE	ANTAGONIST	CHEMBL5804	Toll-like receptor 9 antagonist	17970883; 18220957	FDA:label/2007/009768s041lbl.pdf
+CHEMBL1535	HYDROXYCHLOROQUINE	ANTAGONIST	CHEMBL5936	Toll-like receptor 7 antagonist	17970883; 18220957	FDA:label/2007/009768s041lbl.pdf
+CHEMBL1535	HYDROXYCHLOROQUINE	INHIBITOR	CHEMBL613897	Ferriprotoporphyrin IX inhibitor	14967191	Wikipedia:Hemozoin
+CHEMBL154	NAPROXEN	INHIBITOR	CHEMBL2094253	Cyclooxygenase inhibitor	17521299; 17604186; 17607546; 17612049	
+CHEMBL1542	AZATHIOPRINE	INHIBITOR	CHEMBL2311221	DNA inhibitor	18506437	
+CHEMBL1542	AZATHIOPRINE	INHIBITOR	CHEMBL2362992	Amidophosphoribosyltransferase inhibitor	18506437	
+CHEMBL15770	SULINDAC	INHIBITOR	CHEMBL2094253	Cyclooxygenase inhibitor	10372826	
+CHEMBL160	CYCLOSPORINE	MODULATOR	CHEMBL1949	Cyclophilin A modulator	15879096; 18385230; 22642569	FDA:label/2013/050573s039,050574s047,050625s053lbl.pdf
+CHEMBL1650	CORTISONE ACETATE	AGONIST	CHEMBL2034	Glucocorticoid receptor agonist		ISBN:9780702034718 PP. 401-402
+CHEMBL2105759	BARICITINIB	INHIBITOR	CHEMBL2835	Tyrosine-protein kinase JAK1 inhibitor	20363976	
+CHEMBL2105759	BARICITINIB	INHIBITOR	CHEMBL2971	Tyrosine-protein kinase JAK2 inhibitor	20363976	
+CHEMBL2108730	SARILUMAB	ANTAGONIST	CHEMBL2364155	Interleukin-6 receptor alpha subunit antagonist	24297381	
+CHEMBL221959	TOFACITINIB	INHIBITOR	CHEMBL2363062	Janus Kinase (JAK) inhibitor		Expert:TOFACITINIB
+CHEMBL3301607	FILGOTINIB	INHIBITOR	CHEMBL2148	Tyrosine-protein kinase JAK3 inhibitor	33741556	EMA:https://www.ema.europa.eu/en/documents/product-information/jyseleca-epar-product-information_en.pdf
+CHEMBL3301607	FILGOTINIB	INHIBITOR	CHEMBL2835	Tyrosine-protein kinase JAK1 inhibitor	24818516	EMA:https://www.ema.europa.eu/en/documents/product-information/jyseleca-epar-product-information_en.pdf
+CHEMBL3301607	FILGOTINIB	INHIBITOR	CHEMBL2971	Tyrosine-protein kinase JAK2 inhibitor	33741556	EMA:https://www.ema.europa.eu/en/documents/product-information/jyseleca-epar-product-information_en.pdf
+CHEMBL3301607	FILGOTINIB	INHIBITOR	CHEMBL3553	Tyrosine-protein kinase TYK2 inhibitor	33741556	EMA:https://www.ema.europa.eu/en/documents/product-information/jyseleca-epar-product-information_en.pdf
+CHEMBL34259	METHOTREXATE	INHIBITOR	CHEMBL202	Dihydrofolate reductase inhibitor		DailyMed:setid=9ab8ce16-f7de-41d4-a4c8-1c742621b6d5; DailyMed:setid=ec476b11-0b3c-4139-b1eb-a3daa76bc271
+CHEMBL3622821	UPADACITINIB	INHIBITOR	CHEMBL2148	Tyrosine-protein kinase JAK3 inhibitor		EMA:https://www.ema.europa.eu/en/documents/product-information/rinvoq-epar-product-information_en.pdf
+CHEMBL3622821	UPADACITINIB	INHIBITOR	CHEMBL2835	Tyrosine-protein kinase JAK1 inhibitor		EMA:https://www.ema.europa.eu/en/documents/product-information/rinvoq-epar-product-information_en.pdf
+CHEMBL3622821	UPADACITINIB	INHIBITOR	CHEMBL2971	Tyrosine-protein kinase JAK2 inhibitor		EMA:https://www.ema.europa.eu/en/documents/product-information/rinvoq-epar-product-information_en.pdf
+CHEMBL3622821	UPADACITINIB	INHIBITOR	CHEMBL3553	Tyrosine-protein kinase TYK2 inhibitor		EMA:https://www.ema.europa.eu/en/documents/product-information/rinvoq-epar-product-information_en.pdf
+CHEMBL384467	DEXAMETHASONE	AGONIST	CHEMBL2034	Glucocorticoid receptor agonist	16891588; 16956592; 16971495	
+CHEMBL389621	HYDROCORTISONE	AGONIST	CHEMBL2034	Glucocorticoid receptor agonist	16895953; 16980198; 17038445; 17086345	
+CHEMBL421	SULFASALAZINE	INHIBITOR	CHEMBL2094253	Cyclooxygenase inhibitor	12463455; 12950415; 14742690; 16855178	
+CHEMBL421	SULFASALAZINE	INHIBITOR	CHEMBL215	Arachidonate 5-lipoxygenase inhibitor	2882965; 6131674; 6428914	
+CHEMBL509	MECLOFENAMIC ACID	INHIBITOR	CHEMBL2094253	Cyclooxygenase inhibitor	3020588	DailyMed:setid=96f19af4-de8f-4fd7-90d8-55fe6ebdd81d
+CHEMBL509	MECLOFENAMIC ACID	INHIBITOR	CHEMBL215	Arachidonate 5-lipoxygenase inhibitor	3020588	DailyMed:setid=96f19af4-de8f-4fd7-90d8-55fe6ebdd81d
+CHEMBL521	IBUPROFEN	INHIBITOR	CHEMBL2094253	Cyclooxygenase inhibitor		FDA:label/2009/021903s004lbl.pdf; ISBN:0443-059748 PP. 229; Wikipedia:Ibuprofen; Wikipedia:Ibuprofen_lysine#Mechanism_of_action
+CHEMBL527	PIROXICAM	INHIBITOR	CHEMBL2094253	Cyclooxygenase inhibitor	10381057; 11153163; 11785774	
+CHEMBL571	KETOPROFEN	INHIBITOR	CHEMBL2094253	Cyclooxygenase inhibitor	10377455	Wikipedia:Ketoprofen; Wikipedia:Nsaid
+CHEMBL582	ISOPROPYL ALCOHOL					
+CHEMBL599	MELOXICAM	INHIBITOR	CHEMBL230	Cyclooxygenase-2 inhibitor	8882380	
+CHEMBL6	INDOMETHACIN	INHIBITOR	CHEMBL2094253	Cyclooxygenase inhibitor		FDA:label/2007/016059s097,017814s040,018332s030lbl.pdf; ISBN:9780702034718 PP. 319-320
+CHEMBL609	TRIENTINE	CHELATING AGENT	CHEMBL2363057	Copper chelating agent		DailyMed:archiveid=10753#CP; DailyMed:setid=f73feeae-62ad-401e-b9f7-5cb269127750; ISBN:1573317802 PP. 180
+CHEMBL622	ETODOLAC	INHIBITOR	CHEMBL230	Cyclooxygenase-2 inhibitor	10377455	
+CHEMBL635	PREDNISONE	AGONIST	CHEMBL2034	Glucocorticoid receptor agonist	22850902	ISBN:978-1-889788-85-2; Wikipedia:Glucocorticoid
+CHEMBL650	METHYLPREDNISOLONE	AGONIST	CHEMBL2034	Glucocorticoid receptor agonist	17016711; 17068119; 17251323	
+CHEMBL865	VALDECOXIB	INHIBITOR	CHEMBL230	Cyclooxygenase-2 inhibitor		DailyMed:setid=caf64301-262c-45ca-acd1-a9d6696c584e
+CHEMBL898	DIFLUNISAL	INHIBITOR	CHEMBL2094253	Cyclooxygenase inhibitor	8737748; 10825891; 11315375; 12852483; 15755648	
+CHEMBL902	FAMOTIDINE	ANTAGONIST	CHEMBL1941	Histamine H2 receptor antagonist		DailyMed:setid=1893ed5d-eddc-49ea-94d0-b839e0b1bfc9
+CHEMBL90593	PRASTERONE			Unknown		FDA:label/2016/208470s000lbl.pdf
+CHEMBL93645	ACECLOFENAC	INHIBITOR	CHEMBL230	Cyclooxygenase-2 inhibitor	11511027; 24633464; 24639945	Other:http://www.mhra.gov.uk/home/groups/par/documents/websiteresources/con2030967.pdf
+CHEMBL960	LEFLUNOMIDE	INHIBITOR	CHEMBL1966	Dihydroorotate dehydrogenase inhibitor		DailyMed:setid=320f63f2-fac3-4aee-aff8-85724e00ef52
