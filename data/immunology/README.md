@@ -113,6 +113,16 @@ functions are. The 40-cell rule 5 sample is in `cell_def_functions_reference.tsv
 **Cells share: 83 of 576 (14.4 percent); without the mouse functions 72.** Column `def_text_functions` of
 `cells_stated.tsv` counts them.
 
+Functions through GO's logical definitions (task G2.17c). go-plus (`go-plus.json.gz`, same GO release, sha256 pinned in
+`import_cl.py`) defines 273 GO terms on a G2 cell. A human GAF line annotated to such a term itself, citing a PMID,
+gives `cell capable_of process` (occurs in, results in movement of, process has causal agent, has participant: the cell
+does it or it happens in the cell) or `cell participates_in process` (has primary input, acts on population of:
+activation, costimulation, proliferation, homeostasis). Differentiation, development and commitment terms are left out
+(243 lines): they make the cell. 90 statements on 28 cells, 422 papers. None of the cells of the share gains its first
+function (the 2 that would, immature B cell and mature conventional dendritic cell, have only differentiation terms);
+basophil gains its first human one (chemotaxis, activation). **Cells share: 83 of 576 (14.4 percent); without the mouse
+functions 73.** Column `logdef_functions` of `cells_stated.tsv` counts them.
+
     uv run python scripts/immunology/def_functions.py run [--sample 20 --seed 1] [--pending calls.json]
     uv run python scripts/immunology/def_functions.py fill calls.json answers.json --model haiku [--model-used ...]
     uv run python scripts/immunology/def_functions.py agree

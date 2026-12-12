@@ -41,7 +41,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | id | goal | measure | now |
 |---|---|---|---|
 | G1 | Formalise 90 percent of A-level biology in Lean | share of AQA 7402 knowledge rows (`data/alevel/spec.tsv`) whose claims all compile and, read back in English, say the whole row. OCR A and 200 mark-scheme points are checks we do not tune to | 20.3 percent: 61 of 301 AQA knowledge rows said whole by their compiled claims read back in English; 90 in part, 28 not at all, 122 with no claim (`scripts/coverage/g1.py`, Haiku judge, `docs/g1-judge.md`; a selector rerun moves it by 2 or 3 rows). 59 of the 61 were written row by row: 38 of 53 rows of section 3.1 (G1.4) and all 21 plain rows of 3.2 (G1.9a); 205 of the 357 terms are local and no claim has evidence yet. 121 rows are topic headings; 12 (section 3.1) are judged against 73 pinned required facts, 57 stated. Before G1.4: 0.3 percent |
-| G2 | Capture 90 percent of human immunology, with evidence, in a formal model | the lowest of five shares, each stated in Lean with a paper: immune cells (CL, 576), processes (GO, 662), genes (GO annotation, 1,364), reactions (Reactome, 1,917), inborn errors (IUIS, 559); lists in `data/immunology/` | 14.4 percent, set by cells: cells 83 of 576 (14.4; 72 without mouse evidence), processes 258 of 662 (39.0), genes 1,364 of 1,364 (by construction), reactions 1,894 of 1,917 (98.8; 505 in full), inborn errors 419 of 559 (75.0). PRs 29 to 35, 39, 43, 48, 49, 51, 52 and 54 |
+| G2 | Capture 90 percent of human immunology, with evidence, in a formal model | the lowest of five shares, each stated in Lean with a paper: immune cells (CL, 576), processes (GO, 662), genes (GO annotation, 1,364), reactions (Reactome, 1,917), inborn errors (IUIS, 559); lists in `data/immunology/` | 14.4 percent, set by cells: cells 83 of 576 (14.4; 73 without mouse evidence), processes 258 of 662 (39.0), genes 1,364 of 1,364 (by construction), reactions 1,894 of 1,917 (98.8; 505 in full), inborn errors 419 of 559 (75.0). PRs 29 to 35, 39, 43, 48, 49, 51, 52, 54 and 55 |
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 0 of 100 small. Parkinson's lowest share 9.7 percent (symptoms, 12 of 124); steps 15.8, treatments 62.1, genes 73.3 percent |
 
 ## In progress
@@ -110,10 +110,9 @@ Days 1 to 3:
   for them (G2.17, G2.17b). Most are marker-defined subsets (CD38-positive naive B cell, DN2b thymocyte). Before any
   search, ask Dan whether a marker-defined subset may take its parent's function (the is_a question under Blocked): it
   would cover most of the 160 at once.
-- **G2.17c Human functions through GO's logical definitions** (code, small; from G2.17). Annotations to a GO term
-  defined on a cell (occurs_in, process has causal agent, results in movement of; go-plus) give `cell capable_of term`
-  with human papers. For the 185 it adds only basophil (chemotaxis, PMID 17082651), but it adds human evidence to cells
-  that now have only mouse functions; count that first.
+- **G2.17f Is "X cell differentiation" a function of X?** (tiny decision; from G2.17c). It would add immature B
+  cell and mature conventional dendritic cell (share 83 to 85, human papers). go-plus says differentiation results in
+  the features of X, so X is the product; G2.17c leaves these out. Only worth it with a precursor-to-cell link instead.
 - **G2.7 note from G2.12:** CL definition papers are now attached to every statement of their cell
   (`BioLean.Lib.Immune.Cells`, ECO:0000304). Add them to G2.7's sample: does the paper support the
   definition, and the attached statement (an inferred is_a or a marker may not be in the paper)?
@@ -360,6 +359,10 @@ Any time:
 
 ## Done (last 7 days)
 
+- 2026-12-12 pull request 55 (G2.17c, Opus 5.5): human cell functions through GO's logical definitions (go-plus).
+  **Cells share unchanged at 83 of 576; 73 without mouse evidence (was 72): basophil gains a human function.** 90
+  statements on 28 cells, 422 papers; differentiation terms left out (the cell is their product), which were the only
+  route for immature B cell and mature conventional dendritic cell.
 - 2026-12-12 pull request 54 (G2.13b, Opus 5.5): the last 25 step-less inborn errors, by import only. **Share 409 to
   419 of 559 (75.0 percent)**; rows with a step 517 to 531. 19 of the 25 had a symptom. GO's RNAcentral file
   (`goa_human_rna`, pinned) gives TERC and RMRP experimental processes; Reactome 98's own curated (TAS) reactions with a
