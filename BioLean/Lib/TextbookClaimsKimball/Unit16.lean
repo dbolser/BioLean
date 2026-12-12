@@ -13,282 +13,240 @@ def kimball_16_2A_s3_2 : Statement where
   id := "kimball-16.2A-s3-2"
   text := "Transpiration provides the force that lifts water up the stems."
   claim := .effect e_GO_0010148 .pos (.process e_GO_0006833)
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 16.2A: Most of it is lost in transpiration, which serve two useful functions- it provides the force for lifting the water up the stems and it cools the leaves." }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/16%3A_The_Anatomy_and_Physiology_of_Plants/16.02%3A_Plant_Physiology/16.2A%3A_Xylem sentence 3: Most of it is lost in transpiration, which serve two useful functions- it provides the force for lifting the water up the stems and it cools the leaves." }]
 /-- Reduced photosynthesis causes reduced growth, with smaller cells and much smaller needles, at the top of the tallest sequoia. [weakening; not expressed: other] -/
 def kimball_16_2A_s69_5 : Statement where
   id := "kimball-16.2A-s69-5"
   text := "Reduced photosynthesis causes reduced growth, with smaller cells and much smaller needles, at the top of the tallest sequoia. [weakening; not expressed: other]"
   claim := .effect (e_GO_0015979.inCtx { taxon := e_NCBITaxon_25611 }) .pos (.process e_GO_0040007)
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 16.2A: Measurements close to the top of the tallest living sequoia (370 ft [=113 m] high) show that the high tensions needed to get water up there have resulted in smaller stomatal openings, causing" }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/16%3A_The_Anatomy_and_Physiology_of_Plants/16.02%3A_Plant_Physiology/16.2A%3A_Xylem sentence 69: Measurements close to the top of the tallest living sequoia (370 ft [=113 m] high) show that the high tensions needed to get water up there have resulted in smaller stomatal openings, causing lower concentrations of CO2 in the needles, causing reduced photosynthesis, causing reduced growth (smaller cells and much smaller needles)." }]
 /-- Light speeds up transpiration by warming the leaf. [weakening; not expressed: other] -/
 def kimball_16_2C_s13_1 : Statement where
   id := "kimball-16.2C-s13-1"
   text := "Light speeds up transpiration by warming the leaf. [weakening; not expressed: other]"
   claim := .effect e_CHEBI_30212 .pos (.process e_GO_0010148)
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 16.2C: Light also speeds up transpiration by warming the leaf." }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/16%3A_The_Anatomy_and_Physiology_of_Plants/16.02%3A_Plant_Physiology/16.2C%3A_Transpiration sentence 13: Light also speeds up transpiration by warming the leaf." }]
 /-- Plants transpire more rapidly at higher temperatures. -/
 def kimball_16_2C_s15_1 : Statement where
   id := "kimball-16.2C-s15-1"
   text := "Plants transpire more rapidly at higher temperatures."
   claim := .effect (e_PATO_0000146.inCtx { taxon := e_NCBITaxon_33090 }) .pos (.process e_GO_0010148)
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 16.2C: Temperature Plants transpire more rapidly at higher temperatures because water evaporates more rapidly as the temperature rises." }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/16%3A_The_Anatomy_and_Physiology_of_Plants/16.02%3A_Plant_Physiology/16.2C%3A_Transpiration sentence 15: Temperature Plants transpire more rapidly at higher temperatures because water evaporates more rapidly as the temperature rises." }]
 /-- Increasing humidity of the air around a leaf reduces the rate of transpiration. -/
 def kimball_16_2C_s20_2 : Statement where
   id := "kimball-16.2C-s20-2"
   text := "Increasing humidity of the air around a leaf reduces the rate of transpiration."
   claim := .effect e_PATO_0015010 .neg (.process e_GO_0010148)
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 16.2C: Wind When there is no breeze, the air surrounding a leaf becomes increasingly humid thus reducing the rate of transpiration." }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/16%3A_The_Anatomy_and_Physiology_of_Plants/16.02%3A_Plant_Physiology/16.2C%3A_Transpiration sentence 20: Wind When there is no breeze, the air surrounding a leaf becomes increasingly humid thus reducing the rate of transpiration." }]
 /-- Loss of turgor causes the stomata to close. -/
 def kimball_16_2C_s24_2 : Statement where
   id := "kimball-16.2C-s24-2"
   text := "Loss of turgor causes the stomata to close."
   claim := .effect e_PATO_0001621 .pos (.process e_GO_0090332)
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 16.2C: When absorption of water by the roots fails to keep up with the rate of transpiration, loss of turgor occurs, and the stomata close." }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/16%3A_The_Anatomy_and_Physiology_of_Plants/16.02%3A_Plant_Physiology/16.2C%3A_Transpiration sentence 24: When absorption of water by the roots fails to keep up with the rate of transpiration, loss of turgor occurs, and the stomata close." }]
 /-- Stomatal closure immediately reduces the rate of transpiration. [weakening; not expressed: other] -/
 def kimball_16_2C_s25_1 : Statement where
   id := "kimball-16.2C-s25-1"
   text := "Stomatal closure immediately reduces the rate of transpiration. [weakening; not expressed: other]"
   claim := .effect e_GO_0090332 .neg (.process e_GO_0010148)
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 16.2C: This immediately reduces the rate of transpiration (as well as of photosynthesis)." }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/16%3A_The_Anatomy_and_Physiology_of_Plants/16.02%3A_Plant_Physiology/16.2C%3A_Transpiration sentence 25: This immediately reduces the rate of transpiration (as well as of photosynthesis)." }]
 /-- Stomatal closure reduces the rate of photosynthesis. -/
 def kimball_16_2C_s25_2 : Statement where
   id := "kimball-16.2C-s25-2"
   text := "Stomatal closure reduces the rate of photosynthesis."
   claim := .effect e_GO_0090332 .neg (.process e_GO_0015979)
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 16.2C: This immediately reduces the rate of transpiration (as well as of photosynthesis)." }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/16%3A_The_Anatomy_and_Physiology_of_Plants/16.02%3A_Plant_Physiology/16.2C%3A_Transpiration sentence 25: This immediately reduces the rate of transpiration (as well as of photosynthesis)." }]
 /-- ATP generated by the light reactions drives the H+ pump. [weakening; not expressed: other] -/
 def kimball_16_2D_s28_3 : Statement where
   id := "kimball-16.2D-s28-3"
   text := "ATP generated by the light reactions drives the H+ pump. [weakening; not expressed: other]"
   claim := .effect e_CHEBI_15422 .pos (.activity e_GO_0008553)
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 16.2D: This is how it accumulates: Blue light is absorbed by phototropin which activates a proton pump (an H+-ATPase) in the plasma membrane of the guard cell.; ATP, generated by the light reactions" }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/16%3A_The_Anatomy_and_Physiology_of_Plants/16.02%3A_Plant_Physiology/16.2D%3A_Gas_Exchange_in_Plants sentence 28: This is how it accumulates: Blue light is absorbed by phototropin which activates a proton pump (an H+-ATPase) in the plasma membrane of the guard cell.; ATP, generated by the light reactions of photosynthesis, drives the pump.; As protons (H+) are pumped out of the cell, its interior becomes increasingly negative.; This attracts additional potassium ions into the cell, raising its osmotic pressure." }]
 /-- Stomagen induces stomata formation in the epidermis above mesophyll cells. -/
 def kimball_16_2D_s47_3 : Statement where
   id := "kimball-16.2D-s47-3"
   text := "Stomagen induces stomata formation in the epidermis above mesophyll cells."
   claim := .effect (e_PR_Q9SV72.inCtx { taxon := e_NCBITaxon_3701 }) .pos (.process e_GO_0010374)
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 16.2D: *One signal that increases stomatal density in 2-day-old Arabidopsis seedlings (a different experimental setup than the one above) is a 45-amino acid peptide called stomagen that is released " }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/16%3A_The_Anatomy_and_Physiology_of_Plants/16.02%3A_Plant_Physiology/16.2D%3A_Gas_Exchange_in_Plants sentence 47: *One signal that increases stomatal density in 2-day-old Arabidopsis seedlings (a different experimental setup than the one above) is a 45-amino acid peptide called stomagen that is released by mesophyll cells and induces the formation of stomata in the epidermis above." }]
 /-- Auxin stimulates the ovary wall to develop into the fruit. -/
 def kimball_16_3D_s62_2 : Statement where
   id := "kimball-16.3D-s62-2"
   text := "Auxin stimulates the ovary wall to develop into the fruit."
   claim := .effect e_CHEBI_22676 .pos (.process e_GO_0010154)
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 16.3D: As seeds mature, they release the hormone auxin, which stimulates the wall of the ovary to develop into the fruit." }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/16%3A_The_Anatomy_and_Physiology_of_Plants/16.03%3A_Reproduction_in_Plants/16.3D%3A_Angiosperm_Life_Cycle sentence 62: As seeds mature, they release the hormone auxin, which stimulates the wall of the ovary to develop into the fruit." }]
 /-- Imprinted genes normally prevent parthenogenesis in mammals. -/
 def kimball_16_3E_s44_1 : Statement where
   id := "kimball-16.3E-s44-1"
   text := "Imprinted genes normally prevent parthenogenesis in mammals."
   claim := .effect (e_GO_0071514.inCtx { taxon := e_NCBITaxon_40674 }) .neg (.phenotype e_MP_0009443)
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 16.3E: It does not normally occur in mammals because of their imprinted genes." }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/16%3A_The_Anatomy_and_Physiology_of_Plants/16.03%3A_Reproduction_in_Plants/16.3E%3A_Asexual_Reproduction_in_Plants sentence 44: It does not normally occur in mammals because of their imprinted genes." }]
 /-- Wolbachia infection induces parthenogenesis in some wasp species. [weakening; not expressed: ungrounded_entity] -/
 def kimball_16_3E_s51_1 : Statement where
   id := "kimball-16.3E-s51-1"
   text := "Wolbachia infection induces parthenogenesis in some wasp species. [weakening; not expressed: ungrounded_entity]"
   claim := .quant .some (.effect e_NCBITaxon_953 .pos (.phenotype e_MP_0009443))
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 16.3E: Parthenogenesis is forced on some species of wasps when they become infected with bacteria (in the genus Wolbachia)." }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/16%3A_The_Anatomy_and_Physiology_of_Plants/16.03%3A_Reproduction_in_Plants/16.3E%3A_Asexual_Reproduction_in_Plants sentence 51: Parthenogenesis is forced on some species of wasps when they become infected with bacteria (in the genus Wolbachia)." }]
 /-- Flour beetles parasitized by the microsporidium Nosema whitei increase the rate of recombination during meiosis. -/
 def kimball_16_3E_s87_6 : Statement where
   id := "kimball-16.3E-s87-6"
   text := "Flour beetles parasitized by the microsporidium Nosema whitei increase the rate of recombination during meiosis."
   claim := .effect (e_NCBITaxon_235220.inCtx { taxon := e_NCBITaxon_7070 }) .pos (.process e_GO_0007131)
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 16.3E: Some parasites interfere with sexual reproduction in their host: Wolbachia-induced parthenogenesis discussed above is an example.; Several types of fungi block wind pollination of their grass" }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/16%3A_The_Anatomy_and_Physiology_of_Plants/16.03%3A_Reproduction_in_Plants/16.3E%3A_Asexual_Reproduction_in_Plants sentence 87: Some parasites interfere with sexual reproduction in their host: Wolbachia-induced parthenogenesis discussed above is an example.; Several types of fungi block wind pollination of their grass hosts forcing them to inbreed with its resulting genetic uniformity.; There is some evidence that genetically uniform populations are at increased risk of devastating epidemics and population crashes.; Flour beetles (Tribolium castaneum) parasitized by the microsporidium Nosema whitei increase the rate of recombination during meiosis.; Drosophila females parasitized by bacteria produce more recombinant offspring than non-infected mothers do." }]
 /-- Gibberellins degrade certain proteins. -/
 def kimball_16_4_s9_3 : Statement where
   id := "kimball-16.4-s9-3"
   text := "Gibberellins degrade certain proteins."
   claim := .quant .some (.effect e_CHEBI_24250 .neg (.amount e_PR_000000001))
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 16.4: Phytochrome B plays a key role by inhibiting growth-promoting factors in light, while gibberellins enhance elongation by degrading certain proteins." }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/16%3A_The_Anatomy_and_Physiology_of_Plants/16.04%3A_Plant_Development_-_Fundamentals sentence 9: Phytochrome B plays a key role by inhibiting growth-promoting factors in light, while gibberellins enhance elongation by degrading certain proteins." }]
 /-- Detection of far-red light activates auxin production. -/
 def kimball_16_4_s10_2 : Statement where
   id := "kimball-16.4-s10-2"
   text := "Detection of far-red light activates auxin production."
   claim := .effect e_GO_0010218 .pos (.process e_GO_0009851)
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 16.4: Additionally, the shade-avoidance response enables plants to grow towards light by activating auxin production when far-red light is detected." }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/16%3A_The_Anatomy_and_Physiology_of_Plants/16.04%3A_Plant_Development_-_Fundamentals sentence 10: Additionally, the shade-avoidance response enables plants to grow towards light by activating auxin production when far-red light is detected." }]
 /-- Low temperature gradually breaks down the seed inhibitor (probably abscisic acid, ABA). [weakening; not expressed: other] -/
 def kimball_16_4B_s6_1 : Statement where
   id := "kimball-16.4B-s6-1"
   text := "Low temperature gradually breaks down the seed inhibitor (probably abscisic acid, ABA). [weakening; not expressed: other]"
   claim := .effect e_PATO_0001306 .neg (.amount e_CHEBI_2365)
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 16.4B: An inhibitor within the seed (probably abscisic acid - ABA) is gradually broken down at low temperatures until finally there is not enough to prevent germination when other conditions become " }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/16%3A_The_Anatomy_and_Physiology_of_Plants/16.04%3A_Plant_Development_-_Fundamentals/16.4B%3A_Germination_of_Seeds sentence 6: An inhibitor within the seed (probably abscisic acid - ABA) is gradually broken down at low temperatures until finally there is not enough to prevent germination when other conditions become favorable." }]
 /-- Light too dim for photosynthesis still halts etiolation. [weakening; not expressed: quantity] -/
 def kimball_16_4C_s7_2 : Statement where
   id := "kimball-16.4C-s7-2"
   text := "Light too dim for photosynthesis still halts etiolation. [weakening; not expressed: quantity]"
   claim := .effect e_CHEBI_30212 .neg (.process e_GO_0009647)
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 16.4C: This response is NOT dependent on photosynthesis, because light too dim to be useful in photosynthesis nevertheless halts etiolation." }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/16%3A_The_Anatomy_and_Physiology_of_Plants/16.04%3A_Plant_Development_-_Fundamentals/16.4C%3A_Etiolation sentence 7: This response is NOT dependent on photosynthesis, because light too dim to be useful in photosynthesis nevertheless halts etiolation." }]
 /-- Dim red light (660 nm) can halt etiolation. [weakening; not expressed: other] -/
 def kimball_16_4C_s8_1 : Statement where
   id := "kimball-16.4C-s8-1"
   text := "Dim red light (660 nm) can halt etiolation. [weakening; not expressed: other]"
   claim := .quant .some (.effect e_GO_0010114 .neg (.process e_GO_0009647))
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 16.4C: Exposure to dim red light (660 nm) or blue light can halt etiolation." }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/16%3A_The_Anatomy_and_Physiology_of_Plants/16.04%3A_Plant_Development_-_Fundamentals/16.4C%3A_Etiolation sentence 8: Exposure to dim red light (660 nm) or blue light can halt etiolation." }]
 /-- Blue light can halt etiolation. [weakening; not expressed: other] -/
 def kimball_16_4C_s8_2 : Statement where
   id := "kimball-16.4C-s8-2"
   text := "Blue light can halt etiolation. [weakening; not expressed: other]"
   claim := .quant .some (.effect e_GO_0009637 .neg (.process e_GO_0009647))
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 16.4C: Exposure to dim red light (660 nm) or blue light can halt etiolation." }]
-/-- LEAFY protein alone turns on AP1 in whorls 1 and 2. [weakening; not expressed: necessity] -/
-def kimball_16_4D_s54_1 : Statement where
-  id := "kimball-16.4D-s54-1"
-  text := "LEAFY protein alone turns on AP1 in whorls 1 and 2. [weakening; not expressed: necessity]"
-  claim := .effect (e_PR_Q00958.inCtx { taxon := e_NCBITaxon_3702 }) .pos (.amount e_PR_P35631)
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 16.4D: The LEAFY protein alone turns on AP1 in whorls 1 and 2." }]
-/-- AGAMOUS blocks expression of AP1. -/
-def kimball_16_4D_s58_1 : Statement where
-  id := "kimball-16.4D-s58-1"
-  text := "AGAMOUS blocks expression of AP1."
-  claim := .effect e_PR_P17839 .neg (.amount e_PR_P35631)
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 16.4D: The answer: AGAMOUS blocks the expression of AP1, so any cell expressing AGAMOUS cannot express AP1." }]
-/-- Far-red (730 nm) light irradiation after night interruption restores cocklebur flowering. [weakening; not expressed: sequence_or_ordering] -/
-def kimball_16_4E_s25_1 : Statement where
-  id := "kimball-16.4E-s25-1"
-  text := "Far-red (730 nm) light irradiation after night interruption restores cocklebur flowering. [weakening; not expressed: sequence_or_ordering]"
-  claim := .effect (e_GO_0010218.inCtx { taxon := e_NCBITaxon_318068 }) .pos (.process e_GO_0010228)
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 16.4E: (C) unless it is followed by irradiation with far-red (730 nm) light (D).; An intense exposure to far-red light at the start of the night reduces the dark requirement by 2 hours (E)." }]
-/-- CONSTANS protein turns on transcription of several genes, including FLOWERING LOCUS T (FT). [weakening; not expressed: other] -/
-def kimball_16_4E_s48_1 : Statement where
-  id := "kimball-16.4E-s48-1"
-  text := "CONSTANS protein turns on transcription of several genes, including FLOWERING LOCUS T (FT). [weakening; not expressed: other]"
-  claim := .effect (e_PR_Q39057_1.inCtx { taxon := e_NCBITaxon_3701 }) .pos (.amount e_PR_Q9SXZ2_1)
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 16.4E: Translation of CONSTANS mRNA produces the transcription factor that turns on a number of genes, including FLOWERING LOCUS T (FT), a gene needed to start the conversion of apical buds into flo" }]
-/-- Accumulated CONSTANS protein turns on transcription of genes such as FT needed for flowering induction. [weakening; not expressed: other] -/
-def kimball_16_4E_s53_1 : Statement where
-  id := "kimball-16.4E-s53-1"
-  text := "Accumulated CONSTANS protein turns on transcription of genes such as FT needed for flowering induction. [weakening; not expressed: other]"
-  claim := .effect (e_PR_Q39057_1.inCtx { taxon := e_NCBITaxon_3701 }) .pos (.amount e_PR_Q9SXZ2_1)
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 16.4E: Now with the CONSTANS protein accumulating, it is available to turn on the gene transcription (e.g., FT) needed for the induction of the flowering." }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/16%3A_The_Anatomy_and_Physiology_of_Plants/16.04%3A_Plant_Development_-_Fundamentals/16.4C%3A_Etiolation sentence 8: Exposure to dim red light (660 nm) or blue light can halt etiolation." }]
 /-- ABA enforces a period of seed dormancy. -/
 def kimball_16_5A_s20_2 : Statement where
   id := "kimball-16.5A-s20-2"
   text := "ABA enforces a period of seed dormancy."
   claim := .effect e_CHEBI_2365 .pos (.process e_GO_0010162)
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 16.5A: ABA is essential for seed maturation and also enforces a period of seed dormancy." }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/16%3A_The_Anatomy_and_Physiology_of_Plants/16.05%3A_Plant_Development_-_Hormones/16.5A%3A_Abscisic_acid_(ABA) sentence 20: ABA is essential for seed maturation and also enforces a period of seed dormancy." }]
 /-- ABA promotes abscission of leaves and fruits. -/
 def kimball_16_5A_s24_1 : Statement where
   id := "kimball-16.5A-s24-1"
   text := "ABA promotes abscission of leaves and fruits."
   claim := .effect e_CHEBI_2365 .pos (.process e_GO_0009838)
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 16.5A: ABA also promotes abscission of leaves and fruits (in contrast to auxin, which inhibits abscission)." }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/16%3A_The_Anatomy_and_Physiology_of_Plants/16.05%3A_Plant_Development_-_Hormones/16.5A%3A_Abscisic_acid_(ABA) sentence 24: ABA also promotes abscission of leaves and fruits (in contrast to auxin, which inhibits abscission)." }]
 /-- Auxin inhibits abscission. -/
 def kimball_16_5A_s24_2 : Statement where
   id := "kimball-16.5A-s24-2"
   text := "Auxin inhibits abscission."
   claim := .effect e_CHEBI_22676 .neg (.process e_GO_0009838)
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 16.5A: ABA also promotes abscission of leaves and fruits (in contrast to auxin, which inhibits abscission)." }]
-/-- ABA probably inhibits gibberellic acid. -/
-def kimball_16_5A_s30_2 : Statement where
-  id := "kimball-16.5A-s30-2"
-  text := "ABA probably inhibits gibberellic acid."
-  claim := .effect e_CHEBI_2365 .neg (.amount e_CHEBI_86644)
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 16.5A: ABA inhibits stem elongation probably by its inhibitory effect on gibberellic acid." }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/16%3A_The_Anatomy_and_Physiology_of_Plants/16.05%3A_Plant_Development_-_Hormones/16.5A%3A_Abscisic_acid_(ABA) sentence 24: ABA also promotes abscission of leaves and fruits (in contrast to auxin, which inhibits abscission)." }]
 /-- Pollination of angiosperm flowers initiates seed formation. -/
 def kimball_16_5B_s36_1 : Statement where
   id := "kimball-16.5B-s36-1"
   text := "Pollination of angiosperm flowers initiates seed formation."
   claim := .effect (e_GO_0009856.inCtx { taxon := e_NCBITaxon_3398 }) .pos (.process e_GO_0048316)
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 16.5B: Pollination of the flowers of angiosperms initiates the formation of seeds." }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/16%3A_The_Anatomy_and_Physiology_of_Plants/16.05%3A_Plant_Development_-_Hormones/16.5B%3A_Auxin sentence 36: Pollination of the flowers of angiosperms initiates the formation of seeds." }]
 /-- Some commercial growers apply auxin to flowers to initiate fruit development. [weakening; not expressed: other] -/
 def kimball_16_5B_s38_1 : Statement where
   id := "kimball-16.5B-s38-1"
   text := "Some commercial growers apply auxin to flowers to initiate fruit development. [weakening; not expressed: other]"
   claim := .quant .some (.effect e_CHEBI_22676 .pos (.process e_GO_0010154))
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 16.5B: Some commercial growers deliberately initiate fruit development by applying auxin to the flowers." }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/16%3A_The_Anatomy_and_Physiology_of_Plants/16.05%3A_Plant_Development_-_Hormones/16.5B%3A_Auxin sentence 38: Some commercial growers deliberately initiate fruit development by applying auxin to the flowers." }]
 /-- Auxin stimulates adventitious root formation in many species. -/
 def kimball_16_5B_s50_1 : Statement where
   id := "kimball-16.5B-s50-1"
   text := "Auxin stimulates adventitious root formation in many species."
   claim := .quant .some (.effect e_CHEBI_22676 .pos (.process e_GO_0048830))
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 16.5B: Auxin also stimulates the formation of adventitious roots in many species." }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/16%3A_The_Anatomy_and_Physiology_of_Plants/16.05%3A_Plant_Development_-_Hormones/16.5B%3A_Auxin sentence 50: Auxin also stimulates the formation of adventitious roots in many species." }]
 /-- Treating cuttings with a synthetic auxin solution or powder often hastens adventitious root formation. [weakening; not expressed: quantity] -/
 def kimball_16_5B_s54_1 : Statement where
   id := "kimball-16.5B-s54-1"
   text := "Treating cuttings with a synthetic auxin solution or powder often hastens adventitious root formation. [weakening; not expressed: quantity]"
   claim := .effect e_CHEBI_26841 .pos (.process e_GO_0048830)
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 16.5B: The process can often be hastened by treating the cuttings with a solution or powder containing a synthetic auxin." }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/16%3A_The_Anatomy_and_Physiology_of_Plants/16.05%3A_Plant_Development_-_Hormones/16.5B%3A_Auxin sentence 54: The process can often be hastened by treating the cuttings with a solution or powder containing a synthetic auxin." }]
 /-- The TIR1 pathway triggers destruction of Aux/IAA proteins by proteasomes. [weakening; not expressed: other] -/
 def kimball_16_5B_s69_1 : Statement where
   id := "kimball-16.5B-s69-1"
   text := "The TIR1 pathway triggers destruction of Aux/IAA proteins by proteasomes. [weakening; not expressed: other]"
   claim := .effect e_PR_000027955 .neg (.amount e_PR_000028506)
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 16.5B: This triggers the destruction of the Aux/IAA proteins by proteasomes." }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/16%3A_The_Anatomy_and_Physiology_of_Plants/16.05%3A_Plant_Development_-_Hormones/16.5B%3A_Auxin sentence 69: This triggers the destruction of the Aux/IAA proteins by proteasomes." }]
 /-- Destruction of Aux/IAA proteins starts gene transcription. [weakening; not expressed: other] -/
 def kimball_16_5B_s71_2 : Statement where
   id := "kimball-16.5B-s71-2"
   text := "Destruction of Aux/IAA proteins starts gene transcription. [weakening; not expressed: other]"
   claim := .effect e_PR_000028506 .neg (.process e_GO_0006351)
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 16.5B: Destruction of the Aux/IAA proteins relieves this inhibition, and gene transcription begins." }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/16%3A_The_Anatomy_and_Physiology_of_Plants/16.05%3A_Plant_Development_-_Hormones/16.5B%3A_Auxin sentence 71: Destruction of the Aux/IAA proteins relieves this inhibition, and gene transcription begins." }]
 /-- Cytokinins promote mitosis of plant cells in culture medium; without cytokinins, plant cells do not divide by mitosis. [weakening; not expressed: necessity] -/
 def kimball_16_5C_s4_1 : Statement where
   id := "kimball-16.5C-s4-1"
   text := "Cytokinins promote mitosis of plant cells in culture medium; without cytokinins, plant cells do not divide by mitosis. [weakening; not expressed: necessity]"
   claim := .effect (e_CHEBI_23530.inCtx { taxon := e_NCBITaxon_33090 }) .pos (.process e_GO_0140014)
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 16.5C: Without cytokinins in the medium, plant cells will not divide by mitosis." }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/16%3A_The_Anatomy_and_Physiology_of_Plants/16.05%3A_Plant_Development_-_Hormones/16.5C%3A_Cytokinins sentence 4: Without cytokinins in the medium, plant cells will not divide by mitosis." }]
 /-- Ethylene promotes fruit ripening. -/
 def kimball_16_5D_s3_1 : Statement where
   id := "kimball-16.5D-s3-1"
   text := "Ethylene promotes fruit ripening."
   claim := .effect e_CHEBI_18153 .pos (.process e_GO_0009835)
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 16.5D: Ethylene then promotes the ripening of the fruit." }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/16%3A_The_Anatomy_and_Physiology_of_Plants/16.05%3A_Plant_Development_-_Hormones/16.5D%3A_Ethylene sentence 3: Ethylene then promotes the ripening of the fruit." }]
 /-- Ethylene makes a commercial harvest ripen quickly and uniformly. [weakening; not expressed: other] -/
 def kimball_16_5D_s4_2 : Statement where
   id := "kimball-16.5D-s4-2"
   text := "Ethylene makes a commercial harvest ripen quickly and uniformly. [weakening; not expressed: other]"
   claim := .effect e_CHEBI_18153 .pos (.process e_GO_0009835)
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 16.5D: Commercial fruit growers can buy equipment to generate ethylene so that their harvest ripens quickly and uniformly." }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/16%3A_The_Anatomy_and_Physiology_of_Plants/16.05%3A_Plant_Development_-_Hormones/16.5D%3A_Ethylene sentence 4: Commercial fruit growers can buy equipment to generate ethylene so that their harvest ripens quickly and uniformly." }]
 /-- Ethylene binding to its receptors activates a signaling cascade. [weakening; not expressed: other] -/
 def kimball_16_5D_s6_1 : Statement where
   id := "kimball-16.5D-s6-1"
   text := "Ethylene binding to its receptors activates a signaling cascade. [weakening; not expressed: other]"
   claim := .effect e_CHEBI_18153 .pos (.process e_GO_0007165)
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 16.5D: Binding of ethylene to these receptors unleashes a signaling cascade that leads to activation of transcription factors and the turning on of gene transcription." }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/16%3A_The_Anatomy_and_Physiology_of_Plants/16.05%3A_Plant_Development_-_Hormones/16.5D%3A_Ethylene sentence 6: Binding of ethylene to these receptors unleashes a signaling cascade that leads to activation of transcription factors and the turning on of gene transcription." }]
 /-- The signaling cascade activates transcription factors. -/
 def kimball_16_5D_s6_2 : Statement where
   id := "kimball-16.5D-s6-2"
   text := "The signaling cascade activates transcription factors."
   claim := .effect e_GO_0007165 .pos (.activity e_GO_0003700)
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 16.5D: Binding of ethylene to these receptors unleashes a signaling cascade that leads to activation of transcription factors and the turning on of gene transcription." }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/16%3A_The_Anatomy_and_Physiology_of_Plants/16.05%3A_Plant_Development_-_Hormones/16.5D%3A_Ethylene sentence 6: Binding of ethylene to these receptors unleashes a signaling cascade that leads to activation of transcription factors and the turning on of gene transcription." }]
 /-- Activated transcription factors turn on gene transcription. -/
 def kimball_16_5D_s6_3 : Statement where
   id := "kimball-16.5D-s6-3"
   text := "Activated transcription factors turn on gene transcription."
   claim := .effect e_GO_0003700 .pos (.process e_GO_0006351)
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 16.5D: Binding of ethylene to these receptors unleashes a signaling cascade that leads to activation of transcription factors and the turning on of gene transcription." }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/16%3A_The_Anatomy_and_Physiology_of_Plants/16.05%3A_Plant_Development_-_Hormones/16.5D%3A_Ethylene sentence 6: Binding of ethylene to these receptors unleashes a signaling cascade that leads to activation of transcription factors and the turning on of gene transcription." }]
 /-- Reduced ethylene synthesis slows ripening in the FlavrSavr tomato. [weakening; not expressed: other] -/
 def kimball_16_5D_s7_3 : Statement where
   id := "kimball-16.5D-s7-3"
   text := "Reduced ethylene synthesis slows ripening in the FlavrSavr tomato. [weakening; not expressed: other]"
   claim := .effect (e_GO_0009693.inCtx { taxon := e_NCBITaxon_4081 }) .pos (.process e_GO_0009835)
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 16.5D: The ill-fated FlavrSavr tomato contains an antisense transgene that interferes with the synthesis of ethylene and hence slows ripening." }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/16%3A_The_Anatomy_and_Physiology_of_Plants/16.05%3A_Plant_Development_-_Hormones/16.5D%3A_Ethylene sentence 7: The ill-fated FlavrSavr tomato contains an antisense transgene that interferes with the synthesis of ethylene and hence slows ripening." }]
 /-- Ethylene promotes breakdown of abscisic acid (ABA) in rice. -/
 def kimball_16_5D_s8_8 : Statement where
   id := "kimball-16.5D-s8-8"
   text := "Ethylene promotes breakdown of abscisic acid (ABA) in rice."
   claim := .effect (e_CHEBI_18153.inCtx { taxon := e_NCBITaxon_4530 }) .neg (.amount e_CHEBI_2365)
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 16.5D: Ethylene also affects many other plant functions such as: abscission of leaves, fruits, and flower petals; drooping of leaves; sprouting of potato buds; seed germination; stem elongation in r" }]
-/-- Abscisic acid (ABA) inhibits gibberellic acid. [weakening; not expressed: other] -/
-def kimball_16_5D_s8_9 : Statement where
-  id := "kimball-16.5D-s8-9"
-  text := "Abscisic acid (ABA) inhibits gibberellic acid. [weakening; not expressed: other]"
-  claim := .effect e_CHEBI_2365 .neg (.amount e_CHEBI_86644)
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 16.5D: Ethylene also affects many other plant functions such as: abscission of leaves, fruits, and flower petals; drooping of leaves; sprouting of potato buds; seed germination; stem elongation in r" }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/16%3A_The_Anatomy_and_Physiology_of_Plants/16.05%3A_Plant_Development_-_Hormones/16.5D%3A_Ethylene sentence 8: Ethylene also affects many other plant functions such as: abscission of leaves, fruits, and flower petals; drooping of leaves; sprouting of potato buds; seed germination; stem elongation in rice (by promoting the breakdown of abscisic acid (ABA) and thus relieving ABA's inhibition of gibberellic acid); flower formation in some species" }]
 /-- Low-concentration GA applied to dwarf bean induces rapid stem growth. [weakening; not expressed: other] -/
 def kimball_16_5E_s6_1 : Statement where
   id := "kimball-16.5E-s6-1"
   text := "Low-concentration GA applied to dwarf bean induces rapid stem growth. [weakening; not expressed: other]"
   claim := .effect (e_CHEBI_86644.inCtx { taxon := e_NCBITaxon_3885 }) .pos (.process e_GO_0040007)
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 16.5E: When applied in low concentrations to a bush or \"dwarf\" bean, the stem begins to grow rapidly." }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/16%3A_The_Anatomy_and_Physiology_of_Plants/16.05%3A_Plant_Development_-_Hormones/16.5E%3A_Gibberellins sentence 6: When applied in low concentrations to a bush or \"dwarf\" bean, the stem begins to grow rapidly." }]
 /-- Strigolactones promote germination of some plant seeds -/
 def kimball_16_5F_s1_3 : Statement where
   id := "kimball-16.5F-s1-3"
   text := "Strigolactones promote germination of some plant seeds"
   claim := .quant .some (.effect (e_CHEBI_68487.inCtx { taxon := e_NCBITaxon_58024 }) .pos (.process e_GO_0009845))
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 16.5F: Strigolactones are manufactured in, and secreted from, the roots and have been known for some time to promote the germination of some plant seeds." }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/16%3A_The_Anatomy_and_Physiology_of_Plants/16.05%3A_Plant_Development_-_Hormones/16.5F%3A_Strigolactones sentence 1: Strigolactones are manufactured in, and secreted from, the roots and have been known for some time to promote the germination of some plant seeds." }]
 /-- Strigolactones promote germination of Striga seeds -/
 def kimball_16_5F_s2_1 : Statement where
   id := "kimball-16.5F-s2-1"
   text := "Strigolactones promote germination of Striga seeds"
   claim := .effect (e_CHEBI_68487.inCtx { taxon := e_NCBITaxon_4169 }) .pos (.process e_GO_0009845)
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 16.5F: Unfortunately these include seeds of the genus Striga (witchweed) whose developing root invades the root of the strigolactone-secreting host plant (e.g., rice, corn, and sorghum) stealing nut" }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/16%3A_The_Anatomy_and_Physiology_of_Plants/16.05%3A_Plant_Development_-_Hormones/16.5F%3A_Strigolactones sentence 2: Unfortunately these include seeds of the genus Striga (witchweed) whose developing root invades the root of the strigolactone-secreting host plant (e.g., rice, corn, and sorghum) stealing nutrients from it and causing serious crop losses.; signal mycorrhizal fungi to connect to the root system forming a mutualistic relationship." }]
 
 end BioLean.Textbook.Kimball.Unit16

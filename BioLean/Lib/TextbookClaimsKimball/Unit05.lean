@@ -13,66 +13,66 @@ def kimball_5_1_s12_1 : Statement where
   id := "kimball-5.1-s12-1"
   text := "Loss of capsule decreases virulence [weakening; not expressed: necessity]"
   claim := .effect e_GO_0042603 .pos (.phenotype e_PATO_0002146)
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 5.1: With the loss of their capsule, the bacteria also lose their virulence." }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/05%3A_DNA/5.01%3A_Transformation_in_Bacteria sentence 12: With the loss of their capsule, the bacteria also lose their virulence." }]
 /-- Capsule prevents engulfment and destruction of pneumococci by neutrophils and macrophages [weakening; not expressed: compound_sentence] -/
 def kimball_5_1_s16_1 : Statement where
   id := "kimball-5.1-s16-1"
   text := "Capsule prevents engulfment and destruction of pneumococci by neutrophils and macrophages [weakening; not expressed: compound_sentence]"
   claim := .effect e_GO_0042603 .neg (.process e_GO_0006909)
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 5.1: The capsule prevents the pneumococci from being engulfed and destroyed by scavenging cells, neutrophils and macrophages, in the body." }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/05%3A_DNA/5.01%3A_Transformation_in_Bacteria sentence 16: The capsule prevents the pneumococci from being engulfed and destroyed by scavenging cells, neutrophils and macrophages, in the body." }]
 /-- Deamination converts C to U. [weakening; not expressed: other] -/
 def kimball_5_13_s10_3 : Statement where
   id := "kimball-5.13-s10-3"
   text := "Deamination converts C to U. [weakening; not expressed: other]"
   claim := .rel ⟨.ro, 1000, false⟩ e_CHEBI_17568 e_CHEBI_16040
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 5.13: One of the most frequent is the loss of an amino group (\"deamination\") - resulting, for example, in a C being converted to a U." }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/05%3A_DNA/5.13%3A_DNA_Repair sentence 10: One of the most frequent is the loss of an amino group (\"deamination\") - resulting, for example, in a C being converted to a U." }]
 /-- TFIIH unwinds DNA in NER. [weakening; not expressed: other] -/
 def kimball_5_13_s38_1 : Statement where
   id := "kimball-5.13-s38-1"
   text := "TFIIH unwinds DNA in NER. [weakening; not expressed: other]"
   claim := .rel ⟨.ro, 56, false⟩ e_GO_0000439 e_GO_0006289
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 5.13: The enzyme system that does this is Transcription Factor IIH, TFIIH, (which also functions in normal transcription)." }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/05%3A_DNA/5.13%3A_DNA_Repair sentence 38: The enzyme system that does this is Transcription Factor IIH, TFIIH, (which also functions in normal transcription)." }]
 /-- TFIIH also functions in normal transcription. -/
 def kimball_5_13_s38_2 : Statement where
   id := "kimball-5.13-s38-2"
   text := "TFIIH also functions in normal transcription."
   claim := .rel ⟨.ro, 56, false⟩ e_GO_0000439 e_GO_0006351
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 5.13: The enzyme system that does this is Transcription Factor IIH, TFIIH, (which also functions in normal transcription)." }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/05%3A_DNA/5.13%3A_DNA_Repair sentence 38: The enzyme system that does this is Transcription Factor IIH, TFIIH, (which also functions in normal transcription)." }]
 /-- XP predisposes patients to pigmented lesions on sun-exposed skin. -/
 def kimball_5_13_s43_2 : Statement where
   id := "kimball-5.13-s43-2"
   text := "XP predisposes patients to pigmented lesions on sun-exposed skin."
   claim := .effect (e_MONDO_0019600.inCtx { taxon := e_NCBITaxon_9606 }) .pos (.phenotype e_HP_0000953)
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 5.13: XP is a rare inherited disease of humans which, among other things, predisposes the patient to pigmented lesions on areas of the skin exposed to the sun and an elevated incidence of skin cance" }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/05%3A_DNA/5.13%3A_DNA_Repair sentence 43: XP is a rare inherited disease of humans which, among other things, predisposes the patient to pigmented lesions on areas of the skin exposed to the sun and an elevated incidence of skin cancer." }]
 /-- XP increases the incidence of skin cancer. -/
 def kimball_5_13_s43_3 : Statement where
   id := "kimball-5.13-s43-3"
   text := "XP increases the incidence of skin cancer."
   claim := .effect (e_MONDO_0019600.inCtx { taxon := e_NCBITaxon_9606 }) .pos (.disease e_MONDO_0002898)
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 5.13: XP is a rare inherited disease of humans which, among other things, predisposes the patient to pigmented lesions on areas of the skin exposed to the sun and an elevated incidence of skin cance" }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/05%3A_DNA/5.13%3A_DNA_Repair sentence 43: XP is a rare inherited disease of humans which, among other things, predisposes the patient to pigmented lesions on areas of the skin exposed to the sun and an elevated incidence of skin cancer." }]
 /-- XPA protein helps assemble the other proteins needed for NER. [weakening; not expressed: other] -/
 def kimball_5_13_s45_2 : Statement where
   id := "kimball-5.13-s45-2"
   text := "XPA protein helps assemble the other proteins needed for NER. [weakening; not expressed: other]"
   claim := .rel ⟨.ro, 56, false⟩ e_PR_000017493 e_GO_0006289
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 5.13: Some of them: XPA, which encodes a protein that binds the damaged site and helps assemble the other proteins needed for NER.; XPB and XPD, which are part of TFIIH." }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/05%3A_DNA/5.13%3A_DNA_Repair sentence 45: Some of them: XPA, which encodes a protein that binds the damaged site and helps assemble the other proteins needed for NER.; XPB and XPD, which are part of TFIIH." }]
 /-- Enhancement of NER involves XPB, XPD and several other gene products. [weakening; not expressed: compound_sentence] -/
 def kimball_5_13_s49_1 : Statement where
   id := "kimball-5.13-s49-1"
   text := "Enhancement of NER involves XPB, XPD and several other gene products. [weakening; not expressed: compound_sentence]"
   claim := .rel ⟨.ro, 56, false⟩ e_PR_000007164 e_GO_0006283
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 5.13: This enhancement of NER involves XPB, XPD, and several other gene products." }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/05%3A_DNA/5.13%3A_DNA_Repair sentence 49: This enhancement of NER involves XPB, XPD, and several other gene products." }]
 /-- CSB protein associates with RNA polymerase II in the nucleus. -/
 def kimball_5_13_s51_1 : Statement where
   id := "kimball-5.13-s51-1"
   text := "CSB protein associates with RNA polymerase II in the nucleus."
   claim := .rel ⟨.ro, 2434, false⟩ (e_PR_000007168.inCtx { component := e_GO_0005634 }) e_GO_0005665
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 5.13: The CSB product associates in the nucleus with RNA polymerase II, the enzyme responsible for synthesizing messenger RNA (mRNA), providing a molecular link between transcription and repair." }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/05%3A_DNA/5.13%3A_DNA_Repair sentence 51: The CSB product associates in the nucleus with RNA polymerase II, the enzyme responsible for synthesizing messenger RNA (mRNA), providing a molecular link between transcription and repair." }]
 /-- DNA polymerase delta synthesizes the repair patch in mismatch repair. [weakening; not expressed: other] -/
 def kimball_5_13_s62_1 : Statement where
   id := "kimball-5.13-s62-1"
   text := "DNA polymerase delta synthesizes the repair patch in mismatch repair. [weakening; not expressed: other]"
   claim := .rel ⟨.ro, 56, false⟩ e_GO_0043625 e_GO_0006298
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 5.13: Synthesis of the repair patch is done by DNA polymerase delta." }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/05%3A_DNA/5.13%3A_DNA_Repair sentence 62: Synthesis of the repair patch is done by DNA polymerase delta." }]
 
 end BioLean.Textbook.Kimball.Unit05

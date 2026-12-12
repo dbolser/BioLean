@@ -13,126 +13,126 @@ def kimball_17_2A_s35_5 : Statement where
   id := "kimball-17.2A-s35-5"
   text := "Raising cattle releases methane, because fermentation in cattle rumens produces methane that is expelled from the GI tract. [weakening; not expressed: compound_sentence]"
   claim := .rel ⟨.ro, 3000, false⟩ e_NCBITaxon_9903 e_CHEBI_16183
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 17.2A: mining, processing, and use of coal, oil, and natural gas release from landfills; growing rice in paddies; burning forests; raising cattle (fermentation in their rumens produces methane that " }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/17%3A_Ecology/17.02%3A_Cycles_of_Matter_in_the_Biosphere/17.2A%3A_Carbon_Cycle sentence 35: mining, processing, and use of coal, oil, and natural gas release from landfills; growing rice in paddies; burning forests; raising cattle (fermentation in their rumens produces methane that is expelled from their GI tract) So burning of the tropical rain forest adds to the atmospheric methane budget in two ways: incomplete combustion during burning; release from the GI tract of the cattle that are later placed on the cleared land." }]
 /-- Crenarchaeota convert ammonia to nitrites. -/
 def kimball_17_2B_s35_2 : Statement where
   id := "kimball-17.2B-s35-2"
   text := "Crenarchaeota convert ammonia to nitrites."
   claim := .rel ⟨.ro, 3000, false⟩ e_NCBITaxon_28889 e_CHEBI_16301
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 17.2B: In addition, both soil and the ocean contain archaeal microbes, assigned to the Crenarchaeota, that convert ammonia to nitrites." }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/17%3A_Ecology/17.02%3A_Cycles_of_Matter_in_the_Biosphere/17.2B%3A_Nitrogen_Cycle sentence 35: In addition, both soil and the ocean contain archaeal microbes, assigned to the Crenarchaeota, that convert ammonia to nitrites." }]
 /-- Many legumes also perform nitrification, converting some of their organic nitrogen to nitrites and nitrates. [weakening; not expressed: compound_sentence] -/
 def kimball_17_2B_s37_1 : Statement where
   id := "kimball-17.2B-s37-1"
   text := "Many legumes also perform nitrification, converting some of their organic nitrogen to nitrites and nitrates. [weakening; not expressed: compound_sentence]"
   claim := .quant .some (.rel ⟨.ro, 3000, false⟩ e_NCBITaxon_3803 e_CHEBI_16301)
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 17.2B: Many legumes, in addition to fixing atmospheric nitrogen, also perform nitrification - converting some of their organic nitrogen to nitrites and nitrates." }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/17%3A_Ecology/17.02%3A_Cycles_of_Matter_in_the_Biosphere/17.2B%3A_Nitrogen_Cycle sentence 37: Many legumes, in addition to fixing atmospheric nitrogen, also perform nitrification - converting some of their organic nitrogen to nitrites and nitrates." }]
 /-- Oxygen strongly inhibits nitrogenase -/
 def kimball_17_2C_s51_1 : Statement where
   id := "kimball-17.2C-s51-1"
   text := "Oxygen strongly inhibits nitrogenase"
   claim := .effect e_CHEBI_15379 .neg (.activity e_GO_0016163)
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 17.2C: However, nitrogenase is strongly inhibited by oxygen." }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/17%3A_Ecology/17.02%3A_Cycles_of_Matter_in_the_Biosphere/17.2C%3A_Symbiotic_Nitrogen_Fixation sentence 51: However, nitrogenase is strongly inhibited by oxygen." }]
 /-- Methylene chloride increases cancer incidence in mice when fed to them. -/
 def kimball_17_2F_s10_2 : Statement where
   id := "kimball-17.2F-s10-2"
   text := "Methylene chloride increases cancer incidence in mice when fed to them."
   claim := .effect (e_CHEBI_15767.inCtx { taxon := e_NCBITaxon_10090 }) .pos (.disease e_MONDO_0004992)
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 17.2F: that laboratory animals respond the same as humans when fed these chemicals (they may not; when methylene chloride, a THM, is fed to mice, it increases their incidence of cancer, but it is no" }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/17%3A_Ecology/17.02%3A_Cycles_of_Matter_in_the_Biosphere/17.2F%3A_Chlorination_and_the_Law_of_Unintended_Consequences sentence 10: that laboratory animals respond the same as humans when fed these chemicals (they may not; when methylene chloride, a THM, is fed to mice, it increases their incidence of cancer, but it is not carcinogenic when fed to rats), that we know how to scale up from doses in rats and mice to the equivalent dose in humans (there is still controversy about how best to do this), that there is no threshold below which doses of THMs are safe and thus; that the concept of collective dose applies, the EPA estimates that if everyone in the U.S. drank water containing 100 ppb of THMs for their entire lives, their chance of developing cancer (currently about 25%, representing some 500,000 cancer deaths per year) would increase by some 700 cases per year." }]
 /-- Reduced maternal care increases mortality of rat newborns. -/
 def kimball_17_3B_s79_1 : Statement where
   id := "kimball-17.3B-s79-1"
   text := "Reduced maternal care increases mortality of rat newborns."
   claim := .effect (e_MP_0001386.inCtx { taxon := e_NCBITaxon_10116 }) .pos (.phenotype e_HP_0040006)
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 17.3B: Reduced maternal care and even cannibalism take a heavy toll of the newborn." }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/17%3A_Ecology/17.03%3A_The_Growth_of_Populations/17.3B%3A_Principles_of_Population_Growth sentence 79: Reduced maternal care and even cannibalism take a heavy toll of the newborn." }]
 /-- Cannibalism increases mortality of rat newborns. -/
 def kimball_17_3B_s79_2 : Statement where
   id := "kimball-17.3B-s79-2"
   text := "Cannibalism increases mortality of rat newborns."
   claim := .effect (e_MP_0001385.inCtx { taxon := e_NCBITaxon_10116 }) .pos (.phenotype e_HP_0040006)
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 17.3B: Reduced maternal care and even cannibalism take a heavy toll of the newborn." }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/17%3A_Ecology/17.03%3A_The_Growth_of_Populations/17.3B%3A_Principles_of_Population_Growth sentence 79: Reduced maternal care and even cannibalism take a heavy toll of the newborn." }]
 /-- The mycoplasma reduces house finch fecundity. -/
 def kimball_17_3B_s108_5 : Statement where
   id := "kimball-17.3B-s108-5"
   text := "The mycoplasma reduces house finch fecundity."
   claim := .effect (e_NCBITaxon_2093.inCtx { taxon := e_NCBITaxon_30427 }) .neg (.phenotype e_PATO_0000273)
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 17.3B: The house finch, Carpodacus mexicanus, — native to western North America — is a recent immigrant to the eastern United States where it is parasitized by a mycoplasma that reduces the lifespan" }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/17%3A_Ecology/17.03%3A_The_Growth_of_Populations/17.3B%3A_Principles_of_Population_Growth sentence 108: The house finch, Carpodacus mexicanus, — native to western North America — is a recent immigrant to the eastern United States where it is parasitized by a mycoplasma that reduces the lifespan and fecundity of the birds." }]
 /-- Tetanus toxin interferes with synaptic transmission. -/
 def kimball_17_4A_s48_4 : Statement where
   id := "kimball-17.4A-s48-4"
   text := "Tetanus toxin interferes with synaptic transmission."
   claim := .effect e_PR_P04958 .neg (.process e_GO_0007268)
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 17.4A: Parasites damage their host in two major ways: consuming its tissues, e.g., hookworms; liberating toxins, for example, Tetanus bacilli secrete tetanus toxin which interferes with synaptic tra" }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/17%3A_Ecology/17.04%3A_Interactions_between_Species/17.4A%3A_Symbiosis sentence 48: Parasites damage their host in two major ways: consuming its tissues, e.g., hookworms; liberating toxins, for example, Tetanus bacilli secrete tetanus toxin which interferes with synaptic transmission.; Diphtheria bacilli secrete a toxin that inhibits protein synthesis by ribosomes." }]
 /-- Mycobacterium leprae causes leprosy. -/
 def kimball_17_4A_s80_1 : Statement where
   id := "kimball-17.4A-s80-1"
   text := "Mycobacterium leprae causes leprosy."
   claim := .rel ⟨.ro, 3302, false⟩ e_NCBITaxon_1769 e_MONDO_0005124
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 17.4A: M. leprae causes leprosy (Hansen's disease)." }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/17%3A_Ecology/17.04%3A_Interactions_between_Species/17.4A%3A_Symbiosis sentence 80: M. leprae causes leprosy (Hansen's disease)." }]
 /-- Mycobacterium tuberculosis causes tuberculosis. -/
 def kimball_17_4A_s83_3 : Statement where
   id := "kimball-17.4A-s83-3"
   text := "Mycobacterium tuberculosis causes tuberculosis."
   claim := .rel ⟨.ro, 3302, false⟩ e_NCBITaxon_1773 e_MONDO_0018076
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 17.4A: M. leprae is a mycobacterium and a close relative of M. tuberculosis, the cause of TB." }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/17%3A_Ecology/17.04%3A_Interactions_between_Species/17.4A%3A_Symbiosis sentence 83: M. leprae is a mycobacterium and a close relative of M. tuberculosis, the cause of TB." }]
 /-- HIV-1 causes AIDS. -/
 def kimball_17_4A_s94_1 : Statement where
   id := "kimball-17.4A-s94-1"
   text := "HIV-1 causes AIDS."
   claim := .rel ⟨.ro, 3302, false⟩ e_NCBITaxon_11676 e_MONDO_0012268
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 17.4A: Retroviruses, incl HIV-1, the cause of AIDS Influenza; an assortment of others; Bacteria, the agents of; tetanus, botulism, and anthrax; typhoid, cholera, and plague; staphylococcal and strep" }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/17%3A_Ecology/17.04%3A_Interactions_between_Species/17.4A%3A_Symbiosis sentence 94: Retroviruses, incl HIV-1, the cause of AIDS Influenza; an assortment of others; Bacteria, the agents of; tetanus, botulism, and anthrax; typhoid, cholera, and plague; staphylococcal and streptococcal infections; gonorrhea; tuberculosis, leprosy, and diphtheria; syphilis and Lyme disease; typhus fever and Rocky Mountain spotted fever; Protists; Plasmodium (agents of malaria); Trypanosomes; Invertebrates; Tapeworms; Blood flukes; Games Parasites Play (some interesting interactions between host and parasite)." }]
 /-- Some fungi, bacteria and protozoans cause opportunistic infections in immunodeficient people, e.g., those with AIDS. [weakening; not expressed: compound_sentence] -/
 def kimball_17_4A_s116_2 : Statement where
   id := "kimball-17.4A-s116-2"
   text := "Some fungi, bacteria and protozoans cause opportunistic infections in immunodeficient people, e.g., those with AIDS. [weakening; not expressed: compound_sentence]"
   claim := .quant .some (.effect (e_NCBITaxon_1869227.inCtx { condition := some (.organism e_MONDO_0012268) }) .pos (.disease e_MONDO_0045035))
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 17.4A: Some fungi, bacteria, and protozoans that live harmlessly in most of us can cause opportunistic infections — that is become parasitic — in immunodeficient people, e.g., those with AIDS." }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/17%3A_Ecology/17.04%3A_Interactions_between_Species/17.4A%3A_Symbiosis sentence 116: Some fungi, bacteria, and protozoans that live harmlessly in most of us can cause opportunistic infections — that is become parasitic — in immunodeficient people, e.g., those with AIDS." }]
 /-- DDT accumulates in fat tissue. [weakening; not expressed: other] -/
 def kimball_17_4B_s24_1 : Statement where
   id := "kimball-17.4B-s24-1"
   text := "DDT accumulates in fat tissue. [weakening; not expressed: other]"
   claim := .rel ⟨.ro, 1025, false⟩ e_CHEBI_16130 e_UBERON_0001013
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 17.4B: These properties cause it to accumulate in fat tissue." }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/17%3A_Ecology/17.04%3A_Interactions_between_Species/17.4B%3A_Insecticides sentence 24: These properties cause it to accumulate in fat tissue." }]
 /-- Organophosphates react irreversibly with acetylcholinesterase. [weakening; not expressed: other] -/
 def kimball_17_4B_s38_1 : Statement where
   id := "kimball-17.4B-s38-1"
   text := "Organophosphates react irreversibly with acetylcholinesterase. [weakening; not expressed: other]"
   claim := .rel ⟨.ro, 2434, false⟩ e_CHEBI_25710 e_PR_000003626
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 17.4B: They react irreversibly with the enzyme acetylcholinesterase, which is responsible for inactivating acetylcholine (ACh) at neuromuscular junctions and at certain synapses in the central and p" }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/17%3A_Ecology/17.04%3A_Interactions_between_Species/17.4B%3A_Insecticides sentence 38: They react irreversibly with the enzyme acetylcholinesterase, which is responsible for inactivating acetylcholine (ACh) at neuromuscular junctions and at certain synapses in the central and peripheral nervous systems. malathion; diazinon; phosmet (Imidan®); chlorpyrifos (Lorsban®) Some of the organophosphates are very toxic." }]
 /-- Acetylcholinesterase inactivates acetylcholine at neuromuscular junctions and certain synapses in the central and peripheral nervous systems. -/
 def kimball_17_4B_s38_2 : Statement where
   id := "kimball-17.4B-s38-2"
   text := "Acetylcholinesterase inactivates acetylcholine at neuromuscular junctions and certain synapses in the central and peripheral nervous systems."
   claim := .effect e_PR_000003626 .neg (.amount (e_CHEBI_15355.inCtx { component := e_GO_0045202 }))
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 17.4B: They react irreversibly with the enzyme acetylcholinesterase, which is responsible for inactivating acetylcholine (ACh) at neuromuscular junctions and at certain synapses in the central and p" }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/17%3A_Ecology/17.04%3A_Interactions_between_Species/17.4B%3A_Insecticides sentence 38: They react irreversibly with the enzyme acetylcholinesterase, which is responsible for inactivating acetylcholine (ACh) at neuromuscular junctions and at certain synapses in the central and peripheral nervous systems. malathion; diazinon; phosmet (Imidan®); chlorpyrifos (Lorsban®) Some of the organophosphates are very toxic." }]
 /-- Carbamate insecticides inhibit acetylcholinesterase. -/
 def kimball_17_4B_s51_1 : Statement where
   id := "kimball-17.4B-s51-1"
   text := "Carbamate insecticides inhibit acetylcholinesterase."
   claim := .effect e_CHEBI_13941 .neg (.activity e_PR_000003626)
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 17.4B: Carbamate insecticides are also inhibitors of acetylcholinesterase, but their action is reversible. carbaryl (Sevin®); aldicarb (Temik®); methomyl (Lannate®) Features: These compounds are rap" }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/17%3A_Ecology/17.04%3A_Interactions_between_Species/17.4B%3A_Insecticides sentence 51: Carbamate insecticides are also inhibitors of acetylcholinesterase, but their action is reversible. carbaryl (Sevin®); aldicarb (Temik®); methomyl (Lannate®) Features: These compounds are rapidly detoxified and excreted so their risk to warm-blooded animals is less than the other agents we have looked at.; They are degraded rapidly in the environment so persistence is not a problem.; They are, however, a danger to many useful insects, especially honeybees." }]
 /-- Chitin inhibitors interfere with chitin synthesis. -/
 def kimball_17_4B_s54_1 : Statement where
   id := "kimball-17.4B-s54-1"
   text := "Chitin inhibitors interfere with chitin synthesis."
   claim := .effect e_CHEBI_23100 .neg (.process e_GO_0006031)
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 17.4B: These substances, diflubenzuron (Dimilin®) is an example, interfere with the synthesis of chitin, the material that makes up the insect exoskeleton." }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/17%3A_Ecology/17.04%3A_Interactions_between_Species/17.4B%3A_Insecticides sentence 54: These substances, diflubenzuron (Dimilin®) is an example, interfere with the synthesis of chitin, the material that makes up the insect exoskeleton." }]
 /-- Each molt is triggered by ecdysone. -/
 def kimball_17_4B_s58_1 : Statement where
   id := "kimball-17.4B-s58-1"
   text := "Each molt is triggered by ecdysone."
   claim := .effect e_CHEBI_16688 .pos (.process e_GO_0042303)
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 17.4B: Each molt is triggered by a steroid hormone called ecdysone. agonists, e.g., tebufenozide (Confirm®); methoxyfenozide (Intrepid®); inhibitors, e.g., azadirachtin (Neemix®) are now used as ins" }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/17%3A_Ecology/17.04%3A_Interactions_between_Species/17.4B%3A_Insecticides sentence 58: Each molt is triggered by a steroid hormone called ecdysone. agonists, e.g., tebufenozide (Confirm®); methoxyfenozide (Intrepid®); inhibitors, e.g., azadirachtin (Neemix®) are now used as insecticides." }]
 /-- Precocenes damage the corpora allata. -/
 def kimball_17_4B_s68_2 : Statement where
   id := "kimball-17.4B-s68-2"
   text := "Precocenes damage the corpora allata."
   claim := .effect e_CHEBI_26220 .neg (.site e_UBERON_0001057)
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 17.4B: These are substances, first discovered in plants, that damage the corpora allata thus preventing juvenile hormone (JH) from doing its normal job." }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/17%3A_Ecology/17.04%3A_Interactions_between_Species/17.4B%3A_Insecticides sentence 68: These are substances, first discovered in plants, that damage the corpora allata thus preventing juvenile hormone (JH) from doing its normal job." }]
 /-- Bacillus popilliae infects Japanese beetle, causing milky disease. [weakening; not expressed: ungrounded_entity] -/
 def kimball_17_4C_s46_1 : Statement where
   id := "kimball-17.4C-s46-1"
   text := "Bacillus popilliae infects Japanese beetle, causing milky disease. [weakening; not expressed: ungrounded_entity]"
   claim := .rel ⟨.ro, 2434, false⟩ e_NCBITaxon_78057 e_NCBITaxon_7064
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 17.4C: The bacterium Bacillus popilliae is supplied commercially to help control the Japanese beetle by infecting it with \"milky disease\"." }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/17%3A_Ecology/17.04%3A_Interactions_between_Species/17.4C%3A_Biological_Control_of_Pests sentence 46: The bacterium Bacillus popilliae is supplied commercially to help control the Japanese beetle by infecting it with \"milky disease\"." }]
 
 end BioLean.Textbook.Kimball.Unit17

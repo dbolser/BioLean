@@ -3260,7 +3260,7 @@
   "prompt_version": "kimball-claims-v1",
   "m3": {
    "ctor": "effect",
-   "quant": "most",
+   "quant": null,
    "subject": "CHEBI:15422",
    "relation": null,
    "object": "GO:0040011",

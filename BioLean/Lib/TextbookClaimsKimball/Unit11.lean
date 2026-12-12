@@ -13,102 +13,96 @@ def kimball_11_1_s57_11 : Statement where
   id := "kimball-11.1-s57-11"
   text := "Tissue plasminogen activator (TPA) dissolves blood clots."
   claim := .effect e_PR_P00750 .neg (.site e_UBERON_0010210)
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 11.1: Some examples: insulin for diabetics; factor VIII for males suffering from hemophilia A; factor IX for hemophilia B; human growth hormone (HGH); erythropoietin (EPO) for treating anemia; sever" }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.01%3A_Recombinant_DNA_and_Gene_Cloning sentence 57: Some examples: insulin for diabetics; factor VIII for males suffering from hemophilia A; factor IX for hemophilia B; human growth hormone (HGH); erythropoietin (EPO) for treating anemia; several types of interferons; several interleukins; granulocyte-macrophage colony-stimulating factor (GM-CSF) for stimulating the bone marrow after a bone marrow transplant; granulocyte colony-stimulating factor (G-CSF) for stimulating neutrophil production (e.g., after chemotherapy) and for mobilizing hematopoietic stem cells from the bone marrow into the blood.; tissue plasminogen activator (TPA) for dissolving blood clots; adenosine deaminase (ADA) for treating some forms of severe combined immunodeficiency (SCID); parathyroid hormone; many monoclonal antibodies; hepatitis B surface antigen (HBsAg) to vaccinate against the hepatitis B virus; C1 inhibitor (C1INH) used to treat hereditary angioedema" }]
 /-- Normal purine catabolism is deficient in ADA-deficient SCID. -/
 def kimball_11_3_s11_1 : Statement where
   id := "kimball-11.3-s11-1"
   text := "Normal purine catabolism is deficient in ADA-deficient SCID."
   claim := .effect e_MONDO_0007064 .neg (.process e_GO_0072523)
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 11.3: The normal catabolism of purines is deficient, and this is particularly toxic for T cells and B cells." }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.03%3A_Gene_Therapy_-_Methods_and_Prospects sentence 11: The normal catabolism of purines is deficient, and this is particularly toxic for T cells and B cells." }]
 /-- IL-2 stimulates T cells to proliferate. -/
 def kimball_11_3_s39_2 : Statement where
   id := "kimball-11.3-s39-2"
   text := "IL-2 stimulates T cells to proliferate."
   claim := .effect e_PR_000001379 .pos (.process (e_GO_0042098.inCtx { cellType := e_CL_0000084 }))
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 11.3: The T cells were: placed in tissue culture; stimulated to proliferate (by treating them with the lymphokine, Interleukin 2 (IL-2); infected with the retroviral vector; returned, in a series of" }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.03%3A_Gene_Therapy_-_Methods_and_Prospects sentence 39: The T cells were: placed in tissue culture; stimulated to proliferate (by treating them with the lymphokine, Interleukin 2 (IL-2); infected with the retroviral vector; returned, in a series of treatments, to the child The children developed improved immune function but the injections had to be repeated because T cells live for only 6–12 months in the blood." }]
 /-- Synthetic insulin brought blood glucose back down to normal levels. -/
 def kimball_11_4_s25_2 : Statement where
   id := "kimball-11.4-s25-2"
   text := "Synthetic insulin brought blood glucose back down to normal levels."
   claim := .effect e_CHEBI_749524 .neg (.amount (e_CHEBI_17234.inCtx { anatomy := e_UBERON_0000178 }))
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 11.4: When given glucose, they proceeded to synthesize the synthetic insulin which then brought their blood glucose back down to normal levels." }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.04%3A_Recent_Advances_in_Gene_Therapy sentence 25: When given glucose, they proceeded to synthesize the synthetic insulin which then brought their blood glucose back down to normal levels." }]
 /-- Herpes simplex virus causes cold sores. -/
 def kimball_11_6_s52_3 : Statement where
   id := "kimball-11.6-s52-3"
   text := "Herpes simplex virus causes cold sores."
   claim := .rel ⟨.ro, 3302, false⟩ e_NCBITaxon_10298 e_MONDO_0043653
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 11.6: human growth hormone with the gene inserted into the chloroplast DNA of tobacco plants humanized antibodies against such infectious agents as; HIV; respiratory syncytial virus (RSV); sperm (a " }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.06%3A_Transgenic_Plants sentence 52: human growth hormone with the gene inserted into the chloroplast DNA of tobacco plants humanized antibodies against such infectious agents as; HIV; respiratory syncytial virus (RSV); sperm (a possible contraceptive); herpes simplex virus, HSV, the cause of \"cold sores\"; Ebola virus, the cause of the often-fatal Ebola hemorrhagic fever; protein antigens to be used in vaccines; An example: patient-specific antilymphoma (a cancer) vaccines." }]
 /-- Ebola virus causes Ebola hemorrhagic fever. -/
 def kimball_11_6_s52_4 : Statement where
   id := "kimball-11.6-s52-4"
   text := "Ebola virus causes Ebola hemorrhagic fever."
   claim := .rel ⟨.ro, 3302, false⟩ e_NCBITaxon_1570291 e_MONDO_0005737
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 11.6: human growth hormone with the gene inserted into the chloroplast DNA of tobacco plants humanized antibodies against such infectious agents as; HIV; respiratory syncytial virus (RSV); sperm (a " }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.06%3A_Transgenic_Plants sentence 52: human growth hormone with the gene inserted into the chloroplast DNA of tobacco plants humanized antibodies against such infectious agents as; HIV; respiratory syncytial virus (RSV); sperm (a possible contraceptive); herpes simplex virus, HSV, the cause of \"cold sores\"; Ebola virus, the cause of the often-fatal Ebola hemorrhagic fever; protein antigens to be used in vaccines; An example: patient-specific antilymphoma (a cancer) vaccines." }]
 /-- The kidney excretes excess homogentisic acid in urine [weakening; not expressed: other] -/
 def kimball_11_9_s20_1 : Statement where
   id := "kimball-11.9-s20-1"
   text := "The kidney excretes excess homogentisic acid in urine [weakening; not expressed: other]"
   claim := .effect e_UBERON_0002113 .pos (.amount (e_CHEBI_44747.inCtx { anatomy := e_UBERON_0001088 }))
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 11.9: The kidney excretes this excess in the urine, and oxidation of homogentisic acid by the air turns the urine black." }]
-/-- Duplex of mRNA with complementary antisense RNA blocks translation -/
-def kimball_11_10_s7_1 : Statement where
-  id := "kimball-11.10-s7-1"
-  text := "Duplex of mRNA with complementary antisense RNA blocks translation"
-  claim := .effect e_CHEBI_67208 .neg (.process e_GO_0006412)
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 11.10: When mRNA forms a duplex with a complementary antisense RNA sequence, translation is blocked." }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.09%3A_Genetic_Screening_for_Phenylketonuria sentence 20: The kidney excretes this excess in the urine, and oxidation of homogentisic acid by the air turns the urine black." }]
 /-- Ethylene synthesized by tomato causes tomatoes to ripen -/
 def kimball_11_10_s11_1 : Statement where
   id := "kimball-11.10-s11-1"
   text := "Ethylene synthesized by tomato causes tomatoes to ripen"
   claim := .effect (e_CHEBI_18153.inCtx { taxon := e_NCBITaxon_4081 }) .pos (.process e_GO_0009835)
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 11.10: Otherwise, ethylene synthesized by the tomato causes them to ripen and spoil before they reach the customer." }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.10%3A_Antisense_RNA sentence 11: Otherwise, ethylene synthesized by the tomato causes them to ripen and spoil before they reach the customer." }]
 /-- In plants, an exact sequence match between miRNA and mRNA destroys the mRNA [weakening; not expressed: other] -/
 def kimball_11_10_s93_1 : Statement where
   id := "kimball-11.10-s93-1"
   text := "In plants, an exact sequence match between miRNA and mRNA destroys the mRNA [weakening; not expressed: other]"
   claim := .effect (e_GO_0035279.inCtx { taxon := e_NCBITaxon_33090 }) .neg (.amount e_CHEBI_33699)
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 11.10: While direct evidence of the function of many of these newly-discovered gene products remains to be discovered, they regulate gene expression by regulating messenger RNA (mRNA), either destro" }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.10%3A_Antisense_RNA sentence 93: While direct evidence of the function of many of these newly-discovered gene products remains to be discovered, they regulate gene expression by regulating messenger RNA (mRNA), either destroying the mRNA when the sequences match exactly (the usual situation in plants) or repressing its translation when the sequences are only a partial match." }]
 /-- A partial sequence match between miRNA and mRNA represses translation of the mRNA [weakening; not expressed: other] -/
 def kimball_11_10_s93_2 : Statement where
   id := "kimball-11.10-s93-2"
   text := "A partial sequence match between miRNA and mRNA represses translation of the mRNA [weakening; not expressed: other]"
   claim := .effect e_GO_0035278 .neg (.process e_GO_0006412)
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 11.10: While direct evidence of the function of many of these newly-discovered gene products remains to be discovered, they regulate gene expression by regulating messenger RNA (mRNA), either destro" }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.10%3A_Antisense_RNA sentence 93: While direct evidence of the function of many of these newly-discovered gene products remains to be discovered, they regulate gene expression by regulating messenger RNA (mRNA), either destroying the mRNA when the sequences match exactly (the usual situation in plants) or repressing its translation when the sequences are only a partial match." }]
 /-- miRNAs repress expression of genes in mammals -/
 def kimball_11_10_s96_1 : Statement where
   id := "kimball-11.10-s96-1"
   text := "miRNAs repress expression of genes in mammals"
   claim := .effect (e_GO_0035195.inCtx { taxon := e_NCBITaxon_40674 }) .neg (.process e_GO_0010467)
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 11.10: MicroRNAs regulate (repress) expression of genes in mammals as well." }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.10%3A_Antisense_RNA sentence 96: MicroRNAs regulate (repress) expression of genes in mammals as well." }]
 /-- In the zebrafish blastula, a miRNA encoded by zygotic genes triggers destruction of maternal mRNAs [weakening; not expressed: other] -/
 def kimball_11_10_s103_1 : Statement where
   id := "kimball-11.10-s103-1"
   text := "In the zebrafish blastula, a miRNA encoded by zygotic genes triggers destruction of maternal mRNAs [weakening; not expressed: other]"
   claim := .effect (e_GO_0035279.inCtx { taxon := e_NCBITaxon_7955 }) .pos (.process e_GO_0141065)
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 11.10: For example, when zygote genes begin to be turned on in the zebrafish blastula, one of them encodes a miRNA that triggers the destruction of the maternal mRNAs that have been running things u" }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.10%3A_Antisense_RNA sentence 103: For example, when zygote genes begin to be turned on in the zebrafish blastula, one of them encodes a miRNA that triggers the destruction of the maternal mRNAs that have been running things up to then." }]
 /-- Binding of an antisense oligonucleotide to mRNA may physically block ribosome movement along the mRNA, preventing protein synthesis. [weakening; not expressed: other] -/
 def kimball_11_11_s7_1 : Statement where
   id := "kimball-11.11-s7-1"
   text := "Binding of an antisense oligonucleotide to mRNA may physically block ribosome movement along the mRNA, preventing protein synthesis. [weakening; not expressed: other]"
   claim := .quant .some (.effect e_CHEBI_76720 .neg (.process e_GO_0160307))
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 11.11: Binding of the two may physically block the ability of ribosomes to move along the messenger RNA preventing synthesis of the protein; hasten the rate at which the mRNA is degraded within the " }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.11%3A_Antisense_Oligodeoxynucleotides_and_their_Therapeutic_Potential sentence 7: Binding of the two may physically block the ability of ribosomes to move along the messenger RNA preventing synthesis of the protein; hasten the rate at which the mRNA is degraded within the cytosol; prevent splicing errors that would otherwise produce a defective protein." }]
 /-- Binding of an antisense oligonucleotide to mRNA may hasten the rate at which the mRNA is degraded within the cytosol. -/
 def kimball_11_11_s7_2 : Statement where
   id := "kimball-11.11-s7-2"
   text := "Binding of an antisense oligonucleotide to mRNA may hasten the rate at which the mRNA is degraded within the cytosol."
   claim := .quant .some (.effect e_CHEBI_76720 .pos (.process (e_GO_0006402.inCtx { component := e_GO_0005829 })))
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 11.11: Binding of the two may physically block the ability of ribosomes to move along the messenger RNA preventing synthesis of the protein; hasten the rate at which the mRNA is degraded within the " }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.11%3A_Antisense_Oligodeoxynucleotides_and_their_Therapeutic_Potential sentence 7: Binding of the two may physically block the ability of ribosomes to move along the messenger RNA preventing synthesis of the protein; hasten the rate at which the mRNA is degraded within the cytosol; prevent splicing errors that would otherwise produce a defective protein." }]
 /-- Injection of HCV-infected humans with miravirsen, an ODN complementary to miRNA-122, suppresses the virus. [weakening; not expressed: other] -/
 def kimball_11_11_s12_1 : Statement where
   id := "kimball-11.11-s12-1"
   text := "Injection of HCV-infected humans with miravirsen, an ODN complementary to miRNA-122, suppresses the virus. [weakening; not expressed: other]"
   claim := .effect (e_CHEBI_753338.inCtx { taxon := e_NCBITaxon_9606 }) .neg (.disease e_MONDO_0005231)
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 11.11: Injections of HCV-infected humans with an ODN (\"miravirsen\") complementary to miRNA-122 suppresses the virus.; HIV-1, the most frequent cause of AIDS in the United States; Ebola virus, the ca" }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.11%3A_Antisense_Oligodeoxynucleotides_and_their_Therapeutic_Potential sentence 12: Injections of HCV-infected humans with an ODN (\"miravirsen\") complementary to miRNA-122 suppresses the virus.; HIV-1, the most frequent cause of AIDS in the United States; Ebola virus, the cause of the often-fatal Ebola hemorrhagic fever; human cytomegalovirus (HCMV); which frequently causes serious complications in AIDS patients; asthma; inhalation of an antisense oligonucleotide targeting the mRNA of GATA3 (a transcription factor that promotes Th2 responses) provides relief to patients with allergic asthma.; certain cancers, e.g., chronic myelogenous leukemia (CML); certain types of inflammation caused by cell-mediated immune reactions; Duchenne muscular dystrophy (DMD); familial hypercholesterolemia — targets the mRNA for apolipoprotein B-100." }]
 /-- Antisense oligonucleotide binding to mRNA decreases gene expression. -/
 def kimball_11_12_s12_3 : Statement where
   id := "kimball-11.12-s12-3"
   text := "Antisense oligonucleotide binding to mRNA decreases gene expression."
   claim := .effect e_CHEBI_76720 .neg (.process e_GO_0010467)
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 11.12: For example, the function of a mysterious gene sequence in Danio can be studied by synthesizing a short antisense oligonucleotide complementary to a section of the gene.; The oligonucleotide " }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.12%3A_Forward_and_Reverse_genetics sentence 12: For example, the function of a mysterious gene sequence in Danio can be studied by synthesizing a short antisense oligonucleotide complementary to a section of the gene.; The oligonucleotide is chemically-modified to make it more stable than a fragment of RNA.; Binding to its complementary sequence on the messenger RNA (mRNA) produced by transcription of the animal's gene, blocks (\"knocks down\") gene expression by preventing translation or disrupting normal splicing of the mRNA." }]
 
 end BioLean.Textbook.Kimball.Unit11

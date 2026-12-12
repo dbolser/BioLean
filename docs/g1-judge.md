@@ -2,10 +2,10 @@
 
 ## Answer first
 
-**Update, G1.11b (2026-12-12): G1 is 13.6 percent (41 of 301 rows whole; 104 in part, 27 none, 129 no
-claim)** after 189 Kimball claims joined the library and the selector and judge were rerun (181 after a
-last check; the rerun for those is pending); one of the three new
-whole rows is Kimball's, two are rerun noise. `docs/g1-cc-by-textbooks.md`, "G1.11b".
+**Update, G1.11b (2026-12-12): the 171 Kimball statements are not yet offered to the selector**
+(`NOT_YET_SELECTABLE` in `scripts/coverage/select_claims.py`), so G1 stands as G1.9a measured it, until the
+selector and judge can rerun (the `claude` CLI login expired). A rerun with 189 of them, on G1.4's claims, moved
+G1 from 12.6 to 13.6 percent: one new whole row is Kimball's, two are rerun noise. `docs/g1-cc-by-textbooks.md`, "G1.11b".
 
 **G1 is 12.6 percent (38 of 301 rows), after claims were written row by row for section 3.1
 (task G1.4, last section).** 37 of the 53 knowledge rows of section 3.1 are said whole; the other

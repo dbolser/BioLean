@@ -13,48 +13,48 @@ def kimball_18_1_s92_1 : Statement where
   id := "kimball-18.1-s92-1"
   text := "Birds prey on the peppered moth by plucking it from its resting place by day. [weakening; not expressed: other]"
   claim := .rel ⟨.ro, 2434, false⟩ e_NCBITaxon_8782 e_NCBITaxon_82595
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 18.1: The moth is preyed upon by birds that pluck it from its resting place by day." }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.01%3A_Evolution_and_Adaptation sentence 92: The moth is preyed upon by birds that pluck it from its resting place by day." }]
 /-- Trisomy 21 produces Down syndrome in humans -/
 def kimball_18_3_s53_2 : Statement where
   id := "kimball-18.3-s53-2"
   text := "Trisomy 21 produces Down syndrome in humans"
   claim := .effect (e_MONDO_0700126.inCtx { taxon := e_NCBITaxon_9606 }) .pos (.disease e_MONDO_0008608)
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 18.3: This small chromosome is the one that, when present in a triple dose (trisomy 21), produces Down syndrome in humans." }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.03%3A_The_Evolution_of_Body_Form_in_Animals sentence 53: This small chromosome is the one that, when present in a triple dose (trisomy 21), produces Down syndrome in humans." }]
 /-- Iron sulfides can catalyze the formation of simple organic molecules such as acetate. -/
 def kimball_18_9_s29_1 : Statement where
   id := "kimball-18.9-s29-1"
   text := "Iron sulfides can catalyze the formation of simple organic molecules such as acetate."
   claim := .effect e_CHEBI_75896 .pos (.amount e_CHEBI_30089)
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 18.9: These can catalyze the formation of simple organic molecules like acetate." }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.09%3A_The_Origin_of_Life sentence 29: These can catalyze the formation of simple organic molecules like acetate." }]
 /-- CO2 is an expected product of catabolism. [weakening; not expressed: other] -/
 def kimball_18_10_s25_3 : Statement where
   id := "kimball-18.10-s25-3"
   text := "CO2 is an expected product of catabolism. [weakening; not expressed: other]"
   claim := .rel ⟨.ro, 2234, false⟩ e_GO_0009056 e_CHEBI_16526
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 18.10: This soon subsided.; smaller amounts of CO2 (an expected product of catabolism).; One week later, more nutrient broth was added; this time directly to the soil." }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.10%3A_Mars sentence 25: This soon subsided.; smaller amounts of CO2 (an expected product of catabolism).; One week later, more nutrient broth was added; this time directly to the soil." }]
 /-- Antibiotics such as streptomycin block protein synthesis in bacteria. -/
 def kimball_18_11_s9_1 : Statement where
   id := "kimball-18.11-s9-1"
   text := "Antibiotics such as streptomycin block protein synthesis in bacteria."
   claim := .effect (e_CHEBI_17076.inCtx { taxon := e_NCBITaxon_1869227 }) .neg (.process e_GO_0160307)
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 18.11: A number of antibiotics (e.g., streptomycin) that act by blocking protein synthesis in bacteria also block protein synthesis within mitochondria and chloroplasts." }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.11%3A_Endosymbiosis sentence 9: A number of antibiotics (e.g., streptomycin) that act by blocking protein synthesis in bacteria also block protein synthesis within mitochondria and chloroplasts." }]
 /-- Antibiotics such as streptomycin block protein synthesis within mitochondria and chloroplasts. [weakening; not expressed: compound_sentence] -/
 def kimball_18_11_s9_2 : Statement where
   id := "kimball-18.11-s9-2"
   text := "Antibiotics such as streptomycin block protein synthesis within mitochondria and chloroplasts. [weakening; not expressed: compound_sentence]"
   claim := .effect e_CHEBI_17076 .neg (.process (e_GO_0160307.inCtx { component := e_GO_0005739 }))
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 18.11: A number of antibiotics (e.g., streptomycin) that act by blocking protein synthesis in bacteria also block protein synthesis within mitochondria and chloroplasts." }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.11%3A_Endosymbiosis sentence 9: A number of antibiotics (e.g., streptomycin) that act by blocking protein synthesis in bacteria also block protein synthesis within mitochondria and chloroplasts." }]
 /-- Rifampicin inhibits bacterial RNA polymerase. -/
 def kimball_18_11_s12_1 : Statement where
   id := "kimball-18.11-s12-1"
   text := "Rifampicin inhibits bacterial RNA polymerase."
   claim := .effect (e_CHEBI_28077.inCtx { taxon := e_NCBITaxon_1869227 }) .neg (.activity e_GO_0003899)
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 18.11: The antibiotic rifampicin, which inhibits the RNA polymerase of bacteria, also inhibits the RNA polymerase within mitochondria." }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.11%3A_Endosymbiosis sentence 12: The antibiotic rifampicin, which inhibits the RNA polymerase of bacteria, also inhibits the RNA polymerase within mitochondria." }]
 /-- Rifampicin inhibits mitochondrial RNA polymerase. -/
 def kimball_18_11_s12_2 : Statement where
   id := "kimball-18.11-s12-2"
   text := "Rifampicin inhibits mitochondrial RNA polymerase."
   claim := .effect e_CHEBI_28077 .neg (.activity (e_GO_0003899.inCtx { component := e_GO_0005739 }))
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 18.11: The antibiotic rifampicin, which inhibits the RNA polymerase of bacteria, also inhibits the RNA polymerase within mitochondria." }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.11%3A_Endosymbiosis sentence 12: The antibiotic rifampicin, which inhibits the RNA polymerase of bacteria, also inhibits the RNA polymerase within mitochondria." }]
 
 end BioLean.Textbook.Kimball.Unit18

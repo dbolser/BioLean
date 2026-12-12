@@ -13,390 +13,384 @@ def kimball_19_2A_s20_1 : Statement where
   id := "kimball-19.2A-s20-1"
   text := "B. anthracis causes anthrax"
   claim := .rel ⟨.ro, 3302, false⟩ e_NCBITaxon_1392 e_MONDO_0005119
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 19.2A: B. anthracis causes anthrax." }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.02%3A_Microbes/19.2A%3A_Bacteria sentence 20: B. anthracis causes anthrax." }]
 /-- The B. anthracis capsule makes the bacterium resistant to phagocytosis -/
 def kimball_19_2A_s22_2 : Statement where
   id := "kimball-19.2A-s22-2"
   text := "The B. anthracis capsule makes the bacterium resistant to phagocytosis"
   claim := .effect (e_GO_0042603.inCtx { taxon := e_NCBITaxon_1392 }) .neg (.process e_GO_0006909)
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 19.2A: Its 2 plasmids contain the genes needed to synthesize a capsule which (like those of pneumococci) makes it resistant to phagocytosis; the three components of the toxin that causes the disease" }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.02%3A_Microbes/19.2A%3A_Bacteria sentence 22: Its 2 plasmids contain the genes needed to synthesize a capsule which (like those of pneumococci) makes it resistant to phagocytosis; the three components of the toxin that causes the disease symptoms; B. thuringiensis — the organism, its toxin, and even the gene (also plasmid-encoded) for the toxin are used as biocontrol agents against a variety of insect pests.; Bacillus subtilis." }]
 /-- Tetanus toxoid in a vaccine provides immunity against tetanus -/
 def kimball_19_2A_s33_1 : Statement where
   id := "kimball-19.2A-s33-1"
   text := "Tetanus toxoid in a vaccine provides immunity against tetanus"
   claim := .effect e_CHEBI_753796 .neg (.disease e_MONDO_0005526)
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 19.2A: Incorporated in a vaccine, the toxoid provides a relatively long-lasting (~10 years) immunity against tetanus." }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.02%3A_Microbes/19.2A%3A_Bacteria sentence 33: Incorporated in a vaccine, the toxoid provides a relatively long-lasting (~10 years) immunity against tetanus." }]
 /-- Staphylococci cause many cases of food poisoning [weakening; not expressed: other] -/
 def kimball_19_2A_s35_1 : Statement where
   id := "kimball-19.2A-s35-1"
   text := "Staphylococci cause many cases of food poisoning [weakening; not expressed: other]"
   claim := .quant .some (.rel ⟨.ro, 3302, false⟩ e_NCBITaxon_1279 e_MONDO_0005971)
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 19.2A: Many cases of \"food poisoning\" are caused by staphylococci." }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.02%3A_Microbes/19.2A%3A_Bacteria sentence 35: Many cases of \"food poisoning\" are caused by staphylococci." }]
 /-- Streptococci cause strep throat -/
 def kimball_19_2A_s38_1 : Statement where
   id := "kimball-19.2A-s38-1"
   text := "Streptococci cause strep throat"
   claim := .rel ⟨.ro, 3302, false⟩ e_NCBITaxon_1301 e_MONDO_0021783
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 19.2A: \"strep throat\"; impetigo; middle ear infections; scarlet fever (a result of a toxin produced by the organism); rheumatic fever; a rare form of toxic shock syndrome; Pneumococci." }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.02%3A_Microbes/19.2A%3A_Bacteria sentence 38: \"strep throat\"; impetigo; middle ear infections; scarlet fever (a result of a toxin produced by the organism); rheumatic fever; a rare form of toxic shock syndrome; Pneumococci." }]
 /-- Streptococci cause impetigo -/
 def kimball_19_2A_s38_2 : Statement where
   id := "kimball-19.2A-s38-2"
   text := "Streptococci cause impetigo"
   claim := .rel ⟨.ro, 3302, false⟩ e_NCBITaxon_1301 e_MONDO_0004592
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 19.2A: \"strep throat\"; impetigo; middle ear infections; scarlet fever (a result of a toxin produced by the organism); rheumatic fever; a rare form of toxic shock syndrome; Pneumococci." }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.02%3A_Microbes/19.2A%3A_Bacteria sentence 38: \"strep throat\"; impetigo; middle ear infections; scarlet fever (a result of a toxin produced by the organism); rheumatic fever; a rare form of toxic shock syndrome; Pneumococci." }]
 /-- Streptococci cause middle ear infections -/
 def kimball_19_2A_s38_3 : Statement where
   id := "kimball-19.2A-s38-3"
   text := "Streptococci cause middle ear infections"
   claim := .rel ⟨.ro, 3302, false⟩ e_NCBITaxon_1301 e_MONDO_0024330
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 19.2A: \"strep throat\"; impetigo; middle ear infections; scarlet fever (a result of a toxin produced by the organism); rheumatic fever; a rare form of toxic shock syndrome; Pneumococci." }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.02%3A_Microbes/19.2A%3A_Bacteria sentence 38: \"strep throat\"; impetigo; middle ear infections; scarlet fever (a result of a toxin produced by the organism); rheumatic fever; a rare form of toxic shock syndrome; Pneumococci." }]
 /-- A toxin produced by Streptococci causes scarlet fever -/
 def kimball_19_2A_s38_4 : Statement where
   id := "kimball-19.2A-s38-4"
   text := "A toxin produced by Streptococci causes scarlet fever"
   claim := .rel ⟨.ro, 3302, false⟩ e_CHEBI_753700 e_MONDO_0005952
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 19.2A: \"strep throat\"; impetigo; middle ear infections; scarlet fever (a result of a toxin produced by the organism); rheumatic fever; a rare form of toxic shock syndrome; Pneumococci." }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.02%3A_Microbes/19.2A%3A_Bacteria sentence 38: \"strep throat\"; impetigo; middle ear infections; scarlet fever (a result of a toxin produced by the organism); rheumatic fever; a rare form of toxic shock syndrome; Pneumococci." }]
 /-- Streptococci cause rheumatic fever -/
 def kimball_19_2A_s38_5 : Statement where
   id := "kimball-19.2A-s38-5"
   text := "Streptococci cause rheumatic fever"
   claim := .rel ⟨.ro, 3302, false⟩ e_NCBITaxon_1301 e_MONDO_0017767
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 19.2A: \"strep throat\"; impetigo; middle ear infections; scarlet fever (a result of a toxin produced by the organism); rheumatic fever; a rare form of toxic shock syndrome; Pneumococci." }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.02%3A_Microbes/19.2A%3A_Bacteria sentence 38: \"strep throat\"; impetigo; middle ear infections; scarlet fever (a result of a toxin produced by the organism); rheumatic fever; a rare form of toxic shock syndrome; Pneumococci." }]
 /-- Streptococci cause a rare form of toxic shock syndrome -/
 def kimball_19_2A_s38_6 : Statement where
   id := "kimball-19.2A-s38-6"
   text := "Streptococci cause a rare form of toxic shock syndrome"
   claim := .rel ⟨.ro, 3302, false⟩ e_NCBITaxon_1301 e_MONDO_0020544
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 19.2A: \"strep throat\"; impetigo; middle ear infections; scarlet fever (a result of a toxin produced by the organism); rheumatic fever; a rare form of toxic shock syndrome; Pneumococci." }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.02%3A_Microbes/19.2A%3A_Bacteria sentence 38: \"strep throat\"; impetigo; middle ear infections; scarlet fever (a result of a toxin produced by the organism); rheumatic fever; a rare form of toxic shock syndrome; Pneumococci." }]
 /-- Streptococcus pneumoniae causes bacterial pneumonia -/
 def kimball_19_2A_s40_1 : Statement where
   id := "kimball-19.2A-s40-1"
   text := "Streptococcus pneumoniae causes bacterial pneumonia"
   claim := .rel ⟨.ro, 3302, false⟩ e_NCBITaxon_1313 e_MONDO_0004652
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 19.2A: Streptococcus pneumoniae causes bacterial pneumonia." }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.02%3A_Microbes/19.2A%3A_Bacteria sentence 40: Streptococcus pneumoniae causes bacterial pneumonia." }]
 /-- Mycobacterium tuberculosis causes tuberculosis -/
 def kimball_19_2A_s57_1 : Statement where
   id := "kimball-19.2A-s57-1"
   text := "Mycobacterium tuberculosis causes tuberculosis"
   claim := .rel ⟨.ro, 3302, false⟩ e_NCBITaxon_1773 e_MONDO_0018076
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 19.2A: They include three important human pathogens: Mycobacterium tuberculosis is the agent of tuberculosis (TB)." }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.02%3A_Microbes/19.2A%3A_Bacteria sentence 57: They include three important human pathogens: Mycobacterium tuberculosis is the agent of tuberculosis (TB)." }]
 /-- AIDS patients are especially at risk of tuberculosis -/
 def kimball_19_2A_s60_1 : Statement where
   id := "kimball-19.2A-s60-1"
   text := "AIDS patients are especially at risk of tuberculosis"
   claim := .effect e_MONDO_0012268 .pos (.disease e_MONDO_0018076)
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 19.2A: AIDS patients are especially at risk." }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.02%3A_Microbes/19.2A%3A_Bacteria sentence 60: AIDS patients are especially at risk." }]
 /-- Mycobacterium leprae causes leprosy -/
 def kimball_19_2A_s62_1 : Statement where
   id := "kimball-19.2A-s62-1"
   text := "Mycobacterium leprae causes leprosy"
   claim := .rel ⟨.ro, 3302, false⟩ e_NCBITaxon_1769 e_MONDO_0005124
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 19.2A: Mycobacterium leprae causes leprosy." }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.02%3A_Microbes/19.2A%3A_Bacteria sentence 62: Mycobacterium leprae causes leprosy." }]
 /-- Corynebacterium diphtheriae causes diphtheria -/
 def kimball_19_2A_s67_1 : Statement where
   id := "kimball-19.2A-s67-1"
   text := "Corynebacterium diphtheriae causes diphtheria"
   claim := .rel ⟨.ro, 3302, false⟩ e_NCBITaxon_1717 e_MONDO_0005504
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 19.2A: Corynebacterium diphtheriae causes diphtheria." }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.02%3A_Microbes/19.2A%3A_Bacteria sentence 67: Corynebacterium diphtheriae causes diphtheria." }]
 /-- Diphtheria toxoid immunization protects against diphtheria -/
 def kimball_19_2A_s73_1 : Statement where
   id := "kimball-19.2A-s73-1"
   text := "Diphtheria toxoid immunization protects against diphtheria"
   claim := .effect e_CHEBI_754013 .neg (.disease e_MONDO_0005504)
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 19.2A: Immunization with this toxoid — usually incorporated along with tetanus toxoid and pertussis antigens in a \"triple vaccine\" (DTP) - protects against the disease." }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.02%3A_Microbes/19.2A%3A_Bacteria sentence 73: Immunization with this toxoid — usually incorporated along with tetanus toxoid and pertussis antigens in a \"triple vaccine\" (DTP) - protects against the disease." }]
 /-- Rickettsia prowazekii causes typhus fever -/
 def kimball_19_2A_s81_1 : Statement where
   id := "kimball-19.2A-s81-1"
   text := "Rickettsia prowazekii causes typhus fever"
   claim := .rel ⟨.ro, 3302, false⟩ e_NCBITaxon_782 e_MONDO_0019362
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 19.2A: Rickettsia prowazekii causes typhus fever when it is transmitted to humans by lice." }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.02%3A_Microbes/19.2A%3A_Bacteria sentence 81: Rickettsia prowazekii causes typhus fever when it is transmitted to humans by lice." }]
 /-- Neisseria meningitidis causes meningococcal meningitis -/
 def kimball_19_2A_s94_1 : Statement where
   id := "kimball-19.2A-s94-1"
   text := "Neisseria meningitidis causes meningococcal meningitis"
   claim := .rel ⟨.ro, 3302, false⟩ e_NCBITaxon_487 e_MONDO_0018059
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 19.2A: Causes meningococcal meningitis, an extremely serious infection of the meninges that occasionally occurs in very young children and in military camps." }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.02%3A_Microbes/19.2A%3A_Bacteria sentence 94: Causes meningococcal meningitis, an extremely serious infection of the meninges that occasionally occurs in very young children and in military camps." }]
 /-- Neisseria gonorrhoeae causes gonorrhea -/
 def kimball_19_2A_s97_1 : Statement where
   id := "kimball-19.2A-s97-1"
   text := "Neisseria gonorrhoeae causes gonorrhea"
   claim := .rel ⟨.ro, 3302, false⟩ e_NCBITaxon_485 e_MONDO_0004277
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 19.2A: Causes gonorrhea, one of the most common sexually-transmitted diseases (STDs): over 300,000 cases were reported in the U.S. in 2009." }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.02%3A_Microbes/19.2A%3A_Bacteria sentence 97: Causes gonorrhea, one of the most common sexually-transmitted diseases (STDs): over 300,000 cases were reported in the U.S. in 2009." }]
 /-- Bordetella pertussis causes whooping cough -/
 def kimball_19_2A_s101_1 : Statement where
   id := "kimball-19.2A-s101-1"
   text := "Bordetella pertussis causes whooping cough"
   claim := .rel ⟨.ro, 3302, false⟩ e_NCBITaxon_520 e_MONDO_0005077
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 19.2A: Bordetella pertussis; the cause of \"whooping cough\"." }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.02%3A_Microbes/19.2A%3A_Bacteria sentence 101: Bordetella pertussis; the cause of \"whooping cough\"." }]
 /-- Vibrio cholerae causes cholera -/
 def kimball_19_2A_s114_1 : Statement where
   id := "kimball-19.2A-s114-1"
   text := "Vibrio cholerae causes cholera"
   claim := .rel ⟨.ro, 3302, false⟩ e_NCBITaxon_666 e_MONDO_0015766
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 19.2A: Causes cholera, one of the most devastating of the intestinal diseases." }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.02%3A_Microbes/19.2A%3A_Bacteria sentence 114: Causes cholera, one of the most devastating of the intestinal diseases." }]
 /-- Yersinia pestis causes bubonic plague -/
 def kimball_19_2A_s119_1 : Statement where
   id := "kimball-19.2A-s119-1"
   text := "Yersinia pestis causes bubonic plague"
   claim := .rel ⟨.ro, 3302, false⟩ e_NCBITaxon_632 e_MONDO_0001112
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 19.2A: This bacillus causes bubonic plague." }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.02%3A_Microbes/19.2A%3A_Bacteria sentence 119: This bacillus causes bubonic plague." }]
 /-- Francisella tularensis causes tularemia -/
 def kimball_19_2A_s128_3 : Statement where
   id := "kimball-19.2A-s128-3"
   text := "Francisella tularensis causes tularemia"
   claim := .rel ⟨.ro, 3302, false⟩ e_NCBITaxon_263 e_MONDO_0018077
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 19.2A: S. and causes a dozen or so cases of human plague - primarily among small game hunters -each year.; Francisella tularensis causes tularemia." }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.02%3A_Microbes/19.2A%3A_Bacteria sentence 128: S. and causes a dozen or so cases of human plague - primarily among small game hunters -each year.; Francisella tularensis causes tularemia." }]
 /-- Haemophilus influenzae causes bacterial meningitis -/
 def kimball_19_2A_s134_2 : Statement where
   id := "kimball-19.2A-s134-2"
   text := "Haemophilus influenzae causes bacterial meningitis"
   claim := .rel ⟨.ro, 3302, false⟩ e_NCBITaxon_727 e_MONDO_0006670
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 19.2A: It does not, but it can cause bacterial meningitis and middle ear infections in children and pneumonia in adults — especially those whose resistance is lowered by other diseases (e.g., AIDS)." }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.02%3A_Microbes/19.2A%3A_Bacteria sentence 134: It does not, but it can cause bacterial meningitis and middle ear infections in children and pneumonia in adults — especially those whose resistance is lowered by other diseases (e.g., AIDS)." }]
 /-- Haemophilus influenzae causes pneumonia in adults whose resistance is lowered by other diseases -/
 def kimball_19_2A_s134_4 : Statement where
   id := "kimball-19.2A-s134-4"
   text := "Haemophilus influenzae causes pneumonia in adults whose resistance is lowered by other diseases"
   claim := .rel ⟨.ro, 3302, false⟩ (e_NCBITaxon_727.inCtx { lifeStage := e_UBERON_0007023 }) e_MONDO_0005249
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 19.2A: It does not, but it can cause bacterial meningitis and middle ear infections in children and pneumonia in adults — especially those whose resistance is lowered by other diseases (e.g., AIDS)." }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.02%3A_Microbes/19.2A%3A_Bacteria sentence 134: It does not, but it can cause bacterial meningitis and middle ear infections in children and pneumonia in adults — especially those whose resistance is lowered by other diseases (e.g., AIDS)." }]
 /-- Helicobacter pylori is the main cause of stomach ulcers [weakening; not expressed: quantity] -/
 def kimball_19_2A_s153_2 : Statement where
   id := "kimball-19.2A-s153-2"
   text := "Helicobacter pylori is the main cause of stomach ulcers [weakening; not expressed: quantity]"
   claim := .rel ⟨.ro, 3302, false⟩ e_NCBITaxon_210 e_MONDO_0001126
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 19.2A: Two members of this small group that are human pathogens: Helicobacter pylori, the main cause of stomach ulcers; Campylobacter jejuni; the bacterium most frequently implicated in gastrointest" }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.02%3A_Microbes/19.2A%3A_Bacteria sentence 153: Two members of this small group that are human pathogens: Helicobacter pylori, the main cause of stomach ulcers; Campylobacter jejuni; the bacterium most frequently implicated in gastrointestinal upsets." }]
 /-- Treponema pallidum causes syphilis -/
 def kimball_19_2A_s154_1 : Statement where
   id := "kimball-19.2A-s154-1"
   text := "Treponema pallidum causes syphilis"
   claim := .rel ⟨.ro, 3302, false⟩ e_NCBITaxon_160 e_MONDO_0005976
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 19.2A: Treponema pallidum (right), the cause of syphilis, one of the most dangerous of the sexually transmitted diseases (STDs)." }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.02%3A_Microbes/19.2A%3A_Bacteria sentence 154: Treponema pallidum (right), the cause of syphilis, one of the most dangerous of the sexually transmitted diseases (STDs)." }]
 /-- Borrelia burgdorferi causes Lyme disease -/
 def kimball_19_2A_s157_2 : Statement where
   id := "kimball-19.2A-s157-2"
   text := "Borrelia burgdorferi causes Lyme disease"
   claim := .rel ⟨.ro, 3302, false⟩ e_NCBITaxon_139 e_MONDO_0019632
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 19.2A: Borrelia burgdorferi is transmitted to humans through the bite of a deer tick causing Lyme disease (over 30,000 cases — the largest number up to then — were reported in the U.S. in 2009)." }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.02%3A_Microbes/19.2A%3A_Bacteria sentence 157: Borrelia burgdorferi is transmitted to humans through the bite of a deer tick causing Lyme disease (over 30,000 cases — the largest number up to then — were reported in the U.S. in 2009)." }]
 /-- Untreated chlamydia infections in females are a major cause of pelvic inflammatory disease [weakening; not expressed: quantity] -/
 def kimball_19_2A_s164_3 : Statement where
   id := "kimball-19.2A-s164-3"
   text := "Untreated chlamydia infections in females are a major cause of pelvic inflammatory disease [weakening; not expressed: quantity]"
   claim := .rel ⟨.ro, 3302, false⟩ (e_NCBITaxon_810.inCtx { condition := some (.organism e_PATO_0000383) }) e_MONDO_0000922
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 19.2A: It is easily cured if diagnosed, but many infections remain untreated and, in females, are a major cause of pelvic inflammatory disease." }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.02%3A_Microbes/19.2A%3A_Bacteria sentence 164: It is easily cured if diagnosed, but many infections remain untreated and, in females, are a major cause of pelvic inflammatory disease." }]
 /-- Pelvic inflammatory disease often results in infertility [weakening; not expressed: quantity] -/
 def kimball_19_2A_s165_2 : Statement where
   id := "kimball-19.2A-s165-2"
   text := "Pelvic inflammatory disease often results in infertility [weakening; not expressed: quantity]"
   claim := .quant .some (.effect e_MONDO_0000922 .pos (.phenotype e_HP_0000789))
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 19.2A: This causes scarring of the uterus and fallopian tubes and often results in infertility." }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.02%3A_Microbes/19.2A%3A_Bacteria sentence 165: This causes scarring of the uterus and fallopian tubes and often results in infertility." }]
 /-- Chlamydia in newborns causes serious eye disease and pneumonia [weakening; not expressed: compound_sentence] -/
 def kimball_19_2A_s166_2 : Statement where
   id := "kimball-19.2A-s166-2"
   text := "Chlamydia in newborns causes serious eye disease and pneumonia [weakening; not expressed: compound_sentence]"
   claim := .effect e_NCBITaxon_810 .pos (.disease e_MONDO_0005249)
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 19.2A: Mothers can pass the infection on to their newborn babies causing serious eye disease and pneumonia." }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.02%3A_Microbes/19.2A%3A_Bacteria sentence 166: Mothers can pass the infection on to their newborn babies causing serious eye disease and pneumonia." }]
 /-- Chlamydia psittaci can infect human contacts of birds, causing psittacosis -/
 def kimball_19_2A_s168_2 : Statement where
   id := "kimball-19.2A-s168-2"
   text := "Chlamydia psittaci can infect human contacts of birds, causing psittacosis"
   claim := .quant .some (.effect (e_NCBITaxon_83554.inCtx { taxon := e_NCBITaxon_9606 }) .pos (.disease e_MONDO_0005888))
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 19.2A: Chlamydia psittaci usually infects birds, but can infect their human contacts causing psittacosis (a.k.a. ornithosis)." }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.02%3A_Microbes/19.2A%3A_Bacteria sentence 168: Chlamydia psittaci usually infects birds, but can infect their human contacts causing psittacosis (a.k.a. ornithosis)." }]
 /-- Cyanide is lethal to bacteria. -/
 def kimball_19_2C_s3_1 : Statement where
   id := "kimball-19.2C-s3-1"
   text := "Cyanide is lethal to bacteria."
   claim := .effect e_CHEBI_17514 .neg (.amount e_NCBITaxon_2)
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 19.2C: There are many chemicals that are lethal to bacteria - cyanide does a good job — but they cannot be used to cure infections because they are lethal to the host as well." }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.02%3A_Microbes/19.2C%3A_Antibiotics sentence 3: There are many chemicals that are lethal to bacteria - cyanide does a good job — but they cannot be used to cure infections because they are lethal to the host as well." }]
 /-- Colonies of Penicillium notatum inhibit bacterial growth on agar in a culture dish. -/
 def kimball_19_2C_s10_1 : Statement where
   id := "kimball-19.2C-s10-1"
   text := "Colonies of Penicillium notatum inhibit bacterial growth on agar in a culture dish."
   claim := .effect e_NCBITaxon_5076 .neg (.amount e_NCBITaxon_2)
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 19.2C: The photo (courtesy of Merck & Co., Inc.) shows how the growth of bacteria on the agar in a culture dish has been inhibited by the three circular colonies of the fungus Penicillium notatum." }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.02%3A_Microbes/19.2C%3A_Antibiotics sentence 10: The photo (courtesy of Merck & Co., Inc.) shows how the growth of bacteria on the agar in a culture dish has been inhibited by the three circular colonies of the fungus Penicillium notatum." }]
 /-- Penicillin inhibits bacterial growth. -/
 def kimball_19_2C_s11_1 : Statement where
   id := "kimball-19.2C-s11-1"
   text := "Penicillin inhibits bacterial growth."
   claim := .effect e_CHEBI_17334 .neg (.amount e_NCBITaxon_2)
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 19.2C: The antibiotic penicillin, diffusing outward from the colonies, is responsible for this effect." }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.02%3A_Microbes/19.2C%3A_Antibiotics sentence 11: The antibiotic penicillin, diffusing outward from the colonies, is responsible for this effect." }]
 /-- Beta-lactams interfere with bacterial cell wall synthesis. -/
 def kimball_19_2C_s27_6 : Statement where
   id := "kimball-19.2C-s27-6"
   text := "Beta-lactams interfere with bacterial cell wall synthesis."
   claim := .effect (e_CHEBI_35627.inCtx { taxon := e_NCBITaxon_2 }) .neg (.process e_GO_0042546)
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 19.2C: Some examples: cephalexin (e.g., Keflex®); cefaclor (e.g., Ceclor®); cefixime (e.g., Suprax®); carbapenems such as; meropenem (Merrem®); ertapenem (Invanz®) The beta-lactams all work by inter" }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.02%3A_Microbes/19.2C%3A_Antibiotics sentence 27: Some examples: cephalexin (e.g., Keflex®); cefaclor (e.g., Ceclor®); cefixime (e.g., Suprax®); carbapenems such as; meropenem (Merrem®); ertapenem (Invanz®) The beta-lactams all work by interfering with the synthesis of the bacterial cell wall — a structure that is not found in eukaryotes." }]
 /-- Beta-lactam antibiotics inhibit enzymes needed for peptidoglycan wall synthesis. [weakening; not expressed: other] -/
 def kimball_19_2C_s38_2 : Statement where
   id := "kimball-19.2C-s38-2"
   text := "Beta-lactam antibiotics inhibit enzymes needed for peptidoglycan wall synthesis. [weakening; not expressed: other]"
   claim := .effect e_CHEBI_27933 .neg (.process e_GO_0009252)
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 19.2C: The beta-lactam antibiotics bind to and inhibit enzymes needed for the synthesis of the peptidoglycan wall." }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.02%3A_Microbes/19.2C%3A_Antibiotics sentence 38: The beta-lactam antibiotics bind to and inhibit enzymes needed for the synthesis of the peptidoglycan wall." }]
 /-- Aminoglycosides interfere with formation of the initiation complex. -/
 def kimball_19_2C_s41_2 : Statement where
   id := "kimball-19.2C-s41-2"
   text := "Aminoglycosides interfere with formation of the initiation complex."
   claim := .effect (e_CHEBI_47779.inCtx { taxon := e_NCBITaxon_2 }) .neg (.process e_GO_0001732)
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 19.2C: The aminoglycosides bind to the 30S subunit of the bacterial ribosome and interfere with the formation of the initiation complex." }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.02%3A_Microbes/19.2C%3A_Antibiotics sentence 41: The aminoglycosides bind to the 30S subunit of the bacterial ribosome and interfere with the formation of the initiation complex." }]
 /-- Tetracyclines halt protein synthesis. -/
 def kimball_19_2C_s46_2 : Statement where
   id := "kimball-19.2C-s46-2"
   text := "Tetracyclines halt protein synthesis."
   claim := .effect e_CHEBI_27902 .neg (.process e_GO_0160307)
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 19.2C: They prevent the transfer of activated amino acids to the ribosome so protein synthesis is halted." }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.02%3A_Microbes/19.2C%3A_Antibiotics sentence 46: They prevent the transfer of activated amino acids to the ribosome so protein synthesis is halted." }]
 /-- These antibiotics severely hinder protein synthesis. [weakening; not expressed: other] -/
 def kimball_19_2C_s47_3 : Statement where
   id := "kimball-19.2C-s47-3"
   text := "These antibiotics severely hinder protein synthesis. [weakening; not expressed: other]"
   claim := .effect (e_CHEBI_25106.inCtx { taxon := e_NCBITaxon_2 }) .neg (.process e_GO_0160307)
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 19.2C: The Chink in the Armor = the bacterial ribosome These antibiotics bind to the large (50S) subunit of the bacterial ribosome where they block the growing peptide chain from exiting the ribosom" }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.02%3A_Microbes/19.2C%3A_Antibiotics sentence 47: The Chink in the Armor = the bacterial ribosome These antibiotics bind to the large (50S) subunit of the bacterial ribosome where they block the growing peptide chain from exiting the ribosome thus severely hindering protein synthesis." }]
 /-- Rifampin inhibits transcription by bacterial RNA polymerase. -/
 def kimball_19_2C_s67_3 : Statement where
   id := "kimball-19.2C-s67-3"
   text := "Rifampin inhibits transcription by bacterial RNA polymerase."
   claim := .effect (e_CHEBI_28077.inCtx { taxon := e_NCBITaxon_2 }) .neg (.process e_GO_0006351)
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 19.2C: This semi-synthetic antibiotic binds to the bacterial RNA polymerase and prevents it from carrying out its role in transcription." }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.02%3A_Microbes/19.2C%3A_Antibiotics sentence 67: This semi-synthetic antibiotic binds to the bacterial RNA polymerase and prevents it from carrying out its role in transcription." }]
 /-- Mupirocin blocks the action of bacterial isoleucine tRNA synthetase. -/
 def kimball_19_2C_s70_1 : Statement where
   id := "kimball-19.2C-s70-1"
   text := "Mupirocin blocks the action of bacterial isoleucine tRNA synthetase."
   claim := .effect (e_CHEBI_7025.inCtx { taxon := e_NCBITaxon_2 }) .neg (.activity e_GO_0004822)
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 19.2C: This antibiotic blocks the action of the bacterial isoleucine tRNA synthetase, the enzyme responsible for attaching the amino acid isoleucine (Ile) to its tRNA in preparation for protein synt" }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.02%3A_Microbes/19.2C%3A_Antibiotics sentence 70: This antibiotic blocks the action of the bacterial isoleucine tRNA synthetase, the enzyme responsible for attaching the amino acid isoleucine (Ile) to its tRNA in preparation for protein synthesis, so protein synthesis is inhibited." }]
 /-- Mupirocin inhibits protein synthesis in bacteria. -/
 def kimball_19_2C_s70_3 : Statement where
   id := "kimball-19.2C-s70-3"
   text := "Mupirocin inhibits protein synthesis in bacteria."
   claim := .effect (e_CHEBI_7025.inCtx { taxon := e_NCBITaxon_2 }) .neg (.process e_GO_0160307)
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 19.2C: This antibiotic blocks the action of the bacterial isoleucine tRNA synthetase, the enzyme responsible for attaching the amino acid isoleucine (Ile) to its tRNA in preparation for protein synt" }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.02%3A_Microbes/19.2C%3A_Antibiotics sentence 70: This antibiotic blocks the action of the bacterial isoleucine tRNA synthetase, the enzyme responsible for attaching the amino acid isoleucine (Ile) to its tRNA in preparation for protein synthesis, so protein synthesis is inhibited." }]
 /-- Synthesis of penicillinase or other beta-lactamases protects bacteria from beta-lactam antibiotics. [weakening; not expressed: other] -/
 def kimball_19_2C_s103_1 : Statement where
   id := "kimball-19.2C-s103-1"
   text := "Synthesis of penicillinase or other beta-lactamases protects bacteria from beta-lactam antibiotics. [weakening; not expressed: other]"
   claim := .effect (e_PR_000022095.inCtx { taxon := e_NCBITaxon_2 }) .neg (.amount e_CHEBI_27933)
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 19.2C: Synthesis of the enzyme penicillinase - or other beta-lactamases - provides protection from the beta-lactam antibiotics." }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.02%3A_Microbes/19.2C%3A_Antibiotics sentence 103: Synthesis of the enzyme penicillinase - or other beta-lactamases - provides protection from the beta-lactam antibiotics." }]
 /-- Beta-lactamases break the beta-lactam ring of penicillin G. -/
 def kimball_19_2C_s104_1 : Statement where
   id := "kimball-19.2C-s104-1"
   text := "Beta-lactamases break the beta-lactam ring of penicillin G."
   claim := .effect e_PR_000022095 .neg (.amount e_CHEBI_18208)
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 19.2C: These enzymes break the beta-lactam ring at the position shown with the green arrow in the diagram of penicillin G." }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.02%3A_Microbes/19.2C%3A_Antibiotics sentence 104: These enzymes break the beta-lactam ring at the position shown with the green arrow in the diagram of penicillin G." }]
 /-- Synthesis of cephalosporinases defeats cephalosporins. [weakening; not expressed: other] -/
 def kimball_19_2C_s105_1 : Statement where
   id := "kimball-19.2C-s105-1"
   text := "Synthesis of cephalosporinases defeats cephalosporins. [weakening; not expressed: other]"
   claim := .effect e_PR_000022095 .neg (.amount e_CHEBI_23066)
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 19.2C: Likewise synthesis of cephalosporinases defeats the cephalosporins." }]
-/-- Some bacteria synthesize plasma membrane pumps that remove tetracyclines from the cell interior. [weakening; not expressed: other] -/
-def kimball_19_2C_s107_3 : Statement where
-  id := "kimball-19.2C-s107-3"
-  text := "Some bacteria synthesize plasma membrane pumps that remove tetracyclines from the cell interior. [weakening; not expressed: other]"
-  claim := .quant .some (.effect (e_GO_1990281.inCtx { taxon := e_NCBITaxon_2 }) .neg (.amount e_CHEBI_27902))
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 19.2C: This protein binds the gyrase so it cannot form the DNA/gyrase complex that is the target of quinolone action.; Some bacteria synthesize \"pumps\" in their plasma membrane through which they re" }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.02%3A_Microbes/19.2C%3A_Antibiotics sentence 105: Likewise synthesis of cephalosporinases defeats the cephalosporins." }]
 /-- Antibiotic diffusing out from its disk inhibits growth of susceptible bacteria. -/
 def kimball_19_2C_s114_2 : Statement where
   id := "kimball-19.2C-s114-2"
   text := "Antibiotic diffusing out from its disk inhibits growth of susceptible bacteria."
   claim := .effect (e_CHEBI_33281.inCtx { taxon := e_NCBITaxon_2 }) .neg (.process e_GO_0040007)
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 19.2C: Incubate overnight.; The bacteria will grown into a \"lawn\" except where an antibiotic to which they are sensitive has diffused out from its disk.; Measure the diameter of any zones of inhibit" }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.02%3A_Microbes/19.2C%3A_Antibiotics sentence 114: Incubate overnight.; The bacteria will grown into a \"lawn\" except where an antibiotic to which they are sensitive has diffused out from its disk.; Measure the diameter of any zones of inhibition that are formed." }]
 /-- Pithovirus sibericum infects amoebae. [weakening; not expressed: other] -/
 def kimball_19_3A_s7_3 : Statement where
   id := "kimball-19.3A-s7-3"
   text := "Pithovirus sibericum infects amoebae. [weakening; not expressed: other]"
   claim := .rel ⟨.ro, 2434, false⟩ e_NCBITaxon_1450746 e_NCBITaxon_5774
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 19.3A: Taylor), which is 30 nm in diameter (about the size of a ribosome) to as large as Pithovirus sibericum an amoeba-infecting virus which, at 1,500 nm, is larger than many bacteria." }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.03%3A_Viruses/19.3A%3A_Viruses sentence 7: Taylor), which is 30 nm in diameter (about the size of a ribosome) to as large as Pithovirus sibericum an amoeba-infecting virus which, at 1,500 nm, is larger than many bacteria." }]
 /-- HIV-1 causes AIDS. -/
 def kimball_19_3A_s12_3 : Statement where
   id := "kimball-19.3A-s12-3"
   text := "HIV-1 causes AIDS."
   claim := .rel ⟨.ro, 3302, false⟩ e_NCBITaxon_11676 e_MONDO_0012268
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 19.3A: Example: HIV-1, the cause of AIDS, binds to the chemokine receptor CCR5 found on human lymphocytes and macrophages." }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.03%3A_Viruses/19.3A%3A_Viruses sentence 12: Example: HIV-1, the cause of AIDS, binds to the chemokine receptor CCR5 found on human lymphocytes and macrophages." }]
 /-- Varicella-zoster causes chickenpox on first infection. [weakening; not expressed: sequence_or_ordering] -/
 def kimball_19_3A_s25_2 : Statement where
   id := "kimball-19.3A-s25-2"
   text := "Varicella-zoster causes chickenpox on first infection. [weakening; not expressed: sequence_or_ordering]"
   claim := .rel ⟨.ro, 3302, false⟩ e_NCBITaxon_10335 e_MONDO_0005700
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 19.3A: vaccinia (used to immunize against smallpox until the disease was eliminated from the planet) varicella-zoster (causes chicken pox the first time; shingles the second); herpesviruses; herpes " }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.03%3A_Viruses/19.3A%3A_Viruses sentence 25: vaccinia (used to immunize against smallpox until the disease was eliminated from the planet) varicella-zoster (causes chicken pox the first time; shingles the second); herpesviruses; herpes simplex viruses; HSV-1 - usually infects the trigeminal nerves periodically causing \"cold sores\" on the lips and face; HSV-2 - usually infects the genitals; KSHV; causes Kaposi's sarcoma in AIDS patients and other people with suppressed immune systems." }]
 /-- Varicella-zoster causes shingles on second infection. [weakening; not expressed: sequence_or_ordering] -/
 def kimball_19_3A_s25_3 : Statement where
   id := "kimball-19.3A-s25-3"
   text := "Varicella-zoster causes shingles on second infection. [weakening; not expressed: sequence_or_ordering]"
   claim := .rel ⟨.ro, 3302, false⟩ e_NCBITaxon_10335 e_MONDO_0005609
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 19.3A: vaccinia (used to immunize against smallpox until the disease was eliminated from the planet) varicella-zoster (causes chicken pox the first time; shingles the second); herpesviruses; herpes " }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.03%3A_Viruses/19.3A%3A_Viruses sentence 25: vaccinia (used to immunize against smallpox until the disease was eliminated from the planet) varicella-zoster (causes chicken pox the first time; shingles the second); herpesviruses; herpes simplex viruses; HSV-1 - usually infects the trigeminal nerves periodically causing \"cold sores\" on the lips and face; HSV-2 - usually infects the genitals; KSHV; causes Kaposi's sarcoma in AIDS patients and other people with suppressed immune systems." }]
 /-- HSV-1 usually infects the trigeminal nerves. [weakening; not expressed: other] -/
 def kimball_19_3A_s25_5 : Statement where
   id := "kimball-19.3A-s25-5"
   text := "HSV-1 usually infects the trigeminal nerves. [weakening; not expressed: other]"
   claim := .quant .most (.rel ⟨.ro, 2434, false⟩ e_NCBITaxon_10298 e_UBERON_0001645)
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 19.3A: vaccinia (used to immunize against smallpox until the disease was eliminated from the planet) varicella-zoster (causes chicken pox the first time; shingles the second); herpesviruses; herpes " }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.03%3A_Viruses/19.3A%3A_Viruses sentence 25: vaccinia (used to immunize against smallpox until the disease was eliminated from the planet) varicella-zoster (causes chicken pox the first time; shingles the second); herpesviruses; herpes simplex viruses; HSV-1 - usually infects the trigeminal nerves periodically causing \"cold sores\" on the lips and face; HSV-2 - usually infects the genitals; KSHV; causes Kaposi's sarcoma in AIDS patients and other people with suppressed immune systems." }]
 /-- HSV-1 periodically causes cold sores on the lips and face. [weakening; not expressed: quantity] -/
 def kimball_19_3A_s25_6 : Statement where
   id := "kimball-19.3A-s25-6"
   text := "HSV-1 periodically causes cold sores on the lips and face. [weakening; not expressed: quantity]"
   claim := .rel ⟨.ro, 3302, false⟩ e_NCBITaxon_10298 e_MONDO_0043653
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 19.3A: vaccinia (used to immunize against smallpox until the disease was eliminated from the planet) varicella-zoster (causes chicken pox the first time; shingles the second); herpesviruses; herpes " }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.03%3A_Viruses/19.3A%3A_Viruses sentence 25: vaccinia (used to immunize against smallpox until the disease was eliminated from the planet) varicella-zoster (causes chicken pox the first time; shingles the second); herpesviruses; herpes simplex viruses; HSV-1 - usually infects the trigeminal nerves periodically causing \"cold sores\" on the lips and face; HSV-2 - usually infects the genitals; KSHV; causes Kaposi's sarcoma in AIDS patients and other people with suppressed immune systems." }]
 /-- Epstein-Barr virus causes mononucleosis. -/
 def kimball_19_3A_s26_6 : Statement where
   id := "kimball-19.3A-s26-6"
   text := "Epstein-Barr virus causes mononucleosis."
   claim := .rel ⟨.ro, 3302, false⟩ e_NCBITaxon_10376 e_MONDO_0005810
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 19.3A: Also called human herpesvirus 8 (HHV-8).; human cytomegalovirus (HCMV); most of us have it; can cause blindness - even death - in people with suppressed immune systems.; Epstein-Barr virus (E" }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.03%3A_Viruses/19.3A%3A_Viruses sentence 26: Also called human herpesvirus 8 (HHV-8).; human cytomegalovirus (HCMV); most of us have it; can cause blindness - even death - in people with suppressed immune systems.; Epstein-Barr virus (EBV); causes mononucleosis and has been implicated in the development of Burkitt's lymphoma (a cancer) and Hodgkin's disease." }]
 /-- Adenoviruses cause some cases of the common cold. -/
 def kimball_19_3A_s27_4 : Statement where
   id := "kimball-19.3A-s27-4"
   text := "Adenoviruses cause some cases of the common cold."
   claim := .quant .some (.rel ⟨.ro, 3302, false⟩ e_NCBITaxon_10535 e_MONDO_0005709)
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 19.3A: Its genome has been completely sequenced: 172,282 base pairs of DNA encoding 80 genes.; adenoviruses; some 50 different strains infect humans; responsible for some cases of the common \"cold\"." }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.03%3A_Viruses/19.3A%3A_Viruses sentence 27: Its genome has been completely sequenced: 172,282 base pairs of DNA encoding 80 genes.; adenoviruses; some 50 different strains infect humans; responsible for some cases of the common \"cold\"." }]
 /-- HPV-16 and HPV-18 can cause cancer. [weakening; not expressed: compound_sentence] -/
 def kimball_19_3A_s28_3 : Statement where
   id := "kimball-19.3A-s28-3"
   text := "HPV-16 and HPV-18 can cause cancer. [weakening; not expressed: compound_sentence]"
   claim := .rel ⟨.ro, 3302, false⟩ e_NCBITaxon_333760 e_MONDO_0004992
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 19.3A: Two strains have been modified to serve as vectors in gene therapy trials.; papilloma viruses; several dozen types infect humans and two of these, HPV-16 and HPV-18, can cause cancer.; SV40; " }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.03%3A_Viruses/19.3A%3A_Viruses sentence 28: Two strains have been modified to serve as vectors in gene therapy trials.; papilloma viruses; several dozen types infect humans and two of these, HPV-16 and HPV-18, can cause cancer.; SV40; a virus that infects primate cells and causes tumors in rodent cells.; Some bacteriophages; T2 and T4; from which much early information about gene structure and expression was learned.; lambda; a popular vector The essential elements of the infective cycle of DNA bacteriophages consist of: The virions attach to the surface of their host cell (a).; The proteins of the capsid inject the DNA core into the cell (b).; Once within the cell, some of the bacteriophage genes (the \"early\" genes) are transcribed (by the host's RNA polymerase) and translated (by the host's ribosomes, tRNA, etc.) to produce enzymes that will make many copies of the phage DNA and will turn off (even destroy) the host's DNA.; As fresh copies of phage DNA accumulate, other genes (the \"late\" genes) are transcribed and translated to form the proteins of the capsid (c).; The stockpile of DNA cores and capsid proteins are assembled into complete virions (d).; Another \"late\" gene is transcribed and translated into molecules of lysozyme." }]
 /-- SV40 causes tumors in rodent cells. -/
 def kimball_19_3A_s28_5 : Statement where
   id := "kimball-19.3A-s28-5"
   text := "SV40 causes tumors in rodent cells."
   claim := .rel ⟨.ro, 3302, false⟩ (e_NCBITaxon_1891767.inCtx { taxon := e_NCBITaxon_9989 }) e_MONDO_0005070
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 19.3A: Two strains have been modified to serve as vectors in gene therapy trials.; papilloma viruses; several dozen types infect humans and two of these, HPV-16 and HPV-18, can cause cancer.; SV40; " }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.03%3A_Viruses/19.3A%3A_Viruses sentence 28: Two strains have been modified to serve as vectors in gene therapy trials.; papilloma viruses; several dozen types infect humans and two of these, HPV-16 and HPV-18, can cause cancer.; SV40; a virus that infects primate cells and causes tumors in rodent cells.; Some bacteriophages; T2 and T4; from which much early information about gene structure and expression was learned.; lambda; a popular vector The essential elements of the infective cycle of DNA bacteriophages consist of: The virions attach to the surface of their host cell (a).; The proteins of the capsid inject the DNA core into the cell (b).; Once within the cell, some of the bacteriophage genes (the \"early\" genes) are transcribed (by the host's RNA polymerase) and translated (by the host's ribosomes, tRNA, etc.) to produce enzymes that will make many copies of the phage DNA and will turn off (even destroy) the host's DNA.; As fresh copies of phage DNA accumulate, other genes (the \"late\" genes) are transcribed and translated to form the proteins of the capsid (c).; The stockpile of DNA cores and capsid proteins are assembled into complete virions (d).; Another \"late\" gene is transcribed and translated into molecules of lysozyme." }]
 /-- Rubella causes German measles. -/
 def kimball_19_3A_s41_7 : Statement where
   id := "kimball-19.3A-s41-7"
   text := "Rubella causes German measles."
   claim := .rel ⟨.ro, 3302, false⟩ e_NCBITaxon_11041 e_MONDO_0004656
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 19.3A: Genome is a molecule of single-stranded \"sense\" RNA. polioviruses; rhinoviruses (frequent cause of the common \"cold\"; 99 different strains are known); noroviruses (frequent cause of outbreaks" }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.03%3A_Viruses/19.3A%3A_Viruses sentence 41: Genome is a molecule of single-stranded \"sense\" RNA. polioviruses; rhinoviruses (frequent cause of the common \"cold\"; 99 different strains are known); noroviruses (frequent cause of outbreaks of gastrointestinal illness — especially in \"closed\" settings like cruise ships and nursing homes); coronaviruses (includes the agent of Severe Acute Respiratory Syndrome (SARS); rubella (causes \"German\" measles); yellow fever virus; West Nile virus; dengue fever viruses; equine encephalitis viruses; hepatitis A (\"infectious hepatitis\") and hepatitis C viruses; tobacco mosaic virus (TMV) Method of replication The \"sense\" RNA encodes an RNA replicase (an RNA-dependent RNA polymerase) that is translated by the host machinery (ribosomes, etc.) into the enzyme, which catalyzes the synthesis of large numbers of \"antisense\" replicative intermediates.; These serve as templates for the synthesis of large numbers of mRNA molecules that; are translated by the host cell machinery into the proteins needed to make fresh virions; are incorporated into the new virions." }]
 /-- HIV-1 and HIV-2 cause AIDS. -/
 def kimball_19_3A_s44_2 : Statement where
   id := "kimball-19.3A-s44-2"
   text := "HIV-1 and HIV-2 cause AIDS."
   claim := .rel ⟨.ro, 3302, false⟩ e_NCBITaxon_11709 e_MONDO_0012268
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 19.3A: The Rous sarcoma virus (RSV); HIV-1 and HIV-2, that cause AIDS; HTLV-1 and HTLV-2." }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.03%3A_Viruses/19.3A%3A_Viruses sentence 44: The Rous sarcoma virus (RSV); HIV-1 and HIV-2, that cause AIDS; HTLV-1 and HTLV-2." }]
 /-- Latent EBV infection of B cells predisposes a person to lymphoma. [weakening; not expressed: other] -/
 def kimball_19_3A_s70_3 : Statement where
   id := "kimball-19.3A-s70-3"
   text := "Latent EBV infection of B cells predisposes a person to lymphoma. [weakening; not expressed: other]"
   claim := .effect (e_NCBITaxon_10376.inCtx { cellType := e_CL_0000236 }) .pos (.disease e_MONDO_0005062)
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 19.3A: In these cases, the word fulfills both of its biological meanings: \"transformed\" by the incorporation of new DNA; \"transformed\" as it becomes cancerous.; lytic infections of plasma cells by t" }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.03%3A_Viruses/19.3A%3A_Viruses sentence 70: In these cases, the word fulfills both of its biological meanings: \"transformed\" by the incorporation of new DNA; \"transformed\" as it becomes cancerous.; lytic infections of plasma cells by the Epstein-Barr virus (EBV) occur in mononucleosis; latent infections of B cells by EBV predispose the person to lymphoma.; lytic infections by human papilloma virus (HPV) cause genital warts; latent infections by some strains of HPV lead to cervical cancer.; while most CD4+ T cells infected by the retrovirus HIV-1 are killed (causing AIDS), HIV-1 integrates as a provirus into the DNA of a few memory CD4+ T cells where it can persist for years with the potential of creating active disease in the future." }]
 /-- Lytic human papillomavirus infection causes genital warts. [weakening; not expressed: other] -/
 def kimball_19_3A_s70_4 : Statement where
   id := "kimball-19.3A-s70-4"
   text := "Lytic human papillomavirus infection causes genital warts. [weakening; not expressed: other]"
   claim := .effect e_NCBITaxon_10566 .pos (.phenotype e_HP_0032301)
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 19.3A: In these cases, the word fulfills both of its biological meanings: \"transformed\" by the incorporation of new DNA; \"transformed\" as it becomes cancerous.; lytic infections of plasma cells by t" }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.03%3A_Viruses/19.3A%3A_Viruses sentence 70: In these cases, the word fulfills both of its biological meanings: \"transformed\" by the incorporation of new DNA; \"transformed\" as it becomes cancerous.; lytic infections of plasma cells by the Epstein-Barr virus (EBV) occur in mononucleosis; latent infections of B cells by EBV predispose the person to lymphoma.; lytic infections by human papilloma virus (HPV) cause genital warts; latent infections by some strains of HPV lead to cervical cancer.; while most CD4+ T cells infected by the retrovirus HIV-1 are killed (causing AIDS), HIV-1 integrates as a provirus into the DNA of a few memory CD4+ T cells where it can persist for years with the potential of creating active disease in the future." }]
 /-- Latent infection by some HPV strains leads to cervical cancer. [weakening; not expressed: other] -/
 def kimball_19_3A_s70_5 : Statement where
   id := "kimball-19.3A-s70-5"
   text := "Latent infection by some HPV strains leads to cervical cancer. [weakening; not expressed: other]"
   claim := .quant .some (.effect e_NCBITaxon_10566 .pos (.disease e_MONDO_0002974))
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 19.3A: In these cases, the word fulfills both of its biological meanings: \"transformed\" by the incorporation of new DNA; \"transformed\" as it becomes cancerous.; lytic infections of plasma cells by t" }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.03%3A_Viruses/19.3A%3A_Viruses sentence 70: In these cases, the word fulfills both of its biological meanings: \"transformed\" by the incorporation of new DNA; \"transformed\" as it becomes cancerous.; lytic infections of plasma cells by the Epstein-Barr virus (EBV) occur in mononucleosis; latent infections of B cells by EBV predispose the person to lymphoma.; lytic infections by human papilloma virus (HPV) cause genital warts; latent infections by some strains of HPV lead to cervical cancer.; while most CD4+ T cells infected by the retrovirus HIV-1 are killed (causing AIDS), HIV-1 integrates as a provirus into the DNA of a few memory CD4+ T cells where it can persist for years with the potential of creating active disease in the future." }]
 /-- HIV-1 kills most infected CD4+ T cells, causing AIDS. [weakening; not expressed: compound_sentence] -/
 def kimball_19_3A_s70_9 : Statement where
   id := "kimball-19.3A-s70-9"
   text := "HIV-1 kills most infected CD4+ T cells, causing AIDS. [weakening; not expressed: compound_sentence]"
   claim := .effect e_NCBITaxon_11676 .pos (.disease e_MONDO_0012268)
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 19.3A: In these cases, the word fulfills both of its biological meanings: \"transformed\" by the incorporation of new DNA; \"transformed\" as it becomes cancerous.; lytic infections of plasma cells by t" }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.03%3A_Viruses/19.3A%3A_Viruses sentence 70: In these cases, the word fulfills both of its biological meanings: \"transformed\" by the incorporation of new DNA; \"transformed\" as it becomes cancerous.; lytic infections of plasma cells by the Epstein-Barr virus (EBV) occur in mononucleosis; latent infections of B cells by EBV predispose the person to lymphoma.; lytic infections by human papilloma virus (HPV) cause genital warts; latent infections by some strains of HPV lead to cervical cancer.; while most CD4+ T cells infected by the retrovirus HIV-1 are killed (causing AIDS), HIV-1 integrates as a provirus into the DNA of a few memory CD4+ T cells where it can persist for years with the potential of creating active disease in the future." }]
 /-- Several cancers in animals are caused by retroviruses. -/
 def kimball_19_3E_s20_1 : Statement where
   id := "kimball-19.3E-s20-1"
   text := "Several cancers in animals are caused by retroviruses."
   claim := .quant .some (.effect (e_NCBITaxon_11632.inCtx { taxon := e_NCBITaxon_33208 }) .pos (.disease e_MONDO_0004992))
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 19.3E: Several cancers in animals are caused by retroviruses that have, at some earlier time, picked up a proto-oncogene from their mammalian host and converted it into an oncogene." }]
+  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/19%3A_The_Diversity_of_Life/19.03%3A_Viruses/19.3E%3A_Retroviruses sentence 20: Several cancers in animals are caused by retroviruses that have, at some earlier time, picked up a proto-oncogene from their mammalian host and converted it into an oncogene." }]
 
 end BioLean.Textbook.Kimball.Unit19
