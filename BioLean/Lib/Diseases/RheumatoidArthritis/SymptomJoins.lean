@@ -8,27 +8,27 @@ open Derivation
 
 -- synovium_jointSwelling: no statement, no join.
 def join_cytokines_arthritis : Derivation (.effect s_inflammatoryCytokineProduction .pos (.phenotype p_erosiveArthritis)) := lit cytokines_arthritis
--- destruction_jointDeformity: no statement, no join.
+def join_destruction_jointDeformity : Derivation (.effect s_cartilageAndBoneDestruction .pos (.phenotype p_jointDeformity)) := lit destruction_jointDeformity
 -- synovium_swanNeck: no statement, no join.
 -- cytokines_fatigue: no statement, no join.
 def join_cytokines_anemia : Derivation (.effect s_inflammatoryCytokineProduction .pos (.phenotype p_anemiaOfChronicDisease)) := lit cytokines_anemia
 def join_bCells_vasculitis : Derivation (.effect s_bCellAndPlasmaCellResponses .pos (.phenotype p_vasculitis)) := lit bCells_vasculitis
 -- autoimmune_lymphadenopathy: no statement, no join.
 -- centralPain_arthralgia: no statement, no join.
--- jakStat_crp: no statement, no join.
+def join_jakStat_crp : Derivation (.effect s_jakSTATSignaling .pos (.phenotype elevatedCRP)) := lit jakStat_crp
 def join_nets_acpa : Derivation (.effect s_neutrophilExtracellularTrapFormation .pos (.phenotype acpaPositivity)) := lit nets_acpa
 def join_bCells_rf : Derivation (.effect s_bCellAndPlasmaCellResponses .pos (.phenotype rheumatoidFactorPositive)) := lit bCells_rf
--- cytokines_jointStiffness: no statement, no join.
--- cytokines_weightLoss: no statement, no join.
--- cytokines_fever: no statement, no join.
--- cytokines_esr: no statement, no join.
+def join_cytokines_jointStiffness : Derivation (.effect s_inflammatoryCytokineProduction .pos (.phenotype jointStiffness)) := lit cytokines_jointStiffness
+def join_cytokines_weightLoss : Derivation (.effect s_inflammatoryCytokineProduction .pos (.phenotype weightLoss)) := lit cytokines_weightLoss
+def join_cytokines_fever : Derivation (.effect s_inflammatoryCytokineProduction .pos (.phenotype fever)) := lit cytokines_fever
+def join_cytokines_esr : Derivation (.effect s_inflammatoryCytokineProduction .pos (.phenotype elevatedESR)) := lit cytokines_esr
 -- autoimmune_polyarthritis: no statement, no join.
--- autoimmune_synovitis: no statement, no join.
+def join_autoimmune_synovitis : Derivation (.effect s_autoimmuneResponse .pos (.phenotype synovitis)) := lit autoimmune_synovitis
 -- synovium_ipErosions: no statement, no join.
 -- synovium_tenosynovitis: no statement, no join.
--- synovium_osteolysis: no statement, no join.
--- destruction_limitedMobility: no statement, no join.
--- bCells_nodule: no statement, no join.
--- bCells_neutropenia: no statement, no join.
+def join_synovium_osteolysis : Derivation (.effect s_synovialHyperplasia .pos (.phenotype osteolysis)) := lit synovium_osteolysis
+def join_destruction_limitedMobility : Derivation (.effect s_cartilageAndBoneDestruction .pos (.phenotype limitationOfJointMobility)) := lit destruction_limitedMobility
+def join_bCells_nodule : Derivation (.effect s_bCellAndPlasmaCellResponses .pos (.phenotype subcutaneousNodule)) := lit bCells_nodule
+def join_bCells_neutropenia : Derivation (.effect s_bCellAndPlasmaCellResponses .pos (.phenotype neutropenia)) := lit bCells_neutropenia
 
 end BioLean.Diseases.RheumatoidArthritis

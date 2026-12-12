@@ -126,27 +126,28 @@ def test_real_repo_g3_baseline() -> None:
     # G3.10: rheumatoid arthritis. The model is the DisMech skeleton; steps join by DisMech name, symptoms and
     # genes by exact HPO and HGNC id. G3.10b adds step-to-symptom statements: anemia (cytokine production),
     # ACPA positivity (NET formation) and rheumatoid factor (B cell responses) have 2 papers. G3.8c joins 7 genes and
-    # 30 treatments (drug entities match by CHEMBL.COMPOUND id, no mapping file); symptoms are now the lowest share.
+    # 30 treatments (drug entities match by CHEMBL.COMPOUND id, no mapping file). G3.10d (Opus rereads, Haiku checks,
+    # Opus rechecks) joins 7 more symptoms and synovial hyperplasia (osteolysis); genes are now the lowest share.
     ra = by_slug["rheumatoid_arthritis"]
     assert ra.has_model is True
     assert ra.all_checklists_imported is True
-    assert ra.lowest_share == 3 / 45
+    assert ra.lowest_share == 7 / 72
     in_model = {
         k: len(c.covered_items) + len(c.mapped_uncovered_items) for k, c in ra.checklists.items()
     }
     assert {k: (c.covered, c.total) for k, c in ra.checklists.items()} == {
-        "symptoms": (3, 45),
+        "symptoms": (10, 45),
         "genes": (7, 72),
         "treatments": (30, 55),
-        "steps": (3, 16),
+        "steps": (4, 16),
     }
     assert ra.checklists["symptoms"].unfiltered_total == 74
     assert in_model == {"symptoms": 24, "genes": 12, "treatments": 50, "steps": 16}
     assert ra.readouts is not None
-    # 5 symptom statements (G3.10b) and 46 gene or treatment statements (G3.8c). Skeleton's `UnsignedLink.statement`
-    # is a function, not a link.
-    assert ra.readouts.statement_count == 51
-    assert ra.readouts.qualifying_link_count == 40
+    # 16 symptom statements (5 G3.10b, 11 more G3.10d) and 46 gene or treatment statements (G3.8c). Skeleton's
+    # `UnsignedLink.statement` is a function, not a link.
+    assert ra.readouts.statement_count == 62
+    assert ra.readouts.qualifying_link_count == 47
     assert ra.readouts.unsigned_link_count == 12
 
     # G3.1b filled MS from DisMech phenotypes and Open Targets genes.
