@@ -97,3 +97,24 @@ def test_generated_files_are_current():
         if not (bl.CACHE / bl.hashlib.sha256(url.encode()).hexdigest()[:12] / url.rsplit('/', 1)[-1]).exists():
             pytest.skip(f'{url} not cached; run scripts/immunology/import_iei.py once')
     subprocess.run([sys.executable, str(SCRIPT), '--check'], check=True, capture_output=True)
+
+
+def test_g29c_orphanet_and_model_picks():
+    """G2.9c: Orphanet ids are well formed; every model-matched row has a pick among OMIM and Orphanet ids, and the
+    rule 5 reference sample is 20 rows the model also picked for."""
+    stated = tsv('iei_stated.tsv')
+    picks = {r['id']: r for r in tsv_comments('iei_model_picks.tsv')}
+    reference = {r['id']: r for r in tsv_comments('iei_pick_reference.tsv')}
+    assert len(reference) == 20 and set(reference) <= set(picks) <= {s['id'] for s in stated}
+    for s in stated:
+        assert all(re.fullmatch(r'ORPHA:\d+', o) for o in filter(None, s['orphanet'].split('|'))), s['id']
+        assert all(re.fullmatch(r'(OMIM|ORPHA):\d+', d) for d in filter(None, s['diseases'].split('|'))), s['id']
+        if s['match'] == 'model':
+            pick = (reference.get(s['id']) or picks[s['id']])['pick'].split('|')
+            assert set(filter(None, s['diseases'].split('|'))) <= set(pick), s['id']
+        if s['diseases'].startswith('ORPHA:'): assert s['match'] in ('orphanet', 'model'), s['id']
+
+
+def tsv_comments(name):
+    with open(DATA / name, newline='', encoding='utf-8') as f:
+        return list(csv.DictReader((line for line in f if not line.startswith('#')), delimiter='\t'))

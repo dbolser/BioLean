@@ -51,3 +51,7 @@ One line each: what is wrong, the fix, and where it was found.
 
 - The cached-download path (`CACHE / sha256(url)[:12] / name`) is rebuilt by hand in three importers and three tests.
   Fix: a `cache_path(key)` (or `fetch(key, offline=...)`) helper in `build_lists.py`. Found in the G2.9 pull request.
+
+## scripts/immunology/import_iei.py (Orphadata)
+
+- Orphadata's URLs (`www.orphadata.com/data/xml/en_product*.xml`) are not versioned, so the sha256 pins fail on a fresh machine once Orphanet publishes its next release (twice a year). Fix: pin a dated mirror (Orphanet's GitHub or Zenodo release, if one carries these products) or commit the small slice the importer reads. Found in the G2.9c pull request.
