@@ -16,6 +16,31 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
 - **G2.17: GO-CAM adds no cell to the share.** Activities that occur in a G2 cell give 132 functions on 22 cells, but
   they are cells that already had one, except resting double-positive thymocyte (no marker). None of the 173 cells
   with a definition paper and a marker but no function gains one. **Cells share stays 64 of 576.**
+## 2026-12-12 (G2.8: Reactome's immune reactions in Lean)
+
+All 1,917 reactions of the G2 list are stated from Reactome's BioPAX file (release 98) and `ReactionPMIDS.txt`, with
+the flags BioPAX drops pinned from the content service: 55,539 statements in 12 modules of at most 5,000 (C1's
+layout; full build 87 s, about 3.5 GB per module). **Reactions share: 1,894 of 1,917 (98.8 percent)** stated with a
+paper; 1,788 (93.3 percent) with the reaction's own human papers, the rest from the mouse, rat or other reaction
+Reactome inferred them from; 505 (26.3 percent) stated in full. Losses: residue position 989 reactions, fragment
+range 510, entity without an outside id 387, polymer unit 136, "required" 4. The probe's 100 rebuilt from BioPAX
+agree on participants, stoichiometry, catalysis and papers for all 100; BioPAX writes Reactome polymers as bare
+entities without their unit, which the probe did not list. `docs/g2-reactome-import.md`.
+
+## 2026-12-12 (G3.11: DisMech's own quotes for Parkinson's links)
+
+DisMech cites 61 quotes on 46 of the 69 Parkinson's skeleton links; it offers 2 or more supporting papers on
+only 7. Through the G3.5 checker (`scripts/evidence/dismech_quotes.py`, Haiku 5.5, prompt v2): **57 of 61
+quotes are in their paper word for word** (47 in the abstract, 10 in the full text; 3 not found: 1 abridged
+by DisMech with an ellipsis, 2 table rows written as one line; 1 paper not in Europe PMC), **but only 3 say the link** in their own words.
+33 say it in part: a model agent in place of the step (6-OHDA for dopamine deficiency), a neighbouring target
+(accumulation for aggregation, microglial activation for neuroinflammation), an association, or a hedge.
+**No link reaches the 2-paper bar from DisMech alone**; 3 links are one paper short, and 2 of those
+(M3, M4) already meet the bar from program 12. Of the 59 links without known marks, one paper is saved
+(reactive astrogliosis raises oxidative stress), so the planned search for G3.4 and G3.7 is not reduced.
+DisMech's cited papers remain useful as a starting set for that search. Parkinson's steps share stays at 6 of 38
+(no new link enters the compiled model). Checker cost $0.06 in total ($0.001 a quote, $0.02 a sound quote).
+Output: `data/evidence/parkinsons/dismech/`. No person has checked these marks.
 
 ## 2026-12-12 (G2.14: functions for the cells, with papers)
 

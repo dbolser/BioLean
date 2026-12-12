@@ -1,0 +1,101 @@
+id	name	verdict	lost	n_inputs	n_outputs	stoichiometry	compartments	complexes	sets	modified_residues	catalyst	regulation	ungrounded	n_pmids	pmids
+R-HSA-1031716	Expression of IFNG-stimulated genes	loss	residue position; entity without id	1	15	yes	6	3	18	9		PositiveRegulation	1	7	1508672 7530745 8176225 8483949 8530158 9143706 18362138
+R-HSA-1112602	Tyrosine phosphorylation of STAT1, STAT3 by IL6 receptor	loss	residue position; fragment	2	2	yes	2	9	4	10	GO:0004715	NegativeRegulation	0	1	8662795
+R-HSA-1112666	BLNK (SLP-65) Signalosome hydrolyzes phosphatidyinositol bisphosphate forming diacylglycerol and inositol-1,4,5-trisphosphate	loss	residue position; entity without id	1	2	yes	2	14	6	20	GO:0004629		1	7	1374290 1376928 1599430 1705565 2011584 3500860 12181444
+R-HSA-1222342	Hydroperoxyl enters the bacterium	full		1	1	no	2	0	0	0			0	4	10922044 11970850 15155722 16847086
+R-HSA-1462005	pro-defensin alpha 5 is secreted	full		1	1	no	2	0	0	0			0	1	9169779
+R-HSA-166721	MBL binds to repetitive carbohydrate structures on the surfaces of viruses, bacteria, fungi, and protozoa	loss	entity without id	3	1	yes	2	6	0	0			1	4	10639434 11532276 15199963 15728497
+R-HSA-1678923	TLR folding by chaperones GP96 and CNPY3	full		4	1	yes	2	2	1	0			0	6	8344253 17275357 18509083 19965672 20865800 22223641
+R-HSA-168053	Phosphorylated MAPKs phosphorylate ATF-2	loss	residue position	2	2	yes	1	0	3	16	GO:0004674		0	1	10878576
+R-HSA-168400	iE-DAP elicits a NOD1 response	full		2	1	no	1	1	0	0			0	2	12791997 12796777
+R-HSA-168412	MDP elicits a NOD2 response	full		2	1	no	1	1	0	0			0	2	12514169 12527755
+R-HSA-168921	TRIF:activated TLR3/TLR4 complex recruits RIP1	loss	residue position	2	1	yes	2	6	0	3		NegativeRegulation; NegativeRegulation	0	2	15814722 16115877
+R-HSA-168929	Viral dsRNA:TLR3 recruits TRIF (TICAM1)	loss	entity without id	2	1	yes	2	2	1	0			3	3	12539043 12855817 14517278
+R-HSA-177694	Viral dsRNA:TLR3:TICAM1 complex recruits TRAF6	loss	entity without id	2	1	yes	2	3	1	0			3	3	11057907 19112497 20047764
+R-HSA-198955	TCR complex interacts with peptide antigen-presenting MHC Class I	loss	entity without id	2	1	yes	1	9	3	0			1	3	15136729 15534202 16551255
+R-HSA-199032	MADCAM1-1 binds Integrin alpha4beta7	full		2	1	yes	1	2	0	0			0	2	9700512 11807247
+R-HSA-199169	MHC Class I interacts with CD160	full		2	1	no	1	3	2	0			0	2	16129954 17237375
+R-HSA-199935	MSK1 activates CREB	loss	residue position	2	2	no	1	0	0	5	GO:0004674		0	1	9687510
+R-HSA-202453	Auto-ubiquitination of TRAF6	loss	residue position; entity without id	3	2	yes	2	8	1	3	GO:0004842		1	1	17135271
+R-HSA-202534	Ubiquitination of NEMO by TRAF6	loss	residue position; entity without id	3	2	yes	1	9	1	9	GO:0004842		1	2	17047224 17728323
+R-HSA-2076220	CD19 Signalosome phosphorylates PI(4,5)P2 forming PI(3,4,5)P3	loss	residue position	1	1	no	1	2	0	6	GO:0046934		0	5	1372019 9235916 9382888 11042164 18025150
+R-HSA-2197697	Recruitment of CRKII:DOCK180:ELMO complex to FCGR	loss	residue position; entity without id	2	1	yes	2	14	9	16			1	1	17308335
+R-HSA-2730843	Phosphorylation of LAT by p-SYK	loss	residue position; entity without id	2	2	yes	2	7	5	12	GO:0004713		2	3	10072481 11368773 16938345
+R-HSA-2730870	Phosphorylation of PIP2 to PIP3 by PI3K	loss	residue position	2	2	no	2	6	2	16	GO:0046934		0	2	2833705 12660731
+R-HSA-2855054	Ficolin-2 binds to molecular patterns on the target cell surface	full		3	1	yes	2	6	1	0			0	9	10679061 14707097 15078867 15804047 17215869 17938215 18596036 20032467 20375619
+R-HSA-3249371	TBK1 phosphorylates STAT6 at Ser407	loss	residue position	2	3	yes	2	3	0	3	GO:0004674		0	1	22000020
+R-HSA-3249372	p-S407,Y641-STAT6 is dimerized	loss	residue position	1	1	yes	1	1	0	2			0	1	22000020
+R-HSA-388817	ICOS binds ICOSL/B7-H2	full		2	1	no	1	1	0	0			0	2	15007255 15870016
+R-HSA-388831	Phosphorylation of CD28	loss	residue position	3	2	yes	2	5	3	1	GO:0004713		0	2	8946678 9973466
+R-HSA-389156	CSF1 dimer binds CSF1R or IL34	full		2	1	yes	2	3	1	0			0	6	8355686 18467591 20489731 22483114 24890514 26235028
+R-HSA-430190	p-SLP-76 binds NCK	loss	residue position	2	1	no	1	1	0	3			0	1	9846482
+R-HSA-446877	TRAF6 is K63 poly-ubiquitinated	loss	residue position; entity without id	1	1	yes	1	7	0	6	GO:0004842		1	1	17135271
+R-HSA-448702	Caspase-1 active tetramer formation	loss	fragment	1	1	yes	1	2	0	0			0	1	8044845
+R-HSA-449818	IL13 binds IL13RA2	full		2	1	no	1	1	0	0			0	1	8663118
+R-HSA-508247	Gab2 binds the p85 subunit of Class 1A PI3 kinases	loss	residue position	2	1	yes	2	32	7	12			0	2	9885561 10455108
+R-HSA-5607731	26S proteasome processes p-7S-p100:RELB to form p52:RELB	loss	residue position; fragment	1	2	yes	1	17	1	8	GO:0004175		0	1	14676825
+R-HSA-5607742	K63polyUb-p-3T,1S-TAK1 phosphorylates IKK-beta	loss	residue position; entity without id	2	2	yes	1	7	1	8	GO:0004674		4	5	11325957 11460167 14514672 17047224 20300203
+R-HSA-5607755	p-Y753,Y759-PLCG2 translocates from cytosol to plasma membrane	loss	residue position	1	1	no	2	0	0	4			0	2	8972730 11606584
+R-HSA-5660666	CBP and p300 binds NF-kB complex	loss	residue position	2	1	no	1	2	1	1			0	1	9660950
+R-HSA-5675656	EDA:EDAR binds EDARADD	full		2	1	no	2	2	0	0			0	2	11882293 20222921
+R-HSA-6784324	p-Y-JAK1,p-Y-TYK2 phosphorylate IL10RA	loss	residue position	2	2	yes	2	8	1	4	GO:0004714		0	2	7543512 8910398
+R-HSA-6785821	SOCS5,(SOCS1) bind IL4RA	full		2	1	no	2	5	1	0			0	2	12242343 16451196
+R-HSA-6788974	Hypochlorous acid and nitrite react to nitryl chloride (NO2Cl)	full		3	2	no	1	0	0	0			0	2	8702599 9450756
+R-HSA-6789092	NOX2 generates superoxide anion from oxygen	loss	residue position	2	3	yes	2	4	0	9	GO:0016175		0	2	10029572 11970843
+R-HSA-6793275	CMVPP65 binds NCR3	full		2	1	yes	2	4	0	0			0	3	18055229 21877119 24305946
+R-HSA-6801687	PRTN3 cleaves CAMP(31-170) to generate CAMP(134-170)	loss	fragment	1	1	no	1	0	0	0	GO:0004252		0	1	11389039
+R-HSA-688137	RIP2 is K63 polyubiquitinated	loss	residue position; entity without id	2	1	yes	1	10	2	1	GO:0019787		1	1	18079694
+R-HSA-879909	Activation of STAT5a/b by JAK2	loss	residue position	2	2	yes	2	17	4	3	GO:0004713		0	1	9685210
+R-HSA-8848314	IL36:IL1RL2 binds IL1RAP-1	full		2	1	no	1	3	2	0		NegativeRegulation	0	1	14734551
+R-HSA-8848335	IL37 binds  IL18R1	full		2	1	no	2	1	1	0			0	3	12096920 12809600 18390730
+R-HSA-8862090	PILRA binds PIANP	full		2	1	yes	1	2	1	0			0	3	14970179 21241660 22396535
+R-HSA-8862300	LYZ binds bacterial peptidoglycan	full		2	1	no	2	1	0	0			0	2	13816 19179970
+R-HSA-8948015	hp-IRAK1:3xTRAF6 binds UBE2N:UBE2V1:K63-polyUb	loss	residue position; entity without id	2	1	yes	1	4	0	5			1	1	17135271
+R-HSA-8950314	Expression of CNN2	loss	residue position	1	1	yes	2	1	0	1		PositiveRegulation	0	1	16038020
+R-HSA-8950389	Expression of HSPA9	loss	residue position	1	1	yes	2	1	0	1		NegativeRegulation	0	1	16038020
+R-HSA-8950533	Expression of RALA	loss	residue position	1	1	yes	2	1	0	2		PositiveRegulation	0	1	16038020
+R-HSA-8950733	p-Y701-STAT1:p-Y705-STAT3 translocates to the nucleus	loss	residue position	1	1	no	2	2	0	4			0	2	20519510 25992861
+R-HSA-8983309	IL15:IL15RA:p-Y-IL2RB:p-Y-JAK1:p-Y-IL2RG:p-Y-JAK3 phosphorylates SHC1	full		2	2	no	2	4	0	5	GO:0004714		0	0	
+R-HSA-8983519	IL35 binds IL12RB2:IL12RB2 receptor	full		2	1	yes	2	3	0	0			0	2	12829785 22306691
+R-HSA-8983878	p-STAT4 dissociates from IL12RB2:IL12RB2 receptor	full		1	2	yes	2	3	0	2			0	1	22306691
+R-HSA-8987080	IL26:IL10RB:p-TYK2:IL20RA:p-JAK1 binds STAT1, STAT3	loss	residue position	2	1	no	2	4	1	3			0	1	14764663
+R-HSA-8987179	JAK2, JAK3 are phsophorylated after IL20 stimulus	loss	residue position	2	2	yes	2	5	2	3	GO:0004714		0	2	17878297 22962576
+R-HSA-8987236	STAT3 dissociates from the IL22 receptor complex	loss	residue position	1	2	no	2	5	0	5			0	2	7512451 15919823
+R-HSA-9008052	IL1F10(?-152) binds IL1RAPL1	full		2	1	no	2	1	0	0			0	1	26892022
+R-HSA-9012556	CASP1 active tetramer complex cleaves IL-37	loss	fragment	1	1	yes	1	4	0	0	GO:0004197		0	4	11145836 12096920 18390730 24481253
+R-HSA-9014343	Nemo subunit of IKK complex binds polyubiquinated RIP1	loss	residue position; entity without id	2	1	yes	2	5	1	1			3	2	16547522 16603398
+R-HSA-909552	Phosphorylation of STAT1 at Ser727	loss	residue position	2	2	yes	2	10	3	10	GO:0004699		0	2	11972023 15322115
+R-HSA-909730	Phosphorylation of INFAR1 by TYK2	loss	residue position	2	2	yes	2	6	2	5	GO:0004713		0	2	7526154 8605876
+R-HSA-912527	SHC1 mediates cytokine-induced phosphorylation of GAB2	loss	residue position	2	2	yes	2	30	5	12			0	2	10982827 11340297
+R-HSA-913370	Interleukin-5:Interleukin-5 receptor alpha binds IL3RB:JAK2	full		2	1	yes	1	4	0	0			0	2	1833065 2065657
+R-HSA-913371	GM-CSF receptor alpha:GM-CSF binds Bc	full		2	1	no	1	3	0	0			0	3	1702217 1833064 18692472
+R-HSA-914022	SHP2 can recruit GRB2	full		2	1	no	1	1	0	0			0	0	
+R-HSA-937059	Phosphorylation of IRAK2 bound to the activated IRAK4:MyD88 oligomer:TIRAP:activated TLR complex	loss	residue position	2	2	yes	2	22	6	18	GO:0004674		0	1	18438411
+R-HSA-9606622	GAB2 in Active FLT3:GRB2:GAB2 is phosphorylated	loss	residue position	2	2	yes	2	5	0	7			0	3	11027663 19438505 23168613
+R-HSA-9606624	Active FLT3:GRB2 binds GAB2	loss	residue position	2	1	yes	2	4	0	6			0	3	11027663 19438505 23168613
+R-HSA-9674816	p-Y546,Y584-PTPN11 (in CSF3 dimer:2xp-4Y-CSF3R:LYN:p-Y-JAK1:p-JAK2:p-SYK:p-HCK:p-TYK2:SHC:GRB2:PTPN11) dephosphorylates KRAS	loss	residue position	1	2	yes	2	6	0	20	GO:0004725		0	1	30644389
+R-HSA-9691276	VACV C9L interacts with IFITs, CUL1, SKP1	full		4	1	no	1	1	1	0			0	1	31644906
+R-HSA-9695828	FLT3 binds type I TKI	loss	entity without id	2	1	yes	2	3	1	0			9	3	28576946 28851395 29964125
+R-HSA-9699574	FOXO3-dependent BCL2L11 gene expression	full		1	1	no	2	0	0	0		PositiveRegulation	0	4	14981546 16266983 19064725 29309929
+R-HSA-9732738	JAK1-mediated phosphorylation of RAF1	loss	residue position	2	2	yes	2	7	0	4	GO:0004713		0	1	9446616
+R-HSA-9733323	Src family kinases phosphorylate CBL in CSF1 dimer:p-Y561-CSF1R dimer:CBL	loss	residue position	2	2	yes	2	7	2	2	GO:0004713		0	0	
+R-HSA-9733330	CSF1 dimer,IL34 dimer:p-Y561-CSF1R dimer:SFK binds GRB2:SOS1	loss	residue position	2	1	yes	2	7	2	1			0	0	
+R-HSA-9734547	JAK2-activated MAPKs phosphorylate YBX1	loss	residue position	2	2	yes	1	7	1	8	GO:0004674	PositiveRegulation	0	0	
+R-HSA-975125	Multiple IRAK1 autophosphorylation steps within the complex pIRAK4:MyD88:activated TLR7/8 or 9	loss	residue position; entity without id	2	2	yes	2	11	5	10	GO:0004674		5	1	14625308
+R-HSA-975853	Multiple IRAK1 autophosphorylation within the complex p-IRAK4:oligo MyD88:activated TLR	loss	residue position; entity without id	2	2	yes	2	8	1	10	GO:0004674		1	1	14625308
+R-HSA-975878	First phosphorylation of IRAK1 by IRAK4 bound to MyD88:activated TLR	loss	residue position; entity without id	2	2	yes	2	8	1	4	GO:0004674		1	2	11960013 14625308
+R-HSA-976991	Prolactin receptor ligands bind the prolactin receptor	loss	residue position	2	1	yes	2	9	2	1		NegativeRegulation	0	1	16546209
+R-HSA-983144	Transport of Antigen peptide in to ER	full		3	3	yes	2	1	0	0	GO:0015433		0	4	8342042 10600378 12645939 19261456
+R-HSA-983158	Trimming of peptides in ER	full		1	2	no	1	0	1	0	GO:0004175		0	3	12436109 12436110 17088086
+R-HSA-9860264	TASL is phosphorylated	loss	residue position	2	2	no	2	2	0	1			0	1	32433612
+R-HSA-990526	Recruitment of ITCH and K48 ubiquitination of MAVS	loss	residue position; entity without id	3	1	yes	2	6	4	5	GO:0061630		6	1	19881509
+R-HSA-9929486	SPOP-mediated degradation of CD274 by 26S Proteosome	loss	fragment	1	2	yes	1	19	1	0	GO:0004175		0	2	29160310 36198437
+R-HSA-9931298	Ubiquitination of CD274 by ERAD complex	loss	residue position; fragment	2	1	yes	1	6	4	1	GO:0061630		0	1	30118680
+R-HSA-9943350	APEX2 excises 10-12 nucleotides of single-stranded DNA from nicked double-stranded DNA	loss	residue position; fragment; entity without id	1	1	yes	1	5	2	1	GO:0008296		2	3	11152564 11866537 16687656
+R-HSA-9947861	CASP4 autocatalysis on LPS micelles	loss	fragment	1	3	yes	2	5	1	0	GO:0004197	NegativeRegulation	0	3	29177860 32109412 37558421
+R-HSA-9957021	C3 binds C3 inhibitors	loss	residue position; fragment; entity without id	2	1	no	1	2	1	1			3	2	34147650 36127336
+R-HSA-9957423	C5AR1 binds C5AR1 antagonist	loss	entity without id	2	1	no	2	1	1	0			2	2	27768695 34984461
+R-HSA-9960522	CASP5 cleaves IL1B at D27	loss	fragment	1	1	yes	1	2	0	0	GO:0004197		0	1	38103201
+R-HSA-9962876	IFIT2 binds AU-rich mRNA	full		2	1	no	1	1	1	0			0	2	22825553 32839537
+R-HSA-9968306	MSH2:MSH6:ATP bound to U:G mismatch binds MLH1:PMS2	loss	entity without id	2	1	yes	1	4	0	0			1	4	9469823 11441019 11809883 31507588
+R-HSA-9992169	FCGR3A (FcγRIIIa, CD16A) signalling induces VAV1 tyrosine phosphorylation downstream of rituximab-engaged FCGR3A	loss	residue position; entity without id	1	1	yes	1	7	1	16		PositiveRegulation	1	1	8809042
