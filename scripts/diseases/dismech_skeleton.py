@@ -430,7 +430,7 @@ def main() -> None:
     if args.file:
         slug = args.slug or snake(args.file.stem)
         sk = convert(yaml.safe_load(args.file.read_text(encoding="utf-8")), slug, args.file.name)
-        out = args.out or LEAN_DIR / f"{module_name(slug)}.lean"
+        out = (args.out or LEAN_DIR / f"{module_name(slug)}.lean").resolve()  # compiles() runs in REPO_ROOT
         out.write_text(render(sk, "local file"), encoding="utf-8")
         print(f"{out}: {sk.stats()}")
         if args.compile:
