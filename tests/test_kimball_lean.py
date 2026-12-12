@@ -80,3 +80,20 @@ def test_structured_records_keep_the_bulk_record() -> None:
     for p in sorted(kl.OUT.glob("unit-*.json")):
         for r in json.loads(p.read_text(encoding="utf-8")):
             assert r["bin"] in kl.BINS and r["source"] and r["licence"] == "CC BY 3.0"
+
+
+def test_statements_the_read_back_check_marks_unsound_are_dropped() -> None:
+    keep, why = kl.screen([rec()], TERMS, unsound={"kimball-1.1-s53-1": "agent changed"})
+    assert not keep and why == {"read-back check: not implied by the sentence": 1}
+
+
+def test_every_compiled_statement_has_a_fresh_sound_check() -> None:
+    sys.path.insert(0, str(ROOT / "scripts/coverage"))
+    import readback as rb
+
+    src = {r["id"]: r for recs in kl.structured().values() for r in recs}
+    checked = kl.load_check()
+    for i, s in rb.statements().items():
+        if i.startswith("kimball-"):
+            assert checked[i]["verdict"] == "sound", i
+            assert checked[i]["input_sha256"] == kl.check_sha(kl.check_input(src[i]["source"], rb.readback(i))), i

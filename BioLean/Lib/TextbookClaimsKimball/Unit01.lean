@@ -8,12 +8,6 @@ namespace BioLean.Textbook.Kimball.Unit01
 open BioLean BioLean.Textbook.R2 BioLean.Textbook.R3 BioLean.Textbook.Kimball
 
 -- statements
-/-- Living cells take up certain elements that are scarce in the nonliving world and concentrate them within the cell. [weakening; not expressed: quantity] -/
-def kimball_1_2_s6_5 : Statement where
-  id := "kimball-1.2-s6-5"
-  text := "Living cells take up certain elements that are scarce in the nonliving world and concentrate them within the cell. [weakening; not expressed: quantity]"
-  claim := .effect e_CL_0000000 .pos (.amount e_CHEBI_33250)
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 1.2: uses only a fraction of the elements available to it but, as the table shows, the relative proportions of those it does acquire from its surroundings are quite different from the proportions in" }]
 /-- Some sea animals accumulate vanadium and iodine within their cells. [weakening; not expressed: compound_sentence] -/
 def kimball_1_2_s7_1 : Statement where
   id := "kimball-1.2-s7-1"

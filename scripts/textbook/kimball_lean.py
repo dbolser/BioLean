@@ -19,6 +19,10 @@ subject, sign or target. Four steps make them Lean, as OpenStax rounds 2 and 3 d
    Ids in `data/textbook/kimball/lean/skip.tsv` (Lean rejected them, or review found the statement says more than the
    claim) are left out. Counts of every claim dropped,
    and why, are printed.
+4. `check`: a second model (Opus) reads each compiled statement's English read-back (`scripts/coverage/readback.py`,
+   what G1's judge sees) beside its source sentence and says whether the sentence implies it. Statements marked
+   unsound (an agent, co-agent or condition dropped, a term that means something else, a wrong direction) are left
+   out at the next `emit`. Saved in `data/textbook/kimball/lean/check.tsv` with a hash of what the checker read.
 
 A `now` claim that states a signed effect must become `effect` or `mediatedBy` with a sign; the model may make it a
 relation (`rel`) only when the sentence states no direction, and the counts report both.
@@ -28,6 +32,7 @@ Usage:
     uv run python scripts/textbook/kimball_lean.py structure --model sonnet [--units 08 11] [--jobs 6]
     uv run python scripts/textbook/kimball_lean.py terms
     uv run python scripts/textbook/kimball_lean.py emit
+    uv run python scripts/textbook/kimball_lean.py check --model opus && uv run python scripts/textbook/kimball_lean.py emit
 """
 from __future__ import annotations
 
@@ -52,6 +57,10 @@ OUT = ROOT / "data/textbook/kimball/lean"
 TERMS_TSV = OUT / "terms.tsv"
 CANDIDATES_JSON = OUT / "candidates.json"
 SKIP_TSV = OUT / "skip.tsv"
+CHECK_TSV = OUT / "check.tsv"
+CHECK_COLUMNS = ["id", "input_sha256", "verdict", "reason", "model"]
+CHECK_VERSION = "kimball-check-v1"
+CHECK_BATCH = 15
 LEAN_DIR = ROOT / "BioLean/Lib/TextbookClaimsKimball"
 R2_ENTITIES = ROOT / "BioLean/Lib/TextbookClaimsR2/Entities.lean"
 R3_ENTITIES = ROOT / "BioLean/Lib/TextbookClaimsR3/Entities.lean"
@@ -370,7 +379,7 @@ def prior_entities() -> dict[str, str]:
     return {m.group(2): m.group(1) for p in (R2_ENTITIES, R3_ENTITIES) for m in pat.finditer(p.read_text(encoding="utf-8"))}
 
 
-def screen(recs: list[dict], terms: dict[str, dict]) -> tuple[list[dict], collections.Counter]:
+def screen(recs: list[dict], terms: dict[str, dict], unsound: dict[str, str] | None = None) -> tuple[list[dict], collections.Counter]:
     """The records whose statement may be emitted (each with entity labels from the ontology), and why the
     others are dropped. A dropped `now` claim with a signed-effect bin is counted under its own reason too."""
     keep, why = [], collections.Counter()
@@ -389,9 +398,93 @@ def screen(recs: list[dict], terms: dict[str, dict]) -> tuple[list[dict], collec
         if probs:
             why[f"CURIE dropped: {sorted(set(probs.values()))[0]}"] += 1
             continue
+        if (unsound or {}).get(r["id"]):
+            why["read-back check: not implied by the sentence"] += 1
+            continue
         ents = [{"text": terms[c]["label"], "curie": c} for c in used_terms(r)]
         keep.append({**r, "entities": ents})
     return keep, why
+
+
+# ---------------------------------------------------------------- step 4: check
+
+CHECK_PROMPT = """\
+You check formal statements made from biology textbook sentences. Each statement is shown as a mechanical \
+English read-back of a formal claim built from ontology terms (labels can be technical; "hydron" is H+). Class-level \
+claims read as "every X ...", and "in some cases" or "in most cases" limits them.
+
+For each, say "sound" if the sentence (with ordinary background knowledge of what its words mean) implies the \
+statement: it may say less than the sentence, never more or something else. Say "unsound" if the statement:
+- names a different agent, or one of several joint agents or reactants that act only together;
+- drops a condition the effect needs (an engineered or mutant organism, an experiment, a treatment, sunlight, a disease);
+- uses a term that means something else (a process that determines a quantity is not the quantity; a gene is not its \
+mutation; a taxon is not its mutant variety);
+- has the wrong direction, or turns "some" into "every" where the sentence does not support "every";
+- is false as written.
+Give a reason of one short sentence."""
+
+CHECK_SCHEMA = {
+    "type": "object",
+    "properties": {"verdicts": {"type": "array", "items": {"type": "object", "properties": {
+        "n": {"type": "integer"}, "verdict": {"type": "string", "enum": ["sound", "unsound"]},
+        "reason": {"type": "string"}}, "required": ["n", "verdict", "reason"]}}},
+    "required": ["verdicts"],
+}  # fmt: skip
+
+
+def check_input(sentence: str, readback: str) -> str:
+    return f"Sentence: {sentence}\nStatement: {readback}"
+
+
+def check_sha(text: str) -> str:
+    import hashlib
+
+    return hashlib.sha256(f"{CHECK_VERSION}\n{text}".encode()).hexdigest()
+
+
+def load_check() -> dict[str, dict]:
+    if not CHECK_TSV.exists():
+        return {}
+    with CHECK_TSV.open(encoding="utf-8") as f:
+        return {r["id"]: r for r in csv.DictReader(f, delimiter="\t")}
+
+
+def unsound_ids() -> dict[str, str]:
+    return {i: r["reason"] for i, r in load_check().items() if r["verdict"] == "unsound"}
+
+
+def cmd_check(args: argparse.Namespace) -> None:
+    sys.path.insert(0, str(ROOT / "scripts/coverage"))
+    import readback as rb
+
+    src = {r["id"]: r for recs in structured().values() for r in recs}
+    st = rb.statements()
+    ids = sorted(i for i in st if i.startswith("kimball-") and st[i].compiled)
+    inputs = {i: check_input(src[i]["source"], rb.readback(i)) for i in ids}
+    saved = load_check()
+    todo = [i for i in ids if saved.get(i, {}).get("input_sha256") != check_sha(inputs[i])]
+    print(f"{len(ids)} statements; {len(ids) - len(todo)} checked; {len(todo)} to check with {args.model}", flush=True)
+    cost = 0.0
+
+    def one(batch: list[str]) -> tuple[list[str], dict, float, str]:
+        prompt = "\n\n".join(f"{n}. {inputs[i]}" for n, i in enumerate(batch, 1))
+        so, c, resolved = kimball_claims.call(args.model, CHECK_PROMPT, prompt, CHECK_SCHEMA)
+        return batch, {v["n"]: v for v in so["verdicts"]}, c, resolved
+
+    with ThreadPoolExecutor(max_workers=args.jobs) as pool:
+        for batch, by_n, c, resolved in pool.map(one, [todo[i : i + CHECK_BATCH] for i in range(0, len(todo), CHECK_BATCH)]):
+            cost += c
+            for n, i in enumerate(batch, 1):
+                if v := by_n.get(n):
+                    saved[i] = {"id": i, "input_sha256": check_sha(inputs[i]), "verdict": v["verdict"],
+                                "reason": " ".join(v["reason"].split()), "model": resolved}  # fmt: skip
+    with CHECK_TSV.open("w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, CHECK_COLUMNS, delimiter="\t", lineterminator="\n")
+        w.writeheader()
+        for i in sorted(saved):
+            w.writerow(saved[i])
+    now = [saved[i] for i in ids if i in saved]
+    print(f"cost ${cost:.2f}; {sum(r['verdict'] == 'unsound' for r in now)} of {len(now)} unsound; rerun emit to drop them")
 
 
 def cmd_emit(args: argparse.Namespace) -> None:
@@ -407,7 +500,7 @@ def cmd_emit(args: argparse.Namespace) -> None:
     drops = collections.Counter()
     by_bin = collections.Counter()
     for unit, recs in data.items():
-        keep, why = screen(recs, terms)
+        keep, why = screen(recs, terms, unsound_ids())
         drops.update(why)
         for r in recs:
             by_bin[(r["bin"], (r.get("m3") or {}).get("ctor"))] += 1
@@ -487,6 +580,10 @@ def main(argv: list[str] | None = None) -> None:
     t.set_defaults(func=cmd_terms)
     e = sub.add_parser("emit", help="write the Lean modules")
     e.set_defaults(func=cmd_emit)
+    k = sub.add_parser("check", help="second model: is each compiled read-back implied by its sentence")
+    k.add_argument("--model", required=True)
+    k.add_argument("--jobs", type=int, default=6)
+    k.set_defaults(func=cmd_check)
     args = p.parse_args(argv)
     args.func(args)
 

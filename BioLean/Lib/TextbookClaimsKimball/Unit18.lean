@@ -14,12 +14,6 @@ def kimball_18_1_s92_1 : Statement where
   text := "Birds prey on the peppered moth by plucking it from its resting place by day. [weakening; not expressed: other]"
   claim := .rel ⟨.ro, 2434, false⟩ e_NCBITaxon_8782 e_NCBITaxon_82595
   evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 18.1: The moth is preyed upon by birds that pluck it from its resting place by day." }]
-/-- Prx1 is essential for forelimb growth in mammals [weakening; not expressed: necessity] -/
-def kimball_18_3_s29_2 : Statement where
-  id := "kimball-18.3-s29-2"
-  text := "Prx1 is essential for forelimb growth in mammals [weakening; not expressed: necessity]"
-  claim := .effect (e_PR_P63013_1.inCtx { taxon := e_NCBITaxon_40674 }) .pos (.site e_UBERON_0002102)
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 18.3: Prx1 encodes a transcription factor that is essential for forelimb growth in mammals." }]
 /-- Trisomy 21 produces Down syndrome in humans -/
 def kimball_18_3_s53_2 : Statement where
   id := "kimball-18.3-s53-2"

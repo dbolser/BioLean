@@ -26,12 +26,6 @@ def kimball_5_13_s10_3 : Statement where
   text := "Deamination converts C to U. [weakening; not expressed: other]"
   claim := .rel ⟨.ro, 1000, false⟩ e_CHEBI_17568 e_CHEBI_16040
   evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 5.13: One of the most frequent is the loss of an amino group (\"deamination\") - resulting, for example, in a C being converted to a U." }]
-/-- Uracil is incorporated into DNA instead of thymine. [weakening; not expressed: other] -/
-def kimball_5_13_s12_1 : Statement where
-  id := "kimball-5.13-s12-1"
-  text := "Uracil is incorporated into DNA instead of thymine. [weakening; not expressed: other]"
-  claim := .rel ⟨.bfo, 51, false⟩ e_CHEBI_16991 e_CHEBI_17568
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 5.13: Common example: incorporation of the pyrimidine U (normally found only in RNA) instead of T." }]
 /-- TFIIH unwinds DNA in NER. [weakening; not expressed: other] -/
 def kimball_5_13_s38_1 : Statement where
   id := "kimball-5.13-s38-1"

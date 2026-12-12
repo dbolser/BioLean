@@ -68,12 +68,6 @@ def kimball_16_2D_s47_3 : Statement where
   text := "Stomagen induces stomata formation in the epidermis above mesophyll cells."
   claim := .effect (e_PR_Q9SV72.inCtx { taxon := e_NCBITaxon_3701 }) .pos (.process e_GO_0010374)
   evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 16.2D: *One signal that increases stomatal density in 2-day-old Arabidopsis seedlings (a different experimental setup than the one above) is a 45-amino acid peptide called stomagen that is released " }]
-/-- Higher temperature increases the amount of O2 dissolved in the cytosol. -/
-def kimball_16_2E_s6_6 : Statement where
-  id := "kimball-16.2E-s6-6"
-  text := "Higher temperature increases the amount of O2 dissolved in the cytosol."
-  claim := .effect e_PATO_0000146 .pos (.amount (e_CHEBI_15379.inCtx { component := e_GO_0005829 }))
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 16.2E: As its name suggests, RUBISCO catalyzes two different reactions: adding CO2 to ribulose bisphosphate — the carboxylase activity; adding O2 to ribulose bisphosphate — the oxygenase activity Wh" }]
 /-- Auxin stimulates the ovary wall to develop into the fruit. -/
 def kimball_16_3D_s62_2 : Statement where
   id := "kimball-16.3D-s62-2"

@@ -38,12 +38,6 @@ def kimball_17_2F_s10_2 : Statement where
   text := "Methylene chloride increases cancer incidence in mice when fed to them."
   claim := .effect (e_CHEBI_15767.inCtx { taxon := e_NCBITaxon_10090 }) .pos (.disease e_MONDO_0004992)
   evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 17.2F: that laboratory animals respond the same as humans when fed these chemicals (they may not; when methylene chloride, a THM, is fed to mice, it increases their incidence of cancer, but it is no" }]
-/-- In bright sunlight, nitrogen oxides, hydrocarbons and oxygen interact chemically to produce ozone. [weakening; not expressed: compound_sentence] -/
-def kimball_17_2G_s19_1 : Statement where
-  id := "kimball-17.2G-s19-1"
-  text := "In bright sunlight, nitrogen oxides, hydrocarbons and oxygen interact chemically to produce ozone. [weakening; not expressed: compound_sentence]"
-  claim := .rel ⟨.ro, 3000, false⟩ e_CHEBI_35196 e_CHEBI_25812
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 17.2G: In bright sunlight nitrogen oxides, hydrocarbons and oxygen interact chemically to produce powerful oxidants like ozone (O3) and peroxyacetyl nitrate (PAN)." }]
 /-- Reduced maternal care increases mortality of rat newborns. -/
 def kimball_17_3B_s79_1 : Statement where
   id := "kimball-17.3B-s79-1"
@@ -56,12 +50,6 @@ def kimball_17_3B_s79_2 : Statement where
   text := "Cannibalism increases mortality of rat newborns."
   claim := .effect (e_MP_0001385.inCtx { taxon := e_NCBITaxon_10116 }) .pos (.phenotype e_HP_0040006)
   evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 17.3B: Reduced maternal care and even cannibalism take a heavy toll of the newborn." }]
-/-- The mycoplasma reduces house finch lifespan. -/
-def kimball_17_3B_s108_4 : Statement where
-  id := "kimball-17.3B-s108-4"
-  text := "The mycoplasma reduces house finch lifespan."
-  claim := .effect (e_NCBITaxon_2093.inCtx { taxon := e_NCBITaxon_30427 }) .neg (.process e_GO_0008340)
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 17.3B: The house finch, Carpodacus mexicanus, — native to western North America — is a recent immigrant to the eastern United States where it is parasitized by a mycoplasma that reduces the lifespan" }]
 /-- The mycoplasma reduces house finch fecundity. -/
 def kimball_17_3B_s108_5 : Statement where
   id := "kimball-17.3B-s108-5"

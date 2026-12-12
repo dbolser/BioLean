@@ -8,12 +8,6 @@ namespace BioLean.Textbook.Kimball.Unit02
 open BioLean BioLean.Textbook.R2 BioLean.Textbook.R3 BioLean.Textbook.Kimball
 
 -- statements
-/-- Some studies suggest that omega-3 fatty acids help protect against cardiovascular disease. [weakening; not expressed: other] -/
-def kimball_2_3_s27_1 : Statement where
-  id := "kimball-2.3-s27-1"
-  text := "Some studies suggest that omega-3 fatty acids help protect against cardiovascular disease. [weakening; not expressed: other]"
-  claim := .effect e_CHEBI_25681 .neg (.disease e_MONDO_0004995)
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 2.3: Some studies have suggested that omega-3 fatty acids help protect against cardiovascular disease." }]
 /-- High LDL cholesterol increases the development of atherosclerosis. -/
 def kimball_2_5_s18_1 : Statement where
   id := "kimball-2.5-s18-1"

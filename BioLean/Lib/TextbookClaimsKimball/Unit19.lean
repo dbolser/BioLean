@@ -134,12 +134,6 @@ def kimball_19_2A_s114_1 : Statement where
   text := "Vibrio cholerae causes cholera"
   claim := .rel ⟨.ro, 3302, false⟩ e_NCBITaxon_666 e_MONDO_0015766
   evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 19.2A: Causes cholera, one of the most devastating of the intestinal diseases." }]
-/-- The V. cholerae toxin causes loss of salts [weakening; not expressed: ungrounded_entity] -/
-def kimball_19_2A_s115_3 : Statement where
-  id := "kimball-19.2A-s115-3"
-  text := "The V. cholerae toxin causes loss of salts [weakening; not expressed: ungrounded_entity]"
-  claim := .effect e_NCBITaxon_666 .neg (.amount e_CHEBI_24866)
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 19.2A: The bacteria liberate a toxin that causes massive diarrhea (10–15 liters per day) and loss of salts." }]
 /-- Yersinia pestis causes bubonic plague -/
 def kimball_19_2A_s119_1 : Statement where
   id := "kimball-19.2A-s119-1"
