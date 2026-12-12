@@ -250,7 +250,7 @@ Days 6 to 10:
   catabolism, which is not below step 2. Add a "dopamine metabolic process" link to the step, or a rule for
   enzymes that remove the step's molecule. (3) Multiple sclerosis joins 4 of 31: check its step processes against
   S1P receptor, integrin and CD52 annotations.
-- **G3.8c Genes and treatments for the other large diseases** (bulk; RA done first, PR see Done). Next: type 2
+- **G3.8c Genes and treatments for the other large diseases** (bulk; RA done first, PR 89). Next: type 2
   diabetes (48 drugs, 23 with a G3.12 step), asthma (43, 21), colorectal cancer (17, 9), Alzheimer's (12, 7). The G3.8
   design and scripts take any disease: `chembl_mechanisms.py <slug>`, a `<slug>_join_links.json`, `render_joins.py`;
   drug entities need only their `CHEMBL.COMPOUND` id (G3.8c). Pick the step from the ChEMBL target, using G3.12's
@@ -483,7 +483,7 @@ Any time:
 
 ## Done (last 7 days)
 
-- 2026-12-12 pull request PRNUM (G3.8c, Opus 5.5): rheumatoid arthritis genes and treatments. **Treatments 0 to 30 of 55
+- 2026-12-12 pull request 89 (G3.8c, Opus 5.5): rheumatoid arthritis genes and treatments. **Treatments 0 to 30 of 55
   (54.5 percent), genes 0 to 7 of 72 (9.7 percent); RA's lowest share 0 to 6.7 percent (now symptoms, 3 of 45); steps
   stay 3 of 16.** Rule 4: ChEMBL gives drug to target for 50 of 55 (5 label rows have no RA mechanism), DisMech gene to
   step for 9 checklist genes; no source gives quotes. 62 links searched by Haiku subagents (extraction 2 calls a batch);
