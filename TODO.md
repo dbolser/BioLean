@@ -78,7 +78,7 @@ Days 1 to 3:
   C8 measured one `lean` at 20.8 GB (`Attack2.Neurogenesis`); a standard GitHub runner has 16 GB, so
   this needs C11 first or a larger runner. With C8's cache a local full build of an unchanged tree
   takes seconds, so CI is for catching unbuilt merges like the one C9 found, not for speed.
-- **G2.13 Functions for the cells, with papers** (code, small; from G2.12). The cells share is 52 of 576,
+- **G2.14 Functions for the cells, with papers** (code, small; from G2.12). The cells share is 52 of 576,
   and functions are the limit: 271 of the 358 cells whose CL definition cites a paper have no `capable_of`.
   Rule 4 options: GO annotations whose extension says `occurs_in` a CL cell (G2.3 kept 139 such statements;
   all human GAF lines, not only immune ones, may give more), then CL's left-out `participates_in` axioms
