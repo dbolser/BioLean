@@ -2,3 +2,6 @@ link	pmid	reason	by
 CL_0002467-isa	22039302	names CD11b+ Gr1-high cells but does not say they are myeloid suppressor cells	Opus 5.5 (G2.16b orchestrator, spot check of the 38)
 CL_0000583-isa	43086401	about fetal-derived alveolar macrophages, a narrower population than alveolar macrophages	Codex review on PR 84
 CL_0000927-function	40387952	says CD4+ NKT cells, the whole NKT population, not type I (invariant) NKT cells	CodeRabbit review on PR 84
+CL_0000738-isa	42642614	"mobile leukocytes of shared hematopoietic lineages" is a qualifier in a sentence on homology across species, not a statement that leukocytes are hematopoietic cells	Opus 5.5 (G2.16d review subagent)
+CL_0001201-isa	42653236	says B cells are identified by CD19 (the marker as a gate), not that CD19-positive B cells are a kind of B cell	Opus 5.5 (G2.16d review subagent)
+CL_0000815-isa	15032588	about CD25+CD4+ regulatory T cells (CL:0000792), a subset, not regulatory T cells in general	Codex review on PR 95

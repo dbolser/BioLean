@@ -1,0 +1,39 @@
+id	link	pmid	quote	stance
+CL_0000041-isa-01	CL_0000041-isa	34009400	At the granular formation checkpoint, PreEos express markers Epx, Mbp (Prg2), Ikzf3, and Xbp1 and further undergo full granular maturation to become mature red-staining eosinophils (Eos) with a Siglec-F(+)Ccr3(+)Ly6G(-) phenotype (80, 81).	support
+CL_0000236-isa-06	CL_0000236-isa	42875430	Humoral immunity, a fundamental branch of adaptive immunity, relies on B lymphocytes and the antibodies they produce to eliminate extracellular pathogens and neutralize toxins.	support
+CL_0000442-isa-05	CL_0000442-isa	42292403	FDCs are mesenchymal-derived dendritic cells located in B-cell follicles.	support
+CL_0000576-isa-03	CL_0000576-isa	42781718	Macrophages are the other crucial component of the mononuclear phagocyte system alongside monocytes.	support
+CL_0000576-isa-09	CL_0000576-isa	42052880	Monocytes are myeloid lineage haematopoietic cells integral to the mononuclear phagocyte system,13,14 serving critical roles in innate immunity, inflammation and tissue homeostasis.	support
+CL_0000738-isa-01	CL_0000738-isa	42642614	In terms of comparative developmental biology, the mobile leukocytes of shared hematopoietic lineages in the spleen, lymph nodes, and mucosal lymphoid tissues perform similar functions during antigen recognition and intercellular communication, indicating them as largely homologous.	support
+CL_0000775-isa-01	CL_0000775-isa	42186818	Human granulocytes are classified into neutrophils, eosinophils, and basophils.	support
+CL_0000775-isa-02	CL_0000775-isa	42306773	To date, neutrophils represent the granulocyte population most thoroughly investigated in single-cell transcriptomic studies overall.	support
+CL_0000775-isa-07	CL_0000775-isa	42770406	These showed that the BALF samples from children with RSV infections were packed with neutrophils (Figure 3). This cell is of myeloid lineage and a member of the polymorphonuclear granulocyte cells.	support
+CL_0000789-isa-01	CL_0000789-isa	40370457	T lymphocytes are divided into two groups based on the composition of their TCR dipeptide chains: αβ T cells and γδ T cells.	support
+CL_0000789-isa-02	CL_0000789-isa	31293961	With respect to T cell populations, both humans and swine possess two distinct lineages of T cells based on the alphabeta or gammadelta T cell receptor (16).	support
+CL_0000789-isa-03	CL_0000789-isa	41144034	There are two classes of T-cells depending on the structure of the T-cell receptor (TCR), alpha-beta T-cells (αβ T-cells) and gamma delta T-cells (γδ T-cells) [1].	support
+CL_0000789-isa-04	CL_0000789-isa	38213330	The majority of human T cells are of the alpha/beta phenotype, expressing alpha and beta subunits (9, 10).	support
+CL_0000789-isa-05	CL_0000789-isa	17389056	Porcine T cells are divided into two lineages, based on their possession of the alphabeta or gammadelta T-cell receptor.	support
+CL_0000789-isa-06	CL_0000789-isa	38251046	According to the TCRs expressed on their membrane, T cells can be divided into alpha-beta or gamma-delta T cells that play different functions [28,29,30].	support
+CL_0000789-isa-10	CL_0000789-isa	17291276	Two main lineages of T cells develop in the thymus: those that express the alphabeta T-cell receptor (TCR) and those that express the gammadelta TCR.	support
+CL_0000789-isa-15	CL_0000789-isa	39348473	The classification of human peripheral blood T cells is based on the T cell receptor, resulting in two distinct subsets: αβT cells and γδT cells.	support
+CL_0000794-isa-07	CL_0000794-isa	42953139	This effector function is primarily carried out by cytotoxic T lymphocytes (CTL), which are CD8 T cells that express high levels of GZMB, perforin, and granulysin (Figure 2).	support
+CL_0000794-isa-24	CL_0000794-isa	42261593	β5t-containing thymoproteasomes are essential for the thymic generation of CD8-lineage cytotoxic T cells.	support
+CL_0000815-isa-01	CL_0000815-isa	40215774	Regulatory T cells (Tregs) are a specialized subset of suppressive T cells that are essential for maintaining self-tolerance, regulating effector T cells, managing microbial infections, preventing tumors, allergies, and autoimmune disorders, and facilitating allograft transplantation.	support
+CL_0000815-isa-10	CL_0000815-isa	15032588	The majority, if not all, of such CD25+CD4+ regulatory T cells are produced by the normal thymus as a functionally distinct and mature subpopulation of T cells.	support
+CL_0000817-isa-03	CL_0000817-isa	38732101	CD19 is expressed from the pre-B1 stage onwards, whereas CD22 is expressed already in the pro-B cell [40].	support
+CL_0000817-isa-05	CL_0000817-isa	33324003	Unlike CD20, CD19 is expressed on bone marrow-resident pro-B cells and pre-B cells as well as some PBs and PCs105 (although the most mature PCs, the LLPCs, many of which reside in the gut, are CD19− (ref.106)).	support
+CL_0000896-isa-03	CL_0000896-isa	41659858	Patient and control CD4+ cells reached similarly high levels of CD69 surface expression within 24 h of stimulation.	support
+CL_0000927-isa-03	CL_0000927-isa	12962019	Our laboratory has recently showed that NK cells as well as CD4+ NKT cells are biased for secreting type 2 cytokines in the remission phase of MS.	support
+CL_0000927-isa-11	CL_0000927-isa	34594157	In particular, CD4−CD8− NKT cells produce high levels of IFN-γ and express surface markers of the NK lineage, while CD4+ NKT cells produce high levels of IL-4 and IL-13, in a similar way to NK1 and NK2 cell subsets, respectively [26].	support
+CL_0001201-isa-01	CL_0001201-isa	42649991	B cell aplasia (BCA), the sustained depletion of circulating CD19-positive B cells, is the defining on-target, off-tumor consequence of anti-CD19 chimeric antigen receptor (CAR) T cell therapy.	support
+CL_0001201-isa-02	CL_0001201-isa	23546520	Long-term eradication of normal CD19(+) B cells from patients receiving infusions of anti-CD19 CAR T cells demonstrates the potent antigen-specific activity of these T cells.	support
+CL_0001201-isa-03	CL_0001201-isa	23210908	CD19 is one of the most reliable surface biomarker for B cells.	support
+CL_0001201-isa-04	CL_0001201-isa	42812715	At these sites, the anti-CD19 scFv on CAR T cells recognizes CD19+ B cells and forms an immunological synapse.	support
+CL_0001201-isa-06	CL_0001201-isa	31416717	This treatment also results in depletion of normal CD19+ B cells and is associated with hypogammaglobulinemia.	support
+CL_0001201-isa-08	CL_0001201-isa	42653236	The total B cell population is typically identified by the expression of the CD19 lineage marker, along with the absence of the T cell marker CD3 (CD3-CD19+) [24].	support
+CL_0001201-isa-09	CL_0001201-isa	31214177	Anti-CD19 T cell therapy for B cell malignancies has shown strong off-target toxicity against normal CD19-positive B cells (127).	support
+CL_0001201-isa-11	CL_0001201-isa	30670684	Accordingly, patients should be monitored for loss of engineered T cells, which in the case of CD19-directed therapy can be accomplished by monitoring for recovery of normal CD19+ B cells and/or bone marrow hematogones.	support
+CL_0001201-isa-13	CL_0001201-isa	37676297	Inebilizumab is a humanized monoclonal antibody that binds to and depletes CD19-positive B-cells, including CD19-positive subpopulations of (auto)antibody-producing plasma cells.	support
+CL_0001201-isa-14	CL_0001201-isa	34945143	High resolution flow cytometry has increased the capability of detecting residual CD19+ B cells.	support
+CL_0002429-isa-01	CL_0002429-isa	36969216	CD69—expressed on thymocyte surface in mice—is a marker of ongoing positive selection, during which CD69+DP thymocytes express significantly higher TOX than CD69- thymocytes.	support
+CL_0002477-isa-01	CL_0002477-isa	37090127	Adipose tissue-resident macrophages (ATMs) are reported to be important for maintaining adipose tissue remodeling and homeostasis.	support

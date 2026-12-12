@@ -9,7 +9,7 @@ PMC (seeded with the papers the repository already holds for the cell) for a quo
 one of its CL markers or one of its CL functions; each quote is in its paper word for word, and Opus rechecked every
 quote Haiku passed. A quote both pass gives that CL statement with the paper as evidence: ECO:0000304, author statement supported by traceable reference used in manual assertion.
 When the quote is about mouse cells the subject is the cell in a mouse context and the item sets `taxon := mouse`.
-22 statements on 14 cells. No person has checked these marks. -/
+27 statements on 18 cells. No person has checked these marks. -/
 
 namespace BioLean.Immune.CL
 open BioLean
@@ -45,11 +45,25 @@ def quoted_CL_0000094 : List Statement × List Statement × List Statement :=
    [],
    [])
 
+/-- follicular dendritic cell: lineage, markers, functions -/
+def quoted_CL_0000442 : List Statement × List Statement × List Statement :=
+  ([qIsACellType CL_0000442 CL_0000451
+    [quote 42292403 2026 "FDCs are mesenchymal-derived dendritic cells located in B-cell follicles." "not stated"]],
+   [],
+   [])
+
 /-- dendritic cell: lineage, markers, functions -/
 def quoted_CL_0000451 : List Statement × List Statement × List Statement :=
   ([qIsACellType CL_0000451 CL_0000145
     [quote 17850486 2007 "The dendritic cell (DC) system of antigen-presenting cells controls immunity and tolerance." "not stated",
      quote 33681216 2021 "Dendritic cells (DCs) are professional antigen-presenting cells that link innate and adaptive immune responses." "not stated"]],
+   [],
+   [])
+
+/-- monocyte: lineage, markers, functions -/
+def quoted_CL_0000576 : List Statement × List Statement × List Statement :=
+  ([qIsACellType CL_0000576 CL_0000113
+    [quote 42052880 2026 "Monocytes are myeloid lineage haematopoietic cells integral to the mononuclear phagocyte system,13,14 serving critical roles in innate immunity, inflammation and tissue homeostasis." "not stated"]],
    [],
    [])
 
@@ -64,11 +78,34 @@ def quoted_CL_0000583 : List Statement × List Statement × List Statement :=
     [quote 20937702 2010 "Alveolar macrophages are F4/80+ CD11c+ CD11blow in uninfected mice and can become F4/80+ CD11c+ CD11bhi after infection." "mouse" (some Taxa.mouse)]],
    [])
 
+/-- neutrophil: lineage, markers, functions -/
+def quoted_CL_0000775 : List Statement × List Statement × List Statement :=
+  ([qIsACellType CL_0000775 CL_0000094
+    [quote 42186818 2026 "Human granulocytes are classified into neutrophils, eosinophils, and basophils." "human",
+     quote 42306773 2026 "To date, neutrophils represent the granulocyte population most thoroughly investigated in single-cell transcriptomic studies overall." "not stated",
+     quote 42770406 2027 "These showed that the BALF samples from children with RSV infections were packed with neutrophils (Figure 3). This cell is of myeloid lineage and a member of the polymorphonuclear granulocyte cells." "human"]],
+   [],
+   [])
+
 /-- alpha-beta T cell: lineage, markers, functions -/
 def quoted_CL_0000789 : List Statement × List Statement × List Statement :=
-  ([],
+  ([qIsACellType CL_0000789 CL_0000084
+    [quote 17291276 2007 "Two main lineages of T cells develop in the thymus: those that express the alphabeta T-cell receptor (TCR) and those that express the gammadelta TCR." "not stated",
+     quote 31293961 2019 "With respect to T cell populations, both humans and swine possess two distinct lineages of T cells based on the alphabeta or gammadelta T cell receptor (16)." "human",
+     quote 38213330 2023 "The majority of human T cells are of the alpha/beta phenotype, expressing alpha and beta subunits (9, 10)." "human",
+     quote 38251046 2024 "According to the TCRs expressed on their membrane, T cells can be divided into alpha-beta or gamma-delta T cells that play different functions [28,29,30]." "not stated",
+     quote 39348473 2024 "The classification of human peripheral blood T cells is based on the T cell receptor, resulting in two distinct subsets: αβT cells and γδT cells." "human",
+     quote 40370457 2025 "T lymphocytes are divided into two groups based on the composition of their TCR dipeptide chains: αβ T cells and γδ T cells." "not stated",
+     quote 41144034 2025 "There are two classes of T-cells depending on the structure of the T-cell receptor (TCR), alpha-beta T-cells (αβ T-cells) and gamma delta T-cells (γδ T-cells) [1]." "not stated"]],
    [qMousePmPartComponent CL_0000789 GO_0042105
     [quote 8381716 1993 "Disruption of the mouse TCR C delta gene segment by a gene targeting method caused the complete loss of T cells bearing TCR gamma delta chains, but had little or no effect on the development of T cells bearing TCR alpha beta chains." "mouse" (some Taxa.mouse)]],
+   [])
+
+/-- CD8-positive, alpha-beta cytotoxic T cell: lineage, markers, functions -/
+def quoted_CL_0000794 : List Statement × List Statement × List Statement :=
+  ([qIsACellType CL_0000794 CL_0000625
+    [quote 42953139 2026 "This effector function is primarily carried out by cytotoxic T lymphocytes (CTL), which are CD8 T cells that express high levels of GZMB, perforin, and granulysin (Figure 2)." "human"]],
+   [],
    [])
 
 /-- gamma-delta T cell: lineage, markers, functions -/
@@ -156,6 +193,6 @@ def quoted_CL_0002476 : List Statement × List Statement × List Statement :=
    [],
    [])
 
-#guard ((quoted_CL_0000041.1 ++ quoted_CL_0000041.2.1 ++ quoted_CL_0000041.2.2) ++ (quoted_CL_0000094.1 ++ quoted_CL_0000094.2.1 ++ quoted_CL_0000094.2.2) ++ (quoted_CL_0000451.1 ++ quoted_CL_0000451.2.1 ++ quoted_CL_0000451.2.2) ++ (quoted_CL_0000583.1 ++ quoted_CL_0000583.2.1 ++ quoted_CL_0000583.2.2) ++ (quoted_CL_0000789.1 ++ quoted_CL_0000789.2.1 ++ quoted_CL_0000789.2.2) ++ (quoted_CL_0000798.1 ++ quoted_CL_0000798.2.1 ++ quoted_CL_0000798.2.2) ++ (quoted_CL_0000807.1 ++ quoted_CL_0000807.2.1 ++ quoted_CL_0000807.2.2) ++ (quoted_CL_0000808.1 ++ quoted_CL_0000808.2.1 ++ quoted_CL_0000808.2.2) ++ (quoted_CL_0000809.1 ++ quoted_CL_0000809.2.1 ++ quoted_CL_0000809.2.2) ++ (quoted_CL_0000814.1 ++ quoted_CL_0000814.2.1 ++ quoted_CL_0000814.2.2) ++ (quoted_CL_0000896.1 ++ quoted_CL_0000896.2.1 ++ quoted_CL_0000896.2.2) ++ (quoted_CL_0000927.1 ++ quoted_CL_0000927.2.1 ++ quoted_CL_0000927.2.2) ++ (quoted_CL_0002465.1 ++ quoted_CL_0002465.2.1 ++ quoted_CL_0002465.2.2) ++ (quoted_CL_0002476.1 ++ quoted_CL_0002476.2.1 ++ quoted_CL_0002476.2.2)).all Statement.taxonConsistent
+#guard ((quoted_CL_0000041.1 ++ quoted_CL_0000041.2.1 ++ quoted_CL_0000041.2.2) ++ (quoted_CL_0000094.1 ++ quoted_CL_0000094.2.1 ++ quoted_CL_0000094.2.2) ++ (quoted_CL_0000442.1 ++ quoted_CL_0000442.2.1 ++ quoted_CL_0000442.2.2) ++ (quoted_CL_0000451.1 ++ quoted_CL_0000451.2.1 ++ quoted_CL_0000451.2.2) ++ (quoted_CL_0000576.1 ++ quoted_CL_0000576.2.1 ++ quoted_CL_0000576.2.2) ++ (quoted_CL_0000583.1 ++ quoted_CL_0000583.2.1 ++ quoted_CL_0000583.2.2) ++ (quoted_CL_0000775.1 ++ quoted_CL_0000775.2.1 ++ quoted_CL_0000775.2.2) ++ (quoted_CL_0000789.1 ++ quoted_CL_0000789.2.1 ++ quoted_CL_0000789.2.2) ++ (quoted_CL_0000794.1 ++ quoted_CL_0000794.2.1 ++ quoted_CL_0000794.2.2) ++ (quoted_CL_0000798.1 ++ quoted_CL_0000798.2.1 ++ quoted_CL_0000798.2.2) ++ (quoted_CL_0000807.1 ++ quoted_CL_0000807.2.1 ++ quoted_CL_0000807.2.2) ++ (quoted_CL_0000808.1 ++ quoted_CL_0000808.2.1 ++ quoted_CL_0000808.2.2) ++ (quoted_CL_0000809.1 ++ quoted_CL_0000809.2.1 ++ quoted_CL_0000809.2.2) ++ (quoted_CL_0000814.1 ++ quoted_CL_0000814.2.1 ++ quoted_CL_0000814.2.2) ++ (quoted_CL_0000896.1 ++ quoted_CL_0000896.2.1 ++ quoted_CL_0000896.2.2) ++ (quoted_CL_0000927.1 ++ quoted_CL_0000927.2.1 ++ quoted_CL_0000927.2.2) ++ (quoted_CL_0002465.1 ++ quoted_CL_0002465.2.1 ++ quoted_CL_0002465.2.2) ++ (quoted_CL_0002476.1 ++ quoted_CL_0002476.2.1 ++ quoted_CL_0002476.2.2)).all Statement.taxonConsistent
 
 end BioLean.Immune.CL

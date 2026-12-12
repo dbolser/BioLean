@@ -27,6 +27,20 @@ Usage:
   uv run python scripts/evidence/link_evidence.py check --links data/immunology/cell_quote_links.json \\
       --quotes data/evidence/immune_cells/sound.tsv --out data/evidence/immune_cells-opus --checker-model opus --pending P
   uv run python scripts/immunology/cell_quotes.py pin            # write data/immunology/cell_quotes.tsv
+
+Second round, reviews (task G2.16d). Primary papers assume a cell's lineage ("neutrophils" and "granulocytes" side by
+side); reviews state it. `reviews` writes the is_a statements the first round left without a confirmed quote, with no
+seeds (round one read them) and every query limited to reviews (`query_filter` PUB_TYPE:review); they run as above
+into data/evidence/immune_cells-reviews and immune_cells-reviews-opus (`sound --round reviews`, `--max-papers 48`),
+and `pin` reads both rounds:
+  uv run python scripts/immunology/cell_quotes.py reviews        # write data/immunology/cell_quote_review_links.json
+  uv run python scripts/evidence/link_evidence.py run --links data/immunology/cell_quote_review_links.json \\
+      --out data/evidence/immune_cells-reviews --searcher-model haiku --checker-model haiku --max-papers 48 \\
+      --per-query 12 --link-workers 6 --pending P
+  uv run python scripts/immunology/cell_quotes.py sound --round reviews
+  uv run python scripts/evidence/link_evidence.py check --links data/immunology/cell_quote_review_links.json \\
+      --quotes data/evidence/immune_cells-reviews/sound.tsv --out data/evidence/immune_cells-reviews-opus \\
+      --checker-model opus --pending P
 """
 import argparse, collections, csv, json, pathlib, re, sys
 
@@ -39,6 +53,10 @@ QUOTES = ROOT / 'data' / 'immunology' / 'cell_quotes.tsv'
 MARKS = ROOT / 'data' / 'evidence' / 'immune_cells' / 'marks.tsv'
 SOUND = ROOT / 'data' / 'evidence' / 'immune_cells' / 'sound.tsv'
 OPUS = ROOT / 'data' / 'evidence' / 'immune_cells-opus' / 'marks.tsv'
+REVIEW_LINKS = ROOT / 'data' / 'immunology' / 'cell_quote_review_links.json'
+EVIDENCE = ROOT / 'data' / 'evidence'
+ROUNDS = {'g2.16b': EVIDENCE / 'immune_cells', 'reviews': EVIDENCE / 'immune_cells-reviews'}  # Opus: the dir + '-opus'
+REVIEW_FILTER = 'PUB_TYPE:review'
 REJECTED = ROOT / 'data' / 'immunology' / 'cell_quotes_rejected.tsv'  # (link, pmid, reason, by): a reviewer's rejections
 SEEDS = 12  # seed papers per statement: two extraction calls of six papers
 # CL relation of a marker -> how the statement reads it
@@ -151,15 +169,45 @@ def read_tsv(path):
         return list(csv.DictReader(f, delimiter='\t'))
 
 
-def cmd_sound():
-    """Haiku's sound quotes, as the `--quotes` file of the Opus recheck."""
-    rows = [r for r in read_tsv(MARKS) if r['sound'] == 'yes']
-    with open(SOUND, 'w', newline='', encoding='utf-8') as f:
+def opus_dir(d):
+    return d.with_name(d.name + '-opus')
+
+
+def review_links(links, quotes):
+    """The second round's statements: the is_a statements of `links` with no confirmed quote in `quotes` that
+    import_cl.py states (a quote about other species is left out), unseeded, every query limited to reviews."""
+    have = {(r['cell'], r['statement']) for r in quotes if r['species'] in ic.QUOTE_SPECIES}
+    return [k | {'seed_pmids': []} for k in links if k['effect'] == 'is_a' and (k['cell'], 'is_a') not in have]
+
+
+def rejected_pairs():
+    return {(r['link'], r['pmid']) for r in read_tsv(REJECTED)} if REJECTED.exists() else set()
+
+
+def cmd_reviews(check):
+    links = json.loads(LINKS.read_text(encoding='utf-8'))['links']
+    first = confirmed(links, read_tsv(MARKS), read_tsv(OPUS), rejected_pairs())  # the first round alone
+    out = review_links(links, first)
+    text = json.dumps({'context': 'immune cell types (Cell Ontology)', 'query_filter': REVIEW_FILTER, 'links': out},
+                      indent=1, ensure_ascii=False) + '\n'
+    if check:
+        if not REVIEW_LINKS.exists() or REVIEW_LINKS.read_text(encoding='utf-8') != text:
+            sys.exit(f'stale: {REVIEW_LINKS}; rerun `reviews`')
+    else:
+        REVIEW_LINKS.write_text(text, encoding='utf-8')
+    print(f'{len(out)} is_a statements without a confirmed quote, {len({k["cell"] for k in out})} cells, reviews only')
+
+
+def cmd_sound(rnd):
+    """Haiku's sound quotes of a round, as the `--quotes` file of the Opus recheck."""
+    marks, sound = ROUNDS[rnd] / 'marks.tsv', ROUNDS[rnd] / 'sound.tsv'
+    rows = [r for r in read_tsv(marks) if r['sound'] == 'yes']
+    with open(sound, 'w', newline='', encoding='utf-8') as f:
         w = csv.DictWriter(f, fieldnames=['id', 'link', 'pmid', 'quote', 'stance'], delimiter='\t', lineterminator='\n')
         w.writeheader()
         w.writerows({'id': r['id'], 'link': r['link'], 'pmid': r['pmid'], 'quote': r['quote'],
                      'stance': r['proposed_stance']} for r in rows)
-    print(f'{len(rows)} sound quotes of {len(read_tsv(MARKS))} written to {SOUND.relative_to(ROOT)}')
+    print(f'{len(rows)} sound quotes of {len(read_tsv(marks))} written to {sound.relative_to(ROOT)}')
 
 
 def confirmed(links, haiku, opus, rejected=()):
@@ -184,10 +232,18 @@ def confirmed(links, haiku, opus, rejected=()):
 
 def cmd_pin():
     links = json.loads(LINKS.read_text(encoding='utf-8'))['links']
-    rejected = {(r['link'], r['pmid']) for r in read_tsv(REJECTED)} if REJECTED.exists() else set()
-    rows = confirmed(links, read_tsv(MARKS), read_tsv(OPUS), rejected)
+    rejected = rejected_pairs()
+    rows, seen = [], set()
+    for d in ROUNDS.values():  # a review round's statements are first-round statements under the same ids
+        if not (opus_dir(d) / 'marks.tsv').exists(): continue
+        for r in confirmed(links, read_tsv(d / 'marks.tsv'), read_tsv(opus_dir(d) / 'marks.tsv'), rejected):
+            if (key := (r['cell'], r['statement'], r['pmid'], r['quote'])) not in seen:
+                seen.add(key)
+                rows.append(r)
+    order = {k['id']: i for i, k in enumerate(links)}
+    rows.sort(key=lambda x: (order[f'{x["cell"].replace(":", "_")}-{x["statement"].replace("_", "")}'], x['object'], int(x['pmid'])))
     with open(QUOTES, 'w', newline='', encoding='utf-8') as f:
-        f.write('# G2.16b quotes Haiku and Opus both marked sound (scripts/immunology/cell_quotes.py pin); '
+        f.write('# G2.16b and G2.16d quotes Haiku and Opus both marked sound (scripts/immunology/cell_quotes.py pin); '
                 'species is that of the cells the quote is about\n')
         w = csv.DictWriter(f, fieldnames=QUOTE_COLUMNS, delimiter='\t', lineterminator='\n')
         w.writeheader()
@@ -199,10 +255,12 @@ def cmd_pin():
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
-    ap.add_argument('cmd', choices=['links', 'sound', 'pin'])
-    ap.add_argument('--check', action='store_true', help='links: fail if the committed links file is stale (offline)')
+    ap.add_argument('cmd', choices=['links', 'reviews', 'sound', 'pin'])
+    ap.add_argument('--check', action='store_true', help='links, reviews: fail if the committed links file is stale (offline)')
+    ap.add_argument('--round', choices=list(ROUNDS), default='g2.16b', help='sound: which round\'s Haiku marks')
     a = ap.parse_args()
-    {'links': lambda: cmd_links(a.check), 'sound': cmd_sound, 'pin': cmd_pin}[a.cmd]()
+    {'links': lambda: cmd_links(a.check), 'reviews': lambda: cmd_reviews(a.check), 'sound': lambda: cmd_sound(a.round),
+     'pin': cmd_pin}[a.cmd]()
 
 
 if __name__ == '__main__':

@@ -12,7 +12,7 @@ CL:0000129	microglial cell	3	3	1	95	3	101	0	0	1	0	0	0	0	11517395|12430718|145611
 CL:0000145	professional antigen presenting cell	1	0	1	1	2	0	0	0	0	0	0	0	0	
 CL:0000235	macrophage	4	0	3	129	27	187	0	0	3	11	0	0	0	16213494|1919437
 CL:0000236	B cell	1	0	1	24	2	51	0	0	8	8	0	0	0	
-CL:0000442	follicular dendritic cell	1	0	0	0	0	0	0	0	1	22	0	0	0	
+CL:0000442	follicular dendritic cell	1	0	0	0	0	0	0	0	1	22	1	0	0	
 CL:0000451	dendritic cell	2	5	4	49	19	47	0	0	3	10	1	0	0	
 CL:0000453	Langerhans cell	3	1	1	0	0	0	0	0	0	0	0	0	0	18082389|17850486
 CL:0000484	connective tissue type mast cell	2	0	0	0	0	0	0	0	0	0	0	0	0	19923473|9354811
@@ -22,7 +22,7 @@ CL:0000542	lymphocyte	2	0	0	5	0	11	0	0	4	0	0	0	0
 CL:0000545	T-helper 1 cell	1	2	1	1	0	3	0	0	1	10	0	0	0	19375293|20303875|22343568
 CL:0000546	T-helper 2 cell	2	2	1	5	0	2	0	0	0	10	0	0	0	19375293|20103781|22343568
 CL:0000560	band form neutrophil	2	5	0	0	0	0	0	0	0	0	0	0	0	10618520|12560239|15514007
-CL:0000576	monocyte	4	0	3	92	8	14	0	0	5	10	0	0	0	
+CL:0000576	monocyte	4	0	3	92	8	14	0	0	5	10	1	0	0	
 CL:0000580	neutrophilic myelocyte	3	6	0	0	0	0	0	0	0	0	0	0	0	10618520|12560239|15514007
 CL:0000581	peritoneal macrophage	1	7	1	4	0	29	0	0	0	0	0	0	0	15771589|19201820
 CL:0000582	neutrophilic metamyelocyte	3	7	0	0	0	0	0	0	0	0	0	0	0	10618520|12560239|15514007
@@ -44,7 +44,7 @@ CL:0000771	eosinophil	1	5	0	6	4	1	0	0	2	3	0	0	0	19114669|10914487|1662676
 CL:0000772	immature eosinophil	2	0	0	0	0	0	0	0	0	0	0	0	0	
 CL:0000773	eosinophilic metamyelocyte	3	6	0	0	0	0	0	0	0	0	0	0	0	19622087
 CL:0000774	band form eosinophil	2	0	0	0	0	0	0	0	0	0	0	0	0	19622087
-CL:0000775	neutrophil	1	2	0	13	5	29	0	0	9	4	0	0	0	
+CL:0000775	neutrophil	1	2	0	13	5	29	0	0	9	4	1	0	0	
 CL:0000776	immature neutrophil	2	0	0	0	0	0	0	0	0	0	0	0	0	
 CL:0000777	mesangial phagocyte	1	0	2	0	0	0	0	0	0	0	0	0	0	1600140|16146841
 CL:0000778	mononuclear osteoclast	2	0	0	0	0	0	0	0	0	0	0	0	0	12713016|15055519|17380158|9415452
@@ -57,12 +57,12 @@ CL:0000785	mature B cell	3	0	2	0	0	2	0	0	0	0	0	0	0
 CL:0000786	plasma cell	2	4	0	0	0	2	0	0	0	27	0	0	0	19447676|20081059|20839338|20951740
 CL:0000787	memory B cell	1	3	0	0	0	0	0	0	0	18	0	0	0	20081059|20839338
 CL:0000788	naive B cell	1	4	0	0	0	0	0	0	0	27	0	0	0	19447676|20081059|20839338|20933013|22343568
-CL:0000789	alpha-beta T cell	1	1	0	1	0	1	0	0	1	0	0	1	0	
+CL:0000789	alpha-beta T cell	1	1	0	1	0	1	0	0	1	0	1	1	0	
 CL:0000790	immature alpha-beta T cell	2	0	0	0	0	13	0	0	0	0	0	0	0	
 CL:0000791	mature alpha-beta T cell	3	0	0	0	0	0	0	0	0	0	0	0	0	
 CL:0000792	CD4-positive, CD25-positive, alpha-beta regulatory T cell	2	2	1	0	0	0	0	0	0	0	0	0	0	19464985|22343568
 CL:0000793	CD4-positive, alpha-beta intraepithelial T cell	3	0	1	0	0	0	0	0	0	0	0	0	0	
-CL:0000794	CD8-positive, alpha-beta cytotoxic T cell	2	0	2	0	0	1	0	0	0	5	0	0	0	
+CL:0000794	CD8-positive, alpha-beta cytotoxic T cell	2	0	2	0	0	1	0	0	0	5	1	0	0	
 CL:0000795	CD8-positive, alpha-beta regulatory T cell	2	0	1	0	0	0	0	0	0	0	0	0	0	
 CL:0000796	CD8-alpha-beta-positive, alpha-beta intraepithelial T cell	1	1	0	0	0	0	0	0	0	0	0	0	0	
 CL:0000797	alpha-beta intraepithelial T cell	2	0	1	0	0	0	0	0	0	0	0	0	0	

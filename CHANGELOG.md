@@ -52,6 +52,31 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
   famotidine, isopropyl alcohol, trientine, prasterone) have no RA mechanism: treatments ceiling 50 of 55.
 - `g3.py` now matches a drug entity by `CHEMBL.COMPOUND:<id>`, so a disease needs no mapping row per drug.
 
+## 2026-12-12 (G2.16d: reviews state the lineage primary papers assume)
+
+- **Cells share: 106 to 111 of 576 (19.3 percent); without mouse evidence 89 to 92.** G2's headline moves with it. The 5:
+  follicular dendritic cell, monocyte, neutrophil, alpha-beta T cell and CD8-positive alpha-beta cytotoxic T cell
+  (alpha-beta and cytotoxic T cell rest on mouse evidence in another piece, so 3 without mouse). Each lacked only a
+  lineage quote. 22 of the 33 cells with no definition paper stay out: 19 lack a lineage quote (9 nothing else), 13 a
+  marker quote, 4 a function quote.
+- **Method (rule 4 step-out from G2.16b).** Primary papers write "neutrophils and eosinophils" and assume the lineage;
+  reviews say "human granulocytes are classified into neutrophils, eosinophils and basophils". `link_evidence.py` links
+  files take a `query_filter`, ANDed to every Europe PMC query (here `PUB_TYPE:review`); `cell_quotes.py reviews` writes
+  the 24 is_a statements the first round left without a stated quote (one had only a pig quote), unseeded, and `pin`
+  reads both rounds. 48 papers a statement, 1,058 reviews read; the narrow thymocyte subsets found few (2 and 25).
+- **Haiku against Opus, again.** Haiku proposed 240 quotes (239 word for word in their paper) and marked 38 sound on 15
+  statements; Opus kept 17 on 8 statements: 19 say it only in part (a subset list, a broader population, the marker as
+  a gate), 2 not at all. A review subagent (Opus, told to refute) then rejected 2 of the 17, the two I had marked
+  weakest (`cell_quotes_rejected.tsv`): leukocyte (PMID 42642614, "mobile leukocytes of shared hematopoietic lineages",
+  a qualifier, not a statement) and CD19-positive B cell (PMID 42653236, CD19 as the gate that identifies B cells, the
+  reverse direction). That cost leukocyte its place. Codex on PR 95 rejected a third: regulatory T cell (PMID 15032588) is about CD25+CD4+
+  regulatory T cells (CL:0000792), a subset; no other cached review quote on regulatory T cells passed Opus (PMID
+  40215774 says "a subset of suppressive T cells", not mature T cells). 14 count: 8 no species, 5 human, 1 pig (left out). Borderline,
+  kept: the cytotoxic T cell quote says "CD8 T cells", not alpha-beta, and names no species though marked human.
+- About 3.7 M Haiku and 0.16 M Opus subagent tokens through the pending route; one run stopped on the 5-hour usage
+  limit and resumed from the cache. Europe PMC full texts took most of the wall clock (the first search round ran
+  over 30 minutes for 24 statements).
+
 ## 2026-12-12 (G2.16b: checked quotes for the cells whose definition cites no paper)
 
 - **Cells share: 100 to 106 of 576 (18.4 percent); without mouse evidence 87 to 89** (on top of G2.17d and G2.17i). G2's headline moves with it. The 6 cells: dendritic cell, gamma-delta T cell (both on quotes about
