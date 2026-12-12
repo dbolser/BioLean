@@ -2,6 +2,25 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-12 (G3.13c: Parkinson's new symptom links, and the checklist's ceiling)
+
+- **Parkinson's symptoms 15 to 19 of 124 (12.1 to 15.3 percent), still Parkinson's lowest share; steps 6 to 7 of 38.**
+  Sleep disturbance (alpha-synuclein aggregation, 4 papers), anxiety (serotonergic raphe neuron loss, 3), fatigue
+  (raphe, 2) and dyskinesia (levodopa, 9) joined. Raphe neuron loss is DisMech's step for anxiety and is new to the
+  model (local id; HP has no term), so it also counts as a step.
+- **Dyskinesia is a treatment-to-symptom link.** In Parkinson's it is levodopa-induced, so the model now explains it by
+  its cause; a drug that treats a symptom (pimavanserin, hallucinations) still explains nothing.
+- **Sleep disturbance rests on REM sleep behaviour disorder**, which HPO files under it: a cause of the narrower
+  disorder is a cause of the parent, so the PR 47 rule holds. Two of its four papers are mouse, two idiopathic RBD.
+- **Opus kept 22 of Haiku's 25 sound quotes.** Beside the bar, only dyskinesia's opinion is established; sleep and
+  anxiety read unsupported, fatigue contested (raphe SERT binding not correlated with fatigue in de novo patients).
+- **The symptoms checklist cannot reach 90 percent as built.** All 124 terms come from HPO's annotations of subtypes;
+  66 only from atypical monogenic syndromes (Kufor-Rakeb, PLA2G6, FBXO7 and others), and 41 of those are not
+  Parkinson's features (spasticity, supranuclear gaze palsy, intellectual disability, raised creatine kinase), so no
+  step of the model reaches them: ceiling 83 of 124 (67 percent). 18 unjoined terms sit under a joined parent in HPO.
+  No source (DisMech, HPO's papers, Monarch) joins many at once. Question for Dan under Blocked. `docs/g3-joins.md`,
+  "G3.13c" and "Step out".
+
 ## 2026-12-12 (G1.4b, the last plain rows of AQA section 3.1)
 
 - **G1 64.8 to 65.4 percent (195 to 197 of 301 AQA knowledge rows).** 40 of 3.1's 41 plain rows are now said whole by
