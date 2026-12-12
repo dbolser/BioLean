@@ -2,6 +2,19 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-12 (G1.12h and G1.12i: Opus settles the judge's margin rows; OCR A to 3 draws)
+
+- **G1 199 to 192 of 301 (66.1 to 63.8 percent).** The 16 AQA rows whose 3 Haiku draws split on whole now take one Opus
+  draw's verdict. 10 move, all heading rows: 8 whole to in part (3.1.4.1-7, 3.1.4.1-9, 3.2.4-8, 3.2.4-9, 3.4.3-6,
+  3.6.1.2-1, 3.6.4.2-1, 3.6.4.2-2), 3.1.4.2-5 in part to whole, 3.3.1-3 in part to not at all. 3.1's facts 65 to 63 of 73.
+- **More Haiku draws do not settle a margin row.** On 6 trial rows, 5 Haiku draws stayed split on every row and the
+  vote flipped on 2: Haiku says yes to them about half the time. Opus agreed with itself on whole in 5 of 6, and agrees
+  with Haiku on 250 of the 253 rows where Haiku's draws agree on whole; on the 16 split rows it says whole on 4. Opus
+  disagrees exactly where Haiku is unsure, and its reasons name what the claims miss (`docs/g1-judge.md`).
+- **The Opus second-judge counts lose 16 independent rows.** Those rows hold Opus's own cached answer, so Haiku and
+  Opus agree there by construction (256 of 269 now, 246 before).
+- **OCR A rows now have 3 draws too (G1.12i).** None is whole in any draw; in part 41 to 50, not at all 38 to 29.
+
 ## 2026-12-12 (G3.12b: checklists for the 21 small diseases with an approved drug)
 
 - **21 small diseases now have the four checklists, all imported as the large ones are; 13 are complete.** The 5

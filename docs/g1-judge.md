@@ -1193,3 +1193,58 @@ part in fresh draws, so they sit on the margin.
 three draws and 11 by 2 to 1; 5 more rows are whole in 1 draw of 3. So G1 lies between 188 (unanimous) and 204 (any
 draw) with this judge and these claims; the vote picks 199. The vote moved Haiku away from Opus a little: the same
 verdict on 246 of the 269 rows both judged (249 before); 3.2.4-8, 3.2.4-9 and 3.6.1.2-1 are in part for Opus.
+
+## Margin rows settled by Opus (task G1.12h)
+
+**The rule now** (`judge.py`, `--tiebreak`, default `opus`): when a row's 3 Haiku draws split on whole (some say yes,
+some do not), one Opus draw decides the row, verdict and facts alike. `tiebreak` in `verdicts.tsv` holds its verdict;
+the Haiku draws stay in `draw_verdicts`. Rows whose draws agree on whole keep the Haiku vote.
+
+**Why Opus, not 5 draws.** Two things were tried on 6 of the 16 split rows (3.1.4.1-7, 3.2.4-8, 3.3.1-3, 3.4.3-6,
+3.6.1.2-1, 3.8.3-4): 2 more Haiku draws each, and 2 more Opus draws each beside the one already cached.
+
+| row | Haiku, 5 draws | vote | Opus, 3 draws | vote |
+|---|---|---|---|---|
+| 3.1.4.1-7 | yes, yes, partly, yes, yes | yes | partly, partly, yes | partly |
+| 3.2.4-8 | partly, yes, yes, yes, partly | yes | partly, partly, partly | partly |
+| 3.3.1-3 | partly, yes, partly, partly, partly | partly | no, no, partly | no |
+| 3.4.3-6 | yes, partly, yes, yes, yes | yes | partly, partly, partly | partly |
+| 3.6.1.2-1 | partly, yes, yes, partly, partly | partly | partly, partly, partly | partly |
+| 3.8.3-4 | yes, partly, yes, partly, partly | partly | yes, yes, yes | yes |
+
+The 2 extra Haiku draws flipped 2 of the 6 votes (3.6.1.2-1 and 3.8.3-4, both whole to in part), and every row stayed
+split: Haiku says yes to these rows about half the time, so more draws only toss the coin again. Opus agreed with
+itself on whole in 5 of 6 rows, and its first draw matched its own 3-draw vote on all 6. Nor is Opus simply stricter.
+On the 269 rows both judged (the `written-3.x-opus.tsv` files, same inputs), Opus says whole on 185 of the 188 rows
+whose 3 Haiku draws are all yes, and on none of the 65 whose draws are never yes; on the 16 split rows it says whole on
+4. Opus disagrees with Haiku where Haiku is unsure, and agrees where it is sure. Its first draw was already cached for
+all 16 rows (seeded from `written-3.2-opus.tsv` for 3.2.4-8, same input hash), so the tie-break cost nothing.
+
+**Result. G1 199 to 192 of 301 (66.1 to 63.8 percent; in part 57 to 63, not at all 13 to 14).** 10 of the 16 rows
+move, all heading rows; every plain row of 3.2 to 3.8 is still whole.
+
+| row | Haiku draws | before | Opus (now) | what Opus finds missing |
+|---|---|---|---|---|
+| 3.1.4.1-7 | yes, yes, partly | whole | in part | F7: binding sites in general, not only receptors |
+| 3.1.4.1-9 | yes, yes, partly | whole | in part | F3: a haem per chain, one oxygen per iron; F4: a channel spans the membrane |
+| 3.1.4.2-5 | partly, yes, partly | in part | whole | (all 12 facts) |
+| 3.2.4-8 | partly, yes, yes | whole | in part | binds one particular antigen; made by plasma cells in response |
+| 3.2.4-9 | partly, yes, yes | whole | in part | 4 chains, heavy and light; constant region; disulfide bridges |
+| 3.3.1-3 | partly, yes, partly | in part | not at all | metabolic rate |
+| 3.4.3-6 | yes, partly, yes | whole | in part | 2 against 4 cells; mitosis keeps ploidy |
+| 3.6.1.2-1 | partly, yes, yes | whole | in part | responds only to mechanical stimuli |
+| 3.6.4.2-1 | yes, partly, yes | whole | in part | the sources and sinks of blood glucose |
+| 3.6.4.2-2 | yes, yes, partly | whole | in part | glycogenesis in the liver; what gluconeogenesis makes |
+
+The other 6 keep their verdict (3.2.1.3-5, 3.3.1-2, 3.8.3-4 whole; 3.4.2-2, 3.4.3-8, 3.6.2.1-1 in part). 3.1's pinned
+rows state 63 of 73 facts (65 before). G1 is no longer a range of 188 to 204 by the judge's luck: the 16 margin rows
+take Opus's reading. The leftover risk is Opus's own: one of the 6 trial rows (3.1.4.1-7) was whole in 1 of 3 Opus
+draws.
+
+**A caution for the second-judge counts.** On the 16 tie-broken rows the Haiku file now holds Opus's verdict, the same
+cached answer as in `written-3.x-opus.tsv`, so Haiku against Opus agrees there by construction: the same verdict on 256
+of 269 rows (246 before), of which 240 of the other 253 are two independent readings.
+
+**OCR A to 3 draws (task G1.12i).** The 79 judgeable OCR A rows now have 3 Haiku draws too (158 calls through the
+subagent route). None of them is whole in any draw, so no row needed Opus. In part 41 to 50, not at all 38 to 29: 13
+rows rose from not at all to in part and 4 fell; the draws disagree on 21 of the 79.
