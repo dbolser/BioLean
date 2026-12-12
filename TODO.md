@@ -46,7 +46,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 ## In progress
 
 - **G1.10b** Kimball bulk claims run. Sonnet 5.5 driving Haiku, delegated worktree, started 2026-12-12 06:xx UTC.
-- **G2.14** Functions for the cells, with papers. Opus 5.5, delegated worktree, branch g2.14-cell-functions, started 2026-12-12.
 
 ## Ready
 
@@ -78,18 +77,21 @@ Days 1 to 3:
   C8 measured one `lean` at 20.8 GB (`Attack2.Neurogenesis`); a standard GitHub runner has 16 GB, so
   this needs C11 first or a larger runner. With C8's cache a local full build of an unchanged tree
   takes seconds, so CI is for catching unbuilt merges like the one C9 found, not for speed.
-- **G2.14 Functions for the cells, with papers** (code, small; from G2.12). The cells share is 52 of 576,
-  and functions are the limit: 271 of the 358 cells whose CL definition cites a paper have no `capable_of`.
-  Rule 4 options: GO annotations whose extension says `occurs_in` a CL cell (G2.3 kept 139 such statements;
-  all human GAF lines, not only immune ones, may give more), then CL's left-out `participates_in` axioms
-  (RO:0000056, 23 on these cells). The 12 cells with all three
-  but no definition paper (dendritic cell, granulocyte, mature eosinophil, ...) need a paper from elsewhere.
+- **G2.16 Papers for the 23 cells with all three but no definition paper** (code, small; from G2.14). Neutrophil,
+  B cell, dendritic cell, granulocyte, alveolar macrophage, ...: their lineage and markers carry no paper. Rule 4
+  checked: cl.obo has axiom-level `PMID` xrefs (5,047 PMID mentions in all), but none on these 576 cells' axioms.
+  Next options: CellMarker 2.0 (cell-marker pairs with PMIDs; confirm licence) for markers; for lineage, ask
+  whether a parent's or child's definition paper may stand in. Up to 23 cells on the share.
+- **G2.17 Functions for the other 185 cells** (code; after G2.5). 185 cells with a definition paper and a marker
+  still have no function from CL or GO's `occurs_in`. GO-CAM models state `occurs_in` a CL cell too (G2.5's
+  importer); count them first. Inherited functions would cover all 185 but need Dan's call (Blocked).
 - **G2.7 note from G2.12:** CL definition papers are now attached to every statement of their cell
   (`BioLean.Lib.Immune.Cells`, ECO:0000304). Add them to G2.7's sample: does the paper support the
   definition, and the attached statement (an inferred is_a or a marker may not be in the paper)?
 - **G2.11 One Lean constant per cell** (code, small). `BioLean.Immune.CL` (G2.2) and
   `BioLean.Immune.GO` (G2.3) each define their own constants for the same CL cells (CL_0000084 and
-  others). Make the GO import reuse the CL entities so one cell is one constant.
+  others). Make the GO import reuse the CL entities so one cell is one constant. G2.14 added the GO terms of
+  the cells' GO functions to `CellEntities.lean` (460 more), so GO terms are now duplicated across the two too.
 
 - **C2 One database record must not establish a claim** (code). Lower the curated weight or need
   two papers; list every pinned result that moves.
@@ -192,6 +194,12 @@ Any time:
 
 ## Blocked on Dan
 
+- **Do functions inherited down is_a count for the cells share (from G2.14)?** In CL's reading ("every cell of the
+  type is capable of"), `capable_of` passes down is_a, and all 173 cells that have a definition paper and a marker
+  but no function have an ancestor with one: the share would go from 64 to up to 237 of 576. Recommendation: no
+  for the headline, report it beside. The cell's own paper does not back the inherited statement, and the
+  function would come from the lineage already counted.
+
 - **A protein form in the core (from G2.6)?** A function beside `Entity.refine` that builds a protein from a
   UniProt accession, an optional residue range and a list of modified residues (PSI-MOD id, optional position),
   with one canonical curie. No new relation, claim or rule. Recommendation: yes. It lifts Reactome reactions
@@ -253,6 +261,11 @@ Any time:
 - Evidence kinds: keep the 13 kinds, store the ECO code, weights from a table (task C4).
 
 ## Done (last 7 days)
+
+- 2026-12-12 pull request PRNUM (G2.14, Opus 5.5): functions for the cells. **Cells share 52 to 64 of 576 (11.1
+  percent).** Every human GAF line whose extension says the term `occurs_in` a G2 cell, with a PMID, gives `cell
+  capable_of term` (739 statements on 48 cells, 283 papers; +8 cells); CL's `participates_in` axioms (23; +4).
+  Now limited by 185 cells with a paper and a marker but no function, and 23 with all three but no paper (G2.16).
 
 - 2026-12-12 pull request 32 (G2.9c, Opus 5.5): the 65 unmatched inborn errors. **Share 314 to 344 of 559 (61.5
   percent).** 49 of the 65 now have a disease: 22 through Orphanet (rule 4: gene links, OMIM mappings, inheritance,
