@@ -21,7 +21,10 @@ between agents. Keep each item to one or two lines with a pointer to where the d
 5. **Model choice.** Deep design or research: Fable, Carbon or Astra. Code: Opus or Sol (Neon when
    Sol is out of usage). Tedious bulk work: Hydrogen, Terra, Sonnet or Haiku, after a small
    validation sample shows the cheap model is good enough. Record the sample result here.
-6. Findings go in `CHANGELOG.md`; direction in `ROADMAP.md`; code debt in `QUALITY.md`.
+6. **One Lean build at a time on this machine.** A single `lean` process can take 7 to 11 GB, and
+   parallel builds from several worktrees have killed agents three times (out of memory). Always build
+   as `flock /tmp/biolean-lake.lock env LEAN_NUM_THREADS=2 lake build ...`, which waits its turn.
+7. Findings go in `CHANGELOG.md`; direction in `ROADMAP.md`; code debt in `QUALITY.md`.
 
 ## Goals (Dan, 2026-12-11)
 
