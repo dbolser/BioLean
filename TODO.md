@@ -48,7 +48,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 - G2.16b checked lineage quotes for the 33 cells: Opus, delegated thread, 2026-12-12 16:42 UTC.
 - G3.10b RA step-to-symptom links: Fable, delegated thread, 2026-12-12 17:5x UTC.
-- G1.12d steadier selector: Opus, delegated thread, 2026-12-12 18:4x UTC.
 - G2.17d papers for the 11 definition-stated cell functions: Opus, delegated thread, 2026-12-12 19:0x UTC.
 
 ## Ready
