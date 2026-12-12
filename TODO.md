@@ -46,11 +46,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
-- **C13 Subagent route for every `claude -p` script** (code, small; coordinator rule 4, 2026-12-12 12:0x UTC). The
-  expired `claude` CLI login blocks G1.9b, G2.9f, G2.9h, G2.13d, G2.17d, G3.7, G3.8b, G3.13b. G2.17b's workaround
-  (`scripts/immunology/def_functions.py run --pending`, `fill --model`) lets workflow subagents answer the uncached
-  calls. Move it into one shared helper and use it in `scripts/coverage/judge.py` first (proof: G1.9b's judge rerun on
-  3.3), then `scripts/evidence/link_evidence.py`. Removes the wait on Dan for all of them. Claimed by Opus 5.5 (T3 subagent, branch `t3/subagent-model-route`), 2026-12-12.
 - **G1.11b Compile the Kimball claims** (PR 41; Opus review-fix agent for its 13 CodeRabbit threads, 2026-12-12 09:5x UTC).
 
 ## Ready
@@ -59,18 +54,30 @@ Seeded by S1 from `docs/plan-2026-12-goals.md` section 4, which has the order, w
 needs first, and the model tier. "after X" means X must be merged first.
 
 Days 1 to 3:
-- **G1.9b AQA section 3.3 plain rows: finish** (code, small; waits on the `claude` CLI login, under Blocked). Branch
-  `t3/aqa-3-3-organisms-exchange` (pushed, rebased on main): only 5 of 3.3's 26 knowledge rows are plain; 92 claims
-  written, `ALevel` builds. Next step: rerun the selector, the Haiku judge and Opus as second judge on 3.3; update the
-  4 count tests, `docs/g1-judge.md`, CHANGELOG, STATUS; open the PR.
+- **C13b Subagent route for `scripts/evidence/link_evidence.py`** (code, small; from C13). Unblocks G2.9f, G2.9h,
+  G2.13d, G2.17d, G3.7, G3.8b and G3.13b without the `claude` CLI login. Its `CachedModel` keeps its own cache keys
+  (`[name, CACHE_VERSION, system, prompt, schema]`, field `output`): let `biolean.model_calls.ModelCalls` take that key
+  and record shape (keep the existing evidence cache valid), add `--pending` to `run` and `check`. A run has three
+  dependent stages (searcher queries, extraction, checker), so a pending run takes up to three rounds; a link with a
+  pending call must not be written to `marks.tsv` (write nothing for it, keep earlier rows), and the summary must say
+  how many links wait.
+- **G1.9b AQA section 3.3 plain rows: finish** (code, small; ready, subagent route). Branch
+  `t3/aqa-3-3-organisms-exchange` (pushed): only 5 of 3.3's 26 knowledge rows are plain; 92 claims written, `ALevel`
+  builds. Rebase on main first (C13 adds `--pending` to `select_claims.py` and `judge.py`). Next step: rerun the
+  selector (188 of 301 rows have new candidates: `select_claims.py run --model haiku --pending FILE`, about 10 Haiku
+  subagent batches), then the Haiku judge on every stale row and Opus as second judge on 3.3, each through the pending
+  route (`biolean/model_calls.py` docstring: `split` gives each batch file and its subagent brief, `fill` caches the
+  answers); update the 4 count tests, `docs/g1-judge.md`, CHANGELOG, STATUS; open the PR. C13's proof judged 3.3's 18
+  judgeable rows on the old selection (Haiku 4 yes, Opus 5 yes, agree on 14 of 18); those answers are cached in
+  `~/.cache/biolean/judge` but the selector rerun will change most inputs.
 - **G2.9f Papers for the 53 OMIM diseases whose immune symptoms cite only OMIM** (bulk; from G2.9d). Symptoms still
   cap the inborn-errors share: 131 rows have none, 76 have no step. 53 rows' OMIM diseases have immune HPO annotations,
   but they are automatic (IEA) or cite OMIM only. Search Europe PMC for one (disease, term) pair per row with the G3.5
-  checker (`scripts/evidence/link_evidence.py`); needs the `claude` CLI login. Up to 46 rows gain (those with a step).
+  checker (`scripts/evidence/link_evidence.py`); needs the `claude` CLI login or C13b. Up to 46 rows gain (those with a step).
 - **G2.9h Symptoms from case reports for the 37 inborn errors with a step but no disease** (bulk; from G2.9g).
   No database has a disease for them (OMIM, MONDO, Orphanet June 2026; `iei_stated.tsv` `none`, `conflict`,
   `ambiguous` with `step_papers` > 0). Find the gene's first case report in Europe PMC and check one immune symptom
-  with the G3.5 checker (`scripts/evidence/link_evidence.py`); needs the `claude` CLI login. Up to 37 rows gain.
+  with the G3.5 checker (`scripts/evidence/link_evidence.py`); needs the `claude` CLI login or C13b. Up to 37 rows gain.
   Step out first (coordinator rule 4, 2026-12-12 09:5x UTC): UniProt's "Involvement in disease" notes name the
   disease and cite the case report (ECO:0000269) for most IEI genes; G2.13 fetches them. Use those PMIDs as the
   case reports before any Europe PMC search. G2.13 (PR 51) result: the set is now 42 rows (5 rows gained a UniProt
@@ -81,7 +88,7 @@ Days 1 to 3:
 - **G2.13d Steps from papers for the last 9 step-less inborn errors with a symptom** (bulk, small; from G2.13b). FAT4,
   PAX1, SAMD9L, SASH3, SP110, ZBTB24 (no experimental GO, no cited UniProt Function note, no Reactome reaction) and the
   RNA genes RNU4ATAC, RNU7-1, SNORA31 (GO has only IEA lines or none). Each needs one paper showing what the gene
-  product does, checked with the G3.5 checker (`scripts/evidence/link_evidence.py`); needs the `claude` CLI login.
+  product does, checked with the G3.5 checker (`scripts/evidence/link_evidence.py`); needs the `claude` CLI login or C13b.
   Step out first: UniProt's disease notes for these genes cite the case reports (`iei_uniprot.tsv`), which often
   show the molecular defect. Up to 9 rows gain.
 - **G2.9i ZAP70 hypomorphic GOF row and the other 3 ambiguous rows** (code, tiny; from G2.9g). ZAP70's second row is
@@ -105,7 +112,7 @@ Days 1 to 3:
   MAIT cell, uterine NK 1 and 2: phrase and GO term are pinned in `data/immunology/cell_def_functions.tsv`. Search
   Europe PMC beyond the cited papers with the G3.5 searcher (`scripts/evidence/link_evidence.py`), one link per cell
   (`cell capable_of process`); Haiku checks, Opus rechecks, species recorded. Up to 11 cells. Needs the `claude` CLI
-  login, or the subagent route of `def_functions.py` (`run --pending`, `fill`).
+  login or C13b (the search is `link_evidence.py`).
 - **G2.17e The other 160 cells have no function in their definition** (step out first; from G2.17b). Rule 4 is spent
   for them (G2.17, G2.17b). Most are marker-defined subsets (CD38-positive naive B cell, DN2b thymocyte). Before any
   search, ask Dan whether a marker-defined subset may take its parent's function (the is_a question under Blocked): it
@@ -181,7 +188,7 @@ Days 6 to 10:
   Next step: add the 5 unsearched drugs to `data/evidence/parkinsons_join_links.json` (resting tremor, as
   trihexyphenidyl), rerun with `--max-papers 48` for the 9 short links (cached papers cost nothing), at most 5
   searches side by side (Europe PMC answered 503 at 14). Commands: `docs/g3-joins.md`, "How to rerun".
-- **G3.13b Parkinson's: the next symptoms** (bulk; G3.13 merged; needs the `claude` CLI login, under Blocked).
+- **G3.13b Parkinson's: the next symptoms** (bulk; G3.13 merged; needs the `claude` CLI login or C13b).
   Next step: run the 2 links that did not run (`--ids S-nigralGliosis,S-depression`), then the 16 one paper short or
   below after review (dementia, akinesia, pill-rolling tremor, dystonia, hypomimic face, shuffling gait, hypokinesia, monotonic speech, micrographia, weak voice, urinary urgency,
   hallucinations, mental deterioration, hyposmia, anosmia, dysphagia) with `--max-papers 48` (cached papers are free).
@@ -261,9 +268,9 @@ Any time:
   file) would also let TRAF3's encephalitis row take 614849 (+1 share). Recommendation: yes, with the correction cited.
 - **The `claude` CLI login has expired (from G3.13, 2026-12-12).** Every evidence search and judge script calls
   `claude -p`; it now answers "this login reached its time limit and cannot be renewed". Run `claude auth login`, or
-  `claude setup-token` and set `CLAUDE_CODE_OAUTH_TOKEN` for unattended jobs. G3.13b, G3.8b, G3.7 and every G1 judge rerun (G1.9b) wait on it.
-  Workaround used by G2.17b (PR 52): the script writes its uncached calls to a file, Haiku and Opus workflow subagents
-  answer them, and `fill` caches the answers (`scripts/immunology/def_functions.py run --pending`, `fill --model`).
+  `claude setup-token` and set `CLAUDE_CODE_OAUTH_TOKEN` for unattended jobs. No task waits on it any more for the
+  G1 judge, the selector and `def_functions.py`: they take `--pending` (C13, `biolean/model_calls.py`), and subagents
+  answer the calls. The `link_evidence.py` tasks (G2.9f, G2.9h, G2.13d, G2.17d, G3.7, G3.8b, G3.13b) wait on it or C13b.
 - **Do mouse papers count for the cells share (from G2.17)?** MGI's GO annotations give 8 more cells a function, each
   stated for the cell in mouse with mouse evidence (share 69 to 77); G2.17b adds 3 more on mouse evidence (83 with
   mouse, 72 without). The plan (2.3) proposed counting a human statement
@@ -359,6 +366,12 @@ Any time:
 
 ## Done (last 7 days)
 
+- 2026-12-12 pull request PRNUM (C13, Opus 5.5): one shared helper for model calls, `biolean/model_calls.py`: cache,
+  `--pending FILE` (uncached calls written to a file), `split` (per-model batches with a subagent brief), `fill`
+  (answers checked against each call's schema and model, then cached). `def_functions.py` (same cache keys),
+  `judge.py` and `select_claims.py` use it; `link_evidence.py` uses its `claude -p` runner (pending route: C13b).
+  Proof on G1.9b's branch: the 3.3 judge run (18 rows) went through one Haiku and one Opus subagent, then reran from
+  the cache with 0 calls pending; Haiku 4 yes, 13 partly, 1 no; Opus 5 yes, 9 partly, 4 no; agree on 14 of 18.
 - 2026-12-12 pull request 53 (C10, Codex GPT-6.2 Sol): the [cold default Lean build](https://github.com/dbolser/BioLean/actions/runs/48967279795)
   passed on `ubuntu-latest` with one Lean runtime thread. Build 21 min 46 s, job 23 min 48 s, peak sampled RAM
   12,750 of 15,700 MiB, zero swap used. Mathlib cache only.

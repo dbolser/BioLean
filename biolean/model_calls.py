@@ -150,6 +150,15 @@ def fill(pending: pathlib.Path, answers: pathlib.Path, model: str, model_used: s
     return len(todo)
 
 
+BRIEF = """You stand in for a model that a script would have called through `claude -p`. Read the JSON file {batch}: a list
+of calls, each with "key", "system" (the system prompt), "prompt" and "schema" (a JSON Schema for the answer). Answer
+each call on its own, as if "system" were your only instructions and "prompt" the only message: use no tools, files or
+knowledge beyond what that call's system prompt allows, and do not let one call's answer influence another. Each answer
+must be a JSON object that fits its schema exactly (required fields, enums, no extra fields). Write all answers to
+{answers} as a JSON list of {{"key": ..., "answer": {{...}}}}, one per call, in any order, using the Write tool. Reply
+with only the number of answers written."""
+
+
 def split(pending: pathlib.Path, out: pathlib.Path, size: int) -> list[pathlib.Path]:
     """Cut a pending file into batches of `size` calls of one model each (`out/<model>-<n>.json`), one per subagent."""
     calls = json.loads(pathlib.Path(pending).read_text(encoding="utf-8"))
@@ -186,7 +195,8 @@ def main(argv: list[str] | None = None) -> None:
         print(f"cached {n} of {total} pending {a.model} answers")
     else:
         for p in split(a.pending, a.out, a.size):
-            print(p)
+            print(f"{p}\n  brief for a {p.name.rsplit('-', 1)[0]} subagent:\n"
+                  + BRIEF.format(batch=p, answers=p.with_suffix(".answers.json")))
 
 
 if __name__ == "__main__":
