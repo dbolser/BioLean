@@ -260,6 +260,15 @@ regenerates offline. Sources, all pinned by sha256 in the script:
   have such reactions (40 reactions, 108 papers): ALPI, FANCA, FANCF, IL21R, LPIN2, PSMB10, RAG2, RHBDF2, SRP19,
   TNFRSF9, VPS45. The other 8 (FAT4, GIMAP6, MAP1LC3B2, PAX1, SAMD9L, SASH3, SP110, ZBTB24) are in no Reactome reaction
   with a paper. A Reactome step is "a reaction the protein takes part in", not the one the disease breaks.
+- **Steps from papers (task G2.13d).** The last 9 step-less rows with a symptom (FAT4, PAX1, SAMD9L, SASH3, SP110,
+  ZBTB24, RNU4ATAC, RNU7-1, SNORA31) take one GO process each from papers, checked with the G3.5 checker
+  (`scripts/evidence/link_evidence.py`, links in `data/evidence/iei_step_links.json`): the case reports UniProt's disease
+  note (or HPO, for the RNA genes) cites are read first, then Europe PMC is searched. Haiku proposes and checks the
+  quotes (`data/evidence/iei-steps/`), Opus rechecks every quote Haiku marks sound (`data/evidence/iei-steps-opus/`);
+  `scripts/immunology/paper_steps.py` pins the quotes both passed in `iei_paper_steps.tsv` (28 quotes, 25 papers).
+  Stated as GO states its own, `product involved in (RO:0002331) process` (`IEIPaperSteps.lean`, `GO.paper_...`), one
+  evidence item per paper carrying the quote: `PS` (ECO:0000006) for a human, animal or cell study, `PSR`
+  (ECO:0000304) for a review. Used only for a product with none of the step sources above.
 - **UniProt disease notes (G2.13, G2.13c):** `iei_uniprot.tsv` holds the "Involvement in disease" notes for the
   rows' proteins (491), with MIM ids and ECO:0000269 papers. A cited note names the matched disease for 473 of the
   482 rows with an OMIM disease (`iei_stated.tsv` `uniprot_disease_papers`). For an unresolved row, `uniprot`
@@ -268,11 +277,11 @@ regenerates offline. Sources, all pinned by sha256 in the script:
   link only. IL1R1 CRMO3 and recessive STING1 SAVI gain links. The ambiguous ZAP70 hypomorphic GOF row gains
   OMIM:617006 and five HPO phenotypes from the case report (PMID 26783323).
 
-**Inborn-errors share: 429 of 559 (76.7 percent)** have a step and an immune symptom, each with a paper (checked by
-the kernel, `IEI.with_paper`). Beside it: 531 rows with a step (28 without: 11 whose gene has none of the step
-sources above, 2 unresolved symbols, 15 with no single gene);
+**Inborn-errors share: 438 of 559 (78.4 percent)** have a step and an immune symptom, each with a paper (checked by
+the kernel, `IEI.with_paper`). Beside it: 540 rows with a step (19 without: 2 whose gene has none of the step
+sources above and no symptom, GIMAP6 and MAP1LC3B2, 2 unresolved symbols, 15 with no single gene);
 438 with a symptom (411 from HPO, 18 from Orphanet, 9 from GeneReviews), 121 without. The symptom layer still caps
-the share. Before G2.9j: 420 (G2.13c), 419 (G2.13b), 409 (G2.13), 381 (G2.9g), 379 (G2.9d), 344 (G2.9c), 314 (G2.9b), 176 (G2.9).
+the share. Before G2.13d: 429 (G2.9j), 420 (G2.13c), 419 (G2.13b), 409 (G2.13), 381 (G2.9g), 379 (G2.9d), 344 (G2.9c), 314 (G2.9b), 176 (G2.9).
 
 ## A sixth list: signals between cells
 

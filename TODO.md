@@ -41,13 +41,12 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | id | goal | measure | now |
 |---|---|---|---|
 | G1 | Formalise 90 percent of A-level biology in Lean | share of AQA 7402 knowledge rows (`data/alevel/spec.tsv`) whose claims all compile and, read back in English, say the whole row. OCR A and 200 mark-scheme points are checks we do not tune to | 54.8 percent: 165 of 301 AQA knowledge rows said whole by their compiled claims read back in English; 67 in part, 15 not at all, 54 with no claim (`scripts/coverage/g1.py`, Haiku judge, `docs/g1-judge.md`; a selector rerun moves it by a few rows). 164 of the 165 are in the sections written row by row (3.1: 41, G1.4; 3.2: 21, G1.9a; 3.3: 7, G1.9b; 3.4: 37, G1.9c; 3.5: 21, G1.9d; 3.6: 16, G1.9e; 3.7: 21, G1.9f), including every plain row of 3.2 to 3.7; 482 of the 820 terms are local and no claim has evidence yet. 121 rows are topic headings; 12 (section 3.1) are judged against 73 pinned required facts, 65 stated. Before G1.4: 0.3 percent |
-| G2 | Capture 90 percent of human immunology, with evidence, in a formal model | the lowest of five shares, each stated in Lean with a paper: immune cells (CL, 576), processes (GO, 662), genes (GO annotation, 1,364), reactions (Reactome, 1,917), inborn errors (IUIS, 559); lists in `data/immunology/` | 14.4 percent, set by cells: cells 83 of 576 (14.4; 73 without mouse evidence), processes 258 of 662 (39.0), genes 1,364 of 1,364 (by construction), reactions 1,894 of 1,917 (98.8; 505 in full), inborn errors 429 of 559 (76.7). PRs 29 to 35, 39, 43, 48, 49, 51, 52, 54, 55, 57 and 66 |
+| G2 | Capture 90 percent of human immunology, with evidence, in a formal model | the lowest of five shares, each stated in Lean with a paper: immune cells (CL, 576), processes (GO, 662), genes (GO annotation, 1,364), reactions (Reactome, 1,917), inborn errors (IUIS, 559); lists in `data/immunology/` | 14.4 percent, set by cells: cells 83 of 576 (14.4; 73 without mouse evidence), processes 258 of 662 (39.0), genes 1,364 of 1,364 (by construction), reactions 1,894 of 1,917 (98.8; 505 in full), inborn errors 438 of 559 (78.4). PRs 29 to 35, 39, 43, 48, 49, 51, 52, 54, 55, 57, 66 and 71 |
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 0 of 100 small. Parkinson's lowest share 12.1 percent (symptoms, 15 of 124; 12 before G3.13b); steps 15.8, treatments 62.1, genes 73.3 percent |
 
 ## In progress
 
 - G2.9f papers for the 46 OMIM-disease inborn-error rows: Opus, delegated thread, 2026-12-12 14:40 UTC.
-- G2.13d steps for the 9 step-less inborn errors: Opus, delegated thread, 2026-12-12 14:40 UTC.
 - G1.9g AQA section 3.8 plain rows: Opus, delegated thread, 2026-12-12 15:21 UTC.
 - G2.16c HuBMAP ASCT+B markers for cells: Opus, delegated thread, 2026-12-12 15:34 UTC.
 
@@ -105,13 +104,9 @@ Days 1 to 3:
   subtype's own case report before G2.7's paper audit trusts them; drop any the case report contradicts.
 - **G2.13e Symptoms for the two reviewed inheritance conflicts** (small, from G2.13c). Check HPO or DisMech for
   phenotypes specific to IL1R1 CRMO3 (PMID 37315560) and recessive STING1 SAVI (PMID 36275728). Up to 2 rows gain.
-- **G2.13d Steps from papers for the last 9 step-less inborn errors with a symptom** (bulk, small; from G2.13b). FAT4,
-  PAX1, SAMD9L, SASH3, SP110, ZBTB24 (no experimental GO, no cited UniProt Function note, no Reactome reaction) and the
-  RNA genes RNU4ATAC, RNU7-1, SNORA31 (GO has only IEA lines or none). Each needs one paper showing what the gene
-  product does, checked with the G3.5 checker (`scripts/evidence/link_evidence.py`); no longer waits on the login: pending route
-  (top of Ready).
-  Step out first: UniProt's disease notes for these genes cite the case reports (`iei_uniprot.tsv`), which often
-  show the molecular defect. Up to 9 rows gain.
+- **G2.7 note from G2.13d:** sample the 9 paper steps (`data/immunology/iei_paper_steps.tsv`) first. FAT4 and PAX1
+  each rest on one review sentence (FAT4's about mice); SAMD9L's and RNU7-1's include reviews too. Does the paper's own
+  data show the step?
 - **G2.9i Three remaining ambiguous rows** (from G2.9g and G2.13c). POLR3A and SH2B3 fit no available candidate
   by inheritance. TRAF3 awaits the OMIM override decision under Blocked on Dan.
 - **G2.16b Checked quotes for the 18 cells' lineage and markers** (code; after G2.16). Neutrophil, granulocyte,
@@ -422,6 +417,12 @@ Any time:
 - Evidence kinds: keep the 13 kinds, store the ECO code, weights from a table (task C4).
 
 ## Done (last 7 days)
+
+- 2026-12-12 pull request 71 (G2.13d, Opus 5.5): steps from papers for the last 9 step-less inborn errors. **Inborn-
+  errors share 429 to 438 of 559 (76.7 to 78.4 percent)**; all 9 gain a GO process with checked quotes (28 quotes, 25
+  papers; Opus kept 28 of Haiku's 34). UniProt's and HPO's case reports, read first, settled 4 of 9 (rule 4 in part).
+  The step layer is now done: the 19 rows left without a step have no gene (15), an unresolved symbol (2), or no
+  disease (GIMAP6, MAP1LC3B2). Symptoms cap the share (121 rows without).
 
 - 2026-12-12 pull request 69 (G3.13b, Opus 5.5): Parkinson's next symptoms. **Symptoms 12 to 15 of 124 (9.7 to
   12.1 percent), still Parkinson's lowest share.** The 16 links one paper short or below read to 48 papers through the

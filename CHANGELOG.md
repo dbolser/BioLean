@@ -2,6 +2,26 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-12 (G2.13d: steps from papers for the last 9 step-less inborn errors)
+
+- **Inborn-errors share 429 to 438 of 559 (76.7 to 78.4 percent).** All 9 rows that had a symptom but no step gain one:
+  FAT4 (lymph vessel development), PAX1 (thymus development), SAMD9L (negative regulation of cell proliferation),
+  SASH3 (positive regulation of T cell activation), SP110 and ZBTB24 (positive regulation of transcription), RNU4ATAC
+  (mRNA splicing), RNU7-1 (histone mRNA 3' end processing), SNORA31 (rRNA pseudouridine synthesis). Rows with a step:
+  531 to 540. Each step is `product involved in GO process`, with 1 to 7 papers (25 in all) whose quotes Haiku marked
+  sound and Opus confirmed.
+- **Rule 4 paid in part.** The case reports UniProt's disease note (or HPO, for the RNA genes) cites, read first,
+  gave a confirmed quote for 4 of 9 (RNU4ATAC, SAMD9L, SASH3, SNORA31); the other 5 needed the Europe PMC search.
+  SP110's search found only a quote about regulation *of* SP110; its step comes from the 2000 report that SP110
+  activates a reporter gene (PMID 10913195), added as a seed paper on a second run.
+- **Opus rejected 6 of Haiku's 34 sound quotes:** the SP110 quote above, 4 RNU7-1 quotes that name the U7 snRNP but
+  not the U7 RNA, and a SASH3 quote that lists patients' findings (mitogen, not T cell receptor, stimulation) without saying the deficiency causes them. As in G2.17b, Haiku alone is too
+  lenient.
+- **Weakest steps:** FAT4's and PAX1's single papers are reviews (or a review's sentence) citing other work, FAT4's
+  about mice. They pass the checker's test; G2.7's paper audit should sample them first.
+- About 0.85 M Haiku and 0.14 M Opus subagent tokens (pending route, C13b; the `claude` CLI login is still expired);
+  60 quotes from 49 papers checked.
+
 ## 2026-12-12 (G3.13b, Parkinson's next symptoms)
 
 - **Parkinson's symptoms 12 to 15 of 124 (9.7 to 12.1 percent); still the lowest share, so G3's measure for
