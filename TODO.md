@@ -47,6 +47,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 ## In progress
 
 - G3.12e aHUS: the broken link and the other checklists: Opus, delegated thread, 2026-12-12 22:30 UTC.
+- G2.16e the 22 cells G2.16d left out (review round on the marker statements): Opus, delegated thread, 2026-12-12 22:24 UTC.
 
 ## Ready
 
