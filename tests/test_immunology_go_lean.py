@@ -1,0 +1,80 @@
+"""G2.3: the GO annotation import covers every G2 gene product, its evidence is mapped through the C4 table, and the
+summary it prints agrees with the Lean it generated."""
+import csv, pathlib, re, subprocess, sys
+
+import pytest
+
+from biolean.evidence import lookup
+
+ROOT = pathlib.Path(__file__).parents[1]
+DATA = ROOT / 'data' / 'immunology'
+LEAN = ROOT / 'BioLean' / 'Lib' / 'Immune'
+SCRIPT = ROOT / 'scripts' / 'immunology' / 'import_go.py'
+PARTS = sorted(LEAN.glob('GOAnnotations[0-9]*.lean'))
+STMT = re.compile(r'^  (\w+?)([PR]) (\w+) (\(?GO_\d{7}[^\[]*) \[(.*)\]', re.M)
+
+
+def tsv(name):
+    with open(DATA / name, newline='', encoding='utf-8') as f:
+        return list(csv.DictReader(f, delimiter='\t'))
+
+
+def statements():
+    """(helper, subject, object expression, evidence items) of every generated statement."""
+    return [(h + k, s, o.strip(), re.findall(r'(\w+) (\d+) (\d+)', ev))
+            for p in PARTS for h, k, s, o, ev in STMT.findall(p.read_text())]
+
+
+def test_every_g2_gene_is_imported_in_list_order():
+    ids = [r['id'] for r in tsv('genes.tsv')]
+    defined = [m for p in PARTS for m in re.findall(r'^def gene_(\S+) : Gene := ⟨"([^"]+)"', p.read_text(), re.M)]
+    assert [curie for _, curie in defined] == ids
+    assert all(name == re.sub(r'\W', '_', curie) for name, curie in defined)
+
+
+def test_summary_tsv_matches_the_lean():
+    stmts = statements()
+    rows = tsv('go_stated.tsv')
+    assert sum(int(r['statements']) for r in rows if r['list'] == 'genes') == len(stmts)
+    stated = {re.search(r'GO_(\d{7})', o)[1] for _, _, o, _ in stmts}
+    procs = [r for r in rows if r['list'] == 'processes']
+    assert [r['id'] for r in procs] == [r['id'] for r in tsv('processes.tsv')]
+    assert {r['id'][3:] for r in procs if int(r['statements'])} == stated & {r['id'][3:] for r in procs}
+    index = (LEAN / 'GOAnnotations.lean').read_text()
+    assert re.search(rf'theorem statements_length : statements.length = {len(stmts)} ', index)
+    assert re.search(rf'theorem genes_length : genes.length = {len(tsv("genes.tsv"))} ', index)
+
+
+def test_evidence_uses_the_c4_table_and_pinned_years():
+    helpers = (LEAN / 'GOHelpers.lean').read_text()
+    years = {r['pmid']: r['year'] for r in tsv('go_pmid_years.tsv')}
+    makers = re.findall(r'def (\w+) \(pmid year : Nat\) : Evidence :=\n  \{ pmid, year, kind := \.(\w+), '
+                        r'eco := some "(ECO:\d{7})"', helpers)
+    for code, kind, eco in makers:
+        assert (lookup(code).kind, lookup(code).eco_id) == (kind, eco)
+    defined = set(re.findall(r'^def (\w+) \(pmid year : Nat\)', helpers, re.M))
+    assert defined and len(defined) == len(makers)
+    for _, _, _, ev in statements():
+        assert ev
+        for code, pmid, year in ev:
+            assert code in defined and years[pmid] == year
+
+
+def test_context_comes_only_from_cell_anatomy_and_component():
+    for _, _, obj, _ in statements():
+        if '.inCtx' in obj:
+            fields = re.findall(r'(\w+) := (\w+)', obj)
+            assert fields and all(f in ('anatomy', 'cellType', 'component') for f, _ in fields), obj
+
+
+def test_generated_files_are_current():
+    """Regenerates from the cached GO files; skipped when the downloads are not cached."""
+    sys.path.insert(0, str(SCRIPT.parent))
+    import import_go
+    bl = import_go.bl
+    bl.URL['uberon'] = import_go.UBERON_URL
+    for key in ('go', 'gaf', 'cl', 'uberon'):
+        name = bl.URL[key].rsplit('/', 1)[-1]
+        if not (bl.CACHE / bl.hashlib.sha256(bl.URL[key].encode()).hexdigest()[:12] / name).exists():
+            pytest.skip(f'{name} not cached; run scripts/immunology/import_go.py once')
+    subprocess.run([sys.executable, str(SCRIPT), '--check'], check=True, capture_output=True)
