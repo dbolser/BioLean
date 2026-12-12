@@ -15,7 +15,7 @@ def test_every_textbook_statement_reads_back() -> None:
     written = [s for s in st.values() if s.module.startswith("BioLean.Lib.ALevel.")]
     assert len(written) == 391  # claims written per specification row (task G1.4)
     kimball = [s for s in st.values() if s.module.startswith("BioLean.Lib.TextbookClaimsKimball.")]
-    assert len(kimball) == 197  # Kimball now and with_context claims (task G1.11b)
+    assert len(kimball) == 189  # Kimball now and with_context claims (task G1.11b)
     assert len(st) - len(written) - len(kimball) == 1965  # 2,071 definitions; 106 ids restated in round 3 replace round 2's
     assert all(s.compiled for s in st.values())
     for sid in st:
@@ -239,7 +239,7 @@ def test_g1_reports_heading_rows() -> None:
     meta = g1.counts()["_meta"]
     assert (meta["heading_rows"], meta["heading_rows_pinned"], meta["required_facts"]) == (121, 12, 73)
     # Claims written for section 3.1 (G1.4) state 58 of its 73 facts; before, none was stated.
-    assert (meta["pinned_rows_judged"], meta["facts_judged"], meta["facts_stated"]) == (12, 73, 57)  # 58 before the G1.11b rerun
+    assert (meta["pinned_rows_judged"], meta["facts_judged"], meta["facts_stated"]) == (12, 73, 58)
 
 
 # Choosing claims with the judge in the loop (task G1.12)
@@ -287,7 +287,7 @@ def test_rows_read_mapper_claims_then_chosen_then_written_ones() -> None:
 
 def test_g1_after_selection() -> None:
     g = g1.counts()["AQA knowledge rows (G1)"]
-    assert (g["whole"], g["part"], g["none"], g["no claims"]) == (40, 104, 27, 130)  # after G1.4 and G1.11b (Kimball)
+    assert (g["whole"], g["part"], g["none"], g["no claims"]) == (41, 104, 27, 129)  # after G1.4 and G1.11b (Kimball)
 
 
 def test_select_prompt_changes_bump_the_version() -> None:
@@ -338,11 +338,11 @@ def test_refinement_reads_back() -> None:
 def test_second_judge_on_the_written_section() -> None:
     """Opus read the same section 3.1 rows as the Haiku judge: 39 whole against 37, the same verdict on 44 of 52 at
     G1.4. The Opus file is a record of G1.4's inputs: any claim added to the library shifts the retriever's weights and
-    so the selector's candidates. G1.11b's rerun (Kimball claims, none chosen in 3.1) changed 18 of the 52 inputs; Haiku
-    still says 37 whole and now agrees with Opus on 46."""
+    so the selector's candidates. G1.11b's rerun (Kimball claims, none chosen in 3.1) changed 17 of the 52 inputs; Haiku
+    now says 38 whole and agrees with Opus on 45."""
     opus = judge.load_verdicts(judge.JUDGE_DIR / "written-3.1-opus.tsv")
     haiku = judge.load_verdicts(g1.VERDICTS_TSV)
     assert len(opus) == 52
     assert sum(v["verdict"] == "yes" for v in opus.values()) == 39
-    assert sum(haiku[k]["verdict"] == "yes" for k in opus) == 37
-    assert sum(haiku[k]["verdict"] == v["verdict"] for k, v in opus.items()) == 46
+    assert sum(haiku[k]["verdict"] == "yes" for k in opus) == 38
+    assert sum(haiku[k]["verdict"] == v["verdict"] for k, v in opus.items()) == 45

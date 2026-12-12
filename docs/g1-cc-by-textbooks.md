@@ -252,7 +252,7 @@ round-2 fields and a Lean pass are next (board).
 
 ## G1.11b: the `now` and `with_context` claims to Lean (2026-12-12, Opus 5.5)
 
-**197 of the 1,944 claims compile** (128 of 908 `now`, 69 of 1,036 `with_context`), in
+**189 of the 1,944 claims compile** (128 of 908 `now`, 61 of 1,036 `with_context`), in
 `BioLean/Lib/TextbookClaimsKimball/` (one module per unit, at most 66 statements; a default build target).
 The bulk run's bins said 1,944 "fit the core", but its records had no CURIEs and no subject, sign or target;
 grounding, not the logic, is what stops the rest. Pipeline (`scripts/textbook/kimball_lean.py`):
@@ -270,17 +270,20 @@ grounding, not the logic, is what stops the rest. Pipeline (`scripts/textbook/ki
    the restriction the statement says more than the source (30 claims; review of PR 41).
 5. Emitted through `emit_lean_m3.statements()`, the OpenStax round-3 reader. Lean rejected 1 (respiration
    "produces" CO2: RO's domain wants a continuant; it should be has output), listed in
-   `data/textbook/kimball/lean/skip.tsv`. The same list leaves out 4 statements a review found unsound because the
-   agent changed: LEAFY alone where the source says LEAFY plus UFO (twice), the taxon Sorghum for the mutation it
-   carries, and the XPB protein for mutations in it. Most compound-sentence claims are sound (one conjunct of an
+   `data/textbook/kimball/lean/skip.tsv`. The same list leaves out 12 statements a review found unsound because the
+   agent or an experimental condition changed: LEAFY alone where the source says LEAFY plus UFO (twice), the taxon
+   Sorghum for the mutation it carries, the XPB protein for mutations in it, rapamycin and glucose effects seen only
+   in engineered mice stated for mice (4), a GATA3-targeted antisense drug stated for all antisense oligonucleotides,
+   two gene-transplant results, and a germfree-mouse finding stated for all organisms. A scan of every compiled
+   claim whose sentence describes an experiment found these; the rest state what the sentence states. Most compound-sentence claims are sound (one conjunct of an
    "and" is a true weakening); joint agents are not, and the round-3 fields cannot state them.
 
-Why the other 1,747 were dropped: 1,509 have a thing no term fits (plant anatomy, which needs PO; soils, food
+Why the other 1,755 were dropped: 1,509 have a thing no term fits (plant anatomy, which needs PO; soils, food
 chains and habitats, ENVO; genes and loci, SO; lab apparatus; hydrogen bonds and electronegativity); 90 "other";
 41 need a context the fields cannot hold (11 with no statement, 30 with one); 21 no sign; 21 a process description;
 14 a quantity; 24 orderings, compound sentences, necessity, disjunctions or definitions; 3 label mismatches; then the
 round-3 reader dropped 15 effects whose target did not fit the object's kind and 4 disjunctions; Lean rejected 1;
-review left out 4.
+review left out 12.
 
 **Signed effects in the `now` claims** (PR 37 review): of 908 `now` claims, 128 compile: 64 effects with a sign,
 53 relations and 11 quantified statements. 16 `now` claims state an effect with no direction ("regulates",
@@ -291,11 +294,11 @@ contributes to condition", which has no sign; that is the honest form. 10 are "i
 transplant with its context on the wrong entity; "glucose increases insulin", true in general but the sentence was
 about an experiment).
 
-**G1 after rerunning the selector and the judge on main with G1.4's written claims: 12.6 to 13.3 percent (38 to 40
-of 301 rows whole).** One of the two is Kimball's: row 3.6.4.2-1 (what changes blood glucose) is whole with
-Kimball's "insulin lowers blood glucose" beside OpenStax's adrenaline and glucagon claims. The other moves (3.1.8-3
-and 3.4.2-3 to whole, 3.1.4.1-7 to in part) are selector reruns, which G1.4 also saw move about 2 rows: adding claims shifts the retriever's weights, so 18 of
-the 52 section 3.1 rows got new candidates though none chose a Kimball claim; facts stated went 58 to 57. G1.4's Opus
+**G1 after rerunning the selector and the judge on main with G1.4's written claims: 12.6 to 13.6 percent (38 to 41
+of 301 rows whole).** One of the three is Kimball's: row 3.6.4.2-1 (what changes blood glucose) is whole with
+Kimball's "insulin lowers blood glucose" beside OpenStax's adrenaline and glucagon claims. The other two (3.1.8-3
+and 3.4.2-3 to whole) are selector reruns, which G1.4 also saw move about 2 rows: adding claims shifts the retriever's weights, so 17 of
+the 52 section 3.1 rows got new candidates though none chose a Kimball claim; facts stated stay 58. G1.4's Opus
 second-judge file (`written-3.1-opus.tsv`) is now a record of G1.4's inputs, not of today's. 11 rows chose
 a Kimball claim; 8 of them went from no claim or "no" to "in part" (vaccination against tetanus, HIV and AIDS, a
 carcinogen in mice, acetylcholinesterase at the synapse twice, adrenaline's action on blood glucose, transcription
