@@ -87,7 +87,7 @@ def search_report(d: Path, ref: str) -> dict[str, Any]:
         total = s["cost_total_usd"]
         out[m] = {
             "searcher": s["searcher_model"], "checker": s["checker_model"], "links": len(links),
-            "papers_read": sum(x["papers_read"] or 0 for x in s["links"]),
+            "papers_read": sum(x.get("papers_read") or 0 for x in s["links"]),  # a waiting link has none
             "quotes_proposed": len(rows),
             "quotes_found_in_paper": sum(r["found_in"] not in ("", "not found") for r in rows),
             "sound": len(sound), "checked_by_reference": sum(key(r) in refm for r in sound),

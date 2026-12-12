@@ -374,7 +374,7 @@ def test_pending_run_takes_three_rounds_and_matches_a_direct_run(tmp_path: pathl
                         le.EuropePMC(le.Cache(tmp_path / "c0"), FakeWeb()))  # fmt: skip
     out, pend = tmp_path / "out", tmp_path / "pending.json"
     out.mkdir()
-    earlier = {c: "" for c in le.MARK_COLUMNS} | {"id": "X1-01", "link": "X1", "pmid": "1", "sound": "no"}
+    earlier = {c: "" for c in le.MARK_COLUMNS} | {"id": "X1-01", "link": "X1", "pmid": "1", "sound": "yes"}
     le.write_marks(out / "marks.tsv", [earlier])
     a = args(tmp_path, links, lean=None, pending=str(pend))
     rounds = []
@@ -386,7 +386,7 @@ def test_pending_run_takes_three_rounds_and_matches_a_direct_run(tmp_path: pathl
             break
         assert summary["links_pending"] == 1 and summary["links"] == [{"link": "X1", "pending": True,
                                                                        "earlier_rows_kept": 1}]  # fmt: skip
-        assert le.read_tsv(out / "marks.tsv") == [earlier]
+        assert le.read_tsv(out / "marks.tsv") == [earlier] and summary["sound_quotes"] == 0
         _agents_answer(pend, tmp_path)
     assert len(rounds) == 4 and rounds[-1] == 0 and json.loads(pend.read_text()) == []
     assert rounds[0] == 2  # seed extraction and the search queries, asked side by side

@@ -850,7 +850,8 @@ def finish(out: Path, links: list[Link], rows: list[dict[str, str]], summary: di
     """Rows of links that wait on a pending call are the earlier run's (`earlier_rows`), so the Lean file renders
     from the same marks as before for them."""
     write_marks(out / "marks.tsv", rows)
-    sound = sum(r["sound"] == "yes" for r in rows)
+    waiting = {x["link"] for x in summary["links"] if x.get("pending")}  # their kept rows cost nothing in this run
+    sound = sum(r["sound"] == "yes" for r in rows if r["link"] not in waiting)
     total = summary["cost_searcher_usd"] + summary["cost_checker_usd"]
     summary.update(sound_quotes=sound, cost_total_usd=round(total, 6),
                    cost_per_sound_quote_usd=round(total / sound, 6) if sound else None,
