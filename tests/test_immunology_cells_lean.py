@@ -111,15 +111,22 @@ def test_mouse_functions():
     assert re.search(r'^#guard \((mgi_CL_\d{7}( \+\+ )?)+\)\.all Statement\.taxonConsistent$', go, re.M)
     stated_rows = tsv('cells_stated.tsv')
     pinned = dict(re.findall(r'theorem with_(\w+) : .* = (\d+) :=', lean))
-    no_mouse = sum(bool(r['def_pmids']) and int(r['lineage']) > 0 and int(r['markers']) > 0 and
-                   any(int(r[k]) > 0 for k in ('functions', 'go_functions', 'gocam_functions', 'def_text_functions'))
-                   for r in stated_rows)
-    assert int(pinned['all_paper_no_mouse']) <= no_mouse <= int(pinned['all_paper'])
+    with open(DATA / 'cell_def_functions.tsv', newline='', encoding='utf-8') as f:
+        human_def = {r['id'] for r in csv.DictReader((l for l in f if not l.startswith('#')), delimiter='\t')
+                     if r['verdict'] == 'accepted' and r['taxon'] == 'human'}
+    base = lambda r: bool(r['def_pmids']) and int(r['lineage']) > 0 and int(r['markers']) > 0
+    # functions with a paper for sure (CL axioms carry the definition's; GO annotations and human definition text their own)
+    sure = sum(base(r) and (int(r['functions']) > 0 or int(r['go_functions']) > 0 or r['id'] in human_def)
+               for r in stated_rows)
+    # plus GO-CAM functions, whose items may cite only a GO_REF
+    most = sum(base(r) and (int(r['functions']) > 0 or int(r['go_functions']) > 0 or int(r['gocam_functions']) > 0
+                            or r['id'] in human_def) for r in stated_rows)
+    assert sure <= int(pinned['all_paper_no_mouse']) <= most < int(pinned['all_paper'])
 
 
 def test_definition_text_functions():
     """G2.17b: each accepted row of cell_def_functions.tsv is one `cell capable_of process` in the cell's `deftext_` list,
-    last in `Cell.go`, citing the row's paper with its quote; and each quote is in that row's own reason chain."""
+    last in `Cell.go`, citing the row's paper with its quote; mouse-evidence rows are stated in a mouse context."""
     lean, go = LEAN.read_text(), GO_LEAN.read_text()
     with open(DATA / 'cell_def_functions.tsv', newline='', encoding='utf-8') as f:
         rows = [r for r in csv.DictReader((l for l in f if not l.startswith('#')), delimiter='\t')]

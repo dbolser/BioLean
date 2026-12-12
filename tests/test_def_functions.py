@@ -34,11 +34,11 @@ def test_pinned_accepted_rows_name_both_checkers_and_a_species():
 
 
 def test_reference_sample_is_in_the_run():
-    got = {r['id']: r for r in rows('cell_def_functions.tsv')}
+    import def_functions as d
+    got = {r['id'] for r in rows('cell_def_functions.tsv')}
     ref = rows('cell_def_functions_reference.tsv')
     assert len(ref) == 40 and all(r['id'] in got for r in ref)
-    same = sum((got[r['id']]['verdict'] == 'accepted') == (r['accept'] == 'yes') for r in ref)
-    assert same == 38  # the two that differ are noted in the reference (the recheck was right)
+    assert d.agree(None) == (38, 40)  # the two that differ are noted in the reference (the recheck was right)
 
 
 def test_candidates_prefer_shared_words():
@@ -70,6 +70,18 @@ def test_one_accepts_a_rechecked_quote_with_its_species(monkeypatch):
     r = run_one(monkeypatch, GOOD, SOUND, {'sound': True, 'species': 'mouse', 'reason': 'ok'})
     assert (r['verdict'], r['go_id'], r['pmid'], r['taxon']) == ('accepted', 'GO:1', 1, 'mouse')
     assert r['model'] == 'haiku,opus'
+
+
+def test_one_prefers_human_evidence(monkeypatch):
+    import def_functions as d
+    cell = {**CELL, 'pmids': [1, 2]}
+    rechecks = iter([{'sound': True, 'species': 'mouse', 'reason': 'm'}, {'sound': True, 'species': 'human', 'reason': 'h'}])
+    answers = {d.EXTRACT: GOOD, d.CHECK: SOUND}
+    monkeypatch.setattr(d, 'call', lambda model, system, prompt, schema:
+                        (answers[system] if system in answers else next(rechecks), model, 0.0))
+    monkeypatch.setattr(d, 'abstract', lambda p: ABSTRACT)
+    r = d.one(cell, 'haiku', {'GO:1': ('antibody secretion', '')}, {'antibody secretion': {'GO:1'}}, 'opus')
+    assert (r['verdict'], r['pmid'], r['taxon']) == ('accepted', 2, 'human')
 
 
 def test_one_rejects_what_the_rechecker_rejects(monkeypatch):

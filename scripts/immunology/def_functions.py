@@ -31,7 +31,7 @@ Usage:
   uv run python scripts/immunology/def_functions.py run --model haiku [--sample 20 --seed 1]
   uv run python scripts/immunology/def_functions.py agree
 """
-import argparse, collections, csv, hashlib, json, pathlib, random, re, subprocess, sys, time, urllib.parse
+import argparse, collections, csv, hashlib, json, pathlib, random, re, sys, threading, time, urllib.parse
 from concurrent.futures import ThreadPoolExecutor
 
 ROOT = pathlib.Path(__file__).parents[2]
@@ -39,7 +39,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).parent))
 sys.path.insert(0, str(ROOT / 'scripts' / 'evidence'))
 import build_lists as bl  # noqa: E402
 import import_cl as ic  # noqa: E402
-from link_evidence import find_quote, norm, plain  # noqa: E402
+from link_evidence import ClaudeCLI, find_quote, norm, plain  # noqa: E402
 
 OUT = ROOT / 'data' / 'immunology' / 'cell_def_functions.tsv'
 REF = ROOT / 'data' / 'immunology' / 'cell_def_functions_reference.tsv'
@@ -130,7 +130,9 @@ def cached(kind, key, fn):
     if p.exists(): return json.loads(p.read_text())
     val = fn()
     p.parent.mkdir(parents=True, exist_ok=True)
-    p.write_text(json.dumps(val))
+    tmp = p.with_suffix(f'.{threading.get_ident()}.part')  # workers share papers: never let one read a half-written file
+    tmp.write_text(json.dumps(val))
+    tmp.replace(p)
     return val
 
 
@@ -160,17 +162,8 @@ def call(model, system, prompt, schema):
             PENDING.append({'key': cache_path('model', [model, system, prompt]).stem, 'model': model, 'system': system,
                             'prompt': prompt, 'schema': schema})
             raise Pending
-        cmd = ['claude', '-p', prompt, '--model', model, '--system-prompt', system, '--tools', '', '--setting-sources',
-               '', '--no-session-persistence', '--output-format', 'json', '--json-schema', json.dumps(schema)]
-        for attempt in range(3):
-            proc = subprocess.run(cmd, capture_output=True, text=True, timeout=600, cwd=CACHE)
-            if not proc.returncode: break
-            if attempt == 2: raise RuntimeError(f'claude exited {proc.returncode}: {proc.stderr[-500:]}')
-            time.sleep(10)
-        out = json.loads(proc.stdout)
-        so = out.get('structured_output') or json.loads(out['result'])
-        return {'answer': so, 'model': ','.join(sorted(out.get('modelUsage', {}))) or model,
-                'cost': float(out.get('total_cost_usd', 0))}
+        r = ClaudeCLI(model)(system, prompt, schema)
+        return {'answer': r.output, 'model': r.model, 'cost': r.cost}
     r = cached('model', [model, system, prompt], go)
     return r['answer'], r['model'], r['cost']
 
@@ -237,18 +230,22 @@ def one(cell, model, bp, names, recheck):
                                        f'Quote: {" ".join(ck["quote"].split())}', RECHECK_SCHEMA, by=recheck)
         except Pending: pending = True
     if pending: raise Pending
-    reasons = []
+    reasons, kept = [], None  # the first sound paper in CL's order, human evidence before mouse
     for p, ck, a in checks:
         if ck is None: reasons.append(f'{p}: no abstract'); continue
         r = f'{p}: {" ".join(ck["reason"].split())}'
         if p in rechecks:
             r += f' Recheck: {" ".join(rechecks[p]["reason"].split())}'
-            if rechecks[p]['sound'] and rechecks[p]['species'] in TAXA:
-                row.update(pmid=p, taxon=rechecks[p]['species'], quote=' '.join(ck['quote'].split()), reason=r)
-                return done('accepted')
-            if rechecks[p]['sound']: r += f' (evidence in {rechecks[p]["species"]} species)'
+            sp = rechecks[p]['species']
+            if rechecks[p]['sound'] and sp in TAXA:
+                if kept is None or TAXA.index(sp) < TAXA.index(kept['taxon']):
+                    kept = dict(pmid=p, taxon=sp, quote=' '.join(ck['quote'].split()), reason=r)
+            elif rechecks[p]['sound']: r += f' (evidence in {sp} species)'
         elif ck['supports']: r += ' (quote not found)'
         reasons.append(r)
+    if kept:
+        row.update(kept)
+        return done('accepted')
     row['reason'] = ' | '.join(reasons)
     if rechecks: return done('rejected_on_recheck')
     return done('no_abstract' if all(r.endswith('no abstract') for r in reasons) else 'not_supported')
@@ -283,7 +280,8 @@ def run(a):
                 'read by import_cl.py\n')
         w = csv.DictWriter(f, FIELDS, delimiter='\t', lineterminator='\n')
         w.writeheader()
-        w.writerows(sorted(have.values(), key=lambda r: order.index(r['id'])))
+        w.writerows(sorted((r for r in have.values() if r['id'] in order), key=lambda r: order.index(r['id'])))  # a cell
+        # that has since gained a function from another source leaves the file
     if a.pending:
         a.pending.write_text(json.dumps(PENDING, indent=1))
         print(f'{len(PENDING)} model calls pending, written to {a.pending}; answer them, then `fill`')
@@ -334,6 +332,7 @@ def agree(a):
         if not same: print(f'differs: {g["id"]} {g["label"]}: model {g["verdict"]} {g["go_label"]}; reference {r["accept"]} '
                            f'({r["note"]})')
     print(f'agree on {ok} of {len(rows)}')
+    return ok, len(rows)
 
 
 def main():
