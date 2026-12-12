@@ -1,0 +1,169 @@
+{
+ "_about": "G3.10c: the 12 step-to-step links of the DisMech rheumatoid arthritis skeleton (BioLean/Lib/Diseases/RheumatoidArthritis.lean, commit 6785e66), signed. DisMech lists each target downstream of its agent; every link reads 'agent raises target' (none is a brake). seed_pmids are the papers DisMech cites on the link (rule 4: read first). Statements go to BioLean/Lib/Diseases/RheumatoidArthritis/StepStatements.lean; scripts/diseases/render_step_chains.py chains them onto the symptom and gene joins.",
+ "context": "rheumatoid arthritis",
+ "lean": {
+  "imports": [
+   "BioLean",
+   "BioLean.Lib.Diseases.RheumatoidArthritis"
+  ],
+  "namespace": "BioLean.Diseases.RheumatoidArthritis"
+ },
+ "links": [
+  {
+   "id": "D-cytokines-centralPain",
+   "agent": "Inflammatory Cytokine Production",
+   "effect": "raises",
+   "target": "Centrally Mediated Pain and Central Sensitization",
+   "meaning": "Pro-inflammatory cytokines (TNF, IL-1beta, IL-6, IL-17) from inflamed joints act on the spinal cord or brain (microglia, dorsal horn neurons) to cause central sensitization, central pain amplification or widespread pain in rheumatoid arthritis or inflammatory arthritis models. The quote itself must name both ends (or a plain synonym) and say that the first causes, drives, induces or promotes the second; co-occurrence, a list of rheumatoid arthritis features, or a drug's effect alone is not the link.",
+   "lean": {
+    "name": "step_cytokines_centralPain",
+    "text": "inflammatory cytokine production raises central sensitization",
+    "claim": ".effect s_inflammatoryCytokineProduction .pos (.phenotype s_centrallyMediatedPainAndCentralSensitization)"
+   }
+  },
+  {
+   "id": "D-hypoxia-glycolysis",
+   "agent": "Inflammatory-Induced Hypoxic Microenvironment",
+   "effect": "raises",
+   "target": "Glycolytic Reprogramming of Inflammatory Cells",
+   "meaning": "Low oxygen in the inflamed synovium (hypoxia, HIF-1alpha) switches synovial fibroblasts, macrophages or T cells to glycolysis (raised glycolytic enzymes such as HK2, PFKFB3, GLUT1, or lactate production). The quote itself must name both ends (or a plain synonym) and say that the first causes, drives, induces or promotes the second; co-occurrence, a list of rheumatoid arthritis features, or a drug's effect alone is not the link.",
+   "lean": {
+    "name": "step_hypoxia_glycolysis",
+    "text": "synovial hypoxia raises glycolytic reprogramming",
+    "claim": ".effect s_inflammatoryInducedHypoxicMicroenvironment .pos (.process s_glycolyticReprogrammingOfInflammatoryCells)"
+   }
+  },
+  {
+   "id": "D-glycolysis-cytokines",
+   "agent": "Glycolytic Reprogramming of Inflammatory Cells",
+   "effect": "raises",
+   "target": "Inflammatory Cytokine Production",
+   "meaning": "Raised glycolysis in synovial macrophages, fibroblasts or T cells drives their production of pro-inflammatory cytokines (TNF, IL-1beta, IL-6, IL-17); for example, blocking glycolysis lowers the cytokines. The quote itself must name both ends (or a plain synonym) and say that the first causes, drives, induces or promotes the second; co-occurrence, a list of rheumatoid arthritis features, or a drug's effect alone is not the link.",
+   "lean": {
+    "name": "step_glycolysis_cytokines",
+    "text": "glycolytic reprogramming raises inflammatory cytokine production",
+    "claim": ".effect s_glycolyticReprogrammingOfInflammatoryCells .pos (.process s_inflammatoryCytokineProduction)"
+   }
+  },
+  {
+   "id": "D-glycolysis-lactate",
+   "agent": "Glycolytic Reprogramming of Inflammatory Cells",
+   "effect": "raises",
+   "target": "Lactate-Mediated Signaling and Epigenetic Modification",
+   "meaning": "Glycolysis in synovial cells produces lactate that accumulates in the joint and acts as a signal (lactate receptors or transporters, histone or protein lactylation, other epigenetic marks) on synovial or immune cells. The quote itself must name both ends (or a plain synonym) and say that the first causes, drives, induces or promotes the second; co-occurrence, a list of rheumatoid arthritis features, or a drug's effect alone is not the link.",
+   "lean": {
+    "name": "step_glycolysis_lactate",
+    "text": "glycolytic reprogramming raises lactate signalling and lactylation",
+    "claim": ".effect s_glycolyticReprogrammingOfInflammatoryCells .pos (.phenotype s_lactateMediatedSignalingAndEpigeneticModification)"
+   }
+  },
+  {
+   "id": "D-lactate-hyperplasia",
+   "agent": "Lactate-Mediated Signaling and Epigenetic Modification",
+   "effect": "raises",
+   "target": "Synovial Hyperplasia",
+   "meaning": "Lactate, or lactylation and the epigenetic changes it causes, drives synovial fibroblast proliferation, survival, migration or invasion, or synovial hyperplasia and pannus. The quote itself must name both ends (or a plain synonym) and say that the first causes, drives, induces or promotes the second; co-occurrence, a list of rheumatoid arthritis features, or a drug's effect alone is not the link.",
+   "lean": {
+    "name": "step_lactate_hyperplasia",
+    "text": "lactate signalling raises synovial hyperplasia",
+    "claim": ".effect s_lactateMediatedSignalingAndEpigeneticModification .pos (.phenotype s_synovialHyperplasia)"
+   }
+  },
+  {
+   "id": "D-lactate-destruction",
+   "agent": "Lactate-Mediated Signaling and Epigenetic Modification",
+   "effect": "raises",
+   "target": "Cartilage and Bone Destruction",
+   "meaning": "Lactate, or lactylation and the epigenetic changes it causes, drives cartilage or bone destruction in the joint (matrix metalloproteinases, osteoclast formation, erosions). The quote itself must name both ends (or a plain synonym) and say that the first causes, drives, induces or promotes the second; co-occurrence, a list of rheumatoid arthritis features, or a drug's effect alone is not the link.",
+   "lean": {
+    "name": "step_lactate_destruction",
+    "text": "lactate signalling raises cartilage and bone destruction",
+    "claim": ".effect s_lactateMediatedSignalingAndEpigeneticModification .pos (.phenotype s_cartilageAndBoneDestruction)"
+   }
+  },
+  {
+   "id": "D-hyperplasia-destruction",
+   "agent": "Synovial Hyperplasia",
+   "effect": "raises",
+   "target": "Cartilage and Bone Destruction",
+   "meaning": "Hyperplastic synovium (proliferating or invasive synovial fibroblasts, pannus) invades and destroys articular cartilage and bone. The quote itself must name both ends (or a plain synonym) and say that the first causes, drives, induces or promotes the second; co-occurrence, a list of rheumatoid arthritis features, or a drug's effect alone is not the link.",
+   "lean": {
+    "name": "step_hyperplasia_destruction",
+    "text": "synovial hyperplasia raises cartilage and bone destruction",
+    "claim": ".effect s_synovialHyperplasia .pos (.phenotype s_cartilageAndBoneDestruction)"
+   },
+   "seed_pmids": [
+    32071294
+   ]
+  },
+  {
+   "id": "D-mucosa-periodontal",
+   "agent": "Mucosal Origins and Dysbiosis",
+   "effect": "raises",
+   "target": "Periodontal Neutrophil Hypercitrullination by Leukotoxin A",
+   "meaning": "Dysbiosis at a mucosal surface, here periodontal infection with Aggregatibacter actinomycetemcomitans (or Porphyromonas gingivalis), causes hypercitrullination of proteins in neutrophils (for A. actinomycetemcomitans through its leukotoxin A, which activates peptidylarginine deiminases). The quote itself must name both ends (or a plain synonym) and say that the first causes, drives, induces or promotes the second; co-occurrence, a list of rheumatoid arthritis features, or a drug's effect alone is not the link.",
+   "lean": {
+    "name": "step_mucosa_periodontal",
+    "text": "periodontal dysbiosis raises neutrophil hypercitrullination",
+    "claim": ".effect s_mucosalOriginsAndDysbiosis .pos (.activity s_periodontalNeutrophilHypercitrullinationByLeukotoxinA)"
+   },
+   "seed_pmids": [
+    27974664
+   ]
+  },
+  {
+   "id": "D-periodontal-nets",
+   "agent": "Periodontal Neutrophil Hypercitrullination by Leukotoxin A",
+   "effect": "raises",
+   "target": "Neutrophil Extracellular Trap Formation",
+   "meaning": "Leukotoxin A, or the peptidylarginine deiminase activity it switches on in neutrophils, causes neutrophil extracellular trap formation or a NET-like release of citrullinated cargo. The quote itself must name both ends (or a plain synonym) and say that the first causes, drives, induces or promotes the second; co-occurrence, a list of rheumatoid arthritis features, or a drug's effect alone is not the link.",
+   "lean": {
+    "name": "step_periodontal_nets",
+    "text": "neutrophil hypercitrullination raises extracellular trap formation",
+    "claim": ".effect s_periodontalNeutrophilHypercitrullinationByLeukotoxinA .pos (.process s_neutrophilExtracellularTrapFormation)"
+   },
+   "seed_pmids": [
+    27974664
+   ]
+  },
+  {
+   "id": "D-periodontal-bCells",
+   "agent": "Periodontal Neutrophil Hypercitrullination by Leukotoxin A",
+   "effect": "raises",
+   "target": "B Cell and Plasma Cell Responses",
+   "meaning": "Hypercitrullinated proteins released from neutrophils (by leukotoxin A or periodontal infection) drive B cells and plasma cells to make autoantibodies (anti-citrullinated protein antibodies, rheumatoid factor). The quote itself must name both ends (or a plain synonym) and say that the first causes, drives, induces or promotes the second; co-occurrence, a list of rheumatoid arthritis features, or a drug's effect alone is not the link.",
+   "lean": {
+    "name": "step_periodontal_bCells",
+    "text": "neutrophil hypercitrullination raises B cell and plasma cell responses",
+    "claim": ".effect s_periodontalNeutrophilHypercitrullinationByLeukotoxinA .pos (.phenotype s_bCellAndPlasmaCellResponses)"
+   },
+   "seed_pmids": [
+    27974664
+   ]
+  },
+  {
+   "id": "D-epigeneticT-autoimmune",
+   "agent": "Epigenetic Dysregulation of T Cell Function",
+   "effect": "raises",
+   "target": "Autoimmune Response",
+   "meaning": "Changed DNA methylation, histone marks or chromatin organisation (for example SATB1) in CD4 T cells makes them pathogenic (Th17 skew, lost regulatory function, autoreactivity) and drives the autoimmune response of rheumatoid arthritis. The quote itself must name both ends (or a plain synonym) and say that the first causes, drives, induces or promotes the second; co-occurrence, a list of rheumatoid arthritis features, or a drug's effect alone is not the link.",
+   "lean": {
+    "name": "step_epigeneticT_autoimmune",
+    "text": "epigenetic dysregulation of T cells raises the autoimmune response",
+    "claim": ".effect s_epigeneticDysregulationOfTCellFunction .pos (.phenotype s_autoimmuneResponse)"
+   }
+  },
+  {
+   "id": "D-heterogeneity-destruction",
+   "agent": "Synovial Cellular Heterogeneity",
+   "effect": "raises",
+   "target": "Cartilage and Bone Destruction",
+   "meaning": "Particular activated synovial cell subsets (for example sublining or lining fibroblast subtypes, inflammatory macrophage subsets, peripheral helper T cells) drive cartilage or bone destruction in rheumatoid arthritis (matrix metalloproteinases, RANKL, osteoclasts, erosions). The quote itself must name both ends (or a plain synonym) and say that the first causes, drives, induces or promotes the second; co-occurrence, a list of rheumatoid arthritis features, or a drug's effect alone is not the link.",
+   "lean": {
+    "name": "step_heterogeneity_destruction",
+    "text": "activated synovial cell subsets raise cartilage and bone destruction",
+    "claim": ".effect s_synovialCellularHeterogeneity .pos (.phenotype s_cartilageAndBoneDestruction)"
+   }
+  }
+ ]
+}
