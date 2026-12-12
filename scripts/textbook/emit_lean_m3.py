@@ -140,10 +140,13 @@ def statements(src, go_ns, skip_tsv=SKIP_TSV, targets=TARGETS):
                     claim = f'.{ctor} {rel_lean(rel)} {S[0]} {O[0]}'
                 elif ctor in ('effect', 'mediatedBy'):
                     need(ctor, O, m.get('sign') in ('pos', 'neg'), tgt in targets)
+                    if tgt == 'disease' and ko != 'disease': raise Skip('disease target on a term that is not a disease')
                     claim = f'.effect {S[0]} .{m["sign"]} (.{tgt} {O[0]})'
                     if ctor == 'mediatedBy':
                         need(ctor, m.get('mediator'), m.get('mediator_target') in targets)
-                        claim = f'.mediatedBy {S[0]} .{m["sign"]} (.{tgt} {O[0]}) (.{m["mediator_target"]} {ent(m["mediator"])[0][0]})'
+                        M, km = ent(m['mediator'])
+                        if m['mediator_target'] == 'disease' and km != 'disease': raise Skip('disease target on a term that is not a disease')
+                        claim = f'.mediatedBy {S[0]} .{m["sign"]} (.{tgt} {O[0]}) (.{m["mediator_target"]} {M[0]})'
                 elif ctor in ('count', 'atLeast'):
                     need(ctor, O, n is not None)
                     if rel_of(m.get('relation')) not in (None, BY_LABEL['has part']): raise Skip(f'{ctor} with a relation other than has part')

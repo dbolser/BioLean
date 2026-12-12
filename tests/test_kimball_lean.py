@@ -174,3 +174,27 @@ def test_verdicts_of_claims_gone_from_the_corpus_are_pruned(tmp_path, monkeypatc
     row = dict.fromkeys(kl.CHECK_COLUMNS, "x")
     kl.write_check({"a": {**row, "id": "a"}, "gone": {**row, "id": "gone"}}, {"a": {}})
     assert list(kl.load_check()) == ["a"]
+
+
+def test_a_statement_just_rejected_is_not_stale_while_check_retries() -> None:
+    assert kl.stale_statements({"a": ".x"}, {"a": ".x", "b": ".y"}, rejected={"b": "agent changed"}) == []
+    assert kl.stale_statements({"a": ".x", "b": ".z"}, {"a": ".x", "b": ".y"}, rejected={"b": "agent changed"}) == ["b"]
+
+
+def test_a_disease_target_needs_a_disease(tmp_path) -> None:
+    import emit_lean_m3 as m3
+
+    r = rec(subject="CHEBI:16199")
+    r["m3"].update(object="GO:0019814", target="disease", sign="pos", quant=None, relation=None,
+                   mediator_target=None, curie_changes=[])  # fmt: skip
+    (tmp_path / "unit-01.json").write_text(json.dumps([r]), encoding="utf-8")
+    stmts, skipped, _ = m3.statements(str(tmp_path), {"GO:0019814": "cellular_component"}, skip_tsv=str(tmp_path / "none.tsv"),
+                                      targets=kl.TARGETS)  # fmt: skip
+    assert not stmts and skipped == {"disease target on a term that is not a disease": 1}
+
+
+def test_a_reused_verdict_records_the_current_record() -> None:
+    r = {**rec(), "source": "s"}
+    saved = {r["id"]: {"id": r["id"], "verdict": "sound", "record_sha256": "old"}}
+    kl.reuse_verdicts(saved, {r["id"]}, {r["id"]: r})
+    assert saved[r["id"]]["record_sha256"] == kl.record_sha(r)

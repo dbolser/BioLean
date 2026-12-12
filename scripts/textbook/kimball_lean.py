@@ -487,10 +487,12 @@ def apply_verdicts(batch: list[str], verdicts: list[dict], inputs: dict[str, str
     return missing
 
 
-def stale_statements(want: dict[str, str], on_disk: dict[str, str]) -> list[str]:
+def stale_statements(want: dict[str, str], on_disk: dict[str, str], rejected: dict[str, str] | None = None) -> list[str]:
     """Ids whose Lean claim is not the one the current records give (or that one side lacks): a verdict on such a
-    read-back would be filed under a record it was not made from."""
-    return sorted(i for i in set(want) | set(on_disk) if want.get(i) != on_disk.get(i))
+    read-back would be filed under a record it was not made from. A statement still in Lean that the check has just
+    rejected (record unchanged) is not stale: `check` can be rerun for the others before `emit` drops it."""
+    rejected = rejected or {}
+    return sorted(i for i in set(want) | set(on_disk) if want.get(i) != on_disk.get(i) and not (i in rejected and i not in want))
 
 
 def write_check(saved: dict[str, dict], src: dict[str, dict]) -> None:
@@ -503,6 +505,12 @@ def write_check(saved: dict[str, dict], src: dict[str, dict]) -> None:
                 w.writerow(saved[i])
 
 
+def reuse_verdicts(saved: dict[str, dict], ids: set[str], src: dict[str, dict]) -> None:
+    """A verdict on the same sentence and read-back stands for the record as it is now (e.g. its terms reordered)."""
+    for i in ids:
+        saved[i]["record_sha256"] = record_sha(src[i])
+
+
 def cmd_check(args: argparse.Namespace) -> None:
     sys.path.insert(0, str(ROOT / "scripts/coverage"))
     import readback as rb
@@ -512,11 +520,12 @@ def cmd_check(args: argparse.Namespace) -> None:
     st = rb.statements()
     ids = sorted(i for i in st if i.startswith("kimball-") and st[i].compiled)
     want = {s["id"]: s["claim"] for s in stage(data, load_terms())[0]}
-    if stale := stale_statements(want, {i: st[i].claim_src for i in ids}):
+    if stale := stale_statements(want, {i: st[i].claim_src for i in ids}, rejected=unsound_ids(src)):
         sys.exit(f"{len(stale)} Lean statements differ from what the records give (e.g. {stale[0]}): run emit and build first")
     inputs = {i: check_input(src[i]["source"], rb.readback(i)) for i in ids}
     saved = load_check()
     todo = [i for i in ids if saved.get(i, {}).get("input_sha256") != check_sha(inputs[i])]
+    reuse_verdicts(saved, set(ids) - set(todo), src)
     print(f"{len(ids)} statements; {len(ids) - len(todo)} checked; {len(todo)} to check with {args.model}", flush=True)
     cost = 0.0
 
