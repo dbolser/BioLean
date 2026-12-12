@@ -42,13 +42,12 @@ Each goal needs a measure that a script can compute. The measures below are prop
 |---|---|---|---|
 | G1 | Formalise 90 percent of A-level biology in Lean | share of AQA 7402 knowledge rows (`data/alevel/spec.tsv`) whose claims all compile and, read back in English, say the whole row. OCR A and 200 mark-scheme points are checks we do not tune to | 65.4 percent: 197 of 301 AQA knowledge rows said whole by their compiled claims read back in English; 57 in part, 13 not at all, 34 with no claim (`scripts/coverage/g1.py`, Haiku judge, `docs/g1-judge.md`; a selector rerun moves it by a few rows). Every plain row of 3.2 to 3.8 is whole, and 40 of 41 of 3.1 (3.1.4.2-6, history of ideas, has no claim); 1,538 claims on 936 terms, 558 local, no claim has evidence yet. Of the 104 rows not whole, 103 are topic headings: 95 in 3.2 to 3.8 wait for required facts (G1.13b to h, Dan's call), 8 are 3.1's pinned rows (64 of 73 facts stated). Before G1.4: 0.3 percent |
 | G2 | Capture 90 percent of human immunology, with evidence, in a formal model | the lowest of five shares, each stated in Lean with a paper: immune cells (CL, 576), processes (GO, 662), genes (GO annotation, 1,364), reactions (Reactome, 1,917), inborn errors (IUIS, 559); lists in `data/immunology/` | 16.0 percent, set by cells: cells 92 of 576 (16.0; 81 without mouse evidence), processes 258 of 662 (39.0), genes 1,364 of 1,364 (by construction), reactions 1,894 of 1,917 (98.8; 505 in full), inborn errors 438 of 559 (78.4). PRs 29 to 35, 39, 43, 48, 49, 51, 52, 54, 55, 57, 66, 71 and 72 |
-| G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 0 of 100 small. Parkinson's lowest share 15.3 percent (symptoms, 19 of 124; 15 before G3.13c; ceiling 83 while the checklist keeps 41 non-Parkinson's signs of atypical subtypes); steps 15.8, treatments 62.1, genes 73.3 percent |
+| G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 0 of 100 small. Parkinson's lowest share 15.3 percent (symptoms, 19 of 124; 15 before G3.13c; ceiling 83 while the checklist keeps 41 non-Parkinson's signs of atypical subtypes); steps 15.8, treatments 62.1, genes 73.3 percent. Rheumatoid arthritis (second model, DisMech skeleton): 0 percent on all four (symptoms 0 of 45, genes 0 of 72, treatments 0 of 55, steps 0 of 16) |
 
 ## In progress
 
 - G2.9f papers for the 46 OMIM-disease inborn-error rows: Opus, delegated thread, 2026-12-12 14:40 UTC.
 - G2.16b checked lineage quotes for the 33 cells: Opus, delegated thread, 2026-12-12 16:42 UTC.
-- G3.10 rheumatoid arthritis baseline (import-first): Opus, delegated thread, 2026-12-12 17:0x UTC.
 
 ## Ready
 
@@ -238,7 +237,8 @@ Days 6 to 10:
   catabolism, which is not below step 2. Add a "dopamine metabolic process" link to the step, or a rule for
   enzymes that remove the step's molecule. (3) Multiple sclerosis joins 4 of 31: check its step processes against
   S1P receptor, integrin and CD52 annotations.
-- **G3.8c Genes and treatments for the other large diseases** (bulk; after G3.10 gives a second model). The G3.8
+- **G3.8c Genes and treatments for the other large diseases** (bulk; RA's model is in, G3.10, PR 75; start there:
+  34 of 55 RA drugs have a candidate step, 12 of 72 genes are in the skeleton). The G3.8
   design and scripts take any disease: `chembl_mechanisms.py <slug>`, a `<slug>_join_links.json`, `render_joins.py`.
   About $0.29 a link. G3.12 gives each treatment its candidate steps (`data/diseases/joins/chembl_target_steps.tsv`;
   121 of 282 large-disease rows): start each treatment link from the narrowest step process there.
@@ -285,10 +285,14 @@ Days 10 to 14:
   it; G1.9d moved the context onto the filler instead. Parse it, or make `emit_written.py` reject it with a clear error.
 - **G2.10 Open immunology chapters as a check** (bulk; after G2.3, G2.8).
 - **G3.9 Ten inborn errors of immunity end to end** (bulk; after G3.6; G2.9 merged). Cost per disease.
-- **G3.10 Second large disease: rheumatoid arthritis baseline** (code, bulk; G3.3 and G3.2 merged, ready).
-  Step out first (coordinator rule 4, 2026-12-12 17:0x UTC): build RA's four checklists from imports (HPO
-  annotations or Monarch for symptoms, Monarch or Open Targets genetics for genes, an approved-drug list for
-  treatments, DisMech or Reactome for steps) the way G3.2 and G3.3 did for Parkinson's; hand-curate only what is left.
+- **G3.10b Rheumatoid arthritis: step-to-symptom links** (deep, then bulk; from G3.10, PR 75). All 12 DisMech RA
+  links run step to step and none reaches a symptom, so no quote can cover RA's steps or symptoms yet. Step out first:
+  check whether DisMech's RA phenotype entries or HPO name a causing step. Otherwise write signed links from the 16
+  steps (synovial hyperplasia, cartilage and bone destruction, cytokine production) to the 45 checklist symptoms,
+  starting with the 8 already in the skeleton (joint swelling, arthritis, swan neck deformity, fatigue, ...), as G3.13
+  did for Parkinson's. Then the G3.5 search (pending route).
+- **G3.10c Sign RA's 12 DisMech links and search their quotes** (bulk; from G3.10). G3.4 and G3.7's recipe for
+  Parkinson's; 5 links already have a DisMech candidate quote (`BioLean/Lib/Diseases/RheumatoidArthritis.lean`).
 - **C7 Evidence across species and conditions** (deep; after G2.4). Prototype one rule.
 - **S3 Re-rank and re-plan** (deep; after the probes). Update plan section 3, this board, and the
   time to 90 percent for each goal.
@@ -369,6 +373,12 @@ Any time:
   at 0.5, 0.7 and 0.8 are in `CHANGELOG.md`). Recommendation: Open Targets for all 10 at 0.7,
   keeping the Mendelian genes as a marked subset, so every disease's list means the same thing.
 
+- **Rheumatoid arthritis checklist rows from other diseases (from G3.10, PR 75).** 9 of the 45 RA symptom terms come
+  only from psoriasis-related juvenile idiopathic arthritis, which MONDO places under RA (nail pits, psoriasiform
+  dermatitis, dactylitis, enthesitis, ...). 5 RA drugs rest on a DailyMed label alone and are not RA drugs:
+  esomeprazole, famotidine (stomach protection in combined NSAID products), isopropyl alcohol, trientine, prasterone.
+  Recommendation: keep them for now (one rule for all diseases), and decide with the ioflupane question below
+  whether `build_disease_data.py` drops such rows everywhere.
 - **Ioflupane on Parkinson's treatment checklist (from G3.8).** ChEMBL lists it as approved for Parkinson's, but
   it is a diagnostic imaging agent (ChEMBL mechanism: "Diagnostic agent"), so it can never be joined to a step
   and caps the treatments share at 28 of 29 (96.6 percent). Recommendation: drop drugs whose only ChEMBL
@@ -431,6 +441,12 @@ Any time:
 
 ## Done (last 7 days)
 
+- 2026-12-12 pull request 75 (G3.10, Opus 5.5): rheumatoid arthritis baseline, all from imports, nothing curated by
+  hand. **Symptoms 0 of 45, genes 0 of 72, treatments 0 of 55, steps 0 of 16; lowest 0 percent.** The checklists were
+  already imported (G3.1, G3.1b); the model is G3.3's DisMech skeleton, now RA's entry in `lean_models.json`. In the model:
+  8 symptoms, 12 genes, 0 drugs, all 16 steps. No DisMech link reaches a symptom (G3.10b). `g3.py` maps skeleton
+  steps by name (no mapping file), and no longer reads the skeleton library's `statement` function as a link.
+  Rule 4: every item was importable; see `docs/g3-joins.md`, "G3.10".
 - 2026-12-12 pull request 76 (G2.17g, Opus 5.5): definition-text functions for the 12 cells HuBMAP gave their
   first marker. **Cells share stays 92 of 576 (16.0 percent).** None of the 12 CL definitions states a function
   (location, markers, stage; "finish the process of beta selection" is development). `def_functions.py` now takes
