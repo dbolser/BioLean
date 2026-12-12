@@ -120,13 +120,18 @@ def test_real_repo_g3_baseline() -> None:
     assert pd.readouts.human_evidence_count == 8
     assert pd.readouts.evidence_count == 59
 
-    # `no_good_import` checklists must be reported as "no checklist", never 0 or 100.
+    # G3.1b filled MS from DisMech phenotypes and Open Targets genes.
     ms = by_slug["multiple_sclerosis"]
-    assert ms.checklists["symptoms"].status == "no_checklist"
-    assert ms.checklists["symptoms"].share is None
-    assert ms.checklists["genes"].status == "no_checklist"
-    assert ms.checklists["genes"].share is None
-    assert ms.all_checklists_imported is False
+    assert ms.checklists["symptoms"].total == 22
+    assert ms.checklists["genes"].total == 15
+    assert ms.all_checklists_imported is True
+
+    # `no_good_import` checklists must be reported as "no checklist", never 0 or 100.
+    # Tuberculosis has no gene at Open Targets genetic_association >= 0.7.
+    tb = by_slug["tuberculosis"]
+    assert tb.checklists["genes"].status == "no_checklist"
+    assert tb.checklists["genes"].share is None
+    assert tb.all_checklists_imported is False
 
     rendered = format_report(report)
     assert "no checklist" in rendered

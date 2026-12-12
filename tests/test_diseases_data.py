@@ -54,6 +54,7 @@ CHECKLIST_SPECS = {
             "moi",
             "sources",
             "submitters",
+            "score",
         ],
         "gene_symbol",
     ),

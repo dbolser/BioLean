@@ -1,1 +1,11 @@
 hpo_id	hpo_label	database_id	disease_name	match_scope	mondo_id	frequency	onset	evidence	reference
+HP:0000739	Anxiety	DisMech:Asthma.yaml	asthma	exact	MONDO:0004979	HP:0040283		DisMech: Anxiety	PMID:10868701; PMID:32720730; PMID:35278300
+HP:0000961	Cyanosis	DisMech:Asthma.yaml	asthma	exact	MONDO:0004979	HP:0040283		DisMech: Cyanosis	PMID:29601558
+HP:0002098	Respiratory distress	DisMech:Asthma.yaml	asthma	exact	MONDO:0004979	HP:0040282		DisMech: Respiratory Distress	PMID:23798903
+HP:0002360	Sleep disturbance	DisMech:Asthma.yaml	asthma	exact	MONDO:0004979	HP:0040282		DisMech: Sleep Disturbance	PMID:11990234; PMID:19823913; PMID:26774954; PMID:28526251; PMID:31541769
+HP:0002883	Hyperventilation	DisMech:Asthma.yaml	asthma	exact	MONDO:0004979	HP:0040282		DisMech: Rapid Breathing	PMID:27576231; PMID:31662445
+HP:0003546	Exercise intolerance	DisMech:Asthma.yaml	asthma	exact	MONDO:0004979	HP:0040282		DisMech: Exercise Intolerance; Reduced Exercise Tolerance	PMID:20472861; PMID:31662445; PMID:32280032; PMID:34536613; PMID:8088098
+HP:0012378	Fatigue	DisMech:Asthma.yaml	asthma	exact	MONDO:0004979	HP:0040282		DisMech: Fatigue	PMID:33783133
+HP:0012735	Cough	DisMech:Asthma.yaml	asthma	exact	MONDO:0004979	HP:0040282		DisMech: Coughing	PMID:31662445; PMID:36096782; PMID:36543577
+HP:0030828	Wheezing	DisMech:Asthma.yaml	asthma	exact	MONDO:0004979	HP:0040282		DisMech: Wheezing	PMID:1788358; PMID:20545704; PMID:21722845; PMID:26606077; PMID:38716537; PMID:8620967
+HP:0031352	Chest tightness	DisMech:Asthma.yaml	asthma	exact	MONDO:0004979	HP:0040282		DisMech: Chest Tightness	PMID:19463209; PMID:31662445; PMID:3595047; PMID:36292755

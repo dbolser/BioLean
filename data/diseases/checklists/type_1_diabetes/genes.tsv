@@ -1,1 +1,32 @@
-gene_symbol	hgnc_id	mondo_id	disease_title	match_scope	classification	moi	sources	submitters
+gene_symbol	hgnc_id	mondo_id	disease_title	match_scope	classification	moi	sources	submitters	score
+SH2B3	HGNC:29605	MONDO:0005147	type 1 diabetes mellitus	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0005147; ENSG00000111252	0.9502
+CTLA4	HGNC:2505	MONDO:0005147	type 1 diabetes mellitus	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0005147; ENSG00000163599	0.9355
+TYK2	HGNC:12440	MONDO:0005147	type 1 diabetes mellitus	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0005147; ENSG00000105397	0.9187
+CTRB1	HGNC:2521	MONDO:0005147	type 1 diabetes mellitus	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0005147; ENSG00000168925	0.9013
+CTRB2	HGNC:2522	MONDO:0005147	type 1 diabetes mellitus	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0005147; ENSG00000168928	0.8916
+CTSH	HGNC:2535	MONDO:0005147	type 1 diabetes mellitus	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0005147; ENSG00000103811	0.8895
+BACH2	HGNC:14078	MONDO:0005147	type 1 diabetes mellitus	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0005147; ENSG00000112182	0.8825
+IL10	HGNC:5962	MONDO:0005147	type 1 diabetes mellitus	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0005147; ENSG00000136634	0.8737
+TCF7L2	HGNC:11641	MONDO:0005147	type 1 diabetes mellitus	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0005147; ENSG00000148737	0.8717
+SIRPG	HGNC:15757	MONDO:0005147	type 1 diabetes mellitus	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0005147; ENSG00000089012	0.8654
+CD226	HGNC:16961	MONDO:0005147	type 1 diabetes mellitus	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0005147; ENSG00000150637	0.8599
+FUT2	HGNC:4013	MONDO:0005147	type 1 diabetes mellitus	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0005147; ENSG00000176920	0.8402
+SUOX	HGNC:11460	MONDO:0005147	type 1 diabetes mellitus	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0005147; ENSG00000139531	0.8392
+PTPN2	HGNC:9650	MONDO:0005147	type 1 diabetes mellitus	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0005147; ENSG00000175354	0.8129
+IL2RA	HGNC:6008	MONDO:0005147	type 1 diabetes mellitus	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0005147; ENSG00000134460	0.8116
+INS	HGNC:6081	MONDO:0005147	type 1 diabetes mellitus	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0005147; ENSG00000254647	0.8065
+PTPN22	HGNC:9652	MONDO:0005147	type 1 diabetes mellitus	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0005147; ENSG00000134242	0.7884
+ZFP36L1	HGNC:1107	MONDO:0005147	type 1 diabetes mellitus	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0005147; ENSG00000185650	0.7847
+APOBR	HGNC:24087	MONDO:0005147	type 1 diabetes mellitus	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0005147; ENSG00000184730	0.7823
+HNF1A	HGNC:11621	MONDO:0005147	type 1 diabetes mellitus	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0005147; ENSG00000135100	0.7540
+GLIS3	HGNC:28510	MONDO:0005147	type 1 diabetes mellitus	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0005147; ENSG00000107249	0.7523
+FTO	HGNC:24678	MONDO:0005147	type 1 diabetes mellitus	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0005147; ENSG00000140718	0.7514
+ICOS	HGNC:5351	MONDO:0005147	type 1 diabetes mellitus	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0005147; ENSG00000163600	0.7431
+UBASH3A	HGNC:12462	MONDO:0005147	type 1 diabetes mellitus	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0005147; ENSG00000160185	0.7382
+CDKAL1	HGNC:21050	MONDO:0005147	type 1 diabetes mellitus	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0005147; ENSG00000145996	0.7369
+IFIH1	HGNC:18873	MONDO:0005147	type 1 diabetes mellitus	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0005147; ENSG00000115267	0.7363
+KCNQ1	HGNC:6294	MONDO:0005147	type 1 diabetes mellitus	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0005147; ENSG00000053918	0.7296
+ERBB3	HGNC:3431	MONDO:0005147	type 1 diabetes mellitus	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0005147; ENSG00000065361	0.7273
+PGM1	HGNC:8905	MONDO:0005147	type 1 diabetes mellitus	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0005147; ENSG00000079739	0.7178
+C1QTNF6	HGNC:14343	MONDO:0005147	type 1 diabetes mellitus	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0005147; ENSG00000133466	0.7093
+GATA3	HGNC:4172	MONDO:0005147	type 1 diabetes mellitus	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0005147; ENSG00000107485	0.7086

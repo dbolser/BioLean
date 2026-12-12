@@ -1,24 +1,24 @@
-gene_symbol	hgnc_id	mondo_id	disease_title	match_scope	classification	moi	sources	submitters
-GBA1	HGNC:4177	MONDO:0005180	Parkinson disease	exact	Definitive	AD; Autosomal dominant	ClinGen; GenCC	ClinGen; Natera; Parkinson's Disease Gene Curation Expert Panel
-LRRK2	HGNC:18618	MONDO:0005180	Parkinson disease	exact	Definitive	AD; Autosomal dominant	ClinGen; GenCC	ClinGen; Parkinson's Disease Gene Curation Expert Panel
-PARK7	HGNC:16369	MONDO:0005180	Parkinson disease	exact	Definitive	AR; Autosomal recessive	ClinGen; GenCC	ClinGen; Parkinson's Disease Gene Curation Expert Panel
-PINK1	HGNC:14581	MONDO:0005180	Parkinson disease	exact	Definitive	AR; Autosomal recessive	ClinGen; GenCC	ClinGen; Parkinson's Disease Gene Curation Expert Panel
-PRKN	HGNC:8607	MONDO:0005180	Parkinson disease	exact	Definitive	AR; Autosomal recessive	ClinGen; GenCC	ClinGen; Parkinson's Disease Gene Curation Expert Panel
-SNCA	HGNC:11138	MONDO:0005180	Parkinson disease	exact	Definitive	AD; Autosomal dominant	ClinGen; GenCC	Ambry Genetics; ClinGen; Parkinson's Disease Gene Curation Expert Panel
-VPS35	HGNC:13487	MONDO:0005180	Parkinson disease	exact	Definitive	AD; Autosomal dominant	ClinGen; GenCC	ClinGen; Parkinson's Disease Gene Curation Expert Panel
-ATP13A2	HGNC:30213	MONDO:0011706	Kufor-Rakeb syndrome	subtype	Definitive	AR; Autosomal recessive	ClinGen; GenCC	ClinGen; Genomics England PanelApp; Illumina; Intellectual Disability and Autism Gene Curation Expert Panel; Labcorp Genetics (formerly Invitae)
-LRRK2	HGNC:18618	MONDO:0011764	autosomal dominant Parkinson disease 8	subtype	Definitive	Autosomal dominant	GenCC	Genomics England PanelApp; Labcorp Genetics (formerly Invitae); Laboratory for Molecular Medicine
-PINK1	HGNC:14581	MONDO:0011613	autosomal recessive early-onset Parkinson disease 6	subtype	Definitive	Autosomal recessive	GenCC	Ambry Genetics; Genomics England PanelApp; Labcorp Genetics (formerly Invitae)
-PRKN	HGNC:8607	MONDO:0010820	autosomal recessive juvenile Parkinson disease 2	subtype	Definitive	Autosomal recessive	GenCC	Genomics England PanelApp; Laboratory for Molecular Medicine
-SNCA	HGNC:11138	MONDO:0011562	autosomal dominant Parkinson disease 4	subtype	Definitive	Autosomal dominant	GenCC	Ambry Genetics; Genomics England PanelApp; Labcorp Genetics (formerly Invitae)
-CHCHD2	HGNC:21645	MONDO:0014742	Parkinson disease 22, autosomal dominant	subtype	Strong	Autosomal dominant	GenCC	Genomics England PanelApp; Labcorp Genetics (formerly Invitae)
-DNAJC6	HGNC:15469	MONDO:0014231	juvenile onset Parkinson disease 19A	subtype	Strong	Autosomal recessive	GenCC	Genomics England PanelApp; Labcorp Genetics (formerly Invitae); PanelApp Australia
-FBXO7	HGNC:13586	MONDO:0009830	parkinsonian-pyramidal syndrome	subtype	Strong	Autosomal recessive	GenCC	Genomics England PanelApp; Labcorp Genetics (formerly Invitae); PanelApp Australia
-GBA1	HGNC:4177	MONDO:0008199	late-onset Parkinson disease	subtype	Strong	Autosomal dominant	GenCC	Ambry Genetics; Genomics England PanelApp
-MAPT	HGNC:6893	MONDO:0008199	late-onset Parkinson disease	subtype	Strong	Autosomal dominant	GenCC	Genomics England PanelApp
-PARK7	HGNC:16369	MONDO:0011658	autosomal recessive early-onset Parkinson disease 7	subtype	Strong	Autosomal recessive	GenCC	Genomics England PanelApp; Labcorp Genetics (formerly Invitae)
-PLA2G6	HGNC:9039	MONDO:0013060	autosomal recessive Parkinson disease 14	subtype	Strong	Autosomal recessive	GenCC	Genomics England PanelApp; Labcorp Genetics (formerly Invitae)
-SNCA	HGNC:11138	MONDO:0008200	autosomal dominant Parkinson disease 1	subtype	Strong	Autosomal dominant	GenCC	Genomics England PanelApp
-SYNJ1	HGNC:11503	MONDO:0014233	early-onset Parkinson disease 20	subtype	Strong	Autosomal recessive	GenCC	Genomics England PanelApp; Labcorp Genetics (formerly Invitae); PanelApp Australia
-VPS13C	HGNC:23594	MONDO:0014796	autosomal recessive early-onset Parkinson disease 23	subtype	Strong	Autosomal recessive	GenCC	Labcorp Genetics (formerly Invitae); PanelApp Australia
-VPS35	HGNC:13487	MONDO:0013625	Parkinson disease 17	subtype	Strong	Autosomal dominant	GenCC	Genomics England PanelApp; Labcorp Genetics (formerly Invitae); PanelApp Australia
+gene_symbol	hgnc_id	mondo_id	disease_title	match_scope	classification	moi	sources	submitters	score
+GBA1	HGNC:4177	MONDO:0005180	Parkinson disease	exact	Definitive	AD; Autosomal dominant	ClinGen; GenCC	ClinGen; Natera; Parkinson's Disease Gene Curation Expert Panel	
+LRRK2	HGNC:18618	MONDO:0005180	Parkinson disease	exact	Definitive	AD; Autosomal dominant	ClinGen; GenCC	ClinGen; Parkinson's Disease Gene Curation Expert Panel	
+PARK7	HGNC:16369	MONDO:0005180	Parkinson disease	exact	Definitive	AR; Autosomal recessive	ClinGen; GenCC	ClinGen; Parkinson's Disease Gene Curation Expert Panel	
+PINK1	HGNC:14581	MONDO:0005180	Parkinson disease	exact	Definitive	AR; Autosomal recessive	ClinGen; GenCC	ClinGen; Parkinson's Disease Gene Curation Expert Panel	
+PRKN	HGNC:8607	MONDO:0005180	Parkinson disease	exact	Definitive	AR; Autosomal recessive	ClinGen; GenCC	ClinGen; Parkinson's Disease Gene Curation Expert Panel	
+SNCA	HGNC:11138	MONDO:0005180	Parkinson disease	exact	Definitive	AD; Autosomal dominant	ClinGen; GenCC	Ambry Genetics; ClinGen; Parkinson's Disease Gene Curation Expert Panel	
+VPS35	HGNC:13487	MONDO:0005180	Parkinson disease	exact	Definitive	AD; Autosomal dominant	ClinGen; GenCC	ClinGen; Parkinson's Disease Gene Curation Expert Panel	
+ATP13A2	HGNC:30213	MONDO:0011706	Kufor-Rakeb syndrome	subtype	Definitive	AR; Autosomal recessive	ClinGen; GenCC	ClinGen; Genomics England PanelApp; Illumina; Intellectual Disability and Autism Gene Curation Expert Panel; Labcorp Genetics (formerly Invitae)	
+LRRK2	HGNC:18618	MONDO:0011764	autosomal dominant Parkinson disease 8	subtype	Definitive	Autosomal dominant	GenCC	Genomics England PanelApp; Labcorp Genetics (formerly Invitae); Laboratory for Molecular Medicine	
+PINK1	HGNC:14581	MONDO:0011613	autosomal recessive early-onset Parkinson disease 6	subtype	Definitive	Autosomal recessive	GenCC	Ambry Genetics; Genomics England PanelApp; Labcorp Genetics (formerly Invitae)	
+PRKN	HGNC:8607	MONDO:0010820	autosomal recessive juvenile Parkinson disease 2	subtype	Definitive	Autosomal recessive	GenCC	Genomics England PanelApp; Laboratory for Molecular Medicine	
+SNCA	HGNC:11138	MONDO:0011562	autosomal dominant Parkinson disease 4	subtype	Definitive	Autosomal dominant	GenCC	Ambry Genetics; Genomics England PanelApp; Labcorp Genetics (formerly Invitae)	
+CHCHD2	HGNC:21645	MONDO:0014742	Parkinson disease 22, autosomal dominant	subtype	Strong	Autosomal dominant	GenCC	Genomics England PanelApp; Labcorp Genetics (formerly Invitae)	
+DNAJC6	HGNC:15469	MONDO:0014231	juvenile onset Parkinson disease 19A	subtype	Strong	Autosomal recessive	GenCC	Genomics England PanelApp; Labcorp Genetics (formerly Invitae); PanelApp Australia	
+FBXO7	HGNC:13586	MONDO:0009830	parkinsonian-pyramidal syndrome	subtype	Strong	Autosomal recessive	GenCC	Genomics England PanelApp; Labcorp Genetics (formerly Invitae); PanelApp Australia	
+GBA1	HGNC:4177	MONDO:0008199	late-onset Parkinson disease	subtype	Strong	Autosomal dominant	GenCC	Ambry Genetics; Genomics England PanelApp	
+MAPT	HGNC:6893	MONDO:0008199	late-onset Parkinson disease	subtype	Strong	Autosomal dominant	GenCC	Genomics England PanelApp	
+PARK7	HGNC:16369	MONDO:0011658	autosomal recessive early-onset Parkinson disease 7	subtype	Strong	Autosomal recessive	GenCC	Genomics England PanelApp; Labcorp Genetics (formerly Invitae)	
+PLA2G6	HGNC:9039	MONDO:0013060	autosomal recessive Parkinson disease 14	subtype	Strong	Autosomal recessive	GenCC	Genomics England PanelApp; Labcorp Genetics (formerly Invitae)	
+SNCA	HGNC:11138	MONDO:0008200	autosomal dominant Parkinson disease 1	subtype	Strong	Autosomal dominant	GenCC	Genomics England PanelApp	
+SYNJ1	HGNC:11503	MONDO:0014233	early-onset Parkinson disease 20	subtype	Strong	Autosomal recessive	GenCC	Genomics England PanelApp; Labcorp Genetics (formerly Invitae); PanelApp Australia	
+VPS13C	HGNC:23594	MONDO:0014796	autosomal recessive early-onset Parkinson disease 23	subtype	Strong	Autosomal recessive	GenCC	Labcorp Genetics (formerly Invitae); PanelApp Australia	
+VPS35	HGNC:13487	MONDO:0013625	Parkinson disease 17	subtype	Strong	Autosomal dominant	GenCC	Genomics England PanelApp; Labcorp Genetics (formerly Invitae); PanelApp Australia	

@@ -8,7 +8,7 @@ matching and data-driven mapping files (`data/diseases/mappings/<slug>.tsv`).
 Per disease, coverage is the lowest of four shares:
   - symptoms   (HPO, frequent or more, or all if no frequency is given):
                covered when a compiled Lean derivation runs from a cause to the symptom
-  - genes      (GenCC/ClinGen Definitive or Strong):
+  - genes      (GenCC/ClinGen Definitive or Strong; else Open Targets genetic score cut):
                covered when the gene is joined to a step of the model by a derivation
   - treatments (ChEMBL approved drugs):
                covered when the drug is joined to a step it acts on
