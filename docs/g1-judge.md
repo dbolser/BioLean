@@ -2,12 +2,13 @@
 
 ## Answer first
 
-**G1 is 0 percent.** None of the 301 AQA 7402 knowledge rows is said whole by its compiled Lean
-claims when those claims are read back in English. 54 rows (17.9 percent) are said in part, 58 have
-mapped claims that say none of the row, and 189 have no mapped claim at all. (Before required facts,
-task G1.13 below, it was 56 and 56: two heading rows fell from "in part" to "none" once their
-content was pinned.) OCR A is the same:
-0 of 193 whole, 41 in part.
+**G1 is 0.3 percent (1 of 301 rows), after choosing claims with the judge in the loop (task G1.12,
+below).** One AQA 7402 knowledge row is said whole by its compiled Lean claims read back in English:
+"copying of DNA happens during interphase". 97 rows (32.2 percent) are said in part, 50 have claims
+that say none of the row, and 153 have no claim. With the keyword mapper alone it was 0 whole, 54 in
+part, 58 none and 189 with no claim. (Before required facts, task G1.13 below, the mapper's count was
+56 and 56: two heading rows fell from "in part" to "none" once their content was pinned.) OCR A keeps
+the mapper's claims, as a check we do not tune to: 0 of 193 whole, 41 in part.
 
 The G1.1 baseline of 17.6 percent (53 rows) was the keyword mapper's "covered". The judge reads
 those 53 rows as 37 in part and 16 not at all. The mapper finds claims on the same topic; the claims
@@ -340,3 +341,62 @@ for r in 1 2; do
 done
 # -offrow.tsv and -misses.tsv are the readers' labels; -score-haiku2.tsv is the second Haiku pass
 ```
+
+## Choosing claims with the judge in the loop (task G1.12)
+
+**Answer: the claims we have state one more AQA knowledge row whole, not more.** G1 goes from 0 to
+0.3 percent (1 of 301). Better-chosen claims do move rows into "in part": 97 rows, up from 54. The
+library, not the mapper, is what keeps rows from "yes": the library holds 1,965 short relations, and
+a typical row needs several facts that none of them states.
+
+| outcome (AQA knowledge rows) | keyword mapper | mapper plus selector |
+|---|---:|---:|
+| whole | 0 | **1** |
+| in part | 54 | 97 |
+| none | 58 | 50 |
+| no claim | 189 | 153 |
+
+The one whole row is AQA 3.2.2-3, "copying of DNA happens during interphase". The mapper had found
+"DNA replication part of S phase" and "interphase part of cell cycle" (in part); the selector added
+the claim "DNA replication happens during interphase".
+
+```bash
+uv run python scripts/coverage/select_claims.py show AQA 3.2.2-3      # what the selector reads for one row
+uv run python scripts/coverage/select_claims.py run --model haiku     # only rows whose input changed
+uv run python scripts/coverage/judge.py run --model haiku --out data/alevel/judge/verdicts.tsv
+uv run python scripts/coverage/g1.py
+```
+
+How it works (`scripts/coverage/select_claims.py`):
+
+1. **Retrieve.** BM25 (a standard word-overlap ranking that weights rare words more) over every
+   compiled claim's read-back and its textbook sentence. The query is our paraphrase of the row plus
+   its pinned required facts. The 20 best claims that read back differently from each other (many
+   textbook sentences compile to the same claim) join the mapper's own claims as candidates.
+2. **Select.** Haiku reads the row, its required facts and the candidates' read-backs (never the
+   textbook sentences) and chooses the smallest set that states as much of the row as it can.
+   Saved to `data/alevel/judge/selected.tsv` with a hash of what it read.
+3. **Judge.** A row's claims are now the mapper's followed by any the selector added; the ordinary
+   judge (`judge.py`, unchanged prompts) rules on them in a separate call. Adding claims can only
+   help: the judge ignores extra claims.
+
+Only AQA knowledge rows are selected. The judge-choice runs of G1.2 (`sample50-*`, `control50-*`)
+still read the mapper's claims alone (`judge.load_rows(selected=False)`).
+
+**Sample first.** The 12 section-3.1 rows with required facts and 30 others (seed 20261212): no row
+reached "yes"; 10 rows gained claims where the mapper had none, and 5 of them went to "in part". Cost
+$0.05. The full run was then cheap enough to do at once.
+
+**Cost of the full run:** $0.26 for selection (301 rows, $0.0009 a row) and $0.09 to rejudge
+the 100 rows whose claims changed. $0.35 in all.
+
+What the run says about the parts:
+
+- **The selector is looser than the judge.** It chose claims for 126 rows; the judge called 97 of
+  them "in part", 1 "yes" and 28 "no". Only the judge's verdict counts.
+- **Retrieval depth matters a little.** Of the 181 claims the selector added, 105 came from the top
+  5 candidates and 17 from ranks 16 to 20, so a deeper list (40) might find a few more "in part"
+  claims. It is unlikely to find "yes" rows: for 175 rows the selector chose nothing from 20
+  candidates.
+- **Required facts.** Three more of the 12 pinned section-3.1 rows now have claims (8 of 12); still
+  none of their 56 facts is stated whole.
