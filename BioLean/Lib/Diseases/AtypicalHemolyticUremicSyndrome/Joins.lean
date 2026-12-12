@@ -12,7 +12,7 @@ def join_gene_CFI_lossOfSurfaceComplementRegulation : Derivation (.effect g_cfi 
 def join_gene_THBD_lossOfSurfaceComplementRegulation : Derivation (.effect g_thbd .pos (.process s_lossOfSurfaceComplementRegulation)) := lit gene_THBD_lossOfSurfaceComplementRegulation
 def join_gene_CFB_gainOfFunctionC3ConvertaseActivity : Derivation (.effect g_cfb .pos (.process s_gainOfFunctionC3ConvertaseActivity)) := lit gene_CFB_gainOfFunctionC3ConvertaseActivity
 def join_gene_C3_gainOfFunctionC3ConvertaseActivity : Derivation (.effect g_c3 .pos (.process s_gainOfFunctionC3ConvertaseActivity)) := lit gene_C3_gainOfFunctionC3ConvertaseActivity
-def join_gene_DGKE_dgkeLossAndProthromboticEndothelialSignaling : Derivation (.effect g_dgke .pos (.activity s_dgkeLossAndProthromboticEndothelialSignaling)) := lit gene_DGKE_dgkeLossAndProthromboticEndothelialSignaling
+-- gene_DGKE_dgkeLossAndProthromboticEndothelialSignaling: no statement, no join.
 -- drug_eculizumab_macMediatedEndothelialActivation: a treatment stated directly on its target; the statement is the join.
 
 end BioLean.Diseases.AtypicalHemolyticUremicSyndrome

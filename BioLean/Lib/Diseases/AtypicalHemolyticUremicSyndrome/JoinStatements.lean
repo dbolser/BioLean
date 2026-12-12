@@ -75,13 +75,7 @@ def gene_C3_gainOfFunctionC3ConvertaseActivity : Statement where
     { pmid := 43163781, year := 2026, kind := .review, polarity := .supports, note := "Hydrolysed C3 (C3(H20)) binds factor B, which is subsequently cleaved by factor D—activated from its inactive precursor pro-factor D by mannose-binding lectin associated serine protease 3 (MASP-3)—to generate Bb, leading to the formation of the AP C3 convertase (C3bBb)." }
   ]
 
-def gene_DGKE_dgkeLossAndProthromboticEndothelialSignaling : Statement where
-  id := "gene_DGKE_dgkeLossAndProthromboticEndothelialSignaling"
-  text := "DGKE raises diacylglycerol kinase activity"
-  claim := .effect g_dgke .pos (.activity s_dgkeLossAndProthromboticEndothelialSignaling)
-  evidence := [
-    { pmid := 42035107, year := 2026, kind := .inVitro, polarity := .supports, note := "The down-regulation of DGKε in DGKε-KD cells reduced the phosphorylation of SAG to SAPA in cell lysates by about 41–48% (vs. wt and Ctrl cells). It was fully restored in DGKε-Myc-rescued cells, surpassing the activity in control cells 1.6-1.8-fold (Fig. 1C-D)." }
-  ]
+-- gene_DGKE_dgkeLossAndProthromboticEndothelialSignaling: no sound quote, no statement.
 
 def drug_eculizumab_macMediatedEndothelialActivation : Statement where
   id := "drug_eculizumab_macMediatedEndothelialActivation"

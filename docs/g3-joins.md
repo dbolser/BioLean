@@ -958,22 +958,22 @@ Trial seeds come from a live Europe PMC search, so a rerun of `trial_seeds.py` m
 keeps the seeds used here.
 ## G3.12e: atypical HUS, genes, eculizumab and the other symptoms
 
-**aHUS lowest share 0 to 57.1 percent (symptoms, 12 of 21); genes 7 of 7, treatment 1 of 1, steps 8 of 8.** All model
+**aHUS lowest share 0 to 57.1 percent (symptoms, 12 of 21); genes 6 of 7, treatment 1 of 1, steps 8 of 8.** All model
 calls through the pending route, answered by subagents: Opus 5.5 wrote the queries and read the papers (batches of 2
 calls), Haiku 5.5 checked (batches of 4), Opus 5.5 rechecked every quote Haiku marked sound (`opus/`, `joins-opus/`)
-and kept 86 of 98; its 12 turn-downs are in `rejected.tsv` and `joins/rejected.tsv`, one row per quote.
+and kept 86 of 98; its 12 turn-downs, and 1 more from the PR 99 review (DGKE, below), are in `rejected.tsv` and `joins/rejected.tsv`, one row per quote.
 
 | | before (G3.12d) | after |
 |---|---|---|
 | symptoms (1 sound paper a link) | 4 of 21 (19.0 percent) | **12 of 21 (57.1)** |
-| genes | 0 of 7 | **7 of 7** |
+| genes | 0 of 7 | **6 of 7 (85.7)** |
 | treatments | 0 of 1 | **1 of 1** (eculizumab, 10 papers) |
 | steps on a derivation to a symptom | 1 of 8 (12.5) | **8 of 8** |
 
 - **Gene and drug joins** (`data/evidence/atypical_hemolytic_uremic_syndrome_join_links.json`, `JoinStatements.lean`,
   `Joins.lean`; eculizumab's entity in `JoinEntities.lean`): CFH, CD46, CFI on step 1 and CFB, C3 on step 2 (DisMech's
   steps), DGKE on step 3, THBD on step 1 by hand (thrombomodulin speeds factor I's inactivation of C3b). Eculizumab
-  lowers step 5 (C5b-9), not the steps 2 and 4 G3.12 gave C5: its block is terminal. 3 to 6 papers a gene; DGKE 1.
+  lowers step 5 (C5b-9), not the steps 2 and 4 G3.12 gave C5: its block is terminal. 3 to 6 papers a gene. **DGKE has none:** its one kept quote was a knockdown in Raw264.7 macrophages, and the step is DGKE activity in glomerular endothelium (the PR 99 review; Opus had turned down the same paper's abstract quote for that reason).
 - **14 symptom links** for the checklist symptoms DisMech lacks, added to the main links file (so they chain):
   joined are abnormality of blood (systemic TMA, 3 papers), anaemia, raised creatinine (renal TMA), HUS (alternative
   pathway dysregulation, 6), abnormality of complement (loss of regulation, 4), low factor I (CFI, 3), low
@@ -1008,9 +1008,14 @@ Rerun (cached, so free; the 14 links the first command names read 48 papers, the
         $COMMON --keep-earlier --lean $LEAN/Statements.lean --ids OTHER_NEW_IDS
     uv run python scripts/evidence/link_evidence.py run --links ${D}_join_links.json --out $D/joins \
         --rejected $D/joins/rejected.tsv $COMMON --lean $LEAN/JoinStatements.lean
-    uv run python scripts/evidence/link_evidence.py check --links ${D}_links.json --quotes $D/sound.tsv --out $D/opus --checker-model opus
+    # Opus recheck of every Haiku-sound quote of this run: first rebuild $D/sound.tsv and $D/joins/haiku-sound.tsv
+    # from the rows of $D/links/marks.tsv and $D/joins/marks.tsv with sound = yes, then
+    uv run python scripts/evidence/link_evidence.py check --links ${D}_links.json --quotes $D/sound.tsv --out $D/opus \
+        --checker-model opus --pending FILE
     uv run python scripts/evidence/link_evidence.py check --links ${D}_join_links.json --quotes $D/joins/haiku-sound.tsv \
-        --out $D/joins-opus --checker-model opus
+        --out $D/joins-opus --checker-model opus --pending FILE
+    # add Opus's turn-downs (sound = no) to $D/rejected.tsv and $D/joins/rejected.tsv, one row per quote, and run the
+    # three `run` commands again so the Lean statements drop them
     uv run python scripts/diseases/skeleton_chains.py ${D}_links.json $LEAN/Statements.lean $LEAN/Chains.lean
     uv run python scripts/diseases/render_joins.py ${D}_join_links.json $LEAN/JoinStatements.lean $LEAN/Joins.lean
     uv run python scripts/coverage/g3.py --disease atypical_hemolytic_uremic_syndrome

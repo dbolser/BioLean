@@ -2,7 +2,7 @@
  "mode": "check",
  "prompt_version": "g3.5-v2",
  "checker_model": "opus",
- "quotes_from": "data/evidence/atypical_hemolytic_uremic_syndrome/links/haiku-sound.tsv",
+ "quotes_from": "data/evidence/atypical_hemolytic_uremic_syndrome/sound.tsv",
  "links": [
   {
    "link": "lossOfSurfaceComplementRegulation__alternativeComplementPathwayDysregulation",
@@ -471,7 +471,7 @@
  "cost_checker_usd": 0.0,
  "links_waiting": 0,
  "pending_calls": 0,
- "pending_file": "/tmp/claude-1000/-home-dan--t3-worktrees-BioLean-t3-924f423e-ecb170411c7d58b4/78a5f4c7-17f8-4a0e-bd78-0f39c7887caa/scratchpad/R2-a.json",
+ "pending_file": "/tmp/claude-1000/-home-dan--t3-worktrees-BioLean-t3-924f423e-ecb170411c7d58b4/78a5f4c7-17f8-4a0e-bd78-0f39c7887caa/scratchpad/R9.json",
  "sound_quotes": 43,
  "cost_total_usd": 0.0,
  "cost_per_sound_quote_usd": 0.0,
