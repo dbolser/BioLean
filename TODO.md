@@ -43,7 +43,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - **G2.2** Import Cell Ontology immune cells. Opus 5.5 (personal), delegated worktree, started 2026-12-12 00:10 UTC.
 - **G3.3** DisMech file to an unsigned skeleton in Lean. Fable 5.2 run failed part-way; Opus 5.5 (personal) finishing it in a delegated worktree, restarted 2026-12-11 23:51 UTC.
 - **G3.5** The evidence search as one script. Opus 5.5, delegated worktree, started 2026-12-12 00:45 UTC.
-- **G2.3** Import human experimental GO annotations, immune branch. Opus 5.5, delegated worktree, started 2026-12-12 01:20 UTC.
+- **G2.3** Import human experimental GO annotations, immune branch. Opus 5.5, delegated worktree, started 2026-12-12 00:48 UTC.
 
 ## Ready
 
@@ -51,8 +51,6 @@ Seeded by S1 from `docs/plan-2026-12-goals.md` section 4, which has the order, w
 needs first, and the model tier. "after X" means X must be merged first.
 
 Days 1 to 3:
-- **G3.1 Disease lists and checklists as data** (code). 10 large and 100 small (MONDO ids, DisMech
-  file); the four checklists per large disease. Plan 2.4; Dan's decision 5 sets the ten.
 - **G3.1b Fill the empty checklists** (code; after PR 11). G3.1 left 6 of 10 gene lists empty (only
   Mendelian GenCC/ClinGen) and 3 symptom lists empty (asthma, MS, TB not in HPO annotations). Import
   genes from Open Targets or the GWAS Catalog with a stated score cut, and symptoms from DisMech
@@ -61,13 +59,6 @@ Days 1 to 3:
   compiled checker; recommend one.
 - **C2 One database record must not establish a claim** (code). Lower the curated weight or need
   two papers; list every pinned result that moves.
-- **C4 Evidence-code table** (code). ECO and GO evidence codes to our 13 kinds, with tests.
-- **G2.2 Import Cell Ontology immune cells** (code). Lineage, markers, functions; print the cells
-  share.
-- **G3.3 DisMech file to an unsigned skeleton in Lean** (code). Run on 20 disorders; report the
-  compile rate and how many steps need a local id.
-
-Days 3 to 6:
 - **G1.12 Choose claims for a row with the judge in the loop** (code; after G1.2). The keyword
   mapper picks up to 8 claims by shared terms; the judge says they rarely state the row. Retrieve
   the top 20 compiled claims per row, let the Haiku judge pick the set, and see whether any row
@@ -81,16 +72,11 @@ Days 3 to 6:
   fixed blockers.
 - **G1.4 One AQA section end to end** (bulk, deep review; after G1.2). 3.1 biological molecules,
   from the specification; cost per row.
-- **G2.3 Import human experimental GO annotations, immune branch** (code; C4 and G2.1 merged, ready). Print
-  the processes and genes shares.
 - **G2.4 Evidence by species** (code; G2.1 merged). Human against other species in the immune
   annotations and Reactome reactions.
 - **G2.6 Reactome probe** (deep). 100 random immune reactions: stated, with loss, cannot be
   stated; choose the import route (GO-CAM export or direct).
-- **G3.2 G3 coverage script; Parkinson's baseline** (code; after G3.1).
 - **G3.4 Signs for Parkinson's 68 links** (bulk, deep; after G3.3). Two models; report agreement.
-- **G3.5 The evidence search as one script** (code). A link in; searchers, checker, quote match;
-  marks and Lean evidence out (program 12's method).
 - **C3 Null results** (deep). 30 sourced cases and a prototype beside the core: "raises", "lowers"
   and "no effect" as three rivals.
 - **C5 One coverage report** (code; after G1.2, G2.1, G3.2). `scripts/coverage/report.py` fills
@@ -102,6 +88,10 @@ Days 6 to 10:
   checkers; a source below 80 percent does not count as evidence.
 - **G2.9 Inborn errors of immunity as rows** (code, bulk; G2.1 merged: start from
   `data/immunology/iei.tsv`, 559 rows with gene, OMIM and HPO ids). Gene, broken step, symptom.
+- **G3.11 Quotes from DisMech's own evidence first** (code; after G3.3, G3.5). Rule 4 check by the
+  coordinator, 2026-12-12: DisMech evidence entries already carry a PMID, a quoted snippet and
+  support or refute. Before G3.4 and G3.7 search for quotes, pull DisMech's snippets for the
+  Parkinson's links and run them through the G3.5 checker; report how many links that settles.
 - **G3.6 Cheap-model check for the evidence search** (bulk; after G3.5). 20 Parkinson's links with
   known marks; agreement and cost per sound quote. Record the result here.
 - **G3.7 Parkinson's: the other 56 links** (bulk; after G3.4, G3.6). Three batches: a, b, c.
