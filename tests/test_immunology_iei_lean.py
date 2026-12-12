@@ -38,15 +38,18 @@ def defs(glob):
 
 def test_steps_reuse_the_go_statements():
     go, other = set(defs('GOAnnotations[0-9]*.lean')), set(defs('IEISteps[0-9]*.lean'))
+    up = {d for d in defs('IEIUniProt.lean') if d.startswith('uniprot_')}
     for r in rows():  # steps are one kind of GO gene products' statements and nothing else
-        assert re.fullmatch(r'\[\]|GO\.(gene|other)_\S+\.statements( \+\+ GO\.\1_\S+\.statements)*', r[5]), r[5]
-    used = {g for r in rows() for g in re.findall(r'GO\.((?:gene|other)_\S+)\.statements', r[5])}
-    assert used & go and used & other and used <= go | other
-    # an other step only for a gene with no immune statement
-    assert not {g.removeprefix('other_') for g in other} & {g.removeprefix('gene_') for g in go}
+        assert re.fullmatch(r'\[\]|GO\.(gene|other|uniprot)_\S+\.statements( \+\+ GO\.\1_\S+\.statements)*', r[5]), r[5]
+    used = {g for r in rows() for g in re.findall(r'GO\.((?:gene|other|uniprot)_\S+)\.statements', r[5])}
+    assert used & go and used & other and used & up and used <= go | other | up
+    # an other step only for a gene with no immune statement; a UniProt step (G2.13) only for a gene with neither
+    strip = lambda s, pre: {g.removeprefix(pre) for g in s}
+    assert not strip(other, 'other_') & strip(go, 'gene_')
+    assert not strip(up, 'uniprot_') & (strip(go, 'gene_') | strip(other, 'other_'))
     # nothing of GO's or CL's is redefined here, and the step terms add to the GO namespace, never repeat it
     assert not re.search(r'^def (GO|CL|UniProtKB)_', (LEAN / 'IEIEntities.lean').read_text(), re.M)
-    shared = defs('GOEntities.lean') + defs('GOHelpers.lean') + defs('IEIStepTerms.lean')
+    shared = defs('GOEntities.lean') + defs('GOHelpers.lean') + defs('IEIStepTerms.lean') + defs('IEIUniProt.lean')
     assert len(shared) == len(set(shared))
 
 
@@ -55,7 +58,8 @@ def test_summary_tsv_matches_the_lean():
     lean = rows()
     for s, (_, _, gene, diseases, _, steps, symptoms) in zip(stated, lean):
         assert (steps != '[]') == (int(s['step_papers']) > 0), s['id']
-        assert s['step_source'] == ('immune' if 'GO.gene_' in steps else 'other' if 'GO.other_' in steps else ''), s['id']
+        assert s['step_source'] == ('immune' if 'GO.gene_' in steps else 'other' if 'GO.other_' in steps
+                                    else 'uniprot' if 'GO.uniprot_' in steps else ''), s['id']
         assert (symptoms != '[]') == (int(s['symptom_papers']) > 0), s['id']
         assert (diseases.split(', ') if diseases else []) == [d.replace(':', '_') for d in s['diseases'].split('|') if d]
         assert (s['stated'] == 'yes') == (steps != '[]' and symptoms != '[]')
@@ -166,3 +170,25 @@ def test_g29g_mondo_rows_are_immune_genes_hpo_does_not_link():
     mondo = [s for s in tsv('iei_stated.tsv') if s['match'] == 'mondo']
     assert {s['hgnc_symbol'] for s in mondo} == {'PSMB10'}
     assert all(s['symptoms'] != '0' for s in mondo)
+
+
+def test_g213_uniprot_steps_cite_experimental_papers():
+    """G2.13: a UniProt Function step is `protein enables function`, the function labelled with a text block of the
+    pinned note, and every one carries at least one ECO:0000269 paper (UP) with its pinned year; a block citing none
+    is not a step."""
+    years = {r['pmid']: r['year'] for r in tsv('iei_pmid_years.tsv')}
+    lean = (LEAN / 'IEIUniProt.lean').read_text()
+    assert lookup('ECO:0000269').kind == re.search(r'def UP .*\n  \{ pmid, year, kind := \.(\w+)', lean)[1]
+    notes = {(r['accession'], r['text']): r['pmids'] for r in tsv_comments('iei_uniprot.tsv') if r['note'] == 'function'}
+    unescape = lambda t: t.replace('\\"', '"').replace('\\\\', '\\')
+    labels = {n: (a, unescape(t)) for n, a, t in re.findall(
+        r'^def (UniProtKB_\w+_function\d+) : Entity \.function := ⟨"UniProtKB:(\w+)#function\d+", "(.*)"⟩$', lean, re.M)}
+    lines = re.findall(r'^  enablesUP UniProtKB_\w+ (UniProtKB_\w+_function\d+) \[(.*)\]', lean, re.M)
+    assert lines and len(lines) == len(labels)
+    for name, items in lines:
+        cited = re.findall(r'UP (\d+) (\d{4})', items)
+        assert cited and all(years[p] == y for p, y in cited), name
+        assert sorted(p for p, _ in cited) == sorted(notes[labels[name]].split('|')), name
+    stated = tsv('iei_stated.tsv')
+    assert all(int(s['uniprot_disease_papers']) >= 0 for s in stated)
+    assert sum(s['step_source'] == 'uniprot' for s in stated) == 34

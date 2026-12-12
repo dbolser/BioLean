@@ -192,13 +192,28 @@ regenerates offline. Sources, all pinned by sha256 in the script:
   makers are in `IEIStepTerms.lean` in the GO namespace, so each term is one constant. A step is "a GO process this
   gene acts in", not the one step the disease breaks; for the 221 it is not an immune process (ACTB: actin
   filament organisation).
+- **Step, fallback (task G2.13):** a gene with no experimental GO process at all takes UniProt's Function note
+  (UniProtKB 2026_04, reviewed entries, REST API; pinned as fetched in `iei_uniprot.tsv`): each text block that cites
+  a PubMed paper with experimental evidence (ECO:0000269) is `protein enables (RO:0002327) function`, the function a
+  local entity (`UniProtKB:<accession>#function<n>`) labelled with the block's text, one evidence item (`UP`) per paper
+  (`IEIUniProt.lean`, GO namespace). A block citing only "by similarity" (ECO:0000250) or nothing is left out: RAG2,
+  FANCA, FANCF, IL21R, TNFRSF9 and 14 more genes. 34 of the 59 step-less rows gain a step (33 proteins, 35 text
+  blocks, 73 papers); 25 do not (20 rows of 19 genes with no cited Function note, and 5 RNA genes: RMRP, RNU4ATAC,
+  RNU7-1, SNORA31, TERC).
+  The step is "what UniProt says the protein does", free text, not a GO term.
+- **UniProt disease notes (task G2.13, for G2.9h):** `iei_uniprot.tsv` also holds the "Involvement in disease" notes of
+  every row's proteins (491), with their MIM id and ECO:0000269 papers. For 470 of the 479 rows with an OMIM disease,
+  a note names that disease and cites a paper (`iei_stated.tsv` `uniprot_disease_papers`). Of the 37 rows with a step
+  but no disease (G2.9h), 12 genes have a disease note, 11 with a paper; several name a disease that is not the IUIS
+  one (APOL1: focal segmental glomerulosclerosis; PMVK: porokeratosis).
 
-**Inborn-errors share: 381 of 559 (68.2 percent)** have a step and an immune symptom, each with a paper (checked by
-the kernel, `IEI.with_paper`). Beside it: 483 rows with a step (76 without: 59 whose gene has no experimental GO
-process annotation at all, 2 unresolved symbols, 15 with no single gene); 428 with a symptom (410 from HPO, 18 from
+**Inborn-errors share: 409 of 559 (73.2 percent)** have a step and an immune symptom, each with a paper (checked by
+the kernel, `IEI.with_paper`). Beside it: 517 rows with a step (42 without: 25 whose gene has neither an
+experimental GO process annotation nor a cited UniProt Function note, 2 unresolved symbols, 15 with no single gene);
+428 with a symptom (410 from HPO, 18 from
 Orphanet; 131 without: 63 with no disease, 15 with only an Orphanet disorder that has no immune annotation with a
 paper, 53 whose OMIM disease has no immune HPO annotation citing a paper). The symptom layer still caps the share.
-Before G2.9g: 379 (G2.9d), 344 (G2.9c), 314 (G2.9b), 176 (G2.9).
+Before G2.13: 381 (G2.9g); before G2.9g: 379 (G2.9d), 344 (G2.9c), 314 (G2.9b), 176 (G2.9).
 
 ## A sixth list: signals between cells
 

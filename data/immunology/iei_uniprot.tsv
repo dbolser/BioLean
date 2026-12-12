@@ -1,0 +1,789 @@
+# UniProtKB release 2026_04 (rest.uniprot.org, reviewed entries): Function and Involvement in disease notes of the inborn-error proteins, PMIDs cited with ECO:0000269 only. A row with no text: the entry has no such note. Written by scripts/immunology/import_iei.py (task G2.13).
+accession	symbol	note	mim	pmids	text
+A2RRP1	NBAS	disease	614800	20577004	Short stature, optic nerve atrophy, and Pelger-Huet anomaly
+A2RRP1	NBAS	disease	616483	26073778|28576691|28629372|32146038	Infantile liver failure syndrome 2
+A2RRP1	NBAS	disease	621629	29929043	Acrofrontofacionasal dysostosis 3
+A6NCE7	MAP1LC3B2	disease			
+A6NCE7	MAP1LC3B2	function			Ubiquitin-like modifier involved in formation of autophagosomal vacuoles (autophagosomes). Plays a role in mitophagy which contributes to regulate mitochondrial quantity and quality by eliminating the mitochondria to a basal level to fulfill cellular energy requirements and preventing excess ROS production. In response to cellular stress and upon mitochondria fission, binds C-18 ceramides and anchors autophagolysosomes to outer mitochondrial membranes to eliminate damaged mitochondria. While LC3s are involved in elongation of the phagophore membrane, the GABARAP/GATE-16 subfamily is essential for a later stage in autophagosome maturation
+A8MTJ6	FOXI3	disease	620444	36260083|37041148	Craniofacial microsomia 2
+O00115	DNASE2	disease	619858	29259162|31775019	Autoinflammatory-pancytopenia syndrome
+O00165	HAX1	disease	610738	17187068|18337561|19796188|20220065	Neutropenia, severe congenital 3, autosomal recessive
+O00187	MASP2	disease	613791	12904520|17252003	MASP2 deficiency
+O00203	AP3B1	disease	608233	10024875	Hermansky-Pudlak syndrome 2
+O00206	TLR4	disease			
+O00232	PSMD12	disease	617516	28132691	Stankiewicz-Isidor syndrome
+O00232	PSMD12	function		1317798	Component of the 26S proteasome, a multiprotein complex involved in the ATP-dependent degradation of ubiquitinated proteins. This complex plays a key role in the maintenance of protein homeostasis by removing misfolded or damaged proteins, which could impair cellular functions, and by removing proteins whose functions are no longer required. Therefore, the proteasome participates in numerous cellular processes, including cell cycle progression, apoptosis, or DNA damage repair
+O00287	RFXAP	disease	620817	9118943|10072068|37584719	MHC class II deficiency 4
+O00329	PIK3CD	disease	615513	24136356	Immunodeficiency 14A with lymphoproliferation, autosomal dominant
+O00329	PIK3CD	disease	619281	30040974|30336224	Immunodeficiency 14B, autosomal recessive
+O00329	PIK3CD	disease	613328	29180244	Roifman-Chitayat syndrome
+O14526	FCHO1	disease	619164	30822429|32098969	Immunodeficiency 76
+O14593	RFXANK	disease	620815	9806546|10072068|10725724|22649097|30170160|37584719	MHC class II deficiency 2
+O14617	AP3D1	disease	617050	26744459	Hermansky-Pudlak syndrome 10
+O14686	KMT2D	disease	147920	20711175|21280141|21607748|21658225|21671394|22126750|23320472|23913813|24739679|31846209	Kabuki syndrome 1
+O14686	KMT2D	disease	620186	31949313|32083401|35060672	Branchial arch abnormalities, choanal atresia, athelia, hearing loss, and hypothyroidism syndrome
+O14746	TERT	disease	609135	15885610|16627250|16990594|19760749	Aplastic anemia
+O14746	TERT	disease	613989	15885610|16247010|21602826	Dyskeratosis congenita, autosomal dominant, 2
+O14746	TERT	disease	614742	15814878|17392301|17460043|21436073|21483807|22512499	Pulmonary fibrosis, and/or bone marrow failure syndrome, telomere-related, 1
+O14746	TERT	disease	613989	16332973|17785587|18042801|21602826	Dyskeratosis congenita, autosomal recessive, 4
+O14746	TERT	disease	615134	23348503	Melanoma, cutaneous malignant 9
+O14788	TNFSF11	disease	259710	17632511	Osteopetrosis, autosomal recessive 2
+O14791	APOL1	disease	612551	20635188|20647424	Focal segmental glomerulosclerosis 4
+O14802	POLR3A	disease	607694	21855841|22036171|23355746|23694757	Leukodystrophy, hypomyelinating, 7, with or without oligodontia and/or hypogonadotropic hypogonadism
+O14802	POLR3A	disease	264090	27612211|30323018|30414627|30450527	Wiedemann-Rautenstrauch syndrome
+O14836	TNFRSF13B	disease	240500	16007086	Immunodeficiency, common variable, 2
+O14836	TNFRSF13B	disease	609529	16007086	Immunoglobulin A deficiency 2
+O14836	TNFRSF13B	function		10956646|10973284	Receptor for TNFSF13/APRIL and TNFSF13B/TALL1/BAFF/BLYS that binds both ligands with similar high affinity. Mediates calcineurin-dependent activation of NF-AT, as well as activation of NF-kappa-B and AP-1. Involved in the stimulation of B- and T-cell function and the regulation of humoral immunity
+O14920	IKBKB	disease	615592	24369075	Immunodeficiency 15B
+O14920	IKBKB	disease	618204	30337470	Immunodeficiency 15A
+O15041	SEMA3E	disease			
+O15111	CHUK	disease	613630	20961246	Cocoon syndrome
+O15111	CHUK	disease	619339	25691407	Bartsocas-Papas syndrome 2
+O15143	ARPC1B	disease	617718	28368018	Immunodeficiency 71 with inflammatory disease and congenital thrombocytopenia
+O15287	FANCG	disease	614082	11093276|18550849	Fanconi anemia complementation group G
+O15353	FOXN1	disease	601705	10206641|20978268|21507891|25173801|28636882|31566583	T-cell immunodeficiency, congenital alopecia, and nail dystrophy
+O15353	FOXN1	disease	618806	31447097	T-cell lymphopenia, infantile, with or without nail dystrophy, autosomal dominant
+O15353	FOXN1	disease	242700	31566583	T-cell immunodeficiency with thymic aplasia
+O15360	FANCA	disease	227650	9371798|9399890|9929978|10094191|10210316|10521298|10807541|11091222|17924555	Fanconi anemia, complementation group A
+O15360	FANCA	function			DNA repair protein that may operate in a postreplication repair or a cell cycle checkpoint function. May be involved in interstrand DNA cross-link repair and in the maintenance of normal chromosome stability
+O15455	TLR3	disease	613002	17872438	Immunodeficiency 83, susceptibility to viral infections
+O15511	ARPC5	disease	620565	37349293	Immunodeficiency 113 with autoimmunity and autoinflammation
+O15524	SOCS1	disease	619375	32499645|32853638|33087723	Autoinflammatory syndrome, familial, with or without immunodeficiency
+O15533	TAPBP	disease	620814	12149238	MHC class I deficiency 3
+O15550	KDM6A	disease	300867	22197486	Kabuki syndrome 2
+O15550	KDM6A	function		17713478|17761849|17851529|18003914	Histone demethylase that specifically demethylates 'Lys-27' of histone H3, thereby playing a central role in histone code (PubMed:17713478, PubMed:17761849, PubMed:17851529). Demethylates trimethylated and dimethylated but not monomethylated H3 'Lys-27' (PubMed:17713478, PubMed:17761849, PubMed:17851529). Plays a central role in regulation of posterior development, by regulating HOX gene expression (PubMed:17851529). Demethylation of 'Lys-27' of histone H3 is concomitant with methylation of 'Lys-4' of histone H3, and regulates the recruitment of the PRC1 complex and monoubiquitination of histone H2A (PubMed:17761849). Plays a demethylase-independent role in chromatin remodeling to regulate T-box family member-dependent gene expression (By similarity)
+O15553	MEFV	disease	249100	9288094|9288758|9668175|10024914|10090880|10234504|10364520|10612841|10842288|10854105|11464238|11470495|12124996|15024744|16378925|16730661|23031807|24929125|26347139|27030597	Familial Mediterranean fever, autosomal recessive
+O15553	MEFV	disease	134610	10787449|14679589	Familial Mediterranean fever, autosomal dominant
+O15553	MEFV	disease	608068	27030597|28835462	Pyrin-associated autoinflammatory disease
+O43167	ZBTB24	disease	614069	21596365	Immunodeficiency-centromeric instability-facial anomalies syndrome 2
+O43167	ZBTB24	function			May be involved in BMP2-induced transcription
+O43435	TBX1	disease	188400	14585638	DiGeorge syndrome
+O43435	TBX1	disease	192430	14585638|17273972	Velocardiofacial syndrome
+O43435	TBX1	disease	217095		Conotruncal heart malformations
+O43435	TBX1	disease	187500	19948535	Tetralogy of Fallot
+O43502	RAD51C	disease	613390	20400963|24141787	Fanconi anemia complementation group O
+O43502	RAD51C	disease	613399	20400964|21990120|24141787	Breast-ovarian cancer, familial, 3
+O43508	TNFSF12	disease			
+O43516	WIPF1	disease	614493	22231303	Wiskott-Aldrich syndrome 2
+O43516	WIPF1	function		9405671|10878810|19910490	Plays a role in the reorganization of the actin cytoskeleton. Contributes with NCK1 and GRB2 in the recruitment and activation of WASL. May participate in regulating the subcellular localization of WASL, resulting in the disassembly of stress fibers in favor of filopodia formation. Plays a role in the formation of cell ruffles (By similarity). Plays an important role in the intracellular motility of vaccinia virus by functioning as an adapter for recruiting WASL to vaccinia virus
+O43543	XRCC2	disease	617247	22232082	Fanconi anemia, complementation group U
+O43543	XRCC2	disease	619145	30042186	Spermatogenic failure 50
+O43543	XRCC2	disease	619146	30489636	Premature ovarian failure 17
+O43561	LAT	disease	617514	27242165|27522155	Immunodeficiency 52
+O43586	PSTPIP1	disease	604416	11971877|14595024|22161697|28251506|34938582	Pyogenic sterile arthritis, pyoderma gangrenosum, and acne
+O43586	PSTPIP1	disease	601979	22161697|26025129|28628471|29150835|30198636|34047005|36203570	Autoinflammatory syndrome with cytopenia, hyperzincemia, and hypercalprotectinemia
+O43586	PSTPIP1	function		9857189|17964261|18480402|19109554|19584923	Involved in regulation of the actin cytoskeleton. May regulate WAS actin-bundling activity. Bridges the interaction between ABL1 and PTPN18 leading to ABL1 dephosphorylation. May play a role as a scaffold protein between PTPN12 and WAS and allow PTPN12 to dephosphorylate WAS. Has the potential to physically couple CD2 and CD2AP to WAS. Acts downstream of CD2 and CD2AP to recruit WAS to the T-cell:APC contact site so as to promote the actin polymerization required for synapse induction during T-cell activation (By similarity). Down-regulates CD2-stimulated adhesion through the coupling of PTPN12 to CD2. Also has a role in innate immunity and the inflammatory response. Recruited to inflammasomes by MEFV. Induces formation of pyroptosomes, large supramolecular structures composed of oligomerized PYCARD dimers which form prior to inflammatory apoptosis. Binding to MEFV allows MEFV to bind to PYCARD and facilitates pyroptosome formation. Regulates endocytosis and cell migration in neutrophils
+O43734	TRAF3IP2	disease	614070	20953186|20953188	Psoriasis 13
+O43734	TRAF3IP2	disease	615527	24120361	Candidiasis, familial, 8
+O43826	SLC37A4	disease	232220	9428641|9675154|9758626|9781688|9856496|10026167|10482875|10482962|10518030|10874322|10923042|10931421|11071391|11949931|12409273|15059622|15669677|15953877|19579760|21629566|35304602	Glycogen storage disease 1B
+O43826	SLC37A4	disease	232240	9758626	Glycogen storage disease 1C
+O43826	SLC37A4	disease	232240	9758626	Glycogen storage disease 1D
+O43826	SLC37A4	disease	619525	32884905|33728255|33964207	Congenital disorder of glycosylation 2W
+O43909	EXTL3	disease	617425	28132690|28148688	Immunoskeletal dysplasia with neurodevelopmental abnormalities
+O43918	AIRE	disease	240300	9398839|9888391|10677297|11274163|11275943|11524731|11524733|11600535|11836330|12050215|12173302|12625412|14974083|15649886|15712268|16114041|18292755|19446523|26084028|27426947	Autoimmune polyendocrine syndrome 1, with or without reversible metaphyseal dysplasia
+O60610	DIAPH1	disease	124900	9360932|22938506|26912466|27808407	Deafness, autosomal dominant 1, with or without thrombocytopenia
+O60610	DIAPH1	disease	616632	24781755|26463574	Seizures, cortical blindness, and microcephaly syndrome
+O60832	DKC1	disease	305000	9590285|10364516|15304085|17417794|18802941|19734544|19879169|21602826|25219674	Dyskeratosis congenita, X-linked
+O60832	DKC1	disease	305000	10583221|12437656|19734544|24914498	Hoyeraal-Hreidarsson syndrome
+O60832	DKC1	disease	301108	32554502	Cataracts, hearing impairment, nephrotic syndrome, and enterocolitis 1
+O60880	SH2D1A	disease	308240	9771704|10598819|11034354|11049992|11477068|11493483|11823424|12458214|14674764|15841490|16720617|21119115	Lymphoproliferative syndrome, X-linked, 1
+O60934	NBN	disease	251260	9590180	Nijmegen breakage syndrome
+O60934	NBN	disease	114480	14684699	Breast cancer
+O60934	NBN	disease	609135	15338273	Aplastic anemia
+O75083	WDR1	disease	150550	27557945|27994071|29751004	Periodic fever, immunodeficiency, and thrombocytopenia syndrome
+O75144	ICOSLG	disease	620825	30498080	Immunodeficiency 119
+O75460	ERN1	disease			
+O75558	STX11	disease	603552	15703195|16582076|24459464	Hemophagocytic lymphohistiocytosis, familial, 4
+O75636	FCN3	disease	613860	19535802	Ficolin 3 deficiency
+O75792	RNASEH2A	disease	610333	16845400|17846997|20131292	Aicardi-Goutieres syndrome 4
+O75888	TNFSF13	disease			
+O75995	SASH3	disease	301082	33876203|35464398	Immunodeficiency 102
+O75995	SASH3	function			May function as a signaling adapter protein in lymphocytes
+O76094	SRP72	disease	614675	22541560	Bone marrow failure syndrome 1
+O76094	SRP72	function		21073748|27899666|34020957	Component of the signal recognition particle (SRP) complex, a ribonucleoprotein complex that mediates the cotranslational targeting of secretory and membrane proteins to the endoplasmic reticulum (ER) (PubMed:34020957). The SRP complex interacts with the signal sequence in nascent secretory and membrane proteins and directs them to the membrane of the ER (PubMed:34020957). The SRP complex targets the ribosome-nascent chain complex to the SRP receptor (SR), which is anchored in the ER, where SR compaction and GTPase rearrangement drive cotranslational protein translocation into the ER (PubMed:34020957). Binds the signal recognition particle RNA (7SL RNA) in presence of SRP68 (PubMed:21073748, PubMed:27899666). Can bind 7SL RNA with low affinity (PubMed:21073748, PubMed:27899666). The SRP complex possibly participates in the elongation arrest function (By similarity)
+O94761	RECQL4	disease	266280	12952869	RAPADILINO syndrome
+O94761	RECQL4	disease	218600	15964893	Baller-Gerold syndrome
+O94761	RECQL4	disease	268400	10319867|10678659|12734318|20503338	Rothmund-Thomson syndrome 2
+O94916	NFAT5	disease			
+O95267	RASGRP1	disease	152700	17878389	Systemic lupus erythematosus
+O95267	RASGRP1	disease	618534	27776107|28822832|29155103	Immunodeficiency 64 with lymphoproliferation
+O95394	PGM3	disease	615816	24589341|24698316|24931394	Immunodeficiency 23
+O95453	PARN	disease	616353	25893599	Dyskeratosis congenita, autosomal recessive, 6
+O95453	PARN	disease	616371	25848748	Pulmonary fibrosis, and/or bone marrow failure syndrome, telomere-related, 4
+O95470	SGPL1	disease	617575	28165339|28165343|28181337|30090628	RENI syndrome
+O95644	NFATC1	disease			
+O95998	IL18BP	disease	618549	31213488	Hepatitis, fulminant viral
+O95999	BCL10	disease	616098	25365219	Immunodeficiency 37
+O95999	BCL10	disease	137245	9989495	Lymphoma, mucosa-associated lymphoid type
+P00491	PNP	disease	613179	1384322|3029074|8931706	Purine nucleoside phosphorylase deficiency
+P00736	C1R	disease	130080	27745832	Ehlers-Danlos syndrome, periodontal type, 1
+P00746	CFD	disease	613912	16527897	Complement factor D deficiency
+P00751	CFB	disease	615489	16518403	Macular degeneration, age-related, 14
+P00751	CFB	disease	612924	17182750|20513133	Hemolytic uremic syndrome, atypical, 4
+P00751	CFB	disease	615561	24152280	Complement factor B deficiency
+P00813	ADA	disease	102700	1284479|2166947|2783588|3007108|3182793|3839802|6208479|7599635|8227344|8299233|9361033|10200056	Severe combined immunodeficiency autosomal recessive T-cell-negative/B-cell-negative/NK-cell-negative due to adenosine deaminase deficiency
+P00973	OAS1	disease	618042	29455859|34145065|40010341	Immunodeficiency 100 with pulmonary alveolar proteinosis and hypogammaglobulinemia
+P01024	C3	disease	613779	7961791	Complement component 3 deficiency
+P01024	C3	disease	611378	17634448|24036952	Macular degeneration, age-related, 9
+P01024	C3	disease	612925	18796626|20513133	Hemolytic uremic syndrome, atypical, 5
+P01031	C5	disease	609536	7730648	Complement component 5 deficiency
+P01137	TGFB1	disease	131300	10973241|11062463|12493741|12843182|15103729	Camurati-Engelmann disease 1
+P01137	TGFB1	disease	618213	29483653	Inflammatory bowel disease, immunodeficiency, and encephalopathy
+P01579	IFNG	disease	609135	15327519	Aplastic anemia
+P01579	IFNG	disease	618963	32163377	Immunodeficiency 69
+P01589	IL2RA	disease	601942	17676041	Type 1 diabetes mellitus 10
+P01589	IL2RA	disease	606367	23416241|24116927	Immunodeficiency 41 with lymphoproliferation and autoimmunity
+P01732	CD8A	disease	608957	11435463|17658607	Immunodeficiency 116
+P01834	IGKC	disease	614102	3931219	Immunoglobulin kappa light chain deficiency
+P01848	TRAC	disease	615387	21206088	Immunodeficiency 7
+P01871	IGHM	disease	601495	8890099	Agammaglobulinemia 1, autosomal recessive
+P02745	C1QA	disease	613652	9777412	C1q deficiency 1
+P02746	C1QB	disease	620321	9476130	C1q deficiency 2
+P02747	C1QC	disease	620322	8630118	C1q deficiency 3
+P02748	C9	disease	613825	9634479	Complement component 9 deficiency
+P02748	C9	disease	615591	24036952	Macular degeneration, age-related, 15
+P02786	TFRC	disease	616740	26642240	Immunodeficiency 46
+P04234	CD3D	disease	615617	14602880|15546002|21883749	Immunodeficiency 19, severe combined
+P04637	TP53	disease	133239		Esophageal cancer
+P04637	TP53	disease	151623	1565144|1737852|1933902|1978757|2259385|7887414|8825920|9452042|10484981|36108750	Li-Fraumeni syndrome
+P04637	TP53	disease	275355		Squamous cell carcinoma of the head and neck
+P04637	TP53	disease	211980		Lung cancer
+P04637	TP53	disease	260500	12085209	Papilloma of choroid plexus
+P04637	TP53	disease	202300	11481490	Adrenocortical carcinoma
+P04637	TP53	disease	614740	21946351	Basal cell carcinoma 7
+P04637	TP53	disease	618165	30146126	Bone marrow failure syndrome 5
+P04839	CYBB	disease	306400	1710153|2556453|7927345|8101486|8182143|8916969|9111587|9585602|9667376|9794433|9856476|9888386|10089913|10914676|11162142|11462241|11997083|12139950|15338276|18773283|22125116|23910690|27666509	Granulomatous disease, chronic, X-linked
+P04839	CYBB	disease	300645	21278736	Immunodeficiency 34
+P05107	ITGB2	disease	116920	1346613|1347532|1352501|1590804|1694220|1968911|7509236|7686755|9884339|20529581|20549317	Leukocyte adhesion deficiency 1
+P05155	SERPING1	disease	106100	1363816|1451784|2118657|2296585|2365061|3178731|7814636|7883978|8172583|8529136|8755917|12773530|14635117|16409206|22994404|24456027	Angioedema, hereditary, 1
+P05156	CFI	disease	612923	15173250|16621965|17106690|20513133	Hemolytic uremic syndrome, atypical, 3
+P05156	CFI	disease	610984	8613545|12562389|17018561	Complement factor I deficiency
+P05156	CFI	disease	615439	23685748	Macular degeneration, age-related, 13
+P05161	ISG15	disease	616126	22859821	Immunodeficiency 38, with basal ganglia calcification
+P06239	LCK	disease	615758	22985903	Immunodeficiency 22
+P06681	C2	disease	615489	16518403	Macular degeneration, age-related, 14
+P06681	C2	disease	217000	8621452|9670930	Complement component 2 deficiency
+P07204	THBD	disease	614486	7811989|9198186|12139752	Thrombophilia due to thrombomodulin defect
+P07204	THBD	disease	612926	19625716|20513133	Hemolytic uremic syndrome, atypical, 6
+P07357	C8A	disease	613790	9759902	Complement component 8 deficiency, 1
+P07358	C8B	disease	613789	7594510|8098723|19434484	Complement component 8 deficiency, 2
+P07360	C8G	disease			
+P07766	CD3E	disease	615615	8490660|15546002	Immunodeficiency 18
+P07948	LYN	disease	620376	16920712|36122175|36932076	Autoinflammatory disease, systemic, with vasculitis
+P08174	CD55	disease	226300	28657829|28657861	Complement hyperactivation, angiopathic thrombosis, and protein-losing enteropathy
+P08240	SRPRA	disease			
+P08240	SRPRA	function		16439358|16675701|34020957	Component of the signal recognition particle (SRP) complex receptor (SR) (PubMed:16439358). Ensures, in conjunction with the SRP complex, the correct targeting of the nascent secretory proteins to the endoplasmic reticulum membrane system (PubMed:16675701, PubMed:34020957). Forms a guanosine 5'-triphosphate (GTP)-dependent complex with the SRP subunit SRP54 (PubMed:34020957). SRP receptor compaction and GTPase rearrangement drive SRP-mediated cotranslational protein translocation into the ER (PubMed:34020957)
+P08246	ELANE	disease	162800	10581030|11001877|14673143|14962902|23463630	Cyclic haematopoiesis
+P08246	ELANE	disease	202700	11001877|11675333|12091371|14962902|17436313|18946670|19036076|19415009|19927291|20220065|20803142|21425445|23463630	Neutropenia, severe congenital 1, autosomal dominant
+P08575	PTPRC	disease	126200	11101853	Multiple sclerosis
+P08575	PTPRC	disease	619924	10700239|11145714|22689986	Immunodeficiency 105, severe combined
+P08603	CFH	disease	126700	18252232	Basal laminar drusen
+P08603	CFH	disease	609814	9312129|10803850|11158219|11170895|11170896|12020532|14978182|16612335	Complement factor H deficiency
+P08603	CFH	disease	235400	9551389|10577907|10762557|11851332|12960213|14583443|14978182|16601698|20513133	Hemolytic uremic syndrome, atypical, 1
+P08603	CFH	disease	610698	22019782	Macular degeneration, age-related, 4
+P08631	HCK	disease	620296	34536415	Autoinflammation with pulmonary and cutaneous vasculitis
+P08637	FCGR3A	disease	615707	8608639|8609432|8874200|23006327	Immunodeficiency 20
+P08865	RPSA	disease	271400	23579497	Asplenia, isolated congenital
+P08887	IL6R	disease	618944	31235509	Hyper-IgE syndrome 5, autosomal recessive, with recurrent infections
+P09132	SRP19	disease			
+P09132	SRP19	function			Component of the signal recognition particle (SRP) complex, a ribonucleoprotein complex that mediates the cotranslational targeting of secretory and membrane proteins to the endoplasmic reticulum (ER) (By similarity). Binds directly to 7SL RNA (By similarity). Mediates binding of SRP54 to the SRP complex (By similarity)
+P09601	HMOX1	disease	614034	9884342	Heme oxygenase 1 deficiency
+P09693	CD3G	disease	615607	1635567|17277165	Immunodeficiency 17
+P09871	C1S	disease	613783	11390518	Complement component C1s deficiency
+P09871	C1S	disease	617174	27745832	Ehlers-Danlos syndrome, periodontal type, 2
+P09884	POLA1	disease	301220	27019227	Pigmentary disorder, reticulate, with systemic manifestations, X-linked
+P09884	POLA1	disease	301030	31006512	Van Esch-O'Driscoll syndrome
+P09923	ALPI	disease			
+P09923	ALPI	function			Alkaline phosphatase that can hydrolyze various phosphate compounds
+P10643	C7	disease	610102	8871666|9218625|9856499	Complement component 7 deficiency
+P10747	CD28	disease	620901	34214472	Immunodeficiency 123 with HPV-related verrucosis
+P10914	IRF1	disease	613659	9679752|10395927	Gastric cancer
+P10914	IRF1	disease	620668	36736301	Immunodeficiency 117
+P11413	G6PD	disease	300908	1303180|1303182|1353664|1459579|1536798|1562739|1611091|1733837|1805484|1879833|1889820|1945893|2222408|2263506|2321910|2393028|2503817|2572288|2602358|2836867|2912069|3393536|7825590|7858267|7959695|8193373|8364584|8447319|8477268|8490627|8533762|8733135|9452072|10772881|12524354|20007901|26479991|30988594|38066190	Anemia, congenital, non-spherocytic hemolytic, 1
+P11586	MTHFD1	disease	601634	9611072|12384833|16552426	Neural tube defects, folate-sensitive
+P11586	MTHFD1	disease	114500	17000706	Colorectal cancer
+P11586	MTHFD1	disease	617780	21813566|25633902|27707659	Combined immunodeficiency and megaloblastic anemia with or without hyperhomocysteinemia
+P11836	MS4A1	disease	613495	20038800	Immunodeficiency, common variable, 5
+P11912	CD79A	disease	613501	10525050|11920841	Agammaglobulinemia 3, autosomal recessive
+P11912	CD79A	function		8617796|9057631	Required in cooperation with CD79B for initiation of the signal transduction cascade activated by binding of antigen to the B-cell antigen receptor complex (BCR) which leads to internalization of the complex, trafficking to late endosomes and antigen presentation. Also required for BCR surface expression and for efficient differentiation of pro- and pre-B-cells. Stimulates SYK autophosphorylation and activation. Binds to BLNK, bringing BLNK into proximity with SYK and allowing SYK to phosphorylate BLNK. Also interacts with and increases activity of some Src-family tyrosine kinases. Represses BCR signaling during development of immature B-cells
+P12955	PEPD	disease	170100	2365824|8198124|8900231|12384772	Prolidase deficiency
+P13051	UNG	disease	608106	12958596|15967827|22521144	Immunodeficiency with hyper-IgM 5
+P13498	CYBA	disease	233690	1415254|1763037|2243141|7964505|8168815|10759707|10910929|10914676|18422995|23910690	Granulomatous disease, chronic, autosomal recessive, 4
+P13569	CFTR	disease	219700	1284466|1284468|1284529|1284530|1284548|1379210|1695717|1699669|1710600|1712898|2236053|7504969|7505694|7505767|7508414|7513296|7517264|7520022|7522211|7524909|7524913|7525450|7537150|7541273|7541510|7543567|7544319|7581407|7606851|7680525|7683628|7683954|8081395|8406518|8522333|8723693|8723695|8800923|8829633|8910473|8956039|9101301|9222768|9375855|9401006|9443874|9452048|9452054|9452073|9482579|9507391|9521595|9554753|9736778|9804160|9921909|10094564|10869121|10923036|11242048|12167682|12394343|12529365|15528182|15716351|16822950|17098864|17182731|20008117|20150177|20691141|21884936|23818989|25330774|26846474|27241308|28001373|28067262|28087700|32026723|33572515	Cystic fibrosis
+P13569	CFTR	disease	277180	7529962|7539342|9067761|9736778|10066035|10651488|17329263	Congenital bilateral absence of the vas deferens
+P13671	C6	disease	612446	15565285	Complement component 6 deficiency
+P13686	ACP5	disease	607944	21217752|21217755	Spondyloenchondrodysplasia with immune dysregulation
+P13686	ACP5	function		1477968|2775236	Functions as a binuclear Fe(III)-Fe(II) acid phosphatase that hydrolyzes phosphate esters to alcohols and phosphate under acidic conditions (PubMed:1477968, PubMed:2775236). Dephosphorylates a broad range of substrates, including adenosine 5'-diphosphate (ADP), adenosine 5'-triphosphate (ATP), as well as larger phosphoproteins such as osteopontin (SPP1), a highly phosphorylated bone matrix protein, bone sialoprotein (IBSP) and synthetic compounds such as para-nitrophenyl phosphate (p-NPP) (By similarity). Through the dephosphorylation of bone matrix proteins, plays a crucial role in normal cartilage mineralization during skeletal development and in maintaining and remodeling bone integrity in adults (By similarity). Promotes osteoclast migration by dephosphorylating SPP1, which binds osteoclasts to the bone matrix (By similarity). Also involved in immune regulation and macrophage function, contributes to the breakdown of internalized pathogens within lysosomes (By similarity). Regulates immune cell recruitment during infection, partly via interaction with SPP1 (By similarity). The uncleaved form (isoform 5a) functions primarily in immune regulation rather than bone resorption (By similarity). May contribute to the removal of mannose-6-phosphate (Man6P) from lysosomal proteins after their delivery to lysosomes, acting in concert with ACP2 (By similarity)
+P13987	CD59	disease	612300	1382994|23149847	Hemolytic anemia, CD59-mediated, with or without polyneuropathy
+P14222	PRF1	disease	603553	10583959|11179007	Hemophagocytic lymphohistiocytosis, familial, 2
+P14598	NCF1	disease	233700	11133775|23910690	Granulomatous disease, chronic, autosomal recessive, 1
+P14778	IL1R1	disease	259680	37315560	Chronic recurrent multifocal osteomyelitis 3
+P14784	IL2RB	disease	618495	31040184|31040185	Immunodeficiency 63 with lymphoproliferation and autoimmunity
+P15153	RAC2	disease	608203	10758162	Immunodeficiency 73A with defective neutrophil chemotaxis and leukocytosis
+P15153	RAC2	disease	618986	30654050|30723080|31071452|31382036	Immunodeficiency 73B with defective neutrophil chemotaxis and lymphopenia
+P15153	RAC2	disease	618987	25512081	Immunodeficiency 73C with defective neutrophil chemotaxis and hypogammaglobulinemia
+P15260	IFNGR1	disease	209950	9389728|10811850|11139207|15589309|16195661|16715106|17514500|20015550|20186794|22708048|25592983|27868075|28744922	Immunodeficiency 27A
+P15260	IFNGR1	disease	615978	10192386|11335768	Immunodeficiency 27B
+P15391	CD19	disease	613493	16672701	Immunodeficiency, common variable, 3
+P15509	CSF2RA	disease	300770	18955567|18955570	Pulmonary surfactant metabolism dysfunction 4
+P15529	CD46	disease	612922	14566051|16386793|16621965|20513133	Hemolytic uremic syndrome, atypical, 2
+P15814	IGLL1	disease	613500	9419212	Agammaglobulinemia 2, autosomal recessive
+P15814	IGLL1	function		9419212	Critical for B-cell development
+P15863	PAX1	disease	615560	23851939	Otofaciocervical syndrome 2, with T-cell deficiency
+P15863	PAX1	function			This protein is a transcriptional activator. It may play a role in the formation of segmented structures of the embryo. May play an important role in the normal development of the vertebral column (By similarity)
+P15918	RAG1	disease	233650	18463379	Combined cellular and humoral immune defects with granulomas
+P15918	RAG1	disease	601457	8810255|19912631	Severe combined immunodeficiency autosomal recessive T-cell-negative/B-cell-negative/NK-cell-positive
+P15918	RAG1	disease	603554	9630231|10606976|11133745|19912631|21624848|21771083	Omenn syndrome
+P15918	RAG1	disease	609889	16276422	Alpha/beta T-cell lymphopenia, with gamma/delta T-cell expansion, severe cytomegalovirus infection and autoimmunity
+P15923	TCF3	disease	616941	24216514	Agammaglobulinemia 8A, autosomal dominant
+P15923	TCF3	disease	619824	28532655|30063982	Agammaglobulinemia 8B, autosomal recessive
+P16410	CTLA4	disease	616100	25213377|25329329	Immune dysregulation with autoimmunity, immunodeficiency, and lymphoproliferation
+P16871	IL7R	disease	608971	9843216|11023514	Immunodeficiency 104, severe combined
+P16871	IL7R	disease	612595	17660817	Multiple sclerosis 3
+P16885	PLCG2	disease	614468	22236196	Familial cold autoinflammatory syndrome 3
+P16885	PLCG2	disease	614878	23000145	Autoinflammation, antibody deficiency, and immune dysregulation
+P17181	IFNAR1	disease	619935	31270247|33252644|35442418	Immunodeficiency 106, susceptibility to viral infections
+P17812	CTPS1	disease	615897	24870241|32161190	Immunodeficiency 24
+P17947	SPI1	disease	619707	33951726	Agammaglobulinemia 10, autosomal dominant
+P18510	IL1RN	disease	612628	8786086	Microvascular complications of diabetes 4
+P18510	IL1RN	disease	612852	19494218	Chronic recurrent multifocal osteomyelitis 2, with periostitis and pustulosis
+P18858	LIG1	disease	619774	1581963|30395541	Immunodeficiency 96
+P19174	PLCG1	disease	620514	37422272	Immune dysregulation, autoimmunity, and autoinflammation
+P19438	TNFRSF1A	disease	142680	10199409|10902757|11443543|13130484|14610673	Periodic fever, familial, autosomal dominant
+P19438	TNFRSF1A	disease	614810	22801493	Multiple sclerosis 5
+P19838	NFKB1	disease	616576	26279205	Immunodeficiency, common variable, 12, with autoimmunity
+P19878	NCF2	disease	233710	8286749|9070911|10498624|10598813|11112388|16937026|18625437|19624736|20167518|23910690	Granulomatous disease, chronic, autosomal recessive, 2
+P20023	CR2	disease	610927	17360460	Systemic lupus erythematosus 9
+P20023	CR2	disease	614699	22035880	Immunodeficiency, common variable, 7
+P20062	TCN2	disease	275350	14632784|19373259|32841161|33023511	Transcobalamin II deficiency
+P20963	CD247	disease	610163	16672702	Immunodeficiency 25
+P21462	FPR1	disease			
+P21580	TNFAIP3	disease	616744	26642243|27175295	Autoinflammatory syndrome, familial, Behcet-like 1
+P22301	IL10	disease			
+P23458	JAK1	disease	618999	28111307|32750333	Autoinflammation, immune dysregulation, and eosinophilia
+P23769	GATA2	disease	614172	21670465	Immunodeficiency 21
+P23769	GATA2	disease	614038	21892158	Lymphedema, primary, with myelodysplasia
+P23769	GATA2	disease	614286	21892162	Myelodysplastic syndrome
+P25025	CXCR2	disease			
+P25445	FAS	disease	601859	7540117|8929361|9028321|9028957|9322534|9821419|9927496|10090885|10340403|10515860|11418480|17336828|20935634	Autoimmune lymphoproliferative syndrome 1A
+P25942	CD40	disease	606843	11675497|26545377	Immunodeficiency with hyper-IgM 3
+P25963	NFKBIA	disease	612132	14523047|18412279	Ectodermal dysplasia and immunodeficiency 2
+P26038	MSN	disease	300988	27405666	Immunodeficiency 50
+P26842	CD27	disease	615122	22197273|22801960	Lymphoproliferative syndrome 2
+P27918	CFP	disease	312060	8871668|9710744|10909851|28264884|31507604	Properdin deficiency
+P27986	PIK3R1	disease	615214	22351933	Agammaglobulinemia 7, autosomal recessive
+P27986	PIK3R1	disease	269880	23810378|23810379|23810382	SHORT syndrome
+P27986	PIK3R1	disease	616005	25133428	Immunodeficiency 36 with lymphoproliferation
+P27987	ITPKB	disease			
+P28062	PSMB8	disease	256040	21129723|21852578|21881205|21953331|26524591|26567544	Proteasome-associated autoinflammatory syndrome 1
+P28065	PSMB9	disease	617591	26524591	Proteasome-associated autoinflammatory syndrome 3
+P28065	PSMB9	disease	620796	33727065|34819510	Proteasome-associated autoinflammatory syndrome 6
+P28070	PSMB4	disease	617591	26524591	Proteasome-associated autoinflammatory syndrome 3
+P28340	POLD1	disease	612591	23263490|24501277	Colorectal cancer 10
+P28340	POLD1	disease	615381	23770608	Mandibular hypoplasia, deafness, progeroid features, and lipodystrophy syndrome
+P28340	POLD1	disease	620836	31449058|31629014	Immunodeficiency 120
+P29144	TPP2	disease	619220	25525876	Immunodeficiency 78 with autoimmunity and developmental delay
+P29460	IL12B	disease	614890	9854038|11753820	Immunodeficiency 29
+P29460	IL12B	disease	612599		Psoriasis 11
+P29597	TYK2	disease	611521	17088085	Immunodeficiency 35
+P29728	OAS2	disease	621409	40412389	Autoinflammation and autoimmunity, systemic, with immune dysregulation 2
+P29965	CD40LG	disease	308230	7532185|7678782|7679206|7679801|7717401|8094231|8550833|8889581|9150729|9746782|26545377|31331973	Immunodeficiency with hyper-IgM, type 1
+P31146	CORO1A	disease	615401	19097825|23522482	Immunodeficiency 8 with lymphoproliferation
+P31785	IL2RG	disease	300400	7557965|7668284|7860773|7937790|8027558|8088810|8299698|8401490|8605324|8900089|9049783|9058718|9150740|10794430|28747913	Severe combined immunodeficiency X-linked T-cell-negative/B-cell-positive/NK-cell-negative
+P31785	IL2RG	disease	312863	7883965|9399950	X-linked combined immunodeficiency
+P32927	CSF2RB	disease	614370	21075760	Pulmonary surfactant metabolism dysfunction 5
+P32970	CD70	disease	618261	28011863|28011864	Lymphoproliferative syndrome 3
+P33076	CIITA	disease	209920	7749984|8402893|10501838|11466404|11862382	MHC class II deficiency 1
+P33316	DUT	disease	620044	28073829|35611808|35931051	Bone marrow failure and diabetes mellitus syndrome
+P33991	MCM4	disease	609981	22354167|22354170|22499342	Immunodeficiency 54
+P35228	NOS2	disease			
+P36897	TGFBR1	disease	609192	15731757|16596670|16791849|16928994|19883511|22113417	Loeys-Dietz syndrome 1
+P36897	TGFBR1	disease	132800	21358634	Multiple self-healing squamous epithelioma
+P37173	TGFBR2	disease	614331	9590282	Hereditary non-polyposis colorectal cancer 6
+P37173	TGFBR2	disease	133239	10789724	Esophageal cancer
+P37173	TGFBR2	disease	610168	15235604|15731757|16027248|16251899|19533785|19883511|20101701|20358619|21949523|22113417	Loeys-Dietz syndrome 2
+P38398	BRCA1	disease	114480	7545954|7894491|7894493|7939630|8554067|8723683|8776600|8807330|9482581|9609997|9760198|10323242|11114888|11301010|12427738|12442275|12938098|14722926|15133502|18285836|21473589|23867111|28364669	Breast cancer
+P38398	BRCA1	disease	604370	8968716|12938098|14722926|17924331|20513136|28364669	Breast-ovarian cancer, familial, 1
+P38398	BRCA1	disease	167000	10196379|10486320|14746861|28364669	Ovarian cancer
+P38398	BRCA1	disease	614320	18762988	Pancreatic cancer 4
+P38398	BRCA1	disease	617883	23269703|25472942|29133208	Fanconi anemia, complementation group S
+P38484	IFNGR2	disease	614889	10608793|15924140|22902943|23963039	Immunodeficiency 28
+P40189	IL6ST	disease	619752	32207811	Hyper-IgE syndrome 4A, autosomal dominant, with recurrent infections
+P40189	IL6ST	disease	618523	28747427|30309848|33771552	Hyper-IgE syndrome 4B, autosomal recessive, with recurrent infections
+P40189	IL6ST	disease	619751	31914175	Stuve-Wiedemann syndrome 2
+P40189	IL6ST	disease	619750	33517393	Immunodeficiency 94 with autoinflammation and dysmorphic facies
+P40259	CD79B	disease	612692	17675462	Agammaglobulinemia 6, autosomal recessive
+P40259	CD79B	function		8617796|9057631|12097390	Required in cooperation with CD79A for initiation of the signal transduction cascade activated by the B-cell antigen receptor complex (BCR) which leads to internalization of the complex, trafficking to late endosomes and antigen presentation. Enhances phosphorylation of CD79A, possibly by recruiting kinases which phosphorylate CD79A or by recruiting proteins which bind to CD79A and protect it from dephosphorylation
+P40306	PSMB10	disease	619175	31783057	Proteasome-associated autoinflammatory syndrome 5
+P40306	PSMB10	disease	620807	38503300	Immunodeficiency 121 with autoinflammation
+P40306	PSMB10	function			The proteasome is a multicatalytic proteinase complex which is characterized by its ability to cleave peptides with Arg, Phe, Tyr, Leu, and Glu adjacent to the leaving group at neutral or slightly basic pH. The proteasome has an ATP-dependent proteolytic activity. This subunit is involved in antigen processing to generate class I binding peptides
+P40763	STAT3	disease	147060	17676033|17881745|23342295|26293184	Hyper-IgE syndrome 1, autosomal dominant, with recurrent infections
+P40763	STAT3	disease	615952	25038750|25359994|28073828|28253502|28579554|29162862|36228738|38404237	Autoimmune disease, multisystem, infantile-onset, 1
+P41273	TNFSF9	disease			
+P41273	TNFSF9	function		20032458	Cytokine that binds to TNFRSF9. Induces the proliferation of activated peripheral blood T-cells. May have a role in activation-induced cell death (AICD). May play a role in cognate interactions between T-cells and B-cells/macrophages
+P41440	SLC19A1	disease	601775	32276275	Megaloblastic anemia, folate-responsive
+P41440	SLC19A1	disease	620603	36517554|36745868	Immunodeficiency 114, folate-responsive
+P41597	CCR2	disease	219600	38157855	Polycystic lung disease
+P42224	STAT1	disease	613796	12590259|20841510|23709754	Immunodeficiency 31B
+P42224	STAT1	disease	614892	11452125|16934001|22573496	Immunodeficiency 31A
+P42224	STAT1	disease	614162	21714643|21727188|23709754|25288569|26514428	Immunodeficiency 31C
+P42226	STAT6	disease	620532	36758835|36884218|37316763	Hyper-IgE syndrome 6, autosomal dominant, with recurrent infections
+P42701	IL12RB1	disease	614891	11424023	Immunodeficiency 30
+P42768	WAS	disease	301000	7753869|8528198|8528199|8682510|9098856|9126958|9445409|9683546|9713366|10447259|11793485|20574068	Wiskott-Aldrich syndrome
+P42768	WAS	disease	313900	7795648|8528199|10447259|11167787|11877312	Thrombocytopenia 1
+P42768	WAS	disease	300299	11242115	Neutropenia, severe congenital, X-linked
+P43403	ZAP70	disease	269840	8124727|8202713|11123350|11412303|18509675	Immunodeficiency 48
+P43403	ZAP70	disease	617006	26783323	Autoimmune disease, multisystem, infantile-onset, 2
+P43405	SYK	disease	619381	33782605	Immunodeficiency 82 with systemic inflammation
+P43489	TNFRSF4	disease	615593	23897980	Immunodeficiency 16
+P43489	TNFRSF4	function		7704935	Receptor for TNFSF4/OX40L/GP34. Is a costimulatory molecule implicated in long-term T-cell immunity
+P43489	TNFRSF4	function		23674671	(Microbial infection) Acts as a receptor for human herpesvirus 6B/HHV-6B
+P45983	MAPK8	disease			
+P48023	FASLG	disease	601859	8787672|26334989	Autoimmune lymphoproliferative syndrome 1B
+P48382	RFX5	disease	620816	7744245|9401005|30170160|37584719	MHC class II deficiency 3
+P48382	RFX5	disease	620818	10825209	MHC class II deficiency 5
+P48551	IFNAR2	disease	616669	26424569	Immunodeficiency 45
+P48736	PIK3CG	disease	619802	31554793|33054089	Immunodeficiency 97 with autoinflammation
+P49005	POLD2	disease			
+P49642	PRIM1	disease	620005	33060134	Primordial dwarfism-immunodeficiency-lipodystrophy syndrome
+P49771	FLT3LG	disease	620926	38701783	Immunodeficiency 125
+P49792	RANBP2	disease	608033	19118815|34400285	Encephalopathy, acute, infection-induced, 3
+P49917	LIG4	disease	606593	11779494	LIG4 syndrome
+P49917	LIG4	disease	602450	16357942	Severe combined immunodeficiency autosomal recessive T-cell-negative/B-cell-negative/NK-cell-positive with sensitivity to ionizing radiation
+P50851	LRBA	disease	614700	22608502	Immunodeficiency, common variable, 8, with autoimmunity
+P51159	RAB27A	disease	607624	10835631|12446441|12531900|15548590	Griscelli syndrome 2
+P51449	RORC	disease	616622	26160376	Immunodeficiency 42
+P51587	BRCA2	disease	114480	8640237|9150152|9609997|9654203|9971877|10399947|10978364|11139248|11149425|11241844|11948477|12145750|12373604|12442274|12442275|12569143|12938098|14722926|15026808|15172753|15365993|16793542|17924331|23108138|24013206|29161300	Breast cancer
+P51587	BRCA2	disease	613347	9140390	Pancreatic cancer 2
+P51587	BRCA2	disease	612555	7658781|9150155|10584720|11158174	Breast-ovarian cancer, familial, 2
+P51587	BRCA2	disease	605724	12065746|14670928|16825431|17924331|21719596|23108138	Fanconi anemia complementation group D1
+P51587	BRCA2	disease	613029	15689453	Glioma 3
+P51587	BRCA2	disease	155255	29753700	Medulloblastoma
+P51617	IRAK1	disease			
+P51692	STAT5B	disease	245590	13679528|15827093|22419735	Growth hormone insensitivity syndrome with immune dysregulation 1, autosomal recessive
+P51692	STAT5B	disease	618985	29844444	Growth hormone insensitivity syndrome with immune dysregulation 2, autosomal dominant
+P51798	CLCN7	disease	611490	11207362|11741829|14584882|17033731|19953639|26395888|26477479	Osteopetrosis, autosomal recessive 4
+P51798	CLCN7	disease	166600	11741829|14584882|19288050|19953639|26395888	Osteopetrosis, autosomal dominant 2
+P51798	CLCN7	disease	618541	31155284	Hypopigmentation, organomegaly, and delayed myelination and development
+P52333	JAK3	disease	600802	7659163|9354668|9753072|10982185|14615376	Severe combined immunodeficiency autosomal recessive T-cell-negative/B-cell-positive/NK-cell-negative
+P52630	STAT2	disease	616636	23391734|26122121	Immunodeficiency 44
+P52630	STAT2	disease	618886	31836668|32092142	Pseudo-TORCH syndrome 3
+P52701	MSH6	disease	614350	9354786|10480359|10521294|11586295|12658575|14974087|15365995|21120944|22102614	Lynch syndrome 5
+P52701	MSH6	disease	608089	11153917|14961575	Endometrial cancer
+P52701	MSH6	disease	619097	17557300	Mismatch repair cancer syndrome 3
+P52701	MSH6	disease	114500	10413423|10537275|10699937|11153917|11470537|11709755|11807791|12522549|14520694|14961575|15483016|22102614	Colorectal cancer
+P53621	COPA	disease	616414	25894502	Autoinflammation and autoimmunity, systemic, with immune dysregulation 1
+P53634	CTSC	disease	245000	10581027|10662808|11106356|11158173|11180012|11180601|11886537|12112662|12809647|14974080|15108292|15991336|25799584	Papillon-Lefevre syndrome
+P53634	CTSC	disease	245010	10662807	Haim-Munk syndrome
+P53634	CTSC	disease	170650	10662808|14974080	Periodontititis, aggressive, 1
+P54132	BLM	disease	210900	7585968|9285778|10862105|17407155	Bloom syndrome
+P54278	PMS2	disease	614337	10480359|11793469|15887124|16472587|16619239|18178629|18602922|19479271|20205264|23709753|24027009|30653781|35189042	Lynch syndrome 4
+P54278	PMS2	disease	619101	7661930|9419979|15077197|17557300|27435373	Mismatch repair cancer syndrome 4
+P54819	AK2	disease	267500	19043416|19043417	Reticular dysgenesis
+P54819	AK2	function		19043416	Catalyzes the reversible transfer of the terminal phosphate group between ATP and AMP. Plays an important role in cellular energy homeostasis and in adenine nucleotide metabolism. Adenylate kinase activity is critical for regulation of the phosphate utilization and the AMP de novo biosynthesis pathways. Plays a key role in hematopoiesis
+P55265	ADAR	disease	127400	12916015|15146470|15659327	Dyschromatosis symmetrica hereditaria
+P55265	ADAR	disease	615010	23001123|40101712	Aicardi-Goutieres syndrome 6
+P55895	RAG2	disease	233650	18463379	Combined cellular and humoral immune defects with granulomas
+P55895	RAG2	disease	601457	8810255	Severe combined immunodeficiency autosomal recessive T-cell-negative/B-cell-negative/NK-cell-positive
+P55895	RAG2	disease	603554	9630231	Omenn syndrome
+P55895	RAG2	function			Core component of the RAG complex, a multiprotein complex that mediates the DNA cleavage phase during V(D)J recombination. V(D)J recombination assembles a diverse repertoire of immunoglobulin and T-cell receptor genes in developing B and T-lymphocytes through rearrangement of different V (variable), in some cases D (diversity), and J (joining) gene segments. DNA cleavage by the RAG complex occurs in 2 steps: a first nick is introduced in the top strand immediately upstream of the heptamer, generating a 3'-hydroxyl group that can attack the phosphodiester bond on the opposite strand in a direct transesterification reaction, thereby creating 4 DNA ends: 2 hairpin coding ends and 2 blunt, 5'-phosphorylated ends. The chromatin structure plays an essential role in the V(D)J recombination reactions and the presence of histone H3 trimethylated at 'Lys-4' (H3K4me3) stimulates both the nicking and haipinning steps. The RAG complex also plays a role in pre-B cell allelic exclusion, a process leading to expression of a single immunoglobulin heavy chain allele to enforce clonality and monospecific recognition by the B-cell antigen receptor (BCR) expressed on individual B-lymphocytes. The introduction of DNA breaks by the RAG complex on one immunoglobulin allele induces ATM-dependent repositioning of the other allele to pericentromeric heterochromatin, preventing accessibility to the RAG complex and recombination of the second allele. In the RAG complex, RAG2 is not the catalytic component but is required for all known catalytic activities mediated by RAG1. It probably acts as a sensor of chromatin state that recruits the RAG complex to H3K4me3 (By similarity)
+P56282	POLE2	disease			
+P58753	TIRAP	disease			
+P59046	NLRP12	disease	611762	18230725	Familial cold autoinflammatory syndrome 2
+P60033	CD81	disease	613496	20237408	Immunodeficiency, common variable, 6
+P60484	PTEN	disease	158350	9140396|9241266|9259288|9345101|9399897|9425889|9467011|9593664|9600246|9735393|9797362|9811831|9832031|9915974|10051160|10234502|10400993|10772390|10866302|11230179|11494117|15355975|18716620|21659347|24778394	Cowden syndrome 1
+P60484	PTEN	disease	158350		Lhermitte-Duclos disease
+P60484	PTEN	disease	275355	11801303	Squamous cell carcinoma of the head and neck
+P60484	PTEN	disease	608089	16506206	Endometrial cancer
+P60484	PTEN	disease	613028	12085208	Glioma 2
+P60484	PTEN	disease	176807	9072974|26504226	Prostate cancer
+P60484	PTEN	disease	605309	15805158|23160955|26637798	Macrocephaly/autism syndrome
+P60709	ACTB	disease	607371	16685646|25255767|28487785|29788902|35005077	Dystonia-deafness syndrome 1
+P60709	ACTB	disease	243310	22366783|30733661	Baraitser-Winter syndrome 1
+P60709	ACTB	disease	620475	10411937|25255767|30315159|30733661	Thrombocytopenia 8, with dysmorphic features and developmental delay
+P60709	ACTB	disease	604919	28347698	Becker nevus syndrome
+P60709	ACTB	disease	620470	32170967	Congenital smooth muscle hamartoma, with or without hemihypertrophy
+P60953	CDC42	disease	616737	26386261|26708094	Takenouchi-Kosaki syndrome
+P61011	SRP54	disease	618752	28972538|29914977|34020957	Neutropenia, severe congenital 8, autosomal dominant
+P61073	CXCR4	disease			
+P61619	SEC61A1	disease	617056	27392076|33185949	Tubulointerstitial kidney disease, autosomal dominant 5
+P61619	SEC61A1	disease	620670	28782633	Immunodeficiency, common variable, 15
+P61619	SEC61A1	disease	620674	32325141	Neutropenia, severe congenital, 11, autosomal dominant
+P61769	B2M	disease	241600	16549777	Immunodeficiency 43
+P61769	B2M	disease	620659	22693999	Amyloidosis, hereditary systemic 6
+P78314	SH3BP2	disease	118400	11381256|12900899|14577811|22153076|22153077	Cherubism
+P78314	SH3BP2	function		9299232	Adapter protein, which binds differentially to the SH3 domains of certain proteins of signal transduction pathways (PubMed:9299232, Ref.1). Binds to phosphatidylinositols; linking the hemopoietic tyrosine kinase fes to the cytoplasmic membrane in a phosphorylation dependent mechanism (PubMed:9299232, Ref.1)
+P78527	PRKDC	disease	615966	19075392|23722905	Immunodeficiency 26 with or without neurologic abnormalities
+P78536	ADAM17	disease	621490	38771644	Hypotrichosis 16
+P78536	ADAM17	disease	614328	22010916	Inflammatory skin and bowel disease, neonatal, 1
+P83369	LSM11	disease	619486		Aicardi-Goutieres syndrome 8
+P84095	RHOG	disease			
+P98170	XIAP	disease	300635	17080092|20489057|21119115	Lymphoproliferative syndrome, X-linked, 2
+Q00597	FANCC	disease	227645	1574115|8128956|8499901|8844212|9242535|11520787|15299030	Fanconi anemia complementation group C
+Q00597	FANCC	function		11520787	DNA repair protein that may operate in a postreplication repair or a cell cycle checkpoint function. May be implicated in interstrand DNA cross-link repair and in the maintenance of normal chromosome stability. Upon IFNG induction, may facilitate STAT1 activation by recruiting STAT1 to IFNGR1
+Q00653	NFKB2	disease	615577	24140114|25524009	Immunodeficiency, common variable, 10
+Q00978	IRF9	disease	618648	30143481|30826365	Immunodeficiency 65
+Q01201	RELB	disease	617585	26385063	Immunodeficiency 53
+Q02548	PAX5	disease	613065	24013638	Leukemia, acute lymphoblastic, 3
+Q02548	PAX5	function		10811620|27181361|32612238	Transcription factor that plays an essential role in commitment of lymphoid progenitors to the B-lymphocyte lineage (PubMed:10811620, PubMed:27181361). Fulfills a dual role by repressing B-lineage inappropriate genes and simultaneously activating B-lineage-specific genes (PubMed:10811620, PubMed:27181361). In turn, regulates cell adhesion and migration, induces V(H)-to-D(H)J(H) recombination, facilitates pre-B-cell receptor signaling and promotes development to the mature B-cell stage (PubMed:32612238). Repression of the cohesin-release factor WAPL causes global changes of the chromosomal architecture in pro-B cells to facilitate the generation of a diverse antibody repertoire (PubMed:32612238)
+Q02548	PAX5	function		23678172|31941781	(Microbial infection) Plays an essential role in the maintenance of Epstein-Barr virus genome copy number within the host cell by promoting EBNA1/oriP-dependent binding and transcription (PubMed:31941781). Also participates in the inhibition of lytic EBV reactivation by modulating viral BZLF1 activity (PubMed:23678172)
+Q02556	IRF8	disease	614893	21524210	Immunodeficiency 32A
+Q02556	IRF8	disease	226990	21524210|25122610	Immunodeficiency 32B
+Q02880	TOP2B	disease	609296	31409799|32128574|33459963	B-cell immunodeficiency, distal limb anomalies, and urogenital malformations
+Q03112	MECOM	disease	616738	26581901	Radioulnar synostosis with amegakaryocytic thrombocytopenia 2
+Q03164	KMT2A	disease	605130	22795537	Wiedemann-Steiner syndrome
+Q03426	MVK	disease	610377	1377680|10401001|10417275|11313768|11313769	Mevalonic aciduria
+Q03426	MVK	disease	260920	10369261|10369262|11313768|11313769|15536479	Hyperimmunoglobulinemia D and periodic fever syndrome
+Q03426	MVK	disease	175900	22983302|24781643	Porokeratosis 3, multiple types
+Q03518	TAP1	disease	604571	10074494	MHC class I deficiency 1
+Q03519	TAP2	disease	620813	7517574	MHC class I deficiency 2
+Q04206	RELA	disease	618287	28600438	Autoinflammatory disease, familial, Behcet-like 3
+Q04864	REL	disease	619652	31103457|34623332	Immunodeficiency 92
+Q05655	PRKCD	disease	615559	23319571	Autoimmune lymphoproliferative syndrome 3
+Q05823	RNASEL	disease	601518		Prostate cancer, hereditary, 1
+Q06187	BTK	disease	300755	7627183|7633420|7633429|7711734|7809124|7849006|7849697|7849721|7880320|7897635|8013627|8162018|8162056|8594569|8634718|8695804|8723128|8834236|8938104|9016530|9192269|9260159|9280283|9445504|9545398|10220140|10612838|10678660|11472359|12204007|12768435|15024743|15661032|18241230|25704810	X-linked agammaglobulinemia
+Q06187	BTK	disease	307200	8013627	Growth hormone deficiency, isolated, 3, with agammaglobulinemia
+Q06609	RAD51	disease	114480	10807537|25539919	Breast cancer
+Q06609	RAD51	disease	614508	22305526|30406765|38314870	Mirror movements 2
+Q06609	RAD51	disease	617244	26253028|26681308	Fanconi anemia, complementation group R
+Q07011	TNFRSF9	disease	620282	30872117	Immunodeficiency 109 with lymphoproliferation
+Q07011	TNFRSF9	function			Receptor for TNFSF9/4-1BBL. Conveys a signal that enhances CD8(+) T-cell survival, cytotoxicity, and mitochondrial activity, thereby promoting immunity against viruses and tumors (Probable)
+Q07864	POLE	disease	615083	23263490|24501277|25860647|27573199	Colorectal cancer 12
+Q07864	POLE	disease	615139	23230001	Facial dysmorphism, immunodeficiency, livedo, and short stature
+Q07864	POLE	disease	618336	30503519	Intrauterine growth retardation, metaphyseal dysplasia, adrenal hypoplasia congenita, genital anomalies, and immunodeficiency
+Q08334	IL10RB	disease	612567	19890111	Inflammatory bowel disease 25, autosomal recessive
+Q08881	ITK	disease	613011	19425169	Lymphoproliferative syndrome 1
+Q08881	ITK	function		12186560|12682224|21725281	Tyrosine kinase that plays an essential role in regulation of the adaptive immune response. Regulates the development, function and differentiation of conventional T-cells and nonconventional NKT-cells. When antigen presenting cells (APC) activate T-cell receptor (TCR), a series of phosphorylation lead to the recruitment of ITK to the cell membrane, in the vicinity of the stimulated TCR receptor, where it is phosphorylated by LCK. Phosphorylation leads to ITK autophosphorylation and full activation. Once activated, phosphorylates PLCG1, leading to the activation of this lipase and subsequent cleavage of its substrates. In turn, the endoplasmic reticulum releases calcium in the cytoplasm and the nuclear activator of activated T-cells (NFAT) translocates into the nucleus to perform its transcriptional duty. Phosphorylates 2 essential adapter proteins: the linker for activation of T-cells/LAT protein and LCP2. Then, a large number of signaling molecules such as VAV1 are recruited and ultimately lead to lymphokine production, T-cell proliferation and differentiation (PubMed:12186560, PubMed:12682224, PubMed:21725281). Required for TCR-mediated calcium response in gamma-delta T-cells, may also be involved in the modulation of the transcriptomic signature in the Vgamma2-positive subset of immature gamma-delta T-cells (By similarity). Phosphorylates TBX21 at 'Tyr-530' and mediates its interaction with GATA3 (By similarity)
+Q13043	STK4	disease	614868	22294732	Immunodeficiency 110 with lymphoproliferation
+Q13094	LCP2	disease	619374	33231617	Immunodeficiency 81
+Q13114	TRAF3	disease	614849	20832341|36004314	Immunodeficiency 132A
+Q13114	TRAF3	disease	621096	35960817|39579173	Immunodeficiency 132B
+Q13158	FADD	disease	613759	21109225	Infections, recurrent, associated with encephalopathy, hepatic dysfunction and cardiovascular malformations
+Q13191	CBLB	disease	620430	36006710	Autoimmune disease, multisystem, infantile-onset, 3
+Q13315	ATM	disease	208900	7792600|8589678|8665503|8698354|8755918|8789452|8797579|8808599|8845835|9043869|9150358|9443866|9450874|9463314|9497252|9521587|9711876|9792409|9792410|9872980|9887333|10234507|10425038|10817650|10873394|19431188|27664052	Ataxia telangiectasia
+Q13422	IKZF1	disease	616873	21548011|26981933	Immunodeficiency, common variable, 13
+Q13469	NFATC2	disease	620232	35789258	Joint contractures, osteochondromas, and B-cell lymphoma
+Q13488	TCIRG1	disease	259700	11532986|12552563|15300850	Osteopetrosis, autosomal recessive 1
+Q13488	TCIRG1	function		10329006	Subunit of the V0 complex of vacuolar(H+)-ATPase (V-ATPase), a multisubunit enzyme composed of a peripheral complex (V1) that hydrolyzes ATP and a membrane integral complex (V0) that translocates protons (By similarity). V-ATPase is responsible for acidifying and maintaining the pH of intracellular compartments and in some cell types, is targeted to the plasma membrane, where it is responsible for acidifying the extracellular environment (By similarity). Seems to be directly involved in T-cell activation (PubMed:10329006)
+Q13546	RIPK1	disease	618108	30026316	Immunodeficiency 57 with autoinflammation
+Q13546	RIPK1	disease	618852	31827280|31827281	Autoinflammation with episodic fever and lymphadenopathy
+Q13586	STIM1	disease	612783	19420366|22190180	Immunodeficiency 10
+Q13586	STIM1	disease	160565	23332920|24570283|25326555|25953320	Myopathy, tubular aggregate, 1
+Q13586	STIM1	disease	185070	24591628|24619930|25577287	Stormorken syndrome
+Q13609	DNASE1L3	disease	614420	22019780	Systemic lupus erythematosus 16
+Q13651	IL10RA	disease	613148	19890111|23839161|24785691	Inflammatory bowel disease 28, autosomal recessive
+Q13724	MOGS	disease	606056	10788335	Type IIb congenital disorder of glycosylation
+Q13724	MOGS	function		7635146	In the context of N-glycan degradation, cleaves the distal alpha 1,2-linked glucose residue from the Glc(3)Man(9)GlcNAc(2) oligosaccharide precursor in a highly specific manner
+Q14164	IKBKE	disease			
+Q14573	ITPR3	disease	620111	24627108|32949214	Charcot-Marie-Tooth disease, demyelinating, type 1J
+Q14573	ITPR3	disease	621254	36302985|39270020|39560673	Immunodeficiency 133 with ectodermal dysplasia with or without peripheral neuropathy
+Q14653	IRF3	disease	616532	26216125|40973797	Encephalopathy, acute, infection-induced, 7, herpes-specific
+Q14691	GINS1	disease	617827	28414293	Immunodeficiency 55
+Q14765	STAT4	disease	612253	17804842|19109131	Systemic lupus erythematosus 11
+Q14765	STAT4	disease	180300	17804842	Rheumatoid arthritis
+Q14765	STAT4	disease	620443	37256972	Disabling pansclerotic morphea of childhood
+Q14790	CASP8	disease	607271	12353035	Caspase-8 deficiency
+Q15046	KARS1	disease	613641	20920668	Charcot-Marie-Tooth disease, recessive intermediate B
+Q15046	KARS1	disease	613916	23768514	Deafness, autosomal recessive, 89
+Q15046	KARS1	disease	619196	28887846|30737337|31116475	Deafness, congenital, and adult-onset progressive leukoencephalopathy
+Q15046	KARS1	disease	619147	25330800|29615062|30252186|30715177	Leukoencephalopathy, progressive, infantile-onset, with or without deafness
+Q15054	POLD3	disease	620869	37030525|38099988	Immunodeficiency 122
+Q15080	NCF4	disease	613960	19692703	Granulomatous disease, chronic, autosomal recessive, 3
+Q15116	PDCD1	disease	621004	34183838	Autoimmune disease, multisystem, infantile-onset, 4
+Q15126	PMVK	disease	175800	26202976|27052676	Porokeratosis 1, multiple types
+Q15306	IRF4	disease	254500	9326949	Multiple myeloma
+Q15306	IRF4	disease	621097	29408330|29537367|36662884|36917008	Immunodeficiency 131
+Q15477	SKIC2	disease	614602	22444670|35120588	Trichohepatoenteric syndrome 2
+Q15669	RHOH	disease	618307	22850876	Immunodeficiency 129
+Q15744	CEBPE	disease	245480	10359588|11313242|17244686|26019275|29651288|32391290	Specific granule deficiency 1
+Q15744	CEBPE	disease	260570	31201888	Immunodeficiency 108 with autoinflammation
+Q15833	STXBP2	disease	613101	19804848|19884660	Hemophagocytic lymphohistiocytosis, familial, 5, with or without microvillus inclusion disease
+Q15904	ATP6AP1	disease	300972	27231034	Immunodeficiency 47
+Q16236	NFE2L2	disease	617744	29018201	Immunodeficiency, developmental delay, and hypohomocysteinemia
+Q16633	POU2AF1	disease			
+Q16635	TAFAZZIN	disease	302060	9382096|9382097|11238270|12032589|23409742|26908608|29129703	Barth syndrome
+Q2NKJ3	CTC1	disease	612199	22267198|22387016	Cerebroretinal microangiopathy with calcifications and cysts 1
+Q5F1R6	DNAJC21	disease	617052	27346687	Bone marrow failure syndrome 3
+Q5F1R6	DNAJC21	function		27346687	May act as a co-chaperone for HSP70. May play a role in ribosomal RNA (rRNA) biogenesis, possibly in the maturation of the 60S subunit. Binds the precursor 45S rRNA
+Q5JSL3	DOCK11	disease	301109	36952639|37342957	Autoinflammatory disease, multisystem, with immune dysregulation, X-linked
+Q5K651	SAMD9	disease	610455	16960814|18094730	Tumoral calcinosis, normophosphatemic, familial
+Q5K651	SAMD9	disease	617053	27182967	MIRAGE syndrome
+Q5K651	SAMD9	disease	619041	30046003	Monosomy 7 myelodysplasia and leukemia syndrome 2
+Q5T890	ERCC6L2	disease	615715	24507776	Bone marrow failure syndrome 2
+Q5TBB1	RNASEH2B	disease	610181	16845400|17846997|20131292|21177858	Aicardi-Goutieres syndrome 2
+Q5VVJ2	MYSM1	disease	618116	24288411|26220525|28115216	Bone marrow failure syndrome 4
+Q5VWK5	IL23R	disease	612261	17068223|17804789	Inflammatory bowel disease 17
+Q6F5E8	CARMIL2	disease	618131	27647349|27896283|28112205|29479355	Immunodeficiency 58
+Q6ISU1	PTCRA	disease	620931	38422122	Immunodeficiency 126
+Q6N021	TET2	disease	263300		Polycythemia vera
+Q6N021	TET2	disease	614286	19372255|19483684|21057493	Myelodysplastic syndrome
+Q6N021	TET2	disease	619126	32518946	Immunodeficiency 75 with lymphoproliferation
+Q6P9H5	GIMAP6	disease			
+Q6P9H5	GIMAP6	function			
+Q6PCD5	RFWD3	disease	617784	28575657|28691929	Fanconi anemia, complementation group W
+Q6PGP7	SKIC3	disease	222470	20176027	Trichohepatoenteric syndrome 1
+Q6PJF5	RHBDF2	disease	148500	22265016|22638770|29372562	Tylosis with esophageal cancer
+Q6PJF5	RHBDF2	function			Regulates ADAM17 protease, a sheddase of the epidermal growth factor (EGF) receptor ligands and TNF, thereby plays a role in sleep, cell survival, proliferation, migration and inflammation. Does not exhibit any protease activity on its own
+Q6UWB1	IL27RA	disease	621405	38509369	Immunodeficiency 134 (Epstein-Barr virus-specific)
+Q6UXH8	CCBE1	disease	235510	19911200|19935664	Hennekam lymphangiectasia-lymphedema syndrome 1
+Q6V0I7	FAT4	disease	615546	24056717	Van Maldergem syndrome 2
+Q6V0I7	FAT4	disease	616006	24913602	Hennekam lymphangiectasia-lymphedema syndrome 2
+Q6V0I7	FAT4	function			Cadherins are calcium-dependent cell adhesion proteins. FAT4 plays a role in the maintenance of planar cell polarity as well as in inhibition of YAP1-mediated neuroprogenitor cell proliferation and differentiation (By similarity)
+Q6ZNJ1	NBEAL2	disease	139090	21765411|21765412|21765413	Gray platelet syndrome
+Q70J99	UNC13D	disease	608898	14622600	Hemophagocytic lymphohistiocytosis, familial, 3
+Q7L590	MCM10	disease	619313	32865517	Immunodeficiency 80 with or without congenital cardiomyopathy
+Q7Z2Z2	EFL1	disease	617941	28331068	Shwachman-Diamond syndrome 2
+Q7Z403	TMC6	disease	226400	12426567|15042430	Epidermodysplasia verruciformis 1
+Q7Z5L9	IRF2BP2	disease	617765	27016798	Immunodeficiency, common variable, 14
+Q7Z7G8	VPS13B	disease	216550	12730828|15141358|15154116|15211651|16648375|19006247|19190672|19533689|21865173|23188044|24334764|26358774|29149870|31444703|31580008|31752730|31825161|32170714|32402540|32505691|32560273|32605629|33025479|33959574|34041686|34322253|34385517|34484844|34840762|34898996	Cohen syndrome
+Q86TI2	DPP9	disease	620331	36112693	Hatipoglu immunodeficiency syndrome
+Q86UX7	FERMT3	disease	612840	18779414|19064721|19234460|19234463|19617577|26359933	Leukocyte adhesion deficiency 3
+Q86WC4	OSTM1	disease	259720	12627228|16813530	Osteopetrosis, autosomal recessive 5
+Q86WV6	STING1	disease	615934	25029335|25401470|30842659|33162473|35556195	STING-associated vasculopathy, infantile-onset
+Q86YC2	PALB2	disease	114480	17287723|22241545|28319063	Breast cancer
+Q86YC2	PALB2	disease	610832	17200671|17200672	Fanconi anemia complementation group N
+Q86YC2	PALB2	disease	613348	19264984	Pancreatic cancer 3
+Q86YC2	PALB2	disease	620442	17200668|18053174|23448497|24556926|31841383	Breast-ovarian cancer, familial, 5
+Q8IU68	TMC8	disease	618231	12426567|28646613	Epidermodysplasia verruciformis 2
+Q8IUC6	TICAM1	disease	614850	22105173	Encephalopathy, acute, infection-induced, 6, herpes-specific
+Q8IV20	LACC1	disease	618795	25220867|27881174|29717096|30872671|31811059|31875558|33606008|35978195	Juvenile arthritis
+Q8IVD9	NUDCD3	disease			
+Q8IVG5	SAMD9L	disease	159550	27259050	Ataxia-pancytopenia syndrome
+Q8IVG5	SAMD9L	disease	252270	30046003	Monosomy 7 myelodysplasia and leukemia syndrome 1
+Q8IVG5	SAMD9L	disease	619806	35310830	Spinocerebellar ataxia 49
+Q8IVG5	SAMD9L	function			May be involved in endosome fusion. Mediates down-regulation of growth factor signaling via internalization of growth factor receptors
+Q8IY92	SLX4	disease	613951	21240275|21240277	Fanconi anemia complementation group P
+Q8IYD8	FANCM	disease	618086	29895858|30075111	Spermatogenic failure 28
+Q8IYD8	FANCM	disease	618096	29231814	Premature ovarian failure 15
+Q8IYM9	TRIM22	disease			
+Q8IYW5	RNF168	disease	611943	19203578	Riddle syndrome
+Q8N5M9	JAGN1	disease	616022	25129144	Neutropenia, severe congenital 6, autosomal recessive
+Q8N8R5	C2orf69	disease	619423	33945503	Combined oxidative phosphorylation deficiency 53
+Q8NAC3	IL17RC	disease	616445	25918342	Candidiasis, familial, 9
+Q8NB91	FANCB	disease	300514	16679491	Fanconi anemia complementation group B
+Q8NB91	FANCB	function		15502827	DNA repair protein required for FANCD2 ubiquitination
+Q8NF50	DOCK8	disease	243700	19776401	Hyper-IgE syndrome 2, autosomal recessive, with recurrent infections
+Q8NF50	DOCK8	disease	614113	18060736	Intellectual developmental disorder, autosomal dominant 2
+Q8TCT8	SPPL2A	disease	619549	30127434	Immunodeficiency 86
+Q8TDP1	RNASEH2C	disease	610329	16845400|17846997|20131292	Aicardi-Goutieres syndrome 3
+Q8TDQ0	HAVCR2	disease	618398	30374066|30792187	T-cell lymphoma, subcutaneous panniculitis-like
+Q8TF40	FNIP1	disease	619705	32181500|32905580	Immunodeficiency 93 and hypertrophic cardiomyopathy
+Q8WV28	BLNK	disease	613502	10583958	Agammaglobulinemia 4, autosomal recessive
+Q8WYA6	CTNNBL1	disease	619846	32484799	Immunodeficiency 99 with hypogammaglobulinemia and autoimmune cytopenias
+Q8WYN0	ATG4A	disease			
+Q92504	SLC39A7	disease	619693	30718914	Agammaglobulinemia 9, autosomal recessive
+Q92539	LPIN2	disease	609628	15994876	Majeed syndrome
+Q92539	LPIN2	function			Acts as a magnesium-dependent phosphatidate phosphatase enzyme which catalyzes the conversion of phosphatidic acid to diacylglycerol during triglyceride, phosphatidylcholine and phosphatidylethanolamine biosynthesis in the endoplasmic reticulum membrane. Plays important roles in controlling the metabolism of fatty acids at different levels. Also acts as a nuclear transcriptional coactivator for PPARGC1A to modulate lipid metabolism
+Q92542	NCSTN	disease	142690	20929727|21430701|21495993	Acne inversa, familial, 1
+Q92608	DOCK2	disease	616433	26083206	Immunodeficiency 40
+Q92608	DOCK2	function		21613211|32651375	Guanine nucleotide exchange factor (GEF) that activates monomeric GTPases by catalysing the release of bound GDP in exchange for free GTP (PubMed:32651375). Activates RAC1 and RAC2, but not CDC42 (PubMed:21613211, PubMed:32651375). Involved in cytoskeletal rearrangements required for lymphocyte migration in response of chemokines (PubMed:21613211). May also participate in IL2 transcriptional activation via the activation of RAC2 (PubMed:21613211)
+Q92664	GTF3A	disease			
+Q92851	CASP10	disease	603909	10412980	Autoimmune lymphoproliferative syndrome 2A
+Q92851	CASP10	disease	605027	12010812	Familial non-Hodgkin lymphoma
+Q92851	CASP10	disease	613659	11973654	Gastric cancer
+Q92878	RAD50	disease	613078	19409520|32212377	Nijmegen breakage syndrome-like disorder
+Q92888	ARHGEF1	disease	618459	30521495	Immunodeficiency 62
+Q92889	ERCC4	disease	278760	8797827|9579555|9580660|10447254	Xeroderma pigmentosum complementation group F
+Q92889	ERCC4	disease	610965	17183314	XFE progeroid syndrome
+Q92889	ERCC4	disease	278760	23623389	Xeroderma pigmentosum type F/Cockayne syndrome
+Q92889	ERCC4	disease	615272	23623386|24027083	Fanconi anemia complementation group Q
+Q92925	SMARCD2	disease	617475	28369036	Specific granule deficiency 2
+Q92985	IRF7	disease	616345	25814066	Immunodeficiency 39, susceptibility to viral infections
+Q969U7	PSMG2	disease	619183	30664889	Proteasome-associated autoinflammatory syndrome 4
+Q969V6	MRTFA	disease	618847	26224645	Immunodeficiency 66
+Q96A29	SLC35C1	disease	266265	11326279|11326280	Congenital disorder of glycosylation 2C
+Q96AP0	ACD	disease	616553	25233904	Dyskeratosis congenita, autosomal dominant, 6
+Q96AP0	ACD	disease	616553	25233904	Dyskeratosis congenita, autosomal recessive, 7
+Q96B97	SH3KBP1	disease	300310	29636373	Immunodeficiency 61
+Q96BN8	OTULIN	disease	617099	27523608|27559085|30804083|35170849	Autoinflammation, panniculitis, and dermatosis syndrome, autosomal recessive
+Q96BN8	OTULIN	disease	621030	38630025|38652464	Autoinflammation, panniculitis, and dermatosis syndrome, autosomal dominant
+Q96BN8	OTULIN	disease	619986	35587511	Immunodeficiency 107, susceptibility to invasive Staphylococcus aureus infection
+Q96D31	ORAI1	disease	612782	16147976|16582901	Immunodeficiency 9
+Q96D31	ORAI1	disease	615883	24591628|28058752	Myopathy, tubular aggregate, 2
+Q96EP0	RNF31	disease	620632	26008899|30936877	Immunodeficiency 115 with autoinflammation
+Q96F15	GIMAP5	disease	619463	33956074	Portal hypertension, non-cirrhotic, 2
+Q96F15	GIMAP5	function		29382851	Plays a role in T lymphocyte development and the optimal generation of CD4/CD8 double-positive thymocytes (By similarity). Inhibitor of GSK3A, possibly by sequestering GSK3A in cytoplasmic vesicles and impairing its translocation to the nucleus. Consequently, impairs GSK3A-dependent transcriptional program and regulation of the DNA damage response occurring during T cells proliferation (PubMed:29382851). Required for the survival of peripheral T cells, natural killer (NK) and NK T-cell development and the maintenance of normal liver function (By similarity). May promote the survival of mature T lymphocytes upon cytokine withdrawal (By similarity). May regulate Ca(2+) homeostasis by modulating lysosomal Ca(2+) stores, preventing its accumulation in the absence of T cell activation (By similarity). May play a role in mitochondrial DNA segregation in hematopoietic tissues (By similarity). Is a regulator of liver endothelial cell homeostasis (By similarity)
+Q96F46	IL17RA	disease	613953	21350122	Immunodeficiency 51
+Q96J02	ITCH	disease	613385	20170897	Autoimmune disease, multisystem, with facial dysmorphism
+Q96MG7	NSMCE3	disease	617241	27427983	Lung disease, immunodeficiency, and chromosome breakage syndrome
+Q96NT5	SLC46A1	disease	229050	17129779|17446347|18559978|20686069|20805364|21333572|22345511|23816405|29344585|29390264|31494288|32893190	Hereditary folate malabsorption
+Q96P20	NLRP3	disease	120100	11687797|11992256|12355493|12522564|15593220|17284928|24952504	Familial cold autoinflammatory syndrome 1
+Q96P20	NLRP3	disease	191900	11687797|11992256|12355493|15593220|24952504	Muckle-Wells syndrome
+Q96P20	NLRP3	disease	607115	12032915|12483741|14630794|15231984|15334500|15593220|24952504|31086329	Chronic infantile neurologic cutaneous and articular syndrome
+Q96P20	NLRP3	disease	148200	29366613|35559676	Keratoendothelitis fugax hereditaria
+Q96P20	NLRP3	disease	617772	28847925	Deafness, autosomal dominant, 34, with or without inflammation
+Q96PC3	AP1S3	disease	616106	24791904	Psoriasis 15, pustular
+Q96PD4	IL17F	disease	613956	21350122	Candidiasis, familial, 6
+Q96Q11	TRNT1	disease	616084	25193871|25652405|27317422|27370603|27531075|29055896|29170023|29358286|29454993|30959222|32181284|34310935	Sideroblastic anemia with B-cell immunodeficiency, periodic fevers, and developmental delay
+Q96Q11	TRNT1	disease	616959	26494905	Retinitis pigmentosa and erythrocytic microcytosis
+Q96QP1	ALPK1	disease	614979	30967659|31939038|35868845|38060563|39626775	Retinal dystrophy, optic nerve edema, splenomegaly, anhidrosis, and migraine headache syndrome
+Q96RJ3	TNFRSF13C	disease	613494	19666484	Immunodeficiency, common variable, 4
+Q96RJ3	TNFRSF13C	function		11591325|12387744	B-cell receptor specific for TNFSF13B/TALL1/BAFF/BLyS. Promotes the survival of mature B-cells and the B-cell response
+Q96RT1	ERBIN	disease			
+Q96SD1	DCLRE1C	disease	602450	11336668|12406895|12569164|12592555|12921762	Severe combined immunodeficiency autosomal recessive T-cell-negative/B-cell-negative/NK-cell-positive with sensitivity to ionizing radiation
+Q96SD1	DCLRE1C	disease	602450	12055248	Severe combined immunodeficiency Athabaskan type
+Q96SD1	DCLRE1C	disease	603554	15731174	Omenn syndrome
+Q96SD1	DCLRE1C	function		11336668|11955432|12055248|14744996|15071507|15456891|15468306|15574326|15574327|15811628|15936993	Nuclease involved in DNA non-homologous end joining (NHEJ); required for double-strand break repair and V(D)J recombination (PubMed:11336668, PubMed:11955432, PubMed:12055248, PubMed:14744996, PubMed:15071507, PubMed:15574326, PubMed:15936993). Required for V(D)J recombination, the process by which exons encoding the antigen-binding domains of immunoglobulins and T-cell receptor proteins are assembled from individual V, (D), and J gene segments (PubMed:11336668, PubMed:11955432, PubMed:14744996). V(D)J recombination is initiated by the lymphoid specific RAG endonuclease complex, which generates site specific DNA double strand breaks (DSBs) (PubMed:11336668, PubMed:11955432, PubMed:14744996). These DSBs present two types of DNA end structures: hairpin sealed coding ends and phosphorylated blunt signal ends (PubMed:11336668, PubMed:11955432, PubMed:14744996). These ends are independently repaired by the non homologous end joining (NHEJ) pathway to form coding and signal joints respectively (PubMed:11336668, PubMed:11955432, PubMed:14744996). This protein exhibits single-strand specific 5'-3' exonuclease activity in isolation and acquires endonucleolytic activity on 5' and 3' hairpins and overhangs when in a complex with PRKDC (PubMed:11955432, PubMed:15071507, PubMed:15574326, PubMed:15936993). The latter activity is required specifically for the resolution of closed hairpins prior to the formation of the coding joint (PubMed:11955432). Also required for the repair of complex DSBs induced by ionizing radiation, which require substantial end-processing prior to religation by NHEJ (PubMed:15456891, PubMed:15468306, PubMed:15574327, PubMed:15811628)
+Q99062	CSF3R	disease	162830	19620628	Hereditary neutrophilia
+Q99062	CSF3R	disease	617014	24753537|26324699	Neutropenia, severe congenital 7, autosomal recessive
+Q99062	CSF3R	function		7514305	Receptor for granulocyte colony-stimulating factor (CSF3), essential for granulocytic maturation. Plays a crucial role in the proliferation, differentiation and survival of cells along the neutrophilic lineage. In addition it may function in some adhesion or recognition events at the cell surface
+Q99558	MAP3K14	disease	620449	25406581|29230214	Immunodeficiency 112
+Q99607	ELF4	disease	301074	34326534|35266071	Autoinflammatory syndrome, familial, X-linked, Behcet-like 2
+Q99665	IL12RB2	disease			
+Q99684	GFI1	disease	613107	12778173	Neutropenia, severe congenital 2, autosomal dominant
+Q99684	GFI1	disease	607847	12778173	Dominant nonimmune chronic idiopathic neutropenia of adults
+Q99698	LYST	disease	214500	11857544|20368792|24521565|31906877	Chediak-Higashi syndrome
+Q99828	CIB1	disease	618267	30068544	Epidermodysplasia verruciformis 3
+Q99836	MYD88	disease	612260	18669862|19506249|21057262|24316379	Immunodeficiency 68
+Q99836	MYD88	disease	153600	21179087|22931316|24366360	Macroglobulinemia, Waldenstrom, 1
+Q9BQ65	USB1	disease	604173	20004881|20503306	Poikiloderma with neutropenia
+Q9BQA9	CYBC1	disease	618935	28600779|30361506	Granulomatous disease, chronic, autosomal recessive, 5
+Q9BQL6	FERMT1	disease	173650	12668616|12789646|21936020	Kindler syndrome
+Q9BRT9	GINS4	disease			
+Q9BSI4	TINF2	disease	613990	18252230	Dyskeratosis congenita, autosomal dominant, 3
+Q9BSI4	TINF2	disease	268130	18252230	Dyskeratosis congenita, autosomal dominant, 5
+Q9BSW2	CRACR2A	disease			
+Q9BTP7	FAAP24	disease			
+Q9BUI4	POLR3C	disease			
+Q9BUM1	G6PC3	disease	612541	19118303|20220065|20616219|22050868|22469094|23018568|23298686|24105461|24750412|25492228	Neutropenia, severe congenital 4, autosomal recessive
+Q9BUM1	G6PC3	disease	612541	20799326	Dursun syndrome
+Q9BUM1	G6PC3	function		12370122|12965222|13129915	Hydrolyzes glucose-6-phosphate to glucose in the endoplasmic reticulum. May form with the glucose-6-phosphate transporter (SLC37A4/G6PT) a ubiquitously expressed complex responsible for glucose production through glycogenolysis and gluconeogenesis. Probably required for normal neutrophil function
+Q9BUR4	WRAP53	disease	613988	21205863|21602826	Dyskeratosis congenita, autosomal recessive, 3
+Q9BWT1	CDCA7	disease	616910	26216346	Immunodeficiency-centromeric instability-facial anomalies syndrome 3
+Q9BX63	BRIP1	disease	114480	11301010|14983014	Breast cancer
+Q9BX63	BRIP1	disease	609054	16116423|16116424|20639400	Fanconi anemia complementation group J
+Q9BXL6	CARD14	disease	602723	22521418|22521419|26358359|27071417|27113748	Psoriasis 2
+Q9BXL6	CARD14	disease	173200	22703878|27760266	Pityriasis rubra pilaris
+Q9BXL7	CARD11	disease	616452	23129749|28628108	B-cell expansion with NFKB and T-cell anergy
+Q9BXL7	CARD11	disease	615206	23374270|23561803	Immunodeficiency 11 A
+Q9BXL7	CARD11	disease	617638	28628108	Immunodeficiency 11B with atopic dermatitis
+Q9BXW9	FANCD2	disease	227646	11239453	Fanconi anemia complementation group D2
+Q9BYM8	RBCK1	disease	615895	23104095|23798481	Polyglucosan body myopathy 1 with or without immunodeficiency
+Q9BYN7	ZNF341	disease	618282	29907690|29907691	Hyper-IgE syndrome 3, autosomal recessive, with recurrent infections
+Q9BYN7	ZNF341	function		29907690|29907691	Transcriptional activator of STAT3 involved in the regulation of immune homeostasis. Also able to activate STAT1 transcription
+Q9BYV9	BACH2	disease	618394	28530713	Immunodeficiency 60 and autoimmunity
+Q9BYX4	IFIH1	disease	610155	16699517	Type 1 diabetes mellitus 19
+Q9BYX4	IFIH1	disease	615846	24686847|24995871|29395326	Aicardi-Goutieres syndrome 7
+Q9BYX4	IFIH1	disease	182250	25620204	Singleton-Merten syndrome 1
+Q9BYX4	IFIH1	disease	619773	28606988|29018476	Immunodeficiency 95
+Q9BZD2	SLC29A3	disease	602782	18940313|19336477|19889517|20140240|20199539|20399510|20595384|20619369|21888995	Histiocytosis-lymphadenopathy plus syndrome
+Q9BZS1	FOXP3	disease	304790	11120765|11137992|11137993|11768393|18951619|21458306	Immunodeficiency polyendocrinopathy, enteropathy, X-linked syndrome
+Q9C000	NLRP1	disease	606579	17377159	Vitiligo-associated multiple autoimmune disease 1
+Q9C000	NLRP1	disease	615225	23349227|27662089|33093214	Palmoplantar carcinoma, multiple self-healing
+Q9C000	NLRP1	disease	617388	27965258|30291141|33731932	Autoinflammation with arthritis and dyskeratosis
+Q9C000	NLRP1	disease	618803	31484767	Respiratory papillomatosis, juvenile recurrent, congenital
+Q9C0K0	BCL11B	disease	617237	27959755|29985992	Immunodeficiency 49, severe combined
+Q9C0K0	BCL11B	disease	618092	29985992	Intellectual developmental disorder with speech delay, dysmorphic facies, and T-cell abnormalities
+Q9GZX7	AICDA	disease	605258	11007475|14962793|23803409|26545377|27716525	Immunodeficiency with hyper-IgM 2
+Q9H078	CLPB	disease	616271	25597510|25597511|32573439|34115842|35616898	3-methylglutaconic aciduria 7B
+Q9H078	CLPB	disease	619835	34140661	3-methylglutaconic aciduria 7A
+Q9H078	CLPB	disease	619813	34115842	Neutropenia, severe congenital 9, autosomal dominant
+Q9H0F6	SHARPIN	disease	620795	38609546	Autoinflammation with episodic fever and immune dysregulation
+Q9H0U3	MAGT1	disease	300853	21796205|24550228|25504528|31036665	Immunodeficiency, X-linked, with magnesium defect, Epstein-Barr virus infection and neoplasia
+Q9H0U3	MAGT1	disease	301031	31036665	Congenital disorder of glycosylation 1CC
+Q9H1C4	UNC93B1	disease	610551	16973841	Encephalopathy, acute, infection-induced, 1, herpes-specific
+Q9H1D9	POLR3F	disease	619872	30211253	Immunodeficiency 101, varicella zoster virus-specific
+Q9H257	CARD9	disease	212050	19864672|23335372|24131138|24231284|24704721|25057046|25372963|25702837|25933095|26044242|26440558|26521038|26658378|26679537|26941346|26961233|27777981|28391957|28984994|29080677|29307770|31296852|31469433|33548172|33558980	Immunodeficiency 103, susceptibility to fungal infections
+Q9H4E7	DEF6	disease	619573	31308374|32562707	Immunodeficiency 87 and autoimmunity
+Q9H668	STN1	disease	617341	27432940	Cerebroretinal microangiopathy with calcifications and cysts 2
+Q9H816	DCLRE1B	disease	620133	20479256|35007328	Dyskeratosis congenita, autosomal recessive, 8
+Q9H9Q4	NHEJ1	disease	611291	16439204|16439205|17317666|20558749|20597108|24511403|28369633|35812385|37703920	Immunodeficiency 124, severe combined
+Q9H9Q4	NHEJ1	disease	620968	37580330	Microphthalmia/coloboma 13
+Q9HB58	SP110	disease	235550	16648851	Hepatic venoocclusive disease with immunodeficiency
+Q9HB58	SP110	function			Transcription factor. May be a nuclear hormone receptor coactivator. Enhances transcription of genes with retinoic acid response elements (RARE)
+Q9HB96	FANCE	disease	600901	11001585|17924555	Fanconi anemia complementation group E
+Q9HB96	FANCE	function		12093742|17296736	As part of the Fanconi anemia (FA) complex functions in DNA cross-links repair. Required for the nuclear accumulation of FANCC and provides a critical bridge between the FA complex and FANCD2
+Q9HBE4	IL21	disease	615767	24746753	Immunodeficiency, common variable, 11
+Q9HBE5	IL21R	disease	615207	23440042	Immunodeficiency 56
+Q9HBE5	IL21R	function			This is a receptor for interleukin-21
+Q9HC29	NOD2	disease	186580	11528384|12626759|15459013|15812565|19116920|19169908|19359344|19479837|20199415|24960071|25093298|25692065|25724124|27812135|34251956	Blau syndrome
+Q9HC29	NOD2	disease	266600	11385576|11385577|12514169|12626759|15024686|15044951|15198989|15998797|16485124|24790089|24960071|27812135	Inflammatory bowel disease 1
+Q9HC29	NOD2	disease	617321	21914217|26070941	Yao syndrome
+Q9HCE0	EPG5	disease	242840	23222957|25331754|26917586|27343256|28168853|29130391	Vici syndrome
+Q9HCE0	EPG5	disease	621506	36410285|40192014	Neurodevelopmental disorder with parkinsonism or other movement abnormalities
+Q9NPD8	UBE2T	disease	616435	26046368	Fanconi anemia complementation group T
+Q9NPE3	NOP10	disease	224230	17507419	Dyskeratosis congenita, autosomal recessive, 1
+Q9NPE3	NOP10	disease	620425	32554502	Cataracts, hearing impairment, nephrotic syndrome, and enterocolitis 2
+Q9NPE3	NOP10	disease	620400	32139460	Pulmonary fibrosis, and/or bone marrow failure syndrome, telomere-related, 9
+Q9NPI8	FANCF	disease	603467	10615118	Fanconi anemia complementation group F
+Q9NPI8	FANCF	function			DNA repair protein that may operate in a postreplication repair or a cell cycle checkpoint function. May be implicated in interstrand DNA cross-link repair and in the maintenance of normal chromosome stability (By similarity)
+Q9NPP4	NLRC4	disease	616050	25217959|25217960	Autoinflammation with infantile enterocolitis
+Q9NPP4	NLRC4	disease	616115	25385754	Familial cold autoinflammatory syndrome 4
+Q9NQ38	SPINK5	disease	256500	10835624	Netherton syndrome
+Q9NR97	TLR8	disease	301078	33512449|34981838	Immunodeficiency 98 with autoinflammation, X-linked
+Q9NRW7	VPS45	disease	615285	23738510	Neutropenia, severe congenital 5, autosomal recessive
+Q9NRW7	VPS45	function			May play a role in vesicle-mediated protein trafficking from the Golgi stack through the trans-Golgi network
+Q9NRZ9	HELLS	disease	616911	26216346	Immunodeficiency-centromeric instability-facial anomalies syndrome 4
+Q9NSU2	TREX1	disease	225750	16845398|17293595|17357087|17846997|18045533|20131292|20799324|23979357|33476576	Aicardi-Goutieres syndrome 1
+Q9NSU2	TREX1	disease	152700	17660818|20131292|23979357	Systemic lupus erythematosus
+Q9NSU2	TREX1	disease	610448	17357087|17440703	Chilblain lupus 1
+Q9NSU2	TREX1	disease	192315	17660820	Vasculopathy, retinal, with cerebral leukoencephalopathy and systemic manifestations
+Q9NVI1	FANCI	disease	609053	17412408|17452773|17460694	Fanconi anemia complementation group I
+Q9NVI7	ATAD3A	disease	617183	27640307	Harel-Yoon syndrome
+Q9NVI7	ATAD3A	disease	618810	29053797|31727539	Pontocerebellar hypoplasia, hypotonia, and respiratory insufficiency syndrome, neonatal lethal
+Q9NW38	FANCL	disease	614083	12973351	Fanconi anemia complementation group L
+Q9NWZ3	IRAK4	disease	607676	12637671|12925671|16950813|17878374|19663824|21057262|24316379	Immunodeficiency 67
+Q9NX24	NHP2	disease	613987	18523010	Dyskeratosis congenita, autosomal recessive, 2
+Q9NYK1	TLR7	disease	301051	32706371	Immunodeficiency 74, COVID19-related, X-linked
+Q9NYK1	TLR7	disease	301080	35477763	Systemic lupus erythematosus 17
+Q9NZ42	PSENEN	disease	613736	20929727	Acne inversa, familial, 2, with or without Dowling-Degos disease
+Q9NZ71	RTEL1	disease	615190	23329068|23453664|23591994|23959892|24009516	Dyskeratosis congenita, autosomal recessive, 5
+Q9NZ71	RTEL1	disease	615190	23329068	Dyskeratosis congenita, autosomal dominant, 4
+Q9NZ71	RTEL1	disease	616373	25848748	Pulmonary fibrosis, and/or bone marrow failure syndrome, telomere-related, 3
+Q9NZC9	SMARCAL1	disease	242900	11799392|18805831|18974355|19793862	Schimke immuno-osseous dysplasia
+Q9NZK5	ADA2	disease	615688	24552284|24552285	Vasculitis, autoinflammation, immunodeficiency, and hematologic defects syndrome
+Q9NZK5	ADA2	disease	182410	25075847	Sneddon syndrome
+Q9NZQ7	CD274	disease	621235	38634869	Autoimmune disease, multisystem, infantile-onset, 5
+Q9P2D1	CHD7	disease	214800	15300250|16400610|16763960|18074359|18445044|19021638|20453063|21158681|21554267|21931733|22461308|22462537|25818041	CHARGE syndrome
+Q9P2D1	CHD7	disease	608765	17436250	Scoliosis, isolated, 3
+Q9P2D1	CHD7	disease	612370	18834967|21158681|25077900	Hypogonadotropic hypogonadism 5 with or without anosmia
+Q9P2E3	ZNFX1	disease	619644	33872655|33876776|39333773|40876457	Immunodeficiency 91 and hyperinflammation
+Q9UBC3	DNMT3B	disease	242860	10555141|10588719|10647011|11102980|15580563|21120685|27734333	Immunodeficiency-centromeric instability-facial anomalies syndrome 1
+Q9UBC3	DNMT3B	disease	619478	27153398	Facioscapulohumeral muscular dystrophy 4, digenic
+Q9UBH0	IL36RN	disease	614204	21839423|21848462|22903787	Psoriasis 14, pustular
+Q9UBU7	DBF4	disease			
+Q9UBU7	DBF4	function		10373557|10523313|17062569	Regulatory subunit for CDC7 which activates its kinase activity thereby playing a central role in DNA replication and cell proliferation. Required for progression of S phase. The complex CDC7-DBF4A selectively phosphorylates MCM2 subunit at 'Ser-40' and 'Ser-53' and then is involved in regulating the initiation of DNA replication during cell cycle
+Q9UDY8	MALT1	disease	615468	23727036	Immunodeficiency 12
+Q9UHD2	TBK1	disease	177700	21447600|22306015	Glaucoma 1, open angle, P
+Q9UHD2	TBK1	disease	616439	25803835|25943890	Frontotemporal dementia and/or amyotrophic lateral sclerosis 4
+Q9UHD2	TBK1	disease	617900	22851595|26513235	Encephalopathy, acute, infection-induced, 8, herpes-specific
+Q9UHD2	TBK1	disease	620880	32447396|34363755	Autoinflammation with arthritis and vasculitis
+Q9UI95	MAD2L2	disease	617243	27500492	Fanconi anemia, complementation group V
+Q9UK59	DBR1	disease	619441	29474921	Encephalitis, acute, infection (viral)-induced, 11
+Q9UK59	DBR1	disease	620510	37656279	Xerosis and growth failure with immune and pulmonary dysfunction syndrome
+Q9UKS7	IKZF2	disease	621233	34826259|34826260|34920454	Immunodysregulation with variable immunodeficiency and autoimmunity
+Q9UKS7	IKZF2	disease	621234	37316189	ICHAD syndrome
+Q9UKS7	IKZF2	function		37316189	Transcription factor, which stabilizes the noninflammatory phenotype of regulatory T cells (Tregs) (By similarity). May possibly act via STAT5-mediated signaling (By similarity). Binds IL2 promoter and represses its transcription, possibly by epigenetic silencing, inducing deacetylation of core histones in the IL2 promoter (PubMed:37316189). In Tregs, required for FOXP3 recruitment to the IL2 promoter (By similarity). Required for outer hair cells maturation and, consequently, for hearing (By similarity)
+Q9UKT9	IKZF3	disease	619437	34155405	Immunodeficiency 84
+Q9UL17	TBX21	disease	208550	15806396	Asthma, with nasal polyps and aspirin intolerance
+Q9UL17	TBX21	disease	619630	33296702	Immunodeficiency 88
+Q9ULC4	MCTS1	disease	301115	37875108	Immunodeficiency 118
+Q9ULG1	INO80	disease			
+Q9ULT0	TTC7A	disease	243150	23423984|23830146|24292712|24417819|24931897|25534311|25546680|25745186	Gastrointestinal defects and immunodeficiency syndrome 1
+Q9UM01	SLC7A7	disease	222700	9829974|10080182|10631139|10655553|12402335|15756301|15776427|17764084|23940088	Lysinuric protein intolerance
+Q9UMW8	USP18	disease	617397	27325888	Pseudo-TORCH syndrome 2
+Q9UQQ2	SH2B3	disease	612011	18311140	Celiac disease 13
+Q9UQQ2	SH2B3	disease	222100	17554260	Type 1 diabetes mellitus
+Q9Y244	POMP	disease	601952	20226437	Keratosis linearis with ichthyosis congenita and sclerosing keratoderma
+Q9Y244	POMP	disease	618048	26524591|29805043	Proteasome-associated autoinflammatory syndrome 2
+Q9Y2E5	MAN2B2	disease	621140	31775018|35637269|38622837	Congenital disorder of glycosylation 1EE with or without immunodeficiency
+Q9Y2Q5	LAMTOR2	disease	610798	17195838	Immunodeficiency due to defect in MAPBP-interacting protein
+Q9Y3A5	SBDS	disease	260400	12496757|21536732|24898207	Shwachman-Diamond syndrome 1
+Q9Y3Z3	SAMHD1	disease	612952	19525956|20131292|20842748|24035396|24183309|28229507|29670289	Aicardi-Goutieres syndrome 5
+Q9Y3Z3	SAMHD1	disease	614415	21204240	Chilblain lupus 2
+Q9Y4G2	PLEKHM1	disease	611497	17404618	Osteopetrosis, autosomal recessive 6
+Q9Y4G2	PLEKHM1	disease	618107	17997709|27291868	Osteopetrosis, autosomal dominant 3
+Q9Y4L1	HYOU1	disease	233600	27913302	Immunodeficiency 59 and hypoglycemia
+Q9Y572	RIPK3	disease			
+Q9Y5X0	SNX10	disease	615085	22499339|23123320|23280965	Osteopetrosis, autosomal recessive 8
+Q9Y678	COPG1	disease	620983	33529166	Immunodeficiency 128
+Q9Y678	COPG1	function		20674546	The coatomer is a cytosolic protein complex that binds to dilysine motifs and reversibly associates with Golgi non-clathrin-coated vesicles, which further mediate biosynthetic protein transport from the ER, via the Golgi up to the trans Golgi network. Coatomer complex is required for budding from Golgi membranes, and is essential for the retrograde Golgi-to-ER transport of dilysine-tagged proteins. In mammals, the coatomer can only be recruited by membranes associated to ADP-ribosylation factors (ARFs), which are small GTP-binding proteins; the complex also influences the Golgi structural integrity, as well as the processing, activity, and endocytic recycling of LDL receptors. Required for limiting lipid storage in lipid droplets. Involved in lipid homeostasis by regulating the presence of perilipin family members PLIN2 and PLIN3 at the lipid droplet surface and promoting the association of adipocyte triglyceride lipase (PNPLA2) with the lipid droplet surface to mediate lipolysis (By similarity)
+Q9Y6K9	IKBKG	disease	300291	11047757|11224521|11242109|12045264|14651848|15100680|16547522|19185524|21606507	Ectodermal dysplasia and immunodeficiency 1
+Q9Y6K9	IKBKG	disease	300636	15100680|15356572|16818673|16950813|19185524|19854204	Immunodeficiency 33
+Q9Y6K9	IKBKG	disease	308300	10839543|11590134|15229184|17728323|19033441|20434027|24339369	Incontinentia pigmenti
+Q9Y6K9	IKBKG	disease	301081	31874111|35289316	Autoinflammatory disease, systemic, X-linked
+Q9Y6Q6	TNFRSF11A	disease	174810	10615125	Familial expansile osteolysis
+Q9Y6Q6	TNFRSF11A	disease	602080	10615125	Paget disease of bone 2, early-onset
+Q9Y6Q6	TNFRSF11A	disease	612301	18606301	Osteopetrosis, autosomal recessive 7
+Q9Y6W8	ICOS	disease	607594	12577056	Immunodeficiency, common variable, 1
+Q9Y6Y9	LY96	disease			

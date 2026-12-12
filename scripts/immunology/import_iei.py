@@ -78,16 +78,23 @@ Sources (rule 4: imported, not hand-written):
             branch, and stated the same way (`import_go.contexts`, `import_go.statement_line`) as
             `BioLean.Immune.GO.other_UniProtKB_...` in IEISteps*.lean. Their terms and any evidence maker or statement
             maker G2.3 did not need go in IEIStepTerms.lean, in the GO namespace, so each term is one constant.
-            Lines whose reference is not one PMID (GO_REF only) are left out. A gene with neither has no step.
+            Lines whose reference is not one PMID (GO_REF only) are left out.
+            A gene with neither takes UniProt's Function note (task G2.13; UniProtKB reviewed entries, release in
+            iei_uniprot.tsv): each text block that cites a PubMed paper with experimental evidence (ECO:0000269) is
+            `protein enables (RO:0002327) function`, the function a local entity labelled with the note's text, one
+            evidence item per such paper; a block citing none is left out. A gene with none of these has no step.
+            UniProt's "Involvement in disease" notes of every row's proteins are recorded in iei_uniprot.tsv too (with
+            their ECO:0000269 papers), and iei_stated.tsv counts those naming the row's OMIM disease (for G2.9h).
   cause     `gene is causal germline mutation in (RO:0004013) disease`, cited to the IUIS paper, its note naming
             the match above.
 
 A row is stated with a paper when it has a step and a symptom, each with a PMID; that count is the G2 share.
 
 Usage: uv run python scripts/immunology/import_iei.py [--check]
-  --check   regenerate in memory and fail if the committed files differ; offline, it stops if a download is not cached.
+  --check   regenerate in memory and fail if the committed files differ; offline, it stops if a download is not cached
+            or a UniProt note is not pinned in iei_uniprot.tsv.
 """
-import argparse, collections, csv, functools, gzip, io, pathlib, re, sys, types
+import argparse, collections, csv, functools, gzip, io, json, pathlib, re, sys, types, urllib.parse, urllib.request
 import xml.etree.ElementTree as ET
 
 ROOT = pathlib.Path(__file__).parents[2]
@@ -102,6 +109,10 @@ YEARS = DATA / 'iei_pmid_years.tsv'
 PICKS = DATA / 'iei_model_picks.tsv'  # G2.9c fallback, written by pick_iei.py
 PICK_REFERENCE = DATA / 'iei_pick_reference.tsv'  # its rule 5 check sample
 OUT_TSV = DATA / 'iei_stated.tsv'
+UNIPROT = DATA / 'iei_uniprot.tsv'  # G2.13: UniProt Function and disease notes, pinned as fetched
+UNIPROT_REST = 'https://rest.uniprot.org/uniprotkb/stream'
+UNIPROT_RELEASE = '2026_04'  # the release iei_uniprot.tsv was fetched from; a fetch from another one stops
+UNIPROT_ECO = 'ECO:0000269'  # experimental evidence used in manual assertion: the only UniProt citation counted
 OUT_LEAN = ROOT / 'BioLean' / 'Lib' / 'Immune'
 PARTS = 2  # symptom modules
 STEP_PART = 800  # statements per step module, about the size of one GO statement module
@@ -331,6 +342,108 @@ def match(row, symbol, gene_diseases, disease_genes, names, inherit, immune_any,
     return 'ambiguous', []
 
 
+def uniprot_notes(function_accs, disease_accs, check):
+    """UniProt's notes, pinned in iei_uniprot.tsv: {(accession, 'function' | 'disease'): [(MIM id, text, [PMIDs])]},
+    each PMID cited with ECO:0000269; an accession with no such note has an empty list. Accessions not yet pinned for a
+    kind are fetched from the UniProt REST API (reviewed entries) and the file rewritten; with `check`, it stops instead."""
+    have = collections.defaultdict(list)
+    if UNIPROT.exists():
+        for r in tsv(UNIPROT):
+            notes = have[(r['accession'], r['note'])]
+            if r['text']: notes.append((r['mim'], r['text'], [int(p) for p in r['pmids'].split('|') if p]))
+    want = {(a, 'function') for a in function_accs} | {(a, 'disease') for a in disease_accs}
+    missing = sorted({a for a, k in want - have.keys()})
+    if missing and check: sys.exit(f'{len(missing)} UniProt entries not pinned in {UNIPROT.name}; run without --check')
+    symbols = {}
+    cited = lambda evs: sorted({int(x['id']) for x in evs or () if x.get('evidenceCode') == UNIPROT_ECO
+                                and x.get('source') == 'PubMed'})
+    clean = lambda t: ' '.join(t.split())
+    for i in range(0, len(missing), 100):
+        query = ' OR '.join(f'accession:{a}' for a in missing[i:i + 100])
+        url = UNIPROT_REST + '?' + urllib.parse.urlencode(
+            {'query': f'({query}) AND reviewed:true', 'format': 'json',
+             'fields': 'accession,gene_primary,cc_function,cc_disease'})
+        req = urllib.request.Request(url, headers={'User-Agent': 'biolean-iei-import'})
+        with urllib.request.urlopen(req, timeout=300) as f:
+            if f.headers.get('X-UniProt-Release') != UNIPROT_RELEASE:
+                sys.exit(f'UniProt serves release {f.headers.get("X-UniProt-Release")}, not {UNIPROT_RELEASE}: '
+                         'bump UNIPROT_RELEASE and delete iei_uniprot.tsv to refetch every note')
+            entries = json.load(f)['results']
+        for e in entries:
+            a = e['primaryAccession']
+            symbols[a] = next((g['geneName']['value'] for g in e.get('genes', []) if 'geneName' in g), '')
+            for c in e.get('comments', []):
+                if c['commentType'] == 'FUNCTION' and a in function_accs:  # only where one may be a step
+                    have[(a, 'function')] += [('', clean(t['value']), cited(t.get('evidences'))) for t in c['texts']]
+                elif c['commentType'] == 'DISEASE' and 'disease' in c:
+                    d = c['disease']
+                    mim = d.get('diseaseCrossReference', {})
+                    have[(a, 'disease')].append((mim['id'] if mim.get('database') == 'MIM' else '',
+                                                 clean(d['diseaseId']), cited(d.get('evidences'))))
+        for a in missing[i:i + 100]:  # pinned as fetched, with no note if UniProt gives none (or no reviewed entry)
+            if a in function_accs: have.setdefault((a, 'function'), [])
+            have.setdefault((a, 'disease'), [])
+    if missing:
+        old = {r['accession']: r['symbol'] for r in tsv(UNIPROT)} if UNIPROT.exists() else {}
+        with open(UNIPROT, 'w', newline='', encoding='utf-8') as f:
+            f.write(f'# UniProtKB release {UNIPROT_RELEASE} (rest.uniprot.org, reviewed entries): Function and Involvement '
+                    'in disease notes of the inborn-error proteins, PMIDs cited with ECO:0000269 only. A row with no '
+                    'text: the entry has no such note. Written by scripts/immunology/import_iei.py (task G2.13).\n')
+            w = csv.writer(f, delimiter='\t', lineterminator='\n')
+            w.writerow(['accession', 'symbol', 'note', 'mim', 'pmids', 'text'])
+            for (a, k) in sorted(have):
+                sym = symbols.get(a) or old.get(a, '')
+                for mim, text, pmids in have[(a, k)] or [('', '', [])]:
+                    w.writerow([a, sym, k, mim, '|'.join(map(str, pmids)), text])
+    return have
+
+
+UNIPROT_HEADER = '''/-! # Inborn errors of immunity: steps from UniProt's Function notes
+
+Generated by `scripts/immunology/import_iei.py` from UniProtKB release {release} (`data/immunology/iei_uniprot.tsv`).
+Do not edit.
+
+{doc} -/
+'''
+
+
+def emit_uniprot_steps(by_acc, proteins, years_):
+    """The UniProt Function steps (G2.13), in the GO namespace: `protein enables function`, the function a local
+    entity labelled with the note's text block."""
+    out = io.StringIO()
+    out.write('import BioLean.Lib.Immune.IEIStepTerms\n\n')
+    n = sum(len(v) for v in by_acc.values())
+    e = lookup(UNIPROT_ECO)
+    out.write(UNIPROT_HEADER.format(release=UNIPROT_RELEASE, doc=(
+        f'{len(by_acc)} proteins of inborn-error genes with no experimental GO process annotation, and their {n} '
+        'Function note text blocks that cite a paper with experimental evidence (task G2.13). Each is `protein enables '
+        '(RO:0002327) function`, the function a local entity (`UniProtKB:<accession>#function<n>`) labelled with the '
+        'text block as UniProt gives it, one evidence item per cited paper.')))
+    out.write('\nnamespace BioLean.Immune.GO\nopen BioLean\n\n')
+    out.write(f'def uniprotRelease : String := "UniProtKB {UNIPROT_RELEASE}"\n\n')
+    out.write(f'/-- A paper UniProt cites for a Function note, {e.eco_label} ({e.eco_id}). -/\n'
+              'def UP (pmid year : Nat) : Evidence :=\n'
+              f'  {{ pmid, year, kind := {e.lean_kind}, eco := some {lean_str(e.eco_id)}, '
+              'note := s!"UniProt Function note, {uniprotRelease}" }\n\n')
+    out.write('/-- `protein` enables (RO:0002327) `function`. -/\n'
+              'def enablesUP (a : E .protein) (b : E .function) := stmt (.rel ⟨.ro, 2327, false⟩ a b)\n\n')
+    for a, sym in sorted(proteins.items()):
+        out.write(f'def {lean_name("UniProtKB:" + a)} : Entity .protein := ⟨{lean_str("UniProtKB:" + a)}, {lean_str(sym)}⟩\n')
+    out.write('\n')
+    for a in sorted(by_acc):
+        for i, (text, _) in enumerate(by_acc[a], 1):
+            out.write(f'def {lean_name("UniProtKB:" + a)}_function{i} : Entity .function := '
+                      f'⟨{lean_str(f"UniProtKB:{a}#function{i}")}, {lean_str(text)}⟩\n')
+    out.write('\n')
+    for a in sorted(by_acc):
+        u = lean_name('UniProtKB:' + a)
+        lines = [f'enablesUP {u} {u}_function{i} [' + ', '.join(f'UP {p} {years_[p]}' for p in pmids) + ']'
+                 for i, (_, pmids) in enumerate(by_acc[a], 1)]
+        out.write(f'def uniprot_{u} : Gene := ⟨{lean_str("UniProtKB:" + a)}, [\n  ' + ',\n  '.join(lines) + ']⟩\n\n')
+    out.write('end BioLean.Immune.GO\n')
+    return out.getvalue()
+
+
 HEADER = '''/-! # Inborn errors of immunity: {what}
 
 Generated by `scripts/immunology/import_iei.py` from the IUIS 2024 table (`data/immunology/iei.tsv`), HPO
@@ -472,17 +585,18 @@ def emit_steps(i, gene_ids, by_gene, symbols, years_):
 
 def emit_index(nparts, nsteps, rows, counts):
     out = io.StringIO()
-    out.write('import BioLean.Lib.Immune.GOAnnotations\n'
+    out.write('import BioLean.Lib.Immune.GOAnnotations\nimport BioLean.Lib.Immune.IEIUniProt\n'
               + ''.join(f'import BioLean.Lib.Immune.IEISteps{i}\n' for i in range(1, nsteps + 1))
               + ''.join(f'import BioLean.Lib.Immune.IEISymptoms{i}\n' for i in range(1, nparts + 1)) + '\n')
     out.write(header('rows', f'''The {counts["rows"]} inborn errors of the G2 list, one `Row` each, in the order of `data/immunology/iei.tsv`.
 Steps reuse the GO immune statements of task G2.3 by name (`GO.gene_...`); a gene with none takes its other
-experimental GO process statements (`GO.other_...`, task G2.9b). Symptoms are the HPO statements of the matched OMIM
+experimental GO process statements (`GO.other_...`, task G2.9b); a gene with neither, the cited text of its UniProt
+Function note (`GO.uniprot_...`, task G2.13). Symptoms are the HPO statements of the matched OMIM
 disease; a row with none takes Orphanet's own annotations of its Orphanet disorders (task G2.9d).
 
 G2 inborn-errors share: {counts["stated"]} of {counts["rows"]} rows have a broken step and an immune symptom, each with a paper.
 Beside it: {counts["steps"]} rows with a step ({counts["steps immune"]} from immune GO processes, {counts["steps other"]} from the gene's other
-GO processes), {counts["symptoms"]} with a symptom ({counts["symptoms hpo"]} from HPO, {counts["symptoms orphanet"]} from Orphanet).'''))
+GO processes, {counts["steps uniprot"]} from UniProt), {counts["symptoms"]} with a symptom ({counts["symptoms hpo"]} from HPO, {counts["symptoms orphanet"]} from Orphanet).'''))
     out.write('\nnamespace BioLean.Immune.IEI\nopen BioLean\n\n')
     for name, r in rows:
         out.write(f'/-- {r["id"]} -/\ndef {name} : Row :=\n  {{ id := {lean_str(r["id"])}, gene := '
@@ -711,6 +825,22 @@ def main():
     for k, ev in other.items(): other_by[k[0]][k] = ev
     for _, r in rows:
         r['steps'] = ([('gene', u) for u in r['uniprot']] or [('other', u) for u in r['all_uniprot'] if u in other_by])
+    # UniProt's Function notes (G2.13) for a gene with neither; disease notes of every row's proteins
+    acc = lambda u: u.removeprefix('UniProtKB:')
+    notes = uniprot_notes({acc(u) for _, r in rows if not r['steps'] for u in r['all_uniprot']},
+                          {acc(u) for _, r in rows for u in r['all_uniprot']}, check)
+    up_by = {}  # {UniProtKB curie: [(text, PMIDs)]}, the text blocks with an experimental citation
+    for _, r in rows:
+        if r['steps']: continue
+        for u in r['all_uniprot']:
+            cited = [(text, pmids) for _, text, pmids in notes[(acc(u), 'function')] if pmids]
+            if cited: up_by[u] = cited
+        r['steps'] = [('uniprot', u) for u in r['all_uniprot'] if u in up_by]
+    up_symbols = {r['accession']: r['symbol'] for r in tsv(UNIPROT)}
+    for _, r in rows:  # papers of UniProt disease notes naming the row's OMIM disease (G2.9h's case reports)
+        mims = {d.removeprefix('OMIM:') for d in r['diseases'] if d.startswith('OMIM:')}
+        r['uniprot_disease_papers'] = len({p for u in r['all_uniprot'] for mim, _, pmids in notes[(acc(u), 'disease')]
+                                           if mim in mims for p in pmids})
     go_lean = lambda f: set(re.findall(r'^def (\S+) ', (OUT_LEAN / f).read_text(), re.M))
     have_ents, have_helpers = go_lean('GOEntities.lean'), go_lean('GOHelpers.lean')
     step_ents, codes, helpers = {}, set(), set()
@@ -725,9 +855,12 @@ def main():
     codes = {c for c in codes if c not in have_helpers}
     helpers = {q for q in helpers if import_go.QUALS[q][1] + 'P' not in have_helpers}
     step_pmids = {p for ev in other.values() for p, _ in ev}
+    up_pmids = {p for v in up_by.values() for _, pmids in v for p in pmids}
+    defined = have_ents | {lean_name(c) for c in step_ents}  # GOEntities and IEIStepTerms
+    up_proteins = {acc(u): up_symbols[acc(u)] for u in up_by if lean_name(u) not in defined}
 
     # the Orphanet papers PubMed does not know stay pinned (year 0), so --check needs no lookup
-    pmids = sorted({p for d in used for ev in symptoms[d].values() for p, _ in ev} | step_pmids | orpha_pmids)
+    pmids = sorted({p for d in used for ev in symptoms[d].values() for p, _ in ev} | step_pmids | orpha_pmids | up_pmids)
     years_ = import_go.years(pmids, check, YEARS)
     matched = {d for _, r in rows for d in r['diseases']}
     left_out = sum((skipped[d] for d in matched), collections.Counter())
@@ -736,13 +869,17 @@ def main():
     table = io.StringIO()
     w = csv.writer(table, delimiter='\t', lineterminator='\n')
     w.writerow(['id', 'gene', 'hgnc_symbol', 'match', 'diseases', 'orphanet', 'step_source', 'steps', 'step_papers',
-                'symptom_source', 'symptoms', 'symptom_papers', 'stated'])
+                'symptom_source', 'symptoms', 'symptom_papers', 'stated', 'uniprot_disease_papers'])
     counts['rows'] = len(rows)
     for _, r in rows:
         if r['uniprot']:
             source = 'immune'
             steps = sum(go_counts[lean_name(u)] for u in r['uniprot'])
             step_papers = len(set().union(*(gene_papers[lean_name(u)] for u in r['uniprot'])))
+        elif r['steps'] and r['steps'][0][0] == 'uniprot':
+            source = 'uniprot'
+            steps = sum(len(up_by[u]) for _, u in r['steps'])
+            step_papers = len({p for _, u in r['steps'] for _, pmids in up_by[u] for p in pmids})
         else:
             source = 'other' if r['steps'] else ''
             steps = sum(len(other_by[u]) for _, u in r['steps'])
@@ -758,7 +895,8 @@ def main():
         counts['orphanet only'] += bool(r['diseases'] and r['diseases'][0].startswith('ORPHA:'))
         w.writerow([r['id'], r['gene'], r['symbol'] if r['ncbi'] else '', r['match'], '|'.join(r['diseases']),
                     '|'.join(r['orphanet']), source, steps, step_papers, r['symptom_source'] if sym_papers else '',
-                    len(sym), sym_papers, 'yes' if stated else 'no'])
+                    len(sym), sym_papers, 'yes' if stated else 'no', r['uniprot_disease_papers']])
+        counts['uniprot disease'] += bool(r['uniprot_disease_papers'])
 
     order = sorted(used)
     size = -(-len(order) // PARTS)
@@ -771,6 +909,7 @@ def main():
     files = {OUT_TSV: table.getvalue(), YEARS: 'pmid\tyear\n' + ''.join(f'{p}\t{years_[p]}\n' for p in pmids),
              OUT_LEAN / 'IEIEntities.lean': emit_entities(ents),
              OUT_LEAN / 'IEIStepTerms.lean': emit_step_terms(codes, helpers, step_ents),
+             OUT_LEAN / 'IEIUniProt.lean': emit_uniprot_steps({acc(u): v for u, v in up_by.items()}, up_proteins, years_),
              OUT_LEAN / 'IEI.lean': emit_index(len(chunks), len(step_chunks), rows, counts)}
     for i, ds in enumerate(chunks, 1):
         files[OUT_LEAN / f'IEISymptoms{i}.lean'] = emit_symptoms(i, ds, symptoms, years_)
@@ -793,7 +932,12 @@ def main():
           f'the model; {counts["orphanet only"]} of these to an Orphanet disorder with no OMIM disease of the gene; '
           f'rows with an Orphanet id: {counts["orphanet ids"]}')
     print(f'rows with a broken step: {pct(counts["steps"], len(rows))}; from an immune GO statement (G2.3) '
-          f'{counts["steps immune"]}, from the gene\'s other GO processes (G2.9b) {counts["steps other"]}')
+          f'{counts["steps immune"]}, from the gene\'s other GO processes (G2.9b) {counts["steps other"]}, from '
+          f'UniProt\'s Function note (G2.13) {counts["steps uniprot"]}')
+    print(f'G2.13: UniProt {UNIPROT_RELEASE} Function steps: {len(up_by)} proteins, '
+          f'{sum(len(v) for v in up_by.values())} cited text blocks, {len(up_pmids)} papers; rows whose UniProt '
+          f'disease note names the row\'s OMIM disease with a paper: {counts["uniprot disease"]} of {len(rows)} '
+          f'({sum(any(d.startswith("OMIM:") for d in r["diseases"]) for _, r in rows)} rows have an OMIM disease)')
     print(f'other steps: {len(other_by)} proteins, {len(other)} statements, {len(step_pmids)} papers, '
           f'{len(step_chunks)} modules; GAF lines left out with no single PMID: {no_pmid}')
     print('other steps, extension parts dropped (once per alternative):', ', '.join(f'{r} {n}' for r, n in dropped.most_common()))
