@@ -89,9 +89,8 @@ def terms(text: str) -> list[str]:
     return [_stem(w) for w in re.findall(r"[a-z0-9]+", text.lower()) if w not in _STOP and len(w) > 1]
 
 
-# Statements the retriever does not offer yet. G1.11b's Kimball claims wait here until the selector and judge rerun
-# (the `claude` CLI login expired); then empty this, rerun both and set the G1 counts in tests/test_coverage_g1.py.
-NOT_YET_SELECTABLE = ("BioLean.Lib.TextbookClaimsKimball.",)
+# Module prefixes the retriever does not offer. Empty since G1.11e, which made G1.11b's Kimball claims selectable.
+NOT_YET_SELECTABLE: tuple[str, ...] = ()
 
 
 @cache

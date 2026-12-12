@@ -2,10 +2,9 @@
 
 ## Answer first
 
-**Update, G1.11b (2026-12-12): the 152 Kimball statements are not yet offered to the selector**
-(`NOT_YET_SELECTABLE` in `scripts/coverage/select_claims.py`), so G1 stands as main measured it (G1.9c: 33.9
-percent), until the next selector and judge rerun. A rerun with 189 of them, on G1.4's claims, moved
-G1 from 12.6 to 13.6 percent: one new whole row is Kimball's, two are rerun noise. `docs/g1-cc-by-textbooks.md`, "G1.11b".
+**Update, G1.11e (2026-12-12): the 152 Kimball statements are now offered to the selector** (section "Kimball
+claims selectable" at the end). G1 stays 65.4 percent (197 of 301): the selector chose a Kimball claim for 3 rows and
+none of them became whole.
 
 **G1 is 12.6 percent (38 of 301 rows), after claims were written row by row for section 3.1
 (task G1.4, last section).** 37 of the 53 knowledge rows of section 3.1 are said whole; the other
@@ -1059,3 +1058,36 @@ batch for the second judge on the changed rows of 3.1, 3.5, 3.6 and 3.8 (11 call
 fact lists). Every pending step ended at 0 wait on its first fill. `data/alevel/source/spec_verbatim.tsv` is git-ignored
 and was missing in a fresh worktree; `extract_spec.py` regenerated it from the pinned PDFs (hashes matched, `spec.tsv`
 unchanged).
+
+## Kimball claims selectable (task G1.11e)
+
+`NOT_YET_SELECTABLE` in `scripts/coverage/select_claims.py` is empty, so the retriever ranks G1.11b's 152 compiled
+Kimball claims with the rest. The selector reran on the 182 rows whose candidates changed (8 from the cache), the Haiku
+judge on 84 stale rows (29 from the cache) and Opus on 58 stale rows of the written sections, all through C13's subagent
+route (7 Haiku selector batches, 3 Haiku and 8 Opus judge batches, plus 2 small reruns).
+
+**G1 unchanged at 197 of 301 whole; 58 in part (57), 14 not at all (13), 32 with no claim (34).** A Kimball claim was
+a candidate for 53 rows and chosen for 3:
+
+| row | Kimball claim (read back) | Haiku | Opus |
+|---|---|---|---|
+| 3.2.4-12 vaccination and herd immunity | tetanus toxoid decreases the risk or severity of tetanus | no claim to in part | new: in part |
+| 3.2.4-15 HIV to AIDS, antibiotics and viruses | Human immunodeficiency virus 1 causes or contributes to condition AIDS | in part, unchanged | no to in part |
+| 3.3.4.2-1 xylem and cohesion-tension | transpiration increases water transport | in part, unchanged | in part, unchanged |
+
+No Kimball claim made a row worse. The other Haiku moves are selector noise on our own written claims (90 rows had
+their chosen set change): 3.1.3-9 (in part to whole; F1 stated again, so 3.1's facts 64 to 65 of 73) and 3.8.4.1-4
+(in part to whole, PCR; Haiku's reason admits nothing about how PCR works is stated, a lenient call), against
+3.3.2-4 (whole to in part, alveolar epithelium), 3.8.2.2-2 (whole to not at all: the selector kept 1 of its 3 written
+epigenetics claims), 3.5.4-5 (in part to not at all: 1 of 2 nitrogen-cycle claims kept), 3.3.4.1-7 (not at all to in
+part) and 3.4.4-8 (no claim to in part). Opus: 3.1 45 to 43 whole (3.1.4.1-7 and 3.1.4.2-2 to in part), 3.6 14 to 15,
+3.8 27 to 26 (3.8.2.2-2).
+
+**Why so few.** The 152 Kimball claims are a small pool, from 9 of Kimball's units (1, 2, 5, 8, 11 and 16 to
+19), and every plain row already has written claims that say it whole. Kimball can only add to heading rows,
+which wait on required facts (G1.13b to h). G1.11c and G1.11d would grow the pool.
+
+**Route faults.** One Haiku judge batch answered 23 of 25 calls; the 2 were rerun. One Opus batch answered 7 of 3.1's
+12 fact-listing calls with the plain-verdict shape (`verdict`, `reason` in place of `stated`); `fill` refused the
+batch, so the 5 valid answers were kept and the 7 re-asked with a note on the schema.
+

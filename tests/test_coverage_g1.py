@@ -241,8 +241,8 @@ def test_g1_reports_heading_rows() -> None:
     assert (meta["heading_rows"], meta["heading_rows_pinned"], meta["required_facts"]) == (121, 12, 73)
     # Claims written for section 3.1 (G1.4) state 63 of its 73 facts after the G1.9d selector rerun (62 after G1.9b's,
     # 59 after G1.9c's, 57 before, 58 on G1.4's own run; 65 after G1.9f's, 66 after G1.9g's, 64 after G1.4b's:
-    # 3.1.3-6 lost F3 and 3.1.3-9 lost F1 for Haiku); before G1.4, none was stated.
-    assert (meta["pinned_rows_judged"], meta["facts_judged"], meta["facts_stated"]) == (12, 73, 64)
+    # 3.1.3-6 lost F3 and 3.1.3-9 lost F1 for Haiku; 65 after G1.11e's: 3.1.3-9 has F1 again); before G1.4, none was stated.
+    assert (meta["pinned_rows_judged"], meta["facts_judged"], meta["facts_stated"]) == (12, 73, 65)
 
 
 # Choosing claims with the judge in the loop (task G1.12)
@@ -290,7 +290,7 @@ def test_rows_read_mapper_claims_then_chosen_then_written_ones() -> None:
 
 def test_g1_after_selection() -> None:
     g = g1.counts()["AQA knowledge rows (G1)"]
-    assert (g["whole"], g["part"], g["none"], g["no claims"]) == (197, 57, 13, 34)  # after G1.4b (3.1's plain rows); 195 after G1.9g, 165 after G1.9f, 146 after G1.9e, 133 after G1.9d, 112 after G1.9b, 102 after G1.9c, 61 after G1.9a, 38 after G1.4
+    assert (g["whole"], g["part"], g["none"], g["no claims"]) == (197, 58, 14, 32)  # after G1.11e (Kimball selectable); 197, 57, 13, 34 after G1.4b (3.1's plain rows); 195 after G1.9g, 165 after G1.9f, 146 after G1.9e, 133 after G1.9d, 112 after G1.9b, 102 after G1.9c, 61 after G1.9a, 38 after G1.4
 
 
 def test_select_prompt_changes_bump_the_version() -> None:
@@ -376,20 +376,22 @@ def test_second_judge_on_the_written_sections() -> None:
     rows = {r.key: r for r in judge.load_rows()}
     opus31 = judge.load_verdicts(judge.JUDGE_DIR / "written-3.1-opus.tsv")
     assert len(opus31) == 52 and all(v["input_sha256"] == judge.input_sha256(rows[k]) for k, v in opus31.items())
-    assert sum(v["verdict"] == "yes" for v in opus31.values()) == 45  # 46 before the G1.4b rerun (7 re-judged), 42 before G1.9g's (16)
+    assert sum(v["verdict"] == "yes" for v in opus31.values()) == 43  # 45 before the G1.11e rerun (12 re-judged), 46 before the G1.4b rerun (7 re-judged), 42 before G1.9g's (16)
     opus = judge.load_verdicts(judge.JUDGE_DIR / "written-3.2-opus.tsv")
     haiku = judge.load_verdicts(g1.VERDICTS_TSV)
-    assert len(opus) == 36 and all(v["input_sha256"] == judge.input_sha256(rows[k]) for k, v in opus.items())
+    # After the G1.11e rerun (Kimball selectable; 14 re-judged): 3.2.4-12 gained a claim, 3.2.1.3-5 whole again for Opus.
+    assert len(opus) == 37 and all(v["input_sha256"] == judge.input_sha256(rows[k]) for k, v in opus.items())
     # After the G1.4b rerun 3.2.1.3-5 is in part for Opus again (a cached verdict for the same input): Opus 20.
-    assert sum(v["verdict"] == "yes" for v in opus.values()) == 20
+    assert sum(v["verdict"] == "yes" for v in opus.values()) == 21
     assert sum(haiku[k]["verdict"] == "yes" for k in opus) == 21
-    assert sum(haiku[k]["verdict"] == v["verdict"] for k, v in opus.items()) == 34  # 35 before G1.4b, 36 before G1.9g
+    assert sum(haiku[k]["verdict"] == v["verdict"] for k, v in opus.items()) == 37  # 34 before G1.11e, 35 before G1.4b, 36 before G1.9g
     # Section 3.4 (G1.9c), selector and judges run through C13's subagent route (model "<m> (agent)"): Opus 35 whole
     # of 42 judgeable rows (all 34 plain rows), Haiku 36; the same verdict on 40 of 42. After the G1.9b selector rerun
     # (10 rows re-judged): Opus 36, Haiku 37, the same verdict on 40. After the G1.9d rerun (7 rows re-judged; the
     # heading row 3.4.5-5 lost its claims): 41 judgeable rows, Opus 36, Haiku 38, the same verdict on 39.
     opus34 = judge.load_verdicts(judge.JUDGE_DIR / "written-3.4-opus.tsv")
-    assert len(opus34) == 42 and all(v["input_sha256"] == judge.input_sha256(rows[k]) for k, v in opus34.items())
+    # After the G1.11e rerun (3 re-judged): 3.4.4-8 gained claims (both in part), 43 judgeable rows.
+    assert len(opus34) == 43 and all(v["input_sha256"] == judge.input_sha256(rows[k]) for k, v in opus34.items())
     # After the G1.9g rerun (13 re-judged): Opus 35, Haiku 39, the same on 38.
     assert sum(v["verdict"] == "yes" for v in opus34.values()) == 35
     assert sum(haiku[k]["verdict"] == "yes" for k in opus34) == 39
@@ -401,8 +403,8 @@ def test_second_judge_on_the_written_sections() -> None:
     assert len(opus33) == 19 and all(v["input_sha256"] == judge.input_sha256(rows[k]) for k, v in opus33.items())
     assert all(opus33[("AQA", r)]["verdict"] == haiku[("AQA", r)]["verdict"] == "yes" for r in plain33)
     assert sum(v["verdict"] == "yes" for v in opus33.values()) == 6
-    assert sum(haiku[k]["verdict"] == "yes" for k in opus33) == 7
-    assert sum(haiku[k]["verdict"] == v["verdict"] for k, v in opus33.items()) == 13  # 14 before the G1.9g rerun (2 re-judged)
+    assert sum(haiku[k]["verdict"] == "yes" for k in opus33) == 6  # 7 before G1.11e (3.3.2-4 in part again)
+    assert sum(haiku[k]["verdict"] == v["verdict"] for k, v in opus33.items()) == 15  # 13 before G1.11e, 14 before the G1.9g rerun (2 re-judged)
     # Section 3.5 (G1.9d): all 21 plain rows whole for both judges, after one round of fixes; the two heading rows
     # judged as plain (3.5.1-4, 3.5.4-4) are not, for either. After the G1.9e rerun (8 rows re-judged): 3.5.3-5 (NPP = GPP - R) is in part for both, which say the subtraction is never stated; it gained one claim
     # from the selector and the core cannot state a difference of quantities.
@@ -410,7 +412,7 @@ def test_second_judge_on_the_written_sections() -> None:
     # After the G1.9g rerun (6 re-judged; two heading rows gained claims): 24 judgeable rows, Opus 21, the same on 23.
     assert len(opus35) == 24 and all(v["input_sha256"] == judge.input_sha256(rows[k]) for k, v in opus35.items())
     assert sum(v["verdict"] == "yes" for v in opus35.values()) == 21
-    assert sum(haiku[k]["verdict"] == v["verdict"] for k, v in opus35.items()) == 23
+    assert sum(haiku[k]["verdict"] == v["verdict"] for k, v in opus35.items()) == 24  # 23 before G1.11e
     # Section 3.6 (G1.9e): all 14 plain rows whole for both judges; of 33 judgeable rows Opus 14 whole, Haiku 16 (the
     # heading rows 3.6.4.1-2 and 3.6.4.2-1, whole for Haiku before G1.9e); the same verdict on 30 of 33.
     plain36 = {"3.6.1.1-1", "3.6.1.1-2", "3.6.1.1-4", "3.6.1.2-3", "3.6.2.1-3", "3.6.2.1-6", "3.6.3-1", "3.6.4.1-1",
@@ -419,9 +421,9 @@ def test_second_judge_on_the_written_sections() -> None:
     assert len(opus36) == 35  # 34 before G1.4b (3.6.2.2-2 gained a claim: Opus no, Haiku in part)
     assert all(v["input_sha256"] == judge.input_sha256(rows[k]) for k, v in opus36.items())
     assert all(opus36[("AQA", r)]["verdict"] == haiku[("AQA", r)]["verdict"] == "yes" for r in plain36)
-    assert sum(v["verdict"] == "yes" for v in opus36.values()) == 14
+    assert sum(v["verdict"] == "yes" for v in opus36.values()) == 15  # 14 before G1.11e (3.6.4.1-2 whole for Opus)
     assert sum(haiku[k]["verdict"] == "yes" for k in opus36) == 17  # 16 before the G1.9g rerun (7 re-judged)
-    assert sum(haiku[k]["verdict"] == v["verdict"] for k, v in opus36.items()) == 29  # 31 before
+    assert sum(haiku[k]["verdict"] == v["verdict"] for k, v in opus36.items()) == 31  # 29 before G1.11e, 31 before
     # Section 3.7 (G1.9f): all 19 plain rows whole for both judges, after one fix (3.7.4-3: competition and predation
     # change the carrying capacity, not only population size); of 26 judgeable rows Opus 21, Haiku 21, the same on 25.
     opus37 = judge.load_verdicts(judge.JUDGE_DIR / "written-3.7-opus.tsv")
@@ -444,6 +446,6 @@ def test_second_judge_on_the_written_sections() -> None:
     assert len(plain38) == 25 and len(opus38) == 33
     assert all(v["input_sha256"] == judge.input_sha256(rows[k]) for k, v in opus38.items())
     assert all(opus38[("AQA", r)]["verdict"] == haiku[("AQA", r)]["verdict"] == "yes" for r in plain38)
-    assert sum(v["verdict"] == "yes" for v in opus38.values()) == 27
+    assert sum(v["verdict"] == "yes" for v in opus38.values()) == 26  # 27 before G1.11e (3.8.2.2-2 lost claims: no)
     assert sum(haiku[k]["verdict"] == "yes" for k in opus38) == 27
-    assert sum(haiku[k]["verdict"] == v["verdict"] for k, v in opus38.items()) == 31  # 32 before G1.4b (3.8.4.3-2: Opus no, Haiku in part)
+    assert sum(haiku[k]["verdict"] == v["verdict"] for k, v in opus38.items()) == 30  # 31 before G1.11e, 32 before G1.4b (3.8.4.3-2: Opus no, Haiku in part)
