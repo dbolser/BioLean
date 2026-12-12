@@ -13,7 +13,7 @@ from scripts.coverage import facts, g1, judge, readback, select_claims
 def test_every_textbook_statement_reads_back() -> None:
     st = readback.statements()
     written = [s for s in st.values() if s.module.startswith("BioLean.Lib.ALevel.")]
-    assert len(written) == 392  # claims written per specification row (task G1.4)
+    assert len(written) == 391  # claims written per specification row (task G1.4)
     assert len(st) - len(written) == 1965  # 2,071 definitions; 106 ids restated in round 3 replace round 2's
     assert all(s.compiled for s in st.values())
     for sid in st:
@@ -285,7 +285,7 @@ def test_rows_read_mapper_claims_then_chosen_then_written_ones() -> None:
 
 def test_g1_after_selection() -> None:
     g = g1.counts()["AQA knowledge rows (G1)"]
-    assert (g["whole"], g["part"], g["none"], g["no claims"]) == (40, 103, 30, 128)  # after G1.4
+    assert (g["whole"], g["part"], g["none"], g["no claims"]) == (38, 105, 30, 128)  # after G1.4
 
 
 def test_select_prompt_changes_bump_the_version() -> None:
@@ -322,7 +322,7 @@ def test_local_terms_name_things_not_facts() -> None:
     from scripts.alevel import emit_written
 
     ents = emit_written.read_tsv(emit_written.ENTITIES_TSV)
-    assert sum(e["curie"].startswith("BLN:") for e in ents) == 182 and len(ents) == 277
+    assert sum(e["curie"].startswith("BLN:") for e in ents) == 181 and len(ents) == 276
     for e in ents:
         assert not e["label"].endswith(".") and len(e["label"].split()) <= 12, e
         assert not re.search(r"\b(is|are|has|have|because|so that|therefore|which)\b", e["label"]), e
@@ -334,11 +334,11 @@ def test_refinement_reads_back() -> None:
 
 
 def test_second_judge_on_the_written_section() -> None:
-    """Opus read the same section 3.1 rows as the Haiku judge: 39 whole against 38, the same verdict on 45 of 52."""
+    """Opus read the same section 3.1 rows as the Haiku judge: 39 whole against 37, the same verdict on 44 of 52."""
     rows = {r.key: r for r in judge.load_rows()}
     opus = judge.load_verdicts(judge.JUDGE_DIR / "written-3.1-opus.tsv")
     haiku = judge.load_verdicts(g1.VERDICTS_TSV)
     assert len(opus) == 52 and all(v["input_sha256"] == judge.input_sha256(rows[k]) for k, v in opus.items())
     assert sum(v["verdict"] == "yes" for v in opus.values()) == 39
-    assert sum(haiku[k]["verdict"] == "yes" for k in opus) == 38
-    assert sum(haiku[k]["verdict"] == v["verdict"] for k, v in opus.items()) == 45
+    assert sum(haiku[k]["verdict"] == "yes" for k in opus) == 37
+    assert sum(haiku[k]["verdict"] == v["verdict"] for k, v in opus.items()) == 44

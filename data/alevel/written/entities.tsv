@@ -180,7 +180,6 @@ aa_condensation	process	BLN:aa_condensation	condensation of two amino acids
 aa_polymerisation	process	BLN:aa_polymerisation	condensation of many amino acids
 nt_condensation	process	BLN:nt_condensation	condensation of two nucleotides
 catalysis	process	BLN:catalysis	catalysis of a reaction
-catalysed_reaction	process	BLN:catalysed_reaction	kind of reaction catalysed
 substrate_binding	process	BLN:substrate_binding	binding of the substrate to the active site
 site_change	process	BLN:site_change	change in shape of the active site
 site_return	process	BLN:site_return	return of the active site to its original shape

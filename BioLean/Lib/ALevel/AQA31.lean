@@ -1465,12 +1465,6 @@ def aqa_3_1_4_2_4_d : Statement where
   text := "The complementary substrate binds the active site"
   claim := .rel ⟨.ro, 2436, false⟩ e_BLN_active_site e_BLN_substrate
   evidence := []
-/-- Each enzyme catalyses one kind of reaction -/
-def aqa_3_1_4_2_4_e : Statement where
-  id := "aqa-3.1.4.2-4.e"
-  text := "Each enzyme catalyses one kind of reaction"
-  claim := .count e_BLN_enzyme e_BLN_catalysed_reaction 1
-  evidence := []
 /-- The active site has a specific shape -/
 def aqa_3_1_4_2_4_f : Statement where
   id := "aqa-3.1.4.2-4.f"
@@ -1687,11 +1681,11 @@ def aqa_3_1_5_1_1_d : Statement where
   text := "RNA takes genetic information from DNA to the ribosomes"
   claim := .rel Rel.capableOf e_CHEBI_33697 e_BLN_info_transfer
   evidence := []
-/-- Every cell has DNA -/
+/-- Nearly every cell has DNA (mature red blood cells of mammals do not) -/
 def aqa_3_1_5_1_1_e : Statement where
   id := "aqa-3.1.5.1-1.e"
-  text := "Every cell has DNA"
-  claim := .rel Rel.hasPart e_CL_0000000 e_CHEBI_16991
+  text := "Nearly every cell has DNA (mature red blood cells of mammals do not)"
+  claim := .quant .most (.rel Rel.hasPart e_CL_0000000 e_CHEBI_16991)
   evidence := []
 /-- A ribosome contains RNA -/
 def aqa_3_1_5_1_2_a : Statement where

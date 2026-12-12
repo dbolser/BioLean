@@ -4,15 +4,16 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
 
 ## 2026-12-12 (G1.4: AQA section 3.1 written row by row)
 
-- **G1 is 13.3 percent: 40 of 301 AQA knowledge rows said whole** (0.3 before). 392 claims written in the existing
-  core for section 3.1 (biological molecules) state 38 of its 53 knowledge rows whole, 14 in part, 1 not at all; 58 of
-  the 73 required facts. Opus as a second judge: 39 whole, same verdict on 45 of 52 rows. No core file changed.
-- **The result rests on local terms.** 182 of the 277 terms are local and 278 of the 392 claims use one; a claim is
+- **G1 is 12.6 percent: 38 of 301 AQA knowledge rows said whole** (0.3 before). 391 claims written in the existing
+  core for section 3.1 (biological molecules) state 37 of its 53 knowledge rows whole, 15 in part, 1 not at all; 58 of
+  the 73 required facts. Opus as a second judge: 39 whole, same verdict on 44 of 52 rows. No core file changed.
+  A rerun of the selector moved 2 rows from whole to in part with their claims unchanged: read the count as give or take 2.
+- **The result rests on local terms.** 181 of the 276 terms are local and 277 of the 391 claims use one; a claim is
   often one relation between two descriptive labels. The statements carry no evidence yet.
 - **Rule 4.** A reason link between two claims ("so", "because") is the one construct worth a prototype (4 rows here,
   and "structure suits function" rows elsewhere). A reaction former and a condition on a quantity would remove about
   35 local terms but no rows. Position inside a molecule, numbers on relations other than "has part", "only", and history of ideas held back 9 rows.
-- **Cost:** 25 minutes of one Fable session and about $1.75 of model calls ($0.40 without the Opus check).
+- **Cost:** 25 minutes of one Fable session and about $1.85 of model calls ($0.40 without the Opus check).
   `docs/g1-judge.md`, "Claims written per row".
 
 ## 2026-12-12 (G2.16: papers for the cells with all three but no definition paper)

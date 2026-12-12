@@ -242,7 +242,6 @@ aqa-3.1.4.2-4.a	3.1.4.2-4	.rel #detby @site_shape @enzyme_tertiary	The shape of 
 aqa-3.1.4.2-4.b	3.1.4.2-4	.rel #detby @enzyme_tertiary @aa_order	The tertiary structure is set by the sequence of amino acids
 aqa-3.1.4.2-4.c	3.1.4.2-4	.notRel #molint @active_site @other_molecule	A molecule that is not complementary cannot bind the active site
 aqa-3.1.4.2-4.d	3.1.4.2-4	.rel #molint @active_site @substrate	The complementary substrate binds the active site
-aqa-3.1.4.2-4.e	3.1.4.2-4	.count @enzyme @catalysed_reaction 1	Each enzyme catalyses one kind of reaction
 aqa-3.1.4.2-4.f	3.1.4.2-4	.rel #char @active_site @site_shape	The active site has a specific shape
 aqa-3.1.4.2-5.a	3.1.4.2-5	.effect @temp_below .pos (.phenotype @rate)	Below the optimum a rise in temperature raises the rate
 aqa-3.1.4.2-5.b	3.1.4.2-5	.effect @temp_rise .pos (.phenotype @kinetic_energy)	A rise in temperature gives molecules more kinetic energy
@@ -279,7 +278,7 @@ aqa-3.1.5.1-1.a	3.1.5.1-1	.rel #carrier @dna @genetic_information	DNA carries ge
 aqa-3.1.5.1-1.b	3.1.5.1-1	.rel #carrier @rna @genetic_information	RNA carries genetic information
 aqa-3.1.5.1-1.c	3.1.5.1-1	.rel #carrier (@dna.inCtx { cellType := @cell }) @genetic_information	In every cell DNA holds the genetic information
 aqa-3.1.5.1-1.d	3.1.5.1-1	.rel #cap @rna @info_transfer	RNA takes genetic information from DNA to the ribosomes
-aqa-3.1.5.1-1.e	3.1.5.1-1	.rel #part @cell @dna	Every cell has DNA
+aqa-3.1.5.1-1.e	3.1.5.1-1	.quant .most (.rel #part @cell @dna)	Nearly every cell has DNA (mature red blood cells of mammals do not)
 aqa-3.1.5.1-2.a	3.1.5.1-2	.rel #part @ribosome @rna	A ribosome contains RNA
 aqa-3.1.5.1-2.b	3.1.5.1-2	.rel #part @ribosome @protein	A ribosome contains protein
 aqa-3.1.5.1-3.a	3.1.5.1-3	.rel #mono @dna @deoxyribonucleotide	DNA is built from nucleotides

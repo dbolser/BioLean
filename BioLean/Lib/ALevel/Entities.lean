@@ -38,7 +38,6 @@ def e_BLN_bond_strength : Entity .phenotype := ⟨"BLN:bond_strength", "bond str
 def e_BLN_branch_end : Entity .chemical := ⟨"BLN:branch_end", "branch end of a polysaccharide chain"⟩
 def e_BLN_branching : Entity .phenotype := ⟨"BLN:branching", "degree of branching"⟩
 def e_BLN_carrier_protein : Entity .protein := ⟨"BLN:carrier_protein", "carrier protein"⟩
-def e_BLN_catalysed_reaction : Entity .process := ⟨"BLN:catalysed_reaction", "kind of reaction catalysed"⟩
 def e_BLN_catalysis : Entity .process := ⟨"BLN:catalysis", "catalysis of a reaction"⟩
 def e_BLN_ch_bond : Entity .chemical := ⟨"BLN:ch_bond", "carbon-hydrogen bond"⟩
 def e_BLN_channel_protein : Entity .protein := ⟨"BLN:channel_protein", "channel protein"⟩
