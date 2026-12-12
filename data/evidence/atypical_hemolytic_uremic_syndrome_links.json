@@ -1,0 +1,297 @@
+{
+ "_about": "G3.12d: the 19 DisMech links of atypical HUS (BioLean/Lib/Diseases/AtypicalHemolyticUremicSyndrome.lean), each as DisMech states it (agent raises target, by step name) for the search, and as a signed claim on the skeleton's entities for Lean. Two steps are named for a loss while their entity is the normal function (negative regulation of complement activation; diacylglycerol kinase activity), so those claims are 'lowers'. Seeds are DisMech's own cited PMIDs (rule 4). Small disease: 1 sound paper a link (`need`: seeds with 1 sound paper settle a link).",
+ "context": "atypical hemolytic uremic syndrome",
+ "lean": {
+  "imports": [
+   "BioLean",
+   "BioLean.Lib.Diseases.AtypicalHemolyticUremicSyndrome"
+  ],
+  "namespace": "BioLean.Diseases.AtypicalHemolyticUremicSyndrome"
+ },
+ "links": [
+  {
+   "id": "lossOfSurfaceComplementRegulation__alternativeComplementPathwayDysregulation",
+   "agent": "Loss of Surface Complement Regulation",
+   "effect": "raises",
+   "target": "Alternative Complement Pathway Dysregulation",
+   "meaning": "Loss of complement regulators on cell surfaces (factor H, factor I, CD46/MCP, or anti-factor H autoantibodies / CFHR1-CFHR3 deletion) lets the alternative complement pathway run unchecked on endothelium in aHUS. The quote must name a regulator's loss or defect and say it causes uncontrolled or excessive alternative pathway activation.",
+   "seed_pmids": [
+    "17517971"
+   ],
+   "lean": {
+    "name": "st_lossOfSurfaceComplementRegulation_alternativeComplementPathwayDysregulation",
+    "text": "negative regulation of complement activation, alternative pathway lowers alternative complement pathway dysregulation",
+    "claim": ".effect s_lossOfSurfaceComplementRegulation .neg (.phenotype s_alternativeComplementPathwayDysregulation)"
+   },
+   "need": 1
+  },
+  {
+   "id": "gainOfFunctionC3ConvertaseActivity__alternativeComplementPathwayDysregulation",
+   "agent": "Gain-of-Function C3 Convertase Activity",
+   "effect": "raises",
+   "target": "Alternative Complement Pathway Dysregulation",
+   "meaning": "Gain-of-function mutations in C3 or factor B make the C3 convertase (C3bBb) form more readily or resist regulators, so the alternative pathway is overactivated in aHUS. The quote must name C3 or factor B gain of function (or a resistant convertase) and its effect of excess complement activation.",
+   "seed_pmids": [
+    "17182750"
+   ],
+   "lean": {
+    "name": "st_gainOfFunctionC3ConvertaseActivity_alternativeComplementPathwayDysregulation",
+    "text": "gain-of-function c3 convertase activity raises alternative complement pathway dysregulation",
+    "claim": ".effect s_gainOfFunctionC3ConvertaseActivity .pos (.phenotype s_alternativeComplementPathwayDysregulation)"
+   },
+   "need": 1
+  },
+  {
+   "id": "dgkeLossAndProthromboticEndothelialSignaling__plateletAggregationAndMicrothrombusFormation",
+   "agent": "DGKE Loss and Prothrombotic Endothelial Signaling",
+   "effect": "raises",
+   "target": "Platelet Aggregation and Microthrombus Formation",
+   "meaning": "Loss of diacylglycerol kinase epsilon (DGKE) in endothelium and platelets leaves diacylglycerol/PKC signalling on, making a prothrombotic state with microthrombi (thrombotic microangiopathy). The quote must name DGKE loss and say it promotes thrombosis, a prothrombotic state, or microangiopathy.",
+   "seed_pmids": [
+    "23542698"
+   ],
+   "lean": {
+    "name": "st_dgkeLossAndProthromboticEndothelialSignaling_plateletAggregationAndMicrothrombusFormation",
+    "text": "ATP-dependent diacylglycerol kinase activity lowers platelet aggregation and microthrombus formation",
+    "claim": ".effect s_dgkeLossAndProthromboticEndothelialSignaling .neg (.process s_plateletAggregationAndMicrothrombusFormation)"
+   },
+   "need": 1
+  },
+  {
+   "id": "alternativeComplementPathwayDysregulation__macMediatedEndothelialActivation",
+   "agent": "Alternative Complement Pathway Dysregulation",
+   "effect": "raises",
+   "target": "MAC-Mediated Endothelial Activation",
+   "meaning": "Uncontrolled alternative complement activation forms C5b-9 (the membrane attack complex) on endothelial cells and injures or activates them. The quote must say complement activation (or C5 cleavage) leads to membrane attack complex deposition, endothelial damage or activation.",
+   "seed_pmids": [
+    "40436118"
+   ],
+   "lean": {
+    "name": "st_alternativeComplementPathwayDysregulation_macMediatedEndothelialActivation",
+    "text": "alternative complement pathway dysregulation raises mac-mediated endothelial activation",
+    "claim": ".effect s_alternativeComplementPathwayDysregulation .pos (.process s_macMediatedEndothelialActivation)"
+   },
+   "need": 1
+  },
+  {
+   "id": "macMediatedEndothelialActivation__plateletAggregationAndMicrothrombusFormation",
+   "agent": "MAC-Mediated Endothelial Activation",
+   "effect": "raises",
+   "target": "Platelet Aggregation and Microthrombus Formation",
+   "meaning": "Complement-injured or activated endothelium (C5b-9) becomes prothrombotic and causes platelet activation, aggregation and microthrombi. The quote must say endothelial damage or C5b-9 leads to platelet activation, aggregation or thrombus formation.",
+   "seed_pmids": [
+    "40436118"
+   ],
+   "lean": {
+    "name": "st_macMediatedEndothelialActivation_plateletAggregationAndMicrothrombusFormation",
+    "text": "mac-mediated endothelial activation raises platelet aggregation and microthrombus formation",
+    "claim": ".effect s_macMediatedEndothelialActivation .pos (.process s_plateletAggregationAndMicrothrombusFormation)"
+   },
+   "need": 1
+  },
+  {
+   "id": "plateletAggregationAndMicrothrombusFormation__renalMicrovascularThrombosis",
+   "agent": "Platelet Aggregation and Microthrombus Formation",
+   "effect": "raises",
+   "target": "Renal Microvascular Thrombosis",
+   "meaning": "Platelet aggregates and microthrombi occlude the glomerular capillaries and arterioles in aHUS. The quote must say platelet aggregation or microthrombi occur in or occlude renal (glomerular) microvessels.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_plateletAggregationAndMicrothrombusFormation_renalMicrovascularThrombosis",
+    "text": "platelet aggregation and microthrombus formation raises renal microvascular thrombosis",
+    "claim": ".effect s_plateletAggregationAndMicrothrombusFormation .pos (.process s_renalMicrovascularThrombosis)"
+   },
+   "need": 1
+  },
+  {
+   "id": "plateletAggregationAndMicrothrombusFormation__systemicTMAAndExtrarenalOrganInvolvement",
+   "agent": "Platelet Aggregation and Microthrombus Formation",
+   "effect": "raises",
+   "target": "Systemic TMA and Extrarenal Organ Involvement",
+   "meaning": "Microthrombi also form outside the kidney (brain, gut, heart) in aHUS, giving extrarenal thrombotic microangiopathy. The quote must say microvascular thrombosis or TMA involves organs other than the kidney.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_plateletAggregationAndMicrothrombusFormation_systemicTMAAndExtrarenalOrganInvolvement",
+    "text": "platelet aggregation and microthrombus formation raises systemic tma and extrarenal organ involvement",
+    "claim": ".effect s_plateletAggregationAndMicrothrombusFormation .pos (.process s_systemicTMAAndExtrarenalOrganInvolvement)"
+   },
+   "need": 1
+  },
+  {
+   "id": "plateletAggregationAndMicrothrombusFormation__thrombocytopenia",
+   "agent": "Platelet Aggregation and Microthrombus Formation",
+   "effect": "raises",
+   "target": "Thrombocytopenia",
+   "meaning": "Platelets consumed in microthrombi cause the thrombocytopenia of aHUS (consumptive thrombocytopenia). The quote must link platelet consumption, aggregation or microthrombi to the low platelet count; a list of features alone is not the link.",
+   "seed_pmids": [
+    "40436118"
+   ],
+   "lean": {
+    "name": "st_plateletAggregationAndMicrothrombusFormation_thrombocytopenia",
+    "text": "platelet aggregation and microthrombus formation raises thrombocytopenia",
+    "claim": ".effect s_plateletAggregationAndMicrothrombusFormation .pos (.phenotype p_thrombocytopenia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "systemicTMAAndExtrarenalOrganInvolvement__diarrhea",
+   "agent": "Systemic TMA and Extrarenal Organ Involvement",
+   "effect": "raises",
+   "target": "Diarrhea",
+   "meaning": "Thrombotic microangiopathy of the gut in aHUS causes diarrhoea (gastrointestinal involvement). The quote must say gastrointestinal TMA or complement-mediated gut injury causes diarrhoea in aHUS; a trigger by a diarrhoeal infection is the reverse and does not count.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_systemicTMAAndExtrarenalOrganInvolvement_diarrhea",
+    "text": "systemic tma and extrarenal organ involvement raises diarrhea",
+    "claim": ".effect s_systemicTMAAndExtrarenalOrganInvolvement .pos (.phenotype p_diarrhea)"
+   },
+   "need": 1
+  },
+  {
+   "id": "systemicTMAAndExtrarenalOrganInvolvement__seizures",
+   "agent": "Systemic TMA and Extrarenal Organ Involvement",
+   "effect": "raises",
+   "target": "Seizure",
+   "meaning": "Microangiopathy in the brain in aHUS causes seizures. The quote must say cerebral TMA or neurological involvement of aHUS presents with or causes seizures.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_systemicTMAAndExtrarenalOrganInvolvement_seizures",
+    "text": "systemic tma and extrarenal organ involvement raises seizure",
+    "claim": ".effect s_systemicTMAAndExtrarenalOrganInvolvement .pos (.phenotype p_seizures)"
+   },
+   "need": 1
+  },
+  {
+   "id": "systemicTMAAndExtrarenalOrganInvolvement__stroke",
+   "agent": "Systemic TMA and Extrarenal Organ Involvement",
+   "effect": "raises",
+   "target": "Stroke",
+   "meaning": "Microvascular thrombosis in the brain in aHUS causes stroke or cerebral infarction. The quote must say cerebral TMA or thrombosis in aHUS causes stroke or infarction.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_systemicTMAAndExtrarenalOrganInvolvement_stroke",
+    "text": "systemic tma and extrarenal organ involvement raises stroke",
+    "claim": ".effect s_systemicTMAAndExtrarenalOrganInvolvement .pos (.phenotype p_stroke)"
+   },
+   "need": 1
+  },
+  {
+   "id": "renalMicrovascularThrombosis__acuteKidneyInjury",
+   "agent": "Renal Microvascular Thrombosis",
+   "effect": "raises",
+   "target": "Acute kidney injury",
+   "meaning": "Microthrombi in glomeruli cause the acute kidney injury of aHUS. The quote must say renal thrombotic microangiopathy or glomerular thrombosis causes acute kidney injury or acute renal failure.",
+   "seed_pmids": [
+    "40436118"
+   ],
+   "lean": {
+    "name": "st_renalMicrovascularThrombosis_acuteKidneyInjury",
+    "text": "renal microvascular thrombosis raises acute kidney injury",
+    "claim": ".effect s_renalMicrovascularThrombosis .pos (.phenotype p_acuteKidneyInjury)"
+   },
+   "need": 1
+  },
+  {
+   "id": "renalMicrovascularThrombosis__endStageRenalDisease",
+   "agent": "Renal Microvascular Thrombosis",
+   "effect": "raises",
+   "target": "Stage 5 chronic kidney disease",
+   "meaning": "Repeated or ongoing renal thrombotic microangiopathy leads to end-stage renal disease in aHUS. The quote must say renal TMA or aHUS damage progresses to end-stage renal disease (ESRD, kidney failure needing dialysis).",
+   "seed_pmids": [
+    "20301541"
+   ],
+   "lean": {
+    "name": "st_renalMicrovascularThrombosis_endStageRenalDisease",
+    "text": "renal microvascular thrombosis raises stage 5 chronic kidney disease",
+    "claim": ".effect s_renalMicrovascularThrombosis .pos (.phenotype p_endStageRenalDisease)"
+   },
+   "need": 1
+  },
+  {
+   "id": "renalMicrovascularThrombosis__proteinuria",
+   "agent": "Renal Microvascular Thrombosis",
+   "effect": "raises",
+   "target": "Proteinuria",
+   "meaning": "Glomerular thrombotic microangiopathy damages the filtration barrier and causes proteinuria in aHUS. The quote must say renal TMA or glomerular injury of aHUS causes proteinuria.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_renalMicrovascularThrombosis_proteinuria",
+    "text": "renal microvascular thrombosis raises proteinuria",
+    "claim": ".effect s_renalMicrovascularThrombosis .pos (.phenotype p_proteinuria)"
+   },
+   "need": 1
+  },
+  {
+   "id": "renalMicrovascularThrombosis__hematuria",
+   "agent": "Renal Microvascular Thrombosis",
+   "effect": "raises",
+   "target": "Hematuria",
+   "meaning": "Glomerular thrombotic microangiopathy causes haematuria in aHUS. The quote must say renal TMA or glomerular injury of aHUS causes haematuria.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_renalMicrovascularThrombosis_hematuria",
+    "text": "renal microvascular thrombosis raises hematuria",
+    "claim": ".effect s_renalMicrovascularThrombosis .pos (.phenotype p_hematuria)"
+   },
+   "need": 1
+  },
+  {
+   "id": "renalMicrovascularThrombosis__hypertension",
+   "agent": "Renal Microvascular Thrombosis",
+   "effect": "raises",
+   "target": "Hypertension",
+   "meaning": "Renal thrombotic microangiopathy (ischaemia, renin release) causes hypertension in aHUS. The quote must say renal TMA or renal ischaemia in aHUS causes hypertension.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_renalMicrovascularThrombosis_hypertension",
+    "text": "renal microvascular thrombosis raises hypertension",
+    "claim": ".effect s_renalMicrovascularThrombosis .pos (.phenotype p_hypertension)"
+   },
+   "need": 1
+  },
+  {
+   "id": "renalMicrovascularThrombosis__microangiopathicHemolyticAnemia",
+   "agent": "Renal Microvascular Thrombosis",
+   "effect": "raises",
+   "target": "Microangiopathic hemolytic anemia",
+   "meaning": "Red cells sheared on microthrombi in small vessels give the microangiopathic haemolytic anaemia of aHUS. The quote must say mechanical fragmentation of red cells by microthrombi or damaged microvessels causes the haemolytic anaemia.",
+   "seed_pmids": [
+    "40436118"
+   ],
+   "lean": {
+    "name": "st_renalMicrovascularThrombosis_microangiopathicHemolyticAnemia",
+    "text": "renal microvascular thrombosis raises microangiopathic hemolytic anemia",
+    "claim": ".effect s_renalMicrovascularThrombosis .pos (.phenotype p_microangiopathicHemolyticAnemia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "renalMicrovascularThrombosis__schistocytosis",
+   "agent": "Renal Microvascular Thrombosis",
+   "effect": "raises",
+   "target": "Schistocytosis",
+   "meaning": "Red cells fragmented on microthrombi appear as schistocytes. The quote must say microthrombi or microvascular damage fragment red cells into schistocytes.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_renalMicrovascularThrombosis_schistocytosis",
+    "text": "renal microvascular thrombosis raises schistocytosis",
+    "claim": ".effect s_renalMicrovascularThrombosis .pos (.phenotype p_schistocytosis)"
+   },
+   "need": 1
+  },
+  {
+   "id": "renalMicrovascularThrombosis__reducedHaptoglobin",
+   "agent": "Renal Microvascular Thrombosis",
+   "effect": "raises",
+   "target": "Reduced haptoglobin level",
+   "meaning": "Haemolysis from microthrombi consumes haptoglobin, so it is low in aHUS. The quote must link the intravascular haemolysis of thrombotic microangiopathy to low haptoglobin.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_renalMicrovascularThrombosis_reducedHaptoglobin",
+    "text": "renal microvascular thrombosis raises reduced haptoglobin level",
+    "claim": ".effect s_renalMicrovascularThrombosis .pos (.phenotype p_reducedHaptoglobin)"
+   },
+   "need": 1
+  }
+ ]
+}

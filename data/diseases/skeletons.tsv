@@ -19,3 +19,6 @@ cystic_fibrosis	small	Cystic_Fibrosis.yaml	BioLean.Lib.Diseases.CysticFibrosis	2
 sotos_syndrome	small	Sotos_Syndrome.yaml	BioLean.Lib.Diseases.SotosSyndrome	13	3	6	4	0	54	0	1	0	29	12	17	0	0	28	2	4	yes
 smith_lemli_opitz_syndrome	small	Smith-Lemli-Opitz_syndrome.yaml	BioLean.Lib.Diseases.SmithLemliOpitzSyndrome	8	4	0	4	0	8	0	2	0	17	7	8	2	0	24	0	0	yes
 mowat_wilson_syndrome	small	Mowat-Wilson_syndrome.yaml	BioLean.Lib.Diseases.MowatWilsonSyndrome	5	2	3	0	0	10	0	1	1	10	4	6	0	0	1	9	0	yes
+atypical_hemolytic_uremic_syndrome	small	Atypical_Hemolytic_Uremic_Syndrome.yaml	BioLean.Lib.Diseases.AtypicalHemolyticUremicSyndrome	8	7	0	1	2	13	0	8	0	19	7	12	0	0	9	10	0	yes
+sickle_cell_disease	small	Sickle_Cell_Disease.yaml	BioLean.Lib.Diseases.SickleCellDisease	7	1	0	6	0	21	0	2	1	33	11	22	0	0	0	33	0	yes
+hemophilia_a	small	Hemophilia_A.yaml	BioLean.Lib.Diseases.HemophiliaA	6	2	0	4	0	18	0	1	0	19	4	15	0	0	10	9	0	yes

@@ -119,6 +119,17 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
 - **The Opus second-judge counts lose 16 independent rows.** Those rows hold Opus's own cached answer, so Haiku and
   Opus agree there by construction (256 of 269 now, 246 before).
 - **OCR A rows now have 3 draws too (G1.12i).** None is whole in any draw; in part 41 to 50, not at all 38 to 29.
+## 2026-12-12 (G3.12d: first small disease models, aHUS evidence)
+
+- **Atypical HUS, sickle cell disease and hemophilia A have models: their DisMech skeletons**, registered as RA's was.
+  In the model: aHUS symptoms 7 of 21, genes 7 of 7, steps 8 of 8; sickle cell 15 of 28, 1 of 1, 7 of 7; hemophilia A
+  11 of 24, 1 of 1, 6 of 6. No drug is in any skeleton. Sickle cell's 33 DisMech links cite no paper.
+- **aHUS, the nearest: symptoms 4 of 21 (19.0 percent), steps 1 of 8 (12.5), genes 0 of 7, treatment 0 of 1.** 10 of its
+  19 links hold a sound quote after the search (Opus extraction, Haiku check, Opus recheck turned down 1 of 15). The
+  chain from the complement steps breaks at "platelet aggregation raises renal microvascular thrombosis" (no quote
+  in 24 papers); with it, 5 of 8 steps would join.
+- Each aHUS link has `"need": 1`, so seeds settle it at 1 sound paper. `skeleton_chains.py` chains a
+  skeleton's stated links into derivations to its symptoms. `docs/g3-joins.md`, "G3.12d".
 
 ## 2026-12-12 (G3.12b: checklists for the 21 small diseases with an approved drug)
 

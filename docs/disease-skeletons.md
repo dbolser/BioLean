@@ -31,6 +31,11 @@ The 20: every large disease (all ten have a DisMech file; coronary artery diseas
 cancer use a subtype's file, as G3.1 recorded) and ten small ones, the first in `small.tsv` of each
 kind: four inborn errors of immunity, three A-level diseases, three single-gene diseases.
 
+G3.12d (2026-12-12) added three small diseases by name (`SMALL_ADDED`), the nearest of G3.12b's complete
+checklists: atypical hemolytic uremic syndrome (8 steps, 19 links, 12 to a symptom, 9 cited papers),
+sickle cell disease (7 steps, 33 links, 22 to a symptom, no cited paper) and hemophilia A (6 steps, 19
+links, 15 to a symptom, 10 cited papers). All 23 compile; the tables above are still G3.3's 20.
+
 ## What the numbers mean
 
 - **The compile rate measures the converter, not the biology.** The output is structured data, so

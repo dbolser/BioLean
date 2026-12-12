@@ -42,11 +42,10 @@ Each goal needs a measure that a script can compute. The measures below are prop
 |---|---|---|---|
 | G1 | Formalise 90 percent of A-level biology in Lean | share of AQA 7402 knowledge rows (`data/alevel/spec.tsv`) whose claims all compile and, read back in English, say the whole row. OCR A and 200 mark-scheme points are checks we do not tune to | 69.8 percent: 210 of 301 AQA knowledge rows said whole by their compiled claims read back in English; 50 in part, 10 not at all, 31 with no claim (`scripts/coverage/g1.py`, Haiku judge, each row the vote of 3 draws since G1.12f; the 6 rows whose draws split on whole take one Opus draw since G1.12h, `docs/g1-judge.md`). Every plain row of 3.2 to 3.8 is whole, and 40 of 41 of 3.1 (3.1.4.2-6, history of ideas, has no claim); 1,775 claims on 1,032 terms, 605 local, no claim has evidence yet. Of the 91 rows not whole, 90 are topic headings: 84 in 3.2 to 3.8 wait for required facts (G1.13b to h, Dan's call), 6 are 3.1's pinned rows (66 of 73 facts stated). Before G1.4: 0.3 percent |
 | G2 | Capture 90 percent of human immunology, with evidence, in a formal model | the lowest of five shares, each stated in Lean with a paper: immune cells (CL, 576), processes (GO, 662), genes (GO annotation, 1,364), reactions (Reactome, 1,917), inborn errors (IUIS, 559); lists in `data/immunology/` | 19.3 percent, set by cells: cells 111 of 576 (19.3; 92 without mouse evidence), processes 258 of 662 (39.0), genes 1,364 of 1,364 (by construction), reactions 1,894 of 1,917 (98.8; 505 in full), inborn errors 466 of 559 (83.4). PRs 29 to 35, 39, 43, 48, 49, 51, 52, 54, 55, 57, 66, 71, 72, 78, 83, 84, 86 and G2.16d |
-| G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 0 of 100 small. Parkinson's lowest share 15.3 percent (symptoms, 19 of 124; 15 before G3.13c, G3.13d joined none; ceiling 83 while the checklist keeps 41 non-Parkinson's signs of atypical subtypes); steps 15.8, treatments 62.1, genes 73.3 percent. Rheumatoid arthritis (second model, DisMech skeleton): lowest 9.7 percent (genes, 7 of 72); symptoms 10 of 45 (22.2) after G3.10d, treatments 30 of 55 (54.5); steps 4 of 16 (25.0). Small: 21 have checklists (13 complete, G3.12b), none a model yet |
+| G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 0 of 100 small. Parkinson's lowest share 15.3 percent (symptoms, 19 of 124; 15 before G3.13c, G3.13d joined none; ceiling 83 while the checklist keeps 41 non-Parkinson's signs of atypical subtypes); steps 15.8, treatments 62.1, genes 73.3 percent. Rheumatoid arthritis (second model, DisMech skeleton): lowest 9.7 percent (genes, 7 of 72); symptoms 10 of 45 (22.2) after G3.10d, treatments 30 of 55 (54.5); steps 4 of 16 (25.0). Small: 21 have checklists (13 complete, G3.12b); 3 have a model (G3.12d). Atypical HUS lowest 0 percent (genes 0 of 7, treatment 0 of 1); symptoms 4 of 21 (19.0), steps 1 of 8 (12.5). Sickle cell and hemophilia A: skeleton only, all 0 |
 
 ## In progress
 
-- G3.12d first small disease models (aHUS, sickle cell, hemophilia A): Opus, delegated thread, 2026-12-12 20:07 UTC. PR 93 open; sent back 21:55 to rebase and triage 5 CodeRabbit findings.
 - G3.10c sign RA's 12 DisMech links and search their quotes: Opus, delegated thread, 2026-12-12 21:21 UTC; stopped 21:36 on the Claude 5-hour limit, resumed 21:55.
 
 ## Ready
@@ -233,13 +232,25 @@ Days 6 to 10:
   serotonergic route (DisMech's raphe table); (3) stooped posture, glabellar reflex. Do not search the narrow signs
   again until Dan rules on the is_a question (Blocked): papers name the syndrome or the mechanism, not HPO's term.
   Hyposmia, hypometric saccades and neurogenic bladder are one paper short (`docs/g3-joins.md`, "G3.13d").
-- **G3.12d First small disease models: atypical HUS, sickle cell, hemophilia A** (code then bulk, small; from G3.12b).
-  The nearest of the 21 small diseases with checklists (`docs/g3-joins.md`, "G3.12b"): complete sets of 37, 43 and 50
-  items, DisMech edges from steps to 12 of 13, 21 of 21 and 14 of 18 of their own phenotypes, and a candidate drug
-  join for every aHUS and hemophilia A drug. Build each skeleton (`dismech_skeleton.py`, G3.3; add the three to
-  `skeletons.tsv`) and register it in `lean_models.json` as G3.10 did for RA, then run `g3.py` for the "in the model"
-  counts. Next: sign the links and search one sound quote each (the G3.7 recipe, 1-quote bar). Then phenylketonuria
-  and cerebrotendinous xanthomatosis. Cholera, malaria and cystic fibrosis already have skeletons, not registered.
+- **G3.12e aHUS: the broken link and the other checklists** (bulk, small; from G3.12d). "Platelet aggregation raises
+  renal microvascular thrombosis" has no sound quote in 24 papers; it alone keeps steps 2, 4, 5 and 6 off the chain.
+  Search it again with a looser meaning (renal thrombotic microangiopathy as the target), then thrombocytopenia,
+  proteinuria and haematuria. Add one derivation per root to `skeleton_chains.py` so DGKE and loss of regulation
+  also join. Genes (7, all in the skeleton) and eculizumab need G3.8's join links (`<slug>_join_links.json`;
+  eculizumab's candidate step is in `chembl_target_steps.tsv`). `docs/g3-joins.md`, "G3.12d".
+- **G3.12f Sign and search hemophilia A, then sickle cell disease** (bulk; from G3.12d). Same recipe as aHUS:
+  a links file from the skeleton (see `data/evidence/atypical_hemolytic_uremic_syndrome_links.json`; the one-off
+  generator is not committed, write `meaning` by hand), `"need": 1` on each link, `link_evidence.py run` with DisMech's PMIDs as
+  `seed_pmids` (hemophilia A cites 10; sickle cell none, so a plain search), Opus extracts, Haiku checks, Opus
+  rechecks, then `skeleton_chains.py`. Then phenylketonuria and cerebrotendinous xanthomatosis need skeletons
+  (`SMALL_ADDED`). Cholera, malaria and cystic fibrosis already have skeletons, not registered.
+- **G3.12g Steps that share an entity, and loss or gain steps** (code, small; from the G3.12d review). A skeleton
+  step is its one GO term, so aHUS's renal and extrarenal thrombosis steps are the same Lean entity (GO:0007596,
+  blood coagulation; also 2 in multiple sclerosis and 2 in Netherton syndrome, `shared_ids`). Claims then cannot tell
+  them apart, and Lean could derive across them; `skeleton_chains.py` chains by statement name, so no current
+  derivation does. Give a shared-id step a local id (or its own context) in `dismech_skeleton.py`. Weigh too whether
+  a step whose term carries INCREASED or DECREASED (C3 gain of function, DGKE loss) needs its own entity, not the
+  normal process (`docs/disease-skeletons.md`, "What the numbers mean").
 - **G3.12c Joins G3.12 cannot make** (code, small; from G3.12). (1) Pathogen targets: 14 of 16 TB drugs, and the
   HIV, malaria and influenza drugs, act on non-human proteins, and no step is a pathogen process. Map the target's
   organism process (UniProt GO of the bacterial protein) to a pathogen step. (2) MAO-B inhibitors: MAOB works in dopamine
@@ -489,6 +500,13 @@ Any time:
 
 ## Done (last 7 days)
 
+- 2026-12-12 pull request 93 (G3.12d, Opus 5.5): **first small disease models.** Atypical HUS, sickle cell disease
+  and hemophilia A are DisMech skeletons registered as RA's was (`SMALL_ADDED` in `dismech_skeleton.py`; 23 skeletons
+  compile). In the model: aHUS symptoms 7 of 21, genes 7 of 7, treatment 0 of 1, steps 8 of 8; sickle cell 15 of 28,
+  1 of 1, 0 of 7, 7 of 7; hemophilia A 11 of 24, 1 of 1, 0 of 19, 6 of 6. **aHUS evidence: symptoms 0 to 4 of 21,
+  steps 0 to 1 of 8**; 10 of 19 links hold a sound quote (14 quotes; Opus extraction, Haiku check, Opus recheck turned
+  down 1 of 15; seeds settled 2). New: `skeleton_chains.py`; each link has `"need": 1`. The Opus subagent refused
+  (safety classifier) a 19-call batch once; batches of 4 went through.
 - 2026-12-12 pull request 95 (G2.16d, Opus 5.5): reviews state the lineage primary papers assume. **Cells share 106
   to 111 of 576 (19.3 percent; 89 to 92 without mouse evidence); G2 moves with it.** `link_evidence.py` links files
   take a `query_filter` (here `PUB_TYPE:review`); 24 is_a statements, 1,058 reviews read, Haiku 38 sound of 240, Opus
