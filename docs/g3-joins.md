@@ -788,3 +788,86 @@ about "renal failure", not acute kidney injury; `rejected.tsv`). All model calls
   haptoglobin.
 - `scripts/diseases/skeleton_chains.py` (new) writes one derivation per stated link to a symptom, chained back through
   stated links to the first stated step; any small disease's skeleton can reuse it.
+
+## G3.10c: rheumatoid arthritis, the DisMech step-to-step links
+
+**Step out (rule 4).** DisMech cites 5 quotes on 4 of its 12 RA links (`data/evidence/rheumatoid_arthritis/dismech/`).
+Through the checker first: 1 sound (PMID 27974664, leukotoxin A induces a NET-like release of hypercitrullinated
+cargo); 3 are a list of RA features, an association or a "may trigger"; the 1 refuting snippet is not word for word in
+its paper. The 2 cited papers were also read as seeds before any search.
+
+**The links** (`data/evidence/rheumatoid_arthritis_step_links.json`): every DisMech link reads "agent raises target";
+none is a brake. Each `meaning` says what the quote must name, so the checker turns down lists and drug effects.
+
+**Search (2026-12-12).** Pending route, subagents only: Opus queries and extraction (batches of 2 calls, 24 papers a
+link), Haiku checker, Opus recheck of every quote Haiku marked sound
+(`data/evidence/rheumatoid_arthritis/steps-opus/`). 116 quotes, all found word for word; Haiku marked 51 sound, Opus
+kept 39. This agent (Opus 5.5) read the rest and rejected 3 more, and Codex's review of PR 96 a fourth (`steps/rejected.tsv`, 14 papers in all). 28 kept
+quotes in Lean, one per paper per link (`BioLean/Lib/Diseases/RheumatoidArthritis/StepStatements.lean`).
+
+| link (agent raises target) | papers kept |
+|---|---|
+| hypoxic microenvironment raises glycolytic reprogramming | 4 |
+| glycolytic reprogramming raises cytokine production | 2 |
+| glycolytic reprogramming raises lactate signalling | 2 |
+| lactate signalling raises synovial hyperplasia | 3 |
+| lactate signalling raises cartilage and bone destruction | 2 |
+| synovial hyperplasia raises cartilage and bone destruction | 2 |
+| synovial cellular heterogeneity raises cartilage and bone destruction | 4 |
+| mucosal dysbiosis raises neutrophil hypercitrullination | 2 |
+| neutrophil hypercitrullination raises NET formation | 5 |
+| neutrophil hypercitrullination raises B cell responses | 2 |
+| cytokine production raises central sensitization | 0 (all 3 papers rejected: glial, not joint, cytokines) |
+| epigenetic T cell dysregulation raises the autoimmune response | 0 (4 quotes, none sound) |
+
+**Chains.** A step counts only on a derivation that ends at a symptom. `scripts/diseases/render_step_chains.py`
+writes one derivation per path of stated links (each suffix too, since `g3.py` needs every link on it at the bar)
+into `Chains.lean`: step links chained onto the symptom joins (G3.10b), with a gene join in front where one exists.
+41 step chains and 15 gene chains compile (rendered after G3.10d merged, so on its 16 symptom statements).
+
+| | before (main after G3.10d) | after |
+|---|---|---|
+| steps on a derivation to a symptom | 4 of 16 | **9 of 16 (56.2 percent)** |
+| symptoms, genes, treatments | 10 of 45, 7 of 72, 30 of 55 | unchanged |
+| rheumatoid arthritis's lowest share | 9.7 percent (genes) | 9.7 percent |
+
+Against the numbers when the task was set (before G3.10d): symptoms 3 of 45, genes 7 of 72, treatments 30 of 55,
+steps 3 of 16; G3.10c alone, on G3.10b's symptoms, gave steps 7 of 16.
+
+- **New steps (5):** 3 hypoxic microenvironment and 4 glycolytic reprogramming (to anemia, arthritis, fever, joint stiffness and weight loss, via
+  cytokines), 5 lactate signalling (to osteolysis, via synovial hyperplasia), 12 mucosal dysbiosis and 13 neutrophil
+  hypercitrullination (to ACPA via NETs, to rheumatoid factor, vasculitis and low neutrophil count via B cells).
+- **Gene chains.** 2 genes reach a symptom at the bar, but directly, with no step link: PADI4 (NETs to ACPA) and IRF4
+  (B cells to rheumatoid factor, vasculitis, low neutrophil count). The only gene chain through a step link is PADI2 (mucosa, hypercitrullination, NETs
+  or B cells), and PADI2's own join is one paper short. So **0 gene links chain through a step link at the bar**.
+- **Why the destruction links do not count yet.** Cartilage and bone destruction and cellular heterogeneity (steps 7,
+  15) lead only to destruction's symptoms (abnormal joint morphology, limited mobility), neither joined (G3.10f). They
+  join free when one is: rerender `Chains.lean` then.
+- **Opus's rejections (10 papers):** glycolysis-to-lactylation quotes from bone marrow cells, gastric cancer and
+  Sjogren's glands, and a definition of lactylation; "may promote" and drug-only effects for lactate and bone; leukotoxin
+  quotes that never name the periodontal infection as the source; and a list for hypercitrullination and ACPA. This
+  agent added: 2 central pain quotes about cytokines made by glia in the brain, not the joint's cytokines, and 1 hedged
+  "would activate" quote. Codex's review of PR 96 turned down the third central pain quote by the same rule (IL-6
+  stimulating glial mediators in the central nervous system), so that link has no statement.
+- **Cautions.** 24 of the 28 kept quotes are from reviews and 22 are dated 2026. Some are about related tissue, not
+  RA synovium: osteoarthritis cartilage (lactate, PMID 42246181), macrophages in general (lactylation, 31645732). Two
+  mucosa quotes name the bacterium (A. actinomycetemcomitans), not dysbiosis in general. No person has checked the marks.
+
+Rerun (cached, so free):
+
+    uv run python scripts/evidence/link_evidence.py check --links data/evidence/rheumatoid_arthritis_step_links.json \
+        --quotes data/evidence/rheumatoid_arthritis/dismech/quotes.tsv --out data/evidence/rheumatoid_arthritis/dismech
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/rheumatoid_arthritis_step_links.json \
+        --out data/evidence/rheumatoid_arthritis/steps --searcher-model opus --checker-model haiku --max-papers 24 \
+        --rejected data/evidence/rheumatoid_arthritis/steps/rejected.tsv --pending FILE \
+        --lean BioLean/Lib/Diseases/RheumatoidArthritis/StepStatements.lean
+    uv run python scripts/evidence/link_evidence.py check --links data/evidence/rheumatoid_arthritis_step_links.json \
+        --quotes data/evidence/rheumatoid_arthritis/steps-opus/quotes.tsv --out data/evidence/rheumatoid_arthritis/steps-opus \
+        --checker-model opus
+    uv run python scripts/diseases/render_step_chains.py \
+        --steps data/evidence/rheumatoid_arthritis_step_links.json BioLean/Lib/Diseases/RheumatoidArthritis/StepStatements.lean \
+        --symptoms data/evidence/rheumatoid_arthritis_symptom_links.json BioLean/Lib/Diseases/RheumatoidArthritis/SymptomStatements.lean \
+        --joins data/evidence/rheumatoid_arthritis_join_links.json BioLean/Lib/Diseases/RheumatoidArthritis/JoinStatements.lean \
+        --out BioLean/Lib/Diseases/RheumatoidArthritis/Chains.lean
+    scripts/dev/lake.sh build BioLean.Lib.Diseases.RheumatoidArthritis.Chains
+    uv run python scripts/coverage/g3.py --disease rheumatoid_arthritis
