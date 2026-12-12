@@ -50,7 +50,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - **G2.17b Functions from the CL definitions' own text** (Opus, delegated, 2026-12-12 09:0x UTC).
 - **G1.9b AQA section 3.3 plain rows** (Opus, delegated, 2026-12-12 08:53 UTC). Claims written and built (5 plain
   rows); stalled since 08:59 on the expired `claude` CLI login, which the selector and judge need (see Blocked).
-- **G3.14 SIGNOR's Parkinson's pathway against the 56 links** (Sol, delegated, 2026-12-12 09:5x UTC).
 - **G2.13 UniProt function notes as steps** (Opus, delegated, 2026-12-12 09:5x UTC).
 
 ## Ready
@@ -185,10 +184,6 @@ Days 6 to 10:
   <slug>`; Parkinson's: a target for 27 of 29 drugs, 17 PubMed ids, mostly labels) and used it to pick each drug's
   step by hand from its class. Left to do: run it for all 110 diseases and link each target gene to its model step
   via GO or Reactome; count how many treatment rows it closes.
-- **G3.14 SIGNOR's Parkinson's pathway against the 56 links** (code, small; coordinator rule 4 check, 2026-12-12
-  09:xx UTC; do before G3.7). SIGNOR curates a Parkinson's disease pathway as causal edges (up or down regulates),
-  each with a PubMed id. Map its entities to the model's steps and count how many of the 56 unsigned links it states
-  with a paper; those skip the Europe PMC search and need only the quote check.
 - **G1.5 Hard-topic probe** (deep; after G1.2). 40 rows from genetics, populations, ecosystems.
 - **G1.6 OCR A as the untuned check** (bulk; after G1.4).
 - **C6 More ontologies on existing kinds; local-term table and lint** (code; G3.3 merged, ready). Start
@@ -346,6 +341,8 @@ Any time:
 
 ## Done (last 7 days)
 
+- 2026-12-12 pull request 50 (G3.14, Sol): 35 PMID-cited SIGNOR-PD records matched **0 of 59** pending
+  links (0 of 58 in the older skeleton). G3.7 remains Ready for the full search. See `docs/g3-joins.md`.
 - 2026-12-12 pull request 49 (G2.9g, Opus 5.5): the 66 inborn errors with no disease, by rule only. **Share 379 to
   381 of 559 (68.2 percent).** 3 of the 66 gain a disease with an immune symptom (CLCN7, PSMB10 twice), 1 with a step.
   New rule: the IUIS subtable's own HPO term picks among a gene's diseases (agrees with 12 of 14 earlier picks; RAC2
