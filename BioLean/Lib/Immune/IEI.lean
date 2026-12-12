@@ -16,12 +16,14 @@ Steps reuse the GO immune statements of task G2.3 by name (`GO.gene_...`); a gen
 experimental GO process statements (`GO.other_...`, task G2.9b); a gene with neither, the cited text of its UniProt
 Function note (`GO.uniprot_...`, task G2.13); a protein with none of these, the reactions Reactome curates it in
 (`GO.reactome_...`, task G2.13b). Symptoms are the HPO statements of the matched OMIM
-disease; a row with none takes Orphanet's own annotations of its Orphanet disorders (task G2.9d).
+disease; a row with none takes Orphanet's own annotations of its Orphanet disorders (task G2.9d), and a row with
+neither the HPO terms its OMIM disease's GeneReviews chapter states (task G2.9j).
 Cell counts link entries from the IUIS workbook to the existing CL types (task G2.9e).
 
-G2 inborn-errors share: 420 of 559 rows have a broken step and an immune symptom, each with a paper.
+G2 inborn-errors share: 429 of 559 rows have a broken step and an immune symptom, each with a paper.
 Beside it: 531 rows with a step (262 from immune GO processes, 223 from the gene's other
-GO processes, 34 from UniProt, 12 from Reactome), 429 with a symptom (411 from HPO, 18 from Orphanet). -/
+GO processes, 34 from UniProt, 12 from Reactome), 438 with a symptom (411 from HPO, 18 from Orphanet,
+9 from GeneReviews). -/
 
 namespace BioLean.Immune.IEI
 open BioLean
@@ -971,7 +973,7 @@ def row093 : Row :=
   { id := "CFH / Factor H deficiency / T8", gene := some NCBIGene_3075, diseases := [OMIM_609814],
     cause := [causes NCBIGene_3075 OMIM_609814 [iuis "name"]],
     steps := GO.gene_UniProtKB_P08603.statements,
-    symptoms := [],
+    symptoms := symptoms_OMIM_609814,
     cellCounts := [
       cellCount CL.CL_0000084 "T cell count" "Normal",
       cellCount CL.CL_0000236 "B cell count" "Normal",
@@ -1152,7 +1154,7 @@ def row111 : Row :=
   { id := "CTC1 / Coats plus syndrome due to CTC1 deficiency / T9", gene := some NCBIGene_80169, diseases := [OMIM_612199],
     cause := [causes NCBIGene_80169 OMIM_612199 [iuis "gene"]],
     steps := GO.other_UniProtKB_Q2NKJ3.statements,
-    symptoms := [],
+    symptoms := symptoms_OMIM_612199,
     cellCounts := [
       cellCount CL.CL_0000084 "T cell count" "Normal",
       cellCount CL.CL_0000236 "B cell count" "Normal"] }
@@ -1328,7 +1330,7 @@ def row128 : Row :=
   { id := "DKC1 / DKCX1 / T9", gene := some NCBIGene_1736, diseases := [OMIM_305000],
     cause := [causes NCBIGene_1736 OMIM_305000 [iuis "omim"]],
     steps := GO.other_UniProtKB_O60832.statements,
-    symptoms := [],
+    symptoms := symptoms_OMIM_305000,
     cellCounts := [
       cellCount CL.CL_0000084 "T cell count" "normal to low",
       cellCount CL.CL_0000236 "B cell count" "Normal to low"] }
@@ -1542,7 +1544,7 @@ def row150 : Row :=
   { id := "FANCA / Fanconi Anemia Type A / T9", gene := some NCBIGene_2175, diseases := [OMIM_227650],
     cause := [causes NCBIGene_2175 OMIM_227650 [iuis "omim"]],
     steps := GO.reactome_UniProtKB_O15360.statements,
-    symptoms := [],
+    symptoms := symptoms_OMIM_227650,
     cellCounts := [
       cellCount CL.CL_0000084 "T cell count" "normal to low",
       cellCount CL.CL_0000236 "B cell count" "Normal to low",
@@ -1586,7 +1588,7 @@ def row154 : Row :=
   { id := "FANCE / Fanconi Anemia Type E / T9", gene := some NCBIGene_2178, diseases := [OMIM_600901],
     cause := [causes NCBIGene_2178 OMIM_600901 [iuis "omim"]],
     steps := GO.uniprot_UniProtKB_Q9HB96.statements,
-    symptoms := [],
+    symptoms := symptoms_OMIM_600901,
     cellCounts := [
       cellCount CL.CL_0000084 "T cell count" "normal to low",
       cellCount CL.CL_0000236 "B cell count" "Normal to low",
@@ -3820,7 +3822,7 @@ def row377 : Row :=
   { id := "PTEN / PTEN Deficiency (LOF) / T3.2", gene := some NCBIGene_5728, diseases := [OMIM_158350],
     cause := [causes NCBIGene_5728 OMIM_158350 [iuis "model"]],
     steps := GO.other_UniProtKB_P60484.statements,
-    symptoms := [],
+    symptoms := symptoms_OMIM_158350,
     cellCounts := [] }
 
 /-- PTPRC / CD45 deficiency / T1.1 -/
@@ -4215,7 +4217,7 @@ def row417 : Row :=
   { id := "RTEL1 / DKCA4 / T9", gene := some NCBIGene_51750, diseases := [OMIM_615190],
     cause := [causes NCBIGene_51750 OMIM_615190 [iuis "omim"]],
     steps := GO.other_UniProtKB_Q9NZ71.statements,
-    symptoms := [],
+    symptoms := symptoms_OMIM_615190,
     cellCounts := [
       cellCount CL.CL_0000084 "T cell count" "normal to low",
       cellCount CL.CL_0000236 "B cell count" "Normal to low"] }
@@ -4225,7 +4227,7 @@ def row418 : Row :=
   { id := "RTEL1 / DKCB5 / T9", gene := some NCBIGene_51750, diseases := [OMIM_615190],
     cause := [causes NCBIGene_51750 OMIM_615190 [iuis "omim"]],
     steps := GO.other_UniProtKB_Q9NZ71.statements,
-    symptoms := [],
+    symptoms := symptoms_OMIM_615190,
     cellCounts := [
       cellCount CL.CL_0000084 "T cell count" "normal to low",
       cellCount CL.CL_0000236 "B cell count" "low"] }
@@ -4275,7 +4277,7 @@ def row423 : Row :=
   { id := "SBDS / Shwachman-Diamond Syndrome due to SBSD deficiency / T5.1", gene := some NCBIGene_51119, diseases := [OMIM_260400],
     cause := [causes NCBIGene_51119 OMIM_260400 [iuis "gene"]],
     steps := GO.gene_UniProtKB_Q9Y3A5.statements,
-    symptoms := [],
+    symptoms := symptoms_OMIM_260400,
     cellCounts := [
       cellCount CL.CL_0000775 "Neutrophil count" "Low"] }
 
@@ -6173,8 +6175,8 @@ def rows : List Row := [
 /-! The counts the script printed, checked by the kernel. -/
 theorem rows_length : rows.length = 559 := by decide +kernel
 theorem with_steps : (rows.filter (hasPaper ·.steps)).length = 531 := by decide +kernel
-theorem with_symptoms : (rows.filter (hasPaper ·.symptoms)).length = 429 := by decide +kernel
-theorem with_paper : (rows.filter Row.withPaper).length = 420 := by decide +kernel
+theorem with_symptoms : (rows.filter (hasPaper ·.symptoms)).length = 438 := by decide +kernel
+theorem with_paper : (rows.filter Row.withPaper).length = 429 := by decide +kernel
 theorem with_cell_counts : (rows.filter (! ·.cellCounts.isEmpty)).length = 461 := by decide +kernel
 theorem cell_count_entries : (rows.flatMap Row.cellCounts).length = 1110 := by decide +kernel
 

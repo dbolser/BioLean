@@ -2,6 +2,23 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-12 (G2.9j: GeneReviews as the paper for OMIM-only symptoms)
+
+- **Inborn-errors share 420 to 429 of 559 (75.1 to 76.7 percent).** 9 rows gain a symptom with a paper (all had a
+  step): FANCA, FANCE, DKC1, two RTEL1 rows, CTC1 (Coats plus), SBDS, PTEN, CFH. Rows with a symptom: 429 to 438.
+- **Rule 4 paid, but only for a quarter.** Of G2.9f's 55 rows (an OMIM disease, no symptom with a paper; 53 when
+  G2.9d counted), NCBI maps the OMIM disease of 14 to a GeneReviews chapter, 13 diseases in 6 chapters (Fanconi
+  anemia, telomere biology disorders, Shwachman-Diamond, PTEN hamartoma, C3 glomerulopathy, Aicardi-Goutieres).
+  Complement, interferon-gamma receptor, MHC and most combined immunodeficiencies have no chapter.
+- **Checked quotes, not the mapping alone.** Haiku read each chapter's clinical sections against 48 candidate terms
+  and found quotes for 17; Opus kept 12. Rejected: a neutrophil grading-table row, "MDS or AML" as leukemia,
+  "persistent or intermittent" as persistent neutropenia. Aicardi-Goutieres 2 (RNASEH2B) states neither candidate.
+- **A chapter's statement covers its rarest subtypes by default.** All 12 rest on the chapter's whole disorder ("FA",
+  "DC/TBD"); for FANCE (1 percent of FA) or Coats plus that is the authors' generalisation, not a subtype report. A
+  first Haiku pass (before the per-gene sections were added) also passed FA-wide quotes for BRCA1 and XRCC2 subtypes,
+  which have few reported patients; the second did not.
+- **GeneReviews dates.** PubMed gives every chapter 1993 (the book's start); the evidence year is the chapter's last
+  update (2016 to 2026). NCBI's FTP files are not versioned: pins fail when NCBI updates them.
 ## 2026-12-12 (G1.9d, AQA section 3.5 plain rows)
 
 - **G1 37.2 to 44.2 percent (112 to 133 of 301 AQA knowledge rows).** All 21 plain rows of section 3.5 (energy
@@ -17,6 +34,7 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
 - **Two faults in the subagent route:** Opus answered 6 fact-listing calls with verdicts (`fill` refused them), and a
   Haiku selector answer named out-of-range claims, which `fill` accepted and the selector then failed on until the cache
   file was deleted. `docs/g1-judge.md`, "Section 3.5, plain rows".
+||||||| parent of 88e505a (G2.9j: GeneReviews symptoms in the inborn-errors import (share 420 to 429 of 559))
 
 ## 2026-12-12 (G1.9b, AQA section 3.3 plain rows)
 

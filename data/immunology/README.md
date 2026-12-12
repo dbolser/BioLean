@@ -217,6 +217,21 @@ regenerates offline. Sources, all pinned by sha256 in the script:
   per disorder, not per term, so every paper is attached to every term (evidence `ORPHA`, ECO:0000304), as G2.12
   attaches a CL definition's papers; whether each paper says each term is G2.7's question. `iei_stated.tsv`
   `symptom_source` marks the rows (hpo, orphanet).
+- **Symptom, second fallback (task G2.9j):** a row with neither takes the immune HPO terms a GeneReviews chapter states
+  of its OMIM disease. G2.9f's rows (an OMIM disease, no symptom with a paper) are 55; NCBI's map from OMIM to
+  GeneReviews (`NBKid_shortname_OMIM.txt`, pinned) gives a chapter for 14 of them (13 diseases, 6 chapters); 6 more
+  have a chapter only for their gene, on another disorder (not checked). Candidates are the disease's immune HPO
+  annotations left out above (IEA, OMIM-only) and the IUIS row's own HPO terms below the immune root: 48 pairs.
+  `scripts/immunology/genereviews.py` gives Haiku the chapter's summary, Clinical Description and phenotype
+  correlation sections (NCBI's GeneReviews text archive, `gene_NBK1116.tar.gz`, pinned) and asks, term by term,
+  whether the text states it of this disease, with a quote that must be in one paragraph word for word; Opus rechecks
+  every found quote strictly. Through subagents (C13's route; no `claude -p`). 12 accepted on 8 diseases, 9 rows; Opus
+  rejected 5 of 17 (a grading-table row offered as neutropenia, "MDS or AML" as leukemia, "persistent or intermittent"
+  as persistent neutropenia). Evidence `GR`: the chapter's PubMed id, ECO:0000304, its last update as the year (PubMed
+  dates every chapter 1993), the quote in the note. All 12 rest on statements about the chapter's whole disorder (Fanconi
+  anemia, dyskeratosis congenita and telomere biology disorders, PTEN hamartoma tumour syndrome, C3 glomerulopathy,
+  Shwachman-Diamond syndrome), which the chapters make for every genetic type they cover. Pinned in
+  `iei_genereviews.tsv` (one row per disease and term: verdict, scope, quote, both checkers' reasons).
 - **Step:** reused, not redefined: the row's `steps` are `BioLean.Immune.GO.gene_UniProtKB_...statements`, the gene's
   experimental GO immune annotations from task G2.3 (262 rows). A gene with none takes its other experimental GO
   process annotations (task G2.9b, 223 rows, 2 of them RNA genes since G2.13b): the same GAF and filter without the
@@ -253,11 +268,11 @@ regenerates offline. Sources, all pinned by sha256 in the script:
   link only. IL1R1 CRMO3 and recessive STING1 SAVI gain links. The ambiguous ZAP70 hypomorphic GOF row gains
   OMIM:617006 and five HPO phenotypes from the case report (PMID 26783323).
 
-**Inborn-errors share: 420 of 559 (75.1 percent)** have a step and an immune symptom, each with a paper (checked by
+**Inborn-errors share: 429 of 559 (76.7 percent)** have a step and an immune symptom, each with a paper (checked by
 the kernel, `IEI.with_paper`). Beside it: 531 rows with a step (28 without: 11 whose gene has none of the step
 sources above, 2 unresolved symbols, 15 with no single gene);
-429 with a symptom (411 from HPO, 18 from Orphanet), 130 without. The symptom layer still caps the share.
-Before G2.13c: 419 (G2.13b), 409 (G2.13), 381 (G2.9g), 379 (G2.9d), 344 (G2.9c), 314 (G2.9b), 176 (G2.9).
+438 with a symptom (411 from HPO, 18 from Orphanet, 9 from GeneReviews), 121 without. The symptom layer still caps
+the share. Before G2.9j: 420 (G2.13c), 419 (G2.13b), 409 (G2.13), 381 (G2.9g), 379 (G2.9d), 344 (G2.9c), 314 (G2.9b), 176 (G2.9).
 
 ## A sixth list: signals between cells
 
