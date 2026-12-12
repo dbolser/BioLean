@@ -142,3 +142,27 @@ def test_g29c_orphanet_and_model_picks():
 def tsv_comments(name):
     with open(DATA / name, newline='', encoding='utf-8') as f:
         return list(csv.DictReader((line for line in f if not line.startswith('#')), delimiter='\t'))
+
+
+def test_g29g_subtable_and_name_modes_rules():
+    """G2.9g: of several candidates, the one with the IUIS subtable's own HPO term (or a term under it) is picked; else,
+    for a merged AD|AR row, one best-named candidate per inheritance."""
+    sys.path.insert(0, str(SCRIPT.parent))
+    import import_iei
+    below = lambda t: {t, t + '.child'}
+    names = {'OMIM:1': 'Osteopetrosis 2', 'OMIM:2': 'Osteopetrosis 4', 'OMIM:3': 'Hypopigmentation'}
+    inherit = {'OMIM:1': {'AD'}, 'OMIM:2': {'AR'}, 'OMIM:3': {'AD'}}
+    genes = {'G': set(names)}
+    row = dict(omim='', inheritance='AD|AR', disease='G deficiency associated osteopetrosis', hpo='HP:0002715')
+    args = (genes, {}, names, inherit, set(), {})
+    assert import_iei.match(row, 'G', *args, below) == ('modes', ['OMIM:1', 'OMIM:2'])
+    row = {**row, 'hpo': 'HP:0002715|HP:X', 'disease': 'G deficiency'}
+    phen = {'OMIM:3': {'HP:X.child'}}
+    assert import_iei.match(row, 'G', genes, {}, names, inherit, set(), phen, below) == ('subtable', ['OMIM:3'])
+
+
+def test_g29g_mondo_rows_are_immune_genes_hpo_does_not_link():
+    """G2.9g: MONDO's gene links match only rows whose gene HPO's genes_to_disease links to no OMIM disease."""
+    mondo = [s for s in tsv('iei_stated.tsv') if s['match'] == 'mondo']
+    assert {s['hgnc_symbol'] for s in mondo} == {'PSMB10'}
+    assert all(s['symptoms'] != '0' for s in mondo)
