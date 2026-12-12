@@ -702,6 +702,30 @@ def test_cell_run_searches_with_cell_prompts_when_seeds_fall_short(tmp_path: pat
     assert le.QUERY_SYSTEM not in systems and le.EXTRACT_SYSTEM not in systems
 
 
+def test_query_filter_limits_every_search_and_the_prompt_says_so(tmp_path: pathlib.Path) -> None:
+    """G2.16d: a file-level `query_filter` (reviews only) is ANDed to each query the searcher writes."""
+    p = tmp_path / "cells.json"
+    link = {"id": "CL_0000775-isa", "kind": "cell", "agent": "neutrophil", "effect": "is_a", "targets": ["granulocyte"],
+            "need": 1, "cell": "CL:0000775"}  # fmt: skip
+    p.write_text(json.dumps({"context": "immune cell types", "query_filter": "PUB_TYPE:review", "links": [link]}))
+    [k], _ = le.load_links(p)
+    assert k.query_filter == "PUB_TYPE:review" and "AND PUB_TYPE:review" in le.query_prompt(k, 4)
+    web, prompts = FakeWeb(), []
+
+    def searcher(system: str, prompt: str) -> dict:
+        prompts.append(prompt)
+        return {"queries": [{"query": "neutrophil granulocyte", "angle": "for"}]} if system == le.CELL_QUERY_SYSTEM \
+            else {"quotes": []}
+
+    le.cmd_run(args(tmp_path, p, lean=None), FakeModel("s", searcher), cell_checker(),
+               le.EuropePMC(le.Cache(tmp_path / "cache"), web))  # fmt: skip
+    queries = [urllib.parse.parse_qs(urllib.parse.urlparse(u).query)["query"][0] for u in web.calls if "/search?" in u]
+    searched = [q for q in queries if "EXT_ID" not in q]
+    assert searched and all("((neutrophil granulocyte) AND PUB_TYPE:review)" in q for q in searched)
+    [k0], _ = le.load_links(_cell_links(tmp_path))  # no filter: queries and prompt as before
+    assert k0.query_filter == "" and "AND" not in le.query_prompt(k0, 4)
+
+
 def test_causal_marks_keep_their_columns(tmp_path: pathlib.Path, links_file: pathlib.Path) -> None:
     web = FakeWeb()
     s, c = FakeModel("searcher", searcher_answer), FakeModel("checker", checker_answer)

@@ -111,7 +111,10 @@ class Link:
     phenotype.hpoa for a symptom); when they give the link `need` sound papers (default 2), no search is run.
 
     `kind` "cell" (G2.16b) makes it a statement about a cell type: `agent` is the cell, `effect` one of
-    CELL_EFFECTS, `targets` the objects any one of which the quote may state (`target` joins them)."""
+    CELL_EFFECTS, `targets` the objects any one of which the quote may state (`target` joins them).
+
+    `query_filter` (optional, per link or for the whole file) is ANDed to every searcher query, e.g.
+    `PUB_TYPE:review` to read only reviews, which state a cell's lineage where primary papers assume it (G2.16d)."""
 
     id: str
     agent: str
@@ -124,6 +127,7 @@ class Link:
     kind: str = "causal"
     targets: tuple[str, ...] = ()
     need: int = 2
+    query_filter: str = ""
 
     def sentence(self) -> str:
         return f"{self.agent} {self.effect} {self.target} (context: {self.context})"
@@ -148,7 +152,8 @@ def load_links(path: Path, ids: list[str] | None = None) -> tuple[list[Link], di
         links.append(Link(id=d["id"], agent=d["agent"], effect=d["effect"], target=d.get("target") or "; ".join(targets),
                           context=d.get("context", data.get("context", "")), meaning=d.get("meaning", ""),
                           lean=d.get("lean", {}), seed_pmids=tuple(str(p) for p in d.get("seed_pmids", [])),
-                          kind=kind, targets=targets, need=int(d.get("need", 2))))  # fmt: skip
+                          kind=kind, targets=targets, need=int(d.get("need", 2)),
+                          query_filter=d.get("query_filter", data.get("query_filter", ""))))  # fmt: skip
     if ids:
         missing = set(ids) - {k.id for k in links}
         if missing:
@@ -585,9 +590,11 @@ def link_text(link: Link) -> str:
 
 
 def query_prompt(link: Link, n: int) -> str:
+    only = (f" Every query is run with AND {link.query_filter}, so it keeps only those papers: write broad queries."
+            if link.query_filter else "")  # fmt: skip
     if link.kind == "cell":
-        return f"{link_text(link)}\n\nWrite {n} queries for papers that state it."
-    return f"{link_text(link)}\n\nWrite {n} queries: about two thirds for the link, the rest against it."
+        return f"{link_text(link)}\n\nWrite {n} queries for papers that state it.{only}"
+    return f"{link_text(link)}\n\nWrite {n} queries: about two thirds for the link, the rest against it.{only}"
 
 
 def extract_prompt(link: Link, papers: list[Paper]) -> str:
@@ -639,7 +646,8 @@ def search_papers(link: Link, searcher: Model, epmc: EuropePMC, costs: Costs, *,
     r = searcher(systems(link)[0], query_prompt(link, n_queries), QUERY_SCHEMA)
     costs.searcher += r.cost
     orders = {"relevance": [""], "cited": ["CITED desc"], "both": ["", "CITED desc"]}[sort]
-    results = [epmc.search(q["query"], per_query, o) for q in r.output["queries"] for o in orders]
+    queries = [f"({q['query']}) AND {link.query_filter}" if link.query_filter else q["query"] for q in r.output["queries"]]
+    results = [epmc.search(q, per_query, o) for q in queries for o in orders]
     seen: dict[str, Paper] = {}
     for i in range(per_query):
         for hits in results:

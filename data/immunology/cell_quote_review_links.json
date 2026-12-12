@@ -1,0 +1,502 @@
+{
+ "context": "immune cell types (Cell Ontology)",
+ "query_filter": "PUB_TYPE:review",
+ "links": [
+  {
+   "id": "CL_0000041-isa",
+   "kind": "cell",
+   "agent": "mature eosinophil",
+   "effect": "is_a",
+   "targets": [
+    "professional antigen presenting cell",
+    "eosinophil"
+   ],
+   "need": 1,
+   "meaning": "A fully differentiated eosinophil, a granular leukocyte with a nucleus that usually has two lobes connected by one or more slender threads, and cytoplasm containing coarse, round granules that are uniform in size and which can be stained by the dye eosin. Cells are also differentiated from other granulocytes by a small nuclear-to-cytoplasm ratio (1:3). This cell type is CD49d-positive. Also called: mature eosinocyte; mature eosinophil leucocyte; mature eosinophil leukocyte.",
+   "seed_pmids": [],
+   "cell": "CL:0000041",
+   "objects": {
+    "professional antigen presenting cell": {
+     "rel": "is_a",
+     "curie": "CL:0000145"
+    },
+    "eosinophil": {
+     "rel": "is_a",
+     "curie": "CL:0000771"
+    }
+   }
+  },
+  {
+   "id": "CL_0000236-isa",
+   "kind": "cell",
+   "agent": "B cell",
+   "effect": "is_a",
+   "targets": [
+    "lymphocyte of B lineage"
+   ],
+   "need": 1,
+   "meaning": "A lymphocyte of B lineage that is capable of B cell mediated immunity. Also called: B lymphocyte; B-cell; B-lymphocyte.",
+   "seed_pmids": [],
+   "cell": "CL:0000236",
+   "objects": {
+    "lymphocyte of B lineage": {
+     "rel": "is_a",
+     "curie": "CL:0000945"
+    }
+   }
+  },
+  {
+   "id": "CL_0000442-isa",
+   "kind": "cell",
+   "agent": "follicular dendritic cell",
+   "effect": "is_a",
+   "targets": [
+    "dendritic cell"
+   ],
+   "need": 1,
+   "meaning": "A cell with extensive dendritic processes found in the B cell areas (primary follicles and germinal centers) of lymphoid tissue. They are unrelated to the dendritic cell associated with T cells. Follicular dendritic cells have Fc receptors and C3b receptors, but unlike other dendritic cells, they do not process or present antigen in a way that allows recognition by T cells. Instead, they hold antigen in the form of immune complexes on their surfaces for long periods and can present antigen to B cells during an immune response.",
+   "seed_pmids": [],
+   "cell": "CL:0000442",
+   "objects": {
+    "dendritic cell": {
+     "rel": "is_a",
+     "curie": "CL:0000451"
+    }
+   }
+  },
+  {
+   "id": "CL_0000492-isa",
+   "kind": "cell",
+   "agent": "CD4-positive helper T cell",
+   "effect": "is_a",
+   "targets": [
+    "CD4-positive, alpha-beta T cell"
+   ],
+   "need": 1,
+   "meaning": "A CD4-positive, alpha-beta T cell that cooperates with other lymphocytes via direct contact or cytokine release to initiate a variety of immune functions. Also called: CD4-positive helper T lymphocyte; CD4-positive helper T-cell; CD4-positive helper T-lymphocyte; CD4-positive T-helper cell.",
+   "seed_pmids": [],
+   "cell": "CL:0000492",
+   "objects": {
+    "CD4-positive, alpha-beta T cell": {
+     "rel": "is_a",
+     "curie": "CL:0000624"
+    }
+   }
+  },
+  {
+   "id": "CL_0000576-isa",
+   "kind": "cell",
+   "agent": "monocyte",
+   "effect": "is_a",
+   "targets": [
+    "mononuclear phagocyte",
+    "myeloid leukocyte",
+    "progenitor cell"
+   ],
+   "need": 1,
+   "meaning": "Myeloid mononuclear recirculating leukocyte that can act as a precursor of tissue macrophages, osteoclasts and some populations of tissue dendritic cells.",
+   "seed_pmids": [],
+   "cell": "CL:0000576",
+   "objects": {
+    "mononuclear phagocyte": {
+     "rel": "is_a",
+     "curie": "CL:0000113"
+    },
+    "myeloid leukocyte": {
+     "rel": "is_a",
+     "curie": "CL:0000766"
+    },
+    "progenitor cell": {
+     "rel": "is_a",
+     "curie": "CL:0011026"
+    }
+   }
+  },
+  {
+   "id": "CL_0000624-isa",
+   "kind": "cell",
+   "agent": "CD4-positive, alpha-beta T cell",
+   "effect": "is_a",
+   "targets": [
+    "mature alpha-beta T cell"
+   ],
+   "need": 1,
+   "meaning": "A mature alpha-beta T cell that expresses an alpha-beta T cell receptor and the CD4 coreceptor. Also called: CD4-positive, alpha-beta T lymphocyte; CD4-positive, alpha-beta T-cell; CD4-positive, alpha-beta T-lymphocyte.",
+   "seed_pmids": [],
+   "cell": "CL:0000624",
+   "objects": {
+    "mature alpha-beta T cell": {
+     "rel": "is_a",
+     "curie": "CL:0000791"
+    }
+   }
+  },
+  {
+   "id": "CL_0000625-isa",
+   "kind": "cell",
+   "agent": "CD8-positive, alpha-beta T cell",
+   "effect": "is_a",
+   "targets": [
+    "mature alpha-beta T cell"
+   ],
+   "need": 1,
+   "meaning": "A T cell expressing an alpha-beta T cell receptor and the CD8 coreceptor. Also called: CD8-positive, alpha-beta T lymphocyte; CD8-positive, alpha-beta T-cell; CD8-positive, alpha-beta T-lymphocyte.",
+   "seed_pmids": [],
+   "cell": "CL:0000625",
+   "objects": {
+    "mature alpha-beta T cell": {
+     "rel": "is_a",
+     "curie": "CL:0000791"
+    }
+   }
+  },
+  {
+   "id": "CL_0000738-isa",
+   "kind": "cell",
+   "agent": "leukocyte",
+   "effect": "is_a",
+   "targets": [
+    "motile cell",
+    "eukaryotic cell",
+    "hematopoietic cell",
+    "nucleate cell"
+   ],
+   "need": 1,
+   "meaning": "An achromatic cell of the myeloid or lymphoid lineages capable of ameboid movement, found in blood or other tissue. Also called: leucocyte; WBC; white blood cell.",
+   "seed_pmids": [],
+   "cell": "CL:0000738",
+   "objects": {
+    "motile cell": {
+     "rel": "is_a",
+     "curie": "CL:0000219"
+    },
+    "eukaryotic cell": {
+     "rel": "is_a",
+     "curie": "CL:0000255"
+    },
+    "hematopoietic cell": {
+     "rel": "is_a",
+     "curie": "CL:0000988"
+    },
+    "nucleate cell": {
+     "rel": "is_a",
+     "curie": "CL:0002242"
+    }
+   }
+  },
+  {
+   "id": "CL_0000775-isa",
+   "kind": "cell",
+   "agent": "neutrophil",
+   "effect": "is_a",
+   "targets": [
+    "granulocyte"
+   ],
+   "need": 1,
+   "meaning": "Any of the immature or mature forms of a granular leukocyte that in its mature form has a nucleus with three to five lobes connected by slender threads of chromatin, and cytoplasm containing fine inconspicuous granules and stainable by neutral dyes. Also called: neutrocyte; neutrophil leucocyte; neutrophil leukocyte; neutrophilic leucocyte; neutrophilic leukocyte.",
+   "seed_pmids": [],
+   "cell": "CL:0000775",
+   "objects": {
+    "granulocyte": {
+     "rel": "is_a",
+     "curie": "CL:0000094"
+    }
+   }
+  },
+  {
+   "id": "CL_0000789-isa",
+   "kind": "cell",
+   "agent": "alpha-beta T cell",
+   "effect": "is_a",
+   "targets": [
+    "T cell"
+   ],
+   "need": 1,
+   "meaning": "A T cell that expresses an alpha-beta T cell receptor complex. Also called: alpha-beta T lymphocyte; alpha-beta T-cell; alpha-beta T-lymphocyte.",
+   "seed_pmids": [],
+   "cell": "CL:0000789",
+   "objects": {
+    "T cell": {
+     "rel": "is_a",
+     "curie": "CL:0000084"
+    }
+   }
+  },
+  {
+   "id": "CL_0000794-isa",
+   "kind": "cell",
+   "agent": "CD8-positive, alpha-beta cytotoxic T cell",
+   "effect": "is_a",
+   "targets": [
+    "CD8-positive, alpha-beta T cell"
+   ],
+   "need": 1,
+   "meaning": "A CD8-positive, alpha-beta T cell that is capable of killing target cells in an antigen specific manner with the phenotype perforin-positive and granzyme B-positive. Also called: CD8-positive, alpha-beta cytotoxic T lymphocyte; CD8-positive, alpha-beta cytotoxic T-cell; CD8-positive, alpha-beta cytotoxic T-lymphocyte.",
+   "seed_pmids": [],
+   "cell": "CL:0000794",
+   "objects": {
+    "CD8-positive, alpha-beta T cell": {
+     "rel": "is_a",
+     "curie": "CL:0000625"
+    }
+   }
+  },
+  {
+   "id": "CL_0000814-isa",
+   "kind": "cell",
+   "agent": "mature NK T cell",
+   "effect": "is_a",
+   "targets": [
+    "mature alpha-beta T cell"
+   ],
+   "need": 1,
+   "meaning": "A mature alpha-beta T cell of a distinct lineage that bears natural killer markers and a T cell receptor specific for a limited set of ligands. NK T cells have activation and regulatory roles particularly early in an immune response. Also called: mature natural killer T cell; mature natural killer T lymphocyte; mature natural killer T-cell; mature natural killer T-lymphocyte; mature NK T lymphocyte; mature NK T-cell; mature NK T-lymphocyte; mature NKT cell.",
+   "seed_pmids": [],
+   "cell": "CL:0000814",
+   "objects": {
+    "mature alpha-beta T cell": {
+     "rel": "is_a",
+     "curie": "CL:0000791"
+    }
+   }
+  },
+  {
+   "id": "CL_0000815-isa",
+   "kind": "cell",
+   "agent": "regulatory T cell",
+   "effect": "is_a",
+   "targets": [
+    "mature T cell"
+   ],
+   "need": 1,
+   "meaning": "A T cell which regulates overall immune responses as well as the responses of other T cell subsets through direct cell-cell contact and cytokine release. Also called: regulatory T lymphocyte; regulatory T-cell; regulatory T-lymphocyte; Treg.",
+   "seed_pmids": [],
+   "cell": "CL:0000815",
+   "objects": {
+    "mature T cell": {
+     "rel": "is_a",
+     "curie": "CL:0002419"
+    }
+   }
+  },
+  {
+   "id": "CL_0000817-isa",
+   "kind": "cell",
+   "agent": "precursor B cell",
+   "effect": "is_a",
+   "targets": [
+    "B cell, CD19-positive"
+   ],
+   "need": 1,
+   "meaning": "A precursor B cell is a B cell with the phenotype CD10-positive.",
+   "seed_pmids": [],
+   "cell": "CL:0000817",
+   "objects": {
+    "B cell, CD19-positive": {
+     "rel": "is_a",
+     "curie": "CL:0001201"
+    }
+   }
+  },
+  {
+   "id": "CL_0000896-isa",
+   "kind": "cell",
+   "agent": "activated CD4-positive, alpha-beta T cell",
+   "effect": "is_a",
+   "targets": [
+    "CD4-positive, alpha-beta T cell"
+   ],
+   "need": 1,
+   "meaning": "A recently activated CD4-positive, alpha-beta T cell with the phenotype CD69-positive, CD62L-negative, CD127-negative, and CD25-positive. Also called: activated CD4-positive, alpha-beta T lymphocyte; activated CD4-positive, alpha-beta T-cell; activated CD4-positive, alpha-beta T-lymphocyte.",
+   "seed_pmids": [],
+   "cell": "CL:0000896",
+   "objects": {
+    "CD4-positive, alpha-beta T cell": {
+     "rel": "is_a",
+     "curie": "CL:0000624"
+    }
+   }
+  },
+  {
+   "id": "CL_0000927-isa",
+   "kind": "cell",
+   "agent": "CD4-positive type I NK T cell secreting interleukin-4",
+   "effect": "is_a",
+   "targets": [
+    "CD4-positive type I NK T cell"
+   ],
+   "need": 1,
+   "meaning": "A mature NK T cell that predominantly secretes type 2 cytokines such as interleukin-4 and interleukin-13 and enhances type 2 immune responses. Also called: CD4-positive type I NK T cell secreting IL-4; CD4-positive type I NK T lymphocyte secreting interleukin-4; CD4-positive type I NK T-cell secreting interleukin-4; CD4-positive type I NK T-lymphocyte secreting interleukin-4; CD4-positive type I NKT cell secreting interleukin-4.",
+   "seed_pmids": [],
+   "cell": "CL:0000927",
+   "objects": {
+    "CD4-positive type I NK T cell": {
+     "rel": "is_a",
+     "curie": "CL:0000923"
+    }
+   }
+  },
+  {
+   "id": "CL_0001201-isa",
+   "kind": "cell",
+   "agent": "B cell, CD19-positive",
+   "effect": "is_a",
+   "targets": [
+    "B cell",
+    "lymphocyte of B lineage, CD19-positive"
+   ],
+   "need": 1,
+   "meaning": "A B cell that is CD19-positive. Also called: B lymphocyte, CD19-positive; B-cell, CD19-positive; B-lymphocyte, CD19-positive; CD19+ B cell; CD19-positive B cell.",
+   "seed_pmids": [],
+   "cell": "CL:0001201",
+   "objects": {
+    "B cell": {
+     "rel": "is_a",
+     "curie": "CL:0000236"
+    },
+    "lymphocyte of B lineage, CD19-positive": {
+     "rel": "is_a",
+     "curie": "CL:0001200"
+    }
+   }
+  },
+  {
+   "id": "CL_0002419-isa",
+   "kind": "cell",
+   "agent": "mature T cell",
+   "effect": "is_a",
+   "targets": [
+    "T cell"
+   ],
+   "need": 1,
+   "meaning": "A T cell that expresses a T cell receptor complex and has completed T cell selection. Also called: CD3e-positive T cell; mature T-cell.",
+   "seed_pmids": [],
+   "cell": "CL:0002419",
+   "objects": {
+    "T cell": {
+     "rel": "is_a",
+     "curie": "CL:0000084"
+    }
+   }
+  },
+  {
+   "id": "CL_0002429-isa",
+   "kind": "cell",
+   "agent": "CD69-positive double-positive thymocyte",
+   "effect": "is_a",
+   "targets": [
+    "double-positive, alpha-beta thymocyte"
+   ],
+   "need": 1,
+   "meaning": "A double-positive thymocyte that is CD69-positive and has begun positive selection. Also called: T.DP69+.Th.",
+   "seed_pmids": [],
+   "cell": "CL:0002429",
+   "objects": {
+    "double-positive, alpha-beta thymocyte": {
+     "rel": "is_a",
+     "curie": "CL:0000809"
+    }
+   }
+  },
+  {
+   "id": "CL_0002430-isa",
+   "kind": "cell",
+   "agent": "CD4-intermediate, CD8-positive double-positive thymocyte",
+   "effect": "is_a",
+   "targets": [
+    "double-positive, alpha-beta thymocyte"
+   ],
+   "need": 1,
+   "meaning": "A double-positive thymocyte that is undergoing positive selection, has high expression of the alpha-beta T cell receptor, is CD69-positive, and is in the process of down regulating the CD4 co-receptor. Also called: T.4int8+.Th; T_4int8+_Th.",
+   "seed_pmids": [],
+   "cell": "CL:0002430",
+   "objects": {
+    "double-positive, alpha-beta thymocyte": {
+     "rel": "is_a",
+     "curie": "CL:0000809"
+    }
+   }
+  },
+  {
+   "id": "CL_0002431-isa",
+   "kind": "cell",
+   "agent": "CD4-positive, CD8-intermediate double-positive thymocyte",
+   "effect": "is_a",
+   "targets": [
+    "double-positive, alpha-beta thymocyte"
+   ],
+   "need": 1,
+   "meaning": "A double-positive thymocyte that is undergoing positive selection, has high expression of the alpha-beta T cell receptor, is CD69-positive, and is in the process of down regulating the CD8 co-receptor. Also called: T.4+8int.Th; T_4+8int_Th.",
+   "seed_pmids": [],
+   "cell": "CL:0002431",
+   "objects": {
+    "double-positive, alpha-beta thymocyte": {
+     "rel": "is_a",
+     "curie": "CL:0000809"
+    }
+   }
+  },
+  {
+   "id": "CL_0002467-isa",
+   "kind": "cell",
+   "agent": "Gr1-high myeloid suppressor cell",
+   "effect": "is_a",
+   "targets": [
+    "myeloid suppressor cell"
+   ],
+   "need": 1,
+   "meaning": "A myeloid suppressor cell that is Gr1-high and CD11c-negative. Also called: MDS.Gr1hi.",
+   "seed_pmids": [],
+   "cell": "CL:0002467",
+   "objects": {
+    "myeloid suppressor cell": {
+     "rel": "is_a",
+     "curie": "CL:0000889"
+    }
+   }
+  },
+  {
+   "id": "CL_0002477-isa",
+   "kind": "cell",
+   "agent": "adipose macrophage",
+   "effect": "is_a",
+   "targets": [
+    "tissue-resident macrophage"
+   ],
+   "need": 1,
+   "meaning": "A macrophage located in adipose tissue that is CD45-positive, CD11c-positive, and SIRPa-positive.",
+   "seed_pmids": [],
+   "cell": "CL:0002477",
+   "objects": {
+    "tissue-resident macrophage": {
+     "rel": "is_a",
+     "curie": "CL:0000864"
+    }
+   }
+  },
+  {
+   "id": "CL_0002528-isa",
+   "kind": "cell",
+   "agent": "mature CD14-positive dermal dendritic cell",
+   "effect": "is_a",
+   "targets": [
+    "mature dermal dendritic cell",
+    "CD14-positive dermal dendritic cell"
+   ],
+   "need": 1,
+   "meaning": "A mature CD14-positive dermal dendritic cell is CD80-high, CD86-high, MHCII-high and is CD83-positive.",
+   "seed_pmids": [],
+   "cell": "CL:0002528",
+   "objects": {
+    "mature dermal dendritic cell": {
+     "rel": "is_a",
+     "curie": "CL:0001010"
+    },
+    "CD14-positive dermal dendritic cell": {
+     "rel": "is_a",
+     "curie": "CL:0002526"
+    }
+   }
+  }
+ ]
+}

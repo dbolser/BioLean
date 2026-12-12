@@ -390,3 +390,9 @@ of every quote Haiku marked sound in `data/evidence/immune_cells-opus/`. `cell_q
 the quotes both mark sound, with the object, the paper and the species of the cells the quote is about. `import_cl.py`
 states each as the cell's CL statement with that paper (`BioLean/Lib/Immune/CellQuotes.lean`); mouse quotes in a mouse
 context.
+
+Second round, reviews only (task G2.16d): `cell_quotes.py reviews` writes `cell_quote_review_links.json`, the is_a
+statements the first round left without a stated quote, unseeded and with every Europe PMC query ANDed with
+`PUB_TYPE:review` (the links file's `query_filter`), read at up to 48 papers a statement. Haiku's marks are in
+`data/evidence/immune_cells-reviews/`, Opus's recheck in `data/evidence/immune_cells-reviews-opus/`; `pin` reads both
+rounds.
