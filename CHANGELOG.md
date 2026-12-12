@@ -2,6 +2,16 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-12 (G2.17g: definition-text functions for the 12 HuBMAP-marker cells)
+
+- **Cells share unchanged: 92 of 576 (16.0 percent).** The 12 cells that gained their first marker from HuBMAP
+  (G2.16c) have a definition paper and a marker but no function. None of their CL definitions states one: they give
+  place (germinal centre light or dark zone, thymic cortex or medulla, B cell follicles), markers (Egr2, CXCR5) or a
+  development stage ("finish the process of beta selection", a development step the extract prompt leaves out).
+  Haiku (via a subagent, G2.17b's route) said no function for all 12; my reading agrees. With no quote to check, no
+  Opus recheck ran. `def_functions.py`'s `todo()` now counts a HuBMAP marker as a marker (189 cells, was 177).
+- **Next:** these cells need a paper search for a function (G2.17h), or Dan's parent stand-in ruling (G2.17e).
+
 ## 2026-12-12 (G2.16c: HuBMAP ASCT+B tables as the paper for cell markers)
 
 - **Cells share: 83 to 92 of 576 (16.0 percent); without mouse evidence 73 to 81.** G2's headline moves with it. The

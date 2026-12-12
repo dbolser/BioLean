@@ -1,8 +1,8 @@
 """Task G2.17b: functions of immune cells from the text of their own Cell Ontology definitions.
 
 177 of the 576 G2 cells have a definition paper and a marker but no function, and no database states one (G2.17 ran
-rule 4). Their CL text definitions sometimes say what the cell does ("secretes antibody", "kills infected cells").
-For each such cell:
+rule 4); 189 once HuBMAP's markers count (G2.17g). Their CL text definitions sometimes say what the cell does
+("secretes antibody", "kills infected cells"). For each such cell:
 
   1. extract  A model reads the definition alone and gives the one biological process the definition says the cell
               performs, as the definition's own words and a GO biological process name, or none. Development,
@@ -97,12 +97,13 @@ CHECK_SCHEMA = {'type': 'object', 'additionalProperties': False, 'required': ['s
 
 
 def todo():
-    """The cells with a definition paper and a marker but no function, each as dict(id, label, def, pmids)."""
+    """The cells with a definition paper and a marker but no function, each as dict(id, label, def, pmids). A marker is
+    CL's or a HuBMAP ASCT+B table's (G2.17g: 12 cells gained their first marker there, G2.16c)."""
     path = ic.fetch(check=True)
-    terms, cells, facts, _, _, papers, gofn, _, camfn, _, _, mousefn, *_ = ic.build(path, check=True, deftext=False)
+    terms, cells, facts, _, _, papers, gofn, _, camfn, _, _, mousefn, *_, hub = ic.build(path, check=True, deftext=False)
     out = []
     for c in cells:
-        if papers[c] and facts[c]['markers'] and not facts[c]['functions'] and not {c} & (gofn.keys() | camfn.keys() | mousefn.keys()):
+        if papers[c] and (facts[c]['markers'] or c in hub) and not facts[c]['functions'] and not {c} & (gofn.keys() | camfn.keys() | mousefn.keys()):
             d = next(v for t, v in terms[c]['lines'] if t == 'def')
             text = re.match(r'"((?:[^"\\]|\\.)*)"', d)[1].replace('\\"', '"')
             out.append({'id': c, 'label': terms[c]['name'], 'def': text, 'pmids': papers[c]})
