@@ -78,11 +78,18 @@ Sources (rule 4: imported, not hand-written):
             branch, and stated the same way (`import_go.contexts`, `import_go.statement_line`) as
             `BioLean.Immune.GO.other_UniProtKB_...` in IEISteps*.lean. Their terms and any evidence maker or statement
             maker G2.3 did not need go in IEIStepTerms.lean, in the GO namespace, so each term is one constant.
-            Lines whose reference is not one PMID (GO_REF only) are left out.
+            Lines whose reference is not one PMID (GO_REF only) are left out. An RNA gene (task G2.13b) is its human
+            RNAcentral id (HGNC); its lines come from the same GAF and from GO's RNAcentral file (UniProt-GOA
+            goa_human_rna, which has TERC's), stated as G2.3 states a miRNA, a chemical.
             A gene with neither takes UniProt's Function note (task G2.13; UniProtKB reviewed entries, release in
             iei_uniprot.tsv): each text block that cites a PubMed paper with experimental evidence (ECO:0000269) is
             `protein enables (RO:0002327) function`, the function a local entity labelled with the note's text, one
-            evidence item per such paper; a block citing none is left out. A gene with none of these has no step.
+            evidence item per such paper; a block citing none is left out.
+            A protein with none of these takes the human reactions Reactome lists it in (task G2.13b; release 98,
+            UniProt2ReactomeReactions.txt): Reactome's own curation (TAS) only, not a reaction inferred from another
+            species (IEA), and only a reaction citing a paper (ReactionPMIDS.txt). Each is `protein participates in
+            (RO:0000056) reaction`, one evidence item (ECO:0000304) per paper, in IEIReactome.lean. A gene with none
+            of these has no step.
             UniProt's "Involvement in disease" notes of every row's proteins are recorded in iei_uniprot.tsv too (with
             their ECO:0000269 papers), and iei_stated.tsv counts those naming the row's OMIM disease (for G2.9h).
   cause     `gene is causal germline mutation in (RO:0004013) disease`, cited to the IUIS paper, its note naming
@@ -142,6 +149,14 @@ PINS = {
     'gaf': (bl.URL['gaf'], 'a0afba19dfb1f8fa996bc1bdcd61fd0c9bd4cf0d2bf2509d09ac86993c0e70a2'),
     'cl': (bl.URL['cl'], '983f2beffbca7c4a9e8b0f385752010aeec8f020dd6447656d7bd216de211aef'),
     'uberon': (import_go.UBERON_URL, import_go.UBERON_SHA256),
+    # GO's human RNA annotations (RNAcentral; UniProt-GOA file 249, 2026-11-30): the RNA genes' steps (G2.13b). The GO
+    # release's GAF has RMRP's lines but not TERC's
+    'rna_gaf': ('http://ftp.ebi.ac.uk/pub/databases/GO/goa/old/HUMAN/goa_human_rna.gaf.249.gz',
+                '1aed89593b12a2659825bf9c2039bdc52bd72e3bc2d894dbcdaf26122db72d7e'),
+    # Reactome's proteins per reaction and papers per reaction, the release G2's reactions list uses (G2.13b)
+    'reactome_up': (f'https://download.reactome.org/{bl.REACTOME_RELEASE}/UniProt2ReactomeReactions.txt',
+                    'e9451ba2c3d61158d4c2382db971ecc5d7460cece52ece6275c1e540ffe805f0'),
+    'reactome_pmids': (bl.URL['reactome_pmids'], '3b2169fc94cbe51b3eea84e28c11c37512ebd834c7bca97f18719f0027a5abf8'),
 }
 IUIS_PMID, IUIS_YEAR, IUIS_ECO = 41608114, 2025, 'ECO:0000304'  # Poli et al. 2025, J Hum Immun
 IMMUNE_ROOT = 'HP:0002715'  # Abnormality of the immune system
@@ -163,6 +178,15 @@ STOP = {'deficiency', 'syndrome', 'type', 'with', 'due', 'and', 'the', 'defect',
         'mutation', 'autosomal', 'dominant', 'recessive', 'without', 'susceptibility'}
 
 lean_name, lean_str = import_go.lean_name, import_go.lean_str
+
+
+def is_rna(product): return product.startswith('RNAcentral:')
+
+
+def gaf_type(product):
+    """The `import_go.SUBJECT` row a gene product is stated with: an RNA as G2.3 states a miRNA, a chemical (BioLean
+    has no RNA kind)."""
+    return 'miRNA' if is_rna(product) else 'protein'
 
 
 def tsv(path):
@@ -261,8 +285,8 @@ def orphanet_match(row, symbol, orpha):
 
 
 def hgnc_symbols(path):
-    """IUIS symbol -> (approved symbol, NCBI Gene id, UniProt ids): approved symbols first, then a unique previous
-    symbol, then a unique alias."""
+    """IUIS symbol -> (approved symbol, NCBI Gene id, gene products: UniProt ids, or for an RNA gene its human RNAcentral
+    id): approved symbols first, then a unique previous symbol, then a unique alias."""
     rows = [r for r in tsv(path) if r['status'] == 'Approved']
     approved = {r['symbol']: r for r in rows}
     by = {k: collections.defaultdict(list) for k in ('prev_symbol', 'alias_symbol')}
@@ -272,31 +296,36 @@ def hgnc_symbols(path):
     def resolve(sym):
         r = approved.get(sym) or next((v[0] for k in by if len(v := by[k].get(sym, [])) == 1), None)
         return r and (r['symbol'], r['entrez_id'] and f'NCBIGene:{r["entrez_id"]}',
-                      [f'UniProtKB:{u}' for u in r['uniprot_ids'].split('|') if u])
+                      [f'UniProtKB:{u}' for u in r['uniprot_ids'].split('|') if u]
+                      + [f'RNAcentral:{u}_9606' for u in r['rna_central_id'].split('|') if u])
     return resolve
 
 
-def other_steps(gaf_path, go_terms, alt, wanted):
-    """The experimental GO process annotations of the proteins `wanted`, any branch: {(gene, qualifier, GO id,
-    context): {(pmid, code)}}, their GAF symbols, extension parts dropped, and lines left out (reference not one PMID).
-    G2.3's filter (import_go.read) without the immune branch."""
-    stmts, symbols, dropped, no_pmid = collections.defaultdict(set), {}, collections.Counter(), 0
-    with gzip.open(gaf_path, 'rt', encoding='utf-8') as f:
-        for line in f:
-            if line.startswith('!'): continue
-            c = line.rstrip('\n').split('\t')
-            gene, qual, go, ref, code = f'{c[0]}:{c[1]}', c[3], alt.get(c[4], c[4]), c[5], c[6]
-            if gene not in wanted or c[8] != 'P' or code not in bl.EXPERIMENTAL or 'NOT' in qual.split('|'): continue
-            if (c[0], c[11]) != ('UniProtKB', 'protein') or c[12].split('|')[0] != 'taxon:9606': continue
-            if go_terms.get(go, {}).get('namespace') != 'biological_process': sys.exit(f'{go}: not a live GO process')
-            if qual not in import_go.QUALS: sys.exit(f'unknown GAF qualifier {qual!r}')
-            pmids = [r for r in ref.split('|') if r.startswith('PMID:')]
-            if len(pmids) != 1:
-                no_pmid += 1
-                continue
-            symbols.setdefault(gene, c[2])
-            for ctx in import_go.contexts(c[15] if len(c) > 15 else '', go_terms, dropped):
-                stmts[(gene, qual, go, ctx)].add((int(pmids[0][5:]), code))
+def other_steps(gaf_paths, go_terms, alt, wanted):
+    """The experimental GO process annotations of the gene products `wanted` (proteins, and since G2.13b RNAs), any
+    branch: {(gene, qualifier, GO id, context): {(pmid, code)}}, their GAF symbols, extension parts dropped, and lines
+    left out (reference not one PMID). G2.3's filter (import_go.read) without the immune branch. A line in more than
+    one GAF counts once."""
+    stmts, symbols, dropped, no_pmid, seen = collections.defaultdict(set), {}, collections.Counter(), 0, set()
+    for line in (x for p in gaf_paths for x in gzip.open(p, 'rt', encoding='utf-8')):
+        if line.startswith('!'): continue
+        c = line.rstrip('\n').split('\t')
+        gene, qual, go, ref, code = f'{c[0]}:{c[1]}', c[3], alt.get(c[4], c[4]), c[5], c[6]
+        if gene not in wanted or c[8] != 'P' or code not in bl.EXPERIMENTAL or 'NOT' in qual.split('|'): continue
+        if (c[0], c[11]) != ('UniProtKB', 'protein') and c[0] != 'RNAcentral': continue
+        if c[12].split('|')[0] != 'taxon:9606': continue
+        ext = c[15] if len(c) > 15 else ''
+        if (gene, qual, go, ref, code, ext) in seen: continue
+        seen.add((gene, qual, go, ref, code, ext))
+        if go_terms.get(go, {}).get('namespace') != 'biological_process': sys.exit(f'{go}: not a live GO process')
+        if qual not in import_go.QUALS: sys.exit(f'unknown GAF qualifier {qual!r}')
+        pmids = [r for r in ref.split('|') if r.startswith('PMID:')]
+        if len(pmids) != 1:
+            no_pmid += 1
+            continue
+        symbols.setdefault(gene, c[2])
+        for ctx in import_go.contexts(ext, go_terms, dropped):
+            stmts[(gene, qual, go, ctx)].add((int(pmids[0][5:]), code))
     return stmts, symbols, dropped, no_pmid
 
 
@@ -444,6 +473,67 @@ def emit_uniprot_steps(by_acc, proteins, years_):
     return out.getvalue()
 
 
+def reactome_steps(paths, accs):
+    """The human reactions Reactome lists the proteins `accs` in, by Reactome's own curation (TAS; IEA is a reaction
+    inferred from another species) and citing a paper: {UniProtKB curie: [(reaction id, name, [PMIDs])]}."""
+    pmids = collections.defaultdict(set)
+    for line in open(paths['reactome_pmids'], encoding='utf-8'):
+        rx, pmid = line.rstrip('\n').split('\t')[:2]
+        if pmid.isdigit(): pmids[rx].add(int(pmid))  # '-' for a few reactions: no paper
+    out = collections.defaultdict(set)
+    for line in open(paths['reactome_up'], encoding='utf-8'):
+        a, rx, _, name, code, species = line.rstrip('\n').split('\t')
+        if a in accs and species == 'Homo sapiens' and code == 'TAS' and pmids[rx]:
+            out[f'UniProtKB:{a}'].add((rx, ' '.join(name.split()), tuple(sorted(pmids[rx]))))
+    return {u: sorted(v) for u, v in out.items()}
+
+
+REACTOME_ECO = 'ECO:0000304'  # Reactome's TAS: the reaction's literature references, as `ReactomeProbe.ref` states them
+
+
+def emit_reactome_steps(by_acc, proteins, years_):
+    """The Reactome steps (G2.13b), in the GO namespace: `protein participates in reaction`, the reaction a local
+    process entity named by its Reactome id."""
+    out = io.StringIO()
+    out.write('import BioLean.Lib.Immune.IEIUniProt\n\n')
+    rxns = {(rx, name) for v in by_acc.values() for rx, name, _ in v}
+    e = lookup(REACTOME_ECO)
+    out.write(REACTOME_HEADER.format(release=bl.REACTOME_RELEASE, doc=(
+        f'{len(by_acc)} proteins of inborn-error genes with no experimental GO process annotation and no cited UniProt '
+        f'Function note, and the {len(rxns)} human reactions Reactome curates them in (evidence TAS, not inferred from '
+        'another species) that cite a paper (task G2.13b). Each is `protein participates in (RO:0000056) reaction`, '
+        'the reaction a process entity named by its Reactome id, as `ReactomeProbe.rxn` names it, one evidence item '
+        'per paper Reactome cites for the reaction.')))
+    out.write('\nnamespace BioLean.Immune.GO\nopen BioLean\n\n')
+    out.write(f'/-- A paper Reactome cites for a reaction, {e.eco_label} ({e.eco_id}). -/\n'
+              'def RX (pmid year : Nat) : Evidence :=\n'
+              f'  {{ pmid, year, kind := {e.lean_kind}, eco := some {lean_str(e.eco_id)}, '
+              f'note := "Reactome literature reference, release {bl.REACTOME_RELEASE}" }}\n\n')
+    out.write('/-- `protein` participates in (RO:0000056) `reaction`. -/\n'
+              'def participatesRX (a : E .protein) (b : E .process) := stmt (.rel ⟨.ro, 56, false⟩ a b)\n\n')
+    for u, sym in sorted(proteins.items()):
+        out.write(f'def {lean_name(u)} : Entity .protein := ⟨{lean_str(u)}, {lean_str(sym)}⟩\n')
+    out.write('\n')
+    for rx, name in sorted(rxns):
+        out.write(f'def {lean_name("Reactome:" + rx)} : Entity .process := ⟨{lean_str("Reactome:" + rx)}, {lean_str(name)}⟩\n')
+    out.write('\n')
+    for u in sorted(by_acc):
+        lines = [f'participatesRX {lean_name(u)} {lean_name("Reactome:" + rx)} ['
+                 + ', '.join(f'RX {p} {years_[p]}' for p in pmids) + ']' for rx, _, pmids in by_acc[u]]
+        out.write(f'def reactome_{lean_name(u)} : Gene := ⟨{lean_str(u)}, [\n  ' + ',\n  '.join(lines) + ']⟩\n\n')
+    out.write('end BioLean.Immune.GO\n')
+    return out.getvalue()
+
+
+REACTOME_HEADER = '''/-! # Inborn errors of immunity: steps from Reactome's reactions
+
+Generated by `scripts/immunology/import_iei.py` from Reactome release {release} (`UniProt2ReactomeReactions.txt`,
+`ReactionPMIDS.txt`). Do not edit.
+
+{doc} -/
+'''
+
+
 HEADER = '''/-! # Inborn errors of immunity: {what}
 
 Generated by `scripts/immunology/import_iei.py` from the IUIS 2024 table (`data/immunology/iei.tsv`), HPO
@@ -544,7 +634,7 @@ def emit_step_terms(codes, helpers, ents):
     out = io.StringIO()
     out.write('import BioLean.Lib.Immune.GOEntities\nimport BioLean.Lib.Immune.GOHelpers\n\n')
     out.write(STEP_HEADER.format(what='GO terms for the other steps', release=bl.GO_RELEASE, doc=(
-        f'The {len(ents)} proteins, GO processes and context terms of the other steps (task G2.9b) that the G2.3 '
+        f'The {len(ents)} gene products, GO processes and context terms of the other steps (task G2.9b) that the G2.3 '
         'immune import does not define, and the evidence and statement makers it did not need, all in '
         '`BioLean.Immune.GO`, so each term is one constant. Labels as in `GOEntities.lean`.')))
     out.write('\nnamespace BioLean.Immune.GO\nopen BioLean\n\n')
@@ -554,9 +644,9 @@ def emit_step_terms(codes, helpers, ents):
                   f'def {code} (pmid year : Nat) : Evidence :=\n'
                   f'  {{ pmid, year, kind := {e.lean_kind}, eco := some {lean_str(e.eco_id)}, '
                   f'note := s!"GO {code}, {{release}}" }}\n\n')
-    for qual in sorted(helpers):
-        rel, stem, _ = import_go.QUALS[qual]
-        out.write(f'def {stem}P (a : E .protein) (b : E .process) := stmt (.rel {rel} a b)\n')
+    for qual, typ in sorted(helpers):
+        (rel, stem, _), (kind, suf) = import_go.QUALS[qual], import_go.SUBJECT[typ]
+        out.write(f'def {stem}{suf} (a : E .{kind}) (b : E .process) := stmt (.rel {rel} a b)\n')
     out.write('\n')
     for c in sorted(ents):
         k, label = ents[c]
@@ -570,10 +660,11 @@ def emit_steps(i, gene_ids, by_gene, symbols, years_):
     out.write('import BioLean.Lib.Immune.IEIStepTerms\n\n')
     n = sum(len(by_gene[g]) for g in gene_ids)
     out.write(STEP_HEADER.format(what=f'other steps, part {i}', release=bl.GO_RELEASE, doc=(
-        f'{len(gene_ids)} proteins of inborn-error genes with no experimental immune GO annotation, and their {n} '
+        f'{len(gene_ids)} gene products (proteins; RNAs since G2.13b) of inborn-error genes with no experimental '
+        f'immune GO annotation, and their {n} '
         'experimental GO process statements (task G2.9b), stated as G2.3 states the immune ones.')))
     out.write('\nnamespace BioLean.Immune.GO\nopen BioLean\n\n')
-    genes = {g: (symbols[g], 'protein') for g in gene_ids}
+    genes = {g: (symbols[g], gaf_type(g)) for g in gene_ids}
     for g in gene_ids:
         out.write(f'/-- {symbols[g]}: other experimental GO processes -/\n'
                   f'def other_{lean_name(g)} : Gene := ⟨{lean_str(g)}, [\n  ')
@@ -585,18 +676,19 @@ def emit_steps(i, gene_ids, by_gene, symbols, years_):
 
 def emit_index(nparts, nsteps, rows, counts):
     out = io.StringIO()
-    out.write('import BioLean.Lib.Immune.GOAnnotations\nimport BioLean.Lib.Immune.IEIUniProt\n'
+    out.write('import BioLean.Lib.Immune.GOAnnotations\nimport BioLean.Lib.Immune.IEIReactome\n'
               + ''.join(f'import BioLean.Lib.Immune.IEISteps{i}\n' for i in range(1, nsteps + 1))
               + ''.join(f'import BioLean.Lib.Immune.IEISymptoms{i}\n' for i in range(1, nparts + 1)) + '\n')
     out.write(header('rows', f'''The {counts["rows"]} inborn errors of the G2 list, one `Row` each, in the order of `data/immunology/iei.tsv`.
 Steps reuse the GO immune statements of task G2.3 by name (`GO.gene_...`); a gene with none takes its other
 experimental GO process statements (`GO.other_...`, task G2.9b); a gene with neither, the cited text of its UniProt
-Function note (`GO.uniprot_...`, task G2.13). Symptoms are the HPO statements of the matched OMIM
+Function note (`GO.uniprot_...`, task G2.13); a protein with none of these, the reactions Reactome curates it in
+(`GO.reactome_...`, task G2.13b). Symptoms are the HPO statements of the matched OMIM
 disease; a row with none takes Orphanet's own annotations of its Orphanet disorders (task G2.9d).
 
 G2 inborn-errors share: {counts["stated"]} of {counts["rows"]} rows have a broken step and an immune symptom, each with a paper.
 Beside it: {counts["steps"]} rows with a step ({counts["steps immune"]} from immune GO processes, {counts["steps other"]} from the gene's other
-GO processes, {counts["steps uniprot"]} from UniProt), {counts["symptoms"]} with a symptom ({counts["symptoms hpo"]} from HPO, {counts["symptoms orphanet"]} from Orphanet).'''))
+GO processes, {counts["steps uniprot"]} from UniProt, {counts["steps reactome"]} from Reactome), {counts["symptoms"]} with a symptom ({counts["symptoms hpo"]} from HPO, {counts["symptoms orphanet"]} from Orphanet).'''))
     out.write('\nnamespace BioLean.Immune.IEI\nopen BioLean\n\n')
     for name, r in rows:
         out.write(f'/-- {r["id"]} -/\ndef {name} : Row :=\n  {{ id := {lean_str(r["id"])}, gene := '
@@ -669,7 +761,7 @@ def disease_rows(paths, picks):
         else:
             orphas = orphanet_match(r, symbol, orpha) if r['gene'] else []
         rows.append((f'row{i:03}', {**r, 'symbol': symbol, 'match': how, 'diseases': diseases, 'ncbi': g,
-                                    'all_uniprot': sorted(ups), 'orphanet': orphas, 'by_orphanet': not diseases}))
+                                    'products': sorted(ups), 'orphanet': orphas, 'by_orphanet': not diseases}))
     # Orphanet picks (G2.9c): the OMIM diseases they map to, unless another row of the same gene gets the same pick
     # or names it better
     by_gene = collections.defaultdict(list)
@@ -789,7 +881,7 @@ def main():
     known = import_go.years(orpha_pmids, check, YEARS, unknown_ok=True)  # a PMID PubMed does not know is left out
     ents, used, orpha_symptoms = {}, set(), {}
     for _, r in rows:
-        r['uniprot'] = ids = sorted(u for u in r['all_uniprot'] if u in go_genes)
+        r['uniprot'] = ids = sorted(u for u in r['products'] if u in go_genes)
         if any(lean_name(u) not in go_counts for u in ids): sys.exit(f'{ids}: not in the GO Lean; run import_go.py')
         g, diseases = r['ncbi'], r['diseases']
         if g: ents[g] = ('gene', r['symbol'])
@@ -812,8 +904,9 @@ def main():
 
     # other steps (G2.9b): the proteins of genes with no immune GO annotation, all their experimental GO processes
     go_terms, go_alt, _, _ = bl.ontology(paths['go'])
-    wanted = {u for _, r in rows if not r['uniprot'] for u in r['all_uniprot']}
-    other, symbols, dropped, no_pmid = other_steps(paths['gaf'], go_terms, go_alt, wanted)
+    wanted = {u for _, r in rows if not r['uniprot'] for u in r['products']}
+    other, symbols, dropped, no_pmid = other_steps([paths['gaf'], paths['rna_gaf']], go_terms, go_alt, wanted)
+    symbols |= {u: r['symbol'] for _, r in rows for u in r['products'] if u in symbols and is_rna(u)}  # not a URS id
     ctx_labels = {t['id']: t['name'] for k in ('cl', 'uberon') for t in bl.obo.terms(paths[k]) if t['id'][:3] in ('CL:', 'UBE')}
     kept = collections.defaultdict(set)  # a cell or anatomy filler missing from the pinned release is dropped, as G2.3 drops parts
     for (gene, qual, go, ctx), ev in other.items():
@@ -824,43 +917,51 @@ def main():
     other_by = collections.defaultdict(dict)
     for k, ev in other.items(): other_by[k[0]][k] = ev
     for _, r in rows:
-        r['steps'] = ([('gene', u) for u in r['uniprot']] or [('other', u) for u in r['all_uniprot'] if u in other_by])
+        r['steps'] = ([('gene', u) for u in r['uniprot']] or [('other', u) for u in r['products'] if u in other_by])
     # UniProt's Function notes (G2.13) for a gene with neither; disease notes of every row's proteins
     acc = lambda u: u.removeprefix('UniProtKB:')
-    notes = uniprot_notes({acc(u) for _, r in rows if not r['steps'] for u in r['all_uniprot']},
-                          {acc(u) for _, r in rows for u in r['all_uniprot']}, check)
+    notes = uniprot_notes({acc(u) for _, r in rows if not r['steps'] for u in r['products'] if not is_rna(u)},
+                          {acc(u) for _, r in rows for u in r['products'] if not is_rna(u)}, check)
     up_by = {}  # {UniProtKB curie: [(text, PMIDs)]}, the text blocks with an experimental citation
     for _, r in rows:
         if r['steps']: continue
-        for u in r['all_uniprot']:
+        for u in r['products']:
+            if is_rna(u): continue
             cited = [(text, pmids) for _, text, pmids in notes[(acc(u), 'function')] if pmids]
             if cited: up_by[u] = cited
-        r['steps'] = [('uniprot', u) for u in r['all_uniprot'] if u in up_by]
+        r['steps'] = [('uniprot', u) for u in r['products'] if u in up_by]
+    # Reactome's reactions (G2.13b) for a protein with none of these
+    rx_by = reactome_steps(paths, {acc(u) for _, r in rows if not r['steps'] for u in r['products'] if not is_rna(u)})
+    for _, r in rows:
+        if not r['steps']: r['steps'] = [('reactome', u) for u in r['products'] if u in rx_by]
     up_symbols = {r['accession']: r['symbol'] for r in tsv(UNIPROT)}
     for _, r in rows:  # papers of UniProt disease notes naming the row's OMIM disease (G2.9h's case reports)
         mims = {d.removeprefix('OMIM:') for d in r['diseases'] if d.startswith('OMIM:')}
-        r['uniprot_disease_papers'] = len({p for u in r['all_uniprot'] for mim, _, pmids in notes[(acc(u), 'disease')]
+        r['uniprot_disease_papers'] = len({p for u in r['products'] if not is_rna(u) for mim, _, pmids in notes[(acc(u), 'disease')]
                                            if mim in mims for p in pmids})
     go_lean = lambda f: set(re.findall(r'^def (\S+) ', (OUT_LEAN / f).read_text(), re.M))
     have_ents, have_helpers = go_lean('GOEntities.lean'), go_lean('GOHelpers.lean')
     step_ents, codes, helpers = {}, set(), set()
     for (gene, qual, go, ctx), ev in other.items():
-        step_ents[gene] = ('protein', symbols[gene])
+        step_ents[gene] = (import_go.SUBJECT[gaf_type(gene)][0], symbols[gene])
         step_ents[go] = ('process', go_terms[go]['name'])
         for slot_, f in ctx:
             step_ents[f] = (slot_, go_terms[f]['name'] if slot_ == 'component' else ctx_labels[f])
         codes |= {code for _, code in ev}
-        helpers.add(qual)
+        helpers.add((qual, gaf_type(gene)))
     step_ents = {c: v for c, v in step_ents.items() if lean_name(c) not in have_ents}
     codes = {c for c in codes if c not in have_helpers}
-    helpers = {q for q in helpers if import_go.QUALS[q][1] + 'P' not in have_helpers}
+    helpers = {(q, t) for q, t in helpers if import_go.QUALS[q][1] + import_go.SUBJECT[t][1] not in have_helpers}
     step_pmids = {p for ev in other.values() for p, _ in ev}
     up_pmids = {p for v in up_by.values() for _, pmids in v for p in pmids}
     defined = have_ents | {lean_name(c) for c in step_ents}  # GOEntities and IEIStepTerms
     up_proteins = {acc(u): up_symbols[acc(u)] for u in up_by if lean_name(u) not in defined}
+    rx_pmids = {p for v in rx_by.values() for _, _, pmids in v for p in pmids}
+    rx_proteins = {u: r['symbol'] for _, r in rows for u in r['products']
+                   if u in rx_by and lean_name(u) not in defined | {lean_name('UniProtKB:' + a) for a in up_proteins}}
 
     # the Orphanet papers PubMed does not know stay pinned (year 0), so --check needs no lookup
-    pmids = sorted({p for d in used for ev in symptoms[d].values() for p, _ in ev} | step_pmids | orpha_pmids | up_pmids)
+    pmids = sorted({p for d in used for ev in symptoms[d].values() for p, _ in ev} | step_pmids | orpha_pmids | up_pmids | rx_pmids)
     years_ = import_go.years(pmids, check, YEARS)
     matched = {d for _, r in rows for d in r['diseases']}
     left_out = sum((skipped[d] for d in matched), collections.Counter())
@@ -880,6 +981,10 @@ def main():
             source = 'uniprot'
             steps = sum(len(up_by[u]) for _, u in r['steps'])
             step_papers = len({p for _, u in r['steps'] for _, pmids in up_by[u] for p in pmids})
+        elif r['steps'] and r['steps'][0][0] == 'reactome':
+            source = 'reactome'
+            steps = sum(len(rx_by[u]) for _, u in r['steps'])
+            step_papers = len({p for _, u in r['steps'] for _, _, pmids in rx_by[u] for p in pmids})
         else:
             source = 'other' if r['steps'] else ''
             steps = sum(len(other_by[u]) for _, u in r['steps'])
@@ -910,6 +1015,7 @@ def main():
              OUT_LEAN / 'IEIEntities.lean': emit_entities(ents),
              OUT_LEAN / 'IEIStepTerms.lean': emit_step_terms(codes, helpers, step_ents),
              OUT_LEAN / 'IEIUniProt.lean': emit_uniprot_steps({acc(u): v for u, v in up_by.items()}, up_proteins, years_),
+             OUT_LEAN / 'IEIReactome.lean': emit_reactome_steps(rx_by, rx_proteins, years_),
              OUT_LEAN / 'IEI.lean': emit_index(len(chunks), len(step_chunks), rows, counts)}
     for i, ds in enumerate(chunks, 1):
         files[OUT_LEAN / f'IEISymptoms{i}.lean'] = emit_symptoms(i, ds, symptoms, years_)
@@ -933,7 +1039,10 @@ def main():
           f'rows with an Orphanet id: {counts["orphanet ids"]}')
     print(f'rows with a broken step: {pct(counts["steps"], len(rows))}; from an immune GO statement (G2.3) '
           f'{counts["steps immune"]}, from the gene\'s other GO processes (G2.9b) {counts["steps other"]}, from '
-          f'UniProt\'s Function note (G2.13) {counts["steps uniprot"]}')
+          f'UniProt\'s Function note (G2.13) {counts["steps uniprot"]}, from Reactome\'s reactions (G2.13b) '
+          f'{counts["steps reactome"]}')
+    print(f'G2.13b: Reactome {bl.REACTOME_RELEASE} steps: {len(rx_by)} proteins, '
+          f'{len({rx for v in rx_by.values() for rx, _, _ in v})} reactions, {len(rx_pmids)} papers')
     print(f'G2.13: UniProt {UNIPROT_RELEASE} Function steps: {len(up_by)} proteins, '
           f'{sum(len(v) for v in up_by.values())} cited text blocks, {len(up_pmids)} papers; rows whose UniProt '
           f'disease note names the row\'s OMIM disease with a paper: {counts["uniprot disease"]} of {len(rows)} '

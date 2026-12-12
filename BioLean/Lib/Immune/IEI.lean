@@ -1,5 +1,5 @@
 import BioLean.Lib.Immune.GOAnnotations
-import BioLean.Lib.Immune.IEIUniProt
+import BioLean.Lib.Immune.IEIReactome
 import BioLean.Lib.Immune.IEISteps1
 import BioLean.Lib.Immune.IEISteps2
 import BioLean.Lib.Immune.IEISymptoms1
@@ -13,12 +13,13 @@ v2026-12-09 (`phenotype.hpoa`, `genes_to_disease.txt`, `hp-base.obo`) and Orphad
 The 559 inborn errors of the G2 list, one `Row` each, in the order of `data/immunology/iei.tsv`.
 Steps reuse the GO immune statements of task G2.3 by name (`GO.gene_...`); a gene with none takes its other
 experimental GO process statements (`GO.other_...`, task G2.9b); a gene with neither, the cited text of its UniProt
-Function note (`GO.uniprot_...`, task G2.13). Symptoms are the HPO statements of the matched OMIM
+Function note (`GO.uniprot_...`, task G2.13); a protein with none of these, the reactions Reactome curates it in
+(`GO.reactome_...`, task G2.13b). Symptoms are the HPO statements of the matched OMIM
 disease; a row with none takes Orphanet's own annotations of its Orphanet disorders (task G2.9d).
 
-G2 inborn-errors share: 409 of 559 rows have a broken step and an immune symptom, each with a paper.
-Beside it: 517 rows with a step (262 from immune GO processes, 221 from the gene's other
-GO processes, 34 from UniProt), 428 with a symptom (410 from HPO, 18 from Orphanet). -/
+G2 inborn-errors share: 419 of 559 rows have a broken step and an immune symptom, each with a paper.
+Beside it: 531 rows with a step (262 from immune GO processes, 223 from the gene's other
+GO processes, 34 from UniProt, 12 from Reactome), 428 with a symptom (410 from HPO, 18 from Orphanet). -/
 
 namespace BioLean.Immune.IEI
 open BioLean
@@ -111,7 +112,7 @@ def row012 : Row :=
 def row013 : Row :=
   { id := "ALPI / ALPI deficiency / T7.3", gene := some NCBIGene_248, diseases := [],
     cause := [],
-    steps := [],
+    steps := GO.reactome_UniProtKB_P09923.statements,
     symptoms := [] }
 
 /-- ALPK1 / Retinal dystrophy, optic nerve oedema, splenomegaly, anhidrosis, and headache (ROSAH) / T7.3 -/
@@ -1070,7 +1071,7 @@ def row149 : Row :=
 def row150 : Row :=
   { id := "FANCA / Fanconi Anemia Type A / T9", gene := some NCBIGene_2175, diseases := [OMIM_227650],
     cause := [causes NCBIGene_2175 OMIM_227650 [iuis "omim"]],
-    steps := [],
+    steps := GO.reactome_UniProtKB_O15360.statements,
     symptoms := [] }
 
 /-- FANCB / Fanconi Anemia Type B / T9 -/
@@ -1105,7 +1106,7 @@ def row154 : Row :=
 def row155 : Row :=
   { id := "FANCF / Fanconi Anemia Type F / T9", gene := some NCBIGene_2188, diseases := [OMIM_603467],
     cause := [causes NCBIGene_2188 OMIM_603467 [iuis "omim"]],
-    steps := [],
+    steps := GO.reactome_UniProtKB_Q9NPI8.statements,
     symptoms := symptoms_OMIM_603467 }
 
 /-- FANCI / Fanconi Anemia Type I / T9 -/
@@ -1588,7 +1589,7 @@ def row223 : Row :=
 def row224 : Row :=
   { id := "IL21R / IL-21R deficiency / T1.3", gene := some NCBIGene_50615, diseases := [OMIM_615207],
     cause := [causes NCBIGene_50615 OMIM_615207 [iuis "omim"]],
-    steps := [],
+    steps := GO.reactome_UniProtKB_Q9HBE5.statements,
     symptoms := symptoms_OMIM_615207 }
 
 /-- IL23R / IL-23R deficiency / T6.1 -/
@@ -1896,7 +1897,7 @@ def row267 : Row :=
 def row268 : Row :=
   { id := "LPIN2 / Chronic recurrent multifocal osteomyelitis and congenital dyserythropoietic anemia (Majeed syndrome) / T7.3", gene := some NCBIGene_9663, diseases := [OMIM_609628],
     cause := [causes NCBIGene_9663 OMIM_609628 [iuis "omim"]],
-    steps := [],
+    steps := GO.reactome_UniProtKB_Q92539.statements,
     symptoms := symptoms_OMIM_609628 }
 
 /-- LRBA / LRBA deficiency / T4.3 -/
@@ -2596,14 +2597,14 @@ def row367 : Row :=
 def row368 : Row :=
   { id := "PSMB10 / PRAAS- CANDLE / T7.3", gene := some NCBIGene_5699, diseases := [OMIM_619175],
     cause := [causes NCBIGene_5699 OMIM_619175 [iuis "mondo"]],
-    steps := [],
+    steps := GO.reactome_UniProtKB_P40306.statements,
     symptoms := symptoms_OMIM_619175 }
 
 /-- PSMB10 / PSMB10 associated Omenn Syndrome / T1.3 -/
 def row369 : Row :=
   { id := "PSMB10 / PSMB10 associated Omenn Syndrome / T1.3", gene := some NCBIGene_5699, diseases := [OMIM_620807],
     cause := [causes NCBIGene_5699 OMIM_620807 [iuis "mondo"]],
-    steps := [],
+    steps := GO.reactome_UniProtKB_P40306.statements,
     symptoms := symptoms_OMIM_620807 }
 
 /-- PSMB4 / PRAAS- CANDLE / T7.3 -/
@@ -2729,7 +2730,7 @@ def row386 : Row :=
 def row387 : Row :=
   { id := "RAG2 / RAG2 deficiency / T1.2", gene := some NCBIGene_5897, diseases := [OMIM_601457],
     cause := [causes NCBIGene_5897 OMIM_601457 [iuis "model"]],
-    steps := [],
+    steps := GO.reactome_UniProtKB_P55895.statements,
     symptoms := symptoms_ORPHA_331206 }
 
 /-- RANBP2 / Acute necrotizing encephalopathy / T6.8 -/
@@ -2820,7 +2821,7 @@ def row399 : Row :=
 def row400 : Row :=
   { id := "RHBDF2 / iRHOM deficiency / T4.5", gene := some NCBIGene_79651, diseases := [],
     cause := [],
-    steps := [],
+    steps := GO.reactome_UniProtKB_Q6PJF5.statements,
     symptoms := [] }
 
 /-- RHOG / RHOG deficiency / T4.1 -/
@@ -2862,7 +2863,7 @@ def row405 : Row :=
 def row406 : Row :=
   { id := "RMRP / Cartilage hair hypoplasia (CHH) / T2.4", gene := some NCBIGene_6023, diseases := [OMIM_250250],
     cause := [causes NCBIGene_6023 OMIM_250250 [iuis "name"]],
-    steps := [],
+    steps := GO.other_RNAcentral_URS000075C8FA_9606.statements,
     symptoms := symptoms_OMIM_250250 }
 
 /-- RNASEH2A / RNASEH2A deficiency, AGS4 / T7.1 -/
@@ -3170,7 +3171,7 @@ def row449 : Row :=
 def row450 : Row :=
   { id := "SRP19 / SRP19 deficiency / T5.1", gene := some NCBIGene_6728, diseases := [],
     cause := [],
-    steps := [],
+    steps := GO.reactome_UniProtKB_P09132.statements,
     symptoms := [] }
 
 /-- SRP54 / SRP54 deficiency / T5.1 -/
@@ -3401,7 +3402,7 @@ def row482 : Row :=
 def row483 : Row :=
   { id := "TERC / DKCA1 / T9", gene := some NCBIGene_7012, diseases := [OMIM_127550],
     cause := [causes NCBIGene_7012 OMIM_127550 [iuis "omim"]],
-    steps := [],
+    steps := GO.other_RNAcentral_URS00004A7003_9606.statements,
     symptoms := symptoms_OMIM_127550 }
 
 /-- TERT / DKCA2 / T9 -/
@@ -3583,7 +3584,7 @@ def row508 : Row :=
 def row509 : Row :=
   { id := "TNFRSF9 / CD137 deficiency (41BB) / T4.7", gene := some NCBIGene_3604, diseases := [OMIM_620282],
     cause := [causes NCBIGene_3604 OMIM_620282 [iuis "gene"]],
-    steps := [],
+    steps := GO.reactome_UniProtKB_Q07011.statements,
     symptoms := symptoms_OMIM_620282 }
 
 /-- TNFSF11 / TNFSF11 deficiency associated osteopetrosis / T6.8 -/
@@ -3842,7 +3843,7 @@ def row545 : Row :=
 def row546 : Row :=
   { id := "VPS45 / VPS45 deficiency (SCN5) / T5.1", gene := some NCBIGene_11311, diseases := [OMIM_615285],
     cause := [causes NCBIGene_11311 OMIM_615285 [iuis "gene"]],
-    steps := [],
+    steps := GO.reactome_UniProtKB_Q9NRW7.statements,
     symptoms := symptoms_OMIM_615285 }
 
 /-- WAS / Wiskott-Aldrich syndrome (WAS LOF) / T2.1 -/
@@ -4500,8 +4501,8 @@ def rows : List Row := [
 
 /-! The counts the script printed, checked by the kernel. -/
 theorem rows_length : rows.length = 559 := by decide +kernel
-theorem with_steps : (rows.filter (hasPaper ·.steps)).length = 517 := by decide +kernel
+theorem with_steps : (rows.filter (hasPaper ·.steps)).length = 531 := by decide +kernel
 theorem with_symptoms : (rows.filter (hasPaper ·.symptoms)).length = 428 := by decide +kernel
-theorem with_paper : (rows.filter Row.withPaper).length = 409 := by decide +kernel
+theorem with_paper : (rows.filter Row.withPaper).length = 419 := by decide +kernel
 
 end BioLean.Immune.IEI
