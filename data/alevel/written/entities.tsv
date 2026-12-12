@@ -827,7 +827,7 @@ mutant_polypeptide	chemical	BLN:mutant_polypeptide	polypeptide encoded by a muta
 one_triplet_mutation	process	BLN:one_triplet_mutation	gene mutation confined to one base triplet
 frame_shift	process	BLN:frame_shift	frame shift
 downstream_triplet	gene	BLN:downstream_triplet	base triplet downstream of the mutation point
-reading_frame	phenotype	BLN:reading_frame	reading frame in which a base triplet is read
+reading_frame	phenotype	BLN:reading_frame	reading frame of a base triplet
 totipotent_cell	cellType	CL:0000052	totipotent stem cell
 pluripotent_cell	cellType	CL:0002248	pluripotent stem cell
 multipotent_cell	cellType	CL:0000048	multi fate stem cell
@@ -918,7 +918,7 @@ terminator_addition	process	BLN:terminator_addition	addition of a terminator reg
 transcription_termination	process	GO:0006353	DNA-templated transcription termination
 vector	gene	SO:0000440	vector_replicon
 recombinant_vector	gene	BLN:recombinant_vector	vector carrying an inserted DNA fragment
-fragment_insertion	process	BLN:fragment_insertion	insertion of a DNA fragment into a vector with restriction endonucleases and ligase
+fragment_insertion	process	BLN:fragment_insertion	insertion of a DNA fragment into a vector by restriction and ligation
 dna_ligase	protein	BLN:dna_ligase	DNA ligase
 ligation	process	BLN:ligation	joining of DNA fragments by their sugar-phosphate backbones
 host_transformation	process	BLN:host_transformation	transformation of host cells with a vector
@@ -929,7 +929,7 @@ gm_organism	taxon	OBI:0302859	genetically modified organism
 vntr	gene	SO:0000643	minisatellite (variable number tandem repeat, VNTR)
 tandem_repeat	gene	SO:0000705	tandem_repeat
 variable_repeat_number	phenotype	BLN:variable_repeat_number	variable number of repeats between individuals
-vntr_match_probability	phenotype	BLN:vntr_match_probability	probability of two individuals having the same VNTRs
+vntr_match_probability	phenotype	BLN:vntr_match_probability	chance of an identical VNTR set in two individuals
 very_low	phenotype	BLN:very_low	very low
 gene_expression_regulation	process	GO:0010468	regulation of gene expression
 silent_mutation	process	BLN:silent_mutation	gene mutation that leaves the encoded amino acid unchanged
