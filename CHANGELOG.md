@@ -2,6 +2,19 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-12 (G3.12b: checklists for the 21 small diseases with an approved drug)
+
+- **21 small diseases now have the four checklists, all imported as the large ones are; 13 are complete.** The 5
+  infections have no gene import, and atherosclerosis, pulmonary emphysema and pulmonary fibrosis have no DisMech
+  file, so 8 cannot count toward G3 as the measure stands (question under Blocked on Dan). G3 stays 0 of 100 small:
+  no small disease has a model.
+- **Drug to step for small diseases: 35 of 163 drugs join a step** (diseases with steps). Pathogen drugs join almost
+  none (malaria 0 of 20, influenza 0 of 20, HIV 2 of 41), as G3.12c expects; all 19 hemophilia A drugs join.
+- **A subtype's DisMech file cannot be picked by rule.** Nearest MONDO subtype by name chose HIV wasting syndrome for
+  HIV and graphite pneumoconiosis for pulmonary fibrosis, so the two subtype files used (AIDS, paralytic
+  poliomyelitis) are named in the script and checked against MONDO at build time.
+- **Nearest to the bar: atypical HUS, sickle cell disease, hemophilia A** (`docs/g3-joins.md`, "G3.12b").
+
 ## 2026-12-12 (G3.13d: Parkinson's symptoms, import first)
 
 - **Parkinson's symptoms stay 19 of 124 (15.3 percent); no share moves.** 11 links with an Opus extractor (hyposmia,
