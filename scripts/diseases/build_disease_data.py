@@ -465,14 +465,7 @@ query($id: String!, $index: Int!, $size: Int!) {
 """
 
 
-def fetch_opentargets_version(cache_dir: Path, refresh: bool) -> str:
-    cache_path = cache_dir / "opentargets" / "meta.json"
-    if cache_path.exists() and not refresh:
-        meta = json.loads(cache_path.read_text(encoding="utf-8"))
-    else:
-        meta = ot_graphql("{ meta { dataVersion { year month } } }", {})["meta"]
-        cache_path.parent.mkdir(parents=True, exist_ok=True)
-        cache_path.write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
+def check_opentargets_version(meta: dict[str, Any]) -> str:
     dv = meta["dataVersion"]
     version = f"{dv['year']}.{dv['month']}"
     if version != OT_EXPECTED_DATA_VERSION:
@@ -483,6 +476,21 @@ def fetch_opentargets_version(cache_dir: Path, refresh: bool) -> str:
     return version
 
 
+def live_opentargets_meta() -> dict[str, Any]:
+    return ot_graphql("{ meta { dataVersion { year month } } }", {})["meta"]
+
+
+def fetch_opentargets_version(cache_dir: Path, refresh: bool) -> str:
+    cache_path = cache_dir / "opentargets" / "meta.json"
+    if cache_path.exists() and not refresh:
+        meta = json.loads(cache_path.read_text(encoding="utf-8"))
+    else:
+        meta = live_opentargets_meta()
+        cache_path.parent.mkdir(parents=True, exist_ok=True)
+        cache_path.write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
+    return check_opentargets_version(meta)
+
+
 def fetch_opentargets_genetic_targets(
     mondo_id: str, cache_dir: Path, refresh: bool
 ) -> dict[str, Any]:
@@ -490,7 +498,15 @@ def fetch_opentargets_genetic_targets(
     ot_id = OT_DISEASE_ID_OVERRIDES.get(mondo_id, mondo_id.replace(":", "_"))
     cache_path = cache_dir / "opentargets" / f"genetic_{ot_id}.json"
     if cache_path.exists() and not refresh:
-        return json.loads(cache_path.read_text(encoding="utf-8"))
+        cached = json.loads(cache_path.read_text(encoding="utf-8"))
+        if cached.get("data_version") != OT_EXPECTED_DATA_VERSION:
+            raise RuntimeError(
+                f"{cache_path} holds Open Targets {cached.get('data_version')}, not the pinned "
+                f"{OT_EXPECTED_DATA_VERSION}; rerun with --refresh."
+            )
+        return cached
+    # The endpoint is unversioned: check the live release before every download.
+    data_version = check_opentargets_version(live_opentargets_meta())
     rows: list[dict[str, Any]] = []
     disease: dict[str, Any] | None = None
     index, size = 0, 200
@@ -506,6 +522,7 @@ def fetch_opentargets_genetic_targets(
     if ot_id != mondo_id.replace(":", "_") and mondo_id not in (disease.get("dbXRefs") or []):
         raise RuntimeError(f"Open Targets {ot_id} does not cross-reference {mondo_id}")
     result = {
+        "data_version": data_version,
         "ot_id": disease["id"],
         "name": disease["name"],
         "rows": [r for r in rows if genetic_score(r) >= OT_GENETIC_CUT],
