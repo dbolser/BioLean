@@ -14,12 +14,12 @@ def rows(name):
 def test_one_row_per_cell_with_known_verdicts():
     import def_functions as d
     got = rows('cell_def_functions.tsv')
-    assert len(got) == len({r['id'] for r in got}) == 177
+    assert len(got) == len({r['id'] for r in got}) == 189  # 177 of G2.17b, 12 of G2.17g (HuBMAP markers)
     assert {r['verdict'] for r in got} <= set(d.VERDICTS)
     stated = {r['id']: r for r in rows('cells_stated.tsv')}
-    for r in got:  # every cell had a definition paper and a marker but no function before G2.17b
+    for r in got:  # every cell had a definition paper and a marker (CL's or HuBMAP's) but no function
         s = stated[r['id']]
-        assert s['def_pmids'] and int(s['markers']) > 0 and int(s['functions']) == 0, r['id']
+        assert s['def_pmids'] and int(s['markers']) + int(s['hubmap_markers']) > 0 and int(s['functions']) == 0, r['id']
         assert all(int(s[k]) == 0 for k in ('go_functions', 'gocam_functions', 'mouse_go_functions')), r['id']
 
 

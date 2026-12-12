@@ -48,7 +48,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 - G2.9f papers for the 46 OMIM-disease inborn-error rows: Opus, delegated thread, 2026-12-12 14:40 UTC.
 - G2.16b checked lineage quotes for the 33 cells: Opus, delegated thread, 2026-12-12 16:42 UTC.
-- G2.17g definition-text functions for the 12 HuBMAP-marker cells: Opus, delegated thread, 2026-12-12 17:0x UTC.
 - G3.10 rheumatoid arthritis baseline (import-first): Opus, delegated thread, 2026-12-12 17:0x UTC.
 
 ## Ready
@@ -129,11 +128,14 @@ Days 1 to 3:
   they need only one is_a statement. Adapt the G3.5 search and checker (`scripts/evidence/link_evidence.py`, built
   for causal links) to one is_a and, for the other 20, one marker statement per cell; a sound quote is a paper for that
   statement. Skip if Dan allows the parent or child stand-in below.
-- **G2.17g Definition-text functions for the 12 cells HuBMAP gave their first marker** (small; from G2.16c, PR 72).
+- **G2.17h Papers for the functions of the 12 cells HuBMAP gave their first marker** (step out first; from G2.17g).
   Centroblast, centrocyte, T follicular regulatory cell, monocytoid B cell, thymic medullary and cortical macrophages,
-  immature NK T cell, 5 thymocyte stages: definition paper and a cited marker, no function. `def_functions.py`'s
-  `todo()` selects only cells with a CL marker; let it accept `hubmap_markers` too (it is the last value
-  `import_cl.build` returns), then run G2.17b's route (pending, Haiku then an Opus recheck) on these 12. Up to 12 cells.
+  immature NK T cell, 5 thymocyte stages: none of their CL definitions states a function, and GO, GO-CAM and MGI give
+  none (G2.17). Known candidates: somatic hypermutation (centroblast), germinal centre selection (centrocyte),
+  suppression of the germinal centre response (T follicular regulatory cell), phagocytosis of apoptotic thymocytes
+  (thymic macrophages). The 5 thymocyte stages have only development (beta selection), so they wait on G2.17f. Ask
+  Dan first about the parent stand-in (G2.17e): T follicular regulatory cell would take regulatory T cell's function.
+  Otherwise adapt G2.16b's search and checker to one `capable_of` statement per cell. Up to 7 cells.
 - **G2.17d Papers for the 11 functions the definitions state but their cited abstracts do not show** (bulk, small;
   from G2.17b, PR 52). Plasmablast and splenic marginal zone macrophage (no cited abstract says it), mature
   conventional dendritic cell, natural and CD8 CD25 regulatory T cells, tonsil centroblast, transitional and T1 B cells,
@@ -429,6 +431,10 @@ Any time:
 
 ## Done (last 7 days)
 
+- 2026-12-12 pull request 76 (G2.17g, Opus 5.5): definition-text functions for the 12 cells HuBMAP gave their
+  first marker. **Cells share stays 92 of 576 (16.0 percent).** None of the 12 CL definitions states a function
+  (location, markers, stage; "finish the process of beta selection" is development). `def_functions.py` now takes
+  HuBMAP markers (189 cells to read, was 177). Haiku via a subagent, 12 calls; no quote, so no Opus recheck.
 - 2026-12-12 pull request 74 (G3.13c, Opus 5.5): Parkinson's new symptom links. **Symptoms 15 to 19 of 124 (12.1 to
   15.3 percent), still Parkinson's lowest share; steps stay 6 of 38.** Sleep disturbance (aggregation; RBD quotes),
   anxiety and fatigue (lowered serotonergic transmission; Codex: the quotes measure SERT, not raphe neuron loss) and

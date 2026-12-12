@@ -18,6 +18,8 @@ CL:0000872	splenic marginal zone macrophage	not_supported	recognition and cleara
 CL:0000873	splenic metallophillic macrophage	no_function									claude-haiku-5-5 (agent)	0.0000
 CL:0000876	splenic white pulp macrophage	no_function									claude-haiku-5-5 (agent)	0.0000
 CL:0000881	perivascular macrophage	no_function									claude-haiku-5-5 (agent)	0.0000
+CL:0000882	thymic medullary macrophage	no_function									haiku (agent)	0.0000
+CL:0000883	thymic cortical macrophage	no_function									haiku (agent)	0.0000
 CL:0000898	naive T cell	no_function									claude-haiku-5-5 (agent)	0.0000
 CL:0000900	naive thymus-derived CD8-positive, alpha-beta T cell	no_function									claude-haiku-5-5 (agent)	0.0000
 CL:0000903	natural T-regulatory cell	rejected_on_recheck	with regulatory function	GO:0002682	regulation of immune system process	name				19464985: The abstract states that natural Treg cells raise the activation threshold for all immune responses, which regulates immune system processes. Recheck: The quote follows 'We speculate' in a review abstract that reports no evidence that natural Treg cells regulate immune responses.	claude-haiku-5-5 (agent),claude-opus-5-5 (agent)	0.0000
@@ -25,6 +27,7 @@ CL:0000904	central memory CD4-positive, alpha-beta T cell	no_function									cl
 CL:0000905	effector memory CD4-positive, alpha-beta T cell	no_function									claude-haiku-5-5 (agent)	0.0000
 CL:0000907	central memory CD8-positive, alpha-beta T cell	no_function									claude-haiku-5-5 (agent)	0.0000
 CL:0000913	effector memory CD8-positive, alpha-beta T cell	no_function									claude-haiku-5-5 (agent)	0.0000
+CL:0000914	immature NK T cell	no_function									haiku (agent)	0.0000
 CL:0000915	CD8-alpha-alpha-positive, alpha-beta intraepithelial T cell	no_function									claude-haiku-5-5 (agent)	0.0000
 CL:0000919	CD8-positive, CD25-positive, alpha-beta regulatory T cell	rejected_on_recheck	having suppressor function	GO:0002683	negative regulation of immune system process	name				19118505: The abstract describes CD8(+) regulatory T cells that suppress autoreactive CD4(+) cells and contribute to resistance to autoimmune disease, which is negative regulation of immunity. It does not mention CD25 specifically, so the match rests on the CD8(+) regulatory sublineage. Recheck: Refers to Qa-1/HLA-E-restricted CD8+ Treg broadly (not CD25+ specifically), and the quote names a research topic, not reported evidence of suppression.	claude-haiku-5-5 (agent),claude-opus-5-5 (agent)	0.0000
 CL:0000920	CD8-positive, CD28-negative, alpha-beta regulatory T cell	no_function									claude-haiku-5-5 (agent)	0.0000
@@ -159,6 +162,15 @@ CL:0002424	DN2b thymocyte	no_function									claude-haiku-5-5 (agent)	0.0000
 CL:0002460	CD8-alpha-negative thymic conventional dendritic cell	no_function									claude-haiku-5-5 (agent)	0.0000
 CL:0002529	CD1a-positive dermal dendritic cell	no_function									claude-haiku-5-5 (agent)	0.0000
 CL:0002679	natural helper lymphocyte	accepted	produce large amounts of TH2 cytokines	GO:0001816	cytokine production	name	20023630	mouse	These cells proliferate in response to IL2 and produce large amounts of T(H)2 cytokines such as IL5, IL6 and IL13.	20023630: The abstract shows the natural helper cells (the FALC Lin(-)c-Kit(+)Sca-1(+) cells it proposes to name natural helper cells) produce large amounts of cytokines. Recheck: The abstract reports that FALC Lin-c-Kit+Sca-1+ cells, which it names natural helper cells, produce large amounts of IL5, IL6 and IL13; the functional data come from mice.	claude-haiku-5-5 (agent),claude-opus-5-5 (agent)	0.0000
+CL:0009068	CD8aa(I) thymocyte	no_function									haiku (agent)	0.0000
+CL:0009069	CD8aa(II) thymocyte	no_function									haiku (agent)	0.0000
+CL:0009081	specified double negative thymocyte (Homo sapiens)	no_function									haiku (agent)	0.0000
+CL:0009082	committed double negative thymocyte (Homo sapiens)	no_function									haiku (agent)	0.0000
+CL:0009083	rearranging double negative thymocyte (Homo sapiens)	no_function									haiku (agent)	0.0000
+CL:0009111	centrocyte	no_function									haiku (agent)	0.0000
+CL:0009112	centroblast	no_function									haiku (agent)	0.0000
+CL:0009113	T follicular regulatory cell	no_function									haiku (agent)	0.0000
+CL:0009114	monocytoid B cell	no_function									haiku (agent)	0.0000
 CL:0011018	lymphoid tissue–inducer cell	accepted	interact with mesenchymal cells through lymphotoxin and tumor necrosis factor	GO:0007267	cell-cell signaling	name	19029905	human	the functional ability to interact with mesenchymal cells through lymphotoxin and tumor necrosis factor	19029905: The abstract states LTi cells signal to mesenchymal cells via lymphotoxin and TNF, which is cell-cell signaling. Recheck: Human LTi cells are shown functionally to interact with mesenchymal cells through lymphotoxin and TNF, which is direct cell-cell signalling by this cell type.	claude-haiku-5-5 (agent),claude-opus-5-5 (agent)	0.0000
 CL:0017009	Axl+ dendritic cell, human	no_function									claude-haiku-5-5 (agent)	0.0000
 CL:0020002	mucosal-associated invariant T cell, human	not_supported	produce inflammatory cytokines	GO:0001816	cytokine production	name				26382249: The abstract describes the TCR repertoire and pairing of MAIT cells and does not report cytokine production by them. | 33352411: The abstract is a review of MAIT cell thymic development and tissue adaptation; it does not report that MAIT cells produce cytokines. | 35641678: The abstract says MAIT cells carry cytokine receptors and respond to stimuli, but it does not state that they produce cytokines. | 40781543: The abstract covers TCR repertoire selection and clonal expansion in thymic MAIT cells; it does not mention cytokine production.	claude-haiku-5-5 (agent)	0.0000
