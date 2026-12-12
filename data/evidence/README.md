@@ -22,5 +22,10 @@ statement each one's sound quotes go into.
 | `parkinsons/search-relevance` | first whole search, relevance order only | v1 |
 | `parkinsons/dismech` | the checker alone (Haiku) on DisMech's own 61 quotes for all 69 skeleton links (G3.11, `scripts/evidence/dismech_quotes.py`); `report.json` counts links at the bar | v2 |
 
+| `parkinsons/g3.6/check-haiku`, `check-sonnet` | the checker alone on the known quotes of the 20 G3.6 links (`g3.6/known_quotes.tsv`: program 12's 121, DisMech's 13) | v2 |
+| `parkinsons/g3.6/search-haiku`, `search-sonnet` | the whole search on the 20 links, Haiku or Sonnet as searcher, Haiku as checker; `-ref` is Opus re-checking the quotes marked sound | v2 |
+
+`parkinsons/g3.6/report.json` (`scripts/evidence/cheap_model_check.py`) compares them (G3.6).
+
 The sound quotes of `parkinsons/search` are rendered in `BioLean/Stress/Parkinsons/Searched.lean`.
 Results: `docs/programs/12-disease-pathophysiology.md`, section 16.

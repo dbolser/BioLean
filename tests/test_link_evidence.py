@@ -90,7 +90,7 @@ def checker_answer(system: str, prompt: str) -> dict:
 def args(tmp: pathlib.Path, links: pathlib.Path, **kw) -> object:
     base = dict(links=str(links), ids=None, out=str(tmp / "out"), lean=str(tmp / "Out.lean"), cache=str(tmp / "cache"),
                 no_cache=False, workers=2, queries=2, per_query=5, max_papers=10, batch=6, paragraphs=3,
-                searcher_model="s", checker_model="c", sort="both")  # fmt: skip
+                searcher_model="s", checker_model="c", sort="both", link_workers=1)  # fmt: skip
     base.update(kw)
     return type("A", (), base)()
 
@@ -153,6 +153,26 @@ def test_run_end_to_end(tmp_path: pathlib.Path, links_file: pathlib.Path) -> Non
     assert "kind := .inVitro" in lean and "kind := .mechanistic" in lean
     assert "made up" not in lean and "drives" not in lean
     assert lean.startswith("import BioLean\n") and lean.rstrip().endswith("end T")
+
+
+def test_full_text_server_error_reads_abstract_only(tmp_path: pathlib.Path) -> None:
+    def fail(url: str) -> str | None:
+        raise le.urllib.error.HTTPError(url, 500, "", None, None)  # type: ignore[arg-type]
+
+    assert le.EuropePMC(le.Cache(tmp_path), fail).full_text("PMC1") is None
+    assert le.Cache(tmp_path).get("http", le._key(f"{le.EPMC}/PMC1/fullTextXML")) is None  # not cached
+
+
+def test_links_in_parallel_keep_their_order(tmp_path: pathlib.Path) -> None:
+    p = tmp_path / "links.json"
+    p.write_text(json.dumps({"context": "Parkinson's disease", "links": [
+        {"id": i, "agent": LINK.agent, "effect": "raises", "target": LINK.target} for i in ("X1", "X2", "X3")]}))
+    s, c = FakeModel("searcher", searcher_answer), FakeModel("checker", checker_answer)
+    summary = le.cmd_run(args(tmp_path, p, link_workers=3, lean=None), s, c,
+                         le.EuropePMC(le.Cache(tmp_path / "cache"), FakeWeb()))  # fmt: skip
+    assert [x["link"] for x in summary["links"]] == ["X1", "X2", "X3"]
+    ids = [r["id"] for r in le.read_tsv(tmp_path / "out" / "marks.tsv")]
+    assert ids == [f"{k}-0{i}" for k in ("X1", "X2", "X3") for i in range(1, 5)]
 
 
 def test_cache_makes_a_rerun_free(tmp_path: pathlib.Path, links_file: pathlib.Path) -> None:
