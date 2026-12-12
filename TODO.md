@@ -47,7 +47,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 ## In progress
 
 - **G1.9c AQA section 3.4 plain rows** (Opus 5.5 delegate, 2026-12-12 11:5x UTC; judged with the C13 subagent route).
-- **G3.12 ChEMBL drug-to-target links for every disease** (PR 60, Opus 5.5 delegate, 2026-12-12 12:0x UTC; checks green, babysitting).
 - **G1.11b Compile the Kimball claims** (PR 41; Opus review-fix agent for its 13 CodeRabbit threads, 2026-12-12 09:5x UTC).
 
 ## Ready
