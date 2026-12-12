@@ -13,7 +13,7 @@ from scripts.coverage import facts, g1, judge, readback, select_claims
 def test_every_textbook_statement_reads_back() -> None:
     st = readback.statements()
     written = [s for s in st.values() if s.module.startswith("BioLean.Lib.ALevel.")]
-    assert len(written) == 748  # claims written per specification row: 391 for 3.1 (G1.4), 149 for 3.2 (G1.9a), 208 for 3.4 (G1.9c)
+    assert len(written) == 839  # claims written per specification row: 391 for 3.1 (G1.4), 149 for 3.2 (G1.9a), 91 for 3.3 (G1.9b), 208 for 3.4 (G1.9c)
     assert len(st) - len(written) == 1965  # 2,071 definitions; 106 ids restated in round 3 replace round 2's
     assert all(s.compiled for s in st.values())
     for sid in st:
@@ -236,9 +236,9 @@ def test_fact_controls(name: str) -> None:
 def test_g1_reports_heading_rows() -> None:
     meta = g1.counts()["_meta"]
     assert (meta["heading_rows"], meta["heading_rows_pinned"], meta["required_facts"]) == (121, 12, 73)
-    # Claims written for section 3.1 (G1.4) state 59 of its 73 facts after the G1.9c selector rerun (57 before, 58 on
-    # G1.4's own run); before G1.4, none was stated.
-    assert (meta["pinned_rows_judged"], meta["facts_judged"], meta["facts_stated"]) == (12, 73, 59)
+    # Claims written for section 3.1 (G1.4) state 62 of its 73 facts after the G1.9b selector rerun (59 after G1.9c's,
+    # 57 before, 58 on G1.4's own run); before G1.4, none was stated.
+    assert (meta["pinned_rows_judged"], meta["facts_judged"], meta["facts_stated"]) == (12, 73, 62)
 
 
 # Choosing claims with the judge in the loop (task G1.12)
@@ -286,7 +286,7 @@ def test_rows_read_mapper_claims_then_chosen_then_written_ones() -> None:
 
 def test_g1_after_selection() -> None:
     g = g1.counts()["AQA knowledge rows (G1)"]
-    assert (g["whole"], g["part"], g["none"], g["no claims"]) == (102, 88, 16, 95)  # after G1.9c (section 3.4 plain rows); 61 after G1.9a, 38 after G1.4
+    assert (g["whole"], g["part"], g["none"], g["no claims"]) == (112, 79, 18, 92)  # after G1.9b (section 3.3 plain rows); 102 after G1.9c, 61 after G1.9a, 38 after G1.4
 
 
 def test_select_prompt_changes_bump_the_version() -> None:
@@ -320,6 +320,10 @@ def test_written_claims_are_emitted_compiled_and_mapped() -> None:
     rows = [r for r in spec.values() if r.board == "AQA" and r.spec_id.startswith("3.2.") and r.kind in judge.KNOWLEDGE_KINDS]
     plain = [r.spec_id for r in rows if not facts.is_heading(*r.key, r.paraphrase)]
     assert len(plain) == 21 and {r for f in claims if f["file"] == "aqa-3.2" for r in f["rows"]} == set(plain)
+    # Section 3.3 (G1.9b): the same; only 5 of its 26 knowledge rows are plain.
+    rows = [r for r in spec.values() if r.board == "AQA" and r.spec_id.startswith("3.3.") and r.kind in judge.KNOWLEDGE_KINDS]
+    plain = [r.spec_id for r in rows if not facts.is_heading(*r.key, r.paraphrase)]
+    assert len(plain) == 5 and {r for f in claims if f["file"] == "aqa-3.3" for r in f["rows"]} == set(plain)
     # Section 3.4 (G1.9c): the same.
     rows = [r for r in spec.values() if r.board == "AQA" and r.spec_id.startswith("3.4.") and r.kind in judge.KNOWLEDGE_KINDS]
     plain = [r.spec_id for r in rows if not facts.is_heading(*r.key, r.paraphrase)]
@@ -331,7 +335,7 @@ def test_local_terms_name_things_not_facts() -> None:
     from scripts.alevel import emit_written
 
     ents = emit_written.read_tsv(emit_written.ENTITIES_TSV)
-    assert sum(e["curie"].startswith("BLN:") for e in ents) == 284 and len(ents) == 490
+    assert sum(e["curie"].startswith("BLN:") for e in ents) == 323 and len(ents) == 542
     for e in ents:
         assert not e["label"].endswith(".") and len(e["label"].split()) <= 12, e
         assert not re.search(r"\b(is|are|has|have|because|so that|therefore|which)\b", e["label"]), e
@@ -345,9 +349,9 @@ def test_refinement_reads_back() -> None:
 def test_second_judge_on_the_written_sections() -> None:
     """Opus as a second judge. Section 3.1 (G1.4): 39 whole against Haiku's 37, the same verdict on 44 of 52; a
     record of that run, since the selector reruns have changed some rows' claims. Section 3.2 (G1.9a), current
-    inputs: 21 whole, as Haiku (all plain rows), the same verdict on all 35 judgeable rows. Before the G1.9c
-    selector rerun Opus marked the history-of-science row 3.2.1.3-5 in part (20 of 37, 36 the same); the rerun
-    re-judged the 16 rows whose claims changed."""
+    inputs: 21 whole (all plain rows), Haiku 22; the same verdict on 34 of 35 judgeable rows (3.2.3-6, a heading row,
+    whole for Haiku only). Before the G1.9c selector rerun Opus marked the history-of-science row 3.2.1.3-5 in part
+    (20 of 37, 36 the same); the G1.9c and G1.9b reruns re-judged the 16 and 11 rows whose claims changed."""
     rows = {r.key: r for r in judge.load_rows()}
     opus31 = judge.load_verdicts(judge.JUDGE_DIR / "written-3.1-opus.tsv")
     assert len(opus31) == 52 and sum(v["verdict"] == "yes" for v in opus31.values()) == 39
@@ -355,12 +359,22 @@ def test_second_judge_on_the_written_sections() -> None:
     haiku = judge.load_verdicts(g1.VERDICTS_TSV)
     assert len(opus) == 35 and all(v["input_sha256"] == judge.input_sha256(rows[k]) for k, v in opus.items())
     assert sum(v["verdict"] == "yes" for v in opus.values()) == 21
-    assert sum(haiku[k]["verdict"] == "yes" for k in opus) == 21
-    assert sum(haiku[k]["verdict"] == v["verdict"] for k, v in opus.items()) == 35
+    assert sum(haiku[k]["verdict"] == "yes" for k in opus) == 22
+    assert sum(haiku[k]["verdict"] == v["verdict"] for k, v in opus.items()) == 34
     # Section 3.4 (G1.9c), selector and judges run through C13's subagent route (model "<m> (agent)"): Opus 35 whole
-    # of 42 judgeable rows (all 34 plain rows), Haiku 36; the same verdict on 40 of 42.
+    # of 42 judgeable rows (all 34 plain rows), Haiku 36; the same verdict on 40 of 42. After the G1.9b selector rerun
+    # (10 rows re-judged): Opus 36, Haiku 37, the same verdict on 40.
     opus34 = judge.load_verdicts(judge.JUDGE_DIR / "written-3.4-opus.tsv")
     assert len(opus34) == 42 and all(v["input_sha256"] == judge.input_sha256(rows[k]) for k, v in opus34.items())
-    assert sum(v["verdict"] == "yes" for v in opus34.values()) == 35
-    assert sum(haiku[k]["verdict"] == "yes" for k in opus34) == 36
+    assert sum(v["verdict"] == "yes" for v in opus34.values()) == 36
+    assert sum(haiku[k]["verdict"] == "yes" for k in opus34) == 37
     assert sum(haiku[k]["verdict"] == v["verdict"] for k, v in opus34.items()) == 40
+    # Section 3.3 (G1.9b): all 5 plain rows whole for both judges; of 19 judgeable rows Opus 6 whole, Haiku 7 (the
+    # heading row 3.3.2-4); the same verdict on 15 of 19.
+    plain33 = {"3.3.1-2", "3.3.3-1", "3.3.3-2", "3.3.4.1-1", "3.3.4.1-3"}
+    opus33 = judge.load_verdicts(judge.JUDGE_DIR / "written-3.3-opus.tsv")
+    assert len(opus33) == 19 and all(v["input_sha256"] == judge.input_sha256(rows[k]) for k, v in opus33.items())
+    assert all(opus33[("AQA", r)]["verdict"] == haiku[("AQA", r)]["verdict"] == "yes" for r in plain33)
+    assert sum(v["verdict"] == "yes" for v in opus33.values()) == 6
+    assert sum(haiku[k]["verdict"] == "yes" for k in opus33) == 7
+    assert sum(haiku[k]["verdict"] == v["verdict"] for k, v in opus33.items()) == 15
