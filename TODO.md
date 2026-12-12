@@ -49,7 +49,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - G3.12d first small disease models (aHUS, sickle cell, hemophilia A): Opus, delegated thread, 2026-12-12 21:3x UTC.
 - G2.16d the 27 cells G2.16b left out (reviews first): Opus, delegated thread, 2026-12-12 22:3x UTC.
 - G3.10d RA symptom search (small batches, Opus recheck): Opus, delegated thread, 2026-12-12 22:3x UTC.
-- G1.12k claims for what Opus finds missing on 4 more heading rows: Opus, delegated thread, 2026-12-12 22:3x UTC.
 
 ## Ready
 
