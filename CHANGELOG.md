@@ -18,6 +18,30 @@ no cell while lineage has no paper, so it was not imported. A parent's or child'
 of the 18 (parent 5, child 10); that is Dan's call (TODO.md, Blocked on Dan). CL comments cite 17 more PMIDs
 (mostly the dendritic-cell ontology paper, PMID 19243617); none would move a cell, so they are left out.
 
+## 2026-12-12 (G1.12: choosing claims with the judge in the loop)
+
+- **G1 is 0.3 percent: 1 of 301 AQA knowledge rows is said whole** by its compiled claims read back in English, after
+  a retriever (BM25 over read-backs and textbook sentences, top 20) and a Haiku selector chose each row's claims and
+  the ordinary judge ruled on them. In part 54 to 97, none 58 to 50, no claim 189 to 153. The whole row is "copying
+  of DNA happens during interphase". Cost $0.35 for all 301 rows.
+- **The library limits G1, not the mapper.** For 175 rows the selector found nothing in 20 candidates; the selector
+  is looser than the judge (28 of its 126 choices judged "no"). Writing claims per row (G1.4) moves G1, not retrieval.
+  `docs/g1-judge.md`, "Choosing claims with the judge in the loop".
+
+## 2026-12-12 (G2.5: GO-CAM importer)
+
+- **11,023 statements from 1,165 human GO-CAM models, every one citing a paper** (`BioLean/Lib/Immune/GOCAM*.lean`,
+  3,178 papers, three modules; built in 38 s). A model is used when it is in production, human, and names a G2 cell,
+  process or gene product. Each asserted edge is lifted to a class-level claim the way GO's own export reads it (an
+  activity is named by its enabler); each edge's ECO class and reference are kept as evidence.
+- **The I5 pilot** (T cell receptor signalling, `gomodel:685de18700002961`): 63 edges, 52 compiled with a paper, 1 with
+  only a GO_REF, 10 part_of edges used as context; 40 statements.
+- **Dropped for no paper: 8,382 of 33,542 edges**, most from the Reactome-derived models: all 280 human ones cite only
+  Reactome ids (as PR 25 found). Curated models cite papers well: 20,067 of 21,563 of their statements keep one.
+  5,053 edges are left out by relation, mainly process part_of process (1,472), which does not lift to a class claim.
+- **G2.17: GO-CAM adds no cell to the share.** Activities that occur in a G2 cell give 132 functions on 22 cells, but
+  they are cells that already had one, except resting double-positive thymocyte (no marker). None of the 173 cells
+  with a definition paper and a marker but no function gains one. **Cells share stays 64 of 576.**
 ## 2026-12-12 (G2.8: Reactome's immune reactions in Lean)
 
 All 1,917 reactions of the G2 list are stated from Reactome's BioPAX file (release 98) and `ReactionPMIDS.txt`, with

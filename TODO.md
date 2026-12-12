@@ -39,7 +39,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 | id | goal | measure | now |
 |---|---|---|---|
-| G1 | Formalise 90 percent of A-level biology in Lean | share of AQA 7402 knowledge rows (`data/alevel/spec.tsv`) whose claims all compile and, read back in English, say the whole row. OCR A and 200 mark-scheme points are checks we do not tune to | 0 percent: 0 of 301 AQA knowledge rows said whole by their compiled claims read back in English; 54 in part, 58 not at all, 189 with no mapped claim (`scripts/coverage/g1.py`, Haiku judge, `docs/g1-judge.md`). 121 rows are topic headings; 12 (section 3.1) are judged against 73 pinned required facts. The G1.1 keyword baseline was 17.6 percent |
+| G1 | Formalise 90 percent of A-level biology in Lean | share of AQA 7402 knowledge rows (`data/alevel/spec.tsv`) whose claims all compile and, read back in English, say the whole row. OCR A and 200 mark-scheme points are checks we do not tune to | 0.3 percent: 1 of 301 AQA knowledge rows said whole by their compiled claims read back in English; 97 in part, 50 not at all, 153 with no claim (`scripts/coverage/g1.py`, Haiku judge, `docs/g1-judge.md`; claims chosen with the judge in the loop, G1.12). 121 rows are topic headings; 12 (section 3.1) are judged against 73 pinned required facts. The G1.1 keyword baseline was 17.6 percent |
 | G2 | Capture 90 percent of human immunology, with evidence, in a formal model | the lowest of five shares, each stated in Lean with a paper: immune cells (CL, 576), processes (GO, 662), genes (GO annotation, 1,364), reactions (Reactome, 1,917), inborn errors (IUIS, 559); lists in `data/immunology/` | 12.0 percent, set by cells: cells 69 of 576 (12.0), processes 258 of 662 (39.0), genes 1,364 of 1,364 (by construction), reactions 1,894 of 1,917 (98.8; 505 in full), inborn errors 344 of 559 (61.5). PRs 29 to 35 and 39 |
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 0 of 100 small. Parkinson's lowest share 0 (genes, treatments); steps 15.8 percent |
 
@@ -53,7 +53,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   unit below 25 of 30 true to text. Skip past-A-level pages (8.3, 8.7, 8.8, most of 19's organism profiles).
   Consider adding 7.6 (sex linkage), 15.11 (taxes and kineses), 20.5 (chi-squared). Then grounding and
   the round-2 fields as for OpenStax. `docs/g1-cc-by-textbooks.md`, "G1.10".
-- **G2.5** GO-CAM importer. Opus 5.5 (claudeAgent_personal), delegated worktree, started 2026-12-12 06:40 UTC.
 - **G3.8** Parkinson's genes and treatments joined to the model. Fable 5.2, delegated worktree, started 2026-12-12 06:51 UTC.
 
 ## Ready
@@ -90,9 +89,10 @@ Days 1 to 3:
   dendritic cell, alpha-beta T cell and 14 others have all three but no paper (`import_cl.py` prints them). Adapt the
   G3.5 search and checker (`scripts/evidence/link_evidence.py`, built for causal links) to one is_a and one marker statement per cell; a
   sound quote is a paper for that statement. Up to 18 cells. Skip if Dan allows the parent or child stand-in below.
-- **G2.17 Functions for the other 185 cells** (code; after G2.5). 185 cells with a definition paper and a marker
-  still have no function from CL or GO's `occurs_in`. GO-CAM models state `occurs_in` a CL cell too (G2.5's
-  importer); count them first. Inherited functions would cover all 185 but need Dan's call (Blocked).
+- **G2.17 Functions for the other 173 cells** (code). 173 cells (the script's count; the board said 185) with a
+  definition paper and a marker still have no function. G2.5 checked GO-CAM: its `occurs_in` a cell edges give 132
+  functions on 22 cells, but none of the 173 (all broad types that already had one). Next options: inherited
+  functions (Dan's call, Blocked), or a cell-function source keyed by fine CL types (CellMarker 2.0, HPA single cell).
 - **G2.7 note from G2.12:** CL definition papers are now attached to every statement of their cell
   (`BioLean.Lib.Immune.Cells`, ECO:0000304). Add them to G2.7's sample: does the paper support the
   definition, and the attached statement (an inferred is_a or a marker may not be in the paper)?
@@ -103,10 +103,9 @@ Days 1 to 3:
 
 - **C2 One database record must not establish a claim** (code). Lower the curated weight or need
   two papers; list every pinned result that moves.
-- **G1.12 Choose claims for a row with the judge in the loop** (code; after G1.2). The keyword
-  mapper picks up to 8 claims by shared terms; the judge says they rarely state the row. Retrieve
-  the top 20 compiled claims per row, let the Haiku judge pick the set, and see whether any row
-  reaches "yes" from claims we already have (`docs/g1-judge.md`).
+- **G1.12b Deeper retrieval, if worth $0.30** (code, small; from G1.12). Of the 181 claims the selector added, 17
+  came from candidates ranked 16 to 20; rerun `select_claims.py` with 40 candidates and see if any row moves. Not
+  likely to add "yes" rows: for 175 rows the selector chose nothing from 20 (`docs/g1-judge.md`).
 - **G1.13b to h Required facts for the other heading rows** (bulk; not ready: waits on Dan's call on the v1 merge route, under Blocked). One task per
   section, 109 rows: b 3.2 cells (20 heading rows), c 3.3 exchange (21), d 3.4 genetic information
   (10), e 3.5 energy transfers (5), f 3.6 response (28), g 3.7 genetics and populations (12), h 3.8
@@ -180,8 +179,6 @@ first; the larger task then scales it up.
   references and cell context where supplied. [Source survey](docs/research/sources-2026-12.md)
 - **I4. Reactome.** Compile cited inputs and outputs of one human respiration pathway and map them
   to A-level outcomes. [Source survey](docs/research/sources-2026-12.md)
-- **I5. GO-CAM.** Compile asserted RO edges in the human T cell receptor signalling model. Keep
-  edge-level ECO and references. [Source survey](docs/research/sources-2026-12.md)
 
 Any time:
 - **G2.15 Signals between cells, if wanted** (code, small). G2.1 found no source that says which
@@ -273,6 +270,14 @@ Any time:
   (14 of 16; `cells_def_refs.tsv`). **Cells share 64 to 69 of 576 (12.0 percent)**; 17 cells gain a paper, 5 with all three.
   18 still have none: their definitions cite only textbooks. Rule 4: no source cites lineage; CellMarker 2.0 states
   no data licence and markers alone move no cell, so not imported. Stand-in question under Blocked; G2.16b in Ready.
+- 2026-12-12 pull request 38 (G1.12, Opus 5.5): claims chosen per row with the judge in the loop (BM25 top 20 plus
+  the mapper's, Haiku picks, ordinary judge rules). **G1 0 to 0.3 percent (1 of 301 whole)**; in part 54 to 97, no
+  claim 189 to 153. Cost $0.35. The library, not the mapper, limits G1: writing claims per row (G1.4) is the lever.
+- 2026-12-12 pull request 36 (G2.5 with pilot I5, Opus 5.5): GO-CAM importer. **11,023 statements from 1,165 human
+  models, each citing a paper** (3,178 papers, 3 modules, 38 s build). Pilot (T cell receptor signalling): 63 edges,
+  52 compiled, 40 statements. 8,382 of 33,542 edges dropped for no paper; all 280 human Reactome-derived models cite
+  none (10 of 1,708 curated ones too). G2.17: 132 cell functions on 22 cells, none new to the share (stays 64 of 576).
+
 - 2026-12-12 pull request 35 (G2.8, Opus 5.5): all 1,917 Reactome immune reactions in Lean from BioPAX, 55,539
   statements in 12 modules. **Reactions share 1,894 of 1,917 (98.8 percent)**; 93.3 with own human papers only, 26.3
   stated in full. BioPAX drops polymer units (136 reactions). `docs/g2-reactome-import.md`.

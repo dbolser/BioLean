@@ -43,6 +43,7 @@ ROOT = pathlib.Path(__file__).parents[2]
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 import build_lists as bl  # noqa: E402
 import import_go  # noqa: E402
+import import_gocam  # noqa: E402
 sys.path.insert(0, str(ROOT))
 from biolean.evidence import lookup  # noqa: E402
 
@@ -270,7 +271,13 @@ def build(path, check=False):
         for g in d:
             entities[g] = GO_KIND[go_terms[g]['namespace']]
             if g not in terms: terms[g] = {'name': go_terms[g]['name'], 'lines': []}  # label from GO, for CellEntities
-    return terms, cells, facts, entities, left_out, papers, gofn, go_left, by_ref, pmid_of
+    camfn, camlab = import_gocam.cell_functions(check)
+    camfn = {c: d for c, d in camfn.items() if c in facts}
+    for d in camfn.values():
+        for g, k in d:
+            entities[g] = k
+            if g not in terms: terms[g] = {'name': camlab.get(g, g), 'lines': []}
+    return terms, cells, facts, entities, left_out, papers, gofn, go_left, camfn, by_ref, pmid_of
 
 
 HEADER = '''/-! # Cell Ontology immune cells: {what}
@@ -293,7 +300,7 @@ def emit_entities(terms, entities, sha):
     return out.getvalue()
 
 
-def emit_go(terms, cells, entities, gofn, years):
+def emit_go(terms, cells, entities, gofn, years, camfn):
     """The GO-derived functions (G2.14), one list per cell that has any."""
     codes = sorted({code for d in gofn.values() for ev in d.values() for _, code, _, _ in ev})
     n_st = sum(len(d) for d in gofn.values())
@@ -338,11 +345,55 @@ def goCapableOfF (a : Entity .cellType) (b : Entity .function) := goStmt (.rel R
             evs = ',\n     '.join(f'go{code} {p} {years[p]} {lean_str(gene)} {lean_str(q)}' for p, code, gene, q in ev)
             items.append(f'{GO_KIND_HELPER[entities[g]]} {c} {lean_name(g)}\n    [{evs}]')
         out.write(',\n  '.join(items) + ']\n\n')
+    write_gocam(out, terms, cells, camfn, years)
     out.write('end BioLean.Immune.CL\n')
     return out.getvalue()
 
 
-def emit_cells(terms, cells, facts, sha, counts, papers, years, gofn):
+def write_gocam(out, terms, cells, camfn, years):
+    """The GO-CAM-derived functions (G2.17), one list per cell that has any."""
+    ecos = sorted({eco for d in camfn.values() for ev in d.values() for eco, _, _ in ev})
+    out.write(f'''/-! ## Functions from GO-CAM models (task G2.17)
+
+An activity or process of a production human GO-CAM model that occurs_in one of the cells, directly or through part_of
+edges (`scripts/immunology/import_gocam.py`), gives `cell capable_of term`, with the evidence of those edges: ECO class,
+paper (0 for a GO_REF, which the note names) and model. Kept only when an item cites a paper.
+{sum(len(d) for d in camfn.values())} statements on {len(camfn)} cells. -/
+
+def camRelease : String := "GO-CAM, GO release {bl.GO_RELEASE}"
+
+''')
+    for eco in ecos:
+        e = lookup(eco)
+        out.write(f'/-- {eco}: {e.eco_label}. -/\n'
+                  f'def cam{eco.split(":")[1]} (pmid year : Nat) (ref m : String) : Evidence :=\n'
+                  f'  {{ pmid, year, kind := {e.lean_kind}, eco := some {lean_str(e.eco_id)},\n'
+                  f'    note := s!"gomodel:{{m}} {{ref}}, occurs_in this cell; {{camRelease}}" }}\n\n')
+    out.write('''def camStmt (c : Claim) (ev : List Evidence) : Statement :=
+  { id := s!"GOCAM-CL:{c}", text := toString c, claim := c, evidence := ev }
+
+def camCapableOfP (a : Entity .cellType) (b : Entity .process) := camStmt (.rel Rel.capableOf a b)
+def camCapableOfF (a : Entity .cellType) (b : Entity .function) := camStmt (.rel Rel.capableOf a b)
+
+''')
+    for cid in cells:
+        if cid not in camfn: continue
+        c = lean_name(cid)
+        items = []
+        for (g, k), ev in sorted(camfn[cid].items()):
+            evs = ',\n     '.join(x[2] for x in sorted(cam_item(eco, r, m, years) for eco, r, m in ev))
+            items.append(f'camCapableOf{"P" if k == "process" else "F"} {c} {lean_name(g)}\n    [{evs}]')
+        out.write(f'/-- {terms[cid]["name"]} -/\ndef gocam_{c} : List Statement := [\n  ' + ',\n  '.join(items) + ']\n\n')
+
+
+def cam_item(eco, ref, model, years):
+    """(sort key, Lean evidence) of one GO-CAM item: papers first; another reference keeps paper id 0 and is named."""
+    p, n = import_gocam.pmid(ref), eco.split(':')[1]
+    if p in import_gocam.KNOWN: return (0, p, f'cam{n} {p} {years[p]} "" {lean_str(model)}')
+    return (1, 0, f'cam{n} 0 0 {lean_str(ref)} {lean_str(model)}')
+
+
+def emit_cells(terms, cells, facts, sha, counts, papers, years, gofn, camfn):
     n, ev, dev = len(cells), lookup(ECO), lookup(DEF_ECO)
     out = io.StringIO()
     out.write('import BioLean.Lib.Immune.CellGOFunctions\n\n')
@@ -447,7 +498,8 @@ def Cell.withPaper (c : Cell) : Bool := hasPaper c.lineage && hasPaper c.markers
     for cid in cells:
         c = lean_name(cid)
         cite = f'Cell.cite [{", ".join(f"({p}, {years[p]})" for p in papers[cid])}] ' if papers[cid] else ''
-        if cid in gofn: cite = f'Cell.go go_{c} <| ' + cite
+        fns = [f'go_{c}'] * (cid in gofn) + [f'gocam_{c}'] * (cid in camfn)
+        if fns: cite = f'Cell.go {fns[0] if len(fns) == 1 else "(" + " ++ ".join(fns) + ")"} <| ' + cite
         out.write(f'/-- {terms[cid]["name"]} -/\ndef cell_{c} : Cell := {cite}⟨{c},\n')
         for i, g in enumerate(GROUPS):
             items = [f'{"no" + h[0].upper() + h[1:] if neg else h} {"." + how} {c} '
@@ -479,10 +531,11 @@ def main():
     check = ap.parse_args().check
     path = fetch()
     sha = bl.sha256(path)
-    terms, cells, facts, entities, left_out, papers, gofn, go_left, by_ref, pmid_of = build(path, check)
+    terms, cells, facts, entities, left_out, papers, gofn, go_left, camfn, by_ref, pmid_of = build(path, check)
     has = {g: {c for c in cells if facts[c][g]} for g in GROUPS}
     cl_fn = set(has['functions'])
-    has['functions'] |= gofn.keys()
+    before = {c for c in cells if papers[c] and facts[c]['markers'] and not facts[c]['functions'] and c not in gofn}
+    has['functions'] |= gofn.keys() | camfn.keys()
     counts = {g: len(has[g]) for g in GROUPS}
     counts['go'] = len(gofn)
     all3 = has['lineage'] & has['markers'] & has['functions']
@@ -492,18 +545,19 @@ def main():
     counts['all_paper'] = sum(1 for c in all3 if papers[c])
     def_pm = {p for ps in papers.values() for p in ps}
     go_pm = {p for d in gofn.values() for ev in d.values() for p, *_ in ev}
-    pmids = sorted(def_pm | go_pm)
+    cam_pm = {p for d in camfn.values() for ev in d.values() for _, r, _ in ev if (p := import_gocam.pmid(r)) in import_gocam.KNOWN}
+    pmids = sorted(def_pm | go_pm | cam_pm)
     years = import_go.years(pmids, check, YEARS)
     stmts = collections.Counter((g, r) for c in cells for g in GROUPS for r, *_ in facts[c][g])
     rows = io.StringIO()
     w = csv.writer(rows, delimiter='\t', lineterminator='\n')
-    w.writerow(['id', 'label', 'lineage', 'markers', 'functions', 'go_functions', 'def_pmids'])
+    w.writerow(['id', 'label', 'lineage', 'markers', 'functions', 'go_functions', 'gocam_functions', 'def_pmids'])
     for c in cells:
-        w.writerow([c, terms[c]['name']] + [len(facts[c][g]) for g in GROUPS] + [len(gofn.get(c, {})),
+        w.writerow([c, terms[c]['name']] + [len(facts[c][g]) for g in GROUPS] + [len(gofn.get(c, {})), len(camfn.get(c, {})),
                    '|'.join(map(str, papers[c]))])
     files = {OUT_TSV: rows.getvalue(), OUT_LEAN / 'CellEntities.lean': emit_entities(terms, entities, sha),
-             OUT_LEAN / 'CellGOFunctions.lean': emit_go(terms, cells, entities, gofn, years),
-             OUT_LEAN / 'Cells.lean': emit_cells(terms, cells, facts, sha, counts, papers, years, gofn),
+             OUT_LEAN / 'CellGOFunctions.lean': emit_go(terms, cells, entities, gofn, years, camfn),
+             OUT_LEAN / 'Cells.lean': emit_cells(terms, cells, facts, sha, counts, papers, years, gofn, camfn),
              YEARS: 'pmid\tyear\n' + ''.join(f'{p}\t{years[p]}\n' for p in pmids)}
     if check:
         stale = [str(p.relative_to(ROOT)) for p, s in files.items() if not p.exists() or p.read_text() != s]
@@ -529,6 +583,9 @@ def main():
     print(f'Definitions citing a paper only as a PMCID or DOI (G2.16): {sum(1 for v in pmid_of.values() if v)} of '
           f'{len(pmid_of)} refs have a PubMed record; {len(by_ref)} cells gain a paper, {len(got)} of them with all three ('
           + ', '.join(terms[c]['name'] for c in got) + ')')
+    print(f'Functions from GO-CAM models occurs_in the cell (G2.17): {sum(len(d) for d in camfn.values())} statements on '
+          f'{len(camfn)} cells ({len(camfn.keys() - cl_fn - gofn.keys())} with no CL or GO annotation function); of the '
+          f'{len(before)} cells with a definition paper and a marker but no function, {len(before & camfn.keys())} gain one')
     no_def = [c for c in all3 if not papers[c]]
     print(f'With all three but no definition paper: {len(no_def)} (' + ', '.join(terms[c]['name'] for c in no_def) + ')')
     print(f'G2 cells share (lineage, markers and functions, each with a paper id): {counts["all_paper"]} of {n}, '

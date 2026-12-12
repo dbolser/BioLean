@@ -49,6 +49,7 @@ class Statement:
     module: str
     claim_src: str
     compiled: bool
+    text: str = ""  # the textbook sentence; only claim retrieval (`select_claims.py`) reads it, never a read-back
 
 
 # ---------------------------------------------------------------- loading
@@ -86,14 +87,14 @@ def statements() -> dict[str, Statement]:
     version (context added, or weakened to "most"/"some"), so it replaces round 2's."""
     out: dict[str, Statement] = {}
     roots = default_roots()
-    pat = re.compile(r'id := "([^"]+)"\n(?:\s+text := "(?:[^"\\]|\\.)*"\n)?\s+claim := (.+)\n')
+    pat = re.compile(r'id := "([^"]+)"\n(?:\s+text := "((?:[^"\\]|\\.)*)"\n)?\s+claim := (.+)\n')
     for d in LEAN_DIRS:
         for p in sorted(d.glob("*.lean")):
             if p.name == "Entities.lean":
                 continue
             mod = _module_name(p)
             for m in pat.finditer(p.read_text(encoding="utf-8")):
-                out[m.group(1)] = Statement(m.group(1), mod, m.group(2).strip(), mod in roots)
+                out[m.group(1)] = Statement(m.group(1), mod, m.group(3).strip(), mod in roots, m.group(2) or "")
     return out
 
 
