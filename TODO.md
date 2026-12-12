@@ -223,7 +223,7 @@ Days 10 to 14:
 - **G1.11 Compile the A-level rows OpenStax already states** (code; after G1.2). Rows with
   `all_textbook_status=covered` but Lean `status` not `covered` in `data/alevel/mapping.tsv`.
 - **G1.9d to g AQA sections 3.5 to 3.8, plain rows** (bulk; ready, 79 plain rows: d 3.5 21, e 3.6 14, f 3.7 19,
-  g 3.8 25; c 3.4 done, PR GPR; b 3.3 has its own entry; heading rows wait on G1.13c to h). One task each by the G1.4
+  g 3.8 25; c 3.4 done, PR 61; b 3.3 has its own entry; heading rows wait on G1.13c to h). One task each by the G1.4
   route (`data/alevel/written/aqa-<section>.tsv`, `emit_written.py`, add the module to `ALevel`'s roots in
   `lakefile.toml`). **Writer: Opus** (rule 5, G1.9a: 21 of 21 plain rows of 3.2; G1.9c: 34 of 34 of 3.4 after one round
   of fixes, 30 at first reading, 2.3 new local terms a row). Use context (`inCtx`, `refine`) before a local term. Then,
@@ -364,6 +364,11 @@ Any time:
 
 ## Done (last 7 days)
 
+- 2026-12-12 pull request 61 (G1.9c, Opus 5.5): AQA section 3.4 plain rows written row by row. **G1 20.3 to 34.6
+  percent (61 to 104 of 301); all 34 plain rows of 3.4 said whole** by Haiku and by Opus (second judge, same verdict on
+  39 of 42). 213 claims, all compiled first time; 2.3 new local terms a row. Gain of 43: 34 plain rows, 2 heading rows
+  of 3.4, 8 rows elsewhere from the selector rerun, less 3.4.3-5. First G1 run wholly on C13's subagent route (selector
+  261 rows, judges 130 + 38 + 16 rows), nothing paid.
 - 2026-12-12 pull request 58 (G2.9e, Codex GPT-6.2 Sol): IUIS T, B, NK and neutrophil count fields as 1,110 cell
   links on 461 inborn errors (45 with NK), each naming its column and citing PMID 41608114. Shares unchanged (cells
   83 of 576, inborn errors 420 of 559): the links describe the diseases, they do not add a cell function.
