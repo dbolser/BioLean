@@ -2,6 +2,18 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-12 (G1.12f: judge votes)
+
+- **G1 197 to 199 of 301 (65.4 to 66.1 percent), each row now the vote of 3 Haiku judge draws.** A plain row takes
+  the median verdict; a required fact counts when 2 of 3 draws state it. 5 rows move: 3.2.4-8, 3.2.4-9 and 3.6.1.2-1
+  to whole, 3.4.2-2 from whole to in part, 3.5.4-5 from not at all to in part. 3.1's pinned rows do not move (65 of
+  73 facts).
+- **The judge's luck is about plus or minus 8 rows, not 1 to 3.** The draws disagree on 23 of 269 rows: 188 rows are
+  whole in all three draws, 11 by 2 to 1, and 5 more in 1 of 3. G1 lies between 188 and 204 with this judge.
+- **Voting moved Haiku slightly away from Opus** (the same verdict on 246 of 269 rows, 249 before). Majority voting
+  steadies a judge; it does not make it agree with a stronger one.
+- The cache key gained a draw index (`biolean/model_calls.py`); draw 0 keeps every earlier answer.
+
 ## 2026-12-12 (G1.12d: a steadier selector)
 
 - **A selector rerun now changes only rows that gain a new candidate, and only by adding it.** A row keeps its chosen

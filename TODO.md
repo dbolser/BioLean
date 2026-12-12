@@ -40,7 +40,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 | id | goal | measure | now |
 |---|---|---|---|
-| G1 | Formalise 90 percent of A-level biology in Lean | share of AQA 7402 knowledge rows (`data/alevel/spec.tsv`) whose claims all compile and, read back in English, say the whole row. OCR A and 200 mark-scheme points are checks we do not tune to | 65.4 percent: 197 of 301 AQA knowledge rows said whole by their compiled claims read back in English; 58 in part, 14 not at all, 32 with no claim (`scripts/coverage/g1.py`, Haiku judge, `docs/g1-judge.md`; the selector is steady since G1.12d, but about 1 to 3 rows are the judge's luck, G1.12f). Every plain row of 3.2 to 3.8 is whole, and 40 of 41 of 3.1 (3.1.4.2-6, history of ideas, has no claim); 1,575 claims on 944 terms, 565 local, no claim has evidence yet. Of the 107 rows not whole, 106 are topic headings: 97 in 3.2 to 3.8 wait for required facts (G1.13b to h, Dan's call), 9 are 3.1's pinned rows (65 of 73 facts stated). Before G1.4: 0.3 percent |
+| G1 | Formalise 90 percent of A-level biology in Lean | share of AQA 7402 knowledge rows (`data/alevel/spec.tsv`) whose claims all compile and, read back in English, say the whole row. OCR A and 200 mark-scheme points are checks we do not tune to | 66.1 percent: 199 of 301 AQA knowledge rows said whole by their compiled claims read back in English; 57 in part, 13 not at all, 32 with no claim (`scripts/coverage/g1.py`, Haiku judge, each row the vote of 3 draws since G1.12f, `docs/g1-judge.md`; 188 rows are whole in all 3 draws, 204 in at least one, so about 8 rows either way are the judge's luck). Every plain row of 3.2 to 3.8 is whole, and 40 of 41 of 3.1 (3.1.4.2-6, history of ideas, has no claim); 1,575 claims on 944 terms, 565 local, no claim has evidence yet. Of the 107 rows not whole, 106 are topic headings: 97 in 3.2 to 3.8 wait for required facts (G1.13b to h, Dan's call), 9 are 3.1's pinned rows (65 of 73 facts stated). Before G1.4: 0.3 percent |
 | G2 | Capture 90 percent of human immunology, with evidence, in a formal model | the lowest of five shares, each stated in Lean with a paper: immune cells (CL, 576), processes (GO, 662), genes (GO annotation, 1,364), reactions (Reactome, 1,917), inborn errors (IUIS, 559); lists in `data/immunology/` | 16.0 percent, set by cells: cells 92 of 576 (16.0; 81 without mouse evidence), processes 258 of 662 (39.0), genes 1,364 of 1,364 (by construction), reactions 1,894 of 1,917 (98.8; 505 in full), inborn errors 466 of 559 (83.4). PRs 29 to 35, 39, 43, 48, 49, 51, 52, 54, 55, 57, 66, 71, 72 and 78 |
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 0 of 100 small. Parkinson's lowest share 15.3 percent (symptoms, 19 of 124; 15 before G3.13c; ceiling 83 while the checklist keeps 41 non-Parkinson's signs of atypical subtypes); steps 15.8, treatments 62.1, genes 73.3 percent. Rheumatoid arthritis (second model, DisMech skeleton): lowest 0 percent (genes 0 of 72, treatments 0 of 55); symptoms 3 of 45 (6.7), steps 3 of 16 (18.8) after G3.10b |
 
@@ -53,11 +53,12 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## Ready
 
-- **G1.12f Judge votes** (code, small; from G1.12d). With the selector steady, the judge's own noise is the larger term.
-  Fresh Haiku draws on unchanged claims: 3.1.4.1-7 whole in one draw and in part (F7) in the other; 3.1.4.1-9 (F3) and
-  3.6.4.2-2 in part in all 8 draws, though their cached verdicts say whole (`docs/g1-judge.md`, "A steadier selector").
-  Try 3 judge draws per row, majority verdict (facts: a fact stated in 2 of 3), on the pinned rows first; report how many
-  rows move. Needs a draw index in the judge's cache key (`biolean/model_calls.py` keys on the prompt alone).
+- **G1.12h Steady the judge's margin rows** (small; from G1.12f). With 3 Haiku draws a row, 16 AQA rows still split
+  on whole (11 whole 2 to 1, 5 whole 1 of 3; `draw_verdicts` in `verdicts.tsv`). Try 5 draws on just those rows (2 more
+  draws each; `judge.py run` needs a `--rows` option for it) or a tie-break by Opus; report the move. Weigh first
+  whether the margin rows' claims are simply ambiguous (3.2.4-8, 3.2.4-9, 3.6.1.2-1 are whole for Haiku, in part for Opus).
+- **G1.12i OCR A rows to 3 draws** (tiny; from G1.12f). G1.12f voted only AQA; OCR A's 79 judgeable rows keep one draw,
+  so a full `judge.py run` now wants 158 calls for them. Run them through the same route (`--board OCR`) for a fair check.
 - **G1.12g Retire stale selector choices** (tiny; from G1.12d). A kept choice never leaves while the row's text is
   unchanged, so a weak early pick stays. Before a big rewrite of a section's claims, run
   `select_claims.py run --fresh --rows ...` on that section only and rejudge, rather than all 301 rows.
@@ -453,6 +454,13 @@ Any time:
 
 ## Done (last 7 days)
 
+- 2026-12-12 pull request PRNUM (G1.12f, Opus 5.5): judge votes. **G1 197 to 199 of 301 (65.4 to 66.1 percent).** Each
+  AQA row is now the vote of 3 Haiku draws (median verdict; a required fact counts when 2 of 3 draws state it); the
+  cache key gained a draw index (`biolean/model_calls.py`), draw 0 keeps every earlier answer. 538 calls through the
+  subagent route. 5 rows move: 3.2.4-8, 3.2.4-9, 3.6.1.2-1 to whole; 3.4.2-2 whole to in part; 3.5.4-5 none to in part.
+  3.1's 12 pinned rows: none move (65 of 73 facts). The draws disagree on 23 of 269 rows; G1 is 188 unanimous, 204 with
+  any whole draw: the judge's luck is about 8 rows either way, not 1 to 3. Haiku against Opus: the same on 246 of 269
+  (249 before). `docs/g1-judge.md`, "Judge votes".
 - 2026-12-12 pull request 81 (G3.10b, Fable 5.2): rheumatoid arthritis step-to-symptom links. **Symptoms 0 to 3 of
   45 (6.7 percent), steps 0 to 3 of 16 (18.8 percent); lowest share stays 0 (genes, treatments).** Rule 4: nothing to
   import (DisMech's 32 RA phenotypes name no causing step, only free-text notes; HPO names no cause), so 24 links are
