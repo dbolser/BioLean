@@ -45,7 +45,12 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
-(none)
+- **G2.12 Papers for the cells from CL's own definitions** (code, small; coordinator rule 4 check,
+  2026-12-12). G2.2 found the cells share is at most 64 of 576 because CL axioms cite no papers. But CL
+  term definitions often carry `PMID:` xrefs in `def:` lines of `cl.obo`. Count how many of the 576
+  cells have one, attach them as the paper for that cell's statements, and recompute the cells share.
+  Claimed by Claude Opus 5.5 (branch `t3/cl-cell-definition-papers`), 2026-12-12. Renamed from G2.10, which
+  clashed with "G2.10 Open immunology chapters".
 
 ## Ready
 
@@ -74,10 +79,6 @@ Days 1 to 3:
   C8 measured one `lean` at 20.8 GB (`Attack2.Neurogenesis`); a standard GitHub runner has 16 GB, so
   this needs C11 first or a larger runner. With C8's cache a local full build of an unchanged tree
   takes seconds, so CI is for catching unbuilt merges like the one C9 found, not for speed.
-- **G2.10 Papers for the cells from CL's own definitions** (code, small; coordinator rule 4 check,
-  2026-12-12). G2.2 found the cells share is at most 64 of 576 because CL axioms cite no papers. But CL
-  term definitions often carry `PMID:` xrefs in `def:` lines of `cl.obo`. Count how many of the 576
-  cells have one, attach them as the paper for that cell's statements, and recompute the cells share.
 - **G2.11 One Lean constant per cell** (code, small). `BioLean.Immune.CL` (G2.2) and
   `BioLean.Immune.GO` (G2.3) each define their own constants for the same CL cells (CL_0000084 and
   others). Make the GO import reuse the CL entities so one cell is one constant.
