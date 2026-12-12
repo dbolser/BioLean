@@ -45,7 +45,8 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
-(none)
+- **C1 Scale test** (GPT-6.2 Sol, `t3/reactome-scale-test`, 2026-12-12). Benchmark
+  generated importer-shaped statements and compare a single module with sharded modules.
 
 ## Ready
 
@@ -82,8 +83,6 @@ Days 1 to 3:
   `BioLean.Immune.GO` (G2.3) each define their own constants for the same CL cells (CL_0000084 and
   others). Make the GO import reuse the CL entities so one cell is one constant.
 
-- **C1 Scale test** (code). 10,000 and 100,000 made-up statements: time the build against a
-  compiled checker; recommend one.
 - **C2 One database record must not establish a claim** (code). Lower the curated weight or need
   two papers; list every pinned result that moves.
 - **G1.12 Choose claims for a row with the judge in the loop** (code; after G1.2). The keyword
