@@ -43,6 +43,7 @@ import json
 import pathlib
 import re
 import sys
+import tempfile
 import time
 import urllib.parse
 import urllib.request
@@ -241,6 +242,9 @@ def m3_of(c: dict) -> dict:
 
 def structure_batch(model: str, batch: list[dict], cands: dict) -> tuple[list[dict], float]:
     so, cost, resolved = kimball_claims.call(model, SYSTEM_PROMPT, prompt(batch, cands), M3_SCHEMA)
+    ns = [c["n"] for c in so["claims"]]
+    if len(set(ns)) != len(ns) or not set(ns) <= set(range(1, len(batch) + 1)):
+        raise ValueError(f"answers numbered {sorted(ns)} for {len(batch)} claims")  # the batch is retried next run
     by_n = {c["n"]: c for c in so["claims"]}
     out = []
     for i, r in enumerate(batch, 1):
@@ -286,7 +290,9 @@ def cmd_structure(args: argparse.Namespace) -> None:
 
 
 def norm(s: str) -> str:
-    s = re.sub(r"[^a-z0-9]+", " ", s.lower()).strip()
+    # stereo signs name different terms: (+)- and (-)-abscisic acid must not compare equal
+    s = s.lower().replace("(+)", " plus ").replace("(-)", " minus ").replace("(−)", " minus ")
+    s = re.sub(r"[^a-z0-9]+", " ", s).strip()
     def one(w: str) -> str:
         if len(w) > 4 and w.endswith("ies"):
             return w[:-3] + "y"
@@ -481,13 +487,33 @@ def apply_verdicts(batch: list[str], verdicts: list[dict], inputs: dict[str, str
     return missing
 
 
+def stale_statements(want: dict[str, str], on_disk: dict[str, str]) -> list[str]:
+    """Ids whose Lean claim is not the one the current records give (or that one side lacks): a verdict on such a
+    read-back would be filed under a record it was not made from."""
+    return sorted(i for i in set(want) | set(on_disk) if want.get(i) != on_disk.get(i))
+
+
+def write_check(saved: dict[str, dict], src: dict[str, dict]) -> None:
+    """Write the verdicts of claims still in the structured corpus (rejected ones included)."""
+    with CHECK_TSV.open("w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, CHECK_COLUMNS, delimiter="\t", lineterminator="\n")
+        w.writeheader()
+        for i in sorted(saved):
+            if i in src:
+                w.writerow(saved[i])
+
+
 def cmd_check(args: argparse.Namespace) -> None:
     sys.path.insert(0, str(ROOT / "scripts/coverage"))
     import readback as rb
 
-    src = {r["id"]: r for recs in structured().values() for r in recs}
+    data = structured()
+    src = {r["id"]: r for recs in data.values() for r in recs}
     st = rb.statements()
     ids = sorted(i for i in st if i.startswith("kimball-") and st[i].compiled)
+    want = {s["id"]: s["claim"] for s in stage(data, load_terms())[0]}
+    if stale := stale_statements(want, {i: st[i].claim_src for i in ids}):
+        sys.exit(f"{len(stale)} Lean statements differ from what the records give (e.g. {stale[0]}): run emit and build first")
     inputs = {i: check_input(src[i]["source"], rb.readback(i)) for i in ids}
     saved = load_check()
     todo = [i for i in ids if saved.get(i, {}).get("input_sha256") != check_sha(inputs[i])]
@@ -504,39 +530,36 @@ def cmd_check(args: argparse.Namespace) -> None:
         for batch, verdicts, c, resolved in pool.map(one, [todo[i : i + CHECK_BATCH] for i in range(0, len(todo), CHECK_BATCH)]):
             cost += c
             missing += apply_verdicts(batch, verdicts, inputs, src, saved, resolved)
-    with CHECK_TSV.open("w", encoding="utf-8", newline="") as f:
-        w = csv.DictWriter(f, CHECK_COLUMNS, delimiter="\t", lineterminator="\n")
-        w.writeheader()
-        for i in sorted(saved):
-            w.writerow(saved[i])
+    write_check(saved, src)
     now = [saved[i] for i in ids if i in saved]
     print(f"cost ${cost:.2f}; {sum(r['verdict'] == 'unsound' for r in now)} of {len(now)} unsound; rerun emit to drop them")
     if missing:
         sys.exit(f"{len(missing)} statements got no verdict (e.g. {missing[0]}): rerun check before emit")
 
 
+def stage(data: dict[str, list[dict]], terms: dict[str, dict]) -> tuple[list[dict], collections.Counter, collections.Counter]:
+    """The statements the records give (round-3 reader), what the reader skipped, and why records were screened out.
+    Staged in a directory of its own, so two runs cannot read each other's half-written files."""
+    import emit_lean_m3 as m3
+
+    go_ns = {c: t["go_namespace"] for c, t in terms.items() if t["go_namespace"]}
+    drops = collections.Counter()
+    with tempfile.TemporaryDirectory(prefix="kimball-emit-") as tmp:
+        for unit, recs in data.items():
+            keep, why = screen(recs, terms, unsound_ids({r["id"]: r for r in recs}))
+            drops.update(why)
+            pathlib.Path(tmp, f"unit-{unit}.json").write_text(json.dumps(keep, ensure_ascii=False), encoding="utf-8")
+        stmts, skipped, _ = m3.statements(tmp, go_ns, skip_tsv=str(SKIP_TSV), targets=TARGETS)
+    return stmts, skipped, drops
+
+
 def cmd_emit(args: argparse.Namespace) -> None:
     import emit_lean_m3 as m3
 
     terms = load_terms()
-    go_ns = {c: t["go_namespace"] for c, t in terms.items() if t["go_namespace"]}
     data = structured()
-    tmp = OUT / ".emit"
-    tmp.mkdir(exist_ok=True)
-    for old in tmp.glob("*.json"):
-        old.unlink()
-    drops = collections.Counter()
-    by_bin = collections.Counter()
-    for unit, recs in data.items():
-        keep, why = screen(recs, terms, unsound_ids({r["id"]: r for r in recs}))
-        drops.update(why)
-        for r in recs:
-            by_bin[(r["bin"], (r.get("m3") or {}).get("ctor"))] += 1
-        (tmp / f"unit-{unit}.json").write_text(json.dumps(keep, ensure_ascii=False), encoding="utf-8")
-    stmts, skipped, _ = m3.statements(str(tmp), go_ns, skip_tsv=str(SKIP_TSV), targets=TARGETS)
-    for f in tmp.glob("*.json"):
-        f.unlink()
-    tmp.rmdir()
+    stmts, skipped, drops = stage(data, terms)
+    by_bin = collections.Counter((r["bin"], (r.get("m3") or {}).get("ctor")) for recs in data.values() for r in recs)
     prior = prior_entities()
     new = {}
     for s in stmts:

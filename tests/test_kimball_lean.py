@@ -140,3 +140,37 @@ def test_every_check_row_records_what_it_judged() -> None:
     recs = {r["id"]: r for rs in kl.structured().values() for r in rs}
     for i, row in kl.load_check().items():
         assert row["record_sha256"] == kl.record_sha(recs[i]), i
+
+
+def test_a_structure_answer_with_duplicate_numbers_is_refused(monkeypatch) -> None:
+    import pytest
+
+    batch = [{"id": "a", "page": "1.1"}, {"id": "b", "page": "1.1"}]
+    claim = {"n": 1, "ctor": "none", "quant": None, "subject": None, "relation": None, "object": None, "sign": None,
+             "target": None, "mediator": None, "mediator_target": None, "context": {}, "blocker": "other", "terms": []}  # fmt: skip
+    monkeypatch.setattr(kl, "prompt", lambda b, c: "")
+    monkeypatch.setattr(kl.kimball_claims, "call", lambda *a: ({"claims": [claim, claim]}, 0.0, "m"))
+    with pytest.raises(ValueError):
+        kl.structure_batch("m", batch, {})
+    monkeypatch.setattr(kl.kimball_claims, "call", lambda *a: ({"claims": [{**claim, "n": 2}, claim]}, 0.0, "m"))
+    out, _ = kl.structure_batch("m", batch, {})
+    assert [r["m3"]["blocker"] for r in out] == ["other", "other"]
+
+
+def test_stereo_signs_keep_labels_apart() -> None:
+    terms = {"CHEBI:2365": {"curie": "CHEBI:2365", "status": "ok", "label": "(+)-abscisic acid", "go_namespace": "",
+                            "synonyms": ""}}  # fmt: skip
+    assert kl.term_problem("CHEBI:2365", "(+)-Abscisic acid", terms) is None
+    assert kl.term_problem("CHEBI:2365", "(-)-abscisic acid", terms) == "label is not the term's label or synonym"
+
+
+def test_check_refuses_lean_that_the_records_no_longer_give() -> None:
+    assert kl.stale_statements({"a": ".x", "b": ".y"}, {"a": ".x", "b": ".y"}) == []
+    assert kl.stale_statements({"a": ".x", "b": ".z"}, {"a": ".x", "b": ".y", "c": ".w"}) == ["b", "c"]
+
+
+def test_verdicts_of_claims_gone_from_the_corpus_are_pruned(tmp_path, monkeypatch) -> None:
+    monkeypatch.setattr(kl, "CHECK_TSV", tmp_path / "check.tsv")
+    row = dict.fromkeys(kl.CHECK_COLUMNS, "x")
+    kl.write_check({"a": {**row, "id": "a"}, "gone": {**row, "id": "gone"}}, {"a": {}})
+    assert list(kl.load_check()) == ["a"]
