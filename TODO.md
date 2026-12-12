@@ -46,8 +46,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
-- **C11b Round-1 Attack studies out of the default build** (Sol, `t3/attack2-studies-build`, 2026-12-12).
-  Move the nine studies and `Proto.AttackRules` to `Attack2`; check both builds and time an `Evidence.lean` rebuild.
 - **G1.11b Compile the Kimball claims** (PR 41; Opus review-fix agent for its 13 CodeRabbit threads, 2026-12-12 09:5x UTC).
 
 ## Ready
@@ -56,6 +54,17 @@ Seeded by S1 from `docs/plan-2026-12-goals.md` section 4, which has the order, w
 needs first, and the model tier. "after X" means X must be merged first.
 
 Days 1 to 3:
+- **C10b Opt-in Attack2 CI on a larger runner** (code, small; after C11b). Try a manual `Attack2` job on a
+  runner sized for the measured 20.8 GB Lean peak. The default CI runner measured in C10 has 15,700 MiB.
+- **C13 Subagent route for every `claude -p` script** (code, small; coordinator rule 4, 2026-12-12 12:0x UTC). The
+  expired `claude` CLI login blocks G1.9b, G2.9f, G2.9h, G2.13d, G2.17d, G3.7, G3.8b, G3.13b. G2.17b's workaround
+  (`scripts/immunology/def_functions.py run --pending`, `fill --model`) lets workflow subagents answer the uncached
+  calls. Move it into one shared helper and use it in `scripts/coverage/judge.py` first (proof: G1.9b's judge rerun on
+  3.3), then `scripts/evidence/link_evidence.py`. Removes the wait on Dan for all of them.
+- **G1.9b AQA section 3.3 plain rows: finish** (code, small; waits on the `claude` CLI login, under Blocked). Branch
+  `t3/aqa-3-3-organisms-exchange` (pushed, rebased on main): only 5 of 3.3's 26 knowledge rows are plain; 92 claims
+  written, `ALevel` builds. Next step: rerun the selector, the Haiku judge and Opus as second judge on 3.3; update the
+  4 count tests, `docs/g1-judge.md`, CHANGELOG, STATUS; open the PR.
 - **C13b Subagent route for `scripts/evidence/link_evidence.py`** (code, small; from C13). Unblocks G2.9f, G2.9h,
   G2.13d, G2.17d, G3.7, G3.8b and G3.13b without the `claude` CLI login. Its `CachedModel` keeps its own cache keys
   (`[name, CACHE_VERSION, system, prompt, schema]`, field `output`): let `biolean.model_calls.ModelCalls` take that key
@@ -363,6 +372,9 @@ Any time:
 - Evidence kinds: keep the 13 kinds, store the ECO code, weights from a table (task C4).
 
 ## Done (last 7 days)
+
+- 2026-12-12 pull request 59 (C11b, Sol): nine round-1 studies and `Proto.AttackRules` moved to `Attack2`.
+  An `Evidence.lean` edit rebuilt the default targets in 9 min 37 s, about 12 min 22 s below C11's run.
 
 - 2026-12-12 pull request 57 (G2.13c and the ZAP70 part of G2.9i, Codex GPT-6.2 Sol): **share 419 to 420 of 559
   (75.1 percent)**. ZAP70 hypomorphic GOF gains OMIM:617006 and cited symptoms. IL1R1 and recessive STING1 gain
