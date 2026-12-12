@@ -54,16 +54,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   Consider adding 7.6 (sex linkage), 15.11 (taxes and kineses), 20.5 (chi-squared). Then grounding and
   the round-2 fields as for OpenStax. `docs/g1-cc-by-textbooks.md`, "G1.10".
 - **G2.5** GO-CAM importer. Opus 5.5 (claudeAgent_personal), delegated worktree, started 2026-12-12 06:40 UTC.
-- **G2.8** Reactome importer. Opus 5.5 (claudeAgent_personal), delegated worktree, started 2026-12-12 06:21 UTC.
-  Plan (G2.6 and C1 merged): use modules of about 5,000 statements
-  with per-module checks and a thin umbrella (`docs/c1-scale-test.md`). Route chosen by G2.6: Reactome's
-  BioPAX file plus `ReactionPMIDS.txt`, both pinned under `download.reactome.org/98/`; not the GO-CAM
-  export (no paper ids).
-  First step: rebuild `data/immunology/reactome_probe_sample.tsv` from BioPAX and compare with the probe (which
-  read the content service). Then all 1,917, shaped like `BioLean/Examples/ReactomeProbe.lean`; record what is
-  lost per reaction; fetch the three flags BioPAX drops (candidate set, "required", inferred from another
-  species) from the content service, 20 ids a request. Follow "inferred from" to take the mouse reaction's
-  papers as cross-species evidence. Link each reaction to its GO function and pathway. `docs/g2-reactome-probe.md`.
 - **G3.8** Parkinson's genes and treatments joined to the model. Fable 5.2, delegated worktree, started 2026-12-12 06:51 UTC.
 
 ## Ready
@@ -138,6 +128,12 @@ Days 1 to 3:
   the "now" column above.
 
 Days 6 to 10:
+- **G2.8b Polymer units from the content service** (code, small; G2.8 merged). BioPAX writes Reactome polymers
+  (K63 polyubiquitin, "BCL10 oligomer") as bare entities; 136 reactions lose the repeated unit (33 have no other
+  loss). Fetch each polymer's `repeatedUnit` from the content service and state `has_part` the unit.
+- **G2.8c Ids for the 387 reactions with an entity without id** (code, small; G2.8 merged). Many are drugs with Guide
+  to Pharmacology ids and RNAs with RNAcentral or EMBL ids that the probe's grounded list leaves out; decide which
+  outside ids count, then recount the in-full share (26.3 percent now).
 - **G2.7 Does the cited paper say it?** (bulk, deep; after G2.3, G2.6). 100 rows per source, two
   checkers; a source below 80 percent does not count as evidence.
 
@@ -267,6 +263,9 @@ Any time:
 
 ## Done (last 7 days)
 
+- 2026-12-12 pull request 35 (G2.8, Opus 5.5): all 1,917 Reactome immune reactions in Lean from BioPAX, 55,539
+  statements in 12 modules. **Reactions share 1,894 of 1,917 (98.8 percent)**; 93.3 with own human papers only, 26.3
+  stated in full. BioPAX drops polymer units (136 reactions). `docs/g2-reactome-import.md`.
 - 2026-12-12 pull request 34 (G3.11, Opus 5.5): DisMech's own quotes through the G3.5 checker
   (`scripts/evidence/dismech_quotes.py`, Haiku 5.5, $0.06). Parkinson's: 61 quotes on 46 of 69 links, 2 or
   more supporting papers offered on 7. **57 of 61 in their paper word for word, 3 sound; 0 links reach the

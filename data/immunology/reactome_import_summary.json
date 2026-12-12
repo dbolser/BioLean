@@ -1,0 +1,179 @@
+{
+ "reactome_release": "98",
+ "biopax_sha256": "5ff50502d2a35e42887dae29a1636491faaeec7bea23d4b7371584f1eb7885f3",
+ "population": 1917,
+ "imported": 1917,
+ "statements": 55539,
+ "candidate_statements": 1436,
+ "modules": {
+  "entities": 4,
+  "reactions": 12,
+  "entities_defined": 8800
+ },
+ "reactions_share": {
+  "stated_with_paper": 1894,
+  "of": 1917,
+  "percent": 98.8,
+  "own_human_paper_only": 1788,
+  "own_percent": 93.3,
+  "stated_in_full_with_paper": 505,
+  "full_percent": 26.3,
+  "with_any_paper": 1905
+ },
+ "paper_source": {
+  "own": 1797,
+  "inferred (Mus musculus)": 82,
+  "inferred (Rattus norvegicus)": 16,
+  "none": 12,
+  "inferred (Gallus gallus)": 7,
+  "inferred (Oryctolagus cuniculus)": 1,
+  "inferred (Drosophila melanogaster)": 1,
+  "inferred (Bos taurus)": 1
+ },
+ "verdict": {
+  "full": 510,
+  "loss": 1396,
+  "none": 11
+ },
+ "verdict_with_paper": {
+  "full": 505,
+  "loss": 1389,
+  "none": 11
+ },
+ "lost": {
+  "residue position": 989,
+  "fragment": 510,
+  "entity without id": 387,
+  "polymer unit": 136,
+  "requirement": 4
+ },
+ "lost_only": {
+  "residue position": 553,
+  "fragment": 177,
+  "entity without id": 130,
+  "polymer unit": 33,
+  "requirement": 1
+ },
+ "paper_years_missing": [],
+ "probe_sample_from_biopax": {
+  "verdict": {
+   "agree": 99,
+   "differ": [
+    "R-HSA-8848335"
+   ]
+  },
+  "lost": {
+   "agree": 92,
+   "differ": [
+    "R-HSA-202453",
+    "R-HSA-202534",
+    "R-HSA-446877",
+    "R-HSA-5607742",
+    "R-HSA-688137",
+    "R-HSA-8848335",
+    "R-HSA-8948015",
+    "R-HSA-990526"
+   ]
+  },
+  "n_inputs": {
+   "agree": 100,
+   "differ": []
+  },
+  "n_outputs": {
+   "agree": 100,
+   "differ": []
+  },
+  "stoichiometry": {
+   "agree": 100,
+   "differ": []
+  },
+  "compartments": {
+   "agree": 84,
+   "differ": [
+    "R-HSA-202534",
+    "R-HSA-2197697",
+    "R-HSA-5607742",
+    "R-HSA-6784324",
+    "R-HSA-6785821",
+    "R-HSA-6789092",
+    "R-HSA-8848314",
+    "R-HSA-8950389",
+    "R-HSA-8983309",
+    "R-HSA-8983519",
+    "R-HSA-8983878",
+    "R-HSA-8987080",
+    "R-HSA-8987179",
+    "R-HSA-8987236",
+    "R-HSA-9734547",
+    "R-HSA-983144"
+   ]
+  },
+  "complexes": {
+   "agree": 99,
+   "differ": [
+    "R-HSA-2730843"
+   ]
+  },
+  "sets": {
+   "agree": 94,
+   "differ": [
+    "R-HSA-202453",
+    "R-HSA-202534",
+    "R-HSA-446877",
+    "R-HSA-688137",
+    "R-HSA-8948015",
+    "R-HSA-990526"
+   ]
+  },
+  "modified_residues": {
+   "agree": 89,
+   "differ": [
+    "R-HSA-168053",
+    "R-HSA-202453",
+    "R-HSA-202534",
+    "R-HSA-2730843",
+    "R-HSA-446877",
+    "R-HSA-5607742",
+    "R-HSA-688137",
+    "R-HSA-8948015",
+    "R-HSA-975125",
+    "R-HSA-975853",
+    "R-HSA-990526"
+   ]
+  },
+  "catalyst": {
+   "agree": 100,
+   "differ": []
+  },
+  "regulation": {
+   "agree": 99,
+   "differ": [
+    "R-HSA-9699574"
+   ]
+  },
+  "ungrounded": {
+   "agree": 89,
+   "differ": [
+    "R-HSA-168929",
+    "R-HSA-177694",
+    "R-HSA-202453",
+    "R-HSA-202534",
+    "R-HSA-2730843",
+    "R-HSA-446877",
+    "R-HSA-5607742",
+    "R-HSA-688137",
+    "R-HSA-8948015",
+    "R-HSA-9014343",
+    "R-HSA-990526"
+   ]
+  },
+  "n_pmids": {
+   "agree": 100,
+   "differ": []
+  },
+  "pmids": {
+   "agree": 100,
+   "differ": []
+  }
+ }
+}
