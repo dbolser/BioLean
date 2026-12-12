@@ -45,6 +45,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
+- **G3.11** DisMech's own quotes for Parkinson's links. Opus 5.5, branch `t3/dismech-parkinson-evidence-quotes`, started 2026-12-12.
 - **G1.10b** Kimball bulk claims run. Sonnet 5.5 driving Haiku, delegated worktree, started 2026-12-12 06:xx UTC.
 
 ## Ready
