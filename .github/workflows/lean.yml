@@ -1,0 +1,48 @@
+name: Lean CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Default Lean build
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      # Lake 5.0 has no jobs flag. One runtime thread serializes its compiler invocations.
+      LEAN_NUM_THREADS: "1"
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Restore Lake cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+        with:
+          path: .lake
+          key: lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-${{ github.sha }}
+          restore-keys: lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-
+
+      - name: Set up Lean and fetch the Mathlib cache
+        uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1.7.1
+        with:
+          auto-config: false
+          use-github-cache: false
+          use-mathlib-cache: true
+
+      - name: Build default targets
+        run: |
+          free -m -s 15 &
+          memory_sampler=$!
+          trap 'kill "$memory_sampler" 2>/dev/null || true' EXIT
+          time lake build
+
+      - name: Check for kernel OOM kills
+        if: failure()
+        run: sudo journalctl -k -b --no-pager -g 'oom-kill|[Oo]ut of memory|Killed process' || true

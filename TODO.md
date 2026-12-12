@@ -86,11 +86,6 @@ Days 1 to 3:
 - **G2.13c UniProt disease notes against the 8 `conflict` rows** (code, tiny; from G2.13). For STING1, OAS1, OAS2 and
   IL1R1, UniProt cites a paper for an immune disease of the gene that HPO's inheritance check rejects. Compare
   UniProt's and IUIS's inheritance; a rule may take UniProt's disease when its MIM id is the gene's one OMIM disease.
-- **C10 Full Lean build in GitHub Actions** (code; coordinator, 2026-12-12; C11 merged, ready). A CI job that runs
-  the default `lake build` (with a Mathlib cache) on every PR would catch unbuilt merges like the one C9 found (PR 24).
-  After C11 a core change builds 109 modules in 22 minutes with one `lean` at 12.1 GB at most, so a standard 16 GB
-  runner should fit the default target; first check that with `LEAN_NUM_THREADS=2`. Leave `Attack2` out of CI or put it
-  on a larger runner. A cold CI build compiles all of BioLean, not only what changed: time it.
 - **C11b Round-1 Attack studies out of the default build too, if wanted** (code, small; after C11). They now take
   most of a core change: `Stress.Attack.Neurogenesis` 7.3 minutes, `Amyloid` 6.4, `Sirtuins` 3.8, `Chemiosmosis09`
   2.5. Only `Attack2` imports them. Moving them with `Proto.AttackRules` into the `Attack2` target (or `Attack`)
@@ -359,6 +354,9 @@ Any time:
 
 ## Done (last 7 days)
 
+- 2026-12-12 pull request 53 (C10, Codex GPT-6.2 Sol): the [cold default Lean build](https://github.com/dbolser/BioLean/actions/runs/48967279795)
+  passed on `ubuntu-latest` with one Lean runtime thread. Build 21 min 46 s, job 23 min 48 s, peak sampled RAM
+  12,750 of 15,700 MiB, zero swap used. Mathlib cache only.
 - 2026-12-12 pull request 55 (G2.17c, Opus 5.5): human cell functions through GO's logical definitions (go-plus).
   **Cells share unchanged at 83 of 576; 73 without mouse evidence (was 72): basophil gains a human function.** 90
   statements on 28 cells, 422 papers; differentiation terms left out (the cell is their product), which were the only

@@ -2,6 +2,16 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-12 (C10, default Lean build in GitHub Actions)
+
+- A [cold build with the Mathlib cache](https://github.com/dbolser/BioLean/actions/runs/48967279795) passed
+  all 3,275 jobs on `ubuntu-latest`. The build took 21 min 46 s and the full job 23 min 48 s. Runner RAM
+  usage peaked at 12,750 of 15,700 MiB in 15-second samples, with zero swap used.
+- The [first run](https://github.com/dbolser/BioLean/actions/runs/48965620203) with two Lean runtime threads
+  ended with SIGTERM after 10 min 35 s, at 3,252 of 3,274 jobs. The log recorded the signal only. A local
+  probe showed that Lake with two runtime threads can launch two compilers at once. CI now uses one
+  runtime thread to serialize compilation.
+
 ## 2026-12-12 (G2.17c: human functions through GO's logical definitions)
 
 - **Cells share unchanged at 83 of 576 (14.4 percent); without mouse evidence 72 to 73.** Basophil gains its first human
