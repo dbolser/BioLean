@@ -7,7 +7,7 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
 - **Cells share unchanged at 83 of 576 (14.4 percent); without mouse evidence 72 to 73.** Basophil gains its first human
   function (basophil chemotaxis, PMID 17082651; basophil activation). No cell of the share gains its first function.
 - **Imported anyway, as it is clean:** 90 statements on 28 cells with 422 papers, from human GAF lines to the 273 GO
-  processes go-plus defines on a G2 cell. Cells that do the process (occurs in, results in movement of, causal agent,
+  terms go-plus defines on a G2 cell. Cells that do the process (occurs in, results in movement of, causal agent,
   participant) get `capable_of`; cells the process acts on (activation, costimulation, proliferation, homeostasis) get
   `participates_in`. 3 cells outside the share get their first function (follicular dendritic cell, myeloid leukocyte,
   gamma-delta T cell), and 2 more their first human one (CD8-positive alpha-beta T cell, immature T cell).

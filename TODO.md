@@ -46,7 +46,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
-- **G2.17c Human functions through GO's logical definitions** (Opus 5.5, branch `t3/human-go-functions`, 2026-12-12).
 - **G1.11b Compile the Kimball claims** (PR 41; Opus review-fix agent for its 13 CodeRabbit threads, 2026-12-12 09:5x UTC).
 
 ## Ready
@@ -111,6 +110,9 @@ Days 1 to 3:
   for them (G2.17, G2.17b). Most are marker-defined subsets (CD38-positive naive B cell, DN2b thymocyte). Before any
   search, ask Dan whether a marker-defined subset may take its parent's function (the is_a question under Blocked): it
   would cover most of the 160 at once.
+- **G2.17f Is "X cell differentiation" a function of X?** (tiny decision; from G2.17c). It would add immature B
+  cell and mature conventional dendritic cell (share 83 to 85, human papers). go-plus says differentiation results in
+  the features of X, so X is the product; G2.17c leaves these out. Only worth it with a precursor-to-cell link instead.
 - **G2.7 note from G2.12:** CL definition papers are now attached to every statement of their cell
   (`BioLean.Lib.Immune.Cells`, ECO:0000304). Add them to G2.7's sample: does the paper support the
   definition, and the attached statement (an inferred is_a or a marker may not be in the paper)?
@@ -357,6 +359,10 @@ Any time:
 
 ## Done (last 7 days)
 
+- 2026-12-12 pull request 55 (G2.17c, Opus 5.5): human cell functions through GO's logical definitions (go-plus).
+  **Cells share unchanged at 83 of 576; 73 without mouse evidence (was 72): basophil gains a human function.** 90
+  statements on 28 cells, 422 papers; differentiation terms left out (the cell is their product), which were the only
+  route for immature B cell and mature conventional dendritic cell.
 - 2026-12-12 pull request 54 (G2.13b, Opus 5.5): the last 25 step-less inborn errors, by import only. **Share 409 to
   419 of 559 (75.0 percent)**; rows with a step 517 to 531. 19 of the 25 had a symptom. GO's RNAcentral file
   (`goa_human_rna`, pinned) gives TERC and RMRP experimental processes; Reactome 98's own curated (TAS) reactions with a

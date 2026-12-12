@@ -114,7 +114,7 @@ functions are. The 40-cell rule 5 sample is in `cell_def_functions_reference.tsv
 `cells_stated.tsv` counts them.
 
 Functions through GO's logical definitions (task G2.17c). go-plus (`go-plus.json.gz`, same GO release, sha256 pinned in
-`import_cl.py`) defines 273 GO processes on a G2 cell. A human GAF line annotated to such a term itself, citing a PMID,
+`import_cl.py`) defines 273 GO terms on a G2 cell. A human GAF line annotated to such a term itself, citing a PMID,
 gives `cell capable_of process` (occurs in, results in movement of, process has causal agent, has participant: the cell
 does it or it happens in the cell) or `cell participates_in process` (has primary input, acts on population of:
 activation, costimulation, proliferation, homeostasis). Differentiation, development and commitment terms are left out
