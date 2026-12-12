@@ -7,12 +7,19 @@ ROOT = pathlib.Path(__file__).parents[1]
 DATA = ROOT / 'data' / 'immunology'
 LEAN = ROOT / 'BioLean' / 'Lib' / 'Immune' / 'Cells.lean'
 GO_LEAN = ROOT / 'BioLean' / 'Lib' / 'Immune' / 'CellGOFunctions.lean'
+MARK_LEAN = ROOT / 'BioLean' / 'Lib' / 'Immune' / 'CellMarkers.lean'
 SCRIPT = ROOT / 'scripts' / 'immunology' / 'import_cl.py'
+ASCTB = ROOT / 'scripts' / 'immunology' / 'import_asctb.py'
+MARK = r'(?:Cell\.mark \w+ <\| )?'  # G2.16c: HuBMAP markers, added last
 
 
 def has_function(r):
     return any(int(r[k]) > 0 for k in ('functions', 'go_functions', 'gocam_functions', 'mouse_go_functions',
                                        'def_text_functions', 'logdef_functions'))
+
+
+def has_marker(r):
+    return int(r['markers']) > 0 or int(r['hubmap_markers']) > 0
 
 
 def tsv(name):
@@ -33,10 +40,10 @@ def test_lean_pins_the_summary_counts():
     stated = tsv('cells_stated.tsv')
     lean = LEAN.read_text()
     pinned = dict(re.findall(r'theorem with_(\w+) : .* = (\d+) := by decide', lean))
-    for group in ('lineage', 'markers'):
-        assert int(pinned[group]) == sum(int(r[group]) > 0 for r in stated), group
+    assert int(pinned['lineage']) == sum(int(r['lineage']) > 0 for r in stated)
+    assert int(pinned['markers']) == sum(has_marker(r) for r in stated)
     assert int(pinned['functions']) == sum(has_function(r) for r in stated)
-    all3 = sum(int(r['lineage']) > 0 and int(r['markers']) > 0 and has_function(r) for r in stated)
+    all3 = sum(int(r['lineage']) > 0 and has_marker(r) and has_function(r) for r in stated)
     assert re.search(rf'theorem with_all : .*\n    {all3} := by decide', lean)
     assert re.search(rf'theorem cells_length : cells.length = {len(stated)} ', lean)
 
@@ -45,7 +52,7 @@ def test_each_statement_cites_its_cl_axiom():
     lean = LEAN.read_text()
     assert 'kind := .curatedDb, eco := some "ECO:0000305"' in lean and 'Cell Ontology releases/' in lean
     # every statement is a helper applied to (how CL states it, the cell, the object), and the cell is the declared one
-    bodies = re.findall(r'^def cell_(CL_\d{7}) : Cell := (?:Cell\.go (?:\w+|\([^)]*\)) <\| )?(?:Cell\.cite \[[^]]*\] )?⟨(\w+),\n(.*?)⟩\n', lean, re.M | re.S)
+    bodies = re.findall(rf'^def cell_(CL_\d{{7}}) : Cell := {MARK}(?:Cell\.go (?:\w+|\([^)]*\)) <\| )?(?:Cell\.cite \[[^]]*\] )?⟨(\w+),\n(.*?)⟩\n', lean, re.M | re.S)
     assert len(bodies) == len(tsv('cells.tsv'))
     for decl, ctor, body in bodies:
         assert ctor == decl
@@ -61,7 +68,7 @@ def test_definition_papers_are_cited():
     with open(DATA / 'cells_pmid_years.tsv', newline='', encoding='utf-8') as f:
         years = {r['pmid']: r['year'] for r in csv.DictReader(f, delimiter='\t')}
     cited = {c: re.findall(r'\((\d+), (\d{4})\)', ps)
-             for c, ps in re.findall(r'^def cell_(CL_\d{7}) : Cell := (?:Cell\.go (?:\w+|\([^)]*\)) <\| )?(?:Cell\.cite \[([^]]*)\] )?⟨', lean, re.M)}
+             for c, ps in re.findall(rf'^def cell_(CL_\d{{7}}) : Cell := {MARK}(?:Cell\.go (?:\w+|\([^)]*\)) <\| )?(?:Cell\.cite \[([^]]*)\] )?⟨', lean, re.M)}
     stated = tsv('cells_stated.tsv')
     for r in stated:
         want = [p for p in r['def_pmids'].split('|') if p]
@@ -69,10 +76,11 @@ def test_definition_papers_are_cited():
         assert [p for p, _ in got] == want, r['id']
         assert all(years[p] == y for p, y in got), r['id']
     go_pmids = set(re.findall(r'\b(?:go[A-Z]+|cam\d{7}|mgi[A-Z]+|defText|ld[A-Z]+) ([1-9]\d*) \d{4} "', GO_LEAN.read_text()))
+    go_pmids |= set(re.findall(r'\bhub ([1-9]\d*) \d{4} "', MARK_LEAN.read_text()))
     assert set(years) == {p for r in stated for p in r['def_pmids'].split('|') if p} | go_pmids
     pinned = dict(re.findall(r'theorem with_(\w+) : .* = (\d+) := by decide', lean))
     assert int(pinned['paper']) == sum(bool(r['def_pmids']) for r in stated)
-    all_paper = sum(bool(r['def_pmids']) and int(r['lineage']) > 0 and int(r['markers']) > 0 and has_function(r)
+    all_paper = sum(bool(r['def_pmids']) and int(r['lineage']) > 0 and has_marker(r) and has_function(r)
                     for r in stated)
     assert int(pinned['all_paper']) == all_paper
 
@@ -82,7 +90,7 @@ def test_go_functions():
     `cell capable_of term` with at least one paper."""
     lean, go = LEAN.read_text(), GO_LEAN.read_text()
     stated = {r['id'].replace(':', '_'): int(r['go_functions']) for r in tsv('cells_stated.tsv')}
-    used = dict(re.findall(r'^def cell_(CL_\d{7}) : Cell := Cell\.go \(?go_(CL_\d{7})[ )]', lean, re.M))
+    used = dict(re.findall(r'^def cell_(CL_\d{7}) : Cell := ' + MARK + r'Cell\.go \(?go_(CL_\d{7})[ )]', lean, re.M))
     assert all(k == v for k, v in used.items())
     assert set(used) == {c for c, n in stated.items() if n}
     lists = re.findall(r'^def go_(CL_\d{7}) : List Statement := \[\n(.*?)\]\n\n', go, re.M | re.S)
@@ -98,7 +106,7 @@ def test_mouse_functions():
     `mouse cell capable_of term` with mouse evidence citing a paper, and the kernel checks the taxa agree."""
     lean, go = LEAN.read_text(), GO_LEAN.read_text()
     stated = {r['id'].replace(':', '_'): int(r['mouse_go_functions']) for r in tsv('cells_stated.tsv')}
-    used = dict(re.findall(r'^def cell_(CL_\d{7}) : Cell := Cell\.go \(?(?:\w+ \+\+ )*mgi_(CL_\d{7})(?: \+\+ \w+)*\)? <\|', lean, re.M))
+    used = dict(re.findall(r'^def cell_(CL_\d{7}) : Cell := ' + MARK + r'Cell\.go \(?(?:\w+ \+\+ )*mgi_(CL_\d{7})(?: \+\+ \w+)*\)? <\|', lean, re.M))
     assert all(k == v for k, v in used.items())
     assert set(used) == {c for c, n in stated.items() if n}
     lists = re.findall(r'^def mgi_(CL_\d{7}) : List Statement := \[\n(.*?)\]\n\n', go, re.M | re.S)
@@ -114,7 +122,7 @@ def test_mouse_functions():
     with open(DATA / 'cell_def_functions.tsv', newline='', encoding='utf-8') as f:
         human_def = {r['id'] for r in csv.DictReader((l for l in f if not l.startswith('#')), delimiter='\t')
                      if r['verdict'] == 'accepted' and r['taxon'] == 'human'}
-    base = lambda r: bool(r['def_pmids']) and int(r['lineage']) > 0 and int(r['markers']) > 0
+    base = lambda r: bool(r['def_pmids']) and int(r['lineage']) > 0 and has_marker(r)
     # functions with a paper for sure (CL axioms carry the definition's; GO annotations, logical definitions and human
     # definition text their own)
     sure = sum(base(r) and (int(r['functions']) > 0 or int(r['go_functions']) > 0 or int(r['logdef_functions']) > 0
@@ -136,7 +144,7 @@ def test_definition_text_functions():
     assert acc and all(r['pmid'] and r['quote'] and r['go_id'].startswith('GO:') for r in acc)
     stated = {r['id'].replace(':', '_'): int(r['def_text_functions']) for r in tsv('cells_stated.tsv')}
     assert {c for c, n in stated.items() if n} == {r['id'].replace(':', '_') for r in acc}
-    used = dict(re.findall(r'^def cell_(CL_\d{7}) : Cell := Cell\.go \(?(?:\w+ \+\+ )*deftext_(CL_\d{7})(?: \+\+ \w+)*\)? <\|', lean, re.M))
+    used = dict(re.findall(r'^def cell_(CL_\d{7}) : Cell := ' + MARK + r'Cell\.go \(?(?:\w+ \+\+ )*deftext_(CL_\d{7})(?: \+\+ \w+)*\)? <\|', lean, re.M))
     assert all(k == v for k, v in used.items()) and set(used) == {c for c, n in stated.items() if n}
     for r in acc:
         c = r['id'].replace(':', '_')
@@ -155,7 +163,7 @@ def test_logdef_functions():
     lean, go = LEAN.read_text(), GO_LEAN.read_text()
     stated = {r['id'].replace(':', '_'): int(r['logdef_functions']) for r in tsv('cells_stated.tsv')}
     assert sum(stated.values()) > 0
-    used = dict(re.findall(r'^def cell_(CL_\d{7}) : Cell := Cell\.go \(?(?:\w+ \+\+ )*logdef_(CL_\d{7})\)? <\|', lean, re.M))
+    used = dict(re.findall(r'^def cell_(CL_\d{7}) : Cell := ' + MARK + r'Cell\.go \(?(?:\w+ \+\+ )*logdef_(CL_\d{7})\)? <\|', lean, re.M))
     assert all(k == v for k, v in used.items()) and set(used) == {c for c, n in stated.items() if n}
     lists = re.findall(r'^def logdef_(CL_\d{7}) : List Statement := \[\n(.*?)\]\n\n', go, re.M | re.S)
     assert {c for c, _ in lists} == set(used)
@@ -207,3 +215,61 @@ def test_axioms_parse(tmp_path):
                    ('RO:0002104', 'PR:1', 'subclass'), ('RO:0002215', 'GO:1', 'subclass'), ('is_a', 'CL:1', 'inferred'), ('part_of', 'UBERON:1', 'subclass')]
     assert import_cl.RELS['CL:4030046'][3] is True  # lacks_plasma_membrane_part is a negation
     assert import_cl.def_refs(import_cl.stanzas(tmp_path / 'x.obo')['CL:9']) == [2, 1, 'PMCID:PMC3', 'DOI:10.1/x']
+
+
+def test_hubmap_markers():
+    """G2.16c: each cell with a cited ASCT+B marker gets exactly its `hubmap_` list through `Cell.mark`, one
+    `cell expresses gene` per HGNC gene, citing exactly the PMIDs asctb_markers.tsv gives it, each with its species."""
+    lean, mark = LEAN.read_text(), MARK_LEAN.read_text()
+    stated = {r['id'].replace(':', '_'): int(r['hubmap_markers']) for r in tsv('cells_stated.tsv')}
+    used = dict(re.findall(r'^def cell_(CL_\d{7}) : Cell := Cell\.mark hubmap_(CL_\d{7}) <\|', lean, re.M))
+    assert all(k == v for k, v in used.items()) and set(used) == {c for c, n in stated.items() if n}
+    want = {}
+    for r in tsv('asctb_markers.tsv'):
+        for p in filter(None, r['pmids'].split('|')):
+            want.setdefault((r['cell'].replace(':', '_'), r['hgnc'].replace(':', '_')), set()).add(p)
+    species = {r['pmid']: r['species'] for r in tsv('asctb_refs.tsv') if r['pmid']}
+    lists = re.findall(r'^def hubmap_(CL_\d{7}) : List Statement := \[\n(.*?)\]\n\n', mark, re.M | re.S)
+    assert {c for c, _ in lists} == set(used)
+    got = {}
+    for cell, body in lists:
+        items = re.findall(r'^  hubExpresses (CL_\d{7}) (HGNC_\d+)\n    \[(.*?)\]', body, re.M | re.S)
+        assert len(items) == stated[cell], cell
+        for c, g, ev in items:
+            assert c == cell
+            for p, sp in re.findall(r'hub ([1-9]\d*) \d{4} "[^"]+ v[\d.]+" "(?:protein|RNA|protein and RNA)" "([^"]+)"', ev):
+                assert sp == (species[p].replace('|', ' and ') or 'not given'), (c, p)
+                got.setdefault((c, g), set()).add(p)
+    assert got == want
+    # every marker names a gene HGNC issued, by its approved symbol; one marker type per row
+    hgnc = {r['hgnc']: r['symbol'] for r in tsv('asctb_hgnc.tsv')}
+    assert all(r['symbol'] and r['symbol'] == hgnc[r['hgnc']] and r['type'] in ('gene', 'protein')
+               for r in tsv('asctb_markers.tsv'))
+    assert 'eco := some "ECO:0000304"' in mark and '⟨.ro, 2292, false⟩' in mark
+
+
+def test_asctb_refs_parse():
+    sys.path.insert(0, str(ASCTB.parent))
+    import import_asctb as a
+    assert a.norm_ref('https://doi.org/10.1038/NI.1889') == 'DOI:10.1038/ni.1889'
+    assert a.norm_ref('https://doi.org/ 10.1182/ bloodadvances.2017015073') == 'DOI:10.1182/bloodadvances.2017015073'
+    assert a.norm_ref('https://doi.org/10.1038/nri3298 2012.') == 'DOI:10.1038/nri3298'
+    assert a.norm_ref('https://doi.org/10.1369%2fjhc.4a6514.2005') == 'DOI:10.1369/jhc.4a6514.2005'
+    assert a.norm_ref('https://doi.org/10.1016/S0002-94401061680-X') == 'DOI:10.1016/s0002-9440(10)61680-x'
+    assert a.norm_ref('https://www.frontiersin.org/articles/10.3389/fendo.2023.1063083/full') == 'DOI:10.3389/fendo.2023.1063083'
+    assert a.norm_ref('https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9645817/') == 'PMCID:PMC9645817'
+    assert a.norm_ref('PMID: 123') == 'PMID:123' and a.norm_ref('ISBN:978-1') == 'ISBN:978-1'
+    assert a.norm_ref('https://www.pathologyoutlines.com/topic/x.html') is None
+    assert a.ref_keys('https://www.nature.com/articles/s41586-021-03929-x; https://www.panglaodb.se/m') == (
+        ['DOI:10.1038/s41586-021-03929-x'], ['https://www.panglaodb.se/m'])
+
+
+def test_asctb_files_are_current():
+    """Rebuilds asctb_markers.tsv from the cached tables and pinned refs; skipped when the tables are not cached."""
+    sys.path.insert(0, str(ASCTB.parent))
+    import import_asctb as a
+    for organ in a.TABLES:
+        u = a.url(organ)
+        if not (a.bl.CACHE / hashlib.sha256(u.encode()).hexdigest()[:12] / u.rsplit('/', 1)[-1]).exists():
+            pytest.skip('ASCT+B tables not cached; run scripts/immunology/import_asctb.py once')
+    subprocess.run([sys.executable, str(ASCTB), '--check'], check=True, capture_output=True)

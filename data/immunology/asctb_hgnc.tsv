@@ -1,0 +1,408 @@
+hgnc	symbol	name	status	other_names
+HGNC:78	ABLIM1	actin binding LIM protein 1	Approved	LIMAB1|ABLIM|abLIM|limatin
+HGNC:130	ACTA2	actin alpha 2, smooth muscle	Approved	ACTSA|actin, alpha 2, smooth muscle, aorta
+HGNC:163	ACTN1	actinin alpha 1	Approved	
+HGNC:206	ADAM28	ADAM metallopeptidase domain 28	Approved	eMDCII|MDC-Lm|MDC-Ls|ADAM23|a disintegrin and metalloproteinase domain 28
+HGNC:245	ADD3	adducin 3	Approved	ADDL|adducin 3 (gamma)
+HGNC:248	PLIN2	perilipin 2	Approved	ADFP|ADRP|adipose differentiation-related protein
+HGNC:307	TLE5	TLE family member 5, transcriptional modulator	Approved	AES|GRG5|amino-terminal enhancer of split
+HGNC:348	AHR	aryl hydrocarbon receptor	Approved	bHLHe76
+HGNC:404	ALDH2	aldehyde dehydrogenase 2 family member	Approved	aldehyde dehydrogenase 2 family (mitochondrial)
+HGNC:500	ANPEP	alanyl aminopeptidase, membrane	Approved	CD13|PEPN|LAP1|gp150|p150|AP-N|hAPN|alanyl (membrane) aminopeptidase
+HGNC:533	ANXA1	annexin A1	Approved	ANX1|LPC1
+HGNC:537	ANXA2	annexin A2	Approved	ANX2|ANX2L4|CAL1H|LPC2D|LIP2
+HGNC:570	AP3M2	adaptor related protein complex 3 subunit mu 2	Approved	CLA20|AP47B|adaptor related protein complex 3 mu 2 subunit
+HGNC:591	BIRC3	baculoviral IAP repeat containing 3	Approved	API2|cIAP2|hiap-1|MIHC|RNF49|MALT2|c-IAP2|baculoviral IAP repeat-containing 3
+HGNC:598	APLP2	amyloid beta precursor like protein 2	Approved	APPL2|APPH|amyloid beta (A4) precursor-like protein 2
+HGNC:613	APOE	apolipoprotein E	Approved	AD2|Alzheimer disease 2 (APOE*E4-associated, late onset)
+HGNC:636	AQP3	aquaporin 3 (Gill blood group)	Approved	GIL|aquaporin 3|aquaporin 3 (GIL blood group)
+HGNC:663	ARG1	arginase 1	Approved	arginase, liver
+HGNC:905	AXL	AXL receptor tyrosine kinase	Approved	UFO|JTK11|Tyro7|ARK
+HGNC:921	B3GAT1	beta-1,3-glucuronyltransferase 1	Approved	CD57|LEU7|GlcAT-P|CD57 antigen
+HGNC:958	BATF	basic leucine zipper ATF-like transcription factor	Approved	B-ATF|SFA-2|BATF1|basic leucine zipper transcription factor, ATF-like
+HGNC:990	BCL2	BCL2 apoptosis regulator	Approved	Bcl-2|PPP1R50|B-cell CLL/lymphoma 2|BCL2, apoptosis regulator
+HGNC:1001	BCL6	BCL6 transcription repressor	Approved	ZNF51|ZBTB27|LAZ3|BCL5|BCL6A|zinc finger protein 51|B cell CLL/lymphoma 6|BCL6, transcription repressor
+HGNC:1004	BCL7A	BAF chromatin remodeling complex subunit BCL7A	Approved	BCL7|SMARCJ1|B-cell CLL/lymphoma 7A|BCL tumor suppressor 7A|BCL7A, BAF complex component
+HGNC:1060	CXCR5	C-X-C motif chemokine receptor 5	Approved	BLR1|MDR15|CD185|Burkitt lymphoma receptor 1, GTP-binding protein|Burkitt lymphoma receptor 1, GTP binding protein (chemokine (C-X-C motif) receptor 5)|chemokine (C-X-C motif) receptor 5
+HGNC:1240	SUCO	SUN domain containing ossification factor	Approved	C1orf9|CH1|SLP1|OPT|chromosome 1 open reading frame 9
+HGNC:1241	C1QA	complement C1q A chain	Approved	complement component 1, q subcomponent, alpha polypeptide|complement component 1, q subcomponent, A chain|complement C1q chain A
+HGNC:1242	C1QB	complement C1q B chain	Approved	complement component 1, q subcomponent, beta polypeptide|complement component 1, q subcomponent, B chain|complement C1q chain B
+HGNC:1245	C1QC	complement C1q C chain	Approved	C1QG|complement component 1, q subcomponent, gamma polypeptide|complement component 1, q subcomponent, C chain
+HGNC:1464	CAMK4	calcium/calmodulin dependent protein kinase IV	Approved	CaMK-GR|CaMKIV
+HGNC:1594	CCNH	cyclin H	Approved	p34|p37|CycH
+HGNC:1603	CCR2	C-C motif chemokine receptor 2	Approved	CMKBR2|CC-CKR-2|CKR2|MCP-1-R|CD192|FLJ78302|chemokine (C-C motif) receptor 2
+HGNC:1604	CCR3	C-C motif chemokine receptor 3	Approved	CMKBR3|CC-CKR-3|CKR3|CD193|chemokine (C-C motif) receptor 3
+HGNC:1605	CCR4	C-C motif chemokine receptor 4	Approved	CC-CKR-4|CMKBR4|CKR4|k5-5|ChemR13|CD194|chemokine (C-C motif) receptor 4
+HGNC:1607	CCR6	C-C motif chemokine receptor 6	Approved	STRL22|CKR-L3|GPR-CY4|CMKBR6|GPR29|DRY-6|DCR2|BN-1|CD196|chemokine (C-C motif) receptor 6
+HGNC:1608	CCR7	C-C motif chemokine receptor 7	Approved	CMKBR7|EBI1|BLR2|CDw197|CD197|chemokine (C-C motif) receptor 7
+HGNC:1610	CCR9	C-C motif chemokine receptor 9	Approved	GPR28|GPR-9-6|CDw199|chemokine (C-C motif) receptor 9
+HGNC:1625	XCR1	X-C motif chemokine receptor 1	Approved	GPR5|CCXCR1|chemokine (C motif) XC receptor 1|chemokine (C motif) receptor 1
+HGNC:1628	CD14	CD14 molecule	Approved	CD14 antigen
+HGNC:1631	CD163	CD163 molecule	Approved	M130|MM130|SCARI1|CD163 antigen
+HGNC:1633	CD19	CD19 molecule	Approved	CD19 antigen
+HGNC:1634	CD1A	CD1a molecule	Approved	CD1|CD1A antigen, a polypeptide|CD1a antigen
+HGNC:1635	CD1B	CD1b molecule	Approved	CD1|CD1B antigen, b polypeptide|CD1b antigen
+HGNC:1636	CD1C	CD1c molecule	Approved	CD1|CD1C antigen, c polypeptide|CD1c antigen
+HGNC:1637	CD1D	CD1d molecule	Approved	CD1D antigen, d polypeptide|CD1d antigen
+HGNC:1638	CD1E	CD1e molecule	Approved	CD1E antigen, e polypeptide|CD1e antigen
+HGNC:1639	CD2	CD2 molecule	Approved	SRBC|CD2 antigen (p50), sheep red blood cell receptor
+HGNC:1641	CD209	CD209 molecule	Approved	DC-SIGN|hDC-SIGN|CDSIGN|DC-SIGN1|CLEC4L|CD209 antigen
+HGNC:1643	CD22	CD22 molecule	Approved	SIGLEC-2|SIGLEC2|CD22 antigen
+HGNC:1645	CD24	CD24 molecule	Approved	CD24A|CD24 antigen (small cell lung carcinoma cluster 4 antigen)
+HGNC:1648	CD24P3	CD24 molecule pseudogene 3	Approved	CD24L3|CD24 antigen-like 3|CD24 molecule-like 3
+HGNC:1653	CD28	CD28 molecule	Approved	CD28 antigen (Tp44)
+HGNC:1659	CD33	CD33 molecule	Approved	SIGLEC3|SIGLEC-3|p67|FLJ00391|CD33rSiglec|CD33 antigen (gp67)
+HGNC:1662	CD34	CD34 molecule	Approved	CD34 antigen
+HGNC:1663	CD36	CD36 molecule (CD36 blood group)	Approved	SCARB3|GPIV|FAT|GP4|GP3B|GPIIIB|CD36 antigen (collagen type I receptor, thrombospondin receptor)|CD36 molecule (thrombospondin receptor)
+HGNC:1667	CD38	CD38 molecule	Approved	cADPR1|CD38 antigen (p45)
+HGNC:1673	CD3D	CD3 delta subunit of T-cell receptor complex	Approved	T3D|CD3DELTA|CD3-DELTA|CD3d antigen, delta polypeptide (TiT3 complex)|CD3d molecule, delta (CD3-TCR complex)|CD3d molecule
+HGNC:1674	CD3E	CD3 epsilon subunit of T-cell receptor complex	Approved	CD3epsilon|CD3-epsilon|CD3e antigen, epsilon polypeptide (TiT3 complex)|CD3e molecule, epsilon (CD3-TCR complex)|CD3e molecule
+HGNC:1675	CD3G	CD3 gamma subunit of T-cell receptor complex	Approved	CD3-GAMMA|CD3GAMMA|CD3g antigen, gamma polypeptide (TiT3 complex)|CD3g molecule, gamma (CD3-TCR complex)|CD3g molecule
+HGNC:1678	CD4	CD4 molecule	Approved	T4|Leu-3|CD4 antigen (p55)|T-cell surface glycoprotein CD4
+HGNC:1681	CD44	CD44 molecule (IN blood group)	Approved	MIC4|MDU2|MDU3|IN|MC56|Pgp1|PGP-1|CD44R|HCELL|CSPG8|Hermes-1|CDw44|HUTCH-1|HUTCH-I|ECM-III|H-CAM|CD44 antigen (homing function and Indian blood group system)
+HGNC:1685	CD5	CD5 molecule	Approved	LEU1|T1|CD5 antigen (p56-62)
+HGNC:1690	CD5L	CD5 molecule like	Approved	API6|Spalpha|apoptosis inhibitor 6|CD5 antigen-like (scavenger receptor cysteine rich family)|CD5 molecule-like
+HGNC:1693	CD68	CD68 molecule	Approved	SCARD1|GP110|DKFZp686M18236|LAMP4|CD68 antigen
+HGNC:1694	CD69	CD69 molecule	Approved	CLEC2C|CD69 antigen (p60, early T-cell activation antigen)
+HGNC:1695	CD7	CD7 molecule	Approved	GP40|LEU-9|TP41|Tp40|CD7 antigen (p41)
+HGNC:1697	CD74	CD74 molecule	Approved	DHLAG|CLIP|CD74 antigen (invariant polypeptide of major histocompatibility complex, class II antigen-associated)|CD74 molecule, major histocompatibility complex, class II invariant chain
+HGNC:1698	CD79A	CD79a molecule	Approved	IGA|MB-1|Ig-alpha|MB1|IGAlpha|CD79A antigen (immunoglobulin-associated alpha)|CD79a molecule, immunoglobulin-associated alpha
+HGNC:1699	CD79B	CD79b molecule	Approved	IGB|B29|Ig-beta|Igbeta|CD79B antigen (immunoglobulin-associated beta)|CD79b molecule, immunoglobulin-associated beta
+HGNC:1700	CD80	CD80 molecule	Approved	CD28LG|CD28LG1|B7.1|B7-1|CD80 antigen (CD28 antigen ligand 1, B7-1 antigen)|CD80 molecule 
+HGNC:1703	CD83	CD83 molecule	Approved	HB15|BL11|CD83 antigen (activated B lymphocytes, immunoglobulin superfamily)|CD83 molecule 
+HGNC:1705	CD86	CD86 molecule	Approved	CD28LG2|B7.2|B7-2|CD86 antigen (CD28 antigen ligand 2, B7-2 antigen)
+HGNC:1706	CD8A	CD8 subunit alpha	Approved	CD8|p32|CD8alpha|CD8 antigen, alpha polypeptide (p32)|T-cell surface glycoprotein CD8 alpha chain|CD8a molecule
+HGNC:1707	CD8B	CD8 subunit beta	Approved	CD8B1|Ly-3|LYT3|P37|CD8beta|CD8 antigen, beta polypeptide 1 (p37)|CD8b molecule
+HGNC:1804	CD52	CD52 molecule	Approved	CDW52|HE5|EDDM5|CD52 antigen (CAMPATH-1 antigen)
+HGNC:1820	CEACAM8	CEA cell adhesion molecule 8	Approved	CGM6|CD66b|carcinoembryonic antigen-related cell adhesion molecule 8|carcinoembryonic antigen related cell adhesion molecule 8
+HGNC:1834	CEBPB	CCAAT enhancer binding protein beta	Approved	TCF5|LAP|CRP2|NFIL6|IL6DBP|C/EBP-beta|CCAAT/enhancer binding protein (C/EBP), beta|CCAAT/enhancer binding protein beta
+HGNC:1933	CHI3L2	chitinase 3 like 2	Approved	YKL-39|YKL39|chitinase 3-like 2
+HGNC:2014	CLC	Charcot-Leyden crystal galectin	Approved	LGALS10|MGC149659|Gal-10|Charcot-Leyden crystal protein
+HGNC:2064	CLIC3	CLIC family member 3	Approved	chloride intracellular channel 3
+HGNC:2235	KLF6	KLF transcription factor 6	Approved	BCD1|ST12|COPEB|CPBP|GBF|Zf9|PAC1|core promoter element binding protein|Kruppel like factor 6
+HGNC:2298	CPA3	carboxypeptidase A3	Approved	carboxypeptidase A3 (mast cell)
+HGNC:2334	CR1	complement C3b/C4b receptor 1 (Knops blood group)	Approved	CD35|KN|complement component (3b/4b) receptor 1, including Knops blood group system|complement component (3b/4b) receptor 1 (Knops blood group)|complement component 3b/4b receptor 1 (Knops blood group)
+HGNC:2336	CR2	complement C3d receptor 2	Approved	CD21|C3DR|complement component (3d/Epstein Barr virus) receptor 2|complement component 3d receptor 2
+HGNC:2360	CRIP1	cysteine rich protein 1	Approved	CRIP|cysteine-rich protein 1 (intestinal)
+HGNC:2428	YBX3	Y-box binding protein 3	Approved	CSDA|dbpA|ZONAB|CSDA1|cold shock domain protein A
+HGNC:2464	VCAN	versican	Approved	CSPG2|PG-M|chondroitin sulfate proteoglycan 2
+HGNC:2475	CST3	cystatin C	Approved	cystatin C (amyloid angiopathy and cerebral hemorrhage)
+HGNC:2479	CST7	cystatin F	Approved	cystatin F (leukocystatin)
+HGNC:2505	CTLA4	cytotoxic T-lymphocyte associated protein 4	Approved	CELIAC3|IDDM12|CD152|CD|GSE|CTLA-4|celiac disease 3|insulin-dependent diabetes mellitus 12
+HGNC:2535	CTSH	cathepsin H	Approved	CPSB|ACC-4|ACC-5|ACC4|ACC5
+HGNC:2545	CTSS	cathepsin S	Approved	
+HGNC:2546	CTSW	cathepsin W	Approved	cathepsin W (lymphopain)
+HGNC:2558	CX3CR1	C-X3-C motif chemokine receptor 1	Approved	GPR13|CMKBRL1|CMKDR1|V28|CCRL1|chemokine (C-X3-C) receptor 1|chemokine (C-X3-C motif) receptor 1
+HGNC:2561	CXCR4	C-X-C motif chemokine receptor 4	Approved	LESTR|NPY3R|HM89|NPYY3R|D2S201E|fusin|HSY3RR|NPYR|CD184|chemokine (C-X-C motif), receptor 4 (fusin)|chemokine (C-X-C motif) receptor 4
+HGNC:2959	DNASE1L3	deoxyribonuclease 1L3	Approved	DNAS1L3|LSD|D3|deoxyribonuclease I like 3|deoxyribonuclease 1 like 3
+HGNC:2983	DNTT	DNA nucleotidylexotransferase	Approved	TDT|TdT|deoxynucleotidyltransferase, terminal
+HGNC:3068	DUSP2	dual specificity phosphatase 2	Approved	PAC-1
+HGNC:3070	DUSP4	dual specificity phosphatase 4	Approved	HVH2|MKP-2|TYP
+HGNC:3128	GPR183	G protein-coupled receptor 183	Approved	EBI2|Epstein-Barr virus induced gene 2 (lymphocyte-specific G protein-coupled receptor)
+HGNC:3309	ELANE	elastase, neutrophil expressed	Approved	ELA2|NE|HNE|HLE|PMN-E|elastase 2, neutrophil
+HGNC:3339	EMWX	episodic muscle weakness, X-linked	Entry Withdrawn	
+HGNC:3349	ENG	endoglin	Approved	ORW1|ORW|END|HHT1|CD105|Osler-Rendu-Weber syndrome 1
+HGNC:3363	ENTPD1	ectonucleoside triphosphate diphosphohydrolase 1	Approved	CD39|ATP-DPH|NTPDase-1|ATPDase|SPG64
+HGNC:3609	FCER1A	Fc epsilon receptor Ia	Approved	FCE1A|FcepsilonRIalpha|FCERIA|Fc fragment of IgE, high affinity I, receptor for; alpha polypeptide|Fc fragment of IgE receptor Ia
+HGNC:3612	FCER2	Fc epsilon receptor II	Approved	CD23A|FCE2|CLEC4J|CD23|FCErII|FcepsilonRII|Fc fragment of IgE, low affinity II, receptor for (CD23A)|Fc fragment of IgE, low affinity II, receptor for (CD23)|Fc fragment of IgE receptor II
+HGNC:3613	FCGR1A	Fc gamma receptor Ia	Approved	CD64|CD64A|FcgammaRI|FcgammaRIa|FCG1|FCGR1|Fc fragment of IgG, high affinity Ia, receptor for (CD64)|Fc fragment of IgG, high affinity Ia, receptor (CD64)|Fc fragment of IgG receptor Ia
+HGNC:3614	FCGR1BP	Fc gamma receptor Ib, pseudogene	Approved	FCGR1B|CD64b|Fc fragment of IgG, high affinity Ib, receptor for (CD64)|Fc fragment of IgG, high affinity Ib, receptor (CD64)|Fc fragment of IgG receptor Ib
+HGNC:3618	FCGR2B	Fc gamma receptor IIb	Approved	FCG2|FCGR2|CD32|CD32B|FcgammaRIIb|FcGRIIB|Fc fragment of IgG, low affinity IIb, receptor for (CD32)|Fc fragment of IgG, low affinity IIb, receptor (CD32)|Fc fragment of IgG receptor IIb
+HGNC:3619	FCGR3A	Fc gamma receptor IIIa	Approved	FCGR3|FCG3|CD16|CD16a|FcgammaRIIIa|FcGRIIIA|Fc fragment of IgG, low affinity IIIa, receptor for (CD16)|Fc fragment of IgG, low affinity IIIa, receptor (CD16a)|Fc fragment of IgG receptor IIIa
+HGNC:3621	FCGRT	Fc gamma receptor and transporter	Approved	FcgammaRn|FcRn|Fc fragment of IgG, receptor, transporter, alpha|Fc fragment of IgG receptor and transporter
+HGNC:3623	FCN1	ficolin 1	Approved	FCNM|ficolin (collagen/fibrinogen domain-containing) 1|ficolin (collagen/fibrinogen domain containing) 1
+HGNC:3765	FLT3	fms related receptor tyrosine kinase 3	Approved	STK1|FLK2|CD135|fms-related tyrosine kinase 3|fms related tyrosine kinase 3
+HGNC:3766	FLT3LG	fms related receptor tyrosine kinase 3 ligand	Approved	fms-related tyrosine kinase 3 ligand|fms related tyrosine kinase 3 ligand
+HGNC:3797	FOSB	FosB proto-oncogene, AP-1 transcription factor subunit	Approved	G0S3|GOSB|GOS3|AP-1|MGC42291|DKFZp686C0818|FBJ murine osteosarcoma viral oncogene homolog B
+HGNC:4015	FUT4	fucosyltransferase 4	Approved	CD15|FCT3A|ELFT|FUC-TIV|ELAM ligand fucosyltransferase
+HGNC:4054	IFI6	interferon alpha inducible protein 6	Approved	G1P3|IFI616|FAM14C|6-16|IFI-6-16|interferon, alpha-inducible protein (clone IFI-6-16)
+HGNC:4171	GATA2	GATA binding protein 2	Approved	NFE1B
+HGNC:4172	GATA3	GATA binding protein 3	Approved	HDR|GATA-binding protein 3
+HGNC:4183	GBP2	guanylate binding protein 2	Approved	guanylate binding protein 2, interferon-inducible
+HGNC:4234	GEM	GTP binding protein overexpressed in skeletal muscle	Approved	KIR|GTP-binding protein overexpressed in skeletal muscle
+HGNC:4414	GNLY	granulysin	Approved	LAG2|NKG5|LAG-2|D2S69E|TLA519
+HGNC:4502	PTGDR2	prostaglandin D2 receptor 2	Approved	GPR44|CRTH2|CD294|DP2|G protein-coupled receptor 44
+HGNC:4540	CXCR3	C-X-C motif chemokine receptor 3	Approved	GPR9|CKR-L2|CMKAR3|IP10-R|MigR|CD183|G protein-coupled receptor 9|chemokine (C-X-C motif) receptor 3
+HGNC:4620	GSN	gelsolin	Approved	pGSN|DKFZp313L0718|gelsolin (amyloidosis, Finnish type)
+HGNC:4702	GYPA	glycophorin A (MNS blood group)	Approved	MNS|GPA|MN|CD235a|PAS-2|glycophorin A (includes MN blood group)|glycophorin A (MN blood group)
+HGNC:4708	GZMA	granzyme A	Approved	HFSP|CTLA3|granzyme A (granzyme 1, cytotoxic T-lymphocyte-associated serine esterase 3)
+HGNC:4709	GZMB	granzyme B	Approved	CTLA1|CSPB|CCPI|CGL-1|CSP-B|CGL1|CTSGL1|HLP|SECT|granzyme B (granzyme 2, cytotoxic T-lymphocyte-associated serine esterase 1)
+HGNC:4710	GZMH	granzyme H	Approved	CTSGL2|CGL-2|CCP-X|CTLA1|CSP-C|granzyme H (cathepsin G-like 2, protein h-CCPX)
+HGNC:4711	GZMK	granzyme K	Approved	TRYP2|PRSS|granzyme K (serine protease, granzyme 3; tryptase II)|granzyme K (granzyme 3; tryptase II)
+HGNC:4712	GZMM	granzyme M	Approved	MET1|LMET1|granzyme M (lymphocyte met-ase 1)
+HGNC:4855	HDC	histidine decarboxylase	Approved	
+HGNC:4931	HLA-A	major histocompatibility complex, class I, A	Approved	
+HGNC:4932	HLA-B	major histocompatibility complex, class I, B	Approved	AS|ankylosing spondylitis
+HGNC:4933	HLA-C	major histocompatibility complex, class I, C	Approved	HLA-JY3|D6S204|PSORS1|psoriasis susceptibility 1
+HGNC:4938	HLA-DPA1	major histocompatibility complex, class II, DP alpha 1	Approved	HLA-DP1A
+HGNC:4940	HLA-DPB1	major histocompatibility complex, class II, DP beta 1	Approved	HLA-DP1B
+HGNC:4942	HLA-DQA1	major histocompatibility complex, class II, DQ alpha 1	Approved	HLA-DQA|CELIAC1
+HGNC:4943	HLA-DQA2	major histocompatibility complex, class II, DQ alpha 2	Approved	HLA-DXA
+HGNC:4944	HLA-DQB1	major histocompatibility complex, class II, DQ beta 1	Approved	HLA-DQB|IDDM1|CELIAC1
+HGNC:4947	HLA-DRA	major histocompatibility complex, class II, DR alpha	Approved	HLA-DRA1
+HGNC:5344	ICAM1	intercellular adhesion molecule 1	Approved	BB2|CD54
+HGNC:5351	ICOS	inducible T cell costimulator	Approved	AILIM|CD278|inducible T-cell costimulator
+HGNC:5358	IRF8	interferon regulatory factor 8	Approved	ICSBP1|IRF-8|ICSBP|interferon consensus sequence binding protein 1
+HGNC:5361	ID2	inhibitor of DNA binding 2	Approved	GIG8|bHLHb26|inhibitor of differentiation 2|inhibitor of DNA binding 2, dominant negative helix-loop-helix protein
+HGNC:5411	IFIT3	interferon induced protein with tetratricopeptide repeats 3	Approved	IFIT4|ISG60|RIG-G|CIG-49|IFI60|GARG-49|IRG2|interferon-induced protein with tetratricopeptide repeats 4|interferon-induced protein with tetratricopeptide repeats 3
+HGNC:5414	IFITM3	interferon induced transmembrane protein 3	Approved	1-8U|DSPA2b|interferon induced transmembrane protein 3 (1-8U)
+HGNC:5438	IFNG	interferon gamma	Approved	
+HGNC:5478	IGHA1	immunoglobulin heavy constant alpha 1	Approved	AL928768.3
+HGNC:5480	IGHD	immunoglobulin heavy constant delta	Approved	FLJ00382|FLJ46727|MGC29633
+HGNC:5525	IGHG1	immunoglobulin heavy constant gamma 1 (G1m marker)	Approved	
+HGNC:5527	IGHG3	immunoglobulin heavy constant gamma 3 (G3m marker)	Approved	
+HGNC:5541	IGHM	immunoglobulin heavy constant mu	Approved	
+HGNC:5713	JCHAIN	joining chain of multimeric IgA and IgM	Approved	IGJ|IGCJ|JCH|immunoglobulin J polypeptide, linker protein for immunoglobulin alpha and mu polypeptides
+HGNC:5716	IGKC	immunoglobulin kappa constant	Approved	HCAK1
+HGNC:5951	CADM1	cell adhesion molecule 1	Approved	TSLC1|IGSF4|NECL2|ST17|BL2|SYNCAM|IGSF4A|Necl-2|SYNCAM1|RA175|tumor suppressor in lung cancer 1|immunoglobulin superfamily, member 4
+HGNC:5962	IL10	interleukin 10	Approved	CSIF|TGIF|IL10A|IL-10
+HGNC:5988	IL18R1	interleukin 18 receptor 1	Approved	IL-18R|IL1RRP|IL-1Rrp|CD218a
+HGNC:5998	IL33R	interleukin 33 receptor	Approved	IL1RL1|IL-33R|ST2|FIT-1|ST2L|ST2V|DER4|T1|interleukin 1 receptor like 1
+HGNC:6001	IL2	interleukin 2	Approved	IL-2|TCGF
+HGNC:6008	IL2RA	interleukin 2 receptor subunit alpha	Approved	IL2R|IDDM10|CD25|insulin-dependent diabetes mellitus 10|interleukin 2 receptor, alpha
+HGNC:6012	IL3RA	interleukin 3 receptor subunit alpha	Approved	CD123|interleukin 3 receptor, alpha (low affinity)
+HGNC:6014	IL4	interleukin 4	Approved	BSF1|IL-4|BCGF1|BCGF-1|MGC79402
+HGNC:6015	IL4R	interleukin 4 receptor	Approved	CD124
+HGNC:6017	IL5RA	interleukin 5 receptor subunit alpha	Approved	IL5R|CDw125|CD125|interleukin 5 receptor, alpha
+HGNC:6018	IL6	interleukin 6	Approved	IFNB2|IL-6|BSF2|HGF|HSF|interleukin 6 (interferon, beta 2)
+HGNC:6024	IL7R	interleukin 7 receptor	Approved	CD127|IL7RA|lnc-IL7R|IL-7Ralpha|IL7Ralpha|sIL-7R|CDw127
+HGNC:6059	IDO1	indoleamine 2,3-dioxygenase 1	Approved	IDO|INDO|indoleamine-pyrrole 2,3 dioxygenase
+HGNC:6106	FOXP3	forkhead box P3	Approved	IPEX|JM2|XPID|AIID|PIDX|DIETER|SCURFIN|immune dysregulation, polyendocrinopathy, enteropathy, X-linked
+HGNC:6119	IRF4	interferon regulatory factor 4	Approved	MUM1|LSIRF
+HGNC:6122	IRF7	interferon regulatory factor 7	Approved	
+HGNC:6134	ITGA1	integrin subunit alpha 1	Approved	VLA1|CD49a|integrin, alpha 1
+HGNC:6140	ITGA4	integrin subunit alpha 4	Approved	CD49D|CD49d|integrin, alpha 4 (antigen CD49D, alpha 4 subunit of VLA-4 receptor)
+HGNC:6148	ITGAL	integrin subunit alpha L	Approved	CD11A|HNA-5|LFA-1|LFA1A|integrin, alpha L (antigen CD11A (p180), lymphocyte function-associated antigen 1; alpha polypeptide)
+HGNC:6149	ITGAM	integrin subunit alpha M	Approved	CR3A|CD11B|HNA-4|MAC-1|CD11b|integrin, alpha M (complement component receptor 3, alpha; also known as CD11b (p170), macrophage antigen alpha polypeptide)|integrin, alpha M (complement component 3 receptor 3 subunit)
+HGNC:6152	ITGAX	integrin subunit alpha X	Approved	CD11C|CD11c|integrin, alpha X (antigen CD11C (p150), alpha polypeptide)|integrin, alpha X (complement component 3 receptor 4 subunit)
+HGNC:6210	CD82	CD82 molecule	Approved	ST6|KAI1|R2|IA4|TSPAN27|kangai 1 (suppression of tumorigenicity 6, prostate; CD82 antigen (R2 leukocyte antigen, antigen detected by monoclonal and antibody IA4))|CD82 antigen
+HGNC:6338	KIR3DL1	killer cell immunoglobulin like receptor, three Ig domains and long cytoplasmic tail 1	Approved	KIR|cl-2|NKB1|cl-11|nkat3|NKB1B|AMB11|CD158e1/2|CD158E1|CD158e2|killer cell immunoglobulin-like receptor, three domains, long cytoplasmic tail, 1
+HGNC:6342	KIT	KIT proto-oncogene, receptor tyrosine kinase	Approved	PBT|CD117|SCFR|C-Kit|piebald trait|v-kit Hardy-Zuckerman 4 feline sarcoma viral oncogene homolog
+HGNC:6347	KLF2	KLF transcription factor 2	Approved	LKLF|Kruppel-like factor 2 (lung)|Kruppel like factor 2
+HGNC:6348	KLF4	KLF transcription factor 4	Approved	EZF|GKLF|Kruppel-like factor 4 (gut)|Kruppel like factor 4
+HGNC:6373	KLRB1	killer cell lectin like receptor B1	Approved	NKR|CD161|NKR-P1|NKR-P1A|hNKR-P1A|CLEC5B|killer cell lectin-like receptor subfamily B, member 1
+HGNC:6374	KLRC1	killer cell lectin like receptor C1	Approved	NKG2|NKG2-A|NKG2-B|CD159a|killer cell lectin-like receptor subfamily C, member 1
+HGNC:6378	KLRD1	killer cell lectin like receptor D1	Approved	CD94|killer cell lectin-like receptor subfamily D, member 1
+HGNC:6380	KLRG1	killer cell lectin like receptor G1	Approved	MAFA|2F1|MAFA-L|CLEC15A|killer cell lectin-like receptor subfamily G, member 1
+HGNC:6463	KRT86	keratin 86	Approved	KRTHB6|MNX|Hb6|keratin, hair, basic, 6 (monilethrix)|keratin 86, type II
+HGNC:6477	LAIR1	leukocyte associated immunoglobulin like receptor 1	Approved	CD305|LAIR-1|leukocyte-associated Ig-like receptor 1|leukocyte-associated immunoglobulin-like receptor 1
+HGNC:6529	LCP2	lymphocyte cytosolic protein 2	Approved	SLP76|SLP-76|lymphocyte cytosolic protein 2 (SH2 domain-containing leukocyte protein of 76kD)|lymphocyte cytosolic protein 2 (SH2 domain containing leukocyte protein of 76kDa)
+HGNC:6551	LEF1	lymphoid enhancer binding factor 1	Approved	TCF1ALPHA|TCF10|TCF7L3|lymphoid enhancer-binding factor 1
+HGNC:6562	LGALS2	galectin 2	Approved	HL14|lectin, galactoside-binding, soluble, 2
+HGNC:6563	LGALS3	galectin 3	Approved	LGALS2|MAC-2|GALIG|lectin, galactoside-binding, soluble, 3
+HGNC:6642	LMO2	LIM domain only 2	Approved	RBTNL1|TTG2|RHOM2|RBTN2|rhombotin-like 1
+HGNC:6644	LMO4	LIM domain only 4	Approved	
+HGNC:6711	LTB	lymphotoxin beta	Approved	TNFC|p33|TNFSF3
+HGNC:6729	LY75	lymphocyte antigen 75	Approved	DEC-205|CLEC13B|CD205
+HGNC:6732	NCR2	natural cytotoxicity triggering receptor 2	Approved	LY95|NK-p44|CD336|lymphocyte antigen 95 (activating NK-receptor; NK-p44)
+HGNC:6740	LYZ	lysozyme	Approved	lysozyme (renal amyloidosis)
+HGNC:6765	MADCAM1	mucosal vascular addressin cell adhesion molecule 1	Approved	MACAM1
+HGNC:6776	MAF	MAF bZIP transcription factor	Approved	c-MAF|v-maf avian musculoaponeurotic fibrosarcoma oncogene homolog
+HGNC:6817	MAL	mal, T cell differentiation protein (MAL blood group)	Approved	MVP17|VIP17|mal, T-cell differentiation protein
+HGNC:6895	MARCO	macrophage receptor with collagenous structure	Approved	SCARA2|SR-A6
+HGNC:7036	MFGE8	milk fat globule EGF and factor V/VIII domain containing	Approved	SPAG10|SED1|EDIL1|BA46|OAcGD3S|HsT19888|MFG-E8|hP47|sperm associated antigen 10|milk fat globule-EGF factor 8 protein
+HGNC:7107	MKI67	marker of proliferation Ki-67	Approved	MIB-1|PPP1R105|Ki-67|antigen identified by monoclonal antibody Ki-67
+HGNC:7154	MME	membrane metalloendopeptidase	Approved	CALLA|CD10|NEP
+HGNC:7176	MMP9	matrix metallopeptidase 9	Approved	CLG4B|matrix metalloproteinase 9 (gelatinase B, 92kDa gelatinase, 92kDa type IV collagenase)
+HGNC:7183	MNDA	myeloid cell nuclear differentiation antigen	Approved	PYHIN3
+HGNC:7218	MPO	myeloperoxidase	Approved	
+HGNC:7228	MRC1	mannose receptor C-type 1	Approved	MRC1L1|CLEC13D|CD206|bA541I19.1|CLEC13DL|mannose receptor, C type 1-like 1|mannose receptor, C type 1
+HGNC:7315	MS4A1	membrane spanning 4-domains A1	Approved	CD20|B1|Bp35|FMC7|membrane-spanning 4-domains, subfamily A, member 1
+HGNC:7316	MS4A2	membrane spanning 4-domains A2	Approved	FCER1B|IGER|APY|IgE responsiveness (atopic)|membrane-spanning 4-domains, subfamily A, member 2 (Fc fragment of IgE, high affinity I, receptor for; beta polypeptide)|membrane-spanning 4-domains, subfamily A, member 2
+HGNC:7317	MS4A3	membrane spanning 4-domains A3	Approved	CD20L|HTM4|membrane-spanning 4-domains, subfamily A, member 3 (hematopoietic cell-specific)
+HGNC:7547	MYBL1	MYB proto-oncogene like 1	Approved	AMYB|A-myb|v-myb avian myeloblastosis viral oncogene homolog-like 1
+HGNC:7656	NCAM1	neural cell adhesion molecule 1	Approved	NCAM|CD56
+HGNC:7717	NDUFV2	NADH:ubiquinone oxidoreductase core subunit V2	Approved	CI-24k|NADH dehydrogenase (ubiquinone) flavoprotein 2 (24kD)|NADH dehydrogenase (ubiquinone) flavoprotein 2, 24kDa
+HGNC:7809	NGFR	nerve growth factor receptor	Approved	TNFRSF16|CD271|p75NTR|nerve growth factor receptor (TNFR superfamily, member 16)
+HGNC:7830	NKG7	natural killer cell granule protein 7	Approved	GIG1|GMP-17|natural killer cell group 7 sequence
+HGNC:7849	NME1	NME/NM23 nucleoside diphosphate kinase 1	Approved	NM23|NM23-H1|NDPKA|non-metastatic cells 1, protein (NM23A) expressed in
+HGNC:7981	NR4A2	nuclear receptor subfamily 4 group A member 2	Approved	NURR1|TINUR|NOT|RNR1|HZF-3|nuclear receptor subfamily 4, group A, member 2
+HGNC:8004	NRP1	neuropilin 1	Approved	NRP|VEGF165R|CD304
+HGNC:8044	NUCB2	nucleobindin 2	Approved	NEFA
+HGNC:8109	ODC1	ornithine decarboxylase 1	Approved	ODC
+HGNC:8498	ORM1	orosomucoid 1	Approved	A1AG1
+HGNC:8619	PAX5	paired box 5	Approved	BSAP|PAX-5|paired box gene 5 (B-cell lineage specific activator protein)|paired box gene 5 (B-cell lineage specific activator)
+HGNC:8760	PDCD1	programmed cell death 1	Approved	SLEB2|CD279|PD1|hSLE1|PD-1|systemic lupus erythematosus susceptibility 2
+HGNC:8823	PECAM1	platelet and endothelial cell adhesion molecule 1	Approved	CD31|platelet/endothelial cell adhesion molecule 1
+HGNC:8824	SERPINF1	serpin family F member 1	Approved	PEDF|EPC-1|PIG35|serine (or cysteine) proteinase inhibitor, clade F (alpha-2 antiplasmin, pigment epithelium derived factor), member 1|pigment epithelium-derived factor
+HGNC:8904	PGLYRP1	peptidoglycan recognition protein 1	Approved	TNFSF3L|PGLYRP|TAG7|PGRP|PGRP-S|PGRPS|peptidoglycan recognition protein
+HGNC:8987	PIM2	Pim-2 proto-oncogene, serine/threonine kinase	Approved	pim-2 oncogene
+HGNC:9040	PLA2G7	phospholipase A2 group VII	Approved	PAFAH|LDL-PLA2|Lp-PLA2|phospholipase A2, group VII (platelet-activating factor acetylhydrolase, plasma)
+HGNC:9053	PLAUR	plasminogen activator, urokinase receptor	Approved	URKR|UPAR|CD87
+HGNC:9108	PMAIP1	phorbol-12-myristate-13-acetate-induced protein 1	Approved	APR|NOXA
+HGNC:9346	PRDM1	PR/SET domain 1	Approved	BLIMP1|PRDI-BF1|Blimp-1|PR domain containing 1, with ZNF domain|PR domain 1|B lymphocyte-induced maturation protein 1
+HGNC:9360	PRF1	perforin 1	Approved	PFP|P1|HPLH2|perforin 1 (pore forming protein)
+HGNC:9362	PRG2	proteoglycan 2, pro eosinophil major basic protein	Approved	MBP|BMPG|proMBP|proteoglycan 2, bone marrow (natural killer cell activator, eosinophil granule major basic protein)
+HGNC:9403	PRKCH	protein kinase C eta	Approved	PRKCL|PKCη|PKC-L|PKCL|protein kinase C, eta
+HGNC:9472	LGMN	legumain	Approved	PRSC1|LGMN1|protease, cysteine, 1 (legumain)
+HGNC:9596	PTGER4	prostaglandin E receptor 4	Approved	EP4|prostaglandin E receptor 4 (subtype EP4)
+HGNC:9607	PTHLH	parathyroid hormone like hormone	Approved	PTHRP|HHM|PLP|PTHR
+HGNC:9659	PTPN7	protein tyrosine phosphatase non-receptor type 7	Approved	HEPTP|LC-PTP
+HGNC:9662	SIRPA	signal regulatory protein alpha	Approved	PTPNS1|SHPS1|SIRP|MYD-1|BIT|P84|SHPS-1|SIRPalpha|CD172a|SIRPalpha2|MFR|SIRP-ALPHA-1|protein tyrosine phosphatase, non-receptor type substrate 1|signal-regulatory protein alpha
+HGNC:9666	PTPRC	protein tyrosine phosphatase receptor type C	Approved	CD45|LCA|T200|GP180|LY5|B220|CD45R
+HGNC:9721	PYCR1	pyrroline-5-carboxylate reductase 1	Approved	P5C
+HGNC:9832	RAG2	recombination activating 2	Approved	recombination activating gene 2
+HGNC:9991	RGS1	regulator of G protein signaling 1	Approved	IER1|1R20|IR20|BL34|regulator of G-protein signalling 1|regulator of G-protein signaling 1
+HGNC:10044	RNASE1	ribonuclease A family member 1, pancreatic	Approved	RNS1|RAC1|ribonuclease, RNase A family, 1 (pancreatic)
+HGNC:10260	RORC	RAR related orphan receptor C	Approved	RZRG|RORG|NR1F3|TOR|RAR-related orphan receptor C
+HGNC:10307	RPL17	ribosomal protein L17	Approved	rpL23|L17|uL22
+HGNC:10359	RPL36A	ribosomal protein L36a	Approved	RPL44|L36A|eL42|ribosomal protein L44
+HGNC:10489	S100A12	S100 calcium binding protein A12	Approved	p6|MRP6|CGRP|CAAF1|CAGC|ENRAGE|S100 calcium-binding protein A12 (calgranulin C)
+HGNC:10494	S100A4	S100 calcium binding protein A4	Approved	MTS1|CAPL|P9KA|18A2|PEL98|42A|FSP1|metastasin 1|calcium placental protein|S100 calcium-binding protein A4 (calcium protein, calvasculin, metastasin, murine placental homolog)
+HGNC:10496	S100A6	S100 calcium binding protein A6	Approved	CACY|2A9|PRA|CABP|calcyclin|S100 calcium-binding protein A6 (calcyclin)
+HGNC:10498	S100A8	S100 calcium binding protein A8	Approved	CAGA|CFAG|P8|MRP8|MRP-8|60B8AG|CGLA|S100-A8|calgranulin A|cystic fibrosis antigen
+HGNC:10499	S100A9	S100 calcium binding protein A9	Approved	CAGB|CFAG|P14|MIF|NIF|LIAG|MRP14|MAC387|60B8AG|CGLB|MRP-14|S100-A9|calgranulin B|S100 calcium-binding protein A9 (calgranulin B)
+HGNC:10500	S100B	S100 calcium binding protein B	Approved	S100beta|S100 calcium binding protein, beta (neural)
+HGNC:10618	CCL2	C-C motif chemokine ligand 2	Approved	SCYA2|MCP1|MCP-1|MCAF|SMC-CF|GDCF-2|HC11|MGC9434|small inducible cytokine A2 (monocyte chemotactic protein 1, homologous to mouse Sig-je)|chemokine (C-C motif) ligand 2
+HGNC:10627	CCL3	C-C motif chemokine ligand 3	Approved	SCYA3|G0S19-1|LD78ALPHA|MIP-1-alpha|LD78|SCI|small inducible cytokine A3 (homologous to mouse Mip-1a)|chemokine (C-C motif) ligand 3
+HGNC:10630	CCL4	C-C motif chemokine ligand 4	Approved	LAG1|SCYA4|MIP-1-beta|Act-2|AT744.1|small inducible cytokine A4 (homologous to mouse Mip-1b)|chemokine (C-C motif) ligand 4
+HGNC:10632	CCL5	C-C motif chemokine ligand 5	Approved	D17S136E|SCYA5|RANTES|SISd|TCP228|MGC17164|small inducible cytokine A5 (RANTES)|chemokine (C-C motif) ligand 5
+HGNC:10639	CXCL13	C-X-C motif chemokine ligand 13	Approved	SCYB13|BLC|BCA-1|BLR1L|ANGIE|ANGIE2|small inducible cytokine B subfamily (Cys-X-Cys motif), member 13 (B-cell chemoattractant)|chemokine (C-X-C motif) ligand 13
+HGNC:10645	XCL1	X-C motif chemokine ligand 1	Approved	LTN|SCYC1|LPTN|ATAC|SCM-1a|SCM-1|small inducible cytokine subfamily C, member 1 (lymphotactin)|chemokine (C motif) ligand 1
+HGNC:10646	XCL2	X-C motif chemokine ligand 2	Approved	SCYC2|SCM-1b|small inducible cytokine subfamily C, member 2|chemokine (C motif) ligand 2
+HGNC:10658	SDC1	syndecan 1	Approved	SDC|CD138|syndecan|SYND1
+HGNC:10720	SELL	selectin L	Approved	LYAM1|LNHR|LSEL|LAM1|LAM-1|hLHRc|Leu-8|Lyam-1|PLNHR|CD62L|lymphocyte adhesion molecule 1
+HGNC:10751	SELENOP	selenoprotein P	Approved	SEPP1|SeP|SELP|SEPP|selenoprotein P, plasma, 1
+HGNC:10827	SH3BP5	SH3 domain binding protein 5	Approved	Sab|SH3-domain binding protein 5 (BTK-associated)
+HGNC:10875	SIGLEC6	sialic acid binding Ig like lectin 6	Approved	CD33L|CD33L1|OB-BP1|SIGLEC-6|CD327|sialic acid binding Ig-like lectin 6
+HGNC:10909	SLC40A1	solute carrier family 40 member 1	Approved	SLC11A3|MTP1|IREG1|FPN1|HFE4|FPN|solute carrier family 11 (proton-coupled divalent metal ion transporters), member 3|solute carrier family 40 (iron-regulated transporter), member 1
+HGNC:11127	SIGLEC1	sialic acid binding Ig like lectin 1	Approved	SN|SIGLEC-1|CD169|FLJ00051|FLJ00055|FLJ00073|FLJ32150|dJ1009E24.1|sialoadhesin|sialic acid binding Ig-like lectin 1, sialoadhesin
+HGNC:11185	SORL1	sortilin related receptor 1	Approved	C11orf32|gp250|LR11|LRP9|SorLA|SorLA-1|chromosome 11 open reading frame 32|sortilin-related receptor, L(DLR class) A repeats-containing
+HGNC:11200	SOX4	SRY-box transcription factor 4	Approved	SRY (sex determining region Y)-box 4|SRY-box 4
+HGNC:11204	SOX9	SRY-box transcription factor 9	Approved	CMD1|CMPD1|SRA1|campomelic dysplasia, autosomal sex-reversal|SRY (sex determining region Y)-box 9|SRY-box 9
+HGNC:11219	SPARC	secreted protein acidic and cysteine rich	Approved	ON|ONT|BM-40|osteonectin
+HGNC:11241	SPI1	Spi-1 proto-oncogene	Approved	PU.1|SPI-A|OF|SFPI1|SPI-1|spleen focus forming virus (SFFV) proviral integration oncogene
+HGNC:11249	SPN	sialophorin	Approved	LSN|CD43|GPL115|LEU-22|sialophorin (gpL115, leukosialin, CD43)
+HGNC:11326	SSR4	signal sequence receptor subunit 4	Approved	TRAPD|signal sequence receptor, delta
+HGNC:11362	STAT1	signal transducer and activator of transcription 1	Approved	STAT91|ISGF-3|signal transducer and activator of transcription 1, 91kD|signal transducer and activator of transcription 1, 91kDa
+HGNC:11395	STK17A	serine/threonine kinase 17a	Approved	DRAK1|serine/threonine kinase 17a (apoptosis-inducing)
+HGNC:11599	TBX21	T-box transcription factor 21	Approved	TBLYM|T-bet|T-box 21
+HGNC:11634	TCF4	transcription factor 4	Approved	SEF2-1B|ITF2|bHLHb19|E2-2
+HGNC:11639	TCF7	transcription factor 7	Approved	TCF-1|transcription factor 7 (T-cell specific, HMG-box)
+HGNC:11648	TCL1A	TCL1 family AKT coactivator A	Approved	TCL1|T cell leukemia/lymphoma 1A
+HGNC:11763	TFRC	transferrin receptor	Approved	CD71|TFR1|p90|transferrin receptor (p90, CD71)
+HGNC:11784	THBD	thrombomodulin	Approved	CD141|THRM|BDCA-3
+HGNC:11801	THY1	Thy-1 cell surface antigen	Approved	CD90
+HGNC:11802	TIA1	TIA1 cytotoxic granule associated RNA binding protein	Approved	TIA-1|TIA1 cytotoxic granule-associated RNA-binding protein
+HGNC:11881	TMSB4X	thymosin beta 4 X-linked	Approved	TMSB4|TB4X|thymosin, beta 4, X chromosome
+HGNC:11892	TNF	tumor necrosis factor	Approved	TNFA|TNFSF2|DIF|TNF-alpha|tumor necrosis factor (TNF superfamily, member 2)
+HGNC:11910	TNFRSF25	TNF receptor superfamily member 25	Approved	TNFRSF12|DR3|TRAMP|WSL-1|LARD|WSL-LR|DDR3|TR3|APO-3|tumor necrosis factor receptor superfamily, member 12 (translocating chain-association membrane protein)|tumor necrosis factor receptor superfamily, member 25
+HGNC:11913	TNFRSF17	TNF receptor superfamily member 17	Approved	BCMA|BCM|CD269|TNFRSF13A|tumor necrosis factor receptor superfamily, member 17
+HGNC:11918	TNFRSF4	TNF receptor superfamily member 4	Approved	TXGP1L|ACT35|OX40|CD134|tumor necrosis factor receptor superfamily, member 4
+HGNC:11919	CD40	CD40 molecule	Approved	TNFRSF5|p50|Bp50|tumor necrosis factor receptor superfamily, member 5|CD40 molecule, TNF receptor superfamily member 5
+HGNC:11922	CD27	CD27 molecule	Approved	TNFRSF7|S152|Tp55|tumor necrosis factor receptor superfamily, member 7
+HGNC:11925	TNFSF10	TNF superfamily member 10	Approved	TRAIL|Apo-2L|TL2|CD253|TANCR|tumor necrosis factor (ligand) superfamily, member 10
+HGNC:11935	CD40LG	CD40 ligand	Approved	HIGM1|IMD3|TNFSF5|CD40L|TRAP|gp39|hCD40L|CD154|CD40-L|HIGM1|T-BAM|tumor necrosis factor (ligand) superfamily, member 5 (hyper-IgM syndrome)
+HGNC:12019	TPSAB1	tryptase alpha/beta 1	Approved	TPSB1|TPS1|TPS2|tryptase beta 1
+HGNC:12029	TRAC	T cell receptor alpha constant	Approved	
+HGNC:12156	TRBC1	T cell receptor beta constant 1	Approved	TCRBC1|BV05S1J2.2
+HGNC:12252	TRD	T cell receptor delta locus	Approved	TCRD|TRD@|TCRDV1|TCRD, TRD@
+HGNC:12253	TRDC	T cell receptor delta constant	Approved	
+HGNC:12271	TRG	T cell receptor gamma locus	Approved	TCRG|TRG@|TCRG, TRG@
+HGNC:12276	TRGC2	T cell receptor gamma constant 2	Approved	TCRGC2|TRGC2(2X)|TRGC2(3X)|TCRGC2
+HGNC:12287	TRGV2	T cell receptor gamma variable 2	Approved	TCRGV2|VIS2|TCRGV2
+HGNC:12449	TYROBP	transmembrane immune signaling adaptor TYROBP	Approved	PLOSL|DAP12|PLO-SL|KARAP|polycystic lipomembranous osteodysplasia with sclerosing leukoencephalopathy|TYRO protein tyrosine kinase binding protein
+HGNC:12524	UGCG	UDP-glucose ceramide glucosyltransferase	Approved	GCS
+HGNC:12556	UHRF1	ubiquitin like with PHD and ring finger domains 1	Approved	ICBP90|Np95|FLJ21925|RNF106|TDRD22
+HGNC:12663	VCAM1	vascular cell adhesion molecule 1	Approved	CD106
+HGNC:12665	VCL	vinculin	Approved	VINC
+HGNC:12692	VIM	vimentin	Approved	
+HGNC:12729	WARS1	tryptophanyl-tRNA synthetase 1	Approved	IFI53|WARS|IFP53|tryptophanyl-tRNA synthetase
+HGNC:12801	XBP1	X-box binding protein 1	Approved	XBP2
+HGNC:12930	ZBTB16	zinc finger and BTB domain containing 16	Approved	ZNF145|PLZF|zinc finger protein 145 (Kruppel-like, expressed in promyelocytic leukemia)
+HGNC:13177	IKZF2	IKAROS family zinc finger 2	Approved	ZNFN1A2|Helios|zinc finger protein, subfamily 1A, 2 (Helios)|IKAROS family zinc finger 2 (Helios)
+HGNC:13203	AICDA	activation induced cytidine deaminase	Approved	HIGM2|CDA2|ARP2|AID|activation-induced cytidine deaminase
+HGNC:13222	BCL11B	BCL11 transcription factor B	Approved	ZNF856B|CTIP-2|CTIP2|hRIT1-alpha|SMARCM2|B-cell CLL/lymphoma 11B (zinc finger protein)|B cell CLL/lymphoma 11B|BCL11B, BAF complex component|BAF chromatin remodeling complex subunit BCL11B
+HGNC:13253	CKLF	chemokine like factor	Approved	CKLF1|UCK-1|CKLF3|CKLF4|HSPC224|C32|chemokine-like factor 1
+HGNC:13258	CLEC4C	C-type lectin domain family 4 member C	Approved	CLECSF11|CLECSF7|HECL|DLEC|BDCA2|CD303|C-type (calcium dependent, carbohydrate-recognition domain) lectin, superfamily member 7|C-type lectin domain family 4, member C
+HGNC:13339	KIF4A	kinesin family member 4A	Approved	KIF4-G1|KIF4|HSA271784|FLJ12530|FLJ12655|FLJ14204|FLJ20631|MRX100
+HGNC:13342	KLRF1	killer cell lectin like receptor F1	Approved	CLEC5C|NKp80|killer cell lectin-like receptor subfamily F, member 1
+HGNC:13378	MS4A7	membrane spanning 4-domains A7	Approved	CD20L4|CFFM4|MS4A8|membrane-spanning 4-domains, subfamily A, member 7
+HGNC:13432	RNF19A	ring finger protein 19A, RBR E3 ubiquitin protein ligase	Approved	RNF19|dorfin|DKFZp566B1346|ring finger protein 19|ring finger protein 19A|ring finger protein 19A, E3 ubiquitin protein ligase
+HGNC:13698	GTSE1	G2 and S-phase expressed 1	Approved	GTSE-1|B99|Lnc_bc060912|G-2 and S-phase expressed 1
+HGNC:14013	SMC4	structural maintenance of chromosomes 4	Approved	SMC4L1|hCAP-C|CAP-C|SMC4 (structural maintenance of chromosomes 4, yeast)-like 1|SMC4 structural maintenance of chromosomes 4-like 1 (yeast)
+HGNC:14082	ANLN	anillin, actin binding protein	Approved	ANILLIN|Scraps|scra|anillin (Drosophila Scraps homolog), actin binding protein|anillin, actin binding protein (scraps homolog, Drosophila)
+HGNC:14120	TPSB2	tryptase beta 2	Approved	tryptase beta 2 (gene/pseudogene)
+HGNC:14189	LST1	leukocyte specific transcript 1	Approved	LST-1|B144|D6S49E
+HGNC:14236	DERL3	derlin 3	Approved	C22orf14|FLJ43842|MGC71803|derlin-3|IZP6|chromosome 22 open reading frame 14|Der1-like domain family, member 3
+HGNC:14240	SMPD3	sphingomyelin phosphodiesterase 3	Approved	NSMASE2|sphingomyelin phosphodiesterase 3, neutral membrane (neutral sphingomyelinase II)
+HGNC:14399	CPVL	carboxypeptidase vitellogenic like	Approved	carboxypeptidase, vitellogenic-like
+HGNC:14415	ELOVL4	ELOVL fatty acid elongase 4	Approved	STGD2|STGD3|SCA34|CT118|elongation of very long chain fatty acids (FEN1/Elo2, SUR4/Elo3, yeast)-like 4|spinocerebellar ataxia 34
+HGNC:14621	NUF2	NUF2 component of NDC80 kinetochore complex	Approved	CDCA1|NUF2R|CT106|cell division cycle associated 1|NUF2, NDC80 kinetochore complex component, homolog (S. cerevisiae)|NDC80 kinetochore complex component NUF2
+HGNC:14623	CDCA2	cell division cycle associated 2	Approved	Repo-Man|PPP1R81
+HGNC:15503	LILRA4	leukocyte immunoglobulin like receptor A4	Approved	ILT7|CD85g|leukocyte immunoglobulin-like receptor, subfamily A (with TM domain), member 4
+HGNC:16642	CXCL16	C-X-C motif chemokine ligand 16	Approved	SR-PSOX|CXCLG16|SRPSOX|chemokine (C-X-C motif) ligand 16
+HGNC:16647	CXCR6	C-X-C motif chemokine receptor 6	Approved	TYMSTR|STRL33|BONZO|CD186|chemokine (C-X-C motif) receptor 6
+HGNC:16830	IL32	interleukin 32	Approved	NK4|TAIF|TAIFb|TAIFd
+HGNC:16837	LY86	lymphocyte antigen 86	Approved	MD-1|dJ80N2.1
+HGNC:16892	CD96	CD96 molecule	Approved	TACTILE|CD96 antigen
+HGNC:16916	CLEC10A	C-type lectin domain containing 10A	Approved	CLECSF13|CLECSF14|HML2|HML|CD301|C-type (calcium dependent, carbohydrate-recognition domain) lectin, superfamily member 14 (macrophage-derived)|C-type lectin domain family 10, member A|C-type lectin domain family 10 member A
+HGNC:16953	POSTN	periostin	Approved	OSF-2|PN|periostin|periostin, osteoblast specific factor
+HGNC:16977	HCST	hematopoietic cell signal transducer	Approved	PIK3AP|DAP10|DKFZP586C1522|KAP10|phosphoinositide-3-kinase adaptor protein
+HGNC:16991	CKAP4	cytoskeleton associated protein 4	Approved	P63|CLIMP-63|CLIMP63|ERGIC-63|cytoskeleton-associated protein 4
+HGNC:17013	CD160	CD160 molecule	Approved	BY55|NK1|NK28|CD160 antigen
+HGNC:17069	FNBP1	formin binding protein 1	Approved	FBP17|KIAA0554
+HGNC:17150	CARHSP1	calcium regulated heat stable protein 1	Approved	CRHSP-24|CSDC1|calcium regulated heat stable protein 1 (24kD)|calcium regulated heat stable protein 1, 24kDa
+HGNC:17200	LRRN3	leucine rich repeat neuronal 3	Approved	NLRR3|FLJ11129|FIGLER5
+HGNC:17362	ARID5B	AT-rich interaction domain 5B	Approved	FLJ21150|MRF2|AT rich interactive domain 5B (MRF1-like)
+HGNC:17635	CD274	CD274 molecule	Approved	PDCD1LG1|B7-H|B7H1|PD-L1|PDL1|B7-H1|programmed cell death 1 ligand 1|CD274 antigen
+HGNC:17890	HPGDS	hematopoietic prostaglandin D synthase	Approved	GSTS|PGDS|H-PGDS|PGD2|GSTS1-1|GSTS1
+HGNC:17946	NOSIP	nitric oxide synthase interacting protein	Approved	CGI-25
+HGNC:18111	CCDC50	coiled-coil domain containing 50	Approved	C3orf6|DFNA44|Ymer|deafness, autosomal dominant 44
+HGNC:18153	TNFRSF13B	TNF receptor superfamily member 13B	Approved	TACI|CD267|IGAD2|tumor necrosis factor receptor superfamily, member 13B
+HGNC:18233	BANK1	B cell scaffold protein with ankyrin repeats 1	Approved	BANK|FLJ20706
+HGNC:18504	FCRLA	Fc receptor like A	Approved	FCRLM1|MGC4595|FCRLc2|FCRLb|FCRLc1|FCRLd|FCRLe|FCRL|FREB|FCRLX|Fc receptor-like and mucin-like 1|Fc receptor-like A
+HGNC:18624	FKBP11	FKBP prolyl isomerase 11	Approved	FKBP19|FK506 binding protein 11 (19 kDa)|FK506 binding protein 11, 19 kDa|FK506 binding protein 11
+HGNC:18628	STAB1	stabilin 1	Approved	KIAA0246|STAB-1|FEEL-1|CLEVER-1|FELE-1|FEX1|SCARH2
+HGNC:18683	EIF4A3	eukaryotic translation initiation factor 4A3	Approved	DDX48|KIAA0111|EIF4AIII|Fal1|DEAD (Asp-Glu-Ala-Asp) box polypeptide 48|eukaryotic translation initiation factor 4A, isoform 3
+HGNC:18788	KLRK1	killer cell lectin like receptor K1	Approved	D12S2489E|NKG2D|KLR|NKG2-D|CD314|DNA segment on chromosome 12 (unique) 2489 expressed sequence|killer cell lectin-like receptor subfamily K, member 1
+HGNC:18874	LAT	linker for activation of T cells	Approved	LAT1
+HGNC:19077	NCR3	natural cytotoxicity triggering receptor 3	Approved	LY117|1C7|NKp30|CD337|lymphocyte antigen 117
+HGNC:19084	JAML	junction adhesion molecule like	Approved	AMICA1|Gm638|AMICA|adhesion molecule, interacts with CXADR antigen 1
+HGNC:19129	PSAT1	phosphoserine aminotransferase 1	Approved	PSA|PSAT
+HGNC:19254	PLAC8	placenta associated 8	Approved	onzin|C15|placenta specific 8
+HGNC:19383	SOCS1	suppressor of cytokine signaling 1	Approved	SOCS-1|SSI-1|JAB|TIP3|Cish1
+HGNC:19715	CLSPN	claspin	Approved	claspin homolog (Xenopus laevis)
+HGNC:19829	FAM177A1	family with sequence similarity 177 member A1	Approved	C14orf24|chromosome 14 open reading frame 24|family with sequence similarity 177, member A1
+HGNC:20369	RGCC	regulator of cell cycle	Approved	C13orf15|bA157L14.2|RGC-32|RGC32|chromosome 13 open reading frame 15
+HGNC:20501			no record	
+HGNC:20504	HIST2H3B	histone cluster 2, H3b	Entry Withdrawn	HIST2H3PS1|histone 2, H3b
+HGNC:21041	HECA	HECA ribonucleoprotein granule regulator	Approved	HDCL|hHDC|HDC|dJ225E12.1|hdc homolog, cell cycle regulator|headcase homolog (Drosophila)
+HGNC:21290	PTCRA	pre T cell antigen receptor alpha	Approved	PTA|PT-ALPHA|pre T-cell antigen receptor alpha
+HGNC:21574	SAMD3	sterile alpha motif domain containing 3	Approved	bA73O6.2|FLJ34032
+HGNC:21872	GIMAP4	GTPase, IMAP family member 4	Approved	HIMAP4|FLJ11110|IMAP4|IAN1
+HGNC:22404	GIMAP7	GTPase, IMAP family member 7	Approved	MGC27027|IAN7
+HGNC:23400	SEC11C	SEC11 homolog C, signal peptidase complex subunit	Approved	SEC11L3|SPC21|SPCS4C|SEC11-like 3 (S. cerevisiae)|SEC11 homolog C (S. cerevisiae)
+HGNC:23792	PLD4	phospholipase D family member 4	Approved	C14orf175|chromosome 14 open reading frame 175|phospholipase D family, member 4
+HGNC:24149	HES4	hes family bHLH transcription factor 4	Approved	bHLHb42|hairy and enhancer of split 4 (Drosophila)
+HGNC:24200	FAM111B	FAM111 trypsin like peptidase B	Approved	CANP|family with sequence similarity 111 member B
+HGNC:24313	CRTAM	cytotoxic and regulatory T cell molecule	Approved	CD355
+HGNC:24692	FCAMR	Fc alpha and mu receptor	Approved	FKSG87|FCA/MR|CD351|Fcalpha/muR|Fc receptor, IgA, IgM, high affinity|Fc fragment of IgA and IgM receptor
+HGNC:24727	E2F8	E2F transcription factor 8	Approved	FLJ23311
+HGNC:24944	DDIT4	DNA damage inducible transcript 4	Approved	RTP801|FLJ20500|REDD-1|REDD1|Dig2|DNA-damage-inducible transcript 4
+HGNC:24961	HOPX	HOP homeobox	Approved	LAGY|HOP|OB1|NECC1|SMAP31
+HGNC:25026	PLPP5	phospholipid phosphatase 5	Approved	PPAPDC1B|HTPAP|DPPL1|phosphatidic acid phosphatase type 2 domain containing 1B
+HGNC:26009	SH3TC1	SH3 domain and tetratricopeptide repeats 1	Approved	FLJ20356
+HGNC:26021	LYAR	Ly1 antibody reactive	Approved	ZLYAR|Ly1 antibody reactive homolog (mouse)
+HGNC:26192	DENND2D	DENN domain containing 2D	Approved	FLJ22457|RP5-1180E21.2|DENN/MADD domain containing 2D
+HGNC:26258	C1orf54	chromosome 1 open reading frame 54	Approved	FLJ23221
+HGNC:26705	CLEC9A	C-type lectin domain containing 9A	Approved	DNGR1|UNQ9341|HEEE9341|CD370|DNGR-1|C-type lectin domain family 9, member A|C-type lectin domain family 9 member A
+HGNC:26838	TIGIT	T cell immunoreceptor with Ig and ITIM domains	Approved	VSIG9|VSTM3|FLJ39873|DKFZp667A205|VSIG9, VSTM3
+HGNC:26974	PDZD8	PDZ domain containing 8	Approved	PDZK8|LYVAC|bA129M16.2|FLJ34427
+HGNC:28324	TMIGD2	transmembrane and immunoglobulin domain containing 2	Approved	MGC23244|CD28H|IGPR-1
+HGNC:28495	ZNF683	zinc finger protein 683	Approved	MGC33414|Hobit
+HGNC:28783	CMC1	C-X9-C motif containing 1	Approved	C3orf68|MGC61571|chromosome 3 open reading frame 68|COX assembly mitochondrial protein 1 homolog (S. cerevisiae)|C-x(9)-C motif containing 1
+HGNC:28874	CD300E	CD300e molecule	Approved	CD300LE|IREM2|CLM2|CD300 antigen like family member E|CD300e antigen
+HGNC:28915	BATF3	basic leucine zipper ATF-like transcription factor 3	Approved	JUNDM1|SNFT|JDP1|basic leucine zipper transcription factor, ATF-like 3
+HGNC:29109	TESPA1	thymocyte expressed, positive selection associated 1	Approved	KIAA0748|ITPRID3|KIAA0748
+HGNC:29602	PDPN	podoplanin	Approved	T1A-2|Gp38|aggrus|GP40|PA2.26|D2-40
+HGNC:30125	MZB1	marginal zone B and B1 cell specific protein	Approved	PACAP|MGC29506|HSPC190|pERp1|MEDA-7|marginal zone B and B1 cell-specific protein
+HGNC:30698	TRAT1	T cell receptor associated transmembrane adaptor 1	Approved	TCRIM|HSPC062|TRIM|TCRIM
+HGNC:30881	ALG13	ALG13 UDP-N-acetylglucosaminyltransferase subunit	Approved	GLT28D1|CXorf45|MDS031|YGL047W|FLJ23018|TDRD13|CDG1S|glycosyltransferase 28 domain containing 1|chromosome X open reading frame 45|asparagine-linked glycosylation 13 homolog (S. cerevisiae)
+HGNC:31713	CLEC12A	C-type lectin domain family 12 member A	Approved	CLL-1|MICL|CD371|DCAL-2|C-type lectin domain family 12, member A
+HGNC:31963	PSMB11	proteasome subunit beta 11	Approved	beta5t|proteasome (prosome, macropain) subunit, beta type, 11
+HGNC:33550	NUGGC	nuclear GTPase, germinal center associated	Approved	C8orf80|HMFN0672|SLIP-GC|chromosome 8 open reading frame 80
+HGNC:33701	CARD16	caspase recruitment domain family member 16	Approved	COP1|COP|PSEUDO-ICE|LLID-114769|caspase recruitment domain family, member 16
+HGNC:34345	ARMH1	armadillo like helical domain containing 1	Approved	NCRNA00082|C1orf228|MGC33556|p40|non-protein coding RNA 82|chromosome 1 open reading frame 228
+HGNC:37244	SMIM24	small integral membrane protein 24	Approved	C19orf77|HSPC323|chromosome 19 open reading frame 77
+HGNC:38476	IGLL5	immunoglobulin lambda like polypeptide 5	Approved	immunoglobulin lambda-like polypeptide 5

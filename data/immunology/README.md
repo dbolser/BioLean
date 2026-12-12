@@ -359,3 +359,10 @@ regenerates offline.
   `cell capable_of term` (`import_cl.py` adds them, `gocam_functions` in `cells_stated.tsv`): 132 statements on 22
   cells. Only one cell gains a first function (resting double-positive thymocyte, no marker); none of the 173 cells
   with a definition paper and a marker but no function gains one. **Cells share stays 64 of 576.**
+
+## HuBMAP ASCT+B markers (task G2.16c)
+
+`scripts/immunology/import_asctb.py` reads HuBMAP's ASCT+B tables of the immune organs (CC BY 4.0; versions and sha256
+pinned in the script) and writes `asctb_markers.tsv` (one row per cell, HGNC gene and table: marker type, the PMIDs the
+rows cite, their species, refs with no PubMed record) and `asctb_refs.tsv` (each reference: PMID or empty, year, species
+from MeSH). `import_cl.py` states each marker with a PMID as `cell expresses gene` (`BioLean/Lib/Immune/CellMarkers.lean`).
