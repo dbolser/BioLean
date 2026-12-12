@@ -165,26 +165,34 @@ class Cache:
 Fetch = Callable[[str], "str | None"]  # url -> body, or None when the resource does not exist
 
 
-def urllib_fetch(url: str, tries: int = 6, sleep: Callable[[float], None] = time.sleep) -> str | None:
-    """GET `url`. 400 and 404 mean no such record (None). Other errors (Europe PMC answers 500 and 503 under load)
-    are retried with backoff of 1, 2, 4, 8 and 16 s, or the server's Retry-After when it is longer; the last raises."""
+BUSY = frozenset({429, 502, 503, 504})  # Europe PMC's busy answers: wait and ask again, for minutes if need be
+
+
+def urllib_fetch(url: str, tries: int = 8, other_tries: int = 3, sleep: Callable[[float], None] = time.sleep,
+                 open_url: Callable[..., Any] | None = None) -> str | None:
+    """The body of `url`, or None for 400 and 404. A busy server (429, 502, 503, 504) is asked again after 1, 2, 4 ...
+    seconds (at most 60; the server's Retry-After when longer), `tries` times in all: about four minutes, since Europe PMC answers
+    503 for minutes at a time under load. Any other error (a 500, which Europe PMC gives for some full texts every
+    time, a dropped connection, a timeout) is tried `other_tries` times. The last error is raised."""
     req = urllib.request.Request(url, headers={"User-Agent": "biolean-evidence/0.1"})
     for attempt in range(tries):
-        wait = 2.0**attempt
+        wait = min(60.0, 2.0**attempt)
         try:
-            with urllib.request.urlopen(req, timeout=60) as r:
+            with (open_url or urllib.request.urlopen)(req, timeout=60) as r:
                 return r.read().decode("utf-8")
         except urllib.error.HTTPError as e:
             if e.code in (400, 404):
                 return None
-            if attempt == tries - 1:
+            busy = e.code in BUSY
+            if attempt == (tries if busy else other_tries) - 1:
                 raise
             after = (e.headers or {}).get("Retry-After", "")
-            if after.isdigit():
-                wait = max(wait, min(float(after), 60.0))
+            if busy and after.isdigit():
+                wait = max(wait, min(60.0, float(after)))
         except (urllib.error.URLError, TimeoutError):
-            if attempt == tries - 1:
+            if attempt == other_tries - 1:
                 raise
+        print(f"Europe PMC: no answer ({url[:80]}); retry {attempt + 1} in {wait:.0f} s", file=sys.stderr)
         sleep(wait)
     return None
 

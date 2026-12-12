@@ -535,3 +535,31 @@ def test_a_rejection_on_a_link_left_out_by_ids_updates_its_summary(tmp_path: pat
     assert x2["papers_with_sound_support"] == 1 and x2["meets_g3_large_bar"] is False
     assert x2["sound_supports"] == 1 and x2["quotes_proposed"] == 2
     assert x2["cost_per_sound_quote_usd"] == 0.75
+
+
+def test_fetch_retries_a_busy_server_with_backoff() -> None:
+    """Europe PMC answers 503 under load: wait and ask again, honour Retry-After, give up only after `tries`. Other
+    errors (a 500 it gives for some full texts every time) get `other_tries`."""
+    import io
+    import urllib.error
+
+    def opener(answers: list):
+        def open_url(req, timeout):  # noqa: ARG001
+            a = answers.pop(0)
+            if isinstance(a, int):
+                raise urllib.error.HTTPError(req.full_url, a, "busy", {"Retry-After": "7"} if a == 429 else {}, None)
+            return io.BytesIO(a.encode())
+        return open_url
+
+    waits: list[float] = []
+    got = le.urllib_fetch("https://x", sleep=waits.append, open_url=opener([503, 502, 429, 503, 504, "ok"]))
+    assert got == "ok" and waits == [1.0, 2.0, 7.0, 8.0, 16.0]  # more busy answers than other_tries allows
+    assert le.urllib_fetch("https://x", sleep=waits.append, open_url=opener([404])) is None
+    waits.clear()
+    with pytest.raises(urllib.error.HTTPError):  # not busy: other_tries
+        le.urllib_fetch("https://x", sleep=waits.append, open_url=opener([500, 500, 500, "never"]))
+    assert waits == [1.0, 2.0]
+    waits.clear()
+    with pytest.raises(urllib.error.HTTPError):
+        le.urllib_fetch("https://x", tries=3, sleep=waits.append, open_url=opener([503, 503, 503]))
+    assert waits == [1.0, 2.0]
