@@ -55,7 +55,15 @@ the cells share, with
 It reads the full `cl.obo` of the same release (sha256 pinned in the script; `cl-basic.obo` drops the
 marker axioms). Stated on 2026-12-12: 576 of 576 cells with lineage, 349 with markers, 113 with
 functions, 64 with all three. The plan's cells layer also needs a paper id or checked quote for
-each, which CL axioms do not give: not yet measured, at most 64.
+each, which CL axioms do not give.
+
+Papers (task G2.12): a CL term's text definition (`def:` line) often cites papers as `PMID:` xrefs.
+`def_pmids` in `cells_stated.tsv` lists them; each is added, as a second evidence item (ECO:0000304, kind
+`review`), to every statement of that cell. `cells_pmid_years.tsv` pins their years (PubMed, fetched once;
+`--check` is offline). 358 of 576 cells cite at least one paper (329 distinct papers). **Cells share: 52 of
+576 (9.0 percent)** have lineage, a marker and a function, each with a paper (`with_all_paper`, checked by
+the kernel). Functions are the limit: only 87 of the 358 cells with a paper have one. A definition's paper
+supports the definition as a whole; whether it supports each statement is not checked (task G2.7).
 
 ## GO annotations stated in Lean (task G2.3)
 

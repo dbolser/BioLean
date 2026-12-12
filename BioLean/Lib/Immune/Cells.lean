@@ -9,14 +9,20 @@ lineage (is_a, develops_from), markers (plasma membrane parts, present, absent, 
 functions (capable_of). `lacks_plasma_membrane_part` is CL's shortcut for a negation and is stated as
 `notRel has_plasma_membrane_part`. Each statement has one evidence item, kind `curatedDb`, whose note names the CL
 term, how CL states it (`How`: a subclass axiom, part of the term's equivalence axiom, or an edge CL's reasoner
-inferred from its curated axioms) and the release. No item carries a paper id.
+inferred from its curated axioms) and the release. That item carries no paper id.
+
+Papers (task G2.12): when the cell's CL text definition cites papers (`PMID:` xrefs on its `def:` line), `Cell.cite`
+adds each to every statement of the cell, as a second evidence item: ECO:0000304, author statement supported by traceable reference used in manual assertion.
+The paper is cited for the definition as a whole; that it supports each statement has not been checked (task G2.7).
 
 The relation and kinds of each statement are fixed by its helper, so `Rel.accepts` is decided once per helper,
 not once per statement: that keeps this file quick to build.
 
 Stated, by CL axioms only: 576 of 576 cells with their lineage; 349 with a marker,
 113 with a function, 64 with all three. The plan's G2 cells layer counts a cell when all
-three are stated, each with a paper id or checked quote (`docs/plan-2026-12-goals.md` 2.3): not yet measured. -/
+three are stated, each with a paper id or checked quote (`docs/plan-2026-12-goals.md` 2.3).
+358 of 576 cells have a definition citing a paper; with all three and a paper, the G2 cells share:
+52 of 576 (`with_all_paper`). -/
 
 namespace BioLean.Immune.CL
 open BioLean
@@ -41,6 +47,12 @@ def src (cell : Entity .cellType) (h : How) : Evidence :=
 
 def stmt (cell : Entity .cellType) (h : How) (c : Claim) : Statement :=
   { id := s!"CL:{c}", text := toString c, claim := c, evidence := [src cell h] }
+
+/-- A paper the CL text definition of a cell cites. ECO:0000304 gives the kind:
+author statement supported by traceable reference used in manual assertion. -/
+def defPaper (cell : Entity .cellType) (pmid year : Nat) : Evidence :=
+  { pmid, year, kind := .review, eco := some "ECO:0000304",
+    note := s!"cited by the CL definition of {cell.curie}, {release}; not checked against this statement" }
 
 def hasPMPart : Rel := ⟨.ro, 2104, false⟩
 def hasPMHigh : Rel := ⟨.ro, 15015, false⟩
@@ -70,6 +82,16 @@ structure Cell where
   markers : List Statement
   functions : List Statement
 
+/-- Add the papers (PMID, year) the cell's CL definition cites to every statement of the cell. -/
+def Cell.cite (papers : List (Nat × Nat)) (c : Cell) : Cell :=
+  let add (s : Statement) : Statement := { s with evidence := s.evidence ++ papers.map fun (p, y) => defPaper c.cell p y }
+  { c with lineage := c.lineage.map add, markers := c.markers.map add, functions := c.functions.map add }
+
+def hasPaper (l : List Statement) : Bool := l.any (·.evidence.any (·.pmid != 0))
+
+/-- The G2 bar for a cell: lineage, a marker and a function, each with a paper. -/
+def Cell.withPaper (c : Cell) : Bool := hasPaper c.lineage && hasPaper c.markers && hasPaper c.functions
+
 /-- mature eosinophil -/
 def cell_CL_0000041 : Cell := ⟨CL_0000041,
   [isA .subclass CL_0000041 CL_0000145,
@@ -81,7 +103,7 @@ def cell_CL_0000041 : Cell := ⟨CL_0000041,
    capableOfP .subclass CL_0000041 GO_0045730]⟩
 
 /-- mature basophil -/
-def cell_CL_0000043 : Cell := ⟨CL_0000043,
+def cell_CL_0000043 : Cell := Cell.cite [(18466030, 2008), (19231594, 2009), (20837449, 2010)] ⟨CL_0000043,
   [isA .inferred CL_0000043 CL_0000767,
    isA .subclass CL_0000043 CL_0002274,
    developsFrom .subclass CL_0000043 CL_0000770],
@@ -101,7 +123,7 @@ def cell_CL_0000084 : Cell := ⟨CL_0000084,
   [capableOfP .subclass CL_0000084 GO_0002456]⟩
 
 /-- Kupffer cell -/
-def cell_CL_0000091 : Cell := ⟨CL_0000091,
+def cell_CL_0000091 : Cell := Cell.cite [(15771589, 2005), (17105582, 2006)] ⟨CL_0000091,
   [isA .inferred CL_0000091 CL_0000864],
   [pmPartP .subclass CL_0000091 PR_000001813,
    pmPartP .subclass CL_0000091 PR_000001925,
@@ -110,7 +132,7 @@ def cell_CL_0000091 : Cell := ⟨CL_0000091,
   [capableOfP .subclass CL_0000091 GO_0034102]⟩
 
 /-- osteoclast -/
-def cell_CL_0000092 : Cell := ⟨CL_0000092,
+def cell_CL_0000092 : Cell := Cell.cite [(10428500, 1999), (15055519, 2004), (17380158, 2007)] ⟨CL_0000092,
   [isA .subclass CL_0000092 CL_0000518,
    isA .inferred CL_0000092 CL_0000766,
    isA .inferred CL_0000092 CL_0001035,
@@ -133,7 +155,7 @@ def cell_CL_0000094 : Cell := ⟨CL_0000094,
   [capableOfP .equivalence CL_0000094 GO_0008015]⟩
 
 /-- mature neutrophil -/
-def cell_CL_0000096 : Cell := ⟨CL_0000096,
+def cell_CL_0000096 : Cell := Cell.cite [(11138776, 2000), (12560239, 2003), (15514007, 2005), (7880385, 1995)] ⟨CL_0000096,
   [isA .subclass CL_0000096 CL_0000234,
    isA .inferred CL_0000096 CL_0000775],
   [pmPartP .subclass CL_0000096 PR_000001256,
@@ -147,7 +169,7 @@ def cell_CL_0000096 : Cell := ⟨CL_0000096,
    capableOfP .subclass CL_0000096 GO_0032637]⟩
 
 /-- mast cell -/
-def cell_CL_0000097 : Cell := ⟨CL_0000097,
+def cell_CL_0000097 : Cell := Cell.cite [(15153310, 2004), (16455980, 2006), (19671378, 2009), (21236338, 2012), (9354811, 1997)] ⟨CL_0000097,
   [isA .inferred CL_0000097 CL_0000766,
    isA .subclass CL_0000097 CL_0002274,
    developsFrom .subclass CL_0000097 CL_0000831],
@@ -171,7 +193,7 @@ def cell_CL_0000113 : Cell := ⟨CL_0000113,
   []⟩
 
 /-- microglial cell -/
-def cell_CL_0000129 : Cell := ⟨CL_0000129,
+def cell_CL_0000129 : Cell := Cell.cite [(11517395, 2001), (12430718, 2002), (14561199, 2002), (14612429, 2004), (16177057, 2005), (19461673, 2009), (2089275, 1990)] ⟨CL_0000129,
   [isA .subclass CL_0000129 CL_0000125,
    isA .subclass CL_0000129 CL_0000878,
    developsFrom .subclass CL_0000129 CL_0000222],
@@ -187,7 +209,7 @@ def cell_CL_0000145 : Cell := ⟨CL_0000145,
   [capableOfP .subclass CL_0000145 GO_0002504]⟩
 
 /-- macrophage -/
-def cell_CL_0000235 : Cell := ⟨CL_0000235,
+def cell_CL_0000235 : Cell := Cell.cite [(16213494, 2005), (1919437, 1991)] ⟨CL_0000235,
   [isA .subclass CL_0000235 CL_0000113,
    isA .subclass CL_0000235 CL_0000145,
    isA .inferred CL_0000235 CL_0000766,
@@ -224,7 +246,7 @@ def cell_CL_0000451 : Cell := ⟨CL_0000451,
    capableOfP .subclass CL_0000451 GO_0045580]⟩
 
 /-- Langerhans cell -/
-def cell_CL_0000453 : Cell := ⟨CL_0000453,
+def cell_CL_0000453 : Cell := Cell.cite [(17850486, 2007)] ⟨CL_0000453,
   [isA .subclass CL_0000453 CL_0000766,
    isA .inferred CL_0000453 CL_0000990,
    developsFrom .subclass CL_0000453 CL_0000763],
@@ -232,14 +254,14 @@ def cell_CL_0000453 : Cell := ⟨CL_0000453,
   [capableOfP .subclass CL_0000453 GO_0002828]⟩
 
 /-- connective tissue type mast cell -/
-def cell_CL_0000484 : Cell := ⟨CL_0000484,
+def cell_CL_0000484 : Cell := Cell.cite [(19923473, 2009), (9354811, 1997)] ⟨CL_0000484,
   [isA .inferred CL_0000484 CL_0000097,
    isA .subclass CL_0000484 CL_0002320],
   [],
   []⟩
 
 /-- mucosal type mast cell -/
-def cell_CL_0000485 : Cell := ⟨CL_0000485,
+def cell_CL_0000485 : Cell := Cell.cite [(19923473, 2009), (9354811, 1997)] ⟨CL_0000485,
   [isA .inferred CL_0000485 CL_0000097],
   [],
   [capableOfP .subclass CL_0000485 GO_0002540]⟩
@@ -259,14 +281,14 @@ def cell_CL_0000542 : Cell := ⟨CL_0000542,
   []⟩
 
 /-- T-helper 1 cell -/
-def cell_CL_0000545 : Cell := ⟨CL_0000545,
+def cell_CL_0000545 : Cell := Cell.cite [(19375293, 2009), (20303875, 2010), (22343568, 2012)] ⟨CL_0000545,
   [isA .inferred CL_0000545 CL_0000492],
   [pmPartP .subclass CL_0000545 PR_000001207,
    noPmPartP .subclass CL_0000545 PR_000001202],
   [capableOfP .subclass CL_0000545 GO_0032609]⟩
 
 /-- T-helper 2 cell -/
-def cell_CL_0000546 : Cell := ⟨CL_0000546,
+def cell_CL_0000546 : Cell := Cell.cite [(19375293, 2009), (20103781, 2010), (22343568, 2012)] ⟨CL_0000546,
   [isA .inferred CL_0000546 CL_0000492,
    isA .subclass CL_0000546 CL_0001051],
   [noPmPartP .equivalence CL_0000546 PR_000001202,
@@ -274,7 +296,7 @@ def cell_CL_0000546 : Cell := ⟨CL_0000546,
   [capableOfP .subclass CL_0000546 GO_0032633]⟩
 
 /-- band form neutrophil -/
-def cell_CL_0000560 : Cell := ⟨CL_0000560,
+def cell_CL_0000560 : Cell := Cell.cite [(10618520, 1999), (12560239, 2003), (15514007, 2005)] ⟨CL_0000560,
   [isA .inferred CL_0000560 CL_0000096,
    developsFrom .subclass CL_0000560 CL_0000582],
   [pmPartP .equivalence CL_0000560 PR_000001012,
@@ -296,7 +318,7 @@ def cell_CL_0000576 : Cell := ⟨CL_0000576,
    capableOfP .subclass CL_0000576 GO_0043011]⟩
 
 /-- neutrophilic myelocyte -/
-def cell_CL_0000580 : Cell := ⟨CL_0000580,
+def cell_CL_0000580 : Cell := Cell.cite [(10618520, 1999), (12560239, 2003), (15514007, 2005)] ⟨CL_0000580,
   [isA .inferred CL_0000580 CL_0000776,
    isA .subclass CL_0000580 CL_0002087,
    isA .subclass CL_0000580 CL_0002193],
@@ -309,7 +331,7 @@ def cell_CL_0000580 : Cell := ⟨CL_0000580,
   []⟩
 
 /-- peritoneal macrophage -/
-def cell_CL_0000581 : Cell := ⟨CL_0000581,
+def cell_CL_0000581 : Cell := Cell.cite [(15771589, 2005), (19201820, 2009)] ⟨CL_0000581,
   [isA .inferred CL_0000581 CL_0000864],
   [pmPartP .subclass CL_0000581 PR_000001807,
    pmPartP .subclass CL_0000581 PR_000002064,
@@ -321,7 +343,7 @@ def cell_CL_0000581 : Cell := ⟨CL_0000581,
   [capableOfP .subclass CL_0000581 GO_0042742]⟩
 
 /-- neutrophilic metamyelocyte -/
-def cell_CL_0000582 : Cell := ⟨CL_0000582,
+def cell_CL_0000582 : Cell := Cell.cite [(10618520, 1999), (12560239, 2003), (15514007, 2005)] ⟨CL_0000582,
   [isA .inferred CL_0000582 CL_0000776,
    isA .subclass CL_0000582 CL_0002192,
    developsFrom .subclass CL_0000582 CL_0000580],
@@ -355,7 +377,7 @@ def cell_CL_0000588 : Cell := ⟨CL_0000588,
   [capableOfP .subclass CL_0000588 GO_0042483]⟩
 
 /-- eosinophilic myelocyte -/
-def cell_CL_0000612 : Cell := ⟨CL_0000612,
+def cell_CL_0000612 : Cell := Cell.cite [(19622087, 2009)] ⟨CL_0000612,
   [isA .inferred CL_0000612 CL_0000772,
    isA .subclass CL_0000612 CL_0002087,
    isA .subclass CL_0000612 CL_0002193],
@@ -368,7 +390,7 @@ def cell_CL_0000612 : Cell := ⟨CL_0000612,
   []⟩
 
 /-- basophilic myelocyte -/
-def cell_CL_0000614 : Cell := ⟨CL_0000614,
+def cell_CL_0000614 : Cell := Cell.cite [(18466030, 2008)] ⟨CL_0000614,
   [isA .inferred CL_0000614 CL_0000768,
    isA .subclass CL_0000614 CL_0002087],
   [pmPartP .equivalence CL_0000614 PR_000001012,
@@ -380,7 +402,7 @@ def cell_CL_0000614 : Cell := ⟨CL_0000614,
   []⟩
 
 /-- natural killer cell -/
-def cell_CL_0000623 : Cell := ⟨CL_0000623,
+def cell_CL_0000623 : Cell := Cell.cite [(15771571, 2005)] ⟨CL_0000623,
   [isA .subclass CL_0000623 CL_0001067,
    developsFrom .subclass CL_0000623 CL_0000825],
   [noPmPartP .equivalence CL_0000623 PR_000001002,
@@ -405,7 +427,7 @@ def cell_CL_0000625 : Cell := ⟨CL_0000625,
   []⟩
 
 /-- multinucleated giant cell -/
-def cell_CL_0000647 : Cell := ⟨CL_0000647,
+def cell_CL_0000647 : Cell := Cell.cite [(33348900, 2020)] ⟨CL_0000647,
   [isA .inferred CL_0000647 CL_0000766,
    isA .subclass CL_0000647 CL_4052002,
    developsFrom .subclass CL_0000647 CL_0000235],
@@ -431,7 +453,7 @@ def cell_CL_0000766 : Cell := ⟨CL_0000766,
   []⟩
 
 /-- basophil -/
-def cell_CL_0000767 : Cell := ⟨CL_0000767,
+def cell_CL_0000767 : Cell := Cell.cite [(11927641, 2002), (19741522, 2010), (21236338, 2012), (9933081, 1999)] ⟨CL_0000767,
   [isA .inferred CL_0000767 CL_0000094],
   [pmPartP .subclass CL_0000767 PR_000001344,
    pmPartP .subclass CL_0000767 PR_000001950,
@@ -448,7 +470,7 @@ def cell_CL_0000768 : Cell := ⟨CL_0000768,
   []⟩
 
 /-- basophilic metamyelocyte -/
-def cell_CL_0000769 : Cell := ⟨CL_0000769,
+def cell_CL_0000769 : Cell := Cell.cite [(18466030, 2008)] ⟨CL_0000769,
   [isA .inferred CL_0000769 CL_0000768,
    isA .subclass CL_0000769 CL_0002192,
    developsFrom .subclass CL_0000769 CL_0000614],
@@ -461,14 +483,14 @@ def cell_CL_0000769 : Cell := ⟨CL_0000769,
   []⟩
 
 /-- band form basophil -/
-def cell_CL_0000770 : Cell := ⟨CL_0000770,
+def cell_CL_0000770 : Cell := Cell.cite [(18466030, 2008)] ⟨CL_0000770,
   [isA .inferred CL_0000770 CL_0000768,
    developsFrom .subclass CL_0000770 CL_0000769],
   [],
   []⟩
 
 /-- eosinophil -/
-def cell_CL_0000771 : Cell := ⟨CL_0000771,
+def cell_CL_0000771 : Cell := Cell.cite [(10914487, 2000), (1662676, 1991)] ⟨CL_0000771,
   [isA .inferred CL_0000771 CL_0000094],
   [pmPartP .subclass CL_0000771 PR_000001254,
    pmPartP .subclass CL_0000771 PR_000001255,
@@ -485,7 +507,7 @@ def cell_CL_0000772 : Cell := ⟨CL_0000772,
   []⟩
 
 /-- eosinophilic metamyelocyte -/
-def cell_CL_0000773 : Cell := ⟨CL_0000773,
+def cell_CL_0000773 : Cell := Cell.cite [(19622087, 2009)] ⟨CL_0000773,
   [isA .inferred CL_0000773 CL_0000772,
    isA .subclass CL_0000773 CL_0002192,
    developsFrom .subclass CL_0000773 CL_0000612],
@@ -498,7 +520,7 @@ def cell_CL_0000773 : Cell := ⟨CL_0000773,
   []⟩
 
 /-- band form eosinophil -/
-def cell_CL_0000774 : Cell := ⟨CL_0000774,
+def cell_CL_0000774 : Cell := Cell.cite [(19622087, 2009)] ⟨CL_0000774,
   [isA .inferred CL_0000774 CL_0000772,
    developsFrom .subclass CL_0000774 CL_0000773],
   [],
@@ -519,21 +541,21 @@ def cell_CL_0000776 : Cell := ⟨CL_0000776,
   []⟩
 
 /-- mesangial phagocyte -/
-def cell_CL_0000777 : Cell := ⟨CL_0000777,
+def cell_CL_0000777 : Cell := Cell.cite [(1600140, 1992), (16146841, 2005)] ⟨CL_0000777,
   [isA .inferred CL_0000777 CL_0000864],
   [],
   [capableOfP .equivalence CL_0000777 GO_0019882,
    capableOfP .subclass CL_0000777 GO_0048771]⟩
 
 /-- mononuclear osteoclast -/
-def cell_CL_0000778 : Cell := ⟨CL_0000778,
+def cell_CL_0000778 : Cell := Cell.cite [(12713016, 2003), (15055519, 2004), (17380158, 2007), (9415452, 1997)] ⟨CL_0000778,
   [isA .inferred CL_0000778 CL_0000092,
    isA .subclass CL_0000778 CL_0000113],
   [],
   []⟩
 
 /-- multinuclear osteoclast -/
-def cell_CL_0000779 : Cell := ⟨CL_0000779,
+def cell_CL_0000779 : Cell := Cell.cite [(12713016, 2003), (29379067, 2018), (38903088, 2024), (9415452, 1997)] ⟨CL_0000779,
   [isA .inferred CL_0000779 CL_0000092,
    isA .subclass CL_0000779 CL_0000783,
    isA .subclass CL_0000779 CL_4052002,
@@ -542,7 +564,7 @@ def cell_CL_0000779 : Cell := ⟨CL_0000779,
   []⟩
 
 /-- multinuclear odontoclast -/
-def cell_CL_0000780 : Cell := ⟨CL_0000780,
+def cell_CL_0000780 : Cell := Cell.cite [(9415452, 1997)] ⟨CL_0000780,
   [isA .inferred CL_0000780 CL_0000588,
    isA .subclass CL_0000780 CL_0000779,
    developsFrom .subclass CL_0000780 CL_0000781],
@@ -550,14 +572,14 @@ def cell_CL_0000780 : Cell := ⟨CL_0000780,
   []⟩
 
 /-- mononuclear odontoclast -/
-def cell_CL_0000781 : Cell := ⟨CL_0000781,
+def cell_CL_0000781 : Cell := Cell.cite [(9415452, 1997)] ⟨CL_0000781,
   [isA .inferred CL_0000781 CL_0000588,
    isA .inferred CL_0000781 CL_0000778],
   [],
   []⟩
 
 /-- myeloid dendritic cell -/
-def cell_CL_0000782 : Cell := ⟨CL_0000782,
+def cell_CL_0000782 : Cell := Cell.cite [(10449155, 1999), (17332250, 2007), (9521319, 1998)] ⟨CL_0000782,
   [isA .subclass CL_0000782 CL_0000766,
    isA .inferred CL_0000782 CL_0000990,
    developsFrom .subclass CL_0000782 CL_0000763],
@@ -565,7 +587,7 @@ def cell_CL_0000782 : Cell := ⟨CL_0000782,
   []⟩
 
 /-- plasmacytoid dendritic cell -/
-def cell_CL_0000784 : Cell := ⟨CL_0000784,
+def cell_CL_0000784 : Cell := Cell.cite [(15549123, 2004), (17332250, 2007), (17850486, 2007), (20304825, 2010)] ⟨CL_0000784,
   [isA .subclass CL_0000784 CL_0000451],
   [],
   [capableOfP .subclass CL_0000784 GO_0032606]⟩
@@ -580,7 +602,7 @@ def cell_CL_0000785 : Cell := ⟨CL_0000785,
    capableOfP .subclass CL_0000785 GO_0042113]⟩
 
 /-- plasma cell -/
-def cell_CL_0000786 : Cell := ⟨CL_0000786,
+def cell_CL_0000786 : Cell := Cell.cite [(19447676, 2009), (20081059, 2010), (20839338, 2010), (20951740, 2011)] ⟨CL_0000786,
   [isA .inferred CL_0000786 CL_0000946,
    developsFrom .subclass CL_0000786 CL_0000980],
   [pmPartP .subclass CL_0000786 PR_000001935,
@@ -590,7 +612,7 @@ def cell_CL_0000786 : Cell := ⟨CL_0000786,
   []⟩
 
 /-- memory B cell -/
-def cell_CL_0000787 : Cell := ⟨CL_0000787,
+def cell_CL_0000787 : Cell := Cell.cite [(20081059, 2010), (20839338, 2010)] ⟨CL_0000787,
   [isA .inferred CL_0000787 CL_0000785],
   [pmPartC .subclass CL_0000787 GO_0042613,
    pmPartP .subclass CL_0000787 PR_000001289,
@@ -598,7 +620,7 @@ def cell_CL_0000787 : Cell := ⟨CL_0000787,
   []⟩
 
 /-- naive B cell -/
-def cell_CL_0000788 : Cell := ⟨CL_0000788,
+def cell_CL_0000788 : Cell := Cell.cite [(19447676, 2009), (20081059, 2010), (20839338, 2010), (20933013, 2011), (22343568, 2012)] ⟨CL_0000788,
   [isA .inferred CL_0000788 CL_0000785],
   [pmPartC .subclass CL_0000788 GO_0071738,
    pmPartC .subclass CL_0000788 GO_0071753,
@@ -628,7 +650,7 @@ def cell_CL_0000791 : Cell := ⟨CL_0000791,
   []⟩
 
 /-- CD4-positive, CD25-positive, alpha-beta regulatory T cell -/
-def cell_CL_0000792 : Cell := ⟨CL_0000792,
+def cell_CL_0000792 : Cell := Cell.cite [(19464985, 2009), (22343568, 2012)] ⟨CL_0000792,
   [isA .inferred CL_0000792 CL_0000624,
    isA .subclass CL_0000792 CL_0000815],
   [pmPartP .subclass CL_0000792 PR_000001380,
@@ -805,7 +827,7 @@ def cell_CL_0000815 : Cell := ⟨CL_0000815,
   [capableOfP .subclass CL_0000815 GO_0050777]⟩
 
 /-- immature B cell -/
-def cell_CL_0000816 : Cell := ⟨CL_0000816,
+def cell_CL_0000816 : Cell := Cell.cite [(20081059, 2010), (20839338, 2010)] ⟨CL_0000816,
   [isA .subclass CL_0000816 CL_0001201,
    developsFrom .subclass CL_0000816 CL_0000954],
   [pmPartC .subclass CL_0000816 GO_0071753,
@@ -821,7 +843,7 @@ def cell_CL_0000817 : Cell := ⟨CL_0000817,
   []⟩
 
 /-- transitional stage B cell -/
-def cell_CL_0000818 : Cell := ⟨CL_0000818,
+def cell_CL_0000818 : Cell := Cell.cite [(12810111, 2003), (22343568, 2012)] ⟨CL_0000818,
   [isA .inferred CL_0000818 CL_0001201,
    developsFrom .subclass CL_0000818 CL_0000816],
   [pmPartC .subclass CL_0000818 GO_0071753,
@@ -831,7 +853,7 @@ def cell_CL_0000818 : Cell := ⟨CL_0000818,
   []⟩
 
 /-- B-1 B cell -/
-def cell_CL_0000819 : Cell := ⟨CL_0000819,
+def cell_CL_0000819 : Cell := Cell.cite [(11861604, 2002), (20933013, 2011), (21220451, 2011)] ⟨CL_0000819,
   [isA .inferred CL_0000819 CL_0000785],
   [pmPartP .subclass CL_0000819 PR_000001014,
    pmPartP .subclass CL_0000819 PR_000001289,
@@ -840,26 +862,26 @@ def cell_CL_0000819 : Cell := ⟨CL_0000819,
   [capableOfP .subclass CL_0000819 GO_0045087]⟩
 
 /-- B-1a B cell -/
-def cell_CL_0000820 : Cell := ⟨CL_0000820,
+def cell_CL_0000820 : Cell := Cell.cite [(11861604, 2002)] ⟨CL_0000820,
   [isA .inferred CL_0000820 CL_0000819],
   [pmPartP .subclass CL_0000820 PR_000001839],
   []⟩
 
 /-- B-1b B cell -/
-def cell_CL_0000821 : Cell := ⟨CL_0000821,
+def cell_CL_0000821 : Cell := Cell.cite [(11861604, 2002)] ⟨CL_0000821,
   [isA .inferred CL_0000821 CL_0000819],
   [noPmPartP .subclass CL_0000821 PR_000001839],
   []⟩
 
 /-- B-2 B cell -/
-def cell_CL_0000822 : Cell := ⟨CL_0000822,
+def cell_CL_0000822 : Cell := Cell.cite [(11861604, 2002), (20933013, 2011)] ⟨CL_0000822,
   [isA .inferred CL_0000822 CL_0000785],
   [pmPartP .subclass CL_0000822 PR_000001289,
    noPmPartP .subclass CL_0000822 PR_000001879],
   []⟩
 
 /-- immature natural killer cell -/
-def cell_CL_0000823 : Cell := ⟨CL_0000823,
+def cell_CL_0000823 : Cell := Cell.cite [(12457618, 2002)] ⟨CL_0000823,
   [isA .subclass CL_0000823 CL_0000623,
    isA .subclass CL_0000823 CL_0001082,
    developsFrom .subclass CL_0000823 CL_0000937],
@@ -867,14 +889,14 @@ def cell_CL_0000823 : Cell := ⟨CL_0000823,
   []⟩
 
 /-- mature natural killer cell -/
-def cell_CL_0000824 : Cell := ⟨CL_0000824,
+def cell_CL_0000824 : Cell := Cell.cite [(14685782, 2004)] ⟨CL_0000824,
   [isA .subclass CL_0000824 CL_0000623,
    developsFrom .subclass CL_0000824 CL_0000823],
   [],
   []⟩
 
 /-- immature conventional dendritic cell -/
-def cell_CL_0000840 : Cell := ⟨CL_0000840,
+def cell_CL_0000840 : Cell := Cell.cite [(9521319, 1998)] ⟨CL_0000840,
   [isA .subclass CL_0000840 CL_0000766,
    isA .inferred CL_0000840 CL_0000990,
    developsFrom .subclass CL_0000840 CL_0001029],
@@ -884,7 +906,7 @@ def cell_CL_0000840 : Cell := ⟨CL_0000840,
   []⟩
 
 /-- mature conventional dendritic cell -/
-def cell_CL_0000841 : Cell := ⟨CL_0000841,
+def cell_CL_0000841 : Cell := Cell.cite [(9521319, 1998)] ⟨CL_0000841,
   [isA .subclass CL_0000841 CL_0000766,
    isA .inferred CL_0000841 CL_0000990,
    developsFrom .subclass CL_0000841 CL_0000840],
@@ -902,7 +924,7 @@ def cell_CL_0000842 : Cell := ⟨CL_0000842,
   []⟩
 
 /-- follicular B cell -/
-def cell_CL_0000843 : Cell := ⟨CL_0000843,
+def cell_CL_0000843 : Cell := Cell.cite [(20933013, 2011)] ⟨CL_0000843,
   [isA .subclass CL_0000843 CL_0000822],
   [pmPartC .subclass CL_0000843 GO_0071738,
    pmPartC .subclass CL_0000843 GO_0071753,
@@ -915,14 +937,14 @@ def cell_CL_0000843 : Cell := ⟨CL_0000843,
   []⟩
 
 /-- germinal center B cell -/
-def cell_CL_0000844 : Cell := ⟨CL_0000844,
+def cell_CL_0000844 : Cell := Cell.cite [(19447676, 2009), (20933013, 2011)] ⟨CL_0000844,
   [isA .inferred CL_0000844 CL_0000785,
    developsFrom .subclass CL_0000844 CL_0000843],
   [pmPartP .subclass CL_0000844 PR_000001289],
   []⟩
 
 /-- marginal zone B cell of spleen -/
-def cell_CL_0000845 : Cell := ⟨CL_0000845,
+def cell_CL_0000845 : Cell := Cell.cite [(10933592, 2000), (20933013, 2011)] ⟨CL_0000845,
   [isA .inferred CL_0000845 CL_0000785,
    isA .subclass CL_0000845 CL_2000074],
   [pmPartP .subclass CL_0000845 PR_000001289,
@@ -933,7 +955,7 @@ def cell_CL_0000845 : Cell := ⟨CL_0000845,
   [capableOfP .subclass CL_0000845 GO_0042742]⟩
 
 /-- classical monocyte -/
-def cell_CL_0000860 : Cell := ⟨CL_0000860,
+def cell_CL_0000860 : Cell := Cell.cite [(16322748, 2005), (18303997, 2008), (20628149, 2010), (20870168, 2010)] ⟨CL_0000860,
   [isA .inferred CL_0000860 CL_0000576],
   [noPmPartP .subclass CL_0000860 PR_000001002,
    noPmPartP .subclass CL_0000860 PR_000001020,
@@ -944,7 +966,7 @@ def cell_CL_0000860 : Cell := ⟨CL_0000860,
    capableOfP .subclass CL_0000860 GO_0006954]⟩
 
 /-- elicited macrophage -/
-def cell_CL_0000861 : Cell := ⟨CL_0000861,
+def cell_CL_0000861 : Cell := Cell.cite [(15771589, 2005)] ⟨CL_0000861,
   [isA .inferred CL_0000861 CL_0000235,
    developsFrom .subclass CL_0000861 CL_0000860],
   [pmPartP .subclass CL_0000861 PR_000001012,
@@ -953,13 +975,13 @@ def cell_CL_0000861 : Cell := ⟨CL_0000861,
   []⟩
 
 /-- suppressor macrophage -/
-def cell_CL_0000862 : Cell := ⟨CL_0000862,
+def cell_CL_0000862 : Cell := Cell.cite [(20402419, 2010)] ⟨CL_0000862,
   [isA .inferred CL_0000862 CL_0000861],
   [],
   [capableOfP .subclass CL_0000862 GO_0050777]⟩
 
 /-- M1 macrophage -/
-def cell_CL_0000863 : Cell := ⟨CL_0000863,
+def cell_CL_0000863 : Cell := Cell.cite [(19132917, 2009)] ⟨CL_0000863,
   [isA .inferred CL_0000863 CL_0000861,
    developsFrom .subclass CL_0000863 CL_0020017],
   [],
@@ -971,7 +993,7 @@ def cell_CL_0000863 : Cell := ⟨CL_0000863,
    capableOfP .subclass CL_0000863 GO_0045428]⟩
 
 /-- tissue-resident macrophage -/
-def cell_CL_0000864 : Cell := ⟨CL_0000864,
+def cell_CL_0000864 : Cell := Cell.cite [(19770654, 2010)] ⟨CL_0000864,
   [isA .inferred CL_0000864 CL_0000235],
   [],
   []⟩
@@ -983,7 +1005,7 @@ def cell_CL_0000865 : Cell := ⟨CL_0000865,
   []⟩
 
 /-- thymic macrophage -/
-def cell_CL_0000866 : Cell := ⟨CL_0000866,
+def cell_CL_0000866 : Cell := Cell.cite [(9048205, 1997)] ⟨CL_0000866,
   [isA .inferred CL_0000866 CL_0000864],
   [],
   [capableOfP .subclass CL_0000866 GO_0043277]⟩
@@ -995,7 +1017,7 @@ def cell_CL_0000867 : Cell := ⟨CL_0000867,
   []⟩
 
 /-- lymph node macrophage -/
-def cell_CL_0000868 : Cell := ⟨CL_0000868,
+def cell_CL_0000868 : Cell := Cell.cite [(11971865, 2002)] ⟨CL_0000868,
   [isA .inferred CL_0000868 CL_0000867],
   [pmHighP .subclass CL_0000868 PR_000001931,
    pmLowP .subclass CL_0000868 PR_000001012,
@@ -1003,7 +1025,7 @@ def cell_CL_0000868 : Cell := ⟨CL_0000868,
   []⟩
 
 /-- tonsillar macrophage -/
-def cell_CL_0000869 : Cell := ⟨CL_0000869,
+def cell_CL_0000869 : Cell := Cell.cite [(16048540, 2005)] ⟨CL_0000869,
   [isA .subclass CL_0000869 CL_0000885],
   [],
   [capableOfP .subclass CL_0000869 GO_0002395]⟩
@@ -1015,14 +1037,14 @@ def cell_CL_0000870 : Cell := ⟨CL_0000870,
   []⟩
 
 /-- splenic macrophage -/
-def cell_CL_0000871 : Cell := ⟨CL_0000871,
+def cell_CL_0000871 : Cell := Cell.cite [(15771589, 2005), (16322748, 2005)] ⟨CL_0000871,
   [isA .inferred CL_0000871 CL_0000867,
    isA .subclass CL_0000871 CL_2000074],
   [],
   [capableOfP .subclass CL_0000871 GO_0034102]⟩
 
 /-- splenic marginal zone macrophage -/
-def cell_CL_0000872 : Cell := ⟨CL_0000872,
+def cell_CL_0000872 : Cell := Cell.cite [(16861066, 2006)] ⟨CL_0000872,
   [isA .inferred CL_0000872 CL_0000871],
   [pmPartP .subclass CL_0000872 PR_000001806,
    pmPartP .subclass CL_0000872 PR_000001884,
@@ -1032,7 +1054,7 @@ def cell_CL_0000872 : Cell := ⟨CL_0000872,
   []⟩
 
 /-- splenic metallophillic macrophage -/
-def cell_CL_0000873 : Cell := ⟨CL_0000873,
+def cell_CL_0000873 : Cell := Cell.cite [(20018690, 2010)] ⟨CL_0000873,
   [isA .inferred CL_0000873 CL_0000871],
   [pmPartP .subclass CL_0000873 PR_000001931,
    noPmPartP .subclass CL_0000873 PR_000001813,
@@ -1040,7 +1062,7 @@ def cell_CL_0000873 : Cell := ⟨CL_0000873,
   []⟩
 
 /-- splenic red pulp macrophage -/
-def cell_CL_0000874 : Cell := ⟨CL_0000874,
+def cell_CL_0000874 : Cell := Cell.cite [(19644016, 2009)] ⟨CL_0000874,
   [isA .inferred CL_0000874 CL_0000871],
   [pmPartP .subclass CL_0000874 PR_000001806,
    pmPartP .subclass CL_0000874 PR_000001813,
@@ -1053,7 +1075,7 @@ def cell_CL_0000874 : Cell := ⟨CL_0000874,
    capableOfP .equivalence CL_0000874 GO_0034102]⟩
 
 /-- non-classical monocyte -/
-def cell_CL_0000875 : Cell := ⟨CL_0000875,
+def cell_CL_0000875 : Cell := Cell.cite [(16322748, 2005), (18303997, 2008), (20628149, 2010), (20870168, 2010)] ⟨CL_0000875,
   [isA .inferred CL_0000875 CL_0000576,
    developsFrom .subclass CL_0000875 CL_0002393],
   [noPmPartP .subclass CL_0000875 PR_000001002,
@@ -1063,39 +1085,39 @@ def cell_CL_0000875 : Cell := ⟨CL_0000875,
   [capableOfP .subclass CL_0000875 GO_0031294]⟩
 
 /-- splenic white pulp macrophage -/
-def cell_CL_0000876 : Cell := ⟨CL_0000876,
+def cell_CL_0000876 : Cell := Cell.cite [(11207597, 2000)] ⟨CL_0000876,
   [isA .inferred CL_0000876 CL_0000871],
   [pmPartP .subclass CL_0000876 PR_000002064,
    noPmPartP .subclass CL_0000876 PR_000001813],
   []⟩
 
 /-- splenic tingible body macrophage -/
-def cell_CL_0000877 : Cell := ⟨CL_0000877,
+def cell_CL_0000877 : Cell := Cell.cite [(19631584, 2009)] ⟨CL_0000877,
   [isA .inferred CL_0000877 CL_0000876],
   [pmPartP .subclass CL_0000877 PR_000010329],
   [capableOfP .subclass CL_0000877 GO_0043277]⟩
 
 /-- central nervous system macrophage -/
-def cell_CL_0000878 : Cell := ⟨CL_0000878,
+def cell_CL_0000878 : Cell := Cell.cite [(16322748, 2005)] ⟨CL_0000878,
   [isA .inferred CL_0000878 CL_0000864,
    isA .subclass CL_0000878 CL_0002319],
   [],
   []⟩
 
 /-- meningeal macrophage -/
-def cell_CL_0000879 : Cell := ⟨CL_0000879,
+def cell_CL_0000879 : Cell := Cell.cite [(11591794, 2001), (24078900, 2012), (37232741, 2023)] ⟨CL_0000879,
   [isA .subclass CL_0000879 CL_4042003],
   [],
   [capableOfF .subclass CL_0000879 GO_0005044]⟩
 
 /-- choroid plexus macrophage -/
-def cell_CL_0000880 : Cell := ⟨CL_0000880,
+def cell_CL_0000880 : Cell := Cell.cite [(37232741, 2023), (9550136, 1998)] ⟨CL_0000880,
   [isA .subclass CL_0000880 CL_4042003],
   [],
   [capableOfF .subclass CL_0000880 GO_0005044]⟩
 
 /-- perivascular macrophage -/
-def cell_CL_0000881 : Cell := ⟨CL_0000881,
+def cell_CL_0000881 : Cell := Cell.cite [(16507898, 2006), (37232741, 2023)] ⟨CL_0000881,
   [isA .subclass CL_0000881 CL_4033054,
    isA .inferred CL_0000881 CL_4042003],
   [pmPartP .subclass CL_0000881 PR_000001483,
@@ -1104,70 +1126,70 @@ def cell_CL_0000881 : Cell := ⟨CL_0000881,
   []⟩
 
 /-- thymic medullary macrophage -/
-def cell_CL_0000882 : Cell := ⟨CL_0000882,
+def cell_CL_0000882 : Cell := Cell.cite [(9048205, 1997)] ⟨CL_0000882,
   [isA .inferred CL_0000882 CL_0000866],
   [],
   []⟩
 
 /-- thymic cortical macrophage -/
-def cell_CL_0000883 : Cell := ⟨CL_0000883,
+def cell_CL_0000883 : Cell := Cell.cite [(9048205, 1997)] ⟨CL_0000883,
   [isA .inferred CL_0000883 CL_0000866],
   [],
   []⟩
 
 /-- mucosa-associated lymphoid tissue macrophage -/
-def cell_CL_0000884 : Cell := ⟨CL_0000884,
+def cell_CL_0000884 : Cell := Cell.cite [(19906191, 2009)] ⟨CL_0000884,
   [isA .inferred CL_0000884 CL_0000867],
   [],
   []⟩
 
 /-- gut-associated lymphoid tissue macrophage -/
-def cell_CL_0000885 : Cell := ⟨CL_0000885,
+def cell_CL_0000885 : Cell := Cell.cite [(19906191, 2009)] ⟨CL_0000885,
   [isA .inferred CL_0000885 CL_0000884],
   [],
   [capableOfP .subclass CL_0000885 GO_0002387]⟩
 
 /-- nasal and broncial associated lymphoid tissue macrophage -/
-def cell_CL_0000886 : Cell := ⟨CL_0000886,
+def cell_CL_0000886 : Cell := Cell.cite [(16048540, 2005)] ⟨CL_0000886,
   [isA .inferred CL_0000886 CL_0000884],
   [],
   [capableOfP .subclass CL_0000886 GO_0002395]⟩
 
 /-- lymph node subcapsular sinus macrophage -/
-def cell_CL_0000887 : Cell := ⟨CL_0000887,
+def cell_CL_0000887 : Cell := Cell.cite [(14668803, 2003), (17934446, 2007), (20228797, 2010)] ⟨CL_0000887,
   [isA .inferred CL_0000887 CL_0000868],
   [pmPartP .equivalence CL_0000887 PR_000001931],
   [capableOfP .subclass CL_0000887 GO_0032816]⟩
 
 /-- lymph node tingible body macrophage -/
-def cell_CL_0000888 : Cell := ⟨CL_0000888,
+def cell_CL_0000888 : Cell := Cell.cite [(19631584, 2009)] ⟨CL_0000888,
   [isA .inferred CL_0000888 CL_0000868],
   [],
   [capableOfP .subclass CL_0000888 GO_0002905,
    capableOfP .subclass CL_0000888 GO_0043277]⟩
 
 /-- myeloid suppressor cell -/
-def cell_CL_0000889 : Cell := ⟨CL_0000889,
+def cell_CL_0000889 : Cell := Cell.cite [(16168663, 2006), (17016554, 2006), (17016559, 2006)] ⟨CL_0000889,
   [isA .inferred CL_0000889 CL_0000766],
   [pmPartP .subclass CL_0000889 PR_000001006,
    pmPartP .subclass CL_0000889 PR_000001012],
   [capableOfP .subclass CL_0000889 GO_0050777]⟩
 
 /-- M2 macrophage -/
-def cell_CL_0000890 : Cell := ⟨CL_0000890,
+def cell_CL_0000890 : Cell := Cell.cite [(20510870, 2010)] ⟨CL_0000890,
   [isA .inferred CL_0000890 CL_0000861,
    developsFrom .subclass CL_0000890 CL_0020017],
   [],
   [capableOfP .subclass CL_0000890 GO_0048771]⟩
 
 /-- thymocyte -/
-def cell_CL_0000893 : Cell := ⟨CL_0000893,
+def cell_CL_0000893 : Cell := Cell.cite [(12415312, 2002)] ⟨CL_0000893,
   [isA .inferred CL_0000893 CL_0002420],
   [],
   []⟩
 
 /-- naive thymus-derived CD4-positive, alpha-beta T cell -/
-def cell_CL_0000895 : Cell := ⟨CL_0000895,
+def cell_CL_0000895 : Cell := Cell.cite [(19100699, 2008), (22343568, 2012)] ⟨CL_0000895,
   [isA .inferred CL_0000895 CL_0000624,
    isA .subclass CL_0000895 CL_0000898,
    developsFrom .subclass CL_0000895 CL_0002436],
@@ -1197,7 +1219,7 @@ def cell_CL_0000897 : Cell := ⟨CL_0000897,
   []⟩
 
 /-- naive T cell -/
-def cell_CL_0000898 : Cell := ⟨CL_0000898,
+def cell_CL_0000898 : Cell := Cell.cite [(19100699, 2008)] ⟨CL_0000898,
   [isA .inferred CL_0000898 CL_0002419],
   [pmPartP .subclass CL_0000898 PR_000001015,
    pmPartP .subclass CL_0000898 PR_000001203,
@@ -1207,14 +1229,14 @@ def cell_CL_0000898 : Cell := ⟨CL_0000898,
   []⟩
 
 /-- T-helper 17 cell -/
-def cell_CL_0000899 : Cell := ⟨CL_0000899,
+def cell_CL_0000899 : Cell := Cell.cite [(20303875, 2010), (20969597, 2010), (22343568, 2012)] ⟨CL_0000899,
   [isA .inferred CL_0000899 CL_0000492],
   [pmPartP .subclass CL_0000899 PR_000001202,
    noPmPartP .subclass CL_0000899 PR_000001207],
   [capableOfP .subclass CL_0000899 GO_0032620]⟩
 
 /-- naive thymus-derived CD8-positive, alpha-beta T cell -/
-def cell_CL_0000900 : Cell := ⟨CL_0000900,
+def cell_CL_0000900 : Cell := Cell.cite [(22343568, 2012)] ⟨CL_0000900,
   [isA .inferred CL_0000900 CL_0000625,
    isA .subclass CL_0000900 CL_0000898,
    developsFrom .subclass CL_0000900 CL_0002437],
@@ -1227,7 +1249,7 @@ def cell_CL_0000900 : Cell := ⟨CL_0000900,
   []⟩
 
 /-- Tr1 cell -/
-def cell_CL_0000901 : Cell := ⟨CL_0000901,
+def cell_CL_0000901 : Cell := Cell.cite [(16903904, 2006)] ⟨CL_0000901,
   [isA .subclass CL_0000901 CL_0000492,
    isA .subclass CL_0000901 CL_0000815],
   [],
@@ -1235,14 +1257,14 @@ def cell_CL_0000901 : Cell := ⟨CL_0000901,
    capableOfP .equivalence CL_0000901 GO_0050777]⟩
 
 /-- induced T-regulatory cell -/
-def cell_CL_0000902 : Cell := ⟨CL_0000902,
+def cell_CL_0000902 : Cell := Cell.cite [(19464985, 2009)] ⟨CL_0000902,
   [isA .inferred CL_0000902 CL_0000792,
    developsFrom .subclass CL_0000902 CL_0000896],
   [pmPartP .subclass CL_0000902 PR_000001852],
   []⟩
 
 /-- natural T-regulatory cell -/
-def cell_CL_0000903 : Cell := ⟨CL_0000903,
+def cell_CL_0000903 : Cell := Cell.cite [(19464985, 2009)] ⟨CL_0000903,
   [isA .inferred CL_0000903 CL_0000792,
    developsFrom .subclass CL_0000903 CL_0000809],
   [pmPartP .subclass CL_0000903 PR_000001318,
@@ -1250,7 +1272,7 @@ def cell_CL_0000903 : Cell := ⟨CL_0000903,
   []⟩
 
 /-- central memory CD4-positive, alpha-beta T cell -/
-def cell_CL_0000904 : Cell := ⟨CL_0000904,
+def cell_CL_0000904 : Cell := Cell.cite [(22343568, 2012)] ⟨CL_0000904,
   [isA .inferred CL_0000904 CL_0001204],
   [pmPartP .subclass CL_0000904 PR_000001203,
    noPmPartP .subclass CL_0000904 PR_000001015,
@@ -1258,7 +1280,7 @@ def cell_CL_0000904 : Cell := ⟨CL_0000904,
   []⟩
 
 /-- effector memory CD4-positive, alpha-beta T cell -/
-def cell_CL_0000905 : Cell := ⟨CL_0000905,
+def cell_CL_0000905 : Cell := Cell.cite [(22343568, 2012)] ⟨CL_0000905,
   [isA .inferred CL_0000905 CL_0001204],
   [noPmPartP .subclass CL_0000905 PR_000001015,
    noPmPartP .subclass CL_0000905 PR_000001203,
@@ -1277,7 +1299,7 @@ def cell_CL_0000906 : Cell := ⟨CL_0000906,
   []⟩
 
 /-- central memory CD8-positive, alpha-beta T cell -/
-def cell_CL_0000907 : Cell := ⟨CL_0000907,
+def cell_CL_0000907 : Cell := Cell.cite [(20146720, 2010), (22343568, 2012)] ⟨CL_0000907,
   [isA .inferred CL_0000907 CL_0001203],
   [pmPartP .subclass CL_0000907 PR_000001203,
    noPmPartP .subclass CL_0000907 PR_000001015,
@@ -1285,7 +1307,7 @@ def cell_CL_0000907 : Cell := ⟨CL_0000907,
   []⟩
 
 /-- CD8-positive, alpha-beta cytokine secreting effector T cell -/
-def cell_CL_0000908 : Cell := ⟨CL_0000908,
+def cell_CL_0000908 : Cell := Cell.cite [(20146720, 2010)] ⟨CL_0000908,
   [isA .inferred CL_0000908 CL_0000625,
    developsFrom .subclass CL_0000908 CL_0000906],
   [pmPartP .subclass CL_0000908 PR_000001343,
@@ -1295,32 +1317,32 @@ def cell_CL_0000908 : Cell := ⟨CL_0000908,
   [capableOfP .subclass CL_0000908 GO_0001816]⟩
 
 /-- CD8-positive, alpha-beta memory T cell -/
-def cell_CL_0000909 : Cell := ⟨CL_0000909,
+def cell_CL_0000909 : Cell := Cell.cite [(20146720, 2010)] ⟨CL_0000909,
   [isA .subclass CL_0000909 CL_0000625,
    isA .subclass CL_0000909 CL_0000813],
   [],
   []⟩
 
 /-- cytotoxic T cell -/
-def cell_CL_0000910 : Cell := ⟨CL_0000910,
+def cell_CL_0000910 : Cell := Cell.cite [(18395547, 2008)] ⟨CL_0000910,
   [isA .inferred CL_0000910 CL_0000911],
   [],
   [capableOfP .subclass CL_0000910 GO_0001913]⟩
 
 /-- effector T cell -/
-def cell_CL_0000911 : Cell := ⟨CL_0000911,
+def cell_CL_0000911 : Cell := Cell.cite [(18395547, 2008)] ⟨CL_0000911,
   [isA .inferred CL_0000911 CL_0002419],
   [],
   []⟩
 
 /-- helper T cell -/
-def cell_CL_0000912 : Cell := ⟨CL_0000912,
+def cell_CL_0000912 : Cell := Cell.cite [(18395547, 2008)] ⟨CL_0000912,
   [isA .inferred CL_0000912 CL_0000911],
   [],
   [capableOfP .subclass CL_0000912 GO_0001816]⟩
 
 /-- effector memory CD8-positive, alpha-beta T cell -/
-def cell_CL_0000913 : Cell := ⟨CL_0000913,
+def cell_CL_0000913 : Cell := Cell.cite [(20146720, 2010), (22343568, 2012)] ⟨CL_0000913,
   [isA .inferred CL_0000913 CL_0001203],
   [noPmPartP .subclass CL_0000913 PR_000001015,
    noPmPartP .subclass CL_0000913 PR_000001203,
@@ -1328,14 +1350,14 @@ def cell_CL_0000913 : Cell := ⟨CL_0000913,
   []⟩
 
 /-- immature NK T cell -/
-def cell_CL_0000914 : Cell := ⟨CL_0000914,
+def cell_CL_0000914 : Cell := Cell.cite [(17589542, 2007), (19169262, 2009)] ⟨CL_0000914,
   [isA .inferred CL_0000914 CL_0000790,
    developsFrom .subclass CL_0000914 CL_0000809],
   [],
   []⟩
 
 /-- CD8-alpha-alpha-positive, alpha-beta intraepithelial T cell -/
-def cell_CL_0000915 : Cell := ⟨CL_0000915,
+def cell_CL_0000915 : Cell := Cell.cite [(11685222, 2001)] ⟨CL_0000915,
   [isA .inferred CL_0000915 CL_0000797,
    developsFrom .subclass CL_0000915 CL_0000811],
   [pmPartP .subclass CL_0000915 PR_000001084,
@@ -1344,21 +1366,21 @@ def cell_CL_0000915 : Cell := ⟨CL_0000915,
   []⟩
 
 /-- dendritic epidermal T cell -/
-def cell_CL_0000916 : Cell := ⟨CL_0000916,
+def cell_CL_0000916 : Cell := Cell.cite [(11976459, 2002)] ⟨CL_0000916,
   [isA .inferred CL_0000916 CL_0000800,
    developsFrom .subclass CL_0000916 CL_0002401],
   [],
   [capableOfP .subclass CL_0000916 GO_0060054]⟩
 
 /-- Tc1 cell -/
-def cell_CL_0000917 : Cell := ⟨CL_0000917,
+def cell_CL_0000917 : Cell := Cell.cite [(22343568, 2012), (9914231, 1998)] ⟨CL_0000917,
   [isA .inferred CL_0000917 CL_0000908],
   [pmPartP .subclass CL_0000917 PR_000001207,
    noPmPartP .subclass CL_0000917 PR_000001202],
   [capableOfP .subclass CL_0000917 GO_0032609]⟩
 
 /-- Tc2 cell -/
-def cell_CL_0000918 : Cell := ⟨CL_0000918,
+def cell_CL_0000918 : Cell := Cell.cite [(9914231, 1998)] ⟨CL_0000918,
   [isA .inferred CL_0000918 CL_0000908,
    isA .subclass CL_0000918 CL_0001052],
   [noPmPartP .equivalence CL_0000918 PR_000001202,
@@ -1366,46 +1388,46 @@ def cell_CL_0000918 : Cell := ⟨CL_0000918,
   [capableOfP .subclass CL_0000918 GO_0032633]⟩
 
 /-- CD8-positive, CD25-positive, alpha-beta regulatory T cell -/
-def cell_CL_0000919 : Cell := ⟨CL_0000919,
+def cell_CL_0000919 : Cell := Cell.cite [(19118505, 2008)] ⟨CL_0000919,
   [isA .inferred CL_0000919 CL_0000795,
    developsFrom .subclass CL_0000919 CL_0000906],
   [pmPartP .subclass CL_0000919 PR_000001380],
   []⟩
 
 /-- CD8-positive, CD28-negative, alpha-beta regulatory T cell -/
-def cell_CL_0000920 : Cell := ⟨CL_0000920,
+def cell_CL_0000920 : Cell := Cell.cite [(19118505, 2008)] ⟨CL_0000920,
   [isA .inferred CL_0000920 CL_0000795,
    developsFrom .subclass CL_0000920 CL_0000906],
   [noPmPartP .subclass CL_0000920 PR_000001841],
   []⟩
 
 /-- type I NK T cell -/
-def cell_CL_0000921 : Cell := ⟨CL_0000921,
+def cell_CL_0000921 : Cell := Cell.cite [(15039760, 2004)] ⟨CL_0000921,
   [isA .inferred CL_0000921 CL_0000814],
   [],
   [capableOfF .subclass CL_0000921 GO_0043208]⟩
 
 /-- type II NK T cell -/
-def cell_CL_0000922 : Cell := ⟨CL_0000922,
+def cell_CL_0000922 : Cell := Cell.cite [(15039760, 2004)] ⟨CL_0000922,
   [isA .inferred CL_0000922 CL_0000814],
   [],
   [capableOfP .subclass CL_0000922 GO_0051132]⟩
 
 /-- CD4-positive type I NK T cell -/
-def cell_CL_0000923 : Cell := ⟨CL_0000923,
+def cell_CL_0000923 : Cell := Cell.cite [(17303398, 2007)] ⟨CL_0000923,
   [isA .inferred CL_0000923 CL_0000921],
   [pmPartP .subclass CL_0000923 PR_000001004],
   []⟩
 
 /-- CD4-negative, CD8-negative type I NK T cell -/
-def cell_CL_0000924 : Cell := ⟨CL_0000924,
+def cell_CL_0000924 : Cell := Cell.cite [(18997862, 2008)] ⟨CL_0000924,
   [isA .inferred CL_0000924 CL_0000921],
   [noPmPartP .subclass CL_0000924 PR_000001004,
    noPmPartP .subclass CL_0000924 PR_000001084],
   []⟩
 
 /-- activated CD4-positive type I NK T cell -/
-def cell_CL_0000925 : Cell := ⟨CL_0000925,
+def cell_CL_0000925 : Cell := Cell.cite [(17303398, 2007)] ⟨CL_0000925,
   [isA .subclass CL_0000925 CL_0000923,
    developsFrom .subclass CL_0000925 CL_0000923],
   [pmPartP .equivalence CL_0000925 PR_000001004,
@@ -1414,7 +1436,7 @@ def cell_CL_0000925 : Cell := ⟨CL_0000925,
    capableOfP .subclass CL_0000925 GO_0032633]⟩
 
 /-- CD4-positive type I NK T cell secreting interferon-gamma -/
-def cell_CL_0000926 : Cell := ⟨CL_0000926,
+def cell_CL_0000926 : Cell := Cell.cite [(17303398, 2007)] ⟨CL_0000926,
   [isA .subclass CL_0000926 CL_0000923,
    developsFrom .subclass CL_0000926 CL_0000925],
   [pmPartP .equivalence CL_0000926 PR_000001004],
@@ -1431,7 +1453,7 @@ def cell_CL_0000927 : Cell := ⟨CL_0000927,
    capableOfP .subclass CL_0000927 GO_0032633]⟩
 
 /-- activated CD4-negative, CD8-negative type I NK T cell -/
-def cell_CL_0000928 : Cell := ⟨CL_0000928,
+def cell_CL_0000928 : Cell := Cell.cite [(17303398, 2007)] ⟨CL_0000928,
   [isA .subclass CL_0000928 CL_0000924,
    developsFrom .subclass CL_0000928 CL_0000924],
   [pmPartP .subclass CL_0000928 PR_000001343,
@@ -1440,7 +1462,7 @@ def cell_CL_0000928 : Cell := ⟨CL_0000928,
   [capableOfP .subclass CL_0000928 GO_0002369]⟩
 
 /-- CD4-negative, CD8-negative type I NK T cell secreting interferon-gamma -/
-def cell_CL_0000929 : Cell := ⟨CL_0000929,
+def cell_CL_0000929 : Cell := Cell.cite [(17303398, 2007)] ⟨CL_0000929,
   [isA .subclass CL_0000929 CL_0000924,
    developsFrom .subclass CL_0000929 CL_0000928],
   [noPmPartP .equivalence CL_0000929 PR_000001004,
@@ -1449,7 +1471,7 @@ def cell_CL_0000929 : Cell := ⟨CL_0000929,
    capableOfP .subclass CL_0000929 GO_0032609]⟩
 
 /-- CD4-negative, CD8-negative type I NK T cell secreting interleukin-4 -/
-def cell_CL_0000930 : Cell := ⟨CL_0000930,
+def cell_CL_0000930 : Cell := Cell.cite [(17303398, 2007)] ⟨CL_0000930,
   [isA .subclass CL_0000930 CL_0000924,
    developsFrom .subclass CL_0000930 CL_0000928],
   [noPmPartP .equivalence CL_0000930 PR_000001004,
@@ -1458,41 +1480,41 @@ def cell_CL_0000930 : Cell := ⟨CL_0000930,
    capableOfP .subclass CL_0000930 GO_0032633]⟩
 
 /-- activated type II NK T cell -/
-def cell_CL_0000931 : Cell := ⟨CL_0000931,
+def cell_CL_0000931 : Cell := Cell.cite [(17964217, 2007)] ⟨CL_0000931,
   [isA .inferred CL_0000931 CL_0000922],
   [pmPartP .subclass CL_0000931 PR_000001343],
   [capableOfP .subclass CL_0000931 GO_0002369]⟩
 
 /-- type II NK T cell secreting interferon-gamma -/
-def cell_CL_0000932 : Cell := ⟨CL_0000932,
+def cell_CL_0000932 : Cell := Cell.cite [(17964217, 2007)] ⟨CL_0000932,
   [isA .inferred CL_0000932 CL_0000922,
    developsFrom .subclass CL_0000932 CL_0000931],
   [pmPartP .subclass CL_0000932 PR_000001343],
   [capableOfP .subclass CL_0000932 GO_0032609]⟩
 
 /-- type II NK T cell secreting interleukin-4 -/
-def cell_CL_0000933 : Cell := ⟨CL_0000933,
+def cell_CL_0000933 : Cell := Cell.cite [(17964217, 2007)] ⟨CL_0000933,
   [isA .inferred CL_0000933 CL_0000922,
    developsFrom .subclass CL_0000933 CL_0000931],
   [pmPartP .subclass CL_0000933 PR_000001343],
   [capableOfP .subclass CL_0000933 GO_0032633]⟩
 
 /-- CD4-positive, alpha-beta cytotoxic T cell -/
-def cell_CL_0000934 : Cell := ⟨CL_0000934,
+def cell_CL_0000934 : Cell := Cell.cite [(18440213, 2008)] ⟨CL_0000934,
   [isA .inferred CL_0000934 CL_0000624,
    developsFrom .subclass CL_0000934 CL_0000896],
   [],
   [capableOfP .subclass CL_0000934 GO_0001913]⟩
 
 /-- CD4-negative, CD8-negative, alpha-beta intraepithelial T cell -/
-def cell_CL_0000935 : Cell := ⟨CL_0000935,
+def cell_CL_0000935 : Cell := Cell.cite [(11685222, 2001)] ⟨CL_0000935,
   [isA .inferred CL_0000935 CL_0000797],
   [noPmPartP .subclass CL_0000935 PR_000001004,
    noPmPartP .subclass CL_0000935 PR_000025403],
   []⟩
 
 /-- pre-natural killer cell -/
-def cell_CL_0000937 : Cell := ⟨CL_0000937,
+def cell_CL_0000937 : Cell := Cell.cite [(16551251, 2006), (17100874, 2006)] ⟨CL_0000937,
   [isA .subclass CL_0000937 CL_0000623],
   [pmPartP .subclass CL_0000937 PR_000001003,
    pmPartP .subclass CL_0000937 PR_000001381,
@@ -1500,7 +1522,7 @@ def cell_CL_0000937 : Cell := ⟨CL_0000937,
   []⟩
 
 /-- CD16-negative, CD56-bright natural killer cell, human -/
-def cell_CL_0000938 : Cell := ⟨CL_0000938,
+def cell_CL_0000938 : Cell := Cell.cite [(19796267, 2009), (22343568, 2012)] ⟨CL_0000938,
   [isA .subclass CL_0000938 CL_0000824],
   [pmPartP .subclass CL_0000938 PR_000001319,
    noPmPartP .subclass CL_0000938 PR_000001483,
@@ -1509,7 +1531,7 @@ def cell_CL_0000938 : Cell := ⟨CL_0000938,
   [capableOfP .equivalence CL_0000938 GO_0032609]⟩
 
 /-- CD16-positive, CD56-dim natural killer cell, human -/
-def cell_CL_0000939 : Cell := ⟨CL_0000939,
+def cell_CL_0000939 : Cell := Cell.cite [(19796267, 2009), (22343568, 2012)] ⟨CL_0000939,
   [isA .subclass CL_0000939 CL_0000824],
   [pmPartP .subclass CL_0000939 PR_000001483,
    noPmPartP .subclass CL_0000939 PR_000002015,
@@ -1518,7 +1540,7 @@ def cell_CL_0000939 : Cell := ⟨CL_0000939,
    capableOfP .subclass CL_0000939 GO_0042267]⟩
 
 /-- mucosal-associated invariant T cell -/
-def cell_CL_0000940 : Cell := ⟨CL_0000940,
+def cell_CL_0000940 : Cell := Cell.cite [(19416870, 2009), (33352411, 2021)] ⟨CL_0000940,
   [isA .inferred CL_0000940 CL_0000791,
    developsFrom .subclass CL_0000940 CL_0000809],
   [],
@@ -1526,7 +1548,7 @@ def cell_CL_0000940 : Cell := ⟨CL_0000940,
    capableOfF .subclass CL_0000940 GO_0032394]⟩
 
 /-- thymic conventional dendritic cell -/
-def cell_CL_0000941 : Cell := ⟨CL_0000941,
+def cell_CL_0000941 : Cell := Cell.cite [(19273629, 2009)] ⟨CL_0000941,
   [isA .inferred CL_0000941 CL_0000990,
    developsFrom .subclass CL_0000941 CL_0000894],
   [pmPartP .equivalence CL_0000941 PR_000001013,
@@ -1535,7 +1557,7 @@ def cell_CL_0000941 : Cell := ⟨CL_0000941,
   []⟩
 
 /-- thymic plasmacytoid dendritic cell -/
-def cell_CL_0000942 : Cell := ⟨CL_0000942,
+def cell_CL_0000942 : Cell := Cell.cite [(19941119, 2010)] ⟨CL_0000942,
   [isA .inferred CL_0000942 CL_0000784,
    developsFrom .subclass CL_0000942 CL_0000894],
   [pmPartP .subclass CL_0000942 PR_000001015,
@@ -1544,7 +1566,7 @@ def cell_CL_0000942 : Cell := ⟨CL_0000942,
   []⟩
 
 /-- Be1 Cell -/
-def cell_CL_0000943 : Cell := ⟨CL_0000943,
+def cell_CL_0000943 : Cell := Cell.cite [(11101868, 2000), (20224569, 2010)] ⟨CL_0000943,
   [isA .inferred CL_0000943 CL_0000968],
   [],
   [capableOfP .subclass CL_0000943 GO_0032609,
@@ -1553,7 +1575,7 @@ def cell_CL_0000943 : Cell := ⟨CL_0000943,
    capableOfP .subclass CL_0000943 GO_0045627]⟩
 
 /-- Be2 cell -/
-def cell_CL_0000944 : Cell := ⟨CL_0000944,
+def cell_CL_0000944 : Cell := Cell.cite [(11101868, 2000), (20224569, 2010)] ⟨CL_0000944,
   [isA .inferred CL_0000944 CL_0000968],
   [],
   [capableOfP .subclass CL_0000944 GO_0032613,
@@ -1606,7 +1628,7 @@ def cell_CL_0000951 : Cell := ⟨CL_0000951,
   []⟩
 
 /-- preBCR-positive large pre-B-II cell -/
-def cell_CL_0000952 : Cell := ⟨CL_0000952,
+def cell_CL_0000952 : Cell := Cell.cite [(9785673, 1998)] ⟨CL_0000952,
   [isA .inferred CL_0000952 CL_0000957],
   [pmPartC .subclass CL_0000952 GO_0035369,
    pmPartP .subclass CL_0000952 PR_000001858,
@@ -1614,7 +1636,7 @@ def cell_CL_0000952 : Cell := ⟨CL_0000952,
   []⟩
 
 /-- preBCR-negative large pre-B-II cell -/
-def cell_CL_0000953 : Cell := ⟨CL_0000953,
+def cell_CL_0000953 : Cell := Cell.cite [(9785673, 1998)] ⟨CL_0000953,
   [isA .inferred CL_0000953 CL_0000957],
   [noPmPartC .subclass CL_0000953 GO_0035369,
    noPmPartP .subclass CL_0000953 PR_000001858,
@@ -1622,20 +1644,20 @@ def cell_CL_0000953 : Cell := ⟨CL_0000953,
   []⟩
 
 /-- small pre-B-II cell -/
-def cell_CL_0000954 : Cell := ⟨CL_0000954,
+def cell_CL_0000954 : Cell := Cell.cite [(16551251, 2006), (18432934, 2004), (9785673, 1998)] ⟨CL_0000954,
   [isA .inferred CL_0000954 CL_0000955],
   [noPmPartC .subclass CL_0000954 GO_0019815,
    noPmPartC .subclass CL_0000954 GO_0035369],
   []⟩
 
 /-- pre-B-II cell -/
-def cell_CL_0000955 : Cell := ⟨CL_0000955,
+def cell_CL_0000955 : Cell := Cell.cite [(9785673, 1998)] ⟨CL_0000955,
   [isA .inferred CL_0000955 CL_0000817],
   [noPmPartP .subclass CL_0000955 PR_000001003],
   []⟩
 
 /-- pre-B-I cell -/
-def cell_CL_0000956 : Cell := ⟨CL_0000956,
+def cell_CL_0000956 : Cell := Cell.cite [(16551251, 2006), (18432934, 2004), (20839338, 2010), (9785673, 1998)] ⟨CL_0000956,
   [isA .inferred CL_0000956 CL_0000817],
   [pmPartP .subclass CL_0000956 PR_000001003,
    pmPartP .subclass CL_0000956 PR_000001858,
@@ -1643,13 +1665,13 @@ def cell_CL_0000956 : Cell := ⟨CL_0000956,
   []⟩
 
 /-- large pre-B-II cell -/
-def cell_CL_0000957 : Cell := ⟨CL_0000957,
+def cell_CL_0000957 : Cell := Cell.cite [(16551251, 2006), (18432934, 2004), (9785673, 1998)] ⟨CL_0000957,
   [isA .inferred CL_0000957 CL_0000955],
   [],
   []⟩
 
 /-- T1 B cell -/
-def cell_CL_0000958 : Cell := ⟨CL_0000958,
+def cell_CL_0000958 : Cell := Cell.cite [(12810111, 2003)] ⟨CL_0000958,
   [isA .inferred CL_0000958 CL_0000818],
   [pmPartP .subclass CL_0000958 PR_000002037,
    noPmPartC .subclass CL_0000958 GO_0071738,
@@ -1659,7 +1681,7 @@ def cell_CL_0000958 : Cell := ⟨CL_0000958,
   []⟩
 
 /-- T2 B cell -/
-def cell_CL_0000959 : Cell := ⟨CL_0000959,
+def cell_CL_0000959 : Cell := Cell.cite [(12810111, 2003)] ⟨CL_0000959,
   [isA .inferred CL_0000959 CL_0000818,
    developsFrom .subclass CL_0000959 CL_0000958],
   [pmPartC .subclass CL_0000959 GO_0071738,
@@ -1671,7 +1693,7 @@ def cell_CL_0000959 : Cell := ⟨CL_0000959,
   []⟩
 
 /-- T3 B cell -/
-def cell_CL_0000960 : Cell := ⟨CL_0000960,
+def cell_CL_0000960 : Cell := Cell.cite [(12810111, 2003), (17174121, 2006)] ⟨CL_0000960,
   [isA .inferred CL_0000960 CL_0000818,
    developsFrom .subclass CL_0000960 CL_0000959],
   [pmPartC .subclass CL_0000960 GO_0071738,
@@ -1682,7 +1704,7 @@ def cell_CL_0000960 : Cell := ⟨CL_0000960,
   []⟩
 
 /-- Bm1 B cell -/
-def cell_CL_0000961 : Cell := ⟨CL_0000961,
+def cell_CL_0000961 : Cell := Cell.cite [(11564773, 2001), (17992590, 2007), (18432934, 2004), (19350211, 2009), (31681331, 2019), (8006591, 1994)] ⟨CL_0000961,
   [isA .inferred CL_0000961 CL_0000843],
   [pmPartC .equivalence CL_0000961 GO_0071738,
    noPmPartP .subclass CL_0000961 PR_000001408,
@@ -1690,7 +1712,7 @@ def cell_CL_0000961 : Cell := ⟨CL_0000961,
   []⟩
 
 /-- Bm2 B cell -/
-def cell_CL_0000962 : Cell := ⟨CL_0000962,
+def cell_CL_0000962 : Cell := Cell.cite [(11564773, 2001), (17992590, 2007), (18432934, 2004), (19350211, 2009), (31681331, 2019), (8006591, 1994)] ⟨CL_0000962,
   [isA .inferred CL_0000962 CL_0000843,
    developsFrom .subclass CL_0000962 CL_0000961],
   [pmPartC .equivalence CL_0000962 GO_0071738,
@@ -1699,7 +1721,7 @@ def cell_CL_0000962 : Cell := ⟨CL_0000962,
   []⟩
 
 /-- Bm3-delta B cell -/
-def cell_CL_0000963 : Cell := ⟨CL_0000963,
+def cell_CL_0000963 : Cell := Cell.cite [(9280752, 1997)] ⟨CL_0000963,
   [isA .inferred CL_0000963 CL_0000844,
    developsFrom .subclass CL_0000963 CL_0000965],
   [pmPartC .subclass CL_0000963 GO_0071738,
@@ -1708,7 +1730,7 @@ def cell_CL_0000963 : Cell := ⟨CL_0000963,
   []⟩
 
 /-- Bm2' B cell -/
-def cell_CL_0000964 : Cell := ⟨CL_0000964,
+def cell_CL_0000964 : Cell := Cell.cite [(11564773, 2001), (17992590, 2007), (18432934, 2004), (19350211, 2009), (31681331, 2019), (8006591, 1994)] ⟨CL_0000964,
   [isA .inferred CL_0000964 CL_0000844,
    developsFrom .subclass CL_0000964 CL_0000962],
   [pmPartC .subclass CL_0000964 GO_0071738,
@@ -1717,7 +1739,7 @@ def cell_CL_0000964 : Cell := ⟨CL_0000964,
   [capableOfP .subclass CL_0000964 GO_0002634]⟩
 
 /-- Bm3 B cell -/
-def cell_CL_0000965 : Cell := ⟨CL_0000965,
+def cell_CL_0000965 : Cell := Cell.cite [(11564773, 2001), (18432934, 2004), (19350211, 2009), (31681331, 2019), (8006591, 1994)] ⟨CL_0000965,
   [isA .inferred CL_0000965 CL_0000844,
    developsFrom .subclass CL_0000965 CL_0000964],
   [pmPartP .subclass CL_0000965 PR_000001408,
@@ -1726,7 +1748,7 @@ def cell_CL_0000965 : Cell := ⟨CL_0000965,
   [capableOfP .subclass CL_0000965 GO_0016446]⟩
 
 /-- Bm4 B cell -/
-def cell_CL_0000966 : Cell := ⟨CL_0000966,
+def cell_CL_0000966 : Cell := Cell.cite [(11564773, 2001), (18432934, 2004), (19350211, 2009), (31681331, 2019), (8006591, 1994)] ⟨CL_0000966,
   [isA .inferred CL_0000966 CL_0000844,
    developsFrom .subclass CL_0000966 CL_0000963],
   [pmPartP .subclass CL_0000966 PR_000001408,
@@ -1735,21 +1757,21 @@ def cell_CL_0000966 : Cell := ⟨CL_0000966,
   []⟩
 
 /-- Bm5 B cell -/
-def cell_CL_0000967 : Cell := ⟨CL_0000967,
+def cell_CL_0000967 : Cell := Cell.cite [(11564773, 2001), (18432934, 2004), (19350211, 2009), (31681331, 2019), (8006591, 1994)] ⟨CL_0000967,
   [isA .subclass CL_0000967 CL_0001053,
    developsFrom .subclass CL_0000967 CL_0000966],
   [noPmPartC .equivalence CL_0000967 GO_0071738],
   []⟩
 
 /-- Be cell -/
-def cell_CL_0000968 : Cell := ⟨CL_0000968,
+def cell_CL_0000968 : Cell := Cell.cite [(11101868, 2000), (20224569, 2010)] ⟨CL_0000968,
   [isA .inferred CL_0000968 CL_0000785],
   [pmPartP .subclass CL_0000968 PR_000001289],
   [capableOfP .subclass CL_0000968 GO_0001816,
    capableOfP .subclass CL_0000968 GO_0043370]⟩
 
 /-- regulatory B cell -/
-def cell_CL_0000969 : Cell := ⟨CL_0000969,
+def cell_CL_0000969 : Cell := Cell.cite [(11869683, 2002), (18482568, 2008), (20224569, 2010), (20809522, 2010)] ⟨CL_0000969,
   [isA .inferred CL_0000969 CL_0000785],
   [pmPartP .subclass CL_0000969 PR_000001289,
    pmPartP .subclass CL_0000969 PR_000002028],
@@ -1757,7 +1779,7 @@ def cell_CL_0000969 : Cell := ⟨CL_0000969,
    capableOfP .subclass CL_0000969 GO_0050777]⟩
 
 /-- unswitched memory B cell -/
-def cell_CL_0000970 : Cell := ⟨CL_0000970,
+def cell_CL_0000970 : Cell := Cell.cite [(20933013, 2011), (22343568, 2012)] ⟨CL_0000970,
   [isA .inferred CL_0000970 CL_0000787,
    developsFrom .subclass CL_0000970 CL_0000980],
   [pmPartC .subclass CL_0000970 GO_0071738,
@@ -1770,14 +1792,14 @@ def cell_CL_0000970 : Cell := ⟨CL_0000970,
   []⟩
 
 /-- IgM memory B cell -/
-def cell_CL_0000971 : Cell := ⟨CL_0000971,
+def cell_CL_0000971 : Cell := Cell.cite [(19447676, 2009)] ⟨CL_0000971,
   [isA .subclass CL_0000971 CL_0001053],
   [pmPartC .subclass CL_0000971 GO_0071753,
    noPmPartC .equivalence CL_0000971 GO_0071738],
   []⟩
 
 /-- class switched memory B cell -/
-def cell_CL_0000972 : Cell := ⟨CL_0000972,
+def cell_CL_0000972 : Cell := Cell.cite [(20933013, 2011), (9295047, 1997)] ⟨CL_0000972,
   [isA .inferred CL_0000972 CL_0000787,
    developsFrom .subclass CL_0000972 CL_0000970],
   [pmPartP .subclass CL_0000972 PR_000001963,
@@ -1791,7 +1813,7 @@ def cell_CL_0000973 : Cell := ⟨CL_0000973,
   []⟩
 
 /-- long lived plasma cell -/
-def cell_CL_0000974 : Cell := ⟨CL_0000974,
+def cell_CL_0000974 : Cell := Cell.cite [(16014527, 2005)] ⟨CL_0000974,
   [isA .inferred CL_0000974 CL_0000786,
    developsFrom .subclass CL_0000974 CL_0000975],
   [noPmPartC .equivalence CL_0000974 GO_0019814,
@@ -1804,7 +1826,7 @@ def cell_CL_0000974 : Cell := ⟨CL_0000974,
   []⟩
 
 /-- short lived plasma cell -/
-def cell_CL_0000975 : Cell := ⟨CL_0000975,
+def cell_CL_0000975 : Cell := Cell.cite [(16014527, 2005)] ⟨CL_0000975,
   [isA .inferred CL_0000975 CL_0000786],
   [],
   []⟩
@@ -1888,7 +1910,7 @@ def cell_CL_0000987 : Cell := ⟨CL_0000987,
   []⟩
 
 /-- CD11c-low plasmacytoid dendritic cell -/
-def cell_CL_0000989 : Cell := ⟨CL_0000989,
+def cell_CL_0000989 : Cell := Cell.cite [(15771572, 2005), (17850486, 2007), (19243617, 2009), (34603298, 2021)] ⟨CL_0000989,
   [isA .inferred CL_0000989 CL_0000784],
   [pmPartP .subclass CL_0000989 PR_000001014,
    pmPartP .subclass CL_0000989 PR_000002978,
@@ -1897,13 +1919,13 @@ def cell_CL_0000989 : Cell := ⟨CL_0000989,
   []⟩
 
 /-- conventional dendritic cell -/
-def cell_CL_0000990 : Cell := ⟨CL_0000990,
+def cell_CL_0000990 : Cell := Cell.cite [(17850486, 2007)] ⟨CL_0000990,
   [isA .inferred CL_0000990 CL_0000451],
   [pmHighP .subclass CL_0000990 PR_000001013],
   []⟩
 
 /-- CD11c-negative plasmacytoid dendritic cell -/
-def cell_CL_0000991 : Cell := ⟨CL_0000991,
+def cell_CL_0000991 : Cell := Cell.cite [(15771572, 2005), (17850486, 2007), (19243617, 2009), (29313948, 2018)] ⟨CL_0000991,
   [isA .inferred CL_0000991 CL_0000784],
   [pmPartP .subclass CL_0000991 PR_000001014,
    pmPartP .subclass CL_0000991 PR_000001292,
@@ -1914,7 +1936,7 @@ def cell_CL_0000991 : Cell := ⟨CL_0000991,
    capableOfP .equivalence CL_0000991 GO_0032606]⟩
 
 /-- immature CD11c-low plasmacytoid dendritic cell -/
-def cell_CL_0000992 : Cell := ⟨CL_0000992,
+def cell_CL_0000992 : Cell := Cell.cite [(15771572, 2005), (17850486, 2007)] ⟨CL_0000992,
   [isA .subclass CL_0000992 CL_0000766,
    isA .inferred CL_0000992 CL_0000989,
    developsFrom .subclass CL_0000992 CL_0001029],
@@ -1923,7 +1945,7 @@ def cell_CL_0000992 : Cell := ⟨CL_0000992,
   []⟩
 
 /-- mature CD11c-low plasmacytoid dendritic cell -/
-def cell_CL_0000993 : Cell := ⟨CL_0000993,
+def cell_CL_0000993 : Cell := Cell.cite [(15771572, 2005), (17850486, 2007)] ⟨CL_0000993,
   [isA .subclass CL_0000993 CL_0000766,
    isA .inferred CL_0000993 CL_0000989,
    developsFrom .subclass CL_0000993 CL_0000992],
@@ -1934,7 +1956,7 @@ def cell_CL_0000993 : Cell := ⟨CL_0000993,
   []⟩
 
 /-- immature CD11c-negative plasmacytoid dendritic cell -/
-def cell_CL_0000994 : Cell := ⟨CL_0000994,
+def cell_CL_0000994 : Cell := Cell.cite [(15771572, 2005), (17850486, 2007)] ⟨CL_0000994,
   [isA .inferred CL_0000994 CL_0000991,
    developsFrom .subclass CL_0000994 CL_0000995],
   [noPmPartP .subclass CL_0000994 PR_000001438,
@@ -1943,7 +1965,7 @@ def cell_CL_0000994 : Cell := ⟨CL_0000994,
   [capableOfP .equivalence CL_0000994 GO_0019882]⟩
 
 /-- mature CD11c-negative plasmacytoid dendritic cell -/
-def cell_CL_0000996 : Cell := ⟨CL_0000996,
+def cell_CL_0000996 : Cell := Cell.cite [(15771572, 2005), (17850486, 2007)] ⟨CL_0000996,
   [isA .inferred CL_0000996 CL_0000991,
    developsFrom .subclass CL_0000996 CL_0000994],
   [pmPartP .subclass CL_0000996 PR_000001310,
@@ -2056,7 +2078,7 @@ def cell_CL_0001006 : Cell := ⟨CL_0001006,
   []⟩
 
 /-- interstitial dendritic cell -/
-def cell_CL_0001007 : Cell := ⟨CL_0001007,
+def cell_CL_0001007 : Cell := Cell.cite [(17850486, 2007)] ⟨CL_0001007,
   [isA .subclass CL_0001007 CL_0002465],
   [pmPartP .equivalence CL_0001007 PR_000001012,
    pmPartP .subclass CL_0001007 PR_000001300,
@@ -2086,7 +2108,7 @@ def cell_CL_0001010 : Cell := ⟨CL_0001010,
   []⟩
 
 /-- immature interstitial dendritic cell -/
-def cell_CL_0001011 : Cell := ⟨CL_0001011,
+def cell_CL_0001011 : Cell := Cell.cite [(17850486, 2007)] ⟨CL_0001011,
   [isA .subclass CL_0001011 CL_0000840,
    isA .inferred CL_0001011 CL_0001007],
   [pmLowC .equivalence CL_0001011 GO_0042613,
@@ -2095,7 +2117,7 @@ def cell_CL_0001011 : Cell := ⟨CL_0001011,
   []⟩
 
 /-- mature interstitial dendritic cell -/
-def cell_CL_0001013 : Cell := ⟨CL_0001013,
+def cell_CL_0001013 : Cell := Cell.cite [(17850486, 2007)] ⟨CL_0001013,
   [isA .subclass CL_0001013 CL_0000841,
    isA .inferred CL_0001013 CL_0001007,
    developsFrom .subclass CL_0001013 CL_0001011],
@@ -2106,7 +2128,7 @@ def cell_CL_0001013 : Cell := ⟨CL_0001013,
   []⟩
 
 /-- CD1a-positive Langerhans cell -/
-def cell_CL_0001014 : Cell := ⟨CL_0001014,
+def cell_CL_0001014 : Cell := Cell.cite [(17850486, 2007)] ⟨CL_0001014,
   [isA .inferred CL_0001014 CL_0000453],
   [pmPartP .subclass CL_0001014 PR_000001447,
    pmPartP .subclass CL_0001014 PR_000002025],
@@ -2120,7 +2142,7 @@ def cell_CL_0001015 : Cell := ⟨CL_0001015,
   []⟩
 
 /-- immature CD1a-positive Langerhans cell -/
-def cell_CL_0001016 : Cell := ⟨CL_0001016,
+def cell_CL_0001016 : Cell := Cell.cite [(17850486, 2007)] ⟨CL_0001016,
   [isA .subclass CL_0001016 CL_0000840,
    isA .inferred CL_0001016 CL_0001014],
   [pmLowC .equivalence CL_0001016 GO_0042613,
@@ -2129,7 +2151,7 @@ def cell_CL_0001016 : Cell := ⟨CL_0001016,
   []⟩
 
 /-- mature CD1a-positive Langerhans cell -/
-def cell_CL_0001017 : Cell := ⟨CL_0001017,
+def cell_CL_0001017 : Cell := Cell.cite [(17850486, 2007)] ⟨CL_0001017,
   [isA .subclass CL_0001017 CL_0000841,
    isA .inferred CL_0001017 CL_0001014,
    developsFrom .subclass CL_0001017 CL_0001016],
@@ -2160,7 +2182,7 @@ def cell_CL_0001020 : Cell := ⟨CL_0001020,
   []⟩
 
 /-- CD115-positive monocyte -/
-def cell_CL_0001022 : Cell := ⟨CL_0001022,
+def cell_CL_0001022 : Cell := Cell.cite [(17952047, 2007)] ⟨CL_0001022,
   [isA .inferred CL_0001022 CL_0000576,
    isA .subclass CL_0001022 CL_0000839,
    isA .subclass CL_0001022 CL_0001019,
@@ -2170,7 +2192,7 @@ def cell_CL_0001022 : Cell := ⟨CL_0001022,
   []⟩
 
 /-- CD8-positive, CXCR3-positive, alpha-beta regulatory T cell -/
-def cell_CL_0001041 : Cell := ⟨CL_0001041,
+def cell_CL_0001041 : Cell := Cell.cite [(19609979, 2009)] ⟨CL_0001041,
   [isA .inferred CL_0001041 CL_0000795],
   [pmPartP .subclass CL_0001041 PR_000001207],
   [capableOfP .subclass CL_0001041 GO_0032613,
@@ -2178,20 +2200,20 @@ def cell_CL_0001041 : Cell := ⟨CL_0001041,
    capableOfP .subclass CL_0001041 GO_0042130]⟩
 
 /-- T-helper 22 cell -/
-def cell_CL_0001042 : Cell := ⟨CL_0001042,
+def cell_CL_0001042 : Cell := Cell.cite [(19578368, 2009), (19578369, 2009)] ⟨CL_0001042,
   [isA .inferred CL_0001042 CL_0000492],
   [],
   [capableOfP .subclass CL_0001042 GO_0032626]⟩
 
 /-- activated CD4-positive, alpha-beta T cell, human -/
-def cell_CL_0001043 : Cell := ⟨CL_0001043,
+def cell_CL_0001043 : Cell := Cell.cite [(22343568, 2012)] ⟨CL_0001043,
   [isA .subclass CL_0001043 CL_0000896],
   [pmPartP .subclass CL_0001043 PR_000001408,
    pmPartP .subclass CL_0001043 PR_000002015],
   []⟩
 
 /-- effector CD4-positive, alpha-beta T cell -/
-def cell_CL_0001044 : Cell := ⟨CL_0001044,
+def cell_CL_0001044 : Cell := Cell.cite [(22343568, 2012)] ⟨CL_0001044,
   [isA .subclass CL_0001044 CL_0000624,
    isA .subclass CL_0001044 CL_0000911],
   [pmPartC .equivalence CL_0001044 GO_0042105,
@@ -2202,7 +2224,7 @@ def cell_CL_0001044 : Cell := ⟨CL_0001044,
   []⟩
 
 /-- naive CCR4-positive regulatory T cell -/
-def cell_CL_0001045 : Cell := ⟨CL_0001045,
+def cell_CL_0001045 : Cell := Cell.cite [(22343568, 2012)] ⟨CL_0001045,
   [isA .subclass CL_0001045 CL_0001047,
    isA .subclass CL_0001045 CL_0002677],
   [pmPartP .equivalence CL_0001045 PR_000001200,
@@ -2210,7 +2232,7 @@ def cell_CL_0001045 : Cell := ⟨CL_0001045,
   []⟩
 
 /-- memory CCR4-positive regulatory T cell -/
-def cell_CL_0001046 : Cell := ⟨CL_0001046,
+def cell_CL_0001046 : Cell := Cell.cite [(22343568, 2012)] ⟨CL_0001046,
   [isA .subclass CL_0001046 CL_0001047,
    isA .subclass CL_0001046 CL_0002678],
   [pmPartP .subclass CL_0001046 PR_000001017,
@@ -2218,26 +2240,26 @@ def cell_CL_0001046 : Cell := ⟨CL_0001046,
   []⟩
 
 /-- CD4-positive, CD25-positive, CCR4-positive, alpha-beta regulatory T cell -/
-def cell_CL_0001047 : Cell := ⟨CL_0001047,
+def cell_CL_0001047 : Cell := Cell.cite [(22343568, 2012)] ⟨CL_0001047,
   [isA .subclass CL_0001047 CL_0000792],
   [pmPartP .subclass CL_0001047 PR_000001200],
   []⟩
 
 /-- activated CD4-positive, CD25-positive, CCR4-positive, alpha-beta regulatory T cell, human -/
-def cell_CL_0001048 : Cell := ⟨CL_0001048,
+def cell_CL_0001048 : Cell := Cell.cite [(22343568, 2012)] ⟨CL_0001048,
   [isA .subclass CL_0001048 CL_0001047],
   [pmPartP .subclass CL_0001048 PR_000002015],
   []⟩
 
 /-- activated CD8-positive, alpha-beta T cell, human -/
-def cell_CL_0001049 : Cell := ⟨CL_0001049,
+def cell_CL_0001049 : Cell := Cell.cite [(22343568, 2012)] ⟨CL_0001049,
   [isA .subclass CL_0001049 CL_0000906],
   [pmPartP .subclass CL_0001049 PR_000001408,
    pmPartP .subclass CL_0001049 PR_000002015],
   []⟩
 
 /-- effector CD8-positive, alpha-beta T cell -/
-def cell_CL_0001050 : Cell := ⟨CL_0001050,
+def cell_CL_0001050 : Cell := Cell.cite [(22343568, 2012)] ⟨CL_0001050,
   [isA .subclass CL_0001050 CL_0000625,
    isA .subclass CL_0001050 CL_0000911],
   [pmPartC .equivalence CL_0001050 GO_0042105,
@@ -2248,27 +2270,27 @@ def cell_CL_0001050 : Cell := ⟨CL_0001050,
   []⟩
 
 /-- CD4-positive, CXCR3-negative, CCR6-negative, alpha-beta T cell -/
-def cell_CL_0001051 : Cell := ⟨CL_0001051,
+def cell_CL_0001051 : Cell := Cell.cite [(22343568, 2012)] ⟨CL_0001051,
   [isA .subclass CL_0001051 CL_0000624],
   [noPmPartP .subclass CL_0001051 PR_000001202,
    noPmPartP .subclass CL_0001051 PR_000001207],
   []⟩
 
 /-- CD8-positive, CXCR3-negative, CCR6-negative, alpha-beta T cell -/
-def cell_CL_0001052 : Cell := ⟨CL_0001052,
+def cell_CL_0001052 : Cell := Cell.cite [(22343568, 2012)] ⟨CL_0001052,
   [isA .subclass CL_0001052 CL_0000625],
   [noPmPartP .subclass CL_0001052 PR_000001202,
    noPmPartP .subclass CL_0001052 PR_000001207],
   []⟩
 
 /-- IgD-negative memory B cell -/
-def cell_CL_0001053 : Cell := ⟨CL_0001053,
+def cell_CL_0001053 : Cell := Cell.cite [(22343568, 2012)] ⟨CL_0001053,
   [isA .subclass CL_0001053 CL_0000787],
   [noPmPartC .subclass CL_0001053 GO_0071738],
   []⟩
 
 /-- CD14-positive monocyte -/
-def cell_CL_0001054 : Cell := ⟨CL_0001054,
+def cell_CL_0001054 : Cell := Cell.cite [(22343568, 2012)] ⟨CL_0001054,
   [isA .subclass CL_0001054 CL_0000576],
   [pmPartP .subclass CL_0001054 PR_000001889,
    noPmPartP .subclass CL_0001054 PR_000001002,
@@ -2277,7 +2299,7 @@ def cell_CL_0001054 : Cell := ⟨CL_0001054,
   []⟩
 
 /-- CD14-positive, CD16-low monocyte -/
-def cell_CL_0001055 : Cell := ⟨CL_0001055,
+def cell_CL_0001055 : Cell := Cell.cite [(20628149, 2010)] ⟨CL_0001055,
   [isA .subclass CL_0001055 CL_0002393,
    isA .subclass CL_0001055 CL_0002397],
   [pmPartP .equivalence CL_0001055 PR_000001889,
@@ -2285,13 +2307,13 @@ def cell_CL_0001055 : Cell := ⟨CL_0001055,
   []⟩
 
 /-- dendritic cell, human -/
-def cell_CL_0001056 : Cell := ⟨CL_0001056,
+def cell_CL_0001056 : Cell := Cell.cite [(22343568, 2012)] ⟨CL_0001056,
   [isA .subclass CL_0001056 CL_0000451],
   [pmPartP .subclass CL_0001056 PR_000002015],
   []⟩
 
 /-- myeloid dendritic cell, human -/
-def cell_CL_0001057 : Cell := ⟨CL_0001057,
+def cell_CL_0001057 : Cell := Cell.cite [(22343568, 2012), (34260151, 2022), (36470845, 2023), (37254600, 2023), (38343094, 2024), (40095400, 2025)] ⟨CL_0001057,
   [isA .subclass CL_0001057 CL_0000782,
    isA .subclass CL_0001057 CL_0001056],
   [pmPartP .equivalence CL_0001057 PR_000002015,
@@ -2299,7 +2321,7 @@ def cell_CL_0001057 : Cell := ⟨CL_0001057,
   []⟩
 
 /-- plasmacytoid dendritic cell, human -/
-def cell_CL_0001058 : Cell := ⟨CL_0001058,
+def cell_CL_0001058 : Cell := Cell.cite [(22343568, 2012), (34260151, 2022), (36470845, 2023), (37254600, 2023), (38343094, 2024), (40095400, 2025)] ⟨CL_0001058,
   [isA .subclass CL_0001058 CL_0000784,
    isA .subclass CL_0001058 CL_0001056],
   [pmPartP .subclass CL_0001058 PR_000001865,
@@ -2309,7 +2331,7 @@ def cell_CL_0001058 : Cell := ⟨CL_0001058,
   []⟩
 
 /-- effector memory CD8-positive, alpha-beta T cell, terminally differentiated -/
-def cell_CL_0001062 : Cell := ⟨CL_0001062,
+def cell_CL_0001062 : Cell := Cell.cite [(15032595, 2004), (16237082, 2005), (26883338, 2016)] ⟨CL_0001062,
   [isA .subclass CL_0001062 CL_0000909,
    isA .subclass CL_0001062 CL_4030002,
    developsFrom .subclass CL_0001062 CL_0000913],
@@ -2319,7 +2341,7 @@ def cell_CL_0001062 : Cell := ⟨CL_0001062,
   []⟩
 
 /-- innate lymphoid cell -/
-def cell_CL_0001065 : Cell := ⟨CL_0001065,
+def cell_CL_0001065 : Cell := Cell.cite [(23292121, 2013), (23348417, 2013)] ⟨CL_0001065,
   [isA .subclass CL_0001065 CL_0000542],
   [noPmPartP .subclass CL_0001065 PR_000001002,
    noPmPartP .subclass CL_0001065 PR_000001020],
@@ -2327,31 +2349,31 @@ def cell_CL_0001065 : Cell := ⟨CL_0001065,
    capableOfP .subclass CL_0001065 GO_0045087]⟩
 
 /-- group 1 innate lymphoid cell -/
-def cell_CL_0001067 : Cell := ⟨CL_0001067,
+def cell_CL_0001067 : Cell := Cell.cite [(23348417, 2013)] ⟨CL_0001067,
   [isA .subclass CL_0001067 CL_0001065],
   [],
   [capableOfP .subclass CL_0001067 GO_0032609]⟩
 
 /-- ILC1 -/
-def cell_CL_0001068 : Cell := ⟨CL_0001068,
+def cell_CL_0001068 : Cell := Cell.cite [(23292121, 2013), (23348417, 2013)] ⟨CL_0001068,
   [isA .subclass CL_0001068 CL_0001067],
   [],
   []⟩
 
 /-- group 2 innate lymphoid cell -/
-def cell_CL_0001069 : Cell := ⟨CL_0001069,
+def cell_CL_0001069 : Cell := Cell.cite [(23292121, 2013), (23562755, 2013)] ⟨CL_0001069,
   [isA .subclass CL_0001069 CL_0001065],
   [],
   [capableOfP .subclass CL_0001069 GO_0032634]⟩
 
 /-- group 3 innate lymphoid cell -/
-def cell_CL_0001071 : Cell := ⟨CL_0001071,
+def cell_CL_0001071 : Cell := Cell.cite [(23292121, 2013), (23348417, 2013)] ⟨CL_0001071,
   [isA .subclass CL_0001071 CL_0001065],
   [],
   []⟩
 
 /-- CD34-negative, CD117-positive innate lymphoid cell, human -/
-def cell_CL_0001072 : Cell := ⟨CL_0001072,
+def cell_CL_0001072 : Cell := Cell.cite [(30193847, 2018), (31201208, 2019)] ⟨CL_0001072,
   [isA .subclass CL_0001072 CL_0001082,
    developsFrom .subclass CL_0001072 CL_0001074],
   [pmPartP .subclass CL_0001072 PR_P10721,
@@ -2359,14 +2381,14 @@ def cell_CL_0001072 : Cell := ⟨CL_0001072,
   []⟩
 
 /-- CD34-negative, CD56-positive, CD117-positive innate lymphoid cell, human -/
-def cell_CL_0001073 : Cell := ⟨CL_0001073,
+def cell_CL_0001073 : Cell := Cell.cite [(30193847, 2018), (31201208, 2019)] ⟨CL_0001073,
   [isA .subclass CL_0001073 CL_0001072],
   [pmPartP .equivalence CL_0001073 PR_P10721,
    pmPartP .subclass CL_0001073 PR_P13591],
   []⟩
 
 /-- CD34-positive, CD56-positive, CD117-positive common innate lymphoid precursor, human -/
-def cell_CL_0001074 : Cell := ⟨CL_0001074,
+def cell_CL_0001074 : Cell := Cell.cite [(30193847, 2018)] ⟨CL_0001074,
   [isA .subclass CL_0001074 CL_0001082],
   [pmPartP .subclass CL_0001074 PR_P10721,
    pmPartP .subclass CL_0001074 PR_P13591,
@@ -2374,45 +2396,45 @@ def cell_CL_0001074 : Cell := ⟨CL_0001074,
   []⟩
 
 /-- KLRG1-positive innate lymphoid cell, human -/
-def cell_CL_0001075 : Cell := ⟨CL_0001075,
+def cell_CL_0001075 : Cell := Cell.cite [(31201208, 2019)] ⟨CL_0001075,
   [isA .subclass CL_0001075 CL_0001072],
   [pmPartP .subclass CL_0001075 PR_Q96E93],
   []⟩
 
 /-- NKp46-positive innate lymphoid cell, human -/
-def cell_CL_0001076 : Cell := ⟨CL_0001076,
+def cell_CL_0001076 : Cell := Cell.cite [(31201208, 2019), (31337734, 2019)] ⟨CL_0001076,
   [isA .subclass CL_0001076 CL_0001074],
   [pmPartP .subclass CL_0001076 PR_O76036],
   []⟩
 
 /-- ILC1, human -/
-def cell_CL_0001077 : Cell := ⟨CL_0001077,
+def cell_CL_0001077 : Cell := Cell.cite [(31500958, 2019)] ⟨CL_0001077,
   [isA .subclass CL_0001077 CL_0001068],
   [pmPartP .subclass CL_0001077 PR_P16871],
   []⟩
 
 /-- group 3 innate lymphoid cell, human -/
-def cell_CL_0001078 : Cell := ⟨CL_0001078,
+def cell_CL_0001078 : Cell := Cell.cite [(31500958, 2019)] ⟨CL_0001078,
   [isA .subclass CL_0001078 CL_0001071],
   [pmPartP .subclass CL_0001078 PR_P16871],
   []⟩
 
 /-- NKp44-positive group 3 innate lymphoid cell, human -/
-def cell_CL_0001079 : Cell := ⟨CL_0001079,
+def cell_CL_0001079 : Cell := Cell.cite [(24778151, 2014), (31500958, 2019)] ⟨CL_0001079,
   [isA .subclass CL_0001079 CL_0001078],
   [pmPartP .subclass CL_0001079 PR_O95944,
    pmPartP .equivalence CL_0001079 PR_P16871],
   []⟩
 
 /-- NKp44-negative group 3 innate lymphoid cell, human -/
-def cell_CL_0001080 : Cell := ⟨CL_0001080,
+def cell_CL_0001080 : Cell := Cell.cite [(24778151, 2014), (31500958, 2019)] ⟨CL_0001080,
   [isA .subclass CL_0001080 CL_0001078],
   [pmPartP .equivalence CL_0001080 PR_P16871,
    noPmPartP .subclass CL_0001080 PR_O95944],
   []⟩
 
 /-- group 2 innate lymphoid cell, human -/
-def cell_CL_0001081 : Cell := ⟨CL_0001081,
+def cell_CL_0001081 : Cell := Cell.cite [(24778151, 2014), (26844414, 2016)] ⟨CL_0001081,
   [isA .subclass CL_0001081 CL_0001069],
   [pmPartP .subclass CL_0001081 PR_P01589,
    pmPartP .subclass CL_0001081 PR_P16871,
@@ -2427,7 +2449,7 @@ def cell_CL_0001082 : Cell := ⟨CL_0001082,
   []⟩
 
 /-- effector memory CD4-positive, alpha-beta T cell, terminally differentiated -/
-def cell_CL_0001087 : Cell := ⟨CL_0001087,
+def cell_CL_0001087 : Cell := Cell.cite [(17465678, 2007), (26883338, 2016), (27997758, 2017), (29133794, 2017)] ⟨CL_0001087,
   [isA .subclass CL_0001087 CL_0000897,
    isA .subclass CL_0001087 CL_4030002,
    developsFrom .subclass CL_0001087 CL_0000905],
@@ -2451,13 +2473,13 @@ def cell_CL_0001201 : Cell := ⟨CL_0001201,
   [capableOfP .equivalence CL_0001201 GO_0019724]⟩
 
 /-- CD86-positive plasmablast -/
-def cell_CL_0001202 : Cell := ⟨CL_0001202,
+def cell_CL_0001202 : Cell := Cell.cite [(20398308, 2010)] ⟨CL_0001202,
   [isA .subclass CL_0001202 CL_0000980],
   [pmPartP .subclass CL_0001202 PR_000001412],
   []⟩
 
 /-- CD8-positive, alpha-beta memory T cell, CD45RO-positive -/
-def cell_CL_0001203 : Cell := ⟨CL_0001203,
+def cell_CL_0001203 : Cell := Cell.cite [(20146720, 2010), (21926977, 2011), (24258910, 2013)] ⟨CL_0001203,
   [isA .inferred CL_0001203 CL_0000909,
    developsFrom .subclass CL_0001203 CL_0000906],
   [pmPartP .subclass CL_0001203 PR_000001017,
@@ -2466,7 +2488,7 @@ def cell_CL_0001203 : Cell := ⟨CL_0001203,
   []⟩
 
 /-- CD4-positive, alpha-beta memory T cell, CD45RO-positive -/
-def cell_CL_0001204 : Cell := ⟨CL_0001204,
+def cell_CL_0001204 : Cell := Cell.cite [(21926977, 2011), (24258910, 2013)] ⟨CL_0001204,
   [isA .inferred CL_0001204 CL_0000897,
    developsFrom .subclass CL_0001204 CL_0000896],
   [pmPartP .subclass CL_0001204 PR_000001017,
@@ -2475,7 +2497,7 @@ def cell_CL_0001204 : Cell := ⟨CL_0001204,
   []⟩
 
 /-- CD2-positive, CD5-positive, CD44-positive alpha-beta intraepithelial T cell -/
-def cell_CL_0002037 : Cell := ⟨CL_0002037,
+def cell_CL_0002037 : Cell := Cell.cite [(16048545, 2005)] ⟨CL_0002037,
   [isA .inferred CL_0002037 CL_0000793],
   [pmPartP .subclass CL_0002037 PR_000001083,
    pmPartP .subclass CL_0002037 PR_000001307,
@@ -2483,7 +2505,7 @@ def cell_CL_0002037 : Cell := ⟨CL_0002037,
   []⟩
 
 /-- T follicular helper cell -/
-def cell_CL_0002038 : Cell := ⟨CL_0002038,
+def cell_CL_0002038 : Cell := Cell.cite [(19855402, 2009), (20107805, 2010), (22043829, 2011)] ⟨CL_0002038,
   [isA .inferred CL_0002038 CL_0000492,
    isA .subclass CL_0002038 CL_0000912,
    isA .subclass CL_0002038 CL_0020030],
@@ -2495,7 +2517,7 @@ def cell_CL_0002038 : Cell := ⟨CL_0002038,
    capableOfP .subclass CL_0002038 GO_0045830]⟩
 
 /-- immature NK T cell stage I, mouse -/
-def cell_CL_0002039 : Cell := ⟨CL_0002039,
+def cell_CL_0002039 : Cell := Cell.cite [(16087715, 2005), (17589542, 2007), (19423665, 2009), (26802287, 2016), (38440725, 2024)] ⟨CL_0002039,
   [isA .inferred CL_0002039 CL_0000914],
   [noPmPartP .subclass CL_0002039 PR_000001307,
    noPmPartP .subclass CL_0002039 PR_000001874,
@@ -2505,7 +2527,7 @@ def cell_CL_0002039 : Cell := ⟨CL_0002039,
   []⟩
 
 /-- immature NK T cell stage II, mouse -/
-def cell_CL_0002040 : Cell := ⟨CL_0002040,
+def cell_CL_0002040 : Cell := Cell.cite [(16087715, 2005), (17589542, 2007), (19423665, 2009), (26802287, 2016), (38440725, 2024)] ⟨CL_0002040,
   [isA .inferred CL_0002040 CL_0000914,
    developsFrom .subclass CL_0002040 CL_0002039],
   [noPmPartP .subclass CL_0002040 PR_000001307,
@@ -2514,7 +2536,7 @@ def cell_CL_0002040 : Cell := ⟨CL_0002040,
   []⟩
 
 /-- immature NK T cell stage III, mouse -/
-def cell_CL_0002041 : Cell := ⟨CL_0002041,
+def cell_CL_0002041 : Cell := Cell.cite [(16087715, 2005), (17589542, 2007), (19423665, 2009), (26802287, 2016), (38440725, 2024)] ⟨CL_0002041,
   [isA .inferred CL_0002041 CL_0000914,
    developsFrom .subclass CL_0002041 CL_0002040],
   [pmPartP .subclass CL_0002041 PR_000001307,
@@ -2524,7 +2546,7 @@ def cell_CL_0002041 : Cell := ⟨CL_0002041,
   []⟩
 
 /-- immature NK T cell stage IV, mouse -/
-def cell_CL_0002042 : Cell := ⟨CL_0002042,
+def cell_CL_0002042 : Cell := Cell.cite [(16087715, 2005), (17589542, 2007), (19423665, 2009), (26802287, 2016), (38440725, 2024)] ⟨CL_0002042,
   [isA .inferred CL_0002042 CL_0000914,
    developsFrom .subclass CL_0002042 CL_0002041],
   [pmPartP .subclass CL_0002042 PR_000001307,
@@ -2534,7 +2556,7 @@ def cell_CL_0002042 : Cell := ⟨CL_0002042,
   []⟩
 
 /-- fraction B precursor B cell -/
-def cell_CL_0002047 : Cell := ⟨CL_0002047,
+def cell_CL_0002047 : Cell := Cell.cite [(18432934, 2004), (37442242, 2023)] ⟨CL_0002047,
   [isA .inferred CL_0002047 CL_0002400,
    developsFrom .subclass CL_0002047 CL_0002045],
   [pmPartP .subclass CL_0002047 PR_000001014,
@@ -2543,7 +2565,7 @@ def cell_CL_0002047 : Cell := ⟨CL_0002047,
   []⟩
 
 /-- late pro-B cell -/
-def cell_CL_0002048 : Cell := ⟨CL_0002048,
+def cell_CL_0002048 : Cell := Cell.cite [(18432934, 2004)] ⟨CL_0002048,
   [isA .inferred CL_0002048 CL_0000817,
    developsFrom .subclass CL_0002048 CL_0002046],
   [pmPartP .subclass CL_0002048 PR_000001003,
@@ -2553,7 +2575,7 @@ def cell_CL_0002048 : Cell := ⟨CL_0002048,
   []⟩
 
 /-- fraction C precursor B cell -/
-def cell_CL_0002049 : Cell := ⟨CL_0002049,
+def cell_CL_0002049 : Cell := Cell.cite [(17582343, 2007), (37442242, 2023)] ⟨CL_0002049,
   [isA .inferred CL_0002049 CL_0002400,
    developsFrom .subclass CL_0002049 CL_0002047],
   [pmPartP .subclass CL_0002049 PR_000001014,
@@ -2564,7 +2586,7 @@ def cell_CL_0002049 : Cell := ⟨CL_0002049,
   []⟩
 
 /-- fraction C' precursor B cell -/
-def cell_CL_0002050 : Cell := ⟨CL_0002050,
+def cell_CL_0002050 : Cell := Cell.cite [(17582343, 2007), (37442242, 2023)] ⟨CL_0002050,
   [isA .inferred CL_0002050 CL_0000817,
    developsFrom .subclass CL_0002050 CL_0002049],
   [pmPartC .subclass CL_0002050 GO_0035369,
@@ -2576,7 +2598,7 @@ def cell_CL_0002050 : Cell := ⟨CL_0002050,
   []⟩
 
 /-- CD38-high pre-BCR positive cell -/
-def cell_CL_0002051 : Cell := ⟨CL_0002051,
+def cell_CL_0002051 : Cell := Cell.cite [(18432934, 2004)] ⟨CL_0002051,
   [isA .inferred CL_0002051 CL_0000952,
    developsFrom .subclass CL_0002051 CL_0002048],
   [pmPartP .subclass CL_0002051 PR_000001288,
@@ -2584,7 +2606,7 @@ def cell_CL_0002051 : Cell := ⟨CL_0002051,
   []⟩
 
 /-- fraction D precursor B cell -/
-def cell_CL_0002052 : Cell := ⟨CL_0002052,
+def cell_CL_0002052 : Cell := Cell.cite [(17582343, 2007), (18432934, 2004), (37442242, 2023)] ⟨CL_0002052,
   [isA .subclass CL_0002052 CL_0002400,
    developsFrom .subclass CL_0002052 CL_0002050],
   [pmPartP .equivalence CL_0002052 PR_000001002,
@@ -2598,7 +2620,7 @@ def cell_CL_0002052 : Cell := ⟨CL_0002052,
   []⟩
 
 /-- CD22-positive, CD38-low small pre-B cell -/
-def cell_CL_0002053 : Cell := ⟨CL_0002053,
+def cell_CL_0002053 : Cell := Cell.cite [(18432934, 2004)] ⟨CL_0002053,
   [isA .inferred CL_0002053 CL_0000954,
    developsFrom .subclass CL_0002053 CL_0002051],
   [pmPartP .subclass CL_0002053 PR_000001288,
@@ -2606,7 +2628,7 @@ def cell_CL_0002053 : Cell := ⟨CL_0002053,
   []⟩
 
 /-- fraction E immature B cell -/
-def cell_CL_0002054 : Cell := ⟨CL_0002054,
+def cell_CL_0002054 : Cell := Cell.cite [(17582343, 2007), (18432934, 2004), (37442242, 2023)] ⟨CL_0002054,
   [isA .inferred CL_0002054 CL_0000816,
    developsFrom .subclass CL_0002054 CL_0002052],
   [pmPartP .equivalence CL_0002054 PR_000001002,
@@ -2618,7 +2640,7 @@ def cell_CL_0002054 : Cell := ⟨CL_0002054,
   []⟩
 
 /-- CD38-negative immature B cell -/
-def cell_CL_0002055 : Cell := ⟨CL_0002055,
+def cell_CL_0002055 : Cell := Cell.cite [(18432934, 2004)] ⟨CL_0002055,
   [isA .inferred CL_0002055 CL_0000816,
    developsFrom .subclass CL_0002055 CL_0002053],
   [noPmPartP .subclass CL_0002055 PR_000001408,
@@ -2628,7 +2650,7 @@ def cell_CL_0002055 : Cell := ⟨CL_0002055,
   []⟩
 
 /-- fraction F mature B cell -/
-def cell_CL_0002056 : Cell := ⟨CL_0002056,
+def cell_CL_0002056 : Cell := Cell.cite [(17582343, 2007), (37442242, 2023)] ⟨CL_0002056,
   [isA .subclass CL_0002056 CL_0000822,
    developsFrom .subclass CL_0002056 CL_0002054],
   [pmPartC .subclass CL_0002056 GO_0071738,
@@ -2642,7 +2664,7 @@ def cell_CL_0002056 : Cell := ⟨CL_0002056,
   []⟩
 
 /-- CD14-positive, CD16-negative classical monocyte -/
-def cell_CL_0002057 : Cell := ⟨CL_0002057,
+def cell_CL_0002057 : Cell := Cell.cite [(15615263, 2004), (1706877, 1990), (19689341, 2009), (22343568, 2012)] ⟨CL_0002057,
   [isA .inferred CL_0002057 CL_0000860,
    isA .subclass CL_0002057 CL_0001054],
   [pmPartP .subclass CL_0002057 PR_000001465,
@@ -2652,7 +2674,7 @@ def cell_CL_0002057 : Cell := ⟨CL_0002057,
   []⟩
 
 /-- Gr1-low non-classical monocyte -/
-def cell_CL_0002058 : Cell := ⟨CL_0002058,
+def cell_CL_0002058 : Cell := Cell.cite [(8890901, 1996)] ⟨CL_0002058,
   [isA .inferred CL_0002058 CL_0000875,
    isA .subclass CL_0002058 CL_0002398,
    developsFrom .subclass CL_0002058 CL_0002398],
@@ -2666,19 +2688,19 @@ def cell_CL_0002058 : Cell := ⟨CL_0002058,
   []⟩
 
 /-- CD8-alpha-positive thymic conventional dendritic cell -/
-def cell_CL_0002059 : Cell := ⟨CL_0002059,
+def cell_CL_0002059 : Cell := Cell.cite [(19273629, 2009)] ⟨CL_0002059,
   [isA .inferred CL_0002059 CL_0000941],
   [pmPartP .subclass CL_0002059 PR_000001084],
   []⟩
 
 /-- melanophage -/
-def cell_CL_0002060 : Cell := ⟨CL_0002060,
+def cell_CL_0002060 : Cell := Cell.cite [(20479296, 2010), (2943821, 1986)] ⟨CL_0002060,
   [isA .inferred CL_0002060 CL_0000864],
   [],
   []⟩
 
 /-- T-helper 9 cell -/
-def cell_CL_0002061 : Cell := ⟨CL_0002061,
+def cell_CL_0002061 : Cell := Cell.cite [(18931678, 2008), (19604299, 2009), (20154671, 2010)] ⟨CL_0002061,
   [isA .inferred CL_0002061 CL_0000492],
   [pmPartP .subclass CL_0002061 PR_000008982],
   [capableOfP .subclass CL_0002061 GO_0002215,
@@ -2691,7 +2713,7 @@ def cell_CL_0002087 : Cell := ⟨CL_0002087,
   []⟩
 
 /-- group 2 innate lymphoid cell, mouse -/
-def cell_CL_0002089 : Cell := ⟨CL_0002089,
+def cell_CL_0002089 : Cell := Cell.cite [(20200518, 2010)] ⟨CL_0002089,
   [isA .subclass CL_0002089 CL_0001069],
   [pmPartP .subclass CL_0002089 PR_000001860,
    pmPartP .subclass CL_0002089 PR_000001869,
@@ -2712,50 +2734,50 @@ def cell_CL_0002089 : Cell := ⟨CL_0002089,
    capableOfP .subclass CL_0002089 GO_0032616]⟩
 
 /-- CD38-positive naive B cell -/
-def cell_CL_0002101 : Cell := ⟨CL_0002101,
+def cell_CL_0002101 : Cell := Cell.cite [(20123131, 2011)] ⟨CL_0002101,
   [isA .inferred CL_0002101 CL_0000788],
   [pmPartP .subclass CL_0002101 PR_000001408],
   []⟩
 
 /-- CD38-negative naive B cell -/
-def cell_CL_0002102 : Cell := ⟨CL_0002102,
+def cell_CL_0002102 : Cell := Cell.cite [(20123131, 2011)] ⟨CL_0002102,
   [isA .inferred CL_0002102 CL_0000788],
   [noPmPartP .subclass CL_0002102 PR_000001408],
   []⟩
 
 /-- IgG-positive double negative memory B cell -/
-def cell_CL_0002103 : Cell := ⟨CL_0002103,
+def cell_CL_0002103 : Cell := Cell.cite [(20123131, 2011)] ⟨CL_0002103,
   [isA .inferred CL_0002103 CL_0000981],
   [pmPartC .subclass CL_0002103 GO_0071735],
   []⟩
 
 /-- IgG-negative double negative memory B cell -/
-def cell_CL_0002104 : Cell := ⟨CL_0002104,
+def cell_CL_0002104 : Cell := Cell.cite [(20123131, 2011)] ⟨CL_0002104,
   [isA .inferred CL_0002104 CL_0000981],
   [noPmPartC .subclass CL_0002104 GO_0071735],
   []⟩
 
 /-- CD38-positive IgG memory B cell -/
-def cell_CL_0002105 : Cell := ⟨CL_0002105,
+def cell_CL_0002105 : Cell := Cell.cite [(20123131, 2011)] ⟨CL_0002105,
   [isA .inferred CL_0002105 CL_0000979],
   [pmPartP .subclass CL_0002105 PR_000001408],
   []⟩
 
 /-- IgD-positive CD38-positive IgG memory B cell -/
-def cell_CL_0002106 : Cell := ⟨CL_0002106,
+def cell_CL_0002106 : Cell := Cell.cite [(20123131, 2011)] ⟨CL_0002106,
   [isA .inferred CL_0002106 CL_0002105],
   [pmPartC .subclass CL_0002106 GO_0071738],
   []⟩
 
 /-- IgD-negative CD38-positive IgG memory B cell -/
-def cell_CL_0002107 : Cell := ⟨CL_0002107,
+def cell_CL_0002107 : Cell := Cell.cite [(20123131, 2011)] ⟨CL_0002107,
   [isA .inferred CL_0002107 CL_0002105,
    isA .subclass CL_0002107 CL_4052108],
   [noPmPartC .equivalence CL_0002107 GO_0071738],
   []⟩
 
 /-- CD38-negative IgG memory B cell -/
-def cell_CL_0002108 : Cell := ⟨CL_0002108,
+def cell_CL_0002108 : Cell := Cell.cite [(20123131, 2011)] ⟨CL_0002108,
   [isA .inferred CL_0002108 CL_0000979,
    isA .subclass CL_0002108 CL_4052108],
   [noPmPartC .equivalence CL_0002108 GO_0071738,
@@ -2763,111 +2785,111 @@ def cell_CL_0002108 : Cell := ⟨CL_0002108,
   []⟩
 
 /-- B220-positive CD38-positive naive B cell -/
-def cell_CL_0002109 : Cell := ⟨CL_0002109,
+def cell_CL_0002109 : Cell := Cell.cite [(20123131, 2011)] ⟨CL_0002109,
   [isA .inferred CL_0002109 CL_0002101],
   [pmPartP .subclass CL_0002109 PR_000001014],
   []⟩
 
 /-- B220-low CD38-positive naive B cell -/
-def cell_CL_0002110 : Cell := ⟨CL_0002110,
+def cell_CL_0002110 : Cell := Cell.cite [(20123131, 2011)] ⟨CL_0002110,
   [isA .subclass CL_0002110 CL_0002109],
   [pmLowP .subclass CL_0002110 PR_000001014],
   []⟩
 
 /-- CD38-negative unswitched memory B cell -/
-def cell_CL_0002111 : Cell := ⟨CL_0002111,
+def cell_CL_0002111 : Cell := Cell.cite [(20123131, 2011)] ⟨CL_0002111,
   [isA .inferred CL_0002111 CL_0000970],
   [noPmPartP .subclass CL_0002111 PR_000001408],
   []⟩
 
 /-- B220-positive CD38-negative unswitched memory B cell -/
-def cell_CL_0002112 : Cell := ⟨CL_0002112,
+def cell_CL_0002112 : Cell := Cell.cite [(20123131, 2011)] ⟨CL_0002112,
   [isA .inferred CL_0002112 CL_0002111],
   [pmPartP .subclass CL_0002112 PR_000001014],
   []⟩
 
 /-- B220-low CD38-negative unswitched memory B cell -/
-def cell_CL_0002113 : Cell := ⟨CL_0002113,
+def cell_CL_0002113 : Cell := Cell.cite [(20123131, 2011)] ⟨CL_0002113,
   [isA .subclass CL_0002113 CL_0002112],
   [pmLowP .subclass CL_0002113 PR_000001014],
   []⟩
 
 /-- CD38-positive unswitched memory B cell -/
-def cell_CL_0002114 : Cell := ⟨CL_0002114,
+def cell_CL_0002114 : Cell := Cell.cite [(20123131, 2011)] ⟨CL_0002114,
   [isA .inferred CL_0002114 CL_0000970],
   [pmPartP .subclass CL_0002114 PR_000001408],
   []⟩
 
 /-- B220-positive CD38-positive unswitched memory B cell -/
-def cell_CL_0002115 : Cell := ⟨CL_0002115,
+def cell_CL_0002115 : Cell := Cell.cite [(20123131, 2011)] ⟨CL_0002115,
   [isA .inferred CL_0002115 CL_0002114],
   [pmPartP .subclass CL_0002115 PR_000001014],
   []⟩
 
 /-- B220-low CD38-positive unswitched memory B cell -/
-def cell_CL_0002116 : Cell := ⟨CL_0002116,
+def cell_CL_0002116 : Cell := Cell.cite [(20123131, 2011)] ⟨CL_0002116,
   [isA .subclass CL_0002116 CL_0002115],
   [pmLowP .subclass CL_0002116 PR_000001014],
   []⟩
 
 /-- IgG-negative class switched memory B cell -/
-def cell_CL_0002117 : Cell := ⟨CL_0002117,
+def cell_CL_0002117 : Cell := Cell.cite [(20123131, 2011)] ⟨CL_0002117,
   [isA .subclass CL_0002117 CL_4052108],
   [noPmPartC .subclass CL_0002117 GO_0071735],
   []⟩
 
 /-- CD38-negative IgG-negative class switched memory B cell -/
-def cell_CL_0002118 : Cell := ⟨CL_0002118,
+def cell_CL_0002118 : Cell := Cell.cite [(20123131, 2011)] ⟨CL_0002118,
   [isA .inferred CL_0002118 CL_0002117],
   [noPmPartP .subclass CL_0002118 PR_000001408],
   []⟩
 
 /-- CD38-positive IgG-negative class switched memory B cell -/
-def cell_CL_0002119 : Cell := ⟨CL_0002119,
+def cell_CL_0002119 : Cell := Cell.cite [(20123131, 2011)] ⟨CL_0002119,
   [isA .inferred CL_0002119 CL_0002117],
   [pmPartP .subclass CL_0002119 PR_000001408],
   []⟩
 
 /-- CD24-positive CD38-negative IgG-negative class switched memory B cell -/
-def cell_CL_0002120 : Cell := ⟨CL_0002120,
+def cell_CL_0002120 : Cell := Cell.cite [(20123131, 2011)] ⟨CL_0002120,
   [isA .inferred CL_0002120 CL_0002118],
   [pmPartP .subclass CL_0002120 PR_000001932],
   []⟩
 
 /-- CD24-negative CD38-negative IgG-negative class switched memory B cell -/
-def cell_CL_0002121 : Cell := ⟨CL_0002121,
+def cell_CL_0002121 : Cell := Cell.cite [(20123131, 2011)] ⟨CL_0002121,
   [isA .inferred CL_0002121 CL_0002118],
   [noPmPartP .subclass CL_0002121 PR_000001932],
   []⟩
 
 /-- B220-positive CD38-positive IgG-negative class switched memory B cell -/
-def cell_CL_0002122 : Cell := ⟨CL_0002122,
+def cell_CL_0002122 : Cell := Cell.cite [(20123131, 2011)] ⟨CL_0002122,
   [isA .inferred CL_0002122 CL_0002119],
   [pmPartP .subclass CL_0002122 PR_000001014],
   []⟩
 
 /-- B220-low CD38-positive IgG-negative class switched memory B cell -/
-def cell_CL_0002123 : Cell := ⟨CL_0002123,
+def cell_CL_0002123 : Cell := Cell.cite [(20123131, 2011)] ⟨CL_0002123,
   [isA .subclass CL_0002123 CL_0002122],
   [pmLowP .subclass CL_0002123 PR_000001014],
   []⟩
 
 /-- CD27-positive gamma-delta T cell -/
-def cell_CL_0002124 : Cell := ⟨CL_0002124,
+def cell_CL_0002124 : Cell := Cell.cite [(19270712, 2009)] ⟨CL_0002124,
   [isA .inferred CL_0002124 CL_0000800,
    developsFrom .subclass CL_0002124 CL_0002126],
   [pmPartP .subclass CL_0002124 PR_000001963],
   [capableOfP .subclass CL_0002124 GO_0032609]⟩
 
 /-- CD27-negative gamma-delta T cell -/
-def cell_CL_0002125 : Cell := ⟨CL_0002125,
+def cell_CL_0002125 : Cell := Cell.cite [(19270712, 2009)] ⟨CL_0002125,
   [isA .inferred CL_0002125 CL_0000800,
    developsFrom .subclass CL_0002125 CL_0002126],
   [noPmPartP .subclass CL_0002125 PR_000001963],
   [capableOfP .subclass CL_0002125 GO_0032620]⟩
 
 /-- CD25-positive, CD27-positive immature gamma-delta T cell -/
-def cell_CL_0002126 : Cell := ⟨CL_0002126,
+def cell_CL_0002126 : Cell := Cell.cite [(19270712, 2009)] ⟨CL_0002126,
   [isA .inferred CL_0002126 CL_0000799,
    isA .subclass CL_0002126 CL_0000893],
   [pmPartP .subclass CL_0002126 PR_000001380,
@@ -2881,13 +2903,13 @@ def cell_CL_0002126 : Cell := ⟨CL_0002126,
   []⟩
 
 /-- innate effector T cell -/
-def cell_CL_0002127 : Cell := ⟨CL_0002127,
+def cell_CL_0002127 : Cell := Cell.cite [(20581831, 2010)] ⟨CL_0002127,
   [isA .inferred CL_0002127 CL_0000911],
   [],
   [capableOfP .subclass CL_0002127 GO_0045087]⟩
 
 /-- Tc17 cell -/
-def cell_CL_0002128 : Cell := ⟨CL_0002128,
+def cell_CL_0002128 : Cell := Cell.cite [(19201830, 2009), (22343568, 2012)] ⟨CL_0002128,
   [isA .inferred CL_0002128 CL_0000908],
   [pmPartP .subclass CL_0002128 PR_000001202,
    noPmPartP .subclass CL_0002128 PR_000001015,
@@ -2895,7 +2917,7 @@ def cell_CL_0002128 : Cell := ⟨CL_0002128,
   [capableOfP .subclass CL_0002128 GO_0032620]⟩
 
 /-- epithelioid macrophage -/
-def cell_CL_0002150 : Cell := ⟨CL_0002150,
+def cell_CL_0002150 : Cell := Cell.cite [(12673090, 2003)] ⟨CL_0002150,
   [isA .subclass CL_0002150 CL_0000235,
    developsFrom .subclass CL_0002150 CL_0000861],
   [],
@@ -2914,7 +2936,7 @@ def cell_CL_0002247 : Cell := ⟨CL_0002247,
   []⟩
 
 /-- CD56-positive, CD161-positive immature natural killer cell, human -/
-def cell_CL_0002338 : Cell := ⟨CL_0002338,
+def cell_CL_0002338 : Cell := Cell.cite [(12457618, 2002)] ⟨CL_0002338,
   [isA .subclass CL_0002338 CL_0000823,
    developsFrom .subclass CL_0002338 CL_0002344],
   [pmPartP .subclass CL_0002338 PR_000001024,
@@ -2925,7 +2947,7 @@ def cell_CL_0002338 : Cell := ⟨CL_0002338,
   []⟩
 
 /-- decidual natural killer cell, human -/
-def cell_CL_0002343 : Cell := ⟨CL_0002343,
+def cell_CL_0002343 : Cell := Cell.cite [(14568979, 2003), (19800965, 2010)] ⟨CL_0002343,
   [isA .subclass CL_0002343 CL_0000349,
    isA .subclass CL_0002343 CL_0000824,
    isA .subclass CL_0002343 CL_4052028],
@@ -2935,7 +2957,7 @@ def cell_CL_0002343 : Cell := ⟨CL_0002343,
   []⟩
 
 /-- CD56-negative, CD161-positive immature natural killer cell, human -/
-def cell_CL_0002344 : Cell := ⟨CL_0002344,
+def cell_CL_0002344 : Cell := Cell.cite [(12457618, 2002)] ⟨CL_0002344,
   [isA .subclass CL_0002344 CL_0000823],
   [pmPartP .subclass CL_0002344 PR_000001381,
    pmPartP .subclass CL_0002344 PR_000001874,
@@ -2945,7 +2967,7 @@ def cell_CL_0002344 : Cell := ⟨CL_0002344,
   []⟩
 
 /-- CD27-low, CD11b-low immature natural killer cell, mouse -/
-def cell_CL_0002345 : Cell := ⟨CL_0002345,
+def cell_CL_0002345 : Cell := Cell.cite [(19949422, 2010)] ⟨CL_0002345,
   [isA .subclass CL_0002345 CL_0000823,
    developsFrom .subclass CL_0002345 CL_0002346],
   [pmPartP .subclass CL_0002345 PR_000001008,
@@ -2956,14 +2978,14 @@ def cell_CL_0002345 : Cell := ⟨CL_0002345,
   []⟩
 
 /-- Dx5-negative, NK1.1-positive immature natural killer cell, mouse -/
-def cell_CL_0002346 : Cell := ⟨CL_0002346,
+def cell_CL_0002346 : Cell := Cell.cite [(12766763, 2003)] ⟨CL_0002346,
   [isA .subclass CL_0002346 CL_0000823],
   [pmPartP .subclass CL_0002346 PR_000002977,
    noPmPartP .subclass CL_0002346 PR_000001008],
   []⟩
 
 /-- CD27-high, CD11b-high natural killer cell, mouse -/
-def cell_CL_0002347 : Cell := ⟨CL_0002347,
+def cell_CL_0002347 : Cell := Cell.cite [(19949422, 2010)] ⟨CL_0002347,
   [isA .subclass CL_0002347 CL_0000824,
    developsFrom .subclass CL_0002347 CL_0002349],
   [pmHighP .subclass CL_0002347 PR_000001012,
@@ -2971,7 +2993,7 @@ def cell_CL_0002347 : Cell := ⟨CL_0002347,
   [capableOfP .equivalence CL_0002347 GO_0032609]⟩
 
 /-- CD27-low, CD11b-high natural killer cell, mouse -/
-def cell_CL_0002348 : Cell := ⟨CL_0002348,
+def cell_CL_0002348 : Cell := Cell.cite [(1994922, 1991)] ⟨CL_0002348,
   [isA .subclass CL_0002348 CL_0000824,
    developsFrom .subclass CL_0002348 CL_0002347],
   [pmHighP .subclass CL_0002348 PR_000001012,
@@ -2979,7 +3001,7 @@ def cell_CL_0002348 : Cell := ⟨CL_0002348,
   []⟩
 
 /-- CD27-high, CD11b-low natural killer cell, mouse -/
-def cell_CL_0002349 : Cell := ⟨CL_0002349,
+def cell_CL_0002349 : Cell := Cell.cite [(1994922, 1991)] ⟨CL_0002349,
   [isA .subclass CL_0002349 CL_0000824,
    developsFrom .subclass CL_0002349 CL_0002345],
   [pmHighP .subclass CL_0002349 PR_000001963,
@@ -2993,7 +3015,7 @@ def cell_CL_0002378 : Cell := ⟨CL_0002378,
   []⟩
 
 /-- intermediate monocyte -/
-def cell_CL_0002393 : Cell := ⟨CL_0002393,
+def cell_CL_0002393 : Cell := Cell.cite [(20628149, 2010), (20870168, 2010)] ⟨CL_0002393,
   [isA .subclass CL_0002393 CL_0000576,
    developsFrom .subclass CL_0002393 CL_0000860],
   [noPmPartP .subclass CL_0002393 PR_000001002,
@@ -3003,7 +3025,7 @@ def cell_CL_0002393 : Cell := ⟨CL_0002393,
   []⟩
 
 /-- CD141-positive myeloid dendritic cell -/
-def cell_CL_0002394 : Cell := ⟨CL_0002394,
+def cell_CL_0002394 : Cell := Cell.cite [(17332250, 2007), (20628149, 2010)] ⟨CL_0002394,
   [isA .inferred CL_0002394 CL_0000782],
   [pmPartP .subclass CL_0002394 PR_000002105],
   [capableOfP .subclass CL_0002394 GO_0002827,
@@ -3011,7 +3033,7 @@ def cell_CL_0002394 : Cell := ⟨CL_0002394,
    capableOfP .subclass CL_0002394 GO_0042590]⟩
 
 /-- Gr1-high classical monocyte -/
-def cell_CL_0002395 : Cell := ⟨CL_0002395,
+def cell_CL_0002395 : Cell := Cell.cite [(20628149, 2010), (27098205, 2016), (8890901, 1996)] ⟨CL_0002395,
   [isA .inferred CL_0002395 CL_0000860,
    isA .subclass CL_0002395 CL_0001022],
   [pmPartP .equivalence CL_0002395 PR_000001012,
@@ -3023,7 +3045,7 @@ def cell_CL_0002395 : Cell := ⟨CL_0002395,
   []⟩
 
 /-- CD14-low, CD16-positive monocyte -/
-def cell_CL_0002396 : Cell := ⟨CL_0002396,
+def cell_CL_0002396 : Cell := Cell.cite [(20870168, 2010)] ⟨CL_0002396,
   [isA .inferred CL_0002396 CL_0000875,
    isA .subclass CL_0002396 CL_0001054,
    developsFrom .subclass CL_0002396 CL_0002397],
@@ -3032,14 +3054,14 @@ def cell_CL_0002396 : Cell := ⟨CL_0002396,
   []⟩
 
 /-- CD14-positive, CD16-positive monocyte -/
-def cell_CL_0002397 : Cell := ⟨CL_0002397,
+def cell_CL_0002397 : Cell := Cell.cite [(20628149, 2010), (21937707, 2011), (22343568, 2012)] ⟨CL_0002397,
   [isA .subclass CL_0002397 CL_0001054],
   [pmPartP .subclass CL_0002397 PR_000001483,
    noPmPartP .subclass CL_0002397 PR_000001199],
   []⟩
 
 /-- Gr1-positive, CD43-positive monocyte -/
-def cell_CL_0002398 : Cell := ⟨CL_0002398,
+def cell_CL_0002398 : Cell := Cell.cite [(20628149, 2010), (27098205, 2016)] ⟨CL_0002398,
   [isA .subclass CL_0002398 CL_0001022,
    isA .subclass CL_0002398 CL_0002393,
    developsFrom .subclass CL_0002398 CL_0002395],
@@ -3050,13 +3072,13 @@ def cell_CL_0002398 : Cell := ⟨CL_0002398,
   []⟩
 
 /-- CD1c-positive myeloid dendritic cell -/
-def cell_CL_0002399 : Cell := ⟨CL_0002399,
+def cell_CL_0002399 : Cell := Cell.cite [(20204387, 2010), (20628149, 2010)] ⟨CL_0002399,
   [isA .inferred CL_0002399 CL_0000782],
   [pmPartP .subclass CL_0002399 PR_000002027],
   [capableOfP .subclass CL_0002399 GO_0032637]⟩
 
 /-- fraction B/C precursor B cell -/
-def cell_CL_0002400 : Cell := ⟨CL_0002400,
+def cell_CL_0002400 : Cell := Cell.cite [(37442242, 2023)] ⟨CL_0002400,
   [isA .inferred CL_0002400 CL_0000817],
   [pmPartP .equivalence CL_0002400 PR_000001002,
    pmPartP .subclass CL_0002400 PR_000001879,
@@ -3099,7 +3121,7 @@ def cell_CL_0002404 : Cell := ⟨CL_0002404,
   []⟩
 
 /-- gamma-delta thymocyte -/
-def cell_CL_0002405 : Cell := ⟨CL_0002405,
+def cell_CL_0002405 : Cell := Cell.cite [(20725107, 2010)] ⟨CL_0002405,
   [isA .subclass CL_0002405 CL_0000798,
    isA .subclass CL_0002405 CL_0002489],
   [pmPartC .equivalence CL_0002405 GO_0042106,
@@ -3134,13 +3156,13 @@ def cell_CL_0002409 : Cell := ⟨CL_0002409,
   []⟩
 
 /-- Vgamma1.1-positive, Vdelta6.3-negative thymocyte -/
-def cell_CL_0002411 : Cell := ⟨CL_0002411,
+def cell_CL_0002411 : Cell := Cell.cite [(32979762, 2020), (35757696, 2022)] ⟨CL_0002411,
   [isA .subclass CL_0002411 CL_0002405],
   [],
   []⟩
 
 /-- Vgamma1.1-positive, Vdelta6.3-positive thymocyte -/
-def cell_CL_0002412 : Cell := ⟨CL_0002412,
+def cell_CL_0002412 : Cell := Cell.cite [(32979762, 2020), (35757696, 2022)] ⟨CL_0002412,
   [isA .subclass CL_0002412 CL_0002405],
   [],
   []⟩
@@ -3182,13 +3204,13 @@ def cell_CL_0002420 : Cell := ⟨CL_0002420,
   []⟩
 
 /-- DN2a thymocyte -/
-def cell_CL_0002423 : Cell := ⟨CL_0002423,
+def cell_CL_0002423 : Cell := Cell.cite [(20595614, 2010)] ⟨CL_0002423,
   [isA .inferred CL_0002423 CL_0000806],
   [pmHighP .subclass CL_0002423 PR_000002065],
   []⟩
 
 /-- DN2b thymocyte -/
-def cell_CL_0002424 : Cell := ⟨CL_0002424,
+def cell_CL_0002424 : Cell := Cell.cite [(20595614, 2010)] ⟨CL_0002424,
   [isA .inferred CL_0002424 CL_0000806,
    developsFrom .subclass CL_0002424 CL_0002423],
   [pmLowP .subclass CL_0002424 PR_000002065],
@@ -3408,7 +3430,7 @@ def cell_CL_0002459 : Cell := ⟨CL_0002459,
   []⟩
 
 /-- CD8-alpha-negative thymic conventional dendritic cell -/
-def cell_CL_0002460 : Cell := ⟨CL_0002460,
+def cell_CL_0002460 : Cell := Cell.cite [(19273629, 2009)] ⟨CL_0002460,
   [isA .inferred CL_0002460 CL_0000941],
   [noPmPartP .subclass CL_0002460 PR_000001084],
   []⟩
@@ -3558,7 +3580,7 @@ def cell_CL_0002489 : Cell := ⟨CL_0002489,
   []⟩
 
 /-- intraepithelial lymphocyte -/
-def cell_CL_0002496 : Cell := ⟨CL_0002496,
+def cell_CL_0002496 : Cell := Cell.cite [(29674648, 2018)] ⟨CL_0002496,
   [isA .inferred CL_0002496 CL_0002419],
   [],
   [capableOfP .subclass CL_0002496 GO_0002385]⟩
@@ -3645,7 +3667,7 @@ def cell_CL_0002514 : Cell := ⟨CL_0002514,
   []⟩
 
 /-- CD14-positive dermal dendritic cell -/
-def cell_CL_0002526 : Cell := ⟨CL_0002526,
+def cell_CL_0002526 : Cell := Cell.cite [(19236899, 2009), (20309010, 2010)] ⟨CL_0002526,
   [isA .inferred CL_0002526 CL_0001006],
   [pmPartP .subclass CL_0002526 PR_000001889,
    noPmPartP .subclass CL_0002526 PR_000002025],
@@ -3672,7 +3694,7 @@ def cell_CL_0002528 : Cell := ⟨CL_0002528,
   []⟩
 
 /-- CD1a-positive dermal dendritic cell -/
-def cell_CL_0002529 : Cell := ⟨CL_0002529,
+def cell_CL_0002529 : Cell := Cell.cite [(20309010, 2010)] ⟨CL_0002529,
   [isA .inferred CL_0002529 CL_0001006],
   [pmPartP .subclass CL_0002529 PR_000002025],
   []⟩
@@ -3698,7 +3720,7 @@ def cell_CL_0002531 : Cell := ⟨CL_0002531,
   []⟩
 
 /-- CD16-positive myeloid dendritic cell -/
-def cell_CL_0002532 : Cell := ⟨CL_0002532,
+def cell_CL_0002532 : Cell := Cell.cite [(17332250, 2007)] ⟨CL_0002532,
   [isA .inferred CL_0002532 CL_0000782],
   [pmPartP .subclass CL_0002532 PR_000001483],
   [capableOfP .subclass CL_0002532 GO_0032640]⟩
@@ -3724,13 +3746,13 @@ def cell_CL_0002534 : Cell := ⟨CL_0002534,
   []⟩
 
 /-- immature microglial cell -/
-def cell_CL_0002628 : Cell := ⟨CL_0002628,
+def cell_CL_0002628 : Cell := Cell.cite [(18396103, 2008), (19461673, 2009)] ⟨CL_0002628,
   [isA .subclass CL_0002628 CL_0000129],
   [],
   []⟩
 
 /-- mature microglial cell -/
-def cell_CL_0002629 : Cell := ⟨CL_0002629,
+def cell_CL_0002629 : Cell := Cell.cite [(11517395, 2001), (14612429, 2004), (15246020, 2004), (16177057, 2005), (18396103, 2008), (20021364, 2009)] ⟨CL_0002629,
   [isA .inferred CL_0002629 CL_0000129],
   [],
   [capableOfP .subclass CL_0002629 GO_0001816,
@@ -3747,14 +3769,14 @@ def cell_CL_0002677 : Cell := ⟨CL_0002677,
   []⟩
 
 /-- memory regulatory T cell -/
-def cell_CL_0002678 : Cell := ⟨CL_0002678,
+def cell_CL_0002678 : Cell := Cell.cite [(21739668, 2011)] ⟨CL_0002678,
   [isA .subclass CL_0002678 CL_0000792,
    isA .subclass CL_0002678 CL_0000897],
   [],
   []⟩
 
 /-- natural helper lymphocyte -/
-def cell_CL_0002679 : Cell := ⟨CL_0002679,
+def cell_CL_0002679 : Cell := Cell.cite [(20023630, 2010)] ⟨CL_0002679,
   [isA .inferred CL_0002679 CL_0000542],
   [pmPartP .subclass CL_0002679 PR_000002065,
    pmPartP .subclass CL_0002679 PR_000002979,
@@ -3781,13 +3803,13 @@ def cell_CL_0009008 : Cell := ⟨CL_0009008,
   []⟩
 
 /-- Peyer's patch lymphocyte -/
-def cell_CL_0009014 : Cell := ⟨CL_0009014,
+def cell_CL_0009014 : Cell := Cell.cite [(23525039, 2013), (9252325, 1997)] ⟨CL_0009014,
   [isA .subclass CL_0009014 CL_0000542],
   [],
   []⟩
 
 /-- Peyer's patch follicular dendritic cell -/
-def cell_CL_0009015 : Cell := ⟨CL_0009015,
+def cell_CL_0009015 : Cell := Cell.cite [(24437401, 2014)] ⟨CL_0009015,
   [isA .subclass CL_0009015 CL_0000442],
   [],
   []⟩
@@ -3836,7 +3858,7 @@ def cell_CL_0009036 : Cell := ⟨CL_0009036,
   []⟩
 
 /-- lymph node mantle zone B cell -/
-def cell_CL_0009037 : Cell := ⟨CL_0009037,
+def cell_CL_0009037 : Cell := Cell.cite [(8011279, 1994)] ⟨CL_0009037,
   [isA .subclass CL_0009037 CL_0000236],
   [],
   []⟩
@@ -3848,7 +3870,7 @@ def cell_CL_0009038 : Cell := ⟨CL_0009038,
   []⟩
 
 /-- lymphocyte of small intestine lamina propria -/
-def cell_CL_0009044 : Cell := ⟨CL_0009044,
+def cell_CL_0009044 : Cell := Cell.cite [(26551552, 2016)] ⟨CL_0009044,
   [isA .subclass CL_0009044 CL_0000542],
   [],
   []⟩
@@ -3902,7 +3924,7 @@ def cell_CL_0009060 : Cell := ⟨CL_0009060,
   []⟩
 
 /-- germinal center T cell -/
-def cell_CL_0009062 : Cell := ⟨CL_0009062,
+def cell_CL_0009062 : Cell := Cell.cite [(21739669, 2011)] ⟨CL_0009062,
   [isA .subclass CL_0009062 CL_0002038],
   [],
   []⟩
@@ -3914,55 +3936,55 @@ def cell_CL_0009064 : Cell := ⟨CL_0009064,
   []⟩
 
 /-- CD8aa(I) thymocyte -/
-def cell_CL_0009068 : Cell := ⟨CL_0009068,
+def cell_CL_0009068 : Cell := Cell.cite [(32079746, 2020)] ⟨CL_0009068,
   [isA .subclass CL_0009068 CL_0000893],
   [],
   []⟩
 
 /-- CD8aa(II) thymocyte -/
-def cell_CL_0009069 : Cell := ⟨CL_0009069,
+def cell_CL_0009069 : Cell := Cell.cite [(32079746, 2020)] ⟨CL_0009069,
   [isA .subclass CL_0009069 CL_0000893],
   [],
   []⟩
 
 /-- specified double negative thymocyte (Homo sapiens) -/
-def cell_CL_0009081 : Cell := ⟨CL_0009081,
+def cell_CL_0009081 : Cell := Cell.cite [(32304633, 2020)] ⟨CL_0009081,
   [isA .subclass CL_0009081 CL_0002489],
   [],
   []⟩
 
 /-- committed double negative thymocyte (Homo sapiens) -/
-def cell_CL_0009082 : Cell := ⟨CL_0009082,
+def cell_CL_0009082 : Cell := Cell.cite [(32304633, 2020)] ⟨CL_0009082,
   [isA .subclass CL_0009082 CL_0002489],
   [],
   []⟩
 
 /-- rearranging double negative thymocyte (Homo sapiens) -/
-def cell_CL_0009083 : Cell := ⟨CL_0009083,
+def cell_CL_0009083 : Cell := Cell.cite [(32304633, 2020)] ⟨CL_0009083,
   [isA .subclass CL_0009083 CL_0002489],
   [],
   []⟩
 
 /-- centrocyte -/
-def cell_CL_0009111 : Cell := ⟨CL_0009111,
+def cell_CL_0009111 : Cell := Cell.cite [(17067937, 2006)] ⟨CL_0009111,
   [isA .subclass CL_0009111 CL_0000844],
   [],
   []⟩
 
 /-- centroblast -/
-def cell_CL_0009112 : Cell := ⟨CL_0009112,
+def cell_CL_0009112 : Cell := Cell.cite [(17067937, 2006)] ⟨CL_0009112,
   [isA .subclass CL_0009112 CL_0000844],
   [],
   []⟩
 
 /-- T follicular regulatory cell -/
-def cell_CL_0009113 : Cell := ⟨CL_0009113,
+def cell_CL_0009113 : Cell := Cell.cite [(15578096, 2004), (26501424, 2015), (29769249, 2018)] ⟨CL_0009113,
   [isA .subclass CL_0009113 CL_0000815],
   [],
   []⟩
 
 /-- monocytoid B cell -/
-def cell_CL_0009114 : Cell := ⟨CL_0009114,
+def cell_CL_0009114 : Cell := Cell.cite [(33324003, 2021)] ⟨CL_0009114,
   [isA .subclass CL_0009114 CL_0000236],
   [],
   []⟩
@@ -3975,32 +3997,32 @@ def cell_CL_0010004 : Cell := ⟨CL_0010004,
   []⟩
 
 /-- lymphoid tissue–inducer cell -/
-def cell_CL_0011018 : Cell := ⟨CL_0011018,
+def cell_CL_0011018 : Cell := Cell.cite [(19029905, 2009), (21601793, 2011), (27935637, 2017), (29454785, 2018), (9354470, 1997)] ⟨CL_0011018,
   [isA .subclass CL_0011018 CL_0001071],
   [pmPartP .subclass CL_0011018 PR_000001869],
   []⟩
 
 /-- double negative T regulatory cell -/
-def cell_CL_0011024 : Cell := ⟨CL_0011024,
+def cell_CL_0011024 : Cell := Cell.cite [(16285891, 2004)] ⟨CL_0011024,
   [isA .subclass CL_0011024 CL_0002489],
   [],
   [capableOfP .subclass CL_0011024 GO_0050777]⟩
 
 /-- exhausted T cell -/
-def cell_CL_0011025 : Cell := ⟨CL_0011025,
+def cell_CL_0011025 : Cell := Cell.cite [(26544946, 2015)] ⟨CL_0011025,
   [isA .subclass CL_0011025 CL_0000911],
   [],
   []⟩
 
 /-- monocyte-derived dendritic cell -/
-def cell_CL_0011031 : Cell := ⟨CL_0011031,
+def cell_CL_0011031 : Cell := Cell.cite [(30719026, 2019), (32733468, 2020)] ⟨CL_0011031,
   [isA .subclass CL_0011031 CL_0000782,
    developsFrom .subclass CL_0011031 CL_0000576],
   [],
   []⟩
 
 /-- segmented neutrophil of bone marrow -/
-def cell_CL_0011114 : Cell := ⟨CL_0011114,
+def cell_CL_0011114 : Cell := Cell.cite [(11138622, 2001), (15514007, 2005)] ⟨CL_0011114,
   [isA .subclass CL_0011114 CL_0000096,
    isA .subclass CL_0011114 CL_1001610],
   [],
@@ -4020,26 +4042,26 @@ def cell_CL_0017006 : Cell := ⟨CL_0017006,
   []⟩
 
 /-- Axl+ dendritic cell, human -/
-def cell_CL_0017009 : Cell := ⟨CL_0017009,
+def cell_CL_0017009 : Cell := Cell.cite [(28428369, 2017), (29221729, 2017), (31156637, 2019)] ⟨CL_0017009,
   [isA .subclass CL_0017009 CL_0001056],
   [expressesP .subclass CL_0017009 PR_O43699,
    expressesP .subclass CL_0017009 PR_P30530],
   []⟩
 
 /-- lung parenchyma resident eosinophil -/
-def cell_CL_0019015 : Cell := ⟨CL_0019015,
+def cell_CL_0019015 : Cell := Cell.cite [(27548519, 2016)] ⟨CL_0019015,
   [isA .subclass CL_0019015 CL_0000774],
   [],
   []⟩
 
 /-- V1delta gamma-delta T cell -/
-def cell_CL_0020001 : Cell := ⟨CL_0020001,
+def cell_CL_0020001 : Cell := Cell.cite [(25991474, 2015), (29680462, 2018), (35637401, 2022), (37989744, 2023)] ⟨CL_0020001,
   [isA .subclass CL_0020001 CL_0000800],
   [],
   []⟩
 
 /-- mucosal-associated invariant T cell, human -/
-def cell_CL_0020002 : Cell := ⟨CL_0020002,
+def cell_CL_0020002 : Cell := Cell.cite [(26382249, 2015), (33352411, 2021), (35641678, 2022), (40781543, 2025)] ⟨CL_0020002,
   [isA .subclass CL_0020002 CL_0000814,
    isA .subclass CL_0020002 CL_0000940],
   [pmPartP .subclass CL_0020002 PR_A0A0B4J238,
@@ -4047,39 +4069,39 @@ def cell_CL_0020002 : Cell := ⟨CL_0020002,
   []⟩
 
 /-- M0 macrophage -/
-def cell_CL_0020017 : Cell := ⟨CL_0020017,
+def cell_CL_0020017 : Cell := Cell.cite [(30861466, 2019)] ⟨CL_0020017,
   [isA .subclass CL_0020017 CL_0000235],
   [],
   []⟩
 
 /-- CD4-positive exhausted alpha-beta T cell -/
-def cell_CL_0020030 : Cell := ⟨CL_0020030,
+def cell_CL_0020030 : Cell := Cell.cite [(31207603, 2019), (31390978, 2019), (36907685, 2023), (38166256, 2024)] ⟨CL_0020030,
   [isA .inferred CL_0020030 CL_0000624,
    isA .subclass CL_0020030 CL_0011025],
   [pmPartP .subclass CL_0020030 PR_000001919],
   []⟩
 
 /-- CD8-positive exhausted alpha-beta T cell -/
-def cell_CL_0020031 : Cell := ⟨CL_0020031,
+def cell_CL_0020031 : Cell := Cell.cite [(31207603, 2019), (36907685, 2023), (38166256, 2024)] ⟨CL_0020031,
   [isA .inferred CL_0020031 CL_0000625,
    isA .subclass CL_0020031 CL_0011025],
   [pmPartP .subclass CL_0020031 PR_000001919],
   []⟩
 
 /-- stem cell memory CD4-positive, alpha-beta T cell -/
-def cell_CL_0020033 : Cell := ⟨CL_0020033,
+def cell_CL_0020033 : Cell := Cell.cite [(19525962, 2009), (21926977, 2011), (28060797, 2017)] ⟨CL_0020033,
   [isA .subclass CL_0020033 CL_0000897],
   [],
   []⟩
 
 /-- stem cell memory CD8-positive, alpha-beta T cell -/
-def cell_CL_0020034 : Cell := ⟨CL_0020034,
+def cell_CL_0020034 : Cell := Cell.cite [(19525962, 2009), (21926977, 2011), (28060797, 2017)] ⟨CL_0020034,
   [isA .subclass CL_0020034 CL_0000909],
   [],
   []⟩
 
 /-- intestinal intraepithelial lymphocyte -/
-def cell_CL_0020035 : Cell := ⟨CL_0020035,
+def cell_CL_0020035 : Cell := Cell.cite [(29674648, 2018)] ⟨CL_0020035,
   [isA .subclass CL_0020035 CL_0002496],
   [],
   [capableOfP .equivalence CL_0020035 GO_0002385]⟩
@@ -4092,7 +4114,7 @@ def cell_CL_0020080 : Cell := ⟨CL_0020080,
    capableOfP .subclass CL_0020080 GO_1903988]⟩
 
 /-- tonsil centroblast -/
-def cell_CL_0020084 : Cell := ⟨CL_0020084,
+def cell_CL_0020084 : Cell := Cell.cite [(31586401, 2019), (32172287, 2020), (32603407, 2020), (34623901, 2021), (8477815, 1993), (9814604, 1998)] ⟨CL_0020084,
   [isA .subclass CL_0020084 CL_0009112,
    isA .subclass CL_0020084 CL_2000006],
   [pmPartP .subclass CL_0020084 PR_000001208],
@@ -4127,7 +4149,7 @@ def cell_CL_1000698 : Cell := ⟨CL_1000698,
   []⟩
 
 /-- kidney resident dendritic cell -/
-def cell_CL_1000699 : Cell := ⟨CL_1000699,
+def cell_CL_1000699 : Cell := Cell.cite [(25266210, 2014)] ⟨CL_1000699,
   [isA .subclass CL_1000699 CL_0001007,
    isA .subclass CL_1000699 CL_1000500],
   [],
@@ -4153,7 +4175,7 @@ def cell_CL_2000006 : Cell := ⟨CL_2000006,
   []⟩
 
 /-- hepatic pit cell -/
-def cell_CL_2000054 : Cell := ⟨CL_2000054,
+def cell_CL_2000054 : Cell := Cell.cite [(9408963, 1997)] ⟨CL_2000054,
   [isA .subclass CL_2000054 CL_4047101],
   [],
   []⟩
@@ -4178,7 +4200,7 @@ def cell_CL_2000085 : Cell := ⟨CL_2000085,
   []⟩
 
 /-- Hofbauer cell -/
-def cell_CL_3000001 : Cell := ⟨CL_3000001,
+def cell_CL_3000001 : Cell := Cell.cite [(30429548, 2018), (30498493, 2018), (34745147, 2021), (35438172, 2022)] ⟨CL_3000001,
   [isA .subclass CL_3000001 CL_4033087],
   [],
   []⟩
@@ -4197,49 +4219,49 @@ def cell_CL_4030029 : Cell := ⟨CL_4030029,
   []⟩
 
 /-- peripheral blood lymphocyte -/
-def cell_CL_4030030 : Cell := ⟨CL_4030030,
+def cell_CL_4030030 : Cell := Cell.cite [(31092833, 2019)] ⟨CL_4030030,
   [isA .subclass CL_4030030 CL_4030029],
   [],
   []⟩
 
 /-- TCR-positive macrophage -/
-def cell_CL_4030058 : Cell := ⟨CL_4030058,
+def cell_CL_4030058 : Cell := Cell.cite [(26074923, 2015)] ⟨CL_4030058,
   [isA .subclass CL_4030058 CL_0000235],
   [pmPartC .subclass CL_4030058 GO_0042101],
   []⟩
 
 /-- lung resident memory CD4-positive, alpha-beta T cell -/
-def cell_CL_4033038 : Cell := ⟨CL_4033038,
+def cell_CL_4033038 : Cell := Cell.cite [(24064670, 2014), (31265968, 2019)] ⟨CL_4033038,
   [isA .subclass CL_4033038 CL_0000897],
   [],
   []⟩
 
 /-- lung resident memory CD8-positive, alpha-beta T cell -/
-def cell_CL_4033039 : Cell := ⟨CL_4033039,
+def cell_CL_4033039 : Cell := Cell.cite [(28418771, 2017), (31265968, 2019)] ⟨CL_4033039,
   [isA .subclass CL_4033039 CL_0000909],
   [],
   []⟩
 
 /-- lung resident memory CD8-positive, CD103-positive, alpha-beta T cell -/
-def cell_CL_4033040 : Cell := ⟨CL_4033040,
+def cell_CL_4033040 : Cell := Cell.cite [(27776108, 2016)] ⟨CL_4033040,
   [isA .subclass CL_4033040 CL_4033039],
   [pmPartP .subclass CL_4033040 PR_000001010],
   []⟩
 
 /-- CCL3-positive alveolar macrophage -/
-def cell_CL_4033041 : Cell := ⟨CL_4033041,
+def cell_CL_4033041 : Cell := Cell.cite [(37291214, 2023)] ⟨CL_4033041,
   [isA .subclass CL_4033041 CL_0000583],
   [expressesP .subclass CL_4033041 PR_000002123],
   []⟩
 
 /-- metallothionein-positive alveolar macrophage -/
-def cell_CL_4033042 : Cell := ⟨CL_4033042,
+def cell_CL_4033042 : Cell := Cell.cite [(37291214, 2023)] ⟨CL_4033042,
   [isA .subclass CL_4033042 CL_0000583],
   [],
   []⟩
 
 /-- lung interstitial macrophage -/
-def cell_CL_4033043 : Cell := ⟨CL_4033043,
+def cell_CL_4033043 : Cell := Cell.cite [(33382972, 2021), (35017701, 2022), (36211428, 2022)] ⟨CL_4033043,
   [isA .subclass CL_4033043 CL_0000864,
    isA .subclass CL_4033043 CL_0002320,
    isA .subclass CL_4033043 CL_1001603],
@@ -4247,58 +4269,58 @@ def cell_CL_4033043 : Cell := ⟨CL_4033043,
   []⟩
 
 /-- lung migratory dendritic cell -/
-def cell_CL_4033045 : Cell := ⟨CL_4033045,
+def cell_CL_4033045 : Cell := Cell.cite [(34516781, 2021)] ⟨CL_4033045,
   [isA .subclass CL_4033045 CL_0000451],
   [],
   []⟩
 
 /-- uterine resident macrophage -/
-def cell_CL_4033064 : Cell := ⟨CL_4033064,
+def cell_CL_4033064 : Cell := Cell.cite [(36113384, 2022)] ⟨CL_4033064,
   [isA .subclass CL_4033064 CL_0000864],
   [],
   []⟩
 
 /-- preplasmablast -/
-def cell_CL_4033065 : Cell := ⟨CL_4033065,
+def cell_CL_4033065 : Cell := Cell.cite [(21918187, 2011), (30755708, 2019), (33150420, 2021)] ⟨CL_4033065,
   [isA .subclass CL_4033065 CL_0000785,
    developsFrom .subclass CL_4033065 CL_0000788],
   [],
   []⟩
 
 /-- cycling B cell -/
-def cell_CL_4033068 : Cell := ⟨CL_4033068,
+def cell_CL_4033068 : Cell := Cell.cite [(31348891, 2019)] ⟨CL_4033068,
   [isA .subclass CL_4033068 CL_0000236],
   [],
   []⟩
 
 /-- cycling T cell -/
-def cell_CL_4033069 : Cell := ⟨CL_4033069,
+def cell_CL_4033069 : Cell := Cell.cite [(37291214, 2023)] ⟨CL_4033069,
   [isA .subclass CL_4033069 CL_0000084],
   [],
   []⟩
 
 /-- cycling dendritic cell -/
-def cell_CL_4033070 : Cell := ⟨CL_4033070,
+def cell_CL_4033070 : Cell := Cell.cite [(32066951, 2020)] ⟨CL_4033070,
   [isA .subclass CL_4033070 CL_0000451,
    isA .subclass CL_4033070 CL_4033078],
   [],
   []⟩
 
 /-- cycling natural killer cell -/
-def cell_CL_4033071 : Cell := ⟨CL_4033071,
+def cell_CL_4033071 : Cell := Cell.cite [(34062119, 2021)] ⟨CL_4033071,
   [isA .subclass CL_4033071 CL_0000623],
   [],
   []⟩
 
 /-- cycling gamma-delta T cell -/
-def cell_CL_4033072 : Cell := ⟨CL_4033072,
+def cell_CL_4033072 : Cell := Cell.cite [(32066951, 2020)] ⟨CL_4033072,
   [isA .subclass CL_4033072 CL_0000798,
    isA .subclass CL_4033072 CL_4033069],
   [],
   []⟩
 
 /-- cycling monocyte -/
-def cell_CL_4033073 : Cell := ⟨CL_4033073,
+def cell_CL_4033073 : Cell := Cell.cite [(31348891, 2019)] ⟨CL_4033073,
   [isA .subclass CL_4033073 CL_0000576,
    isA .subclass CL_4033073 CL_4033078,
    isA .subclass CL_4033073 CL_4033081],
@@ -4306,21 +4328,21 @@ def cell_CL_4033073 : Cell := ⟨CL_4033073,
   []⟩
 
 /-- cycling CD8-positive, alpha-beta T cell -/
-def cell_CL_4033074 : Cell := ⟨CL_4033074,
+def cell_CL_4033074 : Cell := Cell.cite [(34062119, 2021)] ⟨CL_4033074,
   [isA .subclass CL_4033074 CL_0000625,
    isA .subclass CL_4033074 CL_4033069],
   [],
   []⟩
 
 /-- cycling CD4-positive, alpha-beta T cell -/
-def cell_CL_4033075 : Cell := ⟨CL_4033075,
+def cell_CL_4033075 : Cell := Cell.cite [(34062119, 2021)] ⟨CL_4033075,
   [isA .subclass CL_4033075 CL_0000624,
    isA .subclass CL_4033075 CL_4033069],
   [],
   []⟩
 
 /-- cycling macrophage -/
-def cell_CL_4033076 : Cell := ⟨CL_4033076,
+def cell_CL_4033076 : Cell := Cell.cite [(33208946, 2020)] ⟨CL_4033076,
   [isA .subclass CL_4033076 CL_0000235,
    isA .subclass CL_4033076 CL_4033078,
    isA .subclass CL_4033076 CL_4033081],
@@ -4328,94 +4350,94 @@ def cell_CL_4033076 : Cell := ⟨CL_4033076,
   []⟩
 
 /-- cycling alveolar macrophage -/
-def cell_CL_4033077 : Cell := ⟨CL_4033077,
+def cell_CL_4033077 : Cell := Cell.cite [(37291214, 2023)] ⟨CL_4033077,
   [isA .subclass CL_4033077 CL_0000583,
    isA .subclass CL_4033077 CL_4033076],
   [],
   []⟩
 
 /-- cycling mononuclear phagocyte -/
-def cell_CL_4033078 : Cell := ⟨CL_4033078,
+def cell_CL_4033078 : Cell := Cell.cite [(37468583, 2023)] ⟨CL_4033078,
   [isA .subclass CL_4033078 CL_0000113],
   [],
   []⟩
 
 /-- lipid-associated macrophage -/
-def cell_CL_4033086 : Cell := ⟨CL_4033086,
+def cell_CL_4033086 : Cell := Cell.cite [(31257031, 2019), (34876704, 2022), (35712121, 2022)] ⟨CL_4033086,
   [isA .subclass CL_4033086 CL_4047053],
   [],
   []⟩
 
 /-- placental resident macrophage -/
-def cell_CL_4033087 : Cell := ⟨CL_4033087,
+def cell_CL_4033087 : Cell := Cell.cite [(39007150, 2024)] ⟨CL_4033087,
   [isA .subclass CL_4033087 CL_0000864],
   [],
   []⟩
 
 /-- decidual resident macrophage -/
-def cell_CL_4033088 : Cell := ⟨CL_4033088,
+def cell_CL_4033088 : Cell := Cell.cite [(39007150, 2024)] ⟨CL_4033088,
   [isA .subclass CL_4033088 CL_0000349,
    isA .subclass CL_4033088 CL_4033087],
   [],
   []⟩
 
 /-- age-associated B cell -/
-def cell_CL_4033094 : Cell := ⟨CL_4033094,
+def cell_CL_4033094 : Cell := Cell.cite [(30873171, 2019), (31986068, 2020), (35298565, 2022), (35798993, 2022)] ⟨CL_4033094,
   [isA .subclass CL_4033094 CL_0000787],
   [],
   []⟩
 
 /-- border associated macrophage -/
-def cell_CL_4042003 : Cell := ⟨CL_4042003,
+def cell_CL_4042003 : Cell := Cell.cite [(37232741, 2023), (37626977, 2023)] ⟨CL_4042003,
   [isA .subclass CL_4042003 CL_0000878],
   [],
   []⟩
 
 /-- choroid epiplexus macrophage -/
-def cell_CL_4042004 : Cell := ⟨CL_4042004,
+def cell_CL_4042004 : Cell := Cell.cite [(31061494, 2019), (37232741, 2023)] ⟨CL_4042004,
   [isA .subclass CL_4042004 CL_0000880],
   [],
   []⟩
 
 /-- stromal choroid plexus macrophage -/
-def cell_CL_4042005 : Cell := ⟨CL_4042005,
+def cell_CL_4042005 : Cell := Cell.cite [(38347231, 2024)] ⟨CL_4042005,
   [isA .subclass CL_4042005 CL_0000880],
   [],
   []⟩
 
 /-- dural macrophage -/
-def cell_CL_4042006 : Cell := ⟨CL_4042006,
+def cell_CL_4042006 : Cell := Cell.cite [(31061494, 2019)] ⟨CL_4042006,
   [isA .subclass CL_4042006 CL_4042003],
   [],
   []⟩
 
 /-- cycling plasma cell -/
-def cell_CL_4047003 : Cell := ⟨CL_4047003,
+def cell_CL_4047003 : Cell := Cell.cite [(34497389, 2021)] ⟨CL_4047003,
   [isA .subclass CL_4047003 CL_0000786],
   [],
   []⟩
 
 /-- TREM2-positive macrophage -/
-def cell_CL_4047053 : Cell := ⟨CL_4047053,
+def cell_CL_4047053 : Cell := Cell.cite [(33033253, 2020), (33628208, 2021), (35746551, 2022), (36750615, 2023), (39369473, 2024)] ⟨CL_4047053,
   [isA .subclass CL_4047053 CL_0000235],
   [expressesP .subclass CL_4047053 PR_000016626],
   []⟩
 
 /-- migratory dendritic cell -/
-def cell_CL_4047054 : Cell := ⟨CL_4047054,
+def cell_CL_4047054 : Cell := Cell.cite [(28845904, 2017), (33681216, 2021), (34302064, 2021)] ⟨CL_4047054,
   [isA .subclass CL_4047054 CL_0000451],
   [],
   [capableOfP .subclass CL_4047054 GO_0002407,
    capableOfP .subclass CL_4047054 GO_0002468]⟩
 
 /-- BAG3-positive monocyte -/
-def cell_CL_4047060 : Cell := ⟨CL_4047060,
+def cell_CL_4047060 : Cell := Cell.cite [(20018251, 2010)] ⟨CL_4047060,
   [isA .subclass CL_4047060 CL_0000576],
   [expressesP .subclass CL_4047060 PR_000004621],
   []⟩
 
 /-- liver-resident natural killer cell -/
-def cell_CL_4047101 : Cell := ⟨CL_4047101,
+def cell_CL_4047101 : Cell := Cell.cite [(26330348, 2016), (26639736, 2016), (27798170, 2016), (31114585, 2019), (32351704, 2020), (34230995, 2021), (35865550, 2022)] ⟨CL_4047101,
   [isA .subclass CL_4047101 CL_0000623],
   [],
   []⟩
@@ -4428,25 +4450,25 @@ def cell_CL_4052020 : Cell := ⟨CL_4052020,
   []⟩
 
 /-- granzyme K-associated CD8 T cell -/
-def cell_CL_4052021 : Cell := ⟨CL_4052021,
+def cell_CL_4052021 : Cell := Cell.cite [(35704599, 2022), (37449888, 2023)] ⟨CL_4052021,
   [isA .subclass CL_4052021 CL_0000909],
   [expressesP .subclass CL_4052021 PR_000003472],
   []⟩
 
 /-- uterine natural killer cell -/
-def cell_CL_4052028 : Cell := ⟨CL_4052028,
+def cell_CL_4052028 : Cell := Cell.cite [(35720413, 2022), (39198675, 2024)] ⟨CL_4052028,
   [isA .subclass CL_4052028 CL_0000623],
   [],
   []⟩
 
 /-- granzyme H-associated CD8 T cell -/
-def cell_CL_4052032 : Cell := ⟨CL_4052032,
+def cell_CL_4052032 : Cell := Cell.cite [(35389781, 2022)] ⟨CL_4052032,
   [isA .subclass CL_4052032 CL_0000909],
   [expressesP .subclass CL_4052032 PR_000003490],
   []⟩
 
 /-- uterine natural killer cell 1, human -/
-def cell_CL_4052051 : Cell := ⟨CL_4052051,
+def cell_CL_4052051 : Cell := Cell.cite [(30429548, 2018), (34512661, 2021), (34857954, 2021), (35784314, 2022), (39198675, 2024)] ⟨CL_4052051,
   [isA .subclass CL_4052051 CL_4052028],
   [pmPartP .subclass CL_4052051 PR_P49961,
    pmPartP .subclass CL_4052051 PR_P56199,
@@ -4455,7 +4477,7 @@ def cell_CL_4052051 : Cell := ⟨CL_4052051,
   []⟩
 
 /-- uterine natural killer cell 2, human -/
-def cell_CL_4052052 : Cell := ⟨CL_4052052,
+def cell_CL_4052052 : Cell := Cell.cite [(30429548, 2018), (34857954, 2021), (35784314, 2022), (39198675, 2024)] ⟨CL_4052052,
   [isA .subclass CL_4052052 CL_4052028],
   [pmPartP .subclass CL_4052052 PR_P56199,
    noPmPartP .subclass CL_4052052 PR_O95971,
@@ -4464,7 +4486,7 @@ def cell_CL_4052052 : Cell := ⟨CL_4052052,
   []⟩
 
 /-- uterine natural killer cell 3, human -/
-def cell_CL_4052053 : Cell := ⟨CL_4052053,
+def cell_CL_4052053 : Cell := Cell.cite [(30429548, 2018), (31959757, 2020), (34857954, 2021), (35784314, 2022), (39198675, 2024)] ⟨CL_4052053,
   [isA .subclass CL_4052053 CL_4052028],
   [pmPartP .subclass CL_4052053 PR_O95971,
    pmPartP .subclass CL_4052053 PR_P38570,
@@ -4473,27 +4495,27 @@ def cell_CL_4052053 : Cell := ⟨CL_4052053,
   []⟩
 
 /-- mature NK T cell, human -/
-def cell_CL_4052055 : Cell := ⟨CL_4052055,
+def cell_CL_4052055 : Cell := Cell.cite [(30714682, 2019), (30875134, 2019)] ⟨CL_4052055,
   [isA .subclass CL_4052055 CL_0000814],
   [pmPartP .subclass CL_4052055 PR_P13591],
   []⟩
 
 /-- IgD-negative class switched memory B cell -/
-def cell_CL_4052108 : Cell := ⟨CL_4052108,
+def cell_CL_4052108 : Cell := Cell.cite [(20839340, 2010), (32741082, 2020), (36617261, 2022), (37254600, 2023)] ⟨CL_4052108,
   [isA .subclass CL_4052108 CL_0000972,
    isA .subclass CL_4052108 CL_0001053],
   [noPmPartC .equivalence CL_4052108 GO_0071738],
   []⟩
 
 /-- monocyte-derived Kupffer cell -/
-def cell_CL_4072015 : Cell := ⟨CL_4072015,
+def cell_CL_4072015 : Cell := Cell.cite [(26813785, 2016), (31561945, 2019), (37740916, 2023)] ⟨CL_4072015,
   [isA .subclass CL_4072015 CL_0000091,
    developsFrom .subclass CL_4072015 CL_0000860],
   [],
   []⟩
 
 /-- pancreatic islet macrophage -/
-def cell_CL_4082001 : Cell := ⟨CL_4082001,
+def cell_CL_4082001 : Cell := Cell.cite [(31836875, 2020), (6377311, 1984)] ⟨CL_4082001,
   [isA .subclass CL_4082001 CL_0000864],
   [],
   []⟩
@@ -5108,5 +5130,7 @@ theorem with_markers : (cells.filter (!·.markers.isEmpty)).length = 349 := by d
 theorem with_functions : (cells.filter (!·.functions.isEmpty)).length = 113 := by decide +kernel
 theorem with_all : (cells.filter fun c => !c.lineage.isEmpty && !c.markers.isEmpty && !c.functions.isEmpty).length =
     64 := by decide +kernel
+theorem with_paper : (cells.filter (hasPaper ·.lineage)).length = 358 := by decide +kernel
+theorem with_all_paper : (cells.filter Cell.withPaper).length = 52 := by decide +kernel
 
 end BioLean.Immune.CL

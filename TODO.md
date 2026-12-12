@@ -45,12 +45,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
-- **G2.12 Papers for the cells from CL's own definitions** (code, small; coordinator rule 4 check,
-  2026-12-12). G2.2 found the cells share is at most 64 of 576 because CL axioms cite no papers. But CL
-  term definitions often carry `PMID:` xrefs in `def:` lines of `cl.obo`. Count how many of the 576
-  cells have one, attach them as the paper for that cell's statements, and recompute the cells share.
-  Claimed by Claude Opus 5.5 (branch `t3/cl-cell-definition-papers`), 2026-12-12. Renamed from G2.10, which
-  clashed with "G2.10 Open immunology chapters".
+(none)
 
 ## Ready
 
@@ -79,6 +74,15 @@ Days 1 to 3:
   C8 measured one `lean` at 20.8 GB (`Attack2.Neurogenesis`); a standard GitHub runner has 16 GB, so
   this needs C11 first or a larger runner. With C8's cache a local full build of an unchanged tree
   takes seconds, so CI is for catching unbuilt merges like the one C9 found, not for speed.
+- **G2.13 Functions for the cells, with papers** (code, small; from G2.12). The cells share is 52 of 576,
+  and functions are the limit: 271 of the 358 cells whose CL definition cites a paper have no `capable_of`.
+  Rule 4 options: GO annotations whose extension says `occurs_in` a CL cell (G2.3 kept 139 such statements;
+  all human GAF lines, not only immune ones, may give more), then CL's left-out `participates_in` axioms
+  (RO:0000056, 23 on these cells). The 12 cells with all three
+  but no definition paper (dendritic cell, granulocyte, mature eosinophil, ...) need a paper from elsewhere.
+- **G2.7 note from G2.12:** CL definition papers are now attached to every statement of their cell
+  (`BioLean.Lib.Immune.Cells`, ECO:0000304). Add them to G2.7's sample: does the paper support the
+  definition, and the attached statement (an inferred is_a or a marker may not be in the paper)?
 - **G2.11 One Lean constant per cell** (code, small). `BioLean.Immune.CL` (G2.2) and
   `BioLean.Immune.GO` (G2.3) each define their own constants for the same CL cells (CL_0000084 and
   others). Make the GO import reuse the CL entities so one cell is one constant.
@@ -245,6 +249,11 @@ Any time:
 - Evidence kinds: keep the 13 kinds, store the ECO code, weights from a table (task C4).
 
 ## Done (last 7 days)
+
+- 2026-12-12 pull request PRNUM (G2.12, was the first G2.10; Opus 5.5): papers for the cells from CL's own
+  definitions. 358 of 576 cells have a `def:` line citing a PMID (329 papers); each is now an evidence item on
+  every statement of its cell. **Cells share 52 of 576 (9.0 percent)**, checked by the kernel
+  (`with_all_paper`); functions are the limit (87 of the 358). `data/immunology/README.md`.
 
 - 2026-12-12 pull request 28 (G1.10, Opus 5.5): Kimball extractor (`scripts/textbook/extract_kimball.py`,
   `kimball_claims.py`); `data/textbook/kimball/pages.tsv` has URL, licence and attribution for 158 pages of
