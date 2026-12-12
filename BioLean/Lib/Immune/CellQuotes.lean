@@ -9,7 +9,7 @@ PMC (seeded with the papers the repository already holds for the cell) for a quo
 one of its CL markers or one of its CL functions; each quote is in its paper word for word, and Opus rechecked every
 quote Haiku passed. A quote both pass gives that CL statement with the paper as evidence: ECO:0000304, author statement supported by traceable reference used in manual assertion.
 When the quote is about mouse cells the subject is the cell in a mouse context and the item sets `taxon := mouse`.
-30 statements on 21 cells. No person has checked these marks. -/
+28 statements on 19 cells. No person has checked these marks. -/
 
 namespace BioLean.Immune.CL
 open BioLean
@@ -76,13 +76,6 @@ def quoted_CL_0000583 : List Statement × List Statement × List Statement :=
     [quote 30643263 2019 "The healthy adult lung contains two types of resident macrophages: a self-renewing population of embryonically-derived macrophages known as alveolar macrophages and a separate population of interstitial macrophages present near the larger airways and in the lung interstitium7,8." "mouse" (some Taxa.mouse)]],
    [qMousePmPartProtein CL_0000583 PR_000001013
     [quote 20937702 2010 "Alveolar macrophages are F4/80+ CD11c+ CD11blow in uninfected mice and can become F4/80+ CD11c+ CD11bhi after infection." "mouse" (some Taxa.mouse)]],
-   [])
-
-/-- leukocyte: lineage, markers, functions -/
-def quoted_CL_0000738 : List Statement × List Statement × List Statement :=
-  ([qIsACellType CL_0000738 CL_0000988
-    [quote 42642614 2026 "In terms of comparative developmental biology, the mobile leukocytes of shared hematopoietic lineages in the spleen, lymph nodes, and mucosal lymphoid tissues perform similar functions during antigen recognition and intercellular communication, indicating them as largely homologous." "not stated"]],
-   [],
    [])
 
 /-- neutrophil: lineage, markers, functions -/
@@ -188,13 +181,6 @@ def quoted_CL_0000927 : List Statement × List Statement × List Statement :=
    qMouseCapableOfProcess CL_0000927 GO_0032633
     [quote 10384104 1999 "While the role for CD4+ NK1.1+ T (NKT) cells in influencing this balance has been recognized based on their capacity to produce IL-4, it is unknown how IL-12 is produced in the innate immune system in which they participate." "mouse" (some Taxa.mouse)]])
 
-/-- B cell, CD19-positive: lineage, markers, functions -/
-def quoted_CL_0001201 : List Statement × List Statement × List Statement :=
-  ([qIsACellType CL_0001201 CL_0000236
-    [quote 42653236 2026 "The total B cell population is typically identified by the expression of the CD19 lineage marker, along with the absence of the T cell marker CD3 (CD3-CD19+) [24]." "not stated"]],
-   [],
-   [])
-
 /-- CD11b-positive dendritic cell: lineage, markers, functions -/
 def quoted_CL_0002465 : List Statement × List Statement × List Statement :=
   ([qMouseIsACellType CL_0002465 CL_0000990
@@ -214,6 +200,6 @@ def quoted_CL_0002476 : List Statement × List Statement × List Statement :=
    [],
    [])
 
-#guard ((quoted_CL_0000041.1 ++ quoted_CL_0000041.2.1 ++ quoted_CL_0000041.2.2) ++ (quoted_CL_0000094.1 ++ quoted_CL_0000094.2.1 ++ quoted_CL_0000094.2.2) ++ (quoted_CL_0000442.1 ++ quoted_CL_0000442.2.1 ++ quoted_CL_0000442.2.2) ++ (quoted_CL_0000451.1 ++ quoted_CL_0000451.2.1 ++ quoted_CL_0000451.2.2) ++ (quoted_CL_0000576.1 ++ quoted_CL_0000576.2.1 ++ quoted_CL_0000576.2.2) ++ (quoted_CL_0000583.1 ++ quoted_CL_0000583.2.1 ++ quoted_CL_0000583.2.2) ++ (quoted_CL_0000738.1 ++ quoted_CL_0000738.2.1 ++ quoted_CL_0000738.2.2) ++ (quoted_CL_0000775.1 ++ quoted_CL_0000775.2.1 ++ quoted_CL_0000775.2.2) ++ (quoted_CL_0000789.1 ++ quoted_CL_0000789.2.1 ++ quoted_CL_0000789.2.2) ++ (quoted_CL_0000794.1 ++ quoted_CL_0000794.2.1 ++ quoted_CL_0000794.2.2) ++ (quoted_CL_0000798.1 ++ quoted_CL_0000798.2.1 ++ quoted_CL_0000798.2.2) ++ (quoted_CL_0000807.1 ++ quoted_CL_0000807.2.1 ++ quoted_CL_0000807.2.2) ++ (quoted_CL_0000808.1 ++ quoted_CL_0000808.2.1 ++ quoted_CL_0000808.2.2) ++ (quoted_CL_0000809.1 ++ quoted_CL_0000809.2.1 ++ quoted_CL_0000809.2.2) ++ (quoted_CL_0000814.1 ++ quoted_CL_0000814.2.1 ++ quoted_CL_0000814.2.2) ++ (quoted_CL_0000815.1 ++ quoted_CL_0000815.2.1 ++ quoted_CL_0000815.2.2) ++ (quoted_CL_0000896.1 ++ quoted_CL_0000896.2.1 ++ quoted_CL_0000896.2.2) ++ (quoted_CL_0000927.1 ++ quoted_CL_0000927.2.1 ++ quoted_CL_0000927.2.2) ++ (quoted_CL_0001201.1 ++ quoted_CL_0001201.2.1 ++ quoted_CL_0001201.2.2) ++ (quoted_CL_0002465.1 ++ quoted_CL_0002465.2.1 ++ quoted_CL_0002465.2.2) ++ (quoted_CL_0002476.1 ++ quoted_CL_0002476.2.1 ++ quoted_CL_0002476.2.2)).all Statement.taxonConsistent
+#guard ((quoted_CL_0000041.1 ++ quoted_CL_0000041.2.1 ++ quoted_CL_0000041.2.2) ++ (quoted_CL_0000094.1 ++ quoted_CL_0000094.2.1 ++ quoted_CL_0000094.2.2) ++ (quoted_CL_0000442.1 ++ quoted_CL_0000442.2.1 ++ quoted_CL_0000442.2.2) ++ (quoted_CL_0000451.1 ++ quoted_CL_0000451.2.1 ++ quoted_CL_0000451.2.2) ++ (quoted_CL_0000576.1 ++ quoted_CL_0000576.2.1 ++ quoted_CL_0000576.2.2) ++ (quoted_CL_0000583.1 ++ quoted_CL_0000583.2.1 ++ quoted_CL_0000583.2.2) ++ (quoted_CL_0000775.1 ++ quoted_CL_0000775.2.1 ++ quoted_CL_0000775.2.2) ++ (quoted_CL_0000789.1 ++ quoted_CL_0000789.2.1 ++ quoted_CL_0000789.2.2) ++ (quoted_CL_0000794.1 ++ quoted_CL_0000794.2.1 ++ quoted_CL_0000794.2.2) ++ (quoted_CL_0000798.1 ++ quoted_CL_0000798.2.1 ++ quoted_CL_0000798.2.2) ++ (quoted_CL_0000807.1 ++ quoted_CL_0000807.2.1 ++ quoted_CL_0000807.2.2) ++ (quoted_CL_0000808.1 ++ quoted_CL_0000808.2.1 ++ quoted_CL_0000808.2.2) ++ (quoted_CL_0000809.1 ++ quoted_CL_0000809.2.1 ++ quoted_CL_0000809.2.2) ++ (quoted_CL_0000814.1 ++ quoted_CL_0000814.2.1 ++ quoted_CL_0000814.2.2) ++ (quoted_CL_0000815.1 ++ quoted_CL_0000815.2.1 ++ quoted_CL_0000815.2.2) ++ (quoted_CL_0000896.1 ++ quoted_CL_0000896.2.1 ++ quoted_CL_0000896.2.2) ++ (quoted_CL_0000927.1 ++ quoted_CL_0000927.2.1 ++ quoted_CL_0000927.2.2) ++ (quoted_CL_0002465.1 ++ quoted_CL_0002465.2.1 ++ quoted_CL_0002465.2.2) ++ (quoted_CL_0002476.1 ++ quoted_CL_0002476.2.1 ++ quoted_CL_0002476.2.2)).all Statement.taxonConsistent
 
 end BioLean.Immune.CL

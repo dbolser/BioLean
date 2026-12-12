@@ -34,7 +34,7 @@ CL:0000623	natural killer cell	2	4	2	11	6	15	0	0	7	22	0	0	0	15771571
 CL:0000624	CD4-positive, alpha-beta T cell	1	2	0	1	6	12	0	0	1	0	0	0	0	
 CL:0000625	CD8-positive, alpha-beta T cell	1	2	0	0	0	7	0	0	2	3	0	0	0	
 CL:0000647	multinucleated giant cell	3	0	2	0	0	0	0	0	0	0	0	0	0	33348900
-CL:0000738	leukocyte	5	0	1	6	2	5	0	0	7	7	1	0	0	
+CL:0000738	leukocyte	5	0	1	6	2	5	0	0	7	7	0	0	0	
 CL:0000766	myeloid leukocyte	3	0	0	0	0	0	0	0	1	0	0	0	0	
 CL:0000767	basophil	1	5	0	0	0	2	0	0	2	0	0	0	0	19114669|11927641|19741522|21236338|9933081
 CL:0000768	immature basophil	2	0	0	0	0	0	0	0	0	0	0	0	0	
@@ -287,7 +287,7 @@ CL:0001081	group 2 innate lymphoid cell, human	1	4	0	0	0	0	0	0	0	0	0	0	0	2477815
 CL:0001082	immature innate lymphoid cell	1	0	0	0	0	0	0	0	0	0	0	0	0	
 CL:0001087	effector memory CD4-positive, alpha-beta T cell, terminally differentiated	3	3	0	0	0	0	0	0	0	0	0	0	0	17465678|26883338|27997758|29133794
 CL:0001200	lymphocyte of B lineage, CD19-positive	1	2	0	0	0	0	0	0	0	0	0	0	0	
-CL:0001201	B cell, CD19-positive	2	1	1	0	0	0	0	0	0	0	1	0	0	
+CL:0001201	B cell, CD19-positive	2	1	1	0	0	0	0	0	0	0	0	0	0	
 CL:0001202	CD86-positive plasmablast	1	1	0	0	0	0	0	0	0	0	0	0	0	20398308
 CL:0001203	CD8-positive, alpha-beta memory T cell, CD45RO-positive	2	3	0	0	0	0	0	0	0	0	0	0	0	20146720|21926977|24258910
 CL:0001204	CD4-positive, alpha-beta memory T cell, CD45RO-positive	2	3	0	0	0	0	0	0	0	0	0	0	0	21926977|24258910

@@ -54,12 +54,11 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
 
 ## 2026-12-12 (G2.16d: reviews state the lineage primary papers assume)
 
-- **Cells share: 106 to 113 of 576 (19.6 percent); without mouse evidence 89 to 94.** G2's headline moves with it. The 7:
-  follicular dendritic cell, monocyte, leukocyte, neutrophil, alpha-beta T cell, CD8-positive alpha-beta cytotoxic T
-  cell and regulatory T cell (the last two only with mouse evidence in another piece, so 5 without mouse). Each lacked
-  only a lineage quote. B cell, CD19-positive gained its lineage but still lacks a marker and a function quote. 20 of
-  the 33 cells with no definition paper stay out: 16 lack a lineage quote (7 nothing else), 13 a marker quote, 4 a
-  function quote.
+- **Cells share: 106 to 112 of 576 (19.4 percent); without mouse evidence 89 to 93.** G2's headline moves with it. The 6:
+  follicular dendritic cell, monocyte, neutrophil, alpha-beta T cell, CD8-positive alpha-beta cytotoxic T cell and
+  regulatory T cell (alpha-beta and cytotoxic T cell rest on mouse evidence in another piece, so 4 without mouse). Each
+  lacked only a lineage quote. 21 of the 33 cells with no definition paper stay out: 18 lack a lineage quote (8 nothing
+  else), 13 a marker quote, 4 a function quote.
 - **Method (rule 4 step-out from G2.16b).** Primary papers write "neutrophils and eosinophils" and assume the lineage;
   reviews say "human granulocytes are classified into neutrophils, eosinophils and basophils". `link_evidence.py` links
   files take a `query_filter`, ANDed to every Europe PMC query (here `PUB_TYPE:review`); `cell_quotes.py reviews` writes
@@ -67,9 +66,11 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
   reads both rounds. 48 papers a statement, 1,058 reviews read; the narrow thymocyte subsets found few (2 and 25).
 - **Haiku against Opus, again.** Haiku proposed 240 quotes (239 word for word in their paper) and marked 38 sound on 15
   statements; Opus kept 17 on 8 statements: 19 say it only in part (a subset list, a broader population, the marker as
-  a gate), 2 not at all. Species of the 17: 10 no species, 6 human, 1 pig (left out). Weakest kept, for G2.7's sample:
-  leukocyte (PMID 42642614, "mobile leukocytes of shared hematopoietic lineages") and CD19-positive B cell (PMID
-  42653236, B cells identified by CD19, which reads the marker as a gate).
+  a gate), 2 not at all. A review subagent (Opus, told to refute) then rejected 2 of the 17, the two I had marked
+  weakest (`cell_quotes_rejected.tsv`): leukocyte (PMID 42642614, "mobile leukocytes of shared hematopoietic lineages",
+  a qualifier, not a statement) and CD19-positive B cell (PMID 42653236, CD19 as the gate that identifies B cells, the
+  reverse direction). That cost leukocyte its place. 15 count: 9 no species, 5 human, 1 pig (left out). Borderline,
+  kept: the cytotoxic T cell quote says "CD8 T cells", not alpha-beta, and names no species though marked human.
 - About 3.7 M Haiku and 0.16 M Opus subagent tokens through the pending route; one run stopped on the 5-hour usage
   limit and resumed from the cache. Europe PMC full texts took most of the wall clock (the first search round ran
   over 30 minutes for 24 statements).
