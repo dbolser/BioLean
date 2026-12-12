@@ -11,7 +11,7 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
 - Not counted: Function notes whose only evidence is "by similarity" (RAG2, FANCA, IL21R and 16 more genes) or none,
   and the 5 RNA genes. The step layer is now nearly done; symptoms (131 rows without) cap the share.
 - UniProt's disease notes name the row's OMIM disease, with a paper, for 470 of the 479 rows that have one. For the 37
-  rows with a step but no disease (G2.9h), 11 genes have a cited disease note (`iei_uniprot.tsv`); several are not the
+  rows with a step but no disease (G2.9h; 42 after G2.13), 14 genes have a cited disease note (`iei_uniprot.tsv`); several are not the
   IUIS disease (APOL1, PMVK), so each still needs reading. For 4 of the 8 `conflict` rows (STING1, OAS1, OAS2,
   IL1R1) UniProt cites a paper for an immune disease of the gene: the inheritance check, not a missing disease, keeps
   them out (G2.9h should look at these first).

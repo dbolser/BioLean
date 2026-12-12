@@ -204,7 +204,7 @@ regenerates offline. Sources, all pinned by sha256 in the script:
 - **UniProt disease notes (task G2.13, for G2.9h):** `iei_uniprot.tsv` also holds the "Involvement in disease" notes of
   every row's proteins (491), with their MIM id and ECO:0000269 papers. For 470 of the 479 rows with an OMIM disease,
   a note names that disease and cites a paper (`iei_stated.tsv` `uniprot_disease_papers`). Of the 37 rows with a step
-  but no disease (G2.9h), 12 genes have a disease note, 11 with a paper; several name a disease that is not the IUIS
+  but no disease (G2.9h; 42 after G2.13), 15 genes have a disease note, 14 with a paper; several name a disease that is not the IUIS
   one (APOL1: focal segmental glomerulosclerosis; PMVK: porokeratosis).
 
 **Inborn-errors share: 409 of 559 (73.2 percent)** have a step and an immune symptom, each with a paper (checked by
