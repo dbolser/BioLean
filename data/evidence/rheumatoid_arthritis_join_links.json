@@ -1,5 +1,5 @@
 {
-  "_about": "G3.8c: one link per rheumatoid arthritis checklist treatment, joining the drug to the step (or symptom) it acts on. The step and sign come from ChEMBL's mechanism of action (data/diseases/joins/rheumatoid_arthritis_treatment_mechanisms.tsv) and G3.12's target-to-step join (chembl_target_steps.tsv); docs/g3-joins.md, 'G3.8c', says where the pick differs. Cytokine blockers (TNF, IL-6 receptor, IL-1 receptor, JAK) act on step 8, whose Lean process is cytokine-mediated signalling; NSAIDs on arthralgia (a symptom), as G3.8's muscarinic antagonists act on tremor. Not linked (label rows, no RA mechanism): esomeprazole, isopropyl alcohol, trientine, famotidine, prasterone. Gene links (12): the checklist genes the DisMech skeleton has; DisMech names the step for 9 (PTPN22, CTLA4, STAT4, IL6R, TYK2, TNFAIP3, REL, PADI4, PADI2); BACH2, ETS1 and IRF4 are hand-placed. Gene links follow G3.8's sign convention (the statement is about the gene's normal product).",
+  "_about": "G3.8c: one link per rheumatoid arthritis checklist treatment, joining the drug to the step (or symptom) it acts on. The step and sign come from ChEMBL's mechanism of action (data/diseases/joins/rheumatoid_arthritis_treatment_mechanisms.tsv) and G3.12's target-to-step join (chembl_target_steps.tsv); docs/g3-joins.md, 'G3.8c', says where the pick differs. Cytokine blockers (TNF, IL-6 receptor, IL-1 receptor, JAK) act on step 8, whose Lean process is cytokine-mediated signalling; NSAIDs on arthralgia (a symptom), as G3.8's muscarinic antagonists act on tremor. Not linked (label rows, no RA mechanism): esomeprazole, isopropyl alcohol, trientine, famotidine, prasterone. Gene links (12): the checklist genes the DisMech skeleton has; DisMech names the step for 9 (PTPN22, CTLA4, STAT4, IL6R, TYK2, TNFAIP3, REL, PADI4, PADI2); BACH2, ETS1 and IRF4 are hand-placed. Gene links follow G3.8's sign convention (the statement is about the gene's normal product). G3.8d adds 10 gene links placed by GO (data/diseases/joins/gene_steps.tsv, scripts/diseases/gene_steps.py): the step is the one the gene's curated GO process annotation reaches, and seed_pmids are the papers GO cites for it (experimental evidence codes); STAT4, REL and IL6R gain their GO seed papers too.",
   "context": "rheumatoid arthritis",
   "lean": {
     "imports": [
@@ -24,7 +24,13 @@
         "name": "drug_tolmetin_arthralgia",
         "text": "tolmetin lowers joint pain",
         "claim": ".effect tolmetin .neg (.phenotype arthralgia)"
-      }
+      },
+      "seed_pmids": [
+        "7002482",
+        "800970",
+        "19205",
+        "776539"
+      ]
     },
     {
       "id": "T-nabumetone",
@@ -58,7 +64,8 @@
         "name": "drug_oxaprozin_arthralgia",
         "text": "oxaprozin lowers joint pain",
         "claim": ".effect oxaprozin .neg (.phenotype arthralgia)"
-      }
+      },
+      "seed_pmids": []
     },
     {
       "id": "T-celecoxib",
@@ -92,7 +99,15 @@
         "name": "drug_diclofenac_arthralgia",
         "text": "diclofenac lowers joint pain",
         "claim": ".effect diclofenac .neg (.phenotype arthralgia)"
-      }
+      },
+      "seed_pmids": [
+        "39205668",
+        "29231407",
+        "22407780",
+        "20112575",
+        "24517052",
+        "17717913"
+      ]
     },
     {
       "id": "T-fenoprofen",
@@ -143,7 +158,12 @@
         "name": "drug_sulindac_arthralgia",
         "text": "sulindac lowers joint pain",
         "claim": ".effect sulindac .neg (.phenotype arthralgia)"
-      }
+      },
+      "seed_pmids": [
+        "373989",
+        "9195520",
+        "350499"
+      ]
     },
     {
       "id": "T-meclofenamicAcid",
@@ -160,7 +180,8 @@
         "name": "drug_meclofenamicAcid_arthralgia",
         "text": "meclofenamic acid lowers joint pain",
         "claim": ".effect meclofenamicAcid .neg (.phenotype arthralgia)"
-      }
+      },
+      "seed_pmids": []
     },
     {
       "id": "T-ibuprofen",
@@ -177,7 +198,15 @@
         "name": "drug_ibuprofen_arthralgia",
         "text": "ibuprofen lowers joint pain",
         "claim": ".effect ibuprofen .neg (.phenotype arthralgia)"
-      }
+      },
+      "seed_pmids": [
+        "35234840",
+        "19332185",
+        "15842577",
+        "12907325",
+        "15456339",
+        "9620515"
+      ]
     },
     {
       "id": "T-piroxicam",
@@ -194,7 +223,15 @@
         "name": "drug_piroxicam_arthralgia",
         "text": "piroxicam lowers joint pain",
         "claim": ".effect piroxicam .neg (.phenotype arthralgia)"
-      }
+      },
+      "seed_pmids": [
+        "40050536",
+        "30192341",
+        "11075311",
+        "15857212",
+        "8630638",
+        "9035015"
+      ]
     },
     {
       "id": "T-ketoprofen",
@@ -211,7 +248,15 @@
         "name": "drug_ketoprofen_arthralgia",
         "text": "ketoprofen lowers joint pain",
         "claim": ".effect ketoprofen .neg (.phenotype arthralgia)"
-      }
+      },
+      "seed_pmids": [
+        "20133510",
+        "8588120",
+        "8222739",
+        "8148854",
+        "9365082",
+        "1306600"
+      ]
     },
     {
       "id": "T-meloxicam",
@@ -228,7 +273,15 @@
         "name": "drug_meloxicam_arthralgia",
         "text": "meloxicam lowers joint pain",
         "claim": ".effect meloxicam .neg (.phenotype arthralgia)"
-      }
+      },
+      "seed_pmids": [
+        "18257347",
+        "21773714",
+        "19960973",
+        "18807725",
+        "11339515",
+        "11908554"
+      ]
     },
     {
       "id": "T-indomethacin",
@@ -245,7 +298,15 @@
         "name": "drug_indomethacin_arthralgia",
         "text": "indomethacin lowers joint pain",
         "claim": ".effect indomethacin .neg (.phenotype arthralgia)"
-      }
+      },
+      "seed_pmids": [
+        "22974284",
+        "8778950",
+        "8222739",
+        "1365485",
+        "2272188",
+        "2457523"
+      ]
     },
     {
       "id": "T-etodolac",
@@ -279,7 +340,14 @@
         "name": "drug_valdecoxib_arthralgia",
         "text": "valdecoxib lowers joint pain",
         "claim": ".effect valdecoxib .neg (.phenotype arthralgia)"
-      }
+      },
+      "seed_pmids": [
+        "15842577",
+        "17692722",
+        "16178945",
+        "15476906",
+        "12810937"
+      ]
     },
     {
       "id": "T-diflunisal",
@@ -296,7 +364,14 @@
         "name": "drug_diflunisal_arthralgia",
         "text": "diflunisal lowers joint pain",
         "claim": ".effect diflunisal .neg (.phenotype arthralgia)"
-      }
+      },
+      "seed_pmids": [
+        "2692819",
+        "3161703",
+        "6391932",
+        "7222718",
+        "7043728"
+      ]
     },
     {
       "id": "T-aceclofenac",
@@ -313,7 +388,14 @@
         "name": "drug_aceclofenac_arthralgia",
         "text": "aceclofenac lowers joint pain",
         "claim": ".effect aceclofenac .neg (.phenotype arthralgia)"
-      }
+      },
+      "seed_pmids": [
+        "27989618",
+        "8853164",
+        "8778950",
+        "8588120",
+        "8829889"
+      ]
     },
     {
       "id": "T-methylprednisoloneHemisuccinate",
@@ -331,7 +413,15 @@
         "name": "drug_methylprednisoloneHemisuccinate_cytokineProduction",
         "text": "methylprednisolone hemisuccinate lowers inflammatory cytokine production",
         "claim": ".effect methylprednisoloneHemisuccinate .neg (.process s_inflammatoryCytokineProduction)"
-      }
+      },
+      "seed_pmids": [
+        "42343451",
+        "42720931",
+        "42908796",
+        "41766909",
+        "39469322",
+        "40486722"
+      ]
     },
     {
       "id": "T-dexamethasonePhosphoricAcid",
@@ -403,7 +493,11 @@
         "name": "drug_triamcinoloneAcetonide_cytokineProduction",
         "text": "triamcinolone acetonide lowers inflammatory cytokine production",
         "claim": ".effect triamcinoloneAcetonide .neg (.process s_inflammatoryCytokineProduction)"
-      }
+      },
+      "seed_pmids": [
+        "41716676",
+        "36864226"
+      ]
     },
     {
       "id": "T-cortisoneAcetate",
@@ -421,7 +515,15 @@
         "name": "drug_cortisoneAcetate_cytokineProduction",
         "text": "cortisone acetate lowers inflammatory cytokine production",
         "claim": ".effect cortisoneAcetate .neg (.process s_inflammatoryCytokineProduction)"
-      }
+      },
+      "seed_pmids": [
+        "43105291",
+        "35426113",
+        "31646548",
+        "30401463",
+        "22378812",
+        "21210348"
+      ]
     },
     {
       "id": "T-dexamethasone",
@@ -457,7 +559,15 @@
         "name": "drug_hydrocortisone_cytokineProduction",
         "text": "hydrocortisone lowers inflammatory cytokine production",
         "claim": ".effect hydrocortisone .neg (.process s_inflammatoryCytokineProduction)"
-      }
+      },
+      "seed_pmids": [
+        "23425281",
+        "22187054",
+        "17706915",
+        "21365318",
+        "8842418",
+        "2281828"
+      ]
     },
     {
       "id": "T-prednisone",
@@ -475,7 +585,15 @@
         "name": "drug_prednisone_cytokineProduction",
         "text": "prednisone lowers inflammatory cytokine production",
         "claim": ".effect prednisone .neg (.process s_inflammatoryCytokineProduction)"
-      }
+      },
+      "seed_pmids": [
+        "43012796",
+        "42720931",
+        "41333011",
+        "41905370",
+        "42575539",
+        "42633193"
+      ]
     },
     {
       "id": "T-methylprednisolone",
@@ -493,7 +611,15 @@
         "name": "drug_methylprednisolone_cytokineProduction",
         "text": "methylprednisolone lowers inflammatory cytokine production",
         "claim": ".effect methylprednisolone .neg (.process s_inflammatoryCytokineProduction)"
-      }
+      },
+      "seed_pmids": [
+        "42343451",
+        "42720931",
+        "42908796",
+        "41766909",
+        "39469322",
+        "40486722"
+      ]
     },
     {
       "id": "T-etanercept",
@@ -888,7 +1014,13 @@
         "name": "drug_penicillamine_rheumatoidFactor",
         "text": "penicillamine lowers rheumatoid factor",
         "claim": ".effect penicillamine .neg (.phenotype rheumatoidFactorPositive)"
-      }
+      },
+      "seed_pmids": [
+        "9194208",
+        "104378",
+        "6986149",
+        "7013056"
+      ]
     },
     {
       "id": "G-PTPN22",
@@ -968,7 +1100,10 @@
         "name": "gene_STAT4_cytokineSignalling",
         "text": "STAT4 raises cytokine-mediated signalling",
         "claim": ".effect g_stat4 .pos (.process s_jakSTATSignaling)"
-      }
+      },
+      "seed_pmids": [
+        "14688310"
+      ]
     },
     {
       "id": "G-IL6R",
@@ -984,7 +1119,10 @@
         "name": "gene_IL6R_cytokineSignalling",
         "text": "IL6R raises cytokine-mediated signalling",
         "claim": ".effect g_il6r .pos (.process s_jakSTATSignaling)"
-      }
+      },
+      "seed_pmids": [
+        "12794819"
+      ]
     },
     {
       "id": "G-TYK2",
@@ -1032,7 +1170,10 @@
         "name": "gene_REL_nfkb",
         "text": "REL raises NF-kB activation",
         "claim": ".effect g_rel .pos (.phenotype s_nfBActivation)"
-      }
+      },
+      "seed_pmids": [
+        "22065573"
+      ]
     },
     {
       "id": "G-PADI4",
@@ -1080,6 +1221,215 @@
         "name": "gene_IRF4_bCells",
         "text": "IRF4 raises B cell and plasma cell responses",
         "claim": ".effect g_irf4 .pos (.phenotype s_bCellAndPlasmaCellResponses)"
+      }
+    },
+    {
+      "id": "G-IL12B",
+      "checklist": "genes",
+      "item_id": "HGNC:5970",
+      "item_label": "IL12B",
+      "go_step": "2",
+      "agent": "IL12B (IL-12/IL-23 p40)",
+      "effect": "raises",
+      "target": "Inflammatory Cytokine Production (synovial cytokines)",
+      "meaning": "IL12B encodes p40, the shared subunit of IL-12 and IL-23; IL-12 induces IFN-gamma and IL-23 induces IL-17 production by T and NK cells, and loss of p40 abolishes both. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with rheumatoid arthritis alone is not the link.",
+      "seed_pmids": [
+        "16482511",
+        "1674604",
+        "11114383",
+        "12023369",
+        "15265908",
+        "16751425",
+        "17888176",
+        "19088061",
+        "20027291",
+        "1673147"
+      ],
+      "lean": {
+        "name": "gene_IL12B_cytokines",
+        "text": "IL12B raises cytokine production",
+        "claim": ".effect g_il12b .pos (.process s_inflammatoryCytokineProduction)"
+      }
+    },
+    {
+      "id": "G-IL23R",
+      "checklist": "genes",
+      "item_id": "HGNC:19100",
+      "item_label": "IL23R",
+      "go_step": "2",
+      "agent": "IL23R (IL-23 receptor)",
+      "effect": "raises",
+      "target": "Inflammatory Cytokine Production (synovial cytokines)",
+      "meaning": "The IL-23 receptor carries IL-23's signal in Th17 and other lymphocytes and drives their production of IL-17, IL-22 and IFN-gamma; loss of IL-23R lowers it. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with rheumatoid arthritis alone is not the link.",
+      "seed_pmids": [
+        "11114383",
+        "12023369",
+        "16751425",
+        "20027291"
+      ],
+      "lean": {
+        "name": "gene_IL23R_cytokines",
+        "text": "IL23R raises cytokine production",
+        "claim": ".effect g_il23r .pos (.process s_inflammatoryCytokineProduction)"
+      }
+    },
+    {
+      "id": "G-IL12RB2",
+      "checklist": "genes",
+      "item_id": "HGNC:5972",
+      "item_label": "IL12RB2",
+      "go_step": "2",
+      "agent": "IL12RB2 (IL-12 receptor beta 2)",
+      "effect": "raises",
+      "target": "Inflammatory Cytokine Production (synovial cytokines)",
+      "meaning": "IL-12 receptor beta 2 is the signalling chain of the IL-12 receptor; it is needed for IL-12-induced IFN-gamma production by T and NK cells. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with rheumatoid arthritis alone is not the link.",
+      "seed_pmids": [
+        "11114383",
+        "19088061"
+      ],
+      "lean": {
+        "name": "gene_IL12RB2_cytokines",
+        "text": "IL12RB2 raises cytokine production",
+        "claim": ".effect g_il12rb2 .pos (.process s_inflammatoryCytokineProduction)"
+      }
+    },
+    {
+      "id": "G-GATA3",
+      "checklist": "genes",
+      "item_id": "HGNC:4172",
+      "item_label": "GATA3",
+      "go_step": "2",
+      "agent": "GATA3",
+      "effect": "raises",
+      "target": "Inflammatory Cytokine Production (synovial cytokines)",
+      "meaning": "The transcription factor GATA3 drives Th2 differentiation and Th2 cytokine production (IL-4, IL-5, IL-13); loss of GATA3 abolishes Th2 cytokine production. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with rheumatoid arthritis alone is not the link.",
+      "seed_pmids": [
+        "20368097",
+        "20554961",
+        "2017177",
+        "20484083"
+      ],
+      "lean": {
+        "name": "gene_GATA3_cytokines",
+        "text": "GATA3 raises cytokine production",
+        "claim": ".effect g_gata3 .pos (.process s_inflammatoryCytokineProduction)"
+      }
+    },
+    {
+      "id": "G-IRF5",
+      "checklist": "genes",
+      "item_id": "HGNC:6120",
+      "item_label": "IRF5",
+      "go_step": "2",
+      "agent": "IRF5",
+      "effect": "raises",
+      "target": "Inflammatory Cytokine Production (synovial cytokines)",
+      "meaning": "The transcription factor IRF5 drives inflammatory cytokine production (TNF, IL-6, IL-12, IL-23) by macrophages after TLR signalling; loss of IRF5 lowers it. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with rheumatoid arthritis alone is not the link.",
+      "seed_pmids": [
+        "22412986",
+        "29046356",
+        "32433612"
+      ],
+      "lean": {
+        "name": "gene_IRF5_cytokines",
+        "text": "IRF5 raises cytokine production",
+        "claim": ".effect g_irf5 .pos (.process s_inflammatoryCytokineProduction)"
+      }
+    },
+    {
+      "id": "G-TNFSF4",
+      "checklist": "genes",
+      "item_id": "HGNC:11934",
+      "item_label": "TNFSF4",
+      "go_step": "2",
+      "agent": "TNFSF4 (OX40 ligand)",
+      "effect": "raises",
+      "target": "Inflammatory Cytokine Production (synovial cytokines)",
+      "meaning": "OX40 ligand (TNFSF4) co-stimulates activated T cells through OX40 and raises their cytokine production; blocking or losing OX40L lowers it. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with rheumatoid arthritis alone is not the link.",
+      "seed_pmids": [
+        "18501882",
+        "20844189"
+      ],
+      "lean": {
+        "name": "gene_TNFSF4_cytokines",
+        "text": "TNFSF4 raises cytokine production",
+        "claim": ".effect g_tnfsf4 .pos (.process s_inflammatoryCytokineProduction)"
+      }
+    },
+    {
+      "id": "G-CCN4",
+      "checklist": "genes",
+      "item_id": "HGNC:12769",
+      "item_label": "CCN4",
+      "go_step": "2",
+      "agent": "CCN4 (WISP1)",
+      "effect": "raises",
+      "target": "Inflammatory Cytokine Production (synovial cytokines)",
+      "meaning": "CCN4 (WISP1) is a matricellular protein that raises inflammatory cytokine production (such as IL-6) by synovial fibroblasts and macrophages. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with rheumatoid arthritis alone is not the link.",
+      "seed_pmids": [
+        "25281430"
+      ],
+      "lean": {
+        "name": "gene_CCN4_cytokines",
+        "text": "CCN4 raises cytokine production",
+        "claim": ".effect g_ccn4 .pos (.process s_inflammatoryCytokineProduction)"
+      }
+    },
+    {
+      "id": "G-ICOS",
+      "checklist": "genes",
+      "item_id": "HGNC:5351",
+      "item_label": "ICOS",
+      "go_step": "1",
+      "agent": "ICOS",
+      "effect": "raises",
+      "target": "Autoimmune Response (T-cell activation and differentiation)",
+      "meaning": "The co-stimulatory receptor ICOS on activated T cells drives their activation and T follicular helper differentiation, which help autoreactive B cells; ICOS deficiency lowers it. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with rheumatoid arthritis alone is not the link.",
+      "seed_pmids": [
+        "27135603"
+      ],
+      "lean": {
+        "name": "gene_ICOS_autoimmuneResponse",
+        "text": "ICOS raises the autoimmune response",
+        "claim": ".effect g_icos .pos (.phenotype s_autoimmuneResponse)"
+      }
+    },
+    {
+      "id": "G-NFKBIA",
+      "checklist": "genes",
+      "item_id": "HGNC:7797",
+      "item_label": "NFKBIA",
+      "go_step": "9",
+      "agent": "NFKBIA (IkappaB-alpha)",
+      "effect": "lowers",
+      "target": "NF-kB Activation",
+      "meaning": "IkappaB-alpha (NFKBIA) holds NF-kB in the cytoplasm and terminates its activation; its loss or degradation raises NF-kB activation and inflammatory cytokine production. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with rheumatoid arthritis alone is not the link.",
+      "seed_pmids": [
+        "16968406"
+      ],
+      "lean": {
+        "name": "gene_NFKBIA_nfkb",
+        "text": "NFKBIA lowers NF-kB activation",
+        "claim": ".effect g_nfkbia .neg (.phenotype s_nfBActivation)"
+      }
+    },
+    {
+      "id": "G-EOMES",
+      "checklist": "genes",
+      "item_id": "HGNC:3372",
+      "item_label": "EOMES",
+      "go_step": "15",
+      "agent": "EOMES (eomesodermin)",
+      "effect": "raises",
+      "target": "Synovial Cellular Heterogeneity (leukocyte activation)",
+      "meaning": "The transcription factor eomesodermin drives the effector differentiation and activation of CD8 T cells and NK cells (cytotoxic function, IFN-gamma). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with rheumatoid arthritis alone is not the link.",
+      "seed_pmids": [
+        "17566017"
+      ],
+      "lean": {
+        "name": "gene_EOMES_leukocyteActivation",
+        "text": "EOMES raises leukocyte activation",
+        "claim": ".effect g_eomes .pos (.process s_synovialCellularHeterogeneity)"
       }
     }
   ]

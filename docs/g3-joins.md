@@ -871,3 +871,89 @@ Rerun (cached, so free):
         --out BioLean/Lib/Diseases/RheumatoidArthritis/Chains.lean
     scripts/dev/lake.sh build BioLean.Lib.Diseases.RheumatoidArthritis.Chains
     uv run python scripts/coverage/g3.py --disease rheumatoid_arthritis
+||||||| parent of fa4df45 (G3.8d: RA genes from GO annotations, trial seeds for treatments (genes 7 to 16 of 72))
+
+
+## G3.8d: rheumatoid arthritis, the last genes and treatments
+
+**Step out first (rule 4): why 60 of the 72 checklist genes had no link.** None was searched and failed: they had no
+link written, because the model had no entity for them (the DisMech skeleton names 12 checklist genes; G3.8c linked
+those 12). The checklist is Open Targets genetic association (GWAS loci), and the join needs *gene acts on a step*.
+What each source gives, asked live on 2026-12-12:
+
+| source | gives per RA gene | use |
+|---|---|---|
+| GWAS Catalog (REST v2) | the study PMID of each association: 56 of 72 genes have 2 or more RA studies as mapped gene, 4 have 1, 12 none (the 12 come from Open Targets' other evidence) | association only; no step. Counts only if a gene may join the disease itself (Blocked on Dan) |
+| Open Targets 26.09 | the same GWAS studies (L2G credible sets) plus literature co-mentions | association only |
+| DisGeNET | gene to disease with PMIDs and sentences | now needs a licence key (the API answered 401); association only |
+| ClinVar | germline variant to condition | RA is not Mendelian; no gene-to-step evidence |
+| DisMech | papers per step, genes per step | already used: the 12 skeleton genes |
+| **GO annotations (GOA, release 2026-08-05)** | **gene to process, with the PMID of the experiment** | **gene to step**: `scripts/diseases/gene_steps.py` |
+
+`gene_steps.py` is G3.12's target-to-step join with the checklist gene in place of a drug's target: a human GO process
+annotation that is a step's GO process, below it (`part`) or regulating it (`regulates`), broad processes cut as in
+G3.12; the PMIDs of experimental annotations (EXP, IDA, IMP, IGI, IPI, IEP and the high-throughput codes) become seed
+papers. It writes `data/diseases/joins/gene_steps.tsv` and a summary for every disease with genes and steps. For RA,
+**29 of 72 genes reach a step, 26 by a curated annotation, 18 with an experimental PMID**; 43 reach no step at all
+(no GO process of theirs is at or under one of RA's 9 steps with a specific GO term). Steps 6, 7, 11, 12 and 13 have no
+GO process in DisMech, so a gene acting there (IRF4 on B cells) is not found this way.
+
+**Links.** 10 new gene links on the GO-placed step, each with GO's papers as `seed_pmids`: IL12B, IL23R, IL12RB2,
+GATA3, IRF5, TNFSF4, CCN4 (raise cytokine production, step 2); ICOS (raises the autoimmune response, step 1); NFKBIA
+(lowers NF-kB activation, step 9); EOMES (raises leukocyte activation, step 15). STAT4, REL and IL6R keep their DisMech
+step and gain GO's papers as seeds. The gene entities are in `JoinEntities.lean`.
+
+**Treatments: trial seeds.** `scripts/diseases/trial_seeds.py` asks Europe PMC for randomised trials of the drug in RA
+whose abstract names a topic word, and adds their PMIDs as seeds: NSAIDs with `--topic pain,tenderness` (11 of 13 found
+trials; meclofenamic acid and oxaprozin none), glucocorticoids with `--topic interleukin,cytokine,TNF --any-type`,
+penicillamine with `--topic "rheumatoid factor"`.
+
+**Search (2026-12-12/13), pending route, Haiku 5.5 subagents for every role** (queries, extraction in batches of 2
+calls, checks): the 10 GO-placed genes, the 5 short or empty DisMech genes and the 6 short treatments at 48 papers
+(`--max-papers 48`, cached papers free), the 14 treatments with no sound quote at 12 papers plus their trial seeds.
+Haiku marked 83 new quotes sound; **Opus 5.5 rechecked all 83 and kept 72**
+(`data/evidence/rheumatoid_arthritis/joins-opus/`); its 11 turn-downs are in `joins/rejected.tsv`, now one row per
+quote (the `quote` column; G3.8c's 3 rows stay paper-level). Turned down: NSAID pain relief not said to be joint pain
+or said of both drugs together (4), GATA3 in regulatory T cells, WISP1 with no cell named, ICOS stated only through
+disease susceptibility or "this process", dexamethasone (not IkappaB-alpha) as the agent, IkappaB-alpha's mechanism
+without the step, and an NK maturation subset for EOMES.
+
+| | before (G3.8c, G3.10d) | after |
+|---|---|---|
+| genes at the 2-paper bar | 7 of 72 (9.7 percent) | **16 of 72 (22.2 percent)** |
+| treatments | 30 of 55 (54.5) | **33 of 55 (60.0)** |
+| symptoms | 10 of 45 (22.2) | 10 of 45 (22.2) |
+| steps | 4 of 16 (25.0) | 4 of 16 (25.0) |
+| rheumatoid arthritis's lowest share | 9.7 percent (genes) | **22.2 percent (genes and symptoms)** |
+
+- **Genes joined (9 new):** IRF5 (13 papers), ICOS (7), TNFSF4 (6), NFKBIA (6), GATA3 (5), CCN4 (4), EOMES (3),
+  IL12RB2 (2), and STAT4 (2, at 48 papers with its GO seed). 8 of the 10 GO-placed genes joined; IL12B and IL23R have
+  1 paper each. IL12RB2 also has 2 papers against and EOMES and IL12B 1 each: the read-out marks them contested, and
+  the bar counts supporting papers only. **Still short:** IL6R, PADI2, ETS1 (1 paper each at 48), REL (none).
+- **Treatments joined (3 new):** aceclofenac (2 trial papers), methylprednisolone hemisuccinate (3), hydrocortisone
+  (3). **One paper short:** oxaprozin, ibuprofen, piroxicam, tolmetin, ketoprofen, diflunisal; ibuprofen and
+  ketoprofen also keep PMID 41108024's quote against. **None:** diclofenac, sulindac, meclofenamic acid, meloxicam,
+  indomethacin, valdecoxib, triamcinolone acetonide, cortisone acetate, prednisone, methylprednisolone, penicillamine.
+  Trial abstracts say a drug relieves "pain" in RA patients but rarely "joint pain", and the checker holds to the
+  link's meaning; the glucocorticoids by parent name still find no paper naming the drug and a cytokine.
+- **Cautions.** As for G3.8c, many gene quotes are from mouse or cell studies outside RA (IRF5 in macrophages, NFKBIA
+  in cell lines); they state the gene's action on the step, not in RA synovium. No person has checked the marks.
+
+Rerun (cached, so free):
+
+    L=data/evidence/rheumatoid_arthritis_join_links.json; D=data/evidence/rheumatoid_arthritis/joins
+    uv run python scripts/diseases/gene_steps.py
+    uv run python scripts/diseases/trial_seeds.py $L "rheumatoid arthritis" T-tolmetin,T-oxaprozin,T-diclofenac,T-sulindac,T-meclofenamicAcid,T-ibuprofen,T-piroxicam,T-ketoprofen,T-meloxicam,T-indomethacin,T-valdecoxib,T-diflunisal,T-aceclofenac --topic pain,tenderness --n 6
+    uv run python scripts/diseases/trial_seeds.py $L "rheumatoid arthritis" T-methylprednisoloneHemisuccinate,T-triamcinoloneAcetonide,T-cortisoneAcetate,T-hydrocortisone,T-prednisone,T-methylprednisolone --topic interleukin,cytokine,TNF --any-type --n 6
+    uv run python scripts/diseases/trial_seeds.py $L "rheumatoid arthritis" T-penicillamine --topic "rheumatoid factor" --n 6
+    COMMON="--links $L --out $D --searcher-model haiku --checker-model haiku --rejected $D/rejected.tsv --pending FILE \
+        --lean BioLean/Lib/Diseases/RheumatoidArthritis/JoinStatements.lean"
+    uv run python scripts/evidence/link_evidence.py run $COMMON --max-papers 48 --ids G-IL12B,G-IL23R,G-IL12RB2,G-GATA3,G-IRF5,G-TNFSF4,G-CCN4,G-ICOS,G-NFKBIA,G-EOMES,G-IL6R,G-PADI2,G-ETS1,G-STAT4,G-REL,T-oxaprozin,T-ibuprofen,T-piroxicam,T-aceclofenac,T-methylprednisoloneHemisuccinate,T-hydrocortisone
+    uv run python scripts/evidence/link_evidence.py run $COMMON --max-papers 12 --ids T-tolmetin,T-diclofenac,T-sulindac,T-meclofenamicAcid,T-ketoprofen,T-meloxicam,T-indomethacin,T-valdecoxib,T-diflunisal,T-triamcinoloneAcetonide,T-cortisoneAcetate,T-prednisone,T-methylprednisolone,T-penicillamine
+    uv run python scripts/evidence/link_evidence.py check --links $L --quotes $D-opus/haiku-sound.tsv --out $D-opus --checker-model opus
+    uv run python scripts/diseases/render_joins.py $L BioLean/Lib/Diseases/RheumatoidArthritis/JoinStatements.lean \
+        BioLean/Lib/Diseases/RheumatoidArthritis/Joins.lean
+    uv run python scripts/coverage/g3.py --disease rheumatoid_arthritis
+
+Trial seeds come from a live Europe PMC search, so a rerun of `trial_seeds.py` may add new trials; the links file
+keeps the seeds used here.

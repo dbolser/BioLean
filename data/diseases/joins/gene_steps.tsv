@@ -1,0 +1,489 @@
+slug	gene	hgnc_id	accession	step_index	step_name	step_go	step_go_proteins	relation	via	evidence	curated	pmids
+parkinsons	ATP13A2	HGNC:30213	Q9NQ11	5	Mitochondrial Dysfunction	GO:0000422	70	regulates	GO:1903146	TAS	yes	
+parkinsons	ATP13A2	HGNC:30213	Q9NQ11	5	Mitochondrial Dysfunction	GO:0007005	307	regulates	GO:0010821	IBA; IDA; IEA; IMP	yes	22186024; 22198378
+parkinsons	ATP13A2	HGNC:30213	Q9NQ11	6	PGC-1alpha Transcriptional Program Repression	GO:0007005	307	regulates	GO:0010821	IBA; IDA; IEA; IMP	yes	22186024; 22198378
+parkinsons	ATP13A2	HGNC:30213	Q9NQ11	13	Autophagy-Lysosome Pathway Dysfunction	GO:0006914	268	part	GO:0006914; GO:0016243; GO:0061909; GO:1905037	IBA; IDA; IEA; IMP	yes	22186024; 27278822; 30538141
+parkinsons	ATP13A2	HGNC:30213	Q9NQ11	13	Autophagy-Lysosome Pathway Dysfunction	GO:0061684	7	regulates	GO:1904714	TAS	yes	
+parkinsons	ATP13A2	HGNC:30213	Q9NQ11	14	LRRK2 GTPase Domain Dysregulation	GO:0006914	268	part	GO:0006914; GO:0016243; GO:0061909; GO:1905037	IBA; IDA; IEA; IMP	yes	22186024; 27278822; 30538141
+parkinsons	ATP13A2	HGNC:30213	Q9NQ11	26	Calcium Dysregulation	GO:0055074	210	part	GO:0006874	IBA; IDA	yes	22186024
+parkinsons	ATP13A2	HGNC:30213	Q9NQ11	29	Iron Accumulation and Ferroptosis	GO:0006879	82	part	GO:0006879	IMP	yes	26818499
+parkinsons	CHCHD2	HGNC:21645	Q9Y6H1	5	Mitochondrial Dysfunction	GO:0006119	112	regulates	GO:1905448	IGI	yes	28589937
+parkinsons	CHCHD2	HGNC:21645	Q9Y6H1	5	Mitochondrial Dysfunction	GO:0007005	307	part	GO:0007005	IBA; IEA	yes	
+parkinsons	CHCHD2	HGNC:21645	Q9Y6H1	6	PGC-1alpha Transcriptional Program Repression	GO:0007005	307	part	GO:0007005	IBA; IEA	yes	
+parkinsons	DNAJC6	HGNC:15469	O75061	28	Synaptic Dysfunction	GO:0048488	54	part	GO:0016191	IBA; IEA; ISS	yes	
+parkinsons	DNAJC6	HGNC:15469	O75061	28	Synaptic Dysfunction	GO:0099504	143	part	GO:0016191; GO:0036465	IBA; IEA; ISS	yes	
+parkinsons	FBXO7	HGNC:13586	Q9Y3I1	5	Mitochondrial Dysfunction	GO:0000422	70	part	GO:0000422	IMP	yes	23933751
+parkinsons	FBXO7	HGNC:13586	Q9Y3I1	13	Autophagy-Lysosome Pathway Dysfunction	GO:0006914	268	part	GO:0000422	IMP	yes	23933751
+parkinsons	FBXO7	HGNC:13586	Q9Y3I1	14	LRRK2 GTPase Domain Dysregulation	GO:0006914	268	part	GO:0000422	IMP	yes	23933751
+parkinsons	GBA1	HGNC:4177	P04062	7	MAPK Dysregulation	GO:0000165	167	regulates	GO:0043409	IMP	yes	19279008
+parkinsons	GBA1	HGNC:4177	P04062	8	Neuroinflammation	GO:0032635	0	regulates	GO:0032715	IDA	yes	19279008
+parkinsons	GBA1	HGNC:4177	P04062	13	Autophagy-Lysosome Pathway Dysfunction	GO:0006914	268	part	GO:0006914	IEA; IMP	yes	27378698
+parkinsons	GBA1	HGNC:4177	P04062	14	LRRK2 GTPase Domain Dysregulation	GO:0006914	268	part	GO:0006914	IEA; IMP	yes	27378698
+parkinsons	LRRK2	HGNC:18618	Q5S007	5	Mitochondrial Dysfunction	GO:0007005	307	part	GO:0007005	IMP	yes	22764206
+parkinsons	LRRK2	HGNC:18618	Q5S007	5	Mitochondrial Dysfunction	GO:0072593	78	regulates	GO:2000377	IMP	yes	24576675
+parkinsons	LRRK2	HGNC:18618	Q5S007	6	PGC-1alpha Transcriptional Program Repression	GO:0007005	307	part	GO:0007005	IMP	yes	22764206
+parkinsons	LRRK2	HGNC:18618	Q5S007	7	MAPK Dysregulation	GO:0000165	167	part	GO:0000165; GO:0007254	IDA	yes	17200152; 19302196
+parkinsons	LRRK2	HGNC:18618	Q5S007	7	MAPK Dysregulation	GO:0007254	45	part	GO:0007254	IDA	yes	19302196
+parkinsons	LRRK2	HGNC:18618	Q5S007	8	Neuroinflammation	GO:0001774	39	regulates	GO:1903980	IEA	no	
+parkinsons	LRRK2	HGNC:18618	Q5S007	8	Neuroinflammation	GO:0032640	0	regulates	GO:0032760	IEA	no	
+parkinsons	LRRK2	HGNC:18618	Q5S007	13	Autophagy-Lysosome Pathway Dysfunction	GO:0006914	268	regulates	GO:0010506; GO:0010508; GO:0016242; GO:1902902	IBA; IEA; IMP; ISS	yes	19640926; 22012985; 23916833; 24211199
+parkinsons	LRRK2	HGNC:18618	Q5S007	14	LRRK2 GTPase Domain Dysregulation	GO:0006914	268	regulates	GO:0010506; GO:0010508; GO:0016242; GO:1902902	IBA; IEA; IMP; ISS	yes	19640926; 22012985; 23916833; 24211199
+parkinsons	LRRK2	HGNC:18618	Q5S007	21	Loss of Descending Drive to Inhibitory Premotor Neurons	GO:0035249	33	regulates	GO:0051966	IEA; ISS	yes	
+parkinsons	LRRK2	HGNC:18618	Q5S007	25	Oxidative Stress	GO:0072593	78	regulates	GO:2000377	IMP	yes	24576675
+parkinsons	LRRK2	HGNC:18618	Q5S007	27	Endoplasmic Reticulum Stress	GO:0034976	242	regulates	GO:1902236	IMP	yes	21857923
+parkinsons	LRRK2	HGNC:18618	Q5S007	28	Synaptic Dysfunction	GO:0048488	54	regulates	GO:1900242; GO:1900244	IBA; IEA	yes	
+parkinsons	LRRK2	HGNC:18618	Q5S007	28	Synaptic Dysfunction	GO:0099504	143	regulates	GO:1900242; GO:1900244; GO:2000300	IBA; IEA; IMP	yes	23949442
+parkinsons	MAPT	HGNC:6893	P10636	4	Alpha-Synuclein Aggregation	GO:0070841	7	part	GO:1902988	NAS	yes	
+parkinsons	MAPT	HGNC:6893	P10636	5	Mitochondrial Dysfunction	GO:0007005	307	regulates	GO:0090140; GO:0090258	IC; IMP	yes	22920254
+parkinsons	MAPT	HGNC:6893	P10636	5	Mitochondrial Dysfunction	GO:0072593	78	regulates	GO:0032930	IMP	yes	22920254
+parkinsons	MAPT	HGNC:6893	P10636	6	PGC-1alpha Transcriptional Program Repression	GO:0007005	307	regulates	GO:0090140; GO:0090258	IC; IMP	yes	22920254
+parkinsons	MAPT	HGNC:6893	P10636	8	Neuroinflammation	GO:0001774	39	part	GO:0001774	TAS	yes	
+parkinsons	MAPT	HGNC:6893	P10636	9	Reactive Astrogliosis	GO:0048143	16	part	GO:0048143	TAS	yes	
+parkinsons	MAPT	HGNC:6893	P10636	13	Autophagy-Lysosome Pathway Dysfunction	GO:0006914	268	regulates	GO:0010506	IGI	yes	19074461
+parkinsons	MAPT	HGNC:6893	P10636	14	LRRK2 GTPase Domain Dysregulation	GO:0006914	268	regulates	GO:0010506	IGI	yes	19074461
+parkinsons	MAPT	HGNC:6893	P10636	18	Enteric Alpha-Synuclein Seeding	GO:0070841	7	part	GO:1902988	NAS	yes	
+parkinsons	MAPT	HGNC:6893	P10636	20	Pontine Tegmental Alpha-Synuclein Pathology	GO:0070841	7	part	GO:1902988	NAS	yes	
+parkinsons	MAPT	HGNC:6893	P10636	23	Central Alpha-Synuclein Initiation	GO:0070841	7	part	GO:1902988	NAS	yes	
+parkinsons	MAPT	HGNC:6893	P10636	25	Oxidative Stress	GO:0072593	78	regulates	GO:0032930	IMP	yes	22920254
+parkinsons	PARK7	HGNC:16369	Q99497	1	Dopaminergic Neuron Loss	GO:0042416	6	regulates	GO:1903181	IDA	yes	19703902
+parkinsons	PARK7	HGNC:16369	Q99497	5	Mitochondrial Dysfunction	GO:0000422	70	regulates	GO:1903599	NAS	yes	
+parkinsons	PARK7	HGNC:16369	Q99497	5	Mitochondrial Dysfunction	GO:0006119	112	regulates	GO:1902958	IEA; IMP	yes	19822128
+parkinsons	PARK7	HGNC:16369	Q99497	5	Mitochondrial Dysfunction	GO:0007005	307	part	GO:0007005	IEA; ISS	yes	
+parkinsons	PARK7	HGNC:16369	Q99497	5	Mitochondrial Dysfunction	GO:0072593	78	part	GO:0019430; GO:0042743; GO:0061691	IDA	yes	14749723; 24567322
+parkinsons	PARK7	HGNC:16369	Q99497	6	PGC-1alpha Transcriptional Program Repression	GO:0007005	307	part	GO:0007005	IEA; ISS	yes	
+parkinsons	PARK7	HGNC:16369	Q99497	13	Autophagy-Lysosome Pathway Dysfunction	GO:0006914	268	regulates	GO:1903599	NAS	yes	
+parkinsons	PARK7	HGNC:16369	Q99497	14	LRRK2 GTPase Domain Dysregulation	GO:0006914	268	regulates	GO:1903599	NAS	yes	
+parkinsons	PARK7	HGNC:16369	Q99497	25	Oxidative Stress	GO:0072593	78	part	GO:0019430; GO:0042743; GO:0061691	IDA	yes	14749723; 24567322
+parkinsons	PARK7	HGNC:16369	Q99497	27	Endoplasmic Reticulum Stress	GO:0034976	242	regulates	GO:1902236	IEA; IGI	yes	14652021
+parkinsons	PARK7	HGNC:16369	Q99497	28	Synaptic Dysfunction	GO:0048488	54	regulates	GO:1900242	IEA	no	
+parkinsons	PARK7	HGNC:16369	Q99497	28	Synaptic Dysfunction	GO:0099504	143	regulates	GO:1900242	IEA	no	
+parkinsons	PINK1	HGNC:14581	Q9BXM7	5	Mitochondrial Dysfunction	GO:0000422	70	part	GO:0000422; GO:0000423	IBA; IDA; IEA; IGI; IMP	yes	20798600; 23933751; 24896179; 33406421; 38081847
+parkinsons	PINK1	HGNC:14581	Q9BXM7	5	Mitochondrial Dysfunction	GO:0006119	112	regulates	GO:0002082; GO:1902958	IDA; TAS	yes	20871098
+parkinsons	PINK1	HGNC:14581	Q9BXM7	5	Mitochondrial Dysfunction	GO:0007005	307	part	GO:0007005	IMP	yes	18560593
+parkinsons	PINK1	HGNC:14581	Q9BXM7	5	Mitochondrial Dysfunction	GO:0072593	78	regulates	GO:0010310; GO:2000377; GO:2000378	IEA; IGI; IMP	yes	18560593; 21138942; 24475098
+parkinsons	PINK1	HGNC:14581	Q9BXM7	6	PGC-1alpha Transcriptional Program Repression	GO:0007005	307	part	GO:0007005	IMP	yes	18560593
+parkinsons	PINK1	HGNC:14581	Q9BXM7	7	MAPK Dysregulation	GO:0000165	167	regulates	GO:0046329	TAS	yes	
+parkinsons	PINK1	HGNC:14581	Q9BXM7	7	MAPK Dysregulation	GO:0007254	45	regulates	GO:0046329	TAS	yes	
+parkinsons	PINK1	HGNC:14581	Q9BXM7	13	Autophagy-Lysosome Pathway Dysfunction	GO:0006914	268	part	GO:0000422; GO:0000423; GO:0016236	IBA; IDA; IEA; IGI; IMP; TAS	yes	20798600; 23933751; 24896179; 33406421; 38081847
+parkinsons	PINK1	HGNC:14581	Q9BXM7	14	LRRK2 GTPase Domain Dysregulation	GO:0006914	268	part	GO:0000422; GO:0000423; GO:0016236	IBA; IDA; IEA; IGI; IMP; TAS	yes	20798600; 23933751; 24896179; 33406421; 38081847
+parkinsons	PINK1	HGNC:14581	Q9BXM7	25	Oxidative Stress	GO:0072593	78	regulates	GO:0010310; GO:2000377; GO:2000378	IEA; IGI; IMP	yes	18560593; 21138942; 24475098
+parkinsons	PRKN	HGNC:8607	O60260	2	Striatal Dopamine Deficiency	GO:0014046	1	regulates	GO:0014059	TAS	yes	
+parkinsons	PRKN	HGNC:8607	O60260	4	Alpha-Synuclein Aggregation	GO:0070841	7	part	GO:0070842	IMP	yes	14645198
+parkinsons	PRKN	HGNC:8607	O60260	5	Mitochondrial Dysfunction	GO:0000422	70	part	GO:0000422; GO:0000423; GO:0061734	IBA; IDA; IEA; IMP	yes	19029340; 23685073; 23933751; 24896179; 25621951; 28017329
+parkinsons	PRKN	HGNC:8607	O60260	5	Mitochondrial Dysfunction	GO:0007005	307	part	GO:0000266; GO:0007005; GO:0043653	IEA; ISS	yes	
+parkinsons	PRKN	HGNC:8607	O60260	5	Mitochondrial Dysfunction	GO:0072593	78	regulates	GO:1903427; GO:2000377; GO:2000378	IEA; IGI; IMP	yes	18541373
+parkinsons	PRKN	HGNC:8607	O60260	6	PGC-1alpha Transcriptional Program Repression	GO:0007005	307	part	GO:0000266; GO:0007005; GO:0043653	IEA; ISS	yes	
+parkinsons	PRKN	HGNC:8607	O60260	7	MAPK Dysregulation	GO:0000165	167	regulates	GO:0046329	ISS	yes	
+parkinsons	PRKN	HGNC:8607	O60260	7	MAPK Dysregulation	GO:0007254	45	regulates	GO:0046329	ISS	yes	
+parkinsons	PRKN	HGNC:8607	O60260	13	Autophagy-Lysosome Pathway Dysfunction	GO:0006914	268	part	GO:0000422; GO:0000423; GO:0016236; GO:0061734	IBA; IDA; IEA; IMP; TAS	yes	19029340; 23685073; 23933751; 24896179; 25621951; 28017329
+parkinsons	PRKN	HGNC:8607	O60260	14	LRRK2 GTPase Domain Dysregulation	GO:0006914	268	part	GO:0000422; GO:0000423; GO:0016236; GO:0061734	IBA; IDA; IEA; IMP; TAS	yes	19029340; 23685073; 23933751; 24896179; 25621951; 28017329
+parkinsons	PRKN	HGNC:8607	O60260	18	Enteric Alpha-Synuclein Seeding	GO:0070841	7	part	GO:0070842	IMP	yes	14645198
+parkinsons	PRKN	HGNC:8607	O60260	20	Pontine Tegmental Alpha-Synuclein Pathology	GO:0070841	7	part	GO:0070842	IMP	yes	14645198
+parkinsons	PRKN	HGNC:8607	O60260	21	Loss of Descending Drive to Inhibitory Premotor Neurons	GO:0035249	33	regulates	GO:0051967	IEA	no	
+parkinsons	PRKN	HGNC:8607	O60260	23	Central Alpha-Synuclein Initiation	GO:0070841	7	part	GO:0070842	IMP	yes	14645198
+parkinsons	PRKN	HGNC:8607	O60260	25	Oxidative Stress	GO:0072593	78	regulates	GO:1903427; GO:2000377; GO:2000378	IEA; IGI; IMP	yes	18541373
+parkinsons	PRKN	HGNC:8607	O60260	27	Endoplasmic Reticulum Stress	GO:0034976	242	part	GO:0034976; GO:0036503	IEA; IMP; NAS	yes	21113145
+parkinsons	PRKN	HGNC:8607	O60260	28	Synaptic Dysfunction	GO:0048488	54	regulates	GO:1900242	IEA	no	
+parkinsons	PRKN	HGNC:8607	O60260	28	Synaptic Dysfunction	GO:0099504	143	regulates	GO:1900242	IEA	no	
+parkinsons	SNCA	HGNC:11138	P37840	1	Dopaminergic Neuron Loss	GO:0042416	6	part	GO:0042416	TAS	yes	
+parkinsons	SNCA	HGNC:11138	P37840	2	Striatal Dopamine Deficiency	GO:0001963	13	part	GO:0001963; GO:0051583	IBA; TAS	yes	
+parkinsons	SNCA	HGNC:11138	P37840	2	Striatal Dopamine Deficiency	GO:0014046	1	regulates	GO:0014059	IEA; TAS	yes	
+parkinsons	SNCA	HGNC:11138	P37840	5	Mitochondrial Dysfunction	GO:0006119	112	regulates	GO:1902957	TAS	yes	
+parkinsons	SNCA	HGNC:11138	P37840	5	Mitochondrial Dysfunction	GO:0072593	78	regulates	GO:1903285; GO:1903426	IDA; TAS	yes	23507046
+parkinsons	SNCA	HGNC:11138	P37840	8	Neuroinflammation	GO:0001774	39	part	GO:0001774	TAS	yes	
+parkinsons	SNCA	HGNC:11138	P37840	13	Autophagy-Lysosome Pathway Dysfunction	GO:0006914	268	regulates	GO:1904715	IMP	yes	20697033
+parkinsons	SNCA	HGNC:11138	P37840	13	Autophagy-Lysosome Pathway Dysfunction	GO:0061684	7	regulates	GO:1904715	IMP	yes	20697033
+parkinsons	SNCA	HGNC:11138	P37840	14	LRRK2 GTPase Domain Dysregulation	GO:0006914	268	regulates	GO:1904715	IMP	yes	20697033
+parkinsons	SNCA	HGNC:11138	P37840	25	Oxidative Stress	GO:0072593	78	regulates	GO:1903285; GO:1903426	IDA; TAS	yes	23507046
+parkinsons	SNCA	HGNC:11138	P37840	26	Calcium Dysregulation	GO:0070588	232	regulates	GO:0051281	IDA	yes	15641770
+parkinsons	SNCA	HGNC:11138	P37840	28	Synaptic Dysfunction	GO:0048488	54	part	GO:0048488	IBA; ISS	yes	
+parkinsons	SNCA	HGNC:11138	P37840	28	Synaptic Dysfunction	GO:0099504	143	part	GO:0016079; GO:0016082; GO:0048488	IBA; IDA; IMP; ISS	yes	28288128; 30404828
+parkinsons	SYNJ1	HGNC:11503	O43426	28	Synaptic Dysfunction	GO:0048488	54	part	GO:0016191; GO:0048488	IBA; IGI; ISS	yes	18093523
+parkinsons	SYNJ1	HGNC:11503	O43426	28	Synaptic Dysfunction	GO:0099504	143	part	GO:0016082; GO:0016191; GO:0036465; GO:0048488	IBA; IGI; IMP; ISS	yes	18093523
+parkinsons	VPS13C	HGNC:23594	Q709C8	5	Mitochondrial Dysfunction	GO:0000422	70	regulates	GO:1905090	IMP	yes	26942284
+parkinsons	VPS13C	HGNC:23594	Q709C8	5	Mitochondrial Dysfunction	GO:0007005	307	part	GO:0007005	IBA; IMP	yes	26942284
+parkinsons	VPS13C	HGNC:23594	Q709C8	6	PGC-1alpha Transcriptional Program Repression	GO:0007005	307	part	GO:0007005	IBA; IMP	yes	26942284
+parkinsons	VPS13C	HGNC:23594	Q709C8	13	Autophagy-Lysosome Pathway Dysfunction	GO:0006914	268	part	GO:0016236	IBA	yes	
+parkinsons	VPS13C	HGNC:23594	Q709C8	14	LRRK2 GTPase Domain Dysregulation	GO:0006914	268	part	GO:0016236	IBA	yes	
+parkinsons	VPS35	HGNC:13487	Q96QK1	1	Dopaminergic Neuron Loss	GO:0042416	6	regulates	GO:1903181	IEA	no	
+parkinsons	VPS35	HGNC:13487	Q96QK1	5	Mitochondrial Dysfunction	GO:0007005	307	part	GO:0043653	IMP	yes	26618722
+parkinsons	VPS35	HGNC:13487	Q96QK1	6	PGC-1alpha Transcriptional Program Repression	GO:0007005	307	part	GO:0043653	IMP	yes	26618722
+parkinsons	VPS35	HGNC:13487	Q96QK1	13	Autophagy-Lysosome Pathway Dysfunction	GO:0006914	268	regulates	GO:0016241	TAS	yes	
+parkinsons	VPS35	HGNC:13487	Q96QK1	14	LRRK2 GTPase Domain Dysregulation	GO:0006914	268	regulates	GO:0016241	TAS	yes	
+alzheimers	APOE	HGNC:613	P02649	1	Amyloid Plaque Formation	GO:0034205	9	regulates	GO:1902004; GO:1902430	IDA	yes	24154541; 24259049
+alzheimers	APOE	HGNC:613	P02649	1	Amyloid Plaque Formation	GO:1990000	29	regulates	GO:1905906; GO:1905907; GO:1905908	IDA; IEA; ISS; TAS	yes	25207746
+alzheimers	APOE	HGNC:613	P02649	2	Neurofibrillary Tangle Formation	GO:1902988	2	regulates	GO:1902998	IDA	yes	24154541
+alzheimers	APOE	HGNC:613	P02649	3	Synaptic Dysfunction	GO:0048167	224	part	GO:0048168; GO:1900272	IDA; TAS	yes	16273551
+alzheimers	APOE	HGNC:613	P02649	8	Vascular Dysfunction	GO:0097242	27	regulates	GO:1900221; GO:1900223	IDA; IEA; ISS	yes	24446231
+alzheimers	APOE	HGNC:613	P02649	9	Glymphatic Clearance Failure	GO:0097242	27	regulates	GO:1900221; GO:1900223	IDA; IEA; ISS	yes	24446231
+alzheimers	APOE	HGNC:613	P02649	12	Intercellular Tau Transmission via Extracellular Vesicles	GO:0009306	93	regulates	GO:0050709	IMP	yes	27044754
+alzheimers	APOE	HGNC:613	P02649	12	Intercellular Tau Transmission via Extracellular Vesicles	GO:1990000	29	regulates	GO:1905906; GO:1905907; GO:1905908	IDA; IEA; ISS; TAS	yes	25207746
+alzheimers	APOE	HGNC:613	P02649	15	Muscarinic M1 Receptor Signaling Loss	GO:0034205	9	regulates	GO:1902004; GO:1902430	IDA	yes	24154541; 24259049
+alzheimers	APOE	HGNC:613	P02649	16	Basal Forebrain Cholinergic Neuron Degeneration	GO:0007271	26	part	GO:0007271	TAS	yes	
+alzheimers	APOE	HGNC:613	P02649	20	Selective Vulnerability of RORB+ Entorhinal Excitatory Neurons	GO:1990000	29	regulates	GO:1905906; GO:1905907; GO:1905908	IDA; IEA; ISS; TAS	yes	25207746
+alzheimers	APOE	HGNC:613	P02649	23	Oligodendrocyte and Myelin Dysfunction	GO:0008203	91	part	GO:0008203	IBA; IDA; IMP	yes	3771793; 9649566
+alzheimers	APP	HGNC:620	P05067	1	Amyloid Plaque Formation	GO:0034205	9	regulates	GO:1902430	IDA	yes	22491325
+alzheimers	APP	HGNC:620	P05067	1	Amyloid Plaque Formation	GO:0150076	50	part	GO:0001774; GO:0002265; GO:0048143	IDA; IGI	yes	15457210; 18723082; 20445063; 22406537; 23152628
+alzheimers	APP	HGNC:620	P05067	1	Amyloid Plaque Formation	GO:1990000	29	part	GO:1990000	EXP; IMP	yes	9737846; 25620700; 26138908
+alzheimers	APP	HGNC:620	P05067	3	Synaptic Dysfunction	GO:0048167	224	part	GO:0048169; GO:1900272; GO:1900273; GO:1900454	IDA; IGI; NAS	yes	15457210; 16636059; 18568035; 19118188; 20974225; 21593310; 23921129
+alzheimers	APP	HGNC:620	P05067	5	Neuroinflammation	GO:0001774	39	part	GO:0001774	IDA; IGI	yes	15457210; 18723082; 22406537
+alzheimers	APP	HGNC:620	P05067	5	Neuroinflammation	GO:0001816	22	regulates	GO:0032722; GO:0032729; GO:0032731; GO:0032755; GO:0032760	IGI	yes	12808450; 17255335; 22198949; 22406537; 29061364
+alzheimers	APP	HGNC:620	P05067	5	Neuroinflammation	GO:0048143	16	part	GO:0002265; GO:0048143	IDA; IGI	yes	15457210; 18723082; 20445063; 23152628
+alzheimers	APP	HGNC:620	P05067	8	Vascular Dysfunction	GO:0097242	27	regulates	GO:1900221	IMP	yes	19057576
+alzheimers	APP	HGNC:620	P05067	9	Glymphatic Clearance Failure	GO:0097242	27	regulates	GO:1900221	IMP	yes	19057576
+alzheimers	APP	HGNC:620	P05067	12	Intercellular Tau Transmission via Extracellular Vesicles	GO:1990000	29	part	GO:1990000	EXP; IMP	yes	9737846; 25620700; 26138908
+alzheimers	APP	HGNC:620	P05067	13	PARP1-Mediated Parthanatos	GO:0150076	50	part	GO:0001774; GO:0002265; GO:0048143	IDA; IGI	yes	15457210; 18723082; 20445063; 22406537; 23152628
+alzheimers	APP	HGNC:620	P05067	14	Adaptive Immune T Cell Response to Tau Pathology	GO:0032609	0	regulates	GO:0032729	IGI	yes	17255335
+alzheimers	APP	HGNC:620	P05067	15	Muscarinic M1 Receptor Signaling Loss	GO:0034205	9	regulates	GO:1902430	IDA	yes	22491325
+alzheimers	APP	HGNC:620	P05067	16	Basal Forebrain Cholinergic Neuron Degeneration	GO:0007271	26	regulates	GO:0032224	IDA	yes	33239400
+alzheimers	APP	HGNC:620	P05067	20	Selective Vulnerability of RORB+ Entorhinal Excitatory Neurons	GO:1990000	29	part	GO:1990000	EXP; IMP	yes	9737846; 25620700; 26138908
+alzheimers	PSEN1	HGNC:9508	P49768	1	Amyloid Plaque Formation	GO:0034205	9	part	GO:0034205	IBA; IDA; IGI; IMP	yes	12297508; 12763021; 26280335; 27608597
+alzheimers	PSEN1	HGNC:9508	P49768	1	Amyloid Plaque Formation	GO:0150076	50	part	GO:0002265; GO:0048143	IGI	yes	20445063; 23152628
+alzheimers	PSEN1	HGNC:9508	P49768	1	Amyloid Plaque Formation	GO:1990000	29	regulates	GO:1905908	IGI	yes	11880515
+alzheimers	PSEN1	HGNC:9508	P49768	5	Neuroinflammation	GO:0001816	22	regulates	GO:0032760	IGI	yes	29061364
+alzheimers	PSEN1	HGNC:9508	P49768	5	Neuroinflammation	GO:0048143	16	part	GO:0002265; GO:0048143	IGI	yes	20445063; 23152628
+alzheimers	PSEN1	HGNC:9508	P49768	12	Intercellular Tau Transmission via Extracellular Vesicles	GO:1990000	29	regulates	GO:1905908	IGI	yes	11880515
+alzheimers	PSEN1	HGNC:9508	P49768	13	PARP1-Mediated Parthanatos	GO:0150076	50	part	GO:0002265; GO:0048143	IGI	yes	20445063; 23152628
+alzheimers	PSEN1	HGNC:9508	P49768	15	Muscarinic M1 Receptor Signaling Loss	GO:0034205	9	part	GO:0034205	IBA; IDA; IGI; IMP	yes	12297508; 12763021; 26280335; 27608597
+alzheimers	PSEN1	HGNC:9508	P49768	20	Selective Vulnerability of RORB+ Entorhinal Excitatory Neurons	GO:1990000	29	regulates	GO:1905908	IGI	yes	11880515
+alzheimers	PSEN2	HGNC:9509	P49810	1	Amyloid Plaque Formation	GO:0034205	9	part	GO:0034205	IBA; IDA	yes	10497236; 10652302; 16752394; 27293189; 27608597; 36272978
+alzheimers	PSEN2	HGNC:9509	P49810	15	Muscarinic M1 Receptor Signaling Loss	GO:0034205	9	part	GO:0034205	IBA; IDA	yes	10497236; 10652302; 16752394; 27293189; 27608597; 36272978
+alzheimers	TREM2	HGNC:17761	Q9NZC2	1	Amyloid Plaque Formation	GO:0150076	50	part	GO:0001774; GO:0002282; GO:0048143; GO:0150076	IEA; ISS	yes	
+alzheimers	TREM2	HGNC:17761	Q9NZC2	1	Amyloid Plaque Formation	GO:1990000	29	regulates	GO:1905907	IEA; ISS	yes	
+alzheimers	TREM2	HGNC:17761	Q9NZC2	5	Neuroinflammation	GO:0001774	39	part	GO:0001774; GO:0002282	IEA; ISS	yes	
+alzheimers	TREM2	HGNC:17761	Q9NZC2	5	Neuroinflammation	GO:0001816	22	regulates	GO:0032675; GO:0032691; GO:0032720; GO:0032733; GO:0071640	IEA; ISS	yes	
+alzheimers	TREM2	HGNC:17761	Q9NZC2	5	Neuroinflammation	GO:0006909	132	part	GO:0006909; GO:0006910; GO:0043277	IEA; IMP; ISS	yes	32514138
+alzheimers	TREM2	HGNC:17761	Q9NZC2	5	Neuroinflammation	GO:0048143	16	part	GO:0048143	IEA; ISS	yes	
+alzheimers	TREM2	HGNC:17761	Q9NZC2	8	Vascular Dysfunction	GO:0097242	27	part	GO:0097242; GO:0150094	IDA; IEA; IMP; ISS	yes	27477018; 33097708
+alzheimers	TREM2	HGNC:17761	Q9NZC2	9	Glymphatic Clearance Failure	GO:0097242	27	part	GO:0097242; GO:0150094	IDA; IEA; IMP; ISS	yes	27477018; 33097708
+alzheimers	TREM2	HGNC:17761	Q9NZC2	10	Autophagy-Lysosomal Dysfunction	GO:0006914	268	regulates	GO:0010507	IEA; ISS	yes	
+alzheimers	TREM2	HGNC:17761	Q9NZC2	12	Intercellular Tau Transmission via Extracellular Vesicles	GO:0009306	93	regulates	GO:0050714	IMP	yes	27044754
+alzheimers	TREM2	HGNC:17761	Q9NZC2	12	Intercellular Tau Transmission via Extracellular Vesicles	GO:1990000	29	regulates	GO:1905907	IEA; ISS	yes	
+alzheimers	TREM2	HGNC:17761	Q9NZC2	13	PARP1-Mediated Parthanatos	GO:0150076	50	part	GO:0001774; GO:0002282; GO:0048143; GO:0150076	IEA; ISS	yes	
+alzheimers	TREM2	HGNC:17761	Q9NZC2	18	Complement-Mediated Microglial Synapse Elimination	GO:0006909	132	part	GO:0006909; GO:0006910; GO:0043277	IEA; IMP; ISS	yes	32514138
+alzheimers	TREM2	HGNC:17761	Q9NZC2	18	Complement-Mediated Microglial Synapse Elimination	GO:0006956	70	regulates	GO:0045960	IEA; ISS	yes	
+alzheimers	TREM2	HGNC:17761	Q9NZC2	18	Complement-Mediated Microglial Synapse Elimination	GO:0150062	4	part	GO:0150062	IEA; ISS	yes	
+alzheimers	TREM2	HGNC:17761	Q9NZC2	20	Selective Vulnerability of RORB+ Entorhinal Excitatory Neurons	GO:1990000	29	regulates	GO:1905907	IEA; ISS	yes	
+alzheimers	TREM2	HGNC:17761	Q9NZC2	25	Microglial Lipid Droplet Accumulation	GO:0006909	132	part	GO:0006909; GO:0006910; GO:0043277	IEA; IMP; ISS	yes	32514138
+type_2_diabetes	GCK	HGNC:4195	P35557	5	Beta Cell Dysfunction	GO:0030073	31	regulates	GO:0032024; GO:0050796	IBA; IMP	yes	8132752; 8878425; 20668700
+type_2_diabetes	GCK	HGNC:4195	P35557	6	Hepatic Glucose Overproduction	GO:0006094	45	regulates	GO:0045721	IMP	yes	8878425
+type_2_diabetes	GCK	HGNC:4195	P35557	11	Incretin Axis Dysfunction	GO:0050796	153	part	GO:0032024; GO:0050796	IBA; IMP	yes	8132752; 8878425; 20668700
+type_2_diabetes	GCK	HGNC:4195	P35557	12	Chronic Hyperglycemia	GO:0042593	213	part	GO:0001678; GO:0042593	IBA; IEA; IMP	yes	8132752; 20668700
+type_1_diabetes	CTSH	HGNC:2535	P09668	6	Autoimmune Destruction of Beta Cells	GO:0001913	12	part	GO:0001913	IEA; ISS	yes	
+type_1_diabetes	IFIH1	HGNC:18873	Q9BYX4	3	Persistent Low-Grade Islet Enteroviral Infection	GO:0019079	16	regulates	GO:0045071	IDA	yes	33727702
+type_1_diabetes	IFIH1	HGNC:18873	Q9BYX4	3	Persistent Low-Grade Islet Enteroviral Infection	GO:0051607	237	part	GO:0051607; GO:0140374	IBA; IDA; IEA	yes	15563593; 21478870; 33727702; 40184173
+type_1_diabetes	IFIH1	HGNC:18873	Q9BYX4	5	Interferon-Driven Beta Cell Response	GO:0051607	237	part	GO:0051607; GO:0140374	IBA; IDA; IEA	yes	15563593; 21478870; 33727702; 40184173
+type_1_diabetes	IL10	HGNC:5962	P22301	5	Interferon-Driven Beta Cell Response	GO:0032602	0	regulates	GO:0071650	TAS	yes	
+type_1_diabetes	IL10	HGNC:5962	P22301	6	Autoimmune Destruction of Beta Cells	GO:0002377	41	regulates	GO:0002639; GO:0045191	IGI; NAS	yes	22962438
+type_1_diabetes	PTPN2	HGNC:9650	P17706	5	Interferon-Driven Beta Cell Response	GO:0060337	67	regulates	GO:0060338; GO:0060339	IEA; IMP	yes	11909529
+type_1_diabetes	TYK2	HGNC:12440	P29597	5	Interferon-Driven Beta Cell Response	GO:0060337	67	part	GO:0060337	IDA; TAS	yes	8232552
+rheumatoid_arthritis	AIRE	HGNC:360	O43918	2	Inflammatory Cytokine Production	GO:0001816	22	regulates	GO:0032722	IEA; ISS	yes	
+rheumatoid_arthritis	AIRE	HGNC:360	O43918	5	Lactate-Mediated Signaling and Epigenetic Modification	GO:0001816	22	regulates	GO:0032722	IEA; ISS	yes	
+rheumatoid_arthritis	AIRE	HGNC:360	O43918	9	NF-κB Activation	GO:0001816	22	regulates	GO:0032722	IEA; ISS	yes	
+rheumatoid_arthritis	AIRE	HGNC:360	O43918	14	Epigenetic Dysregulation of T Cell Function	GO:0030217	147	part	GO:0045060	IBA	yes	
+rheumatoid_arthritis	CCN4	HGNC:12769	O95388	2	Inflammatory Cytokine Production	GO:0001816	22	regulates	GO:0001817	IDA	yes	25281430
+rheumatoid_arthritis	CCN4	HGNC:12769	O95388	5	Lactate-Mediated Signaling and Epigenetic Modification	GO:0001816	22	regulates	GO:0001817	IDA	yes	25281430
+rheumatoid_arthritis	CCN4	HGNC:12769	O95388	9	NF-κB Activation	GO:0001816	22	regulates	GO:0001817	IDA	yes	25281430
+rheumatoid_arthritis	CCR6	HGNC:1607	P51684	14	Epigenetic Dysregulation of T Cell Function	GO:0030217	147	part	GO:1904155; GO:1904156	IEA; ISS	yes	
+rheumatoid_arthritis	CCR6	HGNC:1607	P51684	15	Synovial Cellular Heterogeneity	GO:0002366	181	part	GO:0048290	IEA; ISS	yes	
+rheumatoid_arthritis	CD226	HGNC:16961	Q15762	2	Inflammatory Cytokine Production	GO:0001816	22	regulates	GO:0002729	IEA	no	
+rheumatoid_arthritis	CD226	HGNC:16961	Q15762	5	Lactate-Mediated Signaling and Epigenetic Modification	GO:0001816	22	regulates	GO:0002729	IEA	no	
+rheumatoid_arthritis	CD226	HGNC:16961	Q15762	9	NF-κB Activation	GO:0001816	22	regulates	GO:0002729	IEA	no	
+rheumatoid_arthritis	CLNK	HGNC:17438	Q7Z7G1	2	Inflammatory Cytokine Production	GO:0001816	22	regulates	GO:0002729	IEA	no	
+rheumatoid_arthritis	CLNK	HGNC:17438	Q7Z7G1	5	Lactate-Mediated Signaling and Epigenetic Modification	GO:0001816	22	regulates	GO:0002729	IEA	no	
+rheumatoid_arthritis	CLNK	HGNC:17438	Q7Z7G1	9	NF-κB Activation	GO:0001816	22	regulates	GO:0002729	IEA	no	
+rheumatoid_arthritis	CLNK	HGNC:17438	Q7Z7G1	15	Synovial Cellular Heterogeneity	GO:0002366	181	part	GO:0043303	IBA; IEA	yes	
+rheumatoid_arthritis	CTLA4	HGNC:2505	P16410	14	Epigenetic Dysregulation of T Cell Function	GO:0030217	147	regulates	GO:0045590	IBA; IDA	yes	18641304
+rheumatoid_arthritis	EOMES	HGNC:3372	O95936	14	Epigenetic Dysregulation of T Cell Function	GO:0030217	147	part	GO:0002302	IBA; IEA; IMP	yes	17566017
+rheumatoid_arthritis	EOMES	HGNC:3372	O95936	15	Synovial Cellular Heterogeneity	GO:0002366	181	part	GO:0002302	IBA; IEA; IMP	yes	17566017
+rheumatoid_arthritis	FCGR2A	HGNC:3616	P12318	2	Inflammatory Cytokine Production	GO:0001816	22	regulates	GO:0032760	IBA	yes	
+rheumatoid_arthritis	FCGR2A	HGNC:3616	P12318	5	Lactate-Mediated Signaling and Epigenetic Modification	GO:0001816	22	regulates	GO:0032760	IBA	yes	
+rheumatoid_arthritis	FCGR2A	HGNC:3616	P12318	9	NF-κB Activation	GO:0001816	22	regulates	GO:0032760	IBA	yes	
+rheumatoid_arthritis	GATA3	HGNC:4172	P23771	2	Inflammatory Cytokine Production	GO:0001816	22	regulates	GO:0001817; GO:0032736; GO:0032753; GO:0032754	IDA; IMP; ISS	yes	20368097; 20554961
+rheumatoid_arthritis	GATA3	HGNC:4172	P23771	5	Lactate-Mediated Signaling and Epigenetic Modification	GO:0001816	22	regulates	GO:0001817; GO:0032736; GO:0032753; GO:0032754	IDA; IMP; ISS	yes	20368097; 20554961
+rheumatoid_arthritis	GATA3	HGNC:4172	P23771	9	NF-κB Activation	GO:0001816	22	regulates	GO:0001817; GO:0032736; GO:0032753; GO:0032754	IDA; IMP; ISS	yes	20368097; 20554961
+rheumatoid_arthritis	GATA3	HGNC:4172	P23771	14	Epigenetic Dysregulation of T Cell Function	GO:0030217	147	part	GO:0030217; GO:0045064	IDA	yes	2017177; 20484083
+rheumatoid_arthritis	GATA3	HGNC:4172	P23771	15	Synovial Cellular Heterogeneity	GO:0002366	181	part	GO:0045064	IDA	yes	20484083
+rheumatoid_arthritis	ICOS	HGNC:5351	Q9Y6W8	14	Epigenetic Dysregulation of T Cell Function	GO:0030217	147	part	GO:0061470	IDA	yes	27135603
+rheumatoid_arthritis	IL12B	HGNC:5970	P29460	1	Autoimmune Response	GO:0072538	53	regulates	GO:2000318; GO:2000330	IDA; ISS; NAS	yes	16482511
+rheumatoid_arthritis	IL12B	HGNC:5970	P29460	2	Inflammatory Cytokine Production	GO:0001816	22	regulates	GO:0001817; GO:0032693; GO:0032700; GO:0032725; GO:0032729	IDA; IEA; IMP; NAS; TAS	yes	1674604; 11114383; 12023369; 15265908; 16482511; 16751425; 17888176; 19088061; 20027291
+rheumatoid_arthritis	IL12B	HGNC:5970	P29460	5	Lactate-Mediated Signaling and Epigenetic Modification	GO:0001816	22	regulates	GO:0001817; GO:0032693; GO:0032700; GO:0032725; GO:0032729	IDA; IEA; IMP; NAS; TAS	yes	1674604; 11114383; 12023369; 15265908; 16482511; 16751425; 17888176; 19088061; 20027291
+rheumatoid_arthritis	IL12B	HGNC:5970	P29460	9	NF-κB Activation	GO:0001816	22	regulates	GO:0001817; GO:0032693; GO:0032700; GO:0032725; GO:0032729	IDA; IEA; IMP; NAS; TAS	yes	1674604; 11114383; 12023369; 15265908; 16482511; 16751425; 17888176; 19088061; 20027291
+rheumatoid_arthritis	IL12B	HGNC:5970	P29460	14	Epigenetic Dysregulation of T Cell Function	GO:0030217	147	part	GO:0042093	IDA	yes	1673147
+rheumatoid_arthritis	IL12B	HGNC:5970	P29460	15	Synovial Cellular Heterogeneity	GO:0002366	181	part	GO:0002323	IEA	no	
+rheumatoid_arthritis	IL12RB2	HGNC:5972	Q99665	2	Inflammatory Cytokine Production	GO:0001816	22	regulates	GO:0032729	IDA	yes	11114383; 19088061
+rheumatoid_arthritis	IL12RB2	HGNC:5972	Q99665	5	Lactate-Mediated Signaling and Epigenetic Modification	GO:0001816	22	regulates	GO:0032729	IDA	yes	11114383; 19088061
+rheumatoid_arthritis	IL12RB2	HGNC:5972	Q99665	9	NF-κB Activation	GO:0001816	22	regulates	GO:0032729	IDA	yes	11114383; 19088061
+rheumatoid_arthritis	IL13	HGNC:5973	P35225	2	Inflammatory Cytokine Production	GO:0001816	22	part	GO:0032905	NAS	yes	
+rheumatoid_arthritis	IL13	HGNC:5973	P35225	5	Lactate-Mediated Signaling and Epigenetic Modification	GO:0001816	22	part	GO:0032905	NAS	yes	
+rheumatoid_arthritis	IL13	HGNC:5973	P35225	9	NF-κB Activation	GO:0001816	22	part	GO:0032905	NAS	yes	
+rheumatoid_arthritis	IL23R	HGNC:19100	Q5VWK5	1	Autoimmune Response	GO:0072538	53	regulates	GO:2000318; GO:2000330	ISS; NAS	yes	
+rheumatoid_arthritis	IL23R	HGNC:19100	Q5VWK5	2	Inflammatory Cytokine Production	GO:0001816	22	regulates	GO:0032693; GO:0032725; GO:0032729; GO:0032735; GO:0032740	IC; IDA; IMP; NAS; TAS	yes	11114383; 12023369; 16751425; 20027291
+rheumatoid_arthritis	IL23R	HGNC:19100	Q5VWK5	5	Lactate-Mediated Signaling and Epigenetic Modification	GO:0001816	22	regulates	GO:0032693; GO:0032725; GO:0032729; GO:0032735; GO:0032740	IC; IDA; IMP; NAS; TAS	yes	11114383; 12023369; 16751425; 20027291
+rheumatoid_arthritis	IL23R	HGNC:19100	Q5VWK5	9	NF-κB Activation	GO:0001816	22	regulates	GO:0032693; GO:0032725; GO:0032729; GO:0032735; GO:0032740	IC; IDA; IMP; NAS; TAS	yes	11114383; 12023369; 16751425; 20027291
+rheumatoid_arthritis	IL23R	HGNC:19100	Q5VWK5	14	Epigenetic Dysregulation of T Cell Function	GO:0030217	147	regulates	GO:0043382; GO:2000330	ISS	yes	
+rheumatoid_arthritis	IL23R	HGNC:19100	Q5VWK5	15	Synovial Cellular Heterogeneity	GO:0002366	181	regulates	GO:0043382; GO:2000330	ISS	yes	
+rheumatoid_arthritis	IL2RA	HGNC:6008	P01589	14	Epigenetic Dysregulation of T Cell Function	GO:0030217	147	regulates	GO:0045582	IEA	no	
+rheumatoid_arthritis	IL6R	HGNC:6019	P08887	1	Autoimmune Response	GO:0072538	53	part	GO:0072540	ISS; NAS	yes	
+rheumatoid_arthritis	IL6R	HGNC:6019	P08887	2	Inflammatory Cytokine Production	GO:0001816	22	part	GO:0010573	IDA	yes	12794819
+rheumatoid_arthritis	IL6R	HGNC:6019	P08887	5	Lactate-Mediated Signaling and Epigenetic Modification	GO:0001816	22	part	GO:0010573	IDA	yes	12794819
+rheumatoid_arthritis	IL6R	HGNC:6019	P08887	9	NF-κB Activation	GO:0001816	22	part	GO:0010573	IDA	yes	12794819
+rheumatoid_arthritis	IL6R	HGNC:6019	P08887	14	Epigenetic Dysregulation of T Cell Function	GO:0030217	147	part	GO:0072540	ISS; NAS	yes	
+rheumatoid_arthritis	IL6R	HGNC:6019	P08887	15	Synovial Cellular Heterogeneity	GO:0002366	181	part	GO:0072540	ISS; NAS	yes	
+rheumatoid_arthritis	IRF4	HGNC:6119	Q15306	1	Autoimmune Response	GO:0072538	53	part	GO:0072540	IEA; ISS	yes	
+rheumatoid_arthritis	IRF4	HGNC:6119	Q15306	2	Inflammatory Cytokine Production	GO:0001816	22	regulates	GO:0032733; GO:0032736; GO:0032743; GO:0032753	IDA	yes	12374808
+rheumatoid_arthritis	IRF4	HGNC:6119	Q15306	5	Lactate-Mediated Signaling and Epigenetic Modification	GO:0001816	22	regulates	GO:0032733; GO:0032736; GO:0032743; GO:0032753	IDA	yes	12374808
+rheumatoid_arthritis	IRF4	HGNC:6119	Q15306	9	NF-κB Activation	GO:0001816	22	regulates	GO:0032733; GO:0032736; GO:0032743; GO:0032753	IDA	yes	12374808
+rheumatoid_arthritis	IRF4	HGNC:6119	Q15306	14	Epigenetic Dysregulation of T Cell Function	GO:0030217	147	part	GO:0072540	IEA; ISS	yes	
+rheumatoid_arthritis	IRF4	HGNC:6119	Q15306	15	Synovial Cellular Heterogeneity	GO:0002366	181	part	GO:0072540	IEA; ISS	yes	
+rheumatoid_arthritis	IRF5	HGNC:6120	Q13568	2	Inflammatory Cytokine Production	GO:0001816	22	regulates	GO:0002720; GO:0032481; GO:0032727; GO:0032728; GO:0032735	IDA	yes	22412986; 29046356; 32433612
+rheumatoid_arthritis	IRF5	HGNC:6120	Q13568	5	Lactate-Mediated Signaling and Epigenetic Modification	GO:0001816	22	regulates	GO:0002720; GO:0032481; GO:0032727; GO:0032728; GO:0032735	IDA	yes	22412986; 29046356; 32433612
+rheumatoid_arthritis	IRF5	HGNC:6120	Q13568	9	NF-κB Activation	GO:0001816	22	regulates	GO:0002720; GO:0032481; GO:0032727; GO:0032728; GO:0032735	IDA	yes	22412986; 29046356; 32433612
+rheumatoid_arthritis	MACIR	HGNC:25052	Q96GV9	2	Inflammatory Cytokine Production	GO:0001816	22	regulates	GO:1900016	IBA	yes	
+rheumatoid_arthritis	MACIR	HGNC:25052	Q96GV9	5	Lactate-Mediated Signaling and Epigenetic Modification	GO:0001816	22	regulates	GO:1900016	IBA	yes	
+rheumatoid_arthritis	MACIR	HGNC:25052	Q96GV9	9	NF-κB Activation	GO:0001816	22	regulates	GO:1900016	IBA	yes	
+rheumatoid_arthritis	NFKBIA	HGNC:7797	P25963	2	Inflammatory Cytokine Production	GO:0001816	22	regulates	GO:1900016	IDA	yes	16968406
+rheumatoid_arthritis	NFKBIA	HGNC:7797	P25963	5	Lactate-Mediated Signaling and Epigenetic Modification	GO:0001816	22	regulates	GO:1900016	IDA	yes	16968406
+rheumatoid_arthritis	NFKBIA	HGNC:7797	P25963	9	NF-κB Activation	GO:0001816	22	regulates	GO:1900016	IDA	yes	16968406
+rheumatoid_arthritis	PTPN2	HGNC:9650	P17706	14	Epigenetic Dysregulation of T Cell Function	GO:0030217	147	part	GO:0030217	ISS	yes	
+rheumatoid_arthritis	PTPN22	HGNC:9652	Q9Y2R2	2	Inflammatory Cytokine Production	GO:0001816	22	regulates	GO:0032481; GO:0032715; GO:0032717; GO:0032720; GO:0032729	IMP	yes	23871208; 23991106
+rheumatoid_arthritis	PTPN22	HGNC:9652	Q9Y2R2	5	Lactate-Mediated Signaling and Epigenetic Modification	GO:0001816	22	regulates	GO:0032481; GO:0032715; GO:0032717; GO:0032720; GO:0032729	IMP	yes	23871208; 23991106
+rheumatoid_arthritis	PTPN22	HGNC:9652	Q9Y2R2	9	NF-κB Activation	GO:0001816	22	regulates	GO:0032481; GO:0032715; GO:0032717; GO:0032720; GO:0032729	IMP	yes	23871208; 23991106
+rheumatoid_arthritis	PTPN22	HGNC:9652	Q9Y2R2	14	Epigenetic Dysregulation of T Cell Function	GO:0030217	147	part	GO:0030217	ISS	yes	
+rheumatoid_arthritis	RASGRP1	HGNC:9878	O95267	14	Epigenetic Dysregulation of T Cell Function	GO:0030217	147	regulates	GO:0033089	IEA	no	
+rheumatoid_arthritis	REL	HGNC:9954	Q04864	2	Inflammatory Cytokine Production	GO:0001816	22	regulates	GO:0001818; GO:0032688	IDA; IEA	yes	22065573
+rheumatoid_arthritis	REL	HGNC:9954	Q04864	5	Lactate-Mediated Signaling and Epigenetic Modification	GO:0001816	22	regulates	GO:0001818; GO:0032688	IDA; IEA	yes	22065573
+rheumatoid_arthritis	REL	HGNC:9954	Q04864	9	NF-κB Activation	GO:0001816	22	regulates	GO:0001818; GO:0032688	IDA; IEA	yes	22065573
+rheumatoid_arthritis	RUNX1	HGNC:10471	Q01196	2	Inflammatory Cytokine Production	GO:0001816	22	regulates	GO:0032743	IMP	yes	17377532
+rheumatoid_arthritis	RUNX1	HGNC:10471	Q01196	5	Lactate-Mediated Signaling and Epigenetic Modification	GO:0001816	22	regulates	GO:0032743	IMP	yes	17377532
+rheumatoid_arthritis	RUNX1	HGNC:10471	Q01196	9	NF-κB Activation	GO:0001816	22	regulates	GO:0032743	IMP	yes	17377532
+rheumatoid_arthritis	RUNX1	HGNC:10471	Q01196	14	Epigenetic Dysregulation of T Cell Function	GO:0030217	147	regulates	GO:0043371; GO:0043378	ISS	yes	
+rheumatoid_arthritis	STAT4	HGNC:11365	Q14765	14	Epigenetic Dysregulation of T Cell Function	GO:0030217	147	part	GO:0045063	IDA	yes	14688310
+rheumatoid_arthritis	STAT4	HGNC:11365	Q14765	15	Synovial Cellular Heterogeneity	GO:0002366	181	part	GO:0045063	IDA	yes	14688310
+rheumatoid_arthritis	TNFAIP3	HGNC:11896	P21580	2	Inflammatory Cytokine Production	GO:0001816	22	regulates	GO:0032691; GO:0032703; GO:0032715; GO:0032720	IEA; IMP; ISS	yes	18223652; 28094437
+rheumatoid_arthritis	TNFAIP3	HGNC:11896	P21580	5	Lactate-Mediated Signaling and Epigenetic Modification	GO:0001816	22	regulates	GO:0032691; GO:0032703; GO:0032715; GO:0032720	IEA; IMP; ISS	yes	18223652; 28094437
+rheumatoid_arthritis	TNFAIP3	HGNC:11896	P21580	9	NF-κB Activation	GO:0001816	22	regulates	GO:0032691; GO:0032703; GO:0032715; GO:0032720	IEA; IMP; ISS	yes	18223652; 28094437
+rheumatoid_arthritis	TNFSF4	HGNC:11934	P23510	2	Inflammatory Cytokine Production	GO:0001816	22	regulates	GO:0001819; GO:0002726; GO:0032689; GO:0032700; GO:0032722	IBA; IDA; ISS	yes	18501882; 20844189
+rheumatoid_arthritis	TNFSF4	HGNC:11934	P23510	5	Lactate-Mediated Signaling and Epigenetic Modification	GO:0001816	22	regulates	GO:0001819; GO:0002726; GO:0032689; GO:0032700; GO:0032722	IBA; IDA; ISS	yes	18501882; 20844189
+rheumatoid_arthritis	TNFSF4	HGNC:11934	P23510	9	NF-κB Activation	GO:0001816	22	regulates	GO:0001819; GO:0002726; GO:0032689; GO:0032700; GO:0032722	IBA; IDA; ISS	yes	18501882; 20844189
+rheumatoid_arthritis	TNFSF4	HGNC:11934	P23510	14	Epigenetic Dysregulation of T Cell Function	GO:0030217	147	regulates	GO:0043372; GO:0043382; GO:0045590; GO:0045626; GO:0045630	ISS	yes	
+rheumatoid_arthritis	TNFSF4	HGNC:11934	P23510	15	Synovial Cellular Heterogeneity	GO:0002366	181	regulates	GO:0043382; GO:0045626; GO:0045630; GO:2000572	ISS	yes	
+rheumatoid_arthritis	TRAF3IP2	HGNC:1343	O43734	1	Autoimmune Response	GO:0072538	53	part	GO:0072538	IEA; NAS	yes	
+rheumatoid_arthritis	TRAF3IP2	HGNC:1343	O43734	2	Inflammatory Cytokine Production	GO:0001816	22	regulates	GO:0032736; GO:0032754	NAS	yes	
+rheumatoid_arthritis	TRAF3IP2	HGNC:1343	O43734	5	Lactate-Mediated Signaling and Epigenetic Modification	GO:0001816	22	regulates	GO:0032736; GO:0032754	NAS	yes	
+rheumatoid_arthritis	TRAF3IP2	HGNC:1343	O43734	9	NF-κB Activation	GO:0001816	22	regulates	GO:0032736; GO:0032754	NAS	yes	
+rheumatoid_arthritis	TRAF3IP2	HGNC:1343	O43734	14	Epigenetic Dysregulation of T Cell Function	GO:0030217	147	part	GO:0030217	IEA	no	
+multiple_sclerosis	CBLB	HGNC:1542	Q13191	1	Demyelination	GO:0042110	279	regulates	GO:0050868	IDA; IEA	yes	40101708
+multiple_sclerosis	CD40	HGNC:11919	P25942	3	EBNA1-GlialCAM Molecular Mimicry	GO:0042113	160	part	GO:0042100; GO:0042113	IBA; IEA; NAS	yes	
+multiple_sclerosis	CD5	HGNC:1685	P06127	1	Demyelination	GO:0042110	279	regulates	GO:0031295	IBA	yes	
+multiple_sclerosis	CD86	HGNC:1705	P42081	1	Demyelination	GO:0042110	279	part	GO:0042110	IDA	yes	7527824
+multiple_sclerosis	CD86	HGNC:1705	P42081	3	EBNA1-GlialCAM Molecular Mimicry	GO:0042113	160	part	GO:0042113	ISS	yes	
+multiple_sclerosis	GATA3	HGNC:4172	P23771	1	Demyelination	GO:0042110	279	part	GO:0030217; GO:0045064	IDA	yes	2017177; 20484083
+multiple_sclerosis	IL12A	HGNC:5969	P29459	1	Demyelination	GO:0042110	279	regulates	GO:0042102; GO:0051135; GO:0051142	IDA	yes	11114383; 19088061
+multiple_sclerosis	IL12A	HGNC:5969	P29459	3	EBNA1-GlialCAM Molecular Mimicry	GO:0042113	160	regulates	GO:0030888	NAS	yes	
+multiple_sclerosis	IL2RA	HGNC:6008	P01589	1	Demyelination	GO:0042110	279	regulates	GO:0042102; GO:0042104; GO:0045582	IBA; IEA	yes	
+multiple_sclerosis	IL7R	HGNC:6024	P16871	1	Demyelination	GO:0042110	279	regulates	GO:0045582	NAS	yes	
+multiple_sclerosis	TNFSF14	HGNC:11930	O43557	1	Demyelination	GO:0042110	279	part	GO:0042098; GO:0042110	NAS	yes	
+asthma	ADORA1	HGNC:262	P30542	7	Reduced Club Cell Secretoglobin (CC16/SCGB1A1) Anti-Inflammatory Protection	GO:0050728	225	part	GO:0002674	IEA	no	
+asthma	ADORA1	HGNC:262	P30542	9	House Dust Mite Allergen Protease-Induced Epithelial Oxidant Signaling	GO:0035589	14	part	GO:0035589	IEA; ISS	yes	
+asthma	APOE	HGNC:613	P02649	7	Reduced Club Cell Secretoglobin (CC16/SCGB1A1) Anti-Inflammatory Protection	GO:0050728	225	part	GO:0050728	IDA; IEA	yes	8995232
+asthma	APOE	HGNC:613	P02649	9	House Dust Mite Allergen Protease-Induced Epithelial Oxidant Signaling	GO:0006509	20	regulates	GO:0051044	IDA; IGI	yes	15950758; 25015123
+asthma	CD28	HGNC:1653	P10747	2	Type 2 Immune Response / Th2 Signaling	GO:0032633	0	regulates	GO:0032753	IDA	yes	8617933
+asthma	FCER1G	HGNC:3611	P30273	2	Type 2 Immune Response / Th2 Signaling	GO:0032633	0	regulates	GO:0032753	IEA; ISS	yes	
+asthma	GATA3	HGNC:4172	P23771	1	Airway Inflammation	GO:0002437	25	part	GO:0001806	IEA	no	
+asthma	GATA3	HGNC:4172	P23771	2	Type 2 Immune Response / Th2 Signaling	GO:0032633	0	regulates	GO:0032753	ISS	yes	
+asthma	GATA3	HGNC:4172	P23771	2	Type 2 Immune Response / Th2 Signaling	GO:0042092	13	part	GO:0045064	IDA	yes	20484083
+asthma	GATA3	HGNC:4172	P23771	2	Type 2 Immune Response / Th2 Signaling	GO:0045064	5	part	GO:0045064	IDA	yes	20484083
+asthma	GATA3	HGNC:4172	P23771	7	Reduced Club Cell Secretoglobin (CC16/SCGB1A1) Anti-Inflammatory Protection	GO:0050728	225	part	GO:0050728	IMP	yes	19674970
+asthma	GATA3	HGNC:4172	P23771	8	Early-Life Rhinovirus Wheezing Illness and Asthma Inception	GO:0042092	13	part	GO:0045064	IDA	yes	20484083
+asthma	HDAC7	HGNC:14067	Q8WUI4	6	SIRT1-Mediated NAD+ Signaling and Protective Deacetylation	GO:0006476	11	part	GO:0006476	IMP	yes	30538141
+asthma	IL13	HGNC:5973	P35225	7	Reduced Club Cell Secretoglobin (CC16/SCGB1A1) Anti-Inflammatory Protection	GO:0050728	225	part	GO:0050728	IGI; NAS	yes	30634164
+asthma	IL18R1	HGNC:5988	Q13478	7	Reduced Club Cell Secretoglobin (CC16/SCGB1A1) Anti-Inflammatory Protection	GO:0050728	225	part	GO:0050728	NAS	yes	
+asthma	IL2	HGNC:6001	P60568	5	Airway Remodeling	GO:0048771	56	regulates	GO:0034105	IC	yes	
+asthma	IL2RA	HGNC:6008	P01589	1	Airway Inflammation	GO:0002437	25	part	GO:0002437	IEA	no	
+asthma	IL33	HGNC:16028	O95760	2	Type 2 Immune Response / Th2 Signaling	GO:0032633	0	regulates	GO:0032753	IEA	no	
+asthma	IL33	HGNC:16028	O95760	7	Reduced Club Cell Secretoglobin (CC16/SCGB1A1) Anti-Inflammatory Protection	GO:0050728	225	part	GO:0106015	IDA; IEA	yes	27830702
+asthma	IL4	HGNC:6014	P05112	2	Type 2 Immune Response / Th2 Signaling	GO:0035771	10	part	GO:0035771	IBA; IDA; NAS	yes	10219247; 12574355
+asthma	IL4	HGNC:6014	P05112	2	Type 2 Immune Response / Th2 Signaling	GO:0042092	13	part	GO:0042092	TAS	yes	
+asthma	IL4	HGNC:6014	P05112	7	Reduced Club Cell Secretoglobin (CC16/SCGB1A1) Anti-Inflammatory Protection	GO:0050728	225	part	GO:0050728; GO:0150079	IBA; IC; IGI	yes	30634164
+asthma	IL4	HGNC:6014	P05112	8	Early-Life Rhinovirus Wheezing Illness and Asthma Inception	GO:0042092	13	part	GO:0042092	TAS	yes	
+asthma	IL4R	HGNC:6015	P24394	2	Type 2 Immune Response / Th2 Signaling	GO:0035771	10	part	GO:0035771	IBA; IDA; NAS	yes	10219247
+asthma	IL5	HGNC:6016	P05113	2	Type 2 Immune Response / Th2 Signaling	GO:0030222	4	regulates	GO:0045645	IEA	no	
+asthma	IL5	HGNC:6016	P05113	2	Type 2 Immune Response / Th2 Signaling	GO:0038043	10	part	GO:0038043	IBA; IDA; IEA; NAS	yes	7888666; 33099778
+asthma	IL6	HGNC:6018	P05231	2	Type 2 Immune Response / Th2 Signaling	GO:0042092	13	regulates	GO:2000553	ISS	yes	
+asthma	IL6	HGNC:6018	P05231	5	Airway Remodeling	GO:0048771	56	regulates	GO:0045779	ISS	yes	
+asthma	IL6	HGNC:6018	P05231	8	Early-Life Rhinovirus Wheezing Illness and Asthma Inception	GO:0042092	13	regulates	GO:2000553	ISS	yes	
+asthma	IL6	HGNC:6018	P05231	8	Early-Life Rhinovirus Wheezing Illness and Asthma Inception	GO:0051607	237	part	GO:0051607	IDA	yes	3023045
+asthma	IRF1	HGNC:6116	P10914	8	Early-Life Rhinovirus Wheezing Illness and Asthma Inception	GO:0051607	237	part	GO:0051607	IDA; IEA	yes	21389130; 21478870
+asthma	IRF4	HGNC:6119	Q15306	2	Type 2 Immune Response / Th2 Signaling	GO:0032633	0	regulates	GO:0032753	IDA	yes	12374808
+asthma	NOD2	HGNC:5331	Q9HC29	2	Type 2 Immune Response / Th2 Signaling	GO:0042092	13	regulates	GO:0002830	IMP	yes	21172192
+asthma	NOD2	HGNC:5331	Q9HC29	8	Early-Life Rhinovirus Wheezing Illness and Asthma Inception	GO:0042092	13	regulates	GO:0002830	IMP	yes	21172192
+asthma	PPARG	HGNC:9236	P37231	5	Airway Remodeling	GO:0048771	56	regulates	GO:1904597	ISS	yes	
+asthma	PRKCQ	HGNC:9410	Q04759	2	Type 2 Immune Response / Th2 Signaling	GO:0032633	0	regulates	GO:0032753	IEA; ISS	yes	
+asthma	PRKCQ	HGNC:9410	Q04759	9	House Dust Mite Allergen Protease-Induced Epithelial Oxidant Signaling	GO:0006509	20	part	GO:0006509	IEA; ISS	yes	
+asthma	PTPRC	HGNC:9666	P08575	2	Type 2 Immune Response / Th2 Signaling	GO:0035771	10	regulates	GO:1902215	IGI	yes	12574355
+asthma	PTPRC	HGNC:9666	P08575	7	Reduced Club Cell Secretoglobin (CC16/SCGB1A1) Anti-Inflammatory Protection	GO:0050728	225	part	GO:1903979	TAS	yes	
+asthma	PTPRC	HGNC:9666	P08575	8	Early-Life Rhinovirus Wheezing Illness and Asthma Inception	GO:0051607	237	part	GO:0051607	ISS	yes	
+asthma	RORA	HGNC:10258	P35398	7	Reduced Club Cell Secretoglobin (CC16/SCGB1A1) Anti-Inflammatory Protection	GO:0050728	225	part	GO:0050728	IBA; IMP	yes	11252722
+asthma	RUNX1	HGNC:10471	Q01196	5	Airway Remodeling	GO:0048771	56	regulates	GO:1905203	ISS	yes	
+asthma	SHARPIN	HGNC:25321	Q9H0F6	7	Reduced Club Cell Secretoglobin (CC16/SCGB1A1) Anti-Inflammatory Protection	GO:0050728	225	part	GO:0050728	IEA; ISS	yes	
+asthma	SLC39A8	HGNC:20862	Q9C0K1	7	Reduced Club Cell Secretoglobin (CC16/SCGB1A1) Anti-Inflammatory Protection	GO:0050728	225	part	GO:0050728	IMP	yes	23403290
+asthma	SMAD3	HGNC:6769	P84022	7	Reduced Club Cell Secretoglobin (CC16/SCGB1A1) Anti-Inflammatory Protection	GO:0050728	225	part	GO:0050728	IEA; NAS	yes	
+asthma	STAT6	HGNC:11368	P42226	2	Type 2 Immune Response / Th2 Signaling	GO:0035771	10	part	GO:0035771	IDA; IEA; IMP	yes	7760829; 12574355; 17210636; 36758835
+asthma	TBX21	HGNC:11599	Q9UL17	2	Type 2 Immune Response / Th2 Signaling	GO:0042092	13	regulates	GO:2000552	IEA; ISS	yes	
+asthma	TBX21	HGNC:11599	Q9UL17	7	Reduced Club Cell Secretoglobin (CC16/SCGB1A1) Anti-Inflammatory Protection	GO:0002829	11	part	GO:2000552	IEA; ISS	yes	
+asthma	TBX21	HGNC:11599	Q9UL17	8	Early-Life Rhinovirus Wheezing Illness and Asthma Inception	GO:0042092	13	regulates	GO:2000552	IEA; ISS	yes	
+asthma	TNFRSF11A	HGNC:11908	Q9Y6Q6	5	Airway Remodeling	GO:0048771	56	regulates	GO:0045780	IBA	yes	
+asthma	TNFSF4	HGNC:11934	P23510	2	Type 2 Immune Response / Th2 Signaling	GO:0032633	0	regulates	GO:0032753	IDA	yes	18501882
+asthma	TNFSF4	HGNC:11934	P23510	2	Type 2 Immune Response / Th2 Signaling	GO:0035708	0	regulates	GO:2000572	ISS	yes	
+asthma	TNFSF4	HGNC:11934	P23510	2	Type 2 Immune Response / Th2 Signaling	GO:0042092	13	regulates	GO:0002830; GO:0045630	ISS	yes	
+asthma	TNFSF4	HGNC:11934	P23510	2	Type 2 Immune Response / Th2 Signaling	GO:0045064	5	regulates	GO:0045630	ISS	yes	
+asthma	TNFSF4	HGNC:11934	P23510	8	Early-Life Rhinovirus Wheezing Illness and Asthma Inception	GO:0042092	13	regulates	GO:0002830; GO:0045630	ISS	yes	
+asthma	TPCN2	HGNC:20820	Q8NHX9	3	Bronchoconstriction	GO:0006939	39	part	GO:0006939	IEA; ISS	yes	
+asthma	TRAF3	HGNC:12033	Q13114	8	Early-Life Rhinovirus Wheezing Illness and Asthma Inception	GO:0051607	237	part	GO:0051607; GO:0140374	IDA; NAS	yes	19898473
+coronary_artery_disease	ABCA1	HGNC:29	O95477	2	Coronary Endothelial Injury and Subendothelial LDL Retention	GO:0042632	111	part	GO:0042632	IDA; TAS	yes	10431236
+coronary_artery_disease	ABCA1	HGNC:29	O95477	3	Monocyte Recruitment and Macrophage Foam Cell Formation	GO:0019915	38	regulates	GO:0010887	TAS	yes	
+coronary_artery_disease	ABCA1	HGNC:29	O95477	3	Monocyte Recruitment and Macrophage Foam Cell Formation	GO:0090077	7	regulates	GO:0010745	TAS	yes	
+coronary_artery_disease	ABCG5	HGNC:13886	Q9H222	2	Coronary Endothelial Injury and Subendothelial LDL Retention	GO:0042632	111	part	GO:0042632	IBA; IEA; IMP	yes	11099417; 27144356
+coronary_artery_disease	ABCG8	HGNC:13887	Q9H221	2	Coronary Endothelial Injury and Subendothelial LDL Retention	GO:0042632	111	part	GO:0042632	IBA; IEA; IMP	yes	11099417; 27144356
+coronary_artery_disease	ADAMTS7	HGNC:223	Q9UKP4	4	Atherosclerotic Plaque Formation	GO:0030198	236	part	GO:0030198; GO:0030199	IBA; IEA	yes	
+coronary_artery_disease	ADAMTS7	HGNC:223	Q9UKP4	5	Advanced Atheroma with Necrotic Core and Fibrous Cap	GO:0030198	236	part	GO:0030198; GO:0030199	IBA; IEA	yes	
+coronary_artery_disease	ANGPTL4	HGNC:16039	Q9BY76	6	Plaque Rupture and Thrombosis	GO:0007596	169	part	GO:0007596	IEA	no	
+coronary_artery_disease	APOA5	HGNC:17288	Q6Q788	2	Coronary Endothelial Injury and Subendothelial LDL Retention	GO:0042632	111	part	GO:0042632	IDA	yes	19121291
+coronary_artery_disease	APOB	HGNC:603	P04114	2	Coronary Endothelial Injury and Subendothelial LDL Retention	GO:0042632	111	part	GO:0042632	IBA; IMP	yes	2563166
+coronary_artery_disease	APOB	HGNC:603	P04114	3	Monocyte Recruitment and Macrophage Foam Cell Formation	GO:0019915	38	regulates	GO:0010884; GO:0010886	IDA	yes	18322245; 19114110
+coronary_artery_disease	APOB	HGNC:603	P04114	3	Monocyte Recruitment and Macrophage Foam Cell Formation	GO:0090077	7	part	GO:0090077	IDA	yes	10852956
+coronary_artery_disease	APOC3	HGNC:610	P02656	2	Coronary Endothelial Injury and Subendothelial LDL Retention	GO:0042632	111	part	GO:0042632	IBA; IMP	yes	18767813
+coronary_artery_disease	APOE	HGNC:613	P02649	1	Endothelial Dysfunction	GO:0006809	16	regulates	GO:0045429	IDA	yes	8995232
+coronary_artery_disease	APOE	HGNC:613	P02649	2	Coronary Endothelial Injury and Subendothelial LDL Retention	GO:0042632	111	part	GO:0042632	IDA; IGI	yes	9649566; 24412220
+coronary_artery_disease	APOE	HGNC:613	P02649	3	Monocyte Recruitment and Macrophage Foam Cell Formation	GO:0019915	38	part	GO:0010877	IEA; ISS	yes	
+coronary_artery_disease	APOE	HGNC:613	P02649	6	Plaque Rupture and Thrombosis	GO:0007596	169	regulates	GO:0010544; GO:0030195	IDA	yes	8995232
+coronary_artery_disease	CDH13	HGNC:1753	P55290	4	Atherosclerotic Plaque Formation	GO:0048661	93	part	GO:0048661	IMP	yes	15364621
+coronary_artery_disease	CELA2A	HGNC:24609	P08217	6	Plaque Rupture and Thrombosis	GO:0007596	169	regulates	GO:0090330	IBA; IDA	yes	31358993
+coronary_artery_disease	CETP	HGNC:1869	P11597	2	Coronary Endothelial Injury and Subendothelial LDL Retention	GO:0042632	111	part	GO:0042632	IBA; IMP	yes	2586614
+coronary_artery_disease	CETP	HGNC:1869	P11597	3	Monocyte Recruitment and Macrophage Foam Cell Formation	GO:0090077	7	regulates	GO:0010745	IC	yes	
+coronary_artery_disease	COL4A1	HGNC:2202	P02462	4	Atherosclerotic Plaque Formation	GO:0030198	236	part	GO:0030198; GO:0030199; GO:0071711	IBA; IMP; NAS	yes	18160688; 19949034; 23065703
+coronary_artery_disease	COL4A1	HGNC:2202	P02462	5	Advanced Atheroma with Necrotic Core and Fibrous Cap	GO:0030198	236	part	GO:0030198; GO:0030199; GO:0071711	IBA; IMP; NAS	yes	18160688; 19949034; 23065703
+coronary_artery_disease	COL4A2	HGNC:2203	P08572	4	Atherosclerotic Plaque Formation	GO:0030198	236	part	GO:0030198; GO:0030199	IBA; NAS	yes	
+coronary_artery_disease	COL4A2	HGNC:2203	P08572	5	Advanced Atheroma with Necrotic Core and Fibrous Cap	GO:0030198	236	part	GO:0030198; GO:0030199	IBA; NAS	yes	
+coronary_artery_disease	DAB2IP	HGNC:17294	Q5VWQ8	3	Monocyte Recruitment and Macrophage Foam Cell Formation	GO:0019915	38	part	GO:0140042	IMP	yes	29156729
+coronary_artery_disease	FN1	HGNC:3778	P02751	6	Plaque Rupture and Thrombosis	GO:0007596	169	part	GO:0072378	IDA	yes	3997886
+coronary_artery_disease	FTO	HGNC:24678	Q9C0B1	3	Monocyte Recruitment and Macrophage Foam Cell Formation	GO:0019915	38	regulates	GO:0010883	IBA; IEA; IMP	yes	26287746
+coronary_artery_disease	FURIN	HGNC:8568	P09958	2	Coronary Endothelial Injury and Subendothelial LDL Retention	GO:0042632	111	part	GO:0042632	IDA	yes	16912035
+coronary_artery_disease	FURIN	HGNC:8568	P09958	4	Atherosclerotic Plaque Formation	GO:0030198	236	part	GO:0022617; GO:0030198	TAS	yes	
+coronary_artery_disease	FURIN	HGNC:8568	P09958	5	Advanced Atheroma with Necrotic Core and Fibrous Cap	GO:0030198	236	part	GO:0022617; GO:0030198	TAS	yes	
+coronary_artery_disease	HGFAC	HGNC:4894	Q04756	6	Plaque Rupture and Thrombosis	GO:0007596	169	part	GO:0007596	IBA	yes	
+coronary_artery_disease	IL6R	HGNC:6019	P08887	4	Atherosclerotic Plaque Formation	GO:0048661	93	part	GO:0048661	IDA	yes	10510402
+coronary_artery_disease	IL6R	HGNC:6019	P08887	6	Plaque Rupture and Thrombosis	GO:0007596	169	regulates	GO:1901731	IDA	yes	31145836
+coronary_artery_disease	LDLR	HGNC:6547	P01130	2	Coronary Endothelial Injury and Subendothelial LDL Retention	GO:0042632	111	part	GO:0042632	IBA; IEA; IGI; IMP; TAS	yes	6299582; 17142622; 24412220
+coronary_artery_disease	LIPC	HGNC:6619	P11150	2	Coronary Endothelial Injury and Subendothelial LDL Retention	GO:0042632	111	part	GO:0042632	IBA; IMP	yes	1883393
+coronary_artery_disease	LIPG	HGNC:6623	Q9Y5X9	2	Coronary Endothelial Injury and Subendothelial LDL Retention	GO:0042632	111	part	GO:0042632	IBA; IMP	yes	19136670
+coronary_artery_disease	LOXL4	HGNC:17171	Q96JB6	4	Atherosclerotic Plaque Formation	GO:0030198	236	part	GO:0030199	IBA	yes	
+coronary_artery_disease	LOXL4	HGNC:17171	Q96JB6	5	Advanced Atheroma with Necrotic Core and Fibrous Cap	GO:0030198	236	part	GO:0030199	IBA	yes	
+coronary_artery_disease	LPL	HGNC:6677	P06858	2	Coronary Endothelial Injury and Subendothelial LDL Retention	GO:0042632	111	part	GO:0042632	IBA; IMP	yes	25149060
+coronary_artery_disease	LPL	HGNC:6677	P06858	3	Monocyte Recruitment and Macrophage Foam Cell Formation	GO:0019915	38	regulates	GO:0010884; GO:0010886	IMP; TAS	yes	12573449
+coronary_artery_disease	LPL	HGNC:6677	P06858	3	Monocyte Recruitment and Macrophage Foam Cell Formation	GO:0090077	7	regulates	GO:0010744	IEA; IMP	yes	12573449
+coronary_artery_disease	PCSK9	HGNC:20001	Q8NBP7	2	Coronary Endothelial Injury and Subendothelial LDL Retention	GO:0042632	111	part	GO:0042632	IDA; IEA; IMP	yes	16912035; 17170371
+coronary_artery_disease	PHB1	HGNC:8912	P35232	4	Atherosclerotic Plaque Formation	GO:0048661	93	part	GO:0048661	ISS	yes	
+coronary_artery_disease	PLG	HGNC:9071	P00747	4	Atherosclerotic Plaque Formation	GO:0030198	236	part	GO:0022617	IDA	yes	14699093
+coronary_artery_disease	PLG	HGNC:9071	P00747	5	Advanced Atheroma with Necrotic Core and Fibrous Cap	GO:0030198	236	part	GO:0022617	IDA	yes	14699093
+coronary_artery_disease	PLG	HGNC:9071	P00747	6	Plaque Rupture and Thrombosis	GO:0007596	169	part	GO:0007596	IMP	yes	1986355
+coronary_artery_disease	PPARG	HGNC:9236	P37231	3	Monocyte Recruitment and Macrophage Foam Cell Formation	GO:0019915	38	regulates	GO:0010887; GO:0010888	IDA; IEA; ISS	yes	19114110
+coronary_artery_disease	PPARG	HGNC:9236	P37231	3	Monocyte Recruitment and Macrophage Foam Cell Formation	GO:0090077	7	regulates	GO:0010745	IDA	yes	12700342; 19114110
+coronary_artery_disease	PPARG	HGNC:9236	P37231	4	Atherosclerotic Plaque Formation	GO:0030198	236	regulates	GO:1901202	IDA	yes	25704091
+coronary_artery_disease	PPARG	HGNC:9236	P37231	5	Advanced Atheroma with Necrotic Core and Fibrous Cap	GO:0030198	236	regulates	GO:1901202	IDA	yes	25704091
+coronary_artery_disease	SCARB1	HGNC:1664	Q8WTV0	2	Coronary Endothelial Injury and Subendothelial LDL Retention	GO:0042632	111	part	GO:0042632	IEA; ISS	yes	
+coronary_artery_disease	SCARB1	HGNC:1664	Q8WTV0	3	Monocyte Recruitment and Macrophage Foam Cell Formation	GO:0019915	38	regulates	GO:0010886	IDA	yes	9211901
+coronary_artery_disease	SERPINH1	HGNC:1546	P50454	4	Atherosclerotic Plaque Formation	GO:0030198	236	part	GO:0030199	IBA	yes	
+coronary_artery_disease	SERPINH1	HGNC:1546	P50454	5	Advanced Atheroma with Necrotic Core and Fibrous Cap	GO:0030198	236	part	GO:0030199	IBA	yes	
+coronary_artery_disease	SH2B3	HGNC:29605	Q9UQQ2	6	Plaque Rupture and Thrombosis	GO:0007596	169	regulates	GO:0090331	IEA; ISS	yes	
+coronary_artery_disease	SMAD3	HGNC:6769	P84022	1	Endothelial Dysfunction	GO:0006809	16	regulates	GO:0045429	IDA; IEA	yes	27038547
+coronary_artery_disease	SMAD3	HGNC:6769	P84022	4	Atherosclerotic Plaque Formation	GO:0030198	236	regulates	GO:1901203	IDA; IMP	yes	21307346; 30729664
+coronary_artery_disease	SMAD3	HGNC:6769	P84022	5	Advanced Atheroma with Necrotic Core and Fibrous Cap	GO:0030198	236	regulates	GO:1901203	IDA; IMP	yes	21307346; 30729664
+coronary_artery_disease	ST3GAL4	HGNC:10864	Q11206	6	Plaque Rupture and Thrombosis	GO:0007596	169	regulates	GO:0030194	IEA; ISS	yes	
+coronary_artery_disease	SVEP1	HGNC:15985	Q4LDE5	6	Plaque Rupture and Thrombosis	GO:0007596	169	regulates	GO:0010572	IEA; IMP	yes	36792666
+coronary_artery_disease	TGFB1	HGNC:11766	P01137	3	Monocyte Recruitment and Macrophage Foam Cell Formation	GO:0090077	7	part	GO:0010742	IC	yes	
+coronary_artery_disease	TGFB1	HGNC:11766	P01137	4	Atherosclerotic Plaque Formation	GO:0030198	236	part	GO:0085029	IDA; IEA	yes	19734317
+coronary_artery_disease	TGFB1	HGNC:11766	P01137	4	Atherosclerotic Plaque Formation	GO:0048661	93	part	GO:0048661	IDA	yes	28467929; 31023188
+coronary_artery_disease	TGFB1	HGNC:11766	P01137	5	Advanced Atheroma with Necrotic Core and Fibrous Cap	GO:0030198	236	part	GO:0085029	IDA; IEA	yes	19734317
+coronary_artery_disease	UBASH3B	HGNC:29884	Q8TF42	6	Plaque Rupture and Thrombosis	GO:0007596	169	part	GO:0070527	IBA	yes	
+chronic_granulomatous_disease	CYBA	HGNC:2577	P13498	1	NADPH oxidase (NOX2) complex assembly failure	GO:0042554	23	part	GO:0042554	IBA; IDA; IEA; IMP	yes	2243141; 38355798
+chronic_granulomatous_disease	CYBA	HGNC:2577	P13498	2	Failed respiratory burst and ROS deficiency	GO:0045730	26	part	GO:0045730	IMP; NAS	yes	2243141
+chronic_granulomatous_disease	CYBA	HGNC:2577	P13498	2	Failed respiratory burst and ROS deficiency	GO:0072593	78	part	GO:0006801; GO:0042554; GO:0050665	IBA; IDA; IEA; IMP; ISS	yes	1763037; 2243141; 38355798
+chronic_granulomatous_disease	CYBA	HGNC:2577	P13498	3	Loss of oxidase-dependent mitochondrial ROS signaling	GO:1903409	15	part	GO:0050665	IEA; ISS	yes	
+chronic_granulomatous_disease	CYBA	HGNC:2577	P13498	7	Impaired microbial killing and recurrent infection	GO:0042742	286	regulates	GO:1900426	IDA	yes	22423966
+chronic_granulomatous_disease	CYBA	HGNC:2577	P13498	8	Dysregulated inflammation and granuloma formation	GO:0032640	0	regulates	GO:0032760	IDA	yes	22423966
+chronic_granulomatous_disease	CYBB	HGNC:2578	P04839	1	NADPH oxidase (NOX2) complex assembly failure	GO:0042554	23	part	GO:0042554	IBA; IDA; TAS	yes	12042318; 15338276; 36241643; 36413210; 38355798
+chronic_granulomatous_disease	CYBB	HGNC:2578	P04839	2	Failed respiratory burst and ROS deficiency	GO:0045730	26	part	GO:0045730	IMP; NAS; TAS	yes	9774399
+chronic_granulomatous_disease	CYBB	HGNC:2578	P04839	2	Failed respiratory burst and ROS deficiency	GO:0072593	78	part	GO:0006801; GO:0042554	IBA; IDA; IEA; TAS	yes	12042318; 15338276; 36241643; 36413210; 38355798
+chronic_granulomatous_disease	CYBB	HGNC:2578	P04839	8	Dysregulated inflammation and granuloma formation	GO:0032640	0	regulates	GO:0032760	IEA	no	
+chronic_granulomatous_disease	CYBC1	HGNC:28672	Q9BQA9	2	Failed respiratory burst and ROS deficiency	GO:0045730	26	part	GO:0045728	IEA; IMP; ISS	yes	30361506
+chronic_granulomatous_disease	NCF1	HGNC:7660	P14598	1	NADPH oxidase (NOX2) complex assembly failure	GO:0042554	23	part	GO:0042554	IBA; IDA; IMP; TAS	yes	2547247; 38355798
+chronic_granulomatous_disease	NCF1	HGNC:7660	P14598	2	Failed respiratory burst and ROS deficiency	GO:0045730	26	part	GO:0045730	IBA; IEA; NAS; TAS	yes	
+chronic_granulomatous_disease	NCF1	HGNC:7660	P14598	2	Failed respiratory burst and ROS deficiency	GO:0072593	78	part	GO:0006801; GO:0042554; GO:0072593; GO:1903409	IBA; IDA; IEA; IMP; TAS	yes	2547247; 38355798
+chronic_granulomatous_disease	NCF1	HGNC:7660	P14598	3	Loss of oxidase-dependent mitochondrial ROS signaling	GO:1903409	15	part	GO:1903409	IEA	no	
+chronic_granulomatous_disease	NCF2	HGNC:7661	P19878	1	NADPH oxidase (NOX2) complex assembly failure	GO:0042554	23	part	GO:0042554	IBA; IDA; IMP; TAS	yes	8280052; 38355798
+chronic_granulomatous_disease	NCF2	HGNC:7661	P19878	2	Failed respiratory burst and ROS deficiency	GO:0045730	26	part	GO:0045730	IEA; NAS; TAS	yes	
+chronic_granulomatous_disease	NCF2	HGNC:7661	P19878	2	Failed respiratory burst and ROS deficiency	GO:0072593	78	part	GO:0006801; GO:0042554	IBA; IDA; IMP; TAS	yes	8280052; 38355798
+chronic_granulomatous_disease	NCF4	HGNC:7662	Q15080	1	NADPH oxidase (NOX2) complex assembly failure	GO:0042554	23	part	GO:0042554	IBA; IDA; IMP	yes	8280052; 38355798
+chronic_granulomatous_disease	NCF4	HGNC:7662	Q15080	2	Failed respiratory burst and ROS deficiency	GO:0045730	26	part	GO:0045730	IEA; NAS	yes	
+chronic_granulomatous_disease	NCF4	HGNC:7662	Q15080	2	Failed respiratory burst and ROS deficiency	GO:0072593	78	part	GO:0042554	IBA; IDA; IMP	yes	8280052; 38355798
+atypical_hemolytic_uremic_syndrome	C3	HGNC:1318	P01024	2	Gain-of-Function C3 Convertase Activity	GO:0006957	10	part	GO:0006957	IDA	yes	624565; 3638964; 6554279; 6903192; 6919543; 8349625
+atypical_hemolytic_uremic_syndrome	C3	HGNC:1318	P01024	4	Alternative Complement Pathway Dysregulation	GO:0006957	10	part	GO:0006957	IDA	yes	624565; 3638964; 6554279; 6903192; 6919543; 8349625
+atypical_hemolytic_uremic_syndrome	C3	HGNC:1318	P01024	4	Alternative Complement Pathway Dysregulation	GO:0030449	33	part	GO:0001970; GO:0030449; GO:0030451	IDA; IEA	yes	6225800; 28671664
+atypical_hemolytic_uremic_syndrome	CD46	HGNC:6953	P15529	4	Alternative Complement Pathway Dysregulation	GO:0030449	33	part	GO:0045959	IBA	yes	
+atypical_hemolytic_uremic_syndrome	CFB	HGNC:1037	P00751	2	Gain-of-Function C3 Convertase Activity	GO:0006957	10	part	GO:0006957	IBA; IDA; IEA; NAS; TAS	yes	624565; 3638964; 6554279; 6769474; 6919543; 9748277; 22362762; 30643019
+atypical_hemolytic_uremic_syndrome	CFB	HGNC:1037	P00751	4	Alternative Complement Pathway Dysregulation	GO:0006957	10	part	GO:0006957	IBA; IDA; IEA; NAS; TAS	yes	624565; 3638964; 6554279; 6769474; 6919543; 9748277; 22362762; 30643019
+atypical_hemolytic_uremic_syndrome	CFH	HGNC:4883	P08603	2	Gain-of-Function C3 Convertase Activity	GO:0006957	10	part	GO:0006957	IDA; IEA	yes	19299737
+atypical_hemolytic_uremic_syndrome	CFH	HGNC:4883	P08603	4	Alternative Complement Pathway Dysregulation	GO:0006957	10	part	GO:0006957	IDA; IEA	yes	19299737
+atypical_hemolytic_uremic_syndrome	CFH	HGNC:4883	P08603	4	Alternative Complement Pathway Dysregulation	GO:0030449	33	part	GO:0030449; GO:0030451	IDA; IEA	yes	20378178; 25284781; 28671664
+atypical_hemolytic_uremic_syndrome	CFH	HGNC:4883	P08603	5	MAC-Mediated Endothelial Activation	GO:0097278	2	regulates	GO:1903659	IDA	yes	25284781
+atypical_hemolytic_uremic_syndrome	CFI	HGNC:5394	P05156	2	Gain-of-Function C3 Convertase Activity	GO:0006957	10	regulates	GO:0030451	IDA	yes	28671664
+atypical_hemolytic_uremic_syndrome	CFI	HGNC:5394	P05156	4	Alternative Complement Pathway Dysregulation	GO:0006957	10	regulates	GO:0030451	IDA	yes	28671664
+atypical_hemolytic_uremic_syndrome	CFI	HGNC:5394	P05156	4	Alternative Complement Pathway Dysregulation	GO:0030449	33	part	GO:0030451	IDA	yes	28671664
+atypical_hemolytic_uremic_syndrome	DGKE	HGNC:2852	P52429	6	Platelet Aggregation and Microthrombus Formation	GO:0030168	87	part	GO:0030168	IEA; TAS	yes	
+atypical_hemolytic_uremic_syndrome	DGKE	HGNC:2852	P52429	7	Systemic TMA and Extrarenal Organ Involvement	GO:0007596	169	part	GO:0030168	IEA; TAS	yes	
+atypical_hemolytic_uremic_syndrome	DGKE	HGNC:2852	P52429	8	Renal Microvascular Thrombosis	GO:0007596	169	part	GO:0030168	IEA; TAS	yes	
+atypical_hemolytic_uremic_syndrome	THBD	HGNC:11784	P07204	6	Platelet Aggregation and Microthrombus Formation	GO:0030168	87	regulates	GO:0010544	TAS	yes	
+atypical_hemolytic_uremic_syndrome	THBD	HGNC:11784	P07204	7	Systemic TMA and Extrarenal Organ Involvement	GO:0007596	169	part	GO:0007596; GO:0072377	IEA; NAS; TAS	yes	
+atypical_hemolytic_uremic_syndrome	THBD	HGNC:11784	P07204	8	Renal Microvascular Thrombosis	GO:0007596	169	part	GO:0007596; GO:0072377	IEA; NAS; TAS	yes	
+cystic_fibrosis	CFTR	HGNC:1884	P13569	1	CFTR Dysfunction	GO:0006821	147	part	GO:0006821; GO:1902476	IBA; IDA; IEA; IMP; ISS	yes	11524016; 11707463; 19019741; 19621064; 22006324; 24885604
+cystic_fibrosis	CFTR	HGNC:1884	P13569	1	CFTR Dysfunction	GO:0015701	33	part	GO:0015701	IBA; IDA; IEA	yes	15010471; 19019741
+cystic_fibrosis	CFTR	HGNC:1884	P13569	4	Airway Surface Liquid Acidification	GO:0015701	33	part	GO:0015701	IBA; IDA; IEA	yes	15010471; 19019741
+cystic_fibrosis	CFTR	HGNC:1884	P13569	16	Pancreatic Duct Obstruction	GO:0015701	33	part	GO:0015701	IBA; IDA; IEA	yes	15010471; 19019741
+cystic_fibrosis	CFTR	HGNC:1884	P13569	25	Sweat Gland Dysfunction	GO:0006821	147	part	GO:0006821; GO:1902476	IBA; IDA; IEA; IMP; ISS	yes	11524016; 11707463; 19019741; 19621064; 22006324; 24885604
+sickle_cell_disease	HBB	HGNC:4827	P68871	2	Red Blood Cell Sickling	GO:0034101	79	part	GO:0048821	IBA	yes	
+sickle_cell_disease	HBB	HGNC:4827	P68871	6	Chronic Hemolysis	GO:0046209	27	regulates	GO:0045429	NAS	yes	
+hemophilia_a	F8	HGNC:3546	P00451	1	Factor VIII Deficiency	GO:0007596	169	part	GO:0007596; GO:0007597	IBA; NAS; TAS	yes	
+hemophilia_a	F8	HGNC:3546	P00451	1	Factor VIII Deficiency	GO:0007597	23	part	GO:0007597	IBA; NAS	yes	
+hemophilia_a	F8	HGNC:3546	P00451	3	Impaired Thrombin Generation	GO:0007596	169	part	GO:0007596; GO:0007597	IBA; NAS; TAS	yes	
+hemophilia_a	F8	HGNC:3546	P00451	5	Intrinsic Tenase Dysfunction	GO:0007597	23	part	GO:0007597	IBA; NAS	yes	
+hemophilia_a	F8	HGNC:3546	P00451	6	Unstable Fibrin Clot Formation	GO:0072378	45	part	GO:0007597	IBA; NAS	yes	
+phenylketonuria	PAH	HGNC:8582	P00439	2	Near-Complete PAH Activity Loss	GO:0006559	7	part	GO:0006559	IBA; IEA	yes	
+phenylketonuria	PAH	HGNC:8582	P00439	3	Residual PAH Activity and BH4 Responsiveness	GO:0006559	7	part	GO:0006559	IBA; IEA	yes	
+phenylketonuria	PAH	HGNC:8582	P00439	4	Hepatic PAH Enzyme Deficiency	GO:0006559	7	part	GO:0006559	IBA; IEA	yes	
+copd	APOE	HGNC:613	P02649	13	SIRT1-Mediated NAD+ Signaling and Protective Deacetylation	GO:0050728	225	part	GO:0050728	IDA; IEA	yes	8995232
+copd	COL15A1	HGNC:2192	P39059	3	Airway Remodeling	GO:0030198	236	part	GO:0030198	IBA	yes	
+copd	COL15A1	HGNC:2192	P39059	4	Alveolar Destruction	GO:0030198	236	part	GO:0030198	IBA	yes	
+copd	HSPA1A	HGNC:5232	P0DMV8	5	Oxidative Stress and Mitochondrial Dysfunction	GO:0007005	307	regulates	GO:1901029	IDA	yes	20625543
+copd	NPNT	HGNC:27405	Q6UXI9	3	Airway Remodeling	GO:0030198	236	part	GO:0030198	ISS	yes	
+copd	NPNT	HGNC:27405	Q6UXI9	4	Alveolar Destruction	GO:0030198	236	part	GO:0030198	ISS	yes	
+copd	THSD4	HGNC:25835	Q6ZMP0	3	Airway Remodeling	GO:0030198	236	part	GO:0030198	IBA	yes	
+copd	THSD4	HGNC:25835	Q6ZMP0	4	Alveolar Destruction	GO:0030198	236	part	GO:0030198	IBA	yes	
+duchenne_muscular_dystrophy	DMD	HGNC:2928	P11532	11	TRPC/SOCE-mediated Calcium Entry	GO:0070588	232	regulates	GO:0010880; GO:0010881; GO:0014809; GO:1903169	IEA; ISS	yes	
+duchenne_muscular_dystrophy	DMD	HGNC:2928	P11532	16	Progressive Muscle Degeneration	GO:0003009	34	regulates	GO:0014809; GO:0014819	IEA; ISS	yes	
+duchenne_muscular_dystrophy	DMD	HGNC:2928	P11532	17	Respiratory Muscle Weakness	GO:0003009	34	regulates	GO:0014809; GO:0014819	IEA; ISS	yes	
+duchenne_muscular_dystrophy	DMD	HGNC:2928	P11532	18	Cardiac Myocyte Injury	GO:0060048	74	part	GO:0060048	IMP	yes	19027585
+neurofibromatosis_type_1	NF1	HGNC:7765	P21359	2	RAS-MAPK Pathway Hyperactivation	GO:0000165	167	part	GO:0000165	ISS	yes	
+neurofibromatosis_type_1	NF1	HGNC:7765	P21359	2	RAS-MAPK Pathway Hyperactivation	GO:0007265	69	part	GO:0007265	ISS	yes	
+neurofibromatosis_type_1	NF1	HGNC:7765	P21359	3	PI3K-AKT-mTOR Pathway Hyperactivation	GO:0043491	47	part	GO:0043491	ISS	yes	
+neurofibromatosis_type_1	NF1	HGNC:7765	P21359	8	Malignant Peripheral Nerve Sheath Tumor Progression	GO:0043491	47	part	GO:0043491	ISS	yes	
+neurofibromatosis_type_1	NF1	HGNC:7765	P21359	11	Neurodevelopmental GABAergic Plasticity Defect	GO:0007265	69	part	GO:0007265	ISS	yes	
+neurofibromatosis_type_1	NF1	HGNC:7765	P21359	11	Neurodevelopmental GABAergic Plasticity Defect	GO:0007612	98	part	GO:0008542	ISS	yes	
+neurofibromatosis_type_1	NF1	HGNC:7765	P21359	12	Osteoblast-Osteoclast Remodeling Defect	GO:0001649	112	part	GO:0001649	ISS	yes	
+neurofibromatosis_type_1	NF1	HGNC:7765	P21359	12	Osteoblast-Osteoclast Remodeling Defect	GO:0046849	27	regulates	GO:0045124	ISS	yes	
+cerebrotendinous_xanthomatosis	CYP27A1	HGNC:2605	Q02318	1	CYP27A1 sterol 27-hydroxylase deficiency	GO:0006699	26	part	GO:0006699	IDA; IEA; TAS	yes	9660774; 11412116
+cerebrotendinous_xanthomatosis	CYP27A1	HGNC:2605	Q02318	1	CYP27A1 sterol 27-hydroxylase deficiency	GO:0006707	7	part	GO:0006707	IDA; IEA	yes	9660774
+cerebrotendinous_xanthomatosis	CYP27A1	HGNC:2605	Q02318	2	Chenodeoxycholic acid deficiency and disinhibited bile acid precursor synthesis	GO:0006699	26	part	GO:0006699	IDA; IEA; TAS	yes	9660774; 11412116
+cerebrotendinous_xanthomatosis	CYP27A1	HGNC:2605	Q02318	3	Cholestanol and bile alcohol accumulation	GO:0008203	91	part	GO:0006707; GO:0008203	IBA; IDA; IEA	yes	9660774
+cerebrotendinous_xanthomatosis	CYP27A1	HGNC:2605	Q02318	6	CNS sterol deposition and white-matter injury	GO:0008203	91	part	GO:0006707; GO:0008203	IBA; IDA; IEA	yes	9660774
