@@ -46,6 +46,8 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
+- **C11b Round-1 Attack studies out of the default build** (Sol, `t3/attack2-studies-build`, 2026-12-12).
+  Move the nine studies and `Proto.AttackRules` to `Attack2`; check both builds and time an `Evidence.lean` rebuild.
 - **G1.11b Compile the Kimball claims** (PR 41; Opus review-fix agent for its 13 CodeRabbit threads, 2026-12-12 09:5x UTC).
 
 ## Ready
@@ -98,10 +100,6 @@ Days 1 to 3:
   by inheritance. TRAF3 awaits the OMIM override decision under Blocked on Dan.
 - **G2.9e IUIS cell columns as cell links** (code, small). Link IUIS's own T, B, NK and neutrophil count columns to
   the CL cells (`BioLean.Immune.CL`), cited to the IUIS paper (PMID 41608114). Left over from G2.9b.
-- **C11b Round-1 Attack studies out of the default build too, if wanted** (code, small; after C11). They now take
-  most of a core change: `Stress.Attack.Neurogenesis` 7.3 minutes, `Amyloid` 6.4, `Sirtuins` 3.8, `Chemiosmosis09`
-  2.5. Only `Attack2` imports them. Moving them with `Proto.AttackRules` into the `Attack2` target (or `Attack`)
-  would cut a core change further.
 - **G2.16b Checked quotes for the 18 cells' lineage and markers** (code; after G2.16). Neutrophil, granulocyte,
   dendritic cell, alpha-beta T cell and 14 others have all three but no paper (`import_cl.py` prints them). Adapt the
   G3.5 search and checker (`scripts/evidence/link_evidence.py`, built for causal links) to one is_a and one marker statement per cell; a
