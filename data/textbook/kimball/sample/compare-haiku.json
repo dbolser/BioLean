@@ -1,0 +1,2568 @@
+{
+ "summary": {
+  "reference_claims": 30,
+  "stated_by_candidate": 23,
+  "candidate_claims": 26,
+  "candidate_faithful": 26,
+  "one_to_one_pairs": 22,
+  "same_kind": 14,
+  "same_bin": 20,
+  "sentences": 13,
+  "candidate_not_claim_records": 0,
+  "judge_cost_usd": 0.2502
+ },
+ "sentences": [
+  {
+   "page": "8.1",
+   "sentence": 3,
+   "source": "The garden pea was good choice of experimental organism because many varieties were available that bred true for clear-cut, qualitative traits like seed texture (round vs wrinkled); seed color (green vs yellow); flower color (white vs purple); tall vs dwarf growth habit; and three others that also varied in a qualitative — rather than quantitative — way.",
+   "reference": [
+    {
+     "id": "kimball-8.1-s3-1",
+     "page": "8.1",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.01%3A_Mendel's_Monohybrid_Crosses",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 3,
+     "heading": "",
+     "source": "The garden pea was good choice of experimental organism because many varieties were available that bred true for clear-cut, qualitative traits like seed texture (round vs wrinkled); seed color (green vs yellow); flower color (white vs purple); tall vs dwarf growth habit; and three others that also varied in a qualitative — rather than quantitative — way.",
+     "claim": "Many garden pea varieties breed true for clear-cut qualitative traits.",
+     "kind": "other",
+     "bin": "missing_construct",
+     "missing_construct": "has_property (breeds true)",
+     "entities": [
+      {
+       "text": "garden pea",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "qualitative trait",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "breeds true for",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-8.1-s3-2",
+     "page": "8.1",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.01%3A_Mendel's_Monohybrid_Crosses",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 3,
+     "heading": "",
+     "source": "The garden pea was good choice of experimental organism because many varieties were available that bred true for clear-cut, qualitative traits like seed texture (round vs wrinkled); seed color (green vs yellow); flower color (white vs purple); tall vs dwarf growth habit; and three others that also varied in a qualitative — rather than quantitative — way.",
+     "claim": "Seed texture (round vs wrinkled) is a qualitative trait in garden pea.",
+     "kind": "definitional",
+     "bin": "missing_construct",
+     "missing_construct": "is_a",
+     "entities": [
+      {
+       "text": "seed texture",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "garden pea",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "is_a",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-8.1-s3-3",
+     "page": "8.1",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.01%3A_Mendel's_Monohybrid_Crosses",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 3,
+     "heading": "",
+     "source": "The garden pea was good choice of experimental organism because many varieties were available that bred true for clear-cut, qualitative traits like seed texture (round vs wrinkled); seed color (green vs yellow); flower color (white vs purple); tall vs dwarf growth habit; and three others that also varied in a qualitative — rather than quantitative — way.",
+     "claim": "Seed color (green vs yellow) is a qualitative trait in garden pea.",
+     "kind": "definitional",
+     "bin": "missing_construct",
+     "missing_construct": "is_a",
+     "entities": [
+      {
+       "text": "seed color",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "garden pea",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "is_a",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-8.1-s3-4",
+     "page": "8.1",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.01%3A_Mendel's_Monohybrid_Crosses",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 3,
+     "heading": "",
+     "source": "The garden pea was good choice of experimental organism because many varieties were available that bred true for clear-cut, qualitative traits like seed texture (round vs wrinkled); seed color (green vs yellow); flower color (white vs purple); tall vs dwarf growth habit; and three others that also varied in a qualitative — rather than quantitative — way.",
+     "claim": "Flower color (white vs purple) is a qualitative trait in garden pea.",
+     "kind": "definitional",
+     "bin": "missing_construct",
+     "missing_construct": "is_a",
+     "entities": [
+      {
+       "text": "flower color",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "garden pea",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "is_a",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-8.1-s3-5",
+     "page": "8.1",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.01%3A_Mendel's_Monohybrid_Crosses",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 3,
+     "heading": "",
+     "source": "The garden pea was good choice of experimental organism because many varieties were available that bred true for clear-cut, qualitative traits like seed texture (round vs wrinkled); seed color (green vs yellow); flower color (white vs purple); tall vs dwarf growth habit; and three others that also varied in a qualitative — rather than quantitative — way.",
+     "claim": "Growth habit (tall vs dwarf) is a qualitative trait in garden pea.",
+     "kind": "definitional",
+     "bin": "missing_construct",
+     "missing_construct": "is_a",
+     "entities": [
+      {
+       "text": "growth habit",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "garden pea",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "is_a",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-8.1-s3-6",
+     "page": "8.1",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.01%3A_Mendel's_Monohybrid_Crosses",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 3,
+     "heading": "",
+     "source": "The garden pea was good choice of experimental organism because many varieties were available that bred true for clear-cut, qualitative traits like seed texture (round vs wrinkled); seed color (green vs yellow); flower color (white vs purple); tall vs dwarf growth habit; and three others that also varied in a qualitative — rather than quantitative — way.",
+     "claim": "Garden pea has three other traits that vary qualitatively rather than quantitatively.",
+     "kind": "quantitative",
+     "bin": "missing_construct",
+     "missing_construct": "count",
+     "entities": [
+      {
+       "text": "garden pea",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "qualitative trait",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "has",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "candidate": [
+    {
+     "id": "kimball-8.1-s3-1",
+     "page": "8.1",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.01%3A_Mendel's_Monohybrid_Crosses",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 3,
+     "heading": "",
+     "source": "The garden pea was good choice of experimental organism because many varieties were available that bred true for clear-cut, qualitative traits like seed texture (round vs wrinkled); seed color (green vs yellow); flower color (white vs purple); tall vs dwarf growth habit; and three others that also varied in a qualitative — rather than quantitative — way.",
+     "claim": "Many garden pea varieties breed true.",
+     "kind": "other",
+     "bin": "missing_construct",
+     "missing_construct": "has_variant",
+     "entities": [
+      {
+       "text": "garden pea",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "has_variety",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-8.1-s3-2",
+     "page": "8.1",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.01%3A_Mendel's_Monohybrid_Crosses",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 3,
+     "heading": "",
+     "source": "The garden pea was good choice of experimental organism because many varieties were available that bred true for clear-cut, qualitative traits like seed texture (round vs wrinkled); seed color (green vs yellow); flower color (white vs purple); tall vs dwarf growth habit; and three others that also varied in a qualitative — rather than quantitative — way.",
+     "claim": "Pea seed texture has round and wrinkled variants.",
+     "kind": "structural",
+     "bin": "missing_construct",
+     "missing_construct": "has_variant",
+     "entities": [
+      {
+       "text": "seed texture",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "round seed",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "wrinkled seed",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "has_variant",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-8.1-s3-3",
+     "page": "8.1",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.01%3A_Mendel's_Monohybrid_Crosses",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 3,
+     "heading": "",
+     "source": "The garden pea was good choice of experimental organism because many varieties were available that bred true for clear-cut, qualitative traits like seed texture (round vs wrinkled); seed color (green vs yellow); flower color (white vs purple); tall vs dwarf growth habit; and three others that also varied in a qualitative — rather than quantitative — way.",
+     "claim": "Pea seed color has green and yellow variants.",
+     "kind": "structural",
+     "bin": "missing_construct",
+     "missing_construct": "has_variant",
+     "entities": [
+      {
+       "text": "seed color",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "green seed",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "yellow seed",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "has_variant",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-8.1-s3-4",
+     "page": "8.1",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.01%3A_Mendel's_Monohybrid_Crosses",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 3,
+     "heading": "",
+     "source": "The garden pea was good choice of experimental organism because many varieties were available that bred true for clear-cut, qualitative traits like seed texture (round vs wrinkled); seed color (green vs yellow); flower color (white vs purple); tall vs dwarf growth habit; and three others that also varied in a qualitative — rather than quantitative — way.",
+     "claim": "Pea flower color has white and purple variants.",
+     "kind": "structural",
+     "bin": "missing_construct",
+     "missing_construct": "has_variant",
+     "entities": [
+      {
+       "text": "flower color",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "white flower",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "purple flower",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "has_variant",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-8.1-s3-5",
+     "page": "8.1",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.01%3A_Mendel's_Monohybrid_Crosses",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 3,
+     "heading": "",
+     "source": "The garden pea was good choice of experimental organism because many varieties were available that bred true for clear-cut, qualitative traits like seed texture (round vs wrinkled); seed color (green vs yellow); flower color (white vs purple); tall vs dwarf growth habit; and three others that also varied in a qualitative — rather than quantitative — way.",
+     "claim": "Pea growth habit has tall and dwarf variants.",
+     "kind": "structural",
+     "bin": "missing_construct",
+     "missing_construct": "has_variant",
+     "entities": [
+      {
+       "text": "growth habit",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "tall plant",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "dwarf plant",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "has_variant",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-8.1-s3-6",
+     "page": "8.1",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.01%3A_Mendel's_Monohybrid_Crosses",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 3,
+     "heading": "",
+     "source": "The garden pea was good choice of experimental organism because many varieties were available that bred true for clear-cut, qualitative traits like seed texture (round vs wrinkled); seed color (green vs yellow); flower color (white vs purple); tall vs dwarf growth habit; and three others that also varied in a qualitative — rather than quantitative — way.",
+     "claim": "Three other pea traits vary qualitatively.",
+     "kind": "other",
+     "bin": "missing_construct",
+     "missing_construct": "has_variant",
+     "entities": [
+      {
+       "text": "garden pea",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "has_variant",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "judge": {
+    "reference": [
+     {
+      "id": "kimball-8.1-s3-1",
+      "stated_by": []
+     },
+     {
+      "id": "kimball-8.1-s3-2",
+      "stated_by": []
+     },
+     {
+      "id": "kimball-8.1-s3-3",
+      "stated_by": []
+     },
+     {
+      "id": "kimball-8.1-s3-4",
+      "stated_by": []
+     },
+     {
+      "id": "kimball-8.1-s3-5",
+      "stated_by": []
+     },
+     {
+      "id": "kimball-8.1-s3-6",
+      "stated_by": [
+       "kimball-8.1-s3-6"
+      ]
+     }
+    ],
+    "candidate": [
+     {
+      "id": "kimball-8.1-s3-1",
+      "faithful": true,
+      "reason": "The sentence says many varieties bred true."
+     },
+     {
+      "id": "kimball-8.1-s3-2",
+      "faithful": true,
+      "reason": "The sentence names round and wrinkled as the seed textures."
+     },
+     {
+      "id": "kimball-8.1-s3-3",
+      "faithful": true,
+      "reason": "The sentence names green and yellow as the seed colors."
+     },
+     {
+      "id": "kimball-8.1-s3-4",
+      "faithful": true,
+      "reason": "The sentence names white and purple as the flower colors."
+     },
+     {
+      "id": "kimball-8.1-s3-5",
+      "faithful": true,
+      "reason": "The sentence names tall and dwarf as the growth habits."
+     },
+     {
+      "id": "kimball-8.1-s3-6",
+      "faithful": true,
+      "reason": "The sentence says three other traits varied in a qualitative way."
+     }
+    ]
+   },
+   "judge_model": "claude-haiku-5-5,claude-opus-5-5",
+   "cost_usd": 0.0327377
+  },
+  {
+   "page": "8.1",
+   "sentence": 4,
+   "source": "Furthermore, peas are normally self-pollinated because the stamens and carpels are enclosed within the petals.",
+   "reference": [
+    {
+     "id": "kimball-8.1-s4-1",
+     "page": "8.1",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.01%3A_Mendel's_Monohybrid_Crosses",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 4,
+     "heading": "",
+     "source": "Furthermore, peas are normally self-pollinated because the stamens and carpels are enclosed within the petals.",
+     "claim": "Peas are normally self-pollinated.",
+     "kind": "other",
+     "bin": "missing_construct",
+     "missing_construct": "has_property",
+     "entities": [
+      {
+       "text": "pea",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "self-pollination",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "undergoes",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-8.1-s4-2",
+     "page": "8.1",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.01%3A_Mendel's_Monohybrid_Crosses",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 4,
+     "heading": "",
+     "source": "Furthermore, peas are normally self-pollinated because the stamens and carpels are enclosed within the petals.",
+     "claim": "In pea flowers, the stamens and carpels are enclosed within the petals.",
+     "kind": "structural",
+     "bin": "missing_construct",
+     "missing_construct": "located_in",
+     "entities": [
+      {
+       "text": "stamen",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "carpel",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "petal",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "pea",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "enclosed within",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-8.1-s4-3",
+     "page": "8.1",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.01%3A_Mendel's_Monohybrid_Crosses",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 4,
+     "heading": "",
+     "source": "Furthermore, peas are normally self-pollinated because the stamens and carpels are enclosed within the petals.",
+     "claim": "In peas, enclosure of the stamens and carpels within the petals causes self-pollination.",
+     "kind": "effect",
+     "bin": "with_context",
+     "missing_construct": null,
+     "entities": [
+      {
+       "text": "stamen",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "carpel",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "petal",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "self-pollination",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "pea",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "causes",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "candidate": [
+    {
+     "id": "kimball-8.1-s4-1",
+     "page": "8.1",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.01%3A_Mendel's_Monohybrid_Crosses",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 4,
+     "heading": "",
+     "source": "Furthermore, peas are normally self-pollinated because the stamens and carpels are enclosed within the petals.",
+     "claim": "Pea stamens and carpels are enclosed within the petals.",
+     "kind": "structural",
+     "bin": "missing_construct",
+     "missing_construct": "located_in",
+     "entities": [
+      {
+       "text": "stamen",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "carpel",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "petal",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "garden pea",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "enclosed_by",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-8.1-s4-2",
+     "page": "8.1",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.01%3A_Mendel's_Monohybrid_Crosses",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 4,
+     "heading": "",
+     "source": "Furthermore, peas are normally self-pollinated because the stamens and carpels are enclosed within the petals.",
+     "claim": "Enclosure of stamens and carpels by petals causes peas to be normally self-pollinated.",
+     "kind": "effect",
+     "bin": "missing_construct",
+     "missing_construct": "causation",
+     "entities": [
+      {
+       "text": "stamen",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "carpel",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "petal",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "self-pollination",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "causes",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "judge": {
+    "reference": [
+     {
+      "id": "kimball-8.1-s4-1",
+      "stated_by": [
+       "kimball-8.1-s4-2"
+      ]
+     },
+     {
+      "id": "kimball-8.1-s4-2",
+      "stated_by": [
+       "kimball-8.1-s4-1"
+      ]
+     },
+     {
+      "id": "kimball-8.1-s4-3",
+      "stated_by": [
+       "kimball-8.1-s4-2"
+      ]
+     }
+    ],
+    "candidate": [
+     {
+      "id": "kimball-8.1-s4-1",
+      "faithful": true,
+      "reason": "The sentence says the stamens and carpels are enclosed within the petals."
+     },
+     {
+      "id": "kimball-8.1-s4-2",
+      "faithful": true,
+      "reason": "The sentence says peas are normally self-pollinated *because* the stamens and carpels are enclosed, so the causal link is stated."
+     }
+    ]
+   },
+   "judge_model": "claude-haiku-5-5,claude-opus-5-5",
+   "cost_usd": 0.0196571
+  },
+  {
+   "page": "8.1",
+   "sentence": 5,
+   "source": "By removing the stamens from unripe flowers, Mendel could brush pollen from another variety on the carpels when they ripened.",
+   "reference": [
+    {
+     "id": "kimball-8.1-s5-1",
+     "page": "8.1",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.01%3A_Mendel's_Monohybrid_Crosses",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 5,
+     "heading": "",
+     "source": "By removing the stamens from unripe flowers, Mendel could brush pollen from another variety on the carpels when they ripened.",
+     "claim": "Removing the stamens from unripe pea flowers allows pollen from another variety to be brushed onto the carpels when they ripen.",
+     "kind": "procedural",
+     "bin": "missing_construct",
+     "missing_construct": "method (controlled cross-pollination)",
+     "entities": [
+      {
+       "text": "stamen",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "pollen",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "carpel",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "pea",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "enables cross-pollination",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "candidate": [
+    {
+     "id": "kimball-8.1-s5-1",
+     "page": "8.1",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.01%3A_Mendel's_Monohybrid_Crosses",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 5,
+     "heading": "",
+     "source": "By removing the stamens from unripe flowers, Mendel could brush pollen from another variety on the carpels when they ripened.",
+     "claim": "Removing stamens from unripe flowers lets Mendel brush pollen from another variety onto ripe carpels.",
+     "kind": "procedural",
+     "bin": "missing_construct",
+     "missing_construct": "procedure",
+     "entities": [
+      {
+       "text": "stamen",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "unripe flower",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "pollen",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "carpel",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "removal_enables_pollination",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "judge": {
+    "reference": [
+     {
+      "id": "kimball-8.1-s5-1",
+      "stated_by": [
+       "kimball-8.1-s5-1"
+      ]
+     }
+    ],
+    "candidate": [
+     {
+      "id": "kimball-8.1-s5-1",
+      "faithful": true,
+      "reason": "The sentence says this directly. Saying 'ripe carpels' instead of 'when they ripened' keeps the meaning."
+     }
+    ]
+   },
+   "judge_model": "claude-haiku-5-5,claude-opus-5-5",
+   "cost_usd": 0.0159832
+  },
+  {
+   "page": "8.1",
+   "sentence": 6,
+   "source": "Mendel crossed a pure-breeding round-seeded variety with a pure-breeding wrinkled-seeded one.",
+   "reference": [
+    {
+     "id": "kimball-8.1-s6-1",
+     "page": "8.1",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.01%3A_Mendel's_Monohybrid_Crosses",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 6,
+     "heading": "The First Cross",
+     "source": "Mendel crossed a pure-breeding round-seeded variety with a pure-breeding wrinkled-seeded one.",
+     "claim": "Mendel crossed a pure-breeding round-seeded pea variety with a pure-breeding wrinkled-seeded variety.",
+     "kind": "procedural",
+     "bin": "missing_construct",
+     "missing_construct": "experimental cross",
+     "entities": [
+      {
+       "text": "round-seeded pea",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "wrinkled-seeded pea",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "crossed with",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "candidate": [
+    {
+     "id": "kimball-8.1-s6-1",
+     "page": "8.1",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.01%3A_Mendel's_Monohybrid_Crosses",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 6,
+     "heading": "The First Cross",
+     "source": "Mendel crossed a pure-breeding round-seeded variety with a pure-breeding wrinkled-seeded one.",
+     "claim": "Mendel crossed a pure-breeding round-seeded variety with a pure-breeding wrinkled-seeded variety.",
+     "kind": "procedural",
+     "bin": "missing_construct",
+     "missing_construct": "procedure",
+     "entities": [
+      {
+       "text": "round-seeded pea variety",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "wrinkled-seeded pea variety",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "crossed_with",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "judge": {
+    "reference": [
+     {
+      "id": "kimball-8.1-s6-1",
+      "stated_by": [
+       "kimball-8.1-s6-1"
+      ]
+     }
+    ],
+    "candidate": [
+     {
+      "id": "kimball-8.1-s6-1",
+      "faithful": true,
+      "reason": "Restates the sentence almost word for word: Mendel crossed a pure-breeding round-seeded variety with a pure-breeding wrinkled-seeded one."
+     }
+    ]
+   },
+   "judge_model": "claude-haiku-5-5,claude-opus-5-5",
+   "cost_usd": 0.016239
+  },
+  {
+   "page": "8.1",
+   "sentence": 7,
+   "source": "The parents (designated the P generation) were pure-breeding because each was homozygous for the alleles at the gene locus (on chromosome 7) controlling seed texture (RR for round; rr for wrinkled).",
+   "reference": [
+    {
+     "id": "kimball-8.1-s7-1",
+     "page": "8.1",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.01%3A_Mendel's_Monohybrid_Crosses",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 7,
+     "heading": "The First Cross",
+     "source": "The parents (designated the P generation) were pure-breeding because each was homozygous for the alleles at the gene locus (on chromosome 7) controlling seed texture (RR for round; rr for wrinkled).",
+     "claim": "The parents of the first cross are designated the P generation.",
+     "kind": "definitional",
+     "bin": "missing_construct",
+     "missing_construct": "is_a",
+     "entities": [
+      {
+       "text": "P generation",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "is_a",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-8.1-s7-2",
+     "page": "8.1",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.01%3A_Mendel's_Monohybrid_Crosses",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 7,
+     "heading": "The First Cross",
+     "source": "The parents (designated the P generation) were pure-breeding because each was homozygous for the alleles at the gene locus (on chromosome 7) controlling seed texture (RR for round; rr for wrinkled).",
+     "claim": "Homozygosity for the alleles at a gene locus makes an organism pure-breeding.",
+     "kind": "effect",
+     "bin": "missing_construct",
+     "missing_construct": "causal explanation (state causes property)",
+     "entities": [
+      {
+       "text": "homozygosity",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "pure-breeding",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "causes",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-8.1-s7-3",
+     "page": "8.1",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.01%3A_Mendel's_Monohybrid_Crosses",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 7,
+     "heading": "The First Cross",
+     "source": "The parents (designated the P generation) were pure-breeding because each was homozygous for the alleles at the gene locus (on chromosome 7) controlling seed texture (RR for round; rr for wrinkled).",
+     "claim": "The gene locus controlling seed texture in pea is on chromosome 7.",
+     "kind": "structural",
+     "bin": "missing_construct",
+     "missing_construct": "located_in",
+     "entities": [
+      {
+       "text": "seed texture gene",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "chromosome 7",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "pea",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "located_on",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-8.1-s7-4",
+     "page": "8.1",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.01%3A_Mendel's_Monohybrid_Crosses",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 7,
+     "heading": "The First Cross",
+     "source": "The parents (designated the P generation) were pure-breeding because each was homozygous for the alleles at the gene locus (on chromosome 7) controlling seed texture (RR for round; rr for wrinkled).",
+     "claim": "The round-seeded pure-breeding parent has genotype RR.",
+     "kind": "structural",
+     "bin": "missing_construct",
+     "missing_construct": "has_genotype",
+     "entities": [
+      {
+       "text": "round-seeded pea",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "RR genotype",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "has_genotype",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-8.1-s7-5",
+     "page": "8.1",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.01%3A_Mendel's_Monohybrid_Crosses",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 7,
+     "heading": "The First Cross",
+     "source": "The parents (designated the P generation) were pure-breeding because each was homozygous for the alleles at the gene locus (on chromosome 7) controlling seed texture (RR for round; rr for wrinkled).",
+     "claim": "The wrinkled-seeded pure-breeding parent has genotype rr.",
+     "kind": "structural",
+     "bin": "missing_construct",
+     "missing_construct": "has_genotype",
+     "entities": [
+      {
+       "text": "wrinkled-seeded pea",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "rr genotype",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "has_genotype",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "candidate": [
+    {
+     "id": "kimball-8.1-s7-1",
+     "page": "8.1",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.01%3A_Mendel's_Monohybrid_Crosses",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 7,
+     "heading": "The First Cross",
+     "source": "The parents (designated the P generation) were pure-breeding because each was homozygous for the alleles at the gene locus (on chromosome 7) controlling seed texture (RR for round; rr for wrinkled).",
+     "claim": "The seed texture gene locus is on chromosome 7.",
+     "kind": "structural",
+     "bin": "missing_construct",
+     "missing_construct": "located_in",
+     "entities": [
+      {
+       "text": "seed texture locus",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "chromosome 7",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "located_in",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-8.1-s7-2",
+     "page": "8.1",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.01%3A_Mendel's_Monohybrid_Crosses",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 7,
+     "heading": "The First Cross",
+     "source": "The parents (designated the P generation) were pure-breeding because each was homozygous for the alleles at the gene locus (on chromosome 7) controlling seed texture (RR for round; rr for wrinkled).",
+     "claim": "P generation parents are homozygous for seed texture alleles: RR for round, rr for wrinkled.",
+     "kind": "structural",
+     "bin": "missing_construct",
+     "missing_construct": "has_genotype",
+     "entities": [
+      {
+       "text": "P generation",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "R allele",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "r allele",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "has_genotype",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-8.1-s7-3",
+     "page": "8.1",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.01%3A_Mendel's_Monohybrid_Crosses",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 7,
+     "heading": "The First Cross",
+     "source": "The parents (designated the P generation) were pure-breeding because each was homozygous for the alleles at the gene locus (on chromosome 7) controlling seed texture (RR for round; rr for wrinkled).",
+     "claim": "Pure-breeding means homozygous for the alleles of a locus.",
+     "kind": "definitional",
+     "bin": "missing_construct",
+     "missing_construct": "is_a",
+     "entities": [
+      {
+       "text": "pure-breeding",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "homozygous",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "is_a",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "judge": {
+    "reference": [
+     {
+      "id": "kimball-8.1-s7-1",
+      "stated_by": []
+     },
+     {
+      "id": "kimball-8.1-s7-2",
+      "stated_by": [
+       "kimball-8.1-s7-3"
+      ]
+     },
+     {
+      "id": "kimball-8.1-s7-3",
+      "stated_by": [
+       "kimball-8.1-s7-1"
+      ]
+     },
+     {
+      "id": "kimball-8.1-s7-4",
+      "stated_by": [
+       "kimball-8.1-s7-2"
+      ]
+     },
+     {
+      "id": "kimball-8.1-s7-5",
+      "stated_by": [
+       "kimball-8.1-s7-2"
+      ]
+     }
+    ],
+    "candidate": [
+     {
+      "id": "kimball-8.1-s7-1",
+      "faithful": true,
+      "reason": "The sentence says the seed texture locus is on chromosome 7."
+     },
+     {
+      "id": "kimball-8.1-s7-2",
+      "faithful": true,
+      "reason": "The sentence says each parent was homozygous: RR for round and rr for wrinkled."
+     },
+     {
+      "id": "kimball-8.1-s7-3",
+      "faithful": true,
+      "reason": "The sentence says the parents were pure-breeding because they were homozygous at the locus. That directly implies the claim."
+     }
+    ]
+   },
+   "judge_model": "claude-haiku-5-5,claude-opus-5-5",
+   "cost_usd": 0.0239341
+  },
+  {
+   "page": "8.1",
+   "sentence": 8,
+   "source": "All the peas produced in the second or hybrid generation were round.",
+   "reference": [
+    {
+     "id": "kimball-8.1-s8-1",
+     "page": "8.1",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.01%3A_Mendel's_Monohybrid_Crosses",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 8,
+     "heading": "The First Cross",
+     "source": "All the peas produced in the second or hybrid generation were round.",
+     "claim": "All peas produced in the hybrid generation of the round x wrinkled cross were round.",
+     "kind": "quantitative",
+     "bin": "missing_construct",
+     "missing_construct": "proportion",
+     "entities": [
+      {
+       "text": "F1 generation",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "round seed",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "all have phenotype",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "candidate": [
+    {
+     "id": "kimball-8.1-s8-1",
+     "page": "8.1",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.01%3A_Mendel's_Monohybrid_Crosses",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 8,
+     "heading": "The First Cross",
+     "source": "All the peas produced in the second or hybrid generation were round.",
+     "claim": "All peas of the hybrid (F1) generation were round.",
+     "kind": "other",
+     "bin": "missing_construct",
+     "missing_construct": "phenotype",
+     "entities": [
+      {
+       "text": "F1 generation",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "round seed",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "has_phenotype",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "judge": {
+    "reference": [
+     {
+      "id": "kimball-8.1-s8-1",
+      "stated_by": [
+       "kimball-8.1-s8-1"
+      ]
+     }
+    ],
+    "candidate": [
+     {
+      "id": "kimball-8.1-s8-1",
+      "faithful": true,
+      "reason": "The sentence says every pea in the hybrid generation was round. 'F1' is the standard name for that hybrid generation, so the label adds no new fact."
+     }
+    ]
+   },
+   "judge_model": "claude-haiku-5-5,claude-opus-5-5",
+   "cost_usd": 0.0150403
+  },
+  {
+   "page": "8.1",
+   "sentence": 9,
+   "source": "All the peas of this F1 generation have an Rr genotype.",
+   "reference": [
+    {
+     "id": "kimball-8.1-s9-1",
+     "page": "8.1",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.01%3A_Mendel's_Monohybrid_Crosses",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 9,
+     "heading": "The First Cross",
+     "source": "All the peas of this F1 generation have an Rr genotype.",
+     "claim": "All peas of the F1 generation have the Rr genotype.",
+     "kind": "structural",
+     "bin": "missing_construct",
+     "missing_construct": "has_genotype",
+     "entities": [
+      {
+       "text": "F1 generation",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "Rr genotype",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "has_genotype",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "candidate": [
+    {
+     "id": "kimball-8.1-s9-1",
+     "page": "8.1",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.01%3A_Mendel's_Monohybrid_Crosses",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 9,
+     "heading": "The First Cross",
+     "source": "All the peas of this F1 generation have an Rr genotype.",
+     "claim": "All F1 peas have the Rr genotype.",
+     "kind": "structural",
+     "bin": "missing_construct",
+     "missing_construct": "has_genotype",
+     "entities": [
+      {
+       "text": "F1 generation",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "Rr genotype",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "has_genotype",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "judge": {
+    "reference": [
+     {
+      "id": "kimball-8.1-s9-1",
+      "stated_by": [
+       "kimball-8.1-s9-1"
+      ]
+     }
+    ],
+    "candidate": [
+     {
+      "id": "kimball-8.1-s9-1",
+      "faithful": true,
+      "reason": "Restates the sentence directly."
+     }
+    ]
+   },
+   "judge_model": "claude-haiku-5-5,claude-opus-5-5",
+   "cost_usd": 0.012087699999999998
+  },
+  {
+   "page": "8.1",
+   "sentence": 10,
+   "source": "All the haploid sperm and eggs produced by meiosis received one chromosome 7.",
+   "reference": [
+    {
+     "id": "kimball-8.1-s10-1",
+     "page": "8.1",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.01%3A_Mendel's_Monohybrid_Crosses",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 10,
+     "heading": "The First Cross",
+     "source": "All the haploid sperm and eggs produced by meiosis received one chromosome 7.",
+     "claim": "Each haploid sperm and egg produced by meiosis receives one chromosome 7.",
+     "kind": "quantitative",
+     "bin": "missing_construct",
+     "missing_construct": "count",
+     "entities": [
+      {
+       "text": "sperm",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "egg",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "meiosis",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "chromosome 7",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "receives",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "candidate": [
+    {
+     "id": "kimball-8.1-s10-1",
+     "page": "8.1",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.01%3A_Mendel's_Monohybrid_Crosses",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 10,
+     "heading": "The First Cross",
+     "source": "All the haploid sperm and eggs produced by meiosis received one chromosome 7.",
+     "claim": "All haploid sperm and eggs produced by meiosis receive one chromosome 7.",
+     "kind": "process_description",
+     "bin": "missing_construct",
+     "missing_construct": "gamete content",
+     "entities": [
+      {
+       "text": "haploid gamete",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "meiosis",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "chromosome 7",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "receives",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "judge": {
+    "reference": [
+     {
+      "id": "kimball-8.1-s10-1",
+      "stated_by": [
+       "kimball-8.1-s10-1"
+      ]
+     }
+    ],
+    "candidate": [
+     {
+      "id": "kimball-8.1-s10-1",
+      "faithful": true,
+      "reason": "Restates the sentence; the only change is present tense instead of past."
+     }
+    ]
+   },
+   "judge_model": "claude-haiku-5-5,claude-opus-5-5",
+   "cost_usd": 0.012194000000000002
+  },
+  {
+   "page": "8.1",
+   "sentence": 11,
+   "source": "All the zygotes received one R allele (from the round parent) and one r allele (from the wrinkled parent).",
+   "reference": [
+    {
+     "id": "kimball-8.1-s11-1",
+     "page": "8.1",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.01%3A_Mendel's_Monohybrid_Crosses",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 11,
+     "heading": "The First Cross",
+     "source": "All the zygotes received one R allele (from the round parent) and one r allele (from the wrinkled parent).",
+     "claim": "Each zygote received one R allele from the round parent.",
+     "kind": "structural",
+     "bin": "missing_construct",
+     "missing_construct": "inherited_from",
+     "entities": [
+      {
+       "text": "zygote",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "R allele",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "round parent",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "inherits from",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-8.1-s11-2",
+     "page": "8.1",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.01%3A_Mendel's_Monohybrid_Crosses",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 11,
+     "heading": "The First Cross",
+     "source": "All the zygotes received one R allele (from the round parent) and one r allele (from the wrinkled parent).",
+     "claim": "Each zygote received one r allele from the wrinkled parent.",
+     "kind": "structural",
+     "bin": "missing_construct",
+     "missing_construct": "inherited_from",
+     "entities": [
+      {
+       "text": "zygote",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "r allele",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "wrinkled parent",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "inherits from",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "candidate": [
+    {
+     "id": "kimball-8.1-s11-1",
+     "page": "8.1",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.01%3A_Mendel's_Monohybrid_Crosses",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 11,
+     "heading": "The First Cross",
+     "source": "All the zygotes received one R allele (from the round parent) and one r allele (from the wrinkled parent).",
+     "claim": "Each F1 zygote receives one R allele from the round parent and one r allele from the wrinkled parent.",
+     "kind": "structural",
+     "bin": "missing_construct",
+     "missing_construct": "parental origin",
+     "entities": [
+      {
+       "text": "zygote",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "R allele",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "r allele",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "inherits_from",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "judge": {
+    "reference": [
+     {
+      "id": "kimball-8.1-s11-1",
+      "stated_by": [
+       "kimball-8.1-s11-1"
+      ]
+     },
+     {
+      "id": "kimball-8.1-s11-2",
+      "stated_by": [
+       "kimball-8.1-s11-1"
+      ]
+     }
+    ],
+    "candidate": [
+     {
+      "id": "kimball-8.1-s11-1",
+      "faithful": true,
+      "reason": "The sentence says every zygote got one R allele from the round parent and one r allele from the wrinkled parent. The F1 label comes from the sentence before."
+     }
+    ]
+   },
+   "judge_model": "claude-haiku-5-5,claude-opus-5-5",
+   "cost_usd": 0.0181393
+  },
+  {
+   "page": "8.1",
+   "sentence": 12,
+   "source": "Because the round trait is dominant, the phenotype of all the seeds was round.",
+   "reference": [
+    {
+     "id": "kimball-8.1-s12-1",
+     "page": "8.1",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.01%3A_Mendel's_Monohybrid_Crosses",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 12,
+     "heading": "The First Cross",
+     "source": "Because the round trait is dominant, the phenotype of all the seeds was round.",
+     "claim": "The round seed trait is dominant over the wrinkled seed trait.",
+     "kind": "definitional",
+     "bin": "missing_construct",
+     "missing_construct": "dominance relation",
+     "entities": [
+      {
+       "text": "round seed",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "wrinkled seed",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "dominant over",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-8.1-s12-2",
+     "page": "8.1",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.01%3A_Mendel's_Monohybrid_Crosses",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 12,
+     "heading": "The First Cross",
+     "source": "Because the round trait is dominant, the phenotype of all the seeds was round.",
+     "claim": "Seeds with the Rr genotype have the round phenotype.",
+     "kind": "structural",
+     "bin": "missing_construct",
+     "missing_construct": "genotype_to_phenotype",
+     "entities": [
+      {
+       "text": "Rr genotype",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "round seed",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "has_phenotype",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "candidate": [
+    {
+     "id": "kimball-8.1-s12-1",
+     "page": "8.1",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.01%3A_Mendel's_Monohybrid_Crosses",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 12,
+     "heading": "The First Cross",
+     "source": "Because the round trait is dominant, the phenotype of all the seeds was round.",
+     "claim": "The round allele R is dominant over the wrinkled allele r.",
+     "kind": "definitional",
+     "bin": "missing_construct",
+     "missing_construct": "dominance",
+     "entities": [
+      {
+       "text": "R allele",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "r allele",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "dominant_over",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-8.1-s12-2",
+     "page": "8.1",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.01%3A_Mendel's_Monohybrid_Crosses",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 12,
+     "heading": "The First Cross",
+     "source": "Because the round trait is dominant, the phenotype of all the seeds was round.",
+     "claim": "The dominant round allele makes all F1 seeds round.",
+     "kind": "effect",
+     "bin": "with_context",
+     "missing_construct": null,
+     "entities": [
+      {
+       "text": "R allele",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "round phenotype",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "garden pea",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "determines",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "judge": {
+    "reference": [
+     {
+      "id": "kimball-8.1-s12-1",
+      "stated_by": [
+       "kimball-8.1-s12-1"
+      ]
+     },
+     {
+      "id": "kimball-8.1-s12-2",
+      "stated_by": [
+       "kimball-8.1-s12-2"
+      ]
+     }
+    ],
+    "candidate": [
+     {
+      "id": "kimball-8.1-s12-1",
+      "faithful": true,
+      "reason": "Sentence says round is dominant; context links round to R and wrinkled to r."
+     },
+     {
+      "id": "kimball-8.1-s12-2",
+      "faithful": true,
+      "reason": "Sentence says all seeds were round because round is dominant; these are the seeds from the first cross."
+     }
+    ]
+   },
+   "judge_model": "claude-haiku-5-5,claude-opus-5-5",
+   "cost_usd": 0.0245662
+  },
+  {
+   "page": "8.1",
+   "sentence": 13,
+   "source": "Mendel then allowed his hybrid peas to self-pollinate.",
+   "reference": [
+    {
+     "id": "kimball-8.1-s13-1",
+     "page": "8.1",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.01%3A_Mendel's_Monohybrid_Crosses",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 13,
+     "heading": "The Second Cross",
+     "source": "Mendel then allowed his hybrid peas to self-pollinate.",
+     "claim": "Mendel allowed the F1 hybrid peas to self-pollinate.",
+     "kind": "procedural",
+     "bin": "missing_construct",
+     "missing_construct": "experimental cross",
+     "entities": [
+      {
+       "text": "F1 generation",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "self-pollination",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "self-pollinated",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "candidate": [
+    {
+     "id": "kimball-8.1-s13-1",
+     "page": "8.1",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.01%3A_Mendel's_Monohybrid_Crosses",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 13,
+     "heading": "The Second Cross",
+     "source": "Mendel then allowed his hybrid peas to self-pollinate.",
+     "claim": "Mendel allowed hybrid F1 peas to self-pollinate.",
+     "kind": "procedural",
+     "bin": "missing_construct",
+     "missing_construct": "procedure",
+     "entities": [
+      {
+       "text": "F1 generation",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "self-pollination",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "self_pollinated",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "judge": {
+    "reference": [
+     {
+      "id": "kimball-8.1-s13-1",
+      "stated_by": [
+       "kimball-8.1-s13-1"
+      ]
+     }
+    ],
+    "candidate": [
+     {
+      "id": "kimball-8.1-s13-1",
+      "faithful": true,
+      "reason": "Restates the sentence; the hybrids are the F1 from the earlier cross."
+     }
+    ]
+   },
+   "judge_model": "claude-haiku-5-5,claude-opus-5-5",
+   "cost_usd": 0.0117859
+  },
+  {
+   "page": "8.1",
+   "sentence": 14,
+   "source": "The wrinkled trait — which had disappeared in his hybrid generation — reappeared in 25% of the new crop of peas.",
+   "reference": [
+    {
+     "id": "kimball-8.1-s14-1",
+     "page": "8.1",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.01%3A_Mendel's_Monohybrid_Crosses",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 14,
+     "heading": "The Second Cross",
+     "source": "The wrinkled trait — which had disappeared in his hybrid generation — reappeared in 25% of the new crop of peas.",
+     "claim": "The wrinkled trait disappeared in the F1 hybrid generation.",
+     "kind": "other",
+     "bin": "missing_construct",
+     "missing_construct": "absence in generation",
+     "entities": [
+      {
+       "text": "wrinkled seed",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "F1 generation",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "absent in",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-8.1-s14-2",
+     "page": "8.1",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.01%3A_Mendel's_Monohybrid_Crosses",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 14,
+     "heading": "The Second Cross",
+     "source": "The wrinkled trait — which had disappeared in his hybrid generation — reappeared in 25% of the new crop of peas.",
+     "claim": "The wrinkled trait reappeared in 25% of the F2 peas.",
+     "kind": "quantitative",
+     "bin": "missing_construct",
+     "missing_construct": "proportion",
+     "entities": [
+      {
+       "text": "wrinkled seed",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "F2 generation",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "occurs in fraction",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "candidate": [
+    {
+     "id": "kimball-8.1-s14-1",
+     "page": "8.1",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.01%3A_Mendel's_Monohybrid_Crosses",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 14,
+     "heading": "The Second Cross",
+     "source": "The wrinkled trait — which had disappeared in his hybrid generation — reappeared in 25% of the new crop of peas.",
+     "claim": "The wrinkled trait disappeared in the hybrid generation.",
+     "kind": "other",
+     "bin": "missing_construct",
+     "missing_construct": "phenotype",
+     "entities": [
+      {
+       "text": "wrinkled phenotype",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "hybrid generation",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "absent_in",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-8.1-s14-2",
+     "page": "8.1",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.01%3A_Mendel's_Monohybrid_Crosses",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 14,
+     "heading": "The Second Cross",
+     "source": "The wrinkled trait — which had disappeared in his hybrid generation — reappeared in 25% of the new crop of peas.",
+     "claim": "The wrinkled trait reappeared in 25% of the new crop of peas.",
+     "kind": "quantitative",
+     "bin": "missing_construct",
+     "missing_construct": "ratio",
+     "entities": [
+      {
+       "text": "wrinkled phenotype",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "new crop",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "reappears_at",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "judge": {
+    "reference": [
+     {
+      "id": "kimball-8.1-s14-1",
+      "stated_by": [
+       "kimball-8.1-s14-1"
+      ]
+     },
+     {
+      "id": "kimball-8.1-s14-2",
+      "stated_by": [
+       "kimball-8.1-s14-2"
+      ]
+     }
+    ],
+    "candidate": [
+     {
+      "id": "kimball-8.1-s14-1",
+      "faithful": true,
+      "reason": "The sentence says the wrinkled trait had disappeared in the hybrid generation."
+     },
+     {
+      "id": "kimball-8.1-s14-2",
+      "faithful": true,
+      "reason": "The sentence says the trait reappeared in 25% of the new crop of peas."
+     }
+    ]
+   },
+   "judge_model": "claude-haiku-5-5,claude-opus-5-5",
+   "cost_usd": 0.0186359
+  },
+  {
+   "page": "8.1",
+   "sentence": 15,
+   "source": "Random union of equal numbers of R and r gametes produced an F2 generation with 25% RR and 50% Rr — both with the round phenotype — and 25% rr with the wrinkled phenotype.",
+   "reference": [
+    {
+     "id": "kimball-8.1-s15-1",
+     "page": "8.1",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.01%3A_Mendel's_Monohybrid_Crosses",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 15,
+     "heading": "The Second Cross",
+     "source": "Random union of equal numbers of R and r gametes produced an F2 generation with 25% RR and 50% Rr — both with the round phenotype — and 25% rr with the wrinkled phenotype.",
+     "claim": "F1 hybrids produce equal numbers of R and r gametes.",
+     "kind": "quantitative",
+     "bin": "missing_construct",
+     "missing_construct": "ratio",
+     "entities": [
+      {
+       "text": "R allele",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "r allele",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "gamete",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "equal ratio",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-8.1-s15-2",
+     "page": "8.1",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.01%3A_Mendel's_Monohybrid_Crosses",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 15,
+     "heading": "The Second Cross",
+     "source": "Random union of equal numbers of R and r gametes produced an F2 generation with 25% RR and 50% Rr — both with the round phenotype — and 25% rr with the wrinkled phenotype.",
+     "claim": "Random union of R and r gametes produces an F2 generation with 25% RR, 50% Rr and 25% rr.",
+     "kind": "quantitative",
+     "bin": "missing_construct",
+     "missing_construct": "ratio",
+     "entities": [
+      {
+       "text": "F2 generation",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "RR genotype",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "Rr genotype",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "rr genotype",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "genotype ratio",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-8.1-s15-3",
+     "page": "8.1",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.01%3A_Mendel's_Monohybrid_Crosses",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 15,
+     "heading": "The Second Cross",
+     "source": "Random union of equal numbers of R and r gametes produced an F2 generation with 25% RR and 50% Rr — both with the round phenotype — and 25% rr with the wrinkled phenotype.",
+     "claim": "RR and Rr peas have the round phenotype.",
+     "kind": "structural",
+     "bin": "missing_construct",
+     "missing_construct": "genotype_to_phenotype",
+     "entities": [
+      {
+       "text": "RR genotype",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "Rr genotype",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "round seed",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "has_phenotype",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-8.1-s15-4",
+     "page": "8.1",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.01%3A_Mendel's_Monohybrid_Crosses",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 15,
+     "heading": "The Second Cross",
+     "source": "Random union of equal numbers of R and r gametes produced an F2 generation with 25% RR and 50% Rr — both with the round phenotype — and 25% rr with the wrinkled phenotype.",
+     "claim": "rr peas have the wrinkled phenotype.",
+     "kind": "structural",
+     "bin": "missing_construct",
+     "missing_construct": "genotype_to_phenotype",
+     "entities": [
+      {
+       "text": "rr genotype",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "wrinkled seed",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "has_phenotype",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "candidate": [
+    {
+     "id": "kimball-8.1-s15-1",
+     "page": "8.1",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.01%3A_Mendel's_Monohybrid_Crosses",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 15,
+     "heading": "The Second Cross",
+     "source": "Random union of equal numbers of R and r gametes produced an F2 generation with 25% RR and 50% Rr — both with the round phenotype — and 25% rr with the wrinkled phenotype.",
+     "claim": "Random union of equal numbers of R and r gametes produces the F2 generation.",
+     "kind": "process_description",
+     "bin": "missing_construct",
+     "missing_construct": "random union",
+     "entities": [
+      {
+       "text": "R gamete",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "r gamete",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "F2 generation",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "produces",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-8.1-s15-2",
+     "page": "8.1",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.01%3A_Mendel's_Monohybrid_Crosses",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 15,
+     "heading": "The Second Cross",
+     "source": "Random union of equal numbers of R and r gametes produced an F2 generation with 25% RR and 50% Rr — both with the round phenotype — and 25% rr with the wrinkled phenotype.",
+     "claim": "The F2 generation has 25% RR, 50% Rr and 25% rr.",
+     "kind": "quantitative",
+     "bin": "missing_construct",
+     "missing_construct": "ratio",
+     "entities": [
+      {
+       "text": "F2 generation",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "RR genotype",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "Rr genotype",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "rr genotype",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "has_proportion",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-8.1-s15-3",
+     "page": "8.1",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.01%3A_Mendel's_Monohybrid_Crosses",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 15,
+     "heading": "The Second Cross",
+     "source": "Random union of equal numbers of R and r gametes produced an F2 generation with 25% RR and 50% Rr — both with the round phenotype — and 25% rr with the wrinkled phenotype.",
+     "claim": "RR and Rr F2 peas have the round phenotype.",
+     "kind": "other",
+     "bin": "missing_construct",
+     "missing_construct": "genotype-phenotype mapping",
+     "entities": [
+      {
+       "text": "RR genotype",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "Rr genotype",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "round phenotype",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "has_phenotype",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-8.1-s15-4",
+     "page": "8.1",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.01%3A_Mendel's_Monohybrid_Crosses",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 15,
+     "heading": "The Second Cross",
+     "source": "Random union of equal numbers of R and r gametes produced an F2 generation with 25% RR and 50% Rr — both with the round phenotype — and 25% rr with the wrinkled phenotype.",
+     "claim": "rr F2 peas have the wrinkled phenotype.",
+     "kind": "other",
+     "bin": "missing_construct",
+     "missing_construct": "genotype-phenotype mapping",
+     "entities": [
+      {
+       "text": "rr genotype",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "wrinkled phenotype",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "has_phenotype",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "judge": {
+    "reference": [
+     {
+      "id": "kimball-8.1-s15-1",
+      "stated_by": []
+     },
+     {
+      "id": "kimball-8.1-s15-2",
+      "stated_by": [
+       "kimball-8.1-s15-1",
+       "kimball-8.1-s15-2"
+      ]
+     },
+     {
+      "id": "kimball-8.1-s15-3",
+      "stated_by": [
+       "kimball-8.1-s15-3"
+      ]
+     },
+     {
+      "id": "kimball-8.1-s15-4",
+      "stated_by": [
+       "kimball-8.1-s15-4"
+      ]
+     }
+    ],
+    "candidate": [
+     {
+      "id": "kimball-8.1-s15-1",
+      "faithful": true,
+      "reason": "The sentence states that random union of equal numbers of R and r gametes produced the F2 generation."
+     },
+     {
+      "id": "kimball-8.1-s15-2",
+      "faithful": true,
+      "reason": "The sentence gives the F2 split as 25% RR, 50% Rr and 25% rr."
+     },
+     {
+      "id": "kimball-8.1-s15-3",
+      "faithful": true,
+      "reason": "The sentence says RR and Rr both have the round phenotype."
+     },
+     {
+      "id": "kimball-8.1-s15-4",
+      "faithful": true,
+      "reason": "The sentence says rr has the wrinkled phenotype."
+     }
+    ]
+   },
+   "judge_model": "claude-haiku-5-5,claude-opus-5-5",
+   "cost_usd": 0.0292052
+  }
+ ]
+}
