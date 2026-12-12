@@ -126,10 +126,11 @@ def test_module_name_never_starts_with_a_digit():
     assert ds.module_name("22q11_2_deletion") == "D22q112Deletion"
 
 
-def test_pinned_twenty():
+def test_pinned_twenty_three():
     picked = ds.pinned_diseases()
-    assert len(picked) == 20 and len({p[0] for p in picked}) == 20 and len({p[2] for p in picked}) == 20
+    assert len(picked) == 23 and len({p[0] for p in picked}) == 23 and len({p[2] for p in picked}) == 23
     assert sum(p[1] == "large" for p in picked) == 10
+    assert [p[0] for p in picked[-3:]] == list(ds.SMALL_ADDED)
 
 
 def test_stats_table_matches_modules():

@@ -3,7 +3,7 @@
 One entity per step, one unsigned link per DisMech link, DisMech's cited PMIDs as candidates.
 The Lean types are in `BioLean/Lib/Diseases/Skeleton.lean`; the rules are in `docs/disease-skeletons.md`.
 
-    uv run python scripts/diseases/dismech_skeleton.py             # the 20 pinned diseases
+    uv run python scripts/diseases/dismech_skeleton.py             # the 23 pinned diseases
     uv run python scripts/diseases/dismech_skeleton.py --compile   # and compile each module
     uv run python scripts/diseases/dismech_skeleton.py --file X.yaml --slug x --out X.lean
 
@@ -39,6 +39,8 @@ STATS_PATH = DISEASES_DIR / "skeletons.tsv"
 
 # How many small diseases to take from each category, in the order of `small.tsv`.
 SMALL_PICK = {"inborn_error_of_immunity": 4, "alevel": 3, "single_gene_dismech": 3}
+# Small diseases added by name after that pick: the nearest of G3.12b's complete checklists (G3.12d).
+SMALL_ADDED = ("atypical_hemolytic_uremic_syndrome", "sickle_cell_disease", "hemophilia_a")
 
 # Slots that say what happens in a step, with the kind and the id prefix the slot must carry.
 WHAT_SLOTS = {
@@ -393,7 +395,8 @@ def render(sk: Skeleton, source: str) -> str:
 
 
 def pinned_diseases() -> list[tuple[str, str, str]]:
-    """(slug, size, DisMech file) for the 20 diseases: every large one with a file, and ten small."""
+    """(slug, size, DisMech file) for the 23 diseases: every large one with a file, ten small by category
+    from `small.tsv`, then the `SMALL_ADDED` ones."""
     picked: list[tuple[str, str, str]] = []
     with (DISEASES_DIR / "large.tsv").open(encoding="utf-8") as fh:
         for row in csv.DictReader(fh, delimiter="\t"):
@@ -401,11 +404,14 @@ def pinned_diseases() -> list[tuple[str, str, str]]:
                 picked.append((row["slug"], "large", row["dismech_file"]))
     left, seen = dict(SMALL_PICK), {p[2] for p in picked}
     with (DISEASES_DIR / "small.tsv").open(encoding="utf-8") as fh:
-        for row in csv.DictReader(fh, delimiter="\t"):
-            if row["dismech_file"] and row["dismech_file"] not in seen and left.get(row["category"], 0) > 0:
-                left[row["category"]] -= 1
-                seen.add(row["dismech_file"])
-                picked.append((row["slug"], "small", row["dismech_file"]))
+        small = list(csv.DictReader(fh, delimiter="\t"))
+    for row in small:
+        if row["dismech_file"] and row["dismech_file"] not in seen and left.get(row["category"], 0) > 0:
+            left[row["category"]] -= 1
+            seen.add(row["dismech_file"])
+            picked.append((row["slug"], "small", row["dismech_file"]))
+    by_slug = {row["slug"]: row for row in small}
+    picked += [(slug, "small", by_slug[slug]["dismech_file"]) for slug in SMALL_ADDED]
     return picked
 
 
@@ -420,7 +426,7 @@ def compiles(path: Path) -> bool:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--file", type=Path, help="one DisMech YAML, in place of the 20 pinned diseases")
+    parser.add_argument("--file", type=Path, help="one DisMech YAML, in place of the pinned diseases")
     parser.add_argument("--slug", help="with --file: the disease slug (default: from the file name)")
     parser.add_argument("--out", type=Path, help="with --file: where to write the Lean module")
     parser.add_argument("--cache-dir", type=Path, default=DEFAULT_CACHE_DIR)

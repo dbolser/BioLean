@@ -1,0 +1,16 @@
+import BioLean.Lib.Diseases.AtypicalHemolyticUremicSyndrome.Statements
+
+/-! Rendered by `scripts/diseases/skeleton_chains.py` from `data/evidence/atypical_hemolytic_uremic_syndrome_links.json`. Do not edit by hand.
+One derivation per stated link to a symptom, chained from the first stated step that leads to it. -/
+
+namespace BioLean.Diseases.AtypicalHemolyticUremicSyndrome
+open Derivation
+
+def chain_st_systemicTMAAndExtrarenalOrganInvolvement_seizures := lit st_systemicTMAAndExtrarenalOrganInvolvement_seizures
+def chain_st_renalMicrovascularThrombosis_acuteKidneyInjury := lit st_renalMicrovascularThrombosis_acuteKidneyInjury
+def chain_st_renalMicrovascularThrombosis_endStageRenalDisease := lit st_renalMicrovascularThrombosis_endStageRenalDisease
+def chain_st_renalMicrovascularThrombosis_hypertension := lit st_renalMicrovascularThrombosis_hypertension
+def chain_st_renalMicrovascularThrombosis_microangiopathicHemolyticAnemia := lit st_renalMicrovascularThrombosis_microangiopathicHemolyticAnemia
+def chain_st_renalMicrovascularThrombosis_schistocytosis := lit st_renalMicrovascularThrombosis_schistocytosis
+
+end BioLean.Diseases.AtypicalHemolyticUremicSyndrome

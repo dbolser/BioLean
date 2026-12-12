@@ -741,3 +741,50 @@ Rerun (cached, so free; the 14 short links read 24 papers, the rest 12):
 Run `--ids` with the 14 short links (T-aceclofenac, T-anakinra, T-celecoxib, T-golimumab, T-hydrocortisone,
 T-ketoprofen, T-methylprednisoloneAcetate, T-methylprednisoloneHemisuccinate, T-naproxen, T-oxaprozin, T-piroxicam,
 G-IL6R, G-PADI2, G-TYK2) separately at `--max-papers 24`; a whole-file run at 24 would read 12 new papers for every link.
+## G3.12d: the first small disease models (atypical HUS, sickle cell disease, hemophilia A)
+
+**Each model is its DisMech skeleton, built and registered as G3.10 did for rheumatoid arthritis.**
+`dismech_skeleton.py` takes the three by name after G3.3's pick (`SMALL_ADDED`; 23 skeletons, all compile), each is a
+default build root and has an entry in `data/diseases/lean_models.json`. Nothing is hand-curated. Every share is still
+0: the skeleton links are unsigned and carry no statement.
+
+| disease | symptoms | genes | treatments | steps | skeleton links (to a symptom) | DisMech cited papers |
+|---|---|---|---|---|---|---|
+| atypical HUS | 0 of 21 (7 in the model) | 0 of 7 (7) | 0 of 1 (0) | 0 of 8 (8) | 19 (12) | 9 on 9 links |
+| sickle cell disease | 0 of 28 (15) | 0 of 1 (1) | 0 of 7 (0) | 0 of 7 (7) | 33 (22) | none |
+| hemophilia A | 0 of 24 (11) | 0 of 1 (1) | 0 of 19 (0) | 0 of 6 (6) | 19 (15) | 10 on 10 links |
+
+"In the model" (in brackets) means the skeleton has an entity for the item, as in G3.10. Read-outs:
+`uv run python scripts/coverage/g3.py --disease <slug>`.
+
+- **aHUS is the nearest.** Its genes are all in the skeleton (7 of 7, THBD and DGKE included), and its one drug
+  (eculizumab) has a candidate step (G3.12). Only 7 of its 21 counted symptoms are DisMech phenotypes: 6 of DisMech's 13
+  (diarrhoea, seizures, stroke, schistocytosis, low haptoglobin, raised LDH) are not on the counted checklist, and HPO's 21 add terms DisMech has none for.
+- **Sickle cell disease cites no paper on any of its 33 links**, so its search has no seeds (rule 4 gives nothing).
+- No skeleton holds a drug, as for RA: treatments need G3.8's join links (`<slug>_join_links.json`).
+
+### aHUS evidence (G3.12d, second half)
+
+**aHUS: symptoms 0 to 4 of 21 (19.0 percent), steps 0 to 1 of 8; genes and treatment stay 0.** The 19 DisMech links
+are signed on the skeleton's entities (`data/evidence/atypical_hemolytic_uremic_syndrome_links.json`): all raise,
+except that two steps named for a loss carry the normal function's GO term (negative regulation of complement
+activation; diacylglycerol kinase activity), so their claims are "lowers". DisMech's 9 cited papers were read first as
+seeds (rule 4), then the G3.5 search (each link has `"need": 1`, so seeds settle it at 1 sound paper). Opus wrote
+queries and extracted quotes, Haiku checked, Opus rechecked the 15 Haiku-sound quotes and turned down 1 (a quote
+about "renal failure", not acute kidney injury; `rejected.tsv`). All model calls ran through the pending route.
+
+- **10 of 19 links hold a sound quote** (14 quotes): C3 or factor B gain of function, DGKE loss, complement to C5b-9,
+  C5b-9 to platelets, and renal thrombosis to acute kidney injury, end-stage renal disease, hypertension,
+  microangiopathic haemolytic anaemia and schistocytes, and extrarenal TMA to seizures. Seeds settled 2 (C3 and factor
+  B, DGKE); DisMech's shared review (PMID 40436118), cited on 5 links, gave none.
+- **Covered: hypertension, acute kidney injury, microangiopathic haemolytic anaemia, stage 5 chronic kidney disease, and
+  step 8 (renal microvascular thrombosis).** Schistocytes and seizures have a quote but are not on the counted checklist.
+- **One link breaks the chain from the cause:** "platelet aggregation raises renal microvascular thrombosis" found no
+  sound quote in 24 papers, nor did "loss of surface regulation raises pathway dysregulation" in 25. With the first
+  alone, steps 2, 4, 5 and 6 would join through C3 gain of function (5 of 8). `skeleton_chains.py` keeps one longest
+  chain per symptom, so a second root (DGKE, or loss of regulation once stated) needs one derivation per root. Papers say "thrombotic microangiopathy of the kidney", not
+  "platelet aggregation causes renal thrombosis".
+- No quote for thrombocytopenia, proteinuria or haematuria (all on the checklist), nor diarrhoea, stroke or low
+  haptoglobin.
+- `scripts/diseases/skeleton_chains.py` (new) writes one derivation per stated link to a symptom, chained back through
+  stated links to the first stated step; any small disease's skeleton can reuse it.

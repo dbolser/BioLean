@@ -17,6 +17,25 @@
         "BioLean.Lib.Diseases.RheumatoidArthritis.Joins"
       ],
       "notes": "G3.10 baseline: the DisMech skeleton from G3.3 (16 steps, 32 symptoms, 23 genes, 12 unsigned step-to-step links, no statements). Steps map to the checklist by DisMech name; symptoms and genes by exact HPO and HGNC id. No mapping file: nothing is hand-curated. G3.10b adds BioLean.Lib.Diseases.RheumatoidArthritis.SymptomJoins: one derivation per checklist symptom joined to the step that causes it (hand-written links in data/evidence/rheumatoid_arthritis_symptom_links.json, quotes from the G3.5 search); each is the statement alone, as the skeleton's step-to-step links have no statement. G3.8c adds BioLean.Lib.Diseases.RheumatoidArthritis.Joins: one statement per checklist treatment on the step (or symptom) it acts on (links in data/evidence/rheumatoid_arthritis_join_links.json); drugs match the checklist by their CHEMBL.COMPOUND id."
+    },
+    "atypical_hemolytic_uremic_syndrome": {
+      "lean_modules": [
+        "BioLean.Lib.Diseases.AtypicalHemolyticUremicSyndrome",
+        "BioLean.Lib.Diseases.AtypicalHemolyticUremicSyndrome.Chains"
+      ],
+      "notes": "G3.12d baseline: the DisMech skeleton (dismech_skeleton.py, G3.3), as G3.10 did for rheumatoid arthritis. Steps map to the checklist by DisMech name; symptoms and genes by exact HPO and HGNC id. No mapping file and no statements yet: its links are unsigned. G3.12d adds the 19 DisMech links signed (data/evidence/atypical_hemolytic_uremic_syndrome_links.json), statements from the G3.5 search (Opus extraction, Haiku check, Opus recheck; 1 sound paper a link), and one derivation per stated link to a symptom, chained from the first stated step (scripts/diseases/skeleton_chains.py)."
+    },
+    "sickle_cell_disease": {
+      "lean_modules": [
+        "BioLean.Lib.Diseases.SickleCellDisease"
+      ],
+      "notes": "G3.12d baseline: the DisMech skeleton (dismech_skeleton.py, G3.3), as G3.10 did for rheumatoid arthritis. Steps map to the checklist by DisMech name; symptoms and genes by exact HPO and HGNC id. No mapping file and no statements yet: its links are unsigned."
+    },
+    "hemophilia_a": {
+      "lean_modules": [
+        "BioLean.Lib.Diseases.HemophiliaA"
+      ],
+      "notes": "G3.12d baseline: the DisMech skeleton (dismech_skeleton.py, G3.3), as G3.10 did for rheumatoid arthritis. Steps map to the checklist by DisMech name; symptoms and genes by exact HPO and HGNC id. No mapping file and no statements yet: its links are unsigned."
     }
   }
 }
