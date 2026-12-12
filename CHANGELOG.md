@@ -2,6 +2,13 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-12 (C1: Lean build scale for the Reactome importer)
+
+At 20,000 synthetic statements shaped like the Reactome probe, one Lean module took 57.53 s
+and peaked at 4.80 GiB. Four 5,000-statement modules and an umbrella took 61.35 s and peaked at
+3.61 GiB. Use that sharded layout for G2.8 and keep each module's checks local.
+`docs/c1-scale-test.md` records the run and how to reproduce it.
+
 ## 2026-12-12 (G1.10: Kimball extractor and the rule 5 sample)
 
 `scripts/textbook/extract_kimball.py` fetches units of Kimball's *Biology* from LibreTexts (CC BY 3.0,

@@ -45,8 +45,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
-- **C1 Scale test** (GPT-6.2 Sol, `t3/reactome-scale-test`, 2026-12-12). Benchmark
-  generated importer-shaped statements and compare a single module with sharded modules.
+(none)
 
 ## Ready
 
@@ -113,8 +112,9 @@ Days 1 to 3:
 
 Days 6 to 10:
 - **G2.5 GO-CAM importer** (code; C4 merged, ready).
-- **G2.8 Reactome importer** (code; G2.6 merged; after C1). Route chosen by G2.6: Reactome's BioPAX file plus
-  `ReactionPMIDS.txt`, both pinned under `download.reactome.org/98/`; not the GO-CAM export (no paper ids).
+- **G2.8 Reactome importer** (code; G2.6 and C1 merged). Use modules of about 5,000 statements
+  with per-module checks and a thin umbrella (`docs/c1-scale-test.md`). Route chosen by G2.6: Reactome's
+  BioPAX file plus `ReactionPMIDS.txt`, both pinned under `download.reactome.org/98/`.
   First step: rebuild `data/immunology/reactome_probe_sample.tsv` from BioPAX and compare with the probe (which
   read the content service). Then all 1,917, shaped like `BioLean/Examples/ReactomeProbe.lean`; record what is
   lost per reaction; fetch the three flags BioPAX drops (candidate set, "required", inferred from another
@@ -248,6 +248,8 @@ Any time:
 
 ## Done (last 7 days)
 
+- 2026-12-12 pull request 31 (C1, GPT-6.2 Sol): use 5,000-statement modules for G2.8. The 20,000-statement
+  build took 61.35 s at 3.61 GiB, versus 57.53 s at 4.80 GiB for one module. `docs/c1-scale-test.md`.
 - 2026-12-12 pull request 28 (G1.10, Opus 5.5): Kimball extractor (`scripts/textbook/extract_kimball.py`,
   `kimball_claims.py`); `data/textbook/kimball/pages.tsv` has URL, licence and attribution for 158 pages of
   the nine target units (136,000 words, all CC BY 3.0). Unit numbers on the board were right; PCR and
