@@ -1,0 +1,117 @@
+id	rows	claim	text
+aqa-3.7.1-1.a	3.7.1-1	.rel #isa @genotype @genetic_constitution	A genotype is an organism's genetic make-up
+aqa-3.7.1-1.b	3.7.1-1	.rel #char @organisms @genotype	Every organism has a genotype
+aqa-3.7.1-1.c	3.7.1-1	.rel #part @genotype @allele	A genotype is made up of the organism's alleles
+aqa-3.7.1-2.a	3.7.1-2	.rel #char @organisms @organism_phenotype	Every organism has a phenotype
+aqa-3.7.1-2.b	3.7.1-2	.rel #formed @organism_phenotype @gene_expression	The phenotype comes from the expression of the genes
+aqa-3.7.1-2.c	3.7.1-2	.rel #detby @organism_phenotype @genotype	The phenotype depends on the genotype
+aqa-3.7.1-2.d	3.7.1-2	.rel #detby @organism_phenotype @environment	The phenotype depends on the environment
+aqa-3.7.1-2.e	3.7.1-2	.rel #formed @organism_phenotype @gxe_interaction	The phenotype comes from the genotype interacting with the environment
+aqa-3.7.1-2.f	3.7.1-2	.rel #hasp @gxe_interaction @genotype	The interaction involves the genotype
+aqa-3.7.1-2.g	3.7.1-2	.rel #hasp @gxe_interaction @environment	The interaction involves the environment
+aqa-3.7.1-2.h	3.7.1-2	.rel #part @gxe_interaction @gene_expression	The interaction includes gene expression
+aqa-3.7.1-3.a	3.7.1-3	.quant .some (.rel #char @gene @multiple_alleles)	Some genes have many alleles
+aqa-3.7.1-3.b	3.7.1-3	.rel #loc @allele @locus	An allele sits at a locus, the locus of its gene
+aqa-3.7.1-4.a	3.7.1-4	.quant .some (.rel #char @allele @dominant)	Some alleles are dominant
+aqa-3.7.1-4.b	3.7.1-4	.quant .some (.rel #char @allele @recessive)	Some alleles are recessive
+aqa-3.7.1-4.c	3.7.1-4	.quant .some (.rel #char @allele @codominant)	Some alleles are codominant
+aqa-3.7.1-4.d	3.7.1-4	.rel #char (@allele.refine #char @dominant) @expressed_het	A dominant allele shows in the phenotype of a heterozygote
+aqa-3.7.1-4.e	3.7.1-4	.notRel #char (@allele.refine #char @recessive) @expressed_het	A recessive allele does not show in the phenotype of a heterozygote
+aqa-3.7.1-4.e2	3.7.1-4	.rel #char (@allele.refine #char @recessive) @masked_het	A recessive allele is masked by a dominant allele in a heterozygote
+aqa-3.7.1-4.f	3.7.1-4	.rel #char (@allele.refine #char @recessive) @expressed_hom	A recessive allele shows in the phenotype of a homozygote
+aqa-3.7.1-4.g	3.7.1-4	.rel #char (@allele.refine #char @codominant) @both_expressed	A codominant allele shows in a heterozygote together with the other allele
+aqa-3.7.1-5.a	3.7.1-5	.quant .most (.count (@locus.inCtx { cellType := @diploid_cell }) @allele_copy 2)	Most loci in a diploid cell carry two copies of an allele
+aqa-3.7.1-5.a2	3.7.1-5	.rel #isa @allele_copy @allele	A copy of an allele is an allele
+aqa-3.7.1-5.b	3.7.1-5	.quant .some (.rel #char (@locus.inCtx { cellType := @diploid_cell }) @homozygous)	Some loci in a diploid cell are homozygous
+aqa-3.7.1-5.c	3.7.1-5	.quant .some (.rel #char (@locus.inCtx { cellType := @diploid_cell }) @heterozygous)	Some loci in a diploid cell are heterozygous
+aqa-3.7.1-5.d	3.7.1-5	.rel #char (@locus.refine #char @homozygous) @identical_alleles	A homozygous locus has two identical alleles
+aqa-3.7.1-5.e	3.7.1-5	.rel #char (@locus.refine #char @heterozygous) @different_alleles	A heterozygous locus has two different alleles
+aqa-3.7.2-1.a	3.7.2-1	.atLeast @species @population 1	Every species has at least one population
+aqa-3.7.2-1.b	3.7.2-1;3.7.2-2	.rel #partof @population @species	Every population belongs to one species
+aqa-3.7.2-2.a	3.7.2-2	.rel #part @population @organisms	A population is made up of organisms
+aqa-3.7.2-2.a2	3.7.2-2	.count @population @species 1	The members of a population are of one species
+aqa-3.7.2-2.b	3.7.2-2	.rel #loc @population @habitat	A population occupies a particular space
+aqa-3.7.2-2.c	3.7.2-2	.rel #char @population @particular_time	A population exists at a particular time
+aqa-3.7.2-2.d	3.7.2-2	.rel #cap @population @interbreeding	The members of a population can interbreed
+aqa-3.7.2-2.e	3.7.2-2	.rel #isa @interbreeding @mating	Interbreeding is mating
+aqa-3.7.3-1.a	3.7.3-1	.quant .some (.rel #char @population @wide_phenotypic_variation)	Some populations vary widely in phenotype
+aqa-3.7.3-1.a2	3.7.3-1	.rel #isa @wide_phenotypic_variation @phenotypic_variation	A wide range of variation in phenotype is variation in phenotype
+aqa-3.7.3-1.b	3.7.3-1	.effect @genetic_variation .pos (.phenotype @phenotypic_variation)	Genetic variation adds phenotypic variation
+aqa-3.7.3-1.c	3.7.3-1	.effect @environmental_variation .pos (.phenotype @phenotypic_variation)	Differences in environment add phenotypic variation
+aqa-3.7.3-1.d	3.7.3-1	.effect @gene_mutation .pos (.phenotype @genetic_variation)	Mutation adds genetic variation
+aqa-3.7.3-1.e	3.7.3-1	.quant .most (.rel #formed @genetic_variation @gene_mutation)	Mutation is the main source of genetic variation
+aqa-3.7.3-1.f	3.7.3-1	.effect @meiosis .pos (.phenotype @genetic_variation)	Meiosis adds genetic variation
+aqa-3.7.3-1.g	3.7.3-1	.effect (@fertilisation.refine #char @random) .pos (.phenotype @genetic_variation)	Random fertilisation adds genetic variation
+aqa-3.7.3-1.h	3.7.3-1	.rel #part @sexual_reproduction @meiosis	Sexual reproduction includes meiosis
+aqa-3.7.3-1.i	3.7.3-1	.rel #part @sexual_reproduction @fertilisation	Sexual reproduction includes fertilisation
+aqa-3.7.3-1.j	3.7.3-1	.rel #in @fertilisation @gamete	Fertilisation joins gametes
+aqa-3.7.3-2.a	3.7.3-2	.rel #isa @natural_selection @differential_survival	Natural selection is differential survival and reproduction
+aqa-3.7.3-2.b	3.7.3-2	.effect @predation .pos (.process @differential_survival)	Predation brings about differential survival and reproduction
+aqa-3.7.3-2.c	3.7.3-2	.effect @disease .pos (.process @differential_survival)	Disease brings about differential survival and reproduction
+aqa-3.7.3-2.d	3.7.3-2	.effect @competition .pos (.process @differential_survival)	Competition for the means of survival brings about differential survival and reproduction
+aqa-3.7.3-2.e	3.7.3-2	.rel #isa @competition @competition_general	Competition for the means of survival is competition
+aqa-3.7.3-3.a	3.7.3-3	.quant .most (.effect (@organism_phenotype.refine #char @advantageous) .pos (.phenotype @offspring_number))	An organism whose phenotype gives a selective advantage is likely to have more offspring
+aqa-3.7.3-3.a2	3.7.3-3	.quant .most (.rel #detby (@organism_phenotype.refine #char @advantageous) (@allele.refine #char @advantageous))	An advantageous phenotype usually comes from a favourable allele
+aqa-3.7.3-3.b	3.7.3-3	.quant .most (.mediatedBy (@organism_phenotype.refine #char @advantageous) .pos (.process (@allele_inheritance.refine #hasp (@allele.refine #char @advantageous))) (.phenotype @offspring_number))	Through those offspring it passes its favourable alleles on to the next generation
+aqa-3.7.3-3.c	3.7.3-3	.rel #char @population @gene_pool	A population has a gene pool
+aqa-3.7.3-3.d	3.7.3-3	.rel #part @gene_pool @allele	A gene pool is made up of alleles
+aqa-3.7.3-3.e	3.7.3-3	.rel #char @gene_pool @allele_frequency	Each allele in a gene pool has a frequency
+aqa-3.7.3-3.f	3.7.3-3	.effect @differential_survival .pos (.phenotype @adv_allele_frequency)	Differential reproductive success raises the frequency of the favourable allele in the gene pool
+aqa-3.7.3-3.g	3.7.3-3;3.7.3-5	.effect @differential_survival .pos (.process @allele_freq_change)	Differential reproductive success changes allele frequencies
+aqa-3.7.3-5.a	3.7.3-5	.rel #isa @evolution @allele_freq_change	Evolution is a change in the allele frequencies of a population
+aqa-3.7.3-5.b	3.7.3-5	.rel #isa @allele_freq_change @evolution	A change in the allele frequencies of a population is evolution
+aqa-3.7.3-5.c	3.7.3-5	.rel #occurs @evolution @population	Evolution happens in a population
+aqa-3.7.3-6.a	3.7.3-6	.effect @reproductive_isolation .pos (.process @gene_pool_divergence)	Reproductive separation of two populations lets differences build up in their gene pools
+aqa-3.7.3-6.b	3.7.3-6	.rel #hasp @gene_pool_divergence @gene_pool	The differences are in the gene pools
+aqa-3.7.3-6.c	3.7.3-6	.effect @gene_pool_divergence .pos (.phenotype @reproductive_incompatibility)	The genetic differences can make members unable to interbreed and produce fertile offspring
+aqa-3.7.3-6.d	3.7.3-6	.mediatedBy @gene_pool_divergence .pos (.process @speciation) (.phenotype @reproductive_incompatibility)	A new species arises when the genetic differences make the populations unable to interbreed to give fertile offspring
+aqa-3.7.3-6.e	3.7.3-6	.rel #out @speciation @new_species	Speciation gives a new species
+aqa-3.7.3-6.f	3.7.3-6	.rel #isa @new_species @species	A new species is a species
+aqa-3.7.3-6.g	3.7.3-6	.rel #derives @new_species @species	A new species arises from an existing species
+aqa-3.7.4-1.a	3.7.4-1	.rel #part @community @population	A community is made up of populations
+aqa-3.7.4-1.b	3.7.4-1	.atLeast @community @species 2	A community has populations of at least two species
+aqa-3.7.4-1.c	3.7.4-1	.rel #part @ecosystem @community	An ecosystem includes a community
+aqa-3.7.4-1.d	3.7.4-1	.rel #part @ecosystem @abiotic_component	An ecosystem includes the non-living components of the environment
+aqa-3.7.4-1.e	3.7.4-1	.quant .some (.rel #char @ecosystem @very_small)	Some ecosystems are very small
+aqa-3.7.4-1.f	3.7.4-1	.quant .some (.rel #char @ecosystem @very_large)	Some ecosystems are very large
+aqa-3.7.4-2.a	3.7.4-2	.rel #char (@species.inCtx { anatomy := @habitat }) @niche	A species within a habitat occupies a niche
+aqa-3.7.4-2.b	3.7.4-2	.rel #detby @niche @adaptation	The niche is governed by the species' adaptation
+aqa-3.7.4-2.c	3.7.4-2	.rel #detby @niche @abiotic_conditions	The niche is governed by abiotic conditions
+aqa-3.7.4-2.d	3.7.4-2	.rel #detby @niche @biotic_conditions	The niche is governed by biotic conditions
+aqa-3.7.4-2.e	3.7.4-2	.rel #char @species @adaptation	Every species has adaptations
+aqa-3.7.4-2.f	3.7.4-2	.quant .some (.rel #detby @adaptation @abiotic_conditions)	Some adaptations are to abiotic conditions
+aqa-3.7.4-2.g	3.7.4-2	.quant .some (.rel #detby @adaptation @biotic_conditions)	Some adaptations are to biotic conditions
+aqa-3.7.4-3.a	3.7.4-3	.rel #char @ecosystem @carrying_capacity	An ecosystem has a carrying capacity for a species
+aqa-3.7.4-3.b	3.7.4-3	.rel #isa @carrying_capacity @supported_size	The carrying capacity is the population size of a species that the ecosystem can support
+aqa-3.7.4-3.c	3.7.4-3	.rel #detby @population_size @abiotic_conditions	Population size varies with abiotic factors
+aqa-3.7.4-3.d	3.7.4-3	.rel #detby @carrying_capacity @abiotic_conditions	Carrying capacity varies with abiotic factors
+aqa-3.7.4-3.e	3.7.4-3	.effect @interspecific_competition .neg (.phenotype @population_size)	Interspecific competition lowers population size
+aqa-3.7.4-3.f	3.7.4-3	.effect @intraspecific_competition .neg (.phenotype @population_size)	Intraspecific competition lowers population size
+aqa-3.7.4-3.g	3.7.4-3	.effect @predation .neg (.phenotype @prey_population_size)	Predation lowers the size of the prey population
+aqa-3.7.4-3.h	3.7.4-3	.rel #isa @interspecific_competition @competition_general	Interspecific competition is competition
+aqa-3.7.4-3.i	3.7.4-3	.rel #isa @intraspecific_competition @competition_general	Intraspecific competition is competition
+aqa-3.7.4-3.j	3.7.4-3	.rel #isa @interspecific_competition @organism_interaction	Interspecific competition is an interaction between organisms
+aqa-3.7.4-3.k	3.7.4-3	.rel #isa @intraspecific_competition @organism_interaction	Intraspecific competition is an interaction between organisms
+aqa-3.7.4-3.l	3.7.4-3	.rel #isa @predation @organism_interaction	Predation is an interaction between organisms
+aqa-3.7.4-3.m	3.7.4-3	.quant .most (.rel #detby @population_size @carrying_capacity)	Population size is usually set by the carrying capacity
+aqa-3.7.4-3.n	3.7.4-3	.effect @interspecific_competition .neg (.phenotype @carrying_capacity)	Interspecific competition lowers the carrying capacity for a species
+aqa-3.7.4-3.o	3.7.4-3	.effect @intraspecific_competition .neg (.phenotype @carrying_capacity)	Intraspecific competition limits the carrying capacity
+aqa-3.7.4-3.p	3.7.4-3	.effect @predation .neg (.phenotype @carrying_capacity)	Predation lowers the carrying capacity for the prey
+aqa-3.7.4-5.a	3.7.4-5	.rel #char @ecosystem @dynamic	Ecosystems are dynamic
+aqa-3.7.4-5.b	3.7.4-5	.rel #cap @ecosystem @ecosystem_change	An ecosystem changes over time
+aqa-3.7.4-5.c	3.7.4-5;3.7.4-7	.rel #isa @succession @ecosystem_change	Succession is a change of an ecosystem over time
+aqa-3.7.4-7.a	3.7.4-7	.atLeast @succession @succession_stage 2	Succession has stages
+aqa-3.7.4-7.b	3.7.4-7	.rel #part @succession_stage @habitat_modification	At each stage of succession, organisms change their environment
+aqa-3.7.4-7.c	3.7.4-7	.effect (@habitat_modification.inCtx { stage := @succession }) .pos (.phenotype @suitability_others)	In succession, the change makes the environment more suitable for species with different adaptations
+aqa-3.7.4-7.d	3.7.4-7	.quant .some (.effect (@habitat_modification.refine #hasp @later_species) .neg (.phenotype @suitability_previous))	The new species may make it less suitable for the species before them
+aqa-3.7.4-7.e	3.7.4-7	.rel #part @succession @species_replacement	Succession includes one set of species replacing another
+aqa-3.7.4-7.f	3.7.4-7	.effect @suitability_others .pos (.process @species_replacement)	Species with different adaptations move in as conditions suit them
+aqa-3.7.4-8.a	3.7.4-8	.rel #isa @abiotic_modification @habitat_modification	A change organisms make to the abiotic environment is a change to their environment
+aqa-3.7.4-8.b	3.7.4-8	.quant .some (.effect @abiotic_modification .neg (.phenotype @hostility))	Changes organisms make to the abiotic environment can make it less hostile
+aqa-3.7.4-8.c	3.7.4-8	.quant .some (.effect @abiotic_modification .pos (.phenotype @biodiversity))	They can raise biodiversity
+aqa-3.7.4-8.d	3.7.4-8	.quant .some (.effect @abiotic_modification .neg (.phenotype @biodiversity))	They can lower biodiversity
+aqa-3.7.4-8.e	3.7.4-8	.quant .most (.effect @hostility .neg (.phenotype @biodiversity))	A more hostile environment usually has less biodiversity
+aqa-3.7.4-9.a	3.7.4-9	.rel #isa @habitat_conservation @conservation	Conserving a habitat is conservation
+aqa-3.7.4-9.b	3.7.4-9	.quant .most (.rel #part @habitat_conservation @succession_management)	Conserving a habitat often involves managing succession
+aqa-3.7.4-9.c	3.7.4-9	.rel #regulates @succession_management @succession	Managing succession regulates succession
+aqa-3.7.4-9.d	3.7.4-9	.quant .most (.effect @succession_management .neg (.process @succession))	Managing succession usually holds it back
