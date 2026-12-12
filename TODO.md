@@ -48,8 +48,8 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 - G2.16b checked lineage quotes for the 33 cells: Opus, delegated thread, 2026-12-12 16:42 UTC.
 - G3.8c RA genes and treatments: Opus, delegated thread, 2026-12-12 18:53 UTC.
-- G2.17i uterine NK cells by their decidual names: Opus, delegated thread, 2026-12-12 20:1x UTC.
-- G3.12b step checklists for the 21 small diseases with a drug: Opus, delegated thread, 2026-12-12 20:4x UTC.
+- G2.17i uterine NK cells by their decidual names: Opus, delegated thread, 2026-12-12 19:28 UTC.
+- G3.12b step checklists for the 21 small diseases with a drug: Opus, delegated thread, 2026-12-12 19:50 UTC.
 
 ## Ready
 
