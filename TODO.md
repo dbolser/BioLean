@@ -262,7 +262,7 @@ Any time:
 
 ## Done (last 7 days)
 
-- 2026-12-12 pull request PRNUM (G2.14, Opus 5.5): functions for the cells. **Cells share 52 to 64 of 576 (11.1
+- 2026-12-12 pull request 33 (G2.14, Opus 5.5): functions for the cells. **Cells share 52 to 64 of 576 (11.1
   percent).** Every human GAF line whose extension says the term `occurs_in` a G2 cell, with a PMID, gives `cell
   capable_of term` (739 statements on 48 cells, 283 papers; +8 cells); CL's `participates_in` axioms (23; +4).
   Now limited by 185 cells with a paper and a marker but no function, and 23 with all three but no paper (G2.16).
