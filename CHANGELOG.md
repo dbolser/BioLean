@@ -49,6 +49,21 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
   and viroid genomes inside cells; now scoped to cellular organisms) and softened mitochondrial ATP synthase in
   respiration to "most" (bloodstream trypanosomes run it in reverse). `docs/g1-judge.md`, "Section 3.1, the last plain rows".
 
+## 2026-12-12 (G3.10: rheumatoid arthritis baseline)
+
+- **RA's baseline: symptoms 0 of 45, genes 0 of 72, treatments 0 of 55, steps 0 of 16; lowest share 0 percent.** All
+  four checklists and the model are imports (HPO 2026-12-09, Open Targets 26.09, ChEMBL 37, DisMech 6785e66); nothing
+  is hand-curated. Details and pins: `docs/g3-joins.md`, "G3.10".
+- **The model is G3.3's DisMech skeleton**, now a default build root and RA's entry in `lean_models.json`. It holds 8 of
+  the 45 symptoms, 12 of the 72 genes, all 16 steps and no drug. `g3.py` now maps a skeleton step to the checklist step
+  of the same DisMech name, so the other skeleton diseases need no mapping file either.
+- **Quotes alone cannot lift RA's steps or symptoms.** All 12 DisMech links run step to step; none reaches a symptom.
+- **Checklist quirks kept as imported:** 9 symptom terms come only from psoriasis-related juvenile idiopathic arthritis,
+  which MONDO places under RA; 5 ChEMBL rows (esomeprazole, famotidine, isopropyl alcohol, trientine, prasterone) rest
+  on a DailyMed label alone.
+- Fix: `g3.py` read the skeleton library's `UnsignedLink.statement` function as a statement; a statement is now a
+  constant `def name : Statement` only. Parkinson's numbers are unchanged.
+
 ## 2026-12-12 (G2.16c: HuBMAP ASCT+B tables as the paper for cell markers)
 
 - **Cells share: 83 to 92 of 576 (16.0 percent); without mouse evidence 73 to 81.** G2's headline moves with it. The

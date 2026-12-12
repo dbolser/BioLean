@@ -388,3 +388,38 @@ median of 5.5 steps, because a receptor works in many processes. The narrowest s
 bacterial process. Multiple sclerosis drugs act on immune receptors and transporters (S1P receptors,
 integrins, CD52), but its specific step processes are not where GO puts those proteins. Type 1 diabetes has
 6 drugs, all insulins, and only 5 of its 13 steps carry a GO process.
+
+## G3.10: rheumatoid arthritis baseline
+
+**Every checklist and the model came from imports; nothing was curated by hand.** G3.1 and G3.1b had already
+imported RA's four checklists and G3.3 had compiled its DisMech skeleton, so G3.10 registers the skeleton as RA's model
+(`data/diseases/lean_models.json`, a default build root in `lakefile.toml`) and lets `g3.py` read it.
+
+| checklist | import (pin) | rows | items counted | in the model | covered |
+|---|---|---|---|---|---|
+| symptoms | HPO `phenotype.hpoa` v2026-12-09, RA and its MONDO v2026-12-01 subtypes | 84 | 45 (of 74 terms; frequent or no frequency) | 8 | 0 |
+| genes | Open Targets 26.09, genetic association at least 0.7 (GenCC and ClinGen have no Definitive or Strong RA gene) | 72 | 72 | 12 | 0 |
+| treatments | ChEMBL 37 indications, phase 4, MeSH D001172 | 55 | 55 | 0 | 0 |
+| steps | DisMech `Rheumatoid_Arthritis.yaml`, commit 6785e66 | 16 | 16 | 16 | 0 |
+
+"In the model" means the skeleton has an entity for the item: symptoms and genes by exact HPO and HGNC id, steps by
+DisMech step name (new in `g3.py`: a skeleton step is the checklist step of the same name, so no mapping file is
+needed; a mapping row still wins). `uv run python scripts/coverage/g3.py --disease rheumatoid_arthritis` lists them.
+
+**Why every share is 0.** The skeleton has 12 unsigned links and no statement, so no link carries a quote. Quotes
+alone would not help steps or symptoms: all 12 DisMech links run step to step, none to a symptom, so no chain reaches
+a symptom (Parkinson's DisMech file had 14 links to symptoms). RA needs step-to-symptom links before G3.8c's search.
+
+**Candidates already imported, not yet in the model.** G3.12 joins 34 of the 55 drugs to an RA step through their
+ChEMBL target (`chembl_target_steps.tsv`, 7 of 16 steps reached). DisMech names a gene on 9 steps (23 genes, 12 on
+the checklist).
+
+**Checklist quirks, left as imported.**
+- 9 of the 45 symptom terms come only from psoriasis-related juvenile idiopathic arthritis (ORPHA:85436,
+  MONDO:0019436), which MONDO files under RA: nail pits, psoriasiform dermatitis, dactylitis, enthesitis, oligoarthritis
+  and 4 more. 20 come only from Felty syndrome, a true RA form. 16 come from RA itself (OMIM:180300), one of them the
+  term "Rheumatoid arthritis" (HP:0001370).
+- 6 ChEMBL rows rest on a DailyMed label alone and are not RA drugs as such: esomeprazole and famotidine (stomach
+  protection in combined NSAID products), isopropyl alcohol, trientine, prasterone, and diflunisal (an NSAID, so
+  plausible).
+- The genes are association signals, not Mendelian causes (G3.1b's meaning for diseases with no Mendelian gene).

@@ -269,6 +269,10 @@ class LeanDiseaseModel:
     entities: dict[str, LeanEntity]
     statements: dict[str, LeanStatement]
     derivations: dict[str, LeanDerivation]
+    # DisMech skeletons (`scripts/diseases/dismech_skeleton.py`): step name to its Lean entity, and
+    # the number of unsigned links. Unsigned links carry no belief, so they never cover an item.
+    skeleton_steps: dict[str, str] = field(default_factory=dict)
+    skeleton_link_count: int = 0
 
 
 # ---------------------------------------------------------------------------
@@ -551,9 +555,13 @@ def _parse_statements(
     entities: dict[str, LeanEntity],
     statements: dict[str, LeanStatement],
 ) -> None:
-    stmt_re = re.compile(r":\s*Statement\s+(?:where|:=)")
+    # A statement is a constant: `def name : Statement`. A function returning one (the skeleton's
+    # `UnsignedLink.statement`, with binders before the colon) is not.
+    stmt_re = re.compile(
+        r"(?:private\s+|protected\s+)?def\s+[A-Za-z_][A-Za-z0-9_']*\s*:\s*Statement\s+(?:where|:=)"
+    )
     for name, chunk in decls:
-        if not stmt_re.search(chunk):
+        if not stmt_re.match(chunk):
             continue
         stmt_id = _extract_string_field(chunk, "id") or name
         text = _extract_string_field(chunk, "text")
@@ -734,6 +742,28 @@ def _parse_derivations(
             )
 
 
+_SKELETON_STEP_RE = re.compile(
+    r'\{\s*name\s*:=\s*"((?:[^"\\]|\\.)*)"\s*,\s*target\s*:=\s*\.[A-Za-z]+\s+([A-Za-z_][A-Za-z0-9_\']*)'
+)
+_SKELETON_LINK_RE = re.compile(r'\{\s*id\s*:=\s*"')
+
+
+def _parse_skeleton(
+    decls: list[tuple[str, str]], entities: dict[str, LeanEntity]
+) -> tuple[dict[str, str], int]:
+    """Read a DisMech skeleton's `steps` (name to entity) and count its unsigned `links`."""
+    steps: dict[str, str] = {}
+    link_count = 0
+    for name, chunk in decls:
+        if name == "steps" and re.search(r":\s*List\s+Step\b", chunk):
+            for m in _SKELETON_STEP_RE.finditer(chunk):
+                if m.group(2) in entities:
+                    steps[m.group(1)] = m.group(2)
+        elif name == "links" and re.search(r":\s*List\s+UnsignedLink\b", chunk):
+            link_count += len(_SKELETON_LINK_RE.findall(chunk))
+    return steps, link_count
+
+
 def load_lean_disease_model(
     root_modules: list[str],
     repo_root: Path = REPO_ROOT,
@@ -778,12 +808,17 @@ def load_lean_disease_model(
     entities: dict[str, LeanEntity] = {}
     statements: dict[str, LeanStatement] = {}
     derivations: dict[str, LeanDerivation] = {}
+    skeleton_steps: dict[str, str] = {}
+    skeleton_link_count = 0
 
     for mod in ordered_modules:
         decls = _split_top_level_defs(clean_sources[mod])
         _parse_entities(decls, mod, entities)
         _parse_statements(decls, mod, entities, statements)
         _parse_derivations(decls, mod, statements, derivations)
+        steps, n_links = _parse_skeleton(decls, entities)
+        skeleton_steps.update(steps)
+        skeleton_link_count += n_links
 
     return LeanDiseaseModel(
         root_modules=list(root_modules),
@@ -791,6 +826,8 @@ def load_lean_disease_model(
         entities=entities,
         statements=statements,
         derivations=derivations,
+        skeleton_steps=skeleton_steps,
+        skeleton_link_count=skeleton_link_count,
     )
 
 
@@ -907,6 +944,7 @@ class ModelReadouts:
     links_with_sound_quote_against: int
     human_evidence_count: int
     human_evidence_share: float
+    unsigned_link_count: int = 0
 
 
 @dataclass
@@ -977,6 +1015,7 @@ def _compute_readouts(model: LeanDiseaseModel, min_quotes: int) -> ModelReadouts
         links_with_sound_quote_against=links_against,
         human_evidence_count=human_ev,
         human_evidence_share=(human_ev / total_ev) if total_ev else 0.0,
+        unsigned_link_count=model.skeleton_link_count,
     )
 
 
@@ -1001,6 +1040,16 @@ def evaluate_disease(
         map_rel = model_cfg.get("mapping_file")
         if map_rel:
             mappings = load_term_mappings(repo_root / map_rel)
+        # A skeleton step is the checklist step of the same DisMech name, unless a mapping row says otherwise.
+        step_path = (checklist_meta or {}).get("steps", {}).get("path")
+        if model.skeleton_steps and step_path:
+            for r in read_tsv(repo_root / step_path):
+                idx, sname = r["step_index"].strip(), r.get("name", "").strip()
+                ident = model.skeleton_steps.get(sname)
+                if idx and ident and ("steps", idx) not in mappings:
+                    mappings[("steps", idx)] = [
+                        MappingEntry("steps", idx, sname, ident, "", "skeleton step of the same name")
+                    ]
 
     # Collect all qualifying derivation branches and qualifying direct statements.
     qualifying_branches: list[LeanDerivationBranch] = []
@@ -1396,6 +1445,11 @@ def format_report(report: G3Report, verbose: bool = False) -> str:
                 f"links with sound quote against: {r.links_with_sound_quote_against}/{r.statement_count}; "
                 f"human evidence: {r.human_evidence_count}/{r.evidence_count} "
                 f"({r.human_evidence_share * 100:.1f}%)"
+                + (
+                    f"; plus {r.unsigned_link_count} unsigned DisMech skeleton links (no belief)"
+                    if r.unsigned_link_count
+                    else ""
+                )
             )
             if verbose:
                 for kind in CHECKLIST_KINDS:
@@ -1409,8 +1463,10 @@ def format_report(report: G3Report, verbose: bool = False) -> str:
                         and c.unfiltered_total != c.total
                         else ""
                     )
+                    in_model = len(c.covered_items) + len(c.mapped_uncovered_items)
                     lines.append(
-                        f"    {kind}: {c.covered}/{c.total} ({(c.share or 0) * 100:.1f}%){extra}"
+                        f"    {kind}: {c.covered}/{c.total} ({(c.share or 0) * 100:.1f}%){extra}; "
+                        f"in the model: {in_model}/{c.total}"
                     )
                     if c.covered_items:
                         lines.append(f"      covered: {', '.join(c.covered_items)}")
