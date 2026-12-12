@@ -243,3 +243,63 @@ model links.
 Run `uv run python scripts/diseases/signor_parkinsons.py` to download and compare.
 For a saved API response, add `--input PATH`. The input used here had SHA-256
 `8f45c22ad026113f5cd159c06859be33997c2c10c1c9e89909528eb2fede1cd5`.
+
+## G3.12: drug to step through ChEMBL targets, for every disease
+
+G3.8 picked each Parkinson's drug's step by hand from its class. G3.12 automates the pick for every
+disease that has a step checklist.
+
+**Import (all 110 diseases).** `scripts/diseases/chembl_mechanisms.py --all` writes ChEMBL's mechanism of
+action for each drug on a disease's treatments list (`data/diseases/joins/<slug>_treatment_mechanisms.tsv`),
+and each target's proteins (`chembl_targets.tsv`: 214 targets, 48 of them not human). The small diseases have no
+checklists, so the script first imports their approved drugs as G3.1 does for a large disease. It uses ChEMBL
+indications with `max_phase_for_ind=4`, matched by the disease's MeSH ids from MONDO's `equivalentTo` xrefs
+(`data/diseases/small_treatments.tsv`). 67 of the 100 small diseases have a MeSH id. 21 of them have an approved
+drug (183 rows), and 79 have none. Answers are cached in `data/lookup/diseases_cache/chembl/`. ChEMBL answered
+slowly (about 5 seconds a call), so the first run took about 40 minutes. Parkinson's file is unchanged from G3.8.
+
+**Join (the 10 large diseases).** `scripts/diseases/target_steps.py` joins a drug to a step when a human target
+protein of the drug works in the step's GO process:
+
+- GO: a human GO annotation (`HUMAN-uniprot.gaf`, GO release 2026-08-05, not NOT) puts the protein in the step's
+  process or below it by is_a or part_of (`part`), or in a process that regulates it (`regulates`).
+- Reactome: the protein takes part in a Reactome reaction or lowest-level pathway (release 98) that GO's
+  `reactome2go` maps to such a process.
+- **Broad step processes are left out.** A step process counts only if at most 1 percent of annotated human
+  proteins sit at or below it (about 180 proteins). Without this cut, "metabolic process" (12,180 proteins),
+  "immune response" (1,535) and "protein transport" (753) joined almost every drug to some step.
+
+Output: `chembl_target_steps.tsv` has one row per drug, target protein, step and route. It records the evidence
+codes and up to 10 PMIDs from the GO lines. `chembl_target_steps_summary.tsv` has one row per disease.
+
+| disease | drugs | with a target | human target | joined | joined (curated GO or Reactome, part_of) |
+|---|---|---|---|---|---|
+| Parkinson's | 29 | 27 | 27 | 18 | 18 |
+| Alzheimer's | 12 | 7 | 7 | 7 | 7 |
+| Type 2 diabetes | 48 | 42 | 41 | 23 | 22 |
+| Type 1 diabetes | 6 | 6 | 6 | 0 | 0 |
+| Rheumatoid arthritis | 55 | 52 | 50 | 34 | 32 |
+| Multiple sclerosis | 31 | 30 | 29 | 4 | 3 |
+| Asthma | 43 | 42 | 42 | 21 | 11 |
+| Coronary artery disease | 25 | 20 | 20 | 5 | 4 |
+| Tuberculosis | 16 | 14 | 0 | 0 | 0 |
+| Colorectal cancer | 17 | 15 | 14 | 9 | 9 |
+| **all 10** | **282** | **255** | **236** | **121** | **106** |
+
+**A join is a candidate, not a covered row.** The G3 measure counts a treatment only when the model states it
+with sound quotes, and no row is covered by this import alone. The join names the step, which cuts G3.8c's
+reading to a quote for one named step. The GO PMIDs show that the protein works in the process. They do not
+show that the drug acts on the disease step.
+
+**Check against G3.8's hand picks (Parkinson's).** G3.8 chose dopaminergic transmission (step 2) for 13 drugs.
+The join finds step 2 for 8 of them: levodopa and the 7 dopamine agonists with a mechanism. It misses piribedil,
+which has no ChEMBL mechanism. It also misses the 3 MAO-B inhibitors, because MAOB's process (dopamine
+catabolism) is not below step 2's processes, and amantadine (NMDA receptor). COMT and DOPA decarboxylase
+inhibitors act on the amount of levodopa, a drug, which no GO process join can say. A joined drug reaches a
+median of 5.5 steps, because a receptor works in many processes. The narrowest step process (the
+`step_go_proteins` column) is the best first guess.
+
+**Why some diseases join few drugs.** Tuberculosis drugs act on bacterial proteins, and no step is a
+bacterial process. Multiple sclerosis drugs act on immune receptors and transporters (S1P receptors,
+integrins, CD52), but its specific step processes are not where GO puts those proteins. Type 1 diabetes has
+6 drugs, all insulins, and only 5 of its 13 steps carry a GO process.

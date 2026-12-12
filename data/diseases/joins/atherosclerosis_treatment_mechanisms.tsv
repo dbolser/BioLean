@@ -1,0 +1,8 @@
+parent_molecule_chembl_id	molecule_name	action_type	target_chembl_id	mechanism_of_action	pubmed_refs	other_refs
+CHEMBL1144	PRAVASTATIN	INHIBITOR	CHEMBL402	HMG-CoA reductase inhibitor		DailyMed:setid=897ad8b7-921d-eb02-a61c-3419e662a2da
+CHEMBL1496	ROSUVASTATIN	INHIBITOR	CHEMBL402	HMG-CoA reductase inhibitor		DailyMed:setid=e498b80d-7177-4f9d-8471-2e8f913196af
+CHEMBL2109540	ALIROCUMAB	INHIBITOR	CHEMBL2929	Subtilisin/kexin type 9 inhibitor		DailyMed:setid=446f6b5c-0dd4-44ff-9bc2-c2b41f2806b4
+CHEMBL3545313	BEMPEDOIC ACID	INHIBITOR	CHEMBL3720	ATP-citrate synthase inhibitor		FDA:label/2020/211616s000lbl.pdf
+CHEMBL503	LOVASTATIN	INHIBITOR	CHEMBL402	HMG-CoA reductase inhibitor		DailyMed:setid=10a557fe-6620-4b15-862a-d3ff5dece612
+CHEMBL5095052	INCLISIRAN SODIUM	RNAI INHIBITOR	CHEMBL4630662	PCSK9 mRNA rnai inhibitor		DailyMed:setid=6fc0afca-4513-4c35-b594-6544aee29a44
+CHEMBL573	NIACIN					

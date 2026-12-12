@@ -1,0 +1,24 @@
+parent_molecule_chembl_id	molecule_name	action_type	target_chembl_id	mechanism_of_action	pubmed_refs	other_refs
+CHEMBL1095777	INDACATEROL	AGONIST	CHEMBL210	Beta-2 adrenergic receptor agonist		DailyMed:setid=f7d013b1-5ee9-4126-8297-9efd9a5a8344
+CHEMBL1187833	UMECLIDINIUM	ANTAGONIST	CHEMBL245	Muscarinic acetylcholine receptor M3 antagonist		FDA:label/2013/203975s000lbl.pdf
+CHEMBL1194325	ACLIDINIUM	ANTAGONIST	CHEMBL245	Muscarinic acetylcholine receptor M3 antagonist		Expert:ACLIDINIUM
+CHEMBL1198857	VILANTEROL	AGONIST	CHEMBL210	Beta-2 adrenergic receptor agonist		FDA:label/2013/204275s000lbl.pdf
+CHEMBL1201231	PREDNISOLONE PHOSPHORIC ACID	AGONIST	CHEMBL2034	Glucocorticoid receptor agonist	17132855	ISBN:978-1-889788-85-2; Wikipedia:Glucocorticoid
+CHEMBL1201335	GLYCOPYRRONIUM	ANTAGONIST	CHEMBL216	Muscarinic acetylcholine receptor M1 antagonist	10385241	DailyMed:setid=d200bd44-9856-4104-a29e-a4cca3db6737; ISBN:9780702034718 PP. 153
+CHEMBL1201335	GLYCOPYRRONIUM	ANTAGONIST	CHEMBL245	Muscarinic acetylcholine receptor M3 antagonist	10385241	DailyMed:setid=d200bd44-9856-4104-a29e-a4cca3db6737; ISBN:9780702034718 PP. 153
+CHEMBL1201335	GLYCOPYRRONIUM	INHIBITOR	CHEMBL2094109	Muscarinic acetylcholine receptor inhibitor		FDA:label/2018/210361lbl.pdf
+CHEMBL1256786	FORMOTEROL	AGONIST	CHEMBL210	Beta-2 adrenergic receptor agonist		FDA:label/2016/022518s019,205641s005lbl.pdf
+CHEMBL1263	SALMETEROL	AGONIST	CHEMBL210	Beta-2 adrenergic receptor agonist		DailyMed:setid=f53cb2d5-3267-401e-9393-dff8357830dd#nlm34090-1
+CHEMBL1363	ARFORMOTEROL	AGONIST	CHEMBL210	Beta-2 adrenergic receptor agonist		DailyMed:setid=7134ae7c-6c64-470d-ab4e-81e35413b839#nlm34090-1
+CHEMBL1370	BUDESONIDE	AGONIST	CHEMBL2034	Glucocorticoid receptor agonist	11730731; 12601049; 12920235	KEGG:D00246
+CHEMBL1473	FLUTICASONE PROPIONATE	AGONIST	CHEMBL2034	Glucocorticoid receptor agonist	7878687; 8646863; 10518812; 11730731	
+CHEMBL1621597	IPRATROPIUM	ANTAGONIST	CHEMBL245	Muscarinic acetylcholine receptor M3 antagonist	8873558	DailyMed:setid=1eb2ffc4-d6d9-4efb-9f88-8434214d047e; ISBN:9780702034718 PP. 160
+CHEMBL1676	FLUTICASONE FUROATE	AGONIST	CHEMBL2034	Glucocorticoid receptor agonist		DailyMed:setid=4eeb5f6a-593f-4a9e-9692-adefa2caf8fc
+CHEMBL1900528	TIOTROPIUM	ANTAGONIST	CHEMBL245	Muscarinic acetylcholine receptor M3 antagonist		DailyMed:setid=1cf82d42-5ad0-4b86-838e-9230c61cf3d4#nlm34090-1
+CHEMBL193240	ROFLUMILAST	INHIBITOR	CHEMBL2093863	Phosphodiesterase 4 inhibitor	22735051	DailyMed:setid=95519b97-d0a6-4c9f-baf0-bc5da08296c7#nlm34090-1
+CHEMBL3833319	REVEFENACIN	ANTAGONIST	CHEMBL245	Muscarinic acetylcholine receptor M3 antagonist		FDA:label/2018/210598s000lbl.pdf
+CHEMBL4594287	ENSIFENTRINE	INHIBITOR	CHEMBL2093863	Phosphodiesterase 4 inhibitor		Other:https://erj.ersjournals.com/content/54/suppl_63/OA265
+CHEMBL4594287	ENSIFENTRINE	INHIBITOR	CHEMBL2094125	Phosphodiesterase 3 inhibitor		Other:https://erj.ersjournals.com/content/54/suppl_63/OA265
+CHEMBL529	AZITHROMYCIN	INHIBITOR	CHEMBL2363135	Bacterial 70S ribosome inhibitor	12623020; 15851032; 19071138	
+CHEMBL605846	OLODATEROL	AGONIST	CHEMBL210	Beta-2 adrenergic receptor agonist		FDA:label/2014/203108s000lbl.pdf
+CHEMBL714	ALBUTEROL	AGONIST	CHEMBL210	Beta-2 adrenergic receptor agonist		FDA:label/2014/020983s032lbl.pdf

@@ -1,0 +1,8 @@
+parent_molecule_chembl_id	molecule_name	action_type	target_chembl_id	mechanism_of_action	pubmed_refs	other_refs
+CHEMBL1201497	INSULIN GLARGINE	AGONIST	CHEMBL1981	Insulin receptor agonist		DailyMed:setid=b861fdd9-e134-436e-8c0c-a60dd0006dd3
+CHEMBL1743078	TEPLIZUMAB	OTHER	CHEMBL1975	T-cell surface glycoprotein CD3 epsilon chain other	10716879; 17641665	
+CHEMBL2104391	INSULIN DETEMIR	AGONIST	CHEMBL1981	Insulin receptor agonist		DailyMed:setid=2b8d9730-686b-444b-9941-7b5877255924
+CHEMBL3039507	SOTAGLIFLOZIN	INHIBITOR	CHEMBL3884	Sodium/glucose cotransporter 2 inhibitor	22739142	
+CHEMBL3039507	SOTAGLIFLOZIN	INHIBITOR	CHEMBL4979	Sodium/glucose cotransporter 1 inhibitor	22739142	
+CHEMBL4594581	INSULIN ICODEC	AGONIST	CHEMBL1981	Insulin receptor agonist		EMA:https://www.ema.europa.eu/en/medicines/human/EPAR/awiqli
+CHEMBL4650274	DASIGLUCAGON HYDROCHLORIDE	AGONIST	CHEMBL1985	Glucagon receptor agonist		FDA:label/2021/214231s000lbl.pdf

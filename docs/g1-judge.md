@@ -714,3 +714,95 @@ verdict on 40.
 **Route.** As for 3.4 (commands above): 7 Haiku subagent batches for the selector (170 rows), 4 Haiku batches for the
 judge (70 stale rows) and one Opus batch each for 3.3 (19 rows) and for the changed rows of 3.2 and 3.4 (18 calls). No
 `claude -p` call.
+
+## Section 3.5, plain rows (task G1.9d; Opus as writer)
+
+**Answer: all 21 plain rows of section 3.5 (energy transfers in and between organisms) are said whole, by Haiku and by
+Opus, and G1 goes from 37.2 to 44.2 percent (133 of 301).** 252 claims in `data/alevel/written/aqa-3.5.tsv`, all
+compiled at the first build. The 5 heading rows of 3.5 wait for their required facts (G1.13e); the two judged as plain
+(3.5.1-4, limiting factors; 3.5.4-4, mycorrhizae) are not whole for either judge.
+
+| section 3.5 | rows | whole (Haiku) | whole (Opus) |
+|---|---:|---:|---:|
+| plain rows | 21 | 21 | 21 |
+| heading rows judged as plain | 2 | 0 | 0 |
+
+**The gain of 21 rows:** 20 plain rows of 3.5 (3.5.2-4, fermentation, was already whole from textbook claims) and
+3.4.3-5, which the selector rerun moved back to whole. No row was lost.
+
+**First reading and one round of fixes.** Haiku said all 21 plain rows whole at once; Opus 19. Two were short for
+Opus and one round closed them: the light-independent reaction's "simple sugar" (now: it outputs triose phosphate, a
+phospho sugar and an aldotriose phosphate, ChEBI's own classes) and "microorganisms are essential" to the nitrogen and
+phosphorus cycles (now `depends on`, RO:0002502, not only `has participant`).
+
+**Review of the claims (bare claims are universal).** One Opus reviewer read all 247 claims of the first draft as
+universals and found 9 false and 9 smaller points; 15 were fixed (one claim dropped as a repeat) and 2 kept: free FADH2 is
+the A-level simplification of FAD bound in succinate dehydrogenase, and "has input fertilizer" uses ChEBI's role as
+the repo does for other roles. The reviewer also named the two gaps the judges later found or passed (below). Before the review the writer had already turned 11 `part of` claims round to
+`has part` ("every glucose phosphorylation is part of glycolysis" is false: glycogen synthesis), and kept the light
+reaction, the Calvin cycle and the electron transfer chains in their organelle (`inCtx`), since bacterial
+photosynthesis has no chloroplast and anoxygenic photosynthesis no photolysis. The reviewer's points:
+
+- Glycolysis does not always feed the link reaction in a mitochondrion (bacteria, red cells): now said of glycolysis that
+  is part of aerobic respiration in a eukaryotic cell.
+- Glycolysis does not always phosphorylate glucose with ATP (phosphorylase on glycogen, the bacterial PTS) or split a
+  hexose (glycerol enters as DHAP): now said of glycolysis with input glucose, and "in most cases".
+- Not every pyruvate fermentation returns NAD (pyruvate formate-lyase): the NAD claims are now said of the lactate and
+  ethanol routes separately.
+- 3 NADH per Krebs turn fails where isocitrate dehydrogenase makes NADPH (E. coli): "in most cases".
+- Not every calorimetry measures chemical energy, or takes dry biomass (CHMO has no bomb calorimetry): "in some cases".
+- "Monosaccharide" for the Calvin cycle's product was wrong (sugar phosphates): carbohydrate, and the fix above.
+- Smaller: pyruvate import does not always feed the link reaction (gluconeogenesis), the link reaction not always the
+  Krebs cycle, harvest and livestock removal and manure as fertiliser: "in most cases"; animals are consumers, bare.
+
+**The two equations are signs only.** NPP = GPP - R and N = I - (F + R) are stated as `determined by` and signed effects
+(GPP raises NPP, R lowers it). The core has no arithmetic relation between quantities; both judges accepted the rows, as
+for the index of diversity in 3.4. A claim form for "a quantity is the difference of two others" would close this gap.
+
+**Second judge on every written section, re-run.** G1.9b merged while this ran; after rebasing, the selector rerun
+changed the claims of 146 rows. Opus re-read the changed rows of every written section (46 calls): 3.1, 42 whole
+against Haiku's 40 of 52, the same verdict on 44 (G1.4's run had 39 and 37); 3.2, 20 against 22 of 35, the same on 33
+(3.2.1.3-5, the history-of-science row, moves between whole and in part for Opus from run to run); 3.3, 6 against 7 of
+19, the same on 14; 3.4, 36 against 38 of 41, the same on 39 (the heading row 3.4.5-5 lost its claims and its verdict
+was dropped by hand). Every plain row of every written section is still whole for Haiku.
+
+**Route.** C13's subagent route only (commands under section 3.4): selector 9 Haiku batches before the rebase and 6
+after, judge 3 and 2 Haiku batches, Opus 4 and 4 batches, plus small reruns after the fixes. Two faults of the route
+showed: Opus answered 6 fact-listing calls (schema `stated`, `reason`) with a verdict, which `fill` refused; and a
+Haiku selector answer named claims 24 and 25 of 21, which `fill` accepted (the schema has no bound) and the selector then
+failed on at every run until the cached answer was deleted. `data/alevel/source/spec_verbatim.tsv` is not in git; it
+was copied from another worktree.
+
+### Rule 5: Opus as writer, a third time
+
+| | G1.9a, 3.2 | G1.9c, 3.4 | G1.9d, 3.5 |
+|---|---|---|---|
+| plain rows whole (Haiku / Opus), first reading | 21 / 20 of 21 | 30 / 30 of 34 | 21 / 19 of 21 |
+| claims per row | 7.0 | 6.1 | 12.0 |
+| new terms per row | 3.8 (80) | 3.9 (133) | 5.5 (116) |
+| new local terms per row | 1.1 (23) | 2.3 (79) | 2.1 (45) |
+
+3.5 needed twice the claims per row: its process rows (light reaction, Calvin cycle, glycolysis, the link reaction,
+Krebs cycle, oxidative phosphorylation) each list five or more steps with inputs, outputs and stoichiometry. GO, ChEBI
+and ENVO cover the biochemistry and the cycles (photosynthetic phosphorylation, reductive pentose-phosphate cycle,
+pyruvate import into mitochondria, nitrogen and phosphorous cycling, harvest from AGRO, calorimetry from CHMO). The local
+terms are the steps GO does not split out (photoionisation, photolysis, RuBP carboxylation and regeneration, GP
+reduction, the glycolysis stages) and the ecology quantities (GPP, NPP, R, N, I, F, productivity), which no pinned
+ontology has.
+
+How the rows were written, for the next sections:
+
+- Organelle context for pathways that also run in bacteria: `(@light_reaction.inCtx { component := @chloroplast })`.
+- A step is `has part` of its pathway, never `part of` (the step also runs elsewhere); order is `precedes` between steps
+  refined with `#partof` the pathway.
+- Stoichiometry per run with `consumes` and `produces`; net yield with `yield`; restricted with `refine #in @glucose`.
+- `readback.py` cannot parse `(X.refine ...).inCtx {...}`; put the context on the filler instead:
+  `@glycolysis.refine #partof (@aerobic_respiration.inCtx { cellType := @eukaryotic_cell })`.
+- New relation names in `emit_written.py`: `transports`, `tostart`, `toend` (has target start or end location),
+  `across` (results in transport across), `acqnut` (acquires nutrients from), `eats`, `measures` (assay measures
+  characteristic), `dependson`.
+
+### Cost
+
+- Model calls: none paid. About 380 selector calls, 130 Haiku and 120 Opus judge calls, and 1 Opus reviewer, all
+  answered by subagents.

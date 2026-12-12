@@ -1,0 +1,11 @@
+parent_molecule_chembl_id	molecule_name	action_type	target_chembl_id	mechanism_of_action	pubmed_refs	other_refs
+CHEMBL1201891	DEFLAZACORT	AGONIST	CHEMBL2034	Glucocorticoid receptor agonist		FDA:label/2017/208684s000,208685s000lbl.pdf
+CHEMBL1213492	GIVINOSTAT	INHIBITOR	CHEMBL2093865	Histone deacetylase inhibitor		FDA:label/2024/217865Orig1s000lbl.pdf
+CHEMBL2108278	ETEPLIRSEN	POSITIVE MODULATOR	CHEMBL3826826	Dystrophin pre-mRNA positive modulator	23907995	Other:http://www.accessdata.fda.gov/drugsatfda_docs/label/2016/206488lbl.pdf
+CHEMBL2348780	VAMOROLONE	AGONIST	CHEMBL2034	Glucocorticoid receptor agonist		FDA:label/2023/215239s000lbl.pdf
+CHEMBL2348780	VAMOROLONE	ANTAGONIST	CHEMBL1994	Mineralocorticoid receptor antagonist	30745312	
+CHEMBL256997	ATALUREN	MODULATOR	CHEMBL3987582	80S Ribosome modulator	25193627; 27702906; 27791186	EMA:https://www.ema.europa.eu/en/documents/product-information/translarna-epar-product-information_en.pdf
+CHEMBL4297566	CASIMERSEN	POSITIVE MODULATOR	CHEMBL3826826	Dystrophin pre-mRNA positive modulator		FDA:label/2021/213026lbl.pdf; Other:https://investorrelations.sarepta.com/news-releases/news-release-details/sarepta-therapeutics-announces-fda-acceptance-casimersen-srp
+CHEMBL4297762	GOLODIRSEN	POSITIVE MODULATOR	CHEMBL3826826	Dystrophin pre-mRNA positive modulator		Other:https://www.fda.gov/news-events/press-announcements/fda-grants-accelerated-approval-first-targeted-treatment-rare-duchenne-muscular-dystrophy-mutation; Other:https://www.musculardystrophyuk.org/progress-in-research/background-information/what-is-exon-skipping-and-how-does-it-work/; Other:https://www.nmd-journal.com/article/S0960-8966(18)30304-3/pdf
+CHEMBL4298062	VILTOLARSEN	POSITIVE MODULATOR	CHEMBL3826826	Dystrophin pre-mRNA positive modulator	32519222	
+CHEMBL4650241	DELANDISTROGENE MOXEPARVOVEC	EXOGENOUS GENE	CHEMBL5498504	Dystrophin exogenous gene		FDA:https://www.fda.gov/media/169679/download

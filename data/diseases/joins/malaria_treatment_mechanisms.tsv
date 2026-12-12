@@ -1,0 +1,28 @@
+parent_molecule_chembl_id	molecule_name	action_type	target_chembl_id	mechanism_of_action	pubmed_refs	other_refs
+CHEMBL1107	HALOFANTRINE	INHIBITOR	CHEMBL613897	Ferriprotoporphyrin IX inhibitor	14967191	Wikipedia:Halofantrine; Wikipedia:Quinine
+CHEMBL1294	QUINIDINE	BLOCKER	CHEMBL2331043	Sodium channel alpha subunit blocker		DailyMed:setid=a08a0f0b-6cf5-4fa4-a861-0b054d6fddfc; DailyMed:setid=a10b6ded-4fe0-4059-bd77-c45acc3c876d
+CHEMBL1377	PROGUANIL	INHIBITOR	CHEMBL1939	Dihydrofolate reductase inhibitor		DailyMed:setid=fc22e8d8-3bfb-4f70-a599-dd81262a4887
+CHEMBL1433	DOXYCYCLINE ANHYDROUS	INHIBITOR	CHEMBL2363135	Bacterial 70S ribosome inhibitor	27246781	DailyMed:setid=bfd09049-1777-43e7-bf79-ceea4bdce13b
+CHEMBL1433	DOXYCYCLINE ANHYDROUS	INHIBITOR	CHEMBL280	Matrix metalloproteinase 13 inhibitor	17199549; 20370419; 20592239	DailyMed:setid=3105a84b-655e-4940-9d11-4209cdb05d6b
+CHEMBL1433	DOXYCYCLINE ANHYDROUS	INHIBITOR	CHEMBL332	Matrix metalloproteinase-1 inhibitor	17199549; 20370419; 20592239	DailyMed:setid=3105a84b-655e-4940-9d11-4209cdb05d6b
+CHEMBL1433	DOXYCYCLINE ANHYDROUS	INHIBITOR	CHEMBL4073	Matrix metalloproteinase 7 inhibitor	17199549; 20370419; 20592239	DailyMed:setid=3105a84b-655e-4940-9d11-4209cdb05d6b
+CHEMBL1433	DOXYCYCLINE ANHYDROUS	INHIBITOR	CHEMBL4588	Matrix metalloproteinase 8 inhibitor	17199549; 20370419; 20592239	DailyMed:setid=3105a84b-655e-4940-9d11-4209cdb05d6b
+CHEMBL1450	ATOVAQUONE	INHIBITOR	CHEMBL1777	Cytochrome b inhibitor	20855748	DailyMed:setid=b426b6bf-f07e-4580-97ae-dfca1ddf5b8f
+CHEMBL1535	HYDROXYCHLOROQUINE	ANTAGONIST	CHEMBL5804	Toll-like receptor 9 antagonist	17970883; 18220957	FDA:label/2007/009768s041lbl.pdf
+CHEMBL1535	HYDROXYCHLOROQUINE	ANTAGONIST	CHEMBL5936	Toll-like receptor 7 antagonist	17970883; 18220957	FDA:label/2007/009768s041lbl.pdf
+CHEMBL1535	HYDROXYCHLOROQUINE	INHIBITOR	CHEMBL613897	Ferriprotoporphyrin IX inhibitor	14967191	Wikipedia:Hemozoin
+CHEMBL170	QUININE	INHIBITOR	CHEMBL613897	Ferriprotoporphyrin IX inhibitor	14967191	DailyMed:setid=1f66fba7-4026-4504-918d-4c88f2835cc0#section-14
+CHEMBL269671	ARTEMISININ			Unknown	12435450	
+CHEMBL298470	TAFENOQUINE			Unknown		FDA:label/2018/210795s000lbl.pdf; Other:https://gtr.ukri.org/projects?ref=MR/L000644/1
+CHEMBL301267	ARTEMOTIL			Unknown		Other:https://www.sciencedirect.com/topics/pharmacology-toxicology-and-pharmaceutical-science/artemotil
+CHEMBL307261	ARTENIMOL	BINDING AGENT	CHEMBL613897	Ferriprotoporphyrin IX binding agent		EMA:https://www.ema.europa.eu/en/documents/product-information/eurartesim-epar-product-information_en.pdf
+CHEMBL36	PYRIMETHAMINE	INHIBITOR	CHEMBL1939	Dihydrofolate reductase inhibitor		DailyMed:setid=3e4d5027-7939-480f-ae19-82e764d9fa97; Wikipedia:Pyrimethamine
+CHEMBL361497	ARTESUNATE			Unknown		FDA:label/2020/213036s000lbl.pdf
+CHEMBL38827	LUMEFANTRINE	INHIBITOR	CHEMBL613897	Ferriprotoporphyrin IX inhibitor		DailyMed:setid=7866ec19-dfac-47d4-a53f-511a12643cbf#nlm34090-1; Wikipedia:Hemin
+CHEMBL416956	MEFLOQUINE	INHIBITOR	CHEMBL613897	Ferriprotoporphyrin IX inhibitor	14967191	
+CHEMBL439	SULFADIAZINE	INHIBITOR	CHEMBL2364668	Bacterial dihydropteroate synthase inhibitor	9127492; 15673759	DailyMed:setid=b6654e2a-b901-4519-87e1-fc63eeba224a
+CHEMBL506	PRIMAQUINE			Unknown	20713019	Wikipedia:Hemozoin; Wikipedia:Primaquine
+CHEMBL566534	ARTEMETHER	INHIBITOR	CHEMBL613897	Ferriprotoporphyrin IX inhibitor		DailyMed:setid=7866ec19-dfac-47d4-a53f-511a12643cbf#section-13; Wikipedia:Artemether; Wikipedia:Hemozoin
+CHEMBL682	AMODIAQUINE	INHIBITOR	CHEMBL613897	Ferriprotoporphyrin IX inhibitor	8885219; 14967191	Wikipedia:Amodiaquine
+CHEMBL76	CHLOROQUINE	BINDING AGENT	CHEMBL613897	Ferriprotoporphyrin IX binding agent	14967191	
+CHEMBL76	CHLOROQUINE	INHIBITOR	CHEMBL613897	Ferriprotoporphyrin IX inhibitor	14967191	

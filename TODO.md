@@ -40,17 +40,22 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 | id | goal | measure | now |
 |---|---|---|---|
-| G1 | Formalise 90 percent of A-level biology in Lean | share of AQA 7402 knowledge rows (`data/alevel/spec.tsv`) whose claims all compile and, read back in English, say the whole row. OCR A and 200 mark-scheme points are checks we do not tune to | 37.2 percent: 112 of 301 AQA knowledge rows said whole by their compiled claims read back in English; 79 in part, 18 not at all, 92 with no claim (`scripts/coverage/g1.py`, Haiku judge, `docs/g1-judge.md`; a selector rerun moves it by a few rows). 106 of the 112 are in the sections written row by row (3.1: 40, G1.4; 3.2: 22, G1.9a; 3.3: 7, G1.9b; 3.4: 37, G1.9c), including every plain row of 3.2, 3.3 and 3.4; 323 of the 542 terms are local and no claim has evidence yet. 121 rows are topic headings; 12 (section 3.1) are judged against 73 pinned required facts, 62 stated. Before G1.4: 0.3 percent |
+| G1 | Formalise 90 percent of A-level biology in Lean | share of AQA 7402 knowledge rows (`data/alevel/spec.tsv`) whose claims all compile and, read back in English, say the whole row. OCR A and 200 mark-scheme points are checks we do not tune to | 44.2 percent: 133 of 301 AQA knowledge rows said whole by their compiled claims read back in English; 71 in part, 18 not at all, 79 with no claim (`scripts/coverage/g1.py`, Haiku judge, `docs/g1-judge.md`; a selector rerun moves it by a few rows). 128 of the 133 are in the sections written row by row (3.1: 40, G1.4; 3.2: 22, G1.9a; 3.3: 7, G1.9b; 3.4: 38, G1.9c; 3.5: 21, G1.9d), including every plain row of 3.2 to 3.5; 368 of the 658 terms are local and no claim has evidence yet. 121 rows are topic headings; 12 (section 3.1) are judged against 73 pinned required facts, 63 stated. Before G1.4: 0.3 percent |
 | G2 | Capture 90 percent of human immunology, with evidence, in a formal model | the lowest of five shares, each stated in Lean with a paper: immune cells (CL, 576), processes (GO, 662), genes (GO annotation, 1,364), reactions (Reactome, 1,917), inborn errors (IUIS, 559); lists in `data/immunology/` | 14.4 percent, set by cells: cells 83 of 576 (14.4; 73 without mouse evidence), processes 258 of 662 (39.0), genes 1,364 of 1,364 (by construction), reactions 1,894 of 1,917 (98.8; 505 in full), inborn errors 420 of 559 (75.1). PRs 29 to 35, 39, 43, 48, 49, 51, 52, 54, 55 and 57 |
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 0 of 100 small. Parkinson's lowest share 9.7 percent (symptoms, 12 of 124); steps 15.8, treatments 62.1, genes 73.3 percent |
 
 ## In progress
 
-- **G3.12 ChEMBL drug-to-target links for every disease** (PR 60, Opus 5.5 delegate, 2026-12-12 12:0x UTC; checks green, babysitting).
-- **G1.11b Compile the Kimball claims** (PR 41; Gemini 4 Neon, branch `t3/compile-kimball-claims`, 2026-12-12 13:25 UTC; merging main and landing).
+- **C13b Subagent route for `link_evidence.py`** (PR 62; Opus, 2026-12-12 12:57 UTC). A second copy (PR 64) was
+  closed as a duplicate at 13:5x. CodeRabbit is out of free reviews, so the agent may wait on a review that never comes.
+- **G1.9e AQA section 3.6 plain rows** (Opus, branch `g1.9e-aqa-3.6`, 2026-12-12 13:43 UTC).
+- **G2.9j GeneReviews as the paper for OMIM-only symptoms** (Opus, 2026-12-12 13:43 UTC).
 
 ## Ready
 
+- **G1.11c Let the G1 selector use the 152 Kimball claims** (code, small; from G1.11b, PR 41). Empty
+  `NOT_YET_SELECTABLE` in `scripts/coverage/select_claims.py`, rerun the selector and judges on stale rows through
+  C13's subagent route, report rows moved. Run it when no G1.9 section agent is mid-judge.
 Seeded by S1 from `docs/plan-2026-12-goals.md` section 4, which has the order, what each task
 needs first, and the model tier. "after X" means X must be merged first.
 
@@ -99,6 +104,11 @@ Days 1 to 3:
   dendritic cell, alpha-beta T cell and 14 others have all three but no paper (`import_cl.py` prints them). Adapt the
   G3.5 search and checker (`scripts/evidence/link_evidence.py`, built for causal links) to one is_a and one marker statement per cell; a
   sound quote is a paper for that statement. Up to 18 cells. Skip if Dan allows the parent or child stand-in below.
+- **G2.16c HuBMAP ASCT+B tables as the paper for cell markers** (code, small; step out for G2.16b and G2.17e,
+  coordinator rule 4, 2026-12-12 14:0x UTC). HuBMAP's ASCT+B tables (CC BY 4.0, `hubmapconsortium.github.io/ccf-asct-reporter`,
+  blood, lymph node, spleen, thymus, bone marrow) give each cell type its CL id, marker genes (HGNC) and the DOIs that
+  support them. Count how many of the 576 immune cells, and of G2.16b's 18, gain a cited marker; CellMarker was set
+  aside for its licence (PR 39), these are not. Do this before G2.16b's search.
 - **G2.17d Papers for the 11 functions the definitions state but their cited abstracts do not show** (bulk, small;
   from G2.17b, PR 52). Plasmablast and splenic marginal zone macrophage (no cited abstract says it), mature
   conventional dendritic cell, natural and CD8 CD25 regulatory T cells, tonsil centroblast, transitional and T1 B cells,
@@ -193,9 +203,21 @@ Days 6 to 10:
   fatigue, dyskinesia; the pyramidal signs (hyperreflexia, Babinski, spasticity) come from monogenic subtypes and have
   no step in the model. Use G3.6's setup (Haiku searcher, Opus re-check of sound quotes). About $0.64 a joined symptom with Sonnet. HPO's cited papers settled none, so skip `symptom_seeds.py` for
   new diseases unless a disease's HPO papers are mechanistic.
+- **G3.12b Step checklists for the 21 small diseases with an approved drug** (code, small; from G3.12). G3.12 imported
+  their drugs and mechanisms (`data/diseases/small_treatments.tsv`, `joins/<slug>_treatment_mechanisms.tsv`). They
+  have no `steps.tsv` (G3.1 built checklists for the 10 large only), so `target_steps.py` skips them. Build the
+  four checklists for small diseases as G3.1 does (DisMech steps exist for most), add them to the manifest, then
+  rerun `target_steps.py`. HIV, malaria, influenza and cholera drugs act on pathogen proteins, as TB's do (below).
+- **G3.12c Joins G3.12 cannot make** (code, small; from G3.12). (1) Pathogen targets: 14 of 16 TB drugs, and the
+  HIV, malaria and influenza drugs, act on non-human proteins, and no step is a pathogen process. Map the target's
+  organism process (UniProt GO of the bacterial protein) to a pathogen step. (2) MAO-B inhibitors: MAOB works in dopamine
+  catabolism, which is not below step 2. Add a "dopamine metabolic process" link to the step, or a rule for
+  enzymes that remove the step's molecule. (3) Multiple sclerosis joins 4 of 31: check its step processes against
+  S1P receptor, integrin and CD52 annotations.
 - **G3.8c Genes and treatments for the other large diseases** (bulk; after G3.10 gives a second model). The G3.8
   design and scripts take any disease: `chembl_mechanisms.py <slug>`, a `<slug>_join_links.json`, `render_joins.py`.
-  About $0.29 a link.
+  About $0.29 a link. G3.12 gives each treatment its candidate steps (`data/diseases/joins/chembl_target_steps.tsv`;
+  121 of 282 large-disease rows): start each treatment link from the narrowest step process there.
 - **G1.5 Hard-topic probe** (deep; after G1.2). 40 rows from genetics, populations, ecosystems.
 - **G1.6 OCR A as the untuned check** (bulk; after G1.4).
 - **C6 More ontologies on existing kinds; local-term table and lint** (code; G3.3 merged, ready). Start
@@ -227,15 +249,27 @@ Days 10 to 14:
   `data/alevel/source/spec_verbatim.tsv` (ignored; copy it from a worktree that has it, or regenerate per
   `data/alevel/README.md`) and fix any paraphrase that misstates the row, in `spec.tsv` and `mapping.tsv`. Rejudge
   only those rows. Do not edit a correct paraphrase to please a judge.
-- **G1.9d to g AQA sections 3.5 to 3.8, plain rows** (bulk; ready, 79 plain rows: d 3.5 21, e 3.6 14, f 3.7 19,
-  g 3.8 25; c 3.4 done, PR 61; b 3.3 done, PR 63; heading rows wait on G1.13c to h). One task each by the G1.4
+- **G1.9e to g AQA sections 3.6 to 3.8, plain rows** (bulk; ready, 58 plain rows: e 3.6 14 (in progress), f 3.7 19,
+  g 3.8 25; d 3.5 done, PR 65 (21 of 21, 12 claims a row: process rows need every step); c 3.4 done, PR 61; b 3.3 done, PR 63; heading rows wait on G1.13c to h). One task each by the G1.4
   route (`data/alevel/written/aqa-<section>.tsv`, `emit_written.py`, add the module to `ALevel`'s roots in
   `lakefile.toml`). **Writer: Opus** (rule 5, G1.9a: 21 of 21 plain rows of 3.2; G1.9c: 34 of 34 of 3.4 after one round
   of fixes, 30 at first reading, 2.3 new local terms a row; G1.9b: 5 of 5 of 3.3; have Opus review the claims as universals before judging). Use context (`inCtx`, `refine`) before a local term. Then,
   through C13's subagent route (no `claude -p`): the selector on every stale row, the Haiku judge on every stale row, and
   Opus as second judge on the section and on any written section whose Opus file went stale (`docs/g1-judge.md`,
   "Section 3.4, plain rows", has the commands' order). Fix the rows either judge finds short, once. Sections that
-  merge first make the others rerun the selector: rebase, rerun, rejudge the stale rows.
+  merge first make the others rerun the selector: rebase, rerun, rejudge the stale rows. Copy the untracked
+  `data/alevel/source/spec_verbatim.tsv` from another worktree first. G1.9d's writing tips (steps are `has part` of a
+  pathway; organelle `inCtx` for pathways bacteria also run) are in `docs/g1-judge.md`, "Section 3.5, plain rows".
+- **C13c Check subagent answers beyond the schema** (code, tiny; from G1.9d). `model_calls fill` accepted a Haiku
+  selector answer choosing claims 24 and 25 of 21; the selector then failed on that row at every run until the cache file
+  was deleted. Let `select_claims.py` treat an out-of-range cached answer as pending (drop the cache file), or give `fill`
+  a per-script check. Opus also answered 6 fact-listing calls with verdicts; `fill` refused those, correctly.
+- **C14 A difference of quantities** (deep, small; from G1.9d). NPP = GPP - R and N = I - (F + R) (AQA 3.5.3-5, -7)
+  are stated only as `determined by` plus signed effects; both judges accepted them, as for the index of diversity in
+  3.4. A claim form "q is a - b" (or a sum) would state such equations exactly; check how many A-level rows need it
+  before building it.
+- **G1.12e `readback.py` cannot parse `(X.refine r Y).inCtx {...}`** (code, tiny; from G1.9d). The selector crashes on
+  it; G1.9d moved the context onto the filler instead. Parse it, or make `emit_written.py` reject it with a clear error.
 - **G2.10 Open immunology chapters as a check** (bulk; after G2.3, G2.8).
 - **G3.9 Ten inborn errors of immunity end to end** (bulk; after G3.6; G2.9 merged). Cost per disease.
 - **G3.10 Second large disease: rheumatoid arthritis baseline** (code, bulk; G3.3 and G3.2 merged, ready).
@@ -369,6 +403,15 @@ Any time:
 
 ## Done (last 7 days)
 
+- 2026-12-12 pull request 41 (G1.11b, Opus 5.5, landed by Gemini Neon and the coordinator): Kimball `now` and
+  `with_context` claims to Lean. **152 of 1,944 compile** (`BioLean.Lib.TextbookClaimsKimball.*`). Not yet selectable by
+  the G1 selector (`NOT_YET_SELECTABLE` in `scripts/coverage/select_claims.py`); G1 unchanged until G1.11c.
+- 2026-12-12 pull request 65 (G1.9d, Opus 5.5): AQA section 3.5 plain rows. **G1 37.2 to 44.2 percent (112 to 133
+  of 301); all 21 plain rows of 3.5 said whole** by Haiku and by Opus. 252 claims, all compiled at the first build.
+  An Opus review read the claims as universals: 15 fixed (glycolysis feeding a mitochondrion in bacteria, every
+  fermentation regenerating NAD, 3 NADH per Krebs turn), 2 kept. One round of fixes closed the 2 rows Opus first found
+  short. Gain of 21: 20 plain rows and 3.4.3-5; none lost. Rebased on G1.9b; selector (146 rows), Haiku and Opus reran
+  through the subagent route; Opus re-judged the changed rows of 3.1 to 3.4 (3.1 now 42 whole for Opus).
 - 2026-12-12 pull request 63 (G1.9b, Opus 5.5): AQA section 3.3 plain rows. **G1 33.9 to 37.2 percent (102 to 112
   of 301); all 5 plain rows of 3.3 said whole** by Haiku and by Opus (only 5 of 3.3's 26 knowledge rows are plain). 91
   claims, all compiled. An Opus review read the 92 claims as universals: 25 fixed (bare claims false for some member,
@@ -380,6 +423,14 @@ Any time:
   40 of 42). 208 claims, all compiled first time; 2.3 new local terms a row. An Opus review found 31 claims false as
   universals (fixed, no row lost). Gain of 41: 34 plain rows, 2 heading rows of 3.4, 7 rows elsewhere from the selector
   rerun, less 2. First G1 run wholly on C13's subagent route, nothing paid.
+- 2026-12-12 pull request 60 (G3.12, Opus 5.5): ChEMBL drug-to-target for all 110 diseases, and target to
+  step through GO and Reactome (`scripts/diseases/chembl_mechanisms.py --all`, `target_steps.py`; `docs/g3-joins.md`,
+  "G3.12"). **121 of the 282 treatment rows of the 10 large diseases gain a candidate step** (106 with curated
+  evidence and part_of alone). Rows covered: 0, because G3 needs quotes. Small diseases: 21 of 100 have an approved
+  drug (183 rows), and 79 have none. They have no step checklist, so none is joined (G3.12b). A step process counts
+  only if at most 1 percent of human proteins sit at or below it; without that cut, "metabolic process" joins
+  everything. Against G3.8's hand picks: 8 of 13. No model calls.
+
 - 2026-12-12 pull request 58 (G2.9e, Codex GPT-6.2 Sol): IUIS T, B, NK and neutrophil count fields as 1,110 cell
   links on 461 inborn errors (45 with NK), each naming its column and citing PMID 41608114. Shares unchanged (cells
   83 of 576, inborn errors 420 of 559): the links describe the diseases, they do not add a cell function.

@@ -2,6 +2,22 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-12 (G1.9d, AQA section 3.5 plain rows)
+
+- **G1 37.2 to 44.2 percent (112 to 133 of 301 AQA knowledge rows).** All 21 plain rows of section 3.5 (energy
+  transfers: photosynthesis, respiration, productivity, nutrient cycles) are said whole by Haiku and by Opus; 252 claims
+  written by Opus, all compiled at the first build. The gain of 21: 20 plain rows (fermentation was already whole) and
+  3.4.3-5; none lost.
+- **Steps are `has part` of their pathway, not `part of`.** "Every glucose phosphorylation is part of glycolysis" is
+  false (glycogen synthesis); 11 such claims were turned round and 3 step orders narrowed before review. One Opus reviewer then found 9 claims false
+  as universals (glycolysis feeding a mitochondrion in bacteria, every pyruvate fermentation regenerating NAD, 3 NADH per
+  Krebs turn in E. coli, every calorimetry measuring chemical energy); fixed by narrowing or "in most/some cases".
+- **Equations are stated as signs only.** NPP = GPP - R and N = I - (F + R) are `determined by` plus signed effects;
+  the judges accepted them, but the core cannot state a difference of quantities.
+- **Two faults in the subagent route:** Opus answered 6 fact-listing calls with verdicts (`fill` refused them), and a
+  Haiku selector answer named out-of-range claims, which `fill` accepted and the selector then failed on until the cache
+  file was deleted. `docs/g1-judge.md`, "Section 3.5, plain rows".
+
 ## 2026-12-12 (G1.9b, AQA section 3.3 plain rows)
 
 - **G1 33.9 to 37.2 percent (102 to 112 of 301 AQA knowledge rows).** All 5 plain rows of section 3.3 (organisms
@@ -61,6 +77,21 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
 - **Rule 5 again: Opus is good enough as the writer** (34 of 34 after one round of fixes on 6 rows; 30 of 34 at the
   first reading). 3.4 needed 2.3 new local terms a row (3.2: 1.1): selection, evolution, diversity and classification
   have no pinned ontology. `docs/g1-judge.md`, "Section 3.4, plain rows".
+## 2026-12-12 (G3.12: drug to step through ChEMBL targets)
+
+- **ChEMBL mechanisms imported for all 110 diseases.** The 10 large diseases have 282 drugs, and 255 have a target
+  (236 human). The small diseases had no treatments list. By MONDO's MeSH xrefs and ChEMBL approved indications,
+  21 of 100 have an approved drug (183 rows), and 79 have none.
+- **121 of the 282 large-disease treatment rows gain a candidate step** through the target's GO annotations or
+  Reactome events. 106 of them hold with curated (non-IEA) evidence and part_of alone. No row is covered yet: G3
+  needs sound quotes. A join names the step to search for.
+- **Broad step processes would make the join meaningless.** Most steps carry a broad GO process ("metabolic
+  process", "immune response"). A step process counts only if at most 1 percent of annotated human proteins
+  sit at or below it.
+- **Check against G3.8's hand picks:** dopaminergic transmission for 8 of 13 Parkinson's drugs. MAO-B
+  inhibitors, amantadine and drugs that act on another drug's amount (COMT and decarboxylase inhibitors) need
+  the hand rule. `docs/g3-joins.md`, "G3.12".
+
 ## 2026-12-12 (C11b: round-1 Attack studies out of the default build)
 
 - All nine round-1 studies and `BioLean.Proto.AttackRules` now build through `scripts/dev/lake.sh build Attack2`

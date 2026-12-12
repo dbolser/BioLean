@@ -1,0 +1,36 @@
+parent_molecule_chembl_id	molecule_name	action_type	target_chembl_id	mechanism_of_action	pubmed_refs	other_refs
+CHEMBL1129	TRIFLURIDINE	INHIBITOR	CHEMBL2366042	DNA inhibitor	1377898; 6436227; 8032338; 18600528	ISBN:0-86577-843-4 PP. 284; Wikipedia:Trifluridine
+CHEMBL1201577	CETUXIMAB	INHIBITOR	CHEMBL203	Epidermal growth factor receptor erbB1 inhibitor		DailyMed:setid=8bc6397e-4bd8-4d37-a007-a327e4da34d9
+CHEMBL1201583	BEVACIZUMAB	INHIBITOR	CHEMBL1783	Vascular endothelial growth factor A inhibitor	9377574	DailyMed:setid=939b5d1f-9fb2-4499-80ef-0607aa6b114e
+CHEMBL1201827	PANITUMUMAB	INHIBITOR	CHEMBL203	Epidermal growth factor receptor erbB1 inhibitor		DailyMed:setid=e0fa4bca-f245-4d92-ae29-b0c630a315c2
+CHEMBL1742982	AFLIBERCEPT	INHIBITOR	CHEMBL1697671	Placenta growth factor inhibitor		DailyMed:setid=f6725df6-50ee-4b0a-b900-d02ba634395d; DailyMed:setid=f96cfd69-da34-41ee-90a9-610a4655cd1c
+CHEMBL1742982	AFLIBERCEPT	INHIBITOR	CHEMBL1783	Vascular endothelial growth factor A inhibitor		DailyMed:setid=f6725df6-50ee-4b0a-b900-d02ba634395d; DailyMed:setid=f96cfd69-da34-41ee-90a9-610a4655cd1c
+CHEMBL1773	CAPECITABINE	INHIBITOR	CHEMBL1952	Thymidylate synthase inhibitor		DailyMed:setid=a1de8bba-3b1d-4c9d-ab8a-32d2c05e67c8#section-13
+CHEMBL1773	CAPECITABINE	INHIBITOR	CHEMBL2311221	DNA inhibitor	12724731	DailyMed:setid=a1de8bba-3b1d-4c9d-ab8a-32d2c05e67c8#section-13
+CHEMBL1773	CAPECITABINE	INHIBITOR	CHEMBL2311222	RNA inhibitor	12724731	DailyMed:setid=a1de8bba-3b1d-4c9d-ab8a-32d2c05e67c8#section-13
+CHEMBL1789844	IPILIMUMAB	INHIBITOR	CHEMBL2364164	Cytotoxic T-lymphocyte protein 4 inhibitor		DailyMed:setid=2265ef30-253e-11df-8a39-0800200c9a66
+CHEMBL1908841	LEVOLEUCOVORIN			Unknown		FDA:label/2011/020140s002lbl.pdf
+CHEMBL191083	METHYLENE BLUE CATION			Reducing agent		FDA:label/2016/204630s000lbl.pdf
+CHEMBL191083	METHYLENE BLUE CATION	INHIBITOR	CHEMBL2111348	Soluble guanylate cyclase inhibitor	21547182	
+CHEMBL1946170	REGORAFENIB	INHIBITOR	CHEMBL1862	Tyrosine-protein kinase ABL inhibitor		Expert:REGORAFENIB; FDA:label/2012/203085lbl.pdf
+CHEMBL1946170	REGORAFENIB	INHIBITOR	CHEMBL1906	Serine/threonine-protein kinase RAF inhibitor		Expert:REGORAFENIB; FDA:label/2012/203085lbl.pdf
+CHEMBL1946170	REGORAFENIB	INHIBITOR	CHEMBL1936	Stem cell growth factor receptor inhibitor		Expert:REGORAFENIB; FDA:label/2012/203085lbl.pdf
+CHEMBL1946170	REGORAFENIB	INHIBITOR	CHEMBL2041	Tyrosine-protein kinase receptor RET inhibitor		Expert:REGORAFENIB; FDA:label/2012/203085lbl.pdf
+CHEMBL1946170	REGORAFENIB	INHIBITOR	CHEMBL2068	Ephrin type-A receptor 2 inhibitor		FDA:label/2012/203085lbl.pdf
+CHEMBL1946170	REGORAFENIB	INHIBITOR	CHEMBL2095189	Platelet-derived growth factor receptor inhibitor		Expert:REGORAFENIB; FDA:label/2012/203085lbl.pdf
+CHEMBL1946170	REGORAFENIB	INHIBITOR	CHEMBL2095227	Vascular endothelial growth factor receptor inhibitor		Expert:REGORAFENIB; FDA:label/2012/203085lbl.pdf
+CHEMBL1946170	REGORAFENIB	INHIBITOR	CHEMBL2815	Nerve growth factor receptor Trk-A inhibitor		FDA:label/2012/203085lbl.pdf
+CHEMBL1946170	REGORAFENIB	INHIBITOR	CHEMBL3650	Fibroblast growth factor receptor 1 inhibitor		Expert:REGORAFENIB; FDA:label/2012/203085lbl.pdf
+CHEMBL1946170	REGORAFENIB	INHIBITOR	CHEMBL3961	MAP kinase p38 beta inhibitor		Expert:REGORAFENIB; FDA:label/2012/203085lbl.pdf
+CHEMBL1946170	REGORAFENIB	INHIBITOR	CHEMBL4128	Tyrosine-protein kinase TIE-2 inhibitor		Expert:REGORAFENIB; FDA:label/2012/203085lbl.pdf
+CHEMBL1946170	REGORAFENIB	INHIBITOR	CHEMBL4142	Fibroblast growth factor receptor 2 inhibitor		Expert:REGORAFENIB; FDA:label/2012/203085lbl.pdf
+CHEMBL1946170	REGORAFENIB	INHIBITOR	CHEMBL4223	Tyrosine-protein kinase FRK inhibitor		Expert:REGORAFENIB; FDA:label/2012/203085lbl.pdf
+CHEMBL1946170	REGORAFENIB	INHIBITOR	CHEMBL5122	Discoidin domain-containing receptor 2 inhibitor		Expert:REGORAFENIB; FDA:label/2012/203085lbl.pdf
+CHEMBL1946170	REGORAFENIB	INHIBITOR	CHEMBL5145	Serine/threonine-protein kinase B-raf inhibitor		Expert:REGORAFENIB; FDA:label/2012/203085lbl.pdf
+CHEMBL2108157	VOTUMUMAB			Diagnostic agent		EMA:https://www.ema.europa.eu/en/documents/public-statement/public-statement-humaspect-votumumab-non-renewal-marketing-authorisation-european-union_en.pdf
+CHEMBL2108253	ARCITUMOMAB	BINDING AGENT	CHEMBL3712881	Carcinoembryonic antigen-related cell adhesion molecule 5 binding agent	9389396	
+CHEMBL2108738	NIVOLUMAB	INHIBITOR	CHEMBL3307223	Programmed cell death protein 1 inhibitor		FDA:label/2015/125527s000lbl.pdf
+CHEMBL235668	TIPIRACIL	INHIBITOR	CHEMBL3106	Thymidine phosphorylase inhibitor		DailyMed:setid=f5beed22-d71d-4c0d-8dca-2c7317d65d85
+CHEMBL3301612	ENCORAFENIB	INHIBITOR	CHEMBL5145	Serine/threonine-protein kinase B-raf inhibitor	23617957	DOI:10.1158/1538-7445.AM2012-3790
+CHEMBL3989868	TUCATINIB	INHIBITOR	CHEMBL1824	Receptor protein-tyrosine kinase erbB-2 inhibitor		Other:http://www.arraybiopharma.com/product-pipeline/other-compounds/arry-380-ont-380/; Other:http://www.oncothyreon.com/product_pipeline/ont-380.html
+CHEMBL4303214	FRUQUINTINIB	INHIBITOR	CHEMBL2095227	Vascular endothelial growth factor receptor inhibitor	25482937	

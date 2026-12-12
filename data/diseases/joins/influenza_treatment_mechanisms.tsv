@@ -1,0 +1,30 @@
+parent_molecule_chembl_id	molecule_name	action_type	target_chembl_id	mechanism_of_action	pubmed_refs	other_refs
+CHEMBL112	ACETAMINOPHEN	INHIBITOR	CHEMBL2094253	Cyclooxygenase inhibitor	12660052; 15662292; 15987694; 17884974; 20862299	Wikipedia:Acetaminophen#Mechanism_of_action
+CHEMBL112	ACETAMINOPHEN	INHIBITOR	CHEMBL2243	Anandamide amidohydrolase inhibitor	15987694	Wikipedia:Acetaminophen#Mechanism_of_action
+CHEMBL112	ACETAMINOPHEN	OPENER	CHEMBL4794	Vanilloid receptor opener	15987694; 20862299	Wikipedia:Acetaminophen#Mechanism_of_action
+CHEMBL1229	OSELTAMIVIR	INHIBITOR	CHEMBL2051	Neuraminidase inhibitor		DailyMed:setid=644ddc43-b2fa-44bd-aeb7-2547defb85e0
+CHEMBL1229	OSELTAMIVIR	INHIBITOR	CHEMBL3377	Neuraminidase inhibitor		DailyMed:setid=644ddc43-b2fa-44bd-aeb7-2547defb85e0
+CHEMBL139367	PERAMIVIR ANHYDROUS	INHIBITOR	CHEMBL2051	Neuraminidase inhibitor		FDA:label/2014/206426lbl.pdf
+CHEMBL139367	PERAMIVIR ANHYDROUS	INHIBITOR	CHEMBL3377	Neuraminidase inhibitor		FDA:label/2014/206426lbl.pdf
+CHEMBL1590	PSEUDOEPHEDRINE	RELEASING AGENT	CHEMBL222	Norepinephrine transporter releasing agent	12373557; 19948186	ISBN:9780702034718 PP. 191; Wikipedia:Adrenergic_agonist; Wikipedia:Adrenergic_receptor; Wikipedia:Decongestant; Wikipedia:Pseudoephedrine
+CHEMBL222813	ZANAMIVIR	INHIBITOR	CHEMBL2051	Neuraminidase inhibitor		DailyMed:setid=12ff22f6-20b5-4fa8-9028-58f87e169ff5
+CHEMBL222813	ZANAMIVIR	INHIBITOR	CHEMBL3377	Neuraminidase inhibitor		DailyMed:setid=12ff22f6-20b5-4fa8-9028-58f87e169ff5
+CHEMBL222813	ZANAMIVIR	INHIBITOR	CHEMBL4295840	Neuraminidase inhibitor		EMA:https://www.ema.europa.eu/en/documents/product-information/dectova-epar-product-information_en.pdf
+CHEMBL222813	ZANAMIVIR	INHIBITOR	CHEMBL6135	Neuraminidase inhibitor		EMA:https://www.ema.europa.eu/en/documents/product-information/dectova-epar-product-information_en.pdf
+CHEMBL4297503	BALOXAVIR MARBOXIL	INHIBITOR	CHEMBL1169598	Polymerase acidic protein inhibitor	29941893	FDA:label/2018/210854s000lbl.pdf
+CHEMBL4297503	BALOXAVIR MARBOXIL	INHIBITOR	CHEMBL2028641	Polymerase acidic protein inhibitor	29941893	FDA:label/2018/210854s000lbl.pdf
+CHEMBL521	IBUPROFEN	INHIBITOR	CHEMBL2094253	Cyclooxygenase inhibitor		FDA:label/2009/021903s004lbl.pdf; ISBN:0443-059748 PP. 229; Wikipedia:Ibuprofen; Wikipedia:Ibuprofen_lysine#Mechanism_of_action
+CHEMBL6068360	INFLUENZA A VIRUS, INACTIVATED WHOLE VIRION			Biological vaccine - induces immune response		EMA:https://www.ema.europa.eu/en/medicines/human/EPAR/daronrix
+CHEMBL6068361	INFLUENZA A VIRUS, INACTIVATED HEMAGGLUTININ	VACCINE ANTIGEN	CHEMBL1932897	Hemagglutinin vaccine antigen		EMA:https://www.ema.europa.eu/en/medicines/human/EPAR/flucelvax-tetra
+CHEMBL6068362	INFLUENZA A VIRUS, INACTIVATED NEURAMINIDASE	VACCINE ANTIGEN	CHEMBL1287607	Neuraminidase vaccine antigen		EMA:https://www.ema.europa.eu/en/medicines/human/EPAR/flucelvax-tetra
+CHEMBL6068363	INFLUENZA A VIRUS, SPLIT VIRION			Biological vaccine - induces immune response		EMA:https://www.ema.europa.eu/en/medicines/human/EPAR/adjupanrix-previously-pandemic-influenza-vaccine-h5n1-split-virion-inactivated-adjuvanted
+CHEMBL6068369	INFLUENZA A VIRUS, LIVE ATTENUATED			Biological vaccine - induces immune response		EMA:https://www.ema.europa.eu/en/medicines/human/EPAR/fluenz
+CHEMBL6068377	INFLUENZA A VIRUS HEMAGGLUTININ	VACCINE ANTIGEN	CHEMBL1932897	Hemagglutinin vaccine antigen		EMA:https://www.ema.europa.eu/en/medicines/human/EPAR/supemtek
+CHEMBL6068384	INFLUENZA B VIRUS, INACTIVATED HEMAGGLUTININ	VACCINE ANTIGEN	CHEMBL5500285	Hemagglutinin vaccine antigen		EMA:https://www.ema.europa.eu/en/medicines/human/EPAR/flucelvax-tetra
+CHEMBL6068385	INFLUENZA B VIRUS, INACTIVATED NEURAMINIDASE	VACCINE ANTIGEN	CHEMBL3377	Neuraminidase vaccine antigen		EMA:https://www.ema.europa.eu/en/medicines/human/EPAR/flucelvax-tetra
+CHEMBL6068386	INFLUENZA B VIRUS, SPLIT VIRION			Biological vaccine - induces immune response		EMA:https://www.ema.europa.eu/en/medicines/human/EPAR/idflu
+CHEMBL6068387	INFLUENZA B VIRUS, LIVE ATTENUATED			Biological vaccine - induces immune response		EMA:https://www.ema.europa.eu/en/medicines/human/EPAR/fluenz
+CHEMBL6068388	INFLUENZA B VIRUS HEMAGGLUTININ	VACCINE ANTIGEN	CHEMBL5500285	Hemagglutinin vaccine antigen		EMA:https://www.ema.europa.eu/en/medicines/human/EPAR/supemtek
+CHEMBL660	AMANTADINE	ANTAGONIST	CHEMBL2094124	Glutamate [NMDA] receptor antagonist		DailyMed:setid=a2caed21-e9a3-228e-70a8-de30a1b368be; Wikipedia:Amantadine#Dosage_and_mechanism_of_action
+CHEMBL660	AMANTADINE	INHIBITOR	CHEMBL1932894	Matrix protein 2 inhibitor		DailyMed:setid=a2caed21-e9a3-228e-70a8-de30a1b368be; Wikipedia:Amantadine#Dosage_and_mechanism_of_action
+CHEMBL959	RIMANTADINE	INHIBITOR	CHEMBL2052	Influenza virus A matrix protein M2 inhibitor	18620883; 18669647; 19215710; 19917240	

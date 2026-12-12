@@ -1,0 +1,8 @@
+parent_molecule_chembl_id	molecule_name	action_type	target_chembl_id	mechanism_of_action	pubmed_refs	other_refs
+CHEMBL4101807	VOXELOTOR	POSITIVE MODULATOR	CHEMBL2095168	Hemoglobin HbA positive modulator	30743314	FDA:label/2019/213137s000lbl.pdf
+CHEMBL4297734	CRIZANLIZUMAB	BLOCKER	CHEMBL5378	P-selectin blocker		FDA:label/2019/761128s000lbl.pdf
+CHEMBL4650269	LOVOTIBEGLOGENE AUTOTEMCEL	EXOGENOUS GENE	CHEMBL4331	Hemoglobin beta chain exogenous gene		FDA:https://www.fda.gov/media/174610/download
+CHEMBL467	HYDROXYUREA	INHIBITOR	CHEMBL2095215	Ribonucleoside-diphosphate reductase RR1 inhibitor	23115527	DailyMed:setid=740e054b-faac-7c27-f06d-a56efb699355
+CHEMBL5095474	EXAGAMGLOGENE AUTOTEMCEL	GENE EDITING NEGATIVE MODULATOR	CHEMBL5498502	B-cell lymphoma/leukemia 11A gene editing negative modulator		EMA:https://www.ema.europa.eu/en/medicines/human/EPAR/casgevy; FDA:https://www.fda.gov/media/174615/download
+CHEMBL70927	DEFERIPRONE			Unknown		FDA:label/2012/021825s001lbl.pdf
+CHEMBL930	GLUTAMINE			Unknown		FDA:label/2017/208587s000lbl.pdf

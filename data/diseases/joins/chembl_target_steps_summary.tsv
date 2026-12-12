@@ -1,0 +1,11 @@
+slug	treatments	with_target	with_human_target	joined	joined_part	joined_curated	joined_curated_part	joined_go	joined_reactome	steps	steps_with_go	steps_with_specific_go	steps_reached
+parkinsons	29	27	27	18	18	18	18	18	2	38	29	27	14
+alzheimers	12	7	7	7	7	7	7	7	3	31	29	27	12
+type_2_diabetes	48	42	41	23	23	22	22	16	20	13	11	11	7
+type_1_diabetes	6	6	6	0	0	0	0	0	0	13	5	5	0
+rheumatoid_arthritis	55	52	50	34	32	34	32	33	8	16	11	9	7
+multiple_sclerosis	31	30	29	4	3	4	3	4	1	13	12	10	2
+asthma	43	42	42	21	12	13	11	19	3	10	9	9	6
+coronary_artery_disease	25	20	20	5	4	5	4	5	1	7	6	6	3
+tuberculosis	16	14	0	0	0	0	0	0	0	13	7	7	0
+colorectal_cancer	17	15	14	9	9	9	9	9	4	13	9	8	6
