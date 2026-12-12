@@ -14,6 +14,17 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
 - **Narrow HPO signs are rarely the subject of a causal sentence.** Papers name the mechanism and the syndrome
   (overactive bladder, olfactory dysfunction), not the checklist's term. More search will not lift this share much.
 - `imported_pmids` on a link: papers from DisMech or a sibling link's search, read before any new search.
+## 2026-12-12 (G2.17i: the two uterine NK cells by their decidual names)
+
+- **Cells share 99 to 100 of 576 (17.2 to 17.4 percent); without mouse evidence 86 to 87.** Uterine NK 2, human, gained
+  chemokine production: once its link named dNK2 (Vento-Tormo 2018, which its definition cites), Haiku marked 2 quotes
+  sound ("dNK2 and dNK3 subsets produce significantly higher levels of XCL1", PMID 42212143; the same in PMID 42942017),
+  Opus kept both, and both papers are about human decidua. Uterine NK 1 found no quote in 24 papers for regulation of
+  trophoblast migration.
+- **CL's gap is the abbreviation, not the name.** CL 2026-11-13 has "decidual natural killer cell 1" (and 2, 3) as NARROW
+  synonyms citing PMID 30429548, and "uNK1" as a RELATED abbreviation, but no "dNK1", the name papers use. The link
+  script reads only EXACT synonyms, so it named neither. Only the two links changed, so the other 9 stayed cached.
+
 ## 2026-12-12 (G2.17d: papers for the functions CL definitions state but their cited abstracts do not show)
 
 - **Cells share 92 to 99 of 576 (16.0 to 17.2 percent); without mouse evidence 81 to 86.** G2 is still set by cells.

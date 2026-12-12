@@ -41,14 +41,13 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | id | goal | measure | now |
 |---|---|---|---|
 | G1 | Formalise 90 percent of A-level biology in Lean | share of AQA 7402 knowledge rows (`data/alevel/spec.tsv`) whose claims all compile and, read back in English, say the whole row. OCR A and 200 mark-scheme points are checks we do not tune to | 66.1 percent: 199 of 301 AQA knowledge rows said whole by their compiled claims read back in English; 57 in part, 13 not at all, 32 with no claim (`scripts/coverage/g1.py`, Haiku judge, each row the vote of 3 draws since G1.12f, `docs/g1-judge.md`; 188 rows are whole in all 3 draws, 204 in at least one, so about 8 rows either way are the judge's luck). Every plain row of 3.2 to 3.8 is whole, and 40 of 41 of 3.1 (3.1.4.2-6, history of ideas, has no claim); 1,575 claims on 944 terms, 565 local, no claim has evidence yet. Of the 107 rows not whole, 106 are topic headings: 97 in 3.2 to 3.8 wait for required facts (G1.13b to h, Dan's call), 9 are 3.1's pinned rows (65 of 73 facts stated). Before G1.4: 0.3 percent |
-| G2 | Capture 90 percent of human immunology, with evidence, in a formal model | the lowest of five shares, each stated in Lean with a paper: immune cells (CL, 576), processes (GO, 662), genes (GO annotation, 1,364), reactions (Reactome, 1,917), inborn errors (IUIS, 559); lists in `data/immunology/` | 17.2 percent, set by cells: cells 99 of 576 (17.2; 86 without mouse evidence), processes 258 of 662 (39.0), genes 1,364 of 1,364 (by construction), reactions 1,894 of 1,917 (98.8; 505 in full), inborn errors 466 of 559 (83.4). PRs 29 to 35, 39, 43, 48, 49, 51, 52, 54, 55, 57, 66, 71, 72, 78 and 83 |
+| G2 | Capture 90 percent of human immunology, with evidence, in a formal model | the lowest of five shares, each stated in Lean with a paper: immune cells (CL, 576), processes (GO, 662), genes (GO annotation, 1,364), reactions (Reactome, 1,917), inborn errors (IUIS, 559); lists in `data/immunology/` | 17.4 percent, set by cells: cells 100 of 576 (17.4; 87 without mouse evidence), processes 258 of 662 (39.0), genes 1,364 of 1,364 (by construction), reactions 1,894 of 1,917 (98.8; 505 in full), inborn errors 466 of 559 (83.4). PRs 29 to 35, 39, 43, 48, 49, 51, 52, 54, 55, 57, 66, 71, 72, 78, 83 and 86 |
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 0 of 100 small. Parkinson's lowest share 15.3 percent (symptoms, 19 of 124; 15 before G3.13c, G3.13d joined none; ceiling 83 while the checklist keeps 41 non-Parkinson's signs of atypical subtypes); steps 15.8, treatments 62.1, genes 73.3 percent. Rheumatoid arthritis (second model, DisMech skeleton): lowest 0 percent (genes 0 of 72, treatments 0 of 55); symptoms 3 of 45 (6.7), steps 3 of 16 (18.8) after G3.10b |
 
 ## In progress
 
 - G2.16b checked lineage quotes for the 33 cells: Opus, delegated thread, 2026-12-12 16:42 UTC.
 - G3.8c RA genes and treatments: Opus, delegated thread, 2026-12-12 18:53 UTC.
-- G2.17i uterine NK cells by their decidual names: Opus, delegated thread, 2026-12-12 19:28 UTC.
 - G3.12b step checklists for the 21 small diseases with a drug: Opus, delegated thread, 2026-12-12 19:50 UTC.
 
 ## Ready
@@ -145,12 +144,6 @@ Days 1 to 3:
   (thymic macrophages). The 5 thymocyte stages have only development (beta selection), so they wait on G2.17f. Ask
   Dan first about the parent stand-in (G2.17e): T follicular regulatory cell would take regulatory T cell's function.
   Otherwise adapt G2.16b's search and checker to one `capable_of` statement per cell. Up to 7 cells.
-- **G2.17i The two uterine NK cells by their decidual names** (bulk, tiny; from G2.17d). CL's uterine NK 1 and 2,
-  human, are Vento-Tormo 2018's dNK1 and dNK2 (the definition cites it), but CL lists no such synonym, so Opus rejected
-  the one quote Haiku found for uNK2 ("dNK2 and dNK3 ... produce higher levels of XCL1", PMID 42942017) on the name
-  alone, and uNK1's search found no quote. Add "dNK1" / "dNK2" (decidual NK 1 / 2) to the two links' names in
-  `function_papers.py links`, rerun `link_evidence.py run` and the Opus check (the cache makes the other 9 free).
-  Up to 2 cells. Tell CL the synonyms are missing.
 - **G2.17j T1 B cell and tonsil centroblast** (decision; from G2.17d). T1 B cell's papers call the cells "recent bone
   marrow emigrants", which Haiku and Opus read as origin, not migration as a function: no sound quote in 24 papers.
   Tonsil centroblast's 3 Haiku-sound quotes are about centroblasts or dark-zone B cells in general; Opus rejected all
@@ -467,6 +460,12 @@ Any time:
 
 ## Done (last 7 days)
 
+- 2026-12-12 pull request 86 (G2.17i, Opus 5.5): the two uterine NK cells by their decidual names. **Cells share 99 to
+  100 of 576 (17.2 to 17.4 percent; without mouse 86 to 87).** The links now name dNK1 and dNK2 (Vento-Tormo 2018); the
+  other 9 links came from cache. uNK2 gained chemokine production: Haiku found 2 sound quotes (dNK2 makes XCL1, PMIDs
+  42212143 and 42942017, both reviews citing earlier work), Opus kept both, both human. uNK1 found no quote in 24 papers.
+  CL already has "decidual natural killer cell 1/2" as NARROW synonyms; only the abbreviations dNK1/dNK2 are missing
+  (draft issue for CL in the PR). PR 84 regenerates the same CL outputs: the second to merge reruns `import_cl.py`.
 - 2026-12-12 pull request 85 (G3.13d, Opus 5.5): Parkinson's symptoms, import first. **No share moves: symptoms 19 of
   124 (15.3 percent), genes 11 of 15, treatments 18 of 29, steps 6 of 38, before and after.** DisMech has no hyposmia
   edge and an UNKNOWN-type constipation edge; its quoted orthostatic hypotension chain (steps 35, 37, 38) ends at terms
