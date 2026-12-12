@@ -11,6 +11,13 @@ Retrieval is BM25 over each claim's read-back and its textbook sentence. The sel
 read-backs, as the judge does; the sentence helps retrieval find claims whose ontology labels are
 technical ("hydron" for H+). The query is our paraphrase of the row plus its pinned required facts.
 
+A rerun is steady (task G1.12d). A row's saved choice stays while the row's text is unchanged: the claims it chose
+are always offered again, the selector is asked only when a claim never offered to the row before becomes a
+candidate, and then only such new claims may join the choice. So claims added for one row, or a small shift in the
+retriever's ranking, leave every other row's choice (and so its cached verdict) as it was, and no rerun drops a claim a
+judge relied on. `run --fresh` chooses again from scratch. `input_sha256` hashes the row, not its candidates; the
+saved `candidate_ids` are every claim offered to the row since its text last changed.
+
 Only AQA knowledge rows are selected: OCR A is a check we do not tune to.
 
 Usage:
@@ -130,10 +137,12 @@ def mapped_rows() -> list[judge.Row]:
     return [r for r in judge.load_rows(selected=False) if r.board == "AQA" and r.kind in judge.KNOWLEDGE_KINDS]
 
 
-def candidates(row: judge.Row) -> list[str]:
-    """The mapper's claims first, then the retriever's top TOP_K that read back differently from
-    every claim already listed (many textbook sentences compile to the same claim)."""
+def candidates(row: judge.Row, keep: tuple[str, ...] = ()) -> list[str]:
+    """The mapper's claims first, then `keep` (the row's earlier choice), then the retriever's best that read back
+    differently from every claim already listed (many textbook sentences compile to the same claim), up to TOP_K
+    after the mapper's. Kept claims fill retrieval slots, as they did when first chosen, so the list stays the same."""
     out = list(row.claim_ids)
+    out += [c for c in dict.fromkeys(keep) if c not in out]
     seen = {readback.readback(c) for c in out}
     for c in retrieve(query(row), k=TOP_K * 3):
         if len(out) >= len(row.claim_ids) + TOP_K:
@@ -152,8 +161,35 @@ def select_input(row: judge.Row, cands: list[str]) -> str:
     return "\n".join(lines)
 
 
-def input_sha256(row: judge.Row, cands: list[str]) -> str:
-    return hashlib.sha256(f"{PROMPT_VERSION}\n{select_input(row, cands)}".encode()).hexdigest()
+def input_sha256(row: judge.Row) -> str:
+    """The row as the selector reads it, without candidates: a saved choice stands while this is unchanged."""
+    return hashlib.sha256(f"{PROMPT_VERSION}\n{select_input(row, [])}".encode()).hexdigest()
+
+
+def ids(field: str) -> list[str]:
+    return [x for x in field.split(";") if x]
+
+
+def compiled(c: str) -> bool:
+    st = readback.statements()
+    return c in st and st[c].compiled
+
+
+def plan(row: judge.Row, saved: dict[str, str] | None, fresh: bool = False) -> tuple[list[str], list[str], list[str]]:
+    """(candidates, earlier choice kept, new candidates the selector must look at) for one row. A row with no new
+    candidate needs no call. With no usable earlier choice every candidate is new."""
+    if fresh or not saved or saved["input_sha256"] != input_sha256(row):
+        return (c := candidates(row)), [], c
+    kept = [c for c in ids(saved["chosen_ids"]) if compiled(c)]
+    cands = candidates(row, tuple(kept))
+    offered = set(ids(saved["candidate_ids"]))
+    return cands, kept, [c for c in cands if c not in offered]
+
+
+def merge(saved: dict[str, str] | None, cands: list[str]) -> str:
+    """Every claim offered to the row: this run's candidates, then earlier ones no longer offered."""
+    old = ids(saved["candidate_ids"]) if saved else []
+    return ";".join([*cands, *(c for c in old if c not in cands)])
 
 
 def sample(rows: list[judge.Row]) -> list[judge.Row]:
@@ -192,12 +228,19 @@ def call(model: str, row: judge.Row, cands: list[str]) -> tuple[list[str], str, 
 def cmd_run(args: argparse.Namespace) -> None:
     rows = mapped_rows()
     todo = sample(rows) if args.sample else rows
+    if args.rows:
+        todo = [r for r in todo if r.spec_id in args.rows]
     out = pathlib.Path(args.out).resolve()
     judge.board_wording()  # fail before any paid call if the wording to check reasons against is missing
     saved = load(out)
-    work = [(r, candidates(r)) for r in todo]
-    pending = [(r, c) for r, c in work if saved.get(r.key, {}).get("input_sha256") != input_sha256(r, c)]
-    print(f"{len(todo)} rows; {len(todo) - len(pending)} already selected; {len(pending)} to select with {args.model}")
+    plans = {r.key: plan(r, saved.get(r.key), args.fresh) for r in todo}
+    for r in todo:  # a row with nothing new keeps its choice; record what it was offered
+        cands, kept, new = plans[r.key]
+        if not new and r.key in saved and saved[r.key]["input_sha256"] == input_sha256(r):
+            saved[r.key] |= {"chosen_ids": ";".join(kept), "candidate_ids": merge(saved[r.key], cands)}
+    stale = {r.key for r in todo if args.fresh or saved.get(r.key, {}).get("input_sha256") != input_sha256(r)}
+    pending = [(r, plans[r.key][0]) for r in todo if plans[r.key][2] or r.key in stale]
+    print(f"{len(todo)} rows; {len(todo) - len(pending)} keep their choice; {len(pending)} to select with {args.model}")
     failures = waiting = 0
     if args.pending:
         judge.MODEL.pending()
@@ -214,9 +257,14 @@ def cmd_run(args: argparse.Namespace) -> None:
                 failures += 1
                 print(f"  failed: {e}", file=sys.stderr)
                 continue
+            _, kept, new = plans[r.key]
+            fresh_row = r.key in stale  # text changed, --fresh, or never selected: no history to keep
+            if not fresh_row:  # an earlier choice stands: only claims new to the row may join it
+                chosen = kept + [x for x in chosen if x in new and x not in kept]
+            old = None if fresh_row else saved.get(r.key)
             saved[r.key] = {
-                "board": r.board, "spec_id": r.spec_id, "input_sha256": input_sha256(r, c), "model": resolved,
-                "cost_usd": f"{cost:.6f}", "chosen_ids": ";".join(chosen), "candidate_ids": ";".join(c),
+                "board": r.board, "spec_id": r.spec_id, "input_sha256": input_sha256(r), "model": resolved,
+                "cost_usd": f"{cost:.6f}", "chosen_ids": ";".join(chosen), "candidate_ids": merge(old, c),
                 "reason": reason,
             }  # fmt: skip
             if i % 20 == 0:
@@ -237,7 +285,7 @@ def cmd_run(args: argparse.Namespace) -> None:
 
 def cmd_show(args: argparse.Namespace) -> None:
     row = next(r for r in judge.load_rows(selected=False) if r.key == (args.board, args.spec_id))
-    print(select_input(row, candidates(row)))
+    print(select_input(row, plan(row, load().get(row.key))[0]))
 
 
 def main(argv: list[str] | None = None) -> None:
@@ -247,6 +295,8 @@ def main(argv: list[str] | None = None) -> None:
     r.add_argument("--model", required=True, help="claude CLI model alias or id (haiku, sonnet, opus)")
     r.add_argument("--out", default=str(SELECTED_TSV))
     r.add_argument("--sample", action="store_true", help="only the rows with required facts plus 30 seeded others")
+    r.add_argument("--rows", nargs="+", metavar="SPEC_ID", help="only these AQA rows")
+    r.add_argument("--fresh", action="store_true", help="choose again from scratch, ignoring the saved choice")
     r.add_argument("--jobs", type=int, default=6)
     r.add_argument("--pending", type=pathlib.Path, help="write uncached model calls here instead of running them")
     r.set_defaults(func=cmd_run)

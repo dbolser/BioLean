@@ -243,7 +243,7 @@ def test_g1_reports_heading_rows() -> None:
     # 59 after G1.9c's, 57 before, 58 on G1.4's own run; 65 after G1.9f's, 66 after G1.9g's, 64 after G1.4b's:
     # 3.1.3-6 lost F3 and 3.1.3-9 lost F1 for Haiku; 65 after G1.11e's: 3.1.3-9 has F1 again; 62 after G1.9m's: 3.1.4.1-7
     # lost F1, 3.1.4.1-9 lost F3, selector noise); before G1.4, none was stated.
-    assert (meta["pinned_rows_judged"], meta["facts_judged"], meta["facts_stated"]) == (12, 73, 62)
+    assert (meta["pinned_rows_judged"], meta["facts_judged"], meta["facts_stated"]) == (12, 73, 65)
 
 
 # Choosing claims with the judge in the loop (task G1.12)
@@ -270,10 +270,74 @@ def test_selections_are_fresh_and_cover_every_aqa_knowledge_row() -> None:
     assert [r.key for r in rows] == list(saved)
     for r in rows:
         v = saved[r.key]
-        cands = select_claims.candidates(r)
-        assert v["input_sha256"] == select_claims.input_sha256(r, cands), r.key
-        assert [c for c in v["candidate_ids"].split(";") if c] == cands, r.key
-        assert set(v["chosen_ids"].split(";")) - {""} <= set(cands), r.key
+        cands, kept, new = select_claims.plan(r, v)
+        assert v["input_sha256"] == select_claims.input_sha256(r), r.key
+        assert not new, r.key  # every candidate has been offered: a run would make no call
+        assert kept == select_claims.ids(v["chosen_ids"]), r.key  # every chosen claim still compiles
+        assert set(kept) <= set(cands) <= set(select_claims.ids(v["candidate_ids"])), r.key
+
+
+def _with_claim(monkeypatch: pytest.MonkeyPatch, sid: str, like: str, text: str) -> None:
+    """Add a compiled claim `sid` that reads back as `like` and whose textbook sentence is `text`."""
+    rb = select_claims.readback  # the module the selector imported, not this file's `readback`
+    st = dict(rb.statements())
+    st[sid] = dataclasses.replace(st[like], id=sid, text=text)
+    monkeypatch.setattr(rb, "statements", lambda: st)
+    select_claims._index.cache_clear()
+    monkeypatch.setattr(select_claims, "_index", select_claims._index.__wrapped__)
+
+
+ROW = ("AQA", "3.1.4.1-9")  # haemoglobin; G1.9m's 37 PCR claims reselected it with no change to its candidates
+
+
+def test_an_unrelated_claim_leaves_a_selection_unchanged(monkeypatch: pytest.MonkeyPatch) -> None:
+    """G1.12d: a claim that is no candidate for a row (here one about PCR, which also shifts every BM25 weight)
+    makes no selector call for the row and keeps its chosen claims, in order."""
+    row = next(r for r in select_claims.mapped_rows() if r.key == ROW)
+    saved = select_claims.load()[ROW]
+    _with_claim(monkeypatch, "test-unrelated", "aqa-3.8.4.1-4.a", "PCR heats DNA so the strands separate.")
+    assert "test-unrelated" in select_claims._index()[0]  # it is in the index, so every BM25 weight moved
+    cands, kept, new = select_claims.plan(row, saved)
+    assert "test-unrelated" not in cands
+    assert new == [] and kept == select_claims.ids(saved["chosen_ids"])
+
+
+def test_a_new_candidate_may_only_join_a_selection(monkeypatch: pytest.MonkeyPatch, tmp_path) -> None:
+    """A claim new to a row is offered, and the selector's answer may add it but not drop or swap earlier choices."""
+    row = next(r for r in select_claims.mapped_rows() if r.key == ROW)
+    saved = select_claims.load()
+    _with_claim(monkeypatch, "test-related", "aqa-3.8.4.1-4.a", f"{row.paraphrase} {row.paraphrase}")
+    _, kept, new = select_claims.plan(row, saved[ROW])
+    assert new == ["test-related"]
+    out = tmp_path / "selected.tsv"
+    monkeypatch.setattr(select_claims.judge, "board_wording", lambda: (set(), set()))  # the module it imported
+    monkeypatch.setattr(select_claims.judge, "redact", lambda text: text)
+    with out.open("w", encoding="utf-8") as f:
+        f.write("\t".join(select_claims.COLUMNS) + "\n" + "\t".join(saved[ROW][c] for c in select_claims.COLUMNS) + "\n")
+    first_only = lambda model, r, c: ([c[0]] + [x for x in c if x == "test-related"], "test", 0.0, "fake")  # noqa: E731
+    monkeypatch.setattr(select_claims, "call", first_only)
+    select_claims.main(["run", "--model", "fake", "--rows", ROW[1], "--out", str(out)])
+    after = select_claims.load(out)[ROW]
+    assert select_claims.ids(after["chosen_ids"]) == [*kept, "test-related"]
+    assert "test-related" in select_claims.ids(after["candidate_ids"])
+
+
+def test_history_survives_when_every_candidate_is_new(monkeypatch: pytest.MonkeyPatch, tmp_path) -> None:
+    """An unchanged row with no kept claim whose candidates are all new keeps its earlier offers (Codex, PR 80), so a
+    candidate it once rejected is not new when it comes back."""
+    row = next(r for r in select_claims.mapped_rows() if r.key == ROW)
+    saved = dict(select_claims.load()[ROW], chosen_ids="", candidate_ids="old-a;old-b")
+    out = tmp_path / "selected.tsv"
+    monkeypatch.setattr(select_claims.judge, "board_wording", lambda: (set(), set()))
+    monkeypatch.setattr(select_claims.judge, "redact", lambda text: text)
+    with out.open("w", encoding="utf-8") as f:
+        f.write("\t".join(select_claims.COLUMNS) + "\n" + "\t".join(saved[c] for c in select_claims.COLUMNS) + "\n")
+    monkeypatch.setattr(select_claims, "candidates", lambda r, keep=(): ["new-c"])
+    monkeypatch.setattr(select_claims, "call", lambda model, r, c: (["new-c"], "test", 0.0, "fake"))
+    select_claims.main(["run", "--model", "fake", "--rows", ROW[1], "--out", str(out)])
+    after = select_claims.load(out)[ROW]
+    assert select_claims.ids(after["chosen_ids"]) == ["new-c"]
+    assert select_claims.ids(after["candidate_ids"]) == ["new-c", "old-a", "old-b"]
 
 
 def test_rows_read_mapper_claims_then_chosen_then_written_ones() -> None:
@@ -291,7 +355,7 @@ def test_rows_read_mapper_claims_then_chosen_then_written_ones() -> None:
 
 def test_g1_after_selection() -> None:
     g = g1.counts()["AQA knowledge rows (G1)"]
-    assert (g["whole"], g["part"], g["none"], g["no claims"]) == (194, 62, 13, 32)  # after G1.9m (PCR; 3 rows lost to selector noise); 197, 58, 14, 32 after G1.11e (Kimball selectable); 197, 57, 13, 34 after G1.4b (3.1's plain rows); 195 after G1.9g, 165 after G1.9f, 146 after G1.9e, 133 after G1.9d, 112 after G1.9b, 102 after G1.9c, 61 after G1.9a, 38 after G1.4
+    assert (g["whole"], g["part"], g["none"], g["no claims"]) == (197, 58, 14, 32)  # after G1.12d (steady selector: G1.9m rerun from G1.11e's choices); 194, 62, 13, 32 after G1.9m (PCR; 3 rows lost to selector noise); 197, 58, 14, 32 after G1.11e (Kimball selectable); 197, 57, 13, 34 after G1.4b (3.1's plain rows); 195 after G1.9g, 165 after G1.9f, 146 after G1.9e, 133 after G1.9d, 112 after G1.9b, 102 after G1.9c, 61 after G1.9a, 38 after G1.4
 
 
 def test_select_prompt_changes_bump_the_version() -> None:
@@ -414,7 +478,7 @@ def test_second_judge_on_the_written_sections() -> None:
     # After the G1.9g rerun (6 re-judged; two heading rows gained claims): 24 judgeable rows, Opus 21, the same on 23.
     assert len(opus35) == 24 and all(v["input_sha256"] == judge.input_sha256(rows[k]) for k, v in opus35.items())
     assert sum(v["verdict"] == "yes" for v in opus35.values()) == 21
-    assert sum(haiku[k]["verdict"] == v["verdict"] for k, v in opus35.items()) == 23  # 24 before G1.9m (3.5.4-5: Haiku in part, Opus not at all), 23 before G1.11e
+    assert sum(haiku[k]["verdict"] == v["verdict"] for k, v in opus35.items()) == 24  # 23 after G1.9m (3.5.4-5 Haiku in part; not at all again after G1.12d), 24 before G1.9m (3.5.4-5: Haiku in part, Opus not at all), 23 before G1.11e
     # Section 3.6 (G1.9e): all 14 plain rows whole for both judges; of 33 judgeable rows Opus 14 whole, Haiku 16 (the
     # heading rows 3.6.4.1-2 and 3.6.4.2-1, whole for Haiku before G1.9e); the same verdict on 30 of 33.
     plain36 = {"3.6.1.1-1", "3.6.1.1-2", "3.6.1.1-4", "3.6.1.2-3", "3.6.2.1-3", "3.6.2.1-6", "3.6.3-1", "3.6.4.1-1",
@@ -423,8 +487,8 @@ def test_second_judge_on_the_written_sections() -> None:
     assert len(opus36) == 35  # 34 before G1.4b (3.6.2.2-2 gained a claim: Opus no, Haiku in part)
     assert all(v["input_sha256"] == judge.input_sha256(rows[k]) for k, v in opus36.items())
     assert all(opus36[("AQA", r)]["verdict"] == haiku[("AQA", r)]["verdict"] == "yes" for r in plain36)
-    assert sum(v["verdict"] == "yes" for v in opus36.values()) == 14  # 15 before G1.9m (3.6.4.1-2 in part again for Opus), 14 before G1.11e
-    assert sum(haiku[k]["verdict"] == "yes" for k in opus36) == 16  # 17 before G1.9m (3.6.4.2-2 in part, selector noise), 16 before the G1.9g rerun (7 re-judged)
+    assert sum(v["verdict"] == "yes" for v in opus36.values()) == 15  # 14 after G1.9m, 15 again after G1.12d (G1.11e's choices); 15 before G1.9m (3.6.4.1-2 in part again for Opus), 14 before G1.11e
+    assert sum(haiku[k]["verdict"] == "yes" for k in opus36) == 17  # 16 after G1.9m (3.6.4.2-2 in part, selector noise), 17 again after G1.12d, 16 before the G1.9g rerun (7 re-judged)
     assert sum(haiku[k]["verdict"] == v["verdict"] for k, v in opus36.items()) == 31  # 29 before G1.11e, 31 before
     # Section 3.7 (G1.9f): all 19 plain rows whole for both judges, after one fix (3.7.4-3: competition and predation
     # change the carrying capacity, not only population size); of 26 judgeable rows Opus 21, Haiku 21, the same on 25.

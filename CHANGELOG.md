@@ -2,6 +2,23 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-12 (G1.12d: a steadier selector)
+
+- **A selector rerun now changes only rows that gain a new candidate, and only by adding it.** A row keeps its chosen
+  claims while its text is unchanged; the selector is asked only when a claim never offered to the row becomes a
+  candidate, and only such claims may join. Replaying G1.9m's change from G1.11e's choices: 25 rows had a new
+  candidate (G1.9m's own rerun reselected 84 rows, 59 of them only because the retriever reordered the same
+  candidates) and 2 changed their chosen claims (G1.9m: 45): 3.8.4.1-4 gained 6 PCR claims, 3.5.2-6 gained one.
+  A second run asks nothing.
+- **G1 197 of 301 (65.4 percent; was 194).** 3.1.4.1-7, 3.1.4.1-9 and 3.6.4.2-2 are whole again, 3.5.4-5 is back to
+  not at all (all four back to their G1.11e claims and cached verdicts); 3.1's required facts stated 62 to 65 of 73;
+  Opus 3.6.4.1-2 back to whole.
+- **The lost rows were noise, and partly judge noise.** Two fresh Haiku selector draws per row disagreed with each
+  other and with both earlier runs. Two fresh Haiku judge draws on four claim sets per row gave the same verdict for
+  every set of a row: the claim set did not matter. But 3.1.4.1-7 was whole in one draw and in part in the other, and
+  3.1.4.1-9 and 3.6.4.2-2 were in part in all 8 of their draws, so their cached "whole" may be a lucky draw.
+  The judge's own noise (about 1 to 3 rows) is now the larger term: G1.12f.
+
 ## 2026-12-12 (G2.9f: papers for the inborn errors whose OMIM disease had no cited symptom)
 
 - **Inborn-errors share 438 to 466 of 559 (78.4 to 83.4 percent).** 29 of 44 rows gain one immune symptom with a
@@ -25,6 +42,7 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
   G3.13b's retry (merged meanwhile, about 31 s) is also shorter than the outages seen. `urllib_fetch` now waits up to
   about four minutes on 429, 502, 503 and 504 (Retry-After honoured); a 500, which Europe PMC gives for some full texts
   every time, gets 3 tries. Six rounds of Haiku answers for the search, one of Opus for the recheck.
+
 ## 2026-12-12 (G1.9m: the principles of PCR as claims)
 
 - **3.8.4.1-4 (principles of PCR) is whole for both judges on its own claims.** 37 claims state the three steps of a

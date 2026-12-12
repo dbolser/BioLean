@@ -1122,3 +1122,39 @@ part), 3.8 26 to 27 (3.8.4.1-4); 3.1 to 3.5 and 3.7 kept every verdict. G1.12d (
 (28 calls across the eight written sections). Every pending step ended at 0 wait on its first fill.
 `data/alevel/source/spec_verbatim.tsv` was missing in the worktree and was regenerated from the pinned PDFs (hashes
 matched, `spec.tsv` unchanged).
+
+
+## A steadier selector (task G1.12d)
+
+G1.9m's rerun reselected 84 rows (its input hash changed) for 37 claims written for one row. 59 of them had the same
+candidates in a new order: the new claims shift every BM25 weight. 25 had a different candidate set, half by a PCR claim
+and half by a claim at rank 20 or 21 swapping places. Haiku then chose a different set for 45 rows, and three rows with
+no PCR candidate lost "whole".
+
+**The rule now** (`select_claims.py`, `plan`): `input_sha256` hashes the row (paraphrase and required facts), not its
+candidates. While it is unchanged, the row's earlier choice is listed after the mapper's claims and kept; the
+retriever fills the remaining slots; the selector is asked only if a candidate's id is not in the row's saved
+`candidate_ids` (every claim offered since the row last changed); and of its answer only such new claims join the
+choice. A claim that stops compiling leaves it. `run --fresh` chooses from scratch; `--rows` limits a run. Since ids,
+not read-backs, decide what is new, this also settles G1.12c (a candidate replaced by one with the same English).
+
+**Replay of G1.9m** from G1.11e's `selected.tsv` (rekeyed): 276 rows kept their choice with no call, 25 had a new
+candidate (5 cached, 20 by Haiku through the subagent route), 2 changed: 3.8.4.1-4 gained 6 PCR claims, 3.5.2-6 gained
+1. A second run asks nothing. G1 194 to 197 of 301 (part 62 to 58, not at all 13 to 14): 3.1.4.1-7, 3.1.4.1-9 and
+3.6.4.2-2 whole, 3.5.4-5 not at all, as after G1.11e; 3.1's facts stated 62 to 65 of 73. Opus: 3.6.4.1-2 in part to
+whole (G1.11e's verdict); 3 rows re-judged (3.1.1-6, 3.5.2-6, 3.8.4.1-4, all whole for both).
+
+**Was the drop noise?** For the three rows, two fresh Haiku selector draws (subagents, the same prompt) chose sets that
+differed from each other and from both G1.11e's and G1.9m's (2 of 6 matched G1.9m's). Two fresh Haiku judge draws on
+each of four sets per row (G1.11e's, G1.9m's, the two new):
+
+| row | G1.11e set | G1.9m set | draw 1 set | draw 2 set |
+|---|---|---|---|---|
+| 3.1.4.1-7 (7 facts) | whole, in part (F7) | whole, in part (F7) | whole, in part (F7) | whole, in part (F7) |
+| 3.1.4.1-9 (6 facts) | in part (F3), in part (F3) | the same | the same | the same |
+| 3.6.4.2-2 | in part, in part | in part, in part | in part, in part | in part, in part |
+
+Within a judge draw the verdict never depended on the set, so no content was lost. But the judge itself varies:
+3.1.4.1-7 flips between draws, and 3.1.4.1-9 and 3.6.4.2-2 were in part in all 8 fresh draws, though their cached
+verdicts on G1.11e's claims say whole. G1 is steady now, but about 1 to 3 rows of it are a judge's luck (G1.12f).
+
