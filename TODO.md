@@ -28,8 +28,8 @@ between agents. Keep each item to one or two lines with a pointer to where the d
    also links main's `.lake/packages` into a new worktree and turns on Lake's shared artifact cache,
    so a new worktree compiles only the modules its change touches (and what imports them); modules
    any checkout has built are hard-linked in. A change to a core file is still slow: editing
-   `Evidence.lean` recompiles 109 modules in 22 minutes (C11); prove such changes once. The program 11b
-   studies are not in the default build: `scripts/dev/lake.sh build Attack2` when you touch them or what they import.
+   `Evidence.lean` took 9 min 37 s to rebuild (C11b), so prove such changes once. For the program 11 and 11b
+   studies, run `scripts/dev/lake.sh build Attack2` when you touch them, `Proto.AttackRules`, or what they import.
 7. Findings go in `CHANGELOG.md`; direction in `ROADMAP.md`; code debt in `QUALITY.md`.
 
 ## Goals (Dan, 2026-12-11)
@@ -54,6 +54,8 @@ Seeded by S1 from `docs/plan-2026-12-goals.md` section 4, which has the order, w
 needs first, and the model tier. "after X" means X must be merged first.
 
 Days 1 to 3:
+- **C10b Opt-in Attack2 CI on a larger runner** (code, small; after C11b). Try a manual `Attack2` job on a
+  runner sized for the measured 20.8 GB Lean peak. The default CI runner measured in C10 has 15,700 MiB.
 - **C13b Subagent route for `scripts/evidence/link_evidence.py`** (code, small; from C13). Unblocks G2.9f, G2.9h,
   G2.13d, G2.17d, G3.7, G3.8b and G3.13b without the `claude` CLI login. Its `CachedModel` keeps its own cache keys
   (`[name, CACHE_VERSION, system, prompt, schema]`, field `output`): let `biolean.model_calls.ModelCalls` take that key
@@ -98,10 +100,6 @@ Days 1 to 3:
   by inheritance. TRAF3 awaits the OMIM override decision under Blocked on Dan.
 - **G2.9e IUIS cell columns as cell links** (code, small). Link IUIS's own T, B, NK and neutrophil count columns to
   the CL cells (`BioLean.Immune.CL`), cited to the IUIS paper (PMID 41608114). Left over from G2.9b.
-- **C11b Round-1 Attack studies out of the default build too, if wanted** (code, small; after C11). They now take
-  most of a core change: `Stress.Attack.Neurogenesis` 7.3 minutes, `Amyloid` 6.4, `Sirtuins` 3.8, `Chemiosmosis09`
-  2.5. Only `Attack2` imports them. Moving them with `Proto.AttackRules` into the `Attack2` target (or `Attack`)
-  would cut a core change further.
 - **G2.16b Checked quotes for the 18 cells' lineage and markers** (code; after G2.16). Neutrophil, granulocyte,
   dendritic cell, alpha-beta T cell and 14 others have all three but no paper (`import_cl.py` prints them). Adapt the
   G3.5 search and checker (`scripts/evidence/link_evidence.py`, built for causal links) to one is_a and one marker statement per cell; a
@@ -365,6 +363,9 @@ Any time:
 - Evidence kinds: keep the 13 kinds, store the ECO code, weights from a table (task C4).
 
 ## Done (last 7 days)
+
+- 2026-12-12 pull request 59 (C11b, Sol): nine round-1 studies and `Proto.AttackRules` moved to `Attack2`.
+  An `Evidence.lean` edit rebuilt the default targets in 9 min 37 s, about 12 min 22 s below C11's run.
 
 - 2026-12-12 pull request 57 (G2.13c and the ZAP70 part of G2.9i, Codex GPT-6.2 Sol): **share 419 to 420 of 559
   (75.1 percent)**. ZAP70 hypomorphic GOF gains OMIM:617006 and cited symptoms. IL1R1 and recessive STING1 gain
