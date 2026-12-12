@@ -52,7 +52,7 @@ def record(db_id, offline):
         if offline: sys.exit(f'--check needs the cache: {path} is missing; run without --check first')
         path.parent.mkdir(parents=True, exist_ok=True)
         tmp = path.with_suffix('.part'); tmp.write_bytes(get(f'{SERVICE}/query/enhanced/{db_id}')); tmp.rename(path)
-    return json.loads(path.read_text())
+    return json.loads(path.read_text(encoding="utf-8"))
 
 
 def ids(items):
@@ -130,7 +130,7 @@ def gocam_index(offline):
         path.parent.mkdir(parents=True, exist_ok=True); path.write_bytes(get(GOCAM_URL))
     if hashlib.sha256(path.read_bytes()).hexdigest() != GOCAM_SHA256: sys.exit('gocam.zip: sha256 differs from the pinned one')
     index_path = CACHE / 'gocam-index.json'
-    if index_path.exists(): return json.loads(index_path.read_text())
+    if index_path.exists(): return json.loads(index_path.read_text(encoding="utf-8"))
     node = re.compile(r'^<http://model\.geneontology\.org/(R-HSA-\d+)>\n\s+a\s+(.*?)\n\n', re.M | re.S)
     edge = {'inputs': 'RO_0002233', 'outputs': 'RO_0002234', 'enabled_by': 'RO_0002333', 'occurs_in': 'BFO_0000066'}
     reg = re.compile(r'obo/(RO_0002629|RO_0002630|RO_0012001|RO_0012002)>\s+<http://model\.geneontology\.org/(R-HSA-\d+)>')
@@ -155,7 +155,7 @@ def gocam_index(offline):
                 old = index.get(rid)
                 if not old or sum(got[k] for k in edge) > sum(old[k] for k in edge): index[rid] = got
     index['_meta'] = {'models': len(models), 'pmids': n_pmid, 'biopax_releases': dict(releases)}
-    index_path.write_text(json.dumps(index))
+    index_path.write_text(json.dumps(index), encoding="utf-8")
     return index
 
 
@@ -262,17 +262,17 @@ def main():
     if not args.check:
         live = get(f'{SERVICE}/database/version').decode().strip()
         if live != RELEASE: sys.exit(f'Reactome serves release {live}, pinned {RELEASE}')
-    population = list(csv.DictReader(REACTIONS.open(), delimiter='\t'))
+    population = list(csv.DictReader(REACTIONS.open(encoding="utf-8"), delimiter='\t'))
     sample = random.Random(SEED).sample(sorted(population, key=lambda r: r['id']), SAMPLE_N)
     gocam = gocam_index(args.check)
     rows = [probe(r, args.check, gocam) for r in sorted(sample, key=lambda r: r['id'])]
     text = render(rows)
     summary = json.dumps(summarise(rows, [r['id'] for r in population], gocam), indent=1) + '\n'
     if args.check:
-        bad = [p.name for p, t in ((OUT, text), (SUMMARY, summary)) if p.read_text() != t]
+        bad = [p.name for p, t in ((OUT, text), (SUMMARY, summary)) if p.read_text(encoding="utf-8") != t]
         if bad: sys.exit(f'differs from a fresh run: {", ".join(bad)}')
     else:
-        OUT.write_text(text); SUMMARY.write_text(summary)
+        OUT.write_text(text, encoding="utf-8"); SUMMARY.write_text(summary, encoding="utf-8")
     print(summary)
 
 
