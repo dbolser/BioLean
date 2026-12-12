@@ -2,6 +2,16 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-12 (G1.11e: the Kimball claims are selectable)
+
+- **G1 unchanged: 197 of 301 AQA knowledge rows whole (65.4 percent).** The selector now offers G1.11b's 152 Kimball
+  claims; one was a candidate for 53 rows and chosen for 3. Vaccination (3.2.4-12) gained its first claim (tetanus
+  toxoid lowers tetanus risk) and is in part for both judges; HIV (3.2.4-15) went from not at all to in part for Opus
+  (HIV-1 causes AIDS). No Kimball claim made a row worse.
+- **Selector noise is larger than Kimball's effect.** 90 rows' chosen claims changed; 2 rows became whole and 2 lost
+  it, all on our own written claims (`docs/g1-judge.md`, "Kimball claims selectable"). Kimball can only add to heading
+  rows, which wait on required facts (G1.13b to h).
+
 ## 2026-12-12 (G2.17g: definition-text functions for the 12 HuBMAP-marker cells)
 
 - **Cells share unchanged: 92 of 576 (16.0 percent).** The 12 cells that gained their first marker from HuBMAP
