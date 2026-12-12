@@ -46,7 +46,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 ## In progress
 
 - **C8** Build queue bottleneck. Opus 5.5, delegated worktree, started 2026-12-12 02:52 UTC. Note: GitHub has no Lean build check today (only bot reviews), so "leave the full build to CI" needs a CI job first.
-- **G2.6** Reactome probe. Fable 5.2, delegated worktree, started 2026-12-12 04:1x UTC.
 - **G1.10** Kimball extractor and 30-claim sample. Opus 5.5, delegated worktree, started 2026-12-12 05:xx UTC.
 - Coordinator note 04:52 UTC: C8, C9, G2.9 and G2.6 all wait on the one build lock. C8's full build
   has held it 52 min (Stress/Attack2 modules, 5 to 8 GB each). No new Lean-building task until C8 lands.
@@ -114,7 +113,14 @@ Days 1 to 3:
   the "now" column above.
 
 Days 6 to 10:
-- **G2.5 GO-CAM importer** (code; C4 merged, ready). **G2.8 Reactome importer** (code; after G2.6, C1).
+- **G2.5 GO-CAM importer** (code; C4 merged, ready).
+- **G2.8 Reactome importer** (code; G2.6 merged; after C1). Route chosen by G2.6: Reactome's BioPAX file plus
+  `ReactionPMIDS.txt`, both pinned under `download.reactome.org/98/`; not the GO-CAM export (no paper ids).
+  First step: rebuild `data/immunology/reactome_probe_sample.tsv` from BioPAX and compare with the probe (which
+  read the content service). Then all 1,917, shaped like `BioLean/Examples/ReactomeProbe.lean`; record what is
+  lost per reaction; fetch the three flags BioPAX drops (candidate set, "required", inferred from another
+  species) from the content service, 20 ids a request. Follow "inferred from" to take the mouse reaction's
+  papers as cross-species evidence. Link each reaction to its GO function and pathway. `docs/g2-reactome-probe.md`.
 - **G2.7 Does the cited paper say it?** (bulk, deep; after G2.3, G2.6). 100 rows per source, two
   checkers; a source below 80 percent does not count as evidence.
 
@@ -180,6 +186,12 @@ Any time:
 
 ## Blocked on Dan
 
+- **A protein form in the core (from G2.6)?** A function beside `Entity.refine` that builds a protein from a
+  UniProt accession, an optional residue range and a list of modified residues (PSI-MOD id, optional position),
+  with one canonical curie. No new relation, claim or rule. Recommendation: yes. It lifts Reactome reactions
+  stated in full from 27 to 72 of 100 (phospho-sites and cleavage fragments are how immune signalling is
+  written), and SIGNOR and UniProt features need the same thing. G2.8 does not wait: it imports with the
+  loss recorded. `docs/g2-reactome-probe.md`, "Core changes".
 - **What a disease's gene checklist means (G3.1b, PR 23).** Now Mendelian validity (GenCC/ClinGen) for
   Parkinson's, Alzheimer's, type 2 diabetes (1 gene) and colorectal cancer, but Open Targets genetic
   association at 0.7 or more for the other five (15 to 154 genes). Tuberculosis has none at 0.7 (5 at
@@ -236,6 +248,12 @@ Any time:
 
 ## Done (last 7 days)
 
+- 2026-12-12 pull request 25 (G2.6, Fable 5.2): Reactome probe, 100 of the 1,917 reactions (seed 20261212).
+  **27 stated in full, 73 with loss, 0 not at all;** 95 cite a paper. Lost: residue position (56), fragment
+  range (18), candidate set members (12), participants with no outside id (19). Stoichiometry, compartment,
+  complexes, catalysis and regulation need no core change. Route for G2.8: BioPAX, not the GO-CAM export
+  (0 paper ids, 1,874 of 1,917 reactions, 1 of 12 regulations kept). Rule 4: one entity former, a protein form,
+  would lift "in full" to 72; Dan's call under Blocked. `docs/g2-reactome-probe.md`.
 - 2026-12-12 pull request 26 (C8, Opus 5.5): shared Lake artifact cache and `scripts/dev/lake.sh` (rule 6).
   A fresh worktree's full build: 4.5 seconds, nothing compiled (before: every worktree compiled its own
   copy, 30 to 60 minutes under the lock); a one-line leaf change 3.8 seconds. A core-file change still
