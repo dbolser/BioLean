@@ -419,7 +419,7 @@ Any time:
 
 ## Done (last 7 days)
 
-- 2026-12-12 pull request PRNUM (G3.13b, Opus 5.5): Parkinson's next symptoms. **Symptoms 12 to 15 of 124 (9.7 to
+- 2026-12-12 pull request 69 (G3.13b, Opus 5.5): Parkinson's next symptoms. **Symptoms 12 to 15 of 124 (9.7 to
   12.1 percent), still Parkinson's lowest share.** The 16 links one paper short or below read to 48 papers through the
   pending route (Sonnet searcher so the first 24 stayed cached, Haiku checker, Opus recheck kept 9 of 9); akinesia,
   hypokinesia and mental deterioration joined, pill-rolling tremor's 3 new quotes rejected (name a neighbouring tremor).
