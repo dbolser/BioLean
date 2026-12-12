@@ -54,7 +54,7 @@ aqa-3.7.3-3.a2	3.7.3-3	.quant .most (.rel #detby (@organism_phenotype.refine #ch
 aqa-3.7.3-3.b	3.7.3-3	.quant .most (.mediatedBy (@organism_phenotype.refine #char @advantageous) .pos (.process (@allele_inheritance.refine #hasp (@allele.refine #char @advantageous))) (.phenotype @offspring_number))	Through those offspring it passes its favourable alleles on to the next generation
 aqa-3.7.3-3.c	3.7.3-3	.rel #char @population @gene_pool	A population has a gene pool
 aqa-3.7.3-3.d	3.7.3-3	.rel #part @gene_pool @allele	A gene pool is made up of alleles
-aqa-3.7.3-3.e	3.7.3-3	.rel #char @gene_pool @allele_frequency	Each allele in a gene pool has a frequency
+aqa-3.7.3-3.e	3.7.3-3	.rel #char (@allele.refine #partof @gene_pool) @allele_frequency	Each allele in a gene pool has a frequency
 aqa-3.7.3-3.f	3.7.3-3	.effect @differential_survival .pos (.phenotype @adv_allele_frequency)	Differential reproductive success raises the frequency of the favourable allele in the gene pool
 aqa-3.7.3-3.g	3.7.3-3;3.7.3-5	.effect @differential_survival .pos (.process @allele_freq_change)	Differential reproductive success changes allele frequencies
 aqa-3.7.3-5.a	3.7.3-5	.rel #isa @evolution @allele_freq_change	Evolution is a change in the allele frequencies of a population

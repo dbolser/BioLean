@@ -341,7 +341,7 @@ def aqa_3_7_3_3_d : Statement where
 def aqa_3_7_3_3_e : Statement where
   id := "aqa-3.7.3-3.e"
   text := "Each allele in a gene pool has a frequency"
-  claim := .rel ⟨.ro, 53, false⟩ e_BLN_gene_pool e_STATO_0000254
+  claim := .rel ⟨.ro, 53, false⟩ (e_SO_0001023.refine Rel.partOf e_BLN_gene_pool) e_STATO_0000254
   evidence := []
 /-- Differential reproductive success raises the frequency of the favourable allele in the gene pool -/
 def aqa_3_7_3_3_f : Statement where

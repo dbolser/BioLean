@@ -914,6 +914,8 @@ one reading each row whole, found 11 and 8 points (one shared); 17 were fixed an
   "every community has at least 2 species" put a whole species inside a population or a community. Now a community has
   at least two populations and is not part of one species; one species per population follows from "a population is
   part of a species". Rows rejudged; no verdict moved.
+- From CodeRabbit's: allele frequency is a quality of an allele in the gene pool, not of the pool. Declined: counting
+  "different species" in a community, which the core's part counts cannot say (Codex's point above).
 
 **Route.** C13's subagent route only: 8 Haiku batches for the selector (193 rows), then 2 small reruns; 5 Haiku
 batches for the judge (72 rows) and 1 after; Opus on 3.7 (26 rows) and the changed rows of 3.1 to 3.6 (45 calls).
