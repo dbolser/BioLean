@@ -366,7 +366,7 @@ Any time:
 
 ## Done (last 7 days)
 
-- 2026-12-12 pull request PRNUM (C13, Opus 5.5): one shared helper for model calls, `biolean/model_calls.py`: cache,
+- 2026-12-12 pull request 56 (C13, Opus 5.5): one shared helper for model calls, `biolean/model_calls.py`: cache,
   `--pending FILE` (uncached calls written to a file), `split` (per-model batches with a subagent brief), `fill`
   (answers checked against each call's schema and model, then cached). `def_functions.py` (same cache keys),
   `judge.py` and `select_claims.py` use it; `link_evidence.py` uses its `claude -p` runner (pending route: C13b).
