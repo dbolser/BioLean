@@ -27,11 +27,13 @@ from dataclasses import dataclass
 from functools import cache
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-LEAN_DIRS = (
+TEXTBOOK_DIRS = (
     ROOT / "BioLean/Lib/TextbookClaimsR2",
     ROOT / "BioLean/Lib/TextbookClaimsR3",
     ROOT / "BioLean/Lib/TextbookClaimsKimball",  # G1.11b
 )
+WRITTEN_DIR = ROOT / "BioLean/Lib/ALevel"  # claims written per specification row (task G1.4)
+LEAN_DIRS = (*TEXTBOOK_DIRS, WRITTEN_DIR)
 RO_LEAN = ROOT / "BioLean/RO.lean"
 REL_LEAN = ROOT / "BioLean/Rel.lean"
 CONTEXT_LEAN = ROOT / "BioLean/Context.lean"
@@ -237,7 +239,7 @@ def _ctx_phrase(field: str, val: list) -> str:
 
 
 def render_entity(x) -> str:
-    """`e_X` or `(e_X.inCtx { field := val, ... })`."""
+    """`e_X`, `(e_X.inCtx { field := val, ... })` or `(e_X.refine r e_Y)`."""
     if isinstance(x, str):
         return entity_label(x)
     if len(x) == 2 and isinstance(x[0], str) and x[0].endswith(".inCtx"):
@@ -259,6 +261,12 @@ def render_entity(x) -> str:
             i += 1
         quals = [_ctx_phrase(f, fields[f]) for f in _CTX_ORDER if f in fields]
         return f"{base} ({', '.join(quals)})"
+    if len(x) == 3 and isinstance(x[0], str) and x[0].endswith(".refine"):
+        # `Entity.refine`: the class of `e`s that stand in relation `r` to some `f`.
+        label, inverse = rel_label(x[1])
+        if inverse:
+            raise ValueError(f"inverse relation in a refinement: {x}")
+        return f"{entity_label(x[0].removesuffix('.refine'))} ({label} {render_entity(x[2])})"
     if len(x) == 1:
         return render_entity(x[0])
     raise ValueError(f"not an entity: {x}")

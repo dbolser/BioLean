@@ -56,12 +56,6 @@ def kimball_17_3B_s79_2 : Statement where
   text := "Cannibalism increases mortality of rat newborns."
   claim := .effect (e_MP_0001385.inCtx { taxon := e_NCBITaxon_10116 }) .pos (.phenotype e_HP_0040006)
   evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 17.3B: Reduced maternal care and even cannibalism take a heavy toll of the newborn." }]
-/-- A mycoplasma parasitizes house finches in the eastern United States. [weakening; not expressed: context_required] -/
-def kimball_17_3B_s108_3 : Statement where
-  id := "kimball-17.3B-s108-3"
-  text := "A mycoplasma parasitizes house finches in the eastern United States. [weakening; not expressed: context_required]"
-  claim := .rel ⟨.ro, 2434, false⟩ e_NCBITaxon_2093 e_NCBITaxon_30427
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 17.3B: The house finch, Carpodacus mexicanus, — native to western North America — is a recent immigrant to the eastern United States where it is parasitized by a mycoplasma that reduces the lifespan" }]
 /-- The mycoplasma reduces house finch lifespan. -/
 def kimball_17_3B_s108_4 : Statement where
   id := "kimball-17.3B-s108-4"

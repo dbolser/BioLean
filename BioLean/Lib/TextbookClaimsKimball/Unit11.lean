@@ -56,42 +56,6 @@ def kimball_11_4_s25_2 : Statement where
   text := "Synthetic insulin brought blood glucose back down to normal levels."
   claim := .effect e_CHEBI_749524 .neg (.amount (e_CHEBI_17234.inCtx { anatomy := e_UBERON_0000178 }))
   evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 11.4: When given glucose, they proceeded to synthesize the synthetic insulin which then brought their blood glucose back down to normal levels." }]
-/-- Cells that fail to take up the vector are killed by G418. [weakening; not expressed: context_required] -/
-def kimball_11_5_s37_2 : Statement where
-  id := "kimball-11.5-s37-2"
-  text := "Cells that fail to take up the vector are killed by G418. [weakening; not expressed: context_required]"
-  claim := .effect e_CHEBI_42768 .pos (.process e_GO_0008219)
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 11.5: So ganciclovir kills cells that contain the tk gene Step 1 Results: Most cells fail to take up the vector; these cells will be killed if exposed to G418.; In a few cells: the vector is inserte" }]
-/-- Ganciclovir kills cells that contain the tk gene. [weakening; not expressed: context_required] -/
-def kimball_11_5_s37_3 : Statement where
-  id := "kimball-11.5-s37-3"
-  text := "Ganciclovir kills cells that contain the tk gene. [weakening; not expressed: context_required]"
-  claim := .effect e_CHEBI_465284 .pos (.process e_GO_0008219)
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 11.5: So ganciclovir kills cells that contain the tk gene Step 1 Results: Most cells fail to take up the vector; these cells will be killed if exposed to G418.; In a few cells: the vector is inserte" }]
-/-- Randomly transformed cells containing tk are killed by ganciclovir. [weakening; not expressed: context_required] -/
-def kimball_11_5_s39_2 : Statement where
-  id := "kimball-11.5-s39-2"
-  text := "Randomly transformed cells containing tk are killed by ganciclovir. [weakening; not expressed: context_required]"
-  claim := .effect e_CHEBI_465284 .pos (.process e_GO_0008219)
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 11.5: These cells are resistant to G418 but killed by gancyclovir.; In still fewer cells: homologous recombination occurs." }]
-/-- Most cells that failed to take up the vector are killed by G418. [weakening; not expressed: context_required] -/
-def kimball_11_5_s40_3 : Statement where
-  id := "kimball-11.5-s40-3"
-  text := "Most cells that failed to take up the vector are killed by G418. [weakening; not expressed: context_required]"
-  claim := .quant .most (.effect e_CHEBI_42768 .pos (.process e_GO_0008219))
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 11.5: Stretches of DNA sequence in the vector find the homologous sequences in the host genome, and the region between these homologous sequences replaces the equivalent region in the host DNA.; The" }]
-/-- Cells with random insertion are killed by ganciclovir because they contain the tk gene. [weakening; not expressed: context_required] -/
-def kimball_11_5_s40_4 : Statement where
-  id := "kimball-11.5-s40-4"
-  text := "Cells with random insertion are killed by ganciclovir because they contain the tk gene. [weakening; not expressed: context_required]"
-  claim := .effect e_CHEBI_465284 .pos (.process e_GO_0008219)
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 11.5: Stretches of DNA sequence in the vector find the homologous sequences in the host genome, and the region between these homologous sequences replaces the equivalent region in the host DNA.; The" }]
-/-- When treated with hormones, the two lambs secrete milk containing large amounts of alpha1-antitrypsin. [weakening; not expressed: context_required] -/
-def kimball_11_5_s78_4 : Statement where
-  id := "kimball-11.5-s78-4"
-  text := "When treated with hormones, the two lambs secrete milk containing large amounts of alpha1-antitrypsin. [weakening; not expressed: context_required]"
-  claim := .rel ⟨.bfo, 51, false⟩ (e_UBERON_0001913.inCtx { taxon := e_NCBITaxon_9940 }) e_CHEBI_757317
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 11.5: Fused with enucleated sheep eggs and implanted in the uterus of a ewe (female sheep) Several embryos survived until their birth, and two young lambs lived over a year.; When treated with hormo" }]
 /-- Herpes simplex virus causes cold sores. -/
 def kimball_11_6_s52_3 : Statement where
   id := "kimball-11.6-s52-3"
@@ -104,12 +68,6 @@ def kimball_11_6_s52_4 : Statement where
   text := "Ebola virus causes Ebola hemorrhagic fever."
   claim := .rel ⟨.ro, 3302, false⟩ e_NCBITaxon_1570291 e_MONDO_0005737
   evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 11.6: human growth hormone with the gene inserted into the chloroplast DNA of tobacco plants humanized antibodies against such infectious agents as; HIV; respiratory syncytial virus (RSV); sperm (a " }]
-/-- Inability to remove excess blood phenylalanine in infancy and early childhood causes problems including mental retardation [weakening; not expressed: context_required] -/
-def kimball_11_9_s15_1 : Statement where
-  id := "kimball-11.9-s15-1"
-  text := "Inability to remove excess blood phenylalanine in infancy and early childhood causes problems including mental retardation [weakening; not expressed: context_required]"
-  claim := .effect e_CHEBI_28044 .pos (.phenotype e_HP_0001249)
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 11.9: Inability to remove excess phenylalanine from the blood during infancy and early childhood produces a variety of problems including mental retardation." }]
 /-- The kidney excretes excess homogentisic acid in urine [weakening; not expressed: other] -/
 def kimball_11_9_s20_1 : Statement where
   id := "kimball-11.9-s20-1"

@@ -44,6 +44,13 @@ def test_screen_keeps_checked_claims_with_ontology_labels() -> None:
     assert why == {"no statement: none given": 1, "CURIE dropped: label is not the term's label or synonym": 1}
 
 
+def test_a_claim_needing_context_it_cannot_hold_is_dropped() -> None:
+    r = rec()
+    r["m3"]["blocker"] = "context_required"
+    keep, why = kl.screen([r], TERMS)
+    assert not keep and why == {"context the fields cannot hold": 1}
+
+
 def test_context_terms_are_checked_too() -> None:
     _, why = kl.screen([rec(taxon="NCBITaxon:9606")], TERMS)
     assert why == {"CURIE dropped: term not looked up": 1}

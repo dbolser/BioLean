@@ -2,12 +2,13 @@
 
 ## Answer first
 
-**Update, G1.11b (2026-12-12): G1 is 0.7 percent (2 of 301 rows whole; 104 in part, 48 none, 147 no claim)**
-after 230 Kimball claims joined the library; `docs/g1-cc-by-textbooks.md`, "G1.11b". The rest of this
-section is as of G1.12.
+**G1 is 12.6 percent (38 of 301 rows), after claims were written row by row for section 3.1
+(task G1.4, last section).** 37 of the 53 knowledge rows of section 3.1 are said whole; the other
+sections still rest on the textbook library, which states 1 row whole. The paragraphs below give
+the state before G1.4.
 
-**G1 is 0.3 percent (1 of 301 rows), after choosing claims with the judge in the loop (task G1.12,
-below).** One AQA 7402 knowledge row is said whole by its compiled Lean claims read back in English:
+Before G1.4, G1 was 0.3 percent (1 of 301 rows), after choosing claims with the judge in the loop
+(task G1.12, below). One AQA 7402 knowledge row is said whole by its compiled Lean claims read back in English:
 "copying of DNA happens during interphase". 97 rows (32.2 percent) are said in part, 50 have claims
 that say none of the row, and 153 have no claim. With the keyword mapper alone it was 0 whole, 54 in
 part, 58 none and 189 with no claim. (Before required facts, task G1.13 below, the mapper's count was
@@ -404,3 +405,116 @@ What the run says about the parts:
   candidates.
 - **Required facts.** Three more of the 12 pinned section-3.1 rows now have claims (8 of 12); still
   none of their 56 facts is stated whole.
+
+## Claims written per row (task G1.4)
+
+**Answer: writing claims for the rows works. Section 3.1 (biological molecules) goes from 0 to 37 of
+53 knowledge rows said whole, and G1 from 0.3 to 12.6 percent (38 of 301).** 391 claims were written
+in the existing core, all compile, and each is mapped to the rows it was written for. 15 rows are
+said in part and 1 has no claim.
+
+| section 3.1, 53 knowledge rows | whole | in part | no claim |
+|---|---:|---:|---:|
+| 41 plain rows | 35 | 5 | 1 |
+| 12 heading rows (73 required facts) | 2 | 10 | 0 |
+| all | **37** | 15 | 1 |
+
+58 of the 73 required facts are stated (0 before).
+
+**Second judge.** Opus read the same 52 rows and claims (`data/alevel/judge/written-3.1-opus.tsv`,
+`judge.py run --model opus --board AQA --section 3.1`): 39 whole, against Haiku's 37. The two give
+the same verdict on 44 of 52 rows and both say "whole" on 34. Haiku stays the judge.
+
+**Noise.** The count moved by 2 rows on a rerun with the same written claims. A review fix changed
+two claims, the selector was rerun, and two rows it then fed differently went from whole to in part:
+3.1.3-5 (the judge now wants "takes the place of one fatty acid" said outright) and 3.6.4.1-2. So
+read 37 as 37, give or take 2.
+
+```bash
+uv run python scripts/alevel/emit_written.py     # data/alevel/written/*.tsv -> BioLean/Lib/ALevel/*.lean
+scripts/dev/lake.sh build ALevel                 # 2 modules, about 20 seconds
+uv run python scripts/coverage/select_claims.py run --model haiku
+uv run python scripts/coverage/judge.py run --model haiku --out data/alevel/judge/verdicts.tsv
+uv run python scripts/coverage/g1.py
+```
+
+### How the claims are written
+
+- `data/alevel/written/aqa-3.1.tsv`: one claim a line: its id, the rows it was written for, the
+  Lean term, and a sentence in our own words saying what it is meant to state (the judge never reads
+  the sentence). `data/alevel/written/entities.tsv` lists the 276 terms the claims use.
+  `scripts/alevel/emit_written.py` turns both into `BioLean/Lib/ALevel/Entities.lean` and
+  `AQA31.lean` (a new default Lake target, `ALevel`).
+- A row's claims are now the mapper's, then the selector's, then the ones written for it
+  (`judge.load_written`). The selector was rerun too, because it retrieves over every compiled claim.
+- The required facts were the checklist for the 12 heading rows; the paraphrase for the 41 plain rows.
+- No core file changed. The read-back gained one form: `Entity.refine`, which the core already had,
+  now reads back as "glycerol (part of triglyceride)". It is needed for "in a triglyceride, glycerol
+  is bonded to ...": context by `inCtx` has no slot for "as part of this molecule".
+- The statements carry **no evidence**. G1 counts what is stated. Kimball's claims (PR 37) were not
+  on main when this was written, so attaching a source sentence to each claim is a next step.
+
+### How much rests on local terms
+
+**181 of the 276 terms are local (`BLN:`), and 277 of the 391 claims use at least one.** 66 terms are
+reused from the textbook rounds and 29 are new ontology terms (ChEBI, GO, PATO, PO, UBERON), looked
+up by exact label in OLS. The local terms are 71 qualities and conditions ("rise in temperature below
+the optimum", "activation energy of the catalysed reaction"), 48 chemical things (bonds, groups,
+"bond between R groups"), 36 processes ("condensation of two amino acids"), 16 proteins by role
+("carrier protein") and 10 sites ("active site of an enzyme").
+
+The rule for a local label is that it names a thing, a process or a quality, as an ontology term
+would, and does not state a fact; a test rejects labels with a verb such as "is" or "has". Even so,
+this is where the result is softest. A claim such as "rise in temperature below the optimum
+increases rate of an enzyme-catalysed reaction" is one `effect` between two local terms: Lean checks
+its shape, but the judge reads most of the biology from the two labels. Nothing chains through
+these terms and no ontology places them, so they state the row and do little else yet.
+
+### What the core could not say (rule 4)
+
+From the rows said in part and the 1 row with no claim (3.1.3-5 is the judge's noise, above, and is left out):
+
+| missing | example | rows held back |
+|---|---|---:|
+| a reason joining two claims ("so", "because") | starch is insoluble, *so* it does not change the water potential; one reaction per enzyme *because* only its substrate fits | 4 (3.1.2-8, 3.1.3-6, 3.1.4.2-4, 3.1.5.1-6) |
+| position or direction inside a molecule | the hydroxyl group on carbon 1 points below the ring; every second glucose is turned over; a phosphate joins two sugars | 3 (3.1.2-4, 3.1.2-8, 3.1.8-3) |
+| a number on a relation other than "has part", "many", "in proportion" | each iron ion binds one oxygen molecule; the rate rises in proportion; many weak hydrogen bonds; an enzyme catalyses one kind of reaction (`count` means parts, so it must not be used for this: review of PR 40) | 3 (3.1.4.1-6, 3.1.4.1-9, 3.1.4.2-5), and 3.1.4.2-4 again |
+| what scientists once believed | ideas about how enzymes work have changed; DNA was once thought too simple | 2 (3.1.4.2-6, 3.1.5.1-6) |
+| "only" | amino acids differ only in the R group | 1 (3.1.4.1-1) |
+| a label that is not the everyday name | cellulose is grounded to CHEBI:18246, which reads back as "(1->4)-beta-D-glucan" | 1 (3.1.2-7) |
+| not a gap: the claims were not written well enough | the active site moulds round the substrate; RNA is fairly short; glucose, galactose and fructose as the usual monomers | 3 (3.1.2-1, 3.1.4.2-2, 3.1.5.1-5) |
+
+Two rows are held back twice (3.1.2-8, 3.1.5.1-6). Would one new term or relation remove a class
+of rows?
+
+- **A reason link is the one construct worth a prototype.** `mediatedBy` already says "A raises T by
+  way of M" and carried 8 such facts. It cannot join a relation or a null result to its reason. A
+  claim "C1 because C2" over two existing claims would cover those 4 rows and, by the look of the
+  other sections' rows ("how structure suits function" occurs across 3.2, 3.3 and 3.6), many more.
+- **A reaction former would remove about 15 local process terms**, not rows: "condensation of
+  glycerol with three fatty acids" is a local name whose inputs and outputs are then stated by
+  `consumes` and `produces`. A process built from its inputs and outputs would name itself.
+- **A condition on a quantity would remove about 20 local quality terms**: "temperature above the
+  optimum", "substrate concentration below saturation". Today each is a label.
+- Position inside a molecule belongs to chemistry identifiers (ChEBI, InChI), not to this core.
+- History of ideas is what the `Rivalry` layer holds, but it is not a claim and has no read-back.
+
+### Cost
+
+- Wall clock: 25 minutes from claiming the task to the judged result, one Fable 5.2 session (plus
+  about 10 for the merge with main and the review fixes). About
+  half went on reading the repository, so a second section should take less.
+- Model calls through the `claude` CLI: about $1.85. The selector over all 301 rows $0.30, the Haiku
+  judge on the 120 rows whose claims changed $0.11, and the Opus second opinion on 52 rows $1.45.
+  Without the Opus check it is $0.40, under one cent a row.
+- The Fable session's own usage is not measured here.
+- Per row of section 3.1: 7.4 claims and 3.4 new local terms.
+
+### Next
+
+- Finish section 3.1: three rows need only better claims (3.1.2-1: say that glucose, galactose and
+  fructose are monomers of carbohydrates; 3.1.4.2-2: the active site moulds round the substrate and
+  the enzyme is free to act again; 3.1.5.1-5: RNA is short). The other 12 wait on the gaps above; 3.1.3-5 may come back on a rerun.
+- Attach a source to each written claim (Kimball, `data/textbook/kimball/claims/`, merged since as PR 37).
+- Sections 3.2 to 3.8 need their required facts first (G1.13b to h, Dan's call) for 109 heading rows;
+  their 139 plain rows can be written now.

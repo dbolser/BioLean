@@ -39,7 +39,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 | id | goal | measure | now |
 |---|---|---|---|
-| G1 | Formalise 90 percent of A-level biology in Lean | share of AQA 7402 knowledge rows (`data/alevel/spec.tsv`) whose claims all compile and, read back in English, say the whole row. OCR A and 200 mark-scheme points are checks we do not tune to | 0.7 percent: 2 of 301 AQA knowledge rows said whole by their compiled claims read back in English; 104 in part, 48 not at all, 147 with no claim (`scripts/coverage/g1.py`, Haiku judge, `docs/g1-judge.md`; claims chosen with the judge in the loop, G1.12; 230 Kimball claims added, G1.11b). 121 rows are topic headings; 12 (section 3.1) are judged against 73 pinned required facts. The G1.1 keyword baseline was 17.6 percent |
+| G1 | Formalise 90 percent of A-level biology in Lean | share of AQA 7402 knowledge rows (`data/alevel/spec.tsv`) whose claims all compile and, read back in English, say the whole row. OCR A and 200 mark-scheme points are checks we do not tune to | 12.6 percent: 38 of 301 AQA knowledge rows said whole by their compiled claims read back in English; 105 in part, 30 not at all, 128 with no claim (`scripts/coverage/g1.py`, Haiku judge, `docs/g1-judge.md`; a rerun moves it by about 2 rows). 37 of the 38 are in section 3.1, written row by row (G1.4: 37 of 53 rows; 181 of its 276 terms are local and no claim has evidence yet). 121 rows are topic headings; 12 (section 3.1) are judged against 73 pinned required facts, 58 stated. Before G1.4: 0.3 percent |
 | G2 | Capture 90 percent of human immunology, with evidence, in a formal model | the lowest of five shares, each stated in Lean with a paper: immune cells (CL, 576), processes (GO, 662), genes (GO annotation, 1,364), reactions (Reactome, 1,917), inborn errors (IUIS, 559); lists in `data/immunology/` | 12.0 percent, set by cells: cells 69 of 576 (12.0), processes 258 of 662 (39.0), genes 1,364 of 1,364 (by construction), reactions 1,894 of 1,917 (98.8; 505 in full), inborn errors 344 of 559 (61.5). PRs 29 to 35 and 39 |
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 0 of 100 small. Parkinson's lowest share 0 (genes, treatments); steps 15.8 percent |
 
@@ -105,8 +105,18 @@ Days 1 to 3:
   the judge. About 12 of these rows are skills filed as knowledge (see "G1 denominator").
 - **G1.3 Blockers ranked** (bulk; after G1.2). Tag each uncovered AQA row with one of the 12
   fixed blockers.
-- **G1.4 One AQA section end to end** (bulk, deep review; after G1.2). 3.1 biological molecules,
-  from the specification; cost per row.
+- **G1.4b Finish section 3.1** (code, small; from G1.4, PR 40). Three rows need only better claims: 3.1.2-1
+  (glucose, galactose, fructose as monomers of carbohydrates), 3.1.4.2-2 (the site moulds round the substrate; the
+  enzyme is free to act again), 3.1.5.1-5 (RNA is short). Edit `data/alevel/written/aqa-3.1.tsv`, run
+  `scripts/alevel/emit_written.py`, build `ALevel`, rerun selector and judge. The other 12 rows wait on C12; 3.1.3-5 fell to "in part" on a rerun (say "a phosphate group replaces one fatty acid" outright).
+- **G1.17 A source for each written claim** (bulk; ready: Kimball claims are in `data/textbook/kimball/claims/`, PR 37). The 391 statements of
+  `BioLean/Lib/ALevel/AQA31.lean` carry no evidence. Match each to a Kimball sentence (or a ChEBI or GO axiom) and
+  emit it as evidence; report how many find one.
+- **C12 A reason link between two claims** (deep; prototype beside the core; from G1.4). "C1 because C2" over
+  existing claims: `mediatedBy` covers only effects. It held back 4 of the 16 unfinished rows of section 3.1 and
+  "how structure suits function" rows recur in 3.2, 3.3 and 3.6. Also weigh a reaction former (a process named by
+  its inputs and outputs) and a condition on a quantity: together about 35 of G1.4's 181 local terms.
+  `docs/g1-judge.md`, "What the core could not say".
 - **G2.4 Evidence by species** (code; G2.1 merged). Human against other species in the immune
   annotations and Reactome reactions.
 
@@ -163,7 +173,11 @@ Days 10 to 14:
   states relations (has part, located in), counts and context, so many fit the core. Same three steps; about $25 with Sonnet.
 - **G1.11 Compile the A-level rows OpenStax already states** (code; after G1.2). Rows with
   `all_textbook_status=covered` but Lean `status` not `covered` in `data/alevel/mapping.tsv`.
-- **G1.9 AQA sections 3.2 to 3.8** (bulk; after G1.4, C6). One task each, a to g.
+- **G1.9 AQA sections 3.2 to 3.8** (bulk; G1.4 merged; ready for the 139 plain rows, heading rows wait on G1.13b to h).
+  One task each, a to g, by the G1.4 route (`data/alevel/written/<board>-<section>.tsv`, `emit_written.py`).
+  Measured on 3.1: 25 minutes of one Fable session and $0.40 of selector and judge calls for 53 rows, 7.4 claims
+  and 3.4 new local terms a row; 35 of 41 plain rows and 2 of 12 heading rows came out whole. Reuse
+  `written/entities.tsv` before adding a local term. Rule 5: try Opus or Sonnet as the writer on one section first.
 - **G2.10 Open immunology chapters as a check** (bulk; after G2.3, G2.8).
 - **G3.9 Ten inborn errors of immunity end to end** (bulk; after G3.6; G2.9 merged). Cost per disease.
 - **G3.10 Second large disease: rheumatoid arthritis baseline** (code, bulk; G3.3 and G3.2 merged, ready).
@@ -273,6 +287,14 @@ Any time:
   compile** (128 of 908 `now`, 102 of 1,036 `with_context`; `BioLean/Lib/TextbookClaimsKimball/`, $7.32 Sonnet);
   1,509 dropped for a thing no ontology term fits (plants, habitats, genes), 16 `now` effects with no sign. **G1 0.3
   to 0.7 percent** (2 of 301 whole; in part 97 to 104). `docs/g1-cc-by-textbooks.md`, "G1.11b".
+- 2026-12-12 pull request 40 (G1.4, Fable 5.2): AQA section 3.1 written row by row. **G1 0.3 to 12.6 percent (38 of
+  301); 37 of the 53 rows of 3.1 said whole**, 15 in part, 1 with no claim; 58 of 73 required facts. 391 claims in
+  the existing core (`BioLean/Lib/ALevel/`, from `data/alevel/written/`), no core change. Opus as second judge: 39
+  whole, same verdict on 44 of 52; a rerun moved 2 rows. **Soft spot:** 181 of 276 terms are local and 277 claims use one; no evidence
+  attached. Cost: 25 minutes, $1.85 of model calls ($0.40 without the Opus check). Rule 4: a reason link between
+  claims is the construct worth a prototype (C12); a reaction former and a quantity condition would remove local
+  terms, not rows. Kimball (PR 37) merged after the claims were written, so no source sentences were used.
+
 - 2026-12-12 pull request 39 (G2.16, Opus 5.5): CL definition papers cited as PMCID or DOI, turned into PMIDs
   (14 of 16; `cells_def_refs.tsv`). **Cells share 64 to 69 of 576 (12.0 percent)**; 17 cells gain a paper, 5 with all three.
   18 still have none: their definitions cite only textbooks. Rule 4: no source cites lineage; CellMarker 2.0 states

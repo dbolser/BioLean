@@ -15,6 +15,20 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
 - **G1 0.3 to 0.7 percent** (2 of 301 rows whole): Kimball's "insulin lowers blood glucose" completes row 3.6.4.2-1.
   9 rows went to "in part" through a Kimball claim; in part 97 to 104. `docs/g1-cc-by-textbooks.md`, "G1.11b".
 
+## 2026-12-12 (G1.4: AQA section 3.1 written row by row)
+
+- **G1 is 12.6 percent: 38 of 301 AQA knowledge rows said whole** (0.3 before). 391 claims written in the existing
+  core for section 3.1 (biological molecules) state 37 of its 53 knowledge rows whole, 15 in part, 1 not at all; 58 of
+  the 73 required facts. Opus as a second judge: 39 whole, same verdict on 44 of 52 rows. No core file changed.
+  A rerun of the selector moved 2 rows from whole to in part with their claims unchanged: read the count as give or take 2.
+- **The result rests on local terms.** 181 of the 276 terms are local and 277 of the 391 claims use one; a claim is
+  often one relation between two descriptive labels. The statements carry no evidence yet.
+- **Rule 4.** A reason link between two claims ("so", "because") is the one construct worth a prototype (4 rows here,
+  and "structure suits function" rows elsewhere). A reaction former and a condition on a quantity would remove about
+  35 local terms but no rows. Position inside a molecule, numbers on relations other than "has part", "only", and history of ideas held back 9 rows.
+- **Cost:** 25 minutes of one Fable session and about $1.85 of model calls ($0.40 without the Opus check).
+  `docs/g1-judge.md`, "Claims written per row".
+
 ## 2026-12-12 (G2.16: papers for the cells with all three but no definition paper)
 
 **Cells share: 64 to 69 of 576 (12.0 percent).** CL definitions also cite papers as `PMCID:` (10 distinct) and

@@ -8,12 +8,6 @@ namespace BioLean.Textbook.Kimball.Unit19
 open BioLean BioLean.Textbook.R2 BioLean.Textbook.R3 BioLean.Textbook.Kimball
 
 -- statements
-/-- Many bacteria form a single spore when their food supply runs low [weakening; not expressed: context_required] -/
-def kimball_19_2A_s4_16 : Statement where
-  id := "kimball-19.2A-s4-16"
-  text := "Many bacteria form a single spore when their food supply runs low [weakening; not expressed: context_required]"
-  claim := .quant .some (.rel ⟨.ro, 2215, false⟩ e_NCBITaxon_2 e_GO_0030435)
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 19.2A: prokaryotic (no membrane-enclosed nucleus) no mitochondria or chloroplasts; a single chromosome; a closed circle of double-stranded DNA; with no associated histones; If flagella are present, " }]
 /-- B. anthracis causes anthrax -/
 def kimball_19_2A_s20_1 : Statement where
   id := "kimball-19.2A-s20-1"
@@ -26,18 +20,6 @@ def kimball_19_2A_s22_2 : Statement where
   text := "The B. anthracis capsule makes the bacterium resistant to phagocytosis"
   claim := .effect (e_GO_0042603.inCtx { taxon := e_NCBITaxon_1392 }) .neg (.process e_GO_0006909)
   evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 19.2A: Its 2 plasmids contain the genes needed to synthesize a capsule which (like those of pneumococci) makes it resistant to phagocytosis; the three components of the toxin that causes the disease" }]
-/-- C. tetani toxin blocks transmitter release at inhibitory synapses in the spinal cord and brain [weakening; not expressed: context_required] -/
-def kimball_19_2A_s29_1 : Statement where
-  id := "kimball-19.2A-s29-1"
-  text := "C. tetani toxin blocks transmitter release at inhibitory synapses in the spinal cord and brain [weakening; not expressed: context_required]"
-  claim := .effect e_PR_P04958 .neg (.process (e_GO_0007269.inCtx { anatomy := e_UBERON_0002240, component := e_GO_0060077 }))
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 19.2A: C. tetani liberates a toxin that blocks transmitter release (by destroying the SNAREs needed) at inhibitory synapses in the spinal cord and brain." }]
-/-- Near-universal immunization against the toxin makes tetanus rare in developed countries [weakening; not expressed: context_required] -/
-def kimball_19_2A_s31_2 : Statement where
-  id := "kimball-19.2A-s31-2"
-  text := "Near-universal immunization against the toxin makes tetanus rare in developed countries [weakening; not expressed: context_required]"
-  claim := .effect e_CHEBI_753796 .neg (.disease e_MONDO_0005526)
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 19.2A: Fortunately, the disease - called tetanus - is now rare in developed countries, thanks to almost universal immunization against the toxin." }]
 /-- Tetanus toxoid in a vaccine provides immunity against tetanus -/
 def kimball_19_2A_s33_1 : Statement where
   id := "kimball-19.2A-s33-1"
@@ -146,12 +128,6 @@ def kimball_19_2A_s101_1 : Statement where
   text := "Bordetella pertussis causes whooping cough"
   claim := .rel ⟨.ro, 3302, false⟩ e_NCBITaxon_520 e_MONDO_0005077
   evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 19.2A: Bordetella pertussis; the cause of \"whooping cough\"." }]
-/-- The O157:H7 strain of E. coli causes severe, occasionally fatal infections when it contaminates water or undercooked food [weakening; not expressed: context_required] -/
-def kimball_19_2A_s107_1 : Statement where
-  id := "kimball-19.2A-s107-1"
-  text := "The O157:H7 strain of E. coli causes severe, occasionally fatal infections when it contaminates water or undercooked food [weakening; not expressed: context_required]"
-  claim := .rel ⟨.ro, 3302, false⟩ e_NCBITaxon_83334 e_MONDO_0020920
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 19.2A: However, water or undercooked food contaminated with the O157:H7 strain has caused severe - occasionally fatal - infections." }]
 /-- Vibrio cholerae causes cholera -/
 def kimball_19_2A_s114_1 : Statement where
   id := "kimball-19.2A-s114-1"
@@ -170,12 +146,6 @@ def kimball_19_2A_s119_1 : Statement where
   text := "Yersinia pestis causes bubonic plague"
   claim := .rel ⟨.ro, 3302, false⟩ e_NCBITaxon_632 e_MONDO_0001112
   evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 19.2A: This bacillus causes bubonic plague." }]
-/-- Once in the lungs, Y. pestis can spread through the air causing pneumonic plague [weakening; not expressed: context_required] -/
-def kimball_19_2A_s122_1 : Statement where
-  id := "kimball-19.2A-s122-1"
-  text := "Once in the lungs, Y. pestis can spread through the air causing pneumonic plague [weakening; not expressed: context_required]"
-  claim := .rel ⟨.ro, 3302, false⟩ (e_NCBITaxon_632.inCtx { anatomy := e_UBERON_0002048 }) e_MONDO_0001024
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 19.2A: Once in the lungs, however, the bacteria can spread through the air causing the rapidly lethal (2–3 days) \"pneumonic\" plague." }]
 /-- Francisella tularensis causes tularemia -/
 def kimball_19_2A_s128_3 : Statement where
   id := "kimball-19.2A-s128-3"
@@ -187,12 +157,6 @@ def kimball_19_2A_s134_2 : Statement where
   id := "kimball-19.2A-s134-2"
   text := "Haemophilus influenzae causes bacterial meningitis"
   claim := .rel ⟨.ro, 3302, false⟩ e_NCBITaxon_727 e_MONDO_0006670
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 19.2A: It does not, but it can cause bacterial meningitis and middle ear infections in children and pneumonia in adults — especially those whose resistance is lowered by other diseases (e.g., AIDS)." }]
-/-- Haemophilus influenzae causes middle ear infections in children [weakening; not expressed: context_required] -/
-def kimball_19_2A_s134_3 : Statement where
-  id := "kimball-19.2A-s134-3"
-  text := "Haemophilus influenzae causes middle ear infections in children [weakening; not expressed: context_required]"
-  claim := .rel ⟨.ro, 3302, false⟩ e_NCBITaxon_727 e_MONDO_0024330
   evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 19.2A: It does not, but it can cause bacterial meningitis and middle ear infections in children and pneumonia in adults — especially those whose resistance is lowered by other diseases (e.g., AIDS)." }]
 /-- Haemophilus influenzae causes pneumonia in adults whose resistance is lowered by other diseases -/
 def kimball_19_2A_s134_4 : Statement where
@@ -373,12 +337,6 @@ def kimball_19_3A_s25_6 : Statement where
   id := "kimball-19.3A-s25-6"
   text := "HSV-1 periodically causes cold sores on the lips and face. [weakening; not expressed: quantity]"
   claim := .rel ⟨.ro, 3302, false⟩ e_NCBITaxon_10298 e_MONDO_0043653
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 19.3A: vaccinia (used to immunize against smallpox until the disease was eliminated from the planet) varicella-zoster (causes chicken pox the first time; shingles the second); herpesviruses; herpes " }]
-/-- KSHV causes Kaposi's sarcoma in AIDS patients and other immunosuppressed people. [weakening; not expressed: context_required] -/
-def kimball_19_3A_s25_8 : Statement where
-  id := "kimball-19.3A-s25-8"
-  text := "KSHV causes Kaposi's sarcoma in AIDS patients and other immunosuppressed people. [weakening; not expressed: context_required]"
-  claim := .rel ⟨.ro, 3302, false⟩ e_NCBITaxon_37296 e_MONDO_0005055
   evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 19.3A: vaccinia (used to immunize against smallpox until the disease was eliminated from the planet) varicella-zoster (causes chicken pox the first time; shingles the second); herpesviruses; herpes " }]
 /-- Epstein-Barr virus causes mononucleosis. -/
 def kimball_19_3A_s26_6 : Statement where
