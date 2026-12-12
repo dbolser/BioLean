@@ -45,6 +45,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
+- **G1.11b** Compile the `now` and `with_context` Kimball claims. Opus 5.5, branch t3/compile-kimball-claims, started 2026-12-12.
 - **G3.8** Parkinson's genes and treatments joined to the model. Fable 5.2, delegated worktree, started 2026-12-12 06:51 UTC.
 
 ## Ready
