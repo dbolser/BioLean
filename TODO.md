@@ -41,12 +41,11 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | id | goal | measure | now |
 |---|---|---|---|
 | G1 | Formalise 90 percent of A-level biology in Lean | share of AQA 7402 knowledge rows (`data/alevel/spec.tsv`) whose claims all compile and, read back in English, say the whole row. OCR A and 200 mark-scheme points are checks we do not tune to | 20.3 percent: 61 of 301 AQA knowledge rows said whole by their compiled claims read back in English; 90 in part, 28 not at all, 122 with no claim (`scripts/coverage/g1.py`, Haiku judge, `docs/g1-judge.md`; a selector rerun moves it by 2 or 3 rows). 59 of the 61 were written row by row: 38 of 53 rows of section 3.1 (G1.4) and all 21 plain rows of 3.2 (G1.9a); 205 of the 357 terms are local and no claim has evidence yet. 121 rows are topic headings; 12 (section 3.1) are judged against 73 pinned required facts, 57 stated. Before G1.4: 0.3 percent |
-| G2 | Capture 90 percent of human immunology, with evidence, in a formal model | the lowest of five shares, each stated in Lean with a paper: immune cells (CL, 576), processes (GO, 662), genes (GO annotation, 1,364), reactions (Reactome, 1,917), inborn errors (IUIS, 559); lists in `data/immunology/` | 14.4 percent, set by cells: cells 83 of 576 (14.4; 72 without mouse evidence), processes 258 of 662 (39.0), genes 1,364 of 1,364 (by construction), reactions 1,894 of 1,917 (98.8; 505 in full), inborn errors 409 of 559 (73.2). PRs 29 to 35, 39, 43, 48, 49, 51 and 52 |
+| G2 | Capture 90 percent of human immunology, with evidence, in a formal model | the lowest of five shares, each stated in Lean with a paper: immune cells (CL, 576), processes (GO, 662), genes (GO annotation, 1,364), reactions (Reactome, 1,917), inborn errors (IUIS, 559); lists in `data/immunology/` | 14.4 percent, set by cells: cells 83 of 576 (14.4; 72 without mouse evidence), processes 258 of 662 (39.0), genes 1,364 of 1,364 (by construction), reactions 1,894 of 1,917 (98.8; 505 in full), inborn errors 419 of 559 (75.0). PRs 29 to 35, 39, 43, 48, 49, 51, 52 and 54 |
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 0 of 100 small. Parkinson's lowest share 9.7 percent (symptoms, 12 of 124); steps 15.8, treatments 62.1, genes 73.3 percent |
 
 ## In progress
 
-- **G2.13b The last 25 step-less inborn errors** (Opus 5.5, branch `t3/g2-13b-step-less-inborn-errors`, 2026-12-12).
 - **G1.11b Compile the Kimball claims** (PR 41; Opus review-fix agent for its 13 CodeRabbit threads, 2026-12-12 09:5x UTC).
 
 ## Ready
@@ -73,6 +72,13 @@ Days 1 to 3:
   step). 14 of their genes have a cited disease note in `data/immunology/iei_uniprot.tsv` (by gene, `note` disease,
   `mim`, `pmids`); the other 28 genes have none, so Europe PMC is still needed for them. Some notes name a non-immune
   disease (APOL1 glomerulosclerosis, PMVK porokeratosis, PSMD12 Stankiewicz-Isidor): check fit before use.
+  G2.13b (PR 54): the set is now 45 rows (ALPI, RHBDF2 and SRP19 gained a Reactome step).
+- **G2.13d Steps from papers for the last 9 step-less inborn errors with a symptom** (bulk, small; from G2.13b). FAT4,
+  PAX1, SAMD9L, SASH3, SP110, ZBTB24 (no experimental GO, no cited UniProt Function note, no Reactome reaction) and the
+  RNA genes RNU4ATAC, RNU7-1, SNORA31 (GO has only IEA lines or none). Each needs one paper showing what the gene
+  product does, checked with the G3.5 checker (`scripts/evidence/link_evidence.py`); needs the `claude` CLI login.
+  Step out first: UniProt's disease notes for these genes cite the case reports (`iei_uniprot.tsv`), which often
+  show the molecular defect. Up to 9 rows gain.
 - **G2.9i ZAP70 hypomorphic GOF row and the other 3 ambiguous rows** (code, tiny; from G2.9g). ZAP70's second row is
   OMIM 617006 by reading, but no rule picks it; POLR3A and SH2B3 fit no candidate by inheritance (correctly none).
 - **G2.9e IUIS cell columns as cell links** (code, small). Link IUIS's own T, B, NK and neutrophil count columns to
@@ -354,6 +360,11 @@ Any time:
 
 ## Done (last 7 days)
 
+- 2026-12-12 pull request 54 (G2.13b, Opus 5.5): the last 25 step-less inborn errors, by import only. **Share 409 to
+  419 of 559 (75.0 percent)**; rows with a step 517 to 531. 19 of the 25 had a symptom. GO's RNAcentral file
+  (`goa_human_rna`, pinned) gives TERC and RMRP experimental processes; Reactome 98's own curated (TAS) reactions with a
+  paper give 11 of the 19 proteins a step (40 reactions, 108 papers), as `protein participates in reaction`. 14 rows
+  gain a step, 10 with a symptom; 9 step-less rows with a symptom remain (G2.13d).
 - 2026-12-12 pull request 52 (G2.17b, Opus 5.5): functions from the CL definitions' own text. **Cells share 77 to 83
   of 576 (14.4 percent); 72 without mouse evidence.** Only 17 of the 177 definitions state a function at all (160 give
   markers, stage or place). For 6 of the 17, a cited abstract shows it of that very cell (3 human, 3 mouse, the mouse
