@@ -26,6 +26,81 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
   these marks.
 - Europe PMC answered 503 for several minutes with 14 searches side by side; 5 ran clean. A full text it
   cannot serve (HTTP 500) now falls back to the abstract instead of stopping the link.
+## 2026-12-12 (G1.4: AQA section 3.1 written row by row)
+
+- **G1 is 12.6 percent: 38 of 301 AQA knowledge rows said whole** (0.3 before). 391 claims written in the existing
+  core for section 3.1 (biological molecules) state 37 of its 53 knowledge rows whole, 15 in part, 1 not at all; 58 of
+  the 73 required facts. Opus as a second judge: 39 whole, same verdict on 44 of 52 rows. No core file changed.
+  A rerun of the selector moved 2 rows from whole to in part with their claims unchanged: read the count as give or take 2.
+- **The result rests on local terms.** 181 of the 276 terms are local and 277 of the 391 claims use one; a claim is
+  often one relation between two descriptive labels. The statements carry no evidence yet.
+- **Rule 4.** A reason link between two claims ("so", "because") is the one construct worth a prototype (4 rows here,
+  and "structure suits function" rows elsewhere). A reaction former and a condition on a quantity would remove about
+  35 local terms but no rows. Position inside a molecule, numbers on relations other than "has part", "only", and history of ideas held back 9 rows.
+- **Cost:** 25 minutes of one Fable session and about $1.85 of model calls ($0.40 without the Opus check).
+  `docs/g1-judge.md`, "Claims written per row".
+
+## 2026-12-12 (G2.16: papers for the cells with all three but no definition paper)
+
+**Cells share: 64 to 69 of 576 (12.0 percent).** CL definitions also cite papers as `PMCID:` (10 distinct) and
+`DOI:` (6) xrefs, which G2.12 skipped. 14 of the 16 have a PubMed record (PMCIDs by NCBI's id converter, DOIs by
+Europe PMC; two preprints have none), pinned in `data/immunology/cells_def_refs.tsv`. 17 cells gain a definition
+paper (375 of 576 now have one); 5 of them have all three: four mouse dendritic-cell subsets (PMID 18082389) and
+iron-recycling macrophage (three papers). 18 cells with all three still have no paper: neutrophil, granulocyte,
+dendritic cell, B cell (CD19-positive), alpha-beta T cell, CD4-positive alpha-beta T cell, mature T cell, mature
+NK T cell, alveolar and bone-marrow macrophages, mature eosinophil, three thymocyte stages and four others. Their
+definitions cite only textbooks (ISBN), GO curators or web pages, so their lineage and markers carry no paper.
+Rule 4: no source cites a paper for a lineage statement such as "neutrophil is a granulocyte". CellMarker 2.0's
+paper is CC BY 4.0 but the site states no licence for the data ("freely available"), and markers alone would move
+no cell while lineage has no paper, so it was not imported. A parent's or child's definition paper would cover 14
+of the 18 (parent 5, child 10); that is Dan's call (TODO.md, Blocked on Dan). CL comments cite 17 more PMIDs
+(mostly the dendritic-cell ontology paper, PMID 19243617); none would move a cell, so they are left out.
+
+## 2026-12-12 (G1.10b: Kimball bulk run)
+
+Haiku 5.5 made **8,621 atomic claims** from 124 pages of Kimball's *Biology* (units 1, 2, 5, 8, 11,
+16, 17, 18 and 19; CC BY 3.0) for $1.39: `data/textbook/kimball/claims/`. Only 908 (11 percent) are `now`
+effects that fit the Lean core as they stand; 77 percent are `missing_construct`.
+Per-unit check against Opus on 30 claims each: Haiku states 256 of 270 reference claims and 262 of its 265
+claims on those sentences are true to the text (3 untrue: a moved "largely", a swapped direction, a dropped
+"estimated"); every unit is at 27 or more of 30, so none was stopped. Checks cost $4.05, total $5.44.
+The cached text was gone and was refetched; 15 pages had changed by a few words. 7.6, 15.11 and 20.5 are
+not in yet (the extractor fetches whole units).
+
+## 2026-12-12 (G1.12: choosing claims with the judge in the loop)
+
+- **G1 is 0.3 percent: 1 of 301 AQA knowledge rows is said whole** by its compiled claims read back in English, after
+  a retriever (BM25 over read-backs and textbook sentences, top 20) and a Haiku selector chose each row's claims and
+  the ordinary judge ruled on them. In part 54 to 97, none 58 to 50, no claim 189 to 153. The whole row is "copying
+  of DNA happens during interphase". Cost $0.35 for all 301 rows.
+- **The library limits G1, not the mapper.** For 175 rows the selector found nothing in 20 candidates; the selector
+  is looser than the judge (28 of its 126 choices judged "no"). Writing claims per row (G1.4) moves G1, not retrieval.
+  `docs/g1-judge.md`, "Choosing claims with the judge in the loop".
+
+## 2026-12-12 (G2.5: GO-CAM importer)
+
+- **11,023 statements from 1,165 human GO-CAM models, every one citing a paper** (`BioLean/Lib/Immune/GOCAM*.lean`,
+  3,178 papers, three modules; built in 38 s). A model is used when it is in production, human, and names a G2 cell,
+  process or gene product. Each asserted edge is lifted to a class-level claim the way GO's own export reads it (an
+  activity is named by its enabler); each edge's ECO class and reference are kept as evidence.
+- **The I5 pilot** (T cell receptor signalling, `gomodel:685de18700002961`): 63 edges, 52 compiled with a paper, 1 with
+  only a GO_REF, 10 part_of edges used as context; 40 statements.
+- **Dropped for no paper: 8,382 of 33,542 edges**, most from the Reactome-derived models: all 280 human ones cite only
+  Reactome ids (as PR 25 found). Curated models cite papers well: 20,067 of 21,563 of their statements keep one.
+  5,053 edges are left out by relation, mainly process part_of process (1,472), which does not lift to a class claim.
+- **G2.17: GO-CAM adds no cell to the share.** Activities that occur in a G2 cell give 132 functions on 22 cells, but
+  they are cells that already had one, except resting double-positive thymocyte (no marker). None of the 173 cells
+  with a definition paper and a marker but no function gains one. **Cells share stays 64 of 576.**
+## 2026-12-12 (G2.8: Reactome's immune reactions in Lean)
+
+All 1,917 reactions of the G2 list are stated from Reactome's BioPAX file (release 98) and `ReactionPMIDS.txt`, with
+the flags BioPAX drops pinned from the content service: 55,539 statements in 12 modules of at most 5,000 (C1's
+layout; full build 87 s, about 3.5 GB per module). **Reactions share: 1,894 of 1,917 (98.8 percent)** stated with a
+paper; 1,788 (93.3 percent) with the reaction's own human papers, the rest from the mouse, rat or other reaction
+Reactome inferred them from; 505 (26.3 percent) stated in full. Losses: residue position 989 reactions, fragment
+range 510, entity without an outside id 387, polymer unit 136, "required" 4. The probe's 100 rebuilt from BioPAX
+agree on participants, stoichiometry, catalysis and papers for all 100; BioPAX writes Reactome polymers as bare
+entities without their unit, which the probe did not list. `docs/g2-reactome-import.md`.
 
 ## 2026-12-12 (G3.11: DisMech's own quotes for Parkinson's links)
 

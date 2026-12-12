@@ -1,0 +1,3283 @@
+{
+ "summary": {
+  "reference_claims": 30,
+  "stated_by_candidate": 29,
+  "candidate_claims": 41,
+  "candidate_faithful": 41,
+  "one_to_one_pairs": 20,
+  "same_kind": 15,
+  "same_bin": 19,
+  "sentences": 23,
+  "candidate_not_claim_records": 0,
+  "judge_cost_usd": 0.4023
+ },
+ "sentences": [
+  {
+   "page": "18.6",
+   "sentence": 1,
+   "source": "If two individuals mate that are heterozygous (e.g., Bb) for a trait, we find that 25% of their offspring are homozygous for the dominant allele (BB); 50% are heterozygous like their parents (Bb); 25% are homozygous for the recessive allele (bb) and thus, unlike their parents, express the recessive phenotype.",
+   "reference": [
+    {
+     "id": "kimball-18.6-s1-1",
+     "page": "18.6",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 1,
+     "heading": "",
+     "source": "If two individuals mate that are heterozygous (e.g., Bb) for a trait, we find that 25% of their offspring are homozygous for the dominant allele (BB); 50% are heterozygous like their parents (Bb); 25% are homozygous for the recessive allele (bb) and thus, unlike their parents, express the recessive phenotype.",
+     "claim": "A cross between two heterozygous (Bb) individuals produces 25% BB offspring, 50% Bb offspring and 25% bb offspring.",
+     "kind": "quantitative",
+     "bin": "missing_construct",
+     "missing_construct": "ratio",
+     "entities": [
+      {
+       "text": "heterozygote",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "offspring",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "genotype",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "produces in ratio",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1",
+     "cost_usd": 0.29498170000000007
+    },
+    {
+     "id": "kimball-18.6-s1-2",
+     "page": "18.6",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 1,
+     "heading": "",
+     "source": "If two individuals mate that are heterozygous (e.g., Bb) for a trait, we find that 25% of their offspring are homozygous for the dominant allele (BB); 50% are heterozygous like their parents (Bb); 25% are homozygous for the recessive allele (bb) and thus, unlike their parents, express the recessive phenotype.",
+     "claim": "Offspring homozygous for the recessive allele (bb) express the recessive phenotype.",
+     "kind": "effect",
+     "bin": "missing_construct",
+     "missing_construct": "genotype-phenotype mapping",
+     "entities": [
+      {
+       "text": "homozygous recessive genotype",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "recessive phenotype",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "expresses",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "candidate": [
+    {
+     "id": "kimball-18.6-s1-1",
+     "page": "18.6",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 1,
+     "heading": "",
+     "source": "If two individuals mate that are heterozygous (e.g., Bb) for a trait, we find that 25% of their offspring are homozygous for the dominant allele (BB); 50% are heterozygous like their parents (Bb); 25% are homozygous for the recessive allele (bb) and thus, unlike their parents, express the recessive phenotype.",
+     "claim": "Offspring of Bb x Bb parents: 25% are BB",
+     "kind": "quantitative",
+     "bin": "missing_construct",
+     "missing_construct": "ratio",
+     "entities": [
+      {
+       "text": "Bb parent",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "BB offspring",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "yields",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1",
+     "cost_usd": 0.023432279999999996
+    },
+    {
+     "id": "kimball-18.6-s1-2",
+     "page": "18.6",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 1,
+     "heading": "",
+     "source": "If two individuals mate that are heterozygous (e.g., Bb) for a trait, we find that 25% of their offspring are homozygous for the dominant allele (BB); 50% are heterozygous like their parents (Bb); 25% are homozygous for the recessive allele (bb) and thus, unlike their parents, express the recessive phenotype.",
+     "claim": "Offspring of Bb x Bb parents: 50% are Bb",
+     "kind": "quantitative",
+     "bin": "missing_construct",
+     "missing_construct": "ratio",
+     "entities": [
+      {
+       "text": "Bb parent",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "Bb offspring",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "yields",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-18.6-s1-3",
+     "page": "18.6",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 1,
+     "heading": "",
+     "source": "If two individuals mate that are heterozygous (e.g., Bb) for a trait, we find that 25% of their offspring are homozygous for the dominant allele (BB); 50% are heterozygous like their parents (Bb); 25% are homozygous for the recessive allele (bb) and thus, unlike their parents, express the recessive phenotype.",
+     "claim": "Offspring of Bb x Bb parents: 25% are bb",
+     "kind": "quantitative",
+     "bin": "missing_construct",
+     "missing_construct": "ratio",
+     "entities": [
+      {
+       "text": "Bb parent",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "bb offspring",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "yields",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-18.6-s1-4",
+     "page": "18.6",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 1,
+     "heading": "",
+     "source": "If two individuals mate that are heterozygous (e.g., Bb) for a trait, we find that 25% of their offspring are homozygous for the dominant allele (BB); 50% are heterozygous like their parents (Bb); 25% are homozygous for the recessive allele (bb) and thus, unlike their parents, express the recessive phenotype.",
+     "claim": "bb offspring express the recessive phenotype, unlike their heterozygous parents",
+     "kind": "effect",
+     "bin": "missing_construct",
+     "missing_construct": "signed effect",
+     "entities": [
+      {
+       "text": "bb offspring",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "recessive phenotype",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "Bb parent",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "expresses",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "judge": {
+    "reference": [
+     {
+      "id": "kimball-18.6-s1-1",
+      "stated_by": [
+       "kimball-18.6-s1-1",
+       "kimball-18.6-s1-2",
+       "kimball-18.6-s1-3"
+      ]
+     },
+     {
+      "id": "kimball-18.6-s1-2",
+      "stated_by": [
+       "kimball-18.6-s1-4"
+      ]
+     }
+    ],
+    "candidate": [
+     {
+      "id": "kimball-18.6-s1-1",
+      "faithful": true,
+      "reason": "The sentence says 25% are BB."
+     },
+     {
+      "id": "kimball-18.6-s1-2",
+      "faithful": true,
+      "reason": "The sentence says 50% are Bb."
+     },
+     {
+      "id": "kimball-18.6-s1-3",
+      "faithful": true,
+      "reason": "The sentence says 25% are bb."
+     },
+     {
+      "id": "kimball-18.6-s1-4",
+      "faithful": true,
+      "reason": "The sentence says bb offspring, unlike their parents, express the recessive phenotype."
+     }
+    ]
+   },
+   "judge_model": "claude-haiku-5-5,claude-opus-5-5",
+   "cost_usd": 0.017859500000000004
+  },
+  {
+   "page": "18.6",
+   "sentence": 3,
+   "source": "It occurs because meiosis separates the two alleles of each heterozygous parent so that 50% of the gametes will carry one allele and 50% the other and when the gametes are brought together at random, each B (or b)-carrying egg will have a 1 in 2 probability of being fertilized by a sperm carrying B (or b).",
+   "reference": [
+    {
+     "id": "kimball-18.6-s3-1",
+     "page": "18.6",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 3,
+     "heading": "",
+     "source": "It occurs because meiosis separates the two alleles of each heterozygous parent so that 50% of the gametes will carry one allele and 50% the other and when the gametes are brought together at random, each B (or b)-carrying egg will have a 1 in 2 probability of being fertilized by a sperm carrying B (or b).",
+     "claim": "Meiosis separates the two alleles of a heterozygous parent so that 50% of gametes carry one allele and 50% carry the other.",
+     "kind": "process_description",
+     "bin": "missing_construct",
+     "missing_construct": "ratio",
+     "entities": [
+      {
+       "text": "meiosis",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "allele",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "gamete",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "heterozygote",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "separates",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-18.6-s3-2",
+     "page": "18.6",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 3,
+     "heading": "",
+     "source": "It occurs because meiosis separates the two alleles of each heterozygous parent so that 50% of the gametes will carry one allele and 50% the other and when the gametes are brought together at random, each B (or b)-carrying egg will have a 1 in 2 probability of being fertilized by a sperm carrying B (or b).",
+     "claim": "When gametes unite at random, each egg has a 1 in 2 probability of being fertilized by a sperm carrying a given allele from a heterozygous parent.",
+     "kind": "quantitative",
+     "bin": "missing_construct",
+     "missing_construct": "probability",
+     "entities": [
+      {
+       "text": "egg",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "sperm",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "allele",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "fertilization",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "has probability",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "candidate": [
+    {
+     "id": "kimball-18.6-s3-1",
+     "page": "18.6",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 3,
+     "heading": "",
+     "source": "It occurs because meiosis separates the two alleles of each heterozygous parent so that 50% of the gametes will carry one allele and 50% the other and when the gametes are brought together at random, each B (or b)-carrying egg will have a 1 in 2 probability of being fertilized by a sperm carrying B (or b).",
+     "claim": "Meiosis separates the two alleles of each heterozygous parent into different gametes",
+     "kind": "process_description",
+     "bin": "missing_construct",
+     "missing_construct": "process_step",
+     "entities": [
+      {
+       "text": "meiosis",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "heterozygous parent",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "allele",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "gamete",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "segregates into",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-18.6-s3-2",
+     "page": "18.6",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 3,
+     "heading": "",
+     "source": "It occurs because meiosis separates the two alleles of each heterozygous parent so that 50% of the gametes will carry one allele and 50% the other and when the gametes are brought together at random, each B (or b)-carrying egg will have a 1 in 2 probability of being fertilized by a sperm carrying B (or b).",
+     "claim": "50% of gametes carry one allele and 50% carry the other",
+     "kind": "quantitative",
+     "bin": "missing_construct",
+     "missing_construct": "ratio",
+     "entities": [
+      {
+       "text": "gamete",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "allele",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "distribution",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-18.6-s3-3",
+     "page": "18.6",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 3,
+     "heading": "",
+     "source": "It occurs because meiosis separates the two alleles of each heterozygous parent so that 50% of the gametes will carry one allele and 50% the other and when the gametes are brought together at random, each B (or b)-carrying egg will have a 1 in 2 probability of being fertilized by a sperm carrying B (or b).",
+     "claim": "Gametes unite at random at fertilization",
+     "kind": "process_description",
+     "bin": "missing_construct",
+     "missing_construct": "process_step",
+     "entities": [
+      {
+       "text": "gamete",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "fertilization",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "combine",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-18.6-s3-4",
+     "page": "18.6",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 3,
+     "heading": "",
+     "source": "It occurs because meiosis separates the two alleles of each heterozygous parent so that 50% of the gametes will carry one allele and 50% the other and when the gametes are brought together at random, each B (or b)-carrying egg will have a 1 in 2 probability of being fertilized by a sperm carrying B (or b).",
+     "claim": "A B-carrying egg has a 1/2 probability of being fertilized by a sperm carrying B (or b)",
+     "kind": "quantitative",
+     "bin": "missing_construct",
+     "missing_construct": "ratio",
+     "entities": [
+      {
+       "text": "egg",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "sperm",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "allele B",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "allele b",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "fertilized by",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "judge": {
+    "reference": [
+     {
+      "id": "kimball-18.6-s3-1",
+      "stated_by": [
+       "kimball-18.6-s3-1",
+       "kimball-18.6-s3-2"
+      ]
+     },
+     {
+      "id": "kimball-18.6-s3-2",
+      "stated_by": [
+       "kimball-18.6-s3-3",
+       "kimball-18.6-s3-4"
+      ]
+     }
+    ],
+    "candidate": [
+     {
+      "id": "kimball-18.6-s3-1",
+      "faithful": true,
+      "reason": "The sentence says meiosis separates the two alleles of each heterozygous parent. That the alleles go to different gametes follows directly from the 50/50 split."
+     },
+     {
+      "id": "kimball-18.6-s3-2",
+      "faithful": true,
+      "reason": "The sentence states this directly."
+     },
+     {
+      "id": "kimball-18.6-s3-3",
+      "faithful": true,
+      "reason": "The sentence says gametes are brought together at random."
+     },
+     {
+      "id": "kimball-18.6-s3-4",
+      "faithful": true,
+      "reason": "This repeats the sentence's 1-in-2 fertilization probability."
+     }
+    ]
+   },
+   "judge_model": "claude-haiku-5-5,claude-opus-5-5",
+   "cost_usd": 0.0229731
+  },
+  {
+   "page": "18.6",
+   "sentence": 4,
+   "source": "(Left table) However, the frequency of two alleles in an entire population of organisms is unlikely to be exactly the same.",
+   "reference": [
+    {
+     "id": "kimball-18.6-s4-1",
+     "page": "18.6",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 4,
+     "heading": "",
+     "source": "(Left table) However, the frequency of two alleles in an entire population of organisms is unlikely to be exactly the same.",
+     "claim": "The frequencies of two alleles in an entire population are unlikely to be exactly equal.",
+     "kind": "quantitative",
+     "bin": "missing_construct",
+     "missing_construct": "comparison of frequencies",
+     "entities": [
+      {
+       "text": "allele frequency",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "population",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "unequal",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "candidate": [
+    {
+     "id": "kimball-18.6-s4-1",
+     "page": "18.6",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 4,
+     "heading": "",
+     "source": "(Left table) However, the frequency of two alleles in an entire population of organisms is unlikely to be exactly the same.",
+     "claim": "The frequencies of two alleles in an entire population are unlikely to be exactly the same",
+     "kind": "other",
+     "bin": "missing_construct",
+     "missing_construct": "expectation",
+     "entities": [
+      {
+       "text": "allele",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "population",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "frequency comparison",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "judge": {
+    "reference": [
+     {
+      "id": "kimball-18.6-s4-1",
+      "stated_by": [
+       "kimball-18.6-s4-1"
+      ]
+     }
+    ],
+    "candidate": [
+     {
+      "id": "kimball-18.6-s4-1",
+      "faithful": true,
+      "reason": "This says the same thing as the sentence."
+     }
+    ]
+   },
+   "judge_model": "claude-haiku-5-5,claude-opus-5-5",
+   "cost_usd": 0.0127825
+  },
+  {
+   "page": "18.6",
+   "sentence": 5,
+   "source": "Let us take as a hypothetical case, a population of hamsters in which 80% of all the gametes in the population carry a dominant allele for black coat (B) and 20% carry the recessive allele for gray coat (b).",
+   "reference": [
+    {
+     "id": "kimball-18.6-s5-1",
+     "page": "18.6",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 5,
+     "heading": "",
+     "source": "Let us take as a hypothetical case, a population of hamsters in which 80% of all the gametes in the population carry a dominant allele for black coat (B) and 20% carry the recessive allele for gray coat (b).",
+     "claim": "In the hypothetical hamster population, 80% of gametes carry the dominant black-coat allele B and 20% carry the recessive gray-coat allele b.",
+     "kind": "quantitative",
+     "bin": "missing_construct",
+     "missing_construct": "frequency",
+     "entities": [
+      {
+       "text": "hamster",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "gamete",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "black coat allele",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "gray coat allele",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "has frequency",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "candidate": [
+    {
+     "id": "kimball-18.6-s5-1",
+     "page": "18.6",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 5,
+     "heading": "",
+     "source": "Let us take as a hypothetical case, a population of hamsters in which 80% of all the gametes in the population carry a dominant allele for black coat (B) and 20% carry the recessive allele for gray coat (b).",
+     "claim": "In the hypothetical hamster population, 80% of gametes carry allele B for black coat",
+     "kind": "quantitative",
+     "bin": "missing_construct",
+     "missing_construct": "ratio",
+     "entities": [
+      {
+       "text": "hamster",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "gamete",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "allele B",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "proportion of",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-18.6-s5-2",
+     "page": "18.6",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 5,
+     "heading": "",
+     "source": "Let us take as a hypothetical case, a population of hamsters in which 80% of all the gametes in the population carry a dominant allele for black coat (B) and 20% carry the recessive allele for gray coat (b).",
+     "claim": "In the hypothetical hamster population, 20% of gametes carry allele b for gray coat",
+     "kind": "quantitative",
+     "bin": "missing_construct",
+     "missing_construct": "ratio",
+     "entities": [
+      {
+       "text": "hamster",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "gamete",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "allele b",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "proportion of",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "judge": {
+    "reference": [
+     {
+      "id": "kimball-18.6-s5-1",
+      "stated_by": [
+       "kimball-18.6-s5-1",
+       "kimball-18.6-s5-2"
+      ]
+     }
+    ],
+    "candidate": [
+     {
+      "id": "kimball-18.6-s5-1",
+      "faithful": true,
+      "reason": "The sentence says 80% of gametes carry B, the allele for black coat."
+     },
+     {
+      "id": "kimball-18.6-s5-2",
+      "faithful": true,
+      "reason": "The sentence says 20% of gametes carry b, the allele for gray coat."
+     }
+    ]
+   },
+   "judge_model": "claude-haiku-5-5,claude-opus-5-5",
+   "cost_usd": 0.0180387
+  },
+  {
+   "page": "18.6",
+   "sentence": 6,
+   "source": "Random union of these gametes (right table) will produce a generation: 64% homozygous for BB (0.8 x 0.8 = 0.64); 32% Bb heterozygotes (0.8 x 0.2 x 2 = 0.32); 4% homozygous (bb) for gray coat (0.2 x 0.2 = 0.04) So 96% of this generation will have black coats; only 4% gray coats.",
+   "reference": [
+    {
+     "id": "kimball-18.6-s6-1",
+     "page": "18.6",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 6,
+     "heading": "",
+     "source": "Random union of these gametes (right table) will produce a generation: 64% homozygous for BB (0.8 x 0.8 = 0.64); 32% Bb heterozygotes (0.8 x 0.2 x 2 = 0.32); 4% homozygous (bb) for gray coat (0.2 x 0.2 = 0.04) So 96% of this generation will have black coats; only 4% gray coats.",
+     "claim": "Random union of gametes with B frequency 0.8 and b frequency 0.2 produces 64% BB, 32% Bb and 4% bb offspring.",
+     "kind": "quantitative",
+     "bin": "missing_construct",
+     "missing_construct": "ratio",
+     "entities": [
+      {
+       "text": "gamete",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "genotype frequency",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "hamster",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "produces in ratio",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-18.6-s6-2",
+     "page": "18.6",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 6,
+     "heading": "",
+     "source": "Random union of these gametes (right table) will produce a generation: 64% homozygous for BB (0.8 x 0.8 = 0.64); 32% Bb heterozygotes (0.8 x 0.2 x 2 = 0.32); 4% homozygous (bb) for gray coat (0.2 x 0.2 = 0.04) So 96% of this generation will have black coats; only 4% gray coats.",
+     "claim": "In that hamster generation, 96% have black coats and 4% have gray coats.",
+     "kind": "quantitative",
+     "bin": "missing_construct",
+     "missing_construct": "frequency",
+     "entities": [
+      {
+       "text": "hamster",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "black coat",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "gray coat",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "has frequency",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "candidate": [
+    {
+     "id": "kimball-18.6-s6-1",
+     "page": "18.6",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 6,
+     "heading": "",
+     "source": "Random union of these gametes (right table) will produce a generation: 64% homozygous for BB (0.8 x 0.8 = 0.64); 32% Bb heterozygotes (0.8 x 0.2 x 2 = 0.32); 4% homozygous (bb) for gray coat (0.2 x 0.2 = 0.04) So 96% of this generation will have black coats; only 4% gray coats.",
+     "claim": "Random union of gametes produces 64% BB hamsters",
+     "kind": "quantitative",
+     "bin": "missing_construct",
+     "missing_construct": "ratio",
+     "entities": [
+      {
+       "text": "BB hamster",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "gamete",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "yields",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-18.6-s6-2",
+     "page": "18.6",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 6,
+     "heading": "",
+     "source": "Random union of these gametes (right table) will produce a generation: 64% homozygous for BB (0.8 x 0.8 = 0.64); 32% Bb heterozygotes (0.8 x 0.2 x 2 = 0.32); 4% homozygous (bb) for gray coat (0.2 x 0.2 = 0.04) So 96% of this generation will have black coats; only 4% gray coats.",
+     "claim": "Random union of gametes produces 32% Bb hamsters",
+     "kind": "quantitative",
+     "bin": "missing_construct",
+     "missing_construct": "ratio",
+     "entities": [
+      {
+       "text": "Bb hamster",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "gamete",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "yields",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-18.6-s6-3",
+     "page": "18.6",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 6,
+     "heading": "",
+     "source": "Random union of these gametes (right table) will produce a generation: 64% homozygous for BB (0.8 x 0.8 = 0.64); 32% Bb heterozygotes (0.8 x 0.2 x 2 = 0.32); 4% homozygous (bb) for gray coat (0.2 x 0.2 = 0.04) So 96% of this generation will have black coats; only 4% gray coats.",
+     "claim": "Random union of gametes produces 4% bb hamsters",
+     "kind": "quantitative",
+     "bin": "missing_construct",
+     "missing_construct": "ratio",
+     "entities": [
+      {
+       "text": "bb hamster",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "gamete",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "yields",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-18.6-s6-4",
+     "page": "18.6",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 6,
+     "heading": "",
+     "source": "Random union of these gametes (right table) will produce a generation: 64% homozygous for BB (0.8 x 0.8 = 0.64); 32% Bb heterozygotes (0.8 x 0.2 x 2 = 0.32); 4% homozygous (bb) for gray coat (0.2 x 0.2 = 0.04) So 96% of this generation will have black coats; only 4% gray coats.",
+     "claim": "96% of the generation has black coats",
+     "kind": "quantitative",
+     "bin": "missing_construct",
+     "missing_construct": "ratio",
+     "entities": [
+      {
+       "text": "hamster",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "black coat",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "proportion of",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "judge": {
+    "reference": [
+     {
+      "id": "kimball-18.6-s6-1",
+      "stated_by": [
+       "kimball-18.6-s6-1",
+       "kimball-18.6-s6-2",
+       "kimball-18.6-s6-3"
+      ]
+     },
+     {
+      "id": "kimball-18.6-s6-2",
+      "stated_by": [
+       "kimball-18.6-s6-4",
+       "kimball-18.6-s6-3"
+      ]
+     }
+    ],
+    "candidate": [
+     {
+      "id": "kimball-18.6-s6-1",
+      "faithful": true,
+      "reason": "The sentence says random union of these gametes gives 64% BB."
+     },
+     {
+      "id": "kimball-18.6-s6-2",
+      "faithful": true,
+      "reason": "The sentence says random union of these gametes gives 32% Bb heterozygotes."
+     },
+     {
+      "id": "kimball-18.6-s6-3",
+      "faithful": true,
+      "reason": "The sentence says random union of these gametes gives 4% bb homozygotes."
+     },
+     {
+      "id": "kimball-18.6-s6-4",
+      "faithful": true,
+      "reason": "The sentence says 96% of this generation will have black coats."
+     }
+    ]
+   },
+   "judge_model": "claude-haiku-5-5,claude-opus-5-5",
+   "cost_usd": 0.027581500000000002
+  },
+  {
+   "page": "18.6",
+   "sentence": 8,
+   "source": "No.",
+   "reference": [
+    {
+     "id": "kimball-18.6-s8-1",
+     "page": "18.6",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 8,
+     "heading": "",
+     "source": "No.",
+     "claim": "Gray-coated hamsters will not eventually disappear from the population.",
+     "kind": "other",
+     "bin": "missing_construct",
+     "missing_construct": "persistence over generations",
+     "entities": [
+      {
+       "text": "hamster",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "gray coat",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "persists",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "candidate": [
+    {
+     "id": "kimball-18.6-s8-1",
+     "page": "18.6",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 8,
+     "heading": "",
+     "source": "No.",
+     "claim": "Gray-coated hamsters do not eventually disappear from the population",
+     "kind": "other",
+     "bin": "missing_construct",
+     "missing_construct": "persistence",
+     "entities": [
+      {
+       "text": "gray-coated hamster",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "population",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "persists",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "judge": {
+    "reference": [
+     {
+      "id": "kimball-18.6-s8-1",
+      "stated_by": [
+       "kimball-18.6-s8-1"
+      ]
+     }
+    ],
+    "candidate": [
+     {
+      "id": "kimball-18.6-s8-1",
+      "faithful": true,
+      "reason": "The sentence 'No.' answers the earlier question about whether gray-coated hamsters will eventually disappear, so it states that they do not."
+     }
+    ]
+   },
+   "judge_model": "claude-haiku-5-5,claude-opus-5-5",
+   "cost_usd": 0.0132462
+  },
+  {
+   "page": "18.6",
+   "sentence": 10,
+   "source": "All the gametes formed by BB hamsters will contain allele B as will one-half the gametes formed by heterozygous (Bb) hamsters.",
+   "reference": [
+    {
+     "id": "kimball-18.6-s10-1",
+     "page": "18.6",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 10,
+     "heading": "",
+     "source": "All the gametes formed by BB hamsters will contain allele B as will one-half the gametes formed by heterozygous (Bb) hamsters.",
+     "claim": "All gametes formed by BB hamsters contain allele B.",
+     "kind": "structural",
+     "bin": "missing_construct",
+     "missing_construct": "has_part",
+     "entities": [
+      {
+       "text": "gamete",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "homozygous dominant",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "B allele",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "contains",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-18.6-s10-2",
+     "page": "18.6",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 10,
+     "heading": "",
+     "source": "All the gametes formed by BB hamsters will contain allele B as will one-half the gametes formed by heterozygous (Bb) hamsters.",
+     "claim": "One-half of the gametes formed by heterozygous (Bb) hamsters contain allele B.",
+     "kind": "quantitative",
+     "bin": "missing_construct",
+     "missing_construct": "ratio",
+     "entities": [
+      {
+       "text": "gamete",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "heterozygote",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "B allele",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "contains",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "candidate": [
+    {
+     "id": "kimball-18.6-s10-1",
+     "page": "18.6",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 10,
+     "heading": "",
+     "source": "All the gametes formed by BB hamsters will contain allele B as will one-half the gametes formed by heterozygous (Bb) hamsters.",
+     "claim": "All gametes formed by BB hamsters contain allele B",
+     "kind": "quantitative",
+     "bin": "missing_construct",
+     "missing_construct": "ratio",
+     "entities": [
+      {
+       "text": "BB hamster",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "gamete",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "allele B",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "contain",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-18.6-s10-2",
+     "page": "18.6",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 10,
+     "heading": "",
+     "source": "All the gametes formed by BB hamsters will contain allele B as will one-half the gametes formed by heterozygous (Bb) hamsters.",
+     "claim": "One-half of gametes formed by Bb hamsters contain allele B",
+     "kind": "quantitative",
+     "bin": "missing_construct",
+     "missing_construct": "ratio",
+     "entities": [
+      {
+       "text": "Bb hamster",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "gamete",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "allele B",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "contain",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "judge": {
+    "reference": [
+     {
+      "id": "kimball-18.6-s10-1",
+      "stated_by": [
+       "kimball-18.6-s10-1"
+      ]
+     },
+     {
+      "id": "kimball-18.6-s10-2",
+      "stated_by": [
+       "kimball-18.6-s10-2"
+      ]
+     }
+    ],
+    "candidate": [
+     {
+      "id": "kimball-18.6-s10-1",
+      "faithful": true,
+      "reason": "Stated directly."
+     },
+     {
+      "id": "kimball-18.6-s10-2",
+      "faithful": true,
+      "reason": "Stated directly; Bb is heterozygous."
+     }
+    ]
+   },
+   "judge_model": "claude-haiku-5-5,claude-opus-5-5",
+   "cost_usd": 0.0140409
+  },
+  {
+   "page": "18.6",
+   "sentence": 11,
+   "source": "So, 80% (0.64 + .5*0.32) of the pool of gametes formed by this generation with contain B.",
+   "reference": [
+    {
+     "id": "kimball-18.6-s11-1",
+     "page": "18.6",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 11,
+     "heading": "",
+     "source": "So, 80% (0.64 + .5*0.32) of the pool of gametes formed by this generation with contain B.",
+     "claim": "80% (0.64 + 0.5 x 0.32) of the gametes formed by that generation contain B.",
+     "kind": "quantitative",
+     "bin": "missing_construct",
+     "missing_construct": "frequency",
+     "entities": [
+      {
+       "text": "gamete",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "B allele",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "has frequency",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "candidate": [
+    {
+     "id": "kimball-18.6-s11-1",
+     "page": "18.6",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 11,
+     "heading": "",
+     "source": "So, 80% (0.64 + .5*0.32) of the pool of gametes formed by this generation with contain B.",
+     "claim": "80% of the gametes formed by the generation contain allele B",
+     "kind": "quantitative",
+     "bin": "missing_construct",
+     "missing_construct": "ratio",
+     "entities": [
+      {
+       "text": "gamete",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "allele B",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "contain",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "judge": {
+    "reference": [
+     {
+      "id": "kimball-18.6-s11-1",
+      "stated_by": [
+       "kimball-18.6-s11-1"
+      ]
+     }
+    ],
+    "candidate": [
+     {
+      "id": "kimball-18.6-s11-1",
+      "faithful": true,
+      "reason": "The sentence says 80% of the gamete pool from this generation contains B. The claim omits the arithmetic breakdown but adds nothing."
+     }
+    ]
+   },
+   "judge_model": "claude-haiku-5-5,claude-opus-5-5",
+   "cost_usd": 0.017589
+  },
+  {
+   "page": "18.6",
+   "sentence": 12,
+   "source": "All the gametes of the gray (bb) hamsters (4%) will contain b but one-half of the gametes of the heterozygous hamsters will as well.",
+   "reference": [
+    {
+     "id": "kimball-18.6-s12-1",
+     "page": "18.6",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 12,
+     "heading": "",
+     "source": "All the gametes of the gray (bb) hamsters (4%) will contain b but one-half of the gametes of the heterozygous hamsters will as well.",
+     "claim": "All gametes of gray (bb) hamsters contain allele b.",
+     "kind": "structural",
+     "bin": "missing_construct",
+     "missing_construct": "has_part",
+     "entities": [
+      {
+       "text": "gamete",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "homozygous recessive",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "b allele",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "contains",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-18.6-s12-2",
+     "page": "18.6",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 12,
+     "heading": "",
+     "source": "All the gametes of the gray (bb) hamsters (4%) will contain b but one-half of the gametes of the heterozygous hamsters will as well.",
+     "claim": "One-half of the gametes of heterozygous hamsters contain allele b.",
+     "kind": "quantitative",
+     "bin": "missing_construct",
+     "missing_construct": "ratio",
+     "entities": [
+      {
+       "text": "gamete",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "heterozygote",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "b allele",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "contains",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "candidate": [
+    {
+     "id": "kimball-18.6-s12-1",
+     "page": "18.6",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 12,
+     "heading": "",
+     "source": "All the gametes of the gray (bb) hamsters (4%) will contain b but one-half of the gametes of the heterozygous hamsters will as well.",
+     "claim": "All gametes of bb hamsters (4% of the generation) contain allele b",
+     "kind": "quantitative",
+     "bin": "missing_construct",
+     "missing_construct": "ratio",
+     "entities": [
+      {
+       "text": "bb hamster",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "gamete",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "allele b",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "contain",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-18.6-s12-2",
+     "page": "18.6",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 12,
+     "heading": "",
+     "source": "All the gametes of the gray (bb) hamsters (4%) will contain b but one-half of the gametes of the heterozygous hamsters will as well.",
+     "claim": "One-half of gametes of Bb hamsters contain allele b",
+     "kind": "quantitative",
+     "bin": "missing_construct",
+     "missing_construct": "ratio",
+     "entities": [
+      {
+       "text": "Bb hamster",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "gamete",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "allele b",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "contain",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "judge": {
+    "reference": [
+     {
+      "id": "kimball-18.6-s12-1",
+      "stated_by": [
+       "kimball-18.6-s12-1"
+      ]
+     },
+     {
+      "id": "kimball-18.6-s12-2",
+      "stated_by": [
+       "kimball-18.6-s12-2"
+      ]
+     }
+    ],
+    "candidate": [
+     {
+      "id": "kimball-18.6-s12-1",
+      "faithful": true,
+      "reason": "The sentence says all gametes of the gray (bb) hamsters, which are 4%, contain b."
+     },
+     {
+      "id": "kimball-18.6-s12-2",
+      "faithful": true,
+      "reason": "The heterozygous hamsters are Bb, and the sentence says half of their gametes contain b."
+     }
+    ]
+   },
+   "judge_model": "claude-haiku-5-5,claude-opus-5-5",
+   "cost_usd": 0.017024
+  },
+  {
+   "page": "18.6",
+   "sentence": 13,
+   "source": "So 20% (0.04 + .5*0.32) of the gametes will contain b.",
+   "reference": [
+    {
+     "id": "kimball-18.6-s13-1",
+     "page": "18.6",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 13,
+     "heading": "",
+     "source": "So 20% (0.04 + .5*0.32) of the gametes will contain b.",
+     "claim": "20% (0.04 + 0.5 x 0.32) of the gametes contain b.",
+     "kind": "quantitative",
+     "bin": "missing_construct",
+     "missing_construct": "frequency",
+     "entities": [
+      {
+       "text": "gamete",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "b allele",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "has frequency",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "candidate": [
+    {
+     "id": "kimball-18.6-s13-1",
+     "page": "18.6",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 13,
+     "heading": "",
+     "source": "So 20% (0.04 + .5*0.32) of the gametes will contain b.",
+     "claim": "20% of the gametes contain allele b",
+     "kind": "quantitative",
+     "bin": "missing_construct",
+     "missing_construct": "ratio",
+     "entities": [
+      {
+       "text": "gamete",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "allele b",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "contain",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "judge": {
+    "reference": [
+     {
+      "id": "kimball-18.6-s13-1",
+      "stated_by": [
+       "kimball-18.6-s13-1"
+      ]
+     }
+    ],
+    "candidate": [
+     {
+      "id": "kimball-18.6-s13-1",
+      "faithful": true,
+      "reason": "The sentence directly states that 20% of the gametes will contain b."
+     }
+    ]
+   },
+   "judge_model": "claude-haiku-5-5,claude-opus-5-5",
+   "cost_usd": 0.01973
+  },
+  {
+   "page": "18.6",
+   "sentence": 14,
+   "source": "So we have duplicated the initial situation exactly.",
+   "reference": [
+    {
+     "id": "kimball-18.6-s14-1",
+     "page": "18.6",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 14,
+     "heading": "",
+     "source": "So we have duplicated the initial situation exactly.",
+     "claim": "The gamete allele frequencies of the new generation duplicate the initial frequencies exactly.",
+     "kind": "quantitative",
+     "bin": "missing_construct",
+     "missing_construct": "equality across generations",
+     "entities": [
+      {
+       "text": "allele frequency",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "gamete",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "equals",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "candidate": [
+    {
+     "id": "kimball-18.6-s14-1",
+     "page": "18.6",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 14,
+     "heading": "",
+     "source": "So we have duplicated the initial situation exactly.",
+     "claim": "Allele proportions in the second generation's gametes duplicate the initial 80:20 situation",
+     "kind": "other",
+     "bin": "missing_construct",
+     "missing_construct": "equilibrium",
+     "entities": [
+      {
+       "text": "gamete",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "allele B",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "allele b",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "equals",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "judge": {
+    "reference": [
+     {
+      "id": "kimball-18.6-s14-1",
+      "stated_by": [
+       "kimball-18.6-s14-1"
+      ]
+     }
+    ],
+    "candidate": [
+     {
+      "id": "kimball-18.6-s14-1",
+      "faithful": true,
+      "reason": "The sentence says the initial situation is duplicated. The 80:20 ratio follows from the earlier sentence that 20% of gametes carry b, so it adds no new fact."
+     }
+    ]
+   },
+   "judge_model": "claude-haiku-5-5,claude-opus-5-5",
+   "cost_usd": 0.0206256
+  },
+  {
+   "page": "18.6",
+   "sentence": 15,
+   "source": "The proportion of allele b in the population has remained the same.",
+   "reference": [
+    {
+     "id": "kimball-18.6-s15-1",
+     "page": "18.6",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 15,
+     "heading": "",
+     "source": "The proportion of allele b in the population has remained the same.",
+     "claim": "The proportion of allele b in the population remains the same across generations.",
+     "kind": "quantitative",
+     "bin": "missing_construct",
+     "missing_construct": "constancy over time",
+     "entities": [
+      {
+       "text": "b allele",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "population",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "remains constant",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "candidate": [
+    {
+     "id": "kimball-18.6-s15-1",
+     "page": "18.6",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 15,
+     "heading": "",
+     "source": "The proportion of allele b in the population has remained the same.",
+     "claim": "The proportion of allele b in the population stays the same across generations",
+     "kind": "other",
+     "bin": "missing_construct",
+     "missing_construct": "equilibrium",
+     "entities": [
+      {
+       "text": "allele b",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "population",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "remains constant",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "judge": {
+    "reference": [
+     {
+      "id": "kimball-18.6-s15-1",
+      "stated_by": [
+       "kimball-18.6-s15-1"
+      ]
+     }
+    ],
+    "candidate": [
+     {
+      "id": "kimball-18.6-s15-1",
+      "faithful": true,
+      "reason": "The sentence says the proportion of allele b has remained the same. The earlier sentences show the gametes repeat the starting situation, so 'across generations' follows directly from the text."
+     }
+    ]
+   },
+   "judge_model": "claude-haiku-5-5,claude-opus-5-5",
+   "cost_usd": 0.0144547
+  },
+  {
+   "page": "18.6",
+   "sentence": 16,
+   "source": "The heterozygous hamsters ensure that each generation will contain 4% gray hamsters.",
+   "reference": [
+    {
+     "id": "kimball-18.6-s16-1",
+     "page": "18.6",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 16,
+     "heading": "",
+     "source": "The heterozygous hamsters ensure that each generation will contain 4% gray hamsters.",
+     "claim": "Heterozygous hamsters ensure that each generation contains 4% gray hamsters.",
+     "kind": "effect",
+     "bin": "missing_construct",
+     "missing_construct": "maintenance over generations",
+     "entities": [
+      {
+       "text": "heterozygote",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "gray coat",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "hamster",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "maintains",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "candidate": [
+    {
+     "id": "kimball-18.6-s16-1",
+     "page": "18.6",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 16,
+     "heading": "",
+     "source": "The heterozygous hamsters ensure that each generation will contain 4% gray hamsters.",
+     "claim": "Heterozygous hamsters maintain 4% gray hamsters in each generation",
+     "kind": "effect",
+     "bin": "with_context",
+     "missing_construct": null,
+     "entities": [
+      {
+       "text": "heterozygous hamster",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "gray hamster",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "maintains",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "judge": {
+    "reference": [
+     {
+      "id": "kimball-18.6-s16-1",
+      "stated_by": [
+       "kimball-18.6-s16-1"
+      ]
+     }
+    ],
+    "candidate": [
+     {
+      "id": "kimball-18.6-s16-1",
+      "faithful": true,
+      "reason": "Paraphrases the sentence: 'maintain 4% gray hamsters in each generation' means the same as 'ensure each generation contains 4% gray hamsters'."
+     }
+    ]
+   },
+   "judge_model": "claude-haiku-5-5,claude-opus-5-5",
+   "cost_usd": 0.0128448
+  },
+  {
+   "page": "18.6",
+   "sentence": 17,
+   "source": "Now let us look at an algebraic analysis of the same problem using the expansion of the binomial (p+q)2.",
+   "reference": [
+    {
+     "id": "kimball-18.6-s17-1",
+     "page": "18.6",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 17,
+     "heading": "",
+     "source": "Now let us look at an algebraic analysis of the same problem using the expansion of the binomial (p+q)2.",
+     "claim": "The allele problem can be analyzed algebraically using the binomial expansion (p+q)^2.",
+     "kind": "procedural",
+     "bin": "missing_construct",
+     "missing_construct": "method",
+     "entities": [
+      {
+       "text": "binomial expansion",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "allele frequency",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "analyzed by",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "candidate": [
+    {
+     "id": "kimball-18.6-s17-1",
+     "page": "18.6",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 17,
+     "heading": "",
+     "source": "Now let us look at an algebraic analysis of the same problem using the expansion of the binomial (p+q)2.",
+     "claim": "An algebraic analysis uses the binomial expansion (p+q)^2",
+     "kind": "procedural",
+     "bin": "missing_construct",
+     "missing_construct": "method",
+     "entities": [
+      {
+       "text": "binomial expansion",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "uses",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "judge": {
+    "reference": [
+     {
+      "id": "kimball-18.6-s17-1",
+      "stated_by": [
+       "kimball-18.6-s17-1"
+      ]
+     }
+    ],
+    "candidate": [
+     {
+      "id": "kimball-18.6-s17-1",
+      "faithful": true,
+      "reason": "The sentence introduces an algebraic analysis that uses the binomial expansion (p+q)^2. The claim leaves out 'of the same problem', but it keeps the same relation."
+     }
+    ]
+   },
+   "judge_model": "claude-haiku-5-5,claude-opus-5-5",
+   "cost_usd": 0.014657300000000002
+  },
+  {
+   "page": "18.6",
+   "sentence": 18,
+   "source": "The total number of genes in a population is its gene pool.",
+   "reference": [
+    {
+     "id": "kimball-18.6-s18-1",
+     "page": "18.6",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 18,
+     "heading": "",
+     "source": "The total number of genes in a population is its gene pool.",
+     "claim": "The gene pool of a population is the total number of genes in that population.",
+     "kind": "definitional",
+     "bin": "missing_construct",
+     "missing_construct": "is_a",
+     "entities": [
+      {
+       "text": "gene pool",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "gene",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "population",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "is defined as",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "candidate": [
+    {
+     "id": "kimball-18.6-s18-1",
+     "page": "18.6",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 18,
+     "heading": "",
+     "source": "The total number of genes in a population is its gene pool.",
+     "claim": "The gene pool is the total number of genes in a population",
+     "kind": "definitional",
+     "bin": "missing_construct",
+     "missing_construct": "is_a",
+     "entities": [
+      {
+       "text": "gene pool",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "population",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "gene",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "is_a",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "judge": {
+    "reference": [
+     {
+      "id": "kimball-18.6-s18-1",
+      "stated_by": [
+       "kimball-18.6-s18-1"
+      ]
+     }
+    ],
+    "candidate": [
+     {
+      "id": "kimball-18.6-s18-1",
+      "faithful": true,
+      "reason": "Restates the sentence's definition of gene pool."
+     }
+    ]
+   },
+   "judge_model": "claude-haiku-5-5,claude-opus-5-5",
+   "cost_usd": 0.0120936
+  },
+  {
+   "page": "18.6",
+   "sentence": 19,
+   "source": "Let \\(p\\) represent the frequency of one gene in the pool and \\(q\\) the frequency of its single allele.",
+   "reference": [
+    {
+     "id": "kimball-18.6-s19-1",
+     "page": "18.6",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 19,
+     "heading": "",
+     "source": "Let \\(p\\) represent the frequency of one gene in the pool and \\(q\\) the frequency of its single allele.",
+     "claim": "p represents the frequency of one gene in the gene pool and q the frequency of its single allele.",
+     "kind": "definitional",
+     "bin": "missing_construct",
+     "missing_construct": "variable definition",
+     "entities": [
+      {
+       "text": "allele frequency",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "gene pool",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "represents",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "candidate": [
+    {
+     "id": "kimball-18.6-s19-1",
+     "page": "18.6",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 19,
+     "heading": "",
+     "source": "Let \\(p\\) represent the frequency of one gene in the pool and \\(q\\) the frequency of its single allele.",
+     "claim": "p is the frequency of one gene in the gene pool",
+     "kind": "definitional",
+     "bin": "missing_construct",
+     "missing_construct": "is_a",
+     "entities": [
+      {
+       "text": "gene",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "represents",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-18.6-s19-2",
+     "page": "18.6",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 19,
+     "heading": "",
+     "source": "Let \\(p\\) represent the frequency of one gene in the pool and \\(q\\) the frequency of its single allele.",
+     "claim": "q is the frequency of its single allele",
+     "kind": "definitional",
+     "bin": "missing_construct",
+     "missing_construct": "is_a",
+     "entities": [
+      {
+       "text": "allele",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "represents",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "judge": {
+    "reference": [
+     {
+      "id": "kimball-18.6-s19-1",
+      "stated_by": [
+       "kimball-18.6-s19-1",
+       "kimball-18.6-s19-2"
+      ]
+     }
+    ],
+    "candidate": [
+     {
+      "id": "kimball-18.6-s19-1",
+      "faithful": true,
+      "reason": "The sentence defines p as the frequency of one gene in the pool."
+     },
+     {
+      "id": "kimball-18.6-s19-2",
+      "faithful": true,
+      "reason": "The sentence defines q as the frequency of that gene's single allele."
+     }
+    ]
+   },
+   "judge_model": "claude-haiku-5-5,claude-opus-5-5",
+   "cost_usd": 0.013801899999999999
+  },
+  {
+   "page": "18.6",
+   "sentence": 20,
+   "source": "So, \\(p + q = 1\\); In our example, p = 0.8, q = 0.2, and thus \\[(0.8 + 0.2)^2 = (0.8)^2 + 2(0.8)(0.2) + (0.2)^2 = 064 + 0.32 + 0.04\\] The algebraic method enables us to work backward as well as forward.",
+   "reference": [
+    {
+     "id": "kimball-18.6-s20-1",
+     "page": "18.6",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 20,
+     "heading": "",
+     "source": "So, \\(p + q = 1\\); In our example, p = 0.8, q = 0.2, and thus \\[(0.8 + 0.2)^2 = (0.8)^2 + 2(0.8)(0.2) + (0.2)^2 = 064 + 0.32 + 0.04\\] The algebraic method enables us to work backward as well as forward.",
+     "claim": "The frequencies of a gene and its single allele sum to 1 (p + q = 1).",
+     "kind": "quantitative",
+     "bin": "missing_construct",
+     "missing_construct": "equation",
+     "entities": [
+      {
+       "text": "allele frequency",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "sums to",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-18.6-s20-2",
+     "page": "18.6",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 20,
+     "heading": "",
+     "source": "So, \\(p + q = 1\\); In our example, p = 0.8, q = 0.2, and thus \\[(0.8 + 0.2)^2 = (0.8)^2 + 2(0.8)(0.2) + (0.2)^2 = 064 + 0.32 + 0.04\\] The algebraic method enables us to work backward as well as forward.",
+     "claim": "In the hamster example, (0.8 + 0.2)^2 = 0.64 + 0.32 + 0.04.",
+     "kind": "quantitative",
+     "bin": "missing_construct",
+     "missing_construct": "equation",
+     "entities": [
+      {
+       "text": "allele frequency",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "genotype frequency",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "expands to",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-18.6-s20-3",
+     "page": "18.6",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 20,
+     "heading": "",
+     "source": "So, \\(p + q = 1\\); In our example, p = 0.8, q = 0.2, and thus \\[(0.8 + 0.2)^2 = (0.8)^2 + 2(0.8)(0.2) + (0.2)^2 = 064 + 0.32 + 0.04\\] The algebraic method enables us to work backward as well as forward.",
+     "claim": "The algebraic method allows calculation from genotype frequencies back to allele frequencies as well as forward.",
+     "kind": "procedural",
+     "bin": "missing_construct",
+     "missing_construct": "method",
+     "entities": [
+      {
+       "text": "allele frequency",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "genotype frequency",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "enables calculation",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "candidate": [
+    {
+     "id": "kimball-18.6-s20-1",
+     "page": "18.6",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 20,
+     "heading": "",
+     "source": "So, \\(p + q = 1\\); In our example, p = 0.8, q = 0.2, and thus \\[(0.8 + 0.2)^2 = (0.8)^2 + 2(0.8)(0.2) + (0.2)^2 = 064 + 0.32 + 0.04\\] The algebraic method enables us to work backward as well as forward.",
+     "claim": "p + q = 1",
+     "kind": "quantitative",
+     "bin": "missing_construct",
+     "missing_construct": "equation",
+     "entities": [
+      {
+       "text": "allele",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "sum",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-18.6-s20-2",
+     "page": "18.6",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 20,
+     "heading": "",
+     "source": "So, \\(p + q = 1\\); In our example, p = 0.8, q = 0.2, and thus \\[(0.8 + 0.2)^2 = (0.8)^2 + 2(0.8)(0.2) + (0.2)^2 = 064 + 0.32 + 0.04\\] The algebraic method enables us to work backward as well as forward.",
+     "claim": "In the example, p = 0.8 and q = 0.2",
+     "kind": "quantitative",
+     "bin": "missing_construct",
+     "missing_construct": "ratio",
+     "entities": [
+      {
+       "text": "allele B",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "allele b",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "equals",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-18.6-s20-3",
+     "page": "18.6",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 20,
+     "heading": "",
+     "source": "So, \\(p + q = 1\\); In our example, p = 0.8, q = 0.2, and thus \\[(0.8 + 0.2)^2 = (0.8)^2 + 2(0.8)(0.2) + (0.2)^2 = 064 + 0.32 + 0.04\\] The algebraic method enables us to work backward as well as forward.",
+     "claim": "(p+q)^2 expands to p^2 + 2pq + q^2, giving 0.64 + 0.32 + 0.04 in the example",
+     "kind": "quantitative",
+     "bin": "missing_construct",
+     "missing_construct": "equation",
+     "entities": [
+      {
+       "text": "gene pool",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "expands to",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-18.6-s20-4",
+     "page": "18.6",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 20,
+     "heading": "",
+     "source": "So, \\(p + q = 1\\); In our example, p = 0.8, q = 0.2, and thus \\[(0.8 + 0.2)^2 = (0.8)^2 + 2(0.8)(0.2) + (0.2)^2 = 064 + 0.32 + 0.04\\] The algebraic method enables us to work backward as well as forward.",
+     "claim": "The algebraic method works backward as well as forward",
+     "kind": "procedural",
+     "bin": "missing_construct",
+     "missing_construct": "method",
+     "entities": [],
+     "relation": "works",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "judge": {
+    "reference": [
+     {
+      "id": "kimball-18.6-s20-1",
+      "stated_by": [
+       "kimball-18.6-s20-1"
+      ]
+     },
+     {
+      "id": "kimball-18.6-s20-2",
+      "stated_by": [
+       "kimball-18.6-s20-2",
+       "kimball-18.6-s20-3"
+      ]
+     },
+     {
+      "id": "kimball-18.6-s20-3",
+      "stated_by": [
+       "kimball-18.6-s20-4"
+      ]
+     }
+    ],
+    "candidate": [
+     {
+      "id": "kimball-18.6-s20-1",
+      "faithful": true,
+      "reason": "The sentence states p + q = 1 directly."
+     },
+     {
+      "id": "kimball-18.6-s20-2",
+      "faithful": true,
+      "reason": "The sentence states p = 0.8 and q = 0.2 for the example."
+     },
+     {
+      "id": "kimball-18.6-s20-3",
+      "faithful": true,
+      "reason": "The numeric expansion shown is the general binomial expansion p^2 + 2pq + q^2. Its terms are 0.64, 0.32 and 0.04, with \"064\" read as a typo for 0.64."
+     },
+     {
+      "id": "kimball-18.6-s20-4",
+      "faithful": true,
+      "reason": "The sentence states that the algebraic method works backward as well as forward."
+     }
+    ]
+   },
+   "judge_model": "claude-haiku-5-5,claude-opus-5-5",
+   "cost_usd": 0.0296036
+  },
+  {
+   "page": "18.6",
+   "sentence": 21,
+   "source": "In fact, because we chose to make B fully dominant, the only way that the frequency of B and b in the gene pool could be known is by determining the frequency of the recessive phenotype (gray) and computing from it the value of q.",
+   "reference": [
+    {
+     "id": "kimball-18.6-s21-1",
+     "page": "18.6",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 21,
+     "heading": "",
+     "source": "In fact, because we chose to make B fully dominant, the only way that the frequency of B and b in the gene pool could be known is by determining the frequency of the recessive phenotype (gray) and computing from it the value of q.",
+     "claim": "When B is fully dominant, the frequencies of B and b in the gene pool can be known only by determining the frequency of the recessive phenotype and computing q from it.",
+     "kind": "procedural",
+     "bin": "missing_construct",
+     "missing_construct": "necessity",
+     "entities": [
+      {
+       "text": "recessive phenotype",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "allele frequency",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "gene pool",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "determined from",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "candidate": [
+    {
+     "id": "kimball-18.6-s21-1",
+     "page": "18.6",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 21,
+     "heading": "",
+     "source": "In fact, because we chose to make B fully dominant, the only way that the frequency of B and b in the gene pool could be known is by determining the frequency of the recessive phenotype (gray) and computing from it the value of q.",
+     "claim": "Because B is completely dominant over b, the frequencies of B and b can only be known from the frequency of the recessive phenotype",
+     "kind": "procedural",
+     "bin": "missing_construct",
+     "missing_construct": "method",
+     "entities": [
+      {
+       "text": "allele B",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "allele b",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "recessive phenotype",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "determined from",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "judge": {
+    "reference": [
+     {
+      "id": "kimball-18.6-s21-1",
+      "stated_by": []
+     }
+    ],
+    "candidate": [
+     {
+      "id": "kimball-18.6-s21-1",
+      "faithful": true,
+      "reason": "The sentence says that, since B was made fully dominant, the frequencies of B and b can only be known by finding the frequency of the recessive phenotype. The claim states this correctly. It leaves out the step of computing q, but it adds nothing that isn't in the sentence."
+     }
+    ]
+   },
+   "judge_model": "claude-haiku-5-5,claude-opus-5-5",
+   "cost_usd": 0.0173742
+  },
+  {
+   "page": "18.6",
+   "sentence": 22,
+   "source": "q2 = 0.04, so q = 0.2, the frequency of the b allele in the gene pool.",
+   "reference": [
+    {
+     "id": "kimball-18.6-s22-1",
+     "page": "18.6",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 22,
+     "heading": "",
+     "source": "q2 = 0.04, so q = 0.2, the frequency of the b allele in the gene pool.",
+     "claim": "Since q^2 = 0.04, q = 0.2 is the frequency of the b allele in the gene pool.",
+     "kind": "quantitative",
+     "bin": "missing_construct",
+     "missing_construct": "equation",
+     "entities": [
+      {
+       "text": "b allele",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "gene pool",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "has frequency",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "candidate": [
+    {
+     "id": "kimball-18.6-s22-1",
+     "page": "18.6",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 22,
+     "heading": "",
+     "source": "q2 = 0.04, so q = 0.2, the frequency of the b allele in the gene pool.",
+     "claim": "q^2 = 0.04 in the example",
+     "kind": "quantitative",
+     "bin": "missing_construct",
+     "missing_construct": "equation",
+     "entities": [
+      {
+       "text": "recessive homozygote",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "equals",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-18.6-s22-2",
+     "page": "18.6",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 22,
+     "heading": "",
+     "source": "q2 = 0.04, so q = 0.2, the frequency of the b allele in the gene pool.",
+     "claim": "q = 0.2, the frequency of allele b in the gene pool",
+     "kind": "quantitative",
+     "bin": "missing_construct",
+     "missing_construct": "ratio",
+     "entities": [
+      {
+       "text": "allele b",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "gene pool",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "equals",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "judge": {
+    "reference": [
+     {
+      "id": "kimball-18.6-s22-1",
+      "stated_by": [
+       "kimball-18.6-s22-1",
+       "kimball-18.6-s22-2"
+      ]
+     }
+    ],
+    "candidate": [
+     {
+      "id": "kimball-18.6-s22-1",
+      "faithful": true,
+      "reason": "Sentence states q2 = 0.04 in the worked example."
+     },
+     {
+      "id": "kimball-18.6-s22-2",
+      "faithful": true,
+      "reason": "Sentence states q = 0.2 is the frequency of the b allele in the gene pool."
+     }
+    ]
+   },
+   "judge_model": "claude-haiku-5-5,claude-opus-5-5",
+   "cost_usd": 0.0205152
+  },
+  {
+   "page": "18.6",
+   "sentence": 23,
+   "source": "Since p + q = 1, p = 0.8 and allele B makes up 80% of the gene pool.",
+   "reference": [
+    {
+     "id": "kimball-18.6-s23-1",
+     "page": "18.6",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 23,
+     "heading": "",
+     "source": "Since p + q = 1, p = 0.8 and allele B makes up 80% of the gene pool.",
+     "claim": "Since p + q = 1, p = 0.8 and allele B makes up 80% of the gene pool.",
+     "kind": "quantitative",
+     "bin": "missing_construct",
+     "missing_construct": "equation",
+     "entities": [
+      {
+       "text": "B allele",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "gene pool",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "has frequency",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "candidate": [
+    {
+     "id": "kimball-18.6-s23-1",
+     "page": "18.6",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 23,
+     "heading": "",
+     "source": "Since p + q = 1, p = 0.8 and allele B makes up 80% of the gene pool.",
+     "claim": "Allele B makes up 80% of the gene pool (p = 0.8)",
+     "kind": "quantitative",
+     "bin": "missing_construct",
+     "missing_construct": "ratio",
+     "entities": [
+      {
+       "text": "allele B",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "gene pool",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "proportion of",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "judge": {
+    "reference": [
+     {
+      "id": "kimball-18.6-s23-1",
+      "stated_by": [
+       "kimball-18.6-s23-1"
+      ]
+     }
+    ],
+    "candidate": [
+     {
+      "id": "kimball-18.6-s23-1",
+      "faithful": true,
+      "reason": "The sentence states that p = 0.8 and that allele B makes up 80% of the gene pool."
+     }
+    ]
+   },
+   "judge_model": "claude-haiku-5-5,claude-opus-5-5",
+   "cost_usd": 0.0152172
+  },
+  {
+   "page": "18.6",
+   "sentence": 24,
+   "source": "Because B is completely dominant over b, we cannot distinguish the Bb hamsters from the BB ones by their phenotype.",
+   "reference": [
+    {
+     "id": "kimball-18.6-s24-1",
+     "page": "18.6",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 24,
+     "heading": "",
+     "source": "Because B is completely dominant over b, we cannot distinguish the Bb hamsters from the BB ones by their phenotype.",
+     "claim": "Because B is completely dominant over b, Bb hamsters cannot be distinguished from BB hamsters by phenotype.",
+     "kind": "other",
+     "bin": "missing_construct",
+     "missing_construct": "indistinguishability",
+     "entities": [
+      {
+       "text": "heterozygote",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "homozygous dominant",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "phenotype",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "complete dominance",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "indistinguishable by",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "candidate": [
+    {
+     "id": "kimball-18.6-s24-1",
+     "page": "18.6",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 24,
+     "heading": "",
+     "source": "Because B is completely dominant over b, we cannot distinguish the Bb hamsters from the BB ones by their phenotype.",
+     "claim": "Because B is completely dominant over b, Bb hamsters cannot be distinguished from BB hamsters by phenotype",
+     "kind": "other",
+     "bin": "missing_construct",
+     "missing_construct": "dominance relation",
+     "entities": [
+      {
+       "text": "Bb hamster",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "BB hamster",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "allele B",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "allele b",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "indistinguishable from",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "judge": {
+    "reference": [
+     {
+      "id": "kimball-18.6-s24-1",
+      "stated_by": [
+       "kimball-18.6-s24-1"
+      ]
+     }
+    ],
+    "candidate": [
+     {
+      "id": "kimball-18.6-s24-1",
+      "faithful": true,
+      "reason": "Restates the sentence directly."
+     }
+    ]
+   },
+   "judge_model": "claude-opus-5-5",
+   "cost_usd": 0.012321200000000001
+  },
+  {
+   "page": "18.6",
+   "sentence": 25,
+   "source": "But substituting in the middle term (2pq) of the expansion gives the percentage of heterozygous hamsters.",
+   "reference": [
+    {
+     "id": "kimball-18.6-s25-1",
+     "page": "18.6",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 25,
+     "heading": "",
+     "source": "But substituting in the middle term (2pq) of the expansion gives the percentage of heterozygous hamsters.",
+     "claim": "The middle term (2pq) of the binomial expansion gives the frequency of heterozygotes.",
+     "kind": "quantitative",
+     "bin": "missing_construct",
+     "missing_construct": "equation",
+     "entities": [
+      {
+       "text": "heterozygote",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "binomial expansion",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "equals",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "candidate": [
+    {
+     "id": "kimball-18.6-s25-1",
+     "page": "18.6",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 25,
+     "heading": "",
+     "source": "But substituting in the middle term (2pq) of the expansion gives the percentage of heterozygous hamsters.",
+     "claim": "The middle term 2pq gives the frequency of heterozygotes",
+     "kind": "quantitative",
+     "bin": "missing_construct",
+     "missing_construct": "equation",
+     "entities": [
+      {
+       "text": "heterozygote",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "gives",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "judge": {
+    "reference": [
+     {
+      "id": "kimball-18.6-s25-1",
+      "stated_by": [
+       "kimball-18.6-s25-1"
+      ]
+     }
+    ],
+    "candidate": [
+     {
+      "id": "kimball-18.6-s25-1",
+      "faithful": true,
+      "reason": "The sentence says substituting into the middle term 2pq gives the percentage of heterozygous hamsters. The claim says the same thing in general terms."
+     }
+    ]
+   },
+   "judge_model": "claude-haiku-5-5,claude-opus-5-5",
+   "cost_usd": 0.0130092
+  },
+  {
+   "page": "18.6",
+   "sentence": 26,
+   "source": "2pq = (2)(0.8)(0.2) = 0.32 So, recessive genes do not tend to be lost from a population no matter how small their representation.",
+   "reference": [
+    {
+     "id": "kimball-18.6-s26-1",
+     "page": "18.6",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 26,
+     "heading": "",
+     "source": "2pq = (2)(0.8)(0.2) = 0.32 So, recessive genes do not tend to be lost from a population no matter how small their representation.",
+     "claim": "In the hamster example, 2pq = (2)(0.8)(0.2) = 0.32.",
+     "kind": "quantitative",
+     "bin": "missing_construct",
+     "missing_construct": "equation",
+     "entities": [
+      {
+       "text": "heterozygote",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "hamster",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "equals",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "candidate": [
+    {
+     "id": "kimball-18.6-s26-1",
+     "page": "18.6",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 26,
+     "heading": "",
+     "source": "2pq = (2)(0.8)(0.2) = 0.32 So, recessive genes do not tend to be lost from a population no matter how small their representation.",
+     "claim": "2pq = 0.32 in the example",
+     "kind": "quantitative",
+     "bin": "missing_construct",
+     "missing_construct": "ratio",
+     "entities": [
+      {
+       "text": "heterozygote",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "equals",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-18.6-s26-2",
+     "page": "18.6",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/18%3A_Evolution/18.06%3A_The_Hardy-Weinberg_Equilibrium",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 26,
+     "heading": "",
+     "source": "2pq = (2)(0.8)(0.2) = 0.32 So, recessive genes do not tend to be lost from a population no matter how small their representation.",
+     "claim": "Recessive genes do not tend to be lost from a population, no matter how small their representation",
+     "kind": "other",
+     "bin": "missing_construct",
+     "missing_construct": "persistence",
+     "entities": [
+      {
+       "text": "recessive gene",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "population",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "retained in",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "judge": {
+    "reference": [
+     {
+      "id": "kimball-18.6-s26-1",
+      "stated_by": [
+       "kimball-18.6-s26-1"
+      ]
+     }
+    ],
+    "candidate": [
+     {
+      "id": "kimball-18.6-s26-1",
+      "faithful": true,
+      "reason": "Sentence states 2pq = 0.32 for the example."
+     },
+     {
+      "id": "kimball-18.6-s26-2",
+      "faithful": true,
+      "reason": "Restates the sentence's conclusion nearly verbatim."
+     }
+    ]
+   },
+   "judge_model": "claude-haiku-5-5,claude-opus-5-5",
+   "cost_usd": 0.0249657
+  }
+ ]
+}

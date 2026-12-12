@@ -1,0 +1,1166 @@
+model	origin	title	edges	pmid_refs	statements	with_paper
+gomodel:5716c41300000258	curated	Human-FN1-GDNF-enteric neural crest migration	7	7	5	5
+gomodel:5716c41300000321	curated	Human chemokines	25	25	24	24
+gomodel:5716c41300000389	curated	Human-CXCL17-Macrophage chemotaxis	13	13	7	7
+gomodel:57c82fad00000868	curated	DLK1-human-bone remodeling	18	18	7	7
+gomodel:586fc17a00000528	curated	PRCD-human-retinitis pigmentosa	17	19	8	8
+gomodel:5900dc7400000396	curated	Human-BCNL3,BCNL8-T-cell selection	5	5	4	4
+gomodel:59cc772c00000000	curated	IL1beta-mediated signaling pathway (Human)	43	41	43	41
+gomodel:5c4605cc00000715	curated	PMID:25284781LN	8	8	8	8
+gomodel:5ce58dde00000102	curated	Pyk2 (aka Ptk2b) Regulates Arf1 Activity by Phosphorylation and Inhibition of ASAP1 - PMID:12771146 - KRC	18	18	3	2
+gomodel:5ce58dde00000380	curated	Kbtbd2 PMID:27708159	26	26	5	5
+gomodel:5da4ff8500000094	curated	PSAP PMID:26312487	4	4	4	4
+gomodel:5da4ff8500000105	curated	Psap PMID:27356620	17	17	6	6
+gomodel:5db9c9a500000744	curated	Cfh PMID:20702729	24	24	4	4
+gomodel:5db9c9a500000968	curated	Cfh PMID:19299737	22	22	3	3
+gomodel:5df932e000001938	curated	PMID:21502359_LN_enabled by Akap9 Mmus	32	32	2	2
+gomodel:5df932e000002729	curated	Human UMOD TNF PMID:3356692	6	6	4	4
+gomodel:5df932e000003012	curated	Human UMOD PMID:20172860	8	8	1	1
+gomodel:5df932e000003081	curated	Mouse Umod PMID:21081491	11	11	4	4
+gomodel:5df932e000003159	curated	Mouse Umod PMID:22237754	7	7	1	1
+gomodel:5e72450500001269	curated	PMID:31006538_LN_enabled by TEX264 Hsap	54	54	30	30
+gomodel:5e72450500002150	curated	PMID:28598420_LN_enabled by Tespa1 Mmus	29	32	5	5
+gomodel:5e72450500002719	curated	SIN3A corepression of STAT3-dependent SOCS3 expression	24	28	19	19
+gomodel:5e72450500004019	curated	SARS-COV2/HOST	92	89	85	83
+gomodel:5ee8120100000524	curated	SP_N4BP3on MAVS	10	10	10	10
+gomodel:5ee8120100002229	curated	Itgb6 mice 1	51	71	2	2
+gomodel:5f46c3b700001031	curated	MYD88-dependent TLR4 signaling pathway leading to NF-kappa-B activation (Human)	69	63	65	57
+gomodel:5f46c3b700001407	curated	TBK1 activation via TRAF3 autoubiquitination (Human)	34	33	34	32
+gomodel:5f46c3b700001570	curated	SPModule TBK1-IRF3	17	12	17	12
+gomodel:5f46c3b700002102	curated	SPModule-TIRAP-MYDDOSOME	16	16	16	16
+gomodel:5f46c3b700002685	curated	IL6:sIL6R Trans-signaling pathway (Human)	33	34	30	30
+gomodel:5fadbcf000001091	curated	role of GATA4 in aortic valve development	29	25	20	17
+gomodel:5fadbcf000001101	curated	SPModule IFIH1-MAVS	17	17	16	11
+gomodel:5fadbcf000001646	curated	SP_SIK2-actvity-on-P300	19	19	18	18
+gomodel:5fadbcf000001962	curated	T-helper 17 cell lineage commitment by IL6 cluster (Human)	41	25	30	21
+gomodel:5fadbcf000002129	curated	Sphingomyelin phosphodiesterase activity involved in viral entry (Human-Sars-Cov-2)	21	21	17	17
+gomodel:5fb9cc0600000727	curated	Triacyl lipopetide activation of TLR1-TLR2 complex (Human)	24	25	18	18
+gomodel:5fce9b7300000030	curated	Diacyl lipopeptide and bacteriocin activation of TLR6_TLR2 receptor (Human)	20	21	18	18
+gomodel:5fce9b7300001590	curated	SPModule-PGLYRP1/HSP701A	14	14	14	14
+gomodel:5fce9b7300001616	curated	SPModule-PGRP1-S100A4	12	12	12	11
+gomodel:5fce9b7300002336	curated	SPModule-TREM1-DAP12	20	17	20	17
+gomodel:5fce9b7300002436	curated	TREM2 activated by APP	21	19	18	17
+gomodel:60ad85f700000612	curated	TRIM47-activity-on-ILF3	11	11	11	11
+gomodel:60ad85f700001013	curated	Transcription Factor - Target Gene NR3C1 KCNAB2	14	3	11	3
+gomodel:60ad85f700001051	curated	Transcription Factor - Target Gene NR3C1 FGR	5	0	5	0
+gomodel:60ad85f700002621	curated	Transcription Factor - Target Gene NR3C1 BLM FES HDDC3 MAN2A2	33	19	27	19
+gomodel:60ff660000000007	curated	IL4I1 inhibition of T cell mediated immune response to tumor cell (Human)	10	12	10	10
+gomodel:60ff660000000635	curated	Regulation of autophagosome assembly by ubiquitination of PIK3C3/VPS34 (Human)	13	13	10	10
+gomodel:61283a3000000338	curated	enabled by SNCA Hsap	30	33	2	2
+gomodel:613aae0000000011	curated	Negative regulation of RIG-I-mediated innate antiviral signaling by SEC14L1 (Human)	12	12	12	12
+gomodel:613aae0000000061	curated	Inhibition of cGAS-STING signaling following dephosphorylation of CGAS by PPP6C (Human)	16	21	16	16
+gomodel:613aae0000000591	curated	CASP6 palmitoylation (Human)	6	6	6	6
+gomodel:613aae0000000813	curated	Liver apoptosis regulation by CASP6 (Human)	15	15	14	14
+gomodel:614fa6f900000062	curated	Bloc1s6 mouse	740	748	8	8
+gomodel:614fa6f900000500	curated	Regulation of RNA metabolism by SART3-mediated deubiquitination of TUT1 by USP15 (Human)	15	15	14	14
+gomodel:6168d1e000000007	curated	SP_RNF26ubiquinatesSQSTM1	10	10	10	10
+gomodel:617b481400000389	curated	KAT5 regulation of the cytoskeleton by acetylation of proteins (Human)	25	25	25	25
+gomodel:617b481400000460	curated	KAT5 involvement in DNA repair via homologous recombination (Human)	40	40	36	36
+gomodel:617b481400000521	curated	KAT5 involvement in nucleotide excision repair (Human)	15	15	14	14
+gomodel:617b481400000559	curated	KAT5 regulation of lipid droplet disassembly (Human)	38	38	36	36
+gomodel:617b481400000648	curated	KAT5 involvement in triglyceride biosynthetic process (Human)	11	11	11	11
+gomodel:617b481400000672	curated	KAT5 chromatin localization (Human)	22	22	21	21
+gomodel:617b481400000720	curated	KAT5 regulation of myoblast differentiation (Human)	12	12	10	10
+gomodel:617b481400000793	curated	KAT5 autoacetylation and deacetylation by HDAC3 and SIRT1 (Human)	16	16	16	15
+gomodel:617b481400001826	curated	enabled by ZFYVE26 PMID:25365221Hsap	36	37	19	19
+gomodel:617b481400003575	curated	Role of RNF169 in double-strand break repair upon DYRK1A activation (Human)	15	14	15	14
+gomodel:6197061700001429	curated	Crotonylation and decrotonylation of EB1/MAPRE1 by KAT5 and HDAC3 (Human)	12	12	12	12
+gomodel:6197061700002397	curated	Fatty acid transport by CD36 via LYN-mediated endocytosis (Human)	20	20	20	20
+gomodel:6197061700002544	curated	ZDHHC5 palmitoylates NOD1 (Human)	11	11	10	10
+gomodel:61b2b68300000000	curated	Activation of the NLRP6 inflammasome in response to lipoteichoic acid (Human)	52	53	44	44
+gomodel:61e0e55600000338	curated	SP_RNF186onEPHRINs	9	9	9	9
+gomodel:61e0e55600000407	curated	SP_GADD34- PPP1CA	27	21	26	21
+gomodel:61e0e55600000624	curated	Cyclin-D ubiquitination and degradation by AMBRA1 (Human)	47	62	47	43
+gomodel:61e0e55600001295	curated	NLRP1 inflammasome leading to pyroptosis (Human)	49	60	49	49
+gomodel:61e0e55600001659	curated	Granzyme-mediated (GZMB) activation of pyroptosis (GSDME) (Human)	19	26	16	16
+gomodel:61f34dd300000787	curated	IL23 signaling pathway (Human)	28	27	28	27
+gomodel:61f34dd300000863	curated	PKM2 acetylation by EP300 and deacetylation by SIRT6 leading to conversion into a protein kinase (Human)	39	40	39	39
+gomodel:61f34dd300000981	curated	Regulation of gluconeogenesis by SIRT6, FOXO1 and KAT2A/GCN5 (Human)	34	37	32	32
+gomodel:6205c24300000330	curated	Microtubule polyglutamylation regulation (Human)	50	47	48	44
+gomodel:6205c24300000814	curated	PCK1 phosphoenolpyruvate carboxykinase and protein kinase activites and their regulation by acetylation (EP300), deacetylation (SIRT1) and phosphorylation (AKT1) (Human)	34	34	34	34
+gomodel:6205c24300000880	curated	Regulation of cholesterol biosynthesis by SREBP (SREBF1 and SREBF2) and retention by the SREBP-SCAP complex (Human)	69	80	68	59
+gomodel:6205c24300001663	curated	IL2 signaling pathway (Human)	34	35	34	34
+gomodel:62183af000000520	curated	p53 deacetylation by SIRT6 (Human)	7	7	7	7
+gomodel:62183af000000536	curated	DNA damage sensor activity of SIRT6 and its regulation by SIRT1 (Human)	15	23	15	15
+gomodel:62183af000000858	curated	enabled by RHBDF1 Hsap	4	4	4	4
+gomodel:62183af000001158	curated	PNP (HGNC:7892)	9	9	5	5
+gomodel:62183af000001191	curated	EGFR (HGNC:3236)	9	9	5	5
+gomodel:62183af000001237	curated	FN1 (HGNC:3778)	3	3	1	1
+gomodel:62183af000001886	curated	GPR35 (HGNC:4492)	2	2	1	1
+gomodel:622aace900000480	curated	Protein demyristoylase activity of SIRT6 that regulate protein localization of TNF (Human)	8	10	8	8
+gomodel:622aace900000522	curated	ADP-ribosyltransferase activity of SIRT6 and ADP-ribosylation of PARP1 during DNA repair (Human)	31	34	29	29
+gomodel:623d156d00000290	curated	IL4-mediated signaling pathway (human)	29	26	29	26
+gomodel:623d156d00000340	curated	IL3-mediated signaling pathway (Human)	20	19	20	19
+gomodel:623d156d00000673	curated	IL5-mediated signaling pathway (Human)	31	30	29	28
+gomodel:623d156d00000817	curated	Role of TONSL and MMS22L (TONSL-MMS22L complex) in promoting homologous recombination-mediated repair of DSBs (Human)	35	37	28	27
+gomodel:6246724f00000331	curated	Regulation of the NOD2 signaling pathway via RIPK2 ubiquitination by ZNRF4 (Human)	18	18	14	14
+gomodel:6246724f00000369	curated	Regulation of the mTORC1 signaling via ubiquitination and degradation of CASTOR1 by RNF167 (Human)	28	30	16	16
+gomodel:6246724f00000632	curated	Bradykinin degradation by ACE and bradykin-binding to its receptor (Human)	14	25	14	14
+gomodel:6246724f00000675	curated	IL7-mediated signaling pathway (Human)	30	30	30	30
+gomodel:6246724f00000763	curated	TSLP-mediated signaling pathway (Human)	22	20	22	15
+gomodel:6246724f00000886	curated	Regulation of lysosome position by ubiquitination of ARL8B by RNF167 (Human)	9	9	8	8
+gomodel:6246724f00001114	curated	IL8-mediated signaling pathway (Human)	24	24	22	22
+gomodel:6246724f00001808	curated	LYVE1 (HGNC:14687)	3	3	3	3
+gomodel:6246724f00001921	curated	ZDHHC20-ZDHHC9 Palmitoyltransferase activity of Sars-Cov-2 S protein (Human-Sars-Cov-2)	13	13	12	12
+gomodel:6246724f00002072	curated	CD44 (HGNC:1681)	6	6	4	4
+gomodel:6258b8f300000117	curated	HYAL2 (HGNC:5321)	3	3	3	3
+gomodel:626b20c100000025	curated	IL9-mediated signaling pathway (Human)	32	31	32	31
+gomodel:626b20c100000681	curated	IL10-mediated signaling pathway (Human)	26	26	26	26
+gomodel:626b20c100001212	curated	IL11-mediated signaling pathway (Human)	24	23	22	21
+gomodel:627d95ee00000024	curated	IL12-mediated signaling pathway (Human)	36	37	35	35
+gomodel:627d95ee00000472	curated	IL15 signaling pathway (Human)	32	30	32	30
+gomodel:627d95ee00000718	curated	Regulation of CGAS activity by PARP1 (Human)	13	13	13	13
+gomodel:627d95ee00000757	curated	Regulation of CGAS activity by ZDHHC18 (Human)	12	13	12	12
+gomodel:627d95ee00000775	curated	ADP-ribosylation of histones by PARP1 leading to recruitment of CHD1L (Human)	35	36	34	32
+gomodel:627d95ee00000909	curated	Regulation of CGAS by PCBP2 (Human)	9	9	9	9
+gomodel:627d95ee00001139	curated	Extraction of PARP1 trapped to chromatin by VCP/p97 following sumoylation by PIAS4 and ubiquitination by RNF4 (Human)	19	18	19	18
+gomodel:627d95ee00001189	curated	Regulation of PARP1 activity by BANF1 and SPINDOC (Human)	13	13	13	13
+gomodel:627d95ee00001209	curated	Regulation of tyrosyl-tRNA aminoacylation by resveratrol-binding to YARS1 and regulatin of PARP1 activity (Human)	12	12	12	12
+gomodel:627d95ee00001242	curated	Regulation of transcription elongation by the P-TEFb complex, NELFE and PARP1 (Human)	38	44	37	37
+gomodel:627d95ee00001405	curated	Il17A mediated signaling pathway (Human)	31	31	30	30
+gomodel:627d95ee00001902	curated	Regulation of poly-ADP-ribosyltransferase activity of Parp1 by MACROH2A1 (Human)	9	3	8	3
+gomodel:627d95ee00001923	curated	Regulation of PARP1 activity by XRCC1 (Human)	9	8	8	7
+gomodel:627d95ee00001943	curated	Activation of PARP1 activity by HPF1 during DNA repair (Human)	21	21	21	21
+gomodel:627d95ee00002067	curated	Regulation of PARP2 activity by PARP1 and recruitment of APLF to DNA damage sites (Human)	26	26	24	24
+gomodel:62900b6400000103	curated	Histone poly-ADP-ribosylation of histone H2B at Glu-35 by PARP1 that prevents phosphorylation at of histone H2B at Ser-36 by PRKAA1 (Human)	11	0	9	0
+gomodel:62900b6400000265	curated	IL13-mediated signaling pathway (Human)	20	22	20	20
+gomodel:62900b6400000462	curated	Regulation of translation initiation by EIF4EBP1 via phosphorylation by MTOR and ubiquitination by KLHL25 (Human)	12	12	10	10
+gomodel:62900b6400000602	curated	Differentiation of iTreg cells following ubiquitination and degradation of ACLY by KLHL25 (Human)	9	13	7	7
+gomodel:62900b6400000999	curated	IL19-mediated signaling pathway	20	20	20	20
+gomodel:62900b6400001385	curated	Lysosome biogenesis by TFEB and regulation of cytoplasmic retention via phosphorylation by MTOR or alkylation (Human)	30	38	22	22
+gomodel:62900b6400002448	curated	NSP14 inhibition of SIRT1-NRF2 axis (Human-SARS-COV-2)	16	15	16	15
+gomodel:62b4ffe300000010	curated	CASP7 activates SMPD1 to repair Gasdermin pores in intestinal epithelial cells (Human)	35	26	28	24
+gomodel:62b4ffe300000067	curated	Poxvirus-OPG044 inhibition of interferon beta induction (Human-Poxvirus)	18	18	18	18
+gomodel:62b4ffe300000081	curated	CASP7 activates SMPD1 to repair perforin pores in hepatocytes (Human)	31	24	23	19
+gomodel:62b4ffe300000241	curated	Poxvirus-CRMB inhibition of TNF signaling pathway (Human-Poxvirus)	27	27	27	27
+gomodel:62b4ffe300000335	curated	Perforin maturation leading to granzyme-mediated programmed cell death signaling pathway (Human)	18	14	16	12
+gomodel:62b4ffe300000418	curated	Poxvirus-CRMA inhibition of cGAS-STING signaling (Human-Poxvirus)	25	25	25	25
+gomodel:62b4ffe300000504	curated	Poxvirus-OPG065 inhibition of ZBP1-mediated necroptosis (Human-Poxvirus)	17	16	17	16
+gomodel:62b4ffe300000717	curated	Poxvirus-OPG025 inhibition of antiviral IFITs (Human-Poxvirus)	32	30	32	30
+gomodel:62b4ffe300000784	curated	Involvement of CASP7 in apoptosis, its activation by initiator caspases (CASP8, CASP9 and CASP10) and regulation by XIAP and PAK2 (Human)	32	41	29	26
+gomodel:62b4ffe300000906	curated	Poxvirus-OPG065 inhibition of ISG15 conjugation (Human-Poxvirus)	24	24	20	20
+gomodel:62b4ffe300001804	curated	Cleavage and inactivation of PARP1 by CASP3 and/or CASP7 during the execution phase of apoptosis (Human)	19	19	17	17
+gomodel:62b4ffe300001832	curated	Activation of CASP7 by CASP1 in response to lipopolysaccharide, leading to cleavage and degradation of PARP1 by CASP7 (Human)	17	17	13	13
+gomodel:62b4ffe300002104	curated	enabled by RPS6KB1 Hsap PMID:31915252	45	45	24	24
+gomodel:62b4ffe300002385	curated	Arginine ADP-riboxanation of CASP4 by S.flexneri OspC3 that blocks CASP4 activity and pyroptosis (Human)	28	28	25	25
+gomodel:62b4ffe300002753	curated	Poxvirus-OPG106 inhibition of interferon-gamma signaling (Human-Poxvirus)	17	17	17	17
+gomodel:62b4ffe300002814	curated	Poxvirus-OPG204 inhibition of type I interferon signaling (Human-Poxvirus)	18	18	18	18
+gomodel:62b4ffe300002896	curated	Poxvirus-OPG043 inhibition of host PKR (Human-Poxvirus)	18	18	18	17
+gomodel:62b4ffe300003074	curated	Poxvirus-OPG029 inhibition of host TBK1 adaptor TANK (Human-Poxvirus)	19	19	19	19
+gomodel:62b4ffe300003248	curated	Poxvirus-OPG029 inhibition of host HDAC4_STAT2 (Human-Poxvirus)	20	20	20	20
+gomodel:62b4ffe300003321	curated	Poxvirus-OPG062 inhibition of host mTOR/cGAS signaling (Human-Poxvirus)	19	19	19	19
+gomodel:62b4ffe300003382	curated	Poxvirus-OPG038 inhibition of host CD80/CD86 (Human-Poxvirus)	28	27	26	26
+gomodel:62b4ffe300003618	curated	Poxvirus-OPG045 inhibition of host BAK-mediated apoptosis (Human-Poxvirus)	17	17	17	17
+gomodel:62b4ffe300003679	curated	Poxvirus-OPG200 inhibition of host IKBKE-mediated NF-Kappa-B (Human-Poxvirus)	23	23	23	23
+gomodel:62b4ffe300003746	curated	CXCR4 desensitization by ENTREP1 and ITCH (Human)	12	12	12	12
+gomodel:62b4ffe300003747	curated	Response to IFN-beta, leading to JAK-STAT activation (Human)	85	94	77	77
+gomodel:62b4ffe300004327	curated	FUT9 (HGNC:4020)	3	3	3	3
+gomodel:62b4ffe300004362	curated	Poxvirus-OPG193 interferon gamma decoy receptor (Human-Poxvirus)	18	18	18	18
+gomodel:62b4ffe300004489	curated	Regulation of the JAK-STAT pathway by calmodulin in response to interferon-gamma (Human)	22	22	18	18
+gomodel:62b4ffe300004525	curated	Regulation of the JAK-STAT pathway by calmodulin in response to interferon-beta (Human)	17	17	13	13
+gomodel:62b4ffe300004589	curated	USP22 activation of IRF3 via KPNA2 stabilization (Human)	23	23	22	22
+gomodel:62b4ffe300004857	curated	Arginine ADP-riboxanation of CASP7 by by C.violaceum CopC blocks CASP7 activity and apoptosis (Human)	13	18	13	11
+gomodel:62b4ffe300004892	curated	Arginine ADP-riboxanation of CASP8 by by C.violaceum CopC blocks CASP8 activity and extrinsic apoptosis (Human)	13	20	13	11
+gomodel:62b4ffe300004953	curated	Arginine ADP-riboxanation of CASP3 by by C.violaceum CopC that blocks CASP3 activity, subsequent apoptosis and pyroptosis (Human)	22	29	21	19
+gomodel:62b4ffe300005014	curated	Poxvirus-OPG176 inhibition of hostTLR4 signaling (Human-Poxvirus)	19	19	18	18
+gomodel:62b4ffe300005060	curated	Arginine ADP-riboxanation of CASP9 by by C.violaceum CopC that blocks CASP9 activity and intrinsic apoptosis (Human)	13	19	13	11
+gomodel:62b4ffe300005096	curated	Poxvirus-OPG022 inhibition of host IL18 signaling pathway (Human-Poxvirus)	17	17	17	17
+gomodel:62b4ffe300005140	curated	Poxvirus-OPG188 inhibition of host cGAS-STING pathway (Human-Poxvirus)	13	12	12	11
+gomodel:62b4ffe300005181	curated	Poxvirus-OPG003 inhibition of host NF-kappa-B pathway via NFKB1 (Human-Poxvirus)	22	22	22	22
+gomodel:62b4ffe300005283	curated	Poxvirus-OPG058 inhibition of host NF-kappa-B via CBP (Human-Poxvirus)	20	20	20	20
+gomodel:62b4ffe300005342	curated	Poxvirus-OPG179 inhibition of host NF-kappa-B via BTRC (Human-Poxvirus)	18	18	18	18
+gomodel:62b4ffe300005389	curated	Poxvirus-OPG184 inhibition of host NF-kappa-B via KPNA2 (Human-Poxvirus)	18	18	18	18
+gomodel:62b4ffe300005437	curated	Inhibition of the JAK-STAT pathway by S.flexneri OspC3 that blocks calcium-binding to calmodulin (Human)	14	14	11	11
+gomodel:62b4ffe300005467	curated	Inhibition of the JAK-STAT pathway by S.flexneri OspC1 that blocks calcium-binding to calmodulin (Human)	14	14	11	11
+gomodel:62b4ffe300005506	curated	Poxvirus-OPG182 inhibition of host NF-kappa-B via IRAK2 (Human-Poxvirus)	23	23	23	23
+gomodel:62b4ffe300005623	curated	HHV1-US3 inhibition of host TCR signaling via LAT (Human-Herpesvirus)	22	22	18	18
+gomodel:62b4ffe300005697	curated	HHV1-US3 inhibition of host RIG-I signaling (Human-Herpesvirus)	18	18	18	18
+gomodel:62b4ffe300005851	curated	INS (HGNC:6081)	2	2	2	2
+gomodel:62b4ffe300005953	curated	HHV1-US3 inhibition of host NF-kappa-B signaling via RELA (Human-Herpesvirus)	20	20	18	18
+gomodel:62b4ffe300006001	curated	HHV1-US3 inhibition of host IRF3 (Human-Herpesvirus)	21	21	15	15
+gomodel:62b4ffe300006086	curated	Activation of IL1B following cleavage by S.pyogenes speB, leading to inflammatory response (Human)	15	15	13	13
+gomodel:62b4ffe300006166	curated	enabled by GALNT1 Hsap	8	8	8	8
+gomodel:62b4ffe300006258	curated	HHV1-UL36 inhibition of host cGAS-STING pathway via STING (Human-Herpesvirus)	14	13	13	13
+gomodel:62b4ffe300006335	curated	HHV1-UL37 inhibition of host cGAS-STING pathway via cGAS deamidation (Human-Herpesvirus)	13	13	13	13
+gomodel:62b4ffe300006376	curated	HHV1-UL37 inhibition of host RIG-I signaling via RIG-I deamidation (Human-Herpesvirus)	17	17	17	17
+gomodel:62d0afa500000756	curated	enabled by MAVS Hsap PMID:31390091	42	42	24	24
+gomodel:62e3212700001417	curated	enabled by TMIGD1 Hsap PMID:33129760	22	28	5	5
+gomodel:62e3212700001602	curated	FMDV-3A inhibition of host IRF3 via DDX56 (Human-Aphthovirus)	23	23	22	22
+gomodel:62e3212700001653	curated	Gut microbiota Quorum-Sensing CSF: Regulation of intestinal homeostasis via SLC22A5/OCTN2 (Human-Bacillus subtilis)	39	39	24	24
+gomodel:62e3212700001956	curated	Activation of the NLRP1 inflammasome by isoform ZAKalpha of MAP3K20 in response to UV-B irradiation and ribotoxic stress (Human)	84	92	79	76
+gomodel:62f58d8800000011	curated	Inactivation of GSDMD by Protease 3C from Human enterovirus 71 (EV71) (Human)	16	16	16	16
+gomodel:62f58d8800000464	curated	HCMV-UL145 inhibition of STAT2 via DDB1/CUL4A (Human-Herpesvirus)	24	24	24	24
+gomodel:62f58d8800000691	curated	enabled by ZNF212 Hsap PMID:34815492	9	9	6	6
+gomodel:62f58d8800000934	curated	HIV1-Vpr inhibition of UNG2 via DDB1/CUL4A (Human-Lentivrus)	28	28	28	28
+gomodel:62f58d8800001022	curated	HBV-HBX inhibition of Smad5/6 via DDB1/CUL4A (Human-Hepadnavirus)	29	27	29	27
+gomodel:62f58d8800001316	curated	PIV5-V inhibition of STAT1 via DDB1/CUL4A (Human-Paramyxovirus)	21	20	21	20
+gomodel:62f58d8800001368	curated	Mumps-V inhibition of STAT3 via DDB1/CUL4A (Human-Paramyxovirus)	21	18	21	18
+gomodel:62f58d8800001680	curated	Gut Microbiota tryptophan metabolism: Regulation of intestinal epithelial cell homesotasis by Indole-AhR (Human-E.coli)	25	25	15	15
+gomodel:62f58d8800003277	curated	Import of ATM into peroxisomes y in response to reactive oxygen species via the PEX5-dependent import pathway, leading to PEX5 ubiquitination and pexophagy (Human)	82	74	69	60
+gomodel:62f58d8800003667	curated	Gut Microbiota tryptophan metabolism: Activation of PXR by 3-indol-propanoate (Human-Clostridium sporogenes)	15	10	12	9
+gomodel:62f58d8800004946	curated	TBC1D31/PJA2 complex controls primary ciliogenesis through PKA-directed OFD1 ubiquitylation (Human)	18	17	17	16
+gomodel:62f58d8800005854	curated	HHV1-ICP47 inhibition of MHC class I peptide antigen assembly via TAP1/TAP2 (Human-Herpesvirus)	25	24	23	23
+gomodel:62f58d8800005908	curated	HCMV-US6 inhibition of MHC class I peptide antigen assembly via inhibition of TAP1 ATP-binding (Human-Herpesvirus)	27	24	25	24
+gomodel:62f58d8800006008	curated	EBV-BNLF2a inhibition of MHC class I peptide antigen assembly via TAP1/TAP2 (Human-Herpesvirus)	30	26	28	26
+gomodel:62f58d8800006248	curated	Gut Microbiota bile acid metabolism: Inhibition of Th17 differentiation by 3-oxoLCA and isoLCA. (Human-R.gnavus/E.lenta)	29	20	26	19
+gomodel:62f58d8800006929	curated	Cleavage of NLRP1cand GSDMD by SARS-CoV-2 protease Nsp5, leading to inhibition of GSDMD-mediated pyroptosis and concomitant initiation of GSDME-mediated pyroptosis in lung epithelial cells (Human and SARS-CoV-2)	63	73	60	60
+gomodel:62f58d8800007064	curated	Activation of GSDME--mediated pyroptosis by NLRP1 in absence of GSDMD (Human)	23	30	22	18
+gomodel:632cf60a00000028	curated	mRNA editing enabled by APOBEC1 (Human)	19	21	14	14
+gomodel:632cf60a00000169	curated	HHV1-ICP0 modulation of interferon production via MORC3 degradation (Human-Herpesvirus)	20	20	18	18
+gomodel:632cf60a00000478	curated	HHV1-US11 inhibition of autophagy via TRIM23-TBK1 (Human-Herpesvirus)	18	18	18	18
+gomodel:632cf60a00000522	curated	HHV1-US11 inhibition of autophagy via CASP8 cleavage (Human-Herpesvirus)	12	10	12	10
+gomodel:632cf60a00000788	curated	USP20-mediated STING deubiquitination leading to STING stabilisation (Human)	14	14	14	14
+gomodel:633b013300001197	curated	TRIM27-mediated ubiquitination and degradation of TBK1 (Human)	26	24	26	24
+gomodel:633b013300001722	curated	TRIM27-mediated inhibition of starvation-induced autophagy via ubiquitination of STK38L and ULK1 (Human)	19	19	18	18
+gomodel:6348a65d00000093	curated	USP20 inhibition of NF-kappa-B signaling via TRAF6 deubiquitination (Human)	20	20	20	20
+gomodel:6348a65d00000136	curated	USP20-mediated ULK1 stabilisation for autophagy initiation (Human)	15	15	15	15
+gomodel:6348a65d00000452	curated	Regulation by IL17 and REG3A of keratinocyte proliferation after skin injury (Human)	16	16	12	12
+gomodel:6348a65d00000486	curated	Regulation by IL17 and REG3A of keratinocyte differentiation after skin injury (Human)	16	14	12	10
+gomodel:6348a65d00000594	curated	Granzyme-mediated (GZMA) activation of pyroptosis (GSDMB isoform 4) (Human)	19	18	17	16
+gomodel:6348a65d00000661	curated	Cytotoxic T cell pyroptosis mediated by GSDMB isoform 1 in response to infection by Gram-negative bacteria and its inhibition by S.flexneri IpaH7.8 (Human and S.flexneri)	24	21	20	17
+gomodel:6348a65d00000848	curated	Regulation by IL22 and REG3A of allergic airway inflammation. (Human)	37	8	31	7
+gomodel:6348a65d00001727	curated	Negative regulation of inflammatory response to wounding by REG3A. (Human)	50	50	38	38
+gomodel:6348a65d00002142	curated	USP44-mediated STING deubiquitination leading to antiviral innate immune response (Human)	15	15	15	15
+gomodel:6348a65d00002174	curated	USP44-mediated FOXP3 deubiquitination leading to regulatory T-cell differentiation (Human)	16	16	13	13
+gomodel:6348a65d00002206	curated	USP44-mediated stabilization of DDB2 to Facilitate Nucleotide Excision Repair (Human)	12	12	12	12
+gomodel:6348a65d00002236	curated	USP44-mediated deubiquitination of CDC20 controlling anaphase initiation (Human)	17	16	13	12
+gomodel:6348a65d00002488	curated	TIFAB Hsap PMID:26458771	27	27	21	21
+gomodel:6348a65d00002674	curated	enabled by TIFAB Hsap PMID:32101751	18	18	14	14
+gomodel:6348a65d00002885	curated	Positive regulation of cold-induced thermogenesis by OVOL2 in brown adipose tissue. (Human)	27	14	21	12
+gomodel:635b1e3e00000085	curated	enabled by AGR2 Hsap PMID:31040128	29	29	21	21
+gomodel:635b1e3e00001811	curated	The NLRP3 inflammasome (Human)	74	85	65	65
+gomodel:635b1e3e00001969	curated	NEK9 activates NEK7 kinase activity and inhibits ability of NEK7 to activate NLRP3 inflammasome during mitosis (Human)	15	15	12	12
+gomodel:635b1e3e00002003	curated	Inhibition of GSDMD-mediated pyroptosis by M.tuberculosis PtpB phosphatase that alters membrane phospholipid composition (Human and M.tuberculosis)	32	32	27	27
+gomodel:635b1e3e00002004	curated	Activation of the NLRP3 inflammasome by MAPK8/JNK1 and BRCC3 (Human)	21	25	21	19
+gomodel:635b1e3e00002327	curated	CSNK1A1 inhibits formation of the NLRP3 inflammasome by mediating phosphorylation of NLRP3, inhibiting interaction betweeN NLRP3 and NEK7 (Human)	14	17	13	13
+gomodel:635b1e3e00002360	curated	Dual role of TRIM31 that inhibits the NLRP3 inflammasome and indirectly activates it via MAVS (Human)	21	21	19	19
+gomodel:636d9ce800001192	curated	DCAF12 controls MOV10 during T cell activation. (Human)	28	30	19	18
+gomodel:636d9ce800001222	curated	DCAF12 controls MOV10 during spermatogeneis. (Human)	25	26	16	15
+gomodel:636d9ce800001276	curated	TRIM7 activation by E2s (Human)	13	13	11	11
+gomodel:636d9ce800001444	curated	XAF1 prevents hyperproduction of type I interferon by targeting IRF7 (Human)	32	32	27	27
+gomodel:63894f2500000740	curated	FIP200 ubiquitination by TRIM21 leading to autophagy inhibition (Human)	15	15	13	13
+gomodel:63894f2500001248	curated	Regulation of cellular response to insulin stimulus by ubiquitin ligase-substrate adaptor KBTBD2. (Human)	24	24	16	16
+gomodel:63894f2500001337	curated	FMR1 undergoes liquid-liquid phase separation upon mRNA-binding, leading to formation of neuronal ribonucleoprotein granules that repress mRNA translation (Human)	19	19	18	18
+gomodel:63894f2500001378	curated	FMR1 and CAPRIN1 undergo liquid-liquid phase separation following phosphorylation, leading to formation of non-membrane-bounded organelle that prevent mRNA translation (Human)	39	39	37	37
+gomodel:63894f2500001465	curated	Regulation of CAPRIN1-mediated liquid-liquid phase separation by moderate level of ATP, glycosylation by OGT and mRNA-binding (Human)	14	14	13	13
+gomodel:63894f2500001748	curated	FRM1 binds N6-methyladenosine (m6A)-containing mRNAs and promotes their nuclear export (Human)	14	25	14	14
+gomodel:63894f2500001894	curated	ARRDC4-mediated activation of MDA5 through K63-ubiquitination by TRIM65 (Human)	16	16	14	14
+gomodel:639bc18f00000028	curated	VCAM1 ubiquitination by TRIM65 leading to inflammation inhibition (Human)	13	13	12	12
+gomodel:639bc18f00000054	curated	NLRP3 'Lys-27'-linked ubiquitination by MARCHF5 leading to activation of inflammasome formation (Human)	15	14	14	13
+gomodel:639bc18f00000090	curated	Isg12a K6-ubiquitination by TRIM21 leading to pyroptosis (Human)	19	18	17	17
+gomodel:639bc18f00000693	curated	Activation of the CARD8 inflammasome by HIV-1 protease, leading to pyroptosis (Human)	36	36	34	34
+gomodel:639bc18f00000768	curated	Inhibition of the CARD8 inflammasome by DPP8 and DPP9 and indirect inhibition by PEPD and XPNPEP1 (Human)	20	20	20	20
+gomodel:63a86a8600000489	curated	TRIM22-NT5C2 regulation of RIGI via ubiquitination (Human)	20	20	18	18
+gomodel:63a86a8600000575	curated	IP6K2 Hsap PMID:24657168	86	86	41	41
+gomodel:63a86a8600001076	curated	enabled by TSPAN18 Hsap PMID:30573509	39	48	17	17
+gomodel:63a86a8600001202	curated	DHX16-mediated viral RNA recognition and activation of RIGI (Human)	21	21	20	20
+gomodel:63a86a8600001248	curated	TRIM3-mediated ubiquitination of TLR3 leading to TLR3 activation (Human)	14	14	13	13
+gomodel:63a86a8600001279	curated	NF-kappa-B inhibition by TRIM15 sequestering of TRIM8 in the nucleus (Human)	14	14	13	13
+gomodel:63a86a8600001314	curated	TRIM56 activation of NK-kappa-B signaling via MAP3K7 (Human)	12	10	12	10
+gomodel:63a86a8600001653	curated	The non-canonical inflammasome mediated by CASP4 upon lipopolysaccharide-binding (Human)	44	56	37	37
+gomodel:63a86a8600001780	curated	GBP2 and GBP5 inhibit FURIN-mediated cleavage of HIV-1 envelope protein, inhibiting viral infectivity (Human)	22	22	22	22
+gomodel:63c0ac2b00000008	curated	The AIM2 inflammasome (Human)	39	39	35	35
+gomodel:63c0ac2b00000267	curated	IRGM governs the core autophagy machinery to conduct antimicrobial defense (Human)	32	32	27	27
+gomodel:63c0ac2b00000331	curated	IpaH9.8 effector protein from S.flexneri ubiquitinate host GBP1, leading to its degradation and inhibition of innate immunity (Human and S.flexneri)	29	29	21	21
+gomodel:63c0ac2b00000385	curated	TRIM11 suppresses AIM2 inflammasome by degrading AIM2 via SQSTM1 dependent selective autophagy (Human)	18	17	14	14
+gomodel:63c0ac2b00000464	curated	Zika virus inhibition of TBK1 via CEP63 binding and centrosome disorganization (Human-Zika virus)	20	20	19	19
+gomodel:63c0ac2b00000547	curated	Staphylococcal HlgB activation of NF-kappa-B via AMFR and TAB3 (Human-Staphylococcus Aureus)	20	20	19	19
+gomodel:63c0ac2b00000593	curated	TRIM6 activation of antiviral response via unanchored K48-linked polyubiquitin (Human)	18	18	16	16
+gomodel:63c0ac2b00000641	curated	Lysosome biogenesis by TFEB and regulation of nuclear translocation via dephosphorylation by PPP3CB and regulation by IRGM (Human)	37	46	30	30
+gomodel:63c0ac2b00000738	curated	Negative regulation of the NLRP3 inflammasome by IRGM (Human)	24	27	22	22
+gomodel:63c0ac2b00000792	curated	IRGM promotes autophagy-dependent degradation of CGAS (Human)	12	12	10	10
+gomodel:63c0ac2b00001085	curated	enabled by IFIH1 Hsap PMID:28031478	27	27	13	13
+gomodel:63c0ac2b00001143	curated	IRGM promotes autophagy-dependent degradation of RIPosomes (NOD1, NOD2 and RIPK2) (Human)	49	49	40	40
+gomodel:63c0ac2b00001252	curated	Palmitoylation of NLRP3 by ZDHHC12, leading to NLRP3 degradation by the chaperone-mediated autophagy process (Human)	16	16	13	13
+gomodel:63c0ac2b00001613	curated	FBXO9-mediated degradation of CARM1 leading to epithelial cell survival (Human)	25	25	19	19
+gomodel:63c0ac2b00001853	curated	FBXO7-mediated degradation of SIRT7 leading to cell death in response to hydrogen peroxide (Human)	23	21	18	16
+gomodel:63c0ac2b00002078	curated	m7G tRNA methylation by METTL1 and WDR4 (Human)	14	21	13	13
+gomodel:63d320cd00001536	curated	FBXL19-mediated degradation of RAC1 (Human)	15	15	12	12
+gomodel:63d320cd00001588	curated	FBXL19-mediated degradation of IL1R1 via GSK3B (Human)	13	11	12	11
+gomodel:63e5937500000838	curated	G3BP1 ability to undergo liquid-liquid phase separation for the formation of stress granules is activated by CAPRIN1 and inhibited by USP10 (Human)	11	19	11	11
+gomodel:63e5937500000950	curated	RNF10 and USP10 mediate monoubiquitination and deubiquitination of RPS2/us5 and RPS3/us3 in response to ribosome stalling, respectively (Human)	17	23	15	15
+gomodel:63e5937500000997	curated	Inhibition of translation initiation of defective mRNAs by GIGYF2 and EIF4E2 to assist ribosome-associated quality control. (Human)	13	12	10	9
+gomodel:63e5937500001029	curated	Inhibition of IFNB1 translation initiation by EIF4E2 in response to viral infection. (Human/Sars-CoV-2)	20	18	16	14
+gomodel:63f809ec00000027	curated	Trans-negative regulation of Sars-CoV-2 viral entry into host cell by LRRC15. (Human-Sars-CoV-2)	15	31	13	13
+gomodel:63f809ec00000152	curated	TRIM25-mediated regulation of NRF2 signaling through activation by FOXO4 (Human)	31	31	27	27
+gomodel:63f809ec00000307	curated	TRIM45-mediated degradation of TAB2 leading to inflammatory response inhibition (Human)	15	15	13	13
+gomodel:63f809ec00000347	curated	TRIM60-mediated inhibition of NF-kappa-B signaling via TAB2 SUMOylation (Human)	20	20	18	18
+gomodel:63f809ec00000611	curated	The CRL2(KLHDC10) complex catalyzes ubiquitination via the DesCEND (destruction via C-end degrons) pathway (Human)	8	8	7	7
+gomodel:63f809ec00001308	curated	EBNA1 hijacks the host kinase CK2 to disrupt PML nuclear bodies. (Human-Epstein-Barr virus)	24	19	24	19
+gomodel:63f809ec00001734	curated	TGF-beta-mediated inhibition of TAF7 via TRIM26	21	19	20	17
+gomodel:63f809ec00001892	curated	TRIM26 activation of TAK1/MAP3K7 via TAB1-K11-linked ubiquitination (Human)	14	14	13	13
+gomodel:6413ac9800000138	curated	p62/SQSTM1 inhibition of TLR4-mediated signaling via ECSIT (Human)	16	16	14	14
+gomodel:6413ac9800000256	curated	MYD88-dependent TLR4 signaling pathway leading to autophagy activation (Human)	39	31	39	31
+gomodel:6413ac9800000654	curated	MYD88-independent TLR4 signaling pathway leading to interferon production (Human)	30	28	29	27
+gomodel:641ce4dc00000050	curated	NOD2 signaling in response to muramyl dipeptide (MDP) leading to NF-kappa-B and MAPK kinase activation (Human)	94	102	77	75
+gomodel:641ce4dc00000214	curated	NOD1 signaling in response to gamma-D-glutamyl-meso-diaminopimelic acid (iE-DAP) leading to NF-kappa-B and MAP kinase activation (Human)	89	80	75	62
+gomodel:641ce4dc00000430	curated	NOD2 localization to the plasma membrane following palmitoylation by ZDHHC5 (Human)	23	27	18	18
+gomodel:641ce4dc00000586	curated	UBL7/TRIM21-mediated ubiquitination of MAVS leading to type I interferon production (Human)	22	22	19	19
+gomodel:641ce4dc00000914	curated	Activation of Nf-kappa-B via ubiquitination and degradation of the NF-kappa-B inhibitor (Human)	39	39	33	30
+gomodel:641ce4dc00001047	curated	Generation of NFKB1 p50 subunit of NF-kappa-B via limited processing by the KPC1 complex (RNF123), leading to NF-kappa-B inhibitor (Human)	29	26	27	24
+gomodel:6438950a00000032	curated	Human metapneumovirus M2-2 inhibition of IRF7 (Human-Metapneumovirus)	20	20	17	17
+gomodel:6438950a00000074	curated	Human metapneumovirus M2-2 inhibition of RIGI-MAVS signaling (Human-Metapneumovirus)	25	23	24	23
+gomodel:6438950a00000624	curated	Activation of the WNK1-SPAK/OSR1 kinase cascade in response to hyperosmotic stress, leading to promote ion influx and prevent ion efflux (Human)	44	43	38	37
+gomodel:6438950a00000714	curated	Regulation of ion transport in the distal nephron by WNK4 (Human)	25	25	21	21
+gomodel:6438950a00000766	curated	Ubiquitination of WNK4 in the distal nephron by KLHL3 and its regulation by phosphorylation and dephosphorylation (Human)	38	39	33	33
+gomodel:6446bfcb00001774	curated	Autophagosome assembly (Human)	156	131	153	128
+gomodel:645d887900000999	curated	BMP7 signaling leading to osteoblast differentiation (Human)	33	24	27	18
+gomodel:645d887900001323	curated	14-3-3 sequestering of ZNRF2 E3 ligase leading to ATP1A1 activity at plasma membrane (Human)	18	18	17	17
+gomodel:645d887900001414	curated	ZNFR1-mediated TLR4 signaling pathway via CAV1 ubiquitination and degradation (Human)	24	23	24	23
+gomodel:645d887900001502	curated	Src-ZNRF1 axis controls TLR3 trafficking (Human)	19	18	19	18
+gomodel:645d887900001795	curated	BMP2 signaling pathway (Human)	24	22	24	21
+gomodel:646ff70100000049	curated	Antibacterial innate immune response to muramyl dipeptide. (Human)	30	30	20	20
+gomodel:646ff70100000239	curated	Negative regulation of signal transduction by p53 class mediator by MORN3. (Human)	17	15	15	13
+gomodel:646ff70100000838	curated	N-terminal myristoylation and palmitoylation of LAMTOR1 mediates its recruitment to lysosome membranes (Human)	22	25	18	18
+gomodel:646ff70100001561	curated	Activation of the mTORC1 signaling by ubiquitination and degradation of GATOR1 subunit DEPDC5 by KLHL22 (Human)	30	31	21	21
+gomodel:646ff70100001795	curated	Activation of the mTORC1 signaling by phosphorylation of GATOR1 subunit DEPDC5 by AKT1 and PIM1 (Human)	19	20	17	17
+gomodel:646ff70100002308	curated	SMAD6 arginine methylation inhibits SMAD1 signaling (Human)	22	22	21	20
+gomodel:646ff70100002557	curated	Negative regulation of autophagy via phosphorylation of ULK1 by canonical mTORC1 signaling (Human)	74	94	58	58
+gomodel:646ff70100002802	curated	Positive regulation of canonical mTORC1 signaling via acetylation of RPTOR by EP300 (Human)	26	28	20	20
+gomodel:646ff70100003456	curated	Inhibition of the canonical mTORC1 signaling via phosphorylation of RPTOR by TBK1 (Human)	19	22	16	16
+gomodel:646ff70100003516	curated	Activation of mTORC1 signaling following phosphorylation of MTOR by TBK1 (Human)	29	38	27	27
+gomodel:646ff70100004025	curated	Activation of the canonical mTORC1 signaling via non-catalytic deubiquitination of RPTOR by OTUB1 (Human)	41	41	35	35
+gomodel:646ff70100004144	curated	Major histocompatibility complex class I (MHC I) peptide loading (Human)	40	37	30	27
+gomodel:646ff70100004457	curated	Phosphorylation of AKT1S1/PRAS40 in response to insulin, relieving AKT1S1/PRAS40 inhibitor activity (Human)	45	55	40	40
+gomodel:646ff70100004848	curated	Activation of the canonical mTORC1 signaling in response to insulin via phosphorylation and inhibition of TSC2 (Human)	55	71	46	46
+gomodel:646ff70100004973	curated	USP38 Lys-33 to Lys-48 transition on TBK1 leading to its degratdation (Human)	28	28	22	22
+gomodel:646ff70100005032	curated	HCMV UL138 substains STAT1 activation during viral latency (Human-Cytomegalovirus)	18	18	17	17
+gomodel:646ff70100005033	curated	Inhibition of FBXW7 by USP38 to prevent MYC degradation (Human)	24	26	21	21
+gomodel:646ff70100005137	curated	IL33-signaling pathway (Human)	36	35	36	35
+gomodel:6482692800000198	curated	Regulation of the canonical mTORC1 signaling via ubiquitination and deubiquitination of RHEB by RNF152 and USP4, respectively (Human)	56	72	49	49
+gomodel:6482692800001514	curated	Inactivation of the canonical mTORC1 signaling via phosphorylation of WDR24 by AMPK in response to glucose starvation (Human)	91	112	72	72
+gomodel:6482692800001739	curated	Inhibition of the canonical mTORC1 signaling via phosphorylation of RPTOR by AMPK in response to glucose starvation (Human)	35	42	25	25
+gomodel:6482692800001813	curated	Inhibition of the canonical mTORC1 signaling following phosphorylation of TSC2 by AMPK in response to glucose starvation (Human)	52	68	45	45
+gomodel:6482692800001927	curated	FOXP3 prevents HDAC2 from deacetylating a regulatory region in the p21 intron	6	6	5	5
+gomodel:6482692800002614	curated	Non-canonical mTORC1 signaling leading to TFEB and TFE3 phosphorylation and inactivation (Human)	60	63	53	53
+gomodel:648d0dc100000075	curated	Positive regulation of autophagy via inhibition of MTOR by DEPTOR (Human)	19	25	16	16
+gomodel:648d0dc100000266	curated	Inhibition of DEPTOR by phosphatidic acid (Human)	23	30	20	20
+gomodel:648d0dc100000321	curated	Phosphorylation of DEPTOR in response to nutrients leads to its ubiquitination and degradation by the SCF(BTRC) complex (Human).	60	89	48	48
+gomodel:648d0dc100000710	curated	Phosphorylation of DEPTOR by SYK impairs its ability to associate with MTOR (Human).	23	29	20	20
+gomodel:648d0dc100000867	curated	Phosphorylation of DEPTOR by MAPK3/ERK1 promotes DEPTOR deubiquitination by USP7 and enhanced protein stability (Human).	28	34	23	23
+gomodel:648d0dc100001272	curated	Inhibition of the non-canonical mTORC1 signaling following phosphorylation of FNIP1 by AMPK in response to mitochondrial stress (Human).	70	74	62	62
+gomodel:648d0dc100001547	curated	Epstein-Barr BILF1 inhibition of NLRP3 inflammasome via MAVS UFMylation (Human-EBV)	19	19	18	18
+gomodel:6494e2e900000134	curated	Regulation of IRF7 activation by enterovirus D68 protein VP3 (Human-enterovirus)	25	25	22	22
+gomodel:6494e2e900000187	curated	TRAF7 modulation of NF-kappa-B via IKBKG and NEMO K-29 ubquitination (Human)	36	57	35	35
+gomodel:6494e2e900000630	curated	enabled by HCFC2 Hsap PMID:28970238	32	32	29	29
+gomodel:6494e2e900001496	curated	MPEG1/perforin-2 forms a pore for to deliver antigens for cross-presentation (Human)	12	12	8	8
+gomodel:6494e2e900002525	curated	SUCNR1 in adipocytes controls energy homeostasis by modulating circadian clock and LEP expression. (Human)	33	8	26	6
+gomodel:64b9cb1500000331	curated	Inhibition of G3BP1 ability to undergo liquid-liquid phase separation for the formation of stress granules following ubiquitination by TRIM21 (Human)	9	12	8	8
+gomodel:64b9cb1500000603	curated	Inhibition of proton channel activity of TMEM175 by LAMP1 and LAMP2 (Human)	18	18	15	15
+gomodel:64c3044100000910	curated	cGAS-STING signaling in the nucleus (Human)	33	45	33	33
+gomodel:64c3044100001129	curated	cGAS-STING signaling in the cytosol (Human)	28	36	28	28
+gomodel:64c3044100001348	curated	Inhibition of cGAS-STING signaling by AURKB (Human)	13	21	12	12
+gomodel:64c3044100001568	curated	Positive regulation of cGAS-STING signaling by TRIM56 (Human)	13	21	12	12
+gomodel:64c3044100001787	curated	Inhibition of cGAS-STING signaling in the nucleus by BANF1 (Human)	32	40	31	31
+gomodel:64c3044100002015	curated	Inhibition of cGAS-STING signaling by PRKDC (Human)	12	20	12	12
+gomodel:64c3044100002205	curated	Activation of cGAS-STING signaling following ubiquitination of CGAS by RNF185 (Human)	15	17	14	14
+gomodel:64d5781900000111	curated	Activation of cGAS-STING signaling following acetylation by KAT5 (Human)	15	23	15	15
+gomodel:64d5781900000281	curated	Inhibition of cGAS-STING signaling following phosphorylation of CGAS by AKT1 (Human)	16	21	16	16
+gomodel:64d5781900000443	curated	Inhibition of cGAS-STING signaling in the cytosol by TREX1 (Human)	15	23	14	14
+gomodel:64d5781900000615	curated	Activation of canonical mTORC1 following glycosylation of RPTOR by OGT in response to glucose sufficiency (Human)	76	93	64	64
+gomodel:64d5781900001969	curated	Role of 14-3-3epsilon (YWHAE) in RIGI signaling pathway (Human)	18	17	16	16
+gomodel:64d5781900002033	curated	Insulin-mediated activation of the ARF6-RAC1 axis in neurite outgrowth (Human)	20	20	17	17
+gomodel:64d5781900002076	curated	Role of ARF6 in CD36 localization to the plasma membrane (Human)	13	11	12	10
+gomodel:64d5781900002111	curated	KDM4D stabilization by TRIM14-USP14 (Human)	15	15	13	10
+gomodel:64e7eefa00000034	curated	QKI shuttle m7G-modified mRNAs into cytoplasmic stress granules (Human).	13	16	10	10
+gomodel:64e7eefa00000065	curated	UAP1 catalyzes pyrophosphorylation of IRF3, promoting IRF3 activation (Human)	15	17	12	12
+gomodel:64e7eefa00001258	curated	Inhibition of ALKBH5 RNA demethylase activity by sumoylation in response to reactive oxygen species (Human)	19	19	17	17
+gomodel:64e7eefa00001834	curated	enabled by KDM1A Hsap PMID:26334721	8	8	7	7
+gomodel:64e7eefa00001978	curated	ALKBH5 is involved in paraspeckle assembly and is regulated by acetylation and deacetylation by KAT8 and HDAC7, respectively (Human).	19	19	17	17
+gomodel:65039e8700000055	curated	Phosphorylation-mediated interactions with TOPBP1 couples TP53BP1 and 9-1-1 in DNA damage checkpoint (Human).	28	34	24	24
+gomodel:65039e8700000196	curated	HTATSF1 and TOPBP1 promote RPA-RAD51 exchange in double-strand break repair via homologous recombination (Human).	43	43	36	36
+gomodel:65039e8700000921	curated	RNF170-mediated ubiquitination of TLR3 leading to TLR3 degradation (Human)	16	15	13	13
+gomodel:65039e8700000967	curated	Kaposi herpesvirus vIRF-1 inhibition of SIRT6 by preventing its deubiquitination (Human-Herpesvirus)	15	15	12	12
+gomodel:65039e8700001110	curated	TRIM69 activation of STK3 by ubiquitination leading to centrosome separation (Human)	18	18	17	17
+gomodel:65288b2200000062	curated	GPR174 signaling pathway (Human)	21	20	20	19
+gomodel:65288b2200000194	curated	STING1 acts as a proton channel and promotes autophagosome assembly (Human)	28	29	26	26
+gomodel:65288b2200000496	curated	Regulation of CGAS activity via palmitoylation and depalmitoylation by ZDHHC9 and LYPLAL1, respectively (Human).	19	27	19	19
+gomodel:65288b2200000643	curated	STING1 trafficking from the endoplasmic reticulum to the ERGIC following phosphorylation by MAP3K7/TAK1, interaction with STEEP1 and association with SEC24C component of COPII vesicles (Human).	48	55	46	46
+gomodel:65288b2200001166	curated	TRIM55 and TRIM21-mediated inhibition of NFKB2 (Human)	26	26	22	22
+gomodel:65288b2200001218	curated	USP9X-TRIM32 modulation of IQCB1 during G1-S (Human)	23	23	19	19
+gomodel:65288b2200001267	curated	USP9X-TRIM32 modulation of IQCB1 during G2-M (Human)	20	20	20	20
+gomodel:653b0ce600000016	curated	Regulation of T-helper 17 cell lineage commitment by acetylation and deacetylation of STAT3 (Human)	54	54	41	41
+gomodel:653b0ce600000202	curated	BRD3 and lncRNA DIGIT form phase-separated condensates to induce endoderm cell differentiation (Human).	16	16	14	14
+gomodel:653b0ce600000382	curated	TAX1BP1-mediated degradation of MAVS by E3 ligase ITCH (Human)	21	21	19	19
+gomodel:653b0ce600000432	curated	TRIM32-TAX1BP1-dependent selective autophagic degradation of TICAM1 (Human)	28	27	25	24
+gomodel:653b0ce600001230	curated	KSHV-ORF57 inhibition of host PKR (Human-HHV8)	23	22	22	20
+gomodel:653b0ce600001285	curated	KSHV-ORF37 inhibition of host inflammasome activation via AIM2 (Human-HHV8)	15	14	12	12
+gomodel:654d809000000010	curated	Regulation of aggrephagy via palmitoylation and depalmitoylation of SQSTM1 by ZDHHC19 and LYPLA1, respectively (Human).	22	29	20	20
+gomodel:654d809000000053	curated	Regulation of aggrephagy via acetylation and deacetylation of SQSTM1 by KAT5 and HDAC6, respectively (Human).	22	29	20	20
+gomodel:654d809000000112	curated	SQSTM1 is involved in aggrephagy by mediating recruitment of ubiquitinated proteins to autophagosomes (Human).	17	24	14	14
+gomodel:654d809000000171	curated	SQSTM1 mediates retention of KEAP1 into p62 bodies (Human).	17	21	16	16
+gomodel:654d809000000248	curated	Regulation of aggrephagy via phosphorylation of SQSTM1 by CK2 (Human).	18	25	16	16
+gomodel:654d809000000794	curated	MicroRNA-4691-3p inhibits the inflammatory response by targeting STING in human dental pulp cells: A laboratory investigation. PMID: 37403426. (Human)	4	4	3	3
+gomodel:654d809000000802	curated	Model of MiR-4691-3p inhibition of cGAS-STING signaling in the cytosol (Human)	46	45	34	33
+gomodel:654d809000001411	curated	RNF144A-mediated K6-linked ubiquitination of STING(Human)	16	15	15	14
+gomodel:654d809000001587	curated	Atg7-mediated autophagosome assembly via ATM-CHK2-TRIM32 axis (Human)	32	30	26	24
+gomodel:654d809000001692	curated	Activation of autophagosome assembly by ATM-CHK2-TRIM32-ATG7 axis (Human)	23	22	16	15
+gomodel:654d809000002692	curated	Maturation and inactivation following cleavage by various caspases (Human).	18	18	18	18
+gomodel:654d809000002825	curated	Regulation of endosomal membrane tethering to cleavage furrow during cytokinesis by the FIP3-Rab11 complex (Human)	47	51	31	31
+gomodel:65692e7e00000049	curated	GBP1 GTPase promotes assembly of the non-canonical inflammasome via association with lipopolysaccharide (Human).	22	22	16	16
+gomodel:65692e7e00000115	curated	PIM1 inhibits the innate immune response by promoting cytosolic retention of GBP1 (Human).	15	15	12	12
+gomodel:65692e7e00000243	curated	Activation of the canonical mTORC1 signaling by PRMT1 in response to S-adenosyl-L-methionine influx (Human)	46	53	33	33
+gomodel:65692e7e00001241	curated	Negative regulation of the Rab11-Rab8-Rabin8 cascade-mediated preciliary trafficking by WDR44 (Human)	27	30	21	21
+gomodel:65692e7e00001542	curated	Inhibition of IL17 signaling by USP25 via TRAF6 (Human)	23	23	22	22
+gomodel:65692e7e00001784	curated	USP25-mediated stabilization of KEAP1 leading to NRF2 degradation (Human)	18	17	16	15
+gomodel:65692e7e00001822	curated	RNF115 inhibition of TLR transport to cell surface (Human)	35	35	31	31
+gomodel:65692e7e00002024	curated	BLVRB negatively regulates insulin signaling by mediating S-nitrosylation of INSR and IRS1 (Human).	22	22	21	20
+gomodel:65a1f4f800000029	curated	USP49 and SIRT7 inhibition of AKT1 via PHLPP1-mediated dephosphorylation of AKT1 (Human)	25	25	23	22
+gomodel:65a1f4f800000391	curated	Phosphorylation of RAD17 by ATM promotes recruitment of NBN and MRN complex to DNA damage sites (Human).	13	13	12	12
+gomodel:65a1f4f800000428	curated	Phosphorylation of MDC1 by CK2 promotes recruitment of NBN and MRN complex to DNA damage sites (Human).	20	31	18	17
+gomodel:65a1f4f800000487	curated	Phosphorylation of H2AX by ATM or ATR promotes recruitment of NBN and MRN complex to DNA damage sites (Human).	15	13	13	12
+gomodel:65a1f4f800000553	curated	Ubiquitination of NBN by PELI1 promotes double-strand break repair via homologous recombination (Human).	21	19	18	17
+gomodel:65a1f4f800000673	curated	Role of USP51 in DNA damage response via DGCR8 deubiquitination (Human)	20	20	19	19
+gomodel:65a1f4f800000855	curated	Initiation of double-strand break repair via homologous recombination by the MRN complex (MRE11-RAD50-NBN) (Human).	41	55	40	38
+gomodel:65a1f4f800001029	curated	SKP2 mediates 'Lys-63'-linked ubiquitination of NBN, promoting double-strand break repair via homologous recombination (Human).	19	23	18	18
+gomodel:65a1f4f800001246	curated	Lactylation of MRE11 by CREBBP and NBN by KAT5 in response to DNA damage promotes double-strand break repair via homologous recombination (Human).	35	50	35	35
+gomodel:65a1f4f800001566	curated	Methylation of MRE11 by PRMT1 in response to DNA damage promotes double-strand break repair via homologous recombination (Human).	12	14	11	11
+gomodel:65a1f4f800001668	curated	Methylation of TP53BP1 by PRMT1 in response to DNA damage promotes double-strand break repair via nonhomologous end joining (Human).	12	13	11	11
+gomodel:65a1f4f800002142	curated	DYNLL1 binds to MRE11 to limit DNA end resection (Human).	17	27	16	16
+gomodel:65a1f4f800002257	curated	ZDHHC5-mediated palmitoylation of NLRP3 activates inflammasome assembly (Human)	19	18	18	17
+gomodel:65a1f4f800002335	curated	C1QBP inhibits the activity of MRE11 (Human).	11	17	11	11
+gomodel:65a1f4f800002442	curated	MRE11 phosphorylation by ATM dissociates MRE11 from C1QBP inhibitor (Human).	16	22	16	16
+gomodel:65a1f4f800002560	curated	Ufmylation of MRE11 promotes ATM activation by the MRN complex (MRE11-RAD50-NBN) (Human).	28	36	28	28
+gomodel:65a1f4f800002665	curated	Sumoylation of MRE11 by PIAS1 promotes retention of the MRN complex (MRE11-RAD50-NBN) to DNA damage sites (Human).	28	36	28	28
+gomodel:65a1f4f800002740	curated	Regulation of TLR9 by palmitoylation (Human)	17	14	15	12
+gomodel:65a1f4f800003391	curated	Hippo signaling core components (Human).	71	71	69	69
+gomodel:65a1f4f800003542	curated	Cell contact inhibition by Hippo signaling (Human).	38	38	33	33
+gomodel:65a1f4f800003760	curated	Hippo signaling positive regulation by TAZ cytoplasmic retention (Human).	50	50	47	47
+gomodel:65bc474400000029	curated	ZDHHC4-mediated palmitoylation of MAVS via CPT1A (Human)	19	19	19	19
+gomodel:65bc474400000069	curated	Regulation of GSK3B phosphorylation by ZDHHC4-mediated palmitoylation (Human)	17	17	16	15
+gomodel:65bc474400000269	curated	Hippo signaling core components, WWC2 variant (Human).	71	71	69	69
+gomodel:65bc474400000403	curated	Hippo signaling core components, WWC3 variant (Human).	71	71	69	69
+gomodel:65bc474400000537	curated	Regulation of Hippo signaling by MAP4K4 (Human).	78	78	76	76
+gomodel:65bc474400000824	curated	Acetylation of IRF3 by KAT8 inhibits type I interferon production (Human)	14	11	13	8
+gomodel:65bc474400000955	curated	Negative regulation of Hippo signaling by STRIPAK complex via STRN4:MAP4K4(Human).	37	39	37	37
+gomodel:65c57c3400000100	curated	Resolution of protein-DNA cross-links by HMCES, BRIP1/FANCJ and SPRTN (Human).	18	31	15	15
+gomodel:65c57c3400001115	curated	Inhibition of SMDT1/EMRE and MCU following cleavage by the m-AAA protease complex (composed of AFG3L2 and SPG7) (Human).	37	53	35	35
+gomodel:65c57c3400001478	curated	Negative regulation of Hippo signaling by SLMAP-STRIPAK complex (Human).	22	22	21	21
+gomodel:65c57c3400002054	curated	Role of RPSA in antiviral proinflammatory cytokine production (Human)	18	17	14	13
+gomodel:65c57c3400002594	curated	Heme catabolic process into urobilinogen (Human)	30	48	27	27
+gomodel:65c57c3400002666	curated	Role of CD53 in T-cell receptor signaling pathway (Human)	19	18	18	17
+gomodel:65d7e4ac00000022	curated	CARD9 regulation by TRIM62/USP15 (Human)	29	27	28	26
+gomodel:65d7e4ac00000082	curated	DUSP22 inhibition of TCR signaling via UBR2 inhibition (Human)	20	20	17	17
+gomodel:65d7e4ac00001084	curated	oxLDL-CD36 interaction leading to TLR4 signaling and subsequent sterile inflammation in macrophages (Human)	25	23	14	14
+gomodel:65d7e4ac00001282	curated	Thrombospondin-1/CD36 inhibition of angiogenesis in endothelial cells (Human)	22	22	18	18
+gomodel:65d7e4ac00001363	curated	Mitochondrial calcium uptake by the uniplex complex composed of SMDT1/EMRE, MICU1, MICU2 and MCU (Human).	26	38	21	21
+gomodel:65d7e4ac00001584	curated	MICU1 inhibits mitochondrial calcium uptake by occluding MCU in absence of calcium (Human).	15	21	14	14
+gomodel:65d7e4ac00001732	curated	Activation of GPR75 by CCL5 in neurons (Human)	17	11	16	10
+gomodel:65d7e4ac00001771	curated	Activation of CCR1 by PF4 leading to monocyte chemotaxis (Human)	9	9	8	8
+gomodel:65d7e4ac00001800	curated	RUFY1 mediates early endosome to Golgi transport. (Human)	22	22	18	18
+gomodel:65d7e4ac00001856	curated	IL7 signaling role in iNKT cells homeostasis (Human)	16	16	12	12
+gomodel:65d7e4ac00002121	curated	Apoptosis-induced by calcium import into mitochondria at ER-mitochondria contact sites mediated by the ITPR1:HSPA9:VDAC1 complex (Human)	30	14	22	11
+gomodel:65d7e4ac00002427	curated	MICA-NKG2D mediated NK cell cytotoxicity (Human)	34	33	28	26
+gomodel:65d7e4ac00002435	curated	MICU3 promotes mitochondrial calcium uptake by MCU in the central nervous system (Human).	27	39	21	21
+gomodel:65d7e4ac00002808	curated	MCUB inhibits mitochondrial calcium uptake by the uniplex complex (composed of SMDT1/EMRE, MICU1, MICU2 and MCU) to prevent calcium overload (Human).	31	43	26	26
+gomodel:65d7e4ac00002910	curated	AKT1 affect mitochondrial calcium uptake in response to rapamycin by mediating phosphorylation of MICU1 (Human).	26	32	20	18
+gomodel:65f3ae5c00000111	curated	Ufmylation pathway (Human).	16	38	12	12
+gomodel:65f3ae5c00000170	curated	Ufmylation of RPL26 following translation termination promotes 60S ribosomal subunit recycling (Human).	33	50	28	28
+gomodel:65f3ae5c00000257	curated	Ufmylation of RPL26 following ribosome stalling promotes 60S ribosomal subunit recycling (Human).	38	55	32	32
+gomodel:65f3ae5c00000420	curated	ULBP1-NKG2D mediated NK cell cytotoxicity on hepatocytes during HCV infection (Human)	10	10	9	8
+gomodel:65f3ae5c00000488	curated	ULBP2-NKG2D mediated NK cell cytotoxicity on astrocytes during JCV infection (Human)	10	10	9	9
+gomodel:65f3ae5c00000585	curated	Ufmylation of CYB5R3 promotes reticulophagy and CYB5R3 degradation (Human).	27	29	20	20
+gomodel:65f3ae5c00001022	curated	UFL1 negatively regulates T-cell activation by mediating ufmylation of PDCD1/PD-1 (Human).	38	38	23	23
+gomodel:65f3ae5c00001357	curated	Ufmylation of TP53/p53 counteracts ubiquitination and degradation of TP53/p53 by MDM2 (Human).	14	14	10	10
+gomodel:65f3ae5c00001388	curated	LR-NK cell activation by the NKp80-AICL interaction (Human)	14	14	12	12
+gomodel:65f3ae5c00001692	curated	STK38 recognizes ufmylated histone H4 in response to DNA damage, leading to ATM activation (Human).	13	14	11	11
+gomodel:65f3ae5c00001868	curated	SLAMF1 acts as viral receptor for Measles virus protein H (Human-Measles virus)	7	7	7	7
+gomodel:65f3ae5c00002132	curated	Control of GABAAR clustering to GABAergic synapses by Gephyrin (Human)	48	41	39	35
+gomodel:6606056e00000234	curated	CD69-OxydizedLDL pair leading to PD-1 expression in T-cells (Human)	23	19	16	13
+gomodel:6606056e00000282	curated	LGALS1-CD69 pair involved in negative regulation of T-helper 17 cell lineage (Human)	20	20	16	16
+gomodel:6606056e00000363	curated	Inhibition by CD69 of S1PR1-mediated T-cell migration (Human)	16	16	13	13
+gomodel:6606056e00000485	curated	UBR5 ubiquitinates ligand-bound RARA and RXRA when RARA and RXRA are not associated with Nuclear receptor coactivators (NCOAs) (Human).	30	30	28	28
+gomodel:6606056e00000767	curated	ITCH and UBR5 catalyzed branched-linked polyubiquitination of TXNIP (Human).	13	13	10	10
+gomodel:6606056e00000859	curated	TREM2 activated by APOE. (Human)	21	19	18	17
+gomodel:6606056e00001308	curated	Retinoic acid binds and activates RARA and RXRA nuclear receptors (Human).	18	18	18	18
+gomodel:6606056e00001371	curated	APP clearance through CLU:TREM2 interaction. (Human)	21	19	18	17
+gomodel:6606056e00001418	curated	TREM2 activated by APOB. (Human)	21	19	18	17
+gomodel:6606056e00001462	curated	TREM2 activated by APOA1. (Human)	21	19	18	17
+gomodel:6606056e00001507	curated	TREM2 activated by APOA2. (Human)	21	19	18	17
+gomodel:6606056e00001551	curated	TREM2 activated by LDL. (Human)	18	16	14	13
+gomodel:6606056e00001598	curated	TREM2 activated by VLDL. (Human)	18	16	14	13
+gomodel:6606056e00001745	curated	UBR4 and KCMF1 ubiquitinate arginylated proteins in response to oxidative stress, leading to degradation of ubiquitinated proteins in autophagosomes (Human)	20	20	12	12
+gomodel:6606056e00002011	curated	CD72 and BCR co-stimulation by sn/RNP self antigen (Human)	22	14	21	14
+gomodel:6606056e00002524	curated	HIV-1 Vif protein hijacks a cullin-5-RING E3 ubiquitin-protein ligase to mediate ubiquitination and degradation of APOBEC3G (Human).	26	26	22	22
+gomodel:66187e4700000078	curated	TREM2 activated by SEMA6D:PLXN1A in dendritic cell. (Human)	19	8	15	6
+gomodel:66187e4700000906	curated	The ECS(SPSB3) complex mediates ubiquitination and degradation of CGAS in the nucleus during mitotic interphase (Human).	26	28	23	23
+gomodel:66187e4700001030	curated	The ECS(SPSB3) complex mediates ubiquitination and degradation of GSK3B-phosphorylated SNAI1 (Human).	23	26	20	20
+gomodel:66187e4700001102	curated	The SCF(FBXO11) complex mediates ubiquitination and degradation of GSK3B-phosphorylated SNAI1 (Human).	19	22	16	16
+gomodel:66187e4700001156	curated	Ferroportin/Hephaestin/Transferrin complex in iron absorption (Human)	32	30	24	22
+gomodel:66187e4700001274	curated	N6 -methyladenosine-modified lncRNA ARHGAP5-AS1 stabilises CSDE1 and coordinates oncogenic RNA regulons in hepatocellular carcinoma. PMID:36354136. (Human)	24	23	24	23
+gomodel:66187e4700001597	curated	The growth hormone receptor signaling pathway (Human).	18	18	18	18
+gomodel:66187e4700001644	curated	Feedback regulation of growth hormone receptor signaling pathway via ubiquitination and degradation of GHR by the ECS(SOCS2) complex (Human).	33	33	31	31
+gomodel:66187e4700002082	curated	The erythropoietin-mediated signaling pathway (Human).	18	16	18	16
+gomodel:66187e4700002129	curated	Feedback regulation of erythropoietin-mediated signaling via ubiquitination and degradation of EPOR by the ECS(SOCS2) complex (Human).	32	31	31	29
+gomodel:66187e4700002599	curated	SECTM1-CD7 interaction leading to cytokine production upon T-cell activation (Human)	18	18	16	16
+gomodel:66187e4700002637	curated	CD21/FCRL5 receptor role in B-cell activation (Human)	23	23	23	23
+gomodel:66187e4700002670	curated	EBV entry into host cell via BLLF1-CR2 interaction (Human-Epstein-Barr virus)	13	12	12	11
+gomodel:66187e4700002704	curated	Inhibition of reelin signaling via ubiquitination and degradation of DAB1 by the ECS(SOCS7) complex in the cortical plate of the developing cerebral cortex (Human).	36	10	29	9
+gomodel:66187e4700002778	curated	The reelin signaling pathway (Human).	20	3	17	3
+gomodel:66187e4700002881	curated	IFNA1-CR2 role in B-cell ISGs induction (Human)	16	12	16	12
+gomodel:66187e4700002956	curated	CD21-CD23 ligand receptor pair modulates IgE production (Human)	9	8	8	7
+gomodel:662af8fa00000002	curated	BTRC is ubiquitinated and degraded by a Cul5-RING ubiquitin ligase complex (Human).	19	23	15	15
+gomodel:662af8fa00002099	curated	GSDMD palmitoylation by ZDHHC5 and ZDHHC9 promotes pyroptosis (Human).	20	20	20	20
+gomodel:662af8fa00002332	curated	CD28/GRB2 axis leading to RAS activation (Human)	34	33	29	29
+gomodel:662af8fa00002457	curated	O-GlcNAcylation of GSDMD by OGT inhibits the non-canonical inflammasome assembly (Human)	17	17	15	15
+gomodel:662af8fa00002877	curated	TRAIL/TRAILR1 interaction leading to apoptosis	28	28	28	28
+gomodel:663d668500000226	curated	VIF-mediated inhibition of STING by PTPN6 (Human-HIV)	25	24	24	23
+gomodel:663d668500000296	curated	Regulation of TNF-alpha-mediated signaling pathway by TMC8 (Human)	23	13	18	9
+gomodel:663d668500000606	curated	Phosphatidylcholine biosynthetic pathway (Human).	19	23	15	15
+gomodel:663d668500000695	curated	Phosphatidylethanolamine biosynthetic pathway (Human).	19	20	15	14
+gomodel:663d668500001246	curated	Pyroptotic cell death mediated by GSDMD and NINJ1 (Human).	23	27	21	21
+gomodel:663d668500001492	curated	TRAIL/TRAILR2 interaction leading to apoptosis	23	23	23	23
+gomodel:663d668500001551	curated	FASL-FAS interaction leading to apoptosis (human)	18	18	18	18
+gomodel:663d668500001599	curated	CD40-CD40L distal activation of TRAF6 (Human)	13	12	13	12
+gomodel:663d668500001704	curated	CD40-CD40L proximal activation of TRAF2 and TRAF5 (Human)	18	17	18	17
+gomodel:663d668500002770	curated	Bacterial flagellin recognition by TLR5 (Human)	12	12	12	12
+gomodel:663d668500002824	curated	Activin E signaling pathway leading to inhibition of adipose tissue development (Human)	19	12	19	12
+gomodel:663d668500003144	curated	TGFB1-mediated signaling pathway (Human)	18	18	18	18
+gomodel:663d668500003182	curated	TGFB2-mediated signaling pathway (Human)	18	15	18	15
+gomodel:663d668500003232	curated	TGFB3-mediated signaling pathway (Human)	18	15	18	15
+gomodel:665912ed00000552	curated	Cholesterol synthesis regulation by Cholesin and GPR146	29	29	26	26
+gomodel:665912ed00001822	curated	GPCR NPFFR1 activation by neuropeptide NPFF. (Human)	13	11	13	11
+gomodel:665912ed00001850	curated	GPCR NPFFR1 activation by neuropeptides RFRP-1 and RFRP-3. (Human)	13	12	13	12
+gomodel:665912ed00001925	curated	GPCR NPFFR2 activation by neuropeptide NPFF. (Human)	13	11	13	11
+gomodel:665912ed00002788	curated	NK T cell activation by BAG6:NCR3 interaction. (Human)	9	9	8	8
+gomodel:665912ed00002806	curated	NK T cell activation by NCR3LG1:NCR3 interaction. (Human)	9	8	8	7
+gomodel:665912ed00002823	curated	NK T cell inhibition by LGALS3:NCR3 interaction. (Human)	14	13	13	12
+gomodel:665912ed00002863	curated	NK T cell activation by Heparan Sulfate:NCR3 interaction. (Human)	6	6	4	4
+gomodel:665912ed00002885	curated	PTGER1, prostaglandin E2 receptor. (Human)	11	10	9	8
+gomodel:665912ed00003542	curated	Angiopoietin-1-Thrombomodulin pair inhibiting Protein C activation (Human)	20	20	19	19
+gomodel:665912ed00003594	curated	Angiopoietin-2-Thrombomodulin pair inhibiting Protein C activation (Human)	20	20	19	19
+gomodel:666b894f00000010	curated	PF4-Thrombomodulin pair activating Protein C activation (Human)	20	20	19	19
+gomodel:666b894f00000196	curated	CD93/Multimerin-2/β1 integrin complex function in angiogenesis (Human)	16	15	13	13
+gomodel:666b894f00000232	curated	Thrombin-Thrombomodulin pair activating Protein C activation (Human)	20	20	19	19
+gomodel:666b894f00000332	curated	HSPA8-IGSF8 pair involved in dendritic cell migration (Human)	9	9	8	8
+gomodel:666b894f00000352	curated	CD70-CD27 ligand receptor in T cell activation (Human)	31	31	23	23
+gomodel:666b894f00000484	curated	HTR1A-mediated serotonin signaling via G-alpha-i (inhibitory), inhibiting adenylate cyclase) (Human).	13	13	13	11
+gomodel:666b894f00000518	curated	HTR1D-mediated serotonin signaling via G-alpha-i (inhibitory), inhibiting adenylate cyclase) (Human).	13	13	13	11
+gomodel:666b894f00000542	curated	HTR1E-mediated serotonin signaling via G-alpha-i (inhibitory), inhibiting adenylate cyclase) (Human).	13	13	13	11
+gomodel:666b894f00000566	curated	HTR1F-mediated serotonin signaling via G-alpha-i (inhibitory), inhibiting adenylate cyclase) (Human).	13	13	13	11
+gomodel:666b894f00000604	curated	PTGER4, prostaglandin E2 receptor via GNAS. (Human)	11	11	9	9
+gomodel:666b894f00001059	curated	PTGER2, prostaglandin E2 receptor. (Human)	9	9	9	9
+gomodel:666b894f00001077	curated	HTR2A-mediated serotonin signaling via G-alpha-q (phospholipase c-activating, IP3, DAG) (Human).	15	16	15	15
+gomodel:666b894f00001139	curated	PTGER4, prostaglandin E2 receptor involved in negative regulation of inflammatory response in macrophages. (Human)	30	24	24	19
+gomodel:666b894f00001459	curated	HTR2B-mediated serotonin signaling via G-alpha-q (phospholipase c-activating, IP3, DAG) (Human).	15	18	15	15
+gomodel:666b894f00001488	curated	HTR2C-mediated serotonin signaling via G-alpha-q (phospholipase c-activating, IP3, DAG) (Human)	16	17	16	16
+gomodel:666b894f00001546	curated	"HTR4-mediated serotonin signaling G-alpha-s (""stimulatory"", activating adenylate cyclase) (Human)."	13	15	13	13
+gomodel:666b894f00001836	curated	HTR5A-mediated serotonin signaling via G-alpha-i (inhibitory), inhibiting adenylate cyclase) (Human).	13	13	13	11
+gomodel:666b894f00001912	curated	PTGER4, prostaglandin E2 receptor via GNAI1. (Human)	11	11	9	9
+gomodel:666b894f00002018	curated	"HTR6-mediated serotonin signaling G-alpha-s (""stimulatory"", activating adenylate cyclase) (Human)."	13	15	13	13
+gomodel:666b894f00002043	curated	"HTR7-mediated serotonin signaling G-alpha-s (""stimulatory"", activating adenylate cyclase) (Human)."	13	15	13	13
+gomodel:667dfe8d00000011	curated	CD48-CD244 ligand receptor binding in NK cell activation (Human)	31	30	26	25
+gomodel:667dfe8d00000012	curated	"TAAR1-mediated signaling G-alpha-s (""stimulatory"", activating adenylate cyclase) following activation by beta-phenylethylamine (Human)."	13	19	13	13
+gomodel:667dfe8d00000048	curated	TAAR1-mediated signaling via G-alpha-i (inhibitory), inhibiting adenylate cyclase) following activation by cadaverine (Human).	13	16	13	11
+gomodel:667dfe8d00000109	curated	TAAR1-mediated signaling via G-alpha-q (phospholipase c-activating, IP3, DAG) following activation by cyclohexylamine (Human).	15	18	15	15
+gomodel:667dfe8d00000146	curated	TAAR1-mediated signaling via G-alpha-q (phospholipase c-activating, IP3, DAG) following activation by trimethylamine (Human).	15	18	15	15
+gomodel:667dfe8d00000179	curated	TAAR1-mediated signaling via G-alpha-i (inhibitory), inhibiting adenylate cyclase) following activation by trimethylamine (Human).	13	16	13	11
+gomodel:667dfe8d00000211	curated	"TAAR1-mediated signaling G-alpha-s (""stimulatory"", activating adenylate cyclase) following activation by trimethylamine (Human)."	13	19	13	13
+gomodel:667dfe8d00000454	curated	Histamine/Histamine H1 ligand/receptor (Human)	11	15	9	9
+gomodel:667dfe8d00000848	curated	Role of IGFBP2/PTPRB in osteoblast differentitiation (Human)	17	17	17	17
+gomodel:6690711d00001696	curated	AARS1 mediates lactylation and inactivation of p53/TP53 (Human).	15	19	15	15
+gomodel:6690711d00001733	curated	Beta-alanine inhibits the lactyltransferase activity of AARS1 (Human).	12	16	12	12
+gomodel:6690711d00001806	curated	SIRT1 mediates delactylation of YAP1 and TEAD1, promoting inactivation of Hippo signaling (Human).	15	19	15	15
+gomodel:6690711d00002607	curated	ANG tRNA ribonuclease activity inhibits translation in response to stress (Human).	21	21	21	21
+gomodel:6690711d00002652	curated	RNH1 inhibits the tRNA ribonuclease activity of ANG in the cytoplasm in absence of stress (Human).	21	21	21	21
+gomodel:66a3e0bb00000922	curated	PAQR3 mediates PPARG polyubiquitination by STUB1 in macrophages. (Human)	19	5	14	5
+gomodel:66a3e0bb00000989	curated	ARID3C is a transcription factor involved in macrophage differentiation. (Human)	14	14	11	11
+gomodel:66a3e0bb00001036	curated	IGF1-mediated signaling via IGF1R receptor (Human)	18	17	18	16
+gomodel:66a3e0bb00001076	curated	IGF2-mediated signaling via IGF1R receptor (Human)	18	16	18	15
+gomodel:66a3e0bb00001159	curated	Signaling by Adrenomedullin mediated by ADM ligand activating CALCRL-RAMP2 receptor complex (Human)	24	26	22	22
+gomodel:66a3e0bb00001555	curated	Signaling by Adrenomedullin mediated by ADM ligand activating CALCRL-RAMP3 receptor complex (Human)	24	26	22	22
+gomodel:66a3e0bb00001633	curated	Signaling by Adrenomedullin mediated by ADM2 ligand activating CALCRL-RAMP3 receptor complex (Human)	24	26	22	22
+gomodel:66a3e0bb00001687	curated	Signaling by Calcitonin/CGRP mediated by CALCA/CGRP1 ligand activating CALCRL-RAMP1 receptor complex (Human)	24	26	22	22
+gomodel:66a3e0bb00001742	curated	Signaling by Calcitonin/CGRP mediated by CALCB/CGRP2 ligand activating CALCRL-RAMP1 receptor complex (Human)	24	25	22	22
+gomodel:66a3e0bb00001796	curated	Signaling by Amylin mediated by IAPP ligand activating CALCR-RAMP1 (AMYR1) receptor complex (Human)	24	24	22	21
+gomodel:66a3e0bb00001882	curated	Signaling by Amylin mediated by IAPP ligand activating CALCR-RAMP2 (AMYR2) receptor complex (Human)	24	24	22	21
+gomodel:66a3e0bb00001935	curated	Signaling by Amylin mediated by IAPP ligand activating CALCR-RAMP3 (AMYR3) receptor complex (Human)	24	24	22	21
+gomodel:66a3e0bb00002104	curated	ITPRIPL1 is a ligand of CD3E that negatively regulates TCR signaling pathway. (Human)	40	40	33	33
+gomodel:66a3e0bb00002740	curated	TMEFF1 restricts herpes simplex virus 1 (HHV-1) infection in the brain by blocking the association between NECTIN1 and the viral envelope glycoprotein D (Human).	15	21	14	13
+gomodel:66a3e0bb00002776	curated	TMEFF1 restricts herpes simplex virus 1 (HHV-1) in the brain by blocking the association between MYH9 and the viral envelope glycoprotein B (Human).	15	14	14	13
+gomodel:66a3e0bb00002793	curated	TMEFF1 restricts herpes simplex virus 1 (HHV-1) in the brain by blocking the association between MYH10 and the viral envelope glycoprotein B (Human).	14	13	13	12
+gomodel:66a3e0bb00002890	curated	Thrombopoeitin-mediated signaling pathway (Human)	18	18	18	18
+gomodel:66b5638000000025	curated	BSGT/GLUT1-mediated cone survival via NXNL1 ligand (Human)	14	14	12	12
+gomodel:66b5638000000102	curated	PVR-CD226 mediated NK-cell cytotoxicity (Human)	18	17	18	17
+gomodel:66b5638000000808	curated	Ubiquitination and degradation of NFE2L2/NRF2 by KEAP1 in absence of stress (Human).	17	17	17	17
+gomodel:66b5638000000873	curated	EIF2AK3/PERK phosphorylates NFE2L2/NRF2 in response to unfolded protein response, preventing the ubiquitination of NFE2L2/NRF2 by KEAP1 (Human).	17	14	16	14
+gomodel:66b5638000001291	curated	NECTIN2-CD226 mediated NK-cell cytotoxicity (Human)	18	17	18	17
+gomodel:66b5638000001329	curated	ATAD3A inhibits the PERK-mediated unfolded protein response in mitochondria by inhibiting EIF2AK3/PERK (Human).	23	26	21	19
+gomodel:66b5638000001665	curated	Signaling by Calcitonin mediated by CALCA/CT ligand activating CALCR-RAMP2 (AMYR2) receptor complex (Human)	24	25	22	22
+gomodel:66b5638000001719	curated	AKT1 inhibits EIF2AK3/PERK (Human).	22	22	21	14
+gomodel:66b5638000001772	curated	Signaling by Calcitonin mediated by CALCA/CT ligand activating CALCR receptor (Human)	18	20	17	17
+gomodel:66b5638000001825	curated	Signaling by Amylin mediated by IAPP ligand activating CALCR receptor (Human)	18	19	17	16
+gomodel:66b5638000001968	curated	PVR-TIGIT pair inhibits NK cell mediated cytotoxicity (Human)	22	22	22	22
+gomodel:66b5638000002031	curated	NECTIN2-TIGIT pair inhibits NK cell mediated cytotoxicity (Human)	22	22	22	22
+gomodel:66b5638000002087	curated	NECTIN4-TIGIT pair inhibits NK cell mediated cytotoxicity (Human)	8	8	8	8
+gomodel:66b5638000002273	curated	GRIM1 activates GRID2 via GNAQ in Purkinje cells (Human).	29	28	24	24
+gomodel:66b5638000002450	curated	GRIM1 GPCR signaling in Purkinje cells (Human).	24	23	22	21
+gomodel:66b5638000002510	curated	ICOSLG-ICOS pair activates T follicular helper cell differentiation (Human)	18	18	18	18
+gomodel:66b5638000002630	curated	GRIM1 activates GRID1 via GNAQ in dopamine neurons (Human).	29	23	24	20
+gomodel:66b5638000002701	curated	IL13RA2-mediated alternative IL13 pathway leading to TGFB1 production (Human)	20	20	20	20
+gomodel:66c7d41500000163	curated	Signaling by Calcitonin/CGRP mediated by CALCA/CGRP1 ligand activating CALCR-RAMP1 (AMYR1) receptor complex (Human)	24	25	22	21
+gomodel:66c7d41500000427	curated	Zika virus NS5 inhibition of STAT2 signaling via ZSWIM8 (Human-Zika virus)	20	19	18	17
+gomodel:66c7d41500000715	curated	CLEC12A acts as an inhibitor of neutrophil activation (Human).	18	19	15	14
+gomodel:66c7d41500000754	curated	Dengue virus NS5 inhibition of STAT2 signaling via UBR4 (Human)	15	15	13	13
+gomodel:66c7d41500002413	curated	DDX41 activation of the cGAS-STING signaling (Human)	19	19	19	19
+gomodel:66c7d41500002513	curated	DDX39A inhibition of immune related RNA export to the cytoplasm (Human)	21	21	20	20
+gomodel:66e382fb00000178	curated	Signaling by Vasoactive Intestinal Peptide/VIP mediated by VIPR1 receptor (Human)	18	20	17	17
+gomodel:66e382fb00000254	curated	Signaling by Vasoactive Intestinal Peptide/VIP mediated by VIPR2 receptor (Human)	18	20	17	17
+gomodel:66e382fb00000408	curated	Signaling by PACAP/ADCYAP1 mediated by VIPR1 receptor (Human)	19	21	17	17
+gomodel:66e382fb00000449	curated	Signaling by PACAP/ADCYAP1 mediated by VIPR2 receptor (Human)	19	21	17	17
+gomodel:66e382fb00000583	curated	Signaling by PACAP/ADCYAP1 mediated by PAC1R/ADCYAP1R1 receptor (Human)	18	20	17	17
+gomodel:66e382fb00001097	curated	BMP3 signaling leading to bone formation inhibition (Human)	23	19	23	19
+gomodel:66e382fb00001148	curated	BMP3b/GDF10 signaling leading to bone formation inhibition (Human)	21	18	21	18
+gomodel:66e382fb00001232	curated	BMP4 signaling pathway (Human)	31	20	25	20
+gomodel:66e382fb00001388	curated	BMP5 role in dendritic growth via SMAD1 (Human)	11	8	11	8
+gomodel:66e382fb00001412	curated	mTORC2 signaling (Human).	27	27	24	24
+gomodel:66e382fb00001468	curated	EP300 activates the mTORC2 pathway by mediating acetylation of RICTOR (Human).	20	20	18	18
+gomodel:66e382fb00001531	curated	GSK3B inhibits the mTORC2 pathway by mediating phosphorylation of RICTOR in response to endoplasmic reticulum stress (Human).	21	21	18	18
+gomodel:66e382fb00001583	curated	TRAF2 and OTUD7B regulate assembly and disassembly of mTORC1 and mTORC2 by mediating ubiquitination and deubiquitination of MLST8, respectively (Human).	25	25	21	21
+gomodel:66e382fb00001606	curated	Hepcidin induction by BMP6 signaling (Human)	41	31	35	25
+gomodel:66e382fb00001786	curated	Hepcidin induction by BMP2/BMP6 complex signaling (Human)	41	35	36	30
+gomodel:66e382fb00001913	curated	mTORC1 inhibits mTORC2 signaling via phosphorylation of RICTOR and MAPKAP1 by RPS6KB1 (Human).	34	34	31	27
+gomodel:66e382fb00001997	curated	mTORC2 phosphorylates IMP1/IGF2BP1 to promote IGF2 production (Human).	10	7	10	7
+gomodel:66e382fb00002105	curated	BMP8A role in spermatogenesis via SMAD1, SMAD5 and SMAD9 (Human)	34	21	24	14
+gomodel:66e382fb00002243	curated	BMP8B role in adipocyte differentiation inhibition (Human)	20	10	17	10
+gomodel:66e382fb00002293	curated	Signaling by Secretin/SCT mediated by SCTR receptor (Human)	17	18	17	14
+gomodel:66e382fb00002599	curated	TBK1 activates the mTORC2 signaling by mediating phosphorylation of MTOR (Human).	15	11	14	10
+gomodel:66e382fb00002662	curated	mTORC1 and mTORC2 inhibit insulin receptor signaling by promoting ubiquitination and degradation of IRS1 by the CUL7(FBXW8) complex (Human).	36	24	28	20
+gomodel:66e382fb00002738	curated	ZDHHC1 promotes activation of the NLRP3 inflammasome by mediating palmitoylation of NLRP3, leading to NLRP3 phosphorylation by LATS1 and activation of NLRP3 by NEK7 (Human)	23	29	21	21
+gomodel:66f5faaa00000026	curated	AARS2 mediates lactylation and inactivation of CGAS (Human)	19	24	19	19
+gomodel:66f5faaa00000112	curated	TRAF6 and HUWE1 catalyze branched-linked polyubiquitination that promote NF-kappa-B signaling (Human).	41	43	31	31
+gomodel:66f5faaa00000763	curated	NSUN4 catalyzes RNA 5-methylcytosine mark on mitochondrial double-stranded RNAs, which are recognized by C1QBP, promoting RNA degradation by the mitochondrial degradosome complex (Human).	14	14	11	11
+gomodel:67086be200001578	curated	Negative regulation of BNIP3 and BNIP3L via PPTC7 and FBXL4 (Human)	22	22	20	20
+gomodel:67086be200002801	curated	Regulation of P4HB/PDI enzyme by Galectin/LGALS9 (Human)	10	10	8	8
+gomodel:67086be200002905	curated	Signaling by Galectin/LGALS9 mediated by HAVCR2/TIM-3 receptor (Human)	8	8	8	8
+gomodel:67086be200002981	curated	Negative regulation of Amyloid-beta precursor protein/APP processing by SORL1 (Human)	13	13	10	10
+gomodel:671ae02600000676	curated	GDF8 role in trophoblast invasion (Human)	27	23	25	23
+gomodel:671ae02600001912	curated	RNF39-mediated inhibition of RLR signaling pathway via K48 ubiquitination of DDX3X (Human)	19	19	19	19
+gomodel:671ae02600001961	curated	RNF39-mediated activation of cGAS-STING via K63 ubiquitination of STING1 (Human)	20	20	18	17
+gomodel:671ae02600002051	curated	Signaling by Apelin/APLN mediated by APLNR receptor (Human)	31	36	27	26
+gomodel:671ae02600002262	curated	Negative regulation of canonical NF-kappaB signal transduction by CHRNA7 in macrophages (Human).	36	36	28	28
+gomodel:671ae02600002382	curated	Negative regulation of NF-kappaB signal transduction via STAT3 by CHRNA7 in macrophages (Human).	43	33	33	27
+gomodel:671ae02600002587	curated	Signaling by APELA mediated by APLNR receptor (Human)	25	26	23	23
+gomodel:671ae02600002661	curated	Negative regulation of cytokine production involved in inflammatory response via STAT3 by CHRNA7 in macrophages (Human).	24	14	19	11
+gomodel:671ae02600002752	curated	BFAR modulation of the unfolded protein response (UPR) via TMBIM6 (Human)	18	18	17	17
+gomodel:671ae02600002812	curated	Negative regulation of cytokine production involved in inflammatory response via STAT3 by CHRNA7 in macrophages (Mouse).	17	17	3	3
+gomodel:671ae02600003194	curated	Negative regulation of cytokine production involved in inflammatory response via calcium influx by CHRNA7 homopentameric and PKC signaling in macrophages (Human).	29	9	22	7
+gomodel:671ae02600003459	curated	P2RY8-mediated signaling via G-alpha-13activating RhoA following activation by S-geranylgeranyl-glutathione (Human).	16	18	16	16
+gomodel:67369e7600000015	curated	NK-cell activation by HLA-E via KLRD1-KLRC2 receptor complex (Human)	19	19	16	15
+gomodel:67369e7600000521	curated	Regulation of HAVCR2/TIM-3 receptor by ZDHHC9-mediated palmitoylation (Human)	20	19	17	17
+gomodel:67369e7600001439	curated	(CHRNA7)3:(CHRNB2)2 acetylcholine receptor signaling pathway gated by amyloid beta complex, calcium transport. (Human)	20	18	15	14
+gomodel:67369e7600001853	curated	Negative role of BTLA in T cell proliferation upon binding to TNFRSF14 (Human)	13	12	13	12
+gomodel:67369e7600002455	curated	GluR2/GluR4 receptor signaling upon glutamate binding (Human)	15	14	14	14
+gomodel:67369e7600002467	curated	LINCR amplifies the TLR-mediated signals through direct degradation of MKP1 (Human)	17	14	17	14
+gomodel:67369e7600004124	curated	Resolvin D2/GPR18-mediated activation of phagocytosis (Human)	18	18	17	17
+gomodel:67369e7600005223	curated	Regulation of appetite by (CHRNA3)3:(CHRNB4)2 nAChR activated by nicotine in POMC neurons. (Human)	19	19	15	15
+gomodel:675b862c00000861	curated	GluR2/GluR3 receptor signaling upon glutamate binding (Human)	15	14	14	14
+gomodel:678073a900001471	curated	NLRP3 ubiquitination by TRIM65 leading to inhibition of inflammasome formation (Human)	15	14	13	12
+gomodel:678073a900001503	curated	Ubiquitination of RIGI and MAVS by MARCHF5 leading to inhibition of cytosolic pattern recoognition pathway (Human)	20	20	19	19
+gomodel:678073a900001594	curated	MARCHF5-mediated activation of cGAS-STING via K63 ubiquitination of STING1 (Human)	20	20	18	17
+gomodel:678073a900001673	curated	Inhibin A-mediated suppression of activin A signaling pathway (Human)	22	22	21	21
+gomodel:6796b94c00002938	curated	Transcription-coupled nucleotide-excision repair by ERRC6, ERCC8, ELOF1 and UVSSA (Human).	26	26	23	23
+gomodel:6796b94c00002996	curated	Leukocyte cell-cell adhesion mediated by ICAM1 receptor ligand and integrin ITGAL:ITGB2 complex receptor (HUMAN)	13	17	10	10
+gomodel:6796b94c00004996	curated	Sars-CoV2 entry into host cell (HUman-SARS-CoV-2)	29	28	24	22
+gomodel:6796b94c00005197	curated	The SCF(FBXO31) complex mediates ubiquitination of proteins amidated in response to oxidative stress (Human).	21	23	13	13
+gomodel:6796b94c00005540	curated	MDM2 is ubiquitinated and degraded by the SCF(FBXO31) complex following DNA damage, promoting signal transduction by TP53/p53 (Human).	27	27	21	21
+gomodel:6796b94c00006015	curated	FBXO31 is ubiquitinated and degraded by the APC/C complex (Human).	14	14	13	13
+gomodel:6796b94c00006045	curated	Yersinia YopJ inhibits the MAPK cascade by mediating acetylation of MAP2K6, preventing phosphorylation and activation of MAP2K6 (Y.pseudotuberculosis and Human)	22	24	21	20
+gomodel:6796b94c00006250	curated	MAP2K6 is ubiquitinated and degraded by the SCF(FBXO31) complex following DNA damage (Human).	29	31	25	24
+gomodel:6796b94c00006325	curated	The SCF(FBXO31) complex mediates ubiquitination and degradation of FBXO46 following DNA damage (Human).	23	23	19	19
+gomodel:6796b94c00006392	curated	The SCF(FBXO46) complex mediates ubiquitination and degradation of FBXO31 in absence of stress (Human).	15	15	14	14
+gomodel:67b1629100000368	curated	Inhibition of FBXW7 by USP5 to prevent FOXM1 degradation (Human)	25	25	21	20
+gomodel:67b1629100000802	curated	"ADGRD1-mediated signaling G-alpha-s (""stimulatory"", activating adenylate cyclase) following activation by 5alpha-dihydrotestosterone (Human)."	16	18	13	13
+gomodel:67b1629100000848	curated	The ERK1/USP5 axis deubiquitinates and stabilizes PDCD1/PD-1 (Human).	27	27	20	20
+gomodel:67b1629100001260	curated	"ADGRG2-mediated signaling G-alpha-s (""stimulatory"", activating adenylate cyclase) following activation by dehydroepiandrosterone (Human)."	15	17	13	13
+gomodel:67b1629100001426	curated	USP5 deubiquitnation of YTHDF1 after activation by insulin-MTOR axis (Human)	28	28	26	26
+gomodel:67b1629100002092	curated	Cardiolipin metabolic process (GO:0032048) (Human)	40	24	33	22
+gomodel:67b1629100002643	curated	ADGRG1-mediated signaling via G-alpha-13activating RhoA following activation by 17alpha-hydroxypregnenolone (Human).	18	19	17	16
+gomodel:67b1629100002705	curated	Activin A signaling pathway (Human)	23	23	23	23
+gomodel:67b1629100003101	curated	"ADGRF1-mediated signaling G-alpha-s (""stimulatory"", activating adenylate cyclase) following activation by N-docosahexaenoylethanolamine (synaptamide) (Human)."	13	15	13	13
+gomodel:67b1629100003158	curated	RAB39A and RAB2A-induced HOPS-mediated autophagosome-lysosome fusion (Human)	41	36	39	34
+gomodel:67b1629100003698	curated	ADGRG6-mediated signaling via G-alpha-i (inhibitory), inhibiting adenylate cyclase) following activation by 17alpha-hydroxyprogesterone (Human).	13	13	13	11
+gomodel:67b1629100003733	curated	ADGRG6-mediated signaling via G-alpha-i (inhibitory), inhibiting adenylate cyclase) following activation by progesterone (Human).	13	13	13	11
+gomodel:67b1629100003856	curated	ARMC5 mediates RNA polymerase II transcription initiation surveillance by mediating ubiquitination and degradation of POLR2A (Human).	39	45	35	35
+gomodel:67c10cc400001727	curated	"GPR4-mediated signaling via G-alpha-s (""stimulatory"", activating adenylate cyclase) following activation by protons (Human)."	15	17	13	13
+gomodel:67c10cc400001765	curated	"GPR65-mediated signaling via G-alpha-s (""stimulatory"", activating adenylate cyclase) following activation by protons (Human)."	15	17	13	13
+gomodel:67c10cc400001896	curated	GPR68-mediated signaling via G-alpha-q (phospholipase c-activating, IP3, DAG) following activation by protons (Human).	17	17	15	15
+gomodel:67c10cc400004342	curated	CASR-mediated signaling via G-alpha-i (inhibitory), inhibiting adenylate cyclase) following activation by extracellular calcium (Human).	15	16	13	11
+gomodel:67c10cc400004380	curated	CASR-mediated signaling via G-alpha-q (phospholipase c-activating, IP3, DAG) following activation by extracellular calcium (Human).	22	19	17	17
+gomodel:67c10cc400004457	curated	CASR-mediated signaling via G-alpha-i (inhibitory), inhibiting adenylate cyclase) promotes assembly of the NLRP3 inflammasome (Human).	22	21	17	14
+gomodel:67c10cc400004508	curated	"PTH1R-mediated signaling via G-alpha-s (""stimulatory"", activating adenylate cyclase) following activation by parathyroid hormone (PTH) (Human)."	17	19	17	17
+gomodel:67c10cc400004549	curated	"PTH1R-mediated signaling via G-alpha-s (""stimulatory"", activating adenylate cyclase) following activation by Parathyroid hormone-related protein (PTHLH) (Human)."	17	19	17	17
+gomodel:67c10cc400004816	curated	The ECS(RAB40C) complex mediates ubiquitination and degradation of ANKRD28 during cell migration (Human)	21	21	17	17
+gomodel:67c10cc400004900	curated	Regulation of lipid droplet formation by RAB40C and DAB2IP (Human)	8	8	8	8
+gomodel:67c10cc400005003	curated	GPR15/GPR15LG signaling via G-alpha-i (inhibiting adenylate cyclase (Human)	20	20	17	15
+gomodel:67c10cc400005105	curated	Adropin-GPR19 axis regulating energy homeostasis (Human)	20	16	20	16
+gomodel:67c10cc400005671	curated	The classical complement pathway (Human).	80	85	68	68
+gomodel:67c10cc400005742	curated	AMH-AMHR2 signaling leading to anti-mullerian signaling pathway (Human)	19	18	19	18
+gomodel:67c10cc400005877	curated	NPPA activation of NPR1 receptor regulating vascular permeability (Human)	19	17	18	16
+gomodel:67c10cc400007645	curated	NPPB activation of NPR1 receptor regulating vascular permeability (Human)	19	18	18	17
+gomodel:67c10cc400007867	curated	Role of NPR3 as receptor for OSTN (Human)	23	21	23	21
+gomodel:67c10cc400008763	curated	CD59 inhibits formation of the membrane attack complex, protecting self-cells (Human).	17	17	16	16
+gomodel:67c10cc400009046	curated	Clusterin (CLU) inhibits formation of the membrane attack complex (Human).	17	19	16	16
+gomodel:67c10cc400009089	curated	EGF signaling pathway (Human)	23	23	23	23
+gomodel:67c10cc400009138	curated	ANTXR1/PLAU interaction leading to activation of the EGF signaling pathway (Human)	27	27	27	27
+gomodel:67e5e74400000671	curated	The lectin complement pathway following activation by MBL2 lectin (Human).	79	84	66	66
+gomodel:67e5e74400000919	curated	The lectin complement pathway following activation by FCN1 lectin (Human).	79	84	66	66
+gomodel:67e5e74400001094	curated	The lectin complement pathway following activation by FCN2 lectin (Human).	79	84	66	66
+gomodel:67e5e74400001269	curated	The lectin complement pathway following activation by FCN3 lectin (Human).	79	84	66	66
+gomodel:67e5e74400001614	curated	The alternative complement pathway (Human).	52	53	44	44
+gomodel:67e5e74400001887	curated	CCL15-CCR1 association leading to inflammatory response (Human)	27	26	27	26
+gomodel:67e5e74400001888	curated	The GZMK complement pathway (Human).	63	68	52	52
+gomodel:67e5e74400002539	curated	CCL2-CCR2 signaling via GNAI1 (Human)	13	13	13	13
+gomodel:67e5e74400002640	curated	CCL2-CCR3 signaling via GNAI1 (Human)	13	13	13	13
+gomodel:67e5e74400002668	curated	CCL5-CCR1 axis promotes neuroinflammation via ERK1/ERK2 (Human)	26	19	20	18
+gomodel:67e5e74400002819	curated	CCL7-CRR1 signaling leading to canonical NF-kappa activation in macrophages (Human).	41	41	37	37
+gomodel:67e5e74400004179	curated	R-carvone-OR4C12 receptor pair (Human)	10	5	9	4
+gomodel:67e5e74400004191	curated	CXCR4-mediated signaling via G-alpha-i (inhibitory), inhibiting adenylate cyclase) following activation by CXCL12/SDF-1 (Human).	20	22	17	15
+gomodel:67e5e74400004286	curated	"AVPR2 -mediated signaling G-alpha-s (""stimulatory"", activating adenylate cyclase) following activation by vasopressin (AVP) (Human)."	18	20	17	17
+gomodel:67f85f2b00000459	curated	HLA-C triggers CD160-mediated NK-cell cytotoxicity (Human)	20	19	20	19
+gomodel:67f85f2b00000823	curated	Ghrelin-GHSR pair leading to G-alphaQ activation (Human)	17	17	17	17
+gomodel:67f85f2b00001619	curated	CD180-CD19 activation of B-cells by LPS (Human)	19	11	19	10
+gomodel:67f85f2b00004288	curated	C3AR1-mediated signaling via G-alpha-i (inhibitory), inhibiting adenylate cyclase) following activation by anaphylatoxin C3a (Human).	19	20	17	15
+gomodel:67f85f2b00004380	curated	C5AR1-mediated signaling via G-alpha-i (inhibitory), inhibiting adenylate cyclase) following activation by anaphylatoxin C5a (Human).	19	20	17	15
+gomodel:67f85f2b00004426	curated	Desensitization of C5AR1-mediated signaling following phosphorylation by GRK2 or GRK3 (Human).	29	20	23	17
+gomodel:680ad14200002702	curated	GPR25 G protein-coupled receptor signaling following activation by CXCL17 (Human).	13	17	11	11
+gomodel:680ad14200002791	curated	GPR35-mediated signaling via G-alpha-i (inhibitory), inhibiting adenylate cyclase following activation by serotonin metabolite 5-hydroxyindoleacetic acid (5-HIAA) (Human).	22	22	21	19
+gomodel:680ad14200002857	curated	GPR35-mediated signaling via G-alpha-i (inhibitory), inhibiting adenylate cyclase following activation by Kynurenic acid (Human).	15	15	13	11
+gomodel:680ad14200002936	curated	GPR35-mediated signaling via G-alpha-i (inhibitory), inhibiting adenylate cyclase following activation by lysophosphatidic acid (Human).	13	12	13	10
+gomodel:680ad14200002972	curated	GPR35-mediated signaling via G-alpha-i (inhibitory), inhibiting adenylate cyclase promotes cardioprotection during ischemia following activation by kynurenic acid (Human).	25	28	22	20
+gomodel:680ad14200003171	curated	Signaling by adrenaline mediated by ADRB1 receptor via G-alpha-s (activatory) (Human)	14	15	13	12
+gomodel:680ad14200003271	curated	Signaling by noradrenaline mediated by ADRB1 receptor via G-alpha-s (activatory) (Human)	14	15	13	12
+gomodel:680ad14200003422	curated	Translesion synthesis (TLS) involving REV1-MAD2L2 (HUMAN)	15	17	14	14
+gomodel:680ad14200004334	curated	FBXO7 mediates proteosomal degradation of UXT causing inhibition of the NF-KappaB signaling pathway. (Human)	17	17	13	13
+gomodel:680ad14200005137	curated	YTHDC1 promotes BAT development by stabilizing PPARG (Human)	13	8	12	8
+gomodel:680ad14200005650	curated	SLC7A1 transporter for L-arginine (Human)	7	7	5	5
+gomodel:680ad14200005705	curated	Signaling by noradrenaline mediated by ADRB2 receptor via G-alpha-s (activatory)_Cardiomyocyte contraction (Human)	14	15	13	13
+gomodel:680ad14200005738	curated	Signaling by adrenaline mediated by ADRB2 receptor via G-alpha-i (inhibitory)_Cardioprotection (Human)	14	10	13	8
+gomodel:680ad14200005774	curated	Signaling by adrenaline mediated by ADRB2 receptor via G-alpha-s (activatory)_Cardiomyocyte contraction (Human)	15	15	13	13
+gomodel:680ad14200006012	curated	Negative regulation of signal transduction by p53 by RAD54B (Human)	20	20	18	18
+gomodel:680ad14200006016	curated	The SCF(FBXO312) complex mediates ubiquitination and stablization of CCND1(Human).	14	14	13	13
+gomodel:680ad14200006125	curated	CCL1-CCR8 axis (Human)	12	12	12	12
+gomodel:680ad14200006511	curated	SLC7A1a transporter for L-lysine (Human)	7	7	5	5
+gomodel:680ad14200006549	curated	SLC7A1a transporter for L-ornithine (Human)	7	1	5	1
+gomodel:680ad14200006567	curated	SLC7A1 transporter for L-homoarginine (Human)	7	1	5	1
+gomodel:680ad14200006651	curated	Signaling by noradrenaline mediated by ADRB3 receptor via G-alpha-i (inhibititory)_Inotropic inhibition (Human)	14	13	13	10
+gomodel:680ad14200006724	curated	Signaling by noradrenaline mediated by ADRB3 receptor via G-alpha-s (activatory)_Lipolysis & thermogenesis (Human)	15	17	13	13
+gomodel:680ad14200006794	curated	Signaling by noradrenaline mediated by ADRB3 receptor via G-alpha-s (activatory)_Detrusor relaxation (Human)	14	13	13	10
+gomodel:680ad14200007142	curated	SMURF2 promotes ferroptosis by mediating ubiquitination and degradation of GSTP1, thereby preventing detoxification of 4-hydroxynonenal (4-HNE) (Human).	9	9	8	8
+gomodel:680ad14200007162	curated	GPX4 is degraded via chaperone-mediated autophagy (Human).	15	15	12	12
+gomodel:680ad14200007201	curated	GPX4 hydroxylation by EGLN3 prevents its degradation via chaperone-mediated autophagy, inhibiting ferroptosis (Human).	28	29	23	23
+gomodel:680ad14200007287	curated	Signaling by noradrenaline mediated by ADRB3 receptor via G-alpha-i (inhibititory)_Lipolysis (Human)	14	12	13	10
+gomodel:680ad14200007322	curated	BRD9 regulates RAD51 and RAD54L in double-strand break repair via homologous recombination (Human)	23	24	22	22
+gomodel:680ad14200007665	curated	CCL11-CCR3 axis involved in cell chemotaxis (Human)	21	18	18	15
+gomodel:680ad14200007765	curated	CCL24-CCR3 axis involved in cell chemotaxis (Human)	21	18	18	15
+gomodel:680ad14200007827	curated	CCL26-CCR3 axis involved in cell chemotaxis (Human)	21	19	18	16
+gomodel:680ad14200007896	curated	ENPP3 is a cGAMP hydrolase involved in regulation of STING-mediated immune response (Human)	7	8	7	7
+gomodel:682fbcd000000000	curated	Histone H1 deamidation by CTSP1 promotes subsequent acetylation by EP300 and facilitates chromatin relaxation for DNA repair (Human).	15	15	12	12
+gomodel:682fbcd000000032	curated	CTPS1 inhibits antiviral interferon induction by deamidating IRF3 (Human).	11	5	11	3
+gomodel:682fbcd000002020	curated	Translesion synthesis (TLS) involving POLK-REV1(HUMAN)	9	9	8	8
+gomodel:682fbcd000002172	curated	PRDM16 and MECOM catalyze histone H3 H3K9me monomethylation in the cytoplasm, before histone H3 import in the nucleus, incorporation into nucleosome and trimethylation by SUV39H1 (Human).	24	16	22	16
+gomodel:682fbcd000002323	curated	CCL17-CCR4 mediated recruitment of ARRB2 in T-cell chemotaxis (Human)	14	14	13	13
+gomodel:682fbcd000002354	curated	CCL22-CCR4 mediated recruitment of ARRB2 in T-cell chemotaxis (Human)	14	14	13	13
+gomodel:682fbcd000002551	curated	FAISL	13	14	12	12
+gomodel:682fbcd000002668	curated	HMG	12	12	11	11
+gomodel:682fbcd000003101	curated	PRDM16 acts as a key chromatin adapter that mediates differentiation of brown adipocytes (Human).	30	3	27	3
+gomodel:682fbcd000003724	curated	RORgammaT, PRDM16 and ZBTB16 promote tolerance to gut microbiota by mediating differentiation of peripherally-induced regulatory T-cells (pTreg) (Human).	17	0	11	0
+gomodel:682fbcd000004101	curated	CBX4 promotes PRDM16 stability by preventing its ubiquitination and degradation (Human).	15	0	12	0
+gomodel:682fbcd000004638	curated	BCAT2 provides acetyl-CoA upstream of EP300, leading to acetylation and inhibition of PRDM16 (Human).	33	9	29	9
+gomodel:682fbcd000004727	curated	ANGPT2 does not promote angiogenesis via TIE2 signaling in differentiated blood vessel endothelial cells (i.e.humbelical vein endothelial cells HUVEC) (Human)	13	13	10	10
+gomodel:682fbcd000004750	curated	TLE3 acts as a chromatin adapter that mediates differentiation of white adipocytes and prevents browning of adipocytes (Human).	34	3	31	3
+gomodel:682fbcd000005208	curated	ANGPT2 promotes angiogenesis via TIE2 signaling in endothelial progenitor cells (Human)	13	13	10	10
+gomodel:682fbcd000005285	curated	ANGPT2 promotes angiogenesis via TIE2 signaling in lymphatic endothelial cells (Human)	13	17	10	10
+gomodel:682fbcd000006862	curated	S1P-S1PR4 pair activation leading to regulatory T-cell differentiation (Human)	9	8	8	7
+gomodel:684b6c8100000003	curated	PRDM16 acts as a key chromatin adapter that mediates differentiation of beige adipocytes from white adipocytes (Human).	20	0	18	0
+gomodel:684b6c8100000067	curated	CRL2(APPBP2) complex inhibits beige fat cell differentiation by mediating ubiquitination of PRDM16, leading to its degradation by the proteasome (Human).	27	0	23	0
+gomodel:684b6c8100000161	curated	Acetylation of ZNF76 by EP300 prevents sumoylation of ZNF76 by PIAS1 (Human).	15	15	14	14
+gomodel:684b6c8100001012	curated	Perception of itch via MRGPRX1-mediated signaling via G-alpha-i (inhibitory) inhibiting adenylate cyclase) following activation by BAM8-22 peptide from PENK (Human).	18	18	16	14
+gomodel:684b6c8100001054	curated	Perception of itch via MRGPRX1-mediated signaling via G-alpha-q (phospholipase c-activating, IP3, DAG) following activation by BAM8-22 peptide from PENK (Human).	20	20	18	18
+gomodel:684b6c8100001511	curated	Glucose-6-phosphate isomerase, anomerase and epimerase activites of GPI (Human)	31	2	27	2
+gomodel:684b6c8100001669	curated	Canonical Glycolysis (Human)	69	37	57	34
+gomodel:684b6c8100002169	curated	ANGPT1 promotes angiogenesis via TIE2 signaling in endothelial cells (Human)	13	13	10	10
+gomodel:684b6c8100002544	curated	"MRGPRE-mediated signaling via G-alpha-s (""stimulatory"", activating adenylate cyclase) and arrestin (ARRB1) following activation by L-tryptophocholate (Trp-CA), an amino-acid-conjugated bile acid produced by the microbiome (Human)."	35	35	25	25
+gomodel:684b6c8100002679	curated	Histamine/HRH2 ligand/receptor (Human)	10	10	9	9
+gomodel:684b6c8100002980	curated	"GPBAR1-mediated signaling via G-alpha-s (""stimulatory"", activating adenylate cyclase) following activation by lithocholate (Human)."	13	15	13	13
+gomodel:684b6c8100003149	curated	"GPBAR1-mediated signaling via G-alpha-s (""stimulatory"", activating adenylate cyclase) following activation by deoxycholate (Human)."	13	15	13	13
+gomodel:684b6c8100003181	curated	"GPBAR1-mediated signaling via G-alpha-s (""stimulatory"", activating adenylate cyclase) following activation by chenodeoxycholate (Human)."	13	15	13	13
+gomodel:684b6c8100003211	curated	"GPBAR1-mediated signaling via G-alpha-s (""stimulatory"", activating adenylate cyclase) following activation by cholate (Human)."	13	15	13	13
+gomodel:684b6c8100003249	curated	Histamine/HRH3 ligand/receptor (Human)	10	9	9	8
+gomodel:684b6c8100003287	curated	Histamine/HRH4 ligand/receptor (Human)	10	7	9	7
+gomodel:684b6c8100003601	curated	SCF(Cyclin F) controls centrosome homeostasis through CP110 degradation (Human)	20	20	18	18
+gomodel:684b6c8100003650	curated	SCF(Cyclin F) controls cell cycle-dependent execution of double-strand break repair through EXO1degradation (Human)	20	19	18	17
+gomodel:684b6c8100003714	curated	SCF(Cyclin F) controls controls genome integrity and DNA repair through RRM2 degradation (Human)	20	19	18	17
+gomodel:684b6c8100003781	curated	Perception of itch via MRGPRX4-mediated signaling via G-alpha-q (phospholipase c-activating, IP3, DAG) following activation by deoxycholate (Human).	18	18	15	15
+gomodel:684b6c8100003827	curated	Perception of itch via MRGPRX4-mediated signaling via G-alpha-q (phospholipase c-activating, IP3, DAG) following activation by chenodeoxycholate (Human).	18	18	15	15
+gomodel:684b6c8100003865	curated	Cholestatic itch via MRGPRX4-mediated signaling via G-alpha-q (phospholipase c-activating, IP3, DAG) following activation by 3-sulfated bile acids(Human).	24	24	20	20
+gomodel:684b6c8100003917	curated	PINK1-PRKN induction of mitophagy through VDAC1 Lys-27 ubiquitination (Human)	19	19	18	18
+gomodel:685de18700000031	curated	MRGPRX2-mediated signaling via G-alpha-q (phospholipase c-activating, IP3, DAG) following activation by opioids (Human).	17	17	14	14
+gomodel:685de18700000473	curated	ANGPT4 promotes angiogenesis via TIE2 signaling in endothelial cells (Human)	11	11	9	9
+gomodel:685de18700001608	curated	MRGPRD-mediated signaling via G-alpha-i (inhibitory) inhibiting adenylate cyclase) following activation by beta-alanine (Human).	13	13	13	11
+gomodel:685de18700001650	curated	MRGPRD-mediated signaling via G-alpha-q (phospholipase c-activating, IP3, DAG) following activation by beta-alanine (Human).	15	15	15	15
+gomodel:685de18700001720	curated	Urotensin‐II/US2R leading to ERK1/ERK2 signaling (Human)	16	18	16	15
+gomodel:685de18700002029	curated	MRGPRD-mediated signaling via G-alpha-q (phospholipase c-activating, IP3, DAG) following activation by allantoin (Human).	18	12	15	11
+gomodel:685de18700002069	curated	MRGPRD-mediated signaling via G-alpha-i (inhibitory) inhibiting adenylate cyclase) following activation by beta-aminoisobutyrate (Human).	13	13	13	11
+gomodel:685de18700002103	curated	MRGPRD-mediated signaling via G-alpha-q (phospholipase c-activating, IP3, DAG) following activation by beta-aminoisobutyrate (Human).	15	15	15	15
+gomodel:685de18700002943	curated	Signaling by noradrenaline mediated by ADRA1A receptor via G-alpha-q (phospholipase c-activating, IP3, DAG)_Cardiac hypertrophy (Human)	16	13	15	12
+gomodel:685de18700002961	curated	T cell receptor signaling (Human).	63	65	53	52
+gomodel:685de18700003080	curated	Leukocyte cell-cell adhesion mediated by ICAM2 receptor ligand and integrin ITGAL:ITGB2 complex receptor (HUMAN)	13	15	10	9
+gomodel:685de18700003315	curated	Stimulation ot T cell receptor signaling by CD28 following binding to CD80 (Human).	75	78	63	62
+gomodel:685de18700003492	curated	Stimulation ot T cell receptor signaling by CD28 following binding to CD86 (Human).	75	78	63	62
+gomodel:685de18700003677	curated	"TSHR-mediated signaling via G-alpha-s (""stimulatory"", activating adenylate cyclase) following activation by TSH (Human)."	13	13	13	13
+gomodel:685de18700003890	curated	CTLA4 inhibits T-cell activation by acting as a decoy receptor for CD80 (Human).	39	41	33	33
+gomodel:685de18700004045	curated	CTLA4 inhibits T-cell activation by acting as a decoy receptor for CD86 (Human).	39	41	33	33
+gomodel:685de18700004471	curated	Activation of PDCD1/PD-1 by CD274 inhibits T-cell activation by promoting recruitment of PTPN11, leading to dephosphorylation of key TCR signaling molecules (Human).	66	69	54	54
+gomodel:685de18700004682	curated	Activation of PDCD1/PD-1 by PDCD1LG2 inhibits T-cell activation by promoting recruitment of PTPN11, leading to dephosphorylation of key TCR signaling molecules (Human).	66	68	54	54
+gomodel:685de18700005035	curated	Leukocyte cell-cell adhesion mediated by ICAM3 receptor ligand and integrin ITGAL:ITGB2 complex receptor (HUMAN)	13	13	10	9
+gomodel:685de18700005103	curated	Leukocyte cell-cell adhesion mediated by ICAM3 receptor ligand and integrin ITGAD:ITGB2 complex receptor (HUMAN)	11	10	10	9
+gomodel:685de18700005131	curated	Signaling by adrenaline mediated by ADRA1A receptor via G-alpha-q (phospholipase c-activating, IP3, DAG)_Cardiac hypertrophy (Human)	16	13	15	12
+gomodel:685de18700005170	curated	Leukocyte cell-dendritic cell adhesion mediated by ICAM3 receptor ligand and CD209 signaling receptor	12	12	8	8
+gomodel:685de18700005171	curated	Inhibition of T cell receptor signaling by LAG3 following binding to MHC class II and ubiquitination by CBL (Human).	59	67	46	45
+gomodel:685de18700005328	curated	TRIM48 promotes ASK1 activation and cell death through ubiquitination of PRMT1 (Human)	13	13	13	13
+gomodel:685de18700005336	curated	Signaling by noradrenaline mediated by ADRA1D receptor via G-alpha-q (phospholipase c-activating, IP3, DAG) (Human)	15	11	15	11
+gomodel:685de18700005414	curated	Inhibition of T cell receptor signaling by LAG3 following binding to MHC class II and ubiquitination by CBLB (Human).	59	67	46	45
+gomodel:685de18700005545	curated	Inhibition of T cell receptor signaling by LAG3 following binding to FGL1 and ubiquitination by CBL (Human).	60	67	47	46
+gomodel:685de18700005690	curated	Inhibition of T cell receptor signaling by LAG3 following binding to FGL1 and ubiquitination by CBLB (Human).	60	67	46	45
+gomodel:685de18700005822	curated	Signaling by adrenaline mediated by ADRA1B receptor via G-alpha-q (phospholipase c-activating, IP3, DAG)_Cardiac hypertrophy (Human)	16	12	15	11
+gomodel:685de18700005866	curated	Signaling by noradrenaline mediated by ADRA1B receptor via G-alpha-q (phospholipase c-activating, IP3, DAG)_Cardiac hypertrophy (Human)	16	12	15	11
+gomodel:685de18700005909	curated	GPR171 a receptor for Big LEN, a neuropeptide regulating feeding behavior. (Human)	15	5	13	5
+gomodel:685de18700005910	curated	Dendritic cell migration mediated by ICAM2 receptor ligand and CD209 signaling receptor	10	10	8	8
+gomodel:685de18700005944	curated	Signaling by adrenaline mediated by ADRA1D receptor via G-alpha-q (phospholipase c-activating, IP3, DAG) (Human)	15	11	15	11
+gomodel:685de18700006487	curated	Leukocyte adhesion to vascular endothelial cell mediated by ICAM1 receptor ligand and integrin ITGAM:ITGB2 complex receptor (HUMAN)	14	17	10	10
+gomodel:685de18700006529	curated	GMEB1 interacts with the deubiquitinase USP40 to stabilize CFLARL and inhibit apoptosis (Human)	18	16	17	15
+gomodel:685de18700006762	curated	Lactate inhibits lipolysis through activation of G-protein coupled receptor HCAR1 (Human)	11	10	9	9
+gomodel:685de18700007362	curated	Erythrocyte phagocytosis mediated by ICAM4 receptor ligand and integrin ITGAX:ITGB2 complex receptor (HUMAN)	16	16	10	10
+gomodel:685de18700007432	curated	Regulation of LRRK2 activity by TRIM1 (Human)	19	20	18	17
+gomodel:6870555700000153	curated	HCAR3 inhibits lipolysis through activation of G-protein coupled receptor HCAR3 a receptor for 3-OH-octanoic acid. (Human)	11	11	9	9
+gomodel:6870555700001190	curated	Alpha-dystroglycan is a laminin receptor involved in PI3K/AKT signaling activation in muscle (Human)	23	10	16	7
+gomodel:6870555700001571	curated	Laminin binding to alpha-dystroglycan activates Rac1 signaling via Src-Grb2-Sos1 (Human)	32	20	31	19
+gomodel:6870555700002144	curated	Signaling by ACTH mediated by MC1R receptor via G-alpha-s (activatory)_Melanogenesis (Human)	20	22	17	17
+gomodel:6870555700002216	curated	HCRTR1 binds the neuropeptide orexin-A to regulate food behavior. (Human)	13	12	12	11
+gomodel:6870555700002703	curated	Negative regulation of MC1R receptor signaling by MGRN1_Melanogenesis (Human)	26	29	22	22
+gomodel:6870555700002749	curated	Signaling by beta-MSH mediated by MC1R receptor via G-alpha-s (activatory)_Melanogenesis (Human)	20	22	17	17
+gomodel:6870555700002816	curated	Signaling by gamma-MSH mediated by MC1R receptor via G-alpha-s (activatory)_Melanogenesis (Human)	20	22	17	17
+gomodel:6870555700002860	curated	Negative regulation of MC1R receptor activity by Agouti_Melanogenesis (Human)	20	18	17	13
+gomodel:6870555700002917	curated	Negative regulation of MC1R receptor activity by OPN3 via G-alpha-i (inhibitory)_Melanogenesis (Human)	31	34	25	25
+gomodel:6870555700003497	curated	Signaling by alpha-MSH mediated by MC1R receptor via G-alpha-s (activatory)_Melanogenesis (Human)	20	23	17	17
+gomodel:6870555700004574	curated	FBXO24-mediated degradation of NME1(Human)	18	18	16	16
+gomodel:6870555700004614	curated	FBXO24-mediated degradation of PRMT6 (Human)	18	18	17	17
+gomodel:6870555700004670	curated	FBXO24 regulation of autophagy via ULK1 degradation (Human)	23	23	22	22
+gomodel:6882d2b800000179	curated	Histone H1-4 phosphorylation at Ser-27 prevents CBX5/HP1-binding to histone H1-4 (Human).	12	12	11	11
+gomodel:6882d2b800000251	curated	Mast cell degranulation via MRGPRX2-mediated signaling via G-alpha-q (phospholipase c-activating, IP3, DAG) following activation by substance P (Human).	20	20	18	18
+gomodel:6882d2b800000297	curated	Mast cell degranulation via MRGPRX2-mediated signaling via G-alpha-i (inhibitory) inhibiting adenylate cyclase) following activation by substance P (Human).	18	18	16	14
+gomodel:6882d2b800000491	curated	USP7 mediates deubiquitination of UHRF1, preventing autoubiquitination and degradation of UHRF1 (Human).	24	24	22	22
+gomodel:6882d2b800000559	curated	Phosphorylation of UHRF1 by CDK1 prevents UHRF1 deubiquitination by USP7, promoting autoubiquitination and degradation of UHRF1 (Human).	29	29	25	25
+gomodel:6882d2b800004114	curated	Ephrin-B2/EphA4-mediated activation of endothelial cells (Human)	10	10	8	8
+gomodel:6882d2b800004512	curated	EPHA3 activation by EFNA5 in cell adhesion (Human)	18	17	16	15
+gomodel:689e7a5d00000225	curated	Neuron cell-leukocyte adhesion mediated by ICAM5 receptor ligand and integrin ITGAL:ITGB2 complex receptor (HUMAN)	13	10	10	8
+gomodel:689e7a5d00000567	curated	Activation of XBP1 by IRE1 in UPR (Human)	28	28	24	23
+gomodel:689e7a5d00003489	curated	FBXO44-mediated degradation of RGS2 via CUL4B/DDB1 complex (Human)	19	19	18	18
+gomodel:689e7a5d00003515	curated	Ephrin-A1/EPHA2 negative regulation of cell adhesion mediated by integrin (Human)	27	29	22	22
+gomodel:689e7a5d00003524	curated	HCRTR1 binds the neuropeptide orexin-B to regulate food behavior. (Human)	13	12	12	11
+gomodel:689e7a5d00003704	curated	Substance P binding to NK1 receptor triggers phospholipase C-activating G protein-coupled receptor signaling (Human)	13	13	13	12
+gomodel:689e7a5d00004202	curated	FBXO44-mediated degradation of BRCA1 via CUL1/SKP1 complex (Human)	17	17	16	16
+gomodel:689e7a5d00004366	curated	Signaling by ACTH mediated by MC4R receptor via G-alpha-s (activatory)_Food intake (Human)	20	19	18	16
+gomodel:689e7a5d00004412	curated	Lactate regulates dendritic cell function trhough ROS production inhibition by COXFA4L2. (Human)	23	5	19	4
+gomodel:689e7a5d00004460	curated	Signaling by alpha-MSH mediated by MC4R receptor via G-alpha-s (activatory)_Food intake (Human)	20	19	18	16
+gomodel:689e7a5d00004800	curated	Signaling by beta-MSH mediated by MC4R receptor via G-alpha-s (activatory)_Food intake (Human)	20	19	18	16
+gomodel:689e7a5d00004884	curated	Negative regulation of MC4R receptor activity by AgoutiRP_ Food intake (Human)	20	18	18	15
+gomodel:689e7a5d00004928	curated	Negative regulation of MC4R receptor signaling by MGRN1_Food intake (Human)	26	25	23	21
+gomodel:689e7a5d00005052	curated	Negative regulation of MC4R receptor activity by OPN3 via G-alpha-i (inhibitory)_Food intake (Human)	30	29	26	24
+gomodel:689e7a5d00005183	curated	Positive regulation of KCNJ13 channel by OPN3 via G-alpha-i (inhibitory)_Membrane potential (Human)	12	12	11	11
+gomodel:68b0f0d000000123	curated	The HUSH2 complex mediates epigenetic repression of interferon-stimulated genes. (Human).	16	13	13	11
+gomodel:68b0f0d000000486	curated	Negative regulation of BCR signaling by CD72-CD5 interaction (Human)	21	21	17	17
+gomodel:68b0f0d000000625	curated	Galectin-9-CD44 pair leading to NK cell activation (Human)	15	15	13	13
+gomodel:68b0f0d000001117	curated	CD31-CD38 activation of T cells (Human)	29	29	23	23
+gomodel:68b0f0d000002100	curated	RAB27A degradation in a FBXO28-dependent manner (Human)	25	18	24	17
+gomodel:68b0f0d000002640	curated	Signaling by ACTH mediated by MC2R receptor via G-alpha-s (activatory)_Glucocorticoid biosynthesis (Human)	19	22	17	17
+gomodel:68b0f0d000002686	curated	Signaling by ACTH mediated by MC3R receptor via G-alpha-s (activatory)_Feeding bevaviour (Human)	19	21	17	17
+gomodel:68b0f0d000002755	curated	ADORA3-mediated signaling via G-alpha-i (inhibitory), inhibiting adenylate cyclase following activation by adenosine (Human).	15	16	13	10
+gomodel:68b0f0d000002796	curated	ADORA3-mediated signaling via G-alpha-i (inhibitory), inhibiting adenylate cyclase following activation by N(6)-methyladenosine (Human).	21	23	18	14
+gomodel:68b0f0d000002848	curated	Signaling by alpha-MSH mediated by MC3R receptor via G-alpha-s (activatory)_Feeding bevaviour (Human)	19	21	17	17
+gomodel:68b0f0d000002890	curated	Signaling by beta-MSH mediated by MC3R receptor via G-alpha-s (activatory)_Feeding bevaviour (Human)	19	21	17	17
+gomodel:68b0f0d000002932	curated	Signaling by gamma-MSH mediated by MC3R receptor via G-alpha-s (activatory)_Feeding bevaviour (Human)	19	21	17	17
+gomodel:68b0f0d000003050	curated	Negative regulation of MC3R receptor by AgoutiRP_Feeding bevaviour (Human)	19	21	17	17
+gomodel:68b0f0d000003135	curated	Signaling by ACTH mediated by MC5R receptor via G-alpha-s (activatory)_Exocrine gland function (Human)	20	16	17	14
+gomodel:68b0f0d000003216	curated	Signaling by alpha-MSH mediated by MC5R receptor via G-alpha-s (activatory)_Exocrine gland function (Human)	20	18	17	16
+gomodel:68b0f0d000003260	curated	Signaling by alpha-MSH mediated by MC5R receptor via ERK1/2_Immunosuppression (Human)	18	13	16	13
+gomodel:68b0f0d000003320	curated	Signaling by beta-MSH mediated by MC5R receptor via G-alpha-s (activatory)_Exocrine gland function (Human)	20	18	17	16
+gomodel:68b0f0d000003364	curated	Signaling by gamma-MSH mediated by MC5R receptor via G-alpha-s (activatory)_Exocrine gland function (Human)	20	18	17	16
+gomodel:68b0f0d000003631	curated	Detoxification of N(6)-methyladenosine by ADK and MAPDA/ADAL (Human).	19	21	15	14
+gomodel:68b0f0d000003705	curated	N(6)-methyl-AMP is an inhibitor of AMP-activated protein kinase (Human).	18	21	14	14
+gomodel:68b0f0d000005302	curated	Activation of the kinase activity of EIF2AK4/GCN2 in response to ribosome stalling leads to monoubiquitination of RPS2/us5 and RPS3/us3, followed by activation of RIOK3 and degradation of the 40S ribosome (Human)	29	29	25	21
+gomodel:68b0f0d000006001	curated	Activation of GPR12 by sphingosine-1-phosphate (Human)	10	10	9	9
+gomodel:68b0f0d000006060	curated	GPR3 activation by sphingosine-1-phosphate (Human)	10	10	9	9
+gomodel:68b0f0d000006296	curated	GPR6 activation by sphingosine-1-phosphate (Human)	10	10	9	9
+gomodel:68b0f0d000006388	curated	ADCY7 activates the NLRP3 inflammasome downstream of TLR9 by catalyzing synthesis of cyclic di-AMP (c-di-AMP) (Human)	18	18	16	12
+gomodel:68b0f0d000006733	curated	CUL3/LZTR1/RBX1 complex ubiquitinates HRAS leading to its proteasomal degradation (Human)	18	18	18	18
+gomodel:68b0f0d000007160	curated	Detoxification of itaconate in macrophages (Human).	25	19	23	19
+gomodel:68b0f0d000008443	curated	C16-Ceramide-1-P transport enabled by CPTP (Human)	7	7	5	5
+gomodel:68b0f0d000008503	curated	C18-Ceramide-1-P transport enabled by CPTP (Human)	7	7	5	5
+gomodel:68b0f0d000008519	curated	C16-Ceramide-1-P transport enabled by CPTP (CERT1 transports Cer for C1P synthesis) (Human)	23	19	19	17
+gomodel:68b0f0d000008614	curated	EPHA5 and EFNA5 in glucose stimulated insulin secretion (Human)	15	9	12	9
+gomodel:68b0f0d000009694	curated	Substance P binding to NK1 receptor triggers adenylate cyclase-activating G protein-coupled receptor signaling pathway (Human)	13	12	13	12
+gomodel:68b0f0d000009768	curated	Neurokinin A (substance K) binding to its receptor (TACR2/NK2R) triggers phospholipase C-activating G protein-coupled receptor signaling pathway (Human)	13	8	13	8
+gomodel:68b0f0d000009814	curated	Neurokinin A (substance K) binding to its receptor (TACR2/NK2R) triggers adenylate cyclase-activating G protein-coupled receptor signaling pathway (Human)	13	10	13	10
+gomodel:68d5ebd600000043	curated	Neuromedin K (Neurokinin B/NKB) binding to its receptor (TACR3/NK3R) triggers adenylate cyclase-activating G protein-coupled receptor signaling pathway (Human)	13	11	13	11
+gomodel:68d5ebd600000274	curated	Neuroprotection involving MT-RNR2 binding to a receptor complex containing IL27RA, CNTFR and IL6ST (human)	16	12	15	12
+gomodel:68d5ebd600000298	curated	"GCGR-mediated signaling via G-alpha-s (""stimulatory"", activating adenylate cyclase) following activation by glucagon (Human)"	12	13	12	12
+gomodel:68d5ebd600000330	curated	GCGR-mediated signaling via G-alpha-i (inhibitory), inhibiting adenylate cyclase following activation by glucagon (Human)	13	13	13	13
+gomodel:68d5ebd600000736	curated	Neuromedin K (Neurokinin B/NKB) binding to its receptor (TACR3/NK3R) triggers phospholipase C-activating G protein-coupled receptor signaling pathway (Human)	13	13	13	13
+gomodel:68d5ebd600001015	curated	Gastrin-CCKBR pair leading to GNAQ activation (Human)	13	13	13	13
+gomodel:68d5ebd600001044	curated	Gastrin-CCKBR pair leading to GNAI1 activation (Human)	13	13	13	13
+gomodel:68d5ebd600001111	curated	KISS1/KISS1R signaling pathway induces membrane depolarization in GnRH neurons and stimulate GnRH release (Human)	27	33	17	15
+gomodel:68d5ebd600001504	curated	KISS1/KISS1R signaling pathway is involved in the negative regulation of bone resorption by osteoclasts (Human)	24	20	17	14
+gomodel:68d5ebd600001954	curated	PDK1 and MTOR-mediated activation of AKT1 (Human)	13	13	13	13
+gomodel:68d5ebd600002088	curated	GDPD2 regulates different cannabinoid receptors (Human)	19	18	13	12
+gomodel:68d5ebd600002219	curated	Neuropeptide S (NPS) and NPSR1 signaling via GNAQ/phospholipase C (Human)	13	17	13	12
+gomodel:68d5ebd600002260	curated	CRLF-CLCF1 signaling pathway involving CNTFR-IL6ST-LIFR complex via JAK-STAT (human)	64	63	56	55
+gomodel:68d5ebd600002406	curated	CRLF-CLCF1 signaling pathway involving CNTFR-IL6ST-LIFR complex via PTPN11 (human)	41	41	37	37
+gomodel:68d5ebd600002652	curated	sCNTFR-CLCF1 signaling pathway involving IL6ST-LIFR complex (human)	30	30	30	30
+gomodel:68d5ebd600002746	curated	GPR142 mediates tryptophan-stimulated insulin release and glucose homeostasis regulation.	10	6	9	6
+gomodel:68d5ebd600002906	curated	UVA signaling mediated by OPN3 photoreceptor via G-alpha-i (inhibitory)_Melanin cap formation (Human)	16	18	13	13
+gomodel:68d5ebd600003015	curated	Blue light signaling mediated by OPN3 photoreceptor via G-alpha-i (inhibitory)_Keratinocyte differenciation (Human)	16	18	13	13
+gomodel:68d5ebd600003246	curated	CNTF signaling pathway involving soluble CNTFR and the IL6ST-LIFR complex (human)	40	43	36	35
+gomodel:68d5ebd600003314	curated	positive regulation of phosphatidylinositol 3-kinase/protein kinase B signal transduction by SLC9D1. (Human)	12	12	12	12
+gomodel:68d5ebd600003358	curated	UVA signaling mediated by OPN5 photoreceptor via G-alpha-i (inhibitory)_Circadian clock entrainment (Human)	16	12	13	9
+gomodel:68d5ebd600003613	curated	SELP/SELPLG pair leading to leukocyte rolling (Human)	9	9	7	7
+gomodel:68d5ebd600003621	curated	Neuropeptide Y (NPY) and Neuropeptide Y receptor type 2 (NPY2R) (Human)	13	13	13	13
+gomodel:68fac5ed00000028	curated	Formation of neutrophil extracellular traps (NETs) by PADI4 and MPO via dissociation of chromatin and microbicidal activity of NETs by ELANE and MPO (Human).	26	29	20	20
+gomodel:68fac5ed00000166	curated	CNTF signaling pathway involving CNTFR-IL6ST-LIFR complex via JAK-STAT (human)	43	43	37	37
+gomodel:68fac5ed00000260	curated	Neuropeptide Y (NPY) and Neuropeptide Y receptor type 1 (NPY1R) are involved in regulation of eating behavior (Human)	16	17	13	13
+gomodel:68fac5ed00000440	curated	Ceruloplasmin (CP) is an inhibitor of myeloperoxidase (MPO) (Human).	13	9	12	8
+gomodel:68fac5ed00001192	curated	Staphylococcus aureus SPIN is an inhibitor of myeloperoxidase (MPO) (Human).	13	13	12	12
+gomodel:68fac5ed00001259	curated	Staphylococcus aureus protein EaG is an inhibitor of neutrophil serine proteases ELANE and CTSG (Human).	14	14	12	12
+gomodel:68fac5ed00001966	curated	Light signaling mediated by OPN4 photoreceptor via G-alpha-i (inhibitory) (Human)	14	17	13	13
+gomodel:68fac5ed00002046	curated	Light signaling mediated by OPN4 receptor via G-alpha-s (activatory) (Human)	14	16	13	13
+gomodel:68fac5ed00002108	curated	Light signaling mediated by OPN4 receptor via G-alpha-q/11 (phospholipase c-activating, IP3, DAG) (Human).	20	16	15	13
+gomodel:68fac5ed00002909	curated	CLCF1 signaling pathway involving CNTFR-IL6ST-LIFR (human)	26	26	23	23
+gomodel:68fac5ed00003102	curated	CXCL17 activation of MAS receptor leading to chemotaxis (Human)	12	12	12	12
+gomodel:68fac5ed00003136	curated	CXCL17 activation of MRGPRX2 receptor leading to chemotaxis (Human)	12	12	12	12
+gomodel:68fac5ed00003166	curated	CXCL17 activation of MRGPRX1receptor leading to chemotaxis (Human)	12	12	12	12
+gomodel:68fac5ed00003259	curated	Role of TRIM28 palmitoylation in DNA damage response (Human)	23	23	23	23
+gomodel:68fac5ed00003307	curated	XKR9 promotes phosphatidylserine exposure on apoptotic cell surface following activation by CASP3 (Human).	17	14	13	10
+gomodel:68fac5ed00003348	curated	TRIM28 negative regulation of of NF-kappa-B signaling via TRAF6 SUMOylation (Human)	14	14	14	14
+gomodel:68fac5ed00003409	curated	XKR4 promotes phosphatidylserine exposure on apoptotic cell surface following activation by a cleavage product of XRCC4 and CASP3 (Human).	27	26	22	21
+gomodel:68fac5ed00003572	curated	XKR8 promotes phosphatidylserine exposure on apoptotic cell surface following activation by CASP3 (Human).	17	15	13	11
+gomodel:68fac5ed00003609	curated	XKR8 promotes synapse pruning by mediating phosphatidylserine exposure following activation by CASP3 (Human).	16	9	13	7
+gomodel:68fac5ed00004201	curated	GSGMD activation by TRAF1/TRAF2 ubiquitin complex (Human)	21	21	17	17
+gomodel:6918f23700000069	curated	Ubiquitination and degradation of RHOA by a CUL3-RING complex containing KCDT13 (Human)	18	18	15	15
+gomodel:6918f23700000167	curated	Ubiquitination and degradation of RHOA by a CUL3-RING complex containing TNFAIP1 (Human)	18	18	15	15
+gomodel:6918f23700000328	curated	TLR9 signaling pathway leading to IRF5 activation (Human)	29	30	28	28
+gomodel:6918f23700000529	curated	GPR45 acts as a regulator of food intake in the paraventricular nucleus of the hypothalamus by mediating transport of GNAS/G(s) into primary cilia (Human)	41	31	30	23
+gomodel:6918f23700001532	curated	TLR9 activation by EGFR and SYK (Human)	23	22	23	22
+gomodel:6918f23700003265	curated	LIF signaling pathway involving IL6ST-LIFR (human)	35	35	33	33
+gomodel:6918f23700004278	curated	Activation of TLR7 by PLD3 (Human)	30	31	20	20
+gomodel:6918f23700004582	curated	Activation of TLR7 by PLD4 (Human)	30	31	20	20
+gomodel:693b3c0900000008	curated	TRIM25 inhibition of SQSTM1 (Human).	13	13	13	13
+gomodel:693b3c0900000051	curated	TULP3 and IFT-A complex mediate transport of GPR161 to primary cilium (Human).	25	25	22	22
+gomodel:693b3c0900000157	curated	GPR161 acts as a negative regulator of smoothened pathway by promoting protein processing of GLI3 into transcription repressor GLI3R (Human).	45	39	38	30
+gomodel:693b3c0900000331	curated	GPR161 acts as a negative regulator of smoothened pathway by promoting degradation of GLI2 transcription factor (Human).	45	34	38	26
+gomodel:693b3c0900000434	curated	GPR161 acts as a negative regulator of smoothened pathway by promoting degradation of GLI1 transcription factor (Human).	45	34	38	26
+gomodel:693b3c0900001389	curated	Smoothened (SMO) activation by cholesterol triggers a signaling that promotes GLI1 transcription activator activity and inhibits the smoothened signaling inhibitor GPR161 (Human).	41	38	40	37
+gomodel:693b3c0900001501	curated	Smoothened (SMO) activation by cholesterol triggers a signaling that promotes (1) GLI3 transcription activator activity via phosphorylation of GLI3 by DYRK2 and (2) inhibits the smoothened signaling inhibitor GPR161 (Human).	41	38	40	37
+gomodel:693b3c0900001575	curated	Smoothened (SMO) activation by cholesterol triggers a signaling that promotes (1) GLI2 transcription activator activity via phosphorylation of GLI2 by DYRK2 and (2) inhibits the smoothened signaling inhibitor GPR161 (Human).	41	38	40	37
+gomodel:693b3c0900001715	curated	Modulation of TRIM32 activity by Seneca virus Protease 3C (Human-Seneca virus)	13	13	12	12
+gomodel:693b3c0900002472	curated	Signaling by MCH mediated by MCHR1 receptor via G-alpha-i (inhibiting adenylate cyclase)_Feeding (Human)	17	22	16	13
+gomodel:693b3c0900002518	curated	Signaling by MCH mediated by MCHR1 receptor via G-alpha-q/11 (phospholipase c-activating, IP3, DAG)-Feeding (Human).	19	21	18	17
+gomodel:693b3c0900002636	curated	Signaling by MCH mediated by MCHR2 receptor via G-alpha-q/11 (phospholipase c-activating, IP3, DAG)(Human).	19	19	18	18
+gomodel:693b3c0900002985	curated	GDPD5 regulates amyloid-beta processing (Human)	29	28	24	23
+gomodel:693b3c0900005133	curated	SMAD6-SMURF1-mediated degradation of TBX6 (Human)	18	14	18	14
+gomodel:693b3c0900005183	curated	SMAD6-SMURF1-mediated degradation of RUNX2 leading to inhibition of osteoblast differentiation (Human)	20	18	18	16
+gomodel:693b3c0900005257	curated	Regulation of the TLR signaling by SMAD6-SMURF1 (Human)	27	27	24	24
+gomodel:696022cd00000056	curated	HSD11B2 and CYP27A1 generate oxysterols that activate SMO (Human).	13	7	13	7
+gomodel:696022cd00000124	curated	SMO is translocated in primary cilium via a beta-arrestin and KIF3A-dependent mechanism (Human).	15	6	14	6
+gomodel:696022cd00000700	curated	Regulation of Heme biosynthesis by MIMS2. (Human)	21	0	18	0
+gomodel:696022cd00000812	curated	Activation of the smoothened signaling pathway by SHH, which relieves SMO inhibition by PTCH1 (Human).	22	21	18	17
+gomodel:696022cd00000908	curated	SCUBE2, CDON, BOC and GAS1 promote SHH transport to PTCH1 receptor (Human).	35	27	31	23
+gomodel:696022cd00001146	curated	SMURF1 acts as a positive regulator of smoothened signaling by ubiquitinating PTCH1, leading to its degradation (Human).	20	13	14	9
+gomodel:696022cd00001204	curated	SMURF2 acts as a positive regulator of smoothened signaling by ubiquitinating PTCH1, leading to its degradation (Human).	20	13	14	9
+gomodel:696022cd00001246	curated	Activation of the smoothened signaling pathway by IHH, which relieves SMO inhibition by PTCH1 (Human).	23	21	18	17
+gomodel:696022cd00001370	curated	Activation of the smoothened signaling pathway by DHH, which relieves SMO inhibition by PTCH1 (Human).	22	19	18	15
+gomodel:696022cd00001416	curated	Activation of the smoothened signaling pathway by SHH, which relieves SMO inhibition by PTCH2 (Human).	22	19	18	15
+gomodel:696022cd00001523	curated	Smoothened (SMO) activation by cholesterol triggers a signaling that promotes (1) GLI2 transcription activator activity via phosphorylation of GLI2 by ULK3 and (2) inhibits the smoothened signaling inhibitor GPR161 (Human).	45	42	43	40
+gomodel:696022cd00001645	curated	Smoothened (SMO) activation by cholesterol triggers a signaling that promotes (1) GLI2 transcription activator activity via phosphorylation of GLI2 by STK36 and (2) inhibits the smoothened signaling inhibitor GPR161 (Human).	52	49	49	46
+gomodel:696022cd00002138	curated	OSM signaling pathway involving IL6ST-LIFR receptor complex (human)	30	46	28	28
+gomodel:696022cd00002481	curated	OSM signaling pathway involving IL6ST-OSMR receptor complex (human)	30	45	28	28
+gomodel:696022cd00002619	curated	IL31 signaling pathway involving IL31RA-OSMR (human)	23	24	23	23
+gomodel:696022cd00003683	curated	ZNFX1 inhibits NLRP3 inflammasome. (Human)	15	15	14	14
+gomodel:69729a3800000296	curated	CTF1 signaling pathway involving IL6ST-LIFR receptor complex (human)	30	38	28	28
+gomodel:69729a3800001528	curated	CD36 transport to the plasma membrane for muscle regeneration (Human)	45	9	33	9
+gomodel:69729a3800002480	curated	Endolysosomal degradation of SM enabled by SMPD1 Hsap	23	20	17	17
+gomodel:69729a3800003422	curated	CUL3/KLHL6/RBX1 complex ubiquitinates RC3H2 leading to its proteasomal degradation (Human)	19	18	19	18
+gomodel:69729a3800004117	curated	NMUR1-mediated signaling via G-alpha-i (inhibiting adenylate cyclase) following NMU-25 (Human) inflammatory response (Human)	19	21	17	16
+gomodel:69729a3800004162	curated	Vesicle fusion in cytotoxic T cell degranulation (Human)	15	15	11	11
+gomodel:69729a3800004304	curated	NMUR2-mediated signaling via G-alpha-i (inhibiting adenylate cyclase) following NMU-25 (Human)	19	21	17	16
+gomodel:69729a3800004564	curated	NMUR2-mediated signaling via G-alpha-q (phospholipase c-activating, IP3) following NMU-25 binding (Human).	19	19	19	19
+gomodel:69729a3800004605	curated	NMUR1-mediated signaling via G-alpha-q (phospholipase c-activating, IP3) following NMU-25 binding (Human).	20	20	19	19
+gomodel:69729a3800004953	curated	Inhibition of the oxytocin receptor (OXTR) by progesterone (Human).	21	19	20	18
+gomodel:69729a3800005034	curated	OXTR phosphorylation by PRKD1 promotes G-alpha-q (phospholipase c-activating, IP3, DAG) signaling (Human).	24	23	23	22
+gomodel:69729a3800005091	curated	Oxytocin (OXT) binding to its receptor OXTR regulates social behavior via G-alpha-q (phospholipase c-activating, IP3, DAG) signaling (Human).	20	19	19	18
+gomodel:69729a3800005900	curated	KCTD10-mediated degradation of SLC7A11 leading to regulation of ferroptosis (Human)	26	26	23	23
+gomodel:69729a3800006407	curated	"Whole body adaptation to stress following activation of CRHR1 by CRH, leading to signaling via G-alpha-s (""stimulatory"", activating adenylate cyclase) (Human)."	25	25	22	22
+gomodel:69729a3800006465	curated	CRHBP inhibits corticotropin-releasing hormone activity (CRH) (Human).	17	14	14	14
+gomodel:69729a3800006530	curated	Oxytocin (OXT) binding to its receptor OXTR indirectly inhibits corticotropin release (Human).	19	17	18	16
+gomodel:69729a3800006791	curated	"Whole body adaptation to stress following activation of CRHR2 by CRH, leading to signaling via G-alpha-s (""stimulatory"", activating adenylate cyclase) (Human)."	25	25	22	22
+gomodel:69729a3800006846	curated	"Whole body adaptation to stress following activation of CRHR1 by UCN, leading to signaling via G-alpha-s (""stimulatory"", activating adenylate cyclase) (Human)."	25	24	22	21
+gomodel:69729a3800006901	curated	"Whole body adaptation to stress following activation of CRHR2 by UCN, leading to signaling via G-alpha-s (""stimulatory"", activating adenylate cyclase) (Human)."	25	24	22	21
+gomodel:69729a3800007299	curated	"Whole body adaptation to stress following activation of CRHR2 by UCN3, leading to signaling via G-alpha-s (""stimulatory"", activating adenylate cyclase) (Human)."	20	19	17	16
+gomodel:69729a3800007354	curated	"Whole body adaptation to stress following activation of CRHR2 by UCN2, leading to signaling via G-alpha-s (""stimulatory"", activating adenylate cyclase) (Human)."	18	18	17	16
+gomodel:698e557b00001137	curated	Inhibition of mTORC1 signaling by the AXIN1-STK11 axis in response to glucose starvation (Human).	55	28	46	25
+gomodel:69a0c46f00002570	curated	Deubiquitination of RAD51 by UCHL3 promotes association between BRA2 and RAD51 and formation of nucleoprotein filaments during homologous recombination-mediated repair of DSBs (Human).	18	18	16	16
+gomodel:69b3372b00001100	curated	CLEC12a is an inhibitory receptor for uric acid crystals (Human)	15	16	14	14
+gomodel:69b3372b00001462	curated	Cullin-3-Rbx1-KCTD10 complex controls endothelial barrier function via K63 ubiquitination of RhoB (Human)	20	20	18	18
+gomodel:69b3372b00001688	curated	Cullin-3-KCTD10-mediated CEP97 degradation promotes primary cilium formation (Human)	19	19	19	19
+gomodel:69b3372b00001963	curated	MDM2-UBE4B cooperation to ubiquitinate P53 (Human)	18	17	17	16
+gomodel:69b3372b00002031	curated	Fine-tuning of mTOR signaling by the UBE4B-KLHL22 E3 ubiquitin ligase (Human)	30	30	22	21
+gomodel:69b3372b00003343	curated	FSH delivery to granulosa cells promotes follicle development (Human)	39	37	32	30
+gomodel:69b3372b00003740	curated	C1QTNF5 antagonizes ADIPOR1 activity in retinal pigment epithelium and is involved in the regulation of lipid metabolism (Human)	24	18	18	14
+gomodel:69c59f8a00000043	curated	"DRD1-mediated signaling via G-alpha-s (""stimulatory"", activating adenylate cyclase) following activation by dopamine (Human)."	13	15	13	13
+gomodel:69c59f8a00000079	curated	Negative regulation of DRD1-mediated signaling following phosphorylation by PKC (Human).	17	19	17	17
+gomodel:69c59f8a00000139	curated	DRD1 forms a heteromer with GHSR in hippocampal neurons, promoting G-alpha-q/11 (phospholipase c-activating, IP3, DAG)-mediated signaling (Human).	24	15	20	15
+gomodel:69c59f8a00000219	curated	CDKN1A/WAF1/CIP1/p21 induction via PCAF-SAGA	38	37	32	29
+gomodel:69c59f8a00001359	curated	KRT15 negative regulation of Hippo signaling via YAP1_OFF state_Human	15	7	12	5
+gomodel:69c59f8a00001439	curated	DRD2-mediated signaling via G-alpha-i (inhibitory), inhibiting adenylate cyclase) following activation by dopamine (Human).	13	12	13	10
+gomodel:69c59f8a00001474	curated	DRD2 forms a heteromer with GHSR in spinal cord neurons, promoting G-alpha-q/11 (phospholipase c-activating, IP3, DAG)-mediated signaling (Human).	24	15	20	15
+gomodel:69c59f8a00001524	curated	Palmitoylation of dopamine receptor DRD2 by ZDHHC3, ZDHHC4 or ZDHHC8 promotes DRD2 localization to the plasma membrane (Human).	19	19	19	19
+gomodel:69c59f8a00002811	curated	KRT14 positive regulation of Hippo signaling via YAP1_ON state_Human	15	7	12	5
+gomodel:69c59f8a00002981	curated	DRD3-mediated signaling via G-alpha-i (inhibitory), inhibiting adenylate cyclase) following activation by dopamine (Human).	13	13	13	11
+gomodel:69c59f8a00003111	curated	DRD4-mediated signaling via G-alpha-i (inhibitory), inhibiting adenylate cyclase) following activation by dopamine (Human).	13	13	13	11
+gomodel:69c59f8a00003141	curated	DRD4-mediated signaling via G-alpha-i (inhibitory), inhibiting adenylate cyclase) following activation by adrenaline (Human).	13	13	13	11
+gomodel:69c59f8a00003173	curated	DRD4-mediated signaling via G-alpha-i (inhibitory), inhibiting adenylate cyclase) following activation by noradrenaline (Human).	13	13	13	11
+gomodel:69c59f8a00003425	curated	enabled by NMI Hsap PMID:25088258, PMID:9989503	9	9	7	7
+gomodel:69c59f8a00003487	curated	"DRD5-mediated signaling via G-alpha-s (""stimulatory"", activating adenylate cyclase) following activation by dopamine (Human)."	13	15	13	13
+gomodel:69d8496c00000318	curated	CDKN1A/WAF1/CIP1/p21 induction via HIPK2	20	19	16	14
+gomodel:69d8496c00000667	curated	Inhibition of cGAS-STING signaling following CGAS methylation by PRMT5 (Human)	22	30	22	22
+gomodel:69d8496c00000739	curated	MYO1F promotes CGAS localization to the plasma membrane (Human)	38	46	33	33
+gomodel:69d8496c00000831	curated	STING1 is activated by c-di-GMP, a second messenger produced by bacteria, activating the antibacterial innate immune response (Human)	16	17	16	15
+gomodel:69d8496c00000972	curated	Activation of cGAS-STING signaling following ISGylation of CGAS and STING1 by HERC5 (Human).	34	42	28	28
+gomodel:69d8496c00001117	curated	Inhibition of cGAS-STING signaling following DeISGylation of CGAS by USP18 (Human).	26	34	22	22
+gomodel:69d8496c00001193	curated	Inhibition of cGAS-STING signaling following DeISGylation of STING1 by SARS-CoV-2 viral protein NSP3 (Human).	26	34	22	22
+gomodel:69d8496c00001257	curated	Activation of cGAS-STING signaling following STING1 ubiquitination by TRIM69 (Human)	23	31	22	22
+gomodel:69d8496c00001461	curated	IKBKE/IKKepsilon promote NF-kappa-B signaling by mediating phosphorylation of different proteins of NF-kappa-B signaling , such as RELA, CYLD and NFKBIA (Human).	45	47	42	42
+gomodel:69d8496c00001576	curated	STING1 promotes NF-kappa-B signaling in response to virus infection (Human).	53	63	44	44
+gomodel:69d8496c00001701	curated	Influenza virus M protein inhibits STING1 ability to activate NF-kappa-B signaling (Influenza virus and Human).	52	58	43	43
+gomodel:69d8496c00002117	curated	ARFGAP2 promotes STING1 proton channel activity in the trans-Golgi (Human).	12	12	10	10
+gomodel:69d8496c00002245	curated	Regulation of HSPA9/mt-Hsp70 by GRPEL2_mitochondrial protein import (Human)	15	7	12	6
+gomodel:69d8496c00002424	curated	STING1 proton channel activity inhibits the non-canonical mTORC1 signaling leading to TFEB and TFE3 activation (Human)	74	81	63	62
+gomodel:69d8496c00003045	curated	Phosphorylation of STING1 by EGFR promotes cGAS-STING signaling, while inhibiting STING1 ability to promotes autophagy (Human)	30	32	29	29
+gomodel:69d8496c00003152	curated	FBXO42-mediated degradation of p53 via CUL1/RBX1 (Human)	18	18	17	17
+gomodel:69d8496c00003234	curated	FBXO42-mediated degradation of PPP4C via CUL1 (Human)	18	18	17	17
+gomodel:69d8496c00003439	curated	Activation of cGAS-STING signaling following STING1 ubiquitination by MUL1 (Human)	23	31	22	22
+gomodel:69d8496c00003493	curated	HIV-2 virus Vpx protein inhibits STING1 ability to activate NF-kappa-B signaling (HIV-2 and Human).	47	53	38	38
+gomodel:69d8496c00004416	curated	Activation of cGAS-STING signaling following STING1 ubiquitination by TRIM10 (Human)	24	32	22	22
+gomodel:69d8496c00004472	curated	PELI2 mediates ubiquitination of TBK1, inhibiting cGAS-STING signaling while promoting STING1 ability to activate NF-kappa-B signaling (Human).	60	66	49	49
+gomodel:69d8496c00005445	curated	"OR6A2-mediated olfactory signaling via G-alpha-olf (""olfactory"", activating adenylate cyclase) following activation by octanal (Human)."	20	6	14	5
+gomodel:69d8496c00005490	curated	"In macrophages, octanal activates OR6A2-mediated signaling via G-alpha-s (""stimulatory"", activating adenylate cyclase), promoting NLRP3 inflammasome assembly (Human)."	22	27	18	18
+gomodel:69ea894900000181	curated	PARP1 stabilizes AFF1 involved in transcriptional restart after DNA damage (Human)	15	15	11	11
+gomodel:69ea894900000210	curated	PMID:20364084 GLRX5 Hsap	6	6	4	4
+gomodel:69ea894900000468	curated	Activation of OXGR1 by 2-oxoglutarate promotes vascular smooth muscle cell contraction via G-alpha-q (phospholipase c-activating, IP3, DAG) signaling (Human).	25	21	24	20
+gomodel:69ea894900000564	curated	"In liver, 12(S)-HEPE activates OR5V1-mediated signaling via G-alpha-s (""stimulatory"", activating adenylate cyclase) and regulating glucose homeostasis (Human)."	30	21	25	17
+gomodel:69ea894900000668	curated	FBXO42-mediated degradation of PPP2C via CUL1 (Human)	23	23	21	21
+gomodel:69ea894900000726	curated	FBXO39-mediated degradation of KDM5A via CUL1 (Human)	17	11	16	11
+gomodel:69ea894900001449	curated	SOD3 uptake and release from vesicles modulate macrophage inlfammatory response. (Human)	10	9	9	9
+gomodel:69ea894900001736	curated	PTH synthesis and continuous delivery to osteoblasts promotes bone resorption (Human)	62	59	48	48
+gomodel:69ea894900002023	curated	PTH synthesis and delivery to renal distal tubule promotes calcium reabsorption (Human)	48	46	38	38
+gomodel:69ea894900003047	curated	PTH synthesis and delivery to proximal tubule inhibits renal phosphate ion absorption (Human)	47	39	38	34
+gomodel:69ea894900003243	curated	PMID:2866578 SEMG1 Hsap	1	1	1	1
+gomodel:69ea894900004171	curated	IQSEC2 GEF activity is regulated by Ca(2+) and calmodulin (Hsap)	8	8	8	8
+gomodel:6a0784b700000143	curated	Role of TRIP12 in ubiquitination and degradation of NFE2L2/NRF2 by KEAP1 for stress response silencing (Human).	23	23	21	21
+gomodel:6a18a9ba00001280	curated	Insulin synthesis and delivery to skeletal muscle promotes glucose uptake (Human)	53	50	39	36
+gomodel:6a2b236300000598	curated	Copy of IRGM promotes autophagy-dependent degradation of RIGI (Human)	12	12	10	10
+gomodel:6a4c244800008725	curated	Negative regulation of canonical NF-kB via IKIP (Human)	50	65	43	41
+gomodel:MGI_MGI_105053	MGI	Hsph1 (MGI:MGI:105053)	41	41	0	0
+gomodel:MGI_MGI_893592	MGI	Ager (MGI:MGI:893592)	57	38	0	0
+gomodel:R-HSA-1362409	Reactome	Mitochondrial iron-sulfur cluster biogenesis - imported from: Reactome	27	0	26	0
+gomodel:R-HSA-1474151	Reactome	Tetrahydrobiopterin (BH4) synthesis, recycling, salvage and regulation - imported from: Reactome	67	0	60	0
+gomodel:R-HSA-1482788	Reactome	Acyl chain remodelling of PC - imported from: Reactome	200	0	194	0
+gomodel:R-HSA-1482798	Reactome	Acyl chain remodeling of CL - imported from: Reactome	72	0	65	0
+gomodel:R-HSA-1482801	Reactome	Acyl chain remodelling of PS - imported from: Reactome	146	0	140	0
+gomodel:R-HSA-1482839	Reactome	Acyl chain remodelling of PE - imported from: Reactome	209	0	203	0
+gomodel:R-HSA-1482922	Reactome	Acyl chain remodelling of PI - imported from: Reactome	83	0	77	0
+gomodel:R-HSA-1482925	Reactome	Acyl chain remodelling of PG - imported from: Reactome	153	0	147	0
+gomodel:R-HSA-1483148	Reactome	Synthesis of PG - imported from: Reactome	57	0	56	0
+gomodel:R-HSA-1483166	Reactome	Synthesis of PA - imported from: Reactome	247	0	234	0
+gomodel:R-HSA-156584	Reactome	Cytosolic sulfonation of small molecules - imported from: Reactome	117	0	65	0
+gomodel:R-HSA-163359	Reactome	Glucagon signaling in metabolic regulation - imported from: Reactome	25	0	23	0
+gomodel:R-HSA-163680	Reactome	AMPK inhibits chREBP transcriptional activation activity - imported from: Reactome	22	0	21	0
+gomodel:R-HSA-164378	Reactome	PKA activation in glucagon signalling - imported from: Reactome	66	0	66	0
+gomodel:R-HSA-1660499	Reactome	Synthesis of PIPs at the plasma membrane - imported from: Reactome	573	0	553	0
+gomodel:R-HSA-1660514	Reactome	Synthesis of PIPs at the Golgi membrane - imported from: Reactome	107	0	98	0
+gomodel:R-HSA-1660516	Reactome	Synthesis of PIPs at the early endosome membrane - imported from: Reactome	115	0	109	0
+gomodel:R-HSA-1660517	Reactome	Synthesis of PIPs at the late endosome membrane - imported from: Reactome	88	0	82	0
+gomodel:R-HSA-1660661	Reactome	Sphingolipid de novo biosynthesis - imported from: Reactome	209	0	191	0
+gomodel:R-HSA-1855204	Reactome	Synthesis of IP3 and IP4 in the cytosol - imported from: Reactome	146	0	125	0
+gomodel:R-HSA-189483	Reactome	Heme degradation - imported from: Reactome	155	0	122	0
+gomodel:R-HSA-192105	Reactome	Synthesis of bile acids and bile salts - imported from: Reactome	67	0	67	0
+gomodel:R-HSA-196757	Reactome	Metabolism of folate and pterines - imported from: Reactome	227	0	225	0
+gomodel:R-HSA-196791	Reactome	Vitamin D (calciferol) metabolism - imported from: Reactome	81	0	69	0
+gomodel:R-HSA-196807	Reactome	Nicotinate metabolism - imported from: Reactome	255	0	245	0
+gomodel:R-HSA-200425	Reactome	Carnitine shuttle - imported from: Reactome	80	0	71	0
+gomodel:R-HSA-2022854	Reactome	Keratan sulfate biosynthesis - imported from: Reactome	152	0	97	0
+gomodel:R-HSA-2024096	Reactome	HS-GAG degradation - imported from: Reactome	78	0	63	0
+gomodel:R-HSA-203615	Reactome	eNOS activation - imported from: Reactome	124	0	110	0
+gomodel:R-HSA-203641	Reactome	NOSTRIN mediated eNOS trafficking - imported from: Reactome	15	0	13	0
+gomodel:R-HSA-209968	Reactome	Thyroxine biosynthesis - imported from: Reactome	74	0	73	0
+gomodel:R-HSA-211916	Reactome	Vitamins - imported from: Reactome	72	0	70	0
+gomodel:R-HSA-2142688	Reactome	Synthesis of 5-eicosatetraenoic acids - imported from: Reactome	42	0	30	0
+gomodel:R-HSA-2142691	Reactome	Synthesis of Leukotrienes (LT) and Eoxins (EX) - imported from: Reactome	332	0	300	0
+gomodel:R-HSA-2142700	Reactome	Biosynthesis of Lipoxins (LX) - imported from: Reactome	48	0	46	0
+gomodel:R-HSA-2142845	Reactome	Hyaluronan metabolism - imported from: Reactome	63	0	48	0
+gomodel:R-HSA-2160916	Reactome	Hyaluronan degradation - imported from: Reactome	76	0	57	0
+gomodel:R-HSA-2408522	Reactome	Selenoamino acid metabolism - imported from: Reactome	18	0	18	0
+gomodel:R-HSA-381676	Reactome	Glucagon-like Peptide-1 (GLP1) regulates insulin secretion - imported from: Reactome	110	0	71	0
+gomodel:R-HSA-399997	Reactome	Acetylcholine regulates insulin secretion - imported from: Reactome	104	0	72	0
+gomodel:R-HSA-400042	Reactome	Adrenaline,noradrenaline inhibits insulin secretion - imported from: Reactome	48	0	28	0
+gomodel:R-HSA-400206	Reactome	Regulation of lipid metabolism by PPARalpha - imported from: Reactome	62	0	45	0
+gomodel:R-HSA-422356	Reactome	Regulation of insulin secretion - imported from: Reactome	39	0	20	0
+gomodel:R-HSA-434313	Reactome	Intracellular metabolism of fatty acids regulates insulin secretion - imported from: Reactome	23	0	23	0
+gomodel:R-HSA-434316	Reactome	Fatty Acids bound to GPR40 (FFAR1) regulate insulin secretion - imported from: Reactome	90	0	58	0
+gomodel:R-HSA-499943	Reactome	Interconversion of nucleotide di- and triphosphates - imported from: Reactome	301	0	272	0
+gomodel:R-HSA-70171	Reactome	Glycolysis - imported from: Reactome	262	0	231	0
+gomodel:R-HSA-70263	Reactome	Gluconeogenesis - imported from: Reactome	185	0	179	0
+gomodel:R-HSA-70350	Reactome	Fructose catabolism - imported from: Reactome	40	0	38	0
+gomodel:R-HSA-70635	Reactome	Urea cycle - imported from: Reactome	99	0	95	0
+gomodel:R-HSA-71240	Reactome	Tryptophan catabolism - imported from: Reactome	119	0	100	0
+gomodel:R-HSA-74217	Reactome	Purine salvage - imported from: Reactome	78	0	62	0
+gomodel:R-HSA-74259	Reactome	Purine catabolism - imported from: Reactome	115	0	110	0
+gomodel:R-HSA-75105	Reactome	Fatty acyl-CoA biosynthesis - imported from: Reactome	89	0	88	0
+gomodel:R-HSA-8937144	Reactome	Aryl hydrocarbon receptor signalling - imported from: Reactome	20	0	20	0
+gomodel:R-HSA-8956319	Reactome	Nucleotide catabolism - imported from: Reactome	10	0	9	0
+gomodel:R-HSA-8964208	Reactome	Phenylalanine metabolism - imported from: Reactome	46	0	46	0
+gomodel:R-HSA-9018676	Reactome	Biosynthesis of D-series resolvins - imported from: Reactome	60	0	51	0
+gomodel:R-HSA-9018682	Reactome	Biosynthesis of maresins - imported from: Reactome	21	0	12	0
+gomodel:R-HSA-9018896	Reactome	Biosynthesis of E-series 18(S)-resolvins - imported from: Reactome	54	0	39	0
+gomodel:R-HSA-9020265	Reactome	Biosynthesis of aspirin-triggered D-series resolvins - imported from: Reactome	52	0	44	0
+gomodel:R-HSA-9023661	Reactome	Biosynthesis of E-series 18(R)-resolvins - imported from: Reactome	39	0	32	0
+gomodel:R-HSA-9026286	Reactome	Biosynthesis of DPAn-3-derived protectins and resolvins - imported from: Reactome	38	0	26	0
+gomodel:R-HSA-9026290	Reactome	Biosynthesis of DPAn-3-derived maresins - imported from: Reactome	25	0	19	0
+gomodel:R-HSA-9026403	Reactome	Biosynthesis of DPAn-3-derived 13-series resolvins - imported from: Reactome	5	0	5	0
+gomodel:R-HSA-9027604	Reactome	Biosynthesis of electrophilic ω-3 PUFA oxo-derivatives - imported from: Reactome	106	0	44	0
+gomodel:R-HSA-9037629	Reactome	Lewis blood group biosynthesis - imported from: Reactome	154	0	154	0
+gomodel:R-HSA-975634	Reactome	Retinoid metabolism and transport - imported from: Reactome	197	0	149	0
+gomodel:R-HSA-9758890	Reactome	Transport of RCbl within the body - imported from: Reactome	52	0	44	0
+gomodel:R-HSA-977347	Reactome	Serine metabolism - imported from: Reactome	74	0	64	0
+gomodel:R-HSA-9840310	Reactome	Glycosphingolipid catabolism - imported from: Reactome	310	0	238	0
+gomodel:R-HSA-9969896	Reactome	Lanosterol biosynthesis - imported from: Reactome	133	0	133	0
+gomodel:R-HSA-9988426	Reactome	Negative transcriptional regulation of urea cycle enzymes - imported from: Reactome	9	0	9	0
+gomodel:SYNGO_1186	SynGO	SYNGO_CC_1186	4	16	2	2
+gomodel:SYNGO_1866	SynGO	SYNGO_CC_1866	3	6	2	2
+gomodel:SYNGO_1868	SynGO	SYNGO_CC_1868	3	6	2	2
+gomodel:SYNGO_1874	SynGO	SYNGO_CC_1874	6	12	4	4
+gomodel:SYNGO_2147	SynGO	SYNGO_BP_2147	4	8	2	2
+gomodel:SYNGO_2150	SynGO	SYNGO_CC_2150	4	12	2	2
+gomodel:SYNGO_2152	SynGO	SYNGO_CC_2152	4	12	2	2
+gomodel:SYNGO_2217	SynGO	SYNGO_CC_2217	4	12	2	2
+gomodel:SYNGO_2228	SynGO	SYNGO_CC_2228	4	8	2	2
+gomodel:SYNGO_2275	SynGO	SYNGO_BP_2275	4	12	2	2
+gomodel:SYNGO_2279	SynGO	SYNGO_BP_2279	3	12	2	2
+gomodel:SYNGO_2341	SynGO	SYNGO_BP_2341	4	12	2	2
+gomodel:SYNGO_2389	SynGO	SYNGO_BP_2389	4	12	2	2
+gomodel:SYNGO_2431	SynGO	SYNGO_CC_2431	4	8	2	2
+gomodel:SYNGO_2477	SynGO	SYNGO_BP_2477	3	12	2	2
+gomodel:SYNGO_2799	SynGO	SYNGO_BP_2799	4	12	2	2
+gomodel:SYNGO_2803	SynGO	SYNGO_BP_2803	4	12	2	2
+gomodel:SYNGO_2804	SynGO	SYNGO_BP_2804	4	12	2	2
+gomodel:SYNGO_3704	SynGO	SYNGO_BP_3704	4	8	2	2

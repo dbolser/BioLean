@@ -1,0 +1,2616 @@
+{
+ "summary": {
+  "reference_claims": 30,
+  "stated_by_candidate": 27,
+  "candidate_claims": 27,
+  "candidate_faithful": 27,
+  "one_to_one_pairs": 25,
+  "same_kind": 20,
+  "same_bin": 19,
+  "sentences": 16,
+  "candidate_not_claim_records": 0,
+  "judge_cost_usd": 0.2726
+ },
+ "sentences": [
+  {
+   "page": "1.5",
+   "sentence": 1,
+   "source": "Polar molecules, such as water molecules, have a weak, partial negative charge at one region of the molecule (the oxygen atom in water) and a partial positive charge elsewhere (the hydrogen atoms in water).",
+   "reference": [
+    {
+     "id": "kimball-1.5-s1-1",
+     "page": "1.5",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.05%3A_Hydrogen_Bonds",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 1,
+     "heading": "Hydrogen Bonds",
+     "source": "Polar molecules, such as water molecules, have a weak, partial negative charge at one region of the molecule (the oxygen atom in water) and a partial positive charge elsewhere (the hydrogen atoms in water).",
+     "claim": "A polar molecule has a weak partial negative charge at one region and a partial positive charge at another region.",
+     "kind": "structural",
+     "bin": "missing_construct",
+     "missing_construct": "has_property (charge distribution)",
+     "entities": [
+      {
+       "text": "polar molecule",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "has_part",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1",
+     "cost_usd": 0.08969079999999999
+    },
+    {
+     "id": "kimball-1.5-s1-2",
+     "page": "1.5",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.05%3A_Hydrogen_Bonds",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 1,
+     "heading": "Hydrogen Bonds",
+     "source": "Polar molecules, such as water molecules, have a weak, partial negative charge at one region of the molecule (the oxygen atom in water) and a partial positive charge elsewhere (the hydrogen atoms in water).",
+     "claim": "Water molecule is a polar molecule.",
+     "kind": "definitional",
+     "bin": "missing_construct",
+     "missing_construct": "is_a",
+     "entities": [
+      {
+       "text": "water molecule",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "polar molecule",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "is_a",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-1.5-s1-3",
+     "page": "1.5",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.05%3A_Hydrogen_Bonds",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 1,
+     "heading": "Hydrogen Bonds",
+     "source": "Polar molecules, such as water molecules, have a weak, partial negative charge at one region of the molecule (the oxygen atom in water) and a partial positive charge elsewhere (the hydrogen atoms in water).",
+     "claim": "In a water molecule, the oxygen atom carries a partial negative charge.",
+     "kind": "structural",
+     "bin": "missing_construct",
+     "missing_construct": "located_in / has_property",
+     "entities": [
+      {
+       "text": "water molecule",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "oxygen atom",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "has_property",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-1.5-s1-4",
+     "page": "1.5",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.05%3A_Hydrogen_Bonds",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 1,
+     "heading": "Hydrogen Bonds",
+     "source": "Polar molecules, such as water molecules, have a weak, partial negative charge at one region of the molecule (the oxygen atom in water) and a partial positive charge elsewhere (the hydrogen atoms in water).",
+     "claim": "In a water molecule, the hydrogen atoms carry a partial positive charge.",
+     "kind": "structural",
+     "bin": "missing_construct",
+     "missing_construct": "located_in / has_property",
+     "entities": [
+      {
+       "text": "water molecule",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "hydrogen atom",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "has_property",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "candidate": [
+    {
+     "id": "kimball-1.5-s1-1",
+     "page": "1.5",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.05%3A_Hydrogen_Bonds",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 1,
+     "heading": "Hydrogen Bonds",
+     "source": "Polar molecules, such as water molecules, have a weak, partial negative charge at one region of the molecule (the oxygen atom in water) and a partial positive charge elsewhere (the hydrogen atoms in water).",
+     "claim": "Polar molecules have a weak partial negative charge at one region.",
+     "kind": "structural",
+     "bin": "missing_construct",
+     "missing_construct": "partial charge property",
+     "entities": [
+      {
+       "text": "polar molecule",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "has",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1",
+     "cost_usd": 0.0036401800000000002
+    },
+    {
+     "id": "kimball-1.5-s1-2",
+     "page": "1.5",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.05%3A_Hydrogen_Bonds",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 1,
+     "heading": "Hydrogen Bonds",
+     "source": "Polar molecules, such as water molecules, have a weak, partial negative charge at one region of the molecule (the oxygen atom in water) and a partial positive charge elsewhere (the hydrogen atoms in water).",
+     "claim": "Polar molecules have a partial positive charge at another region.",
+     "kind": "structural",
+     "bin": "missing_construct",
+     "missing_construct": "partial charge property",
+     "entities": [
+      {
+       "text": "polar molecule",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "has",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-1.5-s1-3",
+     "page": "1.5",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.05%3A_Hydrogen_Bonds",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 1,
+     "heading": "Hydrogen Bonds",
+     "source": "Polar molecules, such as water molecules, have a weak, partial negative charge at one region of the molecule (the oxygen atom in water) and a partial positive charge elsewhere (the hydrogen atoms in water).",
+     "claim": "In water, the oxygen atom carries the partial negative charge and the hydrogen atoms carry the partial positive charge.",
+     "kind": "structural",
+     "bin": "missing_construct",
+     "missing_construct": "partial charge property",
+     "entities": [
+      {
+       "text": "water",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "oxygen atom",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "hydrogen atom",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "has",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "judge": {
+    "reference": [
+     {
+      "id": "kimball-1.5-s1-1",
+      "stated_by": [
+       "kimball-1.5-s1-1",
+       "kimball-1.5-s1-2"
+      ]
+     },
+     {
+      "id": "kimball-1.5-s1-2",
+      "stated_by": []
+     },
+     {
+      "id": "kimball-1.5-s1-3",
+      "stated_by": [
+       "kimball-1.5-s1-3"
+      ]
+     },
+     {
+      "id": "kimball-1.5-s1-4",
+      "stated_by": [
+       "kimball-1.5-s1-3"
+      ]
+     }
+    ],
+    "candidate": [
+     {
+      "id": "kimball-1.5-s1-1",
+      "faithful": true,
+      "reason": "The sentence says polar molecules have a weak, partial negative charge at one region."
+     },
+     {
+      "id": "kimball-1.5-s1-2",
+      "faithful": true,
+      "reason": "The sentence says polar molecules have a partial positive charge elsewhere."
+     },
+     {
+      "id": "kimball-1.5-s1-3",
+      "faithful": true,
+      "reason": "The sentence says that in water the negative charge is on the oxygen atom and the positive charge is on the hydrogen atoms."
+     }
+    ]
+   },
+   "judge_model": "claude-haiku-5-5,claude-opus-5-5",
+   "cost_usd": 0.020797200000000002
+  },
+  {
+   "page": "1.5",
+   "sentence": 2,
+   "source": "Thus when water molecules are close together, their positive and negative regions are attracted to the oppositely-charged regions of nearby molecules.",
+   "reference": [
+    {
+     "id": "kimball-1.5-s2-1",
+     "page": "1.5",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.05%3A_Hydrogen_Bonds",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 2,
+     "heading": "Hydrogen Bonds",
+     "source": "Thus when water molecules are close together, their positive and negative regions are attracted to the oppositely-charged regions of nearby molecules.",
+     "claim": "When water molecules are close together, the positive and negative regions of each water molecule are attracted to the oppositely charged regions of nearby water molecules.",
+     "kind": "other",
+     "bin": "missing_construct",
+     "missing_construct": "attraction between molecular regions",
+     "entities": [
+      {
+       "text": "water molecule",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "is attracted to",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "candidate": [
+    {
+     "id": "kimball-1.5-s2-1",
+     "page": "1.5",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.05%3A_Hydrogen_Bonds",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 2,
+     "heading": "Hydrogen Bonds",
+     "source": "Thus when water molecules are close together, their positive and negative regions are attracted to the oppositely-charged regions of nearby molecules.",
+     "claim": "When water molecules are close together, their partially positive and negative regions attract the oppositely charged regions of nearby molecules.",
+     "kind": "effect",
+     "bin": "with_context",
+     "missing_construct": null,
+     "entities": [
+      {
+       "text": "water molecule",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "attracts",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "judge": {
+    "reference": [
+     {
+      "id": "kimball-1.5-s2-1",
+      "stated_by": [
+       "kimball-1.5-s2-1"
+      ]
+     }
+    ],
+    "candidate": [
+     {
+      "id": "kimball-1.5-s2-1",
+      "faithful": true,
+      "reason": "This restates the sentence. 'Partially' comes from the sentence before, and 'attract' says the same thing as the sentence's 'are attracted to'."
+     }
+    ]
+   },
+   "judge_model": "claude-haiku-5-5,claude-opus-5-5",
+   "cost_usd": 0.0144394
+  },
+  {
+   "page": "1.5",
+   "sentence": 3,
+   "source": "The force of attraction, shown here as a dotted line, is called a hydrogen bond.",
+   "reference": [
+    {
+     "id": "kimball-1.5-s3-1",
+     "page": "1.5",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.05%3A_Hydrogen_Bonds",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 3,
+     "heading": "Hydrogen Bonds",
+     "source": "The force of attraction, shown here as a dotted line, is called a hydrogen bond.",
+     "claim": "The force of attraction between oppositely charged regions of nearby polar molecules is called a hydrogen bond.",
+     "kind": "definitional",
+     "bin": "missing_construct",
+     "missing_construct": "is_a",
+     "entities": [
+      {
+       "text": "hydrogen bond",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "polar molecule",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "is_a",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "candidate": [
+    {
+     "id": "kimball-1.5-s3-1",
+     "page": "1.5",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.05%3A_Hydrogen_Bonds",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 3,
+     "heading": "Hydrogen Bonds",
+     "source": "The force of attraction, shown here as a dotted line, is called a hydrogen bond.",
+     "claim": "A hydrogen bond is a force of attraction between partially charged regions of molecules.",
+     "kind": "definitional",
+     "bin": "missing_construct",
+     "missing_construct": "is_a",
+     "entities": [
+      {
+       "text": "hydrogen bond",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "is_a",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "judge": {
+    "reference": [
+     {
+      "id": "kimball-1.5-s3-1",
+      "stated_by": [
+       "kimball-1.5-s3-1"
+      ]
+     }
+    ],
+    "candidate": [
+     {
+      "id": "kimball-1.5-s3-1",
+      "faithful": true,
+      "reason": "The sentence, read with the sentences before it, names the attraction between partially charged regions of nearby molecules a hydrogen bond. The candidate restates this without adding anything."
+     }
+    ]
+   },
+   "judge_model": "claude-haiku-5-5,claude-opus-5-5",
+   "cost_usd": 0.0208465
+  },
+  {
+   "page": "1.5",
+   "sentence": 4,
+   "source": "Each water molecule is hydrogen bonded to four others.",
+   "reference": [
+    {
+     "id": "kimball-1.5-s4-1",
+     "page": "1.5",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.05%3A_Hydrogen_Bonds",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 4,
+     "heading": "Hydrogen Bonds",
+     "source": "Each water molecule is hydrogen bonded to four others.",
+     "claim": "Each water molecule is hydrogen bonded to four other water molecules.",
+     "kind": "quantitative",
+     "bin": "missing_construct",
+     "missing_construct": "cardinality",
+     "entities": [
+      {
+       "text": "water molecule",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "hydrogen bond",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "hydrogen bonded to",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "candidate": [
+    {
+     "id": "kimball-1.5-s4-1",
+     "page": "1.5",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.05%3A_Hydrogen_Bonds",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 4,
+     "heading": "Hydrogen Bonds",
+     "source": "Each water molecule is hydrogen bonded to four others.",
+     "claim": "Each water molecule is hydrogen bonded to four others.",
+     "kind": "quantitative",
+     "bin": "missing_construct",
+     "missing_construct": "quantity",
+     "entities": [
+      {
+       "text": "water molecule",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "hydrogen bond",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "bonded to",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "judge": {
+    "reference": [
+     {
+      "id": "kimball-1.5-s4-1",
+      "stated_by": [
+       "kimball-1.5-s4-1"
+      ]
+     }
+    ],
+    "candidate": [
+     {
+      "id": "kimball-1.5-s4-1",
+      "faithful": true,
+      "reason": "Repeats the sentence word for word."
+     }
+    ]
+   },
+   "judge_model": "claude-haiku-5-5,claude-opus-5-5",
+   "cost_usd": 0.012167399999999998
+  },
+  {
+   "page": "1.5",
+   "sentence": 5,
+   "source": "The hydrogen bonds that form between water molecules account for some of the essential — and unique — properties of water.",
+   "reference": [
+    {
+     "id": "kimball-1.5-s5-1",
+     "page": "1.5",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.05%3A_Hydrogen_Bonds",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 5,
+     "heading": "Hydrogen Bonds",
+     "source": "The hydrogen bonds that form between water molecules account for some of the essential — and unique — properties of water.",
+     "claim": "Hydrogen bonds between water molecules account for some of the essential and unique properties of water.",
+     "kind": "other",
+     "bin": "missing_construct",
+     "missing_construct": "explains / underlies",
+     "entities": [
+      {
+       "text": "hydrogen bond",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "water",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "accounts for",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "candidate": [
+    {
+     "id": "kimball-1.5-s5-1",
+     "page": "1.5",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.05%3A_Hydrogen_Bonds",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 5,
+     "heading": "Hydrogen Bonds",
+     "source": "The hydrogen bonds that form between water molecules account for some of the essential — and unique — properties of water.",
+     "claim": "Hydrogen bonds between water molecules account for some of water's essential and unique properties.",
+     "kind": "effect",
+     "bin": "missing_construct",
+     "missing_construct": "unspecified causal link",
+     "entities": [
+      {
+       "text": "hydrogen bond",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "water",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "accounts for",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "judge": {
+    "reference": [
+     {
+      "id": "kimball-1.5-s5-1",
+      "stated_by": [
+       "kimball-1.5-s5-1"
+      ]
+     }
+    ],
+    "candidate": [
+     {
+      "id": "kimball-1.5-s5-1",
+      "faithful": true,
+      "reason": "It says the same thing as the sentence in different words."
+     }
+    ]
+   },
+   "judge_model": "claude-haiku-5-5,claude-opus-5-5",
+   "cost_usd": 0.012212899999999999
+  },
+  {
+   "page": "1.5",
+   "sentence": 6,
+   "source": "The attraction created by hydrogen bonds keeps water liquid over a wider range of temperature than is found for any other molecule its size.",
+   "reference": [
+    {
+     "id": "kimball-1.5-s6-1",
+     "page": "1.5",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.05%3A_Hydrogen_Bonds",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 6,
+     "heading": "Hydrogen Bonds",
+     "source": "The attraction created by hydrogen bonds keeps water liquid over a wider range of temperature than is found for any other molecule its size.",
+     "claim": "The attraction created by hydrogen bonds keeps water liquid over a wider range of temperature than is found for any other molecule of its size.",
+     "kind": "other",
+     "bin": "missing_construct",
+     "missing_construct": "comparison",
+     "entities": [
+      {
+       "text": "hydrogen bond",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "water",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "keeps liquid over wider temperature range",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "candidate": [
+    {
+     "id": "kimball-1.5-s6-1",
+     "page": "1.5",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.05%3A_Hydrogen_Bonds",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 6,
+     "heading": "Hydrogen Bonds",
+     "source": "The attraction created by hydrogen bonds keeps water liquid over a wider range of temperature than is found for any other molecule its size.",
+     "claim": "Hydrogen bonds keep water liquid over a wide range of temperature.",
+     "kind": "effect",
+     "bin": "now",
+     "missing_construct": null,
+     "entities": [
+      {
+       "text": "hydrogen bond",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "water",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "maintains liquid state",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-1.5-s6-2",
+     "page": "1.5",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.05%3A_Hydrogen_Bonds",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 6,
+     "heading": "Hydrogen Bonds",
+     "source": "The attraction created by hydrogen bonds keeps water liquid over a wider range of temperature than is found for any other molecule its size.",
+     "claim": "Water stays liquid over a wider temperature range than any other molecule of similar size.",
+     "kind": "quantitative",
+     "bin": "missing_construct",
+     "missing_construct": "comparison",
+     "entities": [
+      {
+       "text": "water",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "wider range than",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "judge": {
+    "reference": [
+     {
+      "id": "kimball-1.5-s6-1",
+      "stated_by": [
+       "kimball-1.5-s6-1",
+       "kimball-1.5-s6-2"
+      ]
+     }
+    ],
+    "candidate": [
+     {
+      "id": "kimball-1.5-s6-1",
+      "faithful": true,
+      "reason": "The sentence says hydrogen-bond attraction keeps water liquid over a wider temperature range. Saying 'wide range' is a weaker form of that."
+     },
+     {
+      "id": "kimball-1.5-s6-2",
+      "faithful": true,
+      "reason": "It states the sentence's comparison: water is liquid over a wider temperature range than any other molecule its size."
+     }
+    ]
+   },
+   "judge_model": "claude-haiku-5-5,claude-opus-5-5",
+   "cost_usd": 0.0223324
+  },
+  {
+   "page": "1.5",
+   "sentence": 7,
+   "source": "The energy required to break multiple hydrogen bonds causes water to have a high heat of vaporization; that is, a large amount of energy is needed to convert liquid water, where the molecules are attracted through their hydrogen bonds, to water vapor, where they are not.",
+   "reference": [
+    {
+     "id": "kimball-1.5-s7-1",
+     "page": "1.5",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.05%3A_Hydrogen_Bonds",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 7,
+     "heading": "Hydrogen Bonds",
+     "source": "The energy required to break multiple hydrogen bonds causes water to have a high heat of vaporization; that is, a large amount of energy is needed to convert liquid water, where the molecules are attracted through their hydrogen bonds, to water vapor, where they are not.",
+     "claim": "The energy required to break multiple hydrogen bonds causes water to have a high heat of vaporization.",
+     "kind": "effect",
+     "bin": "now",
+     "missing_construct": null,
+     "entities": [
+      {
+       "text": "hydrogen bond",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "water",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "heat of vaporization",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "increases",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-1.5-s7-2",
+     "page": "1.5",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.05%3A_Hydrogen_Bonds",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 7,
+     "heading": "Hydrogen Bonds",
+     "source": "The energy required to break multiple hydrogen bonds causes water to have a high heat of vaporization; that is, a large amount of energy is needed to convert liquid water, where the molecules are attracted through their hydrogen bonds, to water vapor, where they are not.",
+     "claim": "A high heat of vaporization means a large amount of energy is needed to convert liquid water to water vapor.",
+     "kind": "definitional",
+     "bin": "missing_construct",
+     "missing_construct": "definition",
+     "entities": [
+      {
+       "text": "heat of vaporization",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "liquid water",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "water vapor",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "is_defined_as",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-1.5-s7-3",
+     "page": "1.5",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.05%3A_Hydrogen_Bonds",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 7,
+     "heading": "Hydrogen Bonds",
+     "source": "The energy required to break multiple hydrogen bonds causes water to have a high heat of vaporization; that is, a large amount of energy is needed to convert liquid water, where the molecules are attracted through their hydrogen bonds, to water vapor, where they are not.",
+     "claim": "In liquid water, water molecules are attracted to each other through hydrogen bonds.",
+     "kind": "structural",
+     "bin": "missing_construct",
+     "missing_construct": "has_property",
+     "entities": [
+      {
+       "text": "liquid water",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "water molecule",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "hydrogen bond",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "attracted through",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-1.5-s7-4",
+     "page": "1.5",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.05%3A_Hydrogen_Bonds",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 7,
+     "heading": "Hydrogen Bonds",
+     "source": "The energy required to break multiple hydrogen bonds causes water to have a high heat of vaporization; that is, a large amount of energy is needed to convert liquid water, where the molecules are attracted through their hydrogen bonds, to water vapor, where they are not.",
+     "claim": "In water vapor, water molecules are not attracted to each other through hydrogen bonds.",
+     "kind": "structural",
+     "bin": "missing_construct",
+     "missing_construct": "negation",
+     "entities": [
+      {
+       "text": "water vapor",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "water molecule",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "hydrogen bond",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "not attracted through",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "candidate": [
+    {
+     "id": "kimball-1.5-s7-1",
+     "page": "1.5",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.05%3A_Hydrogen_Bonds",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 7,
+     "heading": "Hydrogen Bonds",
+     "source": "The energy required to break multiple hydrogen bonds causes water to have a high heat of vaporization; that is, a large amount of energy is needed to convert liquid water, where the molecules are attracted through their hydrogen bonds, to water vapor, where they are not.",
+     "claim": "Breaking multiple hydrogen bonds requires energy, which causes water to have a high heat of vaporization.",
+     "kind": "effect",
+     "bin": "now",
+     "missing_construct": null,
+     "entities": [
+      {
+       "text": "hydrogen bond",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "water",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "heat of vaporization",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "causes",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-1.5-s7-2",
+     "page": "1.5",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.05%3A_Hydrogen_Bonds",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 7,
+     "heading": "Hydrogen Bonds",
+     "source": "The energy required to break multiple hydrogen bonds causes water to have a high heat of vaporization; that is, a large amount of energy is needed to convert liquid water, where the molecules are attracted through their hydrogen bonds, to water vapor, where they are not.",
+     "claim": "Heat of vaporization is the large amount of energy needed to convert liquid water to water vapor.",
+     "kind": "definitional",
+     "bin": "missing_construct",
+     "missing_construct": "is_a",
+     "entities": [
+      {
+       "text": "heat of vaporization",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "liquid water",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "water vapor",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "is_a",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-1.5-s7-3",
+     "page": "1.5",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.05%3A_Hydrogen_Bonds",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 7,
+     "heading": "Hydrogen Bonds",
+     "source": "The energy required to break multiple hydrogen bonds causes water to have a high heat of vaporization; that is, a large amount of energy is needed to convert liquid water, where the molecules are attracted through their hydrogen bonds, to water vapor, where they are not.",
+     "claim": "In liquid water, molecules are attracted through hydrogen bonds; in water vapor, they are not.",
+     "kind": "structural",
+     "bin": "missing_construct",
+     "missing_construct": "state-dependent bonding",
+     "entities": [
+      {
+       "text": "liquid water",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "water vapor",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "hydrogen bond",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "present_in",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "judge": {
+    "reference": [
+     {
+      "id": "kimball-1.5-s7-1",
+      "stated_by": [
+       "kimball-1.5-s7-1"
+      ]
+     },
+     {
+      "id": "kimball-1.5-s7-2",
+      "stated_by": [
+       "kimball-1.5-s7-2"
+      ]
+     },
+     {
+      "id": "kimball-1.5-s7-3",
+      "stated_by": [
+       "kimball-1.5-s7-3"
+      ]
+     },
+     {
+      "id": "kimball-1.5-s7-4",
+      "stated_by": [
+       "kimball-1.5-s7-3"
+      ]
+     }
+    ],
+    "candidate": [
+     {
+      "id": "kimball-1.5-s7-1",
+      "faithful": true,
+      "reason": "This restates the sentence's causal claim: the energy needed to break hydrogen bonds gives water its high heat of vaporization."
+     },
+     {
+      "id": "kimball-1.5-s7-2",
+      "faithful": true,
+      "reason": "Read in context, this matches the sentence's 'that is' gloss: water's high heat of vaporization means a large amount of energy is needed to turn liquid water into vapor. The wording slightly blurs the term itself with the size of its value."
+     },
+     {
+      "id": "kimball-1.5-s7-3",
+      "faithful": true,
+      "reason": "The sentence directly says this: molecules in liquid water are attracted through hydrogen bonds, and molecules in water vapor are not."
+     }
+    ]
+   },
+   "judge_model": "claude-haiku-5-5,claude-opus-5-5",
+   "cost_usd": 0.0254911
+  },
+  {
+   "page": "1.5",
+   "sentence": 8,
+   "source": "The evaporation of sweat, used by many mammals to cool themselves, cools by the large amount of heat needed to break the hydrogen bonds between water molecules.",
+   "reference": [
+    {
+     "id": "kimball-1.5-s8-1",
+     "page": "1.5",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.05%3A_Hydrogen_Bonds",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 8,
+     "heading": "Hydrogen Bonds",
+     "source": "The evaporation of sweat, used by many mammals to cool themselves, cools by the large amount of heat needed to break the hydrogen bonds between water molecules.",
+     "claim": "Many mammals use the evaporation of sweat to cool themselves.",
+     "kind": "effect",
+     "bin": "with_context",
+     "missing_construct": null,
+     "entities": [
+      {
+       "text": "sweat evaporation",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "mammal",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "body temperature",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "decreases",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-1.5-s8-2",
+     "page": "1.5",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.05%3A_Hydrogen_Bonds",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 8,
+     "heading": "Hydrogen Bonds",
+     "source": "The evaporation of sweat, used by many mammals to cool themselves, cools by the large amount of heat needed to break the hydrogen bonds between water molecules.",
+     "claim": "Sweat evaporation cools by the large amount of heat needed to break the hydrogen bonds between water molecules.",
+     "kind": "process_description",
+     "bin": "missing_construct",
+     "missing_construct": "mechanism",
+     "entities": [
+      {
+       "text": "sweat evaporation",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "hydrogen bond",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "water molecule",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "heat",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "cools by",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "candidate": [
+    {
+     "id": "kimball-1.5-s8-1",
+     "page": "1.5",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.05%3A_Hydrogen_Bonds",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 8,
+     "heading": "Hydrogen Bonds",
+     "source": "The evaporation of sweat, used by many mammals to cool themselves, cools by the large amount of heat needed to break the hydrogen bonds between water molecules.",
+     "claim": "Many mammals use evaporation of sweat to cool themselves.",
+     "kind": "effect",
+     "bin": "with_context",
+     "missing_construct": null,
+     "entities": [
+      {
+       "text": "mammal",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "sweat",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "evaporation",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "cools",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-1.5-s8-2",
+     "page": "1.5",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.05%3A_Hydrogen_Bonds",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 8,
+     "heading": "Hydrogen Bonds",
+     "source": "The evaporation of sweat, used by many mammals to cool themselves, cools by the large amount of heat needed to break the hydrogen bonds between water molecules.",
+     "claim": "Evaporation of sweat cools by the heat needed to break hydrogen bonds between water molecules.",
+     "kind": "effect",
+     "bin": "now",
+     "missing_construct": null,
+     "entities": [
+      {
+       "text": "sweat evaporation",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "hydrogen bond",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "water molecule",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "cools via",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "judge": {
+    "reference": [
+     {
+      "id": "kimball-1.5-s8-1",
+      "stated_by": [
+       "kimball-1.5-s8-1"
+      ]
+     },
+     {
+      "id": "kimball-1.5-s8-2",
+      "stated_by": []
+     }
+    ],
+    "candidate": [
+     {
+      "id": "kimball-1.5-s8-1",
+      "faithful": true,
+      "reason": "The sentence directly states that many mammals use sweat evaporation to cool themselves."
+     },
+     {
+      "id": "kimball-1.5-s8-2",
+      "faithful": true,
+      "reason": "The sentence says sweat evaporation cools by the heat needed to break hydrogen bonds. Leaving out 'large' makes the claim less specific but adds nothing new."
+     }
+    ]
+   },
+   "judge_model": "claude-haiku-5-5,claude-opus-5-5",
+   "cost_usd": 0.027841100000000004
+  },
+  {
+   "page": "1.5",
+   "sentence": 9,
+   "source": "Reduction of temperature extremes near large bodies of water like the ocean.",
+   "reference": [
+    {
+     "id": "kimball-1.5-s9-1",
+     "page": "1.5",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.05%3A_Hydrogen_Bonds",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 9,
+     "heading": "Hydrogen Bonds",
+     "source": "Reduction of temperature extremes near large bodies of water like the ocean.",
+     "claim": "Large bodies of water such as the ocean reduce temperature extremes near them.",
+     "kind": "effect",
+     "bin": "with_context",
+     "missing_construct": null,
+     "entities": [
+      {
+       "text": "large body of water",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "ocean",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "temperature extreme",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "decreases",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "candidate": [
+    {
+     "id": "kimball-1.5-s9-1",
+     "page": "1.5",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.05%3A_Hydrogen_Bonds",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 9,
+     "heading": "Hydrogen Bonds",
+     "source": "Reduction of temperature extremes near large bodies of water like the ocean.",
+     "claim": "Large bodies of water, like the ocean, reduce temperature extremes near them.",
+     "kind": "effect",
+     "bin": "now",
+     "missing_construct": null,
+     "entities": [
+      {
+       "text": "large body of water",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "ocean",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "reduces",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "judge": {
+    "reference": [
+     {
+      "id": "kimball-1.5-s9-1",
+      "stated_by": [
+       "kimball-1.5-s9-1"
+      ]
+     }
+    ],
+    "candidate": [
+     {
+      "id": "kimball-1.5-s9-1",
+      "faithful": true,
+      "reason": "Restates the sentence: large bodies of water like the ocean reduce temperature extremes near them."
+     }
+    ]
+   },
+   "judge_model": "claude-haiku-5-5,claude-opus-5-5",
+   "cost_usd": 0.013214300000000002
+  },
+  {
+   "page": "1.5",
+   "sentence": 10,
+   "source": "The hydrogen bond has only 5% or so of the strength of a covalent bond.",
+   "reference": [
+    {
+     "id": "kimball-1.5-s10-1",
+     "page": "1.5",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.05%3A_Hydrogen_Bonds",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 10,
+     "heading": "Hydrogen Bonds",
+     "source": "The hydrogen bond has only 5% or so of the strength of a covalent bond.",
+     "claim": "A hydrogen bond has only about 5% of the strength of a covalent bond.",
+     "kind": "quantitative",
+     "bin": "missing_construct",
+     "missing_construct": "ratio",
+     "entities": [
+      {
+       "text": "hydrogen bond",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "covalent bond",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "has relative strength",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "candidate": [
+    {
+     "id": "kimball-1.5-s10-1",
+     "page": "1.5",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.05%3A_Hydrogen_Bonds",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 10,
+     "heading": "Hydrogen Bonds",
+     "source": "The hydrogen bond has only 5% or so of the strength of a covalent bond.",
+     "claim": "The hydrogen bond has about 5% of the strength of a covalent bond.",
+     "kind": "quantitative",
+     "bin": "missing_construct",
+     "missing_construct": "ratio",
+     "entities": [
+      {
+       "text": "hydrogen bond",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "covalent bond",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "strength ratio",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "judge": {
+    "reference": [
+     {
+      "id": "kimball-1.5-s10-1",
+      "stated_by": [
+       "kimball-1.5-s10-1"
+      ]
+     }
+    ],
+    "candidate": [
+     {
+      "id": "kimball-1.5-s10-1",
+      "faithful": true,
+      "reason": "Matches the sentence: a hydrogen bond has about 5% of the strength of a covalent bond. Leaving out 'only' doesn't change the relation or the number."
+     }
+    ]
+   },
+   "judge_model": "claude-haiku-5-5,claude-opus-5-5",
+   "cost_usd": 0.013600600000000001
+  },
+  {
+   "page": "1.5",
+   "sentence": 11,
+   "source": "However, when many hydrogen bonds can form between two molecules (or parts of the same molecule), the resulting union can be sufficiently strong as to be quite stable.",
+   "reference": [
+    {
+     "id": "kimball-1.5-s11-1",
+     "page": "1.5",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.05%3A_Hydrogen_Bonds",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 11,
+     "heading": "Hydrogen Bonds",
+     "source": "However, when many hydrogen bonds can form between two molecules (or parts of the same molecule), the resulting union can be sufficiently strong as to be quite stable.",
+     "claim": "When many hydrogen bonds form between two molecules or parts of the same molecule, the resulting union can be strong enough to be quite stable.",
+     "kind": "effect",
+     "bin": "now",
+     "missing_construct": null,
+     "entities": [
+      {
+       "text": "hydrogen bond",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "molecular union stability",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "increases",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "candidate": [
+    {
+     "id": "kimball-1.5-s11-1",
+     "page": "1.5",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.05%3A_Hydrogen_Bonds",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 11,
+     "heading": "Hydrogen Bonds",
+     "source": "However, when many hydrogen bonds can form between two molecules (or parts of the same molecule), the resulting union can be sufficiently strong as to be quite stable.",
+     "claim": "When many hydrogen bonds form between two molecules, or between parts of one molecule, the union can be strong enough to be quite stable.",
+     "kind": "effect",
+     "bin": "with_context",
+     "missing_construct": null,
+     "entities": [
+      {
+       "text": "hydrogen bond",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "molecular union",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "stabilizes",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "judge": {
+    "reference": [
+     {
+      "id": "kimball-1.5-s11-1",
+      "stated_by": [
+       "kimball-1.5-s11-1"
+      ]
+     }
+    ],
+    "candidate": [
+     {
+      "id": "kimball-1.5-s11-1",
+      "faithful": true,
+      "reason": "Restates the sentence's conditional claim, wording changed but meaning kept."
+     }
+    ]
+   },
+   "judge_model": "claude-haiku-5-5,claude-opus-5-5",
+   "cost_usd": 0.012867100000000001
+  },
+  {
+   "page": "1.5",
+   "sentence": 12,
+   "source": "hold the two strands of the DNA double helix together hold polypeptides together in such secondary structures as the alpha helix and the beta conformation; help enzymes bind to their substrate; help antibodies bind to their antigen; help transcription factors bind to each other; help transcription factors bind to DNA",
+   "reference": [
+    {
+     "id": "kimball-1.5-s12-1",
+     "page": "1.5",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.05%3A_Hydrogen_Bonds",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 12,
+     "heading": "Hydrogen Bonds",
+     "source": "hold the two strands of the DNA double helix together hold polypeptides together in such secondary structures as the alpha helix and the beta conformation; help enzymes bind to their substrate; help antibodies bind to their antigen; help transcription factors bind to each other; help transcription factors bind to DNA",
+     "claim": "Hydrogen bonds hold the two strands of the DNA double helix together.",
+     "kind": "structural",
+     "bin": "missing_construct",
+     "missing_construct": "holds together",
+     "entities": [
+      {
+       "text": "hydrogen bond",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "DNA double helix",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "DNA strand",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "holds together",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-1.5-s12-2",
+     "page": "1.5",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.05%3A_Hydrogen_Bonds",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 12,
+     "heading": "Hydrogen Bonds",
+     "source": "hold the two strands of the DNA double helix together hold polypeptides together in such secondary structures as the alpha helix and the beta conformation; help enzymes bind to their substrate; help antibodies bind to their antigen; help transcription factors bind to each other; help transcription factors bind to DNA",
+     "claim": "Hydrogen bonds hold polypeptides together in the alpha helix secondary structure.",
+     "kind": "structural",
+     "bin": "missing_construct",
+     "missing_construct": "holds together",
+     "entities": [
+      {
+       "text": "hydrogen bond",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "polypeptide",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "alpha helix",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "holds together",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-1.5-s12-3",
+     "page": "1.5",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.05%3A_Hydrogen_Bonds",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 12,
+     "heading": "Hydrogen Bonds",
+     "source": "hold the two strands of the DNA double helix together hold polypeptides together in such secondary structures as the alpha helix and the beta conformation; help enzymes bind to their substrate; help antibodies bind to their antigen; help transcription factors bind to each other; help transcription factors bind to DNA",
+     "claim": "Hydrogen bonds hold polypeptides together in the beta conformation secondary structure.",
+     "kind": "structural",
+     "bin": "missing_construct",
+     "missing_construct": "holds together",
+     "entities": [
+      {
+       "text": "hydrogen bond",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "polypeptide",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "beta conformation",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "holds together",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-1.5-s12-4",
+     "page": "1.5",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.05%3A_Hydrogen_Bonds",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 12,
+     "heading": "Hydrogen Bonds",
+     "source": "hold the two strands of the DNA double helix together hold polypeptides together in such secondary structures as the alpha helix and the beta conformation; help enzymes bind to their substrate; help antibodies bind to their antigen; help transcription factors bind to each other; help transcription factors bind to DNA",
+     "claim": "Hydrogen bonds help enzymes bind to their substrate.",
+     "kind": "effect",
+     "bin": "now",
+     "missing_construct": null,
+     "entities": [
+      {
+       "text": "hydrogen bond",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "enzyme",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "substrate",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "promotes binding",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-1.5-s12-5",
+     "page": "1.5",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.05%3A_Hydrogen_Bonds",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 12,
+     "heading": "Hydrogen Bonds",
+     "source": "hold the two strands of the DNA double helix together hold polypeptides together in such secondary structures as the alpha helix and the beta conformation; help enzymes bind to their substrate; help antibodies bind to their antigen; help transcription factors bind to each other; help transcription factors bind to DNA",
+     "claim": "Hydrogen bonds help antibodies bind to their antigen.",
+     "kind": "effect",
+     "bin": "now",
+     "missing_construct": null,
+     "entities": [
+      {
+       "text": "hydrogen bond",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "antibody",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "antigen",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "promotes binding",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-1.5-s12-6",
+     "page": "1.5",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.05%3A_Hydrogen_Bonds",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 12,
+     "heading": "Hydrogen Bonds",
+     "source": "hold the two strands of the DNA double helix together hold polypeptides together in such secondary structures as the alpha helix and the beta conformation; help enzymes bind to their substrate; help antibodies bind to their antigen; help transcription factors bind to each other; help transcription factors bind to DNA",
+     "claim": "Hydrogen bonds help transcription factors bind to each other.",
+     "kind": "effect",
+     "bin": "now",
+     "missing_construct": null,
+     "entities": [
+      {
+       "text": "hydrogen bond",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "transcription factor",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "promotes binding",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-1.5-s12-7",
+     "page": "1.5",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.05%3A_Hydrogen_Bonds",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 12,
+     "heading": "Hydrogen Bonds",
+     "source": "hold the two strands of the DNA double helix together hold polypeptides together in such secondary structures as the alpha helix and the beta conformation; help enzymes bind to their substrate; help antibodies bind to their antigen; help transcription factors bind to each other; help transcription factors bind to DNA",
+     "claim": "Hydrogen bonds help transcription factors bind to DNA.",
+     "kind": "effect",
+     "bin": "now",
+     "missing_construct": null,
+     "entities": [
+      {
+       "text": "hydrogen bond",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "transcription factor",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "DNA",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "promotes binding",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "candidate": [
+    {
+     "id": "kimball-1.5-s12-1",
+     "page": "1.5",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.05%3A_Hydrogen_Bonds",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 12,
+     "heading": "Hydrogen Bonds",
+     "source": "hold the two strands of the DNA double helix together hold polypeptides together in such secondary structures as the alpha helix and the beta conformation; help enzymes bind to their substrate; help antibodies bind to their antigen; help transcription factors bind to each other; help transcription factors bind to DNA",
+     "claim": "Hydrogen bonds hold the two strands of the DNA double helix together.",
+     "kind": "effect",
+     "bin": "now",
+     "missing_construct": null,
+     "entities": [
+      {
+       "text": "hydrogen bond",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "DNA double helix",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "holds together",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-1.5-s12-2",
+     "page": "1.5",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.05%3A_Hydrogen_Bonds",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 12,
+     "heading": "Hydrogen Bonds",
+     "source": "hold the two strands of the DNA double helix together hold polypeptides together in such secondary structures as the alpha helix and the beta conformation; help enzymes bind to their substrate; help antibodies bind to their antigen; help transcription factors bind to each other; help transcription factors bind to DNA",
+     "claim": "Hydrogen bonds hold polypeptides together in secondary structures such as the alpha helix and beta conformation.",
+     "kind": "effect",
+     "bin": "now",
+     "missing_construct": null,
+     "entities": [
+      {
+       "text": "hydrogen bond",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "polypeptide",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "alpha helix",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "beta conformation",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "holds together",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-1.5-s12-3",
+     "page": "1.5",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.05%3A_Hydrogen_Bonds",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 12,
+     "heading": "Hydrogen Bonds",
+     "source": "hold the two strands of the DNA double helix together hold polypeptides together in such secondary structures as the alpha helix and the beta conformation; help enzymes bind to their substrate; help antibodies bind to their antigen; help transcription factors bind to each other; help transcription factors bind to DNA",
+     "claim": "Hydrogen bonds help enzymes bind their substrate.",
+     "kind": "effect",
+     "bin": "now",
+     "missing_construct": null,
+     "entities": [
+      {
+       "text": "hydrogen bond",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "enzyme",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "substrate",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "helps bind",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-1.5-s12-4",
+     "page": "1.5",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.05%3A_Hydrogen_Bonds",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 12,
+     "heading": "Hydrogen Bonds",
+     "source": "hold the two strands of the DNA double helix together hold polypeptides together in such secondary structures as the alpha helix and the beta conformation; help enzymes bind to their substrate; help antibodies bind to their antigen; help transcription factors bind to each other; help transcription factors bind to DNA",
+     "claim": "Hydrogen bonds help antibodies bind their antigen.",
+     "kind": "effect",
+     "bin": "now",
+     "missing_construct": null,
+     "entities": [
+      {
+       "text": "hydrogen bond",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "antibody",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "antigen",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "helps bind",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-1.5-s12-5",
+     "page": "1.5",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.05%3A_Hydrogen_Bonds",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 12,
+     "heading": "Hydrogen Bonds",
+     "source": "hold the two strands of the DNA double helix together hold polypeptides together in such secondary structures as the alpha helix and the beta conformation; help enzymes bind to their substrate; help antibodies bind to their antigen; help transcription factors bind to each other; help transcription factors bind to DNA",
+     "claim": "Hydrogen bonds help transcription factors bind to each other.",
+     "kind": "effect",
+     "bin": "now",
+     "missing_construct": null,
+     "entities": [
+      {
+       "text": "hydrogen bond",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "transcription factor",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "helps bind",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    },
+    {
+     "id": "kimball-1.5-s12-6",
+     "page": "1.5",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.05%3A_Hydrogen_Bonds",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 12,
+     "heading": "Hydrogen Bonds",
+     "source": "hold the two strands of the DNA double helix together hold polypeptides together in such secondary structures as the alpha helix and the beta conformation; help enzymes bind to their substrate; help antibodies bind to their antigen; help transcription factors bind to each other; help transcription factors bind to DNA",
+     "claim": "Hydrogen bonds help transcription factors bind to DNA.",
+     "kind": "effect",
+     "bin": "now",
+     "missing_construct": null,
+     "entities": [
+      {
+       "text": "hydrogen bond",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "transcription factor",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "DNA",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "helps bind",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "judge": {
+    "reference": [
+     {
+      "id": "kimball-1.5-s12-1",
+      "stated_by": [
+       "kimball-1.5-s12-1"
+      ]
+     },
+     {
+      "id": "kimball-1.5-s12-2",
+      "stated_by": [
+       "kimball-1.5-s12-2"
+      ]
+     },
+     {
+      "id": "kimball-1.5-s12-3",
+      "stated_by": [
+       "kimball-1.5-s12-2"
+      ]
+     },
+     {
+      "id": "kimball-1.5-s12-4",
+      "stated_by": [
+       "kimball-1.5-s12-3"
+      ]
+     },
+     {
+      "id": "kimball-1.5-s12-5",
+      "stated_by": [
+       "kimball-1.5-s12-4"
+      ]
+     },
+     {
+      "id": "kimball-1.5-s12-6",
+      "stated_by": [
+       "kimball-1.5-s12-5"
+      ]
+     },
+     {
+      "id": "kimball-1.5-s12-7",
+      "stated_by": [
+       "kimball-1.5-s12-6"
+      ]
+     }
+    ],
+    "candidate": [
+     {
+      "id": "kimball-1.5-s12-1",
+      "faithful": true,
+      "reason": "The sentence says this directly."
+     },
+     {
+      "id": "kimball-1.5-s12-2",
+      "faithful": true,
+      "reason": "The sentence says this directly."
+     },
+     {
+      "id": "kimball-1.5-s12-3",
+      "faithful": true,
+      "reason": "The sentence says this directly."
+     },
+     {
+      "id": "kimball-1.5-s12-4",
+      "faithful": true,
+      "reason": "The sentence says this directly."
+     },
+     {
+      "id": "kimball-1.5-s12-5",
+      "faithful": true,
+      "reason": "The sentence says this directly."
+     },
+     {
+      "id": "kimball-1.5-s12-6",
+      "faithful": true,
+      "reason": "The sentence says this directly."
+     }
+    ]
+   },
+   "judge_model": "claude-haiku-5-5,claude-opus-5-5",
+   "cost_usd": 0.024966
+  },
+  {
+   "page": "1.6",
+   "sentence": 1,
+   "source": "Acids are substances that donate protons (hydrogen ions, H+) to bases.",
+   "reference": [
+    {
+     "id": "kimball-1.6-s1-1",
+     "page": "1.6",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.06%3A_Acids_and_Bases",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 1,
+     "heading": "Acids",
+     "source": "Acids are substances that donate protons (hydrogen ions, H+) to bases.",
+     "claim": "Acids are substances that donate protons to bases.",
+     "kind": "definitional",
+     "bin": "missing_construct",
+     "missing_construct": "is_a / definition",
+     "entities": [
+      {
+       "text": "acid",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "proton",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "base",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "donates proton to",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1",
+     "cost_usd": 0.09974349999999998
+    },
+    {
+     "id": "kimball-1.6-s1-2",
+     "page": "1.6",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.06%3A_Acids_and_Bases",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 1,
+     "heading": "Acids",
+     "source": "Acids are substances that donate protons (hydrogen ions, H+) to bases.",
+     "claim": "A proton is a hydrogen ion (H+).",
+     "kind": "definitional",
+     "bin": "missing_construct",
+     "missing_construct": "is_a",
+     "entities": [
+      {
+       "text": "proton",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "hydrogen ion",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "is_a",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "candidate": [
+    {
+     "id": "kimball-1.6-s1-1",
+     "page": "1.6",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.06%3A_Acids_and_Bases",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 1,
+     "heading": "Acids",
+     "source": "Acids are substances that donate protons (hydrogen ions, H+) to bases.",
+     "claim": "Acids are substances that donate protons to bases.",
+     "kind": "definitional",
+     "bin": "missing_construct",
+     "missing_construct": "is_a",
+     "entities": [
+      {
+       "text": "acid",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "proton",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "base",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "donates protons to",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1",
+     "cost_usd": 0.0037690800000000006
+    }
+   ],
+   "judge": {
+    "reference": [
+     {
+      "id": "kimball-1.6-s1-1",
+      "stated_by": [
+       "kimball-1.6-s1-1"
+      ]
+     },
+     {
+      "id": "kimball-1.6-s1-2",
+      "stated_by": []
+     }
+    ],
+    "candidate": [
+     {
+      "id": "kimball-1.6-s1-1",
+      "faithful": true,
+      "reason": "Directly stated in the sentence."
+     }
+    ]
+   },
+   "judge_model": "claude-haiku-5-5,claude-opus-5-5",
+   "cost_usd": 0.0122571
+  },
+  {
+   "page": "1.6",
+   "sentence": 2,
+   "source": "Bases are substances that accept protons from acids.",
+   "reference": [
+    {
+     "id": "kimball-1.6-s2-1",
+     "page": "1.6",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.06%3A_Acids_and_Bases",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 2,
+     "heading": "Bases",
+     "source": "Bases are substances that accept protons from acids.",
+     "claim": "Bases are substances that accept protons from acids.",
+     "kind": "definitional",
+     "bin": "missing_construct",
+     "missing_construct": "is_a / definition",
+     "entities": [
+      {
+       "text": "base",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "proton",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "acid",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "accepts proton from",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "candidate": [
+    {
+     "id": "kimball-1.6-s2-1",
+     "page": "1.6",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.06%3A_Acids_and_Bases",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 2,
+     "heading": "Bases",
+     "source": "Bases are substances that accept protons from acids.",
+     "claim": "Bases are substances that accept protons from acids.",
+     "kind": "definitional",
+     "bin": "missing_construct",
+     "missing_construct": "is_a",
+     "entities": [
+      {
+       "text": "base",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "proton",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "acid",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "accepts protons from",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "judge": {
+    "reference": [
+     {
+      "id": "kimball-1.6-s2-1",
+      "stated_by": [
+       "kimball-1.6-s2-1"
+      ]
+     }
+    ],
+    "candidate": [
+     {
+      "id": "kimball-1.6-s2-1",
+      "faithful": true,
+      "reason": "Restates the sentence word for word."
+     }
+    ]
+   },
+   "judge_model": "claude-haiku-5-5,claude-opus-5-5",
+   "cost_usd": 0.0112884
+  },
+  {
+   "page": "1.6",
+   "sentence": 3,
+   "source": "Hydrogen chloride (HCl) is a gas.",
+   "reference": [
+    {
+     "id": "kimball-1.6-s3-1",
+     "page": "1.6",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.06%3A_Acids_and_Bases",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 3,
+     "heading": "Example of Acid and Base formation",
+     "source": "Hydrogen chloride (HCl) is a gas.",
+     "claim": "Hydrogen chloride (HCl) is a gas.",
+     "kind": "definitional",
+     "bin": "missing_construct",
+     "missing_construct": "is_a / physical state",
+     "entities": [
+      {
+       "text": "hydrogen chloride",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "is_a",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "candidate": [
+    {
+     "id": "kimball-1.6-s3-1",
+     "page": "1.6",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.06%3A_Acids_and_Bases",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 3,
+     "heading": "Example of Acid and Base formation",
+     "source": "Hydrogen chloride (HCl) is a gas.",
+     "claim": "Hydrogen chloride is a gas.",
+     "kind": "definitional",
+     "bin": "missing_construct",
+     "missing_construct": "is_a",
+     "entities": [
+      {
+       "text": "hydrogen chloride",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "is_a",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "judge": {
+    "reference": [
+     {
+      "id": "kimball-1.6-s3-1",
+      "stated_by": [
+       "kimball-1.6-s3-1"
+      ]
+     }
+    ],
+    "candidate": [
+     {
+      "id": "kimball-1.6-s3-1",
+      "faithful": true,
+      "reason": "The sentence states this directly. Leaving out the formula doesn't change the claim."
+     }
+    ]
+   },
+   "judge_model": "claude-haiku-5-5,claude-opus-5-5",
+   "cost_usd": 0.0117049
+  },
+  {
+   "page": "1.6",
+   "sentence": 4,
+   "source": "Its two atoms are held together by a shared pair of electrons.",
+   "reference": [
+    {
+     "id": "kimball-1.6-s4-1",
+     "page": "1.6",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.06%3A_Acids_and_Bases",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 4,
+     "heading": "Example of Acid and Base formation",
+     "source": "Its two atoms are held together by a shared pair of electrons.",
+     "claim": "The hydrogen and chlorine atoms of hydrogen chloride are held together by a shared pair of electrons.",
+     "kind": "structural",
+     "bin": "missing_construct",
+     "missing_construct": "has_part / bond",
+     "entities": [
+      {
+       "text": "hydrogen chloride",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "hydrogen atom",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "chlorine atom",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "electron pair",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "bonded by",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5,claude-opus-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "candidate": [
+    {
+     "id": "kimball-1.6-s4-1",
+     "page": "1.6",
+     "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.06%3A_Acids_and_Bases",
+     "licence": "CC BY 3.0",
+     "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+     "sentence": 4,
+     "heading": "Example of Acid and Base formation",
+     "source": "Its two atoms are held together by a shared pair of electrons.",
+     "claim": "The two atoms of hydrogen chloride are held together by a shared electron pair.",
+     "kind": "structural",
+     "bin": "missing_construct",
+     "missing_construct": "is_a",
+     "entities": [
+      {
+       "text": "hydrogen chloride",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      },
+      {
+       "text": "shared electron pair",
+       "curie": null,
+       "ontology": null,
+       "verified": false
+      }
+     ],
+     "relation": "held together by",
+     "context": {},
+     "lean": null,
+     "model": "claude-haiku-5-5",
+     "prompt_version": "kimball-claims-v1"
+    }
+   ],
+   "judge": {
+    "reference": [
+     {
+      "id": "kimball-1.6-s4-1",
+      "stated_by": [
+       "kimball-1.6-s4-1"
+      ]
+     }
+    ],
+    "candidate": [
+     {
+      "id": "kimball-1.6-s4-1",
+      "faithful": true,
+      "reason": "Restates the sentence, with 'its' read as hydrogen chloride from the sentence before."
+     }
+    ]
+   },
+   "judge_model": "claude-haiku-5-5,claude-opus-5-5",
+   "cost_usd": 0.0165905
+  }
+ ]
+}

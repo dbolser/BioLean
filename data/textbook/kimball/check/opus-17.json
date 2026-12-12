@@ -1,0 +1,1302 @@
+[
+ {
+  "id": "kimball-17.1A-s1-1",
+  "page": "17.1A",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/17%3A_Ecology/17.01%3A_Energy_Flow_through_the_Biosphere/17.1A%3A_Ecosystem_Productivity",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 1,
+  "heading": "The Input of Energy",
+  "source": "Tropical regions every day and temperate regions during the growing season receive some 8,000 to 10,000 kilocalories (kcal) of energy each day on each square meter (1 m2) of surface.",
+  "claim": "Tropical regions receive about 8,000 to 10,000 kcal of energy per square meter of surface each day.",
+  "kind": "quantitative",
+  "bin": "missing_construct",
+  "missing_construct": "quantity per area per time",
+  "entities": [
+   {
+    "text": "tropical region",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "energy",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "receives",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "cost_usd": 0.08365399999999998
+ },
+ {
+  "id": "kimball-17.1A-s1-2",
+  "page": "17.1A",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/17%3A_Ecology/17.01%3A_Energy_Flow_through_the_Biosphere/17.1A%3A_Ecosystem_Productivity",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 1,
+  "heading": "The Input of Energy",
+  "source": "Tropical regions every day and temperate regions during the growing season receive some 8,000 to 10,000 kilocalories (kcal) of energy each day on each square meter (1 m2) of surface.",
+  "claim": "Temperate regions during the growing season receive about 8,000 to 10,000 kcal of energy per square meter of surface each day.",
+  "kind": "quantitative",
+  "bin": "missing_construct",
+  "missing_construct": "quantity per area per time, conditional on season",
+  "entities": [
+   {
+    "text": "temperate region",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "energy",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "receives",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-17.1A-s2-1",
+  "page": "17.1A",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/17%3A_Ecology/17.01%3A_Energy_Flow_through_the_Biosphere/17.1A%3A_Ecosystem_Productivity",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 2,
+  "heading": "The Input of Energy",
+  "source": "A kilocalorie is the amount of heat needed to warm 1 kg of water 1 degree Celsius (°C).",
+  "claim": "A kilocalorie is the amount of heat needed to warm 1 kg of water by 1 degree Celsius.",
+  "kind": "definitional",
+  "bin": "missing_construct",
+  "missing_construct": "definition of unit",
+  "entities": [
+   {
+    "text": "kilocalorie",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "heat",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "water",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "is_defined_as",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-17.1A-s3-1",
+  "page": "17.1A",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/17%3A_Ecology/17.01%3A_Energy_Flow_through_the_Biosphere/17.1A%3A_Ecosystem_Productivity",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 3,
+  "heading": "The Input of Energy",
+  "source": "Because all of the light trapped in photosynthesis is ultimately released as heat, it makes sense to follow the flow of energy through ecosystems in units of heat.",
+  "claim": "All of the light trapped in photosynthesis is ultimately released as heat.",
+  "kind": "process_description",
+  "bin": "missing_construct",
+  "missing_construct": "energy transformation",
+  "entities": [
+   {
+    "text": "light",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "photosynthesis",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "heat",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "released as",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-17.1A-s3-2",
+  "page": "17.1A",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/17%3A_Ecology/17.01%3A_Energy_Flow_through_the_Biosphere/17.1A%3A_Ecosystem_Productivity",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 3,
+  "heading": "The Input of Energy",
+  "source": "Because all of the light trapped in photosynthesis is ultimately released as heat, it makes sense to follow the flow of energy through ecosystems in units of heat.",
+  "claim": "Energy flow through ecosystems can be followed in units of heat.",
+  "kind": "other",
+  "bin": "missing_construct",
+  "missing_construct": "measurement unit",
+  "entities": [
+   {
+    "text": "energy flow",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "ecosystem",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "heat",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "measured in",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-17.1A-s4-1",
+  "page": "17.1A",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/17%3A_Ecology/17.01%3A_Energy_Flow_through_the_Biosphere/17.1A%3A_Ecosystem_Productivity",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 4,
+  "heading": "The Input of Energy",
+  "source": "How efficient are plants at converting this energy into organic molecules?",
+  "claim": null,
+  "kind": "other",
+  "bin": "not_claim",
+  "missing_construct": null,
+  "entities": [],
+  "relation": null,
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-17.1A-s5-1",
+  "page": "17.1A",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/17%3A_Ecology/17.01%3A_Energy_Flow_through_the_Biosphere/17.1A%3A_Ecosystem_Productivity",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 5,
+  "heading": "Gross Productivity",
+  "source": "Gross productivity is the amount of energy trapped in organic matter during a specified interval at a given trophic level.",
+  "claim": "Gross productivity is the amount of energy trapped in organic matter during a specified interval at a given trophic level.",
+  "kind": "definitional",
+  "bin": "missing_construct",
+  "missing_construct": "definition",
+  "entities": [
+   {
+    "text": "gross productivity",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "energy",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "organic matter",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "trophic level",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "is_defined_as",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-17.1A-s6-1",
+  "page": "17.1A",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/17%3A_Ecology/17.01%3A_Energy_Flow_through_the_Biosphere/17.1A%3A_Ecosystem_Productivity",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 6,
+  "heading": "Gross Productivity",
+  "source": "The table shows the use of visible sunlight is a cattail marsh.",
+  "claim": null,
+  "kind": "other",
+  "bin": "not_claim",
+  "missing_construct": null,
+  "entities": [],
+  "relation": null,
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-17.1A-s7-1",
+  "page": "17.1A",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/17%3A_Ecology/17.01%3A_Energy_Flow_through_the_Biosphere/17.1A%3A_Ecosystem_Productivity",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 7,
+  "heading": "Gross Productivity",
+  "source": "The plants have trapped only 2.2% of the energy falling on them.",
+  "claim": "In a cattail marsh, plants trap only 2.2% of the visible sunlight energy falling on them.",
+  "kind": "quantitative",
+  "bin": "missing_construct",
+  "missing_construct": "ratio",
+  "entities": [
+   {
+    "text": "cattail marsh",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "plant",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "sunlight energy",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "traps fraction of",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-17.1A-s8-1",
+  "page": "17.1A",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/17%3A_Ecology/17.01%3A_Energy_Flow_through_the_Biosphere/17.1A%3A_Ecosystem_Productivity",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 8,
+  "heading": "Gross Productivity",
+  "source": "However, at least half of this is lost by cellular respiration as the plants run their own metabolism.",
+  "claim": "In a cattail marsh, at least half of the energy trapped by plants is lost by the plants' cellular respiration.",
+  "kind": "quantitative",
+  "bin": "missing_construct",
+  "missing_construct": "ratio",
+  "entities": [
+   {
+    "text": "cattail marsh",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "plant",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "cellular respiration",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "energy",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "lost by",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-17.1A-s8-2",
+  "page": "17.1A",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/17%3A_Ecology/17.01%3A_Energy_Flow_through_the_Biosphere/17.1A%3A_Ecosystem_Productivity",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 8,
+  "heading": "Gross Productivity",
+  "source": "However, at least half of this is lost by cellular respiration as the plants run their own metabolism.",
+  "claim": "Plant cellular respiration runs the plants' own metabolism.",
+  "kind": "other",
+  "bin": "missing_construct",
+  "missing_construct": "function_of",
+  "entities": [
+   {
+    "text": "plant",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "cellular respiration",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "metabolism",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "supports",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-17.1A-s9-1",
+  "page": "17.1A",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/17%3A_Ecology/17.01%3A_Energy_Flow_through_the_Biosphere/17.1A%3A_Ecosystem_Productivity",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 9,
+  "heading": "Net Productivity",
+  "source": "Net productivity is the amount of energy trapped in organic matter during a specified interval at a given trophic level less that lost by the respiration of the organisms at that level.",
+  "claim": "Net productivity is the amount of energy trapped in organic matter during a specified interval at a given trophic level minus that lost by respiration of the organisms at that level.",
+  "kind": "definitional",
+  "bin": "missing_construct",
+  "missing_construct": "definition",
+  "entities": [
+   {
+    "text": "net productivity",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "energy",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "organic matter",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "trophic level",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "respiration",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "is_defined_as",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-17.1A-s10-1",
+  "page": "17.1A",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/17%3A_Ecology/17.01%3A_Energy_Flow_through_the_Biosphere/17.1A%3A_Ecosystem_Productivity",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 10,
+  "heading": "Net Productivity",
+  "source": "One way to determine this is to collect and weigh the plant material produced on 1 m2 of land over a given interval.",
+  "claim": "Net productivity can be determined by collecting and weighing the plant material produced on 1 m2 of land over a given interval.",
+  "kind": "procedural",
+  "bin": "missing_construct",
+  "missing_construct": "measurement method",
+  "entities": [
+   {
+    "text": "net productivity",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "plant material",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "measured by",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-17.1A-s11-1",
+  "page": "17.1A",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/17%3A_Ecology/17.01%3A_Energy_Flow_through_the_Biosphere/17.1A%3A_Ecosystem_Productivity",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 11,
+  "heading": "Net Productivity",
+  "source": "One gram of plant material (e.g., stems and leaves), which is largely carbohydrate, yields about 4.25 kcal of energy when burned (or respired).",
+  "claim": "Plant material such as stems and leaves is largely carbohydrate.",
+  "kind": "structural",
+  "bin": "missing_construct",
+  "missing_construct": "made_of",
+  "entities": [
+   {
+    "text": "plant material",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "carbohydrate",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "made of",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-17.1A-s11-2",
+  "page": "17.1A",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/17%3A_Ecology/17.01%3A_Energy_Flow_through_the_Biosphere/17.1A%3A_Ecosystem_Productivity",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 11,
+  "heading": "Net Productivity",
+  "source": "One gram of plant material (e.g., stems and leaves), which is largely carbohydrate, yields about 4.25 kcal of energy when burned (or respired).",
+  "claim": "One gram of plant material yields about 4.25 kcal of energy when burned or respired.",
+  "kind": "quantitative",
+  "bin": "missing_construct",
+  "missing_construct": "quantity per mass",
+  "entities": [
+   {
+    "text": "plant material",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "energy",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "yields",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-17.1A-s12-1",
+  "page": "17.1A",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/17%3A_Ecology/17.01%3A_Energy_Flow_through_the_Biosphere/17.1A%3A_Ecosystem_Productivity",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 12,
+  "heading": "Net Productivity",
+  "source": "The table shows representative values for the net productivity of a variety of ecosystems — both natural and managed.",
+  "claim": null,
+  "kind": "other",
+  "bin": "not_claim",
+  "missing_construct": null,
+  "entities": [],
+  "relation": null,
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-17.1A-s13-1",
+  "page": "17.1A",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/17%3A_Ecology/17.01%3A_Energy_Flow_through_the_Biosphere/17.1A%3A_Ecosystem_Productivity",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 13,
+  "heading": "Net Productivity",
+  "source": "These values are only approximations and are subject to marked fluctuations because of variations in temperature, fertility, and availability of water.",
+  "claim": "Ecosystem net productivity fluctuates markedly with variations in temperature.",
+  "kind": "effect",
+  "bin": "missing_construct",
+  "missing_construct": "unsigned dependence",
+  "entities": [
+   {
+    "text": "net productivity",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "temperature",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "varies with",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-17.1A-s13-2",
+  "page": "17.1A",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/17%3A_Ecology/17.01%3A_Energy_Flow_through_the_Biosphere/17.1A%3A_Ecosystem_Productivity",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 13,
+  "heading": "Net Productivity",
+  "source": "These values are only approximations and are subject to marked fluctuations because of variations in temperature, fertility, and availability of water.",
+  "claim": "Ecosystem net productivity fluctuates markedly with variations in fertility.",
+  "kind": "effect",
+  "bin": "missing_construct",
+  "missing_construct": "unsigned dependence",
+  "entities": [
+   {
+    "text": "net productivity",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "fertility",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "varies with",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-17.1A-s13-3",
+  "page": "17.1A",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/17%3A_Ecology/17.01%3A_Energy_Flow_through_the_Biosphere/17.1A%3A_Ecosystem_Productivity",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 13,
+  "heading": "Net Productivity",
+  "source": "These values are only approximations and are subject to marked fluctuations because of variations in temperature, fertility, and availability of water.",
+  "claim": "Ecosystem net productivity fluctuates markedly with variations in availability of water.",
+  "kind": "effect",
+  "bin": "missing_construct",
+  "missing_construct": "unsigned dependence",
+  "entities": [
+   {
+    "text": "net productivity",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "water availability",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "varies with",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-17.1A-s14-1",
+  "page": "17.1A",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/17%3A_Ecology/17.01%3A_Energy_Flow_through_the_Biosphere/17.1A%3A_Ecosystem_Productivity",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 14,
+  "heading": "What happens to the net productivity of a plant community?",
+  "source": "Some is harvested by plant-eating herbivores, e.g., insects, deer.",
+  "claim": "Some net productivity of a plant community is harvested by herbivores such as insects and deer.",
+  "kind": "process_description",
+  "bin": "missing_construct",
+  "missing_construct": "partial consumption (some)",
+  "entities": [
+   {
+    "text": "net productivity",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "plant community",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "herbivore",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "insect",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "deer",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "consumed by",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-17.1A-s15-1",
+  "page": "17.1A",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/17%3A_Ecology/17.01%3A_Energy_Flow_through_the_Biosphere/17.1A%3A_Ecosystem_Productivity",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 15,
+  "heading": "What happens to the net productivity of a plant community?",
+  "source": "Often this is only the start of a series of transformations as it passes through a series of heterotrophs — that together make up a food chain.",
+  "claim": "Net productivity harvested by herbivores often passes through a series of heterotrophs.",
+  "kind": "process_description",
+  "bin": "missing_construct",
+  "missing_construct": "sequence",
+  "entities": [
+   {
+    "text": "net productivity",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "herbivore",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "heterotroph",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "passes through",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-17.1A-s15-2",
+  "page": "17.1A",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/17%3A_Ecology/17.01%3A_Energy_Flow_through_the_Biosphere/17.1A%3A_Ecosystem_Productivity",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 15,
+  "heading": "What happens to the net productivity of a plant community?",
+  "source": "Often this is only the start of a series of transformations as it passes through a series of heterotrophs — that together make up a food chain.",
+  "claim": "A series of heterotrophs through which energy passes makes up a food chain.",
+  "kind": "definitional",
+  "bin": "missing_construct",
+  "missing_construct": "is_a / composed_of",
+  "entities": [
+   {
+    "text": "heterotroph",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "food chain",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "composes",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-17.1A-s16-1",
+  "page": "17.1A",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/17%3A_Ecology/17.01%3A_Energy_Flow_through_the_Biosphere/17.1A%3A_Ecosystem_Productivity",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 16,
+  "heading": "What happens to the net productivity of a plant community?",
+  "source": "Some is consumed by organisms of decay, e.g., fungi and bacteria.",
+  "claim": "Some net productivity of a plant community is consumed by decay organisms such as fungi and bacteria.",
+  "kind": "process_description",
+  "bin": "missing_construct",
+  "missing_construct": "partial consumption (some)",
+  "entities": [
+   {
+    "text": "net productivity",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "plant community",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "decomposer",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "fungus",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "bacterium",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "consumed by",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-17.1A-s17-1",
+  "page": "17.1A",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/17%3A_Ecology/17.01%3A_Energy_Flow_through_the_Biosphere/17.1A%3A_Ecosystem_Productivity",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 17,
+  "heading": "What happens to the net productivity of a plant community?",
+  "source": "Some may be stored, e.g., in a growing forest or as peat in a bog.",
+  "claim": "Some net productivity of a plant community may be stored, such as in a growing forest or as peat in a bog.",
+  "kind": "process_description",
+  "bin": "missing_construct",
+  "missing_construct": "storage location",
+  "entities": [
+   {
+    "text": "net productivity",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "forest",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "peat",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "bog",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "stored in",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-17.1A-s18-1",
+  "page": "17.1A",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/17%3A_Ecology/17.01%3A_Energy_Flow_through_the_Biosphere/17.1A%3A_Ecosystem_Productivity",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 18,
+  "heading": "What about humans?",
+  "source": "Humans, like all heterotrophs, depend upon net productivity for their food both directly as we consume plant material (e.g., rice, wheat, corn) and indirectly when we eat animals that have, themselves, fed on plant material (poultry, cattle, sheep, etc.) and/or animal products (e.g., milk, eggs).",
+  "claim": "Humans, like all heterotrophs, depend on net productivity for food.",
+  "kind": "other",
+  "bin": "missing_construct",
+  "missing_construct": "necessity",
+  "entities": [
+   {
+    "text": "human",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "heterotroph",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "net productivity",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "depends on",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-17.1A-s18-2",
+  "page": "17.1A",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/17%3A_Ecology/17.01%3A_Energy_Flow_through_the_Biosphere/17.1A%3A_Ecosystem_Productivity",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 18,
+  "heading": "What about humans?",
+  "source": "Humans, like all heterotrophs, depend upon net productivity for their food both directly as we consume plant material (e.g., rice, wheat, corn) and indirectly when we eat animals that have, themselves, fed on plant material (poultry, cattle, sheep, etc.) and/or animal products (e.g., milk, eggs).",
+  "claim": "Humans depend directly on net productivity by eating plant material such as rice, wheat and corn.",
+  "kind": "other",
+  "bin": "missing_construct",
+  "missing_construct": "necessity",
+  "entities": [
+   {
+    "text": "human",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "plant material",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "rice",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "wheat",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "corn",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "consumes",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-17.1A-s18-3",
+  "page": "17.1A",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/17%3A_Ecology/17.01%3A_Energy_Flow_through_the_Biosphere/17.1A%3A_Ecosystem_Productivity",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 18,
+  "heading": "What about humans?",
+  "source": "Humans, like all heterotrophs, depend upon net productivity for their food both directly as we consume plant material (e.g., rice, wheat, corn) and indirectly when we eat animals that have, themselves, fed on plant material (poultry, cattle, sheep, etc.) and/or animal products (e.g., milk, eggs).",
+  "claim": "Humans depend indirectly on net productivity by eating animals that fed on plant material, such as poultry, cattle and sheep, and animal products such as milk and eggs.",
+  "kind": "other",
+  "bin": "missing_construct",
+  "missing_construct": "indirect dependence",
+  "entities": [
+   {
+    "text": "human",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "poultry",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "cattle",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "sheep",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "milk",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "egg",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "consumes",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-17.1A-s19-1",
+  "page": "17.1A",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/17%3A_Ecology/17.01%3A_Energy_Flow_through_the_Biosphere/17.1A%3A_Ecosystem_Productivity",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 19,
+  "heading": "What about humans?",
+  "source": "We also use the earth's net productivty to meet other needs such as: wood for fuel; wood and fiber (e.g., cotton, flax) to house and clothe us Added together it is estimated that our species now appropriates some 20% of world's net productivity for our own use.",
+  "claim": "Humans use the earth's net productivity for wood for fuel.",
+  "kind": "other",
+  "bin": "missing_construct",
+  "missing_construct": "use_of",
+  "entities": [
+   {
+    "text": "human",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "net productivity",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "wood",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "uses",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-17.1A-s19-2",
+  "page": "17.1A",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/17%3A_Ecology/17.01%3A_Energy_Flow_through_the_Biosphere/17.1A%3A_Ecosystem_Productivity",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 19,
+  "heading": "What about humans?",
+  "source": "We also use the earth's net productivty to meet other needs such as: wood for fuel; wood and fiber (e.g., cotton, flax) to house and clothe us Added together it is estimated that our species now appropriates some 20% of world's net productivity for our own use.",
+  "claim": "Humans use the earth's net productivity for wood and fiber such as cotton and flax for housing and clothing.",
+  "kind": "other",
+  "bin": "missing_construct",
+  "missing_construct": "use_of",
+  "entities": [
+   {
+    "text": "human",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "net productivity",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "wood",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "fiber",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "cotton",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "flax",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "uses",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-17.1A-s19-3",
+  "page": "17.1A",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/17%3A_Ecology/17.01%3A_Energy_Flow_through_the_Biosphere/17.1A%3A_Ecosystem_Productivity",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 19,
+  "heading": "What about humans?",
+  "source": "We also use the earth's net productivty to meet other needs such as: wood for fuel; wood and fiber (e.g., cotton, flax) to house and clothe us Added together it is estimated that our species now appropriates some 20% of world's net productivity for our own use.",
+  "claim": "Humans are estimated to appropriate about 20% of the world's net productivity.",
+  "kind": "quantitative",
+  "bin": "missing_construct",
+  "missing_construct": "ratio",
+  "entities": [
+   {
+    "text": "human",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "net productivity",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "appropriates",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-17.1A-s20-1",
+  "page": "17.1A",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/17%3A_Ecology/17.01%3A_Energy_Flow_through_the_Biosphere/17.1A%3A_Ecosystem_Productivity",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 20,
+  "heading": "What about humans?",
+  "source": "However, this figure obscures large regional variations with estimates running as high as 80% in South central Asia to as low as 6% in South America.",
+  "claim": "Human appropriation of net productivity is estimated as high as 80% in South central Asia.",
+  "kind": "quantitative",
+  "bin": "missing_construct",
+  "missing_construct": "ratio with regional context",
+  "entities": [
+   {
+    "text": "human",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "net productivity",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "South central Asia",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "appropriates",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-17.1A-s20-2",
+  "page": "17.1A",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/17%3A_Ecology/17.01%3A_Energy_Flow_through_the_Biosphere/17.1A%3A_Ecosystem_Productivity",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 20,
+  "heading": "What about humans?",
+  "source": "However, this figure obscures large regional variations with estimates running as high as 80% in South central Asia to as low as 6% in South America.",
+  "claim": "Human appropriation of net productivity is estimated as low as 6% in South America.",
+  "kind": "quantitative",
+  "bin": "missing_construct",
+  "missing_construct": "ratio with regional context",
+  "entities": [
+   {
+    "text": "human",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "net productivity",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "South America",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "appropriates",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-17.1A-s21-1",
+  "page": "17.1A",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/17%3A_Ecology/17.01%3A_Energy_Flow_through_the_Biosphere/17.1A%3A_Ecosystem_Productivity",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 21,
+  "heading": "What about humans?",
+  "source": "We also reduce the net productivity of our planet by other activities such as paving over land for buildings, roads, parking lots, etc.; burning forests to clear them for agriculture",
+  "claim": "Paving over land for buildings, roads and parking lots reduces the planet's net productivity.",
+  "kind": "effect",
+  "bin": "now",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "paving",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "net productivity",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "decreases",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-17.1A-s21-2",
+  "page": "17.1A",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/17%3A_Ecology/17.01%3A_Energy_Flow_through_the_Biosphere/17.1A%3A_Ecosystem_Productivity",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 21,
+  "heading": "What about humans?",
+  "source": "We also reduce the net productivity of our planet by other activities such as paving over land for buildings, roads, parking lots, etc.; burning forests to clear them for agriculture",
+  "claim": "Burning forests to clear them for agriculture reduces the planet's net productivity.",
+  "kind": "effect",
+  "bin": "now",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "forest burning",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "net productivity",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "decreases",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-opus-5-5",
+  "prompt_version": "kimball-claims-v1"
+ }
+]

@@ -15,6 +15,10 @@ CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/). Not OpenStax. Why this
   `compare-*.json` holds the judge's marks on the first 30 Opus claims (`compare`). Result:
   `docs/g1-cc-by-textbooks.md`, section "G1.10".
 
+- `claims/unit-NN.json`: the bulk run (G1.10b): 8,621 claims (and 583 `not_claim` records) from 124 pages
+  of the nine units, made by Haiku 5.5. `check/`: the per-unit rule 5 check (`opus-NN.json` the Opus
+  reference claims, `compare-NN.json` the judge's marks). Result: `docs/g1-cc-by-textbooks.md`, "G1.10b".
+
 Each claim record quotes its source sentence. Attribution for those quotes: John W. Kimball,
 *Kimball's Biology Pages* (LibreTexts), CC BY 3.0. Changes: split into sentences, and claims
 rewritten from them by language models.

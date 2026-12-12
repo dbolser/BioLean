@@ -18,6 +18,7 @@ added to the core). The findings list below was last revised 2026-11-01.
 | Derivation rules `relChain` (RO chains, transitivity, is_a laws), `relInv`, `notRelSub/Obj`, `clash` | built | `BioLean/Derivation.lean` |
 | Textbook example: produces, occurs_in lift, part_of transitivity, is_a inheritance, inherited negation | built, theorems check | `BioLean/Examples/Textbook.lean` |
 | The textbook as Lean, round 2 (Sonnet, structured): 1,594 emitted, 1,591 compile | generated, in the default build since 2026-10-31 | `BioLean/Lib/TextbookClaimsR2/`, `docs/textbook-lean-check.md` |
+| A-level claims written per row (G1.4): AQA section 3.1, 391 statements on 276 terms (181 local), no evidence attached; 37 of 53 rows said whole | generated, compile; default target `ALevel` | `BioLean/Lib/ALevel/`, `data/alevel/written/`, `scripts/alevel/emit_written.py`, `docs/g1-judge.md` |
 | RO pinning tests | built, pass | `BioLean/Tests/RO.lean` |
 | Context (M2): entity refinement, `Ctx`/`inCtx`, transport between sibling taxa, protocol on Evidence; S1-S5 pass | built | `BioLean/Context.lean`, `Taxa.lean`, `Examples/Context.lean`, `Tests/Context.lean` |
 | Argument layer (M2): `hypothesis` kind, `noEffect`, `opinionAt` by year, `Rivalry`; chemiosmotic timeline as theorems | built | `BioLean/Rivalry.lean`, `Examples/Chemiosmosis.lean` |

@@ -27,7 +27,9 @@ from dataclasses import dataclass
 from functools import cache
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-LEAN_DIRS = (ROOT / "BioLean/Lib/TextbookClaimsR2", ROOT / "BioLean/Lib/TextbookClaimsR3")
+TEXTBOOK_DIRS = (ROOT / "BioLean/Lib/TextbookClaimsR2", ROOT / "BioLean/Lib/TextbookClaimsR3")
+WRITTEN_DIR = ROOT / "BioLean/Lib/ALevel"  # claims written per specification row (task G1.4)
+LEAN_DIRS = (*TEXTBOOK_DIRS, WRITTEN_DIR)
 RO_LEAN = ROOT / "BioLean/RO.lean"
 REL_LEAN = ROOT / "BioLean/Rel.lean"
 CONTEXT_LEAN = ROOT / "BioLean/Context.lean"
@@ -49,6 +51,7 @@ class Statement:
     module: str
     claim_src: str
     compiled: bool
+    text: str = ""  # the textbook sentence; only claim retrieval (`select_claims.py`) reads it, never a read-back
 
 
 # ---------------------------------------------------------------- loading
@@ -86,14 +89,14 @@ def statements() -> dict[str, Statement]:
     version (context added, or weakened to "most"/"some"), so it replaces round 2's."""
     out: dict[str, Statement] = {}
     roots = default_roots()
-    pat = re.compile(r'id := "([^"]+)"\n(?:\s+text := "(?:[^"\\]|\\.)*"\n)?\s+claim := (.+)\n')
+    pat = re.compile(r'id := "([^"]+)"\n(?:\s+text := "((?:[^"\\]|\\.)*)"\n)?\s+claim := (.+)\n')
     for d in LEAN_DIRS:
         for p in sorted(d.glob("*.lean")):
             if p.name == "Entities.lean":
                 continue
             mod = _module_name(p)
             for m in pat.finditer(p.read_text(encoding="utf-8")):
-                out[m.group(1)] = Statement(m.group(1), mod, m.group(2).strip(), mod in roots)
+                out[m.group(1)] = Statement(m.group(1), mod, m.group(3).strip(), mod in roots, m.group(2) or "")
     return out
 
 
@@ -232,7 +235,7 @@ def _ctx_phrase(field: str, val: list) -> str:
 
 
 def render_entity(x) -> str:
-    """`e_X` or `(e_X.inCtx { field := val, ... })`."""
+    """`e_X`, `(e_X.inCtx { field := val, ... })` or `(e_X.refine r e_Y)`."""
     if isinstance(x, str):
         return entity_label(x)
     if len(x) == 2 and isinstance(x[0], str) and x[0].endswith(".inCtx"):
@@ -254,6 +257,12 @@ def render_entity(x) -> str:
             i += 1
         quals = [_ctx_phrase(f, fields[f]) for f in _CTX_ORDER if f in fields]
         return f"{base} ({', '.join(quals)})"
+    if len(x) == 3 and isinstance(x[0], str) and x[0].endswith(".refine"):
+        # `Entity.refine`: the class of `e`s that stand in relation `r` to some `f`.
+        label, inverse = rel_label(x[1])
+        if inverse:
+            raise ValueError(f"inverse relation in a refinement: {x}")
+        return f"{entity_label(x[0].removesuffix('.refine'))} ({label} {render_entity(x[2])})"
     if len(x) == 1:
         return render_entity(x[0])
     raise ValueError(f"not an entity: {x}")

@@ -80,6 +80,12 @@ Functions (task G2.14), in the board's rule 4 order:
 paper and a marker still have no function, and 23 with all three have no definition paper, so their lineage and
 markers carry none (neutrophil, B cell, dendritic cell, granulocyte, alveolar macrophage, ...).
 
+Definition papers given as PMCID or DOI (task G2.16): CL definitions also cite papers as `PMCID:` and `DOI:` xrefs.
+The script turns each into a PMID once (PMCIDs with NCBI's PMC id converter, DOIs with Europe PMC, exact DOI match)
+and pins the answer in `cells_def_refs.tsv` (empty `pmid`: no PubMed record, such as a preprint). 14 of 16 refs have
+one; 17 cells gain a definition paper (375 of 576 in all), 5 of them with all three. **Cells share: 69 of 576 (12.0
+percent).** The other 18 with all three cite only textbooks, GO curators or web pages in their definitions.
+
 ## GO annotations stated in Lean (task G2.3)
 
 `scripts/immunology/import_go.py` turns the GAF lines behind the genes list into Lean
@@ -177,3 +183,52 @@ export keeps of the same reaction. `reactome_probe_summary.json` holds the count
 
 Result: 27 in full, 73 with loss, 0 not at all; 95 cite a paper. Reasoning, the nine reactions written out in
 `BioLean/Examples/ReactomeProbe.lean`, and the choice of import route: `docs/g2-reactome-probe.md`.
+
+## Reactome reactions stated in Lean (task G2.8)
+
+`scripts/immunology/import_reactome.py` imports all 1,917 reactions of `reactions.tsv` from Reactome's BioPAX file
+(release 98, sha256 pinned) and `ReactionPMIDS.txt` into `BioLean/Lib/Immune/Reactome*.lean` (12 reaction modules of
+at most 5,000 statements, 4 entity modules, terms, helpers and the index `Reactome.lean`; in the default build).
+
+    uv run python scripts/immunology/import_reactome.py           # BioPAX 165 MB, about 2 minutes the first time
+    uv run python scripts/immunology/import_reactome.py --check   # offline, from the cache and the pinned flags
+
+- `reactome_stated.tsv`: per reaction, statements, papers and their source (own, or inferred from another
+  species' reaction), verdict (full, loss, none) and what is lost.
+- `reactome_service.json`: the content-service flags BioPAX drops (reaction compartment, candidate members,
+  "required" regulation, inferred-from and its papers, polymer class), fetched once and pinned.
+- `reactome_biopax_sample.tsv`: the probe's 100 rebuilt from BioPAX alone; per-column agreement is in
+  `reactome_import_summary.json`.
+
+**Reactions share: 1,894 of 1,917 (98.8 percent)** stated with a paper; 1,788 (93.3 percent) with the
+reaction's own human papers only; 505 (26.3 percent) stated in full. `docs/g2-reactome-import.md`.
+
+## GO-CAM models in Lean (task G2.5)
+
+`scripts/immunology/import_gocam.py` lifts the asserted edges of human GO-CAM models to class-level Lean statements
+(`BioLean/Lib/Immune/GOCAM*.lean`, in the default build) and writes `gocam_models.tsv` (one line per model: origin,
+title, edges, PMID references, statements before merging, those with a paper) and `gocam_pmid_years.tsv`. Source: the
+GO-CAM archive of GO release 2026-08-05 (`products/json/noctua-models-json.tgz`, 100 MB, sha256 pinned). `--check`
+regenerates offline.
+
+    uv run python scripts/immunology/import_gocam.py
+
+- **Models:** 53,912 in the archive; 2,175 in production with taxon human; 1,165 of these name an item of the G2 lists
+  (a cell, process or gene product): curated 1,071, Reactome-derived 73, SynGO 19, MGI 2.
+- **Reactome-derived models cite no paper:** all 280 production human Reactome models (73 of those used) cite only
+  `Reactome:` ids, so none of their 6,889 statements is kept; G2.8 imports Reactome from BioPAX instead. 10 of 1,708
+  curated human models cite no PMID either.
+- **Edges to statements** (the script's docstring has the rules): `P enables MF`, `P involved_in BP`, `P enables MF` in
+  the context of its component, cell and anatomy (`Entity.inCtx`) or with its input or output (`Entity.refine`),
+  `P has a +/- effect on the activity of Q`, `complex has_part P`. Each statement keeps each edge's evidence items: ECO
+  class (kind from `biolean.evidence.lookup`), reference and model. 
+- **Every statement cites a paper:** of 33,542 asserted edges, 20,107 are compiled with a paper, 8,382 have none (most
+  of them Reactome's) and 5,053 are left out by relation (BP part_of BP 1,472, provides input for 480, enabled by a
+  mouse gene 370, ...). 11,023 statements after merging, 3,178 papers, in 3 modules of at most 5,000; each module
+  proves its count and that every statement has a nonzero PMID. One PMID PubMed does not know (248628414) is not a paper.
+- **Pilot I5** (`GOCAMPilot.lean`, the T cell receptor signalling model `gomodel:685de18700002961` on its own): 63
+  edges, 52 compiled, 1 with only a GO_REF, 10 part_of edges used as context; 40 statements.
+- **Cells (task G2.17):** an activity or process that occurs_in a G2 cell, directly or through part_of, gives
+  `cell capable_of term` (`import_cl.py` adds them, `gocam_functions` in `cells_stated.tsv`): 132 statements on 22
+  cells. Only one cell gains a first function (resting double-positive thymocyte, no marker); none of the 173 cells
+  with a definition paper and a marker but no function gains one. **Cells share stays 64 of 576.**

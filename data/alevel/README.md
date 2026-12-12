@@ -23,6 +23,14 @@ exact wording has not been downloaded).
 - `trials/`: the blind trial of model-written required facts for section 3.1 (task G1.13a): each model's list (`fact`, `origin`, `model`, `prompt_version`, `cost_usd` on a row's first line), the pruning notes, and the fact judge's scores against `required_facts.tsv`. `scripts/coverage/write_facts.py`; results in `docs/g1-judge.md`. Not used by `g1.py`.
 - `validation_sample_30.tsv`: blind hand-checked audit of 30 randomly sampled statements (`random.Random(20261211)`).
 - `judge/verdicts.tsv`: G1's reading-back judge (task G1.2, `docs/g1-judge.md`): per row with mapped compiled claims, whether the claims read back in English say the whole row (`yes`, `partly`, `no`), the model, the cost, a short reason in the model's words, and a hash of exactly what it read. `facts_stated` lists the required facts found, for rows that have them. `judge/sample50-*.tsv` and `judge/control50-*.tsv` are the judge-choice runs; `judge/facts-*.tsv` are the two controls for fact judging. The judge reads only our paraphrase; reasons are checked against the exact wording and any 8-word run it shares is replaced by `[...]` before saving, so `judge.py` needs `source/spec_verbatim.tsv`.
+- `judge/selected.tsv`: the claims chosen for each AQA knowledge row with the judge in the loop (task G1.12, `scripts/coverage/select_claims.py`): the candidates (the mapper's claims, then the BM25 top 20), the ones the selector chose, its model, cost, reason and a hash of what it read. `judge.py` adds the chosen claims to the mapper's.
+
+- `written/`: claims written by hand to state specification rows whole (task G1.4; section 3.1 so far).
+  `aqa-3.1.tsv`: `id`, `rows` (the rows a claim was written for), `claim` (the Lean term, with `@alias` for
+  entities and `#name` for relations), `text` (what it is meant to say, our own words). `entities.tsv`: `alias`,
+  `kind`, `curie`, `label`; a `BLN:` curie is a local term. `scripts/alevel/emit_written.py` writes
+  `BioLean/Lib/ALevel/*.lean` from them and `judge.py` adds each claim to its rows. The copy test reads both files.
+- `judge/written-3.1-opus.tsv`: Opus as a second judge on the section 3.1 rows after G1.4.
 
 ## Reproduce
 
@@ -35,6 +43,8 @@ curl -sL "https://www.ocr.org.uk/Images/687834-download-a-level-specification.pd
 
 uv run python scripts/alevel/extract_spec.py   # writes source/spec_verbatim.tsv and spec.tsv
 uv run python scripts/alevel/map_claims.py
+uv run python scripts/alevel/emit_written.py   # written/*.tsv -> BioLean/Lib/ALevel/*.lean; then scripts/dev/lake.sh build ALevel
+uv run python scripts/coverage/select_claims.py run --model haiku   # only rows whose input changed
 uv run python scripts/coverage/judge.py run --model haiku --out data/alevel/judge/verdicts.tsv  # only rows whose input changed
 uv run python scripts/coverage/g1.py
 ```
