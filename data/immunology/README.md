@@ -47,7 +47,8 @@ Notes on each list:
 
 `cells_stated.tsv` counts, per cell, the statements imported into `BioLean/Lib/Immune/Cells.lean` from
 the Cell Ontology's own axioms on that cell: `lineage` (is_a, develops_from), `markers` (has, lacks,
-high or low plasma membrane part; expresses) and `functions` (capable_of). Regenerate both, and print
+high or low plasma membrane part; expresses) and `functions` (capable_of, participates_in; `go_functions` counts
+those from GO annotations, below). Regenerate both, and print
 the cells share, with
 
     uv run python scripts/immunology/import_cl.py
@@ -55,7 +56,29 @@ the cells share, with
 It reads the full `cl.obo` of the same release (sha256 pinned in the script; `cl-basic.obo` drops the
 marker axioms). Stated on 2026-12-12: 576 of 576 cells with lineage, 349 with markers, 113 with
 functions, 64 with all three. The plan's cells layer also needs a paper id or checked quote for
-each, which CL axioms do not give: not yet measured, at most 64.
+each, which CL axioms do not give.
+
+Papers (task G2.12): a CL term's text definition (`def:` line) often cites papers as `PMID:` xrefs.
+`def_pmids` in `cells_stated.tsv` lists them; each is added, as a second evidence item (ECO:0000304, kind
+`review`), to every statement of that cell. `cells_pmid_years.tsv` pins their years (PubMed, fetched once;
+`--check` is offline). 358 of 576 cells cite at least one paper (329 distinct papers). **Cells share: 52 of
+576 (9.0 percent)** at G2.12; 64 after G2.14, below. A definition's paper supports the definition as a whole;
+whether it supports each statement is not checked (task G2.7).
+
+Functions (task G2.14), in the board's rule 4 order:
+
+- **GO annotations.** Every line of the pinned human GAF (all of it, not only the immune lines) whose extension says
+  the term `occurs_in` one of the 576 cells, and that cites a PMID, gives `cell capable_of term`
+  (`BioLean/Lib/Immune/CellGOFunctions.lean`): 739 statements on 48 cells (24 had no CL function), 283 papers;
+  evidence items by GO code IDA 618, IMP 330, IGI 112, IPI 72, ISS 41, TAS 28, IEP 13, others 5. 418 ISS lines cite
+  only a GO_REF and are left out. `capable_of` is the class-level reading (a cell of the type did it); only the exact
+  cell is used, never its parent or children. These statements keep their own papers, not the definition's.
+- **CL `participates_in`** (RO:0000056): 23 axioms on 22 cells, now in `functions` (weaker than capable_of).
+
+**Cells share: 64 of 576 (11.1 percent)** (`with_all_paper`), up from 52: GO annotations add 8 cells, participates_in
+4. Cells with a function: 159 (was 113); with all three, paper or not: 87. The limits now: 185 cells with a definition
+paper and a marker still have no function, and 23 with all three have no definition paper, so their lineage and
+markers carry none (neutrophil, B cell, dendritic cell, granulocyte, alveolar macrophage, ...).
 
 ## GO annotations stated in Lean (task G2.3)
 
@@ -83,7 +106,8 @@ if anything differs. Anatomy labels come from UBERON v2026-06-23 (`uberon-basic.
 
 `scripts/immunology/import_iei.py` turns each of the 559 IUIS rows into a Lean `Row` (`BioLean/Lib/Immune/IEI*.lean`,
 in the default build) of gene, OMIM disease, broken step and immune symptom, and writes `iei_stated.tsv` (one line per
-row: match, steps, symptoms, distinct papers, stated) and `iei_pmid_years.tsv` (595 papers, PubMed year). `--check`
+row: match, diseases, Orphanet disorders, step source, steps, symptoms, distinct papers, stated) and
+`iei_pmid_years.tsv` (PubMed year per paper). `--check`
 regenerates offline. Sources, all pinned by sha256 in the script:
 
 - **Rows:** the IUIS table. It cites no paper per row and gives no symptoms per disease (its HPO columns are one term
@@ -94,20 +118,37 @@ regenerates offline. Sources, all pinned by sha256 in the script:
 - **Disease:** OMIM, through HPO v2026-12-09 `genes_to_disease.txt` (Mendelian links to germline diseases HPO
   annotates). The IUIS OMIM column is mostly the gene's MIM number, so each row is matched: `omim` (an IUIS OMIM id is
   a disease of this gene or of no gene) 130, `gene` (one disease) 235; of several, `name` (one shares most name words)
-  25, `immune` (one has an immune phenotype in HPO) 29, `inheritance` 2. Unmatched: `ambiguous` 52, `conflict` (the
-  one disease has another inheritance, e.g. C1R and Ehlers-Danlos) 13, `none` 73. Inheritance alone is not trusted:
-  it put the TBK1 encephalitis row under frontotemporal dementia.
+  25, `immune` (one has an immune phenotype in HPO) 29, `inheritance` 2. Left by OMIM: `ambiguous` 52, `conflict`
+  (the one disease has another inheritance, e.g. C1R and Ehlers-Danlos) 13, `none` 73. Inheritance alone is not
+  trusted: it put the TBK1 encephalitis row under frontotemporal dementia.
+- **Disease, second pass (task G2.9c):** Orphadata (release of 2026-06-23, CC BY 4.0; products 1, 3 id 195, 6 and 9;
+  its URLs are not versioned, so the pins fail once Orphanet replaces the files). Of the gene's Orphanet disorders
+  (disease-causing germline mutation) that are immune (Orphanet's immunology classification or an immune HPO
+  phenotype) and whose inheritance does not contradict IUIS's, one is picked by name words, then by the
+  classification; a pick another row of the same gene also gets, or names better, is dropped (GOF and LOF rows).
+  `orphanet` 34 (22 of the 65 plus 12 `none` rows): the disorder's OMIM mappings among the gene's diseases, else the
+  Orphanet disorder itself. Then the fallback, `model` 27: Haiku picks from the gene's OMIM diseases and Orphanet
+  disorders, or none (`pick_iei.py`, `iei_model_picks.tsv`, 43 rows, $0.05). Rule 5 sample: 18 of 20 agree with
+  Opus 5.5's blind reference picks (`iei_pick_reference.tsv`, which stands where they differ: CHUK, where Haiku chose
+  fetal encasement syndrome, and CLCN7). Left: `ambiguous` 7, `conflict` 9, `none` 61. 19 rows rest on an Orphanet
+  disorder with no OMIM disease of the gene; 294 rows have an Orphanet id in `iei_stated.tsv` (for G2.9d).
 - **Symptom:** HPO `phenotype.hpoa` annotations of the disease under Abnormality of the immune system (HP:0002715),
-  manual evidence (PCS, TAS) with a PMID: `disease has phenotype term`, 2,874 statements on 343 diseases. Left out, of
-  the 412 matched diseases' immune annotations: automatic (IEA) 343, OMIM-only references 208.
+  manual evidence (PCS, TAS) with a PMID: `disease has phenotype term`, 3,173 statements on 379 diseases. Left out, of
+  the 474 matched diseases' immune annotations: automatic (IEA) 377, OMIM-only references 237. An Orphanet disorder
+  has no symptoms yet (G2.9d).
 - **Step:** reused, not redefined: the row's `steps` are `BioLean.Immune.GO.gene_UniProtKB_...statements`, the gene's
-  experimental GO immune annotations from task G2.3. A step is "a GO immune process this gene acts in", not the one
-  step the disease breaks.
+  experimental GO immune annotations from task G2.3 (262 rows). A gene with none takes its other experimental GO
+  process annotations (task G2.9b, 221 rows): the same GAF and filter without the immune branch, stated the same way
+  as `GO.other_UniProtKB_...` (`IEISteps*.lean`; 215 proteins, 1,140 statements, 835 papers). Their new terms and
+  makers are in `IEIStepTerms.lean` in the GO namespace, so each term is one constant. A step is "a GO process this
+  gene acts in", not the one step the disease breaks; for the 221 it is not an immune process (ACTB: actin
+  filament organisation).
 
-**Inborn-errors share: 176 of 559 (31.5 percent)** have a step and an immune symptom, each with a paper (checked by
-the kernel, `IEI.with_paper`). Beside it: 262 rows with a step (297 without: 280 whose gene has no experimental
-immune GO annotation, 2 unresolved symbols, 15 with no single gene); 351 with a symptom (138 rows have no OMIM
-disease; 70 have one with no immune HPO annotation citing a paper). 101 of the 176 rest their symptoms on one paper.
+**Inborn-errors share: 344 of 559 (61.5 percent)** have a step and an immune symptom, each with a paper (checked by
+the kernel, `IEI.with_paper`). Beside it: 483 rows with a step (76 without: 59 whose gene has no experimental GO
+process annotation at all, 2 unresolved symbols, 15 with no single gene); 384 with a symptom (175 without: 77 with no
+disease, 19 with only an Orphanet disorder, 79 whose OMIM disease has no immune HPO annotation citing a paper). The
+symptom layer caps the share. Before G2.9c: 314 (G2.9b), 176 (G2.9).
 
 ## A sixth list: signals between cells
 
@@ -136,3 +177,52 @@ export keeps of the same reaction. `reactome_probe_summary.json` holds the count
 
 Result: 27 in full, 73 with loss, 0 not at all; 95 cite a paper. Reasoning, the nine reactions written out in
 `BioLean/Examples/ReactomeProbe.lean`, and the choice of import route: `docs/g2-reactome-probe.md`.
+
+## Reactome reactions stated in Lean (task G2.8)
+
+`scripts/immunology/import_reactome.py` imports all 1,917 reactions of `reactions.tsv` from Reactome's BioPAX file
+(release 98, sha256 pinned) and `ReactionPMIDS.txt` into `BioLean/Lib/Immune/Reactome*.lean` (12 reaction modules of
+at most 5,000 statements, 4 entity modules, terms, helpers and the index `Reactome.lean`; in the default build).
+
+    uv run python scripts/immunology/import_reactome.py           # BioPAX 165 MB, about 2 minutes the first time
+    uv run python scripts/immunology/import_reactome.py --check   # offline, from the cache and the pinned flags
+
+- `reactome_stated.tsv`: per reaction, statements, papers and their source (own, or inferred from another
+  species' reaction), verdict (full, loss, none) and what is lost.
+- `reactome_service.json`: the content-service flags BioPAX drops (reaction compartment, candidate members,
+  "required" regulation, inferred-from and its papers, polymer class), fetched once and pinned.
+- `reactome_biopax_sample.tsv`: the probe's 100 rebuilt from BioPAX alone; per-column agreement is in
+  `reactome_import_summary.json`.
+
+**Reactions share: 1,894 of 1,917 (98.8 percent)** stated with a paper; 1,788 (93.3 percent) with the
+reaction's own human papers only; 505 (26.3 percent) stated in full. `docs/g2-reactome-import.md`.
+
+## GO-CAM models in Lean (task G2.5)
+
+`scripts/immunology/import_gocam.py` lifts the asserted edges of human GO-CAM models to class-level Lean statements
+(`BioLean/Lib/Immune/GOCAM*.lean`, in the default build) and writes `gocam_models.tsv` (one line per model: origin,
+title, edges, PMID references, statements before merging, those with a paper) and `gocam_pmid_years.tsv`. Source: the
+GO-CAM archive of GO release 2026-08-05 (`products/json/noctua-models-json.tgz`, 100 MB, sha256 pinned). `--check`
+regenerates offline.
+
+    uv run python scripts/immunology/import_gocam.py
+
+- **Models:** 53,912 in the archive; 2,175 in production with taxon human; 1,165 of these name an item of the G2 lists
+  (a cell, process or gene product): curated 1,071, Reactome-derived 73, SynGO 19, MGI 2.
+- **Reactome-derived models cite no paper:** all 280 production human Reactome models (73 of those used) cite only
+  `Reactome:` ids, so none of their 6,889 statements is kept; G2.8 imports Reactome from BioPAX instead. 10 of 1,708
+  curated human models cite no PMID either.
+- **Edges to statements** (the script's docstring has the rules): `P enables MF`, `P involved_in BP`, `P enables MF` in
+  the context of its component, cell and anatomy (`Entity.inCtx`) or with its input or output (`Entity.refine`),
+  `P has a +/- effect on the activity of Q`, `complex has_part P`. Each statement keeps each edge's evidence items: ECO
+  class (kind from `biolean.evidence.lookup`), reference and model. 
+- **Every statement cites a paper:** of 33,542 asserted edges, 20,107 are compiled with a paper, 8,382 have none (most
+  of them Reactome's) and 5,053 are left out by relation (BP part_of BP 1,472, provides input for 480, enabled by a
+  mouse gene 370, ...). 11,023 statements after merging, 3,178 papers, in 3 modules of at most 5,000; each module
+  proves its count and that every statement has a nonzero PMID. One PMID PubMed does not know (248628414) is not a paper.
+- **Pilot I5** (`GOCAMPilot.lean`, the T cell receptor signalling model `gomodel:685de18700002961` on its own): 63
+  edges, 52 compiled, 1 with only a GO_REF, 10 part_of edges used as context; 40 statements.
+- **Cells (task G2.17):** an activity or process that occurs_in a G2 cell, directly or through part_of, gives
+  `cell capable_of term` (`import_cl.py` adds them, `gocam_functions` in `cells_stated.tsv`): 132 statements on 22
+  cells. Only one cell gains a first function (resting double-positive thymocyte, no marker); none of the 173 cells
+  with a definition paper and a marker but no function gains one. **Cells share stays 64 of 576.**

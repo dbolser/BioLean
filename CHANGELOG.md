@@ -13,6 +13,108 @@ claims on those sentences are true to the text (3 untrue: a moved "largely", a s
 The cached text was gone and was refetched; 15 pages had changed by a few words. 7.6, 15.11 and 20.5 are
 not in yet (the extractor fetches whole units).
 
+## 2026-12-12 (G2.5: GO-CAM importer)
+
+- **11,023 statements from 1,165 human GO-CAM models, every one citing a paper** (`BioLean/Lib/Immune/GOCAM*.lean`,
+  3,178 papers, three modules; built in 38 s). A model is used when it is in production, human, and names a G2 cell,
+  process or gene product. Each asserted edge is lifted to a class-level claim the way GO's own export reads it (an
+  activity is named by its enabler); each edge's ECO class and reference are kept as evidence.
+- **The I5 pilot** (T cell receptor signalling, `gomodel:685de18700002961`): 63 edges, 52 compiled with a paper, 1 with
+  only a GO_REF, 10 part_of edges used as context; 40 statements.
+- **Dropped for no paper: 8,382 of 33,542 edges**, most from the Reactome-derived models: all 280 human ones cite only
+  Reactome ids (as PR 25 found). Curated models cite papers well: 20,067 of 21,563 of their statements keep one.
+  5,053 edges are left out by relation, mainly process part_of process (1,472), which does not lift to a class claim.
+- **G2.17: GO-CAM adds no cell to the share.** Activities that occur in a G2 cell give 132 functions on 22 cells, but
+  they are cells that already had one, except resting double-positive thymocyte (no marker). None of the 173 cells
+  with a definition paper and a marker but no function gains one. **Cells share stays 64 of 576.**
+## 2026-12-12 (G2.8: Reactome's immune reactions in Lean)
+
+All 1,917 reactions of the G2 list are stated from Reactome's BioPAX file (release 98) and `ReactionPMIDS.txt`, with
+the flags BioPAX drops pinned from the content service: 55,539 statements in 12 modules of at most 5,000 (C1's
+layout; full build 87 s, about 3.5 GB per module). **Reactions share: 1,894 of 1,917 (98.8 percent)** stated with a
+paper; 1,788 (93.3 percent) with the reaction's own human papers, the rest from the mouse, rat or other reaction
+Reactome inferred them from; 505 (26.3 percent) stated in full. Losses: residue position 989 reactions, fragment
+range 510, entity without an outside id 387, polymer unit 136, "required" 4. The probe's 100 rebuilt from BioPAX
+agree on participants, stoichiometry, catalysis and papers for all 100; BioPAX writes Reactome polymers as bare
+entities without their unit, which the probe did not list. `docs/g2-reactome-import.md`.
+
+## 2026-12-12 (G3.11: DisMech's own quotes for Parkinson's links)
+
+DisMech cites 61 quotes on 46 of the 69 Parkinson's skeleton links; it offers 2 or more supporting papers on
+only 7. Through the G3.5 checker (`scripts/evidence/dismech_quotes.py`, Haiku 5.5, prompt v2): **57 of 61
+quotes are in their paper word for word** (47 in the abstract, 10 in the full text; 3 not found: 1 abridged
+by DisMech with an ellipsis, 2 table rows written as one line; 1 paper not in Europe PMC), **but only 3 say the link** in their own words.
+33 say it in part: a model agent in place of the step (6-OHDA for dopamine deficiency), a neighbouring target
+(accumulation for aggregation, microglial activation for neuroinflammation), an association, or a hedge.
+**No link reaches the 2-paper bar from DisMech alone**; 3 links are one paper short, and 2 of those
+(M3, M4) already meet the bar from program 12. Of the 59 links without known marks, one paper is saved
+(reactive astrogliosis raises oxidative stress), so the planned search for G3.4 and G3.7 is not reduced.
+DisMech's cited papers remain useful as a starting set for that search. Parkinson's steps share stays at 6 of 38
+(no new link enters the compiled model). Checker cost $0.06 in total ($0.001 a quote, $0.02 a sound quote).
+Output: `data/evidence/parkinsons/dismech/`. No person has checked these marks.
+
+## 2026-12-12 (G2.14: functions for the cells, with papers)
+
+- **Cells share: 64 of 576 (11.1 percent)**, up from 52 (9.0 percent). Both rule 4 imports were used, in order.
+- **GO annotations:** every human GAF line (not only the immune ones) whose extension says the term `occurs_in` one of
+  the 576 cells, and that cites a PMID, now gives `cell capable_of term` with that paper
+  (`BioLean/Lib/Immune/CellGOFunctions.lean`): 739 statements on 48 cells, 283 papers, mostly IDA and IMP. This adds
+  8 cells to the share. GO names few cells: the 48 are mostly broad types (macrophage, T cell, monocyte, microglia).
+- **CL `participates_in`:** 23 axioms on 22 cells, added as functions; 4 more cells.
+- **What limits the share now:** 185 cells with a definition paper and a marker still have no function from either
+  source. 23 cells have all three but no definition paper, so their lineage and markers carry none; GO doubled this
+  group (was 12) and it now holds neutrophil, B cell and dendritic cell.
+- **Not used, a measure question:** under CL's reading ("every cell of the type is capable of"), `capable_of` passes
+  down `is_a`, and all 173 of the remaining cells with a paper and a marker have an ancestor with a function. Counting
+  inherited functions would add them, but the paper would back the ancestor's statement, not the cell's.
+
+## 2026-12-12 (C1: Lean build scale for the Reactome importer)
+
+At 20,000 synthetic statements shaped like the Reactome probe, one Lean module took 57.53 s
+and peaked at 4.80 GiB. Four 5,000-statement modules and an umbrella took 61.35 s and peaked at
+3.61 GiB. Use that sharded layout for G2.8 and keep each module's checks local. At 100,000
+statements, one module took 314.65 s at 11.58 GiB and 2,000-statement modules took 403.53 s at
+3.37 GiB. See `docs/c1-scale-test.md` for the results and commands.
+
+## 2026-12-12 (G2.12: papers for the cells from CL's own definitions)
+
+CL axioms cite no papers, but CL's text definitions do: 358 of the 576 G2 immune cells have a `def:` line
+citing at least one PubMed id (329 distinct papers; 218 cite none, mostly GOC curator ids and textbooks by
+ISBN). `scripts/immunology/import_cl.py` now adds each paper to every statement of its cell in
+`BioLean.Lib.Immune.Cells` (ECO:0000304, kind `review`). **Cells share: 52 of 576 (9.0 percent)** with
+lineage, a marker and a function, each with a paper; the upper bound from CL axioms alone was 64. Functions
+are the limit: 87 of the 358 cells with a paper have one. Not checked: that a definition's paper supports
+each statement it is now attached to (task G2.7).
+
+## 2026-12-12 (G2.9c: the unmatched inborn errors matched to a disease)
+
+- **Inborn-errors share: 344 of 559 (61.5 percent)**, up from 314. Of the 65 rows HPO's OMIM links left ambiguous (52)
+  or in conflict on inheritance (13), 49 now have a disease: 22 through Orphanet, 27 by the model fallback; 30 of them
+  gain a stated row. 16 stay unmatched (7 ambiguous, 9 conflict), mostly correctly: OAS1, RNASEL, STING1 and others
+  have no record of their IUIS disease. 12 of the 73 rows with no OMIM disease get an Orphanet disorder.
+- Rule 4: Orphanet has no IUIS codes in Orphadata, but its gene links, OMIM mappings, inheritance and immunology
+  classification settle 22 rows (`import_iei.py`, pinned Orphadata of 2026-06-23). Names and inheritance cannot tell
+  a gain-of-function row from a loss-of-function row of one gene (STAT1, STAT2, STAT3, CARD11, RAC2), so a pick
+  another row of the gene shares is dropped. MONDO was not needed.
+- Rule 5: Haiku picking from the gene's OMIM and Orphanet records agreed with Opus 5.5's blind reference on 18 of 20
+  sampled rows ($0.02); the one clear error was CHUK, given fetal encasement syndrome. The other 23 rows cost $0.03;
+  checked by eye, no wrong pick, two cautious "none" (TRAF3, ZAP70 GOF).
+- HPO's 116,661 Orphanet annotations cite Orphanet, never a paper, so they cannot give the G2.9d rows a symptom
+  with a paper. 294 rows now carry Orphanet ids in `iei_stated.tsv` for that task.
+
+## 2026-12-12 (G2.9b: steps for the inborn errors without one)
+
+- **Inborn-errors share: 314 of 559 (56.2 percent)**, up from 176 (31.5 percent). A gene with no experimental immune
+  GO annotation now takes its other experimental GO process annotations as the row's step: 221 of the 280 such rows
+  gain one, 138 of them already had an immune symptom. Same GAF, filter and statement shape as G2.3, minus the immune
+  branch: 215 proteins, 1,140 statements, 835 papers (`BioLean/Lib/Immune/IEISteps*.lean`, `IEIStepTerms.lean`).
+- What a step means is weaker for these rows: "a GO process this gene acts in", not an immune one (ACTB: actin
+  filament organisation). `iei_stated.tsv` marks each row's `step_source` (immune, other) so the two can be told apart.
+- Steps no longer cap the share; symptoms do: 76 rows have no step (59 genes with no experimental GO process
+  annotation at all), 208 have no symptom. GO-CAM and Reactome were not needed for this step; Reactome (G2.8) could
+  give the 59 a step and a more specific one to the 221.
+- One GAF context filler, CL:0005384, is not in the pinned CL release; that refinement is dropped, as G2.3 drops parts.
+
 ## 2026-12-12 (G1.10: Kimball extractor and the rule 5 sample)
 
 `scripts/textbook/extract_kimball.py` fetches units of Kimball's *Biology* from LibreTexts (CC BY 3.0,

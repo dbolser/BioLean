@@ -1,0 +1,489 @@
+{
+ "_about": "Every link of the DisMech skeleton (scripts/diseases/dismech_skeleton.py), stated as the agent raising the target. Written by scripts/evidence/dismech_quotes.py.",
+ "context": "Parkinson disease",
+ "links": [
+  {
+   "id": "dopaminergicNeuronLoss__striatalDopamineDeficiency",
+   "agent": "Dopaminergic Neuron Loss",
+   "effect": "raises",
+   "target": "Striatal Dopamine Deficiency",
+   "meaning": "DisMech lists 'Striatal Dopamine Deficiency' downstream of 'Dopaminergic Neuron Loss' (DisMech link type DIRECT): the agent leads to the target, making it happen or worse. Read 'raises' in that sense."
+  },
+  {
+   "id": "striatalDopamineDeficiency__basalGangliaCircuitDysfunction",
+   "agent": "Striatal Dopamine Deficiency",
+   "effect": "raises",
+   "target": "Basal Ganglia Circuit Dysfunction",
+   "meaning": "DisMech lists 'Basal Ganglia Circuit Dysfunction' downstream of 'Striatal Dopamine Deficiency' (DisMech link type DIRECT): the agent leads to the target, making it happen or worse. Read 'raises' in that sense."
+  },
+  {
+   "id": "striatalDopamineDeficiency__intestinalTightJunctionProteinLoss",
+   "agent": "Striatal Dopamine Deficiency",
+   "effect": "raises",
+   "target": "Intestinal Tight Junction Protein Loss",
+   "meaning": "DisMech lists 'Intestinal Tight Junction Protein Loss' downstream of 'Striatal Dopamine Deficiency' (DisMech link type INDIRECT_UNKNOWN_INTERMEDIATES): the agent leads to the target, making it happen or worse. Read 'raises' in that sense."
+  },
+  {
+   "id": "striatalDopamineDeficiency__gutMicrobiomeDysbiosis",
+   "agent": "Striatal Dopamine Deficiency",
+   "effect": "raises",
+   "target": "Gut Microbiome Dysbiosis",
+   "meaning": "DisMech lists 'Gut Microbiome Dysbiosis' downstream of 'Striatal Dopamine Deficiency' (DisMech link type INDIRECT_UNKNOWN_INTERMEDIATES): the agent leads to the target, making it happen or worse. Read 'raises' in that sense."
+  },
+  {
+   "id": "basalGangliaCircuitDysfunction__restingTremor",
+   "agent": "Basal Ganglia Circuit Dysfunction",
+   "effect": "raises",
+   "target": "Resting Tremor",
+   "meaning": "DisMech lists 'Resting Tremor' downstream of 'Basal Ganglia Circuit Dysfunction' (DisMech link type UNKNOWN): the agent leads to the target, making it happen or worse. Read 'raises' in that sense."
+  },
+  {
+   "id": "basalGangliaCircuitDysfunction__bradykinesia",
+   "agent": "Basal Ganglia Circuit Dysfunction",
+   "effect": "raises",
+   "target": "Bradykinesia",
+   "meaning": "DisMech lists 'Bradykinesia' downstream of 'Basal Ganglia Circuit Dysfunction' (DisMech link type DIRECT): the agent leads to the target, making it happen or worse. Read 'raises' in that sense."
+  },
+  {
+   "id": "basalGangliaCircuitDysfunction__rigidity",
+   "agent": "Basal Ganglia Circuit Dysfunction",
+   "effect": "raises",
+   "target": "Rigidity",
+   "meaning": "DisMech lists 'Rigidity' downstream of 'Basal Ganglia Circuit Dysfunction' (DisMech link type DIRECT): the agent leads to the target, making it happen or worse. Read 'raises' in that sense."
+  },
+  {
+   "id": "basalGangliaCircuitDysfunction__posturalInstability",
+   "agent": "Basal Ganglia Circuit Dysfunction",
+   "effect": "raises",
+   "target": "Postural Instability",
+   "meaning": "DisMech lists 'Postural Instability' downstream of 'Basal Ganglia Circuit Dysfunction' (DisMech link type UNKNOWN): the agent leads to the target, making it happen or worse. Read 'raises' in that sense."
+  },
+  {
+   "id": "basalGangliaCircuitDysfunction__freezingOfGait",
+   "agent": "Basal Ganglia Circuit Dysfunction",
+   "effect": "raises",
+   "target": "Freezing of Gait",
+   "meaning": "DisMech lists 'Freezing of Gait' downstream of 'Basal Ganglia Circuit Dysfunction' (DisMech link type INDIRECT_UNKNOWN_INTERMEDIATES): the agent leads to the target, making it happen or worse. Read 'raises' in that sense."
+  },
+  {
+   "id": "alphaSynucleinAggregation__dopaminergicNeuronLoss",
+   "agent": "Alpha-Synuclein Aggregation",
+   "effect": "raises",
+   "target": "Dopaminergic Neuron Loss",
+   "meaning": "DisMech lists 'Dopaminergic Neuron Loss' downstream of 'Alpha-Synuclein Aggregation': the agent leads to the target, making it happen or worse. Read 'raises' in that sense."
+  },
+  {
+   "id": "alphaSynucleinAggregation__neuroinflammation",
+   "agent": "Alpha-Synuclein Aggregation",
+   "effect": "raises",
+   "target": "Neuroinflammation",
+   "meaning": "DisMech lists 'Neuroinflammation' downstream of 'Alpha-Synuclein Aggregation': the agent leads to the target, making it happen or worse. Read 'raises' in that sense."
+  },
+  {
+   "id": "alphaSynucleinAggregation__nigralCellularSenescence",
+   "agent": "Alpha-Synuclein Aggregation",
+   "effect": "raises",
+   "target": "Nigral Cellular Senescence",
+   "meaning": "DisMech lists 'Nigral Cellular Senescence' downstream of 'Alpha-Synuclein Aggregation' (DisMech link type INDIRECT_UNKNOWN_INTERMEDIATES): the agent leads to the target, making it happen or worse. Read 'raises' in that sense."
+  },
+  {
+   "id": "alphaSynucleinAggregation__cardiacAndVascularSympatheticNoradrenergicDenervation",
+   "agent": "Alpha-Synuclein Aggregation",
+   "effect": "raises",
+   "target": "Cardiac and Vascular Sympathetic Noradrenergic Denervation",
+   "meaning": "DisMech lists 'Cardiac and Vascular Sympathetic Noradrenergic Denervation' downstream of 'Alpha-Synuclein Aggregation': the agent leads to the target, making it happen or worse. Read 'raises' in that sense."
+  },
+  {
+   "id": "alphaSynucleinAggregation__intermediolateralNucleusPreganglionicNeuronLoss",
+   "agent": "Alpha-Synuclein Aggregation",
+   "effect": "raises",
+   "target": "Intermediolateral Nucleus Preganglionic Neuron Loss",
+   "meaning": "DisMech lists 'Intermediolateral Nucleus Preganglionic Neuron Loss' downstream of 'Alpha-Synuclein Aggregation': the agent leads to the target, making it happen or worse. Read 'raises' in that sense."
+  },
+  {
+   "id": "alphaSynucleinAggregation__pharyngealPeripheralNerveAlphaSynucleinPathology",
+   "agent": "Alpha-Synuclein Aggregation",
+   "effect": "raises",
+   "target": "Pharyngeal Peripheral Nerve Alpha-Synuclein Pathology",
+   "meaning": "DisMech lists 'Pharyngeal Peripheral Nerve Alpha-Synuclein Pathology' downstream of 'Alpha-Synuclein Aggregation': the agent leads to the target, making it happen or worse. Read 'raises' in that sense."
+  },
+  {
+   "id": "mitochondrialDysfunction__dopaminergicNeuronLoss",
+   "agent": "Mitochondrial Dysfunction",
+   "effect": "raises",
+   "target": "Dopaminergic Neuron Loss",
+   "meaning": "DisMech lists 'Dopaminergic Neuron Loss' downstream of 'Mitochondrial Dysfunction': the agent leads to the target, making it happen or worse. Read 'raises' in that sense."
+  },
+  {
+   "id": "pgc1alphaTranscriptionalProgramRepression__mitochondrialDysfunction",
+   "agent": "PGC-1alpha Transcriptional Program Repression",
+   "effect": "raises",
+   "target": "Mitochondrial Dysfunction",
+   "meaning": "DisMech lists 'Mitochondrial Dysfunction' downstream of 'PGC-1alpha Transcriptional Program Repression' (DisMech link type DIRECT): the agent leads to the target, making it happen or worse. Read 'raises' in that sense."
+  },
+  {
+   "id": "pgc1alphaTranscriptionalProgramRepression__oxidativeStress",
+   "agent": "PGC-1alpha Transcriptional Program Repression",
+   "effect": "raises",
+   "target": "Oxidative Stress",
+   "meaning": "DisMech lists 'Oxidative Stress' downstream of 'PGC-1alpha Transcriptional Program Repression' (DisMech link type DIRECT): the agent leads to the target, making it happen or worse. Read 'raises' in that sense."
+  },
+  {
+   "id": "mapkDysregulation__alphaSynucleinAggregation",
+   "agent": "MAPK Dysregulation",
+   "effect": "raises",
+   "target": "Alpha-Synuclein Aggregation",
+   "meaning": "DisMech lists 'Alpha-Synuclein Aggregation' downstream of 'MAPK Dysregulation': the agent leads to the target, making it happen or worse. Read 'raises' in that sense."
+  },
+  {
+   "id": "mapkDysregulation__neuroinflammation",
+   "agent": "MAPK Dysregulation",
+   "effect": "raises",
+   "target": "Neuroinflammation",
+   "meaning": "DisMech lists 'Neuroinflammation' downstream of 'MAPK Dysregulation': the agent leads to the target, making it happen or worse. Read 'raises' in that sense."
+  },
+  {
+   "id": "mapkDysregulation__dopaminergicNeuronLoss",
+   "agent": "MAPK Dysregulation",
+   "effect": "raises",
+   "target": "Dopaminergic Neuron Loss",
+   "meaning": "DisMech lists 'Dopaminergic Neuron Loss' downstream of 'MAPK Dysregulation': the agent leads to the target, making it happen or worse. Read 'raises' in that sense."
+  },
+  {
+   "id": "neuroinflammation__dopaminergicNeuronLoss",
+   "agent": "Neuroinflammation",
+   "effect": "raises",
+   "target": "Dopaminergic Neuron Loss",
+   "meaning": "DisMech lists 'Dopaminergic Neuron Loss' downstream of 'Neuroinflammation': the agent leads to the target, making it happen or worse. Read 'raises' in that sense."
+  },
+  {
+   "id": "neuroinflammation__complementC3C3aRActivationInDepression",
+   "agent": "Neuroinflammation",
+   "effect": "raises",
+   "target": "Complement C3-C3aR Activation in Depression",
+   "meaning": "DisMech lists 'Complement C3-C3aR Activation in Depression' downstream of 'Neuroinflammation' (DisMech link type INDIRECT_UNKNOWN_INTERMEDIATES): the agent leads to the target, making it happen or worse. Read 'raises' in that sense."
+  },
+  {
+   "id": "reactiveAstrogliosis__dopaminergicNeuronLoss",
+   "agent": "Reactive Astrogliosis",
+   "effect": "raises",
+   "target": "Dopaminergic Neuron Loss",
+   "meaning": "DisMech lists 'Dopaminergic Neuron Loss' downstream of 'Reactive Astrogliosis': the agent leads to the target, making it happen or worse. Read 'raises' in that sense."
+  },
+  {
+   "id": "reactiveAstrogliosis__neuroinflammation",
+   "agent": "Reactive Astrogliosis",
+   "effect": "raises",
+   "target": "Neuroinflammation",
+   "meaning": "DisMech lists 'Neuroinflammation' downstream of 'Reactive Astrogliosis': the agent leads to the target, making it happen or worse. Read 'raises' in that sense."
+  },
+  {
+   "id": "reactiveAstrogliosis__oxidativeStress",
+   "agent": "Reactive Astrogliosis",
+   "effect": "raises",
+   "target": "Oxidative Stress",
+   "meaning": "DisMech lists 'Oxidative Stress' downstream of 'Reactive Astrogliosis': the agent leads to the target, making it happen or worse. Read 'raises' in that sense."
+  },
+  {
+   "id": "reactiveAstrogliosis__bloodBrainBarrierDysfunction",
+   "agent": "Reactive Astrogliosis",
+   "effect": "raises",
+   "target": "Blood-Brain Barrier Dysfunction",
+   "meaning": "DisMech lists 'Blood-Brain Barrier Dysfunction' downstream of 'Reactive Astrogliosis' (DisMech link type INDIRECT_UNKNOWN_INTERMEDIATES): the agent leads to the target, making it happen or worse. Read 'raises' in that sense."
+  },
+  {
+   "id": "complementC3C3aRActivationInDepression__depression",
+   "agent": "Complement C3-C3aR Activation in Depression",
+   "effect": "raises",
+   "target": "Depression",
+   "meaning": "DisMech lists 'Depression' downstream of 'Complement C3-C3aR Activation in Depression' (DisMech link type DIRECT): the agent leads to the target, making it happen or worse. Read 'raises' in that sense."
+  },
+  {
+   "id": "serotonergicRapheNeuronLoss__anxiety",
+   "agent": "Serotonergic Raphe Neuron Loss",
+   "effect": "raises",
+   "target": "Anxiety",
+   "meaning": "DisMech lists 'Anxiety' downstream of 'Serotonergic Raphe Neuron Loss' (DisMech link type INDIRECT_UNKNOWN_INTERMEDIATES): the agent leads to the target, making it happen or worse. Read 'raises' in that sense."
+  },
+  {
+   "id": "serotonergicRapheNeuronLoss__apathy",
+   "agent": "Serotonergic Raphe Neuron Loss",
+   "effect": "raises",
+   "target": "Apathy",
+   "meaning": "DisMech lists 'Apathy' downstream of 'Serotonergic Raphe Neuron Loss' (DisMech link type INDIRECT_UNKNOWN_INTERMEDIATES): the agent leads to the target, making it happen or worse. Read 'raises' in that sense."
+  },
+  {
+   "id": "posteriorCorticalAndLimbicAtrophy__hallucinations",
+   "agent": "Posterior Cortical and Limbic Atrophy",
+   "effect": "raises",
+   "target": "Hallucinations",
+   "meaning": "DisMech lists 'Hallucinations' downstream of 'Posterior Cortical and Limbic Atrophy' (DisMech link type INDIRECT_UNKNOWN_INTERMEDIATES): the agent leads to the target, making it happen or worse. Read 'raises' in that sense."
+  },
+  {
+   "id": "autophagyLysosomePathwayDysfunction__alphaSynucleinAggregation",
+   "agent": "Autophagy-Lysosome Pathway Dysfunction",
+   "effect": "raises",
+   "target": "Alpha-Synuclein Aggregation",
+   "meaning": "DisMech lists 'Alpha-Synuclein Aggregation' downstream of 'Autophagy-Lysosome Pathway Dysfunction': the agent leads to the target, making it happen or worse. Read 'raises' in that sense."
+  },
+  {
+   "id": "autophagyLysosomePathwayDysfunction__dopaminergicNeuronLoss",
+   "agent": "Autophagy-Lysosome Pathway Dysfunction",
+   "effect": "raises",
+   "target": "Dopaminergic Neuron Loss",
+   "meaning": "DisMech lists 'Dopaminergic Neuron Loss' downstream of 'Autophagy-Lysosome Pathway Dysfunction': the agent leads to the target, making it happen or worse. Read 'raises' in that sense."
+  },
+  {
+   "id": "lrrk2GTPaseDomainDysregulation__autophagyLysosomePathwayDysfunction",
+   "agent": "LRRK2 GTPase Domain Dysregulation",
+   "effect": "raises",
+   "target": "Autophagy-Lysosome Pathway Dysfunction",
+   "meaning": "DisMech lists 'Autophagy-Lysosome Pathway Dysfunction' downstream of 'LRRK2 GTPase Domain Dysregulation': the agent leads to the target, making it happen or worse. Read 'raises' in that sense."
+  },
+  {
+   "id": "lrrk2GTPaseDomainDysregulation__dopaminergicNeuronLoss",
+   "agent": "LRRK2 GTPase Domain Dysregulation",
+   "effect": "raises",
+   "target": "Dopaminergic Neuron Loss",
+   "meaning": "DisMech lists 'Dopaminergic Neuron Loss' downstream of 'LRRK2 GTPase Domain Dysregulation': the agent leads to the target, making it happen or worse. Read 'raises' in that sense."
+  },
+  {
+   "id": "gutMicrobiomeDysbiosis__intestinalInflammationAndBarrierDysfunction",
+   "agent": "Gut Microbiome Dysbiosis",
+   "effect": "raises",
+   "target": "Intestinal Inflammation and Barrier Dysfunction",
+   "meaning": "DisMech lists 'Intestinal Inflammation and Barrier Dysfunction' downstream of 'Gut Microbiome Dysbiosis' (DisMech link type INDIRECT_UNKNOWN_INTERMEDIATES): the agent leads to the target, making it happen or worse. Read 'raises' in that sense."
+  },
+  {
+   "id": "intestinalTightJunctionProteinLoss__intestinalInflammationAndBarrierDysfunction",
+   "agent": "Intestinal Tight Junction Protein Loss",
+   "effect": "raises",
+   "target": "Intestinal Inflammation and Barrier Dysfunction",
+   "meaning": "DisMech lists 'Intestinal Inflammation and Barrier Dysfunction' downstream of 'Intestinal Tight Junction Protein Loss' (DisMech link type INDIRECT_KNOWN_INTERMEDIATES): the agent leads to the target, making it happen or worse. Read 'raises' in that sense."
+  },
+  {
+   "id": "intestinalInflammationAndBarrierDysfunction__entericAlphaSynucleinSeeding",
+   "agent": "Intestinal Inflammation and Barrier Dysfunction",
+   "effect": "raises",
+   "target": "Enteric Alpha-Synuclein Seeding",
+   "meaning": "DisMech lists 'Enteric Alpha-Synuclein Seeding' downstream of 'Intestinal Inflammation and Barrier Dysfunction' (DisMech link type INDIRECT_UNKNOWN_INTERMEDIATES): the agent leads to the target, making it happen or worse. Read 'raises' in that sense."
+  },
+  {
+   "id": "entericAlphaSynucleinSeeding__vagalBrainstemAlphaSynucleinPropagation",
+   "agent": "Enteric Alpha-Synuclein Seeding",
+   "effect": "raises",
+   "target": "Vagal-Brainstem Alpha-Synuclein Propagation",
+   "meaning": "DisMech lists 'Vagal-Brainstem Alpha-Synuclein Propagation' downstream of 'Enteric Alpha-Synuclein Seeding' (DisMech link type DIRECT): the agent leads to the target, making it happen or worse. Read 'raises' in that sense."
+  },
+  {
+   "id": "entericAlphaSynucleinSeeding__constipation",
+   "agent": "Enteric Alpha-Synuclein Seeding",
+   "effect": "raises",
+   "target": "Constipation",
+   "meaning": "DisMech lists 'Constipation' downstream of 'Enteric Alpha-Synuclein Seeding' (DisMech link type UNKNOWN): the agent leads to the target, making it happen or worse. Read 'raises' in that sense."
+  },
+  {
+   "id": "vagalBrainstemAlphaSynucleinPropagation__alphaSynucleinAggregation",
+   "agent": "Vagal-Brainstem Alpha-Synuclein Propagation",
+   "effect": "raises",
+   "target": "Alpha-Synuclein Aggregation",
+   "meaning": "DisMech lists 'Alpha-Synuclein Aggregation' downstream of 'Vagal-Brainstem Alpha-Synuclein Propagation' (DisMech link type INDIRECT_KNOWN_INTERMEDIATES): the agent leads to the target, making it happen or worse. Read 'raises' in that sense."
+  },
+  {
+   "id": "vagalBrainstemAlphaSynucleinPropagation__pontineTegmentalAlphaSynucleinPathology",
+   "agent": "Vagal-Brainstem Alpha-Synuclein Propagation",
+   "effect": "raises",
+   "target": "Pontine Tegmental Alpha-Synuclein Pathology",
+   "meaning": "DisMech lists 'Pontine Tegmental Alpha-Synuclein Pathology' downstream of 'Vagal-Brainstem Alpha-Synuclein Propagation' (DisMech link type DIRECT): the agent leads to the target, making it happen or worse. Read 'raises' in that sense."
+  },
+  {
+   "id": "pontineTegmentalAlphaSynucleinPathology__lossOfDescendingDriveToInhibitoryPremotorNeurons",
+   "agent": "Pontine Tegmental Alpha-Synuclein Pathology",
+   "effect": "raises",
+   "target": "Loss of Descending Drive to Inhibitory Premotor Neurons",
+   "meaning": "DisMech lists 'Loss of Descending Drive to Inhibitory Premotor Neurons' downstream of 'Pontine Tegmental Alpha-Synuclein Pathology' (DisMech link type DIRECT): the agent leads to the target, making it happen or worse. Read 'raises' in that sense."
+  },
+  {
+   "id": "lossOfDescendingDriveToInhibitoryPremotorNeurons__remSleepMuscleAtoniaLoss",
+   "agent": "Loss of Descending Drive to Inhibitory Premotor Neurons",
+   "effect": "raises",
+   "target": "REM Sleep Muscle Atonia Loss",
+   "meaning": "DisMech lists 'REM Sleep Muscle Atonia Loss' downstream of 'Loss of Descending Drive to Inhibitory Premotor Neurons' (DisMech link type DIRECT): the agent leads to the target, making it happen or worse. Read 'raises' in that sense."
+  },
+  {
+   "id": "remSleepMuscleAtoniaLoss__remSleepBehaviorDisorder",
+   "agent": "REM Sleep Muscle Atonia Loss",
+   "effect": "raises",
+   "target": "REM Sleep Behavior Disorder",
+   "meaning": "DisMech lists 'REM Sleep Behavior Disorder' downstream of 'REM Sleep Muscle Atonia Loss' (DisMech link type DIRECT): the agent leads to the target, making it happen or worse. Read 'raises' in that sense."
+  },
+  {
+   "id": "centralAlphaSynucleinInitiation__alphaSynucleinAggregation",
+   "agent": "Central Alpha-Synuclein Initiation",
+   "effect": "raises",
+   "target": "Alpha-Synuclein Aggregation",
+   "meaning": "DisMech lists 'Alpha-Synuclein Aggregation' downstream of 'Central Alpha-Synuclein Initiation' (DisMech link type INDIRECT_KNOWN_INTERMEDIATES): the agent leads to the target, making it happen or worse. Read 'raises' in that sense."
+  },
+  {
+   "id": "nigralCellularSenescence__neuroinflammation",
+   "agent": "Nigral Cellular Senescence",
+   "effect": "raises",
+   "target": "Neuroinflammation",
+   "meaning": "DisMech lists 'Neuroinflammation' downstream of 'Nigral Cellular Senescence' (DisMech link type INDIRECT_UNKNOWN_INTERMEDIATES): the agent leads to the target, making it happen or worse. Read 'raises' in that sense."
+  },
+  {
+   "id": "nigralCellularSenescence__dopaminergicNeuronLoss",
+   "agent": "Nigral Cellular Senescence",
+   "effect": "raises",
+   "target": "Dopaminergic Neuron Loss",
+   "meaning": "DisMech lists 'Dopaminergic Neuron Loss' downstream of 'Nigral Cellular Senescence' (DisMech link type INDIRECT_UNKNOWN_INTERMEDIATES): the agent leads to the target, making it happen or worse. Read 'raises' in that sense."
+  },
+  {
+   "id": "oxidativeStress__mitochondrialDysfunction",
+   "agent": "Oxidative Stress",
+   "effect": "raises",
+   "target": "Mitochondrial Dysfunction",
+   "meaning": "DisMech lists 'Mitochondrial Dysfunction' downstream of 'Oxidative Stress': the agent leads to the target, making it happen or worse. Read 'raises' in that sense."
+  },
+  {
+   "id": "oxidativeStress__dopaminergicNeuronLoss",
+   "agent": "Oxidative Stress",
+   "effect": "raises",
+   "target": "Dopaminergic Neuron Loss",
+   "meaning": "DisMech lists 'Dopaminergic Neuron Loss' downstream of 'Oxidative Stress': the agent leads to the target, making it happen or worse. Read 'raises' in that sense."
+  },
+  {
+   "id": "oxidativeStress__alphaSynucleinAggregation",
+   "agent": "Oxidative Stress",
+   "effect": "raises",
+   "target": "Alpha-Synuclein Aggregation",
+   "meaning": "DisMech lists 'Alpha-Synuclein Aggregation' downstream of 'Oxidative Stress': the agent leads to the target, making it happen or worse. Read 'raises' in that sense."
+  },
+  {
+   "id": "calciumDysregulation__mitochondrialDysfunction",
+   "agent": "Calcium Dysregulation",
+   "effect": "raises",
+   "target": "Mitochondrial Dysfunction",
+   "meaning": "DisMech lists 'Mitochondrial Dysfunction' downstream of 'Calcium Dysregulation': the agent leads to the target, making it happen or worse. Read 'raises' in that sense."
+  },
+  {
+   "id": "calciumDysregulation__oxidativeStress",
+   "agent": "Calcium Dysregulation",
+   "effect": "raises",
+   "target": "Oxidative Stress",
+   "meaning": "DisMech lists 'Oxidative Stress' downstream of 'Calcium Dysregulation': the agent leads to the target, making it happen or worse. Read 'raises' in that sense."
+  },
+  {
+   "id": "calciumDysregulation__dopaminergicNeuronLoss",
+   "agent": "Calcium Dysregulation",
+   "effect": "raises",
+   "target": "Dopaminergic Neuron Loss",
+   "meaning": "DisMech lists 'Dopaminergic Neuron Loss' downstream of 'Calcium Dysregulation': the agent leads to the target, making it happen or worse. Read 'raises' in that sense."
+  },
+  {
+   "id": "endoplasmicReticulumStress__autophagyLysosomePathwayDysfunction",
+   "agent": "Endoplasmic Reticulum Stress",
+   "effect": "raises",
+   "target": "Autophagy-Lysosome Pathway Dysfunction",
+   "meaning": "DisMech lists 'Autophagy-Lysosome Pathway Dysfunction' downstream of 'Endoplasmic Reticulum Stress': the agent leads to the target, making it happen or worse. Read 'raises' in that sense."
+  },
+  {
+   "id": "endoplasmicReticulumStress__dopaminergicNeuronLoss",
+   "agent": "Endoplasmic Reticulum Stress",
+   "effect": "raises",
+   "target": "Dopaminergic Neuron Loss",
+   "meaning": "DisMech lists 'Dopaminergic Neuron Loss' downstream of 'Endoplasmic Reticulum Stress': the agent leads to the target, making it happen or worse. Read 'raises' in that sense."
+  },
+  {
+   "id": "synapticDysfunction__dopaminergicNeuronLoss",
+   "agent": "Synaptic Dysfunction",
+   "effect": "raises",
+   "target": "Dopaminergic Neuron Loss",
+   "meaning": "DisMech lists 'Dopaminergic Neuron Loss' downstream of 'Synaptic Dysfunction': the agent leads to the target, making it happen or worse. Read 'raises' in that sense."
+  },
+  {
+   "id": "synapticDysfunction__alphaSynucleinAggregation",
+   "agent": "Synaptic Dysfunction",
+   "effect": "raises",
+   "target": "Alpha-Synuclein Aggregation",
+   "meaning": "DisMech lists 'Alpha-Synuclein Aggregation' downstream of 'Synaptic Dysfunction': the agent leads to the target, making it happen or worse. Read 'raises' in that sense."
+  },
+  {
+   "id": "ironAccumulationAndFerroptosis__oxidativeStress",
+   "agent": "Iron Accumulation and Ferroptosis",
+   "effect": "raises",
+   "target": "Oxidative Stress",
+   "meaning": "DisMech lists 'Oxidative Stress' downstream of 'Iron Accumulation and Ferroptosis': the agent leads to the target, making it happen or worse. Read 'raises' in that sense."
+  },
+  {
+   "id": "ironAccumulationAndFerroptosis__dopaminergicNeuronLoss",
+   "agent": "Iron Accumulation and Ferroptosis",
+   "effect": "raises",
+   "target": "Dopaminergic Neuron Loss",
+   "meaning": "DisMech lists 'Dopaminergic Neuron Loss' downstream of 'Iron Accumulation and Ferroptosis': the agent leads to the target, making it happen or worse. Read 'raises' in that sense."
+  },
+  {
+   "id": "bloodBrainBarrierDysfunction__neuroinflammation",
+   "agent": "Blood-Brain Barrier Dysfunction",
+   "effect": "raises",
+   "target": "Neuroinflammation",
+   "meaning": "DisMech lists 'Neuroinflammation' downstream of 'Blood-Brain Barrier Dysfunction': the agent leads to the target, making it happen or worse. Read 'raises' in that sense."
+  },
+  {
+   "id": "bloodBrainBarrierDysfunction__dopaminergicNeuronLoss",
+   "agent": "Blood-Brain Barrier Dysfunction",
+   "effect": "raises",
+   "target": "Dopaminergic Neuron Loss",
+   "meaning": "DisMech lists 'Dopaminergic Neuron Loss' downstream of 'Blood-Brain Barrier Dysfunction': the agent leads to the target, making it happen or worse. Read 'raises' in that sense."
+  },
+  {
+   "id": "metabolicDysfunctionAndWeightLoss__weightLoss",
+   "agent": "Metabolic Dysfunction and Weight Loss",
+   "effect": "raises",
+   "target": "Weight Loss",
+   "meaning": "DisMech lists 'Weight Loss' downstream of 'Metabolic Dysfunction and Weight Loss' (DisMech link type DIRECT): the agent leads to the target, making it happen or worse. Read 'raises' in that sense."
+  },
+  {
+   "id": "pp2aPhosphataseActivationFailure__striatalDopamineDeficiency",
+   "agent": "PP2A Phosphatase Activation Failure",
+   "effect": "raises",
+   "target": "Striatal Dopamine Deficiency",
+   "meaning": "DisMech lists 'Striatal Dopamine Deficiency' downstream of 'PP2A Phosphatase Activation Failure' (DisMech link type INDIRECT_KNOWN_INTERMEDIATES): the agent leads to the target, making it happen or worse. Read 'raises' in that sense."
+  },
+  {
+   "id": "pharyngealPeripheralNerveAlphaSynucleinPathology__dysphagia",
+   "agent": "Pharyngeal Peripheral Nerve Alpha-Synuclein Pathology",
+   "effect": "raises",
+   "target": "Dysphagia",
+   "meaning": "DisMech lists 'Dysphagia' downstream of 'Pharyngeal Peripheral Nerve Alpha-Synuclein Pathology' (DisMech link type INDIRECT_KNOWN_INTERMEDIATES): the agent leads to the target, making it happen or worse. Read 'raises' in that sense."
+  },
+  {
+   "id": "cardiacAndVascularSympatheticNoradrenergicDenervation__deficientNorepinephrineReleaseOnStanding",
+   "agent": "Cardiac and Vascular Sympathetic Noradrenergic Denervation",
+   "effect": "raises",
+   "target": "Deficient Norepinephrine Release on Standing",
+   "meaning": "DisMech lists 'Deficient Norepinephrine Release on Standing' downstream of 'Cardiac and Vascular Sympathetic Noradrenergic Denervation': the agent leads to the target, making it happen or worse. Read 'raises' in that sense."
+  },
+  {
+   "id": "intermediolateralNucleusPreganglionicNeuronLoss__deficientNorepinephrineReleaseOnStanding",
+   "agent": "Intermediolateral Nucleus Preganglionic Neuron Loss",
+   "effect": "raises",
+   "target": "Deficient Norepinephrine Release on Standing",
+   "meaning": "DisMech lists 'Deficient Norepinephrine Release on Standing' downstream of 'Intermediolateral Nucleus Preganglionic Neuron Loss': the agent leads to the target, making it happen or worse. Read 'raises' in that sense."
+  },
+  {
+   "id": "deficientNorepinephrineReleaseOnStanding__failureOfBaroreflexMediatedVasoconstriction",
+   "agent": "Deficient Norepinephrine Release on Standing",
+   "effect": "raises",
+   "target": "Failure of Baroreflex-Mediated Vasoconstriction",
+   "meaning": "DisMech lists 'Failure of Baroreflex-Mediated Vasoconstriction' downstream of 'Deficient Norepinephrine Release on Standing': the agent leads to the target, making it happen or worse. Read 'raises' in that sense."
+  },
+  {
+   "id": "failureOfBaroreflexMediatedVasoconstriction__neurogenicOrthostaticHypotension",
+   "agent": "Failure of Baroreflex-Mediated Vasoconstriction",
+   "effect": "raises",
+   "target": "Neurogenic Orthostatic Hypotension",
+   "meaning": "DisMech lists 'Neurogenic Orthostatic Hypotension' downstream of 'Failure of Baroreflex-Mediated Vasoconstriction': the agent leads to the target, making it happen or worse. Read 'raises' in that sense."
+  }
+ ]
+}

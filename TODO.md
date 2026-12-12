@@ -40,12 +40,20 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | id | goal | measure | now |
 |---|---|---|---|
 | G1 | Formalise 90 percent of A-level biology in Lean | share of AQA 7402 knowledge rows (`data/alevel/spec.tsv`) whose claims all compile and, read back in English, say the whole row. OCR A and 200 mark-scheme points are checks we do not tune to | 0 percent: 0 of 301 AQA knowledge rows said whole by their compiled claims read back in English; 54 in part, 58 not at all, 189 with no mapped claim (`scripts/coverage/g1.py`, Haiku judge, `docs/g1-judge.md`). 121 rows are topic headings; 12 (section 3.1) are judged against 73 pinned required facts. The G1.1 keyword baseline was 17.6 percent |
-| G2 | Capture 90 percent of human immunology, with evidence, in a formal model | the lowest of five shares, each stated in Lean with a paper: immune cells (CL, 576), processes (GO, 662), genes (GO annotation, 1,364), reactions (Reactome, 1,917), inborn errors (IUIS, 559); lists in `data/immunology/` | 0 |
+| G2 | Capture 90 percent of human immunology, with evidence, in a formal model | the lowest of five shares, each stated in Lean with a paper: immune cells (CL, 576), processes (GO, 662), genes (GO annotation, 1,364), reactions (Reactome, 1,917), inborn errors (IUIS, 559); lists in `data/immunology/` | 11.1 percent, set by cells: cells 64 of 576 (11.1), processes 258 of 662 (39.0), genes 1,364 of 1,364 (by construction), reactions 1,894 of 1,917 (98.8; 505 in full), inborn errors 344 of 559 (61.5). PRs 29 to 35 |
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 0 of 100 small. Parkinson's lowest share 0 (genes, treatments); steps 15.8 percent |
 
 ## In progress
 
-(none)
+- **G1.10b** Kimball bulk claims run. Sonnet 5.5 driving Haiku, delegated worktree, started 2026-12-12 06:xx UTC.
+  Plan (G1.10 merged): `uv run python scripts/textbook/extract_kimball.py --units 1 2 5 8 11 16 17 18 19` (text cached
+  locally, else about 15 min), then `kimball_claims.py extract --model claude-haiku-5-5` per unit over the
+  pages in `data/textbook/kimball/pages.tsv` (158 pages, 136,000 words). Cost about $1.60 at $0.012 per
+  1,000 words, plus about $2.50 for `compare` on 30 claims a unit with an Opus reference and judge; stop a
+  unit below 25 of 30 true to text. Skip past-A-level pages (8.3, 8.7, 8.8, most of 19's organism profiles).
+  Consider adding 7.6 (sex linkage), 15.11 (taxes and kineses), 20.5 (chi-squared). Then grounding and
+  the round-2 fields as for OpenStax. `docs/g1-cc-by-textbooks.md`, "G1.10".
+- **G3.8** Parkinson's genes and treatments joined to the model. Fable 5.2, delegated worktree, started 2026-12-12 06:51 UTC.
 
 ## Ready
 
@@ -53,14 +61,17 @@ Seeded by S1 from `docs/plan-2026-12-goals.md` section 4, which has the order, w
 needs first, and the model tier. "after X" means X must be merged first.
 
 Days 1 to 3:
-- **G2.9b Steps for the inborn errors without one** (code; after G2.9). 297 of 559 IUIS rows have no
-  step, 280 because the gene has no experimental immune GO annotation. Rule 4 options, in order: the gene's
-  other experimental GO process annotations (not only immune), Reactome (after G2.8), GO-CAM (G2.5). Also
-  link IUIS's own cell columns (T, B, NK, neutrophil counts) to the CL cells as cited to the IUIS paper.
-- **G2.9c Match the 65 unmatched inborn errors to a disease** (code, small; after G2.9). 52 ambiguous
-  between OMIM diseases of one gene and 13 conflicting on inheritance (`data/immunology/iei_stated.tsv`,
-  `match`). Rule 4: try Orphanet's IUIS-coded classification or MONDO's OMIM and Orphanet xrefs before a
-  model; a cheap model picking from the candidate list is the fallback (sample 20 first, rule 5).
+- **G2.9d Symptoms for the inborn errors without one** (code; G2.9c merged). Symptoms cap the inborn-errors
+  share: 175 of 559 rows have none (77 with no disease, 19 with only an Orphanet disorder, 79 whose OMIM disease has
+  no immune HPO annotation citing a paper); steps cap 76. G2.9c found HPO's Orphanet annotations cite no paper
+  (all 116,661 are TAS to Orphanet), so they cannot count. Rule 4 next: Orphanet's own product 4 or ClinVar or
+  UniProt "Involvement in disease" notes (PMID evidence) for symptoms; Orphanet ids per row are in `iei_stated.tsv`.
+- **G2.9e IUIS cell columns as cell links** (code, small). Link IUIS's own T, B, NK and neutrophil count columns to
+  the CL cells (`BioLean.Immune.CL`), cited to the IUIS paper (PMID 41608114). Left over from G2.9b.
+- **G2.13 UniProt function notes as steps** (code, small; coordinator rule 4 check, 2026-12-12 06:xx UTC).
+  G2.9b (PR 30) left 59 rows whose gene has no experimental GO process. UniProt's reviewed entries carry "Function" and
+  "Involvement in disease" notes with PMID evidence (ECO:0000269) for most IEI genes. Count how many of the
+  59 step-less rows' genes have one; if many, import them as cited steps instead of curating by hand.
 - **C11 The Attack2 stress files dominate every core change** (code, small; from C8). Of the 63
   minutes the `Evidence.lean` change of PR 17 cost, `Attack2.Neurogenesis`, `Junkdna` and `Amyloid`
   took 28, 17 and 15, and Neurogenesis peaked at 20.8 GB. Split them, find the slow `decide`, or move
@@ -74,16 +85,23 @@ Days 1 to 3:
   C8 measured one `lean` at 20.8 GB (`Attack2.Neurogenesis`); a standard GitHub runner has 16 GB, so
   this needs C11 first or a larger runner. With C8's cache a local full build of an unchanged tree
   takes seconds, so CI is for catching unbuilt merges like the one C9 found, not for speed.
-- **G2.10 Papers for the cells from CL's own definitions** (code, small; coordinator rule 4 check,
-  2026-12-12). G2.2 found the cells share is at most 64 of 576 because CL axioms cite no papers. But CL
-  term definitions often carry `PMID:` xrefs in `def:` lines of `cl.obo`. Count how many of the 576
-  cells have one, attach them as the paper for that cell's statements, and recompute the cells share.
+- **G2.16 Papers for the 23 cells with all three but no definition paper** (code, small; from G2.14). Neutrophil,
+  B cell, dendritic cell, granulocyte, alveolar macrophage, ...: their lineage and markers carry no paper. Rule 4
+  checked: cl.obo has axiom-level `PMID` xrefs (5,047 PMID mentions in all), but none on these 576 cells' axioms.
+  Next options: CellMarker 2.0 (cell-marker pairs with PMIDs; confirm licence) for markers; for lineage, ask
+  whether a parent's or child's definition paper may stand in. Up to 23 cells on the share.
+- **G2.17 Functions for the other 173 cells** (code). 173 cells (the script's count; the board said 185) with a
+  definition paper and a marker still have no function. G2.5 checked GO-CAM: its `occurs_in` a cell edges give 132
+  functions on 22 cells, but none of the 173 (all broad types that already had one). Next options: inherited
+  functions (Dan's call, Blocked), or a cell-function source keyed by fine CL types (CellMarker 2.0, HPA single cell).
+- **G2.7 note from G2.12:** CL definition papers are now attached to every statement of their cell
+  (`BioLean.Lib.Immune.Cells`, ECO:0000304). Add them to G2.7's sample: does the paper support the
+  definition, and the attached statement (an inferred is_a or a marker may not be in the paper)?
 - **G2.11 One Lean constant per cell** (code, small). `BioLean.Immune.CL` (G2.2) and
   `BioLean.Immune.GO` (G2.3) each define their own constants for the same CL cells (CL_0000084 and
-  others). Make the GO import reuse the CL entities so one cell is one constant.
+  others). Make the GO import reuse the CL entities so one cell is one constant. G2.14 added the GO terms of
+  the cells' GO functions to `CellEntities.lean` (460 more), so GO terms are now duplicated across the two too.
 
-- **C1 Scale test** (code). 10,000 and 100,000 made-up statements: time the build against a
-  compiled checker; recommend one.
 - **C2 One database record must not establish a claim** (code). Lower the curated weight or need
   two papers; list every pinned result that moves.
 - **G1.12 Choose claims for a row with the judge in the loop** (code; after G1.2). The keyword
@@ -102,32 +120,34 @@ Days 1 to 3:
 - **G2.4 Evidence by species** (code; G2.1 merged). Human against other species in the immune
   annotations and Reactome reactions.
 
-- **G3.4 Signs for Parkinson's 68 links** (bulk, deep; G3.3 merged, ready; G3.11 first). Two models; report agreement.
+- **G3.4 Signs for Parkinson's 68 links** (bulk, deep; G3.3 merged, ready). Two models; report agreement.
+  G3.11 (PR 34) settled no link from DisMech's own quotes, so the full search stays.
 - **C3 Null results** (deep). 30 sourced cases and a prototype beside the core: "raises", "lowers"
   and "no effect" as three rivals.
 - **C5 One coverage report** (code; after G1.2, G2.1, G3.2). `scripts/coverage/report.py` fills
   the "now" column above.
 
 Days 6 to 10:
-- **G2.5 GO-CAM importer** (code; C4 merged, ready).
-- **G2.8 Reactome importer** (code; G2.6 merged; after C1). Route chosen by G2.6: Reactome's BioPAX file plus
-  `ReactionPMIDS.txt`, both pinned under `download.reactome.org/98/`; not the GO-CAM export (no paper ids).
-  First step: rebuild `data/immunology/reactome_probe_sample.tsv` from BioPAX and compare with the probe (which
-  read the content service). Then all 1,917, shaped like `BioLean/Examples/ReactomeProbe.lean`; record what is
-  lost per reaction; fetch the three flags BioPAX drops (candidate set, "required", inferred from another
-  species) from the content service, 20 ids a request. Follow "inferred from" to take the mouse reaction's
-  papers as cross-species evidence. Link each reaction to its GO function and pathway. `docs/g2-reactome-probe.md`.
+- **G2.8b Polymer units from the content service** (code, small; G2.8 merged). BioPAX writes Reactome polymers
+  (K63 polyubiquitin, "BCL10 oligomer") as bare entities; 136 reactions lose the repeated unit (33 have no other
+  loss). Fetch each polymer's `repeatedUnit` from the content service and state `has_part` the unit.
+- **G2.8c Ids for the 387 reactions with an entity without id** (code, small; G2.8 merged). Many are drugs with Guide
+  to Pharmacology ids and RNAs with RNAcentral or EMBL ids that the probe's grounded list leaves out; decide which
+  outside ids count, then recount the in-full share (26.3 percent now).
 - **G2.7 Does the cited paper say it?** (bulk, deep; after G2.3, G2.6). 100 rows per source, two
   checkers; a source below 80 percent does not count as evidence.
 
-- **G3.11 Quotes from DisMech's own evidence first** (code; G3.3 and G3.5 merged, ready). Rule 4 check by the
-  coordinator, 2026-12-12: DisMech evidence entries already carry a PMID, a quoted snippet and
-  support or refute. Before G3.4 and G3.7 search for quotes, pull DisMech's snippets for the
-  Parkinson's links and run them through the G3.5 checker; report how many links that settles.
 - **G3.6 Cheap-model check for the evidence search** (bulk; after G3.5). 20 Parkinson's links with
   known marks; agreement and cost per sound quote. Record the result here.
-- **G3.7 Parkinson's: the other 56 links** (bulk; after G3.4, G3.6). Three batches: a, b, c.
-- **G3.8 Parkinson's genes and treatments joined to the model** (deep, bulk; after G3.2).
+- **G3.7 Parkinson's: the other 56 links** (bulk; after G3.4, G3.6). Three batches: a, b, c. Start each link's
+  reading from the papers DisMech cites (`data/evidence/parkinsons/dismech/quotes.tsv`: 57 of 61 snippets are in
+  their paper, but only 3 say the link): extract a stricter quote from those papers before searching Europe PMC.
+  One link (reactive astrogliosis raises oxidative stress) already has 1 sound paper.
+- **G3.12 Drug-to-target links from ChEMBL for every disease** (code; after G3.8; coordinator rule 4 check,
+  2026-12-12 07:xx UTC). The treatments checklist needs each drug joined to a step it acts on. ChEMBL's
+  `drug_mechanism` table gives drug, target and action type, with `mechanism_refs` (PubMed, FDA label) as
+  citations, for all approved drugs. If G3.8 joined Parkinson's drugs by hand, import this once for all 110
+  diseases and link each target gene to its model step via GO or Reactome; count how many treatment rows it closes.
 - **G1.5 Hard-topic probe** (deep; after G1.2). 40 rows from genetics, populations, ecosystems.
 - **G1.6 OCR A as the untuned check** (bulk; after G1.4).
 - **C6 More ontologies on existing kinds; local-term table and lint** (code; G3.3 merged, ready). Start
@@ -167,11 +187,9 @@ first; the larger task then scales it up.
   references and cell context where supplied. [Source survey](docs/research/sources-2026-12.md)
 - **I4. Reactome.** Compile cited inputs and outputs of one human respiration pathway and map them
   to A-level outcomes. [Source survey](docs/research/sources-2026-12.md)
-- **I5. GO-CAM.** Compile asserted RO edges in the human T cell receptor signalling model. Keep
-  edge-level ECO and references. [Source survey](docs/research/sources-2026-12.md)
 
 Any time:
-- **G2.11 Signals between cells, if wanted** (code, small). G2.1 found no source that says which
+- **G2.15 Signals between cells, if wanted** (code, small). G2.1 found no source that says which
   cell signals to which, only molecule pairs. Option: about 300 CellPhoneDB v5 cytokine and chemokine
   pairs with PMIDs, checked against `data/immunology/genes.tsv`. First confirm CellPhoneDB's data
   licence (its data repository states none). Not part of the G2 measure.
@@ -180,6 +198,12 @@ Any time:
   `docs/programs/12-disease-pathophysiology.md` section 7.
 
 ## Blocked on Dan
+
+- **Do functions inherited down is_a count for the cells share (from G2.14)?** In CL's reading ("every cell of the
+  type is capable of"), `capable_of` passes down is_a, and all 173 cells that have a definition paper and a marker
+  but no function have an ancestor with one: the share would go from 64 to up to 237 of 576. Recommendation: no
+  for the headline, report it beside. The cell's own paper does not back the inherited statement, and the
+  function would come from the lineage already counted.
 
 - **A protein form in the core (from G2.6)?** A function beside `Entity.refine` that builds a protein from a
   UniProt accession, an optional residue range and a list of modified residues (PSI-MOD id, optional position),
@@ -249,6 +273,38 @@ Any time:
   265 claims on those sentences are true to text; every unit at 27 or more of 30, none stopped. Checks $4.05,
   total $5.44. Left out: 8.3, 8.7, 8.8, 23 organism-profile pages of unit 19. Not done: 7.6, 15.11, 20.5.
   `docs/g1-cc-by-textbooks.md`, "G1.10b".
+- 2026-12-12 pull request 36 (G2.5 with pilot I5, Opus 5.5): GO-CAM importer. **11,023 statements from 1,165 human
+  models, each citing a paper** (3,178 papers, 3 modules, 38 s build). Pilot (T cell receptor signalling): 63 edges,
+  52 compiled, 40 statements. 8,382 of 33,542 edges dropped for no paper; all 280 human Reactome-derived models cite
+  none (10 of 1,708 curated ones too). G2.17: 132 cell functions on 22 cells, none new to the share (stays 64 of 576).
+
+- 2026-12-12 pull request 35 (G2.8, Opus 5.5): all 1,917 Reactome immune reactions in Lean from BioPAX, 55,539
+  statements in 12 modules. **Reactions share 1,894 of 1,917 (98.8 percent)**; 93.3 with own human papers only, 26.3
+  stated in full. BioPAX drops polymer units (136 reactions). `docs/g2-reactome-import.md`.
+- 2026-12-12 pull request 34 (G3.11, Opus 5.5): DisMech's own quotes through the G3.5 checker
+  (`scripts/evidence/dismech_quotes.py`, Haiku 5.5, $0.06). Parkinson's: 61 quotes on 46 of 69 links, 2 or
+  more supporting papers offered on 7. **57 of 61 in their paper word for word, 3 sound; 0 links reach the
+  2-paper bar**, 3 one paper short (2 already at the bar from program 12). G3.4 and G3.7's search is not
+  reduced (1 paper saved); steps share stays at 6 of 38. Rule 4 answer: DisMech gives candidate papers, not
+  quotes that pass.
+- 2026-12-12 pull request 33 (G2.14, Opus 5.5): functions for the cells. **Cells share 52 to 64 of 576 (11.1
+  percent).** Every human GAF line whose extension says the term `occurs_in` a G2 cell, with a PMID, gives `cell
+  capable_of term` (739 statements on 48 cells, 283 papers; +8 cells); CL's `participates_in` axioms (23; +4).
+  Now limited by 185 cells with a paper and a marker but no function, and 23 with all three but no paper (G2.16).
+
+- 2026-12-12 pull request 32 (G2.9c, Opus 5.5): the 65 unmatched inborn errors. **Share 314 to 344 of 559 (61.5
+  percent).** 49 of the 65 now have a disease: 22 through Orphanet (rule 4: gene links, OMIM mappings, inheritance,
+  immunology classification; no IUIS codes in Orphadata; MONDO not needed), 27 by Haiku picking from the gene's
+  OMIM and Orphanet records. **Rule 5 sample:** Haiku agreed with Opus 5.5's blind reference on 18 of 20 ($0.02;
+  wrong on CHUK); the reference stands where they differ. 16 stay unmatched, mostly with no record of their IUIS
+  disease. 294 rows carry Orphanet ids for G2.9d; HPO's Orphanet annotations cite no paper.
+- 2026-12-12 pull request 31 (C1, GPT-6.2 Sol): use 5,000-statement modules for G2.8. The 20,000-statement
+  build took 61.35 s at 3.61 GiB, versus 57.53 s at 4.80 GiB for one module. `docs/c1-scale-test.md`.
+- 2026-12-12 pull request 29 (G2.12, was the first G2.10; Opus 5.5): papers for the cells from CL's own
+  definitions. 358 of 576 cells have a `def:` line citing a PMID (329 papers); each is now an evidence item on
+  every statement of its cell. **Cells share 52 of 576 (9.0 percent)**, checked by the kernel
+  (`with_all_paper`); functions are the limit (87 of the 358). `data/immunology/README.md`.
+
 - 2026-12-12 pull request 28 (G1.10, Opus 5.5): Kimball extractor (`scripts/textbook/extract_kimball.py`,
   `kimball_claims.py`); `data/textbook/kimball/pages.tsv` has URL, licence and attribution for 158 pages of
   the nine target units (136,000 words, all CC BY 3.0). Unit numbers on the board were right; PCR and
@@ -266,6 +322,10 @@ Any time:
   A fresh worktree's full build: 4.5 seconds, nothing compiled (before: every worktree compiled its own
   copy, 30 to 60 minutes under the lock); a one-line leaf change 3.8 seconds. A core-file change still
   costs: `Evidence.lean` recompiled 72 modules in 63 minutes. One `lean` peaked at 20.8 GB, so one lock slot.
+- 2026-12-12 pull request 30 (G2.9b, Opus 5.5): steps for the inborn errors without one. **Share 314 of 559
+  (56.2 percent)**, up from 176. A gene with no experimental immune GO annotation takes its other experimental GO
+  process annotations (221 rows gain a step; 215 proteins, 1,140 statements). Weaker meaning for those rows ("a process
+  the gene acts in"); `iei_stated.tsv` `step_source` marks them. 76 rows still have no step; symptoms now cap (G2.9d).
 - 2026-12-12 pull request 27 (G2.9, Opus 5.5): inborn errors of immunity as Lean rows
   (`BioLean/Lib/Immune/IEI*.lean`, `scripts/immunology/import_iei.py`). **Share 176 of 559 (31.5 percent)**: a
   broken step (G2.3's GO statements, reused) and an immune symptom (HPO phenotype.hpoa, PMID), each with a paper.
@@ -297,7 +357,7 @@ Any time:
 - 2026-12-12 pull request 21 (G2.2, Opus 5.5): Cell Ontology immune cells in Lean
   (`BioLean/Lib/Immune/Cells.lean`, `data/immunology/cells_stated.tsv`). From CL axioms: lineage for 576 of
   576 cells, a marker for 349, a function for 113, all three for 64. CL axioms cite no papers, so the cells
-  share with a paper is not measured: at most 64 (11.1 percent). See G2.10.
+  share with a paper is not measured: at most 64 (11.1 percent). See G2.12 (PR 29).
 - 2026-12-12 pull request 20 (G2.3, Opus 5.5): human experimental GO immune annotations in Lean. Processes
   258 of 662 (39.0 percent) stated; genes 1,364 of 1,364 (true by construction). 89.5 percent of the 2,856
   statements rest on one paper (C2 moves these).

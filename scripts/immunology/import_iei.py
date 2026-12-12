@@ -19,13 +19,36 @@ Sources (rule 4: imported, not hand-written):
                            inheritance annotations)
               ambiguous    several, and neither picks one: no disease, so no symptoms
               none         no OMIM disease for the gene (or no single gene)
+            A row left ambiguous, conflict or none is then matched through Orphanet (task G2.9c; Orphadata release
+            of 2026-06-23, CC BY 4.0; its URLs are not versioned, so the sha256 pins fail once Orphanet replaces the
+            files). Candidates are the Orphanet disorders the gene has a disease-causing germline mutation in
+            (product 6) that are immune: in Orphanet's classification of rare immunological diseases (product 3,
+            id 195), or with an immune phenotype in HPO's Orphanet annotations. Orphanet's inheritance (product 9)
+            must not contradict IUIS's. Of several, one sharing the most words with the IUIS name is kept, else the
+            one in the immune classification, else all if they map to the same OMIM diseases. Orphanet has no IUIS
+            codes, so a pick is dropped when another IUIS row of the same gene gets the same (a GOF and a LOF row, say)
+            or shares more words with its name.
+              orphanet     the Orphanet disorder's OMIM mappings (exact, narrower or broader; product 1) that are
+                           OMIM diseases of the gene whose inheritance does not contradict IUIS's, else (none such)
+                           the Orphanet disorder itself
+              model        (the fallback) a row still ambiguous or in conflict: a cheap model picked the disease
+                           from the gene's OMIM diseases and Orphanet disorders, or none (iei_model_picks.tsv, by
+                           scripts/immunology/pick_iei.py); in its 20-row check sample the reference picks
+                           (iei_pick_reference.tsv) stand where they differ
+            The `orphanet` column of iei_stated.tsv records the Orphanet disorders of every row (for a row matched
+            to OMIM, the gene's disorders that map exactly or narrower to its OMIM diseases), for symptoms (G2.9d).
   symptom   HPO annotations (phenotype.hpoa) of that disease: phenotype terms under Abnormality of the immune system
             (HP:0002715), manual evidence (PCS, TAS) with a PMID reference, NOT annotations left out. Stated as
             `disease has phenotype (RO:0002200) term`, one evidence item per paper, kind and ECO id from the C4 table
             (PCS is ECO:0006017, TAS ECO:0000304, as HPO maps them). PMID years pinned in iei_pmid_years.tsv.
   step      the gene's human experimental GO immune annotations, already in Lean from task G2.3: each row reuses the
             statements of `BioLean.Immune.GO.gene_UniProtKB_...` for the gene's protein(s) (HGNC UniProt ids).
-            Nothing is redefined. A gene with no experimental immune GO annotation has no step.
+            Nothing is redefined. A gene with no experimental immune GO annotation takes its other experimental GO
+            process annotations instead (task G2.9b), read from the same GAF with G2.3's filter except the immune
+            branch, and stated the same way (`import_go.contexts`, `import_go.statement_line`) as
+            `BioLean.Immune.GO.other_UniProtKB_...` in IEISteps*.lean. Their terms and any evidence maker or statement
+            maker G2.3 did not need go in IEIStepTerms.lean, in the GO namespace, so each term is one constant.
+            Lines whose reference is not one PMID (GO_REF only) are left out. A gene with neither has no step.
   cause     `gene is causal germline mutation in (RO:0004013) disease`, cited to the IUIS paper, its note naming
             the match above.
 
@@ -34,7 +57,8 @@ A row is stated with a paper when it has a step and a symptom, each with a PMID;
 Usage: uv run python scripts/immunology/import_iei.py [--check]
   --check   regenerate in memory and fail if the committed files differ; offline, it stops if a download is not cached.
 """
-import argparse, collections, csv, io, json, pathlib, re, sys
+import argparse, collections, csv, gzip, io, pathlib, re, sys, types
+import xml.etree.ElementTree as ET
 
 ROOT = pathlib.Path(__file__).parents[2]
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
@@ -45,24 +69,42 @@ from biolean.evidence import lookup  # noqa: E402
 
 DATA = ROOT / 'data' / 'immunology'
 YEARS = DATA / 'iei_pmid_years.tsv'
+PICKS = DATA / 'iei_model_picks.tsv'  # G2.9c fallback, written by pick_iei.py
+PICK_REFERENCE = DATA / 'iei_pick_reference.tsv'  # its rule 5 check sample
 OUT_TSV = DATA / 'iei_stated.tsv'
 OUT_LEAN = ROOT / 'BioLean' / 'Lib' / 'Immune'
 PARTS = 2  # symptom modules
+STEP_PART = 800  # statements per step module, about the size of one GO statement module
 HPO_RELEASE = 'v2026-12-09'  # the release data/diseases/ uses
 HPO_BASE = f'https://github.com/obophenotype/human-phenotype-ontology/releases/download/{HPO_RELEASE}/'
+ORPHA_BASE = 'https://www.orphadata.com/data/xml/'
 PINS = {
     'hpoa': (HPO_BASE + 'phenotype.hpoa', 'ea804e729c3560e095bfe88b475911006c4abc9150bd64eedb7a0cb0d84e9f74'),
     'g2d': (HPO_BASE + 'genes_to_disease.txt', '21aab8cb142944b7e1df61c08d4351c7ca5cdd9445f970a8a6c267a33100c12f'),
     'hp': (HPO_BASE + 'hp-base.obo', '30cd8b254d3bd7a957b13de732de96f15c0b9278470e7bf330b60b456f98b2ea'),
+    # Orphadata, release of 2026-06-23 (JDBOR date in each file); products 1 (OMIM mappings), 6 (genes),
+    # 9 (inheritance) and 3 (classification 195, rare immunological diseases)
+    'orpha_xref': (ORPHA_BASE + 'en_product1.xml', 'df8d562a0c6011af36a74eb4000ce81ca7d723e8031010819fb71727c0962bbb'),
+    'orpha_genes': (ORPHA_BASE + 'en_product6.xml', 'f1c039f78683beea7ca5b34d1c01c4ec98f80e8ca488eee69770074db1020e39'),
+    'orpha_inherit': (ORPHA_BASE + 'en_product9_ages.xml',
+                      '38fef7e9e398addb147e57df7bb523e5ef072e03c0208ae81b37a2fd200af1ab'),
+    'orpha_immune': (ORPHA_BASE + 'en_product3_195.xml', 'c3d1a40af2ddd9943f19e7c5dc00389c8f1eb3932805f8729e2f05210ed23c24'),
     'hgnc': ('https://storage.googleapis.com/public-download-files/hgnc/archive/archive/monthly/tsv/'
              'hgnc_complete_set_2026-12-01.tsv', '93072525b78fe9af096a1ce20faf94aaa2f82344ee45bf690bd7111cf8937d6f'),
+    # the G2.3 sources (data/immunology/manifest.json; UBERON as import_go.py pins it), for the other GO steps
+    'go': (bl.URL['go'], 'b08d45b268b8c24ccb2513dbbbc7d4df9f6521c099b413f79eb31e06e0fa3bcc'),
+    'gaf': (bl.URL['gaf'], 'a0afba19dfb1f8fa996bc1bdcd61fd0c9bd4cf0d2bf2509d09ac86993c0e70a2'),
+    'cl': (bl.URL['cl'], '983f2beffbca7c4a9e8b0f385752010aeec8f020dd6447656d7bd216de211aef'),
+    'uberon': (import_go.UBERON_URL, import_go.UBERON_SHA256),
 }
 IUIS_PMID, IUIS_YEAR, IUIS_ECO = 41608114, 2025, 'ECO:0000304'  # Poli et al. 2025, J Hum Immun
 IMMUNE_ROOT = 'HP:0002715'  # Abnormality of the immune system
 HPO_ECO = {'PCS': 'ECO:0006017', 'TAS': 'ECO:0000304'}  # HPO's evidence codes, as HPO maps them to ECO
 HPO_INHERITANCE = {'HP:0000006': 'AD', 'HP:0000007': 'AR', 'HP:0001419': 'XL', 'HP:0001423': 'XL',
                    'HP:0001417': 'XL'}
-MATCHES = ('omim', 'gene', 'name', 'immune', 'inheritance', 'ambiguous', 'conflict', 'none')
+MATCHES = ('omim', 'gene', 'name', 'immune', 'inheritance', 'orphanet', 'model', 'ambiguous', 'conflict', 'none')
+ORPHA_INHERITANCE = {'Autosomal dominant': 'AD', 'Autosomal recessive': 'AR', 'X-linked recessive': 'XL',
+                     'X-linked dominant': 'XL'}
 # words that do not tell one disease of a gene from another
 STOP = {'deficiency', 'syndrome', 'type', 'with', 'due', 'and', 'the', 'defect', 'disease', 'immunodeficiency',
         'mutation', 'autosomal', 'dominant', 'recessive', 'without', 'susceptibility'}
@@ -85,11 +127,15 @@ def immune_terms(hp_path):
 
 
 def read_hpo(hpoa_path, immune):
-    """Disease names, inheritances, and immune symptoms {disease: {term: {(pmid, code)}}} from phenotype.hpoa."""
+    """Disease names, inheritances, and immune symptoms {disease: {term: {(pmid, code)}}} from phenotype.hpoa; the
+    OMIM and the Orphanet diseases with an immune phenotype by any evidence."""
     names, inherit, symptoms, immune_any = {}, collections.defaultdict(set), collections.defaultdict(dict), set()
+    orpha_immune = set()
     skipped = collections.defaultdict(collections.Counter)  # per disease: immune annotations left out, by reason
     for r in tsv(hpoa_path):
         d = r['database_id']
+        if d.startswith('ORPHA:') and r['aspect'] == 'P' and r['hpo_id'] in immune and r['qualifier'] != 'NOT':
+            orpha_immune.add(d)
         if not d.startswith('OMIM:'): continue
         names[d] = r['disease_name']
         if r['aspect'] == 'I' and r['hpo_id'] in HPO_INHERITANCE: inherit[d].add(HPO_INHERITANCE[r['hpo_id']])
@@ -102,7 +148,48 @@ def read_hpo(hpoa_path, immune):
         elif not pmids: skipped[d][f'reference {r["reference"].split(":")[0]}'] += 1
         else:
             for pmid in pmids: symptoms[d].setdefault(r['hpo_id'], set()).add((pmid, r['evidence']))
-    return names, inherit, symptoms, skipped, immune_any
+    return names, inherit, symptoms, skipped, immune_any, orpha_immune
+
+
+def read_orphanet(paths, hpo_immune):
+    """Orphadata: {symbol: [ORPHA ids the gene has a disease-causing germline mutation in]}, names, OMIM mappings
+    {ORPHA: {OMIM: relation}}, inheritances, the immune disorders (classification 195 or an immune HPO phenotype),
+    and those in classification 195."""
+    root = lambda k: ET.parse(paths[k]).getroot()
+    genes = collections.defaultdict(list)
+    for d in root('orpha_genes').iter('Disorder'):
+        for a in d.iter('DisorderGeneAssociation'):
+            if a.findtext('DisorderGeneAssociationType/Name').startswith('Disease-causing germline mutation'):
+                genes[a.findtext('Gene/Symbol')].append(f'ORPHA:{d.findtext("OrphaCode")}')
+    names, omim = {}, collections.defaultdict(dict)
+    for d in root('orpha_xref').iter('Disorder'):
+        if d.findtext('OrphaCode') is None: continue
+        o = f'ORPHA:{d.findtext("OrphaCode")}'
+        names[o] = d.findtext('Name')
+        for x in d.iterfind('ExternalReferenceList/ExternalReference'):
+            if x.findtext('Source') == 'OMIM':  # relation E, NTBT or BTNT (the first word of its name)
+                omim[o][f'OMIM:{x.findtext("Reference")}'] = x.findtext('DisorderMappingRelation/Name').split()[0]
+    inherit = {f'ORPHA:{d.findtext("OrphaCode")}': {ORPHA_INHERITANCE[n] for t in d.iter('TypeOfInheritance')
+                                                   if (n := t.findtext('Name')) in ORPHA_INHERITANCE}
+               for d in root('orpha_inherit').iter('Disorder')}
+    classified = {f'ORPHA:{d.findtext("OrphaCode")}' for d in root('orpha_immune').iter('Disorder')}
+    return dict(genes=genes, names=names, omim=omim, inherit=inherit, immune=classified | hpo_immune,
+                classified=classified)
+
+
+def orphanet_match(row, symbol, orpha):
+    """The Orphanet disorders a row is matched to (see the module docstring), before the same-gene check."""
+    modes = set(re.findall(r'XL|AD|AR', row['inheritance']))
+    fits = sorted({o for o in orpha['genes'].get(symbol, ()) if o in orpha['immune']
+                   and (not modes or not orpha['inherit'].get(o) or orpha['inherit'][o] & modes)})
+    if len(fits) <= 1: return fits
+    score = {o: len(words(orpha['names'][o]) & words(row['disease'])) for o in fits}
+    best = max(score.values())
+    if best and sum(n == best for n in score.values()) == 1: return [o for o in fits if score[o] == best]
+    classified = [o for o in fits if o in orpha['classified']]
+    if len(classified) == 1: return classified
+    maps = {frozenset(orpha['omim'][o]) for o in fits}
+    return fits if len(maps) == 1 and next(iter(maps)) else []
 
 
 def hgnc_symbols(path):
@@ -121,7 +208,36 @@ def hgnc_symbols(path):
     return resolve
 
 
+def other_steps(gaf_path, go_terms, alt, wanted):
+    """The experimental GO process annotations of the proteins `wanted`, any branch: {(gene, qualifier, GO id,
+    context): {(pmid, code)}}, their GAF symbols, extension parts dropped, and lines left out (reference not one PMID).
+    G2.3's filter (import_go.read) without the immune branch."""
+    stmts, symbols, dropped, no_pmid = collections.defaultdict(set), {}, collections.Counter(), 0
+    with gzip.open(gaf_path, 'rt', encoding='utf-8') as f:
+        for line in f:
+            if line.startswith('!'): continue
+            c = line.rstrip('\n').split('\t')
+            gene, qual, go, ref, code = f'{c[0]}:{c[1]}', c[3], alt.get(c[4], c[4]), c[5], c[6]
+            if gene not in wanted or c[8] != 'P' or code not in bl.EXPERIMENTAL or 'NOT' in qual.split('|'): continue
+            if (c[0], c[11]) != ('UniProtKB', 'protein') or c[12].split('|')[0] != 'taxon:9606': continue
+            if go_terms.get(go, {}).get('namespace') != 'biological_process': sys.exit(f'{go}: not a live GO process')
+            if qual not in import_go.QUALS: sys.exit(f'unknown GAF qualifier {qual!r}')
+            pmids = [r for r in ref.split('|') if r.startswith('PMID:')]
+            if len(pmids) != 1:
+                no_pmid += 1
+                continue
+            symbols.setdefault(gene, c[2])
+            for ctx in import_go.contexts(c[15] if len(c) > 15 else '', go_terms, dropped):
+                stmts[(gene, qual, go, ctx)].add((int(pmids[0][5:]), code))
+    return stmts, symbols, dropped, no_pmid
+
+
 def words(name): return set(re.findall(r'[a-z0-9]+', name.lower())) - STOP
+
+
+def fitting(cands, modes, inherit):
+    """The OMIM diseases whose inheritance does not contradict the IUIS row's."""
+    return [d for d in cands if not inherit[d] or not modes or inherit[d] & modes]
 
 
 def match(row, symbol, gene_diseases, disease_genes, names, inherit, immune_any):
@@ -133,7 +249,7 @@ def match(row, symbol, gene_diseases, disease_genes, names, inherit, immune_any)
     if direct: return 'omim', direct
     if not cands: return 'none', []
     modes = set(re.findall(r'XL|AD|AR', row['inheritance']))
-    fits = [d for d in cands if not inherit[d] or not modes or inherit[d] & modes]  # inheritance does not contradict
+    fits = fitting(cands, modes, inherit)
     if len(cands) == 1: return ('gene', fits) if fits else ('conflict', [])
     # several: the one sharing most words with the IUIS name, else the one HPO gives an immune phenotype
     score = {d: len(words(names[d]) & words(row['disease'])) for d in fits}
@@ -170,7 +286,7 @@ Evidence makers for the IUIS paper and for HPO's PCS and TAS codes (kind and ECO
     out.write(f'/-- The IUIS 2024 classification (Poli et al. 2025), {e.eco_label} ({e.eco_id}); `how` says how the row\n'
               'was matched to its OMIM disease. -/\n'
               f'def iuis (how : String) : Evidence :=\n  {{ pmid := {IUIS_PMID}, year := {IUIS_YEAR}, kind := {e.lean_kind}, '
-              f'eco := some {lean_str(e.eco_id)},\n    note := s!"IUIS 2024 table; OMIM disease matched by {{how}}" }}\n\n')
+              f'eco := some {lean_str(e.eco_id)},\n    note := s!"IUIS 2024 table; disease matched by {{how}}" }}\n\n')
     for code, eco in HPO_ECO.items():
         e = lookup(eco)
         out.write(f'/-- HPO {code}: {e.eco_label} ({e.eco_id}). -/\n'
@@ -225,15 +341,71 @@ def emit_symptoms(i, diseases, symptoms, years_):
     return out.getvalue()
 
 
-def emit_index(nparts, rows, counts):
+STEP_HEADER = '''/-! # Inborn errors of immunity: {what}
+
+Generated by `scripts/immunology/import_iei.py` from GO release {release} (`HUMAN-uniprot.gaf.gz`). Do not edit.
+
+{doc} -/
+'''
+
+
+def emit_step_terms(codes, helpers, ents):
+    """What the other GO steps need that G2.3's GO modules do not define, in the GO namespace."""
+    out = io.StringIO()
+    out.write('import BioLean.Lib.Immune.GOEntities\nimport BioLean.Lib.Immune.GOHelpers\n\n')
+    out.write(STEP_HEADER.format(what='GO terms for the other steps', release=bl.GO_RELEASE, doc=(
+        f'The {len(ents)} proteins, GO processes and context terms of the other steps (task G2.9b) that the G2.3 '
+        'immune import does not define, and the evidence and statement makers it did not need, all in '
+        '`BioLean.Immune.GO`, so each term is one constant. Labels as in `GOEntities.lean`.')))
+    out.write('\nnamespace BioLean.Immune.GO\nopen BioLean\n\n')
+    for code in sorted(codes):
+        e = lookup(code)
+        out.write(f'/-- GO {code}: {e.eco_label} ({e.eco_id}). -/\n'
+                  f'def {code} (pmid year : Nat) : Evidence :=\n'
+                  f'  {{ pmid, year, kind := {e.lean_kind}, eco := some {lean_str(e.eco_id)}, '
+                  f'note := s!"GO {code}, {{release}}" }}\n\n')
+    for qual in sorted(helpers):
+        rel, stem, _ = import_go.QUALS[qual]
+        out.write(f'def {stem}P (a : E .protein) (b : E .process) := stmt (.rel {rel} a b)\n')
+    out.write('\n')
+    for c in sorted(ents):
+        k, label = ents[c]
+        out.write(f'def {lean_name(c)} : Entity .{k} := ⟨{lean_str(c)}, {lean_str(label)}⟩\n')
+    out.write('\nend BioLean.Immune.GO\n')
+    return out.getvalue()
+
+
+def emit_steps(i, gene_ids, by_gene, symbols, years_):
+    out = io.StringIO()
+    out.write('import BioLean.Lib.Immune.IEIStepTerms\n\n')
+    n = sum(len(by_gene[g]) for g in gene_ids)
+    out.write(STEP_HEADER.format(what=f'other steps, part {i}', release=bl.GO_RELEASE, doc=(
+        f'{len(gene_ids)} proteins of inborn-error genes with no experimental immune GO annotation, and their {n} '
+        'experimental GO process statements (task G2.9b), stated as G2.3 states the immune ones.')))
+    out.write('\nnamespace BioLean.Immune.GO\nopen BioLean\n\n')
+    genes = {g: (symbols[g], 'protein') for g in gene_ids}
+    for g in gene_ids:
+        out.write(f'/-- {symbols[g]}: other experimental GO processes -/\n'
+                  f'def other_{lean_name(g)} : Gene := ⟨{lean_str(g)}, [\n  ')
+        out.write(',\n  '.join(import_go.statement_line(k, by_gene[g][k], genes, years_) for k in sorted(by_gene[g])))
+        out.write(']⟩\n\n')
+    out.write('end BioLean.Immune.GO\n')
+    return out.getvalue()
+
+
+def emit_index(nparts, nsteps, rows, counts):
     out = io.StringIO()
     out.write('import BioLean.Lib.Immune.GOAnnotations\n'
+              + ''.join(f'import BioLean.Lib.Immune.IEISteps{i}\n' for i in range(1, nsteps + 1))
               + ''.join(f'import BioLean.Lib.Immune.IEISymptoms{i}\n' for i in range(1, nparts + 1)) + '\n')
     out.write(header('rows', f'''The {counts["rows"]} inborn errors of the G2 list, one `Row` each, in the order of `data/immunology/iei.tsv`.
-Steps reuse the GO statements of task G2.3 by name; symptoms are the HPO statements of the matched OMIM disease.
+Steps reuse the GO immune statements of task G2.3 by name (`GO.gene_...`); a gene with none takes its other
+experimental GO process statements (`GO.other_...`, task G2.9b). Symptoms are the HPO statements of the matched OMIM
+disease.
 
 G2 inborn-errors share: {counts["stated"]} of {counts["rows"]} rows have a broken step and an immune symptom, each with a paper.
-Beside it: {counts["steps"]} rows with a step, {counts["symptoms"]} with a symptom.'''))
+Beside it: {counts["steps"]} rows with a step ({counts["steps immune"]} from immune GO processes, {counts["steps other"]} from the gene's other
+GO processes), {counts["symptoms"]} with a symptom.'''))
     out.write('\nnamespace BioLean.Immune.IEI\nopen BioLean\n\n')
     for name, r in rows:
         out.write(f'/-- {r["id"]} -/\ndef {name} : Row :=\n  {{ id := {lean_str(r["id"])}, gene := '
@@ -241,7 +413,7 @@ Beside it: {counts["steps"]} rows with a step, {counts["symptoms"]} with a sympt
                   + ', diseases := [' + ', '.join(map(lean_name, r['diseases'])) + '],\n'
                   + '    cause := [' + ', '.join(f'causes {lean_name(r["ncbi"])} {lean_name(d)} [iuis "{r["match"]}"]'
                                              for d in r['diseases'] if r['ncbi']) + '],\n'
-                  + '    steps := ' + (' ++ '.join(f'GO.gene_{lean_name(u)}.statements' for u in r['uniprot']) or '[]')
+                  + '    steps := ' + (' ++ '.join(f'GO.{pre}_{lean_name(u)}.statements' for pre, u in r['steps']) or '[]')
                   + ',\n    symptoms := ' + (' ++ '.join(f'symptoms_{lean_name(d)}' for d in r['diseases']
                                                         if d in r['with_symptoms']) or '[]') + ' }\n\n')
     out.write('/-- Every row, in the order of the G2 list. -/\ndef rows : List Row := [\n  '
@@ -257,10 +429,8 @@ end BioLean.Immune.IEI
     return out.getvalue()
 
 
-def main():
-    ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
-    ap.add_argument('--check', action='store_true')
-    check = ap.parse_args().check
+def sources(check):
+    """Paths of the pinned downloads, fetched once into the cache; with `check`, offline."""
     paths = {}
     for key, (url, sha) in PINS.items():
         bl.URL[key] = url
@@ -268,16 +438,87 @@ def main():
         if check and not path.exists(): sys.exit(f'{url} is not cached; run without --check once')
         paths[key] = bl.fetch(key)
         if bl.sha256(paths[key]) != sha: sys.exit(f'{paths[key]}: sha256 differs from the pin in this script')
+    return paths
 
-    immune, hp_labels = immune_terms(paths['hp'])
-    names, inherit, symptoms, skipped, immune_any = read_hpo(paths['hpoa'], immune)
+
+def disease_rows(paths, picks):
+    """The IUIS rows with gene, match kind, diseases and Orphanet disorders (module docstring), and what was read to
+    match them. `picks` are the model's picks for rows neither OMIM nor Orphanet matches (G2.9c, iei_model_picks.tsv)."""
+    src = types.SimpleNamespace()
+    src.immune, src.hp_labels = immune_terms(paths['hp'])
+    src.names, src.inherit, src.symptoms, src.skipped, immune_any, orpha_immune = read_hpo(paths['hpoa'], src.immune)
+    orpha = src.orpha = read_orphanet(paths, orpha_immune)
     gene_diseases, disease_genes = collections.defaultdict(set), collections.defaultdict(set)
     for r in tsv(paths['g2d']):
         # a germline OMIM disease HPO annotates (the cause stated is a germline mutation)
-        if r['association_type'] == 'MENDELIAN' and 'somatic' not in names.get(r['disease_id'], 'somatic').lower():
+        if r['association_type'] == 'MENDELIAN' and 'somatic' not in src.names.get(r['disease_id'], 'somatic').lower():
             gene_diseases[r['gene_symbol']].add(r['disease_id'])
             disease_genes[r['disease_id']].add(r['gene_symbol'])
+    src.gene_diseases = gene_diseases
     resolve = hgnc_symbols(paths['hgnc'])
+    rows, counts = [], collections.Counter()
+    for i, r in enumerate(tsv(DATA / 'iei.tsv'), 1):
+        symbol, g, ups = (resolve(r['gene']) if r['gene'] else None) or (r['gene'], None, [])
+        counts['symbol renamed'] += bool(r['gene'] and symbol != r['gene'])
+        counts['symbol unresolved'] += bool(r['gene'] and not g)
+        how, diseases = match(r, symbol, gene_diseases, disease_genes, src.names, src.inherit, immune_any)
+        if diseases:  # the gene's Orphanet disorders that map exactly or narrower to the OMIM diseases
+            orphas = sorted({o for o in orpha['genes'].get(symbol, ()) for d in diseases
+                             if orpha['omim'][o].get(d) in ('E', 'NTBT')})
+        else:
+            orphas = orphanet_match(r, symbol, orpha) if r['gene'] else []
+        rows.append((f'row{i:03}', {**r, 'symbol': symbol, 'match': how, 'diseases': diseases, 'ncbi': g,
+                                    'all_uniprot': sorted(ups), 'orphanet': orphas, 'by_orphanet': not diseases}))
+    # Orphanet picks (G2.9c): the OMIM diseases they map to, unless another row of the same gene gets the same pick
+    # or names it better
+    by_gene = collections.defaultdict(list)
+    for _, r in rows: by_gene[r['symbol']].append(r)
+    for _, r in rows:
+        if not (r['by_orphanet'] and r['orphanet']): continue
+        modes = set(re.findall(r'XL|AD|AR', r['inheritance']))
+        r['omim_via'] = sorted({d for o in r['orphanet'] for d in orpha['omim'][o]}
+                               & set(fitting(sorted(gene_diseases.get(r['symbol'], ())), modes, inherit=src.inherit)))
+    picked = lambda x: set(x['orphanet'] + x['diseases'] + x.get('omim_via', []))
+    fit = lambda x, o: len(words(orpha['names'][o]) & words(x['disease']))
+    shared = [r for _, r in rows if r['by_orphanet'] and r['orphanet']
+              and any(picked(x) & picked(r) or any(fit(x, o) > fit(r, o) for o in r['orphanet'])
+                      for x in by_gene[r['symbol']] if x is not r)]
+    for r in shared: r['orphanet'] = []
+    counts['orphanet dropped, same gene'] = len(shared)
+    for _, r in rows:
+        if r['orphanet'] and r['by_orphanet']:  # else an Orphanet disorder with no OMIM disease of the gene
+            r['match'], r['diseases'] = 'orphanet', r['omim_via'] or list(r['orphanet'])
+        elif r['id'] in picks and r['match'] in ('ambiguous', 'conflict'):
+            pick, offered = picks[r['id']], {c for c, _, _ in candidates(r, src)}
+            if not set(pick) <= offered: sys.exit(f'{r["id"]}: model pick {pick} not among its candidates; re-run pick_iei.py')
+            omim = [c for c in pick if c.startswith('OMIM:')]
+            r['orphanet'] = [c for c in pick if c.startswith('ORPHA:')]
+            if pick: r['match'], r['diseases'] = 'model', omim or r['orphanet']
+    return rows, counts, src
+
+
+def candidates(r, src):
+    """What the model picks from for a row: the gene's OMIM diseases and Orphanet disorders (any association with a
+    germline mutation), as (id, name, inheritance)."""
+    orpha = src.orpha
+    omim = [(d, src.names[d], '/'.join(sorted(src.inherit[d]))) for d in sorted(src.gene_diseases.get(r['symbol'], ()))]
+    return omim + [(o, orpha['names'][o], '/'.join(sorted(orpha['inherit'].get(o, ()))))
+                   for o in sorted(set(orpha['genes'].get(r['symbol'], ())))]
+
+
+def read_picks():
+    """The model's picks (G2.9c), where the rule 5 reference sample differs, the reference's."""
+    read = lambda path: {p['id']: [c for c in p['pick'].split('|') if c] for p in tsv(path)} if path.exists() else {}
+    return read(PICKS) | read(PICK_REFERENCE)
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
+    ap.add_argument('--check', action='store_true')
+    check = ap.parse_args().check
+    paths = sources(check)
+    rows, counts, src = disease_rows(paths, read_picks())
+    names, symptoms, skipped, orpha, hp_labels = src.names, src.symptoms, src.skipped, src.orpha, src.hp_labels
     go_genes = {r['id'] for r in tsv(DATA / 'genes.tsv')}  # the gene products G2.3 put in Lean
     go_counts, gene_papers = {}, {}  # per GO gene product in Lean (G2.3): statements, distinct papers
     for p in OUT_LEAN.glob('GOAnnotations[0-9]*.lean'):
@@ -285,23 +526,50 @@ def main():
             go_counts[name] = len(body.split(',\n  '))
             gene_papers[name] = set(re.findall(r'\b[A-Z]{3} (\d+) \d{4}\b', body))
 
-    rows, ents, used, counts = [], {}, set(), collections.Counter()
-    for i, r in enumerate(tsv(DATA / 'iei.tsv'), 1):
-        symbol, g, ups = (resolve(r['gene']) if r['gene'] else None) or (r['gene'], None, [])
-        counts['symbol renamed'] += bool(r['gene'] and symbol != r['gene'])
-        counts['symbol unresolved'] += bool(r['gene'] and not g)
-        how, diseases = match(r, symbol, gene_diseases, disease_genes, names, inherit, immune_any)
-        ids = sorted(u for u in ups if u in go_genes)
+    ents, used = {}, set()
+    for _, r in rows:
+        r['uniprot'] = ids = sorted(u for u in r['all_uniprot'] if u in go_genes)
         if any(lean_name(u) not in go_counts for u in ids): sys.exit(f'{ids}: not in the GO Lean; run import_go.py')
-        if g: ents[g] = ('gene', symbol)
+        g, diseases = r['ncbi'], r['diseases']
+        if g: ents[g] = ('gene', r['symbol'])
         for d in diseases:
-            ents[d] = ('disease', names[d])
-        rows.append((f'row{i:03}', {**r, 'symbol': symbol, 'match': how, 'diseases': diseases, 'ncbi': g, 'uniprot': ids,
-                                    'with_symptoms': {d for d in diseases if symptoms.get(d)}}))
-        used |= {d for d in diseases if symptoms.get(d)}
+            ents[d] = ('disease', names[d] if d.startswith('OMIM:') else orpha['names'][d])
+        r['with_symptoms'] = {d for d in diseases if symptoms.get(d)}
+        used |= r['with_symptoms']
     for d in used:
         for t in symptoms[d]: ents[t] = ('phenotype', hp_labels[t])
-    pmids = sorted({p for d in used for ev in symptoms[d].values() for p, _ in ev})
+
+    # other steps (G2.9b): the proteins of genes with no immune GO annotation, all their experimental GO processes
+    go_terms, go_alt, _, _ = bl.ontology(paths['go'])
+    wanted = {u for _, r in rows if not r['uniprot'] for u in r['all_uniprot']}
+    other, symbols, dropped, no_pmid = other_steps(paths['gaf'], go_terms, go_alt, wanted)
+    ctx_labels = {t['id']: t['name'] for k in ('cl', 'uberon') for t in bl.obo.terms(paths[k]) if t['id'][:3] in ('CL:', 'UBE')}
+    kept = collections.defaultdict(set)  # a cell or anatomy filler missing from the pinned release is dropped, as G2.3 drops parts
+    for (gene, qual, go, ctx), ev in other.items():
+        ctx_ = tuple((s_, f) for s_, f in ctx if s_ == 'component' or f in ctx_labels)
+        dropped['occurs_in filler not in the pinned CL or UBERON'] += len(ctx) - len(ctx_)
+        kept[(gene, qual, go, ctx_)] |= ev
+    other = kept
+    other_by = collections.defaultdict(dict)
+    for k, ev in other.items(): other_by[k[0]][k] = ev
+    for _, r in rows:
+        r['steps'] = ([('gene', u) for u in r['uniprot']] or [('other', u) for u in r['all_uniprot'] if u in other_by])
+    go_lean = lambda f: set(re.findall(r'^def (\S+) ', (OUT_LEAN / f).read_text(), re.M))
+    have_ents, have_helpers = go_lean('GOEntities.lean'), go_lean('GOHelpers.lean')
+    step_ents, codes, helpers = {}, set(), set()
+    for (gene, qual, go, ctx), ev in other.items():
+        step_ents[gene] = ('protein', symbols[gene])
+        step_ents[go] = ('process', go_terms[go]['name'])
+        for slot_, f in ctx:
+            step_ents[f] = (slot_, go_terms[f]['name'] if slot_ == 'component' else ctx_labels[f])
+        codes |= {code for _, code in ev}
+        helpers.add(qual)
+    step_ents = {c: v for c, v in step_ents.items() if lean_name(c) not in have_ents}
+    codes = {c for c in codes if c not in have_helpers}
+    helpers = {q for q in helpers if import_go.QUALS[q][1] + 'P' not in have_helpers}
+    step_pmids = {p for ev in other.values() for p, _ in ev}
+
+    pmids = sorted({p for d in used for ev in symptoms[d].values() for p, _ in ev} | step_pmids)
     years_ = import_go.years(pmids, check, YEARS)
     matched = {d for _, r in rows for d in r['diseases']}
     left_out = sum((skipped[d] for d in matched), collections.Counter())
@@ -309,26 +577,46 @@ def main():
     # per row: steps and symptoms, with distinct papers
     table = io.StringIO()
     w = csv.writer(table, delimiter='\t', lineterminator='\n')
-    w.writerow(['id', 'gene', 'hgnc_symbol', 'match', 'diseases', 'steps', 'step_papers', 'symptoms', 'symptom_papers', 'stated'])
+    w.writerow(['id', 'gene', 'hgnc_symbol', 'match', 'diseases', 'orphanet', 'step_source', 'steps', 'step_papers', 'symptoms',
+                'symptom_papers', 'stated'])
     counts['rows'] = len(rows)
     for _, r in rows:
-        steps = sum(go_counts[lean_name(u)] for u in r['uniprot'])
-        step_papers = len(set().union(*(gene_papers[lean_name(u)] for u in r['uniprot'])))
+        if r['uniprot']:
+            source = 'immune'
+            steps = sum(go_counts[lean_name(u)] for u in r['uniprot'])
+            step_papers = len(set().union(*(gene_papers[lean_name(u)] for u in r['uniprot'])))
+        else:
+            source = 'other' if r['steps'] else ''
+            steps = sum(len(other_by[u]) for _, u in r['steps'])
+            step_papers = len({p for _, u in r['steps'] for ev in other_by[u].values() for p, _ in ev})
+        counts[f'steps {source}'] += bool(step_papers)
         sym = [ev for d in r['with_symptoms'] for ev in symptoms[d].values()]
         sym_papers = len({p for ev in sym for p, _ in ev})
         stated = bool(step_papers and sym_papers)  # as `Row.withPaper` in Lean: a paper behind each
         counts['steps'] += bool(step_papers); counts['symptoms'] += bool(sym_papers); counts['stated'] += stated
         counts[f'match {r["match"]}'] += 1
-        w.writerow([r['id'], r['gene'], r['symbol'] if r['ncbi'] else '', r['match'], '|'.join(r['diseases']), steps, step_papers, len(sym), sym_papers,
-                    'yes' if stated else 'no'])
+        counts['orphanet ids'] += bool(r['orphanet'])
+        counts['orphanet only'] += bool(r['diseases'] and r['diseases'][0].startswith('ORPHA:'))
+        w.writerow([r['id'], r['gene'], r['symbol'] if r['ncbi'] else '', r['match'], '|'.join(r['diseases']),
+                    '|'.join(r['orphanet']), source,
+                    steps, step_papers, len(sym), sym_papers, 'yes' if stated else 'no'])
 
     order = sorted(used)
     size = -(-len(order) // PARTS)
     chunks = [order[i:i + size] for i in range(0, len(order), size)]
-    files = {OUT_TSV: table.getvalue(), YEARS: 'pmid\tyear\n' + ''.join(f'{p}\t{years_[p]}\n' for p in pmids), OUT_LEAN / 'IEIEntities.lean': emit_entities(ents),
-             OUT_LEAN / 'IEI.lean': emit_index(len(chunks), rows, counts)}
+    # step modules of about STEP_PART statements, genes kept whole
+    step_chunks = []
+    for g in sorted(other_by):
+        if not step_chunks or sum(len(other_by[x]) for x in step_chunks[-1]) >= STEP_PART: step_chunks.append([])
+        step_chunks[-1].append(g)
+    files = {OUT_TSV: table.getvalue(), YEARS: 'pmid\tyear\n' + ''.join(f'{p}\t{years_[p]}\n' for p in pmids),
+             OUT_LEAN / 'IEIEntities.lean': emit_entities(ents),
+             OUT_LEAN / 'IEIStepTerms.lean': emit_step_terms(codes, helpers, step_ents),
+             OUT_LEAN / 'IEI.lean': emit_index(len(chunks), len(step_chunks), rows, counts)}
     for i, ds in enumerate(chunks, 1):
         files[OUT_LEAN / f'IEISymptoms{i}.lean'] = emit_symptoms(i, ds, symptoms, years_)
+    for i, gs in enumerate(step_chunks, 1):
+        files[OUT_LEAN / f'IEISteps{i}.lean'] = emit_steps(i, gs, other_by, symbols, years_)
     if check:
         stale = [str(p.relative_to(ROOT)) for p, s in files.items() if not p.exists() or p.read_text() != s]
         if stale: sys.exit(f'stale, re-run the script: {stale}')
@@ -341,7 +629,15 @@ def main():
           f'{len({p for d in used for ev in symptoms[d].values() for p, _ in ev})} papers')
     print(f'IUIS symbols: {counts["symbol renamed"]} renamed by HGNC, {counts["symbol unresolved"]} not found')
     print('disease match:', ', '.join(f'{m} {counts[f"match {m}"]}' for m in MATCHES))
-    print(f'rows with a broken step (GO immune statement, G2.3): {pct(counts["steps"], len(rows))}')
+    print(f'G2.9c: {counts["match orphanet"]} rows matched through Orphanet ({counts["orphanet dropped, same gene"]} '
+          f'Orphanet picks dropped: another row of the gene got the same or names it better), {counts["match model"]} by '
+          f'the model; {counts["orphanet only"]} of these to an Orphanet disorder with no OMIM disease of the gene; '
+          f'rows with an Orphanet id: {counts["orphanet ids"]}')
+    print(f'rows with a broken step: {pct(counts["steps"], len(rows))}; from an immune GO statement (G2.3) '
+          f'{counts["steps immune"]}, from the gene\'s other GO processes (G2.9b) {counts["steps other"]}')
+    print(f'other steps: {len(other_by)} proteins, {len(other)} statements, {len(step_pmids)} papers, '
+          f'{len(step_chunks)} modules; GAF lines left out with no single PMID: {no_pmid}')
+    print('other steps, extension parts dropped (once per alternative):', ', '.join(f'{r} {n}' for r, n in dropped.most_common()))
     print(f'rows with an immune symptom (HPO, PMID): {pct(counts["symptoms"], len(rows))}')
     print(f'G2 inborn-errors share (step and symptom, each with a paper): {pct(counts["stated"], len(rows))}')
     print(f'immune annotations of the {len(matched)} matched diseases left out:',
