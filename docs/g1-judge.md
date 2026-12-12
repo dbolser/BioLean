@@ -1158,3 +1158,38 @@ Within a judge draw the verdict never depended on the set, so no content was los
 3.1.4.1-7 flips between draws, and 3.1.4.1-9 and 3.6.4.2-2 were in part in all 8 fresh draws, though their cached
 verdicts on G1.11e's claims say whole. G1 is steady now, but about 1 to 3 rows of it are a judge's luck (G1.12f).
 
+
+
+## Judge votes (task G1.12f)
+
+**The rule now** (`judge.py`): each row is judged in 3 independent Haiku draws (`--draws`, default 3). A plain row
+takes the median verdict (yes > partly > no): the majority when two draws agree, "partly" when all three differ. A
+row with required facts counts a fact as stated when 2 of the 3 draws state it, and the verdict follows by rule.
+`verdicts.tsv` keeps every draw (`draw_verdicts`, and `draw_facts` for rows with facts); a rerun asks again for a row
+whose input changed or whose number of draws is not `--draws`. The cache key (`biolean/model_calls.py`) gained a draw
+index: draw n > 0 is cached as `<key>-d<n>.json` beside draw 0, so every earlier answer stays draw 0, and `split` puts
+each draw in its own batches, so no subagent sees one call twice.
+
+**Run.** The 269 judgeable AQA rows, pinned rows first; 538 new calls (draws 1 and 2) through C13's subagent route,
+28 Haiku batches plus 2 retries (one call skipped, one key mistyped; `fill` refused that batch whole, its 19 good
+answers were filled). 28 AQA and 79 OCR rows had a saved verdict but no cached draw 0 (judged on another machine or
+before the cache moved); their saved answers, same input hash, were cached as draw 0. OCR A rows keep one draw.
+
+**Result.** G1 197 to 199 of 301 (part 58 to 57, not at all 14 to 13). 5 rows move, all in G1:
+
+| row | before (draw 0) | draws | now |
+|---|---|---|---|
+| 3.2.4-8 | in part | partly, yes, yes | whole |
+| 3.2.4-9 | in part | partly, yes, yes | whole |
+| 3.6.1.2-1 | in part | partly, yes, yes | whole |
+| 3.4.2-2 | whole | yes, partly, partly | in part |
+| 3.5.4-5 | not at all | no, partly, partly | in part |
+
+The 12 pinned rows of 3.1 move not at all: 65 of 73 facts stated before and after. 3.1.4.1-7 (F1) and 3.1.4.1-9
+(F4 to F6) each lost facts in one draw and kept them by the vote; 3.6.4.2-2 is whole 2 of 3. G1.12d saw these three in
+part in fresh draws, so they sit on the margin.
+
+**How much is still luck.** The draws disagree on 23 of the 269 rows. Of G1's 199 whole rows, 188 are whole in all
+three draws and 11 by 2 to 1; 5 more rows are whole in 1 draw of 3. So G1 lies between 188 (unanimous) and 204 (any
+draw) with this judge and these claims; the vote picks 199. The vote moved Haiku away from Opus a little: the same
+verdict on 246 of the 269 rows both judged (249 before); 3.2.4-8, 3.2.4-9 and 3.6.1.2-1 are in part for Opus.

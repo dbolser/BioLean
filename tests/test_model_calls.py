@@ -67,6 +67,20 @@ def test_version_and_inputs_change_the_key(tmp_path):
     assert a.path('haiku', 's', 'p') != a.path('opus', 's', 'p')
 
 
+def test_draws_are_cached_apart_and_draw_0_keeps_the_old_key(tmp_path):
+    a = mc.ModelCalls(tmp_path, 'v1')
+    p0 = a.path('haiku', 's', 'p')
+    assert a.path('haiku', 's', 'p', draw=0) == p0 and a.path('haiku', 's', 'p', draw=2).name == f'{p0.stem}-d2.json'
+    a.pending()
+    for d in (0, 1, 1):
+        with pytest.raises(mc.Pending):
+            a('haiku', 's', 'p', SCHEMA, draw=d)
+    pend = tmp_path / 'pending.json'
+    assert a.write_pending(pend) == 2
+    paths = mc.split(pend, tmp_path / 'b', 20)  # one batch a draw: no subagent sees one call twice
+    assert [len(json.loads(p.read_text())) for p in paths] == [1, 1]
+
+
 def test_def_functions_keeps_its_cache_keys():
     """G2.17b's answers are cached under the old key scheme; the helper must find them."""
     import hashlib, pathlib, sys

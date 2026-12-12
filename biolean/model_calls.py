@@ -12,6 +12,10 @@ with a pending file records each uncached call instead of making it, and the cal
                call's schema and model, and caches it (cost 0, model "haiku (agent)").
     4. rerun   the script as in step 1: the calls now hit the cache. Repeat until no call is pending.
 
+A call may carry a draw index (`draw`, default 0): draw n > 0 of the same call is cached beside draw 0 under its own
+file (`<key>-d<n>.json`), so a script can take several independent answers to one prompt (G1.12f's judge votes)
+while draw 0 keeps every answer cached before draws existed. `split` never puts two draws of one call in a batch.
+
 The cache file of each call (and the field its answer goes in) is in FILE, so `fill` works for every script without
 knowing which one wrote it. A script with its own older cache layout passes `locate` (call to cache file) and `field`
 (the record's answer field), so answers it cached before the helper existed stay valid.
@@ -76,18 +80,23 @@ class ModelCalls:
         self.calls: list[dict[str, Any]] | None = None  # pending mode when not None
         self._lock = threading.Lock()
 
-    def path(self, model: str, system: str, prompt: str, schema: dict[str, Any] | None = None) -> pathlib.Path:
+    def path(self, model: str, system: str, prompt: str, schema: dict[str, Any] | None = None,
+             draw: int = 0) -> pathlib.Path:  # fmt: skip
         if self.locate is not None:
-            return pathlib.Path(self.locate(model, system, prompt, schema or {}))
-        key = json.dumps([self.version, "model", [model, system, prompt]], sort_keys=True)
-        return self.cache_dir / "model" / f"{hashlib.sha256(key.encode()).hexdigest()[:20]}.json"
+            p = pathlib.Path(self.locate(model, system, prompt, schema or {}))
+        else:
+            key = json.dumps([self.version, "model", [model, system, prompt]], sort_keys=True)
+            p = self.cache_dir / "model" / f"{hashlib.sha256(key.encode()).hexdigest()[:20]}.json"
+        return p.with_name(f"{p.stem}-d{draw}{p.suffix}") if draw else p
 
     def pending(self) -> None:
         self.calls = []
 
-    def __call__(self, model: str, system: str, prompt: str, schema: dict[str, Any], run=None) -> Reply:
-        """`run` (default: the instance's) makes the call when it is neither cached nor pending."""
-        p = self.path(model, system, prompt, schema)
+    def __call__(self, model: str, system: str, prompt: str, schema: dict[str, Any], run=None,
+                 draw: int = 0) -> Reply:  # fmt: skip
+        """`run` (default: the instance's) makes the call when it is neither cached nor pending; `draw` > 0 asks for
+        another independent answer to the same call, cached on its own."""
+        p = self.path(model, system, prompt, schema, draw)
         if p.exists():
             r = json.loads(p.read_text(encoding="utf-8"))
             return Reply(r[self.field], r["cost"], r["model"])
@@ -95,7 +104,7 @@ class ModelCalls:
             with self._lock:
                 if all(c["key"] != p.stem for c in self.calls):
                     self.calls.append({"key": p.stem, "cache": str(p.resolve()), "model": model, "system": system,
-                                       "prompt": prompt, "schema": schema, "field": self.field})  # fmt: skip
+                                       "prompt": prompt, "schema": schema, "field": self.field, "draw": draw})  # fmt: skip
             raise Pending(p.stem)
         r = (run or self.run)(model, system, prompt, schema)
         write_cache(p, r, self.field)
@@ -174,16 +183,21 @@ with only the number of answers written."""
 
 
 def split(pending: pathlib.Path, out: pathlib.Path, size: int) -> list[pathlib.Path]:
-    """Cut a pending file into batches of `size` calls of one model each (`out/<model>-<n>.json`), one per subagent."""
+    """Cut a pending file into batches of `size` calls of one model each (`out/<model>-<n>.json`), one per subagent.
+    A batch holds one draw index only, so no subagent sees the same call twice and the draws stay independent."""
     calls = json.loads(pathlib.Path(pending).read_text(encoding="utf-8"))
     out.mkdir(parents=True, exist_ok=True)
     paths = []
     for m in sorted({c["model"] for c in calls}):
-        mine = [{k: c[k] for k in ("key", "system", "prompt", "schema")} for c in calls if c["model"] == m]
-        for n in range(0, len(mine), size):
-            p = out / f"{m}-{n // size + 1:02d}.json"
-            p.write_text(json.dumps(mine[n : n + size], indent=1, ensure_ascii=False), encoding="utf-8")
-            paths.append(p)
+        n = 0
+        for d in sorted({c.get("draw", 0) for c in calls if c["model"] == m}):
+            mine = [{k: c[k] for k in ("key", "system", "prompt", "schema")}
+                    for c in calls if c["model"] == m and c.get("draw", 0) == d]  # fmt: skip
+            for i in range(0, len(mine), size):
+                n += 1
+                p = out / f"{m}-{n:02d}.json"
+                p.write_text(json.dumps(mine[i : i + size], indent=1, ensure_ascii=False), encoding="utf-8")
+                paths.append(p)
     return paths
 
 
