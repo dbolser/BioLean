@@ -45,6 +45,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
+- **C11** Attack2 stress files out of the default build. Opus 5.5, branch `t3/split-attack2-build-target`, started 2026-12-12.
 
 ## Ready
 
@@ -63,11 +64,6 @@ Days 1 to 3:
   G2.9b (PR 30) left 59 rows whose gene has no experimental GO process. UniProt's reviewed entries carry "Function" and
   "Involvement in disease" notes with PMID evidence (ECO:0000269) for most IEI genes. Count how many of the
   59 step-less rows' genes have one; if many, import them as cited steps instead of curating by hand.
-- **C11 The Attack2 stress files dominate every core change** (code, small; from C8). Of the 63
-  minutes the `Evidence.lean` change of PR 17 cost, `Attack2.Neurogenesis`, `Junkdna` and `Amyloid`
-  took 28, 17 and 15, and Neurogenesis peaked at 20.8 GB. Split them, find the slow `decide`, or move
-  the Attack2 programs out of `defaultTargets` into a target built on request. The shared cache
-  (`~/.elan/toolchains/<toolchain>/lake/cache`, 3.1 GB, mostly hard links) is never pruned: note its size.
 - **C10 Full Lean build in GitHub Actions** (code; coordinator, 2026-12-12). Four agents queued an hour
   on this machine's one build lock, two of them for full builds. A CI job that runs the full
   `lake build` (with a Mathlib cache) on every PR would let agents build only the modules they touch
