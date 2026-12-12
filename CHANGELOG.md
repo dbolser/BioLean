@@ -31,6 +31,33 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
 - **A paraphrase can be the error.** Haiku marked the digestion row in part because our paraphrase put "attached to
   membranes" where it could govern all three peptidases; AQA says only dipeptidases. Fixing the paraphrase (not the
   claims) made it whole for both judges. `docs/g1-judge.md`, "Section 3.3, plain rows".
+## 2026-12-12 (G1.11b: Kimball claims to Lean)
+
+- **152 of Kimball's 1,944 `now` and `with_context` claims compile** (112 and 40), in
+  `BioLean/Lib/TextbookClaimsKimball/`. OLS4 candidates per mention, one Sonnet pass for the round-3 fields ($7.32),
+  every CURIE checked in OLS4 by label or synonym, emitted by the OpenStax round-3 reader; Lean rejected 1. Claims that
+  need a context the fields cannot hold are dropped, not stated without it (30), and 12 whose agent or experimental condition changed (LEAFY without UFO, a taxon for its
+  mutation, engineered mice stated as mice) are left out (Codex's review of PR 41), and 8 more that a check of every
+  read-back against its sentence found unsound (a hedge dropped, a process for a quantity, a false "DNA has part uracil"),
+  and 25 more that CodeRabbit's reviews found and 4 more
+  that a scan for the same faults found (below).
+- **Review of PR 41: the core cannot say gene expression, inhibition, a compartment of an amount, or an infection's
+  state.** 25 statements (four review rounds) read one of these as `amount` (turning on or blocking a gene as more or less protein, ABA
+  inhibiting gibberellic acid as less of it, inhibited bacterial growth as fewer bacteria, an efflux pump as less
+  tetracycline anywhere) or dropped what the effect needs (latent or lytic infection, first or second infection,
+  untreated, newborn, adult patient, susceptible bacteria, the night interruption before far-red light, glycoproteins for "carbohydrate", an
+  mRNA-antisense duplex for any dsRNA, an engineered insulin analogue for human insulin) or chose a broader term (every organophosphorus compound,
+  abnormal maternal nurturing, every zebrafish miRNA). Left out, not restated. One "most" that quantified the activities, not the cases, was dropped, and six bare claims ("a"
+  mycoplasma, "often", "can", one oligonucleotide, some Crenarchaeota, CO2 from catabolism) were weakened to "some".
+- **Grounding, not logic, stops the rest.** 1,509 claims name something no term in our ten ontologies fits: plant
+  anatomy (PO), habitats and soils (ENVO), genes and loci (SO), apparatus, physical chemistry. The bulk run's "fits
+  the core" bin ignored grounding. A plant kind (PO) and an environment kind (ENVO) are the next lever.
+- **Signed effects:** of 908 `now` claims, 64 compiled as signed effects; 16 state no direction and were dropped;
+  35 "X causes disease Y" became RO's unsigned "causes or contributes to condition".
+- **G1: rerun pending.** With 189 statements on G1.4's claims, G1 went 12.6 to 13.6 percent (38 to 41 of 301
+  whole): one row Kimball's ("insulin lowers blood glucose" completes 3.6.4.2-1), two rerun noise. The Kimball
+  statements are kept out of the selector (`NOT_YET_SELECTABLE`) until the next G1 selector/judge rerun; G1 stands at
+  main's 33.9 percent (G1.9c). `docs/g1-cc-by-textbooks.md`, "G1.11b".
 
 ## 2026-12-12 (G1.9c, AQA section 3.4 plain rows)
 

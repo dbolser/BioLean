@@ -84,14 +84,16 @@ def in_ctx(e, k, ctx):
     if taxon: refine(IN_TAXON, taxon)
     return (f'({lean}.inCtx {{ {", ".join(fields)} }})' if fields else lean), curie, label
 
-def statements(src, go_ns):
+def statements(src, go_ns, skip_tsv=SKIP_TSV, targets=TARGETS):
     """Read every m3 record. Returns (statements, skipped reasons, records) where a statement is a dict with the Lean
-    claim and, for the closure, ctor, quant, rel, sign, target and the (composite) subject and object curies."""
+    claim and, for the closure, ctor, quant, rel, sign, target and the (composite) subject and object curies.
+    `skip_tsv` lists ids Lean rejected; `targets` the effect targets allowed (`scripts/textbook/kimball_lean.py` adds
+    `disease`)."""
     def kind_of(c):
         if not c: return None
         p = c.split(':')[0]
         return KIND_BY_NS.get(go_ns.get(c)) if p == 'GO' else PREFIX_KIND.get(p)
-    skip_ids = {l.split('\t')[0].strip() for l in open(SKIP_TSV) if l.strip() and not l.startswith('#')} if pathlib.Path(SKIP_TSV).exists() else set()
+    skip_ids = {l.split('\t')[0].strip() for l in open(skip_tsv) if l.strip() and not l.startswith('#')} if pathlib.Path(skip_tsv).exists() else set()
     out, skipped, recs = [], collections.Counter(), []
     for p in sorted(glob.glob(f'{src}/*.json')):
         slug = pathlib.Path(p).stem
@@ -137,11 +139,14 @@ def statements(src, go_ns):
                     if not rel: raise Skip('relation not in RO')
                     claim = f'.{ctor} {rel_lean(rel)} {S[0]} {O[0]}'
                 elif ctor in ('effect', 'mediatedBy'):
-                    need(ctor, O, m.get('sign') in ('pos', 'neg'), tgt in TARGETS)
+                    need(ctor, O, m.get('sign') in ('pos', 'neg'), tgt in targets)
+                    if tgt == 'disease' and ko != 'disease': raise Skip('disease target on a term that is not a disease')
                     claim = f'.effect {S[0]} .{m["sign"]} (.{tgt} {O[0]})'
                     if ctor == 'mediatedBy':
-                        need(ctor, m.get('mediator'), m.get('mediator_target') in TARGETS)
-                        claim = f'.mediatedBy {S[0]} .{m["sign"]} (.{tgt} {O[0]}) (.{m["mediator_target"]} {ent(m["mediator"])[0][0]})'
+                        need(ctor, m.get('mediator'), m.get('mediator_target') in targets)
+                        M, km = ent(m['mediator'])
+                        if m['mediator_target'] == 'disease' and km != 'disease': raise Skip('disease target on a term that is not a disease')
+                        claim = f'.mediatedBy {S[0]} .{m["sign"]} (.{tgt} {O[0]}) (.{m["mediator_target"]} {M[0]})'
                 elif ctor in ('count', 'atLeast'):
                     need(ctor, O, n is not None)
                     if rel_of(m.get('relation')) not in (None, BY_LABEL['has part']): raise Skip(f'{ctor} with a relation other than has part')

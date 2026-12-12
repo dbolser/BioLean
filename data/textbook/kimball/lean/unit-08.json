@@ -1,0 +1,1608 @@
+[
+ {
+  "id": "kimball-8.1-s22-1",
+  "page": "8.1",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.01%3A_Mendel's_Monohybrid_Crosses",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 22,
+  "heading": "Phenotype ratios are approximate",
+  "source": "As the size of the sample gets larger, however, chance deviations become minimized and the ratios approach the theoretical predictions more closely.",
+  "claim": "Increasing sample size decreases chance deviation of observed ratios from theoretical predictions.",
+  "kind": "effect",
+  "bin": "now",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "sample size",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "chance deviation",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "observed ratio",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "decreases",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "m3": {
+   "ctor": "none",
+   "quant": null,
+   "subject": null,
+   "relation": null,
+   "object": null,
+   "sign": null,
+   "target": null,
+   "mediator": null,
+   "mediator_target": null,
+   "n": null,
+   "lo": null,
+   "hi": null,
+   "unit": null,
+   "quality": null,
+   "context": {
+    "taxon": null,
+    "anatomy": null,
+    "cellType": null,
+    "component": null,
+    "stage": null,
+    "condition": null
+   },
+   "blocker": "ungrounded_entity",
+   "terms": [],
+   "curie_changes": []
+  },
+  "m3_model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "m3_prompt_version": "kimball-lean-v2",
+  "m3_cost_usd": 0.006296100000000001
+ },
+ {
+  "id": "kimball-8.2-s6-1",
+  "page": "8.2",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.02%3A_Crossing_Over_and_Genetic_Recombination_in_Meiosis",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 6,
+  "heading": "",
+  "source": "Otherwise a frameshift would result and the resulting gene would produce a defective product or, more likely, no product at all.",
+  "claim": "Loss or addition of a nucleotide within a gene causes a frameshift.",
+  "kind": "effect",
+  "bin": "now",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "nucleotide",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "frameshift",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "gene",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "causes",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "m3": {
+   "ctor": "none",
+   "quant": null,
+   "subject": null,
+   "relation": null,
+   "object": null,
+   "sign": null,
+   "target": null,
+   "mediator": null,
+   "mediator_target": null,
+   "n": null,
+   "lo": null,
+   "hi": null,
+   "unit": null,
+   "quality": null,
+   "context": {
+    "taxon": null,
+    "anatomy": null,
+    "cellType": null,
+    "component": null,
+    "stage": null,
+    "condition": null
+   },
+   "blocker": "ungrounded_entity",
+   "terms": [],
+   "curie_changes": []
+  },
+  "m3_model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "m3_prompt_version": "kimball-lean-v2",
+  "m3_cost_usd": 0.011714899999999999
+ },
+ {
+  "id": "kimball-8.2-s6-2",
+  "page": "8.2",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.02%3A_Crossing_Over_and_Genetic_Recombination_in_Meiosis",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 6,
+  "heading": "",
+  "source": "Otherwise a frameshift would result and the resulting gene would produce a defective product or, more likely, no product at all.",
+  "claim": "A frameshift in a gene produces a defective product or, more likely, no product at all.",
+  "kind": "effect",
+  "bin": "now",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "frameshift",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "gene",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "gene product",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "produces",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "m3": {
+   "ctor": "none",
+   "quant": null,
+   "subject": null,
+   "relation": null,
+   "object": null,
+   "sign": null,
+   "target": null,
+   "mediator": null,
+   "mediator_target": null,
+   "n": null,
+   "lo": null,
+   "hi": null,
+   "unit": null,
+   "quality": null,
+   "context": {
+    "taxon": null,
+    "anatomy": null,
+    "cellType": null,
+    "component": null,
+    "stage": null,
+    "condition": null
+   },
+   "blocker": "ungrounded_entity",
+   "terms": [],
+   "curie_changes": []
+  },
+  "m3_model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "m3_prompt_version": "kimball-lean-v2"
+ },
+ {
+  "id": "kimball-8.4-s11-2",
+  "page": "8.4",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.04%3A_Genetic_linkage_and_Genetic_Maps",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 11,
+  "heading": "Rule of Independent Assortment",
+  "source": "Start with two different strains of corn (maize). one that is homozygous for two traits; yellow kernels (C,C) which are filled with endosperm causing the kernels to be; smooth (Sh,Sh).; a second that is homozygous for; colorless kernels (c,c) that are wrinkled because their endosperm is; shrunken (sh,sh) When the pollen of the first strain is dusted on the silks of the second (or vice versa), the kernels produced (F1) are all yellow and smooth.",
+  "claim": "Endosperm filling causes kernels to be smooth.",
+  "kind": "effect",
+  "bin": "now",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "endosperm",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "smooth kernel",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "causes",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "m3": {
+   "ctor": "none",
+   "quant": null,
+   "subject": null,
+   "relation": null,
+   "object": null,
+   "sign": null,
+   "target": null,
+   "mediator": null,
+   "mediator_target": null,
+   "n": null,
+   "lo": null,
+   "hi": null,
+   "unit": null,
+   "quality": null,
+   "context": {
+    "taxon": null,
+    "anatomy": null,
+    "cellType": null,
+    "component": null,
+    "stage": null,
+    "condition": null
+   },
+   "blocker": "ungrounded_entity",
+   "terms": [],
+   "curie_changes": []
+  },
+  "m3_model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "m3_prompt_version": "kimball-lean-v2",
+  "m3_cost_usd": 0.0332798
+ },
+ {
+  "id": "kimball-8.4-s11-4",
+  "page": "8.4",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.04%3A_Genetic_linkage_and_Genetic_Maps",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 11,
+  "heading": "Rule of Independent Assortment",
+  "source": "Start with two different strains of corn (maize). one that is homozygous for two traits; yellow kernels (C,C) which are filled with endosperm causing the kernels to be; smooth (Sh,Sh).; a second that is homozygous for; colorless kernels (c,c) that are wrinkled because their endosperm is; shrunken (sh,sh) When the pollen of the first strain is dusted on the silks of the second (or vice versa), the kernels produced (F1) are all yellow and smooth.",
+  "claim": "Shrunken endosperm causes kernels to be wrinkled.",
+  "kind": "effect",
+  "bin": "now",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "shrunken endosperm",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "wrinkled kernel",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "causes",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "m3": {
+   "ctor": "none",
+   "quant": null,
+   "subject": null,
+   "relation": null,
+   "object": null,
+   "sign": null,
+   "target": null,
+   "mediator": null,
+   "mediator_target": null,
+   "n": null,
+   "lo": null,
+   "hi": null,
+   "unit": null,
+   "quality": null,
+   "context": {
+    "taxon": null,
+    "anatomy": null,
+    "cellType": null,
+    "component": null,
+    "stage": null,
+    "condition": null
+   },
+   "blocker": "ungrounded_entity",
+   "terms": [],
+   "curie_changes": []
+  },
+  "m3_model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "m3_prompt_version": "kimball-lean-v2"
+ },
+ {
+  "id": "kimball-8.4-s21-1",
+  "page": "8.4",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.04%3A_Genetic_linkage_and_Genetic_Maps",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 21,
+  "heading": "Rule of Independent Assortment",
+  "source": "Because as the distance between two loci increases, the probability of a second crossover occurring between them also increases.",
+  "claim": "As the distance between two loci increases, the probability of a second crossover between them increases.",
+  "kind": "effect",
+  "bin": "now",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "locus",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "second crossover",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "increases",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "m3": {
+   "ctor": "none",
+   "quant": null,
+   "subject": null,
+   "relation": null,
+   "object": null,
+   "sign": null,
+   "target": null,
+   "mediator": null,
+   "mediator_target": null,
+   "n": null,
+   "lo": null,
+   "hi": null,
+   "unit": null,
+   "quality": null,
+   "context": {
+    "taxon": null,
+    "anatomy": null,
+    "cellType": null,
+    "component": null,
+    "stage": null,
+    "condition": null
+   },
+   "blocker": "ungrounded_entity",
+   "terms": [],
+   "curie_changes": []
+  },
+  "m3_model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "m3_prompt_version": "kimball-lean-v2"
+ },
+ {
+  "id": "kimball-8.4-s22-1",
+  "page": "8.4",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.04%3A_Genetic_linkage_and_Genetic_Maps",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 22,
+  "heading": "Rule of Independent Assortment",
+  "source": "But a second crossover would undo the effect of the first and restore the parental combination of alleles.",
+  "claim": "A second crossover undoes the effect of the first crossover and restores the parental allele combination.",
+  "kind": "effect",
+  "bin": "now",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "second crossover",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "parental allele combination",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "restores",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "m3": {
+   "ctor": "none",
+   "quant": null,
+   "subject": null,
+   "relation": null,
+   "object": null,
+   "sign": null,
+   "target": null,
+   "mediator": null,
+   "mediator_target": null,
+   "n": null,
+   "lo": null,
+   "hi": null,
+   "unit": null,
+   "quality": null,
+   "context": {
+    "taxon": null,
+    "anatomy": null,
+    "cellType": null,
+    "component": null,
+    "stage": null,
+    "condition": null
+   },
+   "blocker": "ungrounded_entity",
+   "terms": [],
+   "curie_changes": []
+  },
+  "m3_model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "m3_prompt_version": "kimball-lean-v2"
+ },
+ {
+  "id": "kimball-8.4-s24-1",
+  "page": "8.4",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.04%3A_Genetic_linkage_and_Genetic_Maps",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 24,
+  "heading": "Rule of Independent Assortment",
+  "source": "Thus as the distance between two loci increases, the percentage of recombinants that forms understates the actual distance in centimorgans that separates them.",
+  "claim": "As the distance between two loci increases, the percentage of recombinants understates the actual map distance in centimorgans.",
+  "kind": "effect",
+  "bin": "now",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "recombinant percentage",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "map distance",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "understates",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "m3": {
+   "ctor": "none",
+   "quant": null,
+   "subject": null,
+   "relation": null,
+   "object": null,
+   "sign": null,
+   "target": null,
+   "mediator": null,
+   "mediator_target": null,
+   "n": null,
+   "lo": null,
+   "hi": null,
+   "unit": null,
+   "quality": null,
+   "context": {
+    "taxon": null,
+    "anatomy": null,
+    "cellType": null,
+    "component": null,
+    "stage": null,
+    "condition": null
+   },
+   "blocker": "ungrounded_entity",
+   "terms": [],
+   "curie_changes": []
+  },
+  "m3_model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "m3_prompt_version": "kimball-lean-v2"
+ },
+ {
+  "id": "kimball-8.4-s25-1",
+  "page": "8.4",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.04%3A_Genetic_linkage_and_Genetic_Maps",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 25,
+  "heading": "Rule of Independent Assortment",
+  "source": "And, in fact, that has happened in this example.",
+  "claim": "In the corn example, the recombinant percentage understated the c–bz distance.",
+  "kind": "effect",
+  "bin": "with_context",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "recombinant percentage",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "c–bz distance",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "corn",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "understates",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "m3": {
+   "ctor": "none",
+   "quant": null,
+   "subject": null,
+   "relation": null,
+   "object": null,
+   "sign": null,
+   "target": null,
+   "mediator": null,
+   "mediator_target": null,
+   "n": null,
+   "lo": null,
+   "hi": null,
+   "unit": null,
+   "quality": null,
+   "context": {
+    "taxon": null,
+    "anatomy": null,
+    "cellType": null,
+    "component": null,
+    "stage": null,
+    "condition": null
+   },
+   "blocker": "ungrounded_entity",
+   "terms": [],
+   "curie_changes": []
+  },
+  "m3_model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "m3_prompt_version": "kimball-lean-v2"
+ },
+ {
+  "id": "kimball-8.4-s30-1",
+  "page": "8.4",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.04%3A_Genetic_linkage_and_Genetic_Maps",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 30,
+  "heading": "Rule of Independent Assortment",
+  "source": "Crossing over is inhibited in some regions (e.g., near the centromere).",
+  "claim": "Crossing over is inhibited in some regions, for example near the centromere.",
+  "kind": "effect",
+  "bin": "now",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "crossing over",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "centromere",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "inhibited_in",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "m3": {
+   "ctor": "none",
+   "quant": "some",
+   "subject": null,
+   "relation": null,
+   "object": null,
+   "sign": null,
+   "target": null,
+   "mediator": null,
+   "mediator_target": null,
+   "n": null,
+   "lo": null,
+   "hi": null,
+   "unit": null,
+   "quality": null,
+   "context": {
+    "taxon": null,
+    "anatomy": null,
+    "cellType": null,
+    "component": null,
+    "stage": null,
+    "condition": null
+   },
+   "blocker": "ungrounded_entity",
+   "terms": [],
+   "curie_changes": []
+  },
+  "m3_model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "m3_prompt_version": "kimball-lean-v2"
+ },
+ {
+  "id": "kimball-8.4-s31-1",
+  "page": "8.4",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.04%3A_Genetic_linkage_and_Genetic_Maps",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 31,
+  "heading": "Rule of Independent Assortment",
+  "source": "Some regions are \"hot spots\" for recombination (for reasons that are not clear).",
+  "claim": "Some regions are recombination hot spots.",
+  "kind": "effect",
+  "bin": "now",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "recombination hot spot",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "recombination",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "increases",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "m3": {
+   "ctor": "none",
+   "quant": "some",
+   "subject": null,
+   "relation": null,
+   "object": null,
+   "sign": null,
+   "target": null,
+   "mediator": null,
+   "mediator_target": null,
+   "n": null,
+   "lo": null,
+   "hi": null,
+   "unit": null,
+   "quality": null,
+   "context": {
+    "taxon": null,
+    "anatomy": null,
+    "cellType": null,
+    "component": null,
+    "stage": null,
+    "condition": null
+   },
+   "blocker": "ungrounded_entity",
+   "terms": [],
+   "curie_changes": []
+  },
+  "m3_model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "m3_prompt_version": "kimball-lean-v2"
+ },
+ {
+  "id": "kimball-8.4-s33-1",
+  "page": "8.4",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.04%3A_Genetic_linkage_and_Genetic_Maps",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 33,
+  "heading": "Rule of Independent Assortment",
+  "source": "In humans, the frequency of recombination of loci on most chromosomes is higher in females than in males.",
+  "claim": "In humans, the recombination frequency of loci on most chromosomes is higher in females than in males.",
+  "kind": "effect",
+  "bin": "with_context",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "human",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "female",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "male",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "chromosome",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "locus",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "higher in females than males",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "m3": {
+   "ctor": "none",
+   "quant": "most",
+   "subject": null,
+   "relation": null,
+   "object": null,
+   "sign": null,
+   "target": null,
+   "mediator": null,
+   "mediator_target": null,
+   "n": null,
+   "lo": null,
+   "hi": null,
+   "unit": null,
+   "quality": null,
+   "context": {
+    "taxon": "NCBITaxon:9606",
+    "anatomy": null,
+    "cellType": null,
+    "component": null,
+    "stage": null,
+    "condition": null
+   },
+   "blocker": "ungrounded_entity",
+   "terms": [
+    {
+     "curie": "NCBITaxon:9606",
+     "label": "Homo sapiens"
+    }
+   ],
+   "curie_changes": []
+  },
+  "m3_model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "m3_prompt_version": "kimball-lean-v2"
+ },
+ {
+  "id": "kimball-8.4-s34-1",
+  "page": "8.4",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.04%3A_Genetic_linkage_and_Genetic_Maps",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 34,
+  "heading": "Rule of Independent Assortment",
+  "source": "Therefore, genetic maps of female chromosomes are longer than those for males.",
+  "claim": "In humans, genetic maps of female chromosomes are longer than those of male chromosomes.",
+  "kind": "effect",
+  "bin": "with_context",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "human",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "female chromosome",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "male chromosome",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "genetic map",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "longer than",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "m3": {
+   "ctor": "none",
+   "quant": null,
+   "subject": null,
+   "relation": null,
+   "object": null,
+   "sign": null,
+   "target": null,
+   "mediator": null,
+   "mediator_target": null,
+   "n": null,
+   "lo": null,
+   "hi": null,
+   "unit": null,
+   "quality": null,
+   "context": {
+    "taxon": "NCBITaxon:9606",
+    "anatomy": null,
+    "cellType": null,
+    "component": null,
+    "stage": null,
+    "condition": null
+   },
+   "blocker": "ungrounded_entity",
+   "terms": [
+    {
+     "curie": "NCBITaxon:9606",
+     "label": "Homo sapiens"
+    }
+   ],
+   "curie_changes": []
+  },
+  "m3_model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "m3_prompt_version": "kimball-lean-v2"
+ },
+ {
+  "id": "kimball-8.5-s11-2",
+  "page": "8.5",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.05%3A_Gene_Mapping_with_Three-point_Crosses",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 11,
+  "heading": "",
+  "source": "So the map of this region of the chromosome is: This exercise underscores the rule that the closer the intervals examined, the more accurate the map.",
+  "claim": "The closer the intervals examined, the more accurate the map.",
+  "kind": "effect",
+  "bin": "now",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "interval",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "genetic map",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "decreasing interval size increases map accuracy",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "m3": {
+   "ctor": "none",
+   "quant": null,
+   "subject": null,
+   "relation": null,
+   "object": null,
+   "sign": null,
+   "target": null,
+   "mediator": null,
+   "mediator_target": null,
+   "n": null,
+   "lo": null,
+   "hi": null,
+   "unit": null,
+   "quality": null,
+   "context": {
+    "taxon": null,
+    "anatomy": null,
+    "cellType": null,
+    "component": null,
+    "stage": null,
+    "condition": null
+   },
+   "blocker": "ungrounded_entity",
+   "terms": [],
+   "curie_changes": []
+  },
+  "m3_model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "m3_prompt_version": "kimball-lean-v2",
+  "m3_cost_usd": 0.0066468000000000005
+ },
+ {
+  "id": "kimball-8.6-s11-1",
+  "page": "8.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.06%3A_Quantitative_Trait_Loci",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 11,
+  "heading": "",
+  "source": "The offspring were all red, but the intensity of color was much less that in the red parent.",
+  "claim": "F1 offspring of red and white parents were all red, but less intense in color than the red parent.",
+  "kind": "effect",
+  "bin": "with_context",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "F1 offspring",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "red parent",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "kernel color",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "wheat",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "less intense than",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "m3": {
+   "ctor": "none",
+   "quant": null,
+   "subject": null,
+   "relation": null,
+   "object": null,
+   "sign": null,
+   "target": null,
+   "mediator": null,
+   "mediator_target": null,
+   "n": null,
+   "lo": null,
+   "hi": null,
+   "unit": null,
+   "quality": null,
+   "context": {
+    "taxon": "NCBITaxon:4565",
+    "anatomy": null,
+    "cellType": null,
+    "component": null,
+    "stage": null,
+    "condition": null
+   },
+   "blocker": "ungrounded_entity",
+   "terms": [
+    {
+     "curie": "NCBITaxon:4565",
+     "label": "Triticum aestivum"
+    }
+   ],
+   "curie_changes": []
+  },
+  "m3_model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "m3_prompt_version": "kimball-lean-v2",
+  "m3_cost_usd": 0.030161700000000003
+ },
+ {
+  "id": "kimball-8.6-s12-1",
+  "page": "8.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.06%3A_Quantitative_Trait_Loci",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 12,
+  "heading": "",
+  "source": "It seemed as though the effect of the red allele in the F1 generation was being modified by the presence of the white allele.",
+  "claim": "The white allele appears to modify the effect of the red allele in F1 plants.",
+  "kind": "effect",
+  "bin": "with_context",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "white allele",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "red allele",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "F1 generation",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "wheat",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "modifies",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "m3": {
+   "ctor": "none",
+   "quant": null,
+   "subject": null,
+   "relation": null,
+   "object": null,
+   "sign": null,
+   "target": null,
+   "mediator": null,
+   "mediator_target": null,
+   "n": null,
+   "lo": null,
+   "hi": null,
+   "unit": null,
+   "quality": null,
+   "context": {
+    "taxon": "NCBITaxon:4565",
+    "anatomy": null,
+    "cellType": null,
+    "component": null,
+    "stage": null,
+    "condition": null
+   },
+   "blocker": "ungrounded_entity",
+   "terms": [
+    {
+     "curie": "NCBITaxon:4565",
+     "label": "Triticum aestivum"
+    }
+   ],
+   "curie_changes": []
+  },
+  "m3_model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "m3_prompt_version": "kimball-lean-v2"
+ },
+ {
+  "id": "kimball-8.6-s20-2",
+  "page": "8.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.06%3A_Quantitative_Trait_Loci",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 20,
+  "heading": "Nilsson-Ehle: Genetics of Two Crosses",
+  "source": "These results could be explained by assuming that kernel color in wheat is controlled by not one, but two pairs of genes, the effects of which add up without distinct dominance.",
+  "claim": "The effects of the two gene pairs on kernel color add up without distinct dominance.",
+  "kind": "effect",
+  "bin": "with_context",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "gene pair",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "kernel color",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "wheat",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "add without dominance",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "m3": {
+   "ctor": "none",
+   "quant": null,
+   "subject": null,
+   "relation": null,
+   "object": null,
+   "sign": null,
+   "target": null,
+   "mediator": null,
+   "mediator_target": null,
+   "n": null,
+   "lo": null,
+   "hi": null,
+   "unit": null,
+   "quality": null,
+   "context": {
+    "taxon": "NCBITaxon:4565",
+    "anatomy": null,
+    "cellType": null,
+    "component": null,
+    "stage": null,
+    "condition": null
+   },
+   "blocker": "ungrounded_entity",
+   "terms": [
+    {
+     "curie": "NCBITaxon:4565",
+     "label": "Triticum aestivum"
+    }
+   ],
+   "curie_changes": []
+  },
+  "m3_model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "m3_prompt_version": "kimball-lean-v2"
+ },
+ {
+  "id": "kimball-8.6-s22-1",
+  "page": "8.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.06%3A_Quantitative_Trait_Loci",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 22,
+  "heading": "Nilsson-Ehle: Genetics of Two Crosses",
+  "source": "Four alleles for red produce a deep red kernel.",
+  "claim": "Four red alleles produce a deep red kernel.",
+  "kind": "effect",
+  "bin": "with_context",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "red allele",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "deep red kernel",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "wheat",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "produces",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "m3": {
+   "ctor": "none",
+   "quant": null,
+   "subject": null,
+   "relation": null,
+   "object": null,
+   "sign": null,
+   "target": null,
+   "mediator": null,
+   "mediator_target": null,
+   "n": null,
+   "lo": null,
+   "hi": null,
+   "unit": null,
+   "quality": null,
+   "context": {
+    "taxon": "NCBITaxon:4565",
+    "anatomy": null,
+    "cellType": null,
+    "component": null,
+    "stage": null,
+    "condition": null
+   },
+   "blocker": "ungrounded_entity",
+   "terms": [
+    {
+     "curie": "NCBITaxon:4565",
+     "label": "Triticum aestivum"
+    }
+   ],
+   "curie_changes": []
+  },
+  "m3_model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "m3_prompt_version": "kimball-lean-v2"
+ },
+ {
+  "id": "kimball-8.6-s23-1",
+  "page": "8.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.06%3A_Quantitative_Trait_Loci",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 23,
+  "heading": "Nilsson-Ehle: Genetics of Two Crosses",
+  "source": "Four alleles for white produce a white kernel.",
+  "claim": "Four white alleles produce a white kernel.",
+  "kind": "effect",
+  "bin": "with_context",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "white allele",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "white kernel",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "wheat",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "produces",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "m3": {
+   "ctor": "none",
+   "quant": null,
+   "subject": null,
+   "relation": null,
+   "object": null,
+   "sign": null,
+   "target": null,
+   "mediator": null,
+   "mediator_target": null,
+   "n": null,
+   "lo": null,
+   "hi": null,
+   "unit": null,
+   "quality": null,
+   "context": {
+    "taxon": "NCBITaxon:4565",
+    "anatomy": null,
+    "cellType": null,
+    "component": null,
+    "stage": null,
+    "condition": null
+   },
+   "blocker": "ungrounded_entity",
+   "terms": [
+    {
+     "curie": "NCBITaxon:4565",
+     "label": "Triticum aestivum"
+    }
+   ],
+   "curie_changes": []
+  },
+  "m3_model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "m3_prompt_version": "kimball-lean-v2"
+ },
+ {
+  "id": "kimball-8.6-s24-1",
+  "page": "8.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.06%3A_Quantitative_Trait_Loci",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 24,
+  "heading": "Nilsson-Ehle: Genetics of Two Crosses",
+  "source": "Just one red allele out of four produces a light red kernel.",
+  "claim": "One red allele out of four produces a light red kernel.",
+  "kind": "effect",
+  "bin": "with_context",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "red allele",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "light red kernel",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "wheat",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "produces",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "m3": {
+   "ctor": "none",
+   "quant": null,
+   "subject": null,
+   "relation": null,
+   "object": null,
+   "sign": null,
+   "target": null,
+   "mediator": null,
+   "mediator_target": null,
+   "n": null,
+   "lo": null,
+   "hi": null,
+   "unit": null,
+   "quality": null,
+   "context": {
+    "taxon": "NCBITaxon:4565",
+    "anatomy": null,
+    "cellType": null,
+    "component": null,
+    "stage": null,
+    "condition": null
+   },
+   "blocker": "ungrounded_entity",
+   "terms": [
+    {
+     "curie": "NCBITaxon:4565",
+     "label": "Triticum aestivum"
+    }
+   ],
+   "curie_changes": []
+  },
+  "m3_model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "m3_prompt_version": "kimball-lean-v2"
+ },
+ {
+  "id": "kimball-8.6-s25-1",
+  "page": "8.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.06%3A_Quantitative_Trait_Loci",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 25,
+  "heading": "Nilsson-Ehle: Genetics of Two Crosses",
+  "source": "Any two out of the four produce a medium red kernel.",
+  "claim": "Any two red alleles out of four produce a medium red kernel.",
+  "kind": "effect",
+  "bin": "with_context",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "red allele",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "medium red kernel",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "wheat",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "produces",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "m3": {
+   "ctor": "none",
+   "quant": null,
+   "subject": null,
+   "relation": null,
+   "object": null,
+   "sign": null,
+   "target": null,
+   "mediator": null,
+   "mediator_target": null,
+   "n": null,
+   "lo": null,
+   "hi": null,
+   "unit": null,
+   "quality": null,
+   "context": {
+    "taxon": "NCBITaxon:4565",
+    "anatomy": null,
+    "cellType": null,
+    "component": null,
+    "stage": null,
+    "condition": null
+   },
+   "blocker": "ungrounded_entity",
+   "terms": [
+    {
+     "curie": "NCBITaxon:4565",
+     "label": "Triticum aestivum"
+    }
+   ],
+   "curie_changes": []
+  },
+  "m3_model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "m3_prompt_version": "kimball-lean-v2"
+ },
+ {
+  "id": "kimball-8.6-s26-1",
+  "page": "8.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.06%3A_Quantitative_Trait_Loci",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 26,
+  "heading": "Nilsson-Ehle: Genetics of Two Crosses",
+  "source": "Any three of the four produce a medium dark red kernel.",
+  "claim": "Any three red alleles out of four produce a medium dark red kernel.",
+  "kind": "effect",
+  "bin": "with_context",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "red allele",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "medium dark red kernel",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "wheat",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "produces",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "m3": {
+   "ctor": "none",
+   "quant": null,
+   "subject": null,
+   "relation": null,
+   "object": null,
+   "sign": null,
+   "target": null,
+   "mediator": null,
+   "mediator_target": null,
+   "n": null,
+   "lo": null,
+   "hi": null,
+   "unit": null,
+   "quality": null,
+   "context": {
+    "taxon": "NCBITaxon:4565",
+    "anatomy": null,
+    "cellType": null,
+    "component": null,
+    "stage": null,
+    "condition": null
+   },
+   "blocker": "ungrounded_entity",
+   "terms": [
+    {
+     "curie": "NCBITaxon:4565",
+     "label": "Triticum aestivum"
+    }
+   ],
+   "curie_changes": []
+  },
+  "m3_model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "m3_prompt_version": "kimball-lean-v2"
+ },
+ {
+  "id": "kimball-8.6-s31-1",
+  "page": "8.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.06%3A_Quantitative_Trait_Loci",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 31,
+  "heading": "Nilsson-Ehle: Genetics of Two Crosses",
+  "source": "Environmental influences also caused alterations in intensity so that in practice the collection of kernels displayed a continuous range of hues all the way from deep red to white.",
+  "claim": "Environmental influences alter kernel color intensity in wheat.",
+  "kind": "effect",
+  "bin": "with_context",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "environmental influence",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "kernel color intensity",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "wheat",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "alters",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "m3": {
+   "ctor": "none",
+   "quant": null,
+   "subject": null,
+   "relation": null,
+   "object": null,
+   "sign": null,
+   "target": null,
+   "mediator": null,
+   "mediator_target": null,
+   "n": null,
+   "lo": null,
+   "hi": null,
+   "unit": null,
+   "quality": null,
+   "context": {
+    "taxon": "NCBITaxon:4565",
+    "anatomy": null,
+    "cellType": null,
+    "component": null,
+    "stage": null,
+    "condition": null
+   },
+   "blocker": "ungrounded_entity",
+   "terms": [
+    {
+     "curie": "NCBITaxon:4565",
+     "label": "Triticum aestivum"
+    }
+   ],
+   "curie_changes": []
+  },
+  "m3_model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "m3_prompt_version": "kimball-lean-v2"
+ }
+]

@@ -1,0 +1,3695 @@
+[
+ {
+  "id": "kimball-2.1-s7-2",
+  "page": "2.1",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/02%3A_The_Molecules_of_Life/2.01%3A_Organic_Molecules",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 7,
+  "heading": "Aldehydes",
+  "source": "Formaldehyde [HCHO] is a powerful disinfectant and preservative (it denatures proteins).",
+  "claim": "Formaldehyde denatures proteins.",
+  "kind": "effect",
+  "bin": "now",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "formaldehyde",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "protein",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "denatures",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "m3": {
+   "ctor": "none",
+   "quant": null,
+   "subject": "CHEBI:16842",
+   "relation": null,
+   "object": "CHEBI:36080",
+   "sign": null,
+   "target": null,
+   "mediator": null,
+   "mediator_target": null,
+   "n": null,
+   "lo": null,
+   "hi": null,
+   "unit": null,
+   "quality": null,
+   "context": {
+    "taxon": null,
+    "anatomy": null,
+    "cellType": null,
+    "component": null,
+    "stage": null,
+    "condition": null
+   },
+   "blocker": "other",
+   "terms": [
+    {
+     "curie": "CHEBI:16842",
+     "label": "formaldehyde"
+    },
+    {
+     "curie": "CHEBI:36080",
+     "label": "protein"
+    }
+   ],
+   "curie_changes": []
+  },
+  "m3_model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "m3_prompt_version": "kimball-lean-v2",
+  "m3_cost_usd": 0.0143196
+ },
+ {
+  "id": "kimball-2.1-s18-1",
+  "page": "2.1",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/02%3A_The_Molecules_of_Life/2.01%3A_Organic_Molecules",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 18,
+  "heading": "Ketones",
+  "source": "When glucose metabolism is suppressed, during starvation or in diabetics, fatty acids are used as a source of energy.",
+  "claim": "When glucose metabolism is suppressed during starvation or in diabetes, fatty acids are used as a source of energy.",
+  "kind": "effect",
+  "bin": "with_context",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "glucose metabolism",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "fatty acid",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "energy",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "increases use of",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "m3": {
+   "ctor": "none",
+   "quant": null,
+   "subject": "CHEBI:35366",
+   "relation": null,
+   "object": null,
+   "sign": null,
+   "target": null,
+   "mediator": null,
+   "mediator_target": null,
+   "n": null,
+   "lo": null,
+   "hi": null,
+   "unit": null,
+   "quality": null,
+   "context": {
+    "taxon": null,
+    "anatomy": null,
+    "cellType": null,
+    "component": null,
+    "stage": null,
+    "condition": null
+   },
+   "blocker": "context_required",
+   "terms": [
+    {
+     "curie": "CHEBI:35366",
+     "label": "fatty acid"
+    }
+   ],
+   "curie_changes": []
+  },
+  "m3_model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "m3_prompt_version": "kimball-lean-v2"
+ },
+ {
+  "id": "kimball-2.3-s13-1",
+  "page": "2.3",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/02%3A_The_Molecules_of_Life/2.03%3A_Fats",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 13,
+  "heading": "Unsaturated Fats",
+  "source": "This prevents the fatty acids from packing close together and as a result, unsaturated fats have a lower melting point than do saturated fats.",
+  "claim": "The kink in unsaturated fatty acids prevents the fatty acids from packing close together.",
+  "kind": "effect",
+  "bin": "now",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "kink",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "fatty acid",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "decreases close packing of",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "m3": {
+   "ctor": "none",
+   "quant": null,
+   "subject": null,
+   "relation": null,
+   "object": null,
+   "sign": null,
+   "target": null,
+   "mediator": null,
+   "mediator_target": null,
+   "n": null,
+   "lo": null,
+   "hi": null,
+   "unit": null,
+   "quality": null,
+   "context": {
+    "taxon": null,
+    "anatomy": null,
+    "cellType": null,
+    "component": null,
+    "stage": null,
+    "condition": null
+   },
+   "blocker": "ungrounded_entity",
+   "terms": [],
+   "curie_changes": []
+  },
+  "m3_model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "m3_prompt_version": "kimball-lean-v2",
+  "m3_cost_usd": 0.026185900000000005
+ },
+ {
+  "id": "kimball-2.3-s13-2",
+  "page": "2.3",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/02%3A_The_Molecules_of_Life/2.03%3A_Fats",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 13,
+  "heading": "Unsaturated Fats",
+  "source": "This prevents the fatty acids from packing close together and as a result, unsaturated fats have a lower melting point than do saturated fats.",
+  "claim": "Unsaturated fats have a lower melting point than saturated fats.",
+  "kind": "effect",
+  "bin": "now",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "unsaturated fat",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "saturated fat",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "melting point",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "lower melting point than",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "m3": {
+   "ctor": "none",
+   "quant": null,
+   "subject": null,
+   "relation": null,
+   "object": null,
+   "sign": null,
+   "target": null,
+   "mediator": null,
+   "mediator_target": null,
+   "n": null,
+   "lo": null,
+   "hi": null,
+   "unit": null,
+   "quality": null,
+   "context": {
+    "taxon": null,
+    "anatomy": null,
+    "cellType": null,
+    "component": null,
+    "stage": null,
+    "condition": null
+   },
+   "blocker": "ungrounded_entity",
+   "terms": [],
+   "curie_changes": []
+  },
+  "m3_model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "m3_prompt_version": "kimball-lean-v2"
+ },
+ {
+  "id": "kimball-2.3-s21-1",
+  "page": "2.3",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/02%3A_The_Molecules_of_Life/2.03%3A_Fats",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 21,
+  "heading": "Trans Fatty Acids",
+  "source": "Two things result:(1) some double bonds are converted into single bonds and (2) other double bonds are converted from cis to trans configuration.",
+  "claim": "Hydrogenation converts some double bonds into single bonds.",
+  "kind": "effect",
+  "bin": "now",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "hydrogenation",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "double bond",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "single bond",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "converts_into",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "m3": {
+   "ctor": "none",
+   "quant": null,
+   "subject": null,
+   "relation": null,
+   "object": null,
+   "sign": null,
+   "target": null,
+   "mediator": null,
+   "mediator_target": null,
+   "n": null,
+   "lo": null,
+   "hi": null,
+   "unit": null,
+   "quality": null,
+   "context": {
+    "taxon": null,
+    "anatomy": null,
+    "cellType": null,
+    "component": null,
+    "stage": null,
+    "condition": null
+   },
+   "blocker": "ungrounded_entity",
+   "terms": [],
+   "curie_changes": []
+  },
+  "m3_model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "m3_prompt_version": "kimball-lean-v2"
+ },
+ {
+  "id": "kimball-2.3-s21-2",
+  "page": "2.3",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/02%3A_The_Molecules_of_Life/2.03%3A_Fats",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 21,
+  "heading": "Trans Fatty Acids",
+  "source": "Two things result:(1) some double bonds are converted into single bonds and (2) other double bonds are converted from cis to trans configuration.",
+  "claim": "Hydrogenation converts other double bonds from cis to trans configuration.",
+  "kind": "effect",
+  "bin": "now",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "hydrogenation",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "double bond",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "cis configuration",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "trans configuration",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "converts_from_to",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "m3": {
+   "ctor": "none",
+   "quant": null,
+   "subject": null,
+   "relation": null,
+   "object": null,
+   "sign": null,
+   "target": null,
+   "mediator": null,
+   "mediator_target": null,
+   "n": null,
+   "lo": null,
+   "hi": null,
+   "unit": null,
+   "quality": null,
+   "context": {
+    "taxon": null,
+    "anatomy": null,
+    "cellType": null,
+    "component": null,
+    "stage": null,
+    "condition": null
+   },
+   "blocker": "ungrounded_entity",
+   "terms": [],
+   "curie_changes": []
+  },
+  "m3_model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "m3_prompt_version": "kimball-lean-v2"
+ },
+ {
+  "id": "kimball-2.3-s22-1",
+  "page": "2.3",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/02%3A_The_Molecules_of_Life/2.03%3A_Fats",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 22,
+  "heading": "Trans Fatty Acids",
+  "source": "Both these effects straighten out the molecules so they can lie closer together and become solid rather than liquid.",
+  "claim": "Both effects straighten fatty acid molecules so they can lie closer together.",
+  "kind": "effect",
+  "bin": "now",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "fatty acid molecule",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "straightens",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "m3": {
+   "ctor": "none",
+   "quant": null,
+   "subject": null,
+   "relation": null,
+   "object": null,
+   "sign": null,
+   "target": null,
+   "mediator": null,
+   "mediator_target": null,
+   "n": null,
+   "lo": null,
+   "hi": null,
+   "unit": null,
+   "quality": null,
+   "context": {
+    "taxon": null,
+    "anatomy": null,
+    "cellType": null,
+    "component": null,
+    "stage": null,
+    "condition": null
+   },
+   "blocker": "ungrounded_entity",
+   "terms": [],
+   "curie_changes": []
+  },
+  "m3_model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "m3_prompt_version": "kimball-lean-v2"
+ },
+ {
+  "id": "kimball-2.3-s22-2",
+  "page": "2.3",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/02%3A_The_Molecules_of_Life/2.03%3A_Fats",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 22,
+  "heading": "Trans Fatty Acids",
+  "source": "Both these effects straighten out the molecules so they can lie closer together and become solid rather than liquid.",
+  "claim": "Straightened fatty acid molecules become solid rather than liquid.",
+  "kind": "effect",
+  "bin": "now",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "fatty acid molecule",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "solid fat",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "liquid fat",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "causes_solid_rather_than_liquid",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "m3": {
+   "ctor": "none",
+   "quant": null,
+   "subject": null,
+   "relation": null,
+   "object": null,
+   "sign": null,
+   "target": null,
+   "mediator": null,
+   "mediator_target": null,
+   "n": null,
+   "lo": null,
+   "hi": null,
+   "unit": null,
+   "quality": null,
+   "context": {
+    "taxon": null,
+    "anatomy": null,
+    "cellType": null,
+    "component": null,
+    "stage": null,
+    "condition": null
+   },
+   "blocker": "ungrounded_entity",
+   "terms": [],
+   "curie_changes": []
+  },
+  "m3_model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "m3_prompt_version": "kimball-lean-v2"
+ },
+ {
+  "id": "kimball-2.3-s27-1",
+  "page": "2.3",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/02%3A_The_Molecules_of_Life/2.03%3A_Fats",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 27,
+  "heading": "Omega fatty acids",
+  "source": "Some studies have suggested that omega-3 fatty acids help protect against cardiovascular disease.",
+  "claim": "Some studies suggest that omega-3 fatty acids help protect against cardiovascular disease.",
+  "kind": "effect",
+  "bin": "now",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "omega-3 fatty acid",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "cardiovascular disease",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "protects_against",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "m3": {
+   "ctor": "effect",
+   "quant": null,
+   "subject": "CHEBI:25681",
+   "relation": null,
+   "object": "MONDO:0004995",
+   "sign": "neg",
+   "target": "disease",
+   "mediator": null,
+   "mediator_target": null,
+   "n": null,
+   "lo": null,
+   "hi": null,
+   "unit": null,
+   "quality": null,
+   "context": {
+    "taxon": null,
+    "anatomy": null,
+    "cellType": null,
+    "component": null,
+    "stage": null,
+    "condition": null
+   },
+   "blocker": "other",
+   "terms": [
+    {
+     "curie": "CHEBI:25681",
+     "label": "omega-3 fatty acid"
+    },
+    {
+     "curie": "MONDO:0004995",
+     "label": "cardiovascular disorder"
+    }
+   ],
+   "curie_changes": []
+  },
+  "m3_model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "m3_prompt_version": "kimball-lean-v2"
+ },
+ {
+  "id": "kimball-2.5-s18-1",
+  "page": "2.5",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/02%3A_The_Molecules_of_Life/2.05%3A_Cholesterol",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 18,
+  "heading": "Problems caused by cholesterol",
+  "source": "High levels of LDL cholesterol lead to the development of atherosclerosis: cholesterol-rich deposits (plaques) that form on the inside of blood vessels and predispose to heart attacks.",
+  "claim": "High LDL cholesterol increases the development of atherosclerosis.",
+  "kind": "effect",
+  "bin": "now",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "LDL cholesterol",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "atherosclerosis",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "increases",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "m3": {
+   "ctor": "effect",
+   "quant": null,
+   "subject": "CHEBI:47774",
+   "relation": null,
+   "object": "MONDO:0005311",
+   "sign": "pos",
+   "target": "disease",
+   "mediator": null,
+   "mediator_target": null,
+   "n": null,
+   "lo": null,
+   "hi": null,
+   "unit": null,
+   "quality": null,
+   "context": {
+    "taxon": null,
+    "anatomy": null,
+    "cellType": null,
+    "component": null,
+    "stage": null,
+    "condition": null
+   },
+   "blocker": null,
+   "terms": [
+    {
+     "curie": "CHEBI:47774",
+     "label": "low-density lipoprotein cholesterol"
+    },
+    {
+     "curie": "MONDO:0005311",
+     "label": "atherosclerosis"
+    }
+   ],
+   "curie_changes": []
+  },
+  "m3_model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "m3_prompt_version": "kimball-lean-v2",
+  "m3_cost_usd": 0.0334699
+ },
+ {
+  "id": "kimball-2.5-s18-3",
+  "page": "2.5",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/02%3A_The_Molecules_of_Life/2.05%3A_Cholesterol",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 18,
+  "heading": "Problems caused by cholesterol",
+  "source": "High levels of LDL cholesterol lead to the development of atherosclerosis: cholesterol-rich deposits (plaques) that form on the inside of blood vessels and predispose to heart attacks.",
+  "claim": "Atherosclerosis plaques increase the predisposition to heart attacks.",
+  "kind": "effect",
+  "bin": "now",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "atherosclerosis plaque",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "heart attack",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "increases",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "m3": {
+   "ctor": "effect",
+   "quant": null,
+   "subject": "MONDO:0005311",
+   "relation": null,
+   "object": "MONDO:0005068",
+   "sign": "pos",
+   "target": "disease",
+   "mediator": null,
+   "mediator_target": null,
+   "n": null,
+   "lo": null,
+   "hi": null,
+   "unit": null,
+   "quality": null,
+   "context": {
+    "taxon": null,
+    "anatomy": null,
+    "cellType": null,
+    "component": null,
+    "stage": null,
+    "condition": null
+   },
+   "blocker": null,
+   "terms": [
+    {
+     "curie": "MONDO:0005311",
+     "label": "atherosclerosis"
+    },
+    {
+     "curie": "MONDO:0005068",
+     "label": "myocardial infarction"
+    }
+   ],
+   "curie_changes": []
+  },
+  "m3_model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "m3_prompt_version": "kimball-lean-v2"
+ },
+ {
+  "id": "kimball-2.5-s29-1",
+  "page": "2.5",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/02%3A_The_Molecules_of_Life/2.05%3A_Cholesterol",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 29,
+  "heading": "Typical lipid values in humans",
+  "source": "drugs that interfere with the ability of the liver to synthesize cholesterol by blocking the action of the enzyme HMG-CoA reductase.",
+  "claim": "Drugs that block HMG-CoA reductase decrease liver cholesterol synthesis.",
+  "kind": "effect",
+  "bin": "now",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "HMG-CoA reductase",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "liver",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "cholesterol",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "decreases",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "m3": {
+   "ctor": "effect",
+   "quant": null,
+   "subject": "CHEBI:35664",
+   "relation": null,
+   "object": "GO:0006695",
+   "sign": "neg",
+   "target": "process",
+   "mediator": null,
+   "mediator_target": null,
+   "n": null,
+   "lo": null,
+   "hi": null,
+   "unit": null,
+   "quality": null,
+   "context": {
+    "taxon": null,
+    "anatomy": "UBERON:0002107",
+    "cellType": null,
+    "component": null,
+    "stage": null,
+    "condition": null
+   },
+   "blocker": null,
+   "terms": [
+    {
+     "curie": "CHEBI:35664",
+     "label": "EC 1.1.1.34/EC 1.1.1.88 (hydroxymethylglutaryl-CoA reductase) inhibitor"
+    },
+    {
+     "curie": "GO:0006695",
+     "label": "cholesterol biosynthetic process"
+    },
+    {
+     "curie": "UBERON:0002107",
+     "label": "liver"
+    }
+   ],
+   "curie_changes": []
+  },
+  "m3_model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "m3_prompt_version": "kimball-lean-v2"
+ },
+ {
+  "id": "kimball-2.5-s31-3",
+  "page": "2.5",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/02%3A_The_Molecules_of_Life/2.05%3A_Cholesterol",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 31,
+  "heading": "Typical lipid values in humans",
+  "source": "insoluble powders (\"colestipol\", \"cholestyramine\") that bind to bile acids in the intestine so that instead of being reabsorbed they are eliminated in the feces.",
+  "claim": "Binding of bile acids by colestipol and cholestyramine decreases bile acid reabsorption.",
+  "kind": "effect",
+  "bin": "now",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "colestipol",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "cholestyramine",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "bile acid",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "decreases",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "m3": {
+   "ctor": "none",
+   "quant": null,
+   "subject": null,
+   "relation": null,
+   "object": null,
+   "sign": null,
+   "target": null,
+   "mediator": null,
+   "mediator_target": null,
+   "n": null,
+   "lo": null,
+   "hi": null,
+   "unit": null,
+   "quality": null,
+   "context": {
+    "taxon": null,
+    "anatomy": null,
+    "cellType": null,
+    "component": null,
+    "stage": null,
+    "condition": null
+   },
+   "blocker": "ungrounded_entity",
+   "terms": [],
+   "curie_changes": []
+  },
+  "m3_model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "m3_prompt_version": "kimball-lean-v2"
+ },
+ {
+  "id": "kimball-2.5-s32-1",
+  "page": "2.5",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/02%3A_The_Molecules_of_Life/2.05%3A_Cholesterol",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 32,
+  "heading": "Typical lipid values in humans",
+  "source": "In compensation, the liver increases its consumption of blood-borne cholesterol.",
+  "claim": "In compensation for bile acid binding, the liver increases consumption of blood-borne cholesterol.",
+  "kind": "effect",
+  "bin": "with_context",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "liver",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "blood cholesterol",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "bile acid",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "increases",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "m3": {
+   "ctor": "none",
+   "quant": null,
+   "subject": null,
+   "relation": null,
+   "object": null,
+   "sign": null,
+   "target": null,
+   "mediator": null,
+   "mediator_target": null,
+   "n": null,
+   "lo": null,
+   "hi": null,
+   "unit": null,
+   "quality": null,
+   "context": {
+    "taxon": null,
+    "anatomy": null,
+    "cellType": null,
+    "component": null,
+    "stage": null,
+    "condition": null
+   },
+   "blocker": "ungrounded_entity",
+   "terms": [],
+   "curie_changes": []
+  },
+  "m3_model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "m3_prompt_version": "kimball-lean-v2"
+ },
+ {
+  "id": "kimball-2.5-s34-1",
+  "page": "2.5",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/02%3A_The_Molecules_of_Life/2.05%3A_Cholesterol",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 34,
+  "heading": "Typical lipid values in humans",
+  "source": "Careful attention to diet may by itself lead to a reduction in cholesterol levels.",
+  "claim": "Careful attention to diet may reduce cholesterol levels.",
+  "kind": "effect",
+  "bin": "now",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "diet",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "cholesterol",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "reduces",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "m3": {
+   "ctor": "none",
+   "quant": null,
+   "subject": null,
+   "relation": null,
+   "object": null,
+   "sign": null,
+   "target": null,
+   "mediator": null,
+   "mediator_target": null,
+   "n": null,
+   "lo": null,
+   "hi": null,
+   "unit": null,
+   "quality": null,
+   "context": {
+    "taxon": null,
+    "anatomy": null,
+    "cellType": null,
+    "component": null,
+    "stage": null,
+    "condition": null
+   },
+   "blocker": "ungrounded_entity",
+   "terms": [],
+   "curie_changes": []
+  },
+  "m3_model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "m3_prompt_version": "kimball-lean-v2"
+ },
+ {
+  "id": "kimball-2.5-s37-2",
+  "page": "2.5",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/02%3A_The_Molecules_of_Life/2.05%3A_Cholesterol",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 37,
+  "heading": "Typical lipid values in humans",
+  "source": "Cholesterol is made from fat and lowering the proportion of fat in the diet will probably help.",
+  "claim": "Lowering the proportion of fat in the diet probably reduces cholesterol levels.",
+  "kind": "effect",
+  "bin": "now",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "dietary fat",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "cholesterol",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "reduces",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "m3": {
+   "ctor": "none",
+   "quant": null,
+   "subject": null,
+   "relation": null,
+   "object": null,
+   "sign": null,
+   "target": null,
+   "mediator": null,
+   "mediator_target": null,
+   "n": null,
+   "lo": null,
+   "hi": null,
+   "unit": null,
+   "quality": null,
+   "context": {
+    "taxon": null,
+    "anatomy": null,
+    "cellType": null,
+    "component": null,
+    "stage": null,
+    "condition": null
+   },
+   "blocker": "ungrounded_entity",
+   "terms": [],
+   "curie_changes": []
+  },
+  "m3_model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "m3_prompt_version": "kimball-lean-v2"
+ },
+ {
+  "id": "kimball-2.5-s40-3",
+  "page": "2.5",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/02%3A_The_Molecules_of_Life/2.05%3A_Cholesterol",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 40,
+  "heading": "Typical lipid values in humans",
+  "source": "An average intake of cholesterol of 300–500 mg per day is joined in the intestine by several times that amount that has been synthesized by the liver and appears to have little or no effect on blood levels of cholesterol.",
+  "claim": "Dietary cholesterol appears to have little or no effect on blood cholesterol levels.",
+  "kind": "effect",
+  "bin": "now",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "dietary cholesterol",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "blood cholesterol",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "has_effect_on",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "m3": {
+   "ctor": "none",
+   "quant": null,
+   "subject": null,
+   "relation": null,
+   "object": null,
+   "sign": null,
+   "target": null,
+   "mediator": null,
+   "mediator_target": null,
+   "n": null,
+   "lo": null,
+   "hi": null,
+   "unit": null,
+   "quality": null,
+   "context": {
+    "taxon": null,
+    "anatomy": null,
+    "cellType": null,
+    "component": null,
+    "stage": null,
+    "condition": null
+   },
+   "blocker": "ungrounded_entity",
+   "terms": [],
+   "curie_changes": []
+  },
+  "m3_model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "m3_prompt_version": "kimball-lean-v2"
+ },
+ {
+  "id": "kimball-2.6-s15-3",
+  "page": "2.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/02%3A_The_Molecules_of_Life/2.06%3A_Carbohydrates",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 15,
+  "heading": "Disaccharides",
+  "source": "The molecular formula of each of these disaccharides is \\[C_{12}H_{22}O_{11} = 2 C_6H_{12}O_6 − H_2O\\] All sugars are very soluble in water because of their many hydroxyl groups.",
+  "claim": "Sugars are very soluble in water.",
+  "kind": "effect",
+  "bin": "now",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "sugar",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "water",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "has_solubility",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "m3": {
+   "ctor": "none",
+   "quant": null,
+   "subject": null,
+   "relation": null,
+   "object": null,
+   "sign": null,
+   "target": null,
+   "mediator": null,
+   "mediator_target": null,
+   "n": null,
+   "lo": null,
+   "hi": null,
+   "unit": null,
+   "quality": null,
+   "context": {
+    "taxon": null,
+    "anatomy": null,
+    "cellType": null,
+    "component": null,
+    "stage": null,
+    "condition": null
+   },
+   "blocker": "ungrounded_entity",
+   "terms": [],
+   "curie_changes": []
+  },
+  "m3_model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "m3_prompt_version": "kimball-lean-v2",
+  "m3_cost_usd": 0.012937500000000001
+ },
+ {
+  "id": "kimball-2.6-s15-4",
+  "page": "2.6",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/02%3A_The_Molecules_of_Life/2.06%3A_Carbohydrates",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 15,
+  "heading": "Disaccharides",
+  "source": "The molecular formula of each of these disaccharides is \\[C_{12}H_{22}O_{11} = 2 C_6H_{12}O_6 − H_2O\\] All sugars are very soluble in water because of their many hydroxyl groups.",
+  "claim": "Hydroxyl groups increase the water solubility of sugars.",
+  "kind": "effect",
+  "bin": "now",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "hydroxyl group",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "sugar",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "water",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "increases",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "m3": {
+   "ctor": "none",
+   "quant": null,
+   "subject": null,
+   "relation": null,
+   "object": null,
+   "sign": null,
+   "target": null,
+   "mediator": null,
+   "mediator_target": null,
+   "n": null,
+   "lo": null,
+   "hi": null,
+   "unit": null,
+   "quality": null,
+   "context": {
+    "taxon": null,
+    "anatomy": null,
+    "cellType": null,
+    "component": null,
+    "stage": null,
+    "condition": null
+   },
+   "blocker": "ungrounded_entity",
+   "terms": [],
+   "curie_changes": []
+  },
+  "m3_model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "m3_prompt_version": "kimball-lean-v2"
+ },
+ {
+  "id": "kimball-2.7-s11-1",
+  "page": "2.7",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/02%3A_The_Molecules_of_Life/2.07%3A_Amino_Acids",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 11,
+  "heading": "The Essential Amino Acids",
+  "source": "Two of the essential amino acids, lysine and tryptophan, are poorly represented in most plant proteins.",
+  "claim": "Lysine and tryptophan are poorly represented in most plant proteins.",
+  "kind": "quantitative",
+  "bin": "with_context",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "lysine",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "tryptophan",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "plant protein",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "represented_in",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "m3": {
+   "ctor": "none",
+   "quant": "most",
+   "subject": null,
+   "relation": null,
+   "object": null,
+   "sign": null,
+   "target": null,
+   "mediator": null,
+   "mediator_target": null,
+   "n": null,
+   "lo": null,
+   "hi": null,
+   "unit": null,
+   "quality": null,
+   "context": {
+    "taxon": null,
+    "anatomy": null,
+    "cellType": null,
+    "component": null,
+    "stage": null,
+    "condition": null
+   },
+   "blocker": "ungrounded_entity",
+   "terms": [],
+   "curie_changes": []
+  },
+  "m3_model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "m3_prompt_version": "kimball-lean-v2",
+  "m3_cost_usd": 0.0110065
+ },
+ {
+  "id": "kimball-2.8-s20-2",
+  "page": "2.8",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/02%3A_The_Molecules_of_Life/2.08%3A_Enantiomers",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 20,
+  "heading": "Example 2.8.2: Albuterol",
+  "source": "Only one of them is effective, and the other may be responsible for the occasional unpleasant side-effects associated with the drug (which is used to dilate the bronchi, e.g, during an attack of asthma).",
+  "claim": "The other albuterol enantiomer may cause occasional unpleasant side effects.",
+  "kind": "effect",
+  "bin": "now",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "albuterol",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "enantiomer",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "side effect",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "may cause",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "m3": {
+   "ctor": "none",
+   "quant": null,
+   "subject": null,
+   "relation": null,
+   "object": null,
+   "sign": null,
+   "target": null,
+   "mediator": null,
+   "mediator_target": null,
+   "n": null,
+   "lo": null,
+   "hi": null,
+   "unit": null,
+   "quality": null,
+   "context": {
+    "taxon": null,
+    "anatomy": null,
+    "cellType": null,
+    "component": null,
+    "stage": null,
+    "condition": null
+   },
+   "blocker": "ungrounded_entity",
+   "terms": [],
+   "curie_changes": []
+  },
+  "m3_model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "m3_prompt_version": "kimball-lean-v2",
+  "m3_cost_usd": 0.0138147
+ },
+ {
+  "id": "kimball-2.8-s20-3",
+  "page": "2.8",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/02%3A_The_Molecules_of_Life/2.08%3A_Enantiomers",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 20,
+  "heading": "Example 2.8.2: Albuterol",
+  "source": "Only one of them is effective, and the other may be responsible for the occasional unpleasant side-effects associated with the drug (which is used to dilate the bronchi, e.g, during an attack of asthma).",
+  "claim": "Albuterol is used to dilate the bronchi during an asthma attack.",
+  "kind": "effect",
+  "bin": "with_context",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "albuterol",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "bronchus",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "dilates",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "m3": {
+   "ctor": "none",
+   "quant": null,
+   "subject": "CHEBI:2549",
+   "relation": null,
+   "object": null,
+   "sign": null,
+   "target": null,
+   "mediator": null,
+   "mediator_target": null,
+   "n": null,
+   "lo": null,
+   "hi": null,
+   "unit": null,
+   "quality": null,
+   "context": {
+    "taxon": null,
+    "anatomy": null,
+    "cellType": null,
+    "component": null,
+    "stage": null,
+    "condition": {
+     "kind": "organism",
+     "curie": "MONDO:0004979"
+    }
+   },
+   "blocker": "ungrounded_entity",
+   "terms": [
+    {
+     "curie": "CHEBI:2549",
+     "label": "albuterol"
+    },
+    {
+     "curie": "MONDO:0004979",
+     "label": "asthma"
+    }
+   ],
+   "curie_changes": []
+  },
+  "m3_model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "m3_prompt_version": "kimball-lean-v2"
+ },
+ {
+  "id": "kimball-2.10-s7-6",
+  "page": "2.10",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/02%3A_The_Molecules_of_Life/2.10%3A_Proteins",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 7,
+  "heading": "",
+  "source": "[Examples: Collagens] (Plants and many microbes depend more on carbohydrates, e.g., cellulose, for support, but these are synthesized by enzymes.); The transport of materials in body fluids depends of proteins.; The receptors for hormones and other signaling molecules are proteins.; Proteins are an essential nutrient for heterotrophs.; The transcription factors that turn genes on and off to guide the differentiation of the cell and its later responsiveness to signals reaching it are proteins.; and many more — proteins are truly the physical basis of life.",
+  "claim": "Transcription factors turn genes on and off.",
+  "kind": "effect",
+  "bin": "now",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "transcription factor",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "gene",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "regulates",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "m3": {
+   "ctor": "none",
+   "quant": null,
+   "subject": null,
+   "relation": null,
+   "object": null,
+   "sign": null,
+   "target": null,
+   "mediator": null,
+   "mediator_target": null,
+   "n": null,
+   "lo": null,
+   "hi": null,
+   "unit": null,
+   "quality": null,
+   "context": {
+    "taxon": null,
+    "anatomy": null,
+    "cellType": null,
+    "component": null,
+    "stage": null,
+    "condition": null
+   },
+   "blocker": "no_sign",
+   "terms": [],
+   "curie_changes": []
+  },
+  "m3_model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "m3_prompt_version": "kimball-lean-v2",
+  "m3_cost_usd": 0.04377760000000001
+ },
+ {
+  "id": "kimball-2.10-s20-3",
+  "page": "2.10",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/02%3A_The_Molecules_of_Life/2.10%3A_Proteins",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 20,
+  "heading": "How proteins get their shape",
+  "source": "changes in pH (alters electrostatic interactions between charged amino acids) changes in salt concentration (does the same); changes in temperature (higher temperatures reduce the strength of hydrogen bonds); presence of reducing agents (break S-S bonds between cysteines) None of these agents breaks peptide bonds, so the primary structure of a protein remains intact when it is denatured.",
+  "claim": "Higher temperatures reduce the strength of hydrogen bonds.",
+  "kind": "effect",
+  "bin": "now",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "temperature",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "hydrogen bond",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "decreases",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "m3": {
+   "ctor": "none",
+   "quant": null,
+   "subject": null,
+   "relation": null,
+   "object": null,
+   "sign": null,
+   "target": null,
+   "mediator": null,
+   "mediator_target": null,
+   "n": null,
+   "lo": null,
+   "hi": null,
+   "unit": null,
+   "quality": null,
+   "context": {
+    "taxon": null,
+    "anatomy": null,
+    "cellType": null,
+    "component": null,
+    "stage": null,
+    "condition": null
+   },
+   "blocker": "ungrounded_entity",
+   "terms": [],
+   "curie_changes": []
+  },
+  "m3_model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "m3_prompt_version": "kimball-lean-v2"
+ },
+ {
+  "id": "kimball-2.10-s20-4",
+  "page": "2.10",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/02%3A_The_Molecules_of_Life/2.10%3A_Proteins",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 20,
+  "heading": "How proteins get their shape",
+  "source": "changes in pH (alters electrostatic interactions between charged amino acids) changes in salt concentration (does the same); changes in temperature (higher temperatures reduce the strength of hydrogen bonds); presence of reducing agents (break S-S bonds between cysteines) None of these agents breaks peptide bonds, so the primary structure of a protein remains intact when it is denatured.",
+  "claim": "Reducing agents break S-S bonds between cysteines.",
+  "kind": "effect",
+  "bin": "now",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "reducing agent",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "disulfide bond",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "cysteine",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "decreases",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "m3": {
+   "ctor": "none",
+   "quant": null,
+   "subject": null,
+   "relation": null,
+   "object": null,
+   "sign": null,
+   "target": null,
+   "mediator": null,
+   "mediator_target": null,
+   "n": null,
+   "lo": null,
+   "hi": null,
+   "unit": null,
+   "quality": null,
+   "context": {
+    "taxon": null,
+    "anatomy": null,
+    "cellType": null,
+    "component": null,
+    "stage": null,
+    "condition": null
+   },
+   "blocker": "ungrounded_entity",
+   "terms": [],
+   "curie_changes": []
+  },
+  "m3_model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "m3_prompt_version": "kimball-lean-v2"
+ },
+ {
+  "id": "kimball-2.10-s21-1",
+  "page": "2.10",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/02%3A_The_Molecules_of_Life/2.10%3A_Proteins",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 21,
+  "heading": "How proteins get their shape",
+  "source": "When a protein is denatured, it loses its function.",
+  "claim": "A denatured protein loses its function.",
+  "kind": "effect",
+  "bin": "now",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "denatured protein",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "protein function",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "decreases",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "m3": {
+   "ctor": "none",
+   "quant": null,
+   "subject": null,
+   "relation": null,
+   "object": null,
+   "sign": null,
+   "target": null,
+   "mediator": null,
+   "mediator_target": null,
+   "n": null,
+   "lo": null,
+   "hi": null,
+   "unit": null,
+   "quality": null,
+   "context": {
+    "taxon": null,
+    "anatomy": null,
+    "cellType": null,
+    "component": null,
+    "stage": null,
+    "condition": null
+   },
+   "blocker": "ungrounded_entity",
+   "terms": [],
+   "curie_changes": []
+  },
+  "m3_model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "m3_prompt_version": "kimball-lean-v2"
+ },
+ {
+  "id": "kimball-2.10-s22-1",
+  "page": "2.10",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/02%3A_The_Molecules_of_Life/2.10%3A_Proteins",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 22,
+  "heading": "Example 2.10.1",
+  "source": "A denatured antibody no longer can bind its antigen.",
+  "claim": "A denatured antibody can no longer bind its antigen.",
+  "kind": "effect",
+  "bin": "now",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "antibody",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "antigen",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "decreases_binding",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "m3": {
+   "ctor": "none",
+   "quant": null,
+   "subject": null,
+   "relation": null,
+   "object": null,
+   "sign": null,
+   "target": null,
+   "mediator": null,
+   "mediator_target": null,
+   "n": null,
+   "lo": null,
+   "hi": null,
+   "unit": null,
+   "quality": null,
+   "context": {
+    "taxon": null,
+    "anatomy": null,
+    "cellType": null,
+    "component": null,
+    "stage": null,
+    "condition": null
+   },
+   "blocker": "ungrounded_entity",
+   "terms": [],
+   "curie_changes": []
+  },
+  "m3_model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "m3_prompt_version": "kimball-lean-v2"
+ },
+ {
+  "id": "kimball-2.10-s23-1",
+  "page": "2.10",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/02%3A_The_Molecules_of_Life/2.10%3A_Proteins",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 23,
+  "heading": "Example 2.10.1",
+  "source": "Often when a protein has been gently denatured and then is returned to normal physiological conditions of temperature, pH, salt concentration, etc., it spontaneously regains its function (e.g. enzymatic activity or ability to bind its antigen).",
+  "claim": "A gently denatured protein, returned to normal physiological conditions, often spontaneously regains its function.",
+  "kind": "effect",
+  "bin": "with_context",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "protein",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "physiological condition",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "restores_function",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "m3": {
+   "ctor": "none",
+   "quant": null,
+   "subject": null,
+   "relation": null,
+   "object": null,
+   "sign": null,
+   "target": null,
+   "mediator": null,
+   "mediator_target": null,
+   "n": null,
+   "lo": null,
+   "hi": null,
+   "unit": null,
+   "quality": null,
+   "context": {
+    "taxon": null,
+    "anatomy": null,
+    "cellType": null,
+    "component": null,
+    "stage": null,
+    "condition": null
+   },
+   "blocker": "ungrounded_entity",
+   "terms": [],
+   "curie_changes": []
+  },
+  "m3_model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "m3_prompt_version": "kimball-lean-v2"
+ },
+ {
+  "id": "kimball-2.10-s24-4",
+  "page": "2.10",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/02%3A_The_Molecules_of_Life/2.10%3A_Proteins",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 24,
+  "heading": "Example 2.10.1",
+  "source": "This tells us The protein has spontaneously resumed its native three-dimensional shape.; Its ability to do so is intrinsic; no outside agent was needed to get it to refold properly.; enzymes that add sugars to certain amino acids, and these may be essential for proper folding; proteins, called molecular chaperones, that may enable a newly-synthesized protein to acquire its final shape faster and more reliably than it otherwise would.",
+  "claim": "Molecular chaperones may enable a newly synthesized protein to acquire its final shape faster and more reliably.",
+  "kind": "effect",
+  "bin": "now",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "molecular chaperone",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "newly synthesized protein",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "increases_folding_speed_and_reliability",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "m3": {
+   "ctor": "none",
+   "quant": null,
+   "subject": null,
+   "relation": null,
+   "object": null,
+   "sign": null,
+   "target": null,
+   "mediator": null,
+   "mediator_target": null,
+   "n": null,
+   "lo": null,
+   "hi": null,
+   "unit": null,
+   "quality": null,
+   "context": {
+    "taxon": null,
+    "anatomy": null,
+    "cellType": null,
+    "component": null,
+    "stage": null,
+    "condition": null
+   },
+   "blocker": "ungrounded_entity",
+   "terms": [],
+   "curie_changes": []
+  },
+  "m3_model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "m3_prompt_version": "kimball-lean-v2"
+ },
+ {
+  "id": "kimball-2.10-s30-2",
+  "page": "2.10",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/02%3A_The_Molecules_of_Life/2.10%3A_Proteins",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 30,
+  "heading": "Chaperones",
+  "source": "To avoid this problem, the cells of all organisms contain molecular chaperones that stabilize newly-formed polypeptides while they fold into their proper structure.",
+  "claim": "Molecular chaperones stabilize newly formed polypeptides while they fold into their proper structure.",
+  "kind": "effect",
+  "bin": "now",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "molecular chaperone",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "polypeptide",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "stabilizes",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "m3": {
+   "ctor": "none",
+   "quant": null,
+   "subject": null,
+   "relation": null,
+   "object": null,
+   "sign": null,
+   "target": null,
+   "mediator": null,
+   "mediator_target": null,
+   "n": null,
+   "lo": null,
+   "hi": null,
+   "unit": null,
+   "quality": null,
+   "context": {
+    "taxon": null,
+    "anatomy": null,
+    "cellType": null,
+    "component": null,
+    "stage": null,
+    "condition": null
+   },
+   "blocker": "ungrounded_entity",
+   "terms": [],
+   "curie_changes": []
+  },
+  "m3_model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "m3_prompt_version": "kimball-lean-v2"
+ },
+ {
+  "id": "kimball-2.10-s34-2",
+  "page": "2.10",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/02%3A_The_Molecules_of_Life/2.10%3A_Proteins",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 34,
+  "heading": "Chaperonins",
+  "source": "The inner wall of the cylinder is lined with hydrophobic amino acids which stabilize the hydrophobic regions of the polypeptide chain while it folds safely away from the watery cytosol and other proteins outside.",
+  "claim": "Inner-wall hydrophobic amino acids stabilize hydrophobic regions of the folding polypeptide.",
+  "kind": "effect",
+  "bin": "now",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "hydrophobic amino acid",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "polypeptide",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "stabilizes",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "m3": {
+   "ctor": "none",
+   "quant": null,
+   "subject": null,
+   "relation": null,
+   "object": null,
+   "sign": null,
+   "target": null,
+   "mediator": null,
+   "mediator_target": null,
+   "n": null,
+   "lo": null,
+   "hi": null,
+   "unit": null,
+   "quality": null,
+   "context": {
+    "taxon": null,
+    "anatomy": null,
+    "cellType": null,
+    "component": null,
+    "stage": null,
+    "condition": null
+   },
+   "blocker": "ungrounded_entity",
+   "terms": [],
+   "curie_changes": []
+  },
+  "m3_model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "m3_prompt_version": "kimball-lean-v2"
+ },
+ {
+  "id": "kimball-2.10-s36-1",
+  "page": "2.10",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/02%3A_The_Molecules_of_Life/2.10%3A_Proteins",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 36,
+  "heading": "Chaperonins",
+  "source": "As mentioned above, high temperatures can denature proteins, and when a cell is exposed to high temperatures, several types of molecular chaperones swing into action.",
+  "claim": "High temperatures can denature proteins.",
+  "kind": "effect",
+  "bin": "now",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "high temperature",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "protein",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "denatures",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "m3": {
+   "ctor": "effect",
+   "quant": "some",
+   "subject": "PATO:0001305",
+   "relation": null,
+   "object": "GO:0030164",
+   "sign": "pos",
+   "target": "process",
+   "mediator": null,
+   "mediator_target": null,
+   "n": null,
+   "lo": null,
+   "hi": null,
+   "unit": null,
+   "quality": null,
+   "context": {
+    "taxon": null,
+    "anatomy": null,
+    "cellType": null,
+    "component": null,
+    "stage": null,
+    "condition": null
+   },
+   "blocker": null,
+   "terms": [
+    {
+     "curie": "PATO:0001305",
+     "label": "increased temperature"
+    },
+    {
+     "curie": "GO:0030164",
+     "label": "protein denaturation"
+    }
+   ],
+   "curie_changes": []
+  },
+  "m3_model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "m3_prompt_version": "kimball-lean-v2"
+ },
+ {
+  "id": "kimball-2.10-s36-2",
+  "page": "2.10",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/02%3A_The_Molecules_of_Life/2.10%3A_Proteins",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 36,
+  "heading": "Chaperonins",
+  "source": "As mentioned above, high temperatures can denature proteins, and when a cell is exposed to high temperatures, several types of molecular chaperones swing into action.",
+  "claim": "Exposure of a cell to high temperature activates several types of molecular chaperones.",
+  "kind": "effect",
+  "bin": "with_context",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "high temperature",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "molecular chaperone",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "activates",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "m3": {
+   "ctor": "none",
+   "quant": null,
+   "subject": null,
+   "relation": null,
+   "object": null,
+   "sign": null,
+   "target": null,
+   "mediator": null,
+   "mediator_target": null,
+   "n": null,
+   "lo": null,
+   "hi": null,
+   "unit": null,
+   "quality": null,
+   "context": {
+    "taxon": null,
+    "anatomy": null,
+    "cellType": null,
+    "component": null,
+    "stage": null,
+    "condition": null
+   },
+   "blocker": "ungrounded_entity",
+   "terms": [],
+   "curie_changes": []
+  },
+  "m3_model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "m3_prompt_version": "kimball-lean-v2"
+ },
+ {
+  "id": "kimball-2.10-s38-1",
+  "page": "2.10",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/02%3A_The_Molecules_of_Life/2.10%3A_Proteins",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 38,
+  "heading": "Chaperonins",
+  "source": "Not only do molecular chaperones assist in the folding of newly-synthesized proteins, but some of them can also unfold aggregated proteins and then refold the protein properly.",
+  "claim": "Molecular chaperones assist the folding of newly synthesized proteins.",
+  "kind": "effect",
+  "bin": "now",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "molecular chaperone",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "newly synthesized protein",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "assists_folding_of",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "m3": {
+   "ctor": "none",
+   "quant": null,
+   "subject": null,
+   "relation": null,
+   "object": null,
+   "sign": null,
+   "target": null,
+   "mediator": null,
+   "mediator_target": null,
+   "n": null,
+   "lo": null,
+   "hi": null,
+   "unit": null,
+   "quality": null,
+   "context": {
+    "taxon": null,
+    "anatomy": null,
+    "cellType": null,
+    "component": null,
+    "stage": null,
+    "condition": null
+   },
+   "blocker": "ungrounded_entity",
+   "terms": [],
+   "curie_changes": []
+  },
+  "m3_model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "m3_prompt_version": "kimball-lean-v2"
+ },
+ {
+  "id": "kimball-2.10-s38-2",
+  "page": "2.10",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/02%3A_The_Molecules_of_Life/2.10%3A_Proteins",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 38,
+  "heading": "Chaperonins",
+  "source": "Not only do molecular chaperones assist in the folding of newly-synthesized proteins, but some of them can also unfold aggregated proteins and then refold the protein properly.",
+  "claim": "Some molecular chaperones unfold aggregated proteins.",
+  "kind": "effect",
+  "bin": "now",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "molecular chaperone",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "aggregated protein",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "unfolds",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "m3": {
+   "ctor": "none",
+   "quant": "some",
+   "subject": null,
+   "relation": null,
+   "object": null,
+   "sign": null,
+   "target": null,
+   "mediator": null,
+   "mediator_target": null,
+   "n": null,
+   "lo": null,
+   "hi": null,
+   "unit": null,
+   "quality": null,
+   "context": {
+    "taxon": null,
+    "anatomy": null,
+    "cellType": null,
+    "component": null,
+    "stage": null,
+    "condition": null
+   },
+   "blocker": "ungrounded_entity",
+   "terms": [],
+   "curie_changes": []
+  },
+  "m3_model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "m3_prompt_version": "kimball-lean-v2",
+  "m3_cost_usd": 0.037481200000000006
+ },
+ {
+  "id": "kimball-2.10-s38-3",
+  "page": "2.10",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/02%3A_The_Molecules_of_Life/2.10%3A_Proteins",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 38,
+  "heading": "Chaperonins",
+  "source": "Not only do molecular chaperones assist in the folding of newly-synthesized proteins, but some of them can also unfold aggregated proteins and then refold the protein properly.",
+  "claim": "Some molecular chaperones refold aggregated proteins properly.",
+  "kind": "effect",
+  "bin": "now",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "molecular chaperone",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "aggregated protein",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "refolds",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "m3": {
+   "ctor": "none",
+   "quant": "some",
+   "subject": null,
+   "relation": null,
+   "object": null,
+   "sign": null,
+   "target": null,
+   "mediator": null,
+   "mediator_target": null,
+   "n": null,
+   "lo": null,
+   "hi": null,
+   "unit": null,
+   "quality": null,
+   "context": {
+    "taxon": null,
+    "anatomy": null,
+    "cellType": null,
+    "component": null,
+    "stage": null,
+    "condition": null
+   },
+   "blocker": "ungrounded_entity",
+   "terms": [],
+   "curie_changes": []
+  },
+  "m3_model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "m3_prompt_version": "kimball-lean-v2"
+ },
+ {
+  "id": "kimball-2.10-s39-1",
+  "page": "2.10",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/02%3A_The_Molecules_of_Life/2.10%3A_Proteins",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 39,
+  "heading": "Chaperonins",
+  "source": "Protein aggregation is the cause of disorders such as Alzheimer's disease, Huntington's disease, and prion diseases (e.g., \"mad-cow\" disease).",
+  "claim": "Protein aggregation causes disorders such as Alzheimer's disease, Huntington's disease, and prion diseases.",
+  "kind": "effect",
+  "bin": "now",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "protein aggregation",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "Alzheimer's disease",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "Huntington's disease",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "prion disease",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "causes",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "m3": {
+   "ctor": "none",
+   "quant": null,
+   "subject": null,
+   "relation": null,
+   "object": null,
+   "sign": null,
+   "target": null,
+   "mediator": null,
+   "mediator_target": null,
+   "n": null,
+   "lo": null,
+   "hi": null,
+   "unit": null,
+   "quality": null,
+   "context": {
+    "taxon": null,
+    "anatomy": null,
+    "cellType": null,
+    "component": null,
+    "stage": null,
+    "condition": null
+   },
+   "blocker": "ungrounded_entity",
+   "terms": [],
+   "curie_changes": []
+  },
+  "m3_model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "m3_prompt_version": "kimball-lean-v2"
+ },
+ {
+  "id": "kimball-2.10-s65-2",
+  "page": "2.10",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/02%3A_The_Molecules_of_Life/2.10%3A_Proteins",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 65,
+  "heading": "Importance of Tertiary structure",
+  "source": "If this is disrupted, the protein is said to be denatured, and it loses its activity.",
+  "claim": "A denatured protein loses its activity.",
+  "kind": "effect",
+  "bin": "now",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "denatured protein",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "protein activity",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "decreases",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "m3": {
+   "ctor": "none",
+   "quant": null,
+   "subject": null,
+   "relation": null,
+   "object": null,
+   "sign": null,
+   "target": null,
+   "mediator": null,
+   "mediator_target": null,
+   "n": null,
+   "lo": null,
+   "hi": null,
+   "unit": null,
+   "quality": null,
+   "context": {
+    "taxon": null,
+    "anatomy": null,
+    "cellType": null,
+    "component": null,
+    "stage": null,
+    "condition": null
+   },
+   "blocker": "ungrounded_entity",
+   "terms": [],
+   "curie_changes": []
+  },
+  "m3_model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "m3_prompt_version": "kimball-lean-v2"
+ },
+ {
+  "id": "kimball-2.10-s66-1",
+  "page": "2.10",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/02%3A_The_Molecules_of_Life/2.10%3A_Proteins",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 66,
+  "heading": "Importance of Tertiary structure",
+  "source": "Examples: denatured enzymes lose their catalytic power; denatured antibodies can no longer bind antigen A mutation in the gene encoding a protein is a frequent cause of altered tertiary structure.",
+  "claim": "Denatured enzymes lose their catalytic power.",
+  "kind": "effect",
+  "bin": "now",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "enzyme",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "catalytic power",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "decreases",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "m3": {
+   "ctor": "none",
+   "quant": null,
+   "subject": null,
+   "relation": null,
+   "object": null,
+   "sign": null,
+   "target": null,
+   "mediator": null,
+   "mediator_target": null,
+   "n": null,
+   "lo": null,
+   "hi": null,
+   "unit": null,
+   "quality": null,
+   "context": {
+    "taxon": null,
+    "anatomy": null,
+    "cellType": null,
+    "component": null,
+    "stage": null,
+    "condition": null
+   },
+   "blocker": "ungrounded_entity",
+   "terms": [],
+   "curie_changes": []
+  },
+  "m3_model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "m3_prompt_version": "kimball-lean-v2"
+ },
+ {
+  "id": "kimball-2.10-s66-2",
+  "page": "2.10",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/02%3A_The_Molecules_of_Life/2.10%3A_Proteins",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 66,
+  "heading": "Importance of Tertiary structure",
+  "source": "Examples: denatured enzymes lose their catalytic power; denatured antibodies can no longer bind antigen A mutation in the gene encoding a protein is a frequent cause of altered tertiary structure.",
+  "claim": "Denatured antibodies can no longer bind antigen.",
+  "kind": "effect",
+  "bin": "now",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "antibody",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "antigen",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "decreases_binding",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "m3": {
+   "ctor": "none",
+   "quant": null,
+   "subject": null,
+   "relation": null,
+   "object": null,
+   "sign": null,
+   "target": null,
+   "mediator": null,
+   "mediator_target": null,
+   "n": null,
+   "lo": null,
+   "hi": null,
+   "unit": null,
+   "quality": null,
+   "context": {
+    "taxon": null,
+    "anatomy": null,
+    "cellType": null,
+    "component": null,
+    "stage": null,
+    "condition": null
+   },
+   "blocker": "ungrounded_entity",
+   "terms": [],
+   "curie_changes": []
+  },
+  "m3_model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "m3_prompt_version": "kimball-lean-v2"
+ },
+ {
+  "id": "kimball-2.10-s66-3",
+  "page": "2.10",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/02%3A_The_Molecules_of_Life/2.10%3A_Proteins",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 66,
+  "heading": "Importance of Tertiary structure",
+  "source": "Examples: denatured enzymes lose their catalytic power; denatured antibodies can no longer bind antigen A mutation in the gene encoding a protein is a frequent cause of altered tertiary structure.",
+  "claim": "A mutation in the gene encoding a protein is a frequent cause of altered tertiary structure.",
+  "kind": "effect",
+  "bin": "now",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "mutation",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "gene",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "tertiary structure",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "causes",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "m3": {
+   "ctor": "none",
+   "quant": null,
+   "subject": null,
+   "relation": null,
+   "object": null,
+   "sign": null,
+   "target": null,
+   "mediator": null,
+   "mediator_target": null,
+   "n": null,
+   "lo": null,
+   "hi": null,
+   "unit": null,
+   "quality": null,
+   "context": {
+    "taxon": null,
+    "anatomy": null,
+    "cellType": null,
+    "component": null,
+    "stage": null,
+    "condition": null
+   },
+   "blocker": "ungrounded_entity",
+   "terms": [],
+   "curie_changes": []
+  },
+  "m3_model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "m3_prompt_version": "kimball-lean-v2"
+ },
+ {
+  "id": "kimball-2.10-s67-1",
+  "page": "2.10",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/02%3A_The_Molecules_of_Life/2.10%3A_Proteins",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 67,
+  "heading": "Importance of Tertiary structure",
+  "source": "Curiously, tiny amounts of the mutant version can trigger the alpha-to-beta conversion in the normal protein.",
+  "claim": "Tiny amounts of the mutant protein can trigger alpha-to-beta conversion in the normal protein.",
+  "kind": "effect",
+  "bin": "now",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "mutant protein",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "normal protein",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "beta conformation",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "triggers",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "m3": {
+   "ctor": "none",
+   "quant": null,
+   "subject": null,
+   "relation": null,
+   "object": null,
+   "sign": null,
+   "target": null,
+   "mediator": null,
+   "mediator_target": null,
+   "n": null,
+   "lo": null,
+   "hi": null,
+   "unit": null,
+   "quality": null,
+   "context": {
+    "taxon": null,
+    "anatomy": null,
+    "cellType": null,
+    "component": null,
+    "stage": null,
+    "condition": null
+   },
+   "blocker": "ungrounded_entity",
+   "terms": [],
+   "curie_changes": []
+  },
+  "m3_model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "m3_prompt_version": "kimball-lean-v2"
+ },
+ {
+  "id": "kimball-2.10-s70-1",
+  "page": "2.10",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/02%3A_The_Molecules_of_Life/2.10%3A_Proteins",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 70,
+  "heading": "Importance of Tertiary structure",
+  "source": "A number of other proteins altered by a point mutation in the gene encoding them, e.g., fibrinogen; lysozyme; transthyretin (a serum protein that transports thyroxin and retinol (vitamin A) in the blood); can form insoluble amyloid deposits in humans.",
+  "claim": "Proteins altered by point mutation, such as fibrinogen, lysozyme, and transthyretin, can form insoluble amyloid deposits in humans.",
+  "kind": "effect",
+  "bin": "with_context",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "fibrinogen",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "lysozyme",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "transthyretin",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "amyloid deposit",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "human",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "forms",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "m3": {
+   "ctor": "none",
+   "quant": null,
+   "subject": null,
+   "relation": null,
+   "object": null,
+   "sign": null,
+   "target": null,
+   "mediator": null,
+   "mediator_target": null,
+   "n": null,
+   "lo": null,
+   "hi": null,
+   "unit": null,
+   "quality": null,
+   "context": {
+    "taxon": "NCBITaxon:9606",
+    "anatomy": null,
+    "cellType": null,
+    "component": null,
+    "stage": null,
+    "condition": null
+   },
+   "blocker": "ungrounded_entity",
+   "terms": [
+    {
+     "curie": "NCBITaxon:9606",
+     "label": "Homo sapiens"
+    }
+   ],
+   "curie_changes": []
+  },
+  "m3_model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "m3_prompt_version": "kimball-lean-v2"
+ },
+ {
+  "id": "kimball-2.11-s5-1",
+  "page": "2.11",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/02%3A_The_Molecules_of_Life/2.11%3A_Rules_of_Protein_Structure",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 5,
+  "heading": "",
+  "source": "A number of agents can disrupt this structure thus denaturing the protein.",
+  "claim": "A number of agents can disrupt protein three-dimensional structure, thereby denaturing the protein.",
+  "kind": "effect",
+  "bin": "now",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "denaturing agent",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "protein three-dimensional structure",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "protein",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "disrupts",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "m3": {
+   "ctor": "none",
+   "quant": null,
+   "subject": null,
+   "relation": null,
+   "object": null,
+   "sign": null,
+   "target": null,
+   "mediator": null,
+   "mediator_target": null,
+   "n": null,
+   "lo": null,
+   "hi": null,
+   "unit": null,
+   "quality": null,
+   "context": {
+    "taxon": null,
+    "anatomy": null,
+    "cellType": null,
+    "component": null,
+    "stage": null,
+    "condition": null
+   },
+   "blocker": "ungrounded_entity",
+   "terms": [],
+   "curie_changes": []
+  },
+  "m3_model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "m3_prompt_version": "kimball-lean-v2",
+  "m3_cost_usd": 0.0359483
+ },
+ {
+  "id": "kimball-2.11-s6-1",
+  "page": "2.11",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/02%3A_The_Molecules_of_Life/2.11%3A_Rules_of_Protein_Structure",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 6,
+  "heading": "",
+  "source": "changes in pH (alters electrostatic interactions between charged amino acids) changes in salt concentration (does the same); changes in temperature (higher temperatures reduce the strength of hydrogen bonds); presence of reducing agents (break S-S bonds between cysteines) Often when a protein has been gently denatured and then is returned to normal physiological conditions of temperature, pH, salt concentration, etc., it spontaneously regains its function (e.g. enzymatic activity or ability to bind its antigen).",
+  "claim": "Changes in pH alter electrostatic interactions between charged amino acids.",
+  "kind": "effect",
+  "bin": "now",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "pH",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "electrostatic interaction",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "charged amino acid",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "alters",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "m3": {
+   "ctor": "none",
+   "quant": null,
+   "subject": null,
+   "relation": null,
+   "object": null,
+   "sign": null,
+   "target": null,
+   "mediator": null,
+   "mediator_target": null,
+   "n": null,
+   "lo": null,
+   "hi": null,
+   "unit": null,
+   "quality": null,
+   "context": {
+    "taxon": null,
+    "anatomy": null,
+    "cellType": null,
+    "component": null,
+    "stage": null,
+    "condition": null
+   },
+   "blocker": "ungrounded_entity",
+   "terms": [],
+   "curie_changes": []
+  },
+  "m3_model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "m3_prompt_version": "kimball-lean-v2"
+ },
+ {
+  "id": "kimball-2.11-s6-2",
+  "page": "2.11",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/02%3A_The_Molecules_of_Life/2.11%3A_Rules_of_Protein_Structure",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 6,
+  "heading": "",
+  "source": "changes in pH (alters electrostatic interactions between charged amino acids) changes in salt concentration (does the same); changes in temperature (higher temperatures reduce the strength of hydrogen bonds); presence of reducing agents (break S-S bonds between cysteines) Often when a protein has been gently denatured and then is returned to normal physiological conditions of temperature, pH, salt concentration, etc., it spontaneously regains its function (e.g. enzymatic activity or ability to bind its antigen).",
+  "claim": "Changes in salt concentration alter electrostatic interactions between charged amino acids.",
+  "kind": "effect",
+  "bin": "now",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "salt concentration",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "electrostatic interaction",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "charged amino acid",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "alters",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "m3": {
+   "ctor": "none",
+   "quant": null,
+   "subject": null,
+   "relation": null,
+   "object": null,
+   "sign": null,
+   "target": null,
+   "mediator": null,
+   "mediator_target": null,
+   "n": null,
+   "lo": null,
+   "hi": null,
+   "unit": null,
+   "quality": null,
+   "context": {
+    "taxon": null,
+    "anatomy": null,
+    "cellType": null,
+    "component": null,
+    "stage": null,
+    "condition": null
+   },
+   "blocker": "ungrounded_entity",
+   "terms": [],
+   "curie_changes": []
+  },
+  "m3_model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "m3_prompt_version": "kimball-lean-v2"
+ },
+ {
+  "id": "kimball-2.11-s6-3",
+  "page": "2.11",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/02%3A_The_Molecules_of_Life/2.11%3A_Rules_of_Protein_Structure",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 6,
+  "heading": "",
+  "source": "changes in pH (alters electrostatic interactions between charged amino acids) changes in salt concentration (does the same); changes in temperature (higher temperatures reduce the strength of hydrogen bonds); presence of reducing agents (break S-S bonds between cysteines) Often when a protein has been gently denatured and then is returned to normal physiological conditions of temperature, pH, salt concentration, etc., it spontaneously regains its function (e.g. enzymatic activity or ability to bind its antigen).",
+  "claim": "Higher temperatures reduce the strength of hydrogen bonds.",
+  "kind": "effect",
+  "bin": "now",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "temperature",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "hydrogen bond",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "decreases strength of",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "m3": {
+   "ctor": "none",
+   "quant": null,
+   "subject": null,
+   "relation": null,
+   "object": null,
+   "sign": null,
+   "target": null,
+   "mediator": null,
+   "mediator_target": null,
+   "n": null,
+   "lo": null,
+   "hi": null,
+   "unit": null,
+   "quality": null,
+   "context": {
+    "taxon": null,
+    "anatomy": null,
+    "cellType": null,
+    "component": null,
+    "stage": null,
+    "condition": null
+   },
+   "blocker": "ungrounded_entity",
+   "terms": [],
+   "curie_changes": []
+  },
+  "m3_model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "m3_prompt_version": "kimball-lean-v2"
+ },
+ {
+  "id": "kimball-2.11-s6-4",
+  "page": "2.11",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/02%3A_The_Molecules_of_Life/2.11%3A_Rules_of_Protein_Structure",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 6,
+  "heading": "",
+  "source": "changes in pH (alters electrostatic interactions between charged amino acids) changes in salt concentration (does the same); changes in temperature (higher temperatures reduce the strength of hydrogen bonds); presence of reducing agents (break S-S bonds between cysteines) Often when a protein has been gently denatured and then is returned to normal physiological conditions of temperature, pH, salt concentration, etc., it spontaneously regains its function (e.g. enzymatic activity or ability to bind its antigen).",
+  "claim": "Reducing agents break S-S bonds between cysteines.",
+  "kind": "effect",
+  "bin": "now",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "reducing agent",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "S-S bond",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "cysteine",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "breaks",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "m3": {
+   "ctor": "none",
+   "quant": null,
+   "subject": null,
+   "relation": null,
+   "object": null,
+   "sign": null,
+   "target": null,
+   "mediator": null,
+   "mediator_target": null,
+   "n": null,
+   "lo": null,
+   "hi": null,
+   "unit": null,
+   "quality": null,
+   "context": {
+    "taxon": null,
+    "anatomy": null,
+    "cellType": null,
+    "component": null,
+    "stage": null,
+    "condition": null
+   },
+   "blocker": "ungrounded_entity",
+   "terms": [],
+   "curie_changes": []
+  },
+  "m3_model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "m3_prompt_version": "kimball-lean-v2"
+ },
+ {
+  "id": "kimball-2.11-s6-5",
+  "page": "2.11",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/02%3A_The_Molecules_of_Life/2.11%3A_Rules_of_Protein_Structure",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 6,
+  "heading": "",
+  "source": "changes in pH (alters electrostatic interactions between charged amino acids) changes in salt concentration (does the same); changes in temperature (higher temperatures reduce the strength of hydrogen bonds); presence of reducing agents (break S-S bonds between cysteines) Often when a protein has been gently denatured and then is returned to normal physiological conditions of temperature, pH, salt concentration, etc., it spontaneously regains its function (e.g. enzymatic activity or ability to bind its antigen).",
+  "claim": "A gently denatured protein often spontaneously regains its function (such as enzymatic activity or antigen binding) when returned to normal physiological conditions of temperature, pH and salt concentration.",
+  "kind": "effect",
+  "bin": "with_context",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "denatured protein",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "enzymatic activity",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "antigen binding",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "physiological condition",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "regains function after return to",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "m3": {
+   "ctor": "none",
+   "quant": null,
+   "subject": null,
+   "relation": null,
+   "object": null,
+   "sign": null,
+   "target": null,
+   "mediator": null,
+   "mediator_target": null,
+   "n": null,
+   "lo": null,
+   "hi": null,
+   "unit": null,
+   "quality": null,
+   "context": {
+    "taxon": null,
+    "anatomy": null,
+    "cellType": null,
+    "component": null,
+    "stage": null,
+    "condition": null
+   },
+   "blocker": "context_required",
+   "terms": [],
+   "curie_changes": []
+  },
+  "m3_model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "m3_prompt_version": "kimball-lean-v2"
+ },
+ {
+  "id": "kimball-2.11-s10-2",
+  "page": "2.11",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/02%3A_The_Molecules_of_Life/2.11%3A_Rules_of_Protein_Structure",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 10,
+  "heading": "",
+  "source": "These proteins, called molecular chaperones, enable a newly-synthesized protein to acquire its final shape faster and more reliably than it otherwise would.",
+  "claim": "Molecular chaperones increase the speed with which a newly synthesized protein acquires its final shape.",
+  "kind": "effect",
+  "bin": "now",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "molecular chaperone",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "newly synthesized protein",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "folding speed",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "increases",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "m3": {
+   "ctor": "none",
+   "quant": null,
+   "subject": null,
+   "relation": null,
+   "object": null,
+   "sign": null,
+   "target": null,
+   "mediator": null,
+   "mediator_target": null,
+   "n": null,
+   "lo": null,
+   "hi": null,
+   "unit": null,
+   "quality": null,
+   "context": {
+    "taxon": null,
+    "anatomy": null,
+    "cellType": null,
+    "component": null,
+    "stage": null,
+    "condition": null
+   },
+   "blocker": "ungrounded_entity",
+   "terms": [],
+   "curie_changes": []
+  },
+  "m3_model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "m3_prompt_version": "kimball-lean-v2"
+ },
+ {
+  "id": "kimball-2.11-s10-3",
+  "page": "2.11",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/02%3A_The_Molecules_of_Life/2.11%3A_Rules_of_Protein_Structure",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 10,
+  "heading": "",
+  "source": "These proteins, called molecular chaperones, enable a newly-synthesized protein to acquire its final shape faster and more reliably than it otherwise would.",
+  "claim": "Molecular chaperones increase the reliability with which a newly synthesized protein acquires its final shape.",
+  "kind": "effect",
+  "bin": "now",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "molecular chaperone",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "newly synthesized protein",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "folding reliability",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "increases",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "m3": {
+   "ctor": "none",
+   "quant": null,
+   "subject": null,
+   "relation": null,
+   "object": null,
+   "sign": null,
+   "target": null,
+   "mediator": null,
+   "mediator_target": null,
+   "n": null,
+   "lo": null,
+   "hi": null,
+   "unit": null,
+   "quality": null,
+   "context": {
+    "taxon": null,
+    "anatomy": null,
+    "cellType": null,
+    "component": null,
+    "stage": null,
+    "condition": null
+   },
+   "blocker": "ungrounded_entity",
+   "terms": [],
+   "curie_changes": []
+  },
+  "m3_model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "m3_prompt_version": "kimball-lean-v2"
+ },
+ {
+  "id": "kimball-2.11-s15-3",
+  "page": "2.11",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/02%3A_The_Molecules_of_Life/2.11%3A_Rules_of_Protein_Structure",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 15,
+  "heading": "Chaperones",
+  "source": "Ideally, these should be their own, but there is the danger that they could associate with nearby proteins instead — leading to aggregation and a failure to form the proper tertiary structure.",
+  "claim": "Association of hydrophobic amino acids with nearby proteins leads to aggregation.",
+  "kind": "effect",
+  "bin": "now",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "hydrophobic amino acid",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "nearby protein",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "aggregation",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "increases",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "m3": {
+   "ctor": "none",
+   "quant": null,
+   "subject": null,
+   "relation": null,
+   "object": null,
+   "sign": null,
+   "target": null,
+   "mediator": null,
+   "mediator_target": null,
+   "n": null,
+   "lo": null,
+   "hi": null,
+   "unit": null,
+   "quality": null,
+   "context": {
+    "taxon": null,
+    "anatomy": null,
+    "cellType": null,
+    "component": null,
+    "stage": null,
+    "condition": null
+   },
+   "blocker": "ungrounded_entity",
+   "terms": [],
+   "curie_changes": []
+  },
+  "m3_model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "m3_prompt_version": "kimball-lean-v2"
+ },
+ {
+  "id": "kimball-2.11-s15-4",
+  "page": "2.11",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/02%3A_The_Molecules_of_Life/2.11%3A_Rules_of_Protein_Structure",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 15,
+  "heading": "Chaperones",
+  "source": "Ideally, these should be their own, but there is the danger that they could associate with nearby proteins instead — leading to aggregation and a failure to form the proper tertiary structure.",
+  "claim": "Aggregation leads to failure to form the proper tertiary structure.",
+  "kind": "effect",
+  "bin": "now",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "aggregation",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "tertiary structure",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "decreases formation of",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "m3": {
+   "ctor": "none",
+   "quant": null,
+   "subject": null,
+   "relation": null,
+   "object": null,
+   "sign": null,
+   "target": null,
+   "mediator": null,
+   "mediator_target": null,
+   "n": null,
+   "lo": null,
+   "hi": null,
+   "unit": null,
+   "quality": null,
+   "context": {
+    "taxon": null,
+    "anatomy": null,
+    "cellType": null,
+    "component": null,
+    "stage": null,
+    "condition": null
+   },
+   "blocker": "ungrounded_entity",
+   "terms": [],
+   "curie_changes": []
+  },
+  "m3_model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "m3_prompt_version": "kimball-lean-v2"
+ },
+ {
+  "id": "kimball-2.12-s3-1",
+  "page": "2.12",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/02%3A_The_Molecules_of_Life/2.12%3A_Glycoproteins",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 3,
+  "heading": "",
+  "source": "Their presence makes glycoproteins far more hydrophilic than they would be otherwise and are often essential for the proper folding of the protein into its tertiary structure Most of the proteins exposed to the watery surroundings at the surface of cells are glycoproteins.",
+  "claim": "The presence of carbohydrate makes glycoproteins far more hydrophilic than they would be otherwise.",
+  "kind": "effect",
+  "bin": "now",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "carbohydrate",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "glycoprotein",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "hydrophilicity",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "increases",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "m3": {
+   "ctor": "effect",
+   "quant": null,
+   "subject": "CHEBI:16646",
+   "relation": null,
+   "object": "PATO:0001886",
+   "sign": "pos",
+   "target": "phenotype",
+   "mediator": null,
+   "mediator_target": null,
+   "n": null,
+   "lo": null,
+   "hi": null,
+   "unit": null,
+   "quality": null,
+   "context": {
+    "taxon": null,
+    "anatomy": null,
+    "cellType": null,
+    "component": null,
+    "stage": null,
+    "condition": null
+   },
+   "blocker": "other",
+   "terms": [
+    {
+     "curie": "CHEBI:16646",
+     "label": "carbohydrate"
+    },
+    {
+     "curie": "PATO:0001886",
+     "label": "hydrophilicity"
+    }
+   ],
+   "curie_changes": []
+  },
+  "m3_model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "m3_prompt_version": "kimball-lean-v2",
+  "m3_cost_usd": 0.010752600000000001
+ },
+ {
+  "id": "kimball-2.14-s4-3",
+  "page": "2.14",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/02%3A_The_Molecules_of_Life/2.14%3A_Proteomics",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 4,
+  "heading": "Transcriptome",
+  "source": "Varies with the differentiated state of the cell and the activity of the transcription factors that turn gene transcription on (and off).",
+  "claim": "Transcription factors turn gene transcription on and off.",
+  "kind": "effect",
+  "bin": "now",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "transcription factor",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "gene transcription",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "turns on and off",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "m3": {
+   "ctor": "effect",
+   "quant": null,
+   "subject": "GO:0003700",
+   "relation": null,
+   "object": "GO:0006351",
+   "sign": "pos",
+   "target": "process",
+   "mediator": null,
+   "mediator_target": null,
+   "n": null,
+   "lo": null,
+   "hi": null,
+   "unit": null,
+   "quality": null,
+   "context": {
+    "taxon": null,
+    "anatomy": null,
+    "cellType": null,
+    "component": null,
+    "stage": null,
+    "condition": null
+   },
+   "blocker": "disjunction",
+   "terms": [
+    {
+     "curie": "GO:0003700",
+     "label": "DNA-binding transcription factor activity"
+    },
+    {
+     "curie": "GO:0006351",
+     "label": "DNA-templated transcription"
+    }
+   ],
+   "curie_changes": []
+  },
+  "m3_model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "m3_prompt_version": "kimball-lean-v2",
+  "m3_cost_usd": 0.010989299999999999
+ }
+]

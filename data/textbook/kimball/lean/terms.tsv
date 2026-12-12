@@ -1,0 +1,407 @@
+curie	status	label	go_namespace	synonyms
+CHEBI:134024	ok	chlorofluorocarbon		CFC|CFCs|chlorofluorocarbons
+CHEBI:13941	ok	carbamate		Carbamat|Karbamat|carbamate ion|carbamate|carbamate|carbamic acid, ion(1-)
+CHEBI:15333	ok	zeatin		2-methyl-4-(9H-purin-6-ylamino)but-2-en-1-ol|2-methyl-4-(9H-purin-6-ylamino)but-2-en-1-ol|zeatin
+CHEBI:15355	ok	acetylcholine		2-acetyloxy-N,N,N-trimethylethanaminium|2-acetyloxy-N,N,N-trimethylethanaminium|ACETYLCHOLINE|ACh|Acetylcholine|Azetylcholin|O-Acetylcholine|acetylcholine|choline acetate
+CHEBI:15377	ok	water		BOUND WATER|H(2)O|H2O|HOH|WATER|WATER|Wasser|Water|Water|[OH2]|acqua|agua|aqua|dihydridooxygen|dihydrogen oxide|eau|hydrogen hydroxide|oxidane|oxidane|water|water
+CHEBI:15378	ok	hydron		H(+)|H+|Hydron|hydrogen(1+)|hydrogen(1+)|hydron|hydron
+CHEBI:15379	ok	dioxygen		Disauerstoff|E 948|E-948|E948|O(2)|O2|OXYGEN MOLECULE|Oxygen|Oxygen|[OO]|dioxygen|dioxygen|dioxygene|molecular oxygen
+CHEBI:15422	ok	ATP		ADENOSINE-5'-TRIPHOSPHATE|ATP|Adenosine 5'-triphosphate|Adenosine triphosphate|Adephos|Adetol|Adynol|Atipi|Atriphos|Cardenosine|Fosfobion|Glucobasin|H4atp|Myotriphos|Triadenyl|Triphosphaden|adenosine 5'-(tetrahydrogen triphosphate)|adenosine 5'-(tetrahydrogen triphosphate)
+CHEBI:15767	ok	dichloromethane		DCM|Dichlormethan|Dichloromethane|Dichloromethane|Methylenchlorid|Methylene chloride|Methylene dichloride|chlorure de methylene|dichloromethane|dichloromethane|methane dichloride|methylene bichloride
+CHEBI:16040	ok	cytosine		4-amino-2(1H)-pyrimidinone|4-amino-2-hydroxypyrimidine|4-aminopyrimidin-2(1H)-one|4-aminopyrimidin-2(1H)-one|C|Cyt|Cytosin|Cytosine|Lamivudine impurity c rs|Lamivudine impurity c|NSC-27787|Zytosin|cytosine
+CHEBI:16130	ok	DDT		1,1'-(2,2,2-trichloroethylidene)bis[4-chlorobenzene]|1,1,1-Trichloro-2,2-bis(4-chlorophenyl)ethane|1,1,1-Trichloro-2,2-bis-(4'-chlorophenyl)ethane|1,1,1-trichloro-2,2-bis(4-chlorophenyl)ethane|1,1-bis(4-chlorophenyl)-2,2,2-trichloroethane|1-chloro-4-[2,2,2-trichloro-1-(4-chlorophenyl)ethyl]benzene|1-chloro-4-[2,2,2-trichloro-1-(4-chlorophenyl)ethyl]benzene|4,4'-DDT|Clofenotane|DDT|Ddt, p,p'-|Dichlorodiphenyltrichloroethane|ENT-1506|NSC-8939|alpha,alpha-bis(p-chlorophenyl)-beta,beta,beta-trichlorethane|chlorophenothane|clofenotane|clofenotano|dichlorodiphenyltrichloroethane|p,p'-DDT|p,p'-dichlorodiphenyltrichloroethane
+CHEBI:16183	ok	methane		CH4|Methan|Methane|Methane|marsh gas|metano|methane|methane|methyl hydride|tetrahydridocarbon|tetrahydridocarbon
+CHEBI:16301	ok	nitrite		NITRITE ION|NO2|NO2(-)|Nitrit|Nitrite|Nitrite|[NO2](-)|dioxidonitrate(1-)|dioxidonitrate(1-)|dioxonitrate(1-)|dioxonitrate(1-)|dioxonitrate(III)|dioxonitrate(III)|nitrite anion|nitrite|nitrite|nitrite(1-)|nitrous acid, ion(1-)
+CHEBI:16526	ok	carbon dioxide		CARBON DIOXIDE|CARBON DIOXIDE|CO(2)|CO2|Carbon dioxide|Carbon dioxide|Dry ice (solid form)|E 290|E-290|E290|INS NO.290|INS-290|NSC-81688|R-744|[CO2]|carbon dioxide|carbon dioxide|carbonic anhydride|dioxidocarbon|dioxidocarbon|methanedione|methanedione
+CHEBI:16646	ok	carbohydrate		Kohlenhydrat|Kohlenhydrate|a carbohydrate|carbohidrato|carbohidratos|carbohydrate|carbohydrate|carbohydrates|carbohydrates|glucide|glucides|glucido|glucidos|hydrates de carbone|saccharide|saccharides|saccharidum
+CHEBI:16688	ok	ecdysone		(22R)-2beta,3beta,14,22,25-pentahydroxy-5beta-cholest-7-en-6-one|(22R)-2beta,3beta,14alpha,22,25-pentahydroxy-5beta-cholest-7-en-6-one|(2beta,3beta,5beta,22R)-2,3,14,22,25-pentahydroxycholest-7-en-6-one|(2beta,3beta,5beta,22R)-2,3,14,22,25-pentahydroxycholest-7-en-6-one|Ecdysone|ecdysone
+CHEBI:16842	ok	formaldehyde		FORMALDEHYDE|FORMALIN|Formaldehyd|Formaldehyde|Formaldehyde|Formalin|Methanal|Methylene oxide|Oxomethane|Oxomethylene|formaldehyde|formaldehyde
+CHEBI:16991	ok	deoxyribonucleic acid		(Deoxyribonucleotide)m|(Deoxyribonucleotide)n|(Deoxyribonucleotide)n+m|DNA|DNAn|DNAn+1|DNS|Deoxyribonucleic acid|Desoxyribonukleinsaeure|deoxyribonucleic acids|deoxyribonucleic acids|desoxyribose nucleic acid|thymus nucleic acid
+CHEBI:17076	ok	streptomycin		2,4-Diguanidino-3,5,6-trihydroxycyclohexyl 5-deoxy-2-O-(2-deoxy-2-methylamino-alpha-L-glucopyranosyl)-3-C-formyl-beta-L-lyxopentanofuranoside|Kantrex|N,N'''-[(1R,2R,3S,4R,5R,6S)-4-{5-deoxy-2-O-[2-deoxy-2-(methylamino)-alpha-L-glucopyranosyl]-3-C-formyl-alpha-L-lyxofuranosyloxy}-2,5,6-trihydroxycyclohexane-1,3-diyl]diguanidine|N,N'''-[(1R,2R,3S,4R,5R,6S)-4-{5-deoxy-2-O-[2-deoxy-2-(methylamino)-alpha-L-glucopyranosyl]-3-C-formyl-alpha-L-lyxofuranosyloxy}-2,5,6-trihydroxycyclohexane-1,3-diyl]diguanidine|SM|STREPTOMYCIN|[2-deoxy-2-(dimethylamino)-alpha-L-glucopyranosyl]-(1->2)-[5-deoxy-3-C-formyl-alpha-L-lyxofuranosyl]-(1->4)-{N',N'''-[(1,3,5/2,4,6)-2,4,5,6-tetrahydroxycyclohexane-1,3-diyl]diguanidine}|streomycin|streptomycin
+CHEBI:17234	ok	glucose		DL-glucose|Glc|Glucose|Glucose|Glukose|gluco-hexose|gluco-hexose|glucose|glucose
+CHEBI:17334	ok	penicillin		Penicillin|penicillins|penicillins
+CHEBI:17514	ok	cyanide		CN(-)|CN-|CYANIDE ION|Cyanide|Cyanide|Prussiate|Zyanid|cyanide|cyanide|nitridocarbonate(1-)|nitridocarbonate(1-)
+CHEBI:17568	ok	uracil		2,4(1H,3H)-pyrimidinedione|2,4-Dioxopyrimidine|2,4-Pyrimidinedione|BMS-205603-01|Fluorouracil specified compound c|Lamivudine impurity e rs|Lamivudine impurity e|NSC-3970|SQ-6201|SQ-7726|SQ-8493|U|URACIL|Ura|Uracil|Urazil|pyrimidine-2,4(1H,3H)-dione|pyrimidine-2,4(1H,3H)-dione|uracil
+CHEBI:18153	ok	ethene		Aethen|Aethylen|CH2=CH2|Ethylene|Ethylene|H2C=CH2|R-1150|ethene|ethene
+CHEBI:18208	ok	benzylpenicillin		(2S,5R,6R)-3,3-dimethyl-7-oxo-6-(phenylacetamido)-4-thia-1-azabicyclo[3.2.0]heptane-2-carboxylic acid|2,2-dimethyl-6beta-(phenylacetamido)penam-3alpha-carboxylic acid|2,2-dimethyl-6beta-(phenylacetamido)penam-3alpha-carboxylic acid|6-(2-phenylacetamido)penicillanic acid|Benzyl penicillin|Benzylpenicillin|Crystapen g|J01CE01|NSC-193396|PCG|PENICILLIN G|PG|Penicillin G|bencilpenicilina|bensylpenicillin|benzyl benicillin|benzylpenicillin|benzylpenicilline|benzylpenicillinic acid|benzylpenicillinum|free penicillin II|penicillin g
+CHEBI:22660	ok	aspartic acid		(+-)-Aspartic acid|(R,S)-Aspartic acid|2-aminobutanedioic acid|Asp|Aspartic acid|D|DL-Aminosuccinic acid|DL-Asparagic acid|aspartic acid|aspartic acid
+CHEBI:22676	ok	auxin		auxins
+CHEBI:23066	ok	cephalosporin		Cephalosporin|cephalosphorin|cephalosphorins|cephalosporins
+CHEBI:23100	ok	chitin synthesis inhibitor		chitin synthesis inhibitors
+CHEBI:23530	ok	cytokinin		
+CHEBI:2365	ok	(+)-abscisic acid		(+)-(S)-ABA|(+)-Abscisic acid|(+)-S-ABA|(2Z,4E)-5-[(1S)-1-hydroxy-2,6,6-trimethyl-4-oxocyclohex-2-en-1-yl]-3-methylpenta-2,4-dienoic acid|(2Z,4E)-5-[(1S)-1-hydroxy-2,6,6-trimethyl-4-oxocyclohex-2-en-1-yl]-3-methylpenta-2,4-dienoic acid|(7E,9Z)-(6S)-6-hydroxy-3-oxo-11-apo-epsilon-caroten-11-oic acid|(S)-(+)-abscisic acid|2-cis,4-trans-abscisic acid|ABA|Abscisic acid|abscisin II
+CHEBI:24250	ok	gibberellin		gibberellins
+CHEBI:24396	ok	glycopeptide		glycopeptides|glycopeptides
+CHEBI:24851	ok	insect growth regulator		insect growth regulators
+CHEBI:24866	ok	salt		Salz|Salze|ionic compound|ionic compounds|sal|sales|salt|salt|salts|sel|sels
+CHEBI:25094	ok	lysine		2,6-diaminohexanoic acid|2,6-diaminohexanoic acid|K|LYS|Lysin|alpha,epsilon-diaminocaproic acid|lysine|lysine
+CHEBI:25106	ok	macrolide		Makrolid|macrolide|macrolides|macrolides
+CHEBI:25367	ok	molecule		Molekuel|molecula|molecule|molecules|neutral molecular compounds
+CHEBI:2549	ok	albuterol		4-[2-(tert-butylamino)-1-hydroxyethyl]-2-(hydroxymethyl)phenol|4-[2-(tert-butylamino)-1-hydroxyethyl]-2-(hydroxymethyl)phenol|Aerolin 400|Aerolin auto|Aerolin|Airomir|Airsalb|Albuterol|Asmasal clickhaler|Asmasal spacehaler|Asmaven|Asmavent|Cobutolin|Combivent udvs|Combivent|Duoneb|Etinoline|Ipramol steri-neb|Kentamol|Libetist|Maxivent|NSC-757417|Proventil hfa|Proventil|Rimasal|SCH 13949W|SCH-13949W|Salamol e-breathe|Salapin|Salbulin novolizer|Salbutamol|Salbutamolum|Salbuvent|Salipraneb|Steri-neb salamol|Ventmax sr|Ventodisks|Ventolin cr|Ventolin e-breathe|Ventoline
+CHEBI:25681	ok	omega-3 fatty acid		n-3 fatty acid|n-3 fatty acids|omega-3 fatty acid|omega-3 fatty acids
+CHEBI:25710	ok	organophosphorus compound		organophosphorus compound|organophosphorus compounds
+CHEBI:25812	ok	ozone		O3|Ozon|Triatomic oxygen|Trisauerstoff|[OO2]|ozone|ozone|ozono|trioxygen|trioxygen|trioxygene
+CHEBI:26220	ok	precocenes		7-alkoxy-2,2-dimethylchromenes
+CHEBI:26841	ok	synthetic auxin		synthetic auxins
+CHEBI:27698	ok	vanadium atom		23V|V|Vanadium|Vanadium|vanadio|vanadium|vanadium
+CHEBI:27902	ok	tetracycline		(4S,4aS,5aS,12aS)-4-(Dimethylamino)-1,4,4a,5,5a,6,11,12a-octahydro-3,6,10,12,12a-pentahydroxy-6-methyl-1,11-dioxo-2-naphthacenecarboxamide|(4S,4aS,5aS,6S,12aS)-4-(dimethylamino)-3,6,10,12,12a-pentahydroxy-6-methyl-1,11-dioxo-1,4,4a,5,5a,6,11,12a-octahydrotetracene-2-carboxamide|(4S,4aS,5aS,6S,12aS)-4-(dimethylamino)-3,6,10,12,12a-pentahydroxy-6-methyl-1,11-dioxo-1,4,4a,5,5a,6,11,12a-octahydrotetracene-2-carboxamide|Abramycin|Achromycin v|Achromycin|Anhydrotetracycline|Deschlorobiomycin|E701|Economycin|Liquamycin|NSC-108579|Panmycin|Supramycin|Sustamycin|TETRACYCLINE|Tetrabid organon|Tetracyclin|Tetracycline component of pylera|Tetracycline|Tetrazyklin|Tsiklomitsin|Vetquamycin|tetraciclina|tetracycline|tetracyclinum
+CHEBI:27933	ok	beta-lactam antibiotic		beta-Lactam antibiotics|beta-lactam antibiotics
+CHEBI:28044	ok	phenylalanine		2-amino-3-phenylpropanoic acid|2-amino-3-phenylpropanoic acid|DL-Phenylalanine|F|PHE|Phenylalanin|Phenylalanine|Phenylalanine|alpha-Amino-beta-phenylpropionic acid|fenilalanina|phenylalanine|phenylalanine
+CHEBI:28077	ok	rifampicin		(7S,9E,11S,12R,13S,14R,15R,16R,17S,18S,19E,21Z)-2,15,17,27,29-pentahydroxy-11-methoxy-3,7,12,14,16,18,22-heptamethyl-26-{(E)-[(4-methylpiperazin-1-yl)imino]methyl}-6,23-dioxo-8,30-dioxa-24-azatetracyclo[23.3.1.1(4,7).0(5,28)]triaconta-1(28),1(29),2,4,9,19,21,25,27-nonaen-13-yl acetate|(7S,9E,11S,12R,13S,14R,15R,16R,17S,18S,19E,21Z)-2,15,17,27,29-pentahydroxy-11-methoxy-3,7,12,14,16,18,22-heptamethyl-26-{(E)-[(4-methylpiperazin-1-yl)imino]methyl}-6,23-dioxo-8,30-dioxa-24-azatetracyclo[23.3.1.1(4,7).0(5,28)]triaconta-1(28),1(29),2,4,9,19,21,25,27-nonaen-13-yl acetate|3-(((4-Methyl-1-piperazinyl)imino)methyl)rifamycin SV|Abrifam|BA 41166/E|BA 411661E|BA-41166/E|BA-41166E|Eremfat|L-5103 LEPETIT|L-5103|L-5103-LEPETIT|NIH-10782|NSC-113926|RFP|Rifa|Rifampicin|Rifampin component of rifamate|Rifampin component of rifater|Rifampin|Rifamycin amp|Rifapiam|Rifoldin|Rimactan|Rimactane|rifamcin|rifampicin|rifampicina|rifampicine|rifampicinum|rifampin
+CHEBI:28854	ok	2,4-D		(2,4-Dichlorphenoxy)essigsaeure|(2,4-dichlorophenoxy)acetic acid|(2,4-dichlorophenoxy)acetic acid|2,4-D acid|2,4-D|2,4-Dichlorophenoxyacetate|2,4-Dichlorophenoxyacetic acid|2,4-Dichlorphenoxyessigsaeure|Hedonal|Trinoxol|acide 2,4-dichloro phenoxyacetique
+CHEBI:28971	ok	ampicillin		(2S,5R,6R)-6-{[(2R)-2-AMINO-2-PHENYLETHANOYL]AMINO}-3,3-DIMETHYL-7-OXO-4-THIA-1-AZABICYCLO[3.2.0]HEPTANE-2-CARBOXYLIC ACID|(2S,5R,6R)-6-{[(2R)-2-amino-2-phenylacetyl]amino}-3,3-dimethyl-7-oxo-4-thia-1-azabicyclo[3.2.0]heptane-2-carboxylic acid|(2S,6R)-6-{[(2R)-2-amino-2-phenylethanoyl]amino}-3,3-dimethyl-7-oxo-4-thia-1-azabicyclo[3.2.0]heptane-2-carboxylic acid|6-(D-(2-amino-2-phenylacetamido))-3,3-dimethyl-7-oxo-4-thia-1-azabicyclo(3.2.0)heptane-2-carboxylic acid|6beta-[(2R)-2-amino-2-phenylacetamido]-2,2-dimethylpenam-3alpha-carboxylic acid|6beta-[(2R)-2-amino-2-phenylacetamido]-2,2-dimethylpenam-3alpha-carboxylic acid|ABPC|AMP|AP|AY-6108|Alpha-aminobenzylpenicillin|Amcill|Amfipen|Ampicillin (anhydrous)|Ampicillin|Ampicillin, anhydrous|Ampicillin/ampicillin trihydrate|Ampilar|Anhydrous ampicillin|BRL-1341|Britcin|D-(-)-6-(alpha-aminophenylacetamido)penicillanic acid|D-(-)-ampicillin|NSC-528986|Omnipen (ampicillin)|P-50|Pfizerpen-a|Poly-cillin|Polycillin|Polycillin-prb|Principen '125'|Principen '250'|Principen '500'|Probampacin|Redicilin|Semicillin|Tokiocillin|Totacillin|Ultrabion|Vidopen|WY 5103|aminobenzylpenicillin|ampicilina|ampicillin acid|ampicillin anhydrous|ampicillin|ampicilline|ampicillinum
+CHEBI:30089	ok	acetate		ACETATE ION|Azetat|CH3-COO(-)|Ethanoat|MeCO2 anion|acetate|acetate|acetic acid, ion(1-)|ethanoate
+CHEBI:30212	ok	photon		Lichtquant|Light|foton|gamma|h-nu|hnu|light quantum|photon|photon
+CHEBI:30879	ok	alcohol		Alcohol|alcohols|alcohols|an alcohol
+CHEBI:33250	ok	atom		atom|atom|atome|atomo|atoms|atomus|element|elements
+CHEBI:33281	ok	antimicrobial agent		Antibiotika|Antibiotikum|antibiotic|antibiotics|antibiotique|antimicrobial agents|antimicrobial|antimicrobials|microbicide|microbicides
+CHEBI:33699	ok	messenger RNA		mRNA|messenger RNA|messenger RNA|template RNA
+CHEBI:35196	ok	nitrogen oxide		nitrogen oxides|oxides of nitrogen
+CHEBI:35366	ok	fatty acid		Fatty acid|Fettsaeure|Fettsaeuren|acide gras|acides gras|acido graso|acidos grasos|fatty acids|fatty acids
+CHEBI:35627	ok	beta-lactam		a beta-lactam|beta-Lactam|beta-lactams
+CHEBI:35664	ok	EC 1.1.1.34/EC 1.1.1.88 (hydroxymethylglutaryl-CoA reductase) inhibitor		HMG-CoA reductase inhibitor|HMG-CoA reductase inhibitors|hydroxymethylglutaryl-CoA reductase inhibitor|hydroxymethylglutaryl-CoA reductase inhibitors
+CHEBI:36080	ok	protein		proteins|proteins
+CHEBI:41688	ok	crystal violet		(4-{bis[-(dimethylamino)phenyl]methylene}-2,5-cyclohexadien-1-ylidene)dimethylammonium chloride|4-{bis[4-(dimethylamino)phenyl]methylene}-N,N-dimethylcyclohexa-2,5-dien-1-iminium chloride|4-{bis[4-(dimethylamino)phenyl]methylene}-N,N-dimethylcyclohexa-2,5-dien-1-iminium chloride|Adergon|Atmonil|Avermin|Axuris|Badil|Basic Violet 3|Basic Violet BN|Basic violet 1|Bismuth Violet|Blaues pyoktanin|Brilliant Violet 5B|C.I. 42555|C.I. Basic violet 3|C.i. basic violet 1|CI 42555|CI Basic Violet 3|Calcozine Violet 6BN|Calcozine Violet C|Ci 42535|GNF-Pf-880|Genapax|Gentian violet|Gentianaviolett|Gentiaverm|Gv 11|Gvs|Lowacryl violet 1|Meroxyl|Meroxylan|Methyl violet 10b|Methylrosaniline cl|Methylrosanilinium cl|N-(-4-{bis[4-(dimethylamino)phenyl]methylene}2,5-cyclohexadien-1-ylidene)-N-methyltrimethanaminium chloride|N-(4-{bis[4-(dimethylamino)phenyl]methylidene}cyclohexa-2,5-dien-1-ylidene)-N-methylmethanaminium|NSC-3090|Pyoktanin|Vianin|Viocid|aniline violet|chlorure de methylrosanilinium|cloruro de metilrosanilina|gentian violet|hexamethyl-p-rosaniline chloride|hexamethylpararosaniline chloride|methylrosaniline chloride|methylrosanilinii chloridum|methylrosanilinium chloride
+CHEBI:42768	ok	geneticin		(1R,2S,3S,4R,6S)-4,6-diamino-3-[3-deoxy-4-C-methyl-3-(methylamino)-beta-L-arabinopyranosyloxy]-2-hydroxycyclohexyl 2-amino-2,7-dideoxy-D-glycero-alpha-D-gluco-heptopyranoside|(1R,2S,3S,4R,6S)-4,6-diamino-3-[3-deoxy-4-C-methyl-3-(methylamino)-beta-L-arabinopyranosyloxy]-2-hydroxycyclohexyl 2-amino-2,7-dideoxy-D-glycero-alpha-D-gluco-heptopyranoside|G 418|G418|GENETICIN|Geneticin|antibiotic G 418
+CHEBI:44747	ok	homogentisic acid		(2,5-dihydroxyphenyl)acetic acid|(2,5-dihydroxyphenyl)acetic acid|2,5-Dihydroxyphenylacetic acid|2-(3,6-DIHYDROXYPHENYL)ACETIC ACID|Homogentisic acid
+CHEBI:45924	ok	trimethoprim		2,4-diamino-5-(3,4,5-trimethoxybenzyl)pyrimidine|5-(3,4,5-trimethoxybenzyl)pyrimidine-2,4-diamine|5-(3,4,5-trimethoxybenzyl)pyrimidine-2,4-diamine|5-[(3,4,5-trimethoxyphenyl)methyl]-2,4-pyrimidinediamine|BW 56-72|BW-56-72|Infectotrimet|Ipral|Ledatrim|Monotrim|NIH-204|NSC-106568|Proloprim|Proloprin|Syraprim|TCMDC-125538|TRIMETHOPRIM|Tiempe|Trimethoprim component of bactrim ds|Trimethoprim component of bactrim pediatric|Trimethoprim component of bactrim|Trimethoprim component of co-trimoxazole|Trimethoprim component of cotrim d.s.|Trimethoprim component of cotrim|Trimethoprim component of septra|Trimethoprim component of sulfamethoprim|Trimethoprim component of sulfatrim|Trimethoprim component of sulmeprim|Trimethoprim component of uroplus|Trimethoprim|Trimethoprimum|Trimogal|Trimpex 200|Trimpex|Triprimix 200|Wellcoprim|trimethoprime|trimetoprima
+CHEBI:465284	ok	ganciclovir		2-(6-Amino-purin-9-ylmethoxy)-propane-1,3-diol|2-Amino-9-(2-hydroxy-1-hydroxymethyl-ethoxymethyl)-1,9-dihydro-purin-6-one|2-amino-9-((1,3-dihydroxypropan-2-yloxy)methyl)-1H-purin-6(9H)-one|2-amino-9-((1,3-dihydroxypropan-2-yloxy)methyl)-3H-purin-6(9H)-one|2-amino-9-((1,3-dihydroxypropan-2-yloxy)methyl)-9H-purin-6-ol|2-amino-9-(2-hydroxy-1-hydroxymethylethoxymethyl)-6,9-dihydro-1H-6-purinone|2-amino-9-{[(1,3-dihydroxypropan-2-yl)oxy]methyl}-1,9-dihydro-6H-purin-6-one|2-amino-9-{[(1,3-dihydroxypropan-2-yl)oxy]methyl}-1,9-dihydro-6H-purin-6-one|9-((2-Hydroxy-1-(hydroxymethyl)ethoxy)methyl)guanine|9-(1,3-DIHYDROXY-PROPOXYMETHANE)GUANINE|9-[(1,3-dihydroxy-2-propoxy)methyl]guanine|BW 759U|BW-759U|Cymevene|Cytovene|GA2|Ganciclovir|Ganzyk-rtu|NSC-759656|RS-21592|Valganciclovir hydrochloride impurity a|Virgan|Vitrasert implant|Vitrasert|Zirgan|ganciclovir|ganciclovirum|gancyclovir
+CHEBI:46882	ok	primary amino group		-NH2|AMINO GROUP|amino|amino|azanyl|primary amine group
+CHEBI:46883	ok	carboxy group		-C(O)OH|-CO2H|-COOH|CARBOXY GROUP|carboxy|carboxy|carboxyl group
+CHEBI:47774	ok	low-density lipoprotein cholesterol		LDL cholesterol|LDL-C|beta-lipoprotein cholesterol
+CHEBI:47779	ok	aminoglycoside		aminoglycosides
+CHEBI:63607	ok	linezolid		Linezolid|N-(((S)-3-(3-Fluoro-4-morpholinophenyl)-2-oxo-5-oxazolidinyl)methyl)acetamide|N-({(5S)-3-[3-fluoro-4-(morpholin-4-yl)phenyl]-2-oxo-1,3-oxazolidin-5-yl}methyl)acetamide|N-({(5S)-3-[3-fluoro-4-(morpholin-4-yl)phenyl]-2-oxo-1,3-oxazolidin-5-yl}methyl)acetamide|Pnu-100766|U-100,766|linezolid
+CHEBI:67208	ok	double-stranded RNA		double stranded ribonucleic acid|dsRNA
+CHEBI:68487	ok	strigolactone		strigolactones
+CHEBI:7025	ok	mupirocin		9-({(2E)-4-[(2S,3R,4R,5S)-3,4-dihydroxy-5-({(2S,3S)-3-[(2S,3S)-3-hydroxybutan-2-yl]oxiran-2-yl}methyl)tetrahydro-2H-pyran-2-yl]-3-methylbut-2-enoyl}oxy)nonanoic acid|9-({(2E)-4-[(2S,3R,4R,5S)-3,4-dihydroxy-5-({(2S,3S)-3-[(2S,3S)-3-hydroxybutan-2-yl]oxiran-2-yl}methyl)tetrahydro-2H-pyran-2-yl]-3-methylbut-2-enoyl}oxy)nonanoic acid|Bactroban|Centany|Pseudomonic acid A|mupirocin|mupirocina|mupirocine|mupirocinum
+CHEBI:748104	ok	cycloserine		NSC-154851|NSC-76029
+CHEBI:749524	ok	insulin human		Actrapid|Afrezza|Biosulin r|Capsulin|Exubera (inhaled insulin human)|High molecular weight insulin human|Humulin br|Humulin r|Humulin|Inpremzia|Ins humulin r|Insulin (human)|Insulin human (biosynthesis)|Insulin human (rdna)|Insulin human (synthesis)|Insulin human lente|Insulin human nph|Insulin human rdna|Insulin human regular (rdna)|Insulin human regular|Insulin human semisynthetic|Insulin human, rdna origin|Insulin recombinant human|Insulin recombinant purified human|Insulin reconbinanet human|Insulin semi synthetic human|Insulin semisynthetic human|Insulin, human|Insulin,regular,human buffered|Insulin,ultralente,human|Insuman infusat|Insuman|Myxredlin|Regular insulin, human|Velosulin|Viatab
+CHEBI:753338	ok	miravirsen		SPC-3649|SPC3649|miravirsen
+CHEBI:753700	ok	scarlet fever streptococcus toxin		Dick test|Scarlet fever streptococcus toxin
+CHEBI:753796	ok	tetanus toxoid		Equilis te|Tetanus toxoid component of hexacima|Tetanus toxoid component of hexavac|Tetanus toxoid component of hexyon|Tetanus toxoid component of infanrix hepb|Tetanus toxoid component of infanrix hexa|Tetanus toxoid component of infanrix penta|Tetanus toxoid component of primavax|Tetanus toxoid component of quintanrix|Tetanus toxoid component of triacelluvax|Tetanus toxoid component of tritanrix hepb|Tetanus toxoid component of vaxelis|Tetanus toxoid
+CHEBI:754013	ok	diphtheria toxoid		Diphtheria toxoid component of hexacima|Diphtheria toxoid component of hexavac|Diphtheria toxoid component of hexyon|Diphtheria toxoid component of infanrix hepb|Diphtheria toxoid component of infanrix hexa|Diphtheria toxoid component of infanrix penta|Diphtheria toxoid component of primavax|Diphtheria toxoid component of quintanrix|Diphtheria toxoid component of triacelluvax|Diphtheria toxoid component of tritanrix hepb|Diphtheria toxoid component of vaxelis|Diphtheria toxoid
+CHEBI:757317	ok	.alpha.1-proteinase inhibitor human		.alpha.-1 protease inhibitor|.alpha.1-antitrypsin|.alpha.1-proteinase inhibitor human|Alfa1 antitrypsin|Alpha 1-antitrypsin|Alpha-1 protease inhibitor|Alpha-1 proteinase inhibitor (human)|Alpha-1-antiproteinase|Alpha-1-antitrypsin|Alpha1-proteinase inhibitor (human)|Alpha1-proteinase inhibitor|Aralast|Atc-b02ab02|Glassia|Human alpha1-proteinase inhibitor|Prolastin|Prolastin-c|Respreeza|Serpin a1|Serpina1 expressed protein|Zemaira
+CHEBI:75896	ok	iron sulfides		iron sulfide
+CHEBI:76720	ok	antisense oligonucleotide		
+CHEBI:86644	ok	Gibberellic acid		
+CHEBI:9168	ok	sirolimus		(-)-Rapamycin|(1R,9S,12S,15R,16E,18R,19R,21R,23S,24E,26E,28E,30S,32S,35R)-1,18-dihydroxy-12-{(2S)-1-[(1S,3R,4R)-4-hydroxy-3-methoxycyclohexyl]propan-2-yl}-19,30-dimethoxy-15,17,21,23,29,35-hexamethyl-11,36-dioxa-4-azatricyclo[30.3.1.0(4,9)]hexatriaconta-16,24,26,28-tetraene-2,3,10,14,20-pentone|(3S,6R,7E,9R,10R,12R,14S,15E,17E,19E,21S,23S,26R,27R,34aS)-9,27-dihydroxy-3-{(2R)-1-[(1S,3R,4R)-4-hydroxy-3-methoxycyclohexyl]propan-2-yl}-10,21-dimethoxy-6,8,12,14,20,26-hexamethyl-9,10,12,13,14,21,22,23,24,25,26,27,32,33,34,34a-hexadecahydro-3H-23,27-epoxypyrido[2,1-c][1,4]oxazacyclohentriacontine-1,5,11,28,29(4H,6H,31H)-pentone|(3S,6R,7E,9R,10R,12R,14S,15E,17E,19E,21S,23S,26R,27R,34aS)-9,27-dihydroxy-3-{(2R)-1-[(1S,3R,4R)-4-hydroxy-3-methoxycyclohexyl]propan-2-yl}-10,21-dimethoxy-6,8,12,14,20,26-hexamethyl-9,10,12,13,14,21,22,23,24,25,26,27,32,33,34,34a-hexadecahydro-3H-23,27-epoxypyrido[2,1-c][1,4]oxazacyclohentriacontine-1,5,11,28,29(4H,6H,31H)-pentone|Antibiotic AY 22989|Rapamune|Sirolimus|rapamycin|sirolimus|sirolimusum
+CL:0000000	ok	cell		
+CL:0000019	ok	sperm		sperm cell|spermatozoid|spermatozoon
+CL:0000034	ok	stem cell		animal stem cell
+CL:0000084	ok	T cell		T lymphocyte|T-cell|T-lymphocyte|immature T cell|mature T cell
+CL:0000236	ok	B cell		B lymphocyte|B-cell|B-lymphocyte
+CL:0000290	obsolete	obsolete xylem fiber cell		
+CL:0000815	ok	regulatory T cell		Treg|regulatory T lymphocyte|regulatory T-cell|regulatory T-lymphocyte|suppressor T cell|suppressor T lymphocyte|suppressor T-cell|suppressor T-lymphocyte
+CL:0008011	ok	skeletal muscle satellite stem cell		
+GO:0000439	ok	transcription factor TFIIH core complex	cellular_component	SSL2-core TFIIH complex|core TFIIH complex
+GO:0000502	ok	proteasome complex	cellular_component	26S proteasome|proteasome
+GO:0001654	ok	eye development	biological_process	
+GO:0001732	ok	formation of cytoplasmic translation initiation complex	biological_process	cytoplasmic translation initiation complex assembly|formation of translation initiation complex|translation initiation complex assembly
+GO:0003700	ok	DNA-binding transcription factor activity	molecular_function	DNA binding transcription factor activity|bacterial-type DNA binding transcription factor activity|bacterial-type RNA polymerase core promoter proximal region sequence-specific DNA binding transcription factor activity|bacterial-type RNA polymerase transcription enhancer sequence-specific DNA binding transcription factor activity|bacterial-type RNA polymerase transcription factor activity, metal ion regulated sequence-specific DNA binding|bacterial-type RNA polymerase transcription factor activity, sequence-specific DNA binding|gene-specific transcription factor activity|metal ion regulated sequence-specific DNA binding bacterial-type RNA polymerase transcription factor activity|metal ion regulated sequence-specific DNA binding transcription factor activity|nucleic acid binding transcription factor activity|sequence-specific DNA binding bacterial-type RNA polymerase transcription factor activity|sequence-specific DNA binding transcription factor activity|transcription factor activity|transcription factor activity, bacterial-type RNA polymerase core promoter proximal region sequence-specific binding|transcription factor activity, bacterial-type RNA polymerase proximal promoter sequence-specific DNA binding|transcription factor activity, bacterial-type RNA polymerase transcription enhancer sequence-specific binding|transcription factor activity, metal ion regulated sequence-specific DNA binding
+GO:0003899	ok	DNA-directed RNA polymerase activity	molecular_function	DNA-directed RNA polymerase I activity|DNA-directed RNA polymerase II activity|DNA-directed RNA polymerase III activity|RNA polymerase IV activity|RNA polymerase V activity|C RNA formation factors|C ribonucleic acid formation factors|DNA-dependent RNA nucleotidyltransferase activity|DNA-dependent RNA polymerase activity|DNA-dependent ribonucleate nucleotidyltransferase activity|RNA nucleotidyltransferase (DNA-directed) activity|RNA polymerase I activity|RNA polymerase II activity|RNA polymerase III activity|deoxyribonucleic acid-dependent ribonucleic acid polymerase activity|nucleoside-triphosphate:RNA nucleotidyltransferase (DNA-directed) activity|transcriptase
+GO:0004822	ok	isoleucine-tRNA ligase activity	molecular_function	isoleucyl-tRNA synthetase activity|L-isoleucine:tRNAIle ligase (AMP-forming)|isoleucine translase activity|isoleucine-tRNA synthetase activity|isoleucine-transfer RNA ligase activity|isoleucyl-transfer RNA synthetase activity|isoleucyl-transfer ribonucleate synthetase activity
+GO:0005634	ok	nucleus	cellular_component	cell nucleus|horsetail nucleus
+GO:0005665	ok	RNA polymerase II, core complex	cellular_component	DNA-directed RNA polymerase II, core complex|RNA polymerase II complex|RNAP II complex
+GO:0005739	ok	mitochondrion	cellular_component	mitochondria
+GO:0005761	ok	mitochondrial ribosome	cellular_component	55S ribosome, mitochondrial
+GO:0005829	ok	cytosol	cellular_component	
+GO:0005886	ok	plasma membrane	cellular_component	bacterial inner membrane|cell membrane|cytoplasmic membrane|inner endospore membrane|integral component of plasma membrane|integral to plasma membrane|juxtamembrane|plasmalemma|cellular membrane|plasma membrane lipid bilayer
+GO:0006031	ok	chitin biosynthetic process	biological_process	beta-1,4-linked N-acetylglucosamine biosynthesis|beta-1,4-linked N-acetylglucosamine biosynthetic process|chitin anabolism|chitin biosynthesis|chitin formation|chitin synthesis
+GO:0006283	ok	transcription-coupled nucleotide-excision repair	biological_process	TC-NER|TCR|transcription-coupled NER|transcription-coupled repair
+GO:0006289	ok	nucleotide-excision repair	biological_process	NER|intrastrand cross-link repair|pyrimidine-dimer repair, DNA damage excision
+GO:0006298	ok	mismatch repair	biological_process	MMR|MutS/MutL/MutH pathway|long patch mismatch repair system|mismatch repair, MutL-like pathway
+GO:0006351	ok	DNA-templated transcription	biological_process	DNA-dependent transcription|bacterial transcription|cellular transcription|transcription from bacterial-type RNA polymerase promoter|transcription|transcription, DNA-templated|transcription, DNA-dependent
+GO:0006402	ok	mRNA catabolic process	biological_process	mRNA breakdown|mRNA catabolism|mRNA degradation|mRNA decay
+GO:0006412	ok	translation	biological_process	protein translation
+GO:0006695	ok	cholesterol biosynthetic process	biological_process	cholesterol anabolism|cholesterol biosynthesis|cholesterol formation|cholesterol synthesis
+GO:0006833	ok	water transport	biological_process	
+GO:0006909	ok	phagocytosis	biological_process	
+GO:0007131	ok	reciprocal meiotic recombination	biological_process	female meiotic recombination|gene conversion with reciprocal crossover
+GO:0007165	ok	signal transduction	biological_process	signaling cascade|signaling pathway|signalling cascade|signalling pathway
+GO:0007268	ok	chemical synaptic transmission	biological_process	signal transmission across a synapse|synaptic transmission|neurotransmission
+GO:0007269	ok	neurotransmitter secretion	biological_process	neurotransmitter release|neurotransmitter secretory pathway
+GO:0008219	ok	cell death	biological_process	accidental cell death|necrosis
+GO:0008340	ok	determination of adult lifespan	biological_process	
+GO:0008553	ok	P-type proton-exporting transporter activity	molecular_function	hydrogen exporting ATPase activity, phosphorylative mechanism|hydrogen-/sodium-translocating ATPase activity|hydrogen-exporting ATPase activity|hydrogen-exporting ATPase activity, phosphorylative mechanism|proton-exporting ATPase activity|proton-exporting ATPase activity, phosphorylative mechanism|H+-exporting ATPase activity|H+-transporting ATPase activity|H+-transporting ATPase|P-type H+-exporting ATPase activity|proton transport ATPase activity|proton-translocating ATPase activity|proton-transporting ATPase activity
+GO:0009056	ok	catabolic process	biological_process	breakdown of chemical|breakdown of molecule|breakdown of substance|catabolism|cellular breakdown|cellular catabolism|cellular degradation|degradation
+GO:0009058	ok	biosynthetic process	biological_process	anabolism|biosynthesis|formation|multicellular organismal biosynthetic process|single-organism biosynthetic process|synthesis
+GO:0009252	ok	peptidoglycan biosynthetic process	biological_process	murein biosynthesis|murein biosynthetic process|peptidoglycan anabolism|peptidoglycan biosynthesis|peptidoglycan formation|peptidoglycan synthesis
+GO:0009276	ok	Gram-negative-bacterium-type cell wall	cellular_component	1-2nm peptidoglycan-based cell wall|cell wall inner membrane
+GO:0009507	ok	chloroplast	cellular_component	
+GO:0009637	ok	response to blue light	biological_process	blue light response|blue-light response|response to blue light stimulus
+GO:0009647	ok	skotomorphogenesis	biological_process	etiolation
+GO:0009648	ok	photoperiodism	biological_process	response to day length|response to night length|response to photoperiod
+GO:0009693	ok	ethylene biosynthetic process	biological_process	ethene biosynthesis from L-methionine|ethene biosynthesis|ethene biosynthetic process from L-methionine|ethene biosynthetic process|ethylene anabolism|ethylene biosynthesis from L-methionine|ethylene biosynthesis|ethylene biosynthetic process from L-methionine|ethylene formation|ethylene synthesis
+GO:0009826	ok	unidimensional cell growth	biological_process	cell elongation|cell growth along one axis|cell growth in one dimension|polar cell growth|polarized cell growth|cell morphogenesis by unidimensional growth
+GO:0009835	ok	fruit ripening	biological_process	fruit maturation|fruit senescence
+GO:0009838	ok	abscission	biological_process	
+GO:0009845	ok	seed germination	biological_process	
+GO:0009851	ok	auxin biosynthetic process	biological_process	auxin anabolism|auxin biosynthesis|auxin formation|auxin synthesis
+GO:0009856	ok	pollination	biological_process	
+GO:0010114	ok	response to red light	biological_process	response to red light stimulus
+GO:0010148	ok	transpiration	biological_process	
+GO:0010154	ok	fruit development	biological_process	
+GO:0010162	ok	seed dormancy process	biological_process	seed dormancy
+GO:0010218	ok	response to far red light	biological_process	response to far red light stimulus
+GO:0010228	ok	vegetative to reproductive phase transition of meristem	biological_process	flowering|transition from vegetative to reproductive phase|floral evocation
+GO:0010311	ok	lateral root formation	biological_process	lateral root primordium development
+GO:0010374	ok	stomatal complex development	biological_process	
+GO:0010467	ok	gene expression	biological_process	
+GO:0015979	ok	photosynthesis	biological_process	
+GO:0016163	ok	nitrogenase activity	molecular_function	iron-iron nitrogenase activity|molybdenum-iron nitrogenase activity|vanadium-iron nitrogenase activity|reduced ferredoxin:dinitrogen oxidoreductase (ATP-hydrolysing) activity
+GO:0019042	ok	viral latency	biological_process	latent virus infection|phage lysogeny|viral dormancy
+GO:0019953	ok	sexual reproduction	biological_process	
+GO:0030164	ok	protein denaturation	biological_process	
+GO:0030435	ok	sporulation resulting in formation of a cellular spore	biological_process	spore biosynthesis|spore differentiation|spore formation|cellular spore formation by sporulation
+GO:0032502	ok	developmental process	biological_process	development|single-organism developmental process
+GO:0035195	ok	miRNA-mediated post-transcriptional gene silencing	biological_process	miRNA-mediated gene silencing|microRNA-mediated gene silencing|gene silencing by miRNA|gene silencing by microRNA
+GO:0035278	ok	miRNA-mediated gene silencing by inhibition of translation	biological_process	miRNA mediated inhibition of translation|down regulation of translation involved in gene silencing by miRNA|down-regulation of translation involved in gene silencing by miRNA|downregulation of translation involved in gene silencing by miRNA|gene silencing by miRNA, negative regulation of translation|inhibition of translation involved in gene silencing by miRNA|miRNA-mediated gene silencing, negative regulation of translation|negative regulation of translation involved in gene silencing by microRNA
+GO:0035279	ok	miRNA-mediated gene silencing by mRNA destabilization	biological_process	deadenylation involved in gene silencing by miRNA|gene silencing by mRNA cleavage|mRNA cleavage involved in gene silencing by miRNA|mRNA deadenylation-mediated gene silencing by miRNA|mRNA destabilization-mediated gene silencing by miRNA|miRNA-mediated gene silencing by mRNA deadenylation|gene silencing by miRNA, mRNA cleavage|mRNA cleavage involved in gene silencing by microRNA|miRNA-mediated gene silencing, mRNA cleavage
+GO:0036453	ok	transitive RNA interference	biological_process	transitive RNAi
+GO:0040007	ok	growth	biological_process	growth pattern|non-developmental growth
+GO:0040011	ok	locomotion	biological_process	
+GO:0042092	ok	type 2 immune response	biological_process	T-helper 2 type immune response|Th2 immune response
+GO:0042098	ok	T cell proliferation	biological_process	T lymphocyte proliferation|T-cell proliferation|T-lymphocyte proliferation
+GO:0042303	ok	molting cycle	biological_process	
+GO:0042546	ok	cell wall biogenesis	biological_process	cell wall assembly
+GO:0042603	ok	capsule	cellular_component	
+GO:0043625	ok	delta DNA polymerase complex	cellular_component	delta-DNA polymerase complex
+GO:0045202	ok	synapse	cellular_component	synaptic junction|electrotonic synapse|mixed synapse
+GO:0045333	ok	cellular respiration	biological_process	oxidative metabolic process|oxidative metabolism|respiration
+GO:0048316	ok	seed development	biological_process	
+GO:0048364	ok	root development	biological_process	
+GO:0048366	ok	leaf development	biological_process	
+GO:0048830	ok	adventitious root development	biological_process	
+GO:0060077	ok	inhibitory synapse	cellular_component	
+GO:0060918	ok	auxin transport	biological_process	
+GO:0071514	ok	genomic imprinting	biological_process	establishment of genomic imprinting|genetic imprinting|DNA imprinting
+GO:0072523	ok	purine-containing compound catabolic process	biological_process	purine and derivative catabolic process|purine-containing compound breakdown|purine-containing compound catabolism|purine-containing compound degradation
+GO:0080186	ok	developmental vegetative growth	biological_process	
+GO:0090332	ok	stomatal closure	biological_process	
+GO:0097207	ok	bud dormancy process	biological_process	bud dormancy
+GO:0140014	ok	mitotic nuclear division	biological_process	mitosis
+GO:0141065	ok	maternal mRNA clearance	biological_process	maternal mRNA degradation|maternal transcript clearance|maternal transcript degradation
+GO:0160307	ok	protein biosynthetic process	biological_process	protein biosynthesis|protein synthesis
+GO:1902182	ok	shoot apical meristem development	biological_process	SAM development|primary shoot meristem development|promeristem development
+GO:1990281	ok	efflux pump complex	cellular_component	efflux pump|efflux transmembrane transporter complex
+HP:0000175	ok	Cleft palate		Cleft of palate|Cleft secondary palate|Cleft hard and soft palate|Cleft of hard and soft palate|Cleft palate|Cleft roof of mouth|Palatoschisis|Uranostaphyloschisis
+HP:0000789	ok	Infertility		Infertility
+HP:0000953	ok	Hyperpigmentation of the skin		Cutaneous hyperpigmentation|Increased skin pigmentation|Melanoderma|Melanodermia|Skin hyperpigmentation|Hyperpigmented lesion|Patchy darkened skin
+HP:0001249	ok	Intellectual disability		Dull intelligence|Nonprogressive intellectual disability|Nonprogressive mental retardation|Intellectual disability|Low intelligence|Mental deficiency|Mental retardation|Mental retardation, nonspecific|Mental-retardation|Poor school performance
+HP:0007495	ok	Prematurely aged appearance		Precociously senile appearance|Prematurely aged appearance
+HP:0032301	ok	Genital warts		
+HP:0040006	ok	Mortality/Aging		
+MONDO:0000922	ok	pelvic inflammatory disease		PID|pelvic inflammatory disease
+MONDO:0001024	ok	pneumonic plague		primary pneumonic plague|secondary pneumonic plague
+MONDO:0001112	ok	bubonic plague		
+MONDO:0001126	ok	gastric ulcer		acute gastric ulcer with hemorrhage and obstruction|acute gastric ulcer with hemorrhage and perforation|acute gastric ulcer with hemorrhage and perforation, with obstruction|acute gastric ulcer with hemorrhage and perforation, without mention of obstruction|acute gastric ulcer with hemorrhage and with perforation but without obstruction|acute gastric ulcer with hemorrhage, with obstruction|acute gastric ulcer with hemorrhage, with perforation and with obstruction|acute gastric ulcer with perforation and obstruction|acute gastric ulcer with perforation|acute gastric ulcer with perforation, with obstruction|acute gastric ulcer without hemorrhage and without perforation|acute gastric ulcer without hemorrhage, without perforation and without obstruction|acute gastric ulcer without mention of hemorrhage or perforation, without mention of obstruction|bleeding acute gastric ulcer|chronic gastric ulcer without hemorrhage and without perforation but with obstruction|chronic gastric ulcer without hemorrhage and without perforation|chronic gastric ulcer without mention of hemorrhage or perforation, with obstruction|acute gastric ulcer with haemorrhage and obstruction|acute gastric ulcer with haemorrhage and perforation|acute gastric ulcer with haemorrhage and perforation, with obstruction|acute gastric ulcer with haemorrhage and perforation, without mention of obstruction|acute gastric ulcer with haemorrhage and with perforation but without obstruction|acute gastric ulcer without haemorrhage and without perforation|acute gastric ulcer without mention of haemorrhage or perforation, without mention of obstruction|chronic gastric ulcer without haemorrhage and without perforation but with obstruction|chronic gastric ulcer without haemorrhage and without perforation|chronic gastric ulcer without mention of haemorrhage or perforation, with obstruction|gastric ulcer (disease)|gastric ulcer|peptic ulcer disease of stomach|stomach peptic ulcer disease
+MONDO:0002898	ok	skin cancer		cancer of zone of skin|malignant neoplasm of skin|malignant neoplasm of the skin|malignant neoplasm of zone of skin|malignant skin neoplasm|malignant skin tumor|malignant skin tumour|malignant tumor of skin|malignant tumor of the skin|malignant tumour of skin|malignant tumour of the skin|malignant zone of skin neoplasm|melanoma and non-melanoma skin cancer|skin cancer|skin cancer, Including melanoma|skin neoplasm, malignant|zone of skin cancer
+MONDO:0002974	ok	cervical cancer		cervical cancer, somatic|cervical neoplasm|tumor of the cervix uteri|uterine cervical neoplasm|cancer of uterine cervix|malignant cervical neoplasm|malignant cervical tumor|malignant cervical tumour|malignant cervix neoplasm|malignant cervix tumor|malignant cervix tumour|malignant cervix uteri neoplasm|malignant cervix uteri tumor|malignant cervix uteri tumour|malignant neoplasm of cervix uteri|malignant neoplasm of cervix|malignant neoplasm of the cervix uteri|malignant neoplasm of the cervix|malignant neoplasm of the uterine cervix|malignant neoplasm of uterine cervix|malignant tumor of cervix uteri|malignant tumor of cervix|malignant tumor of the cervix uteri|malignant tumor of the cervix|malignant tumor of the uterine cervix|malignant tumor of uterine cervix|malignant tumour of cervix uteri|malignant tumour of cervix|malignant tumour of the cervix uteri|malignant tumour of the cervix|malignant tumour of the uterine cervix|malignant tumour of uterine cervix|malignant uterine cervix neoplasm|malignant uterine cervix tumor|malignant uterine cervix tumour|tumour of the cervix uteri|uterine cervix cancer
+MONDO:0004277	ok	gonorrhea		GC|Neisseria gonorrhoeae infection|infections, Neisseria gonorrhoeae
+MONDO:0004592	ok	impetigo		
+MONDO:0004652	ok	bacterial pneumonia		Bacteria caused pneumonia|Bacteria pneumonia|pneumonia due to other gram-negative bacteria
+MONDO:0004656	ok	rubella		Rubella virus disease or disorder|Rubella virus infectious disease|Rubella infection|Rubella virus caused disease or disorder|german measles|three day measles|three-Day Measles
+MONDO:0004784	ok	allergic asthma		allergic form of asthma
+MONDO:0004979	ok	asthma		chronic obstructive asthma with acute exacerbation|chronic obstructive asthma with status asthmaticus|chronic obstructive asthma|exercise induced asthma|exercise-induced asthma
+MONDO:0004992	ok	cancer		malignant neoplasm (disease)|CA|MT|cancer|cell type cancer|malignancy|malignant growth|malignant neoplasm|malignant neoplastic disease|malignant tumor|malignant tumour|neoplasm (disease), malignant|neoplasm, malignant
+MONDO:0004995	ok	cardiovascular disorder		disease or disorder of cardiovascular system|cardiovascular disease (CVD)|cardiovascular disease|cardiovascular disorder|cardiovascular system disease or disorder|cardiovascular system disease|circulatory system disease|disease of cardiovascular system|disorder of cardiovascular system
+MONDO:0005055	ok	Kaposi's sarcoma		Kaposi's sarcoma of anus|Kaposi's sarcoma of central nervous system|Kaposi's sarcoma of esophagus|Kaposi's sarcoma of gastrointestinal sites|Kaposi's sarcoma of heart|Kaposi's sarcoma of lymph nodes|Kaposi's sarcoma of penis|Kaposi's sarcoma of skin|Kaposi's sarcoma of the CNS|Kaposi's sarcoma of the gallbladder|Kaposi's sarcoma of the prostate|Kaposi's sarcoma, lung|Kaposi's sarcoma, skin|anal Kaposi's sarcoma|cardiac Kaposi's sarcoma|central nervous system Kaposi's sarcoma|conjunctival Kaposi's sarcoma|corneal Kaposi's sarcoma|cutaneous Kaposi's sarcoma|esophageal Kaposi's sarcoma|gallbladder Kaposi's sarcoma|gastric Kaposi's sarcoma|intestinal Kaposi's sarcoma|lymph node Kaposi's sarcoma|lymphadenopathic Kaposi's sarcoma|multiple hemorrhagic sarcoma|palate Kaposi's sarcoma|penis Kaposi's sarcoma|prostate Kaposi's sarcoma|pulmonary Kaposi's sarcoma|soft tissue Kaposi's sarcoma|HHV8|KS|KSHV|Kaposi sarcoma herpesvirus|Kaposi sarcoma|Kaposi's sarcoma (disease)|Kaposi's sarcoma of oesophagus|Kaposi's sarcoma|Mediterranean Kaposi sarcoma|human herpesvirus 8|non AIDS related Kaposi sarcoma
+MONDO:0005062	ok	lymphoma		MLYM|lymphoma (Hodgkin and non-Hodgkin)|lymphoma (Hodgkin's and non-Hodgkin's)|lymphoma|lymphoma, malignant|lymphomatous|malignant lymphoma
+MONDO:0005068	ok	myocardial infarction		MI, myocardial infarction|infarction (MI), myocardial|myocardial infarction, (MI)|MI|heart attack|myocardial infarct|myocardial infarction (disease)|myocardial infarction
+MONDO:0005070	ok	neoplasm		other neoplasm|tumor disease|tumor|cell process disease|disease of cellular proliferation|neoplasia|neoplasm (disease)|neoplasm|neoplastic disease|neoplastic growth|tumour disease|tumour
+MONDO:0005077	ok	pertussis		Bordetella infection|Bordetella pertussis disease or disorder|Bordetella pertussis infectious disease|Bordetella pertussis caused disease or disorder|Bordetella pertussis infection|pertussis|whooping cough
+MONDO:0005119	ok	anthrax infection		Bacillus anthracis disease or disorder|Bacillus anthracis infectious disease|Bacillus anthracis caused disease or disorder|anthrax
+MONDO:0005124	ok	leprosy		Mycobacterium leprae disease or disorder|Mycobacterium leprae infectious disease|Hansen disease|Hansen's disease|Mycobacterium leprae caused disease or disorder
+MONDO:0005231	ok	hepatitis C virus infection		Hepatitis C virus hepatitis|chronic hepatitis C|hepatitis type C|Hepatitis C virus caused hepatitis|NANBH|hepatitis C infection|non-A, non-B Hepatitis
+MONDO:0005249	ok	pneumonia		acute pneumonia
+MONDO:0005311	ok	atherosclerosis		atherosclerosis of artery
+MONDO:0005429	ok	prion disease		spongiform encephalopathy
+MONDO:0005504	ok	diphtheria		
+MONDO:0005526	ok	tetanus		Clostridium tetani infectious disease of the nervous system|Clostridium tetani caused infectious disease of the nervous system|lockjaw
+MONDO:0005609	ok	herpes zoster		Zoster|herpes Zoster|shingles
+MONDO:0005700	ok	chickenpox		Varicella|chicken pox infection|chicken pox|chickenpox|varicella
+MONDO:0005709	ok	common cold		acute nasopharyngitis [common cold]|acute nasopharyngitis|acute rhinitis
+MONDO:0005737	ok	Ebola hemorrhagic fever		Ebolavirus disease or disorder|Ebolavirus infectious disease|EHF|Ebola fever|Ebola virus disease|Ebola|Ebolavirus caused disease or disorder
+MONDO:0005810	ok	infectious mononucleosis		Gammaherpesviral mononucleosis|Mono|glandular fever
+MONDO:0005888	ok	ornithosis		psittacosis
+MONDO:0005920	ok	Plasmodium falciparum malaria		Plasmodium falciparum malaria, unspecified|malignant tertian fever (finding)|falciparum malaria [malignant tertian]|falciparum malaria
+MONDO:0005952	ok	scarlet fever		scarlatina
+MONDO:0005971	ok	staphyloenterotoxemia		staphylococcal toxemia due to food|staphylococcal food poisoning
+MONDO:0005976	ok	syphilis		Treponema pallidum disease or disorder|Treponema pallidum infectious disease|Treponema pallidum caused disease or disorder
+MONDO:0006670	ok	bacterial meningitis		Bacteria infectious meningitis|Bacteria caused infectious meningitis|meningitis, bacterial
+MONDO:0007064	ok	severe combined immunodeficiency, autosomal recessive, T cell-negative, B cell-negative, NK cell-negative, due to adenosine deaminase deficiency		adenosine deaminase deficiency, partial, Autosomal recessive, Somatic mosaicism|severe combined immunodeficiency due to ADA deficiency, Autosomal recessive, Somatic mosaicism|ADA deficiency|ADA-SCID|SCID due to ADA deficiency|SCID due to ADA deficiency, early-onset|SCID due to adenosine deaminase deficiency|adenosine deaminase deficiency|adenosine deaminase deficient severe combined immunodeficiency|severe combined immunodeficiency due to ADA deficiency|severe combined immunodeficiency due to adenosine deaminase deficiency|severe combined immunodeficiency, autosomal recessive, T cell-negative, B cell-negative, NK cell-negative, due to adenosine deaminase deficiency
+MONDO:0008608	ok	Down syndrome		Down syndrome, Isolated cases|complete trisomy 21 syndrome|leukemia, megakaryoblastic, with or without Down syndrome, somatic|trisomy 21 syndrome|trisomy 21|Down syndrome|Down's syndrome|trisomy 21 (Down syndrome)
+MONDO:0009387	ok	familial lipoprotein lipase deficiency		familial lipoprotein lipase deficiency (disorder) [ambiguous]|familial lipoprotein lipase deficiency with type I phenotype|high density lipoprotein cholesterol level QTL 11|Burger-Grutz syndrome|LPL deficiency|endogenous hypertriglyceridaemia|familial chylomicronemia syndrome|familial fat-induced hypertriglyceridemia|familial hyperchylomicronemia|hyperchylomicronemia|hyperlipoproteinemia type I|hyperlipoproteinemia, type 1|hyperlipoproteinemia, type I|lipoprotein lipase deficiency, familial|type I hyperlipoproteinemia
+MONDO:0011382	ok	sickle cell disease		HPA 1 recognition polymorphism, beta-globin-related|HPA1|Haemoglobin S disease without crisis|Haemoglobin S disease|Hb-S/Hb-C disease|HbS disease|Hemoglobin S disease|Sickle Cell Disease|sickle cell anemia|sickle cell disease|sickle-cell/Hb-C disease without crisis|sickling disorder due to Haemoglobin S|sickling disorder due to Hemoglobin S
+MONDO:0012268	ok	AIDS		AIDS, acquired immunodeficiency syndrome|acquired immunodeficiency syndrome, AIDS|AIDS|acquired immune deficiency|acquired immunodeficiency disease
+MONDO:0012531	ok	xeroderma pigmentosum group B		xeroderma pigmentosum group type B|xeroderma pigmentosum, complementation group B|xeroderma pigmentosum, complementation group type B|xeroderma pigmentosum, group B|ERCC3 xeroderma pigmentosum|XP, Group B|XP-B|XPB|XPBC|xeroderma pigmentosum caused by mutation in ERCC3|xeroderma pigmentosum group B|xeroderma pigmentosum, type 2
+MONDO:0015766	ok	cholera		Vibrio cholerae disease or disorder|Vibrio cholerae infectious disease|Vibrio cholerae caused disease or disorder|Vibrio cholerae infection|cholera due to Vibrio cholerae
+MONDO:0017767	ok	rheumatic fever		ARF|acute rheumatic fever|inflammatory rheumatism
+MONDO:0018059	ok	meningococcal meningitis		
+MONDO:0018076	ok	tuberculosis		active tuberculosis|Kochs disease|TB|tuberculosis disease
+MONDO:0018077	ok	tularemia		Francisella tularensis disease or disorder|Francisella tularensis infectious disease|Deerfly fever|Francisella tularensis caused disease or disorder|Francisella tularensis infection|Ohara disease|Pahvant Valley plague|Yatobyo (Japan)|lemming fever|rabbit fever
+MONDO:0019362	ok	epidemic louse-borne typhus		epidemic louse-borne typhus|epidemic typhus fever|epidemic typhus|typhus
+MONDO:0019600	ok	xeroderma pigmentosum		Kaposi dermatosis|Kaposi disease|angioma pigmentosum atrophicum|melanosis lenticularis progressiva|pigmented epitheliomatosis|xeroderma of Kaposi|xeroderma pigmentosum syndrome|XP|atrophoderma pigmentosum|xeroderma pigmentosa
+MONDO:0019632	ok	Lyme disease		Borreliella burgdorferi disease or disorder|Borreliella burgdorferi infectious disease|Borrelia burgdorferi infection|Borrelia|Borreliella burgdorferi caused disease or disorder|Lyme borreliosis|Lyme disease
+MONDO:0020544	ok	streptococcal toxic-shock syndrome		Streptococcus toxic shock syndrome|Streptococcus caused toxic shock syndrome|streptococcal TSS
+MONDO:0020920	ok	escherichia coli infection		Bacterial infection caused by E. coli|Bacterial infection due to E. coli|Colibacillosis|E COLI INFECT|E coli Infection|E coli Infections|E coli infections|E coli infections, recurrent|E. coli Infection|E. coli Infections|E. coli infection|ESCHERICHIA COLI INFECT|Escherichia coli Infections|INFECT E COLI|INFECT ESCHERICHIA COLI|Infection caused by Escherichia coli|Infection due to Escherichia coli|Infection, E coli|Infection, E. coli|Infection, Escherichia coli|Infections, E coli|Infections, Escherichia coli|Recurrent E. coli infections|e coli infection|escherichia coli infection
+MONDO:0021783	ok	streptococcal sore throat		Septic sore throat|Strep throat|Strept throat|Streptococcal angina|Streptococcal pharyngitis|strep throat|streptococcal pharyngitis
+MONDO:0024330	ok	infectious otitis media		otitis media|AOM|acute otitis Media|infectious otitis Media|middle Ear infection
+MONDO:0043653	ok	herpes labialis		Herpes simplex, labial|Sore, cold|Sores, cold|blister, fever|blisters, fever|cold sore|cold sores|fever blister|fever blisters|herpes labialis|labial Herpes simplex
+MONDO:0045035	ok	opportunistic infectious		
+MONDO:0700126	ok	trisomy 21		
+MP:0001385	ok	pup cannibalization		
+MP:0001386	ok	abnormal maternal nurturing		abnormal care for newborns|maternal nurturing defect
+MP:0009443	ok	parthenogenesis		parthenogenetic embryo|unigenesis
+NCBITaxon:10090	ok	Mus musculus		house mouse|mouse
+NCBITaxon:10116	ok	Rattus norvegicus		Mus norvegicus|Norway rat|brown rat|rat|rats
+NCBITaxon:10298	ok	Human alphaherpesvirus 1		HSV-1|HSV1|Herpes simplex virus 1|Herpes simplex virus type 1|Human herpesvirus 1|Human herpesvirus type 1|herpes simplex virus 1 HSV-1|herpes simplex virus HSV-1|herpes simplex virus type 1 HSV-1|herpes simplex virus type 1 HSV1|herpes simplex virus type-1 HSV-1
+NCBITaxon:10335	ok	Human alphaherpesvirus 3		HHV-3|Human herpes virus 3|Human herpesvirus 3|VZV|Varicella Zoster Virus|Varicella-zoster virus|varicella zoster virus VZV|varicella-zoster virus VZV
+NCBITaxon:10376	ok	human gammaherpesvirus 4		EBV|Epstein Barr virus|Epstein-Barr virus EBV|Epstein-Barr virus|HHV-4|Human herpesvirus 4 (Epstein-Barr virus)|Human herpesvirus 4|Human herpesvirus type 4
+NCBITaxon:10535	ok	unidentified adenovirus		Adenovirus
+NCBITaxon:10566	ok	Human papillomavirus		Human Papilloma Virus|human papillomavirus HPV
+NCBITaxon:11041	ok	Rubella virus		
+NCBITaxon:11632	ok	Retroviridae		
+NCBITaxon:11676	ok	Human immunodeficiency virus 1		AIDS virus|HIV|HIV-1|HIV1|Human immunodeficiency virus type 1|LAV-1|human immunodeficiency virus 1 HIV-1|human immunodeficiency virus HIV-1|human immunodeficiency virus type 1 HIV 1|human immunodeficiency virus type 1 HIV-1|human immunodeficiency virus type 1 HIV1|human immunodeficiency virus type 1, HIV-1|human immunodeficiency virus type I HIV-1|human immunodeficiency virus type-1 HIV-1|human immunodeficiency virus-1 HIV-1
+NCBITaxon:11709	ok	Human immunodeficiency virus 2		AIDS virus|HIV type 2|HIV|HIV-2|HIV2|Human immunodeficiency virus type 2|Human immunodeficiency virus-2|LAV-2|human immunodeficiency virus type 2 HIV-2|human immunodeficiency virus type 2, HIV-2
+NCBITaxon:1279	ok	Staphylococcus		Aurococcus
+NCBITaxon:1301	ok	Streptococcus		Okadaella
+NCBITaxon:1313	ok	Streptococcus pneumoniae		Diplococcus pneumoniae|Micrococcus pneumoniae
+NCBITaxon:135433	ok	Geothlypis trichas		Turdus trichas|common yellowthroat
+NCBITaxon:139	ok	Borreliella burgdorferi		Borrelia burgdorferi Johnson et al. 1984|Borreliella burgdorferi (Johnson et al. 1984) Adeolu and Gupta 2015|Lyme disease spirochete
+NCBITaxon:1392	ok	Bacillus anthracis		Bacillus cereus var. anthracis|Bacteridium anthracis|anthrax bacterium
+NCBITaxon:1450746	ok	Pithovirus sibericum		
+NCBITaxon:1570291	ok	Ebola virus		EBOV
+NCBITaxon:160	ok	Treponema pallidum		Microspironema pallidum|Spirillum pallidum|Spirochaeta pallida|Spironema pallidum|Treponema pallidum (Schaudinn and Hoffmann 1905) Schaudinn 1905 (Approved Lists 1980)
+NCBITaxon:1717	ok	Corynebacterium diphtheriae		Bacillus diphtheriae|Bacterium diphtheriae|Microsporon diphthericum|Microsporon diphtheriticum|Mycobacterium diphtheriae|Pacinia loeffleri
+NCBITaxon:1769	ok	Mycobacterium leprae		Bacillus leprae
+NCBITaxon:1773	ok	Mycobacterium tuberculosis		Bacillus tuberculosis|Bacterium tuberculosis|Mycobacterium tuberculosis (Zopf 1883) Lehmann and Neumann 1896 (Approved Lists 1980)|Mycobacterium tuberculosis typus humanus|Mycobacterium tuberculosis var. hominis
+NCBITaxon:1869227	ok	bacterium		Bacteria bacterium|Bacteria sp.|Bacterial sp.|Bacterium sp.|Unknown eubacteria|Unknown eubacterium|unclassified bacterium|unidentified bacteria|unidentified bacterium|unidentified eubacterium|unknown bacteria
+NCBITaxon:1891767	ok	Betapolyomavirus macacae		Macaca mulatta polyomavirus 1|Polyomavirus maccacae 1|Polyomavirus maccacae|Rhesus macaque polyomavirus|SV40|Simian virus 40|rhesus polyomavirus
+NCBITaxon:2	ok	Bacteria		Bacteria (ex Cavalier-Smith 1987)|Bacteria Woese et al. 2024|Bacteriobiota|Monera|Procaryotae|Prokaryota|Prokaryotae|bacteria|bacteria|eubacteria|prokaryote|prokaryotes
+NCBITaxon:2093	ok	Mycoplasma		Asterococcus|Asteromyces|Borrelomyces|Bovimyces|Eperythrozoon|Haemobartonella|Pleuropneumonia
+NCBITaxon:2095	ok	Mycoplasma capricolum		
+NCBITaxon:2097	ok	Mycoplasmoides genitalium		Mycoplasma genitalium
+NCBITaxon:210	ok	Helicobacter pylori		Campylobacter pylori subsp. pylori|Campylobacter pylori|Campylobacter pyloridis|Helicobacter nemestrinae
+NCBITaxon:235220	ok	Nosema whitei		Paranosema whitei
+NCBITaxon:25611	ok	Sequoia		
+NCBITaxon:263	ok	Francisella tularensis		Bacterium tularense|Brucella tularensis|Francisella tularense|Pasteurella tularensis
+NCBITaxon:28889	ok	Thermoproteota		"Candidatus Korarchaeota|Candidatus Martarchaeota|Candidatus Methanomethylicota|Crenarchaeota|Eocyta|Korarchaeota|Methanomethylicota|Thermoproteaeota|Thermoproteota corrig. Garrity and Holt 2021|Xenarchaea|Xenarchaeota|""Candidatus Marsarchaeota"" Jay et al. 2018|""Candidatus Verstraetearchaeota"" Vanwonterghem et al. 2016|crenarchaeotes"
+NCBITaxon:30427	ok	Haemorhous mexicanus		Burrica mexicana|California linnet|Carpodacus mexicanus|Fringilla mexicana|house finch
+NCBITaxon:3066	ok	Volvox		
+NCBITaxon:318068	ok	Xanthium strumarium		Xanthium occidentale|Xanthium pensylvanicum|Xanthium speciosum|cocklebur
+NCBITaxon:33090	ok	Viridiplantae		Chlorobionta|Chlorophyta/Embryophyta group|Chloroplastida|chlorophyte/embryophyte group|green plants|green plants|plants
+NCBITaxon:33208	ok	Metazoa		Animalia|animals|animals|metazoans|multicellular animals
+NCBITaxon:333760	ok	Human papillomavirus 16		HPV16|Human papilloma virus type 16|Human papillomavirus - 16|Human papillomavirus type 16|human papillomavirus type 16 HPV 16|human papillomavirus type 16 HPV16
+NCBITaxon:3398	ok	Magnoliopsida		Angiospermae|Magnoliophyta|angiosperms|flowering plants|flowering plants
+NCBITaxon:3700	ok	Brassicaceae		Cruciferae|mustard family
+NCBITaxon:3701	ok	Arabidopsis		Cardaminopsis
+NCBITaxon:3702	ok	Arabidopsis thaliana		Arabis thaliana|mouse-ear cress|thale cress|thale-cress
+NCBITaxon:37296	ok	Human gammaherpesvirus 8		HHV8|Human herpesvirus 8 type P|Human herpesvirus 8|KSHV|Kaposi's sarcoma herpesvirus|Kaposi's sarcoma-associated herpes-like virus|Kaposi's sarcoma-associated herpesvirus - Human herpesvirus 8|Kaposi's sarcoma-associated herpesvirus
+NCBITaxon:3803	ok	Fabaceae		Leguminosae|pea family
+NCBITaxon:3885	ok	Phaseolus vulgaris		French bean|common bean|kidney bean|string bean
+NCBITaxon:4024	ok	Acer saccharum		sugar maple
+NCBITaxon:40674	ok	Mammalia		mammals|mammals
+NCBITaxon:4081	ok	Solanum lycopersicum		Lycopersicon esculentum var. esculentum|Lycopersicon esculentum|Solanum esculentum|Solanum lycopersicum var. humboldtii|tomato
+NCBITaxon:4097	ok	Nicotiana tabacum		American tobacco|common tobacco|tobacco
+NCBITaxon:4169	ok	Striga		witchweeds
+NCBITaxon:4479	ok	Poaceae		Bambusaceae|Gramineae|grass family
+NCBITaxon:4530	ok	Oryza sativa		Asian cultivated rice|red rice|rice
+NCBITaxon:4557	ok	Sorghum		Hemisorghum
+NCBITaxon:4565	ok	Triticum aestivum		Canadian hard winter wheat|Triticum aestivum subsp. aestivum|Triticum sativum|Triticum vulgare|bread wheat|common wheat|wheat
+NCBITaxon:4577	ok	Zea mays		Zea mays var. japonica|maize
+NCBITaxon:485	ok	Neisseria gonorrhoeae		Diplococcus gonorrhoeae|Gonococcus neisseri|Merismopedia gonorrhoeae|Micrococcus der gonorrhoe|Micrococcus gonococcus|Micrococcus gonorrhoeae
+NCBITaxon:487	ok	Neisseria meningitidis		Diplokokkus intracellularis meningitidis|Micrococcus intracellularis|Micrococcus meningitidis cerebrospinalis|Micrococcus meningitidis|Neisseria weichselbaumii
+NCBITaxon:48883	ok	Geospiza fortis		medium ground-finch
+NCBITaxon:4932	ok	Saccharomyces cerevisiae		Candida robusta|Mycoderma cerevisiae|Saccharomyces boulardii (nom. inval.)|Saccharomyces boulardii|Saccharomyces capensis|Saccharomyces cerevisiae 'var. diastaticus'|Saccharomyces cerevisiae (Desm.) Meyen ex E.C. Hansen, 1883|Saccharomyces diastaticus|Saccharomyces italicus|Saccharomyces oviformis|Saccharomyces uvarum var. melibiosus|baker's yeast|brewer's yeast
+NCBITaxon:5076	ok	Penicillium chrysogenum		Penicillium chrysogenum Thom, 1910|Penicillium chrysogenum var. chrysogenum|Penicillium notatum
+NCBITaxon:520	ok	Bordetella pertussis		Bacterium tussis-convulsivae|Haemophilus pertussis|Hemophilus pertussis|Microbe de la coqueluche
+NCBITaxon:5774	ok	Amoeba		
+NCBITaxon:58024	ok	Spermatophyta		seed plants|seed plants
+NCBITaxon:5885	ok	Paramecium caudatum		
+NCBITaxon:5889	ok	Paramecium aurelia		
+NCBITaxon:61221	ok	Varanus komodoensis		Komodo dragon|Komodowaran
+NCBITaxon:620	ok	Shigella		
+NCBITaxon:6239	ok	Caenorhabditis elegans		Rhabditis elegans
+NCBITaxon:632	ok	Yersinia pestis		Bacillus pestis|Pasteurella pestis|Pestisella pestis|Yersinia pestis (Lehmann and Neumann 1896) van Loghem 1944 (Approved Lists 1980), nom. cons.|Yersinia pseudotuberculosis subsp. pestis
+NCBITaxon:666	ok	Vibrio cholerae		Bacillo virgola del Koch|Bacillus cholerae|Bacillus cholerae-asiaticae|Kommabacillus|Liquidivibrio cholerae|Microspira comma|Pacinia cholerae-asiaticae|Spirillum cholerae|Spirillum cholerae-asiaticae|Vibrio albensis|Vibrio cholera|Vibrio cholerae biovar albensis|Vibrio cholerae bv. albensis|Vibrio cholerae-asiaticae|Vibrio comma
+NCBITaxon:6669	ok	Daphnia pulex		common water flea
+NCBITaxon:6960	ok	Hexapoda		Atelocerata|Tracheata|Uniramia|hexapods|hexapods
+NCBITaxon:7064	ok	Popillia japonica		Japanese beetle
+NCBITaxon:7070	ok	Tribolium castaneum		Colydium castaneum|red flour beetle|rust-red flour beetle
+NCBITaxon:7215	ok	Drosophila <flies,genus>		Drosophila|fruit flies|fruit fly
+NCBITaxon:7227	ok	Drosophila melanogaster		Sophophora melanogaster|fruit fly
+NCBITaxon:727	ok	Haemophilus influenzae		Bacterium influenzae|Coccobacillus pfeifferi|Haemophilus meningitidis|Influenza-bacillus|Mycobacterium influenzae
+NCBITaxon:78057	ok	Paenibacillus popilliae		Bacillus popilliae
+NCBITaxon:782	ok	Rickettsia prowazekii		
+NCBITaxon:7955	ok	Danio rerio		Brachydanio rerio frankei|Brachydanio rerio|Cyprinus rerio|Danio frankei|Danio rerio frankei|leopard danio|zebra danio|zebra fish|zebrafish
+NCBITaxon:810	ok	Chlamydia		"Bedsonia|Chlamydophila|Miyagawanella|Rakeia|Rickettsiaformis|""Prowazekia"" Coles 1953"
+NCBITaxon:82595	ok	Biston betularia		Biston achyra|Biston betularium|Biston betularius|Phalaena betularia|pepper-and-salt moth|peppered moth
+NCBITaxon:83334	ok	Escherichia coli O157:H7		
+NCBITaxon:83554	ok	Chlamydia psittaci		Chlamydophila psittaci|Chlamydozoon psittaci|Ehrlichia psittaci|Rickettsia psittaci|Rickettsiaformis psittacosis
+NCBITaxon:8782	ok	Aves		avian|birds|birds
+NCBITaxon:953	ok	Wolbachia		
+NCBITaxon:9606	ok	Homo sapiens		human
+NCBITaxon:9870	ok	Rangifer tarandus		Cervus tarandus|caribou|reindeer
+NCBITaxon:9903	ok	Bos		cattle
+NCBITaxon:9940	ok	Ovis aries		Ovis ammon aries|Ovis orientalis aries|Ovis ovis|domestic sheep|lambs|sheep|wild sheep
+NCBITaxon:9989	ok	Rodentia		rodent|rodents|rodents
+PATO:0000146	ok	temperature		
+PATO:0000273	ok	fecundity		
+PATO:0000383	ok	female		
+PATO:0001305	ok	increased temperature		high temperature|hot
+PATO:0001306	ok	decreased temperature		cold|low temperature
+PATO:0001621	ok	decreased turgor		low turgor
+PATO:0001886	ok	hydrophilicity		
+PATO:0002146	ok	virulence		
+PATO:0015010	ok	increased humidity		humid
+PR:000000001	ok	protein		native protein|natural protein
+PR:000001379	ok	interleukin-2		IL-2|T-cell growth factor|TCGF|aldesleukin|IL2
+PR:000003626	ok	acetylcholinesterase		ACHE
+PR:000005932	ok	granulocyte colony-stimulating factor		G-CSF|filgrastim|lenograstim|pluripoietin|C17orf33|CSF3|Csfg|GCSF
+PR:000007141	ok	erythropoietin		epoetin|EPO
+PR:000007164	ok	general transcription and DNA repair factor IIH helicase subunit XPD		BTF2 p80|CXPD|DNA 5'-3' helicase XPD|DNA excision repair protein ERCC-2|DNA repair protein complementing XP-D cells|TFIIH 80 kDa subunit|TFIIH basal transcription factor complex 80 kDa subunit|TFIIH basal transcription factor complex helicase XPD subunit|TFIIH basal transcription factor complex helicase subunit|TFIIH p80|TFIIH subunit XPD|basic transcription factor 2 80 kDa subunit|xeroderma pigmentosum group D-complementing protein|ERCC2|XPD|XPDC
+PR:000007168	ok	DNA excision repair protein ERCC-6		ATP-dependent helicase ERCC6|CSB|cockayne syndrome protein CSB|ERCC6
+PR:000012760	ok	pituitary homeobox 1		hindlimb-expressed homeobox protein backfoot|homeobox protein P-OTX|homeobox protein PITX1|paired-like homeodomain transcription factor 1|pituitary OTX-related factor|BFT|PITX1|PTX1|Potx
+PR:000017493	ok	DNA repair protein complementing XP-A cells		xeroderma pigmentosum group A-complementing protein homolog|xeroderma pigmentosum group A-complementing protein|XPA|XPAC
+PR:000022095	ok	beta-lactamase		ampA|cephalosporinase|ampC
+PR:000027955	ok	protein TRANSPORT INHIBITOR RESPONSE 1		FBL1|WEI1|Weak ethylene-insensitive protein 1|TIR1
+PR:000028506	ok	auxin-responsive protein		AUX/IAA protein|Aux/IAA repressor
+PR:000037015	ok	alpha-amylase 1		salivary alpha-amylase|1,4-alpha-D-glucan glucanohydrolase 1|AMY1|AMY1A|AMY1B|AMY1C
+PR:P00750	ok	tissue-type plasminogen activator (human)		PLAT|alteplase (human)|hPLAT|reteplase (human)|t-PA (human)|t-plasminogen activator (human)|tPA (human)
+PR:P04958	ok	tetanus toxin (Clostridium tetani E88)		CTC_p60|tentoxylysin (Clostridium tetani E88)|tetX (CLOTE)|tetX
+PR:P09023	ok	homeobox protein Hox-B6 (mouse)		Hox-2.2|Hoxb-6|Hoxb6|homeobox protein Hox-2.2 (mouse)|homeobox protein MH-22A (mouse)|mHOXB6
+PR:P17839	ok	floral homeotic protein AGAMOUS (Arabidopsis thaliana)		AG|At-AG|At4g18960|F13C5.130
+PR:P23771	ok	trans-acting T-cell-specific transcription factor GATA-3 (human)		GATA-binding factor 3 (human)|GATA3|hGATA3
+PR:P26367	ok	paired box protein Pax-6 (human)		AN2|PAX6|aniridia type II protein (human)|hPAX6|oculorhombin (human)
+PR:P27641	ok	DNA repair protein Ku80 (mouse)		ATP-dependent DNA helicase 2 subunit 2 (mouse)|ATP-dependent DNA helicase II 80 kDa subunit (mouse)|CTC box-binding factor 85 kDa subunit (mouse)|CTC85 (mouse)|CTCBF (mouse)|DNA repair protein XRCC5 (mouse)|G22p2|Ku autoantigen protein p86 homolog (mouse)|Ku80 (mouse)|X-ray repair cross-complementing protein 5 (mouse)|Xrcc5|mXRCC5|nuclear factor IV (mouse)
+PR:P35631	ok	floral homeotic protein APETALA 1 (Arabidopsis thaliana)		AGL7|AP1|At-AP1|At1g69120|F4N2.9|agamous-like MADS-box protein AGL7 (Arabidopsis thaliana)
+PR:P35632	ok	floral homeotic protein APETALA 3 (Arabidopsis thaliana)		AP3|At-AP3|At3g54340|T12E18_30
+PR:P47927	ok	floral homeotic protein APETALA 2 (Arabidopsis thaliana)		AP2|AP22.49|At-AP2|At4g36920|C7A10.440
+PR:P63013-1	ok	paired mesoderm homeobox protein 1 isoform 1 (mouse)		mPRRX1/iso:1|paired mesoderm homeobox protein 1 isoform K2-a (mouse)|paired mesoderm homeobox protein 1 isoform PMX1-B (mouse)|paired mesoderm homeobox protein 1 isoform Prx1a (mouse)
+PR:P93025	ok	phototropin-2 (Arabidopsis thaliana)		At-PHOT2|At5g58140|AtKin7|CAV1|K21L19.6|KIN7|NPH1-like protein 1 (Arabidopsis thaliana)|NPL1|PHOT2|defective in chloroplast avoidance protein 1 (Arabidopsis thaliana)|non-phototropic hypocotyl 1-like protein 1 (Arabidopsis thaliana)
+PR:Q00958	ok	protein LEAFY (Arabidopsis thaliana)		At-LFY|At5g61850|LFY|MAC9.18
+PR:Q39057-1	ok	zinc finger protein CONSTANS isoform 1 (Arabidopsis thaliana)		At-CO/iso:1
+PR:Q9SV72	ok	EPIDERMAL PATTERNING FACTOR-like protein 9 (Arabidopsis thaliana)		At-EPFL9|At4g12970|EPF-like protein 9 (Arabidopsis thaliana)|EPFL9|F25G13.60|STOMAGEN
+PR:Q9SXZ2-1	ok	protein FLOWERING LOCUS T isoform Long (Arabidopsis thaliana)		At-FT/iso:Long
+UBERON:0000178	ok	blood		portion of blood|vertebrate blood|whole blood
+UBERON:0000479	ok	tissue		tissue portion|portion of tissue|simple tissue
+UBERON:0000972	ok	antenna		feeler
+UBERON:0000978	ok	leg		tetrapod leg|lower extremity
+UBERON:0001013	ok	adipose tissue		fat tissue|fatty depot|fatty tissue|adipose|bodyfat|fat
+UBERON:0001057	ok	corpus allatum		corpora allata
+UBERON:0001088	ok	urine		
+UBERON:0001645	ok	trigeminal nerve		CN-V|cranial nerve V|fifth cranial nerve|trigeminal nerve [V]|trigeminal nerve tree|trigeminal v nerve|5n|nerve V|nervus trigeminus [v]|nervus trigeminus|nervus trigeminus|trigeminal V|trigeminus
+UBERON:0001708	ok	jaw skeleton		anterior splanchnocranium|jaws|oral jaw skeleton|pharyngeal arch 1 skeleton|visceral arch 1|jaw cartilage|jaw|mandibular arch skeleton|mandibular arch
+UBERON:0001913	ok	milk		mammary gland milk
+UBERON:0002048	ok	lung		pulmo
+UBERON:0002102	ok	forelimb		anteriormost limb|fore limb|foreleg|forelimb|pectoral limb|superior member|upper extremity|upper limb|free part of upper limb|free upper limb|membrum superius|pectoral flipper
+UBERON:0002103	ok	hindlimb		hind limb|hindlimb|inferior member|lower extremity|lower limb|pelvic appendage|free lower limb|free part of lower limb|hind-limb|membrum inferius|membrum inferius
+UBERON:0002107	ok	liver		iecur|jecur
+UBERON:0002113	ok	kidney		reniculate kidney
+UBERON:0002196	ok	adenohypophysis		anterior lobe (hypophysis)|anterior lobe of hypophysis|anterior lobe of pituitary gland|anterior lobe of pituitary|anterior pituitary|pituitary gland, anterior lobe|AHP|anterior hypophysis|anterior lobe of the pituitary|anterior pituitary gland|cranial lobe|lobus anterior (glandula pituitaria)|lobus anterior hypophysis|lobus anterior|pituitary anterior lobe|pituitary glandanterior lobe|rostral lobe
+UBERON:0002240	ok	spinal cord		SpC|cerebro-cerebellar fissure|cerebrocerebellar fissure|fissura cerebro-cerebellaris|fissura cerebrocerebellaris|medulla spinalis|spinal cord structure|spinal medulla
+UBERON:0002370	ok	thymus		thymus gland|thymus organ
+UBERON:0007023	ok	adult organism		adult|adults
+UBERON:0007832	ok	pelvic girdle skeleton		pelvic girdle skeleton|pelvic girdle|skeletal parts of pelvic girdle|skeleton of pelvic girdle
+UBERON:0010210	ok	blood clot		clot|coagulated blood|fibrin clot|hemostatic plug|thrombus

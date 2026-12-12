@@ -250,3 +250,81 @@ compile pass over the `now` claims must check each has a signed effect.
 whole units, so these need a page-level option or a small fetch of units 7, 15 and 20. Grounding,
 round-2 fields and a Lean pass are next (board).
 
+## G1.11b: the `now` and `with_context` claims to Lean (2026-12-12, Opus 5.5)
+
+**152 of the 1,944 claims compile** (112 of 908 `now`, 40 of 1,036 `with_context`), in
+`BioLean/Lib/TextbookClaimsKimball/` (one module per unit, at most 66 statements; a default build target).
+The bulk run's bins said 1,944 "fit the core", but its records had no CURIEs and no subject, sign or target;
+grounding, not the logic, is what stops the rest. Pipeline (`scripts/textbook/kimball_lean.py`):
+
+1. OLS4 search for each of the 2,543 entity mentions, in the ontologies BioLean has a kind for (GO, CHEBI, PR,
+   CL, UBERON, PATO, HP, MP, MONDO, NCBITaxon); 1,648 get at least one candidate.
+2. One Sonnet 5.5 pass, 12 claims a call, for the round-3 fields (constructor, subject, relation, object, sign,
+   target, context, quantifier, blocker), each term as a CURIE with the label the model believes it has; $7.32.
+   Sonnet was not sample-checked against a cheaper model (rule 5): it is the tier OpenStax round 2 used.
+   Without candidates, Sonnet grounded almost nothing (1 of 70 claims in units 1 and 8 compiled; 8 of 70 with).
+3. Every CURIE looked up in OLS4: 405 of 406 exist and are current; a claim is dropped if any term's label is
+   not the term's label or synonym (3 claims). Entities keep the full OLS4 label (a cut label can change the
+   meaning: "HMG-CoA reductase inhibitor" cut to "reductase").
+4. Claims whose statement would drop a context the claim needs (blocker `context_required`) are not emitted: without
+   the restriction the statement says more than the source (30 claims; review of PR 41).
+5. Emitted through `emit_lean_m3.statements()`, the OpenStax round-3 reader. Lean rejected 1 (respiration
+   "produces" CO2: RO's domain wants a continuant; it should be has output), listed in
+   `data/textbook/kimball/lean/skip.tsv`. The same list leaves out 12 statements a review found unsound because the
+   agent or an experimental condition changed: LEAFY alone where the source says LEAFY plus UFO (twice), the taxon
+   Sorghum for the mutation it carries, the XPB protein for mutations in it, rapamycin and glucose effects seen only
+   in engineered mice stated for mice (4), a GATA3-targeted antisense drug stated for all antisense oligonucleotides,
+   two gene-transplant results, and a germfree-mouse finding stated for all organisms. A scan of every compiled
+   claim whose sentence describes an experiment found these; the rest state what the sentence states. Most compound-sentence claims are sound (one conjunct of an
+   "and" is a true weakening); joint agents are not, and the round-3 fields cannot state them.
+6. `check`: each compiled statement's English read-back is read beside its sentence; one not implied by it is left out.
+   Review kept finding one or two per round, so all 189 were checked: 8 unsound (a vacuous "cell increases the amount
+   of atom", an unstated temperature effect, ozone from nitrogen oxide alone, lifespan as "determination of adult
+   lifespan", Prx1 "increases forelimb", cholera bacteria "decrease salt", omega-3 with its "some studies suggest"
+   dropped, and "DNA has part uracil"). The script calls Opus for this; the `claude` CLI login had expired, so this
+   run was done by hand by the agent and is marked so in `data/textbook/kimball/lean/check.tsv`.
+7. CodeRabbit's four reviews of PR 41 found 25 more that say more than their sentence, all where the core has no form
+   for what the sentence says: gene expression or transcription read as the protein's amount (AP1 twice, FT
+   twice), inhibition read as less of the thing (ABA and gibberellic acid twice, penicillin and bacterial growth
+   twice), efflux read as less tetracycline with no compartment, an infection's state or history dropped (latent
+   or lytic EBV and HPV, three; chickenpox on first and shingles on second infection; untreated chlamydia; newborns'
+   pneumonia; adults' pneumonia; bacteria sensitive to the antibiotic), every dsRNA for an mRNA-antisense duplex, carbohydrate for glycoproteins' carbohydrate, an engineered
+   insulin analogue for human insulin, far-red light without the night interruption it follows, and three broader terms (every organophosphorus compound
+   for organophosphate insecticides, abnormal maternal nurturing for reduced care, every zebrafish miRNA for one in
+   the blastula). Unit 19
+   (microbes and disease) had 13 of the 25: its sentences carry conditions the round-3 fields drop. Marked unsound in `check.tsv` (by
+   hand) and left out. One "most" that quantified ATP's activities, not the cases, was dropped from the record, and three bare
+   (universal) claims from "a mycoplasma", "can often" and one oligonucleotide were weakened to "some" and rechecked.
+   A scan of all 156 left by then for the same faults found 4 more (alkaptonuria dropped from "the kidney
+   excretes homogentisic acid", "probably" dropped before ABA, dwarf beans stated as beans, every carbamate for
+   carbamate insecticides; left out) and 3 more bare claims (weakened to "some"). A
+   rejection now holds only for the record it was made on (`record_sha256`), so a corrected record is emitted and
+   checked again; `check` fails if a batch leaves a statement without a verdict, or if the Lean on disk is not
+   what the current records give (run `emit` and build first).
+
+Why the other 1,763 were dropped: 1,509 have a thing no term fits (plant anatomy, which needs PO; soils, food
+chains and habitats, ENVO; genes and loci, SO; lab apparatus; hydrogen bonds and electronegativity); 90 "other";
+41 need a context the fields cannot hold (11 with no statement, 30 with one); 21 no sign; 21 a process description;
+14 a quantity; 24 orderings, compound sentences, necessity, disjunctions or definitions; 3 label mismatches; then the
+round-3 reader dropped 15 effects whose target did not fit the object's kind and 4 disjunctions; Lean rejected 1;
+review left out 12; the read-back check 8; CodeRabbit's reviews 25; the agent's scan 4.
+
+**Signed effects in the `now` claims** (PR 37 review; counted at 189 statements, before the last 37 cuts): of 908 `now` claims, 128 compile: 64 effects with a sign,
+53 relations and 11 quantified statements. 16 `now` claims state an effect with no direction ("regulates",
+"affects"): dropped as `no_sign`. 35 of the 53 relations are "X causes disease Y", stated as RO's "causes or
+contributes to condition", which has no sign; that is the honest form. 10 are "interacts with".
+
+**A spot check of 20 read-backs** (before the context fix): 18 say what the claim says; 2 are off (a HoxB6
+transplant with its context on the wrong entity; "glucose increases insulin", true in general but the sentence was
+about an experiment).
+
+**G1, measured with 189 statements before the read-back check cut 8 (rerun pending: the `claude` login expired),
+after rerunning the selector and the judge on main with G1.4's written claims: 12.6 to 13.6 percent (38 to 41
+of 301 rows whole).** One of the three is Kimball's: row 3.6.4.2-1 (what changes blood glucose) is whole with
+Kimball's "insulin lowers blood glucose" beside OpenStax's adrenaline and glucagon claims. The other two (3.1.8-3
+and 3.4.2-3 to whole) are selector reruns, which G1.4 also saw move about 2 rows: adding claims shifts the retriever's weights, so 17 of
+the 52 section 3.1 rows got new candidates though none chose a Kimball claim; facts stated stay 58. G1.4's Opus
+second-judge file (`written-3.1-opus.tsv`) is now a record of G1.4's inputs, not of today's. 11 rows chose
+a Kimball claim; 8 of them went from no claim or "no" to "in part" (vaccination against tetanus, HIV and AIDS, a
+carcinogen in mice, acetylcholinesterase at the synapse twice, adrenaline's action on blood glucose, transcription
+factors, miRNA silencing). Selector and judge $0.49.

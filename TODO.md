@@ -46,7 +46,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
-- **G1.11b Compile the Kimball claims** (PR 41; Opus review-fix agent for its 13 CodeRabbit threads, 2026-12-12 09:5x UTC).
 - **C13b Subagent route for `link_evidence.py`** (PR 62; Opus, 2026-12-12 12:57 UTC). A second copy (PR 64) was
   closed as a duplicate at 13:5x. CodeRabbit is out of free reviews, so the agent may wait on a review that never comes.
 - **G1.9e AQA section 3.6 plain rows** (Opus, branch `g1.9e-aqa-3.6`, 2026-12-12 13:43 UTC).
@@ -54,6 +53,9 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## Ready
 
+- **G1.11c Let the G1 selector use the 152 Kimball claims** (code, small; from G1.11b, PR 41). Empty
+  `NOT_YET_SELECTABLE` in `scripts/coverage/select_claims.py`, rerun the selector and judges on stale rows through
+  C13's subagent route, report rows moved. Run it when no G1.9 section agent is mid-judge.
 Seeded by S1 from `docs/plan-2026-12-goals.md` section 4, which has the order, what each task
 needs first, and the model tier. "after X" means X must be merged first.
 
@@ -232,8 +234,13 @@ Days 10 to 14:
   entities (GILDA, OLS) and add the round-2 fields as for OpenStax (`scripts/textbook/`). Start with
   units 5, 8, 11, 16, 17 (the untouched AQA topics). Also add pages 7.6, 15.11 and 20.5 (needs a
   page-level option in `extract_kimball.py`, which now fetches whole units).
-- **G1.11b Compile the `now` and `with_context` Kimball claims** (code; after G1.11). 908 + 1,036 claims fit
-  the Lean core now; compile them as G1.11 does for OpenStax (check each `now` claim has a signed effect; review found a few that do not), then count AQA rows newly said whole.
+- **G1.11c Plant and environment kinds for the Kimball claims** (code, then core; from G1.11b). 1,509 of 1,944
+  Kimball claims name something no term in our ten ontologies fits. Count by missing ontology (PO plant anatomy,
+  ENVO habitats and soils, SO genes and loci) from `data/textbook/kimball/lean/unit-NN.json` (`blocker`
+  `ungrounded_entity`) and the candidates file; if PO and ENVO dominate, add the kinds (core change, prove once,
+  rule 6) and rerun `kimball_lean.py structure` on those claims only. The units 16 to 19 rows of AQA 3.5 to 3.7 need them.
+- **G1.11d Kimball `missing_construct` claims through the same path** (code; after G1.11c). 6,677 claims; round 3 also
+  states relations (has part, located in), counts and context, so many fit the core. Same three steps; about $25 with Sonnet.
 - **G1.11 Compile the A-level rows OpenStax already states** (code; after G1.2). Rows with
   `all_textbook_status=covered` but Lean `status` not `covered` in `data/alevel/mapping.tsv`.
 - **G1.9h Check paraphrases where the judges split** (small; from G1.9b). Haiku marked 3.3.3-2 in part because our
@@ -396,6 +403,9 @@ Any time:
 
 ## Done (last 7 days)
 
+- 2026-12-12 pull request 41 (G1.11b, Opus 5.5, landed by Gemini Neon and the coordinator): Kimball `now` and
+  `with_context` claims to Lean. **152 of 1,944 compile** (`BioLean.Lib.TextbookClaimsKimball.*`). Not yet selectable by
+  the G1 selector (`NOT_YET_SELECTABLE` in `scripts/coverage/select_claims.py`); G1 unchanged until G1.11c.
 - 2026-12-12 pull request 65 (G1.9d, Opus 5.5): AQA section 3.5 plain rows. **G1 37.2 to 44.2 percent (112 to 133
   of 301); all 21 plain rows of 3.5 said whole** by Haiku and by Opus. 252 claims, all compiled at the first build.
   An Opus review read the claims as universals: 15 fixed (glycolysis feeding a mitochondrion in bacteria, every

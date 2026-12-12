@@ -2,6 +2,11 @@
 
 ## Answer first
 
+**Update, G1.11b (2026-12-12): the 152 Kimball statements are not yet offered to the selector**
+(`NOT_YET_SELECTABLE` in `scripts/coverage/select_claims.py`), so G1 stands as main measured it (G1.9c: 33.9
+percent), until the next selector and judge rerun. A rerun with 189 of them, on G1.4's claims, moved
+G1 from 12.6 to 13.6 percent: one new whole row is Kimball's, two are rerun noise. `docs/g1-cc-by-textbooks.md`, "G1.11b".
+
 **G1 is 12.6 percent (38 of 301 rows), after claims were written row by row for section 3.1
 (task G1.4, last section).** 37 of the 53 knowledge rows of section 3.1 are said whole; the other
 sections still rest on the textbook library, which states 1 row whole. The paragraphs below give

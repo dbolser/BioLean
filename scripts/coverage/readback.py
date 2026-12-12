@@ -1,7 +1,7 @@
 """Read compiled Lean textbook claims back into English, from their formal parts only.
 
 The read-back is what G1's judge sees. It is built from the `claim :=` term of each statement in
-`BioLean/Lib/TextbookClaimsR2` and `R3`, never from the statement's `text` field (the textbook
+`BioLean/Lib/TextbookClaimsR2`, `R3` and `Kimball` (G1.11b), never from the statement's `text` field (the textbook
 sentence the claim was written from), so it says what the Lean claim says and no more.
 
 Entity names come from the pinned ontology labels in `data/ontology/isa.json` (what the CURIE
@@ -27,7 +27,11 @@ from dataclasses import dataclass
 from functools import cache
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-TEXTBOOK_DIRS = (ROOT / "BioLean/Lib/TextbookClaimsR2", ROOT / "BioLean/Lib/TextbookClaimsR3")
+TEXTBOOK_DIRS = (
+    ROOT / "BioLean/Lib/TextbookClaimsR2",
+    ROOT / "BioLean/Lib/TextbookClaimsR3",
+    ROOT / "BioLean/Lib/TextbookClaimsKimball",  # G1.11b
+)
 WRITTEN_DIR = ROOT / "BioLean/Lib/ALevel"  # claims written per specification row (task G1.4)
 LEAN_DIRS = (*TEXTBOOK_DIRS, WRITTEN_DIR)
 RO_LEAN = ROOT / "BioLean/RO.lean"

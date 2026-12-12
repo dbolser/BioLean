@@ -1,0 +1,3305 @@
+[
+ {
+  "id": "kimball-1.1-s39-1",
+  "page": "1.1",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.01%3A_Mixtures_and_Compounds",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 39,
+  "heading": "Exclusion chromatography",
+  "source": "Consequently, the large molecules move more rapidly through the column, and in this way the mixture can be separated (fractionated) into its components.",
+  "claim": "Large molecules move more rapidly through an exclusion column.",
+  "kind": "effect",
+  "bin": "with_context",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "large molecule",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "exclusion column",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "moves_faster_through",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "m3": {
+   "ctor": "none",
+   "quant": null,
+   "subject": null,
+   "relation": null,
+   "object": null,
+   "sign": null,
+   "target": null,
+   "mediator": null,
+   "mediator_target": null,
+   "n": null,
+   "lo": null,
+   "hi": null,
+   "unit": null,
+   "quality": null,
+   "context": {
+    "taxon": null,
+    "anatomy": null,
+    "cellType": null,
+    "component": null,
+    "stage": null,
+    "condition": null
+   },
+   "blocker": "ungrounded_entity",
+   "terms": [],
+   "curie_changes": []
+  },
+  "m3_model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "m3_prompt_version": "kimball-lean-v2",
+  "m3_cost_usd": 0.0300886
+ },
+ {
+  "id": "kimball-1.1-s48-1",
+  "page": "1.1",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.01%3A_Mixtures_and_Compounds",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 48,
+  "heading": "Affinity chromatography",
+  "source": "As long as the capacity of the column is not exceeded, those antibodies in the mixture specific for the antigen (shown in red) will bind (noncovalently) and be retained.",
+  "claim": "Antibodies specific for the antigen bind noncovalently to the immunoadsorbent and are retained, as long as the column capacity is not exceeded.",
+  "kind": "effect",
+  "bin": "with_context",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "antibody",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "antigen",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "immunoadsorbent",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "binds_and_retained",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "m3": {
+   "ctor": "none",
+   "quant": null,
+   "subject": null,
+   "relation": null,
+   "object": null,
+   "sign": null,
+   "target": null,
+   "mediator": null,
+   "mediator_target": null,
+   "n": null,
+   "lo": null,
+   "hi": null,
+   "unit": null,
+   "quality": null,
+   "context": {
+    "taxon": null,
+    "anatomy": null,
+    "cellType": null,
+    "component": null,
+    "stage": null,
+    "condition": null
+   },
+   "blocker": "ungrounded_entity",
+   "terms": [],
+   "curie_changes": []
+  },
+  "m3_model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "m3_prompt_version": "kimball-lean-v2"
+ },
+ {
+  "id": "kimball-1.1-s52-1",
+  "page": "1.1",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.01%3A_Mixtures_and_Compounds",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 52,
+  "heading": "Affinity chromatography",
+  "source": "Buffers containing a high concentration of salts and/or low pH are often used to disrupt the noncovalent interactions between antibodies and antigen.",
+  "claim": "Buffers with a high salt concentration and/or low pH disrupt the noncovalent interactions between antibodies and antigen.",
+  "kind": "effect",
+  "bin": "now",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "buffer",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "salt",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "low pH",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "antibody",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "antigen",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "disrupts",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "m3": {
+   "ctor": "none",
+   "quant": null,
+   "subject": null,
+   "relation": null,
+   "object": null,
+   "sign": null,
+   "target": null,
+   "mediator": null,
+   "mediator_target": null,
+   "n": null,
+   "lo": null,
+   "hi": null,
+   "unit": null,
+   "quality": null,
+   "context": {
+    "taxon": null,
+    "anatomy": null,
+    "cellType": null,
+    "component": null,
+    "stage": null,
+    "condition": null
+   },
+   "blocker": "ungrounded_entity",
+   "terms": [],
+   "curie_changes": []
+  },
+  "m3_model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "m3_prompt_version": "kimball-lean-v2"
+ },
+ {
+  "id": "kimball-1.1-s53-1",
+  "page": "1.1",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.01%3A_Mixtures_and_Compounds",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 53,
+  "heading": "Affinity chromatography",
+  "source": "A denaturing agent, such as 8 M urea, will also break the interaction by altering the configuration of the antigen-binding site of the antibody molecule.",
+  "claim": "The denaturing agent 8 M urea breaks the antibody-antigen interaction.",
+  "kind": "effect",
+  "bin": "now",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "urea",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "antibody",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "antigen",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "disrupts",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "m3": {
+   "ctor": "none",
+   "quant": null,
+   "subject": null,
+   "relation": null,
+   "object": null,
+   "sign": null,
+   "target": null,
+   "mediator": null,
+   "mediator_target": null,
+   "n": null,
+   "lo": null,
+   "hi": null,
+   "unit": null,
+   "quality": null,
+   "context": {
+    "taxon": null,
+    "anatomy": null,
+    "cellType": null,
+    "component": null,
+    "stage": null,
+    "condition": null
+   },
+   "blocker": "ungrounded_entity",
+   "terms": [],
+   "curie_changes": []
+  },
+  "m3_model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "m3_prompt_version": "kimball-lean-v2"
+ },
+ {
+  "id": "kimball-1.1-s63-1",
+  "page": "1.1",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.01%3A_Mixtures_and_Compounds",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 63,
+  "heading": "Example of Electrophoresis",
+  "source": "As the current flows, the serum proteins move toward the positive electrode.",
+  "claim": "As the current flows, serum proteins move toward the positive electrode.",
+  "kind": "effect",
+  "bin": "with_context",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "serum protein",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "positive electrode",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "migrates_toward",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "m3": {
+   "ctor": "none",
+   "quant": null,
+   "subject": null,
+   "relation": null,
+   "object": null,
+   "sign": null,
+   "target": null,
+   "mediator": null,
+   "mediator_target": null,
+   "n": null,
+   "lo": null,
+   "hi": null,
+   "unit": null,
+   "quality": null,
+   "context": {
+    "taxon": null,
+    "anatomy": null,
+    "cellType": null,
+    "component": null,
+    "stage": null,
+    "condition": null
+   },
+   "blocker": "ungrounded_entity",
+   "terms": [],
+   "curie_changes": []
+  },
+  "m3_model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "m3_prompt_version": "kimball-lean-v2"
+ },
+ {
+  "id": "kimball-1.1-s64-1",
+  "page": "1.1",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.01%3A_Mixtures_and_Compounds",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 64,
+  "heading": "Example of Electrophoresis",
+  "source": "The stronger the negative charge on a protein, the faster it migrates.",
+  "claim": "The stronger the negative charge on a protein, the faster it migrates.",
+  "kind": "effect",
+  "bin": "now",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "protein",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "negative charge",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "migration",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "increases_migration_rate",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "m3": {
+   "ctor": "none",
+   "quant": null,
+   "subject": null,
+   "relation": null,
+   "object": null,
+   "sign": null,
+   "target": null,
+   "mediator": null,
+   "mediator_target": null,
+   "n": null,
+   "lo": null,
+   "hi": null,
+   "unit": null,
+   "quality": null,
+   "context": {
+    "taxon": null,
+    "anatomy": null,
+    "cellType": null,
+    "component": null,
+    "stage": null,
+    "condition": null
+   },
+   "blocker": "ungrounded_entity",
+   "terms": [],
+   "curie_changes": []
+  },
+  "m3_model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "m3_prompt_version": "kimball-lean-v2"
+ },
+ {
+  "id": "kimball-1.2-s6-5",
+  "page": "1.2",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.02%3A_Elements_and_Atoms",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 6,
+  "heading": "Elements",
+  "source": "uses only a fraction of the elements available to it but, as the table shows, the relative proportions of those it does acquire from its surroundings are quite different from the proportions in the environment So, the composition of living things is not simply a reflection of the elements available to them; For example, hydrogen, carbon, and nitrogen together represent less than 1% of the atoms found in the earth's crust but some 74% of the atoms in living matter.; one of the properties of life is to take up certain elements that are scarce in the nonliving world and concentrate them within living cells.",
+  "claim": "Living cells take up certain elements that are scarce in the nonliving world and concentrate them within the cell.",
+  "kind": "effect",
+  "bin": "now",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "living cell",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "element",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "concentrates",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "m3": {
+   "ctor": "effect",
+   "quant": null,
+   "subject": "CL:0000000",
+   "relation": null,
+   "object": "CHEBI:33250",
+   "sign": "pos",
+   "target": "amount",
+   "mediator": null,
+   "mediator_target": null,
+   "n": null,
+   "lo": null,
+   "hi": null,
+   "unit": null,
+   "quality": null,
+   "context": {
+    "taxon": null,
+    "anatomy": null,
+    "cellType": null,
+    "component": null,
+    "stage": null,
+    "condition": null
+   },
+   "blocker": "quantity",
+   "terms": [
+    {
+     "curie": "CL:0000000",
+     "label": "cell"
+    },
+    {
+     "curie": "CHEBI:33250",
+     "label": "atom"
+    }
+   ],
+   "curie_changes": []
+  },
+  "m3_model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "m3_prompt_version": "kimball-lean-v2",
+  "m3_cost_usd": 0.037875500000000006
+ },
+ {
+  "id": "kimball-1.2-s7-1",
+  "page": "1.2",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.02%3A_Elements_and_Atoms",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 7,
+  "heading": "Elements",
+  "source": "Some sea animals accumulate elements like vanadium and iodine within their cells to concentrations a thousand or more times as great as in the surrounding sea water.",
+  "claim": "Some sea animals accumulate vanadium and iodine within their cells.",
+  "kind": "effect",
+  "bin": "with_context",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "sea animal",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "vanadium",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "iodine",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "accumulates_in_cells",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "m3": {
+   "ctor": "effect",
+   "quant": "some",
+   "subject": "NCBITaxon:33208",
+   "relation": null,
+   "object": "CHEBI:27698",
+   "sign": "pos",
+   "target": "amount",
+   "mediator": null,
+   "mediator_target": null,
+   "n": null,
+   "lo": null,
+   "hi": null,
+   "unit": null,
+   "quality": null,
+   "context": {
+    "taxon": null,
+    "anatomy": null,
+    "cellType": null,
+    "component": null,
+    "stage": null,
+    "condition": null
+   },
+   "blocker": "compound_sentence",
+   "terms": [
+    {
+     "curie": "NCBITaxon:33208",
+     "label": "Metazoa"
+    },
+    {
+     "curie": "CHEBI:27698",
+     "label": "vanadium atom"
+    }
+   ],
+   "curie_changes": []
+  },
+  "m3_model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "m3_prompt_version": "kimball-lean-v2"
+ },
+ {
+  "id": "kimball-1.2-s8-2",
+  "page": "1.2",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.02%3A_Elements_and_Atoms",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 8,
+  "heading": "Elements",
+  "source": "It has even been proposed that uranium be \"mined\" from the sea by extracting it from certain algae that can take up uranium from sea water and concentrate it within their cells.",
+  "claim": "Certain algae take up uranium from sea water and concentrate it within their cells.",
+  "kind": "effect",
+  "bin": "with_context",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "alga",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "uranium",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "sea water",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "concentrates",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "m3": {
+   "ctor": "none",
+   "quant": null,
+   "subject": null,
+   "relation": null,
+   "object": null,
+   "sign": null,
+   "target": null,
+   "mediator": null,
+   "mediator_target": null,
+   "n": null,
+   "lo": null,
+   "hi": null,
+   "unit": null,
+   "quality": null,
+   "context": {
+    "taxon": null,
+    "anatomy": null,
+    "cellType": null,
+    "component": null,
+    "stage": null,
+    "condition": null
+   },
+   "blocker": "ungrounded_entity",
+   "terms": [],
+   "curie_changes": []
+  },
+  "m3_model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "m3_prompt_version": "kimball-lean-v2"
+ },
+ {
+  "id": "kimball-1.2-s31-1",
+  "page": "1.2",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.02%3A_Elements_and_Atoms",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 31,
+  "heading": "Electrons",
+  "source": "Being farther away from the opposite (+) charges of the nucleus, this third electron is held less tightly.",
+  "claim": "Electrons farther from the nucleus are held less tightly.",
+  "kind": "effect",
+  "bin": "now",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "electron",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "nucleus",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "decreases_binding_to",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "m3": {
+   "ctor": "none",
+   "quant": null,
+   "subject": null,
+   "relation": null,
+   "object": null,
+   "sign": null,
+   "target": null,
+   "mediator": null,
+   "mediator_target": null,
+   "n": null,
+   "lo": null,
+   "hi": null,
+   "unit": null,
+   "quality": null,
+   "context": {
+    "taxon": null,
+    "anatomy": null,
+    "cellType": null,
+    "component": null,
+    "stage": null,
+    "condition": null
+   },
+   "blocker": "other",
+   "terms": [],
+   "curie_changes": []
+  },
+  "m3_model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "m3_prompt_version": "kimball-lean-v2"
+ },
+ {
+  "id": "kimball-1.2-s44-1",
+  "page": "1.2",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.02%3A_Elements_and_Atoms",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 44,
+  "heading": "The electronic structure of an atom plays the major role in its chemistry.",
+  "source": "When dissolved in water, for example, they all produce germicidal solutions.",
+  "claim": "Halogens dissolved in water all produce germicidal solutions.",
+  "kind": "effect",
+  "bin": "with_context",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "halogen",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "water",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "germicidal solution",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "produces_when_dissolved",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "m3": {
+   "ctor": "none",
+   "quant": null,
+   "subject": null,
+   "relation": null,
+   "object": null,
+   "sign": null,
+   "target": null,
+   "mediator": null,
+   "mediator_target": null,
+   "n": null,
+   "lo": null,
+   "hi": null,
+   "unit": null,
+   "quality": null,
+   "context": {
+    "taxon": null,
+    "anatomy": null,
+    "cellType": null,
+    "component": null,
+    "stage": null,
+    "condition": null
+   },
+   "blocker": "ungrounded_entity",
+   "terms": [],
+   "curie_changes": []
+  },
+  "m3_model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "m3_prompt_version": "kimball-lean-v2"
+ },
+ {
+  "id": "kimball-1.2-s66-1",
+  "page": "1.2",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.02%3A_Elements_and_Atoms",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 66,
+  "heading": "The electronic structure of an atom plays the major role in its chemistry.",
+  "source": "If two atoms differ greatly in their affinity for electrons; that is, in their electronegativity, then the strongly electronegative atom will take the electron away from the weakly electronegative one.",
+  "claim": "When two atoms differ greatly in electronegativity, the more electronegative atom takes electrons away from the less electronegative one.",
+  "kind": "effect",
+  "bin": "with_context",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "atom",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "electronegativity",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "electron",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "takes_electron_from",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "m3": {
+   "ctor": "none",
+   "quant": null,
+   "subject": null,
+   "relation": null,
+   "object": null,
+   "sign": null,
+   "target": null,
+   "mediator": null,
+   "mediator_target": null,
+   "n": null,
+   "lo": null,
+   "hi": null,
+   "unit": null,
+   "quality": null,
+   "context": {
+    "taxon": null,
+    "anatomy": null,
+    "cellType": null,
+    "component": null,
+    "stage": null,
+    "condition": null
+   },
+   "blocker": "other",
+   "terms": [],
+   "curie_changes": []
+  },
+  "m3_model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "m3_prompt_version": "kimball-lean-v2"
+ },
+ {
+  "id": "kimball-1.2-s67-1",
+  "page": "1.2",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.02%3A_Elements_and_Atoms",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 67,
+  "heading": "The electronic structure of an atom plays the major role in its chemistry.",
+  "source": "Example: Na (weakly electronegative) gives up its single electron to an atom of chlorine (strongly electronegative) to form NaCl.",
+  "claim": "Sodium, which is weakly electronegative, gives up its single electron to chlorine to form NaCl.",
+  "kind": "effect",
+  "bin": "now",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "sodium",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "chlorine",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "electron",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "NaCl",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "donates_electron_to",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "m3": {
+   "ctor": "none",
+   "quant": null,
+   "subject": null,
+   "relation": null,
+   "object": null,
+   "sign": null,
+   "target": null,
+   "mediator": null,
+   "mediator_target": null,
+   "n": null,
+   "lo": null,
+   "hi": null,
+   "unit": null,
+   "quality": null,
+   "context": {
+    "taxon": null,
+    "anatomy": null,
+    "cellType": null,
+    "component": null,
+    "stage": null,
+    "condition": null
+   },
+   "blocker": "process_description",
+   "terms": [],
+   "curie_changes": []
+  },
+  "m3_model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "m3_prompt_version": "kimball-lean-v2"
+ },
+ {
+  "id": "kimball-1.4-s5-2",
+  "page": "1.4",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.04%3A_Noncovalent_Bonding",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 5,
+  "heading": "Ionic Interactions",
+  "source": "Ionic interactions are highly sensitive to changes in pH.; H+ bind to the carboxyl groups (COO-) of aspartic acid (Asp) and glutamic acid (Glu), neutralizing their negative charge, and H+ bind to the unoccupied pair of electrons on the N atom of the amino (NH2) groups of lysine (Lys) and arginine (Arg) giving them a positive charge The result: Not only does the net charge on the molecule change (it becomes more positive) but many of the opportunities that its R groups have for ionic (electrostatic) interactions with other molecules and ions are altered.",
+  "claim": "H+ bind to the carboxyl groups (COO-) of Asp and Glu, neutralizing their negative charge.",
+  "kind": "effect",
+  "bin": "now",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "H+",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "carboxyl group",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "aspartic acid",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "glutamic acid",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "neutralizes negative charge of",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "m3": {
+   "ctor": "rel",
+   "quant": null,
+   "subject": "CHEBI:15378",
+   "relation": "interacts with",
+   "object": "CHEBI:46883",
+   "sign": null,
+   "target": null,
+   "mediator": null,
+   "mediator_target": null,
+   "n": null,
+   "lo": null,
+   "hi": null,
+   "unit": null,
+   "quality": null,
+   "context": {
+    "taxon": null,
+    "anatomy": null,
+    "cellType": null,
+    "component": null,
+    "stage": null,
+    "condition": null
+   },
+   "blocker": "other",
+   "terms": [
+    {
+     "curie": "CHEBI:15378",
+     "label": "hydron"
+    },
+    {
+     "curie": "CHEBI:46883",
+     "label": "carboxy group"
+    }
+   ],
+   "curie_changes": []
+  },
+  "m3_model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "m3_prompt_version": "kimball-lean-v2",
+  "m3_cost_usd": 0.045555399999999996
+ },
+ {
+  "id": "kimball-1.4-s5-3",
+  "page": "1.4",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.04%3A_Noncovalent_Bonding",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 5,
+  "heading": "Ionic Interactions",
+  "source": "Ionic interactions are highly sensitive to changes in pH.; H+ bind to the carboxyl groups (COO-) of aspartic acid (Asp) and glutamic acid (Glu), neutralizing their negative charge, and H+ bind to the unoccupied pair of electrons on the N atom of the amino (NH2) groups of lysine (Lys) and arginine (Arg) giving them a positive charge The result: Not only does the net charge on the molecule change (it becomes more positive) but many of the opportunities that its R groups have for ionic (electrostatic) interactions with other molecules and ions are altered.",
+  "claim": "H+ bind the unoccupied electron pair on the N atom of amino groups of Lys and Arg, giving them a positive charge.",
+  "kind": "effect",
+  "bin": "now",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "H+",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "amino group",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "lysine",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "arginine",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "gives positive charge to",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "m3": {
+   "ctor": "rel",
+   "quant": null,
+   "subject": "CHEBI:15378",
+   "relation": "interacts with",
+   "object": "CHEBI:46882",
+   "sign": null,
+   "target": null,
+   "mediator": null,
+   "mediator_target": null,
+   "n": null,
+   "lo": null,
+   "hi": null,
+   "unit": null,
+   "quality": null,
+   "context": {
+    "taxon": null,
+    "anatomy": null,
+    "cellType": null,
+    "component": null,
+    "stage": null,
+    "condition": null
+   },
+   "blocker": "other",
+   "terms": [
+    {
+     "curie": "CHEBI:15378",
+     "label": "hydron"
+    },
+    {
+     "curie": "CHEBI:46882",
+     "label": "primary amino group"
+    }
+   ],
+   "curie_changes": []
+  },
+  "m3_model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "m3_prompt_version": "kimball-lean-v2"
+ },
+ {
+  "id": "kimball-1.4-s5-4",
+  "page": "1.4",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.04%3A_Noncovalent_Bonding",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 5,
+  "heading": "Ionic Interactions",
+  "source": "Ionic interactions are highly sensitive to changes in pH.; H+ bind to the carboxyl groups (COO-) of aspartic acid (Asp) and glutamic acid (Glu), neutralizing their negative charge, and H+ bind to the unoccupied pair of electrons on the N atom of the amino (NH2) groups of lysine (Lys) and arginine (Arg) giving them a positive charge The result: Not only does the net charge on the molecule change (it becomes more positive) but many of the opportunities that its R groups have for ionic (electrostatic) interactions with other molecules and ions are altered.",
+  "claim": "H+ binding makes the net charge of the molecule more positive.",
+  "kind": "effect",
+  "bin": "now",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "H+",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "molecule net charge",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "increases",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "m3": {
+   "ctor": "none",
+   "quant": null,
+   "subject": null,
+   "relation": null,
+   "object": null,
+   "sign": null,
+   "target": null,
+   "mediator": null,
+   "mediator_target": null,
+   "n": null,
+   "lo": null,
+   "hi": null,
+   "unit": null,
+   "quality": null,
+   "context": {
+    "taxon": null,
+    "anatomy": null,
+    "cellType": null,
+    "component": null,
+    "stage": null,
+    "condition": null
+   },
+   "blocker": "ungrounded_entity",
+   "terms": [],
+   "curie_changes": []
+  },
+  "m3_model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "m3_prompt_version": "kimball-lean-v2"
+ },
+ {
+  "id": "kimball-1.4-s6-1",
+  "page": "1.4",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.04%3A_Noncovalent_Bonding",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 6,
+  "heading": "Ionic Interactions",
+  "source": "H+ are removed from the COOH groups of Asp and Glu, giving them a negative charge (COO−), and H+ are removed from the NH3+ groups of Lys and Arg removing their positive charge The result: Again the net charge on the molecule changes (it becomes more negative) and, again, many of the opportunities its R groups have for electrostatic interactions with other molecules or ions are altered. salt concentration Increasing salt concentration reduces the strength of ionic binding by providing competing ions for the charged residues.",
+  "claim": "H+ removal from the COOH groups of Asp and Glu gives them a negative charge (COO-).",
+  "kind": "effect",
+  "bin": "now",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "H+",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "carboxyl group",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "aspartic acid",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "glutamic acid",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "gives negative charge to",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "m3": {
+   "ctor": "none",
+   "quant": null,
+   "subject": null,
+   "relation": null,
+   "object": null,
+   "sign": null,
+   "target": null,
+   "mediator": null,
+   "mediator_target": null,
+   "n": null,
+   "lo": null,
+   "hi": null,
+   "unit": null,
+   "quality": null,
+   "context": {
+    "taxon": null,
+    "anatomy": null,
+    "cellType": null,
+    "component": null,
+    "stage": null,
+    "condition": null
+   },
+   "blocker": "process_description",
+   "terms": [],
+   "curie_changes": []
+  },
+  "m3_model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "m3_prompt_version": "kimball-lean-v2"
+ },
+ {
+  "id": "kimball-1.4-s6-2",
+  "page": "1.4",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.04%3A_Noncovalent_Bonding",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 6,
+  "heading": "Ionic Interactions",
+  "source": "H+ are removed from the COOH groups of Asp and Glu, giving them a negative charge (COO−), and H+ are removed from the NH3+ groups of Lys and Arg removing their positive charge The result: Again the net charge on the molecule changes (it becomes more negative) and, again, many of the opportunities its R groups have for electrostatic interactions with other molecules or ions are altered. salt concentration Increasing salt concentration reduces the strength of ionic binding by providing competing ions for the charged residues.",
+  "claim": "H+ removal from the NH3+ groups of Lys and Arg removes their positive charge.",
+  "kind": "effect",
+  "bin": "now",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "H+",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "amino group",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "lysine",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "arginine",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "removes positive charge of",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "m3": {
+   "ctor": "none",
+   "quant": null,
+   "subject": null,
+   "relation": null,
+   "object": null,
+   "sign": null,
+   "target": null,
+   "mediator": null,
+   "mediator_target": null,
+   "n": null,
+   "lo": null,
+   "hi": null,
+   "unit": null,
+   "quality": null,
+   "context": {
+    "taxon": null,
+    "anatomy": null,
+    "cellType": null,
+    "component": null,
+    "stage": null,
+    "condition": null
+   },
+   "blocker": "process_description",
+   "terms": [],
+   "curie_changes": []
+  },
+  "m3_model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "m3_prompt_version": "kimball-lean-v2"
+ },
+ {
+  "id": "kimball-1.4-s6-3",
+  "page": "1.4",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.04%3A_Noncovalent_Bonding",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 6,
+  "heading": "Ionic Interactions",
+  "source": "H+ are removed from the COOH groups of Asp and Glu, giving them a negative charge (COO−), and H+ are removed from the NH3+ groups of Lys and Arg removing their positive charge The result: Again the net charge on the molecule changes (it becomes more negative) and, again, many of the opportunities its R groups have for electrostatic interactions with other molecules or ions are altered. salt concentration Increasing salt concentration reduces the strength of ionic binding by providing competing ions for the charged residues.",
+  "claim": "H+ removal makes the net charge of the molecule more negative.",
+  "kind": "effect",
+  "bin": "now",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "H+",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "molecule net charge",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "decreases",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "m3": {
+   "ctor": "none",
+   "quant": null,
+   "subject": null,
+   "relation": null,
+   "object": null,
+   "sign": null,
+   "target": null,
+   "mediator": null,
+   "mediator_target": null,
+   "n": null,
+   "lo": null,
+   "hi": null,
+   "unit": null,
+   "quality": null,
+   "context": {
+    "taxon": null,
+    "anatomy": null,
+    "cellType": null,
+    "component": null,
+    "stage": null,
+    "condition": null
+   },
+   "blocker": "ungrounded_entity",
+   "terms": [],
+   "curie_changes": []
+  },
+  "m3_model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "m3_prompt_version": "kimball-lean-v2"
+ },
+ {
+  "id": "kimball-1.4-s6-5",
+  "page": "1.4",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.04%3A_Noncovalent_Bonding",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 6,
+  "heading": "Ionic Interactions",
+  "source": "H+ are removed from the COOH groups of Asp and Glu, giving them a negative charge (COO−), and H+ are removed from the NH3+ groups of Lys and Arg removing their positive charge The result: Again the net charge on the molecule changes (it becomes more negative) and, again, many of the opportunities its R groups have for electrostatic interactions with other molecules or ions are altered. salt concentration Increasing salt concentration reduces the strength of ionic binding by providing competing ions for the charged residues.",
+  "claim": "Increasing salt concentration reduces the strength of ionic binding.",
+  "kind": "effect",
+  "bin": "now",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "salt concentration",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "ionic binding",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "decreases",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "m3": {
+   "ctor": "none",
+   "quant": null,
+   "subject": null,
+   "relation": null,
+   "object": null,
+   "sign": null,
+   "target": null,
+   "mediator": null,
+   "mediator_target": null,
+   "n": null,
+   "lo": null,
+   "hi": null,
+   "unit": null,
+   "quality": null,
+   "context": {
+    "taxon": null,
+    "anatomy": null,
+    "cellType": null,
+    "component": null,
+    "stage": null,
+    "condition": null
+   },
+   "blocker": "ungrounded_entity",
+   "terms": [],
+   "curie_changes": []
+  },
+  "m3_model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "m3_prompt_version": "kimball-lean-v2"
+ },
+ {
+  "id": "kimball-1.4-s9-2",
+  "page": "1.4",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.04%3A_Noncovalent_Bonding",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 9,
+  "heading": "Hydrophobic Interactions",
+  "source": "When nonpolar residues are exposed at the surface of two different molecules, it is energetically more favorable for their two \"oily\" nonpolar surfaces to approach each other closely displacing the polar water molecules from between them.",
+  "claim": "Approach of two nonpolar surfaces displaces polar water molecules from between them.",
+  "kind": "effect",
+  "bin": "now",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "nonpolar surface",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "water molecule",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "displaces",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "m3": {
+   "ctor": "none",
+   "quant": null,
+   "subject": null,
+   "relation": null,
+   "object": null,
+   "sign": null,
+   "target": null,
+   "mediator": null,
+   "mediator_target": null,
+   "n": null,
+   "lo": null,
+   "hi": null,
+   "unit": null,
+   "quality": null,
+   "context": {
+    "taxon": null,
+    "anatomy": null,
+    "cellType": null,
+    "component": null,
+    "stage": null,
+    "condition": null
+   },
+   "blocker": "ungrounded_entity",
+   "terms": [],
+   "curie_changes": []
+  },
+  "m3_model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "m3_prompt_version": "kimball-lean-v2"
+ },
+ {
+  "id": "kimball-1.5-s2-1",
+  "page": "1.5",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.05%3A_Hydrogen_Bonds",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 2,
+  "heading": "Hydrogen Bonds",
+  "source": "Thus when water molecules are close together, their positive and negative regions are attracted to the oppositely-charged regions of nearby molecules.",
+  "claim": "When water molecules are close together, their partially positive and negative regions attract the oppositely charged regions of nearby molecules.",
+  "kind": "effect",
+  "bin": "with_context",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "water molecule",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "attracts",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "m3": {
+   "ctor": "rel",
+   "quant": null,
+   "subject": "CHEBI:15377",
+   "relation": "interacts with",
+   "object": "CHEBI:15377",
+   "sign": null,
+   "target": null,
+   "mediator": null,
+   "mediator_target": null,
+   "n": null,
+   "lo": null,
+   "hi": null,
+   "unit": null,
+   "quality": null,
+   "context": {
+    "taxon": null,
+    "anatomy": null,
+    "cellType": null,
+    "component": null,
+    "stage": null,
+    "condition": null
+   },
+   "blocker": "other",
+   "terms": [
+    {
+     "curie": "CHEBI:15377",
+     "label": "water"
+    }
+   ],
+   "curie_changes": []
+  },
+  "m3_model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "m3_prompt_version": "kimball-lean-v2",
+  "m3_cost_usd": 0.045687599999999995
+ },
+ {
+  "id": "kimball-1.5-s6-1",
+  "page": "1.5",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.05%3A_Hydrogen_Bonds",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 6,
+  "heading": "Hydrogen Bonds",
+  "source": "The attraction created by hydrogen bonds keeps water liquid over a wider range of temperature than is found for any other molecule its size.",
+  "claim": "Hydrogen bonds keep water liquid over a wide range of temperature.",
+  "kind": "effect",
+  "bin": "now",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "hydrogen bond",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "water",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "maintains liquid state",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "m3": {
+   "ctor": "none",
+   "quant": null,
+   "subject": null,
+   "relation": null,
+   "object": null,
+   "sign": null,
+   "target": null,
+   "mediator": null,
+   "mediator_target": null,
+   "n": null,
+   "lo": null,
+   "hi": null,
+   "unit": null,
+   "quality": null,
+   "context": {
+    "taxon": null,
+    "anatomy": null,
+    "cellType": null,
+    "component": null,
+    "stage": null,
+    "condition": null
+   },
+   "blocker": "ungrounded_entity",
+   "terms": [],
+   "curie_changes": []
+  },
+  "m3_model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "m3_prompt_version": "kimball-lean-v2"
+ },
+ {
+  "id": "kimball-1.5-s7-1",
+  "page": "1.5",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.05%3A_Hydrogen_Bonds",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 7,
+  "heading": "Hydrogen Bonds",
+  "source": "The energy required to break multiple hydrogen bonds causes water to have a high heat of vaporization; that is, a large amount of energy is needed to convert liquid water, where the molecules are attracted through their hydrogen bonds, to water vapor, where they are not.",
+  "claim": "Breaking multiple hydrogen bonds requires energy, which causes water to have a high heat of vaporization.",
+  "kind": "effect",
+  "bin": "now",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "hydrogen bond",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "water",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "heat of vaporization",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "causes",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "m3": {
+   "ctor": "none",
+   "quant": null,
+   "subject": null,
+   "relation": null,
+   "object": null,
+   "sign": null,
+   "target": null,
+   "mediator": null,
+   "mediator_target": null,
+   "n": null,
+   "lo": null,
+   "hi": null,
+   "unit": null,
+   "quality": null,
+   "context": {
+    "taxon": null,
+    "anatomy": null,
+    "cellType": null,
+    "component": null,
+    "stage": null,
+    "condition": null
+   },
+   "blocker": "ungrounded_entity",
+   "terms": [],
+   "curie_changes": []
+  },
+  "m3_model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "m3_prompt_version": "kimball-lean-v2"
+ },
+ {
+  "id": "kimball-1.5-s8-1",
+  "page": "1.5",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.05%3A_Hydrogen_Bonds",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 8,
+  "heading": "Hydrogen Bonds",
+  "source": "The evaporation of sweat, used by many mammals to cool themselves, cools by the large amount of heat needed to break the hydrogen bonds between water molecules.",
+  "claim": "Many mammals use evaporation of sweat to cool themselves.",
+  "kind": "effect",
+  "bin": "with_context",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "mammal",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "sweat",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "evaporation",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "cools",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "m3": {
+   "ctor": "none",
+   "quant": null,
+   "subject": null,
+   "relation": null,
+   "object": null,
+   "sign": null,
+   "target": null,
+   "mediator": null,
+   "mediator_target": null,
+   "n": null,
+   "lo": null,
+   "hi": null,
+   "unit": null,
+   "quality": null,
+   "context": {
+    "taxon": null,
+    "anatomy": null,
+    "cellType": null,
+    "component": null,
+    "stage": null,
+    "condition": null
+   },
+   "blocker": "ungrounded_entity",
+   "terms": [],
+   "curie_changes": []
+  },
+  "m3_model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "m3_prompt_version": "kimball-lean-v2"
+ },
+ {
+  "id": "kimball-1.5-s8-2",
+  "page": "1.5",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.05%3A_Hydrogen_Bonds",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 8,
+  "heading": "Hydrogen Bonds",
+  "source": "The evaporation of sweat, used by many mammals to cool themselves, cools by the large amount of heat needed to break the hydrogen bonds between water molecules.",
+  "claim": "Evaporation of sweat cools by the heat needed to break hydrogen bonds between water molecules.",
+  "kind": "effect",
+  "bin": "now",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "sweat evaporation",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "hydrogen bond",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "water molecule",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "cools via",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "m3": {
+   "ctor": "none",
+   "quant": null,
+   "subject": null,
+   "relation": null,
+   "object": null,
+   "sign": null,
+   "target": null,
+   "mediator": null,
+   "mediator_target": null,
+   "n": null,
+   "lo": null,
+   "hi": null,
+   "unit": null,
+   "quality": null,
+   "context": {
+    "taxon": null,
+    "anatomy": null,
+    "cellType": null,
+    "component": null,
+    "stage": null,
+    "condition": null
+   },
+   "blocker": "ungrounded_entity",
+   "terms": [],
+   "curie_changes": []
+  },
+  "m3_model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "m3_prompt_version": "kimball-lean-v2"
+ },
+ {
+  "id": "kimball-1.5-s9-1",
+  "page": "1.5",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.05%3A_Hydrogen_Bonds",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 9,
+  "heading": "Hydrogen Bonds",
+  "source": "Reduction of temperature extremes near large bodies of water like the ocean.",
+  "claim": "Large bodies of water, like the ocean, reduce temperature extremes near them.",
+  "kind": "effect",
+  "bin": "now",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "large body of water",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "ocean",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "reduces",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "m3": {
+   "ctor": "none",
+   "quant": null,
+   "subject": null,
+   "relation": null,
+   "object": null,
+   "sign": null,
+   "target": null,
+   "mediator": null,
+   "mediator_target": null,
+   "n": null,
+   "lo": null,
+   "hi": null,
+   "unit": null,
+   "quality": null,
+   "context": {
+    "taxon": null,
+    "anatomy": null,
+    "cellType": null,
+    "component": null,
+    "stage": null,
+    "condition": null
+   },
+   "blocker": "ungrounded_entity",
+   "terms": [],
+   "curie_changes": []
+  },
+  "m3_model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "m3_prompt_version": "kimball-lean-v2"
+ },
+ {
+  "id": "kimball-1.5-s11-1",
+  "page": "1.5",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.05%3A_Hydrogen_Bonds",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 11,
+  "heading": "Hydrogen Bonds",
+  "source": "However, when many hydrogen bonds can form between two molecules (or parts of the same molecule), the resulting union can be sufficiently strong as to be quite stable.",
+  "claim": "When many hydrogen bonds form between two molecules, or between parts of one molecule, the union can be strong enough to be quite stable.",
+  "kind": "effect",
+  "bin": "with_context",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "hydrogen bond",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "molecular union",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "stabilizes",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "m3": {
+   "ctor": "none",
+   "quant": null,
+   "subject": null,
+   "relation": null,
+   "object": null,
+   "sign": null,
+   "target": null,
+   "mediator": null,
+   "mediator_target": null,
+   "n": null,
+   "lo": null,
+   "hi": null,
+   "unit": null,
+   "quality": null,
+   "context": {
+    "taxon": null,
+    "anatomy": null,
+    "cellType": null,
+    "component": null,
+    "stage": null,
+    "condition": null
+   },
+   "blocker": "ungrounded_entity",
+   "terms": [],
+   "curie_changes": []
+  },
+  "m3_model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "m3_prompt_version": "kimball-lean-v2"
+ },
+ {
+  "id": "kimball-1.5-s12-1",
+  "page": "1.5",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.05%3A_Hydrogen_Bonds",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 12,
+  "heading": "Hydrogen Bonds",
+  "source": "hold the two strands of the DNA double helix together hold polypeptides together in such secondary structures as the alpha helix and the beta conformation; help enzymes bind to their substrate; help antibodies bind to their antigen; help transcription factors bind to each other; help transcription factors bind to DNA",
+  "claim": "Hydrogen bonds hold the two strands of the DNA double helix together.",
+  "kind": "effect",
+  "bin": "now",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "hydrogen bond",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "DNA double helix",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "holds together",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "m3": {
+   "ctor": "none",
+   "quant": null,
+   "subject": null,
+   "relation": null,
+   "object": null,
+   "sign": null,
+   "target": null,
+   "mediator": null,
+   "mediator_target": null,
+   "n": null,
+   "lo": null,
+   "hi": null,
+   "unit": null,
+   "quality": null,
+   "context": {
+    "taxon": null,
+    "anatomy": null,
+    "cellType": null,
+    "component": null,
+    "stage": null,
+    "condition": null
+   },
+   "blocker": "ungrounded_entity",
+   "terms": [],
+   "curie_changes": []
+  },
+  "m3_model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "m3_prompt_version": "kimball-lean-v2"
+ },
+ {
+  "id": "kimball-1.5-s12-2",
+  "page": "1.5",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.05%3A_Hydrogen_Bonds",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 12,
+  "heading": "Hydrogen Bonds",
+  "source": "hold the two strands of the DNA double helix together hold polypeptides together in such secondary structures as the alpha helix and the beta conformation; help enzymes bind to their substrate; help antibodies bind to their antigen; help transcription factors bind to each other; help transcription factors bind to DNA",
+  "claim": "Hydrogen bonds hold polypeptides together in secondary structures such as the alpha helix and beta conformation.",
+  "kind": "effect",
+  "bin": "now",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "hydrogen bond",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "polypeptide",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "alpha helix",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "beta conformation",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "holds together",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "m3": {
+   "ctor": "none",
+   "quant": null,
+   "subject": null,
+   "relation": null,
+   "object": null,
+   "sign": null,
+   "target": null,
+   "mediator": null,
+   "mediator_target": null,
+   "n": null,
+   "lo": null,
+   "hi": null,
+   "unit": null,
+   "quality": null,
+   "context": {
+    "taxon": null,
+    "anatomy": null,
+    "cellType": null,
+    "component": null,
+    "stage": null,
+    "condition": null
+   },
+   "blocker": "ungrounded_entity",
+   "terms": [],
+   "curie_changes": []
+  },
+  "m3_model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "m3_prompt_version": "kimball-lean-v2"
+ },
+ {
+  "id": "kimball-1.5-s12-3",
+  "page": "1.5",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.05%3A_Hydrogen_Bonds",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 12,
+  "heading": "Hydrogen Bonds",
+  "source": "hold the two strands of the DNA double helix together hold polypeptides together in such secondary structures as the alpha helix and the beta conformation; help enzymes bind to their substrate; help antibodies bind to their antigen; help transcription factors bind to each other; help transcription factors bind to DNA",
+  "claim": "Hydrogen bonds help enzymes bind their substrate.",
+  "kind": "effect",
+  "bin": "now",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "hydrogen bond",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "enzyme",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "substrate",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "helps bind",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "m3": {
+   "ctor": "none",
+   "quant": null,
+   "subject": null,
+   "relation": null,
+   "object": null,
+   "sign": null,
+   "target": null,
+   "mediator": null,
+   "mediator_target": null,
+   "n": null,
+   "lo": null,
+   "hi": null,
+   "unit": null,
+   "quality": null,
+   "context": {
+    "taxon": null,
+    "anatomy": null,
+    "cellType": null,
+    "component": null,
+    "stage": null,
+    "condition": null
+   },
+   "blocker": "ungrounded_entity",
+   "terms": [],
+   "curie_changes": []
+  },
+  "m3_model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "m3_prompt_version": "kimball-lean-v2"
+ },
+ {
+  "id": "kimball-1.5-s12-4",
+  "page": "1.5",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.05%3A_Hydrogen_Bonds",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 12,
+  "heading": "Hydrogen Bonds",
+  "source": "hold the two strands of the DNA double helix together hold polypeptides together in such secondary structures as the alpha helix and the beta conformation; help enzymes bind to their substrate; help antibodies bind to their antigen; help transcription factors bind to each other; help transcription factors bind to DNA",
+  "claim": "Hydrogen bonds help antibodies bind their antigen.",
+  "kind": "effect",
+  "bin": "now",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "hydrogen bond",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "antibody",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "antigen",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "helps bind",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "m3": {
+   "ctor": "none",
+   "quant": null,
+   "subject": null,
+   "relation": null,
+   "object": null,
+   "sign": null,
+   "target": null,
+   "mediator": null,
+   "mediator_target": null,
+   "n": null,
+   "lo": null,
+   "hi": null,
+   "unit": null,
+   "quality": null,
+   "context": {
+    "taxon": null,
+    "anatomy": null,
+    "cellType": null,
+    "component": null,
+    "stage": null,
+    "condition": null
+   },
+   "blocker": "ungrounded_entity",
+   "terms": [],
+   "curie_changes": []
+  },
+  "m3_model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "m3_prompt_version": "kimball-lean-v2"
+ },
+ {
+  "id": "kimball-1.5-s12-5",
+  "page": "1.5",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.05%3A_Hydrogen_Bonds",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 12,
+  "heading": "Hydrogen Bonds",
+  "source": "hold the two strands of the DNA double helix together hold polypeptides together in such secondary structures as the alpha helix and the beta conformation; help enzymes bind to their substrate; help antibodies bind to their antigen; help transcription factors bind to each other; help transcription factors bind to DNA",
+  "claim": "Hydrogen bonds help transcription factors bind to each other.",
+  "kind": "effect",
+  "bin": "now",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "hydrogen bond",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "transcription factor",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "helps bind",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "m3": {
+   "ctor": "none",
+   "quant": null,
+   "subject": null,
+   "relation": null,
+   "object": null,
+   "sign": null,
+   "target": null,
+   "mediator": null,
+   "mediator_target": null,
+   "n": null,
+   "lo": null,
+   "hi": null,
+   "unit": null,
+   "quality": null,
+   "context": {
+    "taxon": null,
+    "anatomy": null,
+    "cellType": null,
+    "component": null,
+    "stage": null,
+    "condition": null
+   },
+   "blocker": "ungrounded_entity",
+   "terms": [],
+   "curie_changes": []
+  },
+  "m3_model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "m3_prompt_version": "kimball-lean-v2"
+ },
+ {
+  "id": "kimball-1.5-s12-6",
+  "page": "1.5",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.05%3A_Hydrogen_Bonds",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 12,
+  "heading": "Hydrogen Bonds",
+  "source": "hold the two strands of the DNA double helix together hold polypeptides together in such secondary structures as the alpha helix and the beta conformation; help enzymes bind to their substrate; help antibodies bind to their antigen; help transcription factors bind to each other; help transcription factors bind to DNA",
+  "claim": "Hydrogen bonds help transcription factors bind to DNA.",
+  "kind": "effect",
+  "bin": "now",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "hydrogen bond",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "transcription factor",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "DNA",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "helps bind",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "m3": {
+   "ctor": "none",
+   "quant": null,
+   "subject": null,
+   "relation": null,
+   "object": null,
+   "sign": null,
+   "target": null,
+   "mediator": null,
+   "mediator_target": null,
+   "n": null,
+   "lo": null,
+   "hi": null,
+   "unit": null,
+   "quality": null,
+   "context": {
+    "taxon": null,
+    "anatomy": null,
+    "cellType": null,
+    "component": null,
+    "stage": null,
+    "condition": null
+   },
+   "blocker": "ungrounded_entity",
+   "terms": [],
+   "curie_changes": []
+  },
+  "m3_model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "m3_prompt_version": "kimball-lean-v2",
+  "m3_cost_usd": 0.0142329
+ },
+ {
+  "id": "kimball-1.8-s6-3",
+  "page": "1.8",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.08%3A_pH",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 6,
+  "heading": "",
+  "source": "Solutions containing molecules or ions that reduce the concentration of H+ below that of pure water have pH values above 7 and are basic or alkaline.",
+  "claim": "Molecules or ions that reduce H+ concentration lower H+ below that of pure water.",
+  "kind": "effect",
+  "bin": "now",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "molecule",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "ion",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "H+",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "decreases",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "m3": {
+   "ctor": "effect",
+   "quant": null,
+   "subject": "CHEBI:25367",
+   "relation": null,
+   "object": "CHEBI:15378",
+   "sign": "neg",
+   "target": "amount",
+   "mediator": null,
+   "mediator_target": null,
+   "n": null,
+   "lo": null,
+   "hi": null,
+   "unit": null,
+   "quality": null,
+   "context": {
+    "taxon": null,
+    "anatomy": null,
+    "cellType": null,
+    "component": null,
+    "stage": null,
+    "condition": null
+   },
+   "blocker": "disjunction",
+   "terms": [
+    {
+     "curie": "CHEBI:25367",
+     "label": "molecule"
+    },
+    {
+     "curie": "CHEBI:15378",
+     "label": "hydron"
+    }
+   ],
+   "curie_changes": []
+  },
+  "m3_model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "m3_prompt_version": "kimball-lean-v2",
+  "m3_cost_usd": 0.0659071
+ },
+ {
+  "id": "kimball-1.8-s8-1",
+  "page": "1.8",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.08%3A_pH",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 8,
+  "heading": "",
+  "source": "H+ bind to the carboxyl groups (COO-) of aspartic acid (Asp) and glutamic acid (Glu), neutralizing their negative charge, and H+ bind to the unoccupied pair of electrons on the N atom of the amino (NH2 ) groups of lysine (Lys) and arginine (Arg) giving them a positive charge.",
+  "claim": "H+ bind to the carboxyl groups (COO-) of aspartic acid and glutamic acid, neutralizing their negative charge.",
+  "kind": "effect",
+  "bin": "now",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "H+",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "carboxyl group",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "aspartic acid",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "glutamic acid",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "binds and neutralizes charge of",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "m3": {
+   "ctor": "rel",
+   "quant": null,
+   "subject": "CHEBI:15378",
+   "relation": "interacts with",
+   "object": "CHEBI:22660",
+   "sign": null,
+   "target": null,
+   "mediator": null,
+   "mediator_target": null,
+   "n": null,
+   "lo": null,
+   "hi": null,
+   "unit": null,
+   "quality": null,
+   "context": {
+    "taxon": null,
+    "anatomy": null,
+    "cellType": null,
+    "component": null,
+    "stage": null,
+    "condition": null
+   },
+   "blocker": "compound_sentence",
+   "terms": [
+    {
+     "curie": "CHEBI:15378",
+     "label": "hydron"
+    },
+    {
+     "curie": "CHEBI:22660",
+     "label": "aspartic acid"
+    }
+   ],
+   "curie_changes": []
+  },
+  "m3_model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "m3_prompt_version": "kimball-lean-v2"
+ },
+ {
+  "id": "kimball-1.8-s8-2",
+  "page": "1.8",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.08%3A_pH",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 8,
+  "heading": "",
+  "source": "H+ bind to the carboxyl groups (COO-) of aspartic acid (Asp) and glutamic acid (Glu), neutralizing their negative charge, and H+ bind to the unoccupied pair of electrons on the N atom of the amino (NH2 ) groups of lysine (Lys) and arginine (Arg) giving them a positive charge.",
+  "claim": "H+ bind to the unoccupied electron pair on the N atom of the amino groups of lysine and arginine, giving them a positive charge.",
+  "kind": "effect",
+  "bin": "now",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "H+",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "amino group",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "lysine",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "arginine",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "binds and gives positive charge to",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "m3": {
+   "ctor": "rel",
+   "quant": null,
+   "subject": "CHEBI:15378",
+   "relation": "interacts with",
+   "object": "CHEBI:25094",
+   "sign": null,
+   "target": null,
+   "mediator": null,
+   "mediator_target": null,
+   "n": null,
+   "lo": null,
+   "hi": null,
+   "unit": null,
+   "quality": null,
+   "context": {
+    "taxon": null,
+    "anatomy": null,
+    "cellType": null,
+    "component": null,
+    "stage": null,
+    "condition": null
+   },
+   "blocker": "compound_sentence",
+   "terms": [
+    {
+     "curie": "CHEBI:15378",
+     "label": "hydron"
+    },
+    {
+     "curie": "CHEBI:25094",
+     "label": "lysine"
+    }
+   ],
+   "curie_changes": []
+  },
+  "m3_model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "m3_prompt_version": "kimball-lean-v2"
+ },
+ {
+  "id": "kimball-1.8-s9-1",
+  "page": "1.8",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.08%3A_pH",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 9,
+  "heading": "",
+  "source": "The result: Not only does the net charge on the molecule change (it becomes more positive) but many of the opportunities that its R groups have for ionic interactions with other molecules and ions are altered.",
+  "claim": "H+ binding makes the net charge of the molecule more positive.",
+  "kind": "effect",
+  "bin": "now",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "H+",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "molecule",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "net charge",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "increases",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "m3": {
+   "ctor": "none",
+   "quant": null,
+   "subject": null,
+   "relation": null,
+   "object": null,
+   "sign": null,
+   "target": null,
+   "mediator": null,
+   "mediator_target": null,
+   "n": null,
+   "lo": null,
+   "hi": null,
+   "unit": null,
+   "quality": null,
+   "context": {
+    "taxon": null,
+    "anatomy": null,
+    "cellType": null,
+    "component": null,
+    "stage": null,
+    "condition": null
+   },
+   "blocker": "ungrounded_entity",
+   "terms": [],
+   "curie_changes": []
+  },
+  "m3_model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "m3_prompt_version": "kimball-lean-v2"
+ },
+ {
+  "id": "kimball-1.8-s10-1",
+  "page": "1.8",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.08%3A_pH",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 10,
+  "heading": "",
+  "source": "H+ are removed from the COOH groups of Asp and Glu, giving them a negative charge (COO-), and H+ are removed from the NH3+ groups of Lys and Arg removing their positive charge.",
+  "claim": "H+ are removed from the COOH groups of aspartic acid and glutamic acid, giving them a negative charge (COO-).",
+  "kind": "effect",
+  "bin": "now",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "H+",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "carboxyl group",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "aspartic acid",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "glutamic acid",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "removal gives negative charge to",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "m3": {
+   "ctor": "none",
+   "quant": null,
+   "subject": null,
+   "relation": null,
+   "object": null,
+   "sign": null,
+   "target": null,
+   "mediator": null,
+   "mediator_target": null,
+   "n": null,
+   "lo": null,
+   "hi": null,
+   "unit": null,
+   "quality": null,
+   "context": {
+    "taxon": null,
+    "anatomy": null,
+    "cellType": null,
+    "component": null,
+    "stage": null,
+    "condition": null
+   },
+   "blocker": "process_description",
+   "terms": [],
+   "curie_changes": []
+  },
+  "m3_model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "m3_prompt_version": "kimball-lean-v2"
+ },
+ {
+  "id": "kimball-1.8-s10-2",
+  "page": "1.8",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.08%3A_pH",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 10,
+  "heading": "",
+  "source": "H+ are removed from the COOH groups of Asp and Glu, giving them a negative charge (COO-), and H+ are removed from the NH3+ groups of Lys and Arg removing their positive charge.",
+  "claim": "H+ are removed from the NH3+ groups of lysine and arginine, removing their positive charge.",
+  "kind": "effect",
+  "bin": "now",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "H+",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "amino group",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "lysine",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "arginine",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "removal removes positive charge of",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "m3": {
+   "ctor": "none",
+   "quant": null,
+   "subject": null,
+   "relation": null,
+   "object": null,
+   "sign": null,
+   "target": null,
+   "mediator": null,
+   "mediator_target": null,
+   "n": null,
+   "lo": null,
+   "hi": null,
+   "unit": null,
+   "quality": null,
+   "context": {
+    "taxon": null,
+    "anatomy": null,
+    "cellType": null,
+    "component": null,
+    "stage": null,
+    "condition": null
+   },
+   "blocker": "process_description",
+   "terms": [],
+   "curie_changes": []
+  },
+  "m3_model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "m3_prompt_version": "kimball-lean-v2"
+ },
+ {
+  "id": "kimball-1.8-s11-1",
+  "page": "1.8",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.08%3A_pH",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 11,
+  "heading": "",
+  "source": "The result: Again the net charge on the molecule changes (it becomes more negative) and, again, many of the opportunities its R groups have for ionic interactions with other molecules or ions are altered.",
+  "claim": "Removing H+ makes the net charge of the molecule more negative.",
+  "kind": "effect",
+  "bin": "now",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "H+",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "molecule",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "net charge",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "decreases",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "m3": {
+   "ctor": "none",
+   "quant": null,
+   "subject": null,
+   "relation": null,
+   "object": null,
+   "sign": null,
+   "target": null,
+   "mediator": null,
+   "mediator_target": null,
+   "n": null,
+   "lo": null,
+   "hi": null,
+   "unit": null,
+   "quality": null,
+   "context": {
+    "taxon": null,
+    "anatomy": null,
+    "cellType": null,
+    "component": null,
+    "stage": null,
+    "condition": null
+   },
+   "blocker": "ungrounded_entity",
+   "terms": [],
+   "curie_changes": []
+  },
+  "m3_model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "m3_prompt_version": "kimball-lean-v2"
+ },
+ {
+  "id": "kimball-1.8-s14-4",
+  "page": "1.8",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.08%3A_pH",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 14,
+  "heading": "",
+  "source": "For example, The interior of lysosomes is much more acidic (as low as pH 4) than the cytosol, and the enzymes within work best at these low pH values.; The pH differential created within chloroplasts by the energy of the sun is harnessed to synthesize ATP which, in turn, powers the synthesis of food.; The pH differential created within mitochondria during the respiration of food is harnessed to the synthesis of ATP which, in turn, powers most of the energy-consuming activities of the cell such as locomotion and biosynthesis of cell components.",
+  "claim": "Sunlight energy creates a pH differential within chloroplasts.",
+  "kind": "effect",
+  "bin": "with_context",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "sunlight",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "chloroplast",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "pH differential",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "creates",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "m3": {
+   "ctor": "none",
+   "quant": null,
+   "subject": null,
+   "relation": null,
+   "object": null,
+   "sign": null,
+   "target": null,
+   "mediator": null,
+   "mediator_target": null,
+   "n": null,
+   "lo": null,
+   "hi": null,
+   "unit": null,
+   "quality": null,
+   "context": {
+    "taxon": null,
+    "anatomy": null,
+    "cellType": null,
+    "component": "GO:0009507",
+    "stage": null,
+    "condition": null
+   },
+   "blocker": "ungrounded_entity",
+   "terms": [
+    {
+     "curie": "GO:0009507",
+     "label": "chloroplast"
+    }
+   ],
+   "curie_changes": []
+  },
+  "m3_model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "m3_prompt_version": "kimball-lean-v2"
+ },
+ {
+  "id": "kimball-1.8-s14-5",
+  "page": "1.8",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.08%3A_pH",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 14,
+  "heading": "",
+  "source": "For example, The interior of lysosomes is much more acidic (as low as pH 4) than the cytosol, and the enzymes within work best at these low pH values.; The pH differential created within chloroplasts by the energy of the sun is harnessed to synthesize ATP which, in turn, powers the synthesis of food.; The pH differential created within mitochondria during the respiration of food is harnessed to the synthesis of ATP which, in turn, powers most of the energy-consuming activities of the cell such as locomotion and biosynthesis of cell components.",
+  "claim": "The pH differential within chloroplasts is harnessed to synthesize ATP.",
+  "kind": "effect",
+  "bin": "with_context",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "chloroplast",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "pH differential",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "ATP",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "drives synthesis of",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "m3": {
+   "ctor": "none",
+   "quant": null,
+   "subject": null,
+   "relation": null,
+   "object": null,
+   "sign": null,
+   "target": null,
+   "mediator": null,
+   "mediator_target": null,
+   "n": null,
+   "lo": null,
+   "hi": null,
+   "unit": null,
+   "quality": null,
+   "context": {
+    "taxon": null,
+    "anatomy": null,
+    "cellType": null,
+    "component": "GO:0009507",
+    "stage": null,
+    "condition": null
+   },
+   "blocker": "ungrounded_entity",
+   "terms": [
+    {
+     "curie": "GO:0009507",
+     "label": "chloroplast"
+    }
+   ],
+   "curie_changes": []
+  },
+  "m3_model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "m3_prompt_version": "kimball-lean-v2"
+ },
+ {
+  "id": "kimball-1.8-s14-6",
+  "page": "1.8",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.08%3A_pH",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 14,
+  "heading": "",
+  "source": "For example, The interior of lysosomes is much more acidic (as low as pH 4) than the cytosol, and the enzymes within work best at these low pH values.; The pH differential created within chloroplasts by the energy of the sun is harnessed to synthesize ATP which, in turn, powers the synthesis of food.; The pH differential created within mitochondria during the respiration of food is harnessed to the synthesis of ATP which, in turn, powers most of the energy-consuming activities of the cell such as locomotion and biosynthesis of cell components.",
+  "claim": "ATP produced in chloroplasts powers the synthesis of food.",
+  "kind": "effect",
+  "bin": "with_context",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "ATP",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "chloroplast",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "food",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "powers synthesis of",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "m3": {
+   "ctor": "none",
+   "quant": null,
+   "subject": null,
+   "relation": null,
+   "object": null,
+   "sign": null,
+   "target": null,
+   "mediator": null,
+   "mediator_target": null,
+   "n": null,
+   "lo": null,
+   "hi": null,
+   "unit": null,
+   "quality": null,
+   "context": {
+    "taxon": null,
+    "anatomy": null,
+    "cellType": null,
+    "component": "GO:0009507",
+    "stage": null,
+    "condition": null
+   },
+   "blocker": "ungrounded_entity",
+   "terms": [
+    {
+     "curie": "GO:0009507",
+     "label": "chloroplast"
+    }
+   ],
+   "curie_changes": []
+  },
+  "m3_model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "m3_prompt_version": "kimball-lean-v2"
+ },
+ {
+  "id": "kimball-1.8-s14-7",
+  "page": "1.8",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.08%3A_pH",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 14,
+  "heading": "",
+  "source": "For example, The interior of lysosomes is much more acidic (as low as pH 4) than the cytosol, and the enzymes within work best at these low pH values.; The pH differential created within chloroplasts by the energy of the sun is harnessed to synthesize ATP which, in turn, powers the synthesis of food.; The pH differential created within mitochondria during the respiration of food is harnessed to the synthesis of ATP which, in turn, powers most of the energy-consuming activities of the cell such as locomotion and biosynthesis of cell components.",
+  "claim": "Respiration of food creates a pH differential within mitochondria.",
+  "kind": "effect",
+  "bin": "with_context",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "food",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "respiration",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "mitochondrion",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "pH differential",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "creates",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "m3": {
+   "ctor": "none",
+   "quant": null,
+   "subject": null,
+   "relation": null,
+   "object": null,
+   "sign": null,
+   "target": null,
+   "mediator": null,
+   "mediator_target": null,
+   "n": null,
+   "lo": null,
+   "hi": null,
+   "unit": null,
+   "quality": null,
+   "context": {
+    "taxon": null,
+    "anatomy": null,
+    "cellType": null,
+    "component": "GO:0005739",
+    "stage": null,
+    "condition": null
+   },
+   "blocker": "ungrounded_entity",
+   "terms": [
+    {
+     "curie": "GO:0005739",
+     "label": "mitochondrion"
+    }
+   ],
+   "curie_changes": []
+  },
+  "m3_model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "m3_prompt_version": "kimball-lean-v2"
+ },
+ {
+  "id": "kimball-1.8-s14-8",
+  "page": "1.8",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.08%3A_pH",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 14,
+  "heading": "",
+  "source": "For example, The interior of lysosomes is much more acidic (as low as pH 4) than the cytosol, and the enzymes within work best at these low pH values.; The pH differential created within chloroplasts by the energy of the sun is harnessed to synthesize ATP which, in turn, powers the synthesis of food.; The pH differential created within mitochondria during the respiration of food is harnessed to the synthesis of ATP which, in turn, powers most of the energy-consuming activities of the cell such as locomotion and biosynthesis of cell components.",
+  "claim": "The pH differential within mitochondria is harnessed to synthesize ATP.",
+  "kind": "effect",
+  "bin": "with_context",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "mitochondrion",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "pH differential",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "ATP",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "drives synthesis of",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "m3": {
+   "ctor": "none",
+   "quant": null,
+   "subject": null,
+   "relation": null,
+   "object": null,
+   "sign": null,
+   "target": null,
+   "mediator": null,
+   "mediator_target": null,
+   "n": null,
+   "lo": null,
+   "hi": null,
+   "unit": null,
+   "quality": null,
+   "context": {
+    "taxon": null,
+    "anatomy": null,
+    "cellType": null,
+    "component": "GO:0005739",
+    "stage": null,
+    "condition": null
+   },
+   "blocker": "ungrounded_entity",
+   "terms": [
+    {
+     "curie": "GO:0005739",
+     "label": "mitochondrion"
+    }
+   ],
+   "curie_changes": []
+  },
+  "m3_model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "m3_prompt_version": "kimball-lean-v2"
+ },
+ {
+  "id": "kimball-1.8-s14-9",
+  "page": "1.8",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/01%3A_The_Chemical_Basis_of_Life/1.08%3A_pH",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 14,
+  "heading": "",
+  "source": "For example, The interior of lysosomes is much more acidic (as low as pH 4) than the cytosol, and the enzymes within work best at these low pH values.; The pH differential created within chloroplasts by the energy of the sun is harnessed to synthesize ATP which, in turn, powers the synthesis of food.; The pH differential created within mitochondria during the respiration of food is harnessed to the synthesis of ATP which, in turn, powers most of the energy-consuming activities of the cell such as locomotion and biosynthesis of cell components.",
+  "claim": "ATP powers most energy-consuming activities of the cell, such as locomotion and biosynthesis of cell components.",
+  "kind": "effect",
+  "bin": "now",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "ATP",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "cell",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "locomotion",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "biosynthesis",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "powers",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "m3": {
+   "ctor": "effect",
+   "quant": null,
+   "subject": "CHEBI:15422",
+   "relation": null,
+   "object": "GO:0040011",
+   "sign": "pos",
+   "target": "process",
+   "mediator": null,
+   "mediator_target": null,
+   "n": null,
+   "lo": null,
+   "hi": null,
+   "unit": null,
+   "quality": null,
+   "context": {
+    "taxon": null,
+    "anatomy": null,
+    "cellType": "CL:0000000",
+    "component": null,
+    "stage": null,
+    "condition": null
+   },
+   "blocker": "compound_sentence",
+   "terms": [
+    {
+     "curie": "CHEBI:15422",
+     "label": "ATP"
+    },
+    {
+     "curie": "GO:0040011",
+     "label": "locomotion"
+    },
+    {
+     "curie": "CL:0000000",
+     "label": "cell"
+    }
+   ],
+   "curie_changes": []
+  },
+  "m3_model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "m3_prompt_version": "kimball-lean-v2",
+  "m3_cost_usd": 0.0090105
+ }
+]

@@ -1,0 +1,14 @@
+# id	why it is left out: Lean rejected it, or review found the statement is not a sound weakening (scripts/textbook/kimball_lean.py; G1.11b)
+kimball-17.2A-s5-1	Lean: RO domain: respiration (a process) "produces" CO2 (a chemical); produces wants a continuant subject. Should be has output
+kimball-16.4D-s55-1	review (PR 41): "LEAFY plus UFO" turn on AP3; LEAFY alone as the agent is not implied
+kimball-16.4D-s56-1	review (PR 41): "LEAFY and a second protein" turn on AG; LEAFY alone as the agent is not implied
+kimball-16.5E-s21-1	review (PR 41): a mutation carried by dwarf varieties inhibits auxin transport; the taxon Sorghum is not the agent
+kimball-5.13-s46-1	review (PR 41): mutations in XPB cause premature aging; the XPB protein is not the agent
+kimball-11.4-s18-3	review (PR 41): rapamycin raises EPO only in mice injected with two engineered vectors; the mouse taxon alone drops that
+kimball-11.4-s19-1	review (PR 41): as kimball-11.4-s18-3 (engineered mice)
+kimball-11.4-s20-1	review (PR 41): as kimball-11.4-s18-3 (engineered mice)
+kimball-11.4-s25-1	review (PR 41): glucose made engineered animals synthesize a synthetic insulin; not a general effect of glucose
+kimball-11.11-s12-9	review (PR 41): an antisense oligonucleotide against GATA3 relieves allergic asthma; the class of all antisense oligonucleotides is not the agent
+kimball-18.3-s15-2	review (PR 41): human PAX6 restores eye development in mutant Sey mice; neither the human gene in mice nor the mutant is stated
+kimball-18.3-s15-4	review (PR 41): mouse HoxB6 introduced into Drosophila gives legs in place of antennae; context on the wrong entity
+kimball-17.4A-s41-5	review (PR 41): germfree mice with fewer regulatory T cells are predisposed to asthma; stated for all organisms, the condition dropped
