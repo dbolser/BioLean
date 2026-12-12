@@ -17,6 +17,10 @@ verdict (the majority when two agree; "partly" when all three differ), and a req
 stated when more than half the draws state it, the verdict following by rule. `draw_verdicts` (and
 `draw_facts`) keep every draw's answer, so a reader sees which rows were the judge's luck.
 
+A row whose draws split on whole (some say yes, some do not) is settled by one draw of `--tiebreak` (default Opus,
+task G1.12h): its answer is the row's verdict, and `tiebreak` saves it. More Haiku draws would not settle these rows:
+Haiku says yes to them about half the time, while Opus agrees with itself on them and with Haiku's unanimous rows.
+
 The judge runs through the `claude` CLI (`claude -p`), which reports the cost of each call. Answers
 are cached; when the CLI cannot run, `run --pending FILE` writes the uncached calls to FILE for
 subagents to answer (`biolean/model_calls.py`: `split`, then `fill`), and a rerun reads their answers.
@@ -56,9 +60,10 @@ JUDGE_DIR = ROOT / "data/alevel/judge"
 SELECTED_TSV = JUDGE_DIR / "selected.tsv"
 WRITTEN_DIR = ROOT / "data/alevel/written"
 VERDICT_COLUMNS = ["board", "spec_id", "input_sha256", "model", "verdict", "cost_usd", "reason", "facts_stated",
-                   "draw_verdicts", "draw_facts"]  # fmt: skip
+                   "draw_verdicts", "draw_facts", "tiebreak"]  # fmt: skip
 VERDICTS = ("yes", "partly", "no")
 DRAWS = 3  # independent judge draws per row; the saved verdict is their vote (G1.12f)
+TIEBREAK = "opus"  # one draw of this model settles a row whose draws split on whole (G1.12h)
 VERBATIM_TSV = ROOT / "data/alevel/source/spec_verbatim.tsv"  # git-ignored board wording
 COPY_WINDOW = 8
 _WORD = re.compile(r"[a-z0-9]+")
@@ -290,6 +295,17 @@ def vote(draws: list[tuple[str, str, float, str, str]], fact_ids: tuple[str, ...
     return verdict, reason, sum(d[2] for d in draws), models, ";".join(stated)
 
 
+def split_on_whole(verdicts: list[str]) -> bool:
+    """Draws disagree on whether the row is whole: some say yes, some do not."""
+    return len({v == "yes" for v in verdicts}) > 1
+
+
+def tie_break(voted: tuple[str, str, float, str, str], tb: tuple[str, str, float, str, str]) -> tuple[str, str, float, str, str]:
+    """The tie-break draw's answer replaces the vote; costs add and both judges are named."""
+    models = ",".join(sorted({*voted[3].split(","), *tb[3].split(",")}))
+    return tb[0], tb[1], voted[2] + tb[2], models, tb[4]
+
+
 def drawn(v: dict[str, str]) -> int:
     """How many judge draws a saved verdict is the vote of (verdicts saved before G1.12f are one draw)."""
     return len(v["draw_verdicts"].split(";")) if v.get("draw_verdicts") else 1
@@ -372,12 +388,17 @@ def cmd_run(args: argparse.Namespace) -> None:
         todo = [r for r in todo if r.board == args.board]
     if args.section:
         todo = [r for r in todo if r.spec_id.startswith(args.section + ".")]
+    if args.rows:
+        want = set(args.rows.split(","))
+        todo = [r for r in todo if r.spec_id in want]
     mode = (args.control, args.drop_one)
+    if args.tiebreak == args.model:  # a judge cannot break its own tie
+        args.tiebreak = ""
     out = pathlib.Path(args.out).resolve()
     JUDGE_DIR.mkdir(parents=True, exist_ok=True)
     board_wording()  # fail before any paid call if the wording to check reasons against is missing
     verdicts = load_verdicts(out)
-    if not (args.sample or args.board or args.section or args.control or args.facts_only):
+    if not (args.sample or args.board or args.section or args.rows or args.control or args.facts_only):
         # A full run: drop the verdict of a row that has no compiled claim any more (the selector chose none).
         keep = {r.key for r in todo}
         verdicts = {k: v for k, v in verdicts.items() if k in keep}
@@ -387,7 +408,10 @@ def cmd_run(args: argparse.Namespace) -> None:
                  "(pass --mix-models to override)")
     def done(r: Row) -> bool:
         v = verdicts.get(r.key)
-        return v is not None and v["input_sha256"] == input_sha256(r, *mode) and drawn(v) == args.draws
+        if v is None or v["input_sha256"] != input_sha256(r, *mode) or drawn(v) != args.draws:
+            return False
+        wants_tb = bool(args.tiebreak) and split_on_whole(v["draw_verdicts"].split(";"))
+        return wants_tb == bool(v.get("tiebreak"))
 
     pending = [r for r in todo if not done(r)]
     print(f"{len(todo)} rows; {len(todo) - len(pending)} already judged; {len(pending)} to judge with {args.model}"
@@ -406,13 +430,17 @@ def cmd_run(args: argparse.Namespace) -> None:
                 waits += 1
         if waits:
             raise Pending(f"{r.spec_id}: {waits} draws")
-        return r, vote(draws, fact_ids), draws
+        voted, tb = vote(draws, fact_ids), None
+        if args.tiebreak and split_on_whole([d[0] for d in draws]):
+            tb = call_claude(args.tiebreak, judge_input(r, *mode), fact_ids)  # raises Pending when uncached
+            voted = tie_break(voted, tb)
+        return r, voted, draws, tb
 
     with ThreadPoolExecutor(max_workers=args.jobs) as pool:
         futures = [pool.submit(one, r) for r in pending]
         for i, fut in enumerate(as_completed(futures), 1):
             try:
-                r, (verdict, reason, cost, resolved, stated), draws = fut.result()
+                r, (verdict, reason, cost, resolved, stated), draws, tb = fut.result()
             except Pending:
                 waiting += 1
                 continue
@@ -427,6 +455,7 @@ def cmd_run(args: argparse.Namespace) -> None:
                     "facts_stated": stated,
                     "draw_verdicts": ";".join(d[0] for d in draws) if len(draws) > 1 else "",
                     "draw_facts": ";".join(d[4].replace(";", ",") for d in draws) if len(draws) > 1 and r.facts else "",
+                    "tiebreak": tb[0] if tb else "",
                 }  # fmt: skip
                 if i % 10 == 0 or i == len(futures):
                     write_verdicts(out, verdicts, rows)
@@ -487,12 +516,15 @@ def main(argv: list[str] | None = None) -> None:
     r.add_argument("--sample", type=int, default=0, help="judge only the fixed validation sample of this size")
     r.add_argument("--board", choices=["AQA", "OCR"])
     r.add_argument("--section", help="only rows of this section, by spec id prefix (3.1)")
+    r.add_argument("--rows", help="only these rows, by spec id, comma-separated (3.2.4-8,3.6.1.2-1)")
     r.add_argument("--control", action="store_true",
                    help="positive control: the claims are the row's own paraphrase, or its required facts")
     r.add_argument("--facts-only", action="store_true", help="only rows that have pinned required facts")
     r.add_argument("--drop-one", action="store_true",
                    help="with --control --facts-only: leave one fact out of the claims; the judge must miss exactly it")
     r.add_argument("--draws", type=int, default=DRAWS, help=f"independent judge draws a row, voted (default {DRAWS})")
+    r.add_argument("--tiebreak", default=TIEBREAK,
+                   help=f"model whose one draw settles a row whose draws split on whole (default {TIEBREAK}; '' for none)")
     r.add_argument("--jobs", type=int, default=6)
     r.add_argument("--mix-models", action="store_true", help="allow a file to hold verdicts by several models")
     r.add_argument("--pending", type=pathlib.Path, help="write uncached model calls here instead of running them")
