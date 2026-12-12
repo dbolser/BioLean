@@ -328,3 +328,126 @@ def test_a_rejection_counts_before_the_seed_decision(tmp_path: pathlib.Path) -> 
     summary = le.cmd_run(args(tmp_path, _seeded_links(tmp_path, ["111", "333"]), rejected=str(rej)), s, c,
                          le.EuropePMC(le.Cache(tmp_path / "cache"), web))  # fmt: skip
     assert summary["links"][0]["settled_by_seeds"] is False
+
+
+# ---------------------------------------------------------------------------
+# C13b: the pending route (biolean/model_calls.py) for runs without the claude CLI
+# ---------------------------------------------------------------------------
+
+from biolean import model_calls as mc  # noqa: E402
+
+
+class NoCLI:
+    """A model that must not be called: every answer comes from the cache or the pending route."""
+
+    def __init__(self, name: str) -> None:
+        self.name = name
+
+    def __call__(self, system: str, prompt: str, schema: dict) -> le.Reply:
+        raise AssertionError(f"{self.name} called")
+
+
+def pending_models(cache: le.Cache) -> tuple[le.CachedModel, le.CachedModel]:
+    calls = le.model_calls(cache)
+    return le.CachedModel(NoCLI("s"), cache, calls), le.CachedModel(NoCLI("c"), cache, calls)
+
+
+def answer_pending(tmp: pathlib.Path, pend: pathlib.Path) -> list[str]:
+    """Stand in for the subagents: answer each pending call as the fakes would, then `fill`. Returns the systems."""
+    calls = json.loads(pend.read_text())
+    for model, answer in (("s", searcher_answer), ("c", checker_answer)):
+        mine = [c for c in calls if c["model"] == model]
+        if mine:
+            ans = tmp / f"answers-{model}.json"
+            ans.write_text(json.dumps([{"key": c["key"], "answer": answer(c["system"], c["prompt"])} for c in mine]))
+            assert mc.fill(pend, ans, model) == len(mine)
+    return [c["system"] for c in calls]
+
+
+def test_old_evidence_cache_records_stay_valid(tmp_path: pathlib.Path) -> None:
+    """Answers cached before C13b (key [name, CACHE_VERSION, system, prompt, schema], field "output") still hit."""
+    cache = le.Cache(tmp_path / "cache")
+    key = le._key(["s", le.CACHE_VERSION, "sys", "p", le.QUERY_SCHEMA])
+    cache.put("model", key, {"output": {"queries": []}, "cost": 0.5, "model": "claude-sonnet"})
+    r = le.CachedModel(NoCLI("s"), cache)("sys", "p", le.QUERY_SCHEMA)
+    assert (r.output, r.cost, r.model) == ({"queries": []}, 0.5, "claude-sonnet")
+    calls = le.model_calls(cache)
+    assert calls.path("s", "sys", "p", le.QUERY_SCHEMA) == cache.path("model", key)
+    # a call made through the helper is written in the same old shape
+    fake = FakeModel("c", lambda s, p: {"x": 1})
+    le.CachedModel(fake, cache)("sys", "q", {})
+    rec = json.loads(cache.path("model", le._key(["c", le.CACHE_VERSION, "sys", "q", {}])).read_text())
+    assert rec == {"output": {"x": 1}, "model": "fake-c", "cost": 0.01}
+
+
+def test_pending_run_takes_three_rounds_and_ends_with_the_same_marks(tmp_path: pathlib.Path,
+                                                                     links_file: pathlib.Path) -> None:  # fmt: skip
+    web = FakeWeb()
+    s, c = FakeModel("searcher", searcher_answer), FakeModel("checker", checker_answer)
+    want = le.cmd_run(args(tmp_path / "direct", links_file), s, c, le.EuropePMC(le.Cache(None), web))
+    want_rows = le.read_tsv(tmp_path / "direct" / "out" / "marks.tsv")
+
+    cache, pend = le.Cache(tmp_path / "cache"), tmp_path / "pending.json"
+    stages = []
+    for _ in range(4):
+        cs, cc = pending_models(cache)
+        summary = le.cmd_run(args(tmp_path, links_file, pending=str(pend)), cs, cc, le.EuropePMC(cache, web))
+        rows = le.read_tsv(tmp_path / "out" / "marks.tsv")
+        if summary["pending_calls"] == 0:
+            break
+        assert summary["links_waiting"] == 1 and summary["links"][0]["waiting"] and rows == []
+        assert "def lys_agg" not in (tmp_path / "Out.lean").read_text()
+        stages.append(answer_pending(tmp_path, pend))
+    assert stages == [[le.QUERY_SYSTEM], [le.EXTRACT_SYSTEM], [le.CHECK_SYSTEM] * 3]  # all checker calls in one round
+    assert summary["links_waiting"] == 0 and json.loads(pend.read_text()) == []
+    assert [(r["id"], r["mark"], r["sound"]) for r in rows] == [(r["id"], r["mark"], r["sound"]) for r in want_rows]
+    assert {r["checker_model"] for r in rows if r["checker_model"]} == {"c (agent)"}
+    assert summary["links"][0]["sound_supports"] == want["links"][0]["sound_supports"] == 1
+    assert "def lys_agg : Statement where" in (tmp_path / "Out.lean").read_text()
+
+
+def test_a_waiting_link_keeps_its_earlier_rows_and_others_are_written(tmp_path: pathlib.Path) -> None:
+    p = tmp_path / "links.json"
+    p.write_text(json.dumps({"context": "Parkinson's disease", "links": [
+        {"id": i, "agent": LINK.agent, "effect": "raises", "target": t}
+        for i, t in (("X1", LINK.target), ("X2", "dopamine loss"))]}))  # fmt: skip
+    out = tmp_path / "out"
+    earlier = {c: "" for c in le.MARK_COLUMNS} | {"id": "X2-01", "link": "X2", "pmid": "5", "sound": "yes"}
+    cache, web = le.Cache(tmp_path / "cache"), FakeWeb()
+    s, c = FakeModel("s", searcher_answer), FakeModel("c", checker_answer)
+    le.cmd_run(args(tmp_path, p, ids="X1", lean=None), le.CachedModel(s, cache), le.CachedModel(c, cache),
+               le.EuropePMC(cache, web))  # X1 is cached; X2 is not  # fmt: skip
+    le.write_marks(out / "marks.tsv", le.read_tsv(out / "marks.tsv") + [earlier])
+    cs, cc = pending_models(cache)
+    summary = le.cmd_run(args(tmp_path, p, lean=None, pending=str(tmp_path / "pend.json")), cs, cc,
+                         le.EuropePMC(cache, web))  # fmt: skip
+    rows = le.read_tsv(out / "marks.tsv")
+    assert [r["id"] for r in rows] == ["X1-01", "X1-02", "X1-03", "X1-04", "X2-01"]  # X2's earlier row is kept
+    assert summary["links_waiting"] == 1 and summary["pending_calls"] == 1
+    assert summary["links"][1] == {"link": "X2", "statement": f"{LINK.agent} raises dopamine loss", "waiting": True,
+                                   "earlier_rows_kept": 1}  # fmt: skip
+
+
+def test_pending_check_mode(tmp_path: pathlib.Path, links_file: pathlib.Path) -> None:
+    known = tmp_path / "known.tsv"
+    known.write_text("id\tlink\tpmid\tstance\tquote\n"
+                     "K1\tX1\t222\toppose\tLysosomal failure did not change synuclein aggregation in mice.\n")
+    cache, pend = le.Cache(tmp_path / "cache"), tmp_path / "pending.json"
+    a = args(tmp_path, links_file, quotes=str(known), lean=None, pending=str(pend))
+    calls = le.model_calls(cache)
+    first = le.cmd_check(a, le.CachedModel(NoCLI("c"), cache, calls), le.EuropePMC(cache, FakeWeb()))
+    assert first["links_waiting"] == 1 and first["pending_calls"] == 1
+    assert le.read_tsv(tmp_path / "out" / "marks.tsv") == []
+    assert answer_pending(tmp_path, pend) == [le.CHECK_SYSTEM]
+    second = le.cmd_check(a, le.CachedModel(NoCLI("c"), cache, le.model_calls(cache)), le.EuropePMC(cache, FakeWeb()))
+    assert second["links_waiting"] == 0 and second["pending_calls"] == 0
+    [row] = le.read_tsv(tmp_path / "out" / "marks.tsv")
+    assert (row["mark"], row["sound"]) == ("refutes", "yes")
+
+
+def test_pending_needs_the_cache(tmp_path: pathlib.Path, links_file: pathlib.Path) -> None:
+    cache = le.Cache(None)
+    s = le.CachedModel(NoCLI("s"), cache)
+    with pytest.raises(SystemExit, match="needs the disk cache"):
+        le.cmd_run(args(tmp_path, links_file, no_cache=True, pending=str(tmp_path / "p.json")), s, s,
+                   le.EuropePMC(cache, FakeWeb()))  # fmt: skip

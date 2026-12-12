@@ -12,7 +12,9 @@ with a pending file records each uncached call instead of making it, and the cal
                call's schema and model, and caches it (cost 0, model "haiku (agent)").
     4. rerun   the script as in step 1: the calls now hit the cache. Repeat until no call is pending.
 
-The cache file of each call is in FILE, so `fill` works for every script without knowing which one wrote it.
+The cache file of each call (and the field its answer goes in) is in FILE, so `fill` works for every script without
+knowing which one wrote it. A script with its own older cache layout passes `locate` (call to cache file) and `field`
+(the record's answer field), so answers it cached before the helper existed stay valid.
 """
 from __future__ import annotations
 
@@ -25,7 +27,7 @@ import sys
 import tempfile
 import threading
 from dataclasses import dataclass
-from typing import Any
+from typing import Any, Callable
 
 
 @dataclass
@@ -62,33 +64,41 @@ def claude_cli(model: str, system: str, prompt: str, schema: dict[str, Any], tim
 
 class ModelCalls:
     """Cached model calls under `cache_dir/model/`, keyed by (version, model, system, prompt); `version` names the
-    prompts, so changing them starts a fresh cache. `pending()` switches to pending mode (see the module docstring)."""
+    prompts, so changing them starts a fresh cache. `pending()` switches to pending mode (see the module docstring).
 
-    def __init__(self, cache_dir: pathlib.Path, version: str, run=claude_cli):
+    `locate(model, system, prompt, schema)` replaces that key with a script's own cache file, and `field` names the
+    record's answer field (default "answer"), for a script whose answers were cached before this helper."""
+
+    def __init__(self, cache_dir: pathlib.Path, version: str, run=claude_cli,
+                 locate: Callable[[str, str, str, dict[str, Any]], pathlib.Path] | None = None, field: str = "answer"):  # fmt: skip
         self.cache_dir, self.version, self.run = pathlib.Path(cache_dir), version, run
+        self.locate, self.field = locate, field
         self.calls: list[dict[str, Any]] | None = None  # pending mode when not None
         self._lock = threading.Lock()
 
-    def path(self, model: str, system: str, prompt: str) -> pathlib.Path:
+    def path(self, model: str, system: str, prompt: str, schema: dict[str, Any] | None = None) -> pathlib.Path:
+        if self.locate is not None:
+            return pathlib.Path(self.locate(model, system, prompt, schema or {}))
         key = json.dumps([self.version, "model", [model, system, prompt]], sort_keys=True)
         return self.cache_dir / "model" / f"{hashlib.sha256(key.encode()).hexdigest()[:20]}.json"
 
     def pending(self) -> None:
         self.calls = []
 
-    def __call__(self, model: str, system: str, prompt: str, schema: dict[str, Any]) -> Reply:
-        p = self.path(model, system, prompt)
+    def __call__(self, model: str, system: str, prompt: str, schema: dict[str, Any], run=None) -> Reply:
+        """`run` (default: the instance's) makes the call when it is neither cached nor pending."""
+        p = self.path(model, system, prompt, schema)
         if p.exists():
             r = json.loads(p.read_text(encoding="utf-8"))
-            return Reply(r["answer"], r["cost"], r["model"])
+            return Reply(r[self.field], r["cost"], r["model"])
         if self.calls is not None:
             with self._lock:
                 if all(c["key"] != p.stem for c in self.calls):
                     self.calls.append({"key": p.stem, "cache": str(p.resolve()), "model": model, "system": system,
-                                       "prompt": prompt, "schema": schema})  # fmt: skip
+                                       "prompt": prompt, "schema": schema, "field": self.field})  # fmt: skip
             raise Pending(p.stem)
-        r = self.run(model, system, prompt, schema)
-        write_cache(p, r)
+        r = (run or self.run)(model, system, prompt, schema)
+        write_cache(p, r, self.field)
         return r
 
     def write_pending(self, path: pathlib.Path) -> int:
@@ -98,10 +108,10 @@ class ModelCalls:
         return len(calls)
 
 
-def write_cache(p: pathlib.Path, r: Reply) -> None:
+def write_cache(p: pathlib.Path, r: Reply, field: str = "answer") -> None:
     p.parent.mkdir(parents=True, exist_ok=True)
     tmp = p.with_suffix(f".{threading.get_ident()}.part")  # workers may share a call: never expose a half-written file
-    tmp.write_text(json.dumps({"answer": r.output, "model": r.model, "cost": r.cost}, ensure_ascii=False), encoding="utf-8")
+    tmp.write_text(json.dumps({field: r.output, "model": r.model, "cost": r.cost}, ensure_ascii=False), encoding="utf-8")
     tmp.replace(p)
 
 
@@ -144,9 +154,10 @@ def fill(pending: pathlib.Path, answers: pathlib.Path, model: str, model_used: s
             raise ValueError(f"{x['key']}: asked for {c['model']}, not {model}")
         if why := invalid(x["answer"], c["schema"]):
             raise ValueError(f"{x['key']}: {why}")
-        todo.append((pathlib.Path(c["cache"]), Reply(x["answer"], 0.0, model_used or f"{model} (agent)")))
-    for p, r in todo:
-        write_cache(p, r)
+        todo.append((pathlib.Path(c["cache"]), Reply(x["answer"], 0.0, model_used or f"{model} (agent)"),
+                     c.get("field", "answer")))  # fmt: skip
+    for p, r, field in todo:
+        write_cache(p, r, field)
     return len(todo)
 
 
