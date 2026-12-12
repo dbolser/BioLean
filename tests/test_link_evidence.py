@@ -679,3 +679,38 @@ def test_causal_marks_keep_their_columns(tmp_path: pathlib.Path, links_file: pat
     s, c = FakeModel("searcher", searcher_answer), FakeModel("checker", checker_answer)
     le.cmd_run(args(tmp_path, links_file), s, c, le.EuropePMC(le.Cache(tmp_path / "cache"), web))
     assert (tmp_path / "out" / "marks.tsv").read_text().splitlines()[0].split("\t") == le.MARK_COLUMNS
+
+
+def test_new_extractor_keeps_earlier_quotes(tmp_path: pathlib.Path, links_file: pathlib.Path) -> None:
+    """G3.10d: a second extractor rereads the same papers (the searcher's queries are reused); `--keep-earlier` keeps
+    the first run's quotes, so the new extractor only adds."""
+    web = FakeWeb()
+    s, c = FakeModel("searcher", searcher_answer), FakeModel("checker", checker_answer)
+    le.cmd_run(args(tmp_path, links_file), s, c, le.EuropePMC(le.Cache(tmp_path / "cache"), web))
+
+    def extractor_answer(system: str, prompt: str) -> dict:
+        assert system != le.QUERY_SYSTEM  # queries stay the searcher's
+        return {"quotes": [
+            {"pmid": "111", "quote": "lysosome failure drives synuclein aggregation in neurons", "stance": "support"},
+            {"pmid": "111", "quote": "In the knockout neurons, lysosome failure raised synuclein aggregation threefold",
+             "stance": "support"}]}  # fmt: skip
+
+    e = FakeModel("extractor", extractor_answer)
+    summary = le.cmd_run(args(tmp_path, links_file, keep_earlier=True), s, c,
+                         le.EuropePMC(le.Cache(tmp_path / "cache"), web), e)  # fmt: skip
+    rows = le.read_tsv(tmp_path / "out" / "marks.tsv")
+    assert [r["id"] for r in rows] == ["X1-01", "X1-02", "X1-03", "X1-04", "X1-05"]  # only the new quote is added
+    assert [r["searcher_model"] for r in rows] == ["searcher"] * 4 + ["extractor"]
+    assert rows[0]["sound"] == "yes" and rows[4]["sound"] == "yes"
+    assert summary["extractor_model"] == "extractor" and summary["links"][0]["quotes_proposed"] == 5
+
+
+def test_rejection_of_one_quote_keeps_the_paper(tmp_path: pathlib.Path) -> None:
+    """A rejection row with a quote turns down that quote only; without one, every quote of the paper."""
+    p = tmp_path / "rejected.tsv"
+    p.write_text("link\tpmid\treason\tby\tquote\nX1\t111\tbroad\tme\tA “quoted”  sentence.\nX1\t222\toff\tme\t\n")
+    rej = le.load_rejections(p)
+    rows = [{"link": "X1", "pmid": "111", "quote": 'A "quoted" sentence.', "sound": "yes", "reason": ""},
+            {"link": "X1", "pmid": "111", "quote": "Another sentence.", "sound": "yes", "reason": ""},
+            {"link": "X1", "pmid": "222", "quote": "Any sentence.", "sound": "yes", "reason": ""}]  # fmt: skip
+    assert [r["sound"] for r in le.apply_rejections(rows, rej)] == ["no", "yes", "no"]

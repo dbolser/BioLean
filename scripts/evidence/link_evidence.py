@@ -28,6 +28,10 @@ counts it in `links_waiting`. The stages depend on each other (queries, then ext
 papers they find, then the checker on the quotes found), so a run needs up to three rounds of
 answers per link, five when it has seed papers that leave it short of the bar.
 
+Rereading (G3.10d): `--extractor-model` lets another model read the papers for quotes while the searcher's queries
+(and so the papers) stay as cached, and `--keep-earlier` keeps the run links' quotes from the earlier marks.tsv
+(checked again from the cache), so a new extractor or a larger `--max-papers` only adds quotes.
+
 Cell statements (task G2.16b): a link with `"kind": "cell"` states one fact about an immune cell type instead of a
 causal link: `"effect"` is "is_a" (its parent type), "marker" (a marker it carries) or "function" (what it can do), and
 `"targets"` lists the objects CL gives it (any one will do). The same steps run with prompts for that statement: a sound
@@ -614,6 +618,7 @@ class Candidate:
     quote: str
     stance: str  # support / oppose, as proposed
     id: str = ""
+    model: str = ""  # the model that proposed it
 
 
 @dataclass
@@ -718,32 +723,46 @@ def dedupe(cands: list[Candidate]) -> list[Candidate]:
     return out
 
 
-def read_papers(link: Link, papers: list[Paper], searcher: Model, checker: Model, epmc: EuropePMC,
+def read_papers(link: Link, papers: list[Paper], extractor: Model, checker: Model, epmc: EuropePMC,
                 a: argparse.Namespace, costs: Costs, seen: list[Candidate]) -> list[dict[str, str]]:  # fmt: skip
     """Full text, extraction and checking for one set of papers. Quotes already in `seen` are skipped;
     ids continue from it."""
     for p in papers:
         load_full_text(epmc, p, link, a.paragraphs)
     done = {(c.pmid, norm(c.quote)) for c in seen}
-    cands = [c for c in dedupe(extract_quotes(link, papers, searcher, costs, a.batch)) if (c.pmid, norm(c.quote)) not in done]
+    cands = [c for c in dedupe(extract_quotes(link, papers, extractor, costs, a.batch)) if (c.pmid, norm(c.quote)) not in done]
     for i, c in enumerate(cands, len(seen) + 1):
-        c.id = f"{link.id}-{i:02d}"
+        c.id, c.model = f"{link.id}-{i:02d}", extractor.name
     seen += cands
-    rows = check_all(link, {p.pmid: p for p in papers}, cands, checker, a.workers)
-    for r in rows:
-        r["searcher_model"] = searcher.name
+    return check_cands(link, {p.pmid: p for p in papers}, cands, checker, a, costs)
+
+
+def check_cands(link: Link, papers: dict[str, Paper], cands: list[Candidate], checker: Model, a: argparse.Namespace,
+                costs: Costs) -> list[dict[str, str]]:  # fmt: skip
+    rows = check_all(link, papers, cands, checker, a.workers)
+    for r, c in zip(rows, cands):
+        r["searcher_model"] = c.model
     costs.checker += sum(float(r["checker_cost_usd"]) for r in rows)
     return rows
 
 
+def earlier_cands(rows: list[dict[str, str]], link: Link) -> list[Candidate]:
+    """`--keep-earlier`: the quotes an earlier marks.tsv holds for `link`, ids and proposing model kept."""
+    return [Candidate(link.id, r["pmid"], r["quote"], r["proposed_stance"], r["id"], r.get("searcher_model", ""))
+            for r in rows if r["link"] == link.id]  # fmt: skip
+
+
 def run_link(link: Link, searcher: Model, checker: Model, epmc: EuropePMC, a: argparse.Namespace,
-             rejected: dict[tuple[str, str], str] | None = None) -> tuple[list[dict[str, str]], Costs, int, dict[str, Any]]:  # fmt: skip
+             rejected: dict[tuple[str, ...], str] | None = None, extractor: Model | None = None,
+             earlier: list[Candidate] = ()) -> tuple[list[dict[str, str]], Costs, int, dict[str, Any]]:  # fmt: skip
     """Seed papers first (if the link has any); the Europe PMC search only when they leave the link
-    short of 2 sound papers. Reviewer rejections apply before that decision."""
-    costs, seen = Costs(), []
+    short of 2 sound papers. Reviewer rejections apply before that decision. `extractor` (default: the searcher)
+    reads the papers for quotes. `earlier` quotes (from an earlier run) are checked again (cached) and kept, so a new
+    extractor or more papers only add quotes."""
+    costs, seen, extractor = Costs(), list(earlier), extractor or searcher
     seeds = [Paper.from_epmc(r) for r in (epmc.paper(p) for p in dict.fromkeys(link.seed_pmids)) if r]
     seeds = [p for p in seeds if p.pmid and p.abstract]
-    rows = apply_rejections(read_papers(link, seeds, searcher, checker, epmc, a, costs, seen), rejected or {}) if seeds else []
+    rows = apply_rejections(read_papers(link, seeds, extractor, checker, epmc, a, costs, seen), rejected or {}) if seeds else []
     seed_sound = sound_pmids(rows, link.id, "supports")
     settled = len(seed_sound) >= link.need
     papers = list(seeds)
@@ -751,8 +770,15 @@ def run_link(link: Link, searcher: Model, checker: Model, epmc: EuropePMC, a: ar
         have = {p.pmid for p in seeds}
         found = [p for p in search_papers(link, searcher, epmc, costs, n_queries=a.queries, per_query=a.per_query,
                                           max_papers=a.max_papers, sort=a.sort) if p.pmid not in have]  # fmt: skip
-        rows += apply_rejections(read_papers(link, found, searcher, checker, epmc, a, costs, seen), rejected or {})
+        rows += apply_rejections(read_papers(link, found, extractor, checker, epmc, a, costs, seen), rejected or {})
         papers += found
+    if earlier:
+        have = {p.pmid: p for p in papers}
+        for pmid in dict.fromkeys(c.pmid for c in earlier if c.pmid not in have):
+            if (hit := epmc.paper(pmid)) is not None:
+                have[pmid] = Paper.from_epmc(hit)
+                load_full_text(epmc, have[pmid], link, a.paragraphs)
+        rows = apply_rejections(check_cands(link, have, list(earlier), checker, a, costs), rejected or {}) + rows
     seed_info = {"seed_pmids": len(link.seed_pmids), "seed_papers_read": len(seeds),
                  "seed_papers_with_sound_support": len(seed_sound), "settled_by_seeds": settled}  # fmt: skip
     return rows, costs, len(papers), seed_info
@@ -778,17 +804,19 @@ def read_tsv(path: Path) -> list[dict[str, str]]:
         return list(csv.DictReader(f, delimiter="\t"))
 
 
-def load_rejections(path: Path | None) -> dict[tuple[str, str], str]:
-    """A reviewer's rejections: TSV with link, pmid, reason, by. Each overrides the checker's mark for
-    that paper on that link, so a sound mark a reviewer found wrong stops counting on every rerun."""
+def load_rejections(path: Path | None) -> dict[tuple[str, ...], str]:
+    """A reviewer's rejections: TSV with link, pmid, reason, by, and optionally quote. Each overrides the checker's
+    mark for that paper on that link (only that quote, when the row gives one), so a sound mark a reviewer found wrong
+    stops counting on every rerun."""
     if path is None:
         return {}
-    return {(r["link"], r["pmid"]): f"rejected in review ({r['by']}): {r['reason']}" for r in read_tsv(path)}
+    return {(r["link"], r["pmid"], *([norm(r["quote"])] if r.get("quote") else [])):
+            f"rejected in review ({r['by']}): {r['reason']}" for r in read_tsv(path)}  # fmt: skip
 
 
-def apply_rejections(rows: list[dict[str, str]], rejected: dict[tuple[str, str], str]) -> list[dict[str, str]]:
+def apply_rejections(rows: list[dict[str, str]], rejected: dict[tuple[str, ...], str]) -> list[dict[str, str]]:
     for r in rows:
-        why = rejected.get((r["link"], r["pmid"]))
+        why = rejected.get((r["link"], r["pmid"], norm(r.get("quote", "")))) or rejected.get((r["link"], r["pmid"]))
         if why and r["sound"] == "yes":
             r.update(sound="no", reason=f"{why} Checker's reason: {r['reason']}")
     return rows
@@ -926,10 +954,13 @@ def compare(known: list[dict[str, str]], ours: list[dict[str, str]], links: list
 # ---------------------------------------------------------------------------
 
 
-def make_models(a: argparse.Namespace, cache: Cache) -> tuple[Model, Model]:
-    calls = model_calls(cache)  # one pending list for both models
-    return (CachedModel(ClaudeCLI(a.searcher_model), cache, calls),
-            CachedModel(ClaudeCLI(a.checker_model), cache, calls))  # fmt: skip
+def make_models(a: argparse.Namespace, cache: Cache) -> tuple[Model, Model, Model]:
+    """Searcher, checker and extractor (the searcher's model unless `--extractor-model`), sharing one pending list."""
+    calls = model_calls(cache)
+    searcher = CachedModel(ClaudeCLI(a.searcher_model), cache, calls)
+    extractor = getattr(a, "extractor_model", None)
+    return (searcher, CachedModel(ClaudeCLI(a.checker_model), cache, calls),
+            CachedModel(ClaudeCLI(extractor), cache, calls) if extractor else searcher)  # fmt: skip
 
 
 def start_pending(a: argparse.Namespace, *models: Model) -> ModelCalls | None:
@@ -991,19 +1022,21 @@ def finish(out: Path, links: list[Link], rows: list[dict[str, str]], summary: di
 
 
 def cmd_run(a: argparse.Namespace, searcher: Model | None = None, checker: Model | None = None,
-            epmc: EuropePMC | None = None) -> dict[str, Any]:  # fmt: skip
+            epmc: EuropePMC | None = None, extractor: Model | None = None) -> dict[str, Any]:  # fmt: skip
     cache = Cache(None if a.no_cache else Path(a.cache))
     links, lean_cfg = load_links(Path(a.links), a.ids.split(",") if a.ids else None)
     every, _ = load_links(Path(a.links))  # links `--ids` leaves out keep their earlier rows, as waiting links do
     if searcher is None or checker is None:
-        searcher, checker = make_models(a, cache)
+        searcher, checker, extractor = make_models(a, cache)
+    extractor = extractor or searcher
     epmc = epmc or EuropePMC(cache)
     rejected = load_rejections(Path(a.rejected) if getattr(a, "rejected", None) else None)
-    calls = start_pending(a, searcher, checker)
+    calls = start_pending(a, searcher, checker, extractor)
+    prior = earlier_rows(Path(a.out), {k.id for k in links}) if getattr(a, "keep_earlier", False) else []
     rows, per_link, c_s, c_c = [], [], 0.0, 0.0
     def one(link: Link) -> tuple[list[dict[str, str]], Costs, int, dict[str, Any]] | None:
         try:
-            out = run_link(link, searcher, checker, epmc, a, rejected)
+            out = run_link(link, searcher, checker, epmc, a, rejected, extractor, earlier_cands(prior, link))
         except Pending:
             print(f"{link.id}: waits on model calls", file=sys.stderr)
             return None
@@ -1035,6 +1068,7 @@ def cmd_run(a: argparse.Namespace, searcher: Model | None = None, checker: Model
         per_link.append(link_summary(link, r, costs, n) | (seed_info if link.seed_pmids else {}))
         c_s, c_c = c_s + costs.searcher, c_c + costs.checker
     summary = {"mode": "run", "prompt_version": PROMPT_VERSION, "searcher_model": searcher.name,
+               **({"extractor_model": extractor.name} if extractor is not searcher else {}),
                "checker_model": checker.name, "links": per_link,
                "cost_searcher_usd": round(c_s, 6), "cost_checker_usd": round(c_c, 6)}  # fmt: skip
     if not_run:
@@ -1110,6 +1144,11 @@ def parser() -> argparse.ArgumentParser:
                                          "(biolean/model_calls.py); links that wait write no marks")  # fmt: skip
         if name == "run":
             s.add_argument("--searcher-model", default="sonnet", help="claude CLI model alias or id (default sonnet)")
+            s.add_argument("--extractor-model", help="model that reads the papers for quotes (default: the searcher's); "
+                                                     "the searcher still writes the queries")
+            s.add_argument("--keep-earlier", action="store_true",
+                           help="keep the run links' quotes from the earlier marks.tsv in --out (checked again, "
+                                "cached), so a new extractor or more papers only add quotes")
             s.add_argument("--link-workers", type=int, default=1, help="links searched in parallel (default 1)")
             s.add_argument("--rejected", help="TSV (link, pmid, reason, by) of sound marks a reviewer rejected")
             s.add_argument("--queries", type=int, default=4, help="queries the searcher writes per link")
