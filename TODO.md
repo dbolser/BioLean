@@ -42,7 +42,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 |---|---|---|---|
 | G1 | Formalise 90 percent of A-level biology in Lean | share of AQA 7402 knowledge rows (`data/alevel/spec.tsv`) whose claims all compile and, read back in English, say the whole row. OCR A and 200 mark-scheme points are checks we do not tune to | 63.8 percent: 192 of 301 AQA knowledge rows said whole by their compiled claims read back in English; 63 in part, 14 not at all, 32 with no claim (`scripts/coverage/g1.py`, Haiku judge, each row the vote of 3 draws since G1.12f; the 16 rows whose draws split on whole take one Opus draw since G1.12h, `docs/g1-judge.md`). Every plain row of 3.2 to 3.8 is whole, and 40 of 41 of 3.1 (3.1.4.2-6, history of ideas, has no claim); 1,575 claims on 944 terms, 565 local, no claim has evidence yet. Of the 109 rows not whole, 108 are topic headings: 100 in 3.2 to 3.8 wait for required facts (G1.13b to h, Dan's call), 8 are 3.1's pinned rows (63 of 73 facts stated). Before G1.4: 0.3 percent |
 | G2 | Capture 90 percent of human immunology, with evidence, in a formal model | the lowest of five shares, each stated in Lean with a paper: immune cells (CL, 576), processes (GO, 662), genes (GO annotation, 1,364), reactions (Reactome, 1,917), inborn errors (IUIS, 559); lists in `data/immunology/` | 18.4 percent, set by cells: cells 106 of 576 (18.4; 89 without mouse evidence), processes 258 of 662 (39.0), genes 1,364 of 1,364 (by construction), reactions 1,894 of 1,917 (98.8; 505 in full), inborn errors 466 of 559 (83.4). PRs 29 to 35, 39, 43, 48, 49, 51, 52, 54, 55, 57, 66, 71, 72, 78, 83, 84 and 86 |
-| G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 0 of 100 small. Parkinson's lowest share 15.3 percent (symptoms, 19 of 124; 15 before G3.13c, G3.13d joined none; ceiling 83 while the checklist keeps 41 non-Parkinson's signs of atypical subtypes); steps 15.8, treatments 62.1, genes 73.3 percent. Rheumatoid arthritis (second model, DisMech skeleton): lowest 0 percent (genes 0 of 72, treatments 0 of 55); symptoms 3 of 45 (6.7), steps 3 of 16 (18.8) after G3.10b. Small: 21 have checklists (13 complete, G3.12b), none a model yet |
+| G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 0 of 100 small. Parkinson's lowest share 15.3 percent (symptoms, 19 of 124; 15 before G3.13c, G3.13d joined none; ceiling 83 while the checklist keeps 41 non-Parkinson's signs of atypical subtypes); steps 15.8, treatments 62.1, genes 73.3 percent. Rheumatoid arthritis (second model, DisMech skeleton): lowest 6.7 percent (symptoms, 3 of 45); genes 7 of 72 (9.7), treatments 30 of 55 (54.5) after G3.8c; steps 3 of 16 (18.8). Small: 21 have checklists (13 complete, G3.12b), none a model yet |
 
 ## In progress
 
@@ -250,11 +250,22 @@ Days 6 to 10:
   catabolism, which is not below step 2. Add a "dopamine metabolic process" link to the step, or a rule for
   enzymes that remove the step's molecule. (3) Multiple sclerosis joins 4 of 31: check its step processes against
   S1P receptor, integrin and CD52 annotations.
-- **G3.8c Genes and treatments for the other large diseases** (bulk; RA's model is in, G3.10, PR 75; start there:
-  34 of 55 RA drugs have a candidate step, 12 of 72 genes are in the skeleton). The G3.8
-  design and scripts take any disease: `chembl_mechanisms.py <slug>`, a `<slug>_join_links.json`, `render_joins.py`.
-  About $0.29 a link. G3.12 gives each treatment its candidate steps (`data/diseases/joins/chembl_target_steps.tsv`;
-  121 of 282 large-disease rows): start each treatment link from the narrowest step process there.
+- **G3.8c Genes and treatments for the other large diseases** (bulk; RA done first, PR see Done). Next: type 2
+  diabetes (48 drugs, 23 with a G3.12 step), asthma (43, 21), colorectal cancer (17, 9), Alzheimer's (12, 7). The G3.8
+  design and scripts take any disease: `chembl_mechanisms.py <slug>`, a `<slug>_join_links.json`, `render_joins.py`;
+  drug entities need only their `CHEMBL.COMPOUND` id (G3.8c). Pick the step from the ChEMBL target, using G3.12's
+  narrowest step (`chembl_target_steps.tsv`) as a start: for RA it was "cytokine production" by `regulates` for 33 of
+  34 drugs, and the target said more (`docs/g3-joins.md`, "G3.8c"). Haiku for every role, extraction in batches of 2
+  calls; most of the wall clock is Europe PMC (fetching 62 links took about 20 minutes).
+- **G3.8d Rheumatoid arthritis: the last treatments and genes** (bulk; from G3.8c). One paper short: oxaprozin,
+  ibuprofen, piroxicam, aceclofenac, methylprednisolone hemisuccinate, hydrocortisone, IL6R, PADI2; no sound quote: 9
+  NSAIDs, triamcinolone acetonide, cortisone acetate, prednisone, methylprednisolone, penicillamine, ETS1, STAT4, REL.
+  (1) Rerun the short ones at `--max-papers 48` (cached papers are free; commands in `docs/g3-joins.md`, "G3.8c").
+  (2) NSAIDs: query for RA pain trials (most are 1970s to 1990s abstracts); ibuprofen and ketoprofen carry a sound quote
+  against (PMID 41108024), which may be right. (3) Glucocorticoids by parent name: allow quotes on the drug class only
+  when the paper tested this drug. (4) The other 60 checklist genes are association signals with no entity in the
+  model: add an entity and a link only for those with a functional paper (Open Targets L2G gene, then UniProt
+  function); expect many to stay unjoined, which is the honest reading. Treatments ceiling 50 of 55 (5 label rows).
 - **G1.5 Hard-topic probe** (deep; after G1.2). 40 rows from genetics, populations, ecosystems.
 - **G1.6 OCR A as the untuned check** (bulk; after G1.4).
 - **C6 More ontologies on existing kinds; local-term table and lint** (code; G3.3 merged, ready). Start
@@ -472,12 +483,20 @@ Any time:
 
 ## Done (last 7 days)
 
+- 2026-12-12 pull request PRNUM (G3.8c, Opus 5.5): rheumatoid arthritis genes and treatments. **Treatments 0 to 30 of 55
+  (54.5 percent), genes 0 to 7 of 72 (9.7 percent); RA's lowest share 0 to 6.7 percent (now symptoms, 3 of 45); steps
+  stay 3 of 16.** Rule 4: ChEMBL gives drug to target for 50 of 55 (5 label rows have no RA mechanism), DisMech gene to
+  step for 9 checklist genes; no source gives quotes. 62 links searched by Haiku subagents (extraction 2 calls a batch);
+  302 quotes, 142 marked sound, 3 rejected in review, 139 kept. Joined: all 12 cytokine blockers, rituximab, abatacept,
+  4 antimetabolites, 4 steroids, 5 of 18 NSAIDs; PTPN22, CTLA4, BACH2, TYK2, TNFAIP3, PADI4, IRF4. `g3.py` matches drugs
+  by `CHEMBL.COMPOUND` id. `docs/g3-joins.md`, "G3.8c".
 - 2026-12-12 pull request 84 (G2.16b, Opus 5.5): checked quotes for the cells with no definition paper. **Cells share
   100 to 106 of 576 (18.4 percent; 87 to 89 without mouse evidence); G2 moves with it.** `link_evidence.py` gained a
   cell mode (is_a, marker, function; the checker names the CL object and the species). 58 statements on 33 cells,
   seeded with 299 papers already here (7 of 37 confirmed quotes came from them), then Europe PMC: 277 quotes, Haiku
   91 sound, Opus kept 40, 3 more rejected in review; 37 count (19 mouse, 13 no species, 4 human). The 6: dendritic
   cell, gamma-delta T cell, alveolar macrophage, DN3 and double-positive thymocytes, CD11b-positive dendritic cell.
+
 - 2026-12-12 pull request 88 (G1.12h and G1.12i, Opus 5.5): Opus settles the judge's margin rows. **G1 199 to 192 of 301
   (66.1 to 63.8 percent).** The 16 AQA rows whose 3 Haiku draws split on whole take one Opus draw (`judge.py
   --tiebreak`, default opus; `--rows` added). Picked over 5 draws on a 6-row trial: 5 Haiku draws stayed split on all 6
@@ -520,6 +539,7 @@ Any time:
   3.1's 12 pinned rows: none move (65 of 73 facts). The draws disagree on 23 of 269 rows; G1 is 188 unanimous, 204 with
   any whole draw: the judge's luck is about 8 rows either way, not 1 to 3. Haiku against Opus: the same on 246 of 269
   (249 before). `docs/g1-judge.md`, "Judge votes".
+
 - 2026-12-12 pull request 81 (G3.10b, Fable 5.2): rheumatoid arthritis step-to-symptom links. **Symptoms 0 to 3 of
   45 (6.7 percent), steps 0 to 3 of 16 (18.8 percent); lowest share stays 0 (genes, treatments).** Rule 4: nothing to
   import (DisMech's 32 RA phenotypes name no causing step, only free-text notes; HPO names no cause), so 24 links are
