@@ -115,8 +115,9 @@ def read(go_path, gaf_path):
     return stmts, genes, terms, down, dropped, lines
 
 
-def years(pmids, offline, path=YEARS):
-    """PMID -> publication year, from the pinned file `path`; missing PMIDs are fetched from PubMed and pinned."""
+def years(pmids, offline, path=YEARS, unknown_ok=False):
+    """PMID -> publication year, from the pinned file `path`; missing PMIDs are fetched from PubMed and pinned.
+    With `unknown_ok`, a PMID PubMed does not know (a typo in the source) is pinned with year 0 instead of stopping."""
     have = {}
     if path.exists():
         with open(path, newline='', encoding='utf-8') as f:
@@ -132,8 +133,8 @@ def years(pmids, offline, path=YEARS):
         for p in batch:
             doc = res.get(str(p), {})
             m = re.match(r'(\d{4})', doc.get('sortpubdate') or doc.get('pubdate') or '')
-            if not m: sys.exit(f'PubMed gives no year for PMID {p}: {doc.get("error", doc)}')
-            have[p] = int(m[1])
+            if not m and not unknown_ok: sys.exit(f'PubMed gives no year for PMID {p}: {doc.get("error", doc)}')
+            have[p] = int(m[1]) if m else 0
         time.sleep(0.4)  # NCBI asks for at most 3 requests a second without a key
     if missing:
         with open(path, 'w', newline='', encoding='utf-8') as f:

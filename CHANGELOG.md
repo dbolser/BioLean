@@ -2,6 +2,20 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-12 (G2.5: GO-CAM importer)
+
+- **11,023 statements from 1,165 human GO-CAM models, every one citing a paper** (`BioLean/Lib/Immune/GOCAM*.lean`,
+  3,178 papers, three modules; built in 38 s). A model is used when it is in production, human, and names a G2 cell,
+  process or gene product. Each asserted edge is lifted to a class-level claim the way GO's own export reads it (an
+  activity is named by its enabler); each edge's ECO class and reference are kept as evidence.
+- **The I5 pilot** (T cell receptor signalling, `gomodel:685de18700002961`): 63 edges, 52 compiled with a paper, 1 with
+  only a GO_REF, 10 part_of edges used as context; 40 statements.
+- **Dropped for no paper: 8,382 of 33,542 edges**, most from the Reactome-derived models: all 280 human ones cite only
+  Reactome ids (as PR 25 found). Curated models cite papers well: 20,067 of 21,563 of their statements keep one.
+  5,053 edges are left out by relation, mainly process part_of process (1,472), which does not lift to a class claim.
+- **G2.17: GO-CAM adds no cell to the share.** Activities that occur in a G2 cell give 132 functions on 22 cells, but
+  they are cells that already had one, except resting double-positive thymocyte (no marker). None of the 173 cells
+  with a definition paper and a marker but no function gains one. **Cells share stays 64 of 576.**
 ## 2026-12-12 (G2.8: Reactome's immune reactions in Lean)
 
 All 1,917 reactions of the G2 list are stated from Reactome's BioPAX file (release 98) and `ReactionPMIDS.txt`, with

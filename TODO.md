@@ -53,7 +53,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   unit below 25 of 30 true to text. Skip past-A-level pages (8.3, 8.7, 8.8, most of 19's organism profiles).
   Consider adding 7.6 (sex linkage), 15.11 (taxes and kineses), 20.5 (chi-squared). Then grounding and
   the round-2 fields as for OpenStax. `docs/g1-cc-by-textbooks.md`, "G1.10".
-- **G2.5** GO-CAM importer. Opus 5.5 (claudeAgent_personal), delegated worktree, started 2026-12-12 06:40 UTC.
 - **G3.8** Parkinson's genes and treatments joined to the model. Fable 5.2, delegated worktree, started 2026-12-12 06:51 UTC.
 
 ## Ready
@@ -91,9 +90,10 @@ Days 1 to 3:
   checked: cl.obo has axiom-level `PMID` xrefs (5,047 PMID mentions in all), but none on these 576 cells' axioms.
   Next options: CellMarker 2.0 (cell-marker pairs with PMIDs; confirm licence) for markers; for lineage, ask
   whether a parent's or child's definition paper may stand in. Up to 23 cells on the share.
-- **G2.17 Functions for the other 185 cells** (code; after G2.5). 185 cells with a definition paper and a marker
-  still have no function from CL or GO's `occurs_in`. GO-CAM models state `occurs_in` a CL cell too (G2.5's
-  importer); count them first. Inherited functions would cover all 185 but need Dan's call (Blocked).
+- **G2.17 Functions for the other 173 cells** (code). 173 cells (the script's count; the board said 185) with a
+  definition paper and a marker still have no function. G2.5 checked GO-CAM: its `occurs_in` a cell edges give 132
+  functions on 22 cells, but none of the 173 (all broad types that already had one). Next options: inherited
+  functions (Dan's call, Blocked), or a cell-function source keyed by fine CL types (CellMarker 2.0, HPA single cell).
 - **G2.7 note from G2.12:** CL definition papers are now attached to every statement of their cell
   (`BioLean.Lib.Immune.Cells`, ECO:0000304). Add them to G2.7's sample: does the paper support the
   definition, and the attached statement (an inferred is_a or a marker may not be in the paper)?
@@ -181,8 +181,6 @@ first; the larger task then scales it up.
   references and cell context where supplied. [Source survey](docs/research/sources-2026-12.md)
 - **I4. Reactome.** Compile cited inputs and outputs of one human respiration pathway and map them
   to A-level outcomes. [Source survey](docs/research/sources-2026-12.md)
-- **I5. GO-CAM.** Compile asserted RO edges in the human T cell receptor signalling model. Keep
-  edge-level ECO and references. [Source survey](docs/research/sources-2026-12.md)
 
 Any time:
 - **G2.15 Signals between cells, if wanted** (code, small). G2.1 found no source that says which
@@ -262,6 +260,11 @@ Any time:
 - Evidence kinds: keep the 13 kinds, store the ECO code, weights from a table (task C4).
 
 ## Done (last 7 days)
+
+- 2026-12-12 pull request 36 (G2.5 with pilot I5, Opus 5.5): GO-CAM importer. **11,023 statements from 1,165 human
+  models, each citing a paper** (3,178 papers, 3 modules, 38 s build). Pilot (T cell receptor signalling): 63 edges,
+  52 compiled, 40 statements. 8,382 of 33,542 edges dropped for no paper; all 280 human Reactome-derived models cite
+  none (10 of 1,708 curated ones too). G2.17: 132 cell functions on 22 cells, none new to the share (stays 64 of 576).
 
 - 2026-12-12 pull request 35 (G2.8, Opus 5.5): all 1,917 Reactome immune reactions in Lean from BioPAX, 55,539
   statements in 12 modules. **Reactions share 1,894 of 1,917 (98.8 percent)**; 93.3 with own human papers only, 26.3
