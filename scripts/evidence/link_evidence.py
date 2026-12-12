@@ -827,9 +827,10 @@ def finish(out: Path, links: list[Link], rows: list[dict[str, str]], summary: di
     write_marks(out / "marks.tsv", rows)
     sound = sum(r["sound"] == "yes" for r in rows)
     total = summary["cost_searcher_usd"] + summary["cost_checker_usd"]
+    per_quote = sound and not summary.get("links_waiting")  # a waiting link's cost so far is not counted
     summary.update(sound_quotes=sound, cost_total_usd=round(total, 6),
-                   cost_per_sound_quote_usd=round(total / sound, 6) if sound else None,
-                   checker_cost_per_sound_quote_usd=round(summary["cost_checker_usd"] / sound, 6) if sound else None)  # fmt: skip
+                   cost_per_sound_quote_usd=round(total / sound, 6) if per_quote else None,
+                   checker_cost_per_sound_quote_usd=round(summary["cost_checker_usd"] / sound, 6) if per_quote else None)  # fmt: skip
     (out / "summary.json").write_text(json.dumps(summary, indent=1) + "\n", encoding="utf-8")
     if lean_path is not None:
         src = (out / "marks.tsv").resolve()
@@ -865,7 +866,7 @@ def cmd_run(a: argparse.Namespace, searcher: Model | None = None, checker: Model
     kept = earlier_rows(Path(a.out), set(waiting))
     for link, d in zip(links, done):
         if d is None:
-            rows += [r for r in kept if r["link"] == link.id]
+            rows += apply_rejections([r for r in kept if r["link"] == link.id], rejected)
             per_link.append(waiting_summary(link, kept))
             continue
         r, costs, n, seed_info = d

@@ -104,6 +104,7 @@ class ModelCalls:
     def write_pending(self, path: pathlib.Path) -> int:
         """Write the recorded calls to `path` (none: an empty list) and return how many there are."""
         calls = self.calls or []
+        pathlib.Path(path).parent.mkdir(parents=True, exist_ok=True)
         pathlib.Path(path).write_text(json.dumps(calls, indent=1, ensure_ascii=False), encoding="utf-8")
         return len(calls)
 
@@ -134,6 +135,8 @@ def invalid(ans: Any, schema: dict[str, Any], where: str = "answer") -> str:
                 return f"{where} has unknown field {k}"
             if why := invalid(v, props[k], f"{k}"):
                 return why
+    if t == "array" and not schema.get("minItems", 0) <= len(ans) <= schema.get("maxItems", len(ans)):
+        return f"{where} has {len(ans)} items, not {schema.get('minItems', 0)} to {schema.get('maxItems', 'any')}"
     if t == "array" and "items" in schema:
         for i, v in enumerate(ans):
             if why := invalid(v, schema["items"], f"{where}[{i}]"):

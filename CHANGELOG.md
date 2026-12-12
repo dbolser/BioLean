@@ -17,6 +17,7 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
   --checker-model opus`, Opus subagents) also found none sound and agreed on 9 of 13 marks. Nothing counts toward
   G3. The answers are in the shared evidence cache, so G3.13b's rerun of these links with `--searcher-model haiku`
   costs nothing.
+
 ## 2026-12-12 (G1.9d, AQA section 3.5 plain rows)
 
 - **G1 37.2 to 44.2 percent (112 to 133 of 301 AQA knowledge rows).** All 21 plain rows of section 3.5 (energy

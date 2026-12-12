@@ -412,18 +412,23 @@ def test_a_waiting_link_keeps_its_earlier_rows_and_others_are_written(tmp_path: 
         {"id": i, "agent": LINK.agent, "effect": "raises", "target": t}
         for i, t in (("X1", LINK.target), ("X2", "dopamine loss"))]}))  # fmt: skip
     out = tmp_path / "out"
-    earlier = {c: "" for c in le.MARK_COLUMNS} | {"id": "X2-01", "link": "X2", "pmid": "5", "sound": "yes"}
+    earlier = {c: "" for c in le.MARK_COLUMNS} | {"id": "X2-01", "link": "X2", "pmid": "5", "sound": "yes",
+                                                   "mark": "supports", "reason": "r"}  # fmt: skip
     cache, web = le.Cache(tmp_path / "cache"), FakeWeb()
     s, c = FakeModel("s", searcher_answer), FakeModel("c", checker_answer)
     le.cmd_run(args(tmp_path, p, ids="X1", lean=None), le.CachedModel(s, cache), le.CachedModel(c, cache),
                le.EuropePMC(cache, web))  # X1 is cached; X2 is not  # fmt: skip
     le.write_marks(out / "marks.tsv", le.read_tsv(out / "marks.tsv") + [earlier])
+    rej = tmp_path / "rejected.tsv"
+    rej.write_text("link\tpmid\treason\tby\nX2\t5\twrong symptom\treviewer\n")
     cs, cc = pending_models(cache)
-    summary = le.cmd_run(args(tmp_path, p, lean=None, pending=str(tmp_path / "pend.json")), cs, cc,
-                         le.EuropePMC(cache, web))  # fmt: skip
+    summary = le.cmd_run(args(tmp_path, p, lean=None, pending=str(tmp_path / "new" / "pend.json"), rejected=str(rej)),
+                         cs, cc, le.EuropePMC(cache, web))  # fmt: skip
     rows = le.read_tsv(out / "marks.tsv")
     assert [r["id"] for r in rows] == ["X1-01", "X1-02", "X1-03", "X1-04", "X2-01"]  # X2's earlier row is kept
+    assert rows[-1]["sound"] == "no" and "wrong symptom" in rows[-1]["reason"]  # today's rejections still apply
     assert summary["links_waiting"] == 1 and summary["pending_calls"] == 1
+    assert summary["cost_per_sound_quote_usd"] is None  # X2's cost so far is unknown
     assert summary["links"][1] == {"link": "X2", "statement": f"{LINK.agent} raises dopamine loss", "waiting": True,
                                    "earlier_rows_kept": 1}  # fmt: skip
 
