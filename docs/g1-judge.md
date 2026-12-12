@@ -2,7 +2,7 @@
 
 ## Answer first
 
-**Update, G1.11b (2026-12-12): the 161 Kimball statements are not yet offered to the selector**
+**Update, G1.11b (2026-12-12): the 158 Kimball statements are not yet offered to the selector**
 (`NOT_YET_SELECTABLE` in `scripts/coverage/select_claims.py`), so G1 stands as G1.9a measured it, until the
 selector and judge can rerun (the `claude` CLI login expired). A rerun with 189 of them, on G1.4's claims, moved
 G1 from 12.6 to 13.6 percent: one new whole row is Kimball's, two are rerun noise. `docs/g1-cc-by-textbooks.md`, "G1.11b".

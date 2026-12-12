@@ -4,19 +4,20 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
 
 ## 2026-12-12 (G1.11b: Kimball claims to Lean)
 
-- **161 of Kimball's 1,944 `now` and `with_context` claims compile** (115 and 46), in
+- **158 of Kimball's 1,944 `now` and `with_context` claims compile** (114 and 44), in
   `BioLean/Lib/TextbookClaimsKimball/`. OLS4 candidates per mention, one Sonnet pass for the round-3 fields ($7.32),
   every CURIE checked in OLS4 by label or synonym, emitted by the OpenStax round-3 reader; Lean rejected 1. Claims that
   need a context the fields cannot hold are dropped, not stated without it (30), and 12 whose agent or experimental condition changed (LEAFY without UFO, a taxon for its
   mutation, engineered mice stated as mice) are left out (Codex's review of PR 41), and 8 more that a check of every
   read-back against its sentence found unsound (a hedge dropped, a process for a quantity, a false "DNA has part uracil"),
-  and 20 more that CodeRabbit's review found (below).
+  and 23 more that CodeRabbit's reviews found (below).
 - **Review of PR 41: the core cannot say gene expression, inhibition, a compartment of an amount, or an infection's
-  state.** 20 statements read one of these as `amount` (turning on or blocking a gene as more or less protein, ABA
+  state.** 23 statements (three review rounds) read one of these as `amount` (turning on or blocking a gene as more or less protein, ABA
   inhibiting gibberellic acid as less of it, inhibited bacterial growth as fewer bacteria, an efflux pump as less
   tetracycline anywhere) or dropped what the effect needs (latent or lytic infection, first or second infection,
   untreated, newborn, the night interruption before far-red light, glycoproteins for "carbohydrate", an
-  mRNA-antisense duplex for any dsRNA, an engineered insulin analogue for human insulin). Left out, not restated. One "most" that quantified the activities, not the cases, was dropped.
+  mRNA-antisense duplex for any dsRNA, an engineered insulin analogue for human insulin) or chose a broader term (every organophosphorus compound,
+  abnormal maternal nurturing, every zebrafish miRNA). Left out, not restated. One "most" that quantified the activities, not the cases, was dropped.
 - **Grounding, not logic, stops the rest.** 1,509 claims name something no term in our ten ontologies fits: plant
   anatomy (PO), habitats and soils (ENVO), genes and loci (SO), apparatus, physical chemistry. The bulk run's "fits
   the core" bin ignored grounding. A plant kind (PO) and an environment kind (ENVO) are the next lever.

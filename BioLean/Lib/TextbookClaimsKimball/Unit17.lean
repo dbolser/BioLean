@@ -38,12 +38,6 @@ def kimball_17_2F_s10_2 : Statement where
   text := "Methylene chloride increases cancer incidence in mice when fed to them."
   claim := .effect (e_CHEBI_15767.inCtx { taxon := e_NCBITaxon_10090 }) .pos (.disease e_MONDO_0004992)
   evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/17%3A_Ecology/17.02%3A_Cycles_of_Matter_in_the_Biosphere/17.2F%3A_Chlorination_and_the_Law_of_Unintended_Consequences sentence 10: that laboratory animals respond the same as humans when fed these chemicals (they may not; when methylene chloride, a THM, is fed to mice, it increases their incidence of cancer, but it is not carcinogenic when fed to rats), that we know how to scale up from doses in rats and mice to the equivalent dose in humans (there is still controversy about how best to do this), that there is no threshold below which doses of THMs are safe and thus; that the concept of collective dose applies, the EPA estimates that if everyone in the U.S. drank water containing 100 ppb of THMs for their entire lives, their chance of developing cancer (currently about 25%, representing some 500,000 cancer deaths per year) would increase by some 700 cases per year." }]
-/-- Reduced maternal care increases mortality of rat newborns. -/
-def kimball_17_3B_s79_1 : Statement where
-  id := "kimball-17.3B-s79-1"
-  text := "Reduced maternal care increases mortality of rat newborns."
-  claim := .effect (e_MP_0001386.inCtx { taxon := e_NCBITaxon_10116 }) .pos (.phenotype e_HP_0040006)
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/17%3A_Ecology/17.03%3A_The_Growth_of_Populations/17.3B%3A_Principles_of_Population_Growth sentence 79: Reduced maternal care and even cannibalism take a heavy toll of the newborn." }]
 /-- Cannibalism increases mortality of rat newborns. -/
 def kimball_17_3B_s79_2 : Statement where
   id := "kimball-17.3B-s79-2"
@@ -92,12 +86,6 @@ def kimball_17_4B_s24_1 : Statement where
   text := "DDT accumulates in fat tissue. [weakening; not expressed: other]"
   claim := .rel ⟨.ro, 1025, false⟩ e_CHEBI_16130 e_UBERON_0001013
   evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/17%3A_Ecology/17.04%3A_Interactions_between_Species/17.4B%3A_Insecticides sentence 24: These properties cause it to accumulate in fat tissue." }]
-/-- Organophosphates react irreversibly with acetylcholinesterase. [weakening; not expressed: other] -/
-def kimball_17_4B_s38_1 : Statement where
-  id := "kimball-17.4B-s38-1"
-  text := "Organophosphates react irreversibly with acetylcholinesterase. [weakening; not expressed: other]"
-  claim := .rel ⟨.ro, 2434, false⟩ e_CHEBI_25710 e_PR_000003626
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/17%3A_Ecology/17.04%3A_Interactions_between_Species/17.4B%3A_Insecticides sentence 38: They react irreversibly with the enzyme acetylcholinesterase, which is responsible for inactivating acetylcholine (ACh) at neuromuscular junctions and at certain synapses in the central and peripheral nervous systems. malathion; diazinon; phosmet (Imidan®); chlorpyrifos (Lorsban®) Some of the organophosphates are very toxic." }]
 /-- Acetylcholinesterase inactivates acetylcholine at neuromuscular junctions and certain synapses in the central and peripheral nervous systems. -/
 def kimball_17_4B_s38_2 : Statement where
   id := "kimball-17.4B-s38-2"

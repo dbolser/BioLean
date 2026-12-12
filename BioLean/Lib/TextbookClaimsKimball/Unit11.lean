@@ -68,12 +68,6 @@ def kimball_11_10_s96_1 : Statement where
   text := "miRNAs repress expression of genes in mammals"
   claim := .effect (e_GO_0035195.inCtx { taxon := e_NCBITaxon_40674 }) .neg (.process e_GO_0010467)
   evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.10%3A_Antisense_RNA sentence 96: MicroRNAs regulate (repress) expression of genes in mammals as well." }]
-/-- In the zebrafish blastula, a miRNA encoded by zygotic genes triggers destruction of maternal mRNAs [weakening; not expressed: other] -/
-def kimball_11_10_s103_1 : Statement where
-  id := "kimball-11.10-s103-1"
-  text := "In the zebrafish blastula, a miRNA encoded by zygotic genes triggers destruction of maternal mRNAs [weakening; not expressed: other]"
-  claim := .effect (e_GO_0035279.inCtx { taxon := e_NCBITaxon_7955 }) .pos (.process e_GO_0141065)
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/11%3A_Genomics/11.10%3A_Antisense_RNA sentence 103: For example, when zygote genes begin to be turned on in the zebrafish blastula, one of them encodes a miRNA that triggers the destruction of the maternal mRNAs that have been running things up to then." }]
 /-- Binding of an antisense oligonucleotide to mRNA may physically block ribosome movement along the mRNA, preventing protein synthesis. [weakening; not expressed: other] -/
 def kimball_11_11_s7_1 : Statement where
   id := "kimball-11.11-s7-1"
