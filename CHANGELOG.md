@@ -2,6 +2,15 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-12 (G3.5: the evidence search as one script)
+- `scripts/evidence/link_evidence.py`: one link in; Europe PMC search, quotes checked word for word,
+  a checker model's marks, Lean statements out. Models pluggable, replies cached.
+- Checker alone on program 12's 32 quotes for three Parkinson's links: Haiku agrees on sound for
+  26 (kappa 0.59), Sonnet for 24, at $0.004 and $0.020 per sound quote.
+- Whole search on the same three links: 3 sound quotes, $0.22 each; meets G3's bar of 2 papers on 1
+  link where program 12 met it on 3; no paper in common with program 12's agent searchers. The
+  search, not the checker, is the weak step (`docs/programs/12-disease-pathophysiology.md`, section 16).
+
 ## 2026-12-12 (G1.13a: model-written required facts, the small sample)
 - **No-go for bulk writing.** On the 12 heading rows of section 3.1, the best route (Sonnet and Opus
   write blind, Opus merges, at most 8 a row) states 64 of the 73 hand-written facts (87.7 percent;
