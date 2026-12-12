@@ -76,15 +76,15 @@ def todo(built):
     """The cells with lineage, a marker and a function but no paper on their lineage, and what each lacks:
     {cell: {'is_a', 'marker'?, 'function'?}}, in the G2 list's order. As `import_cl.main` counts them."""
     (terms, cells, facts, entities, left_out, papers, gofn, go_left, camfn, by_ref, pmid_of, mousefn, mouse_left,
-     deffn, ldfn, ld_left, hub) = built
+     deffn, srchfn, ldfn, ld_left, hub) = built
     import import_gocam
     cam_paper = {c for c, d in camfn.items() if any(import_gocam.pmid(r) in import_gocam.KNOWN for ev in d.values()
                                                     for _, r, _ in ev)}
-    fn_paper = gofn.keys() | mousefn.keys() | deffn.keys() | ldfn.keys() | cam_paper
+    fn_paper = gofn.keys() | mousefn.keys() | deffn.keys() | srchfn.keys() | ldfn.keys() | cam_paper
     out = {}
     for c in cells:
         f = facts[c]
-        has_fn = f['functions'] or c in gofn or c in camfn or c in mousefn or c in deffn or c in ldfn
+        has_fn = f['functions'] or c in gofn or c in camfn or c in mousefn or c in deffn or c in srchfn or c in ldfn
         if papers[c] or not (f['lineage'] and (f['markers'] or c in hub) and has_fn): continue
         need = ['is_a'] + ['marker'] * (c not in hub) + ['function'] * (c not in fn_paper)
         out[c] = need
@@ -94,7 +94,7 @@ def todo(built):
 def seeds(c, what, built, children):
     """Papers already in the repository that may state the cell's `what`, best first, at most SEEDS."""
     (terms, cells, facts, entities, left_out, papers, gofn, go_left, camfn, by_ref, pmid_of, mousefn, mouse_left,
-     deffn, ldfn, ld_left, hub) = built
+     deffn, srchfn, ldfn, ld_left, hub) = built
     parents = [o for r, o, *_ in facts[c]['lineage'] if r == 'is_a']
     kin = [p for k in (parents if what == 'is_a' else []) + children.get(c, [])
            for p in ic.def_refs(terms[k]) if isinstance(p, int)]
