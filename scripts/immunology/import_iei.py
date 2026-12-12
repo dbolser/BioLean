@@ -84,6 +84,12 @@ Sources (rule 4: imported, not hand-written):
             row gives) against the chapter's clinical sections, with a quote found word for word, and a stronger
             model rechecked it (scripts/immunology/genereviews.py, pinned in iei_genereviews.tsv). The chapter's PubMed
             id is the paper (ECO:0000304) and its last update the year; the quote is in the evidence note.
+            A row with none of these takes one immune HPO term of its OMIM disease from a paper (task G2.9f): the
+            G3.5 search and checker (scripts/evidence/link_evidence.py) read the papers HPO and UniProt cite for the
+            disease, then Europe PMC; Haiku proposed and marked the quotes and Opus rechecked each one it passed
+            (scripts/immunology/symptom_papers.py, pinned in iei_symptom_papers.tsv). The paper is the evidence:
+            clinical study evidence (ECO:0000180) for a study of patients; ECO:0000304 (an author statement) for a
+            review, or a cell or animal paper stating the patients' feature as background; the quote is in the note.
   step      the gene's human experimental GO immune annotations, already in Lean from task G2.3: each row reuses the
             statements of `BioLean.Immune.GO.gene_UniProtKB_...` for the gene's protein(s) (HGNC UniProt ids).
             Nothing is redefined. A gene with no experimental immune GO annotation takes its other experimental GO
@@ -133,6 +139,7 @@ UNIPROT = DATA / 'iei_uniprot.tsv'  # G2.13: UniProt Function and disease notes,
 UNIPROT_MATCHES = DATA / 'iei_uniprot_matches.tsv'  # G2.13c: IUIS row correspondences checked against papers
 GENEREVIEWS = DATA / 'iei_genereviews.tsv'  # G2.9j: GeneReviews checks, written by genereviews.py
 PAPER_STEPS = DATA / 'iei_paper_steps.tsv'  # G2.13d: steps from papers, quotes Opus confirmed, written by paper_steps.py
+SYMPTOM_PAPERS = DATA / 'iei_symptom_papers.tsv'  # G2.9f: checked quotes, written by symptom_papers.py
 UNIPROT_REST = 'https://rest.uniprot.org/uniprotkb/stream'
 UNIPROT_RELEASE = '2026_04'  # the release iei_uniprot.tsv was fetched from; a fetch from another one stops
 UNIPROT_ECO = 'ECO:0000269'  # experimental evidence used in manual assertion: the only UniProt citation counted
@@ -190,6 +197,9 @@ HPO_ECO = {'PCS': 'ECO:0006017', 'TAS': 'ECO:0000304'}  # HPO's evidence codes, 
 ORPHA_ECO = 'ECO:0000304'  # Orphanet's annotation set, curated from the disorder's listed papers (G2.9d)
 ORPHA_RELEASE = '2026-06-23'
 GR_ECO = 'ECO:0000304'  # a GeneReviews chapter's statement, checked against its text (G2.9j)
+# G2.9f: a paper on patients (the checker's study type `human`); any other (a review, or a cell or animal paper stating
+# the patients' feature as background) is an author statement
+SYMPTOM_PAPER_ECO = {'EP': 'ECO:0000180', 'EPR': 'ECO:0000304'}
 HPO_INHERITANCE = {'HP:0000006': 'AD', 'HP:0000007': 'AR', 'HP:0001419': 'XL', 'HP:0001423': 'XL',
                    'HP:0001417': 'XL'}
 MATCHES = ('omim', 'gene', 'name', 'immune', 'inheritance', 'modes', 'subtable', 'orphanet', 'model', 'susceptibility',
@@ -700,6 +710,13 @@ annotation sources (task G2.9d; kind and ECO id from the C4 table,
               'def GR (pmid year : Nat) (chapter quote : String) : Evidence :=\n'
               f'  {{ pmid, year, kind := {e.lean_kind}, eco := some {lean_str(e.eco_id)},\n'
               '    note := s!"GeneReviews {chapter}, clinical sections: {quote}" }\n\n')
+    for code, what in (('EP', 'a study of patients'), ('EPR', 'a review, or a cell or animal paper stating it as background')):
+        e = lookup(SYMPTOM_PAPER_ECO[code])
+        out.write(f'/-- A quote from {what} (task G2.9f), {e.eco_label} ({e.eco_id}): found by the G3.5 search, in the\n'
+                  'paper word for word, marked sound by Haiku and again by Opus. -/\n'
+                  f'def {code} (pmid year : Nat) (quote : String) : Evidence :=\n'
+                  f'  {{ pmid, year, kind := {e.lean_kind}, eco := some {lean_str(e.eco_id)},\n'
+                  '    note := s!"Checked quote (G2.9f): {quote}" }\n\n')
     out.write('''def stmt (c : Claim) (ev : List Evidence) : Statement :=
   { id := s!"IEI:{c}", text := toString c, claim := c, evidence := ev }
 
@@ -744,18 +761,18 @@ def Row.withPaper (r : Row) : Bool := hasPaper r.steps && hasPaper r.symptoms
     return out.getvalue()
 
 
-def emit_symptoms(i, diseases, symptoms, years_, gr):
+def emit_symptoms(i, diseases, symptoms, years_, cited):
     out = io.StringIO()
     out.write('import BioLean.Lib.Immune.IEIEntities\n\n')
     n = sum(len(symptoms[d]) for d in diseases)
     out.write(header(f'symptoms, part {i}', f'{len(diseases)} diseases and their {n} immune symptoms: '
                      '`disease has phenotype term`, one evidence item per paper. An OMIM disease\'s are HPO\'s; an '
                      'Orphanet disorder\'s (task G2.9d) are Orphanet\'s own (Orphadata product 4), for rows HPO gives none; '
-                     'for a row with neither, an OMIM disease\'s are those its GeneReviews chapter states (task G2.9j).'))
+                     'for a row with neither, an OMIM disease\'s are those its GeneReviews chapter states (task G2.9j), '
+                     'and for a row with none of these, one a paper states, quote checked by two models (task G2.9f).'))
     out.write('\nnamespace BioLean.Immune.IEI\nopen BioLean\n\n')
     for d in diseases:
-        ev = lambda t, p, code: (f'GR {p} {gr[d][t][p][0]} {lean_str(gr[d][t][p][1])} {lean_str(gr[d][t][p][2])}' if code == 'GR'
-                                 else f'{code} {p} {years_[p]}')
+        ev = lambda t, p, code: cited[d][t][p] if code in CITED else f'{code} {p} {years_[p]}'
         lines = [f'hasPhenotype {lean_name(d)} {lean_name(t)} ['
                  + ', '.join(ev(t, p, code) for p, code in sorted(symptoms[d][t])) + ']'
                  for t in sorted(symptoms[d])]
@@ -837,13 +854,14 @@ Function note (`GO.uniprot_...`, task G2.13); a protein with none of these, the 
 (`GO.reactome_...`, task G2.13b); a product with none, GO processes a checked paper quote states (`GO.paper_...`, task G2.13d).
 Symptoms are the HPO statements of the matched OMIM
 disease; a row with none takes Orphanet's own annotations of its Orphanet disorders (task G2.9d), and a row with
-neither the HPO terms its OMIM disease's GeneReviews chapter states (task G2.9j).
+neither the HPO terms its OMIM disease's GeneReviews chapter states (task G2.9j); a row with none of these, one
+term a paper states, its quote checked by two models (task G2.9f).
 Cell counts link entries from the IUIS workbook to the existing CL types (task G2.9e).
 
 G2 inborn-errors share: {counts["stated"]} of {counts["rows"]} rows have a broken step and an immune symptom, each with a paper.
 Beside it: {counts["steps"]} rows with a step ({counts["steps immune"]} from immune GO processes, {counts["steps other"]} from the gene's other
 GO processes, {counts["steps uniprot"]} from UniProt, {counts["steps reactome"]} from Reactome, {counts["steps paper"]} from papers), {counts["symptoms"]} with a symptom ({counts["symptoms hpo"]} from HPO, {counts["symptoms orphanet"]} from Orphanet,
-{counts["symptoms genereviews"]} from GeneReviews).'''))
+{counts["symptoms genereviews"]} from GeneReviews, {counts["symptoms papers"]} from checked papers).'''))
     out.write('\nnamespace BioLean.Immune.IEI\nopen BioLean\n\n')
     for name, r in rows:
         cause_ev = f'iuis "{r["match"]}"'
@@ -1030,6 +1048,20 @@ def genereviews():
     return {d: dict(v) for d, v in out.items()}
 
 
+def symptom_papers():
+    """The accepted G2.9f quotes: {OMIM disease: {HPO term: {pmid: (code, year, quote)}}}, code EP for a study of
+    patients (the checker's study type `human`), else EPR. One quote per paper: the first in the file."""
+    if not SYMPTOM_PAPERS.exists(): return {}
+    out = collections.defaultdict(lambda: collections.defaultdict(dict))
+    for r in tsv(SYMPTOM_PAPERS):
+        if r['verdict'] == 'accepted':
+            out[r['omim']][r['hpo_id']].setdefault(int(r['pmid']), ('EP' if r['study_type'] == 'human' else 'EPR', int(r['year']), r['quote']))
+    return {d: dict(v) for d, v in out.items()}
+
+
+CITED = ('GR', 'EP', 'EPR')  # symptom evidence that carries its own year and quote
+
+
 def read_picks():
     """The model's picks (G2.9c), where the rule 5 reference sample differs, the reference's."""
     read = lambda path: {p['id']: [c for c in p['pick'].split('|') if c] for p in tsv(path)} if path.exists() else {}
@@ -1056,7 +1088,7 @@ def main():
                    for p in orpha['pheno'].get(o, ((), ()))[1]}
     known = import_go.years(orpha_pmids, check, YEARS, unknown_ok=True)  # a PMID PubMed does not know is left out
     ents, used, orpha_symptoms = {}, set(), {}
-    gr = genereviews()
+    gr, sp = genereviews(), symptom_papers()
     for _, r in rows:
         r['uniprot'] = ids = sorted(u for u in r['products'] if u in go_genes)
         if any(lean_name(u) not in go_counts for u in ids): sys.exit(f'{ids}: not in the GO Lean; run import_go.py')
@@ -1075,12 +1107,24 @@ def main():
         if not r['symptoms_from'] and not r.get('inheritance_conflict'):  # GeneReviews (G2.9j), last
             r['symptoms_from'] = [d for d in diseases if d in gr and not symptoms.get(d)]
             r['symptom_source'] = 'genereviews' if r['symptoms_from'] else ''
+        if not r['symptoms_from'] and not r.get('inheritance_conflict'):  # a checked paper (G2.9f), after all the rest
+            r['symptoms_from'] = [d for d in diseases if d in sp and not symptoms.get(d) and d not in gr]
+            r['symptom_source'] = 'papers' if r['symptoms_from'] else ''
         for d in diseases + r['symptoms_from']:
             ents[d] = ('disease', names[d] if d.startswith('OMIM:') else orpha['names'][d])
         used |= set(r['symptoms_from'])
     gr_used = {d: v for d, v in gr.items() if d in used}
-    # keys differ: OMIM from HPO, ORPHA from Orphanet; a GeneReviews disease has no HPO symptom with a paper
-    symptoms = {**symptoms, **orpha_symptoms, **{d: {t: {(p, 'GR') for p in ps} for t, ps in v.items()} for d, v in gr_used.items()}}
+    sp_used = {d: v for d, v in sp.items() if d in used and d not in gr}
+    # keys differ: OMIM from HPO, ORPHA from Orphanet; a GeneReviews or G2.9f disease has no HPO symptom with a paper
+    symptoms = {**symptoms, **orpha_symptoms, **{d: {t: {(p, 'GR') for p in ps} for t, ps in v.items()} for d, v in gr_used.items()},
+                **{d: {t: {(p, c[0]) for p, c in ps.items()} for t, ps in v.items()} for d, v in sp_used.items()}}
+    cited_ev = collections.defaultdict(lambda: collections.defaultdict(dict))  # Lean evidence of GR, EP and EPR items
+    for d, v in gr_used.items():
+        for t, ps in v.items():
+            for p, (year, nbk, quote) in ps.items(): cited_ev[d][t][p] = f'GR {p} {year} {lean_str(nbk)} {lean_str(quote)}'
+    for d, v in sp_used.items():
+        for t, ps in v.items():
+            for p, (code, year, quote) in ps.items(): cited_ev[d][t][p] = f'{code} {p} {year} {lean_str(quote)}'
     for d in used:
         for t in symptoms[d]: ents[t] = ('phenotype', hp_labels[t])
 
@@ -1153,7 +1197,7 @@ def main():
 
     # the Orphanet papers PubMed does not know stay pinned (year 0), so --check needs no lookup
     review_pmids = {r['review_pmid'] for _, r in rows if 'review_pmid' in r}
-    pmids = sorted({p for d in used for ev in symptoms[d].values() for p, c in ev if c != 'GR'}
+    pmids = sorted({p for d in used for ev in symptoms[d].values() for p, c in ev if c not in CITED}
                    | step_pmids | orpha_pmids | up_pmids | rx_pmids | review_pmids)
     years_ = import_go.years(pmids, check, YEARS)
     matched = {d for _, r in rows for d in r['diseases']}
@@ -1219,7 +1263,7 @@ def main():
              OUT_LEAN / 'IEIPaperSteps.lean': emit_paper_steps(ps_by, ps_products, ps_terms),
              OUT_LEAN / 'IEI.lean': emit_index(len(chunks), len(step_chunks), rows, counts, years_)}
     for i, ds in enumerate(chunks, 1):
-        files[OUT_LEAN / f'IEISymptoms{i}.lean'] = emit_symptoms(i, ds, symptoms, years_, gr_used)
+        files[OUT_LEAN / f'IEISymptoms{i}.lean'] = emit_symptoms(i, ds, symptoms, years_, cited_ev)
     for i, gs in enumerate(step_chunks, 1):
         files[OUT_LEAN / f'IEISteps{i}.lean'] = emit_steps(i, gs, other_by, symbols, years_)
     if check:
@@ -1261,9 +1305,11 @@ def main():
           f'MONDO\'s gene links ({counts["mondo dropped, same gene"]} dropped: another row of the gene has it)')
     print(f'rows with an immune symptom with a paper: {pct(counts["symptoms"], len(rows))} '
           f'(HPO {counts["symptoms hpo"]}, Orphanet {counts["symptoms orphanet"]}, '
-          f'GeneReviews {counts["symptoms genereviews"]})')
+          f'GeneReviews {counts["symptoms genereviews"]}, checked papers {counts["symptoms papers"]})')
     print(f'G2.9j: {counts["symptoms genereviews"]} rows take their symptoms from GeneReviews ({len(gr_used)} OMIM diseases, '
           f'{sum(map(len, gr_used.values()))} symptoms, {len({c[1] for x in gr_used.values() for ps in x.values() for c in ps.values()})} chapters)')
+    print(f'G2.9f: {counts["symptoms papers"]} rows take a symptom from a checked paper ({len(sp_used)} OMIM diseases, '
+          f'{len({p for v in sp_used.values() for ps in v.values() for p in ps})} papers)')
     print(f'G2 inborn-errors share (step and symptom, each with a paper): {pct(counts["stated"], len(rows))}')
     print(f'IUIS count entries: {counts["cell count entries"]} in {counts["rows with cell counts"]} rows')
     print(f'immune annotations of the {len(matched)} matched diseases left out:',

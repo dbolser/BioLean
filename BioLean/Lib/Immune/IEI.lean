@@ -18,13 +18,14 @@ Function note (`GO.uniprot_...`, task G2.13); a protein with none of these, the 
 (`GO.reactome_...`, task G2.13b); a product with none, GO processes a checked paper quote states (`GO.paper_...`, task G2.13d).
 Symptoms are the HPO statements of the matched OMIM
 disease; a row with none takes Orphanet's own annotations of its Orphanet disorders (task G2.9d), and a row with
-neither the HPO terms its OMIM disease's GeneReviews chapter states (task G2.9j).
+neither the HPO terms its OMIM disease's GeneReviews chapter states (task G2.9j); a row with none of these, one
+term a paper states, its quote checked by two models (task G2.9f).
 Cell counts link entries from the IUIS workbook to the existing CL types (task G2.9e).
 
-G2 inborn-errors share: 438 of 559 rows have a broken step and an immune symptom, each with a paper.
+G2 inborn-errors share: 466 of 559 rows have a broken step and an immune symptom, each with a paper.
 Beside it: 540 rows with a step (262 from immune GO processes, 223 from the gene's other
-GO processes, 34 from UniProt, 12 from Reactome, 9 from papers), 438 with a symptom (411 from HPO, 18 from Orphanet,
-9 from GeneReviews). -/
+GO processes, 34 from UniProt, 12 from Reactome, 9 from papers), 467 with a symptom (411 from HPO, 18 from Orphanet,
+9 from GeneReviews, 29 from checked papers). -/
 
 namespace BioLean.Immune.IEI
 open BioLean
@@ -34,7 +35,7 @@ def row001 : Row :=
   { id := "11q23del / Chromosome 11q deletion syndrome (Jacobsen syndrome) / T2.3", gene := none, diseases := [OMIM_147791],
     cause := [],
     steps := [],
-    symptoms := [],
+    symptoms := symptoms_OMIM_147791,
     cellCounts := [
       cellCount CL.CL_0000084 "T cell count" "Variably low",
       cellCount CL.CL_0000236 "B cell count" "Decreased numbers of B cells and switched memory B cells",
@@ -246,7 +247,7 @@ def row022 : Row :=
   { id := "ATAD3A / ATAD3A deficiency / T7.1", gene := some NCBIGene_55210, diseases := [OMIM_617183],
     cause := [causes NCBIGene_55210 OMIM_617183 [iuis "model"]],
     steps := GO.gene_UniProtKB_Q9NVI7.statements,
-    symptoms := [],
+    symptoms := symptoms_OMIM_617183,
     cellCounts := [] }
 
 /-- ATG4A / ATG4A / T6.4 -/
@@ -387,7 +388,7 @@ def row036 : Row :=
   { id := "C1QA / C1q deficiency due to defects in C1QA / T8", gene := some NCBIGene_712, diseases := [OMIM_613652],
     cause := [causes NCBIGene_712 OMIM_613652 [iuis "gene"]],
     steps := GO.gene_UniProtKB_P02745.statements,
-    symptoms := [],
+    symptoms := symptoms_OMIM_613652,
     cellCounts := [
       cellCount CL.CL_0000084 "T cell count" "Normal",
       cellCount CL.CL_0000236 "B cell count" "Normal",
@@ -453,7 +454,7 @@ def row042 : Row :=
   { id := "C1S / C1s deficiency / T8", gene := some NCBIGene_716, diseases := [OMIM_613783],
     cause := [causes NCBIGene_716 OMIM_613783 [iuis "name"]],
     steps := GO.gene_UniProtKB_P09871.statements,
-    symptoms := [],
+    symptoms := symptoms_OMIM_613783,
     cellCounts := [
       cellCount CL.CL_0000084 "T cell count" "Normal",
       cellCount CL.CL_0000236 "B cell count" "Normal",
@@ -464,7 +465,7 @@ def row043 : Row :=
   { id := "C2 / C2 deficiency / T8", gene := some NCBIGene_717, diseases := [OMIM_217000],
     cause := [causes NCBIGene_717 OMIM_217000 [iuis "omim"]],
     steps := GO.gene_UniProtKB_P06681.statements,
-    symptoms := [],
+    symptoms := symptoms_OMIM_217000,
     cellCounts := [
       cellCount CL.CL_0000084 "T cell count" "Normal",
       cellCount CL.CL_0000236 "B cell count" "Normal",
@@ -549,7 +550,7 @@ def row051 : Row :=
   { id := "C8A / C8a deficiency / T8", gene := some NCBIGene_731, diseases := [OMIM_613790],
     cause := [causes NCBIGene_731 OMIM_613790 [iuis "gene"]],
     steps := GO.gene_UniProtKB_P07357.statements,
-    symptoms := [],
+    symptoms := symptoms_OMIM_613790,
     cellCounts := [
       cellCount CL.CL_0000084 "T cell count" "Normal",
       cellCount CL.CL_0000236 "B cell count" "Normal",
@@ -560,7 +561,7 @@ def row052 : Row :=
   { id := "C8B / C8bdeficiency / T8", gene := some NCBIGene_732, diseases := [OMIM_613789],
     cause := [causes NCBIGene_732 OMIM_613789 [iuis "gene"]],
     steps := GO.gene_UniProtKB_P07358.statements,
-    symptoms := [],
+    symptoms := symptoms_OMIM_613789,
     cellCounts := [
       cellCount CL.CL_0000084 "T cell count" "Normal",
       cellCount CL.CL_0000236 "B cell count" "Normal",
@@ -800,7 +801,7 @@ def row076 : Row :=
   { id := "CD40 (TNFRSF5) / CD40 deficiency / T1.3", gene := some NCBIGene_958, diseases := [OMIM_606843],
     cause := [causes NCBIGene_958 OMIM_606843 [iuis "gene"]],
     steps := GO.other_UniProtKB_P25942.statements,
-    symptoms := [],
+    symptoms := symptoms_OMIM_606843,
     cellCounts := [
       cellCount CL.CL_0000084 "T cell count" "Normal",
       cellCount CL.CL_0000236 "B cell count" "sIgM+, IgD+ cells present, absent sIgG+, IgA+ and IgE+ cells",
@@ -894,7 +895,7 @@ def row085 : Row :=
   { id := "CD8A / CD8 deficiency / T1.3", gene := some NCBIGene_925, diseases := [OMIM_608957],
     cause := [causes NCBIGene_925 OMIM_608957 [iuis "gene"]],
     steps := GO.gene_UniProtKB_P01732.statements,
-    symptoms := [],
+    symptoms := symptoms_OMIM_608957,
     cellCounts := [
       cellCount CL.CL_0000084 "T cell count" "Absent CD8, nl CD4",
       cellCount CL.CL_0000236 "B cell count" "Normal"] }
@@ -1007,7 +1008,7 @@ def row096 : Row :=
   { id := "CFP / Properdin deficiency / T8", gene := some NCBIGene_5199, diseases := [OMIM_312060],
     cause := [causes NCBIGene_5199 OMIM_312060 [iuis "gene"]],
     steps := GO.gene_UniProtKB_P27918.statements,
-    symptoms := [],
+    symptoms := symptoms_OMIM_312060,
     cellCounts := [
       cellCount CL.CL_0000084 "T cell count" "Normal",
       cellCount CL.CL_0000236 "B cell count" "Normal",
@@ -1049,7 +1050,7 @@ def row100 : Row :=
   { id := "CIB1 / CIB1 deficiency / T6.2", gene := some NCBIGene_10519, diseases := [OMIM_618267],
     cause := [causes NCBIGene_10519 OMIM_618267 [iuis "omim"]],
     steps := GO.other_UniProtKB_Q99828.statements,
-    symptoms := [],
+    symptoms := symptoms_OMIM_618267,
     cellCounts := [] }
 
 /-- CIITA / MHC class II deficiency group A / T1.3 -/
@@ -1197,7 +1198,7 @@ def row115 : Row :=
   { id := "CTSC / Papillon-Lefèvre Syndrome / T5.2", gene := some NCBIGene_1075, diseases := [OMIM_245000],
     cause := [causes NCBIGene_1075 OMIM_245000 [iuis "name"]],
     steps := GO.other_UniProtKB_P53634.statements,
-    symptoms := [],
+    symptoms := symptoms_OMIM_245000,
     cellCounts := [
       cellCount CL.CL_0000775 "Neutrophil count" "Normal"] }
 
@@ -1276,7 +1277,7 @@ def row123 : Row :=
   { id := "DBR1 / DBR1 deficiency / T6.4", gene := some NCBIGene_51163, diseases := [OMIM_620510],
     cause := [causes NCBIGene_51163 OMIM_620510 [iuis "gene"]],
     steps := GO.other_UniProtKB_Q9UK59.statements,
-    symptoms := [],
+    symptoms := symptoms_OMIM_620510,
     cellCounts := [
       cellCount CL.CL_0000084 "T cell count" "Normal",
       cellCount CL.CL_0000236 "B cell count" "Normal",
@@ -1366,7 +1367,7 @@ def row132 : Row :=
   { id := "DNMT3B / Immunodeficiency with centromeric instability and facial anomalies, ICF1 / T2.2", gene := some NCBIGene_1789, diseases := [OMIM_242860],
     cause := [causes NCBIGene_1789 OMIM_242860 [iuis "name"]],
     steps := GO.other_UniProtKB_Q9UBC3.statements,
-    symptoms := [],
+    symptoms := symptoms_OMIM_242860,
     cellCounts := [
       cellCount CL.CL_0000084 "T cell count" "Decreased or normal, responses to PHA may be decreased",
       cellCount CL.CL_0000236 "B cell count" "Decreased or normal"] }
@@ -1726,7 +1727,7 @@ def row167 : Row :=
   { id := "FOXI3 / FOXI3 Haploinsufficiency / T1.3", gene := some NCBIGene_344167, diseases := [OMIM_620444],
     cause := [causes NCBIGene_344167 OMIM_620444 [iuis "gene"]],
     steps := GO.other_UniProtKB_A8MTJ6.statements,
-    symptoms := [],
+    symptoms := symptoms_OMIM_620444,
     cellCounts := [
       cellCount CL.CL_0000084 "T cell count" "CD4 and CD8 T cell lymphopenia",
       cellCount CL.CL_0000236 "B cell count" "Slightly decreased",
@@ -1748,7 +1749,7 @@ def row169 : Row :=
   { id := "FOXN1 / Winged helix FOXN1 deficiency (Nude SCID) / T2.3", gene := some NCBIGene_8456, diseases := [OMIM_601705],
     cause := [causes NCBIGene_8456 OMIM_601705 [iuis "orphanet"]],
     steps := GO.other_UniProtKB_O15353.statements,
-    symptoms := [],
+    symptoms := symptoms_OMIM_601705,
     cellCounts := [
       cellCount CL.CL_0000084 "T cell count" "Very low",
       cellCount CL.CL_0000236 "B cell count" "Normal",
@@ -2020,7 +2021,7 @@ def row196 : Row :=
   { id := "IFNGR2 / IFN-g receptor 2 deficiency / T6.1", gene := some NCBIGene_3460, diseases := [OMIM_614889],
     cause := [causes NCBIGene_3460 OMIM_614889 [iuis "gene"]],
     steps := GO.gene_UniProtKB_P38484.statements,
-    symptoms := [],
+    symptoms := symptoms_OMIM_614889,
     cellCounts := [
       cellCount CL.CL_0000084 "T cell count" "Normal",
       cellCount CL.CL_0000236 "B cell count" "Normal",
@@ -2965,7 +2966,7 @@ def row290 : Row :=
   { id := "MSH6 / MSH6 / T3.3", gene := some NCBIGene_2956, diseases := [OMIM_619097],
     cause := [causes NCBIGene_2956 OMIM_619097 [iuis "orphanet"]],
     steps := GO.other_UniProtKB_P52701.statements,
-    symptoms := [],
+    symptoms := symptoms_OMIM_619097,
     cellCounts := [] }
 
 /-- MSN / Moesin deficiency / T1.3 -/
@@ -2973,7 +2974,7 @@ def row291 : Row :=
   { id := "MSN / Moesin deficiency / T1.3", gene := some NCBIGene_4478, diseases := [OMIM_300988],
     cause := [causes NCBIGene_4478 OMIM_300988 [iuis "omim"]],
     steps := GO.gene_UniProtKB_P26038.statements,
-    symptoms := [],
+    symptoms := symptoms_OMIM_300988,
     cellCounts := [
       cellCount CL.CL_0000084 "T cell count" "Nl number, defective migration, proliferaton",
       cellCount CL.CL_0000236 "B cell count" "Low number",
@@ -3027,7 +3028,7 @@ def row296 : Row :=
   { id := "NBAS / Acute liver failure due to NBAS deficiency / T6.8", gene := some NCBIGene_51594, diseases := [OMIM_616483],
     cause := [causes NCBIGene_51594 OMIM_616483 [iuis "name"]],
     steps := GO.other_UniProtKB_A2RRP1.statements,
-    symptoms := [],
+    symptoms := symptoms_OMIM_616483,
     cellCounts := [
       cellCount CL.CL_0000084 "T cell count" "Normal",
       cellCount CL.CL_0000236 "B cell count" "Normal",
@@ -3038,7 +3039,7 @@ def row297 : Row :=
   { id := "NBEAL2 / NBEAL2 deficiency / T4.3", gene := some NCBIGene_23218, diseases := [OMIM_139090],
     cause := [causes NCBIGene_23218 OMIM_139090 [iuis "omim"]],
     steps := GO.other_UniProtKB_Q6ZNJ1.statements,
-    symptoms := [],
+    symptoms := symptoms_OMIM_139090,
     cellCounts := [
       cellCount CL.CL_0000084 "T cell count" "Low CTLA4, normal Treg counts"] }
 
@@ -3094,7 +3095,7 @@ def row303 : Row :=
   { id := "NCSTN / NCSTN deficiency hidradenitis suppurativa / T6.8", gene := some NCBIGene_23385, diseases := [OMIM_142690],
     cause := [causes NCBIGene_23385 OMIM_142690 [iuis "gene"]],
     steps := GO.other_UniProtKB_Q92542.statements,
-    symptoms := [],
+    symptoms := symptoms_OMIM_142690,
     cellCounts := [
       cellCount CL.CL_0000084 "T cell count" "Normal",
       cellCount CL.CL_0000236 "B cell count" "Normal",
@@ -3183,7 +3184,7 @@ def row312 : Row :=
   { id := "NLRC4 / NLRC4 (GOF)-MAS (macrophage activating syndrome) or familial cold autoinflammatory syndrome 4 / T7.2", gene := some NCBIGene_58484, diseases := [OMIM_616115],
     cause := [causes NCBIGene_58484 OMIM_616115 [iuis "omim"]],
     steps := GO.other_UniProtKB_Q9NPP4.statements,
-    symptoms := [],
+    symptoms := symptoms_OMIM_616115,
     cellCounts := [
       cellCount CL.CL_0000084 "T cell count" "Normal",
       cellCount CL.CL_0000236 "B cell count" "Normal",
@@ -3194,7 +3195,7 @@ def row313 : Row :=
   { id := "NLRP1 / NLRP1 GOF / T7.2", gene := some NCBIGene_22861, diseases := [OMIM_615225],
     cause := [causes NCBIGene_22861 OMIM_615225 [iuis "omim"]],
     steps := GO.gene_UniProtKB_Q9C000.statements,
-    symptoms := [],
+    symptoms := symptoms_OMIM_615225,
     cellCounts := [
       cellCount CL.CL_0000084 "T cell count" "Normal",
       cellCount CL.CL_0000236 "B cell count" "Normal",
@@ -3534,7 +3535,7 @@ def row348 : Row :=
   { id := "PMS2 / PMS2 Deficiency / T2.2", gene := some NCBIGene_5395, diseases := [OMIM_619101],
     cause := [causes NCBIGene_5395 OMIM_619101 [iuis "orphanet"]],
     steps := GO.other_UniProtKB_P54278.statements,
-    symptoms := [],
+    symptoms := symptoms_OMIM_619101,
     cellCounts := [
       cellCount CL.CL_0000084 "T cell count" "Normal",
       cellCount CL.CL_0000236 "B cell count" "Low B cells, switched and non-switched"] }
@@ -4207,7 +4208,7 @@ def row416 : Row :=
   { id := "RPSA / Isolated congenital asplenia (ICA) due to RPSA deficiency / T6.8", gene := some NCBIGene_3921, diseases := [OMIM_271400],
     cause := [causes NCBIGene_3921 OMIM_271400 [iuis "omim"]],
     steps := GO.gene_UniProtKB_P08865.statements,
-    symptoms := [],
+    symptoms := symptoms_OMIM_271400,
     cellCounts := [
       cellCount CL.CL_0000084 "T cell count" "Normal",
       cellCount CL.CL_0000236 "B cell count" "Normal",
@@ -4595,7 +4596,7 @@ def row456 : Row :=
   { id := "STAT1 / STAT1 deficiency (AR LOF) / T6.3", gene := some NCBIGene_6772, diseases := [OMIM_613796],
     cause := [causes NCBIGene_6772 OMIM_613796 [iuis "immune"]],
     steps := GO.gene_UniProtKB_P42224.statements,
-    symptoms := [],
+    symptoms := symptoms_OMIM_613796,
     cellCounts := [] }
 
 /-- STAT2 / STAT2 GOF / T7.1 -/
@@ -4652,7 +4653,7 @@ def row462 : Row :=
   { id := "STAT5B / STAT5b deficiency / T2.9", gene := some NCBIGene_6777, diseases := [OMIM_245590],
     cause := [causes NCBIGene_6777 OMIM_245590 [iuis "omim"]],
     steps := GO.gene_UniProtKB_P51692.statements,
-    symptoms := [],
+    symptoms := symptoms_OMIM_245590,
     cellCounts := [
       cellCount CL.CL_0000084 "T cell count" "Modestly decreased",
       cellCount CL.CL_0000084 "T cell count" "Normal",
@@ -4749,7 +4750,7 @@ def row472 : Row :=
   { id := "TAP1 / MHC class I deficiency / T1.3", gene := some NCBIGene_6890, diseases := [OMIM_604571],
     cause := [causes NCBIGene_6890 OMIM_604571 [iuis "gene"]],
     steps := GO.gene_UniProtKB_Q03518.statements,
-    symptoms := [],
+    symptoms := symptoms_OMIM_604571,
     cellCounts := [
       cellCount CL.CL_0000084 "T cell count" "Low CD8, Nl CD4, absent MHC I on lymphocytes",
       cellCount CL.CL_0000236 "B cell count" "Normal"] }
@@ -6176,8 +6177,8 @@ def rows : List Row := [
 /-! The counts the script printed, checked by the kernel. -/
 theorem rows_length : rows.length = 559 := by decide +kernel
 theorem with_steps : (rows.filter (hasPaper ·.steps)).length = 540 := by decide +kernel
-theorem with_symptoms : (rows.filter (hasPaper ·.symptoms)).length = 438 := by decide +kernel
-theorem with_paper : (rows.filter Row.withPaper).length = 438 := by decide +kernel
+theorem with_symptoms : (rows.filter (hasPaper ·.symptoms)).length = 467 := by decide +kernel
+theorem with_paper : (rows.filter Row.withPaper).length = 466 := by decide +kernel
 theorem with_cell_counts : (rows.filter (! ·.cellCounts.isEmpty)).length = 461 := by decide +kernel
 theorem cell_count_entries : (rows.flatMap Row.cellCounts).length = 1110 := by decide +kernel
 

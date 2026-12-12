@@ -2,6 +2,29 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-12 (G2.9f: papers for the inborn errors whose OMIM disease had no cited symptom)
+
+- **Inborn-errors share 438 to 466 of 559 (78.4 to 83.4 percent).** 29 of 44 rows gain one immune symptom with a
+  paper whose quote Haiku and then Opus marked sound; 28 had a step (11q23 deletion has none). Rows with a symptom: 438
+  to 467. G2.13e's two inheritance conflicts were left out. (429 to 457 before rebasing on G2.13d's steps.)
+- **Rule 4 paid for a third.** Seed papers first: the PMIDs HPO cites for any annotation of the disease and those its
+  UniProt disease note cites (119; 112 in Europe PMC). 13 links found a sound quote in a seed and 3 needed no search;
+  20 of the 85 accepted (link, paper) pairs are seeds (11 links); 84 distinct papers. The rest came from Europe PMC (1,060 papers read in all).
+- **Opus kept 93 of Haiku's 113 sound quotes.** Rejected: C8 deficiency without the subunit (C8A, C8B), Fanconi
+  anaemia or epidermodysplasia verruciformis in general for one subtype (BRCA1, CIB1), FCAS without NLRC4, raised
+  interferon-alpha or GM-CSF without saying it is in the blood (ATAD3A, CSF2RA), "highly susceptible" as a risk.
+- **15 rows found nothing:** C9, CCR2, CD59, FANCL, FANCM, LSM11, the NLRP1 vitiligo row, PSMB4, RAD51C, RNASEH2B, THBD,
+  XRCC2 (no sound quote), BRCA1, CSF2RA, RANBP2 (Opus rejected all). Several picks were weak from the start (the
+  pickers said so): THBD's OMIM disease is a thrombophilia with no immune feature, FANCM's is ovarian failure, and the
+  Fanconi subtypes have few reported patients.
+- **Two doubts for G2.7.** DBR1's quote describes a patient from the DBR1 brainstem encephalitis series (Zhang 2018),
+  while the row's OMIM disease is the xerosis and growth failure syndrome (Shamseldin 2023). 31 of 85 papers are
+  author statements (reviews, or cell and animal papers stating the patients' feature as background), not studies of
+  patients: evidence `EPR` (ECO:0000304), against `EP` (ECO:0000180) for the 54 that are.
+- **Europe PMC answered 503 for minutes at a time**: the old 1-2-4 s retries crashed the first seed download, and
+  G3.13b's retry (merged meanwhile, about 31 s) is also shorter than the outages seen. `urllib_fetch` now waits up to
+  about four minutes on 429, 502, 503 and 504 (Retry-After honoured); a 500, which Europe PMC gives for some full texts
+  every time, gets 3 tries. Six rounds of Haiku answers for the search, one of Opus for the recheck.
 ## 2026-12-12 (G1.9m: the principles of PCR as claims)
 
 - **3.8.4.1-4 (principles of PCR) is whole for both judges on its own claims.** 37 claims state the three steps of a
@@ -11,6 +34,7 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
 - **G1 194 of 301 (64.5 percent; was 197).** The loss is selector noise: the new claims reshuffled the retriever, 46
   rows changed their chosen claims, and Haiku moved 3.1.4.1-7, 3.1.4.1-9 and 3.6.4.2-2 from whole to in part (none had
   a PCR claim as a candidate). G1.12d (a steadier selector) is now worth more than further single-row claims.
+
 
 ## 2026-12-12 (G1.11e: the Kimball claims are selectable)
 

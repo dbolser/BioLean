@@ -138,11 +138,11 @@ def test_g29d_symptom_sources():
         assert s['symptom_source'] == ('' if s['symptom_papers'] == '0' else s['symptom_source']), s['id']
         if s['symptom_source'] == 'orphanet':
             assert re.fullmatch(r'symptoms_ORPHA_\d+( \+\+ symptoms_ORPHA_\d+)*', symptoms), s['id']
-        elif s['symptom_source'] in ('hpo', 'genereviews'):  # GeneReviews (G2.9j): test_genereviews.py
+        elif s['symptom_source'] in ('hpo', 'genereviews', 'papers'):  # G2.9j, G2.9f: test_genereviews.py, test_symptom_papers.py
             assert re.fullmatch(r'symptoms_OMIM_\d+( \+\+ symptoms_OMIM_\d+)*', symptoms), s['id']
         else: assert symptoms == '[]', s['id']
     sources = {s['symptom_source'] for s in stated}
-    assert sources == {'', 'hpo', 'orphanet', 'genereviews'}
+    assert sources == {'', 'hpo', 'orphanet', 'genereviews', 'papers'}
     for p in LEAN.glob('IEISymptoms*.lean'):  # ORPHA evidence on Orphanet disorders only, HPO's on OMIM diseases only
         for subject, items in re.findall(r'^  hasPhenotype (\S+) \S+ \[(.*)\]', p.read_text(), re.M):
             codes = set(re.findall(r'\b(PCS|TAS|ORPHA) \d+', items))

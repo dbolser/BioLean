@@ -232,6 +232,17 @@ regenerates offline. Sources, all pinned by sha256 in the script:
   anemia, dyskeratosis congenita and telomere biology disorders, PTEN hamartoma tumour syndrome, C3 glomerulopathy,
   Shwachman-Diamond syndrome), which the chapters make for every genetic type they cover. Pinned in
   `iei_genereviews.tsv` (one row per disease and term: verdict, scope, quote, both checkers' reasons).
+- **Symptom, third fallback (task G2.9f):** a row with none of these takes one immune HPO term of its OMIM disease from a
+  paper. 44 rows (G2.9f's 46 less G2.13e's two inheritance conflicts). `scripts/immunology/symptom_papers.py` lists each
+  row's candidate terms (as G2.9j) and its seed papers: the PMIDs HPO cites for any annotation of the disease and those
+  its UniProt disease note cites (ECO:0000269), 119 in all. Opus subagents picked one term per row from the candidates
+  and seed abstracts, or from the immune terms when none fitted (`iei_symptom_picks.tsv`, with the reason). Each pair
+  is a link for the G3.5 search (`scripts/evidence/link_evidence.py`, `iei_symptom_links.json`): seeds first, Europe
+  PMC when they give fewer than 2 sound papers; Haiku writes queries, proposes quotes and marks them; Opus rechecks
+  every quote Haiku marks sound (`check --checker-model opus`); all through subagents (C13b's pending route). Marks in
+  `symptom_papers/haiku` and `symptom_papers/opus`; the rechecked quotes pinned in `iei_symptom_papers.tsv`. Evidence
+  `EP` (a study of patients, ECO:0000180) or `EPR` (an author statement, ECO:0000304: a review, or a cell or animal
+  paper stating the patients' feature as background), one per paper, the year Europe PMC gives, the quote in the note.
 - **Step:** reused, not redefined: the row's `steps` are `BioLean.Immune.GO.gene_UniProtKB_...statements`, the gene's
   experimental GO immune annotations from task G2.3 (262 rows). A gene with none takes its other experimental GO
   process annotations (task G2.9b, 223 rows, 2 of them RNA genes since G2.13b): the same GAF and filter without the
@@ -277,11 +288,12 @@ regenerates offline. Sources, all pinned by sha256 in the script:
   link only. IL1R1 CRMO3 and recessive STING1 SAVI gain links. The ambiguous ZAP70 hypomorphic GOF row gains
   OMIM:617006 and five HPO phenotypes from the case report (PMID 26783323).
 
-**Inborn-errors share: 438 of 559 (78.4 percent)** have a step and an immune symptom, each with a paper (checked by
+**Inborn-errors share: 466 of 559 (83.4 percent)** have a step and an immune symptom, each with a paper (checked by
 the kernel, `IEI.with_paper`). Beside it: 540 rows with a step (19 without: 2 whose gene has none of the step
 sources above and no symptom, GIMAP6 and MAP1LC3B2, 2 unresolved symbols, 15 with no single gene);
-438 with a symptom (411 from HPO, 18 from Orphanet, 9 from GeneReviews), 121 without. The symptom layer still caps
-the share. Before G2.13d: 429 (G2.9j), 420 (G2.13c), 419 (G2.13b), 409 (G2.13), 381 (G2.9g), 379 (G2.9d), 344 (G2.9c), 314 (G2.9b), 176 (G2.9).
+467 with a symptom (411 from HPO, 18 from Orphanet, 9 from GeneReviews, 29 from checked papers), 92 without. The symptom
+layer still caps the share. Before G2.9f: 438 (G2.13d), 429 (G2.9j), 420 (G2.13c), 419 (G2.13b), 409 (G2.13), 381 (G2.9g),
+379 (G2.9d), 344 (G2.9c), 314 (G2.9b), 176 (G2.9).
 
 ## A sixth list: signals between cells
 
