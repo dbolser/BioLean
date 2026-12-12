@@ -41,21 +41,25 @@ def test_steps_reuse_the_go_statements():
     go, other = set(defs('GOAnnotations[0-9]*.lean')), set(defs('IEISteps[0-9]*.lean'))
     up = {d for d in defs('IEIUniProt.lean') if d.startswith('uniprot_')}
     rx = {d for d in defs('IEIReactome.lean') if d.startswith('reactome_')}
+    ps = {d for d in defs('IEIPaperSteps.lean') if d.startswith('paper_')}
     for r in rows():  # steps are one kind of GO gene products' statements and nothing else
-        assert re.fullmatch(r'\[\]|GO\.(gene|other|uniprot|reactome)_\S+\.statements( \+\+ GO\.\1_\S+\.statements)*',
+        assert re.fullmatch(r'\[\]|GO\.(gene|other|uniprot|reactome|paper)_\S+\.statements( \+\+ GO\.\1_\S+\.statements)*',
                             r[5]), r[5]
-    used = {g for r in rows() for g in re.findall(r'GO\.((?:gene|other|uniprot|reactome)_\S+)\.statements', r[5])}
-    assert used & go and used & other and used & up and used & rx and used <= go | other | up | rx
+    used = {g for r in rows() for g in re.findall(r'GO\.((?:gene|other|uniprot|reactome|paper)_\S+)\.statements', r[5])}
+    assert used & go and used & other and used & up and used & rx and used <= go | other | up | rx | ps
     # an other step only for a gene with no immune statement; a UniProt step (G2.13) only for a gene with neither
     strip = lambda s, pre: {g.removeprefix(pre) for g in s}
     assert not strip(other, 'other_') & strip(go, 'gene_')
     assert not strip(up, 'uniprot_') & (strip(go, 'gene_') | strip(other, 'other_'))
     # a Reactome step (G2.13b) only for a protein with none of the three
     assert not strip(rx, 'reactome_') & (strip(go, 'gene_') | strip(other, 'other_') | strip(up, 'uniprot_'))
+    # a paper step (G2.13d) only for a product with none of the four
+    assert not strip(ps, 'paper_') & (strip(go, 'gene_') | strip(other, 'other_') | strip(up, 'uniprot_')
+                                     | strip(rx, 'reactome_'))
     # nothing of GO's or CL's is redefined here, and the step terms add to the GO namespace, never repeat it
     assert not re.search(r'^def (GO|CL|UniProtKB)_', (LEAN / 'IEIEntities.lean').read_text(), re.M)
     shared = (defs('GOEntities.lean') + defs('GOHelpers.lean') + defs('IEIStepTerms.lean') + defs('IEIUniProt.lean')
-              + defs('IEIReactome.lean'))
+              + defs('IEIReactome.lean') + defs('IEIPaperSteps.lean'))
     assert len(shared) == len(set(shared))
 
 
@@ -66,7 +70,8 @@ def test_summary_tsv_matches_the_lean():
         assert (steps != '[]') == (int(s['step_papers']) > 0), s['id']
         assert s['step_source'] == ('immune' if 'GO.gene_' in steps else 'other' if 'GO.other_' in steps
                                     else 'uniprot' if 'GO.uniprot_' in steps
-                                    else 'reactome' if 'GO.reactome_' in steps else ''), s['id']
+                                    else 'reactome' if 'GO.reactome_' in steps
+                                    else 'paper' if 'GO.paper_' in steps else ''), s['id']
         assert (symptoms != '[]') == (int(s['symptom_papers']) > 0), s['id']
         assert (diseases.split(', ') if diseases else []) == [d.replace(':', '_') for d in s['diseases'].split('|') if d]
         assert (s['stated'] == 'yes') == (steps != '[]' and symptoms != '[]')
@@ -173,6 +178,24 @@ def test_reactome_steps_cite_reactome_papers_with_pinned_years():
     for items in lines:
         pairs = re.findall(r'RX (\d+) (\d{4})', items)
         assert pairs and all(years[p] == y for p, y in pairs), items
+
+
+def test_paper_steps_are_opus_confirmed_quotes():
+    """G2.13d: each paper step's evidence is a pinned quote that Haiku marked sound and Opus confirmed: experimental
+    evidence (ECO:0000006), or for a review the author's traceable statement (ECO:0000304)."""
+    text = (LEAN / 'IEIPaperSteps.lean').read_text()
+    makers = dict((h, (k, e)) for h, k, e in re.findall(
+        r'def (PSR?) \(pmid year : Nat\) \(study quote : String\) : Evidence :=\n  \{ pmid, year, '
+        r'kind := \.(\w+), eco := some "(ECO:\d{7})"', text))
+    assert {h: e for h, (_, e) in makers.items()} == {'PS': 'ECO:0000006', 'PSR': 'ECO:0000304'}
+    assert all(lookup(e).kind == k for k, e in makers.values())
+    pinned = {(r['product'], r['go'], r['pmid']) for r in tsv('iei_paper_steps.tsv')}
+    assert pinned and all(r['haiku_sound'] == r['opus_sound'] == 'yes' for r in tsv('iei_paper_steps.tsv'))
+    stated = set()
+    for gene, body in re.findall(r'^def paper_(\S+) : Gene := ⟨"[^"]+", \[\n  (.*?)\]⟩$', text, re.M | re.S):
+        for go, items in re.findall(r'involvedIn[PR] \S+ (GO_\d{7}) \[(.*)\]', body):
+            stated |= {(gene, go, p) for p in re.findall(r'PSR? (\d+) \d{4}', items)}
+    assert stated == {(u.replace(':', '_'), g.replace(':', '_'), p) for u, g, p in pinned}
 
 
 def test_generated_files_are_current():

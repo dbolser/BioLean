@@ -1,6 +1,6 @@
 import BioLean.Lib.Immune.CellEntities
 import BioLean.Lib.Immune.GOAnnotations
-import BioLean.Lib.Immune.IEIReactome
+import BioLean.Lib.Immune.IEIPaperSteps
 import BioLean.Lib.Immune.IEISteps1
 import BioLean.Lib.Immune.IEISteps2
 import BioLean.Lib.Immune.IEISymptoms1
@@ -15,14 +15,15 @@ The 559 inborn errors of the G2 list, one `Row` each, in the order of `data/immu
 Steps reuse the GO immune statements of task G2.3 by name (`GO.gene_...`); a gene with none takes its other
 experimental GO process statements (`GO.other_...`, task G2.9b); a gene with neither, the cited text of its UniProt
 Function note (`GO.uniprot_...`, task G2.13); a protein with none of these, the reactions Reactome curates it in
-(`GO.reactome_...`, task G2.13b). Symptoms are the HPO statements of the matched OMIM
+(`GO.reactome_...`, task G2.13b); a product with none, GO processes a checked paper quote states (`GO.paper_...`, task G2.13d).
+Symptoms are the HPO statements of the matched OMIM
 disease; a row with none takes Orphanet's own annotations of its Orphanet disorders (task G2.9d), and a row with
 neither the HPO terms its OMIM disease's GeneReviews chapter states (task G2.9j).
 Cell counts link entries from the IUIS workbook to the existing CL types (task G2.9e).
 
-G2 inborn-errors share: 429 of 559 rows have a broken step and an immune symptom, each with a paper.
-Beside it: 531 rows with a step (262 from immune GO processes, 223 from the gene's other
-GO processes, 34 from UniProt, 12 from Reactome), 438 with a symptom (411 from HPO, 18 from Orphanet,
+G2 inborn-errors share: 438 of 559 rows have a broken step and an immune symptom, each with a paper.
+Beside it: 540 rows with a step (262 from immune GO processes, 223 from the gene's other
+GO processes, 34 from UniProt, 12 from Reactome, 9 from papers), 438 with a symptom (411 from HPO, 18 from Orphanet,
 9 from GeneReviews). -/
 
 namespace BioLean.Immune.IEI
@@ -1642,7 +1643,7 @@ def row158 : Row :=
 def row159 : Row :=
   { id := "FAT4 / Hennekam-lymphangiectasia-lymphedema syndrome due to FAT4 deficiency / T2.9", gene := some NCBIGene_79633, diseases := [OMIM_616006],
     cause := [causes NCBIGene_79633 OMIM_616006 [iuis "name"]],
-    steps := [],
+    steps := GO.paper_UniProtKB_Q6V0I7.statements,
     symptoms := symptoms_OMIM_616006,
     cellCounts := [
       cellCount CL.CL_0000084 "T cell count" "Low/variable",
@@ -3407,7 +3408,7 @@ def row334 : Row :=
 def row335 : Row :=
   { id := "PAX1 / PAX1 deficiency / T1.1", gene := some NCBIGene_5075, diseases := [OMIM_615560],
     cause := [causes NCBIGene_5075 OMIM_615560 [iuis "gene"]],
-    steps := [],
+    steps := GO.paper_UniProtKB_P15863.statements,
     symptoms := symptoms_OMIM_615560,
     cellCounts := [
       cellCount CL.CL_0000084 "T cell count" "Very low",
@@ -4179,7 +4180,7 @@ def row412 : Row :=
 def row413 : Row :=
   { id := "RNU4ATAC / MOPD1 deficiency (Roifman syndrome) / T2.4", gene := some NCBIGene_100151683, diseases := [OMIM_616651],
     cause := [causes NCBIGene_100151683 OMIM_616651 [iuis "name"]],
-    steps := [],
+    steps := GO.paper_RNAcentral_URS000075ADBA_9606.statements,
     symptoms := symptoms_OMIM_616651,
     cellCounts := [
       cellCount CL.CL_0000084 "T cell count" "Normal",
@@ -4189,7 +4190,7 @@ def row413 : Row :=
 def row414 : Row :=
   { id := "RNU7-1 / RNU7-1 deficiency / T7.1", gene := some NCBIGene_100147744, diseases := [OMIM_619487],
     cause := [causes NCBIGene_100147744 OMIM_619487 [iuis "omim"]],
-    steps := [],
+    steps := GO.paper_RNAcentral_URS0000659914_9606.statements,
     symptoms := symptoms_OMIM_619487,
     cellCounts := [] }
 
@@ -4244,7 +4245,7 @@ def row419 : Row :=
 def row420 : Row :=
   { id := "SAMD9L / Ataxia Pancytopenia Syndrome / T9", gene := some NCBIGene_219285, diseases := [OMIM_159550],
     cause := [causes NCBIGene_219285 OMIM_159550 [iuis "name"]],
-    steps := [],
+    steps := GO.paper_UniProtKB_Q8IVG5.statements,
     symptoms := symptoms_OMIM_159550,
     cellCounts := [
       cellCount CL.CL_0000084 "T cell count" "nl",
@@ -4265,7 +4266,7 @@ def row421 : Row :=
 def row422 : Row :=
   { id := "SASH3 / SASH3 deficiency / T1.3", gene := some NCBIGene_54440, diseases := [OMIM_301082],
     cause := [causes NCBIGene_54440 OMIM_301082 [iuis "gene"]],
-    steps := [],
+    steps := GO.paper_UniProtKB_O75995.statements,
     symptoms := symptoms_OMIM_301082,
     cellCounts := [
       cellCount CL.CL_0000084 "T cell count" "CD4+ T cell, NK cell lymphopenia low naïve CD4 and CD8 T cells",
@@ -4468,7 +4469,7 @@ def row442 : Row :=
 def row443 : Row :=
   { id := "SNORA31 / SNORA31 deficiency / T6.4", gene := some NCBIGene_677814, diseases := [OMIM_619396],
     cause := [causes NCBIGene_677814 OMIM_619396 [iuis "susceptibility"]],
-    steps := [],
+    steps := GO.paper_RNAcentral_URS000019135F_9606.statements,
     symptoms := symptoms_OMIM_619396,
     cellCounts := [
       cellCount CL.CL_0000236 "B cell count" "Normal",
@@ -4496,7 +4497,7 @@ def row445 : Row :=
 def row446 : Row :=
   { id := "SP110 / Hepatic veno-occlusive disease with immunodeficiency (VODI) / T2.9", gene := some NCBIGene_3431, diseases := [OMIM_235550],
     cause := [causes NCBIGene_3431 OMIM_235550 [iuis "gene"]],
-    steps := [],
+    steps := GO.paper_UniProtKB_Q9HB58.statements,
     symptoms := symptoms_ORPHA_79124,
     cellCounts := [
       cellCount CL.CL_0000084 "T cell count" "Normal (decreased memory T cells)",
@@ -5583,7 +5584,7 @@ def row556 : Row :=
 def row557 : Row :=
   { id := "ZBTB24 / Immunodeficiency with centromeric instability and facial anomalies, ICF2 / T2.2", gene := some NCBIGene_9841, diseases := [OMIM_614069],
     cause := [causes NCBIGene_9841 OMIM_614069 [iuis "gene"]],
-    steps := [],
+    steps := GO.paper_UniProtKB_O43167.statements,
     symptoms := symptoms_OMIM_614069,
     cellCounts := [
       cellCount CL.CL_0000084 "T cell count" "Decreased or normal",
@@ -6174,9 +6175,9 @@ def rows : List Row := [
 
 /-! The counts the script printed, checked by the kernel. -/
 theorem rows_length : rows.length = 559 := by decide +kernel
-theorem with_steps : (rows.filter (hasPaper ·.steps)).length = 531 := by decide +kernel
+theorem with_steps : (rows.filter (hasPaper ·.steps)).length = 540 := by decide +kernel
 theorem with_symptoms : (rows.filter (hasPaper ·.symptoms)).length = 438 := by decide +kernel
-theorem with_paper : (rows.filter Row.withPaper).length = 429 := by decide +kernel
+theorem with_paper : (rows.filter Row.withPaper).length = 438 := by decide +kernel
 theorem with_cell_counts : (rows.filter (! ·.cellCounts.isEmpty)).length = 461 := by decide +kernel
 theorem cell_count_entries : (rows.flatMap Row.cellCounts).length = 1110 := by decide +kernel
 
