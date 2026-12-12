@@ -436,13 +436,15 @@ def uniprot_notes(function_accs, disease_accs, check):
     return have
 
 
-def apply_uniprot_matches(rows, by_gene, src):
-    """Apply reviewed IUIS correspondences to cited UniProt disease notes after the other matchers."""
+def apply_uniprot_matches(rows, by_gene, src, check):
+    """Apply reviewed IUIS correspondences to cited UniProt disease notes after the other matchers. The notes of the
+    reviewed rows' proteins are fetched first if not pinned, so deleting iei_uniprot.tsv to refetch still works."""
     reviewed = {r['id']: r for r in tsv(UNIPROT_MATCHES)}
+    accs = {u.removeprefix('UniProtKB:') for _, r in rows if r['id'] in reviewed for u in r['products'] if not is_rna(u)}
     cited = collections.defaultdict(set)
-    for note in tsv(UNIPROT):
-        if note['note'] == 'disease' and note['mim'] and note['pmids']:
-            cited['UniProtKB:' + note['accession']].add('OMIM:' + note['mim'])
+    for (a, kind), notes in uniprot_notes(set(), accs, check).items():
+        if kind == 'disease':
+            cited['UniProtKB:' + a] |= {'OMIM:' + mim for mim, _, pmids in notes if mim and pmids}
     for _, row in rows:
         if row['match'] not in ('conflict', 'ambiguous') or row['id'] not in reviewed: continue
         pick = reviewed[row['id']]
@@ -770,7 +772,7 @@ def sources(check):
     return paths
 
 
-def disease_rows(paths, picks):
+def disease_rows(paths, picks, check):
     """The IUIS rows with gene, match kind, diseases and Orphanet disorders (module docstring), and what was read to
     match them. `picks` are the model's picks for rows neither OMIM nor Orphanet matches (G2.9c, iei_model_picks.tsv)."""
     src = types.SimpleNamespace()
@@ -867,7 +869,7 @@ def disease_rows(paths, picks):
     for g, ds in mondo.items():
         for d in ds: mondo_genes[d].add(g)
     last('mondo', mondo, {d: disease_genes[d] | mondo_genes[d] for d in set(disease_genes) | set(mondo_genes)})
-    apply_uniprot_matches(rows, by_gene, src)
+    apply_uniprot_matches(rows, by_gene, src, check)
     return rows, counts, src
 
 
@@ -912,7 +914,7 @@ def main():
     ap.add_argument('--check', action='store_true')
     check = ap.parse_args().check
     paths = sources(check)
-    rows, counts, src = disease_rows(paths, read_picks())
+    rows, counts, src = disease_rows(paths, read_picks(), check)
     names, symptoms, skipped, orpha, hp_labels = src.names, src.symptoms, src.skipped, src.orpha, src.hp_labels
     go_genes = {r['id'] for r in tsv(DATA / 'genes.tsv')}  # the gene products G2.3 put in Lean
     go_counts, gene_papers = {}, {}  # per GO gene product in Lean (G2.3): statements, distinct papers

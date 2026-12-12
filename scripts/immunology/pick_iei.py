@@ -31,7 +31,7 @@ FIELDS = ['id', 'pick', 'model', 'reason', 'cost_usd']
 
 def todo():
     """The rows to pick for, each with its prompt and candidate ids, in list order."""
-    rows, _, src = ie.disease_rows(ie.sources(check=True), picks={})
+    rows, _, src = ie.disease_rows(ie.sources(check=True), picks={}, check=True)
     by_gene = collections.defaultdict(list)
     for _, r in rows: by_gene[r['symbol']].append(r)
     out = []
