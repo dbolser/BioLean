@@ -657,3 +657,99 @@ feces	anatomy	UBERON:0001988	feces
 urine	anatomy	UBERON:0001088	urine
 phospho_sugar	chemical	CHEBI:33447	phospho sugar
 aldotriose_phosphate	chemical	CHEBI:35142	aldotriose phosphate
+response_env	process	BLN:response_env	response to a change in the environment
+response_to_stimulus	process	GO:0050896	response to stimulus
+detection_of_stimulus	process	GO:0051606	detection of stimulus
+survival	phenotype	BLN:survival	chance of survival of an organism
+tropism	process	GO:0009606	tropism
+phototropism	process	GO:0009638	phototropism
+gravitropism	process	GO:0009630	gravitropism
+directional_stimulus	phenotype	BLN:directional_stimulus	stimulus from one direction
+magnoliopsida	taxon	NCBITaxon:3398	Magnoliopsida
+plant_growth_factor	chemical	BLN:plant_growth_factor	plant growth factor
+gf_synthesis	process	BLN:gf_synthesis	synthesis of a plant growth factor
+gf_transport	process	BLN:gf_transport	movement of a growth factor from a growing region to other tissues
+growing_region	anatomy	BLN:growing_region	growing region of a plant
+other_plant_tissue	anatomy	BLN:other_plant_tissue	plant tissue outside a growing region
+regulation_of_growth	process	GO:0040008	regulation of growth
+iaa	chemical	CHEBI:16411	indole-3-acetic acid
+taxis	process	GO:0042330	taxis
+kinesis	process	GO:0042465	kinesis
+simple_response	process	BLN:simple_response	simple response to a stimulus
+motile_organism	taxon	BLN:motile_organism	motile organism or cell
+directional_movement	process	BLN:directional_movement	movement towards or away from a stimulus
+rate_change	process	BLN:rate_change	change in speed of movement or rate of turning
+favourable_time	phenotype	BLN:favourable_time	time spent in favourable surroundings
+pacinian	anatomy	UBERON:0003719	Pacinian corpuscle
+sensory_neuron	cellType	CL:0000101	sensory neuron
+stretch_channel	protein	BLN:stretch_channel	stretch-mediated sodium ion channel
+mech_detection	process	GO:0050982	detection of mechanical stimulus
+pressure	phenotype	BLN:pressure	mechanical pressure on a Pacinian corpuscle
+channel_deformation	process	BLN:channel_deformation	deformation of a stretch-mediated sodium ion channel
+na_permeability	phenotype	BLN:na_permeability	permeability of a membrane to sodium ions
+generator_potential	process	BLN:generator_potential	generator potential
+na_import	process	GO:0098719	sodium ion import across plasma membrane
+depolarization	process	GO:0051899	membrane depolarization
+vgsc	function	GO:0005248	voltage-gated sodium channel activity
+action_potential	process	GO:0001508	action potential
+threshold_depol	process	BLN:threshold_depol	depolarisation of a neurone membrane to the threshold
+subthreshold	phenotype	BLN:subthreshold	depolarisation below the threshold without summation
+all_or_nothing	phenotype	BLN:all_or_nothing	all-or-nothing response
+stimulus_strength	phenotype	BLN:stimulus_strength	strength of a stimulus above the threshold
+ap_size	phenotype	BLN:ap_size	size of an action potential
+ap_frequency	phenotype	BLN:ap_frequency	frequency of action potentials
+myelin_sheath	component	GO:0043209	myelin sheath
+conduction_speed	phenotype	BLN:conduction_speed	speed of conduction of a nerve impulse
+saltatory	process	BLN:saltatory	saltatory conduction
+myelinated_axon	component	BLN:myelinated_axon	myelinated axon
+node_of_ranvier	component	GO:0033268	node of Ranvier
+internode	component	GO:0033269	internode region of axon
+axon_diameter	phenotype	BLN:axon_diameter	diameter of an axon
+antagonistic_pair	anatomy	BLN:antagonistic_pair	antagonistic pair of skeletal muscles
+skeletal_muscle	anatomy	UBERON:0014892	skeletal muscle organ
+muscle_pull	process	BLN:muscle_pull	pull of a contracting muscle on the skeleton
+muscle_push	process	BLN:muscle_push	pushing by a muscle
+skeleton	anatomy	UBERON:0004288	skeleton
+incompressible	phenotype	BLN:incompressible	incompressible
+antagonist_length	phenotype	BLN:antagonist_length	length of the relaxed opposing muscle of a pair
+homeostatic_process	process	GO:0042592	homeostatic process
+control_system	anatomy	BLN:control_system	physiological control system
+internal_env	phenotype	BLN:internal_env	one condition of the internal environment
+internal_fluctuation	phenotype	BLN:internal_fluctuation	size of changes in internal conditions
+negative_feedback	process	BLN:negative_feedback	negative feedback
+deviation	phenotype	BLN:deviation	departure of a system from its original level
+biological_regulation	process	GO:0065007	biological regulation
+fb_rise	process	BLN:fb_rise	negative feedback that corrects a rise
+fb_fall	process	BLN:fb_fall	negative feedback that corrects a fall
+rise_above	phenotype	BLN:rise_above	rise above the original level
+fall_below	phenotype	BLN:fall_below	fall below the original level
+separate_mechanisms	phenotype	BLN:separate_mechanisms	separate negative feedback mechanisms for rises and for falls
+degree_of_control	phenotype	BLN:degree_of_control	degree of control over a level
+insulin	chemical	CHEBI:145810	insulin
+insulin_receptor	protein	PR:000009064	insulin receptor
+insulin_target	cellType	BLN:insulin_target	muscle or fat cell that insulin acts on
+glucose_channel	protein	BLN:glucose_channel	glucose channel protein
+glucose_import	process	GO:0098708	D-glucose import across plasma membrane
+glycogen_synthase	protein	PR:000022776	glycogen synthase
+glycogenesis	process	GO:0005978	glycogen biosynthetic process
+glucagon	protein	PR:P01275	glucagon
+glucagon_receptor	protein	PR:000007892	glucagon receptor
+glucagon_target	cellType	BLN:glucagon_target	target cell of glucagon
+glycogen_phosphorylase	protein	PR:000022778	glycogen phosphorylase
+glycogenolysis	process	GO:0005980	glycogen catabolic process
+hepatocyte	cellType	CL:0000182	hepatocyte
+gng_enzyme	protein	BLN:gng_enzyme	enzyme specific to gluconeogenesis
+gluconeogenesis	process	GO:0006094	gluconeogenesis
+gng_glycerol	process	BLN:gng_glycerol	gluconeogenesis from glycerol
+gng_aa	process	BLN:gng_aa	gluconeogenesis from amino acids
+adrenaline	chemical	CHEBI:33568	adrenaline
+adrenergic_receptor	protein	BLN:adrenergic_receptor	adrenergic receptor
+adrenaline_target	cellType	BLN:adrenaline_target	target cell of adrenaline
+osmoregulation	process	BLN:osmoregulation	osmoregulation
+blood_wp	phenotype	BLN:blood_wp	water potential of the blood
+neuron	cellType	CL:0000540	neuron
+muscle_or_group	anatomy	BLN:muscle_or_group	skeletal muscle or muscle group
+joint_movement	process	BLN:joint_movement	movement at a joint
+opposite_action	phenotype	BLN:opposite_action	opposite actions about a joint
+antagonist_relaxation	process	BLN:antagonist_relaxation	relaxation of the opposing muscle of a pair
+movement_from_pull	phenotype	BLN:movement_from_pull	movement produced by a muscle's pull

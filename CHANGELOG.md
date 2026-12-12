@@ -2,6 +2,22 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-12 (G1.9e, AQA section 3.6 plain rows)
+
+- **G1 37.2 to 41.5 percent (112 to 125 of 301 AQA knowledge rows).** All 14 plain rows of section 3.6 (organisms
+  respond to changes) are said whole by Haiku and by Opus; 120 claims, all compiled at the first build. The other 28
+  of 3.6's 42 knowledge rows are headings (G1.13f).
+- **The gain of 13:** 14 plain rows and 3.5.3-1 (moved by the selector rerun), less 3.2.3-6 (a heading row) and
+  3.7.3-3, which the rerun fed different claims. Facts stated in 3.1: 62 of 73, unchanged.
+- **Bare claims are universal, a fourth time.** One Opus reviewer found 23 points: 5 false ("a generator potential is
+  a depolarisation", false for rods and cones; "every target cell of insulin gains glucose channels", false for liver
+  cells; "every skeletal muscle pulls on the skeleton", false for facial muscles; osmoregulation stated for organisms
+  with no blood), 9 misleading, 4 gaps. 20 fixed by context (in a hepatocyte, in Mammalia, in a Pacinian corpuscle) or
+  a narrower local term; 3 declined.
+- **Two ids read back wrong.** PR:000009054, reused from the textbook rounds, reads back as "preproinsulin" (the pinned
+  PR label), and UBERON:0001134 as "skeletal muscle tissue"; replaced by CHEBI:145810 (insulin) and UBERON:0014892.
+  `docs/g1-judge.md`, "Section 3.6, plain rows".
+
 ## 2026-12-12 (G1.9d, AQA section 3.5 plain rows)
 
 - **G1 37.2 to 44.2 percent (112 to 133 of 301 AQA knowledge rows).** All 21 plain rows of section 3.5 (energy

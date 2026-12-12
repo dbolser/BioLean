@@ -13,8 +13,8 @@ from scripts.coverage import facts, g1, judge, readback, select_claims
 def test_every_textbook_statement_reads_back() -> None:
     st = readback.statements()
     written = [s for s in st.values() if s.module.startswith("BioLean.Lib.ALevel.")]
-    assert len(written) == 1091  # claims written per specification row: 391 for 3.1 (G1.4), 149 for 3.2 (G1.9a), 91 for 3.3 (G1.9b), 208 for 3.4 (G1.9c),
-    # 252 for 3.5 (G1.9d)
+    assert len(written) == 1211  # claims written per specification row: 391 for 3.1 (G1.4), 149 for 3.2 (G1.9a), 91 for 3.3 (G1.9b), 208 for 3.4 (G1.9c),
+    # 252 for 3.5 (G1.9d), 120 for 3.6 (G1.9e)
     kimball = [s for s in st.values() if s.module.startswith("BioLean.Lib.TextbookClaimsKimball.")]
     assert len(kimball) == 152  # Kimball now and with_context claims (task G1.11b)
     assert len(st) - len(written) - len(kimball) == 1965  # 2,071 definitions; 106 ids restated in round 3 replace round 2's
@@ -327,6 +327,10 @@ def test_written_claims_are_emitted_compiled_and_mapped() -> None:
     rows = [r for r in spec.values() if r.board == "AQA" and r.spec_id.startswith("3.3.") and r.kind in judge.KNOWLEDGE_KINDS]
     plain = [r.spec_id for r in rows if not facts.is_heading(*r.key, r.paraphrase)]
     assert len(plain) == 5 and {r for f in claims if f["file"] == "aqa-3.3" for r in f["rows"]} == set(plain)
+    # Section 3.6 (G1.9e): the same; 14 of its 42 knowledge rows are plain.
+    rows = [r for r in spec.values() if r.board == "AQA" and r.spec_id.startswith("3.6.") and r.kind in judge.KNOWLEDGE_KINDS]
+    plain = [r.spec_id for r in rows if not facts.is_heading(*r.key, r.paraphrase)]
+    assert len(plain) == 14 and {r for f in claims if f["file"] == "aqa-3.6" for r in f["rows"]} == set(plain)
     # Section 3.4 (G1.9c): the same.
     rows = [r for r in spec.values() if r.board == "AQA" and r.spec_id.startswith("3.4.") and r.kind in judge.KNOWLEDGE_KINDS]
     plain = [r.spec_id for r in rows if not facts.is_heading(*r.key, r.paraphrase)]
@@ -342,7 +346,7 @@ def test_local_terms_name_things_not_facts() -> None:
     from scripts.alevel import emit_written
 
     ents = emit_written.read_tsv(emit_written.ENTITIES_TSV)
-    assert sum(e["curie"].startswith("BLN:") for e in ents) == 368 and len(ents) == 658
+    assert sum(e["curie"].startswith("BLN:") for e in ents) == 427 and len(ents) == 754
     for e in ents:
         assert not e["label"].endswith(".") and len(e["label"].split()) <= 12, e
         assert not re.search(r"\b(is|are|has|have|because|so that|therefore|which)\b", e["label"]), e
@@ -394,3 +398,13 @@ def test_second_judge_on_the_written_sections() -> None:
     assert len(opus35) == 23 and all(v["input_sha256"] == judge.input_sha256(rows[k]) for k, v in opus35.items())
     assert sum(v["verdict"] == "yes" for v in opus35.values()) == 21
     assert sum(haiku[k]["verdict"] == v["verdict"] for k, v in opus35.items()) == 23
+    # Section 3.6 (G1.9e): all 14 plain rows whole for both judges; of 33 judgeable rows Opus 14 whole, Haiku 16 (the
+    # heading rows 3.6.4.1-2 and 3.6.4.2-1, whole for Haiku before G1.9e); the same verdict on 30 of 33.
+    plain36 = {"3.6.1.1-1", "3.6.1.1-2", "3.6.1.1-4", "3.6.1.2-3", "3.6.2.1-3", "3.6.2.1-6", "3.6.3-1", "3.6.4.1-1",
+               "3.6.4.1-4", "3.6.4.1-5", "3.6.4.2-3", "3.6.4.2-4", "3.6.4.2-5", "3.6.4.3-1"}
+    opus36 = judge.load_verdicts(judge.JUDGE_DIR / "written-3.6-opus.tsv")
+    assert len(opus36) == 33 and all(v["input_sha256"] == judge.input_sha256(rows[k]) for k, v in opus36.items())
+    assert all(opus36[("AQA", r)]["verdict"] == haiku[("AQA", r)]["verdict"] == "yes" for r in plain36)
+    assert sum(v["verdict"] == "yes" for v in opus36.values()) == 14
+    assert sum(haiku[k]["verdict"] == "yes" for k in opus36) == 16
+    assert sum(haiku[k]["verdict"] == v["verdict"] for k, v in opus36.items()) == 30
