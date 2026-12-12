@@ -2,6 +2,24 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-12 (G2.13b: the last 25 step-less inborn errors)
+
+- **Inborn-errors share: 409 to 419 of 559 (75.0 percent).** Rows with a step: 517 to 531. Rule 4 paid off again,
+  with two imports and no reading. Of the 25 rows of named genes with no step, 19 already had an immune symptom; 14
+  gain a step and 10 of those have a symptom.
+- **RNA genes, GO's RNAcentral annotations:** TERC (3 processes, IDA and IMP, 4 papers) and RMRP (3, IDA, 1 paper)
+  have experimental process annotations. The GO release's GAF holds RMRP's but not TERC's, so UniProt-GOA's
+  `goa_human_rna` file (number 249, 2026-11-30) is pinned beside it. RNU4ATAC and SNORA31 have only automatic (IEA)
+  lines; RNU7-1 has none.
+- **Proteins, Reactome reactions:** 11 of the 19 proteins sit in human reactions Reactome curates itself (TAS) and
+  that cite a paper: 40 reactions, 108 papers, stated as `protein participates in reaction`. The 8 others (FAT4,
+  GIMAP6, MAP1LC3B2, PAX1, SAMD9L, SASH3, SP110, ZBTB24) are in none; RAG2 and SRP19 also have reactions Reactome
+  inferred from another species (IEA), not used. These steps are weak: the reaction the protein takes part in, not
+  the one the disease breaks (FANCA: Fanconi core complex assembly; VPS45: one reaction is SARS-CoV-2's).
+- 9 of the 11 rows still without a step have a symptom: FAT4, PAX1, SAMD9L, SASH3, SP110, ZBTB24, RNU4ATAC,
+  RNU7-1, SNORA31. They need papers read (no database has a cited step); 4 rows gained a step but have no symptom
+  (ALPI, FANCA, RHBDF2, SRP19), so the G2.9h set (a step but no disease) is now 45 rows.
+
 ## 2026-12-12 (G2.17b: functions from the CL definitions' own text)
 
 - **Cells share: 77 to 83 of 576 (14.4 percent); 72 without mouse evidence (was 69).** 6 of the 177 cells with a

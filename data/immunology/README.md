@@ -203,8 +203,9 @@ regenerates offline. Sources, all pinned by sha256 in the script:
   `symptom_source` marks the rows (hpo, orphanet).
 - **Step:** reused, not redefined: the row's `steps` are `BioLean.Immune.GO.gene_UniProtKB_...statements`, the gene's
   experimental GO immune annotations from task G2.3 (262 rows). A gene with none takes its other experimental GO
-  process annotations (task G2.9b, 221 rows): the same GAF and filter without the immune branch, stated the same way
-  as `GO.other_UniProtKB_...` (`IEISteps*.lean`; 215 proteins, 1,140 statements, 835 papers). Their new terms and
+  process annotations (task G2.9b, 223 rows, 2 of them RNA genes since G2.13b): the same GAF and filter without the
+  immune branch, stated the same way as `GO.other_UniProtKB_...` (`IEISteps*.lean`; 217 gene products, 1,146
+  statements, 835 papers). Their new terms and
   makers are in `IEIStepTerms.lean` in the GO namespace, so each term is one constant. A step is "a GO process this
   gene acts in", not the one step the disease breaks; for the 221 it is not an immune process (ACTB: actin
   filament organisation).
@@ -217,19 +218,30 @@ regenerates offline. Sources, all pinned by sha256 in the script:
   blocks, 73 papers); 25 do not (20 rows of 19 genes with no cited Function note, and 5 RNA genes: RMRP, RNU4ATAC,
   RNU7-1, SNORA31, TERC).
   The step is "what UniProt says the protein does", free text, not a GO term.
+- **Steps for the last 25 (task G2.13b), rule 4 first.** RNA genes: GO's RNAcentral annotations (UniProt-GOA
+  `goa_human_rna.gaf.249`, 2026-11-30, pinned) give experimental processes for TERC (telomere maintenance via
+  telomerase and 2 more; IDA, IMP) and RMRP (3, IDA), stated as `GO.other_RNAcentral_...` like a miRNA in G2.3 (a
+  chemical). The GO release's own GAF has RMRP's lines but not TERC's. RNU4ATAC and SNORA31 have only automatic (IEA)
+  lines; RNU7-1 has none. Proteins: a protein with no step of the kinds above takes the human reactions Reactome
+  release 98 lists it in (`UniProt2ReactomeReactions.txt`), Reactome's own curation (TAS) only, never a reaction
+  inferred from another species (IEA), and only those citing a paper (`ReactionPMIDS.txt`): `protein participates in
+  (RO:0000056) reaction`, one evidence item (`RX`, ECO:0000304) per paper (`IEIReactome.lean`). 11 of the 19 proteins
+  have such reactions (40 reactions, 108 papers): ALPI, FANCA, FANCF, IL21R, LPIN2, PSMB10, RAG2, RHBDF2, SRP19,
+  TNFRSF9, VPS45. The other 8 (FAT4, GIMAP6, MAP1LC3B2, PAX1, SAMD9L, SASH3, SP110, ZBTB24) are in no Reactome reaction
+  with a paper. A Reactome step is "a reaction the protein takes part in", not the one the disease breaks.
 - **UniProt disease notes (task G2.13, for G2.9h):** `iei_uniprot.tsv` also holds the "Involvement in disease" notes of
   every row's proteins (491), with their MIM id and ECO:0000269 papers. For 470 of the 479 rows with an OMIM disease,
   a note names that disease and cites a paper (`iei_stated.tsv` `uniprot_disease_papers`). Of the 37 rows with a step
   but no disease (G2.9h; 42 after G2.13), 15 genes have a disease note, 14 with a paper; several name a disease that is not the IUIS
   one (APOL1: focal segmental glomerulosclerosis; PMVK: porokeratosis).
 
-**Inborn-errors share: 409 of 559 (73.2 percent)** have a step and an immune symptom, each with a paper (checked by
-the kernel, `IEI.with_paper`). Beside it: 517 rows with a step (42 without: 25 whose gene has neither an
-experimental GO process annotation nor a cited UniProt Function note, 2 unresolved symbols, 15 with no single gene);
+**Inborn-errors share: 419 of 559 (75.0 percent)** have a step and an immune symptom, each with a paper (checked by
+the kernel, `IEI.with_paper`). Beside it: 531 rows with a step (28 without: 11 whose gene has none of the step
+sources above, 2 unresolved symbols, 15 with no single gene);
 428 with a symptom (410 from HPO, 18 from
 Orphanet; 131 without: 63 with no disease, 15 with only an Orphanet disorder that has no immune annotation with a
 paper, 53 whose OMIM disease has no immune HPO annotation citing a paper). The symptom layer still caps the share.
-Before G2.13: 381 (G2.9g); before G2.9g: 379 (G2.9d), 344 (G2.9c), 314 (G2.9b), 176 (G2.9).
+Before G2.13b: 409 (G2.13); before G2.13: 381 (G2.9g); before G2.9g: 379 (G2.9d), 344 (G2.9c), 314 (G2.9b), 176 (G2.9).
 
 ## A sixth list: signals between cells
 
