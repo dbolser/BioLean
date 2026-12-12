@@ -19,6 +19,84 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
   glucose" completes 3.6.4.2-1; the other two are rerun noise (about 2 rows a rerun). 8 rows went to "in part" through a
   Kimball claim. `docs/g1-cc-by-textbooks.md`, "G1.11b".
 
+## 2026-12-12 (G2.9g: the inborn errors with no disease)
+
+- **Inborn-errors share: 381 of 559 (68.2 percent)**, up from 379, by rule only. Of the 66 rows with no disease, 3
+  gain one (CLCN7, PSMB10 twice), all with an immune symptom; 1 (CLCN7) has a step and joins the share. The other
+  gain is RAC2's activated row, moved from an Orphanet disorder with no symptom to OMIM's Immunodeficiency 73B.
+- New rule: the IUIS subtable's own HPO term picks among a gene's diseases (HPO annotations, any evidence). It agrees
+  with 12 of the 14 Orphanet and model picks it replaces, so it now runs first. It also shows an IUIS slip: the
+  table's OMIM id for TRAF3 haploinsufficiency (614849) is the herpes simplex encephalitis disease in HPO; 621096 has
+  the autoimmunity. Not overridden: the IUIS id stands and the encephalitis row stays unmatched.
+- Rule 4: MONDO's gene links add a disease only where HPO's gene file has none (PSMB10). Most new IUIS genes (ATG4A,
+  CRACR2A, ERN1, GINS4, IRAK1) have no disease in MONDO or OMIM, and Orphanet has no release after June 2026. These
+  rows need papers read (a model or a person), not another database. 63 rows still have no disease; 37 have a step.
+
+## 2026-12-12 (G2.9d: symptoms for the inborn errors without one)
+
+- **Inborn-errors share: 379 of 559 (67.8 percent)**, up from 344. Rows with a symptom backed by a paper: 384 to 424.
+  All by rule, no model calls. Gains: 17 from Orphanet's own phenotype annotations, 9 from bone marrow failure counted
+  as an immune symptom, 9 from disease matches made by two new rules (`import_iei.py`, `data/immunology/README.md`).
+- Rule 4, Orphanet: HPO's copy of Orphanet's annotations cites only Orphanet (G2.9c), but Orphanet's own product 4
+  lists, for 2,959 of its 4,357 disorders, the papers the annotation set was curated from. The list is per disorder,
+  not per term, so each paper goes on each term (ECO:0000304, as G2.12 does for CL definitions); G2.7 should sample
+  whether the papers say the terms. Used only where HPO gives a row nothing.
+- Rule 4, filter: the immune filter was too strict for one case. IUIS Table 9 is bone marrow failure, but HPO files
+  pancytopenia, aplastic anaemia and bone marrow hypocellularity under blood, not immune. Symptoms now also count
+  under HP:0012145 (several bone marrow lineages): Fanconi anaemia and dyskeratosis congenita rows. Widening to all of
+  blood would admit anaemia and thrombosis; IUIS's own table terms would admit short stature and developmental delay.
+- Disease matching was too strict in two places. OMIM susceptibilities (mim2gene_medgen POLYGENIC) were dropped, but
+  many IUIS Table 6 rows are exactly those: herpes simplex encephalitis for TLR3, TICAM1, UNC93B1, TBK1 and SNORA31,
+  aHUS for C3 GOF and CD46. And a merged AD|AR row (IFNGR1) was called ambiguous when each inheritance has its own
+  disease.
+- Rule 4, not useful: UniProt "Involvement in disease" gives diseases, not symptoms; matching HPO labels in its
+  disease text is noisy (FOXN1 got atopic dermatitis), and for genes with several diseases it repeats G2.9c's
+  gain-of-function against loss-of-function problem (C3 GOF would get C3 deficiency). ClinVar gives conditions, not
+  symptoms. Left without a symptom: 135 rows (66 with no disease, 53 OMIM diseases whose immune annotations cite only
+  OMIM or are automatic, 16 Orphanet disorders with none).
+
+## 2026-12-12 (G3.13: Parkinson's symptoms joined to the model)
+
+- **Symptoms joined: 12 of 124 (9.7 percent), from 4. Parkinson's lowest share: 9.7 percent, from 3.2 (still
+  symptoms; steps 15.8).** Newly joined: parkinsonism, tremor, dysarthria, gait disturbance, freezing of gait, apathy,
+  Lewy bodies, cognitive impairment.
+- **Design, no core change** (`docs/g3-joins.md`, "G3.13"). One statement per symptom, "step raises symptom", from the
+  step DisMech or the field names: motor signs from basal ganglia circuit dysfunction, chained from nigral neuron loss;
+  apathy and urinary urgency from striatal dopamine loss; cognitive, olfactory and autonomic symptoms from
+  alpha-synuclein aggregation.
+- **Rule 4: HPO's papers settled nothing.** The checklist cites PubMed ids for 87 of 124 terms. The search now reads a
+  link's `seed_pmids` first and skips Europe PMC when they give 2 sound papers. 25 links had seeds (16 distinct papers);
+  none gave a sound quote. They are family and case reports that list features; they say which symptoms a subtype
+  has, not what causes them.
+- **Evidence search** (Sonnet 5.5, Haiku 5.5, prompt v2): 31 links, 169 quotes, all found word for word, 53 marked
+  sound. $7.01: $0.88 a joined symptom, $0.16 a sound quote after review.
+- **The checker is loose on narrow HPO terms.** Reviews (Opus told to reject, then Codex on the pull request) turned
+  down 8 of the 53 for naming a neighbouring symptom: "tremor" for pill-rolling tremor, "cognitive decline" for
+  dementia, a description of akinesia in a paper not on Parkinson's. That took 3 links below the bar (11 to 8 joined).
+  For narrow symptoms, a re-check of every sound quote (G3.6's Opus re-check) is worth its cost.
+- **Cautions.** 26 of 44 kept quotes are from reviews and 32 are dated 2026. Pill-rolling tremor and apathy each carry a
+  sound quote against. Tremor rests on the dimmer-switch model, where the basal ganglia only trigger tremor.
+- G3.6 (pull request 45, Haiku searcher plus an Opus re-check is good enough, $0.018 a confirmed quote) merged
+  while this ran; this batch used the earlier default (Sonnet searcher). The next batch should use G3.6's setup.
+- The `claude` CLI login expired mid-run, so nigral gliosis and depression were not searched; the CLI's own message
+  (printed on stdout) now shows in the error instead of an empty string.
+
+## 2026-12-12 (G1.9a: AQA section 3.2 plain rows; Opus as writer)
+
+- **G1 is 20.3 percent: 61 of 301 AQA knowledge rows said whole** (12.6 before). 148 claims for the 21 plain rows
+  of section 3.2 (cells) state all 21 whole (Haiku judge; Opus as second judge 20, the same verdict on 36 of 37
+  rows). 20 rows are new; 3 more came from selector noise elsewhere. The 20 heading rows wait for required facts.
+- **Rule 5: Opus is good enough as the writer** for sections 3.3 to 3.8: 21 of 21 plain rows, 1.1 new local terms a
+  row (Fable on 3.1: 35 of 41, 3.4), 11 minutes to the judged result. 3.2's plain rows are easier than 3.1's (lists of
+  parts and steps), so this flatters the comparison. Context (`inCtx`, `refine`) stood in for most would-be local terms.
+- The one row Opus marks in part (3.2.1.3-5) is history of ideas; 3.2.2-11 still lacks its "because" (C12).
+  `docs/g1-judge.md`, "Section 3.2, plain rows".
+- Review fixes: three claims stated too broadly for a universal reading are scoped (division that includes
+  mitosis is now mitotic cell division, not all eukaryotic division; only the drug in an antibody-drug conjugate is
+  bonded to the antibody; each daughter cell has a chromosome made in replication). Osmosis was GO:0006833 "water
+  transport", which includes transpiration; it is now a local term, a kind of water transport. 149 claims; G1 stays
+  61 of 301, all four rows keep their verdicts.
+
 ## 2026-12-12 (C11: Attack2 out of the default build)
 
 - **A core change now costs 22 minutes, not 63, and one `lean` peaks at 12.1 GB, not 20.8.** The nine Attack2

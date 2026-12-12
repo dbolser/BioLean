@@ -55,3 +55,8 @@ One line each: what is wrong, the fix, and where it was found.
 ## scripts/immunology/import_iei.py (Orphadata)
 
 - Orphadata's URLs (`www.orphadata.com/data/xml/en_product*.xml`) are not versioned, so the sha256 pins fail on a fresh machine once Orphanet publishes its next release (twice a year). Fix: pin a dated mirror (Orphanet's GitHub or Zenodo release, if one carries these products) or commit the small slice the importer reads. Found in the G2.9c pull request.
+
+## BioLean/Lib/TextbookClaimsR2/Entities.lean (osmosis)
+
+- Line 286 labels GO:0006833 as "osmosis", but GO:0006833 is water transport in general. PR 44 fixed the same
+  slip in the A-level claims with a local osmosis term `is_a` GO:0006833. Fix: do the same here and regenerate.

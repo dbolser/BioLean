@@ -1,0 +1,60 @@
+import BioLean.Stress.Parkinsons.SymptomStatements
+import BioLean.Stress.Parkinsons.Statements
+
+/-! Rendered by `scripts/diseases/render_joins.py` from `data/evidence/parkinsons_symptom_links.json`. Do not edit by hand.
+One derivation per checklist gene, treatment or symptom whose link has a statement (tasks G3.8, G3.13). -/
+
+namespace BioLean.Stress.Parkinsons
+open Derivation
+
+def join_circuit_parkinsonism :=
+  viaPhenotype (viaProcess (lit neuronLoss_dopamine) (lit dopamine_circuit)) (lit circuit_parkinsonism)
+def join_circuit_dystonia :=
+  viaPhenotype (viaProcess (lit neuronLoss_dopamine) (lit dopamine_circuit)) (lit circuit_dystonia)
+def join_circuit_anyTremor :=
+  viaPhenotype (viaProcess (lit neuronLoss_dopamine) (lit dopamine_circuit)) (lit circuit_anyTremor)
+def join_circuit_dysarthria :=
+  viaPhenotype (viaProcess (lit neuronLoss_dopamine) (lit dopamine_circuit)) (lit circuit_dysarthria)
+def join_circuit_gaitDisturbance :=
+  viaPhenotype (viaProcess (lit neuronLoss_dopamine) (lit dopamine_circuit)) (lit circuit_gaitDisturbance)
+def join_circuit_hypomimicFace :=
+  viaPhenotype (viaProcess (lit neuronLoss_dopamine) (lit dopamine_circuit)) (lit circuit_hypomimicFace)
+def join_circuit_shufflingGait :=
+  viaPhenotype (viaProcess (lit neuronLoss_dopamine) (lit dopamine_circuit)) (lit circuit_shufflingGait)
+def join_circuit_akinesia :=
+  viaPhenotype (viaProcess (lit neuronLoss_dopamine) (lit dopamine_circuit)) (lit circuit_akinesia)
+def join_circuit_hypokinesia :=
+  viaPhenotype (viaProcess (lit neuronLoss_dopamine) (lit dopamine_circuit)) (lit circuit_hypokinesia)
+def join_circuit_pillRollingTremor :=
+  viaPhenotype (viaProcess (lit neuronLoss_dopamine) (lit dopamine_circuit)) (lit circuit_pillRollingTremor)
+def join_circuit_monotonicSpeech :=
+  viaPhenotype (viaProcess (lit neuronLoss_dopamine) (lit dopamine_circuit)) (lit circuit_monotonicSpeech)
+def join_circuit_micrographia :=
+  viaPhenotype (viaProcess (lit neuronLoss_dopamine) (lit dopamine_circuit)) (lit circuit_micrographia)
+def join_circuit_freezingOfGait :=
+  viaPhenotype (viaProcess (lit neuronLoss_dopamine) (lit dopamine_circuit)) (lit circuit_freezingOfGait)
+-- circuit_stoopedPosture: no statement, no join.
+-- circuit_maskLikeFacies: no statement, no join.
+def join_circuit_weakVoice :=
+  viaPhenotype (viaProcess (lit neuronLoss_dopamine) (lit dopamine_circuit)) (lit circuit_weakVoice)
+-- circuit_cogwheelRigidity: no statement, no join.
+-- dopamine_dopaResponsiveParkinsonism: no statement, no join.
+def join_dopamine_apathy :=
+  viaProcess (lit neuronLoss_dopamine) (lit dopamine_apathy)
+def join_dopamine_urinaryUrgency :=
+  viaProcess (lit neuronLoss_dopamine) (lit dopamine_urinaryUrgency)
+def join_aggregation_lewyBodies : Derivation (.effect inclusionAssembly .pos (.phenotype lewyBodies)) := lit aggregation_lewyBodies
+def join_aggregation_dementia : Derivation (.effect inclusionAssembly .pos (.phenotype dementia)) := lit aggregation_dementia
+def join_aggregation_hallucinations : Derivation (.effect inclusionAssembly .pos (.phenotype hallucinations)) := lit aggregation_hallucinations
+-- aggregation_visualHallucination: no statement, no join.
+def join_aggregation_cognitiveImpairment : Derivation (.effect inclusionAssembly .pos (.phenotype cognitiveImpairment)) := lit aggregation_cognitiveImpairment
+def join_aggregation_mentalDeterioration : Derivation (.effect inclusionAssembly .pos (.phenotype mentalDeterioration)) := lit aggregation_mentalDeterioration
+def join_aggregation_hyposmia : Derivation (.effect inclusionAssembly .pos (.phenotype hyposmia)) := lit aggregation_hyposmia
+def join_aggregation_anosmia : Derivation (.effect inclusionAssembly .pos (.phenotype anosmia)) := lit aggregation_anosmia
+-- aggregation_constipation: no statement, no join.
+def join_aggregation_dysphagia : Derivation (.effect inclusionAssembly .pos (.phenotype dysphagia)) := lit aggregation_dysphagia
+-- aggregation_autonomicDysfunction: no statement, no join.
+-- inflammation_nigralGliosis: no statement, no join.
+-- inflammation_depression: no statement, no join.
+
+end BioLean.Stress.Parkinsons

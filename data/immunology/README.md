@@ -153,10 +153,38 @@ regenerates offline. Sources, all pinned by sha256 in the script:
   Opus 5.5's blind reference picks (`iei_pick_reference.tsv`, which stands where they differ: CHUK, where Haiku chose
   fetal encasement syndrome, and CLCN7). Left: `ambiguous` 7, `conflict` 9, `none` 61. 19 rows rest on an Orphanet
   disorder with no OMIM disease of the gene; 294 rows have an Orphanet id in `iei_stated.tsv` (for G2.9d).
-- **Symptom:** HPO `phenotype.hpoa` annotations of the disease under Abnormality of the immune system (HP:0002715),
-  manual evidence (PCS, TAS) with a PMID: `disease has phenotype term`, 3,173 statements on 379 diseases. Left out, of
-  the 474 matched diseases' immune annotations: automatic (IEA) 377, OMIM-only references 237. An Orphanet disorder
-  has no symptoms yet (G2.9d).
+- **Disease, third pass (task G2.9d):** `modes` 2: a merged IUIS row (AD|AR) takes one disease per inheritance when
+  each has exactly one (IFNGR1: Immunodeficiency 27A and 27B; TCF3 moves here from `orphanet`, same diseases). Last,
+  `susceptibility` 10: a row with no disease tries the gene's OMIM susceptibilities with an immune phenotype
+  (`genes_to_disease.txt` POLYGENIC, mim2gene_medgen's tag for an OMIM phenotype in braces), by the same rules:
+  herpes simplex encephalitis for TLR3, TICAM1, UNC93B1, TBK1 and SNORA31; atypical haemolytic uraemic syndrome for
+  C3 GOF and CD46; fulminant viral hepatitis for IL18BP; COPA syndrome. Left: `ambiguous` 5, `conflict` 8, `none` 53.
+- **Disease, fourth pass (task G2.9g, by rule):** `subtable` 13: of several candidates, the one HPO gives the IUIS
+  subtable's own HPO term (or a term under it). It runs before the Orphanet and model fallbacks and agrees with 12 of
+  the 14 picks it replaces; RAC2's activated row gets Immunodeficiency 73B (was an Orphanet disorder with no
+  symptom) and RFX5 gets MHC class II deficiency 3 (was Orphanet's MHC class II deficiency). A pick another row of the
+  gene shares is dropped: both IKZF2 rows (the model's picks stand) and TRAF3's herpes simplex encephalitis row,
+  whose disease (OMIM 614849, herpes simplex encephalitis in HPO) IUIS's own OMIM column gives its
+  haploinsufficiency row (HPO puts autoimmunity on OMIM 621096). `modes` among the best name matches: CLCN7's AD|AR
+  osteopetrosis. Last, `mondo` 2: MONDO v2026-12-01's gene links (`has material basis in germline mutation in`),
+  through OMIM equivalents with an immune phenotype, for genes HPO's `genes_to_disease.txt` links to nothing: PSMB10's
+  two rows. Rule 4, not useful: most new IUIS genes (ATG4A, CRACR2A, ERN1, GINS4, IRAK1) have no MONDO disease
+  either; MONDO diseases with no OMIM equivalent (TNFSF13, SH2B3, POLR3A) have no HPO annotations; Orphadata had no
+  release after 2026-06-23 on 2026-12-12. The 11 rows with no gene can match no step whatever their disease.
+  Left: `ambiguous` 4, `conflict` 8, `none` 51.
+- **Symptom:** HPO `phenotype.hpoa` annotations of the disease under Abnormality of the immune system (HP:0002715) or,
+  since G2.9d, Abnormality of multiple cell lineages in the bone marrow (HP:0012145: pancytopenia, aplastic anaemia,
+  bone marrow hypocellularity; IUIS's Table 9, bone marrow failure, which takes the white cell lineages with it; HPO
+  files it under blood alone), manual evidence (PCS, TAS) with a PMID: `disease has phenotype term`, 3,478 statements
+  on 417 diseases. Left out, of the 486 matched diseases' symptom annotations: automatic (IEA) 393, OMIM-only
+  references 253. Disease matching keeps HP:0002715 alone.
+- **Symptom, fallback (task G2.9d):** a row HPO gives no symptom with a paper takes Orphanet's own HPO annotations of
+  its Orphanet disorders (Orphadata product 4, same release; frequency "Excluded (0%)" left out): 19 rows. HPO's copy
+  of these cites Orphanet only (G2.9c), but product 4 lists, per disorder, the papers its annotation set was curated
+  from (2,959 of 4,357 disorders; book ids such as NBK1430 and PMIDs PubMed does not know are left out). The list is
+  per disorder, not per term, so every paper is attached to every term (evidence `ORPHA`, ECO:0000304), as G2.12
+  attaches a CL definition's papers; whether each paper says each term is G2.7's question. `iei_stated.tsv`
+  `symptom_source` marks the rows (hpo, orphanet).
 - **Step:** reused, not redefined: the row's `steps` are `BioLean.Immune.GO.gene_UniProtKB_...statements`, the gene's
   experimental GO immune annotations from task G2.3 (262 rows). A gene with none takes its other experimental GO
   process annotations (task G2.9b, 221 rows): the same GAF and filter without the immune branch, stated the same way
@@ -165,11 +193,12 @@ regenerates offline. Sources, all pinned by sha256 in the script:
   gene acts in", not the one step the disease breaks; for the 221 it is not an immune process (ACTB: actin
   filament organisation).
 
-**Inborn-errors share: 344 of 559 (61.5 percent)** have a step and an immune symptom, each with a paper (checked by
+**Inborn-errors share: 381 of 559 (68.2 percent)** have a step and an immune symptom, each with a paper (checked by
 the kernel, `IEI.with_paper`). Beside it: 483 rows with a step (76 without: 59 whose gene has no experimental GO
-process annotation at all, 2 unresolved symbols, 15 with no single gene); 384 with a symptom (175 without: 77 with no
-disease, 19 with only an Orphanet disorder, 79 whose OMIM disease has no immune HPO annotation citing a paper). The
-symptom layer caps the share. Before G2.9c: 314 (G2.9b), 176 (G2.9).
+process annotation at all, 2 unresolved symbols, 15 with no single gene); 428 with a symptom (410 from HPO, 18 from
+Orphanet; 131 without: 63 with no disease, 15 with only an Orphanet disorder that has no immune annotation with a
+paper, 53 whose OMIM disease has no immune HPO annotation citing a paper). The symptom layer still caps the share.
+Before G2.9g: 379 (G2.9d), 344 (G2.9c), 314 (G2.9b), 176 (G2.9).
 
 ## A sixth list: signals between cells
 

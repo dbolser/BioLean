@@ -81,7 +81,9 @@ class Link:
     """One causal link: `agent` `effect` `target`, in a disease context.
 
     `effect` is "raises" or "lowers". `lean` (optional) gives the Lean statement's name, text and
-    claim term; without it no Lean declaration is written for the link."""
+    claim term; without it no Lean declaration is written for the link. `seed_pmids` (optional) are
+    papers to read before any search, e.g. the PMIDs an outside annotation cites (HPO's
+    phenotype.hpoa for a symptom); when they give the link 2 sound papers, no search is run."""
 
     id: str
     agent: str
@@ -90,6 +92,7 @@ class Link:
     context: str
     meaning: str = ""
     lean: dict[str, str] = field(default_factory=dict)
+    seed_pmids: tuple[str, ...] = ()
 
     def sentence(self) -> str:
         return f"{self.agent} {self.effect} {self.target} (context: {self.context})"
@@ -104,7 +107,7 @@ def load_links(path: Path, ids: list[str] | None = None) -> tuple[list[Link], di
             raise ValueError(f"{d['id']}: effect must be raises or lowers, not {d['effect']!r}")
         links.append(Link(id=d["id"], agent=d["agent"], effect=d["effect"], target=d["target"],
                           context=d.get("context", data.get("context", "")), meaning=d.get("meaning", ""),
-                          lean=d.get("lean", {})))  # fmt: skip
+                          lean=d.get("lean", {}), seed_pmids=tuple(str(p) for p in d.get("seed_pmids", []))))  # fmt: skip
     if ids:
         missing = set(ids) - {k.id for k in links}
         if missing:
@@ -236,7 +239,8 @@ class ClaudeCLI:
         ]  # fmt: skip
         proc = subprocess.run(cmd, check=False, capture_output=True, text=True, timeout=self.timeout, cwd="/tmp")
         if proc.returncode != 0:
-            raise RuntimeError(f"claude exited {proc.returncode}: {proc.stderr[-500:]}")
+            # The CLI reports failures such as an expired login in its JSON result on stdout, not stderr.
+            raise RuntimeError(f"claude exited {proc.returncode}: {(proc.stderr or proc.stdout)[-500:]}")
         out = json.loads(proc.stdout)
         so = out.get("structured_output") or json.loads(out["result"])
         resolved = ",".join(sorted(out.get("modelUsage", {}))) or self.name
@@ -575,20 +579,44 @@ def dedupe(cands: list[Candidate]) -> list[Candidate]:
     return out
 
 
-def run_link(link: Link, searcher: Model, checker: Model, epmc: EuropePMC, a: argparse.Namespace) -> tuple[list[dict[str, str]], Costs, int]:
-    costs = Costs()
-    papers = search_papers(link, searcher, epmc, costs, n_queries=a.queries, per_query=a.per_query,
-                           max_papers=a.max_papers, sort=a.sort)  # fmt: skip
+def read_papers(link: Link, papers: list[Paper], searcher: Model, checker: Model, epmc: EuropePMC,
+                a: argparse.Namespace, costs: Costs, seen: list[Candidate]) -> list[dict[str, str]]:  # fmt: skip
+    """Full text, extraction and checking for one set of papers. Quotes already in `seen` are skipped;
+    ids continue from it."""
     for p in papers:
         load_full_text(epmc, p, link, a.paragraphs)
-    cands = dedupe(extract_quotes(link, papers, searcher, costs, a.batch))
-    for i, c in enumerate(cands, 1):
+    done = {(c.pmid, norm(c.quote)) for c in seen}
+    cands = [c for c in dedupe(extract_quotes(link, papers, searcher, costs, a.batch)) if (c.pmid, norm(c.quote)) not in done]
+    for i, c in enumerate(cands, len(seen) + 1):
         c.id = f"{link.id}-{i:02d}"
+    seen += cands
     rows = check_all(link, {p.pmid: p for p in papers}, cands, checker, a.workers)
     for r in rows:
         r["searcher_model"] = searcher.name
-    costs.checker = sum(float(r["checker_cost_usd"]) for r in rows)
-    return rows, costs, len(papers)
+    costs.checker += sum(float(r["checker_cost_usd"]) for r in rows)
+    return rows
+
+
+def run_link(link: Link, searcher: Model, checker: Model, epmc: EuropePMC, a: argparse.Namespace,
+             rejected: dict[tuple[str, str], str] | None = None) -> tuple[list[dict[str, str]], Costs, int, dict[str, Any]]:  # fmt: skip
+    """Seed papers first (if the link has any); the Europe PMC search only when they leave the link
+    short of 2 sound papers. Reviewer rejections apply before that decision."""
+    costs, seen = Costs(), []
+    seeds = [Paper.from_epmc(r) for r in (epmc.paper(p) for p in dict.fromkeys(link.seed_pmids)) if r]
+    seeds = [p for p in seeds if p.pmid and p.abstract]
+    rows = apply_rejections(read_papers(link, seeds, searcher, checker, epmc, a, costs, seen), rejected or {}) if seeds else []
+    seed_sound = sound_pmids(rows, link.id, "supports")
+    settled = len(seed_sound) >= 2
+    papers = list(seeds)
+    if not settled:
+        have = {p.pmid for p in seeds}
+        found = [p for p in search_papers(link, searcher, epmc, costs, n_queries=a.queries, per_query=a.per_query,
+                                          max_papers=a.max_papers, sort=a.sort) if p.pmid not in have]  # fmt: skip
+        rows += apply_rejections(read_papers(link, found, searcher, checker, epmc, a, costs, seen), rejected or {})
+        papers += found
+    seed_info = {"seed_pmids": len(link.seed_pmids), "seed_papers_read": len(seeds),
+                 "seed_papers_with_sound_support": len(seed_sound), "settled_by_seeds": settled}  # fmt: skip
+    return rows, costs, len(papers), seed_info
 
 
 # ---------------------------------------------------------------------------
@@ -777,18 +805,17 @@ def cmd_run(a: argparse.Namespace, searcher: Model | None = None, checker: Model
     epmc = epmc or EuropePMC(cache)
     rejected = load_rejections(Path(a.rejected) if getattr(a, "rejected", None) else None)
     rows, per_link, c_s, c_c = [], [], 0.0, 0.0
-    def one(link: Link) -> tuple[list[dict[str, str]], Costs, int]:
-        out = run_link(link, searcher, checker, epmc, a)
+    def one(link: Link) -> tuple[list[dict[str, str]], Costs, int, dict[str, Any]]:
+        out = run_link(link, searcher, checker, epmc, a, rejected)
         print(f"{link.id}: {out[2]} papers, {len(out[0])} quotes, {sum(x['sound'] == 'yes' for x in out[0])} sound",
               file=sys.stderr)  # fmt: skip
         return out
 
     with ThreadPoolExecutor(max_workers=max(1, a.link_workers)) as ex:
         done = list(ex.map(one, links))  # links in parallel; results kept in the links file's order
-    for link, (r, costs, n) in zip(links, done):
-        r = apply_rejections(r, rejected)
+    for link, (r, costs, n, seed_info) in zip(links, done):
         rows += r
-        per_link.append(link_summary(link, r, costs, n))
+        per_link.append(link_summary(link, r, costs, n) | (seed_info if link.seed_pmids else {}))
         c_s, c_c = c_s + costs.searcher, c_c + costs.checker
     summary = {"mode": "run", "prompt_version": PROMPT_VERSION, "searcher_model": searcher.name,
                "checker_model": checker.name, "links": per_link,

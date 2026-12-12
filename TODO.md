@@ -40,31 +40,38 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 | id | goal | measure | now |
 |---|---|---|---|
-| G1 | Formalise 90 percent of A-level biology in Lean | share of AQA 7402 knowledge rows (`data/alevel/spec.tsv`) whose claims all compile and, read back in English, say the whole row. OCR A and 200 mark-scheme points are checks we do not tune to | 13.6 percent: 41 of 301 AQA knowledge rows said whole by their compiled claims read back in English; 104 in part, 27 not at all, 129 with no claim (`scripts/coverage/g1.py`, Haiku judge, `docs/g1-judge.md`; a rerun moves it by about 2 rows; 189 Kimball claims added, G1.11b). 38 of the 41 are in section 3.1, written row by row (G1.4: 37 of 53 rows; 181 of its 276 terms are local and no claim has evidence yet). 121 rows are topic headings; 12 (section 3.1) are judged against 73 pinned required facts, 58 stated. Before G1.4: 0.3 percent |
-| G2 | Capture 90 percent of human immunology, with evidence, in a formal model | the lowest of five shares, each stated in Lean with a paper: immune cells (CL, 576), processes (GO, 662), genes (GO annotation, 1,364), reactions (Reactome, 1,917), inborn errors (IUIS, 559); lists in `data/immunology/` | 13.4 percent, set by cells: cells 77 of 576 (13.4; 69 without mouse evidence), processes 258 of 662 (39.0), genes 1,364 of 1,364 (by construction), reactions 1,894 of 1,917 (98.8; 505 in full), inborn errors 344 of 559 (61.5). PRs 29 to 35, 39 and 43 |
-| G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 0 of 100 small. Parkinson's lowest share 3.2 percent (symptoms, 4 of 124); steps 15.8, treatments 62.1, genes 73.3 percent |
+| G1 | Formalise 90 percent of A-level biology in Lean | share of AQA 7402 knowledge rows (`data/alevel/spec.tsv`) whose claims all compile and, read back in English, say the whole row. OCR A and 200 mark-scheme points are checks we do not tune to | 20.3 percent: 61 of 301 AQA knowledge rows said whole by their compiled claims read back in English; 90 in part, 28 not at all, 122 with no claim (`scripts/coverage/g1.py`, Haiku judge, `docs/g1-judge.md`; a selector rerun moves it by 2 or 3 rows). 59 of the 61 were written row by row: 38 of 53 rows of section 3.1 (G1.4) and all 21 plain rows of 3.2 (G1.9a); 205 of the 357 terms are local and no claim has evidence yet. 121 rows are topic headings; 12 (section 3.1) are judged against 73 pinned required facts, 57 stated. Before G1.4: 0.3 percent |
+| G2 | Capture 90 percent of human immunology, with evidence, in a formal model | the lowest of five shares, each stated in Lean with a paper: immune cells (CL, 576), processes (GO, 662), genes (GO annotation, 1,364), reactions (Reactome, 1,917), inborn errors (IUIS, 559); lists in `data/immunology/` | 13.4 percent, set by cells: cells 77 of 576 (13.4; 69 without mouse evidence), processes 258 of 662 (39.0), genes 1,364 of 1,364 (by construction), reactions 1,894 of 1,917 (98.8; 505 in full), inborn errors 381 of 559 (68.2). PRs 29 to 35, 39, 43, 48 and 49 |
+| G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 0 of 100 small. Parkinson's lowest share 9.7 percent (symptoms, 12 of 124); steps 15.8, treatments 62.1, genes 73.3 percent |
 
 ## In progress
 
-- **G1.11b** Kimball claims to Lean. Opus 5.5, PR 41 open (branch t3/compile-kimball-claims), started 2026-12-12.
-  **Next step:** the `claude` CLI login on this machine expired ("cannot be renewed"), so the G1 rerun for the final
-  181 statements has not run and the G1 tests fail as stale. Run `claude auth login`, then
-  `uv run python scripts/coverage/select_claims.py run --model haiku` and
-  `uv run python scripts/coverage/judge.py run --model haiku --out data/alevel/judge/verdicts.tsv`; drop verdicts for rows
-  that no longer have claims (`judge.write_verdicts` over `judge.judgeable`); set the counts in `tests/test_coverage_g1.py`
-  (G1 tuple, facts stated, the Opus second-judge numbers), the TODO G1 cell, CHANGELOG, `docs/g1-cc-by-textbooks.md` and
-  `docs/g1-judge.md`; ask Codex to review again (`@codex review`), merge, and remove this line.
+- **G1.11b Compile the Kimball claims** (PR 41; Opus review-fix agent for its 13 CodeRabbit threads, 2026-12-12 09:5x UTC).
+- **G2.17b Functions from the CL definitions' own text** (Opus, delegated, 2026-12-12 09:0x UTC).
+- **G1.9b AQA section 3.3 plain rows** (Opus, delegated, 2026-12-12 08:53 UTC). Claims written and built (5 plain
+  rows); stalled since 08:59 on the expired `claude` CLI login, which the selector and judge need (see Blocked).
+- **G3.14 SIGNOR's Parkinson's pathway against the 56 links** (Sol, delegated, 2026-12-12 09:5x UTC).
+- **G2.13 UniProt function notes as steps** (Opus, delegated, 2026-12-12 09:5x UTC).
+
 ## Ready
 
 Seeded by S1 from `docs/plan-2026-12-goals.md` section 4, which has the order, what each task
 needs first, and the model tier. "after X" means X must be merged first.
 
 Days 1 to 3:
-- **G2.9d Symptoms for the inborn errors without one** (code; G2.9c merged). Symptoms cap the inborn-errors
-  share: 175 of 559 rows have none (77 with no disease, 19 with only an Orphanet disorder, 79 whose OMIM disease has
-  no immune HPO annotation citing a paper); steps cap 76. G2.9c found HPO's Orphanet annotations cite no paper
-  (all 116,661 are TAS to Orphanet), so they cannot count. Rule 4 next: Orphanet's own product 4 or ClinVar or
-  UniProt "Involvement in disease" notes (PMID evidence) for symptoms; Orphanet ids per row are in `iei_stated.tsv`.
+- **G2.9f Papers for the 53 OMIM diseases whose immune symptoms cite only OMIM** (bulk; from G2.9d). Symptoms still
+  cap the inborn-errors share: 131 rows have none, 76 have no step. 53 rows' OMIM diseases have immune HPO annotations,
+  but they are automatic (IEA) or cite OMIM only. Search Europe PMC for one (disease, term) pair per row with the G3.5
+  checker (`scripts/evidence/link_evidence.py`); needs the `claude` CLI login. Up to 46 rows gain (those with a step).
+- **G2.9h Symptoms from case reports for the 37 inborn errors with a step but no disease** (bulk; from G2.9g).
+  No database has a disease for them (OMIM, MONDO, Orphanet June 2026; `iei_stated.tsv` `none`, `conflict`,
+  `ambiguous` with `step_papers` > 0). Find the gene's first case report in Europe PMC and check one immune symptom
+  with the G3.5 checker (`scripts/evidence/link_evidence.py`); needs the `claude` CLI login. Up to 37 rows gain.
+  Step out first (coordinator rule 4, 2026-12-12 09:5x UTC): UniProt's "Involvement in disease" notes name the
+  disease and cite the case report (ECO:0000269) for most IEI genes; G2.13 fetches them. Use those PMIDs as the
+  case reports before any Europe PMC search.
+- **G2.9i ZAP70 hypomorphic GOF row and the other 3 ambiguous rows** (code, tiny; from G2.9g). ZAP70's second row is
+  OMIM 617006 by reading, but no rule picks it; POLR3A and SH2B3 fit no candidate by inheritance (correctly none).
 - **G2.9e IUIS cell columns as cell links** (code, small). Link IUIS's own T, B, NK and neutrophil count columns to
   the CL cells (`BioLean.Immune.CL`), cited to the IUIS paper (PMID 41608114). Left over from G2.9b.
 - **G2.13 UniProt function notes as steps** (code, small; coordinator rule 4 check, 2026-12-12 06:xx UTC).
@@ -115,7 +122,7 @@ Days 1 to 3:
 - **G1.4b Finish section 3.1** (code, small; from G1.4, PR 40). Three rows need only better claims: 3.1.2-1
   (glucose, galactose, fructose as monomers of carbohydrates), 3.1.4.2-2 (the site moulds round the substrate; the
   enzyme is free to act again), 3.1.5.1-5 (RNA is short). Edit `data/alevel/written/aqa-3.1.tsv`, run
-  `scripts/alevel/emit_written.py`, build `ALevel`, rerun selector and judge. The other 12 rows wait on C12; 3.1.3-5 fell to "in part" on a rerun (say "a phosphate group replaces one fatty acid" outright).
+  `scripts/alevel/emit_written.py`, build `ALevel`, rerun selector and judge. The other 12 rows wait on C12; judge noise moves 3.1.3-5 and 3.1.3-9 between whole and in part (G1.9a run: 3.1.3-5 whole, 3.1.3-9 in part).
 - **G1.17 A source for each written claim** (bulk; ready: Kimball claims are in `data/textbook/kimball/claims/`, PR 37). The 391 statements of
   `BioLean/Lib/ALevel/AQA31.lean` carry no evidence. Match each to a Kimball sentence (or a ChEBI or GO axiom) and
   emit it as evidence; report how many find one.
@@ -158,6 +165,14 @@ Days 6 to 10:
   Next step: add the 5 unsearched drugs to `data/evidence/parkinsons_join_links.json` (resting tremor, as
   trihexyphenidyl), rerun with `--max-papers 48` for the 9 short links (cached papers cost nothing), at most 5
   searches side by side (Europe PMC answered 503 at 14). Commands: `docs/g3-joins.md`, "How to rerun".
+- **G3.13b Parkinson's: the next symptoms** (bulk; G3.13 merged; needs the `claude` CLI login, under Blocked).
+  Next step: run the 2 links that did not run (`--ids S-nigralGliosis,S-depression`), then the 16 one paper short or
+  below after review (dementia, akinesia, pill-rolling tremor, dystonia, hypomimic face, shuffling gait, hypokinesia, monotonic speech, micrographia, weak voice, urinary urgency,
+  hallucinations, mental deterioration, hyposmia, anosmia, dysphagia) with `--max-papers 48` (cached papers are free).
+  Then add links for the next symptoms by HPO subtype count (`docs/g3-joins.md`, "G3.13"): sleep disturbance, anxiety,
+  fatigue, dyskinesia; the pyramidal signs (hyperreflexia, Babinski, spasticity) come from monogenic subtypes and have
+  no step in the model. Use G3.6's setup (Haiku searcher, Opus re-check of sound quotes). About $0.64 a joined symptom with Sonnet. HPO's cited papers settled none, so skip `symptom_seeds.py` for
+  new diseases unless a disease's HPO papers are mechanistic.
 - **G3.8c Genes and treatments for the other large diseases** (bulk; after G3.10 gives a second model). The G3.8
   design and scripts take any disease: `chembl_mechanisms.py <slug>`, a `<slug>_join_links.json`, `render_joins.py`.
   About $0.29 a link.
@@ -168,6 +183,10 @@ Days 6 to 10:
   <slug>`; Parkinson's: a target for 27 of 29 drugs, 17 PubMed ids, mostly labels) and used it to pick each drug's
   step by hand from its class. Left to do: run it for all 110 diseases and link each target gene to its model step
   via GO or Reactome; count how many treatment rows it closes.
+- **G3.14 SIGNOR's Parkinson's pathway against the 56 links** (code, small; coordinator rule 4 check, 2026-12-12
+  09:xx UTC; do before G3.7). SIGNOR curates a Parkinson's disease pathway as causal edges (up or down regulates),
+  each with a PubMed id. Map its entities to the model's steps and count how many of the 56 unsigned links it states
+  with a paper; those skip the Europe PMC search and need only the quote check.
 - **G1.5 Hard-topic probe** (deep; after G1.2). 40 rows from genetics, populations, ecosystems.
 - **G1.6 OCR A as the untuned check** (bulk; after G1.4).
 - **C6 More ontologies on existing kinds; local-term table and lint** (code; G3.3 merged, ready). Start
@@ -193,11 +212,13 @@ Days 10 to 14:
   states relations (has part, located in), counts and context, so many fit the core. Same three steps; about $25 with Sonnet.
 - **G1.11 Compile the A-level rows OpenStax already states** (code; after G1.2). Rows with
   `all_textbook_status=covered` but Lean `status` not `covered` in `data/alevel/mapping.tsv`.
-- **G1.9 AQA sections 3.2 to 3.8** (bulk; G1.4 merged; ready for the 139 plain rows, heading rows wait on G1.13b to h).
-  One task each, a to g, by the G1.4 route (`data/alevel/written/<board>-<section>.tsv`, `emit_written.py`).
-  Measured on 3.1: 25 minutes of one Fable session and $0.40 of selector and judge calls for 53 rows, 7.4 claims
-  and 3.4 new local terms a row; 35 of 41 plain rows and 2 of 12 heading rows came out whole. Reuse
-  `written/entities.tsv` before adding a local term. Rule 5: try Opus or Sonnet as the writer on one section first.
+- **G1.9b to g AQA sections 3.3 to 3.8, plain rows** (bulk; ready, 118 plain rows; heading rows wait on G1.13c to h).
+  One task each (b 3.3, c 3.4, d 3.5, e 3.6, f 3.7, g 3.8) by the G1.4 route (`data/alevel/written/aqa-<section>.tsv`,
+  `emit_written.py`, add the module to `ALevel`'s roots in `lakefile.toml`). **Writer: Opus** (rule 5 sample, G1.9a:
+  21 of 21 plain rows of 3.2 whole, 1.1 new local terms a row, 11 minutes; Fable on 3.1: 35 of 41). Use context
+  (`inCtx`, `refine`) before a local term, and run Opus as second judge on the section (`judge.py run --model opus
+  --board AQA --section 3.x --out data/alevel/judge/written-3.x-opus.tsv`) to catch rows Haiku passes too easily.
+  Expect harder rows in 3.3 to 3.8 (reasons, quantities) than 3.2's lists. `docs/g1-judge.md`, "Section 3.2, plain rows".
 - **G2.10 Open immunology chapters as a check** (bulk; after G2.3, G2.8).
 - **G3.9 Ten inborn errors of immunity end to end** (bulk; after G3.6; G2.9 merged). Cost per disease.
 - **G3.10 Second large disease: rheumatoid arthritis baseline** (code, bulk; G3.3 and G3.2 merged, ready).
@@ -228,6 +249,12 @@ Any time:
 
 ## Blocked on Dan
 
+- **Override IUIS's OMIM id for TRAF3 haploinsufficiency (from G2.9g, PR 49)?** IUIS gives OMIM 614849, which HPO
+  annotates with herpes simplex encephalitis; 621096 carries the autoimmunity. Overriding it (a small hand-correction
+  file) would also let TRAF3's encephalitis row take 614849 (+1 share). Recommendation: yes, with the correction cited.
+- **The `claude` CLI login has expired (from G3.13, 2026-12-12).** Every evidence search and judge script calls
+  `claude -p`; it now answers "this login reached its time limit and cannot be renewed". Run `claude auth login`, or
+  `claude setup-token` and set `CLAUDE_CODE_OAUTH_TOKEN` for unattended jobs. G3.13b, G3.8b and G3.7 wait on it.
 - **Do mouse papers count for the cells share (from G2.17)?** MGI's GO annotations give 8 more cells a function, each
   stated for the cell in mouse with mouse evidence (share 69 to 77). The plan (2.3) proposed counting a human statement
   only with a human paper or a mouse paper plus a transfer step, pending G2.4; many CL definition papers already
@@ -289,6 +316,11 @@ Any time:
 - Pull request 2 (IPF side quest, draft): keep as a record, merge, or close?
 - Open decision in `STATUS.md`: base rate per claim (no goal needs it; left open).
 
+- **IUIS's own HPO terms as symptoms (from G2.9d, PR 48)?** 95 of the 135 inborn-error rows with no symptom have a
+  specific immune HPO term in the IUIS table, citable to the IUIS paper (PMID 41608114). Counting them would nearly
+  lift symptoms off the cap (share now 381 of 559). But the terms are mostly per table, not per disease. Coordinator
+  recommendation: no for the headline, since a per-table term does not say this disease has it.
+
 ## Decided (Dan, 2026-12-12)
 
 - Textbooks: use a CC BY textbook with no clause against feeding it to language models, if one
@@ -317,11 +349,30 @@ Any time:
 
 ## Done (last 7 days)
 
-- 2026-12-12 pull request 41 (G1.11b, Opus 5.5): Kimball `now` and `with_context` claims to Lean. **181 of 1,944
-  compile** (123 of 908 `now`, 58 of 1,036 `with_context`; `BioLean/Lib/TextbookClaimsKimball/`, $7.32 Sonnet);
-  1,509 dropped for a thing no ontology term fits (plants, habitats, genes), 41 for a context the fields cannot hold,
-  16 `now` effects with no sign, 20 in review (agent or condition changed, or not implied by the sentence). **G1 12.6 to 13.6 percent** with 189 statements, before the last 8 were cut (38 to 41 whole; one row is Kimball's, two
-  rerun noise). `docs/g1-cc-by-textbooks.md`, "G1.11b".
+- 2026-12-12 pull request 49 (G2.9g, Opus 5.5): the 66 inborn errors with no disease, by rule only. **Share 379 to
+  381 of 559 (68.2 percent).** 3 of the 66 gain a disease with an immune symptom (CLCN7, PSMB10 twice), 1 with a step.
+  New rule: the IUIS subtable's own HPO term picks among a gene's diseases (agrees with 12 of 14 earlier picks; RAC2
+  gains). MONDO adds only PSMB10; most new IUIS genes are in no database; no Orphanet release after June 2026. 63 rows
+  still have no disease (G2.9h). IUIS's OMIM id on TRAF3 haploinsufficiency is the encephalitis disease (Blocked on Dan).
+- 2026-12-12 pull request 48 (G2.9d, Opus 5.5): symptoms for the inborn errors without one, by rule only.
+  **Share 344 to 379 of 559 (67.8 percent).** Orphanet product 4 cites papers per disorder (HPO's copy does not): +17
+  rows as a fallback; bone marrow failure (HP:0012145) counted as immune: +9; OMIM susceptibilities and merged AD|AR rows
+  in matching: +9. UniProt and ClinVar give diseases, not symptoms. 135 rows still lack a symptom (G2.9f, G2.9g).
+- 2026-12-12 pull request 47 (G3.13, Opus 5.5): Parkinson's symptoms joined to the model (`docs/g3-joins.md`, "G3.13").
+  One statement per symptom, "step raises symptom", chained from nigral neuron loss for motor signs; no core change.
+  **Symptoms 4 to 12 of 124 (9.7 percent); Parkinson's lowest share 3.2 to 9.7 percent (still symptoms; steps 15.8).**
+  31 of 33 links run, 8 at the 2-paper bar, 16 one paper short. $7.01 ($0.88 a joined symptom, $0.16 a sound
+  quote). Rule 4: HPO cites PubMed ids for 87 of 124 terms; read first, they **settled 0 links** (16 case and family
+  reports that list features, never a cause). Reviews (Opus, Codex) rejected 8 of 53 sound quotes for naming a neighbouring symptom ("tremor" for pill-rolling tremor, "cognitive decline" for dementia), taking 3 links below the bar. G3.6 had no
+  result on the board at the start, so Sonnet searched and Haiku checked (G3.6 merged during the run). 2 links (nigral gliosis, depression) did not run: the
+  `claude` CLI login expired mid-run.
+- 2026-12-12 pull request 44 (G1.9a, Opus 5.5): AQA section 3.2 plain rows written row by row. **G1 12.6 to 20.3
+  percent (61 of 301); all 21 plain rows of 3.2 said whole** (Haiku; Opus as second judge 20, same verdict on 36 of
+  37). 148 claims, all compiled first time; 3 rows of the gain are selector noise elsewhere. **Rule 5 sample: Opus is
+  good enough as the writer** (21 of 21, 1.1 new local terms a row, 11 minutes to the judged result; Fable on 3.1: 35
+  of 41, 3.4, 25 minutes), though 3.2's plain rows are easier than 3.1's. About $2 of model calls. Review fixes (bare claims are universal): the
+  mitosis, drug-antibody and daughter-chromosome claims scoped, osmosis made a local term under GO water transport;
+  149 claims, G1 unchanged.
 - 2026-12-12 pull request 46 (C11, Opus 5.5): the nine Attack2 studies left `defaultTargets` for a target `Attack2`
   built on request. **A core change: 63 to 22 minutes, peak `lean` 20.8 to 12.1 GB** (one definition added to
   `Evidence.lean`, reverted; 109 modules). Round-1 Attack studies are now the slow part (C11b). Shared cache

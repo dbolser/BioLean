@@ -1,0 +1,789 @@
+{
+ "_about": "G3.13: one link per Parkinson's checklist symptom (HPO term), from the model step that causes it. Motor signs come from basal ganglia circuit dysfunction (step 3), as the four already covered do; dopamine-responsive parkinsonism, apathy and urinary urgency from striatal dopamine deficiency (step 2); Lewy bodies, cognitive, olfactory and autonomic symptoms from alpha-synuclein aggregation (step 4); nigral gliosis and depression from neuroinflammation (step 8). 'seed_pmids' are the papers HPO cites for the term (scripts/diseases/symptom_seeds.py); the search reads them first.",
+ "context": "Parkinson's disease",
+ "lean": {
+  "imports": [
+   "BioLean",
+   "BioLean.Stress.Parkinsons.SymptomEntities"
+  ],
+  "namespace": "BioLean.Stress.Parkinsons",
+  "join_imports": [
+   "BioLean.Stress.Parkinsons.Statements"
+  ]
+ },
+ "links": [
+  {
+   "id": "S-parkinsonism",
+   "checklist": "symptoms",
+   "item_id": "HP:0001300",
+   "item_label": "Parkinsonism",
+   "dismech_step": "3",
+   "agent": "Basal Ganglia Circuit Dysfunction",
+   "effect": "raises",
+   "target": "Parkinsonism",
+   "meaning": "After striatal dopamine loss, abnormal basal ganglia output (overactive indirect pathway and subthalamic nucleus, excess pallidal inhibition of thalamus and cortex, exaggerated beta oscillations) causes parkinsonism (the motor syndrome of bradykinesia with rigidity or tremor) in Parkinson's disease. The quote itself must name the basal ganglia (or the striatum, its dopamine loss, or a basal ganglia pathway, nucleus or output) and the symptom, and say that the first causes, drives or underlies the second. A list of Parkinson's symptoms, or a symptom's frequency or treatment response alone, is not the link.",
+   "lean": {
+    "name": "circuit_parkinsonism",
+    "text": "basal ganglia circuit dysfunction raises parkinsonism",
+    "claim": ".effect circuitDysfunction .pos (.phenotype parkinsonism)",
+    "entity": "parkinsonism",
+    "via": {
+     "rule": "viaPhenotype",
+     "from": "viaProcess (lit neuronLoss_dopamine) (lit dopamine_circuit)"
+    }
+   },
+   "seed_pmids": [
+    "23526723",
+    "18513678",
+    "11222808",
+    "16328510",
+    "18570303",
+    "23804577"
+   ]
+  },
+  {
+   "id": "S-dystonia",
+   "checklist": "symptoms",
+   "item_id": "HP:0001332",
+   "item_label": "Dystonia",
+   "dismech_step": "3",
+   "agent": "Basal Ganglia Circuit Dysfunction",
+   "effect": "raises",
+   "target": "Dystonia",
+   "meaning": "After striatal dopamine loss, abnormal basal ganglia output (overactive indirect pathway and subthalamic nucleus, excess pallidal inhibition of thalamus and cortex, exaggerated beta oscillations) causes dystonia (sustained involuntary muscle contractions and abnormal postures) in Parkinson's disease. The quote itself must name the basal ganglia (or the striatum, its dopamine loss, or a basal ganglia pathway, nucleus or output) and the symptom, and say that the first causes, drives or underlies the second. A list of Parkinson's symptoms, or a symptom's frequency or treatment response alone, is not the link.",
+   "lean": {
+    "name": "circuit_dystonia",
+    "text": "basal ganglia circuit dysfunction raises dystonia",
+    "claim": ".effect circuitDysfunction .pos (.phenotype dystonia)",
+    "entity": "dystonia",
+    "via": {
+     "rule": "viaPhenotype",
+     "from": "viaProcess (lit neuronLoss_dopamine) (lit dopamine_circuit)"
+    }
+   },
+   "seed_pmids": [
+    "16328510",
+    "20853184",
+    "18570303",
+    "23804577"
+   ]
+  },
+  {
+   "id": "S-tremor",
+   "checklist": "symptoms",
+   "item_id": "HP:0001337",
+   "item_label": "Tremor",
+   "dismech_step": "3",
+   "agent": "Basal Ganglia Circuit Dysfunction",
+   "effect": "raises",
+   "target": "Tremor",
+   "meaning": "After striatal dopamine loss, abnormal basal ganglia output (overactive indirect pathway and subthalamic nucleus, excess pallidal inhibition of thalamus and cortex, exaggerated beta oscillations) causes tremor in Parkinson's disease. The quote itself must name the basal ganglia (or the striatum, its dopamine loss, or a basal ganglia pathway, nucleus or output) and the symptom, and say that the first causes, drives or underlies the second. A list of Parkinson's symptoms, or a symptom's frequency or treatment response alone, is not the link.",
+   "lean": {
+    "name": "circuit_anyTremor",
+    "text": "basal ganglia circuit dysfunction raises tremor",
+    "claim": ".effect circuitDysfunction .pos (.phenotype tremor)",
+    "entity": "tremor",
+    "via": {
+     "rule": "viaPhenotype",
+     "from": "viaProcess (lit neuronLoss_dopamine) (lit dopamine_circuit)"
+    }
+   },
+   "seed_pmids": [
+    "11222808",
+    "16328510",
+    "16964263",
+    "18570303",
+    "23804577"
+   ]
+  },
+  {
+   "id": "S-dysarthria",
+   "checklist": "symptoms",
+   "item_id": "HP:0001260",
+   "item_label": "Dysarthria",
+   "dismech_step": "3",
+   "agent": "Basal Ganglia Circuit Dysfunction",
+   "effect": "raises",
+   "target": "Dysarthria",
+   "meaning": "After striatal dopamine loss, abnormal basal ganglia output (overactive indirect pathway and subthalamic nucleus, excess pallidal inhibition of thalamus and cortex, exaggerated beta oscillations) causes dysarthria (hypokinetic dysarthria, impaired articulation of speech) in Parkinson's disease. The quote itself must name the basal ganglia (or the striatum, its dopamine loss, or a basal ganglia pathway, nucleus or output) and the symptom, and say that the first causes, drives or underlies the second. A list of Parkinson's symptoms, or a symptom's frequency or treatment response alone, is not the link.",
+   "lean": {
+    "name": "circuit_dysarthria",
+    "text": "basal ganglia circuit dysfunction raises dysarthria",
+    "claim": ".effect circuitDysfunction .pos (.phenotype dysarthria)",
+    "entity": "dysarthria",
+    "via": {
+     "rule": "viaPhenotype",
+     "from": "viaProcess (lit neuronLoss_dopamine) (lit dopamine_circuit)"
+    }
+   },
+   "seed_pmids": [
+    "25085748",
+    "20853184",
+    "18570303",
+    "22563501",
+    "23804577"
+   ]
+  },
+  {
+   "id": "S-gaitDisturbance",
+   "checklist": "symptoms",
+   "item_id": "HP:0001288",
+   "item_label": "Gait disturbance",
+   "dismech_step": "3",
+   "agent": "Basal Ganglia Circuit Dysfunction",
+   "effect": "raises",
+   "target": "Gait disturbance",
+   "meaning": "After striatal dopamine loss, abnormal basal ganglia output (overactive indirect pathway and subthalamic nucleus, excess pallidal inhibition of thalamus and cortex, exaggerated beta oscillations) causes gait disturbance (slow, short-stepped or otherwise impaired walking) in Parkinson's disease. The quote itself must name the basal ganglia (or the striatum, its dopamine loss, or a basal ganglia pathway, nucleus or output) and the symptom, and say that the first causes, drives or underlies the second. A list of Parkinson's symptoms, or a symptom's frequency or treatment response alone, is not the link.",
+   "lean": {
+    "name": "circuit_gaitDisturbance",
+    "text": "basal ganglia circuit dysfunction raises gait disturbance",
+    "claim": ".effect circuitDysfunction .pos (.phenotype gaitDisturbance)",
+    "entity": "gaitDisturbance",
+    "via": {
+     "rule": "viaPhenotype",
+     "from": "viaProcess (lit neuronLoss_dopamine) (lit dopamine_circuit)"
+    }
+   },
+   "seed_pmids": [
+    "11222808",
+    "20853184",
+    "23804577",
+    "12244316"
+   ]
+  },
+  {
+   "id": "S-hypomimicFace",
+   "checklist": "symptoms",
+   "item_id": "HP:0000338",
+   "item_label": "Hypomimic face",
+   "dismech_step": "3",
+   "agent": "Basal Ganglia Circuit Dysfunction",
+   "effect": "raises",
+   "target": "Hypomimic face",
+   "meaning": "After striatal dopamine loss, abnormal basal ganglia output (overactive indirect pathway and subthalamic nucleus, excess pallidal inhibition of thalamus and cortex, exaggerated beta oscillations) causes hypomimia (reduced facial expression) in Parkinson's disease. The quote itself must name the basal ganglia (or the striatum, its dopamine loss, or a basal ganglia pathway, nucleus or output) and the symptom, and say that the first causes, drives or underlies the second. A list of Parkinson's symptoms, or a symptom's frequency or treatment response alone, is not the link.",
+   "lean": {
+    "name": "circuit_hypomimicFace",
+    "text": "basal ganglia circuit dysfunction raises hypomimic face",
+    "claim": ".effect circuitDysfunction .pos (.phenotype hypomimicFace)",
+    "entity": "hypomimicFace",
+    "via": {
+     "rule": "viaPhenotype",
+     "from": "viaProcess (lit neuronLoss_dopamine) (lit dopamine_circuit)"
+    }
+   },
+   "seed_pmids": [
+    "18513678",
+    "18570303",
+    "22563501"
+   ]
+  },
+  {
+   "id": "S-shufflingGait",
+   "checklist": "symptoms",
+   "item_id": "HP:0002362",
+   "item_label": "Shuffling gait",
+   "dismech_step": "3",
+   "agent": "Basal Ganglia Circuit Dysfunction",
+   "effect": "raises",
+   "target": "Shuffling gait",
+   "meaning": "After striatal dopamine loss, abnormal basal ganglia output (overactive indirect pathway and subthalamic nucleus, excess pallidal inhibition of thalamus and cortex, exaggerated beta oscillations) causes a shuffling gait in Parkinson's disease. The quote itself must name the basal ganglia (or the striatum, its dopamine loss, or a basal ganglia pathway, nucleus or output) and the symptom, and say that the first causes, drives or underlies the second. A list of Parkinson's symptoms, or a symptom's frequency or treatment response alone, is not the link.",
+   "lean": {
+    "name": "circuit_shufflingGait",
+    "text": "basal ganglia circuit dysfunction raises shuffling gait",
+    "claim": ".effect circuitDysfunction .pos (.phenotype shufflingGait)",
+    "entity": "shufflingGait",
+    "via": {
+     "rule": "viaPhenotype",
+     "from": "viaProcess (lit neuronLoss_dopamine) (lit dopamine_circuit)"
+    }
+   },
+   "seed_pmids": [
+    "11222808"
+   ]
+  },
+  {
+   "id": "S-akinesia",
+   "checklist": "symptoms",
+   "item_id": "HP:0002304",
+   "item_label": "Akinesia",
+   "dismech_step": "3",
+   "agent": "Basal Ganglia Circuit Dysfunction",
+   "effect": "raises",
+   "target": "Akinesia",
+   "meaning": "After striatal dopamine loss, abnormal basal ganglia output (overactive indirect pathway and subthalamic nucleus, excess pallidal inhibition of thalamus and cortex, exaggerated beta oscillations) causes akinesia (absence or failure of initiation of movement) in Parkinson's disease. The quote itself must name the basal ganglia (or the striatum, its dopamine loss, or a basal ganglia pathway, nucleus or output) and the symptom, and say that the first causes, drives or underlies the second. A list of Parkinson's symptoms, or a symptom's frequency or treatment response alone, is not the link.",
+   "lean": {
+    "name": "circuit_akinesia",
+    "text": "basal ganglia circuit dysfunction raises akinesia",
+    "claim": ".effect circuitDysfunction .pos (.phenotype akinesia)",
+    "entity": "akinesia",
+    "via": {
+     "rule": "viaPhenotype",
+     "from": "viaProcess (lit neuronLoss_dopamine) (lit dopamine_circuit)"
+    }
+   },
+   "seed_pmids": [
+    "26942284"
+   ]
+  },
+  {
+   "id": "S-hypokinesia",
+   "checklist": "symptoms",
+   "item_id": "HP:0002375",
+   "item_label": "Hypokinesia",
+   "dismech_step": "3",
+   "agent": "Basal Ganglia Circuit Dysfunction",
+   "effect": "raises",
+   "target": "Hypokinesia",
+   "meaning": "After striatal dopamine loss, abnormal basal ganglia output (overactive indirect pathway and subthalamic nucleus, excess pallidal inhibition of thalamus and cortex, exaggerated beta oscillations) causes hypokinesia (reduced amplitude of movement) in Parkinson's disease. The quote itself must name the basal ganglia (or the striatum, its dopamine loss, or a basal ganglia pathway, nucleus or output) and the symptom, and say that the first causes, drives or underlies the second. A list of Parkinson's symptoms, or a symptom's frequency or treatment response alone, is not the link.",
+   "lean": {
+    "name": "circuit_hypokinesia",
+    "text": "basal ganglia circuit dysfunction raises hypokinesia",
+    "claim": ".effect circuitDysfunction .pos (.phenotype hypokinesia)",
+    "entity": "hypokinesia",
+    "via": {
+     "rule": "viaPhenotype",
+     "from": "viaProcess (lit neuronLoss_dopamine) (lit dopamine_circuit)"
+    }
+   },
+   "seed_pmids": [
+    "11222808",
+    "20853184"
+   ]
+  },
+  {
+   "id": "S-pillRollingTremor",
+   "checklist": "symptoms",
+   "item_id": "HP:0025387",
+   "item_label": "Pill-rolling tremor",
+   "dismech_step": "3",
+   "agent": "Basal Ganglia Circuit Dysfunction",
+   "effect": "raises",
+   "target": "Pill-rolling tremor",
+   "meaning": "After striatal dopamine loss, abnormal basal ganglia output (overactive indirect pathway and subthalamic nucleus, excess pallidal inhibition of thalamus and cortex, exaggerated beta oscillations) causes the pill-rolling rest tremor in Parkinson's disease. The quote itself must name the basal ganglia (or the striatum, its dopamine loss, or a basal ganglia pathway, nucleus or output) and the symptom, and say that the first causes, drives or underlies the second. A list of Parkinson's symptoms, or a symptom's frequency or treatment response alone, is not the link.",
+   "lean": {
+    "name": "circuit_pillRollingTremor",
+    "text": "basal ganglia circuit dysfunction raises pill-rolling tremor",
+    "claim": ".effect circuitDysfunction .pos (.phenotype pillRollingTremor)",
+    "entity": "pillRollingTremor",
+    "via": {
+     "rule": "viaPhenotype",
+     "from": "viaProcess (lit neuronLoss_dopamine) (lit dopamine_circuit)"
+    }
+   },
+   "seed_pmids": [
+    "11222808",
+    "18570303",
+    "22563501"
+   ]
+  },
+  {
+   "id": "S-monotonicSpeech",
+   "checklist": "symptoms",
+   "item_id": "HP:0031435",
+   "item_label": "Monotonic speech",
+   "dismech_step": "3",
+   "agent": "Basal Ganglia Circuit Dysfunction",
+   "effect": "raises",
+   "target": "Monotonic speech",
+   "meaning": "After striatal dopamine loss, abnormal basal ganglia output (overactive indirect pathway and subthalamic nucleus, excess pallidal inhibition of thalamus and cortex, exaggerated beta oscillations) causes monotonic speech (monopitch, reduced prosody) in Parkinson's disease. The quote itself must name the basal ganglia (or the striatum, its dopamine loss, or a basal ganglia pathway, nucleus or output) and the symptom, and say that the first causes, drives or underlies the second. A list of Parkinson's symptoms, or a symptom's frequency or treatment response alone, is not the link.",
+   "lean": {
+    "name": "circuit_monotonicSpeech",
+    "text": "basal ganglia circuit dysfunction raises monotonic speech",
+    "claim": ".effect circuitDysfunction .pos (.phenotype monotonicSpeech)",
+    "entity": "monotonicSpeech",
+    "via": {
+     "rule": "viaPhenotype",
+     "from": "viaProcess (lit neuronLoss_dopamine) (lit dopamine_circuit)"
+    }
+   },
+   "seed_pmids": [
+    "18513678"
+   ]
+  },
+  {
+   "id": "S-micrographia",
+   "checklist": "symptoms",
+   "item_id": "HP:0031908",
+   "item_label": "Micrographia",
+   "dismech_step": "3",
+   "agent": "Basal Ganglia Circuit Dysfunction",
+   "effect": "raises",
+   "target": "Micrographia",
+   "meaning": "After striatal dopamine loss, abnormal basal ganglia output (overactive indirect pathway and subthalamic nucleus, excess pallidal inhibition of thalamus and cortex, exaggerated beta oscillations) causes micrographia (progressively smaller handwriting) in Parkinson's disease. The quote itself must name the basal ganglia (or the striatum, its dopamine loss, or a basal ganglia pathway, nucleus or output) and the symptom, and say that the first causes, drives or underlies the second. A list of Parkinson's symptoms, or a symptom's frequency or treatment response alone, is not the link.",
+   "lean": {
+    "name": "circuit_micrographia",
+    "text": "basal ganglia circuit dysfunction raises micrographia",
+    "claim": ".effect circuitDysfunction .pos (.phenotype micrographia)",
+    "entity": "micrographia",
+    "via": {
+     "rule": "viaPhenotype",
+     "from": "viaProcess (lit neuronLoss_dopamine) (lit dopamine_circuit)"
+    }
+   },
+   "seed_pmids": []
+  },
+  {
+   "id": "S-freezingOfGait",
+   "checklist": "symptoms",
+   "item_id": "HP:0031825",
+   "item_label": "Freezing of gait",
+   "dismech_step": "3",
+   "agent": "Basal Ganglia Circuit Dysfunction",
+   "effect": "raises",
+   "target": "Freezing of gait",
+   "meaning": "After striatal dopamine loss, abnormal basal ganglia output (overactive indirect pathway and subthalamic nucleus, excess pallidal inhibition of thalamus and cortex, exaggerated beta oscillations) causes freezing of gait in Parkinson's disease. The quote itself must name the basal ganglia (or the striatum, its dopamine loss, or a basal ganglia pathway, nucleus or output) and the symptom, and say that the first causes, drives or underlies the second. A list of Parkinson's symptoms, or a symptom's frequency or treatment response alone, is not the link.",
+   "lean": {
+    "name": "circuit_freezingOfGait",
+    "text": "basal ganglia circuit dysfunction raises freezing of gait",
+    "claim": ".effect circuitDysfunction .pos (.phenotype freezingOfGait)",
+    "entity": "freezingOfGait",
+    "via": {
+     "rule": "viaPhenotype",
+     "from": "viaProcess (lit neuronLoss_dopamine) (lit dopamine_circuit)"
+    }
+   },
+   "seed_pmids": [
+    "26942284"
+   ]
+  },
+  {
+   "id": "S-stoopedPosture",
+   "checklist": "symptoms",
+   "item_id": "HP:0025403",
+   "item_label": "Stooped posture",
+   "dismech_step": "3",
+   "agent": "Basal Ganglia Circuit Dysfunction",
+   "effect": "raises",
+   "target": "Stooped posture",
+   "meaning": "After striatal dopamine loss, abnormal basal ganglia output (overactive indirect pathway and subthalamic nucleus, excess pallidal inhibition of thalamus and cortex, exaggerated beta oscillations) causes stooped (flexed) posture in Parkinson's disease. The quote itself must name the basal ganglia (or the striatum, its dopamine loss, or a basal ganglia pathway, nucleus or output) and the symptom, and say that the first causes, drives or underlies the second. A list of Parkinson's symptoms, or a symptom's frequency or treatment response alone, is not the link.",
+   "lean": {
+    "name": "circuit_stoopedPosture",
+    "text": "basal ganglia circuit dysfunction raises stooped posture",
+    "claim": ".effect circuitDysfunction .pos (.phenotype stoopedPosture)",
+    "entity": "stoopedPosture",
+    "via": {
+     "rule": "viaPhenotype",
+     "from": "viaProcess (lit neuronLoss_dopamine) (lit dopamine_circuit)"
+    }
+   },
+   "seed_pmids": [
+    "23804577"
+   ]
+  },
+  {
+   "id": "S-maskLikeFacies",
+   "checklist": "symptoms",
+   "item_id": "HP:0000298",
+   "item_label": "Mask-like facies",
+   "dismech_step": "3",
+   "agent": "Basal Ganglia Circuit Dysfunction",
+   "effect": "raises",
+   "target": "Mask-like facies",
+   "meaning": "After striatal dopamine loss, abnormal basal ganglia output (overactive indirect pathway and subthalamic nucleus, excess pallidal inhibition of thalamus and cortex, exaggerated beta oscillations) causes mask-like facies (expressionless face) in Parkinson's disease. The quote itself must name the basal ganglia (or the striatum, its dopamine loss, or a basal ganglia pathway, nucleus or output) and the symptom, and say that the first causes, drives or underlies the second. A list of Parkinson's symptoms, or a symptom's frequency or treatment response alone, is not the link.",
+   "lean": {
+    "name": "circuit_maskLikeFacies",
+    "text": "basal ganglia circuit dysfunction raises mask-like facies",
+    "claim": ".effect circuitDysfunction .pos (.phenotype maskLikeFacies)",
+    "entity": "maskLikeFacies",
+    "via": {
+     "rule": "viaPhenotype",
+     "from": "viaProcess (lit neuronLoss_dopamine) (lit dopamine_circuit)"
+    }
+   },
+   "seed_pmids": [
+    "20853184"
+   ]
+  },
+  {
+   "id": "S-weakVoice",
+   "checklist": "symptoms",
+   "item_id": "HP:0001621",
+   "item_label": "Weak voice",
+   "dismech_step": "3",
+   "agent": "Basal Ganglia Circuit Dysfunction",
+   "effect": "raises",
+   "target": "Weak voice",
+   "meaning": "After striatal dopamine loss, abnormal basal ganglia output (overactive indirect pathway and subthalamic nucleus, excess pallidal inhibition of thalamus and cortex, exaggerated beta oscillations) causes a weak voice (hypophonia, reduced loudness) in Parkinson's disease. The quote itself must name the basal ganglia (or the striatum, its dopamine loss, or a basal ganglia pathway, nucleus or output) and the symptom, and say that the first causes, drives or underlies the second. A list of Parkinson's symptoms, or a symptom's frequency or treatment response alone, is not the link.",
+   "lean": {
+    "name": "circuit_weakVoice",
+    "text": "basal ganglia circuit dysfunction raises weak voice",
+    "claim": ".effect circuitDysfunction .pos (.phenotype weakVoice)",
+    "entity": "weakVoice",
+    "via": {
+     "rule": "viaPhenotype",
+     "from": "viaProcess (lit neuronLoss_dopamine) (lit dopamine_circuit)"
+    }
+   },
+   "seed_pmids": [
+    "23804577"
+   ]
+  },
+  {
+   "id": "S-cogwheelRigidity",
+   "checklist": "symptoms",
+   "item_id": "HP:0002396",
+   "item_label": "Cogwheel rigidity",
+   "dismech_step": "3",
+   "agent": "Basal Ganglia Circuit Dysfunction",
+   "effect": "raises",
+   "target": "Cogwheel rigidity",
+   "meaning": "After striatal dopamine loss, abnormal basal ganglia output (overactive indirect pathway and subthalamic nucleus, excess pallidal inhibition of thalamus and cortex, exaggerated beta oscillations) causes cogwheel rigidity in Parkinson's disease. The quote itself must name the basal ganglia (or the striatum, its dopamine loss, or a basal ganglia pathway, nucleus or output) and the symptom, and say that the first causes, drives or underlies the second. A list of Parkinson's symptoms, or a symptom's frequency or treatment response alone, is not the link.",
+   "lean": {
+    "name": "circuit_cogwheelRigidity",
+    "text": "basal ganglia circuit dysfunction raises cogwheel rigidity",
+    "claim": ".effect circuitDysfunction .pos (.phenotype cogwheelRigidity)",
+    "entity": "cogwheelRigidity",
+    "via": {
+     "rule": "viaPhenotype",
+     "from": "viaProcess (lit neuronLoss_dopamine) (lit dopamine_circuit)"
+    }
+   },
+   "seed_pmids": [
+    "11222808"
+   ]
+  },
+  {
+   "id": "S-dopaResponsiveParkinsonism",
+   "checklist": "symptoms",
+   "item_id": "HP:0002548",
+   "item_label": "Parkinsonism with favorable response to dopaminergic medication",
+   "dismech_step": "2",
+   "agent": "Striatal Dopamine Deficiency",
+   "effect": "raises",
+   "target": "Parkinsonism with favorable response to dopaminergic medication",
+   "meaning": "Loss of dopamine in the striatum (nigrostriatal dopaminergic denervation) causes parkinsonism that responds to dopaminergic medication (the symptoms come from the dopamine deficit, which levodopa replaces) in Parkinson's disease. The quote itself must name striatal or nigrostriatal dopamine (its loss, deficiency or denervation, e.g. on dopamine transporter imaging) and the symptom, and say that the loss causes, underlies or correlates with the symptom. A symptom's response to a drug alone is not the link.",
+   "lean": {
+    "name": "dopamine_dopaResponsiveParkinsonism",
+    "text": "striatal dopamine signalling lowers parkinsonism with favorable response to dopaminergic medication",
+    "claim": ".effect striatalDopamine .neg (.phenotype dopaResponsiveParkinsonism)",
+    "entity": "dopaResponsiveParkinsonism",
+    "via": {
+     "rule": "viaProcess",
+     "from": "lit neuronLoss_dopamine"
+    }
+   },
+   "seed_pmids": [
+    "18513678",
+    "25085748",
+    "11462174",
+    "12953260",
+    "12244316",
+    "26942284",
+    "36073231"
+   ]
+  },
+  {
+   "id": "S-apathy",
+   "checklist": "symptoms",
+   "item_id": "HP:0000741",
+   "item_label": "Apathy",
+   "dismech_step": "2",
+   "agent": "Striatal Dopamine Deficiency",
+   "effect": "raises",
+   "target": "Apathy",
+   "meaning": "Loss of dopamine in the striatum (nigrostriatal dopaminergic denervation) causes apathy (loss of motivation) in Parkinson's disease. The quote itself must name striatal or nigrostriatal dopamine (its loss, deficiency or denervation, e.g. on dopamine transporter imaging) and the symptom, and say that the loss causes, underlies or correlates with the symptom. A symptom's response to a drug alone is not the link.",
+   "lean": {
+    "name": "dopamine_apathy",
+    "text": "striatal dopamine signalling lowers apathy",
+    "claim": ".effect striatalDopamine .neg (.phenotype apathy)",
+    "entity": "apathy",
+    "via": {
+     "rule": "viaProcess",
+     "from": "lit neuronLoss_dopamine"
+    }
+   },
+   "seed_pmids": [
+    "26942284"
+   ]
+  },
+  {
+   "id": "S-urinaryUrgency",
+   "checklist": "symptoms",
+   "item_id": "HP:0000012",
+   "item_label": "Urinary urgency",
+   "dismech_step": "2",
+   "agent": "Striatal Dopamine Deficiency",
+   "effect": "raises",
+   "target": "Urinary urgency",
+   "meaning": "Loss of dopamine in the striatum (nigrostriatal dopaminergic denervation) causes urinary urgency (overactive bladder, detrusor overactivity) in Parkinson's disease. The quote itself must name striatal or nigrostriatal dopamine (its loss, deficiency or denervation, e.g. on dopamine transporter imaging) and the symptom, and say that the loss causes, underlies or correlates with the symptom. A symptom's response to a drug alone is not the link.",
+   "lean": {
+    "name": "dopamine_urinaryUrgency",
+    "text": "striatal dopamine signalling lowers urinary urgency",
+    "claim": ".effect striatalDopamine .neg (.phenotype urinaryUrgency)",
+    "entity": "urinaryUrgency",
+    "via": {
+     "rule": "viaProcess",
+     "from": "lit neuronLoss_dopamine"
+    }
+   },
+   "seed_pmids": []
+  },
+  {
+   "id": "S-lewyBodies",
+   "checklist": "symptoms",
+   "item_id": "HP:0100315",
+   "item_label": "Lewy bodies",
+   "dismech_step": "4",
+   "agent": "Alpha-Synuclein Aggregation",
+   "effect": "raises",
+   "target": "Lewy bodies",
+   "meaning": "Alpha-synuclein aggregation (Lewy bodies and Lewy neurites) in neurons causes Lewy bodies (alpha-synuclein aggregation forms the inclusions; the quote must say the aggregated alpha-synuclein makes up or forms them) in Parkinson's disease. The quote itself must name alpha-synuclein or Lewy pathology and the symptom, and say that the pathology causes, underlies or correlates with the symptom. Lewy pathology found without the symptom, or the symptom without the pathology, is not the link.",
+   "lean": {
+    "name": "aggregation_lewyBodies",
+    "text": "alpha-synuclein aggregation raises lewy bodies",
+    "claim": ".effect inclusionAssembly .pos (.phenotype lewyBodies)",
+    "entity": "lewyBodies"
+   },
+   "seed_pmids": [
+    "11222808",
+    "14593171",
+    "26942284"
+   ]
+  },
+  {
+   "id": "S-dementia",
+   "checklist": "symptoms",
+   "item_id": "HP:0000726",
+   "item_label": "Dementia",
+   "dismech_step": "4",
+   "agent": "Alpha-Synuclein Aggregation",
+   "effect": "raises",
+   "target": "Dementia",
+   "meaning": "Alpha-synuclein aggregation (Lewy bodies and Lewy neurites) in the cortex and limbic system causes dementia in Parkinson's disease. The quote itself must name alpha-synuclein or Lewy pathology and the symptom, and say that the pathology causes, underlies or correlates with the symptom. Lewy pathology found without the symptom, or the symptom without the pathology, is not the link.",
+   "lean": {
+    "name": "aggregation_dementia",
+    "text": "alpha-synuclein aggregation raises dementia",
+    "claim": ".effect inclusionAssembly .pos (.phenotype dementia)",
+    "entity": "dementia"
+   },
+   "seed_pmids": [
+    "16328510",
+    "16964263",
+    "12244316",
+    "26942284"
+   ]
+  },
+  {
+   "id": "S-hallucinations",
+   "checklist": "symptoms",
+   "item_id": "HP:0000738",
+   "item_label": "Hallucinations",
+   "dismech_step": "4",
+   "agent": "Alpha-Synuclein Aggregation",
+   "effect": "raises",
+   "target": "Hallucinations",
+   "meaning": "Alpha-synuclein aggregation (Lewy bodies and Lewy neurites) in the temporal lobe, amygdala and cortex causes hallucinations in Parkinson's disease. The quote itself must name alpha-synuclein or Lewy pathology and the symptom, and say that the pathology causes, underlies or correlates with the symptom. Lewy pathology found without the symptom, or the symptom without the pathology, is not the link.",
+   "lean": {
+    "name": "aggregation_hallucinations",
+    "text": "alpha-synuclein aggregation raises hallucinations",
+    "claim": ".effect inclusionAssembly .pos (.phenotype hallucinations)",
+    "entity": "hallucinations"
+   },
+   "seed_pmids": [
+    "23526723",
+    "16964263",
+    "12244316",
+    "26942284"
+   ]
+  },
+  {
+   "id": "S-visualHallucination",
+   "checklist": "symptoms",
+   "item_id": "HP:0002367",
+   "item_label": "Visual hallucination",
+   "dismech_step": "4",
+   "agent": "Alpha-Synuclein Aggregation",
+   "effect": "raises",
+   "target": "Visual hallucination",
+   "meaning": "Alpha-synuclein aggregation (Lewy bodies and Lewy neurites) in the temporal lobe, amygdala and cortex causes visual hallucinations in Parkinson's disease. The quote itself must name alpha-synuclein or Lewy pathology and the symptom, and say that the pathology causes, underlies or correlates with the symptom. Lewy pathology found without the symptom, or the symptom without the pathology, is not the link.",
+   "lean": {
+    "name": "aggregation_visualHallucination",
+    "text": "alpha-synuclein aggregation raises visual hallucination",
+    "claim": ".effect inclusionAssembly .pos (.phenotype visualHallucination)",
+    "entity": "visualHallucination"
+   },
+   "seed_pmids": []
+  },
+  {
+   "id": "S-cognitiveImpairment",
+   "checklist": "symptoms",
+   "item_id": "HP:0100543",
+   "item_label": "Cognitive impairment",
+   "dismech_step": "4",
+   "agent": "Alpha-Synuclein Aggregation",
+   "effect": "raises",
+   "target": "Cognitive impairment",
+   "meaning": "Alpha-synuclein aggregation (Lewy bodies and Lewy neurites) in the cortex and limbic system causes cognitive impairment in Parkinson's disease. The quote itself must name alpha-synuclein or Lewy pathology and the symptom, and say that the pathology causes, underlies or correlates with the symptom. Lewy pathology found without the symptom, or the symptom without the pathology, is not the link.",
+   "lean": {
+    "name": "aggregation_cognitiveImpairment",
+    "text": "alpha-synuclein aggregation raises cognitive impairment",
+    "claim": ".effect inclusionAssembly .pos (.phenotype cognitiveImpairment)",
+    "entity": "cognitiveImpairment"
+   },
+   "seed_pmids": []
+  },
+  {
+   "id": "S-mentalDeterioration",
+   "checklist": "symptoms",
+   "item_id": "HP:0001268",
+   "item_label": "Mental deterioration",
+   "dismech_step": "4",
+   "agent": "Alpha-Synuclein Aggregation",
+   "effect": "raises",
+   "target": "Mental deterioration",
+   "meaning": "Alpha-synuclein aggregation (Lewy bodies and Lewy neurites) in the cortex and limbic system causes mental (cognitive) decline in Parkinson's disease. The quote itself must name alpha-synuclein or Lewy pathology and the symptom, and say that the pathology causes, underlies or correlates with the symptom. Lewy pathology found without the symptom, or the symptom without the pathology, is not the link.",
+   "lean": {
+    "name": "aggregation_mentalDeterioration",
+    "text": "alpha-synuclein aggregation raises mental deterioration",
+    "claim": ".effect inclusionAssembly .pos (.phenotype mentalDeterioration)",
+    "entity": "mentalDeterioration"
+   },
+   "seed_pmids": [
+    "18570303",
+    "23804577",
+    "26942284"
+   ]
+  },
+  {
+   "id": "S-hyposmia",
+   "checklist": "symptoms",
+   "item_id": "HP:0004409",
+   "item_label": "Hyposmia",
+   "dismech_step": "4",
+   "agent": "Alpha-Synuclein Aggregation",
+   "effect": "raises",
+   "target": "Hyposmia",
+   "meaning": "Alpha-synuclein aggregation (Lewy bodies and Lewy neurites) in the olfactory bulb and olfactory pathways causes hyposmia (reduced sense of smell) in Parkinson's disease. The quote itself must name alpha-synuclein or Lewy pathology and the symptom, and say that the pathology causes, underlies or correlates with the symptom. Lewy pathology found without the symptom, or the symptom without the pathology, is not the link.",
+   "lean": {
+    "name": "aggregation_hyposmia",
+    "text": "alpha-synuclein aggregation raises hyposmia",
+    "claim": ".effect inclusionAssembly .pos (.phenotype hyposmia)",
+    "entity": "hyposmia"
+   },
+   "seed_pmids": []
+  },
+  {
+   "id": "S-anosmia",
+   "checklist": "symptoms",
+   "item_id": "HP:0000458",
+   "item_label": "Anosmia",
+   "dismech_step": "4",
+   "agent": "Alpha-Synuclein Aggregation",
+   "effect": "raises",
+   "target": "Anosmia",
+   "meaning": "Alpha-synuclein aggregation (Lewy bodies and Lewy neurites) in the olfactory bulb and olfactory pathways causes anosmia (loss of the sense of smell) in Parkinson's disease. The quote itself must name alpha-synuclein or Lewy pathology and the symptom, and say that the pathology causes, underlies or correlates with the symptom. Lewy pathology found without the symptom, or the symptom without the pathology, is not the link.",
+   "lean": {
+    "name": "aggregation_anosmia",
+    "text": "alpha-synuclein aggregation raises anosmia",
+    "claim": ".effect inclusionAssembly .pos (.phenotype anosmia)",
+    "entity": "anosmia"
+   },
+   "seed_pmids": []
+  },
+  {
+   "id": "S-constipation",
+   "checklist": "symptoms",
+   "item_id": "HP:0002019",
+   "item_label": "Constipation",
+   "dismech_step": "4",
+   "agent": "Alpha-Synuclein Aggregation",
+   "effect": "raises",
+   "target": "Constipation",
+   "meaning": "Alpha-synuclein aggregation (Lewy bodies and Lewy neurites) in the enteric nervous system and the dorsal motor nucleus of the vagus causes constipation in Parkinson's disease. The quote itself must name alpha-synuclein or Lewy pathology and the symptom, and say that the pathology causes, underlies or correlates with the symptom. Lewy pathology found without the symptom, or the symptom without the pathology, is not the link.",
+   "lean": {
+    "name": "aggregation_constipation",
+    "text": "alpha-synuclein aggregation raises constipation",
+    "claim": ".effect inclusionAssembly .pos (.phenotype constipation)",
+    "entity": "constipation"
+   },
+   "seed_pmids": [
+    "12244316"
+   ]
+  },
+  {
+   "id": "S-dysphagia",
+   "checklist": "symptoms",
+   "item_id": "HP:0002015",
+   "item_label": "Dysphagia",
+   "dismech_step": "4",
+   "agent": "Alpha-Synuclein Aggregation",
+   "effect": "raises",
+   "target": "Dysphagia",
+   "meaning": "Alpha-synuclein aggregation (Lewy bodies and Lewy neurites) in the pharyngeal nerves and the brainstem swallowing centres causes dysphagia (difficulty swallowing) in Parkinson's disease. The quote itself must name alpha-synuclein or Lewy pathology and the symptom, and say that the pathology causes, underlies or correlates with the symptom. Lewy pathology found without the symptom, or the symptom without the pathology, is not the link.",
+   "lean": {
+    "name": "aggregation_dysphagia",
+    "text": "alpha-synuclein aggregation raises dysphagia",
+    "claim": ".effect inclusionAssembly .pos (.phenotype dysphagia)",
+    "entity": "dysphagia"
+   },
+   "seed_pmids": [
+    "20853184",
+    "23804577",
+    "26942284"
+   ]
+  },
+  {
+   "id": "S-autonomicDysfunction",
+   "checklist": "symptoms",
+   "item_id": "HP:0012332",
+   "item_label": "Abnormal autonomic nervous system physiology",
+   "dismech_step": "4",
+   "agent": "Alpha-Synuclein Aggregation",
+   "effect": "raises",
+   "target": "Abnormal autonomic nervous system physiology",
+   "meaning": "Alpha-synuclein aggregation (Lewy bodies and Lewy neurites) in the autonomic nervous system (sympathetic ganglia, cardiac nerves, vagal nuclei) causes autonomic dysfunction (orthostatic hypotension, bladder, bowel or sweating problems) in Parkinson's disease. The quote itself must name alpha-synuclein or Lewy pathology and the symptom, and say that the pathology causes, underlies or correlates with the symptom. Lewy pathology found without the symptom, or the symptom without the pathology, is not the link.",
+   "lean": {
+    "name": "aggregation_autonomicDysfunction",
+    "text": "alpha-synuclein aggregation raises abnormal autonomic nervous system physiology",
+    "claim": ".effect inclusionAssembly .pos (.phenotype autonomicDysfunction)",
+    "entity": "autonomicDysfunction"
+   },
+   "seed_pmids": [
+    "26942284"
+   ]
+  },
+  {
+   "id": "S-nigralGliosis",
+   "checklist": "symptoms",
+   "item_id": "HP:0011960",
+   "item_label": "Substantia nigra gliosis",
+   "dismech_step": "8",
+   "agent": "Neuroinflammation",
+   "effect": "raises",
+   "target": "Substantia nigra gliosis",
+   "meaning": "Neuroinflammation (activated microglia and astrocytes, raised inflammatory cytokines in the brain) causes gliosis of the substantia nigra (proliferation of reactive astrocytes and microglia there) in Parkinson's disease. The quote itself must name the inflammation (microglia, astrocytes, cytokines, neuroinflammation) and the symptom, and say that the inflammation causes, underlies or correlates with it.",
+   "lean": {
+    "name": "inflammation_nigralGliosis",
+    "text": "neuroinflammation raises substantia nigra gliosis",
+    "claim": ".effect neuroinflammation .pos (.phenotype nigralGliosis)",
+    "entity": "nigralGliosis"
+   },
+   "seed_pmids": [
+    "11222808"
+   ]
+  },
+  {
+   "id": "S-depression",
+   "checklist": "symptoms",
+   "item_id": "HP:0000716",
+   "item_label": "Depression",
+   "dismech_step": "8",
+   "agent": "Neuroinflammation",
+   "effect": "raises",
+   "target": "Depression",
+   "meaning": "Neuroinflammation (activated microglia and astrocytes, raised inflammatory cytokines in the brain) causes depression in Parkinson's disease. The quote itself must name the inflammation (microglia, astrocytes, cytokines, neuroinflammation) and the symptom, and say that the inflammation causes, underlies or correlates with it.",
+   "lean": {
+    "name": "inflammation_depression",
+    "text": "neuroinflammation raises depression",
+    "claim": ".effect neuroinflammation .pos (.phenotype depression)",
+    "entity": "depression"
+   },
+   "seed_pmids": [
+    "18570303",
+    "12244316",
+    "26942284",
+    "36073231"
+   ]
+  }
+ ]
+}

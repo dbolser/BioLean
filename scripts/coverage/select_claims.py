@@ -89,10 +89,15 @@ def terms(text: str) -> list[str]:
     return [_stem(w) for w in re.findall(r"[a-z0-9]+", text.lower()) if w not in _STOP and len(w) > 1]
 
 
+# Statements the retriever does not offer yet. G1.11b's Kimball claims wait here until the selector and judge rerun
+# (the `claude` CLI login expired); then empty this, rerun both and set the G1 counts in tests/test_coverage_g1.py.
+NOT_YET_SELECTABLE = ("BioLean.Lib.TextbookClaimsKimball.",)
+
+
 @cache
 def _index() -> tuple[list[str], list[collections.Counter], dict[str, float], float]:
     st = readback.statements()
-    ids = sorted(s for s in st if st[s].compiled)
+    ids = sorted(s for s in st if st[s].compiled and not st[s].module.startswith(NOT_YET_SELECTABLE))
     docs = [collections.Counter(terms(f"{readback.readback(s)} {st[s].text}")) for s in ids]
     df = collections.Counter(t for d in docs for t in d)
     n = len(docs)

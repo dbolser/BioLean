@@ -59,3 +59,44 @@ def test_parkinsons_join_links_name_checklist_items() -> None:
             ids = {r[column] for r in csv.DictReader(f, delimiter="\t")}
         ours = [k["item_id"] for k in links if k["checklist"] == kind]
         assert ours and set(ours) <= ids, kind
+
+
+def test_render_symptom_joins(tmp_path: Path) -> None:
+    links = {
+        "lean": {"namespace": "N", "join_imports": ["M.Chain"]},
+        "links": [
+            {"id": "S-a", "checklist": "symptoms", "lean": {"name": "step_a", "claim": ".effect st .pos (.phenotype a)",
+                                                             "via": {"rule": "viaPhenotype", "from": "lit up_st"}}},
+            {"id": "S-b", "checklist": "symptoms", "lean": {"name": "step_b", "claim": ".effect st .pos (.phenotype b)"}},
+            {"id": "S-c", "checklist": "symptoms", "lean": {"name": "step_c", "claim": ".effect st .pos (.phenotype c)"}},
+        ],
+    }  # fmt: skip
+    lp, sp = tmp_path / "links.json", tmp_path / "S.lean"
+    lp.write_text(json.dumps(links), encoding="utf-8")
+    sp.write_text("".join(f"def {n} : Statement where\n" for n in ("step_a", "step_b")), encoding="utf-8")
+    out = render(lp, sp)
+    assert "import M.Chain\n" in out
+    assert "def join_step_a :=\n  viaPhenotype (lit up_st) (lit step_a)" in out
+    assert "def join_step_b : Derivation (.effect st .pos (.phenotype b)) := lit step_b" in out
+    assert "-- step_c: no statement, no join." in out
+
+
+def test_symptom_seeds_from_the_checklist_reference_column(tmp_path: Path) -> None:
+    from symptom_seeds import add_seeds, hpo_pmids
+
+    tsv = tmp_path / "symptoms.tsv"
+    tsv.write_text("hpo_id\treference\nHP:1\tPMID:5;OMIM:9\nHP:1\tPMID:5;PMID:7\nHP:2\tORPHA:3\n", encoding="utf-8")
+    pm = hpo_pmids(tsv)
+    assert pm == {"HP:1": ["5", "7"]}
+    links = {"links": [{"checklist": "symptoms", "item_id": "HP:1"}, {"checklist": "symptoms", "item_id": "HP:2"},
+                       {"checklist": "genes", "item_id": "HGNC:1"}]}  # fmt: skip
+    assert add_seeds(links, pm) == 1
+    assert [k.get("seed_pmids") for k in links["links"]] == [["5", "7"], [], None]
+
+
+def test_parkinsons_symptom_links_name_checklist_symptoms() -> None:
+    links = json.loads((REPO_ROOT / "data/evidence/parkinsons_symptom_links.json").read_text(encoding="utf-8"))["links"]
+    with (REPO_ROOT / "data/diseases/checklists/parkinsons/symptoms.tsv").open(encoding="utf-8") as f:
+        ids = {r["hpo_id"] for r in csv.DictReader(f, delimiter="\t")}
+    assert len({k["id"] for k in links}) == len(links) and len({k["lean"]["name"] for k in links}) == len(links)
+    assert {k["item_id"] for k in links} <= ids
