@@ -16,7 +16,8 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
   mates filed under competition for survival. A second read the rows whole and found 8 points, 7 new (favourable alleles, wide
   variation, one species per population). 17 fixed with a local species taxon, the niche (not each adaptation) set by
   both conditions, allele copies, and new claims; 1 declined (the phenotype depends on the environment is AQA's
-  definition). 3.4's claims still use the rank (G1.9j).
+  definition). 3.4's claims still use the rank (G1.9j). Codex's review: `count` and `atLeast` count parts, so
+  "a population has 1 species" put a species inside a population; restated, no verdict moved.
 - **No formula needed.** Hardy-Weinberg (3.7.2-4, -5) and the population estimate (3.7.4-12) are maths rows, outside
   G1's knowledge rows; no plain row of 3.7 needed a difference or ratio of quantities. `docs/g1-judge.md`, "Section
   3.7, plain rows".

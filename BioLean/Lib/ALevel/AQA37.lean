@@ -187,12 +187,6 @@ def aqa_3_7_2_2_a : Statement where
   text := "A population is made up of organisms"
   claim := .rel Rel.hasPart e_PCO_0000001 e_NCBITaxon_131567
   evidence := []
-/-- The members of a population are of one species -/
-def aqa_3_7_2_2_a2 : Statement where
-  id := "aqa-3.7.2-2.a2"
-  text := "The members of a population are of one species"
-  claim := .count e_PCO_0000001 e_BLN_species 1
-  evidence := []
 /-- A population occupies a particular space -/
 def aqa_3_7_2_2_b : Statement where
   id := "aqa-3.7.2-2.b"
@@ -427,11 +421,17 @@ def aqa_3_7_4_1_a : Statement where
   text := "A community is made up of populations"
   claim := .rel Rel.hasPart e_PCO_0000002 e_PCO_0000001
   evidence := []
-/-- A community has populations of at least two species -/
+/-- A community has at least two populations -/
 def aqa_3_7_4_1_b : Statement where
   id := "aqa-3.7.4-1.b"
-  text := "A community has populations of at least two species"
-  claim := .atLeast e_PCO_0000002 e_BLN_species 2
+  text := "A community has at least two populations"
+  claim := .atLeast e_PCO_0000002 e_PCO_0000001 2
+  evidence := []
+/-- A community is not part of one species: its populations are of different species -/
+def aqa_3_7_4_1_b2 : Statement where
+  id := "aqa-3.7.4-1.b2"
+  text := "A community is not part of one species: its populations are of different species"
+  claim := .notRel Rel.partOf e_PCO_0000002 e_BLN_species
   evidence := []
 /-- An ecosystem includes a community -/
 def aqa_3_7_4_1_c : Statement where

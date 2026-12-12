@@ -29,7 +29,6 @@ aqa-3.7.1-5.e	3.7.1-5	.rel #char (@locus.refine #char @heterozygous) @different_
 aqa-3.7.2-1.a	3.7.2-1	.atLeast @species @population 1	Every species has at least one population
 aqa-3.7.2-1.b	3.7.2-1;3.7.2-2	.rel #partof @population @species	Every population belongs to one species
 aqa-3.7.2-2.a	3.7.2-2	.rel #part @population @organisms	A population is made up of organisms
-aqa-3.7.2-2.a2	3.7.2-2	.count @population @species 1	The members of a population are of one species
 aqa-3.7.2-2.b	3.7.2-2	.rel #loc @population @habitat	A population occupies a particular space
 aqa-3.7.2-2.c	3.7.2-2	.rel #char @population @particular_time	A population exists at a particular time
 aqa-3.7.2-2.d	3.7.2-2	.rel #cap @population @interbreeding	The members of a population can interbreed
@@ -69,7 +68,8 @@ aqa-3.7.3-6.e	3.7.3-6	.rel #out @speciation @new_species	Speciation gives a new 
 aqa-3.7.3-6.f	3.7.3-6	.rel #isa @new_species @species	A new species is a species
 aqa-3.7.3-6.g	3.7.3-6	.rel #derives @new_species @species	A new species arises from an existing species
 aqa-3.7.4-1.a	3.7.4-1	.rel #part @community @population	A community is made up of populations
-aqa-3.7.4-1.b	3.7.4-1	.atLeast @community @species 2	A community has populations of at least two species
+aqa-3.7.4-1.b	3.7.4-1	.atLeast @community @population 2	A community has at least two populations
+aqa-3.7.4-1.b2	3.7.4-1	.notRel #partof @community @species	A community is not part of one species: its populations are of different species
 aqa-3.7.4-1.c	3.7.4-1	.rel #part @ecosystem @community	An ecosystem includes a community
 aqa-3.7.4-1.d	3.7.4-1	.rel #part @ecosystem @abiotic_component	An ecosystem includes the non-living components of the environment
 aqa-3.7.4-1.e	3.7.4-1	.quant .some (.rel #char @ecosystem @very_small)	Some ecosystems are very small
