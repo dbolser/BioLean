@@ -48,7 +48,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 - **G3.13 Parkinson's symptoms joined** (Opus, delegated thread, 2026-12-12 08:19 UTC).
 - **G1.11b Compile the Kimball claims** (Opus, PR 41, 2026-12-12 07:20 UTC).
-- **G1.9a review fixes** (Opus, PR 44, 2026-12-12 08:28 UTC).
 - **G2.17b Functions from the CL definitions' own text** (Opus, delegated, 2026-12-12 09:0x UTC).
 - **G1.9b AQA section 3.3 plain rows** (Opus, delegated, 2026-12-12 09:0x UTC).
 
