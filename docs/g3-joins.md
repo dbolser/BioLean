@@ -834,7 +834,7 @@ into `Chains.lean`: step links chained onto the symptom joins (G3.10b), with a g
 Against the numbers when the task was set (before G3.10d): symptoms 3 of 45, genes 7 of 72, treatments 30 of 55,
 steps 3 of 16; G3.10c alone, on G3.10b's symptoms, gave steps 7 of 16.
 
-- **New steps (5):** 3 hypoxic microenvironment and 4 glycolytic reprogramming (to anemia, arthritis and fever, via
+- **New steps (5):** 3 hypoxic microenvironment and 4 glycolytic reprogramming (to anemia, arthritis, fever, joint stiffness and weight loss, via
   cytokines), 5 lactate signalling (to osteolysis, via synovial hyperplasia), 12 mucosal dysbiosis and 13 neutrophil
   hypercitrullination (to ACPA via NETs, to rheumatoid factor, vasculitis and low neutrophil count via B cells).
 - **Gene chains.** 2 genes reach a symptom at the bar, but directly, with no step link: PADI4 (NETs to ACPA) and IRF4
