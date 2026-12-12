@@ -193,6 +193,22 @@ Rerun (cached, so free):
         BioLean/Stress/Parkinsons/SymptomStatements.lean BioLean/Stress/Parkinsons/SymptomJoins.lean
     scripts/dev/lake.sh build BioLean.Stress.Parkinsons.SymptomJoins
 
+## Without the `claude` login: the pending route (C13b)
+
+`link_evidence.py run` and `check` take `--pending FILE`. Uncached model calls go to FILE instead of
+`claude -p`; a link that waits on one gets no new marks (its earlier rows in `marks.tsv` stay), and
+the summary's `links_pending` says how many wait. Subagents answer the calls, `fill` caches them,
+and the same command runs again. A link takes at most three rounds (queries; extraction; checks),
+seeded links too: in pending mode the search is asked for alongside the seeds. Replies cached
+before C13b still answer.
+
+    P=pending.json; B=batches
+    uv run python scripts/evidence/link_evidence.py run --links L.json --out OUT ... --pending $P
+    uv run python -m biolean.model_calls split $P $B          # one batch file and brief per subagent
+    # one subagent per batch (Agent tool, model = the batch's model), each writes $B/<model>-NN.answers.json
+    uv run python -m biolean.model_calls fill $P $B/haiku-01.answers.json --model haiku
+    # repeat from the first line until it prints "no model call pending"
+
 ## How to rerun (genes and treatments)
 
     uv run python scripts/diseases/chembl_mechanisms.py parkinsons

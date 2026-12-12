@@ -2,6 +2,19 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-12 (C13b, evidence search through subagents)
+
+- **`scripts/evidence/link_evidence.py` no longer needs the `claude` login.** `run` and `check` take `--pending FILE`
+  (C13's route: `split`, subagents, `fill`, rerun). `biolean.model_calls.ModelCalls` now takes a script's own cache
+  file and answer field, so the evidence cache written before stays valid: G3.13's tremor link reran with no call
+  pending and the same marks.
+- **Three rounds at most per link**, since the stages depend on each other (queries, then extraction, then checks).
+  Each stage records all its calls before stopping, and a link with seed papers asks for its search beside the seeds,
+  which would otherwise take five rounds. A link that waits keeps its earlier marks rows.
+- **Proof:** the Parkinson's nigral gliosis link (3 queries, 8 papers) through three rounds of Haiku subagents (1, 2
+  and 2 calls): 9 papers read, 3 quotes, none sound (the quotes report gliosis beside inflammation or as its marker,
+  never inflammation causing it). The rerun took 0.4 s with every call from the cache. Nothing paid.
+
 ## 2026-12-12 (G1.9c, AQA section 3.4 plain rows)
 
 - **G1 20.3 to 33.9 percent (61 to 102 of 301 AQA knowledge rows).** 208 claims written by Opus for the 34 plain rows

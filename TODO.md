@@ -46,7 +46,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
-- **C13b Subagent route for `scripts/evidence/link_evidence.py`** (Opus 5.5 delegate, branch `t3/c1dce77a`, 2026-12-12).
 - **G3.12 ChEMBL drug-to-target links for every disease** (PR 60, Opus 5.5 delegate, 2026-12-12 12:0x UTC; checks green, babysitting).
 - **G1.11b Compile the Kimball claims** (PR 41; Opus review-fix agent for its 13 CodeRabbit threads, 2026-12-12 09:5x UTC).
 
@@ -58,6 +57,10 @@ needs first, and the model tier. "after X" means X must be merged first.
 Days 1 to 3:
 - **C10b Opt-in Attack2 CI on a larger runner** (code, small; after C11b). Try a manual `Attack2` job on a
   runner sized for the measured 20.8 GB Lean peak. The default CI runner measured in C10 has 15,700 MiB.
+- **C13c `link_evidence.py --ids` keeps the other links' rows** (code, small; from C13b). A run with `--ids` rewrites
+  `marks.tsv`, `summary.json` and the Lean file with only those links, so rerunning two links into a shared output
+  directory drops the rest. Keep the other links' rows (as a pending link's are kept) and render Lean for every link
+  in the links file.
 - **G1.9b AQA section 3.3 plain rows: finish** (code, small; ready, subagent route). Branch
   `t3/aqa-3-3-organisms-exchange` (pushed): only 5 of 3.3's 26 knowledge rows are plain; 92 claims written, `ALevel`
   builds. Rebase on main first (C13 adds `--pending` to `select_claims.py` and `judge.py`; G1.9c adds 3.4's claims
@@ -76,11 +79,11 @@ Days 1 to 3:
 - **G2.9f Papers for the 53 OMIM diseases whose immune symptoms cite only OMIM** (bulk; from G2.9d). Symptoms still
   cap the inborn-errors share: 131 rows have none, 76 have no step. 53 rows' OMIM diseases have immune HPO annotations,
   but they are automatic (IEA) or cite OMIM only. Search Europe PMC for one (disease, term) pair per row with the G3.5
-  checker (`scripts/evidence/link_evidence.py`); needs the `claude` CLI login or C13b. Up to 46 rows gain (those with a step).
+  checker (`scripts/evidence/link_evidence.py`), models through the pending route (C13b): add `--pending P.json` to `link_evidence.py run` or `check`, then `uv run python -m biolean.model_calls split P.json B`, one subagent per batch (Agent tool, the batch's model), `uv run python -m biolean.model_calls fill P.json B/<model>-NN.answers.json --model <model>`, and rerun; at most three rounds (`docs/g3-joins.md`, "Without the `claude` login"). Up to 46 rows gain (those with a step).
 - **G2.9h Symptoms from case reports for the 37 inborn errors with a step but no disease** (bulk; from G2.9g).
   No database has a disease for them (OMIM, MONDO, Orphanet June 2026; `iei_stated.tsv` `none`, `conflict`,
   `ambiguous` with `step_papers` > 0). Find the gene's first case report in Europe PMC and check one immune symptom
-  with the G3.5 checker (`scripts/evidence/link_evidence.py`); needs the `claude` CLI login or C13b. Up to 37 rows gain.
+  with the G3.5 checker (`scripts/evidence/link_evidence.py`), models through the pending route (C13b): add `--pending P.json` to `link_evidence.py run` or `check`, then `uv run python -m biolean.model_calls split P.json B`, one subagent per batch (Agent tool, the batch's model), `uv run python -m biolean.model_calls fill P.json B/<model>-NN.answers.json --model <model>`, and rerun; at most three rounds (`docs/g3-joins.md`, "Without the `claude` login"). Up to 37 rows gain.
   Step out first (coordinator rule 4, 2026-12-12 09:5x UTC): UniProt's "Involvement in disease" notes name the
   disease and cite the case report (ECO:0000269) for most IEI genes; G2.13 fetches them. Use those PMIDs as the
   case reports before any Europe PMC search. G2.13 (PR 51) result: the set is now 42 rows (5 rows gained a UniProt
@@ -94,7 +97,7 @@ Days 1 to 3:
 - **G2.13d Steps from papers for the last 9 step-less inborn errors with a symptom** (bulk, small; from G2.13b). FAT4,
   PAX1, SAMD9L, SASH3, SP110, ZBTB24 (no experimental GO, no cited UniProt Function note, no Reactome reaction) and the
   RNA genes RNU4ATAC, RNU7-1, SNORA31 (GO has only IEA lines or none). Each needs one paper showing what the gene
-  product does, checked with the G3.5 checker (`scripts/evidence/link_evidence.py`); needs the `claude` CLI login or C13b.
+  product does, checked with the G3.5 checker (`scripts/evidence/link_evidence.py`), models through the pending route (C13b): add `--pending P.json` to `link_evidence.py run` or `check`, then `uv run python -m biolean.model_calls split P.json B`, one subagent per batch (Agent tool, the batch's model), `uv run python -m biolean.model_calls fill P.json B/<model>-NN.answers.json --model <model>`, and rerun; at most three rounds (`docs/g3-joins.md`, "Without the `claude` login").
   Step out first: UniProt's disease notes for these genes cite the case reports (`iei_uniprot.tsv`), which often
   show the molecular defect. Up to 9 rows gain.
 - **G2.9i Three remaining ambiguous rows** (from G2.9g and G2.13c). POLR3A and SH2B3 fit no available candidate
@@ -108,8 +111,8 @@ Days 1 to 3:
   conventional dendritic cell, natural and CD8 CD25 regulatory T cells, tonsil centroblast, transitional and T1 B cells,
   MAIT cell, uterine NK 1 and 2: phrase and GO term are pinned in `data/immunology/cell_def_functions.tsv`. Search
   Europe PMC beyond the cited papers with the G3.5 searcher (`scripts/evidence/link_evidence.py`), one link per cell
-  (`cell capable_of process`); Haiku checks, Opus rechecks, species recorded. Up to 11 cells. Needs the `claude` CLI
-  login or C13b (the search is `link_evidence.py`).
+  (`cell capable_of process`); Haiku checks, Opus rechecks, species recorded. Up to 11 cells. Models through the
+  pending route (C13b): add `--pending P.json` to `link_evidence.py run` or `check`, then `uv run python -m biolean.model_calls split P.json B`, one subagent per batch (Agent tool, the batch's model), `uv run python -m biolean.model_calls fill P.json B/<model>-NN.answers.json --model <model>`, and rerun; at most three rounds (`docs/g3-joins.md`, "Without the `claude` login").
 - **G2.17e The other 160 cells have no function in their definition** (step out first; from G2.17b). Rule 4 is spent
   for them (G2.17, G2.17b). Most are marker-defined subsets (CD38-positive naive B cell, DN2b thymocyte). Before any
   search, ask Dan whether a marker-defined subset may take its parent's function (the is_a question under Blocked): it
@@ -182,15 +185,21 @@ Days 6 to 10:
   A matching PMID-cited SIGNOR edge needs only the quote check. G3.14 found zero, so search all 59 pending links
   (the earlier estimate was 56; see `docs/g3-joins.md`).
   Models (G3.6): `run --searcher-model haiku --checker-model haiku --link-workers 5`, then Opus re-checks the
-  quotes marked sound (`check --checker-model opus`); about $2 search and $4 re-check for the batch.
+  quotes marked sound (`check --checker-model opus`); about $2 search and $4 re-check for the batch. Without the
+  `claude` login, both through the pending route (C13b): add `--pending P.json` to `link_evidence.py run` or `check`, then `uv run python -m biolean.model_calls split P.json B`, one subagent per batch (Agent tool, the batch's model), `uv run python -m biolean.model_calls fill P.json B/<model>-NN.answers.json --model <model>`, and rerun; at most three rounds (`docs/g3-joins.md`, "Without the `claude` login").
 - **G3.8b Parkinson's: the last genes and treatments** (bulk; G3.8 merged, ready). Genes 11 of 15, treatments 18 of
   29. One paper short: LRRK2, FBXO7, VPS13C, MAPT, ropinirole, biperiden. No sound quote: istradefylline,
   trihexyphenidyl, benztropine. Not searched: atropine, ethopropazine, methixene, orphenadrine, procyclidine.
   Next step: add the 5 unsearched drugs to `data/evidence/parkinsons_join_links.json` (resting tremor, as
   trihexyphenidyl), rerun with `--max-papers 48` for the 9 short links (cached papers cost nothing), at most 5
-  searches side by side (Europe PMC answered 503 at 14). Commands: `docs/g3-joins.md`, "How to rerun".
-- **G3.13b Parkinson's: the next symptoms** (bulk; G3.13 merged; needs the `claude` CLI login or C13b).
-  Next step: run the 2 links that did not run (`--ids S-nigralGliosis,S-depression`), then the 16 one paper short or
+  searches side by side (Europe PMC answered 503 at 14). Commands: `docs/g3-joins.md`, "How to rerun". Without the
+  `claude` login, models through the pending route (C13b): add `--pending P.json` to `link_evidence.py run` or `check`, then `uv run python -m biolean.model_calls split P.json B`, one subagent per batch (Agent tool, the batch's model), `uv run python -m biolean.model_calls fill P.json B/<model>-NN.answers.json --model <model>`, and rerun; at most three rounds (`docs/g3-joins.md`, "Without the `claude` login").
+- **G3.13b Parkinson's: the next symptoms** (bulk; G3.13 merged; ready). Models through the pending route (C13b): add `--pending P.json` to `link_evidence.py run` or `check`, then `uv run python -m biolean.model_calls split P.json B`, one subagent per batch (Agent tool, the batch's model), `uv run python -m biolean.model_calls fill P.json B/<model>-NN.answers.json --model <model>`, and rerun; at most three rounds (`docs/g3-joins.md`, "Without the `claude` login").
+  Run all links into `data/evidence/parkinsons/symptoms`, not `--ids` (a run with `--ids` rewrites `marks.tsv` with
+  only those links; the 31 done links are cached, so free). C13b's proof found both links below already cached with
+  `--searcher-model haiku --checker-model haiku --max-papers 12` (nigral gliosis 13 papers, depression 16, 0 sound
+  each); G3.13's setup (Sonnet searcher) has not run them.
+  Next step: run the 2 links that did not run (S-nigralGliosis, S-depression; all links, as above), then the 16 one paper short or
   below after review (dementia, akinesia, pill-rolling tremor, dystonia, hypomimic face, shuffling gait, hypokinesia, monotonic speech, micrographia, weak voice, urinary urgency,
   hallucinations, mental deterioration, hyposmia, anosmia, dysphagia) with `--max-papers 48` (cached papers are free).
   Then add links for the next symptoms by HPO subtype count (`docs/g3-joins.md`, "G3.13"): sleep disturbance, anxiety,
@@ -266,7 +275,7 @@ Any time:
   `claude -p`; it now answers "this login reached its time limit and cannot be renewed". Run `claude auth login`, or
   `claude setup-token` and set `CLAUDE_CODE_OAUTH_TOKEN` for unattended jobs. No task waits on it any more for the
   G1 judge, the selector and `def_functions.py`: they take `--pending` (C13, `biolean/model_calls.py`), and subagents
-  answer the calls. The `link_evidence.py` tasks (G2.9f, G2.9h, G2.13d, G2.17d, G3.7, G3.8b, G3.13b) wait on it or C13b.
+  answer the calls. Nor for `link_evidence.py` (G2.9f, G2.9h, G2.13d, G2.17d, G3.7, G3.8b, G3.13b): C13b, PR PRNUM.
 - **Do mouse papers count for the cells share (from G2.17)?** MGI's GO annotations give 8 more cells a function, each
   stated for the cell in mouse with mouse evidence (share 69 to 77); G2.17b adds 3 more on mouse evidence (83 with
   mouse, 72 without). The plan (2.3) proposed counting a human statement
@@ -362,6 +371,12 @@ Any time:
 
 ## Done (last 7 days)
 
+- 2026-12-12 pull request PRNUM (C13b, Opus 5.5): **`link_evidence.py` runs without the `claude` login.** `run` and
+  `check` take `--pending FILE`; `ModelCalls` takes the script's own cache keys and record field, so every reply cached
+  before still answers (G3.13's S-tremor reran with 0 calls pending and identical marks). A link takes at most three
+  rounds (queries, extraction, checks), seeded links too; a waiting link keeps its earlier `marks.tsv` rows and the
+  summary counts `links_pending`. Proof: S-nigralGliosis with 3 queries, 8 papers, through three rounds of Haiku
+  subagents (1, 2 and 2 calls): 9 papers, 3 quotes, 0 sound; the rerun read everything from cache (0.4 s).
 - 2026-12-12 pull request 61 (G1.9c, Opus 5.5): AQA section 3.4 plain rows written row by row. **G1 20.3 to 33.9
   percent (61 to 102 of 301); all 34 plain rows of 3.4 said whole** by Haiku and by Opus (second judge, same verdict on
   40 of 42). 208 claims, all compiled first time; 2.3 new local terms a row. An Opus review found 31 claims false as
