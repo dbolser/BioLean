@@ -12,7 +12,7 @@ from scripts.coverage import facts, g1, judge, readback, select_claims
 
 def test_every_textbook_statement_reads_back() -> None:
     st = readback.statements()
-    assert len(st) == 1965  # 2,071 definitions; 106 ids restated in round 3 replace round 2's
+    assert len(st) == 2195  # 2,071 OpenStax definitions (106 ids restated in round 3 replace round 2's) + 230 Kimball
     assert all(s.compiled for s in st.values())
     for sid in st:
         text = readback.readback(sid)

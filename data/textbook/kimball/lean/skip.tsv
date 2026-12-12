@@ -1,0 +1,2 @@
+# id	why Lean rejected it (scripts/textbook/kimball_lean.py; G1.11b)
+kimball-17.2A-s5-1	RO domain: respiration (a process) "produces" CO2 (a chemical); produces wants a continuant subject. Should be has output
