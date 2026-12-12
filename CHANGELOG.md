@@ -2,6 +2,34 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-12 (G2.16b: checked quotes for the cells whose definition cites no paper)
+
+- **Cells share: 99 to 105 of 576 (18.2 percent); without mouse evidence 86 to 88** (on top of G2.17d; 92 to 98 and 81
+  to 83 before it). G2's headline moves with it. The 6 cells: dendritic cell, gamma-delta T cell (both on quotes about no species or human cells), alveolar macrophage, DN3
+  thymocyte, double-positive alpha-beta thymocyte and CD11b-positive dendritic cell (each with at least one piece only
+  in mouse cells). Of the 33 cells with lineage, a marker and a function in CL but no definition paper, 27 stay out: 14
+  lack only a lineage quote, 3 only a marker quote, 6 both, and 4 also a function with a paper.
+- **Method.** `link_evidence.py` gained a cell mode (`"kind": "cell"`): one statement per cell and missing piece (33
+  is_a, 20 marker, 5 function, for the 5 cells whose functions carry no paper), any one of the cell's CL objects
+  allowed; the checker must name that object and the species the quote is about, and a quote about a broader or narrower
+  population does not count. `need` 1: one sound paper settles a statement. Step out first: each statement was seeded
+  with up to 12 papers already in the repository (kin's definition papers, CL comment PMIDs, HuBMAP row papers, GO
+  function papers), 240 read; seeds settled 5 statements and gave 5 of the 36 confirmed quotes. The rest came from
+  Europe PMC (4 queries, relevance and most cited, 24 papers a statement): 1,502 papers read in all.
+- **Haiku against Opus (rule 5, as G3.6 and G2.17b).** Haiku proposed 265 quotes, all word for word in their papers,
+  and marked 89 sound. Opus rechecked the 89 and kept 38: 40 say the statement only in part (a narrower or broader
+  population, the marker as a sorting gate, a list of subsets), 11 not at all. Haiku is too lenient alone, again. My own
+  read of the 38 rejected one more (Gr1-high myeloid suppressor cell, PMID 22039302: it names CD11b+ Gr1-high cells but
+  never calls them suppressor cells; `cell_quotes_rejected.tsv`), and Codex's review of PR 84 one more (PMID 43086401 is
+  about fetal-derived alveolar macrophages, a narrower population). Neither moved a cell. 36 quotes on 18 statements,
+  15 cells.
+- **Species:** 19 quotes are about mouse cells, 12 name no species (reviews, general statements), 4 human, 1 other (left
+  out). Mouse quotes state the CL statement for the cell in a mouse context, with `taxon := mouse`, as MGI's functions;
+  the share without mouse now drops mouse evidence in all three groups, not only functions (no earlier cell changes).
+- About 4.1 M Haiku and 0.37 M Opus subagent tokens through the pending route (C13b); the `claude` CLI login is still
+  expired. Europe PMC took 7 to 9 s a query; a full text it fails to serve is now asked for once per run, not once per
+  statement (each failure cost 31 s of retries).
+
 ## 2026-12-12 (G1.12h and G1.12i: Opus settles the judge's margin rows; OCR A to 3 draws)
 
 - **G1 199 to 192 of 301 (66.1 to 63.8 percent).** The 16 AQA rows whose 3 Haiku draws split on whole now take one Opus
