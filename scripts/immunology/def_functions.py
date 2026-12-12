@@ -30,6 +30,7 @@ then `agree`; only then run all.
 Usage:
   uv run python scripts/immunology/def_functions.py run --model haiku [--sample 20 --seed 1]
   uv run python scripts/immunology/def_functions.py agree
+When `claude -p` cannot run, add `--pending FILE` and answer FILE with subagents (biolean/model_calls.py).
 """
 import argparse, collections, csv, hashlib, json, pathlib, random, re, sys, threading, time, urllib.parse
 from concurrent.futures import ThreadPoolExecutor
@@ -39,7 +40,8 @@ sys.path.insert(0, str(pathlib.Path(__file__).parent))
 sys.path.insert(0, str(ROOT / 'scripts' / 'evidence'))
 import build_lists as bl  # noqa: E402
 import import_cl as ic  # noqa: E402
-from link_evidence import ClaudeCLI, find_quote, norm, plain  # noqa: E402
+from link_evidence import find_quote, norm, plain  # noqa: E402
+from biolean.model_calls import ModelCalls, Pending  # noqa: E402
 
 OUT = ROOT / 'data' / 'immunology' / 'cell_def_functions.tsv'
 REF = ROOT / 'data' / 'immunology' / 'cell_def_functions_reference.tsv'
@@ -147,25 +149,13 @@ def abstract(pmid):
     return cached('epmc', pmid, get)
 
 
-class Pending(Exception):
-    """A model call with no cached answer, in `--pending` mode."""
-
-
-PENDING = None  # in `--pending` mode, the list uncached model calls are written to instead of run
+MODEL = ModelCalls(CACHE, PROMPT_VERSION)  # `run --pending` records uncached calls (biolean/model_calls.py)
 
 
 def call(model, system, prompt, schema):
-    """One `claude -p` call with a JSON schema: (answer, model used, cost in USD), cached. In `--pending` mode an
-    uncached call is recorded (cache key, system, prompt, schema) and raises Pending; `fill` caches answers to them."""
-    def go():
-        if PENDING is not None:
-            PENDING.append({'key': cache_path('model', [model, system, prompt]).stem, 'model': model, 'system': system,
-                            'prompt': prompt, 'schema': schema})
-            raise Pending
-        r = ClaudeCLI(model)(system, prompt, schema)
-        return {'answer': r.output, 'model': r.model, 'cost': r.cost}
-    r = cached('model', [model, system, prompt], go)
-    return r['answer'], r['model'], r['cost']
+    """One cached model call with a JSON schema: (answer, model used, cost in USD). Raises Pending in pending mode."""
+    r = MODEL(model, system, prompt, schema)
+    return r.output, r.model, r.cost
 
 
 WORD = re.compile(r'[a-z0-9]+')
@@ -265,8 +255,7 @@ def run(a):
     if a.sample: cells = random.Random(a.seed).sample(cells, a.sample)
     have = read(OUT)
     bp, names = go_processes()
-    global PENDING
-    if a.pending: PENDING = []
+    if a.pending: MODEL.pending()
 
     def row(c):
         try: return one(c, a.model, bp, names, a.recheck)
@@ -284,41 +273,13 @@ def run(a):
         w.writerows(sorted((r for r in have.values() if r['id'] in order), key=lambda r: order.index(r['id'])))  # a cell
         # that has since gained a function from another source leaves the file
     if a.pending:
-        a.pending.write_text(json.dumps(PENDING, indent=1))
-        print(f'{len(PENDING)} model calls pending, written to {a.pending}; answer them, then `fill`')
+        n = MODEL.write_pending(a.pending)
+        print(f'{n} model calls pending, written to {a.pending}; answer them, then '
+              f'`uv run python -m biolean.model_calls fill {a.pending} ANSWERS --model M`')
     cells = [c for c in cells if c['id'] in have]
     v = collections.Counter(have[c['id']]['verdict'] for c in cells)
     print(f'{len(cells)} cells: ' + ', '.join(f'{k} {v[k]}' for k in VERDICTS if v[k]) +
           f'; cost {sum(float(have[c["id"]]["cost_usd"]) for c in cells):.4f} USD')
-
-
-def invalid(ans, schema):
-    """Why `ans` does not fit `schema` (the flat object schemas above), or ''."""
-    if not isinstance(ans, dict): return 'not an object'
-    if missing := set(schema['required']) - ans.keys(): return f'lacks {sorted(missing)}'
-    for k, v in ans.items():
-        t = schema['properties'].get(k)
-        if t is None: return f'unknown field {k}'
-        if 'enum' in t and v not in t['enum']: return f'{k}={v!r} not in {t["enum"]}'
-        if 'type' in t and not isinstance(v, {'boolean': bool, 'string': str}[t['type']]): return f'{k}={v!r} not a {t["type"]}'
-    return ''
-
-
-def fill(a):
-    """Cache answers to pending calls made outside this script (subagents, when `claude -p` cannot log in): a JSON list of
-    {key, answer}. Only calls that asked for `--model` may be filled, and each answer must fit its call's schema."""
-    pend = {p['key']: p for p in json.loads(a.pending.read_text())}
-    n = 0
-    for x in json.loads(a.answers.read_text()):
-        if x['key'] not in pend: sys.exit(f'{x["key"]}: not a pending call')
-        call_ = pend[x['key']]
-        if call_['model'] != a.model: sys.exit(f'{x["key"]}: asked for {call_["model"]}, not {a.model}')
-        if why := invalid(x['answer'], call_['schema']): sys.exit(f'{x["key"]}: answer {why}')
-        p = CACHE / 'model' / f'{x["key"]}.json'
-        p.parent.mkdir(parents=True, exist_ok=True)
-        p.write_text(json.dumps({'answer': x['answer'], 'model': a.model_used or f'{a.model} (agent)', 'cost': 0.0}))
-        n += 1
-    print(f'cached {n} of {sum(c["model"] == a.model for c in pend.values())} pending {a.model} answers')
 
 
 def agree(a):
@@ -347,15 +308,10 @@ def main():
     r.add_argument('--ids', type=pathlib.Path, help='only these cells (a file of CL ids); --sample then draws from them')
     r.add_argument('--workers', type=int, default=4)
     r.add_argument('--pending', type=pathlib.Path, help='write uncached model calls here instead of running them')
-    f = sub.add_parser('fill')
-    f.add_argument('pending', type=pathlib.Path)
-    f.add_argument('answers', type=pathlib.Path)
-    f.add_argument('--model', required=True, help='the model the filled calls asked for (haiku, opus)')
-    f.add_argument('--model-used', help='the model that answered, as recorded (default: --model plus "(agent)")')
     sub.add_parser('agree')
     a = ap.parse_args()
     CACHE.mkdir(parents=True, exist_ok=True)
-    {'run': run, 'fill': fill, 'agree': agree}[a.cmd](a)
+    {'run': run, 'agree': agree}[a.cmd](a)
 
 
 if __name__ == '__main__':

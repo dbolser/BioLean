@@ -12,7 +12,9 @@ judge says which facts the claims state, and the verdict follows by rule (yes wh
 stated, no when none is, partly otherwise). Heading rows without pinned facts yet, and all plain
 rows, are judged as before.
 
-The judge runs through the `claude` CLI (`claude -p`), which reports the cost of each call.
+The judge runs through the `claude` CLI (`claude -p`), which reports the cost of each call. Answers
+are cached; when the CLI cannot run, `run --pending FILE` writes the uncached calls to FILE for
+subagents to answer (`biolean/model_calls.py`: `split`, then `fill`), and a rerun reads their answers.
 
 Usage:
     uv run python scripts/coverage/judge.py run --model haiku --out data/alevel/judge/verdicts.tsv
@@ -30,7 +32,7 @@ import json
 import pathlib
 import random
 import re
-import subprocess
+import os
 import sys
 import threading
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -40,6 +42,7 @@ from functools import cache
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import facts as facts_mod
 import readback
+from biolean.model_calls import ModelCalls, Pending
 
 ROOT = readback.ROOT
 SPEC_TSV = ROOT / "data/alevel/spec.tsv"
@@ -235,26 +238,15 @@ def sample_rows(rows: list[Row], n: int) -> list[Row]:
     return sorted(picked, key=lambda r: [int(x) if x.isdigit() else x for x in r.spec_id.replace("-", ".").split(".")])
 
 
+CACHE_DIR = pathlib.Path(os.environ.get("XDG_CACHE_HOME", pathlib.Path.home() / ".cache")) / "biolean" / "judge"
+MODEL = ModelCalls(CACHE_DIR, "g1-judge")  # every judge and selector call, cached; `--pending` records uncached ones
+
+
 def run_claude(model: str, prompt: str, system: str, schema: dict) -> tuple[dict, float, str]:
-    """One `claude -p` call with no tools and no settings. Returns (structured output, cost in USD,
-    resolved model id)."""
-    cmd = [
-        "claude", "-p", prompt,
-        "--model", model,
-        "--system-prompt", system,
-        "--tools", "",
-        "--setting-sources", "",
-        "--no-session-persistence",
-        "--output-format", "json",
-        "--json-schema", json.dumps(schema),
-    ]  # fmt: skip
-    proc = subprocess.run(cmd, check=False, capture_output=True, text=True, timeout=600, cwd=JUDGE_DIR)
-    if proc.returncode != 0:
-        raise RuntimeError(f"claude exited {proc.returncode}: {proc.stderr[-500:]}")
-    out = json.loads(proc.stdout)
-    so = out.get("structured_output") or json.loads(out["result"])
-    resolved = ",".join(sorted(out.get("modelUsage", {}))) or model
-    return so, float(out.get("total_cost_usd", 0.0)), resolved
+    """One cached model call (biolean/model_calls.py). Returns (structured output, cost in USD, resolved model id).
+    Raises `Pending` when `--pending` is set and the call is not cached."""
+    r = MODEL(model, system, prompt, schema)
+    return r.output, r.cost, r.model
 
 
 def call_claude(model: str, prompt: str, fact_ids: tuple[str, ...] = ()) -> tuple[str, str, float, str, str]:
@@ -368,7 +360,9 @@ def cmd_run(args: argparse.Namespace) -> None:
     pending = [r for r in todo if verdicts.get(r.key, {}).get("input_sha256") != input_sha256(r, *mode)]
     print(f"{len(todo)} rows; {len(todo) - len(pending)} already judged; {len(pending)} to judge with {args.model}")
     lock = threading.Lock()
-    failures = 0
+    failures = waiting = 0
+    if args.pending:
+        MODEL.pending()
 
     def one(r: Row) -> tuple[Row, tuple[str, str, float, str, str]]:
         return r, call_claude(args.model, judge_input(r, *mode), tuple(f for f, _ in r.facts))
@@ -378,6 +372,9 @@ def cmd_run(args: argparse.Namespace) -> None:
         for i, fut in enumerate(as_completed(futures), 1):
             try:
                 r, (verdict, reason, cost, resolved, stated) = fut.result()
+            except Pending:
+                waiting += 1
+                continue
             except Exception as e:  # noqa: BLE001 - a failed call is retried on the next run
                 failures += 1
                 print(f"  failed: {e}", file=sys.stderr)
@@ -392,6 +389,9 @@ def cmd_run(args: argparse.Namespace) -> None:
                     write_verdicts(out, verdicts, rows)
                     print(f"  {i}/{len(futures)}")
     write_verdicts(out, verdicts, rows)
+    if args.pending:
+        n = MODEL.write_pending(args.pending)
+        print(f"{waiting} rows wait on {n} model calls, written to {_show(args.pending.resolve())}")
     cost = sum(float(verdicts[r.key]["cost_usd"]) for r in todo if r.key in verdicts)
     print(f"wrote {_show(out)}; total cost of these {len(todo)} rows ${cost:.4f}; {failures} failed")
     counts = collections.Counter(verdicts[r.key]["verdict"] for r in todo if r.key in verdicts)
@@ -451,6 +451,7 @@ def main(argv: list[str] | None = None) -> None:
                    help="with --control --facts-only: leave one fact out of the claims; the judge must miss exactly it")
     r.add_argument("--jobs", type=int, default=6)
     r.add_argument("--mix-models", action="store_true", help="allow a file to hold verdicts by several models")
+    r.add_argument("--pending", type=pathlib.Path, help="write uncached model calls here instead of running them")
     r.set_defaults(func=cmd_run)
     g = sub.add_parser("agree", help="compare two verdict files")
     g.add_argument("a")

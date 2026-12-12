@@ -101,21 +101,3 @@ def test_one_needs_the_phrase_in_the_definition(monkeypatch):
     assert r['verdict'] == 'phrase_not_in_definition'
     r = run_one(monkeypatch, {**GOOD, 'phrase': '<b></b>'}, SOUND, None)  # empty once markup is removed
     assert r['verdict'] == 'phrase_not_in_definition'
-
-
-def test_fill_checks_model_and_schema(tmp_path, monkeypatch):
-    import argparse, json, pytest, def_functions as d
-    monkeypatch.setattr(d, 'CACHE', tmp_path)
-    pend = [{'key': 'k1', 'model': 'opus', 'system': '', 'prompt': '', 'schema': d.RECHECK_SCHEMA}]
-    (tmp_path / 'p.json').write_text(json.dumps(pend))
-    def fill(answer, model='opus'):
-        (tmp_path / 'a.json').write_text(json.dumps([{'key': 'k1', 'answer': answer}]))
-        d.fill(argparse.Namespace(pending=tmp_path / 'p.json', answers=tmp_path / 'a.json', model=model, model_used=None))
-    with pytest.raises(SystemExit, match='not a boolean'):
-        fill({'sound': 'false', 'species': 'human', 'reason': 'r'})
-    with pytest.raises(SystemExit, match='not in'):
-        fill({'sound': True, 'species': 'rat', 'reason': 'r'})
-    with pytest.raises(SystemExit, match='asked for opus'):
-        fill({'sound': True, 'species': 'human', 'reason': 'r'}, model='haiku')
-    fill({'sound': True, 'species': 'human', 'reason': 'r'})
-    assert json.loads((tmp_path / 'model' / 'k1.json').read_text())['model'] == 'opus (agent)'
