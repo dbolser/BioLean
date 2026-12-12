@@ -22,7 +22,7 @@ PMID years are pinned in data/immunology/go_pmid_years.tsv. A PMID missing there
 (esummary) and added; `--check` never touches the network. Standard library plus `biolean.evidence`.
 
 Usage: uv run python scripts/immunology/import_go.py [--check]
-  --check   regenerate in memory and fail if the committed files differ.
+  --check   regenerate in memory and fail if the committed files differ; offline, it stops if a download is not cached.
 """
 import argparse, collections, csv, gzip, io, json, pathlib, re, sys, time, urllib.parse, urllib.request
 
@@ -253,7 +253,12 @@ def main():
     ap.add_argument('--check', action='store_true')
     check = ap.parse_args().check
     bl.URL['uberon'] = UBERON_URL
-    go_path, gaf_path, cl_path, uberon_path = bl.fetch('go'), bl.fetch('gaf'), bl.fetch('cl'), bl.fetch('uberon')
+    def source(key):
+        """The cached download of bl.URL[key]; --check stops rather than download it."""
+        path = bl.CACHE / bl.hashlib.sha256(bl.URL[key].encode()).hexdigest()[:12] / bl.URL[key].rsplit('/', 1)[-1]
+        if check and not path.exists(): sys.exit(f'{bl.URL[key]} is not cached; run without --check once')
+        return bl.fetch(key)
+    go_path, gaf_path, cl_path, uberon_path = (source(k) for k in ('go', 'gaf', 'cl', 'uberon'))
     if bl.sha256(uberon_path) != UBERON_SHA256: sys.exit(f'{uberon_path}: sha256 differs from the pinned uberon-basic.obo')
     sha = bl.sha256(gaf_path)
     pinned = {s['url']: s['sha256'] for e in json.loads((DATA / 'manifest.json').read_text()) for s in e['sources']}
