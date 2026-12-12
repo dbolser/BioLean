@@ -9,6 +9,19 @@ and peaked at 4.80 GiB. Four 5,000-statement modules and an umbrella took 61.35 
 3.61 GiB. Use that sharded layout for G2.8 and keep each module's checks local.
 `docs/c1-scale-test.md` records the run and how to reproduce it.
 
+## 2026-12-12 (G2.9b: steps for the inborn errors without one)
+
+- **Inborn-errors share: 314 of 559 (56.2 percent)**, up from 176 (31.5 percent). A gene with no experimental immune
+  GO annotation now takes its other experimental GO process annotations as the row's step: 221 of the 280 such rows
+  gain one, 138 of them already had an immune symptom. Same GAF, filter and statement shape as G2.3, minus the immune
+  branch: 215 proteins, 1,140 statements, 835 papers (`BioLean/Lib/Immune/IEISteps*.lean`, `IEIStepTerms.lean`).
+- What a step means is weaker for these rows: "a GO process this gene acts in", not an immune one (ACTB: actin
+  filament organisation). `iei_stated.tsv` marks each row's `step_source` (immune, other) so the two can be told apart.
+- Steps no longer cap the share; symptoms do: 76 rows have no step (59 genes with no experimental GO process
+  annotation at all), 208 have no symptom. GO-CAM and Reactome were not needed for this step; Reactome (G2.8) could
+  give the 59 a step and a more specific one to the 221.
+- One GAF context filler, CL:0005384, is not in the pinned CL release; that refinement is dropped, as G2.3 drops parts.
+
 ## 2026-12-12 (G1.10: Kimball extractor and the rule 5 sample)
 
 `scripts/textbook/extract_kimball.py` fetches units of Kimball's *Biology* from LibreTexts (CC BY 3.0,

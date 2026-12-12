@@ -1,5 +1,6 @@
-"""G2.9: every IUIS inborn error is a Lean row; steps reuse the G2.3 GO statements; symptoms carry HPO papers; the
-summary the script printed agrees with the Lean it generated."""
+"""G2.9: every IUIS inborn error is a Lean row; steps reuse the G2.3 GO statements, or (G2.9b) the gene's other
+experimental GO process statements; symptoms carry HPO papers; the summary the script printed agrees with the Lean it
+generated."""
 import csv, pathlib, re, subprocess, sys
 
 import pytest
@@ -31,14 +32,22 @@ def test_every_iuis_row_is_a_lean_row_in_list_order():
     assert [r['id'] for r in tsv('iei_stated.tsv')] == ids
 
 
+def defs(glob):
+    return [m for p in LEAN.glob(glob) for m in re.findall(r'^def (\S+) ', p.read_text(), re.M)]
+
+
 def test_steps_reuse_the_go_statements():
-    go = {m for p in LEAN.glob('GOAnnotations[0-9]*.lean') for m in re.findall(r'^def (gene_\S+) : Gene', p.read_text(), re.M)}
-    for r in rows():  # steps are GO gene products' statements and nothing else
-        assert re.fullmatch(r'\[\]|GO\.gene_\S+\.statements( \+\+ GO\.gene_\S+\.statements)*', r[5]), r[5]
-    used = {g for r in rows() for g in re.findall(r'GO\.(gene_\S+)\.statements', r[5])}
-    assert used and used <= go
-    # nothing of GO's or CL's is redefined here
+    go, other = set(defs('GOAnnotations[0-9]*.lean')), set(defs('IEISteps[0-9]*.lean'))
+    for r in rows():  # steps are one kind of GO gene products' statements and nothing else
+        assert re.fullmatch(r'\[\]|GO\.(gene|other)_\S+\.statements( \+\+ GO\.\1_\S+\.statements)*', r[5]), r[5]
+    used = {g for r in rows() for g in re.findall(r'GO\.((?:gene|other)_\S+)\.statements', r[5])}
+    assert used & go and used & other and used <= go | other
+    # an other step only for a gene with no immune statement
+    assert not {g.removeprefix('other_') for g in other} & {g.removeprefix('gene_') for g in go}
+    # nothing of GO's or CL's is redefined here, and the step terms add to the GO namespace, never repeat it
     assert not re.search(r'^def (GO|CL|UniProtKB)_', (LEAN / 'IEIEntities.lean').read_text(), re.M)
+    shared = defs('GOEntities.lean') + defs('GOHelpers.lean') + defs('IEIStepTerms.lean')
+    assert len(shared) == len(set(shared))
 
 
 def test_summary_tsv_matches_the_lean():
@@ -46,6 +55,7 @@ def test_summary_tsv_matches_the_lean():
     lean = rows()
     for s, (_, _, gene, diseases, _, steps, symptoms) in zip(stated, lean):
         assert (steps != '[]') == (int(s['step_papers']) > 0), s['id']
+        assert s['step_source'] == ('immune' if 'GO.gene_' in steps else 'other' if 'GO.other_' in steps else ''), s['id']
         assert (symptoms != '[]') == (int(s['symptom_papers']) > 0), s['id']
         assert (diseases.split(', ') if diseases else []) == [d.replace(':', '_') for d in s['diseases'].split('|') if d]
         assert (s['stated'] == 'yes') == (steps != '[]' and symptoms != '[]')
@@ -66,6 +76,16 @@ def test_symptom_evidence_uses_the_c4_table_and_pinned_years():
     years = {r['pmid']: r['year'] for r in tsv('iei_pmid_years.tsv')}
     items = [m for p in LEAN.glob('IEISymptoms*.lean') for m in re.findall(r'\b(PCS|TAS) (\d+) (\d{4})\b', p.read_text())]
     assert items and all(years[pmid] == year for _, pmid, year in items)
+
+
+def test_other_step_evidence_is_experimental_with_pinned_years():
+    years = {r['pmid']: r['year'] for r in tsv('iei_pmid_years.tsv')}
+    codes = 'EXP|IDA|IPI|IMP|IGI|IEP|HTP|HDA|HMP|HGI|HEP'
+    items = [m for p in LEAN.glob('IEISteps[0-9]*.lean') for m in re.findall(rf'\b({codes}) (\d+) (\d{{4}})\b', p.read_text())]
+    assert items and all(years[pmid] == year for _, pmid, year in items)
+    for p in LEAN.glob('IEISteps[0-9]*.lean'):  # every statement carries at least one such item
+        for line in re.findall(r'^  \w+P UniProtKB_.*$', p.read_text(), re.M):
+            assert re.search(rf'\[({codes}) \d+ \d{{4}}', line), line
 
 
 def test_generated_files_are_current():

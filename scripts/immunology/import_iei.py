@@ -25,7 +25,12 @@ Sources (rule 4: imported, not hand-written):
             (PCS is ECO:0006017, TAS ECO:0000304, as HPO maps them). PMID years pinned in iei_pmid_years.tsv.
   step      the gene's human experimental GO immune annotations, already in Lean from task G2.3: each row reuses the
             statements of `BioLean.Immune.GO.gene_UniProtKB_...` for the gene's protein(s) (HGNC UniProt ids).
-            Nothing is redefined. A gene with no experimental immune GO annotation has no step.
+            Nothing is redefined. A gene with no experimental immune GO annotation takes its other experimental GO
+            process annotations instead (task G2.9b), read from the same GAF with G2.3's filter except the immune
+            branch, and stated the same way (`import_go.contexts`, `import_go.statement_line`) as
+            `BioLean.Immune.GO.other_UniProtKB_...` in IEISteps*.lean. Their terms and any evidence maker or statement
+            maker G2.3 did not need go in IEIStepTerms.lean, in the GO namespace, so each term is one constant.
+            Lines whose reference is not one PMID (GO_REF only) are left out. A gene with neither has no step.
   cause     `gene is causal germline mutation in (RO:0004013) disease`, cited to the IUIS paper, its note naming
             the match above.
 
@@ -34,7 +39,7 @@ A row is stated with a paper when it has a step and a symptom, each with a PMID;
 Usage: uv run python scripts/immunology/import_iei.py [--check]
   --check   regenerate in memory and fail if the committed files differ; offline, it stops if a download is not cached.
 """
-import argparse, collections, csv, io, json, pathlib, re, sys
+import argparse, collections, csv, gzip, io, pathlib, re, sys
 
 ROOT = pathlib.Path(__file__).parents[2]
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
@@ -48,6 +53,7 @@ YEARS = DATA / 'iei_pmid_years.tsv'
 OUT_TSV = DATA / 'iei_stated.tsv'
 OUT_LEAN = ROOT / 'BioLean' / 'Lib' / 'Immune'
 PARTS = 2  # symptom modules
+STEP_PART = 800  # statements per step module, about the size of one GO statement module
 HPO_RELEASE = 'v2026-12-09'  # the release data/diseases/ uses
 HPO_BASE = f'https://github.com/obophenotype/human-phenotype-ontology/releases/download/{HPO_RELEASE}/'
 PINS = {
@@ -56,6 +62,11 @@ PINS = {
     'hp': (HPO_BASE + 'hp-base.obo', '30cd8b254d3bd7a957b13de732de96f15c0b9278470e7bf330b60b456f98b2ea'),
     'hgnc': ('https://storage.googleapis.com/public-download-files/hgnc/archive/archive/monthly/tsv/'
              'hgnc_complete_set_2026-12-01.tsv', '93072525b78fe9af096a1ce20faf94aaa2f82344ee45bf690bd7111cf8937d6f'),
+    # the G2.3 sources (data/immunology/manifest.json; UBERON as import_go.py pins it), for the other GO steps
+    'go': (bl.URL['go'], 'b08d45b268b8c24ccb2513dbbbc7d4df9f6521c099b413f79eb31e06e0fa3bcc'),
+    'gaf': (bl.URL['gaf'], 'a0afba19dfb1f8fa996bc1bdcd61fd0c9bd4cf0d2bf2509d09ac86993c0e70a2'),
+    'cl': (bl.URL['cl'], '983f2beffbca7c4a9e8b0f385752010aeec8f020dd6447656d7bd216de211aef'),
+    'uberon': (import_go.UBERON_URL, import_go.UBERON_SHA256),
 }
 IUIS_PMID, IUIS_YEAR, IUIS_ECO = 41608114, 2025, 'ECO:0000304'  # Poli et al. 2025, J Hum Immun
 IMMUNE_ROOT = 'HP:0002715'  # Abnormality of the immune system
@@ -119,6 +130,30 @@ def hgnc_symbols(path):
         return r and (r['symbol'], r['entrez_id'] and f'NCBIGene:{r["entrez_id"]}',
                       [f'UniProtKB:{u}' for u in r['uniprot_ids'].split('|') if u])
     return resolve
+
+
+def other_steps(gaf_path, go_terms, alt, wanted):
+    """The experimental GO process annotations of the proteins `wanted`, any branch: {(gene, qualifier, GO id,
+    context): {(pmid, code)}}, their GAF symbols, extension parts dropped, and lines left out (reference not one PMID).
+    G2.3's filter (import_go.read) without the immune branch."""
+    stmts, symbols, dropped, no_pmid = collections.defaultdict(set), {}, collections.Counter(), 0
+    with gzip.open(gaf_path, 'rt', encoding='utf-8') as f:
+        for line in f:
+            if line.startswith('!'): continue
+            c = line.rstrip('\n').split('\t')
+            gene, qual, go, ref, code = f'{c[0]}:{c[1]}', c[3], alt.get(c[4], c[4]), c[5], c[6]
+            if gene not in wanted or c[8] != 'P' or code not in bl.EXPERIMENTAL or 'NOT' in qual.split('|'): continue
+            if (c[0], c[11]) != ('UniProtKB', 'protein') or c[12].split('|')[0] != 'taxon:9606': continue
+            if go_terms.get(go, {}).get('namespace') != 'biological_process': sys.exit(f'{go}: not a live GO process')
+            if qual not in import_go.QUALS: sys.exit(f'unknown GAF qualifier {qual!r}')
+            pmids = [r for r in ref.split('|') if r.startswith('PMID:')]
+            if len(pmids) != 1:
+                no_pmid += 1
+                continue
+            symbols.setdefault(gene, c[2])
+            for ctx in import_go.contexts(c[15] if len(c) > 15 else '', go_terms, dropped):
+                stmts[(gene, qual, go, ctx)].add((int(pmids[0][5:]), code))
+    return stmts, symbols, dropped, no_pmid
 
 
 def words(name): return set(re.findall(r'[a-z0-9]+', name.lower())) - STOP
@@ -225,15 +260,71 @@ def emit_symptoms(i, diseases, symptoms, years_):
     return out.getvalue()
 
 
-def emit_index(nparts, rows, counts):
+STEP_HEADER = '''/-! # Inborn errors of immunity: {what}
+
+Generated by `scripts/immunology/import_iei.py` from GO release {release} (`HUMAN-uniprot.gaf.gz`). Do not edit.
+
+{doc} -/
+'''
+
+
+def emit_step_terms(codes, helpers, ents):
+    """What the other GO steps need that G2.3's GO modules do not define, in the GO namespace."""
+    out = io.StringIO()
+    out.write('import BioLean.Lib.Immune.GOEntities\nimport BioLean.Lib.Immune.GOHelpers\n\n')
+    out.write(STEP_HEADER.format(what='GO terms for the other steps', release=bl.GO_RELEASE, doc=(
+        f'The {len(ents)} proteins, GO processes and context terms of the other steps (task G2.9b) that the G2.3 '
+        'immune import does not define, and the evidence and statement makers it did not need, all in '
+        '`BioLean.Immune.GO`, so each term is one constant. Labels as in `GOEntities.lean`.')))
+    out.write('\nnamespace BioLean.Immune.GO\nopen BioLean\n\n')
+    for code in sorted(codes):
+        e = lookup(code)
+        out.write(f'/-- GO {code}: {e.eco_label} ({e.eco_id}). -/\n'
+                  f'def {code} (pmid year : Nat) : Evidence :=\n'
+                  f'  {{ pmid, year, kind := {e.lean_kind}, eco := some {lean_str(e.eco_id)}, '
+                  f'note := s!"GO {code}, {{release}}" }}\n\n')
+    for qual in sorted(helpers):
+        rel, stem, _ = import_go.QUALS[qual]
+        out.write(f'def {stem}P (a : E .protein) (b : E .process) := stmt (.rel {rel} a b)\n')
+    out.write('\n')
+    for c in sorted(ents):
+        k, label = ents[c]
+        out.write(f'def {lean_name(c)} : Entity .{k} := ⟨{lean_str(c)}, {lean_str(label)}⟩\n')
+    out.write('\nend BioLean.Immune.GO\n')
+    return out.getvalue()
+
+
+def emit_steps(i, gene_ids, by_gene, symbols, years_):
+    out = io.StringIO()
+    out.write('import BioLean.Lib.Immune.IEIStepTerms\n\n')
+    n = sum(len(by_gene[g]) for g in gene_ids)
+    out.write(STEP_HEADER.format(what=f'other steps, part {i}', release=bl.GO_RELEASE, doc=(
+        f'{len(gene_ids)} proteins of inborn-error genes with no experimental immune GO annotation, and their {n} '
+        'experimental GO process statements (task G2.9b), stated as G2.3 states the immune ones.')))
+    out.write('\nnamespace BioLean.Immune.GO\nopen BioLean\n\n')
+    genes = {g: (symbols[g], 'protein') for g in gene_ids}
+    for g in gene_ids:
+        out.write(f'/-- {symbols[g]}: other experimental GO processes -/\n'
+                  f'def other_{lean_name(g)} : Gene := ⟨{lean_str(g)}, [\n  ')
+        out.write(',\n  '.join(import_go.statement_line(k, by_gene[g][k], genes, years_) for k in sorted(by_gene[g])))
+        out.write(']⟩\n\n')
+    out.write('end BioLean.Immune.GO\n')
+    return out.getvalue()
+
+
+def emit_index(nparts, nsteps, rows, counts):
     out = io.StringIO()
     out.write('import BioLean.Lib.Immune.GOAnnotations\n'
+              + ''.join(f'import BioLean.Lib.Immune.IEISteps{i}\n' for i in range(1, nsteps + 1))
               + ''.join(f'import BioLean.Lib.Immune.IEISymptoms{i}\n' for i in range(1, nparts + 1)) + '\n')
     out.write(header('rows', f'''The {counts["rows"]} inborn errors of the G2 list, one `Row` each, in the order of `data/immunology/iei.tsv`.
-Steps reuse the GO statements of task G2.3 by name; symptoms are the HPO statements of the matched OMIM disease.
+Steps reuse the GO immune statements of task G2.3 by name (`GO.gene_...`); a gene with none takes its other
+experimental GO process statements (`GO.other_...`, task G2.9b). Symptoms are the HPO statements of the matched OMIM
+disease.
 
 G2 inborn-errors share: {counts["stated"]} of {counts["rows"]} rows have a broken step and an immune symptom, each with a paper.
-Beside it: {counts["steps"]} rows with a step, {counts["symptoms"]} with a symptom.'''))
+Beside it: {counts["steps"]} rows with a step ({counts["steps immune"]} from immune GO processes, {counts["steps other"]} from the gene's other
+GO processes), {counts["symptoms"]} with a symptom.'''))
     out.write('\nnamespace BioLean.Immune.IEI\nopen BioLean\n\n')
     for name, r in rows:
         out.write(f'/-- {r["id"]} -/\ndef {name} : Row :=\n  {{ id := {lean_str(r["id"])}, gene := '
@@ -241,7 +332,7 @@ Beside it: {counts["steps"]} rows with a step, {counts["symptoms"]} with a sympt
                   + ', diseases := [' + ', '.join(map(lean_name, r['diseases'])) + '],\n'
                   + '    cause := [' + ', '.join(f'causes {lean_name(r["ncbi"])} {lean_name(d)} [iuis "{r["match"]}"]'
                                              for d in r['diseases'] if r['ncbi']) + '],\n'
-                  + '    steps := ' + (' ++ '.join(f'GO.gene_{lean_name(u)}.statements' for u in r['uniprot']) or '[]')
+                  + '    steps := ' + (' ++ '.join(f'GO.{pre}_{lean_name(u)}.statements' for pre, u in r['steps']) or '[]')
                   + ',\n    symptoms := ' + (' ++ '.join(f'symptoms_{lean_name(d)}' for d in r['diseases']
                                                         if d in r['with_symptoms']) or '[]') + ' }\n\n')
     out.write('/-- Every row, in the order of the G2 list. -/\ndef rows : List Row := [\n  '
@@ -297,11 +388,43 @@ def main():
         for d in diseases:
             ents[d] = ('disease', names[d])
         rows.append((f'row{i:03}', {**r, 'symbol': symbol, 'match': how, 'diseases': diseases, 'ncbi': g, 'uniprot': ids,
+                                    'all_uniprot': sorted(ups),
                                     'with_symptoms': {d for d in diseases if symptoms.get(d)}}))
         used |= {d for d in diseases if symptoms.get(d)}
     for d in used:
         for t in symptoms[d]: ents[t] = ('phenotype', hp_labels[t])
-    pmids = sorted({p for d in used for ev in symptoms[d].values() for p, _ in ev})
+
+    # other steps (G2.9b): the proteins of genes with no immune GO annotation, all their experimental GO processes
+    go_terms, go_alt, _, _ = bl.ontology(paths['go'])
+    wanted = {u for _, r in rows if not r['uniprot'] for u in r['all_uniprot']}
+    other, symbols, dropped, no_pmid = other_steps(paths['gaf'], go_terms, go_alt, wanted)
+    ctx_labels = {t['id']: t['name'] for k in ('cl', 'uberon') for t in bl.obo.terms(paths[k]) if t['id'][:3] in ('CL:', 'UBE')}
+    kept = collections.defaultdict(set)  # a cell or anatomy filler missing from the pinned release is dropped, as G2.3 drops parts
+    for (gene, qual, go, ctx), ev in other.items():
+        ctx_ = tuple((s_, f) for s_, f in ctx if s_ == 'component' or f in ctx_labels)
+        dropped['occurs_in filler not in the pinned CL or UBERON'] += len(ctx) - len(ctx_)
+        kept[(gene, qual, go, ctx_)] |= ev
+    other = kept
+    other_by = collections.defaultdict(dict)
+    for k, ev in other.items(): other_by[k[0]][k] = ev
+    for _, r in rows:
+        r['steps'] = ([('gene', u) for u in r['uniprot']] or [('other', u) for u in r['all_uniprot'] if u in other_by])
+    go_lean = lambda f: set(re.findall(r'^def (\S+) ', (OUT_LEAN / f).read_text(), re.M))
+    have_ents, have_helpers = go_lean('GOEntities.lean'), go_lean('GOHelpers.lean')
+    step_ents, codes, helpers = {}, set(), set()
+    for (gene, qual, go, ctx), ev in other.items():
+        step_ents[gene] = ('protein', symbols[gene])
+        step_ents[go] = ('process', go_terms[go]['name'])
+        for slot_, f in ctx:
+            step_ents[f] = (slot_, go_terms[f]['name'] if slot_ == 'component' else ctx_labels[f])
+        codes |= {code for _, code in ev}
+        helpers.add(qual)
+    step_ents = {c: v for c, v in step_ents.items() if lean_name(c) not in have_ents}
+    codes = {c for c in codes if c not in have_helpers}
+    helpers = {q for q in helpers if import_go.QUALS[q][1] + 'P' not in have_helpers}
+    step_pmids = {p for ev in other.values() for p, _ in ev}
+
+    pmids = sorted({p for d in used for ev in symptoms[d].values() for p, _ in ev} | step_pmids)
     years_ = import_go.years(pmids, check, YEARS)
     matched = {d for _, r in rows for d in r['diseases']}
     left_out = sum((skipped[d] for d in matched), collections.Counter())
@@ -309,26 +432,43 @@ def main():
     # per row: steps and symptoms, with distinct papers
     table = io.StringIO()
     w = csv.writer(table, delimiter='\t', lineterminator='\n')
-    w.writerow(['id', 'gene', 'hgnc_symbol', 'match', 'diseases', 'steps', 'step_papers', 'symptoms', 'symptom_papers', 'stated'])
+    w.writerow(['id', 'gene', 'hgnc_symbol', 'match', 'diseases', 'step_source', 'steps', 'step_papers', 'symptoms',
+                'symptom_papers', 'stated'])
     counts['rows'] = len(rows)
     for _, r in rows:
-        steps = sum(go_counts[lean_name(u)] for u in r['uniprot'])
-        step_papers = len(set().union(*(gene_papers[lean_name(u)] for u in r['uniprot'])))
+        if r['uniprot']:
+            source = 'immune'
+            steps = sum(go_counts[lean_name(u)] for u in r['uniprot'])
+            step_papers = len(set().union(*(gene_papers[lean_name(u)] for u in r['uniprot'])))
+        else:
+            source = 'other' if r['steps'] else ''
+            steps = sum(len(other_by[u]) for _, u in r['steps'])
+            step_papers = len({p for _, u in r['steps'] for ev in other_by[u].values() for p, _ in ev})
+        counts[f'steps {source}'] += bool(step_papers)
         sym = [ev for d in r['with_symptoms'] for ev in symptoms[d].values()]
         sym_papers = len({p for ev in sym for p, _ in ev})
         stated = bool(step_papers and sym_papers)  # as `Row.withPaper` in Lean: a paper behind each
         counts['steps'] += bool(step_papers); counts['symptoms'] += bool(sym_papers); counts['stated'] += stated
         counts[f'match {r["match"]}'] += 1
-        w.writerow([r['id'], r['gene'], r['symbol'] if r['ncbi'] else '', r['match'], '|'.join(r['diseases']), steps, step_papers, len(sym), sym_papers,
-                    'yes' if stated else 'no'])
+        w.writerow([r['id'], r['gene'], r['symbol'] if r['ncbi'] else '', r['match'], '|'.join(r['diseases']), source,
+                    steps, step_papers, len(sym), sym_papers, 'yes' if stated else 'no'])
 
     order = sorted(used)
     size = -(-len(order) // PARTS)
     chunks = [order[i:i + size] for i in range(0, len(order), size)]
-    files = {OUT_TSV: table.getvalue(), YEARS: 'pmid\tyear\n' + ''.join(f'{p}\t{years_[p]}\n' for p in pmids), OUT_LEAN / 'IEIEntities.lean': emit_entities(ents),
-             OUT_LEAN / 'IEI.lean': emit_index(len(chunks), rows, counts)}
+    # step modules of about STEP_PART statements, genes kept whole
+    step_chunks = []
+    for g in sorted(other_by):
+        if not step_chunks or sum(len(other_by[x]) for x in step_chunks[-1]) >= STEP_PART: step_chunks.append([])
+        step_chunks[-1].append(g)
+    files = {OUT_TSV: table.getvalue(), YEARS: 'pmid\tyear\n' + ''.join(f'{p}\t{years_[p]}\n' for p in pmids),
+             OUT_LEAN / 'IEIEntities.lean': emit_entities(ents),
+             OUT_LEAN / 'IEIStepTerms.lean': emit_step_terms(codes, helpers, step_ents),
+             OUT_LEAN / 'IEI.lean': emit_index(len(chunks), len(step_chunks), rows, counts)}
     for i, ds in enumerate(chunks, 1):
         files[OUT_LEAN / f'IEISymptoms{i}.lean'] = emit_symptoms(i, ds, symptoms, years_)
+    for i, gs in enumerate(step_chunks, 1):
+        files[OUT_LEAN / f'IEISteps{i}.lean'] = emit_steps(i, gs, other_by, symbols, years_)
     if check:
         stale = [str(p.relative_to(ROOT)) for p, s in files.items() if not p.exists() or p.read_text() != s]
         if stale: sys.exit(f'stale, re-run the script: {stale}')
@@ -341,7 +481,11 @@ def main():
           f'{len({p for d in used for ev in symptoms[d].values() for p, _ in ev})} papers')
     print(f'IUIS symbols: {counts["symbol renamed"]} renamed by HGNC, {counts["symbol unresolved"]} not found')
     print('disease match:', ', '.join(f'{m} {counts[f"match {m}"]}' for m in MATCHES))
-    print(f'rows with a broken step (GO immune statement, G2.3): {pct(counts["steps"], len(rows))}')
+    print(f'rows with a broken step: {pct(counts["steps"], len(rows))}; from an immune GO statement (G2.3) '
+          f'{counts["steps immune"]}, from the gene\'s other GO processes (G2.9b) {counts["steps other"]}')
+    print(f'other steps: {len(other_by)} proteins, {len(other)} statements, {len(step_pmids)} papers, '
+          f'{len(step_chunks)} modules; GAF lines left out with no single PMID: {no_pmid}')
+    print('other steps, extension parts dropped (once per alternative):', ', '.join(f'{r} {n}' for r, n in dropped.most_common()))
     print(f'rows with an immune symptom (HPO, PMID): {pct(counts["symptoms"], len(rows))}')
     print(f'G2 inborn-errors share (step and symptom, each with a paper): {pct(counts["stated"], len(rows))}')
     print(f'immune annotations of the {len(matched)} matched diseases left out:',
