@@ -1,0 +1,209 @@
+id	rows	claim	text
+aqa-3.4.1-1.a	3.4.1-1;3.4.1-3	.rel #char (@dna.inCtx { cellType := @prokaryotic_cell }) @circular	Prokaryotic DNA is circular
+aqa-3.4.1-1.b	3.4.1-1	.rel #char (@dna.inCtx { cellType := @prokaryotic_cell }) @short	Prokaryotic DNA is short
+aqa-3.4.1-1.c	3.4.1-1;3.4.1-2	.quant .most (.less (@dna.inCtx { cellType := @prokaryotic_cell }) (@dna.inCtx { cellType := @eukaryotic_cell, component := @nucleus }) @length)	Prokaryotic DNA is shorter than eukaryotic nuclear DNA
+aqa-3.4.1-1.d	3.4.1-1;3.4.1-3	.notRel #noncov (@dna.inCtx { cellType := @prokaryotic_cell }) @protein	No proteins are bound to prokaryotic DNA
+aqa-3.4.1-1.e	3.4.1-1	.notRel #noncov (@dna.inCtx { cellType := @prokaryotic_cell }) @histone	Prokaryotic DNA is not wound round histones
+aqa-3.4.1-2.a	3.4.1-2	.rel #char (@dna.inCtx { cellType := @eukaryotic_cell, component := @nucleus }) @long	Eukaryotic nuclear DNA is very long
+aqa-3.4.1-2.b	3.4.1-2	.rel #char (@dna.inCtx { cellType := @eukaryotic_cell, component := @nucleus }) @linear	Eukaryotic nuclear DNA is linear
+aqa-3.4.1-2.c	3.4.1-2	.rel #noncov (@dna.inCtx { cellType := @eukaryotic_cell, component := @nucleus }) @histone	Eukaryotic nuclear DNA is bound to histones
+aqa-3.4.1-2.d	3.4.1-2	.rel #isa @histone @protein	Histones are proteins
+aqa-3.4.1-2.e	3.4.1-2	.quant .most (.count (@chromosome.inCtx { cellType := @eukaryotic_cell, component := @nucleus }) @dna 1)	A eukaryotic chromosome (unreplicated) holds one DNA molecule
+aqa-3.4.1-2.f	3.4.1-2	.rel #part (@chromosome.inCtx { cellType := @eukaryotic_cell, component := @nucleus }) @histone	A eukaryotic chromosome includes histone proteins
+aqa-3.4.1-3.a	3.4.1-3	.rel #partof @mitochondrion @eukaryotic_cell	Mitochondria are in eukaryotic cells
+aqa-3.4.1-3.b	3.4.1-3	.rel #partof @chloroplast @eukaryotic_cell	Chloroplasts are in eukaryotic cells
+aqa-3.4.1-3.c	3.4.1-3	.rel #part @mitochondrion @dna	Mitochondria have their own DNA
+aqa-3.4.1-3.d	3.4.1-3	.rel #part @chloroplast @dna	Chloroplasts have their own DNA
+aqa-3.4.1-3.e	3.4.1-3	.rel #char (@dna.inCtx { component := @mitochondrion }) @circular	Mitochondrial DNA is circular
+aqa-3.4.1-3.f	3.4.1-3	.rel #char (@dna.inCtx { component := @chloroplast }) @circular	Chloroplast DNA is circular
+aqa-3.4.1-3.g	3.4.1-3	.quant .most (.less (@dna.inCtx { component := @mitochondrion }) (@dna.inCtx { cellType := @eukaryotic_cell, component := @nucleus }) @length)	Mitochondrial DNA is shorter than nuclear DNA
+aqa-3.4.1-3.h	3.4.1-3	.quant .most (.less (@dna.inCtx { component := @chloroplast }) (@dna.inCtx { cellType := @eukaryotic_cell, component := @nucleus }) @length)	Chloroplast DNA is shorter than nuclear DNA
+aqa-3.4.1-3.i	3.4.1-3	.notRel #noncov (@dna.inCtx { component := @mitochondrion }) @protein	No proteins are bound to mitochondrial DNA
+aqa-3.4.1-3.j	3.4.1-3	.notRel #noncov (@dna.inCtx { component := @chloroplast }) @protein	No proteins are bound to chloroplast DNA
+aqa-3.4.1-4.a	3.4.1-4	.rel #isa @gene @dna_base_sequence	A gene is a stretch of DNA read as a sequence of bases
+aqa-3.4.1-4.b	3.4.1-4;3.4.1-5	.rel #partof @gene @dna	A gene is part of a DNA molecule
+aqa-3.4.1-4.c	3.4.1-4	.rel #isa @protein_coding_gene @gene	Some genes code for proteins
+aqa-3.4.1-4.d	3.4.1-4	.rel #product @protein_coding_gene @polypeptide	A protein-coding gene codes for a polypeptide
+aqa-3.4.1-4.e	3.4.1-4	.rel #det @protein_coding_gene @aa_order	A protein-coding gene sets the amino acid sequence of its polypeptide
+aqa-3.4.1-4.f	3.4.1-4	.rel #isa @ncrna_gene @gene	Other genes code for RNA that is not translated
+aqa-3.4.1-4.g	3.4.1-4	.rel #product @ncrna_gene @functional_rna	Such a gene codes for a functional RNA
+aqa-3.4.1-4.h	3.4.1-4	.notRel #product @ncrna_gene @polypeptide	Such a gene codes for no polypeptide
+aqa-3.4.1-4.i	3.4.1-4	.rel #isa @rrna @functional_rna	Ribosomal RNA is a functional RNA
+aqa-3.4.1-4.j	3.4.1-4	.rel #isa @trna @functional_rna	Transfer RNA is a functional RNA
+aqa-3.4.1-5.a	3.4.1-5	.rel #loc @gene @locus	Each gene sits at its locus
+aqa-3.4.1-5.b	3.4.1-5	.rel #partof @locus @dna	A locus is a place on a DNA molecule
+aqa-3.4.1-5.c	3.4.1-5	.rel #char @locus @fixed_position	A locus is a fixed position
+aqa-3.4.1-6.a	3.4.1-6	.count @base_triplet @nucleobase 3	A DNA triplet is three bases
+aqa-3.4.1-6.b	3.4.1-6	.rel #part @protein_coding_gene @base_triplet	A protein-coding gene is read as triplets
+aqa-3.4.1-6.c	3.4.1-6	.quant .most (.rel #det @base_triplet @amino_acid)	A DNA triplet (other than a stop triplet) specifies an amino acid
+aqa-3.4.1-6.d	3.4.1-6	.cardinality @base_triplet 64	There are 64 different triplets
+aqa-3.4.1-6.e	3.4.1-6	.cardinality @proteinogenic_aa 20	There are 20 amino acids in proteins
+aqa-3.4.1-6.g	3.4.1-6;3.4.3-1	.rel #char @genetic_code @degenerate	The genetic code is degenerate
+aqa-3.4.1-6.h	3.4.1-6	.rel #char @genetic_code @universal	The genetic code is universal
+aqa-3.4.1-6.i	3.4.1-6	.rel #char @genetic_code @non_overlapping	The genetic code is non-overlapping
+aqa-3.4.1-6.j	3.4.1-6	.rel #part @genetic_code @base_triplet	The genetic code is read in triplets
+aqa-3.4.1-7.a	3.4.1-7	.rel #part (@dna.inCtx { cellType := @eukaryotic_cell, component := @nucleus }) @noncoding_dna	Eukaryotic nuclear DNA contains non-coding DNA
+aqa-3.4.1-7.b	3.4.1-7	.rel #part (@dna.inCtx { cellType := @eukaryotic_cell, component := @nucleus }) @intergenic_region	It has stretches between genes
+aqa-3.4.1-7.c	3.4.1-7	.rel #isa @intergenic_region @noncoding_dna	DNA between genes is non-coding
+aqa-3.4.1-7.d	3.4.1-7	.quant .some (.atLeast @intergenic_region @repeat_region 2)	Some DNA between genes is made of many repeated sequences
+aqa-3.4.1-7.e	3.4.1-7	.rel #part (@gene.inCtx { cellType := @eukaryotic_cell, component := @nucleus }) @exon	A eukaryotic nuclear gene has exons
+aqa-3.4.1-7.f	3.4.1-7	.quant .most (.atLeast (@gene.inCtx { cellType := @eukaryotic_cell, component := @nucleus }) @intron 1)	Most such genes have one or more introns
+aqa-3.4.1-7.g	3.4.1-7	.rel #adj @intron @exon	Introns lie between exons
+aqa-3.4.1-7.h	3.4.1-7	.quant .most (.rel #det (@exon.refine #partof @protein_coding_gene) @aa_order)	Exons of protein-coding genes code for the amino acid sequence
+aqa-3.4.1-7.i	3.4.1-7	.notRel #det @intron @aa_order	Introns do not code for amino acids
+aqa-3.4.1-7.k	3.4.1-7	.quant .most (.rel #isa (@dna_base_sequence.inCtx { cellType := @eukaryotic_cell, component := @nucleus }) @noncoding_dna)	Most of the DNA in a eukaryotic nucleus is non-coding
+aqa-3.4.1-7.l	3.4.1-7	.rel #partof (@intron.inCtx { cellType := @eukaryotic_cell, component := @nucleus }) @gene	Introns in nuclear DNA lie inside genes, interrupting the exons
+aqa-3.4.2-1.a	3.4.2-1	.rel #partof @genome @cell	A cell has a genome
+aqa-3.4.2-1.b	3.4.2-1	.rel #part @genome @gene	The genome is made of genes
+aqa-3.4.2-1.d	3.4.2-1	.rel #part @proteome (@protein.refine #formed (@translation.inCtx { cellType := @cell }))	The proteome is the proteins a cell makes
+aqa-3.4.2-1.e	3.4.2-1	.rel #det @genome @proteome	The genome sets the proteome
+aqa-3.4.2-1.f	3.4.2-1	.rel #partof (@protein.refine #formed (@translation.inCtx { cellType := @cell })) @proteome	Every protein a cell makes is in its proteome
+aqa-3.4.2-1.g	3.4.2-1	.rel #partof (@gene.inCtx { cellType := @cell }) @genome	Every gene of a cell is in its genome
+aqa-3.4.2-3.a	3.4.2-3	.rel #isa @mrna_transcription @transcription	Transcribing a protein-coding gene is a transcription
+aqa-3.4.2-3.i	3.4.2-3	.rel #hasp @mrna_transcription @protein_coding_gene	It transcribes a protein-coding gene
+aqa-3.4.2-3.j	3.4.2-3	.quant .some (.rel #out @mrna_transcription @mrna)	Transcription makes mRNA (directly in prokaryotes)
+aqa-3.4.2-3.b	3.4.2-3	.rel #in @transcription @template_strand	Transcription reads a DNA template strand
+aqa-3.4.2-3.c	3.4.2-3	.rel #isa @template_strand @dna_strand	The template is one strand of the DNA
+aqa-3.4.2-3.d	3.4.2-3	.rel #in @transcription @ribonucleotide	Transcription uses free RNA nucleotides
+aqa-3.4.2-3.e	3.4.2-3	.rel #partof @rna_nt_joining @transcription	Joining RNA nucleotides is part of transcription
+aqa-3.4.2-3.f	3.4.2-3	.rel #cap @rna_polymerase @rna_nt_joining	RNA polymerase joins the RNA nucleotides
+aqa-3.4.2-3.g	3.4.2-3	.rel #out @rna_nt_joining @phosphodiester_bond	Joining them forms phosphodiester bonds
+aqa-3.4.2-3.h	3.4.2-3	.rel #isa @rna_polymerase @enzyme	RNA polymerase is an enzyme
+aqa-3.4.2-4.a	3.4.2-4;3.4.2-3	.rel #out (@mrna_transcription.inCtx { cellType := @prokaryotic_cell }) @mrna	In prokaryotes transcription gives mRNA directly
+aqa-3.4.2-4.b	3.4.2-4	.notRel #out (@mrna_transcription.inCtx { cellType := @prokaryotic_cell }) @pre_mrna	In prokaryotes transcription gives no pre-mRNA
+aqa-3.4.2-4.c	3.4.2-4	.notRel #occurs @mrna_splicing @prokaryotic_cell	Prokaryotic cells do not splice mRNA
+aqa-3.4.2-4.d	3.4.2-4	.rel #provides (@mrna_transcription.inCtx { cellType := @prokaryotic_cell }) (@translation.inCtx { cellType := @prokaryotic_cell })	In prokaryotes the transcribed mRNA goes straight to translation
+aqa-3.4.2-5.a	3.4.2-5	.rel #out (@mrna_transcription.inCtx { cellType := @eukaryotic_cell, component := @nucleus }) @pre_mrna	In eukaryotes transcription gives pre-mRNA
+aqa-3.4.2-5.b	3.4.2-5	.notRel #out (@mrna_transcription.inCtx { cellType := @eukaryotic_cell, component := @nucleus }) @mrna	In eukaryotes transcription does not itself give mature mRNA
+aqa-3.4.2-5.c	3.4.2-5	.rel #in @mrna_splicing @pre_mrna	Splicing takes in pre-mRNA
+aqa-3.4.2-5.d	3.4.2-5	.rel #out @mrna_splicing @mrna	Splicing gives mRNA
+aqa-3.4.2-5.e	3.4.2-5	.quant .most (.rel #precedes (@mrna_transcription.inCtx { cellType := @eukaryotic_cell, component := @nucleus }) @mrna_splicing)	Splicing follows transcription in eukaryotes
+aqa-3.4.2-5.f	3.4.2-5	.quant .most (.rel #part @pre_mrna @intron)	Pre-mRNA usually has introns
+aqa-3.4.2-5.g	3.4.2-5	.notRel #part @mrna @intron	Mature mRNA has no introns
+aqa-3.4.2-5.h	3.4.2-5	.rel #part @mrna_splicing @intron_removal	Splicing removes the introns
+aqa-3.4.2-5.i	3.4.2-5	.rel #part @mrna_splicing @exon_joining	Splicing joins the exons
+aqa-3.4.2-6.a	3.4.2-6	.rel #out @translation @polypeptide	Translation makes a polypeptide
+aqa-3.4.2-6.b	3.4.2-6	.rel #in @translation @mrna	Translation reads mRNA
+aqa-3.4.2-6.c	3.4.2-6	.rel #part @mrna @codon	mRNA carries codons
+aqa-3.4.2-6.d	3.4.2-6	.rel #det @codon_sequence @aa_order	The codon sequence sets the order of amino acids
+aqa-3.4.2-6.e	3.4.2-6	.rel #occurs @translation @ribosome	Translation takes place on ribosomes
+aqa-3.4.2-6.f	3.4.2-6	.rel #hasp @translation @trna	tRNA takes part in translation
+aqa-3.4.2-6.g	3.4.2-6	.rel #carrier @trna @amino_acid	tRNA carries an amino acid
+aqa-3.4.2-6.h	3.4.2-6	.rel #part @trna @anticodon	tRNA has an anticodon
+aqa-3.4.2-6.i	3.4.2-6	.rel #noncov (@anticodon.inCtx { stage := @translation }) @codon	In translation the anticodon pairs with a codon
+aqa-3.4.2-6.j	3.4.2-6	.rel #part @translation @aa_condensation	Translation joins amino acids by condensation
+aqa-3.4.2-6.k	3.4.2-6	.rel #in @translation @atp	Translation uses ATP
+aqa-3.4.2-6.l	3.4.2-6	.rel #part @translation @atp_hydrolysis	Translation includes ATP hydrolysis
+aqa-3.4.3-1.a	3.4.3-1	.rel #diff (@chromosome.refine #formed @gene_mutation) @base_sequence	A gene mutation changes the base sequence of a chromosome
+aqa-3.4.3-1.b	3.4.3-1	.quant .some (.rel #during @gene_mutation @dna_replication)	Some gene mutations happen during DNA replication
+aqa-3.4.3-1.c	3.4.3-1	.quant .some (.rel #char (@gene_mutation.inCtx { stage := @dna_replication }) @spontaneous)	Those in DNA replication can arise spontaneously
+aqa-3.4.3-1.d	3.4.3-1	.rel #isa @base_deletion @gene_mutation	Deleting a base is a gene mutation
+aqa-3.4.3-1.e	3.4.3-1	.rel #isa @base_substitution @gene_mutation	Substituting a base is a gene mutation
+aqa-3.4.3-1.f	3.4.3-1	.quant .some (.noEffect @base_substitution (.phenotype @aa_order))	Some substitutions leave the amino acid sequence unchanged
+aqa-3.4.3-1.g	3.4.3-1	.effect @mutagen .pos (.phenotype @mutation_rate)	Mutagens raise the rate of gene mutation
+aqa-3.4.3-2.a	3.4.3-2	.rel #diff (@cell.refine #formed (@nondisjunction.inCtx { stage := @meiosis })) @chromosome_number	Non-disjunction in meiosis changes the number of chromosomes in a cell
+aqa-3.4.3-2.b	3.4.3-2	.rel #char (@gamete.refine #formed (@nondisjunction.inCtx { stage := @meiosis })) @aneuploid	Gametes from it have an abnormal chromosome number
+aqa-3.4.3-2.c	3.4.3-2	.quant .some (.rel #char (@nondisjunction.inCtx { stage := @meiosis }) @spontaneous)	Non-disjunction in meiosis happens spontaneously
+aqa-3.4.3-2.d	3.4.3-2	.rel #hasp @nondisjunction @chromosome	Non-disjunction is of chromosomes
+aqa-3.4.3-3.b	3.4.3-3	.notRel #char (@cell.refine #formed @meiosis) @genetic_identity	Cells made by meiosis are not genetically identical to the parent
+aqa-3.4.3-3.c	3.4.3-3	.notRel #char (@cell.refine #formed @meiosis) @sibling_identity	Cells made by meiosis are not genetically identical to one another
+aqa-3.4.3-4.a	3.4.3-4	.count @meiosis @nuclear_division 2	Meiosis has two nuclear divisions
+aqa-3.4.3-4.b	3.4.3-4	.rel #part @meiosis @meiosis_i	Meiosis includes meiosis I
+aqa-3.4.3-4.c	3.4.3-4	.rel #part @meiosis @meiosis_ii	Meiosis includes meiosis II
+aqa-3.4.3-4.d	3.4.3-4	.rel #precedes @meiosis_i @meiosis_ii	Meiosis I comes before meiosis II
+aqa-3.4.3-4.e	3.4.3-4	.consumes @meiosis @diploid_cell 1	Meiosis starts from one diploid cell
+aqa-3.4.3-4.f	3.4.3-4	.quant .most (.produces @meiosis @haploid_cell 4)	Meiosis usually gives four haploid cells
+aqa-3.4.3-4.g	3.4.3-4	.rel #partof @independent_segregation @meiosis_i	Independent segregation happens in meiosis I
+aqa-3.4.3-4.h	3.4.3-4	.rel #isa @independent_segregation @homolog_segregation	It is a segregation of homologous chromosomes
+aqa-3.4.3-4.i	3.4.3-4	.rel #hasp @independent_segregation @homologous_chromosome	It acts on homologous chromosomes
+aqa-3.4.3-4.j	3.4.3-4;3.4.3-3	.effect @independent_segregation .pos (.phenotype @genetic_variation)	Independent segregation makes the cells genetically different
+aqa-3.4.3-4.k	3.4.3-4	.rel #partof @crossing_over @meiosis_i	Crossing over happens in meiosis I
+aqa-3.4.3-4.l	3.4.3-4	.rel #hasp @crossing_over @homologous_chromosome	Crossing over is between homologous chromosomes
+aqa-3.4.3-4.m	3.4.3-4;3.4.3-3	.effect @crossing_over .pos (.phenotype @genetic_variation)	Crossing over adds genetic variation
+aqa-3.4.4-1.a	3.4.4-1	.rel #char @population @genetic_diversity	A population has a genetic diversity
+aqa-3.4.4-1.b	3.4.4-1	.rel #isa @genetic_diversity @allele_count	Genetic diversity is the number of different alleles in a population
+aqa-3.4.4-1.c	3.4.4-1	.effect @allele_count .pos (.phenotype @genetic_diversity)	More alleles means more genetic diversity
+aqa-3.4.4-2.a	3.4.4-2	.effect @genetic_diversity .pos (.process @natural_selection)	Genetic diversity allows natural selection
+aqa-3.4.4-2.b	3.4.4-2	.rel #hasp @natural_selection @allele	Natural selection acts on alleles
+aqa-3.4.4-2.c	3.4.4-2	.rel #occurs @natural_selection @population	Natural selection happens in populations
+aqa-3.4.4-2.d	3.4.4-2	.notRel #occurs @natural_selection (@population.refine #char @genetically_uniform)	Without genetic diversity there is no natural selection
+aqa-3.4.4-4.a	3.4.4-4	.rel #out @gene_mutation @new_allele	Mutation makes new alleles
+aqa-3.4.4-4.b	3.4.4-4	.rel #formed @new_allele @gene_mutation	A new allele arises from a gene mutation
+aqa-3.4.4-4.c	3.4.4-4	.rel #isa @new_allele @allele	A new allele is an allele
+aqa-3.4.4-4.d	3.4.4-4	.rel #char @gene_mutation @random	Gene mutation is random
+aqa-3.4.4-5.a	3.4.4-5	.quant .some (.rel #char @gene_mutation @harmful)	Many mutations are harmful
+aqa-3.4.4-5.b	3.4.4-5	.quant .some (.rel #char @new_allele @advantageous)	Some new alleles are advantageous
+aqa-3.4.4-5.c	3.4.4-5	.rel #detby @advantageous @environment	Whether an allele is advantageous depends on the environment
+aqa-3.4.4-5.d	3.4.4-5	.effect (@new_allele.refine #char @advantageous) .pos (.phenotype @reproductive_success)	An advantageous allele raises the reproductive success of the organism carrying it
+aqa-3.4.4-6.a	3.4.4-6	.quant .some (.rel #hasp @allele_inheritance (@new_allele.refine #char @advantageous))	The advantageous allele is passed to offspring
+aqa-3.4.4-6.b	3.4.4-6	.rel #partof @allele_inheritance @reproduction	Passing on alleles is part of reproduction
+aqa-3.4.4-6.c	3.4.4-6	.effect @reproductive_success .pos (.process @allele_inheritance)	More successful reproduction passes the allele on more
+aqa-3.4.4-7.a	3.4.4-7	.mediatedBy (@new_allele.refine #char @advantageous) .pos (.phenotype @adv_allele_frequency) (.phenotype @reproductive_success)	The advantageous allele becomes more common because its carriers reproduce more
+aqa-3.4.4-7.b	3.4.4-7	.quant .most (.effect @generations .pos (.phenotype @adv_allele_frequency))	Over more generations it becomes more common
+aqa-3.4.4-7.c	3.4.4-7;3.4.4-9	.effect @natural_selection .pos (.phenotype @adv_allele_frequency)	Natural selection raises the frequency of advantageous alleles
+aqa-3.4.4-9.a	3.4.4-9	.effect @natural_selection .pos (.phenotype @environmental_fit)	Natural selection makes species better suited to their environment
+aqa-3.4.4-9.b	3.4.4-9;3.4.4-12	.effect @natural_selection .pos (.phenotype @adaptation)	Natural selection produces adaptations
+aqa-3.4.4-9.c	3.4.4-9	.rel #isa @anatomical_adaptation @adaptation	Some adaptations are anatomical
+aqa-3.4.4-9.d	3.4.4-9	.rel #isa @physiological_adaptation @adaptation	Some are physiological
+aqa-3.4.4-9.e	3.4.4-9	.rel #isa @behavioural_adaptation @adaptation	Some are behavioural
+aqa-3.4.4-9.f	3.4.4-9	.effect @adaptation .pos (.phenotype @environmental_fit)	Adaptations suit the organism to its environment
+aqa-3.4.4-12.a	3.4.4-12	.effect @natural_selection .pos (.process @evolution)	Selection drives evolution
+aqa-3.4.4-12.b	3.4.4-12	.effect @adaptation .pos (.process @evolution)	Adaptation drives evolution
+aqa-3.4.4-12.c	3.4.4-12	.effect @evolution .pos (.phenotype @biodiversity)	Evolution produces the diversity of life
+aqa-3.4.4-12.d	3.4.4-12	.rel #partof @natural_selection @evolution	Natural selection is part of evolution
+aqa-3.4.5-1.a	3.4.5-1	.quant .some (.rel #out (@mating.inCtx { taxon := @species_rank }) (@offspring.refine #char @fertile))	Mating within a species gives fertile offspring
+aqa-3.4.5-1.b	3.4.5-1	.notRel #out @interspecies_mating (@offspring.refine #char @fertile)	Mating between different species gives no fertile offspring
+aqa-3.4.5-1.c	3.4.5-1	.rel #precedes @courtship @mating	Courtship comes before mating
+aqa-3.4.5-1.d	3.4.5-1	.effect @courtship .pos (.phenotype @mating_success)	Courtship makes mating succeed
+aqa-3.4.5-1.e	3.4.5-1	.effect @courtship .pos (.process @species_recognition)	Courtship helps an individual recognise its own species
+aqa-3.4.5-2.a	3.4.5-2	.rel #out @phylogenetic_classification @taxonomic_hierarchy	Phylogenetic classification gives a hierarchy of groups
+aqa-3.4.5-2.b	3.4.5-2	.rel #in @phylogenetic_classification @species_rank	It sorts species
+aqa-3.4.5-2.c	3.4.5-2	.rel #detby @taxon @shared_ancestry	Each group is set by shared ancestry
+aqa-3.4.5-2.d	3.4.5-2	.rel #part @taxonomic_hierarchy @taxon	The hierarchy is made of taxa
+aqa-3.4.5-2.e	3.4.5-2	.rel #char @taxonomic_hierarchy @nested	The hierarchy is nested: small groups inside bigger ones
+aqa-3.4.5-2.f	3.4.5-2	.rel #char @taxonomic_hierarchy @non_overlapping	The groups do not overlap
+aqa-3.4.5-2.g	3.4.5-2	.quant .some (.rel #partof @taxon @taxon)	Some taxa sit inside larger taxa
+aqa-3.4.5-3.a	3.4.5-3;3.4.5-2	.rel #partof @species_rank @genus_rank	A species is inside a genus
+aqa-3.4.5-3.b	3.4.5-3	.rel #partof @genus_rank @family_rank	A genus is inside a family
+aqa-3.4.5-3.c	3.4.5-3	.rel #partof @family_rank @order_rank	A family is inside an order
+aqa-3.4.5-3.d	3.4.5-3	.rel #partof @order_rank @class_rank	An order is inside a class
+aqa-3.4.5-3.e	3.4.5-3	.rel #partof @class_rank @phylum_rank	A class is inside a phylum
+aqa-3.4.5-3.f	3.4.5-3	.rel #partof @phylum_rank @kingdom_rank	A phylum is inside a kingdom
+aqa-3.4.5-3.g	3.4.5-3	.rel #partof @kingdom_rank @domain_rank	A kingdom is inside a domain
+aqa-3.4.5-3.h	3.4.5-3;3.4.5-2	.rel #isa @species_rank @taxon	A species is a taxon
+aqa-3.4.5-4.a	3.4.5-4	.rel #char @species_rank @binomial_name	Every species has a binomial name
+aqa-3.4.5-4.b	3.4.5-4	.count @binomial_name @name_part 2	A binomial name has two parts
+aqa-3.4.5-4.c	3.4.5-4	.rel #part @binomial_name @genus_name	One part is the genus name
+aqa-3.4.5-4.d	3.4.5-4	.rel #part @binomial_name @specific_name	The other is the species name
+aqa-3.4.5-4.e	3.4.5-4	.rel #char @binomial_name @internationally_recognised	The name is recognised internationally
+aqa-3.4.5-4.f	3.4.5-4	.rel #isa @humans @species_rank	Homo sapiens is a species
+aqa-3.4.5-4.g	3.4.5-4	.rel #partof @humans @homo	Homo sapiens is in the genus Homo
+aqa-3.4.6-1.a	3.4.6-1	.rel #char @local_habitat @biodiversity	A small local habitat has a biodiversity
+aqa-3.4.6-1.b	3.4.6-1	.rel #char @whole_earth @biodiversity	The whole Earth has a biodiversity
+aqa-3.4.6-1.c	3.4.6-1	.rel #char @habitat @biodiversity	Any habitat has a biodiversity
+aqa-3.4.6-1.d	3.4.6-1	.less @local_habitat @whole_earth @size	Local habitats are smaller than the whole Earth
+aqa-3.4.6-1.e	3.4.6-1	.rel #char @ecosystem @biodiversity	An ecosystem has a biodiversity
+aqa-3.4.6-2.a	3.4.6-2	.rel #char @community @species_richness	A community has a species richness
+aqa-3.4.6-2.b	3.4.6-2	.rel #isa @species_richness @species_count	Species richness is the number of different species
+aqa-3.4.6-3.a	3.4.6-3	.rel #char @community @diversity_index	A community has an index of diversity
+aqa-3.4.6-3.b	3.4.6-3	.rel #detby @diversity_index @species_count	It depends on the number of species
+aqa-3.4.6-3.c	3.4.6-3	.rel #detby @diversity_index @individuals_per_species	It depends on the number of individuals of each species
+aqa-3.4.6-5.a	3.4.6-5	.quant .most (.effect @agriculture .neg (.phenotype @biodiversity))	Farming lowers biodiversity
+aqa-3.4.6-5.b	3.4.6-5	.effect @conservation .pos (.phenotype @biodiversity)	Conservation raises biodiversity
+aqa-3.4.6-5.c	3.4.6-5	.effect @agriculture .pos (.phenotype @agricultural_production)	Farming gives agricultural production
+aqa-3.4.6-5.d	3.4.6-5	.quant .some (.effect @conservation .neg (.phenotype @agricultural_production))	Some conservation costs agricultural production
+aqa-3.4.7-1.a	3.4.7-1	.rel #out @diversity_assessment @diversity_measure	Genetic diversity can be assessed
+aqa-3.4.7-1.b	3.4.7-1;3.4.7-3	.quant .some (.rel #in @diversity_assessment @trait_frequency)	By comparing how often characteristics occur
+aqa-3.4.7-1.c	3.4.7-1	.quant .some (.rel #in @diversity_assessment @dna_base_sequence)	By comparing DNA base sequences
+aqa-3.4.7-1.d	3.4.7-1	.quant .some (.rel #in @diversity_assessment @mrna_base_sequence)	By comparing mRNA base sequences
+aqa-3.4.7-1.e	3.4.7-1	.quant .some (.rel #in @diversity_assessment @aa_order)	By comparing amino acid sequences of proteins
+aqa-3.4.7-1.f	3.4.7-1	.rel #char @species_rank @genetic_diversity	Genetic diversity exists within a species
+aqa-3.4.7-3.a	3.4.7-3	.rel #isa @dna_sequencing @gene_technology	DNA sequencing is a gene technology
+aqa-3.4.7-3.b	3.4.7-3	.rel #in @dna_sequencing @dna	Sequencing examines DNA directly
+aqa-3.4.7-3.c	3.4.7-3	.rel #out @dna_sequencing @dna_base_sequence	Sequencing gives the DNA base sequence
+aqa-3.4.7-3.d	3.4.7-3	.notRel #in @dna_sequencing @trait_frequency	Sequencing does not work from observable characteristics
+aqa-3.4.7-3.e	3.4.7-3	.quant .some (.rel #part @diversity_assessment @dna_sequencing)	Genetic diversity is now assessed by sequencing
+aqa-3.4.7-3.f	3.4.7-3	.rel #in @trait_inference @trait_frequency	Before, DNA differences were inferred from characteristics
+aqa-3.4.7-3.g	3.4.7-3	.rel #out @trait_inference @dna_difference	That inference gave DNA differences only indirectly
+aqa-3.4.7-3.h	3.4.7-3	.rel #after (@diversity_assessment.refine #part @dna_sequencing) (@diversity_assessment.refine #part @trait_inference)	Assessing diversity by sequencing came after assessing it from characteristics
+aqa-3.4.7-3.i	3.4.7-3	.effect @gene_technology .pos (.process (@diversity_assessment.refine #part @dna_sequencing))	Gene technology made assessment by sequencing possible

@@ -573,3 +573,139 @@ How the cell rows were written, for the next sections:
 
 - Model calls: selector over all 301 rows twice ($0.28 each), the Haiku judge on the rows whose claims changed,
   and Opus on 37 rows ($0.80): about $2 in all.
+
+## Section 3.4, plain rows (task G1.9c; Opus as writer)
+
+**Answer: all 34 plain rows of section 3.4 (genetic information, variation and relationships between organisms) are
+said whole, by Haiku and by Opus, and G1 goes from 20.3 to 33.9 percent (102 of 301).** 208 claims in
+`data/alevel/written/aqa-3.4.tsv`, all compiled at the first build. The 10 heading rows of 3.4 wait for their required
+facts (G1.13d); two of them (3.4.3-6, mitosis against meiosis, and 3.4.4-10, selection in an unfamiliar case) are now
+said whole by Haiku through claims the selector took from the new rows (Opus: 3.4.4-10 only), and one (3.4.3-5) fell
+to in part.
+
+| section 3.4 | rows | whole (Haiku) | whole (Opus) |
+|---|---:|---:|---:|
+| plain rows | 34 | 34 | 34 |
+| heading rows judged as plain | 8 | 2 | 1 |
+
+**The gain of 41 rows:** the 34 plain rows of 3.4 (none was whole before), 2 heading rows of 3.4, and 7 rows elsewhere
+that the selector rerun moved to whole (3.1.4.1-1, 3.1.4.1-9, 3.5.2-4, 3.6.4.2-1, 3.7.1-3, 3.7.3-3, 3.8.1-3), less
+3.1.4.1-7 and 3.4.3-5. Required facts stated in 3.1 went from 57 to 59. A selector rerun moves a few rows either way.
+
+**First reading and one round of fixes.** Before the selector rerun, Haiku said 30 of the 34 plain rows whole and Opus
+30. Six rows were short for one judge or both, and one round closed them: "large parts" of nuclear DNA are non-coding
+(now: most of it is), introns interrupt genes (now: an intron is part of the gene), the genome is every gene and the
+proteome every protein a cell makes (the claims now run both ways), cells from meiosis differ from one another (now
+said, not only from the parent), genetic diversity is needed for selection (now: no selection in a genetically uniform
+population), biodiversity at every scale (an ecosystem between habitat and planet), and the move from traits to
+sequencing (assessment by sequencing came after assessment from characteristics).
+
+**Section 3.2's second judge, re-run.** The selector rerun changed the claims of 16 judgeable rows of 3.2; Opus read
+them again (`written-3.2-opus.tsv`): 21 of 21 plain rows whole, the same verdict as Haiku on all 35 judgeable rows
+(3.2.1.3-5, the history-of-science row Opus held back before, is now whole for both).
+
+**Review of the claims (bare claims are universal).** Two Opus reviewers read all 213 claims against their intended
+meaning and found 33 points; 31 were fixed and 2 declined (AQA itself says adaptation drives evolution, and "has
+characteristic" is the core's nearest relation for a species' binomial name). Most were bare claims false for some
+member: "transcription outputs mRNA" (not for rRNA or tRNA genes; now said of transcription of a protein-coding gene,
+in a prokaryote directly, in a eukaryotic nucleus via pre-mRNA), "every DNA triplet codes for an amino acid" (stop
+triplets; now "in most cases"), universal length comparisons between DNA of different origins (ciliate
+nanochromosomes, plant mitochondria), "every mating gives fertile offspring", "every assessment of diversity uses all
+four kinds of data", and "agriculture lowers biodiversity" (now "in most cases"). Five claims were dropped as wrong or
+redundant (an allele is not a gene; the habitat and ecosystem size order is not the row's). 208 claims remain; the
+selector and both judges were rerun on every row whose input changed, and no row of 3.4 was lost.
+
+**Route.** The `claude` CLI login has expired, so the selector (261 rows) and both judges ran through C13's pending
+route (`biolean/model_calls.py`): 10 Haiku subagent batches for the selector, 7 Haiku and 2 Opus batches for the judge.
+Answers are recorded as model `haiku (agent)` or `opus (agent)` at cost 0. The first reading above was done the same
+way by hand before C13 merged.
+
+```bash
+P=/tmp/g1   # any scratch directory
+uv run python scripts/coverage/select_claims.py run --model haiku --pending $P/sel.json
+uv run python -m biolean.model_calls split $P/sel.json $P/sel --size 27   # prints one subagent brief per batch
+# one Haiku subagent per batch writes <batch>.answers.json; join them into $P/sel-answers.json
+uv run python -m biolean.model_calls fill $P/sel.json $P/sel-answers.json --model haiku
+uv run python scripts/coverage/select_claims.py run --model haiku --pending $P/sel.json   # 0 pending: selected.tsv
+# then the same four steps for the judges:
+uv run python scripts/coverage/judge.py run --model haiku --out data/alevel/judge/verdicts.tsv --pending $P/jh.json
+uv run python scripts/coverage/judge.py run --model opus --board AQA --section 3.4 \
+    --out data/alevel/judge/written-3.4-opus.tsv --pending $P/jo.json
+```
+
+A `--section` run does not drop the verdict of a row that has lost its claims (3.4.3-7 here); drop it by hand, as a
+full run does.
+
+### Rule 5: Opus as writer, again
+
+| | G1.9a, section 3.2 | G1.9c, section 3.4 |
+|---|---|---|
+| plain rows whole (Haiku / Opus) | 21 / 20 of 21 | 34 / 34 of 34 |
+| claims per row | 7.0 | 6.1 |
+| new terms per row | 3.8 (80) | 3.9 (133) |
+| new local terms per row | 1.1 (23) | 2.3 (79) |
+
+3.4 needed more local terms than 3.2. Population genetics, selection and classification have no ontology a pinned
+import covers: natural selection, evolution, adaptation, genetic diversity, allele frequency, biodiversity, species
+richness and the index of diversity are local. Ontology terms used where they exist: SO for gene, allele, codon,
+intron, exon, protein-coding and ncRNA genes, pre-mRNA; GO for transcription, splicing, the meiotic divisions,
+crossing over, mating and courtship; TAXRANK for the eight ranks; PCO for population and community; ENVO for habitat
+and ecosystem; OBI for DNA sequencing (all ids outside the pinned closure checked in OLS).
+
+How the rows were written, for the next sections:
+
+- Context for the four kinds of DNA: `dna.inCtx { cellType := prokaryotic cell }`, `{ component := mitochondrion }`,
+  `{ cellType := eukaryotic cell, component := nucleus }`; then `less ... length` compares them.
+- Process outputs and their negation say "directly": prokaryotic transcription has output mRNA and not pre-mRNA.
+- Selection rows are chains of signed effects: an advantageous allele raises reproductive success, which raises its
+  frequency (`mediatedBy`); "enables" is an effect plus a negated `occurs_in` in a population without diversity.
+- `has gene product` (RO:0002205) is the new relation name `product` in `emit_written.py`.
+
+### Cost
+
+- Model calls: none paid. 397 selector calls, 224 Haiku and 132 Opus judge calls, and 2 Opus reviewers, all answered by
+  subagents.
+
+## Section 3.3, plain rows (task G1.9b; Opus as writer)
+
+**Answer: all 5 plain rows of section 3.3 (organisms exchange substances with their environment) are said whole, by
+Haiku and by Opus, and G1 goes from 33.9 to 37.2 percent (112 of 301).** Only 5 of 3.3's 26 knowledge rows are plain;
+the other 21 are topic headings and wait for their required facts (G1.13c). 91 claims in
+`data/alevel/written/aqa-3.3.tsv`, all compiled.
+
+| section 3.3 | rows | whole (Haiku) | whole (Opus) |
+|---|---:|---:|---:|
+| plain rows | 5 | 5 | 5 |
+| heading rows judged as plain | 14 | 2 | 1 |
+
+**The gain of 10 rows:** the 5 plain rows (none was whole before), 2 heading rows of 3.3 (3.3.1-1, surface area to
+volume, both judges; 3.3.2-4, the alveolar epithelium, Haiku only), and 4 rows elsewhere that the selector rerun moved
+to whole (3.1.3-9, 3.1.4.1-7, 3.2.3-6, 3.4.2-7), less 3.1.5.1-1. Required facts stated in 3.1 went from 59 to 62 of 73.
+
+**Review of the claims (bare claims are universal).** One Opus reviewer read the 92 claims as universals and found 28
+points; 25 were fixed and 3 declined. Most were bare claims false for some member: "every large organism has a lower
+surface area to volume ratio than every small one" (kelp blades; now "in most cases"), "every large organism has
+specialised exchange surfaces" and "a mass transport system" (flatworms, sponges), "starch hydrolysis is part of
+digestion" (germinating seeds; now said of mammalian carbohydrate digestion), the same for triglyceride and peptide
+bond hydrolysis (fat tissue, lysosomes), "every exopeptidase cuts a terminal bond" (dipeptidyl peptidases), "every
+dipeptidase is in the gut-lining membrane" (many are cytosolic; now "in some cases", as AQA's "membrane-bound" picks out
+a subset), and the haemoglobin affinity comparisons (now within humans, or "in most cases" across species). Two claims
+repeated another row's word for word and were merged; one was added (exchange surfaces raise exchange per unit volume).
+Declined: fetal haemoglobin's higher affinity in blood comes from weak 2,3-BPG binding (AQA states the comparison), and
+a meal may carry almost no carbohydrate (too fine to matter).
+
+**One paraphrase fixed.** Haiku twice marked 3.3.3-2 (mammalian digestion) in part, reading our paraphrase's "held in
+membranes" and "attached to membranes" as applying to amylase and to all three peptidases. AQA's wording says only
+disaccharidases and dipeptidases are membrane-bound, so the paraphrase was wrong, not the claims. Rewritten to
+"carbohydrates are broken down by amylases and by membrane-bound disaccharidases; ...; proteins by endopeptidases, by
+exopeptidases and by membrane-bound dipeptidases" (in `spec.tsv` and `mapping.tsv`); both judges then said it whole.
+Opus said it whole on every version.
+
+**Second judge on 3.2 and 3.4, re-run.** The selector rerun changed the claims of 11 judgeable rows of 3.2 and 10 of
+3.4; Opus read them again. 3.2: 21 of 21 plain rows whole, the same verdict as Haiku on 34 of 35 judgeable rows (the
+heading row 3.2.3-6 is whole for Haiku only). 3.4: 34 of 34 plain rows whole, Opus 36 and Haiku 37 of 42, the same
+verdict on 40.
+
+**Route.** As for 3.4 (commands above): 7 Haiku subagent batches for the selector (170 rows), 4 Haiku batches for the
+judge (70 stale rows) and one Opus batch each for 3.3 (19 rows) and for the changed rows of 3.2 and 3.4 (18 calls). No
+`claude -p` call.

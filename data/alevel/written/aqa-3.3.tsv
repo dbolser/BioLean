@@ -1,0 +1,92 @@
+id	rows	claim	text
+aqa-3.3.1-2.a	3.3.1-2	.effect @body_size .neg (.phenotype @sa_v_ratio)	The bigger an organism, the lower its surface area to volume ratio
+aqa-3.3.1-2.b	3.3.1-2	.quant .most (.less @large_organism @small_organism @sa_v_ratio)	A large organism almost always has a lower ratio than a small one
+aqa-3.3.1-2.c	3.3.1-2	.effect @sa_v_ratio .pos (.phenotype @exchange_per_volume)	A lower ratio means less exchange across the body surface for each unit of volume
+aqa-3.3.1-2.d	3.3.1-2	.effect @flattened .pos (.phenotype @sa_v_ratio)	A flattened body shape raises the ratio
+aqa-3.3.1-2.e	3.3.1-2	.effect @flattened .pos (.phenotype @exchange_per_volume)	So a flattened body eases exchange
+aqa-3.3.1-2.f	3.3.1-2	.quant .most (.rel #part @large_organism @exchange_surface)	Most large organisms have specialised exchange surfaces
+aqa-3.3.1-2.g	3.3.1-2	.effect @exchange_surface .pos (.phenotype @surface_area)	An exchange surface adds surface area for exchange
+aqa-3.3.1-2.h	3.3.1-2	.quant .most (.rel #part @large_organism @transport_system)	Most large organisms have a mass transport system
+aqa-3.3.1-2.i	3.3.1-2	.rel #cap @transport_system @mass_transport	The transport system carries substances around the body by mass flow
+aqa-3.3.1-2.j	3.3.1-2	.effect @mass_transport .neg (.phenotype @diffusion_distance)	Mass transport shortens the distance substances must diffuse
+aqa-3.3.1-2.k	3.3.1-2	.effect @diffusion_distance .neg (.phenotype @exchange_per_volume)	A shorter diffusion distance speeds exchange
+aqa-3.3.1-2.l	3.3.1-2	.effect @exchange_surface .pos (.phenotype @exchange_per_volume)	An exchange surface speeds exchange for each unit of body volume
+aqa-3.3.3-1.a	3.3.3-1	.rel #part @digestion @hydrolysis	Digestion is made of hydrolysis reactions
+aqa-3.3.3-1.b	3.3.3-1	.rel #in @digestion @macromolecule	Digestion takes in large biological molecules
+aqa-3.3.3-1.c	3.3.3-1	.rel #out @digestion @small_molecule	Digestion gives small molecules
+aqa-3.3.3-1.d	3.3.3-1	.less @small_molecule @macromolecule @size	The products are smaller than what went in
+aqa-3.3.3-1.e	3.3.3-1	.effect @large .neg (.process @membrane_transport)	Large molecules cannot cross a cell membrane
+aqa-3.3.3-1.f	3.3.3-1	.rel #cap (@small_molecule.refine #formed @digestion) @membrane_transport	The small molecules digestion gives can cross cell membranes
+aqa-3.3.3-1.g	3.3.3-1	.rel #in @intestinal_absorption @small_molecule	The small molecules are absorbed
+aqa-3.3.3-1.h	3.3.3-1	.rel #part @intestinal_absorption @membrane_transport	Absorption carries them across cell membranes
+aqa-3.3.3-1.i	3.3.3-1	.rel #provides (@digestion.inCtx { taxon := @mammalia }) @intestinal_absorption	In mammals digestion supplies what the gut then absorbs
+aqa-3.3.3-2.a	3.3.3-2	.rel #part (@digestion.inCtx { taxon := @mammalia }) @carbohydrate_digestion	Mammalian digestion breaks down carbohydrates
+aqa-3.3.3-2.b	3.3.3-2	.rel #isa @amylase @enzyme	An amylase is an enzyme
+aqa-3.3.3-2.c	3.3.3-2	.rel #cap @amylase @starch_hydrolysis	Amylase hydrolyses starch
+aqa-3.3.3-2.d	3.3.3-2	.rel #isa @starch_hydrolysis @hydrolysis	It is a hydrolysis
+aqa-3.3.3-2.e	3.3.3-2	.rel #in @starch_hydrolysis @starch	It takes in starch
+aqa-3.3.3-2.f	3.3.3-2	.rel #break @starch_hydrolysis @glycosidic_bond	It breaks glycosidic bonds
+aqa-3.3.3-2.g	3.3.3-2	.quant .most (.rel #out @starch_hydrolysis @maltose)	Starch hydrolysis (by amylase) gives maltose
+aqa-3.3.3-2.h	3.3.3-2	.quant .most (.rel #part (@carbohydrate_digestion.inCtx { taxon := @mammalia }) @starch_hydrolysis)	Mammalian carbohydrate digestion usually includes starch hydrolysis
+aqa-3.3.3-2.i	3.3.3-2	.rel #isa @disaccharidase @enzyme	A disaccharidase is an enzyme
+aqa-3.3.3-2.j	3.3.3-2	.rel #cap @disaccharidase @disaccharide_hydrolysis	A disaccharidase hydrolyses a disaccharide
+aqa-3.3.3-2.k	3.3.3-2	.rel #isa @disaccharide_hydrolysis @hydrolysis	It is a hydrolysis
+aqa-3.3.3-2.l	3.3.3-2	.consumes @disaccharide_hydrolysis @disaccharide 1	It splits one disaccharide
+aqa-3.3.3-2.m	3.3.3-2	.produces @disaccharide_hydrolysis @monosaccharide 2	It gives two monosaccharides
+aqa-3.3.3-2.n	3.3.3-2	.rel #part (@carbohydrate_digestion.inCtx { taxon := @mammalia }) @disaccharide_hydrolysis	Mammalian carbohydrate digestion includes disaccharide hydrolysis
+aqa-3.3.3-2.o	3.3.3-2	.quant .most (.rel #loc (@disaccharidase.inCtx { taxon := @mammalia }) (@plasma_membrane.inCtx { cellType := @intestinal_epithelial_cell }))	Most mammalian disaccharidases sit in the cell-surface membrane of the gut lining
+aqa-3.3.3-2.p	3.3.3-2	.rel #part (@digestion.inCtx { taxon := @mammalia }) @lipid_digestion	Mammalian digestion breaks down lipids
+aqa-3.3.3-2.q	3.3.3-2	.rel #isa @lipase @enzyme	A lipase is an enzyme
+aqa-3.3.3-2.r	3.3.3-2	.rel #cap @lipase @lipid_hydrolysis	Lipase hydrolyses triglycerides
+aqa-3.3.3-2.s	3.3.3-2	.rel #isa @lipid_hydrolysis @hydrolysis	It is a hydrolysis
+aqa-3.3.3-2.t	3.3.3-2	.rel #in @lipid_hydrolysis @triglyceride	It takes in triglycerides
+aqa-3.3.3-2.u	3.3.3-2	.rel #break @lipid_hydrolysis @ester_bond	It breaks ester bonds
+aqa-3.3.3-2.v	3.3.3-2	.rel #out @lipid_hydrolysis @fatty_acid	It gives fatty acids
+aqa-3.3.3-2.w	3.3.3-2	.quant .most (.rel #out @lipid_hydrolysis @monoglyceride)	Triglyceride hydrolysis (by lipase in digestion) gives monoglycerides
+aqa-3.3.3-2.x	3.3.3-2	.rel #part (@lipid_digestion.inCtx { taxon := @mammalia }) @lipid_hydrolysis	Mammalian lipid digestion includes triglyceride hydrolysis
+aqa-3.3.3-2.y	3.3.3-2	.rel #cap @bile_salt @emulsification	Bile salts emulsify lipids
+aqa-3.3.3-2.z	3.3.3-2	.rel #in @emulsification @lipid	Emulsification takes in lipid
+aqa-3.3.3-2.za	3.3.3-2	.rel #out @emulsification @emulsion_droplet	It gives small droplets
+aqa-3.3.3-2.zb	3.3.3-2	.mediatedBy @bile_salt .pos (.process @lipid_hydrolysis) (.phenotype @lipid_surface)	Bile salts speed lipid hydrolysis by giving lipase more surface to act on
+aqa-3.3.3-2.zc	3.3.3-2	.notRel #isa @bile_salt @enzyme	Bile salts are not enzymes
+aqa-3.3.3-2.zd	3.3.3-2	.rel #part (@digestion.inCtx { taxon := @mammalia }) @protein_digestion	Mammalian digestion breaks down proteins
+aqa-3.3.3-2.ze	3.3.3-2	.rel #isa @endopeptidase @enzyme	An endopeptidase is an enzyme
+aqa-3.3.3-2.zf	3.3.3-2	.rel #cap @endopeptidase @internal_hydrolysis	An endopeptidase hydrolyses peptide bonds inside a polypeptide
+aqa-3.3.3-2.zg	3.3.3-2	.rel #isa @internal_hydrolysis @hydrolysis	It is a hydrolysis
+aqa-3.3.3-2.zh	3.3.3-2	.rel #break @internal_hydrolysis @internal_peptide_bond	It breaks a peptide bond inside the chain
+aqa-3.3.3-2.zi	3.3.3-2	.consumes @internal_hydrolysis @peptide 1	It splits one peptide
+aqa-3.3.3-2.zj	3.3.3-2	.produces @internal_hydrolysis @peptide 2	It gives two shorter peptides
+aqa-3.3.3-2.zk	3.3.3-2	.rel #part (@protein_digestion.inCtx { taxon := @mammalia }) @internal_hydrolysis	Mammalian protein digestion includes hydrolysis of peptide bonds inside the chain
+aqa-3.3.3-2.zl	3.3.3-2	.rel #isa @exopeptidase @enzyme	An exopeptidase is an enzyme
+aqa-3.3.3-2.zm	3.3.3-2	.quant .most (.rel #cap @exopeptidase @terminal_hydrolysis)	Most exopeptidases hydrolyse the peptide bond at an end of a polypeptide
+aqa-3.3.3-2.zn	3.3.3-2	.rel #isa @terminal_hydrolysis @hydrolysis	It is a hydrolysis
+aqa-3.3.3-2.zo	3.3.3-2	.rel #break @terminal_hydrolysis @terminal_peptide_bond	It breaks a peptide bond at an end of the chain
+aqa-3.3.3-2.zp	3.3.3-2	.produces @terminal_hydrolysis @amino_acid 1	It frees one amino acid
+aqa-3.3.3-2.zq	3.3.3-2	.rel #part (@protein_digestion.inCtx { taxon := @mammalia }) @terminal_hydrolysis	Mammalian protein digestion includes hydrolysis of peptide bonds at the ends
+aqa-3.3.3-2.zr	3.3.3-2	.rel #isa @dipeptidase @enzyme	A dipeptidase is an enzyme
+aqa-3.3.3-2.zs	3.3.3-2	.rel #cap @dipeptidase @dipeptide_hydrolysis	A dipeptidase hydrolyses a dipeptide
+aqa-3.3.3-2.zt	3.3.3-2	.rel #isa @dipeptide_hydrolysis @hydrolysis	It is a hydrolysis
+aqa-3.3.3-2.zu	3.3.3-2	.rel #break @dipeptide_hydrolysis @peptide_bond	It breaks the peptide bond
+aqa-3.3.3-2.zv	3.3.3-2	.consumes @dipeptide_hydrolysis @dipeptide 1	It splits one dipeptide
+aqa-3.3.3-2.zw	3.3.3-2	.produces @dipeptide_hydrolysis @amino_acid 2	It gives two amino acids
+aqa-3.3.3-2.zx	3.3.3-2	.rel #part (@protein_digestion.inCtx { taxon := @mammalia }) @dipeptide_hydrolysis	Mammalian protein digestion includes dipeptide hydrolysis
+aqa-3.3.3-2.zy	3.3.3-2	.quant .some (.rel #loc (@dipeptidase.inCtx { taxon := @mammalia }) (@plasma_membrane.inCtx { cellType := @intestinal_epithelial_cell }))	Some mammalian dipeptidases sit in the cell-surface membrane of the gut lining
+aqa-3.3.4.1-1.a	3.3.4.1-1;3.3.4.1-3	.rel #isa @adult_hb @hemoglobin	Adult haemoglobin is a haemoglobin
+aqa-3.3.4.1-1.b	3.3.4.1-1;3.3.4.1-3	.rel #isa @fetal_hb @hemoglobin	Fetal haemoglobin is a haemoglobin
+aqa-3.3.4.1-1.c	3.3.4.1-1	.rel #part @hemoglobin @globin	Every haemoglobin has globin chains
+aqa-3.3.4.1-1.d	3.3.4.1-1	.rel #part @hemoglobin @heme	Every haemoglobin has haem
+aqa-3.3.4.1-1.e	3.3.4.1-1	.rel #diff @hemoglobin @aa_order	Haemoglobins differ in the order of amino acids in their chains
+aqa-3.3.4.1-1.f	3.3.4.1-1	.quant .most (.rel #part @vertebrata @hemoglobin)	Nearly all vertebrates have haemoglobin
+aqa-3.3.4.1-1.g	3.3.4.1-1	.quant .some (.rel #part @annelida @hemoglobin)	Some annelid worms have haemoglobin
+aqa-3.3.4.1-1.h	3.3.4.1-1	.quant .some (.rel #part @fabaceae @hemoglobin)	Some plants (legumes) have haemoglobin
+aqa-3.3.4.1-1.i	3.3.4.1-1	.quant .some (.rel #part @bacteria @hemoglobin)	Some bacteria have haemoglobin
+aqa-3.3.4.1-1.j	3.3.4.1-1	.rel #char (@hemoglobin.inCtx { taxon := @mammalia }) @quaternary_structure	Mammalian haemoglobin has a quaternary structure
+aqa-3.3.4.1-1.k	3.3.4.1-1	.count (@hemoglobin.inCtx { taxon := @mammalia }) @polypeptide 4	It is made of four polypeptide chains
+aqa-3.3.4.1-3.c	3.3.4.1-3	.less (@adult_hb.inCtx { taxon := @humans }) (@fetal_hb.inCtx { taxon := @humans }) @o2_affinity	In humans fetal haemoglobin binds oxygen more strongly than adult haemoglobin
+aqa-3.3.4.1-3.d	3.3.4.1-3	.effect @o2_affinity .pos (.process @o2_loading)	Higher affinity loads more oxygen
+aqa-3.3.4.1-3.e	3.3.4.1-3	.effect @o2_affinity .pos (.process (@o2_loading.inCtx { condition := some (.environment @low_po2) }))	Higher affinity lets haemoglobin load oxygen where there is little of it
+aqa-3.3.4.1-3.f	3.3.4.1-3	.effect @o2_affinity .neg (.process @o2_unloading)	Higher affinity unloads less oxygen to the tissues
+aqa-3.3.4.1-3.g	3.3.4.1-3	.rel #isa @low_o2_animal @metazoa	Some animals live where oxygen is scarce
+aqa-3.3.4.1-3.h	3.3.4.1-3	.quant .most (.less (@hemoglobin.inCtx { taxon := @high_o2_animal }) (@hemoglobin.inCtx { taxon := @low_o2_animal }) @o2_affinity)	Their haemoglobin usually has a higher affinity for oxygen than that of animals where oxygen is plentiful
+aqa-3.3.4.1-3.i	3.3.4.1-3	.rel #isa @active_animal @metazoa	Some animals have a high metabolic rate
+aqa-3.3.4.1-3.j	3.3.4.1-3	.quant .most (.less (@hemoglobin.inCtx { taxon := @active_animal }) (@hemoglobin.inCtx { taxon := @inactive_animal }) @o2_affinity)	Their haemoglobin usually has a lower affinity than that of less active animals, so it gives up oxygen more readily to respiring tissues

@@ -2,6 +2,38 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-12 (G1.9b, AQA section 3.3 plain rows)
+
+- **G1 33.9 to 37.2 percent (102 to 112 of 301 AQA knowledge rows).** All 5 plain rows of section 3.3 (organisms
+  exchange substances) are said whole by Haiku and by Opus; 91 claims, all compiled. The other 21 of 3.3's 26 knowledge
+  rows are headings (G1.13c).
+- **The gain of 10:** 5 plain rows, 2 heading rows of 3.3, 4 rows elsewhere moved by the selector rerun, less
+  3.1.5.1-1. Facts stated in 3.1: 59 to 62 of 73.
+- **Bare claims are universal, a third time.** One Opus reviewer found 25 claims false for some member ("every large
+  organism has a lower ratio than every small one", "starch hydrolysis is part of digestion", "every dipeptidase is in
+  the gut membrane"); fixed by "in most cases" / "in some cases" or by narrowing to mammals. 3 declined.
+- **A paraphrase can be the error.** Haiku marked the digestion row in part because our paraphrase put "attached to
+  membranes" where it could govern all three peptidases; AQA says only dipeptidases. Fixing the paraphrase (not the
+  claims) made it whole for both judges. `docs/g1-judge.md`, "Section 3.3, plain rows".
+
+## 2026-12-12 (G1.9c, AQA section 3.4 plain rows)
+
+- **G1 20.3 to 33.9 percent (61 to 102 of 301 AQA knowledge rows).** 208 claims written by Opus for the 34 plain rows
+  of section 3.4 (genetic information, variation, relationships between organisms), all compiled at the first build.
+  All 34 are said whole by Haiku and by Opus (second judge; the same verdict on 40 of 42 judgeable rows of 3.4).
+- **The gain of 41:** 34 plain rows, 2 heading rows of 3.4 now carried by claims the selector took from them, and 7
+  rows in other sections moved by the selector rerun; 3.1.4.1-7 and 3.4.3-5 fell to in part. Facts stated in 3.1: 57
+  to 59 of 73.
+- **Bare claims are universal, again.** Two Opus reviewers found 31 claims false for some member of their class
+  ("transcription outputs mRNA", "every triplet codes for an amino acid", "every mating gives fertile offspring");
+  fixed by narrowing the subject or adding "in most cases" / "in some cases", without losing a row.
+- **Selector bug found:** its input hash covers read-back text, not claim ids, so a candidate replaced by another with
+  the same English keeps the old id in `selected.tsv` (one row here; the test caught it; the judge input is the same).
+- **First end-to-end use of C13's subagent route for G1:** the selector (261 rows) and the judges (Haiku on 130 rows,
+  Opus on 3.4 and on 16 changed rows of 3.2) ran with no `claude -p` call. Nothing paid.
+- **Rule 5 again: Opus is good enough as the writer** (34 of 34 after one round of fixes on 6 rows; 30 of 34 at the
+  first reading). 3.4 needed 2.3 new local terms a row (3.2: 1.1): selection, evolution, diversity and classification
+  have no pinned ontology. `docs/g1-judge.md`, "Section 3.4, plain rows".
 ## 2026-12-12 (G3.12: drug to step through ChEMBL targets)
 
 - **ChEMBL mechanisms imported for all 110 diseases.** The 10 large diseases have 282 drugs, and 255 have a target
