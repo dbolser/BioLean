@@ -491,7 +491,7 @@ mrna_transcription	process	BLN:mrna_transcription	transcription of a protein-cod
 diversity_measure	phenotype	BLN:diversity_measure	measure of genetic diversity
 body_size	phenotype	BLN:body_size	size of the organism
 sa_v_ratio	phenotype	BLN:sa_v_ratio	ratio of surface area to volume
-exchange_per_volume	phenotype	BLN:exchange_per_volume	rate of exchange across the body surface per unit of body volume
+exchange_per_volume	phenotype	BLN:exchange_per_volume	rate of exchange per unit of body volume
 flattened	phenotype	PATO:0002254	flattened
 large_organism	taxon	BLN:large_organism	large multicellular organism
 small_organism	taxon	BLN:small_organism	very small or single-celled organism
@@ -502,7 +502,7 @@ diffusion_distance	phenotype	BLN:diffusion_distance	diffusion distance between t
 digestion	process	GO:0007586	digestion
 intestinal_absorption	process	GO:0050892	intestinal absorption
 small_molecule	chemical	BLN:small_molecule	small molecule
-polysaccharide_digestion	process	GO:0044245	polysaccharide digestion
+carbohydrate_digestion	process	BLN:carbohydrate_digestion	digestion of carbohydrates
 lipid_digestion	process	GO:0044241	lipid digestion
 protein_digestion	process	GO:0044256	protein digestion
 amylase	protein	BLN:amylase	amylase
@@ -519,6 +519,7 @@ terminal_hydrolysis	process	BLN:terminal_hydrolysis	hydrolysis of a peptide bond
 dipeptide_hydrolysis	process	BLN:dipeptide_hydrolysis	hydrolysis of a dipeptide
 internal_peptide_bond	chemical	BLN:internal_peptide_bond	peptide bond inside a polypeptide chain
 terminal_peptide_bond	chemical	BLN:terminal_peptide_bond	peptide bond at either end of a polypeptide chain
+peptide	chemical	CHEBI:16670	peptide
 monoglyceride	chemical	CHEBI:17408	monoacylglycerol
 bile_salt	chemical	CHEBI:22868	bile salt
 emulsification	process	BLN:emulsification	emulsification of lipids

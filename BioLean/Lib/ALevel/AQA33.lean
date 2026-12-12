@@ -13,11 +13,11 @@ def aqa_3_3_1_2_a : Statement where
   text := "The bigger an organism, the lower its surface area to volume ratio"
   claim := .effect e_BLN_body_size .neg (.phenotype e_BLN_sa_v_ratio)
   evidence := []
-/-- A large organism has a lower ratio than a small one -/
+/-- A large organism almost always has a lower ratio than a small one -/
 def aqa_3_3_1_2_b : Statement where
   id := "aqa-3.3.1-2.b"
-  text := "A large organism has a lower ratio than a small one"
-  claim := .less e_BLN_large_organism e_BLN_small_organism e_BLN_sa_v_ratio
+  text := "A large organism almost always has a lower ratio than a small one"
+  claim := .quant .most (.less e_BLN_large_organism e_BLN_small_organism e_BLN_sa_v_ratio)
   evidence := []
 /-- A lower ratio means less exchange across the body surface for each unit of volume -/
 def aqa_3_3_1_2_c : Statement where
@@ -37,11 +37,11 @@ def aqa_3_3_1_2_e : Statement where
   text := "So a flattened body eases exchange"
   claim := .effect e_PATO_0002254 .pos (.phenotype e_BLN_exchange_per_volume)
   evidence := []
-/-- A large organism has specialised exchange surfaces -/
+/-- Most large organisms have specialised exchange surfaces -/
 def aqa_3_3_1_2_f : Statement where
   id := "aqa-3.3.1-2.f"
-  text := "A large organism has specialised exchange surfaces"
-  claim := .rel Rel.hasPart e_BLN_large_organism e_BLN_exchange_surface
+  text := "Most large organisms have specialised exchange surfaces"
+  claim := .quant .most (.rel Rel.hasPart e_BLN_large_organism e_BLN_exchange_surface)
   evidence := []
 /-- An exchange surface adds surface area for exchange -/
 def aqa_3_3_1_2_g : Statement where
@@ -49,11 +49,11 @@ def aqa_3_3_1_2_g : Statement where
   text := "An exchange surface adds surface area for exchange"
   claim := .effect e_BLN_exchange_surface .pos (.phenotype e_PATO_0001323)
   evidence := []
-/-- A large organism has a mass transport system -/
+/-- Most large organisms have a mass transport system -/
 def aqa_3_3_1_2_h : Statement where
   id := "aqa-3.3.1-2.h"
-  text := "A large organism has a mass transport system"
-  claim := .rel Rel.hasPart e_BLN_large_organism e_BLN_transport_system
+  text := "Most large organisms have a mass transport system"
+  claim := .quant .most (.rel Rel.hasPart e_BLN_large_organism e_BLN_transport_system)
   evidence := []
 /-- The transport system carries substances around the body by mass flow -/
 def aqa_3_3_1_2_i : Statement where
@@ -72,6 +72,12 @@ def aqa_3_3_1_2_k : Statement where
   id := "aqa-3.3.1-2.k"
   text := "A shorter diffusion distance speeds exchange"
   claim := .effect e_BLN_diffusion_distance .neg (.phenotype e_BLN_exchange_per_volume)
+  evidence := []
+/-- An exchange surface speeds exchange for each unit of body volume -/
+def aqa_3_3_1_2_l : Statement where
+  id := "aqa-3.3.1-2.l"
+  text := "An exchange surface speeds exchange for each unit of body volume"
+  claim := .effect e_BLN_exchange_surface .pos (.phenotype e_BLN_exchange_per_volume)
   evidence := []
 /-- Digestion is made of hydrolysis reactions -/
 def aqa_3_3_3_1_a : Statement where
@@ -103,11 +109,11 @@ def aqa_3_3_3_1_e : Statement where
   text := "Large molecules cannot cross a cell membrane"
   claim := .effect e_BLN_large .neg (.process e_BLN_membrane_transport)
   evidence := []
-/-- The small molecules cross cell membranes -/
+/-- The small molecules digestion gives can cross cell membranes -/
 def aqa_3_3_3_1_f : Statement where
   id := "aqa-3.3.3-1.f"
-  text := "The small molecules cross cell membranes"
-  claim := .rel ⟨.ro, 56, false⟩ e_BLN_small_molecule e_BLN_membrane_transport
+  text := "The small molecules digestion gives can cross cell membranes"
+  claim := .rel Rel.capableOf (e_BLN_small_molecule.refine ⟨.ro, 2354, false⟩ e_GO_0007586) e_BLN_membrane_transport
   evidence := []
 /-- The small molecules are absorbed -/
 def aqa_3_3_3_1_g : Statement where
@@ -121,17 +127,17 @@ def aqa_3_3_3_1_h : Statement where
   text := "Absorption carries them across cell membranes"
   claim := .rel Rel.hasPart e_GO_0050892 e_BLN_membrane_transport
   evidence := []
-/-- Digestion comes before absorption -/
+/-- In mammals digestion supplies what the gut then absorbs -/
 def aqa_3_3_3_1_i : Statement where
   id := "aqa-3.3.3-1.i"
-  text := "Digestion comes before absorption"
-  claim := .rel Rel.precedes e_GO_0007586 e_GO_0050892
+  text := "In mammals digestion supplies what the gut then absorbs"
+  claim := .rel ⟨.ro, 2413, false⟩ (e_GO_0007586.inCtx { taxon := e_NCBITaxon_40674 }) e_GO_0050892
   evidence := []
 /-- Mammalian digestion breaks down carbohydrates -/
 def aqa_3_3_3_2_a : Statement where
   id := "aqa-3.3.3-2.a"
   text := "Mammalian digestion breaks down carbohydrates"
-  claim := .rel Rel.hasPart (e_GO_0007586.inCtx { taxon := e_NCBITaxon_40674 }) e_GO_0044245
+  claim := .rel Rel.hasPart (e_GO_0007586.inCtx { taxon := e_NCBITaxon_40674 }) e_BLN_carbohydrate_digestion
   evidence := []
 /-- An amylase is an enzyme -/
 def aqa_3_3_3_2_b : Statement where
@@ -163,17 +169,17 @@ def aqa_3_3_3_2_f : Statement where
   text := "It breaks glycosidic bonds"
   claim := .rel ⟨.ro, 2586, false⟩ e_BLN_starch_hydrolysis e_BLN_glycosidic_bond
   evidence := []
-/-- It gives maltose -/
+/-- Starch hydrolysis (by amylase) gives maltose -/
 def aqa_3_3_3_2_g : Statement where
   id := "aqa-3.3.3-2.g"
-  text := "It gives maltose"
-  claim := .rel Rel.hasOutput e_BLN_starch_hydrolysis e_CHEBI_17306
+  text := "Starch hydrolysis (by amylase) gives maltose"
+  claim := .quant .most (.rel Rel.hasOutput e_BLN_starch_hydrolysis e_CHEBI_17306)
   evidence := []
-/-- It is part of carbohydrate digestion -/
+/-- Mammalian carbohydrate digestion usually includes starch hydrolysis -/
 def aqa_3_3_3_2_h : Statement where
   id := "aqa-3.3.3-2.h"
-  text := "It is part of carbohydrate digestion"
-  claim := .rel Rel.partOf e_BLN_starch_hydrolysis e_GO_0044245
+  text := "Mammalian carbohydrate digestion usually includes starch hydrolysis"
+  claim := .quant .most (.rel Rel.hasPart (e_BLN_carbohydrate_digestion.inCtx { taxon := e_NCBITaxon_40674 }) e_BLN_starch_hydrolysis)
   evidence := []
 /-- A disaccharidase is an enzyme -/
 def aqa_3_3_3_2_i : Statement where
@@ -205,17 +211,17 @@ def aqa_3_3_3_2_m : Statement where
   text := "It gives two monosaccharides"
   claim := .produces e_BLN_disaccharide_hydrolysis e_CHEBI_35381 2
   evidence := []
-/-- It is part of carbohydrate digestion -/
+/-- Mammalian carbohydrate digestion includes disaccharide hydrolysis -/
 def aqa_3_3_3_2_n : Statement where
   id := "aqa-3.3.3-2.n"
-  text := "It is part of carbohydrate digestion"
-  claim := .rel Rel.partOf e_BLN_disaccharide_hydrolysis e_GO_0044245
+  text := "Mammalian carbohydrate digestion includes disaccharide hydrolysis"
+  claim := .rel Rel.hasPart (e_BLN_carbohydrate_digestion.inCtx { taxon := e_NCBITaxon_40674 }) e_BLN_disaccharide_hydrolysis
   evidence := []
-/-- Disaccharidases sit in the cell-surface membrane of the gut lining -/
+/-- Most mammalian disaccharidases sit in the cell-surface membrane of the gut lining -/
 def aqa_3_3_3_2_o : Statement where
   id := "aqa-3.3.3-2.o"
-  text := "Disaccharidases sit in the cell-surface membrane of the gut lining"
-  claim := .rel Rel.locatedIn e_BLN_disaccharidase (e_GO_0005886.inCtx { cellType := e_CL_0002563 })
+  text := "Most mammalian disaccharidases sit in the cell-surface membrane of the gut lining"
+  claim := .quant .most (.rel Rel.locatedIn (e_BLN_disaccharidase.inCtx { taxon := e_NCBITaxon_40674 }) (e_GO_0005886.inCtx { cellType := e_CL_0002563 }))
   evidence := []
 /-- Mammalian digestion breaks down lipids -/
 def aqa_3_3_3_2_p : Statement where
@@ -259,17 +265,17 @@ def aqa_3_3_3_2_v : Statement where
   text := "It gives fatty acids"
   claim := .rel Rel.hasOutput e_BLN_lipid_hydrolysis e_CHEBI_35366
   evidence := []
-/-- It gives monoglycerides -/
+/-- Triglyceride hydrolysis (by lipase in digestion) gives monoglycerides -/
 def aqa_3_3_3_2_w : Statement where
   id := "aqa-3.3.3-2.w"
-  text := "It gives monoglycerides"
-  claim := .rel Rel.hasOutput e_BLN_lipid_hydrolysis e_CHEBI_17408
+  text := "Triglyceride hydrolysis (by lipase in digestion) gives monoglycerides"
+  claim := .quant .most (.rel Rel.hasOutput e_BLN_lipid_hydrolysis e_CHEBI_17408)
   evidence := []
-/-- It is part of lipid digestion -/
+/-- Mammalian lipid digestion includes triglyceride hydrolysis -/
 def aqa_3_3_3_2_x : Statement where
   id := "aqa-3.3.3-2.x"
-  text := "It is part of lipid digestion"
-  claim := .rel Rel.partOf e_BLN_lipid_hydrolysis e_GO_0044241
+  text := "Mammalian lipid digestion includes triglyceride hydrolysis"
+  claim := .rel Rel.hasPart (e_GO_0044241.inCtx { taxon := e_NCBITaxon_40674 }) e_BLN_lipid_hydrolysis
   evidence := []
 /-- Bile salts emulsify lipids -/
 def aqa_3_3_3_2_y : Statement where
@@ -331,23 +337,23 @@ def aqa_3_3_3_2_zh : Statement where
   text := "It breaks a peptide bond inside the chain"
   claim := .rel ⟨.ro, 2586, false⟩ e_BLN_internal_hydrolysis e_BLN_internal_peptide_bond
   evidence := []
-/-- It splits one polypeptide -/
+/-- It splits one peptide -/
 def aqa_3_3_3_2_zi : Statement where
   id := "aqa-3.3.3-2.zi"
-  text := "It splits one polypeptide"
-  claim := .consumes e_BLN_internal_hydrolysis e_CHEBI_15841 1
+  text := "It splits one peptide"
+  claim := .consumes e_BLN_internal_hydrolysis e_CHEBI_16670 1
   evidence := []
-/-- It gives two shorter polypeptides -/
+/-- It gives two shorter peptides -/
 def aqa_3_3_3_2_zj : Statement where
   id := "aqa-3.3.3-2.zj"
-  text := "It gives two shorter polypeptides"
-  claim := .produces e_BLN_internal_hydrolysis e_CHEBI_15841 2
+  text := "It gives two shorter peptides"
+  claim := .produces e_BLN_internal_hydrolysis e_CHEBI_16670 2
   evidence := []
-/-- It is part of protein digestion -/
+/-- Mammalian protein digestion includes hydrolysis of peptide bonds inside the chain -/
 def aqa_3_3_3_2_zk : Statement where
   id := "aqa-3.3.3-2.zk"
-  text := "It is part of protein digestion"
-  claim := .rel Rel.partOf e_BLN_internal_hydrolysis e_GO_0044256
+  text := "Mammalian protein digestion includes hydrolysis of peptide bonds inside the chain"
+  claim := .rel Rel.hasPart (e_GO_0044256.inCtx { taxon := e_NCBITaxon_40674 }) e_BLN_internal_hydrolysis
   evidence := []
 /-- An exopeptidase is an enzyme -/
 def aqa_3_3_3_2_zl : Statement where
@@ -355,11 +361,11 @@ def aqa_3_3_3_2_zl : Statement where
   text := "An exopeptidase is an enzyme"
   claim := .rel Rel.isA e_BLN_exopeptidase e_BLN_enzyme
   evidence := []
-/-- An exopeptidase hydrolyses peptide bonds at the ends of a polypeptide -/
+/-- Most exopeptidases hydrolyse the peptide bond at an end of a polypeptide -/
 def aqa_3_3_3_2_zm : Statement where
   id := "aqa-3.3.3-2.zm"
-  text := "An exopeptidase hydrolyses peptide bonds at the ends of a polypeptide"
-  claim := .rel Rel.capableOf e_BLN_exopeptidase e_BLN_terminal_hydrolysis
+  text := "Most exopeptidases hydrolyse the peptide bond at an end of a polypeptide"
+  claim := .quant .most (.rel Rel.capableOf e_BLN_exopeptidase e_BLN_terminal_hydrolysis)
   evidence := []
 /-- It is a hydrolysis -/
 def aqa_3_3_3_2_zn : Statement where
@@ -379,11 +385,11 @@ def aqa_3_3_3_2_zp : Statement where
   text := "It frees one amino acid"
   claim := .produces e_BLN_terminal_hydrolysis e_CHEBI_33709 1
   evidence := []
-/-- It is part of protein digestion -/
+/-- Mammalian protein digestion includes hydrolysis of peptide bonds at the ends -/
 def aqa_3_3_3_2_zq : Statement where
   id := "aqa-3.3.3-2.zq"
-  text := "It is part of protein digestion"
-  claim := .rel Rel.partOf e_BLN_terminal_hydrolysis e_GO_0044256
+  text := "Mammalian protein digestion includes hydrolysis of peptide bonds at the ends"
+  claim := .rel Rel.hasPart (e_GO_0044256.inCtx { taxon := e_NCBITaxon_40674 }) e_BLN_terminal_hydrolysis
   evidence := []
 /-- A dipeptidase is an enzyme -/
 def aqa_3_3_3_2_zr : Statement where
@@ -421,17 +427,17 @@ def aqa_3_3_3_2_zw : Statement where
   text := "It gives two amino acids"
   claim := .produces e_BLN_dipeptide_hydrolysis e_CHEBI_33709 2
   evidence := []
-/-- It is part of protein digestion -/
+/-- Mammalian protein digestion includes dipeptide hydrolysis -/
 def aqa_3_3_3_2_zx : Statement where
   id := "aqa-3.3.3-2.zx"
-  text := "It is part of protein digestion"
-  claim := .rel Rel.partOf e_BLN_dipeptide_hydrolysis e_GO_0044256
+  text := "Mammalian protein digestion includes dipeptide hydrolysis"
+  claim := .rel Rel.hasPart (e_GO_0044256.inCtx { taxon := e_NCBITaxon_40674 }) e_BLN_dipeptide_hydrolysis
   evidence := []
-/-- Dipeptidases sit in the cell-surface membrane of the gut lining -/
+/-- Some mammalian dipeptidases sit in the cell-surface membrane of the gut lining -/
 def aqa_3_3_3_2_zy : Statement where
   id := "aqa-3.3.3-2.zy"
-  text := "Dipeptidases sit in the cell-surface membrane of the gut lining"
-  claim := .rel Rel.locatedIn e_BLN_dipeptidase (e_GO_0005886.inCtx { cellType := e_CL_0002563 })
+  text := "Some mammalian dipeptidases sit in the cell-surface membrane of the gut lining"
+  claim := .quant .some (.rel Rel.locatedIn (e_BLN_dipeptidase.inCtx { taxon := e_NCBITaxon_40674 }) (e_GO_0005886.inCtx { cellType := e_CL_0002563 }))
   evidence := []
 /-- Adult haemoglobin is a haemoglobin -/
 def aqa_3_3_4_1_1_a : Statement where
@@ -499,23 +505,11 @@ def aqa_3_3_4_1_1_k : Statement where
   text := "It is made of four polypeptide chains"
   claim := .count (e_CHEBI_35143.inCtx { taxon := e_NCBITaxon_40674 }) e_CHEBI_15841 4
   evidence := []
-/-- Adult haemoglobin is one type of haemoglobin -/
-def aqa_3_3_4_1_3_a : Statement where
-  id := "aqa-3.3.4.1-3.a"
-  text := "Adult haemoglobin is one type of haemoglobin"
-  claim := .rel Rel.isA e_BLN_adult_hb e_CHEBI_35143
-  evidence := []
-/-- Fetal haemoglobin is another -/
-def aqa_3_3_4_1_3_b : Statement where
-  id := "aqa-3.3.4.1-3.b"
-  text := "Fetal haemoglobin is another"
-  claim := .rel Rel.isA e_BLN_fetal_hb e_CHEBI_35143
-  evidence := []
-/-- Fetal haemoglobin binds oxygen more strongly than adult haemoglobin -/
+/-- In humans fetal haemoglobin binds oxygen more strongly than adult haemoglobin -/
 def aqa_3_3_4_1_3_c : Statement where
   id := "aqa-3.3.4.1-3.c"
-  text := "Fetal haemoglobin binds oxygen more strongly than adult haemoglobin"
-  claim := .less e_BLN_adult_hb e_BLN_fetal_hb e_BLN_o2_affinity
+  text := "In humans fetal haemoglobin binds oxygen more strongly than adult haemoglobin"
+  claim := .less (e_BLN_adult_hb.inCtx { taxon := e_NCBITaxon_9606 }) (e_BLN_fetal_hb.inCtx { taxon := e_NCBITaxon_9606 }) e_BLN_o2_affinity
   evidence := []
 /-- Higher affinity loads more oxygen -/
 def aqa_3_3_4_1_3_d : Statement where
@@ -541,11 +535,11 @@ def aqa_3_3_4_1_3_g : Statement where
   text := "Some animals live where oxygen is scarce"
   claim := .rel Rel.isA e_BLN_low_o2_animal e_NCBITaxon_33208
   evidence := []
-/-- Their haemoglobin has a higher affinity for oxygen than that of animals where oxygen is plentiful -/
+/-- Their haemoglobin usually has a higher affinity for oxygen than that of animals where oxygen is plentiful -/
 def aqa_3_3_4_1_3_h : Statement where
   id := "aqa-3.3.4.1-3.h"
-  text := "Their haemoglobin has a higher affinity for oxygen than that of animals where oxygen is plentiful"
-  claim := .less (e_CHEBI_35143.inCtx { taxon := e_BLN_high_o2_animal }) (e_CHEBI_35143.inCtx { taxon := e_BLN_low_o2_animal }) e_BLN_o2_affinity
+  text := "Their haemoglobin usually has a higher affinity for oxygen than that of animals where oxygen is plentiful"
+  claim := .quant .most (.less (e_CHEBI_35143.inCtx { taxon := e_BLN_high_o2_animal }) (e_CHEBI_35143.inCtx { taxon := e_BLN_low_o2_animal }) e_BLN_o2_affinity)
   evidence := []
 /-- Some animals have a high metabolic rate -/
 def aqa_3_3_4_1_3_i : Statement where
@@ -553,11 +547,11 @@ def aqa_3_3_4_1_3_i : Statement where
   text := "Some animals have a high metabolic rate"
   claim := .rel Rel.isA e_BLN_active_animal e_NCBITaxon_33208
   evidence := []
-/-- Their haemoglobin has a lower affinity than that of less active animals, so it gives up oxygen more readily to respiring tissues -/
+/-- Their haemoglobin usually has a lower affinity than that of less active animals, so it gives up oxygen more readily to respiring tissues -/
 def aqa_3_3_4_1_3_j : Statement where
   id := "aqa-3.3.4.1-3.j"
-  text := "Their haemoglobin has a lower affinity than that of less active animals, so it gives up oxygen more readily to respiring tissues"
-  claim := .less (e_CHEBI_35143.inCtx { taxon := e_BLN_active_animal }) (e_CHEBI_35143.inCtx { taxon := e_BLN_inactive_animal }) e_BLN_o2_affinity
+  text := "Their haemoglobin usually has a lower affinity than that of less active animals, so it gives up oxygen more readily to respiring tissues"
+  claim := .quant .most (.less (e_CHEBI_35143.inCtx { taxon := e_BLN_active_animal }) (e_CHEBI_35143.inCtx { taxon := e_BLN_inactive_animal }) e_BLN_o2_affinity)
   evidence := []
 
 end BioLean.ALevel.AQA33
