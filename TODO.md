@@ -278,7 +278,7 @@ Any time:
 
 ## Done (last 7 days)
 
-- 2026-12-12 pull request PRNUM (G3.8, Fable 5.2): Parkinson's genes and treatments joined to the model
+- 2026-12-12 pull request 42 (G3.8, Fable 5.2): Parkinson's genes and treatments joined to the model
   (`docs/g3-joins.md`). One statement each, in the existing core: gene or drug has a signed effect on a step;
   COMT and decarboxylase inhibitors go through the amount of levodopa (`viaAmount`). **Genes 0 to 12 of 15 (80.0
   percent), treatments 0 to 18 of 29 (62.1 percent); Parkinson's lowest share 0 to 3.2 percent (symptoms).** 38
