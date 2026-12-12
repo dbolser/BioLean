@@ -1,0 +1,154 @@
+{
+ "_about": "G2.13d: one link per inborn-error gene with no step from a database, joining its product to a GO process it takes part in. Seed papers are the case reports UniProt's disease note cites (ECO:0000269) or, for the RNA genes, HPO's papers for the disease. A sound quote (Haiku checks, Opus rechecks) is the step's paper; scripts/immunology/paper_steps.py pins them in data/immunology/iei_paper_steps.tsv.",
+ "links": [
+  {
+   "id": "S-FAT4",
+   "symbol": "FAT4",
+   "product": "UniProtKB:Q6V0I7",
+   "go": "GO:0001945",
+   "go_relation": "involved_in",
+   "agent": "FAT4 (protocadherin Fat 4)",
+   "effect": "raises",
+   "target": "lymph vessel development",
+   "context": "Hennekam lymphangiectasia-lymphedema syndrome 2",
+   "meaning": "FAT4 is needed for lymphatic vessels to form normally: lymphatic endothelial cell polarity, lymphatic valve formation or lymphatic patterning. The quote itself must name the gene or its product (the human gene or its mouse or other ortholog) and the process, and say that the product takes part in or drives the process. Evidence from loss of function (knockout, knockdown, patient mutation, deficiency) counts when the loss impairs the process. Genetic association with the disease alone, or the gene's expression alone, is not the link.",
+   "seed_pmids": [
+    "24913602",
+    "23553769",
+    "25129144"
+   ]
+  },
+  {
+   "id": "S-PAX1",
+   "symbol": "PAX1",
+   "product": "UniProtKB:P15863",
+   "go": "GO:0048538",
+   "go_relation": "involved_in",
+   "agent": "PAX1 (paired box 1 transcription factor)",
+   "effect": "raises",
+   "target": "thymus development",
+   "context": "PAX1 deficiency (otofaciocervical syndrome 2 with T-cell deficiency)",
+   "meaning": "PAX1 is needed for the thymus to develop: thymic epithelium or thymus organogenesis from the pharyngeal endoderm. The quote itself must name the gene or its product (the human gene or its mouse or other ortholog) and the process, and say that the product takes part in or drives the process. Evidence from loss of function (knockout, knockdown, patient mutation, deficiency) counts when the loss impairs the process. Genetic association with the disease alone, or the gene's expression alone, is not the link.",
+   "seed_pmids": [
+    "23851939",
+    "24140114",
+    "24152280"
+   ]
+  },
+  {
+   "id": "S-SAMD9L",
+   "symbol": "SAMD9L",
+   "product": "UniProtKB:Q8IVG5",
+   "go": "GO:0008285",
+   "go_relation": "involved_in",
+   "agent": "SAMD9L (sterile alpha motif domain containing 9 like)",
+   "effect": "lowers",
+   "target": "cell population proliferation",
+   "context": "ataxia-pancytopenia syndrome",
+   "meaning": "SAMD9L restrains cell proliferation: more SAMD9L activity (gain-of-function variants, overexpression) lowers cell proliferation or growth. The quote itself must name the gene or its product (the human gene or its mouse or other ortholog) and the process, and say that the product takes part in or drives the process. Evidence from loss of function (knockout, knockdown, patient mutation, deficiency) counts when the loss impairs the process. Genetic association with the disease alone, or the gene's expression alone, is not the link.",
+   "seed_pmids": [
+    "27259050",
+    "30046003"
+   ]
+  },
+  {
+   "id": "S-SASH3",
+   "symbol": "SASH3",
+   "product": "UniProtKB:O75995",
+   "go": "GO:0050870",
+   "go_relation": "involved_in",
+   "agent": "SASH3 (SH3 domain-containing adapter, SLY1)",
+   "effect": "raises",
+   "target": "T cell activation",
+   "context": "SASH3 deficiency (X-linked combined immunodeficiency)",
+   "meaning": "SASH3 promotes T cell activation: T cell receptor signaling, T cell proliferation or survival after T cell receptor stimulation. The quote itself must name the gene or its product (the human gene or its mouse or other ortholog) and the process, and say that the product takes part in or drives the process. Evidence from loss of function (knockout, knockdown, patient mutation, deficiency) counts when the loss impairs the process. Genetic association with the disease alone, or the gene's expression alone, is not the link.",
+   "seed_pmids": [
+    "33876203",
+    "35464398"
+   ]
+  },
+  {
+   "id": "S-SP110",
+   "symbol": "SP110",
+   "product": "UniProtKB:Q9HB58",
+   "go": "GO:0045893",
+   "go_relation": "involved_in",
+   "agent": "SP110 (nuclear body protein Sp110)",
+   "effect": "raises",
+   "target": "DNA-templated transcription",
+   "context": "hepatic veno-occlusive disease with immunodeficiency",
+   "meaning": "SP110 acts as a transcriptional coactivator: it raises transcription of target genes (for example of genes with retinoic acid response elements, with nuclear hormone receptors). The quote itself must name the gene or its product (the human gene or its mouse or other ortholog) and the process, and say that the product takes part in or drives the process. Evidence from loss of function (knockout, knockdown, patient mutation, deficiency) counts when the loss impairs the process. Genetic association with the disease alone, or the gene's expression alone, is not the link.",
+   "seed_pmids": [
+    "16648851",
+    "10913195",
+    "29642903",
+    "39162523",
+    "29046350"
+   ]
+  },
+  {
+   "id": "S-ZBTB24",
+   "symbol": "ZBTB24",
+   "product": "UniProtKB:O43167",
+   "go": "GO:0045944",
+   "go_relation": "involved_in",
+   "agent": "ZBTB24 (zinc finger and BTB domain containing 24)",
+   "effect": "raises",
+   "target": "transcription by RNA polymerase II",
+   "context": "ICF syndrome 2 (immunodeficiency, centromeric instability, facial anomalies)",
+   "meaning": "ZBTB24 is a transcription factor that activates transcription of its target genes (for example CDCA7), binding their promoters. The quote itself must name the gene or its product (the human gene or its mouse or other ortholog) and the process, and say that the product takes part in or drives the process. Evidence from loss of function (knockout, knockdown, patient mutation, deficiency) counts when the loss impairs the process. Genetic association with the disease alone, or the gene's expression alone, is not the link.",
+   "seed_pmids": [
+    "21596365",
+    "11093276"
+   ]
+  },
+  {
+   "id": "S-RNU4ATAC",
+   "symbol": "RNU4ATAC",
+   "product": "RNAcentral:URS000075ADBA_9606",
+   "go": "GO:0000398",
+   "go_relation": "involved_in",
+   "agent": "RNU4ATAC (U4atac small nuclear RNA)",
+   "effect": "raises",
+   "target": "mRNA splicing via the minor (U12-type) spliceosome",
+   "context": "Roifman syndrome (MOPD1 deficiency)",
+   "meaning": "U4atac snRNA is a component of the minor spliceosome and is needed for splicing of minor (U12-type) introns; loss-of-function variants impair minor intron splicing. The quote itself must name the gene or its product (the human gene or its mouse or other ortholog) and the process, and say that the product takes part in or drives the process. Evidence from loss of function (knockout, knockdown, patient mutation, deficiency) counts when the loss impairs the process. Genetic association with the disease alone, or the gene's expression alone, is not the link.",
+   "seed_pmids": [
+    "26522830",
+    "20091385",
+    "26424569"
+   ]
+  },
+  {
+   "id": "S-RNU7-1",
+   "symbol": "RNU7-1",
+   "product": "RNAcentral:URS0000659914_9606",
+   "go": "GO:0006398",
+   "go_relation": "involved_in",
+   "agent": "RNU7-1 (U7 small nuclear RNA)",
+   "effect": "raises",
+   "target": "histone pre-mRNA 3' end processing",
+   "context": "RNU7-1 deficiency (Aicardi-Goutieres-like type I interferonopathy)",
+   "meaning": "U7 snRNA, in the U7 snRNP, base-pairs with replication-dependent histone pre-mRNAs and directs their 3' end cleavage after the stem-loop; loss of U7 leaves histone transcripts misprocessed. The quote itself must name the gene or its product (the human gene or its mouse or other ortholog) and the process, and say that the product takes part in or drives the process. Evidence from loss of function (knockout, knockdown, patient mutation, deficiency) counts when the loss impairs the process. Genetic association with the disease alone, or the gene's expression alone, is not the link.",
+   "seed_pmids": [
+    "33230297",
+    "30127434"
+   ]
+  },
+  {
+   "id": "S-SNORA31",
+   "symbol": "SNORA31",
+   "product": "RNAcentral:URS000019135F_9606",
+   "go": "GO:0031118",
+   "go_relation": "involved_in",
+   "agent": "SNORA31 (small nucleolar RNA, H/ACA box 31)",
+   "effect": "raises",
+   "target": "rRNA pseudouridine synthesis",
+   "context": "SNORA31 deficiency (herpes simplex encephalitis)",
+   "meaning": "SNORA31 is an H/ACA box snoRNA that guides pseudouridylation of a specific uridine in ribosomal RNA (18S rRNA); loss of SNORA31 lowers that pseudouridylation. The quote itself must name the gene or its product (the human gene or its mouse or other ortholog) and the process, and say that the product takes part in or drives the process. Evidence from loss of function (knockout, knockdown, patient mutation, deficiency) counts when the loss impairs the process. Genetic association with the disease alone, or the gene's expression alone, is not the link.",
+   "seed_pmids": [
+    "31806906"
+   ]
+  }
+ ]
+}
