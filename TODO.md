@@ -40,13 +40,12 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 | id | goal | measure | now |
 |---|---|---|---|
-| G1 | Formalise 90 percent of A-level biology in Lean | share of AQA 7402 knowledge rows (`data/alevel/spec.tsv`) whose claims all compile and, read back in English, say the whole row. OCR A and 200 mark-scheme points are checks we do not tune to | 37.2 percent: 112 of 301 AQA knowledge rows said whole by their compiled claims read back in English; 79 in part, 18 not at all, 92 with no claim (`scripts/coverage/g1.py`, Haiku judge, `docs/g1-judge.md`; a selector rerun moves it by a few rows). 106 of the 112 are in the sections written row by row (3.1: 40, G1.4; 3.2: 22, G1.9a; 3.3: 7, G1.9b; 3.4: 37, G1.9c), including every plain row of 3.2, 3.3 and 3.4; 323 of the 542 terms are local and no claim has evidence yet. 121 rows are topic headings; 12 (section 3.1) are judged against 73 pinned required facts, 62 stated. Before G1.4: 0.3 percent |
+| G1 | Formalise 90 percent of A-level biology in Lean | share of AQA 7402 knowledge rows (`data/alevel/spec.tsv`) whose claims all compile and, read back in English, say the whole row. OCR A and 200 mark-scheme points are checks we do not tune to | 44.2 percent: 133 of 301 AQA knowledge rows said whole by their compiled claims read back in English; 71 in part, 18 not at all, 79 with no claim (`scripts/coverage/g1.py`, Haiku judge, `docs/g1-judge.md`; a selector rerun moves it by a few rows). 128 of the 133 are in the sections written row by row (3.1: 40, G1.4; 3.2: 22, G1.9a; 3.3: 7, G1.9b; 3.4: 38, G1.9c; 3.5: 21, G1.9d), including every plain row of 3.2 to 3.5; 368 of the 658 terms are local and no claim has evidence yet. 121 rows are topic headings; 12 (section 3.1) are judged against 73 pinned required facts, 63 stated. Before G1.4: 0.3 percent |
 | G2 | Capture 90 percent of human immunology, with evidence, in a formal model | the lowest of five shares, each stated in Lean with a paper: immune cells (CL, 576), processes (GO, 662), genes (GO annotation, 1,364), reactions (Reactome, 1,917), inborn errors (IUIS, 559); lists in `data/immunology/` | 14.4 percent, set by cells: cells 83 of 576 (14.4; 73 without mouse evidence), processes 258 of 662 (39.0), genes 1,364 of 1,364 (by construction), reactions 1,894 of 1,917 (98.8; 505 in full), inborn errors 420 of 559 (75.1). PRs 29 to 35, 39, 43, 48, 49, 51, 52, 54, 55 and 57 |
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 0 of 100 small. Parkinson's lowest share 9.7 percent (symptoms, 12 of 124); steps 15.8, treatments 62.1, genes 73.3 percent |
 
 ## In progress
 
-- **G1.9d AQA section 3.5 (energy transfers) plain rows** (21 rows; Opus 5.5 delegate, branch `t3/f363a7eb`, 2026-12-12).
 - **G1.11b Compile the Kimball claims** (PR 41; Opus review-fix agent for its 13 CodeRabbit threads, 2026-12-12 09:5x UTC).
 - **C13b Subagent route for `link_evidence.py`** (PR 62; Opus, 2026-12-12 12:57 UTC). A second copy (PR 64) was
   closed as a duplicate at 13:5x. CodeRabbit is out of free reviews, so the agent may wait on a review that never comes.
@@ -244,15 +243,27 @@ Days 10 to 14:
   `data/alevel/source/spec_verbatim.tsv` (ignored; copy it from a worktree that has it, or regenerate per
   `data/alevel/README.md`) and fix any paraphrase that misstates the row, in `spec.tsv` and `mapping.tsv`. Rejudge
   only those rows. Do not edit a correct paraphrase to please a judge.
-- **G1.9d to g AQA sections 3.5 to 3.8, plain rows** (bulk; ready, 79 plain rows: d 3.5 21, e 3.6 14, f 3.7 19,
-  g 3.8 25; c 3.4 done, PR 61; b 3.3 done, PR 63; heading rows wait on G1.13c to h). One task each by the G1.4
+- **G1.9e to g AQA sections 3.6 to 3.8, plain rows** (bulk; ready, 58 plain rows: e 3.6 14, f 3.7 19,
+  g 3.8 25; d 3.5 done, PR 65 (21 of 21, 12 claims a row: process rows need every step); c 3.4 done, PR 61; b 3.3 done, PR 63; heading rows wait on G1.13c to h). One task each by the G1.4
   route (`data/alevel/written/aqa-<section>.tsv`, `emit_written.py`, add the module to `ALevel`'s roots in
   `lakefile.toml`). **Writer: Opus** (rule 5, G1.9a: 21 of 21 plain rows of 3.2; G1.9c: 34 of 34 of 3.4 after one round
   of fixes, 30 at first reading, 2.3 new local terms a row; G1.9b: 5 of 5 of 3.3; have Opus review the claims as universals before judging). Use context (`inCtx`, `refine`) before a local term. Then,
   through C13's subagent route (no `claude -p`): the selector on every stale row, the Haiku judge on every stale row, and
   Opus as second judge on the section and on any written section whose Opus file went stale (`docs/g1-judge.md`,
   "Section 3.4, plain rows", has the commands' order). Fix the rows either judge finds short, once. Sections that
-  merge first make the others rerun the selector: rebase, rerun, rejudge the stale rows.
+  merge first make the others rerun the selector: rebase, rerun, rejudge the stale rows. Copy the untracked
+  `data/alevel/source/spec_verbatim.tsv` from another worktree first. G1.9d's writing tips (steps are `has part` of a
+  pathway; organelle `inCtx` for pathways bacteria also run) are in `docs/g1-judge.md`, "Section 3.5, plain rows".
+- **C13c Check subagent answers beyond the schema** (code, tiny; from G1.9d). `model_calls fill` accepted a Haiku
+  selector answer choosing claims 24 and 25 of 21; the selector then failed on that row at every run until the cache file
+  was deleted. Let `select_claims.py` treat an out-of-range cached answer as pending (drop the cache file), or give `fill`
+  a per-script check. Opus also answered 6 fact-listing calls with verdicts; `fill` refused those, correctly.
+- **C14 A difference of quantities** (deep, small; from G1.9d). NPP = GPP - R and N = I - (F + R) (AQA 3.5.3-5, -7)
+  are stated only as `determined by` plus signed effects; both judges accepted them, as for the index of diversity in
+  3.4. A claim form "q is a - b" (or a sum) would state such equations exactly; check how many A-level rows need it
+  before building it.
+- **G1.12e `readback.py` cannot parse `(X.refine r Y).inCtx {...}`** (code, tiny; from G1.9d). The selector crashes on
+  it; G1.9d moved the context onto the filler instead. Parse it, or make `emit_written.py` reject it with a clear error.
 - **G2.10 Open immunology chapters as a check** (bulk; after G2.3, G2.8).
 - **G3.9 Ten inborn errors of immunity end to end** (bulk; after G3.6; G2.9 merged). Cost per disease.
 - **G3.10 Second large disease: rheumatoid arthritis baseline** (code, bulk; G3.3 and G3.2 merged, ready).
@@ -386,6 +397,12 @@ Any time:
 
 ## Done (last 7 days)
 
+- 2026-12-12 pull request 65 (G1.9d, Opus 5.5): AQA section 3.5 plain rows. **G1 37.2 to 44.2 percent (112 to 133
+  of 301); all 21 plain rows of 3.5 said whole** by Haiku and by Opus. 252 claims, all compiled at the first build.
+  An Opus review read the claims as universals: 15 fixed (glycolysis feeding a mitochondrion in bacteria, every
+  fermentation regenerating NAD, 3 NADH per Krebs turn), 2 kept. One round of fixes closed the 2 rows Opus first found
+  short. Gain of 21: 20 plain rows and 3.4.3-5; none lost. Rebased on G1.9b; selector (146 rows), Haiku and Opus reran
+  through the subagent route; Opus re-judged the changed rows of 3.1 to 3.4 (3.1 now 42 whole for Opus).
 - 2026-12-12 pull request 63 (G1.9b, Opus 5.5): AQA section 3.3 plain rows. **G1 33.9 to 37.2 percent (102 to 112
   of 301); all 5 plain rows of 3.3 said whole** by Haiku and by Opus (only 5 of 3.3's 26 knowledge rows are plain). 91
   claims, all compiled. An Opus review read the 92 claims as universals: 25 fixed (bare claims false for some member,
