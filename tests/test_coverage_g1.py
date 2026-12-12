@@ -13,8 +13,8 @@ from scripts.coverage import facts, g1, judge, readback, select_claims
 def test_every_textbook_statement_reads_back() -> None:
     st = readback.statements()
     written = [s for s in st.values() if s.module.startswith("BioLean.Lib.ALevel.")]
-    assert len(written) == 1538  # claims written per specification row: 399 for 3.1 (G1.4, G1.4b), 149 for 3.2 (G1.9a), 91 for 3.3 (G1.9b), 208 for 3.4 (G1.9c),
-    # 252 for 3.5 (G1.9d), 120 for 3.6 (G1.9e), 116 for 3.7 (G1.9f), 203 for 3.8 (G1.9g)
+    assert len(written) == 1575  # claims written per specification row: 399 for 3.1 (G1.4, G1.4b), 149 for 3.2 (G1.9a), 91 for 3.3 (G1.9b), 208 for 3.4 (G1.9c),
+    # 252 for 3.5 (G1.9d), 120 for 3.6 (G1.9e), 116 for 3.7 (G1.9f), 240 for 3.8 (G1.9g; 37 for PCR, G1.9m)
     kimball = [s for s in st.values() if s.module.startswith("BioLean.Lib.TextbookClaimsKimball.")]
     assert len(kimball) == 152  # Kimball now and with_context claims (task G1.11b)
     assert len(st) - len(written) - len(kimball) == 1965  # 2,071 definitions; 106 ids restated in round 3 replace round 2's
@@ -241,8 +241,9 @@ def test_g1_reports_heading_rows() -> None:
     assert (meta["heading_rows"], meta["heading_rows_pinned"], meta["required_facts"]) == (121, 12, 73)
     # Claims written for section 3.1 (G1.4) state 63 of its 73 facts after the G1.9d selector rerun (62 after G1.9b's,
     # 59 after G1.9c's, 57 before, 58 on G1.4's own run; 65 after G1.9f's, 66 after G1.9g's, 64 after G1.4b's:
-    # 3.1.3-6 lost F3 and 3.1.3-9 lost F1 for Haiku; 65 after G1.11e's: 3.1.3-9 has F1 again); before G1.4, none was stated.
-    assert (meta["pinned_rows_judged"], meta["facts_judged"], meta["facts_stated"]) == (12, 73, 65)
+    # 3.1.3-6 lost F3 and 3.1.3-9 lost F1 for Haiku; 65 after G1.11e's: 3.1.3-9 has F1 again; 62 after G1.9m's: 3.1.4.1-7
+    # lost F1, 3.1.4.1-9 lost F3, selector noise); before G1.4, none was stated.
+    assert (meta["pinned_rows_judged"], meta["facts_judged"], meta["facts_stated"]) == (12, 73, 62)
 
 
 # Choosing claims with the judge in the loop (task G1.12)
@@ -290,7 +291,7 @@ def test_rows_read_mapper_claims_then_chosen_then_written_ones() -> None:
 
 def test_g1_after_selection() -> None:
     g = g1.counts()["AQA knowledge rows (G1)"]
-    assert (g["whole"], g["part"], g["none"], g["no claims"]) == (197, 58, 14, 32)  # after G1.11e (Kimball selectable); 197, 57, 13, 34 after G1.4b (3.1's plain rows); 195 after G1.9g, 165 after G1.9f, 146 after G1.9e, 133 after G1.9d, 112 after G1.9b, 102 after G1.9c, 61 after G1.9a, 38 after G1.4
+    assert (g["whole"], g["part"], g["none"], g["no claims"]) == (194, 62, 13, 32)  # after G1.9m (PCR; 3 rows lost to selector noise); 197, 58, 14, 32 after G1.11e (Kimball selectable); 197, 57, 13, 34 after G1.4b (3.1's plain rows); 195 after G1.9g, 165 after G1.9f, 146 after G1.9e, 133 after G1.9d, 112 after G1.9b, 102 after G1.9c, 61 after G1.9a, 38 after G1.4
 
 
 def test_select_prompt_changes_bump_the_version() -> None:
@@ -336,10 +337,11 @@ def test_written_claims_are_emitted_compiled_and_mapped() -> None:
     rows = [r for r in spec.values() if r.board == "AQA" and r.spec_id.startswith("3.7.") and r.kind in judge.KNOWLEDGE_KINDS]
     plain = [r.spec_id for r in rows if not facts.is_heading(*r.key, r.paraphrase)]
     assert len(plain) == 19 and {r for f in claims if f["file"] == "aqa-3.7" for r in f["rows"]} == set(plain)
-    # Section 3.8 (G1.9g): the same; 25 of its 38 knowledge rows are plain.
+    # Section 3.8 (G1.9g): the same; 25 of its 38 knowledge rows are plain. One heading row has claims too: 3.8.4.1-4,
+    # the principles of PCR (G1.9m), which has no pinned facts, so it is judged as a plain row.
     rows = [r for r in spec.values() if r.board == "AQA" and r.spec_id.startswith("3.8.") and r.kind in judge.KNOWLEDGE_KINDS]
     plain = [r.spec_id for r in rows if not facts.is_heading(*r.key, r.paraphrase)]
-    assert len(plain) == 25 and {r for f in claims if f["file"] == "aqa-3.8" for r in f["rows"]} == set(plain)
+    assert len(plain) == 25 and {r for f in claims if f["file"] == "aqa-3.8" for r in f["rows"]} == {*plain, "3.8.4.1-4"}
     # Section 3.4 (G1.9c): the same.
     rows = [r for r in spec.values() if r.board == "AQA" and r.spec_id.startswith("3.4.") and r.kind in judge.KNOWLEDGE_KINDS]
     plain = [r.spec_id for r in rows if not facts.is_heading(*r.key, r.paraphrase)]
@@ -355,7 +357,7 @@ def test_local_terms_name_things_not_facts() -> None:
     from scripts.alevel import emit_written
 
     ents = emit_written.read_tsv(emit_written.ENTITIES_TSV)
-    assert sum(e["curie"].startswith("BLN:") for e in ents) == 558 and len(ents) == 936
+    assert sum(e["curie"].startswith("BLN:") for e in ents) == 565 and len(ents) == 944
     for e in ents:
         assert not e["label"].endswith(".") and len(e["label"].split()) <= 12, e
         assert not re.search(r"\b(is|are|has|have|because|so that|therefore|which)\b", e["label"]), e
@@ -412,7 +414,7 @@ def test_second_judge_on_the_written_sections() -> None:
     # After the G1.9g rerun (6 re-judged; two heading rows gained claims): 24 judgeable rows, Opus 21, the same on 23.
     assert len(opus35) == 24 and all(v["input_sha256"] == judge.input_sha256(rows[k]) for k, v in opus35.items())
     assert sum(v["verdict"] == "yes" for v in opus35.values()) == 21
-    assert sum(haiku[k]["verdict"] == v["verdict"] for k, v in opus35.items()) == 24  # 23 before G1.11e
+    assert sum(haiku[k]["verdict"] == v["verdict"] for k, v in opus35.items()) == 23  # 24 before G1.9m (3.5.4-5: Haiku in part, Opus not at all), 23 before G1.11e
     # Section 3.6 (G1.9e): all 14 plain rows whole for both judges; of 33 judgeable rows Opus 14 whole, Haiku 16 (the
     # heading rows 3.6.4.1-2 and 3.6.4.2-1, whole for Haiku before G1.9e); the same verdict on 30 of 33.
     plain36 = {"3.6.1.1-1", "3.6.1.1-2", "3.6.1.1-4", "3.6.1.2-3", "3.6.2.1-3", "3.6.2.1-6", "3.6.3-1", "3.6.4.1-1",
@@ -421,8 +423,8 @@ def test_second_judge_on_the_written_sections() -> None:
     assert len(opus36) == 35  # 34 before G1.4b (3.6.2.2-2 gained a claim: Opus no, Haiku in part)
     assert all(v["input_sha256"] == judge.input_sha256(rows[k]) for k, v in opus36.items())
     assert all(opus36[("AQA", r)]["verdict"] == haiku[("AQA", r)]["verdict"] == "yes" for r in plain36)
-    assert sum(v["verdict"] == "yes" for v in opus36.values()) == 15  # 14 before G1.11e (3.6.4.1-2 whole for Opus)
-    assert sum(haiku[k]["verdict"] == "yes" for k in opus36) == 17  # 16 before the G1.9g rerun (7 re-judged)
+    assert sum(v["verdict"] == "yes" for v in opus36.values()) == 14  # 15 before G1.9m (3.6.4.1-2 in part again for Opus), 14 before G1.11e
+    assert sum(haiku[k]["verdict"] == "yes" for k in opus36) == 16  # 17 before G1.9m (3.6.4.2-2 in part, selector noise), 16 before the G1.9g rerun (7 re-judged)
     assert sum(haiku[k]["verdict"] == v["verdict"] for k, v in opus36.items()) == 31  # 29 before G1.11e, 31 before
     # Section 3.7 (G1.9f): all 19 plain rows whole for both judges, after one fix (3.7.4-3: competition and predation
     # change the carrying capacity, not only population size); of 26 judgeable rows Opus 21, Haiku 21, the same on 25.
@@ -446,6 +448,6 @@ def test_second_judge_on_the_written_sections() -> None:
     assert len(plain38) == 25 and len(opus38) == 33
     assert all(v["input_sha256"] == judge.input_sha256(rows[k]) for k, v in opus38.items())
     assert all(opus38[("AQA", r)]["verdict"] == haiku[("AQA", r)]["verdict"] == "yes" for r in plain38)
-    assert sum(v["verdict"] == "yes" for v in opus38.values()) == 26  # 27 before G1.11e (3.8.2.2-2 lost claims: no)
+    assert sum(v["verdict"] == "yes" for v in opus38.values()) == 27  # 26 before G1.9m (3.8.4.1-4, PCR); 27 before G1.11e (3.8.2.2-2 lost claims: no)
     assert sum(haiku[k]["verdict"] == "yes" for k in opus38) == 27
-    assert sum(haiku[k]["verdict"] == v["verdict"] for k, v in opus38.items()) == 30  # 31 before G1.11e, 32 before G1.4b (3.8.4.3-2: Opus no, Haiku in part)
+    assert sum(haiku[k]["verdict"] == v["verdict"] for k, v in opus38.items()) == 31  # 30 before G1.9m (3.8.4.1-4 whole for both), 31 before G1.11e, 32 before G1.4b (3.8.4.3-2: Opus no, Haiku in part)

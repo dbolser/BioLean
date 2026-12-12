@@ -935,3 +935,11 @@ gene_expression_regulation	process	GO:0010468	regulation of gene expression
 silent_mutation	process	BLN:silent_mutation	gene mutation that leaves the encoded amino acid unchanged
 cloning_host	cellType	BLN:cloning_host	host cell receiving a vector
 cellulose_synthesis	process	GO:0030244	cellulose biosynthetic process
+pcr_cycle	process	BLN:pcr_cycle	cycle of the polymerase chain reaction
+pcr_denaturation	process	BLN:pcr_denaturation	strand separation step of PCR
+primer_annealing	process	BLN:primer_annealing	primer annealing step of PCR
+pcr_extension	process	BLN:pcr_extension	extension step of PCR
+primer	gene	SO:0000112	primer
+thermostable_dna_pol	protein	BLN:thermostable_dna_pol	heat-stable DNA polymerase
+reaction_temp	phenotype	BLN:reaction_temp	temperature
+temp_fall	phenotype	BLN:temp_fall	fall in temperature
