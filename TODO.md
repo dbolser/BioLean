@@ -46,10 +46,10 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
-- G3.12d first small disease models (aHUS, sickle cell, hemophilia A): Opus, delegated thread, 2026-12-12 21:3x UTC.
-- G2.16d the 27 cells G2.16b left out (reviews first): Opus, delegated thread, 2026-12-12 22:3x UTC.
-- G3.10d RA symptom search (small batches, Opus recheck): Opus, delegated thread, 2026-12-12 22:3x UTC.
-- G3.10c sign RA's 12 DisMech links and search their quotes: Opus, delegated thread, 2026-12-12 23:3x UTC.
+- G3.12d first small disease models (aHUS, sickle cell, hemophilia A): Opus, delegated thread, 2026-12-12 20:07 UTC. PR 93 open; sent back 21:55 to rebase and triage 5 CodeRabbit findings.
+- G2.16d the 27 cells G2.16b left out (reviews first): Opus, delegated thread, 2026-12-12 20:37 UTC; stopped 21:32 on the Claude 5-hour limit, resumed 21:55.
+- G3.10d RA symptom search (small batches, Opus recheck): Opus, delegated thread, 2026-12-12 20:37 UTC; stopped 21:31 on the Claude 5-hour limit, resumed 21:55.
+- G3.10c sign RA's 12 DisMech links and search their quotes: Opus, delegated thread, 2026-12-12 21:21 UTC; stopped 21:36 on the Claude 5-hour limit, resumed 21:55.
 
 ## Ready
 
