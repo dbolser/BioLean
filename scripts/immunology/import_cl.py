@@ -514,8 +514,8 @@ def defMouseCapableOfP (a : Entity .cellType) (b : Entity .process) := defStmt (
                  f'{lean_str(ph)} {lean_str(q)}{" (some Taxa.mouse)" if t == "mouse" else ""}]'
                  for g, p, ph, q, t in sorted(deffn[cid])]
         out.write(f'/-- {terms[cid]["name"]} -/\ndef deftext_{c} : List Statement := [\n  ' + ',\n  '.join(items) + ']\n\n')
-    out.write('#guard (' + ' ++ '.join(f'deftext_{lean_name(c)}' for c in cells if c in deffn) +
-              ').all Statement.taxonConsistent\n\n')
+    if deffn: out.write('#guard (' + ' ++ '.join(f'deftext_{lean_name(c)}' for c in cells if c in deffn) +
+                        ').all Statement.taxonConsistent\n\n')
 
 
 def cam_item(eco, ref, model, years):

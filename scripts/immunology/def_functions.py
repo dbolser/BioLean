@@ -204,7 +204,7 @@ def one(cell, model, bp, names, recheck):
     ex = ask(EXTRACT, f'Cell type: {cell["label"]} ({cell["id"]})\nDefinition: {cell["def"]}', EXTRACT_SCHEMA)
     if not ex['has_function'] or not ex['go_name'].strip(): return done('no_function')
     row['phrase'] = ' '.join(ex['phrase'].split())
-    if not row['phrase'] or norm(row['phrase']).lower() not in norm(cell['def']).lower():
+    if not norm(row['phrase']).strip() or norm(row['phrase']).lower() not in norm(cell['def']).lower():
         return done('phrase_not_in_definition')
     hit = names.get(ex['go_name'].strip().lower(), set())
     if len(hit) == 1:

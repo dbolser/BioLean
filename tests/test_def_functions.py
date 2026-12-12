@@ -87,6 +87,8 @@ def test_one_rejects_a_quote_not_in_the_abstract(monkeypatch):
 def test_one_needs_the_phrase_in_the_definition(monkeypatch):
     r = run_one(monkeypatch, {**GOOD, 'phrase': 'kills tumour cells'}, SOUND, None)
     assert r['verdict'] == 'phrase_not_in_definition'
+    r = run_one(monkeypatch, {**GOOD, 'phrase': '<b></b>'}, SOUND, None)  # empty once markup is removed
+    assert r['verdict'] == 'phrase_not_in_definition'
 
 
 def test_fill_checks_model_and_schema(tmp_path, monkeypatch):
