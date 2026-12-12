@@ -470,7 +470,7 @@ Any time:
 
 ## Done (last 7 days)
 
-- 2026-12-12 pull request PRNUM (G3.12b, Opus 5.5): four checklists for the 21 small diseases with an approved drug,
+- 2026-12-12 pull request 87 (G3.12b, Opus 5.5): four checklists for the 21 small diseases with an approved drug,
   from the same imports as the large ones (`build_disease_data.py` now builds both through one function; large
   checklists unchanged). **13 of 21 have all four; 8 cannot count** (5 infections have no gene import; atherosclerosis,
   emphysema and pulmonary fibrosis have no DisMech file). Steps for HIV and poliomyelitis come from the AIDS and
