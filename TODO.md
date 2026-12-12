@@ -489,7 +489,7 @@ Any time:
 
 ## Done (last 7 days)
 
-- 2026-12-12 pull request NN (G2.16d, Opus 5.5): reviews state the lineage primary papers assume. **Cells share 106
+- 2026-12-12 pull request 95 (G2.16d, Opus 5.5): reviews state the lineage primary papers assume. **Cells share 106
   to 112 of 576 (19.4 percent; 89 to 93 without mouse evidence); G2 moves with it.** `link_evidence.py` links files
   take a `query_filter` (here `PUB_TYPE:review`); 24 is_a statements, 1,058 reviews read, Haiku 38 sound of 240, Opus
   kept 17 on 8 statements, review rejected 2 (leukocyte, CD19-positive B cell); 15 count (9 no species, 5 human, 1 pig
