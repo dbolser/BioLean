@@ -120,6 +120,8 @@ Days 1 to 3:
   annotations and Reactome reactions.
 
 - **G3.4 Signs for Parkinson's 68 links** (bulk, deep; G3.3 merged, ready). Two models; report agreement.
+  Evidence search: Haiku as searcher and checker, then `check --checker-model opus` on the quotes marked sound;
+  count only Opus-confirmed quotes (G3.6). `--link-workers 5` runs links in parallel.
   G3.11 (PR 34) settled no link from DisMech's own quotes, so the full search stays.
 - **C3 Null results** (deep). 30 sourced cases and a prototype beside the core: "raises", "lowers"
   and "no effect" as three rivals.
@@ -136,12 +138,12 @@ Days 6 to 10:
 - **G2.7 Does the cited paper say it?** (bulk, deep; after G2.3, G2.6). 100 rows per source, two
   checkers; a source below 80 percent does not count as evidence.
 
-- **G3.6 Cheap-model check for the evidence search** (bulk; after G3.5). 20 Parkinson's links with
-  known marks; agreement and cost per sound quote. Record the result here.
 - **G3.7 Parkinson's: the other 56 links** (bulk; after G3.4, G3.6). Three batches: a, b, c. Start each link's
   reading from the papers DisMech cites (`data/evidence/parkinsons/dismech/quotes.tsv`: 57 of 61 snippets are in
   their paper, but only 3 say the link): extract a stricter quote from those papers before searching Europe PMC.
   One link (reactive astrogliosis raises oxidative stress) already has 1 sound paper.
+  Models (G3.6): `run --searcher-model haiku --checker-model haiku --link-workers 5`, then Opus re-checks the
+  quotes marked sound (`check --checker-model opus`); about $2 search and $4 re-check for 56 links.
 - **G3.8b Parkinson's: the last genes and treatments** (bulk; G3.8 merged, ready). Genes 11 of 15, treatments 18 of
   29. One paper short: LRRK2, FBXO7, VPS13C, MAPT, ropinirole, biperiden. No sound quote: istradefylline,
   trihexyphenidyl, benztropine. Not searched: atropine, ethopropazine, methixene, orphenadrine, procyclidine.
@@ -296,6 +298,12 @@ Any time:
 
 ## Done (last 7 days)
 
+- 2026-12-12 pull request 45 (G3.6, Opus 5.5): cheap-model check for the evidence search on 20 Parkinson's links
+  (12 program 12, 8 DisMech). **Rule 5 sample: Haiku is good enough.** As checker on program 12's 89 held-out
+  quotes, Haiku agrees on 74 (kappa 0.66; 5 false sound), Sonnet on 72 (0.62; 8 false sound) at 9 times the cost.
+  Whole search, Opus re-checking every quote marked sound: Haiku searcher 42 of 48 confirmed, 9 links at the bar,
+  **$0.018 per confirmed sound quote**; Sonnet searcher 34 of 40, 8 links, $0.155. Use Haiku plus an Opus re-check
+  of sound quotes ($0.03 each). Spend $9.35. `docs/programs/12-disease-pathophysiology.md` section 17.
 - 2026-12-12 pull request 42 (G3.8, Fable 5.2): Parkinson's genes and treatments joined to the model
   (`docs/g3-joins.md`). One statement each, in the existing core: gene or drug has a signed effect on a step;
   COMT and decarboxylase inhibitors go through the amount of levodopa (`viaAmount`). **Genes 0 to 11 of 15 (73.3

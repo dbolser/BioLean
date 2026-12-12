@@ -1,0 +1,146 @@
+{
+ "_about": "G3.6: the 20 Parkinson's links of the cheap-model check. The first 12 are program 12's links with known marks (data/stress/12/chain/marks.tsv; agent marks, 121 quotes); the last 8 are DisMech skeleton links with DisMech's own quotes (data/evidence/parkinsons/dismech/, marked by Haiku in G3.11). No Lean output.",
+ "context": "Parkinson's disease",
+ "links": [
+  {
+   "id": "L1",
+   "agent": "Oxidative Stress",
+   "effect": "raises",
+   "target": "Mitochondrial Dysfunction",
+   "meaning": "In dopaminergic neurons of the substantia nigra, oxidative or metabolic stress (reactive oxygen species, dopamine oxidation, calcium load from pacemaking) damages mitochondria and impairs their function or quality control. The direction matters: stress causing mitochondrial damage, not mitochondrial failure producing reactive oxygen species."
+  },
+  {
+   "id": "L2",
+   "agent": "Mitochondrial Dysfunction",
+   "effect": "raises",
+   "target": "Synaptic Vesicle Trafficking Dysfunction",
+   "meaning": "Failing mitochondria (energy shortage, calcium mishandling, oxidized dopamine) impair synaptic vesicle trafficking, recycling or endocytosis in dopaminergic neurons or their terminals."
+  },
+  {
+   "id": "L3",
+   "agent": "Vesicle and Endosomal Trafficking Dysfunction (including LRRK2 hyperactivity)",
+   "effect": "raises",
+   "target": "Autophagy-Lysosome Pathway Dysfunction",
+   "meaning": "Defective vesicle or endolysosomal trafficking, for example from LRRK2 kinase hyperactivity acting on Rab GTPases, VPS35 or synaptojanin defects, impairs autophagy or lysosomal function in neurons."
+  },
+  {
+   "id": "L4",
+   "agent": "Autophagy-Lysosome Pathway Dysfunction",
+   "effect": "raises",
+   "target": "Alpha-Synuclein Aggregation",
+   "meaning": "Impaired autophagy or lysosomal degradation (for example GBA1 or glucocerebrosidase deficiency, chaperone-mediated autophagy failure) causes alpha-synuclein to accumulate and aggregate. The direction matters: degradation failure causing aggregation, not alpha-synuclein impairing the pathway."
+  },
+  {
+   "id": "L8a",
+   "agent": "Basal Ganglia Circuit Dysfunction",
+   "effect": "raises",
+   "target": "Bradykinesia",
+   "meaning": "After striatal dopamine loss, abnormal basal ganglia output (overactive indirect pathway and subthalamic nucleus, excess inhibition of thalamus and cortex, exaggerated beta oscillations) causes slowness and poverty of movement in Parkinson's disease."
+  },
+  {
+   "id": "L8b",
+   "agent": "Basal Ganglia Circuit Dysfunction",
+   "effect": "raises",
+   "target": "Rigidity",
+   "meaning": "After striatal dopamine loss, abnormal basal ganglia output causes rigidity (raised muscle tone, enhanced long-latency stretch reflexes) in Parkinson's disease."
+  },
+  {
+   "id": "L8c",
+   "agent": "Basal Ganglia Circuit Dysfunction",
+   "effect": "raises",
+   "target": "Resting Tremor",
+   "meaning": "Abnormal basal ganglia activity causes the resting tremor of Parkinson's disease. Note the known rival account: tremor is generated or maintained by the cerebello-thalamo-cortical circuit, with the basal ganglia only triggering it, and tremor tracks dopamine loss poorly."
+  },
+  {
+   "id": "L8d",
+   "agent": "Basal Ganglia Circuit Dysfunction",
+   "effect": "raises",
+   "target": "Postural Instability",
+   "meaning": "Abnormal basal ganglia output causes postural instability (impaired postural reflexes, falls) in Parkinson's disease. Note the known rival account: postural instability responds poorly to levodopa and is linked to non-dopaminergic degeneration, such as cholinergic pedunculopontine nucleus loss."
+  },
+  {
+   "id": "M1",
+   "agent": "Alpha-Synuclein Aggregation",
+   "effect": "raises",
+   "target": "Neuroinflammation",
+   "meaning": "Aggregated or misfolded alpha-synuclein (oligomers, fibrils, Lewy pathology) activates microglia or astrocytes and causes a neuroinflammatory response in Parkinson's disease. The direction matters: aggregates causing inflammation, not inflammation promoting aggregation."
+  },
+  {
+   "id": "M2",
+   "agent": "Neuroinflammation",
+   "effect": "raises",
+   "target": "Dopaminergic Neuron Loss",
+   "meaning": "Neuroinflammation (activated microglia, pro-inflammatory cytokines) causes the death or loss of dopaminergic neurons of the substantia nigra. The direction matters: inflammation causing neuron loss, not dying neurons provoking inflammation."
+  },
+  {
+   "id": "M3",
+   "agent": "Dopaminergic Neuron Loss",
+   "effect": "raises",
+   "target": "Striatal Dopamine Deficiency",
+   "meaning": "Loss of dopaminergic neurons in the substantia nigra pars compacta removes the nigrostriatal projection and so lowers dopamine in the striatum (caudate and putamen)."
+  },
+  {
+   "id": "M4",
+   "agent": "Striatal Dopamine Deficiency",
+   "effect": "raises",
+   "target": "Basal Ganglia Circuit Dysfunction",
+   "meaning": "Loss of striatal dopamine causes abnormal basal ganglia circuit activity: overactivity of the indirect pathway and subthalamic nucleus, underactivity of the direct pathway, raised inhibitory output from the internal globus pallidus and substantia nigra reticulata, or abnormal beta-band synchrony."
+  },
+  {
+   "id": "reactiveAstrogliosis__oxidativeStress",
+   "agent": "Reactive Astrogliosis",
+   "effect": "raises",
+   "target": "Oxidative Stress",
+   "meaning": "DisMech lists 'Oxidative Stress' downstream of 'Reactive Astrogliosis': the agent leads to the target, making it happen or worse. Read 'raises' in that sense."
+  },
+  {
+   "id": "alphaSynucleinAggregation__dopaminergicNeuronLoss",
+   "agent": "Alpha-Synuclein Aggregation",
+   "effect": "raises",
+   "target": "Dopaminergic Neuron Loss",
+   "meaning": "DisMech lists 'Dopaminergic Neuron Loss' downstream of 'Alpha-Synuclein Aggregation': the agent leads to the target, making it happen or worse. Read 'raises' in that sense."
+  },
+  {
+   "id": "mitochondrialDysfunction__dopaminergicNeuronLoss",
+   "agent": "Mitochondrial Dysfunction",
+   "effect": "raises",
+   "target": "Dopaminergic Neuron Loss",
+   "meaning": "DisMech lists 'Dopaminergic Neuron Loss' downstream of 'Mitochondrial Dysfunction': the agent leads to the target, making it happen or worse. Read 'raises' in that sense."
+  },
+  {
+   "id": "gutMicrobiomeDysbiosis__intestinalInflammationAndBarrierDysfunction",
+   "agent": "Gut Microbiome Dysbiosis",
+   "effect": "raises",
+   "target": "Intestinal Inflammation and Barrier Dysfunction",
+   "meaning": "DisMech lists 'Intestinal Inflammation and Barrier Dysfunction' downstream of 'Gut Microbiome Dysbiosis' (DisMech link type INDIRECT_UNKNOWN_INTERMEDIATES): the agent leads to the target, making it happen or worse. Read 'raises' in that sense."
+  },
+  {
+   "id": "entericAlphaSynucleinSeeding__constipation",
+   "agent": "Enteric Alpha-Synuclein Seeding",
+   "effect": "raises",
+   "target": "Constipation",
+   "meaning": "DisMech lists 'Constipation' downstream of 'Enteric Alpha-Synuclein Seeding' (DisMech link type UNKNOWN): the agent leads to the target, making it happen or worse. Read 'raises' in that sense."
+  },
+  {
+   "id": "nigralCellularSenescence__dopaminergicNeuronLoss",
+   "agent": "Nigral Cellular Senescence",
+   "effect": "raises",
+   "target": "Dopaminergic Neuron Loss",
+   "meaning": "DisMech lists 'Dopaminergic Neuron Loss' downstream of 'Nigral Cellular Senescence' (DisMech link type INDIRECT_UNKNOWN_INTERMEDIATES): the agent leads to the target, making it happen or worse. Read 'raises' in that sense."
+  },
+  {
+   "id": "serotonergicRapheNeuronLoss__anxiety",
+   "agent": "Serotonergic Raphe Neuron Loss",
+   "effect": "raises",
+   "target": "Anxiety",
+   "meaning": "DisMech lists 'Anxiety' downstream of 'Serotonergic Raphe Neuron Loss' (DisMech link type INDIRECT_UNKNOWN_INTERMEDIATES): the agent leads to the target, making it happen or worse. Read 'raises' in that sense."
+  },
+  {
+   "id": "basalGangliaCircuitDysfunction__freezingOfGait",
+   "agent": "Basal Ganglia Circuit Dysfunction",
+   "effect": "raises",
+   "target": "Freezing of Gait",
+   "meaning": "DisMech lists 'Freezing of Gait' downstream of 'Basal Ganglia Circuit Dysfunction' (DisMech link type INDIRECT_UNKNOWN_INTERMEDIATES): the agent leads to the target, making it happen or worse. Read 'raises' in that sense."
+  }
+ ]
+}
