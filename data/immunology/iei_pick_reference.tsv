@@ -1,0 +1,23 @@
+# G2.9c rule 5 check: reference picks for the 20 sampled rows (pick_iei.py run --sample 20 --seed 1), made by Opus 5.5
+# from the same prompt, before the model's picks were seen. Compared with `pick_iei.py agree`.
+id	pick
+ADA2 / ADA2 deficiency / T7.1	OMIM:615688|ORPHA:404553
+CARD11 / CARD11 GOF / T3.4	OMIM:616452|ORPHA:464336
+CHUK / CHUK deficiency / T1.3	ORPHA:697403
+CLCN7 / CLCN7 deficiency associated osteopetrosis / T6.8	
+CYBB / Macrophage gp91 phox deficiency / T6.1	OMIM:300645|ORPHA:319605
+IKZF2 / IKZF2 DN / T2.1	OMIM:621234|ORPHA:699599
+IKZF2 / IKZF2 deficiency / T1.3	OMIM:621233|ORPHA:697389
+OAS2 / OAS2 deficiency / T6.3	
+POLR3A / RNA polymerase III deficiency due to POLR3A defects / T6.3	
+RAG2 / RAG2 deficiency / T1.2	OMIM:601457|ORPHA:331206
+RNASEL / RNASEL deficiency / T6.3	
+STAT1 / STAT1 GOF / T6.6	OMIM:614162|ORPHA:391487
+STAT2 / STAT2 GOF / T7.1	OMIM:618886|ORPHA:714429
+STAT2 / STAT2 deficiency / T6.3	OMIM:616636|ORPHA:431166
+STAT3 / STAT3 GOF mutation / T4.3	OMIM:615952|ORPHA:438159
+STING1 / STING-like disease / T7.1	
+TBK1 / TBK1 deficiency / T6.4	
+TBX21 / TBX21 deficiency / T6.1	OMIM:619630
+TERT / DKCA2 / T9	OMIM:613989|ORPHA:1775
+ZAP70 / ZAP-70 deficiency (ZAP70 LOF) / T1.3	OMIM:269840|ORPHA:911
