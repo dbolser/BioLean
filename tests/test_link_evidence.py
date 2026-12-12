@@ -224,3 +224,16 @@ def test_check_mode_drops_duplicate_quotes(tmp_path: pathlib.Path, links_file: p
     c = FakeModel("checker", checker_answer)
     le.cmd_check(args(tmp_path, links_file, quotes=str(known), lean=None), c, le.EuropePMC(le.Cache(None), FakeWeb()))
     assert len(le.read_tsv(tmp_path / "out" / "marks.tsv")) == 1 and len(c.calls) == 1
+
+
+def test_full_text_server_error_falls_back_to_the_abstract(tmp_path: pathlib.Path) -> None:
+    """Europe PMC answers some full texts with HTTP 500 every time; that must not stop the link (G3.8)."""
+    import urllib.error
+
+    def fetch(url: str) -> str | None:
+        raise urllib.error.HTTPError(url, 500, "", None, None)  # type: ignore[arg-type]
+
+    cache = le.Cache(tmp_path)
+    assert le.EuropePMC(cache, fetch).full_text("PMC1") is None
+    # The failure is not cached: a later run asks again and gets the text.
+    assert le.EuropePMC(cache, lambda url: "<article/>").full_text("PMC1") == "<article/>"

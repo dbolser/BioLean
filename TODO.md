@@ -41,11 +41,10 @@ Each goal needs a measure that a script can compute. The measures below are prop
 |---|---|---|---|
 | G1 | Formalise 90 percent of A-level biology in Lean | share of AQA 7402 knowledge rows (`data/alevel/spec.tsv`) whose claims all compile and, read back in English, say the whole row. OCR A and 200 mark-scheme points are checks we do not tune to | 0 percent: 0 of 301 AQA knowledge rows said whole by their compiled claims read back in English; 54 in part, 58 not at all, 189 with no mapped claim (`scripts/coverage/g1.py`, Haiku judge, `docs/g1-judge.md`). 121 rows are topic headings; 12 (section 3.1) are judged against 73 pinned required facts. The G1.1 keyword baseline was 17.6 percent |
 | G2 | Capture 90 percent of human immunology, with evidence, in a formal model | the lowest of five shares, each stated in Lean with a paper: immune cells (CL, 576), processes (GO, 662), genes (GO annotation, 1,364), reactions (Reactome, 1,917), inborn errors (IUIS, 559); lists in `data/immunology/` | 0 |
-| G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 0 of 100 small. Parkinson's lowest share 0 (genes, treatments); steps 15.8 percent |
+| G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 0 of 100 small. Parkinson's lowest share 3.2 percent (symptoms, 4 of 124); steps 15.8, treatments 62.1, genes 80.0 percent |
 
 ## In progress
 
-- **G3.8** Parkinson's genes and treatments joined to the model. Fable 5.2, branch `g3.8-parkinsons-joins`, started 2026-12-12.
 - **G1.10b** Kimball bulk claims run. Sonnet 5.5 driving Haiku, delegated worktree, started 2026-12-12 06:xx UTC.
 
 ## Ready
@@ -139,7 +138,15 @@ Days 6 to 10:
   reading from the papers DisMech cites (`data/evidence/parkinsons/dismech/quotes.tsv`: 57 of 61 snippets are in
   their paper, but only 3 say the link): extract a stricter quote from those papers before searching Europe PMC.
   One link (reactive astrogliosis raises oxidative stress) already has 1 sound paper.
-- **G3.8 Parkinson's genes and treatments joined to the model** (deep, bulk; after G3.2).
+- **G3.8b Parkinson's: the last genes and treatments** (bulk; G3.8 merged, ready). Genes 12 of 15, treatments 18 of
+  29. One paper short: FBXO7, VPS13C, MAPT, ropinirole, biperiden. No sound quote: istradefylline,
+  trihexyphenidyl, benztropine. Not searched: atropine, ethopropazine, methixene, orphenadrine, procyclidine.
+  Next step: add the 5 unsearched drugs to `data/evidence/parkinsons_join_links.json` (resting tremor, as
+  trihexyphenidyl), rerun with `--max-papers 48` for the 8 short links (cached papers cost nothing), at most 5
+  searches side by side (Europe PMC answered 503 at 14). Commands: `docs/g3-joins.md`, "How to rerun".
+- **G3.8c Genes and treatments for the other large diseases** (bulk; after G3.10 gives a second model). The G3.8
+  design and scripts take any disease: `chembl_mechanisms.py <slug>`, a `<slug>_join_links.json`, `render_joins.py`.
+  About $0.29 a link.
 - **G1.5 Hard-topic probe** (deep; after G1.2). 40 rows from genetics, populations, ecosystems.
 - **G1.6 OCR A as the untuned check** (bulk; after G1.4).
 - **C6 More ontologies on existing kinds; local-term table and lint** (code; G3.3 merged, ready). Start
@@ -214,6 +221,14 @@ Any time:
   at 0.5, 0.7 and 0.8 are in `CHANGELOG.md`). Recommendation: Open Targets for all 10 at 0.7,
   keeping the Mendelian genes as a marked subset, so every disease's list means the same thing.
 
+- **Ioflupane on Parkinson's treatment checklist (from G3.8).** ChEMBL lists it as approved for Parkinson's, but
+  it is a diagnostic imaging agent (ChEMBL mechanism: "Diagnostic agent"), so it can never be joined to a step
+  and caps the treatments share at 28 of 29 (96.6 percent). Recommendation: drop drugs whose only ChEMBL
+  mechanism is "Diagnostic agent" from every treatments checklist, in `build_disease_data.py`.
+- **Do drugs joined only to a symptom count (from G3.8)?** Pimavanserin (hallucinations) and rivastigmine
+  (dementia) relieve a symptom without acting on a modelled step; `g3.py` counts them (2 of the 18).
+  Recommendation: yes, count them, reported apart, since the checklist is approved treatments, not
+  disease-modifying ones.
 - **A person checks the agents' marks:** 50 marks, about an hour, once per line before a bulk run.
   Dan or a specialist. No person has checked a mark yet.
 - **Copied exam text on GitHub:** Dan is emailing GitHub Support (2026-12-12) to purge commits
@@ -263,6 +278,14 @@ Any time:
 
 ## Done (last 7 days)
 
+- 2026-12-12 pull request PRNUM (G3.8, Fable 5.2): Parkinson's genes and treatments joined to the model
+  (`docs/g3-joins.md`). One statement each, in the existing core: gene or drug has a signed effect on a step;
+  COMT and decarboxylase inhibitors go through the amount of levodopa (`viaAmount`). **Genes 0 to 12 of 15 (80.0
+  percent), treatments 0 to 18 of 29 (62.1 percent); Parkinson's lowest share 0 to 3.2 percent (symptoms).** 38
+  links searched, 30 at the 2-paper bar, 157 sound quotes, $11.03 ($0.07 a sound quote). Rule 4: ChEMBL
+  mechanism of action gives drug to target for 27 of 29 drugs and picks the step, but no quotes; GenCC, DisMech
+  and Open Targets state no gene-to-step link. 91 of 144 kept quotes are from reviews. Works under either
+  meaning of the gene checklist (match is by HGNC id; only the denominator changes).
 - 2026-12-12 pull request 34 (G3.11, Opus 5.5): DisMech's own quotes through the G3.5 checker
   (`scripts/evidence/dismech_quotes.py`, Haiku 5.5, $0.06). Parkinson's: 61 quotes on 46 of 69 links, 2 or
   more supporting papers offered on 7. **57 of 61 in their paper word for word, 3 sound; 0 links reach the

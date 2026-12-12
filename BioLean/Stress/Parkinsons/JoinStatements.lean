@@ -69,6 +69,75 @@ def gene_PARK7_oxidativeStress : Statement where
     { pmid := 42707090, year := 2026, kind := .review, polarity := .supports, note := "Dysfunction of PINK1, PRKN/Parkin, or DJ-1 impairs mitochondrial quality control, leading to damaged mitochondria accumulation, fragmentation, ATP depletion, oxidative stress, and mitochondrial DNA release." }
   ]
 
+def gene_VPS35_autophagy : Statement where
+  id := "gene_VPS35_autophagy"
+  text := "VPS35 supports autophagy and lysosomal degradation"
+  claim := .effect g_VPS35 .pos (.process autophagy)
+  evidence := [
+    { pmid := 24819384, year := 2014, kind := .inVitro, polarity := .supports, note := "Autophagy is impaired in cells expressing PD-mutant VPS35 or lacking WASH. The autophagy defects can be explained, at least in part, by abnormal trafficking of the autophagy protein ATG9A." },
+    { pmid := 34459017, year := 2021, kind := .review, polarity := .supports, note := "Likewise, an autosomal‐dominant mutation affecting VPS35 curtails autophagy by altering ATG9 localization (Zavodszky et al, 2014)." },
+    { pmid := 38368930, year := 2024, kind := .review, polarity := .supports, note := "As mentioned, VPS35 deficiency has been reported to increase α-synuclein accumulation via impaired lysosomal function [46,68,76]. VPS35 depletion can impair the lysosomal degradation of α-synuclein through the abnormal sorting of cathepsin D and DMT1, while overexpression of the D620N VPS35 mutant impairs CMA of α-synuclein by disrupting LAMP2a sorting [66,68,73,74]." },
+    { pmid := 41919495, year := 2026, kind := .review, polarity := .supports, note := "Finally, defective lysosomal acidification caused by mutations in transmembrane protein 175 (TMEM175), a lysosomal potassium/proton channel that maintains luminal pH, and vacuolar protein sorting-associated protein 35 (VPS35), a core component of the retromer complex that mediates cargo recycling, further compromises hydrolase activity and enzyme trafficking (131–137)." },
+    { pmid := 42745943, year := 2026, kind := .review, polarity := .supports, note := "Familial mutations in VPS35, which encodes a component of the retromer sorting complex, vacuolar protein sorting 35 (VPS35), are causal for late-onset PD and impair the recycling of the cation-independent MPR, leading to reduced delivery of lysosomal hydrolases, accumulation of αSyn, and dopaminergic neuron loss [242, 244]." }
+  ]
+
+def gene_ATP13A2_autophagy : Statement where
+  id := "gene_ATP13A2_autophagy"
+  text := "ATP13A2 supports autophagy and lysosomal degradation"
+  claim := .effect g_ATP13A2 .pos (.process autophagy)
+  evidence := [
+    { pmid := 41520027, year := 2026, kind := .inVitro, polarity := .supports, note := "In α-Syn-SH cells with ATP13A2 KD, the levels of autophagy markers, such as LC3 and p62, were significantly elevated, indicating a reduction in autophagy capacity (Fig. 1F–1H)." },
+    { pmid := 41935079, year := 2026, kind := .mechanistic, polarity := .supports, note := "The loss of function of ATP13A2 in this NHP model displays a synucleinopathy hallmark: the presence of phosphorylated α-syn in the SN. At an autophagic level, the accumulation of LC3- and LAMP2-positive vacuoles, respectively referring to autophagosome and lysosome-like vacuoles, in dopaminergic neurons confirms an ALP dysfunction." },
+    { pmid := 42400323, year := 2026, kind := .inVitro, polarity := .supports, note := "PARK9 iPSC-derived neurons recapitulated lysosomal dysfunction-associated cellular phenotypes, including impaired lysosomal acidification, reduced mature cathepsin D levels, CD63-positive vesicle accumulation, LC3B-positive autophagosome accumulation, cytoplasmic pSer129 α-synuclein accumulation, and increased cleaved caspase-3 signals. These phenotypes were ameliorated in mutation-corrected neurons, supporting the contribution of ATP13A2 dysfunction to these abnormalities." },
+    { pmid := 42610670, year := 2026, kind := .inVitro, polarity := .supports, note := "PARK9 neurons recapitulated disease-associated abnormalities: impaired lysosomal acidification, reduced mature cathepsin D, accumulation of CD63-positive endolysosomal vesicles, increased LC3B-positive autophagosomes and p62, cytoplasmic accumulation of phosphorylated α synuclein (pSer129), and elevated cleaved caspase 3, indicating increased vulnerability, whereas ATP13A2 correction largely ameliorated these phenotypes, confirming their dependence on ATP13A2 dysfunction." },
+    { pmid := 42952843, year := 2026, kind := .mechanistic, polarity := .supports, note := "Beyond lysosomal failure, loss of Atp13a2 impairs intracellular metal ion homeostasis, triggering mitochondrial stress and compromising autophagic clearance of misfolded α-syn (Fujii et al., 2023)." },
+    { pmid := 42979290, year := 2026, kind := .inVitro, polarity := .supports, note := "Loss of ATP13A2 impairs lysosomal function and promotes α-synuclein accumulation and toxicity in mouse primary cortical neurons.9,10" },
+    { pmid := 43133572, year := 2026, kind := .inVitro, polarity := .supports, note := "↓ ATP13A2Lysosomal competence↓ CTSD and CTSB maturation↓ Lysosomal acidification↑ α-syn accumulation↑ MEF2D levels↑ Cell deathIn vitro: stable ATP13A2 KD human dopaminergic cells (ATP13A2 shRNA);SH-SY5Y cells transfected with ATP13A2 siRNASporadic PD patientsDirect dopaminergic/PD evidence[79, 80]" }
+  ]
+
+def gene_CHCHD2_oxPhos : Statement where
+  id := "gene_CHCHD2_oxPhos"
+  text := "CHCHD2 supports mitochondrial respiration"
+  claim := .effect g_CHCHD2 .pos (.process oxPhos)
+  evidence := [
+    { pmid := 39966374, year := 2025, kind := .review, polarity := .supports, note := "Mutations in the mitochondrial inner membrane protein CHCHD2 result in severe mitochondrial damage and a subsequent metabolic shift towards glycolysis, leading to the destruction of DA neurons.387" },
+    { pmid := 42651198, year := 2026, kind := .mechanistic, polarity := .supports, note := "Using MPP+-treated SH-SY5Y cells and an mPTP mouse model, Chen et al. [62] demonstrated that wild-type CHCHD2 promoted F1F0-ATPase assembly through direct interaction with the enzyme, compared to the pathogenic Thr61Ile mutation, which lost this ability. Expression of mutant CHCHD2 exacerbated mitochondrial dysfunction, behavioural deficits and dopaminergic neurodegeneration in vivo, suggesting that disruption of CX-V assembly may lead to PD-associated proteins impairing mitochondrial bioenergetics." },
+    { pmid := 43015339, year := 2026, kind := .mechanistic, polarity := .supports, note := "Recent work using a CHCHD2 T61I knock-in mouse model has demonstrated pronounced mitochondrial abnormalities in substantia nigra DA neurons, including disrupted cristae structure, CHCHD2 aggregation, elevated mitochondrial ROS, impaired respiratory function, and progressive α-synuclein accumulation." }
+  ]
+
+def gene_FBXO7_oxPhos : Statement where
+  id := "gene_FBXO7_oxPhos"
+  text := "FBXO7 supports mitochondrial respiration"
+  claim := .effect g_FBXO7 .pos (.process oxPhos)
+  evidence := [
+    { pmid := 42471341, year := 2026, kind := .inVitro, polarity := .refutes, note := "Furthermore, MitoSOX and JC-1 staining results showed that FBXO7 knockdown maintained mitochondrial membrane potential, but decreased mitochondrial ROS levels in HG-treated HK-2 cells (Fig. 6D)." },
+    { pmid := 42824211, year := 2026, kind := .review, polarity := .supports, note := "FBXO7 mutations contribute to PARK15 progression by inducing mitochondrial dysfunction, impaired mitophagy, and altered proteasomal activity (9, 12)." }
+  ]
+
+def gene_PLA2G6_oxPhos : Statement where
+  id := "gene_PLA2G6_oxPhos"
+  text := "PLA2G6 supports mitochondrial respiration"
+  claim := .effect g_PLA2G6 .pos (.process oxPhos)
+  evidence := [
+    { pmid := 40717733, year := 2025, kind := .review, polarity := .supports, note := "Mitochondrial dysfunction and lipid peroxidation, consequences of PLA2G6 loss of function, may contribute to basal ganglia vulnerability and iron accumulation [5]." },
+    { pmid := 41276763, year := 2025, kind := .review, polarity := .supports, note := "At the molecular level, PLA2G6 mutations lead to dysregulation of phospholipid metabolism, resulting in mitochondrial dysfunction, increased oxidative stress, and impaired autophagy. Studies on patient fibroblasts and animal models have shown mitochondrial swelling, loss of cristae structure, decreased mitochondrial membrane potential and elevated ROS production." },
+    { pmid := 41857015, year := 2026, kind := .inVitro, polarity := .supports, note := "PLA2G6 deficiency disrupts this complex, leading to impaired mitochondrial Ca2+ import and reduced ATP production (Fig. 7)." },
+    { pmid := 42196263, year := 2026, kind := .review, polarity := .supports, note := "Previous studies in Drosophila and patient fibroblasts have shown that loss of PLA2G6/iPLA2-VIA function impairs mitochondrial respiratory chain activity, reduces ATP synthesis, causes abnormal mitochondrial morphology, and elevates lipid peroxidation [31]." },
+    { pmid := 42499636, year := 2026, kind := .review, polarity := .supports, note := "Such mutations reduce iPLA2β activity, resulting in lipid metabolism disruptions, oxidative stress, and impaired mitochondrial function, which contribute to neurodegeneration [161, 162]." }
+  ]
+
+def gene_DNAJC6_synapticVesicleCycle : Statement where
+  id := "gene_DNAJC6_synapticVesicleCycle"
+  text := "DNAJC6 (auxilin) supports the synaptic vesicle cycle"
+  claim := .effect g_DNAJC6 .pos (.process synapticVesicleCycle)
+  evidence := [
+    { pmid := 41783689, year := 2026, kind := .review, polarity := .supports, note := "Auxilin (DNAJC6) is essential for clathrin-mediated endocytosis, where it recruits Hsc70 to clathrin-coated vesicles to promote uncoating and vesicle reuse." },
+    { pmid := 41805115, year := 2026, kind := .mechanistic, polarity := .supports, note := "Knockout of auxilin results in disruption of CME in the central nervous system, leading to specific synaptic and dopaminergic deficits (Cheng et al., 2023; Vidyadhara et al., 2023; Yim et al., 2010)." },
+    { pmid := 41823255, year := 2026, kind := .inVitro, polarity := .supports, note := "Patient-derived dopaminergic neurons carrying auxilin mutations demonstrate auxilin deficiency, leading to reduced SV numbers due to aberrant SV trafficking and CME, with bulk RNA sequencing revealing downregulation of genes encoding the presynaptic proteins VGLUT1, VGLUT2, and VMAT2." },
+    { pmid := 41935042, year := 2026, kind := .review, polarity := .supports, note := "Mechanistic studies across cellular and animal models demonstrate that loss of auxilin impairs synaptic vesicle endocytosis, disrupts endolysosomal trafficking and autophagy, alters lipid homeostasis, and leads to dopaminergic neuron degeneration, while emerging glial data hint at oligodendrocyte contributions to disease pathogenesis." },
+    { pmid := 43155055, year := 2026, kind := .review, polarity := .supports, note := "Synaptic vesicles are recycled via the endosomal compartment, and studies also showed that DNAJC6 mutants disrupted synaptic vesicle recycling and resulted in synaptic dysfunction [32]." }
+  ]
+
 def gene_SYNJ1_synapticVesicleCycle : Statement where
   id := "gene_SYNJ1_synapticVesicleCycle"
   text := "SYNJ1 (synaptojanin 1) supports the synaptic vesicle cycle"
@@ -76,6 +145,220 @@ def gene_SYNJ1_synapticVesicleCycle : Statement where
   evidence := [
     { pmid := 38595283, year := 2024, kind := .review, polarity := .supports, note := "The cleavage of SJ1 at amino acid N599 by asparagine endopeptidase was shown to disrupt phosphoinositide homeostasis and lead to synaptic dysfunction in PD patients (Zou et al., 2021)." },
     { pmid := 42940111, year := 2026, kind := .review, polarity := .supports, note := "Loss-of-function mutations in SYNJ1, as a downstream substrate of LRRK2, disrupt the phosphoinositide homeostasis and lead to defects in vesicle recycling and early endosomal compartments [54]." }
+  ]
+
+def gene_VPS13C_autophagy : Statement where
+  id := "gene_VPS13C_autophagy"
+  text := "VPS13C supports autophagy and lysosomal function"
+  claim := .effect g_VPS13C .pos (.process autophagy)
+  evidence := [
+    { pmid := 42093006, year := 2026, kind := .review, polarity := .supports, note := "VPS13C localizes at ER–lysosome contact sites and facilitates lipid transfer, contributing to lysosomal membrane repair. Loss-of-function mutations in VPS13C compromise this protective mechanism." }
+  ]
+
+def gene_MAPT_nigralNeuronLoss : Statement where
+  id := "gene_MAPT_nigralNeuronLoss"
+  text := "MAPT (tau) raises loss of nigral dopaminergic neurons"
+  claim := .effect g_MAPT .pos (.phenotype nigralNeuronLoss)
+  evidence := [
+    { pmid := 40221462, year := 2025, kind := .mechanistic, polarity := .supports, note := "We found that the distant injection of LB or AD-tau induced nigral TH neuronal loss of 26.5% and 38.4%, respectively." }
+  ]
+
+def drug_levodopa_dopaminergicTransmission : Statement where
+  id := "drug_levodopa_dopaminergicTransmission"
+  text := "levodopa raises dopaminergic transmission"
+  claim := .effect levodopa .pos (.process dopaminergicTransmission)
+  evidence := [
+    { pmid := 16929307, year := 2006, kind := .observational, polarity := .supports, note := "Here we show that, during instrumental learning, the magnitude of reward prediction error expressed in the striatum is modulated by the administration of drugs enhancing (3,4-dihydroxy-L-phenylalanine; L-DOPA) or reducing (haloperidol) dopaminergic function." },
+    { pmid := 40966690, year := 2026, kind := .review, polarity := .supports, note := "L-DOPA, the immediate precursor of dopamine, is the mainstay of treatment for Parkinson’s disease, acting through supplementing deficient dopamine synthesis." },
+    { pmid := 42427265, year := 2026, kind := .review, polarity := .supports, note := "Levodopa (L-DOPA) is a precursor of dopamine (DA) that can cross the blood-brain barrier and replenish dopamine levels in the brain." },
+    { pmid := 42974025, year := 2026, kind := .review, polarity := .supports, note := "Levodopa, the metabolic precursor of dopamine capable of crossing the blood–brain barrier, remains the ultimate “gold standard” and most effective symptomatic therapy for PD, consistently demonstrating superior efficacy over other dopaminergic agents in controlling classic bradykinetic and motor features (10, 11). Upon administration, levodopa substitutes for depleted endogenous transmitter stores in central extrapyramidal dopaminergic pathways, significantly ameliorating motor symptoms, improving daily living activities, and enhancing overall quality of life and age-adjusted life expectancy (12, 13)." },
+    { pmid := 43017371, year := 2026, kind := .review, polarity := .supports, note := "Levodopa, a dopamine precursor, is by far the most effective and widely incorporated symptomatic pharmacotherapy, often combined with peripheral DOPA decarboxylase inhibitors to prevent peripheral conversion and systemic side effects[81]." },
+    { pmid := 43108848, year := 2026, kind := .review, polarity := .supports, note := "L‐Dopa crosses the blood–brain barrier and is converted to dopamine, which acts on dopamine receptors and is degraded by COMT and MAO‐B (monoamine oxidase type B) to 3‐MT (3‐methoxytyramine) and DOPAC (3,4‐dihydroxy‐phenylacetic acid), which are in turn converted to HVA (homovanillic acid), the final dopamine metabolite." }
+  ]
+
+def drug_apomorphine_dopaminergicTransmission : Statement where
+  id := "drug_apomorphine_dopaminergicTransmission"
+  text := "apomorphine raises dopaminergic transmission"
+  claim := .effect apomorphine .pos (.process dopaminergicTransmission)
+  evidence := [
+    { pmid := 7751951, year := 1995, kind := .mechanistic, polarity := .supports, note := "Systemic injections of low doses (chosen to be subthreshold for induction of rotation) of the mixed D1 and D2 receptor agonist apomorphine, the D1-selective agonist SKF 38393, and to a lesser extent also the D2-selective agonist quinpirole were effective in reversing these deficits." },
+    { pmid := 39844472, year := 2025, kind := .mechanistic, polarity := .supports, note := "In the present sheep study, the mixed dopamine receptor agonist apomorphine, 0.25 mg/kg, and dopamine D2 agonist ropinirole, 0.16 mg/kg, were used to induce rotational behaviour and confirm dopamine depletion." },
+    { pmid := 40617710, year := 2025, kind := .review, polarity := .supports, note := "Apomorphine, a potent dopamine receptor agonist administered subcutaneously-either as intermittent injections or continuous infusion-offers rapid and effective relief during these episodes." },
+    { pmid := 41141087, year := 2025, kind := .review, polarity := .supports, note := "Apomorphine: Apomorphine is a short-acting D1- and D2-like receptor agonist, noted for its efficacy comparable to LD but with quicker onset and shorter duration of effect." },
+    { pmid := 42412388, year := 2026, kind := .review, polarity := .supports, note := "Apomorphine is a dopamine receptor agonist that stimulates D1 and D2 receptors in the brain, thereby helping to improve motor function [6]." },
+    { pmid := 42797274, year := 2026, kind := .review, polarity := .supports, note := "Intranasal apomorphine serves this role effectively, as it is a dopamine agonist that directly stimulates dopamine receptors, thereby offering rapid symptom improvement [6,7]." }
+  ]
+
+def drug_bromocriptine_dopaminergicTransmission : Statement where
+  id := "drug_bromocriptine_dopaminergicTransmission"
+  text := "bromocriptine raises dopaminergic transmission"
+  claim := .effect bromocriptine .pos (.process dopaminergicTransmission)
+  evidence := [
+    { pmid := 42404464, year := 2026, kind := .observational, polarity := .supports, note := "Bromocriptine, a DRD2 agonist, has very limited systemic side effects, and its over 40 years of use in the field of medicine has made it an attractive candidate for repurposing, especially in oncology.[41]" },
+    { pmid := 42776350, year := 2026, kind := .review, polarity := .supports, note := "Bromocriptine, a DRD2 agonist, suppresses cAMP production through DRD2 and α2A-adrenergic receptor activation, thereby reducing insulin secretion and glucagon release [118]." },
+    { pmid := 42962809, year := 2026, kind := .review, polarity := .supports, note := "BRC exerts its therapeutic effects primarily through stimulation of dopamine D2 receptors, thereby modulating dopaminergic signalling and reducing the functional consequences of dopamine depletion." }
+  ]
+
+def drug_cabergoline_dopaminergicTransmission : Statement where
+  id := "drug_cabergoline_dopaminergicTransmission"
+  text := "cabergoline raises dopaminergic transmission"
+  claim := .effect cabergoline .pos (.process dopaminergicTransmission)
+  evidence := [
+    { pmid := 41578631, year := 2026, kind := .inVitro, polarity := .supports, note := "In contrast, despite its strong D 2L R agonist activity, cabergoline, an ergot dopamine receptor agonist, significantly evoked PHVIC proliferation." },
+    { pmid := 42255656, year := 2026, kind := .review, polarity := .supports, note := "Agonist ligands for the D2 receptor include, e.g., PD-128907 ((+)-PHNO), apomorphine (APO), N-n-propylnorapomorphine (NPA), 2-methoxy-N-n-propylnorapomorphine (MNPA), 7-OHDPAT, cabergoline, and bromocriptine." },
+    { pmid := 43145831, year := 2026, kind := .review, polarity := .supports, note := "Cabergoline, a long-acting dopamine D2 receptor agonist used chronically in prolactinoma and Parkinson's disease, carries established valvulopathy risk and incompletely characterized hepatotoxic potential." }
+  ]
+
+def drug_pergolide_dopaminergicTransmission : Statement where
+  id := "drug_pergolide_dopaminergicTransmission"
+  text := "pergolide raises dopaminergic transmission"
+  claim := .effect pergolide .pos (.process dopaminergicTransmission)
+  evidence := [
+    { pmid := 34830246, year := 2021, kind := .review, polarity := .supports, note := "Similarly, the administration of pergolide, an agonist for both D1 and D2 family receptors, improved performances in working memory tasks [105]." },
+    { pmid := 40678509, year := 2025, kind := .review, polarity := .supports, note := "PergolideDopamine D2, D3 receptor agonist" },
+    { pmid := 41141087, year := 2025, kind := .review, polarity := .supports, note := "These agents mimic the effects of dopamine by directly stimulating dopamine receptors. They are divided into two main categories: ergot-derived and non-ergot-derived agonists [35]. The first-generation, ergot-derived drugs, such as bromocriptine, pergolide, and cabergoline, have been associated with adverse effects such as heart failure [36]." },
+    { pmid := 42209433, year := 2026, kind := .review, polarity := .supports, note := "Pergolide and cabergoline are primarily characterized as dopamine D2 receptor agonists; however, both agents exhibit high potency, full agonism at 5‐HT2BRs." }
+  ]
+
+def drug_piribedil_dopaminergicTransmission : Statement where
+  id := "drug_piribedil_dopaminergicTransmission"
+  text := "piribedil raises dopaminergic transmission"
+  claim := .effect piribedil .pos (.process dopaminergicTransmission)
+  evidence := [
+    { pmid := 17021388, year := 2006, kind := .mechanistic, polarity := .supports, note := "The dopamine D2/D3 receptor agonist and alpha2 adrenergic receptor antagonist, piribedil, is used clinically as monotherapy and as an adjunct to L-3,4-dihydroxyphenylalanine in the treatment of Parkinson's disease." },
+    { pmid := 27344665, year := 2016, kind := .review, polarity := .supports, note := "Piribedil acts as a non-ergot partial dopamine D2/D3-selective agonist, blocks alpha2-adrenoreceptors and has minimal effects on serotoninergic, cholinergic, and histaminergic receptors." },
+    { pmid := 41465423, year := 2025, kind := .review, polarity := .supports, note := "Stimulation of D2/D3 receptors with another DA agonist, piribedil, effectively alleviated symptoms of depression and apathy, as demonstrated in a 12-week prospective, placebo-controlled, randomized, double-blind trial involving 37 patients with PD [155]." },
+    { pmid := 42313174, year := 2026, kind := .review, polarity := .supports, note := "Dopamine agonists are substances that directly stimulate the postsynaptic dopamine receptors. At present, dopamine agonists with a long-lasting efficacy and non-ergot derivatives are mostly used, i.e. rotigotine patch, pramipexole and ropinirole extended release preparations and piribedil." },
+    { pmid := 42445620, year := 2026, kind := .review, polarity := .supports, note := "Although dopaminergic stimulation may improve apathy in selected contexts, such as D2/D3 receptor stimulation with piribedil, this does not mean that dopaminergic treatment provides a general or reliable solution for PD-related apathy.17,227" }
+  ]
+
+def drug_pramipexole_dopaminergicTransmission : Statement where
+  id := "drug_pramipexole_dopaminergicTransmission"
+  text := "pramipexole raises dopaminergic transmission"
+  claim := .effect pramipexole .pos (.process dopaminergicTransmission)
+  evidence := [
+    { pmid := 29106542, year := 2017, kind := .review, polarity := .supports, note := "Another augmentation strategy consists of the use of pramipexole, a D2 subfamily receptor agonist in treatment-resistant patients (Cusin et al., 2013)." },
+    { pmid := 35163773, year := 2022, kind := .review, polarity := .supports, note := "Dopaminergic agonists such as apomorphine hydrochloride, pergolide, pramipexole dihydrochloride, ropinirole hydrochloride, and rotigotine, which produce an identical effect to dopamine, are also available for the treatment of PD." },
+    { pmid := 42532138, year := 2026, kind := .mechanistic, polarity := .supports, note := "Pramipexole (PPX), dopamine D2/D3 receptor agonist, exhibits neuroprotective effects in patients with restless legs syndrome and Parkinson's disease." },
+    { pmid := 42775310, year := 2026, kind := .observational, polarity := .supports, note := "As a nonergot dopamine D2/D3 receptor agonist, pramipexole differs markedly from traditional dopamine receptor agonists. Stimulating dopamine receptors in the striatum effectively alleviates clinical symptoms [15]." }
+  ]
+
+def drug_ropinirole_dopaminergicTransmission : Statement where
+  id := "drug_ropinirole_dopaminergicTransmission"
+  text := "ropinirole raises dopaminergic transmission"
+  claim := .effect ropinirole .pos (.process dopaminergicTransmission)
+  evidence := [
+    { pmid := 42313174, year := 2026, kind := .review, polarity := .supports, note := "Dopamine agonists are substances that directly stimulate the postsynaptic dopamine receptors. At present, dopamine agonists with a long-lasting efficacy and non-ergot derivatives are mostly used, i.e. rotigotine patch, pramipexole and ropinirole extended release preparations and piribedil." }
+  ]
+
+def drug_rotigotine_dopaminergicTransmission : Statement where
+  id := "drug_rotigotine_dopaminergicTransmission"
+  text := "rotigotine raises dopaminergic transmission"
+  claim := .effect rotigotine .pos (.process dopaminergicTransmission)
+  evidence := [
+    { pmid := 31637012, year := 2019, kind := .review, polarity := .supports, note := "The DA receptor agonist rotigotine is employed in the therapy of PD, but its low bioavailability limits its efficacy. Continuous stimulation of the dopaminergic system is an important strategy in the treatment of PD because pulsatile administration promotes motor complications (dyskinesia)." },
+    { pmid := 35163773, year := 2022, kind := .review, polarity := .supports, note := "Dopaminergic agonists such as apomorphine hydrochloride, pergolide, pramipexole dihydrochloride, ropinirole hydrochloride, and rotigotine, which produce an identical effect to dopamine, are also available for the treatment of PD." },
+    { pmid := 40966690, year := 2026, kind := .review, polarity := .supports, note := "Antipsychotic-induced parkinsonism can be treated with the dopamine agonist rotigotine or amantadine, which enhance dopamine synthesis and release.155-157" },
+    { pmid := 42853897, year := 2026, kind := .review, polarity := .supports, note := "Clinically, rotigotine is administered via a transdermal delivery system, providing continuous dopaminergic stimulation and demonstrating efficacy in the management of RLS symptoms [7]." },
+    { pmid := 42903465, year := 2026, kind := .review, polarity := .supports, note := "Rotigotine simultaneously agonizes dopamine D1, D2, D3, D4, and D5 receptor subtypes with a binding profile resembling endogenous dopamine (Scheller et al., 2005; Wood et al., 2015)." },
+    { pmid := 42980954, year := 2026, kind := .mechanistic, polarity := .supports, note := "Rotigotine (Ro) is a dopamine agonist with high affinity for D3, D2, D1, D4, and D5 receptors [9] and has been shown to reduce pain hypersensitivity in patients with PD [10] as well as in experimental pain models [11, 12]." }
+  ]
+
+def drug_rasagiline_dopaminergicTransmission : Statement where
+  id := "drug_rasagiline_dopaminergicTransmission"
+  text := "rasagiline raises dopaminergic transmission"
+  claim := .effect rasagiline .pos (.process dopaminergicTransmission)
+  evidence := [
+    { pmid := 42514173, year := 2026, kind := .observational, polarity := .supports, note := "Beyond its primary role in stabilizing synaptic dopamine, rasagiline’s specific chemical structure exerts independent anti-apoptotic and neuroprotective effects by maintaining mitochondrial membrane potential and preserving complex I activity [10,11]." },
+    { pmid := 43017371, year := 2026, kind := .review, polarity := .supports, note := "MAO-B inhibitors (selegiline, rasagiline, and safinamide) act by slowing dopamine catabolism, which, despite having a neuroprotective role, has shown conflicting results[81,83]." },
+    { pmid := 43074047, year := 2026, kind := .observational, polarity := .supports, note := "As a selective irreversible MAO‑B inhibitor, rasagiline enhances dopaminergic transmission by reducing dopamine catabolism [5, 6]." }
+  ]
+
+def drug_selegiline_dopaminergicTransmission : Statement where
+  id := "drug_selegiline_dopaminergicTransmission"
+  text := "selegiline raises dopaminergic transmission"
+  claim := .effect selegiline .pos (.process dopaminergicTransmission)
+  evidence := [
+    { pmid := 37686140, year := 2023, kind := .mechanistic, polarity := .supports, note := "We found that selegiline possesses a dopaminergic enhancer effect: it stimulated the electrically induced [ 3 H]dopamine release without influencing the resting [ 3 H]dopamine release from rat striatal slices in 10 -10 -10 -9 mol/L concentrations." },
+    { pmid := 39795182, year := 2024, kind := .review, polarity := .supports, note := "Selegiline inhibits irreversibly and selectively MAO-B, causing an increment in the level of biogenic amines, particularly dopamine, and so exhibiting an antidepressant effect [63]." },
+    { pmid := 39941014, year := 2025, kind := .mechanistic, polarity := .supports, note := "As in the rotenone models, deprenyl exhibited the restoration of locomotor activity and an increase in the striatal DA level [184]." },
+    { pmid := 41304909, year := 2025, kind := .review, polarity := .supports, note := "Selegiline is a selective monoamine oxidase B inhibitor that increases synaptic dopamine levels, particularly in the striatum and prefrontal cortex." },
+    { pmid := 42973816, year := 2026, kind := .review, polarity := .supports, note := "A selective monoamine oxidase (MAO)-B inhibitor (selegiline), which prevents the breakdown of dopamine, has been added to levodopa therapy (or very rarely used as monotherapy) in more than 25 severely affected patients generally not tolerating higher doses of levodopa6, 8-10, 16, 20, 27, 35, 41, 44, 55, 92, 94-98)." },
+    { pmid := 43017371, year := 2026, kind := .review, polarity := .supports, note := "MAO-B inhibitors (selegiline, rasagiline, and safinamide) act by slowing dopamine catabolism, which, despite having a neuroprotective role, has shown conflicting results[81,83]." }
+  ]
+
+def drug_safinamide_dopaminergicTransmission : Statement where
+  id := "drug_safinamide_dopaminergicTransmission"
+  text := "safinamide raises dopaminergic transmission"
+  claim := .effect safinamide .pos (.process dopaminergicTransmission)
+  evidence := [
+    { pmid := 40291755, year := 2025, kind := .review, polarity := .supports, note := "In addition to reversibility, safinamide is distinguished from other class members by having both a dopaminergic effect and an anti-glutamatergic effect, with animal model data showing it modulates excessive glutamate release, although the clinical relevance of the latter is unclear." },
+    { pmid := 40734921, year := 2025, kind := .review, polarity := .supports, note := "One common strategy for managing complications is combining levodopa with drugs that increase dopamine availability in the striatum such as dopaminergic agonists, catechol-O-methyltransferase inhibitors (entacapone, tolcapone and opicapone), monoamine oxidase B (MAO-B) inhibitors (rasagiline and selegiline) and dual-action agents (safinamide).15" },
+    { pmid := 41750227, year := 2026, kind := .review, polarity := .supports, note := "Safinamide is a small water-soluble molecule with two main defined mechanisms of action—it inhibits dopamine breakdown by inhibiting the MAO-B enzyme modulation of sodium and calcium channels and inhibiting glutamate [64]." },
+    { pmid := 42318242, year := 2026, kind := .review, polarity := .supports, note := "The primary pharmacodynamic effect of safinamide is potent MAO-B inhibition, which enhances synaptic dopamine availability by reducing enzymatic dopamine degradation within the striatum." },
+    { pmid := 42943266, year := 2026, kind := .review, polarity := .supports, note := "Medications like Safinamide, a highly selective, reversible MAO-B inhibitor, and rasagiline and selegiline, which are irreversible MAO-B inhibitors used in clinical settings, work by decreasing dopamine degradation, thereby enhancing its availability." }
+  ]
+
+def drug_amantadine_dopaminergicTransmission : Statement where
+  id := "drug_amantadine_dopaminergicTransmission"
+  text := "amantadine raises dopaminergic transmission"
+  claim := .effect amantadine .pos (.process dopaminergicTransmission)
+  evidence := [
+    { pmid := 41304909, year := 2025, kind := .review, polarity := .supports, note := "Amantadine acts as an NMDA receptor antagonist and indirect dopamine agonist by promoting dopamine release and inhibiting its reuptake." },
+    { pmid := 41893061, year := 2026, kind := .review, polarity := .supports, note := "As aforementioned, amantadine also acts a dopamine reuptake inhibitor from the synaptic cleft. Therefore, amantadine also only supports the concept of continuous dopaminergic stimulation similar to dopamine agonists, infusion of dopamine-substituting compounds, DBS, or therapeutic metabolism slowing of L-dopa and dopamine with enzyme inhibitors [77,79,108]." },
+    { pmid := 41893446, year := 2026, kind := .observational, polarity := .supports, note := "Amantadine facilitates dopaminergic neurotransmission by increasing dopamine release and reducing reuptake in the CNS." },
+    { pmid := 42158770, year := 2026, kind := .observational, polarity := .supports, note := "Amantadine's mechanism of action is not completely clear, though it involves increasing synaptic dopamine availability by increasing dopamine release and blocking dopamine reuptake, particularly in the prefrontal cortex and basal ganglia, which may enhance arousal, motivation, executive function, neuroplasticity, and cortical connectivity [1-3]." },
+    { pmid := 42985541, year := 2026, kind := .review, polarity := .supports, note := "In contrast, amantadine acts as both an NMDA receptor antagonist and a dopaminergic agent, known to increase dopamine release and block dopamine reuptake, which may offer combined symptomatic and neuroprotective benefits 16 ." }
+  ]
+
+def drug_entacapone_levodopa : Statement where
+  id := "drug_entacapone_levodopa"
+  text := "entacapone raises the amount of levodopa"
+  claim := .effect entacapone .pos (.amount levodopa)
+  evidence := [
+    { pmid := 41724884, year := 2026, kind := .review, polarity := .supports, note := "This is achieved by targeting the enzyme catechol-O-methyltransferase (COMT) with specific inhibitors such as entacapone and opicapone. By slowing levodopa degradation, COMT inhibitors increase levodopa bioavailability and therapeutic effect, making them valuable adjuncts to levodopa/carbidopa in the treatment of PD [36–39]." },
+    { pmid := 42730819, year := 2026, kind := .observational, polarity := .supports, note := "In a pharmacokinetic study, the addition of opicapone or entacapone resulted in a significant increase in levodopa trough levels (Cmin) compared with placebo (Rocha et al. 2014)." },
+    { pmid := 42974025, year := 2026, kind := .review, polarity := .supports, note := "COMT inhibitors, including entacapone, opicapone, and tolcapone, are likewise used mainly as adjuncts to levodopa because inhibition of levodopa methylation prolongs its systemic exposure (24, 26)." },
+    { pmid := 43030098, year := 2026, kind := .review, polarity := .supports, note := "For this reason, COMT inhibitors, including entacapone, opicapone, and tolcapone, are widely used as adjunctive therapy in PD. By reducing peripheral LD methylation, these agents increase plasma LD concentrations, prolong its elimination half-life, decrease 3-OMD formation, and improve motor fluctuations, particularly “wearing-off” phenomena [33]." },
+    { pmid := 43100784, year := 2026, kind := .review, polarity := .supports, note := "Moreover, by inhibiting peripheral COMT-mediated conversion of levodopa to 3-O-methyldopa, entacapone increases the fraction of administered levodopa available for central nervous system uptake, enabling comparable dopaminergic effect at a lower levodopa dose (28, 29)." },
+    { pmid := 43111471, year := 2026, kind := .review, polarity := .supports, note := "A key distinction between opicapone and entacapone is the more pronounced and durable COMT inhibition: opicapone increases the minimum plasma concentration of levodopa 3.3‑fold, compared with a 1.7‑fold increase with entacapone [106]." }
+  ]
+
+def drug_opicapone_levodopa : Statement where
+  id := "drug_opicapone_levodopa"
+  text := "opicapone raises the amount of levodopa"
+  claim := .effect opicapone .pos (.amount levodopa)
+  evidence := [
+    { pmid := 30210436, year := 2018, kind := .review, polarity := .supports, note := "Inhibition of COMT by tolcapone, entacapone (26) or by a newly available opicapone (27) leads to decreased plasma concentration of 3-O-methyldopa, increased uptake of levodopa, and increased concentrations of dopamine in the brain." },
+    { pmid := 32761324, year := 2020, kind := .observational, polarity := .supports, note := "Once daily opicapone provided greater increases in levodopa trough levels, area under the concentration-time curve, and half-life, when compared with entacapone during coadministration with immediate release carbidopa-levodopa in healthy volunteers in a phase II randomized, parallel-group, double-blinded study [112]." },
+    { pmid := 42133843, year := 2026, kind := .observational, polarity := .supports, note := "Adding opicapone to CD/LD-ER enhanced levodopa pharmacokinetics in healthy adults, by increasing levodopa trough levels." },
+    { pmid := 42192857, year := 2026, kind := .observational, polarity := .supports, note := "Clinical trials in patients receiving oral levodopa have shown that opicapone increases levodopa exposure and significantly reduces OFF time, with a safety profile mainly characterized by dopaminergic adverse events, particularly dyskinesia [8]." },
+    { pmid := 42473901, year := 2026, kind := .observational, polarity := .supports, note := "By inhibiting COMT peripherally, opicapone prolongs the elimination half‐life of levodopa, thereby extending its duration of action." },
+    { pmid := 42730819, year := 2026, kind := .review, polarity := .supports, note := "A pharmacokinetic study demonstrated that opicapone, in particular, raises trough levodopa levels (Ferreira et al. 2022)." },
+    { pmid := 42948611, year := 2026, kind := .observational, polarity := .supports, note := "Opicapone is a once-daily, peripherally selective COMT inhibitor that prolongs levodopa bioavailability and optimizes its delivery, thereby reducing end-of-dose deterioration (5)." },
+    { pmid := 43111471, year := 2026, kind := .review, polarity := .supports, note := "Despite a lower total levodopa dose (400 mg vs 500 mg), opicapone increased levodopa bioavailability, with approximately doubled half-life and trough concentrations and a ~30% increase in overall exposure; peak concentrations remained similar, resulting in reduced peak‑to‑trough fluctuations." }
+  ]
+
+def drug_tolcapone_levodopa : Statement where
+  id := "drug_tolcapone_levodopa"
+  text := "tolcapone raises the amount of levodopa"
+  claim := .effect tolcapone .pos (.amount levodopa)
+  evidence := [
+    { pmid := 11978145, year := 2002, kind := .review, polarity := .supports, note := "The COMT inhibitors entacapone and tolcapone dose-dependently inhibit the formation of the major metabolite of levodopa, 3-O-methyldopa, and improve the bioavailability and reduce the clearance of levodopa without significantly affecting its absorption." },
+    { pmid := 30214392, year := 2018, kind := .review, polarity := .supports, note := "Moreover, several substances, such as entacapone and tolcapone that inhibit catechol-o-methyl transferase (COMT) are available as alternative PD medications. These two medications block the conversion of levodopa into methylated levodopa. Therefore, inhibition of COMT activity by these medications can extend the existence of functional levodopa preventing its degradation (Goldenberg, 2008)." },
+    { pmid := 42175483, year := 2026, kind := .observational, polarity := .supports, note := "They demonstrated that tolcapone significantly increased plasma and platelet Levodopa levels while decreasing plasma and platelet 3-OMD levels, both in the short and long term." },
+    { pmid := 42840879, year := 2026, kind := .review, polarity := .supports, note := "Catechol-O-methyltransferase (COMT) inhibitors such as entacapone and tolcapone reduce levodopa metabolism and can prolong its therapeutic effect; tolcapone also has central COMT activity (61, 62)." },
+    { pmid := 42974025, year := 2026, kind := .review, polarity := .supports, note := "COMT inhibitors, including entacapone, opicapone, and tolcapone, are likewise used mainly as adjuncts to levodopa because inhibition of levodopa methylation prolongs its systemic exposure (24, 26)." }
+  ]
+
+def drug_carbidopa_levodopa : Statement where
+  id := "drug_carbidopa_levodopa"
+  text := "carbidopa raises the amount of levodopa"
+  claim := .effect carbidopa .pos (.amount levodopa)
+  evidence := [
+    { pmid := 40808332, year := 2025, kind := .review, polarity := .supports, note := "Without enzyme inhibitors, most levodopa would be converted to dopamine in the gut and plasma, never reaching the brain; hence, carbidopa or benserazide is always co‐administered to ensure adequate central bioavailability [96]." },
+    { pmid := 42175483, year := 2026, kind := .observational, polarity := .supports, note := "To enhance the bioavailability of levodopa and minimize its adverse effects, it is often co-administered with peripheral decarboxylase inhibitors such as carbidopa or benserazide." },
+    { pmid := 42479139, year := 2026, kind := .observational, polarity := .supports, note := "Levodopa is routinely co-administered with an AADC inhibitor such as carbidopa to reduce peripheral conversion and increase the fraction available for transport to the brain." }
   ]
 
 -- drug_istradefylline_circuitDysfunction: no sound quote, no statement.

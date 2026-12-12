@@ -76,7 +76,47 @@ names its class, is not the link.
 
 ## Result of the first run
 
-RESULT_PLACEHOLDER
+38 links searched (15 genes, 23 of the 29 treatments), 24 papers read per link, 2026-12-12.
+Sonnet 5.5 searched and extracted, Haiku 5.5 checked. No person has checked these marks.
+
+| | before | after |
+|---|---|---|
+| genes joined at the 2-paper bar | 0 of 15 | **12 of 15 (80.0 percent)** |
+| treatments joined at the 2-paper bar | 0 of 29 | **18 of 29 (62.1 percent)** |
+| Parkinson's lowest share | 0 (genes, treatments) | **3.2 percent (symptoms, 4 of 124)** |
+
+- 258 quotes proposed (all found word for word in their paper), 157 marked sound, 144 kept in Lean (one per paper per link) on 35 statements.
+  30 of 38 links meet the bar. Cost $11.03 in all: $0.29 a link, $0.07 a sound quote.
+- **Genes joined (12):** SNCA to aggregation; GBA1, LRRK2, VPS35, ATP13A2 to autophagy; PINK1, PRKN,
+  CHCHD2, PLA2G6 to mitochondrial respiration; PARK7 to oxidative stress; DNAJC6, SYNJ1 to the
+  synaptic vesicle cycle. **One paper short (3):** FBXO7 (1 for, 1 against), VPS13C, MAPT.
+- **Treatments joined (18):** 16 on a step. Levodopa, 7 dopamine agonists (apomorphine,
+  bromocriptine, cabergoline, pergolide, piribedil, pramipexole, rotigotine), 3 MAO-B inhibitors and
+  amantadine on dopaminergic transmission; entacapone, opicapone, tolcapone and carbidopa through the
+  amount of levodopa. 2 on a symptom only: pimavanserin (hallucinations), rivastigmine (dementia).
+- **Searched, not joined (5):** ropinirole and biperiden have 1 paper each; istradefylline,
+  trihexyphenidyl and benztropine have none. For istradefylline the checker turned down five quotes
+  that name the drug class or the receptor but never say the drug changes the indirect pathway.
+- **Not searched (6):** atropine, ethopropazine, methixene, orphenadrine, procyclidine (muscarinic
+  antagonists, mostly old drugs with few abstracts) and ioflupane. Ioflupane is a diagnostic imaging
+  agent (ChEMBL: "Diagnostic agent"), not a treatment: it can never be joined, so the treatments
+  share cannot pass 28 of 29 unless it leaves the checklist.
+- **Symptoms are not inflated.** Hallucinations and dementia now have statements (a drug lowers
+  them) but stay uncovered: only a derivation from a cause counts for a symptom.
+- **Steps do not move** (6 of 38). The joined genes sit upstream of steps already in the model;
+  mitochondrial dysfunction, oxidative stress and synaptic dysfunction still do not reach a symptom.
+
+What to know about the quotes:
+
+- 91 of the 144 are from reviews, and 96 are from papers dated 2026: Europe PMC's relevance order
+  favours recent papers, and recent reviews restate the textbook mechanism in one sentence, which
+  is exactly what the checker asks for. The primary papers are mostly not among them.
+- Some sound marks are loose. Cabergoline's first quote is from a heart-valve cell study that names
+  its "strong D2L R agonist activity" in passing; LRRK2's says the mutation "alters autophagic
+  vesicle dynamics", not that it lowers autophagy. The person check (TODO.md, Blocked on Dan) covers this.
+- Two papers' full text gets HTTP 500 from Europe PMC every time; the search now reads their
+  abstract only instead of stopping (`EuropePMC.full_text`). 14 searches side by side made
+  Europe PMC answer 503 for several minutes; 5 side by side ran clean.
 
 ## How to rerun
 

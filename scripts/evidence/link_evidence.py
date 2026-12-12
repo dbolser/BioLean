@@ -195,7 +195,13 @@ class EuropePMC:
         return hits[0] if hits and str(hits[0].get("pmid")) == str(pmid) else None
 
     def full_text(self, pmcid: str) -> str | None:
-        return self._get(f"{EPMC}/{pmcid}/fullTextXML")
+        """The full-text XML, or None when Europe PMC cannot serve it (the abstract is then all we read).
+        A server error is not cached, so a later run asks again."""
+        try:
+            return self._get(f"{EPMC}/{pmcid}/fullTextXML")
+        except (urllib.error.URLError, TimeoutError) as e:  # HTTPError is a URLError
+            print(f"Europe PMC: no full text for {pmcid} ({e}); using the abstract", file=sys.stderr)
+            return None
 
 
 @dataclass
