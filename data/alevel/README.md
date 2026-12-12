@@ -30,7 +30,7 @@ exact wording has not been downloaded).
   entities and `#name` for relations), `text` (what it is meant to say, our own words). `entities.tsv`: `alias`,
   `kind`, `curie`, `label`; a `BLN:` curie is a local term. `scripts/alevel/emit_written.py` writes
   `BioLean/Lib/ALevel/*.lean` from them and `judge.py` adds each claim to its rows. The copy test reads both files.
-- `judge/written-3.1-opus.tsv`: Opus as a second judge on the section 3.1 rows after G1.4 (a record: the selector has since changed some rows' claims). `judge/written-3.2-opus.tsv`: the same for section 3.2 after G1.9a.
+- `judge/written-3.1-opus.tsv`: Opus as a second judge on the section 3.1 rows after G1.4 (a record: the selector has since changed some rows' claims). `judge/written-3.2-opus.tsv`: the same for section 3.2 after G1.9a. `judge/written-3.3-opus.tsv` and `written-3.4-opus.tsv`: the same for sections 3.3 (G1.9b) and 3.4 (G1.9c), on current inputs.
 
 ## Reproduce
 
