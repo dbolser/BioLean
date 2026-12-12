@@ -57,7 +57,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
   C13's subagent route, report rows moved. Run it when no G1.9 section agent is mid-judge.
 - **G1.9i A difference of quantities** (deep, small; from G1.9d and G1.9e). 3.5.3-5 (NPP = GPP - R) moves between
   whole and in part with the selector, because the core states equations only as signs (`determined by` plus signed
-  effects). A `difference` claim form (Q = A - B, with read-back) would settle it and 3.5.3-6 (N = I - (F + R)); weigh
+  effects). A `difference` claim form (Q = A - B, with read-back) would settle it and 3.5.3-7 (N = I - (F + R)); weigh
   it beside C12. Until then expect it to flip on reruns.
 Seeded by S1 from `docs/plan-2026-12-goals.md` section 4, which has the order, what each task
 needs first, and the model tier. "after X" means X must be merged first.
