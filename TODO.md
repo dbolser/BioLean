@@ -253,9 +253,7 @@ Any time:
 
 ## Done (last 7 days)
 
-- 2026-12-12 pull request 31 (C1, GPT-6.2 Sol): use 5,000-statement modules for G2.8. The 20,000-statement
-  build took 61.35 s at 3.61 GiB, versus 57.53 s at 4.80 GiB for one module. `docs/c1-scale-test.md`.
-- 2026-12-12 pull request PR_NUM (G2.9c, Opus 5.5): the 65 unmatched inborn errors. **Share 314 to 344 of 559 (61.5
+- 2026-12-12 pull request 32 (G2.9c, Opus 5.5): the 65 unmatched inborn errors. **Share 314 to 344 of 559 (61.5
   percent).** 49 of the 65 now have a disease: 22 through Orphanet (rule 4: gene links, OMIM mappings, inheritance,
   immunology classification; no IUIS codes in Orphadata; MONDO not needed), 27 by Haiku picking from the gene's
   OMIM and Orphanet records. **Rule 5 sample:** Haiku agreed with Opus 5.5's blind reference on 18 of 20 ($0.02;
