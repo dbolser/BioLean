@@ -14,18 +14,6 @@ def kimball_18_1_s92_1 : Statement where
   text := "Birds prey on the peppered moth by plucking it from its resting place by day. [weakening; not expressed: other]"
   claim := .rel ⟨.ro, 2434, false⟩ e_NCBITaxon_8782 e_NCBITaxon_82595
   evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 18.1: The moth is preyed upon by birds that pluck it from its resting place by day." }]
-/-- Human PAX6 restores normal eye development in mutant Sey mice -/
-def kimball_18_3_s15_2 : Statement where
-  id := "kimball-18.3-s15-2"
-  text := "Human PAX6 restores normal eye development in mutant Sey mice"
-  claim := .effect (e_PR_P26367.inCtx { taxon := e_NCBITaxon_10090 }) .pos (.process e_GO_0001654)
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 18.3: Some examples: The mouse gene Pax6 (also known as small eyes [Sey] for the mutant phenotype) can substitute for the mutant eyeless gene in Drosophila while the human PAX6 gene can restore norm" }]
-/-- HoxB6 introduced into Drosophila produces legs in place of antennae, as mutant Antp genes do [weakening; not expressed: other] -/
-def kimball_18_3_s15_4 : Statement where
-  id := "kimball-18.3-s15-4"
-  text := "HoxB6 introduced into Drosophila produces legs in place of antennae, as mutant Antp genes do [weakening; not expressed: other]"
-  claim := .effect (e_PR_P09023.inCtx { taxon := e_NCBITaxon_7215, anatomy := e_UBERON_0000972 }) .pos (.site e_UBERON_0000978)
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 18.3: Some examples: The mouse gene Pax6 (also known as small eyes [Sey] for the mutant phenotype) can substitute for the mutant eyeless gene in Drosophila while the human PAX6 gene can restore norm" }]
 /-- Prx1 is essential for forelimb growth in mammals [weakening; not expressed: necessity] -/
 def kimball_18_3_s29_2 : Statement where
   id := "kimball-18.3-s29-2"

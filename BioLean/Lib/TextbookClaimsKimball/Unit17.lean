@@ -68,12 +68,6 @@ def kimball_17_3B_s108_5 : Statement where
   text := "The mycoplasma reduces house finch fecundity."
   claim := .effect (e_NCBITaxon_2093.inCtx { taxon := e_NCBITaxon_30427 }) .neg (.phenotype e_PATO_0000273)
   evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 17.3B: The house finch, Carpodacus mexicanus, — native to western North America — is a recent immigrant to the eastern United States where it is parasitized by a mycoplasma that reduces the lifespan" }]
-/-- Reduced levels of regulatory T cells predispose germfree animals to asthma and intestinal inflammation. [weakening; not expressed: compound_sentence] -/
-def kimball_17_4A_s41_5 : Statement where
-  id := "kimball-17.4A-s41-5"
-  text := "Reduced levels of regulatory T cells predispose germfree animals to asthma and intestinal inflammation. [weakening; not expressed: compound_sentence]"
-  claim := .effect e_CL_0000815 .neg (.disease e_MONDO_0004979)
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 17.4A: Animals (e.g., mice) raised under germfree conditions are abnormal in several ways, e.g., they have elevated levels of a subset of NKT cells; reduced levels of regulatory T cells (Treg) - bot" }]
 /-- Tetanus toxin interferes with synaptic transmission. -/
 def kimball_17_4A_s48_4 : Statement where
   id := "kimball-17.4A-s48-4"

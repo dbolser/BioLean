@@ -26,30 +26,6 @@ def kimball_11_3_s39_2 : Statement where
   text := "IL-2 stimulates T cells to proliferate."
   claim := .effect e_PR_000001379 .pos (.process (e_GO_0042098.inCtx { cellType := e_CL_0000084 }))
   evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 11.3: The T cells were: placed in tissue culture; stimulated to proliferate (by treating them with the lymphokine, Interleukin 2 (IL-2); infected with the retroviral vector; returned, in a series of" }]
-/-- In mice, rapamycin injection increased erythropoietin production. -/
-def kimball_11_4_s18_3 : Statement where
-  id := "kimball-11.4-s18-3"
-  text := "In mice, rapamycin injection increased erythropoietin production."
-  claim := .effect (e_CHEBI_9168.inCtx { taxon := e_NCBITaxon_10090 }) .pos (.amount e_PR_000007141)
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 11.4: Injections of the two vectors had — by themselves — no effect on the production of EPO nor on the number of red blood cells (hematocrit), but every time these animals were given an injection o" }]
-/-- In mice, the amount of erythropoietin produced is directly related to the amount of rapamycin given. [weakening; not expressed: quantity] -/
-def kimball_11_4_s19_1 : Statement where
-  id := "kimball-11.4-s19-1"
-  text := "In mice, the amount of erythropoietin produced is directly related to the amount of rapamycin given. [weakening; not expressed: quantity]"
-  claim := .effect (e_CHEBI_9168.inCtx { taxon := e_NCBITaxon_10090 }) .pos (.amount e_PR_000007141)
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 11.4: The amount of EPO produced was directly related to the amount of rapamycin given." }]
-/-- In mice, a single rapamycin injection sharply raised blood erythropoietin levels even 5 months later. [weakening; not expressed: quantity] -/
-def kimball_11_4_s20_1 : Statement where
-  id := "kimball-11.4-s20-1"
-  text := "In mice, a single rapamycin injection sharply raised blood erythropoietin levels even 5 months later. [weakening; not expressed: quantity]"
-  claim := .effect (e_CHEBI_9168.inCtx { taxon := e_NCBITaxon_10090 }) .pos (.amount (e_PR_000007141.inCtx { anatomy := e_UBERON_0000178 }))
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 11.4: Even after 5 months, a single injection of rapamycin produced a sharp rise in the level of EPO in the blood." }]
-/-- Glucose caused the treated animals to synthesize synthetic insulin. -/
-def kimball_11_4_s25_1 : Statement where
-  id := "kimball-11.4-s25-1"
-  text := "Glucose caused the treated animals to synthesize synthetic insulin."
-  claim := .effect e_CHEBI_17234 .pos (.amount e_CHEBI_749524)
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 11.4: When given glucose, they proceeded to synthesize the synthetic insulin which then brought their blood glucose back down to normal levels." }]
 /-- Synthetic insulin brought blood glucose back down to normal levels. -/
 def kimball_11_4_s25_2 : Statement where
   id := "kimball-11.4-s25-2"
@@ -127,12 +103,6 @@ def kimball_11_11_s12_1 : Statement where
   id := "kimball-11.11-s12-1"
   text := "Injection of HCV-infected humans with miravirsen, an ODN complementary to miRNA-122, suppresses the virus. [weakening; not expressed: other]"
   claim := .effect (e_CHEBI_753338.inCtx { taxon := e_NCBITaxon_9606 }) .neg (.disease e_MONDO_0005231)
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 11.11: Injections of HCV-infected humans with an ODN (\"miravirsen\") complementary to miRNA-122 suppresses the virus.; HIV-1, the most frequent cause of AIDS in the United States; Ebola virus, the ca" }]
-/-- Inhalation of an antisense oligonucleotide targeting GATA3 mRNA provides relief to patients with allergic asthma. [weakening; not expressed: other] -/
-def kimball_11_11_s12_9 : Statement where
-  id := "kimball-11.11-s12-9"
-  text := "Inhalation of an antisense oligonucleotide targeting GATA3 mRNA provides relief to patients with allergic asthma. [weakening; not expressed: other]"
-  claim := .effect (e_CHEBI_76720.inCtx { taxon := e_NCBITaxon_9606 }) .neg (.disease e_MONDO_0004784)
   evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 11.11: Injections of HCV-infected humans with an ODN (\"miravirsen\") complementary to miRNA-122 suppresses the virus.; HIV-1, the most frequent cause of AIDS in the United States; Ebola virus, the ca" }]
 /-- Antisense oligonucleotide binding to mRNA decreases gene expression. -/
 def kimball_11_12_s12_3 : Statement where
