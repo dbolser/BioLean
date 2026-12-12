@@ -4,11 +4,12 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
 
 ## 2026-12-12 (G2.17b: functions from the CL definitions' own text)
 
-- **Cells share: 77 to 83 of 576 (14.4 percent); 75 without mouse evidence (was 69).** 6 of the 177 cells with a
+- **Cells share: 77 to 83 of 576 (14.4 percent); 72 without mouse evidence (was 69).** 6 of the 177 cells with a
   definition paper and a marker but no function gain one, each `cell capable_of process` with one cited paper whose
-  abstract says it: long-lived plasma cell (immunoglobulin production), natural helper lymphocyte (cytokine production),
-  lymphoid tissue inducer cell (cell-cell signaling), TREM2-positive macrophage (phagocytosis; the evidence is from
-  mouse models), granzyme K CD8 T cell (cytokine production), uterine NK cell 3 (chemokine production).
+  abstract says it. In human cells: lymphoid tissue inducer cell (cell-cell signaling), granzyme K CD8 T cell (cytokine
+  production), uterine NK cell 3 (chemokine production). In mouse cells, so stated in a mouse context as G2.17's MGI
+  functions are: long-lived plasma cell (immunoglobulin production), natural helper lymphocyte (cytokine production),
+  TREM2-positive macrophage (phagocytosis).
 - **The premise was mostly wrong: few of these definitions say what the cell does.** 160 of 177 state only markers,
   stage, place or origin; 17 state a function. Of the 17, 6 have a cited abstract that says it of that very cell; 5
   have none that does; 6 had a quote Haiku passed and Opus rejected (about a broader population, a nearby process, or a
@@ -18,7 +19,8 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
   checks; at cell level my reading and the final pipeline agree on 38 of 40, and the 2 that differ are my misses, which
   the Opus recheck caught (`data/immunology/cell_def_functions_reference.tsv`). The full run showed Haiku is too
   lenient as the only checker: it passed 3 of 7 new quotes that were about a broader population or a nearby process.
-  So, as in G3.6: Haiku extracts and checks, Opus rechecks every quote Haiku passes.
+  So, as in G3.6: Haiku extracts and checks, Opus rechecks every quote Haiku passes and names the species the
+  evidence is in.
 - **The `claude -p` login on this machine has expired** ("this login reached its time limit"), so the script could not
   call models itself. It now writes its uncached calls to a file (`run --pending`), workflow subagents (Haiku, and Opus
   for rechecks) answered them, and `fill` cached the answers; a rerun reads them, so the pinned TSV is reproducible from
@@ -122,7 +124,6 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
   bonded to the antibody; each daughter cell has a chromosome made in replication). Osmosis was GO:0006833 "water
   transport", which includes transpiration; it is now a local term, a kind of water transport. 149 claims; G1 stays
   61 of 301, all four rows keep their verdicts.
-||||||| parent of 28b698c (G2.17b: definition-text functions in Lean (cells share 77 to 83 of 576))
 
 ## 2026-12-12 (C11: Attack2 out of the default build)
 

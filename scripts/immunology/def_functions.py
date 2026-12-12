@@ -15,10 +15,11 @@ For each such cell:
               the abstract word for word (`link_evidence.find_quote`).
   4. recheck  A stronger model (`--recheck`, Opus) rechecks every found quote, strictly: this very cell type, this
               process. G3.6's design: a cheap first checker, a strong second one on what it marks sound. The full run
-              showed why: Haiku passed 3 quotes about a broader population or a nearby process.
+              showed why: Haiku passed 3 quotes about a broader population or a nearby process. It also names the
+              species the evidence is in (human, mouse or other).
 
-A cell is `accepted` when a GO process is grounded and at least one cited abstract supports it with a found quote that
-the rechecker passes.
+A cell is `accepted` when the phrase is in its definition, a GO process is grounded, and at least one cited abstract
+supports it with a found quote that the rechecker passes, in human or mouse cells (`taxon`).
 import_cl.py turns accepted rows into `cell capable_of process` with that paper as evidence. The answers are pinned
 in data/immunology/cell_def_functions.tsv (one row per cell and process; the paper, quote and costs); import_cl.py reads
 only that file, so its `--check` stays offline.
@@ -38,15 +39,17 @@ sys.path.insert(0, str(pathlib.Path(__file__).parent))
 sys.path.insert(0, str(ROOT / 'scripts' / 'evidence'))
 import build_lists as bl  # noqa: E402
 import import_cl as ic  # noqa: E402
-from link_evidence import find_quote, plain  # noqa: E402
+from link_evidence import find_quote, norm, plain  # noqa: E402
 
 OUT = ROOT / 'data' / 'immunology' / 'cell_def_functions.tsv'
 REF = ROOT / 'data' / 'immunology' / 'cell_def_functions_reference.tsv'
 CACHE = bl.CACHE / 'def_functions'
 PROMPT_VERSION = 'g2.17b-v1'
-FIELDS = ['id', 'label', 'verdict', 'phrase', 'go_id', 'go_label', 'grounded_by', 'pmid', 'quote', 'reason',
+FIELDS = ['id', 'label', 'verdict', 'phrase', 'go_id', 'go_label', 'grounded_by', 'pmid', 'taxon', 'quote', 'reason',
           'model', 'cost_usd']
-VERDICTS = ('accepted', 'no_function', 'not_grounded', 'not_supported', 'no_abstract', 'rejected_on_recheck')
+VERDICTS = ('accepted', 'no_function', 'phrase_not_in_definition', 'not_grounded', 'not_supported', 'no_abstract',
+            'rejected_on_recheck')
+TAXA = ('human', 'mouse')  # the species a statement can be made in (import_cl.py states mouse ones in a mouse context)
 
 EXTRACT = '''You read the text definition of one cell type from the Cell Ontology. Say whether the definition itself
 states a biological process that cells of this type carry out: an activity of the cell such as secreting a substance,
@@ -80,10 +83,12 @@ Say sound true only if the quote, read in its abstract, reports that this very c
 population (dendritic cells in general for a mature conventional dendritic cell; uterine NK cells in general for one
 numbered subset), not a related subset, not a precursor or descendant, and not a process merely near the claimed one
 (reaching a tissue is not migration unless the abstract says the cells move there; capturing antigen is not presenting
-it). A hedged statement ("may", "suggests") about the cell is sound only if the abstract reports evidence for it. Give a
-one-line reason.'''
-RECHECK_SCHEMA = {'type': 'object', 'additionalProperties': False, 'required': ['sound', 'reason'],
-                  'properties': {'sound': {'type': 'boolean'}, 'reason': {'type': 'string'}}}
+it). A hedged statement ("may", "suggests") about the cell is sound only if the abstract reports evidence for it. Give
+the species of the cells the abstract reports this evidence in: human, mouse, or other (another species, several, or
+not clear). Give a one-line reason.'''
+RECHECK_SCHEMA = {'type': 'object', 'additionalProperties': False, 'required': ['sound', 'species', 'reason'],
+                  'properties': {'sound': {'type': 'boolean'}, 'species': {'enum': ['human', 'mouse', 'other']},
+                                 'reason': {'type': 'string'}}}
 CHECK_SCHEMA = {'type': 'object', 'additionalProperties': False, 'required': ['supports', 'quote', 'reason'],
                 'properties': {'supports': {'type': 'boolean'}, 'quote': {'type': 'string'},
                                'reason': {'type': 'string'}}}
@@ -152,8 +157,8 @@ def call(model, system, prompt, schema):
     uncached call is recorded (cache key, system, prompt, schema) and raises Pending; `fill` caches answers to them."""
     def go():
         if PENDING is not None:
-            PENDING.append({'key': cache_path('model', [model, system, prompt]).stem, 'system': system, 'prompt': prompt,
-                            'schema': schema})
+            PENDING.append({'key': cache_path('model', [model, system, prompt]).stem, 'model': model, 'system': system,
+                            'prompt': prompt, 'schema': schema})
             raise Pending
         cmd = ['claude', '-p', prompt, '--model', model, '--system-prompt', system, '--tools', '', '--setting-sources',
                '', '--no-session-persistence', '--output-format', 'json', '--json-schema', json.dumps(schema)]
@@ -184,7 +189,7 @@ def candidates(text, bp, k=15):
 def one(cell, model, bp, names, recheck):
     """The row for one cell (see the module docstring)."""
     row = {'id': cell['id'], 'label': cell['label'], 'phrase': '', 'go_id': '', 'go_label': '', 'grounded_by': '',
-           'pmid': '', 'quote': '', 'reason': '', 'model': '', 'cost_usd': 0.0}
+           'pmid': '', 'taxon': '', 'quote': '', 'reason': '', 'model': '', 'cost_usd': 0.0}
     used = set()
 
     def ask(system, prompt, schema, by=model):
@@ -199,6 +204,8 @@ def one(cell, model, bp, names, recheck):
     ex = ask(EXTRACT, f'Cell type: {cell["label"]} ({cell["id"]})\nDefinition: {cell["def"]}', EXTRACT_SCHEMA)
     if not ex['has_function'] or not ex['go_name'].strip(): return done('no_function')
     row['phrase'] = ' '.join(ex['phrase'].split())
+    if not row['phrase'] or norm(row['phrase']).lower() not in norm(cell['def']).lower():
+        return done('phrase_not_in_definition')
     hit = names.get(ex['go_name'].strip().lower(), set())
     if len(hit) == 1:
         row['go_id'], row['grounded_by'] = next(iter(hit)), 'name'
@@ -236,9 +243,10 @@ def one(cell, model, bp, names, recheck):
         r = f'{p}: {" ".join(ck["reason"].split())}'
         if p in rechecks:
             r += f' Recheck: {" ".join(rechecks[p]["reason"].split())}'
-            if rechecks[p]['sound']:
-                row.update(pmid=p, quote=' '.join(ck['quote'].split()), reason=r)
+            if rechecks[p]['sound'] and rechecks[p]['species'] in TAXA:
+                row.update(pmid=p, taxon=rechecks[p]['species'], quote=' '.join(ck['quote'].split()), reason=r)
                 return done('accepted')
+            if rechecks[p]['sound']: r += f' (evidence in {rechecks[p]["species"]} species)'
         elif ck['supports']: r += ' (quote not found)'
         reasons.append(r)
     row['reason'] = ' | '.join(reasons)
@@ -285,22 +293,33 @@ def run(a):
           f'; cost {sum(float(have[c["id"]]["cost_usd"]) for c in cells):.4f} USD')
 
 
+def invalid(ans, schema):
+    """Why `ans` does not fit `schema` (the flat object schemas above), or ''."""
+    if not isinstance(ans, dict): return 'not an object'
+    if missing := set(schema['required']) - ans.keys(): return f'lacks {sorted(missing)}'
+    for k, v in ans.items():
+        t = schema['properties'].get(k)
+        if t is None: return f'unknown field {k}'
+        if 'enum' in t and v not in t['enum']: return f'{k}={v!r} not in {t["enum"]}'
+        if 'type' in t and not isinstance(v, {'boolean': bool, 'string': str}[t['type']]): return f'{k}={v!r} not a {t["type"]}'
+    return ''
+
+
 def fill(a):
-    """Cache answers to pending calls, made outside this script (a Haiku agent per batch, when `claude -p` cannot log in):
-    a JSON list of {key, answer}, with `--model-used` naming the model."""
+    """Cache answers to pending calls made outside this script (subagents, when `claude -p` cannot log in): a JSON list of
+    {key, answer}. Only calls that asked for `--model` may be filled, and each answer must fit its call's schema."""
     pend = {p['key']: p for p in json.loads(a.pending.read_text())}
     n = 0
     for x in json.loads(a.answers.read_text()):
         if x['key'] not in pend: sys.exit(f'{x["key"]}: not a pending call')
-        ans = x['answer']
-        missing = set(pend[x['key']]['schema']['required']) - ans.keys()
-        if missing: sys.exit(f'{x["key"]}: answer lacks {missing}')
+        call_ = pend[x['key']]
+        if call_['model'] != a.model: sys.exit(f'{x["key"]}: asked for {call_["model"]}, not {a.model}')
+        if why := invalid(x['answer'], call_['schema']): sys.exit(f'{x["key"]}: answer {why}')
         p = CACHE / 'model' / f'{x["key"]}.json'
         p.parent.mkdir(parents=True, exist_ok=True)
-        p.write_text(json.dumps({'answer': {k: ans[k] for k in pend[x['key']]['schema']['properties']},
-                                 'model': a.model_used, 'cost': 0.0}))
+        p.write_text(json.dumps({'answer': x['answer'], 'model': a.model_used or f'{a.model} (agent)', 'cost': 0.0}))
         n += 1
-    print(f'cached {n} of {len(pend)} pending answers')
+    print(f'cached {n} of {sum(c["model"] == a.model for c in pend.values())} pending {a.model} answers')
 
 
 def agree(a):
@@ -331,7 +350,8 @@ def main():
     f = sub.add_parser('fill')
     f.add_argument('pending', type=pathlib.Path)
     f.add_argument('answers', type=pathlib.Path)
-    f.add_argument('--model-used', default='claude-haiku-5-5 (agent)')
+    f.add_argument('--model', required=True, help='the model the filled calls asked for (haiku, opus)')
+    f.add_argument('--model-used', help='the model that answered, as recorded (default: --model plus "(agent)")')
     sub.add_parser('agree')
     a = ap.parse_args()
     CACHE.mkdir(parents=True, exist_ok=True)

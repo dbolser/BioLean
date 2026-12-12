@@ -266,14 +266,16 @@ def lean_str(s): return '"' + s.replace('\\', '\\\\').replace('"', '\\"') + '"'
 
 
 def def_functions(cells):
-    """{cell: [(GO process, PMID, phrase, quote)]} from the accepted rows of DEF_FNS (task G2.17b)."""
+    """{cell: [(GO process, PMID, phrase, quote, taxon)]} from the accepted rows of DEF_FNS (task G2.17b); taxon is the
+    species the abstract reports the evidence in, human or mouse."""
     if not DEF_FNS.exists(): return {}
     out = collections.defaultdict(list)
     with open(DEF_FNS, newline='', encoding='utf-8') as f:
         for r in csv.DictReader((l for l in f if not l.startswith('#')), delimiter='\t'):
             if r['verdict'] != 'accepted': continue
             if r['id'] not in cells: sys.exit(f'{DEF_FNS.name}: {r["id"]} is not a G2 cell')
-            out[r['id']].append((r['go_id'], int(r['pmid']), r['phrase'], r['quote']))
+            if r['taxon'] not in ('human', 'mouse'): sys.exit(f'{DEF_FNS.name}: {r["id"]} has taxon {r["taxon"]!r}')
+            out[r['id']].append((r['go_id'], int(r['pmid']), r['phrase'], r['quote'], r['taxon']))
     return dict(out)
 
 
@@ -484,30 +486,36 @@ def write_deftext(out, terms, cells, deffn, years):
 
 A cheap model read the CL text definition of each cell with a definition paper and a marker but no function, named the
 GO biological process the definition says the cell performs, and checked it against the abstract of each paper the
-definition cites; the quote it gave is in that abstract word for word (`scripts/immunology/def_functions.py`; a sample of
-40 agreed with a reading by Opus on all 40, `data/immunology/cell_def_functions_reference.tsv`). Each accepted row gives
-`cell capable_of process`, with the one paper whose abstract supports it. {sum(len(d) for d in deffn.values())}
+definition cites; the quote it gave is in that abstract word for word, and Opus rechecked it and named the species of the
+evidence (`scripts/immunology/def_functions.py`; on a sample of 40 the pipeline agreed with a reading by Opus 5.5 on 38,
+`data/immunology/cell_def_functions_reference.tsv`). Each accepted row gives `cell capable_of process`, with the one
+paper whose abstract supports it; when that evidence is in mouse cells the subject is the cell in a mouse context and
+the evidence item sets `taxon := mouse`, as for MGI's functions above. {sum(len(d) for d in deffn.values())}
 statements on {len(deffn)} cells. -/
 
 def defRelease : String := "Cell Ontology {RELEASE}"
 
 /-- A paper whose abstract says the cell does what its CL definition says. {DEF_ECO}: {e.eco_label}. -/
-def defText (pmid year : Nat) (phrase quote : String) : Evidence :=
-  {{ pmid, year, kind := .{e.kind}, eco := some "{DEF_ECO}",
+def defText (pmid year : Nat) (phrase quote : String) (taxon : Option (Entity .taxon) := none) : Evidence :=
+  {{ pmid, year, kind := .{e.kind}, eco := some "{DEF_ECO}", taxon,
     note := s!"CL definition says \\"{{phrase}}\\"; the abstract says \\"{{quote}}\\" (model-checked, G2.17b); {{defRelease}}" }}
 
 def defStmt (c : Claim) (ev : List Evidence) : Statement :=
   {{ id := s!"CLdef-CL:{{c}}", text := toString c, claim := c, evidence := ev }}
 
 def defCapableOfP (a : Entity .cellType) (b : Entity .process) := defStmt (.rel Rel.capableOf a b)
+def defMouseCapableOfP (a : Entity .cellType) (b : Entity .process) := defStmt (.rel Rel.capableOf (inMouse a) b)
 
 ''')
     for cid in cells:
         if cid not in deffn: continue
         c = lean_name(cid)
-        items = [f'defCapableOfP {c} {lean_name(g)}\n    [defText {p} {years[p]} {lean_str(ph)} {lean_str(q)}]'
-                 for g, p, ph, q in sorted(deffn[cid])]
+        items = [f'{"defMouseCapableOfP" if t == "mouse" else "defCapableOfP"} {c} {lean_name(g)}\n    [defText {p} {years[p]} '
+                 f'{lean_str(ph)} {lean_str(q)}{" (some Taxa.mouse)" if t == "mouse" else ""}]'
+                 for g, p, ph, q, t in sorted(deffn[cid])]
         out.write(f'/-- {terms[cid]["name"]} -/\ndef deftext_{c} : List Statement := [\n  ' + ',\n  '.join(items) + ']\n\n')
+    out.write('#guard (' + ' ++ '.join(f'deftext_{lean_name(c)}' for c in cells if c in deffn) +
+              ').all Statement.taxonConsistent\n\n')
 
 
 def cam_item(eco, ref, model, years):
@@ -673,13 +681,14 @@ def main():
     counts = {g: len(has[g]) for g in GROUPS}
     counts['go'], counts['mouse'], counts['deftext'] = len(gofn), len(mousefn), len(deffn)
     all3 = has['lineage'] & has['markers'] & has['functions']
-    no_mouse = has['lineage'] & has['markers'] & (cl_fn | gofn.keys() | camfn.keys() | deffn.keys())
+    def_human = {c for c, d in deffn.items() if any(t == 'human' for *_, t in d)}
+    no_mouse = has['lineage'] & has['markers'] & (cl_fn | gofn.keys() | camfn.keys() | def_human)
     counts['all'] = len(all3)
     # as `hasPaper` and `Cell.withPaper` in Lean: every statement of a cell carries its definition's papers
     counts['paper'] = sum(1 for c in has['lineage'] if papers[c])
     counts['all_paper'] = sum(1 for c in all3 if papers[c])
     # a cell's CL and GO-CAM functions carry a paper only through its definition (GO-CAM items may cite only a GO_REF)
-    paper_fn = {c for c in cl_fn | camfn.keys() if papers[c]} | gofn.keys() | deffn.keys() | {
+    paper_fn = {c for c in cl_fn | camfn.keys() if papers[c]} | gofn.keys() | def_human | {
         c for c, d in camfn.items() if any(import_gocam.pmid(r) in import_gocam.KNOWN for ev in d.values() for _, r, _ in ev)}
     counts['all_paper_no_mouse'] = sum(1 for c in no_mouse & paper_fn if papers[c])
     def_pm = {p for ps in papers.values() for p in ps}
@@ -738,8 +747,8 @@ def main():
           + ', '.join(terms[c]['name'] for c in gain) + ')')
     gain = sorted(before & deffn.keys())
     print(f'Functions from the definition text, checked against a cited abstract (G2.17b): '
-          f'{sum(len(d) for d in deffn.values())} statements on {len(deffn)} cells; of the {len(before)}, {len(gain)} gain one ('
-          + ', '.join(terms[c]['name'] for c in gain) + ')')
+          f'{sum(len(d) for d in deffn.values())} statements on {len(deffn)} cells ({len(deffn.keys() - def_human)} on mouse '
+          f'evidence only); of the {len(before)}, {len(gain)} gain one (' + ', '.join(terms[c]['name'] for c in gain) + ')')
     no_def = [c for c in all3 if not papers[c]]
     print(f'With all three but no definition paper: {len(no_def)} (' + ', '.join(terms[c]['name'] for c in no_def) + ')')
     print(f'G2 cells share (lineage, markers and functions, each with a paper id): {counts["all_paper"]} of {n}, '

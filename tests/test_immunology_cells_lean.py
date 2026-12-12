@@ -132,8 +132,11 @@ def test_definition_text_functions():
     for r in acc:
         c = r['id'].replace(':', '_')
         body = re.search(rf'^def deftext_{c} : List Statement := \[\n(.*?)\]\n\n', go, re.M | re.S)[1]
-        assert f'defCapableOfP {c} {r["go_id"].replace(":", "_")}\n    [defText {r["pmid"]} ' in body, c
+        helper = 'defMouseCapableOfP' if r['taxon'] == 'mouse' else 'defCapableOfP'
+        assert f'{helper} {c} {r["go_id"].replace(":", "_")}\n    [defText {r["pmid"]} ' in body, c
         assert r['quote'].replace('"', '\\"') in body, c
+        assert body.rstrip().endswith('(some Taxa.mouse)]') == (r['taxon'] == 'mouse'), c
+    assert re.search(r'^#guard \((deftext_CL_\d{7}( \+\+ )?)+\)\.all Statement\.taxonConsistent$', go, re.M)
 
 
 def test_generated_files_are_current():

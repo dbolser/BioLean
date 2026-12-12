@@ -104,15 +104,17 @@ percent); without the mouse functions 69** (`with_all_paper_no_mouse`). Column `
 Functions from the definitions' own text (task G2.17b). For the 177 cells still without a function, `def_functions.py`
 has Haiku read each CL text definition and name the GO biological process it says the cell performs (160 name none),
 ground it in GO (exact name or exact synonym, else a pick from 15 candidates), and check it against the abstract of
-each cited paper (Europe PMC) with a quote found there word for word; Opus rechecks every quote Haiku passes. Answers
+each cited paper (Europe PMC) with a quote found there word for word; Opus rechecks every quote Haiku passes and names
+the species the evidence is in. Answers
 are pinned in `cell_def_functions.tsv` (one row per cell: verdict, phrase, GO term, paper, quote, both checkers'
 reasons); `import_cl.py` reads only that file. 6 cells are accepted, each `cell capable_of process` with that one paper
-(ECO:0000304, the quote in the note). The 40-cell rule 5 sample is in `cell_def_functions_reference.tsv`.
-**Cells share: 83 of 576 (14.4 percent); without the mouse functions 75.** Column `def_text_functions` of
+(ECO:0000304, the quote in the note); 3 of them rest on mouse evidence and are stated in a mouse context, as the MGI
+functions are. The 40-cell rule 5 sample is in `cell_def_functions_reference.tsv`.
+**Cells share: 83 of 576 (14.4 percent); without the mouse functions 72.** Column `def_text_functions` of
 `cells_stated.tsv` counts them.
 
     uv run python scripts/immunology/def_functions.py run [--sample 20 --seed 1] [--pending calls.json]
-    uv run python scripts/immunology/def_functions.py fill calls.json answers.json [--model-used ...]
+    uv run python scripts/immunology/def_functions.py fill calls.json answers.json --model haiku [--model-used ...]
     uv run python scripts/immunology/def_functions.py agree
 
 ## GO annotations stated in Lean (task G2.3)

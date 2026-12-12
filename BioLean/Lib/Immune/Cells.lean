@@ -28,7 +28,7 @@ Stated, by CL axioms and GO annotations: 576 of 576 cells with their lineage; 34
 marker, 190 with a function, 108 with all three. The plan's G2 cells layer counts a cell when all
 three are stated, each with a paper id or checked quote (`docs/plan-2026-12-goals.md` 2.3).
 375 of 576 cells have a definition citing a paper; with all three and a paper, the G2 cells share:
-83 of 576 (`with_all_paper`); without the mouse functions, 75. -/
+83 of 576 (`with_all_paper`); without the mouse functions, 72. -/
 
 namespace BioLean.Immune.CL
 open BioLean
@@ -5148,7 +5148,7 @@ theorem with_all : (cells.filter fun c => !c.lineage.isEmpty && !c.markers.isEmp
     108 := by decide +kernel
 theorem with_paper : (cells.filter (hasPaper ·.lineage)).length = 375 := by decide +kernel
 theorem with_all_paper : (cells.filter Cell.withPaper).length = 83 := by decide +kernel
-theorem with_all_paper_no_mouse : (cells.filter Cell.withPaperNoMouse).length = 75 :=
+theorem with_all_paper_no_mouse : (cells.filter Cell.withPaperNoMouse).length = 72 :=
   by decide +kernel
 
 end BioLean.Immune.CL

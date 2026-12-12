@@ -5659,32 +5659,35 @@ def mgi_CL_2000074 : List Statement := [
 
 A cheap model read the CL text definition of each cell with a definition paper and a marker but no function, named the
 GO biological process the definition says the cell performs, and checked it against the abstract of each paper the
-definition cites; the quote it gave is in that abstract word for word (`scripts/immunology/def_functions.py`; a sample of
-40 agreed with a reading by Opus on all 40, `data/immunology/cell_def_functions_reference.tsv`). Each accepted row gives
-`cell capable_of process`, with the one paper whose abstract supports it. 6
+definition cites; the quote it gave is in that abstract word for word, and Opus rechecked it and named the species of the
+evidence (`scripts/immunology/def_functions.py`; on a sample of 40 the pipeline agreed with a reading by Opus 5.5 on 38,
+`data/immunology/cell_def_functions_reference.tsv`). Each accepted row gives `cell capable_of process`, with the one
+paper whose abstract supports it; when that evidence is in mouse cells the subject is the cell in a mouse context and
+the evidence item sets `taxon := mouse`, as for MGI's functions above. 6
 statements on 6 cells. -/
 
 def defRelease : String := "Cell Ontology releases/2026-11-13"
 
 /-- A paper whose abstract says the cell does what its CL definition says. ECO:0000304: author statement supported by traceable reference used in manual assertion. -/
-def defText (pmid year : Nat) (phrase quote : String) : Evidence :=
-  { pmid, year, kind := .review, eco := some "ECO:0000304",
+def defText (pmid year : Nat) (phrase quote : String) (taxon : Option (Entity .taxon) := none) : Evidence :=
+  { pmid, year, kind := .review, eco := some "ECO:0000304", taxon,
     note := s!"CL definition says \"{phrase}\"; the abstract says \"{quote}\" (model-checked, G2.17b); {defRelease}" }
 
 def defStmt (c : Claim) (ev : List Evidence) : Statement :=
   { id := s!"CLdef-CL:{c}", text := toString c, claim := c, evidence := ev }
 
 def defCapableOfP (a : Entity .cellType) (b : Entity .process) := defStmt (.rel Rel.capableOf a b)
+def defMouseCapableOfP (a : Entity .cellType) (b : Entity .process) := defStmt (.rel Rel.capableOf (inMouse a) b)
 
 /-- long lived plasma cell -/
 def deftext_CL_0000974 : List Statement := [
-  defCapableOfP CL_0000974 GO_0002377
-    [defText 16014527 2005 "secretes immunoglobulin" "long-lived plasma cells survive and continue to produce (auto)antibodies"]]
+  defMouseCapableOfP CL_0000974 GO_0002377
+    [defText 16014527 2005 "secretes immunoglobulin" "long-lived plasma cells survive and continue to produce (auto)antibodies" (some Taxa.mouse)]]
 
 /-- natural helper lymphocyte -/
 def deftext_CL_0002679 : List Statement := [
-  defCapableOfP CL_0002679 GO_0001816
-    [defText 20023630 2010 "produce large amounts of TH2 cytokines" "These cells proliferate in response to IL2 and produce large amounts of T(H)2 cytokines such as IL5, IL6 and IL13."]]
+  defMouseCapableOfP CL_0002679 GO_0001816
+    [defText 20023630 2010 "produce large amounts of TH2 cytokines" "These cells proliferate in response to IL2 and produce large amounts of T(H)2 cytokines such as IL5, IL6 and IL13." (some Taxa.mouse)]]
 
 /-- lymphoid tissue–inducer cell -/
 def deftext_CL_0011018 : List Statement := [
@@ -5693,8 +5696,8 @@ def deftext_CL_0011018 : List Statement := [
 
 /-- TREM2-positive macrophage -/
 def deftext_CL_4047053 : List Statement := [
-  defCapableOfP CL_4047053 GO_0006909
-    [defText 39369473 2024 "involved in phagocytosis" "by phagocytosing cellular debris and lipid structures"]]
+  defMouseCapableOfP CL_4047053 GO_0006909
+    [defText 39369473 2024 "involved in phagocytosis" "by phagocytosing cellular debris and lipid structures" (some Taxa.mouse)]]
 
 /-- granzyme K-associated CD8 T cell -/
 def deftext_CL_4052021 : List Statement := [
@@ -5705,5 +5708,7 @@ def deftext_CL_4052021 : List Statement := [
 def deftext_CL_4052053 : List Statement := [
   defCapableOfP CL_4052053 GO_0032602
     [defText 31959757 2020 "chemokine secretion" "Following stimulation, dNK2 and dNK3 produce more chemokines than dNK1"]]
+
+#guard (deftext_CL_0000974 ++ deftext_CL_0002679 ++ deftext_CL_0011018 ++ deftext_CL_4047053 ++ deftext_CL_4052021 ++ deftext_CL_4052053).all Statement.taxonConsistent
 
 end BioLean.Immune.CL
