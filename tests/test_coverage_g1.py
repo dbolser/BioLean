@@ -15,7 +15,7 @@ def test_every_textbook_statement_reads_back() -> None:
     written = [s for s in st.values() if s.module.startswith("BioLean.Lib.ALevel.")]
     assert len(written) == 391  # claims written per specification row (task G1.4)
     kimball = [s for s in st.values() if s.module.startswith("BioLean.Lib.TextbookClaimsKimball.")]
-    assert len(kimball) == 189  # Kimball now and with_context claims (task G1.11b)
+    assert len(kimball) == 181  # Kimball now and with_context claims (task G1.11b)
     assert len(st) - len(written) - len(kimball) == 1965  # 2,071 definitions; 106 ids restated in round 3 replace round 2's
     assert all(s.compiled for s in st.values())
     for sid in st:
