@@ -46,3 +46,8 @@ One line each: what is wrong, the fix, and where it was found.
 ## scripts/stress/attack2_rivals03.py
 
 - R08c is marked PASS under the re-identification rule on its verdict alone, although the rule adds disbelief the case says it should not (`R08c_S2_one_paper_twice`). Fix: after Dan's choice in `docs/programs/11b-attack-rules.md` section 12, score the full criterion or report the verdict-only count separately. Found in the programs 11 and 11b pull request.
+
+## scripts/immunology/import_cl.py, import_go.py, import_iei.py and their tests
+
+- The cached-download path (`CACHE / sha256(url)[:12] / name`) is rebuilt by hand in three importers and three tests.
+  Fix: a `cache_path(key)` (or `fetch(key, offline=...)`) helper in `build_lists.py`. Found in the G2.9 pull request.
