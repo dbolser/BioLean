@@ -1,0 +1,179 @@
+# G2.17b functions from CL definition text (scripts/immunology/def_functions.py, g2.17b-v1); read by import_cl.py
+id	label	verdict	phrase	go_id	go_label	grounded_by	pmid	quote	reason	model	cost_usd
+CL:0000560	band form neutrophil	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0000580	neutrophilic myelocyte	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0000582	neutrophilic metamyelocyte	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0000612	eosinophilic myelocyte	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0000614	basophilic myelocyte	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0000769	basophilic metamyelocyte	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0000773	eosinophilic metamyelocyte	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0000787	memory B cell	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0000788	naive B cell	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0000816	immature B cell	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0000818	transitional stage B cell	rejected_on_recheck	migrates from the bone marrow into the peripheral circulation	GO:0050900	leukocyte migration	name			12810111: The abstract says developing B cells in the late transitional stage gain access to splenic follicles, which is cell movement into a tissue, but it does not use the word migration. Recheck: Gaining access to splenic follicles is stated as a developmental juncture, not as the cells actively migrating; hedged ('data point to'). | 22343568: The abstract is about standardizing flow cytometry assays for immunophenotyping and does not report transitional B cells migrating.	claude-haiku-5-5 (agent),claude-opus-5-5 (agent)	0.0000
+CL:0000821	B-1b B cell	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0000841	mature conventional dendritic cell	rejected_on_recheck	high capacity for antigen presentation	GO:0019882	antigen processing and presentation	name			9521319: The abstract states that peripheral dendritic cells capture and process antigens, which is antigen processing; presentation is not named explicitly. Recheck: Quote concerns dendritic cells in general (peripheral, likely immature), not specifically mature conventional dendritic cells.	claude-haiku-5-5 (agent),claude-opus-5-5 (agent)	0.0000
+CL:0000868	lymph node macrophage	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0000872	splenic marginal zone macrophage	not_supported	recognition and clearance of particulate material	GO:0006909	phagocytosis	name			16861066: The abstract says marginal zone macrophages recognize pathogens and filter the blood via pattern recognition receptors, but never states that they carry out phagocytosis.	claude-haiku-5-5 (agent)	0.0000
+CL:0000873	splenic metallophillic macrophage	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0000876	splenic white pulp macrophage	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0000881	perivascular macrophage	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0000898	naive T cell	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0000900	naive thymus-derived CD8-positive, alpha-beta T cell	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0000903	natural T-regulatory cell	rejected_on_recheck	with regulatory function	GO:0002682	regulation of immune system process	name			19464985: The abstract states that natural Treg cells raise the activation threshold for all immune responses, which regulates immune system processes. Recheck: The statement about nTreg cells sits inside an explicitly speculative sentence ('We speculate') in a review, with no reported evidence.	claude-haiku-5-5 (agent),claude-opus-5-5 (agent)	0.0000
+CL:0000904	central memory CD4-positive, alpha-beta T cell	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0000905	effector memory CD4-positive, alpha-beta T cell	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0000907	central memory CD8-positive, alpha-beta T cell	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0000913	effector memory CD8-positive, alpha-beta T cell	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0000915	CD8-alpha-alpha-positive, alpha-beta intraepithelial T cell	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0000919	CD8-positive, CD25-positive, alpha-beta regulatory T cell	rejected_on_recheck	having suppressor function	GO:0002683	negative regulation of immune system process	name			19118505: The abstract describes CD8(+) regulatory T cells that suppress autoreactive CD4(+) cells and contribute to resistance to autoimmune disease, which is negative regulation of immunity. It does not mention CD25 specifically, so the match rests on the CD8(+) regulatory sublineage. Recheck: The quote only announces a review of the role of Qa-1-restricted CD8+ Treg in general. It does not mention CD25+ cells and reports no evidence that this cell type suppresses immune processes.	claude-haiku-5-5 (agent),claude-opus-5-5 (agent)	0.0000
+CL:0000920	CD8-positive, CD28-negative, alpha-beta regulatory T cell	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0000924	CD4-negative, CD8-negative type I NK T cell	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0000935	CD4-negative, CD8-negative, alpha-beta intraepithelial T cell	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0000937	pre-natural killer cell	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0000941	thymic conventional dendritic cell	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0000942	thymic plasmacytoid dendritic cell	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0000952	preBCR-positive large pre-B-II cell	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0000953	preBCR-negative large pre-B-II cell	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0000955	pre-B-II cell	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0000958	T1 B cell	not_supported	migrates from the bone marrow into the peripheral circulation	GO:0016477	cell migration	name			12515816: The abstract covers B-1 cell selection, autoantibody production and bone marrow development but never reports migration by T1 B cells. | 12810111: The abstract says late transitional B cells gain access to splenic follicles, which implies movement, but it does not state that these cells migrate.	claude-haiku-5-5 (agent)	0.0000
+CL:0000959	T2 B cell	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0000961	Bm1 B cell	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0000962	Bm2 B cell	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0000963	Bm3-delta B cell	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0000966	Bm4 B cell	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0000967	Bm5 B cell	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0000970	unswitched memory B cell	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0000971	IgM memory B cell	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0000972	class switched memory B cell	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0000974	long lived plasma cell	accepted	secretes immunoglobulin	GO:0002377	immunoglobulin production	name	16014527	long-lived plasma cells survive and continue to produce (auto)antibodies	16014527: The abstract states that long-lived plasma cells continue to produce antibodies, which is immunoglobulin production. Recheck: The abstract reports that long-lived plasma cells survive therapy and keep producing (auto)antibodies, which is immunoglobulin production by this cell type.	claude-haiku-5-5 (agent),claude-opus-5-5 (agent)	0.0000
+CL:0000980	plasmablast	not_supported	secreting immunoglobulin	GO:0002377	immunoglobulin production	name			19059880: The abstract describes plasmablasts only as a differentiation stage (IgD(-)CD38(++)CD27(+)) and never reports that they produce immunoglobulin.	claude-haiku-5-5 (agent)	0.0000
+CL:0000989	CD11c-low plasmacytoid dendritic cell	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0000990	conventional dendritic cell	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0000992	immature CD11c-low plasmacytoid dendritic cell	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0000993	mature CD11c-low plasmacytoid dendritic cell	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0000996	mature CD11c-negative plasmacytoid dendritic cell	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0000997	immature CD8-alpha-negative CD11b-positive dendritic cell	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0001001	immature CD8-alpha-negative CD11b-negative dendritic cell	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0001003	mature CD8-alpha-negative CD11b-positive dendritic cell	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0001004	immature CD8-alpha-positive CD11b-negative dendritic cell	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0001005	mature CD8-alpha-positive CD11b-negative dendritic cell	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0001006	dermal dendritic cell	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0001007	interstitial dendritic cell	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0001009	immature dermal dendritic cell	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0001010	mature dermal dendritic cell	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0001011	immature interstitial dendritic cell	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0001013	mature interstitial dendritic cell	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0001014	CD1a-positive Langerhans cell	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0001015	CD8-alpha-low Langerhans cell	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0001016	immature CD1a-positive Langerhans cell	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0001017	mature CD1a-positive Langerhans cell	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0001018	immature CD8-alpha-low Langerhans cell	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0001020	mature CD8-alpha-low Langerhans cell	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0001022	CD115-positive monocyte	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0001043	activated CD4-positive, alpha-beta T cell, human	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0001044	effector CD4-positive, alpha-beta T cell	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0001045	naive CCR4-positive regulatory T cell	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0001046	memory CCR4-positive regulatory T cell	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0001047	CD4-positive, CD25-positive, CCR4-positive, alpha-beta regulatory T cell	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0001048	activated CD4-positive, CD25-positive, CCR4-positive, alpha-beta regulatory T cell, human	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0001050	effector CD8-positive, alpha-beta T cell	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0001051	CD4-positive, CXCR3-negative, CCR6-negative, alpha-beta T cell	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0001052	CD8-positive, CXCR3-negative, CCR6-negative, alpha-beta T cell	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0001053	IgD-negative memory B cell	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0001054	CD14-positive monocyte	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0001055	CD14-positive, CD16-low monocyte	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0001058	plasmacytoid dendritic cell, human	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0001062	effector memory CD8-positive, alpha-beta T cell, terminally differentiated	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0001072	CD34-negative, CD117-positive innate lymphoid cell, human	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0001073	CD34-negative, CD56-positive, CD117-positive innate lymphoid cell, human	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0001074	CD34-positive, CD56-positive, CD117-positive common innate lymphoid precursor, human	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0001075	KLRG1-positive innate lymphoid cell, human	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0001076	NKp46-positive innate lymphoid cell, human	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0001077	ILC1, human	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0001078	group 3 innate lymphoid cell, human	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0001079	NKp44-positive group 3 innate lymphoid cell, human	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0001080	NKp44-negative group 3 innate lymphoid cell, human	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0001081	group 2 innate lymphoid cell, human	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0001087	effector memory CD4-positive, alpha-beta T cell, terminally differentiated	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0001202	CD86-positive plasmablast	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0001203	CD8-positive, alpha-beta memory T cell, CD45RO-positive	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0001204	CD4-positive, alpha-beta memory T cell, CD45RO-positive	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0002037	CD2-positive, CD5-positive, CD44-positive alpha-beta intraepithelial T cell	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0002039	immature NK T cell stage I, mouse	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0002040	immature NK T cell stage II, mouse	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0002041	immature NK T cell stage III, mouse	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0002042	immature NK T cell stage IV, mouse	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0002047	fraction B precursor B cell	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0002048	late pro-B cell	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0002049	fraction C precursor B cell	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0002050	fraction C' precursor B cell	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0002051	CD38-high pre-BCR positive cell	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0002052	fraction D precursor B cell	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0002053	CD22-positive, CD38-low small pre-B cell	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0002054	fraction E immature B cell	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0002055	CD38-negative immature B cell	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0002056	fraction F mature B cell	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0002057	CD14-positive, CD16-negative classical monocyte	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0002058	Gr1-low non-classical monocyte	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0002059	CD8-alpha-positive thymic conventional dendritic cell	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0002101	CD38-positive naive B cell	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0002102	CD38-negative naive B cell	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0002103	IgG-positive double negative memory B cell	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0002104	IgG-negative double negative memory B cell	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0002105	CD38-positive IgG memory B cell	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0002106	IgD-positive CD38-positive IgG memory B cell	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0002107	IgD-negative CD38-positive IgG memory B cell	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0002108	CD38-negative IgG memory B cell	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0002109	B220-positive CD38-positive naive B cell	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0002110	B220-low CD38-positive naive B cell	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0002111	CD38-negative unswitched memory B cell	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0002112	B220-positive CD38-negative unswitched memory B cell	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0002113	B220-low CD38-negative unswitched memory B cell	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0002114	CD38-positive unswitched memory B cell	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0002115	B220-positive CD38-positive unswitched memory B cell	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0002116	B220-low CD38-positive unswitched memory B cell	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0002117	IgG-negative class switched memory B cell	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0002118	CD38-negative IgG-negative class switched memory B cell	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0002119	CD38-positive IgG-negative class switched memory B cell	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0002120	CD24-positive CD38-negative IgG-negative class switched memory B cell	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0002121	CD24-negative CD38-negative IgG-negative class switched memory B cell	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0002122	B220-positive CD38-positive IgG-negative class switched memory B cell	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0002123	B220-low CD38-positive IgG-negative class switched memory B cell	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0002126	CD25-positive, CD27-positive immature gamma-delta T cell	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0002338	CD56-positive, CD161-positive immature natural killer cell, human	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0002344	CD56-negative, CD161-positive immature natural killer cell, human	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0002345	CD27-low, CD11b-low immature natural killer cell, mouse	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0002346	Dx5-negative, NK1.1-positive immature natural killer cell, mouse	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0002348	CD27-low, CD11b-high natural killer cell, mouse	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0002349	CD27-high, CD11b-low natural killer cell, mouse	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0002393	intermediate monocyte	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0002395	Gr1-high classical monocyte	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0002396	CD14-low, CD16-positive monocyte	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0002397	CD14-positive, CD16-positive monocyte	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0002398	Gr1-positive, CD43-positive monocyte	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0002400	fraction B/C precursor B cell	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0002405	gamma-delta thymocyte	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0002423	DN2a thymocyte	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0002424	DN2b thymocyte	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0002460	CD8-alpha-negative thymic conventional dendritic cell	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0002529	CD1a-positive dermal dendritic cell	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0002679	natural helper lymphocyte	accepted	produce large amounts of TH2 cytokines	GO:0001816	cytokine production	name	20023630	These cells proliferate in response to IL2 and produce large amounts of T(H)2 cytokines such as IL5, IL6 and IL13.	20023630: The abstract shows the natural helper cells (the FALC Lin(-)c-Kit(+)Sca-1(+) cells it proposes to name natural helper cells) produce large amounts of cytokines. Recheck: In the quote, 'These cells' are the FALC Lin-c-Kit+Sca-1+ cells, which the abstract names natural helper cells. They are reported to produce large amounts of IL5, IL6 and IL13.	claude-haiku-5-5 (agent),claude-opus-5-5 (agent)	0.0000
+CL:0011018	lymphoid tissue–inducer cell	accepted	interact with mesenchymal cells through lymphotoxin and tumor necrosis factor	GO:0007267	cell-cell signaling	name	19029905	the functional ability to interact with mesenchymal cells through lymphotoxin and tumor necrosis factor	19029905: The abstract states LTi cells signal to mesenchymal cells via lymphotoxin and TNF, which is cell-cell signaling. Recheck: The abstract reports that human LTi cells themselves interact with mesenchymal cells through lymphotoxin and TNF, which is cell-cell signaling.	claude-haiku-5-5 (agent),claude-opus-5-5 (agent)	0.0000
+CL:0017009	Axl+ dendritic cell, human	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0020002	mucosal-associated invariant T cell, human	not_supported	produce inflammatory cytokines	GO:0001816	cytokine production	name			26382249: The abstract describes the TCR repertoire and pairing of MAIT cells and does not report cytokine production by them. | 33352411: The abstract is a review of MAIT cell thymic development and tissue adaptation; it does not report that MAIT cells produce cytokines. | 35641678: The abstract says MAIT cells carry cytokine receptors and respond to stimuli, but it does not state that they produce cytokines. | 40781543: The abstract covers TCR repertoire selection and clonal expansion in thymic MAIT cells; it does not mention cytokine production.	claude-haiku-5-5 (agent)	0.0000
+CL:0020030	CD4-positive exhausted alpha-beta T cell	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0020031	CD8-positive exhausted alpha-beta T cell	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:0020084	tonsil centroblast	rejected_on_recheck	undergoes somatic hypermutation	GO:0016446	somatic hypermutation of immunoglobulin genes	name			31586401: The abstract reports Hdac3 loss reducing dark zone centroblasts and studies germinal center B cell transcription, but never reports somatic hypermutation of immunoglobulin genes. | 32172287: The abstract does not report that centroblasts or any tonsil cells carry out somatic hypermutation of immunoglobulin genes; it mentions activation-induced deaminase only as a marker that pre-plasmablasts downmodulate. | 32603407: The abstract does not report that centroblasts carry out somatic hypermutation; it describes GC subpopulations and lymphoma cell of origin only. | 34623901: The abstract does not report that centroblasts carry out somatic hypermutation; it describes GC-associated cell types and autoimmune risk loci only. | 8477815: The abstract places somatic mutation of immunoglobulin genes in dark zone cells, which it says are filled with proliferating centroblasts; the statement is hedged as 'consistent with the concept'. Recheck: The quote does not name centroblasts. It only says cells in the dark zone mutate, as a concept the data are 'consistent with', and the abstract gives no direct evidence of hypermutation. | 9814604: no abstract	claude-haiku-5-5 (agent),claude-opus-5-5 (agent)	0.0000
+CL:4030058	TCR-positive macrophage	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:4033040	lung resident memory CD8-positive, CD103-positive, alpha-beta T cell	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:4033041	CCL3-positive alveolar macrophage	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:4047053	TREM2-positive macrophage	accepted	involved in phagocytosis	GO:0006909	phagocytosis	name	39369473	by phagocytosing cellular debris and lipid structures	39369473: The abstract states that TREM-2+ macrophages, the same cells as the claim's cell type, phagocytose cellular debris and lipid structures in murine models. Recheck: The review reports evidence from mouse models that TREM-2+ macrophages phagocytose cellular debris and lipid structures.	claude-haiku-5-5 (agent),claude-opus-5-5 (agent)	0.0000
+CL:4047060	BAG3-positive monocyte	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:4052021	granzyme K-associated CD8 T cell	accepted	involved in producing pro-inflammatory cytokines	GO:0001816	cytokine production	name	35704599	Functional experiments demonstrate that these GzmK + GzmB + CD8 T cells are major cytokine producers with low cytotoxic potential.	35704599: The abstract states that the GzmK+ GzmB+ CD8 T cells, the granzyme K-associated CD8 T cell type, are major cytokine producers. Recheck: Functional experiments show that GzmK+ CD8 T cells, the very population named in the claim, are major cytokine producers.	claude-haiku-5-5 (agent),claude-opus-5-5 (agent)	0.0000
+CL:4052032	granzyme H-associated CD8 T cell	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:4052051	uterine natural killer cell 1, human	rejected_on_recheck	regulates trophoblast invasion and spiral artery remodeling	GO:1901163	regulation of trophoblast cell migration	name			30429548: The abstract reports decidual NK subsets with immunomodulatory and chemokine profiles, but does not state that uterine NK cells regulate trophoblast cell migration. | 34512661: The abstract says decidual NK cells induce trophoblast invasion, but it does not mention the uNK1 subset or make clear that uNK1 is the same cell population. | 34857954: The abstract covers endometrial epithelial differentiation and cell maps but does not report NK cells regulating trophoblast cell migration. | 35784314: The abstract states that uNK, which it defines as including the uNK1 subset, regulate trophoblast invasion; the uNK1-specific wording is hedged ('may be particularly involved'), so this is a moderate call. Recheck: The quote is about uterine NK cells in general, not the uNK1 subset; the only uNK1-specific statement is a hedged 'may be involved' about interacting with placental cells. | 39198675: The abstract covers endometrial cell types and signalling but never says uterine NK cells regulate trophoblast cell migration.	claude-haiku-5-5 (agent),claude-opus-5-5 (agent)	0.0000
+CL:4052052	uterine natural killer cell 2, human	not_supported	secretes XCL1 chemokines	GO:0032602	chemokine production	name			30429548: The abstract says the three decidual NK subsets have chemokine profiles, but it does not name uterine NK 2 or state that this subset produces chemokines. | 34857954: The abstract does not mention uterine natural killer cells or chemokine production; it covers endometrial epithelial lineages, WNT and NOTCH signalling, and organoids. | 35784314: The abstract says uNK subsets produce cytokines, but never reports chemokine production by uNK2. | 39198675: The atlas abstract describes uNK-related signaling via TGFβ and stromal-epithelial coordination, but does not report chemokine production by uNK2.	claude-haiku-5-5 (agent)	0.0000
+CL:4052053	uterine natural killer cell 3, human	accepted	chemokine secretion	GO:0032602	chemokine production	name	31959757	Following stimulation, dNK2 and dNK3 produce more chemokines than dNK1	31959757: The abstract states that dNK3, one of the three numbered decidual NK subsets (the same cells as uNK3), produces chemokines after stimulation. Recheck: States directly that after stimulation dNK3 (uterine NK cell 3) produces chemokines, more than dNK1 does.	claude-haiku-5-5 (agent),claude-opus-5-5 (agent)	0.0000
+CL:4052055	mature NK T cell, human	no_function								claude-haiku-5-5 (agent)	0.0000
+CL:4052108	IgD-negative class switched memory B cell	no_function								claude-haiku-5-5 (agent)	0.0000
