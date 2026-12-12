@@ -45,7 +45,15 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
-(none)
+- **G1.10b Kimball bulk run: claims from the nine target units** (bulk, Haiku 5.5; G1.10 merged,
+  ready). `uv run python scripts/textbook/extract_kimball.py --units 1 2 5 8 11 16 17 18 19` (text cached
+  locally, else about 15 min), then `kimball_claims.py extract --model claude-haiku-5-5` per unit over the
+  pages in `data/textbook/kimball/pages.tsv` (158 pages, 136,000 words). Cost about $1.60 at $0.012 per
+  1,000 words, plus about $2.50 for `compare` on 30 claims a unit with an Opus reference and judge; stop a
+  unit below 25 of 30 true to text. Skip past-A-level pages (8.3, 8.7, 8.8, most of 19's organism profiles).
+  Consider adding 7.6 (sex linkage), 15.11 (taxes and kineses), 20.5 (chi-squared). Then grounding and
+  the round-2 fields as for OpenStax. `docs/g1-cc-by-textbooks.md`, "G1.10".
+  **Claimed 2026-12-12, Sonnet 5.5, branch t3/kimball-bulk-claims.**
 
 ## Ready
 
@@ -140,14 +148,6 @@ Days 10 to 14:
 - **G1.16 G1 script follows the 2026-12-12 headline** (code, small). Headline = AQA knowledge rows
   plus biology-formula maths rows; practical skills and the about 12 skill-like knowledge rows
   reported beside. Update the G1 coverage script from G1.2 and the Goals table's G1 cells.
-- **G1.10b Kimball bulk run: claims from the nine target units** (bulk, Haiku 5.5; G1.10 merged,
-  ready). `uv run python scripts/textbook/extract_kimball.py --units 1 2 5 8 11 16 17 18 19` (text cached
-  locally, else about 15 min), then `kimball_claims.py extract --model claude-haiku-5-5` per unit over the
-  pages in `data/textbook/kimball/pages.tsv` (158 pages, 136,000 words). Cost about $1.60 at $0.012 per
-  1,000 words, plus about $2.50 for `compare` on 30 claims a unit with an Opus reference and judge; stop a
-  unit below 25 of 30 true to text. Skip past-A-level pages (8.3, 8.7, 8.8, most of 19's organism profiles).
-  Consider adding 7.6 (sex linkage), 15.11 (taxes and kineses), 20.5 (chi-squared). Then grounding and
-  the round-2 fields as for OpenStax. `docs/g1-cc-by-textbooks.md`, "G1.10".
 - **G1.11 Compile the A-level rows OpenStax already states** (code; after G1.2). Rows with
   `all_textbook_status=covered` but Lean `status` not `covered` in `data/alevel/mapping.tsv`.
 - **G1.9 AQA sections 3.2 to 3.8** (bulk; after G1.4, C6). One task each, a to g.
