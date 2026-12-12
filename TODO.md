@@ -121,6 +121,9 @@ Days 10 to 14:
 - **G1.7 Mark-scheme check** (bulk; after G1.4). 200 marking points, not committed.
 - **G1.8 Equations and "about" numbers** (deep; after G1.3). List them; prototype beside the core.
   G1.1 found 66 `maths` rows (34 AQA): magnification, RQ, Q10, NPP = GPP - R, Hardy–Weinberg, Simpson's index.
+- **G1.16 G1 script follows the 2026-12-12 headline** (code, small). Headline = AQA knowledge rows
+  plus biology-formula maths rows; practical skills and the about 12 skill-like knowledge rows
+  reported beside. Update the G1 coverage script from G1.2 and the Goals table's G1 cells.
 - **G1.15 A CC BY biology textbook with no AI clause** (research; Dan 2026-12-12). Find open
   textbooks under plain CC BY (or CC0) whose terms do not forbid language-model use: check
   LibreTexts biology books, OER Commons, BCcampus, Open Textbook Library, and older OpenStax
