@@ -44,7 +44,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - **C9** Full build of main after PRs 19 to 21. Opus 5.5, delegated worktree, started 2026-12-12 04:1x UTC.
 - **G2.9** Inborn errors of immunity as rows. Opus 5.5, delegated worktree, started 2026-12-12 04:1x UTC.
 - **G2.6** Reactome probe. Fable 5.2, delegated worktree, started 2026-12-12 04:1x UTC.
-- **G3.3** DisMech file to an unsigned skeleton in Lean. Fable 5.2 run failed part-way; Opus 5.5 (personal) finishing it in a delegated worktree, restarted 2026-12-11 23:51 UTC.
 
 ## Ready
 
@@ -84,7 +83,7 @@ Days 1 to 3:
 - **G2.4 Evidence by species** (code; G2.1 merged). Human against other species in the immune
   annotations and Reactome reactions.
 
-- **G3.4 Signs for Parkinson's 68 links** (bulk, deep; after G3.3). Two models; report agreement.
+- **G3.4 Signs for Parkinson's 68 links** (bulk, deep; G3.3 merged, ready; G3.11 first). Two models; report agreement.
 - **C3 Null results** (deep). 30 sourced cases and a prototype beside the core: "raises", "lowers"
   and "no effect" as three rivals.
 - **C5 One coverage report** (code; after G1.2, G2.1, G3.2). `scripts/coverage/report.py` fills
@@ -95,7 +94,7 @@ Days 6 to 10:
 - **G2.7 Does the cited paper say it?** (bulk, deep; after G2.3, G2.6). 100 rows per source, two
   checkers; a source below 80 percent does not count as evidence.
 
-- **G3.11 Quotes from DisMech's own evidence first** (code; after G3.3, G3.5). Rule 4 check by the
+- **G3.11 Quotes from DisMech's own evidence first** (code; G3.3 and G3.5 merged, ready). Rule 4 check by the
   coordinator, 2026-12-12: DisMech evidence entries already carry a PMID, a quoted snippet and
   support or refute. Before G3.4 and G3.7 search for quotes, pull DisMech's snippets for the
   Parkinson's links and run them through the G3.5 checker; report how many links that settles.
@@ -105,7 +104,8 @@ Days 6 to 10:
 - **G3.8 Parkinson's genes and treatments joined to the model** (deep, bulk; after G3.2).
 - **G1.5 Hard-topic probe** (deep; after G1.2). 40 rows from genetics, populations, ecosystems.
 - **G1.6 OCR A as the untuned check** (bulk; after G1.4).
-- **C6 More ontologies on existing kinds; local-term table and lint** (code; after G3.3).
+- **C6 More ontologies on existing kinds; local-term table and lint** (code; G3.3 merged, ready). Start
+  from the 184 local step ids in `data/diseases/skeletons.tsv`.
 
 Days 10 to 14:
 - **G1.7 Mark-scheme check** (bulk; after G1.4). 200 marking points, not committed.
@@ -129,7 +129,7 @@ Days 10 to 14:
 - **G1.9 AQA sections 3.2 to 3.8** (bulk; after G1.4, C6). One task each, a to g.
 - **G2.10 Open immunology chapters as a check** (bulk; after G2.3, G2.8).
 - **G3.9 Ten inborn errors of immunity end to end** (bulk; after G2.9, G3.6). Cost per disease.
-- **G3.10 Second large disease: rheumatoid arthritis baseline** (code, bulk; after G3.3, G3.2).
+- **G3.10 Second large disease: rheumatoid arthritis baseline** (code, bulk; G3.3 and G3.2 merged, ready).
 - **C7 Evidence across species and conditions** (deep; after G2.4). Prototype one rule.
 - **S3 Re-rank and re-plan** (deep; after the probes). Update plan section 3, this board, and the
   time to 90 percent for each goal.
@@ -199,6 +199,12 @@ Any time:
 
 ## Done (last 7 days)
 
+- 2026-12-12 pull request 22 (G3.3, Fable 5.2 then Opus 5.5): `scripts/diseases/dismech_skeleton.py`
+  turns a DisMech file into an unsigned Lean skeleton (`BioLean/Lib/Diseases/`, non-default `Diseases`
+  lib; `data/diseases/skeletons.tsv`). **20 of 20 modules compile** (`lake build Diseases`, 3.4 GB peak).
+  **184 of 290 steps (63 percent) need a local id**: 82 have no term, 102 several. 187 of 536 links cite
+  no paper. Default `lake build` not finished locally: the out-of-memory killer took a `Stress/Attack2`
+  module (Amyloid, Junkdna or Neurogenesis, about 12 GB each, untouched here) four times; C9 covers it.
 - 2026-12-12 pull request 21 (G2.2, Opus 5.5): Cell Ontology immune cells in Lean
   (`BioLean/Lib/Immune/Cells.lean`, `data/immunology/cells_stated.tsv`). From CL axioms: lineage for 576 of
   576 cells, a marker for 349, a function for 113, all three for 64. CL axioms cite no papers, so the cells
