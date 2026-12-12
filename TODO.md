@@ -46,6 +46,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
+- G1.9g AQA section 3.8 plain rows (25 rows): Opus 5.5, delegated thread, branch t3/aqa-3-8-gene-expression, 2026-12-12 15:40 UTC.
 - G2.9f papers for the 46 OMIM-disease inborn-error rows: Opus, delegated thread, 2026-12-12 14:40 UTC.
 - G1.9g AQA section 3.8 plain rows: Opus, delegated thread, 2026-12-12 15:21 UTC.
 - G2.16c HuBMAP ASCT+B markers for cells: Opus, delegated thread, 2026-12-12 15:34 UTC.
