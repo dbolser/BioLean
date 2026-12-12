@@ -545,7 +545,7 @@
    "quotes_proposed": 15,
    "quotes_found_in_paper": 15,
    "sound_supports": 4,
-   "sound_refutes": 1,
+   "sound_refutes": 0,
    "papers_with_sound_support": 4,
    "meets_g3_large_bar": true,
    "cost_searcher_usd": 0.0,
@@ -613,7 +613,7 @@
  "links_waiting": 0,
  "pending_calls": 0,
  "pending_file": "/tmp/claude-1000/-home-dan--t3-worktrees-BioLean-t3-0c53db25-cfc2110088322f66/8b7fac79-0b12-44c0-b495-122ffae8e48a/scratchpad/pending.json",
- "sound_quotes": 74,
+ "sound_quotes": 73,
  "cost_total_usd": 0.0,
  "cost_per_sound_quote_usd": null,
  "checker_cost_per_sound_quote_usd": null

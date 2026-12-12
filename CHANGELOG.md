@@ -13,8 +13,9 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
   its cause; a drug that treats a symptom (pimavanserin, hallucinations) still explains nothing.
 - **Sleep disturbance rests on REM sleep behaviour disorder**, which HPO files under it: a cause of the narrower
   disorder is a cause of the parent, so the PR 47 rule holds. Two of its four papers are mouse, two idiopathic RBD.
-- **Opus kept 22 of Haiku's 25 sound quotes.** Beside the bar, only dyskinesia's opinion is established; sleep and
-  anxiety read unsupported, fatigue contested (raphe SERT binding not correlated with fatigue in de novo patients).
+- **Opus kept 22 of Haiku's 25 sound quotes.** Beside the bar, sleep and dyskinesia read established, anxiety
+  unsupported, fatigue contested (raphe SERT binding not correlated with fatigue in de novo patients). A quote that
+  RBD can arise without alpha-synuclein was turned down as a refutation (Codex): another cause refutes nothing.
 - **The symptoms checklist cannot reach 90 percent as built.** All 124 terms come from HPO's annotations of subtypes;
   66 only from atypical monogenic syndromes (Kufor-Rakeb, PLA2G6, FBXO7 and others), and 41 of those are not
   Parkinson's features (spasticity, supranuclear gaze palsy, intellectual disability, raised creatine kinase), so no

@@ -114,14 +114,14 @@ def test_real_repo_g3_baseline() -> None:
     assert pd.readouts.statement_count == 75  # 12 of program 12, 35 gene and treatment joins (G3.8), 28 symptom (G3.13, G3.13c)
     assert pd.readouts.qualifying_link_count == 56  # 49 before G3.13b, 52 before G3.13c
     assert pd.readouts.verdicts == {
-        "established": 41,
-        "unsupported": 31,
+        "established": 42,
+        "unsupported": 30,
         "contested": 3,
         "refuted": 0,
     }
-    assert pd.readouts.links_with_sound_quote_against == 10
-    assert pd.readouts.human_evidence_count == 52
-    assert pd.readouts.evidence_count == 272
+    assert pd.readouts.links_with_sound_quote_against == 9
+    assert pd.readouts.human_evidence_count == 51
+    assert pd.readouts.evidence_count == 271
 
     # G3.1b filled MS from DisMech phenotypes and Open Targets genes.
     ms = by_slug["multiple_sclerosis"]

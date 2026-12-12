@@ -220,7 +220,7 @@ G3.13b: Sonnet searcher, Haiku checker (subagents), sleep, anxiety and fatigue r
 
 | link | papers with an Opus-confirmed quote | against | verdict |
 |---|---|---|---|
-| alpha-synuclein aggregation raises sleep disturbance | 4 (2 mouse) | 1 | unsupported |
+| alpha-synuclein aggregation raises sleep disturbance | 4 (2 mouse) | 0 | established |
 | serotonergic transmission lowers anxiety | 3 | 0 | unsupported |
 | serotonergic transmission lowers fatigue | 2 | 1 | contested |
 | levodopa raises dyskinesia | 9 | 0 | established |
@@ -238,8 +238,9 @@ G3.13b: Sonnet searcher, Haiku checker (subagents), sleep, anxiety and fatigue r
 - **Opus turned down 3:** a skin biomarker found alongside RBD (sleep), "levodopa-induced dyskinesia is a
   complication" (the cause only in the name), and a second anxiety quote that says "contribution" without the loss
   (its paper keeps another sound quote, so it is not in `rejected.tsv`, which works by paper).
-- **Against:** "RBD may arise independently of alpha-synuclein pathology"; raphe SERT binding correlated with
-  tremor "but not with nonmotor symptoms such as fatigue" (de novo patients).
+- **Against:** raphe SERT binding correlated with tremor "but not with nonmotor symptoms such as fatigue" (de novo
+  patients). "RBD may arise independently of alpha-synuclein pathology" was marked against sleep disturbance and
+  rejected (Codex review of PR 74): another cause does not refute this one.
 
 **Step out (G3.13c, rule 4): can the symptoms checklist reach 90 percent?** At about 3 symptoms an hour, 90 percent
 of 124 (112) is about 100 more joins. Counted on the checklist (`symptoms.tsv`, HPO release 2026-12-09):
