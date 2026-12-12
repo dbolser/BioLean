@@ -46,7 +46,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
-- G3.8c RA genes and treatments: Opus, delegated thread, 2026-12-12 18:53 UTC.
 - G3.12d first small disease models (aHUS, sickle cell, hemophilia A): Opus, delegated thread, 2026-12-12 21:3x UTC.
 - G1.12j claims for what Opus finds missing on the 9 margin rows: Opus, delegated thread, 2026-12-12 21:5x UTC.
 
