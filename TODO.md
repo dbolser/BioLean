@@ -21,9 +21,14 @@ between agents. Keep each item to one or two lines with a pointer to where the d
 5. **Model choice.** Deep design or research: Fable, Carbon or Astra. Code: Opus or Sol (Neon when
    Sol is out of usage). Tedious bulk work: Hydrogen, Terra, Sonnet or Haiku, after a small
    validation sample shows the cheap model is good enough. Record the sample result here.
-6. **One Lean build at a time on this machine.** A single `lean` process can take 7 to 11 GB, and
-   parallel builds from several worktrees have killed agents three times (out of memory). Always build
-   as `flock /tmp/biolean-lake.lock env LEAN_NUM_THREADS=2 lake build ...`, which waits its turn.
+6. **One Lean build at a time on this machine; run every lake command as `scripts/dev/lake.sh`**
+   (e.g. `scripts/dev/lake.sh build`, `scripts/dev/lake.sh env lean F.lean`). A single `lean` process
+   can take 7 to 21 GB (20.8 GB measured on `Attack2.Neurogenesis`, C8), and parallel builds have
+   killed agents three times (out of memory), so the script waits for `/tmp/biolean-lake.lock`. It
+   also links main's `.lake/packages` into a new worktree and turns on Lake's shared artifact cache,
+   so a new worktree compiles only the modules its change touches (and what imports them); modules
+   any checkout has built are hard-linked in. A change to a core file is still slow: editing
+   `Evidence.lean` recompiles 72 modules and held the lock 63 minutes; prove such changes once.
 7. Findings go in `CHANGELOG.md`; direction in `ROADMAP.md`; code debt in `QUALITY.md`.
 
 ## Goals (Dan, 2026-12-11)
@@ -45,6 +50,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - **G1.10** Kimball extractor and 30-claim sample. Opus 5.5, delegated worktree, started 2026-12-12 05:xx UTC.
 - Coordinator note 04:52 UTC: C8, C9, G2.9 and G2.6 all wait on the one build lock. C8's full build
   has held it 52 min (Stress/Attack2 modules, 5 to 8 GB each). No new Lean-building task until C8 lands.
+  C8 update 05:30 UTC: that build filled the shared cache; use `scripts/dev/lake.sh` (rule 6) from now on.
 
 ## Ready
 
@@ -60,11 +66,19 @@ Days 1 to 3:
   between OMIM diseases of one gene and 13 conflicting on inheritance (`data/immunology/iei_stated.tsv`,
   `match`). Rule 4: try Orphanet's IUIS-coded classification or MONDO's OMIM and Orphanet xrefs before a
   model; a cheap model picking from the candidate list is the fallback (sample 20 first, rule 5).
+- **C11 The Attack2 stress files dominate every core change** (code, small; from C8). Of the 63
+  minutes the `Evidence.lean` change of PR 17 cost, `Attack2.Neurogenesis`, `Junkdna` and `Amyloid`
+  took 28, 17 and 15, and Neurogenesis peaked at 20.8 GB. Split them, find the slow `decide`, or move
+  the Attack2 programs out of `defaultTargets` into a target built on request. The shared cache
+  (`~/.elan/toolchains/<toolchain>/lake/cache`, 3.1 GB, mostly hard links) is never pruned: note its size.
 - **C10 Full Lean build in GitHub Actions** (code; coordinator, 2026-12-12). Four agents queued an hour
   on this machine's one build lock, two of them for full builds. A CI job that runs the full
   `lake build` (with a Mathlib cache) on every PR would let agents build only the modules they touch
   locally. Check runner memory against the 12 GB Stress/Attack2 modules first; coordinate with C8.
   C9 found main broken by a review-fix commit that no one built (PR 24): this job would have caught it.
+  C8 measured one `lean` at 20.8 GB (`Attack2.Neurogenesis`); a standard GitHub runner has 16 GB, so
+  this needs C11 first or a larger runner. With C8's cache a local full build of an unchanged tree
+  takes seconds, so CI is for catching unbuilt merges like the one C9 found, not for speed.
 - **G2.10 Papers for the cells from CL's own definitions** (code, small; coordinator rule 4 check,
   2026-12-12). G2.2 found the cells share is at most 64 of 576 because CL axioms cite no papers. But CL
   term definitions often carry `PMID:` xrefs in `def:` lines of `cl.obo`. Count how many of the 576
@@ -222,13 +236,17 @@ Any time:
 
 ## Done (last 7 days)
 
+- 2026-12-12 pull request 26 (C8, Opus 5.5): shared Lake artifact cache and `scripts/dev/lake.sh` (rule 6).
+  A fresh worktree's full build: 4.5 seconds, nothing compiled (before: every worktree compiled its own
+  copy, 30 to 60 minutes under the lock); a one-line leaf change 3.8 seconds. A core-file change still
+  costs: `Evidence.lean` recompiled 72 modules in 63 minutes. One `lean` peaked at 20.8 GB, so one lock slot.
+
 - 2026-12-12 pull request 27 (G2.9, Opus 5.5): inborn errors of immunity as Lean rows
   (`BioLean/Lib/Immune/IEI*.lean`, `scripts/immunology/import_iei.py`). **Share 176 of 559 (31.5 percent)**: a
   broken step (G2.3's GO statements, reused) and an immune symptom (HPO phenotype.hpoa, PMID), each with a paper.
   Rule 4: the IUIS table has no papers or per-disease symptoms; HPO annotations do (Monarch's are the same). The
   join is the hard part: 421 rows match an OMIM disease by rule, 65 do not (G2.9c). Steps cap it: 297 rows have
   none (G2.9b). 101 of the 176 rest their symptoms on one paper (C2).
-
 - 2026-12-12 pull request 24 (C9, Opus 5.5): main builds after PRs 19 to 21. **Main was broken**: PR 21's
   review-fix commit left two doc comments in a row in `BioLean/Lib/Immune/Cells.lean` (generator and file
   fixed). After the fix, at ac5110e: `lake build` 3,237 jobs, `lake build Diseases` 3,171 jobs, `uv run pytest`
