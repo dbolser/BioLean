@@ -41,13 +41,12 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | id | goal | measure | now |
 |---|---|---|---|
 | G1 | Formalise 90 percent of A-level biology in Lean | share of AQA 7402 knowledge rows (`data/alevel/spec.tsv`) whose claims all compile and, read back in English, say the whole row. OCR A and 200 mark-scheme points are checks we do not tune to | 64.8 percent: 195 of 301 AQA knowledge rows said whole by their compiled claims read back in English; 58 in part, 13 not at all, 35 with no claim (`scripts/coverage/g1.py`, Haiku judge, `docs/g1-judge.md`; a selector rerun moves it by a few rows). Every plain row of 3.2 to 3.8 is whole (3.1: 36 of 41 plain rows); 1,530 claims on 935 terms, 558 local, no claim has evidence yet. Of the 106 rows not whole, 101 are topic headings: 95 in 3.2 to 3.8 wait for required facts (G1.13b to h, Dan's call), 6 are 3.1's pinned rows (66 of 73 facts stated). Before G1.4: 0.3 percent |
-| G2 | Capture 90 percent of human immunology, with evidence, in a formal model | the lowest of five shares, each stated in Lean with a paper: immune cells (CL, 576), processes (GO, 662), genes (GO annotation, 1,364), reactions (Reactome, 1,917), inborn errors (IUIS, 559); lists in `data/immunology/` | 14.4 percent, set by cells: cells 83 of 576 (14.4; 73 without mouse evidence), processes 258 of 662 (39.0), genes 1,364 of 1,364 (by construction), reactions 1,894 of 1,917 (98.8; 505 in full), inborn errors 438 of 559 (78.4). PRs 29 to 35, 39, 43, 48, 49, 51, 52, 54, 55, 57, 66 and 71 |
+| G2 | Capture 90 percent of human immunology, with evidence, in a formal model | the lowest of five shares, each stated in Lean with a paper: immune cells (CL, 576), processes (GO, 662), genes (GO annotation, 1,364), reactions (Reactome, 1,917), inborn errors (IUIS, 559); lists in `data/immunology/` | 16.0 percent, set by cells: cells 92 of 576 (16.0; 81 without mouse evidence), processes 258 of 662 (39.0), genes 1,364 of 1,364 (by construction), reactions 1,894 of 1,917 (98.8; 505 in full), inborn errors 438 of 559 (78.4). PRs 29 to 35, 39, 43, 48, 49, 51, 52, 54, 55, 57, 66, 71 and 72 |
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 0 of 100 small. Parkinson's lowest share 12.1 percent (symptoms, 15 of 124; 12 before G3.13b); steps 15.8, treatments 62.1, genes 73.3 percent |
 
 ## In progress
 
 - G2.9f papers for the 46 OMIM-disease inborn-error rows: Opus, delegated thread, 2026-12-12 14:40 UTC.
-- G2.16c HuBMAP ASCT+B markers for cells: Opus, delegated thread, 2026-12-12 15:34 UTC.
 
 ## Ready
 
@@ -113,15 +112,13 @@ Days 1 to 3:
   data show the step?
 - **G2.9i Three remaining ambiguous rows** (from G2.9g and G2.13c). POLR3A and SH2B3 fit no available candidate
   by inheritance. TRAF3 awaits the OMIM override decision under Blocked on Dan.
-- **G2.16b Checked quotes for the 18 cells' lineage and markers** (code; after G2.16). Neutrophil, granulocyte,
-  dendritic cell, alpha-beta T cell and 14 others have all three but no paper (`import_cl.py` prints them). Adapt the
-  G3.5 search and checker (`scripts/evidence/link_evidence.py`, built for causal links) to one is_a and one marker statement per cell; a
-  sound quote is a paper for that statement. Up to 18 cells. Skip if Dan allows the parent or child stand-in below.
-- **G2.16c HuBMAP ASCT+B tables as the paper for cell markers** (code, small; step out for G2.16b and G2.17e,
-  coordinator rule 4, 2026-12-12 14:0x UTC). HuBMAP's ASCT+B tables (CC BY 4.0, `hubmapconsortium.github.io/ccf-asct-reporter`,
-  blood, lymph node, spleen, thymus, bone marrow) give each cell type its CL id, marker genes (HGNC) and the DOIs that
-  support them. Count how many of the 576 immune cells, and of G2.16b's 18, gain a cited marker; CellMarker was set
-  aside for its licence (PR 39), these are not. Do this before G2.16b's search.
+- **G2.16b Checked quotes for the 33 cells' lineage (and markers)** (code; after G2.16; still needed after G2.16c,
+  PR 72). 33 cells now have all three but no paper on their lineage (`import_cl.py` prints them): G2.16's 18, plus 7
+  that HuBMAP gave their first marker (B cell, monocyte, regulatory T cell, leukocyte, ...) and 8 from later function
+  imports. HuBMAP closed none: 13 of the 33 already have a cited marker (`hubmap_markers` in `cells_stated.tsv`), so
+  they need only one is_a statement. Adapt the G3.5 search and checker (`scripts/evidence/link_evidence.py`, built
+  for causal links) to one is_a and, for the other 20, one marker statement per cell; a sound quote is a paper for that
+  statement. Skip if Dan allows the parent or child stand-in below.
 - **G2.17d Papers for the 11 functions the definitions state but their cited abstracts do not show** (bulk, small;
   from G2.17b, PR 52). Plasmablast and splenic marginal zone macrophage (no cited abstract says it), mature
   conventional dendritic cell, natural and CD8 CD25 regulatory T cells, tonsil centroblast, transitional and T1 B cells,
@@ -410,6 +407,13 @@ Any time:
 
 ## Done (last 7 days)
 
+- 2026-12-12 pull request 72 (G2.16c, Opus 5.5): HuBMAP ASCT+B tables as the paper for cell markers. **Cells share 83
+  to 92 of 576 (16.0 percent; 73 to 81 without mouse evidence); G2 moves with it.** 932 `cell expresses gene`
+  statements on 74 cells, each cited to its row's own reference (95 PubMed papers, species from MeSH); 7 tables
+  pinned (blood, two bone marrow, lymph node, spleen, thymus, tonsil). The 9 gains had a definition paper, lineage
+  and a function but no CL marker (macrophage, MAIT cell, cycling B cell, ...). DOI-only refs (preprints, an abstract,
+  books) do not count. G2.16b's 18: none closed (3 gain a marker; lineage still has no paper), so G2.16b still needs
+  its search, now for 33 cells.
 - 2026-12-12 pull request 70 (G1.9g, Opus 5.5): AQA section 3.8 plain rows. **G1 54.8 to 64.8 percent (165 to 195
   of 301); all 25 plain rows of 3.8 said whole** by Haiku and by Opus at the first reading, so every plain row of 3.2
   to 3.8 is whole. 203 claims, all compiled at the first build; 115 new terms (76 local). Two Opus reviewers: 15
