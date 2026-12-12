@@ -2,6 +2,14 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-12 (C11b: round-1 Attack studies out of the default build)
+
+- All nine round-1 studies and `BioLean.Proto.AttackRules` now build through `scripts/dev/lake.sh build Attack2`
+  alongside the nine program 11b studies. Verified the default target import closure excludes these modules.
+- A temporary definition in `Evidence.lean` triggered a default rebuild in 9 min 37 s (107 local modules built).
+  That is 12 min 22 s faster than C11's recorded 21 min 59 s on its earlier revision. The timing edit was reverted.
+- GitHub Actions still builds the default targets. Attack2's recorded 20.8 GB single-process peak exceeds the
+  15,700 MiB available on the runner measured in C10.
 ## 2026-12-12 (G2.13c, G2.9i: reviewed matches from UniProt disease notes)
 
 - **Inborn-errors share rose from 419 to 420 of 559 (75.1 percent).** The IUIS phenotypic classification gives
