@@ -15,11 +15,13 @@ open BioLean
 
 def hpoRelease : String := "HPO v2026-12-09"
 
-/-- The IUIS 2024 classification (Poli et al. 2025), author statement supported by traceable reference used in manual assertion (ECO:0000304); `how` says how the row
-was matched to its OMIM disease. -/
+/-- The IUIS 2024 classification (Poli et al. 2025), author statement supported by traceable reference used in manual assertion (ECO:0000304). -/
+def iuisEvidence (note : String) : Evidence :=
+  { pmid := 41608114, year := 2025, kind := .review, eco := some "ECO:0000304", note }
+
+/-- Evidence for the cause, with the method used to match the row to its disease. -/
 def iuis (how : String) : Evidence :=
-  { pmid := 41608114, year := 2025, kind := .review, eco := some "ECO:0000304",
-    note := s!"IUIS 2024 table; disease matched by {how}" }
+  iuisEvidence s!"IUIS 2024 table; disease matched by {how}"
 
 /-- Paper supporting a reviewed match between a UniProt disease and an IUIS row. -/
 def reviewedUniProt (pmid year : Nat) : Evidence :=
@@ -49,8 +51,19 @@ def causes (a : E .gene) (b : E .disease) := stmt (.rel ⟨.ro, 4013, false⟩ a
 /-- `disease` has phenotype (RO:0002200) `term`. -/
 def hasPhenotype (a : E .disease) (b : E .phenotype) := stmt (.rel ⟨.ro, 2200, false⟩ a b)
 
-/-- One inborn error of immunity: the IUIS row, its gene, OMIM disease(s), the cause, the broken steps (the gene's
-GO immune statements, reused from `BioLean.Immune.GO`) and the immune symptoms (HPO). -/
+/-- An IUIS table entry linked to its CL cell type. The description preserves the language of the source field,
+including qualifiers, subsets and function notes. -/
+structure CellCount where
+  cell : E .cellType
+  column : String
+  description : String
+  evidence : Evidence
+
+def cellCount (cell : E .cellType) (column description : String) : CellCount :=
+  ⟨cell, column, description, iuisEvidence s!"IUIS 2024 table; {column}"⟩
+
+/-- One inborn error of immunity: the IUIS row, its gene, matched diseases, cause, broken steps,
+immune symptoms and IUIS cell-count entries. -/
 structure Row where
   id : String
   gene : Option (E .gene)
@@ -58,6 +71,7 @@ structure Row where
   cause : List Statement
   steps : List Statement
   symptoms : List Statement
+  cellCounts : List CellCount
 
 def hasPaper (l : List Statement) : Bool := l.any (·.evidence.any (·.pmid != 0))
 

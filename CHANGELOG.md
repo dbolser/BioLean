@@ -29,6 +29,15 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
   remain conflicts. The reviewed rule requires a cited UniProt MIM id and a paper supporting the IUIS row's
   disease and inheritance before it can use the gene's sole OMIM candidate.
 
+## 2026-12-12 (G2.9e, IUIS cell-count links)
+
+- The pinned IUIS workbook adds 1,110 count-column entries linked to existing CL cell types across 461 of 559 inborn
+  errors. It has dedicated T-cell, B-cell and neutrophil fields. Explicit NK count descriptions in three other fields
+  supply NK links for 45 rows. Each entry cites the IUIS classification (PMID 41608114).
+- **All five G2 shares move by zero.** Cells remain the binding share at 83 of 576 (14.4 percent), with 73 without
+  mouse evidence. The cells bar uses lineage, markers and functions, and the inborn-errors bar uses a cited step and
+  immune symptom. Inborn errors remain at 420 of 559.
+
 ## 2026-12-12 (C13, model calls through subagents when `claude -p` cannot log in)
 
 - **One helper, `biolean/model_calls.py`, holds the route** PR 52 built for `def_functions.py`: a run with
