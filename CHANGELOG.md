@@ -2,6 +2,21 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-12 (G1.4b, the last plain rows of AQA section 3.1)
+
+- **G1 64.8 to 65.4 percent (195 to 197 of 301 AQA knowledge rows).** 40 of 3.1's 41 plain rows are now said whole by
+  Haiku and by Opus. Four rows needed only better claims (8 claims, one new term): cellulose named through its GO
+  biosynthetic process (ChEBI's label for cellulose is "(1->4)-beta-D-glucan"), DNA as the genome of every cellular
+  organism, RNA length as a number (most RNA molecules are 20 to 10,000 nucleotides), ATP synthase tied to
+  respiration in mitochondria and to photosynthesis in chloroplasts.
+- **The last plain row, 3.1.4.2-6 (ideas about enzymes revised over time), is history of ideas, not a "because".**
+  The core has no read-back for `Rivalry`; it keeps no claim. 3.1's other rows not whole are all pinned heading rows.
+- **The selector rerun cost two heading rows.** 3.1.3-6 lost the "compact energy store" fact for both judges (the "so"
+  between C-H bonds and energy per mass is C12's reason link); 3.1.3-9, the judge-noise row, went to in part for Haiku
+  only. 3.1.3-5 stayed whole. Facts stated in 3.1: 66 to 64 of 73.
+- **Bare claims are universal, a seventh time.** An Opus reviewer found "a genome inside a cell is DNA" false (RNA virus
+  and viroid genomes inside cells; now scoped to cellular organisms) and softened mitochondrial ATP synthase in
+  respiration to "most" (bloodstream trypanosomes run it in reverse). `docs/g1-judge.md`, "Section 3.1, the last plain rows".
 ## 2026-12-12 (G2.16c: HuBMAP ASCT+B tables as the paper for cell markers)
 
 - **Cells share: 83 to 92 of 576 (16.0 percent); without mouse evidence 73 to 81.** G2's headline moves with it. The

@@ -1021,3 +1021,41 @@ How the rows were written, for the next sections:
 - Life stage is the `lifeStage` slot (UBERON stages): `(@somatic_cell.inCtx { lifeStage := @adult_stage })`; "only
   in the early embryo" is `existence ends during` the cleavage stage plus a negated `existence overlaps` the adult stage.
 - A method AQA names is a narrow local process, not the general one, so its parts are not claimed of every method.
+
+## Section 3.1, the last plain rows (task G1.4b)
+
+**Answer: 40 of 3.1's 41 plain rows are now said whole by Haiku and by Opus, and G1 goes from 64.8 to 65.4 percent
+(195 to 197 of 301).** Four rows needed only better claims; the fifth, 3.1.4.2-6 ("ideas about how enzymes work have
+been revised over time"), has no claim: history of ideas is what the `Rivalry` layer holds, and it has no read-back
+(G1.4, "What the core could not say"). It is not a "because" row; nothing was forced onto it with local terms.
+
+| row | what was short | claims added (8 in all, `data/alevel/written/aqa-3.1.tsv`) |
+|---|---|---|
+| 3.1.2-7 cellulose from β-glucose | CHEBI:18246 reads back as "(1->4)-beta-D-glucan" (its ChEBI label; "Cellulose" is a synonym), so Haiku never saw cellulose named | cellulose biosynthetic process (GO:0030244) results in synthesis of the glucan |
+| 3.1.5.1-1 DNA stores, RNA carries | "every living cell" against our true "in most cases: cell has DNA" (mammalian red cells) | every cellular organism has DNA; the genome of a cellular organism is composed primarily of DNA |
+| 3.1.5.1-5 RNA is fairly short | only "shorter than DNA", not short in absolute terms | most RNA molecules are 20 to 10,000 nucleotides long |
+| 3.1.6-5 ATP synthase in both processes | no claim tied ATP synthase to respiration | ATP synthase in mitochondria (in most cases) takes part in respiration and in chloroplasts in photosynthesis; both make ATP from ADP and Pi |
+
+G1.9f's selector rerun had already made 3.1.2-1 and 3.1.4.2-2, two of G1.4's three "better claims" rows, whole. One
+new term, no new local term.
+
+**Review (bare claims are universal).** One Opus reviewer read the 8 claims: 1 false and fixed ("a genome in a cell is
+mostly DNA" also covers an RNA virus or viroid genome inside a cell; now scoped to cellular organisms), 1 softened
+(bloodstream *Trypanosoma brucei* runs its mitochondrial ATP synthase in reverse; now "most").
+
+**The selector rerun moved two pinned heading rows the other way.** 37 rows were reselected (retrieval runs over every
+compiled claim, so 8 new claims change many candidate lists). 3.1.3-6 lost F3 (many energy-rich C-H bonds make a
+compact store) for both judges: the claims say C-H bonds and more energy per mass, not the "so" between them, which is
+C12's reason link. 3.1.3-9 lost F1 (every fatty acid and the phosphate bond to glycerol) for Haiku only; Opus still says
+whole. Facts stated in 3.1: 66 to 64 of 73. Net gain 2, not 4.
+
+**The judge-noise rows.** 3.1.3-5 stayed whole for both judges. 3.1.3-9 moved whole to in part for Haiku (above).
+Elsewhere: Opus turned 3.2.1.3-5 (the history-of-science row that flips) to in part from a cached verdict, and
+3.8.4.3-2 (heading) from in part to not at all; the heading row 3.6.2.2-2 gained a selector claim (Haiku in part, Opus
+not at all). None of these is a G1 row change, since G1 counts Haiku.
+
+**Route.** C13's subagent route only: 3 Haiku batches for the selector (37 calls), 1 for the Haiku judge (11), 1 Opus
+batch for the second judge on the changed rows of 3.1, 3.5, 3.6 and 3.8 (11 calls, 2 of them fact lists, answered as
+fact lists). Every pending step ended at 0 wait on its first fill. `data/alevel/source/spec_verbatim.tsv` is git-ignored
+and was missing in a fresh worktree; `extract_spec.py` regenerated it from the pinned PDFs (hashes matched, `spec.tsv`
+unchanged).
