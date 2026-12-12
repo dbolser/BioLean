@@ -506,7 +506,7 @@ Any time:
 
 ## Done (last 7 days)
 
-- 2026-12-12 pull request PRNUM (G3.10c, Opus 5.5): rheumatoid arthritis's 12 DisMech step links, signed and searched.
+- 2026-12-12 pull request 96 (G3.10c, Opus 5.5): rheumatoid arthritis's 12 DisMech step links, signed and searched.
   **Steps 4 to 9 of 16 (25.0 to 56.2 percent); symptoms 10 of 45, genes 7 of 72, treatments 30 of 55 unchanged;
   lowest 9.7 percent (genes).** Rule 4: DisMech's own 5 quotes first, 1 sound. Pending route, subagents: Opus
   extraction (batches of 2), Haiku checker, Opus recheck: 116 quotes, 51 Haiku-sound, 39 Opus-kept, 3 more rejected on
