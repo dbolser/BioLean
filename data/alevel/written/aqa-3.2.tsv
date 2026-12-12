@@ -130,11 +130,63 @@ aqa-3.2.4-3.b	3.2.4-3	.rel #in @phagocytosis @pathogen	Phagocytes engulf pathoge
 aqa-3.2.4-3.c	3.2.4-3	.rel #precedes @phagocytosis @phagolysosome_fusion	Lysosomes then join the engulfed pathogen
 aqa-3.2.4-3.d	3.2.4-3	.effect @lysozyme .neg (.amount (@pathogen.inCtx { cellType := @phagocyte }))	Lysozymes destroy the ingested pathogen
 aqa-3.2.4-3.e	3.2.4-3	.rel #part @phagocyte @lysozyme	Phagocytes have lysozymes
-aqa-3.2.4-6.a	3.2.4-6	.effect @helper_t .pos (.process (@cell_activation.inCtx { cellType := @cytotoxic_t }))	Helper T cells activate cytotoxic T cells
-aqa-3.2.4-6.b	3.2.4-6	.effect @helper_t .pos (.process (@cell_activation.inCtx { cellType := @b_cell }))	Helper T cells activate B cells
-aqa-3.2.4-6.c	3.2.4-6	.effect @helper_t .pos (.process (@cell_activation.inCtx { cellType := @phagocyte }))	Helper T cells activate phagocytes
-aqa-3.2.4-8.a	3.2.4-8	.rel #derives @plasma_cell @b_cell	Plasma cells come from B cells
-aqa-3.2.4-8.b	3.2.4-8	.rel #cap @plasma_cell @ig_production	Plasma cells make antibodies
+aqa-3.2.4-4.a	3.2.4-4	.rel #isa @helper_t @t_cell	Helper T cells are T cells
+aqa-3.2.4-4.b	3.2.4-4	.rel #isa @cytotoxic_t @t_cell	Cytotoxic T cells are T cells
+aqa-3.2.4-4.c	3.2.4-4	.rel #part @t_cell @tcr	A T cell has T cell receptors on its surface
+aqa-3.2.4-4.d	3.2.4-4	.rel #char @tcr @antigen_specific	Each T cell receptor fits one antigen
+aqa-3.2.4-4.e	3.2.4-4;3.2.4-5	.quant .some (.rel #isa @phagocyte @apc)	Some phagocytes are antigen-presenting cells
+aqa-3.2.4-4.f	3.2.4-4;3.2.4-5	.rel #cap @apc @antigen_presentation	Antigen-presenting cells present antigens
+aqa-3.2.4-4.g	3.2.4-4;3.2.4-5	.rel #precedes (@phagocytosis.inCtx { cellType := @phagocyte }) (@antigen_presentation.inCtx { cellType := @phagocyte })	A phagocyte presents a pathogen's antigens after engulfing it
+aqa-3.2.4-4.h	3.2.4-4;3.2.4-5	.rel #loc (@antigen.refine #partof @apc) @cell_surface	The presented antigens sit on the surface of the presenting cell
+aqa-3.2.4-4.i	3.2.4-4;3.2.4-5	.rel #molint @tcr (@antigen.refine #partof @apc)	A T cell receptor binds an antigen on a presenting cell
+aqa-3.2.4-4.j	3.2.4-4;3.2.4-5	.effect @apc .pos (.process (@t_cell_activation.inCtx { cellType := @helper_t }))	Antigen-presenting cells activate helper T cells
+aqa-3.2.4-4.k	3.2.4-4;3.2.4-7	.effect @antigen .pos (.process @clonal_selection)	An antigen sets off clonal selection
+aqa-3.2.4-4.l	3.2.4-4	.rel #hasp @clonal_selection @t_cell	T cells take part in clonal selection
+aqa-3.2.4-4.m	3.2.4-4	.rel #precedes @clonal_selection @t_cell_proliferation	Clonal selection comes before the selected T cells divide
+aqa-3.2.4-4.n	3.2.4-4	.effect @t_cell_activation .pos (.process @t_cell_proliferation)	Activated T cells divide
+aqa-3.2.4-4.o	3.2.4-4	.rel #part @t_cell_proliferation (@mitosis.inCtx { cellType := @t_cell })	T cells divide by mitosis
+aqa-3.2.4-4.p	3.2.4-4	.rel #out @t_cell_proliferation @t_cell_clone	Their division gives a clone of T cells
+aqa-3.2.4-4.q	3.2.4-4	.rel #char @t_cell_clone @genetically_identical	The cells of a T cell clone are genetically identical
+aqa-3.2.4-4.r	3.2.4-4	.rel #char @t_cell_clone @antigen_specific	The cells of a T cell clone fit the same antigen
+aqa-3.2.4-4.s	3.2.4-4;3.2.4-7	.rel #cap @helper_t @cytokine_production	Helper T cells release cytokines
+aqa-3.2.4-4.t	3.2.4-4;3.2.4-7	.effect @cytokine .pos (.process @b_cell_proliferation)	Cytokines stimulate B cells to divide
+aqa-3.2.4-4.u	3.2.4-4	.effect @cytokine .pos (.process (@t_cell_proliferation.inCtx { cellType := @cytotoxic_t }))	Cytokines stimulate cytotoxic T cells to divide
+aqa-3.2.4-4.v	3.2.4-4	.effect @cytokine .pos (.process @phagocytosis)	Cytokines stimulate phagocytes to engulf pathogens
+aqa-3.2.4-4.w	3.2.4-4	.rel #cap @cytotoxic_t @t_cell_cytotoxicity	Cytotoxic T cells kill cells
+aqa-3.2.4-4.x	3.2.4-4	.rel #molint (@tcr.refine #partof @cytotoxic_t) (@antigen.refine #partof @infected_cell)	A cytotoxic T cell binds an antigen on an infected body cell
+aqa-3.2.4-4.y	3.2.4-4	.rel #part @cytotoxic_t @perforin	Cytotoxic T cells hold perforin
+aqa-3.2.4-4.z	3.2.4-4	.effect @perforin .pos (.process (@pore_formation.inCtx { cellType := @infected_cell }))	Perforin makes holes in the infected cell's surface membrane
+aqa-3.2.4-4.za	3.2.4-4	.effect (@pore_formation.inCtx { cellType := @infected_cell }) .pos (.process (@cell_death.inCtx { cellType := @infected_cell }))	The holes kill the infected cell
+aqa-3.2.4-4.zb	3.2.4-4	.effect @cytotoxic_t .neg (.amount @infected_cell)	Cytotoxic T cells destroy infected body cells
+aqa-3.2.4-4.zc	3.2.4-4	.rel #isa @t_cell_immunity @adaptive_response	The cell-mediated response is an adaptive immune response
+aqa-3.2.4-4.zd	3.2.4-4	.rel #hasp @t_cell_immunity @t_cell	T cells carry out the cell-mediated response
+aqa-3.2.4-4.ze	3.2.4-4	.rel #part @t_cell_immunity @t_cell_activation	The cell-mediated response includes T cell activation
+aqa-3.2.4-4.zf	3.2.4-4	.rel #part @t_cell_immunity @t_cell_cytotoxicity	The cell-mediated response includes killing infected cells
+aqa-3.2.4-6.a	3.2.4-6;3.2.4-4	.effect @helper_t .pos (.process (@cell_activation.inCtx { cellType := @cytotoxic_t }))	Helper T cells activate cytotoxic T cells
+aqa-3.2.4-6.b	3.2.4-6;3.2.4-4;3.2.4-7	.effect @helper_t .pos (.process (@cell_activation.inCtx { cellType := @b_cell }))	Helper T cells activate B cells
+aqa-3.2.4-6.c	3.2.4-6;3.2.4-4	.effect @helper_t .pos (.process (@cell_activation.inCtx { cellType := @phagocyte }))	Helper T cells activate phagocytes
+aqa-3.2.4-7.a	3.2.4-7	.rel #isa @b_cell_immunity @adaptive_response	The humoral response is an adaptive immune response
+aqa-3.2.4-7.b	3.2.4-7	.rel #hasp @b_cell_immunity @b_cell	B cells carry out the humoral response
+aqa-3.2.4-7.c	3.2.4-7	.rel #part @b_cell_immunity @ig_production	The humoral response includes making antibodies
+aqa-3.2.4-7.d	3.2.4-7	.rel #part @b_cell @bcr	A B cell has receptors on its surface
+aqa-3.2.4-7.e	3.2.4-7	.rel #char @bcr @antigen_specific	Each B cell receptor fits one antigen
+aqa-3.2.4-7.f	3.2.4-7	.rel #molint @bcr @antigen	A B cell receptor binds its antigen
+aqa-3.2.4-7.g	3.2.4-7	.rel #cap @b_cell @antigen_presentation	B cells present antigens
+aqa-3.2.4-7.h	3.2.4-7	.rel #hasp @clonal_selection @b_cell	B cells take part in clonal selection
+aqa-3.2.4-7.i	3.2.4-7	.rel #precedes @clonal_selection @b_cell_proliferation	Clonal selection comes before the selected B cells divide
+aqa-3.2.4-7.j	3.2.4-7	.effect @b_cell_activation .pos (.process @b_cell_proliferation)	Activated B cells divide
+aqa-3.2.4-7.k	3.2.4-7	.rel #part @b_cell_proliferation (@mitosis.inCtx { cellType := @b_cell })	B cells divide by mitosis
+aqa-3.2.4-7.l	3.2.4-7	.rel #out @b_cell_proliferation @b_cell_clone	Their division gives a clone of B cells
+aqa-3.2.4-7.m	3.2.4-7	.rel #char @b_cell_clone @genetically_identical	The cells of a B cell clone are genetically identical
+aqa-3.2.4-7.n	3.2.4-7	.rel #potential @b_cell_clone @plasma_cell	Cells of the clone become plasma cells
+aqa-3.2.4-7.o	3.2.4-7	.rel #potential @b_cell_clone @memory_b_cell	Cells of the clone become memory B cells
+aqa-3.2.4-7.p	3.2.4-7	.rel #derives @plasma_cell_clone @b_cell_clone	A plasma cell clone comes from a B cell clone
+aqa-3.2.4-7.q	3.2.4-7	.rel #out (@ig_production.inCtx { cellType := @plasma_cell_clone }) @monoclonal_antibody	A plasma cell clone releases monoclonal antibodies
+aqa-3.2.4-7.r	3.2.4-7	.rel #char @monoclonal_antibody @identical_structure	Monoclonal antibodies are identical
+aqa-3.2.4-7.s	3.2.4-7	.rel #char @monoclonal_antibody @antigen_specific	Monoclonal antibodies fit one antigen
+aqa-3.2.4-7.t	3.2.4-7	.rel #loc @antibody @blood	Antibodies are carried in the blood
+aqa-3.2.4-8.a	3.2.4-8;3.2.4-7	.rel #derives @plasma_cell @b_cell	Plasma cells come from B cells
+aqa-3.2.4-8.b	3.2.4-8;3.2.4-7	.rel #cap @plasma_cell @ig_production	Plasma cells make antibodies
 aqa-3.2.4-8.c	3.2.4-8	.rel #out @ig_production @antibody	Making immunoglobulin gives antibodies
 aqa-3.2.4-8.d	3.2.4-8	.effect @antigen .pos (.process @ig_production)	An antigen sets off the making of antibodies
 aqa-3.2.4-8.e	3.2.4-8	.rel #char @antibody @antigen_specific	An antibody is specific to one antigen
@@ -162,14 +214,14 @@ aqa-3.2.4-10.f	3.2.4-10;3.2.4-9	.atLeast @antibody @antigen_binding_site 2	Each 
 aqa-3.2.4-10.g	3.2.4-10	.effect (@agglutination.inCtx { taxon := @bacteria }) .pos (.process @phagocytosis)	Clumped bacteria are engulfed by phagocytes
 aqa-3.2.4-10.h	3.2.4-10	.effect @ag_ab_complex .pos (.process @phagocytosis)	Antibodies bound to bacteria lead to their phagocytosis
 aqa-3.2.4-11.a	3.2.4-11	.rel #isa @memory_b_cell @b_cell	A memory B cell is a B cell
-aqa-3.2.4-11.b	3.2.4-11	.rel #derives @memory_t_cell @t_cell	Memory T cells come from T cells
+aqa-3.2.4-11.b	3.2.4-11;3.2.4-4	.rel #derives @memory_t_cell @t_cell	Memory T cells come from T cells
 aqa-3.2.4-11.c	3.2.4-11	.rel #isa @primary_response @adaptive_response	The primary response is an adaptive immune response
 aqa-3.2.4-11.d	3.2.4-11	.rel #isa @secondary_response @adaptive_response	The secondary response is an adaptive immune response
 aqa-3.2.4-11.e	3.2.4-11	.rel #precedes @primary_response @secondary_response	The primary response comes before the secondary response to the same antigen
 aqa-3.2.4-11.f	3.2.4-11	.rel #hasp @primary_response @plasma_cell	Plasma cells take part in the primary response
 aqa-3.2.4-11.g	3.2.4-11	.rel #part @primary_response @ig_production	The primary response includes making antibodies
 aqa-3.2.4-11.h	3.2.4-11	.rel #formed @memory_b_cell @primary_response	Memory B cells are formed in the primary response
-aqa-3.2.4-11.i	3.2.4-11	.rel #formed @memory_t_cell @primary_response	Memory T cells are formed in the primary response
+aqa-3.2.4-11.i	3.2.4-11;3.2.4-4	.rel #formed @memory_t_cell @primary_response	Memory T cells are formed in the primary response
 aqa-3.2.4-11.j	3.2.4-11	.rel #char @memory_b_cell @long_lived	Memory B cells live a long time
 aqa-3.2.4-11.k	3.2.4-11	.rel #char @memory_t_cell @long_lived	Memory T cells live a long time
 aqa-3.2.4-11.l	3.2.4-11	.rel #hasp @secondary_response @memory_b_cell	Memory B cells take part in the secondary response

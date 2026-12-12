@@ -1008,3 +1008,26 @@ axon	component	GO:0030424	axon
 axon_terminus	component	GO:0043679	axon terminus
 muscle_fibre	cellType	CL:0008002	skeletal muscle fiber
 schwann_cell	cellType	CL:0002573	Schwann cell
+apc	cellType	CL:0000145	professional antigen presenting cell
+antigen_presentation	process	GO:0019882	antigen processing and presentation
+t_cell_activation	process	GO:0042110	T cell activation
+b_cell_activation	process	GO:0042113	B cell activation
+t_cell_proliferation	process	GO:0042098	T cell proliferation
+b_cell_proliferation	process	GO:0042100	B cell proliferation
+tcr	component	GO:0042101	T cell receptor complex
+bcr	component	GO:0019815	B cell receptor complex
+t_cell_cytotoxicity	process	GO:0001913	T cell mediated cytotoxicity
+t_cell_immunity	process	GO:0002456	T cell mediated immunity
+b_cell_immunity	process	GO:0019724	B cell mediated immunity
+cytokine_production	process	GO:0001816	cytokine production
+cell_death	process	GO:0008219	cell death
+perforin	protein	PR:000003466	perforin-1
+cytokine	protein	BLN:cytokine	cytokine
+clonal_selection	process	BLN:clonal_selection	clonal selection of lymphocytes
+t_cell_clone	cellType	BLN:t_cell_clone	T cell clone
+b_cell_clone	cellType	BLN:b_cell_clone	B cell clone
+plasma_cell_clone	cellType	BLN:plasma_cell_clone	plasma cell clone
+genetically_identical	phenotype	BLN:genetically_identical	genetically identical cells
+identical_structure	phenotype	BLN:identical_structure	identical structure of molecules
+infected_cell	cellType	BLN:infected_cell	body cell infected by a pathogen
+pore_formation	process	BLN:pore_formation	formation of pores in a cell surface membrane

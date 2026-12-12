@@ -1323,3 +1323,38 @@ The other 3 rows kept their verdicts: 3.2.4-4 not at all (Opus not at all to in 
 selection and what helper and cytotoxic T cells do are still missing), 3.2.4-7 in part (B cells, clonal selection and
 plasma cell clones), 3.6.4.2-1 whole. 6 rows now take the Opus tie-break, down from 8: the 5 whole ones left (3.1.4.1-9,
 3.1.4.2-5, 3.2.1.3-5, 3.3.1-2, 3.8.3-4) and 3.2.4-11. 3.1's pinned rows unchanged (66 of 73 facts).
+
+## The T and B cell responses, written (task G1.12l)
+
+The same recipe on the two immune heading rows G1.12k left short. Opus's saved reasons named the gaps: for 3.2.4-4
+(T cells), activation by antigen-presenting cells, clonal selection, and what helper and cytotoxic T cells do; for
+3.2.4-7 (B cells), B cells themselves, clonal selection, plasma cells and the release of monoclonal antibodies by a
+clone. 52 claims (9 new local terms, 14 ontology terms, cell death already in the textbook rounds: CL professional antigen presenting cell; GO antigen
+processing and presentation, T and B cell activation and proliferation, T and B cell receptor complexes, T cell
+mediated cytotoxicity, T and B cell mediated immunity, cytokine production, cell death; PR perforin-1), and 7 earlier
+claims tagged to the rows (helper T cells activate cytotoxic T cells, B cells and phagocytes; memory T cells come from
+T cells and form in the primary response; plasma cells come from B cells and make antibodies). The 6 claims about
+antigen-presenting cells are tagged to 3.2.4-5 too (what antigen-presenting cells do), a heading row with no claim
+until now. None needed a new construct.
+
+| row | claims (read back) |
+|---|---|
+| 3.2.4-4 | helper and cytotoxic T cells are T cells; a T cell has T cell receptors, each specific to one antigen; some phagocytes are antigen-presenting cells, which present antigen on their surface after phagocytosis; the receptor binds that antigen and the presenting cell activates helper T cells; antigen sets off clonal selection, which precedes T cell proliferation by mitosis into a clone, genetically identical and specific to one antigen; helper T cells make cytokines, which raise B cell and cytotoxic T cell proliferation and phagocytosis; a cytotoxic T cell binds antigen on an infected body cell, holds perforin, which makes pores in that cell's membrane and so kills it; the cell-mediated response (T cell mediated immunity) is adaptive and includes T cell activation and cytotoxicity |
+| 3.2.4-7 | the humoral response (B cell mediated immunity) is adaptive, carried out by B cells, and includes antibody production; a B cell has receptors specific to one antigen that bind it, and presents antigen; B cells take part in clonal selection, which precedes B cell proliferation by mitosis into a genetically identical clone; the clone develops into plasma cells and memory B cells; a plasma cell clone comes from a B cell clone and releases monoclonal antibodies, identical and specific to one antigen; antibodies are in the blood |
+
+**Selector.** One round, 42 Haiku calls (the rows that met a new candidate): 5 rows gained claims and none lost one.
+Besides the 3 rows: 3.2.3-1 (a membrane claim of 3.1.3-9) and 3.8.4.1-7 (one of its own claims); both stay whole.
+
+**Result. G1 207 to 210 of 301 (68.8 to 69.8 percent; in part 51 to 50, not at all 11 to 10, no claim 32 to 31).**
+5 rows judged again (3 Haiku draws each, 15 calls), and the Opus second-judge files refreshed on the same 5 (5 calls).
+No draws split, so no tie-break. All through the subagent route.
+
+| row | Haiku before | Haiku draws now | now | Opus before | Opus now |
+|---|---|---|---|---|---|
+| 3.2.4-4 | not at all (partly, no, no) | yes, yes, yes | whole | in part | whole |
+| 3.2.4-7 | in part (partly, partly, partly) | yes, yes, yes | whole | in part | whole |
+| 3.2.4-5 | no claim | yes, yes, yes | whole | none | whole |
+| 3.2.3-1 | whole | yes, yes, yes | whole | whole | whole |
+| 3.8.4.1-7 | whole | yes, yes, yes | whole | whole | whole |
+
+Haiku and Opus now agree on all 38 judgeable rows of 3.2. Rows that take the tie-break stay at 6.
