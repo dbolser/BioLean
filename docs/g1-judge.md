@@ -263,11 +263,8 @@ short OCR statement. It is replaced by "[...]" in `3.1-pruned-opus.tsv`. The sco
 was computed before the replacement. `write_facts.py` now replaces such runs when it writes a
 list, and the copy test reads every file in `data/alevel/trials/`.
 
-**What to try next (task G1.13a2).** Ask the writers and the merger for atomic facts: one statement
-each, about 20 words at most, no "so ... and ..." chains. Let a row that names many items have more
-than 8 facts. Then rerun the merge route on 3.1 twice, to see the noise. The other option is to
-accept the merge route at 88 to 89 percent and rely on the person check (step 5 above). That is
-Dan's call.
+**What was tried next:** atomic facts, task G1.13a2, below. The other option is to accept the
+merge route at 88 to 89 percent and rely on the person check (step 5 above). That is Dan's call.
 
 ```bash
 W="uv run python scripts/coverage/write_facts.py"; T=data/alevel/trials
@@ -280,4 +277,66 @@ $W score --model haiku --reverse --draft $T/3.1-merged-opus.tsv --out $T/3.1-mer
 # xfold: each half written with --only <its spec ids> --examples data/alevel/required_facts.tsv,
 # the two halves joined into one file, then pruned, merged and scored as above
 $W report $T/3.1-merged-opus.tsv $T/3.1-merged-opus-score-haiku.tsv
+```
+
+### Atomic facts, run twice (task G1.13a2)
+
+**No-go, and worse than G1.13a.** The writers and the merger were asked for atomic facts: one
+statement each, about 20 words at most, and more than 8 facts only on a row that names many items
+(`write_facts.py --atomic`, prompts `g1-*-v2`). The merge route (Sonnet and Opus write, Opus
+merges, Haiku scores) ran twice on the 12 heading rows of section 3.1. The bar: in both runs at
+least 90 percent of the 73 hand-written facts stated, and no row more than 1.5 times its
+hand-written count.
+
+| run | facts | most in a row | rows over 1.5 times | hand-written facts stated (Haiku; second Haiku pass) | merged facts the hand-written list states | route cost |
+|---|---:|---:|---:|---:|---:|---:|
+| G1.13a merge (v1 prompts) | 86 | 8 | 2 | 64 (87.7 percent); 64 | 35 of 86 (41 percent) | $1.12 |
+| atomic, run 1 | 123 | 17 | 8 | 58 (79.5 percent); 60 | 72 of 123 (58.5 percent) | $1.04 |
+| atomic, run 2 | 128 | 19 | 8 | 60 (82.2 percent); 59 | 72 of 128 (56.2 percent) | $1.06 |
+
+Single writers, atomic: Sonnet 57 and 59, Opus 56 and 58. The trial cost $2.26 in API calls
+(writing, merging and all scoring). Every list, note and score is in `data/alevel/trials/`
+(`3.1-atomic-r1-*`, `3.1-atomic-r2-*`), and `tests/test_write_facts.py` pins the numbers.
+
+- **The facts did get atomic,** about 15 words against 23 (hand-written: 18), and only 3 to 5 of
+  each list run past 20 words. But the lists grew to 1.7 times the hand-written count, so 8 of 12
+  rows break the 1.5 times bar. G1 counts a row only when every fact is stated in Lean, so a longer
+  list makes G1 harder. The G1.13a merge also breaks that bar, on 2 rows.
+- **Fewer hand-written facts stated, not more.** The hand-written facts often hold two details
+  ("non-polar and has no charged group"); atomic model facts state one detail each, and the judge
+  wants every detail. Reverse scoring improved (41 to 57 percent): the hand-written list now states
+  more of the model's facts.
+- **Noise.** The two runs differ by 2 in the total, but only 52 hand-written facts are stated in
+  both; 14 are stated in one run only. Scoring the same list again with Haiku moves 3 or 4 facts and
+  the total by 1 or 2 (the G1.13a merge rescored at 64 again). So 88 against 90 is within the noise
+  of one run.
+- **Off-row facts are few.** Two independent readers (Opus agents, reading each fact against the
+  row's paraphrase, one strict and one reading as a teacher) labelled every merged fact. Run 1:
+  strict reader 4 off the row, teacher 0, both 0. Run 2: 2, 1 and 1 (pH breaking ionic bonds, filed
+  under the protein-bonds row). None past A-level, none wrong. The extra facts are on the row: the
+  models split the content finer than the hand-written list, not wider.
+- **Most misses are close calls.** A third reader checked each hand-written fact Haiku marked as
+  missed. Run 1: 3 really missing, 12 close calls (a detail such as "charged", "in proportion" or
+  "three phosphate groups" left out). Run 2: 2 really missing, 10 close calls, 1 the judge got
+  wrong. Counting close calls as stated, run 1 states 70 of 73 and run 2 71; the G1.13a merge,
+  checked by hand, 69. These readers are models, not a person.
+
+**Conclusion.** Atomic prompts do not help; `write_facts.py` keeps the v1 prompts as its default.
+Every route tried states all but 2 to 4 of the 73 hand-written facts in substance. What separates
+88 from 90 percent is grain (how many details one fact holds) and the judge's strictness on detail,
+and that gap is inside the run-to-run noise. Hand-writing the other 109 rows would buy agreement
+with one author's grain, not more biology. The better route is for Dan to accept the G1.13a merge
+route (v1 prompts) at about 88 percent, with the person check of 20 rows as the safeguard. It
+costs about $10 for the 109 rows, plus about $0.20 for the Haiku controls.
+
+```bash
+W="uv run python scripts/coverage/write_facts.py"; T=data/alevel/trials
+for r in 1 2; do
+  $W write --atomic --section 3.1 --model claude-sonnet-5-5 --out $T/3.1-atomic-r$r-written-sonnet.tsv
+  $W write --atomic --section 3.1 --model claude-opus-5-5 --out $T/3.1-atomic-r$r-written-opus.tsv
+  $W prune --atomic --model claude-opus-5-5 --draft $T/3.1-atomic-r$r-written-sonnet.tsv $T/3.1-atomic-r$r-written-opus.tsv --out $T/3.1-atomic-r$r-merged-opus.tsv
+  $W score --model haiku --draft $T/3.1-atomic-r$r-merged-opus.tsv --out $T/3.1-atomic-r$r-merged-opus-score-haiku.tsv
+  $W score --model haiku --reverse --draft $T/3.1-atomic-r$r-merged-opus.tsv --out $T/3.1-atomic-r$r-merged-opus-reverse-haiku.tsv
+done
+# -offrow.tsv and -misses.tsv are the readers' labels; -score-haiku2.tsv is the second Haiku pass
 ```

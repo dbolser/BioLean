@@ -2,7 +2,7 @@
 
 Route (`docs/g1-judge.md`, "Finishing the other seven sections"): one model writes facts for each
 heading row from our paraphrase and its own biology knowledge, a second model prunes them to
-A-level depth and the row's scope (at most 8 a row), and the draft is checked before it is copied
+A-level depth and the row's scope (at most 8 a row; `--atomic` for one statement a fact), and the draft is checked before it is copied
 into `data/alevel/required_facts.tsv`. The models see only our paraphrase and topic title: never
 the board's wording, a textbook or a mark scheme, and never the pinned facts they are scored against.
 They run through the `claude` CLI with no tools, so they cannot read the repository.
@@ -34,17 +34,54 @@ import judge
 
 ROOT = facts_mod.ROOT
 MAX_FACTS = 8
-WRITE_PROMPT_VERSION = "g1-write-v1"
-WRITE_EXAMPLES_PROMPT_VERSION = "g1-write-examples-v1"
-PRUNE_PROMPT_VERSION = "g1-prune-v1"
-MERGE_PROMPT_VERSION = "g1-merge-v1"
+ATOMIC_WORDS = 20  # the length an atomic fact aims for; facts_mod.MAX_FACT_WORDS is the hard limit
+MAX_RATIO = 1.5  # G1.13a2's bar: no row may have more than 1.5 times its pinned count
 DRAFT_COLUMNS = ["board", "spec_id", "fact_id", "fact", "origin", "model", "prompt_version", "cost_usd"]
 SCORE_COLUMNS = ["board", "spec_id", "model", "pinned", "stated", "facts_stated", "cost_usd", "reason"]
 
-RULES = f"""\
-Rules for each fact:
+# Two prompt sets. v1 (G1.13a) caps a row at 8 facts; the models then pack 2 or 3 statements into a
+# fact. "atomic" (v2, G1.13a2, `--atomic`) asks for one statement a fact and lets a row with many
+# items have more than 8. Atomic lists were 1.7 times the pinned count and stated fewer pinned facts
+# (58 and 60 of 73 against 64), so v1 stays the default (`docs/g1-judge.md`).
+_FACT_RULE = {
+    False: f"""\
 - One sentence of at most {facts_mod.MAX_FACT_WORDS} words that states one true thing: a structure, \
-a relation, a cause, a quantity. No instructions, no questions, no "students should".
+a relation, a cause, a quantity. No instructions, no questions, no "students should".""",
+    True: f"""\
+- Atomic: one sentence that states one true thing: one structure, one relation, one cause or one \
+quantity. Aim for {ATOMIC_WORDS} words or fewer, never more than {facts_mod.MAX_FACT_WORDS}. Do not \
+chain statements with "and", "so ... and ...", "which" or a semicolon: write two facts instead. No \
+instructions, no questions, no "students should".""",
+}
+_COUNT_RULE = {
+    False: f"- At most {MAX_FACTS} facts for the row; fewer is better when they cover the row.",
+    True: f"""\
+- As few facts as cover the row. Usually {MAX_FACTS} or fewer; a row that names many separate items \
+(several molecules, bonds or properties) may need one fact per item and so more than {MAX_FACTS}. \
+Never pad a row: a fact the row does not need is a cost, not a bonus.""",
+}
+_XYLEM_3 = {
+    False: """\
+3. Lignin in the walls of xylem vessels strengthens them, so they do not collapse under the tension \
+of the water column.""",
+    True: "3. Lignin strengthens the walls of xylem vessels so they do not collapse under tension.",
+}
+_SPLIT_RULE = {
+    False: "- Split a fact that states two things the row needs separately; merge two facts that say one thing.",
+    True: """\
+- Split a fact that chains two statements into atomic facts, but only when the row needs both; \
+drop the half it does not need. Merge two facts that say one thing.""",
+}
+_KEEP_RULE = {
+    False: f"- Keep at most {MAX_FACTS} facts.",
+    True: f"- Keep as few facts as cover the row; more than {MAX_FACTS} only when the row names many separate items.",
+}
+
+
+def rules(atomic: bool) -> str:
+    return f"""\
+Rules for each fact:
+{_FACT_RULE[atomic]}
 - A-level depth (UK, ages 16 to 18): what a strong A-level answer states, nothing a university course \
 adds (no named residues, no extra enzymes, no history beyond what the row asks).
 - It stands alone: it names its own subject and never points back ("this", "these bonds", "it") to \
@@ -52,64 +89,82 @@ another fact, because each fact is checked on its own.
 - Only what the row asks for. Each extra fact makes the row harder to cover; leave out true facts \
 that belong to a neighbouring topic.
 - Together the facts must say everything the row asks for.
-- At most {MAX_FACTS} facts for the row; fewer is better when they cover the row.
+{_COUNT_RULE[atomic]}
 - Your own plain words, written from your biology knowledge. Do not quote or imitate an exam \
 board's specification, a textbook or a mark scheme."""
 
-WRITE_SYSTEM_PROMPT = f"""\
+
+def _write_head(atomic: bool) -> str:
+    return f"""\
 You write the required facts for one row of an A-level biology specification. The row is given in \
 our own paraphrase; it names a topic or sets a task and does not state the biology itself. The \
 required facts are the short list of statements that a complete A-level answer to the row must \
 contain.
 
-{RULES}
+{rules(atomic)}
 
+"""
+
+
+def write_prompt(atomic: bool = False) -> str:
+    return _write_head(atomic) + f"""\
 An example of the grain wanted, for a different row ("How the structure of xylem vessels suits \
 them to carry water"):
 1. Xylem vessels are long tubes made of dead cells joined end to end with no end walls.
 2. Xylem vessels have no cytoplasm, so water flows through them without obstruction.
-3. Lignin in the walls of xylem vessels strengthens them, so they do not collapse under the tension \
-of the water column.
+{_XYLEM_3[atomic]}
 4. Pits in the walls of xylem vessels let water pass sideways between neighbouring vessels.
 
 Return the facts in a sensible teaching order."""
 
-_WRITE_HEAD = WRITE_SYSTEM_PROMPT.split("An example of the grain")[0]
 
-
-def write_examples_prompt(examples: list[tuple[str, tuple[tuple[str, str], ...]]]) -> str:
+def write_examples_prompt(examples: list[tuple[str, tuple[tuple[str, str], ...]]], atomic: bool = False) -> str:
     """The writing prompt with pinned rows as the examples of grain in place of the xylem row:
     the route for a new section, which shows the writer a section already pinned."""
-    lines = [_WRITE_HEAD + "Examples of the grain wanted, from other rows of the same specification:"]
+    lines = [_write_head(atomic) + "Examples of the grain wanted, from other rows of the same specification:"]
     for paraphrase, facts in examples:
         lines += ["", f'Row: "{paraphrase}"', *(f"{i}. {f}" for i, (_, f) in enumerate(facts, 1))]
     return "\n".join(lines) + "\n\nReturn the facts in a sensible teaching order."
 
-PRUNE_SYSTEM_PROMPT = f"""\
+
+def prune_prompt(atomic: bool = False) -> str:
+    return f"""\
 You review a draft list of required facts for one row of an A-level biology specification. The row \
 is given in our own paraphrase; it names a topic or sets a task. The required facts are the short \
 list of statements that a complete A-level answer to the row must contain. Another model wrote the \
 draft from the row alone.
 
-{RULES}
+{rules(atomic)}
 
 Review the draft against these rules:
 - Drop a fact that goes past A-level, falls outside what the row asks, or repeats another fact.
-- Split a fact that states two things the row needs separately; merge two facts that say one thing.
+{_SPLIT_RULE[atomic]}
 - Rewrite a fact that points back to another fact, is vague, or is wrong, so that it is correct \
 and stands alone.
 - Add a fact only when the row plainly asks for something the draft leaves out.
-- Keep at most {MAX_FACTS} facts.
+{_KEEP_RULE[atomic]}
 
 For each fact you return, say where it came from: "kept" (unchanged), "edited" (reworded, split or \
 merged from the draft) or "added" (new). Give a short note on what you dropped and why."""
+
 
 MERGE_NOTE = """\
 Here you get two drafts for the row, written independently by two models. They overlap and each \
 may hold facts the other misses. Merge them into one list under the same rules: keep each fact \
 the row needs once, in its clearest form, whichever draft it came from. "kept" means unchanged \
 from either draft."""
-MERGE_SYSTEM_PROMPT = f"{PRUNE_SYSTEM_PROMPT}\n\n{MERGE_NOTE}"
+
+
+def merge_prompt(atomic: bool = False) -> str:
+    return f"{prune_prompt(atomic)}\n\n{MERGE_NOTE}"
+
+
+def prompt_version(step: str, atomic: bool) -> str:
+    """step is write, write-examples, prune or merge: g1-<step>-v1, or -v2 for the atomic prompts."""
+    return f"g1-{step}-v{2 if atomic else 1}"
+
+
+WRITE_SYSTEM_PROMPT, PRUNE_SYSTEM_PROMPT, MERGE_SYSTEM_PROMPT = write_prompt(), prune_prompt(), merge_prompt()
 
 WRITE_SCHEMA = {
     "type": "object",
@@ -204,13 +259,13 @@ def cmd_write(args: argparse.Namespace) -> None:
     if args.only:
         rows = [r for r in rows if r["spec_id"] in set(args.only)]
     judge.board_wording()  # fail before any paid call if facts cannot be checked for copied wording
-    system, version = WRITE_SYSTEM_PROMPT, WRITE_PROMPT_VERSION
+    system, version = write_prompt(args.atomic), prompt_version("write", args.atomic)
     if args.examples:  # every pinned row not being written is an example; never the row itself
         pinned = facts_mod.load_facts(pathlib.Path(args.examples).resolve())
         writing = {(r["board"], r["spec_id"]) for r in rows}
         spec = {(r["board"], r["spec_id"]): r for r in read_tsv(facts_mod.SPEC_TSV)}
         examples = [(spec[k]["paraphrase"], v) for k, v in pinned.items() if k not in writing]
-        system, version = write_examples_prompt(examples), WRITE_EXAMPLES_PROMPT_VERSION
+        system, version = write_examples_prompt(examples, args.atomic), prompt_version("write-examples", args.atomic)
         print(f"{len(examples)} example rows; writing {len(rows)}")
 
     def one(r: dict[str, str]) -> list[dict]:
@@ -244,7 +299,9 @@ def cmd_prune(args: argparse.Namespace) -> None:
     keys = list(drafts[0])
     if any(set(d) != set(keys) for d in drafts):
         sys.exit("the drafts cover different rows")
-    system, version = (PRUNE_SYSTEM_PROMPT, PRUNE_PROMPT_VERSION) if len(drafts) == 1 else (MERGE_SYSTEM_PROMPT, MERGE_PROMPT_VERSION)
+    step = "prune" if len(drafts) == 1 else "merge"
+    system = prune_prompt(args.atomic) if step == "prune" else merge_prompt(args.atomic)
+    version = prompt_version(step, args.atomic)
     judge.board_wording()  # fail before any paid call if facts cannot be checked for copied wording
     spec = {(r["board"], r["spec_id"]): r for r in read_tsv(facts_mod.SPEC_TSV)}
     notes: list[dict[str, str]] = []
@@ -313,9 +370,11 @@ def summarise(draft_path: pathlib.Path, score_path: pathlib.Path) -> dict:
     pinned = sum(int(s["pinned"]) for s in score)
     stated = sum(int(s["stated"]) for s in score)
     sizes = [len(v) for v in draft.values()]
+    ratios = {(s["board"], s["spec_id"]): len(draft[(s["board"], s["spec_id"])]) / int(s["pinned"]) for s in score}
     res = {
         "rows": len(draft), "facts": sum(sizes), "max_per_row": max(sizes), "pinned": pinned, "stated": stated,
         "share": stated / pinned if pinned else 0.0,
+        "max_ratio": max(ratios.values(), default=0.0), "rows_over": sum(r > MAX_RATIO for r in ratios.values()),
         "draft_cost": sum(float(d["cost_usd"]) for v in draft.values() for d in v),
         "score_cost": sum(float(s["cost_usd"]) for s in score),
         "origins": dict(collections.Counter(d["origin"] for v in draft.values() for d in v)),
@@ -324,9 +383,12 @@ def summarise(draft_path: pathlib.Path, score_path: pathlib.Path) -> dict:
           f"({res['facts'] / res['rows']:.1f} a row, at most {res['max_per_row']}); origins {res['origins']}")
     print(f"states {stated} of {pinned} pinned facts ({100 * res['share']:.1f} percent), judged by "
           f"{', '.join(sorted({s['model'] for s in score}))}")
+    print(f"most facts against pinned in a row: {res['max_ratio']:.2f} times; "
+          f"{res['rows_over']} rows over {MAX_RATIO} times")
     print(f"cost: this step ${res['draft_cost']:.4f}, scoring ${res['score_cost']:.4f}")
     for s in score:
-        print(f"  {s['spec_id']:<11} {s['stated']:>2}/{s['pinned']:<2} draft {len(draft[(s['board'], s['spec_id'])])}")
+        print(f"  {s['spec_id']:<11} {s['stated']:>2}/{s['pinned']:<2} draft {len(draft[(s['board'], s['spec_id'])])}"
+              f"{'  over' if ratios[(s['board'], s['spec_id'])] > MAX_RATIO else ''}")
     return res
 
 
@@ -344,6 +406,8 @@ def main(argv: list[str] | None = None) -> None:
     w.add_argument("--examples", help="pinned facts file whose other rows are the examples of grain")
     pr = sub.add_parser("prune", help="review a written draft, or merge two: scope, depth, at most 8 a row")
     pr.add_argument("--draft", required=True, nargs="+", help="one draft, or two to merge")
+    for s in (w, pr):
+        s.add_argument("--atomic", action="store_true", help="the atomic-fact prompts of G1.13a2 (v2)")
     sc = sub.add_parser("score", help="mark which pinned facts a draft states, with judge.py's fact judge")
     sc.add_argument("--draft", required=True)
     sc.add_argument("--reverse", action="store_true",

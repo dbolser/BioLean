@@ -39,7 +39,9 @@ inductive ExpSystem
 
 /-- One citation. Dose, duration, strain, system and taxon describe the experiment, not the
 claim: the same claim is tested at many doses, so they never make two claims different. `taxon`
-is checked against the claim by `Statement.taxonConsistent`. -/
+is checked against the claim by `Statement.taxonConsistent`. `eco` is the source's evidence code as
+an ECO id (provenance only; `kind` sets the weight). Importers get both from
+`data/evidence/evidence_codes.tsv` via `biolean.evidence.lookup`. -/
 structure Evidence where
   pmid : Nat
   year : Nat
@@ -51,6 +53,7 @@ structure Evidence where
   strain : Option String := none
   system : Option ExpSystem := none
   taxon : Option (Entity .taxon) := none
+  eco : Option String := none
   deriving Repr
 
 /-- A claim with its evidence: the axiom form of BioLean. -/

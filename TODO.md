@@ -40,11 +40,10 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
-- **C4** Evidence-code table. Opus 5.5 (personal), delegated worktree, started 2026-12-11 22:55 UTC.
-  Rule 4 answer: import the GO-to-ECO mapping file the ECO project publishes (gaf-eco-mapping) instead of mapping by hand.
 - **G2.2** Import Cell Ontology immune cells. Opus 5.5 (personal), delegated worktree, started 2026-12-12 00:10 UTC.
 - **G3.3** DisMech file to an unsigned skeleton in Lean. Fable 5.2 run failed part-way; Opus 5.5 (personal) finishing it in a delegated worktree, restarted 2026-12-11 23:51 UTC.
 - **G3.5** The evidence search as one script. Opus 5.5, delegated worktree, started 2026-12-12 00:45 UTC.
+- **G2.3** Import human experimental GO annotations, immune branch. Opus 5.5, delegated worktree, started 2026-12-12 00:48 UTC.
 
 ## Ready
 
@@ -52,8 +51,6 @@ Seeded by S1 from `docs/plan-2026-12-goals.md` section 4, which has the order, w
 needs first, and the model tier. "after X" means X must be merged first.
 
 Days 1 to 3:
-- **G3.1 Disease lists and checklists as data** (code). 10 large and 100 small (MONDO ids, DisMech
-  file); the four checklists per large disease. Plan 2.4; Dan's decision 5 sets the ten.
 - **G3.1b Fill the empty checklists** (code; after PR 11). G3.1 left 6 of 10 gene lists empty (only
   Mendelian GenCC/ClinGen) and 3 symptom lists empty (asthma, MS, TB not in HPO annotations). Import
   genes from Open Targets or the GWAS Catalog with a stated score cut, and symptoms from DisMech
@@ -62,25 +59,11 @@ Days 1 to 3:
   compiled checker; recommend one.
 - **C2 One database record must not establish a claim** (code). Lower the curated weight or need
   two papers; list every pinned result that moves.
-- **C4 Evidence-code table** (code). ECO and GO evidence codes to our 13 kinds, with tests.
-- **G2.2 Import Cell Ontology immune cells** (code). Lineage, markers, functions; print the cells
-  share.
-- **G3.3 DisMech file to an unsigned skeleton in Lean** (code). Run on 20 disorders; report the
-  compile rate and how many steps need a local id.
-
-Days 3 to 6:
 - **G1.12 Choose claims for a row with the judge in the loop** (code; after G1.2). The keyword
   mapper picks up to 8 claims by shared terms; the judge says they rarely state the row. Retrieve
   the top 20 compiled claims per row, let the Haiku judge pick the set, and see whether any row
   reaches "yes" from claims we already have (`docs/g1-judge.md`).
-- **G1.13a2 Required facts: atomic facts, second sample** (bulk, deep check; G1.13a was no-go).
-  The models packed 2 or 3 statements into each fact to stay under 8 a row. Ask the writers and the
-  merger for atomic facts (one statement, about 20 words at most). Let a row that names many items
-  have more than 8 facts (the hand-written list has 10 and 12 on two rows). Rerun the merge route
-  (`scripts/coverage/write_facts.py`: Sonnet and Opus write, Opus merges, Haiku scores) on 3.1
-  twice, to see the run-to-run noise. Same bar. Or Dan accepts the merge route at 88 to 89 percent
-  plus the person check. `docs/g1-judge.md`, last section.
-- **G1.13b to h Required facts for the other heading rows** (bulk; after G1.13a2 is go; not ready). One task per
+- **G1.13b to h Required facts for the other heading rows** (bulk; not ready: waits on Dan's call on the v1 merge route, under Blocked). One task per
   section, 109 rows: b 3.2 cells (20 heading rows), c 3.3 exchange (21), d 3.4 genetic information
   (10), e 3.5 energy transfers (5), f 3.6 response (28), g 3.7 genetics and populations (12), h 3.8
   gene expression (13). Write the whole section, run both Haiku controls and the copy test, rerun
@@ -89,27 +72,26 @@ Days 3 to 6:
   fixed blockers.
 - **G1.4 One AQA section end to end** (bulk, deep review; after G1.2). 3.1 biological molecules,
   from the specification; cost per row.
-- **G2.3 Import human experimental GO annotations, immune branch** (code; after C4, G2.1). Print
-  the processes and genes shares.
 - **G2.4 Evidence by species** (code; G2.1 merged). Human against other species in the immune
   annotations and Reactome reactions.
 - **G2.6 Reactome probe** (deep). 100 random immune reactions: stated, with loss, cannot be
   stated; choose the import route (GO-CAM export or direct).
-- **G3.2 G3 coverage script; Parkinson's baseline** (code; after G3.1).
 - **G3.4 Signs for Parkinson's 68 links** (bulk, deep; after G3.3). Two models; report agreement.
-- **G3.5 The evidence search as one script** (code). A link in; searchers, checker, quote match;
-  marks and Lean evidence out (program 12's method).
 - **C3 Null results** (deep). 30 sourced cases and a prototype beside the core: "raises", "lowers"
   and "no effect" as three rivals.
 - **C5 One coverage report** (code; after G1.2, G2.1, G3.2). `scripts/coverage/report.py` fills
   the "now" column above.
 
 Days 6 to 10:
-- **G2.5 GO-CAM importer** (code; after C4). **G2.8 Reactome importer** (code; after G2.6, C1).
+- **G2.5 GO-CAM importer** (code; C4 merged, ready). **G2.8 Reactome importer** (code; after G2.6, C1).
 - **G2.7 Does the cited paper say it?** (bulk, deep; after G2.3, G2.6). 100 rows per source, two
   checkers; a source below 80 percent does not count as evidence.
 - **G2.9 Inborn errors of immunity as rows** (code, bulk; G2.1 merged: start from
   `data/immunology/iei.tsv`, 559 rows with gene, OMIM and HPO ids). Gene, broken step, symptom.
+- **G3.11 Quotes from DisMech's own evidence first** (code; after G3.3, G3.5). Rule 4 check by the
+  coordinator, 2026-12-12: DisMech evidence entries already carry a PMID, a quoted snippet and
+  support or refute. Before G3.4 and G3.7 search for quotes, pull DisMech's snippets for the
+  Parkinson's links and run them through the G3.5 checker; report how many links that settles.
 - **G3.6 Cheap-model check for the evidence search** (bulk; after G3.5). 20 Parkinson's links with
   known marks; agreement and cost per sound quote. Record the result here.
 - **G3.7 Parkinson's: the other 56 links** (bulk; after G3.4, G3.6). Three batches: a, b, c.
@@ -174,6 +156,12 @@ Any time:
   Dan or a specialist. No person has checked a mark yet.
 - **Copied exam text on GitHub:** Dan is emailing GitHub Support (2026-12-12) to purge commits
   4951c06 and e97a9d0 (PR 12 history). Nothing for agents to do; do not rewrite history.
+- **Required facts for 109 heading rows (G1.13b to h): accept the merge route at about 88 percent?**
+  Atomic facts (G1.13a2) did not reach the 90 percent bar. Recommendation: yes. Use the G1.13a route
+  with v1 prompts (Sonnet and Opus write, Opus merges, Haiku scores; `write_facts.py` defaults), plus the
+  person check of 20 rows. In substance it misses 2 to 4 of 73 facts; the gap to 90 is grain and judge
+  strictness, inside run-to-run noise. Cost about $10 for the 109 rows plus $0.20 of controls. Hand-writing
+  (Fable plus review, as for 3.1) only matches one author's grain. If yes, G1.13b to h go to Ready.
 - Pull request 2 (IPF side quest, draft): keep as a record, merge, or close?
 - Open decision in `STATUS.md`: base rate per claim (no goal needs it; left open).
 
@@ -203,6 +191,19 @@ Any time:
 - Evidence kinds: keep the 13 kinds, store the ECO code, weights from a table (task C4).
 
 ## Done (last 7 days)
+
+- 2026-12-12 pull request 17 (C4, Opus): `data/evidence/evidence_codes.tsv` and `biolean.evidence.lookup`.
+  26 GO codes and 2,200 of 2,217 ECO terms mapped to our 13 kinds, from ECO's own GO-to-ECO file; Lean
+  `Evidence` keeps the ECO code. ECO cannot tell in vivo from in vitro direct assays. G2.3 and G2.5 unblocked.
+- 2026-12-12 pull request 18 (G1.13a2, Opus 5.5): **no-go; atomic facts are worse.** Section 3.1, 12
+  heading rows, merge route run twice with atomic-fact prompts (`write_facts.py --atomic`). Haiku judge:
+  run 1 states 58 of 73 hand-written facts (79.5 percent), run 2 60 (82.2), against 64 with the v1 prompts.
+  Lists grew to 123 and 128 facts. 8 of 12 rows are over 1.5 times their hand-written count in each run.
+  - Reverse: the hand-written list states 72 of 123 and 72 of 128 merged facts (41 percent before).
+  - Off-row facts 0 to 4 a run (two readers); misses are mostly close calls on detail (2 or 3 really missing).
+  - Noise: 14 facts stated in one run only; rescoring moves the total by 1 or 2. Cost $2.26.
+  - Rule 5 result: no route reaches 90 percent. The v1 merge route at 88 percent plus the person check
+    beats hand-writing; Dan's call is under Blocked. `docs/g1-judge.md`, last section.
 
 - 2026-12-12 pull request 16 (G1.13a, Opus 5.5): **no-go for bulk fact-writing.** Section 3.1, 12
   heading rows, models writing blind. Score against the 73 hand-written facts, Haiku judge:

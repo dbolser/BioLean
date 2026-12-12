@@ -11,6 +11,18 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
   link where program 12 met it on 3; no paper in common with program 12's agent searchers. The
   search, not the checker, is the weak step (`docs/programs/12-disease-pathophysiology.md`, section 16).
 
+## 2026-12-12 (G1.13a2: atomic facts, run twice)
+- **No-go, and worse.** Asking for atomic facts (one statement, about 20 words) made the merge route
+  state fewer of the 73 hand-written facts on section 3.1: 58 and 60 in two runs (79.5 and 82.2
+  percent) against 64 before. Lists grew to 1.7 times the hand-written count; 8 of 12 rows break
+  the 1.5 times bar. Cost $2.26.
+- Noise: the two runs differ by 2 in total, but 14 facts are stated in one run only; rescoring
+  moves the total by 1 or 2. 88 against 90 percent is within the noise.
+- Readers checking the misses found 2 or 3 really missing a run and the rest close calls on detail;
+  off-row facts 0 to 4 a run. Every route states all but 2 to 4 facts in substance; the gap to 90 is
+  grain and judge strictness. Recommendation: accept the v1 merge route at about 88 percent with
+  the person check, rather than hand-writing 109 rows (`docs/g1-judge.md`).
+
 ## 2026-12-12 (G1.13a: model-written required facts, the small sample)
 - **No-go for bulk writing.** On the 12 heading rows of section 3.1, the best route (Sonnet and Opus
   write blind, Opus merges, at most 8 a row) states 64 of the 73 hand-written facts (87.7 percent;
@@ -81,6 +93,23 @@ signals to which; a sixth list (about 300 CellPhoneDB cytokine pairs) is not wor
   extracted OpenStax chapters combined cover only **20.9 percent** of all rows (**30.2 percent** of
   biology rows), leaving ecology/nutrient cycles, Mendelian inheritance, evolution/biodiversity,
   plant transport and biotechnology untouched.
+
+## 2026-12-11 (evidence codes to our 13 kinds, task C4)
+- `data/evidence/evidence_codes.tsv` maps all 26 GO evidence codes and 2,200 of 2,217 live ECO
+  terms to an `EvidenceKind` and its weight. GO codes come from the ECO project's own
+  `gaf-eco-mapping.txt` (pinned copy); ECO terms take their kind from 16 hand-chosen anchor terms by
+  walking up ECO is_a (`data/evidence/eco_anchors.tsv`). Importers call `biolean.evidence.lookup`;
+  an unmapped code raises. `Evidence` gained `eco : Option String` to keep the code as provenance.
+- Weights: IMP and IGI 0.7 (mechanistic); EXP, IDA, IPI 0.5 (in vitro); IEP and every
+  high-throughput code 0.5 (observational); TAS 0.6; IC 0.8 (curated); similarity codes (ISS, ISO,
+  IBA ...) 0.3; IEA and RCA 0.3; NAS 0 (hypothesis); ND dropped.
+- The weight comes from the kind, so two codes of one kind cannot differ. A per-code weight needs a
+  weight on the item, which is a core change.
+- 17 ECO terms have no anchor and are rejected. They are the roots, the "used in manual assertion"
+  axis, and combinatorial terms that ECO defines only by intersection, with no is_a parent.
+- ECO's "in vivo assay evidence" is defined as tissue grown in a medium, and the "in vivo X assay"
+  terms are not below it. So ECO cannot tell an in vivo direct assay from an in vitro one, and both
+  get the in vitro weight.
 
 ## 2026-12-11 (which sources to import first)
 

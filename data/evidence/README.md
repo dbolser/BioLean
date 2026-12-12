@@ -1,4 +1,9 @@
-# Evidence search output (task G3.5)
+# Evidence data
+
+`evidence_codes.tsv`, `eco_anchors.tsv` and `gaf-eco-mapping.txt` are the evidence-code table
+(task C4; see `biolean/evidence.py`). The rest is the evidence search's output (task G3.5).
+
+## Evidence search output (task G3.5)
 
 Written by `scripts/evidence/link_evidence.py`. Each folder holds `marks.tsv` (one row per quote:
 PMID, quote, where it was found, the checker's mark, sound or not, models, cost), `summary.json`
