@@ -36,4 +36,21 @@ jobs:
           use-mathlib-cache: true
 
       - name: Build default targets
-        run: time lake build
+        run: |
+          free -m -s 15 &
+          memory_sampler=$!
+          trap 'kill "$memory_sampler" 2>/dev/null || true' EXIT
+
+          build_default_targets() {
+            # Lake 5.0 can run several compilers even with LEAN_NUM_THREADS set.
+            # Build the large studies one at a time before the default build reuses them.
+            for study in BioLean/Stress/Attack/*.lean; do
+              lake build "$study"
+            done
+            lake build
+          }
+          time build_default_targets
+
+      - name: Check for kernel OOM kills
+        if: failure()
+        run: sudo journalctl -k -b --no-pager -g 'oom-kill|[Oo]ut of memory|Killed process' || true

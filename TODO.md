@@ -49,7 +49,8 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - **G1.11b Compile the Kimball claims** (PR 41; Opus review-fix agent for its 13 CodeRabbit threads, 2026-12-12 09:5x UTC).
 
 - **C10 Full Lean build in GitHub Actions** (Codex GPT-6.2 Sol, `t3/github-actions-lean-build`, 2026-12-12).
-  Run the default build with the Mathlib cache and two Lean threads on the standard runner. Measure the cold build.
+  PR 53's first cold build ended with SIGTERM at 3,252 of 3,274 jobs after 10 min 35 s. Serialize the round-1 Attack
+  builds before the default build and sample runner memory. Next step: record the instrumented cold run.
 
 ## Ready
 
