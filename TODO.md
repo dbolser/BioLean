@@ -46,9 +46,12 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
-- **G1.11b Compile the Kimball claims** (Opus, PR 41, 2026-12-12 07:20 UTC).
+- **G1.11b Compile the Kimball claims** (PR 41; Opus review-fix agent for its 13 CodeRabbit threads, 2026-12-12 09:5x UTC).
 - **G2.17b Functions from the CL definitions' own text** (Opus, delegated, 2026-12-12 09:0x UTC).
-- **G1.9b AQA section 3.3 plain rows** (Opus, delegated, 2026-12-12 09:0x UTC).
+- **G1.9b AQA section 3.3 plain rows** (Opus, delegated, 2026-12-12 08:53 UTC). Claims written and built (5 plain
+  rows); stalled since 08:59 on the expired `claude` CLI login, which the selector and judge need (see Blocked).
+- **G3.14 SIGNOR's Parkinson's pathway against the 56 links** (Sol, delegated, 2026-12-12 09:5x UTC).
+- **G2.13 UniProt function notes as steps** (Opus, delegated, 2026-12-12 09:5x UTC).
 
 ## Ready
 
@@ -64,6 +67,9 @@ Days 1 to 3:
   No database has a disease for them (OMIM, MONDO, Orphanet June 2026; `iei_stated.tsv` `none`, `conflict`,
   `ambiguous` with `step_papers` > 0). Find the gene's first case report in Europe PMC and check one immune symptom
   with the G3.5 checker (`scripts/evidence/link_evidence.py`); needs the `claude` CLI login. Up to 37 rows gain.
+  Step out first (coordinator rule 4, 2026-12-12 09:5x UTC): UniProt's "Involvement in disease" notes name the
+  disease and cite the case report (ECO:0000269) for most IEI genes; G2.13 fetches them. Use those PMIDs as the
+  case reports before any Europe PMC search.
 - **G2.9i ZAP70 hypomorphic GOF row and the other 3 ambiguous rows** (code, tiny; from G2.9g). ZAP70's second row is
   OMIM 617006 by reading, but no rule picks it; POLR3A and SH2B3 fit no candidate by inheritance (correctly none).
 - **G2.9e IUIS cell columns as cell links** (code, small). Link IUIS's own T, B, NK and neutrophil count columns to
