@@ -80,6 +80,12 @@ Functions (task G2.14), in the board's rule 4 order:
 paper and a marker still have no function, and 23 with all three have no definition paper, so their lineage and
 markers carry none (neutrophil, B cell, dendritic cell, granulocyte, alveolar macrophage, ...).
 
+Definition papers given as PMCID or DOI (task G2.16): CL definitions also cite papers as `PMCID:` and `DOI:` xrefs.
+The script turns each into a PMID once (PMCIDs with NCBI's PMC id converter, DOIs with Europe PMC, exact DOI match)
+and pins the answer in `cells_def_refs.tsv` (empty `pmid`: no PubMed record, such as a preprint). 14 of 16 refs have
+one; 17 cells gain a definition paper (375 of 576 in all), 5 of them with all three. **Cells share: 69 of 576 (12.0
+percent).** The other 18 with all three cite only textbooks, GO curators or web pages in their definitions.
+
 ## GO annotations stated in Lean (task G2.3)
 
 `scripts/immunology/import_go.py` turns the GAF lines behind the genes list into Lean

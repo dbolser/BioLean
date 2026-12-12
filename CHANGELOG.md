@@ -15,6 +15,22 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
 - **G1 0.3 to 0.7 percent** (2 of 301 rows whole): Kimball's "insulin lowers blood glucose" completes row 3.6.4.2-1.
   9 rows went to "in part" through a Kimball claim; in part 97 to 104. `docs/g1-cc-by-textbooks.md`, "G1.11b".
 
+## 2026-12-12 (G2.16: papers for the cells with all three but no definition paper)
+
+**Cells share: 64 to 69 of 576 (12.0 percent).** CL definitions also cite papers as `PMCID:` (10 distinct) and
+`DOI:` (6) xrefs, which G2.12 skipped. 14 of the 16 have a PubMed record (PMCIDs by NCBI's id converter, DOIs by
+Europe PMC; two preprints have none), pinned in `data/immunology/cells_def_refs.tsv`. 17 cells gain a definition
+paper (375 of 576 now have one); 5 of them have all three: four mouse dendritic-cell subsets (PMID 18082389) and
+iron-recycling macrophage (three papers). 18 cells with all three still have no paper: neutrophil, granulocyte,
+dendritic cell, B cell (CD19-positive), alpha-beta T cell, CD4-positive alpha-beta T cell, mature T cell, mature
+NK T cell, alveolar and bone-marrow macrophages, mature eosinophil, three thymocyte stages and four others. Their
+definitions cite only textbooks (ISBN), GO curators or web pages, so their lineage and markers carry no paper.
+Rule 4: no source cites a paper for a lineage statement such as "neutrophil is a granulocyte". CellMarker 2.0's
+paper is CC BY 4.0 but the site states no licence for the data ("freely available"), and markers alone would move
+no cell while lineage has no paper, so it was not imported. A parent's or child's definition paper would cover 14
+of the 18 (parent 5, child 10); that is Dan's call (TODO.md, Blocked on Dan). CL comments cite 17 more PMIDs
+(mostly the dendritic-cell ontology paper, PMID 19243617); none would move a cell, so they are left out.
+
 ## 2026-12-12 (G1.10b: Kimball bulk run)
 
 Haiku 5.5 made **8,621 atomic claims** from 124 pages of Kimball's *Biology* (units 1, 2, 5, 8, 11,
