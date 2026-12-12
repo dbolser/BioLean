@@ -38,7 +38,7 @@ def test_each_statement_cites_its_cl_axiom():
     lean = LEAN.read_text()
     assert 'kind := .curatedDb, eco := some "ECO:0000305"' in lean and 'Cell Ontology releases/' in lean
     # every statement is a helper applied to (how CL states it, the cell, the object), and the cell is the declared one
-    bodies = re.findall(r'^def cell_(CL_\d{7}) : Cell := ⟨(\w+),\n(.*?)⟩\n', lean, re.M | re.S)
+    bodies = re.findall(r'^def cell_(CL_\d{7}) : Cell := (?:Cell\.cite \[[^]]*\] )?⟨(\w+),\n(.*?)⟩\n', lean, re.M | re.S)
     assert len(bodies) == len(tsv('cells.tsv'))
     for decl, ctor, body in bodies:
         assert ctor == decl
@@ -46,6 +46,27 @@ def test_each_statement_cites_its_cl_axiom():
         assert len(items) == body.count(' .'), decl
         for helper, how, subject, obj in items:
             assert how in ('subclass', 'equivalence', 'inferred') and subject == decl, (decl, helper, how, subject)
+
+
+def test_definition_papers_are_cited():
+    """G2.12: each cell cites exactly the PMIDs of its row in cells_stated.tsv, each with a pinned year."""
+    lean = LEAN.read_text()
+    with open(DATA / 'cells_pmid_years.tsv', newline='', encoding='utf-8') as f:
+        years = {r['pmid']: r['year'] for r in csv.DictReader(f, delimiter='\t')}
+    cited = {c: re.findall(r'\((\d+), (\d{4})\)', ps)
+             for c, ps in re.findall(r'^def cell_(CL_\d{7}) : Cell := (?:Cell\.cite \[([^]]*)\] )?⟨', lean, re.M)}
+    stated = tsv('cells_stated.tsv')
+    for r in stated:
+        want = [p for p in r['def_pmids'].split('|') if p]
+        got = cited[r['id'].replace(':', '_')]
+        assert [p for p, _ in got] == want, r['id']
+        assert all(years[p] == y for p, y in got), r['id']
+    assert set(years) == {p for r in stated for p in r['def_pmids'].split('|') if p}
+    pinned = dict(re.findall(r'theorem with_(\w+) : .* = (\d+) := by decide', lean))
+    assert int(pinned['paper']) == sum(bool(r['def_pmids']) for r in stated)
+    all_paper = sum(bool(r['def_pmids']) and all(int(r[g]) > 0 for g in ('lineage', 'markers', 'functions'))
+                    for r in stated)
+    assert int(pinned['all_paper']) == all_paper
 
 
 def test_generated_files_are_current():
@@ -67,6 +88,7 @@ intersection_of: CL:4030046 PR:2 ! lacks plasma membrane part p2
 relationship: RO:0002104 PR:1 ! stated twice
 relationship: RO:0002215 GO:1 {comment="x"} ! capable of
 relationship: part_of UBERON:1
+def: "A cell, [sic] \\"quoted\\"." [GOC:x, PMID:2, PMID:1, PMID:2, ISBN:1] {comment="y"}
 """
 
 
@@ -78,3 +100,4 @@ def test_axioms_parse(tmp_path):
     assert got == [('CL:4030046', 'PR:2', 'equivalence'), ('RO:0002104', 'PR:1', 'subclass'),
                    ('RO:0002215', 'GO:1', 'subclass'), ('is_a', 'CL:1', 'inferred'), ('part_of', 'UBERON:1', 'subclass')]
     assert import_cl.RELS['CL:4030046'][3] is True  # lacks_plasma_membrane_part is a negation
+    assert import_cl.def_pmids(import_cl.stanzas(tmp_path / 'x.obo')['CL:9']) == [2, 1]
