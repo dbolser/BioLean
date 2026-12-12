@@ -4,16 +4,18 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
 
 ## 2026-12-12 (G1.11b: Kimball claims to Lean)
 
-- **230 of Kimball's 1,944 `now` and `with_context` claims compile** (128 and 102), in
+- **201 of Kimball's 1,944 `now` and `with_context` claims compile** (128 and 73), in
   `BioLean/Lib/TextbookClaimsKimball/`. OLS4 candidates per mention, one Sonnet pass for the round-3 fields ($7.32),
-  every CURIE checked in OLS4 by label or synonym, emitted by the OpenStax round-3 reader; Lean rejected 1.
+  every CURIE checked in OLS4 by label or synonym, emitted by the OpenStax round-3 reader; Lean rejected 1. Claims that
+  need a context the fields cannot hold are dropped, not stated without it (30; Codex's review of PR 41).
 - **Grounding, not logic, stops the rest.** 1,509 claims name something no term in our ten ontologies fits: plant
   anatomy (PO), habitats and soils (ENVO), genes and loci (SO), apparatus, physical chemistry. The bulk run's "fits
   the core" bin ignored grounding. A plant kind (PO) and an environment kind (ENVO) are the next lever.
 - **Signed effects:** of 908 `now` claims, 64 compiled as signed effects; 16 state no direction and were dropped;
-  33 "X causes disease Y" became RO's unsigned "causes or contributes to condition".
-- **G1 0.3 to 0.7 percent** (2 of 301 rows whole): Kimball's "insulin lowers blood glucose" completes row 3.6.4.2-1.
-  9 rows went to "in part" through a Kimball claim; in part 97 to 104. `docs/g1-cc-by-textbooks.md`, "G1.11b".
+  35 "X causes disease Y" became RO's unsigned "causes or contributes to condition".
+- **G1 12.6 to 13.3 percent** (38 to 40 of 301 whole, on top of G1.4). One row is Kimball's: "insulin lowers blood
+  glucose" completes 3.6.4.2-1; the other is selector noise (about 2 rows a rerun). 8 rows went to "in part" through a
+  Kimball claim. `docs/g1-cc-by-textbooks.md`, "G1.11b".
 
 ## 2026-12-12 (G1.4: AQA section 3.1 written row by row)
 

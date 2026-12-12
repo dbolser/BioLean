@@ -2,6 +2,10 @@
 
 ## Answer first
 
+**Update, G1.11b (2026-12-12): G1 is 13.3 percent (40 of 301 rows whole; 105 in part, 30 none, 126 no
+claim)** after 201 Kimball claims joined the library and the selector and judge were rerun; one of the two new
+whole rows is Kimball's, one is rerun noise. `docs/g1-cc-by-textbooks.md`, "G1.11b".
+
 **G1 is 12.6 percent (38 of 301 rows), after claims were written row by row for section 3.1
 (task G1.4, last section).** 37 of the 53 knowledge rows of section 3.1 are said whole; the other
 sections still rest on the textbook library, which states 1 row whole. The paragraphs below give

@@ -252,8 +252,8 @@ round-2 fields and a Lean pass are next (board).
 
 ## G1.11b: the `now` and `with_context` claims to Lean (2026-12-12, Opus 5.5)
 
-**230 of the 1,944 claims compile** (128 of 908 `now`, 102 of 1,036 `with_context`), in
-`BioLean/Lib/TextbookClaimsKimball/` (one module per unit, at most 73 statements; a default build target).
+**201 of the 1,944 claims compile** (128 of 908 `now`, 73 of 1,036 `with_context`), in
+`BioLean/Lib/TextbookClaimsKimball/` (one module per unit, at most 66 statements; a default build target).
 The bulk run's bins said 1,944 "fit the core", but its records had no CURIEs and no subject, sign or target;
 grounding, not the logic, is what stops the rest. Pipeline (`scripts/textbook/kimball_lean.py`):
 
@@ -264,29 +264,35 @@ grounding, not the logic, is what stops the rest. Pipeline (`scripts/textbook/ki
    Sonnet was not sample-checked against a cheaper model (rule 5): it is the tier OpenStax round 2 used.
    Without candidates, Sonnet grounded almost nothing (1 of 70 claims in units 1 and 8 compiled; 8 of 70 with).
 3. Every CURIE looked up in OLS4: 405 of 406 exist and are current; a claim is dropped if any term's label is
-   not the term's label or synonym (3 claims).
-4. Emitted through `emit_lean_m3.statements()`, the OpenStax round-3 reader. Lean rejected 1 (respiration
+   not the term's label or synonym (3 claims). Entities keep the full OLS4 label (a cut label can change the
+   meaning: "HMG-CoA reductase inhibitor" cut to "reductase").
+4. Claims whose statement would drop a context the claim needs (blocker `context_required`) are not emitted: without
+   the restriction the statement says more than the source (30 claims; review of PR 41).
+5. Emitted through `emit_lean_m3.statements()`, the OpenStax round-3 reader. Lean rejected 1 (respiration
    "produces" CO2: RO's domain wants a continuant; it should be has output), listed in
    `data/textbook/kimball/lean/skip.tsv`.
 
-Why the other 1,714 were dropped: 1,509 have a thing no term fits (plant anatomy, which needs PO; soils, food
+Why the other 1,743 were dropped: 1,509 have a thing no term fits (plant anatomy, which needs PO; soils, food
 chains and habitats, ENVO; genes and loci, SO; lab apparatus; hydrogen bonds and electronegativity); 90 "other";
-21 no sign; 21 a process description; 14 a quantity; 11 need a context the fields cannot hold; 24 orderings,
-compound sentences, necessity, disjunctions or definitions; 3 label mismatches; then the round-3 reader dropped 16
-effects whose target did not fit the object's kind and 4 disjunctions; Lean rejected 1.
+41 need a context the fields cannot hold (11 with no statement, 30 with one); 21 no sign; 21 a process description;
+14 a quantity; 24 orderings, compound sentences, necessity, disjunctions or definitions; 3 label mismatches; then the
+round-3 reader dropped 15 effects whose target did not fit the object's kind and 4 disjunctions; Lean rejected 1.
 
-**Signed effects in the `now` claims** (PR 37 review): 908 `now` claims became 64 effects with a sign, 53
-relations, 11 quantified statements and 716 drops. 16 `now` claims state an effect with no direction
-("regulates", "affects"): dropped as `no_sign`. The 53 relations are mostly "X causes disease Y" (33), stated as
-RO's "causes or contributes to condition", which has no sign; that is the honest form.
+**Signed effects in the `now` claims** (PR 37 review): of 908 `now` claims, 128 compile: 64 effects with a sign,
+53 relations and 11 quantified statements. 16 `now` claims state an effect with no direction ("regulates",
+"affects"): dropped as `no_sign`. 35 of the 53 relations are "X causes disease Y", stated as RO's "causes or
+contributes to condition", which has no sign; that is the honest form. 10 are "interacts with".
 
-**A spot check of 20 read-backs:** 18 say what the claim says; 2 are off (a HoxB6 transplant with its context on
-the wrong entity; "glucose increases insulin", true in general but the sentence was about an experiment).
+**A spot check of 20 read-backs** (before the context fix): 18 say what the claim says; 2 are off (a HoxB6
+transplant with its context on the wrong entity; "glucose increases insulin", true in general but the sentence was
+about an experiment).
 
-**G1 after rerunning the selector and the judge: 0.3 to 0.7 percent (1 to 2 of 301 rows whole).** The new whole
-row, 3.6.4.2-1 (what changes blood glucose), uses Kimball's "insulin lowers blood glucose" with OpenStax's
-adrenaline and glucagon claims. 13 rows chose a Kimball claim; 9 of them went from no claim or "no" to "in part"
-(vaccination against tetanus, HIV and AIDS, a carcinogen in mice, omega-3 and heart disease, three on
-acetylcholinesterase at the synapse, two on transcription and miRNA silencing). In part 97 to 104, no claim 153
-to 147. Selector and judge $0.46.
-
+**G1 after rerunning the selector and the judge on main with G1.4's written claims: 12.6 to 13.3 percent (38 to 40
+of 301 rows whole).** One of the two is Kimball's: row 3.6.4.2-1 (what changes blood glucose) is whole with
+Kimball's "insulin lowers blood glucose" beside OpenStax's adrenaline and glucagon claims. The other moves (3.1.8-3
+and 3.4.2-3 to whole, 3.1.4.1-7 to in part) are selector reruns, which G1.4 also saw move about 2 rows: adding claims shifts the retriever's weights, so 18 of
+the 52 section 3.1 rows got new candidates though none chose a Kimball claim; facts stated went 58 to 57. G1.4's Opus
+second-judge file (`written-3.1-opus.tsv`) is now a record of G1.4's inputs, not of today's. 12 rows chose
+a Kimball claim; 8 of them went from no claim or "no" to "in part" (vaccination against tetanus, HIV and AIDS, a
+carcinogen in mice, acetylcholinesterase at the synapse twice, adrenaline's action on blood glucose, transcription
+factors, miRNA silencing). Selector and judge $0.49.
