@@ -10,7 +10,8 @@ GO_LEAN = ROOT / 'BioLean' / 'Lib' / 'Immune' / 'CellGOFunctions.lean'
 SCRIPT = ROOT / 'scripts' / 'immunology' / 'import_cl.py'
 
 
-def has_function(r): return int(r['functions']) > 0 or int(r['go_functions']) > 0 or int(r['gocam_functions']) > 0
+def has_function(r):
+    return any(int(r[k]) > 0 for k in ('functions', 'go_functions', 'gocam_functions', 'mouse_go_functions'))
 
 
 def tsv(name):
@@ -66,7 +67,7 @@ def test_definition_papers_are_cited():
         got = cited[r['id'].replace(':', '_')]
         assert [p for p, _ in got] == want, r['id']
         assert all(years[p] == y for p, y in got), r['id']
-    go_pmids = set(re.findall(r'\b(?:go[A-Z]+|cam\d{7}) ([1-9]\d*) \d{4} "', GO_LEAN.read_text()))
+    go_pmids = set(re.findall(r'\b(?:go[A-Z]+|cam\d{7}|mgi[A-Z]+) ([1-9]\d*) \d{4} "', GO_LEAN.read_text()))
     assert set(years) == {p for r in stated for p in r['def_pmids'].split('|') if p} | go_pmids
     pinned = dict(re.findall(r'theorem with_(\w+) : .* = (\d+) := by decide', lean))
     assert int(pinned['paper']) == sum(bool(r['def_pmids']) for r in stated)
@@ -89,6 +90,30 @@ def test_go_functions():
         items = re.findall(r'^  (goCapableOf[PF]) (CL_\d{7}) (GO_\d{7})\n    \[(.*?)\]', body, re.M | re.S)
         assert len(items) == stated[cell], cell
         assert all(c == cell and re.search(r'go[A-Z]+ [1-9]\d* \d{4} "', ev) for _, c, _, ev in items), cell
+
+
+def test_mouse_functions():
+    """G2.17: each cell with mouse GO functions gets exactly its list, last in `Cell.go`; each statement is
+    `mouse cell capable_of term` with mouse evidence citing a paper, and the kernel checks the taxa agree."""
+    lean, go = LEAN.read_text(), GO_LEAN.read_text()
+    stated = {r['id'].replace(':', '_'): int(r['mouse_go_functions']) for r in tsv('cells_stated.tsv')}
+    used = dict(re.findall(r'^def cell_(CL_\d{7}) : Cell := Cell\.go \(?(?:\w+ \+\+ )*mgi_(CL_\d{7})\)? <\|', lean, re.M))
+    assert all(k == v for k, v in used.items())
+    assert set(used) == {c for c, n in stated.items() if n}
+    lists = re.findall(r'^def mgi_(CL_\d{7}) : List Statement := \[\n(.*?)\]\n\n', go, re.M | re.S)
+    assert {c for c, _ in lists} == set(used)
+    for cell, body in lists:
+        items = re.findall(r'^  (mgiCapableOf[PF]) (CL_\d{7}) (GO_\d{7})\n    \[(.*?)\]', body, re.M | re.S)
+        assert len(items) == stated[cell], cell
+        assert all(c == cell and re.search(r'mgi[A-Z]+ [1-9]\d* \d{4} "', ev) for _, c, _, ev in items), cell
+    assert 'taxon := some Taxa.mouse' in go and 'inCtx { taxon := Taxa.mouse }' in go
+    assert re.search(r'^#guard \((mgi_CL_\d{7}( \+\+ )?)+\)\.all Statement\.taxonConsistent$', go, re.M)
+    stated_rows = tsv('cells_stated.tsv')
+    pinned = dict(re.findall(r'theorem with_(\w+) : .* = (\d+) :=', lean))
+    no_mouse = sum(bool(r['def_pmids']) and int(r['lineage']) > 0 and int(r['markers']) > 0 and
+                   (int(r['functions']) > 0 or int(r['go_functions']) > 0 or int(r['gocam_functions']) > 0)
+                   for r in stated_rows)
+    assert int(pinned['all_paper_no_mouse']) <= no_mouse <= int(pinned['all_paper'])
 
 
 def test_generated_files_are_current():

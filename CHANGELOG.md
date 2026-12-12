@@ -2,6 +2,27 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-12 (G2.17: functions for the other cells)
+
+- **Cells share: 69 to 77 of 576 (13.4 percent); 69 without mouse evidence.** 185 cells (the board said 173) had a
+  definition paper and a marker but no function.
+- **Rule 4, how many of the 185 each source gives a function with a paper:** CL axioms 0 (no `capable_of` or
+  `capable_of_part_of` on any of them; CL axioms cite no papers); human GO annotations 0 (3 cells named by
+  `occurs_in`, GO_REF only); GO-CAM 0 (G2.5); GO's logical definitions (`go-plus`) 1 (basophil chemotaxis, one human
+  paper; the other 9 cells appear only in "X cell differentiation" terms); IEDB 1 (basophil; its effector cells are
+  broad types such as CD8-positive T cell and PBMC); HPA single cell 0 (expression, no papers); CellMarker 2.0 0
+  (markers only, no data licence); **mouse GO annotations (MGI) 8**.
+- **Imported: MGI's GAF, read as the human one.** 917 statements on 69 cells, 466 papers, each `cell in mouse
+  capable_of term` with mouse evidence (`taxon := mouse`; `Statement.taxonConsistent` holds for all). 8 of the 185
+  gain a function: basophil, plasma cell, B-1a, B-2, follicular and germinal center B cells, naive CD4-positive
+  alpha-beta T cell, CD4-positive type I NK T cell.
+- **The plan's open question now matters:** "coverage counts a human statement as evidenced only if a human paper
+  supports it, or a mouse paper plus a stated transfer step" (`docs/plan-2026-12-goals.md` 2.3) was never settled
+  (G2.4). The headline counts them; both numbers are pinned in Lean. Many CL definition papers already counted are mouse
+  papers too. Most of the 177 still without a function are fine mouse or human subsets (Bm1 to Bm5 B cells, memory B
+  cell subsets by CD38 and IgG, dendritic-cell subsets) that no source states a function for.
+
+
 ## 2026-12-12 (G3.6: cheap-model check for the evidence search)
 
 **Haiku 5.5 is good enough for the evidence search; Sonnet is not better.** On 20 Parkinson's links, with Opus 5.5
