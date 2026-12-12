@@ -2,6 +2,17 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-12 (G2.3: human experimental GO immune annotations in Lean)
+- **Processes 258 of 662 (39.0 percent); genes 1,364 of 1,364.** 3,598 experimental GAF lines (GO release
+  2026-08-05) are 2,856 Lean statements citing 1,784 papers, with the GAF qualifier as the RO relation, cell and
+  anatomy context from the annotation extension, and kind and ECO id from the C4 table. The genes share is full by
+  construction (the list came from the same lines); the processes share is the real G2 number from this source.
+- 88 more processes follow from statements about their parts or subclasses (52.3 percent), but are not stated.
+- **Most of it rests on one paper.** 89.5 percent of statements cite a single paper; 108 of the 258 stated
+  processes and 857 of the 1,364 genes have one paper behind them. Under task C2 most of this would not count.
+- 73 percent of annotation lines are IDA, which the C4 table weighs as in vitro (1/2): ECO cannot tell an in vivo
+  direct assay from an in vitro one.
+
 ## 2026-12-12 (G1.13a2: atomic facts, run twice)
 - **No-go, and worse.** Asking for atomic facts (one statement, about 20 words) made the merge route
   state fewer of the 73 hand-written facts on section 3.1: 58 and 60 in two runs (79.5 and 82.2

@@ -1,0 +1,2027 @@
+list	id	label	statements	papers
+processes	GO:0001767	establishment of lymphocyte polarity	0	0
+processes	GO:0001768	establishment of T cell polarity	2	1
+processes	GO:0001769	establishment of B cell polarity	0	0
+processes	GO:0001770	establishment of natural killer cell polarity	0	0
+processes	GO:0001771	immunological synapse formation	4	4
+processes	GO:0001773	myeloid dendritic cell activation	1	1
+processes	GO:0001774	microglial cell activation	9	7
+processes	GO:0001776	leukocyte homeostasis	0	0
+processes	GO:0001777	T cell homeostatic proliferation	0	0
+processes	GO:0001779	natural killer cell differentiation	1	1
+processes	GO:0001780	neutrophil homeostasis	1	1
+processes	GO:0001781	neutrophil apoptotic process	2	2
+processes	GO:0001782	B cell homeostasis	0	0
+processes	GO:0001787	natural killer cell proliferation	0	0
+processes	GO:0001788	antibody-dependent cellular cytotoxicity	4	4
+processes	GO:0001794	type IIa hypersensitivity	0	0
+processes	GO:0001795	type IIb hypersensitivity	0	0
+processes	GO:0001802	type III hypersensitivity	0	0
+processes	GO:0001806	type IV hypersensitivity	0	0
+processes	GO:0001865	NK T cell differentiation	0	0
+processes	GO:0001866	NK T cell proliferation	0	0
+processes	GO:0001867	complement activation, lectin pathway	14	22
+processes	GO:0001905	activation of membrane attack complex	2	2
+processes	GO:0001909	leukocyte mediated cytotoxicity	1	1
+processes	GO:0001913	T cell mediated cytotoxicity	2	2
+processes	GO:0001922	B-1 B cell homeostasis	0	0
+processes	GO:0001923	B-1 B cell differentiation	0	0
+processes	GO:0002200	somatic diversification of immune receptors	0	0
+processes	GO:0002201	somatic diversification of DSCAM-based immune receptors	0	0
+processes	GO:0002202	somatic diversification of variable lymphocyte receptors of jawless fish	0	0
+processes	GO:0002203	proteolysis by cytosolic proteases associated with antigen processing and presentation	0	0
+processes	GO:0002204	somatic recombination of immunoglobulin genes involved in immune response	0	0
+processes	GO:0002206	gene conversion of immunoglobulin genes	0	0
+processes	GO:0002208	somatic diversification of immunoglobulins involved in immune response	0	0
+processes	GO:0002218	activation of innate immune response	23	26
+processes	GO:0002220	innate immune response activating cell surface receptor signaling pathway	1	1
+processes	GO:0002221	pattern recognition receptor signaling pathway	8	8
+processes	GO:0002222	stimulatory killer cell immunoglobulin-like receptor signaling pathway	2	1
+processes	GO:0002223	stimulatory C-type lectin receptor signaling pathway	3	1
+processes	GO:0002224	toll-like receptor signaling pathway	12	8
+processes	GO:0002227	innate immune response in mucosa	16	4
+processes	GO:0002228	natural killer cell mediated immunity	3	2
+processes	GO:0002232	leukocyte chemotaxis involved in inflammatory response	3	3
+processes	GO:0002233	leukocyte chemotaxis involved in immune response	0	0
+processes	GO:0002249	lymphocyte anergy	0	0
+processes	GO:0002250	adaptive immune response	12	8
+processes	GO:0002251	organ or tissue specific immune response	1	1
+processes	GO:0002252	immune effector process	1	1
+processes	GO:0002253	activation of immune response	2	1
+processes	GO:0002260	lymphocyte homeostasis	0	0
+processes	GO:0002261	mucosal lymphocyte homeostasis	0	0
+processes	GO:0002262	myeloid cell homeostasis	0	0
+processes	GO:0002263	cell activation involved in immune response	1	1
+processes	GO:0002264	endothelial cell activation involved in immune response	1	1
+processes	GO:0002265	astrocyte activation involved in immune response	2	1
+processes	GO:0002266	follicular dendritic cell activation	0	0
+processes	GO:0002268	follicular dendritic cell differentiation	0	0
+processes	GO:0002269	leukocyte activation involved in inflammatory response	0	0
+processes	GO:0002270	plasmacytoid dendritic cell activation	0	0
+processes	GO:0002273	plasmacytoid dendritic cell differentiation	0	0
+processes	GO:0002274	myeloid leukocyte activation	1	1
+processes	GO:0002275	myeloid cell activation involved in immune response	0	0
+processes	GO:0002276	basophil activation involved in immune response	1	1
+processes	GO:0002277	myeloid dendritic cell activation involved in immune response	1	1
+processes	GO:0002278	eosinophil activation involved in immune response	0	0
+processes	GO:0002279	mast cell activation involved in immune response	0	0
+processes	GO:0002280	monocyte activation involved in immune response	1	1
+processes	GO:0002281	macrophage activation involved in immune response	6	5
+processes	GO:0002282	microglial cell activation involved in immune response	0	0
+processes	GO:0002283	neutrophil activation involved in immune response	1	1
+processes	GO:0002285	lymphocyte activation involved in immune response	0	0
+processes	GO:0002286	T cell activation involved in immune response	2	2
+processes	GO:0002287	alpha-beta T cell activation involved in immune response	0	0
+processes	GO:0002291	T cell activation via T cell receptor contact with antigen bound to MHC molecule on antigen presenting cell	4	2
+processes	GO:0002292	T cell differentiation involved in immune response	0	0
+processes	GO:0002295	T-helper cell lineage commitment	0	0
+processes	GO:0002296	T-helper 1 cell lineage commitment	1	1
+processes	GO:0002297	T-helper 2 cell lineage commitment	0	0
+processes	GO:0002299	alpha-beta intraepithelial T cell differentiation	0	0
+processes	GO:0002300	CD8-positive, alpha-beta intraepithelial T cell differentiation	0	0
+processes	GO:0002301	CD4-positive, alpha-beta intraepithelial T cell differentiation	0	0
+processes	GO:0002302	CD8-positive, alpha-beta T cell differentiation involved in immune response	1	1
+processes	GO:0002304	gamma-delta intraepithelial T cell differentiation	0	0
+processes	GO:0002305	CD8-positive, gamma-delta intraepithelial T cell differentiation	1	1
+processes	GO:0002306	CD4-positive gamma-delta intraepithelial T cell differentiation	0	0
+processes	GO:0002307	CD8-positive, alpha-beta regulatory T cell differentiation	0	0
+processes	GO:0002308	CD8-positive, alpha-beta cytotoxic T cell differentiation	0	0
+processes	GO:0002309	T cell proliferation involved in immune response	1	1
+processes	GO:0002312	B cell activation involved in immune response	1	1
+processes	GO:0002313	mature B cell differentiation involved in immune response	0	0
+processes	GO:0002314	germinal center B cell differentiation	0	0
+processes	GO:0002315	marginal zone B cell differentiation	0	0
+processes	GO:0002316	follicular B cell differentiation	0	0
+processes	GO:0002317	plasma cell differentiation	0	0
+processes	GO:0002319	memory B cell differentiation	0	0
+processes	GO:0002322	B cell proliferation involved in immune response	1	2
+processes	GO:0002323	natural killer cell activation involved in immune response	1	1
+processes	GO:0002326	B cell lineage commitment	1	1
+processes	GO:0002327	immature B cell differentiation	1	1
+processes	GO:0002329	pre-B cell differentiation	1	1
+processes	GO:0002330	pre-B cell receptor expression	0	0
+processes	GO:0002331	pre-B cell allelic exclusion	0	0
+processes	GO:0002332	transitional stage B cell differentiation	0	0
+processes	GO:0002333	transitional one stage B cell differentiation	0	0
+processes	GO:0002334	transitional two stage B cell differentiation	0	0
+processes	GO:0002335	mature B cell differentiation	0	0
+processes	GO:0002336	B-1 B cell lineage commitment	0	0
+processes	GO:0002337	B-1a B cell differentiation	0	0
+processes	GO:0002338	B-1b B cell differentiation	0	0
+processes	GO:0002339	B cell selection	0	0
+processes	GO:0002340	central B cell selection	0	0
+processes	GO:0002341	central B cell anergy	0	0
+processes	GO:0002342	central B cell deletion	0	0
+processes	GO:0002343	peripheral B cell selection	0	0
+processes	GO:0002344	B cell affinity maturation	0	0
+processes	GO:0002345	peripheral B cell receptor editing	0	0
+processes	GO:0002346	B cell positive selection	0	0
+processes	GO:0002348	central B cell positive selection	0	0
+processes	GO:0002350	peripheral B cell positive selection	0	0
+processes	GO:0002352	B cell negative selection	0	0
+processes	GO:0002354	central B cell negative selection	0	0
+processes	GO:0002356	peripheral B cell negative selection	0	0
+processes	GO:0002358	B cell homeostatic proliferation	0	0
+processes	GO:0002359	B-1 B cell proliferation	0	0
+processes	GO:0002360	T cell lineage commitment	0	0
+processes	GO:0002361	CD4-positive, CD25-positive, alpha-beta regulatory T cell differentiation	0	0
+processes	GO:0002362	CD4-positive, CD25-positive, alpha-beta regulatory T cell lineage commitment	0	0
+processes	GO:0002363	alpha-beta T cell lineage commitment	0	0
+processes	GO:0002364	NK T cell lineage commitment	0	0
+processes	GO:0002365	gamma-delta T cell lineage commitment	0	0
+processes	GO:0002366	leukocyte activation involved in immune response	1	1
+processes	GO:0002367	cytokine production involved in immune response	0	0
+processes	GO:0002368	B cell cytokine production	0	0
+processes	GO:0002369	T cell cytokine production	0	0
+processes	GO:0002370	natural killer cell cytokine production	0	0
+processes	GO:0002371	dendritic cell cytokine production	0	0
+processes	GO:0002372	myeloid dendritic cell cytokine production	0	0
+processes	GO:0002373	plasmacytoid dendritic cell cytokine production	0	0
+processes	GO:0002376	immune system process	0	0
+processes	GO:0002377	immunoglobulin production	0	0
+processes	GO:0002381	immunoglobulin production involved in immunoglobulin-mediated immune response	0	0
+processes	GO:0002383	immune response in brain or nervous system	0	0
+processes	GO:0002384	hepatic immune response	1	1
+processes	GO:0002385	mucosal immune response	0	0
+processes	GO:0002387	immune response in gut-associated lymphoid tissue	0	0
+processes	GO:0002388	immune response in Peyer's patch	0	0
+processes	GO:0002389	tolerance induction in Peyer's patch	0	0
+processes	GO:0002394	tolerance induction in gut-associated lymphoid tissue	0	0
+processes	GO:0002395	immune response in nasopharyngeal-associated lymphoid tissue	1	1
+processes	GO:0002400	tolerance induction in nasopharyngeal-associated lymphoid tissue	0	0
+processes	GO:0002401	tolerance induction in mucosal-associated lymphoid tissue	0	0
+processes	GO:0002402	B cell tolerance induction in mucosal-associated lymphoid tissue	0	0
+processes	GO:0002403	T cell tolerance induction in mucosal-associated lymphoid tissue	0	0
+processes	GO:0002404	antigen sampling in mucosal-associated lymphoid tissue	0	0
+processes	GO:0002405	antigen sampling by dendritic cells in mucosal-associated lymphoid tissue	0	0
+processes	GO:0002406	antigen sampling by M cells in mucosal-associated lymphoid tissue	0	0
+processes	GO:0002407	dendritic cell chemotaxis	2	1
+processes	GO:0002408	myeloid dendritic cell chemotaxis	2	2
+processes	GO:0002409	Langerhans cell chemotaxis	0	0
+processes	GO:0002410	plasmacytoid dendritic cell chemotaxis	0	0
+processes	GO:0002411	T cell tolerance induction to tumor cell	0	0
+processes	GO:0002412	antigen transcytosis by M cells in mucosal-associated lymphoid tissue	0	0
+processes	GO:0002413	tolerance induction to tumor cell	0	0
+processes	GO:0002415	immunoglobulin transcytosis in epithelial cells mediated by polymeric immunoglobulin receptor	1	3
+processes	GO:0002417	B cell antigen processing and presentation mediated by B cell receptor uptake of antigen	0	0
+processes	GO:0002418	immune response to tumor cell	2	2
+processes	GO:0002419	T cell mediated cytotoxicity directed against tumor cell target	3	4
+processes	GO:0002420	natural killer cell mediated cytotoxicity directed against tumor cell target	0	0
+processes	GO:0002421	B cell antigen processing and presentation following pinocytosis	0	0
+processes	GO:0002423	natural killer cell mediated immune response to tumor cell	0	0
+processes	GO:0002424	T cell mediated immune response to tumor cell	0	0
+processes	GO:0002425	tolerance induction in urogenital tract	0	0
+processes	GO:0002426	immunoglobulin production in mucosal tissue	0	0
+processes	GO:0002427	mucosal tolerance induction	0	0
+processes	GO:0002428	antigen processing and presentation of peptide antigen via MHC class Ib	0	0
+processes	GO:0002429	immune response-activating cell surface receptor signaling pathway	3	2
+processes	GO:0002430	complement receptor mediated signaling pathway	7	8
+processes	GO:0002431	Fc receptor mediated stimulatory signaling pathway	0	0
+processes	GO:0002432	granuloma formation	0	0
+processes	GO:0002434	immune complex clearance	1	1
+processes	GO:0002435	immune complex clearance by erythrocytes	1	1
+processes	GO:0002436	immune complex clearance by monocytes and macrophages	0	0
+processes	GO:0002437	inflammatory response to antigenic stimulus	2	2
+processes	GO:0002438	acute inflammatory response to antigenic stimulus	1	1
+processes	GO:0002439	chronic inflammatory response to antigenic stimulus	1	1
+processes	GO:0002440	production of molecular mediator of immune response	0	0
+processes	GO:0002443	leukocyte mediated immunity	0	0
+processes	GO:0002444	myeloid leukocyte mediated immunity	0	0
+processes	GO:0002445	type II hypersensitivity	0	0
+processes	GO:0002446	neutrophil mediated immunity	3	3
+processes	GO:0002447	eosinophil mediated immunity	0	0
+processes	GO:0002448	mast cell mediated immunity	1	1
+processes	GO:0002449	lymphocyte mediated immunity	0	0
+processes	GO:0002450	B cell antigen processing and presentation	2	1
+processes	GO:0002451	peripheral B cell tolerance induction	1	1
+processes	GO:0002452	B cell receptor editing	0	0
+processes	GO:0002453	peripheral B cell anergy	0	0
+processes	GO:0002454	peripheral B cell deletion	0	0
+processes	GO:0002455	humoral immune response mediated by circulating immunoglobulin	1	1
+processes	GO:0002456	T cell mediated immunity	5	3
+processes	GO:0002457	T cell antigen processing and presentation	0	0
+processes	GO:0002458	peripheral T cell tolerance induction	0	0
+processes	GO:0002459	adaptive immune response based on somatic recombination of immune receptors built from leucine-rich repeat domains	0	0
+processes	GO:0002460	adaptive immune response based on somatic recombination of immune receptors built from immunoglobulin superfamily domains	0	0
+processes	GO:0002461	tolerance induction dependent upon immune response	1	1
+processes	GO:0002462	tolerance induction to nonself antigen	0	0
+processes	GO:0002463	central tolerance induction to nonself antigen	0	0
+processes	GO:0002464	peripheral tolerance induction to nonself antigen	0	0
+processes	GO:0002465	peripheral tolerance induction	0	0
+processes	GO:0002466	peripheral tolerance induction to self antigen	0	0
+processes	GO:0002467	germinal center formation	0	0
+processes	GO:0002468	dendritic cell antigen processing and presentation	0	0
+processes	GO:0002469	myeloid dendritic cell antigen processing and presentation	3	3
+processes	GO:0002470	plasmacytoid dendritic cell antigen processing and presentation	1	2
+processes	GO:0002471	monocyte antigen processing and presentation	0	0
+processes	GO:0002472	macrophage antigen processing and presentation	0	0
+processes	GO:0002473	non-professional antigen presenting cell antigen processing and presentation	0	0
+processes	GO:0002474	antigen processing and presentation of peptide antigen via MHC class I	2	1
+processes	GO:0002475	antigen processing and presentation via MHC class Ib	0	0
+processes	GO:0002476	antigen processing and presentation of endogenous peptide antigen via MHC class Ib	3	4
+processes	GO:0002477	antigen processing and presentation of exogenous peptide antigen via MHC class Ib	7	9
+processes	GO:0002478	antigen processing and presentation of exogenous peptide antigen	0	0
+processes	GO:0002479	antigen processing and presentation of exogenous peptide antigen via MHC class I, TAP-dependent	0	0
+processes	GO:0002480	antigen processing and presentation of exogenous peptide antigen via MHC class I, TAP-independent	0	0
+processes	GO:0002481	antigen processing and presentation of exogenous protein antigen via MHC class Ib, TAP-dependent	0	0
+processes	GO:0002482	antigen processing and presentation of exogenous protein antigen via MHC class Ib, TAP-independent	0	0
+processes	GO:0002483	antigen processing and presentation of endogenous peptide antigen	0	0
+processes	GO:0002484	antigen processing and presentation of endogenous peptide antigen via MHC class I via ER pathway	0	0
+processes	GO:0002485	antigen processing and presentation of endogenous peptide antigen via MHC class I via ER pathway, TAP-dependent	1	1
+processes	GO:0002486	antigen processing and presentation of endogenous peptide antigen via MHC class I via ER pathway, TAP-independent	3	1
+processes	GO:0002487	antigen processing and presentation of endogenous peptide antigen via MHC class I via endolysosomal pathway	0	0
+processes	GO:0002488	antigen processing and presentation of endogenous peptide antigen via MHC class Ib via ER pathway	0	0
+processes	GO:0002489	antigen processing and presentation of endogenous peptide antigen via MHC class Ib via ER pathway, TAP-dependent	1	1
+processes	GO:0002490	antigen processing and presentation of endogenous peptide antigen via MHC class Ib via ER pathway, TAP-independent	0	0
+processes	GO:0002491	antigen processing and presentation of endogenous peptide antigen via MHC class II	2	1
+processes	GO:0002492	peptide antigen assembly with MHC class Ib protein complex	0	0
+processes	GO:0002493	lipid antigen assembly with MHC class Ib protein complex	0	0
+processes	GO:0002494	lipid antigen transport	0	0
+processes	GO:0002495	antigen processing and presentation of peptide antigen via MHC class II	1	1
+processes	GO:0002496	proteolysis associated with antigen processing and presentation	0	0
+processes	GO:0002497	proteasomal proteolysis associated with antigen processing and presentation	0	0
+processes	GO:0002498	proteolysis within endoplasmic reticulum associated with antigen processing and presentation	0	0
+processes	GO:0002499	proteolysis within endosome associated with antigen processing and presentation	0	0
+processes	GO:0002500	proteolysis within lysosome associated with antigen processing and presentation	0	0
+processes	GO:0002501	peptide antigen assembly with MHC protein complex	0	0
+processes	GO:0002502	peptide antigen assembly with MHC class I protein complex	5	4
+processes	GO:0002503	peptide antigen assembly with MHC class II protein complex	4	5
+processes	GO:0002504	antigen processing and presentation of peptide or polysaccharide antigen via MHC class II	1	1
+processes	GO:0002505	antigen processing and presentation of polysaccharide antigen via MHC class II	0	0
+processes	GO:0002507	tolerance induction	1	2
+processes	GO:0002508	central tolerance induction	0	0
+processes	GO:0002509	central tolerance induction to self antigen	1	1
+processes	GO:0002510	central B cell tolerance induction	0	0
+processes	GO:0002511	central B cell receptor editing	0	0
+processes	GO:0002512	central T cell tolerance induction	0	0
+processes	GO:0002513	tolerance induction to self antigen	0	0
+processes	GO:0002514	B cell tolerance induction	0	0
+processes	GO:0002515	B cell anergy	0	0
+processes	GO:0002516	B cell deletion	0	0
+processes	GO:0002517	T cell tolerance induction	0	0
+processes	GO:0002518	lymphocyte chemotaxis across high endothelial venule	0	0
+processes	GO:0002519	natural killer cell tolerance induction	3	2
+processes	GO:0002520	immune system development	1	1
+processes	GO:0002522	leukocyte migration involved in immune response	0	0
+processes	GO:0002523	leukocyte migration involved in inflammatory response	3	2
+processes	GO:0002524	hypersensitivity	0	0
+processes	GO:0002536	respiratory burst involved in inflammatory response	0	0
+processes	GO:0002548	monocyte chemotaxis	18	17
+processes	GO:0002551	mast cell chemotaxis	2	2
+processes	GO:0002552	serotonin secretion by mast cell	0	0
+processes	GO:0002553	histamine secretion by mast cell	1	1
+processes	GO:0002556	serotonin secretion by basophil	0	0
+processes	GO:0002557	histamine secretion by basophil	0	0
+processes	GO:0002558	type I hypersensitivity mediated by mast cells	0	0
+processes	GO:0002559	type I hypersensitivity mediated by basophils	0	0
+processes	GO:0002560	basophil mediated immunity	0	0
+processes	GO:0002561	basophil degranulation	0	0
+processes	GO:0002562	somatic diversification of immune receptors via germline recombination within a single locus	0	0
+processes	GO:0002563	somatic diversification of immune receptors via alternate splicing	0	0
+processes	GO:0002564	alternate splicing of immunoglobulin genes	0	0
+processes	GO:0002565	somatic diversification of immune receptors via gene conversion	0	0
+processes	GO:0002566	somatic diversification of immune receptors via somatic mutation	0	0
+processes	GO:0002567	somatic diversification of FREP-based immune receptors	0	0
+processes	GO:0002568	somatic diversification of T cell receptor genes	0	0
+processes	GO:0002569	somatic diversification of immune receptors by N region addition	0	0
+processes	GO:0002570	somatic diversification of immunoglobulin genes by N region addition	0	0
+processes	GO:0002571	somatic diversification of T cell receptor genes by N region addition	0	0
+processes	GO:0002572	pro-T cell differentiation	0	0
+processes	GO:0002575	basophil chemotaxis	1	1
+processes	GO:0002679	respiratory burst involved in defense response	0	0
+processes	GO:0002680	pro-T cell lineage commitment	0	0
+processes	GO:0002681	somatic recombination of T cell receptor gene segments	0	0
+processes	GO:0002745	antigen processing and presentation initiated by receptor mediated uptake of antigen	0	0
+processes	GO:0002746	antigen processing and presentation following pinocytosis	0	0
+processes	GO:0002747	antigen processing and presentation following phagocytosis	1	1
+processes	GO:0002748	antigen processing and presentation initiated by pattern recognition receptor mediated uptake of antigen	0	0
+processes	GO:0002750	antigen processing and presentation following macropinocytosis	0	0
+processes	GO:0002751	antigen processing and presentation following receptor mediated endocytosis	0	0
+processes	GO:0002752	cell surface pattern recognition receptor signaling pathway	10	4
+processes	GO:0002753	cytoplasmic pattern recognition receptor signaling pathway	17	22
+processes	GO:0002754	endosomal pattern recognition receptor signaling pathway	0	0
+processes	GO:0002755	MyD88-dependent toll-like receptor signaling pathway	3	3
+processes	GO:0002756	MyD88-independent toll-like receptor signaling pathway	1	1
+processes	GO:0002757	immune response-activating signaling pathway	1	1
+processes	GO:0002758	innate immune response-activating signaling pathway	0	0
+processes	GO:0002775	antimicrobial peptide production	0	0
+processes	GO:0002776	antimicrobial peptide secretion	0	0
+processes	GO:0002777	antimicrobial peptide biosynthetic process	0	0
+processes	GO:0002778	antibacterial peptide production	0	0
+processes	GO:0002779	antibacterial peptide secretion	0	0
+processes	GO:0002780	antibacterial peptide biosynthetic process	2	1
+processes	GO:0002781	antifungal peptide production	0	0
+processes	GO:0002782	antifungal peptide secretion	0	0
+processes	GO:0002783	antifungal peptide biosynthetic process	0	0
+processes	GO:0002812	biosynthetic process of antibacterial peptides active against Gram-negative bacteria	1	1
+processes	GO:0002815	biosynthetic process of antibacterial peptides active against Gram-positive bacteria	0	0
+processes	GO:0002870	T cell anergy	0	0
+processes	GO:0002901	mature B cell apoptotic process	0	0
+processes	GO:0006924	activation-induced cell death of T cells	2	2
+processes	GO:0006955	immune response	29	26
+processes	GO:0006956	complement activation	16	20
+processes	GO:0006957	complement activation, alternative pathway	8	14
+processes	GO:0006958	complement activation, classical pathway	9	34
+processes	GO:0006959	humoral immune response	2	1
+processes	GO:0006962	male-specific antibacterial humoral response	0	0
+processes	GO:0007516	hemocyte development	0	0
+processes	GO:0008228	opsonization	5	11
+processes	GO:0009616	RNAi-mediated antiviral immune response	0	0
+processes	GO:0009626	plant-type hypersensitive response	0	0
+processes	GO:0009682	induced systemic resistance	0	0
+processes	GO:0009864	induced systemic resistance, jasmonic acid mediated signaling pathway	0	0
+processes	GO:0009866	induced systemic resistance, ethylene mediated signaling pathway	0	0
+processes	GO:0010818	T cell chemotaxis	8	5
+processes	GO:0010931	macrophage tolerance induction	0	0
+processes	GO:0010934	macrophage cytokine production	0	0
+processes	GO:0016064	immunoglobulin mediated immune response	2	2
+processes	GO:0016068	type I hypersensitivity	2	1
+processes	GO:0016445	somatic diversification of immunoglobulins	2	1
+processes	GO:0016446	somatic hypermutation of immunoglobulin genes	4	4
+processes	GO:0016447	somatic recombination of immunoglobulin gene segments	0	0
+processes	GO:0019724	B cell mediated immunity	1	1
+processes	GO:0019730	antimicrobial humoral response	5	5
+processes	GO:0019731	antibacterial humoral response	44	21
+processes	GO:0019732	antifungal humoral response	12	9
+processes	GO:0019882	antigen processing and presentation	12	1
+processes	GO:0019883	antigen processing and presentation of endogenous antigen	0	0
+processes	GO:0019884	antigen processing and presentation of exogenous antigen	1	1
+processes	GO:0019885	antigen processing and presentation of endogenous peptide antigen via MHC class I	5	6
+processes	GO:0019886	antigen processing and presentation of exogenous peptide antigen via MHC class II	11	8
+processes	GO:0023022	termination of T cell signal transduction	0	0
+processes	GO:0030098	lymphocyte differentiation	2	2
+processes	GO:0030101	natural killer cell activation	15	10
+processes	GO:0030183	B cell differentiation	8	9
+processes	GO:0030217	T cell differentiation	6	6
+processes	GO:0030218	erythrocyte differentiation	21	22
+processes	GO:0030593	neutrophil chemotaxis	22	18
+processes	GO:0030595	leukocyte chemotaxis	9	8
+processes	GO:0031294	lymphocyte costimulation	0	0
+processes	GO:0031295	T cell costimulation	11	9
+processes	GO:0031296	B cell costimulation	1	1
+processes	GO:0032762	mast cell cytokine production	0	0
+processes	GO:0033023	mast cell homeostasis	0	0
+processes	GO:0033024	mast cell apoptotic process	0	0
+processes	GO:0033077	T cell differentiation in thymus	0	0
+processes	GO:0033078	extrathymic T cell differentiation	0	0
+processes	GO:0033079	immature T cell proliferation	2	1
+processes	GO:0033080	immature T cell proliferation in thymus	0	0
+processes	GO:0033151	V(D)J recombination	3	3
+processes	GO:0033152	immunoglobulin V(D)J recombination	2	2
+processes	GO:0033153	T cell receptor V(D)J recombination	0	0
+processes	GO:0034101	erythrocyte homeostasis	3	4
+processes	GO:0034102	erythrocyte clearance	0	0
+processes	GO:0034130	toll-like receptor 1 signaling pathway	0	0
+processes	GO:0034134	toll-like receptor 2 signaling pathway	3	3
+processes	GO:0034138	toll-like receptor 3 signaling pathway	9	7
+processes	GO:0034142	toll-like receptor 4 signaling pathway	20	18
+processes	GO:0034146	toll-like receptor 5 signaling pathway	3	3
+processes	GO:0034150	toll-like receptor 6 signaling pathway	0	0
+processes	GO:0034154	toll-like receptor 7 signaling pathway	2	3
+processes	GO:0034158	toll-like receptor 8 signaling pathway	2	3
+processes	GO:0034162	toll-like receptor 9 signaling pathway	8	7
+processes	GO:0034166	toll-like receptor 10 signaling pathway	0	0
+processes	GO:0034170	toll-like receptor 11 signaling pathway	0	0
+processes	GO:0034174	toll-like receptor 12 signaling pathway	0	0
+processes	GO:0034178	toll-like receptor 13 signaling pathway	0	0
+processes	GO:0034340	response to type I interferon	7	10
+processes	GO:0034341	response to type II interferon	21	19
+processes	GO:0034342	response to type III interferon	1	1
+processes	GO:0035006	melanization defense response	0	0
+processes	GO:0035010	encapsulation of foreign target	0	0
+processes	GO:0035011	melanotic encapsulation of foreign target	0	0
+processes	GO:0035163	embryonic hemocyte differentiation	0	0
+processes	GO:0035164	embryonic plasmatocyte differentiation	0	0
+processes	GO:0035165	embryonic crystal cell differentiation	0	0
+processes	GO:0035167	larval lymph gland hemopoiesis	0	0
+processes	GO:0035168	larval lymph gland hemocyte differentiation	0	0
+processes	GO:0035169	lymph gland plasmatocyte differentiation	0	0
+processes	GO:0035170	lymph gland crystal cell differentiation	0	0
+processes	GO:0035171	lamellocyte differentiation	0	0
+processes	GO:0035172	hemocyte proliferation	0	0
+processes	GO:0035660	MyD88-dependent toll-like receptor 4 signaling pathway	0	0
+processes	GO:0035661	MyD88-dependent toll-like receptor 2 signaling pathway	0	0
+processes	GO:0035664	TIRAP-dependent toll-like receptor signaling pathway	0	0
+processes	GO:0035665	TIRAP-dependent toll-like receptor 4 signaling pathway	1	1
+processes	GO:0035666	TRIF-dependent toll-like receptor signaling pathway	4	3
+processes	GO:0035667	TRIF-dependent toll-like receptor 4 signaling pathway	0	0
+processes	GO:0035668	TRAM-dependent toll-like receptor signaling pathway	0	0
+processes	GO:0035669	TRAM-dependent toll-like receptor 4 signaling pathway	2	3
+processes	GO:0035681	toll-like receptor 15 signaling pathway	0	0
+processes	GO:0035682	toll-like receptor 21 signaling pathway	0	0
+processes	GO:0035683	memory T cell extravasation	2	1
+processes	GO:0035684	helper T cell extravasation	0	0
+processes	GO:0035685	helper T cell diapedesis	0	0
+processes	GO:0035687	T-helper 1 cell extravasation	0	0
+processes	GO:0035688	T-helper 1 cell diapedesis	0	0
+processes	GO:0035696	monocyte extravasation	3	3
+processes	GO:0035697	CD8-positive, alpha-beta T cell extravasation	0	0
+processes	GO:0035698	CD8-positive, alpha-beta cytotoxic T cell extravasation	0	0
+processes	GO:0035699	T-helper 17 cell extravasation	0	0
+processes	GO:0035702	monocyte homeostasis	0	0
+processes	GO:0035703	monocyte migration into blood stream	0	0
+processes	GO:0035704	helper T cell chemotaxis	0	0
+processes	GO:0035705	T-helper 17 cell chemotaxis	0	0
+processes	GO:0035706	T-helper 1 cell chemotaxis	0	0
+processes	GO:0035707	T-helper 2 cell chemotaxis	0	0
+processes	GO:0035708	interleukin-4-dependent isotype switching to IgE isotypes	0	0
+processes	GO:0035709	memory T cell activation	0	0
+processes	GO:0035710	CD4-positive, alpha-beta T cell activation	1	1
+processes	GO:0035711	T-helper 1 cell activation	1	1
+processes	GO:0035712	T-helper 2 cell activation	0	0
+processes	GO:0035739	CD4-positive, alpha-beta T cell proliferation	0	0
+processes	GO:0035740	CD8-positive, alpha-beta T cell proliferation	0	0
+processes	GO:0035741	activated CD4-positive, alpha-beta T cell proliferation	0	0
+processes	GO:0035742	activated CD8-positive, alpha-beta T cell proliferation	0	0
+processes	GO:0035743	CD4-positive, alpha-beta T cell cytokine production	0	0
+processes	GO:0035744	T-helper 1 cell cytokine production	0	0
+processes	GO:0035745	T-helper 2 cell cytokine production	0	0
+processes	GO:0035746	granzyme A production	0	0
+processes	GO:0035747	natural killer cell chemotaxis	0	0
+processes	GO:0035754	B cell chemotaxis	2	2
+processes	GO:0035769	B cell chemotaxis across high endothelial venule	0	0
+processes	GO:0035782	mature natural killer cell chemotaxis	1	1
+processes	GO:0035783	CD4-positive, alpha-beta T cell costimulation	1	1
+processes	GO:0035872	nucleotide-binding domain, leucine rich repeat containing receptor signaling pathway	1	1
+processes	GO:0035944	perforin production	0	0
+processes	GO:0036037	CD8-positive, alpha-beta T cell activation	3	9
+processes	GO:0036145	dendritic cell homeostasis	0	0
+processes	GO:0036230	granulocyte activation	0	0
+processes	GO:0036262	granulysin production	0	0
+processes	GO:0036336	dendritic cell migration	2	1
+processes	GO:0038096	Fc-gamma receptor signaling pathway involved in phagocytosis	3	1
+processes	GO:0038097	positive regulation of mast cell activation by Fc-epsilon receptor signaling pathway	0	0
+processes	GO:0038123	toll-like receptor TLR1:TLR2 signaling pathway	3	2
+processes	GO:0038124	toll-like receptor TLR6:TLR2 signaling pathway	4	5
+processes	GO:0038178	complement component C5a signaling pathway	1	1
+processes	GO:0038196	type III interferon-mediated signaling pathway	3	2
+processes	GO:0039529	RIG-I signaling pathway	6	6
+processes	GO:0039530	MDA-5 signaling pathway	2	4
+processes	GO:0042088	T-helper 1 type immune response	3	3
+processes	GO:0042092	type 2 immune response	2	2
+processes	GO:0042093	T-helper cell differentiation	1	1
+processes	GO:0042098	T cell proliferation	3	4
+processes	GO:0042100	B cell proliferation	8	8
+processes	GO:0042110	T cell activation	34	29
+processes	GO:0042113	B cell activation	14	11
+processes	GO:0042116	macrophage activation	9	7
+processes	GO:0042117	monocyte activation	4	3
+processes	GO:0042119	neutrophil activation	12	10
+processes	GO:0042267	natural killer cell mediated cytotoxicity	24	21
+processes	GO:0042381	hemolymph coagulation	0	0
+processes	GO:0042386	hemocyte differentiation	0	0
+processes	GO:0042387	plasmatocyte differentiation	0	0
+processes	GO:0042492	gamma-delta T cell differentiation	0	0
+processes	GO:0042590	antigen processing and presentation of exogenous peptide antigen via MHC class I	2	3
+processes	GO:0042688	crystal cell differentiation	0	0
+processes	GO:0042722	alpha-beta T cell activation by superantigen	0	0
+processes	GO:0043011	myeloid dendritic cell differentiation	5	4
+processes	GO:0043029	T cell homeostasis	3	3
+processes	GO:0043131	erythrocyte enucleation	0	0
+processes	GO:0043152	induction of bacterial agglutination	4	4
+processes	GO:0043249	erythrocyte maturation	3	3
+processes	GO:0043299	leukocyte degranulation	0	0
+processes	GO:0043303	mast cell degranulation	9	9
+processes	GO:0043307	eosinophil activation	0	0
+processes	GO:0043308	eosinophil degranulation	5	3
+processes	GO:0043312	neutrophil degranulation	4	3
+processes	GO:0043316	cytotoxic T cell degranulation	4	4
+processes	GO:0043320	natural killer cell degranulation	3	4
+processes	GO:0043353	enucleate erythrocyte differentiation	0	0
+processes	GO:0043354	enucleate erythrocyte maturation	0	0
+processes	GO:0043362	nucleate erythrocyte maturation	0	0
+processes	GO:0043363	nucleate erythrocyte differentiation	0	0
+processes	GO:0043366	beta selection	0	0
+processes	GO:0043367	CD4-positive, alpha-beta T cell differentiation	0	0
+processes	GO:0043368	positive T cell selection	0	0
+processes	GO:0043369	CD4-positive or CD8-positive, alpha-beta T cell lineage commitment	1	1
+processes	GO:0043373	CD4-positive, alpha-beta T cell lineage commitment	0	0
+processes	GO:0043374	CD8-positive, alpha-beta T cell differentiation	0	0
+processes	GO:0043375	CD8-positive, alpha-beta T cell lineage commitment	0	0
+processes	GO:0043379	memory T cell differentiation	0	0
+processes	GO:0043383	negative T cell selection	0	0
+processes	GO:0044546	NLRP3 inflammasome complex assembly	2	18
+processes	GO:0045058	T cell selection	1	1
+processes	GO:0045059	positive thymic T cell selection	1	1
+processes	GO:0045060	negative thymic T cell selection	0	0
+processes	GO:0045061	thymic T cell selection	1	1
+processes	GO:0045062	extrathymic T cell selection	2	1
+processes	GO:0045063	T-helper 1 cell differentiation	4	4
+processes	GO:0045064	T-helper 2 cell differentiation	4	1
+processes	GO:0045065	cytotoxic T cell differentiation	0	0
+processes	GO:0045066	regulatory T cell differentiation	4	2
+processes	GO:0045067	positive extrathymic T cell selection	0	0
+processes	GO:0045068	negative extrathymic T cell selection	0	0
+processes	GO:0045087	innate immune response	77	71
+processes	GO:0045123	cellular extravasation	1	1
+processes	GO:0045190	isotype switching	0	0
+processes	GO:0045321	leukocyte activation	0	0
+processes	GO:0045575	basophil activation	1	1
+processes	GO:0045576	mast cell activation	2	2
+processes	GO:0045728	respiratory burst after phagocytosis	1	1
+processes	GO:0046597	host-mediated suppression of symbiont invasion	20	18
+processes	GO:0046629	gamma-delta T cell activation	2	1
+processes	GO:0046630	gamma-delta T cell proliferation	0	0
+processes	GO:0046631	alpha-beta T cell activation	1	1
+processes	GO:0046632	alpha-beta T cell differentiation	1	1
+processes	GO:0046633	alpha-beta T cell proliferation	0	0
+processes	GO:0046649	lymphocyte activation	1	1
+processes	GO:0046651	lymphocyte proliferation	0	0
+processes	GO:0046968	peptide antigen transport	1	2
+processes	GO:0048002	antigen processing and presentation of peptide antigen	1	1
+processes	GO:0048003	antigen processing and presentation of lipid antigen via MHC class Ib	0	0
+processes	GO:0048006	antigen processing and presentation, endogenous lipid antigen via MHC class Ib	1	1
+processes	GO:0048007	antigen processing and presentation, exogenous lipid antigen via MHC class Ib	0	0
+processes	GO:0048245	eosinophil chemotaxis	8	4
+processes	GO:0048246	macrophage chemotaxis	7	5
+processes	GO:0048247	lymphocyte chemotaxis	7	7
+processes	GO:0048289	isotype switching to IgE isotypes	0	0
+processes	GO:0048290	isotype switching to IgA isotypes	0	0
+processes	GO:0048291	isotype switching to IgG isotypes	1	1
+processes	GO:0048292	isotype switching to IgD isotypes	0	0
+processes	GO:0048534	hematopoietic or lymphoid organ development	0	0
+processes	GO:0048535	lymph node development	0	0
+processes	GO:0048536	spleen development	1	1
+processes	GO:0048537	mucosa-associated lymphoid tissue development	0	0
+processes	GO:0048538	thymus development	3	3
+processes	GO:0048539	bone marrow development	4	4
+processes	GO:0048540	bursa of Fabricius development	0	0
+processes	GO:0048541	Peyer's patch development	0	0
+processes	GO:0048542	lymph gland development	0	0
+processes	GO:0048821	erythrocyte development	5	5
+processes	GO:0048822	enucleate erythrocyte development	0	0
+processes	GO:0048823	nucleate erythrocyte development	0	0
+processes	GO:0050798	activated T cell proliferation	1	1
+processes	GO:0050823	peptide antigen stabilization	0	0
+processes	GO:0050851	antigen receptor-mediated signaling pathway	2	2
+processes	GO:0050852	T cell receptor signaling pathway	45	35
+processes	GO:0050853	B cell receptor signaling pathway	20	14
+processes	GO:0050900	leukocyte migration	7	4
+processes	GO:0050901	leukocyte tethering or rolling	16	10
+processes	GO:0050902	leukocyte adhesive activation	0	0
+processes	GO:0050903	leukocyte activation-dependent arrest	0	0
+processes	GO:0050904	diapedesis	1	1
+processes	GO:0051132	NK T cell activation	8	5
+processes	GO:0051214	RNAi-mediated antiviral immunity against RNA virus	0	0
+processes	GO:0051215	RNAi-mediated antiviral immunity against DNA virus	0	0
+processes	GO:0060318	definitive erythrocyte differentiation	0	0
+processes	GO:0060319	primitive erythrocyte differentiation	0	0
+processes	GO:0060333	type II interferon-mediated signaling pathway	7	9
+processes	GO:0060337	type I interferon-mediated signaling pathway	16	19
+processes	GO:0060345	spleen trabecula formation	0	0
+processes	GO:0061057	peptidoglycan recognition protein signaling pathway	0	0
+processes	GO:0061082	myeloid leukocyte cytokine production	0	0
+processes	GO:0061146	Peyer's patch morphogenesis	0	0
+processes	GO:0061470	T follicular helper cell differentiation	4	3
+processes	GO:0061485	memory T cell proliferation	1	1
+processes	GO:0061519	macrophage homeostasis	0	0
+processes	GO:0061520	Langerhans cell differentiation	0	0
+processes	GO:0061760	antifungal innate immune response	13	21
+processes	GO:0061844	antimicrobial humoral immune response mediated by antimicrobial peptide	95	68
+processes	GO:0070238	activated T cell autonomous cell death	0	0
+processes	GO:0070427	nucleotide-binding oligomerization domain containing 1 signaling pathway	3	5
+processes	GO:0070431	nucleotide-binding oligomerization domain containing 2 signaling pathway	10	19
+processes	GO:0070942	neutrophil mediated cytotoxicity	0	0
+processes	GO:0070943	neutrophil-mediated killing of symbiont cell	3	4
+processes	GO:0070944	neutrophil-mediated killing of bacterium	3	7
+processes	GO:0070945	neutrophil-mediated killing of gram-negative bacterium	2	1
+processes	GO:0070946	neutrophil-mediated killing of gram-positive bacterium	0	0
+processes	GO:0070947	neutrophil-mediated killing of fungus	3	3
+processes	GO:0071346	cellular response to type II interferon	33	24
+processes	GO:0071357	cellular response to type I interferon	1	1
+processes	GO:0071358	cellular response to type III interferon	0	0
+processes	GO:0071613	granzyme B production	0	0
+processes	GO:0071621	granulocyte chemotaxis	3	3
+processes	GO:0071674	mononuclear cell migration	1	1
+processes	GO:0071707	immunoglobulin heavy chain V-D-J recombination	0	0
+processes	GO:0071708	immunoglobulin light chain V-J recombination	0	0
+processes	GO:0072113	head kidney development	0	0
+processes	GO:0072115	head kidney morphogenesis	0	0
+processes	GO:0072117	head kidney formation	0	0
+processes	GO:0072119	head kidney structural organization	0	0
+processes	GO:0072121	head kidney maturation	0	0
+processes	GO:0072538	T-helper 17 type immune response	2	1
+processes	GO:0072539	T-helper 17 cell differentiation	0	0
+processes	GO:0072540	T-helper 17 cell lineage commitment	3	2
+processes	GO:0072573	tolerance induction to lipopolysaccharide	2	2
+processes	GO:0072672	neutrophil extravasation	4	3
+processes	GO:0072676	lymphocyte migration	2	1
+processes	GO:0072677	eosinophil migration	0	0
+processes	GO:0072678	T cell migration	5	4
+processes	GO:0072679	thymocyte migration	0	0
+processes	GO:0072680	extracellular matrix-dependent thymocyte migration	0	0
+processes	GO:0072681	fibronectin-dependent thymocyte migration	0	0
+processes	GO:0072682	eosinophil extravasation	0	0
+processes	GO:0072683	T cell extravasation	0	0
+processes	GO:0090634	microglial cell mediated cytotoxicity	0	0
+processes	GO:0090644	age-related resistance	0	0
+processes	GO:0090713	immunological memory process	0	0
+processes	GO:0090714	innate immunity memory response	0	0
+processes	GO:0090715	immunological memory formation process	0	0
+processes	GO:0090716	adaptive immune memory response	1	1
+processes	GO:0090717	adaptive immune memory response involving T cells and B cells	2	1
+processes	GO:0090718	adaptive immune effector response	0	0
+processes	GO:0090719	adaptive immune effector response involving T cells and B lineage cells	0	0
+processes	GO:0090720	primary adaptive immune response	1	1
+processes	GO:0090721	primary adaptive immune response involving T cells and B cells	1	1
+processes	GO:0097021	lymphocyte migration into lymphoid organs	1	2
+processes	GO:0097022	lymphocyte migration into lymph node	0	0
+processes	GO:0097279	histamine secretion mediated by IgE immunoglobulin	0	0
+processes	GO:0097280	histamine secretion mediated by immunoglobulin	0	0
+processes	GO:0097281	immune complex formation	0	0
+processes	GO:0097282	immunoglobulin-mediated neutralization	0	0
+processes	GO:0097350	neutrophil clearance	2	2
+processes	GO:0097529	myeloid leukocyte migration	0	0
+processes	GO:0097530	granulocyte migration	1	1
+processes	GO:0097531	mast cell migration	0	0
+processes	GO:0097536	thymus epithelium morphogenesis	0	0
+processes	GO:0120117	T cell meandering migration	0	0
+processes	GO:0140367	antibacterial innate immune response	17	19
+processes	GO:0140374	antiviral innate immune response	87	62
+processes	GO:0140426	pathogen-associated molecular pattern receptor signaling pathway	0	0
+processes	GO:0140632	canonical inflammasome complex assembly	0	0
+processes	GO:0140633	CARD8 inflammasome complex assembly	1	4
+processes	GO:0140635	neutrophil dispersal	0	0
+processes	GO:0140739	NLRP6 inflammasome complex assembly	1	3
+processes	GO:0140894	endolysosomal toll-like receptor signaling pathway	0	0
+processes	GO:0140895	cell surface toll-like receptor signaling pathway	0	0
+processes	GO:0140896	cGAS/STING signaling pathway	3	27
+processes	GO:0141084	inflammasome-mediated signaling pathway	0	0
+processes	GO:0160083	exhausted T cell differentiation	0	0
+processes	GO:0160165	CD8-positive, alpha-beta T cell homeostasis	0	0
+processes	GO:0160257	complement activation, GZMK pathway	11	2
+processes	GO:1902615	immune response involved in response to exogenous dsRNA	0	0
+processes	GO:1904124	microglial cell migration	0	0
+processes	GO:1904155	DN2 thymocyte differentiation	0	0
+processes	GO:1904156	DN3 thymocyte differentiation	0	0
+processes	GO:1904157	DN4 thymocyte differentiation	0	0
+processes	GO:1904784	NLRP1 inflammasome complex assembly	1	8
+processes	GO:1905517	macrophage migration	0	0
+processes	GO:1990117	B cell receptor apoptotic signaling pathway	1	1
+processes	GO:1990266	neutrophil migration	4	3
+processes	GO:1990959	eosinophil homeostasis	0	0
+processes	GO:1990960	basophil homeostasis	0	0
+genes	RNAcentral:URS000006FDD4_9606	hsa-miR-19a-3p	5	4
+genes	RNAcentral:URS0000070CD2_9606	hsa-miR-302a-3p	1	1
+genes	RNAcentral:URS00000ED701_9606	hsa-miR-520b-3p	1	1
+genes	RNAcentral:URS000012F9EC_9606	hsa-miR-4691-3p	2	1
+genes	RNAcentral:URS000013D17D_9606	hsa-miR-19b-3p	1	1
+genes	RNAcentral:URS000014D9C1_9606	hsa-miR-200b-3p	1	1
+genes	RNAcentral:URS0000170CF4_9606	hsa-miR-221-3p	2	1
+genes	RNAcentral:URS000018C928_9606	hsa-miR-181c-5p	2	1
+genes	RNAcentral:URS0000192F9C_9606	hsa-miR-200c-3p	1	1
+genes	RNAcentral:URS000019D79B_9606	hsa-miR-708-5p	2	1
+genes	RNAcentral:URS00001A5F54_9606	hsa-miR-520e-3p	1	1
+genes	RNAcentral:URS00002075FA_9606	hsa-miR-17-5p	1	1
+genes	RNAcentral:URS0000209905_9606	hsa-miR-125b-5p	1	1
+genes	RNAcentral:URS000024A59E_9606	hsa-miR-128-3p	1	1
+genes	RNAcentral:URS000024B619_9606	hsa-miR-758-3p	1	1
+genes	RNAcentral:URS000026261D_9606	hsa-miR-140-5p	2	2
+genes	RNAcentral:URS00002C6949_9606	hsa-miR-222-3p	2	1
+genes	RNAcentral:URS000030BD69_9606	hsa-miR-34a-5p	1	1
+genes	RNAcentral:URS0000315338_9606	hsa-miR-130a-3p	2	2
+genes	RNAcentral:URS0000324096_9606	hsa-let-7b-5p	1	1
+genes	RNAcentral:URS0000338542_9606	URS0000338542_9606	4	2
+genes	RNAcentral:URS000035CC3E_9606	hsa-miR-18a-5p	1	1
+genes	RNAcentral:URS0000377E71_9606	hsa-miR-486-3p	4	1
+genes	RNAcentral:URS000039ED8D_9606	hsa-miR-21-5p	4	3
+genes	RNAcentral:URS00003B95DA_9606	hsa-miR-27a-3p	1	1
+genes	RNAcentral:URS00004176D4_9606	hsa-miR-185-5p	2	1
+genes	RNAcentral:URS0000424278_9606	URS0000424278_9606	1	1
+genes	RNAcentral:URS000042C6A6_9606	hsa-miR-149-3p	1	1
+genes	RNAcentral:URS0000495F5B_9606	hsa-miR-105-5p	1	1
+genes	RNAcentral:URS00004EAB18_9606	hsa-miR-136-5p	1	1
+genes	RNAcentral:URS000050B527_9606	hsa-miR-146a-5p	3	3
+genes	RNAcentral:URS00005165DA_9606	hsa-miR-30b-5p	2	1
+genes	RNAcentral:URS000052F380_9606	hsa-miR-145-3p	2	1
+genes	RNAcentral:URS0000574A2C_9606	hsa-miR-20a-5p	1	1
+genes	RNAcentral:URS0000605E00_9606	hsa-miR-181b-5p	1	1
+genes	RNAcentral:URS000061B694_9606	URS000061B694_9606	1	1
+genes	RNAcentral:URS000075D16F_9606	hsa-miR-210-5p	1	1
+genes	RNAcentral:URS000075E566_9606	hsa-miR-302e	1	1
+genes	UniProtKB:A0A075B6T8	TRAV9-1	1	1
+genes	UniProtKB:A0A087WT01	TRAV27	1	1
+genes	UniProtKB:A0A0K2S4Q6	CD300H	1	1
+genes	UniProtKB:A0AV96	RBM47	1	1
+genes	UniProtKB:A1A4Y4	IRGM	5	4
+genes	UniProtKB:A2VDJ0	TMEM131L	1	1
+genes	UniProtKB:A4D0T7	SMIM30	1	1
+genes	UniProtKB:A6NK06	ACOD1	2	2
+genes	UniProtKB:A6NNY8	USP27X	1	1
+genes	UniProtKB:A8MTL9	HMSD	1	1
+genes	UniProtKB:B6A8C7	TARM1	1	1
+genes	UniProtKB:C0HMA1	MIR155HG	1	1
+genes	UniProtKB:O00148	DDX39A	1	1
+genes	UniProtKB:O00155	GPR25	3	2
+genes	UniProtKB:O00160	MYO1F	3	2
+genes	UniProtKB:O00161	SNAP23	2	2
+genes	UniProtKB:O00165	HAX1	1	1
+genes	UniProtKB:O00175	CCL24	1	1
+genes	UniProtKB:O00182	LGALS9	15	10
+genes	UniProtKB:O00186	STXBP3	1	1
+genes	UniProtKB:O00187	MASP2	3	12
+genes	UniProtKB:O00206	TLR4	5	8
+genes	UniProtKB:O00255	MEN1	1	1
+genes	UniProtKB:O00329	PIK3CD	1	1
+genes	UniProtKB:O00358	FOXE1	1	1
+genes	UniProtKB:O00401	WASL	1	1
+genes	UniProtKB:O00410	IPO5	1	1
+genes	UniProtKB:O00429	DNM1L	1	1
+genes	UniProtKB:O00453	LST1	1	1
+genes	UniProtKB:O00478	BTN3A3	1	1
+genes	UniProtKB:O00481	BTN3A1	2	1
+genes	UniProtKB:O00571	DDX3X	4	3
+genes	UniProtKB:O00584	RNASET2	1	1
+genes	UniProtKB:O00585	CCL21	7	7
+genes	UniProtKB:O00602	FCN1	4	3
+genes	UniProtKB:O00626	CCL22	1	1
+genes	UniProtKB:O00743	PPP6C	1	1
+genes	UniProtKB:O14492	SH2B2	1	1
+genes	UniProtKB:O14526	FCHO1	2	1
+genes	UniProtKB:O14625	CXCL11	2	2
+genes	UniProtKB:O14638	ENPP3	1	1
+genes	UniProtKB:O14672	ADAM10	2	2
+genes	UniProtKB:O14730	RIOK3	2	2
+genes	UniProtKB:O14737	PDCD5	1	1
+genes	UniProtKB:O14744	PRMT5	1	1
+genes	UniProtKB:O14788	TNFSF11	3	5
+genes	UniProtKB:O14791	APOL1	2	2
+genes	UniProtKB:O14802	POLR3A	1	1
+genes	UniProtKB:O14862	AIM2	1	3
+genes	UniProtKB:O14879	IFIT3	1	1
+genes	UniProtKB:O14931	NCR3	4	4
+genes	UniProtKB:O14933	UBE2L6	1	1
+genes	UniProtKB:O14966	RAB29	2	1
+genes	UniProtKB:O15111	CHUK	1	1
+genes	UniProtKB:O15162	PLSCR1	1	1
+genes	UniProtKB:O15205	UBD	2	2
+genes	UniProtKB:O15263	DEFB4A	2	3
+genes	UniProtKB:O15294	OGT	1	1
+genes	UniProtKB:O15304	SIVA1	2	1
+genes	UniProtKB:O15318	POLR3G	1	2
+genes	UniProtKB:O15400	STX7	1	1
+genes	UniProtKB:O15444	CCL25	2	2
+genes	UniProtKB:O15455	TLR3	4	3
+genes	UniProtKB:O15496	PLA2G10	1	1
+genes	UniProtKB:O15520	FGF10	2	2
+genes	UniProtKB:O15524	SOCS1	1	1
+genes	UniProtKB:O15528	CYP27B1	1	1
+genes	UniProtKB:O15533	TAPBP	1	2
+genes	UniProtKB:O15552	FFAR2	1	1
+genes	UniProtKB:O15553	MEFV	2	1
+genes	UniProtKB:O15554	KCNN4	1	1
+genes	UniProtKB:O43143	DHX15	1	1
+genes	UniProtKB:O43164	PJA2	3	1
+genes	UniProtKB:O43187	IRAK2	1	1
+genes	UniProtKB:O43290	SART1	1	1
+genes	UniProtKB:O43293	DAPK3	1	1
+genes	UniProtKB:O43318	MAP3K7	3	3
+genes	UniProtKB:O43353	RIPK2	4	10
+genes	UniProtKB:O43435	TBX1	1	1
+genes	UniProtKB:O43524	FOXO3	2	2
+genes	UniProtKB:O43541	SMAD6	2	2
+genes	UniProtKB:O43557	TNFSF14	1	1
+genes	UniProtKB:O43561	LAT	4	4
+genes	UniProtKB:O43639	NCK2	1	1
+genes	UniProtKB:O43657	TSPAN6	1	1
+genes	UniProtKB:O43747	AP1G1	2	1
+genes	UniProtKB:O43781	DYRK3	1	1
+genes	UniProtKB:O43889	CREB3	1	1
+genes	UniProtKB:O43914	TYROBP	5	3
+genes	UniProtKB:O43915	VEGFD	1	1
+genes	UniProtKB:O43918	AIRE	1	1
+genes	UniProtKB:O43927	CXCL13	3	3
+genes	UniProtKB:O60231	DHX16	1	1
+genes	UniProtKB:O60264	SMARCA5	1	1
+genes	UniProtKB:O60318	MCM3AP	1	1
+genes	UniProtKB:O60443	GSDME	1	1
+genes	UniProtKB:O60493	SNX3	1	1
+genes	UniProtKB:O60506	SYNCRIP	1	1
+genes	UniProtKB:O60573	EIF4E2	1	1
+genes	UniProtKB:O60602	TLR5	2	2
+genes	UniProtKB:O60603	TLR2	6	6
+genes	UniProtKB:O60711	LPXN	1	1
+genes	UniProtKB:O60733	PLA2G6	1	1
+genes	UniProtKB:O60814	H2BC12	3	2
+genes	UniProtKB:O60828	PQBP1	1	1
+genes	UniProtKB:O60858	TRIM13	1	1
+genes	UniProtKB:O60880	SH2D1A	3	2
+genes	UniProtKB:O75022	LILRB3	1	1
+genes	UniProtKB:O75144	ICOSLG	1	1
+genes	UniProtKB:O75179	ANKRD17	3	2
+genes	UniProtKB:O75197	LRP5	1	1
+genes	UniProtKB:O75382	TRIM3	1	1
+genes	UniProtKB:O75531	BANF1	2	1
+genes	UniProtKB:O75558	STX11	1	4
+genes	UniProtKB:O75569	PRKRA	1	1
+genes	UniProtKB:O75594	PGLYRP1	1	1
+genes	UniProtKB:O75636	FCN3	4	3
+genes	UniProtKB:O75888	TNFSF13	1	1
+genes	UniProtKB:O75923	DYSF	2	1
+genes	UniProtKB:O76082	SLC22A5	1	1
+genes	UniProtKB:O76096	CST7	1	1
+genes	UniProtKB:O94804	STK10	1	1
+genes	UniProtKB:O94813	SLIT2	3	3
+genes	UniProtKB:O94826	TOMM70	1	1
+genes	UniProtKB:O94874	UFL1	2	1
+genes	UniProtKB:O94900	TOX	1	1
+genes	UniProtKB:O94992	HEXIM1	1	1
+genes	UniProtKB:O95219	SNX4	1	1
+genes	UniProtKB:O95222	OR6A2	1	1
+genes	UniProtKB:O95267	RASGRP1	6	3
+genes	UniProtKB:O95365	ZBTB7A	1	1
+genes	UniProtKB:O95628	CNOT4	1	1
+genes	UniProtKB:O95633	FSTL3	1	1
+genes	UniProtKB:O95715	CXCL14	1	2
+genes	UniProtKB:O95727	CRTAM	2	1
+genes	UniProtKB:O95747	OXSR1	1	1
+genes	UniProtKB:O95760	IL33	1	1
+genes	UniProtKB:O95786	RIGI	4	6
+genes	UniProtKB:O95801	TTC4	1	1
+genes	UniProtKB:O95835	LATS1	1	1
+genes	UniProtKB:O95866	MPIG6B	1	1
+genes	UniProtKB:O95936	EOMES	1	1
+genes	UniProtKB:O95971	CD160	7	6
+genes	UniProtKB:O95992	CH25H	1	1
+genes	UniProtKB:O95998	IL18BP	1	1
+genes	UniProtKB:O95999	BCL10	6	6
+genes	UniProtKB:P00491	PNP	3	2
+genes	UniProtKB:P00533	EGFR	2	2
+genes	UniProtKB:P00734	F2	2	1
+genes	UniProtKB:P00736	C1R	1	8
+genes	UniProtKB:P00746	CFD	1	4
+genes	UniProtKB:P00751	CFB	3	9
+genes	UniProtKB:P00813	ADA	1	1
+genes	UniProtKB:P00973	OAS1	5	4
+genes	UniProtKB:P01023	A2M	1	1
+genes	UniProtKB:P01024	C3	11	20
+genes	UniProtKB:P01031	C5	7	14
+genes	UniProtKB:P01042	KNG1	1	1
+genes	UniProtKB:P01106	MYC	1	1
+genes	UniProtKB:P01127	PDGFB	1	1
+genes	UniProtKB:P01137	TGFB1	5	5
+genes	UniProtKB:P01189	POMC	2	2
+genes	UniProtKB:P01258	CALCA	1	1
+genes	UniProtKB:P01282	VIP	4	1
+genes	UniProtKB:P01303	NPY	4	1
+genes	UniProtKB:P01308	INS	2	2
+genes	UniProtKB:P01344	IGF2	1	1
+genes	UniProtKB:P01375	TNF	5	5
+genes	UniProtKB:P01563	IFNA2	4	3
+genes	UniProtKB:P01574	IFNB1	5	5
+genes	UniProtKB:P01579	IFNG	9	9
+genes	UniProtKB:P01584	IL1B	3	3
+genes	UniProtKB:P01588	EPO	1	2
+genes	UniProtKB:P01589	IL2RA	1	1
+genes	UniProtKB:P01591	JCHAIN	3	2
+genes	UniProtKB:P01619	IGKV3-20	1	1
+genes	UniProtKB:P01730	CD4	5	4
+genes	UniProtKB:P01732	CD8A	2	1
+genes	UniProtKB:P01833	PIGR	2	3
+genes	UniProtKB:P01834	IGKC	1	1
+genes	UniProtKB:P01848	TRAC	1	1
+genes	UniProtKB:P01854	IGHE	11	8
+genes	UniProtKB:P01857	IGHG1	2	2
+genes	UniProtKB:P01871	IGHM	3	1
+genes	UniProtKB:P01876	IGHA1	1	1
+genes	UniProtKB:P01877	IGHA2	1	1
+genes	UniProtKB:P01889	HLA-B	8	8
+genes	UniProtKB:P01903	HLA-DRA	10	9
+genes	UniProtKB:P01911	HLA-DRB1	18	17
+genes	UniProtKB:P01920	HLA-DQB1	3	2
+genes	UniProtKB:P02461	COL3A1	1	1
+genes	UniProtKB:P02538	KRT6A	1	1
+genes	UniProtKB:P02647	APOA1	1	1
+genes	UniProtKB:P02652	APOA2	1	1
+genes	UniProtKB:P02671	FGA	1	1
+genes	UniProtKB:P02675	FGB	1	1
+genes	UniProtKB:P02743	APCS	3	2
+genes	UniProtKB:P02745	C1QA	1	9
+genes	UniProtKB:P02746	C1QB	1	9
+genes	UniProtKB:P02747	C1QC	3	10
+genes	UniProtKB:P02748	C9	2	7
+genes	UniProtKB:P02751	FN1	1	1
+genes	UniProtKB:P02775	PPBP	1	1
+genes	UniProtKB:P02776	PF4	5	6
+genes	UniProtKB:P02778	CXCL10	6	5
+genes	UniProtKB:P02786	TFRC	3	1
+genes	UniProtKB:P02788	LTF	7	7
+genes	UniProtKB:P03950	ANG	4	1
+genes	UniProtKB:P03973	SLPI	1	1
+genes	UniProtKB:P04003	C4BPA	2	1
+genes	UniProtKB:P04054	PLA2G1B	3	1
+genes	UniProtKB:P04083	ANXA1	8	4
+genes	UniProtKB:P04141	CSF2	1	1
+genes	UniProtKB:P04196	HRG	2	2
+genes	UniProtKB:P04216	THY1	1	1
+genes	UniProtKB:P04233	CD74	4	3
+genes	UniProtKB:P04234	CD3D	1	1
+genes	UniProtKB:P04264	KRT1	1	1
+genes	UniProtKB:P04279	SEMG1	2	2
+genes	UniProtKB:P04406	GAPDH	3	2
+genes	UniProtKB:P04439	HLA-A	19	18
+genes	UniProtKB:P04440	HLA-DPB1	4	2
+genes	UniProtKB:P04637	TP53	1	1
+genes	UniProtKB:P04839	CYBB	1	1
+genes	UniProtKB:P05019	IGF1	1	1
+genes	UniProtKB:P05067	APP	12	8
+genes	UniProtKB:P05089	ARG1	3	2
+genes	UniProtKB:P05090	APOD	1	1
+genes	UniProtKB:P05107	ITGB2	3	3
+genes	UniProtKB:P05109	S100A8	2	1
+genes	UniProtKB:P05112	IL4	5	4
+genes	UniProtKB:P05121	SERPINE1	1	1
+genes	UniProtKB:P05155	SERPING1	1	1
+genes	UniProtKB:P05156	CFI	1	1
+genes	UniProtKB:P05161	ISG15	3	2
+genes	UniProtKB:P05162	LGALS2	1	1
+genes	UniProtKB:P05164	MPO	3	8
+genes	UniProtKB:P05204	HMGN2	1	1
+genes	UniProtKB:P05231	IL6	6	5
+genes	UniProtKB:P05362	ICAM1	3	3
+genes	UniProtKB:P05423	POLR3D	1	1
+genes	UniProtKB:P05556	ITGB1	1	1
+genes	UniProtKB:P06127	CD5	1	1
+genes	UniProtKB:P06239	LCK	6	9
+genes	UniProtKB:P06241	FYN	4	3
+genes	UniProtKB:P06340	HLA-DOA	1	1
+genes	UniProtKB:P06396	GSN	2	1
+genes	UniProtKB:P06681	C2	5	8
+genes	UniProtKB:P06702	S100A9	3	2
+genes	UniProtKB:P06727	APOA4	1	1
+genes	UniProtKB:P06729	CD2	2	1
+genes	UniProtKB:P06734	FCER2	3	2
+genes	UniProtKB:P06744	GPI	1	1
+genes	UniProtKB:P06881	CALCA	6	2
+genes	UniProtKB:P06899	H2BC11	3	2
+genes	UniProtKB:P07237	P4HB	1	1
+genes	UniProtKB:P07288	KLK3	1	1
+genes	UniProtKB:P07332	FES	3	3
+genes	UniProtKB:P07333	CSF1R	1	1
+genes	UniProtKB:P07357	C8A	3	7
+genes	UniProtKB:P07358	C8B	2	6
+genes	UniProtKB:P07360	C8G	2	6
+genes	UniProtKB:P07711	CTSL	1	1
+genes	UniProtKB:P07766	CD3E	2	5
+genes	UniProtKB:P07814	EPRS1	1	1
+genes	UniProtKB:P07900	HSP90AA1	1	1
+genes	UniProtKB:P07911	UMOD	2	2
+genes	UniProtKB:P07948	LYN	4	4
+genes	UniProtKB:P07996	THBS1	4	3
+genes	UniProtKB:P08069	IGF1R	1	1
+genes	UniProtKB:P08174	CD55	5	4
+genes	UniProtKB:P08246	ELANE	5	3
+genes	UniProtKB:P08311	CTSG	5	5
+genes	UniProtKB:P08476	INHBA	1	1
+genes	UniProtKB:P08571	CD14	2	2
+genes	UniProtKB:P08575	PTPRC	4	3
+genes	UniProtKB:P08603	CFH	4	5
+genes	UniProtKB:P08637	FCGR3A	7	10
+genes	UniProtKB:P08708	RPS17	1	1
+genes	UniProtKB:P08709	F7	1	1
+genes	UniProtKB:P08865	RPSA	1	1
+genes	UniProtKB:P09326	CD48	1	1
+genes	UniProtKB:P09341	CXCL1	1	1
+genes	UniProtKB:P09382	LGALS1	1	1
+genes	UniProtKB:P09429	HMGB1	11	8
+genes	UniProtKB:P09564	CD7	1	1
+genes	UniProtKB:P09601	HMOX1	1	1
+genes	UniProtKB:P09603	CSF1	5	4
+genes	UniProtKB:P09668	CTSH	2	2
+genes	UniProtKB:P09693	CD3G	1	1
+genes	UniProtKB:P09871	C1S	1	12
+genes	UniProtKB:P09874	PARP1	2	2
+genes	UniProtKB:P09912	IFI6	1	1
+genes	UniProtKB:P09913	IFIT2	2	2
+genes	UniProtKB:P09914	IFIT1	2	2
+genes	UniProtKB:P09917	ALOX5	1	1
+genes	UniProtKB:P0C0L4	C4A	5	14
+genes	UniProtKB:P0C0L5	C4B	1	4
+genes	UniProtKB:P0C7T4	HMSD	1	1
+genes	UniProtKB:P0DJI8	SAA1	2	2
+genes	UniProtKB:P0DMV8	HSPA1A	2	2
+genes	UniProtKB:P0DMV9	HSPA1B	2	2
+genes	UniProtKB:P0DMW2	NLRP2B	1	1
+genes	UniProtKB:P0DP23	CALM1	1	1
+genes	UniProtKB:P0DP74	DEFB130A	1	1
+genes	UniProtKB:P0DTU3	TRA	1	1
+genes	UniProtKB:P0DTU4	TRB	2	2
+genes	UniProtKB:P10144	GZMB	1	2
+genes	UniProtKB:P10145	CXCL8	3	4
+genes	UniProtKB:P10147	CCL3	10	5
+genes	UniProtKB:P10242	MYB	3	2
+genes	UniProtKB:P10276	RARA	2	2
+genes	UniProtKB:P10321	HLA-C	3	3
+genes	UniProtKB:P10415	BCL2	3	2
+genes	UniProtKB:P10600	TGFB3	1	1
+genes	UniProtKB:P10643	C7	2	7
+genes	UniProtKB:P10644	PRKAR1A	1	1
+genes	UniProtKB:P10645	CHGA	3	1
+genes	UniProtKB:P10721	KIT	4	1
+genes	UniProtKB:P10747	CD28	4	8
+genes	UniProtKB:P10809	HSPD1	8	5
+genes	UniProtKB:P10909	CLU	3	3
+genes	UniProtKB:P10914	IRF1	1	1
+genes	UniProtKB:P10966	CD8B	2	1
+genes	UniProtKB:P11142	HSPA8	1	1
+genes	UniProtKB:P11215	ITGAM	1	1
+genes	UniProtKB:P11226	MBL2	6	7
+genes	UniProtKB:P11234	RALB	1	1
+genes	UniProtKB:P11279	LAMP1	2	1
+genes	UniProtKB:P11309	PIM1	2	1
+genes	UniProtKB:P11413	G6PD	1	1
+genes	UniProtKB:P11678	EPX	1	2
+genes	UniProtKB:P11836	MS4A1	3	2
+genes	UniProtKB:P12314	FCGR1A	2	2
+genes	UniProtKB:P12319	FCER1A	4	2
+genes	UniProtKB:P12429	ANXA3	1	1
+genes	UniProtKB:P12644	BMP4	2	1
+genes	UniProtKB:P12724	RNASE3	5	2
+genes	UniProtKB:P12838	DEFA4	6	2
+genes	UniProtKB:P12931	SRC	2	2
+genes	UniProtKB:P12956	XRCC6	1	1
+genes	UniProtKB:P13010	XRCC5	1	1
+genes	UniProtKB:P13164	IFITM1	2	3
+genes	UniProtKB:P13236	CCL4	1	1
+genes	UniProtKB:P13385	CRIPTO	1	1
+genes	UniProtKB:P13473	LAMP2	1	1
+genes	UniProtKB:P13498	CYBA	2	2
+genes	UniProtKB:P13500	CCL2	4	4
+genes	UniProtKB:P13501	CCL5	10	10
+genes	UniProtKB:P13521	SCG2	1	1
+genes	UniProtKB:P13598	ICAM2	1	1
+genes	UniProtKB:P13612	ITGA4	1	1
+genes	UniProtKB:P13671	C6	2	8
+genes	UniProtKB:P13688	CEACAM1	4	2
+genes	UniProtKB:P13747	HLA-E	21	13
+genes	UniProtKB:P13765	HLA-DOB	1	1
+genes	UniProtKB:P13796	LCP1	1	1
+genes	UniProtKB:P13987	CD59	3	4
+genes	UniProtKB:P14091	CTSE	1	1
+genes	UniProtKB:P14138	EDN3	2	1
+genes	UniProtKB:P14151	SELL	1	1
+genes	UniProtKB:P14174	MIF	2	2
+genes	UniProtKB:P14222	PRF1	1	1
+genes	UniProtKB:P14316	IRF2	1	1
+genes	UniProtKB:P14317	HCLS1	1	1
+genes	UniProtKB:P14373	TRIM27	1	2
+genes	UniProtKB:P14555	PLA2G2A	1	1
+genes	UniProtKB:P14625	HSP90B1	1	1
+genes	UniProtKB:P14735	IDE	1	1
+genes	UniProtKB:P14778	IL1R1	1	1
+genes	UniProtKB:P14921	ETS1	1	1
+genes	UniProtKB:P15018	LIF	1	1
+genes	UniProtKB:P15151	PVR	6	5
+genes	UniProtKB:P15153	RAC2	2	2
+genes	UniProtKB:P15260	IFNGR1	2	2
+genes	UniProtKB:P15311	EZR	1	1
+genes	UniProtKB:P15391	CD19	5	3
+genes	UniProtKB:P15498	VAV1	3	3
+genes	UniProtKB:P15515	HTN1	1	1
+genes	UniProtKB:P15516	HTN3	1	2
+genes	UniProtKB:P15529	CD46	4	2
+genes	UniProtKB:P15692	VEGFA	2	2
+genes	UniProtKB:P15813	CD1D	2	2
+genes	UniProtKB:P15918	RAG1	1	1
+genes	UniProtKB:P15923	TCF3	3	3
+genes	UniProtKB:P15976	GATA1	4	5
+genes	UniProtKB:P16070	CD44	2	2
+genes	UniProtKB:P16109	SELP	1	1
+genes	UniProtKB:P16150	SPN	1	1
+genes	UniProtKB:P16284	PECAM1	4	5
+genes	UniProtKB:P16333	NCK1	4	3
+genes	UniProtKB:P16410	CTLA4	5	4
+genes	UniProtKB:P16581	SELE	1	1
+genes	UniProtKB:P16671	CD36	2	1
+genes	UniProtKB:P16860	NPPB	1	1
+genes	UniProtKB:P16885	PLCG2	3	4
+genes	UniProtKB:P17020	ZNF16	2	1
+genes	UniProtKB:P17181	IFNAR1	1	2
+genes	UniProtKB:P17213	BPI	3	2
+genes	UniProtKB:P17405	SMPD1	1	1
+genes	UniProtKB:P17542	TAL1	2	3
+genes	UniProtKB:P17693	HLA-G	14	13
+genes	UniProtKB:P17706	PTPN2	2	2
+genes	UniProtKB:P17812	CTPS1	2	2
+genes	UniProtKB:P17861	XBP1	4	1
+genes	UniProtKB:P17927	CR1	16	9
+genes	UniProtKB:P17931	LGALS3	10	4
+genes	UniProtKB:P17947	SPI1	2	2
+genes	UniProtKB:P17948	FLT1	1	2
+genes	UniProtKB:P18065	IGFBP2	1	1
+genes	UniProtKB:P18428	LBP	4	4
+genes	UniProtKB:P18627	LAG3	3	4
+genes	UniProtKB:P19256	CD58	1	1
+genes	UniProtKB:P19320	VCAM1	2	3
+genes	UniProtKB:P19474	TRIM21	3	4
+genes	UniProtKB:P19484	TFEB	1	2
+genes	UniProtKB:P19525	EIF2AK2	1	1
+genes	UniProtKB:P19838	NFKB1	1	1
+genes	UniProtKB:P19875	CXCL2	1	1
+genes	UniProtKB:P19876	CXCL3	1	1
+genes	UniProtKB:P20023	CR2	5	4
+genes	UniProtKB:P20036	HLA-DPA1	4	2
+genes	UniProtKB:P20138	CD33	3	3
+genes	UniProtKB:P20142	PGC	1	1
+genes	UniProtKB:P20160	AZU1	4	4
+genes	UniProtKB:P20273	CD22	3	2
+genes	UniProtKB:P20337	RAB3B	1	1
+genes	UniProtKB:P20338	RAB4A	1	1
+genes	UniProtKB:P20340	RAB6A	1	1
+genes	UniProtKB:P20366	TAC1	5	3
+genes	UniProtKB:P20393	NR1D1	1	1
+genes	UniProtKB:P20591	MX1	1	1
+genes	UniProtKB:P20701	ITGAL	2	2
+genes	UniProtKB:P20719	HOXA5	2	1
+genes	UniProtKB:P20800	EDN2	4	2
+genes	UniProtKB:P20851	C4BPB	2	1
+genes	UniProtKB:P20963	CD247	2	4
+genes	UniProtKB:P21453	S1PR1	1	1
+genes	UniProtKB:P21580	TNFAIP3	2	2
+genes	UniProtKB:P21730	C5AR1	2	2
+genes	UniProtKB:P21741	MDK	3	2
+genes	UniProtKB:P21754	ZP3	1	1
+genes	UniProtKB:P21757	MSR1	1	1
+genes	UniProtKB:P21854	CD72	1	2
+genes	UniProtKB:P22004	BMP6	1	1
+genes	UniProtKB:P22301	IL10	6	5
+genes	UniProtKB:P22362	CCL1	2	2
+genes	UniProtKB:P22681	CBL	2	1
+genes	UniProtKB:P22749	GNLY	1	1
+genes	UniProtKB:P23246	SFPQ	1	1
+genes	UniProtKB:P23284	PPIB	1	1
+genes	UniProtKB:P23458	JAK1	2	2
+genes	UniProtKB:P23497	SP100	2	4
+genes	UniProtKB:P23771	GATA3	3	3
+genes	UniProtKB:P24071	FCAR	5	1
+genes	UniProtKB:P24158	PRTN3	1	1
+genes	UniProtKB:P24530	EDNRB	1	1
+genes	UniProtKB:P24723	PRKCH	1	1
+genes	UniProtKB:P25025	CXCR2	2	2
+genes	UniProtKB:P25063	CD24	2	1
+genes	UniProtKB:P25090	FPR2	3	2
+genes	UniProtKB:P25440	BRD2	1	1
+genes	UniProtKB:P25774	CTSS	4	4
+genes	UniProtKB:P25963	NFKBIA	1	1
+genes	UniProtKB:P26010	ITGB7	1	1
+genes	UniProtKB:P26022	PTX3	2	1
+genes	UniProtKB:P26038	MSN	5	3
+genes	UniProtKB:P26583	HMGB2	2	1
+genes	UniProtKB:P26651	ZFP36	1	1
+genes	UniProtKB:P26715	KLRC1	4	3
+genes	UniProtKB:P26717	KLRC2	4	4
+genes	UniProtKB:P26718	KLRK1	3	3
+genes	UniProtKB:P26842	CD27	2	1
+genes	UniProtKB:P27037	ACVR2A	1	1
+genes	UniProtKB:P27361	MAPK3	2	2
+genes	UniProtKB:P27487	DPP4	3	4
+genes	UniProtKB:P27797	CALR	1	1
+genes	UniProtKB:P27918	CFP	1	2
+genes	UniProtKB:P27986	PIK3R1	3	3
+genes	UniProtKB:P28067	HLA-DMA	1	4
+genes	UniProtKB:P28068	HLA-DMB	4	5
+genes	UniProtKB:P28336	NMBR	1	1
+genes	UniProtKB:P28482	MAPK1	1	1
+genes	UniProtKB:P28562	DUSP1	1	1
+genes	UniProtKB:P28799	GRN	2	1
+genes	UniProtKB:P28907	CD38	3	2
+genes	UniProtKB:P29017	CD1C	1	1
+genes	UniProtKB:P29323	EPHB2	3	1
+genes	UniProtKB:P29350	PTPN6	4	4
+genes	UniProtKB:P29459	IL12A	10	6
+genes	UniProtKB:P29460	IL12B	13	9
+genes	UniProtKB:P29466	CASP1	2	2
+genes	UniProtKB:P29590	PML	1	1
+genes	UniProtKB:P29597	TYK2	2	1
+genes	UniProtKB:P29965	CD40LG	2	2
+genes	UniProtKB:P30039	PBLD	1	2
+genes	UniProtKB:P30046	DDT	1	1
+genes	UniProtKB:P30101	PDIA3	1	1
+genes	UniProtKB:P30203	CD6	3	2
+genes	UniProtKB:P30273	FCER1G	1	1
+genes	UniProtKB:P30511	HLA-F	9	4
+genes	UniProtKB:P30530	AXL	1	1
+genes	UniProtKB:P30793	GCH1	1	3
+genes	UniProtKB:P30825	SLC7A1	1	1
+genes	UniProtKB:P30990	NTS	1	1
+genes	UniProtKB:P31146	CORO1A	1	1
+genes	UniProtKB:P31150	GDI1	1	1
+genes	UniProtKB:P31151	S100A7	4	2
+genes	UniProtKB:P31268	HOXA7	2	1
+genes	UniProtKB:P31431	SDC4	1	1
+genes	UniProtKB:P31749	AKT1	4	5
+genes	UniProtKB:P31941	APOBEC3A	1	1
+genes	UniProtKB:P31947	SFN	1	1
+genes	UniProtKB:P31994	FCGR2B	3	2
+genes	UniProtKB:P32121	ARRB2	1	1
+genes	UniProtKB:P32246	CCR1	4	4
+genes	UniProtKB:P32248	CCR7	2	3
+genes	UniProtKB:P32249	GPR183	2	2
+genes	UniProtKB:P32455	GBP1	3	4
+genes	UniProtKB:P32456	GBP2	2	2
+genes	UniProtKB:P32942	ICAM3	2	4
+genes	UniProtKB:P32970	CD70	5	3
+genes	UniProtKB:P33076	CIITA	3	2
+genes	UniProtKB:P33176	KIF5B	1	1
+genes	UniProtKB:P33681	CD80	3	4
+genes	UniProtKB:P34096	RNASE4	1	1
+genes	UniProtKB:P34897	SHMT2	1	1
+genes	UniProtKB:P34910	EVI2B	1	1
+genes	UniProtKB:P35225	IL13	1	1
+genes	UniProtKB:P35228	NOS2	1	1
+genes	UniProtKB:P35232	PHB1	4	3
+genes	UniProtKB:P35318	ADM	2	1
+genes	UniProtKB:P35326	SPRR2A	1	1
+genes	UniProtKB:P35408	PTGER4	2	2
+genes	UniProtKB:P35443	THBS4	1	1
+genes	UniProtKB:P35555	FBN1	2	1
+genes	UniProtKB:P35612	ADD2	2	1
+genes	UniProtKB:P35613	BSG	1	1
+genes	UniProtKB:P35716	SOX11	1	1
+genes	UniProtKB:P35869	AHR	3	2
+genes	UniProtKB:P36894	BMPR1A	1	1
+genes	UniProtKB:P36896	ACVR1B	1	1
+genes	UniProtKB:P36980	CFHR2	1	1
+genes	UniProtKB:P37173	TGFBR2	1	1
+genes	UniProtKB:P37231	PPARG	1	1
+genes	UniProtKB:P37840	SNCA	1	1
+genes	UniProtKB:P38484	IFNGR2	1	1
+genes	UniProtKB:P38646	HSPA9	3	2
+genes	UniProtKB:P39019	RPS19	5	4
+genes	UniProtKB:P39656	DDOST	1	1
+genes	UniProtKB:P39877	PLA2G5	1	1
+genes	UniProtKB:P40189	IL6ST	2	1
+genes	UniProtKB:P40225	THPO	1	1
+genes	UniProtKB:P40238	MPL	1	1
+genes	UniProtKB:P40305	IFI27	2	2
+genes	UniProtKB:P40429	RPL13A	1	1
+genes	UniProtKB:P40763	STAT3	2	2
+genes	UniProtKB:P40933	IL15	1	1
+genes	UniProtKB:P41145	OPRK1	1	1
+genes	UniProtKB:P41159	LEP	4	2
+genes	UniProtKB:P41180	CASR	1	1
+genes	UniProtKB:P41182	BCL6	1	2
+genes	UniProtKB:P41217	CD200	2	1
+genes	UniProtKB:P41218	MNDA	2	1
+genes	UniProtKB:P41221	WNT5A	6	3
+genes	UniProtKB:P41226	UBA7	1	1
+genes	UniProtKB:P41440	SLC19A1	1	1
+genes	UniProtKB:P41597	CCR2	1	1
+genes	UniProtKB:P42081	CD86	2	3
+genes	UniProtKB:P42224	STAT1	5	5
+genes	UniProtKB:P42229	STAT5A	1	1
+genes	UniProtKB:P42336	PIK3CA	1	1
+genes	UniProtKB:P42338	PIK3CB	2	2
+genes	UniProtKB:P42574	CASP3	1	1
+genes	UniProtKB:P42680	TEC	1	1
+genes	UniProtKB:P42681	TXK	1	1
+genes	UniProtKB:P42701	IL12RB1	6	4
+genes	UniProtKB:P42768	WAS	2	2
+genes	UniProtKB:P43243	MATR3	1	1
+genes	UniProtKB:P43403	ZAP70	5	6
+genes	UniProtKB:P43405	SYK	7	6
+genes	UniProtKB:P43626	KIR2DL1	1	1
+genes	UniProtKB:P43629	KIR3DL1	1	1
+genes	UniProtKB:P43631	KIR2DS2	1	1
+genes	UniProtKB:P45974	USP5	1	1
+genes	UniProtKB:P45983	MAPK8	1	1
+genes	UniProtKB:P46379	BAG6	3	1
+genes	UniProtKB:P46736	BRCC3	1	1
+genes	UniProtKB:P47992	XCL1	11	5
+genes	UniProtKB:P48061	CXCL12	5	5
+genes	UniProtKB:P48551	IFNAR2	1	3
+genes	UniProtKB:P48594	SERPINB4	1	1
+genes	UniProtKB:P48645	NMU	1	1
+genes	UniProtKB:P48740	MASP1	5	13
+genes	UniProtKB:P48745	CCN3	1	1
+genes	UniProtKB:P49238	CX3CR1	1	1
+genes	UniProtKB:P49685	GPR15	1	1
+genes	UniProtKB:P49765	VEGFB	1	1
+genes	UniProtKB:P49767	VEGFC	1	1
+genes	UniProtKB:P49768	PSEN1	1	1
+genes	UniProtKB:P49770	EIF2B2	1	1
+genes	UniProtKB:P49771	FLT3LG	1	1
+genes	UniProtKB:P49862	KLK7	1	1
+genes	UniProtKB:P49863	GZMK	2	2
+genes	UniProtKB:P49913	CAMP	10	12
+genes	UniProtKB:P49917	LIG4	1	1
+genes	UniProtKB:P50148	GNAQ	1	2
+genes	UniProtKB:P50238	CRIP1	1	1
+genes	UniProtKB:P50416	CPT1A	1	1
+genes	UniProtKB:P50453	SERPINB9	3	3
+genes	UniProtKB:P50876	RNF144A	1	1
+genes	UniProtKB:P50897	PPT1	1	1
+genes	UniProtKB:P51159	RAB27A	1	1
+genes	UniProtKB:P51451	BLK	1	2
+genes	UniProtKB:P51452	DUSP3	2	1
+genes	UniProtKB:P51617	IRAK1	3	3
+genes	UniProtKB:P51671	CCL11	2	2
+genes	UniProtKB:P51692	STAT5B	1	1
+genes	UniProtKB:P51809	VAMP7	4	3
+genes	UniProtKB:P52333	JAK3	1	1
+genes	UniProtKB:P52630	STAT2	2	4
+genes	UniProtKB:P52952	NKX2-5	1	1
+genes	UniProtKB:P53355	DAPK1	1	1
+genes	UniProtKB:P55008	AIF1	5	4
+genes	UniProtKB:P55011	SLC12A2	1	1
+genes	UniProtKB:P55085	F2RL1	10	7
+genes	UniProtKB:P55087	AQP4	1	1
+genes	UniProtKB:P55160	NCKAP1L	7	3
+genes	UniProtKB:P55212	CASP6	1	1
+genes	UniProtKB:P55327	TPD52	1	1
+genes	UniProtKB:P55774	CCL18	1	1
+genes	UniProtKB:P56524	HDAC4	1	1
+genes	UniProtKB:P56945	BCAR1	2	2
+genes	UniProtKB:P57053	H2BC12L	3	1
+genes	UniProtKB:P57087	JAM2	3	2
+genes	UniProtKB:P57738	TCTA	1	1
+genes	UniProtKB:P58215	LOXL3	1	1
+genes	UniProtKB:P58753	TIRAP	5	4
+genes	UniProtKB:P59044	NLRP6	2	4
+genes	UniProtKB:P59665	DEFA1	5	3
+genes	UniProtKB:P59666	DEFA3	3	1
+genes	UniProtKB:P59861	DEFB131A	4	1
+genes	UniProtKB:P59901	LILRA4	3	1
+genes	UniProtKB:P60022	DEFB1	3	2
+genes	UniProtKB:P60033	CD81	10	5
+genes	UniProtKB:P60568	IL2	5	5
+genes	UniProtKB:P60602	ROMO1	1	1
+genes	UniProtKB:P61020	RAB5B	1	1
+genes	UniProtKB:P61026	RAB10	1	1
+genes	UniProtKB:P61086	UBE2K	1	1
+genes	UniProtKB:P61088	UBE2N	2	2
+genes	UniProtKB:P61586	RHOA	1	1
+genes	UniProtKB:P61769	B2M	7	9
+genes	UniProtKB:P61812	TGFB2	1	1
+genes	UniProtKB:P61981	YWHAG	2	1
+genes	UniProtKB:P62258	YWHAE	2	2
+genes	UniProtKB:P62263	RPS14	1	1
+genes	UniProtKB:P62805	H4C1	1	1
+genes	UniProtKB:P62807	H2BC10	3	1
+genes	UniProtKB:P62847	RPS24	1	2
+genes	UniProtKB:P62861	FAU	3	1
+genes	UniProtKB:P62877	RBX1	1	1
+genes	UniProtKB:P62888	RPL30	1	1
+genes	UniProtKB:P62891	RPL39	3	1
+genes	UniProtKB:P62937	PPIA	2	2
+genes	UniProtKB:P62942	FKBP1A	1	1
+genes	UniProtKB:P62993	GRB2	3	3
+genes	UniProtKB:P63000	RAC1	1	1
+genes	UniProtKB:P63027	VAMP2	1	1
+genes	UniProtKB:P63092	GNAS	1	1
+genes	UniProtKB:P63096	GNAI1	2	2
+genes	UniProtKB:P63104	YWHAZ	1	1
+genes	UniProtKB:P78310	CXADR	1	1
+genes	UniProtKB:P78325	ADAM8	1	1
+genes	UniProtKB:P78410	BTN3A2	1	1
+genes	UniProtKB:P78423	CX3CL1	2	2
+genes	UniProtKB:P78504	JAG1	1	1
+genes	UniProtKB:P78527	PRKDC	2	2
+genes	UniProtKB:P78536	ADAM17	1	1
+genes	UniProtKB:P78556	CCL20	2	3
+genes	UniProtKB:P79483	HLA-DRB3	5	3
+genes	UniProtKB:P80075	CCL8	1	1
+genes	UniProtKB:P80098	CCL7	2	2
+genes	UniProtKB:P80108	GPLD1	1	2
+genes	UniProtKB:P80162	CXCL6	3	1
+genes	UniProtKB:P80217	IFI35	3	1
+genes	UniProtKB:P80370	DLK1	1	1
+genes	UniProtKB:P80511	S100A12	1	1
+genes	UniProtKB:P81172	HAMP	1	2
+genes	UniProtKB:P81534	DEFB103A	2	2
+genes	UniProtKB:P81605	DCD	4	2
+genes	UniProtKB:P84022	SMAD3	1	1
+genes	UniProtKB:P98066	TNFAIP6	2	2
+genes	UniProtKB:P98170	XIAP	2	3
+genes	UniProtKB:P98173	FAM3A	3	1
+genes	UniProtKB:Q00534	CDK6	3	3
+genes	UniProtKB:Q00613	HSF1	1	1
+genes	UniProtKB:Q00887	PSG9	3	1
+genes	UniProtKB:Q01196	RUNX1	2	1
+genes	UniProtKB:Q01201	RELB	1	1
+genes	UniProtKB:Q01362	MS4A2	1	1
+genes	UniProtKB:Q01523	DEFA5	2	4
+genes	UniProtKB:Q01628	IFITM3	2	4
+genes	UniProtKB:Q01629	IFITM2	2	4
+genes	UniProtKB:Q01804	OTUD4	2	2
+genes	UniProtKB:Q02383	SEMG2	1	1
+genes	UniProtKB:Q02556	IRF8	1	1
+genes	UniProtKB:Q02742	GCNT1	1	1
+genes	UniProtKB:Q02880	TOP2B	1	2
+genes	UniProtKB:Q03135	CAV1	1	1
+genes	UniProtKB:Q03164	KMT2A	1	1
+genes	UniProtKB:Q03167	TGFBR3	1	1
+genes	UniProtKB:Q03518	TAP1	1	1
+genes	UniProtKB:Q03519	TAP2	3	2
+genes	UniProtKB:Q03591	CFHR1	1	1
+genes	UniProtKB:Q04206	RELA	4	4
+genes	UniProtKB:Q04721	NOTCH2	1	1
+genes	UniProtKB:Q05315	CLC	3	1
+genes	UniProtKB:Q05397	PTK2	1	1
+genes	UniProtKB:Q05655	PRKCD	1	1
+genes	UniProtKB:Q06124	PTPN11	4	3
+genes	UniProtKB:Q06187	BTK	3	3
+genes	UniProtKB:Q06830	PRDX1	1	1
+genes	UniProtKB:Q07021	C1QBP	5	4
+genes	UniProtKB:Q07108	CD69	2	2
+genes	UniProtKB:Q07325	CXCL9	1	1
+genes	UniProtKB:Q07343	PDE4B	1	1
+genes	UniProtKB:Q07352	ZFP36L1	2	2
+genes	UniProtKB:Q07666	KHDRBS1	1	1
+genes	UniProtKB:Q07812	BAX	1	1
+genes	UniProtKB:Q07889	SOS1	1	1
+genes	UniProtKB:Q08499	PDE4D	1	1
+genes	UniProtKB:Q08648	SPAG11B	1	1
+genes	UniProtKB:Q08722	CD47	1	1
+genes	UniProtKB:Q08830	FGL1	2	2
+genes	UniProtKB:Q09472	EP300	1	1
+genes	UniProtKB:Q10471	GALNT2	1	1
+genes	UniProtKB:Q10588	BST1	1	1
+genes	UniProtKB:Q10589	BST2	2	2
+genes	UniProtKB:Q11130	FUT7	1	1
+genes	UniProtKB:Q11206	ST3GAL4	1	1
+genes	UniProtKB:Q12836	ZP4	2	1
+genes	UniProtKB:Q12846	STX4	2	2
+genes	UniProtKB:Q12888	TP53BP1	1	2
+genes	UniProtKB:Q12891	HYAL2	1	1
+genes	UniProtKB:Q12899	TRIM26	2	1
+genes	UniProtKB:Q12904	AIMP1	1	1
+genes	UniProtKB:Q12913	PTPRJ	1	3
+genes	UniProtKB:Q12933	TRAF2	3	3
+genes	UniProtKB:Q13049	TRIM32	3	3
+genes	UniProtKB:Q13093	PLA2G7	1	1
+genes	UniProtKB:Q13094	LCP2	1	1
+genes	UniProtKB:Q13114	TRAF3	3	2
+genes	UniProtKB:Q13131	PRKAA1	2	1
+genes	UniProtKB:Q13133	NR1H3	1	1
+genes	UniProtKB:Q13137	CALCOCO2	1	1
+genes	UniProtKB:Q13144	EIF2B5	1	1
+genes	UniProtKB:Q13158	FADD	2	2
+genes	UniProtKB:Q13191	CBLB	2	1
+genes	UniProtKB:Q13241	KLRD1	5	5
+genes	UniProtKB:Q13263	TRIM28	1	1
+genes	UniProtKB:Q13268	DHRS2	1	1
+genes	UniProtKB:Q13287	NMI	2	2
+genes	UniProtKB:Q13291	SLAMF1	1	1
+genes	UniProtKB:Q13309	SKP2	1	1
+genes	UniProtKB:Q13315	ATM	1	1
+genes	UniProtKB:Q13332	PTPRS	1	1
+genes	UniProtKB:Q13351	KLF1	1	1
+genes	UniProtKB:Q13422	IKZF1	2	1
+genes	UniProtKB:Q13433	SLC39A6	2	2
+genes	UniProtKB:Q13443	ADAM9	1	1
+genes	UniProtKB:Q13444	ADAM15	2	1
+genes	UniProtKB:Q13464	ROCK1	2	1
+genes	UniProtKB:Q13467	FZD5	1	1
+genes	UniProtKB:Q13469	NFATC2	2	1
+genes	UniProtKB:Q13477	MADCAM1	1	1
+genes	UniProtKB:Q13478	IL18R1	1	1
+genes	UniProtKB:Q13501	SQSTM1	1	1
+genes	UniProtKB:Q13530	SERINC3	1	3
+genes	UniProtKB:Q13546	RIPK1	1	1
+genes	UniProtKB:Q13568	IRF5	3	3
+genes	UniProtKB:Q13619	CUL4A	1	1
+genes	UniProtKB:Q13637	RAB32	1	1
+genes	UniProtKB:Q13829	TNFAIP1	1	1
+genes	UniProtKB:Q13936	CACNA1C	1	1
+genes	UniProtKB:Q14088	RAB33A	1	1
+genes	UniProtKB:Q14116	IL18	5	3
+genes	UniProtKB:Q14142	TRIM14	1	1
+genes	UniProtKB:Q14149	MORC3	1	1
+genes	UniProtKB:Q14164	IKBKE	1	1
+genes	UniProtKB:Q14166	TTLL12	1	1
+genes	UniProtKB:Q14213	EBI3	1	1
+genes	UniProtKB:Q14232	EIF2B1	1	1
+genes	UniProtKB:Q14242	SELPLG	2	1
+genes	UniProtKB:Q14254	FLOT2	1	1
+genes	UniProtKB:Q14258	TRIM25	2	2
+genes	UniProtKB:Q14289	PTK2B	1	1
+genes	UniProtKB:Q14393	GAS6	3	3
+genes	UniProtKB:Q14457	BECN1	1	1
+genes	UniProtKB:Q14653	IRF3	4	3
+genes	UniProtKB:Q14671	PUM1	1	1
+genes	UniProtKB:Q14694	USP10	1	1
+genes	UniProtKB:Q14699	RFTN1	2	2
+genes	UniProtKB:Q14765	STAT4	1	1
+genes	UniProtKB:Q14790	CASP8	1	1
+genes	UniProtKB:Q14956	GPNMB	2	1
+genes	UniProtKB:Q15046	KARS1	3	2
+genes	UniProtKB:Q15048	LRRC14	1	1
+genes	UniProtKB:Q15109	AGER	7	4
+genes	UniProtKB:Q15116	PDCD1	3	5
+genes	UniProtKB:Q15233	NONO	1	1
+genes	UniProtKB:Q15286	RAB35	1	1
+genes	UniProtKB:Q15366	PCBP2	1	1
+genes	UniProtKB:Q15399	TLR1	3	3
+genes	UniProtKB:Q15465	SHH	1	1
+genes	UniProtKB:Q15485	FCN2	3	4
+genes	UniProtKB:Q15633	TARBP2	1	1
+genes	UniProtKB:Q15646	OASL	1	1
+genes	UniProtKB:Q15648	MED1	1	1
+genes	UniProtKB:Q15669	RHOH	1	1
+genes	UniProtKB:Q15750	TAB1	1	1
+genes	UniProtKB:Q15758	SLC1A5	1	1
+genes	UniProtKB:Q15762	CD226	7	5
+genes	UniProtKB:Q15833	STXBP2	3	4
+genes	UniProtKB:Q15848	ADIPOQ	2	1
+genes	UniProtKB:Q16222	UAP1	1	1
+genes	UniProtKB:Q16348	SLC15A2	1	1
+genes	UniProtKB:Q16539	MAPK14	1	1
+genes	UniProtKB:Q16543	CDC37	2	1
+genes	UniProtKB:Q16552	IL17A	1	1
+genes	UniProtKB:Q16553	LY6E	1	2
+genes	UniProtKB:Q16566	CAMK4	1	1
+genes	UniProtKB:Q16581	C3AR1	1	3
+genes	UniProtKB:Q16666	IFI16	2	2
+genes	UniProtKB:Q16719	KYNU	1	1
+genes	UniProtKB:Q16778	H2BC21	3	1
+genes	UniProtKB:Q16827	PTPRO	1	1
+genes	UniProtKB:Q1L6U9	MSMP	2	1
+genes	UniProtKB:Q29980	MICB	2	2
+genes	UniProtKB:Q29983	MICA	6	5
+genes	UniProtKB:Q2HXU8	CLEC12B	2	1
+genes	UniProtKB:Q2VPA4	CR1L	1	1
+genes	UniProtKB:Q30201	HFE	3	1
+genes	UniProtKB:Q30KP8	DEFB136	2	1
+genes	UniProtKB:Q30KQ6	DEFB114	2	1
+genes	UniProtKB:Q3KP66	INAVA	4	1
+genes	UniProtKB:Q3LXA3	TKFC	2	2
+genes	UniProtKB:Q460N5	PARP14	1	1
+genes	UniProtKB:Q495A1	TIGIT	3	2
+genes	UniProtKB:Q4KMQ2	ANO6	1	1
+genes	UniProtKB:Q53GT1	KLHL22	2	1
+genes	UniProtKB:Q56P42	PYDC2	1	2
+genes	UniProtKB:Q5D1E8	ZC3H12A	2	2
+genes	UniProtKB:Q5HYJ3	FAM76B	1	1
+genes	UniProtKB:Q5JRA6	MIA3	2	2
+genes	UniProtKB:Q5JTZ9	AARS2	1	1
+genes	UniProtKB:Q5QGZ9	CLEC12A	4	5
+genes	UniProtKB:Q5T197	DCST1	1	1
+genes	UniProtKB:Q5T2D2	TREML2	1	1
+genes	UniProtKB:Q5T6F0	DCAF12	1	1
+genes	UniProtKB:Q5TA50	CPTP	1	1
+genes	UniProtKB:Q5TCY1	TTBK1	2	1
+genes	UniProtKB:Q5UE93	PIK3R6	1	1
+genes	UniProtKB:Q5VVJ2	MYSM1	1	1
+genes	UniProtKB:Q5VWK5	IL23R	3	3
+genes	UniProtKB:Q5VWQ8	DAB2IP	1	1
+genes	UniProtKB:Q5VWT5	FYB2	1	1
+genes	UniProtKB:Q5VWZ2	LYPLAL1	1	1
+genes	UniProtKB:Q5VX71	SUSD4	3	1
+genes	UniProtKB:Q5W186	CST9	1	1
+genes	UniProtKB:Q5ZPR3	CD276	2	2
+genes	UniProtKB:Q66K64	DCAF15	1	1
+genes	UniProtKB:Q68D85	NCR3LG1	1	1
+genes	UniProtKB:Q6DKI7	PVRIG	1	1
+genes	UniProtKB:Q6GPH6	ITPRIPL1	1	1
+genes	UniProtKB:Q6H3X3	RAET1G	2	2
+genes	UniProtKB:Q6ISU1	PTCRA	1	1
+genes	UniProtKB:Q6L8Q7	PDE12	2	1
+genes	UniProtKB:Q6P179	ERAP2	1	1
+genes	UniProtKB:Q6P1J9	CDC73	1	1
+genes	UniProtKB:Q6P3S1	DENND1B	2	1
+genes	UniProtKB:Q6PD62	CTR9	1	1
+genes	UniProtKB:Q6PIJ6	FBXO38	2	1
+genes	UniProtKB:Q6PIZ9	TRAT1	1	1
+genes	UniProtKB:Q6PJ21	SPSB3	1	1
+genes	UniProtKB:Q6PJ69	TRIM65	3	2
+genes	UniProtKB:Q6R6M4	USP17L2	2	1
+genes	UniProtKB:Q6UUV7	CRTC3	1	1
+genes	UniProtKB:Q6UW15	REG3G	1	1
+genes	UniProtKB:Q6UWK7	GPR15LG	5	4
+genes	UniProtKB:Q6UX41	BTNL8	1	1
+genes	UniProtKB:Q6UXB2	CXCL17	5	4
+genes	UniProtKB:Q6UXE8	BTNL3	1	1
+genes	UniProtKB:Q6UXN2	TREML4	1	1
+genes	UniProtKB:Q6Y7W6	GIGYF2	1	1
+genes	UniProtKB:Q6ZMJ4	IL34	3	2
+genes	UniProtKB:Q6ZNK6	TIFAB	1	1
+genes	UniProtKB:Q6ZNX1	SHLD3	1	1
+genes	UniProtKB:Q6ZWK4	RHEX	1	1
+genes	UniProtKB:Q70EL3	USP50	1	1
+genes	UniProtKB:Q70J99	UNC13D	1	1
+genes	UniProtKB:Q71H61	ILDR2	1	1
+genes	UniProtKB:Q7L0X0	TRIL	2	1
+genes	UniProtKB:Q7L804	RAB11FIP2	1	1
+genes	UniProtKB:Q7RTR2	NLRC3	2	2
+genes	UniProtKB:Q7Z2W4	ZC3HAV1	1	1
+genes	UniProtKB:Q7Z434	MAVS	8	11
+genes	UniProtKB:Q7Z4Q2	HEATR3	1	1
+genes	UniProtKB:Q7Z5L9	IRF2BP2	1	1
+genes	UniProtKB:Q7Z6A9	BTLA	2	2
+genes	UniProtKB:Q7Z6P3	RAB44	1	1
+genes	UniProtKB:Q7Z7D3	VTCN1	2	1
+genes	UniProtKB:Q86SX6	GLRX5	1	1
+genes	UniProtKB:Q86U44	METTL3	1	1
+genes	UniProtKB:Q86V20	SHLD2	1	1
+genes	UniProtKB:Q86VE9	SERINC5	1	3
+genes	UniProtKB:Q86VP1	TAX1BP1	2	2
+genes	UniProtKB:Q86W26	NLRP10	1	1
+genes	UniProtKB:Q86WI3	NLRC5	4	3
+genes	UniProtKB:Q86WT6	TRIM69	1	1
+genes	UniProtKB:Q86WV1	SKAP1	2	2
+genes	UniProtKB:Q86WV6	STING1	8	24
+genes	UniProtKB:Q86XR7	TICAM2	4	3
+genes	UniProtKB:Q86YT9	JAML	3	2
+genes	UniProtKB:Q86YV0	RASAL3	1	1
+genes	UniProtKB:Q8IU54	IFNL1	3	1
+genes	UniProtKB:Q8IU85	CAMK1D	1	1
+genes	UniProtKB:Q8IUC6	TICAM1	4	2
+genes	UniProtKB:Q8IUD6	RNF135	3	4
+genes	UniProtKB:Q8IUX4	APOBEC3F	2	4
+genes	UniProtKB:Q8IV08	PLD3	2	2
+genes	UniProtKB:Q8IV20	LACC1	3	2
+genes	UniProtKB:Q8IVG9	MT-RNR2	2	2
+genes	UniProtKB:Q8IWB7	WDFY1	2	1
+genes	UniProtKB:Q8IWE5	PLEKHM2	1	1
+genes	UniProtKB:Q8IWL2	SFTPA1	1	1
+genes	UniProtKB:Q8IWV1	LAX1	3	1
+genes	UniProtKB:Q8IWV8	UBR2	1	1
+genes	UniProtKB:Q8IX07	ZFPM1	1	2
+genes	UniProtKB:Q8IXH8	CDH26	1	1
+genes	UniProtKB:Q8IXQ6	PARP9	2	2
+genes	UniProtKB:Q8IY21	DDX60	2	1
+genes	UniProtKB:Q8IY26	PLPP6	1	1
+genes	UniProtKB:Q8IYI0	SHLD1	1	1
+genes	UniProtKB:Q8IYR6	TMEFF1	1	2
+genes	UniProtKB:Q8IZ20	ZNF683	1	1
+genes	UniProtKB:Q8IZC4	RTKN2	1	1
+genes	UniProtKB:Q8IZS7	CLECL1	1	1
+genes	UniProtKB:Q8N104	DEFB106A	2	1
+genes	UniProtKB:Q8N149	LILRA2	3	2
+genes	UniProtKB:Q8N3F0	MTURN	1	1
+genes	UniProtKB:Q8N423	LILRB2	11	8
+genes	UniProtKB:Q8N474	SFRP1	1	1
+genes	UniProtKB:Q8N5F7	NKAP	1	1
+genes	UniProtKB:Q8N5P1	ZC3H8	2	1
+genes	UniProtKB:Q8N690	DEFB119	2	1
+genes	UniProtKB:Q8N697	SLC15A4	4	3
+genes	UniProtKB:Q8N6F7	GCSAM	2	2
+genes	UniProtKB:Q8N6Q3	CD177	3	4
+genes	UniProtKB:Q8N7H5	PAF1	1	1
+genes	UniProtKB:Q8N884	CGAS	5	19
+genes	UniProtKB:Q8N9M5	TMEM102	1	1
+genes	UniProtKB:Q8NB14	USP38	1	1
+genes	UniProtKB:Q8ND25	ZNRF1	1	1
+genes	UniProtKB:Q8NDB2	BANK1	1	1
+genes	UniProtKB:Q8NE86	MCU	1	1
+genes	UniProtKB:Q8NEB9	PIK3C3	1	1
+genes	UniProtKB:Q8NES8	DEFB124	1	1
+genes	UniProtKB:Q8NEV9	IL27	2	2
+genes	UniProtKB:Q8NF50	DOCK8	3	2
+genes	UniProtKB:Q8NHJ6	LILRB4	14	10
+genes	UniProtKB:Q8NHL6	LILRB1	13	9
+genes	UniProtKB:Q8NHP6	MOSPD2	2	1
+genes	UniProtKB:Q8TAD2	IL17D	1	1
+genes	UniProtKB:Q8TAT6	NPLOC4	1	1
+genes	UniProtKB:Q8TAX7	MUC7	1	1
+genes	UniProtKB:Q8TAX9	GSDMB	1	1
+genes	UniProtKB:Q8TB24	RIN3	1	1
+genes	UniProtKB:Q8TB72	PUM2	1	1
+genes	UniProtKB:Q8TCQ1	MARCHF1	2	2
+genes	UniProtKB:Q8TCT6	SPPL3	1	1
+genes	UniProtKB:Q8TCT7	SPPL2B	1	1
+genes	UniProtKB:Q8TCT8	SPPL2A	1	1
+genes	UniProtKB:Q8TD07	RAET1E	2	2
+genes	UniProtKB:Q8TD23	ZNF675	1	2
+genes	UniProtKB:Q8TD43	TRPM4	1	1
+genes	UniProtKB:Q8TDE3	RNASE8	2	1
+genes	UniProtKB:Q8TDL5	BPIFB1	2	1
+genes	UniProtKB:Q8TDM6	DLG5	1	1
+genes	UniProtKB:Q8TDQ0	HAVCR2	4	4
+genes	UniProtKB:Q8TDQ1	CD300LF	3	2
+genes	UniProtKB:Q8TDS4	HCAR2	2	1
+genes	UniProtKB:Q8TDX7	NEK7	1	3
+genes	UniProtKB:Q8TF40	FNIP1	1	1
+genes	UniProtKB:Q8TF66	LRRC15	1	2
+genes	UniProtKB:Q8WTQ1	DEFB104A	2	1
+genes	UniProtKB:Q8WTX9	ZDHHC1	2	2
+genes	UniProtKB:Q8WUQ7	CACTIN	2	1
+genes	UniProtKB:Q8WV28	BLNK	1	2
+genes	UniProtKB:Q8WV44	TRIM41	1	1
+genes	UniProtKB:Q8WVC0	LEO1	1	1
+genes	UniProtKB:Q8WVN6	SECTM1	1	1
+genes	UniProtKB:Q8WWF5	ZNRF4	1	1
+genes	UniProtKB:Q8WXC3	PYDC1	1	1
+genes	UniProtKB:Q8WXF1	PSPC1	1	1
+genes	UniProtKB:Q8WXI8	CLEC4D	1	1
+genes	UniProtKB:Q8WXW3	PIBF1	1	1
+genes	UniProtKB:Q8WYA6	CTNNBL1	1	1
+genes	UniProtKB:Q92478	CLEC2B	1	1
+genes	UniProtKB:Q92482	AQP3	1	1
+genes	UniProtKB:Q92484	SMPDL3A	1	1
+genes	UniProtKB:Q92503	SEC14L1	2	1
+genes	UniProtKB:Q92504	SLC39A7	1	1
+genes	UniProtKB:Q92538	GBF1	2	1
+genes	UniProtKB:Q92583	CCL17	1	1
+genes	UniProtKB:Q92614	MYO18A	2	2
+genes	UniProtKB:Q92667	AKAP1	1	1
+genes	UniProtKB:Q92692	NECTIN2	9	7
+genes	UniProtKB:Q92830	KAT2A	2	1
+genes	UniProtKB:Q92835	INPP5D	1	1
+genes	UniProtKB:Q92890	UFD1	1	1
+genes	UniProtKB:Q92908	GATA6	1	1
+genes	UniProtKB:Q92930	RAB8B	1	1
+genes	UniProtKB:Q92956	TNFRSF14	4	4
+genes	UniProtKB:Q92982	NINJ1	2	2
+genes	UniProtKB:Q92985	IRF7	2	2
+genes	UniProtKB:Q92990	GLMN	1	1
+genes	UniProtKB:Q92993	KAT5	2	2
+genes	UniProtKB:Q93009	USP7	1	1
+genes	UniProtKB:Q93091	RNASE6	3	1
+genes	UniProtKB:Q95460	MR1	2	2
+genes	UniProtKB:Q969D9	TSLP	2	2
+genes	UniProtKB:Q969E1	LEAP2	1	1
+genes	UniProtKB:Q969H0	FBXW7	1	1
+genes	UniProtKB:Q969K3	RNF34	1	1
+genes	UniProtKB:Q969V5	MUL1	3	2
+genes	UniProtKB:Q96AH8	RAB7B	1	1
+genes	UniProtKB:Q96B02	UBE2W	1	1
+genes	UniProtKB:Q96B97	SH3KBP1	1	1
+genes	UniProtKB:Q96BF3	TMIGD2	2	1
+genes	UniProtKB:Q96BN8	OTULIN	2	2
+genes	UniProtKB:Q96BS2	TESC	2	2
+genes	UniProtKB:Q96BZ4	PLD4	1	3
+genes	UniProtKB:Q96C10	DHX58	5	4
+genes	UniProtKB:Q96CG3	TIFA	2	4
+genes	UniProtKB:Q96DU3	SLAMF6	2	2
+genes	UniProtKB:Q96DW6	SLC25A38	1	1
+genes	UniProtKB:Q96DZ7	TM4SF19	1	1
+genes	UniProtKB:Q96E17	RAB3C	1	1
+genes	UniProtKB:Q96EB6	SIRT1	1	1
+genes	UniProtKB:Q96EP0	RNF31	1	1
+genes	UniProtKB:Q96EQ8	RNF125	1	2
+genes	UniProtKB:Q96EY1	DNAJA3	2	1
+genes	UniProtKB:Q96F44	TRIM11	3	2
+genes	UniProtKB:Q96FX8	PERP	1	1
+genes	UniProtKB:Q96FZ2	HMCES	1	1
+genes	UniProtKB:Q96GD4	AURKB	1	1
+genes	UniProtKB:Q96GF1	RNF185	2	1
+genes	UniProtKB:Q96GR4	ZDHHC12	1	1
+genes	UniProtKB:Q96GS6	ABHD17A	1	1
+genes	UniProtKB:Q96I13	ABHD8	1	1
+genes	UniProtKB:Q96I76	GPATCH3	1	1
+genes	UniProtKB:Q96IV6	FAXDC2	1	1
+genes	UniProtKB:Q96IZ2	ADTRP	2	1
+genes	UniProtKB:Q96J02	ITCH	1	1
+genes	UniProtKB:Q96K19	RNF170	1	1
+genes	UniProtKB:Q96KP6	TNIP3	2	1
+genes	UniProtKB:Q96KR6	MIMS2	2	2
+genes	UniProtKB:Q96L34	MARK4	1	1
+genes	UniProtKB:Q96LA6	FCRL1	1	1
+genes	UniProtKB:Q96LB1	MRGPRX2	2	4
+genes	UniProtKB:Q96LB8	PGLYRP4	1	1
+genes	UniProtKB:Q96LB9	PGLYRP3	1	1
+genes	UniProtKB:Q96MN2	NLRP4	1	1
+genes	UniProtKB:Q96MT8	CEP63	1	1
+genes	UniProtKB:Q96NY8	NECTIN4	1	1
+genes	UniProtKB:Q96P20	NLRP3	1	18
+genes	UniProtKB:Q96P31	FCRL3	6	2
+genes	UniProtKB:Q96PH6	DEFB118	2	2
+genes	UniProtKB:Q96PK6	RBM14	1	1
+genes	UniProtKB:Q96PP8	GBP5	3	3
+genes	UniProtKB:Q96PP9	GBP4	1	1
+genes	UniProtKB:Q96PU8	QKI	2	2
+genes	UniProtKB:Q96QP1	ALPK1	2	3
+genes	UniProtKB:Q96RD9	FCRL5	1	1
+genes	UniProtKB:Q96RQ9	IL4I1	5	4
+genes	UniProtKB:Q96RT1	ERBIN	2	1
+genes	UniProtKB:Q96S82	UBL7	1	1
+genes	UniProtKB:Q96ST3	SIN3A	2	1
+genes	UniProtKB:Q96T37	RBM15	1	1
+genes	UniProtKB:Q99527	GPER1	1	1
+genes	UniProtKB:Q99538	LGMN	2	2
+genes	UniProtKB:Q99616	CCL13	2	2
+genes	UniProtKB:Q99623	PHB2	2	1
+genes	UniProtKB:Q99665	IL12RB2	3	2
+genes	UniProtKB:Q99684	GFI1	1	1
+genes	UniProtKB:Q99698	LYST	1	2
+genes	UniProtKB:Q99706	KIR2DL4	2	4
+genes	UniProtKB:Q99731	CCL19	5	5
+genes	UniProtKB:Q99788	CMKLR1	1	1
+genes	UniProtKB:Q99836	MYD88	7	5
+genes	UniProtKB:Q99873	PRMT1	3	3
+genes	UniProtKB:Q99969	RARRES2	4	2
+genes	UniProtKB:Q9BPY3	SIRAL1	2	1
+genes	UniProtKB:Q9BQ51	PDCD1LG2	3	2
+genes	UniProtKB:Q9BQ95	ECSIT	1	1
+genes	UniProtKB:Q9BQA9	CYBC1	2	1
+genes	UniProtKB:Q9BQE4	SELENOS	1	1
+genes	UniProtKB:Q9BRX8	PRXL2A	1	1
+genes	UniProtKB:Q9BRZ2	TRIM56	2	1
+genes	UniProtKB:Q9BSW2	CRACR2A	1	1
+genes	UniProtKB:Q9BUI4	POLR3C	1	1
+genes	UniProtKB:Q9BV40	VAMP8	2	2
+genes	UniProtKB:Q9BVG3	TRIM62	2	2
+genes	UniProtKB:Q9BWP8	COLEC11	4	4
+genes	UniProtKB:Q9BX59	TAPBPL	2	2
+genes	UniProtKB:Q9BX67	JAM3	3	3
+genes	UniProtKB:Q9BX97	PLVAP	1	1
+genes	UniProtKB:Q9BXJ8	TMEM120A	1	1
+genes	UniProtKB:Q9BXL7	CARD11	2	2
+genes	UniProtKB:Q9BXN2	CLEC7A	3	1
+genes	UniProtKB:Q9BXR6	CFHR5	1	1
+genes	UniProtKB:Q9BXS9	SLC26A6	1	1
+genes	UniProtKB:Q9BY10	SLC46A2	1	1
+genes	UniProtKB:Q9BY67	CADM1	2	1
+genes	UniProtKB:Q9BYM8	RBCK1	1	1
+genes	UniProtKB:Q9BYV9	BACH2	1	1
+genes	UniProtKB:Q9BYW2	SETD2	1	1
+genes	UniProtKB:Q9BYW3	DEFB126	1	1
+genes	UniProtKB:Q9BYX4	IFIH1	2	5
+genes	UniProtKB:Q9BZG1	RAB34	1	1
+genes	UniProtKB:Q9BZL6	PRKD2	1	1
+genes	UniProtKB:Q9BZM4	ULBP3	2	1
+genes	UniProtKB:Q9BZM5	ULBP2	2	2
+genes	UniProtKB:Q9BZM6	ULBP1	2	2
+genes	UniProtKB:Q9BZR9	TRIM8	1	1
+genes	UniProtKB:Q9BZS1	FOXP3	7	6
+genes	UniProtKB:Q9BZW8	CD244	3	2
+genes	UniProtKB:Q9BZY9	TRIM31	3	3
+genes	UniProtKB:Q9C000	NLRP1	2	9
+genes	UniProtKB:Q9C019	TRIM15	2	2
+genes	UniProtKB:Q9C029	TRIM7	1	1
+genes	UniProtKB:Q9C030	TRIM6	4	2
+genes	UniProtKB:Q9C035	TRIM5	3	2
+genes	UniProtKB:Q9C0B5	ZDHHC5	2	2
+genes	UniProtKB:Q9C0C7	AMBRA1	1	1
+genes	UniProtKB:Q9GZP4	PITHD1	1	1
+genes	UniProtKB:Q9GZS3	SKIC8	1	1
+genes	UniProtKB:Q9GZX7	AICDA	2	2
+genes	UniProtKB:Q9GZX9	TWSG1	2	1
+genes	UniProtKB:Q9GZY6	LAT2	2	1
+genes	UniProtKB:Q9H078	CLPB	2	1
+genes	UniProtKB:Q9H0E7	USP44	2	2
+genes	UniProtKB:Q9H0H3	KLHL25	1	1
+genes	UniProtKB:Q9H0H5	RACGAP1	1	1
+genes	UniProtKB:Q9H171	ZBP1	1	1
+genes	UniProtKB:Q9H1C4	UNC93B1	3	2
+genes	UniProtKB:Q9H1D9	POLR3F	1	1
+genes	UniProtKB:Q9H1E1	RNASE7	3	4
+genes	UniProtKB:Q9H1M4	DEFB127	1	1
+genes	UniProtKB:Q9H257	CARD9	4	9
+genes	UniProtKB:Q9H2A7	CXCL16	1	1
+genes	UniProtKB:Q9H2K8	TAOK3	1	1
+genes	UniProtKB:Q9H2S5	RNF39	2	2
+genes	UniProtKB:Q9H334	FOXP1	4	3
+genes	UniProtKB:Q9H467	CUEDC2	1	1
+genes	UniProtKB:Q9H4A3	WNK1	1	1
+genes	UniProtKB:Q9H4A6	GOLPH3	1	1
+genes	UniProtKB:Q9H4X1	RGCC	1	1
+genes	UniProtKB:Q9H4Z2	ZNF335	1	1
+genes	UniProtKB:Q9H5Z1	DHX35	2	1
+genes	UniProtKB:Q9H6E4	CCDC134	1	1
+genes	UniProtKB:Q9H6Q3	SLA2	2	1
+genes	UniProtKB:Q9H6R0	DHX33	1	1
+genes	UniProtKB:Q9H7M9	VSIR	3	1
+genes	UniProtKB:Q9H8X9	ZDHHC11	1	1
+genes	UniProtKB:Q9H9Q4	NHEJ1	3	2
+genes	UniProtKB:Q9HAI6	TASL	4	2
+genes	UniProtKB:Q9HAT2	SIAE	1	1
+genes	UniProtKB:Q9HAT8	PELI2	1	1
+genes	UniProtKB:Q9HAU4	SMURF2	1	1
+genes	UniProtKB:Q9HAZ2	PRDM16	1	1
+genes	UniProtKB:Q9HB21	PLEKHA1	1	1
+genes	UniProtKB:Q9HBE4	IL21	4	3
+genes	UniProtKB:Q9HBG7	LY9	1	1
+genes	UniProtKB:Q9HC16	APOBEC3G	2	3
+genes	UniProtKB:Q9HC29	NOD2	8	10
+genes	UniProtKB:Q9HC73	CRLF2	1	1
+genes	UniProtKB:Q9HC97	GPR35	2	3
+genes	UniProtKB:Q9HCE0	EPG5	1	1
+genes	UniProtKB:Q9HCE7	SMURF1	1	1
+genes	UniProtKB:Q9HCY8	S100A14	3	2
+genes	UniProtKB:Q9NNX6	CD209	4	4
+genes	UniProtKB:Q9NP55	BPIFA1	4	2
+genes	UniProtKB:Q9NPF0	CD320	2	1
+genes	UniProtKB:Q9NPF7	IL23A	8	6
+genes	UniProtKB:Q9NPG8	ZDHHC4	1	1
+genes	UniProtKB:Q9NQC7	CYLD	1	1
+genes	UniProtKB:Q9NR00	TCIM	1	1
+genes	UniProtKB:Q9NR50	EIF2B3	1	1
+genes	UniProtKB:Q9NR96	TLR9	7	2
+genes	UniProtKB:Q9NR97	TLR8	2	4
+genes	UniProtKB:Q9NRD9	DUOX1	1	1
+genes	UniProtKB:Q9NRJ3	CCL28	2	2
+genes	UniProtKB:Q9NRK6	ABCB10	1	1
+genes	UniProtKB:Q9NRM7	LATS2	1	1
+genes	UniProtKB:Q9NRW4	DUSP22	1	1
+genes	UniProtKB:Q9NRX4	PHPT1	1	1
+genes	UniProtKB:Q9NSA3	CTNNBIP1	1	1
+genes	UniProtKB:Q9NSU2	TREX1	2	1
+genes	UniProtKB:Q9NUD5	ZCCHC3	2	2
+genes	UniProtKB:Q9NUE0	ZDHHC18	2	1
+genes	UniProtKB:Q9NUL5	SHFL	3	1
+genes	UniProtKB:Q9NVI7	ATAD3A	1	1
+genes	UniProtKB:Q9NVJ2	ARL8B	2	2
+genes	UniProtKB:Q9NW08	POLR3B	1	1
+genes	UniProtKB:Q9NWQ8	PAG1	1	1
+genes	UniProtKB:Q9NWZ3	IRAK4	3	2
+genes	UniProtKB:Q9NX47	MARCHF5	3	3
+genes	UniProtKB:Q9NX58	LYAR	2	2
+genes	UniProtKB:Q9NX74	DUS2	1	1
+genes	UniProtKB:Q9NY25	CLEC5A	1	1
+genes	UniProtKB:Q9NYG2	ZDHHC3	1	1
+genes	UniProtKB:Q9NYK1	TLR7	2	3
+genes	UniProtKB:Q9NZ08	ERAP1	1	1
+genes	UniProtKB:Q9NZ20	PLA2G3	1	1
+genes	UniProtKB:Q9NZ53	PODXL2	1	1
+genes	UniProtKB:Q9NZB2	FAM120A	1	1
+genes	UniProtKB:Q9NZC2	TREM2	5	5
+genes	UniProtKB:Q9NZM5	NOP53	1	1
+genes	UniProtKB:Q9NZQ7	CD274	9	7
+genes	UniProtKB:Q9NZS2	KLRF1	1	1
+genes	UniProtKB:Q9P1W8	SIRPG	1	1
+genes	UniProtKB:Q9P296	C5AR2	1	1
+genes	UniProtKB:Q9P2D1	CHD7	1	1
+genes	UniProtKB:Q9P2E3	ZNFX1	1	1
+genes	UniProtKB:Q9UBC1	NFKBIL1	1	1
+genes	UniProtKB:Q9UBC7	GALP	1	1
+genes	UniProtKB:Q9UBH0	IL36RN	1	1
+genes	UniProtKB:Q9UBK5	HCST	1	1
+genes	UniProtKB:Q9UBR5	CKLF	3	1
+genes	UniProtKB:Q9UBZ9	REV1	1	1
+genes	UniProtKB:Q9UDY6	TRIM10	1	1
+genes	UniProtKB:Q9UDY8	MALT1	2	1
+genes	UniProtKB:Q9UEW8	STK39	1	1
+genes	UniProtKB:Q9UGM3	DMBT1	2	2
+genes	UniProtKB:Q9UGN4	CD300A	10	7
+genes	UniProtKB:Q9UHD2	TBK1	6	6
+genes	UniProtKB:Q9UHX3	ADGRE2	2	2
+genes	UniProtKB:Q9UI10	EIF2B4	1	1
+genes	UniProtKB:Q9UI95	MAD2L2	1	1
+genes	UniProtKB:Q9UIB8	CD84	2	1
+genes	UniProtKB:Q9UII4	HERC5	3	3
+genes	UniProtKB:Q9UIK4	DAPK2	2	1
+genes	UniProtKB:Q9UIV1	CNOT7	1	1
+genes	UniProtKB:Q9UIW2	PLXNA1	1	1
+genes	UniProtKB:Q9UJ70	NAGK	1	1
+genes	UniProtKB:Q9UJU2	LEF1	1	2
+genes	UniProtKB:Q9UJV3	MID2	2	1
+genes	UniProtKB:Q9UJV9	DDX41	1	1
+genes	UniProtKB:Q9UJZ1	STOML2	1	1
+genes	UniProtKB:Q9UK33	ZNF580	1	1
+genes	UniProtKB:Q9UKC9	FBXL2	1	1
+genes	UniProtKB:Q9UKV3	ACIN1	2	2
+genes	UniProtKB:Q9UKW4	VAV3	2	1
+genes	UniProtKB:Q9UL17	TBX21	1	1
+genes	UniProtKB:Q9ULY5	CLEC4E	1	1
+genes	UniProtKB:Q9ULZ2	STAP1	1	1
+genes	UniProtKB:Q9ULZ3	PYCARD	4	2
+genes	UniProtKB:Q9UM44	HHLA2	2	1
+genes	UniProtKB:Q9UMR7	CLEC4A	3	2
+genes	UniProtKB:Q9UMW8	USP18	3	3
+genes	UniProtKB:Q9UNG2	TNFSF18	1	1
+genes	UniProtKB:Q9UPQ4	TRIM35	1	1
+genes	UniProtKB:Q9UQM7	CAMK2A	1	2
+genes	UniProtKB:Q9UQQ2	SH2B3	1	1
+genes	UniProtKB:Q9Y219	JAG2	2	1
+genes	UniProtKB:Q9Y226	SLC22A13	1	1
+genes	UniProtKB:Q9Y228	TRAF3IP3	2	1
+genes	UniProtKB:Q9Y231	FUT9	1	1
+genes	UniProtKB:Q9Y239	NOD1	2	4
+genes	UniProtKB:Q9Y255	PRELID1	1	1
+genes	UniProtKB:Q9Y258	CCL26	2	1
+genes	UniProtKB:Q9Y275	TNFSF13B	1	1
+genes	UniProtKB:Q9Y279	VSIG4	1	1
+genes	UniProtKB:Q9Y297	BTRC	1	1
+genes	UniProtKB:Q9Y2C9	TLR6	4	5
+genes	UniProtKB:Q9Y2E6	DTX4	1	2
+genes	UniProtKB:Q9Y2G2	CARD8	3	6
+genes	UniProtKB:Q9Y2G9	SBNO2	1	1
+genes	UniProtKB:Q9Y2I7	PIKFYVE	3	3
+genes	UniProtKB:Q9Y2J8	PADI2	1	1
+genes	UniProtKB:Q9Y2K6	USP20	1	1
+genes	UniProtKB:Q9Y2L9	LRCH1	1	1
+genes	UniProtKB:Q9Y2R2	PTPN22	7	6
+genes	UniProtKB:Q9Y2T6	GPR55	1	1
+genes	UniProtKB:Q9Y2V0	CDIN1	1	1
+genes	UniProtKB:Q9Y2Y8	PRG3	2	1
+genes	UniProtKB:Q9Y337	KLK5	1	1
+genes	UniProtKB:Q9Y397	ZDHHC9	1	1
+genes	UniProtKB:Q9Y3A5	SBDS	2	2
+genes	UniProtKB:Q9Y3P8	SIT1	1	1
+genes	UniProtKB:Q9Y3Z3	SAMHD1	2	2
+genes	UniProtKB:Q9Y468	L3MBTL1	1	1
+genes	UniProtKB:Q9Y4C4	MFHAS1	6	4
+genes	UniProtKB:Q9Y4E8	USP15	2	2
+genes	UniProtKB:Q9Y4F9	RIPOR2	3	2
+genes	UniProtKB:Q9Y4K3	TRAF6	7	9
+genes	UniProtKB:Q9Y4L5	RNF115	1	1
+genes	UniProtKB:Q9Y4X3	CCL27	1	1
+genes	UniProtKB:Q9Y5A7	NUB1	1	1
+genes	UniProtKB:Q9Y5A9	YTHDF2	1	1
+genes	UniProtKB:Q9Y5Q3	MAFB	1	1
+genes	UniProtKB:Q9Y5U5	TNFRSF18	1	1
+genes	UniProtKB:Q9Y5Y0	FLVCR1	1	1
+genes	UniProtKB:Q9Y5Y7	LYVE1	1	1
+genes	UniProtKB:Q9Y624	F11R	1	1
+genes	UniProtKB:Q9Y6K5	OAS3	3	1
+genes	UniProtKB:Q9Y6K9	IKBKG	1	2
+genes	UniProtKB:Q9Y6Q6	TNFRSF11A	1	1
+genes	UniProtKB:Q9Y6U3	SCIN	1	1
+genes	UniProtKB:Q9Y6W6	DUSP10	1	1
+genes	UniProtKB:Q9Y6W8	ICOS	1	1
+genes	UniProtKB:Q9Y6Y9	LY96	1	1
+genes	UniProtKB:Q9Y6Z7	COLEC10	2	1
+genes	UniProtKB:W6CW81	PYDC5	1	1
