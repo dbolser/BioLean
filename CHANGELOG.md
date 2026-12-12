@@ -2,6 +2,15 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-12 (G1.12k: what Opus found missing on 7 more heading rows, written)
+
+- **G1 201 to 207 of 301 (66.8 to 68.8 percent).** 88 claims state the gaps named in the saved reasons of 4 heading
+  rows (memory cells and the primary against secondary response, the causes and management of type I and II diabetes,
+  the cells and chromatids after each meiotic division, why blood glucose must stay steady) and of the 3 tie-break rows
+  that were not whole (mRNA and tRNA structure, random fusion of haploid gametes, the parts of a motor neurone). All 7
+  are now whole for the Haiku vote (6 unanimous, 3.2.4-11 by the Opus tie-break) and for Opus as second judge. No gap
+  needed a new construct. Rows that take the tie-break 8 to 6. Writing what the stricter judge names keeps working.
+
 ## 2026-12-12 (G1.12j: what Opus found missing on the margin rows, written)
 
 - **G1 192 to 201 of 301 (63.8 to 66.8 percent).** 60 claims state the gaps Opus named on the 9 margin rows it held
