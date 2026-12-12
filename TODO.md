@@ -44,6 +44,10 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - **C9** Full build of main after PRs 19 to 21. Opus 5.5, delegated worktree, started 2026-12-12 04:1x UTC.
 - **G2.9** Inborn errors of immunity as rows. Opus 5.5, delegated worktree, started 2026-12-12 04:1x UTC.
 - **G2.6** Reactome probe. Fable 5.2, delegated worktree, started 2026-12-12 04:1x UTC.
+- **G1.15** CC BY textbook search. Fable 5.2, delegated worktree, started 2026-12-12 04:5x UTC.
+- **G3.1b** Fill the empty checklists. Opus 5.5, delegated worktree, started 2026-12-12 04:5x UTC.
+- Coordinator note 04:52 UTC: C8, C9, G2.9 and G2.6 all wait on the one build lock. C8's full build
+  has held it 52 min (Stress/Attack2 modules, 5 to 8 GB each). No new Lean-building task until C8 lands.
 
 ## Ready
 
@@ -51,6 +55,10 @@ Seeded by S1 from `docs/plan-2026-12-goals.md` section 4, which has the order, w
 needs first, and the model tier. "after X" means X must be merged first.
 
 Days 1 to 3:
+- **C10 Full Lean build in GitHub Actions** (code; coordinator, 2026-12-12). Four agents queued an hour
+  on this machine's one build lock, two of them for full builds. A CI job that runs the full
+  `lake build` (with a Mathlib cache) on every PR would let agents build only the modules they touch
+  locally. Check runner memory against the 12 GB Stress/Attack2 modules first; coordinate with C8.
 - **G2.10 Papers for the cells from CL's own definitions** (code, small; coordinator rule 4 check,
   2026-12-12). G2.2 found the cells share is at most 64 of 576 because CL axioms cite no papers. But CL
   term definitions often carry `PMID:` xrefs in `def:` lines of `cl.obo`. Count how many of the 576
