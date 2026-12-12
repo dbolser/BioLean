@@ -46,6 +46,8 @@ Each goal needs a measure that a script can compute. The measures below are prop
 ## In progress
 
 - **G3.8** Parkinson's genes and treatments joined to the model. Fable 5.2, delegated worktree, started 2026-12-12 06:51 UTC.
+- **G1.9a** AQA section 3.2 (cells), the 21 plain rows, by the G1.4 route; rule 5 sample with Opus as writer.
+  Opus 5.5, branch `t3/aqa-3-2-plain-rows`, started 2026-12-12 07:52 UTC.
 
 ## Ready
 
