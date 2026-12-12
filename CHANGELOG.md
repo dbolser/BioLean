@@ -2,6 +2,18 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-12 (G3.13d: Parkinson's symptoms, import first)
+
+- **Parkinson's symptoms stay 19 of 124 (15.3 percent); no share moves.** 11 links with an Opus extractor (hyposmia,
+  anosmia and constipation reread from imported papers; falls, axial, limb and leg dystonia, hypometric saccades,
+  urinary incontinence, nocturia and neurogenic bladder new): hyposmia, hypometric saccades and neurogenic bladder end
+  one paper short. Opus turned down 2 of Haiku's 7 sound quotes.
+- **DisMech's best Parkinson's import does not count.** Its quoted chain to neurogenic orthostatic hypotension (steps
+  35, 37, 38) ends at terms HPO marks occasional, so the checklist drops them. Its hyposmia and constipation "edges"
+  are a hypothesis and an UNKNOWN-type edge with no causal quote.
+- **Narrow HPO signs are rarely the subject of a causal sentence.** Papers name the mechanism and the syndrome
+  (overactive bladder, olfactory dysfunction), not the checklist's term. More search will not lift this share much.
+- `imported_pmids` on a link: papers from DisMech or a sibling link's search, read before any new search.
 ## 2026-12-12 (G2.17d: papers for the functions CL definitions state but their cited abstracts do not show)
 
 - **Cells share 92 to 99 of 576 (16.0 to 17.2 percent); without mouse evidence 81 to 86.** G2 is still set by cells.
@@ -19,6 +31,7 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
   definition cites) and CL lists no such synonym, so Opus rejected the one uNK2 quote (dNK2 makes XCL1) on its name and
   uNK1 found none. T1 B cell: papers call them "recent bone marrow emigrants", an origin, not migration as a function.
   Tonsil centroblast: every quote is about centroblasts in general, a broader population (the parent stand-in question).
+
 
 ## 2026-12-12 (G1.12f: judge votes)
 

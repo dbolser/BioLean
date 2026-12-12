@@ -13,3 +13,5 @@ S-pillRollingTremor	23129312	says Parkinsonian tremor, never pill-rolling tremor
 S-sleepDisturbance	43063131	dermal alpha-synuclein seeding found alongside RBD, a biomarker, not pathology causing the sleep disturbance	Opus 5.5 recheck, G3.13c
 S-dyskinesia	42086052	levodopa causing dyskinesia appears only in the name "levodopa-induced dyskinesia"; the claim is that it is a complication	Opus 5.5 recheck, G3.13c
 S-sleepDisturbance	41705367	an independent cause of RBD does not refute that aggregation raises sleep disturbance; both routes can coexist	Codex review of PR 74, G3.13c
+S-hyposmia	27503075	says "olfactory deficits" (a mouse model), never hyposmia itself (HP:0004409)	Opus 5.5 recheck, G3.13d
+S-anosmia	42441366	lists hyposmia or anosmia beside olfactory bulb alpha-synuclein pathology without saying the pathology causes it	Opus 5.5 recheck, G3.13d

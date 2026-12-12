@@ -216,16 +216,10 @@ def aggregation_hyposmia : Statement where
   text := "alpha-synuclein aggregation raises hyposmia"
   claim := .effect inclusionAssembly .pos (.phenotype hyposmia)
   evidence := [
-    { pmid := 27503075, year := 2016, kind := .mechanistic, polarity := .supports, note := "The spreading α-syn pathology induces progressive and specific olfactory deficits. Thus, we demonstrate that propagating α-syn pathology triggered in the OB is functionally detrimental." }
+    { pmid := 42911254, year := 2026, kind := .observational, polarity := .supports, note := "Hyposmia also affects the majority of patients with Parkinson's disease (PD) where it is caused by α-synuclein (aSyn) pathology in the olfactory system, and aSyn-seeding-activity can be detected in the OM using aSyn-seeding-amplification-assays (aSyn-SAA)." }
   ]
 
-def aggregation_anosmia : Statement where
-  id := "aggregation_anosmia"
-  text := "alpha-synuclein aggregation raises anosmia"
-  claim := .effect inclusionAssembly .pos (.phenotype anosmia)
-  evidence := [
-    { pmid := 42441366, year := 2026, kind := .review, polarity := .supports, note := "Hyposmia or anosmia is reported in most patients with established PD and alpha-synuclein pathology in the olfactory bulb [4,14,60]." }
-  ]
+-- aggregation_anosmia: no sound quote, no statement.
 
 -- aggregation_constipation: no sound quote, no statement.
 
@@ -288,6 +282,34 @@ def levodopa_dyskinesia : Statement where
     { pmid := 42571824, year := 2026, kind := .mechanistic, polarity := .supports, note := "Chronic L-3,4-dihydroxyphenylalanine (L-DOPA) administration in patients with Parkinson's disease (PD) inevitably leads to L-DOPA-induced dyskinesia (LID), which can be more disabling than PD itself." },
     { pmid := 42822679, year := 2026, kind := .mechanistic, polarity := .supports, note := "L-DOPA remains the most effective therapy for Parkinson's disease (PD), yet its chronic use often induces involuntary movements known as L-DOPA-induced dyskinesia (LID)." },
     { pmid := 43020057, year := 2026, kind := .mechanistic, polarity := .supports, note := "Levodopa (L-DOPA) is the standard treatment, but its effectiveness wanes over time and prolonged use can cause L-DOPA-induced dyskinesia (LID)." }
+  ]
+
+-- circuit_falls: no sound quote, no statement.
+
+-- circuit_axialDystonia: no sound quote, no statement.
+
+-- circuit_limbDystonia: no sound quote, no statement.
+
+-- circuit_legDystonia: no sound quote, no statement.
+
+def circuit_hypometricSaccades : Statement where
+  id := "circuit_hypometricSaccades"
+  text := "basal ganglia circuit dysfunction raises hypometric saccades"
+  claim := .effect circuitDysfunction .pos (.phenotype hypometricSaccades)
+  evidence := [
+    { pmid := 42278915, year := 2026, kind := .observational, polarity := .supports, note := "In PD, dysfunction within basal ganglia circuits is thought to impair the initiation and scaling of voluntary saccades, leading to hypometria." }
+  ]
+
+-- dopamine_urinaryIncontinence: no sound quote, no statement.
+
+-- dopamine_nocturia: no sound quote, no statement.
+
+def dopamine_neurogenicBladder : Statement where
+  id := "dopamine_neurogenicBladder"
+  text := "striatal dopamine signalling lowers neurogenic bladder"
+  claim := .effect striatalDopamine .neg (.phenotype neurogenicBladder)
+  evidence := [
+    { pmid := 41459336, year := 2025, kind := .observational, polarity := .supports, note := "Although the exact pathophysiology remains unclear, evidence has suggested that degeneration of the nigrostriatal dopaminergic system impairs the inhibitory control of the micturition reflex, resulting in detrusor overactivity (Sakakibara et al., 2014; Qin et al., 2021). Functional neuroimaging studies have demonstrated reduced dopamine transporter activity in patients with PD who have lower urinary tract symptoms, further supporting this mechanism (Qin et al., 2021)." }
   ]
 
 end BioLean.Stress.Parkinsons

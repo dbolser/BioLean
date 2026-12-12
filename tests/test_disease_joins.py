@@ -92,6 +92,10 @@ def test_symptom_seeds_from_the_checklist_reference_column(tmp_path: Path) -> No
                        {"checklist": "genes", "item_id": "HGNC:1"}]}  # fmt: skip
     assert add_seeds(links, pm) == 1
     assert [k.get("seed_pmids") for k in links["links"]] == [["5", "7"], [], None]
+    # G3.13d: imported papers follow HPO's, without repeats, and survive a rerun.
+    links["links"][0]["imported_pmids"] = {"DisMech": ["7", "8"], "earlier search": [9]}
+    assert add_seeds(links, pm) == 1
+    assert links["links"][0]["seed_pmids"] == ["5", "7", "8", "9"]
 
 
 def test_parkinsons_symptom_links_name_checklist_symptoms() -> None:

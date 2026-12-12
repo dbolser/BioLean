@@ -50,7 +50,7 @@ def join_aggregation_hallucinations : Derivation (.effect inclusionAssembly .pos
 def join_aggregation_cognitiveImpairment : Derivation (.effect inclusionAssembly .pos (.phenotype cognitiveImpairment)) := lit aggregation_cognitiveImpairment
 def join_aggregation_mentalDeterioration : Derivation (.effect inclusionAssembly .pos (.phenotype mentalDeterioration)) := lit aggregation_mentalDeterioration
 def join_aggregation_hyposmia : Derivation (.effect inclusionAssembly .pos (.phenotype hyposmia)) := lit aggregation_hyposmia
-def join_aggregation_anosmia : Derivation (.effect inclusionAssembly .pos (.phenotype anosmia)) := lit aggregation_anosmia
+-- aggregation_anosmia: no statement, no join.
 -- aggregation_constipation: no statement, no join.
 def join_aggregation_dysphagia : Derivation (.effect inclusionAssembly .pos (.phenotype dysphagia)) := lit aggregation_dysphagia
 -- aggregation_autonomicDysfunction: no statement, no join.
@@ -60,5 +60,15 @@ def join_aggregation_sleepDisturbance : Derivation (.effect inclusionAssembly .p
 def join_serotonin_anxiety : Derivation (.effect serotonergicTransmission .neg (.phenotype anxiety)) := lit serotonin_anxiety
 def join_serotonin_fatigue : Derivation (.effect serotonergicTransmission .neg (.phenotype fatigue)) := lit serotonin_fatigue
 def join_levodopa_dyskinesia : Derivation (.effect levodopa .pos (.phenotype dyskinesia)) := lit levodopa_dyskinesia
+-- circuit_falls: no statement, no join.
+-- circuit_axialDystonia: no statement, no join.
+-- circuit_limbDystonia: no statement, no join.
+-- circuit_legDystonia: no statement, no join.
+def join_circuit_hypometricSaccades :=
+  viaPhenotype (viaProcess (lit neuronLoss_dopamine) (lit dopamine_circuit)) (lit circuit_hypometricSaccades)
+-- dopamine_urinaryIncontinence: no statement, no join.
+-- dopamine_nocturia: no statement, no join.
+def join_dopamine_neurogenicBladder :=
+  viaProcess (lit neuronLoss_dopamine) (lit dopamine_neurogenicBladder)
 
 end BioLean.Stress.Parkinsons
