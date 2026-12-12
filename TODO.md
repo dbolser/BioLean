@@ -47,6 +47,9 @@ Each goal needs a measure that a script can compute. The measures below are prop
 ## In progress
 
 - G3.12e aHUS: the broken link and the other checklists: Opus, delegated thread, 2026-12-12 22:30 UTC.
+- G3.8d RA genes and last treatments: Opus, delegated thread, 2026-12-12 22:13 UTC.
+- G2.16e The 22 cells G2.16d left out: Opus, delegated thread, 2026-12-12 22:23 UTC (PR 97 open).
+- G3.12f Sign and search hemophilia A, then sickle cell: Opus, delegated thread, 2026-12-12 22:49 UTC.
 
 ## Ready
 
@@ -275,6 +278,12 @@ Days 6 to 10:
   when the paper tested this drug. (4) The other 60 checklist genes are association signals with no entity in the
   model: add an entity and a link only for those with a functional paper (Open Targets L2G gene, then UniProt
   function); expect many to stay unjoined, which is the honest reading. Treatments ceiling 50 of 55 (5 label rows).
+- **G3.8e One link per drug class, not per drug** (deep, small; step out, coordinator 2026-12-12 23:0x UTC). G3.8d
+  searches 9 NSAIDs and 5 glucocorticoids one by one, and most find no sound quote. ChEBI gives each drug its class
+  by role (CHEBI:35475 NSAID; glucocorticoid CHEBI:24261) and ChEMBL gives the class one mechanism (COX inhibition;
+  glucocorticoid receptor agonist). Weigh: one quoted class link (class treats RA) plus the ChEBI is_a per drug.
+  Does a class quote count toward each drug's checklist row? That is a measure question: if yes, file it under
+  Blocked on Dan with the count it moves (up to 14 of 55 RA treatments; more for T2D and asthma).
 - **G1.5 Hard-topic probe** (deep; after G1.2). 40 rows from genetics, populations, ecosystems.
 - **G1.6 OCR A as the untuned check** (bulk; after G1.4).
 - **C6 More ontologies on existing kinds; local-term table and lint** (code; G3.3 merged, ready). Start
