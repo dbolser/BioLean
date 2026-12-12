@@ -467,7 +467,7 @@ Any time:
 
 ## Done (last 7 days)
 
-- 2026-12-12 pull request PRNUM (G3.13d, Opus 5.5): Parkinson's symptoms, import first. **No share moves: symptoms 19 of
+- 2026-12-12 pull request 85 (G3.13d, Opus 5.5): Parkinson's symptoms, import first. **No share moves: symptoms 19 of
   124 (15.3 percent), genes 11 of 15, treatments 18 of 29, steps 6 of 38, before and after.** DisMech has no hyposmia
   edge and an UNKNOWN-type constipation edge; its quoted orthostatic hypotension chain (steps 35, 37, 38) ends at terms
   HPO marks occasional, which the checklist drops. Links now take `imported_pmids` (DisMech's papers, a sibling link's
