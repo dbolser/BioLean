@@ -94,9 +94,9 @@ def test_real_repo_g3_baseline() -> None:
     assert pd.has_model is True
     assert pd.all_checklists_imported is True
     assert pd.meets_headline is False
-    assert pd.lowest_share == 12 / 124  # symptoms: 4 before G3.13; genes and treatments were 0 before G3.8
+    assert pd.lowest_share == 15 / 124  # symptoms: 4 before G3.13, 12 before G3.13b; genes and treatments were 0 before G3.8
 
-    assert pd.checklists["symptoms"].covered == 12
+    assert pd.checklists["symptoms"].covered == 15
     assert pd.checklists["symptoms"].total == 124
     assert pd.checklists["symptoms"].unfiltered_total == 164
     assert pd.checklists["genes"].covered == 11  # G3.8
@@ -112,16 +112,16 @@ def test_real_repo_g3_baseline() -> None:
 
     assert pd.readouts is not None
     assert pd.readouts.statement_count == 71  # 12 of program 12, 35 gene and treatment joins (G3.8), 24 symptom (G3.13)
-    assert pd.readouts.qualifying_link_count == 49
+    assert pd.readouts.qualifying_link_count == 52  # 49 before G3.13b
     assert pd.readouts.verdicts == {
-        "established": 37,
-        "unsupported": 32,
+        "established": 40,
+        "unsupported": 29,
         "contested": 2,
         "refuted": 0,
     }
     assert pd.readouts.links_with_sound_quote_against == 8
-    assert pd.readouts.human_evidence_count == 42
-    assert pd.readouts.evidence_count == 246
+    assert pd.readouts.human_evidence_count == 43
+    assert pd.readouts.evidence_count == 252
 
     # G3.1b filled MS from DisMech phenotypes and Open Targets genes.
     ms = by_slug["multiple_sclerosis"]
@@ -346,5 +346,5 @@ def test_cli_uv_run_entrypoint() -> None:
     )
     assert proc.returncode == 0
     assert "parkinsons" in proc.stdout
-    assert "9.7% (12/124)" in proc.stdout
+    assert "12.1% (15/124)" in proc.stdout
     assert "15.8% (6/38)" in proc.stdout

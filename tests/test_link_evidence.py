@@ -433,6 +433,32 @@ def test_a_waiting_link_keeps_its_earlier_rows_and_others_are_written(tmp_path: 
                                    "earlier_rows_kept": 1}  # fmt: skip
 
 
+def test_a_run_on_some_ids_keeps_the_other_links(tmp_path: pathlib.Path) -> None:
+    """`--ids X1` reruns X1 only; X2's earlier rows, summary entry and Lean statement stay."""
+    p = tmp_path / "links.json"
+    lean2 = {"name": "lys_dop", "text": "t", "claim": ".effect a .pos (.process b)"}
+    p.write_text(json.dumps({"context": "Parkinson's disease", "links": [
+        {"id": "X1", "agent": LINK.agent, "effect": "raises", "target": LINK.target, "lean": LINK.lean},
+        {"id": "X2", "agent": LINK.agent, "effect": "raises", "target": "dopamine loss", "lean": lean2}]}))  # fmt: skip
+    out = tmp_path / "out"
+    out.mkdir()
+    earlier = {c: "" for c in le.MARK_COLUMNS} | {"id": "X2-01", "link": "X2", "pmid": "5", "sound": "yes",
+                                                   "mark": "supports", "year": "2020", "study_type": "review",
+                                                   "quote": "q", "reason": "r"}  # fmt: skip
+    le.write_marks(out / "marks.tsv", [earlier])
+    (out / "summary.json").write_text(json.dumps({"links": [{"link": "X2", "papers_read": 7}]}))
+    cache, web = le.Cache(tmp_path / "cache"), FakeWeb()
+    s, c = FakeModel("s", searcher_answer), FakeModel("c", checker_answer)
+    summary = le.cmd_run(args(tmp_path, p, ids="X1"), le.CachedModel(s, cache), le.CachedModel(c, cache),
+                         le.EuropePMC(cache, web))  # fmt: skip
+    rows = le.read_tsv(out / "marks.tsv")
+    assert [r["id"] for r in rows] == ["X1-01", "X1-02", "X1-03", "X1-04", "X2-01"]
+    assert [x["link"] for x in summary["links"]] == ["X1", "X2"] and summary["links"][1]["papers_read"] == 7
+    assert summary["links_not_run"] == 1 and summary["cost_per_sound_quote_usd"] is None
+    lean = (tmp_path / "Out.lean").read_text()
+    assert "def lys_agg : Statement where" in lean and "def lys_dop : Statement where" in lean
+
+
 def test_pending_check_mode(tmp_path: pathlib.Path, links_file: pathlib.Path) -> None:
     known = tmp_path / "known.tsv"
     known.write_text("id\tlink\tpmid\tstance\tquote\n"
@@ -456,3 +482,56 @@ def test_pending_needs_the_cache(tmp_path: pathlib.Path, links_file: pathlib.Pat
     with pytest.raises(SystemExit, match="needs the disk cache"):
         le.cmd_run(args(tmp_path, links_file, no_cache=True, pending=str(tmp_path / "p.json")), s, s,
                    le.EuropePMC(cache, FakeWeb()))  # fmt: skip
+
+
+def test_fetch_retries_server_errors_with_backoff(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Europe PMC's 503 under load is retried (Retry-After honoured); 404 is no record; the last error raises."""
+    import io
+    import urllib.error
+
+    def http_error(code: int, after: str = "") -> urllib.error.HTTPError:
+        return urllib.error.HTTPError("u", code, "x", {"Retry-After": after} if after else {}, None)  # type: ignore[arg-type]
+
+    answers = [http_error(503, "5"), http_error(500), io.BytesIO(b"ok")]
+
+    def urlopen(req: object, timeout: int) -> io.BytesIO:
+        a = answers.pop(0)
+        if isinstance(a, Exception):
+            raise a
+        return a
+
+    monkeypatch.setattr(le.urllib.request, "urlopen", urlopen)
+    slept: list[float] = []
+    assert le.urllib_fetch("http://x", sleep=slept.append) == "ok" and slept == [5.0, 2.0]
+    answers[:] = [http_error(404)]
+    assert le.urllib_fetch("http://x", sleep=slept.append) is None
+    answers[:] = [http_error(503)] * 3
+    with pytest.raises(urllib.error.HTTPError):
+        le.urllib_fetch("http://x", tries=3, sleep=slept.append)
+
+
+def test_a_rejection_on_a_link_left_out_by_ids_updates_its_summary(tmp_path: pathlib.Path) -> None:
+    """X2 is not rerun, but today's rejection of one of its 2 sound papers must show in its summary."""
+    p = tmp_path / "links.json"
+    p.write_text(json.dumps({"context": "Parkinson's disease", "links": [
+        {"id": i, "agent": LINK.agent, "effect": "raises", "target": t}
+        for i, t in (("X1", LINK.target), ("X2", "dopamine loss"))]}))  # fmt: skip
+    out = tmp_path / "out"
+    out.mkdir()
+    base = {c: "" for c in le.MARK_COLUMNS} | {"link": "X2", "sound": "yes", "mark": "supports", "reason": "r",
+                                                "found_in": "abstract"}  # fmt: skip
+    le.write_marks(out / "marks.tsv", [base | {"id": "X2-01", "pmid": "5"}, base | {"id": "X2-02", "pmid": "6"}])
+    (out / "summary.json").write_text(json.dumps({"links": [
+        {"link": "X2", "papers_read": 7, "papers_with_sound_support": 2, "meets_g3_large_bar": True,
+         "cost_searcher_usd": 0.5, "cost_checker_usd": 0.25}]}))  # fmt: skip
+    rej = tmp_path / "rejected.tsv"
+    rej.write_text("link\tpmid\treason\tby\nX2\t5\twrong symptom\treviewer\n")
+    cache, web = le.Cache(tmp_path / "cache"), FakeWeb()
+    s, c = FakeModel("s", searcher_answer), FakeModel("c", checker_answer)
+    summary = le.cmd_run(args(tmp_path, p, ids="X1", lean=None, rejected=str(rej)), le.CachedModel(s, cache),
+                         le.CachedModel(c, cache), le.EuropePMC(cache, web))  # fmt: skip
+    x2 = summary["links"][1]
+    assert x2["link"] == "X2" and x2["papers_read"] == 7 and x2["cost_searcher_usd"] == 0.5
+    assert x2["papers_with_sound_support"] == 1 and x2["meets_g3_large_bar"] is False
+    assert x2["sound_supports"] == 1 and x2["quotes_proposed"] == 2
+    assert x2["cost_per_sound_quote_usd"] == 0.75

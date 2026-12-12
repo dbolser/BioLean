@@ -165,9 +165,12 @@ class Cache:
 Fetch = Callable[[str], "str | None"]  # url -> body, or None when the resource does not exist
 
 
-def urllib_fetch(url: str, tries: int = 4) -> str | None:
+def urllib_fetch(url: str, tries: int = 6, sleep: Callable[[float], None] = time.sleep) -> str | None:
+    """GET `url`. 400 and 404 mean no such record (None). Other errors (Europe PMC answers 500 and 503 under load)
+    are retried with backoff of 1, 2, 4, 8 and 16 s, or the server's Retry-After when it is longer; the last raises."""
     req = urllib.request.Request(url, headers={"User-Agent": "biolean-evidence/0.1"})
     for attempt in range(tries):
+        wait = 2.0**attempt
         try:
             with urllib.request.urlopen(req, timeout=60) as r:
                 return r.read().decode("utf-8")
@@ -176,10 +179,13 @@ def urllib_fetch(url: str, tries: int = 4) -> str | None:
                 return None
             if attempt == tries - 1:
                 raise
+            after = (e.headers or {}).get("Retry-After", "")
+            if after.isdigit():
+                wait = max(wait, min(float(after), 60.0))
         except (urllib.error.URLError, TimeoutError):
             if attempt == tries - 1:
                 raise
-        time.sleep(2**attempt)
+        sleep(wait)
     return None
 
 
@@ -683,6 +689,15 @@ def link_summary(link: Link, rows: list[dict[str, str]], costs: Costs, n_papers:
     }  # fmt: skip
 
 
+def retained_summary(link: Link, old: dict[str, Any], rows: list[dict[str, str]]) -> dict[str, Any]:
+    """A link `--ids` left out: its evidence fields from its kept rows (after today's rejections), its
+    papers read and costs from the earlier run."""
+    costs = Costs(old.get("cost_searcher_usd") or 0.0, old.get("cost_checker_usd") or 0.0)
+    fresh = link_summary(link, rows, costs, old.get("papers_read"))
+    keep = {"papers_read", "cost_searcher_usd", "cost_checker_usd"}
+    return old | {k: v for k, v in fresh.items() if k not in keep} | {k: old[k] for k in keep if k in old}
+
+
 def lean_str(text: str) -> str:
     return '"' + " ".join(text.split()).replace("\\", "\\\\").replace('"', "'") + '"'
 
@@ -804,9 +819,18 @@ def start_pending(a: argparse.Namespace, *models: Model) -> ModelCalls | None:
 
 
 def earlier_rows(out: Path, waiting: set[str]) -> list[dict[str, str]]:
-    """The rows an earlier marks.tsv in `out` holds for links that now wait, so a pending round deletes nothing."""
+    """The rows an earlier marks.tsv in `out` holds for links that now wait (or that `--ids` left out), so a
+    pending round or a run on some links deletes nothing."""
     p = out / "marks.tsv"
     return [r for r in read_tsv(p) if r["link"] in waiting] if waiting and p.exists() else []
+
+
+def earlier_summaries(out: Path, ids: set[str]) -> dict[str, dict[str, Any]]:
+    """An earlier summary.json's per-link entries for `ids`."""
+    p = out / "summary.json"
+    if not ids or not p.exists():
+        return {}
+    return {x["link"]: x for x in json.loads(p.read_text(encoding="utf-8")).get("links", []) if x["link"] in ids}
 
 
 def waiting_summary(link: Link, kept: list[dict[str, str]]) -> dict[str, Any]:
@@ -827,7 +851,7 @@ def finish(out: Path, links: list[Link], rows: list[dict[str, str]], summary: di
     write_marks(out / "marks.tsv", rows)
     sound = sum(r["sound"] == "yes" for r in rows)
     total = summary["cost_searcher_usd"] + summary["cost_checker_usd"]
-    per_quote = sound and not summary.get("links_waiting")  # a waiting link's cost so far is not counted
+    per_quote = sound and not summary.get("links_waiting") and not summary.get("links_not_run")  # their cost is not counted
     summary.update(sound_quotes=sound, cost_total_usd=round(total, 6),
                    cost_per_sound_quote_usd=round(total / sound, 6) if per_quote else None,
                    checker_cost_per_sound_quote_usd=round(summary["cost_checker_usd"] / sound, 6) if per_quote else None)  # fmt: skip
@@ -844,6 +868,7 @@ def cmd_run(a: argparse.Namespace, searcher: Model | None = None, checker: Model
             epmc: EuropePMC | None = None) -> dict[str, Any]:  # fmt: skip
     cache = Cache(None if a.no_cache else Path(a.cache))
     links, lean_cfg = load_links(Path(a.links), a.ids.split(",") if a.ids else None)
+    every, _ = load_links(Path(a.links))  # links `--ids` leaves out keep their earlier rows, as waiting links do
     if searcher is None or checker is None:
         searcher, checker = make_models(a, cache)
     epmc = epmc or EuropePMC(cache)
@@ -863,8 +888,18 @@ def cmd_run(a: argparse.Namespace, searcher: Model | None = None, checker: Model
     with ThreadPoolExecutor(max_workers=max(1, a.link_workers)) as ex:
         done = list(ex.map(one, links))  # links in parallel; results kept in the links file's order
     waiting = [k.id for k, d in zip(links, done) if d is None]
-    kept = earlier_rows(Path(a.out), set(waiting))
-    for link, d in zip(links, done):
+    not_run = {k.id for k in every} - {k.id for k in links}
+    kept = earlier_rows(Path(a.out), set(waiting) | not_run)
+    before = earlier_summaries(Path(a.out), not_run)
+    result = {k.id: d for k, d in zip(links, done)}
+    for link in every:
+        if link.id in not_run:
+            mine = apply_rejections([r for r in kept if r["link"] == link.id], rejected)
+            rows += mine
+            if link.id in before:
+                per_link.append(retained_summary(link, before[link.id], mine))
+            continue
+        d = result[link.id]
         if d is None:
             rows += apply_rejections([r for r in kept if r["link"] == link.id], rejected)
             per_link.append(waiting_summary(link, kept))
@@ -876,8 +911,10 @@ def cmd_run(a: argparse.Namespace, searcher: Model | None = None, checker: Model
     summary = {"mode": "run", "prompt_version": PROMPT_VERSION, "searcher_model": searcher.name,
                "checker_model": checker.name, "links": per_link,
                "cost_searcher_usd": round(c_s, 6), "cost_checker_usd": round(c_c, 6)}  # fmt: skip
+    if not_run:
+        summary["links_not_run"] = len(not_run)
     end_pending(a, calls, summary, waiting)
-    finish(Path(a.out), links, rows, summary, lean_cfg, Path(a.lean) if a.lean else None)
+    finish(Path(a.out), every, rows, summary, lean_cfg, Path(a.lean) if a.lean else None)
     return summary
 
 
