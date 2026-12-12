@@ -2,6 +2,15 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-12 (G1.12j: what Opus found missing on the margin rows, written)
+
+- **G1 192 to 201 of 301 (63.8 to 66.8 percent).** 60 claims state the gaps Opus named on the 9 margin rows it held
+  short (antibody specificity and its 4 chains, metabolic rate, 2 against 4 cells and ploidy, Pacinian specificity,
+  the sources and sinks of blood glucose, binding sites in general, haem per chain, channels). All 9 are now whole for
+  the Haiku vote (8 unanimous, 3.1.4.1-9 by the tie-break) and for Opus as an independent second judge. No gap needed a
+  new construct. 3.1's facts 63 to 66 of 73. The selector added claims to 5 other rows, none lost; 2 rose from not at
+  all to in part. Writing what the stricter judge names works; the tie-break did its job.
+
 ## 2026-12-12 (G3.8c: rheumatoid arthritis genes and treatments)
 
 - **Rheumatoid arthritis treatments 0 to 30 of 55 (54.5 percent), genes 0 to 7 of 72 (9.7 percent); its lowest share
@@ -15,6 +24,7 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
   RA pain meta-analysis gives sound quotes against ibuprofen and ketoprofen. 5 checklist rows (esomeprazole,
   famotidine, isopropyl alcohol, trientine, prasterone) have no RA mechanism: treatments ceiling 50 of 55.
 - `g3.py` now matches a drug entity by `CHEMBL.COMPOUND:<id>`, so a disease needs no mapping row per drug.
+
 ## 2026-12-12 (G2.16b: checked quotes for the cells whose definition cites no paper)
 
 - **Cells share: 100 to 106 of 576 (18.4 percent); without mouse evidence 87 to 89** (on top of G2.17d and G2.17i). G2's headline moves with it. The 6 cells: dendritic cell, gamma-delta T cell (both on quotes about

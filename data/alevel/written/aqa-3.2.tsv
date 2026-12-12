@@ -50,9 +50,9 @@ aqa-3.2.2-4.c	3.2.2-4	.rel #provides @dna_replication @mitosis	DNA replication s
 aqa-3.2.2-4.d	3.2.2-4	.consumes @mitosis @nucleus 1	Mitosis divides one nucleus
 aqa-3.2.2-4.e	3.2.2-4	.produces @mitosis @nucleus 2	Mitosis gives two nuclei
 aqa-3.2.2-4.f	3.2.2-4	.consumes (@cell_division.refine #partof @mitotic_cell_cycle) @eukaryotic_cell 1	One parent cell divides
-aqa-3.2.2-4.g	3.2.2-4	.produces (@cell_division.refine #partof @mitotic_cell_cycle) @eukaryotic_cell 2	Division gives two daughter cells
+aqa-3.2.2-4.g	3.2.2-4;3.4.3-6	.produces (@cell_division.refine #partof @mitotic_cell_cycle) @eukaryotic_cell 2	Division gives two daughter cells
 aqa-3.2.2-4.h	3.2.2-4	.rel #part (@cell_division.refine #partof @mitotic_cell_cycle) @mitosis	Mitotic cell division includes mitosis
-aqa-3.2.2-4.i	3.2.2-4	.rel #char (@cell.refine #formed @mitosis) @genetic_identity	The daughter cells of mitosis are genetically identical to the parent
+aqa-3.2.2-4.i	3.2.2-4;3.4.3-6	.rel #char (@cell.refine #formed @mitosis) @genetic_identity	The daughter cells of mitosis are genetically identical to the parent
 aqa-3.2.2-4.j	3.2.2-4	.rel #part (@cell.refine #formed @mitosis) (@chromosome.refine #formed @dna_replication)	Each daughter cell has a chromosome copy made in replication
 aqa-3.2.2-6.a	3.2.2-6	.rel #in @cytokinesis @cytoplasm	Cytokinesis divides the cytoplasm
 aqa-3.2.2-6.b	3.2.2-6	.quant .most (.rel #precedes @mitosis @cytokinesis)	Cytokinesis usually follows mitosis
@@ -133,12 +133,32 @@ aqa-3.2.4-3.e	3.2.4-3	.rel #part @phagocyte @lysozyme	Phagocytes have lysozymes
 aqa-3.2.4-6.a	3.2.4-6	.effect @helper_t .pos (.process (@cell_activation.inCtx { cellType := @cytotoxic_t }))	Helper T cells activate cytotoxic T cells
 aqa-3.2.4-6.b	3.2.4-6	.effect @helper_t .pos (.process (@cell_activation.inCtx { cellType := @b_cell }))	Helper T cells activate B cells
 aqa-3.2.4-6.c	3.2.4-6	.effect @helper_t .pos (.process (@cell_activation.inCtx { cellType := @phagocyte }))	Helper T cells activate phagocytes
-aqa-3.2.4-10.a	3.2.4-10	.rel #molint @antibody @antigen	Antibodies bind antigens
+aqa-3.2.4-8.a	3.2.4-8	.rel #derives @plasma_cell @b_cell	Plasma cells come from B cells
+aqa-3.2.4-8.b	3.2.4-8	.rel #cap @plasma_cell @ig_production	Plasma cells make antibodies
+aqa-3.2.4-8.c	3.2.4-8	.rel #out @ig_production @antibody	Making immunoglobulin gives antibodies
+aqa-3.2.4-8.d	3.2.4-8	.effect @antigen .pos (.process @ig_production)	An antigen sets off the making of antibodies
+aqa-3.2.4-8.e	3.2.4-8	.rel #char @antibody @antigen_specific	An antibody is specific to one antigen
+aqa-3.2.4-9.a	3.2.4-9	.quant .most (.count @antibody @polypeptide 4)	An antibody is usually four polypeptide chains
+aqa-3.2.4-9.b	3.2.4-9	.quant .most (.count @antibody @heavy_chain 2)	Two of them are heavy chains
+aqa-3.2.4-9.c	3.2.4-9	.quant .most (.count @antibody @light_chain 2)	Two of them are light chains
+aqa-3.2.4-9.d	3.2.4-9	.rel #isa @heavy_chain @polypeptide	A heavy chain is a polypeptide
+aqa-3.2.4-9.e	3.2.4-9	.rel #isa @light_chain @polypeptide	A light chain is a polypeptide
+aqa-3.2.4-9.f	3.2.4-9	.less @light_chain @heavy_chain @mass	A light chain is smaller than a heavy chain
+aqa-3.2.4-9.g	3.2.4-9	.rel #part @heavy_chain @variable_region	A heavy chain has a variable region
+aqa-3.2.4-9.h	3.2.4-9	.rel #part @light_chain @variable_region	A light chain has a variable region
+aqa-3.2.4-9.i	3.2.4-9	.rel #part @heavy_chain @constant_region	A heavy chain has a constant region
+aqa-3.2.4-9.j	3.2.4-9	.rel #part @light_chain @constant_region	A light chain has a constant region
+aqa-3.2.4-9.k	3.2.4-9	.rel #part @antibody @constant_region	An antibody has a constant region
+aqa-3.2.4-9.l	3.2.4-9	.rel #diff @variable_region @aa_order	Variable regions differ in amino acid sequence between antibodies
+aqa-3.2.4-9.m	3.2.4-9	.rel #part @antibody @disulfide	An antibody has disulfide bridges
+aqa-3.2.4-9.n	3.2.4-9	.rel #cov @light_chain @heavy_chain	Each light chain is bonded to a heavy chain
+aqa-3.2.4-9.o	3.2.4-9	.rel #cov @heavy_chain @heavy_chain	The heavy chains are bonded to each other
+aqa-3.2.4-10.a	3.2.4-10;3.2.4-8	.rel #molint @antibody @antigen	Antibodies bind antigens
 aqa-3.2.4-10.b	3.2.4-10	.rel #part @ag_ab_complex @antibody	An antigen-antibody complex has antibody
 aqa-3.2.4-10.c	3.2.4-10	.rel #part @ag_ab_complex @antigen	An antigen-antibody complex has antigen
 aqa-3.2.4-10.d	3.2.4-10	.effect @ag_ab_complex .neg (.amount @antigen)	The complexes lead to the antigen being destroyed
 aqa-3.2.4-10.e	3.2.4-10	.effect @antibody .pos (.process (@agglutination.inCtx { taxon := @bacteria }))	Antibodies clump bacteria together
-aqa-3.2.4-10.f	3.2.4-10	.atLeast @antibody @antigen_binding_site 2	Each antibody has two or more binding sites
+aqa-3.2.4-10.f	3.2.4-10;3.2.4-9	.atLeast @antibody @antigen_binding_site 2	Each antibody has two or more binding sites
 aqa-3.2.4-10.g	3.2.4-10	.effect (@agglutination.inCtx { taxon := @bacteria }) .pos (.process @phagocytosis)	Clumped bacteria are engulfed by phagocytes
 aqa-3.2.4-10.h	3.2.4-10	.effect @ag_ab_complex .pos (.process @phagocytosis)	Antibodies bound to bacteria lead to their phagocytosis
 aqa-3.2.4-16.a	3.2.4-16	.rel #isa @monoclonal_antibody @antibody	A monoclonal antibody is an antibody

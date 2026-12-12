@@ -79,6 +79,42 @@ def aqa_3_3_1_2_l : Statement where
   text := "An exchange surface speeds exchange for each unit of body volume"
   claim := .effect e_BLN_exchange_surface .pos (.phenotype e_BLN_exchange_per_volume)
   evidence := []
+/-- The smaller an animal, the higher its metabolic rate per unit of mass -/
+def aqa_3_3_1_3_a : Statement where
+  id := "aqa-3.3.1-3.a"
+  text := "The smaller an animal, the higher its metabolic rate per unit of mass"
+  claim := .effect e_BLN_body_size .neg (.phenotype e_BLN_specific_metabolic_rate)
+  evidence := []
+/-- A larger ratio means faster heat loss per unit of volume -/
+def aqa_3_3_1_3_b : Statement where
+  id := "aqa-3.3.1-3.b"
+  text := "A larger ratio means faster heat loss per unit of volume"
+  claim := .effect e_BLN_sa_v_ratio .pos (.phenotype e_BLN_heat_loss_per_volume)
+  evidence := []
+/-- A mammal that loses heat faster has a higher metabolic rate per unit of mass -/
+def aqa_3_3_1_3_c : Statement where
+  id := "aqa-3.3.1-3.c"
+  text := "A mammal that loses heat faster has a higher metabolic rate per unit of mass"
+  claim := .effect e_BLN_heat_loss_per_volume .pos (.phenotype (e_BLN_specific_metabolic_rate.inCtx { taxon := e_NCBITaxon_40674 }))
+  evidence := []
+/-- So in mammals a larger ratio means a higher metabolic rate per unit of mass -/
+def aqa_3_3_1_3_d : Statement where
+  id := "aqa-3.3.1-3.d"
+  text := "So in mammals a larger ratio means a higher metabolic rate per unit of mass"
+  claim := .mediatedBy e_BLN_sa_v_ratio .pos (.phenotype (e_BLN_specific_metabolic_rate.inCtx { taxon := e_NCBITaxon_40674 })) (.phenotype e_BLN_heat_loss_per_volume)
+  evidence := []
+/-- The same holds in birds -/
+def aqa_3_3_1_3_e : Statement where
+  id := "aqa-3.3.1-3.e"
+  text := "The same holds in birds"
+  claim := .mediatedBy e_BLN_sa_v_ratio .pos (.phenotype (e_BLN_specific_metabolic_rate.inCtx { taxon := e_NCBITaxon_8782 })) (.phenotype e_BLN_heat_loss_per_volume)
+  evidence := []
+/-- A higher metabolic rate uses more oxygen per unit of mass -/
+def aqa_3_3_1_3_f : Statement where
+  id := "aqa-3.3.1-3.f"
+  text := "A higher metabolic rate uses more oxygen per unit of mass"
+  claim := .effect e_BLN_specific_metabolic_rate .pos (.phenotype e_BLN_o2_use_per_mass)
+  evidence := []
 /-- Digestion is made of hydrolysis reactions -/
 def aqa_3_3_3_1_a : Statement where
   id := "aqa-3.3.3-1.a"

@@ -11,6 +11,12 @@ aqa-3.3.1-2.i	3.3.1-2	.rel #cap @transport_system @mass_transport	The transport 
 aqa-3.3.1-2.j	3.3.1-2	.effect @mass_transport .neg (.phenotype @diffusion_distance)	Mass transport shortens the distance substances must diffuse
 aqa-3.3.1-2.k	3.3.1-2	.effect @diffusion_distance .neg (.phenotype @exchange_per_volume)	A shorter diffusion distance speeds exchange
 aqa-3.3.1-2.l	3.3.1-2	.effect @exchange_surface .pos (.phenotype @exchange_per_volume)	An exchange surface speeds exchange for each unit of body volume
+aqa-3.3.1-3.a	3.3.1-3	.effect @body_size .neg (.phenotype @specific_metabolic_rate)	The smaller an animal, the higher its metabolic rate per unit of mass
+aqa-3.3.1-3.b	3.3.1-3	.effect @sa_v_ratio .pos (.phenotype @heat_loss_per_volume)	A larger ratio means faster heat loss per unit of volume
+aqa-3.3.1-3.c	3.3.1-3	.effect @heat_loss_per_volume .pos (.phenotype (@specific_metabolic_rate.inCtx { taxon := @mammalia }))	A mammal that loses heat faster has a higher metabolic rate per unit of mass
+aqa-3.3.1-3.d	3.3.1-3	.mediatedBy @sa_v_ratio .pos (.phenotype (@specific_metabolic_rate.inCtx { taxon := @mammalia })) (.phenotype @heat_loss_per_volume)	So in mammals a larger ratio means a higher metabolic rate per unit of mass
+aqa-3.3.1-3.e	3.3.1-3	.mediatedBy @sa_v_ratio .pos (.phenotype (@specific_metabolic_rate.inCtx { taxon := @aves })) (.phenotype @heat_loss_per_volume)	The same holds in birds
+aqa-3.3.1-3.f	3.3.1-3	.effect @specific_metabolic_rate .pos (.phenotype @o2_use_per_mass)	A higher metabolic rate uses more oxygen per unit of mass
 aqa-3.3.3-1.a	3.3.3-1	.rel #part @digestion @hydrolysis	Digestion is made of hydrolysis reactions
 aqa-3.3.3-1.b	3.3.3-1	.rel #in @digestion @macromolecule	Digestion takes in large biological molecules
 aqa-3.3.3-1.c	3.3.3-1	.rel #out @digestion @small_molecule	Digestion gives small molecules

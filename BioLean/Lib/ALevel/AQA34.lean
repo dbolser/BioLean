@@ -733,6 +733,30 @@ def aqa_3_4_3_4_m : Statement where
   text := "Crossing over adds genetic variation"
   claim := .effect e_GO_0007131 .pos (.phenotype e_BLN_genetic_variation)
   evidence := []
+/-- Cells made by mitosis have the parent cell's chromosome number -/
+def aqa_3_4_3_6_a : Statement where
+  id := "aqa-3.4.3-6.a"
+  text := "Cells made by mitosis have the parent cell's chromosome number"
+  claim := .rel ⟨.ro, 53, false⟩ (e_CL_0000000.refine ⟨.ro, 2354, false⟩ e_GO_0140014) e_BLN_parent_chromosome_number
+  evidence := []
+/-- Cells made by meiosis have half the parent cell's chromosome number -/
+def aqa_3_4_3_6_b : Statement where
+  id := "aqa-3.4.3-6.b"
+  text := "Cells made by meiosis have half the parent cell's chromosome number"
+  claim := .rel ⟨.ro, 53, false⟩ (e_CL_0000000.refine ⟨.ro, 2354, false⟩ e_GO_0051321) e_BLN_half_chromosome_number
+  evidence := []
+/-- Cells made by meiosis do not keep the parent's chromosome number -/
+def aqa_3_4_3_6_c : Statement where
+  id := "aqa-3.4.3-6.c"
+  text := "Cells made by meiosis do not keep the parent's chromosome number"
+  claim := .notRel ⟨.ro, 53, false⟩ (e_CL_0000000.refine ⟨.ro, 2354, false⟩ e_GO_0051321) e_BLN_parent_chromosome_number
+  evidence := []
+/-- Mitosis has one nuclear division -/
+def aqa_3_4_3_6_d : Statement where
+  id := "aqa-3.4.3-6.d"
+  text := "Mitosis has one nuclear division"
+  claim := .count e_GO_0000278 e_GO_0000280 1
+  evidence := []
 /-- A population has a genetic diversity -/
 def aqa_3_4_4_1_a : Statement where
   id := "aqa-3.4.4-1.a"
