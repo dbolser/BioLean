@@ -1,0 +1,253 @@
+id	rows	claim	text
+aqa-3.5.1-1.a	3.5.1-1	.rel #partof @light_reaction @photosynthesis	The light-dependent reaction is part of photosynthesis
+aqa-3.5.1-1.b	3.5.1-1	.rel #occurs (@light_reaction.inCtx { component := @chloroplast }) @thylakoid_membrane	In a chloroplast it takes place in the thylakoid membranes
+aqa-3.5.1-1.c	3.5.1-1	.rel #cap @chlorophyll @light_absorption	Chlorophyll absorbs light
+aqa-3.5.1-1.d	3.5.1-1	.rel #partof (@photoionisation.inCtx { component := @chloroplast }) (@light_reaction.inCtx { component := @chloroplast })	Photoionisation of chlorophyll is part of the light-dependent reaction
+aqa-3.5.1-1.e	3.5.1-1	.rel #in (@photoionisation.inCtx { component := @chloroplast }) @photon	Photoionisation takes in light
+aqa-3.5.1-1.f	3.5.1-1	.rel #in (@photoionisation.inCtx { component := @chloroplast }) @chlorophyll	Photoionisation acts on chlorophyll
+aqa-3.5.1-1.g	3.5.1-1	.rel #out (@photoionisation.inCtx { component := @chloroplast }) @electron	Photoionisation frees electrons from chlorophyll
+aqa-3.5.1-1.h	3.5.1-1	.rel #provides (@photoionisation.inCtx { component := @chloroplast }) (@photo_etc.inCtx { component := @chloroplast })	The freed electrons pass along the electron transfer chain
+aqa-3.5.1-1.i	3.5.1-1	.rel #in (@photo_etc.inCtx { component := @chloroplast }) @electron	The electron transfer chain takes in electrons
+aqa-3.5.1-1.j	3.5.1-1	.rel #partof (@photo_etc.inCtx { component := @chloroplast }) (@light_reaction.inCtx { component := @chloroplast })	The electron transfer chain is part of the light-dependent reaction
+aqa-3.5.1-1.k	3.5.1-1;3.5.1-2	.rel #out (@light_reaction.inCtx { component := @chloroplast }) @atp	The light-dependent reaction makes ATP
+aqa-3.5.1-1.l	3.5.1-1;3.5.1-2	.rel #out (@light_reaction.inCtx { component := @chloroplast }) @nadph	The light-dependent reaction makes reduced NADP
+aqa-3.5.1-1.m	3.5.1-1	.rel #in (@light_reaction.inCtx { component := @chloroplast }) @nadp	The light-dependent reaction takes in NADP
+aqa-3.5.1-1.n	3.5.1-1	.rel #partof (@photophosphorylation.inCtx { component := @chloroplast }) (@light_reaction.inCtx { component := @chloroplast })	Photophosphorylation (making ATP) is part of the light-dependent reaction
+aqa-3.5.1-1.o	3.5.1-1	.rel #out (@photophosphorylation.inCtx { component := @chloroplast }) @atp	Photophosphorylation makes ATP
+aqa-3.5.1-1.p	3.5.1-1	.rel #isa @photophosphorylation @pmf_atp_synthesis	Photophosphorylation is ATP synthesis driven by a proton gradient (chemiosmosis)
+aqa-3.5.1-1.q	3.5.1-1	.rel #across (@etc_proton_transport.inCtx { component := @chloroplast }) @thylakoid_membrane	As electrons pass along the chain, protons are moved across the thylakoid membrane
+aqa-3.5.1-1.r	3.5.1-1	.rel #transports (@etc_proton_transport.inCtx { component := @chloroplast }) @hydron	That transport moves protons
+aqa-3.5.1-1.s	3.5.1-1	.mediatedBy (@photo_etc.inCtx { component := @chloroplast }) .pos (.process (@photophosphorylation.inCtx { component := @chloroplast })) (.process (@etc_proton_transport.inCtx { component := @chloroplast }))	Electron flow along the chain drives ATP synthesis through the proton movement it causes
+aqa-3.5.1-1.t	3.5.1-1	.rel #loc (@atp_synthase.inCtx { component := @chloroplast }) @thylakoid_membrane	Chloroplast ATP synthase sits in the thylakoid membranes
+aqa-3.5.1-1.u	3.5.1-1	.rel #cap (@atp_synthase.inCtx { component := @chloroplast }) (@photophosphorylation.inCtx { component := @chloroplast })	Chloroplast ATP synthase makes the ATP of photophosphorylation
+aqa-3.5.1-1.v	3.5.1-1	.rel #transports (@atp_synthase.inCtx { component := @chloroplast }) @hydron	Protons flow through ATP synthase
+aqa-3.5.1-1.w	3.5.1-1	.rel #partof (@photolysis.inCtx { component := @chloroplast }) (@light_reaction.inCtx { component := @chloroplast })	Photolysis of water is part of the light-dependent reaction
+aqa-3.5.1-1.x	3.5.1-1	.consumes (@photolysis.inCtx { component := @chloroplast }) @water 2	Photolysis splits two molecules of water
+aqa-3.5.1-1.y	3.5.1-1	.produces (@photolysis.inCtx { component := @chloroplast }) @hydron 4	Photolysis gives four protons
+aqa-3.5.1-1.z	3.5.1-1	.produces (@photolysis.inCtx { component := @chloroplast }) @electron 4	Photolysis gives four electrons
+aqa-3.5.1-1.za	3.5.1-1	.produces (@photolysis.inCtx { component := @chloroplast }) @dioxygen 1	Photolysis gives one molecule of oxygen
+aqa-3.5.1-2.a	3.5.1-2;3.5.1-3	.rel #partof (@dark_reaction.inCtx { component := @chloroplast }) @photosynthesis	The light-independent reaction is part of photosynthesis
+aqa-3.5.1-2.b	3.5.1-2	.rel #synth (@dark_reaction.inCtx { component := @chloroplast }) @carbohydrate	The light-independent reaction makes a simple sugar
+aqa-3.5.1-2.c	3.5.1-2;3.5.1-3	.rel #out (@dark_reaction.inCtx { component := @chloroplast }) @triose_phosphate	The light-independent reaction makes triose phosphate
+aqa-3.5.1-2.d	3.5.1-2;3.5.1-3	.rel #isa @triose_phosphate @phospho_sugar	Triose phosphate is a simple (phosphorylated) sugar
+aqa-3.5.1-2.e	3.5.1-2;3.5.1-3	.rel #isa @triose_phosphate @aldotriose_phosphate	It is a triose (three-carbon sugar) phosphate
+aqa-3.5.1-2.f	3.5.1-2;3.5.1-3	.rel #in (@dark_reaction.inCtx { component := @chloroplast }) @nadph	The light-independent reaction uses reduced NADP
+aqa-3.5.1-2.g	3.5.1-2;3.5.1-3	.rel #in (@dark_reaction.inCtx { component := @chloroplast }) @atp	The light-independent reaction uses ATP
+aqa-3.5.1-2.h	3.5.1-2;3.5.1-3	.rel #provides (@light_reaction.inCtx { component := @chloroplast }) (@dark_reaction.inCtx { component := @chloroplast })	The light-dependent reaction supplies the light-independent reaction
+aqa-3.5.1-2.i	3.5.1-2	.rel #part (@dark_reaction.inCtx { component := @chloroplast }) @atp_hydrolysis	ATP is hydrolysed in the light-independent reaction
+aqa-3.5.1-2.j	3.5.1-2	.effect @atp_hydrolysis .pos (.process (@dark_reaction.inCtx { component := @chloroplast }))	ATP hydrolysis supplies energy to the light-independent reaction
+aqa-3.5.1-2.k	3.5.1-2	.rel #out (@dark_reaction.inCtx { component := @chloroplast }) @adp	The light-independent reaction returns ADP
+aqa-3.5.1-2.l	3.5.1-2	.rel #out (@dark_reaction.inCtx { component := @chloroplast }) @nadp	The light-independent reaction returns NADP
+aqa-3.5.1-3.a	3.5.1-3	.rel #partof (@calvin_cycle.inCtx { component := @chloroplast }) (@dark_reaction.inCtx { component := @chloroplast })	The Calvin cycle is the light-independent reaction
+aqa-3.5.1-3.b	3.5.1-3	.rel #occurs (@calvin_cycle.inCtx { component := @chloroplast }) @chloroplast_stroma	In a chloroplast the Calvin cycle takes place in the stroma
+aqa-3.5.1-3.c	3.5.1-3	.rel #part @calvin_cycle @rubp_carboxylation	Carboxylation of RuBP is a step of the Calvin cycle
+aqa-3.5.1-3.d	3.5.1-3	.rel #cap @rubisco @rubp_carboxylation	Rubisco catalyses the carboxylation of RuBP
+aqa-3.5.1-3.e	3.5.1-3	.consumes @rubp_carboxylation @co2 1	One carbon dioxide combines ...
+aqa-3.5.1-3.f	3.5.1-3	.consumes @rubp_carboxylation @rubp 1	... with one ribulose bisphosphate (RuBP)
+aqa-3.5.1-3.g	3.5.1-3	.produces @rubp_carboxylation @gp 2	This gives two molecules of glycerate 3-phosphate (GP)
+aqa-3.5.1-3.h	3.5.1-3	.rel #part @calvin_cycle @gp_reduction	Reduction of GP is a step of the Calvin cycle
+aqa-3.5.1-3.i	3.5.1-3	.consumes @gp_reduction @gp 1	Reduction of GP uses one GP ...
+aqa-3.5.1-3.j	3.5.1-3	.consumes @gp_reduction @atp 1	... one ATP ...
+aqa-3.5.1-3.k	3.5.1-3	.consumes @gp_reduction @nadph 1	... and one reduced NADP
+aqa-3.5.1-3.l	3.5.1-3	.produces @gp_reduction @triose_phosphate 1	It gives one triose phosphate
+aqa-3.5.1-3.m	3.5.1-3	.rel #provides (@light_reaction.inCtx { component := @chloroplast }) (@gp_reduction.inCtx { component := @chloroplast })	The light-dependent reaction supplies the ATP and reduced NADP for reducing GP
+aqa-3.5.1-3.n	3.5.1-3	.rel #part @calvin_cycle @rubp_regeneration	Regeneration of RuBP is a step of the Calvin cycle
+aqa-3.5.1-3.o	3.5.1-3	.consumes @rubp_regeneration @triose_phosphate 5	Five triose phosphates ...
+aqa-3.5.1-3.p	3.5.1-3	.produces @rubp_regeneration @rubp 3	... regenerate three RuBP
+aqa-3.5.1-3.q	3.5.1-3	.rel #in @calvin_cycle @rubp	The Calvin cycle takes in RuBP ...
+aqa-3.5.1-3.r	3.5.1-3	.rel #out @calvin_cycle @rubp	... and gives RuBP back, so it is a cycle
+aqa-3.5.1-3.s	3.5.1-3	.rel #out @calvin_cycle @triose_phosphate	The Calvin cycle gives triose phosphate as net output
+aqa-3.5.1-3.t	3.5.1-3	.rel #provides (@calvin_cycle.inCtx { component := @chloroplast }) (@biosynthesis.inCtx { component := @chloroplast })	Triose phosphate from the cycle is used to make other organic compounds
+aqa-3.5.2-1.a	3.5.2-1	.rel #out @respiration @atp	Respiration makes ATP
+aqa-3.5.2-1.b	3.5.2-1	.rel #part @respiration @atp_resynthesis	Respiration includes making ATP from ADP and phosphate
+aqa-3.5.2-1.c	3.5.2-1	.rel #in @respiration @adp	Respiration takes in ADP
+aqa-3.5.2-2.a	3.5.2-2	.quant .most (.rel #part @aerobic_respiration @glycolysis)	Aerobic respiration (of glucose) begins with glycolysis
+aqa-3.5.2-2.b	3.5.2-2	.quant .most (.rel #part @fermentation @glycolysis)	Anaerobic respiration (fermentation of glucose) begins with glycolysis
+aqa-3.5.2-2.c	3.5.2-2	.rel #precedes (@glycolysis.refine #partof (@aerobic_respiration.inCtx { cellType := @eukaryotic_cell })) (@link_reaction.inCtx { component := @mitochondrion })	In aerobic respiration glycolysis comes before the link reaction
+aqa-3.5.2-2.d	3.5.2-2	.rel #precedes (@glycolysis.refine #partof @fermentation) @pyruvate_fermentation	In anaerobic respiration glycolysis comes before pyruvate is fermented
+aqa-3.5.2-2.e	3.5.2-2	.rel #occurs @glycolysis @cytoplasm	Glycolysis takes place in the cytoplasm
+aqa-3.5.2-2.f	3.5.2-2	.notRel #in @glycolysis @dioxygen	Glycolysis does not use oxygen
+aqa-3.5.2-2.g	3.5.2-2;3.5.2-4	.notRel #in @fermentation @dioxygen	Anaerobic respiration (fermentation) does not use oxygen
+aqa-3.5.2-2.h	3.5.2-2	.rel #in @aerobic_respiration @dioxygen	Aerobic respiration uses oxygen
+aqa-3.5.2-3.a	3.5.2-3	.quant .most (.rel #part (@glycolysis.refine #in @glucose) @glucose_phosphorylation)	Phosphorylation of glucose is a stage of glycolysis
+aqa-3.5.2-3.b	3.5.2-3	.rel #in @glucose_phosphorylation @glucose	It acts on glucose
+aqa-3.5.2-3.c	3.5.2-3	.rel #in @glucose_phosphorylation @atp	It uses ATP
+aqa-3.5.2-3.d	3.5.2-3	.rel #out @glucose_phosphorylation @glucose_phosphate	It gives glucose phosphate
+aqa-3.5.2-3.e	3.5.2-3	.rel #out @glucose_phosphorylation @adp	It gives ADP
+aqa-3.5.2-3.f	3.5.2-3	.rel #part (@glycolysis.refine #in @glucose) @tp_formation	Forming triose phosphate is a stage of glycolysis
+aqa-3.5.2-3.g	3.5.2-3	.rel #out @tp_formation @triose_phosphate	It gives triose phosphate
+aqa-3.5.2-3.h	3.5.2-3	.rel #precedes (@glucose_phosphorylation.refine #partof @glycolysis) (@tp_formation.refine #partof @glycolysis)	Glucose is phosphorylated before triose phosphate forms
+aqa-3.5.2-3.i	3.5.2-3	.rel #part @glycolysis @tp_oxidation	Oxidation of triose phosphate to pyruvate is a stage of glycolysis
+aqa-3.5.2-3.j	3.5.2-3	.rel #precedes (@tp_formation.refine #partof @glycolysis) (@tp_oxidation.refine #partof @glycolysis)	Triose phosphate forms before it is oxidised
+aqa-3.5.2-3.k	3.5.2-3	.rel #in @tp_oxidation @triose_phosphate	It acts on triose phosphate
+aqa-3.5.2-3.l	3.5.2-3	.rel #out @tp_oxidation @pyruvate	It gives pyruvate
+aqa-3.5.2-3.m	3.5.2-3	.rel #in @tp_oxidation @nad	It uses NAD
+aqa-3.5.2-3.n	3.5.2-3	.rel #out @tp_oxidation @nadh	It gives reduced NAD
+aqa-3.5.2-3.o	3.5.2-3	.rel #out @tp_oxidation @atp	It gives ATP
+aqa-3.5.2-3.p	3.5.2-3	.consumes (@glycolysis.refine #in @glucose) @glucose 1	Glycolysis of glucose takes one glucose
+aqa-3.5.2-3.q	3.5.2-3;3.5.2-5	.produces (@glycolysis.refine #in @glucose) @pyruvate 2	Glycolysis of one glucose gives two pyruvate
+aqa-3.5.2-3.r	3.5.2-3	.quant .most (.consumes (@glycolysis.refine #in @glucose) @atp 2)	It uses two ATP
+aqa-3.5.2-3.s	3.5.2-3	.quant .most (.produces (@glycolysis.refine #in @glucose) @atp 4)	It makes four ATP
+aqa-3.5.2-3.t	3.5.2-3	.quant .most (.yield (@glycolysis.refine #in @glucose) @atp 2)	Net yield: two ATP per glucose
+aqa-3.5.2-3.u	3.5.2-3	.quant .most (.yield (@glycolysis.refine #in @glucose) @nadh 2)	Net yield: two reduced NAD per glucose
+aqa-3.5.2-4.a	3.5.2-4	.rel #partof @pyruvate_fermentation @fermentation	Fermenting pyruvate is part of anaerobic respiration (fermentation)
+aqa-3.5.2-4.b	3.5.2-4	.rel #isa @lactate_fermentation @pyruvate_fermentation	Turning pyruvate into lactate is one way
+aqa-3.5.2-4.c	3.5.2-4	.rel #isa @ethanol_fermentation @pyruvate_fermentation	Turning pyruvate into ethanol is the other way
+aqa-3.5.2-4.d	3.5.2-4	.rel #in @lactate_fermentation @pyruvate	Lactate fermentation takes in pyruvate
+aqa-3.5.2-4.e	3.5.2-4	.rel #in @lactate_fermentation @nadh	Lactate fermentation uses reduced NAD
+aqa-3.5.2-4.f	3.5.2-4	.rel #out @lactate_fermentation @lactate	Lactate fermentation gives lactate
+aqa-3.5.2-4.g	3.5.2-4	.rel #out @lactate_fermentation @nad	Lactate fermentation gives back oxidised NAD
+aqa-3.5.2-4.h	3.5.2-4	.rel #in @ethanol_fermentation @pyruvate	Ethanol fermentation takes in pyruvate
+aqa-3.5.2-4.i	3.5.2-4	.rel #in @ethanol_fermentation @nadh	Ethanol fermentation uses reduced NAD
+aqa-3.5.2-4.j	3.5.2-4	.rel #out @ethanol_fermentation @ethanol	Ethanol fermentation gives ethanol
+aqa-3.5.2-4.k	3.5.2-4	.rel #out @ethanol_fermentation @nad	Ethanol fermentation gives back oxidised NAD
+aqa-3.5.2-4.l	3.5.2-4	.rel #in @glycolysis @nad	Glycolysis needs oxidised NAD
+aqa-3.5.2-4.m	3.5.2-4	.rel #provides @lactate_fermentation @glycolysis	Lactate fermentation supplies NAD back to glycolysis
+aqa-3.5.2-4.n	3.5.2-4	.rel #provides @ethanol_fermentation @glycolysis	Ethanol fermentation supplies NAD back to glycolysis
+aqa-3.5.2-4.o	3.5.2-4	.mediatedBy @lactate_fermentation .pos (.process (@glycolysis.refine #partof @fermentation)) (.amount @nad)	Regenerating oxidised NAD (lactate route) lets glycolysis continue
+aqa-3.5.2-4.p	3.5.2-4	.mediatedBy @ethanol_fermentation .pos (.process (@glycolysis.refine #partof @fermentation)) (.amount @nad)	Regenerating oxidised NAD (ethanol route) lets glycolysis continue
+aqa-3.5.2-4.q	3.5.2-4	.rel #out @glycolysis @pyruvate	Glycolysis gives the pyruvate that is fermented
+aqa-3.5.2-5.a	3.5.2-5	.quant .most (.rel #part (@aerobic_respiration.inCtx { cellType := @eukaryotic_cell }) @pyruvate_import)	In aerobic respiration in a eukaryotic cell, pyruvate is taken into the mitochondrion
+aqa-3.5.2-5.b	3.5.2-5	.rel #in @pyruvate_import @pyruvate	It moves pyruvate
+aqa-3.5.2-5.c	3.5.2-5	.rel #isa @pyruvate_import @active_transport	The transport is active
+aqa-3.5.2-5.d	3.5.2-5	.rel #provides (@glycolysis.refine #partof (@aerobic_respiration.inCtx { cellType := @eukaryotic_cell })) @pyruvate_import	Glycolysis supplies the pyruvate
+aqa-3.5.2-5.e	3.5.2-5	.rel #toend @pyruvate_import @mito_matrix	Pyruvate is taken into the mitochondrial matrix
+aqa-3.5.2-5.f	3.5.2-5	.rel #tostart @pyruvate_import @cytoplasm	It comes from the cytoplasm
+aqa-3.5.2-5.g	3.5.2-5	.quant .most (.rel #provides @pyruvate_import (@link_reaction.inCtx { component := @mitochondrion }))	Imported pyruvate feeds the link reaction
+aqa-3.5.2-6.a	3.5.2-6	.rel #occurs (@link_reaction.inCtx { component := @mitochondrion }) @mito_matrix	The link reaction takes place in the mitochondrial matrix
+aqa-3.5.2-6.b	3.5.2-6	.rel #part (@link_reaction.inCtx { component := @mitochondrion }) @pyruvate_oxidation	Oxidation of pyruvate to an acetyl group is part of the link reaction
+aqa-3.5.2-6.c	3.5.2-6	.rel #in @pyruvate_oxidation @pyruvate	It acts on pyruvate
+aqa-3.5.2-6.d	3.5.2-6	.rel #out @pyruvate_oxidation @acetyl_group	It gives an acetyl (acetate) group
+aqa-3.5.2-6.e	3.5.2-6	.rel #out @pyruvate_oxidation @co2	It releases carbon dioxide
+aqa-3.5.2-6.f	3.5.2-6	.rel #in @pyruvate_oxidation @nad	It uses NAD
+aqa-3.5.2-6.g	3.5.2-6	.rel #out @pyruvate_oxidation @nadh	It forms reduced NAD
+aqa-3.5.2-6.h	3.5.2-6	.rel #part (@link_reaction.inCtx { component := @mitochondrion }) @acetyl_coa_formation	Joining the acetyl group to coenzyme A is part of the link reaction
+aqa-3.5.2-6.i	3.5.2-6	.rel #in @acetyl_coa_formation @acetyl_group	It takes the acetyl group ...
+aqa-3.5.2-6.j	3.5.2-6	.rel #in @acetyl_coa_formation @coenzyme_a	... and coenzyme A
+aqa-3.5.2-6.k	3.5.2-6	.rel #out @acetyl_coa_formation @acetyl_coa	It gives acetylcoenzyme A
+aqa-3.5.2-6.l	3.5.2-6	.rel #precedes (@pyruvate_oxidation.refine #partof @link_reaction) (@acetyl_coa_formation.refine #partof @link_reaction)	The oxidation comes first
+aqa-3.5.2-6.m	3.5.2-6	.quant .most (.rel #precedes (@link_reaction.inCtx { component := @mitochondrion }) (@krebs_cycle.inCtx { component := @mitochondrion }))	The link reaction comes before the Krebs cycle
+aqa-3.5.2-6.n	3.5.2-6	.rel #part @krebs_cycle @citrate_formation	Acetylcoenzyme A reacting with oxaloacetate starts the Krebs cycle
+aqa-3.5.2-6.o	3.5.2-6	.consumes @citrate_formation @acetyl_coa 1	One acetylcoenzyme A ...
+aqa-3.5.2-6.p	3.5.2-6	.consumes @citrate_formation @oxaloacetate 1	... reacts with one oxaloacetate
+aqa-3.5.2-6.q	3.5.2-6	.produces @citrate_formation @citrate 1	This forms one citrate
+aqa-3.5.2-6.r	3.5.2-6	.produces @citrate_formation @coenzyme_a 1	Coenzyme A is freed
+aqa-3.5.2-6.s	3.5.2-6	.count @oxaloacetate @carbon_atom 4	Oxaloacetate is a four-carbon compound
+aqa-3.5.2-6.t	3.5.2-6	.count @citrate @carbon_atom 6	Citrate is a six-carbon compound
+aqa-3.5.2-6.u	3.5.2-6	.rel #occurs (@krebs_cycle.inCtx { component := @mitochondrion }) @mito_matrix	The Krebs cycle takes place in the mitochondrial matrix
+aqa-3.5.2-6.v	3.5.2-6	.rel #in @krebs_cycle @oxaloacetate	The Krebs cycle takes in oxaloacetate ...
+aqa-3.5.2-6.w	3.5.2-6	.rel #out @krebs_cycle @oxaloacetate	... and regenerates it
+aqa-3.5.2-6.x	3.5.2-6	.produces @krebs_cycle @co2 2	Each turn releases two carbon dioxide
+aqa-3.5.2-6.y	3.5.2-6	.quant .most (.produces (@krebs_cycle.inCtx { component := @mitochondrion }) @nadh 3)	Each turn gives three reduced NAD
+aqa-3.5.2-6.z	3.5.2-6	.quant .most (.produces (@krebs_cycle.inCtx { component := @mitochondrion }) @fadh2 1)	Each turn gives one reduced FAD
+aqa-3.5.2-6.za	3.5.2-6	.rel #in @krebs_cycle @nad	The cycle's oxidations reduce NAD ...
+aqa-3.5.2-6.zb	3.5.2-6	.rel #in @krebs_cycle @fad	... and FAD
+aqa-3.5.2-6.zc	3.5.2-6	.rel #part @krebs_cycle @substrate_level_phos	Substrate-level phosphorylation is a step of the Krebs cycle
+aqa-3.5.2-6.zd	3.5.2-6	.quant .most (.produces @substrate_level_phos @atp 1)	It makes one ATP
+aqa-3.5.2-6.ze	3.5.2-6	.rel #partof (@resp_etc.inCtx { component := @mitochondrion }) (@oxphos.inCtx { component := @mitochondrion })	The electron transfer chain is part of oxidative phosphorylation
+aqa-3.5.2-6.zf	3.5.2-6	.rel #in (@resp_etc.inCtx { component := @mitochondrion }) @nadh	Reduced NAD gives its electrons to the chain
+aqa-3.5.2-6.zg	3.5.2-6	.rel #in (@resp_etc.inCtx { component := @mitochondrion }) @fadh2	Reduced FAD gives its electrons to the chain
+aqa-3.5.2-6.zh	3.5.2-6	.rel #in (@resp_etc.inCtx { component := @mitochondrion }) @electron	The chain passes electrons
+aqa-3.5.2-6.zi	3.5.2-6	.rel #in (@resp_etc.inCtx { component := @mitochondrion }) @dioxygen	Oxygen is the last electron acceptor
+aqa-3.5.2-6.zj	3.5.2-6	.rel #out (@resp_etc.inCtx { component := @mitochondrion }) @water	The chain forms water
+aqa-3.5.2-6.zk	3.5.2-6	.rel #out (@oxphos.inCtx { component := @mitochondrion }) @atp	Oxidative phosphorylation makes ATP
+aqa-3.5.2-6.zl	3.5.2-6	.rel #partof @mito_atp_synthesis @oxphos	ATP synthesis driven by the proton gradient is part of oxidative phosphorylation
+aqa-3.5.2-6.zm	3.5.2-6	.rel #isa @mito_atp_synthesis @pmf_atp_synthesis	It is chemiosmosis
+aqa-3.5.2-6.zn	3.5.2-6	.rel #across (@etc_proton_transport.inCtx { component := @mitochondrion }) @inner_mito_membrane	As electrons pass along the chain, protons are moved across the inner mitochondrial membrane
+aqa-3.5.2-6.zo	3.5.2-6	.rel #transports (@etc_proton_transport.inCtx { component := @mitochondrion }) @hydron	That transport moves protons
+aqa-3.5.2-6.zp	3.5.2-6	.mediatedBy (@resp_etc.inCtx { component := @mitochondrion }) .pos (.process @mito_atp_synthesis) (.process (@etc_proton_transport.inCtx { component := @mitochondrion }))	Electron flow drives ATP synthesis through the proton movement it causes
+aqa-3.5.2-6.zq	3.5.2-6	.rel #loc (@atp_synthase.inCtx { component := @mitochondrion }) @inner_mito_membrane	Mitochondrial ATP synthase sits in the inner mitochondrial membrane
+aqa-3.5.2-6.zr	3.5.2-6	.rel #cap (@atp_synthase.inCtx { component := @mitochondrion }) @mito_atp_synthesis	It makes the ATP
+aqa-3.5.2-6.zs	3.5.2-6	.rel #transports (@atp_synthase.inCtx { component := @mitochondrion }) @hydron	Protons flow back through it
+aqa-3.5.2-6.zt	3.5.2-6	.quant .some (.rel #provides @lipid_catabolism @krebs_cycle)	Breakdown of lipids can feed the Krebs cycle
+aqa-3.5.2-6.zu	3.5.2-6	.quant .some (.rel #provides @aa_catabolism @krebs_cycle)	Breakdown of amino acids can feed the Krebs cycle
+aqa-3.5.2-6.zv	3.5.2-6	.quant .some (.rel #in @respiration @lipid)	Lipids can be respiratory substrates
+aqa-3.5.2-6.zw	3.5.2-6	.quant .some (.rel #in @respiration @amino_acid)	Amino acids can be respiratory substrates
+aqa-3.5.3-1.a	3.5.3-1	.quant .most (.rel #part @ecosystem @plants)	Ecosystems contain plants
+aqa-3.5.3-1.b	3.5.3-1	.quant .most (.rel #cap @plants @photosynthesis)	Plants photosynthesise
+aqa-3.5.3-1.c	3.5.3-1;3.5.3-2	.rel #in (@photosynthesis.inCtx { taxon := @plants }) @co2	Plant photosynthesis takes in carbon dioxide
+aqa-3.5.3-1.d	3.5.3-1	.rel #out (@photosynthesis.inCtx { taxon := @plants }) @organic_compound	Plant photosynthesis makes organic compounds
+aqa-3.5.3-1.e	3.5.3-1;3.5.3-2	.rel #synth (@photosynthesis.inCtx { taxon := @plants }) @carbohydrate	Plant photosynthesis makes sugars
+aqa-3.5.3-1.f	3.5.3-1	.quant .some (.rel #in (@photosynthesis.inCtx { taxon := @plants }) (@co2.refine #loc @air))	Some plants take the carbon dioxide from the air
+aqa-3.5.3-1.g	3.5.3-1	.quant .some (.rel #in (@photosynthesis.inCtx { taxon := @plants }) (@co2.refine #loc @water))	Some plants take the carbon dioxide from water
+aqa-3.5.3-2.a	3.5.3-2	.quant .most (.rel #particip (@carbohydrate.refine #formed (@photosynthesis.inCtx { taxon := @plants })) (@respiration.inCtx { taxon := @plants }))	Plants respire most of the sugars they make
+aqa-3.5.3-2.b	3.5.3-2	.quant .some (.rel #particip (@carbohydrate.refine #formed (@photosynthesis.inCtx { taxon := @plants })) (@biosynthesis.inCtx { taxon := @plants }))	The rest of the sugar is used to make other biological molecules
+aqa-3.5.3-2.c	3.5.3-2	.rel #out (@biosynthesis.inCtx { taxon := @plants }) @organic_compound	Plant biosynthesis makes other biological molecules
+aqa-3.5.3-2.d	3.5.3-2	.rel #composed (@dry_biomass.inCtx { taxon := @plants }) @organic_compound	Plant (dry) biomass is made of these organic molecules
+aqa-3.5.3-2.e	3.5.3-2	.rel #partof (@dry_biomass.inCtx { taxon := @plants }) (@biomass.inCtx { taxon := @plants })	Dry biomass is part of the plant biomass
+aqa-3.5.3-3.a	3.5.3-3	.rel #char @biomass @carbon_mass_per_area	Biomass can be given as mass of carbon per unit area
+aqa-3.5.3-3.b	3.5.3-3	.rel #char @biomass @dry_mass_per_area	Biomass can be given as dry mass per unit area
+aqa-3.5.3-3.c	3.5.3-3	.rel #partof @dry_biomass @biomass	Dry biomass is biomass without its water
+aqa-3.5.3-3.d	3.5.3-3	.notRel #part @dry_biomass @water	Dry biomass has no water
+aqa-3.5.3-3.e	3.5.3-3	.rel #char @dry_biomass @chem_energy	Dry biomass holds chemical energy
+aqa-3.5.3-3.f	3.5.3-3	.quant .some (.rel #measures @calorimetry @chem_energy)	Calorimetry estimates chemical energy
+aqa-3.5.3-3.g	3.5.3-3	.quant .some (.rel #in (@calorimetry.refine #measures @chem_energy) @dry_biomass)	Calorimetry is done on dry biomass
+aqa-3.5.3-4.a	3.5.3-4	.rel #isa @gpp @chem_energy	GPP is an amount of chemical energy
+aqa-3.5.3-4.b	3.5.3-4;3.5.3-5	.rel #isa @gpp @energy_per_area	GPP is given for a stated area or volume
+aqa-3.5.3-4.c	3.5.3-4	.rel #char (@biomass.inCtx { taxon := @plants }) @gpp	GPP is the chemical energy stored in plant biomass
+aqa-3.5.3-4.d	3.5.3-4	.rel #char (@biomass.inCtx { taxon := @plants }) @chem_energy	Plant biomass stores chemical energy
+aqa-3.5.3-4.e	3.5.3-4	.effect (@photosynthesis.inCtx { taxon := @plants }) .pos (.phenotype @gpp)	Plant photosynthesis stores the energy counted as GPP
+aqa-3.5.3-4.f	3.5.3-4	.rel #isa @gpp @primary_production	GPP is primary production
+aqa-3.5.3-5.a	3.5.3-5	.rel #isa @npp @chem_energy	NPP is an amount of chemical energy
+aqa-3.5.3-5.b	3.5.3-5	.rel #isa @npp @energy_per_area	NPP is given for a stated area or volume
+aqa-3.5.3-5.c	3.5.3-5	.rel #char (@biomass.inCtx { taxon := @plants }) @npp	NPP is chemical energy in plant biomass
+aqa-3.5.3-5.d	3.5.3-5	.rel #detby @npp @gpp	NPP depends on GPP
+aqa-3.5.3-5.e	3.5.3-5	.rel #detby @npp @plant_resp_loss	NPP depends on respiratory losses R
+aqa-3.5.3-5.f	3.5.3-5	.effect @gpp .pos (.phenotype @npp)	NPP rises with GPP
+aqa-3.5.3-5.g	3.5.3-5	.effect @plant_resp_loss .neg (.phenotype @npp)	NPP falls as respiratory losses R rise (NPP = GPP - R)
+aqa-3.5.3-5.h	3.5.3-5	.effect (@respiration.inCtx { taxon := @plants }) .pos (.phenotype @plant_resp_loss)	Plant respiration loses energy to the environment
+aqa-3.5.3-5.i	3.5.3-5	.rel #isa @npp @primary_production	NPP is primary production
+aqa-3.5.3-6.a	3.5.3-6	.effect @npp .pos (.process (@growth.inCtx { taxon := @plants }))	NPP is available for plant growth
+aqa-3.5.3-6.b	3.5.3-6	.effect @npp .pos (.process (@reproduction.inCtx { taxon := @plants }))	NPP is available for plant reproduction
+aqa-3.5.3-6.c	3.5.3-6	.quant .most (.rel #eats @herbivores @plants)	Herbivores eat plants
+aqa-3.5.3-6.d	3.5.3-6	.effect @npp .pos (.phenotype @herbivore_intake)	NPP passes to herbivores, the next trophic level
+aqa-3.5.3-6.e	3.5.3-6	.rel #acqnut @decomposers @detritus	Decomposers feed on dead organic matter
+aqa-3.5.3-6.f	3.5.3-6	.effect @npp .pos (.phenotype @decomposer_intake)	NPP passes to decomposers
+aqa-3.5.3-7.a	3.5.3-7	.rel #char @consumers @consumer_net_production	A consumer has a net production N
+aqa-3.5.3-7.b	3.5.3-7	.rel #detby @consumer_net_production @food_energy_intake	N depends on I, the energy taken in as food
+aqa-3.5.3-7.c	3.5.3-7	.rel #detby @consumer_net_production @faeces_urine_loss	N depends on F, the energy lost in faeces and urine
+aqa-3.5.3-7.d	3.5.3-7	.rel #detby @consumer_net_production @consumer_resp_loss	N depends on R, the energy lost in respiration
+aqa-3.5.3-7.e	3.5.3-7	.effect @food_energy_intake .pos (.phenotype @consumer_net_production)	N rises with I
+aqa-3.5.3-7.f	3.5.3-7	.effect @faeces_urine_loss .neg (.phenotype @consumer_net_production)	N falls as F rises
+aqa-3.5.3-7.g	3.5.3-7	.effect @consumer_resp_loss .neg (.phenotype @consumer_net_production)	N falls as R rises (N = I - (F + R))
+aqa-3.5.3-7.h	3.5.3-7	.rel #char (@feces.inCtx { taxon := @consumers }) @chem_energy	Faeces carry chemical energy
+aqa-3.5.3-7.i	3.5.3-7	.rel #char (@urine.inCtx { taxon := @consumers }) @chem_energy	Urine carries chemical energy
+aqa-3.5.3-7.j	3.5.3-7	.effect (@respiration.inCtx { taxon := @consumers }) .pos (.phenotype @consumer_resp_loss)	A consumer's respiration loses energy
+aqa-3.5.3-7.k	3.5.3-7	.rel #isa @metazoa @consumers	Animals are consumers
+aqa-3.5.3-7.l	3.5.3-7	.rel #isa @consumer_net_production @secondary_production	A consumer's net production is secondary production
+aqa-3.5.3-8.a	3.5.3-8	.rel #isa @primary_productivity @rate_quality	Primary productivity is a rate
+aqa-3.5.3-8.b	3.5.3-8	.rel #isa @secondary_productivity @rate_quality	Secondary productivity is a rate
+aqa-3.5.3-8.c	3.5.3-8	.rel #char @primary_production @primary_productivity	Primary productivity is the rate of primary production
+aqa-3.5.3-8.d	3.5.3-8	.rel #char @secondary_production @secondary_productivity	Secondary productivity is the rate of secondary production
+aqa-3.5.3-8.e	3.5.3-8	.rel #isa @primary_productivity @per_area_per_time	Primary productivity is given per area per time (kJ ha-1 year-1)
+aqa-3.5.3-8.f	3.5.3-8	.rel #isa @secondary_productivity @per_area_per_time	Secondary productivity is given per area per time
+aqa-3.5.3-9.a	3.5.3-9	.effect @food_web_simplification .neg (.phenotype @energy_lost_other_chains)	Simpler food webs lose less energy to food chains not leading to humans
+aqa-3.5.3-9.b	3.5.3-9	.effect @energy_lost_other_chains .neg (.phenotype @agricultural_production)	Energy lost to those chains lowers farm production
+aqa-3.5.3-9.c	3.5.3-9	.effect @food_web_simplification .pos (.phenotype @agricultural_production)	Simplifying the food web raises production
+aqa-3.5.3-9.d	3.5.3-9	.effect @livestock_confinement .neg (.phenotype @resp_loss_human_chain)	Keeping livestock warm and still lowers respiratory losses
+aqa-3.5.3-9.e	3.5.3-9	.effect @resp_loss_human_chain .neg (.phenotype @transfer_efficiency)	Respiratory losses lower the efficiency of energy transfer
+aqa-3.5.3-9.f	3.5.3-9	.effect @transfer_efficiency .pos (.phenotype @agricultural_production)	More efficient energy transfer raises production
+aqa-3.5.3-9.g	3.5.3-9	.effect @livestock_confinement .pos (.phenotype @agricultural_production)	Lowering respiratory losses raises production
+aqa-3.5.4-1.a	3.5.4-1	.rel #isa @nitrogen_cycling @biogeochemical_cycling	The nitrogen cycle is a nutrient cycle
+aqa-3.5.4-1.b	3.5.4-1	.rel #isa @phosphorus_cycling @biogeochemical_cycling	The phosphorus cycle is a nutrient cycle
+aqa-3.5.4-1.c	3.5.4-1	.rel #occurs @biogeochemical_cycling @ecosystem	Nutrient cycles take place in ecosystems
+aqa-3.5.4-1.d	3.5.4-1	.rel #cap @ecosystem @nitrogen_cycling	Ecosystems recycle nitrogen
+aqa-3.5.4-1.e	3.5.4-1	.rel #cap @ecosystem @phosphorus_cycling	Ecosystems recycle phosphorus
+aqa-3.5.4-1.f	3.5.4-1;3.5.4-2	.rel #hasp @nitrogen_cycling @nitrogen_atom	The nitrogen cycle moves nitrogen
+aqa-3.5.4-1.g	3.5.4-1;3.5.4-2	.rel #hasp @phosphorus_cycling @phosphorus_atom	The phosphorus cycle moves phosphorus
+aqa-3.5.4-2.a	3.5.4-2	.rel #hasp @nitrogen_cycling @microorganisms	Microorganisms take part in recycling nitrogen
+aqa-3.5.4-2.b	3.5.4-2	.rel #hasp @phosphorus_cycling @microorganisms	Microorganisms take part in recycling phosphorus
+aqa-3.5.4-2.c	3.5.4-2	.rel #dependson @nitrogen_cycling @microorganisms	Recycling nitrogen depends on microorganisms (they are essential)
+aqa-3.5.4-2.d	3.5.4-2	.rel #dependson @phosphorus_cycling @microorganisms	Recycling phosphorus depends on microorganisms (they are essential)
+aqa-3.5.4-2.e	3.5.4-2	.effect @microorganisms .pos (.process @nitrogen_cycling)	Microorganisms drive the recycling of nitrogen
+aqa-3.5.4-2.f	3.5.4-2	.effect @microorganisms .pos (.process @phosphorus_cycling)	Microorganisms drive the recycling of phosphorus
+aqa-3.5.4-2.g	3.5.4-2	.quant .some (.rel #isa @decomposers @microorganisms)	Many decomposers are microorganisms
+aqa-3.5.4-6.a	3.5.4-6	.quant .most (.effect @harvest .neg (.amount (@nitrate.refine #loc @soil)))	Harvesting crops removes nitrate from the soil
+aqa-3.5.4-6.b	3.5.4-6	.quant .most (.effect @harvest .neg (.amount (@phosphate.refine #loc @soil)))	Harvesting crops removes phosphate from the soil
+aqa-3.5.4-6.c	3.5.4-6	.quant .most (.effect @livestock_removal .neg (.amount (@nitrate.refine #loc @soil)))	Removing livestock removes nitrate from the land
+aqa-3.5.4-6.d	3.5.4-6	.quant .most (.effect @livestock_removal .neg (.amount (@phosphate.refine #loc @soil)))	Removing livestock removes phosphate from the land
+aqa-3.5.4-6.e	3.5.4-6	.rel #in @fertiliser_application @fertiliser	Fertiliser is added to the land
+aqa-3.5.4-6.f	3.5.4-6	.quant .most (.effect @fertiliser_application .pos (.amount (@nitrate.refine #loc @soil)))	Fertiliser puts nitrate back
+aqa-3.5.4-6.g	3.5.4-6	.quant .most (.effect @fertiliser_application .pos (.amount (@phosphate.refine #loc @soil)))	Fertiliser puts phosphate back
+aqa-3.5.4-6.h	3.5.4-6	.quant .most (.rel #role @animal_manure @fertiliser)	Manure is a natural fertiliser
+aqa-3.5.4-6.i	3.5.4-6	.rel #role @artificial_fertiliser @fertiliser	Artificial fertilisers are fertilisers
