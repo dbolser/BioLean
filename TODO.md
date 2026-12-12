@@ -51,6 +51,12 @@ Seeded by S1 from `docs/plan-2026-12-goals.md` section 4, which has the order, w
 needs first, and the model tier. "after X" means X must be merged first.
 
 Days 1 to 3:
+- **C8 Build queue is the bottleneck** (code, small; coordinator 2026-12-12 01:5x UTC). Each new
+  worktree rebuilds everything under the one build lock: a full `lake build` holds it about 30
+  minutes (the `BioLean/Stress/Attack2/*.lean` files take over 10 minutes each), so three agents sat
+  queued at once. Try seeding a new worktree's `.lake/build` from main's checkout before building
+  (Lake traces are content hashes, so unchanged modules should be reused), or build only the changed
+  modules locally and leave the full build to CI. Measure before and after; update rule 6 if it works.
 - **G3.1b Fill the empty checklists** (code; after PR 11). G3.1 left 6 of 10 gene lists empty (only
   Mendelian GenCC/ClinGen) and 3 symptom lists empty (asthma, MS, TB not in HPO annotations). Import
   genes from Open Targets or the GWAS Catalog with a stated score cut, and symptoms from DisMech
