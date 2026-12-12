@@ -374,7 +374,7 @@ Any time:
 
 ## Done (last 7 days)
 
-- 2026-12-12 pull request PRNUM (G3.12, Opus 5.5): ChEMBL drug-to-target for all 110 diseases, and target to
+- 2026-12-12 pull request 60 (G3.12, Opus 5.5): ChEMBL drug-to-target for all 110 diseases, and target to
   step through GO and Reactome (`scripts/diseases/chembl_mechanisms.py --all`, `target_steps.py`; `docs/g3-joins.md`,
   "G3.12"). **121 of the 282 treatment rows of the 10 large diseases gain a candidate step** (106 with curated
   evidence and part_of alone). Rows covered: 0, because G3 needs quotes. Small diseases: 21 of 100 have an approved
