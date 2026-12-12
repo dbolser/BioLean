@@ -40,10 +40,11 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
-- **G2.2** Import Cell Ontology immune cells. Opus 5.5 (personal), delegated worktree, started 2026-12-12 00:10 UTC.
+- **C8** Build queue bottleneck. Opus 5.5, delegated worktree, started 2026-12-12 02:52 UTC. Note: GitHub has no Lean build check today (only bot reviews), so "leave the full build to CI" needs a CI job first.
+- **C9** Full build of main after PRs 19 to 21. Opus 5.5, delegated worktree, started 2026-12-12 04:1x UTC.
+- **G2.9** Inborn errors of immunity as rows. Opus 5.5, delegated worktree, started 2026-12-12 04:1x UTC.
+- **G2.6** Reactome probe. Fable 5.2, delegated worktree, started 2026-12-12 04:1x UTC.
 - **G3.3** DisMech file to an unsigned skeleton in Lean. Fable 5.2 run failed part-way; Opus 5.5 (personal) finishing it in a delegated worktree, restarted 2026-12-11 23:51 UTC.
-- **G3.5** The evidence search as one script. Opus 5.5, delegated worktree, started 2026-12-12 00:45 UTC.
-- **G2.3** Import human experimental GO annotations, immune branch. Opus 5.5, delegated worktree, started 2026-12-12 00:48 UTC.
 
 ## Ready
 
@@ -51,12 +52,14 @@ Seeded by S1 from `docs/plan-2026-12-goals.md` section 4, which has the order, w
 needs first, and the model tier. "after X" means X must be merged first.
 
 Days 1 to 3:
-- **C8 Build queue is the bottleneck** (code, small; coordinator 2026-12-12 01:5x UTC). Each new
-  worktree rebuilds everything under the one build lock: a full `lake build` holds it about 30
-  minutes (the `BioLean/Stress/Attack2/*.lean` files take over 10 minutes each), so three agents sat
-  queued at once. Try seeding a new worktree's `.lake/build` from main's checkout before building
-  (Lake traces are content hashes, so unchanged modules should be reused), or build only the changed
-  modules locally and leave the full build to CI. Measure before and after; update rule 6 if it works.
+- **G2.10 Papers for the cells from CL's own definitions** (code, small; coordinator rule 4 check,
+  2026-12-12). G2.2 found the cells share is at most 64 of 576 because CL axioms cite no papers. But CL
+  term definitions often carry `PMID:` xrefs in `def:` lines of `cl.obo`. Count how many of the 576
+  cells have one, attach them as the paper for that cell's statements, and recompute the cells share.
+- **G2.11 One Lean constant per cell** (code, small). `BioLean.Immune.CL` (G2.2) and
+  `BioLean.Immune.GO` (G2.3) each define their own constants for the same CL cells (CL_0000084 and
+  others). Make the GO import reuse the CL entities so one cell is one constant.
+
 - **G3.1b Fill the empty checklists** (code; after PR 11). G3.1 left 6 of 10 gene lists empty (only
   Mendelian GenCC/ClinGen) and 3 symptom lists empty (asthma, MS, TB not in HPO annotations). Import
   genes from Open Targets or the GWAS Catalog with a stated score cut, and symptoms from DisMech
@@ -80,8 +83,7 @@ Days 1 to 3:
   from the specification; cost per row.
 - **G2.4 Evidence by species** (code; G2.1 merged). Human against other species in the immune
   annotations and Reactome reactions.
-- **G2.6 Reactome probe** (deep). 100 random immune reactions: stated, with loss, cannot be
-  stated; choose the import route (GO-CAM export or direct).
+
 - **G3.4 Signs for Parkinson's 68 links** (bulk, deep; after G3.3). Two models; report agreement.
 - **C3 Null results** (deep). 30 sourced cases and a prototype beside the core: "raises", "lowers"
   and "no effect" as three rivals.
@@ -92,8 +94,7 @@ Days 6 to 10:
 - **G2.5 GO-CAM importer** (code; C4 merged, ready). **G2.8 Reactome importer** (code; after G2.6, C1).
 - **G2.7 Does the cited paper say it?** (bulk, deep; after G2.3, G2.6). 100 rows per source, two
   checkers; a source below 80 percent does not count as evidence.
-- **G2.9 Inborn errors of immunity as rows** (code, bulk; G2.1 merged: start from
-  `data/immunology/iei.tsv`, 559 rows with gene, OMIM and HPO ids). Gene, broken step, symptom.
+
 - **G3.11 Quotes from DisMech's own evidence first** (code; after G3.3, G3.5). Rule 4 check by the
   coordinator, 2026-12-12: DisMech evidence entries already carry a PMID, a quoted snippet and
   support or refute. Before G3.4 and G3.7 search for quotes, pull DisMech's snippets for the
@@ -198,6 +199,18 @@ Any time:
 
 ## Done (last 7 days)
 
+- 2026-12-12 pull request 21 (G2.2, Opus 5.5): Cell Ontology immune cells in Lean
+  (`BioLean/Lib/Immune/Cells.lean`, `data/immunology/cells_stated.tsv`). From CL axioms: lineage for 576 of
+  576 cells, a marker for 349, a function for 113, all three for 64. CL axioms cite no papers, so the cells
+  share with a paper is not measured: at most 64 (11.1 percent). See G2.10.
+- 2026-12-12 pull request 20 (G2.3, Opus 5.5): human experimental GO immune annotations in Lean. Processes
+  258 of 662 (39.0 percent) stated; genes 1,364 of 1,364 (true by construction). 89.5 percent of the 2,856
+  statements rest on one paper (C2 moves these).
+- 2026-12-12 pull request 19 (G3.5, Opus 5.5): `scripts/evidence/link_evidence.py`, one link in, Europe PMC
+  search, quotes checked word for word, model marks, Lean out. Haiku as checker agrees with program 12 on 26
+  of 32 quotes (kappa 0.59, $0.004 per sound quote). The search is the weak step: 3 sound quotes at $0.22
+  each, 2-paper bar met on 1 of 3 links. The stricter checker prompt was tuned on those 32 quotes, so G3.6
+  must test it on other links.
 - 2026-12-12 pull request 17 (C4, Opus): `data/evidence/evidence_codes.tsv` and `biolean.evidence.lookup`.
   26 GO codes and 2,200 of 2,217 ECO terms mapped to our 13 kinds, from ECO's own GO-to-ECO file; Lean
   `Evidence` keeps the ECO code. ECO cannot tell in vivo from in vitro direct assays. G2.3 and G2.5 unblocked.
