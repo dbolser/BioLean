@@ -54,6 +54,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
   Consider adding 7.6 (sex linkage), 15.11 (taxes and kineses), 20.5 (chi-squared). Then grounding and
   the round-2 fields as for OpenStax. `docs/g1-cc-by-textbooks.md`, "G1.10".
 - **G2.5** GO-CAM importer. Opus 5.5 (claudeAgent_personal), delegated worktree, started 2026-12-12 06:40 UTC.
+- **G2.16** Papers for the 23 cells with all three but no definition paper. Opus 5.5, delegated worktree (branch t3/add-immune-cell-papers), started 2026-12-12.
 - **G3.8** Parkinson's genes and treatments joined to the model. Fable 5.2, delegated worktree, started 2026-12-12 06:51 UTC.
 
 ## Ready
