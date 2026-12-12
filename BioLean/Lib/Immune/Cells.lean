@@ -30,7 +30,7 @@ carry the papers the table's row cites, not the definition's. 74 cells have one 
 CL marker).
 
 Checked quotes (task G2.16b, `CellQuotes.lean`): `Cell.quote` adds, after `Cell.cite`, CL statements of the cells
-with no definition paper whose quote Haiku found and Opus rechecked: 18 cells have one.
+with no definition paper whose quote Haiku found and Opus rechecked: 21 cells have one.
 
 The relation and kinds of each statement are fixed by its helper, so `Rel.accepts` is decided once per helper,
 not once per statement: that keeps this file quick to build.
@@ -40,7 +40,7 @@ marker, 201 with a function, 133 with all three. The plan's G2 cells layer count
 three are stated, each with a paper id or checked quote (`docs/plan-2026-12-goals.md` 2.3).
 375 of 576 cells have a definition citing a paper, 389 a paper on their lineage with the checked
 quotes (`with_paper`); with all three and a paper, the G2 cells share:
-111 of 576 (`with_all_paper`); without mouse evidence, 92. -/
+112 of 576 (`with_all_paper`); without mouse evidence, 93. -/
 
 namespace BioLean.Immune.CL
 open BioLean
@@ -450,7 +450,7 @@ def cell_CL_0000623 : Cell := Cell.mark hubmap_CL_0000623 <| Cell.go (go_CL_0000
    capableOfP .subclass CL_0000623 GO_0050776]⟩
 
 /-- CD4-positive, alpha-beta T cell -/
-def cell_CL_0000624 : Cell := Cell.go (go_CL_0000624 ++ gocam_CL_0000624 ++ mgi_CL_0000624 ++ logdef_CL_0000624) <| ⟨CL_0000624,
+def cell_CL_0000624 : Cell := Cell.quote quoted_CL_0000624 <| Cell.go (go_CL_0000624 ++ gocam_CL_0000624 ++ mgi_CL_0000624 ++ logdef_CL_0000624) <| ⟨CL_0000624,
   [isA .inferred CL_0000624 CL_0000791],
   [pmPartP .subclass CL_0000624 PR_000001004,
    noPmPartP .subclass CL_0000624 PR_000025402],
@@ -2504,7 +2504,7 @@ def cell_CL_0001200 : Cell := ⟨CL_0001200,
   []⟩
 
 /-- B cell, CD19-positive -/
-def cell_CL_0001201 : Cell := ⟨CL_0001201,
+def cell_CL_0001201 : Cell := Cell.quote quoted_CL_0001201 <| ⟨CL_0001201,
   [isA .subclass CL_0001201 CL_0000236,
    isA .subclass CL_0001201 CL_0001200],
   [pmPartP .equivalence CL_0001201 PR_000001002],
@@ -3230,7 +3230,7 @@ def cell_CL_0002416 : Cell := ⟨CL_0002416,
   []⟩
 
 /-- mature T cell -/
-def cell_CL_0002419 : Cell := Cell.go (go_CL_0002419 ++ gocam_CL_0002419) <| ⟨CL_0002419,
+def cell_CL_0002419 : Cell := Cell.quote quoted_CL_0002419 <| Cell.go (go_CL_0002419 ++ gocam_CL_0002419) <| ⟨CL_0002419,
   [isA .inferred CL_0002419 CL_0000084],
   [pmPartC .subclass CL_0002419 GO_0042101],
   []⟩
@@ -5169,8 +5169,8 @@ theorem with_functions : (cells.filter (!·.functions.isEmpty)).length = 201 := 
 theorem with_all : (cells.filter fun c => !c.lineage.isEmpty && !c.markers.isEmpty && !c.functions.isEmpty).length =
     133 := by decide +kernel
 theorem with_paper : (cells.filter (hasPaper ·.lineage)).length = 389 := by decide +kernel
-theorem with_all_paper : (cells.filter Cell.withPaper).length = 111 := by decide +kernel
-theorem with_all_paper_no_mouse : (cells.filter Cell.withPaperNoMouse).length = 92 :=
+theorem with_all_paper : (cells.filter Cell.withPaper).length = 112 := by decide +kernel
+theorem with_all_paper_no_mouse : (cells.filter Cell.withPaperNoMouse).length = 93 :=
   by decide +kernel
 
 end BioLean.Immune.CL

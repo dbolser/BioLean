@@ -27,6 +27,35 @@
    }
   },
   {
+   "id": "CL_0000094-marker",
+   "kind": "cell",
+   "agent": "granulocyte",
+   "effect": "marker",
+   "targets": [
+    "integrin alpha-M (CD11b)",
+    "cell adhesion molecule CEACAM8 (CD66b)",
+    "urokinase plasminogen activator surface receptor (CD87)"
+   ],
+   "need": 1,
+   "meaning": "A leukocyte with abundant granules in the cytoplasm. Also called: granular leucocyte; granular leukocyte; polymorphonuclear leukocyte.",
+   "seed_pmids": [],
+   "cell": "CL:0000094",
+   "objects": {
+    "integrin alpha-M (CD11b)": {
+     "rel": "RO:0002104",
+     "curie": "PR:000001012"
+    },
+    "cell adhesion molecule CEACAM8 (CD66b)": {
+     "rel": "RO:0002104",
+     "curie": "PR:000001332"
+    },
+    "urokinase plasminogen activator surface receptor (CD87)": {
+     "rel": "RO:0002104",
+     "curie": "PR:000001969"
+    }
+   }
+  },
+  {
    "id": "CL_0000236-isa",
    "kind": "cell",
    "agent": "B cell",
@@ -128,6 +157,25 @@
     "mature alpha-beta T cell": {
      "rel": "is_a",
      "curie": "CL:0000791"
+    }
+   }
+  },
+  {
+   "id": "CL_0000624-marker",
+   "kind": "cell",
+   "agent": "CD4-positive, alpha-beta T cell",
+   "effect": "marker",
+   "targets": [
+    "CD4 molecule"
+   ],
+   "need": 1,
+   "meaning": "A mature alpha-beta T cell that expresses an alpha-beta T cell receptor and the CD4 coreceptor. Also called: CD4-positive, alpha-beta T lymphocyte; CD4-positive, alpha-beta T-cell; CD4-positive, alpha-beta T-lymphocyte.",
+   "seed_pmids": [],
+   "cell": "CL:0000624",
+   "objects": {
+    "CD4 molecule": {
+     "rel": "RO:0002104",
+     "curie": "PR:000001004"
     }
    }
   },
@@ -242,6 +290,25 @@
    }
   },
   {
+   "id": "CL_0000808-marker",
+   "kind": "cell",
+   "agent": "DN4 thymocyte",
+   "effect": "marker",
+   "targets": [
+    "pre-T cell receptor complex"
+   ],
+   "need": 1,
+   "meaning": "A thymocyte that has the phenotype CD4-negative, CD8-negative, CD44-negative, CD25-negative, and pre-TCR-positive. Also called: DN4 alpha-beta immature T lymphocyte; DN4 alpha-beta immature T-lymphocyte; DN4 cell; DN4 immature T cell; DN4 immature T-cell; double negative 4; T.DN4.th.",
+   "seed_pmids": [],
+   "cell": "CL:0000808",
+   "objects": {
+    "pre-T cell receptor complex": {
+     "rel": "RO:0002104",
+     "curie": "GO:0043384"
+    }
+   }
+  },
+  {
    "id": "CL_0000814-isa",
    "kind": "cell",
    "agent": "mature NK T cell",
@@ -337,6 +404,25 @@
    }
   },
   {
+   "id": "CL_0000927-marker",
+   "kind": "cell",
+   "agent": "CD4-positive type I NK T cell secreting interleukin-4",
+   "effect": "marker",
+   "targets": [
+    "CD4 molecule"
+   ],
+   "need": 1,
+   "meaning": "A mature NK T cell that predominantly secretes type 2 cytokines such as interleukin-4 and interleukin-13 and enhances type 2 immune responses. Also called: CD4-positive type I NK T cell secreting IL-4; CD4-positive type I NK T lymphocyte secreting interleukin-4; CD4-positive type I NK T-cell secreting interleukin-4; CD4-positive type I NK T-lymphocyte secreting interleukin-4; CD4-positive type I NKT cell secreting interleukin-4.",
+   "seed_pmids": [],
+   "cell": "CL:0000927",
+   "objects": {
+    "CD4 molecule": {
+     "rel": "RO:0002104",
+     "curie": "PR:000001004"
+    }
+   }
+  },
+  {
    "id": "CL_0001201-isa",
    "kind": "cell",
    "agent": "B cell, CD19-positive",
@@ -361,6 +447,44 @@
    }
   },
   {
+   "id": "CL_0001201-marker",
+   "kind": "cell",
+   "agent": "B cell, CD19-positive",
+   "effect": "marker",
+   "targets": [
+    "CD19 molecule"
+   ],
+   "need": 1,
+   "meaning": "A B cell that is CD19-positive. Also called: B lymphocyte, CD19-positive; B-cell, CD19-positive; B-lymphocyte, CD19-positive; CD19+ B cell; CD19-positive B cell.",
+   "seed_pmids": [],
+   "cell": "CL:0001201",
+   "objects": {
+    "CD19 molecule": {
+     "rel": "RO:0002104",
+     "curie": "PR:000001002"
+    }
+   }
+  },
+  {
+   "id": "CL_0001201-function",
+   "kind": "cell",
+   "agent": "B cell, CD19-positive",
+   "effect": "function",
+   "targets": [
+    "B cell mediated immunity"
+   ],
+   "need": 1,
+   "meaning": "A B cell that is CD19-positive. Also called: B lymphocyte, CD19-positive; B-cell, CD19-positive; B-lymphocyte, CD19-positive; CD19+ B cell; CD19-positive B cell.",
+   "seed_pmids": [],
+   "cell": "CL:0001201",
+   "objects": {
+    "B cell mediated immunity": {
+     "rel": "RO:0002215",
+     "curie": "GO:0019724"
+    }
+   }
+  },
+  {
    "id": "CL_0002419-isa",
    "kind": "cell",
    "agent": "mature T cell",
@@ -376,6 +500,25 @@
     "T cell": {
      "rel": "is_a",
      "curie": "CL:0000084"
+    }
+   }
+  },
+  {
+   "id": "CL_0002419-marker",
+   "kind": "cell",
+   "agent": "mature T cell",
+   "effect": "marker",
+   "targets": [
+    "T cell receptor complex"
+   ],
+   "need": 1,
+   "meaning": "A T cell that expresses a T cell receptor complex and has completed T cell selection. Also called: CD3e-positive T cell; mature T-cell.",
+   "seed_pmids": [],
+   "cell": "CL:0002419",
+   "objects": {
+    "T cell receptor complex": {
+     "rel": "RO:0002104",
+     "curie": "GO:0042101"
     }
    }
   },
@@ -399,6 +542,49 @@
    }
   },
   {
+   "id": "CL_0002429-marker",
+   "kind": "cell",
+   "agent": "CD69-positive double-positive thymocyte",
+   "effect": "marker",
+   "targets": [
+    "CD69 molecule",
+    "low amounts of alpha-beta T cell receptor complex on the cell surface"
+   ],
+   "need": 1,
+   "meaning": "A double-positive thymocyte that is CD69-positive and has begun positive selection. Also called: T.DP69+.Th.",
+   "seed_pmids": [],
+   "cell": "CL:0002429",
+   "objects": {
+    "CD69 molecule": {
+     "rel": "RO:0002104",
+     "curie": "PR:000001343"
+    },
+    "low amounts of alpha-beta T cell receptor complex on the cell surface": {
+     "rel": "RO:0015016",
+     "curie": "GO:0042105"
+    }
+   }
+  },
+  {
+   "id": "CL_0002429-function",
+   "kind": "cell",
+   "agent": "CD69-positive double-positive thymocyte",
+   "effect": "function",
+   "targets": [
+    "positive T cell selection"
+   ],
+   "need": 1,
+   "meaning": "A double-positive thymocyte that is CD69-positive and has begun positive selection. Also called: T.DP69+.Th.",
+   "seed_pmids": [],
+   "cell": "CL:0002429",
+   "objects": {
+    "positive T cell selection": {
+     "rel": "RO:0000056",
+     "curie": "GO:0043368"
+    }
+   }
+  },
+  {
    "id": "CL_0002430-isa",
    "kind": "cell",
    "agent": "CD4-intermediate, CD8-positive double-positive thymocyte",
@@ -414,6 +600,54 @@
     "double-positive, alpha-beta thymocyte": {
      "rel": "is_a",
      "curie": "CL:0000809"
+    }
+   }
+  },
+  {
+   "id": "CL_0002430-marker",
+   "kind": "cell",
+   "agent": "CD4-intermediate, CD8-positive double-positive thymocyte",
+   "effect": "marker",
+   "targets": [
+    "CD69 molecule",
+    "high amounts of alpha-beta T cell receptor complex on the cell surface",
+    "low amounts of CD4 molecule on the cell surface"
+   ],
+   "need": 1,
+   "meaning": "A double-positive thymocyte that is undergoing positive selection, has high expression of the alpha-beta T cell receptor, is CD69-positive, and is in the process of down regulating the CD4 co-receptor. Also called: T.4int8+.Th; T_4int8+_Th.",
+   "seed_pmids": [],
+   "cell": "CL:0002430",
+   "objects": {
+    "CD69 molecule": {
+     "rel": "RO:0002104",
+     "curie": "PR:000001343"
+    },
+    "high amounts of alpha-beta T cell receptor complex on the cell surface": {
+     "rel": "RO:0015015",
+     "curie": "GO:0042105"
+    },
+    "low amounts of CD4 molecule on the cell surface": {
+     "rel": "RO:0015016",
+     "curie": "PR:000001004"
+    }
+   }
+  },
+  {
+   "id": "CL_0002430-function",
+   "kind": "cell",
+   "agent": "CD4-intermediate, CD8-positive double-positive thymocyte",
+   "effect": "function",
+   "targets": [
+    "positive T cell selection"
+   ],
+   "need": 1,
+   "meaning": "A double-positive thymocyte that is undergoing positive selection, has high expression of the alpha-beta T cell receptor, is CD69-positive, and is in the process of down regulating the CD4 co-receptor. Also called: T.4int8+.Th; T_4int8+_Th.",
+   "seed_pmids": [],
+   "cell": "CL:0002430",
+   "objects": {
+    "positive T cell selection": {
+     "rel": "RO:0000056",
+     "curie": "GO:0043368"
     }
    }
   },
@@ -437,6 +671,54 @@
    }
   },
   {
+   "id": "CL_0002431-marker",
+   "kind": "cell",
+   "agent": "CD4-positive, CD8-intermediate double-positive thymocyte",
+   "effect": "marker",
+   "targets": [
+    "CD69 molecule",
+    "high amounts of alpha-beta T cell receptor complex on the cell surface",
+    "low amounts of T cell receptor co-receptor CD8 on the cell surface"
+   ],
+   "need": 1,
+   "meaning": "A double-positive thymocyte that is undergoing positive selection, has high expression of the alpha-beta T cell receptor, is CD69-positive, and is in the process of down regulating the CD8 co-receptor. Also called: T.4+8int.Th; T_4+8int_Th.",
+   "seed_pmids": [],
+   "cell": "CL:0002431",
+   "objects": {
+    "CD69 molecule": {
+     "rel": "RO:0002104",
+     "curie": "PR:000001343"
+    },
+    "high amounts of alpha-beta T cell receptor complex on the cell surface": {
+     "rel": "RO:0015015",
+     "curie": "GO:0042105"
+    },
+    "low amounts of T cell receptor co-receptor CD8 on the cell surface": {
+     "rel": "RO:0015016",
+     "curie": "PR:000025402"
+    }
+   }
+  },
+  {
+   "id": "CL_0002431-function",
+   "kind": "cell",
+   "agent": "CD4-positive, CD8-intermediate double-positive thymocyte",
+   "effect": "function",
+   "targets": [
+    "positive T cell selection"
+   ],
+   "need": 1,
+   "meaning": "A double-positive thymocyte that is undergoing positive selection, has high expression of the alpha-beta T cell receptor, is CD69-positive, and is in the process of down regulating the CD8 co-receptor. Also called: T.4+8int.Th; T_4+8int_Th.",
+   "seed_pmids": [],
+   "cell": "CL:0002431",
+   "objects": {
+    "positive T cell selection": {
+     "rel": "RO:0000056",
+     "curie": "GO:0043368"
+    }
+   }
+  },
+  {
    "id": "CL_0002467-isa",
    "kind": "cell",
    "agent": "Gr1-high myeloid suppressor cell",
@@ -456,6 +738,49 @@
    }
   },
   {
+   "id": "CL_0002467-marker",
+   "kind": "cell",
+   "agent": "Gr1-high myeloid suppressor cell",
+   "effect": "marker",
+   "targets": [
+    "high amounts of lymphocyte antigen 6C2 on the cell surface"
+   ],
+   "need": 1,
+   "meaning": "A myeloid suppressor cell that is Gr1-high and CD11c-negative. Also called: MDS.Gr1hi.",
+   "seed_pmids": [],
+   "cell": "CL:0002467",
+   "objects": {
+    "high amounts of lymphocyte antigen 6C2 on the cell surface": {
+     "rel": "RO:0015015",
+     "curie": "PR:000002980"
+    }
+   }
+  },
+  {
+   "id": "CL_0002476-marker",
+   "kind": "cell",
+   "agent": "bone marrow macrophage",
+   "effect": "marker",
+   "targets": [
+    "adhesion G protein-coupled receptor E1",
+    "macrophage colony-stimulating factor 1 receptor (CD115)"
+   ],
+   "need": 1,
+   "meaning": "A tissue-resident macrophage located in the bone marrow. This cell type is B220-negative, CD3e-negative, Ly-6C-negative, CD115-positive, F4/80-positive.",
+   "seed_pmids": [],
+   "cell": "CL:0002476",
+   "objects": {
+    "adhesion G protein-coupled receptor E1": {
+     "rel": "RO:0002104",
+     "curie": "PR:000001813"
+    },
+    "macrophage colony-stimulating factor 1 receptor (CD115)": {
+     "rel": "RO:0002104",
+     "curie": "PR:000002062"
+    }
+   }
+  },
+  {
    "id": "CL_0002477-isa",
    "kind": "cell",
    "agent": "adipose macrophage",
@@ -471,6 +796,35 @@
     "tissue-resident macrophage": {
      "rel": "is_a",
      "curie": "CL:0000864"
+    }
+   }
+  },
+  {
+   "id": "CL_0002477-marker",
+   "kind": "cell",
+   "agent": "adipose macrophage",
+   "effect": "marker",
+   "targets": [
+    "receptor-type tyrosine-protein phosphatase C",
+    "integrin alpha-X (CD11c)",
+    "tyrosine-protein phosphatase non-receptor type substrate 1 (CD172a)"
+   ],
+   "need": 1,
+   "meaning": "A macrophage located in adipose tissue that is CD45-positive, CD11c-positive, and SIRPa-positive.",
+   "seed_pmids": [],
+   "cell": "CL:0002477",
+   "objects": {
+    "receptor-type tyrosine-protein phosphatase C": {
+     "rel": "RO:0002104",
+     "curie": "PR:000001006"
+    },
+    "integrin alpha-X (CD11c)": {
+     "rel": "RO:0002104",
+     "curie": "PR:000001013"
+    },
+    "tyrosine-protein phosphatase non-receptor type substrate 1 (CD172a)": {
+     "rel": "RO:0002104",
+     "curie": "PR:000001968"
     }
    }
   },
@@ -495,6 +849,40 @@
     "CD14-positive dermal dendritic cell": {
      "rel": "is_a",
      "curie": "CL:0002526"
+    }
+   }
+  },
+  {
+   "id": "CL_0002528-marker",
+   "kind": "cell",
+   "agent": "mature CD14-positive dermal dendritic cell",
+   "effect": "marker",
+   "targets": [
+    "CD83 molecule",
+    "high amounts of MHC class II protein complex on the cell surface",
+    "high amounts of CD86 molecule on the cell surface",
+    "high amounts of CD80 molecule on the cell surface"
+   ],
+   "need": 1,
+   "meaning": "A mature CD14-positive dermal dendritic cell is CD80-high, CD86-high, MHCII-high and is CD83-positive.",
+   "seed_pmids": [],
+   "cell": "CL:0002528",
+   "objects": {
+    "CD83 molecule": {
+     "rel": "RO:0002104",
+     "curie": "PR:000001310"
+    },
+    "high amounts of MHC class II protein complex on the cell surface": {
+     "rel": "RO:0015015",
+     "curie": "GO:0042613"
+    },
+    "high amounts of CD86 molecule on the cell surface": {
+     "rel": "RO:0015015",
+     "curie": "PR:000001412"
+    },
+    "high amounts of CD80 molecule on the cell surface": {
+     "rel": "RO:0015015",
+     "curie": "PR:000001438"
     }
    }
   }

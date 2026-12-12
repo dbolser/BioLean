@@ -330,17 +330,17 @@ def test_cell_quotes_confirmed_needs_both_models():
     assert cq.confirmed(links, haiku, opus, {('CL_1-isa', '5')}) == []
 
 
-def test_review_round_takes_the_is_a_statements_without_a_stated_quote():
-    """G2.16d: the reviews round reruns only is_a statements with no quote import_cl.py states (an 'other' species
-    quote is left out there), unseeded."""
+def test_review_round_takes_the_statements_without_a_stated_quote():
+    """G2.16d and G2.16e: the reviews round reruns every statement (is_a, marker, function) with no quote import_cl.py
+    states (an 'other' species quote is left out there), unseeded."""
     sys.path.insert(0, str(QUOTES.parent))
     import cell_quotes as cq
     links = [{'id': f'CL_{i}-{e}', 'cell': f'CL:{i}', 'effect': e, 'seed_pmids': ['1']}
              for i in (1, 2, 3) for e in ('is_a', 'marker')]
     quotes = [{'cell': 'CL:1', 'statement': 'is_a', 'species': 'mouse'}, {'cell': 'CL:2', 'statement': 'is_a', 'species': 'other'},
-              {'cell': 'CL:3', 'statement': 'marker', 'species': 'human'}]
+              {'cell': 'CL:3', 'statement': 'marker', 'species': 'human'}, {'cell': 'CL:1', 'statement': 'marker', 'species': 'not stated'}]
     got = cq.review_links(links, quotes)
-    assert [k['id'] for k in got] == ['CL_2-is_a', 'CL_3-is_a'] and all(k['seed_pmids'] == [] for k in got)
+    assert [k['id'] for k in got] == ['CL_2-is_a', 'CL_2-marker', 'CL_3-is_a'] and all(k['seed_pmids'] == [] for k in got)
     assert links[0]['seed_pmids'] == ['1']  # the first round's links are not changed
 
 

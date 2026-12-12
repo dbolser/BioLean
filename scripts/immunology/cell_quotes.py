@@ -29,7 +29,8 @@ Usage:
   uv run python scripts/immunology/cell_quotes.py pin            # write data/immunology/cell_quotes.tsv
 
 Second round, reviews (task G2.16d). Primary papers assume a cell's lineage ("neutrophils" and "granulocytes" side by
-side); reviews state it. `reviews` writes the is_a statements the first round left without a confirmed quote, with no
+side); reviews state it. `reviews` writes the statements the first round left without a confirmed quote (G2.16d is_a
+only; G2.16e added marker and function, whose is_a links then rerun from the cache), with no
 seeds (round one read them) and every query limited to reviews (`query_filter` PUB_TYPE:review); they run as above
 into data/evidence/immune_cells-reviews and immune_cells-reviews-opus (`sound --round reviews`, `--max-papers 48`),
 and `pin` reads both rounds:
@@ -173,11 +174,14 @@ def opus_dir(d):
     return d.with_name(d.name + '-opus')
 
 
+REVIEW_EFFECTS = ('is_a', 'marker', 'function')  # G2.16d reviewed is_a only; G2.16e added marker and function
+
+
 def review_links(links, quotes):
-    """The second round's statements: the is_a statements of `links` with no confirmed quote in `quotes` that
-    import_cl.py states (a quote about other species is left out), unseeded, every query limited to reviews."""
+    """The second round's statements: the statements of `links` with no confirmed quote in `quotes` that import_cl.py
+    states (a quote about other species is left out), unseeded, every query limited to reviews."""
     have = {(r['cell'], r['statement']) for r in quotes if r['species'] in ic.QUOTE_SPECIES}
-    return [k | {'seed_pmids': []} for k in links if k['effect'] == 'is_a' and (k['cell'], 'is_a') not in have]
+    return [k | {'seed_pmids': []} for k in links if k['effect'] in REVIEW_EFFECTS and (k['cell'], k['effect']) not in have]
 
 
 def rejected_pairs():
@@ -195,7 +199,9 @@ def cmd_reviews(check):
             sys.exit(f'stale: {REVIEW_LINKS}; rerun `reviews`')
     else:
         REVIEW_LINKS.write_text(text, encoding='utf-8')
-    print(f'{len(out)} is_a statements without a confirmed quote, {len({k["cell"] for k in out})} cells, reviews only')
+    by = collections.Counter(k['effect'] for k in out)
+    print(f'{len(out)} statements without a confirmed quote ({", ".join(f"{k} {v}" for k, v in sorted(by.items()))}), '
+          f'{len({k["cell"] for k in out})} cells, reviews only')
 
 
 def cmd_sound(rnd):
