@@ -1,0 +1,91 @@
+# Disease skeletons from DisMech (task G3.3)
+
+Run 2026-12-12 on DisMech commit `6785e66` (the commit pinned by G3.1). Not checked by a person.
+
+A skeleton is a DisMech disease file turned into Lean with nothing of ours added: one entity per
+step, one link per DisMech link, with no sign and no belief. It is the starting point for the
+signs (G3.4) and the evidence search (G3.5).
+
+## Result
+
+| | 20 diseases | 10 large | 10 small |
+|---|---:|---:|---:|
+| modules that compile | 20 of 20 | 10 of 10 | 10 of 10 |
+| steps | 290 | 167 | 123 |
+| steps with an ontology id | 106 (37 percent) | 58 | 48 |
+| steps with a local id | **184 (63 percent)** | 109 | 75 |
+| of those: DisMech gives no process, function or chemical term | 82 | 32 | 50 |
+| of those: DisMech gives several and singles none out | 102 | 77 | 25 |
+| links (all unsigned) | 536 | 274 | 262 |
+| links to a step / to a symptom / to something else | 318 / 216 / 2 | 191 / 83 / 0 | 127 / 133 / 2 |
+| links with no cited paper | 187 (35 percent) | 76 | 111 |
+| cited papers kept as candidates (PMIDs) | 433 | 263 | 170 |
+| symptoms; of those with no ontology id (local id) | 364; 5 | 149; 4 | 215; 1 |
+| genes (HGNC) | 147 | 134 | 13 |
+| `genetic` entries with no HGNC id, left out | 10 | 5 | 5 |
+
+Per disease: `data/diseases/skeletons.tsv`. Each module pins its own row with `#guard`, so the
+table cannot drift from the Lean.
+
+The 20: every large disease (all ten have a DisMech file; coronary artery disease and colorectal
+cancer use a subtype's file, as G3.1 recorded) and ten small ones, the first in `small.tsv` of each
+kind: four inborn errors of immunity, three A-level diseases, three single-gene diseases.
+
+## What the numbers mean
+
+- **The compile rate measures the converter, not the biology.** The output is structured data, so
+  100 percent is what it should be. Nothing was dropped to get there.
+- **The local-id count is the finding.** DisMech's terms annotate a step ("this step involves
+  these processes, in this cell"); they do not name it. A step gets an ontology id here only when
+  DisMech gives exactly one process, function or chemical term. Taking the first of several would
+  lower the local count from 184 to 82, but would call "Striatal Dopamine Deficiency" and
+  "dopamine secretion" the same thing.
+- **An ontology id is not yet a good id.** I read the 14 Parkinson's steps that got one: 7 name the
+  normal process the step is about (norepinephrine secretion for "Deficient Norepinephrine Release
+  on Standing"), 4 are the right process without the protein (inclusion body assembly for four
+  alpha-synuclein steps), 3 do not name the step (dopamine biosynthetic process for "Dopaminergic
+  Neuron Loss"). One reader, one disease. Choosing the normal term for each step is part of G3.4.
+- **Four steps share an id with another step** of the same disease (two in multiple sclerosis, two
+  in Netherton syndrome): the one term and its context do not tell them apart.
+
+## The rules
+
+1. **Step.** Exactly one term across `biological_processes`, `pathways`, `molecular_functions`
+   and `chemical_entities`: the step is that term, placed in its cell type and site when DisMech
+   gives exactly one of each (`Entity.inCtx`). Otherwise a local id, `BIOLEAN:<disease>.<step>`,
+   of kind phenotype (as program 12 did for basal ganglia circuit dysfunction). Every term
+   DisMech gives, with its modifier (`DECREASED`, `INCREASED`), stays on the step as an annotation.
+   The modifiers are a hint for the signs.
+2. **Link.** `UnsignedLink`: agent, target, DisMech's link type, candidates. `link.signed s` gives
+   the claim once a sign is chosen; `link.statement s text evidence` gives a statement from checked
+   evidence. Proved: with no evidence the opinion is vacuous, whatever DisMech cites.
+3. **Candidates.** DisMech's PMIDs with DisMech's own "support" or "refute" and its quote. There is
+   no function from a candidate to evidence. A citation marked anything other than `SUPPORT` or
+   `REFUTE` (DisMech also uses `NO_EVIDENCE` elsewhere in its files) stops the run rather than
+   becoming a supporting candidate; none occurs on a link in these 20. Four references that are not
+   PMIDs (two DOIs, two URLs) are kept as text.
+4. **Targets.** A link points at a step, else a symptom of that name, else any other named item
+   in the file (2 links, to `biochemical` entries), else it is marked unresolved (none in these 20).
+   Any ontology id DisMech gives a symptom or other target is kept: HP for all symptoms but one
+   (a MONDO id in cystic fibrosis), ChEBI for the two biochemical targets, which become chemical
+   amounts. A local id only where DisMech gives none.
+5. **Genes.** DisMech's `genetic` entries with an HGNC id become gene entities. The 10 without
+   one (haplotypes such as HLA-DQ2, loci such as 9p21, an MSI-high state) are counted and left out. No link uses them
+   yet: DisMech does not link genes to steps as links.
+
+## Run it
+
+    uv run python scripts/diseases/dismech_skeleton.py --compile   # regenerate, compile each module
+    LEAN_NUM_THREADS=2 lake build Diseases                          # 37 s for the 20, 2 threads
+
+The modules are in `BioLean/Lib/Diseases/`, in their own library `Diseases`, outside the default
+build: about 5 s per disease would be about 9 minutes at 110 diseases.
+
+## Limits
+
+- Parkinson's here has 38 steps and 69 links; program 12 counted 37 and 68 on an older commit.
+- Ten step names across the 93 cached DisMech files are also symptom names; a link to such a name
+  goes to the step.
+- Local ids are per disease. "Neuroinflammation" in two diseases is two ids until C6 builds the
+  local-term table.
+- Steps with a local id are typed as phenotypes. That is a placeholder, not a judgment.
