@@ -49,7 +49,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - G2.16b checked lineage quotes for the 33 cells: Opus, delegated thread, 2026-12-12 16:42 UTC.
 - G2.17d papers for the 11 definition-stated cell functions: Opus, delegated thread, 2026-12-12 18:35 UTC.
 - G3.8c RA genes and treatments: Opus, delegated thread, 2026-12-12 18:53 UTC.
-- G1.12f judge votes (3 draws, majority): Opus, delegated thread, 2026-12-12 18:53 UTC.
 
 ## Ready
 
