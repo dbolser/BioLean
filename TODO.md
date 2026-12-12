@@ -275,7 +275,7 @@ Any time:
   `claude -p`; it now answers "this login reached its time limit and cannot be renewed". Run `claude auth login`, or
   `claude setup-token` and set `CLAUDE_CODE_OAUTH_TOKEN` for unattended jobs. No task waits on it any more for the
   G1 judge, the selector and `def_functions.py`: they take `--pending` (C13, `biolean/model_calls.py`), and subagents
-  answer the calls. Nor for `link_evidence.py` (G2.9f, G2.9h, G2.13d, G2.17d, G3.7, G3.8b, G3.13b): C13b, PR PRNUM.
+  answer the calls. Nor for `link_evidence.py` (G2.9f, G2.9h, G2.13d, G2.17d, G3.7, G3.8b, G3.13b): C13b, PR 64.
 - **Do mouse papers count for the cells share (from G2.17)?** MGI's GO annotations give 8 more cells a function, each
   stated for the cell in mouse with mouse evidence (share 69 to 77); G2.17b adds 3 more on mouse evidence (83 with
   mouse, 72 without). The plan (2.3) proposed counting a human statement
@@ -371,7 +371,7 @@ Any time:
 
 ## Done (last 7 days)
 
-- 2026-12-12 pull request PRNUM (C13b, Opus 5.5): **`link_evidence.py` runs without the `claude` login.** `run` and
+- 2026-12-12 pull request 64 (C13b, Opus 5.5): **`link_evidence.py` runs without the `claude` login.** `run` and
   `check` take `--pending FILE`; `ModelCalls` takes the script's own cache keys and record field, so every reply cached
   before still answers (G3.13's S-tremor reran with 0 calls pending and identical marks). A link takes at most three
   rounds (queries, extraction, checks), seeded links too; a waiting link keeps its earlier `marks.tsv` rows and the
