@@ -422,7 +422,7 @@ Any time:
 
 ## Done (last 7 days)
 
-- 2026-12-12 pull request PRNUM (G2.17g, Opus 5.5): definition-text functions for the 12 cells HuBMAP gave their
+- 2026-12-12 pull request 76 (G2.17g, Opus 5.5): definition-text functions for the 12 cells HuBMAP gave their
   first marker. **Cells share stays 92 of 576 (16.0 percent).** None of the 12 CL definitions states a function
   (location, markers, stage; "finish the process of beta selection" is development). `def_functions.py` now takes
   HuBMAP markers (189 cells to read, was 177). Haiku via a subagent, 12 calls; no quote, so no Opus recheck.
