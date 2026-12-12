@@ -275,3 +275,84 @@ na_gradient	phenotype	BLN:na_gradient	concentration gradient of sodium ions
 diversity	phenotype	BLN:diversity	diversity of form
 structure_function	phenotype	BLN:structure_function	structure and function of cells and whole organisms
 tertiary_stability	phenotype	BLN:tertiary_stability	stability of the tertiary structure of a protein
+eukaryotic_cell	cellType	CL:0000255	eukaryotic cell
+prokaryotic_cell	cellType	CL:0000520	prokaryotic cell
+multicellular_organism	anatomy	UBERON:0000468	multicellular organism
+tissue	anatomy	UBERON:0000479	tissue
+organ	anatomy	UBERON:0000062	organ
+organ_system	anatomy	UBERON:0000467	anatomical system
+cell_differentiation	process	GO:0030154	cell differentiation
+organelle	component	GO:0043226	organelle
+membrane_bounded_organelle	component	GO:0043227	membrane-bounded organelle
+nucleus	component	GO:0005634	nucleus
+cell_wall	component	GO:0005618	cell wall
+peptidoglycan	chemical	CHEBI:8005	peptidoglycan
+circular	phenotype	PATO:0000411	circular
+plasmid	gene	SO:0000155	plasmid
+capsule	component	GO:0042603	capsule
+flagellum	component	GO:0009288	bacterial-type flagellum
+viruses	taxon	NCBITaxon:10239	Viruses
+alive	phenotype	PATO:0001421	alive
+capsid	component	GO:0019028	viral capsid
+cell_division	process	GO:0051301	cell division
+mitotic_cell_cycle	process	GO:0000278	mitotic cell cycle
+dna_replication	process	GO:0006260	DNA replication
+interphase	process	GO:0051325	interphase
+mitosis	process	GO:0140014	mitotic nuclear division
+cytokinesis	process	GO:0000910	cytokinesis
+mitotic_cc_regulation	process	GO:0007346	regulation of mitotic cell cycle
+neoplasm	disease	MONDO:0005070	neoplasm
+cancer	disease	MONDO:0004992	cancer
+antineoplastic	chemical	CHEBI:35610	antineoplastic agent
+virion_assembly	process	GO:0019068	virion assembly
+host_cell	component	GO:0043657	host cell
+viral_entry	process	GO:0046718	symbiont entry into host cell
+plasma_membrane	component	GO:0005886	plasma membrane
+organelle_membrane	component	GO:0031090	organelle membrane
+osmosis	process	BLN:osmosis	osmosis
+water_transport	process	GO:0006833	water transport
+ileum	anatomy	UBERON:0002116	ileum
+intestinal_epithelial_cell	cellType	CL:0002563	intestinal epithelial cell
+mammalia	taxon	NCBITaxon:40674	Mammalia
+surface_area	phenotype	PATO:0001323	surface area
+microvillus	component	GO:0005902	microvillus
+antigen	chemical	CHEBI:59132	antigen
+cell_surface	component	GO:0009986	cell surface
+immune_response	process	GO:0006955	immune response
+immune_system	anatomy	UBERON:0002405	immune system
+toxin	chemical	CHEBI:27026	toxin
+malignant_cell	cellType	CL:0001064	malignant cell
+phagocyte	cellType	CL:0000234	phagocyte
+phagocytosis	process	GO:0006909	phagocytosis
+lysozyme	protein	PR:000010013	lysozyme C
+phagolysosome_fusion	process	GO:0090385	phagosome-lysosome fusion
+helper_t	cellType	CL:0000912	helper T cell
+cytotoxic_t	cellType	CL:0000910	cytotoxic T cell
+b_cell	cellType	CL:0000236	B cell
+cell_activation	process	GO:0001775	cell activation
+bacteria	taxon	NCBITaxon:2	Bacteria
+drug	chemical	CHEBI:23888	drug
+diagnostic_agent	chemical	CHEBI:33295	diagnostic agent
+specialised_cell	cellType	BLN:specialised_cell	specialised cell
+virus_particle	component	BLN:virus_particle	virus particle
+attachment_protein	protein	BLN:attachment_protein	viral attachment protein
+micrograph_structure	component	BLN:micrograph_structure	structure seen in an electron micrograph
+preparation_artefact	component	BLN:preparation_artefact	artefact of specimen preparation
+specimen_preparation	process	BLN:specimen_preparation	preparation of a specimen for microscopy
+genetic_identity	phenotype	BLN:genetic_identity	genetic identity with the parent cell
+uncontrolled_division	process	BLN:uncontrolled_division	uncontrolled cell division
+binary_fission	process	BLN:binary_fission	binary fission
+simple_diffusion	process	BLN:simple_diffusion	simple diffusion across a membrane
+facilitated_diffusion	process	BLN:facilitated_diffusion	facilitated diffusion across a membrane
+active_transport	process	BLN:active_transport	active transport across a membrane
+wp_difference	phenotype	BLN:wp_difference	difference in water potential across a membrane
+transport_rate	phenotype	BLN:transport_rate	rate of transport across a membrane
+pathogen	taxon	BLN:pathogen	pathogen
+foreign_cell	cellType	BLN:foreign_cell	cell from another individual of the same species
+ag_ab_complex	component	BLN:ag_ab_complex	antigen-antibody complex
+agglutination	process	BLN:agglutination	agglutination of cells
+monoclonal_antibody	protein	BLN:monoclonal_antibody	monoclonal antibody
+antibody_drug_conjugate	chemical	BLN:antibody_drug_conjugate	antibody-drug conjugate
+target_cell	cellType	BLN:target_cell	cell bearing the antigen of a monoclonal antibody
+cell_type_specific	phenotype	BLN:cell_type_specific	specific to one cell type
+cell_identity	phenotype	BLN:cell_identity	identity of a cell to the immune system

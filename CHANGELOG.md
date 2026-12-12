@@ -2,6 +2,22 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-12 (G1.9a: AQA section 3.2 plain rows; Opus as writer)
+
+- **G1 is 20.3 percent: 61 of 301 AQA knowledge rows said whole** (12.6 before). 148 claims for the 21 plain rows
+  of section 3.2 (cells) state all 21 whole (Haiku judge; Opus as second judge 20, the same verdict on 36 of 37
+  rows). 20 rows are new; 3 more came from selector noise elsewhere. The 20 heading rows wait for required facts.
+- **Rule 5: Opus is good enough as the writer** for sections 3.3 to 3.8: 21 of 21 plain rows, 1.1 new local terms a
+  row (Fable on 3.1: 35 of 41, 3.4), 11 minutes to the judged result. 3.2's plain rows are easier than 3.1's (lists of
+  parts and steps), so this flatters the comparison. Context (`inCtx`, `refine`) stood in for most would-be local terms.
+- The one row Opus marks in part (3.2.1.3-5) is history of ideas; 3.2.2-11 still lacks its "because" (C12).
+  `docs/g1-judge.md`, "Section 3.2, plain rows".
+- Review fixes: three claims stated too broadly for a universal reading are scoped (division that includes
+  mitosis is now mitotic cell division, not all eukaryotic division; only the drug in an antibody-drug conjugate is
+  bonded to the antibody; each daughter cell has a chromosome made in replication). Osmosis was GO:0006833 "water
+  transport", which includes transpiration; it is now a local term, a kind of water transport. 149 claims; G1 stays
+  61 of 301, all four rows keep their verdicts.
+
 ## 2026-12-12 (C11: Attack2 out of the default build)
 
 - **A core change now costs 22 minutes, not 63, and one `lean` peaks at 12.1 GB, not 20.8.** The nine Attack2

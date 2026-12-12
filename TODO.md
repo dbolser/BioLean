@@ -40,7 +40,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 | id | goal | measure | now |
 |---|---|---|---|
-| G1 | Formalise 90 percent of A-level biology in Lean | share of AQA 7402 knowledge rows (`data/alevel/spec.tsv`) whose claims all compile and, read back in English, say the whole row. OCR A and 200 mark-scheme points are checks we do not tune to | 12.6 percent: 38 of 301 AQA knowledge rows said whole by their compiled claims read back in English; 105 in part, 30 not at all, 128 with no claim (`scripts/coverage/g1.py`, Haiku judge, `docs/g1-judge.md`; a rerun moves it by about 2 rows). 37 of the 38 are in section 3.1, written row by row (G1.4: 37 of 53 rows; 181 of its 276 terms are local and no claim has evidence yet). 121 rows are topic headings; 12 (section 3.1) are judged against 73 pinned required facts, 58 stated. Before G1.4: 0.3 percent |
+| G1 | Formalise 90 percent of A-level biology in Lean | share of AQA 7402 knowledge rows (`data/alevel/spec.tsv`) whose claims all compile and, read back in English, say the whole row. OCR A and 200 mark-scheme points are checks we do not tune to | 20.3 percent: 61 of 301 AQA knowledge rows said whole by their compiled claims read back in English; 90 in part, 28 not at all, 122 with no claim (`scripts/coverage/g1.py`, Haiku judge, `docs/g1-judge.md`; a selector rerun moves it by 2 or 3 rows). 59 of the 61 were written row by row: 38 of 53 rows of section 3.1 (G1.4) and all 21 plain rows of 3.2 (G1.9a); 205 of the 357 terms are local and no claim has evidence yet. 121 rows are topic headings; 12 (section 3.1) are judged against 73 pinned required facts, 57 stated. Before G1.4: 0.3 percent |
 | G2 | Capture 90 percent of human immunology, with evidence, in a formal model | the lowest of five shares, each stated in Lean with a paper: immune cells (CL, 576), processes (GO, 662), genes (GO annotation, 1,364), reactions (Reactome, 1,917), inborn errors (IUIS, 559); lists in `data/immunology/` | 13.4 percent, set by cells: cells 77 of 576 (13.4; 69 without mouse evidence), processes 258 of 662 (39.0), genes 1,364 of 1,364 (by construction), reactions 1,894 of 1,917 (98.8; 505 in full), inborn errors 344 of 559 (61.5). PRs 29 to 35, 39 and 43 |
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 0 of 100 small. Parkinson's lowest share 3.2 percent (symptoms, 4 of 124); steps 15.8, treatments 62.1, genes 73.3 percent |
 
@@ -113,7 +113,7 @@ Days 1 to 3:
 - **G1.4b Finish section 3.1** (code, small; from G1.4, PR 40). Three rows need only better claims: 3.1.2-1
   (glucose, galactose, fructose as monomers of carbohydrates), 3.1.4.2-2 (the site moulds round the substrate; the
   enzyme is free to act again), 3.1.5.1-5 (RNA is short). Edit `data/alevel/written/aqa-3.1.tsv`, run
-  `scripts/alevel/emit_written.py`, build `ALevel`, rerun selector and judge. The other 12 rows wait on C12; 3.1.3-5 fell to "in part" on a rerun (say "a phosphate group replaces one fatty acid" outright).
+  `scripts/alevel/emit_written.py`, build `ALevel`, rerun selector and judge. The other 12 rows wait on C12; judge noise moves 3.1.3-5 and 3.1.3-9 between whole and in part (G1.9a run: 3.1.3-5 whole, 3.1.3-9 in part).
 - **G1.17 A source for each written claim** (bulk; ready: Kimball claims are in `data/textbook/kimball/claims/`, PR 37). The 391 statements of
   `BioLean/Lib/ALevel/AQA31.lean` carry no evidence. Match each to a Kimball sentence (or a ChEBI or GO axiom) and
   emit it as evidence; report how many find one.
@@ -190,11 +190,13 @@ Days 10 to 14:
   the Lean core now; compile them as G1.11 does for OpenStax (check each `now` claim has a signed effect; review found a few that do not), then count AQA rows newly said whole.
 - **G1.11 Compile the A-level rows OpenStax already states** (code; after G1.2). Rows with
   `all_textbook_status=covered` but Lean `status` not `covered` in `data/alevel/mapping.tsv`.
-- **G1.9 AQA sections 3.2 to 3.8** (bulk; G1.4 merged; ready for the 139 plain rows, heading rows wait on G1.13b to h).
-  One task each, a to g, by the G1.4 route (`data/alevel/written/<board>-<section>.tsv`, `emit_written.py`).
-  Measured on 3.1: 25 minutes of one Fable session and $0.40 of selector and judge calls for 53 rows, 7.4 claims
-  and 3.4 new local terms a row; 35 of 41 plain rows and 2 of 12 heading rows came out whole. Reuse
-  `written/entities.tsv` before adding a local term. Rule 5: try Opus or Sonnet as the writer on one section first.
+- **G1.9b to g AQA sections 3.3 to 3.8, plain rows** (bulk; ready, 118 plain rows; heading rows wait on G1.13c to h).
+  One task each (b 3.3, c 3.4, d 3.5, e 3.6, f 3.7, g 3.8) by the G1.4 route (`data/alevel/written/aqa-<section>.tsv`,
+  `emit_written.py`, add the module to `ALevel`'s roots in `lakefile.toml`). **Writer: Opus** (rule 5 sample, G1.9a:
+  21 of 21 plain rows of 3.2 whole, 1.1 new local terms a row, 11 minutes; Fable on 3.1: 35 of 41). Use context
+  (`inCtx`, `refine`) before a local term, and run Opus as second judge on the section (`judge.py run --model opus
+  --board AQA --section 3.x --out data/alevel/judge/written-3.x-opus.tsv`) to catch rows Haiku passes too easily.
+  Expect harder rows in 3.3 to 3.8 (reasons, quantities) than 3.2's lists. `docs/g1-judge.md`, "Section 3.2, plain rows".
 - **G2.10 Open immunology chapters as a check** (bulk; after G2.3, G2.8).
 - **G3.9 Ten inborn errors of immunity end to end** (bulk; after G3.6; G2.9 merged). Cost per disease.
 - **G3.10 Second large disease: rheumatoid arthritis baseline** (code, bulk; G3.3 and G3.2 merged, ready).
@@ -314,6 +316,13 @@ Any time:
 
 ## Done (last 7 days)
 
+- 2026-12-12 pull request 44 (G1.9a, Opus 5.5): AQA section 3.2 plain rows written row by row. **G1 12.6 to 20.3
+  percent (61 of 301); all 21 plain rows of 3.2 said whole** (Haiku; Opus as second judge 20, same verdict on 36 of
+  37). 148 claims, all compiled first time; 3 rows of the gain are selector noise elsewhere. **Rule 5 sample: Opus is
+  good enough as the writer** (21 of 21, 1.1 new local terms a row, 11 minutes to the judged result; Fable on 3.1: 35
+  of 41, 3.4, 25 minutes), though 3.2's plain rows are easier than 3.1's. About $2 of model calls. Review fixes (bare claims are universal): the
+  mitosis, drug-antibody and daughter-chromosome claims scoped, osmosis made a local term under GO water transport;
+  149 claims, G1 unchanged.
 - 2026-12-12 pull request 46 (C11, Opus 5.5): the nine Attack2 studies left `defaultTargets` for a target `Attack2`
   built on request. **A core change: 63 to 22 minutes, peak `lean` 20.8 to 12.1 GB** (one definition added to
   `Evidence.lean`, reverted; 109 modules). Round-1 Attack studies are now the slow part (C11b). Shared cache
