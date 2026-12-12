@@ -50,6 +50,12 @@ cell performs, and check it against each cited paper's abstract, with a quote fo
 accepted row of data/immunology/cell_def_functions.tsv gives `cell capable_of process`, with the one paper whose abstract
 supports it (ECO:0000304) and the quote in its note. `build(deftext=False)` leaves them out, as def_functions.py needs.
 
+Functions from a paper search (task G2.17d): for the cells whose definition states a function that no cited abstract
+showed, function_papers.py searched Europe PMC (the G3.5 searcher, Haiku checking and Opus rechecking each quote, the
+species pinned by hand). Each accepted row of data/immunology/cell_function_papers.tsv gives the same `cell capable_of
+process`, with that paper (ECO:0000304) and the quote in its note; a mouse-cell quote states it in a mouse context.
+`build(deftext=False)` leaves these out too.
+
 Markers from HuBMAP's ASCT+B tables (task G2.16c): import_asctb.py reads the immune organs' tables and pins, per
 G2 cell and marker gene (HGNC), the papers the table's row cites (data/immunology/asctb_markers.tsv). Each marker with
 a paper gives `cell expresses gene` (RO:0002292, whose object is the gene), one evidence item per paper and table,
@@ -90,6 +96,7 @@ OUT_TSV = ROOT / 'data' / 'immunology' / 'cells_stated.tsv'
 YEARS = ROOT / 'data' / 'immunology' / 'cells_pmid_years.tsv'
 DEF_REFS = ROOT / 'data' / 'immunology' / 'cells_def_refs.tsv'
 DEF_FNS = ROOT / 'data' / 'immunology' / 'cell_def_functions.tsv'
+SEARCH_FNS = ROOT / 'data' / 'immunology' / 'cell_function_papers.tsv'
 ASCTB = ROOT / 'data' / 'immunology' / 'asctb_markers.tsv'
 ASCTB_REFS = ROOT / 'data' / 'immunology' / 'asctb_refs.tsv'
 EPMC = 'https://www.ebi.ac.uk/europepmc/webservices/rest/search'
@@ -328,16 +335,16 @@ def lean_name(curie): return re.sub(r'\W', '_', curie)
 def lean_str(s): return '"' + s.replace('\\', '\\\\').replace('"', '\\"') + '"'
 
 
-def def_functions(cells):
-    """{cell: [(GO process, PMID, phrase, quote, taxon)]} from the accepted rows of DEF_FNS (task G2.17b); taxon is the
-    species the abstract reports the evidence in, human or mouse."""
-    if not DEF_FNS.exists(): return {}
+def def_functions(cells, path=DEF_FNS):
+    """{cell: [(GO process, PMID, phrase, quote, taxon)]} from the accepted rows of DEF_FNS (task G2.17b), or of
+    SEARCH_FNS (G2.17d, same columns); taxon is the species the paper reports the evidence in, human or mouse."""
+    if not path.exists(): return {}
     out = collections.defaultdict(list)
-    with open(DEF_FNS, newline='', encoding='utf-8') as f:
+    with open(path, newline='', encoding='utf-8') as f:
         for r in csv.DictReader((l for l in f if not l.startswith('#')), delimiter='\t'):
             if r['verdict'] != 'accepted': continue
-            if r['id'] not in cells: sys.exit(f'{DEF_FNS.name}: {r["id"]} is not a G2 cell')
-            if r['taxon'] not in ('human', 'mouse'): sys.exit(f'{DEF_FNS.name}: {r["id"]} has taxon {r["taxon"]!r}')
+            if r['id'] not in cells: sys.exit(f'{path.name}: {r["id"]} is not a G2 cell')
+            if r['taxon'] not in ('human', 'mouse'): sys.exit(f'{path.name}: {r["id"]} has taxon {r["taxon"]!r}')
             out[r['id']].append((r['go_id'], int(r['pmid']), r['phrase'], r['quote'], r['taxon']))
     return dict(out)
 
@@ -396,9 +403,10 @@ def build(path, check=False, deftext=True):
             entities[g] = GO_KIND[go_terms[g]['namespace']]
             if g not in terms: terms[g] = {'name': go_terms[g]['name'], 'lines': []}  # label from GO, for CellEntities
     deffn = def_functions(set(cells)) if deftext else {}
-    for d in deffn.values():
+    srchfn = def_functions(set(cells), SEARCH_FNS) if deftext else {}
+    for d in (*deffn.values(), *srchfn.values()):
         for g, *_ in d:
-            if go_terms.get(g, {}).get('namespace') != 'biological_process': sys.exit(f'{DEF_FNS.name}: {g} is not a live GO process')
+            if go_terms.get(g, {}).get('namespace') != 'biological_process': sys.exit(f'{g} is not a live GO process')
             entities[g] = 'process'
             if g not in terms: terms[g] = {'name': go_terms[g]['name'], 'lines': []}
     hub = asctb_markers(set(cells))
@@ -413,7 +421,7 @@ def build(path, check=False, deftext=True):
             entities[g] = k
             if g not in terms: terms[g] = {'name': camlab.get(g, g), 'lines': []}
     return (terms, cells, facts, entities, left_out, papers, gofn, go_left, camfn, by_ref, pmid_of, mousefn, mouse_left,
-            deffn, ldfn, ld_left, hub)
+            deffn, srchfn, ldfn, ld_left, hub)
 
 
 HEADER = '''/-! # Cell Ontology immune cells: {what}
@@ -436,7 +444,7 @@ def emit_entities(terms, entities, sha):
     return out.getvalue()
 
 
-def emit_go(terms, cells, entities, gofn, years, camfn, mousefn, deffn, ldfn):
+def emit_go(terms, cells, entities, gofn, years, camfn, mousefn, deffn, srchfn, ldfn):
     """The GO-derived functions (G2.14), one list per cell that has any."""
     codes = sorted({code for d in gofn.values() for ev in d.values() for _, code, _, _ in ev})
     n_st = sum(len(d) for d in gofn.values())
@@ -484,6 +492,7 @@ def goCapableOfF (a : Entity .cellType) (b : Entity .function) := goStmt (.rel R
     write_gocam(out, terms, cells, camfn, years)
     write_mouse(out, terms, cells, entities, mousefn, years)
     write_deftext(out, terms, cells, deffn, years)
+    write_search(out, terms, cells, srchfn, years)
     write_logdef(out, terms, cells, ldfn, years)
     out.write('end BioLean.Immune.CL\n')
     return out.getvalue()
@@ -610,6 +619,41 @@ def defMouseCapableOfP (a : Entity .cellType) (b : Entity .process) := defStmt (
                         ').all Statement.taxonConsistent\n\n')
 
 
+def write_search(out, terms, cells, srchfn, years):
+    """The functions the definition states, with a paper from a Europe PMC search (G2.17d), one list per cell."""
+    if not srchfn: return
+    out.write(f'''/-! ## Functions the definition states, with a paper found by search (task G2.17d)
+
+For the cells whose CL definition states a function that no abstract it cites showed (G2.17b), the G3.5 search
+(`scripts/evidence/link_evidence.py`) looked in Europe PMC for a paper saying this cell type does that process; Haiku
+marked each quote, Opus rechecked those Haiku marked sound, and the species of the cells was read from the quote and
+abstract (`scripts/immunology/function_papers.py`, `data/immunology/cell_function_papers.tsv`). Each accepted quote
+gives `cell capable_of process` with its paper ({DEF_ECO}); mouse-cell evidence is stated in a mouse context, as above.
+{sum(len(d) for d in srchfn.values())} statements on {len(srchfn)} cells. -/
+
+/-- A paper a search found saying the cell does what its CL definition says. -/
+def fnPaper (pmid year : Nat) (phrase quote : String) (taxon : Option (Entity .taxon) := none) : Evidence :=
+  {{ pmid, year, kind := .{lookup(DEF_ECO).kind}, eco := some "{DEF_ECO}", taxon,
+    note := s!"CL definition says \\"{{phrase}}\\"; the paper says \\"{{quote}}\\" (found by search, Haiku and Opus checked, G2.17d)" }}
+
+def fnStmt (c : Claim) (ev : List Evidence) : Statement :=
+  {{ id := s!"CLfn-CL:{{c}}", text := toString c, claim := c, evidence := ev }}
+
+def fnCapableOfP (a : Entity .cellType) (b : Entity .process) := fnStmt (.rel Rel.capableOf a b)
+def fnMouseCapableOfP (a : Entity .cellType) (b : Entity .process) := fnStmt (.rel Rel.capableOf (inMouse a) b)
+
+''')
+    for cid in cells:
+        if cid not in srchfn: continue
+        c = lean_name(cid)
+        items = [f'{"fnMouseCapableOfP" if t == "mouse" else "fnCapableOfP"} {c} {lean_name(g)}\n    [fnPaper {p} {years[p]} '
+                 f'{lean_str(ph)} {lean_str(q)}{" (some Taxa.mouse)" if t == "mouse" else ""}]'
+                 for g, p, ph, q, t in sorted(srchfn[cid])]
+        out.write(f'/-- {terms[cid]["name"]} -/\ndef fnpaper_{c} : List Statement := [\n  ' + ',\n  '.join(items) + ']\n\n')
+    out.write('#guard (' + ' ++ '.join(f'fnpaper_{lean_name(c)}' for c in cells if c in srchfn) +
+              ').all Statement.taxonConsistent\n\n')
+
+
 def write_logdef(out, terms, cells, ldfn, years):
     """The functions through GO's logical definitions (G2.17c), one list per cell that has any."""
     codes = sorted({code for d in ldfn.values() for ev in d.values() for _, code, _, _ in ev})
@@ -699,7 +743,7 @@ def cam_item(eco, ref, model, years):
     return (1, 0, f'cam{n} 0 0 {lean_str(ref)} {lean_str(model)}')
 
 
-def emit_cells(terms, cells, facts, sha, counts, papers, years, gofn, camfn, mousefn, deffn, ldfn, hub):
+def emit_cells(terms, cells, facts, sha, counts, papers, years, gofn, camfn, mousefn, deffn, srchfn, ldfn, hub):
     n, ev, dev = len(cells), lookup(ECO), lookup(DEF_ECO)
     out = io.StringIO()
     out.write('import BioLean.Lib.Immune.CellGOFunctions\nimport BioLean.Lib.Immune.CellMarkers\n\n')
@@ -719,7 +763,8 @@ The paper is cited for the definition as a whole; that it supports each statemen
 Functions from GO annotations (task G2.14, `CellGOFunctions.lean`): `Cell.go` adds them after `Cell.cite`, so they
 carry their own papers and not the definition's. {counts["go"]} cells have one from the human GAF; {counts["mouse"]} from
 MGI's mouse GAF (task G2.17), stated for the cell in a mouse context with mouse evidence; {counts["deftext"]} from their own
-definition's text, checked against a cited abstract (task G2.17b); {counts["logdef"]} through GO's logical definitions,
+definition's text, checked against a cited abstract (task G2.17b); {counts["search"]} from the same text, with a paper
+found by a search (task G2.17d); {counts["logdef"]} through GO's logical definitions,
 from human GAF lines to a process GO defines on the cell (task G2.17c).
 
 Markers from HuBMAP's ASCT+B tables (task G2.16c, `CellMarkers.lean`): `Cell.mark` adds them after `Cell.cite`, so they
@@ -819,7 +864,7 @@ def Cell.withPaperNoMouse (c : Cell) : Bool :=
         c = lean_name(cid)
         cite = f'Cell.cite [{", ".join(f"({p}, {years[p]})" for p in papers[cid])}] ' if papers[cid] else ''
         fns = [f'go_{c}'] * (cid in gofn) + [f'gocam_{c}'] * (cid in camfn) + [f'mgi_{c}'] * (cid in mousefn) + \
-            [f'deftext_{c}'] * (cid in deffn) + [f'logdef_{c}'] * (cid in ldfn)
+            [f'deftext_{c}'] * (cid in deffn) + [f'fnpaper_{c}'] * (cid in srchfn) + [f'logdef_{c}'] * (cid in ldfn)
         if fns: cite = f'Cell.go {fns[0] if len(fns) == 1 else "(" + " ++ ".join(fns) + ")"} <| ' + cite
         if cid in hub: cite = f'Cell.mark hubmap_{c} <| ' + cite
         out.write(f'/-- {terms[cid]["name"]} -/\ndef cell_{c} : Cell := {cite}⟨{c},\n')
@@ -856,24 +901,26 @@ def main():
     path = fetch()
     sha = bl.sha256(path)
     (terms, cells, facts, entities, left_out, papers, gofn, go_left, camfn, by_ref, pmid_of, mousefn, mouse_left, deffn,
-     ldfn, ld_left, hub) = build(path, check)
+     srchfn, ldfn, ld_left, hub) = build(path, check)
     has = {g: {c for c in cells if facts[c][g]} for g in GROUPS}
     cl_mark = set(has['markers'])
     has['markers'] |= hub.keys()
     cl_fn = set(has['functions'])
     before = {c for c in cells if papers[c] and facts[c]['markers'] and not facts[c]['functions'] and c not in gofn}
-    has['functions'] |= gofn.keys() | camfn.keys() | mousefn.keys() | deffn.keys() | ldfn.keys()
+    has['functions'] |= gofn.keys() | camfn.keys() | mousefn.keys() | deffn.keys() | srchfn.keys() | ldfn.keys()
     counts = {g: len(has[g]) for g in GROUPS}
     counts['go'], counts['mouse'], counts['deftext'], counts['logdef'] = len(gofn), len(mousefn), len(deffn), len(ldfn)
+    counts['search'] = len(srchfn)
     counts['hubmap'], counts['hubmap_new'] = len(hub), len(hub.keys() - cl_mark)
-    def_human = {c for c, d in deffn.items() if any(t == 'human' for *_, t in d)}
+    def_human = {c for c, d in (*deffn.items(), *srchfn.items()) if any(t == 'human' for *_, t in d)}
     cam_paper = {c for c, d in camfn.items() if any(import_gocam.pmid(r) in import_gocam.KNOWN for ev in d.values()
                                                     for _, r, _ in ev)}
 
     def share(ld):
         """(cells with all three, cells of the share, cells of the share without mouse), with or without G2.17c."""
         extra = ldfn.keys() if ld else set()
-        all3 = has['lineage'] & has['markers'] & (cl_fn | gofn.keys() | camfn.keys() | mousefn.keys() | deffn.keys() | extra)
+        all3 = has['lineage'] & has['markers'] & (cl_fn | gofn.keys() | camfn.keys() | mousefn.keys() | deffn.keys()
+                                                  | srchfn.keys() | extra)
         no_mouse = has['lineage'] & has['markers'] & (cl_fn | gofn.keys() | camfn.keys() | def_human | extra)
         # a cell's CL and GO-CAM functions carry a paper only through its definition (GO-CAM items may cite only a GO_REF)
         paper_fn = {c for c in cl_fn | camfn.keys() if papers[c]} | gofn.keys() | def_human | cam_paper | extra
@@ -890,7 +937,7 @@ def main():
     go_pm = {p for d in gofn.values() for ev in d.values() for p, *_ in ev}
     m_pm = {p for d in mousefn.values() for ev in d.values() for p, *_ in ev}
     cam_pm = {p for d in camfn.values() for ev in d.values() for _, r, _ in ev if (p := import_gocam.pmid(r)) in import_gocam.KNOWN}
-    dt_pm = {p for d in deffn.values() for _, p, *_ in d}
+    dt_pm = {p for d in (*deffn.values(), *srchfn.values()) for _, p, *_ in d}
     ld_pm = {p for d in ldfn.values() for ev in d.values() for p, *_ in ev}
     hub_pm = {p for d in hub.values() for _, ev in d.values() for p, *_ in ev}
     pmids = sorted(def_pm | go_pm | cam_pm | m_pm | dt_pm | ld_pm | hub_pm)
@@ -899,15 +946,15 @@ def main():
     rows = io.StringIO()
     w = csv.writer(rows, delimiter='\t', lineterminator='\n')
     w.writerow(['id', 'label', 'lineage', 'markers', 'functions', 'go_functions', 'gocam_functions', 'mouse_go_functions',
-                'def_text_functions', 'logdef_functions', 'hubmap_markers', 'def_pmids'])
+                'def_text_functions', 'search_functions', 'logdef_functions', 'hubmap_markers', 'def_pmids'])
     for c in cells:
         w.writerow([c, terms[c]['name']] + [len(facts[c][g]) for g in GROUPS] + [len(gofn.get(c, {})), len(camfn.get(c, {})),
-                   len(mousefn.get(c, {})), len(deffn.get(c, [])), len(ldfn.get(c, {})), len(hub.get(c, {})),
+                   len(mousefn.get(c, {})), len(deffn.get(c, [])), len(srchfn.get(c, [])), len(ldfn.get(c, {})), len(hub.get(c, {})),
                    '|'.join(map(str, papers[c]))])
     files = {OUT_TSV: rows.getvalue(), OUT_LEAN / 'CellEntities.lean': emit_entities(terms, entities, sha),
-             OUT_LEAN / 'CellGOFunctions.lean': emit_go(terms, cells, entities, gofn, years, camfn, mousefn, deffn, ldfn),
+             OUT_LEAN / 'CellGOFunctions.lean': emit_go(terms, cells, entities, gofn, years, camfn, mousefn, deffn, srchfn, ldfn),
              OUT_LEAN / 'CellMarkers.lean': emit_markers(terms, cells, hub, years),
-             OUT_LEAN / 'Cells.lean': emit_cells(terms, cells, facts, sha, counts, papers, years, gofn, camfn, mousefn, deffn, ldfn, hub),
+             OUT_LEAN / 'Cells.lean': emit_cells(terms, cells, facts, sha, counts, papers, years, gofn, camfn, mousefn, deffn, srchfn, ldfn, hub),
              YEARS: 'pmid\tyear\n' + ''.join(f'{p}\t{years[p]}\n' for p in pmids)}
     if check:
         stale = [str(p.relative_to(ROOT)) for p, s in files.items() if not p.exists() or p.read_text() != s]
@@ -948,6 +995,11 @@ def main():
     print(f'Functions from the definition text, checked against a cited abstract (G2.17b): '
           f'{sum(len(d) for d in deffn.values())} statements on {len(deffn)} cells ({len(deffn.keys() - def_human)} on mouse '
           f'evidence only); of the {len(before)}, {len(gain)} gain one (' + ', '.join(terms[c]['name'] for c in gain) + ')')
+    gain = sorted(before & srchfn.keys())
+    print(f'Functions the definition states, with a paper found by search (G2.17d): '
+          f'{sum(len(d) for d in srchfn.values())} statements on {len(srchfn)} cells ('
+          f'{sum(not any(t == "human" for *_, t in d) for d in srchfn.values())} on mouse evidence only); of the '
+          f'{len(before)}, {len(gain)} gain one (' + ', '.join(terms[c]['name'] for c in gain) + ')')
     ld_codes = collections.Counter(code for d in ldfn.values() for ev in d.values() for _, code, *_ in ev)
     ld_rel = collections.Counter(h for d in ldfn.values() for _, h, _ in d)
     print(f'Functions through GO\'s logical definitions (G2.17c, go-plus): {sum(len(d) for d in ldfn.values())} statements '

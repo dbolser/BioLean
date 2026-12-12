@@ -5711,6 +5711,83 @@ def deftext_CL_4052053 : List Statement := [
 
 #guard (deftext_CL_0000974 ++ deftext_CL_0002679 ++ deftext_CL_0011018 ++ deftext_CL_4047053 ++ deftext_CL_4052021 ++ deftext_CL_4052053).all Statement.taxonConsistent
 
+/-! ## Functions the definition states, with a paper found by search (task G2.17d)
+
+For the cells whose CL definition states a function that no abstract it cites showed (G2.17b), the G3.5 search
+(`scripts/evidence/link_evidence.py`) looked in Europe PMC for a paper saying this cell type does that process; Haiku
+marked each quote, Opus rechecked those Haiku marked sound, and the species of the cells was read from the quote and
+abstract (`scripts/immunology/function_papers.py`, `data/immunology/cell_function_papers.tsv`). Each accepted quote
+gives `cell capable_of process` with its paper (ECO:0000304); mouse-cell evidence is stated in a mouse context, as above.
+17 statements on 7 cells. -/
+
+/-- A paper a search found saying the cell does what its CL definition says. -/
+def fnPaper (pmid year : Nat) (phrase quote : String) (taxon : Option (Entity .taxon) := none) : Evidence :=
+  { pmid, year, kind := .review, eco := some "ECO:0000304", taxon,
+    note := s!"CL definition says \"{phrase}\"; the paper says \"{quote}\" (found by search, Haiku and Opus checked, G2.17d)" }
+
+def fnStmt (c : Claim) (ev : List Evidence) : Statement :=
+  { id := s!"CLfn-CL:{c}", text := toString c, claim := c, evidence := ev }
+
+def fnCapableOfP (a : Entity .cellType) (b : Entity .process) := fnStmt (.rel Rel.capableOf a b)
+def fnMouseCapableOfP (a : Entity .cellType) (b : Entity .process) := fnStmt (.rel Rel.capableOf (inMouse a) b)
+
+/-- transitional stage B cell -/
+def fnpaper_CL_0000818 : List Statement := [
+  fnMouseCapableOfP CL_0000818 GO_0050900
+    [fnPaper 25662995 2015 "migrates from the bone marrow into the peripheral circulation" "A substantial influx of CXCR5(+) transitional B cells into the spleen occurred 18 h before birth." (some Taxa.mouse)],
+  fnCapableOfP CL_0000818 GO_0050900
+    [fnPaper 27281060 2016 "migrates from the bone marrow into the peripheral circulation" "In addition, CXCR5 expression was downregulated on immature transitional B cells from infected patients, and these cells migrated poorly in response to CXCR5 ligand."],
+  fnMouseCapableOfP CL_0000818 GO_0050900
+    [fnPaper 30294329 2018 "migrates from the bone marrow into the peripheral circulation" "24 h post-transfer, splenic CFSE+ B cells localized near arteriolar structures (Supplementary Figure 5B), but the recipient ST6Gal-1 status did not alter the ability of transitional B cells to migrate (Figure 5A, Figure S5C)." (some Taxa.mouse)]]
+
+/-- mature conventional dendritic cell -/
+def fnpaper_CL_0000841 : List Statement := [
+  fnCapableOfP CL_0000841 GO_0019882
+    [fnPaper 41410751 2025 "high capacity for antigen presentation" "Mature CD208+ DCs in NAM were predominantly located within mucosa-associated LF, where DCs complete functional maturation and participate in antigen presentation [25]."]]
+
+/-- splenic marginal zone macrophage -/
+def fnpaper_CL_0000872 : List Statement := [
+  fnMouseCapableOfP CL_0000872 GO_0006909
+    [fnPaper 3888828 1985 "recognition and clearance of particulate material" "The marginal zone macrophage appears to be a large cell with close contacts between its cell processes and surrounding marginal zone B cells, and with a well-developed phagocytic capacity." (some Taxa.mouse)],
+  fnMouseCapableOfP CL_0000872 GO_0006909
+    [fnPaper 40746561 2025 "recognition and clearance of particulate material" "MMMΦ and MZMΦ are known for their phagocytic activity of circulating pathogens (20)." (some Taxa.mouse)]]
+
+/-- natural T-regulatory cell -/
+def fnpaper_CL_0000903 : List Statement := [
+  fnMouseCapableOfP CL_0000903 GO_0002682
+    [fnPaper 32373126 2020 "with regulatory function" "Taken together, the present results show that using an established in vitro memory B-cell assay system, FVIII A2-BAR natural Tregs effectively suppressed the activity of FVIII-specific memory B cells." (some Taxa.mouse)],
+  fnMouseCapableOfP CL_0000903 GO_0002682
+    [fnPaper 42093994 2026 "with regulatory function" "Regarding sEV function, nTregs, iTregs and RATregs produce sEV that suppress CD4+ T and CD8+ T cell proliferation." (some Taxa.mouse)]]
+
+/-- CD8-positive, CD25-positive, alpha-beta regulatory T cell -/
+def fnpaper_CL_0000919 : List Statement := [
+  fnCapableOfP CL_0000919 GO_0002683
+    [fnPaper 43105717 2026 "having suppressor function" "Rapamycin-driven, CISC-mediated signaling preferentially enriched FOXP3-reprogrammed CD8 + T cells yielding CD8 + EngTreg expressing canonical Treg markers, with minimal proinflammatory cytokine production and potent in vitro and in vivo suppressive activity."]]
+
+/-- plasmablast -/
+def fnpaper_CL_0000980 : List Statement := [
+  fnMouseCapableOfP CL_0000980 GO_0002377
+    [fnPaper 15173206 2004 "secreting immunoglobulin" "Here, we showed that murine SLE autoantibodies are secreted by short-lived plasmablasts and long-lived plasma cells." (some Taxa.mouse)],
+  fnCapableOfP CL_0000980 GO_0002377
+    [fnPaper 38807606 2024 "secreting immunoglobulin" "Plasmablasts are short-lived cells responsible for the acute antibody production."]]
+
+/-- mucosal-associated invariant T cell, human -/
+def fnpaper_CL_0020002 : List Statement := [
+  fnCapableOfP CL_0020002 GO_0001816
+    [fnPaper 42297953 2026 "produce inflammatory cytokines" "We show that BP induces IFN-γ secretion by MAIT cells in a cytokine dependent manner."],
+  fnCapableOfP CL_0020002 GO_0001816
+    [fnPaper 42449160 2026 "produce inflammatory cytokines" "Although human MAIT cells uniformly express RORγt and IL23R, they generally produce IFN-γ, and only a small fraction produces IL-17."],
+  fnCapableOfP CL_0020002 GO_0001816
+    [fnPaper 42449160 2026 "produce inflammatory cytokines" "Prolonged conditioning of lung MAIT cell clones with TCR (5-OP-RU) and cytokine (IL-23) stimulation induces stable IL-17A production along with unique transcriptional changes."],
+  fnCapableOfP CL_0020002 GO_0001816
+    [fnPaper 42667739 2026 "produce inflammatory cytokines" "After fixed E. coli stimulation, CD8 + MAIT cells from patients with AA displayed enhanced early effector responses compared with those from healthy individuals, characterized by increased TNF production, CD107a expression, and polyfunctional subset frequencies, particularly CD107a + TNF + populations."],
+  fnCapableOfP CL_0020002 GO_0001816
+    [fnPaper 43064065 2026 "produce inflammatory cytokines" "This approach significantly expanded human MAIT cells displaying potent effector function, as defined in intracellular cytokine staining assays that measured levels of IFN-γ, TNF, and IL-17 produced in response to TCR-dependent stimulation."],
+  fnCapableOfP CL_0020002 GO_0001816
+    [fnPaper 43066356 2026 "produce inflammatory cytokines" "Upon recognition or activation by TCR-mediated antigen response or inflammatory triggers, these MAIT cells assume a highly cytotoxic state, secreting cytokines like interferon-gamma (IFN-γ), tumor necrosis factor-alpha (TNF-α), IL-17, along with chemokines (Dusseaux et al., 2011; Hinks & Zhang, 2020)."]]
+
+#guard (fnpaper_CL_0000818 ++ fnpaper_CL_0000841 ++ fnpaper_CL_0000872 ++ fnpaper_CL_0000903 ++ fnpaper_CL_0000919 ++ fnpaper_CL_0000980 ++ fnpaper_CL_0020002).all Statement.taxonConsistent
+
 /-! ## Functions through GO's logical definitions (task G2.17c)
 
 go-plus (GO release 2026-08-05) defines some processes on a cell: T cell activation has primary input T cell,
