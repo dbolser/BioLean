@@ -48,6 +48,9 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 - **G1.11b Compile the Kimball claims** (PR 41; Opus review-fix agent for its 13 CodeRabbit threads, 2026-12-12 09:5x UTC).
 
+- **C10 Full Lean build in GitHub Actions** (Codex GPT-6.2 Sol, `t3/github-actions-lean-build`, 2026-12-12).
+  Run the default build with the Mathlib cache and two Lean threads on the standard runner. Measure the cold build.
+
 ## Ready
 
 Seeded by S1 from `docs/plan-2026-12-goals.md` section 4, which has the order, what each task
@@ -83,11 +86,6 @@ Days 1 to 3:
 - **G2.13c UniProt disease notes against the 8 `conflict` rows** (code, tiny; from G2.13). For STING1, OAS1, OAS2 and
   IL1R1, UniProt cites a paper for an immune disease of the gene that HPO's inheritance check rejects. Compare
   UniProt's and IUIS's inheritance; a rule may take UniProt's disease when its MIM id is the gene's one OMIM disease.
-- **C10 Full Lean build in GitHub Actions** (code; coordinator, 2026-12-12; C11 merged, ready). A CI job that runs
-  the default `lake build` (with a Mathlib cache) on every PR would catch unbuilt merges like the one C9 found (PR 24).
-  After C11 a core change builds 109 modules in 22 minutes with one `lean` at 12.1 GB at most, so a standard 16 GB
-  runner should fit the default target; first check that with `LEAN_NUM_THREADS=2`. Leave `Attack2` out of CI or put it
-  on a larger runner. A cold CI build compiles all of BioLean, not only what changed: time it.
 - **C11b Round-1 Attack studies out of the default build too, if wanted** (code, small; after C11). They now take
   most of a core change: `Stress.Attack.Neurogenesis` 7.3 minutes, `Amyloid` 6.4, `Sirtuins` 3.8, `Chemiosmosis09`
   2.5. Only `Attack2` imports them. Moving them with `Proto.AttackRules` into the `Attack2` target (or `Attack`)
