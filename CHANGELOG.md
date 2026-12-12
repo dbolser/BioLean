@@ -2,6 +2,16 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-12 (G1.12: choosing claims with the judge in the loop)
+
+- **G1 is 0.3 percent: 1 of 301 AQA knowledge rows is said whole** by its compiled claims read back in English, after
+  a retriever (BM25 over read-backs and textbook sentences, top 20) and a Haiku selector chose each row's claims and
+  the ordinary judge ruled on them. In part 54 to 97, none 58 to 50, no claim 189 to 153. The whole row is "copying
+  of DNA happens during interphase". Cost $0.35 for all 301 rows.
+- **The library limits G1, not the mapper.** For 175 rows the selector found nothing in 20 candidates; the selector
+  is looser than the judge (28 of its 126 choices judged "no"). Writing claims per row (G1.4) moves G1, not retrieval.
+  `docs/g1-judge.md`, "Choosing claims with the judge in the loop".
+
 ## 2026-12-12 (G2.5: GO-CAM importer)
 
 - **11,023 statements from 1,165 human GO-CAM models, every one citing a paper** (`BioLean/Lib/Immune/GOCAM*.lean`,
