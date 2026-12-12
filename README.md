@@ -20,6 +20,7 @@ See `BioLean/Examples/Ozempic.lean`.
 | `BioLean/Examples/` | questions as theorems |
 | `biolean/` | Python pipeline: corpus → Claude extraction → CURIE grounding → Lean source |
 | `data/demo/` | mined and curated evidence for the GLP-1 demo (66 verified quotes) |
+| `data/evidence/` | GO and ECO evidence codes to our 13 evidence kinds and weights; importers call `biolean.evidence.lookup` (`scripts/evidence/build_table.py` rebuilds it) |
 | `scripts/demo/` | how `data/demo/` was built, one step per file |
 | `docs/related-work.md` | what exists, what is new, what to reuse |
 | `docs/design.md` | framework choice, demo walk-through, known gaps, scope |
