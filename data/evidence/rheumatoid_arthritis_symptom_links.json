@@ -1,0 +1,421 @@
+{
+ "_about": "G3.10b: one link per rheumatoid arthritis checklist symptom (HPO term), from the DisMech step that causes it. Hand-written: DisMech's RA file has no step-to-symptom edge (its 32 phenotypes carry free-text notes only, used here as hints) and HPO annotations name no cause. 24 of the 45 counted symptoms have a link; docs/g3-joins.md, 'G3.10b', lists the 21 without one and why. Every join is the statement alone (`lit`): RA's 12 DisMech step-to-step links are unsigned and have no statement yet (G3.10c).",
+ "context": "rheumatoid arthritis",
+ "lean": {
+  "imports": [
+   "BioLean",
+   "BioLean.Lib.Diseases.RheumatoidArthritis.SymptomEntities"
+  ],
+  "namespace": "BioLean.Diseases.RheumatoidArthritis"
+ },
+ "links": [
+  {
+   "id": "S-jointSwelling",
+   "checklist": "symptoms",
+   "item_id": "HP:0001386",
+   "item_label": "Joint swelling",
+   "dismech_step": "6",
+   "agent": "Synovial Hyperplasia",
+   "effect": "raises",
+   "target": "Joint swelling",
+   "meaning": "Proliferating, inflamed synovium (synovial hypertrophy with effusion) causes the joint swelling of rheumatoid arthritis. The quote itself must name synovial hyperplasia (synovial proliferation or hypertrophy, pannus, or thickened inflamed synovium) and the symptom, and say that the first causes, drives, induces or underlies the second. A list of rheumatoid arthritis features, a symptom's frequency, or a drug's effect on the symptom alone, is not the link.",
+   "lean": {
+    "name": "synovium_jointSwelling",
+    "text": "synovial hyperplasia raises joint swelling",
+    "claim": ".effect s_synovialHyperplasia .pos (.phenotype p_jointSwelling)",
+    "entity": "p_jointSwelling"
+   }
+  },
+  {
+   "id": "S-arthritis",
+   "checklist": "symptoms",
+   "item_id": "HP:0001369",
+   "item_label": "Arthritis",
+   "dismech_step": "2",
+   "agent": "Inflammatory Cytokine Production",
+   "effect": "raises",
+   "target": "Arthritis",
+   "meaning": "Inflammatory cytokines made in the synovium (TNF, IL-1, IL-6) cause the joint inflammation (arthritis, synovitis) of rheumatoid arthritis. The quote itself must name inflammatory cytokines (TNF, IL-1, IL-6 or pro-inflammatory cytokines as a group) or their production and the symptom, and say that the first causes, drives, induces or underlies the second. A list of rheumatoid arthritis features, a symptom's frequency, or a drug's effect on the symptom alone, is not the link.",
+   "lean": {
+    "name": "cytokines_arthritis",
+    "text": "inflammatory cytokine production raises arthritis",
+    "claim": ".effect s_inflammatoryCytokineProduction .pos (.phenotype p_erosiveArthritis)",
+    "entity": "p_erosiveArthritis"
+   }
+  },
+  {
+   "id": "S-jointDeformity",
+   "checklist": "symptoms",
+   "item_id": "HP:0001367",
+   "item_label": "Abnormal joint morphology",
+   "dismech_step": "7",
+   "agent": "Cartilage and Bone Destruction",
+   "effect": "raises",
+   "target": "Abnormal joint morphology",
+   "meaning": "Destruction of articular cartilage and bone causes joint deformity (abnormal joint morphology: deformity, subluxation, malalignment) in rheumatoid arthritis. The quote itself must name destruction or erosion of cartilage or bone (joint destruction, joint damage) and the symptom, and say that the first causes, drives, induces or underlies the second. A list of rheumatoid arthritis features, a symptom's frequency, or a drug's effect on the symptom alone, is not the link.",
+   "lean": {
+    "name": "destruction_jointDeformity",
+    "text": "cartilage and bone destruction raises abnormal joint morphology",
+    "claim": ".effect s_cartilageAndBoneDestruction .pos (.phenotype p_jointDeformity)",
+    "entity": "p_jointDeformity"
+   }
+  },
+  {
+   "id": "S-swanNeck",
+   "checklist": "symptoms",
+   "item_id": "HP:0006150",
+   "item_label": "Swan neck-like deformities of the fingers",
+   "dismech_step": "6",
+   "agent": "Synovial Hyperplasia",
+   "effect": "raises",
+   "target": "Swan neck-like deformities of the fingers",
+   "meaning": "Chronic proliferative synovitis of the finger joints damages and stretches the volar plate, ligaments and tendons, causing swan neck deformity in rheumatoid arthritis. The quote itself must name synovial hyperplasia (synovial proliferation or hypertrophy, pannus, or thickened inflamed synovium) and the symptom, and say that the first causes, drives, induces or underlies the second. A list of rheumatoid arthritis features, a symptom's frequency, or a drug's effect on the symptom alone, is not the link.",
+   "lean": {
+    "name": "synovium_swanNeck",
+    "text": "synovial hyperplasia raises swan neck deformity of the fingers",
+    "claim": ".effect s_synovialHyperplasia .pos (.phenotype p_swanNeckDeformity)",
+    "entity": "p_swanNeckDeformity"
+   }
+  },
+  {
+   "id": "S-fatigue",
+   "checklist": "symptoms",
+   "item_id": "HP:0012378",
+   "item_label": "Fatigue",
+   "dismech_step": "2",
+   "agent": "Inflammatory Cytokine Production",
+   "effect": "raises",
+   "target": "Fatigue",
+   "meaning": "Inflammatory cytokines (IL-6, TNF, IL-1) cause fatigue in rheumatoid arthritis. The quote itself must name inflammatory cytokines (TNF, IL-1, IL-6 or pro-inflammatory cytokines as a group) or their production and the symptom, and say that the first causes, drives, induces or underlies the second. A list of rheumatoid arthritis features, a symptom's frequency, or a drug's effect on the symptom alone, is not the link.",
+   "lean": {
+    "name": "cytokines_fatigue",
+    "text": "inflammatory cytokine production raises fatigue",
+    "claim": ".effect s_inflammatoryCytokineProduction .pos (.phenotype p_fatigue)",
+    "entity": "p_fatigue"
+   }
+  },
+  {
+   "id": "S-anemia",
+   "checklist": "symptoms",
+   "item_id": "HP:0001903",
+   "item_label": "Anemia",
+   "dismech_step": "2",
+   "agent": "Inflammatory Cytokine Production",
+   "effect": "raises",
+   "target": "Anemia",
+   "meaning": "Inflammatory cytokines cause the anemia of rheumatoid arthritis (anemia of chronic disease or of inflammation): IL-6 induces hepcidin, which withholds iron, and TNF and IL-1 suppress erythropoiesis. The quote itself must name inflammatory cytokines (TNF, IL-1, IL-6 or pro-inflammatory cytokines as a group) or their production and the symptom, and say that the first causes, drives, induces or underlies the second. A list of rheumatoid arthritis features, a symptom's frequency, or a drug's effect on the symptom alone, is not the link.",
+   "lean": {
+    "name": "cytokines_anemia",
+    "text": "inflammatory cytokine production raises anemia",
+    "claim": ".effect s_inflammatoryCytokineProduction .pos (.phenotype p_anemiaOfChronicDisease)",
+    "entity": "p_anemiaOfChronicDisease"
+   }
+  },
+  {
+   "id": "S-vasculitis",
+   "checklist": "symptoms",
+   "item_id": "HP:0002633",
+   "item_label": "Vasculitis",
+   "dismech_step": "11",
+   "agent": "B Cell and Plasma Cell Responses",
+   "effect": "raises",
+   "target": "Vasculitis",
+   "meaning": "Autoantibodies from B cells and plasma cells (rheumatoid factor, anti-citrullinated protein antibodies) form immune complexes that deposit in vessel walls and cause rheumatoid vasculitis. The quote itself must name B cells or plasma cells, or the autoantibodies or immune complexes they make and the symptom, and say that the first causes, drives, induces or underlies the second. A list of rheumatoid arthritis features, a symptom's frequency, or a drug's effect on the symptom alone, is not the link.",
+   "lean": {
+    "name": "bCells_vasculitis",
+    "text": "B cell and plasma cell responses raises vasculitis",
+    "claim": ".effect s_bCellAndPlasmaCellResponses .pos (.phenotype p_vasculitis)",
+    "entity": "p_vasculitis"
+   }
+  },
+  {
+   "id": "S-lymphadenopathy",
+   "checklist": "symptoms",
+   "item_id": "HP:0002716",
+   "item_label": "Lymphadenopathy",
+   "dismech_step": "1",
+   "agent": "Autoimmune Response",
+   "effect": "raises",
+   "target": "Lymphadenopathy",
+   "meaning": "The autoimmune response (activation and expansion of autoreactive lymphocytes in lymph nodes) causes lymph node enlargement in rheumatoid arthritis. The quote itself must name the autoimmune response (autoimmunity, autoreactive T or B cells, loss of tolerance, or the immune attack on the synovium) and the symptom, and say that the first causes, drives, induces or underlies the second. A list of rheumatoid arthritis features, a symptom's frequency, or a drug's effect on the symptom alone, is not the link.",
+   "lean": {
+    "name": "autoimmune_lymphadenopathy",
+    "text": "the autoimmune response raises lymphadenopathy",
+    "claim": ".effect s_autoimmuneResponse .pos (.phenotype p_lymphadenopathy)",
+    "entity": "p_lymphadenopathy"
+   }
+  },
+  {
+   "id": "S-arthralgia",
+   "checklist": "symptoms",
+   "item_id": "HP:0002829",
+   "item_label": "Arthralgia",
+   "dismech_step": "16",
+   "agent": "Centrally Mediated Pain and Central Sensitization",
+   "effect": "raises",
+   "target": "Arthralgia",
+   "meaning": "Central sensitization causes joint pain (arthralgia) in rheumatoid arthritis, including pain that persists when inflammation is controlled. The quote itself must name central sensitization (centrally mediated pain, central pain amplification, impaired descending inhibition) and the symptom, and say that the first causes, drives, induces or underlies the second. A list of rheumatoid arthritis features, a symptom's frequency, or a drug's effect on the symptom alone, is not the link.",
+   "lean": {
+    "name": "centralPain_arthralgia",
+    "text": "central sensitization raises arthralgia",
+    "claim": ".effect s_centrallyMediatedPainAndCentralSensitization .pos (.phenotype arthralgia)",
+    "entity": "arthralgia"
+   }
+  },
+  {
+   "id": "S-crp",
+   "checklist": "symptoms",
+   "item_id": "HP:0011227",
+   "item_label": "Elevated circulating C-reactive protein concentration",
+   "dismech_step": "8",
+   "agent": "JAK/STAT Signaling",
+   "effect": "raises",
+   "target": "Elevated circulating C-reactive protein concentration",
+   "meaning": "IL-6 signalling through JAK and STAT3 induces C-reactive protein, so JAK/STAT signalling raises circulating C-reactive protein in rheumatoid arthritis (and JAK inhibition lowers it). The quote itself must name JAK/STAT signalling (JAK kinases, STAT3, or IL-6 signalling through them) and the symptom, and say that the first causes, drives, induces or underlies the second. A list of rheumatoid arthritis features, a symptom's frequency, or a drug's effect on the symptom alone, is not the link.",
+   "lean": {
+    "name": "jakStat_crp",
+    "text": "JAK/STAT signalling raises elevated circulating C-reactive protein",
+    "claim": ".effect s_jakSTATSignaling .pos (.phenotype elevatedCRP)",
+    "entity": "elevatedCRP"
+   }
+  },
+  {
+   "id": "S-acpa",
+   "checklist": "symptoms",
+   "item_id": "HP:0033034",
+   "item_label": "Anti-citrullinated protein antibody positivity",
+   "dismech_step": "10",
+   "agent": "Neutrophil Extracellular Trap Formation",
+   "effect": "raises",
+   "target": "Anti-citrullinated protein antibody positivity",
+   "meaning": "Neutrophil extracellular traps expose citrullinated autoantigens (citrullinated histones, vimentin) that induce or sustain anti-citrullinated protein antibodies in rheumatoid arthritis. The quote itself must name neutrophil extracellular traps (NETs, NETosis) and the symptom, and say that the first causes, drives, induces or underlies the second. A list of rheumatoid arthritis features, a symptom's frequency, or a drug's effect on the symptom alone, is not the link.",
+   "lean": {
+    "name": "nets_acpa",
+    "text": "neutrophil extracellular trap formation raises anti-citrullinated protein antibody positivity",
+    "claim": ".effect s_neutrophilExtracellularTrapFormation .pos (.phenotype acpaPositivity)",
+    "entity": "acpaPositivity"
+   }
+  },
+  {
+   "id": "S-rf",
+   "checklist": "symptoms",
+   "item_id": "HP:0002923",
+   "item_label": "Rheumatoid factor positive",
+   "dismech_step": "11",
+   "agent": "B Cell and Plasma Cell Responses",
+   "effect": "raises",
+   "target": "Rheumatoid factor positive",
+   "meaning": "B cells and plasma cells (in synovial ectopic lymphoid structures and elsewhere) make rheumatoid factor in rheumatoid arthritis. The quote itself must name B cells or plasma cells, or the autoantibodies or immune complexes they make and the symptom, and say that the first causes, drives, induces or underlies the second. A list of rheumatoid arthritis features, a symptom's frequency, or a drug's effect on the symptom alone, is not the link.",
+   "lean": {
+    "name": "bCells_rf",
+    "text": "B cell and plasma cell responses raises rheumatoid factor positivity",
+    "claim": ".effect s_bCellAndPlasmaCellResponses .pos (.phenotype rheumatoidFactorPositive)",
+    "entity": "rheumatoidFactorPositive"
+   }
+  },
+  {
+   "id": "S-jointStiffness",
+   "checklist": "symptoms",
+   "item_id": "HP:0001387",
+   "item_label": "Joint stiffness",
+   "dismech_step": "2",
+   "agent": "Inflammatory Cytokine Production",
+   "effect": "raises",
+   "target": "Joint stiffness",
+   "meaning": "Inflammatory cytokines (the night-time rise of IL-6 and TNF) cause joint stiffness, notably morning stiffness, in rheumatoid arthritis. The quote itself must name inflammatory cytokines (TNF, IL-1, IL-6 or pro-inflammatory cytokines as a group) or their production and the symptom, and say that the first causes, drives, induces or underlies the second. A list of rheumatoid arthritis features, a symptom's frequency, or a drug's effect on the symptom alone, is not the link.",
+   "lean": {
+    "name": "cytokines_jointStiffness",
+    "text": "inflammatory cytokine production raises joint stiffness",
+    "claim": ".effect s_inflammatoryCytokineProduction .pos (.phenotype jointStiffness)",
+    "entity": "jointStiffness"
+   }
+  },
+  {
+   "id": "S-weightLoss",
+   "checklist": "symptoms",
+   "item_id": "HP:0001824",
+   "item_label": "Weight loss",
+   "dismech_step": "2",
+   "agent": "Inflammatory Cytokine Production",
+   "effect": "raises",
+   "target": "Weight loss",
+   "meaning": "Inflammatory cytokines (TNF, IL-1, IL-6) cause weight loss in rheumatoid arthritis (rheumatoid cachexia, loss of body cell mass). The quote itself must name inflammatory cytokines (TNF, IL-1, IL-6 or pro-inflammatory cytokines as a group) or their production and the symptom, and say that the first causes, drives, induces or underlies the second. A list of rheumatoid arthritis features, a symptom's frequency, or a drug's effect on the symptom alone, is not the link.",
+   "lean": {
+    "name": "cytokines_weightLoss",
+    "text": "inflammatory cytokine production raises weight loss",
+    "claim": ".effect s_inflammatoryCytokineProduction .pos (.phenotype weightLoss)",
+    "entity": "weightLoss"
+   }
+  },
+  {
+   "id": "S-fever",
+   "checklist": "symptoms",
+   "item_id": "HP:0001945",
+   "item_label": "Fever",
+   "dismech_step": "2",
+   "agent": "Inflammatory Cytokine Production",
+   "effect": "raises",
+   "target": "Fever",
+   "meaning": "Inflammatory cytokines (IL-1, IL-6, TNF: endogenous pyrogens) cause fever in rheumatoid arthritis. The quote itself must name inflammatory cytokines (TNF, IL-1, IL-6 or pro-inflammatory cytokines as a group) or their production and the symptom, and say that the first causes, drives, induces or underlies the second. A list of rheumatoid arthritis features, a symptom's frequency, or a drug's effect on the symptom alone, is not the link.",
+   "lean": {
+    "name": "cytokines_fever",
+    "text": "inflammatory cytokine production raises fever",
+    "claim": ".effect s_inflammatoryCytokineProduction .pos (.phenotype fever)",
+    "entity": "fever"
+   }
+  },
+  {
+   "id": "S-esr",
+   "checklist": "symptoms",
+   "item_id": "HP:0003565",
+   "item_label": "Elevated erythrocyte sedimentation rate",
+   "dismech_step": "2",
+   "agent": "Inflammatory Cytokine Production",
+   "effect": "raises",
+   "target": "Elevated erythrocyte sedimentation rate",
+   "meaning": "Inflammatory cytokines (IL-6) induce the hepatic acute-phase response (fibrinogen), which raises the erythrocyte sedimentation rate in rheumatoid arthritis. The quote itself must name inflammatory cytokines (TNF, IL-1, IL-6 or pro-inflammatory cytokines as a group) or their production and the symptom, and say that the first causes, drives, induces or underlies the second. A list of rheumatoid arthritis features, a symptom's frequency, or a drug's effect on the symptom alone, is not the link.",
+   "lean": {
+    "name": "cytokines_esr",
+    "text": "inflammatory cytokine production raises elevated erythrocyte sedimentation rate",
+    "claim": ".effect s_inflammatoryCytokineProduction .pos (.phenotype elevatedESR)",
+    "entity": "elevatedESR"
+   }
+  },
+  {
+   "id": "S-polyarthritis",
+   "checklist": "symptoms",
+   "item_id": "HP:0005764",
+   "item_label": "Polyarticular arthritis",
+   "dismech_step": "1",
+   "agent": "Autoimmune Response",
+   "effect": "raises",
+   "target": "Polyarticular arthritis",
+   "meaning": "The systemic autoimmune response against joint antigens causes inflammation of many joints (polyarthritis) in rheumatoid arthritis. The quote itself must name the autoimmune response (autoimmunity, autoreactive T or B cells, loss of tolerance, or the immune attack on the synovium) and the symptom, and say that the first causes, drives, induces or underlies the second. A list of rheumatoid arthritis features, a symptom's frequency, or a drug's effect on the symptom alone, is not the link.",
+   "lean": {
+    "name": "autoimmune_polyarthritis",
+    "text": "the autoimmune response raises polyarticular arthritis",
+    "claim": ".effect s_autoimmuneResponse .pos (.phenotype polyarticularArthritis)",
+    "entity": "polyarticularArthritis"
+   }
+  },
+  {
+   "id": "S-synovitis",
+   "checklist": "symptoms",
+   "item_id": "HP:0100769",
+   "item_label": "Synovitis",
+   "dismech_step": "1",
+   "agent": "Autoimmune Response",
+   "effect": "raises",
+   "target": "Synovitis",
+   "meaning": "The autoimmune response (autoreactive T and B cells and autoantibodies that target the synovial membrane) causes synovitis in rheumatoid arthritis. The quote itself must name the autoimmune response (autoimmunity, autoreactive T or B cells, loss of tolerance, or the immune attack on the synovium) and the symptom, and say that the first causes, drives, induces or underlies the second. A list of rheumatoid arthritis features, a symptom's frequency, or a drug's effect on the symptom alone, is not the link.",
+   "lean": {
+    "name": "autoimmune_synovitis",
+    "text": "the autoimmune response raises synovitis",
+    "claim": ".effect s_autoimmuneResponse .pos (.phenotype synovitis)",
+    "entity": "synovitis"
+   }
+  },
+  {
+   "id": "S-ipErosions",
+   "checklist": "symptoms",
+   "item_id": "HP:0006252",
+   "item_label": "Interphalangeal joint erosions",
+   "dismech_step": "6",
+   "agent": "Synovial Hyperplasia",
+   "effect": "raises",
+   "target": "Interphalangeal joint erosions",
+   "meaning": "Pannus (hyperplastic synovium) invades bone at the joint margin and causes bone erosions of the finger joints in rheumatoid arthritis. The quote itself must name synovial hyperplasia (synovial proliferation or hypertrophy, pannus, or thickened inflamed synovium) and the symptom, and say that the first causes, drives, induces or underlies the second. A list of rheumatoid arthritis features, a symptom's frequency, or a drug's effect on the symptom alone, is not the link.",
+   "lean": {
+    "name": "synovium_ipErosions",
+    "text": "synovial hyperplasia raises interphalangeal joint erosions",
+    "claim": ".effect s_synovialHyperplasia .pos (.phenotype interphalangealJointErosions)",
+    "entity": "interphalangealJointErosions"
+   }
+  },
+  {
+   "id": "S-tenosynovitis",
+   "checklist": "symptoms",
+   "item_id": "HP:0012276",
+   "item_label": "Digital flexor tenosynovitis",
+   "dismech_step": "6",
+   "agent": "Synovial Hyperplasia",
+   "effect": "raises",
+   "target": "Digital flexor tenosynovitis",
+   "meaning": "Proliferating, inflamed synovium of the tendon sheaths causes flexor tenosynovitis of the fingers in rheumatoid arthritis. The quote itself must name synovial hyperplasia (synovial proliferation or hypertrophy, pannus, or thickened inflamed synovium) and the symptom, and say that the first causes, drives, induces or underlies the second. A list of rheumatoid arthritis features, a symptom's frequency, or a drug's effect on the symptom alone, is not the link.",
+   "lean": {
+    "name": "synovium_tenosynovitis",
+    "text": "synovial hyperplasia raises digital flexor tenosynovitis",
+    "claim": ".effect s_synovialHyperplasia .pos (.phenotype digitalFlexorTenosynovitis)",
+    "entity": "digitalFlexorTenosynovitis"
+   }
+  },
+  {
+   "id": "S-osteolysis",
+   "checklist": "symptoms",
+   "item_id": "HP:0002797",
+   "item_label": "Osteolysis",
+   "dismech_step": "6",
+   "agent": "Synovial Hyperplasia",
+   "effect": "raises",
+   "target": "Osteolysis",
+   "meaning": "Pannus (hyperplastic synovium) drives osteoclast formation and bone resorption (osteolysis) in rheumatoid arthritis. The quote itself must name synovial hyperplasia (synovial proliferation or hypertrophy, pannus, or thickened inflamed synovium) and the symptom, and say that the first causes, drives, induces or underlies the second. A list of rheumatoid arthritis features, a symptom's frequency, or a drug's effect on the symptom alone, is not the link.",
+   "lean": {
+    "name": "synovium_osteolysis",
+    "text": "synovial hyperplasia raises osteolysis",
+    "claim": ".effect s_synovialHyperplasia .pos (.phenotype osteolysis)",
+    "entity": "osteolysis"
+   }
+  },
+  {
+   "id": "S-limitedMobility",
+   "checklist": "symptoms",
+   "item_id": "HP:0001376",
+   "item_label": "Limitation of joint mobility",
+   "dismech_step": "7",
+   "agent": "Cartilage and Bone Destruction",
+   "effect": "raises",
+   "target": "Limitation of joint mobility",
+   "meaning": "Destruction of cartilage and bone causes loss of joint movement (limited range of motion, functional disability) in rheumatoid arthritis. The quote itself must name destruction or erosion of cartilage or bone (joint destruction, joint damage) and the symptom, and say that the first causes, drives, induces or underlies the second. A list of rheumatoid arthritis features, a symptom's frequency, or a drug's effect on the symptom alone, is not the link.",
+   "lean": {
+    "name": "destruction_limitedMobility",
+    "text": "cartilage and bone destruction raises limitation of joint mobility",
+    "claim": ".effect s_cartilageAndBoneDestruction .pos (.phenotype limitationOfJointMobility)",
+    "entity": "limitationOfJointMobility"
+   }
+  },
+  {
+   "id": "S-nodule",
+   "checklist": "symptoms",
+   "item_id": "HP:0001482",
+   "item_label": "Subcutaneous nodule",
+   "dismech_step": "11",
+   "agent": "B Cell and Plasma Cell Responses",
+   "effect": "raises",
+   "target": "Subcutaneous nodule",
+   "meaning": "Rheumatoid factor immune complexes from B cells and plasma cells deposit in small vessels and trigger the granulomas that form rheumatoid (subcutaneous) nodules. The quote itself must name B cells or plasma cells, or the autoantibodies or immune complexes they make and the symptom, and say that the first causes, drives, induces or underlies the second. A list of rheumatoid arthritis features, a symptom's frequency, or a drug's effect on the symptom alone, is not the link.",
+   "lean": {
+    "name": "bCells_nodule",
+    "text": "B cell and plasma cell responses raises subcutaneous nodules",
+    "claim": ".effect s_bCellAndPlasmaCellResponses .pos (.phenotype subcutaneousNodule)",
+    "entity": "subcutaneousNodule"
+   }
+  },
+  {
+   "id": "S-neutropenia",
+   "checklist": "symptoms",
+   "item_id": "HP:0001875",
+   "item_label": "Decreased total neutrophil count",
+   "dismech_step": "11",
+   "agent": "B Cell and Plasma Cell Responses",
+   "effect": "raises",
+   "target": "Decreased total neutrophil count",
+   "meaning": "Autoantibodies and immune complexes from B cells and plasma cells (against neutrophils, G-CSF or deiminated histones) cause the neutropenia of Felty syndrome. The quote itself must name B cells or plasma cells, or the autoantibodies or immune complexes they make and the symptom, and say that the first causes, drives, induces or underlies the second. A list of rheumatoid arthritis features, a symptom's frequency, or a drug's effect on the symptom alone, is not the link.",
+   "lean": {
+    "name": "bCells_neutropenia",
+    "text": "B cell and plasma cell responses raises a decreased neutrophil count",
+    "claim": ".effect s_bCellAndPlasmaCellResponses .pos (.phenotype neutropenia)",
+    "entity": "neutropenia"
+   }
+  }
+ ]
+}

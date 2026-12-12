@@ -42,12 +42,11 @@ Each goal needs a measure that a script can compute. The measures below are prop
 |---|---|---|---|
 | G1 | Formalise 90 percent of A-level biology in Lean | share of AQA 7402 knowledge rows (`data/alevel/spec.tsv`) whose claims all compile and, read back in English, say the whole row. OCR A and 200 mark-scheme points are checks we do not tune to | 65.4 percent: 197 of 301 AQA knowledge rows said whole by their compiled claims read back in English; 58 in part, 14 not at all, 32 with no claim (`scripts/coverage/g1.py`, Haiku judge, `docs/g1-judge.md`; the selector is steady since G1.12d, but about 1 to 3 rows are the judge's luck, G1.12f). Every plain row of 3.2 to 3.8 is whole, and 40 of 41 of 3.1 (3.1.4.2-6, history of ideas, has no claim); 1,575 claims on 944 terms, 565 local, no claim has evidence yet. Of the 107 rows not whole, 106 are topic headings: 97 in 3.2 to 3.8 wait for required facts (G1.13b to h, Dan's call), 9 are 3.1's pinned rows (65 of 73 facts stated). Before G1.4: 0.3 percent |
 | G2 | Capture 90 percent of human immunology, with evidence, in a formal model | the lowest of five shares, each stated in Lean with a paper: immune cells (CL, 576), processes (GO, 662), genes (GO annotation, 1,364), reactions (Reactome, 1,917), inborn errors (IUIS, 559); lists in `data/immunology/` | 16.0 percent, set by cells: cells 92 of 576 (16.0; 81 without mouse evidence), processes 258 of 662 (39.0), genes 1,364 of 1,364 (by construction), reactions 1,894 of 1,917 (98.8; 505 in full), inborn errors 466 of 559 (83.4). PRs 29 to 35, 39, 43, 48, 49, 51, 52, 54, 55, 57, 66, 71, 72 and 78 |
-| G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 0 of 100 small. Parkinson's lowest share 15.3 percent (symptoms, 19 of 124; 15 before G3.13c; ceiling 83 while the checklist keeps 41 non-Parkinson's signs of atypical subtypes); steps 15.8, treatments 62.1, genes 73.3 percent. Rheumatoid arthritis (second model, DisMech skeleton): 0 percent on all four (symptoms 0 of 45, genes 0 of 72, treatments 0 of 55, steps 0 of 16) |
+| G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 0 of 100 small. Parkinson's lowest share 15.3 percent (symptoms, 19 of 124; 15 before G3.13c; ceiling 83 while the checklist keeps 41 non-Parkinson's signs of atypical subtypes); steps 15.8, treatments 62.1, genes 73.3 percent. Rheumatoid arthritis (second model, DisMech skeleton): lowest 0 percent (genes 0 of 72, treatments 0 of 55); symptoms 3 of 45 (6.7), steps 3 of 16 (18.8) after G3.10b |
 
 ## In progress
 
 - G2.16b checked lineage quotes for the 33 cells: Opus, delegated thread, 2026-12-12 16:42 UTC.
-- G3.10b RA step-to-symptom links: Fable, delegated thread, 2026-12-12 17:5x UTC.
 - G2.17d papers for the 11 definition-stated cell functions: Opus, delegated thread, 2026-12-12 19:0x UTC.
 
 ## Ready
@@ -289,12 +288,19 @@ Days 10 to 14:
   it; G1.9d moved the context onto the filler instead. Parse it, or make `emit_written.py` reject it with a clear error.
 - **G2.10 Open immunology chapters as a check** (bulk; after G2.3, G2.8).
 - **G3.9 Ten inborn errors of immunity end to end** (bulk; after G3.6; G2.9 merged). Cost per disease.
-- **G3.10b Rheumatoid arthritis: step-to-symptom links** (deep, then bulk; from G3.10, PR 75). All 12 DisMech RA
-  links run step to step and none reaches a symptom, so no quote can cover RA's steps or symptoms yet. Step out first:
-  check whether DisMech's RA phenotype entries or HPO name a causing step. Otherwise write signed links from the 16
-  steps (synovial hyperplasia, cartilage and bone destruction, cytokine production) to the 45 checklist symptoms,
-  starting with the 8 already in the skeleton (joint swelling, arthritis, swan neck deformity, fatigue, ...), as G3.13
-  did for Parkinson's. Then the G3.5 search (pending route).
+- **G3.10d Rheumatoid arthritis: finish the symptom search** (bulk; from G3.10b). 24 links are written
+  (`data/evidence/rheumatoid_arthritis_symptom_links.json`); 12 were searched, 3 joined. Next: (1) rerun extraction
+  for the 9 searched but unjoined with batches of 1 or 2 calls (`model_calls split --size 2`; the 4-call Sonnet
+  batches probably skimmed: 2.6 quotes a link against Parkinson's 5.5), then `--max-papers 48`; arthritis and
+  vasculitis are one paper short. (2) Run the 12 unrun links (joint stiffness, weight loss, fever, ESR,
+  polyarthritis, synovitis, erosions, tenosynovitis, osteolysis, joint mobility, nodule, neutrophil count). Rerun
+  commands: `docs/g3-joins.md`, "G3.10b". Allow 25 minutes for Europe PMC per 12 links.
+- **G3.10e Rheumatoid arthritis: the 11 symptoms that need no step link** (deep, small; from G3.10b). 8 Felty
+  infections (recurrent infections, pneumonia, sinusitis, ...) follow from the low neutrophil count: write
+  symptom-to-symptom links *neutropenia raises infection* chained on the B cell link, as G3.13 chains motor signs.
+  3 are a step or the disease itself (autoimmunity is step 1, abnormal TNF secretion is step 2, the term "Rheumatoid
+  arthritis"): decide whether a mapping row may count them (`g3.py` counts a symptom only at the end of a derivation).
+  Ceiling is 35 of 45 until the 8 psoriasis rows go (Blocked on Dan).
 - **G3.10c Sign RA's 12 DisMech links and search their quotes** (bulk; from G3.10). G3.4 and G3.7's recipe for
   Parkinson's; 5 links already have a DisMech candidate quote (`BioLean/Lib/Diseases/RheumatoidArthritis.lean`).
 - **C7 Evidence across species and conditions** (deep; after G2.4). Prototype one rule.
@@ -445,11 +451,19 @@ Any time:
 
 ## Done (last 7 days)
 
+- 2026-12-12 pull request 81 (G3.10b, Fable 5.2): rheumatoid arthritis step-to-symptom links. **Symptoms 0 to 3 of
+  45 (6.7 percent), steps 0 to 3 of 16 (18.8 percent); lowest share stays 0 (genes, treatments).** Rule 4: nothing to
+  import (DisMech's 32 RA phenotypes name no causing step, only free-text notes; HPO names no cause), so 24 links are
+  hand-written from 8 steps; 21 symptoms have none (8 Felty infections, 3 that are a step or the disease, 8 psoriasis
+  rows, 2 unclear). 12 links searched through the pending route (Sonnet, Haiku): 31 quotes, 10 sound, all kept on
+  review. Joined: anemia (cytokines), ACPA positivity (NETs), rheumatoid factor (B cells). Arthritis and vasculitis
+  are one paper short; 7 have no sound quote. `docs/g3-joins.md`, "G3.10b".
 - 2026-12-12 pull request 80 (G1.12d, Opus 5.5): a steadier selector. A row keeps its choice while its text is
   unchanged; only a claim never offered to it triggers a call, and only such claims may join (also settles G1.12c).
   Replaying G1.9m from G1.11e's choices: 25 rows asked (G1.9m reselected 84, 59 of them only reordered), 2 changed
   (G1.9m: 45), both only by gaining claims. **G1 194 to 197 of 301**; 3.1 facts 62 to 65 of 73; Opus 3.6.4.1-2 whole
   again. Fresh draws showed the 3 lost rows were noise, and that the judge itself varies by 1 to 3 rows (G1.12f).
+
 - 2026-12-12 pull request 78 (G2.9f, Opus 5.5): papers for the OMIM-only inborn-error symptoms. **Inborn-errors share
   438 to 466 of 559 (83.4 percent).** 29 of 44 rows gained a symptom quote that Haiku and then Opus marked sound (28 with a
   step). Rule 4 paid for a third: 11 links rest on a seed paper from HPO or UniProt. Opus kept 93 of 113 quotes.

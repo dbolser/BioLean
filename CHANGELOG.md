@@ -111,6 +111,18 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
   and viroid genomes inside cells; now scoped to cellular organisms) and softened mitochondrial ATP synthase in
   respiration to "most" (bloodstream trypanosomes run it in reverse). `docs/g1-judge.md`, "Section 3.1, the last plain rows".
 
+## 2026-12-12 (G3.10b: rheumatoid arthritis step-to-symptom links)
+
+- **RA symptoms 0 to 3 of 45 (6.7 percent), steps 0 to 3 of 16 (18.8 percent); lowest share stays 0** (genes and
+  treatments not started). Joined at 2 papers: anemia (inflammatory cytokine production), anti-citrullinated protein
+  antibody positivity (neutrophil extracellular trap formation), rheumatoid factor (B cell and plasma cell responses).
+- **No source names the step that causes an RA symptom.** DisMech's 32 RA phenotype entries carry free-text notes only;
+  HPO gives no cause. 24 links from 8 steps are written by hand (`data/evidence/rheumatoid_arthritis_symptom_links.json`).
+- **The symptom ceiling is 35 of 45 with this checklist.** 8 rows are psoriasis signs and 2 have no clear step; 8 more
+  (Felty infections) follow from another symptom and 3 are a step or the disease itself.
+- **12 links searched, 31 quotes, 10 sound.** Extraction through 4-call Sonnet subagent batches found half as many
+  quotes a link as Parkinson's run; smaller batches are the next thing to try. `docs/g3-joins.md`, "G3.10b".
+
 ## 2026-12-12 (G3.10: rheumatoid arthritis baseline)
 
 - **RA's baseline: symptoms 0 of 45, genes 0 of 72, treatments 0 of 55, steps 0 of 16; lowest share 0 percent.** All

@@ -12,9 +12,10 @@
     },
     "rheumatoid_arthritis": {
       "lean_modules": [
-        "BioLean.Lib.Diseases.RheumatoidArthritis"
+        "BioLean.Lib.Diseases.RheumatoidArthritis",
+        "BioLean.Lib.Diseases.RheumatoidArthritis.SymptomJoins"
       ],
-      "notes": "G3.10 baseline: the DisMech skeleton from G3.3 (16 steps, 32 symptoms, 23 genes, 12 unsigned step-to-step links, no statements). Steps map to the checklist by DisMech name; symptoms and genes by exact HPO and HGNC id. No mapping file: nothing is hand-curated."
+      "notes": "G3.10 baseline: the DisMech skeleton from G3.3 (16 steps, 32 symptoms, 23 genes, 12 unsigned step-to-step links, no statements). Steps map to the checklist by DisMech name; symptoms and genes by exact HPO and HGNC id. No mapping file: nothing is hand-curated. G3.10b adds BioLean.Lib.Diseases.RheumatoidArthritis.SymptomJoins: one derivation per checklist symptom joined to the step that causes it (hand-written links in data/evidence/rheumatoid_arthritis_symptom_links.json, quotes from the G3.5 search); each is the statement alone, as the skeleton's step-to-step links have no statement."
     }
   }
 }

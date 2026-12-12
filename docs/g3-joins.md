@@ -423,3 +423,79 @@ the checklist).
   protection in combined NSAID products), isopropyl alcohol, trientine, prasterone, and diflunisal (an NSAID, so
   plausible).
 - The genes are association signals, not Mendelian causes (G3.1b's meaning for diseases with no Mendelian gene).
+
+## G3.10b: rheumatoid arthritis, step-to-symptom links
+
+**Step out (rule 4): nothing to import.** DisMech's RA file (commit 6785e66) has 32 phenotype entries and none names a
+causing step: the only structured edge is symptom to symptom (symmetric polyarthritis to joint deformity and reduced
+mobility). 21 entries carry a free-text note that hints at a cause ("synovial hypertrophy and effusion leading to joint
+swelling", "driven by IL-6/hepcidin axis"); those notes chose the step below where they exist. HPO's annotation file
+gives disease, term, frequency and onset, no cause, and cites 3 papers for all 16 RA terms (general reviews, not read
+as seeds: Parkinson's HPO seeds settled 0 of 25 links, G3.13). So the links are written by hand, as G3.13's were.
+
+**Links: 24 of the 45 counted symptoms** (`data/evidence/rheumatoid_arthritis_symptom_links.json`), each *step raises
+symptom*, from 8 of the 16 steps. Each join is the statement alone (`lit`): RA's 12 DisMech step-to-step links have no
+statement yet (G3.10c), so no chain leads into a step. New symptom entities are in
+`BioLean/Lib/Diseases/RheumatoidArthritis/SymptomEntities.lean`; no core change.
+
+| step (DisMech) | symptoms linked |
+|---|---|
+| inflammatory cytokine production (2) | arthritis, fatigue, anemia, joint stiffness, weight loss, fever, raised ESR |
+| synovial hyperplasia (6) | joint swelling, swan neck deformity, interphalangeal joint erosions, digital flexor tenosynovitis, osteolysis |
+| B cell and plasma cell responses (11) | vasculitis, rheumatoid factor, subcutaneous nodule, low neutrophil count |
+| autoimmune response (1) | lymphadenopathy, polyarticular arthritis, synovitis |
+| cartilage and bone destruction (7) | abnormal joint morphology, limitation of joint mobility |
+| JAK/STAT signalling (8) | raised C-reactive protein |
+| neutrophil extracellular trap formation (10) | anti-citrullinated protein antibody (ACPA) positivity |
+| central sensitization (16) | arthralgia |
+
+**The 21 symptoms with no link, and why.**
+- 8 are infections of Felty syndrome (recurrent infections, respiratory infections, pneumonia, sinusitis, otitis media,
+  pharyngitis, rhinitis, immunodeficiency): their cause is the low neutrophil count, a symptom, not a step. They need a
+  symptom-to-symptom link.
+- 3 are a step or the disease itself: autoimmunity (step 1), abnormality of tumour necrosis factor secretion (step 2),
+  and the term "Rheumatoid arthritis". A mapping row, not a causal link, would say so.
+- 8 come only from psoriasis-related juvenile idiopathic arthritis and are not RA signs (pruritus, nail pits,
+  psoriasiform dermatitis, finger and toe dactylitis, oligoarthritis, enthesitis, antinuclear antibody positivity).
+- 2 have no clear step: splenomegaly and abnormal lymphocyte morphology (Felty syndrome).
+
+So the ceiling with this model is 35 of 45 (78 percent) even if every link and the infection links are found; 90
+percent needs the psoriasis rows dropped (Blocked on Dan).
+
+**Search (2026-12-12): the first 12 links** (the 8 checklist symptoms the skeleton already had, plus arthralgia,
+C-reactive protein, ACPA and rheumatoid factor), 24 papers each, pending route: Sonnet subagents wrote queries and
+extracted (12 and 48 calls), Haiku subagents checked (31 calls). No person has checked the marks; this agent
+(Fable 5.2) read all 10 sound quotes against the rule of G3.13 (the quote names the step and the symptom itself) and
+kept them all.
+
+| | before | after |
+|---|---|---|
+| symptoms at the 2-paper bar | 0 of 45 | **3 of 45 (6.7 percent)** |
+| steps on a derivation to a symptom | 0 of 16 | **3 of 16 (18.8 percent)** |
+| rheumatoid arthritis's lowest share | 0 | 0 (genes and treatments, not started) |
+
+- **Joined (3):** anemia (cytokine production, 2 papers), ACPA positivity (NET formation, 2 papers), rheumatoid factor
+  (B cell and plasma cell responses, 3 papers). Steps 2, 10 and 11 are now covered.
+- **One paper short (2):** arthritis (cytokines; 2 sound quotes, both from one paper) and vasculitis (immune complexes).
+- **No sound quote (7):** joint swelling, abnormal joint morphology, swan neck deformity, fatigue, lymphadenopathy,
+  arthralgia, raised C-reactive protein. The checker turned down associations (central pain "strongly linked to pain
+  persistence"), treatment effects ("blocking the IL-6 pathway can improve anemia") and neighbours (joint swelling as
+  the "reflection of synovial membrane inflammation", which names inflammation, not hyperplasia).
+- **Low yield from extraction.** 288 papers gave 31 quotes (all found word for word), 2.6 a link; Parkinson's symptom
+  run gave 5.5 a link. The 12 Sonnet subagents answered 4 calls each in 17 to 47 seconds, on batches of 94 to 311 KB,
+  so some probably skimmed. A rerun of extraction with smaller batches (1 or 2 calls) may find more before reading deeper.
+- **Cautions.** 8 of the 10 kept quotes are from papers dated 2026 and 7 are from reviews, as for Parkinson's. The
+  rheumatoid factor link is close to a definition (plasma cells secrete antibody). One anemia quote is a background
+  sentence in a human study and is about anemia of chronic disease in general, not RA alone.
+- Europe PMC was slow: fetching the 12 links' papers took about 25 minutes.
+
+Rerun (cached, so free):
+
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/rheumatoid_arthritis_symptom_links.json \
+        --ids S-jointSwelling,S-arthritis,S-jointDeformity,S-swanNeck,S-fatigue,S-anemia,S-vasculitis,S-lymphadenopathy,S-arthralgia,S-crp,S-acpa,S-rf \
+        --out data/evidence/rheumatoid_arthritis/symptoms --checker-model haiku --pending FILE \
+        --lean BioLean/Lib/Diseases/RheumatoidArthritis/SymptomStatements.lean
+    uv run python scripts/diseases/render_joins.py data/evidence/rheumatoid_arthritis_symptom_links.json \
+        BioLean/Lib/Diseases/RheumatoidArthritis/SymptomStatements.lean BioLean/Lib/Diseases/RheumatoidArthritis/SymptomJoins.lean
+    scripts/dev/lake.sh build BioLean.Lib.Diseases.RheumatoidArthritis.SymptomJoins
+    uv run python scripts/coverage/g3.py --disease rheumatoid_arthritis
