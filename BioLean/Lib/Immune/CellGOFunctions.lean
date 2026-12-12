@@ -5718,7 +5718,7 @@ For the cells whose CL definition states a function that no abstract it cites sh
 marked each quote, Opus rechecked those Haiku marked sound, and the species of the cells was read from the quote and
 abstract (`scripts/immunology/function_papers.py`, `data/immunology/cell_function_papers.tsv`). Each accepted quote
 gives `cell capable_of process` with its paper (ECO:0000304); mouse-cell evidence is stated in a mouse context, as above.
-17 statements on 7 cells. -/
+19 statements on 8 cells. -/
 
 /-- A paper a search found saying the cell does what its CL definition says. -/
 def fnPaper (pmid year : Nat) (phrase quote : String) (taxon : Option (Entity .taxon) := none) : Evidence :=
@@ -5786,7 +5786,14 @@ def fnpaper_CL_0020002 : List Statement := [
   fnCapableOfP CL_0020002 GO_0001816
     [fnPaper 43066356 2026 "produce inflammatory cytokines" "Upon recognition or activation by TCR-mediated antigen response or inflammatory triggers, these MAIT cells assume a highly cytotoxic state, secreting cytokines like interferon-gamma (IFN-γ), tumor necrosis factor-alpha (TNF-α), IL-17, along with chemokines (Dusseaux et al., 2011; Hinks & Zhang, 2020)."]]
 
-#guard (fnpaper_CL_0000818 ++ fnpaper_CL_0000841 ++ fnpaper_CL_0000872 ++ fnpaper_CL_0000903 ++ fnpaper_CL_0000919 ++ fnpaper_CL_0000980 ++ fnpaper_CL_0020002).all Statement.taxonConsistent
+/-- uterine natural killer cell 2, human -/
+def fnpaper_CL_4052052 : List Statement := [
+  fnCapableOfP CL_4052052 GO_0032602
+    [fnPaper 42212143 2026 "secretes XCL1 chemokines" "dNK2 and dNK3 subsets produce significantly higher levels of XCL1 (lymphotactin) than dNK1 upon stimulation (17)."],
+  fnCapableOfP CL_4052052 GO_0032602
+    [fnPaper 42942017 2026 "secretes XCL1 chemokines" "In particular, dNK2 and dNK3 cells produce higher levels of X-C motif chemokine ligand 1 (XCL1), macrophage inflammatory protein (MIP)-1α (also termed CCL3), MIP-1β (also termed CCL4), and granulocyte-macrophage colony-stimulating factor (GM-CSF), as well as interferon gamma (INF-γ) and cluster of differentiation 107a (CD107), the latter two being expressed at levels comparable to those in pbNK cells."]]
+
+#guard (fnpaper_CL_0000818 ++ fnpaper_CL_0000841 ++ fnpaper_CL_0000872 ++ fnpaper_CL_0000903 ++ fnpaper_CL_0000919 ++ fnpaper_CL_0000980 ++ fnpaper_CL_0020002 ++ fnpaper_CL_4052052).all Statement.taxonConsistent
 
 /-! ## Functions through GO's logical definitions (task G2.17c)
 

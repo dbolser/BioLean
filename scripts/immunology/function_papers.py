@@ -48,6 +48,10 @@ TAXA = ('human', 'mouse')  # as def_functions.TAXA: the species a statement can 
 FIELDS = ['id', 'label', 'phrase', 'go_id', 'go_label', 'link', 'pmid', 'year', 'title', 'study_type', 'taxon', 'quote',
           'found_in', 'verdict', 'first_check', 'recheck', 'species_note']
 VERDICTS = ('accepted', 'rejected_on_recheck', 'other_species')
+# G2.17i: names papers use that CL lacks. Vento-Tormo 2018 (PMID 30429548, cited by both definitions) calls the
+# decidual cells dNK1 and dNK2; CL has "decidual natural killer cell 1" only as a NARROW synonym and no "dNK1", so a
+# quote naming dNK1 failed on the name alone (G2.17d). Decidual cells are these cells in the pregnant uterus.
+DECIDUAL = {'CL:4052051': ('dNK1', 'decidual NK 1'), 'CL:4052052': ('dNK2', 'decidual NK 2')}
 
 
 def tsv(path):
@@ -87,6 +91,10 @@ def links(a):
         defn = unquote(next(v for tag, v in t['lines'] if tag == 'def'))
         syn = [unquote(v) for tag, v in t['lines'] if tag == 'synonym' and ' EXACT ' in v]
         also = f' (exact synonyms: {"; ".join(syn)})' if syn else ''
+        dec = DECIDUAL.get(r['id'])
+        if dec: also += f' (in the decidua of pregnancy: {dec[0]}, {dec[1]}, as Vento-Tormo et al. 2018 names them)'
+        named = (f'; a quote about {dec[0]} cells names this cell type, as {dec[0]} are these cells in the decidua,'
+                 if dec else '')
         out.append({
             'id': link_id(r['id']), 'cell': r['id'], 'go_id': r['go_id'],
             'agent': f'{r["label"]}{also}', 'effect': 'raises', 'target': r['go_label'],
@@ -94,7 +102,7 @@ def links(a):
             'meaning': (f'Cells of this type carry out {r["go_label"]} ({r["go_id"]}); the definition says '
                         f'"{r["phrase"]}". The link is a function of a cell type: the quote must name this cell type '
                         f'(its name, an exact synonym, or a description that picks out the same cells as the definition '
-                        f'does) and say that these cells do, perform, mediate or are capable of the process or a more '
+                        f'does){named} and say that these cells do, perform, mediate or are capable of the process or a more '
                         f'specific form of it, as a finding of the paper or a statement it attributes to cited work; '
                         f'{species(r["label"])}. Not the link: a broader cell population that '
                         f'only includes these cells, a neighbouring cell type, a different process, the process only '
