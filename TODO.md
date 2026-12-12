@@ -49,6 +49,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - **G1.11b Compile the Kimball claims** (Opus, PR 41, 2026-12-12 07:20 UTC).
 - **G2.17b Functions from the CL definitions' own text** (Opus, delegated, 2026-12-12 09:0x UTC).
 - **G1.9b AQA section 3.3 plain rows** (Opus, delegated, 2026-12-12 09:0x UTC).
+- **G2.9d Symptoms for the inborn errors without one** (Opus 5.5, delegated, branch t3/iei-symptom-evidence, 2026-12-12).
 
 ## Ready
 
