@@ -1,0 +1,1086 @@
+{
+  "_about": "G3.8c: one link per rheumatoid arthritis checklist treatment, joining the drug to the step (or symptom) it acts on. The step and sign come from ChEMBL's mechanism of action (data/diseases/joins/rheumatoid_arthritis_treatment_mechanisms.tsv) and G3.12's target-to-step join (chembl_target_steps.tsv); docs/g3-joins.md, 'G3.8c', says where the pick differs. Cytokine blockers (TNF, IL-6 receptor, IL-1 receptor, JAK) act on step 8, whose Lean process is cytokine-mediated signalling; NSAIDs on arthralgia (a symptom), as G3.8's muscarinic antagonists act on tremor. Not linked (label rows, no RA mechanism): esomeprazole, isopropyl alcohol, trientine, famotidine, prasterone. Gene links (12): the checklist genes the DisMech skeleton has; DisMech names the step for 9 (PTPN22, CTLA4, STAT4, IL6R, TYK2, TNFAIP3, REL, PADI4, PADI2); BACH2, ETS1 and IRF4 are hand-placed. Gene links follow G3.8's sign convention (the statement is about the gene's normal product).",
+  "context": "rheumatoid arthritis",
+  "lean": {
+    "imports": [
+      "BioLean",
+      "BioLean.Lib.Diseases.RheumatoidArthritis.JoinEntities"
+    ],
+    "namespace": "BioLean.Diseases.RheumatoidArthritis"
+  },
+  "links": [
+    {
+      "id": "T-tolmetin",
+      "checklist": "treatments",
+      "item_id": "CHEMBL1020",
+      "item_label": "TOLMETIN",
+      "drug_class": "nonsteroidal anti-inflammatory drug (cyclooxygenase inhibitor)",
+      "chembl_mechanism": "Cyclooxygenase inhibitor",
+      "agent": "Tolmetin",
+      "effect": "lowers",
+      "target": "Arthralgia (joint pain)",
+      "meaning": "The drug relieves joint pain (arthralgia) in rheumatoid arthritis or inflammatory arthritis, typically by inhibiting cyclooxygenase and so prostaglandin synthesis. The quote itself must name the drug and say that it reduces pain (joint pain, arthritic pain, pain scores) in arthritis. A quote that only lists the drug among NSAIDs, only gives its pharmacokinetics or side effects, or says it reduces pain in another condition only (after surgery, dental pain, dysmenorrhoea), is not the link.",
+      "lean": {
+        "name": "drug_tolmetin_arthralgia",
+        "text": "tolmetin lowers joint pain",
+        "claim": ".effect tolmetin .neg (.phenotype arthralgia)"
+      }
+    },
+    {
+      "id": "T-nabumetone",
+      "checklist": "treatments",
+      "item_id": "CHEMBL1070",
+      "item_label": "NABUMETONE",
+      "drug_class": "nonsteroidal anti-inflammatory drug (cyclooxygenase inhibitor)",
+      "chembl_mechanism": "Cyclooxygenase-2 inhibitor",
+      "agent": "Nabumetone",
+      "effect": "lowers",
+      "target": "Arthralgia (joint pain)",
+      "meaning": "The drug relieves joint pain (arthralgia) in rheumatoid arthritis or inflammatory arthritis, typically by inhibiting cyclooxygenase and so prostaglandin synthesis. The quote itself must name the drug and say that it reduces pain (joint pain, arthritic pain, pain scores) in arthritis. A quote that only lists the drug among NSAIDs, only gives its pharmacokinetics or side effects, or says it reduces pain in another condition only (after surgery, dental pain, dysmenorrhoea), is not the link.",
+      "lean": {
+        "name": "drug_nabumetone_arthralgia",
+        "text": "nabumetone lowers joint pain",
+        "claim": ".effect nabumetone .neg (.phenotype arthralgia)"
+      }
+    },
+    {
+      "id": "T-oxaprozin",
+      "checklist": "treatments",
+      "item_id": "CHEMBL1071",
+      "item_label": "OXAPROZIN",
+      "drug_class": "nonsteroidal anti-inflammatory drug (cyclooxygenase inhibitor)",
+      "chembl_mechanism": "Cyclooxygenase inhibitor",
+      "agent": "Oxaprozin",
+      "effect": "lowers",
+      "target": "Arthralgia (joint pain)",
+      "meaning": "The drug relieves joint pain (arthralgia) in rheumatoid arthritis or inflammatory arthritis, typically by inhibiting cyclooxygenase and so prostaglandin synthesis. The quote itself must name the drug and say that it reduces pain (joint pain, arthritic pain, pain scores) in arthritis. A quote that only lists the drug among NSAIDs, only gives its pharmacokinetics or side effects, or says it reduces pain in another condition only (after surgery, dental pain, dysmenorrhoea), is not the link.",
+      "lean": {
+        "name": "drug_oxaprozin_arthralgia",
+        "text": "oxaprozin lowers joint pain",
+        "claim": ".effect oxaprozin .neg (.phenotype arthralgia)"
+      }
+    },
+    {
+      "id": "T-celecoxib",
+      "checklist": "treatments",
+      "item_id": "CHEMBL118",
+      "item_label": "CELECOXIB",
+      "drug_class": "nonsteroidal anti-inflammatory drug (cyclooxygenase inhibitor)",
+      "chembl_mechanism": "Cyclooxygenase-2 inhibitor",
+      "agent": "Celecoxib",
+      "effect": "lowers",
+      "target": "Arthralgia (joint pain)",
+      "meaning": "The drug relieves joint pain (arthralgia) in rheumatoid arthritis or inflammatory arthritis, typically by inhibiting cyclooxygenase and so prostaglandin synthesis. The quote itself must name the drug and say that it reduces pain (joint pain, arthritic pain, pain scores) in arthritis. A quote that only lists the drug among NSAIDs, only gives its pharmacokinetics or side effects, or says it reduces pain in another condition only (after surgery, dental pain, dysmenorrhoea), is not the link.",
+      "lean": {
+        "name": "drug_celecoxib_arthralgia",
+        "text": "celecoxib lowers joint pain",
+        "claim": ".effect celecoxib .neg (.phenotype arthralgia)"
+      }
+    },
+    {
+      "id": "T-diclofenac",
+      "checklist": "treatments",
+      "item_id": "CHEMBL139",
+      "item_label": "DICLOFENAC",
+      "drug_class": "nonsteroidal anti-inflammatory drug (cyclooxygenase inhibitor)",
+      "chembl_mechanism": "Cyclooxygenase inhibitor",
+      "agent": "Diclofenac",
+      "effect": "lowers",
+      "target": "Arthralgia (joint pain)",
+      "meaning": "The drug relieves joint pain (arthralgia) in rheumatoid arthritis or inflammatory arthritis, typically by inhibiting cyclooxygenase and so prostaglandin synthesis. The quote itself must name the drug and say that it reduces pain (joint pain, arthritic pain, pain scores) in arthritis. A quote that only lists the drug among NSAIDs, only gives its pharmacokinetics or side effects, or says it reduces pain in another condition only (after surgery, dental pain, dysmenorrhoea), is not the link.",
+      "lean": {
+        "name": "drug_diclofenac_arthralgia",
+        "text": "diclofenac lowers joint pain",
+        "claim": ".effect diclofenac .neg (.phenotype arthralgia)"
+      }
+    },
+    {
+      "id": "T-fenoprofen",
+      "checklist": "treatments",
+      "item_id": "CHEMBL1297",
+      "item_label": "FENOPROFEN",
+      "drug_class": "nonsteroidal anti-inflammatory drug (cyclooxygenase inhibitor)",
+      "chembl_mechanism": "Cyclooxygenase inhibitor",
+      "agent": "Fenoprofen",
+      "effect": "lowers",
+      "target": "Arthralgia (joint pain)",
+      "meaning": "The drug relieves joint pain (arthralgia) in rheumatoid arthritis or inflammatory arthritis, typically by inhibiting cyclooxygenase and so prostaglandin synthesis. The quote itself must name the drug and say that it reduces pain (joint pain, arthritic pain, pain scores) in arthritis. A quote that only lists the drug among NSAIDs, only gives its pharmacokinetics or side effects, or says it reduces pain in another condition only (after surgery, dental pain, dysmenorrhoea), is not the link.",
+      "lean": {
+        "name": "drug_fenoprofen_arthralgia",
+        "text": "fenoprofen lowers joint pain",
+        "claim": ".effect fenoprofen .neg (.phenotype arthralgia)"
+      }
+    },
+    {
+      "id": "T-naproxen",
+      "checklist": "treatments",
+      "item_id": "CHEMBL154",
+      "item_label": "NAPROXEN",
+      "drug_class": "nonsteroidal anti-inflammatory drug (cyclooxygenase inhibitor)",
+      "chembl_mechanism": "Cyclooxygenase inhibitor",
+      "agent": "Naproxen",
+      "effect": "lowers",
+      "target": "Arthralgia (joint pain)",
+      "meaning": "The drug relieves joint pain (arthralgia) in rheumatoid arthritis or inflammatory arthritis, typically by inhibiting cyclooxygenase and so prostaglandin synthesis. The quote itself must name the drug and say that it reduces pain (joint pain, arthritic pain, pain scores) in arthritis. A quote that only lists the drug among NSAIDs, only gives its pharmacokinetics or side effects, or says it reduces pain in another condition only (after surgery, dental pain, dysmenorrhoea), is not the link.",
+      "lean": {
+        "name": "drug_naproxen_arthralgia",
+        "text": "naproxen lowers joint pain",
+        "claim": ".effect naproxen .neg (.phenotype arthralgia)"
+      }
+    },
+    {
+      "id": "T-sulindac",
+      "checklist": "treatments",
+      "item_id": "CHEMBL15770",
+      "item_label": "SULINDAC",
+      "drug_class": "nonsteroidal anti-inflammatory drug (cyclooxygenase inhibitor)",
+      "chembl_mechanism": "Cyclooxygenase inhibitor",
+      "agent": "Sulindac",
+      "effect": "lowers",
+      "target": "Arthralgia (joint pain)",
+      "meaning": "The drug relieves joint pain (arthralgia) in rheumatoid arthritis or inflammatory arthritis, typically by inhibiting cyclooxygenase and so prostaglandin synthesis. The quote itself must name the drug and say that it reduces pain (joint pain, arthritic pain, pain scores) in arthritis. A quote that only lists the drug among NSAIDs, only gives its pharmacokinetics or side effects, or says it reduces pain in another condition only (after surgery, dental pain, dysmenorrhoea), is not the link.",
+      "lean": {
+        "name": "drug_sulindac_arthralgia",
+        "text": "sulindac lowers joint pain",
+        "claim": ".effect sulindac .neg (.phenotype arthralgia)"
+      }
+    },
+    {
+      "id": "T-meclofenamicAcid",
+      "checklist": "treatments",
+      "item_id": "CHEMBL509",
+      "item_label": "MECLOFENAMIC ACID",
+      "drug_class": "nonsteroidal anti-inflammatory drug (cyclooxygenase inhibitor)",
+      "chembl_mechanism": "Cyclooxygenase inhibitor; Arachidonate 5-lipoxygenase inhibitor",
+      "agent": "Meclofenamic acid",
+      "effect": "lowers",
+      "target": "Arthralgia (joint pain)",
+      "meaning": "The drug relieves joint pain (arthralgia) in rheumatoid arthritis or inflammatory arthritis, typically by inhibiting cyclooxygenase and so prostaglandin synthesis. The quote itself must name the drug and say that it reduces pain (joint pain, arthritic pain, pain scores) in arthritis. A quote that only lists the drug among NSAIDs, only gives its pharmacokinetics or side effects, or says it reduces pain in another condition only (after surgery, dental pain, dysmenorrhoea), is not the link.",
+      "lean": {
+        "name": "drug_meclofenamicAcid_arthralgia",
+        "text": "meclofenamic acid lowers joint pain",
+        "claim": ".effect meclofenamicAcid .neg (.phenotype arthralgia)"
+      }
+    },
+    {
+      "id": "T-ibuprofen",
+      "checklist": "treatments",
+      "item_id": "CHEMBL521",
+      "item_label": "IBUPROFEN",
+      "drug_class": "nonsteroidal anti-inflammatory drug (cyclooxygenase inhibitor)",
+      "chembl_mechanism": "Cyclooxygenase inhibitor",
+      "agent": "Ibuprofen",
+      "effect": "lowers",
+      "target": "Arthralgia (joint pain)",
+      "meaning": "The drug relieves joint pain (arthralgia) in rheumatoid arthritis or inflammatory arthritis, typically by inhibiting cyclooxygenase and so prostaglandin synthesis. The quote itself must name the drug and say that it reduces pain (joint pain, arthritic pain, pain scores) in arthritis. A quote that only lists the drug among NSAIDs, only gives its pharmacokinetics or side effects, or says it reduces pain in another condition only (after surgery, dental pain, dysmenorrhoea), is not the link.",
+      "lean": {
+        "name": "drug_ibuprofen_arthralgia",
+        "text": "ibuprofen lowers joint pain",
+        "claim": ".effect ibuprofen .neg (.phenotype arthralgia)"
+      }
+    },
+    {
+      "id": "T-piroxicam",
+      "checklist": "treatments",
+      "item_id": "CHEMBL527",
+      "item_label": "PIROXICAM",
+      "drug_class": "nonsteroidal anti-inflammatory drug (cyclooxygenase inhibitor)",
+      "chembl_mechanism": "Cyclooxygenase inhibitor",
+      "agent": "Piroxicam",
+      "effect": "lowers",
+      "target": "Arthralgia (joint pain)",
+      "meaning": "The drug relieves joint pain (arthralgia) in rheumatoid arthritis or inflammatory arthritis, typically by inhibiting cyclooxygenase and so prostaglandin synthesis. The quote itself must name the drug and say that it reduces pain (joint pain, arthritic pain, pain scores) in arthritis. A quote that only lists the drug among NSAIDs, only gives its pharmacokinetics or side effects, or says it reduces pain in another condition only (after surgery, dental pain, dysmenorrhoea), is not the link.",
+      "lean": {
+        "name": "drug_piroxicam_arthralgia",
+        "text": "piroxicam lowers joint pain",
+        "claim": ".effect piroxicam .neg (.phenotype arthralgia)"
+      }
+    },
+    {
+      "id": "T-ketoprofen",
+      "checklist": "treatments",
+      "item_id": "CHEMBL571",
+      "item_label": "KETOPROFEN",
+      "drug_class": "nonsteroidal anti-inflammatory drug (cyclooxygenase inhibitor)",
+      "chembl_mechanism": "Cyclooxygenase inhibitor",
+      "agent": "Ketoprofen",
+      "effect": "lowers",
+      "target": "Arthralgia (joint pain)",
+      "meaning": "The drug relieves joint pain (arthralgia) in rheumatoid arthritis or inflammatory arthritis, typically by inhibiting cyclooxygenase and so prostaglandin synthesis. The quote itself must name the drug and say that it reduces pain (joint pain, arthritic pain, pain scores) in arthritis. A quote that only lists the drug among NSAIDs, only gives its pharmacokinetics or side effects, or says it reduces pain in another condition only (after surgery, dental pain, dysmenorrhoea), is not the link.",
+      "lean": {
+        "name": "drug_ketoprofen_arthralgia",
+        "text": "ketoprofen lowers joint pain",
+        "claim": ".effect ketoprofen .neg (.phenotype arthralgia)"
+      }
+    },
+    {
+      "id": "T-meloxicam",
+      "checklist": "treatments",
+      "item_id": "CHEMBL599",
+      "item_label": "MELOXICAM",
+      "drug_class": "nonsteroidal anti-inflammatory drug (cyclooxygenase inhibitor)",
+      "chembl_mechanism": "Cyclooxygenase-2 inhibitor",
+      "agent": "Meloxicam",
+      "effect": "lowers",
+      "target": "Arthralgia (joint pain)",
+      "meaning": "The drug relieves joint pain (arthralgia) in rheumatoid arthritis or inflammatory arthritis, typically by inhibiting cyclooxygenase and so prostaglandin synthesis. The quote itself must name the drug and say that it reduces pain (joint pain, arthritic pain, pain scores) in arthritis. A quote that only lists the drug among NSAIDs, only gives its pharmacokinetics or side effects, or says it reduces pain in another condition only (after surgery, dental pain, dysmenorrhoea), is not the link.",
+      "lean": {
+        "name": "drug_meloxicam_arthralgia",
+        "text": "meloxicam lowers joint pain",
+        "claim": ".effect meloxicam .neg (.phenotype arthralgia)"
+      }
+    },
+    {
+      "id": "T-indomethacin",
+      "checklist": "treatments",
+      "item_id": "CHEMBL6",
+      "item_label": "INDOMETHACIN",
+      "drug_class": "nonsteroidal anti-inflammatory drug (cyclooxygenase inhibitor)",
+      "chembl_mechanism": "Cyclooxygenase inhibitor",
+      "agent": "Indomethacin",
+      "effect": "lowers",
+      "target": "Arthralgia (joint pain)",
+      "meaning": "The drug relieves joint pain (arthralgia) in rheumatoid arthritis or inflammatory arthritis, typically by inhibiting cyclooxygenase and so prostaglandin synthesis. The quote itself must name the drug and say that it reduces pain (joint pain, arthritic pain, pain scores) in arthritis. A quote that only lists the drug among NSAIDs, only gives its pharmacokinetics or side effects, or says it reduces pain in another condition only (after surgery, dental pain, dysmenorrhoea), is not the link.",
+      "lean": {
+        "name": "drug_indomethacin_arthralgia",
+        "text": "indomethacin lowers joint pain",
+        "claim": ".effect indomethacin .neg (.phenotype arthralgia)"
+      }
+    },
+    {
+      "id": "T-etodolac",
+      "checklist": "treatments",
+      "item_id": "CHEMBL622",
+      "item_label": "ETODOLAC",
+      "drug_class": "nonsteroidal anti-inflammatory drug (cyclooxygenase inhibitor)",
+      "chembl_mechanism": "Cyclooxygenase-2 inhibitor",
+      "agent": "Etodolac",
+      "effect": "lowers",
+      "target": "Arthralgia (joint pain)",
+      "meaning": "The drug relieves joint pain (arthralgia) in rheumatoid arthritis or inflammatory arthritis, typically by inhibiting cyclooxygenase and so prostaglandin synthesis. The quote itself must name the drug and say that it reduces pain (joint pain, arthritic pain, pain scores) in arthritis. A quote that only lists the drug among NSAIDs, only gives its pharmacokinetics or side effects, or says it reduces pain in another condition only (after surgery, dental pain, dysmenorrhoea), is not the link.",
+      "lean": {
+        "name": "drug_etodolac_arthralgia",
+        "text": "etodolac lowers joint pain",
+        "claim": ".effect etodolac .neg (.phenotype arthralgia)"
+      }
+    },
+    {
+      "id": "T-valdecoxib",
+      "checklist": "treatments",
+      "item_id": "CHEMBL865",
+      "item_label": "VALDECOXIB",
+      "drug_class": "nonsteroidal anti-inflammatory drug (cyclooxygenase inhibitor)",
+      "chembl_mechanism": "Cyclooxygenase-2 inhibitor",
+      "agent": "Valdecoxib",
+      "effect": "lowers",
+      "target": "Arthralgia (joint pain)",
+      "meaning": "The drug relieves joint pain (arthralgia) in rheumatoid arthritis or inflammatory arthritis, typically by inhibiting cyclooxygenase and so prostaglandin synthesis. The quote itself must name the drug and say that it reduces pain (joint pain, arthritic pain, pain scores) in arthritis. A quote that only lists the drug among NSAIDs, only gives its pharmacokinetics or side effects, or says it reduces pain in another condition only (after surgery, dental pain, dysmenorrhoea), is not the link.",
+      "lean": {
+        "name": "drug_valdecoxib_arthralgia",
+        "text": "valdecoxib lowers joint pain",
+        "claim": ".effect valdecoxib .neg (.phenotype arthralgia)"
+      }
+    },
+    {
+      "id": "T-diflunisal",
+      "checklist": "treatments",
+      "item_id": "CHEMBL898",
+      "item_label": "DIFLUNISAL",
+      "drug_class": "nonsteroidal anti-inflammatory drug (cyclooxygenase inhibitor)",
+      "chembl_mechanism": "Cyclooxygenase inhibitor",
+      "agent": "Diflunisal",
+      "effect": "lowers",
+      "target": "Arthralgia (joint pain)",
+      "meaning": "The drug relieves joint pain (arthralgia) in rheumatoid arthritis or inflammatory arthritis, typically by inhibiting cyclooxygenase and so prostaglandin synthesis. The quote itself must name the drug and say that it reduces pain (joint pain, arthritic pain, pain scores) in arthritis. A quote that only lists the drug among NSAIDs, only gives its pharmacokinetics or side effects, or says it reduces pain in another condition only (after surgery, dental pain, dysmenorrhoea), is not the link.",
+      "lean": {
+        "name": "drug_diflunisal_arthralgia",
+        "text": "diflunisal lowers joint pain",
+        "claim": ".effect diflunisal .neg (.phenotype arthralgia)"
+      }
+    },
+    {
+      "id": "T-aceclofenac",
+      "checklist": "treatments",
+      "item_id": "CHEMBL93645",
+      "item_label": "ACECLOFENAC",
+      "drug_class": "nonsteroidal anti-inflammatory drug (cyclooxygenase inhibitor)",
+      "chembl_mechanism": "Cyclooxygenase-2 inhibitor",
+      "agent": "Aceclofenac",
+      "effect": "lowers",
+      "target": "Arthralgia (joint pain)",
+      "meaning": "The drug relieves joint pain (arthralgia) in rheumatoid arthritis or inflammatory arthritis, typically by inhibiting cyclooxygenase and so prostaglandin synthesis. The quote itself must name the drug and say that it reduces pain (joint pain, arthritic pain, pain scores) in arthritis. A quote that only lists the drug among NSAIDs, only gives its pharmacokinetics or side effects, or says it reduces pain in another condition only (after surgery, dental pain, dysmenorrhoea), is not the link.",
+      "lean": {
+        "name": "drug_aceclofenac_arthralgia",
+        "text": "aceclofenac lowers joint pain",
+        "claim": ".effect aceclofenac .neg (.phenotype arthralgia)"
+      }
+    },
+    {
+      "id": "T-methylprednisoloneHemisuccinate",
+      "checklist": "treatments",
+      "item_id": "CHEMBL1201265",
+      "item_label": "METHYLPREDNISOLONE HEMISUCCINATE",
+      "dismech_step": "2",
+      "drug_class": "glucocorticoid receptor agonist",
+      "chembl_mechanism": "Glucocorticoid receptor agonist",
+      "agent": "Methylprednisolone (given as methylprednisolone hemisuccinate)",
+      "effect": "lowers",
+      "target": "Inflammatory Cytokine Production (production or release of pro-inflammatory cytokines such as TNF-alpha, IL-1, IL-6)",
+      "meaning": "The drug lowers the production, expression, secretion or release of one or more pro-inflammatory cytokines (for example TNF-alpha, IL-1 beta, IL-6, IL-17, interferon-alpha) by immune or synovial cells. The quote itself must name the drug (a quote naming the drug's active form counts for a salt or ester) and say that it does this. A quote that only says the drug improves disease activity, symptoms or response rates, or only names its drug class without saying what that does, is not the link.",
+      "lean": {
+        "name": "drug_methylprednisoloneHemisuccinate_cytokineProduction",
+        "text": "methylprednisolone hemisuccinate lowers inflammatory cytokine production",
+        "claim": ".effect methylprednisoloneHemisuccinate .neg (.process s_inflammatoryCytokineProduction)"
+      }
+    },
+    {
+      "id": "T-dexamethasonePhosphoricAcid",
+      "checklist": "treatments",
+      "item_id": "CHEMBL1201302",
+      "item_label": "DEXAMETHASONE PHOSPHORIC ACID",
+      "dismech_step": "2",
+      "drug_class": "glucocorticoid receptor agonist",
+      "chembl_mechanism": "Glucocorticoid receptor agonist",
+      "agent": "Dexamethasone (given as dexamethasone phosphate)",
+      "effect": "lowers",
+      "target": "Inflammatory Cytokine Production (production or release of pro-inflammatory cytokines such as TNF-alpha, IL-1, IL-6)",
+      "meaning": "The drug lowers the production, expression, secretion or release of one or more pro-inflammatory cytokines (for example TNF-alpha, IL-1 beta, IL-6, IL-17, interferon-alpha) by immune or synovial cells. The quote itself must name the drug (a quote naming the drug's active form counts for a salt or ester) and say that it does this. A quote that only says the drug improves disease activity, symptoms or response rates, or only names its drug class without saying what that does, is not the link.",
+      "lean": {
+        "name": "drug_dexamethasonePhosphoricAcid_cytokineProduction",
+        "text": "dexamethasone phosphoric acid lowers inflammatory cytokine production",
+        "claim": ".effect dexamethasonePhosphoricAcid .neg (.process s_inflammatoryCytokineProduction)"
+      }
+    },
+    {
+      "id": "T-prednisolone",
+      "checklist": "treatments",
+      "item_id": "CHEMBL131",
+      "item_label": "PREDNISOLONE",
+      "dismech_step": "2",
+      "drug_class": "glucocorticoid receptor agonist",
+      "chembl_mechanism": "Glucocorticoid receptor agonist",
+      "agent": "Prednisolone",
+      "effect": "lowers",
+      "target": "Inflammatory Cytokine Production (production or release of pro-inflammatory cytokines such as TNF-alpha, IL-1, IL-6)",
+      "meaning": "The drug lowers the production, expression, secretion or release of one or more pro-inflammatory cytokines (for example TNF-alpha, IL-1 beta, IL-6, IL-17, interferon-alpha) by immune or synovial cells. The quote itself must name the drug (a quote naming the drug's active form counts for a salt or ester) and say that it does this. A quote that only says the drug improves disease activity, symptoms or response rates, or only names its drug class without saying what that does, is not the link.",
+      "lean": {
+        "name": "drug_prednisolone_cytokineProduction",
+        "text": "prednisolone lowers inflammatory cytokine production",
+        "claim": ".effect prednisolone .neg (.process s_inflammatoryCytokineProduction)"
+      }
+    },
+    {
+      "id": "T-methylprednisoloneAcetate",
+      "checklist": "treatments",
+      "item_id": "CHEMBL1364144",
+      "item_label": "METHYLPREDNISOLONE ACETATE",
+      "dismech_step": "2",
+      "drug_class": "glucocorticoid receptor agonist",
+      "chembl_mechanism": "Glucocorticoid receptor agonist",
+      "agent": "Methylprednisolone (given as methylprednisolone acetate)",
+      "effect": "lowers",
+      "target": "Inflammatory Cytokine Production (production or release of pro-inflammatory cytokines such as TNF-alpha, IL-1, IL-6)",
+      "meaning": "The drug lowers the production, expression, secretion or release of one or more pro-inflammatory cytokines (for example TNF-alpha, IL-1 beta, IL-6, IL-17, interferon-alpha) by immune or synovial cells. The quote itself must name the drug (a quote naming the drug's active form counts for a salt or ester) and say that it does this. A quote that only says the drug improves disease activity, symptoms or response rates, or only names its drug class without saying what that does, is not the link.",
+      "lean": {
+        "name": "drug_methylprednisoloneAcetate_cytokineProduction",
+        "text": "methylprednisolone acetate lowers inflammatory cytokine production",
+        "claim": ".effect methylprednisoloneAcetate .neg (.process s_inflammatoryCytokineProduction)"
+      }
+    },
+    {
+      "id": "T-triamcinoloneAcetonide",
+      "checklist": "treatments",
+      "item_id": "CHEMBL1504",
+      "item_label": "TRIAMCINOLONE ACETONIDE",
+      "dismech_step": "2",
+      "drug_class": "glucocorticoid receptor agonist",
+      "chembl_mechanism": "Glucocorticoid receptor agonist",
+      "agent": "Triamcinolone acetonide",
+      "effect": "lowers",
+      "target": "Inflammatory Cytokine Production (production or release of pro-inflammatory cytokines such as TNF-alpha, IL-1, IL-6)",
+      "meaning": "The drug lowers the production, expression, secretion or release of one or more pro-inflammatory cytokines (for example TNF-alpha, IL-1 beta, IL-6, IL-17, interferon-alpha) by immune or synovial cells. The quote itself must name the drug (a quote naming the drug's active form counts for a salt or ester) and say that it does this. A quote that only says the drug improves disease activity, symptoms or response rates, or only names its drug class without saying what that does, is not the link.",
+      "lean": {
+        "name": "drug_triamcinoloneAcetonide_cytokineProduction",
+        "text": "triamcinolone acetonide lowers inflammatory cytokine production",
+        "claim": ".effect triamcinoloneAcetonide .neg (.process s_inflammatoryCytokineProduction)"
+      }
+    },
+    {
+      "id": "T-cortisoneAcetate",
+      "checklist": "treatments",
+      "item_id": "CHEMBL1650",
+      "item_label": "CORTISONE ACETATE",
+      "dismech_step": "2",
+      "drug_class": "glucocorticoid receptor agonist",
+      "chembl_mechanism": "Glucocorticoid receptor agonist",
+      "agent": "Cortisone (given as cortisone acetate)",
+      "effect": "lowers",
+      "target": "Inflammatory Cytokine Production (production or release of pro-inflammatory cytokines such as TNF-alpha, IL-1, IL-6)",
+      "meaning": "The drug lowers the production, expression, secretion or release of one or more pro-inflammatory cytokines (for example TNF-alpha, IL-1 beta, IL-6, IL-17, interferon-alpha) by immune or synovial cells. The quote itself must name the drug (a quote naming the drug's active form counts for a salt or ester) and say that it does this. A quote that only says the drug improves disease activity, symptoms or response rates, or only names its drug class without saying what that does, is not the link.",
+      "lean": {
+        "name": "drug_cortisoneAcetate_cytokineProduction",
+        "text": "cortisone acetate lowers inflammatory cytokine production",
+        "claim": ".effect cortisoneAcetate .neg (.process s_inflammatoryCytokineProduction)"
+      }
+    },
+    {
+      "id": "T-dexamethasone",
+      "checklist": "treatments",
+      "item_id": "CHEMBL384467",
+      "item_label": "DEXAMETHASONE",
+      "dismech_step": "2",
+      "drug_class": "glucocorticoid receptor agonist",
+      "chembl_mechanism": "Glucocorticoid receptor agonist",
+      "agent": "Dexamethasone",
+      "effect": "lowers",
+      "target": "Inflammatory Cytokine Production (production or release of pro-inflammatory cytokines such as TNF-alpha, IL-1, IL-6)",
+      "meaning": "The drug lowers the production, expression, secretion or release of one or more pro-inflammatory cytokines (for example TNF-alpha, IL-1 beta, IL-6, IL-17, interferon-alpha) by immune or synovial cells. The quote itself must name the drug (a quote naming the drug's active form counts for a salt or ester) and say that it does this. A quote that only says the drug improves disease activity, symptoms or response rates, or only names its drug class without saying what that does, is not the link.",
+      "lean": {
+        "name": "drug_dexamethasone_cytokineProduction",
+        "text": "dexamethasone lowers inflammatory cytokine production",
+        "claim": ".effect dexamethasone .neg (.process s_inflammatoryCytokineProduction)"
+      }
+    },
+    {
+      "id": "T-hydrocortisone",
+      "checklist": "treatments",
+      "item_id": "CHEMBL389621",
+      "item_label": "HYDROCORTISONE",
+      "dismech_step": "2",
+      "drug_class": "glucocorticoid receptor agonist",
+      "chembl_mechanism": "Glucocorticoid receptor agonist",
+      "agent": "Hydrocortisone (cortisol)",
+      "effect": "lowers",
+      "target": "Inflammatory Cytokine Production (production or release of pro-inflammatory cytokines such as TNF-alpha, IL-1, IL-6)",
+      "meaning": "The drug lowers the production, expression, secretion or release of one or more pro-inflammatory cytokines (for example TNF-alpha, IL-1 beta, IL-6, IL-17, interferon-alpha) by immune or synovial cells. The quote itself must name the drug (a quote naming the drug's active form counts for a salt or ester) and say that it does this. A quote that only says the drug improves disease activity, symptoms or response rates, or only names its drug class without saying what that does, is not the link.",
+      "lean": {
+        "name": "drug_hydrocortisone_cytokineProduction",
+        "text": "hydrocortisone lowers inflammatory cytokine production",
+        "claim": ".effect hydrocortisone .neg (.process s_inflammatoryCytokineProduction)"
+      }
+    },
+    {
+      "id": "T-prednisone",
+      "checklist": "treatments",
+      "item_id": "CHEMBL635",
+      "item_label": "PREDNISONE",
+      "dismech_step": "2",
+      "drug_class": "glucocorticoid receptor agonist",
+      "chembl_mechanism": "Glucocorticoid receptor agonist",
+      "agent": "Prednisone",
+      "effect": "lowers",
+      "target": "Inflammatory Cytokine Production (production or release of pro-inflammatory cytokines such as TNF-alpha, IL-1, IL-6)",
+      "meaning": "The drug lowers the production, expression, secretion or release of one or more pro-inflammatory cytokines (for example TNF-alpha, IL-1 beta, IL-6, IL-17, interferon-alpha) by immune or synovial cells. The quote itself must name the drug (a quote naming the drug's active form counts for a salt or ester) and say that it does this. A quote that only says the drug improves disease activity, symptoms or response rates, or only names its drug class without saying what that does, is not the link.",
+      "lean": {
+        "name": "drug_prednisone_cytokineProduction",
+        "text": "prednisone lowers inflammatory cytokine production",
+        "claim": ".effect prednisone .neg (.process s_inflammatoryCytokineProduction)"
+      }
+    },
+    {
+      "id": "T-methylprednisolone",
+      "checklist": "treatments",
+      "item_id": "CHEMBL650",
+      "item_label": "METHYLPREDNISOLONE",
+      "dismech_step": "2",
+      "drug_class": "glucocorticoid receptor agonist",
+      "chembl_mechanism": "Glucocorticoid receptor agonist",
+      "agent": "Methylprednisolone",
+      "effect": "lowers",
+      "target": "Inflammatory Cytokine Production (production or release of pro-inflammatory cytokines such as TNF-alpha, IL-1, IL-6)",
+      "meaning": "The drug lowers the production, expression, secretion or release of one or more pro-inflammatory cytokines (for example TNF-alpha, IL-1 beta, IL-6, IL-17, interferon-alpha) by immune or synovial cells. The quote itself must name the drug (a quote naming the drug's active form counts for a salt or ester) and say that it does this. A quote that only says the drug improves disease activity, symptoms or response rates, or only names its drug class without saying what that does, is not the link.",
+      "lean": {
+        "name": "drug_methylprednisolone_cytokineProduction",
+        "text": "methylprednisolone lowers inflammatory cytokine production",
+        "claim": ".effect methylprednisolone .neg (.process s_inflammatoryCytokineProduction)"
+      }
+    },
+    {
+      "id": "T-etanercept",
+      "checklist": "treatments",
+      "item_id": "CHEMBL1201572",
+      "item_label": "ETANERCEPT",
+      "dismech_step": "8",
+      "drug_class": "TNF-alpha inhibitor",
+      "chembl_mechanism": "TNF-alpha inhibitor",
+      "agent": "Etanercept",
+      "effect": "lowers",
+      "target": "Cytokine-mediated signalling (JAK/STAT Signaling step; cytokine receptor signalling by TNF, IL-6, IL-1 and the Janus kinases)",
+      "meaning": "The drug blocks TNF-alpha signalling: it binds or neutralises TNF-alpha so that the cytokine cannot act on its receptors. The quote itself must name the drug (a quote naming the drug's active form counts for a salt or ester) and say that it does this. A quote that only says the drug improves disease activity, symptoms or response rates, or only names its drug class without saying what that does, is not the link.",
+      "lean": {
+        "name": "drug_etanercept_cytokineSignalling",
+        "text": "etanercept lowers cytokine-mediated signalling",
+        "claim": ".effect etanercept .neg (.process s_jakSTATSignaling)"
+      }
+    },
+    {
+      "id": "T-adalimumab",
+      "checklist": "treatments",
+      "item_id": "CHEMBL1201580",
+      "item_label": "ADALIMUMAB",
+      "dismech_step": "8",
+      "drug_class": "TNF-alpha inhibitor",
+      "chembl_mechanism": "TNF-alpha inhibitor",
+      "agent": "Adalimumab",
+      "effect": "lowers",
+      "target": "Cytokine-mediated signalling (JAK/STAT Signaling step; cytokine receptor signalling by TNF, IL-6, IL-1 and the Janus kinases)",
+      "meaning": "The drug blocks TNF-alpha signalling: it binds or neutralises TNF-alpha so that the cytokine cannot act on its receptors. The quote itself must name the drug (a quote naming the drug's active form counts for a salt or ester) and say that it does this. A quote that only says the drug improves disease activity, symptoms or response rates, or only names its drug class without saying what that does, is not the link.",
+      "lean": {
+        "name": "drug_adalimumab_cytokineSignalling",
+        "text": "adalimumab lowers cytokine-mediated signalling",
+        "claim": ".effect adalimumab .neg (.process s_jakSTATSignaling)"
+      }
+    },
+    {
+      "id": "T-infliximab",
+      "checklist": "treatments",
+      "item_id": "CHEMBL1201581",
+      "item_label": "INFLIXIMAB",
+      "dismech_step": "8",
+      "drug_class": "TNF-alpha inhibitor",
+      "chembl_mechanism": "TNF-alpha inhibitor",
+      "agent": "Infliximab",
+      "effect": "lowers",
+      "target": "Cytokine-mediated signalling (JAK/STAT Signaling step; cytokine receptor signalling by TNF, IL-6, IL-1 and the Janus kinases)",
+      "meaning": "The drug blocks TNF-alpha signalling: it binds or neutralises TNF-alpha so that the cytokine cannot act on its receptors. The quote itself must name the drug (a quote naming the drug's active form counts for a salt or ester) and say that it does this. A quote that only says the drug improves disease activity, symptoms or response rates, or only names its drug class without saying what that does, is not the link.",
+      "lean": {
+        "name": "drug_infliximab_cytokineSignalling",
+        "text": "infliximab lowers cytokine-mediated signalling",
+        "claim": ".effect infliximab .neg (.process s_jakSTATSignaling)"
+      }
+    },
+    {
+      "id": "T-certolizumabPegol",
+      "checklist": "treatments",
+      "item_id": "CHEMBL1201831",
+      "item_label": "CERTOLIZUMAB PEGOL",
+      "dismech_step": "8",
+      "drug_class": "TNF-alpha inhibitor",
+      "chembl_mechanism": "TNF-alpha inhibitor",
+      "agent": "Certolizumab pegol",
+      "effect": "lowers",
+      "target": "Cytokine-mediated signalling (JAK/STAT Signaling step; cytokine receptor signalling by TNF, IL-6, IL-1 and the Janus kinases)",
+      "meaning": "The drug blocks TNF-alpha signalling: it binds or neutralises TNF-alpha so that the cytokine cannot act on its receptors. The quote itself must name the drug (a quote naming the drug's active form counts for a salt or ester) and say that it does this. A quote that only says the drug improves disease activity, symptoms or response rates, or only names its drug class without saying what that does, is not the link.",
+      "lean": {
+        "name": "drug_certolizumabPegol_cytokineSignalling",
+        "text": "certolizumab pegol lowers cytokine-mediated signalling",
+        "claim": ".effect certolizumabPegol .neg (.process s_jakSTATSignaling)"
+      }
+    },
+    {
+      "id": "T-golimumab",
+      "checklist": "treatments",
+      "item_id": "CHEMBL1201833",
+      "item_label": "GOLIMUMAB",
+      "dismech_step": "8",
+      "drug_class": "TNF-alpha inhibitor",
+      "chembl_mechanism": "TNF-alpha inhibitor",
+      "agent": "Golimumab",
+      "effect": "lowers",
+      "target": "Cytokine-mediated signalling (JAK/STAT Signaling step; cytokine receptor signalling by TNF, IL-6, IL-1 and the Janus kinases)",
+      "meaning": "The drug blocks TNF-alpha signalling: it binds or neutralises TNF-alpha so that the cytokine cannot act on its receptors. The quote itself must name the drug (a quote naming the drug's active form counts for a salt or ester) and say that it does this. A quote that only says the drug improves disease activity, symptoms or response rates, or only names its drug class without saying what that does, is not the link.",
+      "lean": {
+        "name": "drug_golimumab_cytokineSignalling",
+        "text": "golimumab lowers cytokine-mediated signalling",
+        "claim": ".effect golimumab .neg (.process s_jakSTATSignaling)"
+      }
+    },
+    {
+      "id": "T-tocilizumab",
+      "checklist": "treatments",
+      "item_id": "CHEMBL1237022",
+      "item_label": "TOCILIZUMAB",
+      "dismech_step": "8",
+      "drug_class": "interleukin-6 receptor antagonist",
+      "chembl_mechanism": "Interleukin-6 receptor alpha subunit inhibitor",
+      "agent": "Tocilizumab",
+      "effect": "lowers",
+      "target": "Cytokine-mediated signalling (JAK/STAT Signaling step; cytokine receptor signalling by TNF, IL-6, IL-1 and the Janus kinases)",
+      "meaning": "The drug blocks interleukin-6 signalling: it binds the IL-6 receptor (membrane-bound or soluble) and stops IL-6 from signalling. The quote itself must name the drug (a quote naming the drug's active form counts for a salt or ester) and say that it does this. A quote that only says the drug improves disease activity, symptoms or response rates, or only names its drug class without saying what that does, is not the link.",
+      "lean": {
+        "name": "drug_tocilizumab_cytokineSignalling",
+        "text": "tocilizumab lowers cytokine-mediated signalling",
+        "claim": ".effect tocilizumab .neg (.process s_jakSTATSignaling)"
+      }
+    },
+    {
+      "id": "T-sarilumab",
+      "checklist": "treatments",
+      "item_id": "CHEMBL2108730",
+      "item_label": "SARILUMAB",
+      "dismech_step": "8",
+      "drug_class": "interleukin-6 receptor antagonist",
+      "chembl_mechanism": "Interleukin-6 receptor alpha subunit antagonist",
+      "agent": "Sarilumab",
+      "effect": "lowers",
+      "target": "Cytokine-mediated signalling (JAK/STAT Signaling step; cytokine receptor signalling by TNF, IL-6, IL-1 and the Janus kinases)",
+      "meaning": "The drug blocks interleukin-6 signalling: it binds the IL-6 receptor (membrane-bound or soluble) and stops IL-6 from signalling. The quote itself must name the drug (a quote naming the drug's active form counts for a salt or ester) and say that it does this. A quote that only says the drug improves disease activity, symptoms or response rates, or only names its drug class without saying what that does, is not the link.",
+      "lean": {
+        "name": "drug_sarilumab_cytokineSignalling",
+        "text": "sarilumab lowers cytokine-mediated signalling",
+        "claim": ".effect sarilumab .neg (.process s_jakSTATSignaling)"
+      }
+    },
+    {
+      "id": "T-anakinra",
+      "checklist": "treatments",
+      "item_id": "CHEMBL1201570",
+      "item_label": "ANAKINRA",
+      "dismech_step": "8",
+      "drug_class": "interleukin-1 receptor antagonist",
+      "chembl_mechanism": "Interleukin-1 receptor antagonist",
+      "agent": "Anakinra",
+      "effect": "lowers",
+      "target": "Cytokine-mediated signalling (JAK/STAT Signaling step; cytokine receptor signalling by TNF, IL-6, IL-1 and the Janus kinases)",
+      "meaning": "The drug blocks interleukin-1 signalling: it binds the IL-1 type I receptor and competitively stops IL-1 alpha and IL-1 beta from signalling. The quote itself must name the drug (a quote naming the drug's active form counts for a salt or ester) and say that it does this. A quote that only says the drug improves disease activity, symptoms or response rates, or only names its drug class without saying what that does, is not the link.",
+      "lean": {
+        "name": "drug_anakinra_cytokineSignalling",
+        "text": "anakinra lowers cytokine-mediated signalling",
+        "claim": ".effect anakinra .neg (.process s_jakSTATSignaling)"
+      }
+    },
+    {
+      "id": "T-baricitinib",
+      "checklist": "treatments",
+      "item_id": "CHEMBL2105759",
+      "item_label": "BARICITINIB",
+      "dismech_step": "8",
+      "drug_class": "Janus kinase (JAK) inhibitor",
+      "chembl_mechanism": "Tyrosine-protein kinase JAK1 inhibitor; Tyrosine-protein kinase JAK2 inhibitor",
+      "agent": "Baricitinib",
+      "effect": "lowers",
+      "target": "Cytokine-mediated signalling (JAK/STAT Signaling step; cytokine receptor signalling by TNF, IL-6, IL-1 and the Janus kinases)",
+      "meaning": "The drug blocks cytokine receptor signalling: it inhibits one or more Janus kinases (JAK1, JAK2, JAK3, TYK2) and so the JAK/STAT signalling of cytokines (for example STAT phosphorylation). The quote itself must name the drug (a quote naming the drug's active form counts for a salt or ester) and say that it does this. A quote that only says the drug improves disease activity, symptoms or response rates, or only names its drug class without saying what that does, is not the link.",
+      "lean": {
+        "name": "drug_baricitinib_cytokineSignalling",
+        "text": "baricitinib lowers cytokine-mediated signalling",
+        "claim": ".effect baricitinib .neg (.process s_jakSTATSignaling)"
+      }
+    },
+    {
+      "id": "T-tofacitinib",
+      "checklist": "treatments",
+      "item_id": "CHEMBL221959",
+      "item_label": "TOFACITINIB",
+      "dismech_step": "8",
+      "drug_class": "Janus kinase (JAK) inhibitor",
+      "chembl_mechanism": "Janus Kinase (JAK) inhibitor",
+      "agent": "Tofacitinib",
+      "effect": "lowers",
+      "target": "Cytokine-mediated signalling (JAK/STAT Signaling step; cytokine receptor signalling by TNF, IL-6, IL-1 and the Janus kinases)",
+      "meaning": "The drug blocks cytokine receptor signalling: it inhibits one or more Janus kinases (JAK1, JAK2, JAK3, TYK2) and so the JAK/STAT signalling of cytokines (for example STAT phosphorylation). The quote itself must name the drug (a quote naming the drug's active form counts for a salt or ester) and say that it does this. A quote that only says the drug improves disease activity, symptoms or response rates, or only names its drug class without saying what that does, is not the link.",
+      "lean": {
+        "name": "drug_tofacitinib_cytokineSignalling",
+        "text": "tofacitinib lowers cytokine-mediated signalling",
+        "claim": ".effect tofacitinib .neg (.process s_jakSTATSignaling)"
+      }
+    },
+    {
+      "id": "T-filgotinib",
+      "checklist": "treatments",
+      "item_id": "CHEMBL3301607",
+      "item_label": "FILGOTINIB",
+      "dismech_step": "8",
+      "drug_class": "Janus kinase (JAK) inhibitor",
+      "chembl_mechanism": "Tyrosine-protein kinase JAK3 inhibitor; Tyrosine-protein kinase JAK1 inhibitor; Tyrosine-protein kinase JAK2 inhibitor; Tyrosine-protein kinase TYK2 inhibitor",
+      "agent": "Filgotinib",
+      "effect": "lowers",
+      "target": "Cytokine-mediated signalling (JAK/STAT Signaling step; cytokine receptor signalling by TNF, IL-6, IL-1 and the Janus kinases)",
+      "meaning": "The drug blocks cytokine receptor signalling: it inhibits one or more Janus kinases (JAK1, JAK2, JAK3, TYK2) and so the JAK/STAT signalling of cytokines (for example STAT phosphorylation). The quote itself must name the drug (a quote naming the drug's active form counts for a salt or ester) and say that it does this. A quote that only says the drug improves disease activity, symptoms or response rates, or only names its drug class without saying what that does, is not the link.",
+      "lean": {
+        "name": "drug_filgotinib_cytokineSignalling",
+        "text": "filgotinib lowers cytokine-mediated signalling",
+        "claim": ".effect filgotinib .neg (.process s_jakSTATSignaling)"
+      }
+    },
+    {
+      "id": "T-upadacitinib",
+      "checklist": "treatments",
+      "item_id": "CHEMBL3622821",
+      "item_label": "UPADACITINIB",
+      "dismech_step": "8",
+      "drug_class": "Janus kinase (JAK) inhibitor",
+      "chembl_mechanism": "Tyrosine-protein kinase JAK3 inhibitor; Tyrosine-protein kinase JAK1 inhibitor; Tyrosine-protein kinase JAK2 inhibitor; Tyrosine-protein kinase TYK2 inhibitor",
+      "agent": "Upadacitinib",
+      "effect": "lowers",
+      "target": "Cytokine-mediated signalling (JAK/STAT Signaling step; cytokine receptor signalling by TNF, IL-6, IL-1 and the Janus kinases)",
+      "meaning": "The drug blocks cytokine receptor signalling: it inhibits one or more Janus kinases (JAK1, JAK2, JAK3, TYK2) and so the JAK/STAT signalling of cytokines (for example STAT phosphorylation). The quote itself must name the drug (a quote naming the drug's active form counts for a salt or ester) and say that it does this. A quote that only says the drug improves disease activity, symptoms or response rates, or only names its drug class without saying what that does, is not the link.",
+      "lean": {
+        "name": "drug_upadacitinib_cytokineSignalling",
+        "text": "upadacitinib lowers cytokine-mediated signalling",
+        "claim": ".effect upadacitinib .neg (.process s_jakSTATSignaling)"
+      }
+    },
+    {
+      "id": "T-hydroxychloroquine",
+      "checklist": "treatments",
+      "item_id": "CHEMBL1535",
+      "item_label": "HYDROXYCHLOROQUINE",
+      "dismech_step": "2",
+      "drug_class": "antimalarial; Toll-like receptor 7 and 9 antagonist",
+      "chembl_mechanism": "Toll-like receptor 9 antagonist; Toll-like receptor 7 antagonist; Ferriprotoporphyrin IX inhibitor",
+      "agent": "Hydroxychloroquine",
+      "effect": "lowers",
+      "target": "Inflammatory Cytokine Production (production or release of pro-inflammatory cytokines such as TNF-alpha, IL-1, IL-6)",
+      "meaning": "The drug lowers the production, expression, secretion or release of one or more pro-inflammatory cytokines (for example TNF-alpha, IL-1 beta, IL-6, IL-17, interferon-alpha) by immune or synovial cells. The quote itself must name the drug (a quote naming the drug's active form counts for a salt or ester) and say that it does this. A quote that only says the drug improves disease activity, symptoms or response rates, or only names its drug class without saying what that does, is not the link.",
+      "lean": {
+        "name": "drug_hydroxychloroquine_cytokineProduction",
+        "text": "hydroxychloroquine lowers inflammatory cytokine production",
+        "claim": ".effect hydroxychloroquine .neg (.process s_inflammatoryCytokineProduction)"
+      }
+    },
+    {
+      "id": "T-methotrexate",
+      "checklist": "treatments",
+      "item_id": "CHEMBL34259",
+      "item_label": "METHOTREXATE",
+      "dismech_step": "2",
+      "drug_class": "antifolate (dihydrofolate reductase inhibitor)",
+      "chembl_mechanism": "Dihydrofolate reductase inhibitor",
+      "agent": "Methotrexate",
+      "effect": "lowers",
+      "target": "Inflammatory Cytokine Production (production or release of pro-inflammatory cytokines such as TNF-alpha, IL-1, IL-6)",
+      "meaning": "The drug lowers the production, expression, secretion or release of one or more pro-inflammatory cytokines (for example TNF-alpha, IL-1 beta, IL-6, IL-17, interferon-alpha) by immune or synovial cells. The quote itself must name the drug (a quote naming the drug's active form counts for a salt or ester) and say that it does this. A quote that only says the drug improves disease activity, symptoms or response rates, or only names its drug class without saying what that does, is not the link.",
+      "lean": {
+        "name": "drug_methotrexate_cytokineProduction",
+        "text": "methotrexate lowers inflammatory cytokine production",
+        "claim": ".effect methotrexate .neg (.process s_inflammatoryCytokineProduction)"
+      }
+    },
+    {
+      "id": "T-sulfasalazine",
+      "checklist": "treatments",
+      "item_id": "CHEMBL421",
+      "item_label": "SULFASALAZINE",
+      "dismech_step": "2",
+      "drug_class": "sulfonamide-salicylate (ChEMBL: cyclooxygenase and 5-lipoxygenase inhibitor)",
+      "chembl_mechanism": "Cyclooxygenase inhibitor; Arachidonate 5-lipoxygenase inhibitor",
+      "agent": "Sulfasalazine",
+      "effect": "lowers",
+      "target": "Inflammatory Cytokine Production (production or release of pro-inflammatory cytokines such as TNF-alpha, IL-1, IL-6)",
+      "meaning": "The drug lowers the production, expression, secretion or release of one or more pro-inflammatory cytokines (for example TNF-alpha, IL-1 beta, IL-6, IL-17, interferon-alpha) by immune or synovial cells. The quote itself must name the drug (a quote naming the drug's active form counts for a salt or ester) and say that it does this. A quote that only says the drug improves disease activity, symptoms or response rates, or only names its drug class without saying what that does, is not the link.",
+      "lean": {
+        "name": "drug_sulfasalazine_cytokineProduction",
+        "text": "sulfasalazine lowers inflammatory cytokine production",
+        "claim": ".effect sulfasalazine .neg (.process s_inflammatoryCytokineProduction)"
+      }
+    },
+    {
+      "id": "T-auranofin",
+      "checklist": "treatments",
+      "item_id": "CHEMBL1366",
+      "item_label": "AURANOFIN",
+      "dismech_step": "2",
+      "drug_class": "gold compound (ChEMBL: mechanism unknown)",
+      "chembl_mechanism": "Unknown",
+      "agent": "Auranofin",
+      "effect": "lowers",
+      "target": "Inflammatory Cytokine Production (production or release of pro-inflammatory cytokines such as TNF-alpha, IL-1, IL-6)",
+      "meaning": "The drug lowers the production, expression, secretion or release of one or more pro-inflammatory cytokines (for example TNF-alpha, IL-1 beta, IL-6, IL-17, interferon-alpha) by immune or synovial cells. The quote itself must name the drug (a quote naming the drug's active form counts for a salt or ester) and say that it does this. A quote that only says the drug improves disease activity, symptoms or response rates, or only names its drug class without saying what that does, is not the link.",
+      "lean": {
+        "name": "drug_auranofin_cytokineProduction",
+        "text": "auranofin lowers inflammatory cytokine production",
+        "claim": ".effect auranofin .neg (.process s_inflammatoryCytokineProduction)"
+      }
+    },
+    {
+      "id": "T-abatacept",
+      "checklist": "treatments",
+      "item_id": "CHEMBL1201823",
+      "item_label": "ABATACEPT",
+      "dismech_step": "1",
+      "drug_class": "T-cell co-stimulation blocker (CTLA4-Ig; binds CD80 and CD86)",
+      "chembl_mechanism": "T-lymphocyte activation antigen CD86 inhibitor; T-lymphocyte activation antigen CD80 inhibitor",
+      "agent": "Abatacept",
+      "effect": "lowers",
+      "target": "Autoimmune Response (T-cell activation and proliferation)",
+      "meaning": "The drug lowers T-cell activation: it binds CD80 and CD86 on antigen-presenting cells and blocks CD28 co-stimulation of T cells. The quote itself must name the drug (a quote naming the drug's active form counts for a salt or ester) and say that it does this. A quote that only says the drug improves disease activity, symptoms or response rates, or only names its drug class without saying what that does, is not the link.",
+      "lean": {
+        "name": "drug_abatacept_autoimmuneResponse",
+        "text": "abatacept lowers the autoimmune response",
+        "claim": ".effect abatacept .neg (.phenotype s_autoimmuneResponse)"
+      }
+    },
+    {
+      "id": "T-leflunomide",
+      "checklist": "treatments",
+      "item_id": "CHEMBL960",
+      "item_label": "LEFLUNOMIDE",
+      "dismech_step": "1",
+      "drug_class": "dihydroorotate dehydrogenase inhibitor (pyrimidine synthesis)",
+      "chembl_mechanism": "Dihydroorotate dehydrogenase inhibitor",
+      "agent": "Leflunomide",
+      "effect": "lowers",
+      "target": "Autoimmune Response (activated lymphocyte proliferation)",
+      "meaning": "The drug lowers the autoimmune lymphocyte response: it inhibits the proliferation (or activation) of T or B lymphocytes, for example by blocking nucleotide synthesis. The quote itself must name the drug (a quote naming the drug's active form counts for a salt or ester) and say that it does this. A quote that only says the drug improves disease activity, symptoms or response rates, or only names its drug class without saying what that does, is not the link.",
+      "lean": {
+        "name": "drug_leflunomide_autoimmuneResponse",
+        "text": "leflunomide lowers the autoimmune response",
+        "claim": ".effect leflunomide .neg (.phenotype s_autoimmuneResponse)"
+      }
+    },
+    {
+      "id": "T-azathioprine",
+      "checklist": "treatments",
+      "item_id": "CHEMBL1542",
+      "item_label": "AZATHIOPRINE",
+      "dismech_step": "1",
+      "drug_class": "purine synthesis inhibitor",
+      "chembl_mechanism": "DNA inhibitor; Amidophosphoribosyltransferase inhibitor",
+      "agent": "Azathioprine",
+      "effect": "lowers",
+      "target": "Autoimmune Response (activated lymphocyte proliferation)",
+      "meaning": "The drug lowers the autoimmune lymphocyte response: it inhibits the proliferation (or activation) of T or B lymphocytes, for example by blocking nucleotide synthesis. The quote itself must name the drug (a quote naming the drug's active form counts for a salt or ester) and say that it does this. A quote that only says the drug improves disease activity, symptoms or response rates, or only names its drug class without saying what that does, is not the link.",
+      "lean": {
+        "name": "drug_azathioprine_autoimmuneResponse",
+        "text": "azathioprine lowers the autoimmune response",
+        "claim": ".effect azathioprine .neg (.phenotype s_autoimmuneResponse)"
+      }
+    },
+    {
+      "id": "T-cyclosporine",
+      "checklist": "treatments",
+      "item_id": "CHEMBL160",
+      "item_label": "CYCLOSPORINE",
+      "dismech_step": "1",
+      "drug_class": "calcineurin inhibitor (binds cyclophilin)",
+      "chembl_mechanism": "Cyclophilin A modulator",
+      "agent": "Cyclosporine",
+      "effect": "lowers",
+      "target": "Autoimmune Response (T-cell activation and proliferation)",
+      "meaning": "The drug lowers T-cell activation: it binds cyclophilin, inhibits calcineurin, and so blocks T-cell activation or IL-2 production. The quote itself must name the drug (a quote naming the drug's active form counts for a salt or ester) and say that it does this. A quote that only says the drug improves disease activity, symptoms or response rates, or only names its drug class without saying what that does, is not the link.",
+      "lean": {
+        "name": "drug_cyclosporine_autoimmuneResponse",
+        "text": "cyclosporine lowers the autoimmune response",
+        "claim": ".effect cyclosporine .neg (.phenotype s_autoimmuneResponse)"
+      }
+    },
+    {
+      "id": "T-rituximab",
+      "checklist": "treatments",
+      "item_id": "CHEMBL1201576",
+      "item_label": "RITUXIMAB",
+      "dismech_step": "11",
+      "drug_class": "anti-CD20 monoclonal antibody",
+      "chembl_mechanism": "B-lymphocyte antigen CD20 binding agent",
+      "agent": "Rituximab",
+      "effect": "lowers",
+      "target": "B Cell and Plasma Cell Responses",
+      "meaning": "The drug lowers B cell responses: it binds CD20 and depletes B cells (by antibody- or complement-dependent cytotoxicity or apoptosis), lowering B cell numbers or autoantibody production. The quote itself must name the drug (a quote naming the drug's active form counts for a salt or ester) and say that it does this. A quote that only says the drug improves disease activity, symptoms or response rates, or only names its drug class without saying what that does, is not the link.",
+      "lean": {
+        "name": "drug_rituximab_bCells",
+        "text": "rituximab lowers B cell and plasma cell responses",
+        "claim": ".effect rituximab .neg (.phenotype s_bCellAndPlasmaCellResponses)"
+      }
+    },
+    {
+      "id": "T-penicillamine",
+      "checklist": "treatments",
+      "item_id": "CHEMBL1430",
+      "item_label": "PENICILLAMINE",
+      "drug_class": "copper chelating agent",
+      "chembl_mechanism": "Copper chelating agent",
+      "agent": "Penicillamine",
+      "effect": "lowers",
+      "target": "Rheumatoid factor positivity (serum rheumatoid factor titre)",
+      "meaning": "The drug lowers rheumatoid factor: treatment reduces serum rheumatoid factor titres (IgM rheumatoid factor) in rheumatoid arthritis. The quote itself must name the drug (a quote naming the drug's active form counts for a salt or ester) and say that it does this. A quote that only says the drug improves disease activity, symptoms or response rates, or only names its drug class without saying what that does, is not the link.",
+      "lean": {
+        "name": "drug_penicillamine_rheumatoidFactor",
+        "text": "penicillamine lowers rheumatoid factor",
+        "claim": ".effect penicillamine .neg (.phenotype rheumatoidFactorPositive)"
+      }
+    },
+    {
+      "id": "G-PTPN22",
+      "checklist": "genes",
+      "item_id": "HGNC:9652",
+      "item_label": "PTPN22",
+      "dismech_step": "1",
+      "agent": "PTPN22 (LYP phosphatase)",
+      "effect": "lowers",
+      "target": "Autoimmune Response (T-cell and B-cell receptor signalling and activation)",
+      "meaning": "PTPN22's phosphatase LYP restrains antigen-receptor signalling and activation of T cells (and B cells); the RA-risk variant R620W (1858T) alters this restraint and the deletion of autoreactive lymphocytes. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with rheumatoid arthritis alone is not the link.",
+      "lean": {
+        "name": "gene_PTPN22_autoimmuneResponse",
+        "text": "PTPN22 lowers the autoimmune response",
+        "claim": ".effect g_ptpn22 .neg (.phenotype s_autoimmuneResponse)"
+      }
+    },
+    {
+      "id": "G-CTLA4",
+      "checklist": "genes",
+      "item_id": "HGNC:2505",
+      "item_label": "CTLA4",
+      "dismech_step": "1",
+      "agent": "CTLA4 (CTLA-4)",
+      "effect": "lowers",
+      "target": "Autoimmune Response (T-cell activation)",
+      "meaning": "CTLA-4 inhibits T-cell activation, for example by competing with CD28 for CD80 and CD86; loss of CTLA-4 causes uncontrolled T-cell activation and autoimmunity. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with rheumatoid arthritis alone is not the link.",
+      "lean": {
+        "name": "gene_CTLA4_autoimmuneResponse",
+        "text": "CTLA4 lowers the autoimmune response",
+        "claim": ".effect g_ctla4 .neg (.phenotype s_autoimmuneResponse)"
+      }
+    },
+    {
+      "id": "G-ETS1",
+      "checklist": "genes",
+      "item_id": "HGNC:3488",
+      "item_label": "ETS1",
+      "dismech_step": "1",
+      "agent": "ETS1",
+      "effect": "lowers",
+      "target": "Autoimmune Response (T-helper 17 differentiation and autoreactive lymphocyte activation)",
+      "meaning": "The transcription factor ETS1 restrains T-helper 17 differentiation and B-cell differentiation into plasma cells; ETS1-deficient T cells make more IL-17 and ETS1-deficient mice develop autoimmunity. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with rheumatoid arthritis alone is not the link.",
+      "lean": {
+        "name": "gene_ETS1_autoimmuneResponse",
+        "text": "ETS1 lowers the autoimmune response",
+        "claim": ".effect g_ets1 .neg (.phenotype s_autoimmuneResponse)"
+      }
+    },
+    {
+      "id": "G-BACH2",
+      "checklist": "genes",
+      "item_id": "HGNC:14078",
+      "item_label": "BACH2",
+      "dismech_step": "1",
+      "agent": "BACH2",
+      "effect": "lowers",
+      "target": "Autoimmune Response (effector T-cell differentiation)",
+      "meaning": "The transcription factor BACH2 restrains effector T-cell differentiation and supports regulatory T cells; BACH2 deficiency causes effector T-cell expansion and autoimmunity. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with rheumatoid arthritis alone is not the link.",
+      "lean": {
+        "name": "gene_BACH2_autoimmuneResponse",
+        "text": "BACH2 lowers the autoimmune response",
+        "claim": ".effect g_bach2 .neg (.phenotype s_autoimmuneResponse)"
+      }
+    },
+    {
+      "id": "G-STAT4",
+      "checklist": "genes",
+      "item_id": "HGNC:11365",
+      "item_label": "STAT4",
+      "dismech_step": "8",
+      "agent": "STAT4",
+      "effect": "raises",
+      "target": "Cytokine-mediated signalling (JAK/STAT Signaling step)",
+      "meaning": "STAT4 carries the signal of IL-12, IL-23 and type I interferon receptors (it is phosphorylated by JAKs and drives target genes such as IFN-gamma); loss of STAT4 abolishes IL-12 signalling. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with rheumatoid arthritis alone is not the link.",
+      "lean": {
+        "name": "gene_STAT4_cytokineSignalling",
+        "text": "STAT4 raises cytokine-mediated signalling",
+        "claim": ".effect g_stat4 .pos (.process s_jakSTATSignaling)"
+      }
+    },
+    {
+      "id": "G-IL6R",
+      "checklist": "genes",
+      "item_id": "HGNC:6019",
+      "item_label": "IL6R",
+      "dismech_step": "8",
+      "agent": "IL6R (IL-6 receptor alpha)",
+      "effect": "raises",
+      "target": "Cytokine-mediated signalling (JAK/STAT Signaling step)",
+      "meaning": "The IL-6 receptor binds IL-6 and, with gp130, starts IL-6 signalling through JAK and STAT3; IL6R variants or blockade that lower the receptor lower IL-6 signalling. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with rheumatoid arthritis alone is not the link.",
+      "lean": {
+        "name": "gene_IL6R_cytokineSignalling",
+        "text": "IL6R raises cytokine-mediated signalling",
+        "claim": ".effect g_il6r .pos (.process s_jakSTATSignaling)"
+      }
+    },
+    {
+      "id": "G-TYK2",
+      "checklist": "genes",
+      "item_id": "HGNC:12440",
+      "item_label": "TYK2",
+      "dismech_step": "8",
+      "agent": "TYK2",
+      "effect": "raises",
+      "target": "Cytokine-mediated signalling (JAK/STAT Signaling step)",
+      "meaning": "The Janus kinase TYK2 carries signals of IL-12, IL-23 and type I interferon receptors (STAT phosphorylation); TYK2 deficiency or the protective P1104A variant lowers this signalling. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with rheumatoid arthritis alone is not the link.",
+      "lean": {
+        "name": "gene_TYK2_cytokineSignalling",
+        "text": "TYK2 raises cytokine-mediated signalling",
+        "claim": ".effect g_tyk2 .pos (.process s_jakSTATSignaling)"
+      }
+    },
+    {
+      "id": "G-TNFAIP3",
+      "checklist": "genes",
+      "item_id": "HGNC:11896",
+      "item_label": "TNFAIP3",
+      "dismech_step": "9",
+      "agent": "TNFAIP3 (A20)",
+      "effect": "lowers",
+      "target": "NF-kB Activation",
+      "meaning": "The ubiquitin-editing enzyme A20 (TNFAIP3) terminates NF-kB activation; A20 deficiency causes sustained NF-kB activation and arthritis in mice. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with rheumatoid arthritis alone is not the link.",
+      "lean": {
+        "name": "gene_TNFAIP3_nfkb",
+        "text": "TNFAIP3 lowers NF-kB activation",
+        "claim": ".effect g_tnfaip3 .neg (.phenotype s_nfBActivation)"
+      }
+    },
+    {
+      "id": "G-REL",
+      "checklist": "genes",
+      "item_id": "HGNC:9954",
+      "item_label": "REL",
+      "dismech_step": "9",
+      "agent": "REL (c-Rel)",
+      "effect": "raises",
+      "target": "NF-kB Activation (NF-kB transcriptional activity)",
+      "meaning": "c-Rel, encoded by REL, is an NF-kB subunit: c-Rel-containing NF-kB dimers drive NF-kB target genes; loss of c-Rel lowers NF-kB-dependent transcription. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with rheumatoid arthritis alone is not the link.",
+      "lean": {
+        "name": "gene_REL_nfkb",
+        "text": "REL raises NF-kB activation",
+        "claim": ".effect g_rel .pos (.phenotype s_nfBActivation)"
+      }
+    },
+    {
+      "id": "G-PADI4",
+      "checklist": "genes",
+      "item_id": "HGNC:18368",
+      "item_label": "PADI4",
+      "dismech_step": "10",
+      "agent": "PADI4 (PAD4)",
+      "effect": "raises",
+      "target": "Neutrophil Extracellular Trap Formation",
+      "meaning": "Peptidylarginine deiminase 4 citrullinates histones and is required for neutrophil extracellular trap formation; PAD4 knockout or inhibition abolishes or lowers NET formation. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with rheumatoid arthritis alone is not the link.",
+      "lean": {
+        "name": "gene_PADI4_nets",
+        "text": "PADI4 raises neutrophil extracellular trap formation",
+        "claim": ".effect g_padi4 .pos (.process s_neutrophilExtracellularTrapFormation)"
+      }
+    },
+    {
+      "id": "G-PADI2",
+      "checklist": "genes",
+      "item_id": "HGNC:18341",
+      "item_label": "PADI2",
+      "dismech_step": "12",
+      "agent": "PADI2 (PAD2)",
+      "effect": "raises",
+      "target": "Mucosal Origins and Dysbiosis (protein citrullination at mucosal sites such as lung and gums)",
+      "meaning": "Peptidylarginine deiminase 2 citrullinates proteins at mucosal sites (lung, periodontium, airways), making the citrullinated antigens that break tolerance in rheumatoid arthritis. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with rheumatoid arthritis alone is not the link.",
+      "lean": {
+        "name": "gene_PADI2_mucosa",
+        "text": "PADI2 raises mucosal citrullination",
+        "claim": ".effect g_padi2 .pos (.phenotype s_mucosalOriginsAndDysbiosis)"
+      }
+    },
+    {
+      "id": "G-IRF4",
+      "checklist": "genes",
+      "item_id": "HGNC:6119",
+      "item_label": "IRF4",
+      "dismech_step": "11",
+      "agent": "IRF4",
+      "effect": "raises",
+      "target": "B Cell and Plasma Cell Responses (plasma cell differentiation and antibody production)",
+      "meaning": "The transcription factor IRF4 is required for plasma cell differentiation and class switching; IRF4-deficient B cells fail to become plasma cells. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with rheumatoid arthritis alone is not the link.",
+      "lean": {
+        "name": "gene_IRF4_bCells",
+        "text": "IRF4 raises B cell and plasma cell responses",
+        "claim": ".effect g_irf4 .pos (.phenotype s_bCellAndPlasmaCellResponses)"
+      }
+    }
+  ]
+}
