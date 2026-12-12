@@ -48,7 +48,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 - G2.9f papers for the 46 OMIM-disease inborn-error rows: Opus, delegated thread, 2026-12-12 14:40 UTC.
 - G2.16b checked lineage quotes for the 33 cells: Opus, delegated thread, 2026-12-12 16:42 UTC.
->>>>>>> a877f88 (Board: G1.9m done (PR 79))
+- G3.10b RA step-to-symptom links: Fable, delegated thread, 2026-12-12 17:5x UTC.
 
 ## Ready
 
