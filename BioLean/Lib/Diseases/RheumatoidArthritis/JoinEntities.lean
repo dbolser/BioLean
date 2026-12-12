@@ -2,7 +2,7 @@ import BioLean
 import BioLean.Lib.Diseases.RheumatoidArthritis.SymptomEntities
 
 /-!
-# Entities for joining rheumatoid arthritis's checklist treatments to its model (task G3.8c)
+# Entities for joining rheumatoid arthritis's checklist treatments and genes to its model (tasks G3.8c, G3.8d)
 
 One chemical entity per checklist drug with a link in `data/evidence/rheumatoid_arthritis_join_links.json`,
 carrying its ChEMBL compound id (`data/diseases/checklists/rheumatoid_arthritis/treatments.tsv`). The coverage
@@ -62,5 +62,18 @@ def azathioprine : Entity .chemical := ⟨"CHEMBL.COMPOUND:CHEMBL1542", "azathio
 def cyclosporine : Entity .chemical := ⟨"CHEMBL.COMPOUND:CHEMBL160", "cyclosporine"⟩
 def rituximab : Entity .chemical := ⟨"CHEMBL.COMPOUND:CHEMBL1201576", "rituximab"⟩
 def penicillamine : Entity .chemical := ⟨"CHEMBL.COMPOUND:CHEMBL1430", "penicillamine"⟩
+
+/-! Checklist genes the DisMech skeleton lacks, placed on a step by their GO annotations (G3.8d,
+`data/diseases/joins/gene_steps.tsv`). The coverage script finds a gene by its HGNC id. -/
+def g_il12b : Entity .gene := ⟨"HGNC:5970", "IL12B"⟩
+def g_il23r : Entity .gene := ⟨"HGNC:19100", "IL23R"⟩
+def g_il12rb2 : Entity .gene := ⟨"HGNC:5972", "IL12RB2"⟩
+def g_gata3 : Entity .gene := ⟨"HGNC:4172", "GATA3"⟩
+def g_irf5 : Entity .gene := ⟨"HGNC:6120", "IRF5"⟩
+def g_tnfsf4 : Entity .gene := ⟨"HGNC:11934", "TNFSF4"⟩
+def g_ccn4 : Entity .gene := ⟨"HGNC:12769", "CCN4"⟩
+def g_icos : Entity .gene := ⟨"HGNC:5351", "ICOS"⟩
+def g_nfkbia : Entity .gene := ⟨"HGNC:7797", "NFKBIA"⟩
+def g_eomes : Entity .gene := ⟨"HGNC:3372", "EOMES"⟩
 
 end BioLean.Diseases.RheumatoidArthritis

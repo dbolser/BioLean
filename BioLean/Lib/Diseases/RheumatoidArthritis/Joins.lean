@@ -6,7 +6,7 @@ One derivation per checklist gene, treatment or symptom whose link has a stateme
 namespace BioLean.Diseases.RheumatoidArthritis
 open Derivation
 
--- drug_tolmetin_arthralgia: no statement, no join.
+-- drug_tolmetin_arthralgia: a treatment stated directly on its target; the statement is the join.
 -- drug_nabumetone_arthralgia: a treatment stated directly on its target; the statement is the join.
 -- drug_oxaprozin_arthralgia: a treatment stated directly on its target; the statement is the join.
 -- drug_celecoxib_arthralgia: a treatment stated directly on its target; the statement is the join.
@@ -22,7 +22,7 @@ open Derivation
 -- drug_indomethacin_arthralgia: no statement, no join.
 -- drug_etodolac_arthralgia: a treatment stated directly on its target; the statement is the join.
 -- drug_valdecoxib_arthralgia: no statement, no join.
--- drug_diflunisal_arthralgia: no statement, no join.
+-- drug_diflunisal_arthralgia: a treatment stated directly on its target; the statement is the join.
 -- drug_aceclofenac_arthralgia: a treatment stated directly on its target; the statement is the join.
 -- drug_methylprednisoloneHemisuccinate_cytokineProduction: a treatment stated directly on its target; the statement is the join.
 -- drug_dexamethasonePhosphoricAcid_cytokineProduction: a treatment stated directly on its target; the statement is the join.
@@ -58,9 +58,9 @@ open Derivation
 -- drug_penicillamine_rheumatoidFactor: no statement, no join.
 def join_gene_PTPN22_autoimmuneResponse : Derivation (.effect g_ptpn22 .neg (.phenotype s_autoimmuneResponse)) := lit gene_PTPN22_autoimmuneResponse
 def join_gene_CTLA4_autoimmuneResponse : Derivation (.effect g_ctla4 .neg (.phenotype s_autoimmuneResponse)) := lit gene_CTLA4_autoimmuneResponse
--- gene_ETS1_autoimmuneResponse: no statement, no join.
+def join_gene_ETS1_autoimmuneResponse : Derivation (.effect g_ets1 .neg (.phenotype s_autoimmuneResponse)) := lit gene_ETS1_autoimmuneResponse
 def join_gene_BACH2_autoimmuneResponse : Derivation (.effect g_bach2 .neg (.phenotype s_autoimmuneResponse)) := lit gene_BACH2_autoimmuneResponse
--- gene_STAT4_cytokineSignalling: no statement, no join.
+def join_gene_STAT4_cytokineSignalling : Derivation (.effect g_stat4 .pos (.process s_jakSTATSignaling)) := lit gene_STAT4_cytokineSignalling
 def join_gene_IL6R_cytokineSignalling : Derivation (.effect g_il6r .pos (.process s_jakSTATSignaling)) := lit gene_IL6R_cytokineSignalling
 def join_gene_TYK2_cytokineSignalling : Derivation (.effect g_tyk2 .pos (.process s_jakSTATSignaling)) := lit gene_TYK2_cytokineSignalling
 def join_gene_TNFAIP3_nfkb : Derivation (.effect g_tnfaip3 .neg (.phenotype s_nfBActivation)) := lit gene_TNFAIP3_nfkb
@@ -68,5 +68,15 @@ def join_gene_TNFAIP3_nfkb : Derivation (.effect g_tnfaip3 .neg (.phenotype s_nf
 def join_gene_PADI4_nets : Derivation (.effect g_padi4 .pos (.process s_neutrophilExtracellularTrapFormation)) := lit gene_PADI4_nets
 def join_gene_PADI2_mucosa : Derivation (.effect g_padi2 .pos (.phenotype s_mucosalOriginsAndDysbiosis)) := lit gene_PADI2_mucosa
 def join_gene_IRF4_bCells : Derivation (.effect g_irf4 .pos (.phenotype s_bCellAndPlasmaCellResponses)) := lit gene_IRF4_bCells
+def join_gene_IL12B_cytokines : Derivation (.effect g_il12b .pos (.process s_inflammatoryCytokineProduction)) := lit gene_IL12B_cytokines
+def join_gene_IL23R_cytokines : Derivation (.effect g_il23r .pos (.process s_inflammatoryCytokineProduction)) := lit gene_IL23R_cytokines
+def join_gene_IL12RB2_cytokines : Derivation (.effect g_il12rb2 .pos (.process s_inflammatoryCytokineProduction)) := lit gene_IL12RB2_cytokines
+def join_gene_GATA3_cytokines : Derivation (.effect g_gata3 .pos (.process s_inflammatoryCytokineProduction)) := lit gene_GATA3_cytokines
+def join_gene_IRF5_cytokines : Derivation (.effect g_irf5 .pos (.process s_inflammatoryCytokineProduction)) := lit gene_IRF5_cytokines
+def join_gene_TNFSF4_cytokines : Derivation (.effect g_tnfsf4 .pos (.process s_inflammatoryCytokineProduction)) := lit gene_TNFSF4_cytokines
+def join_gene_CCN4_cytokines : Derivation (.effect g_ccn4 .pos (.process s_inflammatoryCytokineProduction)) := lit gene_CCN4_cytokines
+def join_gene_ICOS_autoimmuneResponse : Derivation (.effect g_icos .pos (.phenotype s_autoimmuneResponse)) := lit gene_ICOS_autoimmuneResponse
+def join_gene_NFKBIA_nfkb : Derivation (.effect g_nfkbia .neg (.phenotype s_nfBActivation)) := lit gene_NFKBIA_nfkb
+def join_gene_EOMES_leukocyteActivation : Derivation (.effect g_eomes .pos (.process s_synovialCellularHeterogeneity)) := lit gene_EOMES_leukocyteActivation
 
 end BioLean.Diseases.RheumatoidArthritis

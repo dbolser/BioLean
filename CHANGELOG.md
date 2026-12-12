@@ -2,6 +2,16 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-13 (G3.8d: rheumatoid arthritis, the last genes and treatments)
+
+- **Genes 7 to 16 of 72 (9.7 to 22.2 percent), treatments 30 to 33 of 55; RA's lowest share 9.7 to 22.2 percent
+  (genes and symptoms tie).** Rule 4 first: the 60 unjoined genes were never searched (no entity in the model), and
+  GWAS Catalog, Open Targets, DisGeNET and ClinVar give gene to disease, not gene to step. GO annotations do: the new
+  `gene_steps.py` places 29 of RA's 72 genes on a step, 18 with the paper of an experiment as seed. 8 of 10 GO-placed
+  genes joined; STAT4 joined at 48 papers. Randomised-trial seeds (`trial_seeds.py`) joined aceclofenac; six NSAIDs
+  stay one paper short because trials say "pain", not "joint pain". Opus kept 72 of Haiku's 83 sound quotes.
+  `docs/g3-joins.md`, "G3.8d".
+
 ## 2026-12-12 (G3.10c: rheumatoid arthritis's DisMech step links, signed and searched)
 
 - **RA steps 4 to 9 of 16 (25.0 to 56.2 percent); symptoms (10 of 45), genes (7 of 72) and treatments (30 of 55) do
@@ -13,6 +23,8 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
   and neutrophil hypercitrullination on a derivation to a joined symptom (anemia, osteolysis, ACPA, rheumatoid factor). No gene link chains through a
   step link to a symptom at the bar: only PADI2's would, and PADI2 is one paper short. 24 of the 28 kept quotes are
   from reviews; one is about osteoarthritis. `docs/g3-joins.md`, "G3.10c".
+||||||| parent of fa4df45 (G3.8d: RA genes from GO annotations, trial seeds for treatments (genes 7 to 16 of 72))
+
 
 ## 2026-12-12 (G3.10d: rheumatoid arthritis, the symptom search finished)
 

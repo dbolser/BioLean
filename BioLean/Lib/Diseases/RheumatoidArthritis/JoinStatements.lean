@@ -7,7 +7,13 @@ the cited paper. No person has checked these marks. -/
 
 namespace BioLean.Diseases.RheumatoidArthritis
 
--- drug_tolmetin_arthralgia: no sound quote, no statement.
+def drug_tolmetin_arthralgia : Statement where
+  id := "drug_tolmetin_arthralgia"
+  text := "tolmetin lowers joint pain"
+  claim := .effect tolmetin .neg (.phenotype arthralgia)
+  evidence := [
+    { pmid := 776539, year := 1976, kind := .observational, polarity := .supports, note := "In a 6-week open study in 24 patients with rheumatoid arthritis, tolmetin was shown to have analgesic and anti-inflammatory activity at daily doses in excess of 1200 mg per day and produced statistically significant reductions in overall joint pain, walking time and articular index." }
+  ]
 
 def drug_nabumetone_arthralgia : Statement where
   id := "drug_nabumetone_arthralgia"
@@ -82,6 +88,7 @@ def drug_ketoprofen_arthralgia : Statement where
   text := "ketoprofen lowers joint pain"
   claim := .effect ketoprofen .neg (.phenotype arthralgia)
   evidence := [
+    { pmid := 20133510, year := 2010, kind := .observational, polarity := .supports, note := "The ketoprofen patch was more effective than placebo for relieving persistent local joint pain in patients with rheumatoid arthritis." },
     { pmid := 41108024, year := 2025, kind := .review, polarity := .refutes, note := "In contrast, ibuprofen 400 mg by mouth three times daily and ketoprofen 50 mg by mouth three times daily showed little to no improvement in pain scores [16]." }
   ]
 
@@ -100,14 +107,21 @@ def drug_etodolac_arthralgia : Statement where
 
 -- drug_valdecoxib_arthralgia: no sound quote, no statement.
 
--- drug_diflunisal_arthralgia: no sound quote, no statement.
+def drug_diflunisal_arthralgia : Statement where
+  id := "drug_diflunisal_arthralgia"
+  text := "diflunisal lowers joint pain"
+  claim := .effect diflunisal .neg (.phenotype arthralgia)
+  evidence := [
+    { pmid := 2692819, year := 1989, kind := .observational, polarity := .supports, note := "Diflunisal (500 mg orally, twice daily) and naproxen (375 mg orally, twice daily) were compared for efficacy and tolerability in a 12-week open-label study in 33 patients with active rheumatoid arthritis (RA). Both drugs resulted in marked reduction in the number of swollen, tender, and painful joints and comparable improvement in patients' assessment of disease activity and pain." }
+  ]
 
 def drug_aceclofenac_arthralgia : Statement where
   id := "drug_aceclofenac_arthralgia"
   text := "aceclofenac lowers joint pain"
   claim := .effect aceclofenac .neg (.phenotype arthralgia)
   evidence := [
-    { pmid := 34876850, year := 2021, kind := .review, polarity := .supports, note := "Aceclofenac 100 mg twice daily was at least as effective as diclofenac, indomethacin, ketoprofen, and tenoxicam in reducing pain intensity and joint inflammation, and improving morning stiffness and hand grip strength in four 12- to 24-week, randomized clinical trials in patients with confirmed active RA (see Table 4 for dosage details)." }
+    { pmid := 8778950, year := 1996, kind := .observational, polarity := .supports, note := "Pain at rest was relieved in 65.3% of aceclofenac-treated patients and in 67.1% of those treated with indomethacin (n.s.)." },
+    { pmid := 8853164, year := 1996, kind := .observational, polarity := .supports, note := "Treatment with aceclofenac was effective in improving the Ritchie articular index (predetermined primary end point), duration of morning stiffness, joint swelling, ARA functional class, patient's and physician's global assessments, and pain." }
   ]
 
 def drug_methylprednisoloneHemisuccinate_cytokineProduction : Statement where
@@ -115,7 +129,9 @@ def drug_methylprednisoloneHemisuccinate_cytokineProduction : Statement where
   text := "methylprednisolone hemisuccinate lowers inflammatory cytokine production"
   claim := .effect methylprednisoloneHemisuccinate .neg (.process s_inflammatoryCytokineProduction)
   evidence := [
-    { pmid := 16260722, year := 2005, kind := .mechanistic, polarity := .supports, note := "Although high-dose EPO and MPSS suppressed proinflammatory cytokines within the injured spinal cord, only EPO was associated with reduced microglial infiltration, attenuated scar formation, and sustained neurological improvement." }
+    { pmid := 16260722, year := 2005, kind := .mechanistic, polarity := .supports, note := "Although high-dose EPO and MPSS suppressed proinflammatory cytokines within the injured spinal cord, only EPO was associated with reduced microglial infiltration, attenuated scar formation, and sustained neurological improvement." },
+    { pmid := 17909718, year := 2007, kind := .observational, polarity := .supports, note := "Intravenous methylprednisolone administration before hepatic resection significantly reduced systemic inflammatory cytokine release." },
+    { pmid := 42330243, year := 2026, kind := .inVitro, polarity := .supports, note := "Lidocaine, methylprednisolone, and methylprednisolone acetate suppressed TNF-α-induced IL-6 expression." }
   ]
 
 def drug_dexamethasonePhosphoricAcid_cytokineProduction : Statement where
@@ -165,6 +181,8 @@ def drug_hydrocortisone_cytokineProduction : Statement where
   text := "hydrocortisone lowers inflammatory cytokine production"
   claim := .effect hydrocortisone .neg (.process s_inflammatoryCytokineProduction)
   evidence := [
+    { pmid := 2281828, year := 1990, kind := .inVitro, polarity := .supports, note := "Dihydrotestosterone in concentrations of up to 10(-6) M had no effect on TNF release in any patient group, whereas hydrocortisone at 10(-6) M was a potent inhibitor of TNF release in all groups." },
+    { pmid := 41053867, year := 2025, kind := .mechanistic, polarity := .supports, note := "Long-term use of hydrocortisone resulted in a number of changes, such as the damage of testicular tissue, the decreasing of the number of spermatogonia in all three phases, a selective effect on spermatocytes in proliferative phase only, the decreasing of the number of sperm cells in all three phases, the down regulation of IL-2, IL-6 and TNF-ɑ both in the serum and testicular tissue of male juvenile mice." },
     { pmid := 43041386, year := 2026, kind := .review, polarity := .supports, note := "Modern guidelines demonstrate that 60–100 mg daily hydrocortisone effectively suppresses inflammatory cytokine production while minimizing hypothalamic–pituitary–adrenal axis suppression (18, 19)." }
   ]
 
@@ -413,7 +431,13 @@ def gene_CTLA4_autoimmuneResponse : Statement where
     { pmid := 42510861, year := 2026, kind := .observational, polarity := .supports, note := "CTLA 4 inhibits autoreactive T-cell responses by binding CD80/CD86 ligands with higher affinity than CD28, thereby delivering inhibitory signals [18,19]." }
   ]
 
--- gene_ETS1_autoimmuneResponse: no sound quote, no statement.
+def gene_ETS1_autoimmuneResponse : Statement where
+  id := "gene_ETS1_autoimmuneResponse"
+  text := "ETS1 lowers the autoimmune response"
+  claim := .effect g_ets1 .neg (.phenotype s_autoimmuneResponse)
+  evidence := [
+    { pmid := 43149587, year := 2026, kind := .mechanistic, polarity := .supports, note := "Accordingly, ETS1 hypomorphic mice show impaired Th1 differentiation and enhanced Th17 responses, suggesting a plausible role for ETS1 in PsA pathogenesis109." }
+  ]
 
 def gene_BACH2_autoimmuneResponse : Statement where
   id := "gene_BACH2_autoimmuneResponse"
@@ -425,7 +449,14 @@ def gene_BACH2_autoimmuneResponse : Statement where
     { pmid := 43075044, year := 2026, kind := .review, polarity := .supports, note := "Declining BACH2 weakens repression of effector differentiation programs." }
   ]
 
--- gene_STAT4_cytokineSignalling: no sound quote, no statement.
+def gene_STAT4_cytokineSignalling : Statement where
+  id := "gene_STAT4_cytokineSignalling"
+  text := "STAT4 raises cytokine-mediated signalling"
+  claim := .effect g_stat4 .pos (.process s_jakSTATSignaling)
+  evidence := [
+    { pmid := 39575235, year := 2024, kind := .review, polarity := .supports, note := "Studies have indicated that JAK activation most likely results in the phosphorylation of tyrosine residue 693 on STAT4, which facilitates STAT4 dimerization and nuclear translocation. Mutation at this site completely abrogates IL-12-induced STAT4 transcriptional activity." },
+    { pmid := 41781377, year := 2026, kind := .mechanistic, polarity := .supports, note := "Stat4-deficient (Stat4-/-) mice are viable and fertile; however, they display an impaired response to IL-12-mediated signaling, resulting in inhibited T helper 1 (Th1) activation and subsequent immune system abnormalities." }
+  ]
 
 def gene_IL6R_cytokineSignalling : Statement where
   id := "gene_IL6R_cytokineSignalling"
@@ -485,6 +516,129 @@ def gene_IRF4_bCells : Statement where
   evidence := [
     { pmid := 42806691, year := 2026, kind := .review, polarity := .supports, note := "Plasma cell differentiation requires the up‐regulation of the master transcription factor IRF4 [99]. The deletion of Irf4 in activated B cells using Cγ1‐cre mice suppressed their differentiation into plasmablasts and plasma cells [100]." },
     { pmid := 42685883, year := 2027, kind := .review, polarity := .supports, note := "Interferon regulatory factor 4 (IRF4) is a lineage-restricted transcription factor essential for plasma cell differentiation and represents an important dependency in multiple myeloma (MM)." }
+  ]
+
+def gene_IL12B_cytokines : Statement where
+  id := "gene_IL12B_cytokines"
+  text := "IL12B raises cytokine production"
+  claim := .effect g_il12b .pos (.process s_inflammatoryCytokineProduction)
+  evidence := [
+    { pmid := 20027291, year := 2009, kind := .inVitro, polarity := .supports, note := "To verify the role of IL-23 in the induction of IFN-γ by supernatants of Salmonella infected Mϕ1, we neutralized IL-23 using an antibody binding the p40 subunit of IL-23. (Note that although the p40 antibody can also neutralize IL-12, we have shown above that no IL-12 was present in these supernatants). When IL-23 was thus neutralized, IFN-γ production was effectively abrogated (Fig. 5B), even when exogenous IL-18 was added (data not shown)." },
+    { pmid := 42746493, year := 2026, kind := .inVitro, polarity := .refutes, note := "Consistent to the suppression of EAE, p40 inhibited the production of both IFN-γ and IL-17 in MBP-primed T cells, suggesting that the presence of p40 may not favor the interaction of IL-12 with IL-12R and IL-23 with IL-23R to turn on signaling pathways for the production of IFN-γ and IL-17." }
+  ]
+
+def gene_IL23R_cytokines : Statement where
+  id := "gene_IL23R_cytokines"
+  text := "IL23R raises cytokine production"
+  claim := .effect g_il23r .pos (.process s_inflammatoryCytokineProduction)
+  evidence := [
+    { pmid := 43032036, year := 2026, kind := .review, polarity := .supports, note := "In CD, IL-23, through IL-23R signaling, drives Th17 cell differentiation and expansion, promotes the production of pro-inflammatory factors such as IL-17, IL-22, and IFN-γ, and directly mediates intestinal inflammatory responses (134)." }
+  ]
+
+def gene_IL12RB2_cytokines : Statement where
+  id := "gene_IL12RB2_cytokines"
+  text := "IL12RB2 raises cytokine production"
+  claim := .effect g_il12rb2 .pos (.process s_inflammatoryCytokineProduction)
+  evidence := [
+    { pmid := 10706670, year := 2000, kind := .inVitro, polarity := .refutes, note := "The expression of IL-12R beta 2 in Th2 cells did not lead to significant levels of IFN-gamma production, although IL-12-mediated STAT signaling and proliferation were restored." },
+    { pmid := 11086056, year := 2000, kind := .mechanistic, polarity := .supports, note := "IL-12R beta 2(-/-) splenocytes were deficient in IFN-gamma secretion when stimulated with either Con A or anti-CD3 mAb in vitro." },
+    { pmid := 42216402, year := 2026, kind := .review, polarity := .supports, note := "IL-2 activates a series of signaling molecules, such as Nuclear Factor-kB (NF-kB) and STAT4, through its receptor subunit IL12RB2, promoting the production of pro-inflammatory Th1 cytokines, including TNF-α and IFN-γ, and enhancing the cytotoxic responses of NK, NKT, and CD8 + T cells." },
+    { pmid := 43117823, year := 2026, kind := .mechanistic, polarity := .supports, note := "Within an identical colonic inflammatory milieu, WT cells executed the pathogenic program, downregulating IL-17A and acquiring IFN-γ and T-bet, whereas Il12rb2- deficient Th17 cells were resistant to transdifferentiation, with markedly reduced IFN-γ+ and IL-17A+IFN-γ+ frequencies, lower T-bet expression, and sustained IL-17A production (Fig. 3 J–L)." }
+  ]
+
+def gene_GATA3_cytokines : Statement where
+  id := "gene_GATA3_cytokines"
+  text := "GATA3 raises cytokine production"
+  claim := .effect g_gata3 .pos (.process s_inflammatoryCytokineProduction)
+  evidence := [
+    { pmid := 15475959, year := 2004, kind := .inVitro, polarity := .supports, note := "Deletion of Gata3 from established T(H)2 cells abolished IL-5 and IL-13 but not IL-4 production." },
+    { pmid := 18162042, year := 2007, kind := .mechanistic, polarity := .supports, note := "GATA3 is sufficient to induce a Th2 phenotype [3] and acts not only through the induction of IL-4, IL-5 and IL-13, the Th2 cytokines, but also through the inhibition of Th1 cell-specific factors [3]." },
+    { pmid := 23063330, year := 2012, kind := .inVitro, polarity := .supports, note := "Ectopic expression of GATA3 in Lin(-)CD127(+)CRTH2(-) cells resulted in induction of CRTH2 and the capacity to produce high amounts of type 2 cytokines in response to TSLP plus IL-33." },
+    { pmid := 41422349, year := 2025, kind := .inVitro, polarity := .supports, note := "Additionally, GATA3 overexpression also elevated the Th2 cell percentage and the IL-5 production, but STEAP4 knockdown reversed these effects (Fig. 7H and J)." },
+    { pmid := 42226044, year := 2026, kind := .mechanistic, polarity := .supports, note := "It is well-established that GATA3, acting as a master transcriptional regulator, is essential for IL-5 and IL-13 production in ILC2s [54]." }
+  ]
+
+def gene_IRF5_cytokines : Statement where
+  id := "gene_IRF5_cytokines"
+  text := "IRF5 raises cytokine production"
+  claim := .effect g_irf5 .pos (.process s_inflammatoryCytokineProduction)
+  evidence := [
+    { pmid := 22412986, year := 2012, kind := .review, polarity := .supports, note := "IRF5 is required for TLR signal transduction to induce proinflammatory cytokines including tumor necrosis factor-α (TNF-α), interleukin-6 (IL-6), and interleukin-12 (IL-12)." },
+    { pmid := 23300459, year := 2013, kind := .mechanistic, polarity := .supports, note := "Although IRF-5 was originally identified as an inducer of inflammatory cytokines (IL-6 and TNF-α) downstream of TLR-7 and MyD88 signaling, subsequent studies suggested that it could contribute to type I IFN production after viral infection [35]–[37]." },
+    { pmid := 24818655, year := 2014, kind := .mechanistic, polarity := .refutes, note := "Surprisingly, Irf5−/− mice showed comparable expressions of Il1b, Il6, Tnfa and P2rx7 to WT mice (Fig. 5a), and a slight inhibition of Ctss expression in Irf5−/− mice was observed (Fig. 5a)." },
+    { pmid := 30984161, year := 2019, kind := .review, polarity := .supports, note := "Enhanced expression of IRF5 in M1 macrophages is required to drive transcription of M1 markers such as IL-12, TNF-α, and IFN-γ and repress IL-10 (128)." },
+    { pmid := 40897707, year := 2025, kind := .inVitro, polarity := .supports, note := "Consistently, IRF5 silencing reduced IL-6, TNF, CD80 and CD86 expression in both HMDM (Supplementary Fig. 5B) and THP-1 macrophages (Fig. 5E–G); while IRF5 overexpression restored TNF and IL-6 expression attenuated by miR-122-5p in both HMDM (Supplementary Fig. 5C) and THP-1 macrophages (Fig. 5H, I)." },
+    { pmid := 40920333, year := 2025, kind := .mechanistic, polarity := .supports, note := "In murine models, IRF5 has been shown to promote the polarization of synovial macrophages toward the M1 phenotype, leading to increased production of TNF and other pro-inflammatory cytokines, including IL-6, IL-12, and IL-23." },
+    { pmid := 40943154, year := 2025, kind := .review, polarity := .supports, note := "IRF5 promotes the polarization of macrophages toward a pro-inflammatory M1 phenotype and controls the expression of several cytokines involved in metabolic inflammation, including TNF-α, IL-6, and IL-12 [2,14,17,18]." },
+    { pmid := 41639423, year := 2026, kind := .mechanistic, polarity := .supports, note := "In addition, IL-6 expression had a similar pattern to IFN-γ expression, with its expression being repressed in Irf5-KO groups." },
+    { pmid := 41677605, year := 2026, kind := .review, polarity := .supports, note := "IRF5 enhances the expression of pro-inflammatory cytokines (IL-12 and IL-23) and suppresses the expression of anti-inflammatory cytokine IL-10 in human M1 macrophages [7]." },
+    { pmid := 41993165, year := 2026, kind := .review, polarity := .supports, note := "The upregulation of IRF5 can increase the production of cytokines like TNF-α and IL-6, which are very important for the disease to get worse and worse." },
+    { pmid := 42343899, year := 2026, kind := .mechanistic, polarity := .supports, note := "Myeloid cell-specific deletion of IRF5 in ApoE−/− mice markedly reduced necrotic core volume by restoring efferocytosis and decreasing pro-inflammatory cytokines production (Lv et al., 2024; Seneviratne et al., 2017; Leipner et al., 2021)." },
+    { pmid := 42759276, year := 2026, kind := .mechanistic, polarity := .supports, note := "Moreover, IRF5 deletion increased anti-inflammatory cytokines (IL-1rn, IL-10, IL-13, IL-17) and decreased pro-inflammatory cytokines (IL-1β, TNF)." },
+    { pmid := 42781718, year := 2026, kind := .review, polarity := .supports, note := "In myeloid cells, IRF5 is a prominent driver of proinflammatory cytokine production, macrophage polarization, migration, and immune cell recruitment." },
+    { pmid := 43048480, year := 2026, kind := .mechanistic, polarity := .supports, note := "In contrast, IRF5 silencing markedly elevated IL-10 levels and reduced TNF-α expression compared to the SE group (*p<0.05)." }
+  ]
+
+def gene_TNFSF4_cytokines : Statement where
+  id := "gene_TNFSF4_cytokines"
+  text := "TNFSF4 raises cytokine production"
+  claim := .effect g_tnfsf4 .pos (.process s_inflammatoryCytokineProduction)
+  evidence := [
+    { pmid := 9378971, year := 1997, kind := .inVitro, polarity := .supports, note := "Both types of Mo-DC expressed OX40L after stimulation through CD40; ligation of OX40L on activated IL-4-Mo-DC enhanced by 4- to 35-fold their cytokine production (TNF-alpha, IL-12 p40, IL-1 beta, and IL-6) and increased CD80, CD86, CD54, and CD40 expression." },
+    { pmid := 10626891, year := 1999, kind := .mechanistic, polarity := .supports, note := "Mice lacking Ox40L exhibit an impaired contact hypersensitivity response, a dendritic cell-dependent T cell-mediated response, due to defects in T cell priming and cytokine production." },
+    { pmid := 20844189, year := 2010, kind := .mechanistic, polarity := .supports, note := "In an animal model of polymicrobial sepsis, a direct role for OX40L in regulating inflammation was indicated by improved survival, decreased cytokine production, and a decrease in remote organ damage in OX40L(-/-) mice." },
+    { pmid := 41561762, year := 2025, kind := .review, polarity := .supports, note := "The binding of OX40L to OX40 on the surface of activated T cells significantly enhanced the proliferation and survival of CD4 + and CD8 + T cells and the secretion of IFN-γ and IL-2, while inhibiting the immunosuppressive activity of regulatory T cells, thereby amplifying the anti-tumor immunity." },
+    { pmid := 41804384, year := 2026, kind := .mechanistic, polarity := .supports, note := "In murine arthritis models, inhibition of OX40L has been shown to reduce synovial inflammation and decrease levels of cytokines such as IL-17 and IFN-γ [7]." },
+    { pmid := 42718826, year := 2026, kind := .inVitro, polarity := .supports, note := "While CTLA-4Ig alone or anti-OX40L alone can reduce MLR-mediated TNFα, IL-4, IL-13, and GMCSF cytokine production at high concentration but not at low concentration, M5542 can reduce these cytokine levels at either high or low concentration." }
+  ]
+
+def gene_CCN4_cytokines : Statement where
+  id := "gene_CCN4_cytokines"
+  text := "CCN4 raises cytokine production"
+  claim := .effect g_ccn4 .pos (.process s_inflammatoryCytokineProduction)
+  evidence := [
+    { pmid := 33192583, year := 2020, kind := .review, polarity := .supports, note := "In synovial fibroblasts of OA, WISP1 can stimulate the integrins αvβ5, PI3K, PKB (Akt), and NF-κB which drive upregulation of IL-6 production (Hou et al., 2013)." },
+    { pmid := 38937782, year := 2024, kind := .inVitro, polarity := .supports, note := "Furthermore, CCN4-dependent IL-6 production was also obliterated in the presence of PI3K (Wortmannin and LY294002), Akt (Akti) and NF-κB (TPCK and PCTC) inhibitors suggesting that CCN4 drives pro-inflammatory cytokine IL-6 release via αVβ5/PI3K/Akt/NF-κB pathway in OA [201]." },
+    { pmid := 41029928, year := 2026, kind := .review, polarity := .supports, note := "In another study it could be shown that CCN4 promotes PI3K, Akt and NF-κB activation via integrin αvβ5 driving IL-6 release [49]." },
+    { pmid := 43161923, year := 2026, kind := .review, polarity := .supports, note := "WISP1 promotes macrophages polarization toward the pro-inflammatory M1 phenotype and enhances the secretion of inflammatory cytokines [64]." }
+  ]
+
+def gene_ICOS_autoimmuneResponse : Statement where
+  id := "gene_ICOS_autoimmuneResponse"
+  text := "ICOS raises the autoimmune response"
+  claim := .effect g_icos .pos (.phenotype s_autoimmuneResponse)
+  evidence := [
+    { pmid := 19098919, year := 2009, kind := .mechanistic, polarity := .supports, note := "Here we show that ICOS-deficient mice had no defect in T(H)-17 differentiation but had fewer T(H)-17 cells after IL-23 stimulation and fewer T(FH) cells." },
+    { pmid := 27135603, year := 2016, kind := .review, polarity := .supports, note := "Alteration of this motif in ICOS or depletion of TBK1 in T cells severely impaired the differentiation of germinal center (GC) TFH cells and the development of GCs, interfered with B cell differentiation and disrupted the development of antibody responses, but the IProx motif and TBK1 were dispensable for the early differentiation of TFH cells." },
+    { pmid := 41007749, year := 2025, kind := .review, polarity := .supports, note := "ICOS is expressed on activated T cells, including Treg cells and follicular helper T (Tfh) cells, and is critical for the differentiation of Th17 lymphocytes [49,50]." },
+    { pmid := 41474629, year := 2026, kind := .review, polarity := .supports, note := "ICOS plays an important role in differentiation and activation of T cells into T follicular helper cells (Tfh) and migration of CXCR5 positive Tfh‐cells from the T‐B cell border into the follicle." },
+    { pmid := 42333263, year := 2026, kind := .observational, polarity := .supports, note := "ICOS signalling is known to be crucial for the generation of Tfh cells, germinal center formation and the production of high‐affinity antibodies." },
+    { pmid := 42510874, year := 2026, kind := .review, polarity := .supports, note := "The ICOS (Inducible Costimulator) Pathway is a member of the CD28 family on activated T-cells that enhance the differentiation of effector T-cells, while also serving a dual purpose in maintaining/supporting the homeostasis and function of regulatory T-cells [27,28]." },
+    { pmid := 42938291, year := 2026, kind := .review, polarity := .supports, note := "ICOS stimulation of memory CD4+ T cells promotes TGF-beta-induced differentiation into CXCR5-PD-1highTph cells, which were shown to be involved in RA pathogenesis through the production of chemokine (C-X-C motif) ligand 13 (CXCL13), a molecule attracting B cells and Interleukin-21, a cytokine promoting the differentiation of plasmablasts" }
+  ]
+
+def gene_NFKBIA_nfkb : Statement where
+  id := "gene_NFKBIA_nfkb"
+  text := "NFKBIA lowers NF-kB activation"
+  claim := .effect g_nfkbia .neg (.phenotype s_nfBActivation)
+  evidence := [
+    { pmid := 11270616, year := 2001, kind := .review, polarity := .supports, note := "NF-kappaB, a heterotrimer composed of p50, p65 (Rel A) and IkappaB alpha, has been shown to be activated by elimination of the regulatory subunit IkappaB alpha from the heterotrimer." },
+    { pmid := 15998793, year := 2005, kind := .mechanistic, polarity := .supports, note := "Remarkably, SCI-induced NF-κB activation was almost completely prevented in GFAP-IκBα-dn mice, where only a mild increase in activated p65 could be detected at 1 and 3 d." },
+    { pmid := 34977871, year := 2021, kind := .review, polarity := .supports, note := "Upon activation, IκBα is phosphorylated by IκB kinase (IKK) complex and ubiquitinated and degraded through the proteasome‐dependent pathway, releasing NF‐κB into the nucleus for transcription to activate target genes." },
+    { pmid := 38813139, year := 2024, kind := .review, polarity := .supports, note := "NFKBIA protein interacts with REL dimers to decrease inflammation by inhibiting NF-kB/REL complexes." },
+    { pmid := 42327742, year := 2026, kind := .inVitro, polarity := .supports, note := "Patient PBMCs exhibited markedly delayed or minimal TNF-α-induced IκBα degradation, and all four mutant proteins more strongly suppressed TNF-α-induced NF-κB reporter activity compared to wild-type IκBα." },
+    { pmid := 42754648, year := 2026, kind := .inVitro, polarity := .supports, note := "In HEI-OC1 cells, overexpression of NFKBIA suppressed the NLRP3 inflammasome and the pro-inflammatory NF-κB/IL-6/STAT3 axis." }
+  ]
+
+def gene_EOMES_leukocyteActivation : Statement where
+  id := "gene_EOMES_leukocyteActivation"
+  text := "EOMES raises leukocyte activation"
+  claim := .effect g_eomes .pos (.process s_synovialCellularHeterogeneity)
+  evidence := [
+    { pmid := 17566017, year := 2007, kind := .inVitro, polarity := .supports, note := "Whereas overexpression of this factor induced perforin but not granzyme expression, siRNA mediated suppression of eomesodermin expression led to significantly reduced IFN-gamma production, perforin levels and cytolytic activity of CD8 T cells." },
+    { pmid := 37279078, year := 2023, kind := .mechanistic, polarity := .supports, note := "ΔT-BET and ΔEOMES single-KO NK cells had significantly impaired IFN-γ and TNF production in response to cytokine stimulation compared with WT NK cells (Figure 3, F and G)." },
+    { pmid := 42553973, year := 2026, kind := .review, polarity := .supports, note := "Analysis of 88 human colorectal tumor specimens demonstrated a significant inverse correlation between Eomes expression and the presence of lymph node metastases (p < 0.02); mechanistically, Eomes was found to control cytolytic activity through direct regulation of perforin and IFN-γ production in tumor-infiltrating CD8+ T cells (Atreya et al., 2007; Rahim et al., 2023)." },
+    { pmid := 42757465, year := 2026, kind := .review, polarity := .refutes, note := "Eomes has also been shown to downregulate the co-stimulatory molecule CD226, which further limits the activation and proliferation of CD8+ T cells." }
   ]
 
 end BioLean.Diseases.RheumatoidArthritis
