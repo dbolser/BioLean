@@ -1,0 +1,39 @@
+{
+ "quotes_compared": 0,
+ "sound_agree": 0,
+ "sound_kappa": null,
+ "sound_confusion": {},
+ "links": [
+  {
+   "link": "L4",
+   "known_papers_sound_support": 4,
+   "our_papers_sound_support": 2,
+   "shared_papers": 0,
+   "known_meets_bar": true,
+   "ours_meets_bar": true,
+   "known_sound_refutes": 1,
+   "our_sound_refutes": 0
+  },
+  {
+   "link": "L8a",
+   "known_papers_sound_support": 3,
+   "our_papers_sound_support": 1,
+   "shared_papers": 0,
+   "known_meets_bar": true,
+   "ours_meets_bar": false,
+   "known_sound_refutes": 0,
+   "our_sound_refutes": 0
+  },
+  {
+   "link": "L8c",
+   "known_papers_sound_support": 3,
+   "our_papers_sound_support": 0,
+   "shared_papers": 0,
+   "known_meets_bar": true,
+   "ours_meets_bar": false,
+   "known_sound_refutes": 1,
+   "our_sound_refutes": 0
+  }
+ ],
+ "links_bar_agree": 1
+}
