@@ -307,7 +307,7 @@ Any time:
 
 ## Done (last 7 days)
 
-- 2026-12-12 pull request PRNUM (G3.13, Opus 5.5): Parkinson's symptoms joined to the model (`docs/g3-joins.md`, "G3.13").
+- 2026-12-12 pull request 47 (G3.13, Opus 5.5): Parkinson's symptoms joined to the model (`docs/g3-joins.md`, "G3.13").
   One statement per symptom, "step raises symptom", chained from nigral neuron loss for motor signs; no core change.
   **Symptoms 4 to 15 of 124 (12.1 percent); Parkinson's lowest share 3.2 to 12.1 percent (still symptoms; steps 15.8).**
   31 of 33 links run, 11 at the 2-paper bar, 13 one paper short. $7.01 ($0.64 a joined symptom, $0.14 a sound
