@@ -5655,4 +5655,1141 @@ def mgi_CL_2000074 : List Statement := [
 `taxonConsistent` reads curies as strings, which the kernel does not reduce. -/
 #guard (mgi_CL_0000084 ++ mgi_CL_0000091 ++ mgi_CL_0000092 ++ mgi_CL_0000094 ++ mgi_CL_0000097 ++ mgi_CL_0000113 ++ mgi_CL_0000129 ++ mgi_CL_0000235 ++ mgi_CL_0000236 ++ mgi_CL_0000451 ++ mgi_CL_0000492 ++ mgi_CL_0000542 ++ mgi_CL_0000545 ++ mgi_CL_0000546 ++ mgi_CL_0000576 ++ mgi_CL_0000581 ++ mgi_CL_0000583 ++ mgi_CL_0000623 ++ mgi_CL_0000624 ++ mgi_CL_0000625 ++ mgi_CL_0000738 ++ mgi_CL_0000767 ++ mgi_CL_0000771 ++ mgi_CL_0000775 ++ mgi_CL_0000782 ++ mgi_CL_0000784 ++ mgi_CL_0000785 ++ mgi_CL_0000786 ++ mgi_CL_0000789 ++ mgi_CL_0000790 ++ mgi_CL_0000794 ++ mgi_CL_0000807 ++ mgi_CL_0000808 ++ mgi_CL_0000809 ++ mgi_CL_0000813 ++ mgi_CL_0000815 ++ mgi_CL_0000817 ++ mgi_CL_0000819 ++ mgi_CL_0000820 ++ mgi_CL_0000822 ++ mgi_CL_0000824 ++ mgi_CL_0000843 ++ mgi_CL_0000844 ++ mgi_CL_0000845 ++ mgi_CL_0000863 ++ mgi_CL_0000890 ++ mgi_CL_0000893 ++ mgi_CL_0000895 ++ mgi_CL_0000899 ++ mgi_CL_0000901 ++ mgi_CL_0000902 ++ mgi_CL_0000909 ++ mgi_CL_0000910 ++ mgi_CL_0000911 ++ mgi_CL_0000912 ++ mgi_CL_0000923 ++ mgi_CL_0000957 ++ mgi_CL_0001057 ++ mgi_CL_0001071 ++ mgi_CL_0002343 ++ mgi_CL_0002404 ++ mgi_CL_0002420 ++ mgi_CL_0002465 ++ mgi_CL_0002467 ++ mgi_CL_0002476 ++ mgi_CL_0002477 ++ mgi_CL_0002629 ++ mgi_CL_0010004 ++ mgi_CL_2000074).all Statement.taxonConsistent
 
+/-! ## Functions from the definition's own text (task G2.17b)
+
+A cheap model read the CL text definition of each cell with a definition paper and a marker but no function, named the
+GO biological process the definition says the cell performs, and checked it against the abstract of each paper the
+definition cites; the quote it gave is in that abstract word for word, and Opus rechecked it and named the species of the
+evidence (`scripts/immunology/def_functions.py`; on a sample of 40 the pipeline agreed with a reading by Opus 5.5 on 38,
+`data/immunology/cell_def_functions_reference.tsv`). Each accepted row gives `cell capable_of process`, with the one
+paper whose abstract supports it; when that evidence is in mouse cells the subject is the cell in a mouse context and
+the evidence item sets `taxon := mouse`, as for MGI's functions above. 6
+statements on 6 cells. -/
+
+def defRelease : String := "Cell Ontology releases/2026-11-13"
+
+/-- A paper whose abstract says the cell does what its CL definition says. ECO:0000304: author statement supported by traceable reference used in manual assertion. -/
+def defText (pmid year : Nat) (phrase quote : String) (taxon : Option (Entity .taxon) := none) : Evidence :=
+  { pmid, year, kind := .review, eco := some "ECO:0000304", taxon,
+    note := s!"CL definition says \"{phrase}\"; the abstract says \"{quote}\" (model-checked, G2.17b); {defRelease}" }
+
+def defStmt (c : Claim) (ev : List Evidence) : Statement :=
+  { id := s!"CLdef-CL:{c}", text := toString c, claim := c, evidence := ev }
+
+def defCapableOfP (a : Entity .cellType) (b : Entity .process) := defStmt (.rel Rel.capableOf a b)
+def defMouseCapableOfP (a : Entity .cellType) (b : Entity .process) := defStmt (.rel Rel.capableOf (inMouse a) b)
+
+/-- long lived plasma cell -/
+def deftext_CL_0000974 : List Statement := [
+  defMouseCapableOfP CL_0000974 GO_0002377
+    [defText 16014527 2005 "secretes immunoglobulin" "long-lived plasma cells survive and continue to produce (auto)antibodies" (some Taxa.mouse)]]
+
+/-- natural helper lymphocyte -/
+def deftext_CL_0002679 : List Statement := [
+  defMouseCapableOfP CL_0002679 GO_0001816
+    [defText 20023630 2010 "produce large amounts of TH2 cytokines" "These cells proliferate in response to IL2 and produce large amounts of T(H)2 cytokines such as IL5, IL6 and IL13." (some Taxa.mouse)]]
+
+/-- lymphoid tissue–inducer cell -/
+def deftext_CL_0011018 : List Statement := [
+  defCapableOfP CL_0011018 GO_0007267
+    [defText 19029905 2009 "interact with mesenchymal cells through lymphotoxin and tumor necrosis factor" "the functional ability to interact with mesenchymal cells through lymphotoxin and tumor necrosis factor"]]
+
+/-- TREM2-positive macrophage -/
+def deftext_CL_4047053 : List Statement := [
+  defMouseCapableOfP CL_4047053 GO_0006909
+    [defText 39369473 2024 "involved in phagocytosis" "by phagocytosing cellular debris and lipid structures" (some Taxa.mouse)]]
+
+/-- granzyme K-associated CD8 T cell -/
+def deftext_CL_4052021 : List Statement := [
+  defCapableOfP CL_4052021 GO_0001816
+    [defText 35704599 2022 "involved in producing pro-inflammatory cytokines" "Functional experiments demonstrate that these GzmK + GzmB + CD8 T cells are major cytokine producers with low cytotoxic potential."]]
+
+/-- uterine natural killer cell 3, human -/
+def deftext_CL_4052053 : List Statement := [
+  defCapableOfP CL_4052053 GO_0032602
+    [defText 31959757 2020 "chemokine secretion" "Following stimulation, dNK2 and dNK3 produce more chemokines than dNK1"]]
+
+#guard (deftext_CL_0000974 ++ deftext_CL_0002679 ++ deftext_CL_0011018 ++ deftext_CL_4047053 ++ deftext_CL_4052021 ++ deftext_CL_4052053).all Statement.taxonConsistent
+
+/-! ## Functions through GO's logical definitions (task G2.17c)
+
+go-plus (GO release 2026-08-05) defines some processes on a cell: T cell activation has primary input T cell,
+basophil chemotaxis results in movement of basophil. A human GAF line annotated to such a term itself, citing a PMID,
+gives the cell a function with that paper and GO code: `capable_of` when the cell does the process or it happens in the
+cell (occurs in, results in movement of, process has causal agent, has participant), `participates_in` when the
+cell is what the process acts on (has primary input, acts on population of). Terms that make the cell (differentiation,
+development, commitment) are left out: the cell is their product. 90 statements on
+28 cells, from 9 GO codes. -/
+
+/-- GO IC through a logical definition: curator inference used in manual assertion (ECO:0000305). -/
+def ldIC (pmid year : Nat) (gene qual prop : String) : Evidence :=
+  { pmid, year, kind := .curatedDb, eco := some "ECO:0000305",
+    note := s!"GO IC: {gene} {qual} this term, which GO defines as {prop} this cell; {goRelease}" }
+
+/-- GO IDA through a logical definition: direct assay evidence used in manual assertion (ECO:0000314). -/
+def ldIDA (pmid year : Nat) (gene qual prop : String) : Evidence :=
+  { pmid, year, kind := .inVitro, eco := some "ECO:0000314",
+    note := s!"GO IDA: {gene} {qual} this term, which GO defines as {prop} this cell; {goRelease}" }
+
+/-- GO IEP through a logical definition: expression pattern evidence used in manual assertion (ECO:0000270). -/
+def ldIEP (pmid year : Nat) (gene qual prop : String) : Evidence :=
+  { pmid, year, kind := .observational, eco := some "ECO:0000270",
+    note := s!"GO IEP: {gene} {qual} this term, which GO defines as {prop} this cell; {goRelease}" }
+
+/-- GO IGI through a logical definition: genetic interaction evidence used in manual assertion (ECO:0000316). -/
+def ldIGI (pmid year : Nat) (gene qual prop : String) : Evidence :=
+  { pmid, year, kind := .mechanistic, eco := some "ECO:0000316",
+    note := s!"GO IGI: {gene} {qual} this term, which GO defines as {prop} this cell; {goRelease}" }
+
+/-- GO IMP through a logical definition: mutant phenotype evidence used in manual assertion (ECO:0000315). -/
+def ldIMP (pmid year : Nat) (gene qual prop : String) : Evidence :=
+  { pmid, year, kind := .mechanistic, eco := some "ECO:0000315",
+    note := s!"GO IMP: {gene} {qual} this term, which GO defines as {prop} this cell; {goRelease}" }
+
+/-- GO IPI through a logical definition: physical interaction evidence used in manual assertion (ECO:0000353). -/
+def ldIPI (pmid year : Nat) (gene qual prop : String) : Evidence :=
+  { pmid, year, kind := .inVitro, eco := some "ECO:0000353",
+    note := s!"GO IPI: {gene} {qual} this term, which GO defines as {prop} this cell; {goRelease}" }
+
+/-- GO ISS through a logical definition: sequence similarity evidence used in manual assertion (ECO:0000250). -/
+def ldISS (pmid year : Nat) (gene qual prop : String) : Evidence :=
+  { pmid, year, kind := .crossSpecies, eco := some "ECO:0000250",
+    note := s!"GO ISS: {gene} {qual} this term, which GO defines as {prop} this cell; {goRelease}" }
+
+/-- GO NAS through a logical definition: author statement without traceable support used in manual assertion (ECO:0000303). -/
+def ldNAS (pmid year : Nat) (gene qual prop : String) : Evidence :=
+  { pmid, year, kind := .hypothesis, eco := some "ECO:0000303",
+    note := s!"GO NAS: {gene} {qual} this term, which GO defines as {prop} this cell; {goRelease}" }
+
+/-- GO TAS through a logical definition: author statement supported by traceable reference used in manual assertion (ECO:0000304). -/
+def ldTAS (pmid year : Nat) (gene qual prop : String) : Evidence :=
+  { pmid, year, kind := .review, eco := some "ECO:0000304",
+    note := s!"GO TAS: {gene} {qual} this term, which GO defines as {prop} this cell; {goRelease}" }
+
+def ldStmt (c : Claim) (ev : List Evidence) : Statement :=
+  { id := s!"GOdef-CL:{c}", text := toString c, claim := c, evidence := ev }
+
+def ldCapableOfP (a : Entity .cellType) (b : Entity .process) := ldStmt (.rel Rel.capableOf a b)
+def ldParticipatesInP (a : Entity .cellType) (b : Entity .process) := ldStmt (.rel ⟨.ro, 56, false⟩ a b)
+
+/-- T cell -/
+def logdef_CL_0000084 : List Statement := [
+  ldCapableOfP CL_0000084 GO_0001768
+    [ldIC 12729902 2003 "UniProtKB:P32248" "involved_in" "occurs in",
+     ldIDA 12729902 2003 "UniProtKB:O00585" "involved_in" "occurs in",
+     ldIDA 12729902 2003 "UniProtKB:Q99731" "involved_in" "occurs in"],
+  ldCapableOfP CL_0000084 GO_0001913
+    [ldIDA 7504010 1993 "UniProtKB:P04439" "involved_in" "process has causal agent",
+     ldIDA 10426993 1999 "UniProtKB:Q29983" "involved_in" "process has causal agent"],
+  ldCapableOfP CL_0000084 GO_0002456
+    [ldNAS 8180467 1994 "UniProtKB:P36915" "involved_in" "process has causal agent",
+     ldIMP 22767497 2012 "UniProtKB:O00478" "involved_in" "process has causal agent",
+     ldIMP 22767497 2012 "UniProtKB:P78410" "involved_in" "process has causal agent",
+     ldNAS 22795646 2013 "UniProtKB:Q4G0T1" "involved_in" "process has causal agent",
+     ldIMP 23086448 2012 "UniProtKB:P15529" "involved_in" "process has causal agent",
+     ldIMP 23086448 2012 "UniProtKB:P78504" "involved_in" "process has causal agent",
+     ldIMP 28011864 2017 "UniProtKB:P32970" "involved_in" "process has causal agent"],
+  ldCapableOfP CL_0000084 GO_0010818
+    [ldIDA 10373330 1999 "UniProtKB:Q9Y258" "involved_in" "results in movement of",
+     ldIDA 10706735 2000 "UniProtKB:P10147" "involved_in" "results in movement of",
+     ldIDA 17088326 2006 "UniProtKB:P12838" "involved_in" "results in movement of",
+     ldIDA 17088326 2006 "UniProtKB:P48061" "involved_in" "results in movement of",
+     ldIDA 17088326 2006 "UniProtKB:P59665" "involved_in" "results in movement of",
+     ldTAS 18278175 2008 "UniProtKB:P48736" "involved_in" "results in movement of",
+     ldIMP 18645041 2008 "UniProtKB:O14625" "involved_in" "results in movement of",
+     ldIMP 18645041 2008 "UniProtKB:P02778" "involved_in" "results in movement of",
+     ldTAS 20940048 2011 "UniProtKB:O00329" "involved_in" "results in movement of",
+     ldIMP 27400149 2016 "UniProtKB:P55011" "involved_in" "results in movement of"],
+  ldParticipatesInP CL_0000084 GO_0031295
+    [ldIDA 8484124 1993 "UniProtKB:P15498" "involved_in" "has primary input",
+     ldTAS 8617933 1996 "UniProtKB:P10747" "involved_in" "has primary input",
+     ldTAS 8617933 1996 "UniProtKB:P29965" "involved_in" "has primary input",
+     ldIDA 9973372 1999 "UniProtKB:O95971" "involved_in" "has primary input",
+     ldIDA 10581077 1999 "UniProtKB:Q9NZQ7" "involved_in" "has primary input",
+     ldIDA 10754304 2000 "UniProtKB:O43557" "involved_in" "has primary input",
+     ldIDA 10754304 2000 "UniProtKB:Q92956" "involved_in" "has primary input",
+     ldIDA 10900005 2000 "UniProtKB:P27487" "involved_in" "has primary input",
+     ldIDA 11272271 2001 "UniProtKB:P25063" "involved_in" "has primary input",
+     ldIDA 11978774 2002 "UniProtKB:O95971" "involved_in" "has primary input",
+     ldIDA 17287217 2007 "UniProtKB:P27487" "involved_in" "has primary input",
+     ldIDA 17287217 2007 "UniProtKB:Q03135" "involved_in" "has primary input",
+     ldIDA 17287217 2007 "UniProtKB:Q9BXL7" "involved_in" "has primary input",
+     ldTAS 18676862 2008 "UniProtKB:P26718" "involved_in" "has primary input",
+     ldIDA 23784006 2013 "UniProtKB:Q96BF3" "involved_in" "has primary input",
+     ldIDA 23784006 2013 "UniProtKB:Q9UM44" "involved_in" "has primary input"],
+  ldParticipatesInP CL_0000084 GO_0042098
+    [ldIDA 8530356 1995 "UniProtKB:P17812" "involved_in" "acts on population of",
+     ldNAS 8978785 1996 "UniProtKB:P16298" "involved_in" "acts on population of",
+     ldNAS 9765287 1998 "UniProtKB:O43557" "involved_in" "acts on population of",
+     ldTAS 19075988 2008 "UniProtKB:P48736" "involved_in" "acts on population of",
+     ldIMP 24870241 2014 "UniProtKB:P17812" "involved_in" "acts on population of",
+     ldIDA 27405666 2016 "UniProtKB:P26038" "involved_in" "acts on population of",
+     ldIMP 29155103 2018 "UniProtKB:O95267" "involved_in" "acts on population of",
+     ldNAS 37167762 2023 "ComplexPortal:CPX-9223" "involved_in" "acts on population of",
+     ldNAS 37167762 2023 "UniProtKB:O43557" "involved_in" "acts on population of",
+     ldNAS 37167762 2023 "UniProtKB:Q92956" "involved_in" "acts on population of"],
+  ldParticipatesInP CL_0000084 GO_0042110
+    [ldNAS 1696686 1990 "UniProtKB:P62942" "involved_in" "has primary input",
+     ldTAS 2471997 1988 "UniProtKB:P06729" "involved_in" "has primary input",
+     ldIDA 7527824 1995 "UniProtKB:P42081" "involved_in" "has primary input",
+     ldIDA 7528188 1994 "UniProtKB:P16070" "involved_in" "has primary input",
+     ldIDA 7568038 1995 "UniProtKB:P62993" "involved_in" "has primary input",
+     ldIDA 7594462 1995 "UniProtKB:P00813" "involved_in" "has primary input",
+     ldIDA 7594462 1995 "UniProtKB:P27487" "involved_in" "has primary input",
+     ldIDA 7737275 1995 "UniProtKB:Q07889" "involved_in" "has primary input",
+     ldIDA 8387892 1993 "UniProtKB:P32970" "involved_in" "has primary input",
+     ldIDA 9642163 1998 "UniProtKB:P39656" "involved_in" "has primary input",
+     ldNAS 9830036 1998 "UniProtKB:P01732" "involved_in" "has primary input",
+     ldNAS 9830036 1998 "UniProtKB:P10966" "involved_in" "has primary input",
+     ldTAS 11005320 2000 "UniProtKB:P16298" "involved_in" "has primary input",
+     ldTAS 11005320 2000 "UniProtKB:Q08209" "involved_in" "has primary input",
+     ldIDA 11259373 2001 "UniProtKB:P16284" "involved_in" "has primary input",
+     ldIDA 11368773 2001 "UniProtKB:O43561" "involved_in" "has primary input",
+     ldTAS 11485208 2001 "UniProtKB:P09564" "involved_in" "has primary input",
+     ldTAS 11567029 2001 "UniProtKB:Q9BXN2" "involved_in" "has primary input",
+     ldIDA 11689561 2002 "UniProtKB:P28907" "involved_in" "has primary input",
+     ldIDA 11891219 2002 "UniProtKB:Q9H6Q3" "acts_upstream_of" "has primary input",
+     ldNAS 11983910 2002 "UniProtKB:O75144" "involved_in" "has primary input",
+     ldIMP 12110186 2002 "UniProtKB:P16333" "involved_in" "has primary input",
+     ldNAS 12110186 2002 "UniProtKB:O43639" "involved_in" "has primary input",
+     ldNAS 12110186 2002 "UniProtKB:P07766" "involved_in" "has primary input",
+     ldTAS 12186560 2002 "UniProtKB:O43561" "involved_in" "has primary input",
+     ldTAS 12186560 2002 "UniProtKB:Q08881" "involved_in" "has primary input",
+     ldTAS 12354383 2002 "UniProtKB:P08575" "involved_in" "has primary input",
+     ldNAS 12374808 2002 "UniProtKB:Q15306" "involved_in" "has primary input",
+     ldNAS 12393901 2002 "UniProtKB:O43557" "involved_in" "has primary input",
+     ldNAS 12407027 2002 "UniProtKB:P09693" "involved_in" "has primary input",
+     ldNAS 12496241 2003 "UniProtKB:Q9NQT8" "involved_in" "has primary input",
+     ldIDA 15371451 2004 "UniProtKB:P10809" "acts_upstream_of_or_within" "has primary input",
+     ldIDA 15466453 2004 "UniProtKB:Q9BZS1" "involved_in" "has primary input",
+     ldIEP 15705585 2005 "UniProtKB:Q7RTR2" "involved_in" "has primary input",
+     ldIDA 17145893 2006 "ComplexPortal:CPX-6741" "involved_in" "has primary input",
+     ldIDA 17145893 2006 "UniProtKB:P01732" "involved_in" "has primary input",
+     ldIDA 17145893 2006 "UniProtKB:P10966" "involved_in" "has primary input",
+     ldIDA 17164250 2007 "UniProtKB:P10809" "acts_upstream_of_or_within" "has primary input",
+     ldTAS 17290298 2007 "UniProtKB:P48736" "involved_in" "has primary input",
+     ldIDA 18256040 2008 "UniProtKB:P10809" "acts_upstream_of_or_within" "has primary input",
+     ldTAS 18309324 2008 "UniProtKB:Q14790" "involved_in" "has primary input",
+     ldIGI 18337562 2008 "UniProtKB:P05112" "involved_in" "has primary input",
+     ldIGI 18337562 2008 "UniProtKB:P10747" "involved_in" "has primary input",
+     ldIDA 18650384 2008 "UniProtKB:Q5T2D2" "involved_in" "has primary input",
+     ldIDA 18650384 2008 "UniProtKB:Q5ZPR3" "involved_in" "has primary input",
+     ldTAS 20135127 2010 "UniProtKB:P43403" "involved_in" "has primary input",
+     ldTAS 20940048 2011 "UniProtKB:O00329" "involved_in" "has primary input",
+     ldIDA 23918985 2013 "UniProtKB:P10747" "involved_in" "has primary input",
+     ldIDA 23918985 2013 "UniProtKB:P33681" "involved_in" "has primary input",
+     ldIPI 24012345 2013 "UniProtKB:O14737" "involved_in" "has primary input",
+     ldIMP 26021297 2015 "UniProtKB:O14966" "involved_in" "has primary input",
+     ldIMP 27776107 2016 "UniProtKB:O95267" "involved_in" "has primary input",
+     ldIDA 28011863 2017 "UniProtKB:P26842" "involved_in" "has primary input",
+     ldIDA 28011863 2017 "UniProtKB:P32970" "involved_in" "has primary input",
+     ldIMP 29155103 2018 "UniProtKB:O95267" "involved_in" "has primary input",
+     ldIDA 34065512 2021 "UniProtKB:P62877" "involved_in" "has primary input",
+     ldIDA 34065512 2021 "UniProtKB:Q13619" "involved_in" "has primary input",
+     ldIDA 34065512 2021 "UniProtKB:Q5T6F0" "involved_in" "has primary input",
+     ldNAS 37167762 2023 "ComplexPortal:CPX-9310" "involved_in" "has primary input",
+     ldNAS 37167762 2023 "UniProtKB:O43557" "involved_in" "has primary input",
+     ldNAS 37167762 2023 "UniProtKB:P36941" "involved_in" "has primary input",
+     ldIDA 38354704 2024 "UniProtKB:P06239" "involved_in" "has primary input",
+     ldIDA 38354704 2024 "UniProtKB:P29350" "involved_in" "has primary input",
+     ldIDA 38354704 2024 "UniProtKB:Q12933" "involved_in" "has primary input",
+     ldIDA 38614099 2024 "UniProtKB:P43403" "involved_in" "has primary input"],
+  ldParticipatesInP CL_0000084 GO_0043029
+    [ldNAS 11483607 2001 "UniProtKB:Q9BZS1" "involved_in" "acts on population of",
+     ldIMP 12153508 2002 "UniProtKB:Q8N5P1" "involved_in" "acts on population of",
+     ldNAS 12393901 2002 "UniProtKB:O43557" "involved_in" "acts on population of",
+     ldIDA 15356130 2004 "ComplexPortal:CPX-95" "involved_in" "acts on population of",
+     ldIDA 15356130 2004 "UniProtKB:P05162" "involved_in" "acts on population of",
+     ldTAS 19290934 2009 "UniProtKB:P52333" "involved_in" "acts on population of",
+     ldIDA 28900043 2017 "UniProtKB:Q6UWK7" "involved_in" "acts on population of"],
+  ldCapableOfP CL_0000084 GO_0050852
+    [ldIDA 1323144 1992 "UniProtKB:P01848" "involved_in" "occurs in",
+     ldIDA 1323144 1992 "UniProtKB:P04234" "involved_in" "occurs in",
+     ldIDA 1323144 1992 "UniProtKB:P07766" "involved_in" "occurs in",
+     ldIDA 1323144 1992 "UniProtKB:P09693" "involved_in" "occurs in",
+     ldIDA 1323144 1992 "UniProtKB:P0DTU4" "involved_in" "occurs in",
+     ldIDA 1323144 1992 "UniProtKB:P20963" "involved_in" "occurs in",
+     ldIDA 2470098 1989 "UniProtKB:P06239" "involved_in" "occurs in",
+     ldIDA 2823150 1987 "UniProtKB:P01730" "involved_in" "occurs in",
+     ldIDA 7509083 1994 "UniProtKB:P20963" "involved_in" "occurs in",
+     ldIDA 7722293 1995 "UniProtKB:P06241" "involved_in" "occurs in",
+     ldIDA 8626696 1996 "UniProtKB:P49770" "involved_in" "occurs in",
+     ldIDA 8626696 1996 "UniProtKB:Q13144" "involved_in" "occurs in",
+     ldIDA 8626696 1996 "UniProtKB:Q14232" "involved_in" "occurs in",
+     ldIDA 8626696 1996 "UniProtKB:Q9NR50" "involved_in" "occurs in",
+     ldIDA 8626696 1996 "UniProtKB:Q9UI10" "involved_in" "occurs in",
+     ldIDA 8681956 1996 "UniProtKB:P06239" "involved_in" "occurs in",
+     ldIDA 8943371 1996 "UniProtKB:P06239" "involved_in" "occurs in",
+     ldIDA 9045636 1997 "UniProtKB:Q07666" "involved_in" "occurs in",
+     ldTAS 9207119 1997 "UniProtKB:O15117" "involved_in" "occurs in",
+     ldNAS 9295052 1997 "UniProtKB:P56945" "involved_in" "occurs in",
+     ldIDA 9489702 1998 "UniProtKB:P43403" "involved_in" "occurs in",
+     ldIDA 10358156 1999 "UniProtKB:P08575" "involved_in" "occurs in",
+     ldIDA 10435578 1999 "UniProtKB:P04439" "involved_in" "occurs in",
+     ldIDA 11368773 2001 "UniProtKB:O43561" "involved_in" "occurs in",
+     ldIDA 11368773 2001 "UniProtKB:P07766" "involved_in" "occurs in",
+     ldIDA 11368773 2001 "UniProtKB:P43403" "involved_in" "occurs in",
+     ldIMP 11909961 2002 "UniProtKB:Q86WV1" "involved_in" "occurs in",
+     ldIDA 15125833 2004 "UniProtKB:O95999" "involved_in" "occurs in",
+     ldIDA 15125833 2004 "UniProtKB:Q9UDY8" "involved_in" "occurs in",
+     ldIMP 15125833 2004 "UniProtKB:P61088" "involved_in" "occurs in",
+     ldIMP 15125833 2004 "UniProtKB:Q9Y4K3" "involved_in" "occurs in",
+     ldNAS 15125833 2004 "UniProtKB:O43318" "involved_in" "occurs in",
+     ldNAS 15125833 2004 "UniProtKB:Q9Y6K9" "involved_in" "occurs in",
+     ldTAS 15557316 2005 "UniProtKB:P08575" "involved_in" "occurs in",
+     ldIMP 16491128 2006 "UniProtKB:O15304" "involved_in" "occurs in",
+     ldIDA 17077180 2006 "UniProtKB:Q9BZL6" "involved_in" "occurs in",
+     ldIDA 17145893 2006 "ComplexPortal:CPX-6741" "involved_in" "occurs in",
+     ldIDA 17145893 2006 "UniProtKB:P01732" "involved_in" "occurs in",
+     ldIDA 17145893 2006 "UniProtKB:P10966" "involved_in" "occurs in",
+     ldIMP 17404263 2007 "UniProtKB:Q07343" "involved_in" "occurs in",
+     ldIMP 17404263 2007 "UniProtKB:Q08499" "involved_in" "occurs in",
+     ldIMP 18641330 2008 "UniProtKB:Q9UJZ1" "acts_upstream_of_or_within" "occurs in",
+     ldIDA 20005846 2009 "UniProtKB:Q96EP0" "involved_in" "occurs in",
+     ldIDA 20005846 2009 "UniProtKB:Q9BYM8" "involved_in" "occurs in",
+     ldTAS 20135127 2010 "UniProtKB:P43403" "involved_in" "occurs in",
+     ldIDA 20551903 2010 "UniProtKB:Q13094" "involved_in" "occurs in",
+     ldTAS 20940048 2011 "UniProtKB:O00329" "involved_in" "occurs in",
+     ldIDA 21918970 2011 "UniProtKB:O00481" "involved_in" "occurs in",
+     ldIDA 23514740 2013 "UniProtKB:Q9Y4K3" "involved_in" "occurs in",
+     ldIMP 25384971 2015 "UniProtKB:Q8TCT6" "involved_in" "occurs in",
+     ldIDA 25907557 2015 "UniProtKB:O43561" "involved_in" "occurs in",
+     ldIDA 25907557 2015 "UniProtKB:P43403" "involved_in" "occurs in",
+     ldIDA 26179882 2015 "UniProtKB:Q8IZ20" "involved_in" "occurs in",
+     ldIMP 26774822 2016 "UniProtKB:Q6P3S1" "involved_in" "occurs in",
+     ldIMP 27335501 2016 "UniProtKB:Q5VWT5" "involved_in" "occurs in",
+     ldISS 27400149 2016 "UniProtKB:Q9H4A3" "involved_in" "occurs in",
+     ldNAS 29789755 2018 "ComplexPortal:CPX-6482" "involved_in" "occurs in",
+     ldNAS 29789755 2018 "ComplexPortal:CPX-6581" "involved_in" "occurs in",
+     ldNAS 29789755 2018 "UniProtKB:A0A5B9" "involved_in" "occurs in",
+     ldNAS 29789755 2018 "UniProtKB:P01848" "involved_in" "occurs in",
+     ldNAS 29789755 2018 "UniProtKB:P01850" "involved_in" "occurs in",
+     ldNAS 29789755 2018 "UniProtKB:P04234" "involved_in" "occurs in",
+     ldNAS 29789755 2018 "UniProtKB:P07766" "involved_in" "occurs in",
+     ldNAS 29789755 2018 "UniProtKB:P09693" "involved_in" "occurs in",
+     ldNAS 29789755 2018 "UniProtKB:P20963" "involved_in" "occurs in",
+     ldNAS 30976362 2019 "ComplexPortal:CPX-6582" "involved_in" "occurs in",
+     ldNAS 30976362 2019 "ComplexPortal:CPX-6603" "involved_in" "occurs in",
+     ldNAS 30976362 2019 "UniProtKB:B7Z8K6" "involved_in" "occurs in",
+     ldNAS 30976362 2019 "UniProtKB:P03986" "involved_in" "occurs in",
+     ldNAS 30976362 2019 "UniProtKB:P07766" "involved_in" "occurs in",
+     ldNAS 30976362 2019 "UniProtKB:P09693" "involved_in" "occurs in",
+     ldNAS 30976362 2019 "UniProtKB:P0CF51" "involved_in" "occurs in",
+     ldNAS 30976362 2019 "UniProtKB:P20963" "involved_in" "occurs in",
+     ldIMP 32098969 2020 "UniProtKB:O14526" "involved_in" "occurs in",
+     ldIDA 32341563 2020 "UniProtKB:P01911" "involved_in" "occurs in",
+     ldIDA 32341563 2020 "UniProtKB:P01920" "involved_in" "occurs in",
+     ldIDA 32341563 2020 "UniProtKB:P04440" "involved_in" "occurs in",
+     ldIDA 32341563 2020 "UniProtKB:P79483" "involved_in" "occurs in",
+     ldIDA 34394081 2021 "UniProtKB:Q13433" "involved_in" "occurs in",
+     ldIDA 35271814 2022 "UniProtKB:P20963" "involved_in" "occurs in",
+     ldIDA 38614099 2024 "UniProtKB:P06239" "involved_in" "occurs in",
+     ldIDA 38614099 2024 "UniProtKB:P07766" "involved_in" "occurs in",
+     ldIDA 38614099 2024 "UniProtKB:P43403" "involved_in" "occurs in",
+     ldIDA 40592325 2025 "UniProtKB:P06239" "involved_in" "occurs in",
+     ldIDA 40592325 2025 "UniProtKB:P07766" "involved_in" "occurs in"],
+  ldCapableOfP CL_0000084 GO_0070231
+    [ldIMP 16491128 2006 "UniProtKB:O15304" "involved_in" "occurs in",
+     ldIDA 17076679 2006 "UniProtKB:P48023" "involved_in" "occurs in",
+     ldIDA 17502455 2007 "UniProtKB:Q05315" "involved_in" "occurs in",
+     ldIMP 35939714 2022 "UniProtKB:Q9BQW3" "involved_in" "occurs in"],
+  ldCapableOfP CL_0000084 GO_0070489
+    [ldTAS 20135127 2010 "UniProtKB:P43403" "involved_in" "has participant",
+     ldIDA 27405666 2016 "UniProtKB:P26038" "involved_in" "has participant"],
+  ldCapableOfP CL_0000084 GO_0072678
+    [ldTAS 20135127 2010 "UniProtKB:P43403" "involved_in" "results in movement of",
+     ldIDA 20829352 2010 "UniProtKB:P63096" "involved_in" "results in movement of",
+     ldIDA 27405666 2016 "UniProtKB:P26038" "involved_in" "results in movement of",
+     ldIDA 37039481 2023 "UniProtKB:P21453" "involved_in" "results in movement of",
+     ldIDA 38918398 2024 "UniProtKB:P49685" "involved_in" "results in movement of",
+     ldIDA 38918398 2024 "UniProtKB:Q6UWK7" "involved_in" "results in movement of"]]
+
+/-- granulocyte -/
+def logdef_CL_0000094 : List Statement := [
+  ldCapableOfP CL_0000094 GO_0071621
+    [ldIDA 10706735 2000 "UniProtKB:P10147" "involved_in" "results in movement of",
+     ldIDA 15187149 2004 "UniProtKB:P04083" "involved_in" "results in movement of",
+     ldIMP 17928360 2008 "UniProtKB:Q9UHX3" "involved_in" "results in movement of"],
+  ldCapableOfP CL_0000094 GO_0097530
+    [ldIMP 19060272 2009 "UniProtKB:Q9BX67" "involved_in" "results in movement of"]]
+
+/-- mast cell -/
+def logdef_CL_0000097 : List Statement := [
+  ldCapableOfP CL_0000097 GO_0002448
+    [ldIEP 15739160 2005 "UniProtKB:P50453" "involved_in" "process has causal agent"],
+  ldCapableOfP CL_0000097 GO_0002551
+    [ldIDA 20100931 2010 "UniProtKB:P10721" "involved_in" "results in movement of",
+     ldTAS 20940048 2011 "UniProtKB:O00329" "involved_in" "results in movement of",
+     ldIDA 21214543 2011 "UniProtKB:P10645" "involved_in" "results in movement of"],
+  ldCapableOfP CL_0000097 GO_0002553
+    [ldIMP 18253931 2008 "UniProtKB:O00161" "involved_in" "process has causal agent"],
+  ldParticipatesInP CL_0000097 GO_0045576
+    [ldTAS 18443896 2009 "UniProtKB:P80511" "involved_in" "has primary input",
+     ldIDA 21214543 2011 "UniProtKB:P10645" "involved_in" "has primary input",
+     ldIDA 25517090 2015 "UniProtKB:Q96LB1" "involved_in" "has primary input"],
+  ldParticipatesInP CL_0000097 GO_0070662
+    [ldTAS 21057534 2011 "UniProtKB:P10721" "involved_in" "acts on population of"]]
+
+/-- microglial cell -/
+def logdef_CL_0000129 : List Statement := [
+  ldParticipatesInP CL_0000129 GO_0001774
+    [ldIGI 7715705 1995 "ComplexPortal:CPX-1062" "involved_in" "has primary input",
+     ldIGI 7715705 1995 "UniProtKB:P01579" "involved_in" "has primary input",
+     ldIEP 12465046 2003 "UniProtKB:P20160" "involved_in" "has primary input",
+     ldIGI 15457210 2004 "UniProtKB:P05067" "involved_in" "has primary input",
+     ldIGI 15457210 2004 "UniProtKB:Q15109" "involved_in" "has primary input",
+     ldIDA 15857407 2005 "UniProtKB:P10909" "involved_in" "has primary input",
+     ldNAS 17011575 2006 "UniProtKB:P55008" "involved_in" "has primary input",
+     ldIDA 18723082 2008 "UniProtKB:P05067" "involved_in" "has primary input",
+     ldNAS 18981141 2008 "UniProtKB:P05107" "involved_in" "has primary input",
+     ldIGI 19808651 2009 "UniProtKB:P01579" "involved_in" "has primary input",
+     ldIGI 22406537 2012 "UniProtKB:P05067" "involved_in" "has primary input",
+     ldISS 22406537 2012 "UniProtKB:Q15109" "involved_in" "has primary input",
+     ldTAS 24252804 2013 "UniProtKB:P37840" "involved_in" "has primary input",
+     ldTAS 26363795 2016 "UniProtKB:P10636" "involved_in" "has primary input",
+     ldNAS 26753638 2015 "UniProtKB:P01375" "involved_in" "has primary input",
+     ldIGI 27033548 2016 "ComplexPortal:CPX-1180" "involved_in" "has primary input",
+     ldIDA 28912710 2017 "ComplexPortal:CPX-1134" "involved_in" "has primary input",
+     ldIGI 29518356 2018 "ComplexPortal:CPX-1120" "involved_in" "has primary input",
+     ldISS 29518356 2018 "UniProtKB:Q9NZC2" "involved_in" "has primary input"]]
+
+/-- macrophage -/
+def logdef_CL_0000235 : List Statement := [
+  ldParticipatesInP CL_0000235 GO_0042116
+    [ldIDA 7544003 1995 "UniProtKB:P01854" "involved_in" "has primary input",
+     ldIDA 7544003 1995 "UniProtKB:P06734" "involved_in" "has primary input",
+     ldNAS 9047234 1997 "UniProtKB:Q9NPY3" "involved_in" "has primary input",
+     ldIDA 10728755 2000 "UniProtKB:P08637" "involved_in" "has primary input",
+     ldIMP 10835634 2000 "UniProtKB:O00206" "involved_in" "has primary input",
+     ldNAS 11607792 2001 "UniProtKB:Q15399" "involved_in" "has primary input",
+     ldIDA 12207323 2002 "UniProtKB:P20800" "involved_in" "has primary input",
+     ldIDA 18799727 2008 "UniProtKB:Q9H334" "involved_in" "has primary input",
+     ldIMP 23033494 2012 "UniProtKB:Q6UUV7" "involved_in" "has primary input",
+     ldIGI 30634164 2019 "UniProtKB:P05112" "involved_in" "has primary input",
+     ldIGI 30634164 2019 "UniProtKB:P35225" "involved_in" "has primary input"],
+  ldCapableOfP CL_0000235 GO_0048246
+    [ldNAS 1919011 1991 "UniProtKB:P20160" "involved_in" "results in movement of",
+     ldIDA 7561109 1995 "UniProtKB:P0DJI8" "involved_in" "results in movement of",
+     ldIDA 10925302 2000 "UniProtKB:P17931" "involved_in" "results in movement of",
+     ldIDA 11415443 2001 "UniProtKB:Q9UBR5" "involved_in" "results in movement of",
+     ldIDA 12207323 2002 "UniProtKB:P13500" "involved_in" "results in movement of",
+     ldIDA 12207323 2002 "UniProtKB:P20800" "involved_in" "results in movement of",
+     ldIMP 12207323 2002 "UniProtKB:P24530" "involved_in" "results in movement of",
+     ldTAS 18337562 2008 "UniProtKB:P13501" "involved_in" "results in movement of",
+     ldIDA 25411203 2015 "UniProtKB:P13500" "involved_in" "results in movement of"],
+  ldCapableOfP CL_0000235 GO_0071888
+    [ldTAS 16846591 2006 "UniProtKB:Q14653" "involved_in" "occurs in",
+     ldNAS 18495127 2009 "UniProtKB:P07711" "involved_in" "occurs in"]]
+
+/-- B cell -/
+def logdef_CL_0000236 : List Statement := [
+  ldCapableOfP CL_0000236 GO_0001783
+    [ldIDA 15214043 2004 "UniProtKB:Q07812" "involved_in" "occurs in",
+     ldIDA 16424160 2006 "UniProtKB:Q07812" "involved_in" "occurs in"],
+  ldCapableOfP CL_0000236 GO_0002450
+    [ldIDA 2167225 1990 "UniProtKB:P01854" "involved_in" "occurs in",
+     ldIDA 2167225 1990 "UniProtKB:P06734" "involved_in" "occurs in"],
+  ldCapableOfP CL_0000236 GO_0019724
+    [ldTAS 11891219 2002 "UniProtKB:Q9H6Q3" "involved_in" "process has causal agent",
+     ldIMP 28011864 2017 "UniProtKB:P32970" "involved_in" "process has causal agent"],
+  ldParticipatesInP CL_0000236 GO_0031296
+    [ldIMP 10727470 2000 "UniProtKB:Q9NPF0" "involved_in" "has primary input"],
+  ldCapableOfP CL_0000236 GO_0035754
+    [ldIDA 9463416 1998 "UniProtKB:O43927" "involved_in" "results in movement of",
+     ldIDA 19922767 2010 "UniProtKB:Q14393" "involved_in" "results in movement of",
+     ldTAS 20940048 2011 "UniProtKB:O00329" "involved_in" "results in movement of"],
+  ldParticipatesInP CL_0000236 GO_0042100
+    [ldIDA 1373874 1992 "UniProtKB:P10415" "acts_upstream_of_or_within" "acts on population of",
+     ldNAS 2448768 1988 "UniProtKB:P11836" "involved_in" "acts on population of",
+     ldIDA 2995485 1985 "UniProtKB:P20023" "involved_in" "acts on population of",
+     ldNAS 3135963 1988 "UniProtKB:P01574" "involved_in" "acts on population of",
+     ldNAS 8228801 1993 "UniProtKB:P22301" "involved_in" "acts on population of",
+     ldIDA 8605945 1996 "UniProtKB:P29965" "involved_in" "acts on population of",
+     ldNAS 8605945 1996 "UniProtKB:P25942" "involved_in" "acts on population of",
+     ldIDA 8976175 1996 "UniProtKB:P01854" "involved_in" "acts on population of",
+     ldIDA 16148103 2005 "UniProtKB:P10809" "involved_in" "acts on population of",
+     ldIMP 24870241 2014 "UniProtKB:P17812" "involved_in" "acts on population of",
+     ldIMP 27776107 2016 "UniProtKB:O95267" "involved_in" "acts on population of",
+     ldIMP 28011864 2017 "UniProtKB:P32970" "involved_in" "acts on population of"],
+  ldParticipatesInP CL_0000236 GO_0042113
+    [ldNAS 1438229 1992 "UniProtKB:Q02040" "involved_in" "has primary input",
+     ldIDA 3925015 1985 "UniProtKB:P11836" "involved_in" "has primary input",
+     ldIDA 11782428 2002 "UniProtKB:Q8NDB2" "involved_in" "has primary input",
+     ldIDA 12359715 2002 "UniProtKB:Q8IWV1" "involved_in" "has primary input",
+     ldIDA 12514734 2003 "UniProtKB:Q9GZY6" "involved_in" "has primary input",
+     ldTAS 12711221 2003 "UniProtKB:P56524" "involved_in" "has primary input",
+     ldTAS 12711221 2003 "UniProtKB:Q9UKV0" "involved_in" "has primary input",
+     ldTAS 12711221 2003 "UniProtKB:Q9UQL6" "involved_in" "has primary input",
+     ldTAS 14722116 2004 "UniProtKB:Q9GZY6" "involved_in" "has primary input",
+     ldIDA 15479727 2005 "UniProtKB:Q96LA6" "involved_in" "has primary input",
+     ldIDA 16148103 2005 "UniProtKB:P10809" "involved_in" "has primary input",
+     ldTAS 18309324 2008 "UniProtKB:Q14790" "involved_in" "has primary input",
+     ldTAS 19290921 2009 "UniProtKB:Q06187" "involved_in" "has primary input",
+     ldTAS 20135127 2010 "UniProtKB:P43403" "involved_in" "has primary input",
+     ldTAS 20940048 2011 "UniProtKB:O00329" "involved_in" "has primary input",
+     ldIMP 24803541 2014 "UniProtKB:P29323" "involved_in" "has primary input",
+     ldIDA 26017478 2015 "RNAcentral:URS000006FDD4_9606" "involved_in" "has primary input",
+     ldIDA 26017478 2015 "UniProtKB:P20273" "involved_in" "has primary input",
+     ldIMP 27776107 2016 "UniProtKB:O95267" "involved_in" "has primary input",
+     ldIMP 29155103 2018 "UniProtKB:O95267" "involved_in" "has primary input",
+     ldIDA 30107486 2018 "UniProtKB:P01024" "involved_in" "has primary input",
+     ldIDA 30107486 2018 "UniProtKB:P16885" "involved_in" "has primary input",
+     ldIDA 30107486 2018 "UniProtKB:P20023" "involved_in" "has primary input",
+     ldIDA 30107486 2018 "UniProtKB:Q96RD9" "involved_in" "has primary input"],
+  ldCapableOfP CL_0000236 GO_0050853
+    [ldIDA 876631 1977 "UniProtKB:P51451" "involved_in" "occurs in",
+     ldIDA 8976175 1996 "UniProtKB:P01854" "involved_in" "occurs in",
+     ldIDA 9020138 1997 "UniProtKB:P56945" "involved_in" "occurs in",
+     ldIDA 9233773 1997 "UniProtKB:O14492" "involved_in" "occurs in",
+     ldIDA 9697839 1998 "UniProtKB:Q8WV28" "involved_in" "occurs in",
+     ldIDA 10518561 1999 "UniProtKB:P42680" "involved_in" "occurs in",
+     ldIMP 11606584 2001 "UniProtKB:P16885" "involved_in" "occurs in",
+     ldIMP 11606584 2001 "UniProtKB:Q8WV28" "involved_in" "occurs in",
+     ldIDA 12101241 2002 "UniProtKB:Q9HB21" "involved_in" "occurs in",
+     ldIDA 12514734 2003 "UniProtKB:Q9GZY6" "involved_in" "occurs in",
+     ldIMP 12805216 2003 "UniProtKB:Q14699" "involved_in" "occurs in",
+     ldISS 15143214 2004 "UniProtKB:Q8NET5" "involved_in" "occurs in",
+     ldIDA 15509800 2004 "UniProtKB:P16885" "involved_in" "occurs in",
+     ldIDA 15509800 2004 "UniProtKB:Q06187" "involved_in" "occurs in",
+     ldIMP 15509800 2004 "UniProtKB:P43405" "involved_in" "occurs in",
+     ldIMP 17875758 2007 "UniProtKB:P10415" "involved_in" "occurs in",
+     ldIMP 17875758 2007 "UniProtKB:P16410" "involved_in" "occurs in",
+     ldIMP 17875758 2007 "UniProtKB:P28907" "involved_in" "occurs in",
+     ldIMP 17875758 2007 "UniProtKB:P41218" "involved_in" "occurs in",
+     ldIMP 17875758 2007 "UniProtKB:P55160" "involved_in" "occurs in",
+     ldIMP 17875758 2007 "UniProtKB:Q13469" "involved_in" "occurs in",
+     ldIMP 17875758 2007 "UniProtKB:Q9UKW4" "involved_in" "occurs in",
+     ldIDA 18474602 2008 "UniProtKB:P11836" "involved_in" "occurs in",
+     ldTAS 19290921 2009 "UniProtKB:Q06187" "involved_in" "occurs in",
+     ldNAS 20176268 2010 "ComplexPortal:CPX-6744" "involved_in" "occurs in",
+     ldNAS 20176268 2010 "ComplexPortal:CPX-6906" "involved_in" "occurs in",
+     ldNAS 20176268 2010 "ComplexPortal:CPX-6907" "involved_in" "occurs in",
+     ldNAS 20176268 2010 "ComplexPortal:CPX-6908" "involved_in" "occurs in",
+     ldNAS 20176268 2010 "ComplexPortal:CPX-6909" "involved_in" "occurs in",
+     ldNAS 20176268 2010 "ComplexPortal:CPX-6910" "involved_in" "occurs in",
+     ldNAS 20176268 2010 "ComplexPortal:CPX-6911" "involved_in" "occurs in",
+     ldNAS 20176268 2010 "ComplexPortal:CPX-6922" "involved_in" "occurs in",
+     ldNAS 20176268 2010 "ComplexPortal:CPX-6923" "involved_in" "occurs in",
+     ldNAS 20176268 2010 "ComplexPortal:CPX-6925" "involved_in" "occurs in",
+     ldNAS 20176268 2010 "ComplexPortal:CPX-6926" "involved_in" "occurs in",
+     ldNAS 20176268 2010 "ComplexPortal:CPX-6927" "involved_in" "occurs in",
+     ldNAS 20176268 2010 "ComplexPortal:CPX-6929" "involved_in" "occurs in",
+     ldNAS 20176268 2010 "ComplexPortal:CPX-6931" "involved_in" "occurs in",
+     ldNAS 20176268 2010 "ComplexPortal:CPX-6932" "involved_in" "occurs in",
+     ldNAS 20176268 2010 "ComplexPortal:CPX-6933" "involved_in" "occurs in",
+     ldNAS 20176268 2010 "ComplexPortal:CPX-6934" "involved_in" "occurs in",
+     ldNAS 20176268 2010 "ComplexPortal:CPX-6935" "involved_in" "occurs in",
+     ldNAS 20176268 2010 "ComplexPortal:CPX-6936" "involved_in" "occurs in",
+     ldNAS 20176268 2010 "ComplexPortal:CPX-6938" "involved_in" "occurs in",
+     ldNAS 20176268 2010 "ComplexPortal:CPX-6939" "involved_in" "occurs in",
+     ldNAS 20176268 2010 "ComplexPortal:CPX-6940" "involved_in" "occurs in",
+     ldNAS 20176268 2010 "ComplexPortal:CPX-6941" "involved_in" "occurs in",
+     ldNAS 20176268 2010 "ComplexPortal:CPX-6942" "involved_in" "occurs in",
+     ldNAS 20176268 2010 "ComplexPortal:CPX-6943" "involved_in" "occurs in",
+     ldNAS 20176268 2010 "ComplexPortal:CPX-6944" "involved_in" "occurs in",
+     ldNAS 20176268 2010 "ComplexPortal:CPX-6945" "involved_in" "occurs in",
+     ldNAS 20176268 2010 "ComplexPortal:CPX-6946" "involved_in" "occurs in",
+     ldNAS 20176268 2010 "ComplexPortal:CPX-6947" "involved_in" "occurs in",
+     ldNAS 20176268 2010 "ComplexPortal:CPX-6948" "involved_in" "occurs in",
+     ldNAS 20176268 2010 "ComplexPortal:CPX-6949" "involved_in" "occurs in",
+     ldNAS 20176268 2010 "ComplexPortal:CPX-6950" "involved_in" "occurs in",
+     ldNAS 20176268 2010 "ComplexPortal:CPX-6951" "involved_in" "occurs in",
+     ldNAS 20176268 2010 "ComplexPortal:CPX-6952" "involved_in" "occurs in",
+     ldNAS 20176268 2010 "ComplexPortal:CPX-6953" "involved_in" "occurs in",
+     ldNAS 20176268 2010 "ComplexPortal:CPX-6954" "involved_in" "occurs in",
+     ldNAS 20176268 2010 "ComplexPortal:CPX-6955" "involved_in" "occurs in",
+     ldNAS 20176268 2010 "ComplexPortal:CPX-6956" "involved_in" "occurs in",
+     ldNAS 20176268 2010 "ComplexPortal:CPX-6958" "involved_in" "occurs in",
+     ldNAS 20176268 2010 "ComplexPortal:CPX-6959" "involved_in" "occurs in",
+     ldNAS 20176268 2010 "ComplexPortal:CPX-6960" "involved_in" "occurs in",
+     ldNAS 20176268 2010 "ComplexPortal:CPX-6961" "involved_in" "occurs in",
+     ldNAS 20176268 2010 "ComplexPortal:CPX-6962" "involved_in" "occurs in",
+     ldNAS 20176268 2010 "ComplexPortal:CPX-6963" "involved_in" "occurs in",
+     ldNAS 20176268 2010 "ComplexPortal:CPX-6964" "involved_in" "occurs in",
+     ldNAS 20176268 2010 "ComplexPortal:CPX-6965" "involved_in" "occurs in",
+     ldNAS 20176268 2010 "ComplexPortal:CPX-6966" "involved_in" "occurs in",
+     ldNAS 20176268 2010 "ComplexPortal:CPX-6967" "involved_in" "occurs in",
+     ldNAS 20176268 2010 "ComplexPortal:CPX-6969" "involved_in" "occurs in",
+     ldNAS 20176268 2010 "ComplexPortal:CPX-6970" "involved_in" "occurs in",
+     ldNAS 20176268 2010 "ComplexPortal:CPX-6971" "involved_in" "occurs in",
+     ldNAS 20176268 2010 "ComplexPortal:CPX-6972" "involved_in" "occurs in",
+     ldNAS 20176268 2010 "ComplexPortal:CPX-6973" "involved_in" "occurs in",
+     ldNAS 20176268 2010 "ComplexPortal:CPX-6974" "involved_in" "occurs in",
+     ldNAS 20176268 2010 "UniProtKB:A0M8Q6" "involved_in" "occurs in",
+     ldNAS 20176268 2010 "UniProtKB:P01834" "involved_in" "occurs in",
+     ldNAS 20176268 2010 "UniProtKB:P01854" "involved_in" "occurs in",
+     ldNAS 20176268 2010 "UniProtKB:P01857" "involved_in" "occurs in",
+     ldNAS 20176268 2010 "UniProtKB:P01859" "involved_in" "occurs in",
+     ldNAS 20176268 2010 "UniProtKB:P01860" "involved_in" "occurs in",
+     ldNAS 20176268 2010 "UniProtKB:P01861" "involved_in" "occurs in",
+     ldNAS 20176268 2010 "UniProtKB:P01871" "involved_in" "occurs in",
+     ldNAS 20176268 2010 "UniProtKB:P01876" "involved_in" "occurs in",
+     ldNAS 20176268 2010 "UniProtKB:P01877" "involved_in" "occurs in",
+     ldNAS 20176268 2010 "UniProtKB:P01880" "involved_in" "occurs in",
+     ldNAS 20176268 2010 "UniProtKB:P0CF74" "involved_in" "occurs in",
+     ldNAS 20176268 2010 "UniProtKB:P0CG04" "involved_in" "occurs in",
+     ldNAS 20176268 2010 "UniProtKB:P0DOY3" "involved_in" "occurs in",
+     ldTAS 20940048 2011 "UniProtKB:O00329" "involved_in" "occurs in",
+     ldIMP 23555801 2013 "UniProtKB:P51451" "involved_in" "occurs in",
+     ldTAS 23555801 2013 "UniProtKB:P16885" "involved_in" "occurs in",
+     ldTAS 23555801 2013 "UniProtKB:Q8NDB2" "involved_in" "occurs in"]]
+
+/-- follicular dendritic cell -/
+def logdef_CL_0000442 : List Statement := [
+  ldParticipatesInP CL_0000442 GO_0002266
+    [ldTAS 26683154 2016 "UniProtKB:P31994" "involved_in" "has primary input"]]
+
+/-- dendritic cell -/
+def logdef_CL_0000451 : List Statement := [
+  ldCapableOfP CL_0000451 GO_0002407
+    [ldIC 15778365 2005 "UniProtKB:P32248" "involved_in" "results in movement of",
+     ldIDA 15778365 2005 "UniProtKB:O00585" "involved_in" "results in movement of",
+     ldIDA 15778365 2005 "UniProtKB:Q99731" "involved_in" "results in movement of",
+     ldTAS 16621978 2006 "UniProtKB:P25024" "involved_in" "results in movement of",
+     ldTAS 16621978 2006 "UniProtKB:P25025" "involved_in" "results in movement of",
+     ldTAS 16621978 2006 "UniProtKB:P32246" "involved_in" "results in movement of",
+     ldTAS 16621978 2006 "UniProtKB:P41597" "involved_in" "results in movement of",
+     ldTAS 16621978 2006 "UniProtKB:P51681" "involved_in" "results in movement of",
+     ldTAS 16621978 2006 "UniProtKB:P51684" "involved_in" "results in movement of",
+     ldTAS 16621978 2006 "UniProtKB:P61073" "involved_in" "results in movement of",
+     ldTAS 18278175 2008 "UniProtKB:P48736" "involved_in" "results in movement of",
+     ldTAS 18337562 2008 "UniProtKB:P13501" "involved_in" "results in movement of"],
+  ldParticipatesInP CL_0000451 GO_0036145
+    [ldNAS 23524463 2013 "ComplexPortal:CPX-8947" "involved_in" "acts on population of",
+     ldNAS 23524463 2013 "UniProtKB:P01374" "involved_in" "acts on population of",
+     ldNAS 23524463 2013 "UniProtKB:P36941" "involved_in" "acts on population of",
+     ldNAS 23524463 2013 "UniProtKB:Q06643" "involved_in" "acts on population of"],
+  ldCapableOfP CL_0000451 GO_0036336
+    [ldIDA 11017109 2000 "UniProtKB:P13598" "involved_in" "results in movement of",
+     ldIDA 11017109 2000 "UniProtKB:Q9NNX6" "involved_in" "results in movement of"]]
+
+/-- lymphocyte -/
+def logdef_CL_0000542 : List Statement := [
+  ldParticipatesInP CL_0000542 GO_0046649
+    [ldIMP 30552163 2019 "UniProtKB:Q13433" "involved_in" "has primary input"],
+  ldCapableOfP CL_0000542 GO_0048247
+    [ldIDA 7636186 1995 "UniProtKB:P0DJI8" "involved_in" "results in movement of",
+     ldIDA 10706735 2000 "UniProtKB:P10147" "involved_in" "results in movement of",
+     ldIDA 11415443 2001 "UniProtKB:Q9UBR5" "involved_in" "results in movement of",
+     ldIDA 24442440 2014 "UniProtKB:Q1L6U9" "involved_in" "results in movement of",
+     ldIDA 28936214 2017 "UniProtKB:Q6UWK7" "involved_in" "results in movement of",
+     ldIDA 39293486 2024 "UniProtKB:O00155" "involved_in" "results in movement of",
+     ldIDA 39293486 2024 "UniProtKB:Q6UXB2" "involved_in" "results in movement of",
+     ldIDA 40279398 2025 "UniProtKB:O00155" "involved_in" "results in movement of"],
+  ldCapableOfP CL_0000542 GO_0071593
+    [ldIDA 11823489 2002 "UniProtKB:P57087" "involved_in" "has participant",
+     ldIMP 21167572 2011 "UniProtKB:P15153" "involved_in" "has participant"],
+  ldCapableOfP CL_0000542 GO_0072676
+    [ldIDA 19805038 2009 "UniProtKB:P23771" "involved_in" "results in movement of",
+     ldIDA 19805038 2009 "UniProtKB:Q9UL17" "involved_in" "results in movement of"]]
+
+/-- T-helper 1 cell -/
+def logdef_CL_0000545 : List Statement := [
+  ldParticipatesInP CL_0000545 GO_0035711
+    [ldIDA 22473704 2012 "UniProtKB:P09429" "involved_in" "has primary input"]]
+
+/-- monocyte -/
+def logdef_CL_0000576 : List Statement := [
+  ldCapableOfP CL_0000576 GO_0002548
+    [ldIDA 8605350 1996 "UniProtKB:P17948" "involved_in" "results in movement of",
+     ldIDA 10373330 1999 "UniProtKB:Q9Y258" "involved_in" "results in movement of",
+     ldIC 10510402 1999 "UniProtKB:P05231" "involved_in" "results in movement of",
+     ldIC 10510402 1999 "UniProtKB:P08887" "involved_in" "results in movement of",
+     ldIC 10660125 2000 "UniProtKB:P10147" "involved_in" "results in movement of",
+     ldIC 10660125 2000 "UniProtKB:P13501" "involved_in" "results in movement of",
+     ldIC 10660125 2000 "UniProtKB:P55773" "involved_in" "results in movement of",
+     ldIC 10660125 2000 "UniProtKB:P80098" "involved_in" "results in movement of",
+     ldIDA 10706735 2000 "UniProtKB:P10147" "involved_in" "results in movement of",
+     ldIDA 10925302 2000 "UniProtKB:P17931" "involved_in" "results in movement of",
+     ldIDA 11226885 2001 "UniProtKB:P39019" "involved_in" "results in movement of",
+     ldIDA 11481241 2001 "UniProtKB:Q8WTQ1" "involved_in" "results in movement of",
+     ldIDA 12207323 2002 "UniProtKB:P13500" "involved_in" "results in movement of",
+     ldIDA 15187149 2004 "UniProtKB:P04083" "involved_in" "results in movement of",
+     ldIDA 15210802 2004 "UniProtKB:P08311" "involved_in" "results in movement of",
+     ldIDA 15248232 2004 "UniProtKB:O14788" "involved_in" "results in movement of",
+     ldIDA 15248232 2004 "UniProtKB:P01258" "involved_in" "results in movement of",
+     ldNAS 15248232 2004 "UniProtKB:Q9Y6Q6" "involved_in" "results in movement of",
+     ldIDA 17991872 2008 "UniProtKB:P01127" "involved_in" "results in movement of",
+     ldIDA 18079407 2008 "UniProtKB:P17948" "involved_in" "results in movement of",
+     ldTAS 18443896 2009 "UniProtKB:P80511" "involved_in" "results in movement of",
+     ldIMP 19233845 2009 "UniProtKB:Q16827" "involved_in" "results in movement of",
+     ldIDA 19473985 2009 "UniProtKB:Q9HC97" "involved_in" "results in movement of",
+     ldIDA 24442440 2014 "UniProtKB:Q1L6U9" "involved_in" "results in movement of",
+     ldIDA 25411203 2015 "UniProtKB:Q6UXB2" "involved_in" "results in movement of",
+     ldIMP 25411203 2015 "UniProtKB:Q9HC97" "involved_in" "results in movement of",
+     ldIDA 29930254 2018 "UniProtKB:P02776" "involved_in" "results in movement of",
+     ldIDA 29930254 2018 "UniProtKB:P32246" "involved_in" "results in movement of"],
+  ldCapableOfP CL_0000576 GO_0035696
+    [ldIMP 11078691 2000 "UniProtKB:P16284" "involved_in" "results in movement of",
+     ldIDA 15879141 2005 "UniProtKB:P20160" "involved_in" "results in movement of",
+     ldIMP 18948633 2009 "UniProtKB:Q86YT9" "involved_in" "results in movement of"],
+  ldParticipatesInP CL_0000576 GO_0035702
+    [ldISS 27430239 2016 "UniProtKB:Q9UQQ2" "involved_in" "acts on population of"],
+  ldParticipatesInP CL_0000576 GO_0042117
+    [ldNAS 8119276 1994 "UniProtKB:P13640" "involved_in" "has primary input",
+     ldTAS 11591365 2001 "UniProtKB:Q8IXA5" "involved_in" "has primary input",
+     ldIMP 11831872 2001 "UniProtKB:O14672" "involved_in" "has primary input",
+     ldIMP 11831872 2001 "UniProtKB:Q13443" "involved_in" "has primary input",
+     ldTAS 12465046 2003 "UniProtKB:P20160" "involved_in" "has primary input",
+     ldNAS 18566389 2008 "UniProtKB:P09603" "involved_in" "has primary input",
+     ldIDA 18799727 2008 "UniProtKB:Q9H334" "involved_in" "has primary input",
+     ldIDA 19443707 2009 "UniProtKB:Q12891" "involved_in" "has primary input"],
+  ldCapableOfP CL_0000576 GO_0070487
+    [ldIDA 15100360 2004 "UniProtKB:P01584" "involved_in" "has participant",
+     ldIDA 15100360 2004 "UniProtKB:P18075" "involved_in" "has participant",
+     ldIMP 15100360 2004 "UniProtKB:P16070" "involved_in" "has participant"]]
+
+/-- natural killer cell -/
+def logdef_CL_0000623 : List Statement := [
+  ldCapableOfP CL_0000623 GO_0001770
+    [ldTAS 17644068 2007 "UniProtKB:Q96L92" "involved_in" "occurs in"],
+  ldCapableOfP CL_0000623 GO_0002228
+    [ldIDA 9655483 1998 "UniProtKB:O43914" "involved_in" "process has causal agent",
+     ldIDA 18448674 2008 "UniProtKB:P26717" "involved_in" "process has causal agent",
+     ldIDA 18448674 2008 "UniProtKB:Q13241" "involved_in" "process has causal agent"],
+  ldCapableOfP CL_0000623 GO_0002519
+    [ldIDA 9486650 1998 "UniProtKB:P13747" "involved_in" "occurs in",
+     ldIMP 25578313 2016 "UniProtKB:O00182" "involved_in" "occurs in",
+     ldIMP 25578313 2016 "UniProtKB:Q8TDQ0" "involved_in" "occurs in"],
+  ldParticipatesInP CL_0000623 GO_0030101
+    [ldIDA 1673147 1991 "UniProtKB:P29460" "involved_in" "has primary input",
+     ldIDA 8462106 1993 "UniProtKB:Q06830" "involved_in" "has primary input",
+     ldTAS 8476561 1993 "UniProtKB:P60568" "involved_in" "has primary input",
+     ldNAS 8662091 1996 "UniProtKB:Q14943" "involved_in" "has primary input",
+     ldNAS 9730896 1998 "UniProtKB:O76036" "involved_in" "has primary input",
+     ldIDA 9916693 1999 "UniProtKB:P08637" "involved_in" "has primary input",
+     ldNAS 11081504 2000 "UniProtKB:Q9HBE5" "involved_in" "has primary input",
+     ldIDA 11239445 2001 "UniProtKB:Q9BZM4" "involved_in" "has primary input",
+     ldIDA 11239445 2001 "UniProtKB:Q9BZM5" "involved_in" "has primary input",
+     ldIDA 11239445 2001 "UniProtKB:Q9BZM6" "involved_in" "has primary input",
+     ldNAS 11514542 2001 "UniProtKB:Q9P0W0" "involved_in" "has primary input",
+     ldNAS 11698418 2001 "UniProtKB:Q9NQ25" "involved_in" "has primary input",
+     ldNAS 11987821 2002 "UniProtKB:P01574" "involved_in" "has primary input",
+     ldNAS 12714509 2003 "UniProtKB:P06729" "involved_in" "has primary input",
+     ldIDA 15169881 2004 "UniProtKB:P15498" "involved_in" "has primary input",
+     ldIDA 15713798 2005 "UniProtKB:O60880" "involved_in" "has primary input",
+     ldIDA 15713798 2005 "UniProtKB:P06241" "involved_in" "has primary input",
+     ldTAS 18309324 2008 "UniProtKB:Q14790" "involved_in" "has primary input",
+     ldTAS 18676862 2008 "UniProtKB:P26718" "involved_in" "has primary input",
+     ldIDA 18852879 2008 "UniProtKB:O14931" "involved_in" "has primary input",
+     ldIDA 18852879 2008 "UniProtKB:P46379" "involved_in" "has primary input",
+     ldTAS 20940048 2011 "UniProtKB:O00329" "involved_in" "has primary input",
+     ldIDA 23006327 2012 "UniProtKB:P06729" "involved_in" "has primary input",
+     ldIMP 23006327 2012 "UniProtKB:P08637" "involved_in" "has primary input",
+     ldIDA 27249817 2016 "UniProtKB:P09326" "involved_in" "has primary input",
+     ldIDA 27249817 2016 "UniProtKB:Q9BZW8" "involved_in" "has primary input",
+     ldIMP 27776107 2016 "UniProtKB:O95267" "involved_in" "has primary input",
+     ldNAS 37339051 2023 "ComplexPortal:CPX-833" "involved_in" "has primary input",
+     ldNAS 37339051 2023 "UniProtKB:P31785" "involved_in" "has primary input",
+     ldNAS 37339051 2023 "UniProtKB:Q9HBE4" "involved_in" "has primary input",
+     ldNAS 37339051 2023 "UniProtKB:Q9HBE5" "involved_in" "has primary input"],
+  ldCapableOfP CL_0000623 GO_0035747
+    [ldTAS 18278175 2008 "UniProtKB:P48736" "involved_in" "results in movement of",
+     ldTAS 20940048 2011 "UniProtKB:O00329" "involved_in" "results in movement of"],
+  ldCapableOfP CL_0000623 GO_0042267
+    [ldIMP 6154765 1980 "UniProtKB:Q99698" "involved_in" "process has causal agent",
+     ldIDA 8673704 1996 "UniProtKB:Q15762" "involved_in" "process has causal agent",
+     ldIDA 10318937 1999 "UniProtKB:P08637" "involved_in" "process has causal agent",
+     ldIDA 10426993 1999 "UniProtKB:Q29983" "involved_in" "process has causal agent",
+     ldIMP 10648412 2000 "UniProtKB:Q99698" "involved_in" "process has causal agent",
+     ldNAS 11120798 2000 "UniProtKB:P07437" "involved_in" "process has causal agent",
+     ldNAS 11120798 2000 "UniProtKB:P68371" "involved_in" "process has causal agent",
+     ldIDA 11239445 2001 "UniProtKB:Q9BZM4" "involved_in" "process has causal agent",
+     ldIDA 11239445 2001 "UniProtKB:Q9BZM5" "involved_in" "process has causal agent",
+     ldIDA 11239445 2001 "UniProtKB:Q9BZM6" "involved_in" "process has causal agent",
+     ldNAS 11698418 2001 "UniProtKB:Q9NQ25" "involved_in" "process has causal agent",
+     ldIDA 15240696 2004 "UniProtKB:Q6H3X3" "involved_in" "process has causal agent",
+     ldIDA 15240696 2004 "UniProtKB:Q8TD07" "involved_in" "process has causal agent",
+     ldIDA 15607800 2005 "UniProtKB:Q92692" "involved_in" "process has causal agent",
+     ldIDA 16582911 2006 "UniProtKB:P15498" "involved_in" "process has causal agent",
+     ldIDA 16582911 2006 "UniProtKB:P27986" "involved_in" "process has causal agent",
+     ldIDA 16582911 2006 "UniProtKB:P62993" "involved_in" "process has causal agent",
+     ldIDA 16582911 2006 "UniProtKB:Q9UBK5" "involved_in" "process has causal agent",
+     ldIDA 17562706 2007 "UniProtKB:P26718" "involved_in" "process has causal agent",
+     ldIMP 18502829 2008 "UniProtKB:P43629" "involved_in" "process has causal agent",
+     ldTAS 20194751 2010 "UniProtKB:Q6UVW9" "involved_in" "process has causal agent",
+     ldIMP 21795594 2011 "UniProtKB:P10144" "involved_in" "process has causal agent",
+     ldIDA 21928280 2011 "UniProtKB:Q29983" "involved_in" "process has causal agent",
+     ldIDA 23006327 2012 "UniProtKB:P06729" "involved_in" "process has causal agent",
+     ldIDA 23006327 2012 "UniProtKB:P08637" "involved_in" "process has causal agent",
+     ldIMP 24088571 2013 "UniProtKB:P33176" "involved_in" "process has causal agent",
+     ldIMP 24088571 2013 "UniProtKB:Q8IWE5" "involved_in" "process has causal agent",
+     ldIMP 24088571 2013 "UniProtKB:Q9NVJ2" "involved_in" "process has causal agent",
+     ldIDA 29511613 2018 "UniProtKB:Q9BZM6" "involved_in" "process has causal agent",
+     ldIDA 32188940 2020 "UniProtKB:P10144" "involved_in" "process has causal agent",
+     ldIDA 34022140 2021 "UniProtKB:Q8TAX9" "involved_in" "process has causal agent",
+     ldIDA 36248894 2022 "UniProtKB:P42338" "involved_in" "process has causal agent",
+     ldIDA 37774496 2024 "UniProtKB:Q9BZM5" "involved_in" "process has causal agent",
+     ldIDA 38289706 2024 "UniProtKB:P15151" "involved_in" "process has causal agent"],
+  ldCapableOfP CL_0000623 GO_0043320
+    [ldIMP 18042464 2008 "UniProtKB:P51809" "involved_in" "occurs in",
+     ldTAS 20194751 2010 "UniProtKB:D3W0D1" "involved_in" "occurs in",
+     ldIMP 24760828 2014 "UniProtKB:P31146" "involved_in" "occurs in",
+     ldIDA 25786175 2015 "UniProtKB:P08637" "involved_in" "occurs in",
+     ldIDA 28652325 2017 "UniProtKB:P08637" "involved_in" "occurs in"]]
+
+/-- CD4-positive, alpha-beta T cell -/
+def logdef_CL_0000624 : List Statement := [
+  ldParticipatesInP CL_0000624 GO_0035710
+    [ldIDA 28051089 2017 "UniProtKB:Q8IXH8" "involved_in" "has primary input"]]
+
+/-- CD8-positive, alpha-beta T cell -/
+def logdef_CL_0000625 : List Statement := [
+  ldParticipatesInP CL_0000625 GO_0036037
+    [ldIDA 1402688 1992 "UniProtKB:P04439" "involved_in" "has primary input",
+     ldIDA 2784196 1989 "UniProtKB:P04439" "involved_in" "has primary input",
+     ldIDA 7504010 1993 "UniProtKB:P04439" "involved_in" "has primary input",
+     ldIDA 8630735 1996 "UniProtKB:P04439" "involved_in" "has primary input",
+     ldIDA 12138174 2002 "UniProtKB:P04439" "involved_in" "has primary input",
+     ldIDA 17189421 2006 "UniProtKB:P04439" "involved_in" "has primary input",
+     ldIDA 20364150 2010 "UniProtKB:P04439" "involved_in" "has primary input",
+     ldIDA 20530286 2010 "UniProtKB:Q9UMR7" "involved_in" "has primary input",
+     ldIDA 25631937 2015 "UniProtKB:P13747" "involved_in" "has primary input"],
+  ldParticipatesInP CL_0000625 GO_0160165
+    [ldNAS 33815406 2021 "ComplexPortal:CPX-9003" "involved_in" "acts on population of",
+     ldNAS 33815406 2021 "ComplexPortal:CPX-9004" "involved_in" "acts on population of",
+     ldNAS 33815406 2021 "UniProtKB:A5LHX3" "involved_in" "acts on population of",
+     ldNAS 33815406 2021 "UniProtKB:O14818" "involved_in" "acts on population of",
+     ldNAS 33815406 2021 "UniProtKB:P20618" "involved_in" "acts on population of",
+     ldNAS 33815406 2021 "UniProtKB:P25786" "involved_in" "acts on population of",
+     ldNAS 33815406 2021 "UniProtKB:P25787" "involved_in" "acts on population of",
+     ldNAS 33815406 2021 "UniProtKB:P25788" "involved_in" "acts on population of",
+     ldNAS 33815406 2021 "UniProtKB:P25789" "involved_in" "acts on population of",
+     ldNAS 33815406 2021 "UniProtKB:P28062" "involved_in" "acts on population of",
+     ldNAS 33815406 2021 "UniProtKB:P28065" "involved_in" "acts on population of",
+     ldNAS 33815406 2021 "UniProtKB:P28066" "involved_in" "acts on population of",
+     ldNAS 33815406 2021 "UniProtKB:P28070" "involved_in" "acts on population of",
+     ldNAS 33815406 2021 "UniProtKB:P40306" "involved_in" "acts on population of",
+     ldNAS 33815406 2021 "UniProtKB:P49720" "involved_in" "acts on population of",
+     ldNAS 33815406 2021 "UniProtKB:P49721" "involved_in" "acts on population of",
+     ldNAS 33815406 2021 "UniProtKB:P60900" "involved_in" "acts on population of"]]
+
+/-- leukocyte -/
+def logdef_CL_0000738 : List Statement := [
+  ldParticipatesInP CL_0000738 GO_0001776
+    [ldNAS 31745336 2019 "ComplexPortal:CPX-493" "involved_in" "acts on population of",
+     ldNAS 31745336 2019 "ComplexPortal:CPX-9102" "involved_in" "acts on population of",
+     ldNAS 31745336 2019 "UniProtKB:P13232" "involved_in" "acts on population of",
+     ldNAS 31745336 2019 "UniProtKB:P16871" "involved_in" "acts on population of",
+     ldNAS 31745336 2019 "UniProtKB:P31785" "involved_in" "acts on population of"],
+  ldCapableOfP CL_0000738 GO_0001909
+    [ldIMP 19884660 2009 "UniProtKB:Q15833" "involved_in" "process has causal agent"],
+  ldCapableOfP CL_0000738 GO_0007159
+    [ldIDA 1326102 1992 "UniProtKB:P06881" "involved_in" "has participant",
+     ldIDA 1381355 1992 "UniProtKB:P19320" "involved_in" "has participant",
+     ldIDA 1448173 1992 "UniProtKB:P05107" "involved_in" "has participant",
+     ldIDA 1448173 1992 "UniProtKB:P20701" "involved_in" "has participant",
+     ldIDA 1448173 1992 "UniProtKB:P32942" "involved_in" "has participant",
+     ldIDA 1448174 1992 "UniProtKB:P05107" "involved_in" "has participant",
+     ldIDA 1448174 1992 "UniProtKB:P20701" "involved_in" "has participant",
+     ldIDA 1448174 1992 "UniProtKB:P32942" "involved_in" "has participant",
+     ldIDA 1676048 1991 "UniProtKB:P05107" "involved_in" "has participant",
+     ldIDA 1676048 1991 "UniProtKB:P13598" "involved_in" "has participant",
+     ldIDA 1676048 1991 "UniProtKB:P20701" "involved_in" "has participant",
+     ldIDA 1715889 1991 "UniProtKB:P05556" "involved_in" "has participant",
+     ldIDA 1715889 1991 "UniProtKB:P13612" "involved_in" "has participant",
+     ldIDA 1715889 1991 "UniProtKB:P19320" "involved_in" "has participant",
+     ldIMP 2477710 1989 "UniProtKB:P05362" "involved_in" "has participant",
+     ldIMP 2477710 1989 "UniProtKB:P20701" "involved_in" "has participant",
+     ldIDA 2688898 1989 "UniProtKB:P19320" "involved_in" "has participant",
+     ldIDA 3086451 1986 "UniProtKB:P05107" "involved_in" "has participant",
+     ldIDA 3086451 1986 "UniProtKB:P05362" "involved_in" "has participant",
+     ldIDA 3086451 1986 "UniProtKB:P20701" "involved_in" "has participant",
+     ldIDA 7595232 1995 "UniProtKB:P21589" "involved_in" "has participant",
+     ldIDA 7680663 1993 "UniProtKB:P16109" "involved_in" "has participant",
+     ldIDA 7680663 1993 "UniProtKB:P16581" "involved_in" "has participant",
+     ldIDA 8325327 1993 "UniProtKB:P32942" "involved_in" "has participant",
+     ldIDA 8459213 1993 "UniProtKB:P32942" "involved_in" "has participant",
+     ldIDA 8558019 1996 "UniProtKB:P13501" "involved_in" "has participant",
+     ldNAS 9468137 1998 "UniProtKB:P29965" "involved_in" "has participant",
+     ldTAS 10608765 2000 "UniProtKB:Q5T4B2" "involved_in" "has participant",
+     ldIDA 10721994 2000 "UniProtKB:P32942" "involved_in" "has participant",
+     ldIDA 10721994 2000 "UniProtKB:Q9NNX6" "involved_in" "has participant",
+     ldNAS 11337487 2001 "UniProtKB:Q9H2X3" "involved_in" "has participant",
+     ldNAS 11337487 2001 "UniProtKB:Q9NNX6" "involved_in" "has participant",
+     ldNAS 11698403 2002 "UniProtKB:Q13630" "involved_in" "has participant",
+     ldIMP 11812992 2002 "UniProtKB:P20701" "involved_in" "has participant",
+     ldIMP 11812992 2002 "UniProtKB:Q9Y624" "involved_in" "has participant",
+     ldIDA 12082081 2002 "UniProtKB:Q13464" "involved_in" "has participant",
+     ldIEP 12082081 2002 "UniProtKB:P15311" "involved_in" "has participant",
+     ldIEP 12082081 2002 "UniProtKB:P26038" "involved_in" "has participant",
+     ldIDA 12885943 2003 "UniProtKB:P05107" "involved_in" "has participant",
+     ldIDA 12885943 2003 "UniProtKB:P43405" "involved_in" "has participant",
+     ldIDA 15254593 2004 "UniProtKB:P06727" "involved_in" "has participant",
+     ldIDA 16985175 2007 "UniProtKB:P05107" "involved_in" "has participant",
+     ldIDA 16985175 2007 "UniProtKB:P20702" "involved_in" "has participant",
+     ldIDA 16985175 2007 "UniProtKB:Q14773" "involved_in" "has participant",
+     ldIMP 17580308 2007 "UniProtKB:P16284" "involved_in" "has participant",
+     ldIMP 17580308 2007 "UniProtKB:Q8N6Q3" "involved_in" "has participant",
+     ldIMP 17632516 2007 "UniProtKB:Q15025" "involved_in" "has participant",
+     ldIMP 19234460 2009 "UniProtKB:Q86UX7" "involved_in" "has participant",
+     ldIDA 20798515 2010 "UniProtKB:P07911" "involved_in" "has participant",
+     ldIDA 23775590 2013 "UniProtKB:P32942" "involved_in" "has participant",
+     ldNAS 30819933 2019 "ComplexPortal:CPX-1802" "involved_in" "has participant",
+     ldNAS 30819933 2019 "UniProtKB:P05556" "involved_in" "has participant",
+     ldNAS 30819933 2019 "UniProtKB:P13612" "involved_in" "has participant",
+     ldTAS 32887674 2020 "UniProtKB:P14151" "involved_in" "has participant"],
+  ldCapableOfP CL_0000738 GO_0030595
+    [ldIDA 342601 1978 "UniProtKB:P01024" "involved_in" "results in movement of",
+     ldIDA 342601 1978 "UniProtKB:P01031" "involved_in" "results in movement of",
+     ldIDA 5765461 1969 "UniProtKB:P01031" "involved_in" "results in movement of",
+     ldIDA 6945600 1981 "UniProtKB:P02776" "involved_in" "results in movement of",
+     ldTAS 9405662 1997 "UniProtKB:P22301" "involved_in" "results in movement of",
+     ldTAS 11777952 2002 "UniProtKB:P78423" "involved_in" "results in movement of",
+     ldIDA 14743349 2004 "UniProtKB:Q9Y3A5" "involved_in" "results in movement of",
+     ldIDA 15153530 2004 "UniProtKB:Q8IVG9" "involved_in" "results in movement of",
+     ldIMP 21245143 2011 "UniProtKB:P62937" "involved_in" "results in movement of",
+     ldIMP 24678947 2014 "UniProtKB:P32249" "involved_in" "results in movement of",
+     ldNAS 27231345 2016 "ComplexPortal:CPX-10161" "involved_in" "results in movement of",
+     ldNAS 27231345 2016 "UniProtKB:P01730" "involved_in" "results in movement of",
+     ldNAS 27231345 2016 "UniProtKB:Q14005" "involved_in" "results in movement of",
+     ldIDA 40279398 2025 "UniProtKB:O00155" "involved_in" "results in movement of",
+     ldIDA 40279398 2025 "UniProtKB:Q6UXB2" "involved_in" "results in movement of"],
+  ldCapableOfP CL_0000738 GO_0043299
+    [ldTAS 18538446 2008 "UniProtKB:P08631" "involved_in" "occurs in"],
+  ldParticipatesInP CL_0000738 GO_0045321
+    [ldNAS 2288909 1990 "UniProtKB:P17036" "involved_in" "has primary input",
+     ldNAS 11441107 2001 "UniProtKB:Q9H0E2" "involved_in" "has primary input",
+     ldTAS 16820593 2006 "UniProtKB:P05305" "involved_in" "has primary input"],
+  ldCapableOfP CL_0000738 GO_0050900
+    [ldIDA 11306575 2001 "UniProtKB:Q12904" "involved_in" "results in movement of",
+     ldIDA 12082081 2002 "UniProtKB:Q13464" "involved_in" "results in movement of",
+     ldIEP 12082081 2002 "UniProtKB:P05362" "involved_in" "results in movement of",
+     ldIEP 12082081 2002 "UniProtKB:P26038" "involved_in" "results in movement of",
+     ldNAS 12421915 2002 "UniProtKB:P35579" "involved_in" "results in movement of",
+     ldIDA 15155775 2004 "UniProtKB:P55085" "involved_in" "results in movement of",
+     ldIDA 25425738 2015 "UniProtKB:Q14242" "involved_in" "results in movement of",
+     ldIMP 25425738 2015 "UniProtKB:P35612" "involved_in" "results in movement of"]]
+
+/-- myeloid leukocyte -/
+def logdef_CL_0000766 : List Statement := [
+  ldParticipatesInP CL_0000766 GO_0002274
+    [ldIDA 10604985 2000 "UniProtKB:O43914" "involved_in" "has primary input"]]
+
+/-- basophil -/
+def logdef_CL_0000767 : List Statement := [
+  ldCapableOfP CL_0000767 GO_0002575
+    [ldIDA 17082651 2006 "UniProtKB:P15692" "involved_in" "results in movement of"],
+  ldParticipatesInP CL_0000767 GO_0045575
+    [ldIDA 10318872 1999 "UniProtKB:Q9Y2Y8" "involved_in" "has primary input"]]
+
+/-- eosinophil -/
+def logdef_CL_0000771 : List Statement := [
+  ldCapableOfP CL_0000771 GO_0043308
+    [ldIDA 8114916 1994 "UniProtKB:P01854" "involved_in" "occurs in",
+     ldIDA 8114916 1994 "UniProtKB:P12319" "involved_in" "occurs in",
+     ldIDA 10706735 2000 "UniProtKB:P10147" "involved_in" "occurs in",
+     ldISS 14993220 2004 "UniProtKB:P51809" "involved_in" "occurs in",
+     ldIMP 16677249 2006 "UniProtKB:P51809" "involved_in" "occurs in",
+     ldIMP 16677249 2006 "UniProtKB:P63027" "involved_in" "occurs in"],
+  ldCapableOfP CL_0000771 GO_0048245
+    [ldIDA 9473216 1998 "UniProtKB:P13521" "involved_in" "results in movement of",
+     ldIDA 10072545 1999 "UniProtKB:O00175" "involved_in" "results in movement of",
+     ldIDA 10072545 1999 "UniProtKB:P10147" "involved_in" "results in movement of",
+     ldIDA 10072545 1999 "UniProtKB:P51671" "involved_in" "results in movement of",
+     ldIDA 10072545 1999 "UniProtKB:P80098" "involved_in" "results in movement of",
+     ldIDA 10072545 1999 "UniProtKB:Q99616" "involved_in" "results in movement of",
+     ldIDA 10925302 2000 "UniProtKB:P17931" "involved_in" "results in movement of",
+     ldIDA 16778803 2006 "UniProtKB:P13501" "involved_in" "results in movement of"]]
+
+/-- neutrophil -/
+def logdef_CL_0000775 : List Statement := [
+  ldParticipatesInP CL_0000775 GO_0001780
+    [ldIMP 21957127 2012 "UniProtKB:P04083" "involved_in" "acts on population of",
+     ldISS 27430239 2016 "UniProtKB:Q9UQQ2" "involved_in" "acts on population of"],
+  ldCapableOfP CL_0000775 GO_0001781
+    [ldIDA 7595060 1995 "UniProtKB:P05231" "involved_in" "occurs in",
+     ldIDA 17932499 2008 "UniProtKB:Q8TDS4" "involved_in" "occurs in"],
+  ldCapableOfP CL_0000775 GO_0002446
+    [ldISS 16005851 2005 "UniProtKB:P04054" "involved_in" "process has causal agent",
+     ldIC 16034137 2005 "UniProtKB:P78536" "involved_in" "process has causal agent",
+     ldTAS 16034137 2005 "UniProtKB:P05231" "involved_in" "process has causal agent",
+     ldTAS 16034137 2005 "UniProtKB:P08887" "involved_in" "process has causal agent",
+     ldIMP 19663824 2009 "UniProtKB:Q9NWZ3" "involved_in" "process has causal agent",
+     ldIDA 25339672 2014 "UniProtKB:P24071" "involved_in" "process has causal agent",
+     ldIMP 26679537 2015 "UniProtKB:Q9H257" "involved_in" "process has causal agent"],
+  ldCapableOfP CL_0000775 GO_0030593
+    [ldIDA 8399143 1993 "UniProtKB:P10145" "involved_in" "results in movement of",
+     ldIDA 8399143 1993 "UniProtKB:P80162" "involved_in" "results in movement of",
+     ldIDA 9096344 1997 "UniProtKB:P42336" "involved_in" "results in movement of",
+     ldIDA 9696419 1998 "UniProtKB:P14138" "involved_in" "results in movement of",
+     ldIDA 9696419 1998 "UniProtKB:P20800" "involved_in" "results in movement of",
+     ldIDA 10706735 2000 "UniProtKB:P10147" "involved_in" "results in movement of",
+     ldIDA 10820279 2000 "UniProtKB:P25025" "involved_in" "results in movement of",
+     ldIDA 10925302 2000 "UniProtKB:P17931" "involved_in" "results in movement of",
+     ldIDA 11415443 2001 "UniProtKB:Q9UBR5" "involved_in" "results in movement of",
+     ldIGI 11564821 2001 "UniProtKB:P10145" "involved_in" "results in movement of",
+     ldIDA 11688976 2001 "UniProtKB:P23284" "involved_in" "results in movement of",
+     ldTAS 11889129 2002 "UniProtKB:P47992" "involved_in" "results in movement of",
+     ldIDA 11943775 2002 "UniProtKB:P62937" "involved_in" "results in movement of",
+     ldIMP 11943775 2002 "UniProtKB:P35613" "involved_in" "results in movement of",
+     ldNAS 12557751 2002 "UniProtKB:P0DJI8" "involved_in" "results in movement of",
+     ldIDA 12626582 2003 "UniProtKB:P05109" "involved_in" "results in movement of",
+     ldIDA 12626582 2003 "UniProtKB:P06702" "involved_in" "results in movement of",
+     ldIDA 12885943 2003 "UniProtKB:P05107" "involved_in" "results in movement of",
+     ldIDA 12885943 2003 "UniProtKB:P43405" "involved_in" "results in movement of",
+     ldIMP 15800062 2005 "UniProtKB:P78310" "involved_in" "results in movement of",
+     ldIMP 15800062 2005 "UniProtKB:Q86YT9" "involved_in" "results in movement of",
+     ldISS 16005851 2005 "UniProtKB:P04054" "involved_in" "results in movement of",
+     ldTAS 17290298 2007 "UniProtKB:P48736" "involved_in" "results in movement of",
+     ldTAS 18443896 2009 "UniProtKB:P80511" "involved_in" "results in movement of",
+     ldTAS 19889969 2009 "UniProtKB:O60331" "involved_in" "results in movement of",
+     ldTAS 20940048 2011 "UniProtKB:O00329" "involved_in" "results in movement of",
+     ldIMP 22573891 2012 "UniProtKB:Q92538" "involved_in" "results in movement of",
+     ldIDA 24501198 2014 "UniProtKB:P10145" "involved_in" "results in movement of",
+     ldIDA 26221034 2015 "UniProtKB:A0A0K2S4Q6" "involved_in" "results in movement of",
+     ldIDA 28779020 2017 "UniProtKB:Q9Y2I7" "involved_in" "results in movement of",
+     ldIDA 35148838 2022 "UniProtKB:Q9HC97" "involved_in" "results in movement of",
+     ldNAS 37433790 2023 "ComplexPortal:CPX-9601" "involved_in" "results in movement of",
+     ldNAS 37433790 2023 "ComplexPortal:CPX-9821" "involved_in" "results in movement of",
+     ldNAS 37433790 2023 "UniProtKB:P10145" "involved_in" "results in movement of",
+     ldNAS 37433790 2023 "UniProtKB:P25024" "involved_in" "results in movement of",
+     ldNAS 37433790 2023 "UniProtKB:P25025" "involved_in" "results in movement of"],
+  ldParticipatesInP CL_0000775 GO_0042119
+    [ldIDA 8399143 1993 "UniProtKB:P10145" "involved_in" "has primary input",
+     ldIDA 8399143 1993 "UniProtKB:P80162" "involved_in" "has primary input",
+     ldIDA 10318872 1999 "UniProtKB:Q9Y2Y8" "involved_in" "has primary input",
+     ldIDA 10488085 1999 "UniProtKB:P13501" "involved_in" "has primary input",
+     ldIDA 10770950 2000 "UniProtKB:Q05655" "involved_in" "has primary input",
+     ldIDA 10878382 2000 "UniProtKB:P25025" "involved_in" "has primary input",
+     ldTAS 11483765 2001 "UniProtKB:P10145" "involved_in" "has primary input",
+     ldIDA 11564821 2001 "UniProtKB:P10145" "involved_in" "has primary input",
+     ldTAS 12123595 2002 "UniProtKB:Q8TCU6" "involved_in" "has primary input",
+     ldIDA 15123770 2004 "UniProtKB:P40933" "involved_in" "has primary input",
+     ldIDA 15155775 2004 "UniProtKB:P55085" "involved_in" "has primary input",
+     ldIDA 22879591 2012 "UniProtKB:P04083" "involved_in" "has primary input",
+     ldIDA 22879591 2012 "UniProtKB:P08311" "involved_in" "has primary input",
+     ldIDA 22879591 2012 "UniProtKB:P49913" "involved_in" "has primary input",
+     ldIDA 25339672 2014 "UniProtKB:P24071" "involved_in" "has primary input",
+     ldNAS 37433790 2023 "ComplexPortal:CPX-9601" "involved_in" "has primary input",
+     ldNAS 37433790 2023 "ComplexPortal:CPX-9821" "involved_in" "has primary input",
+     ldNAS 37433790 2023 "UniProtKB:P10145" "involved_in" "has primary input",
+     ldNAS 37433790 2023 "UniProtKB:P25024" "involved_in" "has primary input",
+     ldNAS 37433790 2023 "UniProtKB:P25025" "involved_in" "has primary input"],
+  ldCapableOfP CL_0000775 GO_0043312
+    [ldIDA 9550422 1997 "UniProtKB:P12429" "involved_in" "occurs in",
+     ldISS 14993220 2004 "UniProtKB:P51809" "involved_in" "occurs in",
+     ldIMP 16677249 2006 "UniProtKB:P51809" "involved_in" "occurs in",
+     ldIEP 18588921 2008 "UniProtKB:O00186" "involved_in" "occurs in",
+     ldIEP 18588921 2008 "UniProtKB:Q15833" "involved_in" "occurs in"],
+  ldCapableOfP CL_0000775 GO_0070488
+    [ldIDA 12626582 2003 "UniProtKB:P05109" "involved_in" "has participant",
+     ldIDA 12626582 2003 "UniProtKB:P06702" "involved_in" "has participant"],
+  ldCapableOfP CL_0000775 GO_0072672
+    [ldIMP 15800062 2005 "UniProtKB:Q86YT9" "involved_in" "results in movement of",
+     ldIMP 17580308 2007 "UniProtKB:P16284" "involved_in" "results in movement of",
+     ldIMP 17580308 2007 "UniProtKB:Q8N6Q3" "involved_in" "results in movement of",
+     ldTAS 18278175 2008 "UniProtKB:P48736" "involved_in" "results in movement of",
+     ldTAS 20940048 2011 "UniProtKB:O00329" "involved_in" "results in movement of",
+     ldIMP 22266279 2012 "UniProtKB:P16284" "involved_in" "results in movement of",
+     ldIMP 22266279 2012 "UniProtKB:P24158" "involved_in" "results in movement of",
+     ldIMP 22266279 2012 "UniProtKB:Q8N6Q3" "involved_in" "results in movement of"],
+  ldCapableOfP CL_0000775 GO_1990266
+    [ldIMP 19663824 2009 "UniProtKB:Q9NWZ3" "involved_in" "results in movement of",
+     ldIDA 20798515 2010 "UniProtKB:P07911" "involved_in" "results in movement of",
+     ldIMP 28807980 2017 "UniProtKB:P05107" "involved_in" "results in movement of",
+     ldIMP 28807980 2017 "UniProtKB:Q8N6Q3" "involved_in" "results in movement of"]]
+
+/-- myeloid dendritic cell -/
+def logdef_CL_0000782 : List Statement := [
+  ldParticipatesInP CL_0000782 GO_0001773
+    [ldIMP 22732093 2012 "UniProtKB:Q9ULZ3" "involved_in" "has primary input"],
+  ldCapableOfP CL_0000782 GO_0002408
+    [ldIDA 11602640 2001 "UniProtKB:P32248" "involved_in" "results in movement of",
+     ldIDA 14592837 2004 "UniProtKB:P32248" "involved_in" "results in movement of",
+     ldIDA 14592837 2004 "UniProtKB:Q99731" "involved_in" "results in movement of"],
+  ldCapableOfP CL_0000782 GO_0002469
+    [ldIDA 19531622 2009 "UniProtKB:P79483" "involved_in" "occurs in",
+     ldIDA 29884618 2018 "UniProtKB:P01903" "involved_in" "occurs in",
+     ldIDA 29884618 2018 "UniProtKB:P01911" "involved_in" "occurs in",
+     ldIDA 30282837 2018 "UniProtKB:P01911" "involved_in" "occurs in",
+     ldIDA 30282837 2018 "UniProtKB:P79483" "involved_in" "occurs in"]]
+
+/-- plasmacytoid dendritic cell -/
+def logdef_CL_0000784 : List Statement := [
+  ldCapableOfP CL_0000784 GO_0002470
+    [ldIDA 18258799 2008 "UniProtKB:Q9UMR7" "involved_in" "occurs in",
+     ldIDA 20530286 2010 "UniProtKB:Q9UMR7" "involved_in" "occurs in"]]
+
+/-- alpha-beta T cell -/
+def logdef_CL_0000789 : List Statement := [
+  ldParticipatesInP CL_0000789 GO_0046631
+    [ldIDA 10604997 2000 "UniProtKB:P01308" "involved_in" "has primary input",
+     ldNAS 29789755 2018 "ComplexPortal:CPX-6482" "involved_in" "has primary input",
+     ldNAS 29789755 2018 "ComplexPortal:CPX-6581" "involved_in" "has primary input",
+     ldNAS 29789755 2018 "UniProtKB:A0A5B9" "involved_in" "has primary input",
+     ldNAS 29789755 2018 "UniProtKB:P01848" "involved_in" "has primary input",
+     ldNAS 29789755 2018 "UniProtKB:P01850" "involved_in" "has primary input",
+     ldNAS 29789755 2018 "UniProtKB:P04234" "involved_in" "has primary input",
+     ldNAS 29789755 2018 "UniProtKB:P07766" "involved_in" "has primary input",
+     ldNAS 29789755 2018 "UniProtKB:P09693" "involved_in" "has primary input",
+     ldNAS 29789755 2018 "UniProtKB:P20963" "involved_in" "has primary input"]]
+
+/-- gamma-delta T cell -/
+def logdef_CL_0000798 : List Statement := [
+  ldParticipatesInP CL_0000798 GO_0046629
+    [ldIDA 9497295 1998 "UniProtKB:Q29980" "involved_in" "has primary input",
+     ldIDA 9497295 1998 "UniProtKB:Q29983" "involved_in" "has primary input",
+     ldNAS 30976362 2019 "ComplexPortal:CPX-6582" "involved_in" "has primary input",
+     ldNAS 30976362 2019 "UniProtKB:B7Z8K6" "involved_in" "has primary input",
+     ldNAS 30976362 2019 "UniProtKB:P07766" "involved_in" "has primary input",
+     ldNAS 30976362 2019 "UniProtKB:P09693" "involved_in" "has primary input",
+     ldNAS 30976362 2019 "UniProtKB:P0CF51" "involved_in" "has primary input",
+     ldNAS 30976362 2019 "UniProtKB:P20963" "involved_in" "has primary input"]]
+
+/-- memory T cell -/
+def logdef_CL_0000813 : List Statement := [
+  ldCapableOfP CL_0000813 GO_0035683
+    [ldIDA 11812992 2002 "UniProtKB:P20701" "involved_in" "results in movement of",
+     ldIDA 11812992 2002 "UniProtKB:Q9Y624" "involved_in" "results in movement of"],
+  ldParticipatesInP CL_0000813 GO_0061485
+    [ldIMP 22006977 2011 "UniProtKB:Q8NF50" "acts_upstream_of_or_within" "acts on population of"]]
+
+/-- mature NK T cell -/
+def logdef_CL_0000814 : List Statement := [
+  ldParticipatesInP CL_0000814 GO_0051132
+    [ldIDA 15294952 2004 "UniProtKB:O14931" "involved_in" "has primary input",
+     ldIDA 17057721 2006 "UniProtKB:Q92478" "involved_in" "has primary input",
+     ldIDA 17057721 2006 "UniProtKB:Q9NZS2" "involved_in" "has primary input",
+     ldIDA 18852879 2008 "UniProtKB:O14931" "involved_in" "has primary input",
+     ldIDA 18852879 2008 "UniProtKB:P46379" "involved_in" "has primary input",
+     ldIDA 19528259 2009 "UniProtKB:O14931" "involved_in" "has primary input",
+     ldIDA 19528259 2009 "UniProtKB:Q68D85" "involved_in" "has primary input",
+     ldIDA 37006235 2023 "UniProtKB:O00182" "involved_in" "has primary input",
+     ldIDA 37006235 2023 "UniProtKB:P06239" "involved_in" "has primary input",
+     ldIDA 37006235 2023 "UniProtKB:P16070" "involved_in" "has primary input"]]
+
+/-- mononuclear leukocyte -/
+def logdef_CL_0000842 : List Statement := [
+  ldParticipatesInP CL_0000842 GO_0032943
+    [ldIC 7876104 1995 "UniProtKB:P12821" "involved_in" "acts on population of"],
+  ldCapableOfP CL_0000842 GO_0071674
+    [ldIDA 10925302 2000 "UniProtKB:P17931" "involved_in" "results in movement of"]]
+
+/-- cytotoxic T cell -/
+def logdef_CL_0000910 : List Statement := [
+  ldCapableOfP CL_0000910 GO_0043316
+    [ldIMP 17525286 2007 "UniProtKB:O75558" "involved_in" "occurs in",
+     ldIMP 19804848 2009 "UniProtKB:O75558" "involved_in" "occurs in",
+     ldIMP 19804848 2009 "UniProtKB:Q15833" "involved_in" "occurs in",
+     ldIMP 24227526 2014 "UniProtKB:O75558" "involved_in" "occurs in",
+     ldIMP 28265073 2017 "UniProtKB:O00161" "involved_in" "occurs in",
+     ldIMP 28265073 2017 "UniProtKB:O75558" "involved_in" "occurs in",
+     ldIMP 28265073 2017 "UniProtKB:Q15833" "involved_in" "occurs in",
+     ldIMP 28265073 2017 "UniProtKB:Q9BV40" "involved_in" "occurs in"],
+  ldCapableOfP CL_0000910 GO_1902483
+    [ldIDA 28154144 2017 "UniProtKB:Q8TAX9" "involved_in" "occurs in",
+     ldIDA 32299851 2020 "UniProtKB:P12544" "involved_in" "occurs in",
+     ldIDA 32299851 2020 "UniProtKB:Q8TAX9" "involved_in" "occurs in",
+     ldIDA 34022140 2021 "UniProtKB:Q8TAX9" "involved_in" "occurs in",
+     ldIDA 36599845 2023 "UniProtKB:Q8TAX9" "involved_in" "occurs in",
+     ldIDA 36991122 2023 "UniProtKB:Q8TAX9" "involved_in" "occurs in",
+     ldIDA 36991125 2023 "UniProtKB:Q8TAX9" "involved_in" "occurs in"]]
+
+/-- immature T cell -/
+def logdef_CL_0002420 : List Statement := [
+  ldParticipatesInP CL_0002420 GO_0033079
+    [ldIDA 10721994 2000 "UniProtKB:P32942" "involved_in" "acts on population of",
+     ldIDA 10721994 2000 "UniProtKB:Q9NNX6" "involved_in" "acts on population of"]]
+
 end BioLean.Immune.CL

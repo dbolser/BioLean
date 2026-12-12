@@ -1,0 +1,3 @@
+link	signor_id	regulator_id	target_id	signor_effect	pmid	sign_agreement	mapping_limits
+alphaSynucleinAggregation__dopaminergicNeuronLoss	SIGNOR-249703	SIGNOR:SIGNOR-PH56	SIGNOR:SIGNOR-PH2	up-regulates	20479780	unassessable	Lewy body formation represents inclusion assembly | Generic apoptosis lacks dopaminergic cell specificity
+oxidativeStress__alphaSynucleinAggregation	SIGNOR-249699	SIGNOR:SIGNOR-ST2	UNIPROT:P37840	up-regulates quantity	16000336	unassessable	ROS is a marker and cause of oxidative stress | SNCA protein is not aggregation

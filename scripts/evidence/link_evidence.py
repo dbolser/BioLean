@@ -38,7 +38,6 @@ import html
 import json
 import os
 import re
-import subprocess
 import threading
 import sys
 import time
@@ -52,6 +51,8 @@ from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Callable, Protocol
+
+from biolean.model_calls import Reply, claude_cli
 
 ROOT = Path(__file__).resolve().parents[2]
 EPMC = "https://www.ebi.ac.uk/europepmc/webservices/rest"
@@ -207,13 +208,6 @@ class EuropePMC:
             return None
 
 
-@dataclass
-class Reply:
-    output: dict[str, Any]
-    cost: float
-    model: str
-
-
 class Model(Protocol):
     name: str
 
@@ -227,24 +221,7 @@ class ClaudeCLI:
         self.name, self.timeout = name, timeout
 
     def __call__(self, system: str, prompt: str, schema: dict[str, Any]) -> Reply:
-        cmd = [
-            "claude", "-p", prompt,
-            "--model", self.name,
-            "--system-prompt", system,
-            "--tools", "",
-            "--setting-sources", "",
-            "--no-session-persistence",
-            "--output-format", "json",
-            "--json-schema", json.dumps(schema),
-        ]  # fmt: skip
-        proc = subprocess.run(cmd, check=False, capture_output=True, text=True, timeout=self.timeout, cwd="/tmp")
-        if proc.returncode != 0:
-            # The CLI reports failures such as an expired login in its JSON result on stdout, not stderr.
-            raise RuntimeError(f"claude exited {proc.returncode}: {(proc.stderr or proc.stdout)[-500:]}")
-        out = json.loads(proc.stdout)
-        so = out.get("structured_output") or json.loads(out["result"])
-        resolved = ",".join(sorted(out.get("modelUsage", {}))) or self.name
-        return Reply(so, float(out.get("total_cost_usd", 0.0)), resolved)
+        return claude_cli(self.name, system, prompt, schema, self.timeout)
 
 
 class CachedModel:

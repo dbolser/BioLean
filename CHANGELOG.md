@@ -26,9 +26,160 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
 - **Signed effects:** of 908 `now` claims, 64 compiled as signed effects; 16 state no direction and were dropped;
   35 "X causes disease Y" became RO's unsigned "causes or contributes to condition".
 - **G1: rerun pending.** With 189 statements on G1.4's claims, G1 went 12.6 to 13.6 percent (38 to 41 of 301
-  whole): one row Kimball's ("insulin lowers blood glucose" completes 3.6.4.2-1), two rerun noise. The `claude` CLI
-  login then expired, so the Kimball statements are kept out of the selector until it can rerun; G1 stands at G1.9a's
-  20.3 percent. `docs/g1-cc-by-textbooks.md`, "G1.11b".
+  whole): one row Kimball's ("insulin lowers blood glucose" completes 3.6.4.2-1), two rerun noise. The Kimball
+  statements are kept out of the selector (`NOT_YET_SELECTABLE`) until the next G1 selector/judge rerun; G1 stands at
+  main's 33.9 percent (G1.9c). `docs/g1-cc-by-textbooks.md`, "G1.11b".
+
+## 2026-12-12 (G1.9c, AQA section 3.4 plain rows)
+
+- **G1 20.3 to 33.9 percent (61 to 102 of 301 AQA knowledge rows).** 208 claims written by Opus for the 34 plain rows
+  of section 3.4 (genetic information, variation, relationships between organisms), all compiled at the first build.
+  All 34 are said whole by Haiku and by Opus (second judge; the same verdict on 40 of 42 judgeable rows of 3.4).
+- **The gain of 41:** 34 plain rows, 2 heading rows of 3.4 now carried by claims the selector took from them, and 7
+  rows in other sections moved by the selector rerun; 3.1.4.1-7 and 3.4.3-5 fell to in part. Facts stated in 3.1: 57
+  to 59 of 73.
+- **Bare claims are universal, again.** Two Opus reviewers found 31 claims false for some member of their class
+  ("transcription outputs mRNA", "every triplet codes for an amino acid", "every mating gives fertile offspring");
+  fixed by narrowing the subject or adding "in most cases" / "in some cases", without losing a row.
+- **Selector bug found:** its input hash covers read-back text, not claim ids, so a candidate replaced by another with
+  the same English keeps the old id in `selected.tsv` (one row here; the test caught it; the judge input is the same).
+- **First end-to-end use of C13's subagent route for G1:** the selector (261 rows) and the judges (Haiku on 130 rows,
+  Opus on 3.4 and on 16 changed rows of 3.2) ran with no `claude -p` call. Nothing paid.
+- **Rule 5 again: Opus is good enough as the writer** (34 of 34 after one round of fixes on 6 rows; 30 of 34 at the
+  first reading). 3.4 needed 2.3 new local terms a row (3.2: 1.1): selection, evolution, diversity and classification
+  have no pinned ontology. `docs/g1-judge.md`, "Section 3.4, plain rows".
+## 2026-12-12 (C11b: round-1 Attack studies out of the default build)
+
+- All nine round-1 studies and `BioLean.Proto.AttackRules` now build through `scripts/dev/lake.sh build Attack2`
+  alongside the nine program 11b studies. Verified the default target import closure excludes these modules.
+- A temporary definition in `Evidence.lean` triggered a default rebuild in 9 min 37 s (107 local modules built).
+  That is 12 min 22 s faster than C11's recorded 21 min 59 s on its earlier revision. The timing edit was reverted.
+- GitHub Actions still builds the default targets. Attack2's recorded 20.8 GB single-process peak exceeds the
+  15,700 MiB available on the runner measured in C10.
+## 2026-12-12 (G2.13c, G2.9i: reviewed matches from UniProt disease notes)
+
+- **Inborn-errors share rose from 419 to 420 of 559 (75.1 percent).** The IUIS phenotypic classification gives
+  OMIM:617006 for the hypomorphic and activating ZAP70 row.
+  The UniProt note cites the compound heterozygous cases (PMID 26783323), which supply five immune HPO terms.
+  The separate ZAP70 loss-of-function row remains on OMIM:269840.
+  [IUIS phenotypic classification](https://pmc.ncbi.nlm.nih.gov/articles/PMC12829316/)
+- Two of the eight HPO conflicts gain disease links. IL1R1 CRMO3 is dominant in IUIS and in the paper cited by
+  UniProt (PMID 37315560). HPO records recessive inheritance and cites a general CRMO series (PMID 30532310)
+  for its phenotypes. For STING1, UniProt and HPO identify OMIM:615934 as SAVI, and a separate case series
+  establishes recessive SAVI (PMID 36275728). HPO's symptom papers describe dominant SAVI. Both rows need
+  phenotype evidence specific to the IUIS row before they count toward the share.
+- OAS1 OMIM:618042 and OAS2 OMIM:621409 describe dominant diseases (PMIDs 34145065 and 40412389). The
+  recessive IUIS OAS1, OAS2 and RNASEL deficiencies are reported in post-infectious MIS-C (PMID 36538032).
+  The RNASEL note names hereditary prostate cancer and has no paper. The PMVK, PSMD12 and RHBDF2 notes
+  describe dominant porokeratosis, Stankiewicz-Isidor syndrome and tylosis, respectively. Those six rows
+  remain conflicts. The reviewed rule requires a cited UniProt MIM id and a paper supporting the IUIS row's
+  disease and inheritance before it can use the gene's sole OMIM candidate.
+
+## 2026-12-12 (G2.9e, IUIS cell-count links)
+
+- The pinned IUIS workbook adds 1,110 count-column entries linked to existing CL cell types across 461 of 559 inborn
+  errors. It has dedicated T-cell, B-cell and neutrophil fields. Explicit NK count descriptions in three other fields
+  supply NK links for 45 rows. Each entry cites the IUIS classification (PMID 41608114).
+- **All five G2 shares move by zero.** Cells remain the binding share at 83 of 576 (14.4 percent), with 73 without
+  mouse evidence. The cells bar uses lineage, markers and functions, and the inborn-errors bar uses a cited step and
+  immune symptom. Inborn errors remain at 420 of 559.
+
+## 2026-12-12 (C13, model calls through subagents when `claude -p` cannot log in)
+
+- **One helper, `biolean/model_calls.py`, holds the route** PR 52 built for `def_functions.py`: a run with
+  `--pending FILE` records each uncached model call (with its cache file) instead of making it; subagents of the asked
+  model answer them; `fill` checks each answer against the call's schema and model and caches it; a rerun reads the
+  cache. `judge.py` and `select_claims.py` now take `--pending`; `link_evidence.py` does not yet (C13b).
+- **Proof on AQA section 3.3 (G1.9b's claims, the old claim selection):** 18 rows judged by one Haiku subagent and one
+  Opus subagent, in about 30 s each, then a rerun found all 36 answers in the cache. Haiku 4 yes, 13 partly, 1 no; Opus
+  5 yes, 9 partly, 4 no; they agree on 14 of 18 (Opus is stricter on 3 rows, looser on 1). Subagent answers are
+  recorded as model `haiku (agent)` and cost 0, so verdict files show which route made them.
+
+## 2026-12-12 (C10, default Lean build in GitHub Actions)
+
+- A [cold build with the Mathlib cache](https://github.com/dbolser/BioLean/actions/runs/48967279795) passed
+  all 3,275 jobs on `ubuntu-latest`. The build took 21 min 46 s and the full job 23 min 48 s. Runner RAM
+  usage peaked at 12,750 of 15,700 MiB in 15-second samples, with zero swap used.
+- The [first run](https://github.com/dbolser/BioLean/actions/runs/48965620203) with two Lean runtime threads
+  ended with SIGTERM after 10 min 35 s, at 3,252 of 3,274 jobs. The log recorded the signal only. A local
+  probe showed that Lake with two runtime threads can launch two compilers at once. CI now uses one
+  runtime thread to serialize compilation.
+
+## 2026-12-12 (G2.17c: human functions through GO's logical definitions)
+
+- **Cells share unchanged at 83 of 576 (14.4 percent); without mouse evidence 72 to 73.** Basophil gains its first human
+  function (basophil chemotaxis, PMID 17082651; basophil activation). No cell of the share gains its first function.
+- **Imported anyway, as it is clean:** 90 statements on 28 cells with 422 papers, from human GAF lines to the 273 GO
+  terms go-plus defines on a G2 cell. Cells that do the process (occurs in, results in movement of, causal agent,
+  participant) get `capable_of`; cells the process acts on (activation, costimulation, proliferation, homeostasis) get
+  `participates_in`. 3 cells outside the share get their first function (follicular dendritic cell, myeloid leukocyte,
+  gamma-delta T cell), and 2 more their first human one (CD8-positive alpha-beta T cell, immature T cell).
+- **Differentiation terms are left out (243 GAF lines):** "X cell differentiation" results in the features of X, so X
+  is its product, not its agent. They are the only route for immature B cell and mature conventional dendritic cell.
+
+## 2026-12-12 (G2.13b: the last 25 step-less inborn errors)
+
+- **Inborn-errors share: 409 to 419 of 559 (75.0 percent).** Rows with a step: 517 to 531. Rule 4 paid off again,
+  with two imports and no reading. Of the 25 rows of named genes with no step, 19 already had an immune symptom; 14
+  gain a step and 10 of those have a symptom.
+- **RNA genes, GO's RNAcentral annotations:** TERC (3 processes, IDA and IMP, 4 papers) and RMRP (3, IDA, 1 paper)
+  have experimental process annotations. The GO release's GAF holds RMRP's but not TERC's, so UniProt-GOA's
+  `goa_human_rna` file (number 249, 2026-11-30) is pinned beside it. RNU4ATAC and SNORA31 have only automatic (IEA)
+  lines; RNU7-1 has none.
+- **Proteins, Reactome reactions:** 11 of the 19 proteins sit in human reactions Reactome curates itself (TAS) and
+  that cite a paper: 40 reactions, 108 papers, stated as `protein participates in reaction`. The 8 others (FAT4,
+  GIMAP6, MAP1LC3B2, PAX1, SAMD9L, SASH3, SP110, ZBTB24) are in none; RAG2 and SRP19 also have reactions Reactome
+  inferred from another species (IEA), not used. These steps are weak: the reaction the protein takes part in, not
+  the one the disease breaks (FANCA: Fanconi core complex assembly; VPS45: one reaction is SARS-CoV-2's).
+- 9 of the 11 rows still without a step have a symptom: FAT4, PAX1, SAMD9L, SASH3, SP110, ZBTB24, RNU4ATAC,
+  RNU7-1, SNORA31. They need papers read (no database has a cited step); 4 rows gained a step but have no symptom
+  (ALPI, FANCA, RHBDF2, SRP19), so the G2.9h set (a step but no disease) is now 45 rows.
+
+## 2026-12-12 (G2.17b: functions from the CL definitions' own text)
+
+- **Cells share: 77 to 83 of 576 (14.4 percent); 72 without mouse evidence (was 69).** 6 of the 177 cells with a
+  definition paper and a marker but no function gain one, each `cell capable_of process` with one cited paper whose
+  abstract says it. In human cells: lymphoid tissue inducer cell (cell-cell signaling), granzyme K CD8 T cell (cytokine
+  production), uterine NK cell 3 (chemokine production). In mouse cells, so stated in a mouse context as G2.17's MGI
+  functions are: long-lived plasma cell (immunoglobulin production), natural helper lymphocyte (cytokine production),
+  TREM2-positive macrophage (phagocytosis).
+- **The premise was mostly wrong: few of these definitions say what the cell does.** 160 of 177 state only markers,
+  stage, place or origin; 17 state a function. Of the 17, 6 have a cited abstract that says it of that very cell; 5
+  have none that does; 6 had a quote Haiku passed and Opus rejected (about a broader population, a nearby process, or a
+  speculation).
+- **Rule 5, Haiku against Opus 5.5's reading:** 40 cells (20 at random, all "no function"; 20 of the 50 definitions with
+  a function word). Haiku agreed on whether the definition states a function on 40 of 40 and on 18 of 19 abstract
+  checks; at cell level my reading and the final pipeline agree on 38 of 40, and the 2 that differ are my misses, which
+  the Opus recheck caught (`data/immunology/cell_def_functions_reference.tsv`). The full run showed Haiku is too
+  lenient as the only checker: it passed 3 of 7 new quotes that were about a broader population or a nearby process.
+  So, as in G3.6: Haiku extracts and checks, Opus rechecks every quote Haiku passes and names the species the
+  evidence is in.
+- **The `claude -p` login on this machine has expired** ("this login reached its time limit"), so the script could not
+  call models itself. It now writes its uncached calls to a file (`run --pending`), workflow subagents (Haiku, and Opus
+  for rechecks) answered them, and `fill` cached the answers; a rerun reads them, so the pinned TSV is reproducible from
+  the cache. No dollar cost is recorded: about 1.1 M Haiku and 0.13 M Opus subagent tokens, mostly agent overhead.
+## 2026-12-12 (G2.13: UniProt Function notes as steps)
+
+- **Inborn-errors share: 409 of 559 (73.2 percent)**, up from 381. Rows with a step: 483 to 517. Rule 4 paid off:
+  of the 59 rows whose gene has no experimental GO process, 34 have a UniProt Function note citing a paper with
+  experimental evidence (ECO:0000269); 28 of them already had an immune symptom. Imported as `protein enables
+  function`, the function a local entity labelled with UniProt's text (`IEIUniProt.lean`), not a GO term.
+- Not counted: Function notes whose only evidence is "by similarity" (RAG2, FANCA, IL21R and 16 more genes) or none,
+  and the 5 RNA genes. The step layer is now nearly done; symptoms (131 rows without) cap the share.
+- UniProt's disease notes name the row's OMIM disease, with a paper, for 470 of the 479 rows that have one. For the 37
+  rows with a step but no disease (G2.9h; 42 after G2.13), 14 genes have a cited disease note (`iei_uniprot.tsv`); several are not the
+  IUIS disease (APOL1, PMVK), so each still needs reading. For 4 of the 8 `conflict` rows (STING1, OAS1, OAS2,
+  IL1R1) UniProt cites a paper for an immune disease of the gene: the inheritance check, not a missing disease, keeps
+  them out (G2.9h should look at these first).
+
+## 2026-12-12 (G3.14: SIGNOR's Parkinson pathway)
+
+- The 35 signed, PMID-cited SIGNOR-PD records match none of the pending G3.7 links. Two are
+  related, but the regulatory targets differ (protein quantity versus aggregation, apoptosis
+  versus dopaminergic neuron loss). No link skips the search.
+- Exact endpoint comparison leaves 58 pending links in the Program 12 DisMech snapshot and
+  59 in the current skeleton, where the board had estimated 56. See `docs/g3-joins.md`.
+>>>>>>> origin/main
 
 ## 2026-12-12 (G2.9g: the inborn errors with no disease)
 

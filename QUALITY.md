@@ -51,6 +51,14 @@ One line each: what is wrong, the fix, and where it was found.
 
 - The cached-download path (`CACHE / sha256(url)[:12] / name`) is rebuilt by hand in three importers and three tests.
   Fix: a `cache_path(key)` (or `fetch(key, offline=...)`) helper in `build_lists.py`. Found in the G2.9 pull request.
+- `write_mouse` in `import_cl.py` emits its `#guard (...).all Statement.taxonConsistent` even with no mouse functions,
+  which is invalid Lean (`#guard ().all ...`); `write_deftext` guards this. Fix: `if mousefn:` as there. Found in the
+  G2.17b pull request (Carbon review).
+
+## scripts/evidence/link_evidence.py (`plain`)
+
+- `plain` strips tags before `html.unescape`, so entity-escaped tags in Europe PMC titles (`&lt;sup&gt;+&lt;/sup&gt;`,
+  PMID 39369473) survive as literal `<sup>+</sup>`. Fix: unescape first, then strip. Found in the G2.17b pull request.
 
 ## scripts/immunology/import_iei.py (Orphadata)
 

@@ -1,0 +1,82 @@
+"""C13: the shared model-call helper (biolean/model_calls.py) and its pending route for subagents."""
+import json
+
+import pytest
+
+from biolean import model_calls as mc
+
+SCHEMA = {'type': 'object', 'additionalProperties': False, 'required': ['sound', 'species', 'reason'],
+          'properties': {'sound': {'type': 'boolean'}, 'species': {'enum': ['human', 'mouse', 'other']},
+                         'reason': {'type': 'string'}}}
+FACTS = {'type': 'object', 'required': ['stated', 'reason'],
+         'properties': {'stated': {'type': 'array', 'items': {'type': 'string', 'enum': ['F1', 'F2']}},
+                        'reason': {'type': 'string'}}}
+
+
+def test_invalid_checks_types_enums_fields_and_arrays():
+    assert mc.invalid({'sound': True, 'species': 'human', 'reason': 'r'}, SCHEMA) == ''
+    assert 'not a boolean' in mc.invalid({'sound': 'false', 'species': 'human', 'reason': 'r'}, SCHEMA)
+    assert 'not in' in mc.invalid({'sound': True, 'species': 'rat', 'reason': 'r'}, SCHEMA)
+    assert 'lacks' in mc.invalid({'sound': True}, SCHEMA)
+    assert 'unknown field' in mc.invalid({'sound': True, 'species': 'human', 'reason': 'r', 'x': 1}, SCHEMA)
+    assert mc.invalid({'stated': ['F2'], 'reason': 'r'}, FACTS) == ''
+    assert 'stated[0]' in mc.invalid({'stated': ['F3'], 'reason': 'r'}, FACTS)
+    assert 'not a array' in mc.invalid({'stated': 'F1', 'reason': 'r'}, FACTS)
+
+
+def test_cache_then_pending_then_fill_then_hit(tmp_path):
+    ran = []
+    def fake(model, system, prompt, schema):
+        ran.append(prompt)
+        return mc.Reply({'sound': True, 'species': 'human', 'reason': 'cli'}, 0.01, 'claude-haiku')
+    calls = mc.ModelCalls(tmp_path / 'cache', 'v1', run=fake)
+    assert calls('haiku', 's', 'p1', SCHEMA).output['reason'] == 'cli'
+    assert calls('haiku', 's', 'p1', SCHEMA).cost == 0.01 and ran == ['p1']  # second call from the cache
+    calls.pending()
+    for _ in range(2):  # the same call twice is recorded once
+        with pytest.raises(mc.Pending):
+            calls('opus', 's', 'p2', SCHEMA)
+    assert calls('haiku', 's', 'p1', SCHEMA).output['reason'] == 'cli'  # cached calls still answer
+    pend = tmp_path / 'pending.json'
+    assert calls.write_pending(pend) == 1 and ran == ['p1']
+    [c] = json.loads(pend.read_text())
+    assert c['model'] == 'opus' and c['prompt'] == 'p2' and c['cache'].endswith(f"{c['key']}.json")
+    ans = tmp_path / 'answers.json'
+
+    def fill(answer, model='opus'):
+        ans.write_text(json.dumps([{'key': c['key'], 'answer': answer}]))
+        return mc.fill(pend, ans, model)
+    with pytest.raises(ValueError, match='not a boolean'):
+        fill({'sound': 'false', 'species': 'human', 'reason': 'r'})
+    with pytest.raises(ValueError, match='asked for opus'):
+        fill({'sound': True, 'species': 'human', 'reason': 'r'}, model='haiku')
+    ans.write_text(json.dumps([{'key': 'nope', 'answer': {}}]))
+    with pytest.raises(ValueError, match='not a pending call'):
+        mc.fill(pend, ans, 'opus')
+    assert fill({'sound': False, 'species': 'mouse', 'reason': 'agent'}) == 1
+    r = mc.ModelCalls(tmp_path / 'cache', 'v1', run=fake)('opus', 's', 'p2', SCHEMA)
+    assert (r.output['reason'], r.model, r.cost) == ('agent', 'opus (agent)', 0.0) and ran == ['p1']
+
+
+def test_version_and_inputs_change_the_key(tmp_path):
+    a, b = mc.ModelCalls(tmp_path, 'v1'), mc.ModelCalls(tmp_path, 'v2')
+    assert a.path('haiku', 's', 'p') != b.path('haiku', 's', 'p') != a.path('haiku', 's', 'q')
+    assert a.path('haiku', 's', 'p') != a.path('opus', 's', 'p')
+
+
+def test_def_functions_keeps_its_cache_keys():
+    """G2.17b's answers are cached under the old key scheme; the helper must find them."""
+    import hashlib, pathlib, sys
+    sys.path.insert(0, str(pathlib.Path(__file__).parents[1] / 'scripts' / 'immunology'))
+    import def_functions as d
+    old = hashlib.sha256(json.dumps([d.PROMPT_VERSION, 'model', ['haiku', 's', 'p']], sort_keys=True).encode()).hexdigest()[:20]
+    assert d.MODEL.path('haiku', 's', 'p') == d.CACHE / 'model' / f'{old}.json'
+
+
+def test_split_makes_per_model_batches(tmp_path):
+    calls = [{'key': f'k{i}', 'cache': '', 'model': m, 'system': 's', 'prompt': 'p', 'schema': {}}
+             for i, m in enumerate(['haiku'] * 3 + ['opus'])]
+    (tmp_path / 'p.json').write_text(json.dumps(calls))
+    paths = mc.split(tmp_path / 'p.json', tmp_path / 'b', 2)
+    assert [p.name for p in paths] == ['haiku-01.json', 'haiku-02.json', 'opus-01.json']
+    assert [c['key'] for c in json.loads(paths[1].read_text())] == ['k2'] and 'cache' not in json.loads(paths[0].read_text())[0]

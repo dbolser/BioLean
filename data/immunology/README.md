@@ -40,7 +40,8 @@ Notes on each list:
   table 4, subtable 4; four disorders (RIPK1, TBK1, TLR7, UNC93B1) sit in two tables, one per
   inheritance. 498 distinct genes. `gene` is empty for 15 rows with no single gene (7 "Unknown",
   2 "Unknown / environment", 6 deletions or multi-gene defects). `omim` keeps six-digit ids only; 116
-  rows have none. `hpo` joins the HPO ids IUIS gives. iuis.org refuses scripts; the file is fetched
+  rows have none. `hpo` joins the HPO ids IUIS gives. The last six fields hold cell-count descriptions,
+  pipe-separated if merged workbook rows supply distinct entries. iuis.org refuses scripts; the file is fetched
   from IUIS's own storage, and its sha256 is pinned. No licence is stated in the file.
 
 ## The cells in Lean (G2.2)
@@ -101,6 +102,32 @@ evidence item, so `Statement.taxonConsistent` holds (a `#guard` checks all of th
 percent); without the mouse functions 69** (`with_all_paper_no_mouse`). Column `mouse_go_functions` of
 `cells_stated.tsv` counts them per cell.
 
+Functions from the definitions' own text (task G2.17b). For the 177 cells still without a function, `def_functions.py`
+has Haiku read each CL text definition and name the GO biological process it says the cell performs (160 name none),
+ground it in GO (exact name or exact synonym, else a pick from 15 candidates), and check it against the abstract of
+each cited paper (Europe PMC) with a quote found there word for word; Opus rechecks every quote Haiku passes and names
+the species the evidence is in. Answers
+are pinned in `cell_def_functions.tsv` (one row per cell: verdict, phrase, GO term, paper, quote, both checkers'
+reasons); `import_cl.py` reads only that file. 6 cells are accepted, each `cell capable_of process` with that one paper
+(ECO:0000304, the quote in the note); 3 of them rest on mouse evidence and are stated in a mouse context, as the MGI
+functions are. The 40-cell rule 5 sample is in `cell_def_functions_reference.tsv`.
+**Cells share: 83 of 576 (14.4 percent); without the mouse functions 72.** Column `def_text_functions` of
+`cells_stated.tsv` counts them.
+
+Functions through GO's logical definitions (task G2.17c). go-plus (`go-plus.json.gz`, same GO release, sha256 pinned in
+`import_cl.py`) defines 273 GO terms on a G2 cell. A human GAF line annotated to such a term itself, citing a PMID,
+gives `cell capable_of process` (occurs in, results in movement of, process has causal agent, has participant: the cell
+does it or it happens in the cell) or `cell participates_in process` (has primary input, acts on population of:
+activation, costimulation, proliferation, homeostasis). Differentiation, development and commitment terms are left out
+(243 lines): they make the cell. 90 statements on 28 cells, 422 papers. None of the cells of the share gains its first
+function (the 2 that would, immature B cell and mature conventional dendritic cell, have only differentiation terms);
+basophil gains its first human one (chemotaxis, activation). **Cells share: 83 of 576 (14.4 percent); without the mouse
+functions 73.** Column `logdef_functions` of `cells_stated.tsv` counts them.
+
+    uv run python scripts/immunology/def_functions.py run [--sample 20 --seed 1] [--pending calls.json]
+    uv run python scripts/immunology/def_functions.py fill calls.json answers.json --model haiku [--model-used ...]
+    uv run python scripts/immunology/def_functions.py agree
+
 ## GO annotations stated in Lean (task G2.3)
 
 `scripts/immunology/import_go.py` turns the GAF lines behind the genes list into Lean
@@ -131,8 +158,13 @@ row: match, diseases, Orphanet disorders, step source, steps, symptoms, distinct
 `iei_pmid_years.tsv` (PubMed year per paper). `--check`
 regenerates offline. Sources, all pinned by sha256 in the script:
 
-- **Rows:** the IUIS table. It cites no paper per row and gives no symptoms per disease (its HPO columns are one term
-  per IUIS table), so the cause `gene is causal germline mutation in disease` cites the IUIS paper (PMID 41608114).
+- **Rows:** the IUIS table. Its HPO columns describe tables and subtables. The cause
+  `gene is causal germline mutation in disease` cites the IUIS paper (PMID 41608114).
+- **Cell counts (G2.9e):** `Row.cellCounts` links the T-cell, B-cell, neutrophil and NK descriptions to the existing
+  `BioLean.Immune.CL` entities. Each entry carries the workbook column and cites PMID 41608114. T, B and neutrophil
+  fields retain the workbook wording when it supplies a description. NK entries come from explicit count descriptions
+  in `T cell count`, `Other affected cells` and `Associated features`. The import yields 1,110 entries in 461 rows,
+  including NK counts in 45 rows. The inborn-errors and cells scores continue to use their existing evidence criteria.
 - **Gene symbols:** HGNC monthly archive 2026-12-01 (approved, then a unique previous symbol, then a unique alias; 13
   IUIS symbols renamed, e.g. TNFRSF6 to FAS; 2 IUIS typos unresolved, NCKAPIL and PSEN). The NCBI Gene id names the
   gene; HGNC's UniProt ids find its GO gene products.
@@ -187,18 +219,45 @@ regenerates offline. Sources, all pinned by sha256 in the script:
   `symptom_source` marks the rows (hpo, orphanet).
 - **Step:** reused, not redefined: the row's `steps` are `BioLean.Immune.GO.gene_UniProtKB_...statements`, the gene's
   experimental GO immune annotations from task G2.3 (262 rows). A gene with none takes its other experimental GO
-  process annotations (task G2.9b, 221 rows): the same GAF and filter without the immune branch, stated the same way
-  as `GO.other_UniProtKB_...` (`IEISteps*.lean`; 215 proteins, 1,140 statements, 835 papers). Their new terms and
+  process annotations (task G2.9b, 223 rows, 2 of them RNA genes since G2.13b): the same GAF and filter without the
+  immune branch, stated the same way as `GO.other_UniProtKB_...` (`IEISteps*.lean`; 217 gene products, 1,146
+  statements, 835 papers). Their new terms and
   makers are in `IEIStepTerms.lean` in the GO namespace, so each term is one constant. A step is "a GO process this
   gene acts in", not the one step the disease breaks; for the 221 it is not an immune process (ACTB: actin
   filament organisation).
+- **Step, fallback (task G2.13):** a gene with no experimental GO process at all takes UniProt's Function note
+  (UniProtKB 2026_04, reviewed entries, REST API; pinned as fetched in `iei_uniprot.tsv`): each text block that cites
+  a PubMed paper with experimental evidence (ECO:0000269) is `protein enables (RO:0002327) function`, the function a
+  local entity (`UniProtKB:<accession>#function<n>`) labelled with the block's text, one evidence item (`UP`) per paper
+  (`IEIUniProt.lean`, GO namespace). A block citing only "by similarity" (ECO:0000250) or nothing is left out: RAG2,
+  FANCA, FANCF, IL21R, TNFRSF9 and 14 more genes. 34 of the 59 step-less rows gain a step (33 proteins, 35 text
+  blocks, 73 papers); 25 do not (20 rows of 19 genes with no cited Function note, and 5 RNA genes: RMRP, RNU4ATAC,
+  RNU7-1, SNORA31, TERC).
+  The step is "what UniProt says the protein does", free text, not a GO term.
+- **Steps for the last 25 (task G2.13b), rule 4 first.** RNA genes: GO's RNAcentral annotations (UniProt-GOA
+  `goa_human_rna.gaf.249`, 2026-11-30, pinned) give experimental processes for TERC (telomere maintenance via
+  telomerase and 2 more; IDA, IMP) and RMRP (3, IDA), stated as `GO.other_RNAcentral_...` like a miRNA in G2.3 (a
+  chemical). The GO release's own GAF has RMRP's lines but not TERC's. RNU4ATAC and SNORA31 have only automatic (IEA)
+  lines; RNU7-1 has none. Proteins: a protein with no step of the kinds above takes the human reactions Reactome
+  release 98 lists it in (`UniProt2ReactomeReactions.txt`), Reactome's own curation (TAS) only, never a reaction
+  inferred from another species (IEA), and only those citing a paper (`ReactionPMIDS.txt`): `protein participates in
+  (RO:0000056) reaction`, one evidence item (`RX`, ECO:0000304) per paper (`IEIReactome.lean`). 11 of the 19 proteins
+  have such reactions (40 reactions, 108 papers): ALPI, FANCA, FANCF, IL21R, LPIN2, PSMB10, RAG2, RHBDF2, SRP19,
+  TNFRSF9, VPS45. The other 8 (FAT4, GIMAP6, MAP1LC3B2, PAX1, SAMD9L, SASH3, SP110, ZBTB24) are in no Reactome reaction
+  with a paper. A Reactome step is "a reaction the protein takes part in", not the one the disease breaks.
+- **UniProt disease notes (G2.13, G2.13c):** `iei_uniprot.tsv` holds the "Involvement in disease" notes for the
+  rows' proteins (491), with MIM ids and ECO:0000269 papers. A cited note names the matched disease for 473 of the
+  482 rows with an OMIM disease (`iei_stated.tsv` `uniprot_disease_papers`). For an unresolved row, `uniprot`
+  requires a correspondence checked against a paper (`iei_uniprot_matches.tsv`), agreement with IUIS inheritance
+  and a cited note naming the gene's OMIM disease. A conflict needs a sole OMIM candidate and contributes a disease
+  link only. IL1R1 CRMO3 and recessive STING1 SAVI gain links. The ambiguous ZAP70 hypomorphic GOF row gains
+  OMIM:617006 and five HPO phenotypes from the case report (PMID 26783323).
 
-**Inborn-errors share: 381 of 559 (68.2 percent)** have a step and an immune symptom, each with a paper (checked by
-the kernel, `IEI.with_paper`). Beside it: 483 rows with a step (76 without: 59 whose gene has no experimental GO
-process annotation at all, 2 unresolved symbols, 15 with no single gene); 428 with a symptom (410 from HPO, 18 from
-Orphanet; 131 without: 63 with no disease, 15 with only an Orphanet disorder that has no immune annotation with a
-paper, 53 whose OMIM disease has no immune HPO annotation citing a paper). The symptom layer still caps the share.
-Before G2.9g: 379 (G2.9d), 344 (G2.9c), 314 (G2.9b), 176 (G2.9).
+**Inborn-errors share: 420 of 559 (75.1 percent)** have a step and an immune symptom, each with a paper (checked by
+the kernel, `IEI.with_paper`). Beside it: 531 rows with a step (28 without: 11 whose gene has none of the step
+sources above, 2 unresolved symbols, 15 with no single gene);
+429 with a symptom (411 from HPO, 18 from Orphanet), 130 without. The symptom layer still caps the share.
+Before G2.13c: 419 (G2.13b), 409 (G2.13), 381 (G2.9g), 379 (G2.9d), 344 (G2.9c), 314 (G2.9b), 176 (G2.9).
 
 ## A sixth list: signals between cells
 

@@ -1,0 +1,43 @@
+# G2.17b rule 5 reference: Opus 5.5 reading of 40 cells (sample 1: 20 at random, seed 1; sample 2: 20 of the 50 other
+# definitions with a function word, seed 2). accept: the definition states a function and a cited abstract supports it.
+id	label	sample	accept	term_ok	note
+CL:0000953	preBCR-negative large pre-B-II cell	1	no		definition states no function
+CL:0002348	CD27-low, CD11b-high natural killer cell, mouse	1	no		definition states no function
+CL:0000937	pre-natural killer cell	1	no		definition states no function
+CL:0002058	Gr1-low non-classical monocyte	1	no		definition states no function
+CL:0000876	splenic white pulp macrophage	1	no		definition states no function
+CL:4033040	lung resident memory CD8-positive, CD103-positive, alpha-beta T cell	1	no		definition states no function
+CL:0001203	CD8-positive, alpha-beta memory T cell, CD45RO-positive	1	no		definition states no function
+CL:0000997	immature CD8-alpha-negative CD11b-positive dendritic cell	1	no		definition states no function
+CL:0000913	effector memory CD8-positive, alpha-beta T cell	1	no		definition states no function
+CL:0002108	CD38-negative IgG memory B cell	1	no		definition states no function
+CL:0000787	memory B cell	1	no		borderline: long-lived, readily activated on re-encounter of antigen; a property, taken as not a function
+CL:0002037	CD2-positive, CD5-positive, CD44-positive alpha-beta intraepithelial T cell	1	no		definition states no function
+CL:0002053	CD22-positive, CD38-low small pre-B cell	1	no		definition states no function
+CL:0002424	DN2b thymocyte	1	no		definition states no function
+CL:0000560	band form neutrophil	1	no		definition states no function
+CL:0002057	CD14-positive, CD16-negative classical monocyte	1	no		definition states no function
+CL:0001018	immature CD8-alpha-low Langerhans cell	1	no		definition states no function
+CL:0001015	CD8-alpha-low Langerhans cell	1	no		definition states no function
+CL:0002104	IgG-negative double negative memory B cell	1	no		definition states no function
+CL:0002110	B220-low CD38-positive naive B cell	1	no		definition states no function
+CL:0000614	basophilic myelocyte	2	no		definition states no function
+CL:0000773	eosinophilic metamyelocyte	2	no		definition states no function
+CL:0000872	splenic marginal zone macrophage	2	no		definition states particle clearance; 16861066 says the macrophages filter blood, not phagocytosis
+CL:4052052	uterine natural killer cell 2, human	2	no		definition states XCL1 secretion; no abstract says uNK2 makes chemokines (35784314: all three subsets make cytokines)
+CL:0000980	plasmablast	2	no		definition states Ig secretion; its one paper (19059880) treats plasmablasts only as a stage
+CL:0000961	Bm1 B cell	2	no		borderline: "is activated through interaction with" dendritic and T cells; taken as not a function
+CL:0000919	CD8-positive, CD25-positive, alpha-beta regulatory T cell	2	yes	yes	suppressor function; 19118505 says the CD8 regulatory sublineage targets autoreactive CD4 cells (weak); the Opus recheck rejects it (the abstract never names CD25 cells) and that holds: a sample miss of mine
+CL:0020031	CD8-positive exhausted alpha-beta T cell	2	no		definition states no function
+CL:0000612	eosinophilic myelocyte	2	no		definition states no function
+CL:0020084	tonsil centroblast	2	yes	yes	somatic hypermutation; 8477815 says dark zone cells (centroblasts) undergo somatic mutation of Ig V genes; the Opus recheck rejects it (centroblasts not named, hedged) and that holds: a sample miss of mine
+CL:4052021	granzyme K-associated CD8 T cell	2	yes	yes	pro-inflammatory cytokines; 35704599 says GzmK CD8 T cells are major cytokine producers
+CL:0002102	CD38-negative naive B cell	2	no		definition states no function
+CL:0001055	CD14-positive, CD16-low monocyte	2	no		definition states no function
+CL:0002346	Dx5-negative, NK1.1-positive immature natural killer cell, mouse	2	no		definition states no function
+CL:4052032	granzyme H-associated CD8 T cell	2	no		definition states no function
+CL:0002109	B220-positive CD38-positive naive B cell	2	no		definition states no function
+CL:4047060	BAG3-positive monocyte	2	no		definition states no function
+CL:0002679	natural helper lymphocyte	2	yes	yes	TH2 cytokines; 20023630 says the cells produce large amounts of IL5, IL6, IL13
+CL:0001047	CD4-positive, CD25-positive, CCR4-positive, alpha-beta regulatory T cell	2	no		definition states no function
+CL:0011018	lymphoid tissue–inducer cell	2	yes	yes	interacts with mesenchymal cells through lymphotoxin and TNF; 19029905 says so word for word (lymph node development also stated)

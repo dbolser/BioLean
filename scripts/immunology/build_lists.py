@@ -156,13 +156,35 @@ def xlsx_rows(path):
         yield [cells.get(i, '') for i in range(max(cells, default=-1) + 1)]
 
 
+IEI_COUNT_COLUMNS = {
+    't_cell_count': 'T cell count',
+    'b_cell_count': 'B cell count',
+    'neutrophil_count': 'Neutrophil count',
+}
+IEI_NK_COLUMNS = {
+    'nk_t_cell_count': 'T cell count',
+    'nk_other_affected_cells': 'Other affected cells',
+    'nk_associated_features': 'Associated features',
+}
+IEI_NO_COUNTS = {'', 'na', 'not assessed', 'not reported', 'most patients died early, no data'}
+# NK has no dedicated column. Match explicit abundance descriptions, including shared counts.
+IEI_NK_COUNTS = re.compile(
+    r'\b(?:(?:normal to low|low to normal|low or normal|very low|low|decreased|nl|normal|variable) '
+    r'NK(?: cell (?:numbers|counts)| cells?| counts?)?(?=$|[.,;]| with poor function)'
+    r'|normal (?:T, NK cell numbers|numbers (?:of )?T(?:,| and) NK cells?)'
+    r'|NK (?:cell numbers normal|cells normal|(?:cell )?lymphopenia)'
+    r'|low monocytes, DC, NK'
+    r'|increased MAIT, Tfh cells, NK cells)\b', re.I)
+
+
 def iei_list(path):
     if sha256(path) != IUIS_SHA256: sys.exit(f'{path}: sha256 differs from the pinned IUIS table')
     rows = iter(xlsx_rows(path))
     head = next(rows)
-    at = {h: head.index(h) for h in ('Disease', 'Genetic defect', 'Inheritance', 'OMIM', 'Major category',
-                                     'Subcategory')}
+    columns = ('Disease', 'Genetic defect', 'Inheritance', 'OMIM', 'Major category', 'Subcategory')
+    at = {h: head.index(h) for h in (*columns, *IEI_COUNT_COLUMNS.values(), *IEI_NK_COLUMNS.values())}
     hpo = [i for i, h in enumerate(head) if h.startswith('HPO')]
+    cell_fields = (*IEI_COUNT_COLUMNS, *IEI_NK_COLUMNS)
     found = {}
     for r in rows:
         r += [''] * (len(head) - len(r))
@@ -175,12 +197,19 @@ def iei_list(path):
         e = found.setdefault((defect, disease, cat, sub), {
             'id': f'{defect} / {disease} / {tag}', 'disease': disease,
             'gene': symbol if re.fullmatch(r'[A-Z][A-Z0-9-]*[A-Z0-9]|C\d+orf\d+', symbol) else '', 'defect': defect,
-            'inheritance': set(), 'omim': set(), 'category': cat, 'subcategory': sub, 'hpo': set()})
+            'inheritance': set(), 'omim': set(), 'category': cat, 'subcategory': sub, 'hpo': set(),
+            **{key: set() for key in cell_fields}})
         e['inheritance'].add(r[at['Inheritance']])
         e['omim'].update(re.findall(r'(?<!\d)\d{6}(?!\d)', r[at['OMIM']]))
         e['hpo'].update(h for i in hpo for h in re.findall(r'HP:\d{7}', r[i]))
+        for key, col in IEI_COUNT_COLUMNS.items():
+            value = r[at[col]]
+            if value.casefold() not in IEI_NO_COUNTS:
+                e[key].add(value)
+        for key, col in IEI_NK_COLUMNS.items():
+            e[key].update(m[0] for m in IEI_NK_COUNTS.finditer(r[at[col]]))
     join = lambda xs: '|'.join(sorted(x for x in xs if x))
-    return [{**e, 'inheritance': join(e['inheritance']), 'omim': join(e['omim']), 'hpo': join(e['hpo'])}
+    return [{**e, **{key: join(e[key]) for key in ('inheritance', 'omim', 'hpo', *cell_fields)}}
             for _, e in sorted(found.items())]
 
 
