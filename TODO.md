@@ -46,6 +46,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
+- **G1.9b AQA section 3.3 plain rows: finish** (Opus 5.5 delegate, branch `t3/aqa-3-3-organisms-exchange`, 2026-12-12; rebased on main after PR 61, claim review then selector and judges via the subagent route).
 - **G3.12 ChEMBL drug-to-target links for every disease** (PR 60, Opus 5.5 delegate, 2026-12-12 12:0x UTC; checks green, babysitting).
 - **G1.11b Compile the Kimball claims** (PR 41; Opus review-fix agent for its 13 CodeRabbit threads, 2026-12-12 09:5x UTC).
 
@@ -64,16 +65,6 @@ Days 1 to 3:
   dependent stages (searcher queries, extraction, checker), so a pending run takes up to three rounds; a link with a
   pending call must not be written to `marks.tsv` (write nothing for it, keep earlier rows), and the summary must say
   how many links wait.
-- **G1.9b AQA section 3.3 plain rows: finish** (code, small; ready, subagent route). Branch
-  `t3/aqa-3-3-organisms-exchange` (pushed): only 5 of 3.3's 26 knowledge rows are plain; 92 claims written, `ALevel`
-  builds. Rebase on main first (C13 adds `--pending` to `select_claims.py` and `judge.py`; G1.9c adds 3.4's claims
-  and its own selector rerun, so `entities.tsv`, `lakefile.toml`, the judge files and the count tests will conflict:
-  keep both sides, rerun `emit_written.py`). Next step: rerun the selector (most of 301 rows will have new candidates: `select_claims.py run --model haiku --pending FILE`, about 10 Haiku
-  subagent batches), then the Haiku judge on every stale row and Opus as second judge on 3.3, each through the pending
-  route (`biolean/model_calls.py` docstring: `split` gives each batch file and its subagent brief, `fill` caches the
-  answers); update the 4 count tests, `docs/g1-judge.md`, CHANGELOG, STATUS; open the PR. C13's proof judged 3.3's 18
-  judgeable rows on the old selection (Haiku 4 yes, Opus 5 yes, agree on 14 of 18); those answers are cached in
-  `~/.cache/biolean/judge` but the selector rerun will change most inputs.
 - **G2.9j GeneReviews as the paper for OMIM-only symptoms** (code, small; step out for G2.9f, coordinator rule 4,
   2026-12-12 13:xx UTC). NCBI's GeneReviews files (`ftp.ncbi.nlm.nih.gov/pub/GeneReviews/`: `NBKid_shortname_OMIM.txt`,
   `GRshortname_NBKid_genesymbol_dzname.txt`) map OMIM diseases to chapters, each with a PMID and a clinical description.
