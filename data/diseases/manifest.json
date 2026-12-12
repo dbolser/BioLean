@@ -1,5 +1,5 @@
 {
-  "generated_date": "2026-12-11",
+  "generated_date": "2026-12-12",
   "script": "scripts/diseases/build_disease_data.py",
   "sources": {
     "mondo": {
@@ -19,15 +19,15 @@
     },
     "gencc": {
       "name": "Gene Curation Coalition (GenCC) submissions export",
-      "version": "export-2026-12-11",
-      "date": "2026-12-11",
+      "version": "export-2026-12-12",
+      "date": "2026-12-12",
       "url": "https://search.thegencc.org/download/action/submissions-export-tsv",
       "license": "CC0 1.0"
     },
     "clingen": {
       "name": "ClinGen Gene-Disease Validity",
-      "version": "export-2026-12-11",
-      "date": "2026-12-11",
+      "version": "export-2026-12-12",
+      "date": "2026-12-12",
       "url": "https://search.clinicalgenome.org/kb/gene-validity/download",
       "license": "CC0 1.0"
     },
@@ -49,6 +49,14 @@
       "date": "2026-05-01",
       "url": "https://www.ebi.ac.uk/chembl/api/data/drug_indication.json",
       "license": "CC BY-SA 3.0"
+    },
+    "opentargets": {
+      "name": "Open Targets Platform (associatedTargets, genetic_association datatype)",
+      "version": "26.09",
+      "date": "2026-12-12",
+      "url": "https://api.platform.opentargets.org/api/v4/graphql",
+      "cut": "genetic_association >= 0.7",
+      "license": "CC0 1.0"
     },
     "dismech": {
       "name": "Monarch DisMech disorder YAML models",
@@ -191,11 +199,12 @@
       },
       "genes": {
         "path": "data/diseases/checklists/type_1_diabetes/genes.tsv",
-        "status": "no_good_import",
-        "row_count": 0,
-        "unique_item_count": 0,
-        "source": "gencc+clingen",
-        "note": "No Definitive or Strong Mendelian gene-disease validity records in GenCC or ClinGen for MONDO:0005147 or its MONDO descendants (complex, autoimmune, or infectious etiology rather than Mendelian single-gene disorder)."
+        "status": "imported",
+        "row_count": 31,
+        "unique_item_count": 31,
+        "source": "opentargets",
+        "opentargets_id": "MONDO_0005147",
+        "note": "No Definitive or Strong Mendelian gene-disease validity records in GenCC or ClinGen for MONDO:0005147 or its MONDO descendants, so genes are Open Targets 26.09 targets of MONDO_0005147 (type 1 diabetes mellitus, indirect evidence included) with genetic_association score >= 0.7."
       },
       "treatments": {
         "path": "data/diseases/checklists/type_1_diabetes/treatments.tsv",
@@ -226,11 +235,12 @@
       },
       "genes": {
         "path": "data/diseases/checklists/rheumatoid_arthritis/genes.tsv",
-        "status": "no_good_import",
-        "row_count": 0,
-        "unique_item_count": 0,
-        "source": "gencc+clingen",
-        "note": "No Definitive or Strong Mendelian gene-disease validity records in GenCC or ClinGen for MONDO:0008383 or its MONDO descendants (complex, autoimmune, or infectious etiology rather than Mendelian single-gene disorder)."
+        "status": "imported",
+        "row_count": 72,
+        "unique_item_count": 72,
+        "source": "opentargets",
+        "opentargets_id": "MONDO_0008383",
+        "note": "No Definitive or Strong Mendelian gene-disease validity records in GenCC or ClinGen for MONDO:0008383 or its MONDO descendants, so genes are Open Targets 26.09 targets of MONDO_0008383 (rheumatoid arthritis, indirect evidence included) with genetic_association score >= 0.7."
       },
       "treatments": {
         "path": "data/diseases/checklists/rheumatoid_arthritis/treatments.tsv",
@@ -254,19 +264,20 @@
       "mondo_id": "MONDO:0005301",
       "symptoms": {
         "path": "data/diseases/checklists/multiple_sclerosis/symptoms.tsv",
-        "status": "no_good_import",
-        "row_count": 0,
-        "unique_item_count": 0,
-        "source": "hpo",
-        "note": "No phenotype-aspect rows in HPO phenotype.hpoa (2026-12-09) for MONDO:0005301 or its MONDO descendants; HPO annotates OMIM/ORPHA/DECIPHER rare/Mendelian diseases rather than common complex or infectious diseases."
+        "status": "imported",
+        "row_count": 22,
+        "unique_item_count": 22,
+        "source": "dismech",
+        "note": "HPO phenotype.hpoa (2026-12-09) has no rows for MONDO:0005301 or its MONDO descendants, so symptoms are the HPO-coded phenotypes of DisMech Multiple_Sclerosis.yaml; DisMech phenotypes without an HPO term left out: Vision Problems."
       },
       "genes": {
         "path": "data/diseases/checklists/multiple_sclerosis/genes.tsv",
-        "status": "no_good_import",
-        "row_count": 0,
-        "unique_item_count": 0,
-        "source": "gencc+clingen",
-        "note": "No Definitive or Strong Mendelian gene-disease validity records in GenCC or ClinGen for MONDO:0005301 or its MONDO descendants (complex, autoimmune, or infectious etiology rather than Mendelian single-gene disorder)."
+        "status": "imported",
+        "row_count": 15,
+        "unique_item_count": 15,
+        "source": "opentargets",
+        "opentargets_id": "EFO_0803536",
+        "note": "No Definitive or Strong Mendelian gene-disease validity records in GenCC or ClinGen for MONDO:0005301 or its MONDO descendants, so genes are Open Targets 26.09 targets of EFO_0803536 (multiple sclerosis symptom measurement, indirect evidence included) with genetic_association score >= 0.7."
       },
       "treatments": {
         "path": "data/diseases/checklists/multiple_sclerosis/treatments.tsv",
@@ -290,19 +301,20 @@
       "mondo_id": "MONDO:0004979",
       "symptoms": {
         "path": "data/diseases/checklists/asthma/symptoms.tsv",
-        "status": "no_good_import",
-        "row_count": 0,
-        "unique_item_count": 0,
-        "source": "hpo",
-        "note": "No phenotype-aspect rows in HPO phenotype.hpoa (2026-12-09) for MONDO:0004979 or its MONDO descendants; HPO annotates OMIM/ORPHA/DECIPHER rare/Mendelian diseases rather than common complex or infectious diseases."
+        "status": "imported",
+        "row_count": 10,
+        "unique_item_count": 10,
+        "source": "dismech",
+        "note": "HPO phenotype.hpoa (2026-12-09) has no rows for MONDO:0004979 or its MONDO descendants, so symptoms are the HPO-coded phenotypes of DisMech Asthma.yaml; DisMech phenotypes without an HPO term left out: Breathlessness."
       },
       "genes": {
         "path": "data/diseases/checklists/asthma/genes.tsv",
-        "status": "no_good_import",
-        "row_count": 0,
-        "unique_item_count": 0,
-        "source": "gencc+clingen",
-        "note": "No Definitive or Strong Mendelian gene-disease validity records in GenCC or ClinGen for MONDO:0004979 or its MONDO descendants (complex, autoimmune, or infectious etiology rather than Mendelian single-gene disorder)."
+        "status": "imported",
+        "row_count": 124,
+        "unique_item_count": 124,
+        "source": "opentargets",
+        "opentargets_id": "MONDO_0004979",
+        "note": "No Definitive or Strong Mendelian gene-disease validity records in GenCC or ClinGen for MONDO:0004979 or its MONDO descendants, so genes are Open Targets 26.09 targets of MONDO_0004979 (asthma, indirect evidence included) with genetic_association score >= 0.7."
       },
       "treatments": {
         "path": "data/diseases/checklists/asthma/treatments.tsv",
@@ -333,11 +345,12 @@
       },
       "genes": {
         "path": "data/diseases/checklists/coronary_artery_disease/genes.tsv",
-        "status": "no_good_import",
-        "row_count": 0,
-        "unique_item_count": 0,
-        "source": "gencc+clingen",
-        "note": "No Definitive or Strong Mendelian gene-disease validity records in GenCC or ClinGen for MONDO:0005010 or its MONDO descendants (complex, autoimmune, or infectious etiology rather than Mendelian single-gene disorder)."
+        "status": "imported",
+        "row_count": 154,
+        "unique_item_count": 154,
+        "source": "opentargets",
+        "opentargets_id": "MONDO_0005010",
+        "note": "No Definitive or Strong Mendelian gene-disease validity records in GenCC or ClinGen for MONDO:0005010 or its MONDO descendants, so genes are Open Targets 26.09 targets of MONDO_0005010 (coronary artery disorder, indirect evidence included) with genetic_association score >= 0.7."
       },
       "treatments": {
         "path": "data/diseases/checklists/coronary_artery_disease/treatments.tsv",
@@ -362,19 +375,20 @@
       "mondo_id": "MONDO:0018076",
       "symptoms": {
         "path": "data/diseases/checklists/tuberculosis/symptoms.tsv",
-        "status": "no_good_import",
-        "row_count": 0,
-        "unique_item_count": 0,
-        "source": "hpo",
-        "note": "No phenotype-aspect rows in HPO phenotype.hpoa (2026-12-09) for MONDO:0018076 or its MONDO descendants; HPO annotates OMIM/ORPHA/DECIPHER rare/Mendelian diseases rather than common complex or infectious diseases."
+        "status": "imported",
+        "row_count": 10,
+        "unique_item_count": 10,
+        "source": "dismech",
+        "note": "HPO phenotype.hpoa (2026-12-09) has no rows for MONDO:0018076 or its MONDO descendants, so symptoms are the HPO-coded phenotypes of DisMech Tuberculosis.yaml."
       },
       "genes": {
         "path": "data/diseases/checklists/tuberculosis/genes.tsv",
         "status": "no_good_import",
         "row_count": 0,
         "unique_item_count": 0,
-        "source": "gencc+clingen",
-        "note": "No Definitive or Strong Mendelian gene-disease validity records in GenCC or ClinGen for MONDO:0018076 or its MONDO descendants (complex, autoimmune, or infectious etiology rather than Mendelian single-gene disorder)."
+        "source": "opentargets",
+        "opentargets_id": "MONDO_0018076",
+        "note": "No Definitive or Strong Mendelian gene-disease validity records in GenCC or ClinGen for MONDO:0018076 or its MONDO descendants, so genes are Open Targets 26.09 targets of MONDO_0018076 (tuberculosis, indirect evidence included) with genetic_association score >= 0.7. Open Targets has no target at or above the cut either."
       },
       "treatments": {
         "path": "data/diseases/checklists/tuberculosis/treatments.tsv",

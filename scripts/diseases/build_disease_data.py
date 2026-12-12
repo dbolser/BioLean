@@ -13,6 +13,9 @@ Task G3.1 ("Disease lists and checklists as data"):
    - genes: GenCC + ClinGen gene-disease validity (Definitive / Strong)
    - treatments: ChEMBL approved drug indications (max_phase_for_ind=4)
    - steps: DisMech YAML pathophysiology entries (pinned commit)
+   Where the primary source has nothing for a disease (G3.1b), a second import fills it:
+   - symptoms: the DisMech file's own phenotypes (HPO terms, frequency, PMIDs)
+   - genes: Open Targets Platform genetic_association score >= OT_GENETIC_CUT
 4. data/diseases/manifest.json: sources, versions, dates, URLs, row counts, and
    explicit "no_good_import" notes where no suitable public import exists.
 
@@ -73,6 +76,30 @@ CHEMBL_API_BASE = "https://www.ebi.ac.uk/chembl/api/data"
 CHEMBL_KNOWN_BAD_INDICATIONS: dict[tuple[str, str], str] = {
     ("CHEMBL1447", "D009103"): "lincomycin for MS cites only FDA label 214962, the fingolimod (Tascenso ODT) label",
     ("CHEMBL866", "D009103"): "mycophenolic acid for MS cites only FDA label 214962, the fingolimod (Tascenso ODT) label",
+}
+
+# Open Targets Platform (G3.1b): genes for diseases with no Mendelian GenCC/ClinGen record.
+# The cut is on the genetic_association datatype score (GWAS credible sets with locus-to-gene,
+# gene burden, ClinVar, Gene2Phenotype and others, combined by Open Targets), not the overall
+# score, which also counts literature co-mentions and expression. Indirect evidence (descendant
+# diseases) is included, as the MONDO descendants are for GenCC/ClinGen.
+OT_GRAPHQL_URL = "https://api.platform.opentargets.org/api/v4/graphql"
+OT_EXPECTED_DATA_VERSION = "26.09"
+OT_GENETIC_CUT = 0.7
+# Open Targets ids where the MONDO id itself is not an Open Targets disease. The id used must
+# carry the MONDO id as a cross-reference (checked at build time).
+OT_DISEASE_ID_OVERRIDES: dict[str, str] = {
+    "MONDO:0005301": "EFO_0803536",  # Open Targets 26.09 files multiple sclerosis here
+}
+
+# DisMech phenotype frequency words -> HPO frequency terms, so g3.py's frequency filter applies.
+DISMECH_FREQUENCY_TO_HPO: dict[str, str] = {
+    "OBLIGATE": "HP:0040280",
+    "VERY_FREQUENT": "HP:0040281",
+    "FREQUENT": "HP:0040282",
+    "OCCASIONAL": "HP:0040283",
+    "VERY_RARE": "HP:0040284",
+    "EXCLUDED": "HP:0040285",
 }
 
 IEI_ROOT_MONDO = "MONDO:0003778"  # inborn error of immunity
@@ -401,6 +428,180 @@ def fetch_chembl_molecule_names(
     return names
 
 
+def ot_graphql(query: str, variables: dict[str, Any]) -> dict[str, Any]:
+    body = json.dumps({"query": query, "variables": variables}).encode("utf-8")
+    req = urllib.request.Request(
+        OT_GRAPHQL_URL,
+        data=body,
+        headers={"Content-Type": "application/json", "User-Agent": "BioLean/0.1 (G3.1b)"},
+    )
+    with urllib.request.urlopen(req, timeout=120) as resp:
+        payload = json.loads(resp.read().decode("utf-8"))
+    if payload.get("errors"):
+        raise RuntimeError(f"Open Targets GraphQL error: {payload['errors']}")
+    return payload["data"]
+
+
+OT_ASSOC_QUERY = """
+query($id: String!, $index: Int!, $size: Int!) {
+  disease(efoId: $id) {
+    id
+    name
+    dbXRefs
+    associatedTargets(
+      page: {index: $index, size: $size}
+      orderByScore: "genetic_association"
+      enableIndirect: true
+    ) {
+      count
+      rows {
+        score
+        target { id approvedSymbol dbXrefs { id source } }
+        datatypeScores { id score }
+      }
+    }
+  }
+}
+"""
+
+
+def fetch_opentargets_version(cache_dir: Path, refresh: bool) -> str:
+    cache_path = cache_dir / "opentargets" / "meta.json"
+    if cache_path.exists() and not refresh:
+        meta = json.loads(cache_path.read_text(encoding="utf-8"))
+    else:
+        meta = ot_graphql("{ meta { dataVersion { year month } } }", {})["meta"]
+        cache_path.parent.mkdir(parents=True, exist_ok=True)
+        cache_path.write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
+    dv = meta["dataVersion"]
+    version = f"{dv['year']}.{dv['month']}"
+    if version != OT_EXPECTED_DATA_VERSION:
+        raise RuntimeError(
+            f"Open Targets data version {version} != pinned {OT_EXPECTED_DATA_VERSION}; "
+            "check the overrides and cut, then update OT_EXPECTED_DATA_VERSION."
+        )
+    return version
+
+
+def fetch_opentargets_genetic_targets(
+    mondo_id: str, cache_dir: Path, refresh: bool
+) -> dict[str, Any]:
+    """Targets of a disease ordered by genetic_association score, down to OT_GENETIC_CUT."""
+    ot_id = OT_DISEASE_ID_OVERRIDES.get(mondo_id, mondo_id.replace(":", "_"))
+    cache_path = cache_dir / "opentargets" / f"genetic_{ot_id}.json"
+    if cache_path.exists() and not refresh:
+        return json.loads(cache_path.read_text(encoding="utf-8"))
+    rows: list[dict[str, Any]] = []
+    disease: dict[str, Any] | None = None
+    index, size = 0, 200
+    while True:
+        disease = ot_graphql(OT_ASSOC_QUERY, {"id": ot_id, "index": index, "size": size})["disease"]
+        if disease is None:
+            raise RuntimeError(f"Open Targets has no disease {ot_id} (for {mondo_id})")
+        batch = disease["associatedTargets"]["rows"]
+        rows.extend(batch)
+        if not batch or genetic_score(batch[-1]) < OT_GENETIC_CUT:
+            break
+        index += 1
+    if ot_id != mondo_id.replace(":", "_") and mondo_id not in (disease.get("dbXRefs") or []):
+        raise RuntimeError(f"Open Targets {ot_id} does not cross-reference {mondo_id}")
+    result = {
+        "ot_id": disease["id"],
+        "name": disease["name"],
+        "rows": [r for r in rows if genetic_score(r) >= OT_GENETIC_CUT],
+    }
+    cache_path.parent.mkdir(parents=True, exist_ok=True)
+    cache_path.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
+    return result
+
+
+def genetic_score(row: dict[str, Any]) -> float:
+    return next(
+        (d["score"] for d in row.get("datatypeScores") or [] if d["id"] == "genetic_association"),
+        0.0,
+    )
+
+
+def opentargets_gene_rows(
+    ot: dict[str, Any], mondo_id: str, ot_version: str
+) -> list[dict[str, Any]]:
+    out: list[dict[str, Any]] = []
+    for r in ot["rows"]:
+        tgt = r["target"]
+        hgnc = next(
+            (x["id"] for x in tgt.get("dbXrefs") or [] if x["source"] == "HGNC"), ""
+        )
+        if hgnc and not hgnc.startswith("HGNC:"):
+            hgnc = f"HGNC:{hgnc}"
+        out.append(
+            {
+                "gene_symbol": tgt["approvedSymbol"],
+                "hgnc_id": hgnc,
+                "mondo_id": mondo_id,
+                "disease_title": ot["name"],
+                "match_scope": "exact" if ot["ot_id"] == mondo_id.replace(":", "_") else "xref",
+                "classification": f"genetic_association >= {OT_GENETIC_CUT}",
+                "moi": "",
+                "sources": f"Open Targets {ot_version}",
+                "submitters": f"{ot['ot_id']}; {tgt['id']}",
+                "score": f"{genetic_score(r):.4f}",
+            }
+        )
+    out.sort(key=lambda row: (-float(row["score"]), row["gene_symbol"]))
+    return out
+
+
+def dismech_symptom_rows(
+    dm_doc: dict[str, Any], dismech_file: str, mondo_id: str, dm_mondo_id: str
+) -> tuple[list[dict[str, Any]], list[str]]:
+    """HPO-coded phenotypes from a DisMech file, one row each; also the names with no HPO term."""
+    by_hpo: dict[str, dict[str, Any]] = {}
+    unmapped: list[str] = []
+    disease_name = ((dm_doc.get("disease_term") or {}).get("term") or {}).get("label", "")
+    for ph in dm_doc.get("phenotypes") or []:
+        if not isinstance(ph, dict):
+            continue
+        term = (ph.get("phenotype_term") or {}).get("term") or {}
+        hpo_id = term.get("id", "")
+        name = (ph.get("name") or "").strip()
+        if not hpo_id.startswith("HP:"):
+            unmapped.append(name)
+            continue
+        pmids = {
+            ev["reference"]
+            for ev in ph.get("evidence") or []
+            if isinstance(ev, dict)
+            and str(ev.get("reference", "")).startswith("PMID:")
+            and ev.get("supports") == "SUPPORT"
+        }
+        freq = DISMECH_FREQUENCY_TO_HPO.get(str(ph.get("frequency") or ""), "")
+        entry = by_hpo.setdefault(
+            hpo_id,
+            {"label": term.get("label", ""), "names": [], "freqs": set(), "pmids": set()},
+        )
+        entry["names"].append(name)
+        entry["pmids"] |= pmids
+        if freq:
+            entry["freqs"].add(freq)
+    rows = [
+        {
+            "hpo_id": hpo_id,
+            "hpo_label": e["label"],
+            "database_id": f"DisMech:{dismech_file}",
+            "disease_name": disease_name,
+            "match_scope": "exact" if dm_mondo_id == mondo_id else "subtype",
+            "mondo_id": dm_mondo_id,
+            # Two DisMech names on one HPO term: keep the more frequent (lower HP id).
+            "frequency": min(e["freqs"]) if e["freqs"] else "",
+            "onset": "",
+            "evidence": "DisMech: " + "; ".join(e["names"]),
+            "reference": "; ".join(sorted(e["pmids"])),
+        }
+        for hpo_id, e in sorted(by_hpo.items())
+    ]
+    return rows, unmapped
+
+
 def write_tsv(path: Path, fieldnames: list[str], rows: list[dict[str, Any]]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", encoding="utf-8", newline="") as f:
@@ -461,6 +662,7 @@ def build_all(cache_dir: Path, out_dir: Path, refresh: bool = False) -> dict[str
     )
 
     chembl_status = json.loads(chembl_status_path.read_text(encoding="utf-8"))
+    ot_version = fetch_opentargets_version(cache_dir, refresh)
     mondo_terms, mondo_children = parse_mondo_obo(mondo_path)
     hpo_labels = parse_hpo_labels(hpo_obo_path)
     hpo_by_db, hpoa_version = parse_hpoa(hpoa_path)
@@ -556,6 +758,13 @@ def build_all(cache_dir: Path, out_dir: Path, refresh: bool = False) -> dict[str
                             "reference": rec["reference"],
                         }
                     )
+        symptom_source = "hpo"
+        dm_unmapped_phenotypes: list[str] = []
+        if not symptom_rows:
+            symptom_rows, dm_unmapped_phenotypes = dismech_symptom_rows(
+                dm_doc, dismech_file, mondo_id, dm_mondo_id
+            )
+            symptom_source = "dismech"
         symptom_rows.sort(
             key=lambda r: (
                 0 if r["match_scope"] == "exact" else 1,
@@ -639,6 +848,12 @@ def build_all(cache_dir: Path, out_dir: Path, refresh: bool = False) -> dict[str
                 r["mondo_id"],
             )
         )
+        gene_source = "gencc+clingen"
+        ot_disease: dict[str, Any] | None = None
+        if not gene_rows:
+            ot_disease = fetch_opentargets_genetic_targets(mondo_id, cache_dir, refresh)
+            gene_rows = opentargets_gene_rows(ot_disease, mondo_id, ot_version)
+            gene_source = "opentargets"
         genes_path = chk_dir / "genes.tsv"
         write_tsv(
             genes_path,
@@ -652,6 +867,7 @@ def build_all(cache_dir: Path, out_dir: Path, refresh: bool = False) -> dict[str
                 "moi",
                 "sources",
                 "submitters",
+                "score",
             ],
             gene_rows,
         )
@@ -765,8 +981,20 @@ def build_all(cache_dir: Path, out_dir: Path, refresh: bool = False) -> dict[str
             "status": "imported" if symptom_rows else "no_good_import",
             "row_count": len(symptom_rows),
             "unique_item_count": len(unique_hpos),
-            "source": "hpo",
+            "source": symptom_source,
         }
+        if symptom_source == "dismech":
+            sym_entry["note"] = (
+                f"HPO phenotype.hpoa ({hpoa_version}) has no rows for {mondo_id} or its MONDO "
+                f"descendants, so symptoms are the HPO-coded phenotypes of DisMech {dismech_file}"
+                + (
+                    f"; DisMech phenotypes without an HPO term "
+                    f"left out: {', '.join(dm_unmapped_phenotypes)}"
+                    if dm_unmapped_phenotypes
+                    else ""
+                )
+                + "."
+            )
         if not symptom_rows:
             sym_entry["note"] = (
                 f"No phenotype-aspect rows in HPO phenotype.hpoa ({hpoa_version}) for "
@@ -779,14 +1007,21 @@ def build_all(cache_dir: Path, out_dir: Path, refresh: bool = False) -> dict[str
             "status": "imported" if gene_rows else "no_good_import",
             "row_count": len(gene_rows),
             "unique_item_count": len(unique_genes),
-            "source": "gencc+clingen",
+            "source": gene_source,
         }
-        if not gene_rows:
+        no_mendelian = (
+            f"No Definitive or Strong Mendelian gene-disease validity records in GenCC "
+            f"or ClinGen for {mondo_id} or its MONDO descendants"
+        )
+        if ot_disease is not None:
+            gene_entry["opentargets_id"] = ot_disease["ot_id"]
             gene_entry["note"] = (
-                f"No Definitive or Strong Mendelian gene-disease validity records in GenCC "
-                f"or ClinGen for {mondo_id} or its MONDO descendants (complex, autoimmune, "
-                "or infectious etiology rather than Mendelian single-gene disorder)."
+                f"{no_mendelian}, so genes are Open Targets {ot_version} targets of "
+                f"{ot_disease['ot_id']} ({ot_disease['name']}, indirect evidence included) "
+                f"with genetic_association score >= {OT_GENETIC_CUT}."
             )
+            if not gene_rows:
+                gene_entry["note"] += " Open Targets has no target at or above the cut either."
 
         treat_entry: dict[str, Any] = {
             "path": str(treatments_path.relative_to(REPO_ROOT)),
@@ -1010,6 +1245,14 @@ def build_all(cache_dir: Path, out_dir: Path, refresh: bool = False) -> dict[str
                 "date": chembl_status.get("chembl_release_date", "2026-05-01"),
                 "url": f"{CHEMBL_API_BASE}/drug_indication.json",
                 "license": "CC BY-SA 3.0",
+            },
+            "opentargets": {
+                "name": "Open Targets Platform (associatedTargets, genetic_association datatype)",
+                "version": ot_version,
+                "date": cache_date(cache_dir / "opentargets" / "meta.json"),
+                "url": OT_GRAPHQL_URL,
+                "cut": f"genetic_association >= {OT_GENETIC_CUT}",
+                "license": "CC0 1.0",
             },
             "dismech": {
                 "name": "Monarch DisMech disorder YAML models",

@@ -1,1 +1,16 @@
-gene_symbol	hgnc_id	mondo_id	disease_title	match_scope	classification	moi	sources	submitters
+gene_symbol	hgnc_id	mondo_id	disease_title	match_scope	classification	moi	sources	submitters	score
+TNFRSF1A	HGNC:11916	MONDO:0005301	multiple sclerosis symptom measurement	xref	genetic_association >= 0.7		Open Targets 26.09	EFO_0803536; ENSG00000067182	0.8314
+TNFSF14	HGNC:11930	MONDO:0005301	multiple sclerosis symptom measurement	xref	genetic_association >= 0.7		Open Targets 26.09	EFO_0803536; ENSG00000125735	0.8161
+IL7R	HGNC:6024	MONDO:0005301	multiple sclerosis symptom measurement	xref	genetic_association >= 0.7		Open Targets 26.09	EFO_0803536; ENSG00000168685	0.8146
+CD58	HGNC:1688	MONDO:0005301	multiple sclerosis symptom measurement	xref	genetic_association >= 0.7		Open Targets 26.09	EFO_0803536; ENSG00000116815	0.8137
+IL2RA	HGNC:6008	MONDO:0005301	multiple sclerosis symptom measurement	xref	genetic_association >= 0.7		Open Targets 26.09	EFO_0803536; ENSG00000134460	0.8098
+CD5	HGNC:1685	MONDO:0005301	multiple sclerosis symptom measurement	xref	genetic_association >= 0.7		Open Targets 26.09	EFO_0803536; ENSG00000110448	0.8002
+CD86	HGNC:1705	MONDO:0005301	multiple sclerosis symptom measurement	xref	genetic_association >= 0.7		Open Targets 26.09	EFO_0803536; ENSG00000114013	0.7999
+CD40	HGNC:11919	MONDO:0005301	multiple sclerosis symptom measurement	xref	genetic_association >= 0.7		Open Targets 26.09	EFO_0803536; ENSG00000101017	0.7958
+CYP24A1	HGNC:2602	MONDO:0005301	multiple sclerosis symptom measurement	xref	genetic_association >= 0.7		Open Targets 26.09	EFO_0803536; ENSG00000019186	0.7937
+TAGAP	HGNC:15669	MONDO:0005301	multiple sclerosis symptom measurement	xref	genetic_association >= 0.7		Open Targets 26.09	EFO_0803536; ENSG00000164691	0.7835
+RGS1	HGNC:9991	MONDO:0005301	multiple sclerosis symptom measurement	xref	genetic_association >= 0.7		Open Targets 26.09	EFO_0803536; ENSG00000090104	0.7834
+IL12A	HGNC:5969	MONDO:0005301	multiple sclerosis symptom measurement	xref	genetic_association >= 0.7		Open Targets 26.09	EFO_0803536; ENSG00000168811	0.7255
+CBLB	HGNC:1542	MONDO:0005301	multiple sclerosis symptom measurement	xref	genetic_association >= 0.7		Open Targets 26.09	EFO_0803536; ENSG00000114423	0.7150
+BACH2	HGNC:14078	MONDO:0005301	multiple sclerosis symptom measurement	xref	genetic_association >= 0.7		Open Targets 26.09	EFO_0803536; ENSG00000112182	0.7062
+GATA3	HGNC:4172	MONDO:0005301	multiple sclerosis symptom measurement	xref	genetic_association >= 0.7		Open Targets 26.09	EFO_0803536; ENSG00000107485	0.7053

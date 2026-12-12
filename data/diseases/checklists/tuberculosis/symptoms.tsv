@@ -1,1 +1,11 @@
 hpo_id	hpo_label	database_id	disease_name	match_scope	mondo_id	frequency	onset	evidence	reference
+HP:0001824	Weight loss	DisMech:Tuberculosis.yaml	tuberculosis	exact	MONDO:0018076	HP:0040282		DisMech: Weight Loss	PMID:18173876; PMID:23531875; PMID:36451280; PMID:38736083; PMID:8623687
+HP:0001945	Fever	DisMech:Tuberculosis.yaml	tuberculosis	exact	MONDO:0018076	HP:0040282		DisMech: Fever	PMID:11120618; PMID:18173876; PMID:31641790
+HP:0002094	Dyspnea	DisMech:Tuberculosis.yaml	tuberculosis	exact	MONDO:0018076	HP:0040283		DisMech: Dyspnea	PMID:29900887
+HP:0002105	Hemoptysis	DisMech:Tuberculosis.yaml	tuberculosis	exact	MONDO:0018076	HP:0040283		DisMech: Hemoptysis	PMID:12816036
+HP:0002716	Lymphadenopathy	DisMech:Tuberculosis.yaml	tuberculosis	exact	MONDO:0018076	HP:0040283		DisMech: Lymphadenopathy	PMID:30513392; PMID:37743370; PMID:38317037
+HP:0003418	Back pain	DisMech:Tuberculosis.yaml	tuberculosis	exact	MONDO:0018076	HP:0040283		DisMech: Back Pain	PMID:16882280; PMID:19845697; PMID:29358061; PMID:33393654
+HP:0012378	Fatigue	DisMech:Tuberculosis.yaml	tuberculosis	exact	MONDO:0018076	HP:0040283		DisMech: Fatigue	PMID:35189895
+HP:0030166	Night sweats	DisMech:Tuberculosis.yaml	tuberculosis	exact	MONDO:0018076	HP:0040282		DisMech: Night Sweats	PMID:12643362; PMID:21813327; PMID:31599243
+HP:0034315	Chronic cough	DisMech:Tuberculosis.yaml	tuberculosis	exact	MONDO:0018076	HP:0040281		DisMech: Chronic Cough	PMID:16131501; PMID:29196066
+HP:0100749	Chest pain	DisMech:Tuberculosis.yaml	tuberculosis	exact	MONDO:0018076	HP:0040282		DisMech: Chest Pain	PMID:17508531; PMID:27499981

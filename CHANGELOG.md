@@ -2,6 +2,24 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-12 (G3.1b: the empty disease checklists filled by import)
+
+`scripts/diseases/build_disease_data.py` now falls back to a second import when the first source has
+nothing for a large disease. Symptoms: the DisMech file's own HPO-coded phenotypes, with DisMech's
+frequency as an HPO frequency term and its supporting PMIDs per row. Genes: Open Targets Platform
+26.09 targets whose **genetic_association score is 0.7 or more** (GWAS with locus-to-gene, gene
+burden, ClinVar and others; not literature or expression), indirect evidence included. Rows carry
+source, Open Targets disease and Ensembl ids, and score. Results: **symptoms** asthma 10, multiple
+sclerosis 22, tuberculosis 10 terms (8, 22 and 5 frequent or more, which `g3.py` counts); **genes**
+type 1 diabetes 31, rheumatoid arthritis 72, multiple sclerosis 15, asthma 124, coronary artery
+disease 154; tuberculosis none (no target reaches 0.7; 5 reach 0.5). At cuts 0.5 / 0.7 / 0.8 the five
+lists would be 114/31/16, 227/72/31, 82/15/6, 297/124/69 and 382/154/85 genes. Open Targets 26.09
+has no disease `MONDO_0005301`; multiple sclerosis sits under `EFO_0803536` ("multiple sclerosis
+symptom measurement"), which cross-references it. The gene checklist now means two things:
+Mendelian validity for 4 diseases, genetic association for 5. Type 2 diabetes keeps its 1 Mendelian
+gene, because the fallback only fills empty lists. Rerunning the script with no change reproduced
+every row (only export dates moved).
+
 ## 2026-12-12 (G3.3: DisMech files as unsigned skeletons)
 
 `scripts/diseases/dismech_skeleton.py` turns a DisMech disease file into a Lean module: one entity

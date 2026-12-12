@@ -1,1 +1,23 @@
 hpo_id	hpo_label	database_id	disease_name	match_scope	mondo_id	frequency	onset	evidence	reference
+HP:0000011	Neurogenic bladder	DisMech:Multiple_Sclerosis.yaml	multiple sclerosis	exact	MONDO:0005301	HP:0040282		DisMech: Bladder and Bowel Dysfunction	PMID:20955903; PMID:24314685; PMID:37084150; PMID:7707085
+HP:0000639	Nystagmus	DisMech:Multiple_Sclerosis.yaml	multiple sclerosis	exact	MONDO:0005301	HP:0040282		DisMech: Nystagmus	PMID:15664543
+HP:0000651	Diplopia	DisMech:Multiple_Sclerosis.yaml	multiple sclerosis	exact	MONDO:0005301	HP:0040282		DisMech: Diplopia	PMID:15664543
+HP:0000716	Depression	DisMech:Multiple_Sclerosis.yaml	multiple sclerosis	exact	MONDO:0005301	HP:0040282		DisMech: Depression	PMID:28017241
+HP:0001251	Ataxia	DisMech:Multiple_Sclerosis.yaml	multiple sclerosis	exact	MONDO:0005301	HP:0040282		DisMech: Ataxia	
+HP:0001257	Spasticity	DisMech:Multiple_Sclerosis.yaml	multiple sclerosis	exact	MONDO:0005301	HP:0040282		DisMech: Spasticity	PMID:10101582; PMID:20586738; PMID:22612755; PMID:22721362; PMID:26611270; PMID:30286958; PMID:30626509; PMID:32120056
+HP:0001288	Gait disturbance	DisMech:Multiple_Sclerosis.yaml	multiple sclerosis	exact	MONDO:0005301	HP:0040282		DisMech: Gait and Balance Issues	PMID:30482317; PMID:35174869; PMID:38141562
+HP:0001324	Muscle weakness	DisMech:Multiple_Sclerosis.yaml	multiple sclerosis	exact	MONDO:0005301	HP:0040282		DisMech: Muscle Weakness	PMID:15228757; PMID:26863109; PMID:35977131
+HP:0002015	Dysphagia	DisMech:Multiple_Sclerosis.yaml	multiple sclerosis	exact	MONDO:0005301	HP:0040282		DisMech: Dysphagia	PMID:36630841
+HP:0002080	Intention tremor	DisMech:Multiple_Sclerosis.yaml	multiple sclerosis	exact	MONDO:0005301	HP:0040282		DisMech: Intention Tremor	PMID:23439953
+HP:0002321	Vertigo	DisMech:Multiple_Sclerosis.yaml	multiple sclerosis	exact	MONDO:0005301	HP:0040282		DisMech: Vertigo	PMID:25877451
+HP:0002354	Memory impairment	DisMech:Multiple_Sclerosis.yaml	multiple sclerosis	exact	MONDO:0005301			DisMech: Memory impairment	PMID:30264730
+HP:0003401	Paresthesia	DisMech:Multiple_Sclerosis.yaml	multiple sclerosis	exact	MONDO:0005301	HP:0040281		DisMech: Paresthesia	PMID:2602337; PMID:35977131
+HP:0012378	Fatigue	DisMech:Multiple_Sclerosis.yaml	multiple sclerosis	exact	MONDO:0005301	HP:0040281		DisMech: Fatigue	PMID:26195047; PMID:3355400
+HP:0012531	Pain	DisMech:Multiple_Sclerosis.yaml	multiple sclerosis	exact	MONDO:0005301	HP:0040281		DisMech: Pain	PMID:23318126
+HP:0012534	Dysesthesia	DisMech:Multiple_Sclerosis.yaml	multiple sclerosis	exact	MONDO:0005301	HP:0040282		DisMech: Dysesthesia	
+HP:0030773	Internuclear ophthalmoplegia	DisMech:Multiple_Sclerosis.yaml	multiple sclerosis	exact	MONDO:0005301			DisMech: Internuclear ophthalmoplegia	PMID:34348598
+HP:0032504	Lhermitte's sign	DisMech:Multiple_Sclerosis.yaml	multiple sclerosis	exact	MONDO:0005301	HP:0040282		DisMech: Lhermitte Sign	PMID:16042221; PMID:23318126
+HP:0033748	Hypoesthesia	DisMech:Multiple_Sclerosis.yaml	multiple sclerosis	exact	MONDO:0005301	HP:0040282		DisMech: Sensory Disturbances	PMID:10408718; PMID:10554672; PMID:2602337; PMID:33296981; PMID:38795594
+HP:0040307	Male sexual dysfunction	DisMech:Multiple_Sclerosis.yaml	multiple sclerosis	exact	MONDO:0005301	HP:0040282		DisMech: Male Sexual Dysfunction	PMID:33407874
+HP:0100543	Cognitive impairment	DisMech:Multiple_Sclerosis.yaml	multiple sclerosis	exact	MONDO:0005301	HP:0040282		DisMech: Cognitive Impairment	PMID:27207446; PMID:37031630; PMID:37379870
+HP:0100653	Optic neuritis	DisMech:Multiple_Sclerosis.yaml	multiple sclerosis	exact	MONDO:0005301	HP:0040282		DisMech: Optic Neuritis	
