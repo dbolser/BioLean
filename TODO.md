@@ -46,6 +46,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
+- G3.12e aHUS: the broken link and the other checklists: Opus, delegated thread, 2026-12-12 22:30 UTC.
 - G3.10c sign RA's 12 DisMech links and search their quotes: Opus, delegated thread, 2026-12-12 21:21 UTC; stopped 21:36 on the Claude 5-hour limit, resumed 21:55.
 
 ## Ready
