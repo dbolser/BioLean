@@ -299,6 +299,11 @@ Any time:
 - Pull request 2 (IPF side quest, draft): keep as a record, merge, or close?
 - Open decision in `STATUS.md`: base rate per claim (no goal needs it; left open).
 
+- **IUIS's own HPO terms as symptoms (from G2.9d, PR 48)?** 95 of the 135 inborn-error rows with no symptom have a
+  specific immune HPO term in the IUIS table, citable to the IUIS paper (PMID 41608114). Counting them would nearly
+  lift symptoms off the cap (share now 379 of 559). But the terms are mostly per table, not per disease. Coordinator
+  recommendation: no for the headline, since a per-table term does not say this disease has it.
+
 ## Decided (Dan, 2026-12-12)
 
 - Textbooks: use a CC BY textbook with no clause against feeding it to language models, if one
