@@ -2,6 +2,18 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-12 (G3.13b, Parkinson's next symptoms)
+
+- **Parkinson's symptoms 12 to 15 of 124 (9.7 to 12.1 percent); still the lowest share, so G3's measure for
+  Parkinson's.** Akinesia, hypokinesia and mental deterioration joined after reading 48 papers a link in place of 24.
+  The other 13 links one paper short or below gained nothing from papers 25 to 48.
+- **Opus agreed with Haiku on all 9 new sound quotes**, but 3 (pill-rolling tremor) fail the rule that a quote must
+  name the symptom itself, not a neighbour (here resting or Parkinsonian tremor); rejected as in PR 47.
+- **Reading deeper is near its end for narrow HPO signs.** Papers explain the cardinal syndrome, rarely micrographia
+  or hypomimia; more of those needs a rule on when a sign may inherit its parent syndrome's link (Blocked on Dan).
+- `link_evidence.py run --ids` no longer drops the other links' marks; Europe PMC 5xx is retried 6 times.
+  `docs/g3-joins.md`, "G3.13".
+
 ## 2026-12-12 (G1.9f, AQA section 3.7 plain rows)
 
 - **G1 48.5 to 54.8 percent (146 to 165 of 301 AQA knowledge rows).** All 19 plain rows of section 3.7 (genetics,

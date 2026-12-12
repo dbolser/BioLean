@@ -184,6 +184,27 @@ HPO is the right source for which symptoms belong to the disease, not for why.
   dimmer-switch model, in which the basal ganglia only trigger tremor. Steps do not move: every
   symptom joined hangs off a step already covered.
 
+**G3.13b (2026-12-12): the 16 one paper short or below, read to 48 papers.** Same Sonnet searcher (its cached
+queries and first 24 papers cost nothing, and the earlier quotes stay; a Haiku searcher would have started over), Haiku
+checker, all through the pending route (subagents; 63 extraction and 62 checker calls). Opus rechecked the 9 new sound
+quotes and kept all 9; the review rule above then turned down pill-rolling tremor's 3 (they say resting, Parkinson or
+Parkinsonian tremor).
+
+| | before | after |
+|---|---|---|
+| symptoms at the 2-paper bar | 12 of 124 | **15 of 124 (12.1 percent)** |
+
+- **Joined (3):** akinesia and hypokinesia (circuit; each 1 to 3 papers), mental deterioration (aggregation, 1 to 3;
+  the quotes say "cognitive decline", which is HPO's definition of the term: loss of earlier mental abilities).
+- **Still short (13):** papers 25 to 48 gave no new sound quote for dementia, dystonia, hypomimic face, shuffling
+  gait, monotonic speech, micrographia, weak voice, urinary urgency, hallucinations, hyposmia, anosmia, dysphagia,
+  and pill-rolling tremor (0 after review). Reading deeper does not pay for these: a narrow HPO sign is rarely the
+  subject of a causal sentence.
+- Europe PMC answered 503 and 500 to full-text requests under 5 parallel links; the fetch now tries 6 times with
+  backoff (and Retry-After). 5 papers answer 500 every time and are read from the abstract.
+- `run --ids` now keeps the other links' rows, summaries and statements (it used to rewrite the marks and the Lean
+  file with the chosen links only).
+
 Rerun (cached, so free):
 
     uv run python scripts/diseases/symptom_seeds.py data/evidence/parkinsons_symptom_links.json \
@@ -191,6 +212,7 @@ Rerun (cached, so free):
     uv run python scripts/evidence/link_evidence.py run --links data/evidence/parkinsons_symptom_links.json \
         --out data/evidence/parkinsons/symptoms --rejected data/evidence/parkinsons/symptoms/rejected.tsv \
         --lean BioLean/Stress/Parkinsons/SymptomStatements.lean
+    # G3.13b's 16 links read further: add --ids (the 16) --max-papers 48 --checker-model haiku --pending FILE
     uv run python scripts/diseases/render_joins.py data/evidence/parkinsons_symptom_links.json \
         BioLean/Stress/Parkinsons/SymptomStatements.lean BioLean/Stress/Parkinsons/SymptomJoins.lean
     scripts/dev/lake.sh build BioLean.Stress.Parkinsons.SymptomJoins

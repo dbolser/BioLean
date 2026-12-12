@@ -79,7 +79,9 @@ def circuit_akinesia : Statement where
   text := "basal ganglia circuit dysfunction raises akinesia"
   claim := .effect circuitDysfunction .pos (.phenotype akinesia)
   evidence := [
-    { pmid := 23404337, year := 2013, kind := .review, polarity := .supports, note := "Because the supplementary motor cortex is a critical component in effectively initiating movements, and particularly for those that are internally generated (Deiberet al., 1991, 1996;Playfordet al., 1992;Jahanshahiet al., 1995;Jenkinset al., 2000;Tanji and Hoshi, 2001), an impaired striato-thalamo-cortical pathway secondary to dopamine depletion is likely to be an important explanation underlying akinesia in Parkinson’s disease." }
+    { pmid := 23404337, year := 2013, kind := .review, polarity := .supports, note := "Because the supplementary motor cortex is a critical component in effectively initiating movements, and particularly for those that are internally generated (Deiberet al., 1991, 1996;Playfordet al., 1992;Jahanshahiet al., 1995;Jenkinset al., 2000;Tanji and Hoshi, 2001), an impaired striato-thalamo-cortical pathway secondary to dopamine depletion is likely to be an important explanation underlying akinesia in Parkinson’s disease." },
+    { pmid := 36949935, year := 2023, kind := .observational, polarity := .supports, note := "The present findings showing abnormal coupling between the STN and motor cortices during rest-state but not during motor-task imply that the coupling underlies pathophysiology of akinesia or poverty of spontaneous movement and rigidity rather than bradykinesia or slowness of a performed movement." },
+    { pmid := 41631726, year := 2026, kind := .review, polarity := .supports, note := "Taken together, deficiency of dopamine transmission causes loss of striatal excitation, which in turn causes disinhibition of GPi and STN. As these structures deliver inhibitory signals to the thalamus, the result is an overall decrease in the activity of thalamo‐cortical transmission leading to akinesia and rigidity." }
   ]
 
 def circuit_hypokinesia : Statement where
@@ -87,6 +89,8 @@ def circuit_hypokinesia : Statement where
   text := "basal ganglia circuit dysfunction raises hypokinesia"
   claim := .effect circuitDysfunction .pos (.phenotype hypokinesia)
   evidence := [
+    { pmid := 39626697, year := 2024, kind := .mechanistic, polarity := .supports, note := "In PD, the degeneration of midbrain dopaminergic nigrostriatal neurons (Volpicelli‐Daley et al., 2011) leads to progressive dopamine depletion in the striatum (Jeong et al., 2023), causing the cardinal motor deficits, often referred to as parkinsonism (tremor, rigidity and brady−/hypokinesia) (Hayes, 2019; McGregor & Nelson, 2019)." },
+    { pmid := 40808403, year := 2026, kind := .review, polarity := .supports, note := "Selective activation of D1-expressing direct pathway MSNs enhances movement, whereas stimulation of D2-expressing indirect pathway MSNs induces hypokinesia (Kravitz et al., 2010)." },
     { pmid := 42059057, year := 2026, kind := .observational, polarity := .supports, note := "The overactivation of this indirect pathway in PD thus results in excessive inhibitory outflow from the basal ganglia to sensorimotor cortex, suppressing the movement." }
   ]
 
@@ -202,7 +206,9 @@ def aggregation_mentalDeterioration : Statement where
   text := "alpha-synuclein aggregation raises mental deterioration"
   claim := .effect inclusionAssembly .pos (.phenotype mentalDeterioration)
   evidence := [
-    { pmid := 42028419, year := 2026, kind := .review, polarity := .supports, note := "Additionally, the aggregation of α‐synuclein protein in Lewy bodies contributes to cognitive decline by disrupting synaptic function and promoting neuroinflammation." }
+    { pmid := 28257128, year := 2017, kind := .review, polarity := .supports, note := "In addition to limbic and cortical spread of Lewy pathology, several other mechanisms are likely to contribute to cognitive decline in PD, and a variety of biomarker studies, some using novel structural and functional imaging techniques, have documented in vivo brain changes associated with cognitive impairment." },
+    { pmid := 42028419, year := 2026, kind := .review, polarity := .supports, note := "Additionally, the aggregation of α‐synuclein protein in Lewy bodies contributes to cognitive decline by disrupting synaptic function and promoting neuroinflammation." },
+    { pmid := 42485748, year := 2026, kind := .review, polarity := .supports, note := "This evolution reflects the diffuse, preclinical propagation of pathological α-synuclein, encoded by SNCA, from presynaptic terminals to limbic and neocortical regions, where its accumulation drives cognitive decline and dementia [9,34,45,57]." }
   ]
 
 def aggregation_hyposmia : Statement where
@@ -232,5 +238,9 @@ def aggregation_dysphagia : Statement where
   ]
 
 -- aggregation_autonomicDysfunction: no sound quote, no statement.
+
+-- inflammation_nigralGliosis: no sound quote, no statement.
+
+-- inflammation_depression: no sound quote, no statement.
 
 end BioLean.Stress.Parkinsons
