@@ -2,6 +2,24 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-12 (G2.6: Reactome probe)
+
+- 100 random immune reactions (seed 20261212, Reactome release 98) against today's core: **27 stated in
+  full, 73 with loss, 0 not at all.** 95 cite a paper of their own; 37 cite exactly one.
+- Stoichiometry, compartment, complex membership, catalysis and regulation are all stated with no core
+  change (`BioLean/Examples/ReactomeProbe.lean`, nine reactions, 98 statements). The plan's worry that
+  Reactome's complexes and sets cannot be grounded did not hold: they are named by Reactome id and their
+  parts are stated.
+- What is lost is the identity of protein forms: the position of a modified residue (56 reactions) and the
+  range of a fragment (18). Also candidate set members (12) and participants with no outside id (19).
+- Finding: **Reactome's GO-CAM export carries no paper ids** (0 PMIDs in 1,727 models), no stoichiometry, no
+  residue positions, 1 of 12 sampled regulations, and 1,874 of our 1,917 reactions. GO's copy of it is a
+  release behind.
+- Decision: G2.8 imports from BioPAX (all 1,917 reactions, pinned) with `ReactionPMIDS.txt` for papers.
+  BioPAX mixes a reaction's own papers with those of the curator's summary (equal for 54 of 100).
+- Open for Dan: a protein-form entity former would lift "in full" from 27 to 72 of 100.
+  (`docs/g2-reactome-probe.md`)
+
 ## 2026-12-12 (C8: shared build cache)
 - **A new worktree now builds in seconds, not about an hour.** Lake 5's local artifact cache
   (`enableArtifactCache`, `restoreAllArtifacts` in `lakefile.toml`; `scripts/dev/lake.sh` sets them

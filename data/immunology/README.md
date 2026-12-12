@@ -123,3 +123,16 @@ a list of ligand and receptor molecule pairs, and tools infer the cells from exp
 
 Verdict: not worth a sixth headline list now. If wanted later, a narrow list of about 300 CellPhoneDB
 cytokine and chemokine pairs with PMIDs, checked against `genes.tsv`, after its licence is confirmed.
+
+## Reactome probe (task G2.6)
+
+`reactome_probe_sample.tsv` is 100 of the 1,917 reactions, drawn with seed 20261212, each read in full from
+Reactome release 98 and marked `full`, `loss` or `none`: can today's Lean core state it? `lost` names what is
+dropped; `plain` is `yes` when UniProt and ChEBI ids alone suffice; the `gocam_*` columns say what Reactome's GO-CAM
+export keeps of the same reaction. `reactome_probe_summary.json` holds the counts. Regenerate with
+
+    uv run python scripts/immunology/probe_reactome.py           # about 10 minutes the first time, then cached
+    uv run python scripts/immunology/probe_reactome.py --check   # offline, from the cache
+
+Result: 27 in full, 73 with loss, 0 not at all; 95 cite a paper. Reasoning, the nine reactions written out in
+`BioLean/Examples/ReactomeProbe.lean`, and the choice of import route: `docs/g2-reactome-probe.md`.

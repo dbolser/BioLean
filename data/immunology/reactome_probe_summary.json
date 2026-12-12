@@ -1,0 +1,58 @@
+{
+ "seed": 20261212,
+ "sample": 100,
+ "population": 1917,
+ "reactome_release": "98",
+ "verdict": {
+  "full": 27,
+  "loss": 73
+ },
+ "plain": 4,
+ "with_paper": 95,
+ "verdict_with_paper": {
+  "full": 25,
+  "loss": 70
+ },
+ "lost": {
+  "residue position": 56,
+  "entity without id": 19,
+  "fragment": 18,
+  "candidate set": 12
+ },
+ "lost_only": {
+  "residue position": 33,
+  "fragment": 7,
+  "entity without id": 6,
+  "candidate set": 3
+ },
+ "type": {
+  "Reaction": 73,
+  "BlackBoxEvent": 27
+ },
+ "has": {
+  "stoichiometry": 66,
+  "complexes": 91,
+  "defined_sets": 51,
+  "candidate_sets": 12,
+  "modified_residues": 58,
+  "catalyst": 40,
+  "regulation": 12,
+  "inferred_from": 7
+ },
+ "more_than_one_compartment": 65,
+ "gocam": {
+  "models": 1727,
+  "pmids_in_export": 0,
+  "biopax_releases": {
+   "98": 1727
+  },
+  "population_in_export": 1874,
+  "sample_in_export": 96,
+  "sample_inputs_kept": 96,
+  "sample_outputs_kept": 96,
+  "sample_catalysed": 40,
+  "sample_catalysed_enabled_by": 40,
+  "sample_regulated": 12,
+  "sample_regulated_kept": 1
+ }
+}
