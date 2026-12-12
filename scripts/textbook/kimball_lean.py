@@ -58,7 +58,7 @@ TERMS_TSV = OUT / "terms.tsv"
 CANDIDATES_JSON = OUT / "candidates.json"
 SKIP_TSV = OUT / "skip.tsv"
 CHECK_TSV = OUT / "check.tsv"
-CHECK_COLUMNS = ["id", "input_sha256", "verdict", "reason", "model"]
+CHECK_COLUMNS = ["id", "input_sha256", "verdict", "reason", "model", "record_sha256"]
 CHECK_VERSION = "kimball-check-v1"
 CHECK_BATCH = 15
 LEAN_DIR = ROOT / "BioLean/Lib/TextbookClaimsKimball"
@@ -251,6 +251,12 @@ def structure_batch(model: str, batch: list[dict], cands: dict) -> tuple[list[di
     return out, cost
 
 
+def needs_structure(bulk_rec: dict, done: dict | None) -> bool:
+    """Whether a bulk claim needs a (new) model answer: none yet, an older prompt, or the bulk record changed."""
+    d = done or {}
+    return d.get("m3_prompt_version") != PROMPT_VERSION or not d.get("m3") or any(d.get(k) != v for k, v in bulk_rec.items())
+
+
 def cmd_structure(args: argparse.Namespace) -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     total = 0.0
@@ -258,7 +264,7 @@ def cmd_structure(args: argparse.Namespace) -> None:
     for unit, recs in bulk(args.units).items():
         path = OUT / f"unit-{unit}.json"
         done = {r["id"]: r for r in json.loads(path.read_text(encoding="utf-8"))} if path.exists() else {}
-        todo = [r for r in recs if (d := done.get(r["id"]) or {}).get("m3_prompt_version") != PROMPT_VERSION or not d.get("m3")]
+        todo = [r for r in recs if needs_structure(r, done.get(r["id"]))]
         print(f"unit {unit}: {len(recs)} claims, {len(recs) - len(todo)} done, {len(todo)} to structure", flush=True)
         with ThreadPoolExecutor(max_workers=args.jobs) as pool:
             futs = [pool.submit(structure_batch, args.model, b, cands) for b in batches(todo)]
@@ -449,8 +455,30 @@ def load_check() -> dict[str, dict]:
         return {r["id"]: r for r in csv.DictReader(f, delimiter="\t")}
 
 
-def unsound_ids() -> dict[str, str]:
-    return {i: r["reason"] for i, r in load_check().items() if r["verdict"] == "unsound"}
+def record_sha(rec: dict) -> str:
+    """The sentence and the model's fields a verdict was made on: a rejection lapses when either changes."""
+    return check_sha(json.dumps({"source": rec.get("source"), "m3": rec.get("m3")}, sort_keys=True, ensure_ascii=False))
+
+
+def unsound_ids(records: dict[str, dict]) -> dict[str, str]:
+    """id -> reason, for statements the check rejected and whose record has not changed since (a corrected
+    record is emitted again, and `check` then reads its new read-back)."""
+    return {i: r["reason"] for i, r in load_check().items()
+            if r["verdict"] == "unsound" and i in records and r.get("record_sha256") == record_sha(records[i])}  # fmt: skip
+
+
+def apply_verdicts(batch: list[str], verdicts: list[dict], inputs: dict[str, str], src: dict[str, dict], saved: dict,
+                   model: str) -> list[str]:
+    """Save one batch's verdicts (numbered from 1 in batch order); return the ids the answer left without one."""
+    by_n = {v["n"]: v for v in verdicts}
+    missing = []
+    for n, i in enumerate(batch, 1):
+        if not (v := by_n.get(n)):
+            missing.append(i)
+            continue
+        saved[i] = {"id": i, "input_sha256": check_sha(inputs[i]), "verdict": v["verdict"],
+                    "reason": " ".join(v["reason"].split()), "model": model, "record_sha256": record_sha(src[i])}  # fmt: skip
+    return missing
 
 
 def cmd_check(args: argparse.Namespace) -> None:
@@ -466,18 +494,16 @@ def cmd_check(args: argparse.Namespace) -> None:
     print(f"{len(ids)} statements; {len(ids) - len(todo)} checked; {len(todo)} to check with {args.model}", flush=True)
     cost = 0.0
 
-    def one(batch: list[str]) -> tuple[list[str], dict, float, str]:
+    def one(batch: list[str]) -> tuple[list[str], list[dict], float, str]:
         prompt = "\n\n".join(f"{n}. {inputs[i]}" for n, i in enumerate(batch, 1))
         so, c, resolved = kimball_claims.call(args.model, CHECK_PROMPT, prompt, CHECK_SCHEMA)
-        return batch, {v["n"]: v for v in so["verdicts"]}, c, resolved
+        return batch, so["verdicts"], c, resolved
 
+    missing = []
     with ThreadPoolExecutor(max_workers=args.jobs) as pool:
-        for batch, by_n, c, resolved in pool.map(one, [todo[i : i + CHECK_BATCH] for i in range(0, len(todo), CHECK_BATCH)]):
+        for batch, verdicts, c, resolved in pool.map(one, [todo[i : i + CHECK_BATCH] for i in range(0, len(todo), CHECK_BATCH)]):
             cost += c
-            for n, i in enumerate(batch, 1):
-                if v := by_n.get(n):
-                    saved[i] = {"id": i, "input_sha256": check_sha(inputs[i]), "verdict": v["verdict"],
-                                "reason": " ".join(v["reason"].split()), "model": resolved}  # fmt: skip
+            missing += apply_verdicts(batch, verdicts, inputs, src, saved, resolved)
     with CHECK_TSV.open("w", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, CHECK_COLUMNS, delimiter="\t", lineterminator="\n")
         w.writeheader()
@@ -485,6 +511,8 @@ def cmd_check(args: argparse.Namespace) -> None:
             w.writerow(saved[i])
     now = [saved[i] for i in ids if i in saved]
     print(f"cost ${cost:.2f}; {sum(r['verdict'] == 'unsound' for r in now)} of {len(now)} unsound; rerun emit to drop them")
+    if missing:
+        sys.exit(f"{len(missing)} statements got no verdict (e.g. {missing[0]}): rerun check before emit")
 
 
 def cmd_emit(args: argparse.Namespace) -> None:
@@ -500,7 +528,7 @@ def cmd_emit(args: argparse.Namespace) -> None:
     drops = collections.Counter()
     by_bin = collections.Counter()
     for unit, recs in data.items():
-        keep, why = screen(recs, terms, unsound_ids())
+        keep, why = screen(recs, terms, unsound_ids({r["id"]: r for r in recs}))
         drops.update(why)
         for r in recs:
             by_bin[(r["bin"], (r.get("m3") or {}).get("ctor"))] += 1
@@ -534,13 +562,14 @@ def cmd_emit(args: argparse.Namespace) -> None:
     doc = lambda t: t.replace("-/", "- /").replace("/-", "/ -")  # noqa: E731
     src = {r["id"]: r for recs in data.values() for r in recs}
     modules = []
-    for slug in sorted(by_unit):
+    # a module for every structured unit, empty if nothing survives, so the roots in lakefile.toml always exist
+    for slug in sorted(set(by_unit) | {f"unit-{u}" for u in data}):
         mod = "".join(w.capitalize() for w in re.split(r"[^a-z0-9]+", slug) if w)
         modules.append(mod)
         defs = []
         for s in by_unit[slug]:
             r = src[s["id"]]
-            note = f"Kimball, Biology (LibreTexts, CC BY 3.0), {r['page']}: {s['source']}"[:240]
+            note = f"Kimball, Biology (LibreTexts, CC BY 3.0), {r['url']} sentence {r['sentence']}: {r['source']}"
             defs.append(f'/-- {doc(s["text"])} -/\ndef {re.sub(r"[^A-Za-z0-9_]", "_", s["id"])} : Statement where\n'
                         f'  id := {q(s["id"])}\n  text := {q(s["text"])}\n  claim := {s["claim"]}\n'
                         f'  evidence := [{{ pmid := 0, year := 2023, kind := .textbook, note := {q(note)} }}]')

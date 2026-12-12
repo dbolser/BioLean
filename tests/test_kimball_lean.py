@@ -97,3 +97,46 @@ def test_every_compiled_statement_has_a_fresh_sound_check() -> None:
         if i.startswith("kimball-"):
             assert checked[i]["verdict"] == "sound", i
             assert checked[i]["input_sha256"] == kl.check_sha(kl.check_input(src[i]["source"], rb.readback(i))), i
+
+
+def test_a_changed_bulk_record_is_structured_again() -> None:
+    bulk_rec = {"id": "kimball-1.1-s53-1", "source": "Urea blocks antibodies.", "bin": "now"}
+    done = {**bulk_rec, "m3": rec()["m3"], "m3_prompt_version": kl.PROMPT_VERSION}
+    assert not kl.needs_structure(bulk_rec, done)
+    assert kl.needs_structure({**bulk_rec, "source": "Urea does not block antibodies."}, done)
+    assert kl.needs_structure(bulk_rec, None)
+
+
+def test_a_rejection_lapses_when_its_record_is_corrected(tmp_path, monkeypatch) -> None:
+    r = {**rec(), "source": "Urea blocks antibodies."}
+    monkeypatch.setattr(kl, "CHECK_TSV", tmp_path / "check.tsv")
+    kl.CHECK_TSV.write_text("\t".join(kl.CHECK_COLUMNS) + "\n" + "\t".join(
+        [r["id"], "x", "unsound", "agent changed", "m", kl.record_sha(r)]) + "\n", encoding="utf-8")  # fmt: skip
+    assert kl.unsound_ids({r["id"]: r}) == {r["id"]: "agent changed"}
+    fixed = {**r, "m3": {**r["m3"], "sign": "pos"}}
+    assert kl.unsound_ids({r["id"]: fixed}) == {}
+
+
+def test_a_batch_answer_missing_a_verdict_is_reported() -> None:
+    ids = ["kimball-1.1-s53-1", "kimball-1.1-s54-1"]
+    src = {i: {**rec(), "id": i, "source": "s"} for i in ids}
+    inputs = {i: "Sentence: s\nStatement: t" for i in ids}
+    saved: dict = {}
+    missing = kl.apply_verdicts(ids, [{"n": 1, "verdict": "sound", "reason": "ok"}], inputs, src, saved, "m")
+    assert missing == ["kimball-1.1-s54-1"] and list(saved) == ["kimball-1.1-s53-1"]
+    assert saved["kimball-1.1-s53-1"]["record_sha256"] == kl.record_sha(src["kimball-1.1-s53-1"])
+
+
+def test_every_structured_unit_has_a_module_and_a_build_root() -> None:
+    from scripts.coverage import readback
+
+    roots = readback.default_roots()
+    for u in kl.structured():
+        assert (kl.LEAN_DIR / f"Unit{u}.lean").exists(), u
+        assert f"BioLean.Lib.TextbookClaimsKimball.Unit{u}" in roots, u
+
+
+def test_every_check_row_records_what_it_judged() -> None:
+    recs = {r["id"]: r for rs in kl.structured().values() for r in rs}
+    for i, row in kl.load_check().items():
+        assert row["record_sha256"] == kl.record_sha(recs[i]), i
