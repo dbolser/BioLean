@@ -40,7 +40,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | id | goal | measure | now |
 |---|---|---|---|
 | G1 | Formalise 90 percent of A-level biology in Lean | share of AQA 7402 knowledge rows (`data/alevel/spec.tsv`) whose claims all compile and, read back in English, say the whole row. OCR A and 200 mark-scheme points are checks we do not tune to | 0.3 percent: 1 of 301 AQA knowledge rows said whole by their compiled claims read back in English; 97 in part, 50 not at all, 153 with no claim (`scripts/coverage/g1.py`, Haiku judge, `docs/g1-judge.md`; claims chosen with the judge in the loop, G1.12). 121 rows are topic headings; 12 (section 3.1) are judged against 73 pinned required facts. The G1.1 keyword baseline was 17.6 percent |
-| G2 | Capture 90 percent of human immunology, with evidence, in a formal model | the lowest of five shares, each stated in Lean with a paper: immune cells (CL, 576), processes (GO, 662), genes (GO annotation, 1,364), reactions (Reactome, 1,917), inborn errors (IUIS, 559); lists in `data/immunology/` | 11.1 percent, set by cells: cells 64 of 576 (11.1), processes 258 of 662 (39.0), genes 1,364 of 1,364 (by construction), reactions 1,894 of 1,917 (98.8; 505 in full), inborn errors 344 of 559 (61.5). PRs 29 to 35 |
+| G2 | Capture 90 percent of human immunology, with evidence, in a formal model | the lowest of five shares, each stated in Lean with a paper: immune cells (CL, 576), processes (GO, 662), genes (GO annotation, 1,364), reactions (Reactome, 1,917), inborn errors (IUIS, 559); lists in `data/immunology/` | 12.0 percent, set by cells: cells 69 of 576 (12.0), processes 258 of 662 (39.0), genes 1,364 of 1,364 (by construction), reactions 1,894 of 1,917 (98.8; 505 in full), inborn errors 344 of 559 (61.5). PRs 29 to 35 and 39 |
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 0 of 100 small. Parkinson's lowest share 0 (genes, treatments); steps 15.8 percent |
 
 ## In progress
@@ -77,11 +77,10 @@ Days 1 to 3:
   C8 measured one `lean` at 20.8 GB (`Attack2.Neurogenesis`); a standard GitHub runner has 16 GB, so
   this needs C11 first or a larger runner. With C8's cache a local full build of an unchanged tree
   takes seconds, so CI is for catching unbuilt merges like the one C9 found, not for speed.
-- **G2.16 Papers for the 23 cells with all three but no definition paper** (code, small; from G2.14). Neutrophil,
-  B cell, dendritic cell, granulocyte, alveolar macrophage, ...: their lineage and markers carry no paper. Rule 4
-  checked: cl.obo has axiom-level `PMID` xrefs (5,047 PMID mentions in all), but none on these 576 cells' axioms.
-  Next options: CellMarker 2.0 (cell-marker pairs with PMIDs; confirm licence) for markers; for lineage, ask
-  whether a parent's or child's definition paper may stand in. Up to 23 cells on the share.
+- **G2.16b Checked quotes for the 18 cells' lineage and markers** (code; after G2.16). Neutrophil, granulocyte,
+  dendritic cell, alpha-beta T cell and 14 others have all three but no paper (`import_cl.py` prints them). Adapt the
+  G3.5 search and checker (`scripts/evidence/link_evidence.py`, built for causal links) to one is_a and one marker statement per cell; a
+  sound quote is a paper for that statement. Up to 18 cells. Skip if Dan allows the parent or child stand-in below.
 - **G2.17 Functions for the other 173 cells** (code). 173 cells (the script's count; the board said 185) with a
   definition paper and a marker still have no function. G2.5 checked GO-CAM: its `occurs_in` a cell edges give 132
   functions on 22 cells, but none of the 173 (all broad types that already had one). Next options: inherited
@@ -190,6 +189,13 @@ Any time:
 
 ## Blocked on Dan
 
+- **May a parent's or child's definition paper stand in for a cell's own (from G2.16)?** 18 immune cells with
+  lineage, markers and a function have no paper on lineage or markers (neutrophil, granulocyte, dendritic cell,
+  alpha-beta T cell, ...). Their own CL definitions cite only textbooks, GO curators or web pages. The paper of an is_a parent's definition
+  would cover 5 of them, a child's 10, either 14 (share 69 to up to 83 of 576). Recommendation: no. A child's paper
+  defines the child, and a parent's paper does not mention the cell, so neither says the statement. Try checked
+  quotes first (G2.16b).
+
 - **Do functions inherited down is_a count for the cells share (from G2.14)?** In CL's reading ("every cell of the
   type is capable of"), `capable_of` passes down is_a, and all 173 cells that have a definition paper and a marker
   but no function have an ancestor with one: the share would go from 64 to up to 237 of 576. Recommendation: no
@@ -258,6 +264,10 @@ Any time:
 
 ## Done (last 7 days)
 
+- 2026-12-12 pull request 39 (G2.16, Opus 5.5): CL definition papers cited as PMCID or DOI, turned into PMIDs
+  (14 of 16; `cells_def_refs.tsv`). **Cells share 64 to 69 of 576 (12.0 percent)**; 17 cells gain a paper, 5 with all three.
+  18 still have none: their definitions cite only textbooks. Rule 4: no source cites lineage; CellMarker 2.0 states
+  no data licence and markers alone move no cell, so not imported. Stand-in question under Blocked; G2.16b in Ready.
 - 2026-12-12 pull request 37 (G1.10b, Sonnet 5.5): Kimball bulk run. Haiku 5.5 made **8,621 claims** from 124 pages
   of the nine units for $1.39 (`data/textbook/kimball/claims/unit-NN.json`; 908 `now`, 1,036 `with_context`,
   6,677 `missing_construct`). Per-unit check on 30 Opus claims each: Haiku states 256 of 270, and 262 of its
