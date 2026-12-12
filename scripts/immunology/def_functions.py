@@ -97,7 +97,7 @@ CHECK_SCHEMA = {'type': 'object', 'additionalProperties': False, 'required': ['s
 def todo():
     """The cells with a definition paper and a marker but no function, each as dict(id, label, def, pmids)."""
     path = ic.fetch(check=True)
-    terms, cells, facts, _, _, papers, gofn, _, camfn, _, _, mousefn, _, _ = ic.build(path, check=True, deftext=False)
+    terms, cells, facts, _, _, papers, gofn, _, camfn, _, _, mousefn, *_ = ic.build(path, check=True, deftext=False)
     out = []
     for c in cells:
         if papers[c] and facts[c]['markers'] and not facts[c]['functions'] and not {c} & (gofn.keys() | camfn.keys() | mousefn.keys()):
