@@ -4,7 +4,7 @@ CL:0000043	mature basophil	3	0	6	0	0	0	0	0	0	0	0	0	0	18466030|19231594|20837449
 CL:0000084	T cell	2	0	1	89	16	105	0	0	12	0	0	0	0	
 CL:0000091	Kupffer cell	1	4	1	0	0	5	0	0	0	0	0	0	0	15771589|17105582
 CL:0000092	osteoclast	4	2	1	3	0	28	0	0	0	0	0	0	0	10428500|15055519|17380158
-CL:0000094	granulocyte	2	7	1	7	0	6	0	0	2	0	1	0	0	
+CL:0000094	granulocyte	2	7	1	7	0	6	0	0	2	0	1	1	0	
 CL:0000096	mature neutrophil	2	6	3	4	0	0	0	0	0	0	0	0	0	11138776|12560239|15514007|7880385
 CL:0000097	mast cell	3	5	6	10	1	36	0	0	5	12	0	0	0	16330751|18483499|15153310|16455980|19671378|21236338|9354811
 CL:0000113	mononuclear phagocyte	2	0	0	4	0	3	0	0	0	0	0	0	0	
@@ -31,7 +31,7 @@ CL:0000588	odontoclast	1	0	1	0	0	0	0	0	0	0	0	0	0
 CL:0000612	eosinophilic myelocyte	3	6	0	0	0	0	0	0	0	0	0	0	0	19622087
 CL:0000614	basophilic myelocyte	2	6	0	0	0	0	0	0	0	0	0	0	0	18466030
 CL:0000623	natural killer cell	2	4	2	11	6	15	0	0	7	22	0	0	0	15771571
-CL:0000624	CD4-positive, alpha-beta T cell	1	2	0	1	6	12	0	0	1	0	0	0	0	
+CL:0000624	CD4-positive, alpha-beta T cell	1	2	0	1	6	12	0	0	1	0	0	1	0	
 CL:0000625	CD8-positive, alpha-beta T cell	1	2	0	0	0	7	0	0	2	3	0	0	0	
 CL:0000647	multinucleated giant cell	3	0	2	0	0	0	0	0	0	0	0	0	0	33348900
 CL:0000738	leukocyte	5	0	1	6	2	5	0	0	7	7	0	0	0	
@@ -287,7 +287,7 @@ CL:0001081	group 2 innate lymphoid cell, human	1	4	0	0	0	0	0	0	0	0	0	0	0	2477815
 CL:0001082	immature innate lymphoid cell	1	0	0	0	0	0	0	0	0	0	0	0	0	
 CL:0001087	effector memory CD4-positive, alpha-beta T cell, terminally differentiated	3	3	0	0	0	0	0	0	0	0	0	0	0	17465678|26883338|27997758|29133794
 CL:0001200	lymphocyte of B lineage, CD19-positive	1	2	0	0	0	0	0	0	0	0	0	0	0	
-CL:0001201	B cell, CD19-positive	2	1	1	0	0	0	0	0	0	0	0	0	0	
+CL:0001201	B cell, CD19-positive	2	1	1	0	0	0	0	0	0	0	0	1	0	
 CL:0001202	CD86-positive plasmablast	1	1	0	0	0	0	0	0	0	0	0	0	0	20398308
 CL:0001203	CD8-positive, alpha-beta memory T cell, CD45RO-positive	2	3	0	0	0	0	0	0	0	0	0	0	0	20146720|21926977|24258910
 CL:0001204	CD4-positive, alpha-beta memory T cell, CD45RO-positive	2	3	0	0	0	0	0	0	0	0	0	0	0	21926977|24258910
@@ -377,7 +377,7 @@ CL:0002413	mature Vgamma1.1-positive, Vdelta6.3-negative thymocyte	1	0	0	0	0	0	0
 CL:0002414	immature Vgamma1.1-positive, Vdelta6.3-negative thymocyte	1	0	0	0	0	0	0	0	0	0	0	0	0	
 CL:0002415	immature Vgamma1.1-positive, Vdelta6.3-positive thymocyte	1	0	0	0	0	0	0	0	0	0	0	0	0	
 CL:0002416	mature Vgamma1.1-positive, Vdelta6.3-positive thymocyte	1	0	0	0	0	0	0	0	0	0	0	0	0	
-CL:0002419	mature T cell	1	1	0	1	2	0	0	0	0	0	0	0	0	
+CL:0002419	mature T cell	1	1	0	1	2	0	0	0	0	0	0	1	0	
 CL:0002420	immature T cell	1	0	0	0	0	1	0	0	1	0	0	0	0	
 CL:0002423	DN2a thymocyte	1	1	0	0	0	0	0	0	0	0	0	0	0	20595614
 CL:0002424	DN2b thymocyte	2	1	0	0	0	0	0	0	0	0	0	0	0	20595614

@@ -9,7 +9,7 @@ PMC (seeded with the papers the repository already holds for the cell) for a quo
 one of its CL markers or one of its CL functions; each quote is in its paper word for word, and Opus rechecked every
 quote Haiku passed. A quote both pass gives that CL statement with the paper as evidence: ECO:0000304, author statement supported by traceable reference used in manual assertion.
 When the quote is about mouse cells the subject is the cell in a mouse context and the item sets `taxon := mouse`.
-27 statements on 18 cells. No person has checked these marks. -/
+31 statements on 21 cells. No person has checked these marks. -/
 
 namespace BioLean.Immune.CL
 open BioLean
@@ -42,7 +42,8 @@ def quoted_CL_0000041 : List Statement × List Statement × List Statement :=
 def quoted_CL_0000094 : List Statement × List Statement × List Statement :=
   ([qIsACellType CL_0000094 CL_0000766
     [quote 42727084 2026 "In this mini-review, we evaluate current evidence on the role of myeloid immune cells-mononuclear phagocytes and granulocytes-in nonpathological lung epithelial repair." "not stated"]],
-   [],
+   [qPmPartProtein CL_0000094 PR_000001332
+    [quote 40788542 2025 "CD66b is a granulocyte-specific surface marker predominantly expressed on neutrophils." "human"]],
    [])
 
 /-- follicular dendritic cell: lineage, markers, functions -/
@@ -76,6 +77,13 @@ def quoted_CL_0000583 : List Statement × List Statement × List Statement :=
     [quote 30643263 2019 "The healthy adult lung contains two types of resident macrophages: a self-renewing population of embryonically-derived macrophages known as alveolar macrophages and a separate population of interstitial macrophages present near the larger airways and in the lung interstitium7,8." "mouse" (some Taxa.mouse)]],
    [qMousePmPartProtein CL_0000583 PR_000001013
     [quote 20937702 2010 "Alveolar macrophages are F4/80+ CD11c+ CD11blow in uninfected mice and can become F4/80+ CD11c+ CD11bhi after infection." "mouse" (some Taxa.mouse)]],
+   [])
+
+/-- CD4-positive, alpha-beta T cell: lineage, markers, functions -/
+def quoted_CL_0000624 : List Statement × List Statement × List Statement :=
+  ([],
+   [qPmPartProtein CL_0000624 PR_000001004
+    [quote 2908353 1988 "T cells expressing the cell surface differentiation antigen CD4 are involved in most immune responses." "not stated"]],
    [])
 
 /-- neutrophil: lineage, markers, functions -/
@@ -174,6 +182,28 @@ def quoted_CL_0000927 : List Statement × List Statement × List Statement :=
    qMouseCapableOfProcess CL_0000927 GO_0032633
     [quote 10384104 1999 "While the role for CD4+ NK1.1+ T (NKT) cells in influencing this balance has been recognized based on their capacity to produce IL-4, it is unknown how IL-12 is produced in the innate immune system in which they participate." "mouse" (some Taxa.mouse)]])
 
+/-- B cell, CD19-positive: lineage, markers, functions -/
+def quoted_CL_0001201 : List Statement × List Statement × List Statement :=
+  ([],
+   [qPmPartProtein CL_0001201 PR_000001002
+    [quote 8528044 1995 "CD19 expression is induced at the point of B lineage commitment during the differentiation of the hematopoietic stem cell, and its expression continues through preB and mature B cell differentiation until it is finally down-regulated during terminal differentiation into plasma cells." "not stated",
+     quote 22820352 2012 "CD19 is a pan-B cell marker that is recognized as a potential immunotherapy target for B cell disorders, including blood-borne malignancies and autoimmune diseases." "not stated",
+     quote 23210908 2012 "CD19 is a biomarker for normal and neoplastic B cells, as well as follicular dendritic cells." "human",
+     quote 23210908 2012 "CD19 is one of the most reliable surface biomarker for B cells." "not stated",
+     quote 30713539 2019 "The enormous success of CAR T cells in hematological malignancies is attributed to numerous factors, most important being the choice of CD19 expression on all B cells (2, 3)." "human",
+     quote 39421745 2024 "However, CD19, another B cell marker, is more widely expressed and has emerged as a promising target in autoimmune diseases." "not stated",
+     quote 41316450 2025 "CD19 is broadly expressed in B cell lineages (except long-lived plasma cells) and is an ideal target for CAR-T cell therapy [231]." "not stated",
+     quote 42653236 2026 "The total B cell population is typically identified by the expression of the CD19 lineage marker, along with the absence of the T cell marker CD3 (CD3-CD19+) [24]." "human",
+     quote 42731913 2026 "CD19 is expressed on B cells from an early stage and in most B-cell malignancies, but not in hematopoietic stem cells or other normal tissues, thereby making it an attractive therapeutic target for the treatment of patients with relapsed or refractory (R/R) large B-cell lymphomas." "human"]],
+   [])
+
+/-- mature T cell: lineage, markers, functions -/
+def quoted_CL_0002419 : List Statement × List Statement × List Statement :=
+  ([],
+   [qPmPartComponent CL_0002419 GO_0042101
+    [quote 39167074 2024 "Fundamental to these distinct functions is the ligand specificity of the unique antigen receptor expressed on each mature T cell (TCR), which endows lymphocytes with the ability to behave in a cell-autonomous, disease context-specific manner." "not stated"]],
+   [])
+
 /-- CD11b-positive dendritic cell: lineage, markers, functions -/
 def quoted_CL_0002465 : List Statement × List Statement × List Statement :=
   ([qMouseIsACellType CL_0002465 CL_0000990
@@ -193,6 +223,6 @@ def quoted_CL_0002476 : List Statement × List Statement × List Statement :=
    [],
    [])
 
-#guard ((quoted_CL_0000041.1 ++ quoted_CL_0000041.2.1 ++ quoted_CL_0000041.2.2) ++ (quoted_CL_0000094.1 ++ quoted_CL_0000094.2.1 ++ quoted_CL_0000094.2.2) ++ (quoted_CL_0000442.1 ++ quoted_CL_0000442.2.1 ++ quoted_CL_0000442.2.2) ++ (quoted_CL_0000451.1 ++ quoted_CL_0000451.2.1 ++ quoted_CL_0000451.2.2) ++ (quoted_CL_0000576.1 ++ quoted_CL_0000576.2.1 ++ quoted_CL_0000576.2.2) ++ (quoted_CL_0000583.1 ++ quoted_CL_0000583.2.1 ++ quoted_CL_0000583.2.2) ++ (quoted_CL_0000775.1 ++ quoted_CL_0000775.2.1 ++ quoted_CL_0000775.2.2) ++ (quoted_CL_0000789.1 ++ quoted_CL_0000789.2.1 ++ quoted_CL_0000789.2.2) ++ (quoted_CL_0000794.1 ++ quoted_CL_0000794.2.1 ++ quoted_CL_0000794.2.2) ++ (quoted_CL_0000798.1 ++ quoted_CL_0000798.2.1 ++ quoted_CL_0000798.2.2) ++ (quoted_CL_0000807.1 ++ quoted_CL_0000807.2.1 ++ quoted_CL_0000807.2.2) ++ (quoted_CL_0000808.1 ++ quoted_CL_0000808.2.1 ++ quoted_CL_0000808.2.2) ++ (quoted_CL_0000809.1 ++ quoted_CL_0000809.2.1 ++ quoted_CL_0000809.2.2) ++ (quoted_CL_0000814.1 ++ quoted_CL_0000814.2.1 ++ quoted_CL_0000814.2.2) ++ (quoted_CL_0000896.1 ++ quoted_CL_0000896.2.1 ++ quoted_CL_0000896.2.2) ++ (quoted_CL_0000927.1 ++ quoted_CL_0000927.2.1 ++ quoted_CL_0000927.2.2) ++ (quoted_CL_0002465.1 ++ quoted_CL_0002465.2.1 ++ quoted_CL_0002465.2.2) ++ (quoted_CL_0002476.1 ++ quoted_CL_0002476.2.1 ++ quoted_CL_0002476.2.2)).all Statement.taxonConsistent
+#guard ((quoted_CL_0000041.1 ++ quoted_CL_0000041.2.1 ++ quoted_CL_0000041.2.2) ++ (quoted_CL_0000094.1 ++ quoted_CL_0000094.2.1 ++ quoted_CL_0000094.2.2) ++ (quoted_CL_0000442.1 ++ quoted_CL_0000442.2.1 ++ quoted_CL_0000442.2.2) ++ (quoted_CL_0000451.1 ++ quoted_CL_0000451.2.1 ++ quoted_CL_0000451.2.2) ++ (quoted_CL_0000576.1 ++ quoted_CL_0000576.2.1 ++ quoted_CL_0000576.2.2) ++ (quoted_CL_0000583.1 ++ quoted_CL_0000583.2.1 ++ quoted_CL_0000583.2.2) ++ (quoted_CL_0000624.1 ++ quoted_CL_0000624.2.1 ++ quoted_CL_0000624.2.2) ++ (quoted_CL_0000775.1 ++ quoted_CL_0000775.2.1 ++ quoted_CL_0000775.2.2) ++ (quoted_CL_0000789.1 ++ quoted_CL_0000789.2.1 ++ quoted_CL_0000789.2.2) ++ (quoted_CL_0000794.1 ++ quoted_CL_0000794.2.1 ++ quoted_CL_0000794.2.2) ++ (quoted_CL_0000798.1 ++ quoted_CL_0000798.2.1 ++ quoted_CL_0000798.2.2) ++ (quoted_CL_0000807.1 ++ quoted_CL_0000807.2.1 ++ quoted_CL_0000807.2.2) ++ (quoted_CL_0000808.1 ++ quoted_CL_0000808.2.1 ++ quoted_CL_0000808.2.2) ++ (quoted_CL_0000809.1 ++ quoted_CL_0000809.2.1 ++ quoted_CL_0000809.2.2) ++ (quoted_CL_0000814.1 ++ quoted_CL_0000814.2.1 ++ quoted_CL_0000814.2.2) ++ (quoted_CL_0000896.1 ++ quoted_CL_0000896.2.1 ++ quoted_CL_0000896.2.2) ++ (quoted_CL_0000927.1 ++ quoted_CL_0000927.2.1 ++ quoted_CL_0000927.2.2) ++ (quoted_CL_0001201.1 ++ quoted_CL_0001201.2.1 ++ quoted_CL_0001201.2.2) ++ (quoted_CL_0002419.1 ++ quoted_CL_0002419.2.1 ++ quoted_CL_0002419.2.2) ++ (quoted_CL_0002465.1 ++ quoted_CL_0002465.2.1 ++ quoted_CL_0002465.2.2) ++ (quoted_CL_0002476.1 ++ quoted_CL_0002476.2.1 ++ quoted_CL_0002476.2.2)).all Statement.taxonConsistent
 
 end BioLean.Immune.CL
