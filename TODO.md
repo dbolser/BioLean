@@ -39,7 +39,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 | id | goal | measure | now |
 |---|---|---|---|
-| G1 | Formalise 90 percent of A-level biology in Lean | share of AQA 7402 knowledge rows (`data/alevel/spec.tsv`) whose claims all compile and, read back in English, say the whole row. OCR A and 200 mark-scheme points are checks we do not tune to | 0 percent: 0 of 301 AQA knowledge rows said whole by their compiled claims read back in English; 54 in part, 58 not at all, 189 with no mapped claim (`scripts/coverage/g1.py`, Haiku judge, `docs/g1-judge.md`). 121 rows are topic headings; 12 (section 3.1) are judged against 73 pinned required facts. The G1.1 keyword baseline was 17.6 percent |
+| G1 | Formalise 90 percent of A-level biology in Lean | share of AQA 7402 knowledge rows (`data/alevel/spec.tsv`) whose claims all compile and, read back in English, say the whole row. OCR A and 200 mark-scheme points are checks we do not tune to | 0.3 percent: 1 of 301 AQA knowledge rows said whole by their compiled claims read back in English; 97 in part, 50 not at all, 153 with no claim (`scripts/coverage/g1.py`, Haiku judge, `docs/g1-judge.md`; claims chosen with the judge in the loop, G1.12). 121 rows are topic headings; 12 (section 3.1) are judged against 73 pinned required facts. The G1.1 keyword baseline was 17.6 percent |
 | G2 | Capture 90 percent of human immunology, with evidence, in a formal model | the lowest of five shares, each stated in Lean with a paper: immune cells (CL, 576), processes (GO, 662), genes (GO annotation, 1,364), reactions (Reactome, 1,917), inborn errors (IUIS, 559); lists in `data/immunology/` | 11.1 percent, set by cells: cells 64 of 576 (11.1), processes 258 of 662 (39.0), genes 1,364 of 1,364 (by construction), reactions 1,894 of 1,917 (98.8; 505 in full), inborn errors 344 of 559 (61.5). PRs 29 to 35 |
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 0 of 100 small. Parkinson's lowest share 0 (genes, treatments); steps 15.8 percent |
 
@@ -54,8 +54,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   Consider adding 7.6 (sex linkage), 15.11 (taxes and kineses), 20.5 (chi-squared). Then grounding and
   the round-2 fields as for OpenStax. `docs/g1-cc-by-textbooks.md`, "G1.10".
 - **G3.8** Parkinson's genes and treatments joined to the model. Fable 5.2, delegated worktree, started 2026-12-12 06:51 UTC.
-
-- **G1.12** Choose claims for a row with the judge in the loop. Opus 5.5, branch `t3/judge-claim-selection`, started 2026-12-12.
 
 ## Ready
 
@@ -106,10 +104,9 @@ Days 1 to 3:
 
 - **C2 One database record must not establish a claim** (code). Lower the curated weight or need
   two papers; list every pinned result that moves.
-- **G1.12 Choose claims for a row with the judge in the loop** (code; after G1.2). The keyword
-  mapper picks up to 8 claims by shared terms; the judge says they rarely state the row. Retrieve
-  the top 20 compiled claims per row, let the Haiku judge pick the set, and see whether any row
-  reaches "yes" from claims we already have (`docs/g1-judge.md`).
+- **G1.12b Deeper retrieval, if worth $0.30** (code, small; from G1.12). Of the 181 claims the selector added, 17
+  came from candidates ranked 16 to 20; rerun `select_claims.py` with 40 candidates and see if any row moves. Not
+  likely to add "yes" rows: for 175 rows the selector chose nothing from 20 (`docs/g1-judge.md`).
 - **G1.13b to h Required facts for the other heading rows** (bulk; not ready: waits on Dan's call on the v1 merge route, under Blocked). One task per
   section, 109 rows: b 3.2 cells (20 heading rows), c 3.3 exchange (21), d 3.4 genetic information
   (10), e 3.5 energy transfers (5), f 3.6 response (28), g 3.7 genetics and populations (12), h 3.8
@@ -263,6 +260,9 @@ Any time:
 
 ## Done (last 7 days)
 
+- 2026-12-12 pull request 38 (G1.12, Opus 5.5): claims chosen per row with the judge in the loop (BM25 top 20 plus
+  the mapper's, Haiku picks, ordinary judge rules). **G1 0 to 0.3 percent (1 of 301 whole)**; in part 54 to 97, no
+  claim 189 to 153. Cost $0.35. The library, not the mapper, limits G1: writing claims per row (G1.4) is the lever.
 - 2026-12-12 pull request 36 (G2.5 with pilot I5, Opus 5.5): GO-CAM importer. **11,023 statements from 1,165 human
   models, each citing a paper** (3,178 papers, 3 modules, 38 s build). Pilot (T cell receptor signalling): 63 edges,
   52 compiled, 40 statements. 8,382 of 33,542 edges dropped for no paper; all 280 human Reactome-derived models cite
