@@ -40,7 +40,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 | id | goal | measure | now |
 |---|---|---|---|
-| G1 | Formalise 90 percent of A-level biology in Lean | share of AQA 7402 knowledge rows (`data/alevel/spec.tsv`) whose claims all compile and, read back in English, say the whole row. OCR A and 200 mark-scheme points are checks we do not tune to | 68.8 percent: 207 of 301 AQA knowledge rows said whole by their compiled claims read back in English; 51 in part, 11 not at all, 32 with no claim (`scripts/coverage/g1.py`, Haiku judge, each row the vote of 3 draws since G1.12f; the 6 rows whose draws split on whole take one Opus draw since G1.12h, `docs/g1-judge.md`). Every plain row of 3.2 to 3.8 is whole, and 40 of 41 of 3.1 (3.1.4.2-6, history of ideas, has no claim); 1,723 claims on 1,009 terms, 596 local, no claim has evidence yet. Of the 94 rows not whole, 93 are topic headings: 87 in 3.2 to 3.8 wait for required facts (G1.13b to h, Dan's call), 6 are 3.1's pinned rows (66 of 73 facts stated). Before G1.4: 0.3 percent |
+| G1 | Formalise 90 percent of A-level biology in Lean | share of AQA 7402 knowledge rows (`data/alevel/spec.tsv`) whose claims all compile and, read back in English, say the whole row. OCR A and 200 mark-scheme points are checks we do not tune to | 69.8 percent: 210 of 301 AQA knowledge rows said whole by their compiled claims read back in English; 50 in part, 10 not at all, 31 with no claim (`scripts/coverage/g1.py`, Haiku judge, each row the vote of 3 draws since G1.12f; the 6 rows whose draws split on whole take one Opus draw since G1.12h, `docs/g1-judge.md`). Every plain row of 3.2 to 3.8 is whole, and 40 of 41 of 3.1 (3.1.4.2-6, history of ideas, has no claim); 1,775 claims on 1,032 terms, 605 local, no claim has evidence yet. Of the 91 rows not whole, 90 are topic headings: 84 in 3.2 to 3.8 wait for required facts (G1.13b to h, Dan's call), 6 are 3.1's pinned rows (66 of 73 facts stated). Before G1.4: 0.3 percent |
 | G2 | Capture 90 percent of human immunology, with evidence, in a formal model | the lowest of five shares, each stated in Lean with a paper: immune cells (CL, 576), processes (GO, 662), genes (GO annotation, 1,364), reactions (Reactome, 1,917), inborn errors (IUIS, 559); lists in `data/immunology/` | 18.4 percent, set by cells: cells 106 of 576 (18.4; 89 without mouse evidence), processes 258 of 662 (39.0), genes 1,364 of 1,364 (by construction), reactions 1,894 of 1,917 (98.8; 505 in full), inborn errors 466 of 559 (83.4). PRs 29 to 35, 39, 43, 48, 49, 51, 52, 54, 55, 57, 66, 71, 72, 78, 83, 84 and 86 |
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 0 of 100 small. Parkinson's lowest share 15.3 percent (symptoms, 19 of 124; 15 before G3.13c, G3.13d joined none; ceiling 83 while the checklist keeps 41 non-Parkinson's signs of atypical subtypes); steps 15.8, treatments 62.1, genes 73.3 percent. Rheumatoid arthritis (second model, DisMech skeleton): lowest 6.7 percent (symptoms, 3 of 45); genes 7 of 72 (9.7), treatments 30 of 55 (54.5) after G3.8c; steps 3 of 16 (18.8). Small: 21 have checklists (13 complete, G3.12b), none a model yet |
 
@@ -53,10 +53,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## Ready
 
-- **G1.12l The same recipe on the two immune rows left short** (small; from G1.12k). 3.2.4-4 (Haiku not at all, Opus
-  in part): T cell activation by antigen-presenting cells, clonal selection, what helper and cytotoxic T cells do.
-  3.2.4-7 (in part for both): B cells, clonal selection, plasma cell clones and their antibodies. Reasons in
-  `verdicts.tsv` and `written-3.2-opus.tsv`. Up to 2 rows.
 - **G1.12g Retire stale selector choices** (tiny; from G1.12d). A kept choice never leaves while the row's text is
   unchanged, so a weak early pick stays. Before a big rewrite of a section's claims, run
   `select_claims.py run --fresh --rows ...` on that section only and rejudge, rather than all 301 rows.
@@ -491,6 +487,13 @@ Any time:
 - Evidence kinds: keep the 13 kinds, store the ECO code, weights from a table (task C4).
 
 ## Done (last 7 days)
+
+- 2026-12-12 pull request 92 (G1.12l, Opus 5.5): the T and B cell responses, written. **G1 207 to 210 of 301 (68.8 to
+  69.8 percent).** 52 claims (9 local terms, 14 ontology terms) plus 7 earlier claims tagged; no new construct.
+  3.2.4-4 T cells (Haiku not at all, Opus in part), 3.2.4-7 B cells (in part for both) and 3.2.4-5 antigen-presenting
+  cells (no claim before; its 6 APC claims are shared with 3.2.4-4) now whole on all 3 Haiku draws and for Opus. Selector: 5 rows gained, none lost (3.2.3-1 and
+  3.8.4.1-7 stay whole). No tie-break needed; tie-broken rows stay 6. 57 Haiku calls (42 selector, 15 judge) and 5
+  Opus, subagent route. `docs/g1-judge.md`, "G1.12l".
 
 - 2026-12-12 pull request 91 (G1.12k, Opus 5.5): what Opus found missing on 7 more heading rows, written. **G1 201 to
   207 of 301 (66.8 to 68.8 percent).** 88 claims (17 local terms, 24 ontology terms) plus 4 earlier claims tagged; no
