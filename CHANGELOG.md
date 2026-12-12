@@ -2,6 +2,22 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-12 (C13b: the evidence search runs without the `claude` CLI)
+
+- `scripts/evidence/link_evidence.py run` and `check` take `--pending FILE` (the C13 route in
+  `biolean/model_calls.py`): uncached model calls are written for subagents, `fill` caches their answers, and a rerun
+  continues. The helper now takes a script's own cache file and answer field, so every answer the evidence cache held
+  before stays valid. A link that waits writes no marks row (an earlier marks.tsv keeps its rows) and the summary
+  counts `links_waiting` and `pending_calls`.
+- The stages depend on each other, so a link takes up to three rounds of answers (queries, extraction, checker), five
+  when it has HPO seed papers: those are read first, and the search starts only once they are judged.
+- Proof on G3.13b's two unrun symptom links (nigral gliosis and depression from neuroinflammation), Haiku subagents
+  as searcher and checker: four rounds (2, 2, 8 and 13 calls), then a rerun with 0 pending. 53 papers read, 13 quotes
+  proposed, all 13 found word for word in their papers, none sound. An Opus recheck of the same 13 (`check
+  --checker-model opus`, Opus subagents) also found none sound and agreed on 9 of 13 marks. Nothing counts toward
+  G3. The answers are in the shared evidence cache, so G3.13b's rerun of these links with `--searcher-model haiku`
+  costs nothing.
+
 ## 2026-12-12 (G1.9d, AQA section 3.5 plain rows)
 
 - **G1 37.2 to 44.2 percent (112 to 133 of 301 AQA knowledge rows).** All 21 plain rows of section 3.5 (energy

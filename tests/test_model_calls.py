@@ -22,6 +22,9 @@ def test_invalid_checks_types_enums_fields_and_arrays():
     assert mc.invalid({'stated': ['F2'], 'reason': 'r'}, FACTS) == ''
     assert 'stated[0]' in mc.invalid({'stated': ['F3'], 'reason': 'r'}, FACTS)
     assert 'not a array' in mc.invalid({'stated': 'F1', 'reason': 'r'}, FACTS)
+    bounded = {'type': 'array', 'minItems': 2, 'maxItems': 3}
+    assert mc.invalid([1, 2], bounded) == '' and 'has 1 items' in mc.invalid([1], bounded)
+    assert 'has 4 items' in mc.invalid([1, 2, 3, 4], bounded)
 
 
 def test_cache_then_pending_then_fill_then_hit(tmp_path):
