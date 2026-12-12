@@ -445,6 +445,12 @@ def aqa_3_1_2_7_c : Statement where
   text := "Cellulose is a polysaccharide"
   claim := .rel Rel.isA e_CHEBI_18246 e_CHEBI_18154
   evidence := []
+/-- Cellulose synthesis makes cellulose (the glucan is cellulose) -/
+def aqa_3_1_2_7_d : Statement where
+  id := "aqa-3.1.2-7.d"
+  text := "Cellulose synthesis makes cellulose (the glucan is cellulose)"
+  claim := .rel ⟨.ro, 2587, false⟩ e_GO_0030244 e_CHEBI_18246
+  evidence := []
 /-- Starch is the storage carbohydrate of plant cells -/
 def aqa_3_1_2_8_a : Statement where
   id := "aqa-3.1.2-8.a"
@@ -1687,6 +1693,18 @@ def aqa_3_1_5_1_1_e : Statement where
   text := "Nearly every cell has DNA (mature red blood cells of mammals do not)"
   claim := .quant .most (.rel Rel.hasPart e_CL_0000000 e_CHEBI_16991)
   evidence := []
+/-- Every cellular organism has DNA -/
+def aqa_3_1_5_1_1_f : Statement where
+  id := "aqa-3.1.5.1-1.f"
+  text := "Every cellular organism has DNA"
+  claim := .rel Rel.hasPart e_NCBITaxon_131567 e_CHEBI_16991
+  evidence := []
+/-- The genome of every cellular organism is made of DNA (not of RNA viruses) -/
+def aqa_3_1_5_1_1_g : Statement where
+  id := "aqa-3.1.5.1-1.g"
+  text := "The genome of every cellular organism is made of DNA (not of RNA viruses)"
+  claim := .rel ⟨.ro, 2473, false⟩ (e_SO_0001026.inCtx { taxon := e_NCBITaxon_131567 }) e_CHEBI_16991
+  evidence := []
 /-- A ribosome contains RNA -/
 def aqa_3_1_5_1_2_a : Statement where
   id := "aqa-3.1.5.1-2.a"
@@ -1908,6 +1926,12 @@ def aqa_3_1_5_1_5_b : Statement where
   id := "aqa-3.1.5.1-5.b"
   text := "RNA is shorter than DNA"
   claim := .less e_CHEBI_33697 e_CHEBI_16991 e_PATO_0000122
+  evidence := []
+/-- Most RNA molecules are 20 to 10,000 nucleotides long -/
+def aqa_3_1_5_1_5_c : Statement where
+  id := "aqa-3.1.5.1-5.c"
+  text := "Most RNA molecules are 20 to 10,000 nucleotides long"
+  claim := .quant .most (.measure e_CHEBI_33697 e_PATO_0000122 20 10000 "nucleotides")
   evidence := []
 /-- DNA has only four kinds of nucleotide -/
 def aqa_3_1_5_1_6_a : Statement where
@@ -2148,6 +2172,30 @@ def aqa_3_1_6_5_g : Statement where
   id := "aqa-3.1.6-5.g"
   text := "It happens in respiration"
   claim := .rel Rel.hasPart e_GO_0045333 e_BLN_atp_resynthesis
+  evidence := []
+/-- ATP synthase in mitochondria makes ATP from ADP and Pi -/
+def aqa_3_1_6_5_h : Statement where
+  id := "aqa-3.1.6-5.h"
+  text := "ATP synthase in mitochondria makes ATP from ADP and Pi"
+  claim := .rel Rel.capableOf (e_BLN_atp_synthase.inCtx { component := e_GO_0005739 }) e_BLN_atp_resynthesis
+  evidence := []
+/-- ATP synthase in mitochondria takes part in respiration (not in bloodstream trypanosomes) -/
+def aqa_3_1_6_5_i : Statement where
+  id := "aqa-3.1.6-5.i"
+  text := "ATP synthase in mitochondria takes part in respiration (not in bloodstream trypanosomes)"
+  claim := .quant .most (.rel ⟨.ro, 56, false⟩ (e_BLN_atp_synthase.inCtx { component := e_GO_0005739 }) e_GO_0045333)
+  evidence := []
+/-- ATP synthase in chloroplasts makes ATP from ADP and Pi -/
+def aqa_3_1_6_5_j : Statement where
+  id := "aqa-3.1.6-5.j"
+  text := "ATP synthase in chloroplasts makes ATP from ADP and Pi"
+  claim := .rel Rel.capableOf (e_BLN_atp_synthase.inCtx { component := e_GO_0009507 }) e_BLN_atp_resynthesis
+  evidence := []
+/-- ATP synthase in chloroplasts takes part in photosynthesis -/
+def aqa_3_1_6_5_k : Statement where
+  id := "aqa-3.1.6-5.k"
+  text := "ATP synthase in chloroplasts takes part in photosynthesis"
+  claim := .rel ⟨.ro, 56, false⟩ (e_BLN_atp_synthase.inCtx { component := e_GO_0009507 }) e_GO_0015979
   evidence := []
 /-- Cells are mostly water -/
 def aqa_3_1_7_1_a : Statement where
