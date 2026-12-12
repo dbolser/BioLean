@@ -1,0 +1,475 @@
+{
+ "_about": "The 33 DisMech links of sickle cell disease (BioLean/Lib/Diseases/SickleCellDisease.lean), each as DisMech states it (agent raises target, by step name) for the search, and as a signed claim on the skeleton's entities for Lean (a step DisMech marks DECREASED on its own term flips the sign). Written by scripts/diseases/skeleton_links.py; `meaning` may be edited by hand. Seeds are DisMech's own cited PMIDs (rule 4). Small disease: 1 sound paper a link.",
+ "context": "sickle cell disease",
+ "lean": {
+  "imports": [
+   "BioLean",
+   "BioLean.Lib.Diseases.SickleCellDisease"
+  ],
+  "namespace": "BioLean.Diseases.SickleCellDisease"
+ },
+ "links": [
+  {
+   "id": "hemoglobinPolymerization__redBloodCellSickling",
+   "agent": "Hemoglobin Polymerization",
+   "effect": "raises",
+   "target": "Red Blood Cell Sickling",
+   "meaning": "Deoxygenated haemoglobin S polymerises into long fibres that distort the red cell into the sickle shape. The quote must say HbS polymerisation (or polymer, fibre formation) causes red cell sickling or deformation.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_hemoglobinPolymerization_redBloodCellSickling",
+    "text": "hemoglobin polymerization raises red blood cell sickling",
+    "claim": ".effect s_hemoglobinPolymerization .pos (.phenotype s_redBloodCellSickling)"
+   },
+   "need": 1
+  },
+  {
+   "id": "redBloodCellSickling__vasoOcclusion",
+   "agent": "Red Blood Cell Sickling",
+   "effect": "raises",
+   "target": "Vaso-Occlusion",
+   "meaning": "Sickled, rigid red cells block small vessels (vaso-occlusion). The quote must say sickled or rigid sickle red cells cause or contribute to vaso-occlusion or microvascular obstruction.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_redBloodCellSickling_vasoOcclusion",
+    "text": "red blood cell sickling raises vaso-occlusion",
+    "claim": ".effect s_redBloodCellSickling .pos (.phenotype s_vasoOcclusion)"
+   },
+   "need": 1
+  },
+  {
+   "id": "redBloodCellSickling__chronicHemolysis",
+   "agent": "Red Blood Cell Sickling",
+   "effect": "raises",
+   "target": "Chronic Hemolysis",
+   "meaning": "Sickling damages the red cell membrane, so sickle cells are destroyed early (haemolysis). The quote must say sickling (or HbS polymerisation in the red cell) causes haemolysis or shortened red cell survival.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_redBloodCellSickling_chronicHemolysis",
+    "text": "red blood cell sickling raises chronic hemolysis",
+    "claim": ".effect s_redBloodCellSickling .pos (.phenotype s_chronicHemolysis)"
+   },
+   "need": 1
+  },
+  {
+   "id": "redBloodCellSickling__erythrocyteDehydration",
+   "agent": "Red Blood Cell Sickling",
+   "effect": "raises",
+   "target": "Erythrocyte Dehydration",
+   "meaning": "Sickling activates cation leak and transport (Psickle, the Gardos K+ channel, K-Cl cotransport), so the red cell loses potassium and water. The quote must say sickling or deoxygenation of sickle cells causes potassium loss, cation transport or red cell dehydration.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_redBloodCellSickling_erythrocyteDehydration",
+    "text": "red blood cell sickling raises erythrocyte dehydration",
+    "claim": ".effect s_redBloodCellSickling .pos (.process s_erythrocyteDehydration)"
+   },
+   "need": 1
+  },
+  {
+   "id": "redBloodCellSickling__endothelialActivationAndLeukocyteRecruitment",
+   "agent": "Red Blood Cell Sickling",
+   "effect": "raises",
+   "target": "Endothelial Activation and Leukocyte Recruitment",
+   "meaning": "Sickle red cells adhere to and activate the endothelium (adhesion molecules such as VCAM-1, P-selectin), which recruits leukocytes. The quote must say sickle red cells activate endothelium, raise adhesion molecules or recruit or activate leukocytes.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_redBloodCellSickling_endothelialActivationAndLeukocyteRecruitment",
+    "text": "red blood cell sickling raises endothelial activation and leukocyte recruitment",
+    "claim": ".effect s_redBloodCellSickling .pos (.phenotype s_endothelialActivationAndLeukocyteRecruitment)"
+   },
+   "need": 1
+  },
+  {
+   "id": "erythrocyteDehydration__hemoglobinPolymerization",
+   "agent": "Erythrocyte Dehydration",
+   "effect": "raises",
+   "target": "Hemoglobin Polymerization",
+   "meaning": "Dehydration raises the haemoglobin S concentration inside the red cell, which speeds polymerisation (the delay time falls steeply with concentration). The quote must say red cell dehydration or a higher MCHC raises or speeds HbS polymerisation or sickling.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_erythrocyteDehydration_hemoglobinPolymerization",
+    "text": "erythrocyte dehydration raises hemoglobin polymerization",
+    "claim": ".effect s_erythrocyteDehydration .pos (.phenotype s_hemoglobinPolymerization)"
+   },
+   "need": 1
+  },
+  {
+   "id": "erythrocyteDehydration__chronicHemolysis",
+   "agent": "Erythrocyte Dehydration",
+   "effect": "raises",
+   "target": "Chronic Hemolysis",
+   "meaning": "Dense, dehydrated sickle red cells are fragile and are removed early, so dehydration adds to haemolysis. The quote must link dehydrated or dense sickle cells (or the Gardos channel, K-Cl cotransport) to haemolysis or shortened red cell survival.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_erythrocyteDehydration_chronicHemolysis",
+    "text": "erythrocyte dehydration raises chronic hemolysis",
+    "claim": ".effect s_erythrocyteDehydration .pos (.phenotype s_chronicHemolysis)"
+   },
+   "need": 1
+  },
+  {
+   "id": "endothelialActivationAndLeukocyteRecruitment__vasoOcclusion",
+   "agent": "Endothelial Activation and Leukocyte Recruitment",
+   "effect": "raises",
+   "target": "Vaso-Occlusion",
+   "meaning": "Activated endothelium and adherent leukocytes (neutrophils capturing sickle red cells) start and spread vaso-occlusion. The quote must say endothelial activation, adhesion molecules or adherent leukocytes cause or promote vaso-occlusion.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_endothelialActivationAndLeukocyteRecruitment_vasoOcclusion",
+    "text": "endothelial activation and leukocyte recruitment raises vaso-occlusion",
+    "claim": ".effect s_endothelialActivationAndLeukocyteRecruitment .pos (.phenotype s_vasoOcclusion)"
+   },
+   "need": 1
+  },
+  {
+   "id": "vasoOcclusion__painCrises",
+   "agent": "Vaso-Occlusion",
+   "effect": "raises",
+   "target": "Pain Crises",
+   "meaning": "Vaso-occlusion (sickled red cells, with adherent leukocytes, blocking small vessels and causing ischaemia) causes the acute pain crisis. The quote must say vaso-occlusion causes the painful crisis (vaso-occlusive pain).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_vasoOcclusion_painCrises",
+    "text": "vaso-occlusion raises pain",
+    "claim": ".effect s_vasoOcclusion .pos (.phenotype p_painCrises)"
+   },
+   "need": 1
+  },
+  {
+   "id": "vasoOcclusion__chronicOrganDamage",
+   "agent": "Vaso-Occlusion",
+   "effect": "raises",
+   "target": "Chronic Organ Damage",
+   "meaning": "Vaso-occlusion (sickled red cells, with adherent leukocytes, blocking small vessels and causing ischaemia) injures organs over time. The quote must say repeated vaso-occlusion (or ischaemia-reperfusion) causes chronic or end-organ damage.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_vasoOcclusion_chronicOrganDamage",
+    "text": "vaso-occlusion raises chronic organ damage",
+    "claim": ".effect s_vasoOcclusion .pos (.phenotype s_chronicOrganDamage)"
+   },
+   "need": 1
+  },
+  {
+   "id": "vasoOcclusion__acuteChestSyndrome",
+   "agent": "Vaso-Occlusion",
+   "effect": "raises",
+   "target": "Acute Chest Syndrome",
+   "meaning": "Vaso-occlusion (sickled red cells, with adherent leukocytes, blocking small vessels and causing ischaemia) in the lung gives the acute chest syndrome (chest pain, fever, infiltrate, respiratory distress). The quote must say pulmonary vaso-occlusion (or fat embolism from infarcted marrow) causes acute chest syndrome.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_vasoOcclusion_acuteChestSyndrome",
+    "text": "vaso-occlusion raises respiratory distress",
+    "claim": ".effect s_vasoOcclusion .pos (.phenotype p_acuteChestSyndrome)"
+   },
+   "need": 1
+  },
+  {
+   "id": "vasoOcclusion__chestPain",
+   "agent": "Vaso-Occlusion",
+   "effect": "raises",
+   "target": "Chest Pain",
+   "meaning": "Vaso-occlusion (sickled red cells, with adherent leukocytes, blocking small vessels and causing ischaemia) in the lung or ribs gives chest pain. The quote must link vaso-occlusion or infarction to chest pain in sickle cell disease.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_vasoOcclusion_chestPain",
+    "text": "vaso-occlusion raises chest pain",
+    "claim": ".effect s_vasoOcclusion .pos (.phenotype p_chestPain)"
+   },
+   "need": 1
+  },
+  {
+   "id": "vasoOcclusion__stroke",
+   "agent": "Vaso-Occlusion",
+   "effect": "raises",
+   "target": "Stroke",
+   "meaning": "Vaso-occlusion (sickled red cells, with adherent leukocytes, blocking small vessels and causing ischaemia) in cerebral arteries (with a large-vessel vasculopathy) gives ischaemic stroke. The quote must link sickle cell vaso-occlusion or cerebral vasculopathy to ischaemic stroke.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_vasoOcclusion_stroke",
+    "text": "vaso-occlusion raises ischemic stroke",
+    "claim": ".effect s_vasoOcclusion .pos (.phenotype p_stroke)"
+   },
+   "need": 1
+  },
+  {
+   "id": "vasoOcclusion__priapism",
+   "agent": "Vaso-Occlusion",
+   "effect": "raises",
+   "target": "Priapism",
+   "meaning": "Vaso-occlusion (sickled red cells, with adherent leukocytes, blocking small vessels and causing ischaemia) in the penis traps blood and gives priapism. The quote must link sickling or vaso-occlusion (or haemolysis) to priapism.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_vasoOcclusion_priapism",
+    "text": "vaso-occlusion raises priapism",
+    "claim": ".effect s_vasoOcclusion .pos (.phenotype p_priapism)"
+   },
+   "need": 1
+  },
+  {
+   "id": "vasoOcclusion__legUlcers",
+   "agent": "Vaso-Occlusion",
+   "effect": "raises",
+   "target": "Leg Ulcers",
+   "meaning": "Vaso-occlusion (sickled red cells, with adherent leukocytes, blocking small vessels and causing ischaemia) in the skin of the lower leg gives leg ulcers. The quote must link sickle cell vaso-occlusion, ischaemia or haemolysis to leg ulcers.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_vasoOcclusion_legUlcers",
+    "text": "vaso-occlusion raises skin ulcer",
+    "claim": ".effect s_vasoOcclusion .pos (.phenotype p_legUlcers)"
+   },
+   "need": 1
+  },
+  {
+   "id": "vasoOcclusion__avascularNecrosis",
+   "agent": "Vaso-Occlusion",
+   "effect": "raises",
+   "target": "Avascular Necrosis",
+   "meaning": "Vaso-occlusion (sickled red cells, with adherent leukocytes, blocking small vessels and causing ischaemia) in the bone gives avascular (osteo)necrosis, often of the femoral head. The quote must link vaso-occlusion or bone infarction in sickle cell disease to avascular necrosis.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_vasoOcclusion_avascularNecrosis",
+    "text": "vaso-occlusion raises avascular necrosis",
+    "claim": ".effect s_vasoOcclusion .pos (.phenotype p_avascularNecrosis)"
+   },
+   "need": 1
+  },
+  {
+   "id": "vasoOcclusion__osteomyelitis",
+   "agent": "Vaso-Occlusion",
+   "effect": "raises",
+   "target": "Osteomyelitis",
+   "meaning": "Vaso-occlusion (sickled red cells, with adherent leukocytes, blocking small vessels and causing ischaemia) infarcts bone, and the dead bone is seeded by bacteria (Salmonella, Staphylococcus), giving osteomyelitis. The quote must link bone infarction or vaso-occlusion in sickle cell disease to osteomyelitis.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_vasoOcclusion_osteomyelitis",
+    "text": "vaso-occlusion raises osteomyelitis",
+    "claim": ".effect s_vasoOcclusion .pos (.phenotype p_osteomyelitis)"
+   },
+   "need": 1
+  },
+  {
+   "id": "vasoOcclusion__fingerDactylitis",
+   "agent": "Vaso-Occlusion",
+   "effect": "raises",
+   "target": "Finger Dactylitis",
+   "meaning": "Vaso-occlusion (sickled red cells, with adherent leukocytes, blocking small vessels and causing ischaemia) in the small bones of the hands and feet gives dactylitis (hand-foot syndrome) in infants. The quote must link vaso-occlusion or infarction to dactylitis.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_vasoOcclusion_fingerDactylitis",
+    "text": "vaso-occlusion raises finger dactylitis",
+    "claim": ".effect s_vasoOcclusion .pos (.phenotype p_fingerDactylitis)"
+   },
+   "need": 1
+  },
+  {
+   "id": "chronicHemolysis__chronicOrganDamage",
+   "agent": "Chronic Hemolysis",
+   "effect": "raises",
+   "target": "Chronic Organ Damage",
+   "meaning": "Chronic haemolysis releases free haemoglobin and haem, which scavenge nitric oxide and cause oxidative stress, damaging vessels and organs. The quote must say haemolysis (or free haemoglobin, haem, NO depletion) causes vasculopathy or organ damage in sickle cell disease.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_chronicHemolysis_chronicOrganDamage",
+    "text": "chronic hemolysis raises chronic organ damage",
+    "claim": ".effect s_chronicHemolysis .pos (.phenotype s_chronicOrganDamage)"
+   },
+   "need": 1
+  },
+  {
+   "id": "chronicHemolysis__chronicHemolyticAnemia",
+   "agent": "Chronic Hemolysis",
+   "effect": "raises",
+   "target": "Chronic Hemolytic Anemia",
+   "meaning": "Early destruction of sickle red cells gives a chronic haemolytic anaemia. The quote must say haemolysis in sickle cell disease causes (chronic haemolytic) anaemia.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_chronicHemolysis_chronicHemolyticAnemia",
+    "text": "chronic hemolysis raises chronic hemolytic anemia",
+    "claim": ".effect s_chronicHemolysis .pos (.phenotype p_chronicHemolyticAnemia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "chronicHemolysis__endothelialActivationAndLeukocyteRecruitment",
+   "agent": "Chronic Hemolysis",
+   "effect": "raises",
+   "target": "Endothelial Activation and Leukocyte Recruitment",
+   "meaning": "Free haemoglobin and haem from haemolysis activate the endothelium and recruit leukocytes. The quote must say haemolysis, cell-free haemoglobin or haem activates endothelium, raises adhesion molecules or recruits leukocytes.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_chronicHemolysis_endothelialActivationAndLeukocyteRecruitment",
+    "text": "chronic hemolysis raises endothelial activation and leukocyte recruitment",
+    "claim": ".effect s_chronicHemolysis .pos (.phenotype s_endothelialActivationAndLeukocyteRecruitment)"
+   },
+   "need": 1
+  },
+  {
+   "id": "chronicHemolysis__jaundice",
+   "agent": "Chronic Hemolysis",
+   "effect": "raises",
+   "target": "Jaundice",
+   "meaning": "Haem from destroyed red cells becomes bilirubin, so haemolysis gives jaundice. The quote must link haemolysis in sickle cell disease to jaundice or raised (unconjugated) bilirubin.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_chronicHemolysis_jaundice",
+    "text": "chronic hemolysis raises jaundice",
+    "claim": ".effect s_chronicHemolysis .pos (.phenotype p_jaundice)"
+   },
+   "need": 1
+  },
+  {
+   "id": "chronicHemolysis__pigmentGallstones",
+   "agent": "Chronic Hemolysis",
+   "effect": "raises",
+   "target": "Pigment Gallstones",
+   "meaning": "The bilirubin load from chronic haemolysis forms pigment (bilirubin) gallstones. The quote must link haemolysis or hyperbilirubinaemia to gallstones or cholelithiasis in sickle cell disease.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_chronicHemolysis_pigmentGallstones",
+    "text": "chronic hemolysis raises pigment gallstones",
+    "claim": ".effect s_chronicHemolysis .pos (.phenotype p_pigmentGallstones)"
+   },
+   "need": 1
+  },
+  {
+   "id": "chronicHemolysis__reticulocytosis",
+   "agent": "Chronic Hemolysis",
+   "effect": "raises",
+   "target": "Reticulocytosis",
+   "meaning": "The marrow replaces destroyed red cells, so haemolysis raises reticulocytes. The quote must link haemolysis in sickle cell disease to a high reticulocyte count.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_chronicHemolysis_reticulocytosis",
+    "text": "chronic hemolysis raises reticulocytosis",
+    "claim": ".effect s_chronicHemolysis .pos (.phenotype p_reticulocytosis)"
+   },
+   "need": 1
+  },
+  {
+   "id": "chronicHemolysis__pulmonaryArterialHypertension",
+   "agent": "Chronic Hemolysis",
+   "effect": "raises",
+   "target": "Pulmonary Arterial Hypertension",
+   "meaning": "Haemolysis scavenges nitric oxide and damages pulmonary vessels, giving pulmonary hypertension. The quote must link haemolysis (or its markers, or NO scavenging by free haemoglobin) to pulmonary hypertension in sickle cell disease.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_chronicHemolysis_pulmonaryArterialHypertension",
+    "text": "chronic hemolysis raises pulmonary arterial hypertension",
+    "claim": ".effect s_chronicHemolysis .pos (.phenotype p_pulmonaryArterialHypertension)"
+   },
+   "need": 1
+  },
+  {
+   "id": "chronicOrganDamage__splenicSequestration",
+   "agent": "Chronic Organ Damage",
+   "effect": "raises",
+   "target": "Splenic Sequestration",
+   "meaning": "Sickled cells pool in the spleen (acute splenic sequestration, with an enlarging spleen) in sickle cell disease. The quote must link sickling or vaso-occlusion in the spleen to splenic sequestration or splenomegaly.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_chronicOrganDamage_splenicSequestration",
+    "text": "chronic organ damage raises splenomegaly",
+    "claim": ".effect s_chronicOrganDamage .pos (.phenotype p_splenicSequestration)"
+   },
+   "need": 1
+  },
+  {
+   "id": "chronicOrganDamage__abnormalityOfTheSpleen",
+   "agent": "Chronic Organ Damage",
+   "effect": "raises",
+   "target": "Abnormality of the Spleen",
+   "meaning": "Repeated splenic infarction from sickling leaves the spleen fibrotic and non-functional (autosplenectomy, functional asplenia). The quote must link sickling, vaso-occlusion or infarction to splenic damage, functional asplenia or autosplenectomy.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_chronicOrganDamage_abnormalityOfTheSpleen",
+    "text": "chronic organ damage raises abnormality of the spleen",
+    "claim": ".effect s_chronicOrganDamage .pos (.phenotype p_abnormalityOfTheSpleen)"
+   },
+   "need": 1
+  },
+  {
+   "id": "chronicOrganDamage__recurrentInfections",
+   "agent": "Chronic Organ Damage",
+   "effect": "raises",
+   "target": "Recurrent Infections",
+   "meaning": "Loss of splenic function (functional asplenia) leaves people with sickle cell disease open to infections, mainly by encapsulated bacteria. The quote must link splenic dysfunction or asplenia in sickle cell disease to infections or sepsis.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_chronicOrganDamage_recurrentInfections",
+    "text": "chronic organ damage raises recurrent infections",
+    "claim": ".effect s_chronicOrganDamage .pos (.phenotype p_recurrentInfections)"
+   },
+   "need": 1
+  },
+  {
+   "id": "chronicOrganDamage__thrombocytosis",
+   "agent": "Chronic Organ Damage",
+   "effect": "raises",
+   "target": "Thrombocytosis",
+   "meaning": "Functional asplenia removes the spleen's platelet pool, so platelet counts rise. The quote must link asplenia or splenic damage in sickle cell disease to a high platelet count (thrombocytosis).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_chronicOrganDamage_thrombocytosis",
+    "text": "chronic organ damage raises thrombocytosis",
+    "claim": ".effect s_chronicOrganDamage .pos (.phenotype p_thrombocytosis)"
+   },
+   "need": 1
+  },
+  {
+   "id": "chronicOrganDamage__chronicKidneyDisease",
+   "agent": "Chronic Organ Damage",
+   "effect": "raises",
+   "target": "Chronic Kidney Disease",
+   "meaning": "Chronic organ damage from repeated vaso-occlusion and haemolysis in sickle cell disease includes sickle nephropathy (glomerular hyperfiltration, medullary infarction) leading to chronic kidney disease. The quote must link sickling, vaso-occlusion or haemolysis in the kidney to nephropathy or chronic kidney disease.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_chronicOrganDamage_chronicKidneyDisease",
+    "text": "chronic organ damage raises chronic kidney disease",
+    "claim": ".effect s_chronicOrganDamage .pos (.phenotype p_chronicKidneyDisease)"
+   },
+   "need": 1
+  },
+  {
+   "id": "chronicOrganDamage__retinopathy",
+   "agent": "Chronic Organ Damage",
+   "effect": "raises",
+   "target": "Retinopathy",
+   "meaning": "Chronic organ damage from repeated vaso-occlusion and haemolysis in sickle cell disease includes sickle retinopathy from occlusion of retinal vessels. The quote must link vaso-occlusion or ischaemia of retinal vessels in sickle cell disease to retinopathy.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_chronicOrganDamage_retinopathy",
+    "text": "chronic organ damage raises retinopathy",
+    "claim": ".effect s_chronicOrganDamage .pos (.phenotype p_retinopathy)"
+   },
+   "need": 1
+  },
+  {
+   "id": "chronicOrganDamage__pulmonaryArterialHypertension",
+   "agent": "Chronic Organ Damage",
+   "effect": "raises",
+   "target": "Pulmonary Arterial Hypertension",
+   "meaning": "Chronic organ damage from repeated vaso-occlusion and haemolysis in sickle cell disease includes the pulmonary vasculature, giving pulmonary hypertension. The quote must link sickle cell vasculopathy, repeated acute chest syndrome or vaso-occlusion to pulmonary hypertension.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_chronicOrganDamage_pulmonaryArterialHypertension",
+    "text": "chronic organ damage raises pulmonary arterial hypertension",
+    "claim": ".effect s_chronicOrganDamage .pos (.phenotype p_pulmonaryArterialHypertension)"
+   },
+   "need": 1
+  },
+  {
+   "id": "chronicOrganDamage__osteoporosis",
+   "agent": "Chronic Organ Damage",
+   "effect": "raises",
+   "target": "Osteoporosis",
+   "meaning": "Chronic organ damage from repeated vaso-occlusion and haemolysis in sickle cell disease includes bone: marrow expansion and infarction thin the bone. The quote must link sickle cell disease's marrow expansion, bone infarction or vaso-occlusion to low bone mineral density, osteopenia or osteoporosis.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_chronicOrganDamage_osteoporosis",
+    "text": "chronic organ damage raises osteoporosis",
+    "claim": ".effect s_chronicOrganDamage .pos (.phenotype p_osteoporosis)"
+   },
+   "need": 1
+  }
+ ]
+}
