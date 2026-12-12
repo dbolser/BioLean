@@ -59,7 +59,7 @@ Days 1 to 3:
 - **G2.9e IUIS cell columns as cell links** (code, small). Link IUIS's own T, B, NK and neutrophil count columns to
   the CL cells (`BioLean.Immune.CL`), cited to the IUIS paper (PMID 41608114). Left over from G2.9b.
 - **G2.13 UniProt function notes as steps** (code, small; coordinator rule 4 check, 2026-12-12 06:xx UTC).
-  G2.9b (PR 30) left 59 rows whose gene has no experimental GO process, UniProt's reviewed entries carry "Function" and
+  G2.9b (PR 30) left 59 rows whose gene has no experimental GO process. UniProt's reviewed entries carry "Function" and
   "Involvement in disease" notes with PMID evidence (ECO:0000269) for most IEI genes. Count how many of the
   59 step-less rows' genes have one; if many, import them as cited steps instead of curating by hand.
 - **G2.9c Match the 65 unmatched inborn errors to a disease** (code, small; after G2.9). 52 ambiguous
