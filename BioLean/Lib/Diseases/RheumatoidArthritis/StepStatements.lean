@@ -7,13 +7,7 @@ the cited paper. No person has checked these marks. -/
 
 namespace BioLean.Diseases.RheumatoidArthritis
 
-def step_cytokines_centralPain : Statement where
-  id := "step_cytokines_centralPain"
-  text := "inflammatory cytokine production raises central sensitization"
-  claim := .effect s_inflammatoryCytokineProduction .pos (.phenotype s_centrallyMediatedPainAndCentralSensitization)
-  evidence := [
-    { pmid := 41883343, year := 2026, kind := .review, polarity := .supports, note := "Simultaneously, IL‐6–stimulated glial cells release pro‐inflammatory mediators (e.g., IL‐1β, TNF‐α, and prostaglandins) that further lower nociceptive thresholds within the CNS, perpetuating central sensitization even in the absence of active peripheral inflammation." }
-  ]
+-- step_cytokines_centralPain: no sound quote, no statement.
 
 def step_hypoxia_glycolysis : Statement where
   id := "step_hypoxia_glycolysis"

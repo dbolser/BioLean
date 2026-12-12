@@ -10,13 +10,13 @@
    "papers_read": 24,
    "quotes_proposed": 8,
    "quotes_found_in_paper": 8,
-   "sound_supports": 1,
+   "sound_supports": 0,
    "sound_refutes": 0,
-   "papers_with_sound_support": 1,
+   "papers_with_sound_support": 0,
    "meets_g3_large_bar": false,
    "cost_searcher_usd": 0.0,
    "cost_checker_usd": 0.0,
-   "cost_per_sound_quote_usd": 0.0
+   "cost_per_sound_quote_usd": null
   },
   {
    "link": "D-hypoxia-glycolysis",
@@ -194,7 +194,7 @@
  "links_waiting": 0,
  "pending_calls": 0,
  "pending_file": "/tmp/claude-1000/-home-dan--t3-worktrees-BioLean-t3-dadea71d-0bbaea9dca47d257/815de4da-1653-4839-a620-fa6659ba793c/scratchpad/p_run.json",
- "sound_quotes": 36,
+ "sound_quotes": 35,
  "cost_total_usd": 0.0,
  "cost_per_sound_quote_usd": 0.0,
  "checker_cost_per_sound_quote_usd": 0.0

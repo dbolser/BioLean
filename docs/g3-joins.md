@@ -802,7 +802,7 @@ none is a brake. Each `meaning` says what the quote must name, so the checker tu
 **Search (2026-12-12).** Pending route, subagents only: Opus queries and extraction (batches of 2 calls, 24 papers a
 link), Haiku checker, Opus recheck of every quote Haiku marked sound
 (`data/evidence/rheumatoid_arthritis/steps-opus/`). 116 quotes, all found word for word; Haiku marked 51 sound, Opus
-kept 39. This agent (Opus 5.5) read the rest and rejected 3 more (`steps/rejected.tsv`, 13 papers in all). 29 kept
+kept 39. This agent (Opus 5.5) read the rest and rejected 3 more, and Codex's review of PR 96 a fourth (`steps/rejected.tsv`, 14 papers in all). 28 kept
 quotes in Lean, one per paper per link (`BioLean/Lib/Diseases/RheumatoidArthritis/StepStatements.lean`).
 
 | link (agent raises target) | papers kept |
@@ -817,7 +817,7 @@ quotes in Lean, one per paper per link (`BioLean/Lib/Diseases/RheumatoidArthriti
 | mucosal dysbiosis raises neutrophil hypercitrullination | 2 |
 | neutrophil hypercitrullination raises NET formation | 5 |
 | neutrophil hypercitrullination raises B cell responses | 2 |
-| cytokine production raises central sensitization | 1 |
+| cytokine production raises central sensitization | 0 (all 3 papers rejected: glial, not joint, cytokines) |
 | epigenetic T cell dysregulation raises the autoimmune response | 0 (4 quotes, none sound) |
 
 **Chains.** A step counts only on a derivation that ends at a symptom. `scripts/diseases/render_step_chains.py`
@@ -847,8 +847,9 @@ steps 3 of 16; G3.10c alone, on G3.10b's symptoms, gave steps 7 of 16.
   Sjogren's glands, and a definition of lactylation; "may promote" and drug-only effects for lactate and bone; leukotoxin
   quotes that never name the periodontal infection as the source; and a list for hypercitrullination and ACPA. This
   agent added: 2 central pain quotes about cytokines made by glia in the brain, not the joint's cytokines, and 1 hedged
-  "would activate" quote.
-- **Cautions.** 25 of the 29 kept quotes are from reviews and 23 are dated 2026. Some are about related tissue, not
+  "would activate" quote. Codex's review of PR 96 turned down the third central pain quote by the same rule (IL-6
+  stimulating glial mediators in the central nervous system), so that link has no statement.
+- **Cautions.** 24 of the 28 kept quotes are from reviews and 22 are dated 2026. Some are about related tissue, not
   RA synovium: osteoarthritis cartilage (lactate, PMID 42246181), macrophages in general (lactylation, 31645732). Two
   mucosa quotes name the bacterium (A. actinomycetemcomitans), not dysbiosis in general. No person has checked the marks.
 

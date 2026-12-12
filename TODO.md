@@ -331,12 +331,18 @@ Days 10 to 14:
   Ceiling is 35 of 45 until the 8 psoriasis rows go (Blocked on Dan).
 - **G3.10g RA's last two step links and PADI2** (bulk, small; from G3.10c). Epigenetic T cell dysregulation raises
   the autoimmune response (step 14 to 1) found 4 quotes, none sound; cytokines raise central sensitization (2 to 16)
-  is one paper short (2 quotes rejected for naming glial, not joint, cytokines). Read both to 48 papers (Opus
+  has no paper left (all 3 quotes rejected for naming glial, not joint, cytokines; aim queries at joint-derived TNF or
+  IL-6 acting on the spinal cord). Read both to 48 papers (Opus
   extractor, batches of 2). PADI2 (G3.8c, one paper short) is the only gene whose chain runs through step links
   (mucosa, hypercitrullination, NETs or B cells): one more PADI2 paper gives the first gene chained through a step
   link. Steps 8, 9, 14 and 16 still need a symptom link (JAK/STAT raises CRP is G3.10b's, unjoined; NF-kB has none).
   Steps 7 and 15 (destruction, cellular heterogeneity) join free when a destruction symptom joins (G3.10f's abnormal
   joint morphology or limited mobility): rerun `render_step_chains.py` after it (`docs/g3-joins.md`, "G3.10c").
+- **C14 One chain renderer for skeleton diseases** (code, small; from G3.10c and G3.12d, merged the same hour).
+  `skeleton_chains.py` (G3.12d) writes one chain per symptom link from one links file, along the longest stated run;
+  `render_step_chains.py` (G3.10c) joins step, symptom and gene links files and writes every path and every suffix,
+  so a short qualifying chain still counts when an upstream link is below the bar. G3.12d's note (a second root needs
+  another derivation) is what the second does. Keep one; rerender aHUS and RA and check `g3.py` moves nothing down.
 - **C7 Evidence across species and conditions** (deep; after G2.4). Prototype one rule.
 - **S3 Re-rank and re-plan** (deep; after the probes). Update plan section 3, this board, and the
   time to 90 percent for each goal.
@@ -510,7 +516,7 @@ Any time:
   **Steps 4 to 9 of 16 (25.0 to 56.2 percent); symptoms 10 of 45, genes 7 of 72, treatments 30 of 55 unchanged;
   lowest 9.7 percent (genes).** Rule 4: DisMech's own 5 quotes first, 1 sound. Pending route, subagents: Opus
   extraction (batches of 2), Haiku checker, Opus recheck: 116 quotes, 51 Haiku-sound, 39 Opus-kept, 3 more rejected on
-  reading; 10 of 12 links at 2 papers. New `render_step_chains.py` chains them onto the symptom and gene joins:
+  reading, 1 by Codex's review; 10 of 12 links at 2 papers. New `render_step_chains.py` chains them onto the symptom and gene joins:
   hypoxia, glycolysis, lactate, mucosal dysbiosis and hypercitrullination now reach a joined symptom. **0 gene links
   chain through a step link at the bar** (only PADI2's would; it is one paper short); PADI4 and IRF4 reach symptoms
   directly. Destruction and cellular heterogeneity wait on a joined destruction symptom (G3.10f). `docs/g3-joins.md`, "G3.10c".

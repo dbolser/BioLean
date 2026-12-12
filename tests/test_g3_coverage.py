@@ -145,9 +145,9 @@ def test_real_repo_g3_baseline() -> None:
     assert ra.checklists["symptoms"].unfiltered_total == 74
     assert in_model == {"symptoms": 24, "genes": 12, "treatments": 50, "steps": 16}
     assert ra.readouts is not None
-    # 16 symptom statements (5 G3.10b, 11 more G3.10d), 46 gene or treatment statements (G3.8c) and 11 step statements
-    # (G3.10c, 10 at the bar). Skeleton's `UnsignedLink.statement` is a function, not a link.
-    assert ra.readouts.statement_count == 73
+    # 16 symptom statements (5 G3.10b, 11 more G3.10d), 46 gene or treatment statements (G3.8c) and 10 step statements
+    # (G3.10c, all at the bar). Skeleton's `UnsignedLink.statement` is a function, not a link.
+    assert ra.readouts.statement_count == 72
     assert ra.readouts.qualifying_link_count == 57
     assert ra.readouts.unsigned_link_count == 12
 
