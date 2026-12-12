@@ -2,6 +2,27 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-12 (G2.17b: functions from the CL definitions' own text)
+
+- **Cells share: 77 to 83 of 576 (14.4 percent); 75 without mouse evidence (was 69).** 6 of the 177 cells with a
+  definition paper and a marker but no function gain one, each `cell capable_of process` with one cited paper whose
+  abstract says it: long-lived plasma cell (immunoglobulin production), natural helper lymphocyte (cytokine production),
+  lymphoid tissue inducer cell (cell-cell signaling), TREM2-positive macrophage (phagocytosis; the evidence is from
+  mouse models), granzyme K CD8 T cell (cytokine production), uterine NK cell 3 (chemokine production).
+- **The premise was mostly wrong: few of these definitions say what the cell does.** 160 of 177 state only markers,
+  stage, place or origin; 17 state a function. Of the 17, 6 have a cited abstract that says it of that very cell; 5
+  have none that does; 6 had a quote Haiku passed and Opus rejected (about a broader population, a nearby process, or a
+  speculation).
+- **Rule 5, Haiku against Opus 5.5's reading:** 40 cells (20 at random, all "no function"; 20 of the 50 definitions with
+  a function word). Haiku agreed on whether the definition states a function on 40 of 40 and on 18 of 19 abstract
+  checks; at cell level my reading and the final pipeline agree on 38 of 40, and the 2 that differ are my misses, which
+  the Opus recheck caught (`data/immunology/cell_def_functions_reference.tsv`). The full run showed Haiku is too
+  lenient as the only checker: it passed 3 of 7 new quotes that were about a broader population or a nearby process.
+  So, as in G3.6: Haiku extracts and checks, Opus rechecks every quote Haiku passes.
+- **The `claude -p` login on this machine has expired** ("this login reached its time limit"), so the script could not
+  call models itself. It now writes its uncached calls to a file (`run --pending`), workflow subagents (Haiku, and Opus
+  for rechecks) answered them, and `fill` cached the answers; a rerun reads them, so the pinned TSV is reproducible from
+  the cache. No dollar cost is recorded: about 1.1 M Haiku and 0.13 M Opus subagent tokens, mostly agent overhead.
 ## 2026-12-12 (G2.13: UniProt Function notes as steps)
 
 - **Inborn-errors share: 409 of 559 (73.2 percent)**, up from 381. Rows with a step: 483 to 517. Rule 4 paid off:
@@ -101,6 +122,7 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
   bonded to the antibody; each daughter cell has a chromosome made in replication). Osmosis was GO:0006833 "water
   transport", which includes transpiration; it is now a local term, a kind of water transport. 149 claims; G1 stays
   61 of 301, all four rows keep their verdicts.
+||||||| parent of 28b698c (G2.17b: definition-text functions in Lean (cells share 77 to 83 of 576))
 
 ## 2026-12-12 (C11: Attack2 out of the default build)
 
