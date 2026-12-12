@@ -3,11 +3,11 @@ id	gene	hgnc_symbol	match	diseases	steps	step_papers	symptoms	symptom_papers	sta
 14q32 deletion or mutation / Ig heavy chain mutations and deletions / T3.4			none		0	0	0	0	no
 ACD / DKCA6 / T9	ACD	ACD	omim	OMIM:616553	0	0	0	0	no
 ACP5 / Spondyloenchondro-dysplasia with immune dysregulation (SPENCD) / T7.1	ACP5	ACP5	gene	OMIM:607944	0	0	8	1	no
-ACTB / b actin deficiency / T5.2	ACTB	ACTB	ambiguous		0	0	0	0	no
+ACTB / b actin deficiency / T5.2	ACTB	ACTB	immune	OMIM:620475	0	0	1	1	no
 ADA / Adenosine deaminase (ADA) deficiency / T1.2	ADA	ADA	gene	OMIM:102700	1	1	8	2	yes
 ADA2 / ADA2 deficiency / T7.1	ADA2	ADA2	ambiguous		0	0	0	0	no
 ADAM17 / ADAM17 deficiency / T7.3	ADAM17	ADAM17	omim	OMIM:614328	1	1	4	1	yes
-ADAR1 / ADAR1 deficiency, AGS6 / T7.1	ADAR1	ADAR	inheritance	OMIM:615010	0	0	3	1	no
+ADAR1 / ADAR1 deficiency, AGS6 / T7.1	ADAR1	ADAR	immune	OMIM:615010	0	0	3	1	no
 AICDA / AID deficiency / T3.3	AICDA	AICDA	gene	OMIM:605258	2	2	11	1	yes
 AIRE / APECED (APS-1), autoimmune polyendocrinopathy with candidiasis and ectodermal dystrophy / T4.4	AIRE	AIRE	gene	OMIM:240300	1	1	23	8	yes
 AK2 / Reticular dysgenesis / T1.2	AK2	AK2	gene	OMIM:267500	0	0	38	5	no
@@ -24,7 +24,7 @@ ATAD3A / ATAD3A deficiency / T7.1	ATAD3A	ATAD3A	ambiguous		1	1	0	0	no
 ATG4A / ATG4A / T6.4	ATG4A	ATG4A	none		0	0	0	0	no
 ATM / Ataxia-telangiectasia / T2.2	ATM	ATM	gene	OMIM:208900	1	1	4	1	yes
 ATP6AP1 / ATP6AP1 deficiency / T3.2	ATP6AP1	ATP6AP1	gene	OMIM:300972	0	0	10	3	no
-B2M / MHC class I deficiency / T1.3	B2M	B2M	inheritance	OMIM:241600	7	9	8	2	yes
+B2M / MHC class I deficiency / T1.3	B2M	B2M	immune	OMIM:241600	7	9	8	2	yes
 BACH2 / BACH2 deficiency / T4.3	BACH2	BACH2	gene	OMIM:618394	1	1	12	1	yes
 BCL10 / BCL10 deficiency / T1.3	BCL10	BCL10	omim	OMIM:616098	6	6	6	1	yes
 BCL11B / BCL11B deficiency / T2.9	BCL11B	BCL11B	omim	OMIM:617237	0	0	6	1	no
@@ -39,7 +39,7 @@ C1QB / C1q deficiency due to defects in C1QB / T8	C1QB	C1QB	gene	OMIM:620321	1	9
 C1QC / C1q deficiency due to defects in C1QC / T8	C1QC	C1QC	gene	OMIM:620322	3	10	4	2	yes
 C1R / C1r Periodontal Ehlers Danlos / T8	C1R	C1R	gene	OMIM:130080	1	8	1	1	yes
 C1R / C1r deficiency / T8	C1R	C1R	conflict		1	8	0	0	no
-C1S / C1s Periodontal Ehlers Danlos / T8	C1S	C1S	inheritance	OMIM:617174	1	12	1	1	yes
+C1S / C1s Periodontal Ehlers Danlos / T8	C1S	C1S	name	OMIM:617174	1	12	1	1	yes
 C1S / C1s deficiency / T8	C1S	C1S	name	OMIM:613783	1	12	0	0	no
 C2 / C2 deficiency / T8	C2	C2	omim	OMIM:217000	5	8	0	0	no
 C2orf69 / C2orf69 deficiency / T7.1	C2orf69	C2orf69	gene	OMIM:619423	0	0	1	1	no
@@ -59,7 +59,7 @@ CARD11 / CARD11 deficiency (LOF) / T1.3	CARD11	CARD11	omim	OMIM:615206	2	2	8	2	y
 CARD14 / CAMPS (CARD14 mediated psoriasis) / T7.3	CARD14	CARD14	omim	OMIM:602723	0	0	1	1	no
 CARD9 / CARD9 deficiency / T6.5	CARD9	CARD9	gene	OMIM:212050	4	9	12	2	yes
 CARMIL2 / RLTPR (CARMIL2) deficiency / T4.7	CARMIL2	CARMIL2	gene	OMIM:618131	0	0	21	4	no
-CASP10 / ALPS-Caspase10 / T4.6	CASP10	CASP10	inheritance	OMIM:603909	0	0	7	2	no
+CASP10 / ALPS-Caspase10 / T4.6	CASP10	CASP10	immune	OMIM:603909	0	0	7	2	no
 CASP8 / ALPS-Caspase 8 / T4.6	CASP8	CASP8	inheritance	OMIM:607271	1	1	15	1	yes
 CBLB / CBLB deficiency / T4.4	CBLB	CBLB	omim	OMIM:620430	2	1	14	1	yes
 CCBE1 / Hennekam-lymphangiectasia-lymphedema syndrome due to CCBE1 deficiency / T2.9	CCBE1	CCBE1	gene	OMIM:235510	0	0	3	1	no
@@ -77,7 +77,7 @@ CD3G / CD3g deficiency / T1.3	CD3G	CD3G	gene	OMIM:615607	1	1	8	2	yes
 CD40 (TNFRSF5) / CD40 deficiency / T1.3	CD40	CD40	gene	OMIM:606843	0	0	0	0	no
 CD40LG (TNFSF5) / CD40 ligand deficiency (CD154) / T1.3	CD40LG	CD40LG	gene	OMIM:308230	2	2	19	3	yes
 CD46 / Membrane Cofactor Protein (CD46) deficiency / T8	CD46	CD46	none		4	2	0	0	no
-CD55 / CD55 deficiency (CHAPEL disease) / T8	CD55	CD55	ambiguous		5	4	0	0	no
+CD55 / CD55 deficiency (CHAPEL disease) / T8	CD55	CD55	immune	OMIM:226300	5	4	3	1	yes
 CD59 / Membrane Attack Complex Inhibitor (CD59) deficiency / T8	CD59	CD59	gene	OMIM:612300	3	4	0	0	no
 CD70 / CD70 deficiency / T4.7	CD70	CD70	gene	OMIM:618261	5	3	7	2	yes
 CD79A / Iga deficiency / T3.1	CD79A	CD79A	gene	OMIM:613501	0	0	9	2	no
@@ -108,7 +108,7 @@ CORO1A / Coronin-1A deficiency / T1.1	CORO1A	CORO1A	gene	OMIM:615401	1	1	9	1	yes
 CRACR2A / CRACR2A deficiency / T2.8	CRACR2A	CRACR2A	none		1	1	0	0	no
 CSF2RA / Congenital pulmonary alveolar proteinosis due to CSF2RA mutations / T5.4	CSF2RA	CSF2RA	omim	OMIM:300770	0	0	0	0	no
 CSF2RB / Congenital pulmonary alveolar proteinosis due to CSF2RB mutations / T5.4	CSF2RB	CSF2RB	omim	OMIM:614370	0	0	1	1	no
-CSF3R / G-CSF receptor deficiency / T5.1	CSF3R	CSF3R	inheritance	OMIM:617014	0	0	2	1	no
+CSF3R / G-CSF receptor deficiency / T5.1	CSF3R	CSF3R	immune	OMIM:617014	0	0	2	1	no
 CTC1 / Coats plus syndrome due to CTC1 deficiency / T9	CTC1	CTC1	gene	OMIM:612199	0	0	0	0	no
 CTLA4 / CTLA4 deficiency (ALPSV) / T4.3	CTLA4	CTLA4	gene	OMIM:616100	5	4	17	3	yes
 CTNNBL1 / CTNNBL1 deficiency / T3.3	CTNNBL1	CTNNBL1	gene	OMIM:619846	1	1	9	1	yes
@@ -125,12 +125,12 @@ DBR1 / DBR1 deficiency / T6.4	DBR1	DBR1	gene	OMIM:620510	0	0	0	0	no
 DCLRE1B / DKC DCLRE1B / T9.1	DCLRE1B	DCLRE1B	gene	OMIM:620133	0	0	5	1	no
 DCLRE1C / DCLRE1C (Artemis) deficiency / T1.2	DCLRE1C	DCLRE1C	ambiguous		0	0	0	0	no
 DEF6 / DEF6 deficiency / T4.3	DEF6	DEF6	gene	OMIM:619573	0	0	15	2	no
-DIAPH1 / DIAPH1 deficiency / T2.9	DIAPH1	DIAPH1	inheritance	OMIM:616632	0	0	0	0	no
+DIAPH1 / DIAPH1 deficiency / T2.9	DIAPH1	DIAPH1	ambiguous		0	0	0	0	no
 DKC1 / DKCX1 / T9	DKC1	DKC1	omim	OMIM:305000	0	0	0	0	no
 DNAJC21 / Schwachman Diamond syndrome due to DNAJC21 deficiency / T5.1	DNAJC21	DNAJC21	gene	OMIM:617052	0	0	4	2	no
 DNASE1L3 / DNASE1L3 deficiency / T7.1	DNASE1L3	DNASE1L3	gene	OMIM:614420	0	0	7	1	no
 DNASE2 / DNASE2 deficiency / T7.1	DNASE2	DNASE2	gene	OMIM:619858	0	0	7	2	no
-DNMT3B / Immunodeficiency with centromeric instability and facial anomalies, ICF1 / T2.2	DNMT3B	DNMT3B	inheritance	OMIM:242860	0	0	0	0	no
+DNMT3B / Immunodeficiency with centromeric instability and facial anomalies, ICF1 / T2.2	DNMT3B	DNMT3B	name	OMIM:242860	0	0	0	0	no
 DOCK11 / DOCK11 deficiency / T4.5	DOCK11	DOCK11	omim	OMIM:301109	0	0	31	2	no
 DOCK2 / DOCK2 deficiency / T1.3	DOCK2	DOCK2	gene	OMIM:616433	0	0	9	1	no
 DOCK8 / DOCK8 deficiency / T1.3	DOCK8	DOCK8	omim	OMIM:243700	3	2	28	2	yes
@@ -166,7 +166,7 @@ FERMT3 / Leukocyte adhesion deficiency type 3 (LAD3) / T5.2	FERMT3	FERMT3	gene	O
 FLT3LG / FLT3L deficiency / T2.9	FLT3LG	FLT3LG	gene	OMIM:620926	1	1	20	1	yes
 FNIP1 / FNIP1 deficiency / T3.1	FNIP1	FNIP1	gene	OMIM:619705	1	1	8	2	yes
 FOXI3 / FOXI3 Haploinsufficiency / T1.3	FOXI3	FOXI3	gene	OMIM:620444	0	0	0	0	no
-FOXN1 / FOXN1 Haplosufficiency / T2.3	FOXN1	FOXN1	inheritance	OMIM:618806	0	0	5	1	no
+FOXN1 / FOXN1 Haplosufficiency / T2.3	FOXN1	FOXN1	immune	OMIM:618806	0	0	5	1	no
 FOXN1 / Winged helix FOXN1 deficiency (Nude SCID) / T2.3	FOXN1	FOXN1	ambiguous		0	0	0	0	no
 FOXP3 / IPEX, immune dysregulation, polyendocrinopathy, enteropathy X-linked / T4.3	FOXP3	FOXP3	gene	OMIM:304790	7	6	14	3	yes
 FPR1 / Localized juvenile periodontitis / T5.2	FPR1	FPR1	none		0	0	0	0	no
@@ -189,7 +189,7 @@ HYOU1 / HYOU1 deficiency / T5.1	HYOU1	HYOU1	gene	OMIM:233600	0	0	11	1	no
 ICOS / ICOS deficiency / T1.3	ICOS	ICOS	gene	OMIM:607594	1	1	8	2	yes
 ICOSLG / ICOLG deficiency / T1.3	ICOSLG	ICOSLG	gene	OMIM:620825	1	1	11	1	yes
 IFIH1 / Aicardi-Goutieres syndrome 7 (AGS7) / T7.1	IFIH1	IFIH1	name	OMIM:615846	2	5	7	1	yes
-IFIH1 / MDA5 deficiency (LOF) / T6.3	IFIH1	IFIH1	inheritance	OMIM:619773	2	5	5	2	yes
+IFIH1 / MDA5 deficiency (LOF) / T6.3	IFIH1	IFIH1	immune	OMIM:619773	2	5	5	2	yes
 IFNAR1 / IFNAR1 deficiency / T6.3	IFNAR1	IFNAR1	gene	OMIM:619935	1	2	2	1	yes
 IFNAR2 / IFNAR2 deficiency / T6.3	IFNAR2	IFNAR2	gene	OMIM:616669	1	3	1	1	yes
 IFNG / IFNG deficiency / T6.1	IFNG	IFNG	gene	OMIM:618963	9	9	7	1	yes
@@ -242,15 +242,15 @@ IRF3 / IRF3 deficiency / T6.4	IRF3	IRF3	omim	OMIM:616532	4	3	1	1	yes
 IRF4 / IRF4 haplosufficiency / T6.9	IRF4	IRF4	gene	OMIM:621097	0	0	46	3	no
 IRF4 / IRF4 multimorphic R95T / T1.3	IRF4	IRF4	gene	OMIM:621097	0	0	46	3	no
 IRF7 / IRF7 deficiency / T6.3	IRF7	IRF7	gene	OMIM:616345	2	2	2	1	yes
-IRF8 / IRF8 deficiency (AD) / T6.1	IRF8	IRF8	inheritance	OMIM:614893	1	1	6	1	yes
-IRF8 / IRF8 deficiency (AR) / T6.1	IRF8	IRF8	inheritance	OMIM:226990	1	1	9	2	yes
+IRF8 / IRF8 deficiency (AD) / T6.1	IRF8	IRF8	immune	OMIM:614893	1	1	6	1	yes
+IRF8 / IRF8 deficiency (AR) / T6.1	IRF8	IRF8	immune	OMIM:226990	1	1	9	2	yes
 IRF9 / IRF9 deficiency / T6.3	IRF9	IRF9	gene	OMIM:618648	0	0	4	1	no
 ISG15 / ISG15 deficiency / T6.1	ISG15	ISG15	gene	OMIM:616126	3	2	8	2	yes
 ITCH / ITCH deficiency / T4.4	ITCH	ITCH	gene	OMIM:613385	1	1	7	3	yes
 ITGB2 / Leukocyte adhesion deficiency type 1 (LAD1) / T5.2	ITGB2	ITGB2	gene	OMIM:116920	3	3	6	4	yes
 ITK / ITK deficiency / T1.3	ITK	ITK	gene	OMIM:613011	0	0	13	3	no
 ITPKB / ITPKB deficiency / T1.1	ITPKB	ITPKB	none		0	0	0	0	no
-ITPR3 / ITPR3 / T2.8	ITPR3	ITPR3	inheritance	OMIM:621254	0	0	62	3	no
+ITPR3 / ITPR3 / T2.8	ITPR3	ITPR3	immune	OMIM:621254	0	0	62	3	no
 JAGN1 / JAGN1 deficiency / T5.1	JAGN1	JAGN1	gene	OMIM:616022	0	0	4	1	no
 JAK1 / JAK1 (LOF) / T6.1	JAK1	JAK1	conflict		2	2	0	0	no
 JAK1 / JAK1 GOF / T4.4	JAK1	JAK1	gene	OMIM:618999	2	2	8	2	yes
@@ -288,16 +288,16 @@ MECOM / EVI1, MECOM deficiency / T9	MECOM	MECOM	gene	OMIM:616738	0	0	2	2	no
 MEFV / Familial Mediterranean fever / T7.2	MEFV	MEFV	omim	OMIM:249100	2	1	7	3	yes
 MOGS (GCS1) / Mannosyl-oligosaccharide glucosidase deficiency (MOGS) / T3.2	MOGS	MOGS	gene	OMIM:606056	0	0	1	1	no
 MRTFA / Neutropenia with combined immune deficiency due to MKL1 deficiency / T5.2	MRTFA	MRTFA	gene	OMIM:618847	0	0	5	1	no
-MSH6 / MSH6 / T3.3	MSH6	MSH6	inheritance	OMIM:619097	0	0	0	0	no
+MSH6 / MSH6 / T3.3	MSH6	MSH6	ambiguous		0	0	0	0	no
 MSN / Moesin deficiency / T1.3	MSN	MSN	omim	OMIM:300988	5	3	0	0	no
 MTHFD1 / Methylene-tetrahydrofolate dehydrogenase 1 (MTHFD1) deficiency / T2.6	MTHFD1	MTHFD1	gene	OMIM:617780	0	0	4	1	no
 MVK / Mevalonate kinase deficiency (Hyper IgD syndrome) / T7.2	MVK	MVK	omim	OMIM:260920	0	0	13	4	no
-MYD88 / MyD88 deficiency / T6.7	MYD88	MYD88	inheritance	OMIM:612260	7	5	8	3	yes
+MYD88 / MyD88 deficiency / T6.7	MYD88	MYD88	gene	OMIM:612260	7	5	8	3	yes
 MYSM1 / MYSM1 deficiency / T2.4	MYSM1	MYSM1	gene	OMIM:618116	1	1	0	0	no
 NBAS / Acute liver failure due to NBAS deficiency / T6.8	NBAS	NBAS	name	OMIM:616483	0	0	0	0	no
 NBEAL2 / NBEAL2 deficiency / T4.3	NBEAL2	NBEAL2	omim	OMIM:139090	0	0	0	0	no
-NBN / Nijmegen breakage syndrome / T2.2	NBN	NBN	inheritance	OMIM:251260	0	0	15	4	no
-NCF1 / Autosomal recessive CGD p47phox / T5.3	NCF1	NCF1	inheritance	OMIM:233700	0	0	2	2	no
+NBN / Nijmegen breakage syndrome / T2.2	NBN	NBN	name	OMIM:251260	0	0	15	4	no
+NCF1 / Autosomal recessive CGD p47phox / T5.3	NCF1	NCF1	immune	OMIM:233700	0	0	2	2	no
 NCF2 / Autosomal recessive CGD p67phox / T5.3	NCF2	NCF2	gene	OMIM:233710	0	0	17	2	no
 NCF4 / Autosomal recessive CGD p40phox / T5.3	NCF4	NCF4	gene	OMIM:613960	0	0	3	1	no
 NCKAPIL / HEM1 (NCKAPIL) deficiency / T7.3	NCKAPIL		none		0	0	0	0	no
@@ -309,7 +309,7 @@ NFE2L2 / NFE2L2 GOF / T2.9	NFE2L2	NFE2L2	omim	OMIM:617744	0	0	5	1	no
 NFKB1 / NFKB1 deficiency / T3.2	NFKB1	NFKB1	gene	OMIM:616576	1	1	8	1	yes
 NFKB2 / NFKB2 deficiency / T3.2	NFKB2	NFKB2	omim	OMIM:615577	0	0	15	1	no
 NFKBIA / EDA-ID due to IKBA GOF / T2.7	NFKBIA	NFKBIA	gene	OMIM:612132	1	1	2	1	yes
-NHEJ1 / Cernunnos/XLF deficiency / T1.2	NHEJ1	NHEJ1	ambiguous		3	2	0	0	no
+NHEJ1 / Cernunnos/XLF deficiency / T1.2	NHEJ1	NHEJ1	immune	OMIM:611291	3	2	36	4	yes
 NLRC4 / NLRC4 (GOF)-MAS (macrophage activating syndrome) or familial cold autoinflammatory syndrome 4 / T7.2	NLRC4	NLRC4	omim	OMIM:616115	0	0	0	0	no
 NLRP1 / NLRP1 GOF / T7.2	NLRP1	NLRP1	omim	OMIM:615225	2	9	0	0	no
 NLRP1 / NLRP1 deficiency / T7.2	NLRP1	NLRP1	omim	OMIM:606579	2	9	0	0	no
@@ -326,11 +326,11 @@ NUDCD3 / NUDCD3 deficiency / T1.2	NUDCD3	NUDCD3	none		0	0	0	0	no
 OAS1 / OAS1 GOF / T7.1	OAS1	OAS1	gene	OMIM:618042	5	4	4	1	yes
 OAS1 / OAS1 deficiency / T6.3	OAS1	OAS1	conflict		5	4	0	0	no
 OAS2 / OAS2 deficiency / T6.3	OAS2	OAS2	conflict		0	0	0	0	no
-ORAI1 / ORAI-1 deficiency / T2.8	ORAI1	ORAI1	inheritance	OMIM:612782	0	0	9	1	no
+ORAI1 / ORAI-1 deficiency / T2.8	ORAI1	ORAI1	immune	OMIM:612782	0	0	9	1	no
 OSTM1 / OSTM1 deficiency associated osteopetrosis / T6.8	OSTM1	OSTM1	gene	OMIM:259720	0	0	3	3	no
-OTULIN / Otulin deficiency / T7.3	OTULIN	OTULIN	inheritance	OMIM:621030	2	2	18	2	yes
-OTULIN / Otulin haplosufficiency / T7.3	OTULIN	OTULIN	inheritance	OMIM:621030	2	2	18	2	yes
-OTULIN / Otulipenia/ORAS / T7.3	OTULIN	OTULIN	inheritance	OMIM:617099	2	2	8	2	yes
+OTULIN / Otulin deficiency / T7.3	OTULIN	OTULIN	immune	OMIM:621030	2	2	18	2	yes
+OTULIN / Otulin haplosufficiency / T7.3	OTULIN	OTULIN	immune	OMIM:621030	2	2	18	2	yes
+OTULIN / Otulipenia/ORAS / T7.3	OTULIN	OTULIN	immune	OMIM:617099	2	2	8	2	yes
 PALB2 / Fanconi Anemia Type N / T9	PALB2	PALB2	omim	OMIM:610832	0	0	1	1	no
 PARN / DKCB6 / T9	PARN	PARN	omim	OMIM:616353	0	0	0	0	no
 PAX1 / PAX1 deficiency / T1.1	PAX1	PAX1	gene	OMIM:615560	0	0	1	1	no
@@ -339,18 +339,18 @@ PDCD1 / PD1 deficiency / T4.4	PDCD1	PDCD1	gene	OMIM:621004	3	5	14	1	yes
 PEPD / Prolidase deficiency / T4.4	PEPD	PEPD	gene	OMIM:170100	0	0	8	3	no
 PGM3 / PGM3 deficiency / T2.5	PGM3	PGM3	gene	OMIM:615816	0	0	20	2	no
 PIK3CD / PIK3CD deficiency / T3.1	PIK3CD	PIK3CD	ambiguous		1	1	0	0	no
-PIK3CD GOF / PIK3CD mutation (GOF) APDS1 / T3.2	PIK3CD	PIK3CD	inheritance	OMIM:615513	1	1	12	2	yes
+PIK3CD GOF / PIK3CD mutation (GOF) APDS1 / T3.2	PIK3CD	PIK3CD	immune	OMIM:615513	1	1	12	2	yes
 PIK3CG / PIK3CG deficiency / T3.2	PIK3CG	PIK3CG	gene	OMIM:619802	0	0	26	2	no
-PIK3R1 / PIK3R1 deficiency / T3.1	PIK3R1	PIK3R1	inheritance	OMIM:615214	3	3	6	1	yes
+PIK3R1 / PIK3R1 deficiency / T3.1	PIK3R1	PIK3R1	immune	OMIM:615214	3	3	6	1	yes
 PIK3R1 / PIK3R1 deficiency (LOF) APDS2 / T3.2	PIK3R1	PIK3R1	omim	OMIM:616005	3	3	13	1	yes
 PLCG1 / PLCG1 GOF disease / T4.4	PLCG1	PLCG1	omim	OMIM:620514	0	0	7	1	no
 PLCG2 / PLAID (PLCg2 associated antibody deficiency and immune dysregulation) or familial cold autoinflammatory syndrome 3 or APLAID (c2120A>C) / T7.3	PLCG2	PLCG2	omim	OMIM:614468	3	4	8	2	yes
-PLEKHM1 / PLEKHM1 deficiency associated osteopetrosis / T6.8	PLEKHM1	PLEKHM1	inheritance	OMIM:611497	0	0	0	0	no
-PMS2 / PMS2 Deficiency / T2.2	PMS2	PMS2	inheritance	OMIM:619101	0	0	0	0	no
+PLEKHM1 / PLEKHM1 deficiency associated osteopetrosis / T6.8	PLEKHM1	PLEKHM1	name	OMIM:611497	0	0	0	0	no
+PMS2 / PMS2 Deficiency / T2.2	PMS2	PMS2	ambiguous		0	0	0	0	no
 PMVK / PVMK deficiency / T7.2	PMVK	PMVK	conflict		0	0	0	0	no
 PNP / Purine nucleoside phosphorylase (PNP) deficiency / T2.9	PNP	PNP	gene	OMIM:613179	3	2	3	1	yes
 POLA1 / X-linked reticulate pigmentary disorder-POLA1 / T2.2	POLA1	POLA1	omim	OMIM:301220	0	0	4	2	no
-POLD1 / Polymerase d 1 deficiency / T1.3	POLD1	POLD1	inheritance	OMIM:620836	0	0	13	2	no
+POLD1 / Polymerase d 1 deficiency / T1.3	POLD1	POLD1	immune	OMIM:620836	0	0	13	2	no
 POLD2 / Polymerase d 2 deficiency / T1.3	POLD2	POLD2	none		0	0	0	0	no
 POLD3 / Polymerase d 3 deficiency / T1.3	POLD3	POLD3	gene	OMIM:620869	0	0	21	2	no
 POLE1 / POLE1 (Polymerase ε subunit 1) deficiency (FILS syndrome) / T2.2	POLE1	POLE	ambiguous		0	0	0	0	no
@@ -358,9 +358,9 @@ POLE2 / POLE2 (Polymerase ε subunit 2) deficiency / T2.2	POLE2	POLE2	none		0	0	
 POLR3A / RNA polymerase III deficiency due to POLR3A defects / T6.3	POLR3A	POLR3A	ambiguous		1	1	0	0	no
 POLR3C / RNA polymerase III deficiency due to POLR3C defects / T6.3	POLR3C	POLR3C	none		1	1	0	0	no
 POLR3F / RNA polymerase III deficiency due to POLR3F defects / T6.3	POLR3F	POLR3F	gene	OMIM:619872	1	1	1	1	yes
-POMP / PRAID / T7.3	POMP	POMP	inheritance	OMIM:618048	0	0	14	2	no
+POMP / PRAID / T7.3	POMP	POMP	immune	OMIM:618048	0	0	14	2	no
 POU2AF1 / POU2AF1 deficiency / T3.2	POU2AF1	POU2AF1	none		0	0	0	0	no
-PRF1 / Perforin deficiency (FHL2) / T4.1	PRF1	PRF1	inheritance	OMIM:603553	1	1	6	5	yes
+PRF1 / Perforin deficiency (FHL2) / T4.1	PRF1	PRF1	immune	OMIM:603553	1	1	6	5	yes
 PRIM1 / PRIM1 / T1.3	PRIM1	PRIM1	omim	OMIM:620005	0	0	8	1	no
 PRKCD / PRKCD deficiency / T4.7	PRKCD	PRKCD	gene	OMIM:615559	1	1	28	4	yes
 PRKDC / DNA PKcs deficiency / T1.2	PRKDC	PRKDC	gene	OMIM:615966	2	2	4	1	yes
@@ -379,7 +379,7 @@ PTEN / PTEN Deficiency (LOF) / T3.2	PTEN	PTEN	ambiguous		0	0	0	0	no
 PTPRC / CD45 deficiency / T1.1	PTPRC	PTPRC	gene	OMIM:619924	4	3	13	2	yes
 RAB27A / Griscelli syndrome, type 2 / T4.2	RAB27A	RAB27A	gene	OMIM:607624	1	1	4	3	yes
 RAC2 / Activated RAC2 defect / T1.2	RAC2	RAC2	ambiguous		2	2	0	0	no
-RAC2 / RAC2 deficiency / T3.2	RAC2	RAC2	inheritance	OMIM:618987	2	2	6	1	yes
+RAC2 / RAC2 deficiency / T3.2	RAC2	RAC2	immune	OMIM:618987	2	2	6	1	yes
 RAC2 / Rac 2 deficiency (LOF) / T5.2	RAC2	RAC2	ambiguous		2	2	0	0	no
 RAD50 / RAD50 deficiency / T2.2	RAD50	RAD50	omim	OMIM:613078	0	0	1	1	no
 RAD51 / Fanconi Anemia Type R / T9	RAD51	RAD51	omim	OMIM:617244	0	0	0	0	no
@@ -402,7 +402,7 @@ RHBDF2 / iRHOM deficiency / T4.5	RHBDF2	RHBDF2	conflict		0	0	0	0	no
 RHOG / RHOG deficiency / T4.1	RHOG	RHOG	none		0	0	0	0	no
 RHOH / Rhoh Deficiency / T1.3	RHOH	RHOH	gene	OMIM:618307	1	1	2	1	yes
 RIPK1 / RIPK1 deficiency / T4.5	RIPK1	RIPK1	omim	OMIM:618108	1	1	9	1	yes
-RIPK1 / RIPK1 deficiency / T7.2	RIPK1	RIPK1	inheritance	OMIM:618852	1	1	5	2	yes
+RIPK1 / RIPK1 deficiency / T7.2	RIPK1	RIPK1	immune	OMIM:618852	1	1	5	2	yes
 RIPK3 / RIPK3 deficiency / T6.4	RIPK3	RIPK3	none		0	0	0	0	no
 RMRP / Cartilage hair hypoplasia (CHH) / T2.4	RMRP	RMRP	name	OMIM:250250	0	0	1	1	no
 RNASEH2A / RNASEH2A deficiency, AGS4 / T7.1	RNASEH2A	RNASEH2A	gene	OMIM:610333	0	0	1	1	no
@@ -419,7 +419,7 @@ RTEL1 / DKCA4 / T9	RTEL1	RTEL1	omim	OMIM:615190	0	0	0	0	no
 RTEL1 / DKCB5 / T9	RTEL1	RTEL1	omim	OMIM:615190	0	0	0	0	no
 SAMD9 / SAMD9 (GOF) / T9	SAMD9	SAMD9	omim	OMIM:617053	0	0	7	1	no
 SAMD9L / Ataxia Pancytopenia Syndrome / T9	SAMD9L	SAMD9L	name	OMIM:159550	0	0	1	1	no
-SAMHD1 / SAMHD1 deficiency, AGS5 / T7.1	SAMHD1	SAMHD1	inheritance	OMIM:612952	2	2	2	1	yes
+SAMHD1 / SAMHD1 deficiency, AGS5 / T7.1	SAMHD1	SAMHD1	immune	OMIM:612952	2	2	2	1	yes
 SASH3 / SASH3 deficiency / T1.3	SASH3	SASH3	gene	OMIM:301082	0	0	23	2	no
 SBDS / Shwachman-Diamond Syndrome due to SBSD deficiency / T5.1	SBDS	SBDS	gene	OMIM:260400	2	2	0	0	no
 SEC61A1 / SEC61A1 deficiency / T3.2	SEC61A1	SEC61A1	ambiguous		0	0	0	0	no
@@ -454,7 +454,7 @@ SRP72 / BMFS1 (SRP72-deficiency) / T9	SRP72	SRP72	gene	OMIM:614675	0	0	0	0	no
 SRPRA / SRPRA deficiency / T5.1	SRPRA	SRPRA	none		0	0	0	0	no
 STAT1 / STAT1 GOF / T6.6	STAT1	STAT1	ambiguous		5	5	0	0	no
 STAT1 / STAT1 deficiency (AD LOF) / T6.1	STAT1	STAT1	ambiguous		5	5	0	0	no
-STAT1 / STAT1 deficiency (AR LOF) / T6.3	STAT1	STAT1	inheritance	OMIM:613796	5	5	0	0	no
+STAT1 / STAT1 deficiency (AR LOF) / T6.3	STAT1	STAT1	immune	OMIM:613796	5	5	0	0	no
 STAT2 / STAT2 GOF / T7.1	STAT2	STAT2	ambiguous		2	4	0	0	no
 STAT2 / STAT2 deficiency / T6.3	STAT2	STAT2	ambiguous		2	4	0	0	no
 STAT3 / AD-HIES Job syndrome / T2.5	STAT3	STAT3	ambiguous		2	2	0	0	no
@@ -462,7 +462,7 @@ STAT3 / STAT3 GOF mutation / T4.3	STAT3	STAT3	ambiguous		2	2	0	0	no
 STAT4 / Pansclerotic morphea / T7.1	STAT4	STAT4	omim	OMIM:620443	1	1	3	1	yes
 STAT5B / STAT5b deficiency / T2.9	STAT5B	STAT5B	omim	OMIM:245590	1	1	0	0	no
 STAT6 / STAT6 disorder / T2.5	STAT6	STAT6	omim	OMIM:620532	0	0	10	1	no
-STIM1 / STIM1 deficiency / T2.8	STIM1	STIM1	inheritance	OMIM:612783	0	0	17	1	no
+STIM1 / STIM1 deficiency / T2.8	STIM1	STIM1	immune	OMIM:612783	0	0	17	1	no
 STING1 / STING--associated vasculopathy, infantile-onset / T7.1	STING1	STING1	gene	OMIM:615934	8	24	17	2	yes
 STING1 / STING-like disease / T7.1	STING1	STING1	conflict		8	24	0	0	no
 STK4 / MST1 deficiency / T1.3	STK4	STK4	omim	OMIM:614868	0	0	17	2	no
@@ -474,8 +474,8 @@ TAP1 / MHC class I deficiency / T1.3	TAP1	TAP1	gene	OMIM:604571	1	1	0	0	no
 TAP2 / MHC class I deficiency / T1.3	TAP2	TAP2	gene	OMIM:620813	3	2	7	3	yes
 TAPBP / MHC class I deficiency / T1.3	TAPBP	TAPBP	gene	OMIM:620814	1	2	3	1	yes
 TAZ / Barth Syndrome, (3-Methylglutaconic aciduria type II) / T5.1	TAZ	TAFAZZIN	gene	OMIM:302060	0	0	3	2	no
-TBK1 / TBK1 deficiency / T6.4	TBK1	TBK1	inheritance	OMIM:616439	6	6	0	0	no
-TBK1 / TBK1 deficiency / T7.3	TBK1	TBK1	inheritance	OMIM:620880	6	6	12	1	yes
+TBK1 / TBK1 deficiency / T6.4	TBK1	TBK1	ambiguous		6	6	0	0	no
+TBK1 / TBK1 deficiency / T7.3	TBK1	TBK1	immune	OMIM:620880	6	6	12	1	yes
 TBX1 / TBX1 deficiency / T2.3	TBX1	TBX1	ambiguous		1	1	0	0	no
 TBX21 / TBX21 deficiency / T6.1	TBX21	TBX21	ambiguous		1	1	0	0	no
 TCF3 / E47 transcription factor deficiency / T3.1	TCF3	TCF3	ambiguous		3	3	0	0	no
@@ -484,7 +484,7 @@ TCN2 / Transcobalamin 2 deficiency / T2.6	TCN2	TCN2	gene	OMIM:275350	0	0	0	0	no
 TERC / DKCA1 / T9	TERC	TERC	omim	OMIM:127550	0	0	1	1	no
 TERT / DKCA2 / T9	TERT	TERT	ambiguous		0	0	0	0	no
 TERT / DKCB4 / T9	TERT	TERT	omim	OMIM:613989	0	0	1	1	no
-TET2 / TET2 deficiency / T4.7	TET2	TET2	inheritance	OMIM:619126	0	0	6	1	no
+TET2 / TET2 deficiency / T4.7	TET2	TET2	immune	OMIM:619126	0	0	6	1	no
 TFRC / TFRC deficiency / T1.3	TFRC	TFRC	omim	OMIM:616740	3	1	6	1	yes
 TGFB1 / TGFB1 deficiency / T4.5	TGFB1	TGFB1	omim	OMIM:618213	5	5	11	1	yes
 TGFBR1 / Loeys Dietz syndrome due to TGFBR1 deficiency / T2.5	TGFBR1	TGFBR1	omim	OMIM:609192	0	0	1	1	no
@@ -501,7 +501,7 @@ TLR8 / TLR8 disease / T6.7	TLR8	TLR8	gene	OMIM:301078	2	4	14	1	yes
 TMC6 / EVER1 deficiency / T6.2	TMC6	TMC6	none		0	0	0	0	no
 TMC8 / EVER2 deficiency / T6.2	TMC8	TMC8	none		0	0	0	0	no
 TNFAIP3 / A20 deficiency / T7.3	TNFAIP3	TNFAIP3	omim	OMIM:616744	2	2	6	1	yes
-TNFRSF11A / TNFRSF11A deficiency associated osteopetrosis / T6.8	TNFRSF11A	TNFRSF11A	inheritance	OMIM:612301	1	1	5	1	yes
+TNFRSF11A / TNFRSF11A deficiency associated osteopetrosis / T6.8	TNFRSF11A	TNFRSF11A	name	OMIM:612301	1	1	5	1	yes
 TNFRSF13B / TACI deficiency / T3.2	TNFRSF13B	TNFRSF13B	inheritance	OMIM:240500	0	0	9	1	no
 TNFRSF13C / BAFF receptor deficiency / T3.2	TNFRSF13C	TNFRSF13C	gene	OMIM:613494	0	0	7	1	no
 TNFRSF1A / TNF receptor-associated periodic syndrome (TRAPS) / T7.3	TNFRSF1A	TNFRSF1A	omim	OMIM:142680	0	0	6	2	no

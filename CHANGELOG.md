@@ -4,17 +4,18 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
 
 ## 2026-12-12 (G2.9: inborn errors of immunity as Lean rows)
 
-- **Inborn-errors share: 174 of 559 (31.1 percent)**, up from 0: rows with a broken step and an immune symptom,
+- **Inborn-errors share: 176 of 559 (31.5 percent)**, up from 0: rows with a broken step and an immune symptom,
   each with a paper. G2 stays 0: reactions (Reactome) are not in Lean yet.
 - Rule 4 answer: the IUIS table gives no paper per row and no symptoms per disease (its HPO columns are per table).
   HPO's own annotations do: disease to phenotype with a PMID (PCS, TAS). Monarch adds nothing for this, as its
   disease-phenotype edges are HPO's. The step reuses the G2.3 GO statements, so no new curation was needed.
 - The hard part is the join, not the data: the IUIS OMIM column mostly holds the gene's MIM number, so each row has
-  to be matched to an OMIM disease. 422 match by rule (OMIM id, one disease, inheritance, name words); 51 are
-  ambiguous between diseases of one gene, and 13 single matches conflict on inheritance (C1R would have become
-  Ehlers-Danlos syndrome without that check).
+  to be matched to an OMIM disease. 421 match by rule (OMIM id, one disease, name words, the one immune disease);
+  52 are ambiguous between diseases of one gene, and 13 single matches conflict on inheritance (C1R would have
+  become Ehlers-Danlos syndrome without that check). Inheritance alone is not enough: it put the TBK1
+  encephalitis row under frontotemporal dementia (found by the Codex review).
 - 297 of 559 rows have no step (280 whose gene has no experimental immune GO annotation, 2 unresolved
-  symbols, 15 with no single gene), against 211 with no symptom: the step layer caps this share. 100 of the 174 rows rest their symptoms on a single paper (task C2).
+  symbols, 15 with no single gene), against 208 with no symptom: the step layer caps this share. 101 of the 176 rows rest their symptoms on a single paper (task C2).
 ## 2026-12-12 (G3.1b: the empty disease checklists filled by import)
 
 `scripts/diseases/build_disease_data.py` now falls back to a second import when the first source has

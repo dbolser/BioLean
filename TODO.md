@@ -56,7 +56,7 @@ Days 1 to 3:
   step, 280 because the gene has no experimental immune GO annotation. Rule 4 options, in order: the gene's
   other experimental GO process annotations (not only immune), Reactome (after G2.8), GO-CAM (G2.5). Also
   link IUIS's own cell columns (T, B, NK, neutrophil counts) to the CL cells as cited to the IUIS paper.
-- **G2.9c Match the 64 unmatched inborn errors to a disease** (code, small; after G2.9). 51 ambiguous
+- **G2.9c Match the 65 unmatched inborn errors to a disease** (code, small; after G2.9). 52 ambiguous
   between OMIM diseases of one gene and 13 conflicting on inheritance (`data/immunology/iei_stated.tsv`,
   `match`). Rule 4: try Orphanet's IUIS-coded classification or MONDO's OMIM and Orphanet xrefs before a
   model; a cheap model picking from the candidate list is the fallback (sample 20 first, rule 5).
@@ -223,11 +223,11 @@ Any time:
 ## Done (last 7 days)
 
 - 2026-12-12 pull request 27 (G2.9, Opus 5.5): inborn errors of immunity as Lean rows
-  (`BioLean/Lib/Immune/IEI*.lean`, `scripts/immunology/import_iei.py`). **Share 174 of 559 (31.1 percent)**: a
+  (`BioLean/Lib/Immune/IEI*.lean`, `scripts/immunology/import_iei.py`). **Share 176 of 559 (31.5 percent)**: a
   broken step (G2.3's GO statements, reused) and an immune symptom (HPO phenotype.hpoa, PMID), each with a paper.
   Rule 4: the IUIS table has no papers or per-disease symptoms; HPO annotations do (Monarch's are the same). The
-  join is the hard part: 422 rows match an OMIM disease by rule, 64 do not (G2.9c). Steps cap it: 297 rows have
-  none (G2.9b). 100 of the 174 rest their symptoms on one paper (C2).
+  join is the hard part: 421 rows match an OMIM disease by rule, 65 do not (G2.9c). Steps cap it: 297 rows have
+  none (G2.9b). 101 of the 176 rest their symptoms on one paper (C2).
 
 - 2026-12-12 pull request 24 (C9, Opus 5.5): main builds after PRs 19 to 21. **Main was broken**: PR 21's
   review-fix commit left two doc comments in a row in `BioLean/Lib/Immune/Cells.lean` (generator and file

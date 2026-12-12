@@ -12,9 +12,11 @@ Sources (rule 4: imported, not hand-written):
               omim         an IUIS OMIM id is itself an OMIM disease (of this gene, or of no gene)
               gene         the gene has exactly one such disease, and its inheritance does not contradict IUIS's
               conflict     the gene has exactly one, and its inheritance contradicts IUIS's: no disease
-              inheritance  several, and exactly one shares an inheritance with the IUIS row (HPO's own
+            With several, those whose inheritance does not contradict IUIS's are candidates, tried in turn:
+              name         one candidate shares the most words with the IUIS disease name
+              immune       one candidate has an immune phenotype in HPO (any evidence)
+              inheritance  of those with one, exactly one shares an inheritance with the IUIS row (HPO's own
                            inheritance annotations)
-              name         several, and one shares the most words with the IUIS disease name
               ambiguous    several, and neither picks one: no disease, so no symptoms
               none         no OMIM disease for the gene (or no single gene)
   symptom   HPO annotations (phenotype.hpoa) of that disease: phenotype terms under Abnormality of the immune system
@@ -60,7 +62,7 @@ IMMUNE_ROOT = 'HP:0002715'  # Abnormality of the immune system
 HPO_ECO = {'PCS': 'ECO:0006017', 'TAS': 'ECO:0000304'}  # HPO's evidence codes, as HPO maps them to ECO
 HPO_INHERITANCE = {'HP:0000006': 'AD', 'HP:0000007': 'AR', 'HP:0001419': 'XL', 'HP:0001423': 'XL',
                    'HP:0001417': 'XL'}
-MATCHES = ('omim', 'gene', 'inheritance', 'name', 'ambiguous', 'conflict', 'none')
+MATCHES = ('omim', 'gene', 'name', 'immune', 'inheritance', 'ambiguous', 'conflict', 'none')
 # words that do not tell one disease of a gene from another
 STOP = {'deficiency', 'syndrome', 'type', 'with', 'due', 'and', 'the', 'defect', 'disease', 'immunodeficiency',
         'mutation', 'autosomal', 'dominant', 'recessive', 'without', 'susceptibility'}
@@ -84,7 +86,7 @@ def immune_terms(hp_path):
 
 def read_hpo(hpoa_path, immune):
     """Disease names, inheritances, and immune symptoms {disease: {term: {(pmid, code)}}} from phenotype.hpoa."""
-    names, inherit, symptoms = {}, collections.defaultdict(set), collections.defaultdict(dict)
+    names, inherit, symptoms, immune_any = {}, collections.defaultdict(set), collections.defaultdict(dict), set()
     skipped = collections.defaultdict(collections.Counter)  # per disease: immune annotations left out, by reason
     for r in tsv(hpoa_path):
         d = r['database_id']
@@ -92,6 +94,7 @@ def read_hpo(hpoa_path, immune):
         names[d] = r['disease_name']
         if r['aspect'] == 'I' and r['hpo_id'] in HPO_INHERITANCE: inherit[d].add(HPO_INHERITANCE[r['hpo_id']])
         if r['aspect'] != 'P' or r['hpo_id'] not in immune: continue
+        if r['qualifier'] != 'NOT': immune_any.add(d)  # an immune disease, by any evidence
         # a reference may list several sources, "OMIM:1;PMID:2;PMID:3": keep the papers
         pmids = [int(ref[5:]) for ref in r['reference'].split(';') if ref.startswith('PMID:')]
         if r['qualifier'] == 'NOT': skipped[d]['NOT'] += 1
@@ -99,7 +102,7 @@ def read_hpo(hpoa_path, immune):
         elif not pmids: skipped[d][f'reference {r["reference"].split(":")[0]}'] += 1
         else:
             for pmid in pmids: symptoms[d].setdefault(r['hpo_id'], set()).add((pmid, r['evidence']))
-    return names, inherit, symptoms, skipped
+    return names, inherit, symptoms, skipped, immune_any
 
 
 def hgnc_symbols(path):
@@ -121,7 +124,7 @@ def hgnc_symbols(path):
 def words(name): return set(re.findall(r'[a-z0-9]+', name.lower())) - STOP
 
 
-def match(row, symbol, gene_diseases, disease_genes, names, inherit):
+def match(row, symbol, gene_diseases, disease_genes, names, inherit, immune_any):
     """(match kind, OMIM diseases) for one IUIS row; the kinds are in the module docstring."""
     cands = sorted(gene_diseases.get(symbol, ()))
     om = {f'OMIM:{o}' for o in row['omim'].split('|') if o}
@@ -132,12 +135,15 @@ def match(row, symbol, gene_diseases, disease_genes, names, inherit):
     modes = set(re.findall(r'XL|AD|AR', row['inheritance']))
     fits = [d for d in cands if not inherit[d] or not modes or inherit[d] & modes]  # inheritance does not contradict
     if len(cands) == 1: return ('gene', fits) if fits else ('conflict', [])
-    strict = [d for d in cands if inherit[d] & modes]
-    if len(strict) == 1: return 'inheritance', strict
-    score = {d: len(words(names[d]) & words(row['disease'])) for d in (strict or fits)}
+    # several: the one sharing most words with the IUIS name, else the one HPO gives an immune phenotype
+    score = {d: len(words(names[d]) & words(row['disease'])) for d in fits}
     best = max(score.values(), default=0)
     hit = [d for d, n in score.items() if n == best]
-    return ('name', hit) if best and len(hit) == 1 else ('ambiguous', [])
+    if best and len(hit) == 1: return 'name', hit
+    pool = [d for d in fits if d in immune_any]  # an inborn error of immunity has an immune phenotype
+    if len(pool) == 1: return 'immune', pool
+    strict = [d for d in pool if inherit[d] & modes]
+    return ('inheritance', strict) if len(strict) == 1 else ('ambiguous', [])
 
 
 HEADER = '''/-! # Inborn errors of immunity: {what}
@@ -264,10 +270,11 @@ def main():
         if bl.sha256(paths[key]) != sha: sys.exit(f'{paths[key]}: sha256 differs from the pin in this script')
 
     immune, hp_labels = immune_terms(paths['hp'])
-    names, inherit, symptoms, skipped = read_hpo(paths['hpoa'], immune)
+    names, inherit, symptoms, skipped, immune_any = read_hpo(paths['hpoa'], immune)
     gene_diseases, disease_genes = collections.defaultdict(set), collections.defaultdict(set)
     for r in tsv(paths['g2d']):
-        if r['association_type'] == 'MENDELIAN' and r['disease_id'] in names:  # an OMIM disease HPO annotates
+        # a germline OMIM disease HPO annotates (the cause stated is a germline mutation)
+        if r['association_type'] == 'MENDELIAN' and 'somatic' not in names.get(r['disease_id'], 'somatic').lower():
             gene_diseases[r['gene_symbol']].add(r['disease_id'])
             disease_genes[r['disease_id']].add(r['gene_symbol'])
     resolve = hgnc_symbols(paths['hgnc'])
@@ -283,7 +290,7 @@ def main():
         symbol, g, ups = (resolve(r['gene']) if r['gene'] else None) or (r['gene'], None, [])
         counts['symbol renamed'] += bool(r['gene'] and symbol != r['gene'])
         counts['symbol unresolved'] += bool(r['gene'] and not g)
-        how, diseases = match(r, symbol, gene_diseases, disease_genes, names, inherit)
+        how, diseases = match(r, symbol, gene_diseases, disease_genes, names, inherit, immune_any)
         ids = sorted(u for u in ups if u in go_genes)
         if any(lean_name(u) not in go_counts for u in ids): sys.exit(f'{ids}: not in the GO Lean; run import_go.py')
         if g: ents[g] = ('gene', symbol)
