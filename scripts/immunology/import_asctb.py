@@ -8,6 +8,12 @@ script reads the tables of the immune organs, pinned by version and sha256 below
   data/immunology/asctb_markers.tsv   one row per (G2 cell, HGNC gene, table): the marker type (gene: transcript
                                       marker, protein: antibody marker), and the PMIDs of the rows that state it
   data/immunology/asctb_refs.tsv      each reference the tables give: its PMID (or none), year and species
+  data/immunology/asctb_hgnc.tsv      each marker's HGNC record: approved symbol and name, other symbols and names
+
+A marker is kept only when the table's label for it is a name of its HGNC id (approved, previous or alias symbol, or
+approved or previous name), or blank, and the id has an HGNC record: one table writes GATA3 with CD79B's id, which states neither
+gene, and one gives CLEC4E an id HGNC never issued. Its symbol is HGNC's.
+A marker type (gene or protein) stays with the references of the rows that give it.
 
 A reference counts as a paper only with a PubMed record: PMIDs as given, PMCIDs through NCBI's id converter, DOIs through
 PubMed's DOI index, kept when the record's own DOI matches (G2.16 used Europe PMC, which took 20 to 30 s a query on
@@ -21,7 +27,7 @@ written; a row's cell must be a G2 cell (data/immunology/cells.tsv), a marker an
 Usage: uv run python scripts/immunology/import_asctb.py [--check]
   --check   rebuild from the cached tables and pinned refs, offline, and fail if the committed files differ.
 """
-import argparse, collections, csv, io, pathlib, re, sys, time, urllib.parse
+import argparse, collections, csv, io, json, pathlib, re, sys, time, urllib.parse, urllib.request
 import xml.etree.ElementTree as ET
 
 ROOT = pathlib.Path(__file__).parents[2]
@@ -44,6 +50,8 @@ TABLES = {
 DATA = ROOT / 'data' / 'immunology'
 MARKERS = DATA / 'asctb_markers.tsv'
 REFS = DATA / 'asctb_refs.tsv'
+HGNC_TSV = DATA / 'asctb_hgnc.tsv'
+HGNC_REST = 'https://rest.genenames.org/fetch/hgnc_id'
 EUTILS = 'https://eutils.ncbi.nlm.nih.gov/entrez/eutils'
 SPECIES = {'Humans': 'human', 'Mice': 'mouse', 'Rats': 'rat'}
 
@@ -109,7 +117,11 @@ def efetch(pmids):
         q = urllib.parse.urlencode({'db': 'pubmed', 'id': ','.join(map(str, pmids[i:i + 150])), 'retmode': 'xml',
                                     'tool': 'biolean'})
         time.sleep(0.4)
-        for art in ET.fromstring(bl.get(f'{EUTILS}/efetch.fcgi?{q}')).iter('PubmedArticle'):
+        root = ET.fromstring(bl.get(f'{EUTILS}/efetch.fcgi?{q}'))
+        if other := [x.tag for x in root if x.tag != 'PubmedArticle']:
+            sys.exit(f'PubMed returned records this parser does not read ({", ".join(sorted(set(other)))}) for '
+                     f'{pmids[i:i + 150]}; add their fields before pinning')
+        for art in root.iter('PubmedArticle'):
             pm = int(art.findtext('MedlineCitation/PMID'))
             year = (art.findtext('.//JournalIssue/PubDate/Year') or art.findtext('.//ArticleDate/Year')
                     or (art.findtext('.//JournalIssue/PubDate/MedlineDate') or '')[:4])
@@ -132,7 +144,9 @@ def lookup(keys):
         if k.startswith('PMID:'): pm[k] = int(k[5:])
         elif k.startswith('DOI:'): pm[k] = esearch_doi(k[4:])
         elif k.startswith('ISBN:'): pm[k] = None
-    recs = efetch(sorted({p for v in pm.values() for p in (v if isinstance(v, list) else [v]) if p}))
+    want = sorted({p for v in pm.values() for p in (v if isinstance(v, list) else [v]) if p})
+    recs = efetch(want)
+    if lost := [p for p in want if p not in recs]: sys.exit(f'PubMed returned no record for PMIDs {lost}')
     out = {}
     for k, v in pm.items():
         if isinstance(v, list):  # a DOI: keep the record whose own DOI matches
@@ -156,14 +170,51 @@ def resolve(keys, check):
     return {k: have[k] for k in sorted(set(keys))}
 
 
+def hgnc_get(g):
+    """HGNC's records for one id, waiting out its rate limit (HTTP 429)."""
+    req = urllib.request.Request(f'{HGNC_REST}/{g[5:]}', headers={'Accept': 'application/json', 'User-Agent': 'biolean'})
+    for attempt in range(6):
+        time.sleep(0.2)
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r: return json.load(r)['response']['docs']
+        except urllib.error.HTTPError as e:
+            if e.code != 429 or attempt == 5: raise
+            time.sleep(5 * (attempt + 1))
+
+
+def hgnc(ids, check):
+    """{HGNC id: (approved symbol, the names a table may use for it)}, pinned in HGNC_TSV; missing ids are fetched once
+    from HGNC's REST service. The names: approved, previous and alias symbols, approved and previous names, upper case."""
+    have = {}
+    if HGNC_TSV.exists():
+        with open(HGNC_TSV, newline='', encoding='utf-8') as f:
+            have = {r['hgnc']: r for r in csv.DictReader(f, delimiter='\t')}
+    missing = sorted(set(ids) - have.keys(), key=lambda g: int(g[5:]))
+    if missing and check: sys.exit(f'{len(missing)} HGNC ids are not pinned; run without --check')
+    try:
+        for g in missing:
+            docs = hgnc_get(g)
+            if len(docs) > 1: sys.exit(f'{g}: HGNC returned {len(docs)} records')
+            d = docs[0] if docs else {'symbol': '', 'name': '', 'status': 'no record'}  # an id HGNC never issued
+            have[g] = {'hgnc': g, 'symbol': d['symbol'], 'name': d['name'], 'status': d['status'],
+                       'other_names': '|'.join(d.get('prev_symbol', []) + d.get('alias_symbol', []) + d.get('prev_name', []))}
+    finally:  # keep what was fetched, so a rerun resumes
+        if missing:
+            with open(HGNC_TSV, 'w', newline='', encoding='utf-8') as f:
+                f.write('hgnc\tsymbol\tname\tstatus\tother_names\n')
+                for g in sorted(have, key=lambda g: int(g[5:])):
+                    r = have[g]; f.write(f'{g}\t{r["symbol"]}\t{r["name"]}\t{r["status"]}\t{r["other_names"]}\n')
+    return {g: (have[g]['symbol'], {x.upper() for x in [have[g]['symbol'], have[g]['name'], *have[g]['other_names'].split('|')] if x})
+            for g in ids}
+
+
 def build(check=False):
     with open(DATA / 'cells.tsv', newline='', encoding='utf-8') as f:
         cells = {r['id']: r['label'] for r in csv.DictReader(f, delimiter='\t')}
     stats = collections.Counter()
-    found = collections.defaultdict(set)  # (cell, hgnc, organ) -> ref keys
-    mtype = collections.defaultdict(set)  # (cell, hgnc, organ) -> marker types
-    labels = collections.defaultdict(collections.Counter)
+    found = collections.defaultdict(set)  # (cell, hgnc, organ, marker type) -> ref keys of the rows that state it
     all_keys, cell_rows, cell_ref_rows, unparsed = set(), set(), set(), collections.Counter()
+    rows_of = []
     for organ, (v, sha) in TABLES.items():
         path = import_cl.fetch(url(organ), sha, check)
         for cell, markers, keys, bad in rows(path):
@@ -173,31 +224,36 @@ def build(check=False):
             stats['rows of G2 cells'] += 1
             cell_rows.add(cell)
             if keys: cell_ref_rows.add(cell)
-            for t, g, lab in markers:
-                found[(cell, g, organ)].update(keys)
-                mtype[(cell, g, organ)].add(t)
-                labels[g][lab] += 1
+            rows_of.append((organ, cell, markers, keys))
+    names = hgnc({g for *_, ms, _ in rows_of for _, g, _ in ms}, check)
+    mismatched = collections.Counter()
+    for organ, cell, markers, keys in rows_of:
+        for t, g, lab in markers:
+            # a row whose label is not a name of its HGNC id (GATA3 written with CD79B's id) states neither: left out
+            if not names[g][0] or lab and lab.upper() not in names[g][1]:
+                mismatched[(g, names[g][0] or 'no HGNC record', lab)] += 1; continue
+            found[(cell, g, organ, t)].update(keys)
     refs = resolve(all_keys, check)
     out = io.StringIO()
     w = csv.writer(out, delimiter='\t', lineterminator='\n')
     w.writerow(['cell', 'cell_label', 'hgnc', 'symbol', 'type', 'table', 'pmids', 'species', 'other_refs'])
-    for (cell, g, organ), keys in sorted(found.items()):
+    for (cell, g, organ, t), keys in sorted(found.items()):
         pm = sorted({refs[k][0] for k in keys if refs[k][0]})
         sp = sorted({s for k in keys if refs[k][0] for s in refs[k][2].split('|') if s})
         other = sorted(k for k in keys if not refs[k][0])
-        w.writerow([cell, cells[cell], g, labels[g].most_common(1)[0][0], '|'.join(sorted(mtype[(cell, g, organ)])),
-                    f'{organ} {TABLES[organ][0]}', '|'.join(map(str, pm)), '|'.join(sp), '|'.join(other)])
+        w.writerow([cell, cells[cell], g, names[g][0], t, f'{organ} {TABLES[organ][0]}', '|'.join(map(str, pm)),
+                    '|'.join(sp), '|'.join(other)])
     rf = io.StringIO()
     rf.write('ref\tpmid\tyear\tspecies\n')
     for k, (p, y, s) in refs.items(): rf.write(f'{k}\t{p or ""}\t{y}\t{s}\n')
-    return {MARKERS: out.getvalue(), REFS: rf.getvalue()}, stats, cell_rows, cell_ref_rows, refs, unparsed
+    return {MARKERS: out.getvalue(), REFS: rf.getvalue()}, stats, cell_rows, cell_ref_rows, refs, unparsed, mismatched
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('--check', action='store_true')
     check = ap.parse_args().check
-    files, stats, cell_rows, cell_ref_rows, refs, unparsed = build(check)
+    files, stats, cell_rows, cell_ref_rows, refs, unparsed, mismatched = build(check)
     if check:
         stale = [str(p.relative_to(ROOT)) for p, s in files.items() if not p.exists() or p.read_text() != s]
         if stale: sys.exit(f'stale, re-run the script: {stale}')
@@ -209,6 +265,8 @@ def main():
     print(f'{stats["rows of G2 cells"]} rows name a G2 cell ({len(cell_rows)} cells; {len(cell_ref_rows)} with a reference); '
           f'{stats["rows of other cells"]} rows name another cell')
     print('references: ' + ', '.join(f'{k} {with_pm[k]} of {n} with a PubMed record' for k, n in sorted(by.items())))
+    if mismatched: print(f'markers left out, the label is not a name of the HGNC id ({sum(mismatched.values())} in all): '
+                         + ', '.join(f'{g} ({s}) as {lab!r} {n}' for (g, s, lab), n in sorted(mismatched.items())))
     if unparsed: print('unparsed REF ids:', ', '.join(f'{k!r} {n}' for k, n in unparsed.most_common()))
 
 

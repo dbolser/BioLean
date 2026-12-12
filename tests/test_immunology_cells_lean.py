@@ -241,6 +241,10 @@ def test_hubmap_markers():
                 assert sp == (species[p].replace('|', ' and ') or 'not given'), (c, p)
                 got.setdefault((c, g), set()).add(p)
     assert got == want
+    # every marker names a gene HGNC issued, by its approved symbol; one marker type per row
+    hgnc = {r['hgnc']: r['symbol'] for r in tsv('asctb_hgnc.tsv')}
+    assert all(r['symbol'] and r['symbol'] == hgnc[r['hgnc']] and r['type'] in ('gene', 'protein')
+               for r in tsv('asctb_markers.tsv'))
     assert 'eco := some "ECO:0000304"' in mark and '⟨.ro, 2292, false⟩' in mark
 
 

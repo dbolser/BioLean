@@ -9,7 +9,7 @@ organ its marker genes and proteins (HGNC) and the references that support the r
 with a PubMed record gives `cell expresses gene` (RO:0002292), one evidence item per paper and table: ECO:0000304,
 author statement supported by traceable reference used in manual assertion. The note names the table and version, whether the table lists it as a protein (antibody) or RNA marker,
 and the species of the paper by its MeSH headings. The paper is cited for the row as a whole; that it shows this
-marker has not been checked (task G2.7). 932 statements on 74 cells. -/
+marker has not been checked (task G2.7). 916 statements on 74 cells. -/
 
 namespace BioLean.Immune.CL
 open BioLean
@@ -80,10 +80,10 @@ def hubmap_CL_0000235 : List Statement := [
      hub 28002629 2017 "lymph-node v1.4" "protein" "human",
      hub 29150219 2018 "lymph-node v1.4" "protein" "human"],
   hubExpresses CL_0000235 HGNC_1628
-    [hub 11133773 2001 "lymph-node v1.4" "protein and RNA" "human and mouse",
+    [hub 11133773 2001 "lymph-node v1.4" "RNA" "human and mouse",
      hub 15832085 2005 "lymph-node v1.4" "protein and RNA" "human",
      hub 18987360 2009 "lymph-node v1.4" "protein and RNA" "human",
-     hub 28002629 2017 "lymph-node v1.4" "protein and RNA" "human",
+     hub 28002629 2017 "lymph-node v1.4" "RNA" "human",
      hub 29150219 2018 "lymph-node v1.4" "protein and RNA" "human"],
   hubExpresses CL_0000235 HGNC_1631
     [hub 15832085 2005 "lymph-node v1.4" "protein" "human",
@@ -135,10 +135,10 @@ def hubmap_CL_0000236 : List Statement := [
      hub 25827019 2015 "spleen v1.6" "protein and RNA" "human and mouse and rat",
      hub 31892341 2019 "spleen v1.6" "protein and RNA" "human"],
   hubExpresses CL_0000236 HGNC_1633
-    [hub 6364822 1984 "lymph-node v1.4" "protein and RNA" "human",
+    [hub 6364822 1984 "lymph-node v1.4" "RNA" "human",
      hub 25827019 2015 "spleen v1.6" "RNA" "human and mouse and rat",
      hub 31892341 2019 "spleen v1.6" "RNA" "human",
-     hub 33324003 2021 "lymph-node v1.4" "protein and RNA" "human"],
+     hub 33324003 2021 "lymph-node v1.4" "RNA" "human"],
   hubExpresses CL_0000236 HGNC_1698
     [hub 6364822 1984 "lymph-node v1.4" "protein" "human",
      hub 25827019 2015 "spleen v1.6" "RNA" "human and mouse and rat",
@@ -161,7 +161,7 @@ def hubmap_CL_0000236 : List Statement := [
      hub 31892341 2019 "spleen v1.6" "protein" "human"],
   hubExpresses CL_0000236 HGNC_7315
     [hub 6364822 1984 "lymph-node v1.4" "protein and RNA" "human",
-     hub 24890772 2014 "spleen v1.6" "protein and RNA" "human",
+     hub 24890772 2014 "spleen v1.6" "protein" "human",
      hub 25827019 2015 "spleen v1.6" "protein and RNA" "human and mouse and rat",
      hub 31892341 2019 "spleen v1.6" "protein and RNA" "human",
      hub 33324003 2021 "lymph-node v1.4" "protein and RNA" "human"]]
@@ -171,7 +171,7 @@ def hubmap_CL_0000442 : List Statement := [
   hubExpresses CL_0000442 HGNC_10639
     [hub 18261920 2008 "lymph-node v1.4" "protein and RNA" "human and mouse and rat",
      hub 18838918 2009 "lymph-node v1.4" "protein and RNA" "human",
-     hub 20126587 2009 "spleen v1.6" "protein and RNA" "human",
+     hub 20126587 2009 "spleen v1.6" "RNA" "human",
      hub 21394653 2011 "spleen v1.6" "protein and RNA" "human",
      hub 21435450 2011 "lymph-node v1.4" "protein and RNA" "human and mouse and rat",
      hub 25827019 2015 "spleen v1.6" "protein and RNA" "human and mouse and rat",
@@ -346,7 +346,7 @@ def hubmap_CL_0000492 : List Statement := [
      hub 30824527 2019 "spleen v1.6" "protein and RNA" "human",
      hub 31892341 2019 "spleen v1.6" "protein and RNA" "human"],
   hubExpresses CL_0000492 HGNC_1706
-    [hub 25827019 2015 "spleen v1.6" "protein and RNA" "human and mouse and rat",
+    [hub 25827019 2015 "spleen v1.6" "RNA" "human and mouse and rat",
      hub 30824527 2019 "spleen v1.6" "protein and RNA" "human",
      hub 31892341 2019 "spleen v1.6" "protein and RNA" "human"]]
 
@@ -424,8 +424,6 @@ def hubmap_CL_0000623 : List Statement := [
   hubExpresses CL_0000623 HGNC_10646
     [hub 11160272 2001 "thymus v1.5" "RNA" "human",
      hub 32079746 2020 "thymus v1.5" "RNA" "human"],
-  hubExpresses CL_0000623 HGNC_11935
-    [hub 27121652 2016 "lymph-node v1.4" "protein" "human"],
   hubExpresses CL_0000623 HGNC_12449
     [hub 11160272 2001 "thymus v1.5" "RNA" "human",
      hub 32079746 2020 "thymus v1.5" "RNA" "human"],
@@ -829,7 +827,7 @@ def hubmap_CL_0000788 : List Statement := [
      hub 32079746 2020 "thymus v1.5" "RNA" "human"],
   hubExpresses CL_0000788 HGNC_5480
     [hub 6364822 1984 "lymph-node v1.4" "protein and RNA" "human",
-     hub 24337546 2014 "spleen v1.6" "protein and RNA" "human",
+     hub 24337546 2014 "spleen v1.6" "protein" "human",
      hub 25827019 2015 "spleen v1.6" "protein and RNA" "human and mouse and rat",
      hub 28459117 2016 "thymus v1.5" "protein and RNA" "not given",
      hub 31624246 2019 "blood-pelvis v1.4" "protein" "human",
@@ -1075,8 +1073,6 @@ def hubmap_CL_0000816 : List Statement := [
 
 /-- precursor B cell -/
 def hubmap_CL_0000817 : List Statement := [
-  hubExpresses CL_0000817 HGNC_12665
-    [hub 30243574 2018 "bone-marrow v1.6" "RNA" "human"],
   hubExpresses CL_0000817 HGNC_1633
     [hub 30243574 2018 "bone-marrow v1.6" "protein and RNA" "human"],
   hubExpresses CL_0000817 HGNC_1662
@@ -1168,16 +1164,14 @@ def hubmap_CL_0000818 : List Statement := [
      hub 31892341 2019 "spleen v1.6" "protein" "human"],
   hubExpresses CL_0000818 HGNC_3612
     [hub 11809735 2002 "spleen v1.6" "protein and RNA" "mouse",
-     hub 25827019 2015 "spleen v1.6" "protein and RNA" "human and mouse and rat",
-     hub 31892341 2019 "spleen v1.6" "protein and RNA" "human",
+     hub 25827019 2015 "spleen v1.6" "protein" "human and mouse and rat",
+     hub 31892341 2019 "spleen v1.6" "protein" "human",
      hub 32351704 2020 "spleen v1.6" "protein and RNA" "not given"],
   hubExpresses CL_0000818 HGNC_3619
     [hub 12193648 2002 "bone-marrow v1.6" "protein" "human"],
   hubExpresses CL_0000818 HGNC_38476
     [hub 12193648 2002 "blood-pelvis v1.4" "RNA" "human",
      hub 12193648 2002 "bone-marrow v1.6" "RNA" "human"],
-  hubExpresses CL_0000818 HGNC_4947
-    [hub 12193648 2002 "bone-marrow v1.6" "protein" "human"],
   hubExpresses CL_0000818 HGNC_5344
     [hub 11809735 2002 "spleen v1.6" "protein" "mouse",
      hub 25827019 2015 "spleen v1.6" "protein" "human and mouse and rat",
@@ -1206,7 +1200,7 @@ def hubmap_CL_0000818 : List Statement := [
      hub 12193648 2002 "blood-pelvis v1.4" "protein" "human",
      hub 25827019 2015 "spleen v1.6" "protein and RNA" "human and mouse and rat",
      hub 31892341 2019 "spleen v1.6" "protein and RNA" "human",
-     hub 32351704 2020 "spleen v1.6" "protein and RNA" "not given"],
+     hub 32351704 2020 "spleen v1.6" "protein" "not given"],
   hubExpresses CL_0000818 HGNC_7656
     [hub 12193648 2002 "bone-marrow v1.6" "protein" "human"],
   hubExpresses CL_0000818 HGNC_7809
@@ -1236,12 +1230,8 @@ def hubmap_CL_0000840 : List Statement := [
     [hub 15198950 2004 "bone-marrow v1.6" "protein" "human"],
   hubExpresses CL_0000840 HGNC_3619
     [hub 15198950 2004 "blood-pelvis v1.4" "protein" "human"],
-  hubExpresses CL_0000840 HGNC_3797
-    [hub 15198950 2004 "bone-marrow v1.6" "RNA" "human"],
   hubExpresses CL_0000840 HGNC_4702
     [hub 15198950 2004 "bone-marrow v1.6" "protein" "human"],
-  hubExpresses CL_0000840 HGNC_4947
-    [hub 15198950 2004 "blood-pelvis v1.4" "protein" "human"],
   hubExpresses CL_0000840 HGNC_6012
     [hub 15198950 2004 "blood-pelvis v1.4" "protein" "human"],
   hubExpresses CL_0000840 HGNC_6152
@@ -1782,7 +1772,7 @@ def hubmap_CL_0000909 : List Statement := [
   hubExpresses CL_0000909 HGNC_1675
     [hub 18785267 2008 "lymph-node v1.4" "protein" "human"],
   hubExpresses CL_0000909 HGNC_1678
-    [hub 16620287 2006 "spleen v1.6" "protein and RNA" "human",
+    [hub 16620287 2006 "spleen v1.6" "RNA" "human",
      hub 18785267 2008 "lymph-node v1.4" "protein" "human",
      hub 30824527 2019 "spleen v1.6" "protein and RNA" "human",
      hub 31892341 2019 "spleen v1.6" "protein and RNA" "human"],
@@ -1839,7 +1829,7 @@ def hubmap_CL_0000910 : List Statement := [
      hub 18785267 2008 "lymph-node v1.4" "protein and RNA" "human"],
   hubExpresses CL_0000910 HGNC_4709
     [hub 3931482 1985 "lymph-node v1.4" "protein and RNA" "human and mouse",
-     hub 18785267 2008 "lymph-node v1.4" "protein and RNA" "human"],
+     hub 18785267 2008 "lymph-node v1.4" "RNA" "human"],
   hubExpresses CL_0000910 HGNC_4711
     [hub 3931482 1985 "lymph-node v1.4" "RNA" "human and mouse",
      hub 18785267 2008 "lymph-node v1.4" "RNA" "human"],
@@ -2223,7 +2213,7 @@ def hubmap_CL_0000990 : List Statement := [
   hubExpresses CL_0000990 HGNC_1634
     [hub 11293908 2001 "spleen v1.6" "protein" "human"],
   hubExpresses CL_0000990 HGNC_1636
-    [hub 23452116 2013 "bone-marrow v1.6" "protein and RNA" "human",
+    [hub 23452116 2013 "bone-marrow v1.6" "protein" "human",
      hub 28514689 2017 "bone-marrow v1.6" "protein and RNA" "human and mouse"],
   hubExpresses CL_0000990 HGNC_1674
     [hub 23452116 2013 "bone-marrow v1.6" "protein" "human",
@@ -2250,9 +2240,6 @@ def hubmap_CL_0000990 : List Statement := [
     [hub 28514689 2017 "bone-marrow v1.6" "RNA" "human and mouse"],
   hubExpresses CL_0000990 HGNC_4943
     [hub 28514689 2017 "bone-marrow v1.6" "RNA" "human and mouse"],
-  hubExpresses CL_0000990 HGNC_4947
-    [hub 23452116 2013 "bone-marrow v1.6" "protein" "human",
-     hub 28514689 2017 "bone-marrow v1.6" "protein" "human and mouse"],
   hubExpresses CL_0000990 HGNC_5951
     [hub 23452116 2013 "bone-marrow v1.6" "RNA" "human"],
   hubExpresses CL_0000990 HGNC_6012
@@ -2334,13 +2321,9 @@ def hubmap_CL_0001056 : List Statement := [
     [hub 30714682 2019 "bone-marrow v1.6" "protein" "human"],
   hubExpresses CL_0001056 HGNC_16916
     [hub 30714682 2019 "bone-marrow v1.6" "RNA" "human"],
-  hubExpresses CL_0001056 HGNC_20501
-    [hub 30714682 2019 "bone-marrow v1.6" "RNA" "human"],
   hubExpresses CL_0001056 HGNC_3609
     [hub 30714682 2019 "bone-marrow v1.6" "RNA" "human"],
   hubExpresses CL_0001056 HGNC_3619
-    [hub 30714682 2019 "bone-marrow v1.6" "protein" "human"],
-  hubExpresses CL_0001056 HGNC_4947
     [hub 30714682 2019 "bone-marrow v1.6" "protein" "human"],
   hubExpresses CL_0001056 HGNC_6012
     [hub 30714682 2019 "bone-marrow v1.6" "protein" "human"],
@@ -2382,9 +2365,6 @@ def hubmap_CL_0001058 : List Statement := [
      hub 19851130 2009 "lymph-node v1.4" "RNA" "human",
      hub 28079251 2017 "blood-pelvis v1.4" "RNA" "human",
      hub 28079251 2017 "bone-marrow v1.6" "RNA" "human"],
-  hubExpresses CL_0001058 HGNC_4947
-    [hub 28079251 2017 "blood-pelvis v1.4" "protein" "human",
-     hub 28079251 2017 "bone-marrow v1.6" "protein" "human"],
   hubExpresses CL_0001058 HGNC_5713
     [hub 11438475 2001 "lymph-node v1.4" "RNA" "human",
      hub 19851130 2009 "lymph-node v1.4" "RNA" "human",
@@ -2665,8 +2645,6 @@ def hubmap_CL_0002394 : List Statement := [
      hub 28329707 2017 "lymph-node v1.4" "RNA" "human"],
   hubExpresses CL_0002394 HGNC_3619
     [hub 23452116 2013 "blood-pelvis v1.4" "protein" "human"],
-  hubExpresses CL_0002394 HGNC_4947
-    [hub 23452116 2013 "blood-pelvis v1.4" "protein" "human"],
   hubExpresses CL_0002394 HGNC_500
     [hub 11438475 2001 "lymph-node v1.4" "protein" "human",
      hub 28329707 2017 "lymph-node v1.4" "protein" "human"],
@@ -2714,8 +2692,6 @@ def hubmap_CL_0002399 : List Statement := [
      hub 30714682 2019 "blood-pelvis v1.4" "protein and RNA" "human",
      hub 31892341 2019 "spleen v1.6" "protein and RNA" "human",
      hub 32732988 2020 "lymph-node v1.4" "protein and RNA" "human"],
-  hubExpresses CL_0002399 HGNC_1663
-    [hub 30714682 2019 "blood-pelvis v1.4" "RNA" "human"],
   hubExpresses CL_0002399 HGNC_1674
     [hub 28514689 2017 "blood-pelvis v1.4" "protein" "human and mouse",
      hub 30714682 2019 "blood-pelvis v1.4" "protein" "human"],
@@ -2747,9 +2723,6 @@ def hubmap_CL_0002399 : List Statement := [
     [hub 28514689 2017 "blood-pelvis v1.4" "RNA" "human and mouse"],
   hubExpresses CL_0002399 HGNC_4943
     [hub 28514689 2017 "blood-pelvis v1.4" "RNA" "human and mouse"],
-  hubExpresses CL_0002399 HGNC_4947
-    [hub 28514689 2017 "blood-pelvis v1.4" "protein" "human and mouse",
-     hub 30714682 2019 "blood-pelvis v1.4" "protein" "human"],
   hubExpresses CL_0002399 HGNC_6012
     [hub 28514689 2017 "blood-pelvis v1.4" "protein" "human and mouse",
      hub 30714682 2019 "blood-pelvis v1.4" "protein" "human"],
@@ -2967,10 +2940,6 @@ def hubmap_CL_0002460 : List Statement := [
     [hub 11285302 2001 "thymus v1.5" "RNA" "human",
      hub 26682055 2015 "thymus v1.5" "RNA" "not given",
      hub 32079746 2020 "thymus v1.5" "RNA" "human"],
-  hubExpresses CL_0002460 HGNC_4944
-    [hub 11285302 2001 "thymus v1.5" "RNA" "human",
-     hub 26682055 2015 "thymus v1.5" "RNA" "not given",
-     hub 32079746 2020 "thymus v1.5" "RNA" "human"],
   hubExpresses CL_0002460 HGNC_6149
     [hub 11285302 2001 "thymus v1.5" "protein" "human",
      hub 26682055 2015 "thymus v1.5" "protein" "not given",
@@ -3119,9 +3088,6 @@ def hubmap_CL_0009081 : List Statement := [
   hubExpresses CL_0009081 HGNC_1695
     [hub 30949166 2019 "thymus v1.5" "protein and RNA" "human",
      hub 32304633 2020 "thymus v1.5" "protein and RNA" "human"],
-  hubExpresses CL_0009081 HGNC_1699
-    [hub 30949166 2019 "thymus v1.5" "RNA" "human",
-     hub 32304633 2020 "thymus v1.5" "RNA" "human"],
   hubExpresses CL_0009081 HGNC_21290
     [hub 30949166 2019 "thymus v1.5" "RNA" "human",
      hub 32304633 2020 "thymus v1.5" "RNA" "human"],
@@ -3149,9 +3115,6 @@ def hubmap_CL_0009082 : List Statement := [
   hubExpresses CL_0009082 HGNC_1695
     [hub 30949166 2019 "thymus v1.5" "protein and RNA" "human",
      hub 32304633 2020 "thymus v1.5" "protein and RNA" "human"],
-  hubExpresses CL_0009082 HGNC_1699
-    [hub 30949166 2019 "thymus v1.5" "RNA" "human",
-     hub 32304633 2020 "thymus v1.5" "RNA" "human"],
   hubExpresses CL_0009082 HGNC_21290
     [hub 30949166 2019 "thymus v1.5" "RNA" "human",
      hub 32304633 2020 "thymus v1.5" "RNA" "human"],
@@ -3182,9 +3145,6 @@ def hubmap_CL_0009083 : List Statement := [
   hubExpresses CL_0009083 HGNC_1695
     [hub 30949166 2019 "thymus v1.5" "protein and RNA" "human",
      hub 32304633 2020 "thymus v1.5" "protein and RNA" "human"],
-  hubExpresses CL_0009083 HGNC_1699
-    [hub 30949166 2019 "thymus v1.5" "RNA" "human",
-     hub 32304633 2020 "thymus v1.5" "RNA" "human"],
   hubExpresses CL_0009083 HGNC_21290
     [hub 30949166 2019 "thymus v1.5" "RNA" "human",
      hub 32304633 2020 "thymus v1.5" "RNA" "human"],

@@ -119,6 +119,11 @@ Days 1 to 3:
   they need only one is_a statement. Adapt the G3.5 search and checker (`scripts/evidence/link_evidence.py`, built
   for causal links) to one is_a and, for the other 20, one marker statement per cell; a sound quote is a paper for that
   statement. Skip if Dan allows the parent or child stand-in below.
+- **G2.17g Definition-text functions for the 12 cells HuBMAP gave their first marker** (small; from G2.16c, PR 72).
+  Centroblast, centrocyte, T follicular regulatory cell, monocytoid B cell, thymic medullary and cortical macrophages,
+  immature NK T cell, 5 thymocyte stages: definition paper and a cited marker, no function. `def_functions.py`'s
+  `todo()` selects only cells with a CL marker; let it accept `hubmap_markers` too (it is the last value
+  `import_cl.build` returns), then run G2.17b's route (pending, Haiku then an Opus recheck) on these 12. Up to 12 cells.
 - **G2.17d Papers for the 11 functions the definitions state but their cited abstracts do not show** (bulk, small;
   from G2.17b, PR 52). Plasmablast and splenic marginal zone macrophage (no cited abstract says it), mature
   conventional dendritic cell, natural and CD8 CD25 regulatory T cells, tonsil centroblast, transitional and T1 B cells,
@@ -408,12 +413,13 @@ Any time:
 ## Done (last 7 days)
 
 - 2026-12-12 pull request 72 (G2.16c, Opus 5.5): HuBMAP ASCT+B tables as the paper for cell markers. **Cells share 83
-  to 92 of 576 (16.0 percent; 73 to 81 without mouse evidence); G2 moves with it.** 932 `cell expresses gene`
+  to 92 of 576 (16.0 percent; 73 to 81 without mouse evidence); G2 moves with it.** 916 `cell expresses gene`
   statements on 74 cells, each cited to its row's own reference (95 PubMed papers, species from MeSH); 7 tables
   pinned (blood, two bone marrow, lymph node, spleen, thymus, tonsil). The 9 gains had a definition paper, lineage
   and a function but no CL marker (macrophage, MAIT cell, cycling B cell, ...). DOI-only refs (preprints, an abstract,
   books) do not count. G2.16b's 18: none closed (3 gain a marker; lineage still has no paper), so G2.16b still needs
-  its search, now for 33 cells.
+  its search, now for 33 cells. 29 marker mentions are left out because their HGNC id does not fit the label
+  (GATA3 written with CD79B's id, and others).
 - 2026-12-12 pull request 70 (G1.9g, Opus 5.5): AQA section 3.8 plain rows. **G1 54.8 to 64.8 percent (165 to 195
   of 301); all 25 plain rows of 3.8 said whole** by Haiku and by Opus at the first reading, so every plain row of 3.2
   to 3.8 is whole. 203 claims, all compiled at the first build; 115 new terms (76 local). Two Opus reviewers: 15

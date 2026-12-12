@@ -1,5 +1,5 @@
 cell	cell_label	hgnc	symbol	type	table	pmids	species	other_refs
-CL:0000084	T cell	HGNC:10627	C-C motif chemokine ligand 3	gene	bonemarrow-pelvis v1.3			
+CL:0000084	T cell	HGNC:10627	CCL3	gene	bonemarrow-pelvis v1.3			
 CL:0000084	T cell	HGNC:10630	CCL4	gene	bonemarrow-pelvis v1.3			
 CL:0000084	T cell	HGNC:10632	CCL5	gene	bonemarrow-pelvis v1.3			
 CL:0000084	T cell	HGNC:11922	CD27	protein	palatine-tonsil v1.2			
@@ -16,24 +16,26 @@ CL:0000084	T cell	HGNC:1678	CD4	protein	bonemarrow-pelvis v1.3
 CL:0000084	T cell	HGNC:1678	CD4	gene	lymph-node v1.4			ISBN:9781933477060
 CL:0000084	T cell	HGNC:1678	CD4	protein	palatine-tonsil v1.2			
 CL:0000084	T cell	HGNC:16830	IL32	gene	bonemarrow-pelvis v1.3			
-CL:0000084	T cell	HGNC:1706	CD8A	gene|protein	bonemarrow-pelvis v1.3			
+CL:0000084	T cell	HGNC:1706	CD8A	gene	bonemarrow-pelvis v1.3			
+CL:0000084	T cell	HGNC:1706	CD8A	protein	bonemarrow-pelvis v1.3			
 CL:0000084	T cell	HGNC:1706	CD8A	gene	lymph-node v1.4			ISBN:9781933477060
 CL:0000084	T cell	HGNC:1706	CD8A	protein	palatine-tonsil v1.2			
 CL:0000084	T cell	HGNC:24961	HOPX	gene	bonemarrow-pelvis v1.3			
-CL:0000084	T cell	HGNC:3068	dual specificity phosphatase 2	gene	bonemarrow-pelvis v1.3			
+CL:0000084	T cell	HGNC:3068	DUSP2	gene	bonemarrow-pelvis v1.3			
 CL:0000084	T cell	HGNC:3619	FCGR3A	protein	bonemarrow-pelvis v1.3			
 CL:0000084	T cell	HGNC:4709	GZMB	gene	bonemarrow-pelvis v1.3			
-CL:0000084	T cell	HGNC:4710	granzyme H	gene	bonemarrow-pelvis v1.3			
+CL:0000084	T cell	HGNC:4710	GZMH	gene	bonemarrow-pelvis v1.3			
 CL:0000084	T cell	HGNC:4711	GZMK	gene	bonemarrow-pelvis v1.3			
 CL:0000084	T cell	HGNC:6106	FOXP3	protein	palatine-tonsil v1.2			
-CL:0000084	T cell	HGNC:6380	killer cell lectin like receptor G1	gene	bonemarrow-pelvis v1.3			
+CL:0000084	T cell	HGNC:6380	KLRG1	gene	bonemarrow-pelvis v1.3			
 CL:0000084	T cell	HGNC:7315	MS4A1	protein	bonemarrow-pelvis v1.3			
 CL:0000084	T cell	HGNC:7656	NCAM1	protein	bonemarrow-pelvis v1.3			
 CL:0000084	T cell	HGNC:9666	PTPRC	protein	bonemarrow-pelvis v1.3			
 CL:0000097	mast cell	HGNC:11925	TNFSF10	gene	thymus v1.5	2407143|32079746	human	
 CL:0000097	mast cell	HGNC:12019	TPSAB1	gene	bone-marrow v1.6			
 CL:0000097	mast cell	HGNC:12019	TPSAB1	gene	bonemarrow-pelvis v1.3			
-CL:0000097	mast cell	HGNC:12019	TPSAB1	gene|protein	lymph-node v1.4	21112036|24745676|32625213	human	
+CL:0000097	mast cell	HGNC:12019	TPSAB1	gene	lymph-node v1.4	21112036|24745676|32625213	human	
+CL:0000097	mast cell	HGNC:12019	TPSAB1	protein	lymph-node v1.4	21112036|24745676|32625213	human	
 CL:0000097	mast cell	HGNC:12019	TPSAB1	gene	thymus v1.5	2407143|32079746	human	
 CL:0000097	mast cell	HGNC:14120	TPSB2	gene	lymph-node v1.4	21112036|24745676|32625213	human	
 CL:0000097	mast cell	HGNC:14120	TPSB2	gene	thymus v1.5	2407143|32079746	human	
@@ -42,7 +44,7 @@ CL:0000097	mast cell	HGNC:17890	HPGDS	gene	bonemarrow-pelvis v1.3
 CL:0000097	mast cell	HGNC:17890	HPGDS	gene	thymus v1.5	2407143|32079746	human	
 CL:0000097	mast cell	HGNC:2014	CLC	gene	bone-marrow v1.6			
 CL:0000097	mast cell	HGNC:2014	CLC	gene	bonemarrow-pelvis v1.3			
-CL:0000097	mast cell	HGNC:21041	HDC	gene	thymus v1.5	2407143|32079746	human	
+CL:0000097	mast cell	HGNC:21041	HECA	gene	thymus v1.5	2407143|32079746	human	
 CL:0000097	mast cell	HGNC:2298	CPA3	gene	bone-marrow v1.6			
 CL:0000097	mast cell	HGNC:2298	CPA3	gene	bonemarrow-pelvis v1.3			
 CL:0000097	mast cell	HGNC:2298	CPA3	gene	thymus v1.5	2407143|32079746	human	
@@ -54,20 +56,24 @@ CL:0000097	mast cell	HGNC:4171	GATA2	gene	bonemarrow-pelvis v1.3
 CL:0000097	mast cell	HGNC:4171	GATA2	gene	thymus v1.5	2407143|32079746	human	
 CL:0000097	mast cell	HGNC:4855	HDC	gene	bone-marrow v1.6			
 CL:0000097	mast cell	HGNC:4855	HDC	gene	bonemarrow-pelvis v1.3			
-CL:0000097	mast cell	HGNC:5998	IL1RL1	gene	thymus v1.5	2407143|32079746	human	
-CL:0000097	mast cell	HGNC:6017	IL5RA	gene|protein	bone-marrow v1.6			
-CL:0000097	mast cell	HGNC:6017	IL5RA	gene|protein	bonemarrow-pelvis v1.3			
+CL:0000097	mast cell	HGNC:5998	IL33R	gene	thymus v1.5	2407143|32079746	human	
+CL:0000097	mast cell	HGNC:6017	IL5RA	gene	bone-marrow v1.6			
+CL:0000097	mast cell	HGNC:6017	IL5RA	protein	bone-marrow v1.6			
+CL:0000097	mast cell	HGNC:6017	IL5RA	gene	bonemarrow-pelvis v1.3			
+CL:0000097	mast cell	HGNC:6017	IL5RA	protein	bonemarrow-pelvis v1.3			
 CL:0000097	mast cell	HGNC:6024	IL7R	protein	bone-marrow v1.6			
 CL:0000097	mast cell	HGNC:6024	IL7R	protein	bonemarrow-pelvis v1.3			
 CL:0000097	mast cell	HGNC:6342	KIT	gene	bone-marrow v1.6			
 CL:0000097	mast cell	HGNC:6342	KIT	gene	bonemarrow-pelvis v1.3			
-CL:0000097	mast cell	HGNC:6342	KIT	gene|protein	lymph-node v1.4	21112036|24745676|32625213	human	
+CL:0000097	mast cell	HGNC:6342	KIT	gene	lymph-node v1.4	21112036|24745676|32625213	human	
+CL:0000097	mast cell	HGNC:6342	KIT	protein	lymph-node v1.4	21112036|24745676|32625213	human	
 CL:0000097	mast cell	HGNC:6644	LMO4	gene	thymus v1.5	2407143|32079746	human	
 CL:0000097	mast cell	HGNC:7316	MS4A2	gene	lymph-node v1.4	21112036|24745676|32625213	human	
 CL:0000097	mast cell	HGNC:7317	MS4A3	gene	bone-marrow v1.6			
 CL:0000097	mast cell	HGNC:7317	MS4A3	gene	bonemarrow-pelvis v1.3			
 CL:0000235	macrophage	HGNC:11127	SIGLEC1	protein	lymph-node v1.4	11133773|15832085|18987360|28002629|29150219	human|mouse	
-CL:0000235	macrophage	HGNC:1628	CD14	gene|protein	lymph-node v1.4	11133773|15832085|18987360|28002629|29150219	human|mouse	
+CL:0000235	macrophage	HGNC:1628	CD14	gene	lymph-node v1.4	11133773|15832085|18987360|28002629|29150219	human|mouse	
+CL:0000235	macrophage	HGNC:1628	CD14	protein	lymph-node v1.4	15832085|18987360|29150219	human	
 CL:0000235	macrophage	HGNC:1628	CD14	protein	palatine-tonsil v1.2			
 CL:0000235	macrophage	HGNC:1631	CD163	protein	lymph-node v1.4	15832085|18987360|29150219	human	
 CL:0000235	macrophage	HGNC:1641	CD209	protein	lymph-node v1.4	15832085|18987360|29150219	human	
@@ -78,8 +84,10 @@ CL:0000235	macrophage	HGNC:6149	ITGAM	protein	lymph-node v1.4	11133773|18987360|
 CL:0000235	macrophage	HGNC:6152	ITGAX	gene	lymph-node v1.4	11133773|15832085|18987360|28002629|29150219	human|mouse	
 CL:0000235	macrophage	HGNC:6895	MARCO	protein	lymph-node v1.4	18987360	human	
 CL:0000235	macrophage	HGNC:7228	MRC1	protein	lymph-node v1.4	15832085|18987360|29150219	human	
-CL:0000236	B cell	HGNC:11922	CD27	gene|protein	spleen v1.6	24890772|25827019|31892341	human|mouse|rat	
-CL:0000236	B cell	HGNC:1633	CD19	gene|protein	lymph-node v1.4	6364822|33324003	human	ISBN:9781933477060
+CL:0000236	B cell	HGNC:11922	CD27	gene	spleen v1.6	24890772|25827019|31892341	human|mouse|rat	
+CL:0000236	B cell	HGNC:11922	CD27	protein	spleen v1.6	24890772|25827019|31892341	human|mouse|rat	
+CL:0000236	B cell	HGNC:1633	CD19	gene	lymph-node v1.4	6364822|33324003	human	ISBN:9781933477060
+CL:0000236	B cell	HGNC:1633	CD19	protein	lymph-node v1.4			ISBN:9781933477060
 CL:0000236	B cell	HGNC:1633	CD19	protein	palatine-tonsil v1.2			
 CL:0000236	B cell	HGNC:1633	CD19	gene	spleen v1.6	25827019|31892341	human|mouse|rat	
 CL:0000236	B cell	HGNC:1698	CD79A	protein	lymph-node v1.4	6364822|33324003	human	ISBN:9781933477060
@@ -91,15 +99,20 @@ CL:0000236	B cell	HGNC:5480	IGHD	protein	palatine-tonsil v1.2
 CL:0000236	B cell	HGNC:5480	IGHD	protein	spleen v1.6	24890772|25827019|31892341	human|mouse|rat	
 CL:0000236	B cell	HGNC:5541	IGHM	protein	palatine-tonsil v1.2			
 CL:0000236	B cell	HGNC:5541	IGHM	protein	spleen v1.6	24890772|25827019|31892341	human|mouse|rat	
-CL:0000236	B cell	HGNC:7315	MS4A1	gene|protein	lymph-node v1.4	6364822|33324003	human	ISBN:9781933477060
+CL:0000236	B cell	HGNC:7315	MS4A1	gene	lymph-node v1.4	6364822|33324003	human	ISBN:9781933477060
+CL:0000236	B cell	HGNC:7315	MS4A1	protein	lymph-node v1.4	6364822|33324003	human	ISBN:9781933477060
 CL:0000236	B cell	HGNC:7315	MS4A1	protein	palatine-tonsil v1.2			
-CL:0000236	B cell	HGNC:7315	MS4A1	gene|protein	spleen v1.6	24890772|25827019|31892341	human|mouse|rat	
-CL:0000442	follicular dendritic cell	HGNC:10639	CXCL13	gene|protein	lymph-node v1.4	18261920|18838918|21435450	human|mouse|rat	
-CL:0000442	follicular dendritic cell	HGNC:10639	CXCL13	gene|protein	spleen v1.6	20126587|21394653|25827019|30988302	human|mouse|rat	
+CL:0000236	B cell	HGNC:7315	MS4A1	gene	spleen v1.6	25827019|31892341	human|mouse|rat	
+CL:0000236	B cell	HGNC:7315	MS4A1	protein	spleen v1.6	24890772|25827019|31892341	human|mouse|rat	
+CL:0000442	follicular dendritic cell	HGNC:10639	CXCL13	gene	lymph-node v1.4	18261920|18838918|21435450	human|mouse|rat	
+CL:0000442	follicular dendritic cell	HGNC:10639	CXCL13	protein	lymph-node v1.4	18261920|18838918|21435450	human|mouse|rat	
+CL:0000442	follicular dendritic cell	HGNC:10639	CXCL13	gene	spleen v1.6	20126587|21394653|25827019|30988302	human|mouse|rat	
+CL:0000442	follicular dendritic cell	HGNC:10639	CXCL13	protein	spleen v1.6	21394653|25827019|30988302	human|mouse|rat	
 CL:0000442	follicular dendritic cell	HGNC:11204	SOX9	gene	spleen v1.6	20126587|21394653|25827019|30988302	human|mouse|rat	
 CL:0000442	follicular dendritic cell	HGNC:11784	THBD	protein	spleen v1.6	20126587|21394653|25827019|30988302	human|mouse|rat	
 CL:0000442	follicular dendritic cell	HGNC:11801	THY1	protein	spleen v1.6	20126587|21394653|25827019|30988302	human|mouse|rat	
-CL:0000442	follicular dendritic cell	HGNC:12663	VCAM1	gene|protein	lymph-node v1.4	18261920|18838918|21435450	human|mouse|rat	
+CL:0000442	follicular dendritic cell	HGNC:12663	VCAM1	gene	lymph-node v1.4	18261920|18838918|21435450	human|mouse|rat	
+CL:0000442	follicular dendritic cell	HGNC:12663	VCAM1	protein	lymph-node v1.4	18261920|18838918|21435450	human|mouse|rat	
 CL:0000442	follicular dendritic cell	HGNC:130	ACTA2	protein	spleen v1.6	20126587|21394653|25827019|30988302	human|mouse|rat	
 CL:0000442	follicular dendritic cell	HGNC:16953	POSTN	gene	spleen v1.6	20126587|21394653|25827019|30988302	human|mouse|rat	
 CL:0000442	follicular dendritic cell	HGNC:1697	CD74	protein	lymph-node v1.4	18261920|18838918|21435450	human|mouse|rat	
@@ -107,37 +120,47 @@ CL:0000442	follicular dendritic cell	HGNC:17069	FNBP1	gene	spleen v1.6	20126587|
 CL:0000442	follicular dendritic cell	HGNC:2235	KLF6	gene	spleen v1.6	20126587|21394653|25827019|30988302	human|mouse|rat	
 CL:0000442	follicular dendritic cell	HGNC:2334	CR1	protein	lymph-node v1.4	18261920|18838918|21435450	human|mouse|rat	
 CL:0000442	follicular dendritic cell	HGNC:2334	CR1	protein	spleen v1.6	20126587|21394653|25827019|30988302	human|mouse|rat	
-CL:0000442	follicular dendritic cell	HGNC:2336	CR2	gene|protein	lymph-node v1.4	18261920|18838918|21435450	human|mouse|rat	
-CL:0000442	follicular dendritic cell	HGNC:2336	CR2	gene|protein	spleen v1.6	20126587|21394653|25827019|30988302	human|mouse|rat	
+CL:0000442	follicular dendritic cell	HGNC:2336	CR2	gene	lymph-node v1.4	18261920|18838918|21435450	human|mouse|rat	
+CL:0000442	follicular dendritic cell	HGNC:2336	CR2	protein	lymph-node v1.4	18261920|18838918|21435450	human|mouse|rat	
+CL:0000442	follicular dendritic cell	HGNC:2336	CR2	gene	spleen v1.6	20126587|21394653|25827019|30988302	human|mouse|rat	
+CL:0000442	follicular dendritic cell	HGNC:2336	CR2	protein	spleen v1.6	20126587|21394653|25827019|30988302	human|mouse|rat	
 CL:0000442	follicular dendritic cell	HGNC:29602	PDPN	protein	lymph-node v1.4	18261920|18838918|21435450	human|mouse|rat	
 CL:0000442	follicular dendritic cell	HGNC:3349	ENG	protein	spleen v1.6	20126587|21394653|25827019|30988302	human|mouse|rat	
-CL:0000442	follicular dendritic cell	HGNC:3612	FCER2	gene|protein	lymph-node v1.4	18261920|18838918|21435450	human|mouse|rat	
+CL:0000442	follicular dendritic cell	HGNC:3612	FCER2	gene	lymph-node v1.4	18261920|18838918|21435450	human|mouse|rat	
+CL:0000442	follicular dendritic cell	HGNC:3612	FCER2	protein	lymph-node v1.4	18261920|18838918|21435450	human|mouse|rat	
 CL:0000442	follicular dendritic cell	HGNC:3612	FCER2	protein	spleen v1.6	21394653|25827019|30988302	human|mouse|rat	
-CL:0000442	follicular dendritic cell	HGNC:3614	FCGR1B	gene	lymph-node v1.4	18261920|18838918|21435450	human|mouse|rat	
+CL:0000442	follicular dendritic cell	HGNC:3614	FCGR1BP	gene	lymph-node v1.4	18261920|18838918|21435450	human|mouse|rat	
 CL:0000442	follicular dendritic cell	HGNC:3618	FCGR2B	protein	lymph-node v1.4	18261920|18838918|21435450	human|mouse|rat	
 CL:0000442	follicular dendritic cell	HGNC:3618	FCGR2B	gene	spleen v1.6	20126587|21394653|25827019|30988302	human|mouse|rat	
 CL:0000442	follicular dendritic cell	HGNC:5344	ICAM1	protein	lymph-node v1.4	18261920|18838918|21435450	human|mouse|rat	
 CL:0000442	follicular dendritic cell	HGNC:6765	MADCAM1	gene	lymph-node v1.4	18261920|18838918|21435450	human|mouse|rat	
-CL:0000442	follicular dendritic cell	HGNC:6765	MADCAM1	gene|protein	spleen v1.6	20126587|21394653|25827019|30988302	human|mouse|rat	
+CL:0000442	follicular dendritic cell	HGNC:6765	MADCAM1	gene	spleen v1.6	20126587|21394653|25827019|30988302	human|mouse|rat	
+CL:0000442	follicular dendritic cell	HGNC:6765	MADCAM1	protein	spleen v1.6	20126587|21394653|25827019|30988302	human|mouse|rat	
 CL:0000442	follicular dendritic cell	HGNC:7036	MFGE8	gene	lymph-node v1.4	18261920|18838918|21435450	human|mouse|rat	
 CL:0000442	follicular dendritic cell	HGNC:7036	MFGE8	gene	spleen v1.6	20126587|21394653|25827019|30988302	human|mouse|rat	
 CL:0000442	follicular dendritic cell	HGNC:7809	NGFR	protein	spleen v1.6	20126587|21394653|25827019|30988302	human|mouse|rat	
 CL:0000442	follicular dendritic cell	HGNC:9607	PTHLH	gene	spleen v1.6	20126587|21394653|25827019|30988302	human|mouse|rat	
 CL:0000451	dendritic cell	HGNC:10489	S100A12	protein	lymph-node v1.4	11438475|29150219	human	
-CL:0000451	dendritic cell	HGNC:11919	CD40	gene|protein	lymph-node v1.4	11438461|11438475|29150219	human	
+CL:0000451	dendritic cell	HGNC:11919	CD40	gene	lymph-node v1.4	11438461|11438475|29150219	human	
+CL:0000451	dendritic cell	HGNC:11919	CD40	protein	lymph-node v1.4	11438461|11438475|29150219	human	
 CL:0000451	dendritic cell	HGNC:1641	CD209	protein	palatine-tonsil v1.2			
 CL:0000451	dendritic cell	HGNC:1697	CD74	protein	lymph-node v1.4	11438461|11438475|29150219	human	
 CL:0000451	dendritic cell	HGNC:1700	CD80	protein	lymph-node v1.4	11438461|11438475|29150219	human	
-CL:0000451	dendritic cell	HGNC:1703	CD83	gene|protein	lymph-node v1.4	11438461|11438475|29150219	human	
+CL:0000451	dendritic cell	HGNC:1703	CD83	gene	lymph-node v1.4	11438461|11438475|29150219	human	
+CL:0000451	dendritic cell	HGNC:1703	CD83	protein	lymph-node v1.4	11438461|11438475|29150219	human	
 CL:0000451	dendritic cell	HGNC:1705	CD86	protein	lymph-node v1.4	11438461|11438475|29150219	human	
 CL:0000451	dendritic cell	HGNC:17635	CD274	protein	lymph-node v1.4	11438475|29150219	human	
 CL:0000451	dendritic cell	HGNC:4947	HLA-DRA	gene	lymph-node v1.4	11438461|11438475|29150219	human	
 CL:0000451	dendritic cell	HGNC:5344	ICAM1	protein	lymph-node v1.4	11438461|11438475|29150219	human	
-CL:0000451	dendritic cell	HGNC:6152	ITGAX	gene|protein	lymph-node v1.4	11438461|11438475|29150219	human	
+CL:0000451	dendritic cell	HGNC:6152	ITGAX	gene	lymph-node v1.4	11438461|11438475|29150219	human	
+CL:0000451	dendritic cell	HGNC:6152	ITGAX	protein	lymph-node v1.4	11438461|11438475|29150219	human	
 CL:0000451	dendritic cell	HGNC:6152	ITGAX	protein	palatine-tonsil v1.2			
-CL:0000492	CD4-positive helper T cell	HGNC:1674	CD3E	gene|protein	spleen v1.6	25827019|30824527|31892341	human|mouse|rat	
-CL:0000492	CD4-positive helper T cell	HGNC:1678	CD4	gene|protein	spleen v1.6	25827019|30824527|31892341	human|mouse|rat	
-CL:0000492	CD4-positive helper T cell	HGNC:1706	CD8A	gene|protein	spleen v1.6	25827019|30824527|31892341	human|mouse|rat	
+CL:0000492	CD4-positive helper T cell	HGNC:1674	CD3E	gene	spleen v1.6	25827019|30824527|31892341	human|mouse|rat	
+CL:0000492	CD4-positive helper T cell	HGNC:1674	CD3E	protein	spleen v1.6	25827019|30824527|31892341	human|mouse|rat	
+CL:0000492	CD4-positive helper T cell	HGNC:1678	CD4	gene	spleen v1.6	25827019|30824527|31892341	human|mouse|rat	
+CL:0000492	CD4-positive helper T cell	HGNC:1678	CD4	protein	spleen v1.6	25827019|30824527|31892341	human|mouse|rat	
+CL:0000492	CD4-positive helper T cell	HGNC:1706	CD8A	gene	spleen v1.6	25827019|30824527|31892341	human|mouse|rat	
+CL:0000492	CD4-positive helper T cell	HGNC:1706	CD8A	protein	spleen v1.6	30824527|31892341	human	
 CL:0000545	T-helper 1 cell	HGNC:11599	TBX21	protein	lymph-node v1.4	29180490	human	ISBN:9781933477060
 CL:0000545	T-helper 1 cell	HGNC:1605	CCR4	protein	lymph-node v1.4	29180490	human	ISBN:9781933477060
 CL:0000545	T-helper 1 cell	HGNC:1607	CCR6	protein	lymph-node v1.4	29180490	human	ISBN:9781933477060
@@ -163,13 +186,13 @@ CL:0000576	monocyte	HGNC:10494	S100A4	gene	thymus v1.5	32079746	human
 CL:0000576	monocyte	HGNC:10496	S100A6	gene	thymus v1.5	32079746	human	
 CL:0000576	monocyte	HGNC:10498	S100A8	gene	thymus v1.5	32079746	human	
 CL:0000576	monocyte	HGNC:10499	S100A9	gene	thymus v1.5	32079746	human	
-CL:0000576	monocyte	HGNC:11241		gene	bonemarrow-pelvis v1.3			
+CL:0000576	monocyte	HGNC:11241	SPI1	gene	bonemarrow-pelvis v1.3			
 CL:0000576	monocyte	HGNC:1633	CD19	protein	bonemarrow-pelvis v1.3			
 CL:0000576	monocyte	HGNC:1662	CD34	protein	bonemarrow-pelvis v1.3			
 CL:0000576	monocyte	HGNC:1667	CD38	protein	bonemarrow-pelvis v1.3			
 CL:0000576	monocyte	HGNC:1674	CD3E	protein	bonemarrow-pelvis v1.3			
 CL:0000576	monocyte	HGNC:1804	CD52	gene	thymus v1.5	32079746	human	
-CL:0000576	monocyte	HGNC:1834		gene	bonemarrow-pelvis v1.3			
+CL:0000576	monocyte	HGNC:1834	CEBPB	gene	bonemarrow-pelvis v1.3			
 CL:0000576	monocyte	HGNC:2464	VCAN	gene	thymus v1.5	32079746	human	
 CL:0000576	monocyte	HGNC:2545	CTSS	gene	thymus v1.5	32079746	human	
 CL:0000576	monocyte	HGNC:31713	CLEC12A	protein	bonemarrow-pelvis v1.3			
@@ -178,13 +201,12 @@ CL:0000576	monocyte	HGNC:3623	FCN1	gene	thymus v1.5	32079746	human
 CL:0000576	monocyte	HGNC:3765	FLT3	protein	bonemarrow-pelvis v1.3			
 CL:0000576	monocyte	HGNC:5358	IRF8	gene	bonemarrow-pelvis v1.3			
 CL:0000576	monocyte	HGNC:6012	IL3RA	protein	bonemarrow-pelvis v1.3			
-CL:0000576	monocyte	HGNC:6348		gene	bonemarrow-pelvis v1.3			
+CL:0000576	monocyte	HGNC:6348	KLF4	gene	bonemarrow-pelvis v1.3			
 CL:0000576	monocyte	HGNC:6740	LYZ	gene	thymus v1.5	32079746	human	
 CL:0000576	monocyte	HGNC:7154	MME	protein	bonemarrow-pelvis v1.3			
 CL:0000576	monocyte	HGNC:7656	NCAM1	protein	bonemarrow-pelvis v1.3			
 CL:0000576	monocyte	HGNC:9666	PTPRC	protein	bonemarrow-pelvis v1.3			
 CL:0000623	natural killer cell	HGNC:10646	XCL2	gene	thymus v1.5	11160272|32079746	human	
-CL:0000623	natural killer cell	HGNC:11935	CD40LG	protein	lymph-node v1.4	27121652	human	ISBN:9781933477060
 CL:0000623	natural killer cell	HGNC:12449	TYROBP	gene	thymus v1.5	11160272|32079746	human	
 CL:0000623	natural killer cell	HGNC:13342	KLRF1	gene	thymus v1.5	11160272|32079746	human	
 CL:0000623	natural killer cell	HGNC:1674	CD3E	protein	lymph-node v1.4	27121652	human	ISBN:9781933477060
@@ -195,7 +217,8 @@ CL:0000623	natural killer cell	HGNC:19077	NCR3	protein	spleen v1.6	14734722|3189
 CL:0000623	natural killer cell	HGNC:24961	HOPX	gene	thymus v1.5	11160272|32079746	human	
 CL:0000623	natural killer cell	HGNC:28783	CMC1	gene	thymus v1.5	11160272|32079746	human	
 CL:0000623	natural killer cell	HGNC:3619	FCGR3A	protein	lymph-node v1.4	27121652	human	ISBN:9781933477060
-CL:0000623	natural killer cell	HGNC:3619	FCGR3A	gene|protein	spleen v1.6	14734722|31892341	human	
+CL:0000623	natural killer cell	HGNC:3619	FCGR3A	gene	spleen v1.6	14734722|31892341	human	
+CL:0000623	natural killer cell	HGNC:3619	FCGR3A	protein	spleen v1.6	14734722|31892341	human	
 CL:0000623	natural killer cell	HGNC:4234	GEM	protein	lymph-node v1.4	27121652	human	ISBN:9781933477060
 CL:0000623	natural killer cell	HGNC:4414	GNLY	gene	thymus v1.5	11160272|32079746	human	
 CL:0000623	natural killer cell	HGNC:5361	ID2	gene	lymph-node v1.4	27121652	human	ISBN:9781933477060
@@ -204,10 +227,12 @@ CL:0000623	natural killer cell	HGNC:6342	KIT	protein	lymph-node v1.4	27121652	hu
 CL:0000623	natural killer cell	HGNC:6373	KLRB1	gene	thymus v1.5	11160272|32079746	human	
 CL:0000623	natural killer cell	HGNC:6374	KLRC1	protein	lymph-node v1.4	27121652	human	ISBN:9781933477060
 CL:0000623	natural killer cell	HGNC:6374	KLRC1	gene	thymus v1.5	11160272|32079746	human	
-CL:0000623	natural killer cell	HGNC:6378	KLRD1	gene|protein	lymph-node v1.4	27121652	human	ISBN:9781933477060
+CL:0000623	natural killer cell	HGNC:6378	KLRD1	gene	lymph-node v1.4	27121652	human	ISBN:9781933477060
+CL:0000623	natural killer cell	HGNC:6378	KLRD1	protein	lymph-node v1.4	27121652	human	ISBN:9781933477060
 CL:0000623	natural killer cell	HGNC:6378	KLRD1	gene	thymus v1.5	11160272|32079746	human	
 CL:0000623	natural killer cell	HGNC:7656	NCAM1	protein	lymph-node v1.4	27121652	human	ISBN:9781933477060
-CL:0000623	natural killer cell	HGNC:7656	NCAM1	gene|protein	spleen v1.6	14734722|31892341	human	
+CL:0000623	natural killer cell	HGNC:7656	NCAM1	gene	spleen v1.6	14734722|31892341	human	
+CL:0000623	natural killer cell	HGNC:7656	NCAM1	protein	spleen v1.6	14734722|31892341	human	
 CL:0000623	natural killer cell	HGNC:7830	NKG7	gene	thymus v1.5	11160272|32079746	human	
 CL:0000623	natural killer cell	HGNC:9360	PRF1	protein	spleen v1.6	14734722|31892341	human	
 CL:0000624	CD4-positive, alpha-beta T cell	HGNC:1674	CD3E	protein	palatine-tonsil v1.2			
@@ -217,18 +242,21 @@ CL:0000625	CD8-positive, alpha-beta T cell	HGNC:12276	TRGC2	gene	bone-marrow v1.
 CL:0000625	CD8-positive, alpha-beta T cell	HGNC:1633	CD19	protein	bone-marrow v1.6			
 CL:0000625	CD8-positive, alpha-beta T cell	HGNC:1674	CD3E	protein	bone-marrow v1.6			
 CL:0000625	CD8-positive, alpha-beta T cell	HGNC:1674	CD3E	protein	palatine-tonsil v1.2			
-CL:0000625	CD8-positive, alpha-beta T cell	HGNC:1674	CD3E	gene|protein	spleen v1.6	31892341	human	DOI:10.55418/9781933477060
-CL:0000625	CD8-positive, alpha-beta T cell	HGNC:1678	CD4	gene|protein	spleen v1.6	31892341	human	DOI:10.55418/9781933477060
+CL:0000625	CD8-positive, alpha-beta T cell	HGNC:1674	CD3E	gene	spleen v1.6	31892341	human	DOI:10.55418/9781933477060
+CL:0000625	CD8-positive, alpha-beta T cell	HGNC:1674	CD3E	protein	spleen v1.6	31892341	human	DOI:10.55418/9781933477060
+CL:0000625	CD8-positive, alpha-beta T cell	HGNC:1678	CD4	gene	spleen v1.6	31892341	human	DOI:10.55418/9781933477060
+CL:0000625	CD8-positive, alpha-beta T cell	HGNC:1678	CD4	protein	spleen v1.6	31892341	human	DOI:10.55418/9781933477060
 CL:0000625	CD8-positive, alpha-beta T cell	HGNC:16830	IL32	gene	bone-marrow v1.6			
 CL:0000625	CD8-positive, alpha-beta T cell	HGNC:1706	CD8A	gene	bone-marrow v1.6			
 CL:0000625	CD8-positive, alpha-beta T cell	HGNC:1706	CD8A	protein	palatine-tonsil v1.2			
-CL:0000625	CD8-positive, alpha-beta T cell	HGNC:1706	CD8A	gene|protein	spleen v1.6	31892341	human	DOI:10.55418/9781933477060
+CL:0000625	CD8-positive, alpha-beta T cell	HGNC:1706	CD8A	gene	spleen v1.6	31892341	human	DOI:10.55418/9781933477060
+CL:0000625	CD8-positive, alpha-beta T cell	HGNC:1706	CD8A	protein	spleen v1.6	31892341	human	DOI:10.55418/9781933477060
 CL:0000625	CD8-positive, alpha-beta T cell	HGNC:1707	CD8B	gene	bone-marrow v1.6			
-CL:0000625	CD8-positive, alpha-beta T cell	HGNC:3068	dual specificity phosphatase 2	gene	bone-marrow v1.6			
+CL:0000625	CD8-positive, alpha-beta T cell	HGNC:3068	DUSP2	gene	bone-marrow v1.6			
 CL:0000625	CD8-positive, alpha-beta T cell	HGNC:3619	FCGR3A	protein	bone-marrow v1.6			
-CL:0000625	CD8-positive, alpha-beta T cell	HGNC:4710	granzyme H	gene	bone-marrow v1.6			
+CL:0000625	CD8-positive, alpha-beta T cell	HGNC:4710	GZMH	gene	bone-marrow v1.6			
 CL:0000625	CD8-positive, alpha-beta T cell	HGNC:4711	GZMK	gene	bone-marrow v1.6			
-CL:0000625	CD8-positive, alpha-beta T cell	HGNC:6380	killer cell lectin like receptor G1	gene	bone-marrow v1.6			
+CL:0000625	CD8-positive, alpha-beta T cell	HGNC:6380	KLRG1	gene	bone-marrow v1.6			
 CL:0000625	CD8-positive, alpha-beta T cell	HGNC:7315	MS4A1	protein	bone-marrow v1.6			
 CL:0000625	CD8-positive, alpha-beta T cell	HGNC:7656	NCAM1	protein	bone-marrow v1.6			
 CL:0000738	leukocyte	HGNC:11127	SIGLEC1	protein	spleen v1.6	9415041|17944899|31892341	human|rat	DOI:10.55418/9781933477060
@@ -254,12 +282,16 @@ CL:0000767	basophil	HGNC:4171	GATA2	gene	bonemarrow-pelvis v1.3
 CL:0000767	basophil	HGNC:4855	HDC	gene	blood-pelvis v1.4			
 CL:0000767	basophil	HGNC:4855	HDC	gene	bone-marrow v1.6			
 CL:0000767	basophil	HGNC:4855	HDC	gene	bonemarrow-pelvis v1.3			
-CL:0000767	basophil	HGNC:6012	IL3RA	gene|protein	blood-pelvis v1.4			
+CL:0000767	basophil	HGNC:6012	IL3RA	gene	blood-pelvis v1.4			
+CL:0000767	basophil	HGNC:6012	IL3RA	protein	blood-pelvis v1.4			
 CL:0000767	basophil	HGNC:6012	IL3RA	gene	bone-marrow v1.6			
 CL:0000767	basophil	HGNC:6012	IL3RA	gene	bonemarrow-pelvis v1.3			
-CL:0000767	basophil	HGNC:6017	IL5RA	gene|protein	blood-pelvis v1.4			
-CL:0000767	basophil	HGNC:6017	IL5RA	gene|protein	bone-marrow v1.6			
-CL:0000767	basophil	HGNC:6017	IL5RA	gene|protein	bonemarrow-pelvis v1.3			
+CL:0000767	basophil	HGNC:6017	IL5RA	gene	blood-pelvis v1.4			
+CL:0000767	basophil	HGNC:6017	IL5RA	protein	blood-pelvis v1.4			
+CL:0000767	basophil	HGNC:6017	IL5RA	gene	bone-marrow v1.6			
+CL:0000767	basophil	HGNC:6017	IL5RA	protein	bone-marrow v1.6			
+CL:0000767	basophil	HGNC:6017	IL5RA	gene	bonemarrow-pelvis v1.3			
+CL:0000767	basophil	HGNC:6017	IL5RA	protein	bonemarrow-pelvis v1.3			
 CL:0000767	basophil	HGNC:6024	IL7R	protein	bone-marrow v1.6			
 CL:0000767	basophil	HGNC:6024	IL7R	protein	bonemarrow-pelvis v1.3			
 CL:0000767	basophil	HGNC:7317	MS4A3	gene	blood-pelvis v1.4			
@@ -289,9 +321,12 @@ CL:0000771	eosinophil	HGNC:4855	HDC	gene	bone-marrow v1.6
 CL:0000771	eosinophil	HGNC:4855	HDC	gene	bonemarrow-pelvis v1.3			
 CL:0000771	eosinophil	HGNC:6012	IL3RA	protein	bone-marrow v1.6			
 CL:0000771	eosinophil	HGNC:6012	IL3RA	protein	bonemarrow-pelvis v1.3			
-CL:0000771	eosinophil	HGNC:6017	IL5RA	gene|protein	blood-pelvis v1.4			
-CL:0000771	eosinophil	HGNC:6017	IL5RA	gene|protein	bone-marrow v1.6			
-CL:0000771	eosinophil	HGNC:6017	IL5RA	gene|protein	bonemarrow-pelvis v1.3			
+CL:0000771	eosinophil	HGNC:6017	IL5RA	gene	blood-pelvis v1.4			
+CL:0000771	eosinophil	HGNC:6017	IL5RA	protein	blood-pelvis v1.4			
+CL:0000771	eosinophil	HGNC:6017	IL5RA	gene	bone-marrow v1.6			
+CL:0000771	eosinophil	HGNC:6017	IL5RA	protein	bone-marrow v1.6			
+CL:0000771	eosinophil	HGNC:6017	IL5RA	gene	bonemarrow-pelvis v1.3			
+CL:0000771	eosinophil	HGNC:6017	IL5RA	protein	bonemarrow-pelvis v1.3			
 CL:0000771	eosinophil	HGNC:6059	IDO1	protein	thymus v1.5	2407143|8548038|19815714	human	
 CL:0000771	eosinophil	HGNC:7317	MS4A3	gene	blood-pelvis v1.4			
 CL:0000771	eosinophil	HGNC:7317	MS4A3	gene	bone-marrow v1.6			
@@ -329,27 +364,34 @@ CL:0000775	neutrophil	HGNC:500	ANPEP	protein	bonemarrow-pelvis v1.3
 CL:0000775	neutrophil	HGNC:6140	ITGA4	protein	blood-pelvis v1.4			
 CL:0000775	neutrophil	HGNC:6140	ITGA4	protein	bone-marrow v1.6			
 CL:0000775	neutrophil	HGNC:6140	ITGA4	protein	bonemarrow-pelvis v1.3			
-CL:0000775	neutrophil	HGNC:6149	ITGAM	gene|protein	blood-pelvis v1.4			
-CL:0000775	neutrophil	HGNC:6149	ITGAM	gene|protein	bone-marrow v1.6			
-CL:0000775	neutrophil	HGNC:6149	ITGAM	gene|protein	bonemarrow-pelvis v1.3			
+CL:0000775	neutrophil	HGNC:6149	ITGAM	gene	blood-pelvis v1.4			
+CL:0000775	neutrophil	HGNC:6149	ITGAM	protein	blood-pelvis v1.4			
+CL:0000775	neutrophil	HGNC:6149	ITGAM	gene	bone-marrow v1.6			
+CL:0000775	neutrophil	HGNC:6149	ITGAM	protein	bone-marrow v1.6			
+CL:0000775	neutrophil	HGNC:6149	ITGAM	gene	bonemarrow-pelvis v1.3			
+CL:0000775	neutrophil	HGNC:6149	ITGAM	protein	bonemarrow-pelvis v1.3			
 CL:0000775	neutrophil	HGNC:663	ARG1	gene	bone-marrow v1.6			
-CL:0000775	neutrophil	HGNC:7176	matrix metallopeptidase 9	gene	blood-pelvis v1.4			
-CL:0000775	neutrophil	HGNC:7176	matrix metallopeptidase 9	gene	bone-marrow v1.6			
-CL:0000775	neutrophil	HGNC:7176	matrix metallopeptidase 9	gene	bonemarrow-pelvis v1.3			
+CL:0000775	neutrophil	HGNC:7176	MMP9	gene	blood-pelvis v1.4			
+CL:0000775	neutrophil	HGNC:7176	MMP9	gene	bone-marrow v1.6			
+CL:0000775	neutrophil	HGNC:7176	MMP9	gene	bonemarrow-pelvis v1.3			
 CL:0000775	neutrophil	HGNC:7218	MPO	protein	spleen v1.6	22197976|24562309|25827019	human|mouse|rat	
-CL:0000775	neutrophil	HGNC:8498	orosomucoid 1	gene	blood-pelvis v1.4			
-CL:0000775	neutrophil	HGNC:8498	orosomucoid 1	gene	bone-marrow v1.6			
-CL:0000775	neutrophil	HGNC:8498	orosomucoid 1	gene	bonemarrow-pelvis v1.3			
-CL:0000775	neutrophil	HGNC:8904	peptidoglycan recognition protein 1	gene	blood-pelvis v1.4			
-CL:0000775	neutrophil	HGNC:8904	peptidoglycan recognition protein 1	gene	bone-marrow v1.6			
-CL:0000775	neutrophil	HGNC:8904	peptidoglycan recognition protein 1	gene	bonemarrow-pelvis v1.3			
+CL:0000775	neutrophil	HGNC:8498	ORM1	gene	blood-pelvis v1.4			
+CL:0000775	neutrophil	HGNC:8498	ORM1	gene	bone-marrow v1.6			
+CL:0000775	neutrophil	HGNC:8498	ORM1	gene	bonemarrow-pelvis v1.3			
+CL:0000775	neutrophil	HGNC:8904	PGLYRP1	gene	blood-pelvis v1.4			
+CL:0000775	neutrophil	HGNC:8904	PGLYRP1	gene	bone-marrow v1.6			
+CL:0000775	neutrophil	HGNC:8904	PGLYRP1	gene	bonemarrow-pelvis v1.3			
 CL:0000775	neutrophil	HGNC:9053	PLAUR	protein	bone-marrow v1.6			
 CL:0000775	neutrophil	HGNC:9053	PLAUR	protein	bonemarrow-pelvis v1.3			
-CL:0000786	plasma cell	HGNC:10658	SDC1	gene|protein	bone-marrow v1.6	12193648	human	
-CL:0000786	plasma cell	HGNC:10658	SDC1	gene|protein	bonemarrow-pelvis v1.3			
-CL:0000786	plasma cell	HGNC:10658	SDC1	gene|protein	lymph-node v1.4	6364822	human	ISBN:9781933477060
+CL:0000786	plasma cell	HGNC:10658	SDC1	gene	bone-marrow v1.6	12193648	human	
+CL:0000786	plasma cell	HGNC:10658	SDC1	protein	bone-marrow v1.6	12193648	human	
+CL:0000786	plasma cell	HGNC:10658	SDC1	gene	bonemarrow-pelvis v1.3			
+CL:0000786	plasma cell	HGNC:10658	SDC1	protein	bonemarrow-pelvis v1.3			
+CL:0000786	plasma cell	HGNC:10658	SDC1	gene	lymph-node v1.4	6364822	human	ISBN:9781933477060
+CL:0000786	plasma cell	HGNC:10658	SDC1	protein	lymph-node v1.4	6364822	human	ISBN:9781933477060
 CL:0000786	plasma cell	HGNC:10658	SDC1	protein	palatine-tonsil v1.2			
-CL:0000786	plasma cell	HGNC:10658	SDC1	gene|protein	spleen v1.6	15714584|31892341	human	DOI:10.55418/9781933477060
+CL:0000786	plasma cell	HGNC:10658	SDC1	gene	spleen v1.6	15714584|31892341	human	DOI:10.55418/9781933477060
+CL:0000786	plasma cell	HGNC:10658	SDC1	protein	spleen v1.6	15714584|31892341	human	DOI:10.55418/9781933477060
 CL:0000786	plasma cell	HGNC:10658	SDC1	protein	thymus v1.5	17067941|28459117|32079746	human|mouse|rat	
 CL:0000786	plasma cell	HGNC:11326	SSR4	gene	thymus v1.5	17067941|28459117|32079746	human|mouse|rat	
 CL:0000786	plasma cell	HGNC:11801	THY1	protein	palatine-tonsil v1.2			
@@ -374,7 +416,8 @@ CL:0000786	plasma cell	HGNC:1645	CD24	protein	bonemarrow-pelvis v1.3
 CL:0000786	plasma cell	HGNC:1653	CD28	protein	thymus v1.5	17067941|28459117|32079746	human|mouse|rat	
 CL:0000786	plasma cell	HGNC:1667	CD38	protein	bone-marrow v1.6	12193648	human	
 CL:0000786	plasma cell	HGNC:1667	CD38	protein	bonemarrow-pelvis v1.3			
-CL:0000786	plasma cell	HGNC:1667	CD38	gene|protein	lymph-node v1.4	6364822	human	ISBN:9781933477060
+CL:0000786	plasma cell	HGNC:1667	CD38	gene	lymph-node v1.4	6364822	human	ISBN:9781933477060
+CL:0000786	plasma cell	HGNC:1667	CD38	protein	lymph-node v1.4	6364822	human	ISBN:9781933477060
 CL:0000786	plasma cell	HGNC:1667	CD38	protein	spleen v1.6	15714584|31892341	human	DOI:10.55418/9781933477060
 CL:0000786	plasma cell	HGNC:1681	CD44	protein	palatine-tonsil v1.2			
 CL:0000786	plasma cell	HGNC:1698	CD79A	protein	lymph-node v1.4	6364822	human	ISBN:9781933477060
@@ -401,16 +444,20 @@ CL:0000786	plasma cell	HGNC:5480	IGHD	protein	bonemarrow-pelvis v1.3
 CL:0000786	plasma cell	HGNC:5525	IGHG1	gene	bone-marrow v1.6	12193648	human	
 CL:0000786	plasma cell	HGNC:5525	IGHG1	gene	bonemarrow-pelvis v1.3			
 CL:0000786	plasma cell	HGNC:5525	IGHG1	gene	spleen v1.6	15714584|31892341	human	DOI:10.55418/9781933477060
-CL:0000786	plasma cell	HGNC:5525	IGHG1	gene|protein	thymus v1.5	17067941|28459117|32079746	human|mouse|rat	
-CL:0000786	plasma cell	HGNC:5527	IGHG3	gene|protein	thymus v1.5	17067941|28459117|32079746	human|mouse|rat	
-CL:0000786	plasma cell	HGNC:5541	IGHM	gene|protein	spleen v1.6	15714584|31892341	human	DOI:10.55418/9781933477060
+CL:0000786	plasma cell	HGNC:5525	IGHG1	gene	thymus v1.5	17067941|28459117|32079746	human|mouse|rat	
+CL:0000786	plasma cell	HGNC:5525	IGHG1	protein	thymus v1.5	17067941|28459117|32079746	human|mouse|rat	
+CL:0000786	plasma cell	HGNC:5527	IGHG3	gene	thymus v1.5	17067941|28459117|32079746	human|mouse|rat	
+CL:0000786	plasma cell	HGNC:5527	IGHG3	protein	thymus v1.5	17067941|28459117|32079746	human|mouse|rat	
+CL:0000786	plasma cell	HGNC:5541	IGHM	gene	spleen v1.6	15714584|31892341	human	DOI:10.55418/9781933477060
+CL:0000786	plasma cell	HGNC:5541	IGHM	protein	spleen v1.6	15714584|31892341	human	DOI:10.55418/9781933477060
 CL:0000786	plasma cell	HGNC:5541	IGHM	protein	thymus v1.5	17067941|28459117|32079746	human|mouse|rat	
 CL:0000786	plasma cell	HGNC:5713	JCHAIN	gene	spleen v1.6	15714584|31892341	human	DOI:10.55418/9781933477060
 CL:0000786	plasma cell	HGNC:5713	JCHAIN	gene	thymus v1.5	17067941|28459117|32079746	human|mouse|rat	
 CL:0000786	plasma cell	HGNC:5716	IGKC	gene	bone-marrow v1.6	12193648	human	
 CL:0000786	plasma cell	HGNC:5716	IGKC	gene	bonemarrow-pelvis v1.3			
 CL:0000786	plasma cell	HGNC:5716	IGKC	gene	thymus v1.5	17067941|28459117|32079746	human|mouse|rat	
-CL:0000786	plasma cell	HGNC:6119	IRF4	gene|protein	lymph-node v1.4	6364822	human	ISBN:9781933477060
+CL:0000786	plasma cell	HGNC:6119	IRF4	gene	lymph-node v1.4	6364822	human	ISBN:9781933477060
+CL:0000786	plasma cell	HGNC:6119	IRF4	protein	lymph-node v1.4	6364822	human	ISBN:9781933477060
 CL:0000786	plasma cell	HGNC:6119	IRF4	protein	spleen v1.6	15714584|31892341	human	DOI:10.55418/9781933477060
 CL:0000786	plasma cell	HGNC:6148	ITGAL	protein	spleen v1.6	15714584|31892341	human	DOI:10.55418/9781933477060
 CL:0000786	plasma cell	HGNC:7315	MS4A1	protein	lymph-node v1.4	6364822	human	ISBN:9781933477060
@@ -421,15 +468,22 @@ CL:0000786	plasma cell	HGNC:9346	PRDM1	gene	lymph-node v1.4	6364822	human	ISBN:9
 CL:0000787	memory B cell	HGNC:10720	SELL	gene	blood-pelvis v1.4	14730556	human	
 CL:0000787	memory B cell	HGNC:10720	SELL	gene	bone-marrow v1.6	14730556	human	
 CL:0000787	memory B cell	HGNC:10720	SELL	gene	bonemarrow-pelvis v1.3			
-CL:0000787	memory B cell	HGNC:11922	CD27	gene|protein	blood-pelvis v1.4	14730556	human	
-CL:0000787	memory B cell	HGNC:11922	CD27	gene|protein	bone-marrow v1.6	14730556	human	
-CL:0000787	memory B cell	HGNC:11922	CD27	gene|protein	bonemarrow-pelvis v1.3			
+CL:0000787	memory B cell	HGNC:11922	CD27	gene	blood-pelvis v1.4	14730556	human	
+CL:0000787	memory B cell	HGNC:11922	CD27	protein	blood-pelvis v1.4	14730556	human	
+CL:0000787	memory B cell	HGNC:11922	CD27	gene	bone-marrow v1.6	14730556	human	
+CL:0000787	memory B cell	HGNC:11922	CD27	protein	bone-marrow v1.6	14730556	human	
+CL:0000787	memory B cell	HGNC:11922	CD27	gene	bonemarrow-pelvis v1.3			
+CL:0000787	memory B cell	HGNC:11922	CD27	protein	bonemarrow-pelvis v1.3			
 CL:0000787	memory B cell	HGNC:11922	CD27	protein	lymph-node v1.4	6364822	human	ISBN:9781933477381
 CL:0000787	memory B cell	HGNC:11922	CD27	protein	spleen v1.6	16313357|24337546|25827019|31892341	human|mouse|rat	
-CL:0000787	memory B cell	HGNC:1633	CD19	gene|protein	blood-pelvis v1.4	14730556	human	
-CL:0000787	memory B cell	HGNC:1633	CD19	gene|protein	bone-marrow v1.6	14730556	human	
-CL:0000787	memory B cell	HGNC:1633	CD19	gene|protein	bonemarrow-pelvis v1.3			
-CL:0000787	memory B cell	HGNC:1633	CD19	gene|protein	lymph-node v1.4	6364822	human	ISBN:9781933477060|ISBN:9781933477381
+CL:0000787	memory B cell	HGNC:1633	CD19	gene	blood-pelvis v1.4	14730556	human	
+CL:0000787	memory B cell	HGNC:1633	CD19	protein	blood-pelvis v1.4	14730556	human	
+CL:0000787	memory B cell	HGNC:1633	CD19	gene	bone-marrow v1.6	14730556	human	
+CL:0000787	memory B cell	HGNC:1633	CD19	protein	bone-marrow v1.6	14730556	human	
+CL:0000787	memory B cell	HGNC:1633	CD19	gene	bonemarrow-pelvis v1.3			
+CL:0000787	memory B cell	HGNC:1633	CD19	protein	bonemarrow-pelvis v1.3			
+CL:0000787	memory B cell	HGNC:1633	CD19	gene	lymph-node v1.4	6364822	human	ISBN:9781933477060|ISBN:9781933477381
+CL:0000787	memory B cell	HGNC:1633	CD19	protein	lymph-node v1.4	6364822	human	ISBN:9781933477060|ISBN:9781933477381
 CL:0000787	memory B cell	HGNC:1633	CD19	gene	spleen v1.6	16313357|24337546|25827019|31892341	human|mouse|rat	
 CL:0000787	memory B cell	HGNC:1643	CD22	protein	blood-pelvis v1.4	14730556	human	
 CL:0000787	memory B cell	HGNC:1645	CD24	protein	bone-marrow v1.6	14730556	human	
@@ -455,16 +509,21 @@ CL:0000787	memory B cell	HGNC:5525	IGHG1	gene	bone-marrow v1.6	14730556	human
 CL:0000787	memory B cell	HGNC:5525	IGHG1	gene	bonemarrow-pelvis v1.3			
 CL:0000787	memory B cell	HGNC:5541	IGHM	protein	blood-pelvis v1.4	14730556	human	
 CL:0000787	memory B cell	HGNC:5541	IGHM	protein	spleen v1.6	16313357|24337546|25827019|31892341	human|mouse|rat	
-CL:0000787	memory B cell	HGNC:6210	CD82 molecule	gene	blood-pelvis v1.4	14730556	human	
-CL:0000787	memory B cell	HGNC:6210	CD82 molecule	gene	bone-marrow v1.6	14730556	human	
-CL:0000787	memory B cell	HGNC:6210	CD82 molecule	gene	bonemarrow-pelvis v1.3			
+CL:0000787	memory B cell	HGNC:6210	CD82	gene	blood-pelvis v1.4	14730556	human	
+CL:0000787	memory B cell	HGNC:6210	CD82	gene	bone-marrow v1.6	14730556	human	
+CL:0000787	memory B cell	HGNC:6210	CD82	gene	bonemarrow-pelvis v1.3			
 CL:0000787	memory B cell	HGNC:7154	MME	protein	bone-marrow v1.6	14730556	human	
 CL:0000787	memory B cell	HGNC:7154	MME	protein	bonemarrow-pelvis v1.3			
-CL:0000787	memory B cell	HGNC:7315	MS4A1	gene|protein	blood-pelvis v1.4	14730556	human	
-CL:0000787	memory B cell	HGNC:7315	MS4A1	gene|protein	bone-marrow v1.6	14730556	human	
-CL:0000787	memory B cell	HGNC:7315	MS4A1	gene|protein	bonemarrow-pelvis v1.3			
-CL:0000787	memory B cell	HGNC:7315	MS4A1	gene|protein	lymph-node v1.4	6364822	human	ISBN:9781933477060|ISBN:9781933477381
-CL:0000787	memory B cell	HGNC:7315	MS4A1	gene|protein	spleen v1.6	16313357|24337546|25827019|31892341	human|mouse|rat	
+CL:0000787	memory B cell	HGNC:7315	MS4A1	gene	blood-pelvis v1.4	14730556	human	
+CL:0000787	memory B cell	HGNC:7315	MS4A1	protein	blood-pelvis v1.4	14730556	human	
+CL:0000787	memory B cell	HGNC:7315	MS4A1	gene	bone-marrow v1.6	14730556	human	
+CL:0000787	memory B cell	HGNC:7315	MS4A1	protein	bone-marrow v1.6	14730556	human	
+CL:0000787	memory B cell	HGNC:7315	MS4A1	gene	bonemarrow-pelvis v1.3			
+CL:0000787	memory B cell	HGNC:7315	MS4A1	protein	bonemarrow-pelvis v1.3			
+CL:0000787	memory B cell	HGNC:7315	MS4A1	gene	lymph-node v1.4	6364822	human	ISBN:9781933477060|ISBN:9781933477381
+CL:0000787	memory B cell	HGNC:7315	MS4A1	protein	lymph-node v1.4	6364822	human	ISBN:9781933477060|ISBN:9781933477381
+CL:0000787	memory B cell	HGNC:7315	MS4A1	gene	spleen v1.6	16313357|24337546|25827019|31892341	human|mouse|rat	
+CL:0000787	memory B cell	HGNC:7315	MS4A1	protein	spleen v1.6	16313357|24337546|25827019|31892341	human|mouse|rat	
 CL:0000787	memory B cell	HGNC:9666	PTPRC	protein	lymph-node v1.4	6364822	human	ISBN:9781933477060|ISBN:9781933477381
 CL:0000788	naive B cell	HGNC:10658	SDC1	protein	bone-marrow v1.6	31624246	human	
 CL:0000788	naive B cell	HGNC:10658	SDC1	protein	bonemarrow-pelvis v1.3			
@@ -478,9 +537,12 @@ CL:0000788	naive B cell	HGNC:11922	CD27	protein	blood-pelvis v1.4	31624246	human
 CL:0000788	naive B cell	HGNC:11922	CD27	protein	bone-marrow v1.6	31624246	human	
 CL:0000788	naive B cell	HGNC:11922	CD27	protein	bonemarrow-pelvis v1.3			
 CL:0000788	naive B cell	HGNC:11922	CD27	protein	lymph-node v1.4	6364822	human	ISBN:9781933477381
-CL:0000788	naive B cell	HGNC:1633	CD19	gene|protein	blood-pelvis v1.4	31624246	human	
-CL:0000788	naive B cell	HGNC:1633	CD19	gene|protein	bone-marrow v1.6	31624246	human	
-CL:0000788	naive B cell	HGNC:1633	CD19	gene|protein	bonemarrow-pelvis v1.3			
+CL:0000788	naive B cell	HGNC:1633	CD19	gene	blood-pelvis v1.4	31624246	human	
+CL:0000788	naive B cell	HGNC:1633	CD19	protein	blood-pelvis v1.4	31624246	human	
+CL:0000788	naive B cell	HGNC:1633	CD19	gene	bone-marrow v1.6	31624246	human	
+CL:0000788	naive B cell	HGNC:1633	CD19	protein	bone-marrow v1.6	31624246	human	
+CL:0000788	naive B cell	HGNC:1633	CD19	gene	bonemarrow-pelvis v1.3			
+CL:0000788	naive B cell	HGNC:1633	CD19	protein	bonemarrow-pelvis v1.3			
 CL:0000788	naive B cell	HGNC:1633	CD19	gene	lymph-node v1.4	6364822	human	ISBN:9781933477060|ISBN:9781933477381
 CL:0000788	naive B cell	HGNC:1633	CD19	gene	spleen v1.6	24337546|25827019|31892341	human|mouse|rat	
 CL:0000788	naive B cell	HGNC:1633	CD19	protein	thymus v1.5	28459117|32079746	human	
@@ -505,33 +567,42 @@ CL:0000788	naive B cell	HGNC:24692	FCAMR	protein	lymph-node v1.4	6364822	human	I
 CL:0000788	naive B cell	HGNC:3612	FCER2	gene	blood-pelvis v1.4	31624246	human	
 CL:0000788	naive B cell	HGNC:3612	FCER2	gene	bone-marrow v1.6	31624246	human	
 CL:0000788	naive B cell	HGNC:3612	FCER2	gene	bonemarrow-pelvis v1.3			
-CL:0000788	naive B cell	HGNC:3612	FCER2	gene|protein	lymph-node v1.4	6364822	human	ISBN:9781933477060|ISBN:9781933477381
+CL:0000788	naive B cell	HGNC:3612	FCER2	gene	lymph-node v1.4	6364822	human	ISBN:9781933477060|ISBN:9781933477381
+CL:0000788	naive B cell	HGNC:3612	FCER2	protein	lymph-node v1.4	6364822	human	ISBN:9781933477060|ISBN:9781933477381
 CL:0000788	naive B cell	HGNC:3612	FCER2	gene	spleen v1.6	25827019|31892341	human|mouse|rat	
 CL:0000788	naive B cell	HGNC:3612	FCER2	gene	thymus v1.5	28459117|32079746	human	
-CL:0000788	naive B cell	HGNC:4944	HAL-DQB1	gene	thymus v1.5	28459117|32079746	human	
+CL:0000788	naive B cell	HGNC:4944	HLA-DQB1	gene	thymus v1.5	28459117|32079746	human	
 CL:0000788	naive B cell	HGNC:4947	HLA-DRA	gene	lymph-node v1.4	6364822	human	ISBN:9781933477060|ISBN:9781933477381
 CL:0000788	naive B cell	HGNC:4947	HLA-DRA	gene	thymus v1.5	28459117|32079746	human	
 CL:0000788	naive B cell	HGNC:5480	IGHD	protein	blood-pelvis v1.4	31624246	human	
 CL:0000788	naive B cell	HGNC:5480	IGHD	protein	bone-marrow v1.6	31624246	human	
 CL:0000788	naive B cell	HGNC:5480	IGHD	protein	bonemarrow-pelvis v1.3			
-CL:0000788	naive B cell	HGNC:5480	IGHD	gene|protein	lymph-node v1.4	6364822	human	ISBN:9781933477060|ISBN:9781933477381
-CL:0000788	naive B cell	HGNC:5480	IGHD	gene|protein	spleen v1.6	24337546|25827019|31892341	human|mouse|rat	
-CL:0000788	naive B cell	HGNC:5480	IGHD	gene|protein	thymus v1.5	28459117|32079746	human	
+CL:0000788	naive B cell	HGNC:5480	IGHD	gene	lymph-node v1.4	6364822	human	ISBN:9781933477060|ISBN:9781933477381
+CL:0000788	naive B cell	HGNC:5480	IGHD	protein	lymph-node v1.4	6364822	human	ISBN:9781933477060|ISBN:9781933477381
+CL:0000788	naive B cell	HGNC:5480	IGHD	gene	spleen v1.6	25827019|31892341	human|mouse|rat	
+CL:0000788	naive B cell	HGNC:5480	IGHD	protein	spleen v1.6	24337546|25827019|31892341	human|mouse|rat	
+CL:0000788	naive B cell	HGNC:5480	IGHD	gene	thymus v1.5	28459117|32079746	human	
+CL:0000788	naive B cell	HGNC:5480	IGHD	protein	thymus v1.5	28459117|32079746	human	
 CL:0000788	naive B cell	HGNC:5541	IGHM	gene	blood-pelvis v1.4	31624246	human	
 CL:0000788	naive B cell	HGNC:5541	IGHM	gene	bone-marrow v1.6	31624246	human	
 CL:0000788	naive B cell	HGNC:5541	IGHM	gene	bonemarrow-pelvis v1.3			
 CL:0000788	naive B cell	HGNC:5541	IGHM	protein	spleen v1.6	24337546|25827019|31892341	human|mouse|rat	
-CL:0000788	naive B cell	HGNC:5541	IGHM	gene|protein	thymus v1.5	28459117|32079746	human	
+CL:0000788	naive B cell	HGNC:5541	IGHM	gene	thymus v1.5	28459117|32079746	human	
+CL:0000788	naive B cell	HGNC:5541	IGHM	protein	thymus v1.5	28459117|32079746	human	
 CL:0000788	naive B cell	HGNC:591	BIRC3	gene	thymus v1.5	28459117|32079746	human	
 CL:0000788	naive B cell	HGNC:6015	IL4R	gene	spleen v1.6	25827019|31892341	human|mouse|rat	
 CL:0000788	naive B cell	HGNC:7154	MME	protein	blood-pelvis v1.4	31624246	human	
 CL:0000788	naive B cell	HGNC:7154	MME	protein	lymph-node v1.4	6364822	human	ISBN:9781933477060|ISBN:9781933477381
-CL:0000788	naive B cell	HGNC:7315	MS4A1	gene|protein	blood-pelvis v1.4	31624246	human	
+CL:0000788	naive B cell	HGNC:7315	MS4A1	gene	blood-pelvis v1.4	31624246	human	
+CL:0000788	naive B cell	HGNC:7315	MS4A1	protein	blood-pelvis v1.4	31624246	human	
 CL:0000788	naive B cell	HGNC:7315	MS4A1	gene	bone-marrow v1.6	31624246	human	
 CL:0000788	naive B cell	HGNC:7315	MS4A1	gene	bonemarrow-pelvis v1.3			
-CL:0000788	naive B cell	HGNC:7315	MS4A1	gene|protein	lymph-node v1.4	6364822	human	ISBN:9781933477060|ISBN:9781933477381
-CL:0000788	naive B cell	HGNC:7315	MS4A1	gene|protein	spleen v1.6	24337546|25827019|31892341	human|mouse|rat	
-CL:0000788	naive B cell	HGNC:7315	MS4A1	gene|protein	thymus v1.5	28459117|32079746	human	
+CL:0000788	naive B cell	HGNC:7315	MS4A1	gene	lymph-node v1.4	6364822	human	ISBN:9781933477060|ISBN:9781933477381
+CL:0000788	naive B cell	HGNC:7315	MS4A1	protein	lymph-node v1.4	6364822	human	ISBN:9781933477060|ISBN:9781933477381
+CL:0000788	naive B cell	HGNC:7315	MS4A1	gene	spleen v1.6	24337546|25827019|31892341	human|mouse|rat	
+CL:0000788	naive B cell	HGNC:7315	MS4A1	protein	spleen v1.6	24337546|25827019|31892341	human|mouse|rat	
+CL:0000788	naive B cell	HGNC:7315	MS4A1	gene	thymus v1.5	28459117|32079746	human	
+CL:0000788	naive B cell	HGNC:7315	MS4A1	protein	thymus v1.5	28459117|32079746	human	
 CL:0000788	naive B cell	HGNC:8619	PAX5	gene	blood-pelvis v1.4	31624246	human	
 CL:0000788	naive B cell	HGNC:8619	PAX5	gene	bone-marrow v1.6	31624246	human	
 CL:0000788	naive B cell	HGNC:8619	PAX5	gene	bonemarrow-pelvis v1.3			
@@ -562,7 +633,7 @@ CL:0000798	gamma-delta T cell	HGNC:1674	CD3E	protein	thymus v1.5	24489097|320797
 CL:0000798	gamma-delta T cell	HGNC:1675	CD3G	protein	lymph-node v1.4	31559018		
 CL:0000798	gamma-delta T cell	HGNC:18874	LAT	gene	thymus v1.5	24489097|32079746	human	
 CL:0000798	gamma-delta T cell	HGNC:29109	TESPA1	gene	thymus v1.5	24489097|32079746	human	
-CL:0000798	gamma-delta T cell	HGNC:307	AES	gene	thymus v1.5	24489097|32079746	human	
+CL:0000798	gamma-delta T cell	HGNC:307	TLE5	gene	thymus v1.5	24489097|32079746	human	
 CL:0000798	gamma-delta T cell	HGNC:3619	FCGR3A	gene	spleen v1.6	27521270|31892341	human|mouse	
 CL:0000798	gamma-delta T cell	HGNC:3621	FCGRT	gene	thymus v1.5	24489097|32079746	human	
 CL:0000798	gamma-delta T cell	HGNC:533	ANXA1	gene	thymus v1.5	24489097|32079746	human	
@@ -574,28 +645,30 @@ CL:0000809	double-positive, alpha-beta thymocyte	HGNC:11922	CD27	protein	thymus 
 CL:0000809	double-positive, alpha-beta thymocyte	HGNC:12556	UHRF1	gene	thymus v1.5	30949166|32079746	human	
 CL:0000809	double-positive, alpha-beta thymocyte	HGNC:14240	SMPD3	gene	thymus v1.5	30949166|32079746	human	
 CL:0000809	double-positive, alpha-beta thymocyte	HGNC:14415	ELOVL4	gene	thymus v1.5	30949166|32079746	human	
-CL:0000809	double-positive, alpha-beta thymocyte	HGNC:1634	CD1A	gene|protein	thymus v1.5	30949166|32079746	human	
+CL:0000809	double-positive, alpha-beta thymocyte	HGNC:1634	CD1A	gene	thymus v1.5	30949166|32079746	human	
+CL:0000809	double-positive, alpha-beta thymocyte	HGNC:1634	CD1A	protein	thymus v1.5	30949166|32079746	human	
 CL:0000809	double-positive, alpha-beta thymocyte	HGNC:1635	CD1B	gene	thymus v1.5	30949166|32079746	human	
 CL:0000809	double-positive, alpha-beta thymocyte	HGNC:1638	CD1E	gene	thymus v1.5	30949166|32079746	human	
 CL:0000809	double-positive, alpha-beta thymocyte	HGNC:1678	CD4	protein	thymus v1.5	30949166|32079746	human	
 CL:0000809	double-positive, alpha-beta thymocyte	HGNC:1685	CD5	protein	thymus v1.5	30949166|32079746	human	
 CL:0000809	double-positive, alpha-beta thymocyte	HGNC:1694	CD69	protein	thymus v1.5	30949166|32079746	human	
 CL:0000809	double-positive, alpha-beta thymocyte	HGNC:1695	CD7	protein	thymus v1.5	30949166|32079746	human	
-CL:0000809	double-positive, alpha-beta thymocyte	HGNC:1706	CD8A	gene|protein	thymus v1.5	30949166|32079746	human	
+CL:0000809	double-positive, alpha-beta thymocyte	HGNC:1706	CD8A	gene	thymus v1.5	30949166|32079746	human	
+CL:0000809	double-positive, alpha-beta thymocyte	HGNC:1706	CD8A	protein	thymus v1.5	30949166|32079746	human	
 CL:0000809	double-positive, alpha-beta thymocyte	HGNC:1707	CD8B	gene	thymus v1.5	30949166|32079746	human	
 CL:0000809	double-positive, alpha-beta thymocyte	HGNC:26009	SH3TC1	gene	thymus v1.5	30949166|32079746	human	
-CL:0000815	regulatory T cell	HGNC:11910	TNF receptor superfamily member 25	gene	blood-pelvis v1.4			
-CL:0000815	regulatory T cell	HGNC:11910	TNF receptor superfamily member 25	gene	bone-marrow v1.6			
-CL:0000815	regulatory T cell	HGNC:11910	TNF receptor superfamily member 25	gene	bonemarrow-pelvis v1.3			
-CL:0000815	regulatory T cell	HGNC:11918	TNF receptor superfamily member 4	gene	blood-pelvis v1.4			
-CL:0000815	regulatory T cell	HGNC:11918	TNF receptor superfamily member 4	gene	bone-marrow v1.6			
-CL:0000815	regulatory T cell	HGNC:11918	TNF receptor superfamily member 4	gene	bonemarrow-pelvis v1.3			
+CL:0000815	regulatory T cell	HGNC:11910	TNFRSF25	gene	blood-pelvis v1.4			
+CL:0000815	regulatory T cell	HGNC:11910	TNFRSF25	gene	bone-marrow v1.6			
+CL:0000815	regulatory T cell	HGNC:11910	TNFRSF25	gene	bonemarrow-pelvis v1.3			
+CL:0000815	regulatory T cell	HGNC:11918	TNFRSF4	gene	blood-pelvis v1.4			
+CL:0000815	regulatory T cell	HGNC:11918	TNFRSF4	gene	bone-marrow v1.6			
+CL:0000815	regulatory T cell	HGNC:11918	TNFRSF4	gene	bonemarrow-pelvis v1.3			
 CL:0000815	regulatory T cell	HGNC:12029	TRAC	gene	blood-pelvis v1.4			
 CL:0000815	regulatory T cell	HGNC:12029	TRAC	gene	bone-marrow v1.6			
 CL:0000815	regulatory T cell	HGNC:12029	TRAC	gene	bonemarrow-pelvis v1.3			
-CL:0000815	regulatory T cell	HGNC:12156	T cell receptor beta constant 1	gene	blood-pelvis v1.4			
-CL:0000815	regulatory T cell	HGNC:12156	T cell receptor beta constant 1	gene	bone-marrow v1.6			
-CL:0000815	regulatory T cell	HGNC:12156	T cell receptor beta constant 1	gene	bonemarrow-pelvis v1.3			
+CL:0000815	regulatory T cell	HGNC:12156	TRBC1	gene	blood-pelvis v1.4			
+CL:0000815	regulatory T cell	HGNC:12156	TRBC1	gene	bone-marrow v1.6			
+CL:0000815	regulatory T cell	HGNC:12156	TRBC1	gene	bonemarrow-pelvis v1.3			
 CL:0000815	regulatory T cell	HGNC:1607	CCR6	gene	blood-pelvis v1.4			
 CL:0000815	regulatory T cell	HGNC:1607	CCR6	gene	bone-marrow v1.6			
 CL:0000815	regulatory T cell	HGNC:1607	CCR6	gene	bonemarrow-pelvis v1.3			
@@ -614,25 +687,30 @@ CL:0000815	regulatory T cell	HGNC:2505	CTLA4	gene	lymph-node v1.4	29180490	human
 CL:0000815	regulatory T cell	HGNC:26838	TIGIT	gene	blood-pelvis v1.4			
 CL:0000815	regulatory T cell	HGNC:26838	TIGIT	gene	bone-marrow v1.6			
 CL:0000815	regulatory T cell	HGNC:26838	TIGIT	gene	bonemarrow-pelvis v1.3			
-CL:0000815	regulatory T cell	HGNC:30698	T cell receptor associated transmembrane adaptor 1	gene	blood-pelvis v1.4			
-CL:0000815	regulatory T cell	HGNC:30698	T cell receptor associated transmembrane adaptor 1	gene	bone-marrow v1.6			
-CL:0000815	regulatory T cell	HGNC:30698	T cell receptor associated transmembrane adaptor 1	gene	bonemarrow-pelvis v1.3			
+CL:0000815	regulatory T cell	HGNC:30698	TRAT1	gene	blood-pelvis v1.4			
+CL:0000815	regulatory T cell	HGNC:30698	TRAT1	gene	bone-marrow v1.6			
+CL:0000815	regulatory T cell	HGNC:30698	TRAT1	gene	bonemarrow-pelvis v1.3			
 CL:0000815	regulatory T cell	HGNC:6008	IL2RA	protein	blood-pelvis v1.4			
-CL:0000815	regulatory T cell	HGNC:6008	IL2RA	gene|protein	lymph-node v1.4	29180490	human	ISBN:9781933477060
-CL:0000815	regulatory T cell	HGNC:6008	IL2RA	gene|protein	spleen v1.6	23260195|26122357|31892341	human	
+CL:0000815	regulatory T cell	HGNC:6008	IL2RA	gene	lymph-node v1.4	29180490	human	ISBN:9781933477060
+CL:0000815	regulatory T cell	HGNC:6008	IL2RA	protein	lymph-node v1.4	29180490	human	ISBN:9781933477060
+CL:0000815	regulatory T cell	HGNC:6008	IL2RA	gene	spleen v1.6	23260195|26122357|31892341	human	
+CL:0000815	regulatory T cell	HGNC:6008	IL2RA	protein	spleen v1.6	23260195|26122357|31892341	human	
 CL:0000815	regulatory T cell	HGNC:6024	IL7R	gene	blood-pelvis v1.4			
 CL:0000815	regulatory T cell	HGNC:6024	IL7R	gene	bone-marrow v1.6			
 CL:0000815	regulatory T cell	HGNC:6024	IL7R	gene	bonemarrow-pelvis v1.3			
 CL:0000815	regulatory T cell	HGNC:6024	IL7R	protein	spleen v1.6	23260195|26122357|31892341	human	
-CL:0000815	regulatory T cell	HGNC:6106	FOXP3	gene|protein	blood-pelvis v1.4			
+CL:0000815	regulatory T cell	HGNC:6106	FOXP3	gene	blood-pelvis v1.4			
+CL:0000815	regulatory T cell	HGNC:6106	FOXP3	protein	blood-pelvis v1.4			
 CL:0000815	regulatory T cell	HGNC:6106	FOXP3	gene	bone-marrow v1.6			
 CL:0000815	regulatory T cell	HGNC:6106	FOXP3	gene	bonemarrow-pelvis v1.3			
-CL:0000815	regulatory T cell	HGNC:6106	FOXP3	gene|protein	lymph-node v1.4	29180490	human	ISBN:9781933477060
+CL:0000815	regulatory T cell	HGNC:6106	FOXP3	gene	lymph-node v1.4	29180490	human	ISBN:9781933477060
+CL:0000815	regulatory T cell	HGNC:6106	FOXP3	protein	lymph-node v1.4	29180490	human	ISBN:9781933477060
 CL:0000815	regulatory T cell	HGNC:6106	FOXP3	gene	palatine-tonsil v1.2			
-CL:0000815	regulatory T cell	HGNC:6106	FOXP3	gene|protein	spleen v1.6	23260195|26122357|31892341	human	
-CL:0000815	regulatory T cell	HGNC:636	aquaporin 3 (Gill blood group)	gene	blood-pelvis v1.4			
-CL:0000815	regulatory T cell	HGNC:636	aquaporin 3 (Gill blood group)	gene	bone-marrow v1.6			
-CL:0000815	regulatory T cell	HGNC:636	aquaporin 3 (Gill blood group)	gene	bonemarrow-pelvis v1.3			
+CL:0000815	regulatory T cell	HGNC:6106	FOXP3	gene	spleen v1.6	23260195|26122357|31892341	human	
+CL:0000815	regulatory T cell	HGNC:6106	FOXP3	protein	spleen v1.6	23260195|26122357|31892341	human	
+CL:0000815	regulatory T cell	HGNC:636	AQP3	gene	blood-pelvis v1.4			
+CL:0000815	regulatory T cell	HGNC:636	AQP3	gene	bone-marrow v1.6			
+CL:0000815	regulatory T cell	HGNC:636	AQP3	gene	bonemarrow-pelvis v1.3			
 CL:0000815	regulatory T cell	HGNC:6711	LTB	gene	blood-pelvis v1.4			
 CL:0000815	regulatory T cell	HGNC:6711	LTB	gene	bone-marrow v1.6			
 CL:0000815	regulatory T cell	HGNC:6711	LTB	gene	bonemarrow-pelvis v1.3			
@@ -640,9 +718,12 @@ CL:0000815	regulatory T cell	HGNC:7107	MKI67	protein	palatine-tonsil v1.2
 CL:0000815	regulatory T cell	HGNC:9666	PTPRC	protein	spleen v1.6	23260195|26122357|31892341	human	
 CL:0000816	immature B cell	HGNC:11922	CD27	protein	bone-marrow v1.6	23087687		
 CL:0000816	immature B cell	HGNC:11922	CD27	protein	bonemarrow-pelvis v1.3			
-CL:0000816	immature B cell	HGNC:1633	CD19	gene|protein	blood-pelvis v1.4	23087687		
-CL:0000816	immature B cell	HGNC:1633	CD19	gene|protein	bone-marrow v1.6	23087687		
-CL:0000816	immature B cell	HGNC:1633	CD19	gene|protein	bonemarrow-pelvis v1.3			
+CL:0000816	immature B cell	HGNC:1633	CD19	gene	blood-pelvis v1.4	23087687		
+CL:0000816	immature B cell	HGNC:1633	CD19	protein	blood-pelvis v1.4	23087687		
+CL:0000816	immature B cell	HGNC:1633	CD19	gene	bone-marrow v1.6	23087687		
+CL:0000816	immature B cell	HGNC:1633	CD19	protein	bone-marrow v1.6	23087687		
+CL:0000816	immature B cell	HGNC:1633	CD19	gene	bonemarrow-pelvis v1.3			
+CL:0000816	immature B cell	HGNC:1633	CD19	protein	bonemarrow-pelvis v1.3			
 CL:0000816	immature B cell	HGNC:1643	CD22	protein	bone-marrow v1.6	23087687		
 CL:0000816	immature B cell	HGNC:1643	CD22	protein	bonemarrow-pelvis v1.3			
 CL:0000816	immature B cell	HGNC:2336	CR2	protein	bone-marrow v1.6	23087687		
@@ -650,19 +731,26 @@ CL:0000816	immature B cell	HGNC:2336	CR2	protein	bonemarrow-pelvis v1.3
 CL:0000816	immature B cell	HGNC:5480	IGHD	protein	blood-pelvis v1.4	23087687		
 CL:0000816	immature B cell	HGNC:5480	IGHD	protein	bone-marrow v1.6	23087687		
 CL:0000816	immature B cell	HGNC:5480	IGHD	protein	bonemarrow-pelvis v1.3			
-CL:0000816	immature B cell	HGNC:5541	IGHM	gene|protein	blood-pelvis v1.4	23087687		
-CL:0000816	immature B cell	HGNC:5541	IGHM	gene|protein	bone-marrow v1.6	23087687		
-CL:0000816	immature B cell	HGNC:5541	IGHM	gene|protein	bonemarrow-pelvis v1.3			
+CL:0000816	immature B cell	HGNC:5541	IGHM	gene	blood-pelvis v1.4	23087687		
+CL:0000816	immature B cell	HGNC:5541	IGHM	protein	blood-pelvis v1.4	23087687		
+CL:0000816	immature B cell	HGNC:5541	IGHM	gene	bone-marrow v1.6	23087687		
+CL:0000816	immature B cell	HGNC:5541	IGHM	protein	bone-marrow v1.6	23087687		
+CL:0000816	immature B cell	HGNC:5541	IGHM	gene	bonemarrow-pelvis v1.3			
+CL:0000816	immature B cell	HGNC:5541	IGHM	protein	bonemarrow-pelvis v1.3			
 CL:0000816	immature B cell	HGNC:7154	MME	protein	blood-pelvis v1.4	23087687		
-CL:0000816	immature B cell	HGNC:7315	MS4A1	gene|protein	blood-pelvis v1.4	23087687		
-CL:0000816	immature B cell	HGNC:7315	MS4A1	gene|protein	bone-marrow v1.6	23087687		
-CL:0000816	immature B cell	HGNC:7315	MS4A1	gene|protein	bonemarrow-pelvis v1.3			
+CL:0000816	immature B cell	HGNC:7315	MS4A1	gene	blood-pelvis v1.4	23087687		
+CL:0000816	immature B cell	HGNC:7315	MS4A1	protein	blood-pelvis v1.4	23087687		
+CL:0000816	immature B cell	HGNC:7315	MS4A1	gene	bone-marrow v1.6	23087687		
+CL:0000816	immature B cell	HGNC:7315	MS4A1	protein	bone-marrow v1.6	23087687		
+CL:0000816	immature B cell	HGNC:7315	MS4A1	gene	bonemarrow-pelvis v1.3			
+CL:0000816	immature B cell	HGNC:7315	MS4A1	protein	bonemarrow-pelvis v1.3			
 CL:0000816	immature B cell	HGNC:8619	PAX5	gene	blood-pelvis v1.4	23087687		
 CL:0000816	immature B cell	HGNC:8619	PAX5	gene	bone-marrow v1.6	23087687		
 CL:0000816	immature B cell	HGNC:8619	PAX5	gene	bonemarrow-pelvis v1.3			
-CL:0000817	precursor B cell	HGNC:12665	VPREB1	gene	bone-marrow v1.6	30243574	human	
-CL:0000817	precursor B cell	HGNC:1633	CD19	gene|protein	bone-marrow v1.6	30243574	human	
-CL:0000817	precursor B cell	HGNC:1633	CD19	gene|protein	bonemarrow-pelvis v1.3			
+CL:0000817	precursor B cell	HGNC:1633	CD19	gene	bone-marrow v1.6	30243574	human	
+CL:0000817	precursor B cell	HGNC:1633	CD19	protein	bone-marrow v1.6	30243574	human	
+CL:0000817	precursor B cell	HGNC:1633	CD19	gene	bonemarrow-pelvis v1.3			
+CL:0000817	precursor B cell	HGNC:1633	CD19	protein	bonemarrow-pelvis v1.3			
 CL:0000817	precursor B cell	HGNC:1662	CD34	protein	bone-marrow v1.6	30243574	human	
 CL:0000817	precursor B cell	HGNC:1662	CD34	protein	bonemarrow-pelvis v1.3			
 CL:0000817	precursor B cell	HGNC:5480	IGHD	gene	bone-marrow v1.6	30243574	human	
@@ -675,13 +763,13 @@ CL:0000817	precursor B cell	HGNC:7154	MME	protein	bone-marrow v1.6	30243574	huma
 CL:0000817	precursor B cell	HGNC:7154	MME	protein	bonemarrow-pelvis v1.3			
 CL:0000817	precursor B cell	HGNC:8619	PAX5	gene	bone-marrow v1.6	30243574	human	
 CL:0000817	precursor B cell	HGNC:8619	PAX5	gene	bonemarrow-pelvis v1.3			
-CL:0000818	transitional stage B cell	HGNC:1004	BAF chromatin remodeling complex subunit BCL7A	gene	blood-pelvis v1.4	12193648	human	
-CL:0000818	transitional stage B cell	HGNC:1004	BAF chromatin remodeling complex subunit BCL7A	gene	bone-marrow v1.6	12193648	human	
-CL:0000818	transitional stage B cell	HGNC:1004	BAF chromatin remodeling complex subunit BCL7A	gene	bonemarrow-pelvis v1.3			
+CL:0000818	transitional stage B cell	HGNC:1004	BCL7A	gene	blood-pelvis v1.4	12193648	human	
+CL:0000818	transitional stage B cell	HGNC:1004	BCL7A	gene	bone-marrow v1.6	12193648	human	
+CL:0000818	transitional stage B cell	HGNC:1004	BCL7A	gene	bonemarrow-pelvis v1.3			
 CL:0000818	transitional stage B cell	HGNC:10639	CXCL13	protein	spleen v1.6	11809735|25827019|31892341	human|mouse|rat	
-CL:0000818	transitional stage B cell	HGNC:11200	SRY-box transcription factor 4	gene	blood-pelvis v1.4	12193648	human	
-CL:0000818	transitional stage B cell	HGNC:11200	SRY-box transcription factor 4	gene	bone-marrow v1.6	12193648	human	
-CL:0000818	transitional stage B cell	HGNC:11200	SRY-box transcription factor 4	gene	bonemarrow-pelvis v1.3			
+CL:0000818	transitional stage B cell	HGNC:11200	SOX4	gene	blood-pelvis v1.4	12193648	human	
+CL:0000818	transitional stage B cell	HGNC:11200	SOX4	gene	bone-marrow v1.6	12193648	human	
+CL:0000818	transitional stage B cell	HGNC:11200	SOX4	gene	bonemarrow-pelvis v1.3			
 CL:0000818	transitional stage B cell	HGNC:11648	TCL1A	gene	blood-pelvis v1.4	12193648	human	
 CL:0000818	transitional stage B cell	HGNC:11648	TCL1A	gene	bone-marrow v1.6	12193648	human	
 CL:0000818	transitional stage B cell	HGNC:11648	TCL1A	gene	bonemarrow-pelvis v1.3			
@@ -699,7 +787,8 @@ CL:0000818	transitional stage B cell	HGNC:1633	CD19	gene	spleen v1.6	11809735|25
 CL:0000818	transitional stage B cell	HGNC:1636	CD1C	protein	bone-marrow v1.6	12193648	human	
 CL:0000818	transitional stage B cell	HGNC:1636	CD1C	protein	bonemarrow-pelvis v1.3			
 CL:0000818	transitional stage B cell	HGNC:1643	CD22	protein	blood-pelvis v1.4	12193648	human	
-CL:0000818	transitional stage B cell	HGNC:1645	CD24	gene|protein	blood-pelvis v1.4	12193648	human	
+CL:0000818	transitional stage B cell	HGNC:1645	CD24	gene	blood-pelvis v1.4	12193648	human	
+CL:0000818	transitional stage B cell	HGNC:1645	CD24	protein	blood-pelvis v1.4	12193648	human	
 CL:0000818	transitional stage B cell	HGNC:1645	CD24	gene	bone-marrow v1.6	12193648	human	
 CL:0000818	transitional stage B cell	HGNC:1645	CD24	gene	bonemarrow-pelvis v1.3			
 CL:0000818	transitional stage B cell	HGNC:1667	CD38	protein	blood-pelvis v1.4	12193648	human	
@@ -707,9 +796,9 @@ CL:0000818	transitional stage B cell	HGNC:1674	CD3E	protein	bone-marrow v1.6	121
 CL:0000818	transitional stage B cell	HGNC:1674	CD3E	protein	bonemarrow-pelvis v1.3			
 CL:0000818	transitional stage B cell	HGNC:1685	CD5	protein	blood-pelvis v1.4	12193648	human	
 CL:0000818	transitional stage B cell	HGNC:1698	CD79A	gene	spleen v1.6	11809735|25827019|31892341	human|mouse|rat	
-CL:0000818	transitional stage B cell	HGNC:18504	Fc receptor like A	gene	blood-pelvis v1.4	12193648	human	
-CL:0000818	transitional stage B cell	HGNC:18504	Fc receptor like A	gene	bone-marrow v1.6	12193648	human	
-CL:0000818	transitional stage B cell	HGNC:18504	Fc receptor like A	gene	bonemarrow-pelvis v1.3			
+CL:0000818	transitional stage B cell	HGNC:18504	FCRLA	gene	blood-pelvis v1.4	12193648	human	
+CL:0000818	transitional stage B cell	HGNC:18504	FCRLA	gene	bone-marrow v1.6	12193648	human	
+CL:0000818	transitional stage B cell	HGNC:18504	FCRLA	gene	bonemarrow-pelvis v1.3			
 CL:0000818	transitional stage B cell	HGNC:2334	CR1	protein	spleen v1.6	11809735|25827019|31892341	human|mouse|rat	
 CL:0000818	transitional stage B cell	HGNC:2336	CR2	protein	blood-pelvis v1.4	12193648	human	
 CL:0000818	transitional stage B cell	HGNC:2336	CR2	protein	spleen v1.6	11809735|25827019|31892341	human|mouse|rat	
@@ -718,13 +807,13 @@ CL:0000818	transitional stage B cell	HGNC:2561	CXCR4	gene	spleen v1.6	11809735|3
 CL:0000818	transitional stage B cell	HGNC:26705	CLEC9A	protein	bone-marrow v1.6	12193648	human	
 CL:0000818	transitional stage B cell	HGNC:26705	CLEC9A	protein	bonemarrow-pelvis v1.3			
 CL:0000818	transitional stage B cell	HGNC:29602	PDPN	protein	spleen v1.6	11809735|25827019|31892341	human|mouse|rat	
-CL:0000818	transitional stage B cell	HGNC:3612	FCER2	gene|protein	spleen v1.6	11809735|25827019|31892341|32351704	human|mouse|rat	
+CL:0000818	transitional stage B cell	HGNC:3612	FCER2	gene	spleen v1.6	11809735|32351704	mouse	
+CL:0000818	transitional stage B cell	HGNC:3612	FCER2	protein	spleen v1.6	11809735|25827019|31892341|32351704	human|mouse|rat	
 CL:0000818	transitional stage B cell	HGNC:3619	FCGR3A	protein	bone-marrow v1.6	12193648	human	
 CL:0000818	transitional stage B cell	HGNC:3619	FCGR3A	protein	bonemarrow-pelvis v1.3			
-CL:0000818	transitional stage B cell	HGNC:38476	immunoglobulin lambda like polypeptide 5	gene	blood-pelvis v1.4	12193648	human	
-CL:0000818	transitional stage B cell	HGNC:38476	immunoglobulin lambda like polypeptide 5	gene	bone-marrow v1.6	12193648	human	
-CL:0000818	transitional stage B cell	HGNC:38476	immunoglobulin lambda like polypeptide 5	gene	bonemarrow-pelvis v1.3			
-CL:0000818	transitional stage B cell	HGNC:4947	HLA-DRA	protein	bone-marrow v1.6	12193648	human	
+CL:0000818	transitional stage B cell	HGNC:38476	IGLL5	gene	blood-pelvis v1.4	12193648	human	
+CL:0000818	transitional stage B cell	HGNC:38476	IGLL5	gene	bone-marrow v1.6	12193648	human	
+CL:0000818	transitional stage B cell	HGNC:38476	IGLL5	gene	bonemarrow-pelvis v1.3			
 CL:0000818	transitional stage B cell	HGNC:5344	ICAM1	protein	spleen v1.6	11809735|25827019|31892341	human|mouse|rat	
 CL:0000818	transitional stage B cell	HGNC:5480	IGHD	protein	blood-pelvis v1.4	12193648	human	
 CL:0000818	transitional stage B cell	HGNC:5480	IGHD	gene	spleen v1.6	11809735|32351704	mouse	
@@ -737,7 +826,8 @@ CL:0000818	transitional stage B cell	HGNC:6152	ITGAX	protein	bone-marrow v1.6	12
 CL:0000818	transitional stage B cell	HGNC:6152	ITGAX	protein	bonemarrow-pelvis v1.3			
 CL:0000818	transitional stage B cell	HGNC:7154	MME	protein	blood-pelvis v1.4	12193648	human	
 CL:0000818	transitional stage B cell	HGNC:7315	MS4A1	protein	blood-pelvis v1.4	12193648	human	
-CL:0000818	transitional stage B cell	HGNC:7315	MS4A1	gene|protein	spleen v1.6	11809735|25827019|31892341|32351704	human|mouse|rat	
+CL:0000818	transitional stage B cell	HGNC:7315	MS4A1	gene	spleen v1.6	11809735|25827019|31892341	human|mouse|rat	
+CL:0000818	transitional stage B cell	HGNC:7315	MS4A1	protein	spleen v1.6	11809735|25827019|31892341|32351704	human|mouse|rat	
 CL:0000818	transitional stage B cell	HGNC:7656	NCAM1	protein	bone-marrow v1.6	12193648	human	
 CL:0000818	transitional stage B cell	HGNC:7656	NCAM1	protein	bonemarrow-pelvis v1.3			
 CL:0000818	transitional stage B cell	HGNC:7809	NGFR	protein	spleen v1.6	11809735|25827019|31892341	human|mouse|rat	
@@ -752,16 +842,16 @@ CL:0000824	mature natural killer cell	HGNC:1678	CD4	protein	bone-marrow v1.6
 CL:0000824	mature natural killer cell	HGNC:1678	CD4	protein	bonemarrow-pelvis v1.3			
 CL:0000824	mature natural killer cell	HGNC:1706	CD8A	protein	bone-marrow v1.6			
 CL:0000824	mature natural killer cell	HGNC:1706	CD8A	protein	bonemarrow-pelvis v1.3			
-CL:0000824	mature natural killer cell	HGNC:2064	chloride intracellular channel 3	gene	blood-pelvis v1.4			
-CL:0000824	mature natural killer cell	HGNC:2064	chloride intracellular channel 3	gene	bone-marrow v1.6			
-CL:0000824	mature natural killer cell	HGNC:2064	chloride intracellular channel 3	gene	bonemarrow-pelvis v1.3			
+CL:0000824	mature natural killer cell	HGNC:2064	CLIC3	gene	blood-pelvis v1.4			
+CL:0000824	mature natural killer cell	HGNC:2064	CLIC3	gene	bone-marrow v1.6			
+CL:0000824	mature natural killer cell	HGNC:2064	CLIC3	gene	bonemarrow-pelvis v1.3			
 CL:0000824	mature natural killer cell	HGNC:2479	CST7	gene	blood-pelvis v1.4			
 CL:0000824	mature natural killer cell	HGNC:2479	CST7	gene	bone-marrow v1.6			
 CL:0000824	mature natural killer cell	HGNC:2479	CST7	gene	bonemarrow-pelvis v1.3			
 CL:0000824	mature natural killer cell	HGNC:2505	CTLA4	protein	bone-marrow v1.6			
 CL:0000824	mature natural killer cell	HGNC:2505	CTLA4	protein	bonemarrow-pelvis v1.3			
-CL:0000824	mature natural killer cell	HGNC:3339	ADGRG1	gene	bone-marrow v1.6			
-CL:0000824	mature natural killer cell	HGNC:3619	FCGR3A	gene|protein	blood-pelvis v1.4			
+CL:0000824	mature natural killer cell	HGNC:3619	FCGR3A	gene	blood-pelvis v1.4			
+CL:0000824	mature natural killer cell	HGNC:3619	FCGR3A	protein	blood-pelvis v1.4			
 CL:0000824	mature natural killer cell	HGNC:3619	FCGR3A	gene	bone-marrow v1.6			
 CL:0000824	mature natural killer cell	HGNC:3619	FCGR3A	gene	bonemarrow-pelvis v1.3			
 CL:0000824	mature natural killer cell	HGNC:4708	GZMA	gene	blood-pelvis v1.4			
@@ -784,7 +874,8 @@ CL:0000824	mature natural killer cell	HGNC:921	B3GAT1	protein	blood-pelvis v1.4
 CL:0000824	mature natural killer cell	HGNC:9360	PRF1	gene	blood-pelvis v1.4			
 CL:0000824	mature natural killer cell	HGNC:9360	PRF1	gene	bone-marrow v1.6			
 CL:0000824	mature natural killer cell	HGNC:9360	PRF1	gene	bonemarrow-pelvis v1.3			
-CL:0000840	immature conventional dendritic cell	HGNC:10875	SIGLEC6	gene|protein	blood-pelvis v1.4	15198950	human	
+CL:0000840	immature conventional dendritic cell	HGNC:10875	SIGLEC6	gene	blood-pelvis v1.4	15198950	human	
+CL:0000840	immature conventional dendritic cell	HGNC:10875	SIGLEC6	protein	blood-pelvis v1.4	15198950	human	
 CL:0000840	immature conventional dendritic cell	HGNC:10875	SIGLEC6	gene	bone-marrow v1.6	15198950	human	
 CL:0000840	immature conventional dendritic cell	HGNC:10875	SIGLEC6	gene	bonemarrow-pelvis v1.3			
 CL:0000840	immature conventional dendritic cell	HGNC:11763	TFRC	protein	bone-marrow v1.6	15198950	human	
@@ -800,16 +891,15 @@ CL:0000840	immature conventional dendritic cell	HGNC:1674	CD3E	protein	blood-pel
 CL:0000840	immature conventional dendritic cell	HGNC:3349	ENG	protein	bone-marrow v1.6	15198950	human	
 CL:0000840	immature conventional dendritic cell	HGNC:3349	ENG	protein	bonemarrow-pelvis v1.3			
 CL:0000840	immature conventional dendritic cell	HGNC:3619	FCGR3A	protein	blood-pelvis v1.4	15198950	human	
-CL:0000840	immature conventional dendritic cell	HGNC:3797	FOSL1	gene	bone-marrow v1.6	15198950	human	
 CL:0000840	immature conventional dendritic cell	HGNC:4702	GYPA	protein	bone-marrow v1.6	15198950	human	
 CL:0000840	immature conventional dendritic cell	HGNC:4702	GYPA	protein	bonemarrow-pelvis v1.3			
-CL:0000840	immature conventional dendritic cell	HGNC:4947	HLA-DRA	protein	blood-pelvis v1.4	15198950	human	
 CL:0000840	immature conventional dendritic cell	HGNC:6012	IL3RA	protein	blood-pelvis v1.4	15198950	human	
 CL:0000840	immature conventional dendritic cell	HGNC:6152	ITGAX	protein	blood-pelvis v1.4	15198950	human	
 CL:0000840	immature conventional dendritic cell	HGNC:6342	KIT	protein	bone-marrow v1.6	15198950	human	
 CL:0000840	immature conventional dendritic cell	HGNC:6342	KIT	protein	bonemarrow-pelvis v1.3			
 CL:0000840	immature conventional dendritic cell	HGNC:7656	NCAM1	protein	blood-pelvis v1.4	15198950	human	
-CL:0000840	immature conventional dendritic cell	HGNC:905	AXL	gene|protein	blood-pelvis v1.4	15198950	human	
+CL:0000840	immature conventional dendritic cell	HGNC:905	AXL	gene	blood-pelvis v1.4	15198950	human	
+CL:0000840	immature conventional dendritic cell	HGNC:905	AXL	protein	blood-pelvis v1.4	15198950	human	
 CL:0000840	immature conventional dendritic cell	HGNC:905	AXL	gene	bone-marrow v1.6	15198950	human	
 CL:0000840	immature conventional dendritic cell	HGNC:905	AXL	gene	bonemarrow-pelvis v1.3			
 CL:0000840	immature conventional dendritic cell	HGNC:9666	PTPRC	protein	bone-marrow v1.6	15198950	human	
@@ -832,12 +922,14 @@ CL:0000844	germinal center B cell	HGNC:7315	MS4A1	protein	palatine-tonsil v1.2
 CL:0000844	germinal center B cell	HGNC:7315	MS4A1	protein	spleen v1.6	3516840|4040884|31892341|32187186	human	
 CL:0000844	germinal center B cell	HGNC:8760	PDCD1	protein	palatine-tonsil v1.2			
 CL:0000845	marginal zone B cell of spleen	HGNC:11922	CD27	protein	spleen v1.6	15191950|25827019	human|mouse|rat	
-CL:0000845	marginal zone B cell of spleen	HGNC:1636	CD1C	gene|protein	spleen v1.6	15191950|25827019	human|mouse|rat	
+CL:0000845	marginal zone B cell of spleen	HGNC:1636	CD1C	gene	spleen v1.6	15191950|25827019	human|mouse|rat	
+CL:0000845	marginal zone B cell of spleen	HGNC:1636	CD1C	protein	spleen v1.6	15191950|25827019	human|mouse|rat	
 CL:0000845	marginal zone B cell of spleen	HGNC:1637	CD1D	gene	spleen v1.6	15191950|25827019	human|mouse|rat	
 CL:0000845	marginal zone B cell of spleen	HGNC:2336	CR2	protein	spleen v1.6	15191950|25827019	human|mouse|rat	
 CL:0000845	marginal zone B cell of spleen	HGNC:3612	FCER2	protein	spleen v1.6	15191950|25827019	human|mouse|rat	
 CL:0000845	marginal zone B cell of spleen	HGNC:5480	IGHD	protein	spleen v1.6	15191950|25827019	human|mouse|rat	
-CL:0000845	marginal zone B cell of spleen	HGNC:5541	IGHM	gene|protein	spleen v1.6	15191950|25827019	human|mouse|rat	
+CL:0000845	marginal zone B cell of spleen	HGNC:5541	IGHM	gene	spleen v1.6	15191950|25827019	human|mouse|rat	
+CL:0000845	marginal zone B cell of spleen	HGNC:5541	IGHM	protein	spleen v1.6	15191950|25827019	human|mouse|rat	
 CL:0000845	marginal zone B cell of spleen	HGNC:6018	IL6	gene	spleen v1.6	15191950|25827019	human|mouse|rat	
 CL:0000845	marginal zone B cell of spleen	HGNC:7315	MS4A1	protein	spleen v1.6	15191950|25827019	human|mouse|rat	
 CL:0000866	thymic macrophage	HGNC:10044	RNASE1	gene	thymus v1.5	6209968|18926298|32079746	human|mouse|rat	
@@ -903,13 +995,16 @@ CL:0000883	thymic cortical macrophage	HGNC:18628	STAB1	gene	thymus v1.5	6209968	
 CL:0000883	thymic cortical macrophage	HGNC:613	APOE	gene	thymus v1.5	6209968	human|mouse|rat	
 CL:0000883	thymic cortical macrophage	HGNC:9472	LGMN	gene	thymus v1.5	6209968	human|mouse|rat	
 CL:0000887	lymph node subcapsular sinus macrophage	HGNC:11127	SIGLEC1	protein	lymph-node v1.4	15832085|18987360|29150219	human	
-CL:0000887	lymph node subcapsular sinus macrophage	HGNC:1628	CD14	gene|protein	lymph-node v1.4	15832085|18987360|29150219	human	
+CL:0000887	lymph node subcapsular sinus macrophage	HGNC:1628	CD14	gene	lymph-node v1.4	15832085|18987360|29150219	human	
+CL:0000887	lymph node subcapsular sinus macrophage	HGNC:1628	CD14	protein	lymph-node v1.4	15832085|18987360|29150219	human	
 CL:0000887	lymph node subcapsular sinus macrophage	HGNC:1631	CD163	protein	lymph-node v1.4	15832085|18987360|29150219	human	
 CL:0000887	lymph node subcapsular sinus macrophage	HGNC:1641	CD209	protein	lymph-node v1.4	15832085|18987360|29150219	human	
-CL:0000887	lymph node subcapsular sinus macrophage	HGNC:1678	CD4	gene|protein	lymph-node v1.4	15832085|18987360|29150219	human	
+CL:0000887	lymph node subcapsular sinus macrophage	HGNC:1678	CD4	gene	lymph-node v1.4	15832085|18987360|29150219	human	
+CL:0000887	lymph node subcapsular sinus macrophage	HGNC:1678	CD4	protein	lymph-node v1.4	15832085|18987360|29150219	human	
 CL:0000887	lymph node subcapsular sinus macrophage	HGNC:1693	CD68	protein	lymph-node v1.4	15832085|18987360|29150219	human	
 CL:0000887	lymph node subcapsular sinus macrophage	HGNC:4947	HLA-DRA	gene	lymph-node v1.4	15832085|18987360|29150219	human	
-CL:0000887	lymph node subcapsular sinus macrophage	HGNC:6152	ITGAX	gene|protein	lymph-node v1.4	15832085|18987360|29150219	human	
+CL:0000887	lymph node subcapsular sinus macrophage	HGNC:6152	ITGAX	gene	lymph-node v1.4	15832085|18987360|29150219	human	
+CL:0000887	lymph node subcapsular sinus macrophage	HGNC:6152	ITGAX	protein	lymph-node v1.4	15832085|18987360|29150219	human	
 CL:0000887	lymph node subcapsular sinus macrophage	HGNC:7228	MRC1	protein	lymph-node v1.4	15832085|18987360|29150219	human	
 CL:0000888	lymph node tingible body macrophage	HGNC:11127	SIGLEC1	protein	lymph-node v1.4	28002629	human	
 CL:0000888	lymph node tingible body macrophage	HGNC:11219	SPARC	protein	lymph-node v1.4	28002629	human	
@@ -926,13 +1021,14 @@ CL:0000895	naive thymus-derived CD4-positive, alpha-beta T cell	HGNC:11935	CD40L
 CL:0000895	naive thymus-derived CD4-positive, alpha-beta T cell	HGNC:12029	TRAC	gene	blood-pelvis v1.4			
 CL:0000895	naive thymus-derived CD4-positive, alpha-beta T cell	HGNC:12029	TRAC	gene	bone-marrow v1.6			
 CL:0000895	naive thymus-derived CD4-positive, alpha-beta T cell	HGNC:12029	TRAC	gene	bonemarrow-pelvis v1.3			
-CL:0000895	naive thymus-derived CD4-positive, alpha-beta T cell	HGNC:12156	T cell receptor beta constant 1	gene	blood-pelvis v1.4			
-CL:0000895	naive thymus-derived CD4-positive, alpha-beta T cell	HGNC:12156	T cell receptor beta constant 1	gene	bone-marrow v1.6			
-CL:0000895	naive thymus-derived CD4-positive, alpha-beta T cell	HGNC:12156	T cell receptor beta constant 1	gene	bonemarrow-pelvis v1.3			
+CL:0000895	naive thymus-derived CD4-positive, alpha-beta T cell	HGNC:12156	TRBC1	gene	blood-pelvis v1.4			
+CL:0000895	naive thymus-derived CD4-positive, alpha-beta T cell	HGNC:12156	TRBC1	gene	bone-marrow v1.6			
+CL:0000895	naive thymus-derived CD4-positive, alpha-beta T cell	HGNC:12156	TRBC1	gene	bonemarrow-pelvis v1.3			
 CL:0000895	naive thymus-derived CD4-positive, alpha-beta T cell	HGNC:1608	CCR7	protein	blood-pelvis v1.4			
 CL:0000895	naive thymus-derived CD4-positive, alpha-beta T cell	HGNC:1608	CCR7	protein	bone-marrow v1.6			
 CL:0000895	naive thymus-derived CD4-positive, alpha-beta T cell	HGNC:1608	CCR7	protein	bonemarrow-pelvis v1.3			
-CL:0000895	naive thymus-derived CD4-positive, alpha-beta T cell	HGNC:1608	CCR7	gene|protein	lymph-node v1.4	29180490	human	ISBN:9781933477060
+CL:0000895	naive thymus-derived CD4-positive, alpha-beta T cell	HGNC:1608	CCR7	gene	lymph-node v1.4	29180490	human	ISBN:9781933477060
+CL:0000895	naive thymus-derived CD4-positive, alpha-beta T cell	HGNC:1608	CCR7	protein	lymph-node v1.4	29180490	human	ISBN:9781933477060
 CL:0000895	naive thymus-derived CD4-positive, alpha-beta T cell	HGNC:1653	CD28	protein	lymph-node v1.4	29180490	human	ISBN:9781933477060
 CL:0000895	naive thymus-derived CD4-positive, alpha-beta T cell	HGNC:1673	CD3D	gene	blood-pelvis v1.4			
 CL:0000895	naive thymus-derived CD4-positive, alpha-beta T cell	HGNC:1673	CD3D	gene	bone-marrow v1.6			
@@ -941,27 +1037,30 @@ CL:0000895	naive thymus-derived CD4-positive, alpha-beta T cell	HGNC:1673	CD3D	g
 CL:0000895	naive thymus-derived CD4-positive, alpha-beta T cell	HGNC:1674	CD3E	protein	blood-pelvis v1.4			
 CL:0000895	naive thymus-derived CD4-positive, alpha-beta T cell	HGNC:1674	CD3E	protein	bone-marrow v1.6			
 CL:0000895	naive thymus-derived CD4-positive, alpha-beta T cell	HGNC:1674	CD3E	protein	bonemarrow-pelvis v1.3			
-CL:0000895	naive thymus-derived CD4-positive, alpha-beta T cell	HGNC:1674	CD3E	gene|protein	spleen v1.6	30824527|31892341	human	
+CL:0000895	naive thymus-derived CD4-positive, alpha-beta T cell	HGNC:1674	CD3E	gene	spleen v1.6	30824527|31892341	human	
+CL:0000895	naive thymus-derived CD4-positive, alpha-beta T cell	HGNC:1674	CD3E	protein	spleen v1.6	30824527|31892341	human	
 CL:0000895	naive thymus-derived CD4-positive, alpha-beta T cell	HGNC:1675	CD3G	protein	lymph-node v1.4	29180490	human	ISBN:9781933477060
 CL:0000895	naive thymus-derived CD4-positive, alpha-beta T cell	HGNC:1678	CD4	protein	blood-pelvis v1.4			
 CL:0000895	naive thymus-derived CD4-positive, alpha-beta T cell	HGNC:1678	CD4	protein	bone-marrow v1.6			
 CL:0000895	naive thymus-derived CD4-positive, alpha-beta T cell	HGNC:1678	CD4	protein	bonemarrow-pelvis v1.3			
 CL:0000895	naive thymus-derived CD4-positive, alpha-beta T cell	HGNC:1678	CD4	protein	lymph-node v1.4	29180490	human	ISBN:9781933477060
-CL:0000895	naive thymus-derived CD4-positive, alpha-beta T cell	HGNC:1678	CD4	gene|protein	spleen v1.6	30824527|31892341	human	
+CL:0000895	naive thymus-derived CD4-positive, alpha-beta T cell	HGNC:1678	CD4	gene	spleen v1.6	30824527|31892341	human	
+CL:0000895	naive thymus-derived CD4-positive, alpha-beta T cell	HGNC:1678	CD4	protein	spleen v1.6	30824527|31892341	human	
 CL:0000895	naive thymus-derived CD4-positive, alpha-beta T cell	HGNC:1706	CD8A	protein	blood-pelvis v1.4			
 CL:0000895	naive thymus-derived CD4-positive, alpha-beta T cell	HGNC:1706	CD8A	protein	bone-marrow v1.6			
 CL:0000895	naive thymus-derived CD4-positive, alpha-beta T cell	HGNC:1706	CD8A	protein	bonemarrow-pelvis v1.3			
 CL:0000895	naive thymus-derived CD4-positive, alpha-beta T cell	HGNC:1706	CD8A	protein	lymph-node v1.4	29180490	human	ISBN:9781933477060
-CL:0000895	naive thymus-derived CD4-positive, alpha-beta T cell	HGNC:1706	CD8A	gene|protein	spleen v1.6	30824527|31892341	human	
-CL:0000895	naive thymus-derived CD4-positive, alpha-beta T cell	HGNC:30698	T cell receptor associated transmembrane adaptor 1	gene	blood-pelvis v1.4			
-CL:0000895	naive thymus-derived CD4-positive, alpha-beta T cell	HGNC:30698	T cell receptor associated transmembrane adaptor 1	gene	bone-marrow v1.6			
-CL:0000895	naive thymus-derived CD4-positive, alpha-beta T cell	HGNC:30698	T cell receptor associated transmembrane adaptor 1	gene	bonemarrow-pelvis v1.3			
+CL:0000895	naive thymus-derived CD4-positive, alpha-beta T cell	HGNC:1706	CD8A	gene	spleen v1.6	30824527|31892341	human	
+CL:0000895	naive thymus-derived CD4-positive, alpha-beta T cell	HGNC:1706	CD8A	protein	spleen v1.6	30824527|31892341	human	
+CL:0000895	naive thymus-derived CD4-positive, alpha-beta T cell	HGNC:30698	TRAT1	gene	blood-pelvis v1.4			
+CL:0000895	naive thymus-derived CD4-positive, alpha-beta T cell	HGNC:30698	TRAT1	gene	bone-marrow v1.6			
+CL:0000895	naive thymus-derived CD4-positive, alpha-beta T cell	HGNC:30698	TRAT1	gene	bonemarrow-pelvis v1.3			
 CL:0000895	naive thymus-derived CD4-positive, alpha-beta T cell	HGNC:6024	IL7R	gene	blood-pelvis v1.4			
 CL:0000895	naive thymus-derived CD4-positive, alpha-beta T cell	HGNC:6024	IL7R	gene	bone-marrow v1.6			
 CL:0000895	naive thymus-derived CD4-positive, alpha-beta T cell	HGNC:6024	IL7R	gene	bonemarrow-pelvis v1.3			
-CL:0000895	naive thymus-derived CD4-positive, alpha-beta T cell	HGNC:636	aquaporin 3 (Gill blood group)	gene	blood-pelvis v1.4			
-CL:0000895	naive thymus-derived CD4-positive, alpha-beta T cell	HGNC:636	aquaporin 3 (Gill blood group)	gene	bone-marrow v1.6			
-CL:0000895	naive thymus-derived CD4-positive, alpha-beta T cell	HGNC:636	aquaporin 3 (Gill blood group)	gene	bonemarrow-pelvis v1.3			
+CL:0000895	naive thymus-derived CD4-positive, alpha-beta T cell	HGNC:636	AQP3	gene	blood-pelvis v1.4			
+CL:0000895	naive thymus-derived CD4-positive, alpha-beta T cell	HGNC:636	AQP3	gene	bone-marrow v1.6			
+CL:0000895	naive thymus-derived CD4-positive, alpha-beta T cell	HGNC:636	AQP3	gene	bonemarrow-pelvis v1.3			
 CL:0000895	naive thymus-derived CD4-positive, alpha-beta T cell	HGNC:6711	LTB	gene	blood-pelvis v1.4			
 CL:0000895	naive thymus-derived CD4-positive, alpha-beta T cell	HGNC:6711	LTB	gene	bone-marrow v1.6			
 CL:0000895	naive thymus-derived CD4-positive, alpha-beta T cell	HGNC:6711	LTB	gene	bonemarrow-pelvis v1.3			
@@ -971,19 +1070,19 @@ CL:0000895	naive thymus-derived CD4-positive, alpha-beta T cell	HGNC:9666	PTPRC	
 CL:0000895	naive thymus-derived CD4-positive, alpha-beta T cell	HGNC:9666	PTPRC	protein	lymph-node v1.4	29180490	human	ISBN:9781933477060
 CL:0000895	naive thymus-derived CD4-positive, alpha-beta T cell	HGNC:9666	PTPRC	protein	spleen v1.6	30824527|31892341	human	
 CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:10359	RPL36A	gene	thymus v1.5	32079746	human	
-CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:11362	signal transducer and activator of transcription 1	gene	blood-pelvis v1.4			
-CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:11362	signal transducer and activator of transcription 1	gene	bone-marrow v1.6			
-CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:11362	signal transducer and activator of transcription 1	gene	bonemarrow-pelvis v1.3			
-CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:11892	tumor necrosis factor	gene	blood-pelvis v1.4			
-CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:11892	tumor necrosis factor	gene	bone-marrow v1.6			
-CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:11892	tumor necrosis factor	gene	bonemarrow-pelvis v1.3			
+CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:11362	STAT1	gene	blood-pelvis v1.4			
+CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:11362	STAT1	gene	bone-marrow v1.6			
+CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:11362	STAT1	gene	bonemarrow-pelvis v1.3			
+CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:11892	TNF	gene	blood-pelvis v1.4			
+CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:11892	TNF	gene	bone-marrow v1.6			
+CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:11892	TNF	gene	bonemarrow-pelvis v1.3			
 CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:11922	CD27	protein	spleen v1.6	16620287|31892341	human	
 CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:12029	TRAC	gene	blood-pelvis v1.4			
 CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:12029	TRAC	gene	bone-marrow v1.6			
 CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:12029	TRAC	gene	bonemarrow-pelvis v1.3			
-CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:12729	tryptophanyl-tRNA synthetase 1	gene	blood-pelvis v1.4			
-CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:12729	tryptophanyl-tRNA synthetase 1	gene	bone-marrow v1.6			
-CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:12729	tryptophanyl-tRNA synthetase 1	gene	bonemarrow-pelvis v1.3			
+CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:12729	WARS1	gene	blood-pelvis v1.4			
+CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:12729	WARS1	gene	bone-marrow v1.6			
+CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:12729	WARS1	gene	bonemarrow-pelvis v1.3			
 CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:1608	CCR7	protein	blood-pelvis v1.4			
 CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:1608	CCR7	protein	bone-marrow v1.6			
 CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:1608	CCR7	protein	bonemarrow-pelvis v1.3			
@@ -997,45 +1096,47 @@ CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:1673	CD3D	gene	lymph-node
 CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:1674	CD3E	protein	blood-pelvis v1.4			
 CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:1674	CD3E	protein	bone-marrow v1.6			
 CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:1674	CD3E	protein	bonemarrow-pelvis v1.3			
-CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:1674	CD3E	gene|protein	spleen v1.6	16620287|31892341	human	
+CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:1674	CD3E	gene	spleen v1.6	16620287|31892341	human	
+CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:1674	CD3E	protein	spleen v1.6	16620287|31892341	human	
 CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:1675	CD3G	protein	lymph-node v1.4	29180490	human	ISBN:9781933477060
 CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:1678	CD4	protein	blood-pelvis v1.4			
 CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:1678	CD4	protein	bone-marrow v1.6			
 CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:1678	CD4	protein	bonemarrow-pelvis v1.3			
 CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:1678	CD4	protein	lymph-node v1.4	29180490	human	ISBN:9781933477060
-CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:1678	CD4	gene|protein	spleen v1.6	16620287|31892341	human	
+CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:1678	CD4	gene	spleen v1.6	16620287|31892341	human	
+CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:1678	CD4	protein	spleen v1.6	16620287|31892341	human	
 CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:1694	CD69	gene	thymus v1.5	32079746	human	
 CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:1706	CD8A	protein	blood-pelvis v1.4			
 CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:1706	CD8A	protein	bone-marrow v1.6			
 CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:1706	CD8A	protein	bonemarrow-pelvis v1.3			
 CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:1706	CD8A	protein	lymph-node v1.4	29180490	human	ISBN:9781933477060
 CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:1706	CD8A	gene	spleen v1.6	16620287|31892341	human	
-CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:19129	phosphoserine aminotransferase 1	gene	blood-pelvis v1.4			
-CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:19129	phosphoserine aminotransferase 1	gene	bone-marrow v1.6			
-CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:19129	phosphoserine aminotransferase 1	gene	bonemarrow-pelvis v1.3			
-CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:19383	suppressor of cytokine signaling 1	gene	blood-pelvis v1.4			
-CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:19383	suppressor of cytokine signaling 1	gene	bone-marrow v1.6			
-CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:19383	suppressor of cytokine signaling 1	gene	bonemarrow-pelvis v1.3			
+CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:19129	PSAT1	gene	blood-pelvis v1.4			
+CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:19129	PSAT1	gene	bone-marrow v1.6			
+CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:19129	PSAT1	gene	bonemarrow-pelvis v1.3			
+CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:19383	SOCS1	gene	blood-pelvis v1.4			
+CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:19383	SOCS1	gene	bone-marrow v1.6			
+CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:19383	SOCS1	gene	bonemarrow-pelvis v1.3			
 CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:20369	RGCC	gene	thymus v1.5	32079746	human	
 CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:2360	CRIP1	gene	blood-pelvis v1.4			
 CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:2360	CRIP1	gene	bone-marrow v1.6			
 CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:2360	CRIP1	gene	bonemarrow-pelvis v1.3			
-CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:26974	PDZ domain containing 8	gene	blood-pelvis v1.4			
-CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:26974	PDZ domain containing 8	gene	bone-marrow v1.6			
-CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:26974	PDZ domain containing 8	gene	bonemarrow-pelvis v1.3			
+CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:26974	PDZD8	gene	blood-pelvis v1.4			
+CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:26974	PDZD8	gene	bone-marrow v1.6			
+CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:26974	PDZD8	gene	bonemarrow-pelvis v1.3			
 CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:3128	GPR183	gene	thymus v1.5	32079746	human	
-CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:4054	interferon alpha inducible protein 6	gene	blood-pelvis v1.4			
-CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:4054	interferon alpha inducible protein 6	gene	bone-marrow v1.6			
-CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:4054	interferon alpha inducible protein 6	gene	bonemarrow-pelvis v1.3			
+CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:4054	IFI6	gene	blood-pelvis v1.4			
+CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:4054	IFI6	gene	bone-marrow v1.6			
+CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:4054	IFI6	gene	bonemarrow-pelvis v1.3			
 CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:4709	GZMB	gene	blood-pelvis v1.4			
 CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:533	ANXA1	gene	thymus v1.5	32079746	human	
-CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:537	annexin A2	gene	blood-pelvis v1.4			
-CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:537	annexin A2	gene	bone-marrow v1.6			
-CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:537	annexin A2	gene	bonemarrow-pelvis v1.3			
+CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:537	ANXA2	gene	blood-pelvis v1.4			
+CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:537	ANXA2	gene	bone-marrow v1.6			
+CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:537	ANXA2	gene	bonemarrow-pelvis v1.3			
 CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:570	AP3M2	gene	thymus v1.5	32079746	human	
-CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:6001	interleukin 2	gene	blood-pelvis v1.4			
-CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:6001	interleukin 2	gene	bone-marrow v1.6			
-CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:6001	interleukin 2	gene	bonemarrow-pelvis v1.3			
+CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:6001	IL2	gene	blood-pelvis v1.4			
+CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:6001	IL2	gene	bone-marrow v1.6			
+CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:6001	IL2	gene	bonemarrow-pelvis v1.3			
 CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:6015	IL4R	gene	blood-pelvis v1.4			
 CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:6015	IL4R	gene	bone-marrow v1.6			
 CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:6015	IL4R	gene	bonemarrow-pelvis v1.3			
@@ -1043,33 +1144,33 @@ CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:6024	IL7R	gene	thymus v1.
 CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:6134	ITGA1	gene	blood-pelvis v1.4			
 CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:6134	ITGA1	gene	lymph-node v1.4	29180490	human	ISBN:9781933477060
 CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:6347	KLF2	gene	thymus v1.5	32079746	human	
-CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:6563	galectin 3	gene	blood-pelvis v1.4			
-CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:6563	galectin 3	gene	bone-marrow v1.6			
-CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:6563	galectin 3	gene	bonemarrow-pelvis v1.3			
+CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:6563	LGALS3	gene	blood-pelvis v1.4			
+CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:6563	LGALS3	gene	bone-marrow v1.6			
+CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:6563	LGALS3	gene	bonemarrow-pelvis v1.3			
 CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:6711	LTB	gene	thymus v1.5	32079746	human	
-CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:6817	mal, T cell differentiation protein	gene	blood-pelvis v1.4			
-CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:6817	mal, T cell differentiation protein	gene	bone-marrow v1.6			
-CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:6817	mal, T cell differentiation protein	gene	bonemarrow-pelvis v1.3			
-CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:7849	NME/NM23 nucleoside diphosphate kinase 1	gene	blood-pelvis v1.4			
-CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:7849	NME/NM23 nucleoside diphosphate kinase 1	gene	bone-marrow v1.6			
-CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:7849	NME/NM23 nucleoside diphosphate kinase 1	gene	bonemarrow-pelvis v1.3			
-CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:8109	ornithine decarboxylase 1	gene	blood-pelvis v1.4			
-CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:8109	ornithine decarboxylase 1	gene	bone-marrow v1.6			
-CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:8109	ornithine decarboxylase 1	gene	bonemarrow-pelvis v1.3			
+CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:6817	MAL	gene	bone-marrow v1.6			
+CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:6817	MAL	gene	bonemarrow-pelvis v1.3			
+CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:7849	NME1	gene	blood-pelvis v1.4			
+CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:7849	NME1	gene	bone-marrow v1.6			
+CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:7849	NME1	gene	bonemarrow-pelvis v1.3			
+CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:8109	ODC1	gene	blood-pelvis v1.4			
+CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:8109	ODC1	gene	bone-marrow v1.6			
+CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:8109	ODC1	gene	bonemarrow-pelvis v1.3			
 CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:9360	PRF1	gene	blood-pelvis v1.4			
 CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:9666	PTPRC	protein	blood-pelvis v1.4			
 CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:9666	PTPRC	protein	bone-marrow v1.6			
 CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:9666	PTPRC	protein	bonemarrow-pelvis v1.3			
 CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:9666	PTPRC	protein	lymph-node v1.4	29180490	human	ISBN:9781933477060
 CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:9666	PTPRC	protein	spleen v1.6	16620287|31892341	human	
-CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:9721	pyrroline-5-carboxylate reductase 1	gene	blood-pelvis v1.4			
-CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:9721	pyrroline-5-carboxylate reductase 1	gene	bone-marrow v1.6			
-CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:9721	pyrroline-5-carboxylate reductase 1	gene	bonemarrow-pelvis v1.3			
+CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:9721	PYCR1	gene	blood-pelvis v1.4			
+CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:9721	PYCR1	gene	bone-marrow v1.6			
+CL:0000897	CD4-positive, alpha-beta memory T cell	HGNC:9721	PYCR1	gene	bonemarrow-pelvis v1.3			
 CL:0000899	T-helper 17 cell	HGNC:10260	RORC	protein	lymph-node v1.4	29180490	human	ISBN:9781933477060
 CL:0000899	T-helper 17 cell	HGNC:11185	SORL1	gene	thymus v1.5	18663128|32079746	human	
 CL:0000899	T-helper 17 cell	HGNC:11935	CD40LG	gene	thymus v1.5	18663128|32079746	human	
 CL:0000899	T-helper 17 cell	HGNC:12930	ZBTB16	gene	thymus v1.5	18663128|32079746	human	
-CL:0000899	T-helper 17 cell	HGNC:1607	CCR6	gene|protein	lymph-node v1.4	29180490	human	ISBN:9781933477060
+CL:0000899	T-helper 17 cell	HGNC:1607	CCR6	gene	lymph-node v1.4	29180490	human	ISBN:9781933477060
+CL:0000899	T-helper 17 cell	HGNC:1607	CCR6	protein	lymph-node v1.4	29180490	human	ISBN:9781933477060
 CL:0000899	T-helper 17 cell	HGNC:1673	CD3D	gene	lymph-node v1.4	29180490	human	ISBN:9781933477060
 CL:0000899	T-helper 17 cell	HGNC:1675	CD3G	protein	lymph-node v1.4	29180490	human	ISBN:9781933477060
 CL:0000899	T-helper 17 cell	HGNC:1678	CD4	protein	lymph-node v1.4	29180490	human	ISBN:9781933477060
@@ -1083,7 +1184,8 @@ CL:0000899	T-helper 17 cell	HGNC:5361	ID2	gene	lymph-node v1.4	29180490	human	IS
 CL:0000899	T-helper 17 cell	HGNC:6024	IL7R	gene	lymph-node v1.4	29180490	human	ISBN:9781933477060
 CL:0000899	T-helper 17 cell	HGNC:6024	IL7R	gene	thymus v1.5	18663128|32079746	human	
 CL:0000899	T-helper 17 cell	HGNC:6373	KLRB1	protein	lymph-node v1.4	29180490	human	ISBN:9781933477060
-CL:0000899	T-helper 17 cell	HGNC:6373	KLRB1	gene|protein	thymus v1.5	18663128|32079746	human	
+CL:0000899	T-helper 17 cell	HGNC:6373	KLRB1	gene	thymus v1.5	18663128|32079746	human	
+CL:0000899	T-helper 17 cell	HGNC:6373	KLRB1	protein	thymus v1.5	18663128|32079746	human	
 CL:0000900	naive thymus-derived CD8-positive, alpha-beta T cell	HGNC:10720	SELL	gene	lymph-node v1.4	18785267	human	ISBN:9781933477060
 CL:0000900	naive thymus-derived CD8-positive, alpha-beta T cell	HGNC:12029	TRAC	gene	blood-pelvis v1.4			
 CL:0000900	naive thymus-derived CD8-positive, alpha-beta T cell	HGNC:12029	TRAC	gene	bone-marrow v1.6			
@@ -1091,7 +1193,8 @@ CL:0000900	naive thymus-derived CD8-positive, alpha-beta T cell	HGNC:12029	TRAC	
 CL:0000900	naive thymus-derived CD8-positive, alpha-beta T cell	HGNC:1608	CCR7	protein	blood-pelvis v1.4			
 CL:0000900	naive thymus-derived CD8-positive, alpha-beta T cell	HGNC:1608	CCR7	protein	bone-marrow v1.6			
 CL:0000900	naive thymus-derived CD8-positive, alpha-beta T cell	HGNC:1608	CCR7	protein	bonemarrow-pelvis v1.3			
-CL:0000900	naive thymus-derived CD8-positive, alpha-beta T cell	HGNC:1608	CCR7	gene|protein	lymph-node v1.4	18785267	human	ISBN:9781933477060
+CL:0000900	naive thymus-derived CD8-positive, alpha-beta T cell	HGNC:1608	CCR7	gene	lymph-node v1.4	18785267	human	ISBN:9781933477060
+CL:0000900	naive thymus-derived CD8-positive, alpha-beta T cell	HGNC:1608	CCR7	protein	lymph-node v1.4	18785267	human	ISBN:9781933477060
 CL:0000900	naive thymus-derived CD8-positive, alpha-beta T cell	HGNC:1653	CD28	protein	lymph-node v1.4	18785267	human	ISBN:9781933477060
 CL:0000900	naive thymus-derived CD8-positive, alpha-beta T cell	HGNC:1673	CD3D	gene	blood-pelvis v1.4			
 CL:0000900	naive thymus-derived CD8-positive, alpha-beta T cell	HGNC:1673	CD3D	gene	bone-marrow v1.6			
@@ -1100,24 +1203,28 @@ CL:0000900	naive thymus-derived CD8-positive, alpha-beta T cell	HGNC:1673	CD3D	g
 CL:0000900	naive thymus-derived CD8-positive, alpha-beta T cell	HGNC:1674	CD3E	protein	blood-pelvis v1.4			
 CL:0000900	naive thymus-derived CD8-positive, alpha-beta T cell	HGNC:1674	CD3E	protein	bone-marrow v1.6			
 CL:0000900	naive thymus-derived CD8-positive, alpha-beta T cell	HGNC:1674	CD3E	protein	bonemarrow-pelvis v1.3			
-CL:0000900	naive thymus-derived CD8-positive, alpha-beta T cell	HGNC:1674	CD3E	gene|protein	spleen v1.6	30824527|31892341	human	
+CL:0000900	naive thymus-derived CD8-positive, alpha-beta T cell	HGNC:1674	CD3E	gene	spleen v1.6	30824527|31892341	human	
+CL:0000900	naive thymus-derived CD8-positive, alpha-beta T cell	HGNC:1674	CD3E	protein	spleen v1.6	30824527|31892341	human	
 CL:0000900	naive thymus-derived CD8-positive, alpha-beta T cell	HGNC:1675	CD3G	protein	lymph-node v1.4	18785267	human	ISBN:9781933477060
 CL:0000900	naive thymus-derived CD8-positive, alpha-beta T cell	HGNC:1678	CD4	protein	blood-pelvis v1.4			
 CL:0000900	naive thymus-derived CD8-positive, alpha-beta T cell	HGNC:1678	CD4	protein	bone-marrow v1.6			
 CL:0000900	naive thymus-derived CD8-positive, alpha-beta T cell	HGNC:1678	CD4	protein	bonemarrow-pelvis v1.3			
 CL:0000900	naive thymus-derived CD8-positive, alpha-beta T cell	HGNC:1678	CD4	protein	lymph-node v1.4	18785267	human	ISBN:9781933477060
-CL:0000900	naive thymus-derived CD8-positive, alpha-beta T cell	HGNC:1678	CD4	gene|protein	spleen v1.6	30824527|31892341	human	
+CL:0000900	naive thymus-derived CD8-positive, alpha-beta T cell	HGNC:1678	CD4	gene	spleen v1.6	30824527|31892341	human	
+CL:0000900	naive thymus-derived CD8-positive, alpha-beta T cell	HGNC:1678	CD4	protein	spleen v1.6	30824527|31892341	human	
 CL:0000900	naive thymus-derived CD8-positive, alpha-beta T cell	HGNC:1706	CD8A	protein	blood-pelvis v1.4			
 CL:0000900	naive thymus-derived CD8-positive, alpha-beta T cell	HGNC:1706	CD8A	protein	bone-marrow v1.6			
 CL:0000900	naive thymus-derived CD8-positive, alpha-beta T cell	HGNC:1706	CD8A	protein	bonemarrow-pelvis v1.3			
-CL:0000900	naive thymus-derived CD8-positive, alpha-beta T cell	HGNC:1706	CD8A	gene|protein	lymph-node v1.4	18785267	human	ISBN:9781933477060
-CL:0000900	naive thymus-derived CD8-positive, alpha-beta T cell	HGNC:1706	CD8A	gene|protein	spleen v1.6	30824527|31892341	human	
+CL:0000900	naive thymus-derived CD8-positive, alpha-beta T cell	HGNC:1706	CD8A	gene	lymph-node v1.4	18785267	human	ISBN:9781933477060
+CL:0000900	naive thymus-derived CD8-positive, alpha-beta T cell	HGNC:1706	CD8A	protein	lymph-node v1.4	18785267	human	ISBN:9781933477060
+CL:0000900	naive thymus-derived CD8-positive, alpha-beta T cell	HGNC:1706	CD8A	gene	spleen v1.6	30824527|31892341	human	
+CL:0000900	naive thymus-derived CD8-positive, alpha-beta T cell	HGNC:1706	CD8A	protein	spleen v1.6	30824527|31892341	human	
 CL:0000900	naive thymus-derived CD8-positive, alpha-beta T cell	HGNC:6024	IL7R	gene	blood-pelvis v1.4			
 CL:0000900	naive thymus-derived CD8-positive, alpha-beta T cell	HGNC:6024	IL7R	gene	bone-marrow v1.6			
 CL:0000900	naive thymus-derived CD8-positive, alpha-beta T cell	HGNC:6024	IL7R	gene	bonemarrow-pelvis v1.3			
-CL:0000900	naive thymus-derived CD8-positive, alpha-beta T cell	HGNC:636	aquaporin 3 (Gill blood group)	gene	blood-pelvis v1.4			
-CL:0000900	naive thymus-derived CD8-positive, alpha-beta T cell	HGNC:636	aquaporin 3 (Gill blood group)	gene	bone-marrow v1.6			
-CL:0000900	naive thymus-derived CD8-positive, alpha-beta T cell	HGNC:636	aquaporin 3 (Gill blood group)	gene	bonemarrow-pelvis v1.3			
+CL:0000900	naive thymus-derived CD8-positive, alpha-beta T cell	HGNC:636	AQP3	gene	blood-pelvis v1.4			
+CL:0000900	naive thymus-derived CD8-positive, alpha-beta T cell	HGNC:636	AQP3	gene	bone-marrow v1.6			
+CL:0000900	naive thymus-derived CD8-positive, alpha-beta T cell	HGNC:636	AQP3	gene	bonemarrow-pelvis v1.3			
 CL:0000900	naive thymus-derived CD8-positive, alpha-beta T cell	HGNC:9666	PTPRC	protein	blood-pelvis v1.4			
 CL:0000900	naive thymus-derived CD8-positive, alpha-beta T cell	HGNC:9666	PTPRC	protein	bone-marrow v1.6			
 CL:0000900	naive thymus-derived CD8-positive, alpha-beta T cell	HGNC:9666	PTPRC	protein	bonemarrow-pelvis v1.3			
@@ -1134,16 +1241,20 @@ CL:0000909	CD8-positive, alpha-beta memory T cell	HGNC:16647	CXCR6	gene	lymph-no
 CL:0000909	CD8-positive, alpha-beta memory T cell	HGNC:1673	CD3D	gene	lymph-node v1.4	18785267	human	ISBN:9781933477060
 CL:0000909	CD8-positive, alpha-beta memory T cell	HGNC:1674	CD3E	protein	bone-marrow v1.6			
 CL:0000909	CD8-positive, alpha-beta memory T cell	HGNC:1674	CD3E	protein	bonemarrow-pelvis v1.3			
-CL:0000909	CD8-positive, alpha-beta memory T cell	HGNC:1674	CD3E	gene|protein	spleen v1.6	16620287|30824527|31892341	human	
+CL:0000909	CD8-positive, alpha-beta memory T cell	HGNC:1674	CD3E	gene	spleen v1.6	16620287|30824527|31892341	human	
+CL:0000909	CD8-positive, alpha-beta memory T cell	HGNC:1674	CD3E	protein	spleen v1.6	16620287|30824527|31892341	human	
 CL:0000909	CD8-positive, alpha-beta memory T cell	HGNC:1675	CD3G	protein	lymph-node v1.4	18785267	human	ISBN:9781933477060
 CL:0000909	CD8-positive, alpha-beta memory T cell	HGNC:1678	CD4	protein	bone-marrow v1.6			
 CL:0000909	CD8-positive, alpha-beta memory T cell	HGNC:1678	CD4	protein	bonemarrow-pelvis v1.3			
 CL:0000909	CD8-positive, alpha-beta memory T cell	HGNC:1678	CD4	protein	lymph-node v1.4	18785267	human	ISBN:9781933477060
-CL:0000909	CD8-positive, alpha-beta memory T cell	HGNC:1678	CD4	gene|protein	spleen v1.6	16620287|30824527|31892341	human	
+CL:0000909	CD8-positive, alpha-beta memory T cell	HGNC:1678	CD4	gene	spleen v1.6	16620287|30824527|31892341	human	
+CL:0000909	CD8-positive, alpha-beta memory T cell	HGNC:1678	CD4	protein	spleen v1.6	30824527|31892341	human	
 CL:0000909	CD8-positive, alpha-beta memory T cell	HGNC:1706	CD8A	protein	bone-marrow v1.6			
 CL:0000909	CD8-positive, alpha-beta memory T cell	HGNC:1706	CD8A	protein	bonemarrow-pelvis v1.3			
-CL:0000909	CD8-positive, alpha-beta memory T cell	HGNC:1706	CD8A	gene|protein	lymph-node v1.4	18785267	human	ISBN:9781933477060
-CL:0000909	CD8-positive, alpha-beta memory T cell	HGNC:1706	CD8A	gene|protein	spleen v1.6	16620287|30824527|31892341	human	
+CL:0000909	CD8-positive, alpha-beta memory T cell	HGNC:1706	CD8A	gene	lymph-node v1.4	18785267	human	ISBN:9781933477060
+CL:0000909	CD8-positive, alpha-beta memory T cell	HGNC:1706	CD8A	protein	lymph-node v1.4	18785267	human	ISBN:9781933477060
+CL:0000909	CD8-positive, alpha-beta memory T cell	HGNC:1706	CD8A	gene	spleen v1.6	16620287|30824527|31892341	human	
+CL:0000909	CD8-positive, alpha-beta memory T cell	HGNC:1706	CD8A	protein	spleen v1.6	16620287|30824527|31892341	human	
 CL:0000909	CD8-positive, alpha-beta memory T cell	HGNC:1706	CD8A	gene	thymus v1.5	32079746	human	
 CL:0000909	CD8-positive, alpha-beta memory T cell	HGNC:1707	CD8B	gene	thymus v1.5	32079746	human	
 CL:0000909	CD8-positive, alpha-beta memory T cell	HGNC:20369	RGCC	gene	thymus v1.5	32079746	human	
@@ -1152,8 +1263,8 @@ CL:0000909	CD8-positive, alpha-beta memory T cell	HGNC:2360	CRIP1	gene	bonemarro
 CL:0000909	CD8-positive, alpha-beta memory T cell	HGNC:24313	CRTAM	gene	thymus v1.5	32079746	human	
 CL:0000909	CD8-positive, alpha-beta memory T cell	HGNC:2479	CST7	gene	thymus v1.5	32079746	human	
 CL:0000909	CD8-positive, alpha-beta memory T cell	HGNC:26021	LYAR	gene	thymus v1.5	32079746	human	
-CL:0000909	CD8-positive, alpha-beta memory T cell	HGNC:26974	PDZ domain containing 8	gene	bone-marrow v1.6			
-CL:0000909	CD8-positive, alpha-beta memory T cell	HGNC:26974	PDZ domain containing 8	gene	bonemarrow-pelvis v1.3			
+CL:0000909	CD8-positive, alpha-beta memory T cell	HGNC:26974	PDZD8	gene	bone-marrow v1.6			
+CL:0000909	CD8-positive, alpha-beta memory T cell	HGNC:26974	PDZD8	gene	bonemarrow-pelvis v1.3			
 CL:0000909	CD8-positive, alpha-beta memory T cell	HGNC:4414	GNLY	gene	spleen v1.6	16620287|31892341	human	
 CL:0000909	CD8-positive, alpha-beta memory T cell	HGNC:4709	GZMB	gene	bone-marrow v1.6			
 CL:0000909	CD8-positive, alpha-beta memory T cell	HGNC:4709	GZMB	gene	bonemarrow-pelvis v1.3			
@@ -1173,11 +1284,13 @@ CL:0000909	CD8-positive, alpha-beta memory T cell	HGNC:9666	PTPRC	protein	spleen
 CL:0000910	cytotoxic T cell	HGNC:11802	TIA1	protein	lymph-node v1.4	3931482|18785267	human|mouse	
 CL:0000910	cytotoxic T cell	HGNC:1673	CD3D	gene	lymph-node v1.4	3931482|18785267	human|mouse	
 CL:0000910	cytotoxic T cell	HGNC:1675	CD3G	protein	lymph-node v1.4	3931482|18785267	human|mouse	
-CL:0000910	cytotoxic T cell	HGNC:1706	CD8A	gene|protein	lymph-node v1.4	3931482|18785267	human|mouse	
-CL:0000910	cytotoxic T cell	HGNC:4709	GZMB	gene|protein	lymph-node v1.4	3931482|18785267	human|mouse	
+CL:0000910	cytotoxic T cell	HGNC:1706	CD8A	gene	lymph-node v1.4	3931482|18785267	human|mouse	
+CL:0000910	cytotoxic T cell	HGNC:1706	CD8A	protein	lymph-node v1.4	3931482|18785267	human|mouse	
+CL:0000910	cytotoxic T cell	HGNC:4709	GZMB	gene	lymph-node v1.4	3931482|18785267	human|mouse	
+CL:0000910	cytotoxic T cell	HGNC:4709	GZMB	protein	lymph-node v1.4	3931482	human|mouse	
 CL:0000910	cytotoxic T cell	HGNC:4711	GZMK	gene	lymph-node v1.4	3931482|18785267	human|mouse	
 CL:0000910	cytotoxic T cell	HGNC:9360	PRF1	protein	lymph-node v1.4	3931482|18785267	human|mouse	
-CL:0000913	effector memory CD8-positive, alpha-beta T cell	HGNC:10627	C-C motif chemokine ligand 3	gene	bone-marrow v1.6			
+CL:0000913	effector memory CD8-positive, alpha-beta T cell	HGNC:10627	CCL3	gene	bone-marrow v1.6			
 CL:0000913	effector memory CD8-positive, alpha-beta T cell	HGNC:10630	CCL4	gene	bone-marrow v1.6			
 CL:0000913	effector memory CD8-positive, alpha-beta T cell	HGNC:12029	TRAC	gene	bone-marrow v1.6			
 CL:0000913	effector memory CD8-positive, alpha-beta T cell	HGNC:1608	CCR7	protein	bone-marrow v1.6			
@@ -1229,9 +1342,9 @@ CL:0000938	CD16-negative, CD56-bright natural killer cell, human	HGNC:1633	CD19	
 CL:0000938	CD16-negative, CD56-bright natural killer cell, human	HGNC:1674	CD3E	protein	blood-pelvis v1.4			
 CL:0000938	CD16-negative, CD56-bright natural killer cell, human	HGNC:1674	CD3E	protein	bone-marrow v1.6			
 CL:0000938	CD16-negative, CD56-bright natural killer cell, human	HGNC:1674	CD3E	protein	bonemarrow-pelvis v1.3			
-CL:0000938	CD16-negative, CD56-bright natural killer cell, human	HGNC:2064	chloride intracellular channel 3	gene	blood-pelvis v1.4			
-CL:0000938	CD16-negative, CD56-bright natural killer cell, human	HGNC:2064	chloride intracellular channel 3	gene	bone-marrow v1.6			
-CL:0000938	CD16-negative, CD56-bright natural killer cell, human	HGNC:2064	chloride intracellular channel 3	gene	bonemarrow-pelvis v1.3			
+CL:0000938	CD16-negative, CD56-bright natural killer cell, human	HGNC:2064	CLIC3	gene	blood-pelvis v1.4			
+CL:0000938	CD16-negative, CD56-bright natural killer cell, human	HGNC:2064	CLIC3	gene	bone-marrow v1.6			
+CL:0000938	CD16-negative, CD56-bright natural killer cell, human	HGNC:2064	CLIC3	gene	bonemarrow-pelvis v1.3			
 CL:0000938	CD16-negative, CD56-bright natural killer cell, human	HGNC:2479	CST7	gene	blood-pelvis v1.4			
 CL:0000938	CD16-negative, CD56-bright natural killer cell, human	HGNC:2479	CST7	gene	bone-marrow v1.6			
 CL:0000938	CD16-negative, CD56-bright natural killer cell, human	HGNC:2479	CST7	gene	bonemarrow-pelvis v1.3			
@@ -1248,7 +1361,8 @@ CL:0000938	CD16-negative, CD56-bright natural killer cell, human	HGNC:7315	MS4A1
 CL:0000938	CD16-negative, CD56-bright natural killer cell, human	HGNC:7315	MS4A1	protein	bone-marrow v1.6			
 CL:0000938	CD16-negative, CD56-bright natural killer cell, human	HGNC:7315	MS4A1	protein	bonemarrow-pelvis v1.3			
 CL:0000938	CD16-negative, CD56-bright natural killer cell, human	HGNC:7656	NCAM1	protein	blood-pelvis v1.4			
-CL:0000938	CD16-negative, CD56-bright natural killer cell, human	HGNC:7656	NCAM1	gene|protein	bone-marrow v1.6			
+CL:0000938	CD16-negative, CD56-bright natural killer cell, human	HGNC:7656	NCAM1	gene	bone-marrow v1.6			
+CL:0000938	CD16-negative, CD56-bright natural killer cell, human	HGNC:7656	NCAM1	protein	bone-marrow v1.6			
 CL:0000938	CD16-negative, CD56-bright natural killer cell, human	HGNC:7656	NCAM1	protein	bonemarrow-pelvis v1.3			
 CL:0000938	CD16-negative, CD56-bright natural killer cell, human	HGNC:921	B3GAT1	protein	bone-marrow v1.6			
 CL:0000938	CD16-negative, CD56-bright natural killer cell, human	HGNC:921	B3GAT1	protein	bonemarrow-pelvis v1.3			
@@ -1271,7 +1385,8 @@ CL:0000942	thymic plasmacytoid dendritic cell	HGNC:4709	GZMB	gene	thymus v1.5	11
 CL:0000942	thymic plasmacytoid dendritic cell	HGNC:500	ANPEP	protein	thymus v1.5	11285302|19289856|32079746	human	
 CL:0000942	thymic plasmacytoid dendritic cell	HGNC:5358	IRF8	gene	thymus v1.5	11285302|19289856|32079746	human	
 CL:0000942	thymic plasmacytoid dendritic cell	HGNC:5713	JCHAIN	gene	thymus v1.5	11285302|19289856|32079746	human	
-CL:0000942	thymic plasmacytoid dendritic cell	HGNC:6012	IL3RA	gene|protein	thymus v1.5	11285302|19289856|32079746	human	
+CL:0000942	thymic plasmacytoid dendritic cell	HGNC:6012	IL3RA	gene	thymus v1.5	11285302|19289856|32079746	human	
+CL:0000942	thymic plasmacytoid dendritic cell	HGNC:6012	IL3RA	protein	thymus v1.5	11285302|19289856|32079746	human	
 CL:0000942	thymic plasmacytoid dendritic cell	HGNC:6122	IRF7	gene	thymus v1.5	11285302|19289856|32079746	human	
 CL:0000942	thymic plasmacytoid dendritic cell	HGNC:6152	ITGAX	protein	thymus v1.5	11285302|19289856|32079746	human	
 CL:0000942	thymic plasmacytoid dendritic cell	HGNC:9666	PTPRC	protein	thymus v1.5	11285302|19289856|32079746	human	
@@ -1287,7 +1402,8 @@ CL:0000970	unswitched memory B cell	HGNC:4942	HLA-DQA1	gene	thymus v1.5	17067941
 CL:0000970	unswitched memory B cell	HGNC:4947	HLA-DRA	gene	thymus v1.5	17067941|28459117|32079746	human|mouse|rat	
 CL:0000970	unswitched memory B cell	HGNC:5478	IGHA1	gene	thymus v1.5	17067941|28459117|32079746	human|mouse|rat	
 CL:0000970	unswitched memory B cell	HGNC:5541	IGHM	protein	thymus v1.5	17067941|28459117|32079746	human|mouse|rat	
-CL:0000970	unswitched memory B cell	HGNC:7315	MS4A1	gene|protein	thymus v1.5	17067941|28459117|32079746	human|mouse|rat	
+CL:0000970	unswitched memory B cell	HGNC:7315	MS4A1	gene	thymus v1.5	17067941|28459117|32079746	human|mouse|rat	
+CL:0000970	unswitched memory B cell	HGNC:7315	MS4A1	protein	thymus v1.5	17067941|28459117|32079746	human|mouse|rat	
 CL:0000972	class switched memory B cell	HGNC:11922	CD27	protein	spleen v1.6	24337546|31892341|33074357	human	
 CL:0000972	class switched memory B cell	HGNC:11922	CD27	protein	thymus v1.5	17067941|28459117|32079746	human|mouse|rat	
 CL:0000972	class switched memory B cell	HGNC:1633	CD19	gene	spleen v1.6	24337546|31892341|33074357	human	
@@ -1304,25 +1420,32 @@ CL:0000972	class switched memory B cell	HGNC:4947	HLA-DRA	gene	thymus v1.5	17067
 CL:0000972	class switched memory B cell	HGNC:5478	IGHA1	gene	thymus v1.5	17067941|28459117|32079746	human|mouse|rat	
 CL:0000972	class switched memory B cell	HGNC:5480	IGHD	protein	spleen v1.6	24337546|31892341|33074357	human	
 CL:0000972	class switched memory B cell	HGNC:5541	IGHM	protein	spleen v1.6	24337546|31892341|33074357	human	
-CL:0000972	class switched memory B cell	HGNC:7315	MS4A1	gene|protein	spleen v1.6	24337546|31892341|33074357	human	
-CL:0000972	class switched memory B cell	HGNC:7315	MS4A1	gene|protein	thymus v1.5	17067941|28459117|32079746	human|mouse|rat	
-CL:0000980	plasmablast	HGNC:10658	SDC1	gene|protein	lymph-node v1.4			ISBN:9781933477060
-CL:0000980	plasmablast	HGNC:10658	SDC1	gene|protein	spleen v1.6	15714584|31892341	human	DOI:10.55418/9781933477060
+CL:0000972	class switched memory B cell	HGNC:7315	MS4A1	gene	spleen v1.6	24337546|31892341|33074357	human	
+CL:0000972	class switched memory B cell	HGNC:7315	MS4A1	protein	spleen v1.6	24337546|31892341|33074357	human	
+CL:0000972	class switched memory B cell	HGNC:7315	MS4A1	gene	thymus v1.5	17067941|28459117|32079746	human|mouse|rat	
+CL:0000972	class switched memory B cell	HGNC:7315	MS4A1	protein	thymus v1.5	17067941|28459117|32079746	human|mouse|rat	
+CL:0000980	plasmablast	HGNC:10658	SDC1	gene	lymph-node v1.4			ISBN:9781933477060
+CL:0000980	plasmablast	HGNC:10658	SDC1	protein	lymph-node v1.4			ISBN:9781933477060
+CL:0000980	plasmablast	HGNC:10658	SDC1	gene	spleen v1.6	15714584|31892341	human	DOI:10.55418/9781933477060
+CL:0000980	plasmablast	HGNC:10658	SDC1	protein	spleen v1.6	15714584|31892341	human	DOI:10.55418/9781933477060
 CL:0000980	plasmablast	HGNC:11922	CD27	protein	lymph-node v1.4			ISBN:9781933477060
 CL:0000980	plasmablast	HGNC:11922	CD27	protein	spleen v1.6	15714584|31892341	human	DOI:10.55418/9781933477060
 CL:0000980	plasmablast	HGNC:11922	CD27	protein	thymus v1.5	17067941|32079746	human|mouse|rat	
 CL:0000980	plasmablast	HGNC:12801	XBP1	gene	spleen v1.6	15714584|31892341	human	DOI:10.55418/9781933477060
 CL:0000980	plasmablast	HGNC:1633	CD19	protein	thymus v1.5	17067941|32079746	human|mouse|rat	
-CL:0000980	plasmablast	HGNC:1667	CD38	gene|protein	lymph-node v1.4			ISBN:9781933477060
+CL:0000980	plasmablast	HGNC:1667	CD38	gene	lymph-node v1.4			ISBN:9781933477060
+CL:0000980	plasmablast	HGNC:1667	CD38	protein	lymph-node v1.4			ISBN:9781933477060
 CL:0000980	plasmablast	HGNC:1667	CD38	protein	spleen v1.6	15714584|31892341	human	DOI:10.55418/9781933477060
 CL:0000980	plasmablast	HGNC:1698	CD79A	protein	lymph-node v1.4			ISBN:9781933477060
 CL:0000980	plasmablast	HGNC:1698	CD79A	protein	spleen v1.6	15714584|31892341	human	DOI:10.55418/9781933477060
 CL:0000980	plasmablast	HGNC:2561	CXCR4	protein	lymph-node v1.4			ISBN:9781933477060
 CL:0000980	plasmablast	HGNC:2561	CXCR4	protein	spleen v1.6	15714584|31892341	human	DOI:10.55418/9781933477060
 CL:0000980	plasmablast	HGNC:5525	IGHG1	gene	spleen v1.6	15714584|31892341	human	DOI:10.55418/9781933477060
-CL:0000980	plasmablast	HGNC:5541	IGHM	gene|protein	spleen v1.6	15714584|31892341	human	DOI:10.55418/9781933477060
+CL:0000980	plasmablast	HGNC:5541	IGHM	gene	spleen v1.6	15714584|31892341	human	DOI:10.55418/9781933477060
+CL:0000980	plasmablast	HGNC:5541	IGHM	protein	spleen v1.6	15714584|31892341	human	DOI:10.55418/9781933477060
 CL:0000980	plasmablast	HGNC:5713	JCHAIN	gene	spleen v1.6	15714584|31892341	human	DOI:10.55418/9781933477060
-CL:0000980	plasmablast	HGNC:6119	IRF4	gene|protein	lymph-node v1.4			ISBN:9781933477060
+CL:0000980	plasmablast	HGNC:6119	IRF4	gene	lymph-node v1.4			ISBN:9781933477060
+CL:0000980	plasmablast	HGNC:6119	IRF4	protein	lymph-node v1.4			ISBN:9781933477060
 CL:0000980	plasmablast	HGNC:6119	IRF4	protein	spleen v1.6	15714584|31892341	human	DOI:10.55418/9781933477060
 CL:0000980	plasmablast	HGNC:6119	IRF4	protein	thymus v1.5	17067941|32079746	human|mouse|rat	
 CL:0000980	plasmablast	HGNC:7315	MS4A1	protein	lymph-node v1.4			ISBN:9781933477060
@@ -1339,8 +1462,10 @@ CL:0000990	conventional dendritic cell	HGNC:1628	CD14	protein	bonemarrow-pelvis 
 CL:0000990	conventional dendritic cell	HGNC:1633	CD19	protein	bone-marrow v1.6	23452116|28514689	human|mouse	
 CL:0000990	conventional dendritic cell	HGNC:1633	CD19	protein	bonemarrow-pelvis v1.3			
 CL:0000990	conventional dendritic cell	HGNC:1634	CD1A	protein	spleen v1.6	11293908	human	
-CL:0000990	conventional dendritic cell	HGNC:1636	CD1C	gene|protein	bone-marrow v1.6	23452116|28514689	human|mouse	
-CL:0000990	conventional dendritic cell	HGNC:1636	CD1C	gene|protein	bonemarrow-pelvis v1.3			
+CL:0000990	conventional dendritic cell	HGNC:1636	CD1C	gene	bone-marrow v1.6	28514689	human|mouse	
+CL:0000990	conventional dendritic cell	HGNC:1636	CD1C	protein	bone-marrow v1.6	23452116|28514689	human|mouse	
+CL:0000990	conventional dendritic cell	HGNC:1636	CD1C	gene	bonemarrow-pelvis v1.3			
+CL:0000990	conventional dendritic cell	HGNC:1636	CD1C	protein	bonemarrow-pelvis v1.3			
 CL:0000990	conventional dendritic cell	HGNC:1674	CD3E	protein	bone-marrow v1.6	23452116|28514689	human|mouse	
 CL:0000990	conventional dendritic cell	HGNC:1674	CD3E	protein	bonemarrow-pelvis v1.3			
 CL:0000990	conventional dendritic cell	HGNC:16916	CLEC10A	gene	bone-marrow v1.6	28514689	human|mouse	
@@ -1357,11 +1482,10 @@ CL:0000990	conventional dendritic cell	HGNC:3618	FCGR2B	gene	bonemarrow-pelvis v
 CL:0000990	conventional dendritic cell	HGNC:3619	FCGR3A	protein	bone-marrow v1.6	23452116|28514689	human|mouse	
 CL:0000990	conventional dendritic cell	HGNC:3619	FCGR3A	protein	bonemarrow-pelvis v1.3			
 CL:0000990	conventional dendritic cell	HGNC:3619	FCGR3A	protein	spleen v1.6	21515786	human|mouse	
-CL:0000990	conventional dendritic cell	HGNC:4940	major histocompatibility complex, class II, DP beta 1	gene	bone-marrow v1.6	28514689	human|mouse	
-CL:0000990	conventional dendritic cell	HGNC:4940	major histocompatibility complex, class II, DP beta 1	gene	bonemarrow-pelvis v1.3			
-CL:0000990	conventional dendritic cell	HGNC:4943	major histocompatibility complex, class II, DQ alpha 2	gene	bone-marrow v1.6	28514689	human|mouse	
-CL:0000990	conventional dendritic cell	HGNC:4943	major histocompatibility complex, class II, DQ alpha 2	gene	bonemarrow-pelvis v1.3			
-CL:0000990	conventional dendritic cell	HGNC:4947	HLA-DRA	protein	bone-marrow v1.6	23452116|28514689	human|mouse	
+CL:0000990	conventional dendritic cell	HGNC:4940	HLA-DPB1	gene	bone-marrow v1.6	28514689	human|mouse	
+CL:0000990	conventional dendritic cell	HGNC:4940	HLA-DPB1	gene	bonemarrow-pelvis v1.3			
+CL:0000990	conventional dendritic cell	HGNC:4943	HLA-DQA2	gene	bone-marrow v1.6	28514689	human|mouse	
+CL:0000990	conventional dendritic cell	HGNC:4943	HLA-DQA2	gene	bonemarrow-pelvis v1.3			
 CL:0000990	conventional dendritic cell	HGNC:5951	CADM1	gene	bone-marrow v1.6	23452116	human	
 CL:0000990	conventional dendritic cell	HGNC:5951	CADM1	gene	bonemarrow-pelvis v1.3			
 CL:0000990	conventional dendritic cell	HGNC:6012	IL3RA	protein	bone-marrow v1.6	23452116|28514689	human|mouse	
@@ -1373,17 +1497,20 @@ CL:0000990	conventional dendritic cell	HGNC:6152	ITGAX	protein	spleen v1.6	17944
 CL:0000990	conventional dendritic cell	HGNC:6729	LY75	protein	spleen v1.6	17944899	human	
 CL:0000990	conventional dendritic cell	HGNC:7656	NCAM1	protein	bone-marrow v1.6	23452116|28514689	human|mouse	
 CL:0000990	conventional dendritic cell	HGNC:7656	NCAM1	protein	bonemarrow-pelvis v1.3			
-CL:0001050	effector CD8-positive, alpha-beta T cell	HGNC:10627	C-C motif chemokine ligand 3	gene	blood-pelvis v1.4			
+CL:0001050	effector CD8-positive, alpha-beta T cell	HGNC:10627	CCL3	gene	blood-pelvis v1.4			
 CL:0001050	effector CD8-positive, alpha-beta T cell	HGNC:10630	CCL4	gene	blood-pelvis v1.4			
 CL:0001050	effector CD8-positive, alpha-beta T cell	HGNC:12029	TRAC	gene	blood-pelvis v1.4			
 CL:0001050	effector CD8-positive, alpha-beta T cell	HGNC:1608	CCR7	protein	blood-pelvis v1.4			
 CL:0001050	effector CD8-positive, alpha-beta T cell	HGNC:1673	CD3D	gene	blood-pelvis v1.4			
 CL:0001050	effector CD8-positive, alpha-beta T cell	HGNC:1674	CD3E	protein	blood-pelvis v1.4			
-CL:0001050	effector CD8-positive, alpha-beta T cell	HGNC:1674	CD3E	gene|protein	spleen v1.6	30824527|31892341	human	
+CL:0001050	effector CD8-positive, alpha-beta T cell	HGNC:1674	CD3E	gene	spleen v1.6	30824527|31892341	human	
+CL:0001050	effector CD8-positive, alpha-beta T cell	HGNC:1674	CD3E	protein	spleen v1.6	30824527|31892341	human	
 CL:0001050	effector CD8-positive, alpha-beta T cell	HGNC:1678	CD4	protein	blood-pelvis v1.4			
-CL:0001050	effector CD8-positive, alpha-beta T cell	HGNC:1678	CD4	gene|protein	spleen v1.6	30824527|31892341	human	
+CL:0001050	effector CD8-positive, alpha-beta T cell	HGNC:1678	CD4	gene	spleen v1.6	30824527|31892341	human	
+CL:0001050	effector CD8-positive, alpha-beta T cell	HGNC:1678	CD4	protein	spleen v1.6	30824527|31892341	human	
 CL:0001050	effector CD8-positive, alpha-beta T cell	HGNC:1706	CD8A	protein	blood-pelvis v1.4			
-CL:0001050	effector CD8-positive, alpha-beta T cell	HGNC:1706	CD8A	gene|protein	spleen v1.6	30824527|31892341	human	
+CL:0001050	effector CD8-positive, alpha-beta T cell	HGNC:1706	CD8A	gene	spleen v1.6	30824527|31892341	human	
+CL:0001050	effector CD8-positive, alpha-beta T cell	HGNC:1706	CD8A	protein	spleen v1.6	30824527|31892341	human	
 CL:0001050	effector CD8-positive, alpha-beta T cell	HGNC:24961	HOPX	gene	blood-pelvis v1.4			
 CL:0001050	effector CD8-positive, alpha-beta T cell	HGNC:4709	GZMB	gene	blood-pelvis v1.4			
 CL:0001050	effector CD8-positive, alpha-beta T cell	HGNC:9666	PTPRC	protein	blood-pelvis v1.4			
@@ -1394,15 +1521,16 @@ CL:0001054	CD14-positive monocyte	HGNC:10499	S100A9	gene	blood-pelvis v1.4
 CL:0001054	CD14-positive monocyte	HGNC:10499	S100A9	gene	bone-marrow v1.6			
 CL:0001054	CD14-positive monocyte	HGNC:10499	S100A9	gene	bonemarrow-pelvis v1.3			
 CL:0001054	CD14-positive monocyte	HGNC:10720	SELL	protein	blood-pelvis v1.4			
-CL:0001054	CD14-positive monocyte	HGNC:1240	C1QA	gene	bone-marrow v1.6			
 CL:0001054	CD14-positive monocyte	HGNC:1603	CCR2	protein	blood-pelvis v1.4			
-CL:0001054	CD14-positive monocyte	HGNC:1628	CD14	gene|protein	blood-pelvis v1.4			
-CL:0001054	CD14-positive monocyte	HGNC:1628	CD14	gene|protein	bone-marrow v1.6			
-CL:0001054	CD14-positive monocyte	HGNC:1628	CD14	gene|protein	bonemarrow-pelvis v1.3			
+CL:0001054	CD14-positive monocyte	HGNC:1628	CD14	gene	blood-pelvis v1.4			
+CL:0001054	CD14-positive monocyte	HGNC:1628	CD14	protein	blood-pelvis v1.4			
+CL:0001054	CD14-positive monocyte	HGNC:1628	CD14	gene	bone-marrow v1.6			
+CL:0001054	CD14-positive monocyte	HGNC:1628	CD14	protein	bone-marrow v1.6			
+CL:0001054	CD14-positive monocyte	HGNC:1628	CD14	gene	bonemarrow-pelvis v1.3			
+CL:0001054	CD14-positive monocyte	HGNC:1628	CD14	protein	bonemarrow-pelvis v1.3			
 CL:0001054	CD14-positive monocyte	HGNC:1633	CD19	protein	blood-pelvis v1.4			
 CL:0001054	CD14-positive monocyte	HGNC:1633	CD19	protein	bone-marrow v1.6			
 CL:0001054	CD14-positive monocyte	HGNC:1633	CD19	protein	bonemarrow-pelvis v1.3			
-CL:0001054	CD14-positive monocyte	HGNC:1648	CD1E	gene	bone-marrow v1.6			
 CL:0001054	CD14-positive monocyte	HGNC:1663	CD36	protein	blood-pelvis v1.4			
 CL:0001054	CD14-positive monocyte	HGNC:1674	CD3E	protein	blood-pelvis v1.4			
 CL:0001054	CD14-positive monocyte	HGNC:1674	CD3E	protein	bone-marrow v1.6			
@@ -1410,9 +1538,9 @@ CL:0001054	CD14-positive monocyte	HGNC:1674	CD3E	protein	bonemarrow-pelvis v1.3
 CL:0001054	CD14-positive monocyte	HGNC:2464	VCAN	gene	blood-pelvis v1.4			
 CL:0001054	CD14-positive monocyte	HGNC:2464	VCAN	gene	bone-marrow v1.6			
 CL:0001054	CD14-positive monocyte	HGNC:2464	VCAN	gene	bonemarrow-pelvis v1.3			
-CL:0001054	CD14-positive monocyte	HGNC:2475	cystatin C	gene	blood-pelvis v1.4			
-CL:0001054	CD14-positive monocyte	HGNC:2475	cystatin C	gene	bone-marrow v1.6			
-CL:0001054	CD14-positive monocyte	HGNC:2475	cystatin C	gene	bonemarrow-pelvis v1.3			
+CL:0001054	CD14-positive monocyte	HGNC:2475	CST3	gene	blood-pelvis v1.4			
+CL:0001054	CD14-positive monocyte	HGNC:2475	CST3	gene	bone-marrow v1.6			
+CL:0001054	CD14-positive monocyte	HGNC:2475	CST3	gene	bonemarrow-pelvis v1.3			
 CL:0001054	CD14-positive monocyte	HGNC:2558	CX3CR1	protein	bone-marrow v1.6			
 CL:0001054	CD14-positive monocyte	HGNC:2558	CX3CR1	protein	bonemarrow-pelvis v1.3			
 CL:0001054	CD14-positive monocyte	HGNC:2561	CXCR4	protein	bone-marrow v1.6			
@@ -1428,8 +1556,8 @@ CL:0001054	CD14-positive monocyte	HGNC:6152	ITGAX	protein	blood-pelvis v1.4
 CL:0001054	CD14-positive monocyte	HGNC:7656	NCAM1	protein	blood-pelvis v1.4			
 CL:0001054	CD14-positive monocyte	HGNC:7656	NCAM1	protein	bone-marrow v1.6			
 CL:0001054	CD14-positive monocyte	HGNC:7656	NCAM1	protein	bonemarrow-pelvis v1.3			
-CL:0001054	CD14-positive monocyte	HGNC:9596	PTGES	gene	bone-marrow v1.6			
-CL:0001055	CD14-positive, CD16-low monocyte	HGNC:1628	CD14	gene|protein	spleen v1.6	29692344|31379841|31892341	human	
+CL:0001055	CD14-positive, CD16-low monocyte	HGNC:1628	CD14	gene	spleen v1.6	29692344|31379841|31892341	human	
+CL:0001055	CD14-positive, CD16-low monocyte	HGNC:1628	CD14	protein	spleen v1.6	29692344|31379841|31892341	human	
 CL:0001055	CD14-positive, CD16-low monocyte	HGNC:2464	VCAN	gene	spleen v1.6	29692344|31379841|31892341	human	
 CL:0001055	CD14-positive, CD16-low monocyte	HGNC:3613	FCGR1A	protein	spleen v1.6	29692344|31379841|31892341	human	
 CL:0001055	CD14-positive, CD16-low monocyte	HGNC:3619	FCGR3A	protein	spleen v1.6	29692344|31379841|31892341	human	
@@ -1456,12 +1584,10 @@ CL:0001056	dendritic cell, human	HGNC:1674	CD3E	protein	bone-marrow v1.6	3071468
 CL:0001056	dendritic cell, human	HGNC:1674	CD3E	protein	bonemarrow-pelvis v1.3			
 CL:0001056	dendritic cell, human	HGNC:16916	CLEC10A	gene	bone-marrow v1.6	30714682	human	
 CL:0001056	dendritic cell, human	HGNC:16916	CLEC10A	gene	bonemarrow-pelvis v1.3			
-CL:0001056	dendritic cell, human	HGNC:20501	CLEC4E	gene	bone-marrow v1.6	30714682	human	
 CL:0001056	dendritic cell, human	HGNC:3609	FCER1A	gene	bone-marrow v1.6	30714682	human	
 CL:0001056	dendritic cell, human	HGNC:3609	FCER1A	gene	bonemarrow-pelvis v1.3			
 CL:0001056	dendritic cell, human	HGNC:3619	FCGR3A	protein	bone-marrow v1.6	30714682	human	
 CL:0001056	dendritic cell, human	HGNC:3619	FCGR3A	protein	bonemarrow-pelvis v1.3			
-CL:0001056	dendritic cell, human	HGNC:4947	HLA-DRA	protein	bone-marrow v1.6	30714682	human	
 CL:0001056	dendritic cell, human	HGNC:6012	IL3RA	protein	bone-marrow v1.6	30714682	human	
 CL:0001056	dendritic cell, human	HGNC:6012	IL3RA	protein	bonemarrow-pelvis v1.3			
 CL:0001056	dendritic cell, human	HGNC:6152	ITGAX	protein	bone-marrow v1.6	30714682	human	
@@ -1474,8 +1600,10 @@ CL:0001058	plasmacytoid dendritic cell, human	HGNC:10875	SIGLEC6	protein	bone-ma
 CL:0001058	plasmacytoid dendritic cell, human	HGNC:10875	SIGLEC6	protein	bonemarrow-pelvis v1.3			
 CL:0001058	plasmacytoid dendritic cell, human	HGNC:11634	TCF4	protein	lymph-node v1.4	11438475|19851130	human	
 CL:0001058	plasmacytoid dendritic cell, human	HGNC:13258	CLEC4C	protein	blood-pelvis v1.4	28079251	human	
-CL:0001058	plasmacytoid dendritic cell, human	HGNC:13258	CLEC4C	gene|protein	lymph-node v1.4	11438475|19851130	human	
-CL:0001058	plasmacytoid dendritic cell, human	HGNC:13258	CLEC4C	gene|protein	spleen v1.6	21515786|25827019|31892341	human|mouse|rat	
+CL:0001058	plasmacytoid dendritic cell, human	HGNC:13258	CLEC4C	gene	lymph-node v1.4	11438475|19851130	human	
+CL:0001058	plasmacytoid dendritic cell, human	HGNC:13258	CLEC4C	protein	lymph-node v1.4	11438475|19851130	human	
+CL:0001058	plasmacytoid dendritic cell, human	HGNC:13258	CLEC4C	gene	spleen v1.6	21515786|25827019|31892341	human|mouse|rat	
+CL:0001058	plasmacytoid dendritic cell, human	HGNC:13258	CLEC4C	protein	spleen v1.6	21515786|25827019|31892341	human|mouse|rat	
 CL:0001058	plasmacytoid dendritic cell, human	HGNC:1628	CD14	protein	blood-pelvis v1.4	28079251	human	
 CL:0001058	plasmacytoid dendritic cell, human	HGNC:1628	CD14	protein	bone-marrow v1.6	28079251	human	
 CL:0001058	plasmacytoid dendritic cell, human	HGNC:1628	CD14	protein	bonemarrow-pelvis v1.3			
@@ -1492,17 +1620,18 @@ CL:0001058	plasmacytoid dendritic cell, human	HGNC:4709	GZMB	gene	blood-pelvis v
 CL:0001058	plasmacytoid dendritic cell, human	HGNC:4709	GZMB	gene	bone-marrow v1.6	28079251	human	
 CL:0001058	plasmacytoid dendritic cell, human	HGNC:4709	GZMB	gene	bonemarrow-pelvis v1.3			
 CL:0001058	plasmacytoid dendritic cell, human	HGNC:4709	GZMB	gene	lymph-node v1.4	11438475|19851130	human	
-CL:0001058	plasmacytoid dendritic cell, human	HGNC:4947	HLA-DRA	protein	blood-pelvis v1.4	28079251	human	
-CL:0001058	plasmacytoid dendritic cell, human	HGNC:4947	HLA-DRA	protein	bone-marrow v1.6	28079251	human	
 CL:0001058	plasmacytoid dendritic cell, human	HGNC:5713	JCHAIN	gene	blood-pelvis v1.4	28079251	human	
 CL:0001058	plasmacytoid dendritic cell, human	HGNC:5713	JCHAIN	gene	bone-marrow v1.6	28079251	human	
 CL:0001058	plasmacytoid dendritic cell, human	HGNC:5713	JCHAIN	gene	bonemarrow-pelvis v1.3			
 CL:0001058	plasmacytoid dendritic cell, human	HGNC:5713	JCHAIN	gene	lymph-node v1.4	11438475|19851130	human	
 CL:0001058	plasmacytoid dendritic cell, human	HGNC:6012	IL3RA	protein	blood-pelvis v1.4	28079251	human	
-CL:0001058	plasmacytoid dendritic cell, human	HGNC:6012	IL3RA	gene|protein	bone-marrow v1.6	28079251	human	
+CL:0001058	plasmacytoid dendritic cell, human	HGNC:6012	IL3RA	gene	bone-marrow v1.6	28079251	human	
+CL:0001058	plasmacytoid dendritic cell, human	HGNC:6012	IL3RA	protein	bone-marrow v1.6	28079251	human	
 CL:0001058	plasmacytoid dendritic cell, human	HGNC:6012	IL3RA	protein	bonemarrow-pelvis v1.3			
-CL:0001058	plasmacytoid dendritic cell, human	HGNC:6012	IL3RA	gene|protein	lymph-node v1.4	11438475|19851130	human	
-CL:0001058	plasmacytoid dendritic cell, human	HGNC:6012	IL3RA	gene|protein	spleen v1.6	21515786|25827019|31892341	human|mouse|rat	
+CL:0001058	plasmacytoid dendritic cell, human	HGNC:6012	IL3RA	gene	lymph-node v1.4	11438475|19851130	human	
+CL:0001058	plasmacytoid dendritic cell, human	HGNC:6012	IL3RA	protein	lymph-node v1.4	11438475|19851130	human	
+CL:0001058	plasmacytoid dendritic cell, human	HGNC:6012	IL3RA	gene	spleen v1.6	21515786|25827019|31892341	human|mouse|rat	
+CL:0001058	plasmacytoid dendritic cell, human	HGNC:6012	IL3RA	protein	spleen v1.6	21515786|25827019|31892341	human|mouse|rat	
 CL:0001058	plasmacytoid dendritic cell, human	HGNC:6152	ITGAX	protein	blood-pelvis v1.4	28079251	human	
 CL:0001058	plasmacytoid dendritic cell, human	HGNC:6152	ITGAX	protein	bone-marrow v1.6	28079251	human	
 CL:0001058	plasmacytoid dendritic cell, human	HGNC:6152	ITGAX	protein	bonemarrow-pelvis v1.3			
@@ -1512,9 +1641,9 @@ CL:0001058	plasmacytoid dendritic cell, human	HGNC:7656	NCAM1	protein	blood-pelv
 CL:0001058	plasmacytoid dendritic cell, human	HGNC:7656	NCAM1	protein	bone-marrow v1.6	28079251	human	
 CL:0001058	plasmacytoid dendritic cell, human	HGNC:7656	NCAM1	protein	bonemarrow-pelvis v1.3			
 CL:0001058	plasmacytoid dendritic cell, human	HGNC:8004	NRP1	protein	spleen v1.6	21515786|25827019|31892341	human|mouse|rat	
-CL:0001058	plasmacytoid dendritic cell, human	HGNC:8824	serpin family F member 1	gene	blood-pelvis v1.4	28079251	human	
-CL:0001058	plasmacytoid dendritic cell, human	HGNC:8824	serpin family F member 1	gene	bone-marrow v1.6	28079251	human	
-CL:0001058	plasmacytoid dendritic cell, human	HGNC:8824	serpin family F member 1	gene	bonemarrow-pelvis v1.3			
+CL:0001058	plasmacytoid dendritic cell, human	HGNC:8824	SERPINF1	gene	blood-pelvis v1.4	28079251	human	
+CL:0001058	plasmacytoid dendritic cell, human	HGNC:8824	SERPINF1	gene	bone-marrow v1.6	28079251	human	
+CL:0001058	plasmacytoid dendritic cell, human	HGNC:8824	SERPINF1	gene	bonemarrow-pelvis v1.3			
 CL:0001058	plasmacytoid dendritic cell, human	HGNC:905	AXL	protein	bone-marrow v1.6	28079251	human	
 CL:0001058	plasmacytoid dendritic cell, human	HGNC:905	AXL	protein	bonemarrow-pelvis v1.3			
 CL:0001058	plasmacytoid dendritic cell, human	HGNC:9666	PTPRC	protein	lymph-node v1.4	11438475|19851130	human	
@@ -1551,9 +1680,9 @@ CL:0001062	effector memory CD8-positive, alpha-beta T cell, terminally different
 CL:0001062	effector memory CD8-positive, alpha-beta T cell, terminally differentiated	HGNC:4414	GNLY	gene	blood-pelvis v1.4			
 CL:0001062	effector memory CD8-positive, alpha-beta T cell, terminally differentiated	HGNC:4414	GNLY	gene	bone-marrow v1.6			
 CL:0001062	effector memory CD8-positive, alpha-beta T cell, terminally differentiated	HGNC:4414	GNLY	gene	bonemarrow-pelvis v1.3			
-CL:0001062	effector memory CD8-positive, alpha-beta T cell, terminally differentiated	HGNC:5411	interferon induced protein with tetratricopeptide repeats 3	gene	blood-pelvis v1.4			
-CL:0001062	effector memory CD8-positive, alpha-beta T cell, terminally differentiated	HGNC:5411	interferon induced protein with tetratricopeptide repeats 3	gene	bone-marrow v1.6			
-CL:0001062	effector memory CD8-positive, alpha-beta T cell, terminally differentiated	HGNC:5411	interferon induced protein with tetratricopeptide repeats 3	gene	bonemarrow-pelvis v1.3			
+CL:0001062	effector memory CD8-positive, alpha-beta T cell, terminally differentiated	HGNC:5411	IFIT3	gene	blood-pelvis v1.4			
+CL:0001062	effector memory CD8-positive, alpha-beta T cell, terminally differentiated	HGNC:5411	IFIT3	gene	bone-marrow v1.6			
+CL:0001062	effector memory CD8-positive, alpha-beta T cell, terminally differentiated	HGNC:5411	IFIT3	gene	bonemarrow-pelvis v1.3			
 CL:0001062	effector memory CD8-positive, alpha-beta T cell, terminally differentiated	HGNC:6378	KLRD1	gene	blood-pelvis v1.4			
 CL:0001062	effector memory CD8-positive, alpha-beta T cell, terminally differentiated	HGNC:6378	KLRD1	gene	bone-marrow v1.6			
 CL:0001062	effector memory CD8-positive, alpha-beta T cell, terminally differentiated	HGNC:6378	KLRD1	gene	bonemarrow-pelvis v1.3			
@@ -1577,28 +1706,30 @@ CL:0001078	group 3 innate lymphoid cell, human	HGNC:28324	TMIGD2	gene	thymus v1.
 CL:0001078	group 3 innate lymphoid cell, human	HGNC:348	AHR	gene	spleen v1.6	24562309|31892341	human|mouse	
 CL:0001078	group 3 innate lymphoid cell, human	HGNC:5361	ID2	gene	spleen v1.6	24562309|31892341	human|mouse	
 CL:0001078	group 3 innate lymphoid cell, human	HGNC:6024	IL7R	protein	spleen v1.6	24562309|31892341	human|mouse	
-CL:0001078	group 3 innate lymphoid cell, human	HGNC:6024	IL7R	gene|protein	thymus v1.5	28912776|32079746	human	
+CL:0001078	group 3 innate lymphoid cell, human	HGNC:6024	IL7R	gene	thymus v1.5	28912776|32079746	human	
+CL:0001078	group 3 innate lymphoid cell, human	HGNC:6024	IL7R	protein	thymus v1.5	28912776|32079746	human	
 CL:0001078	group 3 innate lymphoid cell, human	HGNC:6342	KIT	protein	spleen v1.6	24562309|31892341	human|mouse	
 CL:0001078	group 3 innate lymphoid cell, human	HGNC:6342	KIT	protein	thymus v1.5	28912776|32079746	human	
 CL:0001078	group 3 innate lymphoid cell, human	HGNC:6373	KLRB1	protein	spleen v1.6	24562309|31892341	human|mouse	
-CL:0001078	group 3 innate lymphoid cell, human	HGNC:6373	KLRB1	gene|protein	thymus v1.5	28912776|32079746	human	
+CL:0001078	group 3 innate lymphoid cell, human	HGNC:6373	KLRB1	gene	thymus v1.5	28912776|32079746	human	
+CL:0001078	group 3 innate lymphoid cell, human	HGNC:6373	KLRB1	protein	thymus v1.5	28912776|32079746	human	
 CL:0001078	group 3 innate lymphoid cell, human	HGNC:6463	KRT86	gene	thymus v1.5	28912776|32079746	human	
 CL:0001078	group 3 innate lymphoid cell, human	HGNC:6711	LTB	gene	thymus v1.5	28912776|32079746	human	
 CL:0001078	group 3 innate lymphoid cell, human	HGNC:6732	NCR2	protein	spleen v1.6	24562309|31892341	human|mouse	
 CL:0001078	group 3 innate lymphoid cell, human	HGNC:6732	NCR2	protein	thymus v1.5	28912776|32079746	human	
 CL:0001078	group 3 innate lymphoid cell, human	HGNC:7656	NCAM1	protein	spleen v1.6	24562309|31892341	human|mouse	
-CL:0001087	effector memory CD4-positive, alpha-beta T cell, terminally differentiated	HGNC:11362	signal transducer and activator of transcription 1	gene	blood-pelvis v1.4			
-CL:0001087	effector memory CD4-positive, alpha-beta T cell, terminally differentiated	HGNC:11362	signal transducer and activator of transcription 1	gene	bone-marrow v1.6			
-CL:0001087	effector memory CD4-positive, alpha-beta T cell, terminally differentiated	HGNC:11362	signal transducer and activator of transcription 1	gene	bonemarrow-pelvis v1.3			
-CL:0001087	effector memory CD4-positive, alpha-beta T cell, terminally differentiated	HGNC:11892	tumor necrosis factor	gene	blood-pelvis v1.4			
-CL:0001087	effector memory CD4-positive, alpha-beta T cell, terminally differentiated	HGNC:11892	tumor necrosis factor	gene	bone-marrow v1.6			
-CL:0001087	effector memory CD4-positive, alpha-beta T cell, terminally differentiated	HGNC:11892	tumor necrosis factor	gene	bonemarrow-pelvis v1.3			
+CL:0001087	effector memory CD4-positive, alpha-beta T cell, terminally differentiated	HGNC:11362	STAT1	gene	blood-pelvis v1.4			
+CL:0001087	effector memory CD4-positive, alpha-beta T cell, terminally differentiated	HGNC:11362	STAT1	gene	bone-marrow v1.6			
+CL:0001087	effector memory CD4-positive, alpha-beta T cell, terminally differentiated	HGNC:11362	STAT1	gene	bonemarrow-pelvis v1.3			
+CL:0001087	effector memory CD4-positive, alpha-beta T cell, terminally differentiated	HGNC:11892	TNF	gene	blood-pelvis v1.4			
+CL:0001087	effector memory CD4-positive, alpha-beta T cell, terminally differentiated	HGNC:11892	TNF	gene	bone-marrow v1.6			
+CL:0001087	effector memory CD4-positive, alpha-beta T cell, terminally differentiated	HGNC:11892	TNF	gene	bonemarrow-pelvis v1.3			
 CL:0001087	effector memory CD4-positive, alpha-beta T cell, terminally differentiated	HGNC:12029	TRAC	gene	blood-pelvis v1.4			
 CL:0001087	effector memory CD4-positive, alpha-beta T cell, terminally differentiated	HGNC:12029	TRAC	gene	bone-marrow v1.6			
 CL:0001087	effector memory CD4-positive, alpha-beta T cell, terminally differentiated	HGNC:12029	TRAC	gene	bonemarrow-pelvis v1.3			
-CL:0001087	effector memory CD4-positive, alpha-beta T cell, terminally differentiated	HGNC:12729	tryptophanyl-tRNA synthetase 1	gene	blood-pelvis v1.4			
-CL:0001087	effector memory CD4-positive, alpha-beta T cell, terminally differentiated	HGNC:12729	tryptophanyl-tRNA synthetase 1	gene	bone-marrow v1.6			
-CL:0001087	effector memory CD4-positive, alpha-beta T cell, terminally differentiated	HGNC:12729	tryptophanyl-tRNA synthetase 1	gene	bonemarrow-pelvis v1.3			
+CL:0001087	effector memory CD4-positive, alpha-beta T cell, terminally differentiated	HGNC:12729	WARS1	gene	blood-pelvis v1.4			
+CL:0001087	effector memory CD4-positive, alpha-beta T cell, terminally differentiated	HGNC:12729	WARS1	gene	bone-marrow v1.6			
+CL:0001087	effector memory CD4-positive, alpha-beta T cell, terminally differentiated	HGNC:12729	WARS1	gene	bonemarrow-pelvis v1.3			
 CL:0001087	effector memory CD4-positive, alpha-beta T cell, terminally differentiated	HGNC:1608	CCR7	protein	blood-pelvis v1.4			
 CL:0001087	effector memory CD4-positive, alpha-beta T cell, terminally differentiated	HGNC:1608	CCR7	protein	bone-marrow v1.6			
 CL:0001087	effector memory CD4-positive, alpha-beta T cell, terminally differentiated	HGNC:1608	CCR7	protein	bonemarrow-pelvis v1.3			
@@ -1614,40 +1745,42 @@ CL:0001087	effector memory CD4-positive, alpha-beta T cell, terminally different
 CL:0001087	effector memory CD4-positive, alpha-beta T cell, terminally differentiated	HGNC:1706	CD8A	protein	blood-pelvis v1.4			
 CL:0001087	effector memory CD4-positive, alpha-beta T cell, terminally differentiated	HGNC:1706	CD8A	protein	bone-marrow v1.6			
 CL:0001087	effector memory CD4-positive, alpha-beta T cell, terminally differentiated	HGNC:1706	CD8A	protein	bonemarrow-pelvis v1.3			
-CL:0001087	effector memory CD4-positive, alpha-beta T cell, terminally differentiated	HGNC:19129	phosphoserine aminotransferase 1	gene	blood-pelvis v1.4			
-CL:0001087	effector memory CD4-positive, alpha-beta T cell, terminally differentiated	HGNC:19129	phosphoserine aminotransferase 1	gene	bone-marrow v1.6			
-CL:0001087	effector memory CD4-positive, alpha-beta T cell, terminally differentiated	HGNC:19129	phosphoserine aminotransferase 1	gene	bonemarrow-pelvis v1.3			
-CL:0001087	effector memory CD4-positive, alpha-beta T cell, terminally differentiated	HGNC:19383	suppressor of cytokine signaling 1	gene	blood-pelvis v1.4			
-CL:0001087	effector memory CD4-positive, alpha-beta T cell, terminally differentiated	HGNC:19383	suppressor of cytokine signaling 1	gene	bone-marrow v1.6			
-CL:0001087	effector memory CD4-positive, alpha-beta T cell, terminally differentiated	HGNC:19383	suppressor of cytokine signaling 1	gene	bonemarrow-pelvis v1.3			
-CL:0001087	effector memory CD4-positive, alpha-beta T cell, terminally differentiated	HGNC:6001	interleukin 2	gene	blood-pelvis v1.4			
-CL:0001087	effector memory CD4-positive, alpha-beta T cell, terminally differentiated	HGNC:6001	interleukin 2	gene	bone-marrow v1.6			
-CL:0001087	effector memory CD4-positive, alpha-beta T cell, terminally differentiated	HGNC:6001	interleukin 2	gene	bonemarrow-pelvis v1.3			
+CL:0001087	effector memory CD4-positive, alpha-beta T cell, terminally differentiated	HGNC:19129	PSAT1	gene	blood-pelvis v1.4			
+CL:0001087	effector memory CD4-positive, alpha-beta T cell, terminally differentiated	HGNC:19129	PSAT1	gene	bone-marrow v1.6			
+CL:0001087	effector memory CD4-positive, alpha-beta T cell, terminally differentiated	HGNC:19129	PSAT1	gene	bonemarrow-pelvis v1.3			
+CL:0001087	effector memory CD4-positive, alpha-beta T cell, terminally differentiated	HGNC:19383	SOCS1	gene	blood-pelvis v1.4			
+CL:0001087	effector memory CD4-positive, alpha-beta T cell, terminally differentiated	HGNC:19383	SOCS1	gene	bone-marrow v1.6			
+CL:0001087	effector memory CD4-positive, alpha-beta T cell, terminally differentiated	HGNC:19383	SOCS1	gene	bonemarrow-pelvis v1.3			
+CL:0001087	effector memory CD4-positive, alpha-beta T cell, terminally differentiated	HGNC:6001	IL2	gene	blood-pelvis v1.4			
+CL:0001087	effector memory CD4-positive, alpha-beta T cell, terminally differentiated	HGNC:6001	IL2	gene	bone-marrow v1.6			
+CL:0001087	effector memory CD4-positive, alpha-beta T cell, terminally differentiated	HGNC:6001	IL2	gene	bonemarrow-pelvis v1.3			
 CL:0001087	effector memory CD4-positive, alpha-beta T cell, terminally differentiated	HGNC:6015	IL4R	gene	blood-pelvis v1.4			
 CL:0001087	effector memory CD4-positive, alpha-beta T cell, terminally differentiated	HGNC:6015	IL4R	gene	bone-marrow v1.6			
 CL:0001087	effector memory CD4-positive, alpha-beta T cell, terminally differentiated	HGNC:6015	IL4R	gene	bonemarrow-pelvis v1.3			
-CL:0001087	effector memory CD4-positive, alpha-beta T cell, terminally differentiated	HGNC:6817	mal, T cell differentiation protein	gene	blood-pelvis v1.4			
-CL:0001087	effector memory CD4-positive, alpha-beta T cell, terminally differentiated	HGNC:6817	mal, T cell differentiation protein	gene	bone-marrow v1.6			
-CL:0001087	effector memory CD4-positive, alpha-beta T cell, terminally differentiated	HGNC:6817	mal, T cell differentiation protein	gene	bonemarrow-pelvis v1.3			
-CL:0001087	effector memory CD4-positive, alpha-beta T cell, terminally differentiated	HGNC:7849	NME/NM23 nucleoside diphosphate kinase 1	gene	blood-pelvis v1.4			
-CL:0001087	effector memory CD4-positive, alpha-beta T cell, terminally differentiated	HGNC:7849	NME/NM23 nucleoside diphosphate kinase 1	gene	bone-marrow v1.6			
-CL:0001087	effector memory CD4-positive, alpha-beta T cell, terminally differentiated	HGNC:7849	NME/NM23 nucleoside diphosphate kinase 1	gene	bonemarrow-pelvis v1.3			
-CL:0001087	effector memory CD4-positive, alpha-beta T cell, terminally differentiated	HGNC:8109	ornithine decarboxylase 1	gene	blood-pelvis v1.4			
-CL:0001087	effector memory CD4-positive, alpha-beta T cell, terminally differentiated	HGNC:8109	ornithine decarboxylase 1	gene	bone-marrow v1.6			
-CL:0001087	effector memory CD4-positive, alpha-beta T cell, terminally differentiated	HGNC:8109	ornithine decarboxylase 1	gene	bonemarrow-pelvis v1.3			
+CL:0001087	effector memory CD4-positive, alpha-beta T cell, terminally differentiated	HGNC:6817	MAL	gene	bone-marrow v1.6			
+CL:0001087	effector memory CD4-positive, alpha-beta T cell, terminally differentiated	HGNC:6817	MAL	gene	bonemarrow-pelvis v1.3			
+CL:0001087	effector memory CD4-positive, alpha-beta T cell, terminally differentiated	HGNC:7849	NME1	gene	blood-pelvis v1.4			
+CL:0001087	effector memory CD4-positive, alpha-beta T cell, terminally differentiated	HGNC:7849	NME1	gene	bone-marrow v1.6			
+CL:0001087	effector memory CD4-positive, alpha-beta T cell, terminally differentiated	HGNC:7849	NME1	gene	bonemarrow-pelvis v1.3			
+CL:0001087	effector memory CD4-positive, alpha-beta T cell, terminally differentiated	HGNC:8109	ODC1	gene	blood-pelvis v1.4			
+CL:0001087	effector memory CD4-positive, alpha-beta T cell, terminally differentiated	HGNC:8109	ODC1	gene	bone-marrow v1.6			
+CL:0001087	effector memory CD4-positive, alpha-beta T cell, terminally differentiated	HGNC:8109	ODC1	gene	bonemarrow-pelvis v1.3			
 CL:0001087	effector memory CD4-positive, alpha-beta T cell, terminally differentiated	HGNC:9666	PTPRC	protein	blood-pelvis v1.4			
 CL:0001087	effector memory CD4-positive, alpha-beta T cell, terminally differentiated	HGNC:9666	PTPRC	protein	bone-marrow v1.6			
 CL:0001087	effector memory CD4-positive, alpha-beta T cell, terminally differentiated	HGNC:9666	PTPRC	protein	bonemarrow-pelvis v1.3			
-CL:0001087	effector memory CD4-positive, alpha-beta T cell, terminally differentiated	HGNC:9721	pyrroline-5-carboxylate reductase 1	gene	blood-pelvis v1.4			
-CL:0001087	effector memory CD4-positive, alpha-beta T cell, terminally differentiated	HGNC:9721	pyrroline-5-carboxylate reductase 1	gene	bone-marrow v1.6			
-CL:0001087	effector memory CD4-positive, alpha-beta T cell, terminally differentiated	HGNC:9721	pyrroline-5-carboxylate reductase 1	gene	bonemarrow-pelvis v1.3			
-CL:0002038	T follicular helper cell	HGNC:1060	CXCR5	gene|protein	lymph-node v1.4	16819321|24035365	human	
-CL:0002038	T follicular helper cell	HGNC:1060	CXCR5	gene|protein	spleen v1.6	25232056|31892341	human	
+CL:0001087	effector memory CD4-positive, alpha-beta T cell, terminally differentiated	HGNC:9721	PYCR1	gene	blood-pelvis v1.4			
+CL:0001087	effector memory CD4-positive, alpha-beta T cell, terminally differentiated	HGNC:9721	PYCR1	gene	bone-marrow v1.6			
+CL:0001087	effector memory CD4-positive, alpha-beta T cell, terminally differentiated	HGNC:9721	PYCR1	gene	bonemarrow-pelvis v1.3			
+CL:0002038	T follicular helper cell	HGNC:1060	CXCR5	gene	lymph-node v1.4	16819321|24035365	human	
+CL:0002038	T follicular helper cell	HGNC:1060	CXCR5	protein	lymph-node v1.4	16819321|24035365	human	
+CL:0002038	T follicular helper cell	HGNC:1060	CXCR5	gene	spleen v1.6	25232056|31892341	human	
+CL:0002038	T follicular helper cell	HGNC:1060	CXCR5	protein	spleen v1.6	25232056|31892341	human	
 CL:0002038	T follicular helper cell	HGNC:11935	CD40LG	protein	lymph-node v1.4	16819321|24035365	human	
 CL:0002038	T follicular helper cell	HGNC:1594	CCNH	gene	thymus v1.5	32079746	human	
 CL:0002038	T follicular helper cell	HGNC:1673	CD3D	gene	lymph-node v1.4	16819321|24035365	human	
 CL:0002038	T follicular helper cell	HGNC:1675	CD3G	protein	lymph-node v1.4	16819321|24035365	human	
-CL:0002038	T follicular helper cell	HGNC:1678	CD4	gene|protein	lymph-node v1.4	16819321|24035365	human	
+CL:0002038	T follicular helper cell	HGNC:1678	CD4	gene	lymph-node v1.4	16819321|24035365	human	
+CL:0002038	T follicular helper cell	HGNC:1678	CD4	protein	lymph-node v1.4	16819321|24035365	human	
 CL:0002038	T follicular helper cell	HGNC:1678	CD4	protein	spleen v1.6	25232056|31892341	human	
 CL:0002038	T follicular helper cell	HGNC:1694	CD69	protein	lymph-node v1.4	16819321|24035365	human	
 CL:0002038	T follicular helper cell	HGNC:1694	CD69	protein	spleen v1.6	25232056|31892341	human	
@@ -1656,15 +1789,18 @@ CL:0002038	T follicular helper cell	HGNC:19829	FAM177A1	gene	thymus v1.5	3207974
 CL:0002038	T follicular helper cell	HGNC:24944	DDIT4	gene	thymus v1.5	32079746	human	
 CL:0002038	T follicular helper cell	HGNC:30881	ALG13	gene	thymus v1.5	32079746	human	
 CL:0002038	T follicular helper cell	HGNC:3766	FLT3LG	gene	thymus v1.5	32079746	human	
-CL:0002038	T follicular helper cell	HGNC:3797	FOSL1	gene	thymus v1.5	32079746	human	
+CL:0002038	T follicular helper cell	HGNC:3797	FOSB	gene	thymus v1.5	32079746	human	
 CL:0002038	T follicular helper cell	HGNC:5351	ICOS	protein	lymph-node v1.4	16819321|24035365	human	
-CL:0002038	T follicular helper cell	HGNC:5351	ICOS	gene|protein	spleen v1.6	25232056|31892341	human	
+CL:0002038	T follicular helper cell	HGNC:5351	ICOS	gene	spleen v1.6	25232056|31892341	human	
+CL:0002038	T follicular helper cell	HGNC:5351	ICOS	protein	spleen v1.6	25232056|31892341	human	
 CL:0002038	T follicular helper cell	HGNC:6024	IL7R	gene	thymus v1.5	32079746	human	
 CL:0002038	T follicular helper cell	HGNC:6776	MAF	gene	lymph-node v1.4	16819321|24035365	human	
 CL:0002038	T follicular helper cell	HGNC:7717	NDUFV2	gene	thymus v1.5	32079746	human	
 CL:0002038	T follicular helper cell	HGNC:7981	NR4A2	gene	thymus v1.5	32079746	human	
-CL:0002038	T follicular helper cell	HGNC:8760	PDCD1	gene|protein	lymph-node v1.4	16819321|24035365	human	
-CL:0002038	T follicular helper cell	HGNC:8760	PDCD1	gene|protein	spleen v1.6	25232056|31892341	human	
+CL:0002038	T follicular helper cell	HGNC:8760	PDCD1	gene	lymph-node v1.4	16819321|24035365	human	
+CL:0002038	T follicular helper cell	HGNC:8760	PDCD1	protein	lymph-node v1.4	16819321|24035365	human	
+CL:0002038	T follicular helper cell	HGNC:8760	PDCD1	gene	spleen v1.6	25232056|31892341	human	
+CL:0002038	T follicular helper cell	HGNC:8760	PDCD1	protein	spleen v1.6	25232056|31892341	human	
 CL:0002038	T follicular helper cell	HGNC:921	B3GAT1	protein	lymph-node v1.4	16819321|24035365	human	
 CL:0002059	CD8-alpha-positive thymic conventional dendritic cell	HGNC:11784	THBD	protein	thymus v1.5	11285302|26682055|32079746	human	
 CL:0002059	CD8-alpha-positive thymic conventional dendritic cell	HGNC:14399	CPVL	gene	thymus v1.5	11285302|26682055|32079746	human	
@@ -1696,12 +1832,12 @@ CL:0002394	CD141-positive myeloid dendritic cell	HGNC:1633	CD19	protein	blood-pe
 CL:0002394	CD141-positive myeloid dendritic cell	HGNC:1636	CD1C	protein	blood-pelvis v1.4	23452116	human	
 CL:0002394	CD141-positive myeloid dendritic cell	HGNC:1674	CD3E	protein	blood-pelvis v1.4	23452116	human	
 CL:0002394	CD141-positive myeloid dendritic cell	HGNC:1697	CD74	protein	lymph-node v1.4	11438475|28329707	human	
-CL:0002394	CD141-positive myeloid dendritic cell	HGNC:26705	CLEC9A	gene|protein	blood-pelvis v1.4	23452116	human	
+CL:0002394	CD141-positive myeloid dendritic cell	HGNC:26705	CLEC9A	gene	blood-pelvis v1.4	23452116	human	
+CL:0002394	CD141-positive myeloid dendritic cell	HGNC:26705	CLEC9A	protein	blood-pelvis v1.4	23452116	human	
 CL:0002394	CD141-positive myeloid dendritic cell	HGNC:26705	CLEC9A	gene	lymph-node v1.4	11438475|28329707	human	
 CL:0002394	CD141-positive myeloid dendritic cell	HGNC:26705	CLEC9A	gene	spleen v1.6	9415041|21515786|31892341	human|mouse|rat	
 CL:0002394	CD141-positive myeloid dendritic cell	HGNC:28915	BATF3	gene	lymph-node v1.4	11438475|28329707	human	
 CL:0002394	CD141-positive myeloid dendritic cell	HGNC:3619	FCGR3A	protein	blood-pelvis v1.4	23452116	human	
-CL:0002394	CD141-positive myeloid dendritic cell	HGNC:4947	HLA-DRA	protein	blood-pelvis v1.4	23452116	human	
 CL:0002394	CD141-positive myeloid dendritic cell	HGNC:500	ANPEP	protein	lymph-node v1.4	11438475|28329707	human	
 CL:0002394	CD141-positive myeloid dendritic cell	HGNC:5951	CADM1	gene	blood-pelvis v1.4	23452116	human	
 CL:0002394	CD141-positive myeloid dendritic cell	HGNC:5951	CADM1	gene	lymph-node v1.4	11438475|28329707	human	
@@ -1723,16 +1859,15 @@ CL:0002396	CD14-low, CD16-positive monocyte	HGNC:1628	CD14	protein	bonemarrow-pe
 CL:0002396	CD14-low, CD16-positive monocyte	HGNC:1633	CD19	protein	blood-pelvis v1.4			
 CL:0002396	CD14-low, CD16-positive monocyte	HGNC:1662	CD34	protein	bone-marrow v1.6			
 CL:0002396	CD14-low, CD16-positive monocyte	HGNC:1662	CD34	protein	bonemarrow-pelvis v1.3			
-CL:0002396	CD14-low, CD16-positive monocyte	HGNC:16642	C-X-C motif chemokine ligand 16	gene	blood-pelvis v1.4			
-CL:0002396	CD14-low, CD16-positive monocyte	HGNC:16642	C-X-C motif chemokine ligand 16	gene	bone-marrow v1.6			
-CL:0002396	CD14-low, CD16-positive monocyte	HGNC:16642	C-X-C motif chemokine ligand 16	gene	bonemarrow-pelvis v1.3			
+CL:0002396	CD14-low, CD16-positive monocyte	HGNC:16642	CXCL16	gene	blood-pelvis v1.4			
+CL:0002396	CD14-low, CD16-positive monocyte	HGNC:16642	CXCL16	gene	bone-marrow v1.6			
+CL:0002396	CD14-low, CD16-positive monocyte	HGNC:16642	CXCL16	gene	bonemarrow-pelvis v1.3			
 CL:0002396	CD14-low, CD16-positive monocyte	HGNC:1667	CD38	protein	bone-marrow v1.6			
 CL:0002396	CD14-low, CD16-positive monocyte	HGNC:1667	CD38	protein	bonemarrow-pelvis v1.3			
 CL:0002396	CD14-low, CD16-positive monocyte	HGNC:1674	CD3E	protein	blood-pelvis v1.4			
-CL:0002396	CD14-low, CD16-positive monocyte	HGNC:20504	CLEC10A	gene	bone-marrow v1.6			
-CL:0002396	CD14-low, CD16-positive monocyte	HGNC:24149	hes family bHLH transcription factor 4	gene	blood-pelvis v1.4			
-CL:0002396	CD14-low, CD16-positive monocyte	HGNC:24149	hes family bHLH transcription factor 4	gene	bone-marrow v1.6			
-CL:0002396	CD14-low, CD16-positive monocyte	HGNC:24149	hes family bHLH transcription factor 4	gene	bonemarrow-pelvis v1.3			
+CL:0002396	CD14-low, CD16-positive monocyte	HGNC:24149	HES4	gene	blood-pelvis v1.4			
+CL:0002396	CD14-low, CD16-positive monocyte	HGNC:24149	HES4	gene	bone-marrow v1.6			
+CL:0002396	CD14-low, CD16-positive monocyte	HGNC:24149	HES4	gene	bonemarrow-pelvis v1.3			
 CL:0002396	CD14-low, CD16-positive monocyte	HGNC:2558	CX3CR1	protein	blood-pelvis v1.4			
 CL:0002396	CD14-low, CD16-positive monocyte	HGNC:2561	CXCR4	protein	blood-pelvis v1.4			
 CL:0002396	CD14-low, CD16-positive monocyte	HGNC:28874	CD300E	protein	bone-marrow v1.6			
@@ -1741,12 +1876,13 @@ CL:0002396	CD14-low, CD16-positive monocyte	HGNC:31713	CLEC12A	protein	bone-marr
 CL:0002396	CD14-low, CD16-positive monocyte	HGNC:31713	CLEC12A	protein	bonemarrow-pelvis v1.3			
 CL:0002396	CD14-low, CD16-positive monocyte	HGNC:3613	FCGR1A	protein	bone-marrow v1.6			
 CL:0002396	CD14-low, CD16-positive monocyte	HGNC:3613	FCGR1A	protein	bonemarrow-pelvis v1.3			
-CL:0002396	CD14-low, CD16-positive monocyte	HGNC:3619	FCGR3A	gene|protein	blood-pelvis v1.4			
+CL:0002396	CD14-low, CD16-positive monocyte	HGNC:3619	FCGR3A	gene	blood-pelvis v1.4			
+CL:0002396	CD14-low, CD16-positive monocyte	HGNC:3619	FCGR3A	protein	blood-pelvis v1.4			
 CL:0002396	CD14-low, CD16-positive monocyte	HGNC:3619	FCGR3A	gene	bone-marrow v1.6			
 CL:0002396	CD14-low, CD16-positive monocyte	HGNC:3619	FCGR3A	gene	bonemarrow-pelvis v1.3			
-CL:0002396	CD14-low, CD16-positive monocyte	HGNC:5414	interferon induced transmembrane protein 3	gene	blood-pelvis v1.4			
-CL:0002396	CD14-low, CD16-positive monocyte	HGNC:5414	interferon induced transmembrane protein 3	gene	bone-marrow v1.6			
-CL:0002396	CD14-low, CD16-positive monocyte	HGNC:5414	interferon induced transmembrane protein 3	gene	bonemarrow-pelvis v1.3			
+CL:0002396	CD14-low, CD16-positive monocyte	HGNC:5414	IFITM3	gene	blood-pelvis v1.4			
+CL:0002396	CD14-low, CD16-positive monocyte	HGNC:5414	IFITM3	gene	bone-marrow v1.6			
+CL:0002396	CD14-low, CD16-positive monocyte	HGNC:5414	IFITM3	gene	bonemarrow-pelvis v1.3			
 CL:0002396	CD14-low, CD16-positive monocyte	HGNC:6012	IL3RA	protein	bone-marrow v1.6			
 CL:0002396	CD14-low, CD16-positive monocyte	HGNC:6012	IL3RA	protein	bonemarrow-pelvis v1.3			
 CL:0002396	CD14-low, CD16-positive monocyte	HGNC:6342	KIT	protein	bone-marrow v1.6			
@@ -1760,10 +1896,12 @@ CL:0002399	CD1c-positive myeloid dendritic cell	HGNC:11784	THBD	protein	blood-pe
 CL:0002399	CD1c-positive myeloid dendritic cell	HGNC:1628	CD14	protein	blood-pelvis v1.4	28514689|30714682	human|mouse	
 CL:0002399	CD1c-positive myeloid dendritic cell	HGNC:1631	CD163	gene	blood-pelvis v1.4	30714682	human	
 CL:0002399	CD1c-positive myeloid dendritic cell	HGNC:1633	CD19	protein	blood-pelvis v1.4	28514689|30714682	human|mouse	
-CL:0002399	CD1c-positive myeloid dendritic cell	HGNC:1636	CD1C	gene|protein	blood-pelvis v1.4	28514689|30714682	human|mouse	
-CL:0002399	CD1c-positive myeloid dendritic cell	HGNC:1636	CD1C	gene|protein	lymph-node v1.4	11438475|28329707|32732988	human	
-CL:0002399	CD1c-positive myeloid dendritic cell	HGNC:1636	CD1C	gene|protein	spleen v1.6	21515786|31892341	human|mouse	
-CL:0002399	CD1c-positive myeloid dendritic cell	HGNC:1663	CD36	gene	blood-pelvis v1.4	30714682	human	
+CL:0002399	CD1c-positive myeloid dendritic cell	HGNC:1636	CD1C	gene	blood-pelvis v1.4	28514689|30714682	human|mouse	
+CL:0002399	CD1c-positive myeloid dendritic cell	HGNC:1636	CD1C	protein	blood-pelvis v1.4	28514689|30714682	human|mouse	
+CL:0002399	CD1c-positive myeloid dendritic cell	HGNC:1636	CD1C	gene	lymph-node v1.4	11438475|28329707|32732988	human	
+CL:0002399	CD1c-positive myeloid dendritic cell	HGNC:1636	CD1C	protein	lymph-node v1.4	11438475|28329707|32732988	human	
+CL:0002399	CD1c-positive myeloid dendritic cell	HGNC:1636	CD1C	gene	spleen v1.6	21515786|31892341	human|mouse	
+CL:0002399	CD1c-positive myeloid dendritic cell	HGNC:1636	CD1C	protein	spleen v1.6	21515786|31892341	human|mouse	
 CL:0002399	CD1c-positive myeloid dendritic cell	HGNC:1674	CD3E	protein	blood-pelvis v1.4	28514689|30714682	human|mouse	
 CL:0002399	CD1c-positive myeloid dendritic cell	HGNC:16916	CLEC10A	gene	blood-pelvis v1.4	28514689|30714682	human|mouse	
 CL:0002399	CD1c-positive myeloid dendritic cell	HGNC:16916	CLEC10A	gene	lymph-node v1.4	11438475|28329707|32732988	human	
@@ -1773,9 +1911,8 @@ CL:0002399	CD1c-positive myeloid dendritic cell	HGNC:1705	CD86	gene	lymph-node v
 CL:0002399	CD1c-positive myeloid dendritic cell	HGNC:3609	FCER1A	gene	blood-pelvis v1.4	28514689|30714682	human|mouse	
 CL:0002399	CD1c-positive myeloid dendritic cell	HGNC:3618	FCGR2B	gene	blood-pelvis v1.4	28514689	human|mouse	
 CL:0002399	CD1c-positive myeloid dendritic cell	HGNC:3619	FCGR3A	protein	blood-pelvis v1.4	28514689|30714682	human|mouse	
-CL:0002399	CD1c-positive myeloid dendritic cell	HGNC:4940	major histocompatibility complex, class II, DP beta 1	gene	blood-pelvis v1.4	28514689	human|mouse	
-CL:0002399	CD1c-positive myeloid dendritic cell	HGNC:4943	major histocompatibility complex, class II, DQ alpha 2	gene	blood-pelvis v1.4	28514689	human|mouse	
-CL:0002399	CD1c-positive myeloid dendritic cell	HGNC:4947	HLA-DRA	protein	blood-pelvis v1.4	28514689|30714682	human|mouse	
+CL:0002399	CD1c-positive myeloid dendritic cell	HGNC:4940	HLA-DPB1	gene	blood-pelvis v1.4	28514689	human|mouse	
+CL:0002399	CD1c-positive myeloid dendritic cell	HGNC:4943	HLA-DQA2	gene	blood-pelvis v1.4	28514689	human|mouse	
 CL:0002399	CD1c-positive myeloid dendritic cell	HGNC:6012	IL3RA	protein	blood-pelvis v1.4	28514689|30714682	human|mouse	
 CL:0002399	CD1c-positive myeloid dendritic cell	HGNC:6152	ITGAX	protein	blood-pelvis v1.4	28514689|30714682	human|mouse	
 CL:0002399	CD1c-positive myeloid dendritic cell	HGNC:6152	ITGAX	protein	lymph-node v1.4	11438475|28329707|32732988	human	
@@ -1818,17 +1955,19 @@ CL:0002437	mature CD8 single-positive thymocyte	HGNC:1678	CD4	protein	thymus v1.
 CL:0002437	mature CD8 single-positive thymocyte	HGNC:16830	IL32	gene	blood-pelvis v1.4			
 CL:0002437	mature CD8 single-positive thymocyte	HGNC:1694	CD69	protein	thymus v1.5	30949166|32079746|33597545	human|mouse	
 CL:0002437	mature CD8 single-positive thymocyte	HGNC:1695	CD7	gene	thymus v1.5	10525041|30949166|32079746|33597545	human|mouse	
-CL:0002437	mature CD8 single-positive thymocyte	HGNC:1706	CD8A	gene|protein	blood-pelvis v1.4			
-CL:0002437	mature CD8 single-positive thymocyte	HGNC:1706	CD8A	gene|protein	thymus v1.5	10525041|30949166|32079746|33597545	human|mouse	
+CL:0002437	mature CD8 single-positive thymocyte	HGNC:1706	CD8A	gene	blood-pelvis v1.4			
+CL:0002437	mature CD8 single-positive thymocyte	HGNC:1706	CD8A	protein	blood-pelvis v1.4			
+CL:0002437	mature CD8 single-positive thymocyte	HGNC:1706	CD8A	gene	thymus v1.5	10525041|30949166|32079746|33597545	human|mouse	
+CL:0002437	mature CD8 single-positive thymocyte	HGNC:1706	CD8A	protein	thymus v1.5	10525041|30949166|32079746|33597545	human|mouse	
 CL:0002437	mature CD8 single-positive thymocyte	HGNC:1707	CD8B	gene	thymus v1.5	10525041|30949166|32079746|33597545	human|mouse	
 CL:0002437	mature CD8 single-positive thymocyte	HGNC:17200	LRRN3	gene	thymus v1.5	10525041|30949166|32079746|33597545	human|mouse	
 CL:0002437	mature CD8 single-positive thymocyte	HGNC:1933	CHI3L2	gene	thymus v1.5	10525041|30949166|32079746|33597545	human|mouse	
-CL:0002437	mature CD8 single-positive thymocyte	HGNC:3068	dual specificity phosphatase 2	gene	blood-pelvis v1.4			
-CL:0002437	mature CD8 single-positive thymocyte	HGNC:4710	granzyme H	gene	blood-pelvis v1.4			
+CL:0002437	mature CD8 single-positive thymocyte	HGNC:3068	DUSP2	gene	blood-pelvis v1.4			
+CL:0002437	mature CD8 single-positive thymocyte	HGNC:4710	GZMH	gene	blood-pelvis v1.4			
 CL:0002437	mature CD8 single-positive thymocyte	HGNC:4711	GZMK	gene	blood-pelvis v1.4			
 CL:0002437	mature CD8 single-positive thymocyte	HGNC:4712	GZMM	gene	thymus v1.5	10525041|30949166|32079746|33597545	human|mouse	
 CL:0002437	mature CD8 single-positive thymocyte	HGNC:6024	IL7R	gene	thymus v1.5	10525041|30949166|32079746|33597545	human|mouse	
-CL:0002437	mature CD8 single-positive thymocyte	HGNC:6380	killer cell lectin like receptor G1	gene	blood-pelvis v1.4			
+CL:0002437	mature CD8 single-positive thymocyte	HGNC:6380	KLRG1	gene	blood-pelvis v1.4			
 CL:0002437	mature CD8 single-positive thymocyte	HGNC:9666	PTPRC	protein	blood-pelvis v1.4			
 CL:0002437	mature CD8 single-positive thymocyte	HGNC:9666	PTPRC	protein	thymus v1.5	10525041|30949166|32079746|33597545	human|mouse	
 CL:0002460	CD8-alpha-negative thymic conventional dendritic cell	HGNC:11784	THBD	protein	thymus v1.5	11285302|26682055|32079746	human	
@@ -1843,7 +1982,6 @@ CL:0002460	CD8-alpha-negative thymic conventional dendritic cell	HGNC:2535	CTSH	
 CL:0002460	CD8-alpha-negative thymic conventional dendritic cell	HGNC:404	ALDH2	gene	thymus v1.5	11285302|26682055|32079746	human	
 CL:0002460	CD8-alpha-negative thymic conventional dendritic cell	HGNC:4620	GSN	gene	thymus v1.5	11285302|26682055|32079746	human	
 CL:0002460	CD8-alpha-negative thymic conventional dendritic cell	HGNC:4942	HLA-DQA1	gene	thymus v1.5	11285302|26682055|32079746	human	
-CL:0002460	CD8-alpha-negative thymic conventional dendritic cell	HGNC:4944	HAL-DQB1	gene	thymus v1.5	11285302|26682055|32079746	human	
 CL:0002460	CD8-alpha-negative thymic conventional dendritic cell	HGNC:6149	ITGAM	protein	thymus v1.5	11285302|26682055|32079746	human	
 CL:0002460	CD8-alpha-negative thymic conventional dendritic cell	HGNC:6152	ITGAX	protein	thymus v1.5	11285302|26682055|32079746	human	
 CL:0002460	CD8-alpha-negative thymic conventional dendritic cell	HGNC:6562	LGALS2	gene	thymus v1.5	11285302|26682055|32079746	human	
@@ -1858,7 +1996,8 @@ CL:0002677	naive regulatory T cell	HGNC:2505	CTLA4	gene	thymus v1.5	16121185|309
 CL:0002677	naive regulatory T cell	HGNC:26838	TIGIT	gene	thymus v1.5	16121185|30949166|32079746	human	
 CL:0002677	naive regulatory T cell	HGNC:33701	CARD16	gene	thymus v1.5	16121185|30949166|32079746	human	
 CL:0002677	naive regulatory T cell	HGNC:4183	GBP2	gene	thymus v1.5	16121185|30949166|32079746	human	
-CL:0002677	naive regulatory T cell	HGNC:6106	FOXP3	gene|protein	thymus v1.5	16121185|30949166|32079746	human	
+CL:0002677	naive regulatory T cell	HGNC:6106	FOXP3	gene	thymus v1.5	16121185|30949166|32079746	human	
+CL:0002677	naive regulatory T cell	HGNC:6106	FOXP3	protein	thymus v1.5	16121185|30949166|32079746	human	
 CL:0002677	naive regulatory T cell	HGNC:8987	PIM2	gene	thymus v1.5	16121185|30949166|32079746	human	
 CL:0002677	naive regulatory T cell	HGNC:9108	PMAIP1	gene	thymus v1.5	16121185|30949166|32079746	human	
 CL:0002677	naive regulatory T cell	HGNC:958	BATF	gene	thymus v1.5	16121185|30949166|32079746	human	
@@ -1882,15 +2021,15 @@ CL:0009069	CD8aa(II) thymocyte	HGNC:2546	CTSW	gene	thymus v1.5	32079746	human
 CL:0009069	CD8aa(II) thymocyte	HGNC:28495	ZNF683	gene	thymus v1.5	32079746	human	
 CL:0009069	CD8aa(II) thymocyte	HGNC:37244	SMIM24	gene	thymus v1.5	32079746	human	
 CL:0009069	CD8aa(II) thymocyte	HGNC:7154	MME	gene	thymus v1.5	32079746	human	
-CL:0009081	specified double negative thymocyte (Homo sapiens)	HGNC:11241		gene	thymus v1.5	30949166|32304633	human	
+CL:0009081	specified double negative thymocyte (Homo sapiens)	HGNC:11241	SPI1	gene	thymus v1.5	30949166|32304633	human	
 CL:0009081	specified double negative thymocyte (Homo sapiens)	HGNC:11639	TCF7	gene	thymus v1.5	30949166|32304633	human	
 CL:0009081	specified double negative thymocyte (Homo sapiens)	HGNC:13222	BCL11B	gene	thymus v1.5	30949166|32304633	human	
 CL:0009081	specified double negative thymocyte (Homo sapiens)	HGNC:1662	CD34	gene	thymus v1.5	30949166|32304633	human	
 CL:0009081	specified double negative thymocyte (Homo sapiens)	HGNC:1674	CD3E	gene	thymus v1.5	30949166|32304633	human	
 CL:0009081	specified double negative thymocyte (Homo sapiens)	HGNC:1681	CD44	gene	thymus v1.5	30949166|32304633	human	
 CL:0009081	specified double negative thymocyte (Homo sapiens)	HGNC:1685	CD5	protein	thymus v1.5	30949166|32304633	human	
-CL:0009081	specified double negative thymocyte (Homo sapiens)	HGNC:1695	CD7	gene|protein	thymus v1.5	30949166|32304633	human	
-CL:0009081	specified double negative thymocyte (Homo sapiens)	HGNC:1699	GATA3	gene	thymus v1.5	30949166|32304633	human	
+CL:0009081	specified double negative thymocyte (Homo sapiens)	HGNC:1695	CD7	gene	thymus v1.5	30949166|32304633	human	
+CL:0009081	specified double negative thymocyte (Homo sapiens)	HGNC:1695	CD7	protein	thymus v1.5	30949166|32304633	human	
 CL:0009081	specified double negative thymocyte (Homo sapiens)	HGNC:21290	PTCRA	gene	thymus v1.5	30949166|32304633	human	
 CL:0009081	specified double negative thymocyte (Homo sapiens)	HGNC:7154	MME	gene	thymus v1.5	30949166|32304633	human	
 CL:0009082	committed double negative thymocyte (Homo sapiens)	HGNC:11639	TCF7	gene	thymus v1.5	30949166|32304633	human	
@@ -1898,23 +2037,25 @@ CL:0009082	committed double negative thymocyte (Homo sapiens)	HGNC:13222	BCL11B	
 CL:0009082	committed double negative thymocyte (Homo sapiens)	HGNC:1662	CD34	gene	thymus v1.5	30949166|32304633	human	
 CL:0009082	committed double negative thymocyte (Homo sapiens)	HGNC:1674	CD3E	gene	thymus v1.5	30949166|32304633	human	
 CL:0009082	committed double negative thymocyte (Homo sapiens)	HGNC:1685	CD5	protein	thymus v1.5	30949166|32304633	human	
-CL:0009082	committed double negative thymocyte (Homo sapiens)	HGNC:1695	CD7	gene|protein	thymus v1.5	30949166|32304633	human	
-CL:0009082	committed double negative thymocyte (Homo sapiens)	HGNC:1699	GATA3	gene	thymus v1.5	30949166|32304633	human	
+CL:0009082	committed double negative thymocyte (Homo sapiens)	HGNC:1695	CD7	gene	thymus v1.5	30949166|32304633	human	
+CL:0009082	committed double negative thymocyte (Homo sapiens)	HGNC:1695	CD7	protein	thymus v1.5	30949166|32304633	human	
 CL:0009082	committed double negative thymocyte (Homo sapiens)	HGNC:21290	PTCRA	gene	thymus v1.5	30949166|32304633	human	
 CL:0009082	committed double negative thymocyte (Homo sapiens)	HGNC:7154	MME	gene	thymus v1.5	30949166|32304633	human	
 CL:0009082	committed double negative thymocyte (Homo sapiens)	HGNC:9832	RAG2	gene	thymus v1.5	30949166|32304633	human	
 CL:0009083	rearranging double negative thymocyte (Homo sapiens)	HGNC:11639	TCF7	gene	thymus v1.5	30949166|32304633	human	
 CL:0009083	rearranging double negative thymocyte (Homo sapiens)	HGNC:13222	BCL11B	gene	thymus v1.5	30949166|32304633	human	
-CL:0009083	rearranging double negative thymocyte (Homo sapiens)	HGNC:1634	CD1A	gene|protein	thymus v1.5	30949166|32304633	human	
+CL:0009083	rearranging double negative thymocyte (Homo sapiens)	HGNC:1634	CD1A	gene	thymus v1.5	30949166|32304633	human	
+CL:0009083	rearranging double negative thymocyte (Homo sapiens)	HGNC:1634	CD1A	protein	thymus v1.5	30949166|32304633	human	
 CL:0009083	rearranging double negative thymocyte (Homo sapiens)	HGNC:1674	CD3E	gene	thymus v1.5	30949166|32304633	human	
 CL:0009083	rearranging double negative thymocyte (Homo sapiens)	HGNC:1685	CD5	protein	thymus v1.5	30949166|32304633	human	
-CL:0009083	rearranging double negative thymocyte (Homo sapiens)	HGNC:1695	CD7	gene|protein	thymus v1.5	30949166|32304633	human	
-CL:0009083	rearranging double negative thymocyte (Homo sapiens)	HGNC:1699	GATA3	gene	thymus v1.5	30949166|32304633	human	
+CL:0009083	rearranging double negative thymocyte (Homo sapiens)	HGNC:1695	CD7	gene	thymus v1.5	30949166|32304633	human	
+CL:0009083	rearranging double negative thymocyte (Homo sapiens)	HGNC:1695	CD7	protein	thymus v1.5	30949166|32304633	human	
 CL:0009083	rearranging double negative thymocyte (Homo sapiens)	HGNC:21290	PTCRA	gene	thymus v1.5	30949166|32304633	human	
 CL:0009083	rearranging double negative thymocyte (Homo sapiens)	HGNC:2983	DNTT	gene	thymus v1.5	30949166|32304633	human	
 CL:0009083	rearranging double negative thymocyte (Homo sapiens)	HGNC:7154	MME	gene	thymus v1.5	30949166|32304633	human	
 CL:0009083	rearranging double negative thymocyte (Homo sapiens)	HGNC:9832	RAG2	gene	thymus v1.5	30949166|32304633	human	
-CL:0009111	centrocyte	HGNC:1001	BCL6	gene|protein	lymph-node v1.4	22740445	human|mouse	ISBN:9781933477060|ISBN:9781933477381
+CL:0009111	centrocyte	HGNC:1001	BCL6	gene	lymph-node v1.4	22740445	human|mouse	ISBN:9781933477060|ISBN:9781933477381
+CL:0009111	centrocyte	HGNC:1001	BCL6	protein	lymph-node v1.4	22740445	human|mouse	ISBN:9781933477060|ISBN:9781933477381
 CL:0009111	centrocyte	HGNC:1060	CXCR5	protein	lymph-node v1.4	22740445	human|mouse	ISBN:9781933477060|ISBN:9781933477381
 CL:0009111	centrocyte	HGNC:11922	CD27	protein	lymph-node v1.4	22740445	human|mouse	ISBN:9781933477060|ISBN:9781933477381
 CL:0009111	centrocyte	HGNC:1633	CD19	gene	lymph-node v1.4	22740445	human|mouse	ISBN:9781933477060|ISBN:9781933477381
@@ -1922,53 +2063,70 @@ CL:0009111	centrocyte	HGNC:1667	CD38	protein	lymph-node v1.4	22740445	human|mous
 CL:0009111	centrocyte	HGNC:1703	CD83	gene	lymph-node v1.4	22740445	human|mouse	ISBN:9781933477060|ISBN:9781933477381
 CL:0009111	centrocyte	HGNC:2336	CR2	protein	lymph-node v1.4	22740445	human|mouse	ISBN:9781933477060|ISBN:9781933477381
 CL:0009111	centrocyte	HGNC:5480	IGHD	protein	lymph-node v1.4	22740445	human|mouse	ISBN:9781933477060|ISBN:9781933477381
-CL:0009111	centrocyte	HGNC:7107	MKI67	gene|protein	lymph-node v1.4	22740445	human|mouse	ISBN:9781933477060|ISBN:9781933477381
+CL:0009111	centrocyte	HGNC:7107	MKI67	gene	lymph-node v1.4	22740445	human|mouse	ISBN:9781933477060|ISBN:9781933477381
+CL:0009111	centrocyte	HGNC:7107	MKI67	protein	lymph-node v1.4	22740445	human|mouse	ISBN:9781933477060|ISBN:9781933477381
 CL:0009111	centrocyte	HGNC:7154	MME	protein	lymph-node v1.4	22740445	human|mouse	ISBN:9781933477060|ISBN:9781933477381
-CL:0009111	centrocyte	HGNC:7315	MS4A1	gene|protein	lymph-node v1.4	22740445	human|mouse	ISBN:9781933477060|ISBN:9781933477381
+CL:0009111	centrocyte	HGNC:7315	MS4A1	gene	lymph-node v1.4	22740445	human|mouse	ISBN:9781933477060|ISBN:9781933477381
+CL:0009111	centrocyte	HGNC:7315	MS4A1	protein	lymph-node v1.4	22740445	human|mouse	ISBN:9781933477060|ISBN:9781933477381
 CL:0009111	centrocyte	HGNC:990	BCL2	protein	lymph-node v1.4	22740445	human|mouse	ISBN:9781933477060|ISBN:9781933477381
-CL:0009112	centroblast	HGNC:1001	BCL6	gene|protein	lymph-node v1.4	6364822|22740445	human|mouse	ISBN:9781933477381
-CL:0009112	centroblast	HGNC:11922	CD27	gene|protein	lymph-node v1.4	6364822|22740445	human|mouse	ISBN:9781933477381
+CL:0009112	centroblast	HGNC:1001	BCL6	gene	lymph-node v1.4	6364822|22740445	human|mouse	ISBN:9781933477381
+CL:0009112	centroblast	HGNC:1001	BCL6	protein	lymph-node v1.4	6364822|22740445	human|mouse	ISBN:9781933477381
+CL:0009112	centroblast	HGNC:11922	CD27	gene	lymph-node v1.4	6364822|22740445	human|mouse	ISBN:9781933477381
+CL:0009112	centroblast	HGNC:11922	CD27	protein	lymph-node v1.4	6364822|22740445	human|mouse	ISBN:9781933477381
 CL:0009112	centroblast	HGNC:13203	AICDA	gene	lymph-node v1.4	6364822|22740445	human|mouse	ISBN:9781933477381
-CL:0009112	centroblast	HGNC:1633	CD19	gene|protein	lymph-node v1.4	6364822|22740445	human|mouse	ISBN:9781933477381
+CL:0009112	centroblast	HGNC:1633	CD19	gene	lymph-node v1.4	6364822|22740445	human|mouse	ISBN:9781933477381
+CL:0009112	centroblast	HGNC:1633	CD19	protein	lymph-node v1.4	6364822|22740445	human|mouse	ISBN:9781933477381
 CL:0009112	centroblast	HGNC:1667	CD38	protein	lymph-node v1.4	6364822|22740445	human|mouse	ISBN:9781933477381
 CL:0009112	centroblast	HGNC:1697	CD74	protein	lymph-node v1.4	6364822|22740445	human|mouse	ISBN:9781933477381
-CL:0009112	centroblast	HGNC:2561	CXCR4	gene|protein	lymph-node v1.4	6364822|22740445	human|mouse	ISBN:9781933477381
+CL:0009112	centroblast	HGNC:2561	CXCR4	gene	lymph-node v1.4	6364822|22740445	human|mouse	ISBN:9781933477381
+CL:0009112	centroblast	HGNC:2561	CXCR4	protein	lymph-node v1.4	6364822|22740445	human|mouse	ISBN:9781933477381
 CL:0009112	centroblast	HGNC:5480	IGHD	protein	lymph-node v1.4	6364822|22740445	human|mouse	ISBN:9781933477381
 CL:0009112	centroblast	HGNC:6642	LMO2	protein	lymph-node v1.4	6364822|22740445	human|mouse	ISBN:9781933477381
-CL:0009112	centroblast	HGNC:7107	MKI67	gene|protein	lymph-node v1.4	6364822|22740445	human|mouse	ISBN:9781933477381
+CL:0009112	centroblast	HGNC:7107	MKI67	gene	lymph-node v1.4	6364822|22740445	human|mouse	ISBN:9781933477381
+CL:0009112	centroblast	HGNC:7107	MKI67	protein	lymph-node v1.4	6364822|22740445	human|mouse	ISBN:9781933477381
 CL:0009112	centroblast	HGNC:7107	MKI67	protein	palatine-tonsil v1.2			
 CL:0009112	centroblast	HGNC:7154	MME	protein	lymph-node v1.4	6364822|22740445	human|mouse	ISBN:9781933477381
-CL:0009112	centroblast	HGNC:7315	MS4A1	gene|protein	lymph-node v1.4	6364822|22740445	human|mouse	ISBN:9781933477381
+CL:0009112	centroblast	HGNC:7315	MS4A1	gene	lymph-node v1.4	6364822|22740445	human|mouse	ISBN:9781933477381
+CL:0009112	centroblast	HGNC:7315	MS4A1	protein	lymph-node v1.4	6364822|22740445	human|mouse	ISBN:9781933477381
 CL:0009112	centroblast	HGNC:990	BCL2	protein	lymph-node v1.4	6364822|22740445	human|mouse	ISBN:9781933477381
 CL:0009113	T follicular regulatory cell	HGNC:1060	CXCR5	gene	lymph-node v1.4	29769249	human	DOI:10.1172/jci200422325
-CL:0009113	T follicular regulatory cell	HGNC:1060	CXCR5	gene|protein	spleen v1.6	26501424	human	
+CL:0009113	T follicular regulatory cell	HGNC:1060	CXCR5	gene	spleen v1.6	26501424	human	
+CL:0009113	T follicular regulatory cell	HGNC:1060	CXCR5	protein	spleen v1.6	26501424	human	
 CL:0009113	T follicular regulatory cell	HGNC:1673	CD3D	gene	lymph-node v1.4	29769249	human	DOI:10.1172/jci200422325
 CL:0009113	T follicular regulatory cell	HGNC:1674	CD3E	protein	spleen v1.6	26501424	human	
 CL:0009113	T follicular regulatory cell	HGNC:1675	CD3G	protein	lymph-node v1.4	29769249	human	DOI:10.1172/jci200422325
-CL:0009113	T follicular regulatory cell	HGNC:1678	CD4	gene|protein	lymph-node v1.4	29769249	human	DOI:10.1172/jci200422325
+CL:0009113	T follicular regulatory cell	HGNC:1678	CD4	gene	lymph-node v1.4	29769249	human	DOI:10.1172/jci200422325
+CL:0009113	T follicular regulatory cell	HGNC:1678	CD4	protein	lymph-node v1.4	29769249	human	DOI:10.1172/jci200422325
 CL:0009113	T follicular regulatory cell	HGNC:1678	CD4	protein	spleen v1.6	26501424	human	
-CL:0009113	T follicular regulatory cell	HGNC:6008	IL2RA	gene|protein	lymph-node v1.4	29769249	human	DOI:10.1172/jci200422325
-CL:0009113	T follicular regulatory cell	HGNC:6008	IL2RA	gene|protein	spleen v1.6	26501424	human	
-CL:0009113	T follicular regulatory cell	HGNC:6106	FOXP3	gene|protein	lymph-node v1.4	29769249	human	DOI:10.1172/jci200422325
-CL:0009113	T follicular regulatory cell	HGNC:6106	FOXP3	gene|protein	spleen v1.6	26501424	human	
-CL:0009113	T follicular regulatory cell	HGNC:8760	PDCD1	gene|protein	spleen v1.6	26501424	human	
+CL:0009113	T follicular regulatory cell	HGNC:6008	IL2RA	gene	lymph-node v1.4	29769249	human	DOI:10.1172/jci200422325
+CL:0009113	T follicular regulatory cell	HGNC:6008	IL2RA	protein	lymph-node v1.4	29769249	human	DOI:10.1172/jci200422325
+CL:0009113	T follicular regulatory cell	HGNC:6008	IL2RA	gene	spleen v1.6	26501424	human	
+CL:0009113	T follicular regulatory cell	HGNC:6008	IL2RA	protein	spleen v1.6	26501424	human	
+CL:0009113	T follicular regulatory cell	HGNC:6106	FOXP3	gene	lymph-node v1.4	29769249	human	DOI:10.1172/jci200422325
+CL:0009113	T follicular regulatory cell	HGNC:6106	FOXP3	protein	lymph-node v1.4	29769249	human	DOI:10.1172/jci200422325
+CL:0009113	T follicular regulatory cell	HGNC:6106	FOXP3	gene	spleen v1.6	26501424	human	
+CL:0009113	T follicular regulatory cell	HGNC:6106	FOXP3	protein	spleen v1.6	26501424	human	
+CL:0009113	T follicular regulatory cell	HGNC:8760	PDCD1	gene	spleen v1.6	26501424	human	
+CL:0009113	T follicular regulatory cell	HGNC:8760	PDCD1	protein	spleen v1.6	26501424	human	
 CL:0009114	monocytoid B cell	HGNC:11922	CD27	protein	lymph-node v1.4	10515883|33324003	human	
-CL:0009114	monocytoid B cell	HGNC:13203	AICDA	gene|protein	lymph-node v1.4	10515883|33324003	human	
-CL:0009114	monocytoid B cell	HGNC:1633	CD19	gene|protein	lymph-node v1.4	10515883|33324003	human	
+CL:0009114	monocytoid B cell	HGNC:13203	AICDA	gene	lymph-node v1.4	10515883|33324003	human	
+CL:0009114	monocytoid B cell	HGNC:13203	AICDA	protein	lymph-node v1.4	10515883|33324003	human	
+CL:0009114	monocytoid B cell	HGNC:1633	CD19	gene	lymph-node v1.4	10515883|33324003	human	
+CL:0009114	monocytoid B cell	HGNC:1633	CD19	protein	lymph-node v1.4	10515883|33324003	human	
 CL:0009114	monocytoid B cell	HGNC:24692	FCAMR	protein	lymph-node v1.4	10515883|33324003	human	
 CL:0009114	monocytoid B cell	HGNC:5541	IGHM	gene	lymph-node v1.4	10515883|33324003	human	
 CL:0011031	monocyte-derived dendritic cell	HGNC:3619	FCGR3A	protein	spleen v1.6	21515786	human|mouse	
 CL:0011031	monocyte-derived dendritic cell	HGNC:6152	ITGAX	protein	spleen v1.6	21515786	human|mouse	
-CL:4033068	cycling B cell	HGNC:13339	kinesin family member 4A	gene	palatine-tonsil v1.2	34623901	human	DOI:10.1101/2022.06.24.497299
-CL:4033068	cycling B cell	HGNC:13698	G2 and S-phase expressed 1	gene	palatine-tonsil v1.2	34623901	human	DOI:10.1101/2022.06.24.497299
-CL:4033068	cycling B cell	HGNC:14082	anillin, actin binding protein	gene	palatine-tonsil v1.2	34623901	human	DOI:10.1101/2022.06.24.497299
-CL:4033068	cycling B cell	HGNC:14621	NUF2 component of NDC80 kinetochore complex	gene	palatine-tonsil v1.2	34623901	human	DOI:10.1101/2022.06.24.497299
-CL:4033068	cycling B cell	HGNC:14623	cell division cycle associated 2	gene	palatine-tonsil v1.2	34623901	human	DOI:10.1101/2022.06.24.497299
+CL:4033068	cycling B cell	HGNC:13339	KIF4A	gene	palatine-tonsil v1.2	34623901	human	DOI:10.1101/2022.06.24.497299
+CL:4033068	cycling B cell	HGNC:13698	GTSE1	gene	palatine-tonsil v1.2	34623901	human	DOI:10.1101/2022.06.24.497299
+CL:4033068	cycling B cell	HGNC:14082	ANLN	gene	palatine-tonsil v1.2	34623901	human	DOI:10.1101/2022.06.24.497299
+CL:4033068	cycling B cell	HGNC:14621	NUF2	gene	palatine-tonsil v1.2	34623901	human	DOI:10.1101/2022.06.24.497299
+CL:4033068	cycling B cell	HGNC:14623	CDCA2	gene	palatine-tonsil v1.2	34623901	human	DOI:10.1101/2022.06.24.497299
 CL:4033068	cycling B cell	HGNC:1633	CD19	protein	palatine-tonsil v1.2	34623901	human	DOI:10.1101/2022.06.24.497299
-CL:4033068	cycling B cell	HGNC:19715	claspin	gene	palatine-tonsil v1.2	34623901	human	DOI:10.1101/2022.06.24.497299
-CL:4033068	cycling B cell	HGNC:24200	FAM111 trypsin like peptidase B	gene	palatine-tonsil v1.2	34623901	human	DOI:10.1101/2022.06.24.497299
-CL:4033068	cycling B cell	HGNC:24727	E2F transcription factor 8	gene	palatine-tonsil v1.2	34623901	human	DOI:10.1101/2022.06.24.497299
-CL:4033068	cycling B cell	HGNC:33550	nuclear GTPase, germinal center associated	gene	palatine-tonsil v1.2	34623901	human	DOI:10.1101/2022.06.24.497299
+CL:4033068	cycling B cell	HGNC:19715	CLSPN	gene	palatine-tonsil v1.2	34623901	human	DOI:10.1101/2022.06.24.497299
+CL:4033068	cycling B cell	HGNC:24200	FAM111B	gene	palatine-tonsil v1.2	34623901	human	DOI:10.1101/2022.06.24.497299
+CL:4033068	cycling B cell	HGNC:24727	E2F8	gene	palatine-tonsil v1.2	34623901	human	DOI:10.1101/2022.06.24.497299
+CL:4033068	cycling B cell	HGNC:33550	NUGGC	gene	palatine-tonsil v1.2	34623901	human	DOI:10.1101/2022.06.24.497299
 CL:4033068	cycling B cell	HGNC:7107	MKI67	protein	palatine-tonsil v1.2	34623901	human	DOI:10.1101/2022.06.24.497299
 CL:4033068	cycling B cell	HGNC:7315	MS4A1	protein	palatine-tonsil v1.2	34623901	human	DOI:10.1101/2022.06.24.497299
-CL:4033068	cycling B cell	HGNC:7547	MYB proto-oncogene like 1	gene	palatine-tonsil v1.2	34623901	human	DOI:10.1101/2022.06.24.497299
+CL:4033068	cycling B cell	HGNC:7547	MYBL1	gene	palatine-tonsil v1.2	34623901	human	DOI:10.1101/2022.06.24.497299

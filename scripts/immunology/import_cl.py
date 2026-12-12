@@ -355,7 +355,13 @@ def asctb_markers(cells):
             if r['cell'] not in cells: sys.exit(f'{ASCTB.name}: {r["cell"]} is not a G2 cell')
             sym, ev = out[r['cell']].setdefault(r['hgnc'], (r['symbol'], []))
             ev.extend((int(p), r['table'], r['type'], species[p]) for p in r['pmids'].split('|'))
-    return {c: {g: (s, sorted(ev)) for g, (s, ev) in d.items()} for c, d in out.items()}
+
+    def merge(ev):
+        """One item per paper and table; its type 'gene', 'protein' or both only as the rows citing that paper give it."""
+        types = collections.defaultdict(set)
+        for p, t, ty, sp in ev: types[(p, t, sp)].add(ty)
+        return sorted((p, t, '|'.join(sorted(ty)), sp) for (p, t, sp), ty in types.items())
+    return {c: {g: (s, merge(ev)) for g, (s, ev) in d.items()} for c, d in out.items()}
 
 
 def build(path, check=False, deftext=True):

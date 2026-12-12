@@ -15,9 +15,16 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
   75 of those cells have a row with a reference.
 - **Each statement cites the row's own reference, never the table's general publications:** `cell expresses gene`
   (RO:0002292, HGNC gene), ECO:0000304, one evidence item per paper and table, noting whether the table lists it as a
-  protein or RNA marker and the paper's species. 932 statements on 74 cells, 95 papers; 30 of the 74 had no CL marker.
-  Species by PubMed MeSH, per evidence item: human 1,654, human with mouse or rat 304, mouse or rat only 78, not given
-  130 (no MeSH yet). The papers are cited for the row; that each shows the marker is G2.7's check.
+  protein or RNA marker (as the rows citing that paper give it) and the paper's species. 916 statements on 74 cells,
+  95 papers; 30 of the 74 had no CL marker. Species by PubMed MeSH, per evidence item: human 1,633, human with mouse or
+  rat 302, mouse or rat only 78, not given 129 (no MeSH yet). The papers are cited for the row; that each shows the
+  marker is G2.7's check.
+- **The tables' gene ids need checking (CodeRabbit on PR 72).** A marker is kept only when its label is a name HGNC
+  gives its id (symbols, names, previous and alias ones; pinned in `asctb_hgnc.tsv`). 29 of the marker mentions on G2
+  cells fail. 17 carry another gene's id: GATA3 is written with CD79B's id, and CD40LG's is used for B3GAT1, VCL's for
+  VPREB1, IGHG1's for IGHE, and 7 more. One, CLEC4E, has an id HGNC never issued. 12 have the right id but a label
+  that is no HGNC name: HLA-DRA written as its UniProt protein name (10), and "HAL-DQB1" (2). These 12 are left out
+  too, by the same rule. None of the 29 changes a cell's place in the share.
 - **DOI-only references do not count.** 140 of 149 references have a PubMed record (131 of 138 DOIs, all PMIDs and
   PMCIDs). The 7 other DOIs are two bioRxiv preprints, an ASH meeting abstract, two books, a JCI DOI PubMed does not
   index, and a Biologia paper; with 2 ISBNs and 6 web pages they are kept in `asctb_refs.tsv` but not cited. Evidence
