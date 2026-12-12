@@ -1,0 +1,129 @@
+board	spec_id	fact_id	fact	origin	model	prompt_version	cost_usd
+AQA	3.1.2-4	F1	Glucose is a hexose monosaccharide with the formula C6H12O6.	kept	claude-haiku-5-5,claude-opus-5-5	g1-merge-v2	0.040714
+AQA	3.1.2-4	F2	Glucose in solution forms a six-membered ring made of five carbon atoms and one oxygen atom.	kept	claude-haiku-5-5,claude-opus-5-5	g1-merge-v2	0
+AQA	3.1.2-4	F3	α-glucose and β-glucose are isomers: both have the molecular formula C6H12O6 but different arrangements of atoms.	kept	claude-haiku-5-5,claude-opus-5-5	g1-merge-v2	0
+AQA	3.1.2-4	F4	In α-glucose, the OH group on carbon 1 lies below the plane of the ring.	kept	claude-haiku-5-5,claude-opus-5-5	g1-merge-v2	0
+AQA	3.1.2-4	F5	In β-glucose, the OH group on carbon 1 lies above the plane of the ring.	kept	claude-haiku-5-5,claude-opus-5-5	g1-merge-v2	0
+AQA	3.1.2-4	F6	Alpha-glucose and beta-glucose differ only in the position of the hydrogen and hydroxyl groups on carbon 1.	kept	claude-haiku-5-5,claude-opus-5-5	g1-merge-v2	0
+AQA	3.1.2-8	F1	Starch is the main energy storage polysaccharide of plant cells.	edited	claude-haiku-5-5,claude-opus-5-5	g1-merge-v2	0.070283
+AQA	3.1.2-8	F2	Starch is a mixture of amylose and amylopectin, both polymers of alpha-glucose.	edited	claude-haiku-5-5,claude-opus-5-5	g1-merge-v2	0
+AQA	3.1.2-8	F3	Amylose is an unbranched chain of alpha-glucose joined by 1,4-glycosidic bonds.	edited	claude-haiku-5-5,claude-opus-5-5	g1-merge-v2	0
+AQA	3.1.2-8	F4	Amylose coils into a helix, making starch compact so it stores much glucose in a small space.	edited	claude-haiku-5-5,claude-opus-5-5	g1-merge-v2	0
+AQA	3.1.2-8	F5	Amylopectin is a branched chain of alpha-glucose with 1,4- and 1,6-glycosidic bonds.	edited	claude-haiku-5-5,claude-opus-5-5	g1-merge-v2	0
+AQA	3.1.2-8	F6	Amylopectin branches give many free ends where enzymes can quickly hydrolyse off glucose for respiration.	edited	claude-haiku-5-5,claude-opus-5-5	g1-merge-v2	0
+AQA	3.1.2-8	F7	Starch is insoluble, so it does not affect the water potential of plant cells.	edited	claude-haiku-5-5,claude-opus-5-5	g1-merge-v2	0
+AQA	3.1.2-8	F8	Starch and glycogen molecules are too large to diffuse out of cells.	kept	claude-haiku-5-5,claude-opus-5-5	g1-merge-v2	0
+AQA	3.1.2-8	F9	Glycogen is the main energy storage polysaccharide of animal cells, especially liver and muscle cells.	edited	claude-haiku-5-5,claude-opus-5-5	g1-merge-v2	0
+AQA	3.1.2-8	F10	Glycogen is a polymer of alpha-glucose with 1,4- and 1,6-glycosidic bonds.	kept	claude-haiku-5-5,claude-opus-5-5	g1-merge-v2	0
+AQA	3.1.2-8	F11	Glycogen is more highly branched than amylopectin, so it is more compact.	kept	claude-haiku-5-5,claude-opus-5-5	g1-merge-v2	0
+AQA	3.1.2-8	F12	Glycogen's many branch ends allow rapid hydrolysis to glucose, suiting the high metabolic rate of animals.	edited	claude-haiku-5-5,claude-opus-5-5	g1-merge-v2	0
+AQA	3.1.2-8	F13	Glycogen is insoluble, so it does not affect the water potential of cells.	kept	claude-haiku-5-5,claude-opus-5-5	g1-merge-v2	0
+AQA	3.1.2-8	F14	Cellulose is a structural polysaccharide found in plant cell walls.	kept	claude-haiku-5-5,claude-opus-5-5	g1-merge-v2	0
+AQA	3.1.2-8	F15	Cellulose is a polymer of beta-glucose joined by 1,4-glycosidic bonds.	kept	claude-haiku-5-5,claude-opus-5-5	g1-merge-v2	0
+AQA	3.1.2-8	F16	In cellulose, alternate beta-glucose monomers are inverted, giving long, straight, unbranched chains.	edited	claude-haiku-5-5,claude-opus-5-5	g1-merge-v2	0
+AQA	3.1.2-8	F17	Parallel cellulose chains are held together by many hydrogen bonds to form microfibrils.	kept	claude-haiku-5-5,claude-opus-5-5	g1-merge-v2	0
+AQA	3.1.2-8	F18	Cellulose microfibrils give plant cell walls high tensile strength.	kept	claude-haiku-5-5,claude-opus-5-5	g1-merge-v2	0
+AQA	3.1.2-8	F19	Strong cellulose cell walls stop plant cells bursting when water enters by osmosis.	kept	claude-haiku-5-5,claude-opus-5-5	g1-merge-v2	0
+AQA	3.1.3-6	F1	A triglyceride is made of one glycerol molecule joined to three fatty acids.	kept	claude-haiku-5-5,claude-opus-5-5	g1-merge-v2	0.059330
+AQA	3.1.3-6	F2	A phospholipid is made of one glycerol molecule joined to two fatty acids and one phosphate group.	kept	claude-haiku-5-5,claude-opus-5-5	g1-merge-v2	0
+AQA	3.1.3-6	F3	Triglycerides make good energy stores because their fatty acid chains contain many carbon-hydrogen bonds.	kept	claude-haiku-5-5,claude-opus-5-5	g1-merge-v2	0
+AQA	3.1.3-6	F4	Triglycerides have a low mass for the energy they store, so they make a compact energy store.	kept	claude-haiku-5-5,claude-opus-5-5	g1-merge-v2	0
+AQA	3.1.3-6	F5	Triglycerides are large non-polar molecules, so they are insoluble in water.	edited	claude-haiku-5-5,claude-opus-5-5	g1-merge-v2	0
+AQA	3.1.3-6	F6	Because triglycerides are insoluble, they do not affect the water potential of cells.	edited	claude-haiku-5-5,claude-opus-5-5	g1-merge-v2	0
+AQA	3.1.3-6	F7	Triglycerides have a high ratio of hydrogen to oxygen atoms, so oxidising them releases a lot of water.	kept	claude-haiku-5-5,claude-opus-5-5	g1-merge-v2	0
+AQA	3.1.3-6	F8	The phosphate-containing head of a phospholipid is polar and hydrophilic.	kept	claude-haiku-5-5,claude-opus-5-5	g1-merge-v2	0
+AQA	3.1.3-6	F9	The fatty acid tails of a phospholipid are non-polar and hydrophobic.	kept	claude-haiku-5-5,claude-opus-5-5	g1-merge-v2	0
+AQA	3.1.3-6	F10	In water, phospholipids form a bilayer with hydrophilic heads facing outwards and hydrophobic tails facing inwards.	kept	claude-haiku-5-5,claude-opus-5-5	g1-merge-v2	0
+AQA	3.1.3-6	F11	Phospholipid bilayers form the basis of cell membranes.	edited	claude-haiku-5-5,claude-opus-5-5	g1-merge-v2	0
+AQA	3.1.3-6	F12	The hydrophobic core of a phospholipid bilayer stops water-soluble substances from passing through.	edited	claude-haiku-5-5,claude-opus-5-5	g1-merge-v2	0
+AQA	3.1.3-9	F1	A triglyceride is made of one glycerol joined to three fatty acids by ester bonds.	kept	claude-haiku-5-5,claude-opus-5-5	g1-merge-v2	0.048825
+AQA	3.1.3-9	F2	In a phospholipid, one of the three fatty acids is replaced by a phosphate-containing group.	kept	claude-haiku-5-5,claude-opus-5-5	g1-merge-v2	0
+AQA	3.1.3-9	F3	Triglycerides are non-polar and hydrophobic, so they are insoluble in water.	kept	claude-haiku-5-5,claude-opus-5-5	g1-merge-v2	0
+AQA	3.1.3-9	F4	Stored triglycerides are insoluble, so they do not affect the water potential of cells.	edited	claude-haiku-5-5,claude-opus-5-5	g1-merge-v2	0
+AQA	3.1.3-9	F5	Triglyceride fatty acid chains contain many carbon–hydrogen bonds that release a lot of energy when oxidised.	kept	claude-haiku-5-5,claude-opus-5-5	g1-merge-v2	0
+AQA	3.1.3-9	F6	Triglycerides make good energy stores because they hold more energy per gram than carbohydrates.	kept	claude-haiku-5-5,claude-opus-5-5	g1-merge-v2	0
+AQA	3.1.3-9	F7	The phosphate head of a phospholipid is polar and hydrophilic, so it is attracted to water.	kept	claude-haiku-5-5,claude-opus-5-5	g1-merge-v2	0
+AQA	3.1.3-9	F8	The two fatty acid tails of a phospholipid are non-polar and hydrophobic, so they are repelled by water.	kept	claude-haiku-5-5,claude-opus-5-5	g1-merge-v2	0
+AQA	3.1.3-9	F9	In water, phospholipids form a bilayer with hydrophilic heads facing outwards and hydrophobic tails facing inwards.	kept	claude-haiku-5-5,claude-opus-5-5	g1-merge-v2	0
+AQA	3.1.3-9	F10	The hydrophobic core of a phospholipid bilayer stops water-soluble substances from crossing cell membranes.	edited	claude-haiku-5-5,claude-opus-5-5	g1-merge-v2	0
+AQA	3.1.4.1-6	F1	Disulfide bridges are covalent bonds between the sulfur atoms in the R groups of two cysteine molecules.	kept	claude-haiku-5-5,claude-opus-5-5	g1-merge-v2	0.056574
+AQA	3.1.4.1-6	F2	Disulfide bridges are strong bonds that are not easily broken, so they hold parts of a polypeptide firmly in its tertiary structure.	edited	claude-haiku-5-5,claude-opus-5-5	g1-merge-v2	0
+AQA	3.1.4.1-6	F3	The tertiary structure of a protein is held by bonds that form between the R groups of amino acids.	kept	claude-haiku-5-5,claude-opus-5-5	g1-merge-v2	0
+AQA	3.1.4.1-6	F4	Ionic bonds form between oppositely charged R groups, such as a positive amine group and a negative carboxyl group.	kept	claude-haiku-5-5,claude-opus-5-5	g1-merge-v2	0
+AQA	3.1.4.1-6	F5	Changes in pH alter the charges on R groups, which breaks the ionic bonds in a protein.	edited	claude-haiku-5-5,claude-opus-5-5	g1-merge-v2	0
+AQA	3.1.4.1-6	F6	Hydrogen bonds between the C=O and N-H groups of the polypeptide backbone hold the alpha helix and beta pleated sheet in shape.	kept	claude-haiku-5-5,claude-opus-5-5	g1-merge-v2	0
+AQA	3.1.4.1-6	F7	Hydrogen bonds between polar R groups help hold a protein's tertiary structure in its three-dimensional shape.	edited	claude-haiku-5-5,claude-opus-5-5	g1-merge-v2	0
+AQA	3.1.4.1-6	F8	Hydrogen bonds are individually weak but numerous, so together they help stabilise the protein's shape.	kept	claude-haiku-5-5,claude-opus-5-5	g1-merge-v2	0
+AQA	3.1.4.1-7	F1	Proteins carry out many different roles in living organisms, including enzymes, antibodies, transport proteins, hormones and structural proteins.	kept	claude-haiku-5-5,claude-opus-5-5	g1-merge-v2	0.056483
+AQA	3.1.4.1-7	F2	The primary structure of a protein is the sequence of amino acids in its polypeptide chain.	kept	claude-haiku-5-5,claude-opus-5-5	g1-merge-v2	0
+AQA	3.1.4.1-7	F3	The primary structure determines where bonds form, so it determines a protein's final three-dimensional shape.	kept	claude-haiku-5-5,claude-opus-5-5	g1-merge-v2	0
+AQA	3.1.4.1-7	F4	The secondary structure of a protein is the folding of the polypeptide into an alpha helix or a beta pleated sheet.	kept	claude-haiku-5-5,claude-opus-5-5	g1-merge-v2	0
+AQA	3.1.4.1-7	F5	Hydrogen bonds between groups along the polypeptide backbone hold a protein's secondary structure in place.	kept	claude-haiku-5-5,claude-opus-5-5	g1-merge-v2	0
+AQA	3.1.4.1-7	F6	The tertiary structure of a protein is the further folding of the polypeptide into a specific three-dimensional shape.	kept	claude-haiku-5-5,claude-opus-5-5	g1-merge-v2	0
+AQA	3.1.4.1-7	F7	Hydrogen bonds, ionic bonds and disulfide bridges between R groups hold a protein's tertiary structure in place.	kept	claude-haiku-5-5,claude-opus-5-5	g1-merge-v2	0
+AQA	3.1.4.1-7	F8	The quaternary structure of a protein is two or more polypeptide chains joined in one protein, sometimes with a non-protein prosthetic group.	edited	claude-haiku-5-5,claude-opus-5-5	g1-merge-v2	0
+AQA	3.1.4.1-7	F9	A protein's specific three-dimensional shape determines its function, such as an enzyme's active site being complementary to its substrate.	edited	claude-haiku-5-5,claude-opus-5-5	g1-merge-v2	0
+AQA	3.1.4.1-7	F10	A change in the amino acid sequence can change a protein's three-dimensional shape and stop the protein working.	kept	claude-haiku-5-5,claude-opus-5-5	g1-merge-v2	0
+AQA	3.1.4.1-9	F1	A protein's amino acid sequence determines how it folds into a specific three-dimensional shape that suits its function.	edited	claude-haiku-5-5,claude-opus-5-5	g1-merge-v2	0.058946
+AQA	3.1.4.1-9	F2	Globular proteins fold with hydrophilic R groups on the outside, making them soluble in water.	kept	claude-haiku-5-5,claude-opus-5-5	g1-merge-v2	0
+AQA	3.1.4.1-9	F3	An enzyme's specific tertiary structure forms an active site complementary in shape to one substrate.	edited	claude-haiku-5-5,claude-opus-5-5	g1-merge-v2	0
+AQA	3.1.4.1-9	F4	Haemoglobin has a quaternary structure of four polypeptide chains, each carrying an iron-containing haem group that binds oxygen.	kept	claude-haiku-5-5,claude-opus-5-5	g1-merge-v2	0
+AQA	3.1.4.1-9	F5	Haemoglobin is a soluble globular protein, so it can be carried dissolved in red blood cells.	edited	claude-haiku-5-5,claude-opus-5-5	g1-merge-v2	0
+AQA	3.1.4.1-9	F6	Binding of one oxygen molecule changes haemoglobin's shape, making it easier for further oxygen molecules to bind.	kept	claude-haiku-5-5,claude-opus-5-5	g1-merge-v2	0
+AQA	3.1.4.1-9	F7	Collagen is a fibrous protein made of three polypeptide chains wound together in a triple helix.	edited	claude-haiku-5-5,claude-opus-5-5	g1-merge-v2	0
+AQA	3.1.4.1-9	F8	Covalent cross-links between neighbouring collagen molecules give collagen high tensile strength.	edited	claude-haiku-5-5,claude-opus-5-5	g1-merge-v2	0
+AQA	3.1.4.1-9	F9	The variable region of an antibody has a specific shape complementary to one particular antigen.	kept	claude-haiku-5-5,claude-opus-5-5	g1-merge-v2	0
+AQA	3.1.4.1-9	F10	Membrane channel and carrier proteins have hydrophobic R groups on their outer surface that hold them in the phospholipid bilayer.	edited	claude-haiku-5-5,claude-opus-5-5	g1-merge-v2	0
+AQA	3.1.4.1-9	F11	Channel proteins have hydrophilic R groups lining a pore through which ions or polar molecules cross the membrane.	edited	claude-haiku-5-5,claude-opus-5-5	g1-merge-v2	0
+AQA	3.1.4.1-9	F12	Channel and carrier proteins have specific shapes that let only particular ions or polar molecules cross a membrane.	kept	claude-haiku-5-5,claude-opus-5-5	g1-merge-v2	0
+AQA	3.1.4.1-9	F13	Cell-surface receptor proteins have a specific shape complementary to one particular hormone or signalling molecule.	kept	claude-haiku-5-5,claude-opus-5-5	g1-merge-v2	0
+AQA	3.1.4.2-2	F1	Each enzyme has an active site with a specific shape determined by the enzyme's tertiary structure.	kept	claude-haiku-5-5,claude-opus-5-5	g1-merge-v2	0.037565
+AQA	3.1.4.2-2	F2	In the induced-fit model, the active site is not exactly complementary to the substrate before binding.	kept	claude-haiku-5-5,claude-opus-5-5	g1-merge-v2	0
+AQA	3.1.4.2-2	F3	As the substrate binds, the active site changes shape slightly to mould around the substrate.	kept	claude-haiku-5-5,claude-opus-5-5	g1-merge-v2	0
+AQA	3.1.4.2-2	F4	The induced change in active site shape makes the active site fully complementary to the substrate.	kept	claude-haiku-5-5,claude-opus-5-5	g1-merge-v2	0
+AQA	3.1.4.2-2	F5	Binding of substrate to the active site forms an enzyme-substrate complex.	kept	claude-haiku-5-5,claude-opus-5-5	g1-merge-v2	0
+AQA	3.1.4.2-2	F6	The change in active site shape puts strain on bonds in the substrate, lowering the activation energy.	kept	claude-haiku-5-5,claude-opus-5-5	g1-merge-v2	0
+AQA	3.1.4.2-2	F7	After the products leave, the enzyme's active site returns to its original shape.	edited	claude-haiku-5-5,claude-opus-5-5	g1-merge-v2	0
+AQA	3.1.4.2-2	F8	Enzymes are specific because only a substrate of the right shape can induce the correct fit.	kept	claude-haiku-5-5,claude-opus-5-5	g1-merge-v2	0
+AQA	3.1.4.2-4	F1	The sequence of amino acids in an enzyme determines its tertiary structure.	kept	claude-haiku-5-5,claude-opus-5-5	g1-merge-v2	0.040605
+AQA	3.1.4.2-4	F2	The tertiary structure of an enzyme gives its active site a specific three-dimensional shape.	edited	claude-haiku-5-5,claude-opus-5-5	g1-merge-v2	0
+AQA	3.1.4.2-4	F3	Different enzymes have different amino acid sequences, so their active sites have different shapes.	edited	claude-haiku-5-5,claude-opus-5-5	g1-merge-v2	0
+AQA	3.1.4.2-4	F4	An enzyme's active site is complementary in shape to only one substrate or a few closely related substrates.	kept	claude-haiku-5-5,claude-opus-5-5	g1-merge-v2	0
+AQA	3.1.4.2-4	F5	An enzyme-substrate complex forms only when a substrate with a complementary shape binds to the active site.	kept	claude-haiku-5-5,claude-opus-5-5	g1-merge-v2	0
+AQA	3.1.4.2-4	F6	Molecules without a complementary shape cannot bind to an enzyme's active site, so the enzyme does not catalyse their reactions.	edited	claude-haiku-5-5,claude-opus-5-5	g1-merge-v2	0
+AQA	3.1.4.2-5	F1	Increasing temperature towards the optimum raises enzyme reaction rate because molecules gain kinetic energy and collide more often.	kept	claude-haiku-5-5,claude-opus-5-5	g1-merge-v2	0.069232
+AQA	3.1.4.2-5	F2	More frequent enzyme-substrate collisions mean more enzyme-substrate complexes form per second.	edited	claude-haiku-5-5,claude-opus-5-5	g1-merge-v2	0
+AQA	3.1.4.2-5	F3	The rate of an enzyme-catalysed reaction is highest at the enzyme's optimum temperature.	kept	claude-haiku-5-5,claude-opus-5-5	g1-merge-v2	0
+AQA	3.1.4.2-5	F4	Above the optimum temperature, vibrations break hydrogen bonds and ionic bonds holding an enzyme's tertiary structure.	kept	claude-haiku-5-5,claude-opus-5-5	g1-merge-v2	0
+AQA	3.1.4.2-5	F5	A denatured enzyme has a changed active site shape, so substrate no longer fits and the reaction rate falls.	edited	claude-haiku-5-5,claude-opus-5-5	g1-merge-v2	0
+AQA	3.1.4.2-5	F6	Each enzyme has an optimum pH at which its rate of reaction is highest.	kept	claude-haiku-5-5,claude-opus-5-5	g1-merge-v2	0
+AQA	3.1.4.2-5	F7	A pH away from the optimum alters the charges on amino acids in an enzyme's active site, reducing substrate binding.	edited	claude-haiku-5-5,claude-opus-5-5	g1-merge-v2	0
+AQA	3.1.4.2-5	F8	Extremes of pH break ionic bonds and hydrogen bonds in an enzyme's tertiary structure, denaturing the enzyme.	kept	claude-haiku-5-5,claude-opus-5-5	g1-merge-v2	0
+AQA	3.1.4.2-5	F9	Increasing enzyme concentration increases the rate because more active sites are available, provided substrate is in excess.	kept	claude-haiku-5-5,claude-opus-5-5	g1-merge-v2	0
+AQA	3.1.4.2-5	F10	Increasing substrate concentration increases reaction rate at first, because enzyme-substrate collisions become more frequent.	kept	claude-haiku-5-5,claude-opus-5-5	g1-merge-v2	0
+AQA	3.1.4.2-5	F11	At high substrate concentration the rate levels off because all enzyme active sites are occupied.	kept	claude-haiku-5-5,claude-opus-5-5	g1-merge-v2	0
+AQA	3.1.4.2-5	F12	A competitive inhibitor has a shape similar to the substrate and binds to the enzyme's active site.	kept	claude-haiku-5-5,claude-opus-5-5	g1-merge-v2	0
+AQA	3.1.4.2-5	F13	A competitive inhibitor in the active site prevents substrate binding, so fewer enzyme-substrate complexes form.	kept	claude-haiku-5-5,claude-opus-5-5	g1-merge-v2	0
+AQA	3.1.4.2-5	F14	Raising substrate concentration reduces the effect of a competitive inhibitor because substrate outcompetes the inhibitor for active sites.	edited	claude-haiku-5-5,claude-opus-5-5	g1-merge-v2	0
+AQA	3.1.4.2-5	F15	A non-competitive inhibitor binds to an enzyme at a site other than the active site.	kept	claude-haiku-5-5,claude-opus-5-5	g1-merge-v2	0
+AQA	3.1.4.2-5	F16	Binding of a non-competitive inhibitor changes the shape of the active site so substrate cannot bind.	kept	claude-haiku-5-5,claude-opus-5-5	g1-merge-v2	0
+AQA	3.1.4.2-5	F17	Raising substrate concentration does not overcome non-competitive inhibition, so the maximum rate is lowered.	kept	claude-haiku-5-5,claude-opus-5-5	g1-merge-v2	0
+AQA	3.1.4.2-5	F18	Increasing the concentration of either competitive or non-competitive inhibitor decreases the rate of an enzyme-catalysed reaction.	edited	claude-haiku-5-5,claude-opus-5-5	g1-merge-v2	0
+AQA	3.1.5.1-6	F1	DNA is made of only four different nucleotides.	kept	claude-haiku-5-5,claude-opus-5-5	g1-merge-v2	0.033372
+AQA	3.1.5.1-6	F2	The four DNA nucleotides differ only in their organic base: adenine, thymine, cytosine or guanine.	edited	claude-haiku-5-5,claude-opus-5-5	g1-merge-v2	0
+AQA	3.1.5.1-6	F3	Each DNA nucleotide has the same deoxyribose sugar and phosphate group.	kept	claude-haiku-5-5,claude-opus-5-5	g1-merge-v2	0
+AQA	3.1.5.1-6	F4	Proteins are built from about 20 different amino acids.	kept	claude-haiku-5-5,claude-opus-5-5	g1-merge-v2	0
+AQA	3.1.5.1-6	F5	Proteins vary much more in structure than DNA does.	kept	claude-haiku-5-5,claude-opus-5-5	g1-merge-v2	0
+AQA	3.1.5.1-6	F6	Scientists doubted that a molecule built from only four kinds of unit could carry the varied information needed for inheritance.	edited	claude-haiku-5-5,claude-opus-5-5	g1-merge-v2	0
+AQA	3.1.5.1-6	F7	Many scientists once thought proteins were more likely than DNA to be the genetic material because proteins are more varied.	edited	claude-haiku-5-5,claude-opus-5-5	g1-merge-v2	0
+AQA	3.1.8-3	F1	The higher the hydrogen ion concentration of a solution, the lower its pH.	edited	claude-haiku-5-5,claude-opus-5-5	g1-merge-v2	0.047701
+AQA	3.1.8-3	F2	Changes in hydrogen ion concentration can denature enzymes by disrupting the ionic and hydrogen bonds that hold their tertiary structure.	edited	claude-haiku-5-5,claude-opus-5-5	g1-merge-v2	0
+AQA	3.1.8-3	F3	Each haem group in haemoglobin contains an iron(II) ion, Fe2+.	edited	claude-haiku-5-5,claude-opus-5-5	g1-merge-v2	0
+AQA	3.1.8-3	F4	Oxygen binds reversibly to the iron ion in haem, which lets haemoglobin carry oxygen.	edited	claude-haiku-5-5,claude-opus-5-5	g1-merge-v2	0
+AQA	3.1.8-3	F5	Sodium ions are actively transported out of ileum epithelial cells into the blood, lowering the sodium ion concentration inside the cells.	edited	claude-haiku-5-5,claude-opus-5-5	g1-merge-v2	0
+AQA	3.1.8-3	F6	Sodium ions diffuse from the ileum lumen into epithelial cells through co-transporter proteins, moving down their concentration gradient.	edited	claude-haiku-5-5,claude-opus-5-5	g1-merge-v2	0
+AQA	3.1.8-3	F7	Sodium co-transporter proteins carry glucose or amino acids into ileum epithelial cells against their concentration gradient.	edited	claude-haiku-5-5,claude-opus-5-5	g1-merge-v2	0
+AQA	3.1.8-3	F8	Phosphate ions join DNA nucleotides through phosphodiester bonds, forming the sugar-phosphate backbone.	edited	claude-haiku-5-5,claude-opus-5-5	g1-merge-v2	0
+AQA	3.1.8-3	F9	ATP contains three phosphate groups.	kept	claude-haiku-5-5,claude-opus-5-5	g1-merge-v2	0
+AQA	3.1.8-3	F10	Hydrolysis of ATP to ADP releases a phosphate ion and energy.	edited	claude-haiku-5-5,claude-opus-5-5	g1-merge-v2	0
+AQA	3.1.8-3	F11	Phosphate released from ATP can be added to other molecules, making them more reactive.	kept	claude-haiku-5-5,claude-opus-5-5	g1-merge-v2	0

@@ -2,6 +2,18 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-12 (G1.13a2: atomic facts, run twice)
+- **No-go, and worse.** Asking for atomic facts (one statement, about 20 words) made the merge route
+  state fewer of the 73 hand-written facts on section 3.1: 58 and 60 in two runs (79.5 and 82.2
+  percent) against 64 before. Lists grew to 1.7 times the hand-written count; 8 of 12 rows break
+  the 1.5 times bar. Cost $2.26.
+- Noise: the two runs differ by 2 in total, but 14 facts are stated in one run only; rescoring
+  moves the total by 1 or 2. 88 against 90 percent is within the noise.
+- Readers checking the misses found 2 or 3 really missing a run and the rest close calls on detail;
+  off-row facts 0 to 4 a run. Every route states all but 2 to 4 facts in substance; the gap to 90 is
+  grain and judge strictness. Recommendation: accept the v1 merge route at about 88 percent with
+  the person check, rather than hand-writing 109 rows (`docs/g1-judge.md`).
+
 ## 2026-12-12 (G1.13a: model-written required facts, the small sample)
 - **No-go for bulk writing.** On the 12 heading rows of section 3.1, the best route (Sonnet and Opus
   write blind, Opus merges, at most 8 a row) states 64 of the 73 hand-written facts (87.7 percent;

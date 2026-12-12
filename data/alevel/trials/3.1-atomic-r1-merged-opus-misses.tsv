@@ -1,0 +1,16 @@
+board	spec_id	fact_id	verdict	note
+AQA	3.1.2-8	F9	close-call	M14 and M15 give beta 1,4, inversion, straight chain; no causal link.
+AQA	3.1.3-6	F1	really-missing	M1 gives three fatty acids; nothing says non-polar or no charged group.
+AQA	3.1.3-9	F3	close-call	M10 gives phospholipid bilayer; triglyceride droplets never mentioned.
+AQA	3.1.4.1-6	F2	close-call	M7, M8 give weak but numerous bonds holding shape; polar R groups unnamed.
+AQA	3.1.4.1-7	F1	really-missing	No model fact lists protein roles; M9 only mentions enzymes.
+AQA	3.1.4.1-7	F6	close-call	M2 says primary structure sets folding; omits deciding where bonds form.
+AQA	3.1.4.1-9	F1	close-call	M3 gives enzyme active site shape; M2 globular but not tied to enzymes.
+AQA	3.1.4.1-9	F6	really-missing	No model fact mentions receptor proteins or signalling molecules.
+AQA	3.1.4.2-2	F5	close-call	M7, M8 give products leaving and shape restored; reuse not stated.
+AQA	3.1.4.2-4	F4	close-call	M6 gives one reaction, M4 complementary binding; causal link absent.
+AQA	3.1.4.2-5	F2	close-call	M2 gives kinetic energy and more complexes; collisions not named.
+AQA	3.1.4.2-5	F6	close-call	M8 says rate rises with more active sites; not proportional.
+AQA	3.1.5.1-6	F2	close-call	M3 gives 20 amino acids, M5 greater variety; equal-length comparison absent.
+AQA	3.1.5.1-6	F3	close-call	M6 says chromosomes hold both; 'either could be genetic material' not stated.
+AQA	3.1.8-3	F7	close-call	M10 gives hydrolysis releasing energy; three phosphate groups never stated.
