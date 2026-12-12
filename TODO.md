@@ -42,11 +42,10 @@ Each goal needs a measure that a script can compute. The measures below are prop
 |---|---|---|---|
 | G1 | Formalise 90 percent of A-level biology in Lean | share of AQA 7402 knowledge rows (`data/alevel/spec.tsv`) whose claims all compile and, read back in English, say the whole row. OCR A and 200 mark-scheme points are checks we do not tune to | 69.8 percent: 210 of 301 AQA knowledge rows said whole by their compiled claims read back in English; 50 in part, 10 not at all, 31 with no claim (`scripts/coverage/g1.py`, Haiku judge, each row the vote of 3 draws since G1.12f; the 6 rows whose draws split on whole take one Opus draw since G1.12h, `docs/g1-judge.md`). Every plain row of 3.2 to 3.8 is whole, and 40 of 41 of 3.1 (3.1.4.2-6, history of ideas, has no claim); 1,775 claims on 1,032 terms, 605 local, no claim has evidence yet. Of the 91 rows not whole, 90 are topic headings: 84 in 3.2 to 3.8 wait for required facts (G1.13b to h, Dan's call), 6 are 3.1's pinned rows (66 of 73 facts stated). Before G1.4: 0.3 percent |
 | G2 | Capture 90 percent of human immunology, with evidence, in a formal model | the lowest of five shares, each stated in Lean with a paper: immune cells (CL, 576), processes (GO, 662), genes (GO annotation, 1,364), reactions (Reactome, 1,917), inborn errors (IUIS, 559); lists in `data/immunology/` | 19.4 percent, set by cells: cells 112 of 576 (19.4; 93 without mouse evidence), processes 258 of 662 (39.0), genes 1,364 of 1,364 (by construction), reactions 1,894 of 1,917 (98.8; 505 in full), inborn errors 466 of 559 (83.4). PRs 29 to 35, 39, 43, 48, 49, 51, 52, 54, 55, 57, 66, 71, 72, 78, 83, 84, 86, 95 and 97 |
-| G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 0 of 100 small. Parkinson's lowest share 15.3 percent (symptoms, 19 of 124; 15 before G3.13c, G3.13d joined none; ceiling 83 while the checklist keeps 41 non-Parkinson's signs of atypical subtypes); steps 15.8, treatments 62.1, genes 73.3 percent. Rheumatoid arthritis (second model, DisMech skeleton): lowest 22.2 percent (genes 16 of 72 after G3.8d, and symptoms 10 of 45); treatments 33 of 55 (60.0); steps 9 of 16 (56.2) after G3.10c. Small: 21 have checklists (13 complete, G3.12b); 3 have a model (G3.12d). Atypical HUS lowest 0 percent (genes 0 of 7, treatment 0 of 1); symptoms 4 of 21 (19.0), steps 1 of 8 (12.5). Sickle cell and hemophilia A: skeleton only, all 0 |
+| G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 0 of 100 small. Parkinson's lowest share 15.3 percent (symptoms, 19 of 124; 15 before G3.13c, G3.13d joined none; ceiling 83 while the checklist keeps 41 non-Parkinson's signs of atypical subtypes); steps 15.8, treatments 62.1, genes 73.3 percent. Rheumatoid arthritis (second model, DisMech skeleton): lowest 22.2 percent (genes 16 of 72 after G3.8d, and symptoms 10 of 45); treatments 33 of 55 (60.0); steps 9 of 16 (56.2) after G3.10c. Small: 21 have checklists (13 complete, G3.12b); 3 have a model (G3.12d). Atypical HUS lowest 57.1 percent (symptoms 12 of 21); genes 6 of 7, treatment 1 of 1, steps 8 of 8 (G3.12e). Sickle cell and hemophilia A: skeleton only, all 0 |
 
 ## In progress
 
-- G3.12e aHUS: the broken link and the other checklists: Opus, delegated thread, 2026-12-12 22:30 UTC.
 - G3.12f Sign and search hemophilia A, then sickle cell: Opus, delegated thread, 2026-12-12 22:49 UTC.
 - G3.8c Type 2 diabetes genes and treatments: Opus, delegated thread, 2026-12-12 23:05 UTC.
 - G3.10f RA's 7 symptoms one paper short: Opus, delegated thread (branch t3/ra-symptom-evidence), 2026-12-12 23:40 UTC.
@@ -236,12 +235,15 @@ Days 6 to 10:
   serotonergic route (DisMech's raphe table); (3) stooped posture, glabellar reflex. Do not search the narrow signs
   again until Dan rules on the is_a question (Blocked): papers name the syndrome or the mechanism, not HPO's term.
   Hyposmia, hypometric saccades and neurogenic bladder are one paper short (`docs/g3-joins.md`, "G3.13d").
-- **G3.12e aHUS: the broken link and the other checklists** (bulk, small; from G3.12d). "Platelet aggregation raises
-  renal microvascular thrombosis" has no sound quote in 24 papers; it alone keeps steps 2, 4, 5 and 6 off the chain.
-  Search it again with a looser meaning (renal thrombotic microangiopathy as the target), then thrombocytopenia,
-  proteinuria and haematuria. Add one derivation per root to `skeleton_chains.py` so DGKE and loss of regulation
-  also join. Genes (7, all in the skeleton) and eculizumab need G3.8's join links (`<slug>_join_links.json`;
-  eculizumab's candidate step is in `chembl_target_steps.tsv`). `docs/g3-joins.md`, "G3.12d".
+- **G3.12h aHUS: the last 9 symptoms and DGKE** (bulk, small; from G3.12e, PR 99). Short at 48 papers: proteinuria,
+  haematuria, low C3, reduced complement, low factor B, raised LDH, raised urea, anuria, abnormality of metabolism.
+  Papers list them as features of aHUS; the checker wants the cause in the quote's words. Try seed papers that measure
+  the effect (C3 consumption in CFB/C3 gain-of-function studies, PMID 21902819 is close), or narrower meanings
+  (proteinuria from glomerular endothelial injury in TMA in general). 7 more reach 90 percent (19 of 21). DGKE needs a
+  quote in endothelium, platelets or podocytes (seed: PMID 23542698). Anuria's meaning also accepts oliguria: make it
+  anuria only before its rerun (PR 99 review). The platelet-to-renal link stays unsound (48 papers; quotes name
+  thrombi, not platelets): drop it from the chain or ask whether DisMech's "platelet aggregation" step should be the
+  TMA itself. `docs/g3-joins.md`, "G3.12e".
 - **G3.12f Sign and search hemophilia A, then sickle cell disease** (bulk; from G3.12d). Same recipe as aHUS:
   a links file from the skeleton (see `data/evidence/atypical_hemolytic_uremic_syndrome_links.json`; the one-off
   generator is not committed, write `meaning` by hand), `"need": 1` on each link, `link_evidence.py run` with DisMech's PMIDs as
@@ -535,6 +537,11 @@ Any time:
 
 ## Done (last 7 days)
 
+- 2026-12-13 pull request 99 (G3.12e, Opus 5.5): **aHUS genes, eculizumab and the other symptoms. Lowest share 0 to
+  57.1 percent: symptoms 4 to 12 of 21 (57.1), genes 0 to 6 of 7 (85.7; DGKE's one quote was in macrophages),
+  treatment 1 of 1 (100), steps 1 to 8 of 8 (100).** Gene and eculizumab join links as G3.8; 14 new symptom links;
+  `skeleton_chains.py` writes one chain per root. Opus kept 86 of Haiku's 98 sound quotes. The platelet-to-renal link
+  is still unsound, so steps 7 and 8 join via `lit` step-to-symptom links.
 - 2026-12-13 pull request 98 (G3.8d, Opus 5.5): rheumatoid arthritis's genes and last treatments. **Genes 7 to 16 of 72
   (9.7 to 22.2 percent), treatments 30 to 33 of 55; RA's lowest share 9.7 to 22.2 percent (genes and symptoms tie).**
   Rule 4: the 60 unjoined genes were never searched (no entity in the model). GWAS Catalog, Open Targets, DisGeNET (now
