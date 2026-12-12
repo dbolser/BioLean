@@ -185,7 +185,7 @@ first; the larger task then scales it up.
   edge-level ECO and references. [Source survey](docs/research/sources-2026-12.md)
 
 Any time:
-- **G2.11 Signals between cells, if wanted** (code, small). G2.1 found no source that says which
+- **G2.15 Signals between cells, if wanted** (code, small). G2.1 found no source that says which
   cell signals to which, only molecule pairs. Option: about 300 CellPhoneDB v5 cytokine and chemokine
   pairs with PMIDs, checked against `data/immunology/genes.tsv`. First confirm CellPhoneDB's data
   licence (its data repository states none). Not part of the G2 measure.
