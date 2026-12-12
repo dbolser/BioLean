@@ -44,7 +44,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   Rule 4 answer: import the GO-to-ECO mapping file the ECO project publishes (gaf-eco-mapping) instead of mapping by hand.
 - **G2.2** Import Cell Ontology immune cells. Opus 5.5 (personal), delegated worktree, started 2026-12-12 00:10 UTC.
 - **G3.3** DisMech file to an unsigned skeleton in Lean. Fable 5.2 run failed part-way; Opus 5.5 (personal) finishing it in a delegated worktree, restarted 2026-12-11 23:51 UTC.
-- **G1.13a** Required facts: the small sample first. Opus 5.5 (personal) runs Sonnet and Opus, delegated worktree, started 2026-12-12 00:20 UTC.
 
 ## Ready
 
@@ -73,13 +72,14 @@ Days 3 to 6:
   mapper picks up to 8 claims by shared terms; the judge says they rarely state the row. Retrieve
   the top 20 compiled claims per row, let the Haiku judge pick the set, and see whether any row
   reaches "yes" from claims we already have (`docs/g1-judge.md`).
-- **G1.13a Required facts: the small sample first** (bulk, deep check). Sonnet writes and Opus prunes
-  facts for section 3.1 blind, from biology knowledge and no textbook (G1.14: OpenStax may not be fed
-  to models). Rules and route in `docs/g1-judge.md`, last section. Score against the hand-written
-  `data/alevel/required_facts.tsv`. Go ahead with b to h if it states at least 90 percent of the hand-written facts with at most 8 facts a row. Record the result
-  here. Rule 5 so far, on 11 rows: Haiku states 57 percent (not good enough), Sonnet alone 80
-  percent with half as many facts again and some past A-level. All seven sections cost about $5.
-- **G1.13b to h Required facts for the other heading rows** (bulk; after G1.13a). One task per
+- **G1.13a2 Required facts: atomic facts, second sample** (bulk, deep check; G1.13a was no-go).
+  The models packed 2 or 3 statements into each fact to stay under 8 a row. Ask the writers and the
+  merger for atomic facts (one statement, about 20 words at most). Let a row that names many items
+  have more than 8 facts (the hand-written list has 10 and 12 on two rows). Rerun the merge route
+  (`scripts/coverage/write_facts.py`: Sonnet and Opus write, Opus merges, Haiku scores) on 3.1
+  twice, to see the run-to-run noise. Same bar. Or Dan accepts the merge route at 88 to 89 percent
+  plus the person check. `docs/g1-judge.md`, last section.
+- **G1.13b to h Required facts for the other heading rows** (bulk; after G1.13a2 is go; not ready). One task per
   section, 109 rows: b 3.2 cells (20 heading rows), c 3.3 exchange (21), d 3.4 genetic information
   (10), e 3.5 energy transfers (5), f 3.6 response (28), g 3.7 genetics and populations (12), h 3.8
   gene expression (13). Write the whole section, run both Haiku controls and the copy test, rerun
@@ -202,6 +202,18 @@ Any time:
 - Evidence kinds: keep the 13 kinds, store the ECO code, weights from a table (task C4).
 
 ## Done (last 7 days)
+
+- 2026-12-12 pull request 16 (G1.13a, Opus 5.5): **no-go for bulk fact-writing.** Section 3.1, 12
+  heading rows, models writing blind. Score against the 73 hand-written facts, Haiku judge:
+  - Sonnet writes, Opus prunes: 63 (86.3 percent), 83 facts, at most 8 a row, $0.75.
+  - Best route, Sonnet and Opus write, Opus merges: 64 (87.7 percent), $1.12. With half of 3.1 as
+    examples: 65 (89.0 percent). Bar 90. Opus as judge is stricter: 59.
+  - My own check of the merge's 9 misses: 4 real, 5 close calls on exact detail.
+  - Model facts are about 23 words against 18, so 2 or 3 statements in one fact. 1 to 4 facts a
+    list are off the row; none clearly past A-level.
+  - The copy test caught 1 of 691 facts. Trial cost $4.40.
+  - Rule 5 result: no route is good enough yet; next is G1.13a2. Lists, prompts and scores are in
+    `data/alevel/trials/`.
 
 - 2026-12-12 G1.14 (Opus 5.5, docs only): **not run; OpenStax may not be fed to models.** Biology 2e
   is CC BY-NC-SA 4.0, not CC BY, and its preface forbids ingestion by language models without written
