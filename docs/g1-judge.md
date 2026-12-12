@@ -1279,3 +1279,47 @@ whole: 8 on all 3 Haiku draws, and 3.1.4.1-9 (yes, yes, partly) by the Opus tie-
 independently on the same inputs, also says whole on all 9. 3.1's pinned rows state 66 of 73 facts (63 before). Of the
 other 5 rows, 3.2.4-11 and 3.6.4.2-7 rose from not at all to in part (one new claim each, not the row's topic) and the
 other 3 kept their verdicts. 8 rows now take the Opus tie-break, down from 16.
+
+## What Opus found missing on 7 more heading rows, written (task G1.12k)
+
+The same recipe as G1.12j, on 4 heading rows whose saved reasons (`verdicts.tsv`, `written-3.x-opus.tsv`) name a plain
+gap, and on the 3 rows that took the tie-break and were not whole. 88 claims (17 new local terms, 24 new ontology terms,
+among them CL memory B and T cells, MONDO type 1 and 2 diabetes, HP hypo- and hyperglycaemia, CL motor neuron); 4
+earlier claims are tagged to the rows too (meiosis's 2 divisions and its 4 haploid cells from 1 diploid cell for
+3.4.3-5; meiosis's genetically different cells for 3.4.3-8). None needed a new construct.
+
+| row | gap | claims (read back) |
+|---|---|---|
+| 3.2.4-11 | memory cells; primary against secondary response | memory B and T cells form in the primary response, live long and take part in the secondary; memory B cells divide by mitosis and can become plasma cells; plasma cells and antibody production in both; the secondary starts sooner and makes more antibody; memory cells give immunity |
+| 3.6.4.2-7 | causes of type I and II; management | type I is autoimmune and destroys the beta cells, so no insulin is secreted; insulin resistance (target cells less responsive) and obesity bring on type II, whose muscle and fat cells take up less glucose, and in some less insulin is secreted; both raise blood glucose; insulin injections manage type I (and some type II); controlled carbohydrate intake manages both; weight loss and exercise manage type II |
+| 3.4.3-5 | cells after each division; chromatids | meiosis I takes 1 diploid cell to 2 haploid cells, meiosis II each haploid cell to 2; cells from meiosis I have half the chromosome number; each chromosome has 2 chromatids after meiosis I and 1 after meiosis II |
+| 3.6.4.1-3 | why steady: substrate, water potential | glucose homeostasis keeps blood glucose near a set point and prevents hypo- and hyperglycaemia; respiration uses glucose, and blood glucose supplies it; hypoglycaemia lowers respiration and ATP; more blood glucose lowers the blood's water potential and draws water out of cells by osmosis, less raises it |
+| 3.4.2-2 | single strands; clover leaf; hydrogen bonds; amino acid site | mRNA and tRNA are single strands of ribonucleotides; mRNA is linear and carries codons; tRNA folds into a clover leaf held by hydrogen bonds between paired bases, has an anticodon and an amino acid attachment site, and is much shorter than mRNA |
+| 3.4.3-8 | gametes haploid; how fusion adds variation | a gamete is a haploid cell; fertilisation fuses 2 gametes into 1 diploid cell; which gametes fuse is random; fusion brings a new combination of alleles from 2 parents, which adds genetic variation |
+| 3.6.2.1-1 | cell body, dendrites, axon terminals | a motor neurone has a cell body (with the nucleus, in the central nervous system), dendrites, a long axon usually wrapped in a myelin sheath made by Schwann cells, with nodes of Ranvier, and axon terminals against muscle fibres |
+
+One claim was dropped before judging: "every chromosome of a diploid cell has 2 chromatids" is false outside the time
+between replication and division.
+
+**Selector.** Two rounds (93 Haiku calls, the second after the 3 tie-break rows' claims went in): 10 rows gained
+claims and none lost one. Besides the 7 rows: 3.2.4-4 and 3.2.4-7 (memory T cells; antibody production) and 3.6.4.2-1
+(4 diabetes claims on blood glucose).
+
+**Result. G1 201 to 207 of 301 (66.8 to 68.8 percent; in part 57 to 51, not at all 11).** 10 rows were judged again
+(3 Haiku draws each, 30 calls) and the Opus second-judge files refreshed on the same 10 (10 Opus calls; the one
+tie-break reused Opus's cached answer). All through the subagent route.
+
+| row | Haiku before | Haiku draws now | now | Opus before | Opus now |
+|---|---|---|---|---|---|
+| 3.2.4-11 | in part | partly, yes, yes | whole (tie-break) | not at all | whole |
+| 3.6.4.2-7 | in part | yes, yes, yes | whole | not at all | whole |
+| 3.4.3-5 | whole | yes, yes, yes | whole | in part | whole |
+| 3.6.4.1-3 | in part | yes, yes, yes | whole | in part | whole |
+| 3.4.2-2 | in part (tie-break) | yes, yes, yes | whole | in part | whole |
+| 3.4.3-8 | in part (tie-break) | yes, yes, yes | whole | in part | whole |
+| 3.6.2.1-1 | in part (tie-break) | yes, yes, yes | whole | in part | whole |
+
+The other 3 rows kept their verdicts: 3.2.4-4 not at all (Opus not at all to in part: T cell activation, clonal
+selection and what helper and cytotoxic T cells do are still missing), 3.2.4-7 in part (B cells, clonal selection and
+plasma cell clones), 3.6.4.2-1 whole. 6 rows now take the Opus tie-break, down from 8: the 5 whole ones left (3.1.4.1-9,
+3.1.4.2-5, 3.2.1.3-5, 3.3.1-2, 3.8.3-4) and 3.2.4-11. 3.1's pinned rows unchanged (66 of 73 facts).

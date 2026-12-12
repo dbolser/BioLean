@@ -367,6 +367,72 @@ def aqa_3_4_2_1_g : Statement where
   text := "Every gene of a cell is in its genome"
   claim := .rel Rel.partOf (e_SO_0000704.inCtx { cellType := e_CL_0000000 }) e_SO_0001026
   evidence := []
+/-- mRNA is a chain of RNA nucleotides -/
+def aqa_3_4_2_2_a : Statement where
+  id := "aqa-3.4.2-2.a"
+  text := "mRNA is a chain of RNA nucleotides"
+  claim := .rel ⟨.ro, 20337, false⟩ e_CHEBI_33699 e_CHEBI_26561
+  evidence := []
+/-- tRNA is a chain of RNA nucleotides -/
+def aqa_3_4_2_2_b : Statement where
+  id := "aqa-3.4.2-2.b"
+  text := "tRNA is a chain of RNA nucleotides"
+  claim := .rel ⟨.ro, 20337, false⟩ e_CHEBI_17843 e_CHEBI_26561
+  evidence := []
+/-- mRNA is a single strand -/
+def aqa_3_4_2_2_c : Statement where
+  id := "aqa-3.4.2-2.c"
+  text := "mRNA is a single strand"
+  claim := .rel ⟨.ro, 53, false⟩ e_CHEBI_33699 e_BLN_single_stranded
+  evidence := []
+/-- tRNA is a single strand -/
+def aqa_3_4_2_2_d : Statement where
+  id := "aqa-3.4.2-2.d"
+  text := "tRNA is a single strand"
+  claim := .rel ⟨.ro, 53, false⟩ e_CHEBI_17843 e_BLN_single_stranded
+  evidence := []
+/-- mRNA is a straight, unfolded strand -/
+def aqa_3_4_2_2_e : Statement where
+  id := "aqa-3.4.2-2.e"
+  text := "mRNA is a straight, unfolded strand"
+  claim := .rel ⟨.ro, 53, false⟩ e_CHEBI_33699 e_BLN_linear_shape
+  evidence := []
+/-- tRNA folds into a clover-leaf shape -/
+def aqa_3_4_2_2_f : Statement where
+  id := "aqa-3.4.2-2.f"
+  text := "tRNA folds into a clover-leaf shape"
+  claim := .rel ⟨.ro, 53, false⟩ e_CHEBI_17843 e_BLN_cloverleaf
+  evidence := []
+/-- Hydrogen bonds between paired bases hold the tRNA's folds -/
+def aqa_3_4_2_2_g : Statement where
+  id := "aqa-3.4.2-2.g"
+  text := "Hydrogen bonds between paired bases hold the tRNA's folds"
+  claim := .rel Rel.hasPart e_CHEBI_17843 e_BLN_base_pair_hbond
+  evidence := []
+/-- A tRNA has an anticodon -/
+def aqa_3_4_2_2_h : Statement where
+  id := "aqa-3.4.2-2.h"
+  text := "A tRNA has an anticodon"
+  claim := .rel Rel.hasPart e_CHEBI_17843 e_SO_0001174
+  evidence := []
+/-- A tRNA has a site where an amino acid attaches -/
+def aqa_3_4_2_2_i : Statement where
+  id := "aqa-3.4.2-2.i"
+  text := "A tRNA has a site where an amino acid attaches"
+  claim := .rel Rel.hasPart e_CHEBI_17843 e_BLN_aa_attachment_site
+  evidence := []
+/-- mRNA carries codons -/
+def aqa_3_4_2_2_j : Statement where
+  id := "aqa-3.4.2-2.j"
+  text := "mRNA carries codons"
+  claim := .rel Rel.hasPart e_CHEBI_33699 e_SO_0000360
+  evidence := []
+/-- A tRNA is much shorter than an mRNA -/
+def aqa_3_4_2_2_k : Statement where
+  id := "aqa-3.4.2-2.k"
+  text := "A tRNA is much shorter than an mRNA"
+  claim := .less e_CHEBI_17843 e_CHEBI_33699 e_BLN_strand_length
+  evidence := []
 /-- Transcribing a protein-coding gene is a transcription -/
 def aqa_3_4_2_3_a : Statement where
   id := "aqa-3.4.2-3.a"
@@ -733,6 +799,48 @@ def aqa_3_4_3_4_m : Statement where
   text := "Crossing over adds genetic variation"
   claim := .effect e_GO_0007131 .pos (.phenotype e_BLN_genetic_variation)
   evidence := []
+/-- Meiosis I starts from one diploid cell -/
+def aqa_3_4_3_5_a : Statement where
+  id := "aqa-3.4.3-5.a"
+  text := "Meiosis I starts from one diploid cell"
+  claim := .consumes e_GO_0007127 e_CL_0000415 1
+  evidence := []
+/-- Meiosis I gives two haploid cells -/
+def aqa_3_4_3_5_b : Statement where
+  id := "aqa-3.4.3-5.b"
+  text := "Meiosis I gives two haploid cells"
+  claim := .produces e_GO_0007127 e_CL_0000413 2
+  evidence := []
+/-- Meiosis II starts from one haploid cell made by meiosis I -/
+def aqa_3_4_3_5_c : Statement where
+  id := "aqa-3.4.3-5.c"
+  text := "Meiosis II starts from one haploid cell made by meiosis I"
+  claim := .consumes e_GO_0007135 e_CL_0000413 1
+  evidence := []
+/-- Meiosis II gives two haploid cells from each -/
+def aqa_3_4_3_5_d : Statement where
+  id := "aqa-3.4.3-5.d"
+  text := "Meiosis II gives two haploid cells from each"
+  claim := .produces e_GO_0007135 e_CL_0000413 2
+  evidence := []
+/-- Cells made by meiosis I have half the parent cell's chromosome number -/
+def aqa_3_4_3_5_e : Statement where
+  id := "aqa-3.4.3-5.e"
+  text := "Cells made by meiosis I have half the parent cell's chromosome number"
+  claim := .rel ⟨.ro, 53, false⟩ (e_CL_0000000.refine ⟨.ro, 2354, false⟩ e_GO_0007127) e_BLN_half_chromosome_number
+  evidence := []
+/-- Each chromosome of a cell made by meiosis I has two chromatids -/
+def aqa_3_4_3_5_f : Statement where
+  id := "aqa-3.4.3-5.f"
+  text := "Each chromosome of a cell made by meiosis I has two chromatids"
+  claim := .count (e_GO_0005694.refine Rel.partOf (e_CL_0000000.refine ⟨.ro, 2354, false⟩ e_GO_0007127)) e_BLN_chromatid 2
+  evidence := []
+/-- Each chromosome of a cell made by meiosis II has one chromatid -/
+def aqa_3_4_3_5_g : Statement where
+  id := "aqa-3.4.3-5.g"
+  text := "Each chromosome of a cell made by meiosis II has one chromatid"
+  claim := .count (e_GO_0005694.refine Rel.partOf (e_CL_0000000.refine ⟨.ro, 2354, false⟩ e_GO_0007135)) e_BLN_chromatid 1
+  evidence := []
 /-- Cells made by mitosis have the parent cell's chromosome number -/
 def aqa_3_4_3_6_a : Statement where
   id := "aqa-3.4.3-6.a"
@@ -756,6 +864,48 @@ def aqa_3_4_3_6_d : Statement where
   id := "aqa-3.4.3-6.d"
   text := "Mitosis has one nuclear division"
   claim := .count e_GO_0000278 e_GO_0000280 1
+  evidence := []
+/-- A gamete is a haploid cell -/
+def aqa_3_4_3_8_a : Statement where
+  id := "aqa-3.4.3-8.a"
+  text := "A gamete is a haploid cell"
+  claim := .rel Rel.isA e_CL_0000300 e_CL_0000413
+  evidence := []
+/-- Fertilisation fuses two gametes -/
+def aqa_3_4_3_8_b : Statement where
+  id := "aqa-3.4.3-8.b"
+  text := "Fertilisation fuses two gametes"
+  claim := .consumes e_GO_0009566 e_CL_0000300 2
+  evidence := []
+/-- Fertilisation gives one diploid cell -/
+def aqa_3_4_3_8_c : Statement where
+  id := "aqa-3.4.3-8.c"
+  text := "Fertilisation gives one diploid cell"
+  claim := .produces e_GO_0009566 e_CL_0000415 1
+  evidence := []
+/-- Which two gametes fuse is a matter of chance -/
+def aqa_3_4_3_8_d : Statement where
+  id := "aqa-3.4.3-8.d"
+  text := "Which two gametes fuse is a matter of chance"
+  claim := .rel ⟨.ro, 53, false⟩ e_GO_0009566 e_BLN_random_pairing
+  evidence := []
+/-- Fertilisation brings together a new combination of alleles from two parents -/
+def aqa_3_4_3_8_e : Statement where
+  id := "aqa-3.4.3-8.e"
+  text := "Fertilisation brings together a new combination of alleles from two parents"
+  claim := .effect e_GO_0009566 .pos (.phenotype e_BLN_new_allele_combination)
+  evidence := []
+/-- New combinations of alleles add genetic variation -/
+def aqa_3_4_3_8_f : Statement where
+  id := "aqa-3.4.3-8.f"
+  text := "New combinations of alleles add genetic variation"
+  claim := .effect e_BLN_new_allele_combination .pos (.phenotype e_BLN_genetic_variation)
+  evidence := []
+/-- Random fusion of gametes adds genetic variation -/
+def aqa_3_4_3_8_g : Statement where
+  id := "aqa-3.4.3-8.g"
+  text := "Random fusion of gametes adds genetic variation"
+  claim := .effect e_BLN_random_pairing .pos (.phenotype e_BLN_genetic_variation)
   evidence := []
 /-- A population has a genetic diversity -/
 def aqa_3_4_4_1_a : Statement where

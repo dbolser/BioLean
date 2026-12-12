@@ -967,3 +967,44 @@ temperature_detection	process	GO:0016048	detection of temperature stimulus
 sensory_receptor	anatomy	UBERON:0012451	sensory receptor
 blood	anatomy	UBERON:0000178	blood
 glucose_absorption	process	GO:0001951	intestinal D-glucose absorption
+memory_b_cell	cellType	CL:0000787	memory B cell
+memory_t_cell	cellType	CL:0000813	memory T cell
+t_cell	cellType	CL:0000084	T cell
+adaptive_response	process	GO:0002250	adaptive immune response
+primary_response	process	GO:0090720	primary adaptive immune response
+secondary_response	process	BLN:secondary_response	secondary immune response
+long_lived	phenotype	BLN:long_lived	long lifespan of a cell
+response_lag	phenotype	BLN:response_lag	time from exposure to an antigen until antibody appears in the blood
+antibody_peak	phenotype	BLN:antibody_peak	peak concentration of antibody in the blood
+immunity	phenotype	BLN:immunity	immunity to an antigen
+chromatid	component	BLN:chromatid	chromatid
+glucose_homeostasis	process	GO:0042593	glucose homeostasis
+hypoglycemia	phenotype	HP:0001943	Hypoglycemia
+hyperglycemia	phenotype	HP:0003074	Hyperglycemia
+cell_water_loss	process	BLN:cell_water_loss	loss of water from body cells to the blood
+t1d	disease	MONDO:0005147	type 1 diabetes mellitus
+t2d	disease	MONDO:0005148	type 2 diabetes mellitus
+autoimmune_disease	disease	MONDO:0007179	autoimmune disease
+obesity	disease	MONDO:0011122	obesity disorder
+beta_cell	cellType	CL:0000169	type B pancreatic cell
+insulin_secretion	process	GO:0030073	insulin secretion
+insulin_resistance	phenotype	HP:0000855	Insulin resistance
+insulin_therapy	process	BLN:insulin_therapy	treatment by injecting insulin
+carb_diet	process	BLN:carb_diet	diet that controls carbohydrate intake
+weight_loss	phenotype	HP:0001824	Weight loss
+exercise	process	BLN:exercise	regular physical exercise
+single_stranded	phenotype	BLN:single_stranded	single-stranded
+linear_shape	phenotype	BLN:linear_shape	linear, unfolded shape of a polynucleotide
+cloverleaf	phenotype	BLN:cloverleaf	clover-leaf shape
+aa_attachment_site	component	BLN:aa_attachment_site	amino acid attachment site of a tRNA
+strand_length	phenotype	BLN:strand_length	length of a polynucleotide strand
+random_pairing	phenotype	BLN:random_pairing	random pairing of the gametes that fuse
+new_allele_combination	phenotype	BLN:new_allele_combination	new combination of alleles from two parents
+motor_neuron	cellType	CL:0000100	motor neuron
+neuronal_cell_body	component	GO:0043025	neuronal cell body
+cns	anatomy	UBERON:0001017	central nervous system
+dendrite	component	GO:0030425	dendrite
+axon	component	GO:0030424	axon
+axon_terminus	component	GO:0043679	axon terminus
+muscle_fibre	cellType	CL:0008002	skeletal muscle fiber
+schwann_cell	cellType	CL:0002573	Schwann cell

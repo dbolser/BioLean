@@ -161,6 +161,26 @@ aqa-3.2.4-10.e	3.2.4-10	.effect @antibody .pos (.process (@agglutination.inCtx {
 aqa-3.2.4-10.f	3.2.4-10;3.2.4-9	.atLeast @antibody @antigen_binding_site 2	Each antibody has two or more binding sites
 aqa-3.2.4-10.g	3.2.4-10	.effect (@agglutination.inCtx { taxon := @bacteria }) .pos (.process @phagocytosis)	Clumped bacteria are engulfed by phagocytes
 aqa-3.2.4-10.h	3.2.4-10	.effect @ag_ab_complex .pos (.process @phagocytosis)	Antibodies bound to bacteria lead to their phagocytosis
+aqa-3.2.4-11.a	3.2.4-11	.rel #isa @memory_b_cell @b_cell	A memory B cell is a B cell
+aqa-3.2.4-11.b	3.2.4-11	.rel #derives @memory_t_cell @t_cell	Memory T cells come from T cells
+aqa-3.2.4-11.c	3.2.4-11	.rel #isa @primary_response @adaptive_response	The primary response is an adaptive immune response
+aqa-3.2.4-11.d	3.2.4-11	.rel #isa @secondary_response @adaptive_response	The secondary response is an adaptive immune response
+aqa-3.2.4-11.e	3.2.4-11	.rel #precedes @primary_response @secondary_response	The primary response comes before the secondary response to the same antigen
+aqa-3.2.4-11.f	3.2.4-11	.rel #hasp @primary_response @plasma_cell	Plasma cells take part in the primary response
+aqa-3.2.4-11.g	3.2.4-11	.rel #part @primary_response @ig_production	The primary response includes making antibodies
+aqa-3.2.4-11.h	3.2.4-11	.rel #formed @memory_b_cell @primary_response	Memory B cells are formed in the primary response
+aqa-3.2.4-11.i	3.2.4-11	.rel #formed @memory_t_cell @primary_response	Memory T cells are formed in the primary response
+aqa-3.2.4-11.j	3.2.4-11	.rel #char @memory_b_cell @long_lived	Memory B cells live a long time
+aqa-3.2.4-11.k	3.2.4-11	.rel #char @memory_t_cell @long_lived	Memory T cells live a long time
+aqa-3.2.4-11.l	3.2.4-11	.rel #hasp @secondary_response @memory_b_cell	Memory B cells take part in the secondary response
+aqa-3.2.4-11.m	3.2.4-11	.rel #hasp @secondary_response @memory_t_cell	Memory T cells take part in the secondary response
+aqa-3.2.4-11.n	3.2.4-11	.rel #part @secondary_response (@mitosis.inCtx { cellType := @memory_b_cell })	The secondary response includes memory B cells dividing by mitosis
+aqa-3.2.4-11.o	3.2.4-11	.rel #potential @memory_b_cell @plasma_cell	Memory B cells can become plasma cells
+aqa-3.2.4-11.p	3.2.4-11	.rel #hasp @secondary_response @plasma_cell	Plasma cells take part in the secondary response
+aqa-3.2.4-11.q	3.2.4-11	.rel #part @secondary_response @ig_production	The secondary response includes making antibodies
+aqa-3.2.4-11.r	3.2.4-11	.less @secondary_response @primary_response @response_lag	The secondary response starts sooner after exposure than the primary
+aqa-3.2.4-11.s	3.2.4-11	.less @primary_response @secondary_response @antibody_peak	The secondary response makes more antibody than the primary
+aqa-3.2.4-11.t	3.2.4-11	.effect @memory_b_cell .pos (.phenotype @immunity)	Memory cells give immunity to the antigen
 aqa-3.2.4-16.a	3.2.4-16	.rel #isa @monoclonal_antibody @antibody	A monoclonal antibody is an antibody
 aqa-3.2.4-16.b	3.2.4-16	.rel #role @monoclonal_antibody @diagnostic_agent	Monoclonal antibodies are used in medical diagnosis
 aqa-3.2.4-16.c	3.2.4-16	.rel #part @antibody_drug_conjugate @monoclonal_antibody	A drug can be joined to a monoclonal antibody

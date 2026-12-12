@@ -289,6 +289,72 @@ def aqa_3_6_2_1_3_i : Statement where
   text := "A stronger stimulus gives more action potentials in a given time"
   claim := .effect e_BLN_stimulus_strength .pos (.phenotype e_BLN_ap_frequency)
   evidence := []
+/-- A motor neurone is a neurone -/
+def aqa_3_6_2_1_1_a : Statement where
+  id := "aqa-3.6.2.1-1.a"
+  text := "A motor neurone is a neurone"
+  claim := .rel Rel.isA e_CL_0000100 e_CL_0000540
+  evidence := []
+/-- A motor neurone has a cell body -/
+def aqa_3_6_2_1_1_b : Statement where
+  id := "aqa-3.6.2.1-1.b"
+  text := "A motor neurone has a cell body"
+  claim := .rel Rel.hasPart e_CL_0000100 e_GO_0043025
+  evidence := []
+/-- The cell body holds the nucleus -/
+def aqa_3_6_2_1_1_c : Statement where
+  id := "aqa-3.6.2.1-1.c"
+  text := "The cell body holds the nucleus"
+  claim := .rel Rel.hasPart (e_GO_0043025.inCtx { cellType := e_CL_0000100 }) e_GO_0005634
+  evidence := []
+/-- A motor neurone's cell body lies in the central nervous system -/
+def aqa_3_6_2_1_1_d : Statement where
+  id := "aqa-3.6.2.1-1.d"
+  text := "A motor neurone's cell body lies in the central nervous system"
+  claim := .rel Rel.locatedIn (e_GO_0043025.inCtx { cellType := e_CL_0000100 }) e_UBERON_0001017
+  evidence := []
+/-- A motor neurone has dendrites -/
+def aqa_3_6_2_1_1_e : Statement where
+  id := "aqa-3.6.2.1-1.e"
+  text := "A motor neurone has dendrites"
+  claim := .rel Rel.hasPart e_CL_0000100 e_GO_0030425
+  evidence := []
+/-- A motor neurone has a long axon -/
+def aqa_3_6_2_1_1_f : Statement where
+  id := "aqa-3.6.2.1-1.f"
+  text := "A motor neurone has a long axon"
+  claim := .rel Rel.hasPart e_CL_0000100 e_GO_0030424
+  evidence := []
+/-- The axon ends in axon terminals -/
+def aqa_3_6_2_1_1_g : Statement where
+  id := "aqa-3.6.2.1-1.g"
+  text := "The axon ends in axon terminals"
+  claim := .rel Rel.hasPart e_CL_0000100 e_GO_0043679
+  evidence := []
+/-- Its axon terminals sit against muscle fibres -/
+def aqa_3_6_2_1_1_h : Statement where
+  id := "aqa-3.6.2.1-1.h"
+  text := "Its axon terminals sit against muscle fibres"
+  claim := .rel ⟨.ro, 2220, false⟩ (e_GO_0043679.inCtx { cellType := e_CL_0000100 }) e_CL_0008002
+  evidence := []
+/-- The axon of a motor neurone is usually wrapped in a myelin sheath -/
+def aqa_3_6_2_1_1_i : Statement where
+  id := "aqa-3.6.2.1-1.i"
+  text := "The axon of a motor neurone is usually wrapped in a myelin sheath"
+  claim := .quant .most (.rel Rel.surroundedBy (e_GO_0030424.inCtx { cellType := e_CL_0000100 }) e_GO_0043209)
+  evidence := []
+/-- The myelin sheath is made by Schwann cells wrapped round the axon -/
+def aqa_3_6_2_1_1_j : Statement where
+  id := "aqa-3.6.2.1-1.j"
+  text := "The myelin sheath is made by Schwann cells wrapped round the axon"
+  claim := .rel Rel.partOf e_GO_0043209 e_CL_0002573
+  evidence := []
+/-- Nodes of Ranvier are gaps in the sheath along the axon -/
+def aqa_3_6_2_1_1_k : Statement where
+  id := "aqa-3.6.2.1-1.k"
+  text := "Nodes of Ranvier are gaps in the sheath along the axon"
+  claim := .rel Rel.partOf e_GO_0033268 e_GO_0030424
+  evidence := []
 /-- A myelin sheath speeds conduction of a nerve impulse -/
 def aqa_3_6_2_1_6_a : Statement where
   id := "aqa-3.6.2.1-6.a"
@@ -420,6 +486,78 @@ def aqa_3_6_4_1_1_c : Statement where
   id := "aqa-3.6.4.1-1.c"
   text := "It keeps the changes in internal conditions small"
   claim := .effect (e_BLN_control_system.refine ⟨.ro, 56, false⟩ e_GO_0042592) .neg (.phenotype e_BLN_internal_fluctuation)
+  evidence := []
+/-- Glucose homeostasis keeps blood glucose near a set point -/
+def aqa_3_6_4_1_3_a : Statement where
+  id := "aqa-3.6.4.1-3.a"
+  text := "Glucose homeostasis keeps blood glucose near a set point"
+  claim := .homeostasis e_GO_0042593 (.amount (e_CHEBI_17234.inCtx { anatomy := e_UBERON_0000178 }))
+  evidence := []
+/-- Respiration uses glucose -/
+def aqa_3_6_4_1_3_b : Statement where
+  id := "aqa-3.6.4.1-3.b"
+  text := "Respiration uses glucose"
+  claim := .rel Rel.hasInput e_GO_0045333 e_CHEBI_17234
+  evidence := []
+/-- Glucose in the blood supplies respiration in body cells -/
+def aqa_3_6_4_1_3_c : Statement where
+  id := "aqa-3.6.4.1-3.c"
+  text := "Glucose in the blood supplies respiration in body cells"
+  claim := .effect (e_CHEBI_17234.inCtx { anatomy := e_UBERON_0000178 }) .pos (.process e_GO_0045333)
+  evidence := []
+/-- Too little blood glucose leaves cells short of substrate for respiration -/
+def aqa_3_6_4_1_3_d : Statement where
+  id := "aqa-3.6.4.1-3.d"
+  text := "Too little blood glucose leaves cells short of substrate for respiration"
+  claim := .effect e_HP_0001943 .neg (.process e_GO_0045333)
+  evidence := []
+/-- So cells make less ATP -/
+def aqa_3_6_4_1_3_e : Statement where
+  id := "aqa-3.6.4.1-3.e"
+  text := "So cells make less ATP"
+  claim := .effect e_HP_0001943 .neg (.amount e_CHEBI_15422)
+  evidence := []
+/-- More glucose in the blood lowers the water potential of the blood -/
+def aqa_3_6_4_1_3_f : Statement where
+  id := "aqa-3.6.4.1-3.f"
+  text := "More glucose in the blood lowers the water potential of the blood"
+  claim := .effect (e_CHEBI_17234.inCtx { anatomy := e_UBERON_0000178 }) .neg (.phenotype e_BLN_blood_wp)
+  evidence := []
+/-- Too much blood glucose lowers the water potential of the blood -/
+def aqa_3_6_4_1_3_g : Statement where
+  id := "aqa-3.6.4.1-3.g"
+  text := "Too much blood glucose lowers the water potential of the blood"
+  claim := .effect e_HP_0003074 .neg (.phenotype e_BLN_blood_wp)
+  evidence := []
+/-- Too much blood glucose draws water out of body cells -/
+def aqa_3_6_4_1_3_h : Statement where
+  id := "aqa-3.6.4.1-3.h"
+  text := "Too much blood glucose draws water out of body cells"
+  claim := .effect e_HP_0003074 .pos (.process e_BLN_cell_water_loss)
+  evidence := []
+/-- That water leaves the cells by osmosis -/
+def aqa_3_6_4_1_3_i : Statement where
+  id := "aqa-3.6.4.1-3.i"
+  text := "That water leaves the cells by osmosis"
+  claim := .rel Rel.isA e_BLN_cell_water_loss e_BLN_osmosis
+  evidence := []
+/-- Too little blood glucose raises the water potential of the blood -/
+def aqa_3_6_4_1_3_j : Statement where
+  id := "aqa-3.6.4.1-3.j"
+  text := "Too little blood glucose raises the water potential of the blood"
+  claim := .effect e_HP_0001943 .pos (.phenotype e_BLN_blood_wp)
+  evidence := []
+/-- Glucose homeostasis prevents blood glucose rising too high -/
+def aqa_3_6_4_1_3_k : Statement where
+  id := "aqa-3.6.4.1-3.k"
+  text := "Glucose homeostasis prevents blood glucose rising too high"
+  claim := .effect e_GO_0042593 .neg (.phenotype e_HP_0003074)
+  evidence := []
+/-- Glucose homeostasis prevents blood glucose falling too low -/
+def aqa_3_6_4_1_3_l : Statement where
+  id := "aqa-3.6.4.1-3.l"
+  text := "Glucose homeostasis prevents blood glucose falling too low"
+  claim := .effect e_GO_0042593 .neg (.phenotype e_HP_0001943)
   evidence := []
 /-- A departure from the original level sets off negative feedback -/
 def aqa_3_6_4_1_4_a : Statement where
@@ -822,6 +960,126 @@ def aqa_3_6_4_2_5_e : Statement where
   id := "aqa-3.6.4.2-5.e"
   text := "So adrenaline speeds the breakdown of glycogen"
   claim := .mediatedBy e_CHEBI_33568 .pos (.process e_GO_0005980) (.activity e_PR_000022778)
+  evidence := []
+/-- Type I diabetes is an autoimmune disease -/
+def aqa_3_6_4_2_7_a : Statement where
+  id := "aqa-3.6.4.2-7.a"
+  text := "Type I diabetes is an autoimmune disease"
+  claim := .rel Rel.isA e_MONDO_0005147 e_MONDO_0007179
+  evidence := []
+/-- In type I diabetes the immune system destroys the beta cells of the pancreas -/
+def aqa_3_6_4_2_7_b : Statement where
+  id := "aqa-3.6.4.2-7.b"
+  text := "In type I diabetes the immune system destroys the beta cells of the pancreas"
+  claim := .effect e_MONDO_0005147 .neg (.amount e_CL_0000169)
+  evidence := []
+/-- Beta cells secrete insulin -/
+def aqa_3_6_4_2_7_c : Statement where
+  id := "aqa-3.6.4.2-7.c"
+  text := "Beta cells secrete insulin"
+  claim := .rel Rel.capableOf e_CL_0000169 e_GO_0030073
+  evidence := []
+/-- So in type I diabetes the body secretes no insulin -/
+def aqa_3_6_4_2_7_d : Statement where
+  id := "aqa-3.6.4.2-7.d"
+  text := "So in type I diabetes the body secretes no insulin"
+  claim := .effect e_MONDO_0005147 .neg (.process e_GO_0030073)
+  evidence := []
+/-- Target cells responding less to insulin brings on type II diabetes -/
+def aqa_3_6_4_2_7_e : Statement where
+  id := "aqa-3.6.4.2-7.e"
+  text := "Target cells responding less to insulin brings on type II diabetes"
+  claim := .effect e_HP_0000855 .pos (.disease e_MONDO_0005148)
+  evidence := []
+/-- In type II diabetes muscle and fat cells take up less glucose -/
+def aqa_3_6_4_2_7_f : Statement where
+  id := "aqa-3.6.4.2-7.f"
+  text := "In type II diabetes muscle and fat cells take up less glucose"
+  claim := .effect e_MONDO_0005148 .neg (.process (e_GO_0098708.inCtx { cellType := e_BLN_insulin_target }))
+  evidence := []
+/-- In some type II diabetes the beta cells also secrete less insulin -/
+def aqa_3_6_4_2_7_g : Statement where
+  id := "aqa-3.6.4.2-7.g"
+  text := "In some type II diabetes the beta cells also secrete less insulin"
+  claim := .quant .some (.effect e_MONDO_0005148 .neg (.process e_GO_0030073))
+  evidence := []
+/-- Obesity raises the risk of type II diabetes -/
+def aqa_3_6_4_2_7_h : Statement where
+  id := "aqa-3.6.4.2-7.h"
+  text := "Obesity raises the risk of type II diabetes"
+  claim := .effect e_MONDO_0011122 .pos (.disease e_MONDO_0005148)
+  evidence := []
+/-- Type I diabetes raises blood glucose -/
+def aqa_3_6_4_2_7_i : Statement where
+  id := "aqa-3.6.4.2-7.i"
+  text := "Type I diabetes raises blood glucose"
+  claim := .effect e_MONDO_0005147 .pos (.amount (e_CHEBI_17234.inCtx { anatomy := e_UBERON_0000178 }))
+  evidence := []
+/-- Type II diabetes raises blood glucose -/
+def aqa_3_6_4_2_7_j : Statement where
+  id := "aqa-3.6.4.2-7.j"
+  text := "Type II diabetes raises blood glucose"
+  claim := .effect e_MONDO_0005148 .pos (.amount (e_CHEBI_17234.inCtx { anatomy := e_UBERON_0000178 }))
+  evidence := []
+/-- Insulin therapy gives insulin by injection -/
+def aqa_3_6_4_2_7_k : Statement where
+  id := "aqa-3.6.4.2-7.k"
+  text := "Insulin therapy gives insulin by injection"
+  claim := .rel Rel.hasInput e_BLN_insulin_therapy e_CHEBI_145810
+  evidence := []
+/-- Injected insulin lowers blood glucose -/
+def aqa_3_6_4_2_7_l : Statement where
+  id := "aqa-3.6.4.2-7.l"
+  text := "Injected insulin lowers blood glucose"
+  claim := .effect e_BLN_insulin_therapy .neg (.amount (e_CHEBI_17234.inCtx { anatomy := e_UBERON_0000178 }))
+  evidence := []
+/-- Type I diabetes is managed by injecting insulin -/
+def aqa_3_6_4_2_7_m : Statement where
+  id := "aqa-3.6.4.2-7.m"
+  text := "Type I diabetes is managed by injecting insulin"
+  claim := .effect e_BLN_insulin_therapy .neg (.disease e_MONDO_0005147)
+  evidence := []
+/-- Controlling carbohydrate intake keeps blood glucose down -/
+def aqa_3_6_4_2_7_n : Statement where
+  id := "aqa-3.6.4.2-7.n"
+  text := "Controlling carbohydrate intake keeps blood glucose down"
+  claim := .effect e_BLN_carb_diet .neg (.amount (e_CHEBI_17234.inCtx { anatomy := e_UBERON_0000178 }))
+  evidence := []
+/-- Matching carbohydrate intake to the insulin taken helps manage type I diabetes -/
+def aqa_3_6_4_2_7_o : Statement where
+  id := "aqa-3.6.4.2-7.o"
+  text := "Matching carbohydrate intake to the insulin taken helps manage type I diabetes"
+  claim := .effect e_BLN_carb_diet .neg (.disease e_MONDO_0005147)
+  evidence := []
+/-- Type II diabetes is managed by controlling carbohydrate intake -/
+def aqa_3_6_4_2_7_p : Statement where
+  id := "aqa-3.6.4.2-7.p"
+  text := "Type II diabetes is managed by controlling carbohydrate intake"
+  claim := .effect e_BLN_carb_diet .neg (.disease e_MONDO_0005148)
+  evidence := []
+/-- Losing weight helps manage type II diabetes -/
+def aqa_3_6_4_2_7_q : Statement where
+  id := "aqa-3.6.4.2-7.q"
+  text := "Losing weight helps manage type II diabetes"
+  claim := .effect e_HP_0001824 .neg (.disease e_MONDO_0005148)
+  evidence := []
+/-- Regular exercise helps manage type II diabetes -/
+def aqa_3_6_4_2_7_r : Statement where
+  id := "aqa-3.6.4.2-7.r"
+  text := "Regular exercise helps manage type II diabetes"
+  claim := .effect e_BLN_exercise .neg (.disease e_MONDO_0005148)
+  evidence := []
+/-- Exercise makes cells respond more to insulin -/
+def aqa_3_6_4_2_7_s : Statement where
+  id := "aqa-3.6.4.2-7.s"
+  text := "Exercise makes cells respond more to insulin"
+  claim := .effect e_BLN_exercise .neg (.phenotype e_HP_0000855)
+  evidence := []
+/-- Some people with type II diabetes also need insulin -/
+def aqa_3_6_4_2_7_t : Statement where
+  id := "aqa-3.6.4.2-7.t"
+  text := "Some people with type II diabetes also need insulin"
+  claim := .quant .some (.effect e_BLN_insulin_therapy .neg (.disease e_MONDO_0005148))
   evidence := []
 /-- Osmoregulation is a homeostatic process -/
 def aqa_3_6_4_3_1_a : Statement where

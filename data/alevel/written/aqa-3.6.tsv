@@ -46,6 +46,17 @@ aqa-3.6.2.1-3.f	3.6.2.1-3	.noEffect @subthreshold (.process @action_potential)	A
 aqa-3.6.2.1-3.g	3.6.2.1-3	.rel #char @action_potential @all_or_nothing	An action potential is an all-or-nothing response
 aqa-3.6.2.1-3.h	3.6.2.1-3	.noEffect @stimulus_strength (.phenotype @ap_size)	A stronger stimulus does not give a bigger action potential
 aqa-3.6.2.1-3.i	3.6.2.1-3	.effect @stimulus_strength .pos (.phenotype @ap_frequency)	A stronger stimulus gives more action potentials in a given time
+aqa-3.6.2.1-1.a	3.6.2.1-1	.rel #isa @motor_neuron @neuron	A motor neurone is a neurone
+aqa-3.6.2.1-1.b	3.6.2.1-1	.rel #part @motor_neuron @neuronal_cell_body	A motor neurone has a cell body
+aqa-3.6.2.1-1.c	3.6.2.1-1	.rel #part (@neuronal_cell_body.inCtx { cellType := @motor_neuron }) @nucleus	The cell body holds the nucleus
+aqa-3.6.2.1-1.d	3.6.2.1-1	.rel #loc (@neuronal_cell_body.inCtx { cellType := @motor_neuron }) @cns	A motor neurone's cell body lies in the central nervous system
+aqa-3.6.2.1-1.e	3.6.2.1-1	.rel #part @motor_neuron @dendrite	A motor neurone has dendrites
+aqa-3.6.2.1-1.f	3.6.2.1-1	.rel #part @motor_neuron @axon	A motor neurone has a long axon
+aqa-3.6.2.1-1.g	3.6.2.1-1	.rel #part @motor_neuron @axon_terminus	The axon ends in axon terminals
+aqa-3.6.2.1-1.h	3.6.2.1-1	.rel #adj (@axon_terminus.inCtx { cellType := @motor_neuron }) @muscle_fibre	Its axon terminals sit against muscle fibres
+aqa-3.6.2.1-1.i	3.6.2.1-1	.quant .most (.rel #surrounded (@axon.inCtx { cellType := @motor_neuron }) @myelin_sheath)	The axon of a motor neurone is usually wrapped in a myelin sheath
+aqa-3.6.2.1-1.j	3.6.2.1-1	.rel #partof @myelin_sheath @schwann_cell	The myelin sheath is made by Schwann cells wrapped round the axon
+aqa-3.6.2.1-1.k	3.6.2.1-1	.rel #partof @node_of_ranvier @axon	Nodes of Ranvier are gaps in the sheath along the axon
 aqa-3.6.2.1-6.a	3.6.2.1-6	.effect @myelin_sheath .pos (.phenotype @conduction_speed)	A myelin sheath speeds conduction of a nerve impulse
 aqa-3.6.2.1-6.b	3.6.2.1-6	.mediatedBy @myelin_sheath .pos (.phenotype @conduction_speed) (.process @saltatory)	It does so by saltatory conduction
 aqa-3.6.2.1-6.c	3.6.2.1-6	.rel #occurs @saltatory @myelinated_axon	Saltatory conduction happens in a myelinated axon
@@ -68,6 +79,18 @@ aqa-3.6.3-1.j	3.6.3-1	.effect @incompressible .pos (.phenotype @movement_from_pu
 aqa-3.6.4.1-1.a	3.6.4.1-1	.rel #hasp (@homeostatic_process.inCtx { taxon := @mammalia }) @control_system	Homeostasis in mammals involves physiological control systems
 aqa-3.6.4.1-1.b	3.6.4.1-1	.homeostasis (@control_system.refine #particip @homeostatic_process) (.phenotype @internal_env)	A physiological control system keeps internal conditions near a set point
 aqa-3.6.4.1-1.c	3.6.4.1-1	.effect (@control_system.refine #particip @homeostatic_process) .neg (.phenotype @internal_fluctuation)	It keeps the changes in internal conditions small
+aqa-3.6.4.1-3.a	3.6.4.1-3	.homeostasis @glucose_homeostasis (.amount (@glucose.inCtx { anatomy := @blood }))	Glucose homeostasis keeps blood glucose near a set point
+aqa-3.6.4.1-3.b	3.6.4.1-3	.rel #in @respiration @glucose	Respiration uses glucose
+aqa-3.6.4.1-3.c	3.6.4.1-3	.effect (@glucose.inCtx { anatomy := @blood }) .pos (.process @respiration)	Glucose in the blood supplies respiration in body cells
+aqa-3.6.4.1-3.d	3.6.4.1-3	.effect @hypoglycemia .neg (.process @respiration)	Too little blood glucose leaves cells short of substrate for respiration
+aqa-3.6.4.1-3.e	3.6.4.1-3	.effect @hypoglycemia .neg (.amount @atp)	So cells make less ATP
+aqa-3.6.4.1-3.f	3.6.4.1-3	.effect (@glucose.inCtx { anatomy := @blood }) .neg (.phenotype @blood_wp)	More glucose in the blood lowers the water potential of the blood
+aqa-3.6.4.1-3.g	3.6.4.1-3	.effect @hyperglycemia .neg (.phenotype @blood_wp)	Too much blood glucose lowers the water potential of the blood
+aqa-3.6.4.1-3.h	3.6.4.1-3	.effect @hyperglycemia .pos (.process @cell_water_loss)	Too much blood glucose draws water out of body cells
+aqa-3.6.4.1-3.i	3.6.4.1-3	.rel #isa @cell_water_loss @osmosis	That water leaves the cells by osmosis
+aqa-3.6.4.1-3.j	3.6.4.1-3	.effect @hypoglycemia .pos (.phenotype @blood_wp)	Too little blood glucose raises the water potential of the blood
+aqa-3.6.4.1-3.k	3.6.4.1-3	.effect @glucose_homeostasis .neg (.phenotype @hyperglycemia)	Glucose homeostasis prevents blood glucose rising too high
+aqa-3.6.4.1-3.l	3.6.4.1-3	.effect @glucose_homeostasis .neg (.phenotype @hypoglycemia)	Glucose homeostasis prevents blood glucose falling too low
 aqa-3.6.4.1-4.a	3.6.4.1-4	.effect @deviation .pos (.process @negative_feedback)	A departure from the original level sets off negative feedback
 aqa-3.6.4.1-4.b	3.6.4.1-4	.effect @negative_feedback .neg (.phenotype @deviation)	Negative feedback brings the system back towards its original level
 aqa-3.6.4.1-4.c	3.6.4.1-4	.rel #isa @negative_feedback @biological_regulation	Negative feedback is a kind of regulation
@@ -135,6 +158,26 @@ aqa-3.6.4.2-5.b	3.6.4.2-5	.rel #isa @adrenergic_receptor @receptor_protein	An ad
 aqa-3.6.4.2-5.c	3.6.4.2-5	.rel #part (@plasma_membrane.inCtx { cellType := @adrenaline_target }) @adrenergic_receptor	Target cells of adrenaline have adrenergic receptors in their cell-surface membrane
 aqa-3.6.4.2-5.d	3.6.4.2-5	.effect @adrenaline .pos (.activity @glycogen_phosphorylase)	Adrenaline activates glycogen phosphorylase
 aqa-3.6.4.2-5.e	3.6.4.2-5	.mediatedBy @adrenaline .pos (.process @glycogenolysis) (.activity @glycogen_phosphorylase)	So adrenaline speeds the breakdown of glycogen
+aqa-3.6.4.2-7.a	3.6.4.2-7	.rel #isa @t1d @autoimmune_disease	Type I diabetes is an autoimmune disease
+aqa-3.6.4.2-7.b	3.6.4.2-7	.effect @t1d .neg (.amount @beta_cell)	In type I diabetes the immune system destroys the beta cells of the pancreas
+aqa-3.6.4.2-7.c	3.6.4.2-7	.rel #cap @beta_cell @insulin_secretion	Beta cells secrete insulin
+aqa-3.6.4.2-7.d	3.6.4.2-7	.effect @t1d .neg (.process @insulin_secretion)	So in type I diabetes the body secretes no insulin
+aqa-3.6.4.2-7.e	3.6.4.2-7	.effect @insulin_resistance .pos (.disease @t2d)	Target cells responding less to insulin brings on type II diabetes
+aqa-3.6.4.2-7.f	3.6.4.2-7	.effect @t2d .neg (.process (@glucose_import.inCtx { cellType := @insulin_target }))	In type II diabetes muscle and fat cells take up less glucose
+aqa-3.6.4.2-7.g	3.6.4.2-7	.quant .some (.effect @t2d .neg (.process @insulin_secretion))	In some type II diabetes the beta cells also secrete less insulin
+aqa-3.6.4.2-7.h	3.6.4.2-7	.effect @obesity .pos (.disease @t2d)	Obesity raises the risk of type II diabetes
+aqa-3.6.4.2-7.i	3.6.4.2-7	.effect @t1d .pos (.amount (@glucose.inCtx { anatomy := @blood }))	Type I diabetes raises blood glucose
+aqa-3.6.4.2-7.j	3.6.4.2-7	.effect @t2d .pos (.amount (@glucose.inCtx { anatomy := @blood }))	Type II diabetes raises blood glucose
+aqa-3.6.4.2-7.k	3.6.4.2-7	.rel #in @insulin_therapy @insulin	Insulin therapy gives insulin by injection
+aqa-3.6.4.2-7.l	3.6.4.2-7	.effect @insulin_therapy .neg (.amount (@glucose.inCtx { anatomy := @blood }))	Injected insulin lowers blood glucose
+aqa-3.6.4.2-7.m	3.6.4.2-7	.effect @insulin_therapy .neg (.disease @t1d)	Type I diabetes is managed by injecting insulin
+aqa-3.6.4.2-7.n	3.6.4.2-7	.effect @carb_diet .neg (.amount (@glucose.inCtx { anatomy := @blood }))	Controlling carbohydrate intake keeps blood glucose down
+aqa-3.6.4.2-7.o	3.6.4.2-7	.effect @carb_diet .neg (.disease @t1d)	Matching carbohydrate intake to the insulin taken helps manage type I diabetes
+aqa-3.6.4.2-7.p	3.6.4.2-7	.effect @carb_diet .neg (.disease @t2d)	Type II diabetes is managed by controlling carbohydrate intake
+aqa-3.6.4.2-7.q	3.6.4.2-7	.effect @weight_loss .neg (.disease @t2d)	Losing weight helps manage type II diabetes
+aqa-3.6.4.2-7.r	3.6.4.2-7	.effect @exercise .neg (.disease @t2d)	Regular exercise helps manage type II diabetes
+aqa-3.6.4.2-7.s	3.6.4.2-7	.effect @exercise .neg (.phenotype @insulin_resistance)	Exercise makes cells respond more to insulin
+aqa-3.6.4.2-7.t	3.6.4.2-7	.quant .some (.effect @insulin_therapy .neg (.disease @t2d))	Some people with type II diabetes also need insulin
 aqa-3.6.4.3-1.a	3.6.4.3-1	.rel #isa (@osmoregulation.inCtx { taxon := @mammalia }) @homeostatic_process	Osmoregulation is a homeostatic process
 aqa-3.6.4.3-1.b	3.6.4.3-1	.homeostasis (@osmoregulation.inCtx { taxon := @mammalia }) (.phenotype @blood_wp)	Osmoregulation keeps the water potential of the blood near a set point
 aqa-3.6.4.3-1.c	3.6.4.3-1	.rel #part (@osmoregulation.inCtx { taxon := @mammalia }) @negative_feedback	Osmoregulation works by negative feedback

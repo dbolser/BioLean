@@ -979,6 +979,126 @@ def aqa_3_2_4_10_h : Statement where
   text := "Antibodies bound to bacteria lead to their phagocytosis"
   claim := .effect e_BLN_ag_ab_complex .pos (.process e_GO_0006909)
   evidence := []
+/-- A memory B cell is a B cell -/
+def aqa_3_2_4_11_a : Statement where
+  id := "aqa-3.2.4-11.a"
+  text := "A memory B cell is a B cell"
+  claim := .rel Rel.isA e_CL_0000787 e_CL_0000236
+  evidence := []
+/-- Memory T cells come from T cells -/
+def aqa_3_2_4_11_b : Statement where
+  id := "aqa-3.2.4-11.b"
+  text := "Memory T cells come from T cells"
+  claim := .rel ⟨.ro, 1000, false⟩ e_CL_0000813 e_CL_0000084
+  evidence := []
+/-- The primary response is an adaptive immune response -/
+def aqa_3_2_4_11_c : Statement where
+  id := "aqa-3.2.4-11.c"
+  text := "The primary response is an adaptive immune response"
+  claim := .rel Rel.isA e_GO_0090720 e_GO_0002250
+  evidence := []
+/-- The secondary response is an adaptive immune response -/
+def aqa_3_2_4_11_d : Statement where
+  id := "aqa-3.2.4-11.d"
+  text := "The secondary response is an adaptive immune response"
+  claim := .rel Rel.isA e_BLN_secondary_response e_GO_0002250
+  evidence := []
+/-- The primary response comes before the secondary response to the same antigen -/
+def aqa_3_2_4_11_e : Statement where
+  id := "aqa-3.2.4-11.e"
+  text := "The primary response comes before the secondary response to the same antigen"
+  claim := .rel Rel.precedes e_GO_0090720 e_BLN_secondary_response
+  evidence := []
+/-- Plasma cells take part in the primary response -/
+def aqa_3_2_4_11_f : Statement where
+  id := "aqa-3.2.4-11.f"
+  text := "Plasma cells take part in the primary response"
+  claim := .rel ⟨.ro, 57, false⟩ e_GO_0090720 e_CL_0000786
+  evidence := []
+/-- The primary response includes making antibodies -/
+def aqa_3_2_4_11_g : Statement where
+  id := "aqa-3.2.4-11.g"
+  text := "The primary response includes making antibodies"
+  claim := .rel Rel.hasPart e_GO_0090720 e_GO_0002377
+  evidence := []
+/-- Memory B cells are formed in the primary response -/
+def aqa_3_2_4_11_h : Statement where
+  id := "aqa-3.2.4-11.h"
+  text := "Memory B cells are formed in the primary response"
+  claim := .rel ⟨.ro, 2354, false⟩ e_CL_0000787 e_GO_0090720
+  evidence := []
+/-- Memory T cells are formed in the primary response -/
+def aqa_3_2_4_11_i : Statement where
+  id := "aqa-3.2.4-11.i"
+  text := "Memory T cells are formed in the primary response"
+  claim := .rel ⟨.ro, 2354, false⟩ e_CL_0000813 e_GO_0090720
+  evidence := []
+/-- Memory B cells live a long time -/
+def aqa_3_2_4_11_j : Statement where
+  id := "aqa-3.2.4-11.j"
+  text := "Memory B cells live a long time"
+  claim := .rel ⟨.ro, 53, false⟩ e_CL_0000787 e_BLN_long_lived
+  evidence := []
+/-- Memory T cells live a long time -/
+def aqa_3_2_4_11_k : Statement where
+  id := "aqa-3.2.4-11.k"
+  text := "Memory T cells live a long time"
+  claim := .rel ⟨.ro, 53, false⟩ e_CL_0000813 e_BLN_long_lived
+  evidence := []
+/-- Memory B cells take part in the secondary response -/
+def aqa_3_2_4_11_l : Statement where
+  id := "aqa-3.2.4-11.l"
+  text := "Memory B cells take part in the secondary response"
+  claim := .rel ⟨.ro, 57, false⟩ e_BLN_secondary_response e_CL_0000787
+  evidence := []
+/-- Memory T cells take part in the secondary response -/
+def aqa_3_2_4_11_m : Statement where
+  id := "aqa-3.2.4-11.m"
+  text := "Memory T cells take part in the secondary response"
+  claim := .rel ⟨.ro, 57, false⟩ e_BLN_secondary_response e_CL_0000813
+  evidence := []
+/-- The secondary response includes memory B cells dividing by mitosis -/
+def aqa_3_2_4_11_n : Statement where
+  id := "aqa-3.2.4-11.n"
+  text := "The secondary response includes memory B cells dividing by mitosis"
+  claim := .rel Rel.hasPart e_BLN_secondary_response (e_GO_0140014.inCtx { cellType := e_CL_0000787 })
+  evidence := []
+/-- Memory B cells can become plasma cells -/
+def aqa_3_2_4_11_o : Statement where
+  id := "aqa-3.2.4-11.o"
+  text := "Memory B cells can become plasma cells"
+  claim := .rel ⟨.ro, 2387, false⟩ e_CL_0000787 e_CL_0000786
+  evidence := []
+/-- Plasma cells take part in the secondary response -/
+def aqa_3_2_4_11_p : Statement where
+  id := "aqa-3.2.4-11.p"
+  text := "Plasma cells take part in the secondary response"
+  claim := .rel ⟨.ro, 57, false⟩ e_BLN_secondary_response e_CL_0000786
+  evidence := []
+/-- The secondary response includes making antibodies -/
+def aqa_3_2_4_11_q : Statement where
+  id := "aqa-3.2.4-11.q"
+  text := "The secondary response includes making antibodies"
+  claim := .rel Rel.hasPart e_BLN_secondary_response e_GO_0002377
+  evidence := []
+/-- The secondary response starts sooner after exposure than the primary -/
+def aqa_3_2_4_11_r : Statement where
+  id := "aqa-3.2.4-11.r"
+  text := "The secondary response starts sooner after exposure than the primary"
+  claim := .less e_BLN_secondary_response e_GO_0090720 e_BLN_response_lag
+  evidence := []
+/-- The secondary response makes more antibody than the primary -/
+def aqa_3_2_4_11_s : Statement where
+  id := "aqa-3.2.4-11.s"
+  text := "The secondary response makes more antibody than the primary"
+  claim := .less e_GO_0090720 e_BLN_secondary_response e_BLN_antibody_peak
+  evidence := []
+/-- Memory cells give immunity to the antigen -/
+def aqa_3_2_4_11_t : Statement where
+  id := "aqa-3.2.4-11.t"
+  text := "Memory cells give immunity to the antigen"
+  claim := .effect e_CL_0000787 .pos (.phenotype e_BLN_immunity)
+  evidence := []
 /-- A monoclonal antibody is an antibody -/
 def aqa_3_2_4_16_a : Statement where
   id := "aqa-3.2.4-16.a"
