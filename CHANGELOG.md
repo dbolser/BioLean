@@ -2,6 +2,15 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-12 (G1.12l: the T and B cell responses, written)
+
+- **G1 207 to 210 of 301 (68.8 to 69.8 percent).** 52 claims state what Opus found missing on the two immune heading
+  rows: T cell activation by antigen-presenting cells, clonal selection and division into a clone, what helper T
+  cells (cytokines) and cytotoxic T cells (perforin) do; and B cell receptors, clonal selection, plasma and memory
+  cells from the clone, and monoclonal antibodies released by a plasma cell clone. 3.2.4-4 (not at all), 3.2.4-7
+  (in part) and 3.2.4-5 (antigen-presenting cells, no claim before) are whole on all 3 Haiku draws and for Opus. No
+  new construct. Every judgeable row of 3.2 now gets the same verdict from both judges.
+
 ## 2026-12-12 (G1.12k: what Opus found missing on 7 more heading rows, written)
 
 - **G1 201 to 207 of 301 (66.8 to 68.8 percent).** 88 claims state the gaps named in the saved reasons of 4 heading

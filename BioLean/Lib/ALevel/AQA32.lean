@@ -793,6 +793,198 @@ def aqa_3_2_4_3_e : Statement where
   text := "Phagocytes have lysozymes"
   claim := .rel Rel.hasPart e_CL_0000234 e_PR_000010013
   evidence := []
+/-- Helper T cells are T cells -/
+def aqa_3_2_4_4_a : Statement where
+  id := "aqa-3.2.4-4.a"
+  text := "Helper T cells are T cells"
+  claim := .rel Rel.isA e_CL_0000912 e_CL_0000084
+  evidence := []
+/-- Cytotoxic T cells are T cells -/
+def aqa_3_2_4_4_b : Statement where
+  id := "aqa-3.2.4-4.b"
+  text := "Cytotoxic T cells are T cells"
+  claim := .rel Rel.isA e_CL_0000910 e_CL_0000084
+  evidence := []
+/-- A T cell has T cell receptors on its surface -/
+def aqa_3_2_4_4_c : Statement where
+  id := "aqa-3.2.4-4.c"
+  text := "A T cell has T cell receptors on its surface"
+  claim := .rel Rel.hasPart e_CL_0000084 e_GO_0042101
+  evidence := []
+/-- Each T cell receptor fits one antigen -/
+def aqa_3_2_4_4_d : Statement where
+  id := "aqa-3.2.4-4.d"
+  text := "Each T cell receptor fits one antigen"
+  claim := .rel ⟨.ro, 53, false⟩ e_GO_0042101 e_BLN_antigen_specific
+  evidence := []
+/-- Some phagocytes are antigen-presenting cells -/
+def aqa_3_2_4_4_e : Statement where
+  id := "aqa-3.2.4-4.e"
+  text := "Some phagocytes are antigen-presenting cells"
+  claim := .quant .some (.rel Rel.isA e_CL_0000234 e_CL_0000145)
+  evidence := []
+/-- Antigen-presenting cells present antigens -/
+def aqa_3_2_4_4_f : Statement where
+  id := "aqa-3.2.4-4.f"
+  text := "Antigen-presenting cells present antigens"
+  claim := .rel Rel.capableOf e_CL_0000145 e_GO_0019882
+  evidence := []
+/-- A phagocyte presents a pathogen's antigens after engulfing it -/
+def aqa_3_2_4_4_g : Statement where
+  id := "aqa-3.2.4-4.g"
+  text := "A phagocyte presents a pathogen's antigens after engulfing it"
+  claim := .rel Rel.precedes (e_GO_0006909.inCtx { cellType := e_CL_0000234 }) (e_GO_0019882.inCtx { cellType := e_CL_0000234 })
+  evidence := []
+/-- The presented antigens sit on the surface of the presenting cell -/
+def aqa_3_2_4_4_h : Statement where
+  id := "aqa-3.2.4-4.h"
+  text := "The presented antigens sit on the surface of the presenting cell"
+  claim := .rel Rel.locatedIn (e_CHEBI_59132.refine Rel.partOf e_CL_0000145) e_GO_0009986
+  evidence := []
+/-- A T cell receptor binds an antigen on a presenting cell -/
+def aqa_3_2_4_4_i : Statement where
+  id := "aqa-3.2.4-4.i"
+  text := "A T cell receptor binds an antigen on a presenting cell"
+  claim := .rel ⟨.ro, 2436, false⟩ e_GO_0042101 (e_CHEBI_59132.refine Rel.partOf e_CL_0000145)
+  evidence := []
+/-- Antigen-presenting cells activate helper T cells -/
+def aqa_3_2_4_4_j : Statement where
+  id := "aqa-3.2.4-4.j"
+  text := "Antigen-presenting cells activate helper T cells"
+  claim := .effect e_CL_0000145 .pos (.process (e_GO_0042110.inCtx { cellType := e_CL_0000912 }))
+  evidence := []
+/-- An antigen sets off clonal selection -/
+def aqa_3_2_4_4_k : Statement where
+  id := "aqa-3.2.4-4.k"
+  text := "An antigen sets off clonal selection"
+  claim := .effect e_CHEBI_59132 .pos (.process e_BLN_clonal_selection)
+  evidence := []
+/-- T cells take part in clonal selection -/
+def aqa_3_2_4_4_l : Statement where
+  id := "aqa-3.2.4-4.l"
+  text := "T cells take part in clonal selection"
+  claim := .rel ⟨.ro, 57, false⟩ e_BLN_clonal_selection e_CL_0000084
+  evidence := []
+/-- Clonal selection comes before the selected T cells divide -/
+def aqa_3_2_4_4_m : Statement where
+  id := "aqa-3.2.4-4.m"
+  text := "Clonal selection comes before the selected T cells divide"
+  claim := .rel Rel.precedes e_BLN_clonal_selection e_GO_0042098
+  evidence := []
+/-- Activated T cells divide -/
+def aqa_3_2_4_4_n : Statement where
+  id := "aqa-3.2.4-4.n"
+  text := "Activated T cells divide"
+  claim := .effect e_GO_0042110 .pos (.process e_GO_0042098)
+  evidence := []
+/-- T cells divide by mitosis -/
+def aqa_3_2_4_4_o : Statement where
+  id := "aqa-3.2.4-4.o"
+  text := "T cells divide by mitosis"
+  claim := .rel Rel.hasPart e_GO_0042098 (e_GO_0140014.inCtx { cellType := e_CL_0000084 })
+  evidence := []
+/-- Their division gives a clone of T cells -/
+def aqa_3_2_4_4_p : Statement where
+  id := "aqa-3.2.4-4.p"
+  text := "Their division gives a clone of T cells"
+  claim := .rel Rel.hasOutput e_GO_0042098 e_BLN_t_cell_clone
+  evidence := []
+/-- The cells of a T cell clone are genetically identical -/
+def aqa_3_2_4_4_q : Statement where
+  id := "aqa-3.2.4-4.q"
+  text := "The cells of a T cell clone are genetically identical"
+  claim := .rel ⟨.ro, 53, false⟩ e_BLN_t_cell_clone e_BLN_genetically_identical
+  evidence := []
+/-- The cells of a T cell clone fit the same antigen -/
+def aqa_3_2_4_4_r : Statement where
+  id := "aqa-3.2.4-4.r"
+  text := "The cells of a T cell clone fit the same antigen"
+  claim := .rel ⟨.ro, 53, false⟩ e_BLN_t_cell_clone e_BLN_antigen_specific
+  evidence := []
+/-- Helper T cells release cytokines -/
+def aqa_3_2_4_4_s : Statement where
+  id := "aqa-3.2.4-4.s"
+  text := "Helper T cells release cytokines"
+  claim := .rel Rel.capableOf e_CL_0000912 e_GO_0001816
+  evidence := []
+/-- Cytokines stimulate B cells to divide -/
+def aqa_3_2_4_4_t : Statement where
+  id := "aqa-3.2.4-4.t"
+  text := "Cytokines stimulate B cells to divide"
+  claim := .effect e_BLN_cytokine .pos (.process e_GO_0042100)
+  evidence := []
+/-- Cytokines stimulate cytotoxic T cells to divide -/
+def aqa_3_2_4_4_u : Statement where
+  id := "aqa-3.2.4-4.u"
+  text := "Cytokines stimulate cytotoxic T cells to divide"
+  claim := .effect e_BLN_cytokine .pos (.process (e_GO_0042098.inCtx { cellType := e_CL_0000910 }))
+  evidence := []
+/-- Cytokines stimulate phagocytes to engulf pathogens -/
+def aqa_3_2_4_4_v : Statement where
+  id := "aqa-3.2.4-4.v"
+  text := "Cytokines stimulate phagocytes to engulf pathogens"
+  claim := .effect e_BLN_cytokine .pos (.process e_GO_0006909)
+  evidence := []
+/-- Cytotoxic T cells kill cells -/
+def aqa_3_2_4_4_w : Statement where
+  id := "aqa-3.2.4-4.w"
+  text := "Cytotoxic T cells kill cells"
+  claim := .rel Rel.capableOf e_CL_0000910 e_GO_0001913
+  evidence := []
+/-- A cytotoxic T cell binds an antigen on an infected body cell -/
+def aqa_3_2_4_4_x : Statement where
+  id := "aqa-3.2.4-4.x"
+  text := "A cytotoxic T cell binds an antigen on an infected body cell"
+  claim := .rel ⟨.ro, 2436, false⟩ (e_GO_0042101.refine Rel.partOf e_CL_0000910) (e_CHEBI_59132.refine Rel.partOf e_BLN_infected_cell)
+  evidence := []
+/-- Cytotoxic T cells hold perforin -/
+def aqa_3_2_4_4_y : Statement where
+  id := "aqa-3.2.4-4.y"
+  text := "Cytotoxic T cells hold perforin"
+  claim := .rel Rel.hasPart e_CL_0000910 e_PR_000003466
+  evidence := []
+/-- Perforin makes holes in the infected cell's surface membrane -/
+def aqa_3_2_4_4_z : Statement where
+  id := "aqa-3.2.4-4.z"
+  text := "Perforin makes holes in the infected cell's surface membrane"
+  claim := .effect e_PR_000003466 .pos (.process (e_BLN_pore_formation.inCtx { cellType := e_BLN_infected_cell }))
+  evidence := []
+/-- The holes kill the infected cell -/
+def aqa_3_2_4_4_za : Statement where
+  id := "aqa-3.2.4-4.za"
+  text := "The holes kill the infected cell"
+  claim := .effect (e_BLN_pore_formation.inCtx { cellType := e_BLN_infected_cell }) .pos (.process (e_GO_0008219.inCtx { cellType := e_BLN_infected_cell }))
+  evidence := []
+/-- Cytotoxic T cells destroy infected body cells -/
+def aqa_3_2_4_4_zb : Statement where
+  id := "aqa-3.2.4-4.zb"
+  text := "Cytotoxic T cells destroy infected body cells"
+  claim := .effect e_CL_0000910 .neg (.amount e_BLN_infected_cell)
+  evidence := []
+/-- The cell-mediated response is an adaptive immune response -/
+def aqa_3_2_4_4_zc : Statement where
+  id := "aqa-3.2.4-4.zc"
+  text := "The cell-mediated response is an adaptive immune response"
+  claim := .rel Rel.isA e_GO_0002456 e_GO_0002250
+  evidence := []
+/-- T cells carry out the cell-mediated response -/
+def aqa_3_2_4_4_zd : Statement where
+  id := "aqa-3.2.4-4.zd"
+  text := "T cells carry out the cell-mediated response"
+  claim := .rel ⟨.ro, 57, false⟩ e_GO_0002456 e_CL_0000084
+  evidence := []
+/-- The cell-mediated response includes T cell activation -/
+def aqa_3_2_4_4_ze : Statement where
+  id := "aqa-3.2.4-4.ze"
+  text := "The cell-mediated response includes T cell activation"
+  claim := .rel Rel.hasPart e_GO_0002456 e_GO_0042110
+  evidence := []
+/-- The cell-mediated response includes killing infected cells -/
+def aqa_3_2_4_4_zf : Statement where
+  id := "aqa-3.2.4-4.zf"
+  text := "The cell-mediated response includes killing infected cells"
+  claim := .rel Rel.hasPart e_GO_0002456 e_GO_0001913
+  evidence := []
 /-- Helper T cells activate cytotoxic T cells -/
 def aqa_3_2_4_6_a : Statement where
   id := "aqa-3.2.4-6.a"
@@ -810,6 +1002,126 @@ def aqa_3_2_4_6_c : Statement where
   id := "aqa-3.2.4-6.c"
   text := "Helper T cells activate phagocytes"
   claim := .effect e_CL_0000912 .pos (.process (e_GO_0001775.inCtx { cellType := e_CL_0000234 }))
+  evidence := []
+/-- The humoral response is an adaptive immune response -/
+def aqa_3_2_4_7_a : Statement where
+  id := "aqa-3.2.4-7.a"
+  text := "The humoral response is an adaptive immune response"
+  claim := .rel Rel.isA e_GO_0019724 e_GO_0002250
+  evidence := []
+/-- B cells carry out the humoral response -/
+def aqa_3_2_4_7_b : Statement where
+  id := "aqa-3.2.4-7.b"
+  text := "B cells carry out the humoral response"
+  claim := .rel ⟨.ro, 57, false⟩ e_GO_0019724 e_CL_0000236
+  evidence := []
+/-- The humoral response includes making antibodies -/
+def aqa_3_2_4_7_c : Statement where
+  id := "aqa-3.2.4-7.c"
+  text := "The humoral response includes making antibodies"
+  claim := .rel Rel.hasPart e_GO_0019724 e_GO_0002377
+  evidence := []
+/-- A B cell has receptors on its surface -/
+def aqa_3_2_4_7_d : Statement where
+  id := "aqa-3.2.4-7.d"
+  text := "A B cell has receptors on its surface"
+  claim := .rel Rel.hasPart e_CL_0000236 e_GO_0019815
+  evidence := []
+/-- Each B cell receptor fits one antigen -/
+def aqa_3_2_4_7_e : Statement where
+  id := "aqa-3.2.4-7.e"
+  text := "Each B cell receptor fits one antigen"
+  claim := .rel ⟨.ro, 53, false⟩ e_GO_0019815 e_BLN_antigen_specific
+  evidence := []
+/-- A B cell receptor binds its antigen -/
+def aqa_3_2_4_7_f : Statement where
+  id := "aqa-3.2.4-7.f"
+  text := "A B cell receptor binds its antigen"
+  claim := .rel ⟨.ro, 2436, false⟩ e_GO_0019815 e_CHEBI_59132
+  evidence := []
+/-- B cells present antigens -/
+def aqa_3_2_4_7_g : Statement where
+  id := "aqa-3.2.4-7.g"
+  text := "B cells present antigens"
+  claim := .rel Rel.capableOf e_CL_0000236 e_GO_0019882
+  evidence := []
+/-- B cells take part in clonal selection -/
+def aqa_3_2_4_7_h : Statement where
+  id := "aqa-3.2.4-7.h"
+  text := "B cells take part in clonal selection"
+  claim := .rel ⟨.ro, 57, false⟩ e_BLN_clonal_selection e_CL_0000236
+  evidence := []
+/-- Clonal selection comes before the selected B cells divide -/
+def aqa_3_2_4_7_i : Statement where
+  id := "aqa-3.2.4-7.i"
+  text := "Clonal selection comes before the selected B cells divide"
+  claim := .rel Rel.precedes e_BLN_clonal_selection e_GO_0042100
+  evidence := []
+/-- Activated B cells divide -/
+def aqa_3_2_4_7_j : Statement where
+  id := "aqa-3.2.4-7.j"
+  text := "Activated B cells divide"
+  claim := .effect e_GO_0042113 .pos (.process e_GO_0042100)
+  evidence := []
+/-- B cells divide by mitosis -/
+def aqa_3_2_4_7_k : Statement where
+  id := "aqa-3.2.4-7.k"
+  text := "B cells divide by mitosis"
+  claim := .rel Rel.hasPart e_GO_0042100 (e_GO_0140014.inCtx { cellType := e_CL_0000236 })
+  evidence := []
+/-- Their division gives a clone of B cells -/
+def aqa_3_2_4_7_l : Statement where
+  id := "aqa-3.2.4-7.l"
+  text := "Their division gives a clone of B cells"
+  claim := .rel Rel.hasOutput e_GO_0042100 e_BLN_b_cell_clone
+  evidence := []
+/-- The cells of a B cell clone are genetically identical -/
+def aqa_3_2_4_7_m : Statement where
+  id := "aqa-3.2.4-7.m"
+  text := "The cells of a B cell clone are genetically identical"
+  claim := .rel ⟨.ro, 53, false⟩ e_BLN_b_cell_clone e_BLN_genetically_identical
+  evidence := []
+/-- Cells of the clone become plasma cells -/
+def aqa_3_2_4_7_n : Statement where
+  id := "aqa-3.2.4-7.n"
+  text := "Cells of the clone become plasma cells"
+  claim := .rel ⟨.ro, 2387, false⟩ e_BLN_b_cell_clone e_CL_0000786
+  evidence := []
+/-- Cells of the clone become memory B cells -/
+def aqa_3_2_4_7_o : Statement where
+  id := "aqa-3.2.4-7.o"
+  text := "Cells of the clone become memory B cells"
+  claim := .rel ⟨.ro, 2387, false⟩ e_BLN_b_cell_clone e_CL_0000787
+  evidence := []
+/-- A plasma cell clone comes from a B cell clone -/
+def aqa_3_2_4_7_p : Statement where
+  id := "aqa-3.2.4-7.p"
+  text := "A plasma cell clone comes from a B cell clone"
+  claim := .rel ⟨.ro, 1000, false⟩ e_BLN_plasma_cell_clone e_BLN_b_cell_clone
+  evidence := []
+/-- A plasma cell clone releases monoclonal antibodies -/
+def aqa_3_2_4_7_q : Statement where
+  id := "aqa-3.2.4-7.q"
+  text := "A plasma cell clone releases monoclonal antibodies"
+  claim := .rel Rel.hasOutput (e_GO_0002377.inCtx { cellType := e_BLN_plasma_cell_clone }) e_BLN_monoclonal_antibody
+  evidence := []
+/-- Monoclonal antibodies are identical -/
+def aqa_3_2_4_7_r : Statement where
+  id := "aqa-3.2.4-7.r"
+  text := "Monoclonal antibodies are identical"
+  claim := .rel ⟨.ro, 53, false⟩ e_BLN_monoclonal_antibody e_BLN_identical_structure
+  evidence := []
+/-- Monoclonal antibodies fit one antigen -/
+def aqa_3_2_4_7_s : Statement where
+  id := "aqa-3.2.4-7.s"
+  text := "Monoclonal antibodies fit one antigen"
+  claim := .rel ⟨.ro, 53, false⟩ e_BLN_monoclonal_antibody e_BLN_antigen_specific
+  evidence := []
+/-- Antibodies are carried in the blood -/
+def aqa_3_2_4_7_t : Statement where
+  id := "aqa-3.2.4-7.t"
+  text := "Antibodies are carried in the blood"
+  claim := .rel Rel.locatedIn e_BLN_antibody e_UBERON_0000178
   evidence := []
 /-- Plasma cells come from B cells -/
 def aqa_3_2_4_8_a : Statement where
