@@ -46,7 +46,10 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
-(none)
+- G1.9f AQA 3.7 plain rows: Opus, delegated thread from the coordinator, 2026-12-12 14:39 UTC.
+- G3.13b Parkinson's next symptoms (16 short links): Opus, delegated thread, 2026-12-12 14:39 UTC.
+- G2.9f papers for the 46 OMIM-disease inborn-error rows: Opus, delegated thread, 2026-12-12 14:40 UTC.
+- G2.13d steps for the 9 step-less inborn errors: Opus, delegated thread, 2026-12-12 14:40 UTC.
 
 ## Ready
 
