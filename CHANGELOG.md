@@ -2,6 +2,18 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-12 (G2.17c: human functions through GO's logical definitions)
+
+- **Cells share unchanged at 83 of 576 (14.4 percent); without mouse evidence 72 to 73.** Basophil gains its first human
+  function (basophil chemotaxis, PMID 17082651; basophil activation). No cell of the share gains its first function.
+- **Imported anyway, as it is clean:** 90 statements on 28 cells with 422 papers, from human GAF lines to the 273 GO
+  processes go-plus defines on a G2 cell. Cells that do the process (occurs in, results in movement of, causal agent,
+  participant) get `capable_of`; cells the process acts on (activation, costimulation, proliferation, homeostasis) get
+  `participates_in`. 3 cells outside the share get their first function (follicular dendritic cell, myeloid leukocyte,
+  gamma-delta T cell), and 2 more their first human one (CD8-positive alpha-beta T cell, immature T cell).
+- **Differentiation terms are left out (243 GAF lines):** "X cell differentiation" results in the features of X, so X
+  is its product, not its agent. They are the only route for immature B cell and mature conventional dendritic cell.
+
 ## 2026-12-12 (G2.13b: the last 25 step-less inborn errors)
 
 - **Inborn-errors share: 409 to 419 of 559 (75.0 percent).** Rows with a step: 517 to 531. Rule 4 paid off again,
