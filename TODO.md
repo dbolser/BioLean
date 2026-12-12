@@ -41,13 +41,12 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | id | goal | measure | now |
 |---|---|---|---|
 | G1 | Formalise 90 percent of A-level biology in Lean | share of AQA 7402 knowledge rows (`data/alevel/spec.tsv`) whose claims all compile and, read back in English, say the whole row. OCR A and 200 mark-scheme points are checks we do not tune to | 20.3 percent: 61 of 301 AQA knowledge rows said whole by their compiled claims read back in English; 90 in part, 28 not at all, 122 with no claim (`scripts/coverage/g1.py`, Haiku judge, `docs/g1-judge.md`; a selector rerun moves it by 2 or 3 rows). 59 of the 61 were written row by row: 38 of 53 rows of section 3.1 (G1.4) and all 21 plain rows of 3.2 (G1.9a); 205 of the 357 terms are local and no claim has evidence yet. 121 rows are topic headings; 12 (section 3.1) are judged against 73 pinned required facts, 57 stated. Before G1.4: 0.3 percent |
-| G2 | Capture 90 percent of human immunology, with evidence, in a formal model | the lowest of five shares, each stated in Lean with a paper: immune cells (CL, 576), processes (GO, 662), genes (GO annotation, 1,364), reactions (Reactome, 1,917), inborn errors (IUIS, 559); lists in `data/immunology/` | 13.4 percent, set by cells: cells 77 of 576 (13.4; 69 without mouse evidence), processes 258 of 662 (39.0), genes 1,364 of 1,364 (by construction), reactions 1,894 of 1,917 (98.8; 505 in full), inborn errors 409 of 559 (73.2). PRs 29 to 35, 39, 43, 48, 49 and 51 |
+| G2 | Capture 90 percent of human immunology, with evidence, in a formal model | the lowest of five shares, each stated in Lean with a paper: immune cells (CL, 576), processes (GO, 662), genes (GO annotation, 1,364), reactions (Reactome, 1,917), inborn errors (IUIS, 559); lists in `data/immunology/` | 14.4 percent, set by cells: cells 83 of 576 (14.4; 72 without mouse evidence), processes 258 of 662 (39.0), genes 1,364 of 1,364 (by construction), reactions 1,894 of 1,917 (98.8; 505 in full), inborn errors 409 of 559 (73.2). PRs 29 to 35, 39, 43, 48, 49, 51 and 52 |
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 0 of 100 small. Parkinson's lowest share 9.7 percent (symptoms, 12 of 124); steps 15.8, treatments 62.1, genes 73.3 percent |
 
 ## In progress
 
 - **G1.11b Compile the Kimball claims** (PR 41; Opus review-fix agent for its 13 CodeRabbit threads, 2026-12-12 09:5x UTC).
-- **G2.17b Functions from the CL definitions' own text** (Opus, delegated, 2026-12-12 09:0x UTC).
 
 ## Ready
 
@@ -97,10 +96,17 @@ Days 1 to 3:
   dendritic cell, alpha-beta T cell and 14 others have all three but no paper (`import_cl.py` prints them). Adapt the
   G3.5 search and checker (`scripts/evidence/link_evidence.py`, built for causal links) to one is_a and one marker statement per cell; a
   sound quote is a paper for that statement. Up to 18 cells. Skip if Dan allows the parent or child stand-in below.
-- **G2.17b Functions from the CL definitions' own text** (bulk, small; from G2.17). 177 cells with a paper and a marker
-  still have no function; no database states one. Their CL definitions often say what the cell does ("secretes
-  antibody", "presents antigen") and cite the paper. Sample 20 with a cheap model: extract one GO process per
-  definition, check it against the cited abstract, report agreement and how many cells it would add.
+- **G2.17d Papers for the 11 functions the definitions state but their cited abstracts do not show** (bulk, small;
+  from G2.17b, PR 52). Plasmablast and splenic marginal zone macrophage (no cited abstract says it), mature
+  conventional dendritic cell, natural and CD8 CD25 regulatory T cells, tonsil centroblast, transitional and T1 B cells,
+  MAIT cell, uterine NK 1 and 2: phrase and GO term are pinned in `data/immunology/cell_def_functions.tsv`. Search
+  Europe PMC beyond the cited papers with the G3.5 searcher (`scripts/evidence/link_evidence.py`), one link per cell
+  (`cell capable_of process`); Haiku checks, Opus rechecks, species recorded. Up to 11 cells. Needs the `claude` CLI
+  login, or the subagent route of `def_functions.py` (`run --pending`, `fill`).
+- **G2.17e The other 160 cells have no function in their definition** (step out first; from G2.17b). Rule 4 is spent
+  for them (G2.17, G2.17b). Most are marker-defined subsets (CD38-positive naive B cell, DN2b thymocyte). Before any
+  search, ask Dan whether a marker-defined subset may take its parent's function (the is_a question under Blocked): it
+  would cover most of the 160 at once.
 - **G2.17c Human functions through GO's logical definitions** (code, small; from G2.17). Annotations to a GO term
   defined on a cell (occurs_in, process has causal agent, results in movement of; go-plus) give `cell capable_of term`
   with human papers. For the 185 it adds only basophil (chemotaxis, PMID 17082651), but it adds human evidence to cells
@@ -254,8 +260,11 @@ Any time:
 - **The `claude` CLI login has expired (from G3.13, 2026-12-12).** Every evidence search and judge script calls
   `claude -p`; it now answers "this login reached its time limit and cannot be renewed". Run `claude auth login`, or
   `claude setup-token` and set `CLAUDE_CODE_OAUTH_TOKEN` for unattended jobs. G3.13b, G3.8b, G3.7 and every G1 judge rerun (G1.9b) wait on it.
+  Workaround used by G2.17b (PR 52): the script writes its uncached calls to a file, Haiku and Opus workflow subagents
+  answer them, and `fill` caches the answers (`scripts/immunology/def_functions.py run --pending`, `fill --model`).
 - **Do mouse papers count for the cells share (from G2.17)?** MGI's GO annotations give 8 more cells a function, each
-  stated for the cell in mouse with mouse evidence (share 69 to 77). The plan (2.3) proposed counting a human statement
+  stated for the cell in mouse with mouse evidence (share 69 to 77); G2.17b adds 3 more on mouse evidence (83 with
+  mouse, 72 without). The plan (2.3) proposed counting a human statement
   only with a human paper or a mouse paper plus a transfer step, pending G2.4; many CL definition papers already
   counted are mouse papers. Recommendation: yes for the cells layer, which is CL's species-neutral cell types, and print
   the no-mouse number beside (pinned: `with_all_paper_no_mouse`).
@@ -348,6 +357,14 @@ Any time:
 
 ## Done (last 7 days)
 
+- 2026-12-12 pull request 52 (G2.17b, Opus 5.5): functions from the CL definitions' own text. **Cells share 77 to 83
+  of 576 (14.4 percent); 72 without mouse evidence.** Only 17 of the 177 definitions state a function at all (160 give
+  markers, stage or place). For 6 of the 17, a cited abstract shows it of that very cell (3 human, 3 mouse, the mouse
+  ones in a mouse context). **Rule 5 sample (40 cells, Opus 5.5 reading):** Haiku agreed on whether a function is
+  stated 40 of 40 and on 18 of 19 abstract checks. But in the full run Haiku passed 3 of 7 new quotes about a broader
+  population or a nearby process, so Opus rechecks every quote Haiku passes (G3.6's design). The pipeline agrees
+  with the reading on 38 of 40; the 2 differences were the reader's misses. Ran through subagents (`claude -p` login
+  expired): about 1.1 M Haiku and 0.3 M Opus subagent tokens; no dollar figure.
 - 2026-12-12 pull request 51 (G2.13, Opus 5.5): UniProt Function notes as cited steps. **Share 381 to 409 of 559
   (73.2 percent)**; rows with a step 483 to 517. 34 of the 59 step-less rows have a Function note citing a paper with
   ECO:0000269 (33 proteins, 35 text blocks, 73 papers), stated as `protein enables function` (`IEIUniProt.lean`).
