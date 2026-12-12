@@ -4,8 +4,7 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
 
 ## 2026-12-12 (G2.16b: checked quotes for the cells whose definition cites no paper)
 
-- **Cells share: 99 to 105 of 576 (18.2 percent); without mouse evidence 86 to 88** (on top of G2.17d; 92 to 98 and 81
-  to 83 before it). G2's headline moves with it. The 6 cells: dendritic cell, gamma-delta T cell (both on quotes about
+- **Cells share: 100 to 106 of 576 (18.4 percent); without mouse evidence 87 to 89** (on top of G2.17d and G2.17i). G2's headline moves with it. The 6 cells: dendritic cell, gamma-delta T cell (both on quotes about
   no species or human cells), alveolar macrophage, DN3 thymocyte, double-positive alpha-beta thymocyte and
   CD11b-positive dendritic cell (each with at least one piece only in mouse cells). Of the 33 cells with lineage, a
   marker and a function in CL but no definition paper, 27 stay out: 14 lack only a lineage quote, 3 only a marker
