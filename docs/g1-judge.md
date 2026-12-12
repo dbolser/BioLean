@@ -865,3 +865,75 @@ How the rows were written, for the next sections:
   off the feedback; the feedback lowers the departure).
 - The all-or-nothing rule is two null claims (`noEffect`): a subthreshold depolarisation gives no action potential, and
   stimulus strength above the threshold does not change its size.
+
+## Section 3.7, plain rows (task G1.9f; Opus as writer)
+
+**Answer: all 19 plain rows of section 3.7 (genetics, populations, evolution and ecosystems) are said whole, by Haiku
+and by Opus, and G1 goes from 48.5 to 54.8 percent (146 to 165 of 301).** 116 claims in
+`data/alevel/written/aqa-3.7.tsv`, all compiled at the first build. The other 12 of 3.7's 31 knowledge rows are
+headings and wait for their required facts (G1.13g). Hardy-Weinberg (3.7.2-4, -5) and the mark-release-recapture
+estimate (3.7.4-12) are maths rows and the sampling methods (3.7.4-4) a practical skill: none is a G1 row, so no row
+needed a formula the core cannot state (G1.9i).
+
+| section 3.7 | rows | whole (Haiku) | whole (Opus) |
+|---|---:|---:|---:|
+| plain rows | 19 | 19 | 19 |
+| heading rows judged as plain | 7 | 2 | 2 |
+
+The judges give the same verdict on 25 of 26 judgeable rows. The two heading rows both call whole are 3.7.2-3 (gene
+pool and allele frequency) and 3.7.3-9 (why phenotypes vary), stated by the claims of 3.7.3-3 and 3.7.3-1.
+
+**The gain of 19 rows:** 17 plain rows (3.7.1-3 and 3.7.3-3 were already whole from 3.4's claims), the two heading rows
+above, and 3.1.4.2-2, 3.4.4-3 and 3.5.3-5 (NPP = GPP - R, back to whole), which the selector rerun moved; less
+3.1.4.2-5, 3.4.2-7 and 3.4.3-5. The heading row 3.5.4-7 lost its claims; its Opus verdict was dropped by hand.
+Required facts stated in 3.1: 63 to 65 of 73.
+
+**First reading and one fix.** Both judges said 18 of 19 plain rows whole at once. 3.7.4-3 (carrying capacity) was in
+part for both: competition and predation lowered population size, but nothing said they change the carrying capacity
+itself. Three effects on carrying capacity closed it.
+
+**Review of the claims (bare claims are universal).** Two Opus reviewers, one reading the claims as universals and
+one reading each row whole, found 11 and 6 points; 17 were fixed and 1 declined.
+
+- TAXRANK:0000006 is the taxonomic rank "species", not a species: "every species rank has a population" is a category
+  error the read-back hides (it says only "species"). 3.7 now uses a local species taxon (`BLN:species`); 3.4's claims
+  (3.4.5-1 to -4) still use the rank.
+- "Adaptation is determined by abiotic conditions" and "... by biotic conditions" are each false as universals
+  (warning colouration is to predators; antifreeze proteins to cold); now the niche depends on both, every species has
+  adaptations, and some adaptations are to each.
+- "Most loci in a diploid cell have exactly 2 alleles" reads as two kinds of allele and contradicts "a homozygous locus
+  has two identical alleles": now two allele copies.
+- Intraspecific competition for mates is not competition for the means of survival: a general `competition` parent.
+- Gaps closed: favourable alleles are what is passed on (the mediated claim now names an advantageous allele), a wide
+  range of variation, one species per population, interactions between organisms, the species that arrive later make
+  the environment worse for the earlier ones, and a recessive allele is masked in a heterozygote (the negated claim
+  alone reads weakly).
+- Declined: "the phenotype depends on the environment" for every phenotype (ABO blood group): AQA defines phenotype
+  that way, for the organism as a whole.
+
+**Route.** C13's subagent route only: 8 Haiku batches for the selector (193 rows), then 2 small reruns; 5 Haiku
+batches for the judge (72 rows) and 1 after; Opus on 3.7 (26 rows) and the changed rows of 3.1 to 3.6 (45 calls).
+One Haiku judge call and one selector call came back missing and were rerun. Opus again answered the 3.1 fact-listing
+calls with verdicts (`fill` refused 7); a brief that says the schemas differ between calls fixed it.
+
+### Rule 5: Opus as writer, again
+
+| | G1.9c, 3.4 | G1.9d, 3.5 | G1.9e, 3.6 | G1.9f, 3.7 |
+|---|---|---|---|---|
+| plain rows whole (Haiku / Opus), first reading | 30 / 30 of 34 | 21 / 19 of 21 | 14 / 14 of 14 | 18 / 18 of 19 |
+| claims per row | 6.1 | 12.0 | 8.6 | 6.1 |
+| new local terms per row | 2.3 (79) | 2.1 (45) | 4.2 (59) | 2.9 (55) |
+
+Population genetics and ecology have few ontology terms: genotype and zygosity (GENO), phenotype (UPHENO), allele
+frequency (STATO), predation (ECOCORE), ecological succession (ENVO), gene expression, fertilization and sexual
+reproduction (GO). Local: gene pool, niche, carrying capacity, speciation, the kinds of selection pressure and
+competition, the dominance qualities and the succession steps.
+
+How the rows were written, for the next sections:
+
+- A definition is two claims: `isa` one way (evolution is a change in allele frequencies) and the other.
+- Dominance is a quality on a refined allele: `(@allele.refine #char @dominant)` has characteristic "expressed in the
+  phenotype of a heterozygote"; state a recessive allele's masking positively as well as by `notRel`.
+- Succession steps carry their stage: `(@habitat_modification.inCtx { stage := @succession })`.
+- Check whether a term is a rank or a class before counting it (TAXRANK).
+
