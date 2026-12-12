@@ -4,11 +4,12 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
 
 ## 2026-12-12 (G1.9e, AQA section 3.6 plain rows)
 
-- **G1 37.2 to 41.5 percent (112 to 125 of 301 AQA knowledge rows).** All 14 plain rows of section 3.6 (organisms
+- **G1 44.2 to 48.5 percent (133 to 146 of 301 AQA knowledge rows).** All 14 plain rows of section 3.6 (organisms
   respond to changes) are said whole by Haiku and by Opus; 120 claims, all compiled at the first build. The other 28
   of 3.6's 42 knowledge rows are headings (G1.13f).
-- **The gain of 13:** 14 plain rows and 3.5.3-1 (moved by the selector rerun), less 3.2.3-6 (a heading row) and
-  3.7.3-3, which the rerun fed different claims. Facts stated in 3.1: 62 of 73, unchanged.
+- **The gain of 13:** 14 plain rows, and 3.1.2-1 and 3.1.4.2-5 moved by the selector rerun; less 3.1.6-5, 3.2.3-6 and
+  3.5.3-5 (NPP = GPP - R, which gained a claim and is now in part for both judges: the core cannot state a
+  subtraction). Facts stated in 3.1: 63 of 73, unchanged.
 - **Bare claims are universal, a fourth time.** One Opus reviewer found 23 points: 5 false ("a generator potential is
   a depolarisation", false for rods and cones; "every target cell of insulin gains glucose channels", false for liver
   cells; "every skeletal muscle pulls on the skeleton", false for facial muscles; osmoregulation stated for organisms

@@ -806,10 +806,11 @@ How the rows were written, for the next sections:
 
 - Model calls: none paid. About 380 selector calls, 130 Haiku and 120 Opus judge calls, and 1 Opus reviewer, all
   answered by subagents.
+
 ## Section 3.6, plain rows (task G1.9e; Opus as writer)
 
 **Answer: all 14 plain rows of section 3.6 (organisms respond to changes in their internal and external environments)
-are said whole, by Haiku and by Opus, and G1 goes from 37.2 to 41.5 percent (125 of 301).** 120 claims in
+are said whole, by Haiku and by Opus, and G1 goes from 44.2 to 48.5 percent (133 to 146 of 301), after G1.9d's 3.5.** 120 claims in
 `data/alevel/written/aqa-3.6.tsv`, all compiled at the first build. The other 28 of 3.6's 42 knowledge rows are
 headings and wait for their required facts (G1.13f).
 
@@ -822,9 +823,15 @@ The two heading rows Haiku calls whole (3.6.4.1-2, why core temperature and pH m
 blood glucose) were whole before G1.9e. The judges give the same verdict on 30 of 33 judgeable rows.
 
 **The gain of 13 rows:** the 14 plain rows (none was whole before; five had been "no" or "in part" from textbook
-claims), and 3.5.3-1, which the selector rerun moved to whole; less 3.2.3-6 (a heading row) and 3.7.3-3, which the
-rerun fed different claims. 3.4.5-5, 3.5.4-4 and the heading row 3.6.3-6 lost their claims and so their verdicts (3.4.5-5 dropped from `written-3.4-opus.tsv` by hand).
-Required facts stated in 3.1 stay at 62 of 73.
+claims), and 3.1.2-1 and the heading row 3.1.4.2-5, which the selector rerun moved to whole; less 3.1.6-5 (Haiku only),
+the heading row 3.2.3-6, and 3.5.3-5. That last is a plain row of 3.5 (NPP = GPP - R): the rerun gave it one more claim
+and both judges now say the subtraction is never stated, which the core cannot say (G1.9d, "equations are stated as
+signs only"); it is noise on a borderline row, not a fault in the claims. The heading row 3.6.3-6 and 3.8.4.1-6 lost
+their claims and so their verdicts. Required facts stated in 3.1: 63 of 73, unchanged.
+
+**Merged second.** G1.9d (3.5, PR 65) merged while this ran. The rebase took main's judge files, and the selector
+(162 rows), the Haiku judge (41 stale rows) and Opus (on 3.6 and the changed rows of 3.1 to 3.5: 42 calls) were rerun
+on top. Before the rebase, on G1.9b's main, the same claims gave 112 to 125.
 
 **Review of the claims (bare claims are universal).** One Opus reviewer read the claims as universals and found 23
 points; 20 were fixed and 3 declined. The false ones: "a generator potential is a depolarisation" (rods and cones
