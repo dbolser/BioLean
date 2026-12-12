@@ -159,6 +159,19 @@ regenerates offline. Sources, all pinned by sha256 in the script:
   (`genes_to_disease.txt` POLYGENIC, mim2gene_medgen's tag for an OMIM phenotype in braces), by the same rules:
   herpes simplex encephalitis for TLR3, TICAM1, UNC93B1, TBK1 and SNORA31; atypical haemolytic uraemic syndrome for
   C3 GOF and CD46; fulminant viral hepatitis for IL18BP; COPA syndrome. Left: `ambiguous` 5, `conflict` 8, `none` 53.
+- **Disease, fourth pass (task G2.9g, by rule):** `subtable` 13: of several candidates, the one HPO gives the IUIS
+  subtable's own HPO term (or a term under it). It runs before the Orphanet and model fallbacks and agrees with 12 of
+  the 14 picks it replaces; RAC2's activated row gets Immunodeficiency 73B (was an Orphanet disorder with no
+  symptom) and RFX5 gets MHC class II deficiency 3 (was Orphanet's MHC class II deficiency). A pick another row of the
+  gene shares is dropped: both IKZF2 rows (the model's picks stand) and TRAF3's herpes simplex encephalitis row,
+  whose disease (OMIM 614849, herpes simplex encephalitis in HPO) IUIS's own OMIM column gives its
+  haploinsufficiency row (HPO puts autoimmunity on OMIM 621096). `modes` among the best name matches: CLCN7's AD|AR
+  osteopetrosis. Last, `mondo` 2: MONDO v2026-12-01's gene links (`has material basis in germline mutation in`),
+  through OMIM equivalents with an immune phenotype, for genes HPO's `genes_to_disease.txt` links to nothing: PSMB10's
+  two rows. Rule 4, not useful: most new IUIS genes (ATG4A, CRACR2A, ERN1, GINS4, IRAK1) have no MONDO disease
+  either; MONDO diseases with no OMIM equivalent (TNFSF13, SH2B3, POLR3A) have no HPO annotations; Orphadata had no
+  release after 2026-06-23 on 2026-12-12. The 11 rows with no gene can match no step whatever their disease.
+  Left: `ambiguous` 4, `conflict` 8, `none` 51.
 - **Symptom:** HPO `phenotype.hpoa` annotations of the disease under Abnormality of the immune system (HP:0002715) or,
   since G2.9d, Abnormality of multiple cell lineages in the bone marrow (HP:0012145: pancytopenia, aplastic anaemia,
   bone marrow hypocellularity; IUIS's Table 9, bone marrow failure, which takes the white cell lineages with it; HPO
@@ -180,12 +193,12 @@ regenerates offline. Sources, all pinned by sha256 in the script:
   gene acts in", not the one step the disease breaks; for the 221 it is not an immune process (ACTB: actin
   filament organisation).
 
-**Inborn-errors share: 379 of 559 (67.8 percent)** have a step and an immune symptom, each with a paper (checked by
+**Inborn-errors share: 381 of 559 (68.2 percent)** have a step and an immune symptom, each with a paper (checked by
 the kernel, `IEI.with_paper`). Beside it: 483 rows with a step (76 without: 59 whose gene has no experimental GO
-process annotation at all, 2 unresolved symbols, 15 with no single gene); 424 with a symptom (405 from HPO, 19 from
-Orphanet; 135 without: 66 with no disease, 16 with only an Orphanet disorder that has no immune annotation with a
+process annotation at all, 2 unresolved symbols, 15 with no single gene); 428 with a symptom (410 from HPO, 18 from
+Orphanet; 131 without: 63 with no disease, 15 with only an Orphanet disorder that has no immune annotation with a
 paper, 53 whose OMIM disease has no immune HPO annotation citing a paper). The symptom layer still caps the share.
-Before G2.9d: 344 (G2.9c), 314 (G2.9b), 176 (G2.9).
+Before G2.9g: 379 (G2.9d), 344 (G2.9c), 314 (G2.9b), 176 (G2.9).
 
 ## A sixth list: signals between cells
 

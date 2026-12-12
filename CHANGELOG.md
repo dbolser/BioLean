@@ -2,6 +2,19 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-12 (G2.9g: the inborn errors with no disease)
+
+- **Inborn-errors share: 381 of 559 (68.2 percent)**, up from 379, by rule only. Of the 66 rows with no disease, 3
+  gain one (CLCN7, PSMB10 twice), all with an immune symptom; 1 (CLCN7) has a step and joins the share. The other
+  gain is RAC2's activated row, moved from an Orphanet disorder with no symptom to OMIM's Immunodeficiency 73B.
+- New rule: the IUIS subtable's own HPO term picks among a gene's diseases (HPO annotations, any evidence). It agrees
+  with 12 of the 14 Orphanet and model picks it replaces, so it now runs first. It also shows an IUIS slip: the
+  table's OMIM id for TRAF3 haploinsufficiency (614849) is the herpes simplex encephalitis disease in HPO; 621096 has
+  the autoimmunity. Not overridden: the IUIS id stands and the encephalitis row stays unmatched.
+- Rule 4: MONDO's gene links add a disease only where HPO's gene file has none (PSMB10). Most new IUIS genes (ATG4A,
+  CRACR2A, ERN1, GINS4, IRAK1) have no disease in MONDO or OMIM, and Orphanet has no release after June 2026. These
+  rows need papers read (a model or a person), not another database. 63 rows still have no disease; 37 have a step.
+
 ## 2026-12-12 (G2.9d: symptoms for the inborn errors without one)
 
 - **Inborn-errors share: 379 of 559 (67.8 percent)**, up from 344. Rows with a symptom backed by a paper: 384 to 424.
