@@ -13,6 +13,15 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
 - 73 percent of annotation lines are IDA, which the C4 table weighs as in vitro (1/2): ECO cannot tell an in vivo
   direct assay from an in vitro one.
 
+## 2026-12-12 (G3.5: the evidence search as one script)
+- `scripts/evidence/link_evidence.py`: one link in; Europe PMC search, quotes checked word for word,
+  a checker model's marks, Lean statements out. Models pluggable, replies cached.
+- Checker alone on program 12's 32 quotes for three Parkinson's links: Haiku agrees on sound for
+  26 (kappa 0.59), Sonnet for 24, at $0.004 and $0.020 per sound quote.
+- Whole search on the same three links: 3 sound quotes, $0.22 each; meets G3's bar of 2 papers on 1
+  link where program 12 met it on 3; no paper in common with program 12's agent searchers. The
+  search, not the checker, is the weak step (`docs/programs/12-disease-pathophysiology.md`, section 16).
+
 ## 2026-12-12 (G1.13a2: atomic facts, run twice)
 - **No-go, and worse.** Asking for atomic facts (one statement, about 20 words) made the merge route
   state fewer of the 73 hand-written facts on section 3.1: 58 and 60 in two runs (79.5 and 82.2

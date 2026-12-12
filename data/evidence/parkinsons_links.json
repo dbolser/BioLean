@@ -1,0 +1,157 @@
+{
+ "_about": "The 12 Parkinson's links of program 12 with known marks (data/stress/12/chain/marks.tsv). Agent and target are DisMech's step names; every link is stated as the agent raising the target. 'lean' is the statement the sound quotes go into, as in scripts/stress/parkinsons_render.py (some are stated the other way round: 'autophagy lowers aggregation' for 'autophagy dysfunction raises aggregation').",
+ "context": "Parkinson's disease",
+ "lean": {
+  "imports": [
+   "BioLean",
+   "BioLean.Stress.Parkinsons.Entities"
+  ],
+  "namespace": "BioLean.Stress.Parkinsons.Searched"
+ },
+ "links": [
+  {
+   "id": "L1",
+   "agent": "Oxidative Stress",
+   "effect": "raises",
+   "target": "Mitochondrial Dysfunction",
+   "meaning": "In dopaminergic neurons of the substantia nigra, oxidative or metabolic stress (reactive oxygen species, dopamine oxidation, calcium load from pacemaking) damages mitochondria and impairs their function or quality control. The direction matters: stress causing mitochondrial damage, not mitochondrial failure producing reactive oxygen species.",
+   "lean": {
+    "name": "stress_mitochondria",
+    "text": "oxidative stress lowers mitochondrial respiration",
+    "claim": ".effect oxidativeStress .neg (.process oxPhos)"
+   }
+  },
+  {
+   "id": "L2",
+   "agent": "Mitochondrial Dysfunction",
+   "effect": "raises",
+   "target": "Synaptic Vesicle Trafficking Dysfunction",
+   "meaning": "Failing mitochondria (energy shortage, calcium mishandling, oxidized dopamine) impair synaptic vesicle trafficking, recycling or endocytosis in dopaminergic neurons or their terminals.",
+   "lean": {
+    "name": "mitochondria_vesicles",
+    "text": "mitochondrial respiration supports the synaptic vesicle cycle",
+    "claim": ".effect oxPhos .pos (.process synapticVesicleCycle)"
+   }
+  },
+  {
+   "id": "L3",
+   "agent": "Vesicle and Endosomal Trafficking Dysfunction (including LRRK2 hyperactivity)",
+   "effect": "raises",
+   "target": "Autophagy-Lysosome Pathway Dysfunction",
+   "meaning": "Defective vesicle or endolysosomal trafficking, for example from LRRK2 kinase hyperactivity acting on Rab GTPases, VPS35 or synaptojanin defects, impairs autophagy or lysosomal function in neurons.",
+   "lean": {
+    "name": "trafficking_autophagy",
+    "text": "vesicle trafficking supports autophagy",
+    "claim": ".effect vesicleTransport .pos (.process autophagy)"
+   }
+  },
+  {
+   "id": "L4",
+   "agent": "Autophagy-Lysosome Pathway Dysfunction",
+   "effect": "raises",
+   "target": "Alpha-Synuclein Aggregation",
+   "meaning": "Impaired autophagy or lysosomal degradation (for example GBA1 or glucocerebrosidase deficiency, chaperone-mediated autophagy failure) causes alpha-synuclein to accumulate and aggregate. The direction matters: degradation failure causing aggregation, not alpha-synuclein impairing the pathway.",
+   "lean": {
+    "name": "autophagy_aggregation",
+    "text": "autophagy lowers alpha-synuclein aggregation",
+    "claim": ".effect autophagy .neg (.process inclusionAssembly)"
+   }
+  },
+  {
+   "id": "L8a",
+   "agent": "Basal Ganglia Circuit Dysfunction",
+   "effect": "raises",
+   "target": "Bradykinesia",
+   "meaning": "After striatal dopamine loss, abnormal basal ganglia output (overactive indirect pathway and subthalamic nucleus, excess inhibition of thalamus and cortex, exaggerated beta oscillations) causes slowness and poverty of movement in Parkinson's disease.",
+   "lean": {
+    "name": "circuit_bradykinesia",
+    "text": "basal ganglia circuit dysfunction raises bradykinesia",
+    "claim": ".effect circuitDysfunction .pos (.phenotype bradykinesia)"
+   }
+  },
+  {
+   "id": "L8b",
+   "agent": "Basal Ganglia Circuit Dysfunction",
+   "effect": "raises",
+   "target": "Rigidity",
+   "meaning": "After striatal dopamine loss, abnormal basal ganglia output causes rigidity (raised muscle tone, enhanced long-latency stretch reflexes) in Parkinson's disease.",
+   "lean": {
+    "name": "circuit_rigidity",
+    "text": "basal ganglia circuit dysfunction raises rigidity",
+    "claim": ".effect circuitDysfunction .pos (.phenotype rigidity)"
+   }
+  },
+  {
+   "id": "L8c",
+   "agent": "Basal Ganglia Circuit Dysfunction",
+   "effect": "raises",
+   "target": "Resting Tremor",
+   "meaning": "Abnormal basal ganglia activity causes the resting tremor of Parkinson's disease. Note the known rival account: tremor is generated or maintained by the cerebello-thalamo-cortical circuit, with the basal ganglia only triggering it, and tremor tracks dopamine loss poorly.",
+   "lean": {
+    "name": "circuit_tremor",
+    "text": "basal ganglia circuit dysfunction raises resting tremor",
+    "claim": ".effect circuitDysfunction .pos (.phenotype restingTremor)"
+   }
+  },
+  {
+   "id": "L8d",
+   "agent": "Basal Ganglia Circuit Dysfunction",
+   "effect": "raises",
+   "target": "Postural Instability",
+   "meaning": "Abnormal basal ganglia output causes postural instability (impaired postural reflexes, falls) in Parkinson's disease. Note the known rival account: postural instability responds poorly to levodopa and is linked to non-dopaminergic degeneration, such as cholinergic pedunculopontine nucleus loss.",
+   "lean": {
+    "name": "circuit_instability",
+    "text": "basal ganglia circuit dysfunction raises postural instability",
+    "claim": ".effect circuitDysfunction .pos (.phenotype posturalInstability)"
+   }
+  },
+  {
+   "id": "M1",
+   "agent": "Alpha-Synuclein Aggregation",
+   "effect": "raises",
+   "target": "Neuroinflammation",
+   "meaning": "Aggregated or misfolded alpha-synuclein (oligomers, fibrils, Lewy pathology) activates microglia or astrocytes and causes a neuroinflammatory response in Parkinson's disease. The direction matters: aggregates causing inflammation, not inflammation promoting aggregation.",
+   "lean": {
+    "name": "aggregation_inflammation",
+    "text": "alpha-synuclein aggregation raises neuroinflammation",
+    "claim": ".effect inclusionAssembly .pos (.process neuroinflammation)"
+   }
+  },
+  {
+   "id": "M2",
+   "agent": "Neuroinflammation",
+   "effect": "raises",
+   "target": "Dopaminergic Neuron Loss",
+   "meaning": "Neuroinflammation (activated microglia, pro-inflammatory cytokines) causes the death or loss of dopaminergic neurons of the substantia nigra. The direction matters: inflammation causing neuron loss, not dying neurons provoking inflammation.",
+   "lean": {
+    "name": "inflammation_neuronLoss",
+    "text": "neuroinflammation raises dopaminergic neuron loss",
+    "claim": ".effect neuroinflammation .pos (.phenotype nigralNeuronLoss)"
+   }
+  },
+  {
+   "id": "M3",
+   "agent": "Dopaminergic Neuron Loss",
+   "effect": "raises",
+   "target": "Striatal Dopamine Deficiency",
+   "meaning": "Loss of dopaminergic neurons in the substantia nigra pars compacta removes the nigrostriatal projection and so lowers dopamine in the striatum (caudate and putamen).",
+   "lean": {
+    "name": "neuronLoss_dopamine",
+    "text": "dopaminergic neuron loss lowers striatal dopamine signalling",
+    "claim": ".effect nigralNeuronLoss .neg (.process striatalDopamine)"
+   }
+  },
+  {
+   "id": "M4",
+   "agent": "Striatal Dopamine Deficiency",
+   "effect": "raises",
+   "target": "Basal Ganglia Circuit Dysfunction",
+   "meaning": "Loss of striatal dopamine causes abnormal basal ganglia circuit activity: overactivity of the indirect pathway and subthalamic nucleus, underactivity of the direct pathway, raised inhibitory output from the internal globus pallidus and substantia nigra reticulata, or abnormal beta-band synchrony.",
+   "lean": {
+    "name": "dopamine_circuit",
+    "text": "striatal dopamine signalling prevents basal ganglia circuit dysfunction",
+    "claim": ".effect striatalDopamine .neg (.phenotype circuitDysfunction)"
+   }
+  }
+ ]
+}

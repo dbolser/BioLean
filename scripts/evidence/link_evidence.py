@@ -1,0 +1,847 @@
+"""G3.5: the evidence search for causal links, as one script (program 12's method).
+
+One link in (agent, effect, target, disease context); sourced quotes and their marks out.
+
+    search   a searcher model writes Europe PMC queries for and against the link; the script runs
+             them (title, abstract, year, PMCID, open access flag).
+    read     the text of each paper is its abstract, plus, when the paper is open access, the
+             paragraphs of its full text that share the most words with the link.
+    extract  the searcher model proposes quotes for and against, copied from that text.
+    match    the script checks each quote word for word against the paper's text (whitespace,
+             quote marks, dashes and markup normalised; case kept). A quote that does not match
+             stays in the marks file and is never sound.
+    check    a checker model (default Haiku) marks each matched quote with E1's test from
+             program 12: does it say this link, in the right direction? Mark: supports, refutes or
+             irrelevant; sound or not.
+    write    a marks file (TSV, one row per quote, with PMID, quote, mark, models and cost), a
+             summary (JSON, with cost per sound quote), and Lean `Statement` declarations holding
+             the sound quotes, in the format of `BioLean/Stress/Parkinsons/Statements.lean`.
+
+Models run through the `claude` CLI (`claude -p`, no tools), which reports the cost of each call.
+Any object with the `Model` call signature can stand in (the tests use fakes). Europe PMC responses
+and model replies are cached on disk, so a rerun costs nothing and gives the same marks.
+
+Usage:
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/parkinsons_links.json \\
+        --out data/evidence/parkinsons --lean BioLean/Stress/Parkinsons/Searched.lean
+    uv run python scripts/evidence/link_evidence.py check --links data/evidence/parkinsons_links.json \\
+        --quotes data/stress/12/chain/marks.tsv --out data/evidence/parkinsons-known
+    uv run python scripts/evidence/link_evidence.py compare --known data/stress/12/chain/marks.tsv \\
+        --ours data/evidence/parkinsons-known/marks.tsv
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import hashlib
+import html
+import json
+import os
+import re
+import subprocess
+import threading
+import sys
+import time
+import unicodedata
+import urllib.error
+import urllib.parse
+import urllib.request
+import xml.etree.ElementTree as ET
+from collections import Counter, defaultdict
+from concurrent.futures import ThreadPoolExecutor
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Any, Callable, Protocol
+
+ROOT = Path(__file__).resolve().parents[2]
+EPMC = "https://www.ebi.ac.uk/europepmc/webservices/rest"
+DEFAULT_CACHE = Path(os.environ.get("XDG_CACHE_HOME", Path.home() / ".cache")) / "biolean" / "evidence"
+PROMPT_VERSION = "g3.5-v2"  # v2: stricter checker (both ends in the quote's own words)
+CACHE_VERSION = "g3.5-v1"  # part of every cache key; the prompts themselves are in the key too
+
+MARKS = ("supports", "refutes", "irrelevant")
+STUDY_TYPES = ("human", "animal", "cell", "review", "other")
+# Study type to evidence kind, as in scripts/stress/parkinsons_render.py.
+KIND = {"human": "observational", "animal": "mechanistic", "cell": "inVitro", "review": "review", "other": "review"}
+
+MARK_COLUMNS = [
+    "id", "link", "pmid", "pmcid", "year", "title", "proposed_stance", "quote", "found_in",
+    "study_type", "says_link", "right_direction", "mark", "sound", "reason",
+    "searcher_model", "checker_model", "checker_cost_usd",
+]  # fmt: skip
+
+
+# ---------------------------------------------------------------------------
+# Links
+# ---------------------------------------------------------------------------
+
+
+@dataclass(frozen=True)
+class Link:
+    """One causal link: `agent` `effect` `target`, in a disease context.
+
+    `effect` is "raises" or "lowers". `lean` (optional) gives the Lean statement's name, text and
+    claim term; without it no Lean declaration is written for the link."""
+
+    id: str
+    agent: str
+    effect: str
+    target: str
+    context: str
+    meaning: str = ""
+    lean: dict[str, str] = field(default_factory=dict)
+
+    def sentence(self) -> str:
+        return f"{self.agent} {self.effect} {self.target} (context: {self.context})"
+
+
+def load_links(path: Path, ids: list[str] | None = None) -> tuple[list[Link], dict[str, Any]]:
+    """The links file: {"context": ..., "lean": {"imports", "namespace"}, "links": [...]}."""
+    data = json.loads(path.read_text(encoding="utf-8"))
+    links = []
+    for d in data["links"]:
+        if d["effect"] not in ("raises", "lowers"):
+            raise ValueError(f"{d['id']}: effect must be raises or lowers, not {d['effect']!r}")
+        links.append(Link(id=d["id"], agent=d["agent"], effect=d["effect"], target=d["target"],
+                          context=d.get("context", data.get("context", "")), meaning=d.get("meaning", ""),
+                          lean=d.get("lean", {})))  # fmt: skip
+    if ids:
+        missing = set(ids) - {k.id for k in links}
+        if missing:
+            raise ValueError(f"unknown link ids: {sorted(missing)}")
+        links = [k for k in links if k.id in ids]
+    return links, data.get("lean", {})
+
+
+# ---------------------------------------------------------------------------
+# Cache, HTTP and models
+# ---------------------------------------------------------------------------
+
+
+def _key(obj: Any) -> str:
+    return hashlib.sha256(json.dumps(obj, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+
+
+class Cache:
+    """JSON files under one directory, keyed by a hash of the request. `None` disables it."""
+
+    def __init__(self, root: Path | None):
+        self.root = root
+
+    def get(self, ns: str, key: str) -> Any | None:
+        if self.root is None:
+            return None
+        p = self.root / ns / key[:2] / f"{key}.json"
+        return json.loads(p.read_text(encoding="utf-8")) if p.exists() else None
+
+    def put(self, ns: str, key: str, value: Any) -> None:
+        if self.root is None:
+            return
+        p = self.root / ns / key[:2] / f"{key}.json"
+        p.parent.mkdir(parents=True, exist_ok=True)
+        tmp = p.with_suffix(f".{os.getpid()}.{threading.get_ident()}.tmp")  # one per writer
+        tmp.write_text(json.dumps(value, ensure_ascii=False), encoding="utf-8")
+        tmp.replace(p)
+
+
+Fetch = Callable[[str], "str | None"]  # url -> body, or None when the resource does not exist
+
+
+def urllib_fetch(url: str, tries: int = 4) -> str | None:
+    req = urllib.request.Request(url, headers={"User-Agent": "biolean-evidence/0.1"})
+    for attempt in range(tries):
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                return r.read().decode("utf-8")
+        except urllib.error.HTTPError as e:
+            if e.code in (400, 404):
+                return None
+            if attempt == tries - 1:
+                raise
+        except (urllib.error.URLError, TimeoutError):
+            if attempt == tries - 1:
+                raise
+        time.sleep(2**attempt)
+    return None
+
+
+class EuropePMC:
+    """The Europe PMC REST calls the search needs, cached."""
+
+    def __init__(self, cache: Cache, fetch: Fetch = urllib_fetch):
+        self.cache, self.fetch = cache, fetch
+
+    def _get(self, url: str) -> str | None:
+        key = _key(url)
+        hit = self.cache.get("http", key)
+        if hit is not None:
+            return hit["body"]
+        body = self.fetch(url)
+        self.cache.put("http", key, {"url": url, "body": body})
+        return body
+
+    def search(self, query: str, n: int, sort: str = "") -> list[dict[str, Any]]:
+        """Europe PMC's relevance order (sort ""), or e.g. sort "CITED desc" for most cited first."""
+        q = f"({query}) AND SRC:MED AND HAS_ABSTRACT:Y"
+        params = {"query": q, "resultType": "core", "pageSize": n, "format": "json"}
+        if sort:
+            params["sort"] = sort
+        url = f"{EPMC}/search?" + urllib.parse.urlencode(params)
+        body = self._get(url)
+        return json.loads(body)["resultList"]["result"] if body else []
+
+    def paper(self, pmid: str) -> dict[str, Any] | None:
+        hits = self.search(f"EXT_ID:{pmid}", 1)
+        return hits[0] if hits and str(hits[0].get("pmid")) == str(pmid) else None
+
+    def full_text(self, pmcid: str) -> str | None:
+        return self._get(f"{EPMC}/{pmcid}/fullTextXML")
+
+
+@dataclass
+class Reply:
+    output: dict[str, Any]
+    cost: float
+    model: str
+
+
+class Model(Protocol):
+    name: str
+
+    def __call__(self, system: str, prompt: str, schema: dict[str, Any]) -> Reply: ...
+
+
+class ClaudeCLI:
+    """A model behind the `claude` CLI, with no tools and no settings (as `scripts/coverage/judge.py`)."""
+
+    def __init__(self, name: str, timeout: int = 900):
+        self.name, self.timeout = name, timeout
+
+    def __call__(self, system: str, prompt: str, schema: dict[str, Any]) -> Reply:
+        cmd = [
+            "claude", "-p", prompt,
+            "--model", self.name,
+            "--system-prompt", system,
+            "--tools", "",
+            "--setting-sources", "",
+            "--no-session-persistence",
+            "--output-format", "json",
+            "--json-schema", json.dumps(schema),
+        ]  # fmt: skip
+        proc = subprocess.run(cmd, check=False, capture_output=True, text=True, timeout=self.timeout, cwd="/tmp")
+        if proc.returncode != 0:
+            raise RuntimeError(f"claude exited {proc.returncode}: {proc.stderr[-500:]}")
+        out = json.loads(proc.stdout)
+        so = out.get("structured_output") or json.loads(out["result"])
+        resolved = ",".join(sorted(out.get("modelUsage", {}))) or self.name
+        return Reply(so, float(out.get("total_cost_usd", 0.0)), resolved)
+
+
+class CachedModel:
+    """Wraps a model; a repeated (model, system, prompt, schema) is answered from disk at its first cost."""
+
+    def __init__(self, inner: Model, cache: Cache):
+        self.inner, self.cache, self.name = inner, cache, inner.name
+
+    def __call__(self, system: str, prompt: str, schema: dict[str, Any]) -> Reply:
+        key = _key([self.name, CACHE_VERSION, system, prompt, schema])
+        hit = self.cache.get("model", key)
+        if hit is not None:
+            return Reply(hit["output"], hit["cost"], hit["model"])
+        r = self.inner(system, prompt, schema)
+        self.cache.put("model", key, {"output": r.output, "cost": r.cost, "model": r.model})
+        return r
+
+
+# ---------------------------------------------------------------------------
+# Text and quote matching
+# ---------------------------------------------------------------------------
+
+# The markup Europe PMC puts in titles and abstracts; anything else with < and > is text ("P < 0.001").
+_TAG = re.compile(r"</?(?:h[1-6]|i|b|u|em|strong|sup|sub|p|br|span|sc|inline-formula|mml:[a-z]+)(?:\s[^<>]*)?/?>", re.I)
+_TRANS = str.maketrans({
+    "‐": "-", "‑": "-", "‒": "-", "–": "-", "—": "-", "−": "-",
+    "‘": "'", "’": "'", "‚": "'", "′": "'", "“": '"', "”": '"', "„": '"',
+    " ": " ", " ": " ", " ": " ", "​": "",
+})  # fmt: skip
+
+
+def plain(text: str) -> str:
+    """Markup removed (tags become spaces), entities decoded, whitespace collapsed."""
+    return " ".join(html.unescape(_TAG.sub(" ", text or "")).split())
+
+
+def norm(text: str) -> str:
+    """The form quotes are matched in: NFKC, one kind of dash and quote mark, single spaces.
+    Spaces next to brackets and punctuation are dropped, since markup removal can add them."""
+    t = unicodedata.normalize("NFKC", plain(text)).translate(_TRANS)
+    t = " ".join(t.split())
+    return re.sub(r"\s+(?=[,.;:)\]])|(?<=[(\[])\s+", "", t)
+
+
+def find_quote(quote: str, sections: dict[str, list[str]]) -> str:
+    """The first section (abstract, full text) with one piece (the abstract, one paragraph) that
+    holds the quote word for word, or "". A quote never matches across two paragraphs."""
+    q = norm(quote).strip(" .")
+    if len(q) < 20:
+        return ""
+    for name, pieces in sections.items():
+        if any(q in norm(t) for t in pieces):
+            return name
+    return ""
+
+
+_STOP = frozenset(
+    "a an and are as at be by for from in into is it its of on or that the their this to was were with "
+    "which while dysfunction disease patients".split())  # fmt: skip
+
+
+def words(text: str) -> set[str]:
+    return {w for w in re.findall(r"[a-z0-9][a-z0-9-]+", text.lower()) if w not in _STOP}
+
+
+def full_text_paragraphs(xml: str) -> list[str]:
+    """Body paragraphs of a Europe PMC full-text XML, as plain text."""
+    try:
+        root = ET.fromstring(xml)
+    except ET.ParseError:
+        return []
+    body = root.find(".//body")
+    if body is None:
+        return []
+    paras = [" ".join("".join(p.itertext()).split()) for p in body.iter("p")]
+    return [p for p in paras if len(p) > 80]
+
+
+def pick_paragraphs(paras: list[str], link: Link, k: int) -> list[str]:
+    """The k paragraphs sharing the most words with the link's two ends (ties keep paper order)."""
+    agent, target = words(link.agent), words(link.target)
+
+    def score(p: str) -> tuple[int, int]:
+        w = words(p)
+        return (int(bool(w & agent)) + int(bool(w & target)), len(w & (agent | target)))
+
+    ranked = sorted(range(len(paras)), key=lambda i: score(paras[i]), reverse=True)[:k]
+    return [paras[i] for i in sorted(ranked) if score(paras[i])[0] > 0]
+
+
+@dataclass
+class Paper:
+    pmid: str
+    pmcid: str
+    year: str
+    title: str
+    abstract: str
+    open_access: bool
+    full_text: list[str] = field(default_factory=list)  # selected paragraphs only
+
+    @classmethod
+    def from_epmc(cls, r: dict[str, Any]) -> Paper:
+        return cls(pmid=str(r.get("pmid", "")), pmcid=r.get("pmcid", "") or "", year=str(r.get("pubYear", "")),
+                   title=plain(r.get("title", "")), abstract=plain(r.get("abstractText", "")),
+                   open_access=r.get("isOpenAccess") == "Y")  # fmt: skip
+
+    def sections(self) -> dict[str, list[str]]:
+        s = {"abstract": [self.abstract]}
+        if self.full_text:
+            s["full text"] = self.full_text
+        return s
+
+    def context_for(self, quote: str) -> str:
+        """What the checker reads beside a quote: the abstract, and the full-text paragraph holding it."""
+        out = f"Abstract: {self.abstract}"
+        q = norm(quote).strip(" .")
+        for p in self.full_text:
+            if q and q in norm(p):
+                out += f"\n\nFull-text paragraph holding the quote: {p}"
+                break
+        return out
+
+
+def load_full_text(epmc: EuropePMC, paper: Paper, link: Link, k: int) -> None:
+    if paper.pmcid and paper.open_access and not paper.full_text:
+        xml = epmc.full_text(paper.pmcid)
+        if xml:
+            paper.full_text = pick_paragraphs(full_text_paragraphs(xml), link, k)
+
+
+# ---------------------------------------------------------------------------
+# Prompts
+# ---------------------------------------------------------------------------
+
+QUERY_SYSTEM = """\
+You search the biomedical literature for evidence on one causal link in a disease. You write \
+queries for Europe PMC (its syntax: AND, OR, quoted phrases, parentheses; TITLE: and ABSTRACT: \
+fields allowed). Write queries that find primary experiments and reviews that state the link, and \
+queries that find studies against it (the link fails, runs the other way, or another cause \
+explains the effect). Use synonyms a paper would use. Each query must return papers on its own: \
+not too narrow (no more than three AND-joined concepts)."""
+
+QUERY_SCHEMA = {
+    "type": "object",
+    "properties": {"queries": {"type": "array", "minItems": 2, "maxItems": 6, "items": {
+        "type": "object",
+        "properties": {"query": {"type": "string"}, "angle": {"type": "string", "enum": ["for", "against"]}},
+        "required": ["query", "angle"]}}},
+    "required": ["queries"],
+}  # fmt: skip
+
+EXTRACT_SYSTEM = """\
+You read papers and pick quotes that bear on one causal link in a disease. For each paper, give at \
+most two quotes: sentences that state the link or a result against it. Copy each quote exactly, \
+character for character, from the text given: one contiguous span of one to three sentences, no \
+ellipsis, no added or changed words, no section labels. Prefer sentences that name both ends of \
+the link and say which causes which. Stance: "support" if the quote says the agent changes the \
+target in the stated direction; "oppose" if it reports a result against that. Skip papers with \
+nothing on the link; an empty list is a good answer."""
+
+EXTRACT_SCHEMA = {
+    "type": "object",
+    "properties": {"quotes": {"type": "array", "items": {
+        "type": "object",
+        "properties": {"pmid": {"type": "string"}, "quote": {"type": "string"},
+                       "stance": {"type": "string", "enum": ["support", "oppose"]}},
+        "required": ["pmid", "quote", "stance"]}}},
+    "required": ["quotes"],
+}  # fmt: skip
+
+CHECK_SYSTEM = """\
+You check one quoted sentence against one causal link in a disease, with a strict test.
+
+The quote is sound only if all three hold:
+1. it comes from the paper shown (you get the paper's title and abstract, and the full-text \
+paragraph when the quote is from the full text);
+2. it says this link: the quote itself names both ends and states that one causes or changes the \
+other. Both ends must be in the quote's own words. A specific instance (a gene, an enzyme, a drug, \
+one nucleus) counts as the agent only if the quote itself says it is that agent (for example "loss \
+of the enzyme impairs lysosomal degradation"), not if you know it from elsewhere or the abstract. \
+A neighbouring target is not the target: accumulation or levels are not aggregation; "tremors" in \
+general are not resting tremor. Improvement after silencing or stimulating a structure counts only \
+if the quote also says that the structure's abnormal activity causes the target. An association, a time order, a list of findings side by side, a cause one step \
+upstream of the agent, or a statement about the disease as a whole is not the link either;
+3. the direction is right: the agent changes the target, not the reverse.
+
+Mark:
+- supports: the quote states the link, in the stated direction;
+- refutes: the quote states a result against the link (the agent does not change the target, or \
+another cause explains it and the agent is shown not to);
+- irrelevant: neither.
+A quote marked supports or refutes can still be unsound if a test above fails (for example it \
+supports in spirit but names only one end). Study type: human (patients or human tissue), animal, \
+cell (cell or tissue culture, including human cells), review, other. Give a reason of one or two \
+sentences, quoting the words that decide it."""
+
+CHECK_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "study_type": {"type": "string", "enum": list(STUDY_TYPES)},
+        "says_link": {"type": "string", "enum": ["yes", "partly", "no"]},
+        "right_direction": {"type": "string", "enum": ["yes", "no", "not applicable"]},
+        "mark": {"type": "string", "enum": list(MARKS)},
+        "sound": {"type": "boolean"},
+        "reason": {"type": "string"},
+    },
+    "required": ["study_type", "says_link", "right_direction", "mark", "sound", "reason"],
+}
+
+
+def link_text(link: Link) -> str:
+    s = f"Link {link.id}: {link.agent} {link.effect} {link.target}.\nDisease context: {link.context}."
+    return s + (f"\nWhat the link means: {link.meaning}" if link.meaning else "")
+
+
+def query_prompt(link: Link, n: int) -> str:
+    return f"{link_text(link)}\n\nWrite {n} queries: about two thirds for the link, the rest against it."
+
+
+def extract_prompt(link: Link, papers: list[Paper]) -> str:
+    parts = [link_text(link), ""]
+    for p in papers:
+        parts.append(f"=== PMID {p.pmid} ({p.year}): {p.title}")
+        parts.append(f"Abstract: {p.abstract}")
+        if p.full_text:
+            parts.append("Full text (selected paragraphs):\n" + "\n\n".join(p.full_text))
+        parts.append("")
+    return "\n".join(parts)
+
+
+def check_prompt(link: Link, paper: Paper, quote: str) -> str:
+    return (f"{link_text(link)}\n\nPaper: PMID {paper.pmid} ({paper.year}): {paper.title}\n"
+            f"{paper.context_for(quote)}\n\nQuote: \"{quote}\"")  # fmt: skip
+
+
+# ---------------------------------------------------------------------------
+# The steps
+# ---------------------------------------------------------------------------
+
+
+@dataclass
+class Candidate:
+    link: str
+    pmid: str
+    quote: str
+    stance: str  # support / oppose, as proposed
+    id: str = ""
+
+
+@dataclass
+class Costs:
+    searcher: float = 0.0
+    checker: float = 0.0
+
+    @property
+    def total(self) -> float:
+        return self.searcher + self.checker
+
+
+def search_papers(link: Link, searcher: Model, epmc: EuropePMC, costs: Costs, *,
+                  n_queries: int, per_query: int, max_papers: int, sort: str = "both") -> list[Paper]:  # fmt: skip
+    """Run the searcher's queries; take papers round-robin across queries, first seen first.
+    Europe PMC's relevance order favours recent papers, so by default each query is also run most
+    cited first and the two orders are interleaved."""
+    r = searcher(QUERY_SYSTEM, query_prompt(link, n_queries), QUERY_SCHEMA)
+    costs.searcher += r.cost
+    orders = {"relevance": [""], "cited": ["CITED desc"], "both": ["", "CITED desc"]}[sort]
+    results = [epmc.search(q["query"], per_query, o) for q in r.output["queries"] for o in orders]
+    seen: dict[str, Paper] = {}
+    for i in range(per_query):
+        for hits in results:
+            if i < len(hits) and len(seen) < max_papers:
+                p = Paper.from_epmc(hits[i])
+                if p.pmid and p.abstract and p.pmid not in seen:
+                    seen[p.pmid] = p
+    return list(seen.values())
+
+
+def extract_quotes(link: Link, papers: list[Paper], searcher: Model, costs: Costs, batch: int) -> list[Candidate]:
+    out: list[Candidate] = []
+    by_pmid = {p.pmid: p for p in papers}
+    for i in range(0, len(papers), batch):
+        chunk = papers[i : i + batch]
+        r = searcher(EXTRACT_SYSTEM, extract_prompt(link, chunk), EXTRACT_SCHEMA)
+        costs.searcher += r.cost
+        for q in r.output["quotes"]:
+            pmid = str(q["pmid"]).strip()
+            if pmid in by_pmid and q["quote"].strip():
+                out.append(Candidate(link.id, pmid, " ".join(q["quote"].split()), q["stance"]))
+    return out
+
+
+def check_quote(link: Link, paper: Paper | None, cand: Candidate, checker: Model) -> dict[str, str]:
+    """One marks-file row. The checker is called only for a quote found in its paper."""
+    row = {c: "" for c in MARK_COLUMNS}
+    row.update(id=cand.id, link=link.id, pmid=cand.pmid, proposed_stance=cand.stance, quote=cand.quote,
+               checker_cost_usd="0")  # fmt: skip
+    if paper is None:
+        row.update(mark="irrelevant", sound="no", reason="paper not found in Europe PMC")
+        return row
+    row.update(pmcid=paper.pmcid, year=paper.year, title=paper.title)
+    where = find_quote(cand.quote, paper.sections())
+    row["found_in"] = where or "not found"
+    if not where:
+        row.update(mark="irrelevant", sound="no", reason="quote not found word for word in the paper's text")
+        return row
+    r = checker(CHECK_SYSTEM, check_prompt(link, paper, cand.quote), CHECK_SCHEMA)
+    o = r.output
+    if o["mark"] not in MARKS or o["study_type"] not in STUDY_TYPES:
+        raise RuntimeError(f"bad checker output {o!r}")
+    sound = (bool(o["sound"]) and o["mark"] != "irrelevant" and o["says_link"] == "yes"
+             and (o["mark"] == "refutes" or o["right_direction"] == "yes"))
+    row.update(study_type=o["study_type"], says_link=o["says_link"], right_direction=o["right_direction"],
+               mark=o["mark"], sound="yes" if sound else "no", reason=" ".join(o["reason"].split()),
+               checker_model=r.model, checker_cost_usd=f"{r.cost:.6f}")  # fmt: skip
+    return row
+
+
+def check_all(link: Link, papers: dict[str, Paper], cands: list[Candidate], checker: Model,
+              workers: int) -> list[dict[str, str]]:  # fmt: skip
+    with ThreadPoolExecutor(max_workers=max(1, workers)) as ex:
+        return list(ex.map(lambda c: check_quote(link, papers.get(c.pmid), c, checker), cands))
+
+
+def dedupe(cands: list[Candidate]) -> list[Candidate]:
+    seen, out = set(), []
+    for c in cands:
+        k = (c.pmid, norm(c.quote))
+        if k not in seen:
+            seen.add(k)
+            out.append(c)
+    return out
+
+
+def run_link(link: Link, searcher: Model, checker: Model, epmc: EuropePMC, a: argparse.Namespace) -> tuple[list[dict[str, str]], Costs, int]:
+    costs = Costs()
+    papers = search_papers(link, searcher, epmc, costs, n_queries=a.queries, per_query=a.per_query,
+                           max_papers=a.max_papers, sort=a.sort)  # fmt: skip
+    for p in papers:
+        load_full_text(epmc, p, link, a.paragraphs)
+    cands = dedupe(extract_quotes(link, papers, searcher, costs, a.batch))
+    for i, c in enumerate(cands, 1):
+        c.id = f"{link.id}-{i:02d}"
+    rows = check_all(link, {p.pmid: p for p in papers}, cands, checker, a.workers)
+    for r in rows:
+        r["searcher_model"] = searcher.name
+    costs.checker = sum(float(r["checker_cost_usd"]) for r in rows)
+    return rows, costs, len(papers)
+
+
+# ---------------------------------------------------------------------------
+# Outputs
+# ---------------------------------------------------------------------------
+
+
+def write_marks(path: Path, rows: list[dict[str, str]]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=MARK_COLUMNS, delimiter="\t", lineterminator="\n", extrasaction="ignore")
+        w.writeheader()
+        w.writerows(rows)
+
+
+def read_tsv(path: Path) -> list[dict[str, str]]:
+    with path.open(encoding="utf-8") as f:
+        return list(csv.DictReader(f, delimiter="\t"))
+
+
+def sound_pmids(rows: list[dict[str, str]], link: str, mark: str) -> set[str]:
+    return {r["pmid"] for r in rows if r["link"] == link and r["sound"] == "yes" and r["mark"] == mark}
+
+
+def link_summary(link: Link, rows: list[dict[str, str]], costs: Costs, n_papers: int | None) -> dict[str, Any]:
+    mine = [r for r in rows if r["link"] == link.id]
+    sound = [r for r in mine if r["sound"] == "yes"]
+    sup = sound_pmids(rows, link.id, "supports")
+    return {
+        "link": link.id, "statement": f"{link.agent} {link.effect} {link.target}",
+        "papers_read": n_papers, "quotes_proposed": len(mine),
+        "quotes_found_in_paper": sum(r["found_in"] not in ("", "not found") for r in mine),
+        "sound_supports": len([r for r in sound if r["mark"] == "supports"]),
+        "sound_refutes": len([r for r in sound if r["mark"] == "refutes"]),
+        "papers_with_sound_support": len(sup), "meets_g3_large_bar": len(sup) >= 2,
+        "cost_searcher_usd": round(costs.searcher, 6), "cost_checker_usd": round(costs.checker, 6),
+        "cost_per_sound_quote_usd": round(costs.total / len(sound), 6) if sound else None,
+    }  # fmt: skip
+
+
+def lean_str(text: str) -> str:
+    return '"' + " ".join(text.split()).replace("\\", "\\\\").replace('"', "'") + '"'
+
+
+def lean_statements(links: list[Link], rows: list[dict[str, str]], lean_cfg: dict[str, Any], source: str) -> str:
+    """Lean `Statement`s holding the sound quotes, one per link with a `lean` entry. One quote per
+    paper (the first, supports before refutes), sorted by year, as `parkinsons_render.py` does."""
+    out = [f"import {m}" for m in lean_cfg.get("imports", ["BioLean"])]
+    out += ["", f"/-! Rendered by `scripts/evidence/link_evidence.py` from `{source}`. Do not edit by hand.",
+            "Only quotes the checker marked sound are used; each note is the quote, found word for word in",
+            "the cited paper. No person has checked these marks. -/", ""]  # fmt: skip
+    ns = lean_cfg.get("namespace", "")
+    if ns:
+        out += [f"namespace {ns}", ""]
+    n = 0
+    for link in links:
+        if not link.lean:
+            continue
+        good = [r for r in rows if r["link"] == link.id and r["sound"] == "yes" and r["mark"] in ("supports", "refutes")]
+        good.sort(key=lambda r: r["mark"] != "supports")
+        seen: set[str] = set()
+        ev = [r for r in good if not (r["pmid"] in seen or seen.add(r["pmid"]))]
+        ev.sort(key=lambda r: (int(r["year"] or 0), int(r["pmid"])))
+        name = link.lean["name"]
+        if not ev:
+            out += [f"-- {name}: no sound quote, no statement.", ""]
+            continue
+        n += 1
+        items = ",\n".join(
+            f"    {{ pmid := {r['pmid']}, year := {int(r['year'] or 0)}, kind := .{KIND[r['study_type']]}, "
+            f"polarity := .{r['mark']}, note := {lean_str(r['quote'])} }}" for r in ev)  # fmt: skip
+        out += [f"def {name} : Statement where", f"  id := {lean_str(name)}",
+                f"  text := {lean_str(link.lean.get('text', name))}", f"  claim := {link.lean['claim']}",
+                "  evidence := [", items, "  ]", ""]  # fmt: skip
+    if ns:
+        out += [f"end {ns}"]
+    return "\n".join(out) + "\n"
+
+
+# ---------------------------------------------------------------------------
+# Comparison with known marks
+# ---------------------------------------------------------------------------
+
+
+def known_rows(path: Path) -> list[dict[str, str]]:
+    """Program 12's marks (`data/stress/12/chain/marks.tsv`) in this script's mark words."""
+    out = []
+    for r in read_tsv(path):
+        mark = "refutes" if r["stance"] == "oppose" else "supports"
+        if r["says_link"] == "no":
+            mark = "irrelevant"
+        out.append({**r, "mark": mark})
+    return out
+
+
+def kappa(pairs: list[tuple[str, str]]) -> float | None:
+    """Cohen's kappa for two raters over the same items."""
+    n = len(pairs)
+    if not n:
+        return None
+    po = sum(a == b for a, b in pairs) / n
+    ca, cb = Counter(a for a, _ in pairs), Counter(b for _, b in pairs)
+    pe = sum(ca[k] * cb[k] for k in set(ca) | set(cb)) / (n * n)
+    return None if pe == 1 else (po - pe) / (1 - pe)
+
+
+def compare(known: list[dict[str, str]], ours: list[dict[str, str]], links: list[str] | None = None) -> dict[str, Any]:
+    """Quote by quote (same PMID and quote) on sound, and link by link on papers with a sound
+    supporting quote and on G3's bar of two."""
+    links = links or sorted({r["link"] for r in ours})
+    known = [r for r in known if r["link"] in links]
+    kidx = {(r["link"], r["pmid"], norm(r["quote"])): r for r in known}
+    pairs = []
+    for r in ours:
+        k = kidx.get((r["link"], r["pmid"], norm(r["quote"])))
+        if k is not None:
+            pairs.append((k, r))
+    sound = [(k["sound"], o["sound"]) for k, o in pairs]
+    per_link = []
+    for link in links:
+        ks, os_ = sound_pmids(known, link, "supports"), sound_pmids(ours, link, "supports")
+        per_link.append({
+            "link": link, "known_papers_sound_support": len(ks), "our_papers_sound_support": len(os_),
+            "shared_papers": len(ks & os_), "known_meets_bar": len(ks) >= 2, "ours_meets_bar": len(os_) >= 2,
+            "known_sound_refutes": len(sound_pmids(known, link, "refutes")),
+            "our_sound_refutes": len(sound_pmids(ours, link, "refutes")),
+        })  # fmt: skip
+    return {
+        "quotes_compared": len(pairs),
+        "sound_agree": sum(a == b for a, b in sound),
+        "sound_kappa": kappa(sound),
+        "sound_confusion": {f"known {a}, ours {b}": n for (a, b), n in sorted(Counter(sound).items())},
+        "links": per_link,
+        "links_bar_agree": sum(x["known_meets_bar"] == x["ours_meets_bar"] for x in per_link),
+    }  # fmt: skip
+
+
+# ---------------------------------------------------------------------------
+# Commands
+# ---------------------------------------------------------------------------
+
+
+def make_models(a: argparse.Namespace, cache: Cache) -> tuple[Model, Model]:
+    return CachedModel(ClaudeCLI(a.searcher_model), cache), CachedModel(ClaudeCLI(a.checker_model), cache)
+
+
+def finish(out: Path, links: list[Link], rows: list[dict[str, str]], summary: dict[str, Any], lean_cfg: dict[str, Any],
+           lean_path: Path | None) -> None:  # fmt: skip
+    write_marks(out / "marks.tsv", rows)
+    sound = sum(r["sound"] == "yes" for r in rows)
+    total = summary["cost_searcher_usd"] + summary["cost_checker_usd"]
+    summary.update(sound_quotes=sound, cost_total_usd=round(total, 6),
+                   cost_per_sound_quote_usd=round(total / sound, 6) if sound else None,
+                   checker_cost_per_sound_quote_usd=round(summary["cost_checker_usd"] / sound, 6) if sound else None)  # fmt: skip
+    (out / "summary.json").write_text(json.dumps(summary, indent=1) + "\n", encoding="utf-8")
+    if lean_path is not None:
+        src = (out / "marks.tsv").resolve()
+        src_s = str(src.relative_to(ROOT)) if src.is_relative_to(ROOT) else str(src)
+        lean_path.parent.mkdir(parents=True, exist_ok=True)
+        lean_path.write_text(lean_statements(links, rows, lean_cfg, src_s), encoding="utf-8")
+    print(json.dumps({k: v for k, v in summary.items() if k != "links"}, indent=1))
+
+
+def cmd_run(a: argparse.Namespace, searcher: Model | None = None, checker: Model | None = None,
+            epmc: EuropePMC | None = None) -> dict[str, Any]:  # fmt: skip
+    cache = Cache(None if a.no_cache else Path(a.cache))
+    links, lean_cfg = load_links(Path(a.links), a.ids.split(",") if a.ids else None)
+    if searcher is None or checker is None:
+        searcher, checker = make_models(a, cache)
+    epmc = epmc or EuropePMC(cache)
+    rows, per_link, c_s, c_c = [], [], 0.0, 0.0
+    for link in links:
+        r, costs, n = run_link(link, searcher, checker, epmc, a)
+        rows += r
+        per_link.append(link_summary(link, r, costs, n))
+        c_s, c_c = c_s + costs.searcher, c_c + costs.checker
+        print(f"{link.id}: {n} papers, {len(r)} quotes, {sum(x['sound'] == 'yes' for x in r)} sound", file=sys.stderr)
+    summary = {"mode": "run", "prompt_version": PROMPT_VERSION, "searcher_model": searcher.name,
+               "checker_model": checker.name, "links": per_link,
+               "cost_searcher_usd": round(c_s, 6), "cost_checker_usd": round(c_c, 6)}  # fmt: skip
+    finish(Path(a.out), links, rows, summary, lean_cfg, Path(a.lean) if a.lean else None)
+    return summary
+
+
+def cmd_check(a: argparse.Namespace, checker: Model | None = None, epmc: EuropePMC | None = None) -> dict[str, Any]:
+    """The checker alone, on quotes someone else proposed (a marks file with link, pmid, quote, stance)."""
+    cache = Cache(None if a.no_cache else Path(a.cache))
+    links, lean_cfg = load_links(Path(a.links), a.ids.split(",") if a.ids else None)
+    if checker is None:
+        checker = CachedModel(ClaudeCLI(a.checker_model), cache)
+    epmc = epmc or EuropePMC(cache)
+    given = [r for r in read_tsv(Path(a.quotes)) if r["link"] in {k.id for k in links}]
+    rows, per_link = [], []
+    for link in links:
+        cands = [Candidate(link.id, r["pmid"], " ".join(r["quote"].split()),
+                           r.get("stance") or r.get("proposed_stance", ""), r.get("id", ""))
+                 for r in given if r["link"] == link.id]  # fmt: skip
+        cands = dedupe(cands)
+        papers: dict[str, Paper] = {}
+        for pmid in dict.fromkeys(c.pmid for c in cands):
+            hit = epmc.paper(pmid)
+            if hit is not None:
+                p = Paper.from_epmc(hit)
+                if not all(find_quote(c.quote, p.sections()) for c in cands if c.pmid == pmid) and p.pmcid:
+                    xml = epmc.full_text(p.pmcid)  # try even when not flagged open access
+                    p.full_text = full_text_paragraphs(xml) if xml else []
+                papers[pmid] = p
+        r = check_all(link, papers, cands, checker, a.workers)
+        costs = Costs(checker=sum(float(x["checker_cost_usd"]) for x in r))
+        rows += r
+        per_link.append(link_summary(link, r, costs, None))
+    summary = {"mode": "check", "prompt_version": PROMPT_VERSION, "checker_model": checker.name,
+               "quotes_from": a.quotes, "links": per_link, "cost_searcher_usd": 0.0,
+               "cost_checker_usd": round(sum(x["cost_checker_usd"] for x in per_link), 6)}  # fmt: skip
+    finish(Path(a.out), links, rows, summary, lean_cfg, Path(a.lean) if a.lean else None)
+    return summary
+
+
+def cmd_compare(a: argparse.Namespace) -> dict[str, Any]:
+    res = compare(known_rows(Path(a.known)), read_tsv(Path(a.ours)), a.ids.split(",") if a.ids else None)
+    print(json.dumps(res, indent=1))
+    return res
+
+
+def parser() -> argparse.ArgumentParser:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    for name in ("run", "check"):
+        s = sub.add_parser(name)
+        s.add_argument("--links", required=True, help="links JSON file")
+        s.add_argument("--ids", help="comma-separated link ids (default: all)")
+        s.add_argument("--out", required=True, help="output directory for marks.tsv and summary.json")
+        s.add_argument("--lean", help="write Lean statements to this file")
+        s.add_argument("--checker-model", default="haiku", help="claude CLI model alias or id (default haiku)")
+        s.add_argument("--workers", type=int, default=4, help="checker calls in parallel")
+        s.add_argument("--cache", default=str(DEFAULT_CACHE))
+        s.add_argument("--no-cache", action="store_true")
+        if name == "run":
+            s.add_argument("--searcher-model", default="sonnet", help="claude CLI model alias or id (default sonnet)")
+            s.add_argument("--queries", type=int, default=4, help="queries the searcher writes per link")
+            s.add_argument("--per-query", type=int, default=8, help="Europe PMC hits read per query")
+            s.add_argument("--max-papers", type=int, default=24, help="papers read per link")
+            s.add_argument("--sort", choices=("both", "relevance", "cited"), default="both",
+                           help="Europe PMC order: relevance, most cited, or both interleaved (default)")
+            s.add_argument("--batch", type=int, default=6, help="papers per extraction call")
+            s.add_argument("--paragraphs", type=int, default=6, help="full-text paragraphs kept per open-access paper")
+        else:
+            s.add_argument("--quotes", required=True, help="marks TSV with link, pmid, quote, stance")
+    c = sub.add_parser("compare")
+    c.add_argument("--known", required=True, help="program 12 marks TSV")
+    c.add_argument("--ours", required=True, help="this script's marks TSV")
+    c.add_argument("--ids", help="comma-separated link ids (default: those in --ours)")
+    return ap
+
+
+def main(argv: list[str] | None = None) -> None:
+    a = parser().parse_args(argv)
+    {"run": cmd_run, "check": cmd_check, "compare": cmd_compare}[a.cmd](a)
+
+
+if __name__ == "__main__":
+    main()

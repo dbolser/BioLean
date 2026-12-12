@@ -1,0 +1,56 @@
+{
+ "mode": "check",
+ "prompt_version": "g3.5-v1",
+ "checker_model": "haiku",
+ "quotes_from": "data/stress/12/chain/marks.tsv",
+ "links": [
+  {
+   "link": "L4",
+   "statement": "Autophagy-Lysosome Pathway Dysfunction raises Alpha-Synuclein Aggregation",
+   "papers_read": null,
+   "quotes_proposed": 10,
+   "quotes_found_in_paper": 10,
+   "sound_supports": 7,
+   "sound_refutes": 2,
+   "papers_with_sound_support": 7,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.012968,
+   "cost_per_sound_quote_usd": 0.001441
+  },
+  {
+   "link": "L8a",
+   "statement": "Basal Ganglia Circuit Dysfunction raises Bradykinesia",
+   "papers_read": null,
+   "quotes_proposed": 10,
+   "quotes_found_in_paper": 10,
+   "sound_supports": 4,
+   "sound_refutes": 0,
+   "papers_with_sound_support": 4,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.012427,
+   "cost_per_sound_quote_usd": 0.003107
+  },
+  {
+   "link": "L8c",
+   "statement": "Basal Ganglia Circuit Dysfunction raises Resting Tremor",
+   "papers_read": null,
+   "quotes_proposed": 12,
+   "quotes_found_in_paper": 12,
+   "sound_supports": 5,
+   "sound_refutes": 1,
+   "papers_with_sound_support": 5,
+   "meets_g3_large_bar": true,
+   "cost_searcher_usd": 0.0,
+   "cost_checker_usd": 0.016932,
+   "cost_per_sound_quote_usd": 0.002822
+  }
+ ],
+ "cost_searcher_usd": 0.0,
+ "cost_checker_usd": 0.042327,
+ "sound_quotes": 19,
+ "cost_total_usd": 0.042327,
+ "cost_per_sound_quote_usd": 0.002228,
+ "checker_cost_per_sound_quote_usd": 0.002228
+}

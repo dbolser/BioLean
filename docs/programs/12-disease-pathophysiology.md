@@ -537,3 +537,56 @@ Limit: the read-outs pick one statement each. Inflammation to neuron loss (0.22 
 below the floor and is not named while autophagy to aggregation is larger. If that matters, the next
 step is to list every link above some floor, not just the largest.
 
+
+## 16. The evidence search as one script (G3.5, 2026-12-12)
+
+`scripts/evidence/link_evidence.py` does sections 13 and 14's method without agents: one link in;
+a searcher model (default Sonnet) writes Europe PMC queries for and against it; the script reads
+abstracts, and the best-matching full-text paragraphs of open-access papers; the searcher proposes
+quotes; the script checks each quote word for word against the paper; a checker model (default
+Haiku) marks it supports, refutes or irrelevant, sound or not, with E1's test. Out come a marks
+file, a summary with cost per sound quote, and Lean statements (`BioLean/Stress/Parkinsons/Searched.lean`).
+Europe PMC replies and model replies are cached, so a rerun is free. Data: `data/evidence/`.
+
+Tried on three links with known marks: L4 (autophagy-lysosome failure to aggregation), L8a
+(circuit to bradykinesia), L8c (circuit to resting tremor).
+
+**The checker alone, on program 12's 32 quotes for the three links:**
+
+| checker | agrees on sound | Cohen's kappa | sound here, not in program 12 | sound in program 12, not here | cost per sound quote |
+|---|---:|---:|---:|---:|---:|
+| Haiku, first prompt | 25 of 32 | 0.58 | 7 | 0 | $0.002 |
+| Haiku, stricter prompt (default) | 26 of 32 | 0.59 | 2 | 4 | $0.004 |
+| Sonnet, stricter prompt | 24 of 32 | 0.52 | 7 | 1 | $0.020 |
+
+All 32 quotes matched their abstracts word for word (one needed a fix: "P < 0.001" in an abstract
+had been read as markup). The first prompt let a near end count ("accumulation" for aggregation,
+one nucleus for the circuit, a drug for lysosome failure); every one of its 7 extra sound marks was
+a quote program 12 marked "partly says the link". The stricter prompt names those cases. It was
+written after seeing these 32 marks, so it is tuned to them; G3.6 must test it on other links.
+Sonnet is no better than Haiku here, at about eight times the cost per quote checked.
+
+**The whole search, on the same three links** (24 papers read per link):
+
+| link | program 12: papers with a sound supporting quote | this script | papers in common | meets G3's bar of 2 |
+|---|---:|---:|---:|---|
+| L4 | 4 | 2 | 0 | both |
+| L8a | 3 | 1 | 0 | program 12 only |
+| L8c | 3 | 0 | 0 | program 12 only |
+
+Agreement on the bar: 1 of 3 links. 26 quotes proposed, all found in their papers, 3 sound, 0
+sound against. Cost $0.67, so **$0.22 per sound quote**, 95 percent of it the searcher. The first
+run (relevance order only, first checker prompt) found 9 sound quotes and met the bar on 2 of 3, but
+with the lenient checker.
+
+Reading:
+- The script works end to end and every quote it keeps is real. It does not yet find what the agent
+  searchers found: no paper in common on any link. Europe PMC's relevance order returns mostly
+  2025 to 2026 papers; adding a most-cited order helped little at 24 papers.
+- Most proposed quotes fail the strict test for the same reasons as in E1: one end missing, or an
+  association. Recent full-text paragraphs are discussion sentences that hedge.
+- Haiku as checker agrees with program 12's marks about as well as Sonnet does; neither is close to
+  a second strict reader. Program 12's marks are themselves agent marks no person has checked.
+
+Limits: three links; one run each, no repeat to measure run-to-run noise; the stricter prompt was
+tuned on the comparison set.

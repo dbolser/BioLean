@@ -1,0 +1,44 @@
+{
+ "quotes_compared": 32,
+ "sound_agree": 26,
+ "sound_kappa": 0.5862068965517241,
+ "sound_confusion": {
+  "known no, ours no": 18,
+  "known no, ours yes": 2,
+  "known yes, ours no": 4,
+  "known yes, ours yes": 8
+ },
+ "links": [
+  {
+   "link": "L4",
+   "known_papers_sound_support": 4,
+   "our_papers_sound_support": 2,
+   "shared_papers": 2,
+   "known_meets_bar": true,
+   "ours_meets_bar": true,
+   "known_sound_refutes": 1,
+   "our_sound_refutes": 2
+  },
+  {
+   "link": "L8a",
+   "known_papers_sound_support": 3,
+   "our_papers_sound_support": 2,
+   "shared_papers": 2,
+   "known_meets_bar": true,
+   "ours_meets_bar": true,
+   "known_sound_refutes": 0,
+   "our_sound_refutes": 0
+  },
+  {
+   "link": "L8c",
+   "known_papers_sound_support": 3,
+   "our_papers_sound_support": 3,
+   "shared_papers": 2,
+   "known_meets_bar": true,
+   "ours_meets_bar": true,
+   "known_sound_refutes": 1,
+   "our_sound_refutes": 1
+  }
+ ],
+ "links_bar_agree": 3
+}
