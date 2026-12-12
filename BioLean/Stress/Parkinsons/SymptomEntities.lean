@@ -43,5 +43,13 @@ def dysphagia : Entity .phenotype := ⟨"HP:0002015", "Dysphagia"⟩
 def autonomicDysfunction : Entity .phenotype := ⟨"HP:0012332", "Abnormal autonomic nervous system physiology"⟩
 def nigralGliosis : Entity .phenotype := ⟨"HP:0011960", "Substantia nigra gliosis"⟩
 def depression : Entity .phenotype := ⟨"HP:0000716", "Depression"⟩
+def sleepDisturbance : Entity .phenotype := ⟨"HP:0002360", "Sleep disturbance"⟩
+def anxiety : Entity .phenotype := ⟨"HP:0000739", "Anxiety"⟩
+def fatigue : Entity .phenotype := ⟨"HP:0012378", "Fatigue"⟩
+def dyskinesia : Entity .phenotype := ⟨"HP:0100660", "Dyskinesia"⟩
+
+/-- The cause of anxiety and fatigue here (G3.13c), in its normal sense, as `striatalDopamine` is: the quotes
+measure serotonergic function (transporter binding), not the raphe neuron loss of DisMech's step 11. -/
+def serotonergicTransmission : Entity .process := ⟨"GO:0099153", "synaptic transmission, serotonergic"⟩
 
 end BioLean.Stress.Parkinsons

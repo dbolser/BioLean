@@ -1,5 +1,5 @@
 {
- "_about": "G3.13: one link per Parkinson's checklist symptom (HPO term), from the model step that causes it. Motor signs come from basal ganglia circuit dysfunction (step 3), as the four already covered do; dopamine-responsive parkinsonism, apathy and urinary urgency from striatal dopamine deficiency (step 2); Lewy bodies, cognitive, olfactory and autonomic symptoms from alpha-synuclein aggregation (step 4); nigral gliosis and depression from neuroinflammation (step 8). 'seed_pmids' are the papers HPO cites for the term (scripts/diseases/symptom_seeds.py); the search reads them first.",
+ "_about": "G3.13: one link per Parkinson's checklist symptom (HPO term), from the model step that causes it. Motor signs come from basal ganglia circuit dysfunction (step 3), as the four already covered do; dopamine-responsive parkinsonism, apathy and urinary urgency from striatal dopamine deficiency (step 2); Lewy bodies, cognitive, olfactory and autonomic symptoms from alpha-synuclein aggregation (step 4); nigral gliosis and depression from neuroinflammation (step 8). 'seed_pmids' are the papers HPO cites for the term (scripts/diseases/symptom_seeds.py); the search reads them first. G3.13c adds sleep disturbance (aggregation, step 4), anxiety and fatigue (DisMech's raphe step 11 for anxiety, stated in Lean as lowered serotonergic synaptic transmission, which is what the quotes measure, as striatal dopamine is for step 2; step 11 itself is not joined) and dyskinesia (levodopa: a treatment-to-symptom link, as dyskinesia in Parkinson's is mostly levodopa-induced).",
  "context": "Parkinson's disease",
  "lean": {
   "imports": [
@@ -783,6 +783,87 @@
     "12244316",
     "26942284",
     "36073231"
+   ]
+  },
+  {
+   "id": "S-sleepDisturbance",
+   "checklist": "symptoms",
+   "item_id": "HP:0002360",
+   "item_label": "Sleep disturbance",
+   "dismech_step": "4",
+   "agent": "Alpha-Synuclein Aggregation",
+   "effect": "raises",
+   "target": "Sleep disturbance",
+   "meaning": "Alpha-synuclein aggregation (Lewy bodies and Lewy neurites) in the brainstem and hypothalamic nuclei that regulate sleep and wakefulness (locus coeruleus, raphe, pedunculopontine and sublaterodorsal nuclei, hypocretin neurons) causes sleep disturbance in Parkinson's disease. The quote itself must name alpha-synuclein or Lewy pathology (or synucleinopathy) and a sleep disturbance (sleep disturbances, sleep disorders, or a named one such as REM sleep behaviour disorder or insomnia, each of which is a sleep disturbance), and say that the pathology causes, underlies or correlates with it. Lewy pathology found without the sleep disturbance, or a sleep disorder as a mere risk marker for Parkinson's, is not the link.",
+   "lean": {
+    "name": "aggregation_sleepDisturbance",
+    "text": "alpha-synuclein aggregation raises sleep disturbance",
+    "claim": ".effect inclusionAssembly .pos (.phenotype sleepDisturbance)",
+    "entity": "sleepDisturbance"
+   },
+   "seed_pmids": []
+  },
+  {
+   "id": "S-anxiety",
+   "checklist": "symptoms",
+   "item_id": "HP:0000739",
+   "item_label": "Anxiety",
+   "dismech_step": "11",
+   "agent": "Serotonergic Raphe Neuron Loss",
+   "effect": "raises",
+   "target": "Anxiety",
+   "meaning": "Loss of serotonergic neurons in the raphe nuclei, and so of serotonin transmission to limbic circuits, causes anxiety in Parkinson's disease (DisMech's mechanism for anxiety). The quote itself must name serotonin or serotonergic neurons (their loss or dysfunction, raphe pathology, or serotonin transporter binding on imaging) and anxiety, and say that the serotonergic loss causes, underlies or correlates with anxiety. A drug acting on serotonin that relieves anxiety, alone, is not the link.",
+   "lean": {
+    "name": "serotonin_anxiety",
+    "text": "serotonergic synaptic transmission lowers anxiety",
+    "claim": ".effect serotonergicTransmission .neg (.phenotype anxiety)",
+    "entity": "anxiety"
+   },
+   "seed_pmids": [
+    "12953260",
+    "36073231"
+   ]
+  },
+  {
+   "id": "S-fatigue",
+   "checklist": "symptoms",
+   "item_id": "HP:0012378",
+   "item_label": "Fatigue",
+   "dismech_step": "11",
+   "agent": "Serotonergic Raphe Neuron Loss",
+   "effect": "raises",
+   "target": "Fatigue",
+   "meaning": "Loss of serotonergic neurons in the raphe nuclei, and so of serotonin transmission to the basal ganglia and limbic structures, causes fatigue in Parkinson's disease. The quote itself must name serotonin or serotonergic neurons (their loss or dysfunction, raphe pathology, or serotonin transporter binding on imaging) and fatigue, and say that the serotonergic loss causes, underlies or correlates with fatigue. Fatigue's link to dopamine alone, or to sleep or mood, is not this link.",
+   "lean": {
+    "name": "serotonin_fatigue",
+    "text": "serotonergic synaptic transmission lowers fatigue",
+    "claim": ".effect serotonergicTransmission .neg (.phenotype fatigue)",
+    "entity": "fatigue"
+   },
+   "seed_pmids": [
+    "16964263",
+    "23804577"
+   ]
+  },
+  {
+   "id": "S-dyskinesia",
+   "checklist": "symptoms",
+   "item_id": "HP:0100660",
+   "item_label": "Dyskinesia",
+   "dismech_step": "",
+   "agent": "Levodopa",
+   "effect": "raises",
+   "target": "Dyskinesia",
+   "meaning": "Levodopa treatment causes dyskinesia (involuntary choreic or dystonic movements) in Parkinson's disease: dyskinesia in Parkinson's is mostly levodopa-induced, so this is a treatment-to-symptom link, not a disease step. The quote itself must name levodopa (L-DOPA) and dyskinesia, and say that levodopa causes, induces or raises the risk of dyskinesia, or that dyskinesia increases with levodopa dose or duration. Dyskinesia treated by another drug, alone, is not the link.",
+   "lean": {
+    "name": "levodopa_dyskinesia",
+    "text": "levodopa raises dyskinesia",
+    "claim": ".effect levodopa .pos (.phenotype dyskinesia)",
+    "entity": "dyskinesia"
+   },
+   "seed_pmids": [
+    "12953260",
+    "18570303"
    ]
   }
  ]

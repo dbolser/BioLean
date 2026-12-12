@@ -205,6 +205,66 @@ Parkinsonian tremor).
 - `run --ids` now keeps the other links' rows, summaries and statements (it used to rewrite the marks and the Lean
   file with the chosen links only).
 
+**G3.13c (2026-12-12): four new symptom links.** DisMech first: its only mechanism for anxiety is serotonergic raphe
+neuron loss (step 11). It has no edge into fatigue or sleep disturbance; its raphe evidence table names "sleep
+disturbances" and PET papers tie fatigue to serotonin (Pavese 2010), so fatigue takes the serotonin route too. The
+quotes found measure serotonergic function (transporter binding), not neuron loss, so Lean states the cause in its
+normal sense, *serotonergic synaptic transmission (GO:0099153) lowers anxiety*, as `striatalDopamine` does for step 2,
+and step 11 is not counted (Codex review of PR 74; a link from raphe neuron loss to serotonergic transmission would
+join it) and sleep disturbance takes
+alpha-synuclein aggregation in the brainstem sleep nuclei. Dyskinesia in Parkinson's is levodopa-induced, so it is a
+treatment-to-symptom link, *levodopa raises dyskinesia*: the model then explains it by its real cause. (Pimavanserin
+lowering hallucinations still does not count; a drug that treats a symptom does not explain it.) Same route as
+G3.13b: Sonnet searcher, Haiku checker (subagents), sleep, anxiety and fatigue read to 48 papers; Opus rechecked all
+25 quotes marked sound and kept 22.
+
+| link | papers with an Opus-confirmed quote | against | verdict |
+|---|---|---|---|
+| alpha-synuclein aggregation raises sleep disturbance | 4 (2 mouse) | 0 | established |
+| serotonergic transmission lowers anxiety | 3 | 0 | unsupported |
+| serotonergic transmission lowers fatigue | 2 | 1 | contested |
+| levodopa raises dyskinesia | 9 | 0 | established |
+
+| | before | after |
+|---|---|---|
+| symptoms at the 2-paper bar | 15 of 124 | **19 of 124 (15.3 percent)** |
+| steps on a derivation to a symptom | 6 of 38 | 6 of 38 (15.8 percent) |
+
+- **Sleep disturbance rests on REM sleep behaviour disorder.** Every kept quote names RBD or REM sleep without atonia,
+  which HPO files under sleep disturbance (HP:5200291 is_a REM parasomnia is_a abnormal REM sleep is_a sleep
+  disturbance). A cause of a narrower sign is a cause of its parent, the opposite direction to the is_a question under
+  Blocked on Dan, so the PR 47 rule (no broader or neighbouring symptom) holds. Two of the four are idiopathic RBD
+  autopsies, not Parkinson's.
+- **Opus turned down 3:** a skin biomarker found alongside RBD (sleep), "levodopa-induced dyskinesia is a
+  complication" (the cause only in the name), and a second anxiety quote that says "contribution" without the loss
+  (its paper keeps another sound quote, so it is not in `rejected.tsv`, which works by paper).
+- **Against:** raphe SERT binding correlated with tremor "but not with nonmotor symptoms such as fatigue" (de novo
+  patients). "RBD may arise independently of alpha-synuclein pathology" was marked against sleep disturbance and
+  rejected (Codex review of PR 74): another cause does not refute this one.
+
+**Step out (G3.13c, rule 4): can the symptoms checklist reach 90 percent?** At about 3 symptoms an hour, 90 percent
+of 124 (112) is about 100 more joins. Counted on the checklist (`symptoms.tsv`, HPO release 2026-12-09):
+
+- **All 124 come from subtypes**; none is annotated to Parkinson's disease itself. **66 come only from atypical
+  monogenic syndromes** (Kufor-Rakeb, PLA2G6, FBXO7 parkinsonian-pyramidal, CLN12, DNAJC6, SYNJ1, VPS13C, PARK25), not
+  from late-onset, young-onset or typical monogenic Parkinson's (PARK1, 2, 4, 6, 7, 8, 17, 21, 22).
+- **41 of those 66 are not features of Parkinson's disease at all**, so no step of the model reaches them (one
+  reader's call, Opus 5.5): pyramidal signs (spastic paraplegia, hyperreflexia, clonus, scissor gait), supranuclear
+  gaze palsy and slow saccades, intellectual disability, ataxia, cerebral atrophy, neurofibrillary tangles, raised
+  creatine kinase, talipes, dyslexia, oculogyric crisis and others. The other 25 (anosmia, falls, stooped posture,
+  fatigue, freezing of gait, glabellar reflex, urinary incontinence, ...) also occur in Parkinson's.
+- **So the ceiling is 83 of 124 (67 percent)** while the checklist keeps them: 90 percent cannot be reached.
+- **18 unjoined symptoms sit under a joined one in HPO's is_a tree** (shuffling gait under gait disturbance; pill-rolling,
+  postural, intention and hand tremor under tremor; dementia and confusion under cognitive impairment; cogwheel rigidity
+  under rigidity; dopamine-responsive parkinsonism under parkinsonism). Micrographia is not under bradykinesia in HPO.
+  7 of the 18 are also atypical-only. Allowing is_a inheritance (Blocked on Dan) would take 19 to at most 37 (30 percent).
+- **No source joins many at once.** DisMech has 21 phenotypes, 14 on the checklist (its dysphagia is another HPO
+  term); 7 are joined and the other 7 (hyposmia, constipation, depression, fatigue, dystonia, anxiety, hallucinations)
+  have been or are being searched; their quotes come mostly from one review (PMID 42646502), and G3.11 found DisMech's
+  quotes rarely say the link. HPO cites papers for 87 of the 124, but they are case reports that settled 0 of 25 links
+  (G3.13). Monarch's Parkinson's phenotypes are the same HPO annotations, with no cause. Each symptom needs its own
+  search.
+
 Rerun (cached, so free):
 
     uv run python scripts/diseases/symptom_seeds.py data/evidence/parkinsons_symptom_links.json \
@@ -213,6 +273,7 @@ Rerun (cached, so free):
         --out data/evidence/parkinsons/symptoms --rejected data/evidence/parkinsons/symptoms/rejected.tsv \
         --lean BioLean/Stress/Parkinsons/SymptomStatements.lean
     # G3.13b's 16 links read further: add --ids (the 16) --max-papers 48 --checker-model haiku --pending FILE
+    # G3.13c's 4 new links: --ids S-dyskinesia, then --ids S-sleepDisturbance,S-anxiety,S-fatigue --max-papers 48
     uv run python scripts/diseases/render_joins.py data/evidence/parkinsons_symptom_links.json \
         BioLean/Stress/Parkinsons/SymptomStatements.lean BioLean/Stress/Parkinsons/SymptomJoins.lean
     scripts/dev/lake.sh build BioLean.Stress.Parkinsons.SymptomJoins

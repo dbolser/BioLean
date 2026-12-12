@@ -42,12 +42,11 @@ Each goal needs a measure that a script can compute. The measures below are prop
 |---|---|---|---|
 | G1 | Formalise 90 percent of A-level biology in Lean | share of AQA 7402 knowledge rows (`data/alevel/spec.tsv`) whose claims all compile and, read back in English, say the whole row. OCR A and 200 mark-scheme points are checks we do not tune to | 65.4 percent: 197 of 301 AQA knowledge rows said whole by their compiled claims read back in English; 57 in part, 13 not at all, 34 with no claim (`scripts/coverage/g1.py`, Haiku judge, `docs/g1-judge.md`; a selector rerun moves it by a few rows). Every plain row of 3.2 to 3.8 is whole, and 40 of 41 of 3.1 (3.1.4.2-6, history of ideas, has no claim); 1,538 claims on 936 terms, 558 local, no claim has evidence yet. Of the 104 rows not whole, 103 are topic headings: 95 in 3.2 to 3.8 wait for required facts (G1.13b to h, Dan's call), 8 are 3.1's pinned rows (64 of 73 facts stated). Before G1.4: 0.3 percent |
 | G2 | Capture 90 percent of human immunology, with evidence, in a formal model | the lowest of five shares, each stated in Lean with a paper: immune cells (CL, 576), processes (GO, 662), genes (GO annotation, 1,364), reactions (Reactome, 1,917), inborn errors (IUIS, 559); lists in `data/immunology/` | 16.0 percent, set by cells: cells 92 of 576 (16.0; 81 without mouse evidence), processes 258 of 662 (39.0), genes 1,364 of 1,364 (by construction), reactions 1,894 of 1,917 (98.8; 505 in full), inborn errors 438 of 559 (78.4). PRs 29 to 35, 39, 43, 48, 49, 51, 52, 54, 55, 57, 66, 71 and 72 |
-| G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 0 of 100 small. Parkinson's lowest share 12.1 percent (symptoms, 15 of 124; 12 before G3.13b); steps 15.8, treatments 62.1, genes 73.3 percent |
+| G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 0 of 100 small. Parkinson's lowest share 15.3 percent (symptoms, 19 of 124; 15 before G3.13c; ceiling 83 while the checklist keeps 41 non-Parkinson's signs of atypical subtypes); steps 15.8, treatments 62.1, genes 73.3 percent |
 
 ## In progress
 
 - G2.9f papers for the 46 OMIM-disease inborn-error rows: Opus, delegated thread, 2026-12-12 14:40 UTC.
-- G3.13c Parkinson's new symptom links: Opus, delegated thread, 2026-12-12 16:00 UTC; PR 74 open.
 - G2.16b checked lineage quotes for the 33 cells: Opus, delegated thread, 2026-12-12 16:42 UTC.
 - G2.17g definition-text functions for the 12 HuBMAP-marker cells: Opus, delegated thread, 2026-12-12 17:0x UTC.
 - G3.10 rheumatoid arthritis baseline (import-first): Opus, delegated thread, 2026-12-12 17:0x UTC.
@@ -220,12 +219,12 @@ Days 6 to 10:
   searches side by side (Europe PMC answered 503 at 14). Commands: `docs/g3-joins.md`, "How to rerun", plus
   `--pending FILE` (no longer waits on the `claude` CLI login: pending route, top of Ready). The default searcher is
   Sonnet: answer its batches with Sonnet subagents, or pass `--searcher-model haiku` (G3.6 setup).
-- **G3.13c Parkinson's: new symptom links** (bulk; from G3.13b). Sleep disturbance, anxiety and fatigue, next by
-  HPO subtype count (`docs/g3-joins.md`, "G3.13"): add the HPO entities to `SymptomEntities.lean`, a link each with a
-  step (aggregation in brainstem nuclei for sleep; striatal dopamine for anxiety and fatigue are candidates; check
-  DisMech first), then the pending route with a Sonnet searcher (so a later deeper read stays cached), Haiku checker,
-  Opus recheck. Dyskinesia is mostly levodopa-induced in Parkinson's: a treatment-to-symptom link, not a step; weigh
-  that before adding it. Reading the 13 short links past 48 papers is not worth it (G3.13b: papers 25 to 48 gave none).
+- **G3.13d Parkinson's: the next symptoms that also occur in typical Parkinson's** (bulk; from G3.13c). Hyposmia and
+  constipation have DisMech edges (vagal and enteric alpha-synuclein); falls, stooped posture, axial and limb dystonia,
+  urinary incontinence, nocturia, neurogenic bladder and hypometric saccades are next by the step-out list
+  (`docs/g3-joins.md`, "Step out"). Same route as G3.13c; skip the 41 non-Parkinson's signs until Dan rules on the checklist.
+  Serotonergic transmission is now in the model (G3.13c): depression may also take it (DisMech's raphe table). A link
+  *raphe neuron loss lowers serotonergic transmission* (as nigral loss to striatal dopamine) would join DisMech step 11.
 - **G3.12b Step checklists for the 21 small diseases with an approved drug** (code, small; from G3.12). G3.12 imported
   their drugs and mechanisms (`data/diseases/small_treatments.tsv`, `joins/<slug>_treatment_mechanisms.tsv`). They
   have no `steps.tsv` (G3.1 built checklists for the 10 large only), so `target_steps.py` skips them. Build the
@@ -315,6 +314,14 @@ Any time:
 
 ## Blocked on Dan
 
+- **Should Parkinson's symptom checklist keep the atypical subtypes' own signs (from G3.13c)?** All 124 terms come
+  from HPO's annotations of 23 subtypes. 66 come only from atypical monogenic syndromes (Kufor-Rakeb, PLA2G6, FBXO7,
+  CLN12, DNAJC6, SYNJ1, VPS13C, PARK25), and 41 of those are not Parkinson's features (spastic paraplegia, gaze
+  palsy, intellectual disability, raised creatine kinase, talipes...): no step of the model reaches them, so the ceiling
+  is 83 of 124 (67 percent) and 90 percent is out of reach. 18 more sit under a joined parent (the is_a question
+  below; 19 to at most 37). No source joins many at once (DisMech, HPO's papers and Monarch checked). Options: keep it
+  (Parkinson's G3 stays below 90 percent), drop terms annotated only to atypical syndromes (58 left), or model those
+  syndromes' own steps. `docs/g3-joins.md`, "Step out". The measure is unchanged until you decide.
 - **May a narrow sign inherit its parent syndrome's link (from G3.13b)?** 13 Parkinson's symptoms stay one paper
   short or below after 48 papers a link (micrographia, hypomimic face, shuffling gait, pill-rolling tremor and 9
   more): papers explain parkinsonism, rarely its signs. If a joined link ("circuit dysfunction raises parkinsonism")
@@ -422,6 +429,11 @@ Any time:
 
 ## Done (last 7 days)
 
+- 2026-12-12 pull request 74 (G3.13c, Opus 5.5): Parkinson's new symptom links. **Symptoms 15 to 19 of 124 (12.1 to
+  15.3 percent), still Parkinson's lowest share; steps stay 6 of 38.** Sleep disturbance (aggregation; RBD quotes),
+  anxiety and fatigue (lowered serotonergic transmission; Codex: the quotes measure SERT, not raphe neuron loss) and
+  dyskinesia (levodopa, a treatment-to-symptom link) joined; Opus kept 22 of 25 sound quotes. Step out: 41 of the 124
+  are atypical-subtype signs no step reaches, so the ceiling is 83 (67 percent): question under Blocked.
 - 2026-12-12 pull request 73 (G1.4b, Opus 5.5): the last plain rows of AQA 3.1. **G1 64.8 to 65.4 percent (195 to 197
   of 301); 40 of 3.1's 41 plain rows whole** for Haiku and Opus. 8 claims: cellulose named via GO:0030244 (ChEBI's label
   is the glucan), DNA as every cellular genome, RNA 20 to 10,000 nucleotides, ATP synthase in both processes. Opus review:
