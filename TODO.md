@@ -46,6 +46,25 @@ Each goal needs a measure that a script can compute. The measures below are prop
 ## In progress
 
 - **G1.10b** Kimball bulk claims run. Sonnet 5.5 driving Haiku, delegated worktree, started 2026-12-12 06:xx UTC.
+  Plan (G1.10 merged): `uv run python scripts/textbook/extract_kimball.py --units 1 2 5 8 11 16 17 18 19` (text cached
+  locally, else about 15 min), then `kimball_claims.py extract --model claude-haiku-5-5` per unit over the
+  pages in `data/textbook/kimball/pages.tsv` (158 pages, 136,000 words). Cost about $1.60 at $0.012 per
+  1,000 words, plus about $2.50 for `compare` on 30 claims a unit with an Opus reference and judge; stop a
+  unit below 25 of 30 true to text. Skip past-A-level pages (8.3, 8.7, 8.8, most of 19's organism profiles).
+  Consider adding 7.6 (sex linkage), 15.11 (taxes and kineses), 20.5 (chi-squared). Then grounding and
+  the round-2 fields as for OpenStax. `docs/g1-cc-by-textbooks.md`, "G1.10".
+- **G2.5** GO-CAM importer. Opus 5.5 (claudeAgent_personal), delegated worktree, started 2026-12-12 06:40 UTC.
+- **G2.8** Reactome importer. Opus 5.5 (claudeAgent_personal), delegated worktree, started 2026-12-12 06:21 UTC.
+  Plan (G2.6 and C1 merged): use modules of about 5,000 statements
+  with per-module checks and a thin umbrella (`docs/c1-scale-test.md`). Route chosen by G2.6: Reactome's
+  BioPAX file plus `ReactionPMIDS.txt`, both pinned under `download.reactome.org/98/`; not the GO-CAM
+  export (no paper ids).
+  First step: rebuild `data/immunology/reactome_probe_sample.tsv` from BioPAX and compare with the probe (which
+  read the content service). Then all 1,917, shaped like `BioLean/Examples/ReactomeProbe.lean`; record what is
+  lost per reaction; fetch the three flags BioPAX drops (candidate set, "required", inferred from another
+  species) from the content service, 20 ids a request. Follow "inferred from" to take the mouse reaction's
+  papers as cross-species evidence. Link each reaction to its GO function and pathway. `docs/g2-reactome-probe.md`.
+- **G3.8** Parkinson's genes and treatments joined to the model. Fable 5.2, delegated worktree, started 2026-12-12 06:51 UTC.
 
 ## Ready
 
@@ -119,16 +138,6 @@ Days 1 to 3:
   the "now" column above.
 
 Days 6 to 10:
-- **G2.5 GO-CAM importer** (code; C4 merged, ready).
-- **G2.8 Reactome importer** (code; G2.6 and C1 merged). Use modules of about 5,000 statements
-  with per-module checks and a thin umbrella (`docs/c1-scale-test.md`). Route chosen by G2.6: Reactome's
-  BioPAX file plus `ReactionPMIDS.txt`, both pinned under `download.reactome.org/98/`; not the GO-CAM
-  export (no paper ids).
-  First step: rebuild `data/immunology/reactome_probe_sample.tsv` from BioPAX and compare with the probe (which
-  read the content service). Then all 1,917, shaped like `BioLean/Examples/ReactomeProbe.lean`; record what is
-  lost per reaction; fetch the three flags BioPAX drops (candidate set, "required", inferred from another
-  species) from the content service, 20 ids a request. Follow "inferred from" to take the mouse reaction's
-  papers as cross-species evidence. Link each reaction to its GO function and pathway. `docs/g2-reactome-probe.md`.
 - **G2.7 Does the cited paper say it?** (bulk, deep; after G2.3, G2.6). 100 rows per source, two
   checkers; a source below 80 percent does not count as evidence.
 
@@ -138,7 +147,11 @@ Days 6 to 10:
   reading from the papers DisMech cites (`data/evidence/parkinsons/dismech/quotes.tsv`: 57 of 61 snippets are in
   their paper, but only 3 say the link): extract a stricter quote from those papers before searching Europe PMC.
   One link (reactive astrogliosis raises oxidative stress) already has 1 sound paper.
-- **G3.8 Parkinson's genes and treatments joined to the model** (deep, bulk; after G3.2).
+- **G3.12 Drug-to-target links from ChEMBL for every disease** (code; after G3.8; coordinator rule 4 check,
+  2026-12-12 07:xx UTC). The treatments checklist needs each drug joined to a step it acts on. ChEMBL's
+  `drug_mechanism` table gives drug, target and action type, with `mechanism_refs` (PubMed, FDA label) as
+  citations, for all approved drugs. If G3.8 joined Parkinson's drugs by hand, import this once for all 110
+  diseases and link each target gene to its model step via GO or Reactome; count how many treatment rows it closes.
 - **G1.5 Hard-topic probe** (deep; after G1.2). 40 rows from genetics, populations, ecosystems.
 - **G1.6 OCR A as the untuned check** (bulk; after G1.4).
 - **C6 More ontologies on existing kinds; local-term table and lint** (code; G3.3 merged, ready). Start
@@ -151,14 +164,6 @@ Days 10 to 14:
 - **G1.16 G1 script follows the 2026-12-12 headline** (code, small). Headline = AQA knowledge rows
   plus biology-formula maths rows; practical skills and the about 12 skill-like knowledge rows
   reported beside. Update the G1 coverage script from G1.2 and the Goals table's G1 cells.
-- **G1.10b Kimball bulk run: claims from the nine target units** (bulk, Haiku 5.5; G1.10 merged,
-  ready). `uv run python scripts/textbook/extract_kimball.py --units 1 2 5 8 11 16 17 18 19` (text cached
-  locally, else about 15 min), then `kimball_claims.py extract --model claude-haiku-5-5` per unit over the
-  pages in `data/textbook/kimball/pages.tsv` (158 pages, 136,000 words). Cost about $1.60 at $0.012 per
-  1,000 words, plus about $2.50 for `compare` on 30 claims a unit with an Opus reference and judge; stop a
-  unit below 25 of 30 true to text. Skip past-A-level pages (8.3, 8.7, 8.8, most of 19's organism profiles).
-  Consider adding 7.6 (sex linkage), 15.11 (taxes and kineses), 20.5 (chi-squared). Then grounding and
-  the round-2 fields as for OpenStax. `docs/g1-cc-by-textbooks.md`, "G1.10".
 - **G1.11 Compile the A-level rows OpenStax already states** (code; after G1.2). Rows with
   `all_textbook_status=covered` but Lean `status` not `covered` in `data/alevel/mapping.tsv`.
 - **G1.9 AQA sections 3.2 to 3.8** (bulk; after G1.4, C6). One task each, a to g.
