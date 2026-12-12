@@ -167,6 +167,8 @@ HPO is the right source for which symptoms belong to the disease, not for why.
   dopamine-responsive parkinsonism, visual hallucination, constipation, autonomic dysfunction.
 - **Not run (2):** nigral gliosis and depression. The `claude` CLI login that runs the models
   expired mid-run ("this login reached its time limit"); the CLI's message now shows in the error.
+  C13b ran both through the pending route (Haiku subagents as searcher and checker, outside this
+  marks file): 53 papers, 13 quotes found word for word, none sound; an Opus recheck agreed (0 sound).
 - 169 quotes proposed, all found word for word, 53 marked sound by the checker. Two reviews turned
   down 8 (`data/evidence/parkinsons/symptoms/rejected.tsv`): Opus 5.5, told to reject, 3 of the 39 on
   the then 11 joined links; Codex on the pull request 4 more, and Opus 1 more by the same rule. The

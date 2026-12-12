@@ -18,6 +18,38 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
 - **Two ids read back wrong.** PR:000009054, reused from the textbook rounds, reads back as "preproinsulin" (the pinned
   PR label), and UBERON:0001134 as "skeletal muscle tissue"; replaced by CHEBI:145810 (insulin) and UBERON:0014892.
   `docs/g1-judge.md`, "Section 3.6, plain rows".
+## 2026-12-12 (G2.9j: GeneReviews as the paper for OMIM-only symptoms)
+
+- **Inborn-errors share 420 to 429 of 559 (75.1 to 76.7 percent).** 9 rows gain a symptom with a paper (all had a
+  step): FANCA, FANCE, DKC1, two RTEL1 rows, CTC1 (Coats plus), SBDS, PTEN, CFH. Rows with a symptom: 429 to 438.
+- **Rule 4 paid, but only for a quarter.** Of G2.9f's 55 rows (an OMIM disease, no symptom with a paper; 53 when
+  G2.9d counted), NCBI maps the OMIM disease of 14 to a GeneReviews chapter, 13 diseases in 6 chapters (Fanconi
+  anemia, telomere biology disorders, Shwachman-Diamond, PTEN hamartoma, C3 glomerulopathy, Aicardi-Goutieres).
+  Complement, interferon-gamma receptor, MHC and most combined immunodeficiencies have no chapter.
+- **Checked quotes, not the mapping alone.** Haiku read each chapter's clinical sections against 48 candidate terms
+  and found quotes for 17; Opus kept 12. Rejected: a neutrophil grading-table row, "MDS or AML" as leukemia,
+  "persistent or intermittent" as persistent neutropenia. Aicardi-Goutieres 2 (RNASEH2B) states neither candidate.
+- **A chapter's statement covers its rarest subtypes by default.** All 12 rest on the chapter's whole disorder ("FA",
+  "DC/TBD"); for FANCE (1 percent of FA) or Coats plus that is the authors' generalisation, not a subtype report. A
+  first Haiku pass (before the per-gene sections were added) also passed FA-wide quotes for BRCA1 and XRCC2 subtypes,
+  which have few reported patients; the second did not.
+- **GeneReviews dates.** PubMed gives every chapter 1993 (the book's start); the evidence year is the chapter's last
+  update (2016 to 2026). NCBI's FTP files are not versioned: pins fail when NCBI updates them.
+## 2026-12-12 (C13b: the evidence search runs without the `claude` CLI)
+
+- `scripts/evidence/link_evidence.py run` and `check` take `--pending FILE` (the C13 route in
+  `biolean/model_calls.py`): uncached model calls are written for subagents, `fill` caches their answers, and a rerun
+  continues. The helper now takes a script's own cache file and answer field, so every answer the evidence cache held
+  before stays valid. A link that waits writes no marks row (an earlier marks.tsv keeps its rows) and the summary
+  counts `links_waiting` and `pending_calls`.
+- The stages depend on each other, so a link takes up to three rounds of answers (queries, extraction, checker), five
+  when it has HPO seed papers: those are read first, and the search starts only once they are judged.
+- Proof on G3.13b's two unrun symptom links (nigral gliosis and depression from neuroinflammation), Haiku subagents
+  as searcher and checker: four rounds (2, 2, 8 and 13 calls), then a rerun with 0 pending. 53 papers read, 13 quotes
+  proposed, all 13 found word for word in their papers, none sound. An Opus recheck of the same 13 (`check
+  --checker-model opus`, Opus subagents) also found none sound and agreed on 9 of 13 marks. Nothing counts toward
+  G3. The answers are in the shared evidence cache, so G3.13b's rerun of these links with `--searcher-model haiku`
+  costs nothing.
 
 ## 2026-12-12 (G1.9d, AQA section 3.5 plain rows)
 

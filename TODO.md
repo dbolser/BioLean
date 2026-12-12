@@ -41,14 +41,12 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | id | goal | measure | now |
 |---|---|---|---|
 | G1 | Formalise 90 percent of A-level biology in Lean | share of AQA 7402 knowledge rows (`data/alevel/spec.tsv`) whose claims all compile and, read back in English, say the whole row. OCR A and 200 mark-scheme points are checks we do not tune to | 48.5 percent: 146 of 301 AQA knowledge rows said whole by their compiled claims read back in English; 70 in part, 15 not at all, 70 with no claim (`scripts/coverage/g1.py`, Haiku judge, `docs/g1-judge.md`; a selector rerun moves it by a few rows). 143 of the 146 are in the sections written row by row (3.1: 41, G1.4; 3.2: 21, G1.9a; 3.3: 7, G1.9b; 3.4: 38, G1.9c; 3.5: 20, G1.9d; 3.6: 16, G1.9e), including every plain row of 3.2 to 3.6 but 3.5.3-5 (NPP = GPP - R, in part since G1.9e's selector rerun); 427 of the 754 terms are local and no claim has evidence yet. 121 rows are topic headings; 12 (section 3.1) are judged against 73 pinned required facts, 63 stated. Before G1.4: 0.3 percent |
-| G2 | Capture 90 percent of human immunology, with evidence, in a formal model | the lowest of five shares, each stated in Lean with a paper: immune cells (CL, 576), processes (GO, 662), genes (GO annotation, 1,364), reactions (Reactome, 1,917), inborn errors (IUIS, 559); lists in `data/immunology/` | 14.4 percent, set by cells: cells 83 of 576 (14.4; 73 without mouse evidence), processes 258 of 662 (39.0), genes 1,364 of 1,364 (by construction), reactions 1,894 of 1,917 (98.8; 505 in full), inborn errors 420 of 559 (75.1). PRs 29 to 35, 39, 43, 48, 49, 51, 52, 54, 55 and 57 |
+| G2 | Capture 90 percent of human immunology, with evidence, in a formal model | the lowest of five shares, each stated in Lean with a paper: immune cells (CL, 576), processes (GO, 662), genes (GO annotation, 1,364), reactions (Reactome, 1,917), inborn errors (IUIS, 559); lists in `data/immunology/` | 14.4 percent, set by cells: cells 83 of 576 (14.4; 73 without mouse evidence), processes 258 of 662 (39.0), genes 1,364 of 1,364 (by construction), reactions 1,894 of 1,917 (98.8; 505 in full), inborn errors 429 of 559 (76.7). PRs 29 to 35, 39, 43, 48, 49, 51, 52, 54, 55, 57 and 66 |
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 0 of 100 small. Parkinson's lowest share 9.7 percent (symptoms, 12 of 124); steps 15.8, treatments 62.1, genes 73.3 percent |
 
 ## In progress
 
-- **C13b Subagent route for `link_evidence.py`** (PR 62; Opus, 2026-12-12 12:57 UTC). A second copy (PR 64) was
-  closed as a duplicate at 13:5x. CodeRabbit is out of free reviews, so the agent may wait on a review that never comes.
-- **G2.9j GeneReviews as the paper for OMIM-only symptoms** (Opus, 2026-12-12 13:43 UTC).
+(none)
 
 ## Ready
 
@@ -62,29 +60,30 @@ Each goal needs a measure that a script can compute. The measures below are prop
 Seeded by S1 from `docs/plan-2026-12-goals.md` section 4, which has the order, what each task
 needs first, and the model tier. "after X" means X must be merged first.
 
+**Evidence search without the `claude` CLI (C13b, PR 62).** Every `link_evidence.py` task below runs through the
+pending route; add `--pending FILE` to its `run` or `check` command, then:
+
+    uv run python -m biolean.model_calls split FILE BATCHDIR          # prints each batch and its subagent brief
+    # one Agent per batch, model = the batch's file prefix (haiku, sonnet, opus), brief as printed
+    uv run python -m biolean.model_calls fill FILE BATCHDIR/haiku-01.answers.json --model haiku   # each answers file
+    # rerun the same command until it prints "0 links wait on 0 model calls"
+
+A link takes up to 3 rounds (queries, extraction, checker), 5 with seed papers; a waiting link writes no marks.
+
 Days 1 to 3:
 - **C10b Opt-in Attack2 CI on a larger runner** (code, small; after C11b). Try a manual `Attack2` job on a
   runner sized for the measured 20.8 GB Lean peak. The default CI runner measured in C10 has 15,700 MiB.
-- **C13b Subagent route for `scripts/evidence/link_evidence.py`** (code, small; from C13). Unblocks G2.9f, G2.9h,
-  G2.13d, G2.17d, G3.7, G3.8b and G3.13b without the `claude` CLI login. Its `CachedModel` keeps its own cache keys
-  (`[name, CACHE_VERSION, system, prompt, schema]`, field `output`): let `biolean.model_calls.ModelCalls` take that key
-  and record shape (keep the existing evidence cache valid), add `--pending` to `run` and `check`. A run has three
-  dependent stages (searcher queries, extraction, checker), so a pending run takes up to three rounds; a link with a
-  pending call must not be written to `marks.tsv` (write nothing for it, keep earlier rows), and the summary must say
-  how many links wait.
-- **G2.9j GeneReviews as the paper for OMIM-only symptoms** (code, small; step out for G2.9f, coordinator rule 4,
-  2026-12-12 13:xx UTC). NCBI's GeneReviews files (`ftp.ncbi.nlm.nih.gov/pub/GeneReviews/`: `NBKid_shortname_OMIM.txt`,
-  `GRshortname_NBKid_genesymbol_dzname.txt`) map OMIM diseases to chapters, each with a PMID and a clinical description.
-  Count how many of G2.9f's 53 rows have a chapter; for those, the checker reads the chapter instead of a Europe PMC
-  search. Do this before G2.9f.
-- **G2.9f Papers for the 53 OMIM diseases whose immune symptoms cite only OMIM** (bulk; from G2.9d). Symptoms still
-  cap the inborn-errors share: 131 rows have none, 76 have no step. 53 rows' OMIM diseases have immune HPO annotations,
-  but they are automatic (IEA) or cite OMIM only. Search Europe PMC for one (disease, term) pair per row with the G3.5
-  checker (`scripts/evidence/link_evidence.py`); needs the `claude` CLI login or C13b. Up to 46 rows gain (those with a step).
+- **G2.9f Papers for the 46 OMIM-disease rows still without a cited symptom** (bulk; from G2.9d, shrunk by G2.9j, PR 66).
+  55 rows have an OMIM disease but no symptom with a paper; G2.9j gave 9 a GeneReviews symptom. Of the 46 left, 5
+  had a chapter that states no candidate (FANCL, RAD51C, XRCC2, BRCA1 Fanconi subtypes; RNASEH2B Aicardi-Goutieres 2:
+  `iei_genereviews.tsv`), 2 are G2.13e's inheritance conflicts, and most are complement, MHC and combined
+  immunodeficiencies with no chapter. `iei_stated.tsv`: `symptom_papers` 0 and an OMIM disease. Search Europe PMC for
+  one (disease, term) pair per row with the G3.5 checker (`scripts/evidence/link_evidence.py`); no longer waits on the
+  login: pending route (top of Ready). Rows with a step gain.
 - **G2.9h Symptoms from case reports for the 37 inborn errors with a step but no disease** (bulk; from G2.9g).
   No database has a disease for them (OMIM, MONDO, Orphanet June 2026; `iei_stated.tsv` `none`, `conflict`,
   `ambiguous` with `step_papers` > 0). Find the gene's first case report in Europe PMC and check one immune symptom
-  with the G3.5 checker (`scripts/evidence/link_evidence.py`); needs the `claude` CLI login or C13b. Up to 37 rows gain.
+  with the G3.5 checker (`scripts/evidence/link_evidence.py`); no longer waits on the login: pending route (top of Ready). Up to 37 rows gain.
   Step out first (coordinator rule 4, 2026-12-12 09:5x UTC): UniProt's "Involvement in disease" notes name the
   disease and cite the case report (ECO:0000269) for most IEI genes; G2.13 fetches them. Use those PMIDs as the
   case reports before any Europe PMC search. G2.13 (PR 51) result: the set is now 42 rows (5 rows gained a UniProt
@@ -93,12 +92,16 @@ Days 1 to 3:
   disease (APOL1 glomerulosclerosis, PMVK porokeratosis, PSMD12 Stankiewicz-Isidor): check fit before use.
   G2.13b (PR 54): the set is now 45 rows (ALPI, RHBDF2 and SRP19 gained a Reactome step).
   G2.13c (PR 57): 42 remain. Start OAS1, OAS2 and RNASEL deficiency from their shared MIS-C report (PMID 36538032).
+- **G2.9k Subtype-specific GeneReviews statements** (small; from G2.9j). All 12 GeneReviews symptoms rest on a
+  chapter's statement about its whole disorder ("FA", "DC/TBD"). For rare subtypes (FANCE, CTC1 Coats plus) check the
+  subtype's own case report before G2.7's paper audit trusts them; drop any the case report contradicts.
 - **G2.13e Symptoms for the two reviewed inheritance conflicts** (small, from G2.13c). Check HPO or DisMech for
   phenotypes specific to IL1R1 CRMO3 (PMID 37315560) and recessive STING1 SAVI (PMID 36275728). Up to 2 rows gain.
 - **G2.13d Steps from papers for the last 9 step-less inborn errors with a symptom** (bulk, small; from G2.13b). FAT4,
   PAX1, SAMD9L, SASH3, SP110, ZBTB24 (no experimental GO, no cited UniProt Function note, no Reactome reaction) and the
   RNA genes RNU4ATAC, RNU7-1, SNORA31 (GO has only IEA lines or none). Each needs one paper showing what the gene
-  product does, checked with the G3.5 checker (`scripts/evidence/link_evidence.py`); needs the `claude` CLI login or C13b.
+  product does, checked with the G3.5 checker (`scripts/evidence/link_evidence.py`); no longer waits on the login: pending route
+  (top of Ready).
   Step out first: UniProt's disease notes for these genes cite the case reports (`iei_uniprot.tsv`), which often
   show the molecular defect. Up to 9 rows gain.
 - **G2.9i Three remaining ambiguous rows** (from G2.9g and G2.13c). POLR3A and SH2B3 fit no available candidate
@@ -117,8 +120,8 @@ Days 1 to 3:
   conventional dendritic cell, natural and CD8 CD25 regulatory T cells, tonsil centroblast, transitional and T1 B cells,
   MAIT cell, uterine NK 1 and 2: phrase and GO term are pinned in `data/immunology/cell_def_functions.tsv`. Search
   Europe PMC beyond the cited papers with the G3.5 searcher (`scripts/evidence/link_evidence.py`), one link per cell
-  (`cell capable_of process`); Haiku checks, Opus rechecks, species recorded. Up to 11 cells. Needs the `claude` CLI
-  login or C13b (the search is `link_evidence.py`).
+  (`cell capable_of process`); Haiku checks, Opus rechecks, species recorded. Up to 11 cells. No longer waits on the
+  `claude` CLI login: pending route (top of Ready).
 - **G2.17e The other 160 cells have no function in their definition** (step out first; from G2.17b). Rule 4 is spent
   for them (G2.17, G2.17b). Most are marker-defined subsets (CD38-positive naive B cell, DN2b thymocyte). Before any
   search, ask Dan whether a marker-defined subset may take its parent's function (the is_a question under Blocked): it
@@ -192,14 +195,19 @@ Days 6 to 10:
   (the earlier estimate was 56; see `docs/g3-joins.md`).
   Models (G3.6): `run --searcher-model haiku --checker-model haiku --link-workers 5`, then Opus re-checks the
   quotes marked sound (`check --checker-model opus`); about $2 search and $4 re-check for the batch.
+  No longer waits on the `claude` CLI login: add `--pending FILE` to both commands (pending route, top of Ready).
 - **G3.8b Parkinson's: the last genes and treatments** (bulk; G3.8 merged, ready). Genes 11 of 15, treatments 18 of
   29. One paper short: LRRK2, FBXO7, VPS13C, MAPT, ropinirole, biperiden. No sound quote: istradefylline,
   trihexyphenidyl, benztropine. Not searched: atropine, ethopropazine, methixene, orphenadrine, procyclidine.
   Next step: add the 5 unsearched drugs to `data/evidence/parkinsons_join_links.json` (resting tremor, as
   trihexyphenidyl), rerun with `--max-papers 48` for the 9 short links (cached papers cost nothing), at most 5
-  searches side by side (Europe PMC answered 503 at 14). Commands: `docs/g3-joins.md`, "How to rerun".
-- **G3.13b Parkinson's: the next symptoms** (bulk; G3.13 merged; needs the `claude` CLI login or C13b).
-  Next step: run the 2 links that did not run (`--ids S-nigralGliosis,S-depression`), then the 16 one paper short or
+  searches side by side (Europe PMC answered 503 at 14). Commands: `docs/g3-joins.md`, "How to rerun", plus
+  `--pending FILE` (no longer waits on the `claude` CLI login: pending route, top of Ready). The default searcher is
+  Sonnet: answer its batches with Sonnet subagents, or pass `--searcher-model haiku` (G3.6 setup).
+- **G3.13b Parkinson's: the next symptoms** (bulk; G3.13 merged; no longer waits on the login: pending route, top
+  of Ready). C13b already ran the 2 unrun links (`--ids S-nigralGliosis,S-depression`) with Haiku searcher and checker
+  through the pending route: 0 of 13 quotes sound, Opus recheck agreed; rerunning G3.13's command with
+  `--searcher-model haiku --checker-model haiku --pending FILE` for those ids is free (cached). Next step: the 16 one paper short or
   below after review (dementia, akinesia, pill-rolling tremor, dystonia, hypomimic face, shuffling gait, hypokinesia, monotonic speech, micrographia, weak voice, urinary urgency,
   hallucinations, mental deterioration, hyposmia, anosmia, dysphagia) with `--max-papers 48` (cached papers are free).
   Then add links for the next symptoms by HPO subtype count (`docs/g3-joins.md`, "G3.13"): sleep disturbance, anxiety,
@@ -306,11 +314,10 @@ Any time:
 - **Override IUIS's OMIM id for TRAF3 haploinsufficiency (from G2.9g, PR 49)?** IUIS gives OMIM 614849, which HPO
   annotates with herpes simplex encephalitis; 621096 carries the autoimmunity. Overriding it (a small hand-correction
   file) would also let TRAF3's encephalitis row take 614849 (+1 share). Recommendation: yes, with the correction cited.
-- **The `claude` CLI login has expired (from G3.13, 2026-12-12).** Every evidence search and judge script calls
-  `claude -p`; it now answers "this login reached its time limit and cannot be renewed". Run `claude auth login`, or
-  `claude setup-token` and set `CLAUDE_CODE_OAUTH_TOKEN` for unattended jobs. No task waits on it any more for the
-  G1 judge, the selector and `def_functions.py`: they take `--pending` (C13, `biolean/model_calls.py`), and subagents
-  answer the calls. The `link_evidence.py` tasks (G2.9f, G2.9h, G2.13d, G2.17d, G3.7, G3.8b, G3.13b) wait on it or C13b.
+- **The `claude` CLI login has expired (from G3.13, 2026-12-12); no longer blocking.** `claude -p` answers "this login
+  reached its time limit and cannot be renewed". No task waits on it: the G1 judge, the selector, `def_functions.py`
+  (C13) and `link_evidence.py` (C13b, PR 62) all take `--pending`, and subagents answer the calls. Renewing it
+  (`claude auth login`, or `claude setup-token` and `CLAUDE_CODE_OAUTH_TOKEN`) would only make unattended runs simpler.
 - **Do mouse papers count for the cells share (from G2.17)?** MGI's GO annotations give 8 more cells a function, each
   stated for the cell in mouse with mouse evidence (share 69 to 77); G2.17b adds 3 more on mouse evidence (83 with
   mouse, 72 without). The plan (2.3) proposed counting a human statement
@@ -413,6 +420,11 @@ Any time:
   of 13: 14 plain rows, 3.1.2-1, 3.1.4.2-5; less 3.1.6-5, 3.2.3-6 and 3.5.3-5 (NPP = GPP - R gained a claim and is now
   in part for both judges). Merged after G1.9d: rebased, selector (162 rows) and judges rerun through subagents. Haiku
   subagents drop about 1 call a run, so rerun the pending step until it says 0 wait.
+- 2026-12-12 pull request 66 (G2.9j, Opus 5.5): GeneReviews as the paper for OMIM-only symptoms. **Share 420 to
+  429 of 559 (76.7 percent).** NCBI maps 14 of G2.9f's 55 rows (13 diseases) to 6 chapters; 6 more only by gene,
+  another disorder. Haiku checked 48 (disease, term) pairs against the chapters' clinical sections with word-for-word
+  quotes; Opus kept 12 of 17 (8 diseases, 9 rows: FANCA, FANCE, DKC1, RTEL1 x2, CTC1, SBDS, PTEN, CFH). All rest on
+  whole-disorder statements (G2.9k). Subagent route; about 0.36 M Haiku and 0.04 M Opus subagent tokens.
 - 2026-12-12 pull request 41 (G1.11b, Opus 5.5, landed by Gemini Neon and the coordinator): Kimball `now` and
   `with_context` claims to Lean. **152 of 1,944 compile** (`BioLean.Lib.TextbookClaimsKimball.*`). Not yet selectable by
   the G1 selector (`NOT_YET_SELECTABLE` in `scripts/coverage/select_claims.py`); G1 unchanged until G1.11e.
@@ -422,6 +434,8 @@ Any time:
   fermentation regenerating NAD, 3 NADH per Krebs turn), 2 kept. One round of fixes closed the 2 rows Opus first found
   short. Gain of 21: 20 plain rows and 3.4.3-5; none lost. Rebased on G1.9b; selector (146 rows), Haiku and Opus reran
   through the subagent route; Opus re-judged the changed rows of 3.1 to 3.4 (3.1 now 42 whole for Opus).
+- 2026-12-12 pull request 62 (C13b, Opus): `link_evidence.py run` and `check` take `--pending`, on the old cache
+  keys. Proof on G3.13b's 2 unrun links with Haiku and Opus subagents: 4 rounds, 13 quotes, 0 sound; nothing for G3.
 - 2026-12-12 pull request 63 (G1.9b, Opus 5.5): AQA section 3.3 plain rows. **G1 33.9 to 37.2 percent (102 to 112
   of 301); all 5 plain rows of 3.3 said whole** by Haiku and by Opus (only 5 of 3.3's 26 knowledge rows are plain). 91
   claims, all compiled. An Opus review read the 92 claims as universals: 25 fixed (bare claims false for some member,
