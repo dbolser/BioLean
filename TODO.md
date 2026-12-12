@@ -259,6 +259,8 @@ Any time:
   OMIM and Orphanet records. **Rule 5 sample:** Haiku agreed with Opus 5.5's blind reference on 18 of 20 ($0.02;
   wrong on CHUK); the reference stands where they differ. 16 stay unmatched, mostly with no record of their IUIS
   disease. 294 rows carry Orphanet ids for G2.9d; HPO's Orphanet annotations cite no paper.
+- 2026-12-12 pull request 31 (C1, GPT-6.2 Sol): use 5,000-statement modules for G2.8. The 20,000-statement
+  build took 61.35 s at 3.61 GiB, versus 57.53 s at 4.80 GiB for one module. `docs/c1-scale-test.md`.
 - 2026-12-12 pull request 29 (G2.12, was the first G2.10; Opus 5.5): papers for the cells from CL's own
   definitions. 358 of 576 cells have a `def:` line citing a PMID (329 papers); each is now an evidence item on
   every statement of its cell. **Cells share 52 of 576 (9.0 percent)**, checked by the kernel
