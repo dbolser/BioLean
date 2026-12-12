@@ -45,11 +45,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
-- **C8** Build queue bottleneck. Opus 5.5, delegated worktree, started 2026-12-12 02:52 UTC. Note: GitHub has no Lean build check today (only bot reviews), so "leave the full build to CI" needs a CI job first.
-- **G1.10** Kimball extractor and 30-claim sample. Opus 5.5, delegated worktree, started 2026-12-12 05:xx UTC.
-- Coordinator note 04:52 UTC: C8, C9, G2.9 and G2.6 all wait on the one build lock. C8's full build
-  has held it 52 min (Stress/Attack2 modules, 5 to 8 GB each). No new Lean-building task until C8 lands.
-  C8 update 05:30 UTC: that build filled the shared cache; use `scripts/dev/lake.sh` (rule 6) from now on.
+(none)
 
 ## Ready
 
@@ -144,13 +140,14 @@ Days 10 to 14:
 - **G1.16 G1 script follows the 2026-12-12 headline** (code, small). Headline = AQA knowledge rows
   plus biology-formula maths rows; practical skills and the about 12 skill-like knowledge rows
   reported beside. Update the G1 coverage script from G1.2 and the Goals table's G1 cells.
-- **G1.10 Textbook pages for untouched A-level topics, from Kimball's *Biology*** (code, then bulk;
-  G1.15 done, ready). Source: the LibreTexts copy of Kimball's *Biology* (CC BY 3.0, no AI clause; one
-  request per 5 seconds), not OpenStax. Write a new extractor, then take the units for the untouched
-  topics in `docs/alevel-baseline.md` section 5: Unit 8 (inheritance), 11 and the gene-technology pages
-  of 5 (genomes, PCR, cloning), 16 (plants), 17 (ecology), 18 and 19 (evolution, taxonomy), 1 and 2
-  (water). Check each unit's page list first. Kimball is thin on biodiversity, succession and sampling
-  (3.4.6, 3.7.4). Rule 5: sample 30 claims before the bulk run. `docs/g1-cc-by-textbooks.md`.
+- **G1.10b Kimball bulk run: claims from the nine target units** (bulk, Haiku 5.5; G1.10 merged,
+  ready). `uv run python scripts/textbook/extract_kimball.py --units 1 2 5 8 11 16 17 18 19` (text cached
+  locally, else about 15 min), then `kimball_claims.py extract --model claude-haiku-5-5` per unit over the
+  pages in `data/textbook/kimball/pages.tsv` (158 pages, 136,000 words). Cost about $1.60 at $0.012 per
+  1,000 words, plus about $2.50 for `compare` on 30 claims a unit with an Opus reference and judge; stop a
+  unit below 25 of 30 true to text. Skip past-A-level pages (8.3, 8.7, 8.8, most of 19's organism profiles).
+  Consider adding 7.6 (sex linkage), 15.11 (taxes and kineses), 20.5 (chi-squared). Then grounding and
+  the round-2 fields as for OpenStax. `docs/g1-cc-by-textbooks.md`, "G1.10".
 - **G1.11 Compile the A-level rows OpenStax already states** (code; after G1.2). Rows with
   `all_textbook_status=covered` but Lean `status` not `covered` in `data/alevel/mapping.tsv`.
 - **G1.9 AQA sections 3.2 to 3.8** (bulk; after G1.4, C6). One task each, a to g.
@@ -248,6 +245,13 @@ Any time:
 
 ## Done (last 7 days)
 
+- 2026-12-12 pull request 28 (G1.10, Opus 5.5): Kimball extractor (`scripts/textbook/extract_kimball.py`,
+  `kimball_claims.py`); `data/textbook/kimball/pages.tsv` has URL, licence and attribution for 158 pages of
+  the nine target units (136,000 words, all CC BY 3.0). Unit numbers on the board were right; PCR and
+  cloning are in 11, not 5. LibreTexts section pages link only their first subpage (the extractor reads the
+  full list). **Rule 5 sample** (8.1 and 8.4, 30 Opus claims, Opus judge): Haiku states 23 of 30 and all 26
+  of its claims are true to the text ($0.023); Sonnet 24 of 30, 14 of 15 ($0.14); Opus $0.41. Haiku chosen;
+  bulk run is G1.10b. Judge noise about 3 in 30.
 - 2026-12-12 pull request 25 (G2.6, Fable 5.2): Reactome probe, 100 of the 1,917 reactions (seed 20261212).
   **27 stated in full, 73 with loss, 0 not at all;** 95 cite a paper. Lost: residue position (56), fragment
   range (18), candidate set members (12), participants with no outside id (19). Stoichiometry, compartment,
@@ -258,7 +262,6 @@ Any time:
   A fresh worktree's full build: 4.5 seconds, nothing compiled (before: every worktree compiled its own
   copy, 30 to 60 minutes under the lock); a one-line leaf change 3.8 seconds. A core-file change still
   costs: `Evidence.lean` recompiled 72 modules in 63 minutes. One `lean` peaked at 20.8 GB, so one lock slot.
-
 - 2026-12-12 pull request 27 (G2.9, Opus 5.5): inborn errors of immunity as Lean rows
   (`BioLean/Lib/Immune/IEI*.lean`, `scripts/immunology/import_iei.py`). **Share 176 of 559 (31.5 percent)**: a
   broken step (G2.3's GO statements, reused) and an immune symptom (HPO phenotype.hpoa, PMID), each with a paper.

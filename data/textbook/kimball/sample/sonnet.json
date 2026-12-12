@@ -1,0 +1,3699 @@
+[
+ {
+  "id": "kimball-8.1-s1-1",
+  "page": "8.1",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.01%3A_Mendel's_Monohybrid_Crosses",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 1,
+  "heading": "",
+  "source": "Gregor Mendel (1822-1884) was an Austrian monk who discovered the basic rules of inheritance.",
+  "claim": null,
+  "kind": "other",
+  "bin": "not_claim",
+  "missing_construct": null,
+  "entities": [],
+  "relation": null,
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "cost_usd": 0.078481
+ },
+ {
+  "id": "kimball-8.1-s2-1",
+  "page": "8.1",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.01%3A_Mendel's_Monohybrid_Crosses",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 2,
+  "heading": "",
+  "source": "From 1858 to 1866, he bred garden peas in his monastery garden and analyzed the offspring of these matings.",
+  "claim": null,
+  "kind": "other",
+  "bin": "not_claim",
+  "missing_construct": null,
+  "entities": [],
+  "relation": null,
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.1-s3-1",
+  "page": "8.1",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.01%3A_Mendel's_Monohybrid_Crosses",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 3,
+  "heading": "",
+  "source": "The garden pea was good choice of experimental organism because many varieties were available that bred true for clear-cut, qualitative traits like seed texture (round vs wrinkled); seed color (green vs yellow); flower color (white vs purple); tall vs dwarf growth habit; and three others that also varied in a qualitative — rather than quantitative — way.",
+  "claim": "Many garden pea varieties bred true for clear-cut qualitative traits such as seed texture, seed color, flower color and growth habit.",
+  "kind": "structural",
+  "bin": "missing_construct",
+  "missing_construct": "has_property",
+  "entities": [
+   {
+    "text": "garden pea",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "qualitative trait",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "variety",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "bred true for",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.1-s4-1",
+  "page": "8.1",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.01%3A_Mendel's_Monohybrid_Crosses",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 4,
+  "heading": "",
+  "source": "Furthermore, peas are normally self-pollinated because the stamens and carpels are enclosed within the petals.",
+  "claim": "Peas are normally self-pollinated.",
+  "kind": "other",
+  "bin": "missing_construct",
+  "missing_construct": "has_property",
+  "entities": [
+   {
+    "text": "pea",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "self-pollination",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "is",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.1-s4-2",
+  "page": "8.1",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.01%3A_Mendel's_Monohybrid_Crosses",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 4,
+  "heading": "",
+  "source": "Furthermore, peas are normally self-pollinated because the stamens and carpels are enclosed within the petals.",
+  "claim": "In peas the stamens and carpels are enclosed within the petals.",
+  "kind": "structural",
+  "bin": "missing_construct",
+  "missing_construct": "located_in",
+  "entities": [
+   {
+    "text": "pea",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "stamen",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "carpel",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "petal",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "enclosed within",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.1-s5-1",
+  "page": "8.1",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.01%3A_Mendel's_Monohybrid_Crosses",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 5,
+  "heading": "",
+  "source": "By removing the stamens from unripe flowers, Mendel could brush pollen from another variety on the carpels when they ripened.",
+  "claim": "Removing the stamens from unripe pea flowers allows pollen from another variety to be brushed onto the carpels when they ripen.",
+  "kind": "procedural",
+  "bin": "missing_construct",
+  "missing_construct": "sequence",
+  "entities": [
+   {
+    "text": "stamen",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "pollen",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "carpel",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "pea flower",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "enables cross-pollination",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.1-s6-1",
+  "page": "8.1",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.01%3A_Mendel's_Monohybrid_Crosses",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 6,
+  "heading": "The First Cross",
+  "source": "Mendel crossed a pure-breeding round-seeded variety with a pure-breeding wrinkled-seeded one.",
+  "claim": null,
+  "kind": "procedural",
+  "bin": "not_claim",
+  "missing_construct": null,
+  "entities": [],
+  "relation": null,
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.1-s7-1",
+  "page": "8.1",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.01%3A_Mendel's_Monohybrid_Crosses",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 7,
+  "heading": "The First Cross",
+  "source": "The parents (designated the P generation) were pure-breeding because each was homozygous for the alleles at the gene locus (on chromosome 7) controlling seed texture (RR for round; rr for wrinkled).",
+  "claim": "The P generation parents were pure-breeding because each was homozygous for the alleles at the seed texture gene locus.",
+  "kind": "other",
+  "bin": "missing_construct",
+  "missing_construct": "necessity",
+  "entities": [
+   {
+    "text": "P generation",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "homozygote",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "allele",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "gene locus",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "pure-breeding because homozygous",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.1-s7-2",
+  "page": "8.1",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.01%3A_Mendel's_Monohybrid_Crosses",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 7,
+  "heading": "The First Cross",
+  "source": "The parents (designated the P generation) were pure-breeding because each was homozygous for the alleles at the gene locus (on chromosome 7) controlling seed texture (RR for round; rr for wrinkled).",
+  "claim": "The gene locus controlling seed texture in pea is on chromosome 7.",
+  "kind": "structural",
+  "bin": "missing_construct",
+  "missing_construct": "located_in",
+  "entities": [
+   {
+    "text": "gene locus",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "seed texture",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "chromosome 7",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "Pisum sativum",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "located_in",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.1-s7-3",
+  "page": "8.1",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.01%3A_Mendel's_Monohybrid_Crosses",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 7,
+  "heading": "The First Cross",
+  "source": "The parents (designated the P generation) were pure-breeding because each was homozygous for the alleles at the gene locus (on chromosome 7) controlling seed texture (RR for round; rr for wrinkled).",
+  "claim": "Round pea seeds have genotype RR and wrinkled pea seeds have genotype rr.",
+  "kind": "definitional",
+  "bin": "missing_construct",
+  "missing_construct": "is_a",
+  "entities": [
+   {
+    "text": "round seed",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "wrinkled seed",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "RR",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "rr",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "has genotype",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.1-s8-1",
+  "page": "8.1",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.01%3A_Mendel's_Monohybrid_Crosses",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 8,
+  "heading": "The First Cross",
+  "source": "All the peas produced in the second or hybrid generation were round.",
+  "claim": "All peas of the hybrid generation from a round by wrinkled cross were round.",
+  "kind": "quantitative",
+  "bin": "missing_construct",
+  "missing_construct": "universal_quantifier",
+  "entities": [
+   {
+    "text": "hybrid generation",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "round pea",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "are",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.1-s9-1",
+  "page": "8.1",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.01%3A_Mendel's_Monohybrid_Crosses",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 9,
+  "heading": "The First Cross",
+  "source": "All the peas of this F1 generation have an Rr genotype.",
+  "claim": "All peas of the F1 generation have the Rr genotype.",
+  "kind": "other",
+  "bin": "missing_construct",
+  "missing_construct": "universal_quantifier",
+  "entities": [
+   {
+    "text": "F1 generation",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "Rr genotype",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "have genotype",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.1-s10-1",
+  "page": "8.1",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.01%3A_Mendel's_Monohybrid_Crosses",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 10,
+  "heading": "The First Cross",
+  "source": "All the haploid sperm and eggs produced by meiosis received one chromosome 7.",
+  "claim": "All haploid sperm and eggs produced by meiosis received one chromosome 7.",
+  "kind": "process_description",
+  "bin": "missing_construct",
+  "missing_construct": "universal_quantifier",
+  "entities": [
+   {
+    "text": "sperm",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "egg",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "meiosis",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "chromosome 7",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "receive",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.1-s11-1",
+  "page": "8.1",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.01%3A_Mendel's_Monohybrid_Crosses",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 11,
+  "heading": "The First Cross",
+  "source": "All the zygotes received one R allele (from the round parent) and one r allele (from the wrinkled parent).",
+  "claim": "All zygotes received one R allele from the round parent and one r allele from the wrinkled parent.",
+  "kind": "process_description",
+  "bin": "missing_construct",
+  "missing_construct": "universal_quantifier",
+  "entities": [
+   {
+    "text": "zygote",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "R allele",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "r allele",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "receive",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.1-s12-1",
+  "page": "8.1",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.01%3A_Mendel's_Monohybrid_Crosses",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 12,
+  "heading": "The First Cross",
+  "source": "Because the round trait is dominant, the phenotype of all the seeds was round.",
+  "claim": "Because the round trait is dominant, all F1 seeds had the round phenotype.",
+  "kind": "effect",
+  "bin": "missing_construct",
+  "missing_construct": "necessity",
+  "entities": [
+   {
+    "text": "dominant trait",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "round phenotype",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "F1 seed",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "causes",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.1-s13-1",
+  "page": "8.1",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.01%3A_Mendel's_Monohybrid_Crosses",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 13,
+  "heading": "The Second Cross",
+  "source": "Mendel then allowed his hybrid peas to self-pollinate.",
+  "claim": null,
+  "kind": "procedural",
+  "bin": "not_claim",
+  "missing_construct": null,
+  "entities": [],
+  "relation": null,
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.1-s14-1",
+  "page": "8.1",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.01%3A_Mendel's_Monohybrid_Crosses",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 14,
+  "heading": "The Second Cross",
+  "source": "The wrinkled trait — which had disappeared in his hybrid generation — reappeared in 25% of the new crop of peas.",
+  "claim": "The wrinkled trait, absent in the hybrid generation, reappeared in 25% of the peas from self-pollinated hybrids.",
+  "kind": "quantitative",
+  "bin": "missing_construct",
+  "missing_construct": "ratio",
+  "entities": [
+   {
+    "text": "wrinkled trait",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "hybrid pea",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "reappears in",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.1-s15-1",
+  "page": "8.1",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.01%3A_Mendel's_Monohybrid_Crosses",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 15,
+  "heading": "The Second Cross",
+  "source": "Random union of equal numbers of R and r gametes produced an F2 generation with 25% RR and 50% Rr — both with the round phenotype — and 25% rr with the wrinkled phenotype.",
+  "claim": "Random union of equal numbers of R and r gametes produced an F2 generation with 25% RR, 50% Rr and 25% rr.",
+  "kind": "quantitative",
+  "bin": "missing_construct",
+  "missing_construct": "ratio",
+  "entities": [
+   {
+    "text": "R gamete",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "r gamete",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "F2 generation",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "produces ratio",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.1-s15-2",
+  "page": "8.1",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.01%3A_Mendel's_Monohybrid_Crosses",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 15,
+  "heading": "The Second Cross",
+  "source": "Random union of equal numbers of R and r gametes produced an F2 generation with 25% RR and 50% Rr — both with the round phenotype — and 25% rr with the wrinkled phenotype.",
+  "claim": "RR and Rr F2 peas have the round phenotype and rr F2 peas have the wrinkled phenotype.",
+  "kind": "definitional",
+  "bin": "missing_construct",
+  "missing_construct": "is_a",
+  "entities": [
+   {
+    "text": "RR",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "Rr",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "rr",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "round phenotype",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "wrinkled phenotype",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "has phenotype",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.1-s16-1",
+  "page": "8.1",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.01%3A_Mendel's_Monohybrid_Crosses",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 16,
+  "heading": "The Third Cross",
+  "source": "Mendel then allowed some of each phenotype in the F2 generation to self-pollinate.",
+  "claim": null,
+  "kind": "procedural",
+  "bin": "not_claim",
+  "missing_construct": null,
+  "entities": [],
+  "relation": null,
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.1-s17-1",
+  "page": "8.1",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.01%3A_Mendel's_Monohybrid_Crosses",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 17,
+  "heading": "The Third Cross",
+  "source": "His results: All the wrinkled seeds in the F2 generation produced only wrinkled seeds in the F3.; One-third (193/565) of the round F1 seeds produced only round seeds in the F3 generation, but; two-thirds (372/565) of them produced both types of seeds in the F3 and — once again — in a 3:1 ratio.",
+  "claim": "All wrinkled F2 seeds produced only wrinkled seeds in the F3.",
+  "kind": "quantitative",
+  "bin": "missing_construct",
+  "missing_construct": "universal_quantifier",
+  "entities": [
+   {
+    "text": "wrinkled seed",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "F3 generation",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "produce",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.1-s17-2",
+  "page": "8.1",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.01%3A_Mendel's_Monohybrid_Crosses",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 17,
+  "heading": "The Third Cross",
+  "source": "His results: All the wrinkled seeds in the F2 generation produced only wrinkled seeds in the F3.; One-third (193/565) of the round F1 seeds produced only round seeds in the F3 generation, but; two-thirds (372/565) of them produced both types of seeds in the F3 and — once again — in a 3:1 ratio.",
+  "claim": "One-third (193/565) of round F2 seeds produced only round seeds in the F3.",
+  "kind": "quantitative",
+  "bin": "missing_construct",
+  "missing_construct": "ratio",
+  "entities": [
+   {
+    "text": "round seed",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "F3 generation",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "produce",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.1-s17-3",
+  "page": "8.1",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.01%3A_Mendel's_Monohybrid_Crosses",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 17,
+  "heading": "The Third Cross",
+  "source": "His results: All the wrinkled seeds in the F2 generation produced only wrinkled seeds in the F3.; One-third (193/565) of the round F1 seeds produced only round seeds in the F3 generation, but; two-thirds (372/565) of them produced both types of seeds in the F3 and — once again — in a 3:1 ratio.",
+  "claim": "Two-thirds (372/565) of round F2 seeds produced both round and wrinkled seeds in a 3:1 ratio in the F3.",
+  "kind": "quantitative",
+  "bin": "missing_construct",
+  "missing_construct": "ratio",
+  "entities": [
+   {
+    "text": "round seed",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "wrinkled seed",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "F3 generation",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "produce ratio",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.1-s18-1",
+  "page": "8.1",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.01%3A_Mendel's_Monohybrid_Crosses",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 18,
+  "heading": "The Third Cross",
+  "source": "One-third of the round seeds and all of the wrinkled seeds in the F2 generation were homozygous and produced only seeds of the same phenotype.",
+  "claim": "One-third of round F2 seeds and all wrinkled F2 seeds were homozygous and produced only seeds of the same phenotype.",
+  "kind": "quantitative",
+  "bin": "missing_construct",
+  "missing_construct": "ratio",
+  "entities": [
+   {
+    "text": "round seed",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "wrinkled seed",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "homozygote",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "are",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.1-s19-1",
+  "page": "8.1",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.01%3A_Mendel's_Monohybrid_Crosses",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 19,
+  "heading": "The Third Cross",
+  "source": "But two thirds of the round seeds in the F2 were heterozygous and their self-pollination produced both phenotypes in the ratio of a typical F1 cross.",
+  "claim": "Two-thirds of round F2 seeds were heterozygous and their self-pollination produced both phenotypes in the ratio of a typical F1 cross.",
+  "kind": "quantitative",
+  "bin": "missing_construct",
+  "missing_construct": "ratio",
+  "entities": [
+   {
+    "text": "round seed",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "heterozygote",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "self-pollination",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "produces both phenotypes",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.1-s20-1",
+  "page": "8.1",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.01%3A_Mendel's_Monohybrid_Crosses",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 20,
+  "heading": "Phenotype ratios are approximate",
+  "source": "The union of sperm and eggs is random.",
+  "claim": "The union of sperm and eggs is random.",
+  "kind": "other",
+  "bin": "missing_construct",
+  "missing_construct": "has_property",
+  "entities": [
+   {
+    "text": "sperm",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "egg",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "fertilization",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "is",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.1-s21-1",
+  "page": "8.1",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.01%3A_Mendel's_Monohybrid_Crosses",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 21,
+  "heading": "Phenotype ratios are approximate",
+  "source": "So the pod in the color photo () — with its 9 smooth seeds and 3 wrinkled seeds! — represents something of a statistical fluke.",
+  "claim": "A pod with 9 smooth seeds and 3 wrinkled seeds is a statistical fluke.",
+  "kind": "other",
+  "bin": "missing_construct",
+  "missing_construct": "has_property",
+  "entities": [
+   {
+    "text": "pod",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "smooth seed",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "wrinkled seed",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "is",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.1-s22-1",
+  "page": "8.1",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.01%3A_Mendel's_Monohybrid_Crosses",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 22,
+  "heading": "Phenotype ratios are approximate",
+  "source": "As the size of the sample gets larger, however, chance deviations become minimized and the ratios approach the theoretical predictions more closely.",
+  "claim": "As sample size increases, chance deviations are minimized and ratios approach theoretical predictions more closely.",
+  "kind": "effect",
+  "bin": "now",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "sample size",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "chance deviation",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "decreases",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.1-s23-1",
+  "page": "8.1",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.01%3A_Mendel's_Monohybrid_Crosses",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 23,
+  "heading": "Phenotype ratios are approximate",
+  "source": "The table shows the actual seed production by ten of Mendel's F1 plants.",
+  "claim": null,
+  "kind": "other",
+  "bin": "not_claim",
+  "missing_construct": null,
+  "entities": [],
+  "relation": null,
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.1-s24-1",
+  "page": "8.1",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.01%3A_Mendel's_Monohybrid_Crosses",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 24,
+  "heading": "Phenotype ratios are approximate",
+  "source": "While his individual plants deviated widely from the expected 3:1 ratio, the group as a whole approached it quite closely.",
+  "claim": "Individual F1 plants deviated widely from the expected 3:1 ratio, but the group as a whole approached it closely.",
+  "kind": "quantitative",
+  "bin": "missing_construct",
+  "missing_construct": "ratio",
+  "entities": [
+   {
+    "text": "F1 plant",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "3:1 ratio",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "deviates from",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.1-s25-1",
+  "page": "8.1",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.01%3A_Mendel's_Monohybrid_Crosses",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 25,
+  "heading": "Mendel's Hypothesis",
+  "source": "To explain his results, Mendel formulated a hypothesis that included the following: In the organism there is a pair of factors that controls the appearance of a given characteristic.",
+  "claim": "In an organism a pair of factors controls the appearance of a given characteristic.",
+  "kind": "structural",
+  "bin": "missing_construct",
+  "missing_construct": "has_part",
+  "entities": [
+   {
+    "text": "factor",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "characteristic",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "organism",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "controls",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.1-s26-1",
+  "page": "8.1",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.01%3A_Mendel's_Monohybrid_Crosses",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 26,
+  "heading": "Mendel's Hypothesis",
+  "source": "(We call them genes.); The organism inherits these factors from its parents, one from each.; Each is transmitted from generation to generation as a discrete, unchanging unit.",
+  "claim": "Factors are called genes.",
+  "kind": "definitional",
+  "bin": "missing_construct",
+  "missing_construct": "is_a",
+  "entities": [
+   {
+    "text": "factor",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "gene",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "is_a",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.1-s26-2",
+  "page": "8.1",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.01%3A_Mendel's_Monohybrid_Crosses",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 26,
+  "heading": "Mendel's Hypothesis",
+  "source": "(We call them genes.); The organism inherits these factors from its parents, one from each.; Each is transmitted from generation to generation as a discrete, unchanging unit.",
+  "claim": "An organism inherits one factor from each of its parents.",
+  "kind": "process_description",
+  "bin": "missing_construct",
+  "missing_construct": "ratio",
+  "entities": [
+   {
+    "text": "organism",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "factor",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "parent",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "inherits from",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.1-s26-3",
+  "page": "8.1",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.01%3A_Mendel's_Monohybrid_Crosses",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 26,
+  "heading": "Mendel's Hypothesis",
+  "source": "(We call them genes.); The organism inherits these factors from its parents, one from each.; Each is transmitted from generation to generation as a discrete, unchanging unit.",
+  "claim": "Each factor is transmitted from generation to generation as a discrete, unchanging unit.",
+  "kind": "process_description",
+  "bin": "missing_construct",
+  "missing_construct": "has_property",
+  "entities": [
+   {
+    "text": "factor",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "transmitted as discrete unit",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.1-s27-1",
+  "page": "8.1",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.01%3A_Mendel's_Monohybrid_Crosses",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 27,
+  "heading": "Mendel's Hypothesis",
+  "source": "(The wrinkled seeds in the F2 generation were no less wrinkled than those in the P generation although they had passed through the round-seeded F1 generation.); When the gametes are formed, the factors separate and are distributed as units to each gamete.",
+  "claim": "Wrinkled seeds in the F2 generation were no less wrinkled than those in the P generation.",
+  "kind": "other",
+  "bin": "missing_construct",
+  "missing_construct": "comparison",
+  "entities": [
+   {
+    "text": "wrinkled seed",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "F2 generation",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "P generation",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "equal to",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.1-s27-2",
+  "page": "8.1",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.01%3A_Mendel's_Monohybrid_Crosses",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 27,
+  "heading": "Mendel's Hypothesis",
+  "source": "(The wrinkled seeds in the F2 generation were no less wrinkled than those in the P generation although they had passed through the round-seeded F1 generation.); When the gametes are formed, the factors separate and are distributed as units to each gamete.",
+  "claim": "When gametes are formed, the factors separate and are distributed as units to each gamete.",
+  "kind": "process_description",
+  "bin": "missing_construct",
+  "missing_construct": "sequence",
+  "entities": [
+   {
+    "text": "factor",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "gamete",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "segregate into",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.1-s28-1",
+  "page": "8.1",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.01%3A_Mendel's_Monohybrid_Crosses",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 28,
+  "heading": "Mendel's Hypothesis",
+  "source": "This statement is often called Mendel's rule of segregation.; If an organism has two unlike factors (we call them alleles) for a characteristic, one may be expressed to the total exclusion of the other (dominant vs recessive).",
+  "claim": "The separation of factors into gametes is often called Mendel's rule of segregation.",
+  "kind": "definitional",
+  "bin": "missing_construct",
+  "missing_construct": "is_a",
+  "entities": [
+   {
+    "text": "Mendel's rule of segregation",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "is_a",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.1-s28-2",
+  "page": "8.1",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.01%3A_Mendel's_Monohybrid_Crosses",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 28,
+  "heading": "Mendel's Hypothesis",
+  "source": "This statement is often called Mendel's rule of segregation.; If an organism has two unlike factors (we call them alleles) for a characteristic, one may be expressed to the total exclusion of the other (dominant vs recessive).",
+  "claim": "Unlike factors for a characteristic are called alleles.",
+  "kind": "definitional",
+  "bin": "missing_construct",
+  "missing_construct": "is_a",
+  "entities": [
+   {
+    "text": "allele",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "is_a",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.1-s28-3",
+  "page": "8.1",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.01%3A_Mendel's_Monohybrid_Crosses",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 28,
+  "heading": "Mendel's Hypothesis",
+  "source": "This statement is often called Mendel's rule of segregation.; If an organism has two unlike factors (we call them alleles) for a characteristic, one may be expressed to the total exclusion of the other (dominant vs recessive).",
+  "claim": "If an organism has two unlike alleles, one may be expressed to the total exclusion of the other (dominant vs recessive).",
+  "kind": "definitional",
+  "bin": "missing_construct",
+  "missing_construct": "disjunction",
+  "entities": [
+   {
+    "text": "allele",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "dominant",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "recessive",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "is expressed over",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.1-s29-1",
+  "page": "8.1",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.01%3A_Mendel's_Monohybrid_Crosses",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 29,
+  "heading": "The Testcross: A Test of Mendel's Hypothesis",
+  "source": "A good hypothesis meets several standards.",
+  "claim": null,
+  "kind": "other",
+  "bin": "not_claim",
+  "missing_construct": null,
+  "entities": [],
+  "relation": null,
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.1-s30-1",
+  "page": "8.1",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.01%3A_Mendel's_Monohybrid_Crosses",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 30,
+  "heading": "The Testcross: A Test of Mendel's Hypothesis",
+  "source": "It should provide an adequate explanation of the observed facts.",
+  "claim": "A good hypothesis should adequately explain the observed facts.",
+  "kind": "other",
+  "bin": "missing_construct",
+  "missing_construct": "necessity",
+  "entities": [
+   {
+    "text": "hypothesis",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "should explain",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.1-s31-1",
+  "page": "8.1",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.01%3A_Mendel's_Monohybrid_Crosses",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 31,
+  "heading": "The Testcross: A Test of Mendel's Hypothesis",
+  "source": "If two or more hypotheses meet this standard, the simpler one is preferred.",
+  "claim": "If two or more hypotheses adequately explain the facts, the simpler one is preferred.",
+  "kind": "other",
+  "bin": "missing_construct",
+  "missing_construct": "conditional",
+  "entities": [
+   {
+    "text": "hypothesis",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "prefers simpler",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.1-s32-1",
+  "page": "8.1",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.01%3A_Mendel's_Monohybrid_Crosses",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 32,
+  "heading": "The Testcross: A Test of Mendel's Hypothesis",
+  "source": "It should be able to predict new facts.",
+  "claim": "A good hypothesis should be able to predict new facts.",
+  "kind": "other",
+  "bin": "missing_construct",
+  "missing_construct": "necessity",
+  "entities": [
+   {
+    "text": "hypothesis",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "should predict",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.1-s33-1",
+  "page": "8.1",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.01%3A_Mendel's_Monohybrid_Crosses",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 33,
+  "heading": "The Testcross: A Test of Mendel's Hypothesis",
+  "source": "So if a generalization is valid, then certain specific consequences can be deduced from it.",
+  "claim": "If a generalization is valid, specific consequences can be deduced from it.",
+  "kind": "other",
+  "bin": "missing_construct",
+  "missing_construct": "conditional",
+  "entities": [
+   {
+    "text": "generalization",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "implies",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.1-s34-1",
+  "page": "8.1",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.01%3A_Mendel's_Monohybrid_Crosses",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 34,
+  "heading": "The Testcross: A Test of Mendel's Hypothesis",
+  "source": "To test his hypothesis, Mendel predicted the outcome of a breeding experiment that he had not yet carried out.",
+  "claim": null,
+  "kind": "procedural",
+  "bin": "not_claim",
+  "missing_construct": null,
+  "entities": [],
+  "relation": null,
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.1-s35-1",
+  "page": "8.1",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.01%3A_Mendel's_Monohybrid_Crosses",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 35,
+  "heading": "The Testcross: A Test of Mendel's Hypothesis",
+  "source": "He crossed heterozygous round peas (Rr) with wrinkled (homozygous, rr) ones.",
+  "claim": "Mendel crossed heterozygous round peas (Rr) with homozygous wrinkled peas (rr).",
+  "kind": "procedural",
+  "bin": "missing_construct",
+  "missing_construct": "sequence",
+  "entities": [
+   {
+    "text": "Rr",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "rr",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "round pea",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "wrinkled pea",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "crossed with",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.1-s36-1",
+  "page": "8.1",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.01%3A_Mendel's_Monohybrid_Crosses",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 36,
+  "heading": "The Testcross: A Test of Mendel's Hypothesis",
+  "source": "He predicted that in this case one-half of the seeds produced would be round (Rr) and one-half wrinkled (rr) To a casual observer in the monastery garden, the cross appeared no different from the P cross described above: round-seeded peas being crossed with wrinkled-seeded ones.",
+  "claim": "Mendel predicted that crossing Rr with rr would give one-half round (Rr) and one-half wrinkled (rr) seeds.",
+  "kind": "quantitative",
+  "bin": "missing_construct",
+  "missing_construct": "ratio",
+  "entities": [
+   {
+    "text": "Rr",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "rr",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "round seed",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "wrinkled seed",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "predicts ratio",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.1-s37-1",
+  "page": "8.1",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.01%3A_Mendel's_Monohybrid_Crosses",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 37,
+  "heading": "The Testcross: A Test of Mendel's Hypothesis",
+  "source": "But Mendel predicted that this time he would produce both round and wrinkled seeds and in a 50:50 ratio.",
+  "claim": "Mendel predicted both round and wrinkled seeds in a 50:50 ratio from the cross.",
+  "kind": "quantitative",
+  "bin": "missing_construct",
+  "missing_construct": "ratio",
+  "entities": [
+   {
+    "text": "round seed",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "wrinkled seed",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "predicts ratio",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.1-s38-1",
+  "page": "8.1",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.01%3A_Mendel's_Monohybrid_Crosses",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 38,
+  "heading": "The Testcross: A Test of Mendel's Hypothesis",
+  "source": "He performed the cross and harvested 106 round peas and 101 wrinkled peas.",
+  "claim": "The testcross gave 106 round peas and 101 wrinkled peas.",
+  "kind": "quantitative",
+  "bin": "missing_construct",
+  "missing_construct": "ratio",
+  "entities": [
+   {
+    "text": "round pea",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "wrinkled pea",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "count",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.1-s39-1",
+  "page": "8.1",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.01%3A_Mendel's_Monohybrid_Crosses",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 39,
+  "heading": "The Testcross: A Test of Mendel's Hypothesis",
+  "source": "This kind of mating is called a testcross.",
+  "claim": "Mating a heterozygote with a homozygous recessive is called a testcross.",
+  "kind": "definitional",
+  "bin": "missing_construct",
+  "missing_construct": "is_a",
+  "entities": [
+   {
+    "text": "testcross",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "is_a",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.1-s40-1",
+  "page": "8.1",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.01%3A_Mendel's_Monohybrid_Crosses",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 40,
+  "heading": "The Testcross: A Test of Mendel's Hypothesis",
+  "source": "It \"tests\" the genotype in those cases where two different genotypes (like RR and Rr) produce the same phenotype.",
+  "claim": "A testcross tests the genotype where two different genotypes produce the same phenotype.",
+  "kind": "definitional",
+  "bin": "missing_construct",
+  "missing_construct": "purpose",
+  "entities": [
+   {
+    "text": "testcross",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "genotype",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "phenotype",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "tests",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.1-s41-1",
+  "page": "8.1",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.01%3A_Mendel's_Monohybrid_Crosses",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 41,
+  "heading": "The Testcross: A Test of Mendel's Hypothesis",
+  "source": "He went on to cross pea varieties that differed in six other qualitative traits.",
+  "claim": null,
+  "kind": "procedural",
+  "bin": "not_claim",
+  "missing_construct": null,
+  "entities": [],
+  "relation": null,
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.1-s42-1",
+  "page": "8.1",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.01%3A_Mendel's_Monohybrid_Crosses",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 42,
+  "heading": "The Testcross: A Test of Mendel's Hypothesis",
+  "source": "In every case, the results supported his hypothesis.",
+  "claim": "In every case of the other six traits, the results supported Mendel's hypothesis.",
+  "kind": "other",
+  "bin": "missing_construct",
+  "missing_construct": "universal_quantifier",
+  "entities": [
+   {
+    "text": "Mendel's hypothesis",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "supported by",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.1-s43-1",
+  "page": "8.1",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.01%3A_Mendel's_Monohybrid_Crosses",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 43,
+  "heading": "The Testcross: A Test of Mendel's Hypothesis",
+  "source": "He crossed peas that differed in two traits.",
+  "claim": null,
+  "kind": "procedural",
+  "bin": "not_claim",
+  "missing_construct": null,
+  "entities": [],
+  "relation": null,
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.1-s44-1",
+  "page": "8.1",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.01%3A_Mendel's_Monohybrid_Crosses",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 44,
+  "heading": "The Testcross: A Test of Mendel's Hypothesis",
+  "source": "He found that the inheritance of one trait was independent of that of the other and so framed his second rule: the rule of independent assortment.",
+  "claim": "In peas differing in two traits, inheritance of one trait was independent of the other, giving the rule of independent assortment.",
+  "kind": "other",
+  "bin": "missing_construct",
+  "missing_construct": "independence",
+  "entities": [
+   {
+    "text": "Pisum sativum",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "trait",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "rule of independent assortment",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "independent of",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.1-s45-1",
+  "page": "8.1",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.01%3A_Mendel's_Monohybrid_Crosses",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 45,
+  "heading": "Mendel's rules today",
+  "source": "Little attention was paid when Mendel published his findings in 1866.",
+  "claim": null,
+  "kind": "other",
+  "bin": "not_claim",
+  "missing_construct": null,
+  "entities": [],
+  "relation": null,
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.1-s46-1",
+  "page": "8.1",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.01%3A_Mendel's_Monohybrid_Crosses",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 46,
+  "heading": "Mendel's rules today",
+  "source": "Not until 1900, 34 years later and 16 years after his death, was his work brought to light.",
+  "claim": null,
+  "kind": "other",
+  "bin": "not_claim",
+  "missing_construct": null,
+  "entities": [],
+  "relation": null,
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.1-s47-1",
+  "page": "8.1",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.01%3A_Mendel's_Monohybrid_Crosses",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 47,
+  "heading": "Mendel's rules today",
+  "source": "By then, three men — working independently — discovered the same principles.",
+  "claim": null,
+  "kind": "other",
+  "bin": "not_claim",
+  "missing_construct": null,
+  "entities": [],
+  "relation": null,
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.1-s48-1",
+  "page": "8.1",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.01%3A_Mendel's_Monohybrid_Crosses",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 48,
+  "heading": "Mendel's rules today",
+  "source": "So the present remarkable development of genetics dates from only the start of the 20th century.",
+  "claim": null,
+  "kind": "other",
+  "bin": "not_claim",
+  "missing_construct": null,
+  "entities": [],
+  "relation": null,
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.1-s49-1",
+  "page": "8.1",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.01%3A_Mendel's_Monohybrid_Crosses",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 49,
+  "heading": "Mendel's rules today",
+  "source": "The discovery of chromosomes — and their behavior during meiosis (2n -> n) and fertilization (n + n -> 2n) — established the structural basis for Mendel's rules.",
+  "claim": "The discovery of chromosomes and their behavior during meiosis and fertilization established the structural basis for Mendel's rules.",
+  "kind": "other",
+  "bin": "missing_construct",
+  "missing_construct": "basis_for",
+  "entities": [
+   {
+    "text": "chromosome",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "meiosis",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "fertilization",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "Mendel's rules",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "is basis for",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.1-s50-1",
+  "page": "8.1",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.01%3A_Mendel's_Monohybrid_Crosses",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 50,
+  "heading": "Mendel's rules today",
+  "source": "What is the status today of Mendel's rules?",
+  "claim": null,
+  "kind": "other",
+  "bin": "not_claim",
+  "missing_construct": null,
+  "entities": [],
+  "relation": null,
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.1-s51-1",
+  "page": "8.1",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.01%3A_Mendel's_Monohybrid_Crosses",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 51,
+  "heading": "Mendel's rules today",
+  "source": "Although many important exceptions to them have been discovered — three examples: both members of many allelic pairs affect the phenotype; that is, neither is fully dominant; several different pairs of genes — often on different chromosomes — affect a phenotype additively with none being fully dominant.; many gene loci are not inherited independently but show linkage (because they are relatively close together on the same chromosome) His rules still form the foundation upon which the science of genetics rests.",
+  "claim": "For many allelic pairs both members affect the phenotype, so neither is fully dominant.",
+  "kind": "other",
+  "bin": "missing_construct",
+  "missing_construct": "exception",
+  "entities": [
+   {
+    "text": "allelic pair",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "phenotype",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "affect",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.1-s51-2",
+  "page": "8.1",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.01%3A_Mendel's_Monohybrid_Crosses",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 51,
+  "heading": "Mendel's rules today",
+  "source": "Although many important exceptions to them have been discovered — three examples: both members of many allelic pairs affect the phenotype; that is, neither is fully dominant; several different pairs of genes — often on different chromosomes — affect a phenotype additively with none being fully dominant.; many gene loci are not inherited independently but show linkage (because they are relatively close together on the same chromosome) His rules still form the foundation upon which the science of genetics rests.",
+  "claim": "Several different gene pairs, often on different chromosomes, affect a phenotype additively with none fully dominant.",
+  "kind": "other",
+  "bin": "missing_construct",
+  "missing_construct": "additivity",
+  "entities": [
+   {
+    "text": "gene pair",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "phenotype",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "chromosome",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "affect additively",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.1-s51-3",
+  "page": "8.1",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.01%3A_Mendel's_Monohybrid_Crosses",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 51,
+  "heading": "Mendel's rules today",
+  "source": "Although many important exceptions to them have been discovered — three examples: both members of many allelic pairs affect the phenotype; that is, neither is fully dominant; several different pairs of genes — often on different chromosomes — affect a phenotype additively with none being fully dominant.; many gene loci are not inherited independently but show linkage (because they are relatively close together on the same chromosome) His rules still form the foundation upon which the science of genetics rests.",
+  "claim": "Many gene loci show linkage because they are relatively close together on the same chromosome.",
+  "kind": "effect",
+  "bin": "missing_construct",
+  "missing_construct": "necessity",
+  "entities": [
+   {
+    "text": "gene locus",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "linkage",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "chromosome",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "linked because close",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.1-s51-4",
+  "page": "8.1",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.01%3A_Mendel's_Monohybrid_Crosses",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 51,
+  "heading": "Mendel's rules today",
+  "source": "Although many important exceptions to them have been discovered — three examples: both members of many allelic pairs affect the phenotype; that is, neither is fully dominant; several different pairs of genes — often on different chromosomes — affect a phenotype additively with none being fully dominant.; many gene loci are not inherited independently but show linkage (because they are relatively close together on the same chromosome) His rules still form the foundation upon which the science of genetics rests.",
+  "claim": "Mendel's rules still form the foundation of genetics.",
+  "kind": "other",
+  "bin": "missing_construct",
+  "missing_construct": "basis_for",
+  "entities": [
+   {
+    "text": "Mendel's rules",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "genetics",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "foundation of",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.4-s1-1",
+  "page": "8.4",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.04%3A_Genetic_linkage_and_Genetic_Maps",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 1,
+  "heading": "Background",
+  "source": "Mendel then crossed these dihybrids.",
+  "claim": null,
+  "kind": "other",
+  "bin": "not_claim",
+  "missing_construct": null,
+  "entities": [],
+  "relation": null,
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "prompt_version": "kimball-claims-v1",
+  "cost_usd": 0.061331800000000006
+ },
+ {
+  "id": "kimball-8.4-s2-1",
+  "page": "8.4",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.04%3A_Genetic_linkage_and_Genetic_Maps",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 2,
+  "heading": "Background",
+  "source": "If it is inevitable that round seeds must always be yellow and wrinkled seeds must be green, then he would have expected that this would produce a typical monohybrid cross: 75% round-yellow; 25% wrinkled-green.",
+  "claim": "If round seeds were always yellow and wrinkled seeds always green, a dihybrid cross would give 75% round-yellow and 25% wrinkled-green.",
+  "kind": "quantitative",
+  "bin": "missing_construct",
+  "missing_construct": "conditional expectation ratio",
+  "entities": [
+   {
+    "text": "round seed",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "yellow seed",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "wrinkled seed",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "green seed",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "dihybrid cross",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "expected ratio",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.4-s3-1",
+  "page": "8.4",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.04%3A_Genetic_linkage_and_Genetic_Maps",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 3,
+  "heading": "Background",
+  "source": "But, in fact, his mating generated seeds that showed all possible combinations of the color and texture traits.",
+  "claim": "Mendel's dihybrid cross generated seeds showing all possible combinations of color and texture traits.",
+  "kind": "process_description",
+  "bin": "missing_construct",
+  "missing_construct": "has_outcome",
+  "entities": [
+   {
+    "text": "dihybrid cross",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "seed color",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "seed texture",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "produces",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.4-s4-1",
+  "page": "8.4",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.04%3A_Genetic_linkage_and_Genetic_Maps",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 4,
+  "heading": "Background",
+  "source": "9/16 of the offspring were round-yellow; 3/16 were round-green; 3/16 were wrinkled-yellow, and 1/16 were wrinkled-green",
+  "claim": "In Mendel's dihybrid cross, offspring were 9/16 round-yellow, 3/16 round-green, 3/16 wrinkled-yellow and 1/16 wrinkled-green.",
+  "kind": "quantitative",
+  "bin": "missing_construct",
+  "missing_construct": "ratio",
+  "entities": [
+   {
+    "text": "round-yellow offspring",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "round-green offspring",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "wrinkled-yellow offspring",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "wrinkled-green offspring",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "ratio",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.4-s5-1",
+  "page": "8.4",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.04%3A_Genetic_linkage_and_Genetic_Maps",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 5,
+  "heading": "Rule of Independent Assortment",
+  "source": "Finding in every case that each of his seven traits was inherited independently of the others, he formed his \"second rule\" the Rule of Independent Assortment: The inheritance of one pair of factors (genes) is independent of the inheritance of the other pair.",
+  "claim": "Mendel found that each of his seven traits was inherited independently of the others.",
+  "kind": "other",
+  "bin": "missing_construct",
+  "missing_construct": "independence",
+  "entities": [
+   {
+    "text": "trait",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "inherited independently of",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.4-s5-2",
+  "page": "8.4",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.04%3A_Genetic_linkage_and_Genetic_Maps",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 5,
+  "heading": "Rule of Independent Assortment",
+  "source": "Finding in every case that each of his seven traits was inherited independently of the others, he formed his \"second rule\" the Rule of Independent Assortment: The inheritance of one pair of factors (genes) is independent of the inheritance of the other pair.",
+  "claim": "The Rule of Independent Assortment states that inheritance of one pair of genes is independent of inheritance of another pair.",
+  "kind": "definitional",
+  "bin": "missing_construct",
+  "missing_construct": "is_a",
+  "entities": [
+   {
+    "text": "Rule of Independent Assortment",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "gene",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "is_a",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.4-s6-1",
+  "page": "8.4",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.04%3A_Genetic_linkage_and_Genetic_Maps",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 6,
+  "heading": "Rule of Independent Assortment",
+  "source": "Today we know that this rule holds only if two conditions are met: the genes are on separate chromosomes or the genes are widely separated on the same chromosome.",
+  "claim": "The Rule of Independent Assortment holds only if the genes are on separate chromosomes or widely separated on the same chromosome.",
+  "kind": "other",
+  "bin": "missing_construct",
+  "missing_construct": "necessity, disjunction",
+  "entities": [
+   {
+    "text": "Rule of Independent Assortment",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "chromosome",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "gene",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "requires",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.4-s7-1",
+  "page": "8.4",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.04%3A_Genetic_linkage_and_Genetic_Maps",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 7,
+  "heading": "Rule of Independent Assortment",
+  "source": "Mendel was lucky in that every pair of genes he studied met one requirement or the other.",
+  "claim": "Every pair of genes Mendel studied was either on separate chromosomes or widely separated on the same chromosome.",
+  "kind": "structural",
+  "bin": "missing_construct",
+  "missing_construct": "disjunction",
+  "entities": [
+   {
+    "text": "gene",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "chromosome",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "located_in",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.4-s8-1",
+  "page": "8.4",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.04%3A_Genetic_linkage_and_Genetic_Maps",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 8,
+  "heading": "Rule of Independent Assortment",
+  "source": "The table shows the chromosome assignments of the seven pairs of alleles that Mendel studied.",
+  "claim": null,
+  "kind": "other",
+  "bin": "not_claim",
+  "missing_construct": null,
+  "entities": [],
+  "relation": null,
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.4-s9-1",
+  "page": "8.4",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.04%3A_Genetic_linkage_and_Genetic_Maps",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 9,
+  "heading": "Rule of Independent Assortment",
+  "source": "Although all of these genes showed independent assortment, several were, in fact, syntenic with three loci occurring on chromosome 4 and two on chromosome 1.",
+  "claim": "Several of Mendel's genes were syntenic, with three loci on chromosome 4 and two on chromosome 1.",
+  "kind": "structural",
+  "bin": "missing_construct",
+  "missing_construct": "located_in",
+  "entities": [
+   {
+    "text": "locus",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "chromosome 4",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "chromosome 1",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "located_in",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.4-s10-1",
+  "page": "8.4",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.04%3A_Genetic_linkage_and_Genetic_Maps",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 10,
+  "heading": "Rule of Independent Assortment",
+  "source": "However, the distance separating the syntenic loci was sufficiently great that the genes were inherited as though they were on separate chromosomes.",
+  "claim": "The syntenic loci in Mendel's genes were far enough apart that the genes were inherited as though on separate chromosomes.",
+  "kind": "other",
+  "bin": "missing_construct",
+  "missing_construct": "sufficiency",
+  "entities": [
+   {
+    "text": "syntenic locus",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "chromosome",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "inherited as if on separate chromosomes",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.4-s11-1",
+  "page": "8.4",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.04%3A_Genetic_linkage_and_Genetic_Maps",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 11,
+  "heading": "Rule of Independent Assortment",
+  "source": "Start with two different strains of corn (maize). one that is homozygous for two traits; yellow kernels (C,C) which are filled with endosperm causing the kernels to be; smooth (Sh,Sh).; a second that is homozygous for; colorless kernels (c,c) that are wrinkled because their endosperm is; shrunken (sh,sh) When the pollen of the first strain is dusted on the silks of the second (or vice versa), the kernels produced (F1) are all yellow and smooth.",
+  "claim": "In maize, crossing a strain homozygous for yellow smooth kernels (CCShSh) with a strain homozygous for colorless shrunken kernels (ccshsh) gives F1 kernels that are all yellow and smooth.",
+  "kind": "procedural",
+  "bin": "missing_construct",
+  "missing_construct": "has_outcome",
+  "entities": [
+   {
+    "text": "maize",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "yellow kernel",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "smooth kernel",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "colorless kernel",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "shrunken kernel",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "F1",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "produces",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.4-s12-1",
+  "page": "8.4",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.04%3A_Genetic_linkage_and_Genetic_Maps",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 12,
+  "heading": "Rule of Independent Assortment",
+  "source": "So the alleles for yellow color (C) and smoothness (Sh) are dominant over those for colorlessness (c) and shrunken endosperm (sh).",
+  "claim": "In maize, the alleles for yellow color (C) and smoothness (Sh) are dominant over those for colorlessness (c) and shrunken endosperm (sh).",
+  "kind": "structural",
+  "bin": "missing_construct",
+  "missing_construct": "dominance",
+  "entities": [
+   {
+    "text": "C allele",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "Sh allele",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "c allele",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "sh allele",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "maize",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "dominant over",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.4-s13-1",
+  "page": "8.4",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.04%3A_Genetic_linkage_and_Genetic_Maps",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 13,
+  "heading": "Rule of Independent Assortment",
+  "source": "To simplify the analysis, mate the dihybrid with a homozygous recessive strain (ccshsh).",
+  "claim": "To simplify analysis, the dihybrid is mated with a homozygous recessive strain (ccshsh).",
+  "kind": "procedural",
+  "bin": "missing_construct",
+  "missing_construct": "procedure",
+  "entities": [
+   {
+    "text": "dihybrid",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "homozygous recessive strain",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "mated with",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.4-s14-1",
+  "page": "8.4",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.04%3A_Genetic_linkage_and_Genetic_Maps",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 14,
+  "heading": "Rule of Independent Assortment",
+  "source": "Such a mating is called a test cross because it exposes the genotype of all the gametes of the strain being evaluated.",
+  "claim": "A test cross exposes the genotype of all gametes of the strain being evaluated.",
+  "kind": "definitional",
+  "bin": "missing_construct",
+  "missing_construct": "is_a",
+  "entities": [
+   {
+    "text": "test cross",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "gamete",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "genotype",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "exposes",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.4-s15-1",
+  "page": "8.4",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.04%3A_Genetic_linkage_and_Genetic_Maps",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 15,
+  "heading": "Rule of Independent Assortment",
+  "source": "According to Mendel's second rule, the genes determining color of the endosperm should be inherited independently of the genes determining texture.",
+  "claim": "According to Mendel's second rule, genes determining endosperm color should be inherited independently of genes determining texture.",
+  "kind": "other",
+  "bin": "missing_construct",
+  "missing_construct": "independence",
+  "entities": [
+   {
+    "text": "Mendel's second rule",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "endosperm color gene",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "endosperm texture gene",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "inherited independently of",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.4-s16-1",
+  "page": "8.4",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.04%3A_Genetic_linkage_and_Genetic_Maps",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 16,
+  "heading": "Rule of Independent Assortment",
+  "source": "The F1 should thus produce gametes in approximately equal numbers.",
+  "claim": "Under independent assortment, the F1 should produce gametes in approximately equal numbers.",
+  "kind": "quantitative",
+  "bin": "missing_construct",
+  "missing_construct": "ratio",
+  "entities": [
+   {
+    "text": "F1",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "gamete",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "produces equal numbers",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.4-s17-1",
+  "page": "8.4",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.04%3A_Genetic_linkage_and_Genetic_Maps",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 17,
+  "heading": "Rule of Independent Assortment",
+  "source": "CSh, as inherited from one parent.; csh, as inherited from the other parent; Csh, a recombinant; cSh, the other recombinant.",
+  "claim": "The gametes are CSh and csh (parental) and Csh and cSh (recombinant).",
+  "kind": "definitional",
+  "bin": "missing_construct",
+  "missing_construct": "is_a",
+  "entities": [
+   {
+    "text": "CSh gamete",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "csh gamete",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "Csh gamete",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "cSh gamete",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "recombinant",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "is_a",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.4-s18-1",
+  "page": "8.4",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.04%3A_Genetic_linkage_and_Genetic_Maps",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 18,
+  "heading": "Rule of Independent Assortment",
+  "source": "In fact, the recombination frequency is 2.0%, telling us that the actual order of loci is c — sh — bz.",
+  "claim": "The recombination frequency is 2.0%, indicating the order of loci is c — sh — bz.",
+  "kind": "quantitative",
+  "bin": "missing_construct",
+  "missing_construct": "sequence",
+  "entities": [
+   {
+    "text": "recombination frequency",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "c locus",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "sh locus",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "bz locus",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "indicates order",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.4-s19-1",
+  "page": "8.4",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.04%3A_Genetic_linkage_and_Genetic_Maps",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 19,
+  "heading": "Rule of Independent Assortment",
+  "source": "Mapping by linkage analysis is best done with loci that are relatively close together; that is, within a few centimorgans of each other.",
+  "claim": "Mapping by linkage analysis is best done with loci within a few centimorgans of each other.",
+  "kind": "procedural",
+  "bin": "missing_construct",
+  "missing_construct": "condition",
+  "entities": [
+   {
+    "text": "linkage analysis",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "locus",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "centimorgan",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "best with close loci",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.4-s20-1",
+  "page": "8.4",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.04%3A_Genetic_linkage_and_Genetic_Maps",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 20,
+  "heading": "Rule of Independent Assortment",
+  "source": "Why?",
+  "claim": null,
+  "kind": "other",
+  "bin": "not_claim",
+  "missing_construct": null,
+  "entities": [],
+  "relation": null,
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.4-s21-1",
+  "page": "8.4",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.04%3A_Genetic_linkage_and_Genetic_Maps",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 21,
+  "heading": "Rule of Independent Assortment",
+  "source": "Because as the distance between two loci increases, the probability of a second crossover occurring between them also increases.",
+  "claim": "As the distance between two loci increases, the probability of a second crossover between them increases.",
+  "kind": "effect",
+  "bin": "now",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "distance between loci",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "second crossover probability",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "increases",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.4-s22-1",
+  "page": "8.4",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.04%3A_Genetic_linkage_and_Genetic_Maps",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 22,
+  "heading": "Rule of Independent Assortment",
+  "source": "But a second crossover would undo the effect of the first and restore the parental combination of alleles.",
+  "claim": "A second crossover undoes the effect of the first and restores the parental combination of alleles.",
+  "kind": "effect",
+  "bin": "now",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "second crossover",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "first crossover",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "parental allele combination",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "restores",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.4-s23-1",
+  "page": "8.4",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.04%3A_Genetic_linkage_and_Genetic_Maps",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 23,
+  "heading": "Rule of Independent Assortment",
+  "source": "These would show up as nonrecombinants.",
+  "claim": "Double crossovers show up as nonrecombinants.",
+  "kind": "other",
+  "bin": "missing_construct",
+  "missing_construct": "is_a",
+  "entities": [
+   {
+    "text": "double crossover",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "nonrecombinant",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "appears as",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.4-s24-1",
+  "page": "8.4",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.04%3A_Genetic_linkage_and_Genetic_Maps",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 24,
+  "heading": "Rule of Independent Assortment",
+  "source": "Thus as the distance between two loci increases, the percentage of recombinants that forms understates the actual distance in centimorgans that separates them.",
+  "claim": "As the distance between two loci increases, the percentage of recombinants understates the actual distance in centimorgans.",
+  "kind": "effect",
+  "bin": "now",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "distance between loci",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "recombinant percentage",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "increasingly understates distance",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.4-s25-1",
+  "page": "8.4",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.04%3A_Genetic_linkage_and_Genetic_Maps",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 25,
+  "heading": "Rule of Independent Assortment",
+  "source": "And, in fact, that has happened in this example.",
+  "claim": "The understatement of distance by recombinant percentage occurred in the maize example.",
+  "kind": "other",
+  "bin": "missing_construct",
+  "missing_construct": "example",
+  "entities": [
+   {
+    "text": "maize",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "recombinant percentage",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "understates",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.4-s26-1",
+  "page": "8.4",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.04%3A_Genetic_linkage_and_Genetic_Maps",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 26,
+  "heading": "Rule of Independent Assortment",
+  "source": "Using a three-point cross reveals the existence of a small number of double recombinants and tells us that the actual distance c—bz is indeed 5 cM as we would expect by summing c—sh = 3 cM; sh—bz = 2 cM and not the 4.6 cM revealed by the dihybrid cross.",
+  "claim": "A three-point cross reveals a small number of double recombinants.",
+  "kind": "process_description",
+  "bin": "missing_construct",
+  "missing_construct": "has_outcome",
+  "entities": [
+   {
+    "text": "three-point cross",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "double recombinant",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "reveals",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.4-s26-2",
+  "page": "8.4",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.04%3A_Genetic_linkage_and_Genetic_Maps",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 26,
+  "heading": "Rule of Independent Assortment",
+  "source": "Using a three-point cross reveals the existence of a small number of double recombinants and tells us that the actual distance c—bz is indeed 5 cM as we would expect by summing c—sh = 3 cM; sh—bz = 2 cM and not the 4.6 cM revealed by the dihybrid cross.",
+  "claim": "The actual c—bz distance is 5 cM, the sum of c—sh = 3 cM and sh—bz = 2 cM, not the 4.6 cM from the dihybrid cross.",
+  "kind": "quantitative",
+  "bin": "missing_construct",
+  "missing_construct": "sum",
+  "entities": [
+   {
+    "text": "c locus",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "sh locus",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "bz locus",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "centimorgan",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "distance",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.4-s27-1",
+  "page": "8.4",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.04%3A_Genetic_linkage_and_Genetic_Maps",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 27,
+  "heading": "Rule of Independent Assortment",
+  "source": "A three-point cross also tells us the gene order in a single cross rather than the three we needed here.",
+  "claim": "A three-point cross gives gene order in a single cross.",
+  "kind": "process_description",
+  "bin": "missing_construct",
+  "missing_construct": "has_outcome",
+  "entities": [
+   {
+    "text": "three-point cross",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "gene order",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "reveals",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.4-s28-1",
+  "page": "8.4",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.04%3A_Genetic_linkage_and_Genetic_Maps",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 28,
+  "heading": "Rule of Independent Assortment",
+  "source": "There are other problems with preparing genetic maps of chromosomes.",
+  "claim": null,
+  "kind": "other",
+  "bin": "not_claim",
+  "missing_construct": null,
+  "entities": [],
+  "relation": null,
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.4-s29-1",
+  "page": "8.4",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.04%3A_Genetic_linkage_and_Genetic_Maps",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 29,
+  "heading": "Rule of Independent Assortment",
+  "source": "The probability of a crossover is not uniform along the entire length of the chromosome.",
+  "claim": "The probability of a crossover is not uniform along the length of a chromosome.",
+  "kind": "other",
+  "bin": "missing_construct",
+  "missing_construct": "non-uniformity",
+  "entities": [
+   {
+    "text": "crossover",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "chromosome",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "varies along",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.4-s30-1",
+  "page": "8.4",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.04%3A_Genetic_linkage_and_Genetic_Maps",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 30,
+  "heading": "Rule of Independent Assortment",
+  "source": "Crossing over is inhibited in some regions (e.g., near the centromere).",
+  "claim": "Crossing over is inhibited in some regions, such as near the centromere.",
+  "kind": "effect",
+  "bin": "with_context",
+  "missing_construct": null,
+  "entities": [
+   {
+    "text": "crossing over",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "centromere",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "decreases",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.4-s31-1",
+  "page": "8.4",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.04%3A_Genetic_linkage_and_Genetic_Maps",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 31,
+  "heading": "Rule of Independent Assortment",
+  "source": "Some regions are \"hot spots\" for recombination (for reasons that are not clear).",
+  "claim": "Some regions of chromosomes are hot spots for recombination.",
+  "kind": "structural",
+  "bin": "missing_construct",
+  "missing_construct": "has_part",
+  "entities": [
+   {
+    "text": "recombination hot spot",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "chromosome",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "has",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.4-s32-1",
+  "page": "8.4",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.04%3A_Genetic_linkage_and_Genetic_Maps",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 32,
+  "heading": "Rule of Independent Assortment",
+  "source": "Approximately 80% of genetic recombination in humans is confined to just one-quarter of our genome.",
+  "claim": "Approximately 80% of genetic recombination in humans is confined to one-quarter of the genome.",
+  "kind": "quantitative",
+  "bin": "missing_construct",
+  "missing_construct": "ratio",
+  "entities": [
+   {
+    "text": "genetic recombination",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "human genome",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "confined to",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.4-s33-1",
+  "page": "8.4",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.04%3A_Genetic_linkage_and_Genetic_Maps",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 33,
+  "heading": "Rule of Independent Assortment",
+  "source": "In humans, the frequency of recombination of loci on most chromosomes is higher in females than in males.",
+  "claim": "In humans, recombination frequency of loci on most chromosomes is higher in females than in males.",
+  "kind": "quantitative",
+  "bin": "missing_construct",
+  "missing_construct": "comparison",
+  "entities": [
+   {
+    "text": "recombination frequency",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "human",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "female",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "male",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "higher in",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.4-s34-1",
+  "page": "8.4",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.04%3A_Genetic_linkage_and_Genetic_Maps",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 34,
+  "heading": "Rule of Independent Assortment",
+  "source": "Therefore, genetic maps of female chromosomes are longer than those for males.",
+  "claim": "Genetic maps of female chromosomes are longer than those of males.",
+  "kind": "quantitative",
+  "bin": "missing_construct",
+  "missing_construct": "comparison",
+  "entities": [
+   {
+    "text": "genetic map",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "female",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "male",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "longer than",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.4-s35-1",
+  "page": "8.4",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.04%3A_Genetic_linkage_and_Genetic_Maps",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 35,
+  "heading": "Rule of Independent Assortment",
+  "source": "A genetic map of chromosome 9 (the one that carries the C, Sh, and bz loci) of the corn plant (Zea mays) is shown above.",
+  "claim": "Chromosome 9 of maize (Zea mays) carries the C, Sh and bz loci.",
+  "kind": "structural",
+  "bin": "missing_construct",
+  "missing_construct": "located_in",
+  "entities": [
+   {
+    "text": "chromosome 9",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "Zea mays",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "C locus",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "Sh locus",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "bz locus",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "carries",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.4-s36-1",
+  "page": "8.4",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.04%3A_Genetic_linkage_and_Genetic_Maps",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 36,
+  "heading": "Rule of Independent Assortment",
+  "source": "If one maps in small intervals from one end of a chromosome to the other, the total number of centimorgans often exceeds 100 (as you can see for chromosome 9).",
+  "claim": "Mapping small intervals along a chromosome often gives a total exceeding 100 centimorgans.",
+  "kind": "quantitative",
+  "bin": "missing_construct",
+  "missing_construct": "quantity",
+  "entities": [
+   {
+    "text": "chromosome",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "centimorgan",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "exceeds",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.4-s37-1",
+  "page": "8.4",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.04%3A_Genetic_linkage_and_Genetic_Maps",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 37,
+  "heading": "Rule of Independent Assortment",
+  "source": "However, even for widely-separated loci, the maximum frequency of recombinants that can form is 50%.",
+  "claim": "The maximum frequency of recombinants is 50%, even for widely separated loci.",
+  "kind": "quantitative",
+  "bin": "missing_construct",
+  "missing_construct": "upper bound",
+  "entities": [
+   {
+    "text": "recombinant frequency",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "locus",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "maximum",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.4-s38-1",
+  "page": "8.4",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.04%3A_Genetic_linkage_and_Genetic_Maps",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 38,
+  "heading": "Rule of Independent Assortment",
+  "source": "And this is also the frequency of recombinants that we see for genes independently assorting on separate chromosomes.",
+  "claim": "Genes independently assorting on separate chromosomes show 50% recombinants.",
+  "kind": "quantitative",
+  "bin": "missing_construct",
+  "missing_construct": "quantity",
+  "entities": [
+   {
+    "text": "recombinant frequency",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "gene",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "chromosome",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "equals",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.4-s39-1",
+  "page": "8.4",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.04%3A_Genetic_linkage_and_Genetic_Maps",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 39,
+  "heading": "Rule of Independent Assortment",
+  "source": "So we cannot tell by simply counting recombinants whether a pair of gene loci is located far apart on the same chromosome or are on different chromosomes.",
+  "claim": "Counting recombinants alone cannot distinguish loci far apart on the same chromosome from loci on different chromosomes.",
+  "kind": "other",
+  "bin": "missing_construct",
+  "missing_construct": "necessity",
+  "entities": [
+   {
+    "text": "recombinant",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "locus",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "chromosome",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "cannot distinguish",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.4-s40-1",
+  "page": "8.4",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.04%3A_Genetic_linkage_and_Genetic_Maps",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 40,
+  "heading": "Rule of Independent Assortment",
+  "source": "As we saw above, several of Mendel's independently assorting traits are controlled by genes on the same chromosome but located so far apart that they are inherited as if they were located on different chromosomes.",
+  "claim": "Several of Mendel's independently assorting traits are controlled by genes on the same chromosome so far apart that they are inherited as if on different chromosomes.",
+  "kind": "structural",
+  "bin": "missing_construct",
+  "missing_construct": "located_in",
+  "entities": [
+   {
+    "text": "Mendel's trait",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "gene",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "chromosome",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "located_in",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "prompt_version": "kimball-claims-v1"
+ },
+ {
+  "id": "kimball-8.4-s41-1",
+  "page": "8.4",
+  "url": "https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/Biology_(Kimball)/08%3A_The_Genetic_Consequences_of_Meiosis/8.04%3A_Genetic_linkage_and_Genetic_Maps",
+  "licence": "CC BY 3.0",
+  "attribution": "John W. Kimball, Biology (LibreTexts), CC BY 3.0",
+  "sentence": 41,
+  "heading": "Rule of Independent Assortment",
+  "source": "Genes that are present on the same chromosome are called syntenic.",
+  "claim": "Genes present on the same chromosome are called syntenic.",
+  "kind": "definitional",
+  "bin": "missing_construct",
+  "missing_construct": "is_a",
+  "entities": [
+   {
+    "text": "syntenic gene",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   },
+   {
+    "text": "chromosome",
+    "curie": null,
+    "ontology": null,
+    "verified": false
+   }
+  ],
+  "relation": "is_a",
+  "context": {},
+  "lean": null,
+  "model": "claude-haiku-5-5,claude-sonnet-5-5",
+  "prompt_version": "kimball-claims-v1"
+ }
+]

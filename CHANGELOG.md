@@ -2,6 +2,19 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-12 (G1.10: Kimball extractor and the rule 5 sample)
+
+`scripts/textbook/extract_kimball.py` fetches units of Kimball's *Biology* from LibreTexts (CC BY 3.0,
+one request per 5 seconds, cached) and records URL, licence from the page's own tags, and attribution
+per page in `data/textbook/kimball/pages.tsv`. The nine target units have 158 pages and 136,000
+words, all CC BY 3.0. LibreTexts section pages link only their first subpage; the full list is in a
+hidden subpage list, which the extractor reads (16.2 has six subpages, not one). `kimball_claims.py`
+turns pages into claims quoting their sentence. Rule 5 sample, pages 8.1 and 8.4, 30 Opus claims as
+reference, Opus judge: **Haiku states 23 of 30 and all 26 of its own claims are true to the text**
+($0.023 for 1,906 words); Sonnet 24 of 30 and 14 of 15 ($0.14); Opus $0.41. Haiku's misses are mostly
+grain on one list sentence. Haiku chosen; the bulk run is about $1.60 plus $2.50 of per-unit checks.
+Judge noise is about 3 claims in 30 between two runs. Detail: `docs/g1-cc-by-textbooks.md`, "G1.10".
+
 ## 2026-12-12 (G2.6: Reactome probe)
 
 - 100 random immune reactions (seed 20261212, Reactome release 98) against today's core: **27 stated in
@@ -83,7 +96,6 @@ DisMech's terms annotate a step, they do not name it: of 14 Parkinson's steps th
 name the step's normal process. 187 links (35 percent) cite no paper. Every ontology id DisMech gives a
 symptom or link target is kept; 5 of 364 symptoms have none. Nothing of DisMech's becomes a sign or
 a belief: its 433 PMIDs are candidates, and a link with no checked evidence is proved vacuous.
-||||||| parent of ab9f275 (G2.9: inborn errors of immunity as Lean rows (gene, step, symptom))
 
 ## 2026-12-12 (G2.2: Cell Ontology immune cells in Lean)
 
