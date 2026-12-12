@@ -123,6 +123,27 @@ def test_real_repo_g3_baseline() -> None:
     assert pd.readouts.human_evidence_count == 51
     assert pd.readouts.evidence_count == 271
 
+    # G3.10: rheumatoid arthritis baseline. The model is the DisMech skeleton: no statement, so nothing is
+    # covered; steps join by DisMech name, symptoms and genes by exact HPO and HGNC id.
+    ra = by_slug["rheumatoid_arthritis"]
+    assert ra.has_model is True
+    assert ra.all_checklists_imported is True
+    assert ra.lowest_share == 0.0
+    in_model = {
+        k: len(c.covered_items) + len(c.mapped_uncovered_items) for k, c in ra.checklists.items()
+    }
+    assert {k: (c.covered, c.total) for k, c in ra.checklists.items()} == {
+        "symptoms": (0, 45),
+        "genes": (0, 72),
+        "treatments": (0, 55),
+        "steps": (0, 16),
+    }
+    assert ra.checklists["symptoms"].unfiltered_total == 74
+    assert in_model == {"symptoms": 8, "genes": 12, "treatments": 0, "steps": 16}
+    assert ra.readouts is not None
+    assert ra.readouts.statement_count == 0  # Skeleton's `UnsignedLink.statement` is a function, not a link
+    assert ra.readouts.unsigned_link_count == 12
+
     # G3.1b filled MS from DisMech phenotypes and Open Targets genes.
     ms = by_slug["multiple_sclerosis"]
     assert ms.checklists["symptoms"].total == 22

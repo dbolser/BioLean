@@ -9,6 +9,12 @@
       ],
       "mapping_file": "data/diseases/mappings/parkinsons.tsv",
       "notes": "Program 12 Parkinson's chain (12 statements, 59 checked quotes; 7-link main chain to 4 motor symptoms plus 2-link disconnected side branch). G3.8 adds BioLean.Stress.Parkinsons.Joins: one derivation per checklist gene or treatment joined to a step or symptom. G3.13 adds BioLean.Stress.Parkinsons.SymptomJoins: one derivation per checklist symptom joined to the step that causes it, chained from nigral neuron loss for motor signs."
+    },
+    "rheumatoid_arthritis": {
+      "lean_modules": [
+        "BioLean.Lib.Diseases.RheumatoidArthritis"
+      ],
+      "notes": "G3.10 baseline: the DisMech skeleton from G3.3 (16 steps, 32 symptoms, 23 genes, 12 unsigned step-to-step links, no statements). Steps map to the checklist by DisMech name; symptoms and genes by exact HPO and HGNC id. No mapping file: nothing is hand-curated."
     }
   }
 }
