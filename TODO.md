@@ -66,9 +66,6 @@ Days 1 to 3:
   `BioLean.Immune.GO` (G2.3) each define their own constants for the same CL cells (CL_0000084 and
   others). Make the GO import reuse the CL entities so one cell is one constant.
 
-- **G3.1c Symptom mappings for asthma, MS and TB** (code, small; after PR 23). Their symptom lists
-  now hold DisMech-coded HPO terms (8, 22 and 5 frequent or more). Check that `data/diseases/mappings/`
-  can join them to the skeleton entities from G3.3, which use the same DisMech terms.
 - **C1 Scale test** (code). 10,000 and 100,000 made-up statements: time the build against a
   compiled checker; recommend one.
 - **C2 One database record must not establish a claim** (code). Lower the curated weight or need
@@ -216,6 +213,7 @@ Any time:
   HPO-coded phenotypes (asthma 10, MS 22, TB 10); genes from Open Targets 26.09 genetic_association
   of 0.7 or more (type 1 diabetes 31, RA 72, MS 15, asthma 124, CAD 154). **9 of 10 large diseases now
   have all four checklists**; TB genes stay empty (no target reaches 0.7). MS is `EFO_0803536` in Open Targets.
+  All 42 new symptom terms already appear by HPO id in the G3.3 skeletons, so no mapping file is needed.
 - 2026-12-12 pull request 22 (G3.3, Fable 5.2 then Opus 5.5): `scripts/diseases/dismech_skeleton.py`
   turns a DisMech file into an unsigned Lean skeleton (`BioLean/Lib/Diseases/`, non-default `Diseases`
   lib; `data/diseases/skeletons.tsv`). **20 of 20 modules compile** (`lake build Diseases`, 3.4 GB peak).
