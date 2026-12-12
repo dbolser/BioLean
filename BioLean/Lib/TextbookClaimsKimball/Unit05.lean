@@ -62,12 +62,6 @@ def kimball_5_13_s45_2 : Statement where
   text := "XPA protein helps assemble the other proteins needed for NER. [weakening; not expressed: other]"
   claim := .rel ⟨.ro, 56, false⟩ e_PR_000017493 e_GO_0006289
   evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 5.13: Some of them: XPA, which encodes a protein that binds the damaged site and helps assemble the other proteins needed for NER.; XPB and XPD, which are part of TFIIH." }]
-/-- Some mutations in XPB and XPD produce signs of premature aging. [weakening; not expressed: compound_sentence] -/
-def kimball_5_13_s46_1 : Statement where
-  id := "kimball-5.13-s46-1"
-  text := "Some mutations in XPB and XPD produce signs of premature aging. [weakening; not expressed: compound_sentence]"
-  claim := .quant .some (.effect (e_MONDO_0012531.inCtx { taxon := e_NCBITaxon_9606 }) .pos (.phenotype e_HP_0007495))
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 5.13: Some mutations in XPB and XPD also produce signs of premature aging." }]
 /-- Enhancement of NER involves XPB, XPD and several other gene products. [weakening; not expressed: compound_sentence] -/
 def kimball_5_13_s49_1 : Statement where
   id := "kimball-5.13-s49-1"

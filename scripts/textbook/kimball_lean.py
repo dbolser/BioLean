@@ -16,7 +16,8 @@ subject, sign or target. Four steps make them Lean, as OpenStax rounds 2 and 3 d
    decides a GO term's kind).
 3. `emit`: claims whose terms all passed go through `emit_lean_m3.statements()` (the same reading as OpenStax
    round 3) into `BioLean/Lib/TextbookClaimsKimball/`, one module per unit, entities shared with rounds 2 and 3.
-   Ids in `data/textbook/kimball/lean/skip.tsv` (Lean rejected them) are left out. Counts of every claim dropped,
+   Ids in `data/textbook/kimball/lean/skip.tsv` (Lean rejected them, or review found the statement says more than the
+   claim) are left out. Counts of every claim dropped,
    and why, are printed.
 
 A `now` claim that states a signed effect must become `effect` or `mediatedBy` with a sign; the model may make it a

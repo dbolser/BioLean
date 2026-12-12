@@ -1,2 +1,6 @@
-# id	why Lean rejected it (scripts/textbook/kimball_lean.py; G1.11b)
-kimball-17.2A-s5-1	RO domain: respiration (a process) "produces" CO2 (a chemical); produces wants a continuant subject. Should be has output
+# id	why it is left out: Lean rejected it, or review found the statement is not a sound weakening (scripts/textbook/kimball_lean.py; G1.11b)
+kimball-17.2A-s5-1	Lean: RO domain: respiration (a process) "produces" CO2 (a chemical); produces wants a continuant subject. Should be has output
+kimball-16.4D-s55-1	review (PR 41): "LEAFY plus UFO" turn on AP3; LEAFY alone as the agent is not implied
+kimball-16.4D-s56-1	review (PR 41): "LEAFY and a second protein" turn on AG; LEAFY alone as the agent is not implied
+kimball-16.5E-s21-1	review (PR 41): a mutation carried by dwarf varieties inhibits auxin transport; the taxon Sorghum is not the agent
+kimball-5.13-s46-1	review (PR 41): mutations in XPB cause premature aging; the XPB protein is not the agent

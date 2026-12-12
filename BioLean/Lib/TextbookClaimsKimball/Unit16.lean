@@ -140,18 +140,6 @@ def kimball_16_4D_s54_1 : Statement where
   text := "LEAFY protein alone turns on AP1 in whorls 1 and 2. [weakening; not expressed: necessity]"
   claim := .effect (e_PR_Q00958.inCtx { taxon := e_NCBITaxon_3702 }) .pos (.amount e_PR_P35631)
   evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 16.4D: The LEAFY protein alone turns on AP1 in whorls 1 and 2." }]
-/-- LEAFY plus UFO protein turns on AP3 in whorls 2 and 3. [weakening; not expressed: compound_sentence] -/
-def kimball_16_4D_s55_1 : Statement where
-  id := "kimball-16.4D-s55-1"
-  text := "LEAFY plus UFO protein turns on AP3 in whorls 2 and 3. [weakening; not expressed: compound_sentence]"
-  claim := .effect (e_PR_Q00958.inCtx { taxon := e_NCBITaxon_3702 }) .pos (.amount e_PR_P35632)
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 16.4D: LEAFY plus a protein encoded by the gene UFO (for \"unusual floral organs\") turn on AP3 in whorls 2 and 3." }]
-/-- LEAFY and a second, unidentified protein turn on AG in whorls 3 and 4. [weakening; not expressed: compound_sentence] -/
-def kimball_16_4D_s56_1 : Statement where
-  id := "kimball-16.4D-s56-1"
-  text := "LEAFY and a second, unidentified protein turn on AG in whorls 3 and 4. [weakening; not expressed: compound_sentence]"
-  claim := .effect (e_PR_Q00958.inCtx { taxon := e_NCBITaxon_3702 }) .pos (.amount e_PR_P17839)
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 16.4D: LEAFY and a second, still unidentified, protein turn on AG in whorls 3 and 4." }]
 /-- AGAMOUS blocks expression of AP1. -/
 def kimball_16_4D_s58_1 : Statement where
   id := "kimball-16.4D-s58-1"
@@ -296,12 +284,6 @@ def kimball_16_5E_s6_1 : Statement where
   text := "Low-concentration GA applied to dwarf bean induces rapid stem growth. [weakening; not expressed: other]"
   claim := .effect (e_CHEBI_86644.inCtx { taxon := e_NCBITaxon_3885 }) .pos (.process e_GO_0040007)
   evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 16.5E: When applied in low concentrations to a bush or \"dwarf\" bean, the stem begins to grow rapidly." }]
-/-- Dwarf sorghum and maize varieties carry mutations that interfere with auxin transport. [weakening; not expressed: other] -/
-def kimball_16_5E_s21_1 : Statement where
-  id := "kimball-16.5E-s21-1"
-  text := "Dwarf sorghum and maize varieties carry mutations that interfere with auxin transport. [weakening; not expressed: other]"
-  claim := .quant .some (.effect (e_NCBITaxon_4557.inCtx { taxon := e_NCBITaxon_4557 }) .neg (.process e_GO_0060918))
-  evidence := [{ pmid := 0, year := 2023, kind := .textbook, note := "Kimball, Biology (LibreTexts, CC BY 3.0), 16.5E: Dwarf varieties of sorghum and more recently maize (corn) also exist, but in these cases, the mutation interferes with auxin transport, not gibberellin activity." }]
 /-- Strigolactones promote germination of some plant seeds -/
 def kimball_16_5F_s1_3 : Statement where
   id := "kimball-16.5F-s1-3"
