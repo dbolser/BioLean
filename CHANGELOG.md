@@ -64,6 +64,24 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
   famotidine, isopropyl alcohol, trientine, prasterone) have no RA mechanism: treatments ceiling 50 of 55.
 - `g3.py` now matches a drug entity by `CHEMBL.COMPOUND:<id>`, so a disease needs no mapping row per drug.
 
+## 2026-12-12 (G2.16e: the review round on the marker statements)
+
+- **Cells share: 111 to 112 of 576 (19.4 percent); without mouse evidence 92 to 93.** G2's headline moves with it. The
+  one cell is granulocyte, which lacked only a marker: "CD66b is a granulocyte-specific surface marker predominantly
+  expressed on neutrophils" (PMID 40788542, human). 21 of the 33 cells with no definition paper stay out.
+- **Method.** `cell_quotes.py reviews` now writes every statement round one left without a confirmed quote (is_a,
+  marker, function), not only is_a: 41 statements, the 24 is_a of G2.16d (rerun free from the cache, same 38 Haiku
+  sound quotes) and 13 marker and 4 function statements, reviews only, 48 papers each.
+- **What the 17 new statements found.** Haiku marked 17 quotes sound on 7 statements; Opus kept 13 on 4 (granulocyte,
+  CD4-positive alpha-beta T cell, mature T cell, CD19-positive B cell); an Opus refuter then rejected 1 (CD19 on
+  malignant B cells only, PMID 30031396, `cell_quotes_rejected.tsv`). No function statement found a sound quote
+  ("B cell mediated immunity" and "positive T cell selection" quotes were about the CD19 molecule or a stage label).
+  DN4 thymocyte's pre-TCR found 3 reviews, the CD69 double-positive subsets 0 to 1.
+- **What it means.** Markers were not the block: of the 21 cells still out, 19 lack a lineage quote, and 11 (CD4-positive
+  alpha-beta T cell and mature T cell joined the 9) lack nothing else. Reviews found no sound is_a quote for them in
+  G2.16d because Opus calls subset lists ("T cells are divided into CD4 and CD8") partial.
+- About 0.8 M Haiku and 0.08 M Opus subagent tokens through the pending route; Europe PMC took about 6 minutes.
+
 ## 2026-12-12 (G2.16d: reviews state the lineage primary papers assume)
 
 - **Cells share: 106 to 111 of 576 (19.3 percent); without mouse evidence 89 to 92.** G2's headline moves with it. The 5:
