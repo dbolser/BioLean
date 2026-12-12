@@ -2,6 +2,18 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-12 (G1.13a: model-written required facts, the small sample)
+- **No-go for bulk writing.** On the 12 heading rows of section 3.1, the best route (Sonnet and Opus
+  write blind, Opus merges, at most 8 a row) states 64 of the 73 hand-written facts (87.7 percent;
+  89.0 with half of 3.1 as examples). The bar was 90. The planned route, Sonnet writes and Opus
+  prunes, states 63 (86.3). Opus as judge is stricter: 59 and 56. The trial cost $4.40.
+- The models miss different facts: two lists together state 70 of 73. My own check counts 4 of the
+  merged list's 9 misses as real and 5 as close calls on exact detail.
+- Model facts are about 1.3 times as long (23 to 24 words against 18) and pack two or three
+  statements into one fact to stay under the cap. The hand-written list states only 41 percent of
+  the merged facts. Fat facts also make a row harder to state whole in Lean. Next: atomic facts and
+  a cap that follows the row (`docs/g1-judge.md`).
+
 ## 2026-12-12 (G1.13: heading rows and required facts)
 - **121 of the 301 AQA knowledge rows (40 percent) are headings**: the paraphrase names a topic and
   does not state the biology, so the judge was supplying the expected content itself. The rule is

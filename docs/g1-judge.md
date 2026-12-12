@@ -196,3 +196,88 @@ Recommended route, one section per task:
 
 Mark-scheme points (task G1.7) stay a separate check: they must not be committed, so they cannot be
 the pinned list.
+
+### The small sample before bulk writing (task G1.13a)
+
+**No-go.** No route reached the bar (at least 90 percent of the hand-written facts stated, at most
+8 facts a row). The best one, two writers merged by Opus, states 64 of the 73 hand-written facts
+of section 3.1 (87.7 percent) written blind, and 65 (89.0 percent) when the writer also sees the
+other half of section 3.1 as examples. Opus as judge is stricter: 59 of 73 (80.8 percent).
+
+The models wrote from our paraphrase and their own knowledge only. They ran through the `claude`
+CLI with no tools, so they could not read the board's wording, a textbook or the hand-written
+facts. The exact prompts are in `scripts/coverage/write_facts.py` (`WRITE_SYSTEM_PROMPT`,
+`PRUNE_SYSTEM_PROMPT`, `MERGE_SYSTEM_PROMPT`, `write_examples_prompt`). Every list, note and score
+is kept in `data/alevel/trials/`, and `tests/test_write_facts.py` pins the numbers below.
+
+| route | facts | most in a row | hand-written facts stated (Haiku judge) | cost of 12 rows |
+|---|---:|---:|---:|---:|
+| Sonnet writes | 84 | 8 | 59 of 73 (80.8 percent) | $0.15 |
+| Sonnet writes, Opus prunes (the planned route) | 83 | 8 | 63 (86.3 percent); Opus judge 56 | $0.75 |
+| Opus writes | 88 | 8 | 62 (84.9 percent) | $0.34 |
+| Sonnet and Opus write, Opus merges | 86 | 8 | **64 (87.7 percent)**; Opus judge 59 | $1.12 |
+| with half of 3.1 as examples ("xfold"): Sonnet writes | 88 | 9 | 56 (76.7 percent) | $0.25 |
+| xfold: Opus writes | 88 | 8 | 60 (82.2 percent) | $0.54 |
+| xfold: Sonnet writes, Opus prunes | 89 | 9 | 59 (80.8 percent) | $0.77 |
+| xfold: Sonnet and Opus write, Opus merges | 85 | 8 | **65 (89.0 percent)** | $1.33 |
+
+"xfold" is the planned condition for sections 3.2 to 3.8, where the writer sees a section already
+pinned as its example of grain. To keep 3.1 blind, it was split by topic: the 3.1.4 rows were
+written with the other six rows as examples, and the other six with the 3.1.4 rows. (3.1.8-3 shares
+haemoglobin and pH with 3.1.4, so a little leaks.) The examples did not help.
+
+The trial cost $4.40 in all, scoring and the extra routes included. Run-to-run noise was not
+measured; the routes differ by 1 to 5 facts, which may be within it.
+
+**What is missed.** The two lists miss different facts. Together, Opus-pruned and Opus-written
+state 70 of 73, which is why merging was tried. My own check of the 9 facts the blind merge
+misses: 4 are really missing (triglycerides gather into droplets in water; iron in each haem binds
+one oxygen; a carrier protein changes shape; receptors). 5 are close calls where Haiku wants the
+exact detail: "charged", "between polar R groups", "in proportion to", "the active site changes
+shape", "every nucleotide has a phosphate". Counting those 5 as stated gives 69 of 73
+(94.5 percent). On the facts Haiku marks as stated in the pruned list, I read 6 rows and agreed
+with every mark but one, which was lenient ("barrier to water-soluble substances" for "barrier to ions and polar
+molecules").
+
+**Why: the model facts are fatter.** The models stay under the cap of 8 a row by packing two or
+three statements into one fact. Their facts average 23 to 24 words; the hand-written facts average
+18 words. Each list totals about 2,000 words, against 1,300 for the hand-written list. Turned the
+other way round, the hand-written list states only 35 of the 86 merged facts (41 percent; Haiku,
+`3.1-merged-opus-reverse-haiku.tsv`), because each model fact carries extra detail. This matters
+beyond the trial: G1 counts a row only when every fact is stated in Lean, and every extra clause is
+one more thing to state. The cap itself is tight: two of the 12 hand-written rows have 10 and 12
+facts.
+
+**Off-row and past A-level.** I read the two merged lists. Each has 1 to 4 facts off the row: the
+metabolic water from oxidising fat, what a nucleotide is made of, antibodies clumping pathogens,
+specificity under the induced-fit row. Each also has about 3 close calls, such as denaturation
+under "structure of proteins met across the course". None is clearly past A-level. Opus's pruning
+removed Sonnet's few facts that went past A-level (Vmax, glycogen in fungi, the tetranucleotide
+pattern). It also added the metabolic water fact.
+
+**Pruning hardly prunes.** Opus turned 84 Sonnet facts into 83: it reworded 53, added 4 and kept
+the rest. In the xfold run it left 9 facts on one row, over the cap.
+
+**Copy test.** It flags 1 of the 691 facts written in the trial: a 7-word run that is a whole
+short OCR statement. It is replaced by "[...]" in `3.1-pruned-opus.tsv`. The score for that row
+was computed before the replacement. `write_facts.py` now replaces such runs when it writes a
+list, and the copy test reads every file in `data/alevel/trials/`.
+
+**What to try next (task G1.13a2).** Ask the writers and the merger for atomic facts: one statement
+each, about 20 words at most, no "so ... and ..." chains. Let a row that names many items have more
+than 8 facts. Then rerun the merge route on 3.1 twice, to see the noise. The other option is to
+accept the merge route at 88 to 89 percent and rely on the person check (step 5 above). That is
+Dan's call.
+
+```bash
+W="uv run python scripts/coverage/write_facts.py"; T=data/alevel/trials
+$W write --section 3.1 --model claude-sonnet-5-5 --out $T/3.1-written-sonnet.tsv
+$W write --section 3.1 --model claude-opus-5-5 --out $T/3.1-written-opus.tsv
+$W prune --model claude-opus-5-5 --draft $T/3.1-written-sonnet.tsv --out $T/3.1-pruned-opus.tsv
+$W prune --model claude-opus-5-5 --draft $T/3.1-written-sonnet.tsv $T/3.1-written-opus.tsv --out $T/3.1-merged-opus.tsv
+$W score --model haiku --draft $T/3.1-merged-opus.tsv --out $T/3.1-merged-opus-score-haiku.tsv
+$W score --model haiku --reverse --draft $T/3.1-merged-opus.tsv --out $T/3.1-merged-opus-reverse-haiku.tsv
+# xfold: each half written with --only <its spec ids> --examples data/alevel/required_facts.tsv,
+# the two halves joined into one file, then pruned, merged and scored as above
+$W report $T/3.1-merged-opus.tsv $T/3.1-merged-opus-score-haiku.tsv
+```
