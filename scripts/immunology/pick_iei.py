@@ -1,6 +1,7 @@
 """Fallback for task G2.9c: a cheap model picks the disease of each IUIS row that neither OMIM nor Orphanet matches
 (`match` ambiguous or conflict in data/immunology/iei_stated.tsv), from the gene's own OMIM diseases and Orphanet
-disorders, or picks none. Rule 4 came first (import_iei.py matches through HPO's OMIM links, then Orphanet); rule 5:
+disorders, or picks none. Rows with reviewed UniProt matches are already resolved by import_iei.py.
+Rule 4 came first (import_iei.py matches through HPO's OMIM links, then Orphanet); rule 5:
 run a sample, check it against a reference, and only then the rest.
 
 The picks go to data/immunology/iei_model_picks.tsv, which import_iei.py reads: a pick must still be among the row's

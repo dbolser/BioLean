@@ -81,7 +81,7 @@ def test_symptom_evidence_uses_the_c4_table_and_pinned_years():
     ents = (LEAN / 'IEIEntities.lean').read_text()
     makers = re.findall(r'def (\w+) \(pmid year : Nat\) : Evidence :=\n  \{ pmid, year, kind := \.(\w+), '
                         r'eco := some "(ECO:\d{7})"', ents)
-    assert {m[0] for m in makers} == {'PCS', 'TAS', 'ORPHA'}
+    assert {m[0] for m in makers} == {'PCS', 'TAS', 'ORPHA', 'reviewedUniProt'}
     for _, kind, eco in makers: assert lookup(eco).kind == kind
     years = {r['pmid']: r['year'] for r in tsv('iei_pmid_years.tsv')}
     items = [m for p in LEAN.glob('IEISymptoms*.lean')
@@ -216,3 +216,21 @@ def test_g213_uniprot_steps_cite_experimental_papers():
     stated = tsv('iei_stated.tsv')
     assert all(int(s['uniprot_disease_papers']) >= 0 for s in stated)
     assert sum(s['step_source'] == 'uniprot' for s in stated) == 34
+
+
+def test_g213c_uniprot_disease_matches_and_symptom_scope():
+    reviewed = {r['id']: r for r in tsv_comments('iei_uniprot_matches.tsv')}
+    stated = {s['id']: s for s in tsv('iei_stated.tsv')}
+    assert {r['id'] for r in stated.values() if r['match'] == 'uniprot'} == reviewed.keys()
+    lean = {r[1]: r for r in rows()}
+    years = {r['pmid']: r['year'] for r in tsv('iei_pmid_years.tsv')}
+    for rid, review in reviewed.items():
+        row = stated[rid]
+        assert row['diseases'] == review['disease']
+        assert int(row['uniprot_disease_papers']) > 0
+        pmid = review['pmid']
+        assert f'reviewedUniProt {pmid} {years[pmid]}' in lean[rid][4]
+        assert row['symptom_papers'] == ('1' if row['gene'] == 'ZAP70' else '0')
+    assert {r['gene'] for r in stated.values() if r['match'] == 'conflict'} == {
+        'OAS1', 'OAS2', 'PMVK', 'PSMD12', 'RHBDF2', 'RNASEL',
+    }

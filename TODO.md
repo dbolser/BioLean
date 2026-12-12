@@ -46,6 +46,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
+- **G2.13c UniProt disease notes against the 8 `conflict` rows** (Codex GPT-6.2 Sol, `t3/uniprot-disease-notes`, 2026-12-12).
 - **G1.11b Compile the Kimball claims** (PR 41; Opus review-fix agent for its 13 CodeRabbit threads, 2026-12-12 09:5x UTC).
 
 ## Ready
@@ -95,9 +96,6 @@ Days 1 to 3:
   OMIM 617006 by reading, but no rule picks it; POLR3A and SH2B3 fit no candidate by inheritance (correctly none).
 - **G2.9e IUIS cell columns as cell links** (code, small). Link IUIS's own T, B, NK and neutrophil count columns to
   the CL cells (`BioLean.Immune.CL`), cited to the IUIS paper (PMID 41608114). Left over from G2.9b.
-- **G2.13c UniProt disease notes against the 8 `conflict` rows** (code, tiny; from G2.13). For STING1, OAS1, OAS2 and
-  IL1R1, UniProt cites a paper for an immune disease of the gene that HPO's inheritance check rejects. Compare
-  UniProt's and IUIS's inheritance; a rule may take UniProt's disease when its MIM id is the gene's one OMIM disease.
 - **C11b Round-1 Attack studies out of the default build too, if wanted** (code, small; after C11). They now take
   most of a core change: `Stress.Attack.Neurogenesis` 7.3 minutes, `Amyloid` 6.4, `Sirtuins` 3.8, `Chemiosmosis09`
   2.5. Only `Attack2` imports them. Moving them with `Proto.AttackRules` into the `Attack2` target (or `Attack`)

@@ -1,0 +1,5 @@
+# Reviewed IUIS row matches to cited UniProt disease notes. The PMID supports the IUIS inheritance and disease.
+id	disease	inheritance	pmid	reason
+IL1R1 / CRMO3 IL1R1 disorder / T7.3	OMIM:259680	AD	37315560	IUIS names CRMO3 and gives AD. The UniProt paper reports de novo dominant IL1R1 CRMO3. HPO's AR annotation is for generic CRMO.
+STING1 / STING-like disease / T7.1	OMIM:615934	AR	36275728	The UniProt note identifies SAVI. A separate case series establishes recessive SAVI, whereas HPO's cited cases are dominant.
+ZAP70 / ZAP70 combined hypomorphic GOF / T1.3	OMIM:617006	AR	26783323	The IUIS phenotypic classification gives 617006 for combined hypomorphic and activating mutations. The UniProt paper reports affected compound heterozygous siblings.
