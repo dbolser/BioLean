@@ -47,8 +47,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
-- **G3.8** Parkinson's genes and treatments joined to the model. Fable 5.2, delegated worktree, started 2026-12-12 06:51 UTC.
-
 
 ## Ready
 
