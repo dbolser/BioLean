@@ -44,6 +44,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - **C9** Full build of main after PRs 19 to 21. Opus 5.5, delegated worktree, started 2026-12-12 04:1x UTC.
 - **G2.9** Inborn errors of immunity as rows. Opus 5.5, delegated worktree, started 2026-12-12 04:1x UTC.
 - **G2.6** Reactome probe. Fable 5.2, delegated worktree, started 2026-12-12 04:1x UTC.
+- **G1.10** Kimball extractor and 30-claim sample. Opus 5.5, delegated worktree, started 2026-12-12 05:xx UTC.
 - Coordinator note 04:52 UTC: C8, C9, G2.9 and G2.6 all wait on the one build lock. C8's full build
   has held it 52 min (Stress/Attack2 modules, 5 to 8 GB each). No new Lean-building task until C8 lands.
 
