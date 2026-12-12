@@ -265,6 +265,46 @@ of 124 (112) is about 100 more joins. Counted on the checklist (`symptoms.tsv`, 
   (G3.13). Monarch's Parkinson's phenotypes are the same HPO annotations, with no cause. Each symptom needs its own
   search.
 
+**G3.13d (2026-12-12): import first, then eight more typical-Parkinson's signs. No symptom joined: 19 of 124 stays.**
+
+*Import.* DisMech has no hyposmia edge (only olfactory-bulb-first evidence, which never names the symptom) and one
+constipation edge, from enteric alpha-synuclein seeding, marked causal type UNKNOWN ("this edge remains clinically
+inferred"), whose only quote says constipation is common. Its quoted chain to neurogenic orthostatic hypotension
+(Lewy pathology, sympathetic noradrenergic denervation, failed baroreflex vasoconstriction; steps 35, 37, 38) is the
+best import in the file, but both orthostatic hypotension terms (HP:0001278, HP:0004926) fall outside the 124: HPO
+marks them occasional in every subtype that has them. So the import here is papers, not links: links now carry
+`imported_pmids` (DisMech's citations, and every paper an earlier search quoted for the link or its sibling; hyposmia
+and anosmia share 25), which `symptom_seeds.py` adds after HPO's papers. One sibling quote was the find: a paper read
+for anosmia says "Hyposmia ... is caused by α-synuclein (aSyn) pathology in the olfactory system" (PMID 42911254),
+and it had never been checked against hyposmia.
+
+*Route.* Opus 5.5 searcher and extractor, Haiku 5.5 checker, Opus 5.5 recheck of every quote Haiku marked sound, all
+through the pending route (85 Opus, 43 Haiku and 7 recheck calls, answered by subagents). Hyposmia, hypometric
+saccades and neurogenic bladder were then read to 48 papers.
+
+| link | step | papers read | quotes | papers with an Opus-kept quote |
+|---|---|---|---|---|
+| aggregation raises hyposmia | 4 | 66 (25 imported) | 23 | 1 (42911254) |
+| aggregation raises anosmia | 4 | 44 (25 imported) | 15 | 0 (was 1) |
+| aggregation raises constipation | 4 | 31 (8 imported) | 6 | 0 |
+| circuit dysfunction raises hypometric saccades | 3 | 49 | 7 | 1 (42278915, 2 quotes) |
+| striatal dopamine lowers neurogenic bladder | 2 | 48 | 4 | 1 (41459336, 2 quotes) |
+| circuit dysfunction raises falls | 3 | 25 | 2 | 0 |
+| striatal dopamine lowers nocturia | 2 | 25 | 2 | 0 |
+| circuit dysfunction raises axial, limb, leg dystonia | 3 | 25 each | 0 | 0 |
+| striatal dopamine lowers urinary incontinence | 2 | 25 | 0 | 0 |
+
+- **Opus turned down 2 of Haiku's 7 sound quotes**, both by the PR 47 rule: "olfactory deficits" in a mouse model is not
+  hyposmia (27503075), and "hyposmia or anosmia is reported in most patients ... and alpha-synuclein pathology in the
+  olfactory bulb" lists the two side by side (42441366). The second was anosmia's only paper since G3.13, so anosmia
+  loses its statement; G3 does not move (it was below the bar).
+- **The narrow signs have no causal literature, and the search shows it.** For the dystonias and urinary incontinence
+  Europe PMC's hits were off topic (Wilson disease, spinocerebellar ataxia, MSA criteria); Opus read them and found
+  nothing, which is right. The bladder papers name the mechanism (nigrostriatal loss, lost D1 inhibition of the
+  micturition reflex, detrusor overactivity) and the syndrome (overactive bladder, lower urinary tract symptoms), not
+  the checklist's terms. Falls papers blame cholinergic and other non-dopaminergic loss, not the basal ganglia.
+- All answers came from subagents (no `claude` CLI), about 2 million subagent tokens.
+
 Rerun (cached, so free):
 
     uv run python scripts/diseases/symptom_seeds.py data/evidence/parkinsons_symptom_links.json \
@@ -274,6 +314,7 @@ Rerun (cached, so free):
         --lean BioLean/Stress/Parkinsons/SymptomStatements.lean
     # G3.13b's 16 links read further: add --ids (the 16) --max-papers 48 --checker-model haiku --pending FILE
     # G3.13c's 4 new links: --ids S-dyskinesia, then --ids S-sleepDisturbance,S-anxiety,S-fatigue --max-papers 48
+    # G3.13d: --searcher-model opus --ids (its 11), then --ids S-hyposmia,S-hypometricSaccades,S-neurogenicBladder --max-papers 48
     uv run python scripts/diseases/render_joins.py data/evidence/parkinsons_symptom_links.json \
         BioLean/Stress/Parkinsons/SymptomStatements.lean BioLean/Stress/Parkinsons/SymptomJoins.lean
     scripts/dev/lake.sh build BioLean.Stress.Parkinsons.SymptomJoins

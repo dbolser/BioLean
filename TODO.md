@@ -42,7 +42,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 |---|---|---|---|
 | G1 | Formalise 90 percent of A-level biology in Lean | share of AQA 7402 knowledge rows (`data/alevel/spec.tsv`) whose claims all compile and, read back in English, say the whole row. OCR A and 200 mark-scheme points are checks we do not tune to | 66.1 percent: 199 of 301 AQA knowledge rows said whole by their compiled claims read back in English; 57 in part, 13 not at all, 32 with no claim (`scripts/coverage/g1.py`, Haiku judge, each row the vote of 3 draws since G1.12f, `docs/g1-judge.md`; 188 rows are whole in all 3 draws, 204 in at least one, so about 8 rows either way are the judge's luck). Every plain row of 3.2 to 3.8 is whole, and 40 of 41 of 3.1 (3.1.4.2-6, history of ideas, has no claim); 1,575 claims on 944 terms, 565 local, no claim has evidence yet. Of the 107 rows not whole, 106 are topic headings: 97 in 3.2 to 3.8 wait for required facts (G1.13b to h, Dan's call), 9 are 3.1's pinned rows (65 of 73 facts stated). Before G1.4: 0.3 percent |
 | G2 | Capture 90 percent of human immunology, with evidence, in a formal model | the lowest of five shares, each stated in Lean with a paper: immune cells (CL, 576), processes (GO, 662), genes (GO annotation, 1,364), reactions (Reactome, 1,917), inborn errors (IUIS, 559); lists in `data/immunology/` | 17.2 percent, set by cells: cells 99 of 576 (17.2; 86 without mouse evidence), processes 258 of 662 (39.0), genes 1,364 of 1,364 (by construction), reactions 1,894 of 1,917 (98.8; 505 in full), inborn errors 466 of 559 (83.4). PRs 29 to 35, 39, 43, 48, 49, 51, 52, 54, 55, 57, 66, 71, 72, 78 and 83 |
-| G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 0 of 100 small. Parkinson's lowest share 15.3 percent (symptoms, 19 of 124; 15 before G3.13c; ceiling 83 while the checklist keeps 41 non-Parkinson's signs of atypical subtypes); steps 15.8, treatments 62.1, genes 73.3 percent. Rheumatoid arthritis (second model, DisMech skeleton): lowest 0 percent (genes 0 of 72, treatments 0 of 55); symptoms 3 of 45 (6.7), steps 3 of 16 (18.8) after G3.10b |
+| G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 0 of 100 small. Parkinson's lowest share 15.3 percent (symptoms, 19 of 124; 15 before G3.13c, G3.13d joined none; ceiling 83 while the checklist keeps 41 non-Parkinson's signs of atypical subtypes); steps 15.8, treatments 62.1, genes 73.3 percent. Rheumatoid arthritis (second model, DisMech skeleton): lowest 0 percent (genes 0 of 72, treatments 0 of 55); symptoms 3 of 45 (6.7), steps 3 of 16 (18.8) after G3.10b |
 
 ## In progress
 
@@ -234,12 +234,13 @@ Days 6 to 10:
   searches side by side (Europe PMC answered 503 at 14). Commands: `docs/g3-joins.md`, "How to rerun", plus
   `--pending FILE` (no longer waits on the `claude` CLI login: pending route, top of Ready). The default searcher is
   Sonnet: answer its batches with Sonnet subagents, or pass `--searcher-model haiku` (G3.6 setup).
-- **G3.13d Parkinson's: the next symptoms that also occur in typical Parkinson's** (bulk; from G3.13c). Hyposmia and
-  constipation have DisMech edges (vagal and enteric alpha-synuclein); falls, stooped posture, axial and limb dystonia,
-  urinary incontinence, nocturia, neurogenic bladder and hypometric saccades are next by the step-out list
-  (`docs/g3-joins.md`, "Step out"). Same route as G3.13c; skip the 41 non-Parkinson's signs until Dan rules on the checklist.
-  Serotonergic transmission is now in the model (G3.13c): depression may also take it (DisMech's raphe table). A link
-  *raphe neuron loss lowers serotonergic transmission* (as nigral loss to striatal dopamine) would join DisMech step 11.
+- **G3.13e Parkinson's: what is left of the symptom search** (bulk, small; from G3.13d). G3.13d read 11 links (hyposmia,
+  anosmia, constipation, falls, axial, limb and leg dystonia, hypometric saccades, urinary incontinence, nocturia,
+  neurogenic bladder) with an Opus extractor and joined none. Left: (1) a link *raphe neuron loss lowers serotonergic
+  transmission* (as nigral loss to striatal dopamine), which would join DisMech step 11; (2) depression by the same
+  serotonergic route (DisMech's raphe table); (3) stooped posture, glabellar reflex. Do not search the narrow signs
+  again until Dan rules on the is_a question (Blocked): papers name the syndrome or the mechanism, not HPO's term.
+  Hyposmia, hypometric saccades and neurogenic bladder are one paper short (`docs/g3-joins.md`, "G3.13d").
 - **G3.12b Step checklists for the 21 small diseases with an approved drug** (code, small; from G3.12). G3.12 imported
   their drugs and mechanisms (`data/diseases/small_treatments.tsv`, `joins/<slug>_treatment_mechanisms.tsv`). They
   have no `steps.tsv` (G3.1 built checklists for the 10 large only), so `target_steps.py` skips them. Build the
@@ -354,6 +355,10 @@ Any time:
   more): papers explain parkinsonism, rarely its signs. If a joined link ("circuit dysfunction raises parkinsonism")
   could stand for the signs below it in HPO's is_a tree, several would join at once (count them against HPO first).
   Rule now: the quote must name the symptom itself (PR 47 review). Keep it, or allow is_a inheritance?
+  G3.13d adds the reverse case: quotes that name the parent (olfactory dysfunction, overactive bladder, detrusor
+  overactivity) for a narrow checklist term (hyposmia, anosmia, neurogenic bladder, nocturia, urinary incontinence).
+  Haiku found such quotes for hyposmia in 3 papers and Opus turned them down by the rule; allowing them would likely
+  join hyposmia and anosmia.
 - **Override IUIS's OMIM id for TRAF3 haploinsufficiency (from G2.9g, PR 49)?** IUIS gives OMIM 614849, which HPO
   annotates with herpes simplex encephalitis; 621096 carries the autoimmunity. Overriding it (a small hand-correction
   file) would also let TRAF3's encephalitis row take 614849 (+1 share). Recommendation: yes, with the correction cited.
@@ -462,12 +467,19 @@ Any time:
 
 ## Done (last 7 days)
 
+- 2026-12-12 pull request PRNUM (G3.13d, Opus 5.5): Parkinson's symptoms, import first. **No share moves: symptoms 19 of
+  124 (15.3 percent), genes 11 of 15, treatments 18 of 29, steps 6 of 38, before and after.** DisMech has no hyposmia
+  edge and an UNKNOWN-type constipation edge; its quoted orthostatic hypotension chain (steps 35, 37, 38) ends at terms
+  HPO marks occasional, which the checklist drops. Links now take `imported_pmids` (DisMech's papers, a sibling link's
+  papers). 11 links, Opus extractor, Haiku checker, Opus recheck kept 5 of 7: hyposmia, hypometric saccades and
+  neurogenic bladder 1 paper each; anosmia loses its one. Narrow HPO signs have no causal sentences (G3.13e, Blocked).
 - 2026-12-12 pull request 83 (G2.17d, Opus 5.5): papers for the functions CL definitions state but their cited abstracts
   do not show. **Cells share 92 to 99 of 576 (16.0 to 17.2 percent; without mouse 81 to 86).** One Europe PMC search per
   cell (G3.5 searcher, no seeds); Haiku marked 40 quotes sound on 8 of 11 cells, Opus kept 31 on 7; species read by Opus
   from abstract or full text: 17 quotes name human or mouse cells (the rest, mostly reviews, name none). Gained: transitional B cell, mature cDC, CD8 CD25 Treg,
   plasmablast, MAIT (human); splenic marginal zone macrophage, natural Treg (mouse only). Not: uNK1 and uNK2 (decidual
   names missing, G2.17i), T1 B cell and tonsil centroblast (G2.17j).
+
 - 2026-12-12 pull request 82 (G1.12f, Opus 5.5): judge votes. **G1 197 to 199 of 301 (65.4 to 66.1 percent).** Each
   AQA row is now the vote of 3 Haiku draws (median verdict; a required fact counts when 2 of 3 draws state it); the
   cache key gained a draw index (`biolean/model_calls.py`), draw 0 keeps every earlier answer. 538 calls through the

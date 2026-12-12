@@ -111,17 +111,17 @@ def test_real_repo_g3_baseline() -> None:
     assert len(pd.checklists["steps"].mapped_uncovered_items) == 3
 
     assert pd.readouts is not None
-    assert pd.readouts.statement_count == 75  # 12 of program 12, 35 gene and treatment joins (G3.8), 28 symptom (G3.13, G3.13c)
+    assert pd.readouts.statement_count == 76  # 12 of program 12, 35 gene and treatment joins (G3.8), 29 symptom (G3.13 to G3.13d; G3.13d +2 one-paper links, anosmia -1)
     assert pd.readouts.qualifying_link_count == 56  # 49 before G3.13b, 52 before G3.13c
     assert pd.readouts.verdicts == {
         "established": 42,
-        "unsupported": 30,
+        "unsupported": 31,
         "contested": 3,
         "refuted": 0,
     }
     assert pd.readouts.links_with_sound_quote_against == 9
-    assert pd.readouts.human_evidence_count == 51
-    assert pd.readouts.evidence_count == 271
+    assert pd.readouts.human_evidence_count == 54
+    assert pd.readouts.evidence_count == 272
 
     # G3.10: rheumatoid arthritis. The model is the DisMech skeleton; steps join by DisMech name, symptoms and
     # genes by exact HPO and HGNC id. G3.10b adds step-to-symptom statements: anemia (cytokine production),

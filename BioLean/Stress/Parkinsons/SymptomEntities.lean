@@ -47,6 +47,15 @@ def sleepDisturbance : Entity .phenotype := ⟨"HP:0002360", "Sleep disturbance"
 def anxiety : Entity .phenotype := ⟨"HP:0000739", "Anxiety"⟩
 def fatigue : Entity .phenotype := ⟨"HP:0012378", "Fatigue"⟩
 def dyskinesia : Entity .phenotype := ⟨"HP:0100660", "Dyskinesia"⟩
+-- G3.13d
+def falls : Entity .phenotype := ⟨"HP:0002527", "Falls"⟩
+def axialDystonia : Entity .phenotype := ⟨"HP:0002530", "Axial dystonia"⟩
+def limbDystonia : Entity .phenotype := ⟨"HP:0002451", "Limb dystonia"⟩
+def legDystonia : Entity .phenotype := ⟨"HP:0031959", "Leg dystonia"⟩
+def hypometricSaccades : Entity .phenotype := ⟨"HP:0000571", "Hypometric saccades"⟩
+def urinaryIncontinence : Entity .phenotype := ⟨"HP:0000020", "Urinary incontinence"⟩
+def nocturia : Entity .phenotype := ⟨"HP:0000017", "Nocturia"⟩
+def neurogenicBladder : Entity .phenotype := ⟨"HP:0000011", "Neurogenic bladder"⟩
 
 /-- The cause of anxiety and fatigue here (G3.13c), in its normal sense, as `striatalDopamine` is: the quotes
 measure serotonergic function (transporter binding), not the raphe neuron loss of DisMech's step 11. -/

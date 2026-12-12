@@ -5,7 +5,9 @@ Parkinson's subtypes many citations are PubMed ids. The disease build keeps that
 column in the symptoms checklist (`data/diseases/checklists/<slug>/symptoms.tsv`). This script
 writes the PubMed ids of each symptom link's HPO term into the link as `seed_pmids`, so
 `scripts/evidence/link_evidence.py` reads those papers before it searches Europe PMC (TODO.md
-rule 4: import before grinding).
+rule 4: import before grinding). A link may also carry `imported_pmids`, papers from other sources by
+source name (DisMech's citations, papers an earlier search quoted for a sibling link; G3.13d): they
+follow HPO's in `seed_pmids`, so a rerun of this script keeps them.
 
 Usage:
     uv run python scripts/diseases/symptom_seeds.py data/evidence/parkinsons_symptom_links.json \\
@@ -33,12 +35,14 @@ def hpo_pmids(symptoms_tsv: Path) -> dict[str, list[str]]:
 
 
 def add_seeds(links: dict, pmids: dict[str, list[str]]) -> int:
-    """Set `seed_pmids` on every symptom link; return how many links got at least one."""
+    """Set `seed_pmids` on every symptom link (HPO's papers, then its `imported_pmids`); return how many links got
+    at least one."""
     n = 0
     for link in links["links"]:
         if link.get("checklist") != "symptoms":
             continue
-        link["seed_pmids"] = pmids.get(link["item_id"], [])
+        imported = [str(p) for ps in link.get("imported_pmids", {}).values() for p in ps]
+        link["seed_pmids"] = list(dict.fromkeys(pmids.get(link["item_id"], []) + imported))
         n += bool(link["seed_pmids"])
     return n
 

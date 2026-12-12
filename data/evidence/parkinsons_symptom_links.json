@@ -1,5 +1,5 @@
 {
- "_about": "G3.13: one link per Parkinson's checklist symptom (HPO term), from the model step that causes it. Motor signs come from basal ganglia circuit dysfunction (step 3), as the four already covered do; dopamine-responsive parkinsonism, apathy and urinary urgency from striatal dopamine deficiency (step 2); Lewy bodies, cognitive, olfactory and autonomic symptoms from alpha-synuclein aggregation (step 4); nigral gliosis and depression from neuroinflammation (step 8). 'seed_pmids' are the papers HPO cites for the term (scripts/diseases/symptom_seeds.py); the search reads them first. G3.13c adds sleep disturbance (aggregation, step 4), anxiety and fatigue (DisMech's raphe step 11 for anxiety, stated in Lean as lowered serotonergic synaptic transmission, which is what the quotes measure, as striatal dopamine is for step 2; step 11 itself is not joined) and dyskinesia (levodopa: a treatment-to-symptom link, as dyskinesia in Parkinson's is mostly levodopa-induced).",
+ "_about": "G3.13: one link per Parkinson's checklist symptom (HPO term), from the model step that causes it. Motor signs come from basal ganglia circuit dysfunction (step 3), as the four already covered do; dopamine-responsive parkinsonism, apathy and urinary urgency from striatal dopamine deficiency (step 2); Lewy bodies, cognitive, olfactory and autonomic symptoms from alpha-synuclein aggregation (step 4); nigral gliosis and depression from neuroinflammation (step 8). 'seed_pmids' are the papers HPO cites for the term (scripts/diseases/symptom_seeds.py); the search reads them first. G3.13c adds sleep disturbance (aggregation, step 4), anxiety and fatigue (DisMech's raphe step 11 for anxiety, stated in Lean as lowered serotonergic synaptic transmission, which is what the quotes measure, as striatal dopamine is for step 2; step 11 itself is not joined) and dyskinesia (levodopa: a treatment-to-symptom link, as dyskinesia in Parkinson's is mostly levodopa-induced). G3.13d adds falls, axial, limb and leg dystonia and hypometric saccades (basal ganglia circuit, step 3) and urinary incontinence, nocturia and neurogenic bladder (striatal dopamine, step 2, as urinary urgency), and gives hyposmia, anosmia and constipation 'imported_pmids': DisMech's papers and the papers earlier searches quoted for them, read before any new search (scripts/diseases/symptom_seeds.py merges them after HPO's).",
  "context": "Parkinson's disease",
  "lean": {
   "imports": [
@@ -660,7 +660,64 @@
     "claim": ".effect inclusionAssembly .pos (.phenotype hyposmia)",
     "entity": "hyposmia"
    },
-   "seed_pmids": []
+   "seed_pmids": [
+    "24136244",
+    "38879548",
+    "35989519",
+    "38519273",
+    "32830221",
+    "24554308",
+    "27503075",
+    "28282814",
+    "28831680",
+    "37059509",
+    "39499184",
+    "41299532",
+    "41667476",
+    "42135321",
+    "42210924",
+    "42248896",
+    "42295486",
+    "42441366",
+    "42647114",
+    "42989344",
+    "40150062",
+    "42840315",
+    "42911254",
+    "42992306",
+    "43047732"
+   ],
+   "imported_pmids": {
+    "DisMech (phenotype and olfactory-bulb origin evidence)": [
+     "24136244",
+     "38879548",
+     "35989519",
+     "38519273",
+     "32830221"
+    ],
+    "earlier search (papers quoted for hyposmia or anosmia, G3.13, G3.13b)": [
+     "24554308",
+     "27503075",
+     "28282814",
+     "28831680",
+     "37059509",
+     "39499184",
+     "41299532",
+     "41667476",
+     "42135321",
+     "42210924",
+     "42248896",
+     "42295486",
+     "42441366",
+     "42647114",
+     "42989344",
+     "40150062",
+     "42840315",
+     "42911254",
+     "42992306",
+     "43047732"
+    ]
+   }
   },
   {
    "id": "S-anosmia",
@@ -678,7 +735,64 @@
     "claim": ".effect inclusionAssembly .pos (.phenotype anosmia)",
     "entity": "anosmia"
    },
-   "seed_pmids": []
+   "seed_pmids": [
+    "24136244",
+    "38879548",
+    "35989519",
+    "38519273",
+    "32830221",
+    "24554308",
+    "27503075",
+    "28282814",
+    "28831680",
+    "37059509",
+    "39499184",
+    "41299532",
+    "41667476",
+    "42135321",
+    "42210924",
+    "42248896",
+    "42295486",
+    "42441366",
+    "42647114",
+    "42989344",
+    "40150062",
+    "42840315",
+    "42911254",
+    "42992306",
+    "43047732"
+   ],
+   "imported_pmids": {
+    "DisMech (phenotype and olfactory-bulb origin evidence)": [
+     "24136244",
+     "38879548",
+     "35989519",
+     "38519273",
+     "32830221"
+    ],
+    "earlier search (papers quoted for hyposmia or anosmia, G3.13, G3.13b)": [
+     "24554308",
+     "27503075",
+     "28282814",
+     "28831680",
+     "37059509",
+     "39499184",
+     "41299532",
+     "41667476",
+     "42135321",
+     "42210924",
+     "42248896",
+     "42295486",
+     "42441366",
+     "42647114",
+     "42989344",
+     "40150062",
+     "42840315",
+     "42911254",
+     "42992306",
+     "43047732"
+    ]
+   }
   },
   {
    "id": "S-constipation",
@@ -697,8 +811,28 @@
     "entity": "constipation"
    },
    "seed_pmids": [
-    "12244316"
-   ]
+    "12244316",
+    "34220443",
+    "31255487",
+    "39241780",
+    "7845407",
+    "41301797",
+    "20856865",
+    "25476529"
+   ],
+   "imported_pmids": {
+    "DisMech (enteric seeding edge and phenotype evidence)": [
+     "34220443",
+     "31255487",
+     "39241780",
+     "7845407",
+     "41301797"
+    ],
+    "earlier search (papers quoted for constipation, G3.13)": [
+     "20856865",
+     "25476529"
+    ]
+   }
   },
   {
    "id": "S-dysphagia",
@@ -865,6 +999,196 @@
     "12953260",
     "18570303"
    ]
+  },
+  {
+   "id": "S-falls",
+   "checklist": "symptoms",
+   "item_id": "HP:0002527",
+   "item_label": "Falls",
+   "dismech_step": "3",
+   "agent": "Basal Ganglia Circuit Dysfunction",
+   "effect": "raises",
+   "target": "Falls",
+   "meaning": "After striatal dopamine loss, abnormal basal ganglia output (overactive indirect pathway and subthalamic nucleus, excess pallidal inhibition of thalamus, brainstem and cortex, exaggerated beta oscillations) causes falls (from impaired postural reflexes, freezing and gait failure) in Parkinson's disease. The quote itself must name the basal ganglia (or the striatum, its dopamine loss, or a basal ganglia pathway, nucleus or output) and falls (or fall risk, falling), and say that the first causes, drives or underlies the second. A list of Parkinson's symptoms, or a symptom's frequency or treatment response alone, is not the link.",
+   "lean": {
+    "name": "circuit_falls",
+    "text": "basal ganglia circuit dysfunction raises falls",
+    "claim": ".effect circuitDysfunction .pos (.phenotype falls)",
+    "entity": "falls",
+    "via": {
+     "rule": "viaPhenotype",
+     "from": "viaProcess (lit neuronLoss_dopamine) (lit dopamine_circuit)"
+    }
+   },
+   "seed_pmids": [
+    "26942284"
+   ]
+  },
+  {
+   "id": "S-axialDystonia",
+   "checklist": "symptoms",
+   "item_id": "HP:0002530",
+   "item_label": "Axial dystonia",
+   "dismech_step": "3",
+   "agent": "Basal Ganglia Circuit Dysfunction",
+   "effect": "raises",
+   "target": "Axial dystonia",
+   "meaning": "After striatal dopamine loss, abnormal basal ganglia output (overactive indirect pathway and subthalamic nucleus, excess pallidal inhibition of thalamus, brainstem and cortex, exaggerated beta oscillations) causes axial dystonia (dystonia of the neck or trunk, as in camptocormia or Pisa syndrome) in Parkinson's disease. The quote itself must name the basal ganglia (or the striatum, its dopamine loss, or a basal ganglia pathway, nucleus or output) and axial dystonia (or truncal dystonia, or a named axial dystonia such as dystonic camptocormia or Pisa syndrome described as dystonia), and say that the first causes, drives or underlies the second. A list of Parkinson's symptoms, or a symptom's frequency or treatment response alone, is not the link.",
+   "lean": {
+    "name": "circuit_axialDystonia",
+    "text": "basal ganglia circuit dysfunction raises axial dystonia",
+    "claim": ".effect circuitDysfunction .pos (.phenotype axialDystonia)",
+    "entity": "axialDystonia",
+    "via": {
+     "rule": "viaPhenotype",
+     "from": "viaProcess (lit neuronLoss_dopamine) (lit dopamine_circuit)"
+    }
+   },
+   "seed_pmids": [
+    "18570303"
+   ]
+  },
+  {
+   "id": "S-limbDystonia",
+   "checklist": "symptoms",
+   "item_id": "HP:0002451",
+   "item_label": "Limb dystonia",
+   "dismech_step": "3",
+   "agent": "Basal Ganglia Circuit Dysfunction",
+   "effect": "raises",
+   "target": "Limb dystonia",
+   "meaning": "After striatal dopamine loss, abnormal basal ganglia output (overactive indirect pathway and subthalamic nucleus, excess pallidal inhibition of thalamus, brainstem and cortex, exaggerated beta oscillations) causes limb dystonia (dystonia of an arm, hand, leg or foot) in Parkinson's disease. The quote itself must name the basal ganglia (or the striatum, its dopamine loss, or a basal ganglia pathway, nucleus or output) and limb dystonia (or a dystonia of a named limb part: arm, hand, leg or foot dystonia, each of which is a limb dystonia), and say that the first causes, drives or underlies the second. A list of Parkinson's symptoms, or a symptom's frequency or treatment response alone, is not the link.",
+   "lean": {
+    "name": "circuit_limbDystonia",
+    "text": "basal ganglia circuit dysfunction raises limb dystonia",
+    "claim": ".effect circuitDysfunction .pos (.phenotype limbDystonia)",
+    "entity": "limbDystonia",
+    "via": {
+     "rule": "viaPhenotype",
+     "from": "viaProcess (lit neuronLoss_dopamine) (lit dopamine_circuit)"
+    }
+   },
+   "seed_pmids": [
+    "26942284"
+   ]
+  },
+  {
+   "id": "S-legDystonia",
+   "checklist": "symptoms",
+   "item_id": "HP:0031959",
+   "item_label": "Leg dystonia",
+   "dismech_step": "3",
+   "agent": "Basal Ganglia Circuit Dysfunction",
+   "effect": "raises",
+   "target": "Leg dystonia",
+   "meaning": "After striatal dopamine loss, abnormal basal ganglia output (overactive indirect pathway and subthalamic nucleus, excess pallidal inhibition of thalamus, brainstem and cortex, exaggerated beta oscillations) causes leg dystonia (dystonia of the leg or foot, often early-morning or off-period foot dystonia) in Parkinson's disease. The quote itself must name the basal ganglia (or the striatum, its dopamine loss, or a basal ganglia pathway, nucleus or output) and leg dystonia (or foot or toe dystonia, each of which is a leg dystonia), and say that the first causes, drives or underlies the second. A list of Parkinson's symptoms, or a symptom's frequency or treatment response alone, is not the link.",
+   "lean": {
+    "name": "circuit_legDystonia",
+    "text": "basal ganglia circuit dysfunction raises leg dystonia",
+    "claim": ".effect circuitDysfunction .pos (.phenotype legDystonia)",
+    "entity": "legDystonia",
+    "via": {
+     "rule": "viaPhenotype",
+     "from": "viaProcess (lit neuronLoss_dopamine) (lit dopamine_circuit)"
+    }
+   },
+   "seed_pmids": [
+    "12953260"
+   ]
+  },
+  {
+   "id": "S-hypometricSaccades",
+   "checklist": "symptoms",
+   "item_id": "HP:0000571",
+   "item_label": "Hypometric saccades",
+   "dismech_step": "3",
+   "agent": "Basal Ganglia Circuit Dysfunction",
+   "effect": "raises",
+   "target": "Hypometric saccades",
+   "meaning": "After striatal dopamine loss, abnormal basal ganglia output (overactive indirect pathway and subthalamic nucleus, excess pallidal inhibition of thalamus, brainstem and cortex, exaggerated beta oscillations) causes hypometric saccades (saccades that fall short of the target), through excess inhibition of the superior colliculus by the substantia nigra pars reticulata in Parkinson's disease. The quote itself must name the basal ganglia (or the striatum, its dopamine loss, or a basal ganglia pathway, nucleus or output) and hypometric saccades (or saccadic hypometria, saccades that undershoot), and say that the first causes, drives or underlies the second. A list of Parkinson's symptoms, or a symptom's frequency or treatment response alone, is not the link.",
+   "lean": {
+    "name": "circuit_hypometricSaccades",
+    "text": "basal ganglia circuit dysfunction raises hypometric saccades",
+    "claim": ".effect circuitDysfunction .pos (.phenotype hypometricSaccades)",
+    "entity": "hypometricSaccades",
+    "via": {
+     "rule": "viaPhenotype",
+     "from": "viaProcess (lit neuronLoss_dopamine) (lit dopamine_circuit)"
+    }
+   },
+   "seed_pmids": [
+    "22563501"
+   ]
+  },
+  {
+   "id": "S-urinaryIncontinence",
+   "checklist": "symptoms",
+   "item_id": "HP:0000020",
+   "item_label": "Urinary incontinence",
+   "dismech_step": "2",
+   "agent": "Striatal Dopamine Deficiency",
+   "effect": "raises",
+   "target": "Urinary incontinence",
+   "meaning": "Loss of dopamine in the striatum (nigrostriatal dopaminergic denervation, and so loss of the D1-mediated inhibition of the micturition reflex) causes urinary incontinence (urge incontinence from detrusor overactivity) in Parkinson's disease. The quote itself must name striatal, nigrostriatal or basal ganglia dopamine (its loss, deficiency or denervation, e.g. on dopamine transporter imaging) and urinary incontinence (or urge incontinence), and say that the loss causes, underlies or correlates with it. A symptom's response to a drug alone, or a list of bladder symptoms with no cause, is not the link.",
+   "lean": {
+    "name": "dopamine_urinaryIncontinence",
+    "text": "striatal dopamine signalling lowers urinary incontinence",
+    "claim": ".effect striatalDopamine .neg (.phenotype urinaryIncontinence)",
+    "entity": "urinaryIncontinence",
+    "via": {
+     "rule": "viaProcess",
+     "from": "lit neuronLoss_dopamine"
+    }
+   },
+   "seed_pmids": [
+    "26942284"
+   ]
+  },
+  {
+   "id": "S-nocturia",
+   "checklist": "symptoms",
+   "item_id": "HP:0000017",
+   "item_label": "Nocturia",
+   "dismech_step": "2",
+   "agent": "Striatal Dopamine Deficiency",
+   "effect": "raises",
+   "target": "Nocturia",
+   "meaning": "Loss of dopamine in the striatum (nigrostriatal dopaminergic denervation, and so loss of the D1-mediated inhibition of the micturition reflex) causes nocturia (waking at night to pass urine, from detrusor overactivity) in Parkinson's disease. The quote itself must name striatal, nigrostriatal or basal ganglia dopamine (its loss, deficiency or denervation, e.g. on dopamine transporter imaging) and nocturia, and say that the loss causes, underlies or correlates with it. A symptom's response to a drug alone, or a list of bladder symptoms with no cause, is not the link.",
+   "lean": {
+    "name": "dopamine_nocturia",
+    "text": "striatal dopamine signalling lowers nocturia",
+    "claim": ".effect striatalDopamine .neg (.phenotype nocturia)",
+    "entity": "nocturia",
+    "via": {
+     "rule": "viaProcess",
+     "from": "lit neuronLoss_dopamine"
+    }
+   },
+   "seed_pmids": [
+    "18570303"
+   ]
+  },
+  {
+   "id": "S-neurogenicBladder",
+   "checklist": "symptoms",
+   "item_id": "HP:0000011",
+   "item_label": "Neurogenic bladder",
+   "dismech_step": "2",
+   "agent": "Striatal Dopamine Deficiency",
+   "effect": "raises",
+   "target": "Neurogenic bladder",
+   "meaning": "Loss of dopamine in the striatum (nigrostriatal dopaminergic denervation, and so loss of the D1-mediated inhibition of the micturition reflex) causes neurogenic bladder (bladder dysfunction from the nervous system lesion: detrusor overactivity) in Parkinson's disease. The quote itself must name striatal, nigrostriatal or basal ganglia dopamine (its loss, deficiency or denervation, e.g. on dopamine transporter imaging) and neurogenic bladder (or neurogenic detrusor overactivity, or neurogenic lower urinary tract dysfunction), and say that the loss causes, underlies or correlates with it. A symptom's response to a drug alone, or a list of bladder symptoms with no cause, is not the link.",
+   "lean": {
+    "name": "dopamine_neurogenicBladder",
+    "text": "striatal dopamine signalling lowers neurogenic bladder",
+    "claim": ".effect striatalDopamine .neg (.phenotype neurogenicBladder)",
+    "entity": "neurogenicBladder",
+    "via": {
+     "rule": "viaProcess",
+     "from": "lit neuronLoss_dopamine"
+    }
+   },
+   "seed_pmids": []
   }
  ]
 }
