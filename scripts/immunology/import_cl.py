@@ -7,7 +7,8 @@ For each cell, three groups of statements, each from a CL axiom on that cell's o
              expresses (RO:0002292), each to a protein (PR) or a complex (GO cellular component);
              lacks_plasma_membrane_part (CL:4030046), which is CL's stand-in for a negation, becomes
              `notRel has_plasma_membrane_part`, as its own `expand_expression_to` says.
-  functions  capable_of (RO:0002215) a GO process or molecular function.
+  functions  capable_of (RO:0002215) a GO process or molecular function; participates_in (RO:0000056) a GO process
+             (task G2.14: a weaker axiom than capable_of, but CL's only other statement of what the cell does).
 An axiom counts whether CL states it as a `relationship` (subclass axiom) or as a differentia of the term's
 equivalence axiom (`intersection_of`): a defining condition is also a necessary one. Each statement keeps its
 source, the CL term and release, as one evidence item with ECO:0000305; the C4 table gives its kind (`curatedDb`).
@@ -18,14 +19,23 @@ statement supported by traceable reference used in manual assertion, as GO maps 
 by the definition and has not been checked against the statement (that check belongs to task G2.7). PMID years are
 pinned in data/immunology/cells_pmid_years.tsv (fetched once from PubMed by import_go.years; `--check` is offline).
 
-Other CL relations on these cells (part_of, has_part, in_taxon, output_of, participates_in, ...) are not imported;
+Functions from GO annotations (task G2.14): a line of the pinned human GAF (all lines, not only the immune ones)
+whose annotation extension says the process or activity `occurs_in` one of the 576 cells, and which cites a PMID,
+gives `cell capable_of term`, with that paper and GO code as its evidence (kind and ECO id from the C4 table). The
+annotation says the gene product acted in the term inside that cell type, so some cell of the type did the term; the
+class-level reading of that is CL's own `capable_of` (a disposition), not `contains process` (which would claim every
+such cell is doing it). Only the exact cell is used: a term seen in a CD4 T cell says nothing about all T cells. NOT
+lines are dropped; lines citing only a GO_REF are left out (no paper). These statements do not take the definition's
+papers (`Cell.cite` runs before `Cell.go`). PMID years join the definition papers' in cells_pmid_years.tsv.
+
+Other CL relations on these cells (part_of, has_part, in_taxon, output_of, produces, ...) are not imported;
 the script prints how many were left out. Source: the full cl.obo of the pinned release (cl-basic.obo, which
 build_lists.py uses, drops the marker axioms). Standard library only.
 
 Usage: uv run python scripts/immunology/import_cl.py [--check]
   --check   regenerate in memory and fail if the committed files differ.
 """
-import argparse, collections, csv, hashlib, io, os, pathlib, re, sys, tempfile
+import argparse, collections, csv, gzip, hashlib, io, json, os, pathlib, re, sys, tempfile
 
 ROOT = pathlib.Path(__file__).parents[2]
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
@@ -56,6 +66,7 @@ RELS = {
     'RO:0015016': ('markers', 'pmLow', 'has low plasma membrane amount of', False),
     'RO:0002292': ('markers', 'expresses', 'expresses', False),
     'RO:0002215': ('functions', 'capableOf', 'is capable of', False),
+    'RO:0000056': ('functions', 'participatesIn', 'participates in', False),
 }
 GROUPS = ['lineage', 'markers', 'functions']
 HOW = ['subclass', 'equivalence', 'inferred']
@@ -65,7 +76,9 @@ GO_KIND = {'cellular_component': 'component', 'biological_process': 'process', '
 HELPERS = {('isA', 'cellType'): '', ('developsFrom', 'cellType'): '',
            ('pmPart', 'protein'): 'P', ('pmPart', 'component'): 'C', ('pmHigh', 'protein'): 'P',
            ('pmHigh', 'component'): 'C', ('pmLow', 'protein'): 'P', ('pmLow', 'component'): 'C',
-           ('expresses', 'protein'): 'P', ('capableOf', 'process'): 'P', ('capableOf', 'function'): 'F'}
+           ('expresses', 'protein'): 'P', ('capableOf', 'process'): 'P', ('capableOf', 'function'): 'F',
+           ('participatesIn', 'process'): 'P'}
+GO_KIND_HELPER = {'process': 'goCapableOfP', 'function': 'goCapableOfF'}
 
 
 def fetch():
@@ -137,13 +150,47 @@ def def_pmids(stanza):
     return []
 
 
+def go_functions(cells, check):
+    """Functions of the cells from GO annotations (G2.14): {cell: {GO id: [(pmid, code, gene, qualifier)]}}, the GO
+    terms, and counts of what was left out. Every human GAF line, NOT lines dropped, with an `occurs_in(CL:...)` in any
+    "|" alternative of its extension naming one of `cells`, and a PMID reference."""
+    paths = {}
+    for key in ('go', 'gaf'):
+        path = bl.CACHE / hashlib.sha256(bl.URL[key].encode()).hexdigest()[:12] / bl.URL[key].rsplit('/', 1)[-1]
+        if check and not path.exists(): sys.exit(f'{bl.URL[key]} is not cached; run without --check once')
+        paths[key] = bl.fetch(key)
+    pinned = {s['url']: s['sha256'] for e in json.loads((ROOT / 'data' / 'immunology' / 'manifest.json').read_text())
+              for s in e['sources']}
+    for key, p in paths.items():
+        if bl.sha256(p) != pinned[bl.URL[key]]: sys.exit(f'{p}: sha256 differs from data/immunology/manifest.json')
+    terms, alt, _, _ = bl.ontology(paths['go'])
+    cellset, out, left = set(cells), collections.defaultdict(lambda: collections.defaultdict(set)), collections.Counter()
+    with gzip.open(paths['gaf'], 'rt', encoding='utf-8') as f:
+        for line in f:
+            if line.startswith('!'): continue
+            c = line.rstrip('\n').split('\t')
+            ext = c[15] if len(c) > 15 else ''
+            if 'occurs_in(CL:' not in ext or c[12].split('|')[0] != 'taxon:9606': continue
+            hits = {cl for alt_ in ext.split('|') for cl in re.findall(r'occurs_in\((CL:\d{7})\)', alt_)} & cellset
+            if not hits: continue
+            if 'NOT' in c[3].split('|'): left['NOT'] += len(hits); continue
+            pmids = [int(r[5:]) for r in c[5].split('|') if r.startswith('PMID:')]
+            if not pmids: left[f'{c[6]} with no PMID'] += len(hits); continue
+            go = alt.get(c[4], c[4])
+            if go not in terms or GO_KIND.get(terms[go]['namespace']) not in GO_KIND_HELPER:
+                left[f'term {c[4]} not a live process or function'] += len(hits); continue
+            for cl in hits:
+                for p in pmids: out[cl][go].add((p, c[6], f'{c[0]}:{c[1]}', c[3]))
+    return {cl: {g: sorted(ev) for g, ev in d.items()} for cl, d in out.items()}, terms, left
+
+
 def lean_name(curie): return re.sub(r'\W', '_', curie)
 
 
 def lean_str(s): return '"' + s.replace('\\', '\\\\').replace('"', '\\"') + '"'
 
 
-def build(path):
+def build(path, check=False):
     terms = stanzas(path)
     with open(CELLS, newline='', encoding='utf-8') as f:
         cells = [r['id'] for r in csv.DictReader(f, delimiter='\t')]
@@ -164,7 +211,12 @@ def build(path):
     for f in facts.values():
         for g in GROUPS: f[g].sort(key=lambda x: (list(RELS).index(x[0]), x[1]))
     papers = {cid: def_pmids(terms[cid]) for cid in cells}
-    return terms, cells, facts, entities, left_out, papers
+    gofn, go_terms, go_left = go_functions(cells, check)
+    for d in gofn.values():
+        for g in d:
+            entities[g] = GO_KIND[go_terms[g]['namespace']]
+            if g not in terms: terms[g] = {'name': go_terms[g]['name'], 'lines': []}  # label from GO, for CellEntities
+    return terms, cells, facts, entities, left_out, papers, gofn, go_left
 
 
 HEADER = '''/-! # Cell Ontology immune cells: {what}
@@ -187,14 +239,63 @@ def emit_entities(terms, entities, sha):
     return out.getvalue()
 
 
-def emit_cells(terms, cells, facts, sha, counts, papers, years):
-    n, ev, dev = len(cells), lookup(ECO), lookup(DEF_ECO)
+def emit_go(terms, cells, entities, gofn, years):
+    """The GO-derived functions (G2.14), one list per cell that has any."""
+    codes = sorted({code for d in gofn.values() for ev in d.values() for _, code, _, _ in ev})
+    n_st = sum(len(d) for d in gofn.values())
     out = io.StringIO()
     out.write('import BioLean.Lib.Immune.CellEntities\n\n')
+    out.write(f'''/-! # Cell Ontology immune cells: functions from GO annotations
+
+Generated by `scripts/immunology/import_cl.py` from the human GAF of GO release {bl.GO_RELEASE}. Do not edit.
+
+Task G2.14. A GAF line whose annotation extension says its process or molecular function `occurs_in` one of the G2
+immune cells, and which cites a PMID, gives `cell capable_of term`: some cell of the type did the term, which at class
+level is CL's own reading of `capable_of` (a disposition), not `contains process`. Only the exact cell named is used.
+Each evidence item is one paper, GO code and gene product; its kind and ECO id come from
+`data/evidence/evidence_codes.tsv`. {n_st} statements on {len(gofn)} cells, from {len(codes)} GO codes. -/
+
+namespace BioLean.Immune.CL
+open BioLean
+
+def goRelease : String := "GO release {bl.GO_RELEASE}"
+
+''')
+    for code in codes:
+        e = lookup(code)
+        out.write(f'/-- GO {code}: {e.eco_label} ({e.eco_id}). -/\n'
+                  f'def go{code} (pmid year : Nat) (gene qual : String) : Evidence :=\n'
+                  f'  {{ pmid, year, kind := {e.lean_kind}, eco := some {lean_str(e.eco_id)},\n'
+                  f'    note := s!"GO {code}: {{gene}} {{qual}} this term, occurs_in this cell; {{goRelease}}" }}\n\n')
+    out.write('''/-- A function of a cell from GO annotations: `cell capable_of term`, with their papers. -/
+def goStmt (c : Claim) (ev : List Evidence) : Statement :=
+  { id := s!"GO-CL:{c}", text := toString c, claim := c, evidence := ev }
+
+def goCapableOfP (a : Entity .cellType) (b : Entity .process) := goStmt (.rel Rel.capableOf a b)
+def goCapableOfF (a : Entity .cellType) (b : Entity .function) := goStmt (.rel Rel.capableOf a b)
+
+''')
+    for cid in cells:
+        if cid not in gofn: continue
+        c = lean_name(cid)
+        out.write(f'/-- {terms[cid]["name"]} -/\ndef go_{c} : List Statement := [\n  ')
+        items = []
+        for g, ev in sorted(gofn[cid].items()):
+            evs = ',\n     '.join(f'go{code} {p} {years[p]} {lean_str(gene)} {lean_str(q)}' for p, code, gene, q in ev)
+            items.append(f'{GO_KIND_HELPER[entities[g]]} {c} {lean_name(g)}\n    [{evs}]')
+        out.write(',\n  '.join(items) + ']\n\n')
+    out.write('end BioLean.Immune.CL\n')
+    return out.getvalue()
+
+
+def emit_cells(terms, cells, facts, sha, counts, papers, years, gofn):
+    n, ev, dev = len(cells), lookup(ECO), lookup(DEF_ECO)
+    out = io.StringIO()
+    out.write('import BioLean.Lib.Immune.CellGOFunctions\n\n')
     out.write(HEADER.format(what='lineage, markers and functions', release=RELEASE, sha=sha[:12], doc=f'''
 For each of the {n} immune cells of the G2 list (`data/immunology/cells.tsv`), the CL axioms on its own term:
 lineage (is_a, develops_from), markers (plasma membrane parts, present, absent, high or low; expresses) and
-functions (capable_of). `lacks_plasma_membrane_part` is CL's shortcut for a negation and is stated as
+functions (capable_of, participates_in). `lacks_plasma_membrane_part` is CL's shortcut for a negation and is stated as
 `notRel has_plasma_membrane_part`. Each statement has one evidence item, kind `curatedDb`, whose note names the CL
 term, how CL states it (`How`: a subclass axiom, part of the term's equivalence axiom, or an edge CL's reasoner
 inferred from its curated axioms) and the release. That item carries no paper id.
@@ -203,11 +304,14 @@ Papers (task G2.12): when the cell's CL text definition cites papers (`PMID:` xr
 adds each to every statement of the cell, as a second evidence item: {DEF_ECO}, {dev.eco_label}.
 The paper is cited for the definition as a whole; that it supports each statement has not been checked (task G2.7).
 
+Functions from GO annotations (task G2.14, `CellGOFunctions.lean`): `Cell.go` adds them after `Cell.cite`, so they
+carry their own papers and not the definition's. {counts["go"]} cells have one.
+
 The relation and kinds of each statement are fixed by its helper, so `Rel.accepts` is decided once per helper,
 not once per statement: that keeps this file quick to build.
 
-Stated, by CL axioms only: {counts["lineage"]} of {n} cells with their lineage; {counts["markers"]} with a marker,
-{counts["functions"]} with a function, {counts["all"]} with all three. The plan's G2 cells layer counts a cell when all
+Stated, by CL axioms and GO annotations: {counts["lineage"]} of {n} cells with their lineage; {counts["markers"]} with a
+marker, {counts["functions"]} with a function, {counts["all"]} with all three. The plan's G2 cells layer counts a cell when all
 three are stated, each with a paper id or checked quote (`docs/plan-2026-12-goals.md` 2.3).
 {counts["paper"]} of {n} cells have a definition citing a paper; with all three and a paper, the G2 cells share:
 {counts["all_paper"]} of {n} (`with_all_paper`).'''))
@@ -246,6 +350,7 @@ def hasPMHigh : Rel := ⟨.ro, 15015, false⟩
 def hasPMLow : Rel := ⟨.ro, 15016, false⟩
 def expressesR : Rel := ⟨.ro, 2292, false⟩
 def developsFromR : Rel := ⟨.ro, 2202, false⟩
+def participatesInR : Rel := ⟨.ro, 56, false⟩
 
 abbrev E := Entity
 def isA (e : How) (a b : E .cellType) := stmt a e (.rel Rel.isA a b)
@@ -261,6 +366,7 @@ def pmLowC (e : How) (a : E .cellType) (b : E .component) := stmt a e (.rel hasP
 def expressesP (e : How) (a : E .cellType) (b : E .protein) := stmt a e (.rel expressesR a b)
 def capableOfP (e : How) (a : E .cellType) (b : E .process) := stmt a e (.rel Rel.capableOf a b)
 def capableOfF (e : How) (a : E .cellType) (b : E .function) := stmt a e (.rel Rel.capableOf a b)
+def participatesInP (e : How) (a : E .cellType) (b : E .process) := stmt a e (.rel participatesInR a b)
 
 /-- One immune cell and its imported statements. -/
 structure Cell where
@@ -274,6 +380,9 @@ def Cell.cite (papers : List (Nat × Nat)) (c : Cell) : Cell :=
   let add (s : Statement) : Statement := { s with evidence := s.evidence ++ papers.map fun (p, y) => defPaper c.cell p y }
   { c with lineage := c.lineage.map add, markers := c.markers.map add, functions := c.functions.map add }
 
+/-- Add the functions GO annotations give the cell (G2.14); after `Cell.cite`, so they keep only their own papers. -/
+def Cell.go (fs : List Statement) (c : Cell) : Cell := { c with functions := c.functions ++ fs }
+
 def hasPaper (l : List Statement) : Bool := l.any (·.evidence.any (·.pmid != 0))
 
 /-- The G2 bar for a cell: lineage, a marker and a function, each with a paper. -/
@@ -283,6 +392,7 @@ def Cell.withPaper (c : Cell) : Bool := hasPaper c.lineage && hasPaper c.markers
     for cid in cells:
         c = lean_name(cid)
         cite = f'Cell.cite [{", ".join(f"({p}, {years[p]})" for p in papers[cid])}] ' if papers[cid] else ''
+        if cid in gofn: cite = f'Cell.go go_{c} <| ' + cite
         out.write(f'/-- {terms[cid]["name"]} -/\ndef cell_{c} : Cell := {cite}⟨{c},\n')
         for i, g in enumerate(GROUPS):
             items = [f'{"no" + h[0].upper() + h[1:] if neg else h} {"." + how} {c} '
@@ -314,23 +424,31 @@ def main():
     check = ap.parse_args().check
     path = fetch()
     sha = bl.sha256(path)
-    terms, cells, facts, entities, left_out, papers = build(path)
+    terms, cells, facts, entities, left_out, papers, gofn, go_left = build(path, check)
     has = {g: {c for c in cells if facts[c][g]} for g in GROUPS}
+    cl_fn = set(has['functions'])
+    has['functions'] |= gofn.keys()
     counts = {g: len(has[g]) for g in GROUPS}
+    counts['go'] = len(gofn)
     all3 = has['lineage'] & has['markers'] & has['functions']
     counts['all'] = len(all3)
     # as `hasPaper` and `Cell.withPaper` in Lean: every statement of a cell carries its definition's papers
     counts['paper'] = sum(1 for c in has['lineage'] if papers[c])
     counts['all_paper'] = sum(1 for c in all3 if papers[c])
-    pmids = sorted({p for ps in papers.values() for p in ps})
+    def_pm = {p for ps in papers.values() for p in ps}
+    go_pm = {p for d in gofn.values() for ev in d.values() for p, *_ in ev}
+    pmids = sorted(def_pm | go_pm)
     years = import_go.years(pmids, check, YEARS)
     stmts = collections.Counter((g, r) for c in cells for g in GROUPS for r, *_ in facts[c][g])
     rows = io.StringIO()
     w = csv.writer(rows, delimiter='\t', lineterminator='\n')
-    w.writerow(['id', 'label', 'lineage', 'markers', 'functions', 'def_pmids'])
-    for c in cells: w.writerow([c, terms[c]['name']] + [len(facts[c][g]) for g in GROUPS] + ['|'.join(map(str, papers[c]))])
+    w.writerow(['id', 'label', 'lineage', 'markers', 'functions', 'go_functions', 'def_pmids'])
+    for c in cells:
+        w.writerow([c, terms[c]['name']] + [len(facts[c][g]) for g in GROUPS] + [len(gofn.get(c, {})),
+                   '|'.join(map(str, papers[c]))])
     files = {OUT_TSV: rows.getvalue(), OUT_LEAN / 'CellEntities.lean': emit_entities(terms, entities, sha),
-             OUT_LEAN / 'Cells.lean': emit_cells(terms, cells, facts, sha, counts, papers, years),
+             OUT_LEAN / 'CellGOFunctions.lean': emit_go(terms, cells, entities, gofn, years),
+             OUT_LEAN / 'Cells.lean': emit_cells(terms, cells, facts, sha, counts, papers, years, gofn),
              YEARS: 'pmid\tyear\n' + ''.join(f'{p}\t{years[p]}\n' for p in pmids)}
     if check:
         stale = [str(p.relative_to(ROOT)) for p, s in files.items() if not p.exists() or p.read_text() != s]
@@ -340,13 +458,20 @@ def main():
         for p, s in files.items(): p.write_text(s)
     n = len(cells)
     pct = lambda k: f'{100 * k / n:.1f} percent'
-    print(f'Cell Ontology {RELEASE}: {n} immune cells, {sum(stmts.values())} statements, {len(entities)} entities')
-    print(f'Stated in Lean from CL axioms (no paper ids): with lineage {counts["lineage"]} of {n}, {pct(counts["lineage"])}')
+    print(f'Cell Ontology {RELEASE}: {n} immune cells, {sum(stmts.values())} statements from CL axioms, {len(entities)} entities')
+    print(f'Stated in Lean from CL axioms and GO annotations: with lineage {counts["lineage"]} of {n}, {pct(counts["lineage"])}')
     for g in ('markers', 'functions', 'all'):
         print(f'  also with {"markers, functions" if g == "all" else g}{" and lineage" if g == "all" else ""}: '
               f'{counts[g]} of {n}, {pct(counts[g])}')
     print(f'With a paper the CL definition cites (G2.12): {counts["paper"]} of {n}, {pct(counts["paper"])}; '
-          f'{len(pmids)} distinct papers')
+          f'{len(def_pm)} distinct papers')
+    go_codes = collections.Counter(code for d in gofn.values() for ev in d.values() for _, code, *_ in ev)
+    print(f'Functions from GO annotations occurs_in the cell (G2.14): {sum(len(d) for d in gofn.values())} statements '
+          f'on {len(gofn)} cells ({len(gofn.keys() - cl_fn)} with no CL function), {len(go_pm)} papers; evidence items '
+          'by GO code: ' + ', '.join(f'{k} {v}' for k, v in go_codes.most_common()))
+    print('  left out of the GAF lines naming a cell:', ', '.join(f'{r} {k}' for r, k in go_left.most_common()))
+    no_def = [c for c in all3 if not papers[c]]
+    print(f'With all three but no definition paper: {len(no_def)} (' + ', '.join(terms[c]['name'] for c in no_def) + ')')
     print(f'G2 cells share (lineage, markers and functions, each with a paper id): {counts["all_paper"]} of {n}, '
           f'{pct(counts["all_paper"])}; the papers are not yet checked against the statements (G2.7)')
     print('statements by relation:', ', '.join(f'{RELS[r][2]} {k}' for (g, r), k in sorted(stmts.items())))

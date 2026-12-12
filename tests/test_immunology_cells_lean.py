@@ -6,7 +6,11 @@ import pytest
 ROOT = pathlib.Path(__file__).parents[1]
 DATA = ROOT / 'data' / 'immunology'
 LEAN = ROOT / 'BioLean' / 'Lib' / 'Immune' / 'Cells.lean'
+GO_LEAN = ROOT / 'BioLean' / 'Lib' / 'Immune' / 'CellGOFunctions.lean'
 SCRIPT = ROOT / 'scripts' / 'immunology' / 'import_cl.py'
+
+
+def has_function(r): return int(r['functions']) > 0 or int(r['go_functions']) > 0
 
 
 def tsv(name):
@@ -27,9 +31,10 @@ def test_lean_pins_the_summary_counts():
     stated = tsv('cells_stated.tsv')
     lean = LEAN.read_text()
     pinned = dict(re.findall(r'theorem with_(\w+) : .* = (\d+) := by decide', lean))
-    for group in ('lineage', 'markers', 'functions'):
+    for group in ('lineage', 'markers'):
         assert int(pinned[group]) == sum(int(r[group]) > 0 for r in stated), group
-    all3 = sum(all(int(r[g]) > 0 for g in ('lineage', 'markers', 'functions')) for r in stated)
+    assert int(pinned['functions']) == sum(has_function(r) for r in stated)
+    all3 = sum(int(r['lineage']) > 0 and int(r['markers']) > 0 and has_function(r) for r in stated)
     assert re.search(rf'theorem with_all : .*\n    {all3} := by decide', lean)
     assert re.search(rf'theorem cells_length : cells.length = {len(stated)} ', lean)
 
@@ -38,7 +43,7 @@ def test_each_statement_cites_its_cl_axiom():
     lean = LEAN.read_text()
     assert 'kind := .curatedDb, eco := some "ECO:0000305"' in lean and 'Cell Ontology releases/' in lean
     # every statement is a helper applied to (how CL states it, the cell, the object), and the cell is the declared one
-    bodies = re.findall(r'^def cell_(CL_\d{7}) : Cell := (?:Cell\.cite \[[^]]*\] )?⟨(\w+),\n(.*?)⟩\n', lean, re.M | re.S)
+    bodies = re.findall(r'^def cell_(CL_\d{7}) : Cell := (?:Cell\.go go_CL_\d{7} <\| )?(?:Cell\.cite \[[^]]*\] )?⟨(\w+),\n(.*?)⟩\n', lean, re.M | re.S)
     assert len(bodies) == len(tsv('cells.tsv'))
     for decl, ctor, body in bodies:
         assert ctor == decl
@@ -54,19 +59,36 @@ def test_definition_papers_are_cited():
     with open(DATA / 'cells_pmid_years.tsv', newline='', encoding='utf-8') as f:
         years = {r['pmid']: r['year'] for r in csv.DictReader(f, delimiter='\t')}
     cited = {c: re.findall(r'\((\d+), (\d{4})\)', ps)
-             for c, ps in re.findall(r'^def cell_(CL_\d{7}) : Cell := (?:Cell\.cite \[([^]]*)\] )?⟨', lean, re.M)}
+             for c, ps in re.findall(r'^def cell_(CL_\d{7}) : Cell := (?:Cell\.go go_CL_\d{7} <\| )?(?:Cell\.cite \[([^]]*)\] )?⟨', lean, re.M)}
     stated = tsv('cells_stated.tsv')
     for r in stated:
         want = [p for p in r['def_pmids'].split('|') if p]
         got = cited[r['id'].replace(':', '_')]
         assert [p for p, _ in got] == want, r['id']
         assert all(years[p] == y for p, y in got), r['id']
-    assert set(years) == {p for r in stated for p in r['def_pmids'].split('|') if p}
+    go_pmids = set(re.findall(r'\bgo[A-Z]+ (\d+) \d{4} "', GO_LEAN.read_text()))
+    assert set(years) == {p for r in stated for p in r['def_pmids'].split('|') if p} | go_pmids
     pinned = dict(re.findall(r'theorem with_(\w+) : .* = (\d+) := by decide', lean))
     assert int(pinned['paper']) == sum(bool(r['def_pmids']) for r in stated)
-    all_paper = sum(bool(r['def_pmids']) and all(int(r[g]) > 0 for g in ('lineage', 'markers', 'functions'))
+    all_paper = sum(bool(r['def_pmids']) and int(r['lineage']) > 0 and int(r['markers']) > 0 and has_function(r)
                     for r in stated)
     assert int(pinned['all_paper']) == all_paper
+
+
+def test_go_functions():
+    """G2.14: each cell with GO functions gets exactly its list, after `Cell.cite`, one statement per GO term, each
+    `cell capable_of term` with at least one paper."""
+    lean, go = LEAN.read_text(), GO_LEAN.read_text()
+    stated = {r['id'].replace(':', '_'): int(r['go_functions']) for r in tsv('cells_stated.tsv')}
+    used = dict(re.findall(r'^def cell_(CL_\d{7}) : Cell := Cell\.go go_(CL_\d{7}) <\| ', lean, re.M))
+    assert all(k == v for k, v in used.items())
+    assert set(used) == {c for c, n in stated.items() if n}
+    lists = re.findall(r'^def go_(CL_\d{7}) : List Statement := \[\n(.*?)\]\n\n', go, re.M | re.S)
+    assert {c for c, _ in lists} == set(used)
+    for cell, body in lists:
+        items = re.findall(r'^  (goCapableOf[PF]) (CL_\d{7}) (GO_\d{7})\n    \[(.*?)\]', body, re.M | re.S)
+        assert len(items) == stated[cell], cell
+        assert all(c == cell and re.search(r'go[A-Z]+ [1-9]\d* \d{4} "', ev) for _, c, _, ev in items), cell
 
 
 def test_generated_files_are_current():
@@ -88,6 +110,7 @@ intersection_of: CL:4030046 PR:2 ! lacks plasma membrane part p2
 relationship: RO:0002104 PR:1 ! stated twice
 relationship: RO:0002215 GO:1 {comment="x"} ! capable of
 relationship: part_of UBERON:1
+relationship: RO:0000056 GO:2 ! participates in
 def: "A cell, [sic] \\"quoted\\"." [GOC:x, PMID:2, PMID:1, PMID:2, ISBN:1] {comment="y"}
 """
 
@@ -97,7 +120,7 @@ def test_axioms_parse(tmp_path):
     import import_cl
     (tmp_path / 'x.obo').write_text(STANZA)
     got = sorted(import_cl.axioms('CL:9', import_cl.stanzas(tmp_path / 'x.obo')))
-    assert got == [('CL:4030046', 'PR:2', 'equivalence'), ('RO:0002104', 'PR:1', 'subclass'),
-                   ('RO:0002215', 'GO:1', 'subclass'), ('is_a', 'CL:1', 'inferred'), ('part_of', 'UBERON:1', 'subclass')]
+    assert got == [('CL:4030046', 'PR:2', 'equivalence'), ('RO:0000056', 'GO:2', 'subclass'),
+                   ('RO:0002104', 'PR:1', 'subclass'), ('RO:0002215', 'GO:1', 'subclass'), ('is_a', 'CL:1', 'inferred'), ('part_of', 'UBERON:1', 'subclass')]
     assert import_cl.RELS['CL:4030046'][3] is True  # lacks_plasma_membrane_part is a negation
     assert import_cl.def_pmids(import_cl.stanzas(tmp_path / 'x.obo')['CL:9']) == [2, 1]
