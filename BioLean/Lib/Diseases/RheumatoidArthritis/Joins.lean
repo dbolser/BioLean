@@ -1,0 +1,72 @@
+import BioLean.Lib.Diseases.RheumatoidArthritis.JoinStatements
+
+/-! Rendered by `scripts/diseases/render_joins.py` from `data/evidence/rheumatoid_arthritis_join_links.json`. Do not edit by hand.
+One derivation per checklist gene, treatment or symptom whose link has a statement (tasks G3.8, G3.13). -/
+
+namespace BioLean.Diseases.RheumatoidArthritis
+open Derivation
+
+-- drug_tolmetin_arthralgia: no statement, no join.
+-- drug_nabumetone_arthralgia: a treatment stated directly on its target; the statement is the join.
+-- drug_oxaprozin_arthralgia: a treatment stated directly on its target; the statement is the join.
+-- drug_celecoxib_arthralgia: a treatment stated directly on its target; the statement is the join.
+-- drug_diclofenac_arthralgia: no statement, no join.
+-- drug_fenoprofen_arthralgia: a treatment stated directly on its target; the statement is the join.
+-- drug_naproxen_arthralgia: a treatment stated directly on its target; the statement is the join.
+-- drug_sulindac_arthralgia: no statement, no join.
+-- drug_meclofenamicAcid_arthralgia: no statement, no join.
+-- drug_ibuprofen_arthralgia: a treatment stated directly on its target; the statement is the join.
+-- drug_piroxicam_arthralgia: a treatment stated directly on its target; the statement is the join.
+-- drug_ketoprofen_arthralgia: a treatment stated directly on its target; the statement is the join.
+-- drug_meloxicam_arthralgia: no statement, no join.
+-- drug_indomethacin_arthralgia: no statement, no join.
+-- drug_etodolac_arthralgia: a treatment stated directly on its target; the statement is the join.
+-- drug_valdecoxib_arthralgia: no statement, no join.
+-- drug_diflunisal_arthralgia: no statement, no join.
+-- drug_aceclofenac_arthralgia: a treatment stated directly on its target; the statement is the join.
+-- drug_methylprednisoloneHemisuccinate_cytokineProduction: a treatment stated directly on its target; the statement is the join.
+-- drug_dexamethasonePhosphoricAcid_cytokineProduction: a treatment stated directly on its target; the statement is the join.
+-- drug_prednisolone_cytokineProduction: a treatment stated directly on its target; the statement is the join.
+-- drug_methylprednisoloneAcetate_cytokineProduction: a treatment stated directly on its target; the statement is the join.
+-- drug_triamcinoloneAcetonide_cytokineProduction: no statement, no join.
+-- drug_cortisoneAcetate_cytokineProduction: no statement, no join.
+-- drug_dexamethasone_cytokineProduction: a treatment stated directly on its target; the statement is the join.
+-- drug_hydrocortisone_cytokineProduction: a treatment stated directly on its target; the statement is the join.
+-- drug_prednisone_cytokineProduction: no statement, no join.
+-- drug_methylprednisolone_cytokineProduction: no statement, no join.
+-- drug_etanercept_cytokineSignalling: a treatment stated directly on its target; the statement is the join.
+-- drug_adalimumab_cytokineSignalling: a treatment stated directly on its target; the statement is the join.
+-- drug_infliximab_cytokineSignalling: a treatment stated directly on its target; the statement is the join.
+-- drug_certolizumabPegol_cytokineSignalling: a treatment stated directly on its target; the statement is the join.
+-- drug_golimumab_cytokineSignalling: a treatment stated directly on its target; the statement is the join.
+-- drug_tocilizumab_cytokineSignalling: a treatment stated directly on its target; the statement is the join.
+-- drug_sarilumab_cytokineSignalling: a treatment stated directly on its target; the statement is the join.
+-- drug_anakinra_cytokineSignalling: a treatment stated directly on its target; the statement is the join.
+-- drug_baricitinib_cytokineSignalling: a treatment stated directly on its target; the statement is the join.
+-- drug_tofacitinib_cytokineSignalling: a treatment stated directly on its target; the statement is the join.
+-- drug_filgotinib_cytokineSignalling: a treatment stated directly on its target; the statement is the join.
+-- drug_upadacitinib_cytokineSignalling: a treatment stated directly on its target; the statement is the join.
+-- drug_hydroxychloroquine_cytokineProduction: a treatment stated directly on its target; the statement is the join.
+-- drug_methotrexate_cytokineProduction: a treatment stated directly on its target; the statement is the join.
+-- drug_sulfasalazine_cytokineProduction: a treatment stated directly on its target; the statement is the join.
+-- drug_auranofin_cytokineProduction: a treatment stated directly on its target; the statement is the join.
+-- drug_abatacept_autoimmuneResponse: a treatment stated directly on its target; the statement is the join.
+-- drug_leflunomide_autoimmuneResponse: a treatment stated directly on its target; the statement is the join.
+-- drug_azathioprine_autoimmuneResponse: a treatment stated directly on its target; the statement is the join.
+-- drug_cyclosporine_autoimmuneResponse: a treatment stated directly on its target; the statement is the join.
+-- drug_rituximab_bCells: a treatment stated directly on its target; the statement is the join.
+-- drug_penicillamine_rheumatoidFactor: no statement, no join.
+def join_gene_PTPN22_autoimmuneResponse : Derivation (.effect g_ptpn22 .neg (.phenotype s_autoimmuneResponse)) := lit gene_PTPN22_autoimmuneResponse
+def join_gene_CTLA4_autoimmuneResponse : Derivation (.effect g_ctla4 .neg (.phenotype s_autoimmuneResponse)) := lit gene_CTLA4_autoimmuneResponse
+-- gene_ETS1_autoimmuneResponse: no statement, no join.
+def join_gene_BACH2_autoimmuneResponse : Derivation (.effect g_bach2 .neg (.phenotype s_autoimmuneResponse)) := lit gene_BACH2_autoimmuneResponse
+-- gene_STAT4_cytokineSignalling: no statement, no join.
+def join_gene_IL6R_cytokineSignalling : Derivation (.effect g_il6r .pos (.process s_jakSTATSignaling)) := lit gene_IL6R_cytokineSignalling
+def join_gene_TYK2_cytokineSignalling : Derivation (.effect g_tyk2 .pos (.process s_jakSTATSignaling)) := lit gene_TYK2_cytokineSignalling
+def join_gene_TNFAIP3_nfkb : Derivation (.effect g_tnfaip3 .neg (.phenotype s_nfBActivation)) := lit gene_TNFAIP3_nfkb
+-- gene_REL_nfkb: no statement, no join.
+def join_gene_PADI4_nets : Derivation (.effect g_padi4 .pos (.process s_neutrophilExtracellularTrapFormation)) := lit gene_PADI4_nets
+def join_gene_PADI2_mucosa : Derivation (.effect g_padi2 .pos (.phenotype s_mucosalOriginsAndDysbiosis)) := lit gene_PADI2_mucosa
+def join_gene_IRF4_bCells : Derivation (.effect g_irf4 .pos (.phenotype s_bCellAndPlasmaCellResponses)) := lit gene_IRF4_bCells
+
+end BioLean.Diseases.RheumatoidArthritis
