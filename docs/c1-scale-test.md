@@ -45,9 +45,11 @@ and 30 GiB of RAM. Lean 4.35.0 used the two-thread setting from `scripts/dev/lak
 | 10,000 | 2,000 | 45.06 s | 3,530,200 |
 | 20,000 | 20,000 | 57.53 s | 5,034,868 |
 | 20,000 | 5,000 | 61.35 s | 3,786,732 |
+| 100,000 | 100,000 | 314.65 s | 12,145,520 |
 
 The first 100,000-statement single-module run used one 10,000-reaction array literal. It failed
-at Lean's default elaborator recursion limit after 186.88 s and peaked at 9,781,872 KiB.
+at Lean's default elaborator recursion limit after 186.88 s and peaked at 9,781,872 KiB. Breaking
+the array into five lists inside the same module let the retry finish.
 
 ## Recommendation for G2.8
 
