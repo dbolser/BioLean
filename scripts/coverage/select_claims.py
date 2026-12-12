@@ -194,13 +194,18 @@ def cmd_run(args: argparse.Namespace) -> None:
     work = [(r, candidates(r)) for r in todo]
     pending = [(r, c) for r, c in work if saved.get(r.key, {}).get("input_sha256") != input_sha256(r, c)]
     print(f"{len(todo)} rows; {len(todo) - len(pending)} already selected; {len(pending)} to select with {args.model}")
-    failures = 0
+    failures = waiting = 0
+    if args.pending:
+        judge.MODEL.pending()
     with ThreadPoolExecutor(max_workers=args.jobs) as pool:
         futures = {pool.submit(call, args.model, r, c): (r, c) for r, c in pending}
         for i, fut in enumerate(as_completed(futures), 1):
             r, c = futures[fut]
             try:
                 chosen, reason, cost, resolved = fut.result()
+            except judge.Pending:
+                waiting += 1
+                continue
             except Exception as e:  # noqa: BLE001 - a failed call is retried on the next run
                 failures += 1
                 print(f"  failed: {e}", file=sys.stderr)
@@ -214,6 +219,8 @@ def cmd_run(args: argparse.Namespace) -> None:
                 write(out, saved, rows)
                 print(f"  {i}/{len(pending)}")
     write(out, saved, rows)
+    if args.pending:
+        print(f"{waiting} rows wait on {judge.MODEL.write_pending(args.pending)} model calls, written to {args.pending}")
     done = [saved[r.key] for r in todo if r.key in saved]
     cost = sum(float(v["cost_usd"]) for v in done)
     some = sum(bool(v["chosen_ids"]) for v in done)
@@ -237,6 +244,7 @@ def main(argv: list[str] | None = None) -> None:
     r.add_argument("--out", default=str(SELECTED_TSV))
     r.add_argument("--sample", action="store_true", help="only the rows with required facts plus 30 seeded others")
     r.add_argument("--jobs", type=int, default=6)
+    r.add_argument("--pending", type=pathlib.Path, help="write uncached model calls here instead of running them")
     r.set_defaults(func=cmd_run)
     s = sub.add_parser("show", help="print what the selector reads for one row")
     s.add_argument("board")

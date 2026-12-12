@@ -2,6 +2,17 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-12 (C13, model calls through subagents when `claude -p` cannot log in)
+
+- **One helper, `biolean/model_calls.py`, holds the route** PR 52 built for `def_functions.py`: a run with
+  `--pending FILE` records each uncached model call (with its cache file) instead of making it; subagents of the asked
+  model answer them; `fill` checks each answer against the call's schema and model and caches it; a rerun reads the
+  cache. `judge.py` and `select_claims.py` now take `--pending`; `link_evidence.py` does not yet (C13b).
+- **Proof on AQA section 3.3 (G1.9b's claims, the old claim selection):** 18 rows judged by one Haiku subagent and one
+  Opus subagent, in about 30 s each, then a rerun found all 36 answers in the cache. Haiku 4 yes, 13 partly, 1 no; Opus
+  5 yes, 9 partly, 4 no; they agree on 14 of 18 (Opus is stricter on 3 rows, looser on 1). Subagent answers are
+  recorded as model `haiku (agent)` and cost 0, so verdict files show which route made them.
+
 ## 2026-12-12 (C10, default Lean build in GitHub Actions)
 
 - A [cold build with the Mathlib cache](https://github.com/dbolser/BioLean/actions/runs/48967279795) passed
