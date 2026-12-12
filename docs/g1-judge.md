@@ -943,3 +943,81 @@ How the rows were written, for the next sections:
 - Succession steps carry their stage: `(@habitat_modification.inCtx { stage := @succession })`.
 - Check whether a term is a rank or a class before counting it (TAXRANK).
 
+
+## Section 3.8, plain rows (task G1.9g; Opus as writer)
+
+**Answer: all 25 plain rows of section 3.8 (the control of gene expression) are said whole, by Haiku and by Opus, and
+G1 goes from 54.8 to 64.8 percent (165 to 195 of 301).** 203 claims in `data/alevel/written/aqa-3.8.tsv`, all
+compiled at the first build. The other 13 of 3.8's 38 knowledge rows are headings and wait for their required facts
+(G1.13h). With 3.8, every plain row of sections 3.2 to 3.8 is whole for both judges.
+
+| section 3.8 | rows | whole (Haiku) | whole (Opus) |
+|---|---:|---:|---:|
+| plain rows | 25 | 25 | 25 |
+| heading rows judged as plain | 8 | 2 | 2 |
+
+The judges give the same verdict on 32 of 33 judgeable rows (3.8.2.3-2, tumours: in part for Haiku, not at all for
+Opus). The two heading rows both call whole are 3.8.2.1-6 (unipotent cells, with cardiomyocytes) and 3.8.2.2-2
+(epigenetic control). The heading row 3.8.4.2-3 lost its claims on the last selector rerun; its Opus verdict was
+dropped by hand.
+
+**The gain of 30 rows:** 24 plain rows (3.8.1-3 was already whole from 3.4's claims), the two heading rows above, and
+3.1.3-6, 3.4.2-2, 3.4.3-5 and 3.6.4.2-2, which the selector rerun moved; none lost. Required facts stated in 3.1: 65
+to 66 of 73.
+
+**First reading.** Both judges said all 25 plain rows whole at once, after one round of review fixes made before any
+judging.
+
+**Review of the claims (bare claims are universal).** Two Opus reviewers, one reading the claims as universals and
+one reading each row whole, found 15 points (and 4 minor) and 6 short rows; all were fixed except one paraphrase point.
+
+- False as written: "every iPS cell derives from an adult somatic cell" (Yamanaka's came from embryonic fibroblasts;
+  now somatic, and some adult), "recombinant DNA technology has part promoter addition" (cloning only to amplify adds
+  none; now "some"), "insertion into a vector uses restriction endonucleases and ligase" (Gibson, TOPO and Gateway
+  cloning use neither; the term is now that method by name), "every minisatellite varies in repeat number between
+  people" (now "most"), "every transcription factor has DNA-binding transcription factor activity" (general factors
+  such as TFIIB lack it; now "most"), and VNTRs in "most genomes" (now in the human genome).
+- One id: GO:0043657 "host cell" is the host of a symbiont, not a cloning host; a local term replaces it here (3.2
+  still uses it for viruses, correctly).
+- Narrowed: reprogramming is now induction of pluripotency by transcription factors (nuclear transfer and chemical
+  reprogramming use none), GM detection is with marker genes, DNA methylation lowers transcription in eukaryotic cells
+  (bacterial methylation protects against restriction), simpler organisms compared through Bacteria.
+- Gaps closed: a silent mutation depends on the genetic code being degenerate; translating transferred DNA depends on
+  the code, transcription and translation being universal; environmental change inhibits transcription through DNA
+  methylation and through histone deacetylation (`mediatedBy`); totipotent cells come to express only some genes.
+- Declined: dropping "written exams will not ask students to recall named marker genes" from our paraphrase of
+  3.8.4.1-8 (exam scope, not biology). Neither judge marked the row down for it.
+- Two labels failed the repository's tests after judging and were renamed, with the selector and judges rerun on the
+  12 rows they fed: one shared 8 words with AQA's text, one had 13 words.
+
+**Ids.** GO has made DNA methylation (GO:0006306) and histone acetylation (GO:0016573) obsolete; both are local terms
+under GO:0032259 methylation and GO:0006473 protein acetylation. RNAi is GO:0035194 (regulatory ncRNA-mediated
+post-transcriptional gene silencing; GO:0016246 RNA interference was merged into it). VNTR is SO:0000643 minisatellite
+(SO's synonym). CL has no iPS cell; EFO:0004905 is used. CL:0002371 reads back as "adult somatic cells", the textbook
+rounds' label, since it is outside the pinned closure.
+
+**Route.** C13's subagent route only: 8 Haiku batches for the selector (214 rows) and 1 rerun (25 rows, one batch's
+answers came back with a key `fill` did not know), 4 Haiku batches for the judge (92 rows), Opus on 3.8 (33 rows) and
+the changed rows of 3.1 to 3.7 (62 calls), then two small reruns after the label fixes. A brief that says the schemas
+differ between calls and to copy each key exactly gave no refused answers from Opus this time.
+
+### Rule 5: Opus as writer, a sixth time
+
+| | G1.9e, 3.6 | G1.9f, 3.7 | G1.9g, 3.8 |
+|---|---|---|---|
+| plain rows whole (Haiku / Opus), first reading | 14 / 14 of 14 | 18 / 18 of 19 | 25 / 25 of 25 |
+| claims per row | 8.6 | 6.1 | 8.1 |
+| new local terms per row | 4.2 (59) | 2.9 (55) | 3.0 (76) |
+
+Molecular biology has ontology terms where ecology had none: CL for the potency classes of stem cell, GO for reverse
+transcription, transcription initiation and termination and protein import into the nucleus, SO for promoter,
+terminator, cDNA, vector, siRNA, miRNA and minisatellite, OBI for PCR, whole genome sequencing and genetically modified
+organism. Local: the kinds of mutation (SO has them as sequence features, not events), the steps of gene cloning, the
+potency qualities, the proteome deduction and the epigenetic marks GO retired.
+
+How the rows were written, for the next sections:
+
+- A "because" is `#dependson` a refined term: `.rel #dependson @silent_mutation (@genetic_code.refine #char @degenerate)`.
+- Life stage is the `lifeStage` slot (UBERON stages): `(@somatic_cell.inCtx { lifeStage := @adult_stage })`; "only
+  in the early embryo" is `existence ends during` the cleavage stage plus a negated `existence overlaps` the adult stage.
+- A method AQA names is a narrow local process, not the general one, so its parts are not claimed of every method.

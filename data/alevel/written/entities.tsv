@@ -819,3 +819,118 @@ wide_phenotypic_variation	phenotype	BLN:wide_phenotypic_variation	wide range of 
 competition_general	process	BLN:competition_general	competition
 organism_interaction	process	BLN:organism_interaction	interaction between organisms
 later_species	taxon	BLN:later_species	species arriving at a later stage of succession
+base_addition	process	BLN:base_addition	addition of a base
+base_inversion	process	BLN:base_inversion	inversion of a sequence of bases
+base_duplication	process	BLN:base_duplication	duplication of a sequence of bases
+base_translocation	process	BLN:base_translocation	translocation of a sequence of bases
+mutant_polypeptide	chemical	BLN:mutant_polypeptide	polypeptide encoded by a mutated gene
+one_triplet_mutation	process	BLN:one_triplet_mutation	gene mutation confined to one base triplet
+frame_shift	process	BLN:frame_shift	frame shift
+downstream_triplet	gene	BLN:downstream_triplet	base triplet downstream of the mutation point
+reading_frame	phenotype	BLN:reading_frame	reading frame of a base triplet
+totipotent_cell	cellType	CL:0000052	totipotent stem cell
+pluripotent_cell	cellType	CL:0002248	pluripotent stem cell
+multipotent_cell	cellType	CL:0000048	multi fate stem cell
+unipotent_cell	cellType	CL:0000035	single fate stem cell
+ips_cell	cellType	EFO:0004905	induced pluripotent stem cell
+somatic_cell	cellType	CL:0002371	somatic cell
+cardiomyocyte	cellType	CL:0000746	cardiac muscle cell
+any_body_cell	cellType	BLN:any_body_cell	cell of any type in the body
+potency_all	phenotype	BLN:potency_all	ability to give rise to every type of body cell
+potency_limited	phenotype	BLN:potency_limited	ability to give rise to only a few cell types
+potency_one	phenotype	BLN:potency_one	ability to give rise to only one cell type
+unlimited_division	phenotype	BLN:unlimited_division	ability to divide an unlimited number of times
+selective_expression	process	BLN:selective_expression	expression of only some of a cell's genes
+developmental_process	process	GO:0032502	developmental process
+embryo	anatomy	UBERON:0000922	embryo
+cleavage_stage	anatomy	UBERON:0000107	cleavage stage
+adult_stage	anatomy	UBERON:0000113	post-juvenile adult stage
+adult_organism	anatomy	UBERON:0007023	adult organism
+stem_cell_therapy	process	BLN:stem_cell_therapy	treatment of a human disorder with stem cells
+reprogramming	process	BLN:reprogramming	induction of pluripotency in a somatic cell by transcription factors
+transcription_factor	protein	BLN:transcription_factor	transcription factor
+reprogramming_factor	protein	BLN:reprogramming_factor	protein transcription factor used to induce pluripotency
+tf_activity	function	GO:0003700	DNA-binding transcription factor activity
+target_transcription	process	BLN:target_transcription	transcription of a target gene of a transcription factor
+tf_import	process	BLN:tf_import	movement of a transcription factor from the cytoplasm into the nucleus
+protein_import_nucleus	process	GO:0006606	protein import into nucleus
+estrogen	chemical	CHEBI:50114	estrogen
+estradiol	chemical	CHEBI:16469	17beta-estradiol
+steroid_hormone	chemical	CHEBI:26764	steroid hormone
+estrogen_receptor	protein	PR:000007204	estrogen receptor
+er_target_transcription	process	BLN:er_target_transcription	transcription of a gene switched on by oestrogen
+transcription_initiation	process	GO:0006352	DNA-templated transcription initiation
+epigenetic_regulation	process	GO:0040029	epigenetic regulation of gene expression
+heritable	phenotype	BLN:heritable	heritable
+environmental_change	process	BLN:environmental_change	change in the environment
+dna_methylation	process	BLN:dna_methylation	methylation of DNA
+methylation	process	GO:0032259	methylation
+histone_acetylation	process	BLN:histone_acetylation	acetylation of histones
+histone_deacetylation	process	BLN:histone_deacetylation	removal of acetyl groups from histones
+protein_acetylation	process	GO:0006473	protein acetylation
+rnai	process	GO:0035194	RNA interference (regulatory ncRNA-mediated post-transcriptional gene silencing)
+rnai_target_translation	process	BLN:rnai_target_translation	translation of an mRNA from a target gene of RNA interference
+sirna	chemical	SO:0000646	siRNA
+mirna	chemical	SO:0000276	miRNA
+genome_sequencing	process	OBI:0002117	whole genome sequencing assay
+sequencing_project	process	BLN:sequencing_project	genome sequencing project
+simpler_organism	taxon	BLN:simpler_organism	simpler organism (such as a bacterium)
+complex_organism	taxon	BLN:complex_organism	more complex organism (such as a mammal)
+proteome_deduction	process	BLN:proteome_deduction	determination of the proteome from the genome sequence
+proteome_deducibility	phenotype	BLN:proteome_deducibility	ease of determining the proteome from the genome
+antigen_identification	process	BLN:antigen_identification	identification of potential antigens
+vaccine_production	process	BLN:vaccine_production	vaccine production
+regulatory_gene	gene	BLN:regulatory_gene	regulatory gene
+automated	phenotype	BLN:automated	automated
+manual	phenotype	BLN:manual	done by hand
+sequencing_development	process	BLN:sequencing_development	development of new sequencing methods
+continual	phenotype	BLN:continual	continual (ongoing without end)
+recombinant_dna_tech	process	BLN:recombinant_dna_tech	recombinant DNA technology
+dna_fragment	chemical	BLN:dna_fragment	fragment of DNA
+dna_transfer	process	BLN:dna_transfer	transfer of a DNA fragment from one organism to another
+donor_organism	taxon	BLN:donor_organism	donor organism of a DNA fragment
+transgenic_organism	taxon	BLN:transgenic_organism	transgenic organism
+transgenic_cell	cellType	BLN:transgenic_cell	cell of a transgenic organism
+between_species	phenotype	BLN:between_species	between different species
+transgene_translation	process	BLN:transgene_translation	translation of the transferred DNA
+fragment_production	process	BLN:fragment_production	production of a DNA fragment
+cdna_synthesis	process	BLN:cdna_synthesis	making cDNA from mRNA
+reverse_transcription	process	GO:0001171	reverse transcription
+cdna	chemical	SO:0000756	cDNA
+reverse_transcriptase	protein	BLN:reverse_transcriptase	reverse transcriptase
+rt_activity	function	GO:0003964	RNA-directed DNA polymerase activity
+restriction_enzyme	protein	BLN:restriction_enzyme	restriction endonuclease
+restriction_cutting	process	BLN:restriction_cutting	cutting of DNA at a specific base sequence
+fragment_excision	process	BLN:fragment_excision	cutting a DNA fragment out of DNA with restriction endonucleases
+gene_of_interest	gene	BLN:gene_of_interest	desired gene
+gene_synthesis	process	BLN:gene_synthesis	making a gene in a gene machine
+dna_amplification	process	BLN:dna_amplification	amplification of a DNA fragment
+pcr	process	OBI:0000415	polymerase chain reaction
+in_vitro	phenotype	BLN:in_vitro	in vitro (outside living cells)
+in_vivo	phenotype	BLN:in_vivo	in vivo (inside living cells)
+in_vivo_cloning	process	BLN:in_vivo_cloning	amplification of DNA fragments in transformed host cells
+host_cell_culture	process	BLN:host_cell_culture	culture of transformed host cells
+transformed_cell	cellType	BLN:transformed_cell	transformed host cell
+promoter	gene	SO:0000167	promoter
+terminator	gene	SO:0000141	terminator
+promoter_addition	process	BLN:promoter_addition	addition of a promoter region to a DNA fragment
+terminator_addition	process	BLN:terminator_addition	addition of a terminator region to a DNA fragment
+transcription_termination	process	GO:0006353	DNA-templated transcription termination
+vector	gene	SO:0000440	vector_replicon
+recombinant_vector	gene	BLN:recombinant_vector	vector carrying an inserted DNA fragment
+fragment_insertion	process	BLN:fragment_insertion	insertion of a DNA fragment into a vector by restriction and ligation
+dna_ligase	protein	BLN:dna_ligase	DNA ligase
+ligation	process	BLN:ligation	joining of DNA fragments by their sugar-phosphate backbones
+host_transformation	process	BLN:host_transformation	transformation of host cells with a vector
+dna_transformation	process	GO:0009294	DNA-mediated transformation
+marker_gene	gene	BLN:marker_gene	marker gene
+gm_detection	process	BLN:gm_detection	detection of genetically modified cells or organisms with marker genes
+gm_organism	taxon	OBI:0302859	genetically modified organism
+vntr	gene	SO:0000643	minisatellite (variable number tandem repeat, VNTR)
+tandem_repeat	gene	SO:0000705	tandem_repeat
+variable_repeat_number	phenotype	BLN:variable_repeat_number	variable number of repeats between individuals
+vntr_match_probability	phenotype	BLN:vntr_match_probability	chance of an identical VNTR set in two individuals
+very_low	phenotype	BLN:very_low	very low
+gene_expression_regulation	process	GO:0010468	regulation of gene expression
+silent_mutation	process	BLN:silent_mutation	gene mutation that leaves the encoded amino acid unchanged
+cloning_host	cellType	BLN:cloning_host	host cell receiving a vector

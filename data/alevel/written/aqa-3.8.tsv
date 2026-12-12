@@ -1,0 +1,204 @@
+id	rows	claim	text
+aqa-3.8.1-1.a	3.8.1-1	.quant .some (.rel #during @gene_mutation @dna_replication)	Some gene mutations arise during DNA replication
+aqa-3.8.1-1.b	3.8.1-1	.rel #isa @base_addition @gene_mutation	Adding a base is a gene mutation
+aqa-3.8.1-1.c	3.8.1-1	.rel #isa @base_deletion @gene_mutation	Deleting a base is a gene mutation
+aqa-3.8.1-1.d	3.8.1-1	.rel #isa @base_substitution @gene_mutation	Substituting a base is a gene mutation
+aqa-3.8.1-1.e	3.8.1-1	.rel #isa @base_inversion @gene_mutation	Inverting a sequence of bases is a gene mutation
+aqa-3.8.1-1.f	3.8.1-1	.rel #isa @base_duplication @gene_mutation	Duplicating a sequence of bases is a gene mutation
+aqa-3.8.1-1.g	3.8.1-1	.rel #isa @base_translocation @gene_mutation	Translocating a sequence of bases is a gene mutation
+aqa-3.8.1-2.a	3.8.1-2	.quant .some (.rel #char @gene_mutation @spontaneous)	Some gene mutations arise spontaneously
+aqa-3.8.1-2.b	3.8.1-2	.effect @mutagen .pos (.phenotype @mutation_rate)	Mutagenic agents raise the mutation rate
+aqa-3.8.1-2.d	3.8.1-2	.quant .some (.rel #diff @mutant_polypeptide @aa_order)	Some polypeptides encoded by a mutated gene have a different amino acid sequence
+aqa-3.8.1-3.a	3.8.1-3	.rel #isa @one_triplet_mutation @gene_mutation	Some gene mutations change only one triplet
+aqa-3.8.1-3.b	3.8.1-3	.quant .most (.rel #isa @base_substitution @one_triplet_mutation)	A substitution of one base changes only one triplet
+aqa-3.8.1-3.c	3.8.1-3	.rel #char @genetic_code @degenerate	The genetic code is degenerate
+aqa-3.8.1-3.d	3.8.1-3	.quant .some (.noEffect @one_triplet_mutation (.phenotype @aa_order))	Some mutations of one triplet leave the amino acid sequence unchanged
+aqa-3.8.1-3.e	3.8.1-3	.quant .some (.rel #diff @mutant_polypeptide @aa_order)	Others change the encoded amino acid
+aqa-3.8.1-3.f	3.8.1-3	.rel #isa @silent_mutation @one_triplet_mutation	A mutation of one triplet can leave the amino acid unchanged
+aqa-3.8.1-3.g	3.8.1-3	.rel #dependson @silent_mutation (@genetic_code.refine #char @degenerate)	That depends on the genetic code being degenerate
+aqa-3.8.1-3.h	3.8.1-3	.noEffect @silent_mutation (.phenotype @aa_order)	Such a mutation leaves the amino acid sequence unchanged
+aqa-3.8.1-4.a	3.8.1-4	.rel #isa @frame_shift @gene_mutation	A frame shift is a gene mutation
+aqa-3.8.1-4.b	3.8.1-4	.rel #diff (@downstream_triplet.refine #formed @frame_shift) @reading_frame	A frame shift changes the reading of every triplet after the mutation point
+aqa-3.8.1-4.c	3.8.1-4	.quant .most (.rel #diff (@downstream_triplet.refine #formed @frame_shift) @base_sequence)	So almost every triplet after the mutation point has different bases
+aqa-3.8.1-4.d	3.8.1-4	.quant .some (.effect @base_addition .pos (.process @frame_shift))	Some additions of bases cause a frame shift
+aqa-3.8.1-4.e	3.8.1-4	.quant .some (.effect @base_deletion .pos (.process @frame_shift))	Some deletions of bases cause a frame shift
+aqa-3.8.1-4.f	3.8.1-4	.noEffect @base_substitution (.process @frame_shift)	A substitution does not cause a frame shift
+aqa-3.8.2.1-1.a	3.8.2.1-1	.rel #cap @totipotent_cell @cell_division	A totipotent cell can divide
+aqa-3.8.2.1-1.b	3.8.2.1-1	.rel #potential @totipotent_cell @any_body_cell	A totipotent cell can give rise to any type of body cell
+aqa-3.8.2.1-1.c	3.8.2.1-1;3.8.2.1-4	.rel #char @totipotent_cell @potency_all	A totipotent cell can give rise to every type of body cell
+aqa-3.8.2.1-2.a	3.8.2.1-2	.rel #isa @selective_expression @gene_expression	Expressing only some genes is gene expression
+aqa-3.8.2.1-2.b	3.8.2.1-2	.rel #part @cell_differentiation @selective_expression	Cell specialisation comes from expressing only some of the cell's genes
+aqa-3.8.2.1-2.c	3.8.2.1-2	.rel #formed @specialised_cell @cell_differentiation	A specialised cell results from cell differentiation
+aqa-3.8.2.1-2.d	3.8.2.1-2	.rel #cap @totipotent_cell @cell_differentiation	Totipotent cells can specialise
+aqa-3.8.2.1-2.e	3.8.2.1-2	.rel #isa @cell_differentiation @developmental_process	Cell differentiation is part of development
+aqa-3.8.2.1-2.f	3.8.2.1-2	.effect @selective_expression .pos (.process @cell_differentiation)	Expressing only some genes makes cells specialise
+aqa-3.8.2.1-2.g	3.8.2.1-2	.quant .some (.rel #cap @totipotent_cell @selective_expression)	Totipotent cells come to express only some of their genes
+aqa-3.8.2.1-2.h	3.8.2.1-2	.quant .most (.rel #part @selective_expression @translation)	Expressing only some genes means translating only part of the DNA
+aqa-3.8.2.1-3.a	3.8.2.1-3	.rel #partof (@totipotent_cell.inCtx { taxon := @mammalia }) @embryo	In mammals totipotent cells are found in the embryo
+aqa-3.8.2.1-3.b	3.8.2.1-3	.rel #exends (@totipotent_cell.inCtx { taxon := @mammalia }) @cleavage_stage	In mammals totipotent cells last only into the early (cleavage) stage of the embryo
+aqa-3.8.2.1-3.c	3.8.2.1-3	.notRel #exoverlap (@totipotent_cell.inCtx { taxon := @mammalia }) @adult_stage	A mammal has no totipotent cells as an adult
+aqa-3.8.2.1-4.a	3.8.2.1-4	.quant .some (.rel #part (@embryo.inCtx { taxon := @mammalia }) @pluripotent_cell)	Mammalian embryos contain pluripotent cells
+aqa-3.8.2.1-4.b	3.8.2.1-4	.rel #part (@adult_organism.inCtx { taxon := @mammalia }) @multipotent_cell	An adult mammal has multipotent cells
+aqa-3.8.2.1-4.c	3.8.2.1-4	.rel #part (@adult_organism.inCtx { taxon := @mammalia }) @unipotent_cell	An adult mammal has unipotent cells
+aqa-3.8.2.1-4.d	3.8.2.1-4	.rel #cap @multipotent_cell @cell_division	Multipotent cells can divide
+aqa-3.8.2.1-4.e	3.8.2.1-4	.rel #cap @unipotent_cell @cell_division	Unipotent cells can divide
+aqa-3.8.2.1-4.f	3.8.2.1-4	.rel #char @multipotent_cell @potency_limited	Multipotent cells give rise to only a few cell types
+aqa-3.8.2.1-4.g	3.8.2.1-4	.rel #char @unipotent_cell @potency_one	Unipotent cells give rise to only one cell type
+aqa-3.8.2.1-4.h	3.8.2.1-4	.notRel #char @multipotent_cell @potency_all	Multipotent cells cannot give rise to every type of body cell
+aqa-3.8.2.1-4.i	3.8.2.1-4	.notRel #char @unipotent_cell @potency_all	Unipotent cells cannot give rise to every type of body cell
+aqa-3.8.2.1-4.j	3.8.2.1-4	.quant .some (.rel #potential @unipotent_cell @cardiomyocyte)	Some unipotent cells give rise to cardiomyocytes
+aqa-3.8.2.1-5.a	3.8.2.1-5	.rel #cap @pluripotent_cell @cell_division	Pluripotent stem cells can divide
+aqa-3.8.2.1-5.b	3.8.2.1-5	.rel #char @pluripotent_cell @unlimited_division	Pluripotent stem cells can divide without limit
+aqa-3.8.2.1-5.c	3.8.2.1-5	.quant .some (.rel #in @stem_cell_therapy @pluripotent_cell)	Some treatments of human disorders use pluripotent stem cells
+aqa-3.8.2.1-5.d	3.8.2.1-5	.quant .some (.effect @stem_cell_therapy .neg (.disease (@disease.inCtx { taxon := @humans })))	Some stem cell treatments lessen human disorders
+aqa-3.8.2.1-7.a	3.8.2.1-7	.rel #isa @ips_cell @pluripotent_cell	An iPS cell is a pluripotent stem cell
+aqa-3.8.2.1-7.b	3.8.2.1-7	.rel #derives @ips_cell @somatic_cell	iPS cells are made from somatic cells
+aqa-3.8.2.1-7.b2	3.8.2.1-7	.quant .some (.rel #derives @ips_cell (@somatic_cell.inCtx { lifeStage := @adult_stage }))	Some iPS cells are made from adult somatic cells
+aqa-3.8.2.1-7.c	3.8.2.1-7	.quant .some (.rel #in @reprogramming (@somatic_cell.inCtx { lifeStage := @adult_stage }))	Reprogramming starts from an adult somatic cell
+aqa-3.8.2.1-7.d	3.8.2.1-7	.rel #out @reprogramming @ips_cell	Reprogramming makes an iPS cell
+aqa-3.8.2.1-7.e	3.8.2.1-7	.rel #isa @reprogramming_factor @transcription_factor	The factors used are protein transcription factors
+aqa-3.8.2.1-7.f	3.8.2.1-7	.rel #hasp @reprogramming @reprogramming_factor	Reprogramming uses those transcription factors
+aqa-3.8.2.1-7.g	3.8.2.1-7	.effect @reprogramming_factor .pos (.process @reprogramming)	The transcription factors bring about the reprogramming
+aqa-3.8.2.2-1.a	3.8.2.2-1	.quant .most (.rel #cap @transcription_factor @tf_activity)	A transcription factor binds DNA to control transcription
+aqa-3.8.2.2-1.b	3.8.2.2-1	.quant .some (.effect (@transcription_factor.inCtx { cellType := @eukaryotic_cell }) .pos (.process @target_transcription))	Some transcription factors in eukaryotes switch on transcription of their target genes
+aqa-3.8.2.2-1.c	3.8.2.2-1	.quant .some (.effect (@transcription_factor.inCtx { cellType := @eukaryotic_cell }) .neg (.process @target_transcription))	Some switch it off
+aqa-3.8.2.2-1.d	3.8.2.2-1	.rel #isa @tf_import @protein_import_nucleus	A transcription factor moving into the nucleus is protein import into the nucleus
+aqa-3.8.2.2-1.e	3.8.2.2-1	.rel #tostart @tf_import @cytoplasm	It starts in the cytoplasm
+aqa-3.8.2.2-1.f	3.8.2.2-1	.rel #toend @tf_import @nucleus	It ends in the nucleus
+aqa-3.8.2.2-1.g	3.8.2.2-1	.quant .some (.effect (@tf_import.inCtx { cellType := @eukaryotic_cell }) .pos (.process @target_transcription))	Moving into the nucleus lets some transcription factors switch on their target genes
+aqa-3.8.2.2-1.h	3.8.2.2-1	.quant .some (.effect (@tf_import.inCtx { cellType := @eukaryotic_cell }) .neg (.process @target_transcription))	Moving into the nucleus lets others switch their target genes off
+aqa-3.8.2.2-1.i	3.8.2.2-1	.rel #isa @estradiol @steroid_hormone	Oestrogen (oestradiol) is a steroid hormone
+aqa-3.8.2.2-1.j	3.8.2.2-1	.rel #role @estradiol @estrogen	Oestradiol acts as an oestrogen
+aqa-3.8.2.2-1.k	3.8.2.2-1	.rel #molint @estradiol @estrogen_receptor	Oestrogen binds the oestrogen receptor
+aqa-3.8.2.2-1.l	3.8.2.2-1	.rel #isa @estrogen_receptor @transcription_factor	The oestrogen receptor is a transcription factor
+aqa-3.8.2.2-1.m	3.8.2.2-1	.effect @estradiol .pos (.activity @estrogen_receptor)	Oestrogen binding activates the receptor
+aqa-3.8.2.2-1.n	3.8.2.2-1	.quant .some (.rel #loc @estrogen_receptor @cytoplasm)	The receptor can be in the cytoplasm
+aqa-3.8.2.2-1.o	3.8.2.2-1	.quant .some (.rel #particip @estrogen_receptor @tf_import)	The receptor moves into the nucleus
+aqa-3.8.2.2-1.p	3.8.2.2-1	.rel #molint @estrogen_receptor @dna	The receptor binds DNA
+aqa-3.8.2.2-1.q	3.8.2.2-1	.mediatedBy @estradiol .pos (.process @er_target_transcription) (.activity @estrogen_receptor)	Oestrogen switches on transcription of its target genes through its receptor
+aqa-3.8.2.2-1.r	3.8.2.2-1	.rel #part @er_target_transcription @transcription_initiation	It does so by starting transcription
+aqa-3.8.2.2-3.a	3.8.2.2-3	.rel #char @epigenetic_regulation @heritable	Epigenetic changes are heritable
+aqa-3.8.2.2-3.b	3.8.2.2-3	.rel #isa @epigenetic_regulation @gene_expression_regulation	Epigenetics is a change in how genes work
+aqa-3.8.2.2-3.c	3.8.2.2-3	.noEffect @epigenetic_regulation (.phenotype @base_sequence)	Epigenetic changes do not change the base sequence of DNA
+aqa-3.8.2.2-3.d	3.8.2.2-3	.quant .some (.effect @environmental_change .pos (.process @epigenetic_regulation))	Changes in the environment cause epigenetic changes
+aqa-3.8.2.2-3.e	3.8.2.2-3	.rel #isa @dna_methylation @methylation	DNA methylation is methylation
+aqa-3.8.2.2-3.f	3.8.2.2-3	.rel #in @dna_methylation @dna	Methylation of DNA acts on DNA
+aqa-3.8.2.2-3.g	3.8.2.2-3	.quant .some (.rel #part @epigenetic_regulation @dna_methylation)	Some epigenetic changes are by methylation of DNA
+aqa-3.8.2.2-3.h	3.8.2.2-3	.quant .most (.effect (@dna_methylation.inCtx { cellType := @eukaryotic_cell }) .neg (.process @transcription))	In eukaryotes, more methylation of DNA inhibits transcription
+aqa-3.8.2.2-3.i	3.8.2.2-3	.quant .some (.effect @environmental_change .pos (.process @dna_methylation))	Some environmental changes raise methylation of DNA
+aqa-3.8.2.2-3.j	3.8.2.2-3	.rel #isa @histone_acetylation @protein_acetylation	Acetylation of histones is protein acetylation
+aqa-3.8.2.2-3.k	3.8.2.2-3	.rel #in @histone_acetylation @histone	It acts on histones
+aqa-3.8.2.2-3.l	3.8.2.2-3	.rel #noncov @histone @dna	Histones are associated with DNA
+aqa-3.8.2.2-3.m	3.8.2.2-3	.rel #in @histone_deacetylation @histone	Deacetylation acts on histones
+aqa-3.8.2.2-3.n	3.8.2.2-3	.quant .most (.effect @histone_acetylation .pos (.process @transcription))	Acetylated histones allow transcription
+aqa-3.8.2.2-3.o	3.8.2.2-3	.quant .most (.effect @histone_deacetylation .neg (.process @transcription))	Less acetylation of histones inhibits transcription
+aqa-3.8.2.2-3.p	3.8.2.2-3	.quant .some (.rel #part @epigenetic_regulation @histone_deacetylation)	Some epigenetic changes are by decreased acetylation of histones
+aqa-3.8.2.2-3.q	3.8.2.2-3	.quant .some (.effect @environmental_change .pos (.process @histone_deacetylation))	Some environmental changes lower acetylation of histones
+aqa-3.8.2.2-3.r	3.8.2.2-3	.quant .some (.mediatedBy @environmental_change .neg (.process @transcription) (.process @dna_methylation))	Environmental change can inhibit transcription through more methylation of DNA
+aqa-3.8.2.2-3.s	3.8.2.2-3	.quant .some (.mediatedBy @environmental_change .neg (.process @transcription) (.process @histone_deacetylation))	Environmental change can inhibit transcription through less acetylation of histones
+aqa-3.8.2.2-5.a	3.8.2.2-5	.effect @rnai .neg (.process @rnai_target_translation)	RNA interference blocks translation of mRNA from its target genes
+aqa-3.8.2.2-5.b	3.8.2.2-5	.rel #in @rnai_target_translation @mrna	That translation reads mRNA
+aqa-3.8.2.2-5.c	3.8.2.2-5	.rel #isa @rnai_target_translation @translation	It is translation
+aqa-3.8.2.2-5.d	3.8.2.2-5	.quant .most (.rel #cap @eukaryotic_cell @rnai)	Most eukaryotic cells are capable of RNA interference
+aqa-3.8.2.2-5.e	3.8.2.2-5	.quant .some (.rel #cap @prokaryotic_cell @rnai)	Some prokaryotic cells are capable of RNA interference
+aqa-3.8.2.2-5.f	3.8.2.2-5	.quant .some (.rel #hasp @rnai @sirna)	Some RNA interference uses small interfering RNA
+aqa-3.8.2.2-5.g	3.8.2.2-5	.quant .some (.rel #hasp @rnai @mirna)	Some uses microRNA
+aqa-3.8.3-1.a	3.8.3-1	.rel #isa @genome_sequencing @dna_sequencing	Genome sequencing is DNA sequencing
+aqa-3.8.3-1.b	3.8.3-1	.rel #out @genome_sequencing @dna_base_sequence	Sequencing a genome reads its base sequence
+aqa-3.8.3-1.c	3.8.3-1	.rel #part @sequencing_project @genome_sequencing	Sequencing projects sequence genomes
+aqa-3.8.3-1.d	3.8.3-1	.quant .some (.rel #in @genome_sequencing (@genome.inCtx { taxon := @humans }))	The human genome has been sequenced
+aqa-3.8.3-1.e	3.8.3-1	.quant .some (.rel #in @genome_sequencing (@genome.inCtx { taxon := @bacteria }))	Bacterial genomes have been sequenced
+aqa-3.8.3-1.f	3.8.3-1	.quant .some (.rel #in @genome_sequencing (@genome.inCtx { taxon := @plants }))	Plant genomes have been sequenced
+aqa-3.8.3-1.g	3.8.3-1	.quant .some (.rel #in @genome_sequencing (@genome.inCtx { taxon := @metazoa }))	Animal genomes have been sequenced
+aqa-3.8.3-2.a	3.8.3-2	.rel #in @proteome_deduction @dna_base_sequence	Working out the proteome starts from the genome's base sequence
+aqa-3.8.3-2.a2	3.8.3-2	.quant .some (.rel #in @proteome_deduction (@dna_base_sequence.inCtx { taxon := @simpler_organism }))	The proteome of a simpler organism can be worked out from its genome sequence
+aqa-3.8.3-2.b	3.8.3-2	.rel #out @proteome_deduction @proteome	It gives the proteome
+aqa-3.8.3-2.c	3.8.3-2	.rel #dependson @proteome_deduction @genome_sequencing	It needs the genome to be sequenced first
+aqa-3.8.3-2.d	3.8.3-2	.quant .most (.less @complex_organism @bacteria @proteome_deducibility)	The proteome is easier to work out from the genome in a simpler organism
+aqa-3.8.3-2.e	3.8.3-2	.quant .some (.rel #in @antigen_identification @proteome)	Finding potential antigens uses the proteome
+aqa-3.8.3-2.f	3.8.3-2	.quant .some (.rel #provides @proteome_deduction @antigen_identification)	Working out the proteome can be used to find potential antigens
+aqa-3.8.3-2.g	3.8.3-2	.quant .some (.rel #provides @antigen_identification @vaccine_production)	Those antigens can be used to make vaccines
+aqa-3.8.3-2.h	3.8.3-2	.quant .some (.rel #in @vaccine_production @antigen)	Making a vaccine uses an antigen
+aqa-3.8.3-3.a	3.8.3-3	.rel #part (@genome.inCtx { taxon := @complex_organism }) @noncoding_dna	The genome of a complex organism contains non-coding DNA
+aqa-3.8.3-3.b	3.8.3-3	.rel #part (@genome.inCtx { taxon := @complex_organism }) @regulatory_gene	The genome of a complex organism contains regulatory genes
+aqa-3.8.3-3.c	3.8.3-3	.effect (@noncoding_dna.inCtx { taxon := @complex_organism }) .neg (.phenotype @proteome_deducibility)	Non-coding DNA makes the proteome harder to work out from the genome
+aqa-3.8.3-3.d	3.8.3-3	.effect (@regulatory_gene.inCtx { taxon := @complex_organism }) .neg (.phenotype @proteome_deducibility)	Regulatory genes make the proteome harder to work out from the genome
+aqa-3.8.3-3.e	3.8.3-3	.quant .most (.less @complex_organism @bacteria @proteome_deducibility)	It is harder in a complex organism than in a simpler one
+aqa-3.8.3-4.a	3.8.3-4	.quant .some (.rel #char @dna_sequencing @automated)	DNA sequencing has become automated
+aqa-3.8.3-4.b	3.8.3-4	.rel #after (@dna_sequencing.refine #char @automated) (@dna_sequencing.refine #char @manual)	Automated sequencing came after sequencing by hand
+aqa-3.8.3-4.c	3.8.3-4	.rel #char @sequencing_development @continual	Sequencing methods are continually updated
+aqa-3.8.4.1-1.a	3.8.4.1-1	.rel #part @recombinant_dna_tech @dna_transfer	Recombinant DNA technology transfers DNA fragments
+aqa-3.8.4.1-1.b	3.8.4.1-1	.rel #transports @dna_transfer @dna_fragment	The transfer carries a DNA fragment
+aqa-3.8.4.1-1.c	3.8.4.1-1	.rel #tostart @dna_transfer @donor_organism	It starts in one organism
+aqa-3.8.4.1-1.d	3.8.4.1-1	.rel #toend @dna_transfer @transgenic_organism	It ends in another, the transgenic organism
+aqa-3.8.4.1-1.e	3.8.4.1-1	.quant .some (.rel #char @dna_transfer @between_species)	Some transfers are between species
+aqa-3.8.4.1-1.f	3.8.4.1-1	.rel #char @genetic_code @universal	The genetic code is universal
+aqa-3.8.4.1-1.g	3.8.4.1-1	.rel #char @transcription @universal	Transcription is universal
+aqa-3.8.4.1-1.h	3.8.4.1-1	.rel #char @translation @universal	Translation is universal
+aqa-3.8.4.1-1.i	3.8.4.1-1	.quant .most (.rel #cap @transgenic_cell @transgene_translation)	Cells of the transgenic organism can translate the transferred DNA
+aqa-3.8.4.1-1.j	3.8.4.1-1	.rel #isa @transgene_translation @translation	Translating the transferred DNA is translation
+aqa-3.8.4.1-1.k	3.8.4.1-1	.rel #dependson @transgene_translation @genetic_code	It depends on the genetic code
+aqa-3.8.4.1-1.k2	3.8.4.1-1	.rel #dependson @transgene_translation (@genetic_code.refine #char @universal)	It works because the genetic code is universal
+aqa-3.8.4.1-1.k3	3.8.4.1-1	.rel #dependson @transgene_translation (@translation.refine #char @universal)	And because translation is universal
+aqa-3.8.4.1-1.k4	3.8.4.1-1	.rel #dependson @transgene_translation (@transcription.refine #char @universal)	And because transcription is universal
+aqa-3.8.4.1-1.l	3.8.4.1-1	.quant .most (.noEffect @dna_transfer (.phenotype @aa_order))	Moving the DNA to another organism leaves the amino acid sequence it codes for unchanged
+aqa-3.8.4.1-1.m	3.8.4.1-1	.rel #partof @transgenic_cell @transgenic_organism	A transgenic cell is part of the transgenic organism
+aqa-3.8.4.1-1.n	3.8.4.1-1	.quant .most (.rel #part @transgenic_cell @dna_fragment)	A transgenic cell contains the transferred DNA fragment
+aqa-3.8.4.1-2.a	3.8.4.1-2	.rel #out @fragment_production @dna_fragment	Producing a fragment gives a DNA fragment
+aqa-3.8.4.1-2.b	3.8.4.1-2	.rel #isa @cdna_synthesis @fragment_production	Making cDNA from mRNA is one way to produce a DNA fragment
+aqa-3.8.4.1-2.c	3.8.4.1-2	.rel #isa @cdna_synthesis @reverse_transcription	Making cDNA is reverse transcription
+aqa-3.8.4.1-2.d	3.8.4.1-2	.rel #in @cdna_synthesis @mrna	It starts from mRNA
+aqa-3.8.4.1-2.e	3.8.4.1-2	.rel #out @cdna_synthesis @cdna	It gives complementary DNA (cDNA)
+aqa-3.8.4.1-2.f	3.8.4.1-2	.rel #hasp @cdna_synthesis @reverse_transcriptase	It uses reverse transcriptase
+aqa-3.8.4.1-2.g	3.8.4.1-2	.rel #cap @reverse_transcriptase @rt_activity	Reverse transcriptase makes DNA from an RNA template
+aqa-3.8.4.1-2.h	3.8.4.1-2	.rel #isa @fragment_excision @fragment_production	Cutting a fragment out with restriction enzymes is a way to produce a DNA fragment
+aqa-3.8.4.1-2.i	3.8.4.1-2	.rel #hasp @fragment_excision @restriction_enzyme	It uses restriction enzymes
+aqa-3.8.4.1-2.j	3.8.4.1-2	.rel #in @fragment_excision @dna	It cuts DNA
+aqa-3.8.4.1-2.k	3.8.4.1-2	.quant .some (.rel #part (@dna_fragment.refine #formed @fragment_excision) @gene_of_interest)	The fragment cut out can carry the desired gene
+aqa-3.8.4.1-2.l	3.8.4.1-2	.quant .most (.rel #cap @restriction_enzyme @restriction_cutting)	A restriction enzyme cuts DNA at a specific base sequence
+aqa-3.8.4.1-2.m	3.8.4.1-2	.rel #isa @gene_synthesis @fragment_production	Making the gene in a gene machine is a way to produce a DNA fragment
+aqa-3.8.4.1-2.n	3.8.4.1-2	.rel #out @gene_synthesis @dna_fragment	A gene machine gives a DNA fragment
+aqa-3.8.4.1-3.a	3.8.4.1-3	.effect @dna_amplification .pos (.amount @dna_fragment)	Amplifying a DNA fragment makes many copies of it
+aqa-3.8.4.1-3.b	3.8.4.1-3	.rel #isa @pcr @dna_amplification	PCR amplifies DNA fragments
+aqa-3.8.4.1-3.c	3.8.4.1-3	.rel #char @pcr @in_vitro	PCR is done in vitro
+aqa-3.8.4.1-3.d	3.8.4.1-3;3.8.4.1-5	.rel #isa @in_vivo_cloning @dna_amplification	Copying fragments in host cells is amplification
+aqa-3.8.4.1-3.e	3.8.4.1-3;3.8.4.1-5	.rel #char @in_vivo_cloning @in_vivo	It is done in vivo
+aqa-3.8.4.1-5.a	3.8.4.1-5	.rel #part @in_vivo_cloning @host_cell_culture	The in vivo method grows transformed host cells in culture
+aqa-3.8.4.1-5.b	3.8.4.1-5	.rel #in @host_cell_culture @transformed_cell	The culture starts from transformed host cells
+aqa-3.8.4.1-5.c	3.8.4.1-5	.quant .most (.rel #part @transformed_cell @dna_fragment)	A transformed host cell carries the DNA fragment
+aqa-3.8.4.1-5.d	3.8.4.1-5	.mediatedBy @host_cell_culture .pos (.amount @dna_fragment) (.process @cell_division)	Growing the cells copies the fragment as the cells divide
+aqa-3.8.4.1-6.a	3.8.4.1-6	.quant .some (.rel #part @recombinant_dna_tech @promoter_addition)	Recombinant DNA technology adds a promoter to the fragment
+aqa-3.8.4.1-6.b	3.8.4.1-6	.quant .some (.rel #part @recombinant_dna_tech @terminator_addition)	It adds a terminator to the fragment
+aqa-3.8.4.1-6.c	3.8.4.1-6	.rel #part (@dna_fragment.refine #formed @promoter_addition) @promoter	The fragment then has a promoter region
+aqa-3.8.4.1-6.d	3.8.4.1-6	.rel #part (@dna_fragment.refine #formed @terminator_addition) @terminator	The fragment then has a terminator region
+aqa-3.8.4.1-6.e	3.8.4.1-6	.rel #in @promoter_addition @promoter	Adding a promoter uses a promoter region
+aqa-3.8.4.1-6.f	3.8.4.1-6	.rel #in @terminator_addition @terminator	Adding a terminator uses a terminator region
+aqa-3.8.4.1-6.g	3.8.4.1-6	.quant .most (.rel #molint @rna_polymerase @promoter)	RNA polymerase binds the promoter
+aqa-3.8.4.1-6.h	3.8.4.1-6	.effect @promoter .pos (.process @transcription_initiation)	A promoter lets transcription start
+aqa-3.8.4.1-6.i	3.8.4.1-6	.effect @terminator .pos (.process @transcription_termination)	A terminator ends transcription
+aqa-3.8.4.1-7.a	3.8.4.1-7	.rel #hasp @fragment_insertion @restriction_enzyme	Inserting a fragment into a vector uses restriction endonucleases
+aqa-3.8.4.1-7.b	3.8.4.1-7	.rel #hasp @fragment_insertion @dna_ligase	It uses DNA ligase
+aqa-3.8.4.1-7.c	3.8.4.1-7	.rel #part @fragment_insertion @restriction_cutting	The vector is cut with a restriction endonuclease
+aqa-3.8.4.1-7.d	3.8.4.1-7	.rel #part @fragment_insertion @ligation	Ligase joins the fragment into the vector
+aqa-3.8.4.1-7.e	3.8.4.1-7	.rel #cap @dna_ligase @ligation	DNA ligase joins DNA fragments
+aqa-3.8.4.1-7.f	3.8.4.1-7	.rel #in @fragment_insertion @dna_fragment	Insertion takes a DNA fragment
+aqa-3.8.4.1-7.g	3.8.4.1-7	.rel #in @fragment_insertion @vector	Insertion takes a vector
+aqa-3.8.4.1-7.h	3.8.4.1-7	.rel #out @fragment_insertion @recombinant_vector	Insertion gives a recombinant vector
+aqa-3.8.4.1-7.i	3.8.4.1-7	.rel #isa @recombinant_vector @vector	A recombinant vector is a vector
+aqa-3.8.4.1-7.j	3.8.4.1-7	.rel #part @recombinant_vector @dna_fragment	A recombinant vector carries the inserted DNA fragment
+aqa-3.8.4.1-7.k	3.8.4.1-7	.quant .some (.rel #isa @vector @plasmid)	Some vectors are plasmids
+aqa-3.8.4.1-7.l	3.8.4.1-7	.quant .most (.rel #isa @host_transformation @dna_transformation)	Transforming host cells with a vector is DNA-mediated transformation
+aqa-3.8.4.1-7.m	3.8.4.1-7	.rel #in @host_transformation @recombinant_vector	It uses the recombinant vector
+aqa-3.8.4.1-7.n	3.8.4.1-7	.rel #in @host_transformation @cloning_host	It takes host cells
+aqa-3.8.4.1-7.o	3.8.4.1-7	.rel #formed @transformed_cell @host_transformation	A transformed host cell results from transformation
+aqa-3.8.4.1-7.p	3.8.4.1-7	.quant .most (.rel #part @transformed_cell @recombinant_vector)	A transformed host cell contains the vector
+aqa-3.8.4.1-8.a	3.8.4.1-8	.rel #hasp @gm_detection @marker_gene	Marker genes are used to detect GM cells or organisms
+aqa-3.8.4.1-8.b	3.8.4.1-8	.quant .some (.rel #hasp @gm_detection @transformed_cell)	Detection finds genetically modified cells
+aqa-3.8.4.1-8.c	3.8.4.1-8	.quant .some (.rel #hasp @gm_detection @gm_organism)	Detection finds genetically modified organisms
+aqa-3.8.4.1-8.d	3.8.4.1-8	.quant .most (.rel #part @recombinant_vector @marker_gene)	A recombinant vector carries a marker gene
+aqa-3.8.4.1-8.e	3.8.4.1-8	.quant .most (.rel #part @transformed_cell @marker_gene)	A transformed cell carries the marker gene
+aqa-3.8.4.3-1.a	3.8.4.3-1	.rel #part (@genome.inCtx { taxon := @humans }) @vntr	A human genome contains VNTRs
+aqa-3.8.4.3-1.b	3.8.4.3-1	.atLeast (@genome.inCtx { taxon := @humans }) @vntr 1000	A human genome contains many (at least a thousand) VNTRs
+aqa-3.8.4.3-1.c	3.8.4.3-1	.rel #isa @vntr @tandem_repeat	A VNTR is a tandem repeat
+aqa-3.8.4.3-1.d	3.8.4.3-1	.quant .most (.rel #char @vntr @variable_repeat_number)	The number of repeats at a VNTR varies between individuals
+aqa-3.8.4.3-1.e	3.8.4.3-1	.rel #char @vntr_match_probability @very_low	The probability that two individuals have the same VNTRs is very low

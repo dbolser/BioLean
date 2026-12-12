@@ -2,6 +2,27 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-12 (G1.9g, AQA section 3.8 plain rows)
+
+- **G1 54.8 to 64.8 percent (165 to 195 of 301 AQA knowledge rows).** All 25 plain rows of section 3.8 (the control
+  of gene expression: mutations, stem cells, transcription factors, epigenetics, RNAi, genome projects, recombinant
+  DNA, VNTRs) are said whole by Haiku and by Opus at the first reading; 203 claims, all compiled at the first build.
+  The other 13 of 3.8's 38 knowledge rows are headings (G1.13h). Every plain row of sections 3.2 to 3.8 is now whole.
+- **The gain of 30:** 24 plain rows (3.8.1-3 was already whole from 3.4's claims), the heading rows 3.8.2.1-6
+  (unipotent cells and cardiomyocytes) and 3.8.2.2-2 (epigenetic control), and 3.1.3-6, 3.4.2-2, 3.4.3-5 and 3.6.4.2-2
+  moved by the selector rerun; none lost. Facts stated in 3.1: 65 to 66 of 73.
+- **What now holds G1 back is the heading rows.** Of the 106 rows not whole, 101 are headings (95 in 3.2 to 3.8 with
+  no required facts, waiting on Dan's call on G1.13; 6 pinned rows of 3.1) and 5 are plain rows of 3.1 (G1.4b, C12).
+- **Bare claims are universal, a fifth time.** Two Opus reviewers found 15 points as universals and 6 rows short;
+  all but one fixed before judging. False as written: iPS cells only from adult cells (also fetal and embryonic),
+  every recombinant DNA job adds a promoter, every vector insertion uses restriction enzymes and ligase (Gibson, TOPO),
+  every minisatellite varies between people, every transcription factor binds DNA (TFIIB). GO:0043657 "host cell"
+  is a host in the infection sense, not a cloning host. Gaps closed: the "because" links (a silent mutation depends
+  on a degenerate code; translating transferred DNA depends on a universal code, transcription and translation) and
+  environment acting on transcription through methylation and deacetylation.
+- **GO has retired DNA methylation and histone acetylation** (GO:0006306, GO:0016573 obsolete); both are local terms
+  under GO's methylation and protein acetylation. RNAi is GO:0035194 (regulatory ncRNA-mediated post-transcriptional
+  gene silencing, which took over GO:0016246). `docs/g1-judge.md`, "Section 3.8, plain rows".
 ## 2026-12-12 (G2.13d: steps from papers for the last 9 step-less inborn errors)
 
 - **Inborn-errors share 429 to 438 of 559 (76.7 to 78.4 percent).** All 9 rows that had a symptom but no step gain one:
