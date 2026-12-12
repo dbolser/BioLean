@@ -46,7 +46,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 ## In progress
 
 - **G1.10b** Kimball bulk claims run. Sonnet 5.5 driving Haiku, delegated worktree, started 2026-12-12 06:xx UTC.
-- **C1** Scale test. Sol (gpt-6.2-sol), delegated worktree, started 2026-12-12 06:xx UTC.
 - **G2.9c** Match the 65 unmatched inborn errors. Opus 5.5, delegated worktree, started 2026-12-12 07:xx UTC.
 
 ## Ready
@@ -94,8 +93,6 @@ Days 1 to 3:
   `BioLean.Immune.GO` (G2.3) each define their own constants for the same CL cells (CL_0000084 and
   others). Make the GO import reuse the CL entities so one cell is one constant.
 
-- **C1 Scale test** (code). 10,000 and 100,000 made-up statements: time the build against a
-  compiled checker; recommend one.
 - **C2 One database record must not establish a claim** (code). Lower the curated weight or need
   two papers; list every pinned result that moves.
 - **G1.12 Choose claims for a row with the judge in the loop** (code; after G1.2). The keyword
@@ -122,8 +119,10 @@ Days 1 to 3:
 
 Days 6 to 10:
 - **G2.5 GO-CAM importer** (code; C4 merged, ready).
-- **G2.8 Reactome importer** (code; G2.6 merged; after C1). Route chosen by G2.6: Reactome's BioPAX file plus
-  `ReactionPMIDS.txt`, both pinned under `download.reactome.org/98/`; not the GO-CAM export (no paper ids).
+- **G2.8 Reactome importer** (code; G2.6 and C1 merged). Use modules of about 5,000 statements
+  with per-module checks and a thin umbrella (`docs/c1-scale-test.md`). Route chosen by G2.6: Reactome's
+  BioPAX file plus `ReactionPMIDS.txt`, both pinned under `download.reactome.org/98/`; not the GO-CAM
+  export (no paper ids).
   First step: rebuild `data/immunology/reactome_probe_sample.tsv` from BioPAX and compare with the probe (which
   read the content service). Then all 1,917, shaped like `BioLean/Examples/ReactomeProbe.lean`; record what is
   lost per reaction; fetch the three flags BioPAX drops (candidate set, "required", inferred from another
@@ -257,6 +256,8 @@ Any time:
 
 ## Done (last 7 days)
 
+- 2026-12-12 pull request 31 (C1, GPT-6.2 Sol): use 5,000-statement modules for G2.8. The 20,000-statement
+  build took 61.35 s at 3.61 GiB, versus 57.53 s at 4.80 GiB for one module. `docs/c1-scale-test.md`.
 - 2026-12-12 pull request 29 (G2.12, was the first G2.10; Opus 5.5): papers for the cells from CL's own
   definitions. 358 of 576 cells have a `def:` line citing a PMID (329 papers); each is now an evidence item on
   every statement of its cell. **Cells share 52 of 576 (9.0 percent)**, checked by the kernel
