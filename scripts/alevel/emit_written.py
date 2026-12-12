@@ -67,6 +67,9 @@ RELATIONS = {  # name -> Lean term; labels are RO's (`BioLean/RO.lean`)
     "acqnut": "⟨.ro, 2457, false⟩",  # acquires nutrients from
     "eats": "⟨.ro, 2470, false⟩",  # eats
     "measures": "⟨.ro, 9006, false⟩",  # assay measures characteristic
+    "potential": "⟨.ro, 2387, false⟩",  # has potential to develop into
+    "exoverlap": "⟨.ro, 2490, false⟩",  # existence overlaps
+    "exends": "⟨.ro, 2492, false⟩",  # existence ends during
 }  # fmt: skip
 ENTITY_COLUMNS = ["alias", "kind", "curie", "label"]
 CLAIM_COLUMNS = ["id", "rows", "claim", "text"]
