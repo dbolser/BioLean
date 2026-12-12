@@ -42,7 +42,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 |---|---|---|---|
 | G1 | Formalise 90 percent of A-level biology in Lean | share of AQA 7402 knowledge rows (`data/alevel/spec.tsv`) whose claims all compile and, read back in English, say the whole row. OCR A and 200 mark-scheme points are checks we do not tune to | 20.3 percent: 61 of 301 AQA knowledge rows said whole by their compiled claims read back in English; 90 in part, 28 not at all, 122 with no claim (`scripts/coverage/g1.py`, Haiku judge, `docs/g1-judge.md`; a selector rerun moves it by 2 or 3 rows). 59 of the 61 were written row by row: 38 of 53 rows of section 3.1 (G1.4) and all 21 plain rows of 3.2 (G1.9a); 205 of the 357 terms are local and no claim has evidence yet. 121 rows are topic headings; 12 (section 3.1) are judged against 73 pinned required facts, 57 stated. Before G1.4: 0.3 percent |
 | G2 | Capture 90 percent of human immunology, with evidence, in a formal model | the lowest of five shares, each stated in Lean with a paper: immune cells (CL, 576), processes (GO, 662), genes (GO annotation, 1,364), reactions (Reactome, 1,917), inborn errors (IUIS, 559); lists in `data/immunology/` | 13.4 percent, set by cells: cells 77 of 576 (13.4; 69 without mouse evidence), processes 258 of 662 (39.0), genes 1,364 of 1,364 (by construction), reactions 1,894 of 1,917 (98.8; 505 in full), inborn errors 344 of 559 (61.5). PRs 29 to 35, 39 and 43 |
-| G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 0 of 100 small. Parkinson's lowest share 12.1 percent (symptoms, 15 of 124); steps 15.8, treatments 62.1, genes 73.3 percent |
+| G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 0 of 100 small. Parkinson's lowest share 9.7 percent (symptoms, 12 of 124); steps 15.8, treatments 62.1, genes 73.3 percent |
 
 ## In progress
 
@@ -155,8 +155,8 @@ Days 6 to 10:
   trihexyphenidyl), rerun with `--max-papers 48` for the 9 short links (cached papers cost nothing), at most 5
   searches side by side (Europe PMC answered 503 at 14). Commands: `docs/g3-joins.md`, "How to rerun".
 - **G3.13b Parkinson's: the next symptoms** (bulk; G3.13 merged; needs the `claude` CLI login, under Blocked).
-  Next step: run the 2 links that did not run (`--ids S-nigralGliosis,S-depression`), then the 13 one paper short
-  (dystonia, hypomimic face, shuffling gait, hypokinesia, monotonic speech, micrographia, weak voice, urinary urgency,
+  Next step: run the 2 links that did not run (`--ids S-nigralGliosis,S-depression`), then the 16 one paper short or
+  below after review (dementia, akinesia, pill-rolling tremor, dystonia, hypomimic face, shuffling gait, hypokinesia, monotonic speech, micrographia, weak voice, urinary urgency,
   hallucinations, mental deterioration, hyposmia, anosmia, dysphagia) with `--max-papers 48` (cached papers are free).
   Then add links for the next symptoms by HPO subtype count (`docs/g3-joins.md`, "G3.13"): sleep disturbance, anxiety,
   fatigue, dyskinesia; the pyramidal signs (hyperreflexia, Babinski, spasticity) come from monogenic subtypes and have
@@ -327,10 +327,10 @@ Any time:
 
 - 2026-12-12 pull request 47 (G3.13, Opus 5.5): Parkinson's symptoms joined to the model (`docs/g3-joins.md`, "G3.13").
   One statement per symptom, "step raises symptom", chained from nigral neuron loss for motor signs; no core change.
-  **Symptoms 4 to 15 of 124 (12.1 percent); Parkinson's lowest share 3.2 to 12.1 percent (still symptoms; steps 15.8).**
-  31 of 33 links run, 11 at the 2-paper bar, 13 one paper short. $7.01 ($0.64 a joined symptom, $0.14 a sound
+  **Symptoms 4 to 12 of 124 (9.7 percent); Parkinson's lowest share 3.2 to 9.7 percent (still symptoms; steps 15.8).**
+  31 of 33 links run, 8 at the 2-paper bar, 16 one paper short. $7.01 ($0.88 a joined symptom, $0.16 a sound
   quote). Rule 4: HPO cites PubMed ids for 87 of 124 terms; read first, they **settled 0 links** (16 case and family
-  reports that list features, never a cause). Review rejected 3 of 39 sound quotes, none below the bar. G3.6 had no
+  reports that list features, never a cause). Reviews (Opus, Codex) rejected 8 of 53 sound quotes for naming a neighbouring symptom ("tremor" for pill-rolling tremor, "cognitive decline" for dementia), taking 3 links below the bar. G3.6 had no
   result on the board at the start, so Sonnet searched and Haiku checked (G3.6 merged during the run). 2 links (nigral gliosis, depression) did not run: the
   `claude` CLI login expired mid-run.
 - 2026-12-12 pull request 44 (G1.9a, Opus 5.5): AQA section 3.2 plain rows written row by row. **G1 12.6 to 20.3

@@ -4,9 +4,9 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
 
 ## 2026-12-12 (G3.13: Parkinson's symptoms joined to the model)
 
-- **Symptoms joined: 15 of 124 (12.1 percent), from 4. Parkinson's lowest share: 12.1 percent, from 3.2 (still
-  symptoms; steps 15.8).** Newly joined: parkinsonism, tremor, pill-rolling tremor, akinesia, dysarthria, gait
-  disturbance, freezing of gait, apathy, Lewy bodies, dementia, cognitive impairment.
+- **Symptoms joined: 12 of 124 (9.7 percent), from 4. Parkinson's lowest share: 9.7 percent, from 3.2 (still
+  symptoms; steps 15.8).** Newly joined: parkinsonism, tremor, dysarthria, gait disturbance, freezing of gait, apathy,
+  Lewy bodies, cognitive impairment.
 - **Design, no core change** (`docs/g3-joins.md`, "G3.13"). One statement per symptom, "step raises symptom", from the
   step DisMech or the field names: motor signs from basal ganglia circuit dysfunction, chained from nigral neuron loss;
   apathy and urinary urgency from striatal dopamine loss; cognitive, olfactory and autonomic symptoms from
@@ -15,10 +15,13 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
   link's `seed_pmids` first and skips Europe PMC when they give 2 sound papers. 25 links had seeds (16 distinct papers);
   none gave a sound quote. They are family and case reports that list features; they say which symptoms a subtype
   has, not what causes them.
-- **Evidence search** (Sonnet 5.5, Haiku 5.5, prompt v2): 31 links, 169 quotes, all found word for word, 53 sound, 11
-  links at the bar, 13 one paper short, 7 with none. $7.01: $0.64 a joined symptom, $0.14 a sound quote. A review told
-  to reject turned down 3 of the 39 sound quotes on the joined links (`rejected.tsv`); none fell below the bar.
-- **Cautions.** 30 of 49 kept quotes are from reviews and 36 are dated 2026. Pill-rolling tremor and apathy each carry a
+- **Evidence search** (Sonnet 5.5, Haiku 5.5, prompt v2): 31 links, 169 quotes, all found word for word, 53 marked
+  sound. $7.01: $0.88 a joined symptom, $0.16 a sound quote after review.
+- **The checker is loose on narrow HPO terms.** Reviews (Opus told to reject, then Codex on the pull request) turned
+  down 8 of the 53 for naming a neighbouring symptom: "tremor" for pill-rolling tremor, "cognitive decline" for
+  dementia, a description of akinesia in a paper not on Parkinson's. That took 3 links below the bar (11 to 8 joined).
+  For narrow symptoms, a re-check of every sound quote (G3.6's Opus re-check) is worth its cost.
+- **Cautions.** 26 of 44 kept quotes are from reviews and 32 are dated 2026. Pill-rolling tremor and apathy each carry a
   sound quote against. Tremor rests on the dimmer-switch model, where the basal ganglia only trigger tremor.
 - G3.6 (pull request 45, Haiku searcher plus an Opus re-check is good enough, $0.018 a confirmed quote) merged
   while this ran; this batch used the earlier default (Sonnet searcher). The next batch should use G3.6's setup.

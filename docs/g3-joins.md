@@ -155,23 +155,28 @@ HPO is the right source for which symptoms belong to the disease, not for why.
 
 | | before | after |
 |---|---|---|
-| symptoms at the 2-paper bar | 4 of 124 | **15 of 124 (12.1 percent)** |
-| Parkinson's lowest share | 3.2 percent (symptoms) | **12.1 percent (symptoms)**; steps 15.8 |
+| symptoms at the 2-paper bar | 4 of 124 | **12 of 124 (9.7 percent)** |
+| Parkinson's lowest share | 3.2 percent (symptoms) | **9.7 percent (symptoms)**; steps 15.8 |
 
-- **Joined (11):** parkinsonism, tremor, pill-rolling tremor, akinesia, dysarthria, gait disturbance,
-  freezing of gait (circuit); apathy (striatal dopamine); Lewy bodies, dementia, cognitive impairment
-  (aggregation).
-- **One paper short (13):** dystonia, hypomimic face, shuffling gait, hypokinesia, monotonic speech,
+- **Joined (8):** parkinsonism, tremor, dysarthria, gait disturbance, freezing of gait (circuit); apathy
+  (striatal dopamine); Lewy bodies, cognitive impairment (aggregation).
+- **Below the bar after review (3):** dementia and akinesia have 1 paper; pill-rolling tremor has
+  none for and 1 against. **One paper short (13):** dystonia, hypomimic face, shuffling gait, hypokinesia, monotonic speech,
   micrographia, weak voice, urinary urgency, hallucinations, mental deterioration, hyposmia, anosmia,
   dysphagia. **No sound quote (7):** stooped posture, mask-like facies, cogwheel rigidity,
   dopamine-responsive parkinsonism, visual hallucination, constipation, autonomic dysfunction.
 - **Not run (2):** nigral gliosis and depression. The `claude` CLI login that runs the models
   expired mid-run ("this login reached its time limit"); the CLI's message now shows in the error.
-- 169 quotes proposed, all found word for word, 53 marked sound; a review (Opus 5.5, told to reject)
-  turned down 3 of the 39 on the 11 joined links (`data/evidence/parkinsons/symptoms/rejected.tsv`),
-  none taking a link below the bar. 49 quotes kept in Lean on 24 statements.
-- **Cost $7.01:** $0.64 a joined symptom, $0.14 a sound quote, $0.23 a link.
-- **Cautions.** 30 of the 49 kept quotes are from reviews and 36 are dated 2026, as for G3.8. Pill-rolling
+- 169 quotes proposed, all found word for word, 53 marked sound by the checker. Two reviews turned
+  down 8 (`data/evidence/parkinsons/symptoms/rejected.tsv`): Opus 5.5, told to reject, 3 of the 39 on
+  the then 11 joined links; Codex on the pull request 4 more, and Opus 1 more by the same rule. The
+  rule: the quote must name the symptom itself, not a broader or neighbouring one. Pill-rolling tremor's
+  three quotes say only "tremor"; dementia's second says "cognitive decline"; akinesia's second says
+  "inhibiting the initiation of movement" in a paper on psychomotor retardation. That took those three
+  links below the bar. The checker accepts a neighbouring symptom too readily when the link is a narrow
+  HPO term. 44 quotes kept in Lean on 24 statements.
+- **Cost $7.01:** $0.88 a joined symptom, $0.16 a sound quote after review, $0.23 a link.
+- **Cautions.** 26 of the 44 kept quotes are from reviews and 32 are dated 2026, as for G3.8. Pill-rolling
   tremor and apathy each carry a sound quote against (the basal ganglia "cannot be the driving force"
   of resting tremor; no correlation of striatal DAT binding with apathy). Tremor's support is the
   dimmer-switch model, in which the basal ganglia only trigger tremor. Steps do not move: every

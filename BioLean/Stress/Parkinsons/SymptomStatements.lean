@@ -79,8 +79,7 @@ def circuit_akinesia : Statement where
   text := "basal ganglia circuit dysfunction raises akinesia"
   claim := .effect circuitDysfunction .pos (.phenotype akinesia)
   evidence := [
-    { pmid := 23404337, year := 2013, kind := .review, polarity := .supports, note := "Because the supplementary motor cortex is a critical component in effectively initiating movements, and particularly for those that are internally generated (Deiberet al., 1991, 1996;Playfordet al., 1992;Jahanshahiet al., 1995;Jenkinset al., 2000;Tanji and Hoshi, 2001), an impaired striato-thalamo-cortical pathway secondary to dopamine depletion is likely to be an important explanation underlying akinesia in Parkinson’s disease." },
-    { pmid := 40966690, year := 2026, kind := .review, polarity := .supports, note := "A reduction in striatal dopaminergic transmission would thus increase the activity of the indirect pathway whilst decreasing activity in the direct pathway, having a dual effect of inhibiting the initiation and speed of movement." }
+    { pmid := 23404337, year := 2013, kind := .review, polarity := .supports, note := "Because the supplementary motor cortex is a critical component in effectively initiating movements, and particularly for those that are internally generated (Deiberet al., 1991, 1996;Playfordet al., 1992;Jahanshahiet al., 1995;Jenkinset al., 2000;Tanji and Hoshi, 2001), an impaired striato-thalamo-cortical pathway secondary to dopamine depletion is likely to be an important explanation underlying akinesia in Parkinson’s disease." }
   ]
 
 def circuit_hypokinesia : Statement where
@@ -96,10 +95,7 @@ def circuit_pillRollingTremor : Statement where
   text := "basal ganglia circuit dysfunction raises pill-rolling tremor"
   claim := .effect circuitDysfunction .pos (.phenotype pillRollingTremor)
   evidence := [
-    { pmid := 22382359, year := 2012, kind := .review, polarity := .refutes, note := "These findings suggest that the basal ganglia cannot be the driving force behind resting tremor (Zaidel et al., 2009)." },
-    { pmid := 41776187, year := 2026, kind := .observational, polarity := .supports, note := "This aligns with the “dimmer-switch” theory, which posits that the basal ganglia act as a “switch” to trigger Parkinsonian tremor onset, while the cerebello‑thalamo‑cortical circuit functions as a “dimmer” to maintain and modulate its amplitude12,13." },
-    { pmid := 42710366, year := 2026, kind := .review, polarity := .supports, note := "Neuroimaging studies suggest that parkinsonian tremor involves abnormal interactions between basal ganglia and cerebello-thalamo-cortical (CTC) circuitry, which is embedded in the dimmer-switch model (Helmich et al., 2012; Dirkx and Bologna, 2022). According to this framework, the basal ganglia trigger tremor episodes, while the CTC circuitry determines tremor amplitude (Helmich et al., 2012; Dirkx and Bologna, 2022)." },
-    { pmid := 42823256, year := 2026, kind := .review, polarity := .supports, note := "The dimmer-switch hypothesis proposes that the basal ganglia trigger tremor, whereas the cerebello-thalamo-cortical circuit amplifies it." }
+    { pmid := 22382359, year := 2012, kind := .review, polarity := .refutes, note := "These findings suggest that the basal ganglia cannot be the driving force behind resting tremor (Zaidel et al., 2009)." }
   ]
 
 def circuit_monotonicSpeech : Statement where
@@ -177,7 +173,6 @@ def aggregation_dementia : Statement where
   text := "alpha-synuclein aggregation raises dementia"
   claim := .effect inclusionAssembly .pos (.phenotype dementia)
   evidence := [
-    { pmid := 33272323, year := 2020, kind := .review, polarity := .supports, note := "Widespread cortical and limbic Lewy body deposition has been reported by several clinicopathological studies to be the best pathological correlate of cognitive decline in PD [1, 30, 34, 38, 47, 51]." },
     { pmid := 41889331, year := 2026, kind := .observational, polarity := .supports, note := "High Lewy pathology stages, increased cortical Lewy burden and advancing Alzheimer’s disease (AD) co-pathology are associated with higher dementia risk.3,4" }
   ]
 
