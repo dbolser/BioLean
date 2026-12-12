@@ -44,7 +44,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - **C9** Full build of main after PRs 19 to 21. Opus 5.5, delegated worktree, started 2026-12-12 04:1x UTC.
 - **G2.9** Inborn errors of immunity as rows. Opus 5.5, delegated worktree, started 2026-12-12 04:1x UTC.
 - **G2.6** Reactome probe. Fable 5.2, delegated worktree, started 2026-12-12 04:1x UTC.
-- **G1.15** CC BY textbook search. Fable 5.2, delegated worktree, started 2026-12-12 04:5x UTC.
 - Coordinator note 04:52 UTC: C8, C9, G2.9 and G2.6 all wait on the one build lock. C8's full build
   has held it 52 min (Stress/Attack2 modules, 5 to 8 GB each). No new Lean-building task until C8 lands.
 
@@ -117,16 +116,13 @@ Days 10 to 14:
 - **G1.16 G1 script follows the 2026-12-12 headline** (code, small). Headline = AQA knowledge rows
   plus biology-formula maths rows; practical skills and the about 12 skill-like knowledge rows
   reported beside. Update the G1 coverage script from G1.2 and the Goals table's G1 cells.
-- **G1.15 A CC BY biology textbook with no AI clause** (research; Dan 2026-12-12). Find open
-  textbooks under plain CC BY (or CC0) whose terms do not forbid language-model use: check
-  LibreTexts biology books, OER Commons, BCcampus, Open Textbook Library, and older OpenStax
-  editions released before the clause. Per book: licence, any AI clause, A-level topics it covers.
-  Also say whether the Concepts of Biology claims in `data/textbook/` were made under terms that
-  allowed it (dates in `docs/g1-openstax-check.md`). Output: `docs/g1-cc-by-textbooks.md`, then
-  update G1.10 to use the chosen book.
-- **G1.10 Textbook chapters for untouched A-level topics** (bulk; after G1.15). The 7 extracted
-  chapters reach at most 29.2 percent of AQA knowledge rows even if every claim compiled; extract
-  Ch 2, 8, 10, 11–12, 14 and 19–21 (`docs/alevel-baseline.md` section 5).
+- **G1.10 Textbook pages for untouched A-level topics, from Kimball's *Biology*** (code, then bulk;
+  G1.15 done, ready). Source: the LibreTexts copy of Kimball's *Biology* (CC BY 3.0, no AI clause; one
+  request per 5 seconds), not OpenStax. Write a new extractor, then take the units for the untouched
+  topics in `docs/alevel-baseline.md` section 5: Unit 8 (inheritance), 11 and the gene-technology pages
+  of 5 (genomes, PCR, cloning), 16 (plants), 17 (ecology), 18 and 19 (evolution, taxonomy), 1 and 2
+  (water). Check each unit's page list first. Kimball is thin on biodiversity, succession and sampling
+  (3.4.6, 3.7.4). Rule 5: sample 30 claims before the bulk run. `docs/g1-cc-by-textbooks.md`.
 - **G1.11 Compile the A-level rows OpenStax already states** (code; after G1.2). Rows with
   `all_textbook_status=covered` but Lean `status` not `covered` in `data/alevel/mapping.tsv`.
 - **G1.9 AQA sections 3.2 to 3.8** (bulk; after G1.4, C6). One task each, a to g.
@@ -179,13 +175,22 @@ Any time:
   person check of 20 rows. In substance it misses 2 to 4 of 73 facts; the gap to 90 is grain and judge
   strictness, inside run-to-run noise. Cost about $10 for the 109 rows plus $0.20 of controls. Hand-writing
   (Fable plus review, as for 3.1) only matches one author's grain. If yes, G1.13b to h go to Ready.
+- **The OpenStax-derived claims already in the repository (G1.15):** `data/textbook/` and
+  `TextbookClaimsR2/R3` were made in October 2026 from a CC BY-NC-SA copy, with OpenStax's notice against
+  language-model use in force since early 2024. 90 percent of the source sentences are word for word
+  in the 14 November 2023 copy (CC BY 4.0, before the notice). Pick: ask OpenStax after the fact,
+  re-base on the 2023 copy, or redo from Kimball. Same call decides whether OpenStax text remixed by
+  others under CC BY before the notice (Open Oregon *Principles of Biology*, 2017) may fill Kimball's
+  ecology gaps. Recommendation: go ahead with Kimball now, re-base the old claims on the 2023 copy.
+  `docs/g1-cc-by-textbooks.md`, last section.
 - Pull request 2 (IPF side quest, draft): keep as a record, merge, or close?
 - Open decision in `STATUS.md`: base rate per claim (no goal needs it; left open).
 
 ## Decided (Dan, 2026-12-12)
 
 - Textbooks: use a CC BY textbook with no clause against feeding it to language models, if one
-  exists (task G1.15). Do not feed OpenStax books with that clause to models. G1.10 waits on G1.15.
+  exists (task G1.15). Do not feed OpenStax books with that clause to models. G1.15 chose Kimball's
+  *Biology*; G1.10 uses it.
 - G1 headline counts AQA knowledge rows plus the maths rows that are biology formulas (Q10,
   Hardy-Weinberg, Simpson's index, magnification; task G1.8). Practical and data-handling skills are
   reported beside it, not in the headline. The about 12 knowledge rows that are really skills
@@ -209,6 +214,12 @@ Any time:
 
 ## Done (last 7 days)
 
+- 2026-12-12 G1.15 (Fable 5.2, docs only): **use Kimball's *Biology*** (CC BY 3.0, one author, not
+  OpenStax, no AI clause on its own site or on LibreTexts); by page titles 31 of 39 AQA topics in full, 8
+  in part. OpenStax's notice dates from between 9 December 2023 and 24 February 2024 and its licence
+  became CC BY-NC-SA on 19 March 2026, so the October 2026 *Concepts of Biology* claims were not made
+  under terms that allowed it (question under Blocked). G1.10 now points at Kimball.
+  `docs/g1-cc-by-textbooks.md`.
 - 2026-12-12 pull request 23 (G3.1b, Opus 5.5): empty checklists filled by import. Symptoms from DisMech
   HPO-coded phenotypes (asthma 10, MS 22, TB 10); genes from Open Targets 26.09 genetic_association
   of 0.7 or more (type 1 diabetes 31, RA 72, MS 15, asthma 124, CAD 154). **9 of 10 large diseases now
