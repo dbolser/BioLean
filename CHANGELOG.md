@@ -2,6 +2,21 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-12 (G3.11: DisMech's own quotes for Parkinson's links)
+
+DisMech cites 61 quotes on 46 of the 69 Parkinson's skeleton links; it offers 2 or more supporting papers on
+only 7. Through the G3.5 checker (`scripts/evidence/dismech_quotes.py`, Haiku 5.5, prompt v2): **57 of 61
+quotes are in their paper word for word** (47 in the abstract, 10 in the full text; 3 not found: 1 abridged
+by DisMech with an ellipsis, 2 table rows written as one line; 1 paper not in Europe PMC), **but only 3 say the link** in their own words.
+33 say it in part: a model agent in place of the step (6-OHDA for dopamine deficiency), a neighbouring target
+(accumulation for aggregation, microglial activation for neuroinflammation), an association, or a hedge.
+**No link reaches the 2-paper bar from DisMech alone**; 3 links are one paper short, and 2 of those
+(M3, M4) already meet the bar from program 12. Of the 59 links without known marks, one paper is saved
+(reactive astrogliosis raises oxidative stress), so the planned search for G3.4 and G3.7 is not reduced.
+DisMech's cited papers remain useful as a starting set for that search. Parkinson's steps share stays at 6 of 38
+(no new link enters the compiled model). Checker cost $0.06 in total ($0.001 a quote, $0.02 a sound quote).
+Output: `data/evidence/parkinsons/dismech/`. No person has checked these marks.
+
 ## 2026-12-12 (G2.14: functions for the cells, with papers)
 
 - **Cells share: 64 of 576 (11.1 percent)**, up from 52 (9.0 percent). Both rule 4 imports were used, in order.

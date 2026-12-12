@@ -45,7 +45,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
-- **G3.11** DisMech's own quotes for Parkinson's links. Opus 5.5, branch `t3/dismech-parkinson-evidence-quotes`, started 2026-12-12.
 - **G1.10b** Kimball bulk claims run. Sonnet 5.5 driving Haiku, delegated worktree, started 2026-12-12 06:xx UTC.
 
 ## Ready
@@ -112,7 +111,8 @@ Days 1 to 3:
 - **G2.4 Evidence by species** (code; G2.1 merged). Human against other species in the immune
   annotations and Reactome reactions.
 
-- **G3.4 Signs for Parkinson's 68 links** (bulk, deep; G3.3 merged, ready; G3.11 first). Two models; report agreement.
+- **G3.4 Signs for Parkinson's 68 links** (bulk, deep; G3.3 merged, ready). Two models; report agreement.
+  G3.11 (PR 34) settled no link from DisMech's own quotes, so the full search stays.
 - **C3 Null results** (deep). 30 sourced cases and a prototype beside the core: "raises", "lowers"
   and "no effect" as three rivals.
 - **C5 One coverage report** (code; after G1.2, G2.1, G3.2). `scripts/coverage/report.py` fills
@@ -132,13 +132,12 @@ Days 6 to 10:
 - **G2.7 Does the cited paper say it?** (bulk, deep; after G2.3, G2.6). 100 rows per source, two
   checkers; a source below 80 percent does not count as evidence.
 
-- **G3.11 Quotes from DisMech's own evidence first** (code; G3.3 and G3.5 merged, ready). Rule 4 check by the
-  coordinator, 2026-12-12: DisMech evidence entries already carry a PMID, a quoted snippet and
-  support or refute. Before G3.4 and G3.7 search for quotes, pull DisMech's snippets for the
-  Parkinson's links and run them through the G3.5 checker; report how many links that settles.
 - **G3.6 Cheap-model check for the evidence search** (bulk; after G3.5). 20 Parkinson's links with
   known marks; agreement and cost per sound quote. Record the result here.
-- **G3.7 Parkinson's: the other 56 links** (bulk; after G3.4, G3.6). Three batches: a, b, c.
+- **G3.7 Parkinson's: the other 56 links** (bulk; after G3.4, G3.6). Three batches: a, b, c. Start each link's
+  reading from the papers DisMech cites (`data/evidence/parkinsons/dismech/quotes.tsv`: 57 of 61 snippets are in
+  their paper, but only 3 say the link): extract a stricter quote from those papers before searching Europe PMC.
+  One link (reactive astrogliosis raises oxidative stress) already has 1 sound paper.
 - **G3.8 Parkinson's genes and treatments joined to the model** (deep, bulk; after G3.2).
 - **G1.5 Hard-topic probe** (deep; after G1.2). 40 rows from genetics, populations, ecosystems.
 - **G1.6 OCR A as the untuned check** (bulk; after G1.4).
@@ -262,6 +261,13 @@ Any time:
 - Evidence kinds: keep the 13 kinds, store the ECO code, weights from a table (task C4).
 
 ## Done (last 7 days)
+
+- 2026-12-12 pull request 34 (G3.11, Opus 5.5): DisMech's own quotes through the G3.5 checker
+  (`scripts/evidence/dismech_quotes.py`, Haiku 5.5, $0.06). Parkinson's: 61 quotes on 46 of 69 links, 2 or
+  more supporting papers offered on 7. **57 of 61 in their paper word for word, 3 sound; 0 links reach the
+  2-paper bar**, 3 one paper short (2 already at the bar from program 12). G3.4 and G3.7's search is not
+  reduced (1 paper saved); steps share stays at 6 of 38. Rule 4 answer: DisMech gives candidate papers, not
+  quotes that pass.
 
 - 2026-12-12 pull request 33 (G2.14, Opus 5.5): functions for the cells. **Cells share 52 to 64 of 576 (11.1
   percent).** Every human GAF line whose extension says the term `occurs_in` a G2 cell, with a PMID, gives `cell
