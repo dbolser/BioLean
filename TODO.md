@@ -58,6 +58,10 @@ Days 1 to 3:
   step, 280 because the gene has no experimental immune GO annotation. Rule 4 options, in order: the gene's
   other experimental GO process annotations (not only immune), Reactome (after G2.8), GO-CAM (G2.5). Also
   link IUIS's own cell columns (T, B, NK, neutrophil counts) to the CL cells as cited to the IUIS paper.
+- **G2.13 UniProt function notes as steps** (code, small; coordinator rule 4 check, 2026-12-12 06:xx UTC).
+  If G2.9b leaves genes with no experimental GO process, UniProt's reviewed entries carry "Function" and
+  "Involvement in disease" notes with PMID evidence (ECO:0000269) for most IEI genes. Count how many of the
+  280 step-less genes have one; if many, import them as cited steps instead of curating by hand.
 - **G2.9c Match the 65 unmatched inborn errors to a disease** (code, small; after G2.9). 52 ambiguous
   between OMIM diseases of one gene and 13 conflicting on inheritance (`data/immunology/iei_stated.tsv`,
   `match`). Rule 4: try Orphanet's IUIS-coded classification or MONDO's OMIM and Orphanet xrefs before a
