@@ -40,7 +40,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 | id | goal | measure | now |
 |---|---|---|---|
-| G1 | Formalise 90 percent of A-level biology in Lean | share of AQA 7402 knowledge rows (`data/alevel/spec.tsv`) whose claims all compile and, read back in English, say the whole row. OCR A and 200 mark-scheme points are checks we do not tune to | 64.5 percent: 194 of 301 AQA knowledge rows said whole by their compiled claims read back in English; 62 in part, 13 not at all, 32 with no claim (`scripts/coverage/g1.py`, Haiku judge, `docs/g1-judge.md`; a selector rerun moves it by a few rows: G1.9m lost 3 that way). Every plain row of 3.2 to 3.8 is whole, and 40 of 41 of 3.1 (3.1.4.2-6, history of ideas, has no claim); 1,575 claims on 944 terms, 565 local, no claim has evidence yet. Of the 107 rows not whole, 106 are topic headings: 97 in 3.2 to 3.8 wait for required facts (G1.13b to h, Dan's call), 9 are 3.1's pinned rows (62 of 73 facts stated). Before G1.4: 0.3 percent |
+| G1 | Formalise 90 percent of A-level biology in Lean | share of AQA 7402 knowledge rows (`data/alevel/spec.tsv`) whose claims all compile and, read back in English, say the whole row. OCR A and 200 mark-scheme points are checks we do not tune to | 65.4 percent: 197 of 301 AQA knowledge rows said whole by their compiled claims read back in English; 58 in part, 14 not at all, 32 with no claim (`scripts/coverage/g1.py`, Haiku judge, `docs/g1-judge.md`; the selector is steady since G1.12d, but about 1 to 3 rows are the judge's luck, G1.12f). Every plain row of 3.2 to 3.8 is whole, and 40 of 41 of 3.1 (3.1.4.2-6, history of ideas, has no claim); 1,575 claims on 944 terms, 565 local, no claim has evidence yet. Of the 107 rows not whole, 106 are topic headings: 97 in 3.2 to 3.8 wait for required facts (G1.13b to h, Dan's call), 9 are 3.1's pinned rows (65 of 73 facts stated). Before G1.4: 0.3 percent |
 | G2 | Capture 90 percent of human immunology, with evidence, in a formal model | the lowest of five shares, each stated in Lean with a paper: immune cells (CL, 576), processes (GO, 662), genes (GO annotation, 1,364), reactions (Reactome, 1,917), inborn errors (IUIS, 559); lists in `data/immunology/` | 16.0 percent, set by cells: cells 92 of 576 (16.0; 81 without mouse evidence), processes 258 of 662 (39.0), genes 1,364 of 1,364 (by construction), reactions 1,894 of 1,917 (98.8; 505 in full), inborn errors 466 of 559 (83.4). PRs 29 to 35, 39, 43, 48, 49, 51, 52, 54, 55, 57, 66, 71, 72 and 78 |
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 0 of 100 small. Parkinson's lowest share 15.3 percent (symptoms, 19 of 124; 15 before G3.13c; ceiling 83 while the checklist keeps 41 non-Parkinson's signs of atypical subtypes); steps 15.8, treatments 62.1, genes 73.3 percent. Rheumatoid arthritis (second model, DisMech skeleton): 0 percent on all four (symptoms 0 of 45, genes 0 of 72, treatments 0 of 55, steps 0 of 16) |
 
@@ -53,14 +53,14 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## Ready
 
-- **G1.12d A steadier selector** (code, small; from G1.11e). Each rerun changes the chosen claims of about 90 rows and
-  moves 2 to 4 rows either way, more than Kimball's whole effect. Heading rows flip most, because they borrow claims
-  written for a neighbouring plain row: 3.8.2.2-2 (epigenetics) fell from whole to not at all when the selector kept 1
-  of the 3 claims written for 3.8.2.2-3. Try offering a heading row its section's written claims as fixed candidates,
-  or 3 selector votes per row (union of claims chosen twice). Measure the flip count over two reruns.
-  G1.9m adds a cleaner case: 37 claims for one row reselected 75 rows (46 changed their chosen set) and cost 3 whole
-  rows (3.1.4.1-7 and 3.1.4.1-9 only gained claims; 3.6.4.2-2 swapped two), none with a PCR candidate. Rerun the
-  selector on those rows alone first: if they come back whole, it is selector or judge noise, not lost content.
+- **G1.12f Judge votes** (code, small; from G1.12d). With the selector steady, the judge's own noise is the larger term.
+  Fresh Haiku draws on unchanged claims: 3.1.4.1-7 whole in one draw and in part (F7) in the other; 3.1.4.1-9 (F3) and
+  3.6.4.2-2 in part in all 8 draws, though their cached verdicts say whole (`docs/g1-judge.md`, "A steadier selector").
+  Try 3 judge draws per row, majority verdict (facts: a fact stated in 2 of 3), on the pinned rows first; report how many
+  rows move. Needs a draw index in the judge's cache key (`biolean/model_calls.py` keys on the prompt alone).
+- **G1.12g Retire stale selector choices** (tiny; from G1.12d). A kept choice never leaves while the row's text is
+  unchanged, so a weak early pick stays. Before a big rewrite of a section's claims, run
+  `select_claims.py run --fresh --rows ...` on that section only and rejudge, rather than all 301 rows.
 - **G1.9j 3.4's claims use the rank "species" as a taxon** (code, tiny; from G1.9f). TAXRANK:0000006 is the rank; claims
   3.4.5-1 to -4 ("a species is a taxon", "a species is inside a genus", "Homo sapiens is a species") read it as a class
   of organisms. Switch them to `BLN:species` (G1.9f) or state "has rank"; rerun selector and judges on 3.4.5.
@@ -72,7 +72,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - **G1.4c 3.1's pinned rows the G1.4b rerun lost** (small; from G1.4b). The selector rerun cost 3.1.3-6 its F3 (many
   energy-rich C-H bonds make a compact store; both judges) and 3.1.3-9 its F1 (Haiku only; Opus whole). F3 is a "so"
   (C12); F1 flips with the selector (back after G1.11e's rerun: 65 of 73). G1.9m's rerun cost 3.1.4.1-7 its F1 (proteins'
-  roles) and 3.1.4.1-9 its F3 (one oxygen per iron) for Haiku: 62 of 73. Facts stated 66 to 64 of 73. Try a claim that says many C-H bonds per mass
+  roles) and 3.1.4.1-9 its F3 (one oxygen per iron) for Haiku: 62 of 73; G1.12d kept G1.11e's choices: 65 of 73. Facts stated 66 to 64 of 73. Try a claim that says many C-H bonds per mass
   without a "count" (counts are parts) before waiting on C12; rerun the selector and both judges on 3.1.3.
 - **G1.9l History of ideas has no read-back** (deep, tiny; from G1.4b). 3.1.4.2-6 (ideas about enzymes revised: lock
   and key to induced fit) is the last plain row of 3.1 with no claim, and 3.1.5.1-6 (DNA once doubted) needs the same.
@@ -168,10 +168,6 @@ Days 1 to 3:
 
 - **C2 One database record must not establish a claim** (code). Lower the curated weight or need
   two papers; list every pinned result that moves.
-- **G1.12c Selector hash should cover claim ids** (code, tiny; from G1.9c). `select_claims.py` hashes the candidates'
-  read-backs, not their ids, so when a candidate is replaced by another with identical English the row is skipped and
-  `selected.tsv` keeps the old id (G1.9c: 3.4.2-2; `test_selections_are_fresh...` caught it, fixed by deleting the row
-  and rerunning from cache). Add the ids to `input_sha256` (bump `PROMPT_VERSION` only if the prompt changes; it does not).
 - **G1.12b Deeper retrieval, if worth $0.30** (code, small; from G1.12). Of the 181 claims the selector added, 17
   came from candidates ranked 16 to 20; rerun `select_claims.py` with 40 candidates and see if any row moves. Not
   likely to add "yes" rows: for 175 rows the selector chose nothing from 20 (`docs/g1-judge.md`).
@@ -450,6 +446,11 @@ Any time:
 
 ## Done (last 7 days)
 
+- 2026-12-12 pull request PRNUM (G1.12d, Opus 5.5): a steadier selector. A row keeps its choice while its text is
+  unchanged; only a claim never offered to it triggers a call, and only such claims may join (also settles G1.12c).
+  Replaying G1.9m from G1.11e's choices: 25 rows asked (G1.9m reselected 84, 59 of them only reordered), 2 changed
+  (G1.9m: 45), both only by gaining claims. **G1 194 to 197 of 301**; 3.1 facts 62 to 65 of 73; Opus 3.6.4.1-2 whole
+  again. Fresh draws showed the 3 lost rows were noise, and that the judge itself varies by 1 to 3 rows (G1.12f).
 - 2026-12-12 pull request 78 (G2.9f, Opus 5.5): papers for the OMIM-only inborn-error symptoms. **Inborn-errors share
   438 to 466 of 559 (83.4 percent).** 29 of 44 rows gained a symptom quote that Haiku and then Opus marked sound (28 with a
   step). Rule 4 paid for a third: 11 links rest on a seed paper from HPO or UniProt. Opus kept 93 of 113 quotes.
