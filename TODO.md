@@ -47,6 +47,11 @@ Each goal needs a measure that a script can compute. The measures below are prop
 ## In progress
 
 - G2.9f papers for the 46 OMIM-disease inborn-error rows: Opus, delegated thread, 2026-12-12 14:40 UTC.
+- G1.4b finish AQA section 3.1: Opus, delegated thread, 2026-12-12 16:05 UTC; PR 73 open, merged with main by the coordinator.
+- G3.13c Parkinson's new symptom links: Opus, delegated thread, 2026-12-12 16:00 UTC; PR 74 open.
+- G2.16b checked lineage quotes for the 33 cells: Opus, delegated thread, 2026-12-12 16:42 UTC.
+- G2.17g definition-text functions for the 12 HuBMAP-marker cells: Opus, delegated thread, 2026-12-12 17:0x UTC.
+- G3.10 rheumatoid arthritis baseline (import-first): Opus, delegated thread, 2026-12-12 17:0x UTC.
 
 ## Ready
 
@@ -278,6 +283,9 @@ Days 10 to 14:
 - **G2.10 Open immunology chapters as a check** (bulk; after G2.3, G2.8).
 - **G3.9 Ten inborn errors of immunity end to end** (bulk; after G3.6; G2.9 merged). Cost per disease.
 - **G3.10 Second large disease: rheumatoid arthritis baseline** (code, bulk; G3.3 and G3.2 merged, ready).
+  Step out first (coordinator rule 4, 2026-12-12 17:0x UTC): build RA's four checklists from imports (HPO
+  annotations or Monarch for symptoms, Monarch or Open Targets genetics for genes, an approved-drug list for
+  treatments, DisMech or Reactome for steps) the way G3.2 and G3.3 did for Parkinson's; hand-curate only what is left.
 - **C7 Evidence across species and conditions** (deep; after G2.4). Prototype one rule.
 - **S3 Re-rank and re-plan** (deep; after the probes). Update plan section 3, this board, and the
   time to 90 percent for each goal.
