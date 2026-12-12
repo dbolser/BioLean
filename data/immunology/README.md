@@ -150,3 +150,22 @@ export keeps of the same reaction. `reactome_probe_summary.json` holds the count
 
 Result: 27 in full, 73 with loss, 0 not at all; 95 cite a paper. Reasoning, the nine reactions written out in
 `BioLean/Examples/ReactomeProbe.lean`, and the choice of import route: `docs/g2-reactome-probe.md`.
+
+## Reactome reactions stated in Lean (task G2.8)
+
+`scripts/immunology/import_reactome.py` imports all 1,917 reactions of `reactions.tsv` from Reactome's BioPAX file
+(release 98, sha256 pinned) and `ReactionPMIDS.txt` into `BioLean/Lib/Immune/Reactome*.lean` (12 reaction modules of
+at most 5,000 statements, 4 entity modules, terms, helpers and the index `Reactome.lean`; in the default build).
+
+    uv run python scripts/immunology/import_reactome.py           # BioPAX 165 MB, about 2 minutes the first time
+    uv run python scripts/immunology/import_reactome.py --check   # offline, from the cache and the pinned flags
+
+- `reactome_stated.tsv`: per reaction, statements, papers and their source (own, or inferred from another
+  species' reaction), verdict (full, loss, none) and what is lost.
+- `reactome_service.json`: the content-service flags BioPAX drops (reaction compartment, candidate members,
+  "required" regulation, inferred-from and its papers, polymer class), fetched once and pinned.
+- `reactome_biopax_sample.tsv`: the probe's 100 rebuilt from BioPAX alone; per-column agreement is in
+  `reactome_import_summary.json`.
+
+**Reactions share: 1,894 of 1,917 (98.8 percent)** stated with a paper; 1,788 (93.3 percent) with the
+reaction's own human papers only; 505 (26.3 percent) stated in full. `docs/g2-reactome-import.md`.
