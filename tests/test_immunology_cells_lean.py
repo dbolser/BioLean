@@ -1,0 +1,80 @@
+"""G2.2: the Cell Ontology import covers every G2 immune cell, and its summary agrees with the Lean it generated."""
+import csv, hashlib, pathlib, re, subprocess, sys
+
+import pytest
+
+ROOT = pathlib.Path(__file__).parents[1]
+DATA = ROOT / 'data' / 'immunology'
+LEAN = ROOT / 'BioLean' / 'Lib' / 'Immune' / 'Cells.lean'
+SCRIPT = ROOT / 'scripts' / 'immunology' / 'import_cl.py'
+
+
+def tsv(name):
+    with open(DATA / name, newline='', encoding='utf-8') as f:
+        return list(csv.DictReader(f, delimiter='\t'))
+
+
+def test_every_g2_cell_is_imported():
+    ids = [r['id'] for r in tsv('cells.tsv')]
+    stated = tsv('cells_stated.tsv')
+    assert [r['id'] for r in stated] == ids
+    lean = LEAN.read_text()
+    defined = re.findall(r'^def cell_(CL_\d{7}) : Cell', lean, re.M)
+    assert defined == [i.replace(':', '_') for i in ids]
+
+
+def test_lean_pins_the_summary_counts():
+    stated = tsv('cells_stated.tsv')
+    lean = LEAN.read_text()
+    pinned = dict(re.findall(r'theorem with_(\w+) : .* = (\d+) := by decide', lean))
+    for group in ('lineage', 'markers', 'functions'):
+        assert int(pinned[group]) == sum(int(r[group]) > 0 for r in stated), group
+    all3 = sum(all(int(r[g]) > 0 for g in ('lineage', 'markers', 'functions')) for r in stated)
+    assert re.search(rf'theorem with_all : .*\n    {all3} := by decide', lean)
+    assert re.search(rf'theorem cells_length : cells.length = {len(stated)} ', lean)
+
+
+def test_each_statement_cites_its_cl_axiom():
+    lean = LEAN.read_text()
+    assert 'kind := .curatedDb, eco := some "ECO:0000305"' in lean and 'Cell Ontology releases/' in lean
+    # every statement is a helper applied to (how CL states it, the cell, the object), and the cell is the declared one
+    bodies = re.findall(r'^def cell_(CL_\d{7}) : Cell := ⟨(\w+),\n(.*?)⟩\n', lean, re.M | re.S)
+    assert len(bodies) == len(tsv('cells.tsv'))
+    for decl, ctor, body in bodies:
+        assert ctor == decl
+        items = re.findall(r'(\w+) \.(\w+) (\w+) (\w+)', body)
+        assert len(items) == body.count(' .'), decl
+        for helper, how, subject, obj in items:
+            assert how in ('subclass', 'equivalence', 'inferred') and subject == decl, (decl, helper, how, subject)
+
+
+def test_generated_files_are_current():
+    """Regenerates from the cached cl.obo; skipped when the 20 MB download is not cached."""
+    sys.path.insert(0, str(SCRIPT.parent))
+    import import_cl
+    cached = import_cl.bl.CACHE / hashlib.sha256(import_cl.CL_URL.encode()).hexdigest()[:12] / 'cl.obo'
+    if not cached.exists(): pytest.skip('cl.obo not cached; run scripts/immunology/import_cl.py once')
+    subprocess.run([sys.executable, str(SCRIPT), '--check'], check=True, capture_output=True)
+
+
+STANZA = """[Term]
+id: CL:9
+name: made-up cell
+is_a: CL:1 {is_inferred="true"} ! parent
+intersection_of: CL:1 ! parent
+intersection_of: RO:0002104 PR:1 ! has plasma membrane part p1
+intersection_of: CL:4030046 PR:2 ! lacks plasma membrane part p2
+relationship: RO:0002104 PR:1 ! stated twice
+relationship: RO:0002215 GO:1 {comment="x"} ! capable of
+relationship: part_of UBERON:1
+"""
+
+
+def test_axioms_parse(tmp_path):
+    sys.path.insert(0, str(SCRIPT.parent))
+    import import_cl
+    (tmp_path / 'x.obo').write_text(STANZA)
+    got = sorted(import_cl.axioms('CL:9', import_cl.stanzas(tmp_path / 'x.obo')))
+    assert got == [('CL:4030046', 'PR:2', 'equivalence'), ('RO:0002104', 'PR:1', 'subclass'),
+                   ('RO:0002215', 'GO:1', 'subclass'), ('is_a', 'CL:1', 'inferred'), ('part_of', 'UBERON:1', 'subclass')]
+    assert import_cl.RELS['CL:4030046'][3] is True  # lacks_plasma_membrane_part is a negation

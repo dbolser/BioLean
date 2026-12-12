@@ -2,6 +2,22 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-12 (G2.2: Cell Ontology immune cells in Lean)
+
+- `scripts/immunology/import_cl.py` turns the CL axioms (release 2026-11-13, full `cl.obo`) of the
+  576 G2 immune cells into 2,034 Lean statements (`BioLean/Lib/Immune/`). Each cites its CL term,
+  how CL states it (asserted, equivalence axiom, or inferred by CL's reasoner: 326 is_a edges) and
+  the release, as one curated-database item (ECO:0000305, via the C4 table). No paper ids.
+- Stated from CL alone: **576 of 576** cells with their lineage (is_a, develops_from); 349 (60.6
+  percent) with a marker (plasma membrane parts present, absent, high or low; expresses); 113
+  (19.6 percent) with a function (capable_of); **64 (11.1 percent) with all three**. CL states no
+  marker for T cell itself, and no function for most subtypes.
+- The plan's G2 cells layer counts a cell only when all three are stated *with a paper id or
+  checked quote*: not yet measured, at most 64. CL axioms cite no papers; its term definitions
+  often do (next step on the board).
+- Left out: part_of, has_part, in_taxon and eleven smaller relations (420 axioms). No new kind or
+  relation was needed; `lacks_plasma_membrane_part` became `notRel`.
+
 ## 2026-12-12 (G2.3: human experimental GO immune annotations in Lean)
 - **Processes 258 of 662 (39.0 percent); genes 1,364 of 1,364.** 3,598 experimental GAF lines (GO release
   2026-08-05) are 2,856 Lean statements citing 1,784 papers, with the GAF qualifier as the RO relation, cell and

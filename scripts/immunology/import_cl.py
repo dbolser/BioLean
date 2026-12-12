@@ -1,0 +1,303 @@
+"""Import the Cell Ontology axioms of the 576 G2 immune cells (data/immunology/cells.tsv) into Lean, and print the
+G2 cells share (task G2.2; plan docs/plan-2026-12-goals.md section 2.3).
+
+For each cell, three groups of statements, each from a CL axiom on that cell's own term:
+  lineage    is_a (rdfs:subClassOf) to a CL parent; develops_from (RO:0002202) a CL cell.
+  markers    has_plasma_membrane_part (RO:0002104), has high / low plasma membrane amount (RO:0015015, RO:0015016),
+             expresses (RO:0002292), each to a protein (PR) or a complex (GO cellular component);
+             lacks_plasma_membrane_part (CL:4030046), which is CL's stand-in for a negation, becomes
+             `notRel has_plasma_membrane_part`, as its own `expand_expression_to` says.
+  functions  capable_of (RO:0002215) a GO process or molecular function.
+An axiom counts whether CL states it as a `relationship` (subclass axiom) or as a differentia of the term's
+equivalence axiom (`intersection_of`): a defining condition is also a necessary one. Each statement keeps its
+source, the CL term and release, as one evidence item with ECO:0000305; the C4 table gives its kind (`curatedDb`).
+
+Other CL relations on these cells (part_of, has_part, in_taxon, output_of, participates_in, ...) are not imported;
+the script prints how many were left out. Source: the full cl.obo of the pinned release (cl-basic.obo, which
+build_lists.py uses, drops the marker axioms). Standard library only.
+
+Usage: uv run python scripts/immunology/import_cl.py [--check]
+  --check   regenerate in memory and fail if the committed files differ.
+"""
+import argparse, collections, csv, hashlib, io, os, pathlib, re, sys, tempfile
+
+ROOT = pathlib.Path(__file__).parents[2]
+sys.path.insert(0, str(pathlib.Path(__file__).parent))
+import build_lists as bl  # noqa: E402
+sys.path.insert(0, str(ROOT))
+from biolean.evidence import lookup  # noqa: E402
+
+# A CL axiom is a curator's assertion with no evidence code of its own; ECO's nearest term, through the C4 table.
+ECO = 'ECO:0000305'  # curator inference used in manual assertion
+
+CL_URL = f'https://github.com/obophenotype/cell-ontology/releases/download/{bl.CL_RELEASE}/cl.obo'
+CL_SHA256 = 'f6c5911182da822693ac55e5cc3ca240301ac93e9a0b2494e87909705c852941'
+RELEASE = 'releases/2026-11-13'
+CELLS = ROOT / 'data' / 'immunology' / 'cells.tsv'
+OUT_TSV = ROOT / 'data' / 'immunology' / 'cells_stated.tsv'
+OUT_LEAN = ROOT / 'BioLean' / 'Lib' / 'Immune'
+
+# CL relation -> (group, Lean helper stem, English, negated?)
+RELS = {
+    'is_a': ('lineage', 'isA', 'is a', False),
+    'RO:0002202': ('lineage', 'developsFrom', 'develops from', False),
+    'RO:0002104': ('markers', 'pmPart', 'has plasma membrane part', False),
+    'CL:4030046': ('markers', 'pmPart', 'lacks plasma membrane part', True),
+    'RO:0015015': ('markers', 'pmHigh', 'has high plasma membrane amount of', False),
+    'RO:0015016': ('markers', 'pmLow', 'has low plasma membrane amount of', False),
+    'RO:0002292': ('markers', 'expresses', 'expresses', False),
+    'RO:0002215': ('functions', 'capableOf', 'is capable of', False),
+}
+GROUPS = ['lineage', 'markers', 'functions']
+HOW = ['subclass', 'equivalence', 'inferred']
+# object kind by prefix (GO by namespace)
+GO_KIND = {'cellular_component': 'component', 'biological_process': 'process', 'molecular_function': 'function'}
+# Lean helpers: (stem, object kind) -> suffix. Only these pairs are emitted; others are counted as left out.
+HELPERS = {('isA', 'cellType'): '', ('developsFrom', 'cellType'): '',
+           ('pmPart', 'protein'): 'P', ('pmPart', 'component'): 'C', ('pmHigh', 'protein'): 'P',
+           ('pmHigh', 'component'): 'C', ('pmLow', 'protein'): 'P', ('pmLow', 'component'): 'C',
+           ('expresses', 'protein'): 'P', ('capableOf', 'process'): 'P', ('capableOf', 'function'): 'F'}
+
+
+def fetch():
+    path = bl.CACHE / hashlib.sha256(CL_URL.encode()).hexdigest()[:12] / 'cl.obo'
+    if not path.exists():
+        path.parent.mkdir(parents=True, exist_ok=True)
+        print(f'downloading {CL_URL}', file=sys.stderr)
+        fd, tmp = tempfile.mkstemp(dir=path.parent, suffix='.part')  # one per run: two runs never share it
+        try:
+            with os.fdopen(fd, 'wb') as f: f.write(bl.get(CL_URL))
+            os.replace(tmp, path)
+        finally:
+            if os.path.exists(tmp): os.remove(tmp)
+    if bl.sha256(path) != CL_SHA256: sys.exit(f'{path}: sha256 differs from the pinned cl.obo')
+    return path
+
+
+def stanzas(path):
+    """id -> dict(name, namespace, obsolete, lines) for every [Term] in an OBO file."""
+    out, cur = {}, None
+    for line in open(path, encoding='utf-8'):
+        line = line.rstrip('\n')
+        if line.startswith('['):
+            cur = {'lines': []} if line == '[Term]' else None
+            continue
+        if cur is None or not line: continue
+        tag, _, val = line.partition(': ')
+        if tag == 'id': out[val] = cur
+        elif tag == 'name': cur['name'] = val
+        elif tag == 'namespace': cur['namespace'] = val
+        elif tag == 'is_obsolete': cur['obsolete'] = val == 'true'
+        else: cur['lines'].append((tag, val))
+    return out
+
+
+def kind(curie, terms):
+    p = curie.split(':')[0]
+    if p == 'CL': return 'cellType'
+    if p == 'PR': return 'protein'
+    if p == 'CHEBI': return 'chemical'
+    if p == 'GO': return GO_KIND.get(terms.get(curie, {}).get('namespace'))
+    return None
+
+
+def axioms(cid, terms):
+    """(relation, object, how) of a cell's own axioms, deduplicated. `how`: 'subclass' (asserted), 'equivalence'
+    (a differentia of the term's equivalence axiom) or 'inferred' (an edge CL's reasoner added, `is_inferred="true"`).
+    An axiom stated more than one way keeps the first of that order."""
+    seen = {}
+    for tag, val in terms[cid]['lines']:
+        tok = val.split()
+        if tag == 'is_a': r, o, how = 'is_a', tok[0], 'inferred' if 'is_inferred="true"' in val else 'subclass'
+        elif tag in ('relationship', 'intersection_of') and len(tok) > 1 and re.match(r'\w+:\w', tok[1]):
+            r, o, how = tok[0], tok[1], 'equivalence'
+            if tag == 'relationship': how = 'inferred' if 'is_inferred="true"' in val else 'subclass'
+        else: continue
+        if (r, o) not in seen or HOW.index(how) < HOW.index(seen[(r, o)]): seen[(r, o)] = how
+    return [(r, o, how) for (r, o), how in seen.items()]
+
+
+def lean_name(curie): return re.sub(r'\W', '_', curie)
+
+
+def lean_str(s): return '"' + s.replace('\\', '\\\\').replace('"', '\\"') + '"'
+
+
+def build(path):
+    terms = stanzas(path)
+    with open(CELLS, newline='', encoding='utf-8') as f:
+        cells = [r['id'] for r in csv.DictReader(f, delimiter='\t')]
+    missing = [c for c in cells if c not in terms or terms[c].get('obsolete')]
+    if missing: sys.exit(f'cells not live in cl.obo: {missing}')
+    facts, entities, left_out = {}, {}, collections.Counter()
+    for cid in cells:
+        entities[cid] = 'cellType'
+        facts[cid] = {g: [] for g in GROUPS}
+        for r, o, how in axioms(cid, terms):
+            if r not in RELS: left_out[r] += 1; continue
+            group, stem, _, neg = RELS[r]
+            k = kind(o, terms)
+            if (stem, k) not in HELPERS or o not in terms or terms[o].get('obsolete'):
+                left_out[f'{r} to {o.split(":")[0]} ({k})'] += 1; continue
+            entities[o] = k
+            facts[cid][group].append((r, o, how, stem + HELPERS[(stem, k)], neg))
+    for f in facts.values():
+        for g in GROUPS: f[g].sort(key=lambda x: (list(RELS).index(x[0]), x[1]))
+    return terms, cells, facts, entities, left_out
+
+
+HEADER = '''/-! # Cell Ontology immune cells: {what}
+
+Generated by `scripts/immunology/import_cl.py` from Cell Ontology {release} (`cl.obo`, sha256 {sha}). Do not edit.
+{doc} -/
+'''
+
+
+def emit_entities(terms, entities, sha):
+    out = io.StringIO()
+    out.write('import BioLean.Evidence\n\n')
+    out.write(HEADER.format(what='entities', release=RELEASE, sha=sha[:12], doc=(
+        f'The {len(entities)} terms the imported axioms name: {sum(1 for k in entities.values() if k == "cellType")} '
+        'cell types (the immune cells, their parents and precursors), proteins (PR) and GO terms. Labels as released.')))
+    out.write('\nnamespace BioLean.Immune.CL\n\n')
+    for c in sorted(entities):
+        out.write(f'def {lean_name(c)} : Entity .{entities[c]} := ⟨{lean_str(c)}, {lean_str(terms[c]["name"])}⟩\n')
+    out.write('\nend BioLean.Immune.CL\n')
+    return out.getvalue()
+
+
+def emit_cells(terms, cells, facts, sha, counts):
+    n, ev = len(cells), lookup(ECO)
+    out = io.StringIO()
+    out.write('import BioLean.Lib.Immune.CellEntities\n\n')
+    out.write(HEADER.format(what='lineage, markers and functions', release=RELEASE, sha=sha[:12], doc=f'''
+For each of the {n} immune cells of the G2 list (`data/immunology/cells.tsv`), the CL axioms on its own term:
+lineage (is_a, develops_from), markers (plasma membrane parts, present, absent, high or low; expresses) and
+functions (capable_of). `lacks_plasma_membrane_part` is CL's shortcut for a negation and is stated as
+`notRel has_plasma_membrane_part`. Each statement has one evidence item, kind `curatedDb`, whose note names the CL
+term, how CL states it (`How`: a subclass axiom, part of the term's equivalence axiom, or an edge CL's reasoner
+inferred from its curated axioms) and the release. No item carries a paper id.
+
+The relation and kinds of each statement are fixed by its helper, so `Rel.accepts` is decided once per helper,
+not once per statement: that keeps this file quick to build.
+
+Stated, by CL axioms only: {counts["lineage"]} of {n} cells with their lineage; {counts["markers"]} with a marker,
+{counts["functions"]} with a function, {counts["all"]} with all three. The plan's G2 cells layer counts a cell when all
+three are stated, each with a paper id or checked quote (`docs/plan-2026-12-goals.md` 2.3): not yet measured.'''))
+    out.write('''
+namespace BioLean.Immune.CL
+open BioLean
+
+def release : String := "Cell Ontology ''' + RELEASE + '''"
+
+/-- One CL axiom as evidence: the cell's term, which axiom, and the release. ''' + f'{ECO} ({ev.eco_label}) gives the kind, by `data/evidence/evidence_codes.tsv`.' + ''' -/
+/-- How CL states an axiom. -/
+inductive How
+  | subclass     -- asserted on the term
+  | equivalence  -- a differentia of the term's equivalence axiom: defining, hence also necessary
+  | inferred     -- an edge CL's reasoner added from its curated axioms (`is_inferred="true"`)
+
+def How.note : How → String
+  | .subclass => "subclass axiom"
+  | .equivalence => "equivalence axiom"
+  | .inferred => "inferred by the CL reasoner"
+
+def src (cell : Entity .cellType) (h : How) : Evidence :=
+  { pmid := 0, year := 2026, kind := .''' + ev.kind + ''', eco := some "''' + ECO + '''",
+    note := s!"{cell.curie} {h.note}, {release}" }
+
+def stmt (cell : Entity .cellType) (h : How) (c : Claim) : Statement :=
+  { id := s!"CL:{c}", text := toString c, claim := c, evidence := [src cell h] }
+
+def hasPMPart : Rel := ⟨.ro, 2104, false⟩
+def hasPMHigh : Rel := ⟨.ro, 15015, false⟩
+def hasPMLow : Rel := ⟨.ro, 15016, false⟩
+def expressesR : Rel := ⟨.ro, 2292, false⟩
+def developsFromR : Rel := ⟨.ro, 2202, false⟩
+
+abbrev E := Entity
+def isA (e : How) (a b : E .cellType) := stmt a e (.rel Rel.isA a b)
+def developsFrom (e : How) (a b : E .cellType) := stmt a e (.rel developsFromR a b)
+def pmPartP (e : How) (a : E .cellType) (b : E .protein) := stmt a e (.rel hasPMPart a b)
+def pmPartC (e : How) (a : E .cellType) (b : E .component) := stmt a e (.rel hasPMPart a b)
+def noPmPartP (e : How) (a : E .cellType) (b : E .protein) := stmt a e (.notRel hasPMPart a b)
+def noPmPartC (e : How) (a : E .cellType) (b : E .component) := stmt a e (.notRel hasPMPart a b)
+def pmHighP (e : How) (a : E .cellType) (b : E .protein) := stmt a e (.rel hasPMHigh a b)
+def pmHighC (e : How) (a : E .cellType) (b : E .component) := stmt a e (.rel hasPMHigh a b)
+def pmLowP (e : How) (a : E .cellType) (b : E .protein) := stmt a e (.rel hasPMLow a b)
+def pmLowC (e : How) (a : E .cellType) (b : E .component) := stmt a e (.rel hasPMLow a b)
+def expressesP (e : How) (a : E .cellType) (b : E .protein) := stmt a e (.rel expressesR a b)
+def capableOfP (e : How) (a : E .cellType) (b : E .process) := stmt a e (.rel Rel.capableOf a b)
+def capableOfF (e : How) (a : E .cellType) (b : E .function) := stmt a e (.rel Rel.capableOf a b)
+
+/-- One immune cell and its imported statements. -/
+structure Cell where
+  cell : Entity .cellType
+  lineage : List Statement
+  markers : List Statement
+  functions : List Statement
+
+''')
+    for cid in cells:
+        c = lean_name(cid)
+        out.write(f'/-- {terms[cid]["name"]} -/\ndef cell_{c} : Cell := ⟨{c},\n')
+        for i, g in enumerate(GROUPS):
+            items = [f'{"no" + h[0].upper() + h[1:] if neg else h} {"." + how} {c} '
+                     f'{lean_name(o)}' for r, o, how, h, neg in facts[cid][g]]
+            sep = ',\n' if i < 2 else '⟩\n'
+            out.write('  [' + ',\n   '.join(items) + ']' + sep)
+        out.write('\n')
+    out.write(f'/-- The {n} cells of the G2 list, in its order. -/\ndef cells : List Cell := [\n  ')
+    out.write(',\n  '.join(f'cell_{lean_name(c)}' for c in cells))
+    out.write(']\n\n')
+    out.write(f'''/-! The G2 cells share, pinned: the counts the script printed, checked by the kernel. -/
+theorem cells_length : cells.length = {n} := by decide +kernel
+theorem with_lineage : (cells.filter (!·.lineage.isEmpty)).length = {counts["lineage"]} := by decide +kernel
+theorem with_markers : (cells.filter (!·.markers.isEmpty)).length = {counts["markers"]} := by decide +kernel
+theorem with_functions : (cells.filter (!·.functions.isEmpty)).length = {counts["functions"]} := by decide +kernel
+theorem with_all : (cells.filter fun c => !c.lineage.isEmpty && !c.markers.isEmpty && !c.functions.isEmpty).length =
+    {counts["all"]} := by decide +kernel
+
+end BioLean.Immune.CL
+''')
+    return out.getvalue()
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
+    ap.add_argument('--check', action='store_true')
+    check = ap.parse_args().check
+    path = fetch()
+    sha = bl.sha256(path)
+    terms, cells, facts, entities, left_out = build(path)
+    has = {g: {c for c in cells if facts[c][g]} for g in GROUPS}
+    counts = {g: len(has[g]) for g in GROUPS}
+    counts['all'] = len(has['lineage'] & has['markers'] & has['functions'])
+    stmts = collections.Counter((g, r) for c in cells for g in GROUPS for r, *_ in facts[c][g])
+    rows = io.StringIO()
+    w = csv.writer(rows, delimiter='\t', lineterminator='\n')
+    w.writerow(['id', 'label', 'lineage', 'markers', 'functions'])
+    for c in cells: w.writerow([c, terms[c]['name']] + [len(facts[c][g]) for g in GROUPS])
+    files = {OUT_TSV: rows.getvalue(), OUT_LEAN / 'CellEntities.lean': emit_entities(terms, entities, sha),
+             OUT_LEAN / 'Cells.lean': emit_cells(terms, cells, facts, sha, counts)}
+    if check:
+        stale = [str(p.relative_to(ROOT)) for p, s in files.items() if not p.exists() or p.read_text() != s]
+        if stale: sys.exit(f'stale, re-run the script: {stale}')
+    else:
+        OUT_LEAN.mkdir(parents=True, exist_ok=True)
+        for p, s in files.items(): p.write_text(s)
+    n = len(cells)
+    pct = lambda k: f'{100 * k / n:.1f} percent'
+    print(f'Cell Ontology {RELEASE}: {n} immune cells, {sum(stmts.values())} statements, {len(entities)} entities')
+    print(f'Stated in Lean from CL axioms (no paper ids): with lineage {counts["lineage"]} of {n}, {pct(counts["lineage"])}')
+    for g in ('markers', 'functions', 'all'):
+        print(f'  also with {"markers, functions" if g == "all" else g}{" and lineage" if g == "all" else ""}: '
+              f'{counts[g]} of {n}, {pct(counts[g])}')
+    print(f'G2 cells layer as the plan defines it (all three, each with a paper id or checked quote): not yet measured; '
+          f'the structural upper bound is {counts["all"]} of {n}, {pct(counts["all"])}')
+    print('statements by relation:', ', '.join(f'{RELS[r][2]} {k}' for (g, r), k in sorted(stmts.items())))
+    print('left out:', ', '.join(f'{r} {k}' for r, k in left_out.most_common()))
+
+
+if __name__ == '__main__':
+    main()
