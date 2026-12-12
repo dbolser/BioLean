@@ -35,7 +35,7 @@ KINDS = ["effect", "structural", "definitional", "process_description", "quantit
 CONTEXT_SENTENCES = 2  # the judge sees this many sentences before the one it checks
 BINS = ["now", "with_context", "missing_construct", "not_claim"]
 
-_ABBREV = r"(?<!\be\.g)(?<!\bi\.e)(?<!\bvs)(?<!\bcf)(?<!\bFig)(?<!\bDr)(?<!\bMr)(?<!\bca)(?<!\bet al)(?<!\bp)"
+_ABBREV = r"(?<!\be\.g\.)(?<!\bi\.e\.)(?<!\bvs\.)(?<!\bcf\.)(?<!\bFig\.)(?<!\bDr\.)(?<!\bMr\.)(?<!\bca\.)(?<!\bet al\.)(?<!\bp\.)"
 _SPLIT = re.compile(_ABBREV + r"(?<=[.!?])[\"')\]]?\s+(?=[A-Z0-9\"'(\[])")
 
 
@@ -163,7 +163,7 @@ def records(page: dict, sents: list[dict], out: dict, model: str, cost: float) -
             "model": model, "prompt_version": PROMPT_VERSION,
         })  # fmt: skip
     if recs:
-        recs[0]["cost_usd"] = cost  # the page's cost on its first record, so a sum gives the total
+        recs[0]["cost_usd"] = cost  # the page's cost on its first record; cmd_extract also counts pages with none
     return recs
 
 
@@ -172,15 +172,16 @@ def cmd_extract(args: argparse.Namespace) -> None:
         page = load_page(number)
         sents = page_sentences(page)
         out, cost, resolved = call(args.model, SYSTEM_PROMPT, page_prompt(page, sents), CLAIMS_SCHEMA)
-        return records(page, sents, out, resolved, cost)
+        return records(page, sents, out, resolved, cost), cost
 
     with ThreadPoolExecutor(max_workers=args.jobs) as ex:
-        recs = [r for page in ex.map(one, args.pages) for r in page]
+        done = list(ex.map(one, args.pages))
+    recs = [r for page, _ in done for r in page]
+    paid = sum(c for _, c in done)  # includes pages that gave no records
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(recs, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     claims = [r for r in recs if r["bin"] != "not_claim"]
-    cost = sum(r.get("cost_usd", 0) for r in recs)
-    print(f"{len(recs)} records, {len(claims)} claims from {len(args.pages)} pages; cost ${cost:.4f}")
+    print(f"{len(recs)} records, {len(claims)} claims from {len(args.pages)} pages; cost ${paid:.4f}")
 
 
 def sample(strong: list[dict], n: int) -> list[dict]:

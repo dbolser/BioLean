@@ -126,6 +126,7 @@ class _Body(HTMLParser):
         self.heading = ""
         self.buf: list[str] | None = None
         self.buf_tag = ""
+        self.outer: list[str] = []  # block tags a nested block interrupted; their text resumes when it closes
         self.blocks: list[dict] = []
         self.attribution: list[str] | None = None
         self.attribution_text = ""
@@ -150,6 +151,8 @@ class _Body(HTMLParser):
         if tag in self.SKIP:
             self.skip += 1
         elif not self.skip and (tag in self.HEAD or tag in self.BLOCK):
+            if self.buf is not None and self.buf_tag in self.BLOCK and tag in self.BLOCK:
+                self.outer.append(self.buf_tag)
             self._flush()
             self.buf, self.buf_tag = [], tag
         elif tag == "br" and self.buf is not None:
@@ -166,6 +169,12 @@ class _Body(HTMLParser):
             self.skip -= 1
         elif tag == self.buf_tag:
             self._flush()
+            if self.outer:
+                self.buf, self.buf_tag = [], self.outer.pop()
+        elif tag in self.outer:  # the outer block closes with no text after its nested block
+            self._flush()
+            while self.outer and self.outer.pop() != tag:
+                pass
         if tag == "section":
             self.depth -= 1
             if self.depth == 0:

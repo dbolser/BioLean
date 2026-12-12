@@ -203,3 +203,17 @@ def test_judge_sees_earlier_sentences_under_the_same_heading() -> None:
     assert kc.before(sents, 4) == ["B.", "C."] and kc.before(sents, 2) == [] and kc.before(sents, 1) == []
     p = kc.judge_prompt("D.", "H", [{"id": "r", "claim": "d"}], [], ["B.", "C."])
     assert "Sentences before it, for context only: B. C.\nSentence: D." in p and "(none)" in p
+
+
+def test_abbreviations_before_capitals_do_not_split() -> None:
+    assert kc.sentences("Examples include e.g. DNA and RNA. See Fig. 2 for more.") == [
+        "Examples include e.g. DNA and RNA.", "See Fig. 2 for more."]
+
+
+def test_list_item_text_after_a_nested_paragraph_is_kept() -> None:
+    body = ek._Body()
+    body.feed('<section class="mt-content-container"><ul><li>The first part of this item is long enough to keep.'
+              '<p>A nested paragraph inside the list item, also long enough to keep.</p>'
+              'The tail of the item after the paragraph is kept as well.</li></ul></section>')
+    text = " ".join(b["text"] for b in body.blocks)
+    assert "The tail of the item after the paragraph is kept as well." in text
