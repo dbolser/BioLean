@@ -53,7 +53,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## Ready
 
-- **G1.11c Let the G1 selector use the 152 Kimball claims** (code, small; from G1.11b, PR 41). Empty
+- **G1.11e Let the G1 selector use the 152 Kimball claims** (code, small; from G1.11b, PR 41). Empty
   `NOT_YET_SELECTABLE` in `scripts/coverage/select_claims.py`, rerun the selector and judges on stale rows through
   C13's subagent route, report rows moved. Run it when no G1.9 section agent is mid-judge.
 Seeded by S1 from `docs/plan-2026-12-goals.md` section 4, which has the order, what each task
@@ -405,7 +405,7 @@ Any time:
 
 - 2026-12-12 pull request 41 (G1.11b, Opus 5.5, landed by Gemini Neon and the coordinator): Kimball `now` and
   `with_context` claims to Lean. **152 of 1,944 compile** (`BioLean.Lib.TextbookClaimsKimball.*`). Not yet selectable by
-  the G1 selector (`NOT_YET_SELECTABLE` in `scripts/coverage/select_claims.py`); G1 unchanged until G1.11c.
+  the G1 selector (`NOT_YET_SELECTABLE` in `scripts/coverage/select_claims.py`); G1 unchanged until G1.11e.
 - 2026-12-12 pull request 65 (G1.9d, Opus 5.5): AQA section 3.5 plain rows. **G1 37.2 to 44.2 percent (112 to 133
   of 301); all 21 plain rows of 3.5 said whole** by Haiku and by Opus. 252 claims, all compiled at the first build.
   An Opus review read the claims as universals: 15 fixed (glycolysis feeding a mitochondrion in bacteria, every
