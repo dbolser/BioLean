@@ -2,6 +2,19 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-12 (G1.10: Kimball extractor and the rule 5 sample)
+
+`scripts/textbook/extract_kimball.py` fetches units of Kimball's *Biology* from LibreTexts (CC BY 3.0,
+one request per 5 seconds, cached) and records URL, licence from the page's own tags, and attribution
+per page in `data/textbook/kimball/pages.tsv`. The nine target units have 158 pages and 136,000
+words, all CC BY 3.0. LibreTexts section pages link only their first subpage; the full list is in a
+hidden subpage list, which the extractor reads (16.2 has six subpages, not one). `kimball_claims.py`
+turns pages into claims quoting their sentence. Rule 5 sample, pages 8.1 and 8.4, 30 Opus claims as
+reference, Opus judge: **Haiku states 23 of 30 and all 26 of its own claims are true to the text**
+($0.023 for 1,906 words); Sonnet 24 of 30 and 14 of 15 ($0.14); Opus $0.41. Haiku's misses are mostly
+grain on one list sentence. Haiku chosen; the bulk run is about $1.60 plus $2.50 of per-unit checks.
+Judge noise is about 3 claims in 30 between two runs. Detail: `docs/g1-cc-by-textbooks.md`, "G1.10".
+
 ## 2026-12-12 (G2.6: Reactome probe)
 
 - 100 random immune reactions (seed 20261212, Reactome release 98) against today's core: **27 stated in
@@ -54,6 +67,7 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
   encephalitis row under frontotemporal dementia (found by the Codex review).
 - 297 of 559 rows have no step (280 whose gene has no experimental immune GO annotation, 2 unresolved
   symbols, 15 with no single gene), against 208 with no symptom: the step layer caps this share. 101 of the 176 rows rest their symptoms on a single paper (task C2).
+||||||| parent of 74e2ffb (G1.10: page lists of the target units and the rule 5 sample result)
 ## 2026-12-12 (G3.1b: the empty disease checklists filled by import)
 
 `scripts/diseases/build_disease_data.py` now falls back to a second import when the first source has

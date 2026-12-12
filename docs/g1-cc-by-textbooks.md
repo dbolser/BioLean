@@ -112,3 +112,69 @@ under "Blocked on Dan" in `TODO.md`.
 - Coverage row by row against `data/alevel/spec.tsv`; only titles were read.
 - The licence pages of Bergtrom's book and the BCcampus edition (both failed to load).
 - Whether every figure in Kimball is the author's own; we use text only.
+
+## G1.10: the extractor, the page lists and the rule 5 sample (2026-12-12)
+
+**Extractor.** `scripts/textbook/extract_kimball.py` reads the LibreTexts HTML pages (the site's API is
+closed to robots), at most one request per 5 seconds, caching each page so a rerun makes no request.
+It keeps paragraphs and list items under their headings and drops tables, figures, MathJax macros and the
+footer. It reads each page's licence from the page's own tags (`license:ccby`, `licenseversion:30`) and
+keeps LibreTexts' attribution line. A page that is not CC BY 3.0 would keep its manifest line but no
+text; none is. The subpages come from the page's hidden subpage list, not its links: a section page such
+as 16.2 links only its first subpage (16.2A) but has six. `data/textbook/kimball/pages.tsv` lists every
+page with URL, licence and word count. `scripts/textbook/kimball_claims.py` splits pages into sentences
+and asks a model for claims in the OpenStax record shape (claim, kind, bin, missing construct,
+entities, relation), each quoting its sentence. Grounding and the round-2 fields come later, as for OpenStax.
+
+**Page lists of the target units** (all 158 pages CC BY 3.0; 136,000 words). The unit numbers on the
+board were right. What is in them:
+
+| unit | pages | words | for the untouched AQA topics |
+|---|---:|---:|---|
+| 1 Chemical basis | 8 | 5,893 | 3.1.7 water: only 1.5 Hydrogen Bonds (302 words) |
+| 2 Molecules of life | 14 | 6,581 | 3.1 already covered by OpenStax claims; a check, not a gap |
+| 5 DNA | 15 | 8,571 | 3.8.3 and 3.8.4: 5.7 restriction enzymes, 5.8 and 5.12 sequencing, 5.9 to 5.11 genomes |
+| 8 Genetic consequences of meiosis | 8 | 5,775 | 3.7.1: 8.1 monohybrid, 8.4 dihybrid and linkage, 8.2 and 8.5 crossing over and mapping. 8.3, 8.7 and 8.8 are history and phage mapping, past A-level |
+| 11 Genomics | 13 | 16,029 | 3.8.4: 11.1 cloning, 11.2 PCR, 11.5 and 11.6 transgenics, 11.7 RFLP, 11.8 gel blotting, 11.3 and 11.4 gene therapy, 11.9 screening |
+| 16 Plants | 34 (5 sections, 29 subpages) | 21,896 | 3.3 and OCR 3.1.3: 16.2A xylem, 16.2B phloem, 16.2C transpiration; 3.6.1: 16.2F tropisms, 16.5B auxin |
+| 17 Ecology | 24 (4 sections, 20 subpages) | 21,013 | 3.5.3: 17.1A productivity, 17.1B food webs; 3.5.4: 17.2A carbon, 17.2B and 17.2C nitrogen; 3.7.2 and 3.7.4: 17.3B population growth, 17.4A symbiosis |
+| 18 Evolution | 12 | 20,075 | 3.4.4 and 3.7.3: 18.1 adaptation, 18.2 speciation, 18.6 Hardy-Weinberg, 18.7 polymorphisms |
+| 19 Diversity of life | 30 (3 sections, 27 subpages) | 30,073 | 3.4.5: 19.1.1 taxonomy (3,370 words); the rest is organism profiles |
+
+Not in these units by title: sex linkage (7.6 Sex Chromosomes, unit 7), taxes and kineses (15.11
+Behavior, unit 15), codominance and epistasis, the chi-squared test (20.5 Statistical Methods may have
+it), surface area to volume, succession and biodiversity indices (as found above). Eleven pages have no
+text: nine section pages that only list subpages, 16.3A and 19.1.8 (a figure only).
+
+**Rule 5 sample.** Pages 8.1 and 8.4 (1,906 words), one prompt, three models. Then the first 30 claims
+Opus made (page 8.1, 13 sentences) were the reference. Opus as judge, seeing each sentence with the two
+before it, marked which reference claims each cheaper model also states, and whether each of the cheaper
+model's claims is true to its sentence.
+
+| model | claims from 8.1 and 8.4 | cost | states the 30 Opus claims | its own claims true to the text |
+|---|---:|---:|---:|---:|
+| Haiku 5.5 | 128 | $0.023 | 23 of 30 | 26 of 26 |
+| Sonnet 5.5 | 89 | $0.140 | 24 of 30 (21 in a first judge run) | 14 of 15 |
+| Opus 5.5 | 120 | $0.409 | reference | 30 of 30 by my own reading |
+
+- Haiku's 7 misses: 5 are one list sentence, where Opus wrote "seed texture is a qualitative trait"
+  per trait and Haiku wrote "pea seed texture has round and wrinkled variants": a matter of grain.
+  One is a real miss (the P generation's name). The last is stated in passing ("random union of equal
+  numbers of R and r gametes").
+- Sonnet packs a sentence into fewer, longer claims. One goes too far ("round pea seeds have genotype
+  RR", where the sentence says this of the pure-breeding parent). It marked two narrative sentences
+  ("Mendel crossed ...") as not claims, where Opus kept them.
+- The models rarely agree on `kind` (Haiku and Opus 14 of 22 pairs). They agree on `bin` (20 of 22,
+  nearly all `missing_construct`). `kind` is a weak label; round 2 re-annotates every claim anyway.
+- A first judge run saw only the sentence itself. It marked one of Sonnet's claims wrong for naming
+  self-pollination, which the sentence before states. The judge now sees the two sentences before. The
+  same rerun moved Sonnet from 21 to 24 of 30: three claims' worth of judge noise.
+- Judge cost $0.47 a run for both models.
+
+**Choice: Haiku for the bulk run.** It costs a sixth of Sonnet and an eighteenth of Opus. Every one of its
+claims was true to the text, and it found as much as Sonnet within judge noise. It writes the most atomic
+claims, which suits the Lean round. The sample is small and from one topic (monohybrid crosses), so the
+bulk run should check 30 claims a unit the same way, and stop if a unit falls below 25 of 30 true.
+Cost at Haiku's rate ($0.012 per 1,000 words): about **$1.60 for the 136,000 words** of the nine units,
+plus about $2.50 for a 30-claim Opus check per unit. Fetching the text takes about 15 minutes (done
+for these units; cached locally).
