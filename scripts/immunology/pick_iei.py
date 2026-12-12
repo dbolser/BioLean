@@ -70,7 +70,7 @@ def run(a):
             print(f'{rid[:50]:50} {"|".join(pick) or "none"}')
     order = [r['id'] for r in ie.tsv(ie.DATA / 'iei.tsv')]
     with open(ie.PICKS, 'w', newline='', encoding='utf-8') as f:
-        f.write(f'# G2.9c model picks (scripts/immunology/pick_iei.py), read by import_iei.py\n')
+        f.write('# G2.9c model picks (scripts/immunology/pick_iei.py), read by import_iei.py\n')
         w = csv.DictWriter(f, FIELDS, delimiter='\t', lineterminator='\n')
         w.writeheader()
         w.writerows(sorted(have.values(), key=lambda r: order.index(r['id'])))

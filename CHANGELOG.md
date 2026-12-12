@@ -20,6 +20,22 @@ lineage, a marker and a function, each with a paper; the upper bound from CL axi
 are the limit: 87 of the 358 cells with a paper have one. Not checked: that a definition's paper supports
 each statement it is now attached to (task G2.7).
 
+## 2026-12-12 (G2.9c: the unmatched inborn errors matched to a disease)
+
+- **Inborn-errors share: 344 of 559 (61.5 percent)**, up from 314. Of the 65 rows HPO's OMIM links left ambiguous (52)
+  or in conflict on inheritance (13), 49 now have a disease: 22 through Orphanet, 27 by the model fallback; 30 of them
+  gain a stated row. 16 stay unmatched (7 ambiguous, 9 conflict), mostly correctly: OAS1, RNASEL, STING1 and others
+  have no record of their IUIS disease. 12 of the 73 rows with no OMIM disease get an Orphanet disorder.
+- Rule 4: Orphanet has no IUIS codes in Orphadata, but its gene links, OMIM mappings, inheritance and immunology
+  classification settle 22 rows (`import_iei.py`, pinned Orphadata of 2026-06-23). Names and inheritance cannot tell
+  a gain-of-function row from a loss-of-function row of one gene (STAT1, STAT2, STAT3, CARD11, RAC2), so a pick
+  another row of the gene shares is dropped. MONDO was not needed.
+- Rule 5: Haiku picking from the gene's OMIM and Orphanet records agreed with Opus 5.5's blind reference on 18 of 20
+  sampled rows ($0.02); the one clear error was CHUK, given fetal encasement syndrome. The other 23 rows cost $0.03;
+  checked by eye, no wrong pick, two cautious "none" (TRAF3, ZAP70 GOF).
+- HPO's 116,661 Orphanet annotations cite Orphanet, never a paper, so they cannot give the G2.9d rows a symptom
+  with a paper. 294 rows now carry Orphanet ids in `iei_stated.tsv` for that task.
+
 ## 2026-12-12 (G2.9b: steps for the inborn errors without one)
 
 - **Inborn-errors share: 314 of 559 (56.2 percent)**, up from 176 (31.5 percent). A gene with no experimental immune

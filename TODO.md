@@ -46,7 +46,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 ## In progress
 
 - **G1.10b** Kimball bulk claims run. Sonnet 5.5 driving Haiku, delegated worktree, started 2026-12-12 06:xx UTC.
-- **G2.9c** Match the 65 unmatched inborn errors. Opus 5.5, delegated worktree, started 2026-12-12 07:xx UTC.
 
 ## Ready
 
@@ -54,19 +53,17 @@ Seeded by S1 from `docs/plan-2026-12-goals.md` section 4, which has the order, w
 needs first, and the model tier. "after X" means X must be merged first.
 
 Days 1 to 3:
-- **G2.9d Symptoms for the inborn errors without one** (code; G2.9b merged). Symptoms now cap the inborn-errors
-  share: 208 of 559 rows have none (138 with no OMIM disease, 70 whose disease has no immune HPO annotation citing a
-  paper); steps cap only 76. Rule 4: Orphanet's HPO annotations (orphadata) for rows with no OMIM match, after G2.9c.
+- **G2.9d Symptoms for the inborn errors without one** (code; G2.9c merged). Symptoms cap the inborn-errors
+  share: 175 of 559 rows have none (77 with no disease, 19 with only an Orphanet disorder, 79 whose OMIM disease has
+  no immune HPO annotation citing a paper); steps cap 76. G2.9c found HPO's Orphanet annotations cite no paper
+  (all 116,661 are TAS to Orphanet), so they cannot count. Rule 4 next: Orphanet's own product 4 or ClinVar or
+  UniProt "Involvement in disease" notes (PMID evidence) for symptoms; Orphanet ids per row are in `iei_stated.tsv`.
 - **G2.9e IUIS cell columns as cell links** (code, small). Link IUIS's own T, B, NK and neutrophil count columns to
   the CL cells (`BioLean.Immune.CL`), cited to the IUIS paper (PMID 41608114). Left over from G2.9b.
 - **G2.13 UniProt function notes as steps** (code, small; coordinator rule 4 check, 2026-12-12 06:xx UTC).
   G2.9b (PR 30) left 59 rows whose gene has no experimental GO process. UniProt's reviewed entries carry "Function" and
   "Involvement in disease" notes with PMID evidence (ECO:0000269) for most IEI genes. Count how many of the
   59 step-less rows' genes have one; if many, import them as cited steps instead of curating by hand.
-- **G2.9c Match the 65 unmatched inborn errors to a disease** (code, small; after G2.9). 52 ambiguous
-  between OMIM diseases of one gene and 13 conflicting on inheritance (`data/immunology/iei_stated.tsv`,
-  `match`). Rule 4: try Orphanet's IUIS-coded classification or MONDO's OMIM and Orphanet xrefs before a
-  model; a cheap model picking from the candidate list is the fallback (sample 20 first, rule 5).
 - **C11 The Attack2 stress files dominate every core change** (code, small; from C8). Of the 63
   minutes the `Evidence.lean` change of PR 17 cost, `Attack2.Neurogenesis`, `Junkdna` and `Amyloid`
   took 28, 17 and 15, and Neurogenesis peaked at 20.8 GB. Split them, find the slow `decide`, or move
@@ -258,6 +255,12 @@ Any time:
 
 - 2026-12-12 pull request 31 (C1, GPT-6.2 Sol): use 5,000-statement modules for G2.8. The 20,000-statement
   build took 61.35 s at 3.61 GiB, versus 57.53 s at 4.80 GiB for one module. `docs/c1-scale-test.md`.
+- 2026-12-12 pull request PR_NUM (G2.9c, Opus 5.5): the 65 unmatched inborn errors. **Share 314 to 344 of 559 (61.5
+  percent).** 49 of the 65 now have a disease: 22 through Orphanet (rule 4: gene links, OMIM mappings, inheritance,
+  immunology classification; no IUIS codes in Orphadata; MONDO not needed), 27 by Haiku picking from the gene's
+  OMIM and Orphanet records. **Rule 5 sample:** Haiku agreed with Opus 5.5's blind reference on 18 of 20 ($0.02;
+  wrong on CHUK); the reference stands where they differ. 16 stay unmatched, mostly with no record of their IUIS
+  disease. 294 rows carry Orphanet ids for G2.9d; HPO's Orphanet annotations cite no paper.
 - 2026-12-12 pull request 29 (G2.12, was the first G2.10; Opus 5.5): papers for the cells from CL's own
   definitions. 358 of 576 cells have a `def:` line citing a PMID (329 papers); each is now an evidence item on
   every statement of its cell. **Cells share 52 of 576 (9.0 percent)**, checked by the kernel

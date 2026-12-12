@@ -91,8 +91,8 @@ if anything differs. Anatomy labels come from UBERON v2026-06-23 (`uberon-basic.
 
 `scripts/immunology/import_iei.py` turns each of the 559 IUIS rows into a Lean `Row` (`BioLean/Lib/Immune/IEI*.lean`,
 in the default build) of gene, OMIM disease, broken step and immune symptom, and writes `iei_stated.tsv` (one line per
-row: match, step source, steps, symptoms, distinct papers, stated) and `iei_pmid_years.tsv` (1,395 papers, PubMed
-year). `--check`
+row: match, diseases, Orphanet disorders, step source, steps, symptoms, distinct papers, stated) and
+`iei_pmid_years.tsv` (PubMed year per paper). `--check`
 regenerates offline. Sources, all pinned by sha256 in the script:
 
 - **Rows:** the IUIS table. It cites no paper per row and gives no symptoms per disease (its HPO columns are one term
@@ -103,12 +103,24 @@ regenerates offline. Sources, all pinned by sha256 in the script:
 - **Disease:** OMIM, through HPO v2026-12-09 `genes_to_disease.txt` (Mendelian links to germline diseases HPO
   annotates). The IUIS OMIM column is mostly the gene's MIM number, so each row is matched: `omim` (an IUIS OMIM id is
   a disease of this gene or of no gene) 130, `gene` (one disease) 235; of several, `name` (one shares most name words)
-  25, `immune` (one has an immune phenotype in HPO) 29, `inheritance` 2. Unmatched: `ambiguous` 52, `conflict` (the
-  one disease has another inheritance, e.g. C1R and Ehlers-Danlos) 13, `none` 73. Inheritance alone is not trusted:
-  it put the TBK1 encephalitis row under frontotemporal dementia.
+  25, `immune` (one has an immune phenotype in HPO) 29, `inheritance` 2. Left by OMIM: `ambiguous` 52, `conflict`
+  (the one disease has another inheritance, e.g. C1R and Ehlers-Danlos) 13, `none` 73. Inheritance alone is not
+  trusted: it put the TBK1 encephalitis row under frontotemporal dementia.
+- **Disease, second pass (task G2.9c):** Orphadata (release of 2026-06-23, CC BY 4.0; products 1, 3 id 195, 6 and 9;
+  its URLs are not versioned, so the pins fail once Orphanet replaces the files). Of the gene's Orphanet disorders
+  (disease-causing germline mutation) that are immune (Orphanet's immunology classification or an immune HPO
+  phenotype) and whose inheritance does not contradict IUIS's, one is picked by name words, then by the
+  classification; a pick another row of the same gene also gets, or names better, is dropped (GOF and LOF rows).
+  `orphanet` 34 (22 of the 65 plus 12 `none` rows): the disorder's OMIM mappings among the gene's diseases, else the
+  Orphanet disorder itself. Then the fallback, `model` 27: Haiku picks from the gene's OMIM diseases and Orphanet
+  disorders, or none (`pick_iei.py`, `iei_model_picks.tsv`, 43 rows, $0.05). Rule 5 sample: 18 of 20 agree with
+  Opus 5.5's blind reference picks (`iei_pick_reference.tsv`, which stands where they differ: CHUK, where Haiku chose
+  fetal encasement syndrome, and CLCN7). Left: `ambiguous` 7, `conflict` 9, `none` 61. 19 rows rest on an Orphanet
+  disorder with no OMIM disease of the gene; 294 rows have an Orphanet id in `iei_stated.tsv` (for G2.9d).
 - **Symptom:** HPO `phenotype.hpoa` annotations of the disease under Abnormality of the immune system (HP:0002715),
-  manual evidence (PCS, TAS) with a PMID: `disease has phenotype term`, 2,874 statements on 343 diseases. Left out, of
-  the 412 matched diseases' immune annotations: automatic (IEA) 343, OMIM-only references 208.
+  manual evidence (PCS, TAS) with a PMID: `disease has phenotype term`, 3,173 statements on 379 diseases. Left out, of
+  the 474 matched diseases' immune annotations: automatic (IEA) 377, OMIM-only references 237. An Orphanet disorder
+  has no symptoms yet (G2.9d).
 - **Step:** reused, not redefined: the row's `steps` are `BioLean.Immune.GO.gene_UniProtKB_...statements`, the gene's
   experimental GO immune annotations from task G2.3 (262 rows). A gene with none takes its other experimental GO
   process annotations (task G2.9b, 221 rows): the same GAF and filter without the immune branch, stated the same way
@@ -117,11 +129,11 @@ regenerates offline. Sources, all pinned by sha256 in the script:
   gene acts in", not the one step the disease breaks; for the 221 it is not an immune process (ACTB: actin
   filament organisation).
 
-**Inborn-errors share: 314 of 559 (56.2 percent)** have a step and an immune symptom, each with a paper (checked by
-the kernel, `IEI.with_paper`): 176 with an immune step, 138 with another GO process step. Beside it: 483 rows with a
-step (76 without: 59 whose gene has no experimental GO process annotation at all, 2 unresolved symbols, 15 with no
-single gene); 351 with a symptom (138 rows have no OMIM disease; 70 have one with no immune HPO annotation citing a
-paper). The symptom layer now caps the share. 56 of the 221 other-step rows rest their steps on one paper.
+**Inborn-errors share: 344 of 559 (61.5 percent)** have a step and an immune symptom, each with a paper (checked by
+the kernel, `IEI.with_paper`). Beside it: 483 rows with a step (76 without: 59 whose gene has no experimental GO
+process annotation at all, 2 unresolved symbols, 15 with no single gene); 384 with a symptom (175 without: 77 with no
+disease, 19 with only an Orphanet disorder, 79 whose OMIM disease has no immune HPO annotation citing a paper). The
+symptom layer caps the share. Before G2.9c: 314 (G2.9b), 176 (G2.9).
 
 ## A sixth list: signals between cells
 
