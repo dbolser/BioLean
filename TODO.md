@@ -487,7 +487,7 @@ Any time:
 
 ## Done (last 7 days)
 
-- 2026-12-12 pull request PRNUM (G3.10d, Opus 5.5): rheumatoid arthritis symptom search finished. **Symptoms 3 to 10 of 45
+- 2026-12-12 pull request 94 (G3.10d, Opus 5.5): rheumatoid arthritis symptom search finished. **Symptoms 3 to 10 of 45
   (6.7 to 22.2 percent), steps 3 to 4 of 16; RA's lowest share 6.7 to 9.7 percent (genes now).** Joined: arthritis,
   vasculitis, fever, weight loss, joint stiffness, low neutrophil count, osteolysis (synovial hyperplasia). Opus
   rereading G3.10b's 24 papers in batches of 2 added only 13 quotes to Sonnet's 18 (2 sound); reading to 48 papers found
