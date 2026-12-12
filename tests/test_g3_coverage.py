@@ -128,6 +128,7 @@ def test_real_repo_g3_baseline() -> None:
     # ACPA positivity (NET formation) and rheumatoid factor (B cell responses) have 2 papers. G3.8c joins 7 genes and
     # 30 treatments (drug entities match by CHEMBL.COMPOUND id, no mapping file). G3.10d (Opus rereads, Haiku checks,
     # Opus rechecks) joins 7 more symptoms and synovial hyperplasia (osteolysis); genes are now the lowest share.
+    # G3.10c signs the 12 DisMech step-to-step links; chained onto the joined symptoms they put more steps on a derivation.
     ra = by_slug["rheumatoid_arthritis"]
     assert ra.has_model is True
     assert ra.all_checklists_imported is True
@@ -139,15 +140,15 @@ def test_real_repo_g3_baseline() -> None:
         "symptoms": (10, 45),
         "genes": (7, 72),
         "treatments": (30, 55),
-        "steps": (4, 16),
+        "steps": (9, 16),
     }
     assert ra.checklists["symptoms"].unfiltered_total == 74
     assert in_model == {"symptoms": 24, "genes": 12, "treatments": 50, "steps": 16}
     assert ra.readouts is not None
-    # 16 symptom statements (5 G3.10b, 11 more G3.10d) and 46 gene or treatment statements (G3.8c). Skeleton's
-    # `UnsignedLink.statement` is a function, not a link.
-    assert ra.readouts.statement_count == 62
-    assert ra.readouts.qualifying_link_count == 47
+    # 16 symptom statements (5 G3.10b, 11 more G3.10d), 46 gene or treatment statements (G3.8c) and 11 step statements
+    # (G3.10c, 10 at the bar). Skeleton's `UnsignedLink.statement` is a function, not a link.
+    assert ra.readouts.statement_count == 73
+    assert ra.readouts.qualifying_link_count == 57
     assert ra.readouts.unsigned_link_count == 12
 
     # G3.1b filled MS from DisMech phenotypes and Open Targets genes.

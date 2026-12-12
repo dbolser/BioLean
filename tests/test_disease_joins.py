@@ -144,3 +144,33 @@ def test_rheumatoid_arthritis_treatment_links_name_checklist_drugs_and_model_ent
     for k in genes:
         agent, _, _, target = CLAIM.match(k["lean"]["claim"]).groups()
         assert f'def {agent} : Entity .gene := ⟨"{k["item_id"]}"' in src and f"def {target} :" in src, k["id"]
+
+
+def test_render_step_chains(tmp_path: Path) -> None:
+    from render_step_chains import render, stated
+
+    def write(name: str, links: list[dict], stated_names: list[str]) -> tuple[Path, Path]:
+        lp, sp = tmp_path / f"{name}.json", tmp_path / f"{name}.lean"
+        lp.write_text(json.dumps({"lean": {"namespace": "N"}, "links": links}), encoding="utf-8")
+        sp.write_text("".join(f"def {n} : Statement where\n" for n in stated_names), encoding="utf-8")
+        return lp, sp
+
+    def link(name: str, claim: str, checklist: str = "") -> dict:
+        return {"id": name, "checklist": checklist, "lean": {"name": name, "claim": claim}}
+
+    steps = write("steps", [link("a_b", ".effect a .pos (.process b)"), link("m_a", ".effect m .pos (.activity a)"),
+                            link("x_b", ".effect x .pos (.phenotype b)")], ["a_b", "m_a"])  # fmt: skip
+    symptoms = write("symptoms", [link("b_s", ".effect b .pos (.phenotype s)"), link("c_t", ".effect c .pos (.phenotype t)")],
+                     ["b_s", "c_t"])  # fmt: skip
+    joins = write("joins", [link("g_a", ".effect g .neg (.activity a)", "genes"), link("g_c", ".effect g .pos (.process c)", "genes"),
+                            link("d_b", ".effect d .neg (.process b)", "treatments")], ["g_a", "g_c", "d_b"])  # fmt: skip
+    out, counts = render(stated(*steps), stated(*symptoms), stated(*joins, "genes"), ["M"], "N", "test")
+    # Every suffix ending at a symptom, chained by the kind of its middle target; x_b has no statement.
+    assert "def chain_a_b_b_s :=\n  viaProcess (lit a_b) (lit b_s)" in out
+    assert "def chain_m_a_a_b_b_s :=\n  viaActivity (lit m_a) (viaProcess (lit a_b) (lit b_s))" in out
+    assert "x_b" not in out
+    # A gene in front of a path, and a gene straight onto a step that has a symptom link; no treatment chains.
+    assert "def chain_g_a_a_b_b_s :=\n  viaActivity (lit g_a) (viaProcess (lit a_b) (lit b_s))" in out
+    assert "def chain_g_c_c_t :=\n  viaProcess (lit g_c) (lit c_t)" in out
+    assert "d_b" not in out
+    assert counts == {"step_chains": 2, "gene_chains": 2, "gene_chains_through_a_step_link": 1}

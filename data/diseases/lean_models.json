@@ -14,9 +14,10 @@
       "lean_modules": [
         "BioLean.Lib.Diseases.RheumatoidArthritis",
         "BioLean.Lib.Diseases.RheumatoidArthritis.SymptomJoins",
-        "BioLean.Lib.Diseases.RheumatoidArthritis.Joins"
+        "BioLean.Lib.Diseases.RheumatoidArthritis.Joins",
+        "BioLean.Lib.Diseases.RheumatoidArthritis.Chains"
       ],
-      "notes": "G3.10 baseline: the DisMech skeleton from G3.3 (16 steps, 32 symptoms, 23 genes, 12 unsigned step-to-step links, no statements). Steps map to the checklist by DisMech name; symptoms and genes by exact HPO and HGNC id. No mapping file: nothing is hand-curated. G3.10b adds BioLean.Lib.Diseases.RheumatoidArthritis.SymptomJoins: one derivation per checklist symptom joined to the step that causes it (hand-written links in data/evidence/rheumatoid_arthritis_symptom_links.json, quotes from the G3.5 search); each is the statement alone, as the skeleton's step-to-step links have no statement. G3.8c adds BioLean.Lib.Diseases.RheumatoidArthritis.Joins: one statement per checklist treatment on the step (or symptom) it acts on (links in data/evidence/rheumatoid_arthritis_join_links.json); drugs match the checklist by their CHEMBL.COMPOUND id."
+      "notes": "G3.10 baseline: the DisMech skeleton from G3.3 (16 steps, 32 symptoms, 23 genes, 12 unsigned step-to-step links, no statements). Steps map to the checklist by DisMech name; symptoms and genes by exact HPO and HGNC id. No mapping file: nothing is hand-curated. G3.10b adds BioLean.Lib.Diseases.RheumatoidArthritis.SymptomJoins: one derivation per checklist symptom joined to the step that causes it (hand-written links in data/evidence/rheumatoid_arthritis_symptom_links.json, quotes from the G3.5 search); each is the statement alone, as the skeleton's step-to-step links have no statement. G3.8c adds BioLean.Lib.Diseases.RheumatoidArthritis.Joins: one statement per checklist treatment on the step (or symptom) it acts on (links in data/evidence/rheumatoid_arthritis_join_links.json); drugs match the checklist by their CHEMBL.COMPOUND id. G3.10c adds BioLean.Lib.Diseases.RheumatoidArthritis.Chains: the 12 DisMech step-to-step links signed and searched (data/evidence/rheumatoid_arthritis_step_links.json, statements in StepStatements), chained onto the symptom and gene joins by scripts/diseases/render_step_chains.py, one derivation per path of stated links ending at a symptom."
     },
     "atypical_hemolytic_uremic_syndrome": {
       "lean_modules": [
