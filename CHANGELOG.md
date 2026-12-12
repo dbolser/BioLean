@@ -2,6 +2,21 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-12 (G2.14: functions for the cells, with papers)
+
+- **Cells share: 64 of 576 (11.1 percent)**, up from 52 (9.0 percent). Both rule 4 imports were used, in order.
+- **GO annotations:** every human GAF line (not only the immune ones) whose extension says the term `occurs_in` one of
+  the 576 cells, and that cites a PMID, now gives `cell capable_of term` with that paper
+  (`BioLean/Lib/Immune/CellGOFunctions.lean`): 739 statements on 48 cells, 283 papers, mostly IDA and IMP. This adds
+  8 cells to the share. GO names few cells: the 48 are mostly broad types (macrophage, T cell, monocyte, microglia).
+- **CL `participates_in`:** 23 axioms on 22 cells, added as functions; 4 more cells.
+- **What limits the share now:** 185 cells with a definition paper and a marker still have no function from either
+  source. 23 cells have all three but no definition paper, so their lineage and markers carry none; GO doubled this
+  group (was 12) and it now holds neutrophil, B cell and dendritic cell.
+- **Not used, a measure question:** under CL's reading ("every cell of the type is capable of"), `capable_of` passes
+  down `is_a`, and all 173 of the remaining cells with a paper and a marker have an ancestor with a function. Counting
+  inherited functions would add them, but the paper would back the ancestor's statement, not the cell's.
+
 ## 2026-12-12 (C1: Lean build scale for the Reactome importer)
 
 At 20,000 synthetic statements shaped like the Reactome probe, one Lean module took 57.53 s

@@ -47,7 +47,8 @@ Notes on each list:
 
 `cells_stated.tsv` counts, per cell, the statements imported into `BioLean/Lib/Immune/Cells.lean` from
 the Cell Ontology's own axioms on that cell: `lineage` (is_a, develops_from), `markers` (has, lacks,
-high or low plasma membrane part; expresses) and `functions` (capable_of). Regenerate both, and print
+high or low plasma membrane part; expresses) and `functions` (capable_of, participates_in; `go_functions` counts
+those from GO annotations, below). Regenerate both, and print
 the cells share, with
 
     uv run python scripts/immunology/import_cl.py
@@ -61,9 +62,23 @@ Papers (task G2.12): a CL term's text definition (`def:` line) often cites paper
 `def_pmids` in `cells_stated.tsv` lists them; each is added, as a second evidence item (ECO:0000304, kind
 `review`), to every statement of that cell. `cells_pmid_years.tsv` pins their years (PubMed, fetched once;
 `--check` is offline). 358 of 576 cells cite at least one paper (329 distinct papers). **Cells share: 52 of
-576 (9.0 percent)** have lineage, a marker and a function, each with a paper (`with_all_paper`, checked by
-the kernel). Functions are the limit: only 87 of the 358 cells with a paper have one. A definition's paper
-supports the definition as a whole; whether it supports each statement is not checked (task G2.7).
+576 (9.0 percent)** at G2.12; 64 after G2.14, below. A definition's paper supports the definition as a whole;
+whether it supports each statement is not checked (task G2.7).
+
+Functions (task G2.14), in the board's rule 4 order:
+
+- **GO annotations.** Every line of the pinned human GAF (all of it, not only the immune lines) whose extension says
+  the term `occurs_in` one of the 576 cells, and that cites a PMID, gives `cell capable_of term`
+  (`BioLean/Lib/Immune/CellGOFunctions.lean`): 739 statements on 48 cells (24 had no CL function), 283 papers;
+  evidence items by GO code IDA 618, IMP 330, IGI 112, IPI 72, ISS 41, TAS 28, IEP 13, others 5. 418 ISS lines cite
+  only a GO_REF and are left out. `capable_of` is the class-level reading (a cell of the type did it); only the exact
+  cell is used, never its parent or children. These statements keep their own papers, not the definition's.
+- **CL `participates_in`** (RO:0000056): 23 axioms on 22 cells, now in `functions` (weaker than capable_of).
+
+**Cells share: 64 of 576 (11.1 percent)** (`with_all_paper`), up from 52: GO annotations add 8 cells, participates_in
+4. Cells with a function: 159 (was 113); with all three, paper or not: 87. The limits now: 185 cells with a definition
+paper and a marker still have no function, and 23 with all three have no definition paper, so their lineage and
+markers carry none (neutrophil, B cell, dendritic cell, granulocyte, alveolar macrophage, ...).
 
 ## GO annotations stated in Lean (task G2.3)
 
