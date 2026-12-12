@@ -40,6 +40,8 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | id | goal | measure | now |
 |---|---|---|---|
 | G1 | Formalise 90 percent of A-level biology in Lean | share of AQA 7402 knowledge rows (`data/alevel/spec.tsv`) whose claims all compile and, read back in English, say the whole row. OCR A and 200 mark-scheme points are checks we do not tune to | 12.6 percent: 38 of 301 AQA knowledge rows said whole by their compiled claims read back in English; 105 in part, 30 not at all, 128 with no claim (`scripts/coverage/g1.py`, Haiku judge, `docs/g1-judge.md`; a rerun moves it by about 2 rows). 37 of the 38 are in section 3.1, written row by row (G1.4: 37 of 53 rows; 181 of its 276 terms are local and no claim has evidence yet). 121 rows are topic headings; 12 (section 3.1) are judged against 73 pinned required facts, 58 stated. Before G1.4: 0.3 percent |
+| G2 | Capture 90 percent of human immunology, with evidence, in a formal model | the lowest of five shares, each stated in Lean with a paper: immune cells (CL, 576), processes (GO, 662), genes (GO annotation, 1,364), reactions (Reactome, 1,917), inborn errors (IUIS, 559); lists in `data/immunology/` | 13.4 percent, set by cells: cells 77 of 576 (13.4; 69 without mouse evidence), processes 258 of 662 (39.0), genes 1,364 of 1,364 (by construction), reactions 1,894 of 1,917 (98.8; 505 in full), inborn errors 344 of 559 (61.5). PRs 29 to 35, 39 and 43 |
+| G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 0 of 100 small. Parkinson's lowest share 0 (genes, treatments); steps 15.8 percent |
 | G2 | Capture 90 percent of human immunology, with evidence, in a formal model | the lowest of five shares, each stated in Lean with a paper: immune cells (CL, 576), processes (GO, 662), genes (GO annotation, 1,364), reactions (Reactome, 1,917), inborn errors (IUIS, 559); lists in `data/immunology/` | 12.0 percent, set by cells: cells 69 of 576 (12.0), processes 258 of 662 (39.0), genes 1,364 of 1,364 (by construction), reactions 1,894 of 1,917 (98.8; 505 in full), inborn errors 344 of 559 (61.5). PRs 29 to 35 and 39 |
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 0 of 100 small. Parkinson's lowest share 3.2 percent (symptoms, 4 of 124); steps 15.8, treatments 62.1, genes 73.3 percent |
 
@@ -80,10 +82,14 @@ Days 1 to 3:
   dendritic cell, alpha-beta T cell and 14 others have all three but no paper (`import_cl.py` prints them). Adapt the
   G3.5 search and checker (`scripts/evidence/link_evidence.py`, built for causal links) to one is_a and one marker statement per cell; a
   sound quote is a paper for that statement. Up to 18 cells. Skip if Dan allows the parent or child stand-in below.
-- **G2.17 Functions for the other 173 cells** (code). 173 cells (the script's count; the board said 185) with a
-  definition paper and a marker still have no function. G2.5 checked GO-CAM: its `occurs_in` a cell edges give 132
-  functions on 22 cells, but none of the 173 (all broad types that already had one). Next options: inherited
-  functions (Dan's call, Blocked), or a cell-function source keyed by fine CL types (CellMarker 2.0, HPA single cell).
+- **G2.17b Functions from the CL definitions' own text** (bulk, small; from G2.17). 177 cells with a paper and a marker
+  still have no function; no database states one. Their CL definitions often say what the cell does ("secretes
+  antibody", "presents antigen") and cite the paper. Sample 20 with a cheap model: extract one GO process per
+  definition, check it against the cited abstract, report agreement and how many cells it would add.
+- **G2.17c Human functions through GO's logical definitions** (code, small; from G2.17). Annotations to a GO term
+  defined on a cell (occurs_in, process has causal agent, results in movement of; go-plus) give `cell capable_of term`
+  with human papers. For the 185 it adds only basophil (chemotaxis, PMID 17082651), but it adds human evidence to cells
+  that now have only mouse functions; count that first.
 - **G2.7 note from G2.12:** CL definition papers are now attached to every statement of their cell
   (`BioLean.Lib.Immune.Cells`, ECO:0000304). Add them to G2.7's sample: does the paper support the
   definition, and the attached statement (an inferred is_a or a marker may not be in the paper)?
@@ -215,6 +221,12 @@ Any time:
 
 ## Blocked on Dan
 
+- **Do mouse papers count for the cells share (from G2.17)?** MGI's GO annotations give 8 more cells a function, each
+  stated for the cell in mouse with mouse evidence (share 69 to 77). The plan (2.3) proposed counting a human statement
+  only with a human paper or a mouse paper plus a transfer step, pending G2.4; many CL definition papers already
+  counted are mouse papers. Recommendation: yes for the cells layer, which is CL's species-neutral cell types, and print
+  the no-mouse number beside (pinned: `with_all_paper_no_mouse`).
+
 - **May a parent's or child's definition paper stand in for a cell's own (from G2.16)?** 18 immune cells with
   lineage, markers and a function have no paper on lineage or markers (neutrophil, granulocyte, dendritic cell,
   alpha-beta T cell, ...). Their own CL definitions cite only textbooks, GO curators or web pages. The paper of an is_a parent's definition
@@ -298,6 +310,10 @@ Any time:
 
 ## Done (last 7 days)
 
+- 2026-12-12 pull request 43 (G2.17, Opus 5.5): functions for the other cells. **Cells share 69 to 77 of 576 (13.4
+  percent); 69 without mouse evidence.** Rule 4 on the 185 cells with a paper and a marker but no function: CL axioms 0,
+  human GAF 0, GO-CAM 0, GO logical definitions 1, IEDB 1, HPA 0, CellMarker 0; MGI's mouse GAF 8. Imported MGI (917
+  statements on 69 cells, 466 papers), each stated for the cell in mouse with mouse evidence. 177 still have none.
 - 2026-12-12 pull request 45 (G3.6, Opus 5.5): cheap-model check for the evidence search on 20 Parkinson's links
   (12 program 12, 8 DisMech). **Rule 5 sample: Haiku is good enough.** As checker on program 12's 89 held-out
   quotes, Haiku agrees on 74 (kappa 0.66; 5 false sound), Sonnet on 72 (0.62; 8 false sound) at 9 times the cost.
