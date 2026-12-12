@@ -250,6 +250,9 @@ def test_full_text_server_error_falls_back_to_the_abstract(tmp_path: pathlib.Pat
     epmc = le.EuropePMC(cache, lambda url: (calls.append(url), fetch(url))[1])
     assert epmc.full_text("PMC1") is None and epmc.full_text("PMC1") is None
     assert len(calls) == 1  # within one run a failed full text is not asked for again
+    # but a copy another worker cached meanwhile is used
+    cache.put("http", le._key(f"{le.EPMC}/PMC1/fullTextXML"), {"url": "", "body": "<article/>"})
+    assert epmc.full_text("PMC1") == "<article/>" and len(calls) == 1
     # The failure is not cached: a later run asks again and gets the text.
     assert le.EuropePMC(cache, lambda url: "<article/>").full_text("PMC1") == "<article/>"
 

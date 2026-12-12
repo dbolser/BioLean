@@ -1,5 +1,5 @@
 """G2.2: the Cell Ontology import covers every G2 immune cell, and its summary agrees with the Lean it generated."""
-import csv, hashlib, pathlib, re, subprocess, sys
+import csv, hashlib, json, pathlib, re, subprocess, sys
 
 import pytest
 
@@ -337,3 +337,5 @@ def test_cell_quote_links_are_current():
     cached = import_cl.bl.CACHE / hashlib.sha256(import_cl.CL_URL.encode()).hexdigest()[:12] / 'cl.obo'
     if not cached.exists(): pytest.skip('cl.obo not cached; run scripts/immunology/import_cl.py once')
     subprocess.run([sys.executable, str(QUOTES), 'links', '--check'], check=True, capture_output=True)
+    links = json.loads((DATA / 'cell_quote_links.json').read_text())['links']
+    assert all(p.isdigit() for k in links for p in k['seed_pmids'])  # seeds are PMIDs, nothing else

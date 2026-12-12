@@ -260,10 +260,12 @@ class EuropePMC:
     def full_text(self, pmcid: str) -> str | None:
         """The full-text XML, or None when Europe PMC cannot serve it (the abstract is then all we read).
         A server error is not cached, so a later run asks again; within one run it is not asked twice."""
-        if pmcid in self.failed:
-            return None
+        url = f"{EPMC}/{pmcid}/fullTextXML"
+        if pmcid in self.failed:  # another worker may have cached it since: read the cache, never the server
+            hit = self.cache.get("http", _key(url))
+            return hit["body"] if hit is not None else None
         try:
-            return self._get(f"{EPMC}/{pmcid}/fullTextXML")
+            return self._get(url)
         except (urllib.error.URLError, TimeoutError) as e:  # HTTPError is a URLError
             self.failed.add(pmcid)
             print(f"Europe PMC: no full text for {pmcid} ({e}); using the abstract", file=sys.stderr)

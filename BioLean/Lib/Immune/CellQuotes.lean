@@ -74,7 +74,9 @@ def quoted_CL_0000789 : List Statement × List Statement × List Statement :=
 /-- gamma-delta T cell: lineage, markers, functions -/
 def quoted_CL_0000798 : List Statement × List Statement × List Statement :=
   ([qIsACellType CL_0000798 CL_0000084
-    [quote 20725107 2010 "However, at a more fundamental level only two genetically distinct T cell lineages exist: the γδ and αß T cell lineages." "not stated"]],
+    [quote 20725107 2010 "However, at a more fundamental level only two genetically distinct T cell lineages exist: the γδ and αß T cell lineages." "not stated",
+     quote 30976362 2019 "Two distinct types of T cells, αβT and γδT cells, express different types of T cell antigen receptors (TCRs), αβTCR and γδTCR, respectively, that are composed of different sets of somatically rearranged TCR chains and CD3 subunits." "not stated",
+     quote 31559018 2019 "Although γδ T cells comprise up to 10% of human peripheral blood T cells, questions remain regarding their role in disease states and T-cell receptor (TCR) clonal expansions." "human"]],
    [],
    [])
 
@@ -131,8 +133,7 @@ def quoted_CL_0000927 : List Statement × List Statement × List Statement :=
   ([],
    [],
    [qCapableOfProcess CL_0000927 GO_0032633
-    [quote 10779745 2000 "They also produce cytokines such as IL-4 and IFN-gamma, and, in regard to IL-4 production, V alpha 24+ CD4+ NKT cells produce more IL-4 than V alpha 24+ DN NKT cells." "human",
-     quote 40387952 2025 "CD4+NKT cells mainly produce Th2-like cytokines such as IL-4, whereas the CD4- (CD8+ and DN) subpopulations predominantly produce Th1-like cytokines like IFN-γ" "human"],
+    [quote 10779745 2000 "They also produce cytokines such as IL-4 and IFN-gamma, and, in regard to IL-4 production, V alpha 24+ CD4+ NKT cells produce more IL-4 than V alpha 24+ DN NKT cells." "human"],
    qMouseCapableOfProcess CL_0000927 GO_0032633
     [quote 10384104 1999 "While the role for CD4+ NK1.1+ T (NKT) cells in influencing this balance has been recognized based on their capacity to produce IL-4, it is unknown how IL-12 is produced in the innate immune system in which they participate." "mouse" (some Taxa.mouse)]])
 

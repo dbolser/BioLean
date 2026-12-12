@@ -143,15 +143,15 @@
     "8011279",
     "33324003",
     "31348891",
-    "C",
-    "(24890772, 'spleen v1.6', 'gene|protein', 'human')",
-    "(6364822, 'lymph-node v1.4', 'gene', 'human')",
-    "(6364822, 'lymph-node v1.4', 'protein', 'human')",
-    "T",
-    "(24890772, 'spleen v1.6', 'gene', 'human')",
-    "H",
-    "I",
-    "(24890772, 'spleen v1.6', 'protein', 'human')"
+    "24890772",
+    "25827019",
+    "31892341",
+    "6364822",
+    "20176268",
+    "7499277",
+    "9254656",
+    "10430621",
+    "12574355"
    ],
    "cell": "CL:0000236",
    "objects": {
@@ -173,17 +173,14 @@
    "meaning": "A cell with extensive dendritic processes found in the B cell areas (primary follicles and germinal centers) of lymphoid tissue. They are unrelated to the dendritic cell associated with T cells. Follicular dendritic cells have Fc receptors and C3b receptors, but unlike other dendritic cells, they do not process or present antigen in a way that allows recognition by T cells. Instead, they hold antigen in the form of immune complexes on their surfaces for long periods and can present antigen to B cells during an immune response.",
    "seed_pmids": [
     "24437401",
-    "C",
-    "(18261920, 'lymph-node v1.4', 'gene|protein', 'human|mouse|rat')",
-    "S",
-    "(20126587, 'spleen v1.6', 'gene', 'human')",
-    "T",
-    "(20126587, 'spleen v1.6', 'protein', 'human')",
-    "V",
-    "A",
-    "P",
-    "(18261920, 'lymph-node v1.4', 'protein', 'human|mouse|rat')",
-    "F"
+    "18261920",
+    "18838918",
+    "20126587",
+    "21394653",
+    "21435450",
+    "25827019",
+    "30988302",
+    "26683154"
    ],
    "cell": "CL:0000442",
    "objects": {
@@ -215,8 +212,8 @@
     "28845904",
     "33681216",
     "34302064",
-    "S",
-    "(11438475, 'lymph-node v1.4', 'protein', 'human')"
+    "11438475",
+    "29150219"
    ],
    "cell": "CL:0000451",
    "objects": {
@@ -283,10 +280,10 @@
     "22343568",
     "31348891",
     "20018251",
-    "S",
-    "(32079746, 'thymus v1.5', 'gene', 'human')",
-    "C",
-    "V"
+    "32079746",
+    "23991106",
+    "30321456",
+    "12393390"
    ],
    "cell": "CL:0000576",
    "objects": {
@@ -471,12 +468,12 @@
     "36907685",
     "38166256",
     "34062119",
-    "C",
-    "(31892341, 'spleen v1.6', 'gene|protein', 'human')",
+    "31892341",
     "33815406",
     "23871208",
     "1402688",
-    "2784196"
+    "2784196",
+    "7504010"
    ],
    "cell": "CL:0000625",
    "objects": {
@@ -500,18 +497,18 @@
    "need": 1,
    "meaning": "An achromatic cell of the myeloid or lymphoid lineages capable of ameboid movement, found in blood or other tissue. Also called: leucocyte; WBC; white blood cell.",
    "seed_pmids": [
-    "S",
-    "(9415041, 'spleen v1.6', 'protein', 'human|rat')",
-    "C",
-    "(9415041, 'spleen v1.6', 'gene', 'human|rat')",
-    "A",
-    "M",
+    "9415041",
+    "17944899",
+    "31892341",
     "12082081",
     "31745336",
     "1448173",
     "1448174",
     "1676048",
-    "1715889"
+    "1715889",
+    "3086451",
+    "16985175",
+    "27231345"
    ],
    "cell": "CL:0000738",
    "objects": {
@@ -548,14 +545,14 @@
     "12560239",
     "15514007",
     "7880385",
-    "C",
-    "(22197976, 'spleen v1.6', 'protein', 'human|mouse')",
-    "E",
-    "F",
-    "M",
+    "22197976",
+    "24562309",
+    "25827019",
     "37433790",
     "21178006",
-    "30911105"
+    "30911105",
+    "10085024",
+    "11316806"
    ],
    "cell": "CL:0000775",
    "objects": {
@@ -624,11 +621,8 @@
    "need": 1,
    "meaning": "A CD8-positive, alpha-beta T cell that is capable of killing target cells in an antigen specific manner with the phenotype perforin-positive and granzyme B-positive. Also called: CD8-positive, alpha-beta cytotoxic T lymphocyte; CD8-positive, alpha-beta cytotoxic T-cell; CD8-positive, alpha-beta cytotoxic T-lymphocyte.",
    "seed_pmids": [
-    "C",
-    "(30824527, 'spleen v1.6', 'protein', 'human')",
-    "G",
-    "(30824527, 'spleen v1.6', 'gene', 'human')",
-    "P",
+    "30824527",
+    "31892341",
     "29093272"
    ],
    "cell": "CL:0000794",
@@ -652,16 +646,13 @@
    "seed_pmids": [
     "20725107",
     "32066951",
-    "S",
-    "(24489097, 'thymus v1.5', 'gene', 'human')",
-    "C",
-    "(24489097, 'thymus v1.5', 'protein', 'human')",
-    "T",
-    "(27521270, 'spleen v1.6', 'gene', 'human|mouse')",
-    "(31559018, 'lymph-node v1.4', 'gene', '')",
-    "(31559018, 'lymph-node v1.4', 'protein', '')",
-    "L",
-    "F"
+    "24489097",
+    "32079746",
+    "27521270",
+    "31892341",
+    "31559018",
+    "30976362",
+    "9497295"
    ],
    "cell": "CL:0000798",
    "objects": {
@@ -775,13 +766,8 @@
    "meaning": "A thymocyte expressing the alpha-beta T cell receptor complex as well as both the CD4 and CD8 coreceptors. Also called: double-positive, alpha-beta immature T lymphocyte; DP cell; DP thymocyte.",
    "seed_pmids": [
     "12415312",
-    "C",
-    "(30949166, 'thymus v1.5', 'protein', 'human')",
-    "U",
-    "(30949166, 'thymus v1.5', 'gene', 'human')",
-    "S",
-    "E",
-    "(30949166, 'thymus v1.5', 'gene|protein', 'human')",
+    "30949166",
+    "32079746",
     "21487392",
     "14707049",
     "18619870",
@@ -880,12 +866,12 @@
     "15578096",
     "26501424",
     "29769249",
-    "C",
-    "(23260195, 'spleen v1.6', 'protein', 'human')",
-    "(29180490, 'lymph-node v1.4', 'protein', 'human')",
-    "(29180490, 'lymph-node v1.4', 'gene', 'human')",
-    "I",
-    "(23260195, 'spleen v1.6', 'gene|protein', 'human')"
+    "23260195",
+    "26122357",
+    "31892341",
+    "29180490",
+    "12540904",
+    "23636058"
    ],
    "cell": "CL:0000815",
    "objects": {
@@ -912,12 +898,12 @@
     "20839338",
     "17582343",
     "37442242",
-    "C",
-    "(30243574, 'bone-marrow v1.6', 'gene|protein', 'human')",
-    "(30243574, 'bone-marrow v1.6', 'protein', 'human')",
-    "I",
-    "(30243574, 'bone-marrow v1.6', 'gene', 'human')",
-    "M"
+    "30243574",
+    "16428437",
+    "10518929",
+    "18329372",
+    "14744935",
+    "8202488"
    ],
    "cell": "CL:0000817",
    "objects": {

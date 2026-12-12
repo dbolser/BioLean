@@ -98,7 +98,7 @@ def seeds(c, what, built, children):
     parents = [o for r, o, *_ in facts[c]['lineage'] if r == 'is_a']
     kin = [p for k in (parents if what == 'is_a' else []) + children.get(c, [])
            for p in ic.def_refs(terms[k]) if isinstance(p, int)]
-    hubp = [p for _, ev in sorted(hub.get(c, {}).items()) for p, *_ in ev]
+    hubp = [p for _, (_, ev) in sorted(hub.get(c, {}).items()) for p, *_ in ev]  # hub: {gene: (symbol, evidence)}
     fn = collections.Counter(p for d in (gofn, mousefn) for ev in d.get(c, {}).values() for p, *_ in ev)
     fn.update(p for ev in ldfn.get(c, {}).values() for p, *_ in ev)
     gop = [p for p, _ in sorted(fn.items(), key=lambda x: (-x[1], x[0]))]  # papers annotating most functions first
@@ -166,7 +166,7 @@ def confirmed(links, haiku, opus, rejected=()):
     """Rows of QUOTES: quotes both Haiku and Opus marked sound and supporting, for the object Opus names, less the
     (link, pmid) pairs in `rejected`."""
     by_id, rejected = {k['id']: k for k in links}, set(rejected)
-    hk = {(r['link'], r['pmid'], r['quote']): r for r in haiku if r['sound'] == 'yes'}
+    hk = {(r['link'], r['pmid'], r['quote']): r for r in haiku if r['sound'] == 'yes' and r['mark'] == 'supports'}
     out = []
     for r in opus:
         h = hk.get((r['link'], r['pmid'], r['quote']))
