@@ -806,3 +806,62 @@ How the rows were written, for the next sections:
 
 - Model calls: none paid. About 380 selector calls, 130 Haiku and 120 Opus judge calls, and 1 Opus reviewer, all
   answered by subagents.
+
+## Section 3.6, plain rows (task G1.9e; Opus as writer)
+
+**Answer: all 14 plain rows of section 3.6 (organisms respond to changes in their internal and external environments)
+are said whole, by Haiku and by Opus, and G1 goes from 44.2 to 48.5 percent (133 to 146 of 301), after G1.9d's 3.5.** 120 claims in
+`data/alevel/written/aqa-3.6.tsv`, all compiled at the first build. The other 28 of 3.6's 42 knowledge rows are
+headings and wait for their required facts (G1.13f).
+
+| section 3.6 | rows | whole (Haiku) | whole (Opus) |
+|---|---:|---:|---:|
+| plain rows | 14 | 14 | 14 |
+| heading rows judged as plain | 19 | 2 | 0 |
+
+The two heading rows Haiku calls whole (3.6.4.1-2, why core temperature and pH must be steady; 3.6.4.2-1, what changes
+blood glucose) were whole before G1.9e. The judges give the same verdict on 30 of 33 judgeable rows.
+
+**The gain of 13 rows:** the 14 plain rows (none was whole before; five had been "no" or "in part" from textbook
+claims), and 3.1.2-1 and the heading row 3.1.4.2-5, which the selector rerun moved to whole; less 3.1.6-5 (Haiku only),
+the heading row 3.2.3-6, and 3.5.3-5. That last is a plain row of 3.5 (NPP = GPP - R): the rerun gave it one more claim
+and both judges now say the subtraction is never stated, which the core cannot say (G1.9d, "equations are stated as
+signs only"); it is noise on a borderline row, not a fault in the claims. The heading row 3.6.3-6 and 3.8.4.1-6 lost
+their claims and so their verdicts. Required facts stated in 3.1: 63 of 73, unchanged.
+
+**Merged second.** G1.9d (3.5, PR 65) merged while this ran. The rebase took main's judge files, and the selector
+(162 rows), the Haiku judge (41 stale rows) and Opus (on 3.6 and the changed rows of 3.1 to 3.5: 42 calls) were rerun
+on top. Before the rebase, on G1.9b's main, the same claims gave 112 to 125.
+
+**Review of the claims (bare claims are universal).** One Opus reviewer read the claims as universals and found 23
+points; 20 were fixed and 3 declined. The false ones: "a generator potential is a depolarisation" (rods and cones
+hyperpolarise; now said in a Pacinian corpuscle), "insulin raises glucose channels in every target cell" (not in liver,
+whose GLUT2 insulin does not move; the local term is now a muscle or fat cell that insulin acts on), "every skeletal
+muscle pulls on the skeleton" (facial muscles, sphincters; now said of a muscle of an antagonistic pair), "every
+antagonistic pair is two muscles" (quadriceps against hamstrings; now muscles or muscle groups), and osmoregulation
+said of every organism (protists and plants have no blood; now in Mammalia). Also fixed: glucagon's effects now in a
+hepatocyte, "a glucose channel protein is a channel protein" (GLUT4 is a carrier; now a membrane transport protein,
+keeping AQA's name), the threshold and all-or-nothing claims scoped to a neurone and to stimuli above the threshold,
+and three gaps closed (the two muscles act in opposite directions and one relaxes as the other pulls; glucagon raises
+gluconeogenesis from glycerol and from amino acids by name; kinesis is not movement towards or away from the
+stimulus). Declined: Magnoliopsida is NCBI's flowering plants (3398), "a growth factor takes part in regulating growth in
+other tissues" does not deny it acts in growing regions, and "in most cases" was kept on temperature and conduction
+speed.
+
+**Two ids read back wrong.** An id reused from the textbook rounds reads back with its pinned ontology label, not the
+textbook's: PR:000009054 is "insulin" in the textbook Lean but "preproinsulin" when read back, and UBERON:0001134 is
+"skeletal muscle tissue". Check a reused id's read-back before using it. Replaced by CHEBI:145810 (insulin) and
+UBERON:0014892 (skeletal muscle organ).
+
+**Route.** As for 3.4 (commands above), all through subagents, no `claude -p`: 8 Haiku batches for the selector (178
+rows, then 13 after a label fix), 4 Haiku batches for the judge (59 stale rows), and Opus on 3.6 (33 rows) and on the
+changed rows of 3.2 (10), 3.3 (4) and 3.4 (4). One call in each of two runs came back missing and was rerun.
+
+How the rows were written, for the next sections:
+
+- Hormone action is a chain of three claims: the hormone `molint` its receptor, the target cell's plasma membrane
+  `has part` the receptor, and `mediatedBy` from the hormone to a process by way of an enzyme's `.activity`.
+- Negative feedback is the core's `.homeostasis` form for a held quality, plus two signed effects (the departure sets
+  off the feedback; the feedback lowers the departure).
+- The all-or-nothing rule is two null claims (`noEffect`): a subthreshold depolarisation gives no action potential, and
+  stimulus strength above the threshold does not change its size.

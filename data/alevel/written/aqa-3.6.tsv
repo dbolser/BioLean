@@ -1,0 +1,121 @@
+id	rows	claim	text
+aqa-3.6.1.1-1.a	3.6.1.1-1	.rel #isa @response_env @response_to_stimulus	A response to a change in the environment is a response to a stimulus
+aqa-3.6.1.1-1.b	3.6.1.1-1	.rel #cap @organisms @response_env	Living organisms can respond to changes in their environment
+aqa-3.6.1.1-1.c	3.6.1.1-1	.rel #part @response_env @detection_of_stimulus	Responding to a change includes detecting it
+aqa-3.6.1.1-1.d	3.6.1.1-1	.quant .most (.effect @response_env .pos (.phenotype @survival))	Responding to a change in the environment usually raises the organism's chance of survival
+aqa-3.6.1.1-2.a	3.6.1.1-2	.rel #isa @tropism @response_to_stimulus	A tropism is a response to a stimulus
+aqa-3.6.1.1-2.b	3.6.1.1-2	.effect @directional_stimulus .pos (.process @tropism)	A stimulus from one direction brings about a tropism
+aqa-3.6.1.1-2.c	3.6.1.1-2	.rel #part (@tropism.inCtx { taxon := @magnoliopsida }) @gf_transport	A tropism in a flowering plant includes growth factors moving from growing regions to other tissues
+aqa-3.6.1.1-2.d	3.6.1.1-2	.rel #out @gf_synthesis @plant_growth_factor	Growth factor synthesis makes a plant growth factor
+aqa-3.6.1.1-2.e	3.6.1.1-2	.quant .most (.rel #occurs @gf_synthesis @growing_region)	Plant growth factors are mostly made in growing regions
+aqa-3.6.1.1-2.f	3.6.1.1-2	.rel #in @gf_transport @plant_growth_factor	What moves is a plant growth factor
+aqa-3.6.1.1-2.g	3.6.1.1-2	.rel #particip @plant_growth_factor (@regulation_of_growth.inCtx { anatomy := @other_plant_tissue })	In the other tissues the growth factor regulates growth
+aqa-3.6.1.1-2.h	3.6.1.1-2	.rel #part @tropism @regulation_of_growth	A tropism includes regulating growth
+aqa-3.6.1.1-2.i	3.6.1.1-2	.rel #isa @iaa @plant_growth_factor	IAA is a plant growth factor
+aqa-3.6.1.1-2.j	3.6.1.1-2	.rel #isa @phototropism @tropism	Phototropism is a tropism
+aqa-3.6.1.1-2.k	3.6.1.1-2	.rel #isa @gravitropism @tropism	Gravitropism is a tropism
+aqa-3.6.1.1-4.a	3.6.1.1-4	.rel #isa @taxis @simple_response	A taxis is a simple response
+aqa-3.6.1.1-4.b	3.6.1.1-4	.rel #isa @kinesis @simple_response	A kinesis is a simple response
+aqa-3.6.1.1-4.c	3.6.1.1-4	.rel #isa @simple_response @response_to_stimulus	A simple response is a response to a stimulus
+aqa-3.6.1.1-4.d	3.6.1.1-4	.rel #hasp @taxis @motile_organism	A taxis is made by a motile organism or cell
+aqa-3.6.1.1-4.d2	3.6.1.1-4	.rel #hasp @kinesis @motile_organism	A kinesis is made by a motile organism or cell
+aqa-3.6.1.1-4.e	3.6.1.1-4	.rel #part @taxis @directional_movement	A taxis is movement towards or away from the stimulus
+aqa-3.6.1.1-4.e2	3.6.1.1-4	.effect @directional_stimulus .pos (.process @taxis)	A taxis is a response to a stimulus from one direction
+aqa-3.6.1.1-4.f	3.6.1.1-4	.rel #part @kinesis @rate_change	A kinesis is a change in speed of movement or rate of turning
+aqa-3.6.1.1-4.f2	3.6.1.1-4	.notRel #part @kinesis @directional_movement	A kinesis is not movement towards or away from the stimulus
+aqa-3.6.1.1-4.g	3.6.1.1-4	.effect @taxis .pos (.phenotype @favourable_time)	A taxis keeps the organism in favourable surroundings
+aqa-3.6.1.1-4.h	3.6.1.1-4	.effect @kinesis .pos (.phenotype @favourable_time)	A kinesis keeps the organism in favourable surroundings
+aqa-3.6.1.2-3.a	3.6.1.2-3	.rel #part (@plasma_membrane.inCtx { anatomy := @pacinian, cellType := @sensory_neuron }) @stretch_channel	The membrane of the sensory neurone in a Pacinian corpuscle has stretch-mediated sodium ion channels
+aqa-3.6.1.2-3.b	3.6.1.2-3	.rel #isa @stretch_channel @channel_protein	A stretch-mediated sodium ion channel is a channel protein
+aqa-3.6.1.2-3.c	3.6.1.2-3	.rel #cap @pacinian @mech_detection	A Pacinian corpuscle detects mechanical stimuli
+aqa-3.6.1.2-3.d	3.6.1.2-3	.effect @pressure .pos (.process (@channel_deformation.inCtx { anatomy := @pacinian }))	Pressure on the corpuscle deforms its stretch-mediated sodium ion channels
+aqa-3.6.1.2-3.e	3.6.1.2-3	.effect @channel_deformation .pos (.phenotype @na_permeability)	Deforming the channels makes the membrane more permeable to sodium ions
+aqa-3.6.1.2-3.f	3.6.1.2-3	.mediatedBy (@channel_deformation.inCtx { anatomy := @pacinian }) .pos (.process @generator_potential) (.process @na_import)	The deformation sets up a generator potential by letting sodium ions in
+aqa-3.6.1.2-3.g	3.6.1.2-3	.rel #isa (@generator_potential.inCtx { anatomy := @pacinian }) @depolarization	In a Pacinian corpuscle a generator potential is a depolarisation
+aqa-3.6.2.1-3.a	3.6.2.1-3	.effect @vgsc .pos (.phenotype @na_permeability)	Voltage-gated sodium channels opening raises the membrane's permeability to sodium ions
+aqa-3.6.2.1-3.b	3.6.2.1-3	.effect @na_permeability .pos (.process @depolarization)	Higher permeability to sodium ions depolarises the membrane
+aqa-3.6.2.1-3.c	3.6.2.1-3	.rel #part @action_potential @depolarization	An action potential includes a depolarisation
+aqa-3.6.2.1-3.d	3.6.2.1-3	.mediatedBy @na_permeability .pos (.process @action_potential) (.process @depolarization)	The change in permeability generates an action potential by way of depolarisation
+aqa-3.6.2.1-3.e	3.6.2.1-3	.rel #after (@action_potential.inCtx { cellType := @neuron }) @threshold_depol	A neurone action potential follows depolarisation to the threshold
+aqa-3.6.2.1-3.f	3.6.2.1-3	.noEffect @subthreshold (.process @action_potential)	A depolarisation below the threshold, not summed with others, gives no action potential
+aqa-3.6.2.1-3.g	3.6.2.1-3	.rel #char @action_potential @all_or_nothing	An action potential is an all-or-nothing response
+aqa-3.6.2.1-3.h	3.6.2.1-3	.noEffect @stimulus_strength (.phenotype @ap_size)	A stronger stimulus does not give a bigger action potential
+aqa-3.6.2.1-3.i	3.6.2.1-3	.effect @stimulus_strength .pos (.phenotype @ap_frequency)	A stronger stimulus gives more action potentials in a given time
+aqa-3.6.2.1-6.a	3.6.2.1-6	.effect @myelin_sheath .pos (.phenotype @conduction_speed)	A myelin sheath speeds conduction of a nerve impulse
+aqa-3.6.2.1-6.b	3.6.2.1-6	.mediatedBy @myelin_sheath .pos (.phenotype @conduction_speed) (.process @saltatory)	It does so by saltatory conduction
+aqa-3.6.2.1-6.c	3.6.2.1-6	.rel #occurs @saltatory @myelinated_axon	Saltatory conduction happens in a myelinated axon
+aqa-3.6.2.1-6.d	3.6.2.1-6	.rel #surrounded @myelinated_axon @myelin_sheath	A myelinated axon is wrapped in a myelin sheath
+aqa-3.6.2.1-6.e	3.6.2.1-6	.rel #part @myelinated_axon @node_of_ranvier	A myelinated axon has nodes of Ranvier
+aqa-3.6.2.1-6.f	3.6.2.1-6	.rel #part @saltatory (@action_potential.inCtx { component := @node_of_ranvier })	In saltatory conduction action potentials occur at the nodes
+aqa-3.6.2.1-6.g	3.6.2.1-6	.notRel #occurs @action_potential @internode	No action potential occurs in the myelinated stretch between nodes
+aqa-3.6.2.1-6.h	3.6.2.1-6	.effect @axon_diameter .pos (.phenotype @conduction_speed)	A wider axon conducts an impulse faster
+aqa-3.6.2.1-6.i	3.6.2.1-6	.quant .most (.effect @temp_rise .pos (.phenotype @conduction_speed))	A rise in temperature usually speeds conduction
+aqa-3.6.3-1.a	3.6.3-1	.count @antagonistic_pair @muscle_or_group 2	An antagonistic pair is two muscles or muscle groups
+aqa-3.6.3-1.b	3.6.3-1	.quant .most (.rel #partof @skeletal_muscle @antagonistic_pair)	Most skeletal muscles work in antagonistic pairs
+aqa-3.6.3-1.c	3.6.3-1	.rel #cap (@skeletal_muscle.refine #partof @antagonistic_pair) @muscle_pull	A muscle of an antagonistic pair can pull on the skeleton
+aqa-3.6.3-1.d	3.6.3-1	.notRel #cap @skeletal_muscle @muscle_push	A skeletal muscle cannot push
+aqa-3.6.3-1.e	3.6.3-1	.rel #hasp @muscle_pull @skeleton	The pull acts on the skeleton
+aqa-3.6.3-1.f	3.6.3-1	.rel #char @skeleton @incompressible	The skeleton is incompressible
+aqa-3.6.3-1.g	3.6.3-1	.mediatedBy @muscle_pull .pos (.phenotype @antagonist_length) (.process @joint_movement)	One muscle pulling stretches the relaxed other one, by moving the joint
+aqa-3.6.3-1.h	3.6.3-1	.rel #char @antagonistic_pair @opposite_action	The two muscles of a pair pull in opposite directions about a joint
+aqa-3.6.3-1.i	3.6.3-1	.quant .most (.rel #during @antagonist_relaxation @muscle_pull)	While one muscle pulls, the other usually relaxes
+aqa-3.6.3-1.j	3.6.3-1	.effect @incompressible .pos (.phenotype @movement_from_pull)	An incompressible skeleton lets the pull move the body
+aqa-3.6.4.1-1.a	3.6.4.1-1	.rel #hasp (@homeostatic_process.inCtx { taxon := @mammalia }) @control_system	Homeostasis in mammals involves physiological control systems
+aqa-3.6.4.1-1.b	3.6.4.1-1	.homeostasis (@control_system.refine #particip @homeostatic_process) (.phenotype @internal_env)	A physiological control system keeps internal conditions near a set point
+aqa-3.6.4.1-1.c	3.6.4.1-1	.effect (@control_system.refine #particip @homeostatic_process) .neg (.phenotype @internal_fluctuation)	It keeps the changes in internal conditions small
+aqa-3.6.4.1-4.a	3.6.4.1-4	.effect @deviation .pos (.process @negative_feedback)	A departure from the original level sets off negative feedback
+aqa-3.6.4.1-4.b	3.6.4.1-4	.effect @negative_feedback .neg (.phenotype @deviation)	Negative feedback brings the system back towards its original level
+aqa-3.6.4.1-4.c	3.6.4.1-4	.rel #isa @negative_feedback @biological_regulation	Negative feedback is a kind of regulation
+aqa-3.6.4.1-4.d	3.6.4.1-1;3.6.4.1-4	.rel #part @homeostatic_process @negative_feedback	Homeostasis works by negative feedback
+aqa-3.6.4.1-5.a	3.6.4.1-5	.rel #isa @fb_rise @negative_feedback	Correcting a rise is negative feedback
+aqa-3.6.4.1-5.b	3.6.4.1-5	.rel #isa @fb_fall @negative_feedback	Correcting a fall is negative feedback
+aqa-3.6.4.1-5.c	3.6.4.1-5	.rel #isa @rise_above @deviation	A rise above the original level is a departure from it
+aqa-3.6.4.1-5.d	3.6.4.1-5	.rel #isa @fall_below @deviation	A fall below the original level is a departure from it
+aqa-3.6.4.1-5.e	3.6.4.1-5	.effect @rise_above .pos (.process @fb_rise)	A rise sets off the mechanism for rises
+aqa-3.6.4.1-5.f	3.6.4.1-5	.effect @fb_rise .neg (.phenotype @rise_above)	That mechanism corrects the rise
+aqa-3.6.4.1-5.g	3.6.4.1-5	.effect @fall_below .pos (.process @fb_fall)	A fall sets off the mechanism for falls
+aqa-3.6.4.1-5.h	3.6.4.1-5	.effect @fb_fall .neg (.phenotype @fall_below)	That mechanism corrects the fall
+aqa-3.6.4.1-5.i	3.6.4.1-5	.effect @separate_mechanisms .pos (.phenotype @degree_of_control)	Separate mechanisms for departures in each direction give tighter control
+aqa-3.6.4.2-3.a	3.6.4.2-3	.rel #molint @insulin @insulin_receptor	Insulin binds the insulin receptor
+aqa-3.6.4.2-3.b	3.6.4.2-3	.rel #isa @insulin_receptor @receptor_protein	The insulin receptor is a receptor protein
+aqa-3.6.4.2-3.c	3.6.4.2-3	.rel #part (@plasma_membrane.inCtx { cellType := @insulin_target }) @insulin_receptor	Target cells of insulin have insulin receptors in their cell-surface membrane
+aqa-3.6.4.2-3.d	3.6.4.2-3	.rel #isa @glucose_channel @transport_protein	A glucose channel protein is a membrane transport protein
+aqa-3.6.4.2-3.e	3.6.4.2-3	.effect @insulin .pos (.amount (@glucose_channel.inCtx { cellType := @insulin_target, component := @plasma_membrane }))	Insulin raises the number of glucose channel proteins in the target cells' surface membrane
+aqa-3.6.4.2-3.f	3.6.4.2-3	.mediatedBy @insulin .pos (.amount (@glucose_channel.inCtx { cellType := @insulin_target, component := @plasma_membrane })) (.activity @insulin_receptor)	It does so through its receptor
+aqa-3.6.4.2-3.g	3.6.4.2-3	.effect (@glucose_channel.inCtx { component := @plasma_membrane }) .pos (.process @glucose_import)	Glucose channel proteins in the surface membrane let glucose into the cell
+aqa-3.6.4.2-3.h	3.6.4.2-3	.mediatedBy @insulin .pos (.process (@glucose_import.inCtx { cellType := @insulin_target })) (.amount (@glucose_channel.inCtx { cellType := @insulin_target, component := @plasma_membrane }))	So insulin controls how much glucose target cells take up
+aqa-3.6.4.2-3.i	3.6.4.2-3	.rel #isa @glycogen_synthase @enzyme	Glycogen synthase is an enzyme
+aqa-3.6.4.2-3.j	3.6.4.2-3	.rel #cap @glycogen_synthase @glycogenesis	Glycogen synthase makes glycogen
+aqa-3.6.4.2-3.k	3.6.4.2-3	.quant .most (.rel #in @glycogenesis @glucose)	Glycogenesis usually starts from glucose
+aqa-3.6.4.2-3.l	3.6.4.2-3	.rel #out @glycogenesis @glycogen	Glycogenesis gives glycogen
+aqa-3.6.4.2-3.m	3.6.4.2-3	.effect @insulin .pos (.activity @glycogen_synthase)	Insulin activates glycogen synthase
+aqa-3.6.4.2-3.n	3.6.4.2-3	.mediatedBy @insulin .pos (.process @glycogenesis) (.activity @glycogen_synthase)	So insulin speeds the conversion of glucose to glycogen
+aqa-3.6.4.2-4.a	3.6.4.2-4	.rel #molint @glucagon @glucagon_receptor	Glucagon binds the glucagon receptor
+aqa-3.6.4.2-4.b	3.6.4.2-4	.rel #isa @glucagon_receptor @receptor_protein	The glucagon receptor is a receptor protein
+aqa-3.6.4.2-4.c	3.6.4.2-4	.rel #part (@plasma_membrane.inCtx { cellType := @glucagon_target }) @glucagon_receptor	Target cells of glucagon have glucagon receptors in their cell-surface membrane
+aqa-3.6.4.2-4.d	3.6.4.2-4;3.6.4.2-5	.rel #isa @glycogen_phosphorylase @enzyme	Glycogen phosphorylase is an enzyme
+aqa-3.6.4.2-4.e	3.6.4.2-4;3.6.4.2-5	.rel #cap @glycogen_phosphorylase @glycogenolysis	Glycogen phosphorylase breaks down glycogen
+aqa-3.6.4.2-4.f	3.6.4.2-4;3.6.4.2-5	.rel #in @glycogenolysis @glycogen	Glycogenolysis starts from glycogen
+aqa-3.6.4.2-4.g	3.6.4.2-4;3.6.4.2-5	.rel #out (@glycogenolysis.inCtx { cellType := @hepatocyte }) @glucose	In liver cells glycogenolysis gives glucose
+aqa-3.6.4.2-4.h	3.6.4.2-4	.effect @glucagon .pos (.activity (@glycogen_phosphorylase.inCtx { cellType := @hepatocyte }))	Glucagon activates glycogen phosphorylase in liver cells
+aqa-3.6.4.2-4.i	3.6.4.2-4	.mediatedBy @glucagon .pos (.process (@glycogenolysis.inCtx { cellType := @hepatocyte })) (.activity (@glycogen_phosphorylase.inCtx { cellType := @hepatocyte }))	So glucagon speeds the breakdown of glycogen in liver cells
+aqa-3.6.4.2-4.j	3.6.4.2-4	.rel #isa @gng_enzyme @enzyme	An enzyme of gluconeogenesis is an enzyme
+aqa-3.6.4.2-4.k	3.6.4.2-4	.rel #particip @gng_enzyme @gluconeogenesis	It takes part in gluconeogenesis
+aqa-3.6.4.2-4.l	3.6.4.2-4	.rel #isa @gng_glycerol @gluconeogenesis	Making glucose from glycerol is gluconeogenesis
+aqa-3.6.4.2-4.m	3.6.4.2-4	.rel #in @gng_glycerol @glycerol	It starts from glycerol
+aqa-3.6.4.2-4.n	3.6.4.2-4	.rel #out @gng_glycerol @glucose	It gives glucose
+aqa-3.6.4.2-4.o	3.6.4.2-4	.rel #isa @gng_aa @gluconeogenesis	Making glucose from amino acids is gluconeogenesis
+aqa-3.6.4.2-4.p	3.6.4.2-4	.rel #in @gng_aa @proteinogenic_aa	It starts from amino acids
+aqa-3.6.4.2-4.q	3.6.4.2-4	.rel #out @gng_aa @glucose	It gives glucose
+aqa-3.6.4.2-4.r	3.6.4.2-4	.effect @glucagon .pos (.activity (@gng_enzyme.inCtx { cellType := @hepatocyte }))	Glucagon activates the enzymes specific to gluconeogenesis in liver cells
+aqa-3.6.4.2-4.s	3.6.4.2-4	.mediatedBy @glucagon .pos (.process (@gluconeogenesis.inCtx { cellType := @hepatocyte })) (.activity (@gng_enzyme.inCtx { cellType := @hepatocyte }))	So glucagon speeds gluconeogenesis in liver cells
+aqa-3.6.4.2-4.t	3.6.4.2-4	.effect @glucagon .pos (.process (@gng_glycerol.inCtx { cellType := @hepatocyte }))	Glucagon speeds glucose formation from glycerol
+aqa-3.6.4.2-4.u	3.6.4.2-4	.effect @glucagon .pos (.process (@gng_aa.inCtx { cellType := @hepatocyte }))	Glucagon speeds glucose formation from amino acids
+aqa-3.6.4.2-5.a	3.6.4.2-5	.rel #molint @adrenaline @adrenergic_receptor	Adrenaline binds adrenergic receptors
+aqa-3.6.4.2-5.b	3.6.4.2-5	.rel #isa @adrenergic_receptor @receptor_protein	An adrenergic receptor is a receptor protein
+aqa-3.6.4.2-5.c	3.6.4.2-5	.rel #part (@plasma_membrane.inCtx { cellType := @adrenaline_target }) @adrenergic_receptor	Target cells of adrenaline have adrenergic receptors in their cell-surface membrane
+aqa-3.6.4.2-5.d	3.6.4.2-5	.effect @adrenaline .pos (.activity @glycogen_phosphorylase)	Adrenaline activates glycogen phosphorylase
+aqa-3.6.4.2-5.e	3.6.4.2-5	.mediatedBy @adrenaline .pos (.process @glycogenolysis) (.activity @glycogen_phosphorylase)	So adrenaline speeds the breakdown of glycogen
+aqa-3.6.4.3-1.a	3.6.4.3-1	.rel #isa (@osmoregulation.inCtx { taxon := @mammalia }) @homeostatic_process	Osmoregulation is a homeostatic process
+aqa-3.6.4.3-1.b	3.6.4.3-1	.homeostasis (@osmoregulation.inCtx { taxon := @mammalia }) (.phenotype @blood_wp)	Osmoregulation keeps the water potential of the blood near a set point
+aqa-3.6.4.3-1.c	3.6.4.3-1	.rel #part (@osmoregulation.inCtx { taxon := @mammalia }) @negative_feedback	Osmoregulation works by negative feedback
