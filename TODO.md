@@ -41,7 +41,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   Rule 4 answer: import the GO-to-ECO mapping file the ECO project publishes (gaf-eco-mapping) instead of mapping by hand.
 - **G2.2** Import Cell Ontology immune cells. Opus 5.5 (personal), delegated worktree, started 2026-12-12 00:10 UTC.
 - **G3.3** DisMech file to an unsigned skeleton in Lean. Fable 5.2 run failed part-way; Opus 5.5 (personal) finishing it in a delegated worktree, restarted 2026-12-11 23:51 UTC.
-- **G1.14** Heading rows from an open textbook's objectives. Opus 5.5, delegated worktree, started 2026-12-12 00:00 UTC.
 
 ## Ready
 
@@ -70,10 +69,10 @@ Days 3 to 6:
   mapper picks up to 8 claims by shared terms; the judge says they rarely state the row. Retrieve
   the top 20 compiled claims per row, let the Haiku judge pick the set, and see whether any row
   reaches "yes" from claims we already have (`docs/g1-judge.md`).
-- **G1.13a Required facts: the small sample first** (bulk, deep check; after G1.14). Sonnet writes
-  and Opus prunes facts for section 3.1 blind (rules and route in `docs/g1-judge.md`, last section),
-  scored against the hand-written `data/alevel/required_facts.tsv`. Go ahead with b to h if it
-  states at least 90 percent of the hand-written facts with at most 8 facts a row. Record the result
+- **G1.13a Required facts: the small sample first** (bulk, deep check). Sonnet writes and Opus prunes
+  facts for section 3.1 blind, from biology knowledge and no textbook (G1.14: OpenStax may not be fed
+  to models). Rules and route in `docs/g1-judge.md`, last section. Score against the hand-written
+  `data/alevel/required_facts.tsv`. Go ahead with b to h if it states at least 90 percent of the hand-written facts with at most 8 facts a row. Record the result
   here. Rule 5 so far, on 11 rows: Haiku states 57 percent (not good enough), Sonnet alone 80
   percent with half as many facts again and some past A-level. All seven sections cost about $5.
 - **G1.13b to h Required facts for the other heading rows** (bulk; after G1.13a). One task per
@@ -150,16 +149,17 @@ Any time:
   cell signals to which, only molecule pairs. Option: about 300 CellPhoneDB v5 cytokine and chemokine
   pairs with PMIDs, checked against `data/immunology/genes.tsv`. First confirm CellPhoneDB's data
   licence (its data repository states none). Not part of the G2 measure.
-- **G1.14 Heading rows from an open textbook's objectives** (code, small; coordinator step-out
-  2026-12-11). Before hand-writing more facts for heading rows (G1.13), test whether OpenStax
-  Biology 2e section learning objectives and key terms (CC BY) already list what a heading row
-  needs: match 20 heading rows, report how many are fully listed.
 - **Q1. Quality debt** in `QUALITY.md`: small, independent fixes. Good filler for a spare agent.
 - **P12.next. Program 12** (Parkinson's): next experiments are in
   `docs/programs/12-disease-pathophysiology.md` section 7.
 
 ## Blocked on Dan
 
+- **OpenStax terms (G1.14):** Biology 2e and Concepts of Biology are CC BY-NC-SA, and the preface now
+  forbids feeding the books to language models without OpenStax's written permission. Ask OpenStax
+  (preface form), try a CC BY textbook without that clause, or drop textbooks? Also decide whether the
+  Concepts of Biology claims already made by Claude (`data/textbook/`) need permission; G1.10 waits on
+  this. `docs/g1-openstax-check.md`.
 - **A person checks the agents' marks:** 50 marks, about an hour, once per line before a bulk run.
   Dan or a specialist. No person has checked a mark yet.
 - **G1 denominator:** skills and maths are 31 percent of A-level rows (219 of 713). Count them in G1
@@ -185,6 +185,11 @@ Any time:
 - Evidence kinds: keep the 13 kinds, store the ECO code, weights from a table (task C4).
 
 ## Done (last 7 days)
+
+- 2026-12-12 G1.14 (Opus 5.5, docs only): **not run; OpenStax may not be fed to models.** Biology 2e
+  is CC BY-NC-SA 4.0, not CC BY, and its preface forbids ingestion by language models without written
+  permission, so no row was matched or scored. G1.13a keeps the Sonnet-writes, Opus-prunes route with
+  no textbook. Question for Dan under Blocked. `docs/g1-openstax-check.md`.
 
 - 2026-12-12 pull request 15 (G1.13, Fable 5.2): **121 of the 301 AQA knowledge rows are headings**
   (rule in `scripts/coverage/facts.py`, checked by hand). `data/alevel/required_facts.tsv` pins the
