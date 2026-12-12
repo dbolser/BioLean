@@ -210,7 +210,7 @@ def one(cell, model, bp, names, recheck):
         if pick not in cands: return done('not_grounded')
         row['go_id'], row['grounded_by'] = pick, 'pick'
     row['go_label'] = bp[row['go_id']][0]
-    checks, pending = [], False  # every cited paper is checked; the first, in CL's order, that supports is kept
+    checks, pending = [], False  # every cited paper is checked
     for p in cell['pmids']:
         a = abstract(p)
         if not a['abstract']: checks.append((p, None, a)); continue
@@ -223,7 +223,8 @@ def one(cell, model, bp, names, recheck):
     claim = f'Cell type: {cell["label"]} ({cell["id"]})\nProcess: {row["go_label"]} ({row["go_id"]})'
     found = [(p, ck, a) for p, ck, a in checks
              if ck and ck['supports'] and find_quote(ck['quote'], {'abstract': [a['abstract']]})]
-    rechecks = {}  # every quote the first checker found is rechecked (one round), the first sound one is kept
+    rechecks = {}  # every quote the first checker found is rechecked (one round); of the sound ones, human evidence
+    # wins over mouse, then the first in CL's order
     for p, ck, a in found:
         try:
             rechecks[p] = ask(RECHECK, f'{claim}\nPaper PMID {p}\nTitle: {a["title"]}\nAbstract: {a["abstract"]}\n'
