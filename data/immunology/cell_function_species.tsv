@@ -1,0 +1,31 @@
+# G2.17d: species of the cells each Opus-accepted quote reports on, read from the abstract (or full text where noted) by Opus 5.5; other = not named or not human or mouse
+link	pmid	taxon	note
+CL_0000818	25662995	mouse	abstract: mouse spleen ontogeny
+CL_0000818	27281060	human	abstract: HIV-1-infected individuals
+CL_0000818	30294329	mouse	title: murine transitional B cells
+CL_0000818	34313733	other	background sentence citing reviews; names no species
+CL_0000841	41410751	human	abstract: colorectal cancer patients
+CL_0000841	41521441	other	review; names no species
+CL_0000841	42646677	other	review; names no species
+CL_0000872	29286292	other	review; names no species
+CL_0000872	3888828	mouse	abstract names no species; ER-TR9 is a rat antibody to a mouse antigen (SIGN-R1)
+CL_0000872	40746561	mouse	abstract: Plasmodium yoelii infection of mice
+CL_0000872	41481727	other	abstract names no species
+CL_0000872	42842659	other	abstract names no species (EAE model)
+CL_0000903	17257897	other	review; names no species
+CL_0000903	18635688	other	abstract names no species
+CL_0000903	19433802	other	abstract names no species
+CL_0000903	32373126	mouse	abstract: natural Tregs sorted from naive C57BL/6 mice
+CL_0000903	42093994	mouse	full text methods: FoxP3-GFP mice
+CL_0000903	42645190	other	review; names no species
+CL_0000919	41373714	other	review; names no species
+CL_0000919	43105717	human	full text: EngTreg made from a human HLA-A2-negative healthy donor, tested in NSG mice
+CL_0000980	15173206	mouse	abstract: NZB/W mice
+CL_0000980	38807606	human	abstract: human COVID-19 vaccinees
+CL_0000980	43005577	other	review; names no species
+CL_0000980	43169157	other	review; names no species
+CL_0020002	42297953	human	abstract: melioidosis patients
+CL_0020002	42449160	human	abstract: human MAIT cells
+CL_0020002	42667739	human	abstract: aplastic anaemia patients and healthy individuals
+CL_0020002	43064065	human	abstract: human MAIT cells
+CL_0020002	43066356	human	abstract: multiple myeloma patients

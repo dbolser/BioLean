@@ -1,0 +1,115 @@
+{
+ "_about": "G2.17d: one link per cell whose CL definition states a function that no abstract the definition cites showed (G2.17b, cell_def_functions.tsv); scripts/immunology/function_papers.py.",
+ "links": [
+  {
+   "id": "CL_0000818",
+   "cell": "CL:0000818",
+   "go_id": "GO:0050900",
+   "agent": "transitional stage B cell (exact synonyms: transitional B cell; transitional stage B lymphocyte; transitional stage B-cell; transitional stage B-lymphocyte)",
+   "effect": "raises",
+   "target": "leukocyte migration",
+   "context": "immune cell function; the Cell Ontology (CL:0000818) defines transitional stage B cell as: \"A B cell of an intermediate stage between the pre-B cell stage and the mature naive stage with the phenotype surface IgM-positive and CD19-positive, and are subject to the process of B cell selection. A transitional B cell migrates from the bone marrow into the peripheral circulation, and then to the spleen.\"",
+   "meaning": "Cells of this type carry out leukocyte migration (GO:0050900); the definition says \"migrates from the bone marrow into the peripheral circulation\". The link is a function of a cell type: the quote must name this cell type (its name, an exact synonym, or a description that picks out the same cells as the definition does) and say that these cells do, perform, mediate or are capable of the process or a more specific form of it, as a finding of the paper or a statement it attributes to cited work; in any species (human or mouse cells both count). Not the link: a broader cell population that only includes these cells, a neighbouring cell type, a different process, the process only proposed or speculated, or only a marker, location or development of the cells."
+  },
+  {
+   "id": "CL_0000841",
+   "cell": "CL:0000841",
+   "go_id": "GO:0019882",
+   "agent": "mature conventional dendritic cell",
+   "effect": "raises",
+   "target": "antigen processing and presentation",
+   "context": "immune cell function; the Cell Ontology (CL:0000841) defines mature conventional dendritic cell as: \"A mature cell of the conventional dendritic cell lineage, characterized by a high capacity for antigen presentation and typically found in a lymph node.\"",
+   "meaning": "Cells of this type carry out antigen processing and presentation (GO:0019882); the definition says \"high capacity for antigen presentation\". The link is a function of a cell type: the quote must name this cell type (its name, an exact synonym, or a description that picks out the same cells as the definition does) and say that these cells do, perform, mediate or are capable of the process or a more specific form of it, as a finding of the paper or a statement it attributes to cited work; in any species (human or mouse cells both count). Not the link: a broader cell population that only includes these cells, a neighbouring cell type, a different process, the process only proposed or speculated, or only a marker, location or development of the cells."
+  },
+  {
+   "id": "CL_0000872",
+   "cell": "CL:0000872",
+   "go_id": "GO:0006909",
+   "agent": "splenic marginal zone macrophage",
+   "effect": "raises",
+   "target": "phagocytosis",
+   "context": "immune cell function; the Cell Ontology (CL:0000872) defines splenic marginal zone macrophage as: \"A splenic macrophage found in the marginal zone of the spleen, involved in recognition and clearance of particulate material from the splenic circulation. Markers include F4/80-negative, MARCO-positive, SR-A-positive, SIGN-R1-positive, and Dectin2-positive.\"",
+   "meaning": "Cells of this type carry out phagocytosis (GO:0006909); the definition says \"recognition and clearance of particulate material\". The link is a function of a cell type: the quote must name this cell type (its name, an exact synonym, or a description that picks out the same cells as the definition does) and say that these cells do, perform, mediate or are capable of the process or a more specific form of it, as a finding of the paper or a statement it attributes to cited work; in any species (human or mouse cells both count). Not the link: a broader cell population that only includes these cells, a neighbouring cell type, a different process, the process only proposed or speculated, or only a marker, location or development of the cells."
+  },
+  {
+   "id": "CL_0000903",
+   "cell": "CL:0000903",
+   "go_id": "GO:0002682",
+   "agent": "natural T-regulatory cell (exact synonyms: natural regulatory T cell; natural regulatory T lymphocyte; natural regulatory T-cell; natural regulatory T-lymphocyte; natural Treg; nTreg)",
+   "effect": "raises",
+   "target": "regulation of immune system process",
+   "context": "immune cell function; the Cell Ontology (CL:0000903) defines natural T-regulatory cell as: \"CD4-positive alpha-beta T cell with the phenotype FoxP3-positive, CD25-positive, CD62L-positive, and CTLA-4 positive with regulatory function.\"",
+   "meaning": "Cells of this type carry out regulation of immune system process (GO:0002682); the definition says \"with regulatory function\". The link is a function of a cell type: the quote must name this cell type (its name, an exact synonym, or a description that picks out the same cells as the definition does) and say that these cells do, perform, mediate or are capable of the process or a more specific form of it, as a finding of the paper or a statement it attributes to cited work; in any species (human or mouse cells both count). Not the link: a broader cell population that only includes these cells, a neighbouring cell type, a different process, the process only proposed or speculated, or only a marker, location or development of the cells."
+  },
+  {
+   "id": "CL_0000919",
+   "cell": "CL:0000919",
+   "go_id": "GO:0002683",
+   "agent": "CD8-positive, CD25-positive, alpha-beta regulatory T cell (exact synonyms: CD8+CD25+ T cell; CD8+CD25+ T lymphocyte; CD8+CD25+ T(reg); CD8+CD25+ T-cell; CD8+CD25+ T-lymphocyte; CD8+CD25+ Treg; CD8-positive, CD25-positive Treg; CD8-positive, CD25-positive, alpha-beta regulatory T lymphocyte; CD8-positive, CD25-positive, alpha-beta regulatory T-cell; CD8-positive, CD25-positive, alpha-beta regulatory T-lymphocyte)",
+   "effect": "raises",
+   "target": "negative regulation of immune system process",
+   "context": "immune cell function; the Cell Ontology (CL:0000919) defines CD8-positive, CD25-positive, alpha-beta regulatory T cell as: \"A CD8-positive alpha beta-positive T cell with the phenotype FoxP3-positive and having suppressor function.\"",
+   "meaning": "Cells of this type carry out negative regulation of immune system process (GO:0002683); the definition says \"having suppressor function\". The link is a function of a cell type: the quote must name this cell type (its name, an exact synonym, or a description that picks out the same cells as the definition does) and say that these cells do, perform, mediate or are capable of the process or a more specific form of it, as a finding of the paper or a statement it attributes to cited work; in any species (human or mouse cells both count). Not the link: a broader cell population that only includes these cells, a neighbouring cell type, a different process, the process only proposed or speculated, or only a marker, location or development of the cells."
+  },
+  {
+   "id": "CL_0000958",
+   "cell": "CL:0000958",
+   "go_id": "GO:0016477",
+   "agent": "T1 B cell (exact synonyms: T1 B lymphocyte; T1 B-cell; T1 B-lymphocyte; transitional stage 1 B cell)",
+   "effect": "raises",
+   "target": "cell migration",
+   "context": "immune cell function; the Cell Ontology (CL:0000958) defines T1 B cell as: \"A transitional stage B cell that migrates from the bone marrow into the peripheral circulation, and finally to the spleen. This cell type has the phenotype surface IgM-positive, surface IgD-negative, CD21-negative, CD23-negative, and CD62L-negative, and CD93-positive. This cell type has also been described as IgM-high, CD19-positive, B220-positive, AA4-positive, and CD23-negative.\"",
+   "meaning": "Cells of this type carry out cell migration (GO:0016477); the definition says \"migrates from the bone marrow into the peripheral circulation\". The link is a function of a cell type: the quote must name this cell type (its name, an exact synonym, or a description that picks out the same cells as the definition does) and say that these cells do, perform, mediate or are capable of the process or a more specific form of it, as a finding of the paper or a statement it attributes to cited work; in any species (human or mouse cells both count). Not the link: a broader cell population that only includes these cells, a neighbouring cell type, a different process, the process only proposed or speculated, or only a marker, location or development of the cells."
+  },
+  {
+   "id": "CL_0000980",
+   "cell": "CL:0000980",
+   "go_id": "GO:0002377",
+   "agent": "plasmablast (exact synonyms: CD27-positive, CD38-positive, CD20-negative B cell)",
+   "effect": "raises",
+   "target": "immunoglobulin production",
+   "context": "immune cell function; the Cell Ontology (CL:0000980) defines plasmablast as: \"An activated mature (naive or memory) B cell that is secreting immunoglobulin, typified by being CD27-positive, CD38-positive, CD138-negative.\"",
+   "meaning": "Cells of this type carry out immunoglobulin production (GO:0002377); the definition says \"secreting immunoglobulin\". The link is a function of a cell type: the quote must name this cell type (its name, an exact synonym, or a description that picks out the same cells as the definition does) and say that these cells do, perform, mediate or are capable of the process or a more specific form of it, as a finding of the paper or a statement it attributes to cited work; in any species (human or mouse cells both count). Not the link: a broader cell population that only includes these cells, a neighbouring cell type, a different process, the process only proposed or speculated, or only a marker, location or development of the cells."
+  },
+  {
+   "id": "CL_0020002",
+   "cell": "CL:0020002",
+   "go_id": "GO:0001816",
+   "agent": "mucosal-associated invariant T cell, human (exact synonyms: mucosal-associated invariant T lymphocyte, human; mucosal-associated invariant T-cell, human; mucosal-associated invariant T-lymphocyte, human)",
+   "effect": "raises",
+   "target": "cytokine production",
+   "context": "immune cell function; the Cell Ontology (CL:0020002) defines mucosal-associated invariant T cell, human as: \"A mucosal-associated invariant T (MAIT) cell found in various tissues including human blood, liver, gut, and lung, characterised by a semi-invariant T cell receptor (TCR) comprising TRAV1-2 (Vα7.2) predominantly paired with TRAJ33, and high expression of CD161. Upon activation, MAIT cells produce inflammatory cytokines, including IFN-γ, TNF-α, and IL-17.\"",
+   "meaning": "Cells of this type carry out cytokine production (GO:0001816); the definition says \"produce inflammatory cytokines\". The link is a function of a cell type: the quote must name this cell type (its name, an exact synonym, or a description that picks out the same cells as the definition does) and say that these cells do, perform, mediate or are capable of the process or a more specific form of it, as a finding of the paper or a statement it attributes to cited work; in human cells only, as the cell type is defined for human. Not the link: a broader cell population that only includes these cells, a neighbouring cell type, a different process, the process only proposed or speculated, or only a marker, location or development of the cells."
+  },
+  {
+   "id": "CL_0020084",
+   "cell": "CL:0020084",
+   "go_id": "GO:0016446",
+   "agent": "tonsil centroblast (exact synonyms: dark zone tonsil germinal center B cell; tonsil germinal center dark zone B cell)",
+   "effect": "raises",
+   "target": "somatic hypermutation of immunoglobulin genes",
+   "context": "immune cell function; the Cell Ontology (CL:0020084) defines tonsil centroblast as: \"A centroblast that is part of a germinal center dark zone of a palatine tonsil. Like all centroblasts it is a large, rapidly proliferating (Ki-67-positive) germinal center B cell of the dark zone that undergoes somatic hypermutation driven by activation-induced cytidine deaminase (AID/AICDA), is retained in the dark zone by high surface CXCR4 responding to CXCL12, and has low surface immunoglobulin and low CD83. It is the tonsil counterpart of the (lymph-node-scoped) centroblast term, paralleling the existing tonsil germinal center B cell class.\"",
+   "meaning": "Cells of this type carry out somatic hypermutation of immunoglobulin genes (GO:0016446); the definition says \"undergoes somatic hypermutation\". The link is a function of a cell type: the quote must name this cell type (its name, an exact synonym, or a description that picks out the same cells as the definition does) and say that these cells do, perform, mediate or are capable of the process or a more specific form of it, as a finding of the paper or a statement it attributes to cited work; in any species (human or mouse cells both count). Not the link: a broader cell population that only includes these cells, a neighbouring cell type, a different process, the process only proposed or speculated, or only a marker, location or development of the cells."
+  },
+  {
+   "id": "CL_4052051",
+   "cell": "CL:4052051",
+   "go_id": "GO:1901163",
+   "agent": "uterine natural killer cell 1, human",
+   "effect": "raises",
+   "target": "regulation of trophoblast cell migration",
+   "context": "immune cell function; the Cell Ontology (CL:4052051) defines uterine natural killer cell 1, human as: \"​​A uterine natural killer subset that is present in the endometrial lining during the non-pregnant state (Garcia-Alonso et al., 2021) and in the decidua during pregnancy (Vento-Tormo et al., 2018). It expresses the uterine resident marker CD49a and is distinguished from uNK2 and uNK3 by CD39 expression and the absence of CD103 (Whettlock et al., 2022) and CD160 (Marečková et al., 2024). It also expresses higher levels of killer-cell immunoglobulin-like receptors (KIRs) and leukocyte immunoglobulin-like receptor B1 (LILRB1), which facilitate interaction with human leukocyte antigens (HLAs) on extravillous trophoblast cells, promoting immune tolerance and implantation. Enriched in the endometrium post-ovulation (Marečková et al., 2024) and prominent in early pregnancy (Whettlock et al., 2022), uNK1 regulates trophoblast invasion and spiral artery remodeling (Zhang & Wei, 2021).\"",
+   "meaning": "Cells of this type carry out regulation of trophoblast cell migration (GO:1901163); the definition says \"regulates trophoblast invasion and spiral artery remodeling\". The link is a function of a cell type: the quote must name this cell type (its name, an exact synonym, or a description that picks out the same cells as the definition does) and say that these cells do, perform, mediate or are capable of the process or a more specific form of it, as a finding of the paper or a statement it attributes to cited work; in human cells only, as the cell type is defined for human. Not the link: a broader cell population that only includes these cells, a neighbouring cell type, a different process, the process only proposed or speculated, or only a marker, location or development of the cells."
+  },
+  {
+   "id": "CL_4052052",
+   "cell": "CL:4052052",
+   "go_id": "GO:0032602",
+   "agent": "uterine natural killer cell 2, human",
+   "effect": "raises",
+   "target": "chemokine production",
+   "context": "immune cell function; the Cell Ontology (CL:4052052) defines uterine natural killer cell 2, human as: \"A uterine natural killer subset that is present in the endometrial lining during the non-pregnant state (Garcia-Alonso et al., 2021) and in the decidua during pregnancy (Vento-Tormo et al., 2018), peaking in the first trimester. It expresses the uterine resident marker CD49a and is distinguished from uNK1 and uNK3 by the absence of CD39, CD103 (Whettlock et al., 2022), and CD160 (Marečková et al., 2024), with ITGB2 serving as a defining marker (Vento-Tormo et al., 2018). Functionally, it produces more cytokines upon stimulation than uNK1, suggesting a role in immune defense, and secretes XCL1 chemokines, facilitating interactions with maternal dendritic cells and fetal extravillous trophoblasts (Vento-Tormo et al., 2018).\"",
+   "meaning": "Cells of this type carry out chemokine production (GO:0032602); the definition says \"secretes XCL1 chemokines\". The link is a function of a cell type: the quote must name this cell type (its name, an exact synonym, or a description that picks out the same cells as the definition does) and say that these cells do, perform, mediate or are capable of the process or a more specific form of it, as a finding of the paper or a statement it attributes to cited work; in human cells only, as the cell type is defined for human. Not the link: a broader cell population that only includes these cells, a neighbouring cell type, a different process, the process only proposed or speculated, or only a marker, location or development of the cells."
+  }
+ ]
+}
