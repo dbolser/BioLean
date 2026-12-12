@@ -268,7 +268,6 @@ Any time:
   2-paper bar**, 3 one paper short (2 already at the bar from program 12). G3.4 and G3.7's search is not
   reduced (1 paper saved); steps share stays at 6 of 38. Rule 4 answer: DisMech gives candidate papers, not
   quotes that pass.
-
 - 2026-12-12 pull request 33 (G2.14, Opus 5.5): functions for the cells. **Cells share 52 to 64 of 576 (11.1
   percent).** Every human GAF line whose extension says the term `occurs_in` a G2 cell, with a PMID, gives `cell
   capable_of term` (739 statements on 48 cells, 283 papers; +8 cells); CL's `participates_in` axioms (23; +4).
