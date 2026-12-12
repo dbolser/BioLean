@@ -39,7 +39,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 | id | goal | measure | now |
 |---|---|---|---|
-| G1 | Formalise 90 percent of A-level biology in Lean | share of AQA 7402 knowledge rows (`data/alevel/spec.tsv`) whose claims all compile and, read back in English, say the whole row. OCR A and 200 mark-scheme points are checks we do not tune to | 13.3 percent: 40 of 301 AQA knowledge rows said whole by their compiled claims read back in English; 105 in part, 30 not at all, 126 with no claim (`scripts/coverage/g1.py`, Haiku judge, `docs/g1-judge.md`; a rerun moves it by about 2 rows; 201 Kimball claims added, G1.11b). 38 of the 40 are in section 3.1, written row by row (G1.4: 37 of 53 rows; 181 of its 276 terms are local and no claim has evidence yet). 121 rows are topic headings; 12 (section 3.1) are judged against 73 pinned required facts, 57 stated (58 before the G1.11b rerun). Before G1.4: 0.3 percent |
+| G1 | Formalise 90 percent of A-level biology in Lean | share of AQA 7402 knowledge rows (`data/alevel/spec.tsv`) whose claims all compile and, read back in English, say the whole row. OCR A and 200 mark-scheme points are checks we do not tune to | 13.3 percent: 40 of 301 AQA knowledge rows said whole by their compiled claims read back in English; 104 in part, 27 not at all, 130 with no claim (`scripts/coverage/g1.py`, Haiku judge, `docs/g1-judge.md`; a rerun moves it by about 2 rows; 197 Kimball claims added, G1.11b). 38 of the 40 are in section 3.1, written row by row (G1.4: 37 of 53 rows; 181 of its 276 terms are local and no claim has evidence yet). 121 rows are topic headings; 12 (section 3.1) are judged against 73 pinned required facts, 57 stated (58 before the G1.11b rerun). Before G1.4: 0.3 percent |
 | G2 | Capture 90 percent of human immunology, with evidence, in a formal model | the lowest of five shares, each stated in Lean with a paper: immune cells (CL, 576), processes (GO, 662), genes (GO annotation, 1,364), reactions (Reactome, 1,917), inborn errors (IUIS, 559); lists in `data/immunology/` | 12.0 percent, set by cells: cells 69 of 576 (12.0), processes 258 of 662 (39.0), genes 1,364 of 1,364 (by construction), reactions 1,894 of 1,917 (98.8; 505 in full), inborn errors 344 of 559 (61.5). PRs 29 to 35 and 39 |
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 0 of 100 small. Parkinson's lowest share 3.2 percent (symptoms, 4 of 124); steps 15.8, treatments 62.1, genes 73.3 percent |
 
@@ -303,10 +303,10 @@ Any time:
 
 ## Done (last 7 days)
 
-- 2026-12-12 pull request 41 (G1.11b, Opus 5.5): Kimball `now` and `with_context` claims to Lean. **201 of 1,944
-  compile** (128 of 908 `now`, 73 of 1,036 `with_context`; `BioLean/Lib/TextbookClaimsKimball/`, $7.32 Sonnet);
+- 2026-12-12 pull request 41 (G1.11b, Opus 5.5): Kimball `now` and `with_context` claims to Lean. **197 of 1,944
+  compile** (128 of 908 `now`, 69 of 1,036 `with_context`; `BioLean/Lib/TextbookClaimsKimball/`, $7.32 Sonnet);
   1,509 dropped for a thing no ontology term fits (plants, habitats, genes), 41 for a context the fields cannot hold,
-  16 `now` effects with no sign. **G1 12.6 to 13.3 percent** (38 to 40 whole; one row is Kimball's, one selector
+  16 `now` effects with no sign, 4 in review (agent changed). **G1 12.6 to 13.3 percent** (38 to 40 whole; one row is Kimball's, one selector
   noise). `docs/g1-cc-by-textbooks.md`, "G1.11b".
 - 2026-12-12 pull request 45 (G3.6, Opus 5.5): cheap-model check for the evidence search on 20 Parkinson's links
   (12 program 12, 8 DisMech). **Rule 5 sample: Haiku is good enough.** As checker on program 12's 89 held-out
