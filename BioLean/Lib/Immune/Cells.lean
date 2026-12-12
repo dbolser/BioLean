@@ -23,7 +23,6 @@ open BioLean
 
 def release : String := "Cell Ontology releases/2026-11-13"
 
-/-- One CL axiom as evidence: the cell's term, which axiom, and the release. ECO:0000305 (curator inference used in manual assertion) gives the kind, by `data/evidence/evidence_codes.tsv`. -/
 /-- How CL states an axiom. -/
 inductive How
   | subclass     -- asserted on the term
@@ -35,6 +34,7 @@ def How.note : How → String
   | .equivalence => "equivalence axiom"
   | .inferred => "inferred by the CL reasoner"
 
+/-- One CL axiom as evidence: the cell's term, which axiom, and the release. ECO:0000305 (curator inference used in manual assertion) gives the kind, by `data/evidence/evidence_codes.tsv`. -/
 def src (cell : Entity .cellType) (h : How) : Evidence :=
   { pmid := 0, year := 2026, kind := .curatedDb, eco := some "ECO:0000305",
     note := s!"{cell.curie} {h.note}, {release}" }
