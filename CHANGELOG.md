@@ -2,6 +2,25 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-12 (G1.9f, AQA section 3.7 plain rows)
+
+- **G1 48.5 to 54.8 percent (146 to 165 of 301 AQA knowledge rows).** All 19 plain rows of section 3.7 (genetics,
+  populations, evolution and ecosystems) are said whole by Haiku and by Opus; 116 claims, all compiled at the first
+  build. The other 12 of 3.7's 31 knowledge rows are headings (G1.13g).
+- **The gain of 19:** 17 plain rows (3.7.1-3 and 3.7.3-3 were already whole), the heading rows 3.7.2-3 (gene pool and
+  allele frequency) and 3.7.3-9, and 3.1.4.2-2, 3.4.4-3 and 3.5.3-5 moved by the selector rerun; less 3.1.4.2-5,
+  3.4.2-7 and 3.4.3-5. Facts stated in 3.1: 63 to 65 of 73.
+- **TAXRANK:0000006 is the rank, not a species.** One Opus reviewer read the claims as universals and found 11 points:
+  "species" (the rank) used as a taxon in 6 claims, two bare "adaptation is determined by abiotic (biotic) conditions"
+  (warning colouration; antifreeze proteins), "two alleles at a locus" read as two kinds of allele, competition for
+  mates filed under competition for survival. A second read the rows whole and found 8 points, 7 new (favourable alleles, wide
+  variation, one species per population). 17 fixed with a local species taxon, the niche (not each adaptation) set by
+  both conditions, allele copies, and new claims; 1 declined (the phenotype depends on the environment is AQA's
+  definition). 3.4's claims still use the rank (G1.9j). Codex's review: `count` and `atLeast` count parts, so
+  "a population has 1 species" put a species inside a population; restated, no verdict moved.
+- **No formula needed.** Hardy-Weinberg (3.7.2-4, -5) and the population estimate (3.7.4-12) are maths rows, outside
+  G1's knowledge rows; no plain row of 3.7 needed a difference or ratio of quantities. `docs/g1-judge.md`, "Section
+  3.7, plain rows".
 ## 2026-12-12 (G1.9e, AQA section 3.6 plain rows)
 
 - **G1 44.2 to 48.5 percent (133 to 146 of 301 AQA knowledge rows).** All 14 plain rows of section 3.6 (organisms

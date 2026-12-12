@@ -40,13 +40,12 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 | id | goal | measure | now |
 |---|---|---|---|
-| G1 | Formalise 90 percent of A-level biology in Lean | share of AQA 7402 knowledge rows (`data/alevel/spec.tsv`) whose claims all compile and, read back in English, say the whole row. OCR A and 200 mark-scheme points are checks we do not tune to | 48.5 percent: 146 of 301 AQA knowledge rows said whole by their compiled claims read back in English; 70 in part, 15 not at all, 70 with no claim (`scripts/coverage/g1.py`, Haiku judge, `docs/g1-judge.md`; a selector rerun moves it by a few rows). 143 of the 146 are in the sections written row by row (3.1: 41, G1.4; 3.2: 21, G1.9a; 3.3: 7, G1.9b; 3.4: 38, G1.9c; 3.5: 20, G1.9d; 3.6: 16, G1.9e), including every plain row of 3.2 to 3.6 but 3.5.3-5 (NPP = GPP - R, in part since G1.9e's selector rerun); 427 of the 754 terms are local and no claim has evidence yet. 121 rows are topic headings; 12 (section 3.1) are judged against 73 pinned required facts, 63 stated. Before G1.4: 0.3 percent |
+| G1 | Formalise 90 percent of A-level biology in Lean | share of AQA 7402 knowledge rows (`data/alevel/spec.tsv`) whose claims all compile and, read back in English, say the whole row. OCR A and 200 mark-scheme points are checks we do not tune to | 54.8 percent: 165 of 301 AQA knowledge rows said whole by their compiled claims read back in English; 67 in part, 15 not at all, 54 with no claim (`scripts/coverage/g1.py`, Haiku judge, `docs/g1-judge.md`; a selector rerun moves it by a few rows). 164 of the 165 are in the sections written row by row (3.1: 41, G1.4; 3.2: 21, G1.9a; 3.3: 7, G1.9b; 3.4: 37, G1.9c; 3.5: 21, G1.9d; 3.6: 16, G1.9e; 3.7: 21, G1.9f), including every plain row of 3.2 to 3.7; 482 of the 820 terms are local and no claim has evidence yet. 121 rows are topic headings; 12 (section 3.1) are judged against 73 pinned required facts, 65 stated. Before G1.4: 0.3 percent |
 | G2 | Capture 90 percent of human immunology, with evidence, in a formal model | the lowest of five shares, each stated in Lean with a paper: immune cells (CL, 576), processes (GO, 662), genes (GO annotation, 1,364), reactions (Reactome, 1,917), inborn errors (IUIS, 559); lists in `data/immunology/` | 14.4 percent, set by cells: cells 83 of 576 (14.4; 73 without mouse evidence), processes 258 of 662 (39.0), genes 1,364 of 1,364 (by construction), reactions 1,894 of 1,917 (98.8; 505 in full), inborn errors 429 of 559 (76.7). PRs 29 to 35, 39, 43, 48, 49, 51, 52, 54, 55, 57 and 66 |
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 0 of 100 small. Parkinson's lowest share 9.7 percent (symptoms, 12 of 124); steps 15.8, treatments 62.1, genes 73.3 percent |
 
 ## In progress
 
-- G1.9f AQA 3.7 plain rows: Opus, delegated thread from the coordinator, 2026-12-12 14:39 UTC.
 - G3.13b Parkinson's next symptoms (16 short links): Opus, delegated thread, 2026-12-12 14:39 UTC.
 - G2.9f papers for the 46 OMIM-disease inborn-error rows: Opus, delegated thread, 2026-12-12 14:40 UTC.
 - G2.13d steps for the 9 step-less inborn errors: Opus, delegated thread, 2026-12-12 14:40 UTC.
@@ -56,6 +55,9 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - **G1.11e Let the G1 selector use the 152 Kimball claims** (code, small; from G1.11b, PR 41). Empty
   `NOT_YET_SELECTABLE` in `scripts/coverage/select_claims.py`, rerun the selector and judges on stale rows through
   C13's subagent route, report rows moved. Run it when no G1.9 section agent is mid-judge.
+- **G1.9j 3.4's claims use the rank "species" as a taxon** (code, tiny; from G1.9f). TAXRANK:0000006 is the rank; claims
+  3.4.5-1 to -4 ("a species is a taxon", "a species is inside a genus", "Homo sapiens is a species") read it as a class
+  of organisms. Switch them to `BLN:species` (G1.9f) or state "has rank"; rerun selector and judges on 3.4.5.
 - **G1.9i A difference of quantities** (deep, small; from G1.9d and G1.9e). 3.5.3-5 (NPP = GPP - R) moves between
   whole and in part with the selector, because the core states equations only as signs (`determined by` plus signed
   effects). A `difference` claim form (Q = A - B, with read-back) would settle it and 3.5.3-7 (N = I - (F + R)); weigh
@@ -263,7 +265,8 @@ Days 10 to 14:
   `data/alevel/source/spec_verbatim.tsv` (ignored; copy it from a worktree that has it, or regenerate per
   `data/alevel/README.md`) and fix any paraphrase that misstates the row, in `spec.tsv` and `mapping.tsv`. Rejudge
   only those rows. Do not edit a correct paraphrase to please a judge.
-- **G1.9f and g AQA sections 3.7 and 3.8, plain rows** (bulk; ready, 44 plain rows: f 3.7 19, g 3.8 25; e 3.6 done,
+- **G1.9g AQA section 3.8, plain rows** (bulk; ready, 25 plain rows; f 3.7 done, PR 68 (19 of 19; TAXRANK:0000006 is the
+  rank, not a species: use `BLN:species`); e 3.6 done,
   PR 67 (14 of 14; check each reused id's read-back: PR:000009054 reads "preproinsulin"); d 3.5 done, PR 65 (21 of 21, 12 claims a row: process rows need every step); c 3.4 done, PR 61; b 3.3 done, PR 63; heading rows wait on G1.13c to h). One task each by the G1.4
   route (`data/alevel/written/aqa-<section>.tsv`, `emit_written.py`, add the module to `ALevel`'s roots in
   `lakefile.toml`). **Writer: Opus** (rule 5, G1.9a: 21 of 21 plain rows of 3.2; G1.9c: 34 of 34 of 3.4 after one round
@@ -415,6 +418,12 @@ Any time:
 - Evidence kinds: keep the 13 kinds, store the ECO code, weights from a table (task C4).
 
 ## Done (last 7 days)
+
+- 2026-12-12 pull request 68 (G1.9f, Opus 5.5): AQA section 3.7 plain rows. **G1 48.5 to 54.8 percent (146 to 165
+  of 301); all 19 plain rows of 3.7 said whole** by Haiku and by Opus. 116 claims, all compiled at the first build;
+  66 new terms (55 local). Two Opus reviewers (universals; rows whole): 18 points, 17 fixed, 1 declined. TAXRANK:0000006
+  is the rank "species", not a species (3.4 still uses it: G1.9j). One fix round (3.7.4-3: competition and predation
+  change the carrying capacity). No plain row needed a formula; Hardy-Weinberg rows are maths rows.
 
 - 2026-12-12 pull request 67 (G1.9e, Opus 5.5): AQA section 3.6 plain rows. **G1 44.2 to 48.5 percent (133 to 146
   of 301); all 14 plain rows of 3.6 said whole** by Haiku and by Opus. 120 claims, all compiled at the first build;

@@ -753,3 +753,69 @@ joint_movement	process	BLN:joint_movement	movement at a joint
 opposite_action	phenotype	BLN:opposite_action	opposite actions about a joint
 antagonist_relaxation	process	BLN:antagonist_relaxation	relaxation of the opposing muscle of a pair
 movement_from_pull	phenotype	BLN:movement_from_pull	movement produced by a muscle's pull
+genotype	gene	GENO:0000536	genotype
+genetic_constitution	gene	BLN:genetic_constitution	genetic constitution of an organism
+organism_phenotype	phenotype	UPHENO:0001001	phenotype
+gene_expression	process	GO:0010467	gene expression
+gxe_interaction	process	BLN:gxe_interaction	interaction between a genotype and the environment
+multiple_alleles	phenotype	BLN:multiple_alleles	having many alleles
+dominant	phenotype	BLN:dominant	dominant
+recessive	phenotype	BLN:recessive	recessive
+codominant	phenotype	BLN:codominant	codominant
+expressed_het	phenotype	BLN:expressed_het	expressed in the phenotype of a heterozygote
+expressed_hom	phenotype	BLN:expressed_hom	expressed in the phenotype of a homozygote
+both_expressed	phenotype	BLN:both_expressed	expressed together with the other allele in the phenotype of a heterozygote
+homozygous	phenotype	GENO:0000136	homozygous
+heterozygous	phenotype	GENO:0000135	heterozygous
+identical_alleles	phenotype	BLN:identical_alleles	two identical alleles at one locus
+different_alleles	phenotype	BLN:different_alleles	two different alleles at one locus
+particular_time	phenotype	BLN:particular_time	existence at a particular time
+interbreeding	process	BLN:interbreeding	interbreeding between members of a population
+phenotypic_variation	phenotype	BLN:phenotypic_variation	variation in phenotype between members of a population
+environmental_variation	phenotype	BLN:environmental_variation	differences in environment between members of a population
+fertilisation	process	GO:0009566	fertilization
+sexual_reproduction	process	GO:0019953	sexual reproduction
+predation	process	ECOCORE:00000102	predation
+disease	disease	MONDO:0000001	disease
+competition	process	BLN:competition	competition for the means of survival
+differential_survival	process	BLN:differential_survival	differential survival and reproduction
+offspring_number	phenotype	BLN:offspring_number	number of offspring
+gene_pool	gene	BLN:gene_pool	gene pool of a population
+allele_frequency	phenotype	STATO:0000254	allele frequency
+allele_freq_change	process	BLN:allele_freq_change	change in the allele frequencies of a population
+reproductive_isolation	phenotype	BLN:reproductive_isolation	reproductive separation of two populations
+gene_pool_divergence	process	BLN:gene_pool_divergence	accumulation of differences between the gene pools of two populations
+reproductive_incompatibility	phenotype	BLN:reproductive_incompatibility	inability to interbreed and produce fertile offspring
+speciation	process	BLN:speciation	speciation
+new_species	taxon	BLN:new_species	new species
+abiotic_component	anatomy	BLN:abiotic_component	non-living component of an environment
+very_small	phenotype	BLN:very_small	very small in size
+very_large	phenotype	BLN:very_large	very large in size
+niche	phenotype	BLN:niche	ecological niche
+abiotic_conditions	phenotype	BLN:abiotic_conditions	abiotic conditions
+biotic_conditions	phenotype	BLN:biotic_conditions	biotic conditions
+carrying_capacity	phenotype	BLN:carrying_capacity	carrying capacity
+supported_size	phenotype	BLN:supported_size	population size of a species that an ecosystem can support
+population_size	phenotype	BLN:population_size	size of a population
+prey_population_size	phenotype	BLN:prey_population_size	size of a prey population
+interspecific_competition	process	BLN:interspecific_competition	interspecific competition
+intraspecific_competition	process	BLN:intraspecific_competition	intraspecific competition
+dynamic	phenotype	BLN:dynamic	dynamic
+ecosystem_change	process	BLN:ecosystem_change	change of an ecosystem over time
+succession	process	ENVO:01001824	ecological succession
+succession_stage	process	BLN:succession_stage	stage of ecological succession
+habitat_modification	process	BLN:habitat_modification	change made by organisms to their environment
+suitability_others	phenotype	BLN:suitability_others	suitability of the environment for species with different adaptations
+suitability_previous	phenotype	BLN:suitability_previous	suitability of the environment for the species of the previous stage
+species_replacement	process	BLN:species_replacement	replacement of one set of species by another
+abiotic_modification	process	BLN:abiotic_modification	change made by organisms to their abiotic environment
+hostility	phenotype	BLN:hostility	hostility of the environment
+habitat_conservation	process	BLN:habitat_conservation	conservation of a habitat
+succession_management	process	BLN:succession_management	management of succession
+species	taxon	BLN:species	species (a taxon)
+allele_copy	gene	BLN:allele_copy	copy of an allele
+masked_het	phenotype	BLN:masked_het	masked by a dominant allele in a heterozygote
+wide_phenotypic_variation	phenotype	BLN:wide_phenotypic_variation	wide range of variation in phenotype between members of a population
+competition_general	process	BLN:competition_general	competition
+organism_interaction	process	BLN:organism_interaction	interaction between organisms
+later_species	taxon	BLN:later_species	species arriving at a later stage of succession
