@@ -4,10 +4,11 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
 
 ## 2026-12-12 (G3.13c: Parkinson's new symptom links, and the checklist's ceiling)
 
-- **Parkinson's symptoms 15 to 19 of 124 (12.1 to 15.3 percent), still Parkinson's lowest share; steps 6 to 7 of 38.**
-  Sleep disturbance (alpha-synuclein aggregation, 4 papers), anxiety (serotonergic raphe neuron loss, 3), fatigue
-  (raphe, 2) and dyskinesia (levodopa, 9) joined. Raphe neuron loss is DisMech's step for anxiety and is new to the
-  model (local id; HP has no term), so it also counts as a step.
+- **Parkinson's symptoms 15 to 19 of 124 (12.1 to 15.3 percent), still Parkinson's lowest share.** Sleep
+  disturbance (alpha-synuclein aggregation, 4 papers), anxiety (lowered serotonergic transmission, 3), fatigue
+  (serotonergic transmission, 2) and dyskinesia (levodopa, 9) joined. DisMech's step for anxiety is raphe neuron loss
+  (step 11), but the quotes measure serotonergic function (transporter binding), so Lean states that, as it does
+  striatal dopamine; step 11 does not count (Codex review). Steps stay 6 of 38.
 - **Dyskinesia is a treatment-to-symptom link.** In Parkinson's it is levodopa-induced, so the model now explains it by
   its cause; a drug that treats a symptom (pimavanserin, hallucinations) still explains nothing.
 - **Sleep disturbance rests on REM sleep behaviour disorder**, which HPO files under it: a cause of the narrower

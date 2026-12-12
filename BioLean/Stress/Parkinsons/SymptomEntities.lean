@@ -48,9 +48,8 @@ def anxiety : Entity .phenotype := ⟨"HP:0000739", "Anxiety"⟩
 def fatigue : Entity .phenotype := ⟨"HP:0012378", "Fatigue"⟩
 def dyskinesia : Entity .phenotype := ⟨"HP:0100660", "Dyskinesia"⟩
 
-/-- DisMech step 11 (G3.13c), the cause of anxiety and fatigue here. HP has no term for neuron loss in
-the raphe nuclei, so it gets a local id, as basal ganglia circuit dysfunction does in `Entities.lean`. -/
-def rapheNeuronLoss : Entity .phenotype :=
-  ⟨"BIOLEAN:serotonergic_raphe_neuron_loss", "serotonergic raphe neuron loss (no HP term)"⟩
+/-- The cause of anxiety and fatigue here (G3.13c), in its normal sense, as `striatalDopamine` is: the quotes
+measure serotonergic function (transporter binding), not the raphe neuron loss of DisMech's step 11. -/
+def serotonergicTransmission : Entity .process := ⟨"GO:0099153", "synaptic transmission, serotonergic"⟩
 
 end BioLean.Stress.Parkinsons

@@ -1,5 +1,5 @@
 {
- "_about": "G3.13: one link per Parkinson's checklist symptom (HPO term), from the model step that causes it. Motor signs come from basal ganglia circuit dysfunction (step 3), as the four already covered do; dopamine-responsive parkinsonism, apathy and urinary urgency from striatal dopamine deficiency (step 2); Lewy bodies, cognitive, olfactory and autonomic symptoms from alpha-synuclein aggregation (step 4); nigral gliosis and depression from neuroinflammation (step 8). 'seed_pmids' are the papers HPO cites for the term (scripts/diseases/symptom_seeds.py); the search reads them first. G3.13c adds sleep disturbance (aggregation, step 4), anxiety and fatigue (serotonergic raphe neuron loss, step 11, DisMech's mechanism for anxiety) and dyskinesia (levodopa: a treatment-to-symptom link, as dyskinesia in Parkinson's is mostly levodopa-induced).",
+ "_about": "G3.13: one link per Parkinson's checklist symptom (HPO term), from the model step that causes it. Motor signs come from basal ganglia circuit dysfunction (step 3), as the four already covered do; dopamine-responsive parkinsonism, apathy and urinary urgency from striatal dopamine deficiency (step 2); Lewy bodies, cognitive, olfactory and autonomic symptoms from alpha-synuclein aggregation (step 4); nigral gliosis and depression from neuroinflammation (step 8). 'seed_pmids' are the papers HPO cites for the term (scripts/diseases/symptom_seeds.py); the search reads them first. G3.13c adds sleep disturbance (aggregation, step 4), anxiety and fatigue (DisMech's raphe step 11 for anxiety, stated in Lean as lowered serotonergic synaptic transmission, which is what the quotes measure, as striatal dopamine is for step 2; step 11 itself is not joined) and dyskinesia (levodopa: a treatment-to-symptom link, as dyskinesia in Parkinson's is mostly levodopa-induced).",
  "context": "Parkinson's disease",
  "lean": {
   "imports": [
@@ -814,9 +814,9 @@
    "target": "Anxiety",
    "meaning": "Loss of serotonergic neurons in the raphe nuclei, and so of serotonin transmission to limbic circuits, causes anxiety in Parkinson's disease (DisMech's mechanism for anxiety). The quote itself must name serotonin or serotonergic neurons (their loss or dysfunction, raphe pathology, or serotonin transporter binding on imaging) and anxiety, and say that the serotonergic loss causes, underlies or correlates with anxiety. A drug acting on serotonin that relieves anxiety, alone, is not the link.",
    "lean": {
-    "name": "raphe_anxiety",
-    "text": "serotonergic raphe neuron loss raises anxiety",
-    "claim": ".effect rapheNeuronLoss .pos (.phenotype anxiety)",
+    "name": "serotonin_anxiety",
+    "text": "serotonergic synaptic transmission lowers anxiety",
+    "claim": ".effect serotonergicTransmission .neg (.phenotype anxiety)",
     "entity": "anxiety"
    },
    "seed_pmids": [
@@ -835,9 +835,9 @@
    "target": "Fatigue",
    "meaning": "Loss of serotonergic neurons in the raphe nuclei, and so of serotonin transmission to the basal ganglia and limbic structures, causes fatigue in Parkinson's disease. The quote itself must name serotonin or serotonergic neurons (their loss or dysfunction, raphe pathology, or serotonin transporter binding on imaging) and fatigue, and say that the serotonergic loss causes, underlies or correlates with fatigue. Fatigue's link to dopamine alone, or to sleep or mood, is not this link.",
    "lean": {
-    "name": "raphe_fatigue",
-    "text": "serotonergic raphe neuron loss raises fatigue",
-    "claim": ".effect rapheNeuronLoss .pos (.phenotype fatigue)",
+    "name": "serotonin_fatigue",
+    "text": "serotonergic synaptic transmission lowers fatigue",
+    "claim": ".effect serotonergicTransmission .neg (.phenotype fatigue)",
     "entity": "fatigue"
    },
    "seed_pmids": [

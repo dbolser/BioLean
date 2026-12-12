@@ -5,7 +5,6 @@ steps	3	Basal Ganglia Circuit Dysfunction	circuitDysfunction	BIOLEAN:basal_gangl
 steps	4	Alpha-Synuclein Aggregation	inclusionAssembly	GO:0070841	DisMech step 4; grounded in Lean as inclusion body assembly
 steps	5	Mitochondrial Dysfunction	oxPhos	GO:0006119	DisMech step 5; on disconnected side branch (stressToVesicles), does not reach a symptom
 steps	8	Neuroinflammation	neuroinflammation	GO:0150076	DisMech step 8; grounded in Lean as neuroinflammatory response
-steps	11	Serotonergic Raphe Neuron Loss	rapheNeuronLoss	BIOLEAN:serotonergic_raphe_neuron_loss	DisMech step 11; local ID in Lean (no HP term for raphe neuron loss); G3.13c
 steps	13	Autophagy-Lysosome Pathway Dysfunction	autophagy	GO:0006914	DisMech step 13; grounded in Lean as autophagy (normal-sense process)
 steps	25	Oxidative Stress	oxidativeStress	HP:0025464	DisMech step 25; on disconnected side branch (stressToVesicles), does not reach a symptom
 steps	28	Synaptic Dysfunction	synapticVesicleCycle	GO:0099504	DisMech step 28; on disconnected side branch (stressToVesicles), does not reach a symptom

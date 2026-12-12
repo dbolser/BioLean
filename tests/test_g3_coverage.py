@@ -106,7 +106,7 @@ def test_real_repo_g3_baseline() -> None:
     # Hallucinations has pimavanserin's statement and one paper for alpha-synuclein (G3.13): still uncovered.
     assert "HP:0000738 (Hallucinations)" in pd.checklists["symptoms"].mapped_uncovered_items
     assert pd.checklists["treatments"].total == 29
-    assert pd.checklists["steps"].covered == 7  # G3.13c: serotonergic raphe neuron loss (step 11)
+    assert pd.checklists["steps"].covered == 6  # G3.13c states serotonergic transmission, not step 11 (raphe neuron loss)
     assert pd.checklists["steps"].total == 38
     assert len(pd.checklists["steps"].mapped_uncovered_items) == 3
 
@@ -347,4 +347,4 @@ def test_cli_uv_run_entrypoint() -> None:
     assert proc.returncode == 0
     assert "parkinsons" in proc.stdout
     assert "15.3% (19/124)" in proc.stdout
-    assert "18.4% (7/38)" in proc.stdout
+    assert "15.8% (6/38)" in proc.stdout

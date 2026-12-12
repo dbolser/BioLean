@@ -255,20 +255,20 @@ def aggregation_sleepDisturbance : Statement where
     { pmid := 42997636, year := 2026, kind := .mechanistic, polarity := .supports, note := "A recently developed G51D alpha-synuclein fibril mouse model demonstrates that alpha-synuclein pathology within pontine REM-regulatory nuclei produces early REM sleep without atonia prior to motor decline, closely paralleling the temporal pattern seen in prodromal iRBD [13]." }
   ]
 
-def raphe_anxiety : Statement where
-  id := "raphe_anxiety"
-  text := "serotonergic raphe neuron loss raises anxiety"
-  claim := .effect rapheNeuronLoss .pos (.phenotype anxiety)
+def serotonin_anxiety : Statement where
+  id := "serotonin_anxiety"
+  text := "serotonergic synaptic transmission lowers anxiety"
+  claim := .effect serotonergicTransmission .neg (.phenotype anxiety)
   evidence := [
     { pmid := 41618568, year := 2026, kind := .observational, polarity := .supports, note := "Results Cross-sectionally, depression was associated with reduced ventral striatum (VS) binding at 2- and 4-year and dorsal raphe (DRN) at 4-year follow-up (P FWE < 0.05); trait anxiety was associated with reduced DRN binding at 4-year follow-up (P FWE < 0.05)." },
     { pmid := 41904982, year := 2026, kind := .observational, polarity := .supports, note := "In de novo PD patients, serotonergic dysfunction, not dopaminergic degeneration, was found to be the primary determinant of apathy, depression, and anxiety." },
     { pmid := 42064680, year := 2026, kind := .review, polarity := .supports, note := "Additionally, double-tracer PET studies assessing both DAT and SERT have highlighted the significant contribution of SERT dysfunction within the limbic system to the development of apathy, depression, and anxiety in de novo and moderate-to-advanced PD (Maillet et al., 2016, 2021)." }
   ]
 
-def raphe_fatigue : Statement where
-  id := "raphe_fatigue"
-  text := "serotonergic raphe neuron loss raises fatigue"
-  claim := .effect rapheNeuronLoss .pos (.phenotype fatigue)
+def serotonin_fatigue : Statement where
+  id := "serotonin_fatigue"
+  text := "serotonergic synaptic transmission lowers fatigue"
+  claim := .effect serotonergicTransmission .neg (.phenotype fatigue)
   evidence := [
     { pmid := 40493307, year := 2025, kind := .observational, polarity := .supports, note := "The authors concluded that PD-related fatigue is associated with a decrease in serotonergic function within the basal ganglia and limbic structures." },
     { pmid := 40652712, year := 2025, kind := .review, polarity := .supports, note := "Generally, lower SERT levels negatively correlate with tremors and fatigue, as well as with mental activity behavior and mood in patients with PD." },

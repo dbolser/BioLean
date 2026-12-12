@@ -206,9 +206,12 @@ Parkinsonian tremor).
   file with the chosen links only).
 
 **G3.13c (2026-12-12): four new symptom links.** DisMech first: its only mechanism for anxiety is serotonergic raphe
-neuron loss (step 11, not in the model until now; local id `BIOLEAN:serotonergic_raphe_neuron_loss`, as HP has no
-term). It has no edge into fatigue or sleep disturbance; its raphe evidence table names "sleep disturbances" and
-PET papers tie fatigue to serotonin (Pavese 2010), so fatigue takes the raphe step too and sleep disturbance takes
+neuron loss (step 11). It has no edge into fatigue or sleep disturbance; its raphe evidence table names "sleep
+disturbances" and PET papers tie fatigue to serotonin (Pavese 2010), so fatigue takes the serotonin route too. The
+quotes found measure serotonergic function (transporter binding), not neuron loss, so Lean states the cause in its
+normal sense, *serotonergic synaptic transmission (GO:0099153) lowers anxiety*, as `striatalDopamine` does for step 2,
+and step 11 is not counted (Codex review of PR 74; a link from raphe neuron loss to serotonergic transmission would
+join it) and sleep disturbance takes
 alpha-synuclein aggregation in the brainstem sleep nuclei. Dyskinesia in Parkinson's is levodopa-induced, so it is a
 treatment-to-symptom link, *levodopa raises dyskinesia*: the model then explains it by its real cause. (Pimavanserin
 lowering hallucinations still does not count; a drug that treats a symptom does not explain it.) Same route as
@@ -218,14 +221,14 @@ G3.13b: Sonnet searcher, Haiku checker (subagents), sleep, anxiety and fatigue r
 | link | papers with an Opus-confirmed quote | against | verdict |
 |---|---|---|---|
 | alpha-synuclein aggregation raises sleep disturbance | 4 (2 mouse) | 1 | unsupported |
-| serotonergic raphe neuron loss raises anxiety | 3 | 0 | unsupported |
-| serotonergic raphe neuron loss raises fatigue | 2 | 1 | contested |
+| serotonergic transmission lowers anxiety | 3 | 0 | unsupported |
+| serotonergic transmission lowers fatigue | 2 | 1 | contested |
 | levodopa raises dyskinesia | 9 | 0 | established |
 
 | | before | after |
 |---|---|---|
 | symptoms at the 2-paper bar | 15 of 124 | **19 of 124 (15.3 percent)** |
-| steps on a derivation to a symptom | 6 of 38 | **7 of 38 (18.4 percent)** |
+| steps on a derivation to a symptom | 6 of 38 | 6 of 38 (15.8 percent) |
 
 - **Sleep disturbance rests on REM sleep behaviour disorder.** Every kept quote names RBD or REM sleep without atonia,
   which HPO files under sleep disturbance (HP:5200291 is_a REM parasomnia is_a abnormal REM sleep is_a sleep
