@@ -448,7 +448,8 @@ influenza; their gene checklists are empty and say so.
 Counts as `g3.py` counts them (symptoms: frequent or no frequency). A dash is a checklist with no import, which keeps
 the disease from counting toward G3. Every share is 0: no small disease has a Lean model yet. "Drugs joined" is
 `target_steps.py`'s candidate join of drug to step through the drug's ChEMBL target (`chembl_target_steps.tsv`).
-"DisMech step to symptom" counts the file's own downstream edges from a step to one of its phenotypes. These are
+"DisMech step to symptom" counts the file's own downstream edges from a step to one of its phenotypes (not to a name that is also a step,
+which the skeleton reads as a step). These are
 the links a skeleton would import, as Parkinson's 14 were.
 
 | disease | symptoms | genes | treatments | steps | drugs joined | DisMech step to symptom |
@@ -456,18 +457,18 @@ the links a skeleton would import, as Parkinson's 14 were.
 | atypical hemolytic uremic syndrome | 21 | 7 | 1 | 8 | 1 of 1 | 12 edges, 12 of 13 phenotypes |
 | sickle cell disease | 28 | 1 | 7 | 7 | 3 of 7 | 22 edges, 21 of 21 |
 | hemophilia A | 24 | 1 | 19 | 6 | 19 of 19 | 15 edges, 14 of 18 |
-| phenylketonuria | 36 | 1 | 2 | 17 | 1 of 2 | 26 edges, 26 of 26 |
+| phenylketonuria | 36 | 1 | 2 | 17 | 1 of 2 | 25 edges, 25 of 26 |
 | cerebrotendinous xanthomatosis | 67 | 1 | 1 | 11 | 1 of 1 | 52 edges, 48 of 48 |
 | Duchenne muscular dystrophy | 39 | 1 | 9 | 19 | 2 of 9 | 16 edges, 16 of 17 |
 | chronic granulomatous disease | 60 | 6 | 1 | 8 | 1 of 1 | 15 edges, 14 of 16 |
-| cystic fibrosis | 37 | 1 | 12 | 29 | 3 of 12 | 31 edges, 26 of 26 |
+| cystic fibrosis | 37 | 1 | 12 | 29 | 3 of 12 | 21 edges, 21 of 26 |
 | Huntington disease | 47 | 1 | 1 | 21 | 0 of 1 | 37 edges, 36 of 43 |
 | malaria | 15 | 1 | 20 | 14 | 0 of 20 | 6 edges, 6 of 11 |
 | Smith-Magenis syndrome | 109 | 1 | 1 | 5 | 1 of 1 | 28 edges, 27 of 29 |
 | neurofibromatosis type 1 | 99 | 1 | 1 | 12 | 1 of 1 | 11 edges, 9 of 18 |
 | COPD | 27 | 29 | 20 | 16 | 0 of 20 | 0 |
 | measles | 9 | - | 1 | 6 | 0 of 1 | 5 edges, 5 of 9 |
-| cholera | 14 | - | 4 | 9 | 0 of 4 | 1 edge, 1 of 10 |
+| cholera | 14 | - | 4 | 9 | 0 of 4 | 0 |
 | HIV infectious disease | 8 | - | 41 | 10 (AIDS) | 2 of 41 | 6 edges, 6 of 6 |
 | influenza | 14 | - | 20 | 7 | 0 of 20 | 0 |
 | poliomyelitis | 29 | - | 2 | 6 (paralytic) | 0 of 2 | 0 |
@@ -482,8 +483,8 @@ diseases have no DisMech file (atherosclerosis also has no HPO or DisMech sympto
 **Nearest to 90 percent: atypical hemolytic uremic syndrome, sickle cell disease and hemophilia A.** Each has a small,
 complete set (37, 43 and 50 items), DisMech edges from steps to nearly all of its own phenotypes, and a drug join
 for every drug (all 19 hemophilia A drugs reach a step, through F8, F9, F7, VWF, TFPI or PLG; most land on factor VIII deficiency and impaired thrombin generation) or most steps (sickle cell
-5 of 7). Phenylketonuria and cerebrotendinous xanthomatosis come next: every DisMech phenotype has a step edge, but
-17 and 11 steps and 36 and 67 symptoms. The gap to close for each: a skeleton model (`dismech_skeleton.py`, as G3.3
+5 of 7). Phenylketonuria and cerebrotendinous xanthomatosis come next: DisMech step edges reach 25 of 26 and 48 of 48 of
+their phenotypes, but they have 17 and 11 steps and 36 and 67 symptoms. The gap to close for each: a skeleton model (`dismech_skeleton.py`, as G3.3
 built for cholera, malaria and cystic fibrosis, which are not yet registered as models), then one sound quote per link.
 DisMech's phenotypes are not the HPO checklist, so some checklist symptoms will still need a link of their own.
 
