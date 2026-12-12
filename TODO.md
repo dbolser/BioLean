@@ -48,6 +48,8 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 - G2.9f papers for the 46 OMIM-disease inborn-error rows: Opus, delegated thread, 2026-12-12 14:40 UTC.
 - G2.13d steps for the 9 step-less inborn errors: Opus, delegated thread, 2026-12-12 14:40 UTC.
+- G1.9g AQA section 3.8 plain rows: Opus, delegated thread, 2026-12-12 15:21 UTC.
+- G2.16c HuBMAP ASCT+B markers for cells: Opus, delegated thread, 2026-12-12 15:34 UTC.
 
 ## Ready
 
@@ -84,6 +86,8 @@ Days 1 to 3:
   immunodeficiencies with no chapter. `iei_stated.tsv`: `symptom_papers` 0 and an OMIM disease. Search Europe PMC for
   one (disease, term) pair per row with the G3.5 checker (`scripts/evidence/link_evidence.py`); no longer waits on the
   login: pending route (top of Ready). Rows with a step gain.
+  Step out (coordinator rule 4, 2026-12-12 15:5x UTC): before a Europe PMC search, seed each row with the case-report
+  PMIDs UniProt cites for the same OMIM disease (`iei_uniprot.tsv` `mim`, `pmids`); case reports state symptoms.
 - **G2.9h Symptoms from case reports for the 37 inborn errors with a step but no disease** (bulk; from G2.9g).
   No database has a disease for them (OMIM, MONDO, Orphanet June 2026; `iei_stated.tsv` `none`, `conflict`,
   `ambiguous` with `step_papers` > 0). Find the gene's first case report in Europe PMC and check one immune symptom
