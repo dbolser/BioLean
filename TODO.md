@@ -56,15 +56,6 @@ needs first, and the model tier. "after X" means X must be merged first.
 Days 1 to 3:
 - **C10b Opt-in Attack2 CI on a larger runner** (code, small; after C11b). Try a manual `Attack2` job on a
   runner sized for the measured 20.8 GB Lean peak. The default CI runner measured in C10 has 15,700 MiB.
-- **C13 Subagent route for every `claude -p` script** (code, small; coordinator rule 4, 2026-12-12 12:0x UTC). The
-  expired `claude` CLI login blocks G1.9b, G2.9f, G2.9h, G2.13d, G2.17d, G3.7, G3.8b, G3.13b. G2.17b's workaround
-  (`scripts/immunology/def_functions.py run --pending`, `fill --model`) lets workflow subagents answer the uncached
-  calls. Move it into one shared helper and use it in `scripts/coverage/judge.py` first (proof: G1.9b's judge rerun on
-  3.3), then `scripts/evidence/link_evidence.py`. Removes the wait on Dan for all of them.
-- **G1.9b AQA section 3.3 plain rows: finish** (code, small; waits on the `claude` CLI login, under Blocked). Branch
-  `t3/aqa-3-3-organisms-exchange` (pushed, rebased on main): only 5 of 3.3's 26 knowledge rows are plain; 92 claims
-  written, `ALevel` builds. Next step: rerun the selector, the Haiku judge and Opus as second judge on 3.3; update the
-  4 count tests, `docs/g1-judge.md`, CHANGELOG, STATUS; open the PR.
 - **C13b Subagent route for `scripts/evidence/link_evidence.py`** (code, small; from C13). Unblocks G2.9f, G2.9h,
   G2.13d, G2.17d, G3.7, G3.8b and G3.13b without the `claude` CLI login. Its `CachedModel` keeps its own cache keys
   (`[name, CACHE_VERSION, system, prompt, schema]`, field `output`): let `biolean.model_calls.ModelCalls` take that key
