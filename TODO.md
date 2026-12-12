@@ -55,6 +55,8 @@ Each goal needs a measure that a script can compute. The measures below are prop
   the round-2 fields as for OpenStax. `docs/g1-cc-by-textbooks.md`, "G1.10".
 - **G3.8** Parkinson's genes and treatments joined to the model. Fable 5.2, delegated worktree, started 2026-12-12 06:51 UTC.
 
+- **G1.12** Choose claims for a row with the judge in the loop. Opus 5.5, branch `t3/judge-claim-selection`, started 2026-12-12.
+
 ## Ready
 
 Seeded by S1 from `docs/plan-2026-12-goals.md` section 4, which has the order, what each task
