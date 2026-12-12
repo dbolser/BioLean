@@ -10,3 +10,5 @@ S-akinesia	40966690	never names akinesia, and is about psychomotor retardation, 
 S-pillRollingTremor	23404337	says resting tremor, never pill-rolling tremor (HP:0025387)	Opus 5.5, same rule as the Codex review of PR 47 (G3.13b)
 S-pillRollingTremor	42255498	says Parkinson tremor, never pill-rolling tremor (HP:0025387)	Opus 5.5, same rule as the Codex review of PR 47 (G3.13b)
 S-pillRollingTremor	23129312	says Parkinsonian tremor, never pill-rolling tremor (HP:0025387)	Opus 5.5, same rule as the Codex review of PR 47 (G3.13b)
+S-sleepDisturbance	43063131	dermal alpha-synuclein seeding found alongside RBD, a biomarker, not pathology causing the sleep disturbance	Opus 5.5 recheck, G3.13c
+S-dyskinesia	42086052	levodopa causing dyskinesia appears only in the name "levodopa-induced dyskinesia"; the claim is that it is a complication	Opus 5.5 recheck, G3.13c

@@ -43,5 +43,14 @@ def dysphagia : Entity .phenotype := ⟨"HP:0002015", "Dysphagia"⟩
 def autonomicDysfunction : Entity .phenotype := ⟨"HP:0012332", "Abnormal autonomic nervous system physiology"⟩
 def nigralGliosis : Entity .phenotype := ⟨"HP:0011960", "Substantia nigra gliosis"⟩
 def depression : Entity .phenotype := ⟨"HP:0000716", "Depression"⟩
+def sleepDisturbance : Entity .phenotype := ⟨"HP:0002360", "Sleep disturbance"⟩
+def anxiety : Entity .phenotype := ⟨"HP:0000739", "Anxiety"⟩
+def fatigue : Entity .phenotype := ⟨"HP:0012378", "Fatigue"⟩
+def dyskinesia : Entity .phenotype := ⟨"HP:0100660", "Dyskinesia"⟩
+
+/-- DisMech step 11 (G3.13c), the cause of anxiety and fatigue here. HP has no term for neuron loss in
+the raphe nuclei, so it gets a local id, as basal ganglia circuit dysfunction does in `Entities.lean`. -/
+def rapheNeuronLoss : Entity .phenotype :=
+  ⟨"BIOLEAN:serotonergic_raphe_neuron_loss", "serotonergic raphe neuron loss (no HP term)"⟩
 
 end BioLean.Stress.Parkinsons

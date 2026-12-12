@@ -94,9 +94,9 @@ def test_real_repo_g3_baseline() -> None:
     assert pd.has_model is True
     assert pd.all_checklists_imported is True
     assert pd.meets_headline is False
-    assert pd.lowest_share == 15 / 124  # symptoms: 4 before G3.13, 12 before G3.13b; genes and treatments were 0 before G3.8
+    assert pd.lowest_share == 19 / 124  # symptoms: 4 before G3.13, 12 before G3.13b, 15 before G3.13c; genes and treatments were 0 before G3.8
 
-    assert pd.checklists["symptoms"].covered == 15
+    assert pd.checklists["symptoms"].covered == 19  # G3.13c: sleep disturbance, anxiety, fatigue, dyskinesia
     assert pd.checklists["symptoms"].total == 124
     assert pd.checklists["symptoms"].unfiltered_total == 164
     assert pd.checklists["genes"].covered == 11  # G3.8
@@ -106,22 +106,22 @@ def test_real_repo_g3_baseline() -> None:
     # Hallucinations has pimavanserin's statement and one paper for alpha-synuclein (G3.13): still uncovered.
     assert "HP:0000738 (Hallucinations)" in pd.checklists["symptoms"].mapped_uncovered_items
     assert pd.checklists["treatments"].total == 29
-    assert pd.checklists["steps"].covered == 6
+    assert pd.checklists["steps"].covered == 7  # G3.13c: serotonergic raphe neuron loss (step 11)
     assert pd.checklists["steps"].total == 38
     assert len(pd.checklists["steps"].mapped_uncovered_items) == 3
 
     assert pd.readouts is not None
-    assert pd.readouts.statement_count == 71  # 12 of program 12, 35 gene and treatment joins (G3.8), 24 symptom (G3.13)
-    assert pd.readouts.qualifying_link_count == 52  # 49 before G3.13b
+    assert pd.readouts.statement_count == 75  # 12 of program 12, 35 gene and treatment joins (G3.8), 28 symptom (G3.13, G3.13c)
+    assert pd.readouts.qualifying_link_count == 56  # 49 before G3.13b, 52 before G3.13c
     assert pd.readouts.verdicts == {
-        "established": 40,
-        "unsupported": 29,
-        "contested": 2,
+        "established": 41,
+        "unsupported": 31,
+        "contested": 3,
         "refuted": 0,
     }
-    assert pd.readouts.links_with_sound_quote_against == 8
-    assert pd.readouts.human_evidence_count == 43
-    assert pd.readouts.evidence_count == 252
+    assert pd.readouts.links_with_sound_quote_against == 10
+    assert pd.readouts.human_evidence_count == 52
+    assert pd.readouts.evidence_count == 272
 
     # G3.1b filled MS from DisMech phenotypes and Open Targets genes.
     ms = by_slug["multiple_sclerosis"]
@@ -346,5 +346,5 @@ def test_cli_uv_run_entrypoint() -> None:
     )
     assert proc.returncode == 0
     assert "parkinsons" in proc.stdout
-    assert "12.1% (15/124)" in proc.stdout
-    assert "15.8% (6/38)" in proc.stdout
+    assert "15.3% (19/124)" in proc.stdout
+    assert "18.4% (7/38)" in proc.stdout
