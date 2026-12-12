@@ -149,3 +149,31 @@ def test_modules_regenerate_from_cache():
         doc = yaml.safe_load((cache / dismech_file).read_text(encoding="utf-8"))
         text = ds.render(ds.convert(doc, slug, dismech_file), f"commit {ds.DISMECH_COMMIT[:7]}")
         assert text == (ds.LEAN_DIR / f"{ds.module_name(slug)}.lean").read_text(encoding="utf-8"), slug
+
+
+def test_ids_dismech_gives_are_kept():
+    """A symptom with a non-HP id, and a biochemical target with an id, keep the id."""
+    doc = {
+        "pathophysiology": [{"name": "Step", "downstream": [{"target": "Serum 7DHC"}]}],
+        "phenotypes": [{"name": "ABPA", "phenotype_term": {"term": {"id": "MONDO:0015243", "label": "abpa"}}}],
+        "biochemical": [{"name": "Serum 7DHC",
+                         "biomarker_term": {"term": {"id": "CHEBI:17759", "label": "7-dehydrocholesterol"}}}],
+    }
+    sk = ds.convert(doc, "x", "x.yaml")
+    assert sk.symptoms[0].curie == "MONDO:0015243" and sk.stats()["local_symptoms"] == 0
+    (link,) = sk.links
+    assert (link.target.node_kind, link.target.kind, link.target.curie) == ("other", "chemical", "CHEBI:17759")
+    assert link.target.target == ".amount o_serum7DHC"
+
+
+def test_genes_without_hgnc_id_are_counted(sk):
+    assert sk.stats()["genes_without_id"] == 1
+
+
+@pytest.mark.parametrize("said", ["NO_EVIDENCE", "PARTIAL", None])
+def test_unknown_polarity_stops_the_run(said):
+    """A citation DisMech does not mark SUPPORT or REFUTE must not become a supporting candidate."""
+    doc = {"pathophysiology": [{"name": "A", "downstream": [
+        {"target": "B", "evidence": [{"reference": "PMID:1", "supports": said}]}]}, {"name": "B"}]}
+    with pytest.raises(ValueError, match="only SUPPORT, REFUTE"):
+        ds.convert(doc, "x", "x.yaml")

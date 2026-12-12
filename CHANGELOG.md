@@ -10,7 +10,9 @@ per step, one link per DisMech link with no sign and no belief, DisMech's PMIDs 
 20 modules compile; 290 steps, 536 links. **184 of 290 steps (63 percent) need a local id**: 82
 have no process, function or chemical term in DisMech, 102 have several and single none out.
 DisMech's terms annotate a step, they do not name it: of 14 Parkinson's steps that got an id, 7
-name the step's normal process. 187 links (35 percent) cite no paper.
+name the step's normal process. 187 links (35 percent) cite no paper. Every ontology id DisMech gives a
+symptom or link target is kept; 5 of 364 symptoms have none. Nothing of DisMech's becomes a sign or
+a belief: its 433 PMIDs are candidates, and a link with no checked evidence is proved vacuous.
 
 ## 2026-12-12 (G2.2: Cell Ontology immune cells in Lean)
 

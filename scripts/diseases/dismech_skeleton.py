@@ -50,10 +50,14 @@ WHAT_SLOTS = {
 # Slots that say where: used as context when the step has exactly one of them.
 CELL_SLOT, SITE_SLOT = ("cell_types", "CL"), ("locations", "UBERON")
 TARGET_OF_KIND = {"process": "process", "function": "activity", "chemical": "amount", "phenotype": "phenotype"}
+# The kind of a link target outside the steps and symptoms, from the prefix of the id DisMech gives.
+KIND_OF_PREFIX = {"CHEBI": "chemical", "GO": "process"}
+# DisMech's word for what a cited paper does, to ours. Anything else stops the run.
+POLARITY = {"SUPPORT": "supports", "REFUTE": "refutes"}
 
 STATS_COLUMNS = [
     "slug", "size", "dismech_file", "module", "steps", "grounded", "local_no_term",
-    "local_several_terms", "shared_ids", "symptoms", "local_symptoms", "genes", "links",
+    "local_several_terms", "shared_ids", "symptoms", "local_symptoms", "genes", "genes_without_id", "links",
     "links_to_step", "links_to_symptom", "links_to_other", "links_unresolved", "candidates",
     "links_without_candidate", "other_refs", "compiles",
 ]
@@ -144,6 +148,7 @@ class Skeleton:
     others: list[Node]
     genes: list[tuple[str, str, str]]  # Lean name, curie, label
     links: list[Link]
+    genes_without_id: int = 0  # `genetic` entries with no HGNC id (haplotypes, loci): left out
 
     def stats(self) -> dict[str, int]:
         ground = Counter(s.grounding for s in self.steps)
@@ -158,6 +163,7 @@ class Skeleton:
             "symptoms": len(self.symptoms),
             "local_symptoms": sum(1 for s in self.symptoms if s.curie.startswith("BIOLEAN:")),
             "genes": len(self.genes),
+            "genes_without_id": self.genes_without_id,
             "links": len(self.links),
             "links_to_step": to["step"],
             "links_to_symptom": to["symptom"],
@@ -230,7 +236,7 @@ def convert(doc: dict, slug: str, source_file: str) -> Skeleton:
         if any(s.name == name for s in symptoms):
             continue
         term = term_of(phen.get("phenotype_term"))
-        if term and term[0].startswith("HP:"):
+        if term:  # HP almost always; any other id DisMech gives (one MONDO) is kept too
             curie, label = term
         else:
             curie, label = f"BIOLEAN:{slug}.symptom.{snake(name)}", name
@@ -240,21 +246,25 @@ def convert(doc: dict, slug: str, source_file: str) -> Skeleton:
         by_name.setdefault(name, node)
 
     genes: list[tuple[str, str, str]] = []
+    genes_without_id = 0
     for gene in doc.get("genetic") or []:
         term = term_of(gene.get("gene_term")) if isinstance(gene, dict) else None
         if term and term[0].lower().startswith("hgnc:"):
             curie = "HGNC:" + term[0].split(":", 1)[1]
             if all(curie != g[1] for g in genes):
                 genes.append((names.fresh("g_" + camel(term[1])), curie, term[1]))
+        else:
+            genes_without_id += 1
 
     # Anything else in the file with a name can be the target of a link (DisMech uses `biochemical`).
-    elsewhere: dict[str, str] = {}
+    elsewhere: dict[str, tuple[str, tuple[str, str] | None]] = {}  # name: section, (id, label)
     for section, value in doc.items():
         if section in ("pathophysiology", "phenotypes") or not isinstance(value, list):
             continue
         for item in value:
             if isinstance(item, dict) and item.get("name"):
-                elsewhere.setdefault(str(item["name"]), section)
+                terms = [t for key, v in item.items() if key.endswith("_term") and (t := term_of(v))]
+                elsewhere.setdefault(str(item["name"]), (section, terms[0] if len(terms) == 1 else None))
 
     others: list[Node] = []
     links: list[Link] = []
@@ -263,11 +273,14 @@ def convert(doc: dict, slug: str, source_file: str) -> Skeleton:
             name = str(link["target"])
             target = by_name.get(name)
             if target is None:
-                section = elsewhere.get(name)
+                section, term = elsewhere.get(name, (None, None))
                 node_kind = "other" if section else "unresolved"
-                curie = f"BIOLEAN:{slug}.{section or 'unresolved'}.{snake(name)}"
-                target = Node(names.fresh("o_" + camel(name)), name, "phenotype", curie,
-                              entity("phenotype", curie, name), node_kind)
+                if term:
+                    (curie, label), kind = term, KIND_OF_PREFIX.get(term[0].split(":")[0], "phenotype")
+                else:
+                    curie, label, kind = f"BIOLEAN:{slug}.{section or 'unresolved'}.{snake(name)}", name, "phenotype"
+                target = Node(names.fresh("o_" + camel(name)), name, kind, curie,
+                              entity(kind, curie, label), node_kind)
                 others.append(target)
                 by_name[name] = target
             candidates, other_refs = [], []
@@ -275,14 +288,17 @@ def convert(doc: dict, slug: str, source_file: str) -> Skeleton:
                 ref = str(ev.get("reference") or "").strip()
                 match = re.fullmatch(r"PMID:\s*(\d+)", ref)
                 if match:
-                    polarity = "refutes" if str(ev.get("supports")).upper() == "REFUTE" else "supports"
-                    candidates.append((int(match.group(1)), polarity, str(ev.get("snippet") or "")))
+                    said = str(ev.get("supports"))
+                    if said not in POLARITY:
+                        raise ValueError(f"{source_file}: {source.name} -> {name}: PMID {match.group(1)} "
+                                         f"has supports: {said}; only {', '.join(POLARITY)} are read")
+                    candidates.append((int(match.group(1)), POLARITY[said], str(ev.get("snippet") or "")))
                 elif ref:
                     other_refs.append(ref)
             ident = names.fresh(f"{source.ident[2:]}__{target.ident[2:]}")
             links.append(Link(ident, source, target, str(link.get("causal_link_type") or ""),
                               candidates, other_refs))
-    return Skeleton(slug, source_file, disease, steps, symptoms, others, genes, links)
+    return Skeleton(slug, source_file, disease, steps, symptoms, others, genes, links, genes_without_id)
 
 
 def render(sk: Skeleton, source: str) -> str:

@@ -31,8 +31,8 @@ def p_23ToeSyndactyly : Entity .phenotype := ⟨"HP:0004691", "2-3 toe syndactyl
 def p_cleftPalate : Entity .phenotype := ⟨"HP:0000175", "Cleft palate"⟩
 def p_postaxialPolydactyly : Entity .phenotype := ⟨"HP:0100259", "Postaxial polydactyly"⟩
 def p_underdevelopedExternalGenitaliaInMales : Entity .phenotype := ⟨"HP:0000032", "Abnormal male external genitalia morphology"⟩
-def o_serum7Dehydrocholesterol : Entity .phenotype := ⟨"BIOLEAN:smith_lemli_opitz_syndrome.biochemical.serum_7_dehydrocholesterol", "Serum 7-dehydrocholesterol"⟩
-def o_plasmaCholesterol : Entity .phenotype := ⟨"BIOLEAN:smith_lemli_opitz_syndrome.biochemical.plasma_cholesterol", "Plasma cholesterol"⟩
+def o_serum7Dehydrocholesterol : Entity .chemical := ⟨"CHEBI:17759", "cholesta-5,7-dien-3beta-ol"⟩
+def o_plasmaCholesterol : Entity .chemical := ⟨"CHEBI:16113", "cholesterol"⟩
 
 /-! ## Genes -/
 
@@ -79,13 +79,13 @@ def links : List UnsignedLink := [
   { id := "7DehydrocholesterolAccumulation__oxidativeStressLinkedAutophagy", agent := s_7DehydrocholesterolAccumulation, target := .phenotype s_oxidativeStressLinkedAutophagy, targetKind := .step, linkType := "DIRECT",
     candidates := [
       { pmid := 25405082, polarity := .supports, snippet := "We also show that the LC3B-II concentration in SLOS cells is directly proportional to the cellular concentration of 7DHC, suggesting that the increased autophagy is caused by 7DHC accumulation secondary to defective DHCR7." }] },
-  { id := "7DehydrocholesterolAccumulation__serum7Dehydrocholesterol", agent := s_7DehydrocholesterolAccumulation, target := .phenotype o_serum7Dehydrocholesterol, targetKind := .other, linkType := "DIRECT",
+  { id := "7DehydrocholesterolAccumulation__serum7Dehydrocholesterol", agent := s_7DehydrocholesterolAccumulation, target := .amount o_serum7Dehydrocholesterol, targetKind := .other, linkType := "DIRECT",
     candidates := [
       { pmid := 23059950, polarity := .supports, snippet := "The clinical diagnosis of SLOS is confirmed by demonstrating an abnormally elevated concentration of the cholesterol precursor, 7DHC, in serum or other tissues, or by the presence of two DHCR7 mutations." }] },
   { id := "relativeCholesterolDeficiency__impairedSmoothenedActivation", agent := s_relativeCholesterolDeficiency, target := .process s_impairedSmoothenedActivation, targetKind := .step, linkType := "DIRECT",
     candidates := [
       { pmid := 26685159, polarity := .supports, snippet := "Our results indicate that a deficit in cholesterol, as opposed to an accumulation of 7DHC, impairs SMO activation and its localization to the primary cilium." }] },
-  { id := "relativeCholesterolDeficiency__plasmaCholesterol", agent := s_relativeCholesterolDeficiency, target := .phenotype o_plasmaCholesterol, targetKind := .other, linkType := "DIRECT",
+  { id := "relativeCholesterolDeficiency__plasmaCholesterol", agent := s_relativeCholesterolDeficiency, target := .amount o_plasmaCholesterol, targetKind := .other, linkType := "DIRECT",
     candidates := [
       { pmid := 7706951, polarity := .supports, snippet := "It is characterized biochemically by low plasma cholesterol and greatly elevated levels of two dehydrocholesterols, one of which is the cholesterol precursor 7-dehydrocholesterol." }] },
   { id := "impairedSmoothenedActivation__congenitalMalformationPattern", agent := s_impairedSmoothenedActivation, target := .process s_congenitalMalformationPattern, targetKind := .step, linkType := "INDIRECT_UNKNOWN_INTERMEDIATES",

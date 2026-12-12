@@ -49,7 +49,7 @@ def p_recurrentRespiratoryInfections : Entity .phenotype := ⟨"HP:0002205", "Re
 def p_bronchiectasis : Entity .phenotype := ⟨"HP:0002110", "Bronchiectasis"⟩
 def p_hemoptysis : Entity .phenotype := ⟨"HP:0002105", "Hemoptysis"⟩
 def p_pneumothorax : Entity .phenotype := ⟨"HP:0002107", "Pneumothorax"⟩
-def p_allergicBronchopulmonaryAspergillosis : Entity .phenotype := ⟨"BIOLEAN:cystic_fibrosis.symptom.allergic_bronchopulmonary_aspergillosis", "Allergic Bronchopulmonary Aspergillosis"⟩
+def p_allergicBronchopulmonaryAspergillosis : Entity .phenotype := ⟨"MONDO:0015243", "allergic bronchopulmonary aspergillosis"⟩
 def p_digitalClubbing : Entity .phenotype := ⟨"HP:0001217", "Clubbing"⟩
 def p_nasalPolyposis : Entity .phenotype := ⟨"HP:0100582", "Nasal polyposis"⟩
 def p_chronicSinusitis : Entity .phenotype := ⟨"HP:0011109", "Chronic sinusitis"⟩
@@ -289,7 +289,7 @@ def skeleton : Skeleton where
 #guard (skeleton.steps.length, skeleton.stepsWith .term, skeleton.stepsWith .noTerm,
     skeleton.stepsWith .severalTerms, skeleton.sharedIds, skeleton.symptoms.length,
     skeleton.localSymptoms, skeleton.genes.length) ==
-  (29, 13, 13, 3, 0, 26, 1, 1)
+  (29, 13, 13, 3, 0, 26, 0, 1)
 #guard (skeleton.links.length, skeleton.linksTo .step, skeleton.linksTo .symptom, skeleton.linksTo .other,
     skeleton.linksTo .unresolved, skeleton.candidates, skeleton.linksWithoutCandidate) ==
   (59, 38, 21, 0, 0, 39, 21)

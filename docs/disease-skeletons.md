@@ -20,8 +20,9 @@ signs (G3.4) and the evidence search (G3.5).
 | links to a step / to a symptom / to something else | 318 / 216 / 2 | 191 / 83 / 0 | 127 / 133 / 2 |
 | links with no cited paper | 187 (35 percent) | 76 | 111 |
 | cited papers kept as candidates (PMIDs) | 433 | 263 | 170 |
-| symptoms; of those with no HP term | 364; 6 | 149; 4 | 215; 2 |
+| symptoms; of those with no ontology id (local id) | 364; 5 | 149; 4 | 215; 1 |
 | genes (HGNC) | 147 | 134 | 13 |
+| `genetic` entries with no HGNC id, left out | 10 | 5 | 5 |
 
 Per disease: `data/diseases/skeletons.tsv`. Each module pins its own row with `#guard`, so the
 table cannot drift from the Lean.
@@ -59,12 +60,17 @@ kind: four inborn errors of immunity, three A-level diseases, three single-gene 
    the claim once a sign is chosen; `link.statement s text evidence` gives a statement from checked
    evidence. Proved: with no evidence the opinion is vacuous, whatever DisMech cites.
 3. **Candidates.** DisMech's PMIDs with DisMech's own "support" or "refute" and its quote. There is
-   no function from a candidate to evidence. Four references that are not PMIDs (Orphanet, DOI,
-   URL) are kept as text.
-4. **Targets.** A link points at a step, else a symptom of that name (HP id, or local), else any
-   other named item in the file (2 links, to `biochemical` entries), else it is marked unresolved
-   (none in these 20).
-5. **Genes.** DisMech's `genetic` entries with an HGNC id become gene entities. No link uses them
+   no function from a candidate to evidence. A citation marked anything other than `SUPPORT` or
+   `REFUTE` (DisMech also uses `NO_EVIDENCE` elsewhere in its files) stops the run rather than
+   becoming a supporting candidate; none occurs on a link in these 20. Four references that are not
+   PMIDs (two DOIs, two URLs) are kept as text.
+4. **Targets.** A link points at a step, else a symptom of that name, else any other named item
+   in the file (2 links, to `biochemical` entries), else it is marked unresolved (none in these 20).
+   Any ontology id DisMech gives a symptom or other target is kept: HP for all symptoms but one
+   (a MONDO id in cystic fibrosis), ChEBI for the two biochemical targets, which become chemical
+   amounts. A local id only where DisMech gives none.
+5. **Genes.** DisMech's `genetic` entries with an HGNC id become gene entities. The 10 without
+   one (haplotypes such as HLA-DQ2, loci such as 9p21, an MSI-high state) are counted and left out. No link uses them
    yet: DisMech does not link genes to steps as links.
 
 ## Run it
