@@ -84,11 +84,13 @@ def snake(text: str) -> str:
 
 
 def module_name(slug: str) -> str:
-    return "".join(w[:1].upper() + w[1:] for w in words(slug))
+    """`22q11_2_deletion` to `D22q112Deletion`: a Lean name component cannot start with a digit."""
+    name = "".join(w[:1].upper() + w[1:] for w in words(slug)) or "X"
+    return "D" + name if name[0].isdigit() else name
 
 
 class Names:
-    """Hands out Lean names, each once."""
+    """Hands out Lean names (or local CURIEs), each once."""
 
     def __init__(self) -> None:
         self.used: set[str] = set()
@@ -181,7 +183,7 @@ def entity(kind: str, curie: str, label: str, typed: bool = False) -> str:
     return f"({lean} : Entity .{kind})" if typed else lean
 
 
-def step_node(step: dict, slug: str, names: Names) -> Node:
+def step_node(step: dict, slug: str, names: Names, local: Names) -> Node:
     annotations: list[tuple[str, str, str, str]] = []
     by_slot: dict[str, list[tuple[str, str]]] = {}
     for slot, value in step.items():
@@ -202,7 +204,7 @@ def step_node(step: dict, slug: str, names: Names) -> Node:
     name = str(step["name"])
     ident = names.fresh("s_" + camel(name))
     if len(what) != 1:
-        curie = f"BIOLEAN:{slug}.{snake(name)}"
+        curie = local.fresh(f"BIOLEAN:{slug}.{snake(name)}")
         return Node(ident, name, "phenotype", curie, entity("phenotype", curie, name), "step",
                     "severalTerms" if what else "noTerm", annotations)
 
@@ -222,11 +224,11 @@ def step_node(step: dict, slug: str, names: Names) -> Node:
 
 
 def convert(doc: dict, slug: str, source_file: str) -> Skeleton:
-    names = Names()
+    names, local = Names(), Names()  # local: our own CURIEs, so distinct names never share one
     disease = term_of(doc.get("disease_term")) or (f"BIOLEAN:{slug}", str(doc.get("name") or slug))
 
     by_name: dict[str, Node] = {}
-    steps = [step_node(step, slug, names) for step in doc.get("pathophysiology") or []]
+    steps = [step_node(step, slug, names, local) for step in doc.get("pathophysiology") or []]
     for node in steps:
         by_name.setdefault(node.name, node)
 
@@ -239,7 +241,7 @@ def convert(doc: dict, slug: str, source_file: str) -> Skeleton:
         if term:  # HP almost always; any other id DisMech gives (one MONDO) is kept too
             curie, label = term
         else:
-            curie, label = f"BIOLEAN:{slug}.symptom.{snake(name)}", name
+            curie, label = local.fresh(f"BIOLEAN:{slug}.symptom.{snake(name)}"), name
         node = Node(names.fresh("p_" + camel(name)), name, "phenotype", curie,
                     entity("phenotype", curie, label), "symptom")
         symptoms.append(node)
@@ -278,7 +280,8 @@ def convert(doc: dict, slug: str, source_file: str) -> Skeleton:
                 if term:
                     (curie, label), kind = term, KIND_OF_PREFIX.get(term[0].split(":")[0], "phenotype")
                 else:
-                    curie, label, kind = f"BIOLEAN:{slug}.{section or 'unresolved'}.{snake(name)}", name, "phenotype"
+                    curie = local.fresh(f"BIOLEAN:{slug}.{section or 'unresolved'}.{snake(name)}")
+                    label, kind = name, "phenotype"
                 target = Node(names.fresh("o_" + camel(name)), name, kind, curie,
                               entity(kind, curie, label), node_kind)
                 others.append(target)
@@ -430,6 +433,10 @@ def main() -> None:
         out = args.out or LEAN_DIR / f"{module_name(slug)}.lean"
         out.write_text(render(sk, "local file"), encoding="utf-8")
         print(f"{out}: {sk.stats()}")
+        if args.compile:
+            subprocess.run(["lake", "build", "BioLean.Lib.Diseases.Skeleton"], cwd=REPO_ROOT, check=True)
+            if not compiles(out):
+                raise SystemExit(1)
         return
 
     old = {}

@@ -116,6 +116,14 @@ def test_names_do_not_collide():
     sk = ds.convert(doc, "x", "x.yaml")
     assert [s.ident for s in sk.steps] == ["s_aB", "s_aB_2"]
     assert sk.symptoms[0].ident == "p_aB"
+    # Ungrounded steps get our own CURIEs, which must differ too, or they would count as a shared id.
+    assert [s.curie for s in sk.steps] == ["BIOLEAN:x.a_b", "BIOLEAN:x.a_b_2"]
+    assert sk.stats()["shared_ids"] == 0
+
+
+def test_module_name_never_starts_with_a_digit():
+    assert ds.module_name("parkinsons") == "Parkinsons"
+    assert ds.module_name("22q11_2_deletion") == "D22q112Deletion"
 
 
 def test_pinned_twenty():
