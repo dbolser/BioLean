@@ -2,6 +2,14 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-12 (G3.14: SIGNOR's Parkinson pathway)
+
+- The 35 signed, PMID-cited SIGNOR-PD records match none of the pending G3.7 links. Two are
+  related, but the regulatory targets differ (protein quantity versus aggregation, apoptosis
+  versus dopaminergic neuron loss). No link skips the search.
+- Exact endpoint comparison leaves 58 pending links in the Program 12 DisMech snapshot and
+  59 in the current skeleton, where the board had estimated 56. See `docs/g3-joins.md`.
+
 ## 2026-12-12 (G2.9g: the inborn errors with no disease)
 
 - **Inborn-errors share: 381 of 559 (68.2 percent)**, up from 379, by rule only. Of the 66 rows with no disease, 3
