@@ -250,7 +250,7 @@ Any time:
 
 ## Done (last 7 days)
 
-- 2026-12-12 pull request PRNUM (G2.12, was the first G2.10; Opus 5.5): papers for the cells from CL's own
+- 2026-12-12 pull request 29 (G2.12, was the first G2.10; Opus 5.5): papers for the cells from CL's own
   definitions. 358 of 576 cells have a `def:` line citing a PMID (329 papers); each is now an evidence item on
   every statement of its cell. **Cells share 52 of 576 (9.0 percent)**, checked by the kernel
   (`with_all_paper`); functions are the limit (87 of the 358). `data/immunology/README.md`.
