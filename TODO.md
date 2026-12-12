@@ -424,7 +424,7 @@ Any time:
   alpha-beta T cell, ...). Their own CL definitions cite only textbooks, GO curators or web pages. The paper of an is_a parent's definition
   would cover 5 of them, a child's 10, either 14 (share 69 to up to 83 of 576). Recommendation: no. A child's paper
   defines the child, and a parent's paper does not mention the cell, so neither says the statement. Try checked
-  quotes first (G2.16b). G2.16b (PR 84) closed 6 of the 33 such cells with checked quotes, G2.16d 5 more with reviews; 22 remain (G2.16e).
+  quotes first (G2.16b). G2.16b (PR 84) closed 6 of the 33 such cells with checked quotes, G2.16d 5 more with reviews, G2.16e 1 (granulocyte); 21 remain (G2.16f).
 
 - **Do functions inherited down is_a count for the cells share (from G2.14)?** In CL's reading ("every cell of the
   type is capable of"), `capable_of` passes down is_a, and all 173 cells that have a definition paper and a marker
