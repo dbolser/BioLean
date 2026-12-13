@@ -2,7 +2,7 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
-## 2026-12-13 (G3.13f: Parkinson's symptoms, Opus reads every found quote)
+## 2026-12-13 (PR 147, G3.13f: Parkinson's symptoms, Opus reads every found quote)
 
 - **Parkinson's symptoms 21 to 25 of 58 (36.2 to 43.1 percent): dementia (3 papers for, 2 against), micrographia (3),
   weak voice (3) and urinary urgency (2) join.** Parkinson's lowest share 36.2 to 41.0 percent, now set by genes (16

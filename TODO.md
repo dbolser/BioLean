@@ -742,7 +742,7 @@ file (commit before this one) and the docs named there.
 
 ## Done (last 7 days)
 
-- 2026-12-13 pull request PRNUM (G3.13f, Opus 5.5): **Parkinson's symptoms 21 to 25 of 58 (36.2 to 43.1 percent):
+- 2026-12-13 pull request 147 (G3.13f, Opus 5.5): **Parkinson's symptoms 21 to 25 of 58 (36.2 to 43.1 percent):
   dementia (3 for, 2 against; contested), micrographia (3), weak voice (3), urinary urgency (2) join;** Parkinson's
   lowest share 36.2 to 41.0 percent (genes lowest again). No search. Opus read all 104 found quotes on the 17 short
   links (Haiku 12 sound, Opus 38). By hand, one rule for and against: the quote must name the symptom. 10 papers
