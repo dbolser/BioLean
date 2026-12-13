@@ -1,0 +1,55 @@
+{
+ "_about": "G3.15i: one link per alpha-mannosidosis checklist gene and treatment, joining it to the skeleton step its own mechanism acts on (as G3.15e, G3.15f). Velmanase alfa (ChEMBL: high-mannose oligosaccharide hydrolytic enzyme; recombinant human lysosomal alpha-mannosidase) lowers step 1, MAN2B1 lysosomal alpha-mannosidase deficiency, the step that names the enzyme it replaces (its annotation is alpha-mannosidase activity, DECREASED). Its meaning accepts a quote that the drug replaces or restores alpha-mannosidase activity, is taken up into cells or lysosomes as active enzyme, or clears mannose-rich oligosaccharide storage; a quote describing the product only does not count (G3.15g's finding, PR 146). MAN2B1 from curated GO (gene_steps.py links). Small disease: 1 sound paper a link.",
+ "context": "alpha-mannosidosis",
+ "lean": {
+  "imports": [
+   "BioLean",
+   "BioLean.Lib.Diseases.AlphaMannosidosis.JoinEntities"
+  ],
+  "namespace": "BioLean.Diseases.AlphaMannosidosis"
+ },
+ "links": [
+  {
+   "id": "T-velmanase-alfa",
+   "checklist": "treatments",
+   "item_id": "CHEMBL4298010",
+   "item_label": "VELMANASE ALFA",
+   "dismech_step": "1",
+   "drug_class": "enzyme replacement therapy (recombinant human lysosomal alpha-mannosidase)",
+   "chembl_mechanism": "High-mannose oligosaccharide hydrolytic enzyme",
+   "agent": "Velmanase alfa",
+   "effect": "lowers",
+   "target": "MAN2B1 lysosomal alpha-mannosidase deficiency (step 1)",
+   "meaning": "Velmanase alfa (Lamzede, rhLAMAN) is recombinant human lysosomal alpha-mannosidase given as enzyme replacement therapy: it is taken up by cells and delivered to lysosomes, where it supplies the alpha-mannosidase activity that MAN2B1 deficiency removes, so lysosomes break down mannose-rich oligosaccharides again. The quote itself must name velmanase alfa (or Lamzede, or recombinant human alpha-mannosidase, rhLAMAN, given as enzyme replacement) and say what it does: that it replaces, supplies or restores (lysosomal) alpha-mannosidase activity; or that it is taken up into cells or lysosomes as active enzyme; or that it lowers, clears or reduces stored or excreted mannose-rich (high-mannose) oligosaccharides in serum, urine or tissues. A quote that only describes the product (what it is, how it is made, its structure or glycosylation), or only gives dosing, infusion reactions, antibodies, walking tests, lung function, IgG levels or other clinical outcomes without the enzyme or the oligosaccharides, is not the link.",
+   "seed_pmids": [],
+   "need": 1,
+   "lean": {
+    "name": "drug_velmanase_man2b1LysosomalAlphaMannosidaseDeficiency",
+    "text": "velmanase alfa lowers MAN2B1 lysosomal alpha-mannosidase deficiency",
+    "claim": ".effect velmanase .neg (.phenotype s_man2b1LysosomalAlphaMannosidaseDeficiency)"
+   }
+  },
+  {
+   "id": "G-MAN2B1",
+   "checklist": "genes",
+   "item_id": "HGNC:6826",
+   "item_label": "MAN2B1",
+   "dismech_step": "2",
+   "agent": "MAN2B1 (Lysosomal alpha-mannosidase)",
+   "effect": "raises",
+   "target": "Glycoprotein catabolic process (the step Mannose-rich oligosaccharide lysosomal storage)",
+   "meaning": "MAN2B1 (lysosomal alpha-mannosidase, LAMAN): the lysosomal enzyme that removes alpha-linked mannose residues from the N-linked oligosaccharides of glycoproteins, a step of glycoprotein breakdown in the lysosome; its normal product raises glycoprotein catabolic process (the step Mannose-rich oligosaccharide lysosomal storage, whose failure stores those oligosaccharides). The quote itself must name MAN2B1 or lysosomal (acid) alpha-mannosidase and say that it cleaves or hydrolyses alpha-mannosidic linkages of N-glycans, glycoprotein oligosaccharides or mannose-rich oligosaccharides in their lysosomal breakdown; or that its loss, knockout or deficiency blocks that breakdown or makes mannose-rich oligosaccharides accumulate (in lysosomes, cells, tissues or urine); or that restoring it clears them. A quote that only names a pathogenic MAN2B1 variant, the enzyme's structure or its use as a diagnostic assay, without the breakdown or the stored oligosaccharides, is not the link. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. Genetic association with alpha-mannosidosis alone is not the link.",
+   "basis": "GO places it on step 2 by glycoprotein catabolic process (GO:0006516) (IC; IDA); sign from GO",
+   "lean": {
+    "name": "gene_MAN2B1_mannoseRichOligosaccharideLysosomalStorage",
+    "text": "MAN2B1 raises glycoprotein catabolic process (the breakdown whose failure stores mannose-rich oligosaccharides)",
+    "claim": ".effect g_man2b1 .pos (.process s_mannoseRichOligosaccharideLysosomalStorage)"
+   },
+   "seed_pmids": [
+    "8910458",
+    "16115860"
+   ],
+   "need": 1
+  }
+ ]
+}
