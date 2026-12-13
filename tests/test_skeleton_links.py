@@ -144,6 +144,10 @@ def test_a_loss_named_by_the_step_or_abnormal_on_its_term_flips_the_sign():
         "chronicHyperglycemia__retinopathy": ".effect s_chronicHyperglycemia .neg (.phenotype p_retinopathy)",
         "tissueInflammation__fattyAcidUptake": ".effect s_tissueInflammation .neg (.phenotype s_fattyAcidUptake)",
     }
+    # the search text reads in step-name terms: inflammation lowers the uptake the FATP1 step is named for (PR 111)
+    effects = {link["id"]: link["effect"] for link in data["links"]}
+    assert effects["tissueInflammation__fattyAcidUptake"] == "lowers"
+    assert effects["chronicHyperglycemia__retinopathy"] == "raises"
 
 
 def test_need_follows_the_disease_size():

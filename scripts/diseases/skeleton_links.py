@@ -59,7 +59,14 @@ def flipped(node: Node) -> bool:
                 and not any(m == "INCREASED" for _, m in mods))
     if (base, "DECREASED") in mods or (base, "ABNORMAL") in mods:
         return True
+    if (base, "INCREASED") in mods:  # DisMech says the term itself rises ("Neuronal Loss" is cell death, INCREASED)
+        return False
     return bool(LOSS.search(node.name)) and not LOSS.search(label_of(node))
+
+
+def named_for_function(node: Node) -> bool:
+    """A flipped step whose name says the function, not its loss: the claim's sign already reads in name terms."""
+    return flipped(node) and node.curie.startswith("BIOLEAN:") and not LOSS.search(node.name)
 
 
 def label_of(node: Node) -> str:
@@ -92,7 +99,9 @@ def links_file(sk: Skeleton, old: dict[str, dict] | None = None) -> dict:
         links.append({
             "id": link.ident,
             "agent": link.source.name,
-            "effect": "raises",
+            # in step-name terms: DisMech's links say "causes", so "raises", unless an end is named for the
+            # normal function its step loses (FATP1 uptake; PR 111 review)
+            "effect": "lowers" if named_for_function(link.source) != named_for_function(link.target) else "raises",
             "target": link.target.name,
             "meaning": old.get(link.ident, {}).get("meaning") or meaning(disease, link.source.name, link.target.name),
             "seed_pmids": list(dict.fromkeys(str(p) for p, polarity, _ in link.candidates if polarity == "supports")),

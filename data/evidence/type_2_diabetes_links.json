@@ -29,7 +29,7 @@
   {
    "id": "whiteAdiposeTissueInflammation__insulinStimulatedAdipocyteFattyAcidUptakeViaFATP1",
    "agent": "White Adipose Tissue Inflammation",
-   "effect": "raises",
+   "effect": "lowers",
    "target": "Insulin-Stimulated Adipocyte Fatty Acid Uptake via FATP1",
    "meaning": "Adipose inflammation (TNF-alpha or other inflammatory cytokines) lowers insulin-stimulated long-chain fatty acid uptake into adipocytes, or the fatty acid transporters FATP1 or FATP4 that carry it. The quote must name the fatty acid uptake (or FATP1/FATP4) and the inflammatory signal. The quote itself must name both ends (or a plain synonym) and say that the first causes, drives, induces or underlies the second, in type 2 diabetes, obesity, a model of either, or in general. Co-occurrence, a list of type 2 diabetes features, an association alone, or a drug's effect alone is not the link.",
    "seed_pmids": [

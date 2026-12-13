@@ -1402,8 +1402,11 @@ mitochondrial dysfunction and GLP-1 receptor engagement (no DisMech link touches
     uv run python scripts/evidence/link_evidence.py run --links ${L}_symptom_links.json --out $L/symptoms \
         --searcher-model haiku --checker-model haiku --batch 4 --rejected $L/symptoms/rejected.tsv --pending FILE \
         --lean $M/SymptomStatements.lean          # --ids S-t2dm-betaCell --max-papers 48 for that link
-    uv run python scripts/evidence/link_evidence.py check --links ... --quotes $L/steps-opus/haiku-sound.tsv \
-        --out $L/steps-opus --checker-model opus --pending FILE      # likewise symptoms-opus
+    # rebuild $L/steps-opus/haiku-sound.tsv from the Haiku-sound rows of $L/steps/marks.tsv first, so every new one is rechecked
+    uv run python scripts/evidence/link_evidence.py check --links ${L}_links.json --quotes $L/steps-opus/haiku-sound.tsv \
+        --out $L/steps-opus --checker-model opus --pending FILE      # likewise symptoms-opus with ${L}_symptom_links.json
+    # Opus turn-downs go to $L/steps/rejected.tsv (one row per quote); rerun the step search (cached) so the
+    # Lean statements drop them, before rendering chains
     uv run python scripts/diseases/render_step_chains.py --steps ${L}_links.json $M/StepStatements.lean \
         --symptoms ${L}_symptom_links.json $M/SymptomStatements.lean \
         --joins ${L}_join_links.json $M/JoinStatements.lean --out $M/Chains.lean --treatments
