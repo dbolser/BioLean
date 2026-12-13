@@ -216,6 +216,8 @@ def aggregation_hyposmia : Statement where
   text := "alpha-synuclein aggregation raises hyposmia"
   claim := .effect inclusionAssembly .pos (.phenotype hyposmia)
   evidence := [
+    { pmid := 28282814, year := 2017, kind := .review, polarity := .supports, note := "Constipation, hyposmia, depression and rapid eye movement behaviour disorder can precede motor symptoms by many years [135], something Parkinson had already noticed [1]. Their appearance correlates with the systemic distribution of Lewy pathology [136]." },
+    { pmid := 42513284, year := 2026, kind := .observational, polarity := .supports, note := "Among these markers, REM sleep behavior disorder (RBD), hyposmia, and orthostatic hypotension (OH), especially in combination, are among the strongest clinical indicators of phenoconversion to α-synucleinopathy [4,5]. Early involvement of brainstem, olfactory, and limbic circuits with widespread α-synuclein pathology provides a biological rationale for these prodromal features [1,6]." },
     { pmid := 42911254, year := 2026, kind := .observational, polarity := .supports, note := "Hyposmia also affects the majority of patients with Parkinson's disease (PD) where it is caused by α-synuclein (aSyn) pathology in the olfactory system, and aSyn-seeding-activity can be detected in the OM using aSyn-seeding-amplification-assays (aSyn-SAA)." }
   ]
 
@@ -236,6 +238,19 @@ def aggregation_dysphagia : Statement where
 -- inflammation_nigralGliosis: no sound quote, no statement.
 
 -- inflammation_depression: no sound quote, no statement.
+
+def serotonin_depression : Statement where
+  id := "serotonin_depression"
+  text := "serotonergic synaptic transmission lowers depression"
+  claim := .effect serotonergicTransmission .neg (.phenotype depression)
+  evidence := [
+    { pmid := 19909911, year := 2009, kind := .review, polarity := .supports, note := "Apathy, anxiety, and depression are the main psychiatric manifestations in untreated PD, which might be caused by ventral striatum dopaminergic deficit and depletion of serotonin and norepinephrine." },
+    { pmid := 41922490, year := 2026, kind := .review, polarity := .supports, note := "Brainstem serotonin and norepinephrine producing nuclei (dorsal raphe nucleus and locus coeruleus, respectively) are vulnerable to cell loss, tau deposition and α-synuclein pathology early in normal aging, AD and PD [59, 60, 61] This early involvement of brainstem nuclei is thought to contribute to the high prevalence of depression, anxiety, and sleep disturbance, preceding cognitive decline and motor symptom onset [61–65]." },
+    { pmid := 42064680, year := 2026, kind := .review, polarity := .supports, note := "Additionally, double-tracer PET studies assessing both DAT and SERT have highlighted the significant contribution of SERT dysfunction within the limbic system to the development of apathy, depression, and anxiety in de novo and moderate-to-advanced PD (Maillet et al., 2016, 2021)." },
+    { pmid := 42194091, year := 2026, kind := .mechanistic, polarity := .supports, note := "In PD, decreased NA and 5-HT concentrations in limbic brain structures resulting from degeneration of ascending noradrenergic and serotonergic pathways may be the primary cause of depressive symptoms [14,15,76,77]." },
+    { pmid := 42348768, year := 2026, kind := .mechanistic, polarity := .supports, note := "The loss of serotonergic neurons prior to the dopaminergic might explains, in part, the occurrence of depression in the premotor phase of DP." },
+    { pmid := 42587556, year := 2026, kind := .observational, polarity := .supports, note := "In PD, neuropathological and molecular imaging studies have demonstrated degeneration of serotonergic neurons within the raphe nuclei and abnormalities of serotonin transporter availability, suggesting that disruption of serotonergic pathways may contribute to depressive symptoms [8,9]." }
+  ]
 
 def aggregation_sleepDisturbance : Statement where
   id := "aggregation_sleepDisturbance"

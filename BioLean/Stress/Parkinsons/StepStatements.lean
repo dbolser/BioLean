@@ -166,6 +166,15 @@ def st_pontineTegmentalAlphaSynucleinPathology_remSleepMuscleAtoniaLoss : Statem
     { pmid := 33170925, year := 2020, kind := .mechanistic, polarity := .supports, note := "Increasing experimental studies demonstrate that manipulative lesion or inactivation of the neurons within the sublaterodorsal tegmental nucleus (also known as the subcoeruleus nucleus in humans) can induce RBD-like behaviours in animals." }
   ]
 
+def st_serotonergicRapheNeuronLoss_serotonergicTransmission : Statement where
+  id := "st_serotonergicRapheNeuronLoss_serotonergicTransmission"
+  text := "serotonergic raphe neuron loss lowers serotonergic synaptic transmission"
+  claim := .effect serotonergicRapheNeuronLoss .neg (.process serotonergicTransmission)
+  evidence := [
+    { pmid := 22033559, year := 2004, kind := .review, polarity := .supports, note := "Loss of 5-HT-producing nMR neurons leads to corresponding serotonergic denervation throughout the neuraxis, including cerebral cortex, basal ganglia, brain stem, and spinal cord.48" },
+    { pmid := 40903701, year := 2025, kind := .mechanistic, polarity := .supports, note := "In alignment with the impact of 5-HT on impulsive action, rat studies demonstrated that 5,7-DHT lesions to the serotonergic dorsal and median raphe nuclei, which produced selective and substantial 5-HT depletion in the parietal cortex, hippocampus, amygdala, nucleus accumbens, and hypothalamus, induced a significant bias towards the immediate, smaller reward in the acquisition of a temporal discounting two-choice task [156]." }
+  ]
+
 def st_remSleepMuscleAtoniaLoss_sleepDisturbance : Statement where
   id := "st_remSleepMuscleAtoniaLoss_sleepDisturbance"
   text := "rem sleep muscle atonia loss raises sleep disturbance"

@@ -56,6 +56,7 @@ def join_aggregation_dysphagia : Derivation (.effect inclusionAssembly .pos (.ph
 -- aggregation_autonomicDysfunction: no statement, no join.
 -- inflammation_nigralGliosis: no statement, no join.
 -- inflammation_depression: no statement, no join.
+def join_serotonin_depression : Derivation (.effect serotonergicTransmission .neg (.phenotype depression)) := lit serotonin_depression
 def join_aggregation_sleepDisturbance : Derivation (.effect inclusionAssembly .pos (.phenotype sleepDisturbance)) := lit aggregation_sleepDisturbance
 def join_serotonin_anxiety : Derivation (.effect serotonergicTransmission .neg (.phenotype anxiety)) := lit serotonin_anxiety
 def join_serotonin_fatigue : Derivation (.effect serotonergicTransmission .neg (.phenotype fatigue)) := lit serotonin_fatigue

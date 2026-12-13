@@ -1,5 +1,5 @@
 {
- "_about": "G3.13: one link per Parkinson's checklist symptom (HPO term), from the model step that causes it. Motor signs come from basal ganglia circuit dysfunction (step 3), as the four already covered do; dopamine-responsive parkinsonism, apathy and urinary urgency from striatal dopamine deficiency (step 2); Lewy bodies, cognitive, olfactory and autonomic symptoms from alpha-synuclein aggregation (step 4); nigral gliosis and depression from neuroinflammation (step 8). 'seed_pmids' are the papers HPO cites for the term (scripts/diseases/symptom_seeds.py); the search reads them first. G3.13c adds sleep disturbance (aggregation, step 4), anxiety and fatigue (DisMech's raphe step 11 for anxiety, stated in Lean as lowered serotonergic synaptic transmission, which is what the quotes measure, as striatal dopamine is for step 2; step 11 itself is not joined) and dyskinesia (levodopa: a treatment-to-symptom link, as dyskinesia in Parkinson's is mostly levodopa-induced). G3.13d adds falls, axial, limb and leg dystonia and hypometric saccades (basal ganglia circuit, step 3) and urinary incontinence, nocturia and neurogenic bladder (striatal dopamine, step 2, as urinary urgency), and gives hyposmia, anosmia and constipation 'imported_pmids': DisMech's papers and the papers earlier searches quoted for them, read before any new search (scripts/diseases/symptom_seeds.py merges them after HPO's).",
+ "_about": "G3.13: one link per Parkinson's checklist symptom (HPO term), from the model step that causes it. Motor signs come from basal ganglia circuit dysfunction (step 3), as the four already covered do; dopamine-responsive parkinsonism, apathy and urinary urgency from striatal dopamine deficiency (step 2); Lewy bodies, cognitive, olfactory and autonomic symptoms from alpha-synuclein aggregation (step 4); nigral gliosis and depression from neuroinflammation (step 8). 'seed_pmids' are the papers HPO cites for the term (scripts/diseases/symptom_seeds.py); the search reads them first. G3.13c adds sleep disturbance (aggregation, step 4), anxiety and fatigue (DisMech's raphe step 11 for anxiety, stated in Lean as lowered serotonergic synaptic transmission, which is what the quotes measure, as striatal dopamine is for step 2; step 11 itself is not joined) and dyskinesia (levodopa: a treatment-to-symptom link, as dyskinesia in Parkinson's is mostly levodopa-induced). G3.13d adds falls, axial, limb and leg dystonia and hypometric saccades (basal ganglia circuit, step 3) and urinary incontinence, nocturia and neurogenic bladder (striatal dopamine, step 2, as urinary urgency), and gives hyposmia, anosmia and constipation 'imported_pmids': DisMech's papers and the papers earlier searches quoted for them, read before any new search (scripts/diseases/symptom_seeds.py merges them after HPO's). G3.13e adds depression by the serotonergic route (S-depressionSerotonin, DisMech step 11).",
  "context": "Parkinson's disease",
  "lean": {
   "imports": [
@@ -918,6 +918,38 @@
     "26942284",
     "36073231"
    ]
+  },
+  {
+   "id": "S-depressionSerotonin",
+   "checklist": "symptoms",
+   "item_id": "HP:0000716",
+   "item_label": "Depression",
+   "dismech_step": "11",
+   "agent": "Serotonergic synaptic transmission",
+   "effect": "lowers",
+   "target": "Depression",
+   "meaning": "Loss of serotonergic neurons in the raphe nuclei, and so of serotonin transmission to limbic and cortical circuits, causes depression in Parkinson's disease (DisMech's raphe table). The quote itself must name serotonin or serotonergic neurons (their loss or dysfunction, raphe pathology, or serotonin transporter binding on imaging) and depression (depressive symptoms), and say that the serotonergic loss causes, underlies or correlates with depression. A drug acting on serotonin that relieves depression, alone, is not the link; nor is depression's link to dopamine or noradrenaline alone.",
+   "lean": {
+    "name": "serotonin_depression",
+    "text": "serotonergic synaptic transmission lowers depression",
+    "claim": ".effect serotonergicTransmission .neg (.phenotype depression)",
+    "entity": "depression"
+   },
+   "seed_pmids": [
+    "18570303",
+    "12244316",
+    "26942284",
+    "36073231",
+    "42646502",
+    "12953260"
+   ],
+   "imported_pmids": {
+    "DisMech's raphe table (step 11) and the anxiety link's seeds (G3.13e)": [
+     "42646502",
+     "12953260",
+     "36073231"
+    ]
+   }
   },
   {
    "id": "S-sleepDisturbance",

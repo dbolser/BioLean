@@ -15,3 +15,8 @@ S-dyskinesia	42086052	levodopa causing dyskinesia appears only in the name "levo
 S-sleepDisturbance	41705367	an independent cause of RBD does not refute that aggregation raises sleep disturbance; both routes can coexist	Codex review of PR 74, G3.13c
 S-hyposmia	27503075	says "olfactory deficits" (a mouse model), never hyposmia itself (HP:0004409)	Opus 5.5 recheck, G3.13d
 S-anosmia	42441366	lists hyposmia or anosmia beside olfactory bulb alpha-synuclein pathology without saying the pathology causes it	Opus 5.5 recheck, G3.13d
+S-hyposmia	24554308	says "olfactory dysfunction", a broader target than hyposmia (HP:0004409), as 27503075 (PR 47 rule)	Opus 5.5 review, G3.13e
+S-hyposmia	28831680	says "olfactory dysfunction", a broader target than hyposmia (HP:0004409), as 27503075 (PR 47 rule)	Opus 5.5 review, G3.13e
+S-hyposmia	39499184	says "olfactory dysfunction", a broader target than hyposmia (HP:0004409), as 27503075 (PR 47 rule)	Opus 5.5 review, G3.13e
+S-hyposmia	41299532	says "olfactory dysfunction", a broader target than hyposmia (HP:0004409), as 27503075 (PR 47 rule)	Opus 5.5 review, G3.13e
+S-hyposmia	40150062	says "olfactory dysfunction", a broader target than hyposmia (HP:0004409), as 27503075 (PR 47 rule)	Opus 5.5 review, G3.13e
