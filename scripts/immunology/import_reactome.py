@@ -23,6 +23,8 @@ chain, and its PSI-MOD residues with their positions; a form with a range `is_a`
 reaction's own papers as author statements (GO TAS, ECO:0000304). A reaction with no paper of its own that Reactome
 inferred from another species' reaction takes that reaction's papers, marked with the taxon. A candidate set member
 is stated with its paper as a `hypothesis` (weight 0), as the probe proposed.
+A drug with only a Guide to Pharmacology ligand id is that id, and a bare entity (Reactome's OtherEntity, "Antigen")
+is stated `is_a` the ChEBI class Reactome links it to, labels pinned in data/immunology/chebi_labels.tsv (G2.8c).
 
 What is lost per reaction (column `lost` of reactome_stated.tsv): entity without an id outside Reactome, polymer
 unit, "required" regulation, regulation by an event (BioPAX names a pathway or reaction as controller; the core's
@@ -70,6 +72,15 @@ SET_KIND = dict(KIND, PhysicalEntity='component')
 LETTER = {'protein': 'P', 'chemical': 'C', 'component': 'X', 'gene': 'G'}
 GROUNDED = {'UniProt': 'UniProtKB', 'UniProt Isoform': 'UniProtKB', 'ChEBI': 'CHEBI', 'ENSEMBL': 'ENSEMBL',
             'miRBase': 'miRBase'}   # the probe's ids outside Reactome
+# G2.8c: a drug Reactome knows only by its Guide to Pharmacology ligand id (most antibodies and kinase inhibitors) is
+# that id; taken only when none of the probe's ids is there, so no entity grounded before changes its id.
+DRUG = {'Guide to Pharmacology - Ligands': 'IUPHAR.LIGAND'}
+# G2.8c: a bare entity (Reactome's OtherEntity: "Antigen", "FLUAV dsRNA Stranded", "Unmethylated CpG DNA") has no id
+# anywhere; Reactome links it to a ChEBI class, which the import states as `is_a`. Not taken: "molecular entity", which
+# says nothing (and is wrong for "Cell surface"), and a class whose nucleic acid clashes with the entity's name.
+CHEBI_VETO = {'CHEBI:23367'}
+CHEBI_LABELS = DATA / 'chebi_labels.tsv'
+OLS = 'https://www.ebi.ac.uk/ols4/api/ontologies/chebi/terms?iri=http://purl.obolibrary.org/obo/'
 
 
 def lean_name(s): return re.sub(r'\W', '_', s)
@@ -154,21 +165,30 @@ class Biopax:
         go = next((i for db, i in self.xrefs(loc, 'UnificationXref') if db == 'GENE ONTOLOGY'), None)
         return (go, self.one(loc, 'term')) if go else None
 
-    def reference(self, k):
-        """(curie, label) of a leaf entity's id outside Reactome, or None."""
+    def reference(self, k, drugs=True):
+        """(curie, label) of a leaf entity's id outside Reactome, or None. `drugs=False`: the probe's ids only."""
         ref = self.one(k, 'entityReference')
         if not ref: return None
-        for db, i in self.xrefs(ref, 'UnificationXref'):
-            if db in GROUNDED:
-                prefix = GROUNDED[db]
-                i = i.split(':', 1)[1] if i.upper().startswith(prefix.upper() + ':') else i
-                name = self.one(ref, 'name')
-                label = re.sub(r'\s*\[[^\]]*\]$', '', name.split(' ', 1)[1] if name.startswith(db.split()[0] + ':')
-                               and ' ' in name else name) or i
-                return f'{prefix}:{i}', label
+        xs = self.xrefs(ref, 'UnificationXref')
+        for db, i in [x for x in xs if x[0] in GROUNDED] + [x for x in xs if drugs and x[0] in DRUG]:
+            prefix = GROUNDED.get(db) or DRUG[db]
+            i = i.split(':', 1)[1] if i.upper().startswith(prefix.upper() + ':') else i
+            name = self.one(ref, 'name')
+            label = re.sub(r'\s*\[[^\]]*\]$', '', name.split(' ', 1)[1] if name.startswith(db.split()[0] + ':')
+                           and ' ' in name else name) or i
+            return f'{prefix}:{i}', label
         return None
 
     def members(self, k): return self.prop(k, 'memberPhysicalEntity')
+
+    def bare(self, k):
+        """Reactome's OtherEntity (or polymer): a PhysicalEntity with no id, parts or members."""
+        return self.cls(k) == 'PhysicalEntity' and not self.members(k) and not self.reference(k)
+
+    def chebi_classes(self, k):
+        """The ChEBI curies Reactome links bare entity k to (G2.8c), all of them, before the veto."""
+        if not self.bare(k) or self.stid(k) in self.polymers: return []
+        return sorted({f'CHEBI:{i.removeprefix("CHEBI:")}' for db, i in self.xrefs(k, 'RelationshipXref') if db == 'ChEBI'})
 
     def components(self, k):
         """[(component, count)] of a complex, in file order."""
@@ -348,15 +368,34 @@ def uniprot_lengths(accs, offline):
     return {f'UniProtKB:{a}': n for a, n in pinned.items() if n}
 
 
+def chebi_labels(ids, offline):
+    """{ChEBI curie: label} of the classes bare entities are linked to, pinned in CHEBI_LABELS (OLS4); fetches those
+    it lacks."""
+    pinned = {}
+    if CHEBI_LABELS.exists():
+        with open(CHEBI_LABELS, newline='', encoding='utf-8') as f:
+            pinned = {r['curie']: r['label'] for r in csv.DictReader(f, delimiter='\t')}
+    todo = sorted(set(ids) - pinned.keys())
+    if todo:
+        if offline: sys.exit(f'{CHEBI_LABELS} lacks {len(todo)} ChEBI ids; run without --check')
+        for c in todo:
+            term = json.loads(bl.get(OLS + c.replace(':', '_')))['_embedded']['terms'][0]
+            if term.get('is_obsolete'): sys.exit(f'{c} is obsolete in ChEBI')
+            pinned[c] = term['label']; time.sleep(0.2)
+        with open(CHEBI_LABELS, 'w', newline='', encoding='utf-8') as f:
+            f.write('curie\tlabel\n' + ''.join(f'{c}\t{n}\n' for c, n in sorted(pinned.items())))
+    return pinned
+
+
 # --- the model of one entity -------------------------------------------------------------------------------------
 
 class Model:
     """Lean names, kinds and expressions of the entities, and the claims each one brings."""
 
-    def __init__(self, bp, terms, lengths, candidates):
-        self.bp, self.terms, self.lengths, self.candidates = bp, terms, lengths, candidates
+    def __init__(self, bp, terms, lengths, candidates, chebi):
+        self.bp, self.terms, self.lengths, self.candidates, self.chebi = bp, terms, lengths, candidates, chebi
         self.entities = {}        # rdf id -> (lean name, kind, expression, docstring)
-        self.compartments, self.mods, self.functions, self.processes = {}, {}, {}, {}
+        self.compartments, self.mods, self.functions, self.processes, self.classes = {}, {}, {}, {}, {}
 
     def kind(self, k):
         cls = self.bp.cls(k)
@@ -378,7 +417,7 @@ class Model:
             expr = f'(cplx {lean_str(stid)} {lean_str(label)})'
         elif form:
             expr = form[1]
-        elif ref and bp.cls(k) != 'Protein':
+        elif ref and (bp.cls(k) != 'Protein' or not uniprot(ref)):
             expr = f'(⟨{lean_str(ref[0])}, {lean_str(ref[1])}⟩ : E .{kind})'
         else:
             expr = f'(⟨{lean_str("Reactome:" + stid)}, {lean_str(label)}⟩ : E .{kind})'
@@ -415,13 +454,32 @@ class Model:
         elif bp.cls(k) == 'Protein' and (form_range(bp, k, self.lengths) or range_unknown(bp, k)):
             acc, sym = bp.reference(k)
             claims.append(f'fragmentOf {me} ⟨{lean_str(acc)}, {lean_str(sym)}⟩')
+        else:
+            for c in chebi_class(bp, k, self.chebi):
+                self.classes[c] = self.chebi[c]
+                claims.append(f'isClass {me} {lean_name(c)}')
 
 
 # --- one reaction ------------------------------------------------------------------------------------------------
 
-def facts(bp, roots):
-    """What the entities reachable from `roots` are made of, as the probe's `Facts` counts it."""
+def chebi_class(bp, k, labels):
+    """The ChEBI classes bare entity k is stated to be (G2.8c), after the veto: not "molecular entity", and not a DNA
+    class for an entity named as RNA or the reverse (Reactome links "MV dsRNA intermediate form" to DNA)."""
+    name = bp.label(k)
+    def clash(c):
+        lab = labels.get(c, '')
+        dna = 'deoxyribonucleic' in lab or 'DNA' in lab
+        rna = not dna and ('ribonucleic' in lab or 'RNA' in lab)
+        return (dna and 'RNA' in name and 'DNA' not in name) or (rna and 'DNA' in name and 'RNA' not in name)
+    return [c for c in bp.chebi_classes(k) if c not in CHEBI_VETO and not clash(c)]
+
+
+def facts(bp, roots, classes=None):
+    """What the entities reachable from `roots` are made of, as the probe's `Facts` counts it. With `classes` (ChEBI
+    labels), G2.8c's ids count too: a drug's Guide to Pharmacology id, and a bare entity with a ChEBI class is
+    `classed`, not ungrounded. Without, the probe's ids only, for the probe's sample."""
     f = {'complexes': set(), 'sets': set(), 'polymers': set(), 'residues': set(), 'positions': set(), 'ungrounded': set(),
+         'classed': set(),
          'grounded': set(), 'forms': collections.defaultdict(set), 'inner_stoichiometry': False}
     for r in roots:
         for k in bp.leaves(r):
@@ -430,9 +488,10 @@ def facts(bp, roots):
                 f['complexes'].add(k)
                 if any(n > 1 for _, n in bp.components(k)): f['inner_stoichiometry'] = True
                 continue
-            ref = bp.reference(k)
+            ref = bp.reference(k, drugs=classes is not None)
             if not ref:
                 if bp.stid(k) in bp.polymers: f['polymers'].add(bp.label(k))
+                elif classes is not None and chebi_class(bp, k, classes): f['classed'].add(bp.label(k))
                 else: f['ungrounded'].add(f'{bp.cls(k)}:{bp.label(k)}')
                 continue
             f['grounded'].add(ref[0])
@@ -457,6 +516,9 @@ def controllers(bp, rxn):
     return cats, regs
 
 
+def uniprot(ref): return bool(ref) and ref[0].startswith('UniProtKB:')
+
+
 def range_unknown(bp, k):
     """Reactome writes -1 for a range end it does not know (`PKP1(?-?)`); a form cannot say that."""
     return bp.cls(k) == 'Protein' and any(x is not None and x < 1 for x in bp.range(k))
@@ -465,7 +527,7 @@ def range_unknown(bp, k):
 def form_range(bp, k, lengths):
     """The residue range of protein k's form: BioPAX's, or None when it has none or it is the whole UniProt chain."""
     ref = bp.reference(k)
-    return pf.normalise_range(bp.range(k), lengths.get(ref[0])) if ref else None
+    return pf.normalise_range(bp.range(k), lengths.get(ref[0])) if uniprot(ref) else None
 
 
 def protein_form(bp, k, lengths):
@@ -474,7 +536,7 @@ def protein_form(bp, k, lengths):
     gives most full-length proteins is dropped. The Lean term uses the helper `form` of
     `BioLean/Examples/ReactomeForms.lean`, and the import's names for PSI-MOD terms."""
     ref = bp.reference(k)
-    if bp.cls(k) != 'Protein' or bp.members(k) or not ref or range_unknown(bp, k): return None
+    if bp.cls(k) != 'Protein' or bp.members(k) or not uniprot(ref) or range_unknown(bp, k): return None
     rng = form_range(bp, k, lengths)
     residues = [(mod, pos) for mod, _, pos in bp.residues(k) if mod]
     return (pf.curie(ref[0], rng, residues),
@@ -536,8 +598,8 @@ def reaction(bp, model, rid, row, flags, pmids, terms):
                 source, source_id = f'inferred ({species})', src
     papers = list(dict.fromkeys(papers))
 
-    f = facts(bp, left + right + [c for c, _ in cats] + [c for c, _ in regs if not is_event(bp, c)])
-    io_f = facts(bp, left + right)
+    f = facts(bp, left + right + [c for c, _ in cats] + [c for c, _ in regs if not is_event(bp, c)], model.chebi)
+    io_f = facts(bp, left + right, model.chebi)
     lost = []
     if any(range_unknown(bp, k) for root in left + right + [c for c, _ in cats] + [c for c, _ in regs if not is_event(bp, c)]
            for k in bp.leaves(root) if not bp.members(k)): lost.append('range end unknown')
@@ -558,6 +620,7 @@ def reaction(bp, model, rid, row, flags, pmids, terms):
         'verdict': verdict, 'lost': '; '.join(lost), 'n_inputs': len(left), 'n_outputs': len(right),
         'catalyst_functions': ' '.join(functions), 'regulators': len(regs), 'pathways': ' '.join(pathways),
         'ungrounded': '; '.join(sorted(f['ungrounded']))[:300],
+        'classed': '; '.join(sorted(f['classed']))[:300],
         'polymers': '; '.join(sorted(f['polymers']))[:300],
     }
     return '\n'.join(lean), stated, len(claims) + len(candidates)
@@ -651,6 +714,9 @@ def helpers_module():
              'def enablesG (p : E .gene) (r : E .process) : Claim := .rel Rel.enables p r',
              'def partOf (r pathway : E .process) : Claim := .rel Rel.partOf r pathway',
              'def isProcess (pathway go : E .process) : Claim := .rel Rel.isA pathway go',
+             '/-- A bare entity Reactome knows only by name ("Antigen", "viral double-stranded RNA") is a member of the',
+             'ChEBI class Reactome links it to (G2.8c). -/',
+             'def isClass (x c : E .chemical) : Claim := .rel Rel.isA x c',
              '/-- A set member: `m is_a s`. A set takes the kind of its members; a mixed set is a component. -/']
     for a in kinds:
         for b in kinds:
@@ -686,8 +752,8 @@ def helpers_module():
 
 def terms_module(model):
     out = [f'import BioLean.Lib.Immune.ReactomeHelpers\n\n/-! # Reactome immune reactions: terms\n\n{HEADER}\n\n'
-           'GO components (compartments), GO functions (catalysis), Reactome pathways and their GO processes, and '
-           'PSI-MOD residue kinds (filed as chemicals, as in the probe). -/\n',
+           'GO components (compartments), GO functions (catalysis), Reactome pathways and their GO processes, '
+           'PSI-MOD residue kinds (filed as chemicals, as in the probe), and the ChEBI classes of bare entities. -/\n',
            'namespace BioLean.Immune.Reactome\nopen BioLean\n']
     for go, label in sorted(model.compartments.items()):
         out.append(f'def {lean_name(go)} : E .component := ⟨{lean_str(go)}, {lean_str(label)}⟩')
@@ -698,6 +764,8 @@ def terms_module(model):
         out.append(f'def {lean_name(i)} : E .process := ⟨{lean_str(curie)}, {lean_str(label)}⟩')
     for mod, label in sorted(model.mods.items()):
         out.append(f'def {lean_name(mod)} : E .chemical := ⟨{lean_str(mod)}, {lean_str(label)}⟩')
+    for c, label in sorted(model.classes.items()):
+        out.append(f'def {lean_name(c)} : E .chemical := ⟨{lean_str(c)}, {lean_str(label)}⟩')
     out.append('\nend BioLean.Immune.Reactome\n')
     return '\n'.join(out)
 
@@ -824,9 +892,11 @@ def main():
     bp.polymers = {i for i, c in flags['classes'].items() if c == 'Polymer'}
     prots = {k for rxn in rxns for c in sum(bp.sides(rxn), []) + [c for c, _ in sum(controllers(bp, rxn), [])]
              if not is_event(bp, c) for k in bp.leaves(c)
-             if bp.cls(k) == 'Protein' and not bp.members(k) and bp.reference(k)}
+             if bp.cls(k) == 'Protein' and not bp.members(k) and uniprot(bp.reference(k))}
     lengths = uniprot_lengths({bp.reference(k)[0] for k in prots}, offline)
-    model = Model(bp, terms, lengths, flags['sets'])
+    chebi = chebi_labels({c for rxn in rxns for c0 in sum(bp.sides(rxn), []) + [c for c, _ in sum(controllers(bp, rxn), [])]
+                          if not is_event(bp, c0) for k in bp.leaves(c0) for c in bp.chebi_classes(k)}, offline)
+    model = Model(bp, terms, lengths, flags['sets'], chebi)
     blocks, stated = [], []
     for row in rows:
         src, st, n = reaction(bp, model, row['id'], row, flags, pmids, terms)
@@ -843,6 +913,7 @@ def main():
     n_share = sum(st['papers'] > 0 and st['verdict'] != 'none' for st in stated)
     n_own = sum(st['paper_source'] == 'own' and st['verdict'] != 'none' for st in stated)
     n_full = sum(st['papers'] > 0 and st['verdict'] == 'full' for st in stated)
+    n_full_class = sum(st['papers'] > 0 and st['verdict'] == 'full' and bool(st['classed']) for st in stated)
     files[OUT_LEAN / 'Reactome.lean'] = umbrella(len(shards), len(rows), n_st, n_paper, n_share, len(population))
     cols = list(stated[0])
     files[STATED] = tsv(stated, cols)
@@ -858,6 +929,7 @@ def main():
             'stated_with_paper': n_share, 'of': len(population), 'percent': round(100 * n_share / len(population), 1),
             'own_human_paper_only': n_own, 'own_percent': round(100 * n_own / len(population), 1),
             'stated_in_full_with_paper': n_full, 'full_percent': round(100 * n_full / len(population), 1),
+            'in_full_with_a_chebi_class': n_full_class,
             'with_any_paper': n_paper},
         'paper_source': dict(c(s['paper_source'] for s in stated).most_common()),
         'verdict': dict(sorted(c(s['verdict'] for s in stated).items())),

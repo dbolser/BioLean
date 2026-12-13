@@ -233,7 +233,7 @@ def R_ALL_202247 : E .chemical := at_ (⟨"CHEBI:57658", "1-phosphatidyl-1D-myo-
 /-- PIP3, PI(3,4)P2 -/
 def R_ALL_202277 : E .chemical := at_ (⟨"Reactome:R-ALL-202277", "PIP3, PI(3,4)P2"⟩ : E .chemical) GO_0005886
 /-- PKC412 -/
-def R_ALL_2038921 : E .chemical := at_ (⟨"Reactome:R-ALL-2038921", "PKC412"⟩ : E .chemical) GO_0005829
+def R_ALL_2038921 : E .chemical := at_ (⟨"IUPHAR.LIGAND:5702", "midostaurin"⟩ : E .chemical) GO_0005829
 /-- UDP -/
 def R_ALL_205687 : E .chemical := at_ (⟨"CHEBI:58223", "UDP(3-)"⟩ : E .chemical) GO_0005796
 /-- CO3(2-) -/
@@ -643,151 +643,151 @@ def R_ALL_9639461 : E .chemical := at_ (⟨"CHEBI:59789", "S-adenosyl-L-methioni
 /-- ADP-heptose -/
 def R_ALL_9645519 : E .chemical := at_ (⟨"CHEBI:15915", "ADP-L-glycero-D-manno-heptose"⟩ : E .chemical) GO_0005829
 /-- sorafenib -/
-def R_ALL_9657029 : E .chemical := at_ (⟨"Reactome:R-ALL-9657029", "sorafenib"⟩ : E .chemical) GO_0005829
+def R_ALL_9657029 : E .chemical := at_ (⟨"IUPHAR.LIGAND:5711", "sorafenib"⟩ : E .chemical) GO_0005829
 /-- cyclosporin A -/
-def R_ALL_9660996 : E .chemical := at_ (⟨"Reactome:R-ALL-9660996", "cyclosporin A"⟩ : E .chemical) GO_0005829
+def R_ALL_9660996 : E .chemical := at_ (⟨"IUPHAR.LIGAND:1024", "cyclosporin A"⟩ : E .chemical) GO_0005829
 /-- H+ -/
 def R_ALL_9668967 : E .chemical := at_ (⟨"CHEBI:15378", "hydron"⟩ : E .chemical) GO_0005654
 /-- AP24534 -/
-def R_ALL_9669717 : E .chemical := at_ (⟨"Reactome:R-ALL-9669717", "AP24534"⟩ : E .chemical) GO_0005829
+def R_ALL_9669717 : E .chemical := at_ (⟨"IUPHAR.LIGAND:5890", "ponatinib"⟩ : E .chemical) GO_0005829
 /-- XL184 -/
-def R_ALL_9669718 : E .chemical := at_ (⟨"Reactome:R-ALL-9669718", "XL184"⟩ : E .chemical) GO_0005829
+def R_ALL_9669718 : E .chemical := at_ (⟨"IUPHAR.LIGAND:5887", "cabozantinib"⟩ : E .chemical) GO_0005829
 /-- Sutent -/
-def R_ALL_9669720 : E .chemical := at_ (⟨"Reactome:R-ALL-9669720", "Sutent"⟩ : E .chemical) GO_0005829
+def R_ALL_9669720 : E .chemical := at_ (⟨"IUPHAR.LIGAND:5713", "sunitinib"⟩ : E .chemical) GO_0005829
 /-- ARO-002 -/
-def R_ALL_9674072 : E .chemical := at_ (⟨"Reactome:R-ALL-9674072", "ARO-002"⟩ : E .chemical) GO_0005829
+def R_ALL_9674072 : E .chemical := at_ (⟨"IUPHAR.LIGAND:7882", "crenolanib"⟩ : E .chemical) GO_0005829
 /-- AC220 -/
-def R_ALL_9674318 : E .chemical := at_ (⟨"Reactome:R-ALL-9674318", "AC220"⟩ : E .chemical) GO_0005829
+def R_ALL_9674318 : E .chemical := at_ (⟨"IUPHAR.LIGAND:5658", "quizartinib"⟩ : E .chemical) GO_0005829
 /-- PLX3397 -/
-def R_ALL_9677649 : E .chemical := at_ (⟨"Reactome:R-ALL-9677649", "PLX3397"⟩ : E .chemical) GO_0005829
+def R_ALL_9677649 : E .chemical := at_ (⟨"IUPHAR.LIGAND:8710", "pexidartinib"⟩ : E .chemical) GO_0005829
 /-- TYK2 inhibitors -/
 def R_ALL_9678619 : E .component := at_ (⟨"Reactome:R-ALL-9678619", "TYK2 inhibitors"⟩ : E .component) GO_0005829
 /-- HCQ -/
-def R_ALL_9678628 : E .chemical := at_ (⟨"Reactome:R-ALL-9678628", "HCQ"⟩ : E .chemical) GO_0005829
+def R_ALL_9678628 : E .chemical := at_ (⟨"IUPHAR.LIGAND:7198", "hydroxychloroquine"⟩ : E .chemical) GO_0005829
 /-- JAK3 inhibitors -/
 def R_ALL_9678772 : E .component := at_ (⟨"Reactome:R-ALL-9678772", "JAK3 inhibitors"⟩ : E .component) GO_0005829
 /-- CP-690550 -/
-def R_ALL_9678779 : E .chemical := at_ (⟨"Reactome:R-ALL-9678779", "CP-690550"⟩ : E .chemical) GO_0005829
+def R_ALL_9678779 : E .chemical := at_ (⟨"IUPHAR.LIGAND:5677", "tofacitinib"⟩ : E .chemical) GO_0005829
 /-- INC424 -/
-def R_ALL_9678786 : E .chemical := at_ (⟨"Reactome:R-ALL-9678786", "INC424"⟩ : E .chemical) GO_0005829
+def R_ALL_9678786 : E .chemical := at_ (⟨"IUPHAR.LIGAND:5688", "ruxolitinib"⟩ : E .chemical) GO_0005829
 /-- LY3009104 -/
-def R_ALL_9678829 : E .chemical := at_ (⟨"Reactome:R-ALL-9678829", "LY3009104"⟩ : E .chemical) GO_0005829
+def R_ALL_9678829 : E .chemical := at_ (⟨"IUPHAR.LIGAND:7792", "baricitinib"⟩ : E .chemical) GO_0005829
 /-- ibrutinib -/
-def R_ALL_9678901 : E .chemical := at_ (⟨"Reactome:R-ALL-9678901", "ibrutinib"⟩ : E .chemical) GO_0005829
+def R_ALL_9678901 : E .chemical := at_ (⟨"IUPHAR.LIGAND:6912", "ibrutinib"⟩ : E .chemical) GO_0005829
 /-- ACP-196 -/
-def R_ALL_9678960 : E .chemical := at_ (⟨"Reactome:R-ALL-9678960", "ACP-196"⟩ : E .chemical) GO_0005829
+def R_ALL_9678960 : E .chemical := at_ (⟨"IUPHAR.LIGAND:8912", "acalabrutinib"⟩ : E .chemical) GO_0005829
 /-- JAK1,2 inhibitors -/
 def R_ALL_9678984 : E .component := at_ (⟨"Reactome:R-ALL-9678984", "JAK1,2 inhibitors"⟩ : E .component) GO_0005829
 /-- FK506 -/
-def R_ALL_9678991 : E .chemical := at_ (⟨"Reactome:R-ALL-9678991", "FK506"⟩ : E .chemical) GO_0005829
+def R_ALL_9678991 : E .chemical := at_ (⟨"IUPHAR.LIGAND:6784", "tacrolimus"⟩ : E .chemical) GO_0005829
 /-- PDCD1 inhibitors -/
 def R_ALL_9679406 : E .component := at_ (⟨"Reactome:R-ALL-9679406", "PDCD1 inhibitors"⟩ : E .component) GO_0005576
 /-- MDX-1106 -/
-def R_ALL_9679411 : E .protein := at_ (⟨"Reactome:R-ALL-9679411", "MDX-1106"⟩ : E .protein) GO_0005576
+def R_ALL_9679411 : E .protein := at_ (⟨"IUPHAR.LIGAND:7335", "nivolumab"⟩ : E .protein) GO_0005576
 /-- REGN2810 -/
-def R_ALL_9679434 : E .protein := at_ (⟨"Reactome:R-ALL-9679434", "REGN2810"⟩ : E .protein) GO_0005576
+def R_ALL_9679434 : E .protein := at_ (⟨"IUPHAR.LIGAND:10090", "cemiplimab"⟩ : E .protein) GO_0005576
 /-- camrelizumab -/
-def R_ALL_9679471 : E .protein := at_ (⟨"Reactome:R-ALL-9679471", "camrelizumab"⟩ : E .protein) GO_0005576
+def R_ALL_9679471 : E .protein := at_ (⟨"IUPHAR.LIGAND:9758", "camrelizumab"⟩ : E .protein) GO_0005576
 /-- AN100226 -/
-def R_ALL_9679737 : E .protein := at_ (⟨"Reactome:R-ALL-9679737", "AN100226"⟩ : E .protein) GO_0005576
+def R_ALL_9679737 : E .protein := at_ (⟨"IUPHAR.LIGAND:6591", "natalizumab"⟩ : E .protein) GO_0005576
 /-- AA-673 -/
-def R_ALL_9679801 : E .chemical := at_ (⟨"Reactome:R-ALL-9679801", "AA-673"⟩ : E .chemical) GO_0005829
+def R_ALL_9679801 : E .chemical := at_ (⟨"IUPHAR.LIGAND:7113", "amlexanox"⟩ : E .chemical) GO_0005829
 /-- tocilizumab -/
-def R_ALL_9681301 : E .protein := at_ (⟨"Reactome:R-ALL-9681301", "tocilizumab"⟩ : E .protein) GO_0005576
+def R_ALL_9681301 : E .protein := at_ (⟨"IUPHAR.LIGAND:6881", "tocilizumab"⟩ : E .protein) GO_0005576
 /-- isunakinra -/
-def R_ALL_9681764 : E .protein := at_ (⟨"Reactome:R-ALL-9681764", "isunakinra"⟩ : E .protein) GO_0005576
+def R_ALL_9681764 : E .protein := at_ (⟨"IUPHAR.LIGAND:9704", "isunakinra"⟩ : E .protein) GO_0005576
 /-- anakinra -/
-def R_ALL_9681784 : E .protein := at_ (⟨"Reactome:R-ALL-9681784", "anakinra"⟩ : E .protein) GO_0005576
+def R_ALL_9681784 : E .protein := at_ (⟨"IUPHAR.LIGAND:6972", "anakinra"⟩ : E .protein) GO_0005576
 /-- IL1R1 inhibitors -/
 def R_ALL_9681804 : E .component := at_ (⟨"Reactome:R-ALL-9681804", "IL1R1 inhibitors"⟩ : E .component) GO_0005576
 /-- LPS micelles -/
 def R_ALL_9686105 : E .chemical := at_ (⟨"CHEBI:16412", "lipopolysaccharide"⟩ : E .chemical) GO_0061701
 /-- fontolizumab -/
-def R_ALL_9689689 : E .protein := at_ (⟨"Reactome:R-ALL-9689689", "fontolizumab"⟩ : E .protein) GO_0005576
+def R_ALL_9689689 : E .protein := at_ (⟨"IUPHAR.LIGAND:9847", "fontolizumab"⟩ : E .protein) GO_0005576
 /-- emapalumab -/
-def R_ALL_9689691 : E .protein := at_ (⟨"Reactome:R-ALL-9689691", "emapalumab"⟩ : E .protein) GO_0005576
+def R_ALL_9689691 : E .protein := at_ (⟨"IUPHAR.LIGAND:9295", "emapalumab"⟩ : E .protein) GO_0005576
 /-- IFNG inhibitors -/
 def R_ALL_9689692 : E .component := at_ (⟨"Reactome:R-ALL-9689692", "IFNG inhibitors"⟩ : E .component) GO_0005576
 /-- BTK inhibitors -/
 def R_ALL_9691420 : E .component := at_ (⟨"Reactome:R-ALL-9691420", "BTK inhibitors"⟩ : E .component) GO_0005576
 /-- acalabrutinib -/
-def R_ALL_9691422 : E .chemical := at_ (⟨"Reactome:R-ALL-9691422", "acalabrutinib"⟩ : E .chemical) GO_0005576
+def R_ALL_9691422 : E .chemical := at_ (⟨"IUPHAR.LIGAND:8912", "acalabrutinib"⟩ : E .chemical) GO_0005576
 /-- ibrutinib -/
-def R_ALL_9691423 : E .chemical := at_ (⟨"Reactome:R-ALL-9691423", "ibrutinib"⟩ : E .chemical) GO_0005576
+def R_ALL_9691423 : E .chemical := at_ (⟨"IUPHAR.LIGAND:6912", "ibrutinib"⟩ : E .chemical) GO_0005576
 /-- tirabrutinib -/
-def R_ALL_9691425 : E .chemical := at_ (⟨"Reactome:R-ALL-9691425", "tirabrutinib"⟩ : E .chemical) GO_0005576
+def R_ALL_9691425 : E .chemical := at_ (⟨"IUPHAR.LIGAND:9265", "tirabrutinib"⟩ : E .chemical) GO_0005576
 /-- zanubrutinib -/
-def R_ALL_9691427 : E .chemical := at_ (⟨"Reactome:R-ALL-9691427", "zanubrutinib"⟩ : E .chemical) GO_0005576
+def R_ALL_9691427 : E .chemical := at_ (⟨"IUPHAR.LIGAND:9861", "zanubrutinib"⟩ : E .chemical) GO_0005576
 /-- spebrutinib -/
-def R_ALL_9691433 : E .chemical := at_ (⟨"Reactome:R-ALL-9691433", "spebrutinib"⟩ : E .chemical) GO_0005576
+def R_ALL_9691433 : E .chemical := at_ (⟨"IUPHAR.LIGAND:7837", "spebrutinib"⟩ : E .chemical) GO_0005576
 /-- tesidolumab -/
-def R_ALL_9691589 : E .protein := at_ (⟨"Reactome:R-ALL-9691589", "tesidolumab"⟩ : E .protein) GO_0005576
+def R_ALL_9691589 : E .protein := at_ (⟨"IUPHAR.LIGAND:8711", "tesidolumab"⟩ : E .protein) GO_0005576
 /-- ravulizumab -/
-def R_ALL_9691594 : E .protein := at_ (⟨"Reactome:R-ALL-9691594", "ravulizumab"⟩ : E .protein) GO_0005576
+def R_ALL_9691594 : E .protein := at_ (⟨"IUPHAR.LIGAND:10168", "ravulizumab"⟩ : E .protein) GO_0005576
 /-- eculizumab -/
-def R_ALL_9691601 : E .protein := at_ (⟨"Reactome:R-ALL-9691601", "eculizumab"⟩ : E .protein) GO_0005576
+def R_ALL_9691601 : E .protein := at_ (⟨"IUPHAR.LIGAND:6884", "eculizumab"⟩ : E .protein) GO_0005576
 /-- C5 inhibitors -/
 def R_ALL_9691614 : E .component := at_ (⟨"Reactome:R-ALL-9691614", "C5 inhibitors"⟩ : E .component) GO_0005576
 /-- zilucoplan -/
-def R_ALL_9691644 : E .protein := at_ (⟨"Reactome:R-ALL-9691644", "zilucoplan"⟩ : E .protein) GO_0005576
+def R_ALL_9691644 : E .protein := at_ (⟨"IUPHAR.LIGAND:10404", "zilucoplan"⟩ : E .protein) GO_0005576
 /-- ASP2215 -/
-def R_ALL_9695700 : E .chemical := at_ (⟨"Reactome:R-ALL-9695700", "ASP2215"⟩ : E .chemical) GO_0005829
+def R_ALL_9695700 : E .chemical := at_ (⟨"IUPHAR.LIGAND:8708", "gilteritinib"⟩ : E .chemical) GO_0005829
 /-- SP924 -/
-def R_ALL_9695703 : E .chemical := at_ (⟨"Reactome:R-ALL-9695703", "SP924"⟩ : E .chemical) GO_0005829
+def R_ALL_9695703 : E .chemical := at_ (⟨"IUPHAR.LIGAND:5672", "lestaurtinib"⟩ : E .chemical) GO_0005829
 /-- type II FLT3-binding TKIs -/
 def R_ALL_9695783 : E .component := at_ (⟨"Reactome:R-ALL-9695783", "type II FLT3-binding TKIs"⟩ : E .component) GO_0005829
 /-- type I FLT3-binding TKIs -/
 def R_ALL_9695790 : E .component := at_ (⟨"Reactome:R-ALL-9695790", "type I FLT3-binding TKIs"⟩ : E .component) GO_0005829
 /-- MLN518 -/
-def R_ALL_9695994 : E .chemical := at_ (⟨"Reactome:R-ALL-9695994", "MLN518"⟩ : E .chemical) GO_0005829
+def R_ALL_9695994 : E .chemical := at_ (⟨"IUPHAR.LIGAND:5695", "tandutinib"⟩ : E .chemical) GO_0005829
 /-- recombinant IFNB1a -/
-def R_ALL_9696149 : E .protein := at_ (⟨"Reactome:R-ALL-9696149", "recombinant IFNB1a"⟩ : E .protein) GO_0005576
+def R_ALL_9696149 : E .protein := at_ (⟨"IUPHAR.LIGAND:8339", "IFN-&beta;1a (recombinant human)"⟩ : E .protein) GO_0005576
 /-- recombinant IFNB1b -/
-def R_ALL_9696186 : E .protein := at_ (⟨"Reactome:R-ALL-9696186", "recombinant IFNB1b"⟩ : E .protein) GO_0005576
+def R_ALL_9696186 : E .protein := at_ (⟨"IUPHAR.LIGAND:8340", "IFN-&beta;1b (recombinant human)"⟩ : E .protein) GO_0005576
 /-- KW-2449 -/
-def R_ALL_9699411 : E .chemical := at_ (⟨"Reactome:R-ALL-9699411", "KW-2449"⟩ : E .chemical) GO_0005829
+def R_ALL_9699411 : E .chemical := at_ (⟨"IUPHAR.LIGAND:5691", "KW-2449"⟩ : E .chemical) GO_0005829
 /-- SU5416 -/
-def R_ALL_9699412 : E .chemical := at_ (⟨"Reactome:R-ALL-9699412", "SU5416"⟩ : E .chemical) GO_0005829
+def R_ALL_9699412 : E .chemical := at_ (⟨"IUPHAR.LIGAND:5056", "semaxanib"⟩ : E .chemical) GO_0005829
 /-- ABT 869 -/
-def R_ALL_9702979 : E .chemical := at_ (⟨"Reactome:R-ALL-9702979", "ABT 869"⟩ : E .chemical) GO_0005829
+def R_ALL_9702979 : E .chemical := at_ (⟨"IUPHAR.LIGAND:5657", "linifanib"⟩ : E .chemical) GO_0005829
 /-- R 406 -/
-def R_ALL_9702985 : E .chemical := at_ (⟨"Reactome:R-ALL-9702985", "R 406"⟩ : E .chemical) GO_0005829
+def R_ALL_9702985 : E .chemical := at_ (⟨"IUPHAR.LIGAND:5706", "tamatinib"⟩ : E .chemical) GO_0005829
 /-- TTT-3002 -/
-def R_ALL_9702989 : E .chemical := at_ (⟨"Reactome:R-ALL-9702989", "TTT-3002"⟩ : E .chemical) GO_0005829
+def R_ALL_9702989 : E .chemical := at_ (⟨"IUPHAR.LIGAND:11134", "TTT-3002"⟩ : E .chemical) GO_0005829
 /-- TNF-alpha inhibitors -/
 def R_ALL_9714904 : E .component := at_ (⟨"Reactome:R-ALL-9714904", "TNF-alpha inhibitors"⟩ : E .component) GO_0005576
 /-- etanercept -/
-def R_ALL_9714949 : E .protein := at_ (⟨"Reactome:R-ALL-9714949", "etanercept"⟩ : E .protein) GO_0005576
+def R_ALL_9714949 : E .protein := at_ (⟨"IUPHAR.LIGAND:6789", "etanercept"⟩ : E .protein) GO_0005576
 /-- infliximab -/
-def R_ALL_9714952 : E .protein := at_ (⟨"Reactome:R-ALL-9714952", "infliximab"⟩ : E .protein) GO_0005576
+def R_ALL_9714952 : E .protein := at_ (⟨"IUPHAR.LIGAND:5004", "infliximab"⟩ : E .protein) GO_0005576
 /-- certolizumab pegol -/
-def R_ALL_9714963 : E .protein := at_ (⟨"Reactome:R-ALL-9714963", "certolizumab pegol"⟩ : E .protein) GO_0005576
+def R_ALL_9714963 : E .protein := at_ (⟨"IUPHAR.LIGAND:6774", "certolizumab pegol"⟩ : E .protein) GO_0005576
 /-- adalimumab -/
-def R_ALL_9714991 : E .protein := at_ (⟨"Reactome:R-ALL-9714991", "adalimumab"⟩ : E .protein) GO_0005576
+def R_ALL_9714991 : E .protein := at_ (⟨"IUPHAR.LIGAND:4860", "adalimumab"⟩ : E .protein) GO_0005576
 /-- golimumab -/
-def R_ALL_9714993 : E .protein := at_ (⟨"Reactome:R-ALL-9714993", "golimumab"⟩ : E .protein) GO_0005576
+def R_ALL_9714993 : E .protein := at_ (⟨"IUPHAR.LIGAND:6776", "golimumab"⟩ : E .protein) GO_0005576
 /-- IL6R inhibitors -/
 def R_ALL_9715042 : E .component := at_ (⟨"Reactome:R-ALL-9715042", "IL6R inhibitors"⟩ : E .component) GO_0005576
 /-- sarilumab -/
-def R_ALL_9715049 : E .protein := at_ (⟨"Reactome:R-ALL-9715049", "sarilumab"⟩ : E .protein) GO_0005576
+def R_ALL_9715049 : E .protein := at_ (⟨"IUPHAR.LIGAND:7999", "sarilumab"⟩ : E .protein) GO_0005576
 /-- satralizumab -/
-def R_ALL_9715070 : E .protein := at_ (⟨"Reactome:R-ALL-9715070", "satralizumab"⟩ : E .protein) GO_0005576
+def R_ALL_9715070 : E .protein := at_ (⟨"IUPHAR.LIGAND:9093", "satralizumab"⟩ : E .protein) GO_0005576
 /-- delgocitinib -/
-def R_ALL_9717004 : E .chemical := at_ (⟨"Reactome:R-ALL-9717004", "delgocitinib"⟩ : E .chemical) GO_0005829
+def R_ALL_9717004 : E .chemical := at_ (⟨"IUPHAR.LIGAND:9619", "delgocitinib"⟩ : E .chemical) GO_0005829
 /-- R837 -/
-def R_ALL_9724672 : E .chemical := at_ (⟨"Reactome:R-ALL-9724672", "R837"⟩ : E .chemical) GO_0005829
+def R_ALL_9724672 : E .chemical := at_ (⟨"IUPHAR.LIGAND:5003", "imiquimod"⟩ : E .chemical) GO_0005829
 /-- IGE25 -/
-def R_ALL_9724689 : E .protein := at_ (⟨"Reactome:R-ALL-9724689", "IGE25"⟩ : E .protein) GO_0005576
+def R_ALL_9724689 : E .protein := at_ (⟨"IUPHAR.LIGAND:6890", "omalizumab"⟩ : E .protein) GO_0005576
 /-- rituximab -/
-def R_ALL_9726555 : E .protein := at_ (⟨"Reactome:R-ALL-9726555", "rituximab"⟩ : E .protein) GO_0005576
+def R_ALL_9726555 : E .protein := at_ (⟨"IUPHAR.LIGAND:6780", "rituximab"⟩ : E .protein) GO_0005576
 /-- recombinant IFNA2b -/
-def R_ALL_9734377 : E .protein := at_ (⟨"Reactome:R-ALL-9734377", "recombinant IFNA2b"⟩ : E .protein) GO_0005576
+def R_ALL_9734377 : E .protein := at_ (⟨"IUPHAR.LIGAND:8338", "IFN-&alpha;2b (recombinant human)"⟩ : E .protein) GO_0005576
 /-- recombinant IFNA2a -/
-def R_ALL_9734403 : E .protein := at_ (⟨"Reactome:R-ALL-9734403", "recombinant IFNA2a"⟩ : E .protein) GO_0005576
+def R_ALL_9734403 : E .protein := at_ (⟨"IUPHAR.LIGAND:4960", "IFN-&alpha;2"⟩ : E .protein) GO_0005576
 /-- peginterferon alfa-2b -/
-def R_ALL_9734422 : E .protein := at_ (⟨"Reactome:R-ALL-9734422", "peginterferon alfa-2b"⟩ : E .protein) GO_0005576
+def R_ALL_9734422 : E .protein := at_ (⟨"IUPHAR.LIGAND:7462", "peginterferon alfa-2b"⟩ : E .protein) GO_0005576
 /-- peginterferon beta-1a -/
-def R_ALL_9734435 : E .protein := at_ (⟨"Reactome:R-ALL-9734435", "peginterferon beta-1a"⟩ : E .protein) GO_0005576
+def R_ALL_9734435 : E .protein := at_ (⟨"IUPHAR.LIGAND:7637", "peginterferon beta-1a"⟩ : E .protein) GO_0005576
 /-- peginterferon alfa-2a -/
 def R_ALL_9734438 : E .protein := at_ (⟨"Reactome:R-ALL-9734438", "peginterferon alfa-2a"⟩ : E .protein) GO_0005576
 /-- NTP -/
@@ -839,11 +839,11 @@ def R_ALL_9833832 : E .chemical := at_ (⟨"Reactome:R-ALL-9833832", "snoRNA"⟩
 /-- Cell surface -/
 def R_ALL_983438 : E .chemical := at_ (⟨"Reactome:R-ALL-983438", "Cell surface"⟩ : E .chemical) GO_0005886
 /-- heparin -/
-def R_ALL_9835132 : E .chemical := at_ (⟨"Reactome:R-ALL-9835132", "heparin"⟩ : E .chemical) GO_0005829
+def R_ALL_9835132 : E .chemical := at_ (⟨"IUPHAR.LIGAND:4214", "heparin"⟩ : E .chemical) GO_0005829
 /-- Antigen -/
 def R_ALL_983667 : E .chemical := at_ (⟨"Reactome:R-ALL-983667", "Antigen"⟩ : E .chemical) GO_0005576
 /-- luteolin -/
-def R_ALL_9836685 : E .chemical := at_ (⟨"Reactome:R-ALL-9836685", "luteolin"⟩ : E .chemical) GO_0005829
+def R_ALL_9836685 : E .chemical := at_ (⟨"IUPHAR.LIGAND:5215", "luteolin"⟩ : E .chemical) GO_0005829
 /-- PKR inhibitors -/
 def R_ALL_9836704 : E .component := at_ (⟨"Reactome:R-ALL-9836704", "PKR inhibitors"⟩ : E .component) GO_0005829
 /-- Viral dsRNA (-) Stranded -/
@@ -859,27 +859,27 @@ def R_ALL_9931265 : E .chemical := at_ (⟨"CHEBI:456215", "adenosine 5'-monopho
 /-- GGPP -/
 def R_ALL_9947981 : E .chemical := at_ (⟨"CHEBI:57533", "geranylgeranyl diphosphate(3-)"⟩ : E .chemical) GO_0005829
 /-- Zimura -/
-def R_ALL_9956974 : E .chemical := at_ (⟨"Reactome:R-ALL-9956974", "Zimura"⟩ : E .chemical) GO_0005576
+def R_ALL_9956974 : E .chemical := at_ (⟨"IUPHAR.LIGAND:12857", "avacincaptad pegol"⟩ : E .chemical) GO_0005576
 /-- SKY59 -/
-def R_ALL_9956977 : E .protein := at_ (⟨"Reactome:R-ALL-9956977", "SKY59"⟩ : E .protein) GO_0005576
+def R_ALL_9956977 : E .protein := at_ (⟨"IUPHAR.LIGAND:12790", "crovalimab"⟩ : E .protein) GO_0005576
 /-- Veopoz -/
-def R_ALL_9956979 : E .protein := at_ (⟨"Reactome:R-ALL-9956979", "Veopoz"⟩ : E .protein) GO_0005576
+def R_ALL_9956979 : E .protein := at_ (⟨"IUPHAR.LIGAND:12900", "pozelimab"⟩ : E .protein) GO_0005576
 /-- compstatin -/
-def R_ALL_9957017 : E .protein := at_ (⟨"Reactome:R-ALL-9957017", "compstatin"⟩ : E .protein) GO_0005576
+def R_ALL_9957017 : E .protein := at_ (⟨"IUPHAR.LIGAND:9218", "compstatin"⟩ : E .protein) GO_0005576
 /-- Empaveli -/
-def R_ALL_9957030 : E .protein := at_ (⟨"Reactome:R-ALL-9957030", "Empaveli"⟩ : E .protein) GO_0005576
+def R_ALL_9957030 : E .protein := at_ (⟨"IUPHAR.LIGAND:13826", "pegcetacoplan"⟩ : E .protein) GO_0005576
 /-- AMY101 -/
-def R_ALL_9957050 : E .protein := at_ (⟨"Reactome:R-ALL-9957050", "AMY101"⟩ : E .protein) GO_0005576
+def R_ALL_9957050 : E .protein := at_ (⟨"IUPHAR.LIGAND:11986", "AMY-101"⟩ : E .protein) GO_0005576
 /-- C3 inhibitors -/
 def R_ALL_9957061 : E .component := at_ (⟨"Reactome:R-ALL-9957061", "C3 inhibitors"⟩ : E .component) GO_0005576
 /-- CCX168 -/
-def R_ALL_9957300 : E .chemical := at_ (⟨"Reactome:R-ALL-9957300", "CCX168"⟩ : E .chemical) GO_0005576
+def R_ALL_9957300 : E .chemical := at_ (⟨"IUPHAR.LIGAND:9450", "avacopan"⟩ : E .chemical) GO_0005576
 /-- C5AR1 antagonists -/
 def R_ALL_9957436 : E .component := at_ (⟨"Reactome:R-ALL-9957436", "C5AR1 antagonists"⟩ : E .component) GO_0005576
 /-- avdoralimab -/
-def R_ALL_9957455 : E .protein := at_ (⟨"Reactome:R-ALL-9957455", "avdoralimab"⟩ : E .protein) GO_0005576
+def R_ALL_9957455 : E .protein := at_ (⟨"IUPHAR.LIGAND:11345", "avdoralimab"⟩ : E .protein) GO_0005576
 /-- IFX-1 -/
-def R_ALL_9957478 : E .protein := at_ (⟨"Reactome:R-ALL-9957478", "IFX-1"⟩ : E .protein) GO_0005576
+def R_ALL_9957478 : E .protein := at_ (⟨"IUPHAR.LIGAND:11346", "vilobelimab"⟩ : E .protein) GO_0005576
 /-- SSA1,SSA2 -/
 def R_CAL_6807575 : E .protein := at_ (⟨"Reactome:R-CAL-6807575", "SSA1,SSA2"⟩ : E .protein) GO_0005886
 /-- SSA1 -/
