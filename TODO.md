@@ -51,7 +51,9 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - G3.8c Asthma genes and treatments: Opus, delegated thread, 2026-12-13 09:3x UTC.
 - G3.12h aHUS last 9 symptoms and DGKE: Opus, delegated thread, 2026-12-13 07:4x UTC, resumed from `t3/ahus-symptom-coverage`.
 - G3.8f RA's other GO-placed genes: Opus, delegated thread, 2026-12-13 08:0x UTC, resumed from `g3.8f-ra-genes`.
-- G1.13j Claims for the 3.2 and 3.3 heading facts (immune rows first): Opus, delegated thread, 2026-12-13 08:4x UTC.
+- G1.13j Claims for the 3.2 and 3.3 heading facts: done in PR 109 (G1 67.1 to 79.4 before PR 107); an Opus child is
+  rebasing it on main and rejudging, 2026-12-13 09:1x UTC.
+- G3.12h aHUS last symptoms and DGKE: done in PR 108 (lowest 57.1 to 81.0), rebased, waiting to merge.
 
 ## Ready
 
