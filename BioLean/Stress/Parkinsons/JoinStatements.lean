@@ -472,7 +472,7 @@ def gene_GPNMB_mapkDysregulation : Statement where
   claim := .effect g_gpnmb .neg (.phenotype mapkDysregulation)
   evidence := [
     { pmid := 25010402, year := 2014, kind := .mechanistic, polarity := .refutes, note := "Phosphorylation of extracellular signal-regulated kinase 1 and 2 (ERK1/2), and protein kinase B (Akt), were increased in the GPNMB Tg group according to Western blotting data." },
-    { pmid := 27836549, year := 2016, kind := .mechanistic, polarity := .refutes, note := "We showed that GPNMB interacts with Na + /K + -ATPase α subunits to activate PI3K/Akt and MEK/ERK pathways." },
+    { pmid := 27836549, year := 2016, kind := .inVitro, polarity := .refutes, note := "We showed that GPNMB interacts with Na + /K + -ATPase α subunits to activate PI3K/Akt and MEK/ERK pathways." },
     { pmid := 31347172, year := 2020, kind := .inVitro, polarity := .supports, note := "Taken together, our study revealed that CSE1L inhibition decreased MITF and suppressed GPNMB expression, thereby activating the PI3K/Akt/mTOR and MEK/ERK signaling pathway, ultimately inhibiting the tumor growth and metastasis in GC." },
     { pmid := 34639184, year := 2021, kind := .inVitro, polarity := .refutes, note := "Furthermore, the effect of rGPNMB was not altered by the knockdown of CD44, which is a well-known receptor of GPNMB, but accompanied by the suppressed phosphorylation of AKT but not ERK, p38, or JNK." },
     { pmid := 34966452, year := 2022, kind := .inVitro, polarity := .refutes, note := "In addition, the protein expression levels of phosphorylated ERK were lower in the GPNMB shRNA-transduced ACHN cells compared with those in the control cells." },
