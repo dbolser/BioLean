@@ -136,18 +136,18 @@ def test_real_repo_g3_baseline() -> None:
     # 3 more treatments; links with a first sound quote gain a statement (86 in all). G3.10f reads reviews for the
     # symptoms one paper short and adds cytokines to CRP and JAK/STAT to ESR: abnormal joint morphology, CRP (both
     # links) and synovitis join; on them destruction, cellular heterogeneity, JAK/STAT and the autoimmune response chain.
-    # G3.8f adds the remaining 8 curated GO-placed genes and 4 second-step links (11 new genes join: 16 to 27 of 72;
-    # symptoms 13 of 36 are now the lowest share).
+    # G3.8f adds the remaining 8 curated GO-placed genes and 4 second-step links (9 new genes join: 16 to 25 of 72, after the PR 112 review turned down CCR6 and PADI2 quotes;
+    # genes stay the lowest share, just under symptoms 13 of 36).
     ra = by_slug["rheumatoid_arthritis"]
     assert ra.has_model is True
     assert ra.all_checklists_imported is True
-    assert ra.lowest_share == 13 / 36  # symptoms (G3.10f, D6); genes 27 of 72 since G3.8f
+    assert ra.lowest_share == 25 / 72  # genes 25 of 72 since G3.8f (PR 112 review); symptoms 13 of 36
     in_model = {
         k: len(c.covered_items) + len(c.mapped_uncovered_items) for k, c in ra.checklists.items()
     }
     assert {k: (c.covered, c.total) for k, c in ra.checklists.items()} == {
         "symptoms": (13, 36),  # D6: psoriasis-related JIA's own signs off
-        "genes": (27, 72),
+        "genes": (25, 72),
         "treatments": (26, 33),  # D6: 22 drugs resting on a DailyMed label alone off, 7 of them joined
         "steps": (13, 16),
     }
@@ -158,7 +158,7 @@ def test_real_repo_g3_baseline() -> None:
     # (G3.10c, all at the bar), 2 symptom statements (G3.10f), plus G3.8d and G3.8f gene/treatment statements (99 in all).
     # Skeleton's `UnsignedLink.statement` is a function, not a link.
     assert ra.readouts.statement_count == 99
-    assert ra.readouts.qualifying_link_count == 84
+    assert ra.readouts.qualifying_link_count == 82
     assert ra.readouts.unsigned_link_count == 12
 
     # G3.1b filled MS from DisMech phenotypes and Open Targets genes.

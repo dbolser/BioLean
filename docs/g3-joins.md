@@ -1310,17 +1310,23 @@ name JAK/STAT signalling).
 | `G-REL-cytokines` (REL raises cytokine production) | 2 | 41 | 7 (6) | 0 | yes |
 | `G-FCGR2A` (FCGR2A raises cytokine production) | 2 | 48 | 5 (4) | 0 | yes |
 | `G-ETS1-bcells` (ETS1 lowers B cell and plasma cell responses) | 11 | 41 | 5 (4) | 0 | yes |
-| `G-CCR6` (CCR6 raises autoimmune response) | 1 | 48 | 4 (3) | 2 | yes |
+| `G-CCR6` (CCR6 raises autoimmune response) | 1 | 48 | 1 (1) | 2 | no (PR 112 review) |
 | `G-TRAF3IP2` (TRAF3IP2 raises cytokine production) | 2 | 43 | 4 (3) | 0 | yes |
 | `G-RUNX1` (RUNX1 raises cytokine production) | 2 | 48 | 3 (3) | 1 | yes |
 | `G-IL12B-autoimmune` (IL12B raises autoimmune response) | 1 | 50 | 3 (3) | 0 | yes |
 | `G-IL6R` (IL6R raises JAK/STAT signalling) | 8 | 49 | 4 (3) | 0 | yes |
-| `G-PADI2` (PADI2 raises mucosal citrullination) | 12 | 43 | 2 (2) | 0 | yes |
+| `G-PADI2` (PADI2 raises mucosal citrullination) | 12 | 43 | 1 (1) | 0 | no (PR 112 review) |
 | `G-IL23R-autoimmune` (IL23R raises autoimmune response) | 1 | 40 | 1 (1) | 0 | no |
 | `G-IL13` (IL13 lowers cytokine production) | 2 | 48 | 0 (0) | 1 | no |
 | `G-MACIR` (MACIR lowers cytokine production) | 2 | 39 | 0 (0) | 0 | no |
 
-- **Joined (11 new genes):** AIRE, CCR6, ETS1, FCGR2A, IL12B, IL6R, PADI2, PTPN2, REL, RUNX1, TRAF3IP2. `Joins.lean`
+- **PR 112 review (Codex, accepted):** CCR6's three supporting quotes describe Th17 recruitment into tissue or
+  arthritis/EAE severity as a whole, not a change in T-cell activation or differentiation (the named target); PADI2's
+  IPF quote is about lung parenchyma, not a mucosal site. All four went to `joins/rejected.tsv` and were removed from
+  `JoinStatements.lean` by hand (a cached rerun reshuffled PADI2's paper set while Europe PMC was timing out, so the
+  marks were left as searched). CCR6 and PADI2 fall below the bar: genes 25 of 72 (34.7 percent), again the lowest share.
+- **Joined (9 new genes after review):** AIRE, ETS1, FCGR2A, IL12B, IL6R, PTPN2, REL, RUNX1, TRAF3IP2 (CCR6 and PADI2 were
+  joined before review). `Joins.lean`
   now has 32 joins and `Chains.lean` has 113 gene chains (up from 69), with 7 gene chains through a step link (PADI2
   now reaches ACPA, rheumatoid factor, vasculitis and low neutrophil count through mucosal dysbiosis and
   hypercitrullination at the bar).

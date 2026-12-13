@@ -508,8 +508,7 @@ def gene_PADI2_mucosa : Statement where
   text := "PADI2 raises mucosal citrullination"
   claim := .effect g_padi2 .pos (.phenotype s_mucosalOriginsAndDysbiosis)
   evidence := [
-    { pmid := 42939670, year := 2026, kind := .inVitro, polarity := .supports, note := "Exogenous recombinant human PAD2 increased epithelial protein citrullination and altered active β-catenin abundance in HT29 cells." },
-    { pmid := 42960441, year := 2026, kind := .review, polarity := .supports, note := "Smoking is a major risk factor for IPF and can upregulate PAD2 and PAD4 expression, thereby enhancing protein citrullination in the lung parenchyma and promoting NET formation and immune dysregulation." }
+    { pmid := 42939670, year := 2026, kind := .inVitro, polarity := .supports, note := "Exogenous recombinant human PAD2 increased epithelial protein citrullination and altered active β-catenin abundance in HT29 cells." }
   ]
 
 def gene_IRF4_bCells : Statement where
@@ -667,11 +666,8 @@ def gene_CCR6_autoimmuneResponse : Statement where
   text := "CCR6 raises the autoimmune response"
   claim := .effect g_ccr6 .pos (.phenotype s_autoimmuneResponse)
   evidence := [
-    { pmid := 19050256, year := 2008, kind := .mechanistic, polarity := .supports, note := "Lack of CCR6 in Th17 cells reduces the severity of experimental autoimmune encephalomyelitis and Th17 and Treg recruitment into inflammatory tissues." },
     { pmid := 19662682, year := 2009, kind := .mechanistic, polarity := .refutes, note := "Surprisingly, IL-23-injected ears of WT and Ccr6-/- mice contained similar numbers of Th cells able to make IL-17A and/or IL-22." },
-    { pmid := 42266272, year := 2026, kind := .mechanistic, polarity := .refutes, note := "In CCR6-deficient mice, Foxp3+ cell infiltration into the spinal cord was reduced by approximately 75% at the peak phase of EAE, resulting in an elevated effector-to-Treg ratio and a more severe, prolonged disease course." },
-    { pmid := 42316210, year := 2026, kind := .review, polarity := .supports, note := "In arthritis models, inflammatory synovial cells and Th17 cells induce CCL20 production, which in turn selectively recruits pathogenic CCR6⁺ Th17 cells to inflamed joints. Blocking CCR6 significantly slows the progression of arthritis" },
-    { pmid := 42813045, year := 2026, kind := .review, polarity := .supports, note := "CCL20 selectively attracted CCR6+ Th17 cells, whereas anti-CCR6 antibodies markedly reduced joint infiltration and alleviated experimental arthritis" }
+    { pmid := 42266272, year := 2026, kind := .mechanistic, polarity := .refutes, note := "In CCR6-deficient mice, Foxp3+ cell infiltration into the spinal cord was reduced by approximately 75% at the peak phase of EAE, resulting in an elevated effector-to-Treg ratio and a more severe, prolonged disease course." }
   ]
 
 def gene_FCGR2A_cytokines : Statement where
