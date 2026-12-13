@@ -897,6 +897,7 @@
    "need": 1,
    "meaning": "A monocyte that expresses CD14 and is negative for the lineage markers CD3, CD19, and CD20.",
    "seed_pmids": [
+    "20832340",
     "22343568"
    ],
    "cell": "CL:0001054",
@@ -923,6 +924,7 @@
    "need": 1,
    "meaning": "A classical monocyte that is CD14-positive, CD16-negative, CD64-positive, CD163-positive. Also called: CD16- monocyte; CD16-negative monocyte.",
    "seed_pmids": [
+    "20832340",
     "15615263",
     "1706877",
     "19689341",
@@ -1428,6 +1430,702 @@
     "T cell mediated cytotoxicity": {
      "rel": "RO:0002215",
      "curie": "GO:0001913"
+    }
+   }
+  },
+  {
+   "id": "CL_0001043-function",
+   "kind": "cell",
+   "agent": "activated CD4-positive, alpha-beta T cell, human",
+   "effect": "function",
+   "targets": [
+    "cytokine production",
+    "T cell proliferation"
+   ],
+   "need": 1,
+   "meaning": "A recently activated CD4-positive, alpha-beta T cell with the phenotype HLA-DRA-positive, CD38-positive, CD69-positive, CD62L-negative, CD127-negative, and CD25-positive. Also called: activated CD4-positive, alpha-beta T lymphocyte, human; activated CD4-positive, alpha-beta T-cell, human; activated CD4-positive, alpha-beta T-lymphocyte, human.",
+   "seed_pmids": [
+    "22343568"
+   ],
+   "cell": "CL:0001043",
+   "objects": {
+    "cytokine production": {
+     "rel": "RO:0002215",
+     "curie": "GO:0001816"
+    },
+    "T cell proliferation": {
+     "rel": "RO:0002215",
+     "curie": "GO:0042098"
+    }
+   }
+  },
+  {
+   "id": "CL_0017009-function",
+   "kind": "cell",
+   "agent": "Axl+ dendritic cell, human",
+   "effect": "function",
+   "targets": [
+    "T cell activation",
+    "cytokine production"
+   ],
+   "need": 1,
+   "meaning": "A human dendritic cell that expresses the AXL and SIGLEC6 genes. Also called: AS DC, human.",
+   "seed_pmids": [
+    "28428369",
+    "29221729",
+    "31156637"
+   ],
+   "cell": "CL:0017009",
+   "objects": {
+    "T cell activation": {
+     "rel": "RO:0002215",
+     "curie": "GO:0042110"
+    },
+    "cytokine production": {
+     "rel": "RO:0002215",
+     "curie": "GO:0001816"
+    }
+   }
+  },
+  {
+   "id": "CL_0000941-function",
+   "kind": "cell",
+   "agent": "thymic conventional dendritic cell",
+   "effect": "function",
+   "targets": [
+    "negative T cell selection",
+    "antigen processing and presentation"
+   ],
+   "need": 1,
+   "meaning": "A dendritic cell arising in thymus that has the phenotype CD11c-positive, CD11b-negative, and CD45RA-negative.",
+   "seed_pmids": [
+    "19273629"
+   ],
+   "cell": "CL:0000941",
+   "objects": {
+    "negative T cell selection": {
+     "rel": "RO:0002215",
+     "curie": "GO:0043383"
+    },
+    "antigen processing and presentation": {
+     "rel": "RO:0002215",
+     "curie": "GO:0019882"
+    }
+   }
+  },
+  {
+   "id": "CL_0000942-function",
+   "kind": "cell",
+   "agent": "thymic plasmacytoid dendritic cell",
+   "effect": "function",
+   "targets": [
+    "negative T cell selection",
+    "type I interferon production"
+   ],
+   "need": 1,
+   "meaning": "A plasmacytoid dendritic cell developing in the thymus with phenotype CD11c-negative or low, CD45RA-positive, CD11b-negative, and CD123-positive.",
+   "seed_pmids": [
+    "19941119",
+    "11285302",
+    "19289856",
+    "32079746"
+   ],
+   "cell": "CL:0000942",
+   "objects": {
+    "negative T cell selection": {
+     "rel": "RO:0002215",
+     "curie": "GO:0043383"
+    },
+    "type I interferon production": {
+     "rel": "RO:0002215",
+     "curie": "GO:0032606"
+    }
+   }
+  },
+  {
+   "id": "CL_0001014-function",
+   "kind": "cell",
+   "agent": "CD1a-positive Langerhans cell",
+   "effect": "function",
+   "targets": [
+    "antigen processing and presentation",
+    "T cell activation"
+   ],
+   "need": 1,
+   "meaning": "CD1a-positive Langerhans cell is a Langerhans_cell that is CD1a-positive and CD324-positive. Also called: CD1a-LC.",
+   "seed_pmids": [
+    "17850486",
+    "19243617"
+   ],
+   "cell": "CL:0001014",
+   "objects": {
+    "antigen processing and presentation": {
+     "rel": "RO:0002215",
+     "curie": "GO:0019882"
+    },
+    "T cell activation": {
+     "rel": "RO:0002215",
+     "curie": "GO:0042110"
+    }
+   }
+  },
+  {
+   "id": "CL_0001016-function",
+   "kind": "cell",
+   "agent": "immature CD1a-positive Langerhans cell",
+   "effect": "function",
+   "targets": [
+    "endocytosis",
+    "phagocytosis"
+   ],
+   "need": 1,
+   "meaning": "Immature CD1a-positive Langerhans cell is a CD1a-positive Langerhans cell that is CD80-low, CD86-low, and MHCII-low.",
+   "seed_pmids": [
+    "17850486",
+    "19243617"
+   ],
+   "cell": "CL:0001016",
+   "objects": {
+    "endocytosis": {
+     "rel": "RO:0002215",
+     "curie": "GO:0006897"
+    },
+    "phagocytosis": {
+     "rel": "RO:0002215",
+     "curie": "GO:0006909"
+    }
+   }
+  },
+  {
+   "id": "CL_0001017-function",
+   "kind": "cell",
+   "agent": "mature CD1a-positive Langerhans cell",
+   "effect": "function",
+   "targets": [
+    "antigen processing and presentation",
+    "T cell activation"
+   ],
+   "need": 1,
+   "meaning": "Mature CD1a-positive Langerhans cell is a CD1a-positive Langerhans cell that is CD80-high, CD86-high, MHCII-high and is CD83-positive.",
+   "seed_pmids": [
+    "17850486",
+    "19243617"
+   ],
+   "cell": "CL:0001017",
+   "objects": {
+    "antigen processing and presentation": {
+     "rel": "RO:0002215",
+     "curie": "GO:0019882"
+    },
+    "T cell activation": {
+     "rel": "RO:0002215",
+     "curie": "GO:0042110"
+    }
+   }
+  },
+  {
+   "id": "CL_0001202-function",
+   "kind": "cell",
+   "agent": "CD86-positive plasmablast",
+   "effect": "function",
+   "targets": [
+    "immunoglobulin production",
+    "T cell activation"
+   ],
+   "need": 1,
+   "meaning": "A plasmablast that is CD86-positive. Also called: CD86+ plasmablast.",
+   "seed_pmids": [
+    "20398308"
+   ],
+   "cell": "CL:0001202",
+   "objects": {
+    "immunoglobulin production": {
+     "rel": "RO:0002215",
+     "curie": "GO:0002377"
+    },
+    "T cell activation": {
+     "rel": "RO:0002215",
+     "curie": "GO:0042110"
+    }
+   }
+  },
+  {
+   "id": "CL_0001203-function",
+   "kind": "cell",
+   "agent": "CD8-positive, alpha-beta memory T cell, CD45RO-positive",
+   "effect": "function",
+   "targets": [
+    "T cell mediated cytotoxicity",
+    "type II interferon production"
+   ],
+   "need": 1,
+   "meaning": "A CD8-positive, alpha-beta T cell with memory phenotype indicated by being CD45RO and CD127-positive. This cell type is also described as being CD25-negative. Also called: CD8-positive, alpha-beta memory T lymphocyte, CD45RO-positive; CD8-positive, alpha-beta memory T-cell, CD45RO-positive; CD8-positive, alpha-beta memory T-lymphocyte, CD45RO-positive.",
+   "seed_pmids": [
+    "20146720",
+    "21926977",
+    "24258910"
+   ],
+   "cell": "CL:0001203",
+   "objects": {
+    "T cell mediated cytotoxicity": {
+     "rel": "RO:0002215",
+     "curie": "GO:0001913"
+    },
+    "type II interferon production": {
+     "rel": "RO:0002215",
+     "curie": "GO:0032609"
+    }
+   }
+  },
+  {
+   "id": "CL_0001204-function",
+   "kind": "cell",
+   "agent": "CD4-positive, alpha-beta memory T cell, CD45RO-positive",
+   "effect": "function",
+   "targets": [
+    "cytokine production",
+    "T cell proliferation"
+   ],
+   "need": 1,
+   "meaning": "CD4-positive, alpha-beta long-lived T cell with the phenotype CD45RO-positive and CD127-positive. This cell type is also described as being CD25-negative. Also called: CD4-positive, alpha-beta memory T lymphocyte, CD45RO-positive; CD4-positive, alpha-beta memory T-cell, CD45RO-positive; CD4-positive, alpha-beta memory T-lymphocyte, CD45RO-positive.",
+   "seed_pmids": [
+    "21926977",
+    "24258910"
+   ],
+   "cell": "CL:0001204",
+   "objects": {
+    "cytokine production": {
+     "rel": "RO:0002215",
+     "curie": "GO:0001816"
+    },
+    "T cell proliferation": {
+     "rel": "RO:0002215",
+     "curie": "GO:0042098"
+    }
+   }
+  },
+  {
+   "id": "CL_0002395-function",
+   "kind": "cell",
+   "agent": "Gr1-high classical monocyte",
+   "effect": "function",
+   "targets": [
+    "phagocytosis",
+    "cytokine production"
+   ],
+   "need": 1,
+   "meaning": "A resident monocyte that is Gr-1 high, CD43-negative, CX3CR1-negative, CD115-positive, and B220-negative.",
+   "seed_pmids": [
+    "20628149",
+    "27098205",
+    "8890901"
+   ],
+   "cell": "CL:0002395",
+   "objects": {
+    "phagocytosis": {
+     "rel": "RO:0002215",
+     "curie": "GO:0006909"
+    },
+    "cytokine production": {
+     "rel": "RO:0002215",
+     "curie": "GO:0001816"
+    }
+   }
+  },
+  {
+   "id": "CL_0002058-function",
+   "kind": "cell",
+   "agent": "Gr1-low non-classical monocyte",
+   "effect": "function",
+   "targets": [
+    "leukocyte migration",
+    "cytokine production"
+   ],
+   "need": 1,
+   "meaning": "A resident monocyte that is Gr-1 low, CD43-positive, and CX3CR1-positive.",
+   "seed_pmids": [
+    "8890901"
+   ],
+   "cell": "CL:0002058",
+   "objects": {
+    "leukocyte migration": {
+     "rel": "RO:0002215",
+     "curie": "GO:0050900"
+    },
+    "cytokine production": {
+     "rel": "RO:0002215",
+     "curie": "GO:0001816"
+    }
+   }
+  },
+  {
+   "id": "CL_0001045-function",
+   "kind": "cell",
+   "agent": "naive CCR4-positive regulatory T cell",
+   "effect": "function",
+   "targets": [
+    "negative regulation of T cell proliferation",
+    "negative regulation of immune response"
+   ],
+   "need": 1,
+   "meaning": "A naive regulatory T cell with the phenotype CD4-positive, CD25-positive, CD127lo, CCR4-positive, and CD45RO-negative. Also called: naive CCR4+ Treg; naive CCR4-positive regulatory T lymphocyte; naive CCR4-positive regulatory T-cell; naive CCR4-positive regulatory T-lymphocyte.",
+   "seed_pmids": [
+    "22343568"
+   ],
+   "cell": "CL:0001045",
+   "objects": {
+    "negative regulation of T cell proliferation": {
+     "rel": "RO:0002215",
+     "curie": "GO:0042130"
+    },
+    "negative regulation of immune response": {
+     "rel": "RO:0002215",
+     "curie": "GO:0050777"
+    }
+   }
+  },
+  {
+   "id": "CL_0001046-function",
+   "kind": "cell",
+   "agent": "memory CCR4-positive regulatory T cell",
+   "effect": "function",
+   "targets": [
+    "negative regulation of T cell proliferation",
+    "negative regulation of immune response"
+   ],
+   "need": 1,
+   "meaning": "A memory regulatory T cell with phenotype CD4-positive, CD25-positive, CD127lo, CCR4-positive, and CD45RO-positive. Also called: memory CCR4+ Treg; memory CCR4-positive regulatory T lymphocyte; memory CCR4-positive regulatory T-cell; memory CCR4-positive regulatory T-lymphocyte.",
+   "seed_pmids": [
+    "22343568"
+   ],
+   "cell": "CL:0001046",
+   "objects": {
+    "negative regulation of T cell proliferation": {
+     "rel": "RO:0002215",
+     "curie": "GO:0042130"
+    },
+    "negative regulation of immune response": {
+     "rel": "RO:0002215",
+     "curie": "GO:0050777"
+    }
+   }
+  },
+  {
+   "id": "CL_0001047-function",
+   "kind": "cell",
+   "agent": "CD4-positive, CD25-positive, CCR4-positive, alpha-beta regulatory T cell",
+   "effect": "function",
+   "targets": [
+    "negative regulation of T cell proliferation",
+    "negative regulation of immune response"
+   ],
+   "need": 1,
+   "meaning": "A CD4-positive, CD25-positive, alpha-beta regulatory T cell with the additional phenotype CCR4-positive. Also called: CCR+ Treg; CD4-positive, CD25-positive, CCR4-positive, alpha-beta regulatory T lymphocyte; CD4-positive, CD25-positive, CCR4-positive, alpha-beta regulatory T-cell; CD4-positive, CD25-positive, CCR4-positive, alpha-beta regulatory T-lymphocyte.",
+   "seed_pmids": [
+    "22343568"
+   ],
+   "cell": "CL:0001047",
+   "objects": {
+    "negative regulation of T cell proliferation": {
+     "rel": "RO:0002215",
+     "curie": "GO:0042130"
+    },
+    "negative regulation of immune response": {
+     "rel": "RO:0002215",
+     "curie": "GO:0050777"
+    }
+   }
+  },
+  {
+   "id": "CL_0001048-function",
+   "kind": "cell",
+   "agent": "activated CD4-positive, CD25-positive, CCR4-positive, alpha-beta regulatory T cell, human",
+   "effect": "function",
+   "targets": [
+    "negative regulation of T cell proliferation",
+    "negative regulation of immune response"
+   ],
+   "need": 1,
+   "meaning": "A CD4-positive, CD25-positive, CCR4-positive, alpha-beta T regulatory cell with the phenotype HLA-DRA-positive, indicating recent activation. Also called: activated CCR4+ Treg; activated CD4-positive, CD25-positive, CCR4-positive, alpha-beta regulatory T lymphocyte; activated CD4-positive, CD25-positive, CCR4-positive, alpha-beta regulatory T-cell; activated CD4-positive, CD25-positive, CCR4-positive, alpha-beta regulatory T-lymphocyte.",
+   "seed_pmids": [
+    "22343568"
+   ],
+   "cell": "CL:0001048",
+   "objects": {
+    "negative regulation of T cell proliferation": {
+     "rel": "RO:0002215",
+     "curie": "GO:0042130"
+    },
+    "negative regulation of immune response": {
+     "rel": "RO:0002215",
+     "curie": "GO:0050777"
+    }
+   }
+  },
+  {
+   "id": "CL_4030058-function",
+   "kind": "cell",
+   "agent": "TCR-positive macrophage",
+   "effect": "function",
+   "targets": [
+    "phagocytosis",
+    "chemokine production"
+   ],
+   "need": 1,
+   "meaning": "A macrophage that expresses the T cell receptor complex at the cell surface. Also called: T cell receptor positive macrophage; TCR+ macrophage.",
+   "seed_pmids": [
+    "26074923"
+   ],
+   "cell": "CL:4030058",
+   "objects": {
+    "phagocytosis": {
+     "rel": "RO:0002215",
+     "curie": "GO:0006909"
+    },
+    "chemokine production": {
+     "rel": "RO:0002215",
+     "curie": "GO:0032602"
+    }
+   }
+  },
+  {
+   "id": "CL_4052032-function",
+   "kind": "cell",
+   "agent": "granzyme H-associated CD8 T cell",
+   "effect": "function",
+   "targets": [
+    "T cell mediated cytotoxicity",
+    "cytokine production"
+   ],
+   "need": 1,
+   "meaning": "A CD8 T cell characterized by high expression of Granzyme H (GZMH). This cell exhibits a restricted TCR repertoire and elevated expression of cytotoxic, exhaustion, and type I interferon-stimulated gene signatures compared to controls. Also called: granzyme H+ CD8 T cell.",
+   "seed_pmids": [
+    "35389781"
+   ],
+   "cell": "CL:4052032",
+   "objects": {
+    "T cell mediated cytotoxicity": {
+     "rel": "RO:0002215",
+     "curie": "GO:0001913"
+    },
+    "cytokine production": {
+     "rel": "RO:0002215",
+     "curie": "GO:0001816"
+    }
+   }
+  },
+  {
+   "id": "CL_4033041-function",
+   "kind": "cell",
+   "agent": "CCL3-positive alveolar macrophage",
+   "effect": "function",
+   "targets": [
+    "chemokine production",
+    "cytokine production"
+   ],
+   "need": 1,
+   "meaning": "An alveolar macrophage that expresses CCL3. Also called: alveolar macrophage CCL3-positive.",
+   "seed_pmids": [
+    "37291214"
+   ],
+   "cell": "CL:4033041",
+   "objects": {
+    "chemokine production": {
+     "rel": "RO:0002215",
+     "curie": "GO:0032602"
+    },
+    "cytokine production": {
+     "rel": "RO:0002215",
+     "curie": "GO:0001816"
+    }
+   }
+  },
+  {
+   "id": "CL_0001053-function",
+   "kind": "cell",
+   "agent": "IgD-negative memory B cell",
+   "effect": "function",
+   "targets": [
+    "immunoglobulin production",
+    "humoral immune response"
+   ],
+   "need": 1,
+   "meaning": "A memory B cell that lacks expression of surface IgD. Also called: IgD- memory B cell.",
+   "seed_pmids": [
+    "22343568"
+   ],
+   "cell": "CL:0001053",
+   "objects": {
+    "immunoglobulin production": {
+     "rel": "RO:0002215",
+     "curie": "GO:0002377"
+    },
+    "humoral immune response": {
+     "rel": "RO:0002215",
+     "curie": "GO:0006959"
+    }
+   }
+  },
+  {
+   "id": "CL_0001055-function",
+   "kind": "cell",
+   "agent": "CD14-positive, CD16-low monocyte",
+   "effect": "function",
+   "targets": [
+    "cytokine production",
+    "antigen processing and presentation"
+   ],
+   "need": 1,
+   "meaning": "An intermediate monocyte that is CD14-positive and with low amounts of CD16. Also called: intermediate monocyte, human.",
+   "seed_pmids": [
+    "20628149",
+    "29692344",
+    "31379841",
+    "31892341"
+   ],
+   "cell": "CL:0001055",
+   "objects": {
+    "cytokine production": {
+     "rel": "RO:0002215",
+     "curie": "GO:0001816"
+    },
+    "antigen processing and presentation": {
+     "rel": "RO:0002215",
+     "curie": "GO:0019882"
+    }
+   }
+  },
+  {
+   "id": "CL_0002529-function",
+   "kind": "cell",
+   "agent": "CD1a-positive dermal dendritic cell",
+   "effect": "function",
+   "targets": [
+    "antigen processing and presentation",
+    "T cell activation"
+   ],
+   "need": 1,
+   "meaning": "A dermal dendritic cell that is CD1a-positive and CD14-negative. Also called: CD1a+ dermal DC.",
+   "seed_pmids": [
+    "20309010"
+   ],
+   "cell": "CL:0002529",
+   "objects": {
+    "antigen processing and presentation": {
+     "rel": "RO:0002215",
+     "curie": "GO:0019882"
+    },
+    "T cell activation": {
+     "rel": "RO:0002215",
+     "curie": "GO:0042110"
+    }
+   }
+  },
+  {
+   "id": "CL_0000924-function",
+   "kind": "cell",
+   "agent": "CD4-negative, CD8-negative type I NK T cell",
+   "effect": "function",
+   "targets": [
+    "type II interferon production",
+    "T cell mediated cytotoxicity"
+   ],
+   "need": 1,
+   "meaning": "A type I NK T cell that has the phenotype CD4-negative and CD8-negative. Also called: CD4-negative, CD8-negative type I NK T lymphocyte; CD4-negative, CD8-negative type I NK T-cell; CD4-negative, CD8-negative type I NK T-lymphocyte; CD4-negative, CD8-negative type I NKT cell.",
+   "seed_pmids": [
+    "18997862"
+   ],
+   "cell": "CL:0000924",
+   "objects": {
+    "type II interferon production": {
+     "rel": "RO:0002215",
+     "curie": "GO:0032609"
+    },
+    "T cell mediated cytotoxicity": {
+     "rel": "RO:0002215",
+     "curie": "GO:0001913"
+    }
+   }
+  },
+  {
+   "id": "CL_0001076-function",
+   "kind": "cell",
+   "agent": "NKp46-positive innate lymphoid cell, human",
+   "effect": "function",
+   "targets": [
+    "interleukin-22 production",
+    "cytokine production"
+   ],
+   "need": 1,
+   "meaning": "An innate lymphoid cell in the human with the phenotype NKp46-positive that is a precursor for NK cells and ILC3 cells. Also called: NKp46-positive ILC.",
+   "seed_pmids": [
+    "31201208",
+    "31337734"
+   ],
+   "cell": "CL:0001076",
+   "objects": {
+    "interleukin-22 production": {
+     "rel": "RO:0002215",
+     "curie": "GO:0032626"
+    },
+    "cytokine production": {
+     "rel": "RO:0002215",
+     "curie": "GO:0001816"
+    }
+   }
+  },
+  {
+   "id": "CL_0002059-function",
+   "kind": "cell",
+   "agent": "CD8-alpha-positive thymic conventional dendritic cell",
+   "effect": "function",
+   "targets": [
+    "negative T cell selection",
+    "antigen processing and presentation"
+   ],
+   "need": 1,
+   "meaning": "A conventional thymic dendritic cell that is CD8-alpha-positive. Also called: CD8alpha-alpha-positive thymic conventional dendritic cell; DC.8+.Th.",
+   "seed_pmids": [
+    "19273629",
+    "11285302",
+    "26682055",
+    "32079746"
+   ],
+   "cell": "CL:0002059",
+   "objects": {
+    "negative T cell selection": {
+     "rel": "RO:0002215",
+     "curie": "GO:0043383"
+    },
+    "antigen processing and presentation": {
+     "rel": "RO:0002215",
+     "curie": "GO:0019882"
+    }
+   }
+  },
+  {
+   "id": "CL_0002348-function",
+   "kind": "cell",
+   "agent": "CD27-low, CD11b-high natural killer cell, mouse",
+   "effect": "function",
+   "targets": [
+    "natural killer cell mediated cytotoxicity",
+    "type II interferon production"
+   ],
+   "need": 1,
+   "meaning": "A CD27-low, CD11b-high natural killer cell that has a higher threshold of activation due to higher expression of inhibitory receptors.",
+   "seed_pmids": [
+    "1994922"
+   ],
+   "cell": "CL:0002348",
+   "objects": {
+    "natural killer cell mediated cytotoxicity": {
+     "rel": "RO:0002215",
+     "curie": "GO:0042267"
+    },
+    "type II interferon production": {
+     "rel": "RO:0002215",
+     "curie": "GO:0032609"
     }
    }
   }
