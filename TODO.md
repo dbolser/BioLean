@@ -1399,5 +1399,13 @@ file (commit before this one) and the docs named there.
 
 ## Bugs to fix
 
+- **A step grounded only by a DYSREGULATED GO term takes that term's identity** (from PR 132 review). DisMech grounds
+  adrenoleukodystrophy's "Blood-brain barrier dysfunction" by GO:0030198 extracellular matrix organization
+  (DYSREGULATED), so `dismech_skeleton.py` makes the step that GO process and signed links become claims about matrix
+  organization, which no quote states. 15 skeletons have such steps (Rett and Sotos 5 each; Friedreich's "FXN GAA
+  repeat expansion"; RA, Parkinson's, Alzheimer's, CAD, MS, CF one or two). Fix: make such a step a local phenotype
+  (`BIOLEAN:<slug>.<step>`) keeping the GO term as an annotation, regenerate skeletons, statements and chains, and
+  report any measure change.
+
 The evidence de-duplication bug (a paper that both supports and refutes lost its second
 item) was fixed 2026-12-09; see CHANGELOG.
