@@ -3,11 +3,11 @@
  "biopax_sha256": "5ff50502d2a35e42887dae29a1636491faaeec7bea23d4b7371584f1eb7885f3",
  "population": 1917,
  "imported": 1917,
- "statements": 63786,
+ "statements": 64368,
  "candidate_statements": 1436,
  "modules": {
   "entities": 4,
-  "reactions": 13,
+  "reactions": 14,
   "entities_defined": 8800
  },
  "reactions_share": {
@@ -16,8 +16,9 @@
   "percent": 98.8,
   "own_human_paper_only": 1788,
   "own_percent": 93.3,
-  "stated_in_full_with_paper": 1399,
-  "full_percent": 73.0,
+  "stated_in_full_with_paper": 1573,
+  "full_percent": 82.1,
+  "in_full_with_a_chebi_class": 136,
   "with_any_paper": 1905
  },
  "paper_source": {
@@ -31,26 +32,26 @@
   "inferred (Bos taurus)": 1
  },
  "verdict": {
-  "full": 1408,
-  "loss": 498,
+  "full": 1582,
+  "loss": 324,
   "none": 11
  },
  "verdict_with_paper": {
-  "full": 1399,
-  "loss": 495,
+  "full": 1573,
+  "loss": 321,
   "none": 11
  },
  "lost": {
-  "entity without id": 387,
+  "entity without id": 147,
   "polymer unit": 136,
   "range end unknown": 77,
   "requirement": 4
  },
  "lost_only": {
-  "entity without id": 299,
-  "polymer unit": 97,
-  "range end unknown": 19,
-  "requirement": 3
+  "entity without id": 125,
+  "polymer unit": 105,
+  "range end unknown": 59,
+  "requirement": 4
  },
  "protein_forms": {
   "proteins": 4634,

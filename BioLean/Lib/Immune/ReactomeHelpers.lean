@@ -21,6 +21,9 @@ def enablesC (p : E .chemical) (r : E .process) : Claim := .rel Rel.enables p r
 def enablesG (p : E .gene) (r : E .process) : Claim := .rel Rel.enables p r
 def partOf (r pathway : E .process) : Claim := .rel Rel.partOf r pathway
 def isProcess (pathway go : E .process) : Claim := .rel Rel.isA pathway go
+/-- A bare entity Reactome knows only by name ("Antigen", "viral double-stranded RNA") is a member of the
+ChEBI class Reactome links it to (G2.8c). -/
+def isClass (x c : E .chemical) : Claim := .rel Rel.isA x c
 /-- A set member: `m is_a s`. A set takes the kind of its members; a mixed set is a component. -/
 def memberPP (m : E .protein) (s : E .protein) : Claim := .rel Rel.isA m s
 def memberPC (m : E .protein) (s : E .chemical) : Claim := .rel Rel.isA m s

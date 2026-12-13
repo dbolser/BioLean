@@ -3,6 +3,40 @@
 2026-12-12. Task G2.8. Reactome release 98. Follows the route G2.6 chose (`docs/g2-reactome-probe.md`)
 and the module size C1 measured (`docs/c1-scale-test.md`).
 
+## G2.8c (2026-12-13): ids for entities without one
+
+The largest loss after G2.8f was "entity with no id outside Reactome" (387 reactions, the only loss in 299). Those
+entities, by what Reactome links them to:
+
+| entities | reactions | what they are | now |
+|---|---:|---|---|
+| 102 bare entities (Reactome's OtherEntity) with a ChEBI class | 319 | "Antigen", "FLUAV dsRNA Stranded", "Unmethylated CpG DNA", "MHC class II epitopes", "Cell surface" | 87 stated `is_a` their ChEBI class; 15 not (below) |
+| 71 drugs with a Guide to Pharmacology ligand id | 47 | kinase inhibitors, antibodies (rituximab, tocilizumab), HCQ | grounded: `IUPHAR.LIGAND:5677` |
+| 61 nucleic acids with a sequence record (NCBI Nucleotide, EMBL, NCBI Gene) | 32 | viral genomes and antigenomes, capped mRNAs, Ig loci | still lost |
+| 7 with nothing usable | 7 | "ss-dsRNA", "circRNA", peginterferon alfa-2a (PubChem only) | still lost |
+
+- **Stated in full with a paper: 1,399 to 1,573 of 1,917 (73.0 to 82.1 percent).** 136 of the 1,573 rest on a
+  bare entity stated only by its ChEBI class (`in_full_with_a_chebi_class` in the summary); without them, 1,437. The
+  share (1,894) and the probe's sample are unchanged: the sample keeps the probe's ids.
+- **Drugs.** A drug is its Guide to Pharmacology ligand id, the id Reactome itself names it by, taken only when none
+  of the probe's ids (UniProt, ChEBI, Ensembl, miRBase) is there. Antibodies are proteins with no UniProt accession,
+  so they are not protein forms.
+- **Bare entities.** They have no id anywhere: Reactome's entity is the class ("an antigen"). Reactome links each to
+  a ChEBI class (a BioPAX relationship cross-reference), which the import states as `isClass x c` (`is_a`), with
+  the reaction's papers. The bare entity keeps its Reactome id. ChEBI labels are pinned in
+  `data/immunology/chebi_labels.tsv` (OLS4, 2026-12-13). Two classes are not taken: "molecular entity"
+  (CHEBI:23367, 14 entities such as "Cell surface", 84 reactions) says nothing and is wrong for a surface; and a
+  class whose nucleic acid clashes with the entity's name ("MV dsRNA intermediate form" is linked to DNA,
+  CHEBI:16991; 29 reactions). Some taken classes are broad ("Unmethylated CpG DNA" is a "nucleobase-containing
+  molecular entity"; "Unsaturated lipid" a "fatty acid anion"); they are Reactome's, stated as Reactome gives them.
+- **Not done: sequence records.** A record does not name one molecule: "hRSV A antigenomic (+)ssRNA" and
+  "Replicated hRSV A genomic (-)ssRNA" share KT992094, and a capped and an uncapped RNA share one record. Grounding
+  both to the record would merge different molecules. They need a nucleic-acid form (record, strand, cap), as D11
+  did for proteins, or RNAcentral ids where they exist.
+
+Lost now: entity with no id outside Reactome 147 (only loss in 125), polymer unit 136 (105), range end unknown 77
+(59), "required" regulation 4 (4). Statements 63,786 to 64,368 (14 reaction modules).
+
 ## G2.8f (2026-12-13): proteins as protein forms
 
 Decision D11 (core form in PR 104). Every protein with a UniProt accession is now a protein form
