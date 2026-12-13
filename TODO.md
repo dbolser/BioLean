@@ -615,6 +615,13 @@ file (commit before this one) and the docs named there.
 
 ## Done (last 7 days)
 
+- 2026-12-13 pull request 120 (G2.17e step-out + validation sample, Gemini 4 Neon): **cells share 116 to 131 of 576
+  (20.1 to 22.7 percent; 97 to 111 without mouse evidence); G2 moves with it.** Rule 4 step-out: 0 of 171 cells
+  have `capable_of`/`capable_of_part_of`/`participates_in` in `cl-full.obo` or `cl-plus.obo`, and `go-plus`/`go-basic`
+  hit only 3/4 `"X differentiation"` terms (G2.17f), so hand-pinning is needed. Rule 5 validation sample: 20 cells
+  pinned (40 GO processes), `--pending` route ($0 API, ~47 min Europe PMC fetch); **15 of 20 (75%)** gained a sound
+  quote (29 kept of 34 first-pass sound; 5 rejected on strict D9/scope audit); cheap/pending-route extraction + strict
+  audit is good enough for bulk batches of 20–30 cells. Next batch (148 remaining CL-marker cells) in Ready.
 - 2026-12-13 pull request 119 (G2.8b, Opus 5.5): **Reactome polymer units. Reactions stated in full with a paper went
   from 1,573 to 1,677 of 1,917 (82.1 to 87.5 percent).** Each of the 33 polymers `has_part` its repeated unit from the
   content service (34 units; 8 BioPAX lacks, grafted in with their parts, 26 entities pinned in
