@@ -49,7 +49,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - G3.8c Type 2 diabetes genes and treatments: Opus, delegated thread, restarted 2026-12-13 07:1x UTC from branch
   `t3/type-2-diabetes-joins` (first child hit the usage limit at 00:47 UTC after writing 38 links; WIP pushed).
 - D-tasks (i) checklist rules D4, D6, D12, D13, D3 in `build_disease_data.py`: Opus, delegated thread, 2026-12-13 07:1x UTC.
-- D-tasks (iv) D11 protein form in the core: Opus, delegated thread, 2026-12-13 07:1x UTC.
 - D-tasks (v) D16 = G1.13b to h, required facts for the heading rows: Opus, delegated thread, 2026-12-13 07:1x UTC.
 
 ## Ready
@@ -57,8 +56,14 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - **D-tasks: carry out Dan's 2026-12-13 decisions** (see "Decided (Dan, 2026-12-13)"). Suggested grouping, one PR
   each: (i) D4 + D6 + D12 + D13 + D3 checklist rules in `build_disease_data.py`, re-run g3.py; (ii) D1 + D5 + D14
   "beside the share" columns in g3.py; (iii) D7 + D15 + D8 + D10 in the G2 scripts; (iv) D11 protein form in the core
-  (Opus, with tests); (v) D16 = G1.13b to h (bulk, merge route); (vi) D17 Kimball import and re-basing.
+  (done, PR 104); (v) D16 = G1.13b to h (bulk, merge route); (vi) D17 Kimball import and re-basing.
 
+- **G2.8f Convert the Reactome import to protein forms** (code, small; from D11, PR 104). Pin UniProt sequence lengths
+  for the import's accessions (one TSV from rest.uniprot.org, `fields=accession,length`), so the range (1, length)
+  BioPAX gives most full-length proteins is dropped; then emit every grounded protein leaf with `protein_form()` in
+  `import_reactome.py` (replaces `modified` and the Reactome-id fragment names; keep `fragmentOf` as is_a), stop
+  counting "residue position" and "fragment" as lost, rerun and report "in full" (probe predicts 27 to 72 of 100).
+  Polymer units stay lost: the form does not cover them.
 - **G1.12g Retire stale selector choices** (tiny; from G1.12d). A kept choice never leaves while the row's text is
   unchanged, so a weak early pick stays. Before a big rewrite of a section's claims, run
   `select_claims.py run --fresh --rows ...` on that section only and rejudge, rather than all 301 rows.
@@ -440,7 +445,7 @@ file (commit before this one) and the docs named there.
 - D9 No stand-in definition papers from a parent or child cell; checked quotes first (G2.16f).
 - D10 Functions inherited down is_a: not in the cells headline; reported beside.
 - D11 Protein form in the core: yes (UniProt accession, optional residue range, PSI-MOD modified residues; one
-  canonical curie; no new relation, claim or rule). `docs/g2-reactome-probe.md`, "Core changes".
+  canonical curie; no new relation, claim or rule). `docs/g2-reactome-probe.md`, "Core changes". Carried out: PR 104.
 - D12 Gene checklists: Open Targets genetic association at 0.7 or more for all 10 large diseases; Mendelian genes
   kept as a marked subset.
 - D13 Drop drugs whose only ChEMBL mechanism is "Diagnostic agent" from every treatments checklist.
@@ -479,6 +484,10 @@ file (commit before this one) and the docs named there.
 
 ## Done (last 7 days)
 
+- 2026-12-13 pull request 104 (D11, Opus 5.5): **protein form in the core.** `BioLean/ProteinForm.lean`: accession,
+  optional range, PSI-MOD residues with positions, one canonical curie (`UniProtKB:P42226+MOD:00046@407`); no new
+  relation, claim or rule. Found: BioPAX gives 17 of 30 thousand proteins the range (1, length), so the import needs
+  UniProt lengths (G2.8f). Worked example restates the probe's STAT6 and caspase-1 reactions without loss.
 - 2026-12-13 pull request 101 (G3.12f, Opus 5.5): **hemophilia A and sickle cell signed and searched.** Hemophilia A:
   symptoms 0 to 2 of 24, genes 0 of 1, treatments 0 of 19, steps 0 to 3 of 6. Sickle cell: symptoms 0 to 10 of 28,
   genes 0 of 1, treatments 0 of 7, steps 0 to 7 of 7. Both lowest shares stay 0 (genes, treatments). New
