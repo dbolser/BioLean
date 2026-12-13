@@ -1291,6 +1291,62 @@ Rerun (cached): G3.12e's commands with `--ids` set to the 9 links above
 `--max-papers 48 --keep-earlier`) and `--ids G-DGKE --max-papers 48 --keep-earlier` on the join links; then the Opus
 check, `skeleton_chains.py`, `render_joins.py` and `g3.py` as there.
 
+## G3.12k: atypical HUS, a D5 audit and the last symptoms
+
+**aHUS lowest share 81.0 to 95.2 percent (symptoms 17 to 20 of 21; genes 7 of 7, treatment 1 of 1, steps 8 of 8).
+It is the first disease G3 counts (small diseases 0 to 1 of 100).** Same route as G3.12h (pending route, subagents):
+Opus wrote queries and read papers (up to 64 a link, batches of 2), Haiku checked, Opus rechecked every Haiku-sound
+quote and 4 borderline ones. About 1.3 million subagent tokens.
+
+**Rule 4 first.** HPO gives no shortcut: each of the 4 open terms is itself on the Orphanet checklist, and D5 rules out
+reaching it through a child or parent. HPO did settle what a quote must name: Hematuria's children are microscopic,
+macroscopic and dysmorphic haematuria; Reduced circulating complement's children are the single components (C3,
+factor B, factor I, factor H); Abnormality of metabolism/homeostasis has Abnormal metabolism and Abnormal homeostasis
+as children; Anemia has Microangiopathic hemolytic anemia below it. The meanings now say so.
+
+**D5 audit of the earlier joins.**
+
+| symptom | quote names | verdict |
+|---|---|---|
+| abnormality of blood (G3.12e) | platelet consumption, red cell shearing, thrombocytopenia | **off**: narrower signs; rejected in `rejected.tsv` |
+| anaemia (G3.12e) | microangiopathic haemolytic anaemia (HPO child) | **off**, then joined again from a new quote (below) |
+| proteinuria (G3.12h) | "significant proteinuria", "nephrotic-range proteinuria" in glomerular microangiopathy | kept: names proteinuria; the context (renal TMA of any cause) allows a non-aHUS paper |
+| abnormal LDH (G3.12h) | raised LDH (HPO child) | kept on G3.12h's line, which waits on Dan (Blocked on Dan) |
+| HUS (G3.12e) | atypical or complement-mediated HUS | kept: HPO has no child term for aHUS |
+| abnormality of complement (G3.12e) | uncontrolled, dysregulated complement activation | kept: names the abnormality in general words |
+| the other 11 | the term itself (creatinine, urea or azotaemia, C3, factor B, factor I, thrombomodulin, AKI, ESRD, hypertension, MAHA, thrombocytopenia) | kept |
+
+After the audit aHUS stood at 15 of 21 and its step 7 (systemic TMA) lost its only join, which was the blood link.
+
+**New joins (Opus-kept quotes).**
+
+| symptom (HPO) | link and context | papers read | quote |
+|---|---|---|---|
+| haematuria | renal TMA; context widened to glomerular capillary injury of any glomerular disease (the item's suggestion) | 64 | "hematuria results from disruption of the normal glomerular architecture" (PMID 41975046); "hematuria due to ... segmental splitting of the glomerular basement membrane" (GNE mouse, 17549255) |
+| anuria | acute kidney injury of any cause, renal cortical necrosis named | 64 | "anuria, which was found to be secondary to renal cortical necrosis" (dengue, 37904359, a seed); "respond with oliguria/anuria due to the cortical necrosis" (newborns, 28101838) |
+| abnormality of metabolism/homeostasis | acute kidney injury; the meaning now says a complication of AKI states the cause | 64 | "AKI ... is frequently complicated by severe metabolic derangements" (43026548) |
+| reduced complement | complement dysregulation; seeds added | 64 | factor I deficiency: "absence of alternative pathway activity ... low level of factor B and a moderately low level of factor H, indicating consumption secondary to the factor I deficiency" (16138437, a seed). Also 1 sound quote against (36217774, "no detectable systemic signs of complement consumption"), kept as a refutation, so the link is contested |
+| anaemia | renal TMA; context TMA of any cause | 64 | renal-limited TMA: "microvascular endothelial damage ... resulting in erythropoietin production failure and contributing to anemia" (42694968) |
+| MAHA, thrombocytopenia (step 7) | systemic TMA, two new links, seeded from G3.12e's papers | seeds | MAHA "occurs secondary to intravascular platelet-fibrin thromboses within the microvasculature" (TTP case, 41988548); "direct consequences of systemic microthrombosis: platelet consumption ... Consumptive thrombocytopenia" (TTP review, 42942177) |
+
+- **Abnormality of blood stays off.** 64 papers; none says TMA causes "haematological abnormalities" in those words
+  (papers use the phrase for what is absent in renal-limited TMA, or in lists).
+- **Cautions.** The anaemia quote gives an erythropoietin route in renal-limited TMA, not haemolysis. Haematuria's two
+  quotes are from glomerular disease in general, not TMA. One Opus recheck answer misquoted one word in its reason
+  ("consequence" for "consequences") and `fill` refused it; the word was corrected by hand, the verdict unchanged.
+- **Under the strictest D5 reading aHUS would be 18 of 21 (85.7 percent), below the bar.** "Raised LDH" names HPO's
+  child of the abnormal-LDH term, and "metabolic derangements" names Abnormal metabolism, a child of Abnormality of
+  metabolism/homeostasis. This task took the item's reading (metabolic or homeostatic disturbance in general words
+  counts) and G3.12h's line on LDH; both now wait on Dan in one question.
+- **Grounding of renal microvascular thrombosis (from Codex on PR 108).** The step stands for renal TMA but is GO's
+  blood coagulation. Neither GO nor HPO has a TMA term (only MONDO:0019737, a disease), so a better grounding is a
+  local entity; left to G3.12g, which already holds steps 7 and 8 sharing that entity.
+
+Rerun (cached): G3.12e's commands with `--max-papers 64 --keep-earlier` and `--ids` set to
+`systemicTMA_bloodAbnormality,renalTMA_anemia,renalMicrovascularThrombosis__hematuria,aki_anuria,aki_metabolismAbnormality,complementDysregulation_reducedComplement,systemicTMA_maha,systemicTMA_thrombocytopenia`;
+then the Opus check into `opus/`, `link_evidence.py review --links ... --out $D/links --recheck $D/opus --rejected
+$D/rejected.tsv --lean $LEAN/Statements.lean`, `skeleton_chains.py` and `g3.py`.
+
 ## G3.8f: rheumatoid arthritis, the other GO-placed genes
 
 **RA genes 16 to 25 of 72 (22.2 to 34.7 percent) after review (27 before), still RA's lowest share.**

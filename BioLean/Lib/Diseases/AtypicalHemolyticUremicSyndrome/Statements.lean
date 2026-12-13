@@ -100,7 +100,14 @@ def st_renalMicrovascularThrombosis_proteinuria : Statement where
     { pmid := 43018434, year := 2026, kind := .observational, polarity := .supports, note := "Significant proteinuria in GMA is associated with concurrent podocyte and glomerular endothelial cell injury. Ultrastructural findings, subendothelial lipoprotein accumulation, and reduced GBM proteoglycan staining indicate that endothelial barrier dysfunction, alongside podocyte injury, contributes critically to nephrotic-range proteinuria in GMA." }
   ]
 
--- st_renalMicrovascularThrombosis_hematuria: no sound quote, no statement.
+def st_renalMicrovascularThrombosis_hematuria : Statement where
+  id := "st_renalMicrovascularThrombosis_hematuria"
+  text := "renal microvascular thrombosis raises hematuria"
+  claim := .effect s_renalMicrovascularThrombosis .pos (.phenotype p_hematuria)
+  evidence := [
+    { pmid := 17549255, year := 2007, kind := .mechanistic, polarity := .supports, note := "The results also support evaluation of ManNAc as a treatment not only for HIBM but also for renal disorders involving proteinuria and hematuria due to podocytopathy and/or segmental splitting of the glomerular basement membrane." },
+    { pmid := 41975046, year := 2026, kind := .review, polarity := .supports, note := "In the case of glomerular diseases, hematuria results from disruption of the normal glomerular architecture, allowing the passage of proteins and cellular elements from the capillary lumen into the urine." }
+  ]
 
 def st_renalMicrovascularThrombosis_hypertension : Statement where
   id := "st_renalMicrovascularThrombosis_hypertension"
@@ -128,24 +135,38 @@ def st_renalMicrovascularThrombosis_schistocytosis : Statement where
 
 -- st_renalMicrovascularThrombosis_reducedHaptoglobin: no sound quote, no statement.
 
-def st_systemicTMA_bloodAbnormality : Statement where
-  id := "st_systemicTMA_bloodAbnormality"
-  text := "systemic thrombotic microangiopathy raises abnormality of blood"
-  claim := .effect s_systemicTMAAndExtrarenalOrganInvolvement .pos (.phenotype p_bloodAbnormality)
+-- st_systemicTMA_bloodAbnormality: no sound quote, no statement.
+
+def st_systemicTMA_maha : Statement where
+  id := "st_systemicTMA_maha"
+  text := "systemic thrombotic microangiopathy raises microangiopathic hemolytic anemia"
+  claim := .effect s_systemicTMAAndExtrarenalOrganInvolvement .pos (.phenotype p_microangiopathicHemolyticAnemia)
   evidence := [
-    { pmid := 38565561, year := 2024, kind := .review, polarity := .supports, note := "TMA is thought to result from endothelial injury with concomitant platelet aggregation, causing the formation of microthrombi, thrombocytopenia, end organ damage through ischemia, and possible death." },
-    { pmid := 42819333, year := 2026, kind := .observational, polarity := .supports, note := "The unifying morphological hallmark is the schistocyte, a fragmented erythrocyte generated as red cells are sheared within partially occluded microvessels [1,2]." },
-    { pmid := 42942177, year := 2026, kind := .review, polarity := .supports, note := "In the setting of this deficiency, ultra-large multimers of von Willebrand factor persist and accumulate in the bloodstream, promoting spontaneous platelet aggregation, which contributes to the formation of disseminated microthrombi that occlude microcirculation [1,2,3]. The immediate clinical consequences are massive platelet consumption and mechanical shearing of red blood cells, culminating in acute organ ischemia [4]." }
+    { pmid := 41988548, year := 2026, kind := .observational, polarity := .supports, note := "Microangiopathic haemolytic anaemia (MAHA) is a condition defined by the fragmentation of red blood cells due to their passage through constricted or obstructed small blood vessels. This phenomenon occurs secondary to intravascular platelet-fibrin thromboses within the microvasculature, which shear circulating erythrocytes and produce characteristic schistocytes on blood smear[1]." }
   ]
 
--- st_aki_metabolismAbnormality: no sound quote, no statement.
+def st_systemicTMA_thrombocytopenia : Statement where
+  id := "st_systemicTMA_thrombocytopenia"
+  text := "systemic thrombotic microangiopathy raises thrombocytopenia"
+  claim := .effect s_systemicTMAAndExtrarenalOrganInvolvement .pos (.phenotype p_thrombocytopenia)
+  evidence := [
+    { pmid := 42942177, year := 2026, kind := .review, polarity := .supports, note := "From a laboratory perspective, at the time of initial presentation to medical care, the laboratory findings reveal the direct consequences of systemic microthrombosis: platelet consumption, mechanical intravascular hemolysis, and, variably, ischemic organ involvement [46]. Modern criteria define this hematological syndrome by the following characteristic abnormalities:•Consumptive thrombocytopenia: It is usually profound, with the literature considering a platelet count < 30 × 109/L to be typical [46]; in severe cases, values may be even lower, with a platelet count of 9 × 109/L reported at presentation in a recent case of iTTP [3]." }
+  ]
+
+def st_aki_metabolismAbnormality : Statement where
+  id := "st_aki_metabolismAbnormality"
+  text := "acute kidney injury raises abnormality of metabolism or homeostasis"
+  claim := .effect p_acuteKidneyInjury .pos (.phenotype p_metabolismAbnormality)
+  evidence := [
+    { pmid := 43026548, year := 2026, kind := .review, polarity := .supports, note := "Acute kidney injury (AKI) affects up to 50% of critically ill patients and is frequently complicated by severe metabolic derangements, requiring the initiation of replacement therapy (RRT) in 10-15% of cases." }
+  ]
 
 def st_renalTMA_anemia : Statement where
   id := "st_renalTMA_anemia"
   text := "renal microvascular thrombosis raises anemia"
   claim := .effect s_renalMicrovascularThrombosis .pos (.phenotype p_anemia)
   evidence := [
-    { pmid := 42908048, year := 2026, kind := .observational, polarity := .supports, note := "Class IV lupus nephritis is the most severe form and sometimes complicated by thrombotic microangiopathy (TMA), leading to microangiopathic hemolytic anemia, thrombocytopenia and acute kidney injury (AKI)." }
+    { pmid := 42694968, year := 2026, kind := .observational, polarity := .supports, note := "Anemia in RL‑TMA differs from the acute microangiopathic hemolysis seen in systemic thrombotic microangiopathy and is more likely to be a multifactorial, chronic condition driven by the following mechanisms: (1) Chronic inflammation upregulates hepcidin, leading to functional iron deficiency and directly inhibiting erythropoietin (EPO) production and response;25,26 (2) TMA-associated microvascular endothelial damage may impair the peritubular microcirculation and interstitial fibroblasts early in the disease course, resulting in erythropoietin production failure and contributing to anemia that occurs earlier or is more severe than the decline in kidney function; and (3) Anemia is also associated with malnutrition and potential complement abnormalities." }
   ]
 
 def st_aki_increasedBUN : Statement where
@@ -165,7 +186,14 @@ def st_renalTMA_elevatedCreatinine : Statement where
     { pmid := 43047983, year := 2026, kind := .review, polarity := .supports, note := "Characteristic laboratory features of TMA include thrombocytopenia and microangiopathic hemolytic anemia, demonstrated by the presence of schistocytes on peripheral smear, and elevated serum creatinine due to its renal involvement." }
   ]
 
--- st_aki_anuria: no sound quote, no statement.
+def st_aki_anuria : Statement where
+  id := "st_aki_anuria"
+  text := "acute kidney injury raises anuria"
+  claim := .effect p_acuteKidneyInjury .pos (.phenotype p_anuria)
+  evidence := [
+    { pmid := 28101838, year := 2017, kind := .review, polarity := .supports, note := "Newborns with pre-renal insults or hypoxic-ischemic renal failure are more likely to respond with oliguria/anuria due to the cortical necrosis, infants with nephrotoxic renal insults due to medications are more likely to maintain normal urine output, thus leaving the clinician with limited clinical signs [44]." },
+    { pmid := 37904359, year := 2023, kind := .observational, polarity := .supports, note := "However, we report a unique case of a patient who presented with dengue fever and anuria, which was found to be secondary to renal cortical necrosis (RCN)." }
+  ]
 
 def st_maha_abnormalLDH : Statement where
   id := "st_maha_abnormalLDH"
@@ -194,6 +222,7 @@ def st_complementDysregulation_reducedComplement : Statement where
   text := "alternative complement pathway dysregulation raises reduced circulating complement"
   claim := .effect s_alternativeComplementPathwayDysregulation .pos (.phenotype p_reducedComplement)
   evidence := [
+    { pmid := 16138437, year := 2005, kind := .observational, polarity := .supports, note := "Analysis of haemolytic activity revealed absence of alternative pathway activity and subsequent analysis showed no detectable factor I (<2%) together with a low level of factor B and a moderately low level of factor H, indicating consumption secondary to the factor I deficiency." },
     { pmid := 36217774, year := 2023, kind := .review, polarity := .refutes, note := "Most of these mutations and autoantibodies lead to reduced binding of factor H to cell surfaces, thereby limiting local complement regulation, while in many of these patients, there are no detectable systemic signs of complement consumption." }
   ]
 
