@@ -826,9 +826,16 @@ One Opus batch of 5 was refused once by a safety classifier (as in G3.12d); batc
   never jaundice (the meaning had let raised bilirubin stand in). Opus turned down 10 of 108, each for naming a neighbouring end (a fall in deformability, not
   sickling; "poor flow", not occlusion; acute, not chronic, organ injury; bone infarction, not avascular necrosis).
   No quote for jaundice, chest pain, priapism, avascular necrosis, chronic haemolytic anaemia, reticulocytosis, or
-  dehydration to haemolysis. **The skeleton has a loop** (sickling raises dehydration raises polymerisation raises
+  dehydration to haemolysis (avascular necrosis since PR 130, below). **The skeleton has a loop** (sickling raises dehydration raises polymerisation raises
   sickling), so `skeleton_chains.py`'s longest run starts at dehydration, not at HbS polymerisation; every step still
   counts.
+- **Unswap (PR 130): avascular necrosis covered, symptoms 10 to 11 of 28.** On the pending route a subagent had
+  filed the Haiku answers for `vasoOcclusion__avascularNecrosis-03/-04` and `chronicHemolysis__pigmentGallstones-05/-06`
+  under each other's keys (PR 126). Swapped back and rerun from cache, AVN-03 ("AVN ... resulting from recurrent
+  vaso-occlusive episodes and chronic microvascular ischemia", PMID 42044072) is Haiku-sound and Opus kept it; AVN-04
+  ("bone infarction and structural collapse") is unsound, as Opus said before. The gallstones pair are both sound
+  either way. To find a call's cache file, rebuild its prompt: run the search on the link with `--ids` into a scratch
+  `--out` and log `ModelCalls.path` for each checker call.
 - **Genes stay 0:** F8 and HBB are in the skeletons but no link joins a gene to its first step (G3.8's join links).
   Treatments need G3.8's join links too.
 
@@ -1801,6 +1808,11 @@ Review fix (PR 125): G-INHBB-03 (activin B did not change islet insulin secretio
 said; Haiku's row had another quote's reason. INHBB now has 0 papers for and 1 against. Cause (found after): on the
 pending route a subagent filed the Haiku answers for -03 and -04 under each other's keys; `model_calls fill` now holds
 such answers back, and `link_evidence.py run --recheck` / `review` let the Opus mark reach Lean.
+
+Unswap (PR 130): the two cached Haiku answers were swapped back (with sickle cell's two pairs, G3.12f), and the
+rerun from cache makes G-INHBB-04 Haiku-sound: "activin B signaling via ALK7 in the pancreas may be important for
+inhibiting basal and glucose-dependent insulin secretion" (PMID 40208114, a review). Opus kept it (hedged, but names
+both ends and the direction). INHBB: 1 paper for, 1 against; still one short (G3.17i).
 
 - **Ceiling:** 36 of 243 genes now have a link (GCK and the 35); the other 207 reach no step by curated GO.
   The gene share cannot pass 14.8 percent without new steps or a looser placement.

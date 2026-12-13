@@ -135,7 +135,13 @@ def st_vasoOcclusion_legUlcers : Statement where
     { pmid := 42756920, year := 2026, kind := .observational, polarity := .supports, note := "Microvascular occlusion with sickle cells, together with trauma, infection or warm climate, and hemolysis-induced nitric oxide deprivation with consequent vasoconstriction are the mechanisms through which ulcers develop." }
   ]
 
--- st_vasoOcclusion_avascularNecrosis: no sound quote, no statement.
+def st_vasoOcclusion_avascularNecrosis : Statement where
+  id := "st_vasoOcclusion_avascularNecrosis"
+  text := "vaso-occlusion raises avascular necrosis"
+  claim := .effect s_vasoOcclusion .pos (.phenotype p_avascularNecrosis)
+  evidence := [
+    { pmid := 42044072, year := 2026, kind := .observational, polarity := .supports, note := "Avascular necrosis (AVN) is a disabling musculoskeletal complication of sickle cell disease (SCD), resulting from recurrent vaso-occlusive episodes and chronic microvascular ischemia." }
+  ]
 
 def st_vasoOcclusion_osteomyelitis : Statement where
   id := "st_vasoOcclusion_osteomyelitis"

@@ -220,13 +220,13 @@
    "papers_read": 24,
    "quotes_proposed": 10,
    "quotes_found_in_paper": 10,
-   "sound_supports": 0,
+   "sound_supports": 1,
    "sound_refutes": 0,
-   "papers_with_sound_support": 0,
+   "papers_with_sound_support": 1,
    "meets_g3_large_bar": false,
    "cost_searcher_usd": 0.0,
    "cost_checker_usd": 0.0,
-   "cost_per_sound_quote_usd": null
+   "cost_per_sound_quote_usd": 0.0
   },
   {
    "link": "vasoOcclusion__osteomyelitis",
@@ -469,11 +469,12 @@
  ],
  "cost_searcher_usd": 0.0,
  "cost_checker_usd": 0.0,
+ "links_not_run": 31,
  "links_waiting": 0,
  "pending_calls": 0,
- "pending_file": "/tmp/claude-1000/-home-dan--t3-worktrees-BioLean-t3-2709a246-11aa4a2439cac893/b8ea07c1-dad1-46e8-a99d-eba82da29131/scratchpad/sc-pending.json",
- "sound_quotes": 96,
+ "pending_file": "/tmp/claude-1000/-home-dan--t3-worktrees-BioLean-t3-43d95f56-fd9590ddb232cf38/4a849d97-fff2-445d-82d5-3ca99eaf9f99/scratchpad/scd-p1.json",
+ "sound_quotes": 97,
  "cost_total_usd": 0.0,
- "cost_per_sound_quote_usd": 0.0,
- "checker_cost_per_sound_quote_usd": 0.0
+ "cost_per_sound_quote_usd": null,
+ "checker_cost_per_sound_quote_usd": null
 }
