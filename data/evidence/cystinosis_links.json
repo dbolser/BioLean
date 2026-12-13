@@ -1,0 +1,923 @@
+{
+ "_about": "The 64 DisMech links of cystinosis (BioLean/Lib/Diseases/Cystinosis.lean), each as DisMech states it (agent raises target, by step name) for the search, and as a signed claim on the skeleton's entities for Lean (a step DisMech marks DECREASED on its own term flips the sign). Written by scripts/diseases/skeleton_links.py; `meaning` may be edited by hand. Seeds are DisMech's own cited PMIDs (rule 4). 1 sound paper(s) a link (G3's bar).",
+ "context": "cystinosis",
+ "lean": {
+  "imports": [
+   "BioLean",
+   "BioLean.Lib.Diseases.Cystinosis"
+  ],
+  "namespace": "BioLean.Diseases.Cystinosis"
+ },
+ "links": [
+  {
+   "id": "ctnsLysosomalCystineTransporterDeficiency__intralysosomalCystineAccumulationAndLysosomalDysfunction",
+   "agent": "CTNS lysosomal cystine transporter deficiency",
+   "effect": "raises",
+   "target": "Intralysosomal cystine accumulation and lysosomal dysfunction",
+   "meaning": "In cystinosis, ctns lysosomal cystine transporter deficiency leads to intralysosomal cystine accumulation and lysosomal dysfunction. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_ctnsLysosomalCystineTransporterDeficiency_intralysosomalCystineAccumulationAndLysosomalDysfunction",
+    "text": "ctns lysosomal cystine transporter deficiency raises intralysosomal cystine accumulation and lysosomal dysfunction",
+    "claim": ".effect s_ctnsLysosomalCystineTransporterDeficiency .pos (.phenotype s_intralysosomalCystineAccumulationAndLysosomalDysfunction)"
+   },
+   "need": 1
+  },
+  {
+   "id": "intralysosomalCystineAccumulationAndLysosomalDysfunction__proximalTubuleCellDysfunctionAndRenalFanconiSyndrome",
+   "agent": "Intralysosomal cystine accumulation and lysosomal dysfunction",
+   "effect": "raises",
+   "target": "Proximal tubule cell dysfunction and renal Fanconi syndrome",
+   "meaning": "In cystinosis, intralysosomal cystine accumulation and lysosomal dysfunction leads to proximal tubule cell dysfunction and renal fanconi syndrome. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "27990015"
+   ],
+   "lean": {
+    "name": "st_intralysosomalCystineAccumulationAndLysosomalDysfunction_proximalTubuleCellDysfunctionAndRenalFanconiSyndrome",
+    "text": "intralysosomal cystine accumulation and lysosomal dysfunction raises proximal tubule cell dysfunction and renal fanconi syndrome",
+    "claim": ".effect s_intralysosomalCystineAccumulationAndLysosomalDysfunction .pos (.phenotype s_proximalTubuleCellDysfunctionAndRenalFanconiSyndrome)"
+   },
+   "need": 1
+  },
+  {
+   "id": "intralysosomalCystineAccumulationAndLysosomalDysfunction__cornealCystineCrystalDeposition",
+   "agent": "Intralysosomal cystine accumulation and lysosomal dysfunction",
+   "effect": "raises",
+   "target": "Corneal cystine crystal deposition",
+   "meaning": "In cystinosis, intralysosomal cystine accumulation and lysosomal dysfunction leads to corneal cystine crystal deposition. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "20301574"
+   ],
+   "lean": {
+    "name": "st_intralysosomalCystineAccumulationAndLysosomalDysfunction_cornealCystineCrystalDeposition",
+    "text": "intralysosomal cystine accumulation and lysosomal dysfunction raises corneal cystine crystal deposition",
+    "claim": ".effect s_intralysosomalCystineAccumulationAndLysosomalDysfunction .pos (.amount s_cornealCystineCrystalDeposition)"
+   },
+   "need": 1
+  },
+  {
+   "id": "intralysosomalCystineAccumulationAndLysosomalDysfunction__extrarenalTissueCystineAccumulation",
+   "agent": "Intralysosomal cystine accumulation and lysosomal dysfunction",
+   "effect": "raises",
+   "target": "Extrarenal tissue cystine accumulation",
+   "meaning": "In cystinosis, intralysosomal cystine accumulation and lysosomal dysfunction leads to extrarenal tissue cystine accumulation. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "20301574"
+   ],
+   "lean": {
+    "name": "st_intralysosomalCystineAccumulationAndLysosomalDysfunction_extrarenalTissueCystineAccumulation",
+    "text": "intralysosomal cystine accumulation and lysosomal dysfunction raises extrarenal tissue cystine accumulation",
+    "claim": ".effect s_intralysosomalCystineAccumulationAndLysosomalDysfunction .pos (.amount s_extrarenalTissueCystineAccumulation)"
+   },
+   "need": 1
+  },
+  {
+   "id": "intralysosomalCystineAccumulationAndLysosomalDysfunction__elevatedLeukocyteCystine",
+   "agent": "Intralysosomal cystine accumulation and lysosomal dysfunction",
+   "effect": "raises",
+   "target": "Elevated leukocyte cystine",
+   "meaning": "In cystinosis, intralysosomal cystine accumulation and lysosomal dysfunction leads to elevated leukocyte cystine. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "20301574"
+   ],
+   "lean": {
+    "name": "st_intralysosomalCystineAccumulationAndLysosomalDysfunction_elevatedLeukocyteCystine",
+    "text": "intralysosomal cystine accumulation and lysosomal dysfunction raises l-cystine",
+    "claim": ".effect s_intralysosomalCystineAccumulationAndLysosomalDysfunction .pos (.amount o_elevatedLeukocyteCystine)"
+   },
+   "need": 1
+  },
+  {
+   "id": "proximalTubuleCellDysfunctionAndRenalFanconiSyndrome__progressiveKidneyFailure",
+   "agent": "Proximal tubule cell dysfunction and renal Fanconi syndrome",
+   "effect": "raises",
+   "target": "Progressive kidney failure",
+   "meaning": "In cystinosis, proximal tubule cell dysfunction and renal fanconi syndrome leads to progressive kidney failure. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "20301574"
+   ],
+   "lean": {
+    "name": "st_proximalTubuleCellDysfunctionAndRenalFanconiSyndrome_progressiveKidneyFailure",
+    "text": "proximal tubule cell dysfunction and renal fanconi syndrome raises progressive kidney failure",
+    "claim": ".effect s_proximalTubuleCellDysfunctionAndRenalFanconiSyndrome .pos (.phenotype s_progressiveKidneyFailure)"
+   },
+   "need": 1
+  },
+  {
+   "id": "proximalTubuleCellDysfunctionAndRenalFanconiSyndrome__electrolyteWastingRicketsAndGrowthFailure",
+   "agent": "Proximal tubule cell dysfunction and renal Fanconi syndrome",
+   "effect": "raises",
+   "target": "Electrolyte wasting, rickets, and growth failure",
+   "meaning": "In cystinosis, proximal tubule cell dysfunction and renal fanconi syndrome leads to electrolyte wasting, rickets, and growth failure. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "20301574"
+   ],
+   "lean": {
+    "name": "st_proximalTubuleCellDysfunctionAndRenalFanconiSyndrome_electrolyteWastingRicketsAndGrowthFailure",
+    "text": "proximal tubule cell dysfunction and renal fanconi syndrome raises electrolyte wasting, rickets, and growth failure",
+    "claim": ".effect s_proximalTubuleCellDysfunctionAndRenalFanconiSyndrome .pos (.phenotype s_electrolyteWastingRicketsAndGrowthFailure)"
+   },
+   "need": 1
+  },
+  {
+   "id": "proximalTubuleCellDysfunctionAndRenalFanconiSyndrome__renalFanconiSyndrome",
+   "agent": "Proximal tubule cell dysfunction and renal Fanconi syndrome",
+   "effect": "raises",
+   "target": "Renal Fanconi syndrome",
+   "meaning": "In cystinosis, proximal tubule cell dysfunction and renal fanconi syndrome leads to renal fanconi syndrome. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_proximalTubuleCellDysfunctionAndRenalFanconiSyndrome_renalFanconiSyndrome",
+    "text": "proximal tubule cell dysfunction and renal fanconi syndrome raises renal fanconi syndrome",
+    "claim": ".effect s_proximalTubuleCellDysfunctionAndRenalFanconiSyndrome .pos (.phenotype p_renalFanconiSyndrome)"
+   },
+   "need": 1
+  },
+  {
+   "id": "proximalTubuleCellDysfunctionAndRenalFanconiSyndrome__renalTubularDysfunction",
+   "agent": "Proximal tubule cell dysfunction and renal Fanconi syndrome",
+   "effect": "raises",
+   "target": "Renal tubular dysfunction",
+   "meaning": "In cystinosis, proximal tubule cell dysfunction and renal fanconi syndrome leads to renal tubular dysfunction. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_proximalTubuleCellDysfunctionAndRenalFanconiSyndrome_renalTubularDysfunction",
+    "text": "proximal tubule cell dysfunction and renal fanconi syndrome raises renal tubular dysfunction",
+    "claim": ".effect s_proximalTubuleCellDysfunctionAndRenalFanconiSyndrome .pos (.phenotype p_renalTubularDysfunction)"
+   },
+   "need": 1
+  },
+  {
+   "id": "proximalTubuleCellDysfunctionAndRenalFanconiSyndrome__renalTubularSoluteWasting",
+   "agent": "Proximal tubule cell dysfunction and renal Fanconi syndrome",
+   "effect": "raises",
+   "target": "Renal tubular solute wasting",
+   "meaning": "In cystinosis, proximal tubule cell dysfunction and renal fanconi syndrome leads to renal tubular solute wasting. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "20301574"
+   ],
+   "lean": {
+    "name": "st_proximalTubuleCellDysfunctionAndRenalFanconiSyndrome_renalTubularSoluteWasting",
+    "text": "proximal tubule cell dysfunction and renal fanconi syndrome raises renal tubular solute wasting",
+    "claim": ".effect s_proximalTubuleCellDysfunctionAndRenalFanconiSyndrome .pos (.phenotype o_renalTubularSoluteWasting)"
+   },
+   "need": 1
+  },
+  {
+   "id": "proximalTubuleCellDysfunctionAndRenalFanconiSyndrome__decreasedCirculatingCarnitineConcentration",
+   "agent": "Proximal tubule cell dysfunction and renal Fanconi syndrome",
+   "effect": "raises",
+   "target": "Decreased circulating carnitine concentration",
+   "meaning": "In cystinosis, proximal tubule cell dysfunction and renal fanconi syndrome leads to decreased circulating carnitine concentration. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_proximalTubuleCellDysfunctionAndRenalFanconiSyndrome_decreasedCirculatingCarnitineConcentration",
+    "text": "proximal tubule cell dysfunction and renal fanconi syndrome raises decreased circulating carnitine concentration",
+    "claim": ".effect s_proximalTubuleCellDysfunctionAndRenalFanconiSyndrome .pos (.phenotype p_decreasedCirculatingCarnitineConcentration)"
+   },
+   "need": 1
+  },
+  {
+   "id": "proximalTubuleCellDysfunctionAndRenalFanconiSyndrome__proteinuria",
+   "agent": "Proximal tubule cell dysfunction and renal Fanconi syndrome",
+   "effect": "raises",
+   "target": "Proteinuria",
+   "meaning": "In cystinosis, proximal tubule cell dysfunction and renal fanconi syndrome leads to proteinuria. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_proximalTubuleCellDysfunctionAndRenalFanconiSyndrome_proteinuria",
+    "text": "proximal tubule cell dysfunction and renal fanconi syndrome raises proteinuria",
+    "claim": ".effect s_proximalTubuleCellDysfunctionAndRenalFanconiSyndrome .pos (.phenotype p_proteinuria)"
+   },
+   "need": 1
+  },
+  {
+   "id": "proximalTubuleCellDysfunctionAndRenalFanconiSyndrome__glycosuria",
+   "agent": "Proximal tubule cell dysfunction and renal Fanconi syndrome",
+   "effect": "raises",
+   "target": "Glycosuria",
+   "meaning": "In cystinosis, proximal tubule cell dysfunction and renal fanconi syndrome leads to glycosuria. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_proximalTubuleCellDysfunctionAndRenalFanconiSyndrome_glycosuria",
+    "text": "proximal tubule cell dysfunction and renal fanconi syndrome raises glycosuria",
+    "claim": ".effect s_proximalTubuleCellDysfunctionAndRenalFanconiSyndrome .pos (.phenotype p_glycosuria)"
+   },
+   "need": 1
+  },
+  {
+   "id": "proximalTubuleCellDysfunctionAndRenalFanconiSyndrome__aminoaciduria",
+   "agent": "Proximal tubule cell dysfunction and renal Fanconi syndrome",
+   "effect": "raises",
+   "target": "Aminoaciduria",
+   "meaning": "In cystinosis, proximal tubule cell dysfunction and renal fanconi syndrome leads to aminoaciduria. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_proximalTubuleCellDysfunctionAndRenalFanconiSyndrome_aminoaciduria",
+    "text": "proximal tubule cell dysfunction and renal fanconi syndrome raises aminoaciduria",
+    "claim": ".effect s_proximalTubuleCellDysfunctionAndRenalFanconiSyndrome .pos (.phenotype p_aminoaciduria)"
+   },
+   "need": 1
+  },
+  {
+   "id": "proximalTubuleCellDysfunctionAndRenalFanconiSyndrome__hyperphosphaturia",
+   "agent": "Proximal tubule cell dysfunction and renal Fanconi syndrome",
+   "effect": "raises",
+   "target": "Hyperphosphaturia",
+   "meaning": "In cystinosis, proximal tubule cell dysfunction and renal fanconi syndrome leads to hyperphosphaturia. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_proximalTubuleCellDysfunctionAndRenalFanconiSyndrome_hyperphosphaturia",
+    "text": "proximal tubule cell dysfunction and renal fanconi syndrome raises hyperphosphaturia",
+    "claim": ".effect s_proximalTubuleCellDysfunctionAndRenalFanconiSyndrome .pos (.phenotype p_hyperphosphaturia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "proximalTubuleCellDysfunctionAndRenalFanconiSyndrome__aciduria",
+   "agent": "Proximal tubule cell dysfunction and renal Fanconi syndrome",
+   "effect": "raises",
+   "target": "Aciduria",
+   "meaning": "In cystinosis, proximal tubule cell dysfunction and renal fanconi syndrome leads to aciduria. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_proximalTubuleCellDysfunctionAndRenalFanconiSyndrome_aciduria",
+    "text": "proximal tubule cell dysfunction and renal fanconi syndrome raises aciduria",
+    "claim": ".effect s_proximalTubuleCellDysfunctionAndRenalFanconiSyndrome .pos (.phenotype p_aciduria)"
+   },
+   "need": 1
+  },
+  {
+   "id": "proximalTubuleCellDysfunctionAndRenalFanconiSyndrome__nephrogenicDiabetesInsipidus",
+   "agent": "Proximal tubule cell dysfunction and renal Fanconi syndrome",
+   "effect": "raises",
+   "target": "Nephrogenic diabetes insipidus",
+   "meaning": "In cystinosis, proximal tubule cell dysfunction and renal fanconi syndrome leads to nephrogenic diabetes insipidus. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_proximalTubuleCellDysfunctionAndRenalFanconiSyndrome_nephrogenicDiabetesInsipidus",
+    "text": "proximal tubule cell dysfunction and renal fanconi syndrome raises nephrogenic diabetes insipidus",
+    "claim": ".effect s_proximalTubuleCellDysfunctionAndRenalFanconiSyndrome .pos (.phenotype p_nephrogenicDiabetesInsipidus)"
+   },
+   "need": 1
+  },
+  {
+   "id": "proximalTubuleCellDysfunctionAndRenalFanconiSyndrome__polydipsia",
+   "agent": "Proximal tubule cell dysfunction and renal Fanconi syndrome",
+   "effect": "raises",
+   "target": "Polydipsia",
+   "meaning": "In cystinosis, proximal tubule cell dysfunction and renal fanconi syndrome leads to polydipsia. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_proximalTubuleCellDysfunctionAndRenalFanconiSyndrome_polydipsia",
+    "text": "proximal tubule cell dysfunction and renal fanconi syndrome raises polydipsia",
+    "claim": ".effect s_proximalTubuleCellDysfunctionAndRenalFanconiSyndrome .pos (.phenotype p_polydipsia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "proximalTubuleCellDysfunctionAndRenalFanconiSyndrome__dehydration",
+   "agent": "Proximal tubule cell dysfunction and renal Fanconi syndrome",
+   "effect": "raises",
+   "target": "Dehydration",
+   "meaning": "In cystinosis, proximal tubule cell dysfunction and renal fanconi syndrome leads to dehydration. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_proximalTubuleCellDysfunctionAndRenalFanconiSyndrome_dehydration",
+    "text": "proximal tubule cell dysfunction and renal fanconi syndrome raises dehydration",
+    "claim": ".effect s_proximalTubuleCellDysfunctionAndRenalFanconiSyndrome .pos (.phenotype p_dehydration)"
+   },
+   "need": 1
+  },
+  {
+   "id": "electrolyteWastingRicketsAndGrowthFailure__rickets",
+   "agent": "Electrolyte wasting, rickets, and growth failure",
+   "effect": "raises",
+   "target": "Rickets",
+   "meaning": "In cystinosis, electrolyte wasting, rickets, and growth failure leads to rickets. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_electrolyteWastingRicketsAndGrowthFailure_rickets",
+    "text": "electrolyte wasting, rickets, and growth failure raises rickets",
+    "claim": ".effect s_electrolyteWastingRicketsAndGrowthFailure .pos (.phenotype p_rickets)"
+   },
+   "need": 1
+  },
+  {
+   "id": "electrolyteWastingRicketsAndGrowthFailure__shortStature",
+   "agent": "Electrolyte wasting, rickets, and growth failure",
+   "effect": "raises",
+   "target": "Short stature",
+   "meaning": "In cystinosis, electrolyte wasting, rickets, and growth failure leads to short stature. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_electrolyteWastingRicketsAndGrowthFailure_shortStature",
+    "text": "electrolyte wasting, rickets, and growth failure raises short stature",
+    "claim": ".effect s_electrolyteWastingRicketsAndGrowthFailure .pos (.phenotype p_shortStature)"
+   },
+   "need": 1
+  },
+  {
+   "id": "electrolyteWastingRicketsAndGrowthFailure__hypophosphatemia",
+   "agent": "Electrolyte wasting, rickets, and growth failure",
+   "effect": "raises",
+   "target": "Hypophosphatemia",
+   "meaning": "In cystinosis, electrolyte wasting, rickets, and growth failure leads to hypophosphatemia. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_electrolyteWastingRicketsAndGrowthFailure_hypophosphatemia",
+    "text": "electrolyte wasting, rickets, and growth failure raises hypophosphatemia",
+    "claim": ".effect s_electrolyteWastingRicketsAndGrowthFailure .pos (.phenotype p_hypophosphatemia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "electrolyteWastingRicketsAndGrowthFailure__hypokalemia",
+   "agent": "Electrolyte wasting, rickets, and growth failure",
+   "effect": "raises",
+   "target": "Hypokalemia",
+   "meaning": "In cystinosis, electrolyte wasting, rickets, and growth failure leads to hypokalemia. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_electrolyteWastingRicketsAndGrowthFailure_hypokalemia",
+    "text": "electrolyte wasting, rickets, and growth failure raises hypokalemia",
+    "claim": ".effect s_electrolyteWastingRicketsAndGrowthFailure .pos (.phenotype p_hypokalemia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "electrolyteWastingRicketsAndGrowthFailure__metabolicAcidosis",
+   "agent": "Electrolyte wasting, rickets, and growth failure",
+   "effect": "raises",
+   "target": "Metabolic acidosis",
+   "meaning": "In cystinosis, electrolyte wasting, rickets, and growth failure leads to metabolic acidosis. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_electrolyteWastingRicketsAndGrowthFailure_metabolicAcidosis",
+    "text": "electrolyte wasting, rickets, and growth failure raises metabolic acidosis",
+    "claim": ".effect s_electrolyteWastingRicketsAndGrowthFailure .pos (.phenotype p_metabolicAcidosis)"
+   },
+   "need": 1
+  },
+  {
+   "id": "electrolyteWastingRicketsAndGrowthFailure__hypocalcemia",
+   "agent": "Electrolyte wasting, rickets, and growth failure",
+   "effect": "raises",
+   "target": "Hypocalcemia",
+   "meaning": "In cystinosis, electrolyte wasting, rickets, and growth failure leads to hypocalcemia. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_electrolyteWastingRicketsAndGrowthFailure_hypocalcemia",
+    "text": "electrolyte wasting, rickets, and growth failure raises hypocalcemia",
+    "claim": ".effect s_electrolyteWastingRicketsAndGrowthFailure .pos (.phenotype p_hypocalcemia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "electrolyteWastingRicketsAndGrowthFailure__hyponatremia",
+   "agent": "Electrolyte wasting, rickets, and growth failure",
+   "effect": "raises",
+   "target": "Hyponatremia",
+   "meaning": "In cystinosis, electrolyte wasting, rickets, and growth failure leads to hyponatremia. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_electrolyteWastingRicketsAndGrowthFailure_hyponatremia",
+    "text": "electrolyte wasting, rickets, and growth failure raises hyponatremia",
+    "claim": ".effect s_electrolyteWastingRicketsAndGrowthFailure .pos (.phenotype p_hyponatremia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "electrolyteWastingRicketsAndGrowthFailure__osteomalacia",
+   "agent": "Electrolyte wasting, rickets, and growth failure",
+   "effect": "raises",
+   "target": "Osteomalacia",
+   "meaning": "In cystinosis, electrolyte wasting, rickets, and growth failure leads to osteomalacia. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_electrolyteWastingRicketsAndGrowthFailure_osteomalacia",
+    "text": "electrolyte wasting, rickets, and growth failure raises osteomalacia",
+    "claim": ".effect s_electrolyteWastingRicketsAndGrowthFailure .pos (.phenotype p_osteomalacia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "electrolyteWastingRicketsAndGrowthFailure__failureToThrive",
+   "agent": "Electrolyte wasting, rickets, and growth failure",
+   "effect": "raises",
+   "target": "Failure to thrive",
+   "meaning": "In cystinosis, electrolyte wasting, rickets, and growth failure leads to failure to thrive. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_electrolyteWastingRicketsAndGrowthFailure_failureToThrive",
+    "text": "electrolyte wasting, rickets, and growth failure raises failure to thrive",
+    "claim": ".effect s_electrolyteWastingRicketsAndGrowthFailure .pos (.phenotype p_failureToThrive)"
+   },
+   "need": 1
+  },
+  {
+   "id": "electrolyteWastingRicketsAndGrowthFailure__growthDelay",
+   "agent": "Electrolyte wasting, rickets, and growth failure",
+   "effect": "raises",
+   "target": "Growth delay",
+   "meaning": "In cystinosis, electrolyte wasting, rickets, and growth failure leads to growth delay. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_electrolyteWastingRicketsAndGrowthFailure_growthDelay",
+    "text": "electrolyte wasting, rickets, and growth failure raises growth delay",
+    "claim": ".effect s_electrolyteWastingRicketsAndGrowthFailure .pos (.phenotype p_growthDelay)"
+   },
+   "need": 1
+  },
+  {
+   "id": "electrolyteWastingRicketsAndGrowthFailure__nephrocalcinosis",
+   "agent": "Electrolyte wasting, rickets, and growth failure",
+   "effect": "raises",
+   "target": "Nephrocalcinosis",
+   "meaning": "In cystinosis, electrolyte wasting, rickets, and growth failure leads to nephrocalcinosis. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_electrolyteWastingRicketsAndGrowthFailure_nephrocalcinosis",
+    "text": "electrolyte wasting, rickets, and growth failure raises nephrocalcinosis",
+    "claim": ".effect s_electrolyteWastingRicketsAndGrowthFailure .pos (.phenotype p_nephrocalcinosis)"
+   },
+   "need": 1
+  },
+  {
+   "id": "electrolyteWastingRicketsAndGrowthFailure__nephrolithiasis",
+   "agent": "Electrolyte wasting, rickets, and growth failure",
+   "effect": "raises",
+   "target": "Nephrolithiasis",
+   "meaning": "In cystinosis, electrolyte wasting, rickets, and growth failure leads to nephrolithiasis. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_electrolyteWastingRicketsAndGrowthFailure_nephrolithiasis",
+    "text": "electrolyte wasting, rickets, and growth failure raises nephrolithiasis",
+    "claim": ".effect s_electrolyteWastingRicketsAndGrowthFailure .pos (.phenotype p_nephrolithiasis)"
+   },
+   "need": 1
+  },
+  {
+   "id": "progressiveKidneyFailure__renalInsufficiency",
+   "agent": "Progressive kidney failure",
+   "effect": "raises",
+   "target": "Renal insufficiency",
+   "meaning": "In cystinosis, progressive kidney failure leads to renal insufficiency. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_progressiveKidneyFailure_renalInsufficiency",
+    "text": "progressive kidney failure raises renal insufficiency",
+    "claim": ".effect s_progressiveKidneyFailure .pos (.phenotype p_renalInsufficiency)"
+   },
+   "need": 1
+  },
+  {
+   "id": "progressiveKidneyFailure__nephropathy",
+   "agent": "Progressive kidney failure",
+   "effect": "raises",
+   "target": "Nephropathy",
+   "meaning": "In cystinosis, progressive kidney failure leads to nephropathy. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_progressiveKidneyFailure_nephropathy",
+    "text": "progressive kidney failure raises nephropathy",
+    "claim": ".effect s_progressiveKidneyFailure .pos (.phenotype p_nephropathy)"
+   },
+   "need": 1
+  },
+  {
+   "id": "cornealCystineCrystalDeposition__photophobia",
+   "agent": "Corneal cystine crystal deposition",
+   "effect": "raises",
+   "target": "Photophobia",
+   "meaning": "In cystinosis, corneal cystine crystal deposition leads to photophobia. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_cornealCystineCrystalDeposition_photophobia",
+    "text": "corneal cystine crystal deposition raises photophobia",
+    "claim": ".effect s_cornealCystineCrystalDeposition .pos (.phenotype p_photophobia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "cornealCystineCrystalDeposition__cornealOpacity",
+   "agent": "Corneal cystine crystal deposition",
+   "effect": "raises",
+   "target": "Corneal opacity",
+   "meaning": "In cystinosis, corneal cystine crystal deposition leads to corneal opacity. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_cornealCystineCrystalDeposition_cornealOpacity",
+    "text": "corneal cystine crystal deposition raises corneal opacity",
+    "claim": ".effect s_cornealCystineCrystalDeposition .pos (.phenotype p_cornealOpacity)"
+   },
+   "need": 1
+  },
+  {
+   "id": "cornealCystineCrystalDeposition__bandKeratopathy",
+   "agent": "Corneal cystine crystal deposition",
+   "effect": "raises",
+   "target": "Band keratopathy",
+   "meaning": "In cystinosis, corneal cystine crystal deposition leads to band keratopathy. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_cornealCystineCrystalDeposition_bandKeratopathy",
+    "text": "corneal cystine crystal deposition raises band keratopathy",
+    "claim": ".effect s_cornealCystineCrystalDeposition .pos (.phenotype p_bandKeratopathy)"
+   },
+   "need": 1
+  },
+  {
+   "id": "cornealCystineCrystalDeposition__visualImpairment",
+   "agent": "Corneal cystine crystal deposition",
+   "effect": "raises",
+   "target": "Visual impairment",
+   "meaning": "In cystinosis, corneal cystine crystal deposition leads to visual impairment. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_cornealCystineCrystalDeposition_visualImpairment",
+    "text": "corneal cystine crystal deposition raises visual impairment",
+    "claim": ".effect s_cornealCystineCrystalDeposition .pos (.phenotype p_visualImpairment)"
+   },
+   "need": 1
+  },
+  {
+   "id": "extrarenalTissueCystineAccumulation__retinopathy",
+   "agent": "Extrarenal tissue cystine accumulation",
+   "effect": "raises",
+   "target": "Retinopathy",
+   "meaning": "In cystinosis, extrarenal tissue cystine accumulation leads to retinopathy. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_extrarenalTissueCystineAccumulation_retinopathy",
+    "text": "extrarenal tissue cystine accumulation raises retinopathy",
+    "claim": ".effect s_extrarenalTissueCystineAccumulation .pos (.phenotype p_retinopathy)"
+   },
+   "need": 1
+  },
+  {
+   "id": "extrarenalTissueCystineAccumulation__hypothyroidism",
+   "agent": "Extrarenal tissue cystine accumulation",
+   "effect": "raises",
+   "target": "Hypothyroidism",
+   "meaning": "In cystinosis, extrarenal tissue cystine accumulation leads to hypothyroidism. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_extrarenalTissueCystineAccumulation_hypothyroidism",
+    "text": "extrarenal tissue cystine accumulation raises hypothyroidism",
+    "claim": ".effect s_extrarenalTissueCystineAccumulation .pos (.phenotype p_hypothyroidism)"
+   },
+   "need": 1
+  },
+  {
+   "id": "extrarenalTissueCystineAccumulation__hypogonadism",
+   "agent": "Extrarenal tissue cystine accumulation",
+   "effect": "raises",
+   "target": "Hypogonadism",
+   "meaning": "In cystinosis, extrarenal tissue cystine accumulation leads to hypogonadism. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_extrarenalTissueCystineAccumulation_hypogonadism",
+    "text": "extrarenal tissue cystine accumulation raises hypogonadism",
+    "claim": ".effect s_extrarenalTissueCystineAccumulation .pos (.phenotype p_hypogonadism)"
+   },
+   "need": 1
+  },
+  {
+   "id": "extrarenalTissueCystineAccumulation__delayedPuberty",
+   "agent": "Extrarenal tissue cystine accumulation",
+   "effect": "raises",
+   "target": "Delayed puberty",
+   "meaning": "In cystinosis, extrarenal tissue cystine accumulation leads to delayed puberty. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_extrarenalTissueCystineAccumulation_delayedPuberty",
+    "text": "extrarenal tissue cystine accumulation raises delayed puberty",
+    "claim": ".effect s_extrarenalTissueCystineAccumulation .pos (.phenotype p_delayedPuberty)"
+   },
+   "need": 1
+  },
+  {
+   "id": "extrarenalTissueCystineAccumulation__azoospermia",
+   "agent": "Extrarenal tissue cystine accumulation",
+   "effect": "raises",
+   "target": "Azoospermia",
+   "meaning": "In cystinosis, extrarenal tissue cystine accumulation leads to azoospermia. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_extrarenalTissueCystineAccumulation_azoospermia",
+    "text": "extrarenal tissue cystine accumulation raises azoospermia",
+    "claim": ".effect s_extrarenalTissueCystineAccumulation .pos (.phenotype p_azoospermia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "extrarenalTissueCystineAccumulation__glucoseIntolerance",
+   "agent": "Extrarenal tissue cystine accumulation",
+   "effect": "raises",
+   "target": "Glucose intolerance",
+   "meaning": "In cystinosis, extrarenal tissue cystine accumulation leads to glucose intolerance. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_extrarenalTissueCystineAccumulation_glucoseIntolerance",
+    "text": "extrarenal tissue cystine accumulation raises glucose intolerance",
+    "claim": ".effect s_extrarenalTissueCystineAccumulation .pos (.phenotype p_glucoseIntolerance)"
+   },
+   "need": 1
+  },
+  {
+   "id": "extrarenalTissueCystineAccumulation__abnormalityOfEndocrinePancreasPhysiology",
+   "agent": "Extrarenal tissue cystine accumulation",
+   "effect": "raises",
+   "target": "Abnormality of endocrine pancreas physiology",
+   "meaning": "In cystinosis, extrarenal tissue cystine accumulation leads to abnormality of endocrine pancreas physiology. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_extrarenalTissueCystineAccumulation_abnormalityOfEndocrinePancreasPhysiology",
+    "text": "extrarenal tissue cystine accumulation raises abnormality of endocrine pancreas physiology",
+    "claim": ".effect s_extrarenalTissueCystineAccumulation .pos (.phenotype p_abnormalityOfEndocrinePancreasPhysiology)"
+   },
+   "need": 1
+  },
+  {
+   "id": "extrarenalTissueCystineAccumulation__typeIDiabetesMellitus",
+   "agent": "Extrarenal tissue cystine accumulation",
+   "effect": "raises",
+   "target": "Type I diabetes mellitus",
+   "meaning": "In cystinosis, extrarenal tissue cystine accumulation leads to type i diabetes mellitus. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_extrarenalTissueCystineAccumulation_typeIDiabetesMellitus",
+    "text": "extrarenal tissue cystine accumulation raises type i diabetes mellitus",
+    "claim": ".effect s_extrarenalTissueCystineAccumulation .pos (.phenotype p_typeIDiabetesMellitus)"
+   },
+   "need": 1
+  },
+  {
+   "id": "extrarenalTissueCystineAccumulation__myopathy",
+   "agent": "Extrarenal tissue cystine accumulation",
+   "effect": "raises",
+   "target": "Myopathy",
+   "meaning": "In cystinosis, extrarenal tissue cystine accumulation leads to myopathy. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_extrarenalTissueCystineAccumulation_myopathy",
+    "text": "extrarenal tissue cystine accumulation raises myopathy",
+    "claim": ".effect s_extrarenalTissueCystineAccumulation .pos (.phenotype p_myopathy)"
+   },
+   "need": 1
+  },
+  {
+   "id": "extrarenalTissueCystineAccumulation__muscleWeakness",
+   "agent": "Extrarenal tissue cystine accumulation",
+   "effect": "raises",
+   "target": "Muscle weakness",
+   "meaning": "In cystinosis, extrarenal tissue cystine accumulation leads to muscle weakness. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_extrarenalTissueCystineAccumulation_muscleWeakness",
+    "text": "extrarenal tissue cystine accumulation raises muscle weakness",
+    "claim": ".effect s_extrarenalTissueCystineAccumulation .pos (.phenotype p_muscleWeakness)"
+   },
+   "need": 1
+  },
+  {
+   "id": "extrarenalTissueCystineAccumulation__emgMyopathicAbnormalities",
+   "agent": "Extrarenal tissue cystine accumulation",
+   "effect": "raises",
+   "target": "EMG myopathic abnormalities",
+   "meaning": "In cystinosis, extrarenal tissue cystine accumulation leads to emg myopathic abnormalities. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_extrarenalTissueCystineAccumulation_emgMyopathicAbnormalities",
+    "text": "extrarenal tissue cystine accumulation raises emg: myopathic abnormalities",
+    "claim": ".effect s_extrarenalTissueCystineAccumulation .pos (.phenotype p_emgMyopathicAbnormalities)"
+   },
+   "need": 1
+  },
+  {
+   "id": "extrarenalTissueCystineAccumulation__hypotonia",
+   "agent": "Extrarenal tissue cystine accumulation",
+   "effect": "raises",
+   "target": "Hypotonia",
+   "meaning": "In cystinosis, extrarenal tissue cystine accumulation leads to hypotonia. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_extrarenalTissueCystineAccumulation_hypotonia",
+    "text": "extrarenal tissue cystine accumulation raises hypotonia",
+    "claim": ".effect s_extrarenalTissueCystineAccumulation .pos (.phenotype p_hypotonia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "extrarenalTissueCystineAccumulation__gaitDisturbance",
+   "agent": "Extrarenal tissue cystine accumulation",
+   "effect": "raises",
+   "target": "Gait disturbance",
+   "meaning": "In cystinosis, extrarenal tissue cystine accumulation leads to gait disturbance. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_extrarenalTissueCystineAccumulation_gaitDisturbance",
+    "text": "extrarenal tissue cystine accumulation raises gait disturbance",
+    "claim": ".effect s_extrarenalTissueCystineAccumulation .pos (.phenotype p_gaitDisturbance)"
+   },
+   "need": 1
+  },
+  {
+   "id": "extrarenalTissueCystineAccumulation__dysphagia",
+   "agent": "Extrarenal tissue cystine accumulation",
+   "effect": "raises",
+   "target": "Dysphagia",
+   "meaning": "In cystinosis, extrarenal tissue cystine accumulation leads to dysphagia. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_extrarenalTissueCystineAccumulation_dysphagia",
+    "text": "extrarenal tissue cystine accumulation raises dysphagia",
+    "claim": ".effect s_extrarenalTissueCystineAccumulation .pos (.phenotype p_dysphagia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "extrarenalTissueCystineAccumulation__feedingDifficulties",
+   "agent": "Extrarenal tissue cystine accumulation",
+   "effect": "raises",
+   "target": "Feeding difficulties",
+   "meaning": "In cystinosis, extrarenal tissue cystine accumulation leads to feeding difficulties. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_extrarenalTissueCystineAccumulation_feedingDifficulties",
+    "text": "extrarenal tissue cystine accumulation raises feeding difficulties",
+    "claim": ".effect s_extrarenalTissueCystineAccumulation .pos (.phenotype p_feedingDifficulties)"
+   },
+   "need": 1
+  },
+  {
+   "id": "extrarenalTissueCystineAccumulation__vomiting",
+   "agent": "Extrarenal tissue cystine accumulation",
+   "effect": "raises",
+   "target": "Vomiting",
+   "meaning": "In cystinosis, extrarenal tissue cystine accumulation leads to vomiting. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_extrarenalTissueCystineAccumulation_vomiting",
+    "text": "extrarenal tissue cystine accumulation raises vomiting",
+    "claim": ".effect s_extrarenalTissueCystineAccumulation .pos (.phenotype p_vomiting)"
+   },
+   "need": 1
+  },
+  {
+   "id": "extrarenalTissueCystineAccumulation__constipation",
+   "agent": "Extrarenal tissue cystine accumulation",
+   "effect": "raises",
+   "target": "Constipation",
+   "meaning": "In cystinosis, extrarenal tissue cystine accumulation leads to constipation. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_extrarenalTissueCystineAccumulation_constipation",
+    "text": "extrarenal tissue cystine accumulation raises constipation",
+    "claim": ".effect s_extrarenalTissueCystineAccumulation .pos (.phenotype p_constipation)"
+   },
+   "need": 1
+  },
+  {
+   "id": "extrarenalTissueCystineAccumulation__malabsorption",
+   "agent": "Extrarenal tissue cystine accumulation",
+   "effect": "raises",
+   "target": "Malabsorption",
+   "meaning": "In cystinosis, extrarenal tissue cystine accumulation leads to malabsorption. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_extrarenalTissueCystineAccumulation_malabsorption",
+    "text": "extrarenal tissue cystine accumulation raises malabsorption",
+    "claim": ".effect s_extrarenalTissueCystineAccumulation .pos (.phenotype p_malabsorption)"
+   },
+   "need": 1
+  },
+  {
+   "id": "extrarenalTissueCystineAccumulation__exocrinePancreaticInsufficiency",
+   "agent": "Extrarenal tissue cystine accumulation",
+   "effect": "raises",
+   "target": "Exocrine pancreatic insufficiency",
+   "meaning": "In cystinosis, extrarenal tissue cystine accumulation leads to exocrine pancreatic insufficiency. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_extrarenalTissueCystineAccumulation_exocrinePancreaticInsufficiency",
+    "text": "extrarenal tissue cystine accumulation raises exocrine pancreatic insufficiency",
+    "claim": ".effect s_extrarenalTissueCystineAccumulation .pos (.phenotype p_exocrinePancreaticInsufficiency)"
+   },
+   "need": 1
+  },
+  {
+   "id": "extrarenalTissueCystineAccumulation__hepatomegaly",
+   "agent": "Extrarenal tissue cystine accumulation",
+   "effect": "raises",
+   "target": "Hepatomegaly",
+   "meaning": "In cystinosis, extrarenal tissue cystine accumulation leads to hepatomegaly. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_extrarenalTissueCystineAccumulation_hepatomegaly",
+    "text": "extrarenal tissue cystine accumulation raises hepatomegaly",
+    "claim": ".effect s_extrarenalTissueCystineAccumulation .pos (.phenotype p_hepatomegaly)"
+   },
+   "need": 1
+  },
+  {
+   "id": "extrarenalTissueCystineAccumulation__splenomegaly",
+   "agent": "Extrarenal tissue cystine accumulation",
+   "effect": "raises",
+   "target": "Splenomegaly",
+   "meaning": "In cystinosis, extrarenal tissue cystine accumulation leads to splenomegaly. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_extrarenalTissueCystineAccumulation_splenomegaly",
+    "text": "extrarenal tissue cystine accumulation raises splenomegaly",
+    "claim": ".effect s_extrarenalTissueCystineAccumulation .pos (.phenotype p_splenomegaly)"
+   },
+   "need": 1
+  },
+  {
+   "id": "extrarenalTissueCystineAccumulation__portalHypertension",
+   "agent": "Extrarenal tissue cystine accumulation",
+   "effect": "raises",
+   "target": "Portal hypertension",
+   "meaning": "In cystinosis, extrarenal tissue cystine accumulation leads to portal hypertension. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_extrarenalTissueCystineAccumulation_portalHypertension",
+    "text": "extrarenal tissue cystine accumulation raises portal hypertension",
+    "claim": ".effect s_extrarenalTissueCystineAccumulation .pos (.phenotype p_portalHypertension)"
+   },
+   "need": 1
+  },
+  {
+   "id": "extrarenalTissueCystineAccumulation__mildIntellectualDisability",
+   "agent": "Extrarenal tissue cystine accumulation",
+   "effect": "raises",
+   "target": "Mild intellectual disability",
+   "meaning": "In cystinosis, extrarenal tissue cystine accumulation leads to mild intellectual disability. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_extrarenalTissueCystineAccumulation_mildIntellectualDisability",
+    "text": "extrarenal tissue cystine accumulation raises mild intellectual disability",
+    "claim": ".effect s_extrarenalTissueCystineAccumulation .pos (.phenotype p_mildIntellectualDisability)"
+   },
+   "need": 1
+  },
+  {
+   "id": "extrarenalTissueCystineAccumulation__aphasia",
+   "agent": "Extrarenal tissue cystine accumulation",
+   "effect": "raises",
+   "target": "Aphasia",
+   "meaning": "In cystinosis, extrarenal tissue cystine accumulation leads to aphasia. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_extrarenalTissueCystineAccumulation_aphasia",
+    "text": "extrarenal tissue cystine accumulation raises aphasia",
+    "claim": ".effect s_extrarenalTissueCystineAccumulation .pos (.phenotype p_aphasia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "extrarenalTissueCystineAccumulation__cranialNerveParalysis",
+   "agent": "Extrarenal tissue cystine accumulation",
+   "effect": "raises",
+   "target": "Cranial nerve paralysis",
+   "meaning": "In cystinosis, extrarenal tissue cystine accumulation leads to cranial nerve paralysis. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_extrarenalTissueCystineAccumulation_cranialNerveParalysis",
+    "text": "extrarenal tissue cystine accumulation raises cranial nerve paralysis",
+    "claim": ".effect s_extrarenalTissueCystineAccumulation .pos (.phenotype p_cranialNerveParalysis)"
+   },
+   "need": 1
+  },
+  {
+   "id": "extrarenalTissueCystineAccumulation__fatigue",
+   "agent": "Extrarenal tissue cystine accumulation",
+   "effect": "raises",
+   "target": "Fatigue",
+   "meaning": "In cystinosis, extrarenal tissue cystine accumulation leads to fatigue. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_extrarenalTissueCystineAccumulation_fatigue",
+    "text": "extrarenal tissue cystine accumulation raises fatigue",
+    "claim": ".effect s_extrarenalTissueCystineAccumulation .pos (.phenotype p_fatigue)"
+   },
+   "need": 1
+  },
+  {
+   "id": "extrarenalTissueCystineAccumulation__fever",
+   "agent": "Extrarenal tissue cystine accumulation",
+   "effect": "raises",
+   "target": "Fever",
+   "meaning": "In cystinosis, extrarenal tissue cystine accumulation leads to fever. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_extrarenalTissueCystineAccumulation_fever",
+    "text": "extrarenal tissue cystine accumulation raises fever",
+    "claim": ".effect s_extrarenalTissueCystineAccumulation .pos (.phenotype p_fever)"
+   },
+   "need": 1
+  }
+ ]
+}

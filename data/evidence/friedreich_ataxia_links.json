@@ -1,0 +1,413 @@
+{
+ "_about": "The 25 DisMech links of Friedreich ataxia (BioLean/Lib/Diseases/FriedreichAtaxia.lean), each as DisMech states it (agent raises target, by step name) for the search, and as a signed claim on the skeleton's entities for Lean (a step DisMech marks DECREASED on its own term flips the sign). Written by scripts/diseases/skeleton_links.py; `meaning` may be edited by hand. Seeds are DisMech's own cited PMIDs (rule 4). 1 sound paper(s) a link (G3's bar).",
+ "context": "Friedreich ataxia",
+ "lean": {
+  "imports": [
+   "BioLean",
+   "BioLean.Lib.Diseases.FriedreichAtaxia"
+  ],
+  "namespace": "BioLean.Diseases.FriedreichAtaxia"
+ },
+ "links": [
+  {
+   "id": "fxnGAARepeatExpansionAndEpigeneticSilencing__frataxinDeficiencyAndIronSulfurClusterAssemblyDefect",
+   "agent": "FXN GAA Repeat Expansion and Epigenetic Silencing",
+   "effect": "lowers",
+   "target": "Frataxin Deficiency and Iron-Sulfur Cluster Assembly Defect",
+   "meaning": "In Friedreich ataxia, fxn gaa repeat expansion and epigenetic silencing leads to frataxin deficiency and iron-sulfur cluster assembly defect. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "32826895"
+   ],
+   "lean": {
+    "name": "st_fxnGAARepeatExpansionAndEpigeneticSilencing_frataxinDeficiencyAndIronSulfurClusterAssemblyDefect",
+    "text": "FXN GAA Repeat Expansion and Epigenetic Silencing lowers frataxin deficiency and iron-sulfur cluster assembly defect",
+    "claim": ".effect s_fxnGAARepeatExpansionAndEpigeneticSilencing .neg (.phenotype s_frataxinDeficiencyAndIronSulfurClusterAssemblyDefect)"
+   },
+   "need": 1
+  },
+  {
+   "id": "frataxinDeficiencyAndIronSulfurClusterAssemblyDefect__mitochondrialBioenergeticFailureAndOxidativeStress",
+   "agent": "Frataxin Deficiency and Iron-Sulfur Cluster Assembly Defect",
+   "effect": "raises",
+   "target": "Mitochondrial Bioenergetic Failure and Oxidative Stress",
+   "meaning": "In Friedreich ataxia, frataxin deficiency and iron-sulfur cluster assembly defect leads to mitochondrial bioenergetic failure and oxidative stress. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "38129330"
+   ],
+   "lean": {
+    "name": "st_frataxinDeficiencyAndIronSulfurClusterAssemblyDefect_mitochondrialBioenergeticFailureAndOxidativeStress",
+    "text": "frataxin deficiency and iron-sulfur cluster assembly defect raises mitochondrial bioenergetic failure and oxidative stress",
+    "claim": ".effect s_frataxinDeficiencyAndIronSulfurClusterAssemblyDefect .pos (.phenotype s_mitochondrialBioenergeticFailureAndOxidativeStress)"
+   },
+   "need": 1
+  },
+  {
+   "id": "mitochondrialBioenergeticFailureAndOxidativeStress__dorsalRootGanglionSensoryNeuronopathy",
+   "agent": "Mitochondrial Bioenergetic Failure and Oxidative Stress",
+   "effect": "raises",
+   "target": "Dorsal Root Ganglion Sensory Neuronopathy",
+   "meaning": "In Friedreich ataxia, mitochondrial bioenergetic failure and oxidative stress leads to dorsal root ganglion sensory neuronopathy. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "38129330"
+   ],
+   "lean": {
+    "name": "st_mitochondrialBioenergeticFailureAndOxidativeStress_dorsalRootGanglionSensoryNeuronopathy",
+    "text": "mitochondrial bioenergetic failure and oxidative stress raises dorsal root ganglion sensory neuronopathy",
+    "claim": ".effect s_mitochondrialBioenergeticFailureAndOxidativeStress .pos (.process s_dorsalRootGanglionSensoryNeuronopathy)"
+   },
+   "need": 1
+  },
+  {
+   "id": "mitochondrialBioenergeticFailureAndOxidativeStress__dentateNucleusAndSpinocerebellarTractDegeneration",
+   "agent": "Mitochondrial Bioenergetic Failure and Oxidative Stress",
+   "effect": "raises",
+   "target": "Dentate Nucleus and Spinocerebellar Tract Degeneration",
+   "meaning": "In Friedreich ataxia, mitochondrial bioenergetic failure and oxidative stress leads to dentate nucleus and spinocerebellar tract degeneration. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "21315377"
+   ],
+   "lean": {
+    "name": "st_mitochondrialBioenergeticFailureAndOxidativeStress_dentateNucleusAndSpinocerebellarTractDegeneration",
+    "text": "mitochondrial bioenergetic failure and oxidative stress raises dentate nucleus and spinocerebellar tract degeneration",
+    "claim": ".effect s_mitochondrialBioenergeticFailureAndOxidativeStress .pos (.phenotype s_dentateNucleusAndSpinocerebellarTractDegeneration)"
+   },
+   "need": 1
+  },
+  {
+   "id": "mitochondrialBioenergeticFailureAndOxidativeStress__corticospinalTractDegeneration",
+   "agent": "Mitochondrial Bioenergetic Failure and Oxidative Stress",
+   "effect": "raises",
+   "target": "Corticospinal Tract Degeneration",
+   "meaning": "In Friedreich ataxia, mitochondrial bioenergetic failure and oxidative stress leads to corticospinal tract degeneration. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "21315377"
+   ],
+   "lean": {
+    "name": "st_mitochondrialBioenergeticFailureAndOxidativeStress_corticospinalTractDegeneration",
+    "text": "mitochondrial bioenergetic failure and oxidative stress raises corticospinal tract degeneration",
+    "claim": ".effect s_mitochondrialBioenergeticFailureAndOxidativeStress .pos (.phenotype s_corticospinalTractDegeneration)"
+   },
+   "need": 1
+  },
+  {
+   "id": "mitochondrialBioenergeticFailureAndOxidativeStress__opticAtrophy",
+   "agent": "Mitochondrial Bioenergetic Failure and Oxidative Stress",
+   "effect": "raises",
+   "target": "Optic Atrophy",
+   "meaning": "In Friedreich ataxia, mitochondrial bioenergetic failure and oxidative stress leads to optic atrophy. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "21315377"
+   ],
+   "lean": {
+    "name": "st_mitochondrialBioenergeticFailureAndOxidativeStress_opticAtrophy",
+    "text": "mitochondrial bioenergetic failure and oxidative stress raises optic atrophy",
+    "claim": ".effect s_mitochondrialBioenergeticFailureAndOxidativeStress .pos (.phenotype p_opticAtrophy)"
+   },
+   "need": 1
+  },
+  {
+   "id": "mitochondrialBioenergeticFailureAndOxidativeStress__muscleWeakness",
+   "agent": "Mitochondrial Bioenergetic Failure and Oxidative Stress",
+   "effect": "raises",
+   "target": "Muscle Weakness",
+   "meaning": "In Friedreich ataxia, mitochondrial bioenergetic failure and oxidative stress leads to muscle weakness. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "39337401"
+   ],
+   "lean": {
+    "name": "st_mitochondrialBioenergeticFailureAndOxidativeStress_muscleWeakness",
+    "text": "mitochondrial bioenergetic failure and oxidative stress raises muscle weakness",
+    "claim": ".effect s_mitochondrialBioenergeticFailureAndOxidativeStress .pos (.phenotype p_muscleWeakness)"
+   },
+   "need": 1
+  },
+  {
+   "id": "mitochondrialBioenergeticFailureAndOxidativeStress__cardiomyocyteMitochondrialInjury",
+   "agent": "Mitochondrial Bioenergetic Failure and Oxidative Stress",
+   "effect": "lowers",
+   "target": "Cardiomyocyte Mitochondrial Injury",
+   "meaning": "In Friedreich ataxia, mitochondrial bioenergetic failure and oxidative stress leads to cardiomyocyte mitochondrial injury. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "28789479"
+   ],
+   "lean": {
+    "name": "st_mitochondrialBioenergeticFailureAndOxidativeStress_cardiomyocyteMitochondrialInjury",
+    "text": "mitochondrial bioenergetic failure and oxidative stress lowers Cardiomyocyte Mitochondrial Injury",
+    "claim": ".effect s_mitochondrialBioenergeticFailureAndOxidativeStress .neg (.phenotype s_cardiomyocyteMitochondrialInjury)"
+   },
+   "need": 1
+  },
+  {
+   "id": "mitochondrialBioenergeticFailureAndOxidativeStress__pancreaticBetaCellApoptosis",
+   "agent": "Mitochondrial Bioenergetic Failure and Oxidative Stress",
+   "effect": "raises",
+   "target": "Pancreatic Beta-Cell Apoptosis",
+   "meaning": "In Friedreich ataxia, mitochondrial bioenergetic failure and oxidative stress leads to pancreatic beta-cell apoptosis. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "25552656"
+   ],
+   "lean": {
+    "name": "st_mitochondrialBioenergeticFailureAndOxidativeStress_pancreaticBetaCellApoptosis",
+    "text": "mitochondrial bioenergetic failure and oxidative stress raises pancreatic beta-cell apoptosis",
+    "claim": ".effect s_mitochondrialBioenergeticFailureAndOxidativeStress .pos (.phenotype s_pancreaticBetaCellApoptosis)"
+   },
+   "need": 1
+  },
+  {
+   "id": "mitochondrialBioenergeticFailureAndOxidativeStress__progressiveSkeletalDeformity",
+   "agent": "Mitochondrial Bioenergetic Failure and Oxidative Stress",
+   "effect": "raises",
+   "target": "Progressive Skeletal Deformity",
+   "meaning": "In Friedreich ataxia, mitochondrial bioenergetic failure and oxidative stress leads to progressive skeletal deformity. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "21315377"
+   ],
+   "lean": {
+    "name": "st_mitochondrialBioenergeticFailureAndOxidativeStress_progressiveSkeletalDeformity",
+    "text": "mitochondrial bioenergetic failure and oxidative stress raises progressive skeletal deformity",
+    "claim": ".effect s_mitochondrialBioenergeticFailureAndOxidativeStress .pos (.phenotype s_progressiveSkeletalDeformity)"
+   },
+   "need": 1
+  },
+  {
+   "id": "dorsalRootGanglionSensoryNeuronopathy__peripheralNeuropathy",
+   "agent": "Dorsal Root Ganglion Sensory Neuronopathy",
+   "effect": "raises",
+   "target": "Peripheral Neuropathy",
+   "meaning": "In Friedreich ataxia, dorsal root ganglion sensory neuronopathy leads to peripheral neuropathy. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "21315377"
+   ],
+   "lean": {
+    "name": "st_dorsalRootGanglionSensoryNeuronopathy_peripheralNeuropathy",
+    "text": "dorsal root ganglion sensory neuronopathy raises peripheral neuropathy",
+    "claim": ".effect s_dorsalRootGanglionSensoryNeuronopathy .pos (.phenotype p_peripheralNeuropathy)"
+   },
+   "need": 1
+  },
+  {
+   "id": "dorsalRootGanglionSensoryNeuronopathy__progressiveGaitAndLimbAtaxia",
+   "agent": "Dorsal Root Ganglion Sensory Neuronopathy",
+   "effect": "raises",
+   "target": "Progressive Gait and Limb Ataxia",
+   "meaning": "In Friedreich ataxia, dorsal root ganglion sensory neuronopathy leads to progressive gait and limb ataxia. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "21315377"
+   ],
+   "lean": {
+    "name": "st_dorsalRootGanglionSensoryNeuronopathy_progressiveGaitAndLimbAtaxia",
+    "text": "dorsal root ganglion sensory neuronopathy raises ataxia",
+    "claim": ".effect s_dorsalRootGanglionSensoryNeuronopathy .pos (.phenotype p_progressiveGaitAndLimbAtaxia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "dorsalRootGanglionSensoryNeuronopathy__areflexiaOfLowerLimbs",
+   "agent": "Dorsal Root Ganglion Sensory Neuronopathy",
+   "effect": "raises",
+   "target": "Areflexia of Lower Limbs",
+   "meaning": "In Friedreich ataxia, dorsal root ganglion sensory neuronopathy leads to areflexia of lower limbs. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "21315377"
+   ],
+   "lean": {
+    "name": "st_dorsalRootGanglionSensoryNeuronopathy_areflexiaOfLowerLimbs",
+    "text": "dorsal root ganglion sensory neuronopathy raises areflexia of lower limbs",
+    "claim": ".effect s_dorsalRootGanglionSensoryNeuronopathy .pos (.phenotype p_areflexiaOfLowerLimbs)"
+   },
+   "need": 1
+  },
+  {
+   "id": "dorsalRootGanglionSensoryNeuronopathy__impairedProprioception",
+   "agent": "Dorsal Root Ganglion Sensory Neuronopathy",
+   "effect": "raises",
+   "target": "Impaired Proprioception",
+   "meaning": "In Friedreich ataxia, dorsal root ganglion sensory neuronopathy leads to impaired proprioception. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "23334592"
+   ],
+   "lean": {
+    "name": "st_dorsalRootGanglionSensoryNeuronopathy_impairedProprioception",
+    "text": "dorsal root ganglion sensory neuronopathy raises impaired proprioception",
+    "claim": ".effect s_dorsalRootGanglionSensoryNeuronopathy .pos (.phenotype p_impairedProprioception)"
+   },
+   "need": 1
+  },
+  {
+   "id": "dorsalRootGanglionSensoryNeuronopathy__impairedVibratorySensation",
+   "agent": "Dorsal Root Ganglion Sensory Neuronopathy",
+   "effect": "raises",
+   "target": "Impaired Vibratory Sensation",
+   "meaning": "In Friedreich ataxia, dorsal root ganglion sensory neuronopathy leads to impaired vibratory sensation. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "21315377"
+   ],
+   "lean": {
+    "name": "st_dorsalRootGanglionSensoryNeuronopathy_impairedVibratorySensation",
+    "text": "dorsal root ganglion sensory neuronopathy raises impaired vibratory sensation",
+    "claim": ".effect s_dorsalRootGanglionSensoryNeuronopathy .pos (.phenotype p_impairedVibratorySensation)"
+   },
+   "need": 1
+  },
+  {
+   "id": "dentateNucleusAndSpinocerebellarTractDegeneration__progressiveGaitAndLimbAtaxia",
+   "agent": "Dentate Nucleus and Spinocerebellar Tract Degeneration",
+   "effect": "raises",
+   "target": "Progressive Gait and Limb Ataxia",
+   "meaning": "In Friedreich ataxia, dentate nucleus and spinocerebellar tract degeneration leads to progressive gait and limb ataxia. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "21315377"
+   ],
+   "lean": {
+    "name": "st_dentateNucleusAndSpinocerebellarTractDegeneration_progressiveGaitAndLimbAtaxia",
+    "text": "dentate nucleus and spinocerebellar tract degeneration raises ataxia",
+    "claim": ".effect s_dentateNucleusAndSpinocerebellarTractDegeneration .pos (.phenotype p_progressiveGaitAndLimbAtaxia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "dentateNucleusAndSpinocerebellarTractDegeneration__dysarthria",
+   "agent": "Dentate Nucleus and Spinocerebellar Tract Degeneration",
+   "effect": "raises",
+   "target": "Dysarthria",
+   "meaning": "In Friedreich ataxia, dentate nucleus and spinocerebellar tract degeneration leads to dysarthria. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "21315377"
+   ],
+   "lean": {
+    "name": "st_dentateNucleusAndSpinocerebellarTractDegeneration_dysarthria",
+    "text": "dentate nucleus and spinocerebellar tract degeneration raises dysarthria",
+    "claim": ".effect s_dentateNucleusAndSpinocerebellarTractDegeneration .pos (.phenotype p_dysarthria)"
+   },
+   "need": 1
+  },
+  {
+   "id": "dentateNucleusAndSpinocerebellarTractDegeneration__dysphagia",
+   "agent": "Dentate Nucleus and Spinocerebellar Tract Degeneration",
+   "effect": "raises",
+   "target": "Dysphagia",
+   "meaning": "In Friedreich ataxia, dentate nucleus and spinocerebellar tract degeneration leads to dysphagia. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "23859346"
+   ],
+   "lean": {
+    "name": "st_dentateNucleusAndSpinocerebellarTractDegeneration_dysphagia",
+    "text": "dentate nucleus and spinocerebellar tract degeneration raises dysphagia",
+    "claim": ".effect s_dentateNucleusAndSpinocerebellarTractDegeneration .pos (.phenotype p_dysphagia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "dentateNucleusAndSpinocerebellarTractDegeneration__nystagmus",
+   "agent": "Dentate Nucleus and Spinocerebellar Tract Degeneration",
+   "effect": "raises",
+   "target": "Nystagmus",
+   "meaning": "In Friedreich ataxia, dentate nucleus and spinocerebellar tract degeneration leads to nystagmus. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "21315377"
+   ],
+   "lean": {
+    "name": "st_dentateNucleusAndSpinocerebellarTractDegeneration_nystagmus",
+    "text": "dentate nucleus and spinocerebellar tract degeneration raises nystagmus",
+    "claim": ".effect s_dentateNucleusAndSpinocerebellarTractDegeneration .pos (.phenotype p_nystagmus)"
+   },
+   "need": 1
+  },
+  {
+   "id": "corticospinalTractDegeneration__extensorPlantarResponseBabinskiSign",
+   "agent": "Corticospinal Tract Degeneration",
+   "effect": "raises",
+   "target": "Extensor Plantar Response (Babinski Sign)",
+   "meaning": "In Friedreich ataxia, corticospinal tract degeneration leads to extensor plantar response (babinski sign). The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "21315377"
+   ],
+   "lean": {
+    "name": "st_corticospinalTractDegeneration_extensorPlantarResponseBabinskiSign",
+    "text": "corticospinal tract degeneration raises babinski sign",
+    "claim": ".effect s_corticospinalTractDegeneration .pos (.phenotype p_extensorPlantarResponseBabinskiSign)"
+   },
+   "need": 1
+  },
+  {
+   "id": "corticospinalTractDegeneration__spasticity",
+   "agent": "Corticospinal Tract Degeneration",
+   "effect": "raises",
+   "target": "Spasticity",
+   "meaning": "In Friedreich ataxia, corticospinal tract degeneration leads to spasticity. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "21315377"
+   ],
+   "lean": {
+    "name": "st_corticospinalTractDegeneration_spasticity",
+    "text": "corticospinal tract degeneration raises spasticity",
+    "claim": ".effect s_corticospinalTractDegeneration .pos (.phenotype p_spasticity)"
+   },
+   "need": 1
+  },
+  {
+   "id": "cardiomyocyteMitochondrialInjury__hypertrophicCardiomyopathy",
+   "agent": "Cardiomyocyte Mitochondrial Injury",
+   "effect": "lowers",
+   "target": "Hypertrophic Cardiomyopathy",
+   "meaning": "In Friedreich ataxia, cardiomyocyte mitochondrial injury leads to hypertrophic cardiomyopathy. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "39337401"
+   ],
+   "lean": {
+    "name": "st_cardiomyocyteMitochondrialInjury_hypertrophicCardiomyopathy",
+    "text": "Cardiomyocyte Mitochondrial Injury lowers hypertrophic cardiomyopathy",
+    "claim": ".effect s_cardiomyocyteMitochondrialInjury .neg (.phenotype p_hypertrophicCardiomyopathy)"
+   },
+   "need": 1
+  },
+  {
+   "id": "pancreaticBetaCellApoptosis__diabetesMellitus",
+   "agent": "Pancreatic Beta-Cell Apoptosis",
+   "effect": "raises",
+   "target": "Diabetes Mellitus",
+   "meaning": "In Friedreich ataxia, pancreatic beta-cell apoptosis leads to diabetes mellitus. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "25552656"
+   ],
+   "lean": {
+    "name": "st_pancreaticBetaCellApoptosis_diabetesMellitus",
+    "text": "pancreatic beta-cell apoptosis raises diabetes mellitus",
+    "claim": ".effect s_pancreaticBetaCellApoptosis .pos (.phenotype p_diabetesMellitus)"
+   },
+   "need": 1
+  },
+  {
+   "id": "progressiveSkeletalDeformity__scoliosis",
+   "agent": "Progressive Skeletal Deformity",
+   "effect": "raises",
+   "target": "Scoliosis",
+   "meaning": "In Friedreich ataxia, progressive skeletal deformity leads to scoliosis. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "21315377"
+   ],
+   "lean": {
+    "name": "st_progressiveSkeletalDeformity_scoliosis",
+    "text": "progressive skeletal deformity raises scoliosis",
+    "claim": ".effect s_progressiveSkeletalDeformity .pos (.phenotype p_scoliosis)"
+   },
+   "need": 1
+  },
+  {
+   "id": "progressiveSkeletalDeformity__pesCavus",
+   "agent": "Progressive Skeletal Deformity",
+   "effect": "raises",
+   "target": "Pes Cavus",
+   "meaning": "In Friedreich ataxia, progressive skeletal deformity leads to pes cavus. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "21315377"
+   ],
+   "lean": {
+    "name": "st_progressiveSkeletalDeformity_pesCavus",
+    "text": "progressive skeletal deformity raises pes cavus",
+    "claim": ".effect s_progressiveSkeletalDeformity .pos (.phenotype p_pesCavus)"
+   },
+   "need": 1
+  }
+ ]
+}

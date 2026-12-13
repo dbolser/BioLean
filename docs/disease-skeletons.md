@@ -36,6 +36,10 @@ checklists: atypical hemolytic uremic syndrome (8 steps, 19 links, 12 to a sympt
 sickle cell disease (7 steps, 33 links, 22 to a symptom, no cited paper) and hemophilia A (6 steps, 19
 links, 15 to a symptom, 10 cited papers). All 23 compile; the tables above are still G3.3's 20.
 
+G3.15 (2026-12-13) added the 8 single-gene diseases Dan's D3 swapped onto the small list, also by name:
+Gaucher disease, Fabry disease, alpha-mannosidosis, achondroplasia, Rett syndrome, adrenoleukodystrophy,
+cystinosis and Friedreich ataxia (91 steps, 359 links; per disease in `skeletons.tsv`). All 31 compile.
+
 ## What the numbers mean
 
 - **The compile rate measures the converter, not the biology.** The output is structured data, so

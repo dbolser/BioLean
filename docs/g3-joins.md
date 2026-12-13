@@ -1497,3 +1497,33 @@ stress, which is not on a shortest path).
 With the two hand links, the ceiling is 36 of 38 (94.7 percent).
 
     uv run python scripts/diseases/stepout_imports.py parkinsons   # offline; GO-CAM, go-basic, reactome2go, GAF cached
+
+## G3.15: skeletons for the 8 small diseases D3 brought in
+
+**Each is its DisMech skeleton, built and registered as G3.12d did** (`SMALL_ADDED`; 31 skeletons, all compile), a
+default build root with an entry in `data/diseases/lean_models.json`, and a signed links file from
+`skeleton_links.py` (`data/evidence/<slug>_links.json`, `"need": 1`) ready for the G3.5 search. Nothing is
+hand-curated and nothing is searched yet, so every share stays 0, as G3.12d's did before its search.
+
+| disease | symptoms | genes | treatments | steps | links (claims that read "lowers") | links with a DisMech seed |
+|---|---|---|---|---|---|---|
+| Gaucher disease | 0 of 147 (20 in the model) | 0 of 1 (1) | 0 of 5 (0) | 0 of 21 (21) | 51 (12) | 49 |
+| Fabry disease | 0 of 67 (19) | 0 of 1 (1) | 0 of 4 (0) | 0 of 18 (18) | 52 (16) | 44 |
+| alpha-mannosidosis | 0 of 92 (54) | 0 of 1 (1) | 0 of 1 (0) | 0 of 5 (5) | 77 (72) | 11 |
+| achondroplasia | 0 of 63 (28) | 0 of 1 (1) | 0 of 1 (0) | 0 of 11 (11) | 38 (0) | 28 |
+| Rett syndrome | 0 of 46 (13) | 0 of 1 (1) | 0 of 1 (0) | 0 of 10 (10) | 29 (14) | 0 |
+| adrenoleukodystrophy | 0 of 92 (10) | 0 of 1 (1) | 0 of 1 (0) | 0 of 10 (10) | 23 (2) | 19 |
+| cystinosis | 0 of 92 (44) | 0 of 1 (1) | 0 of 1 (0) | 0 of 7 (7) | 64 (0) | 7 |
+| Friedreich ataxia | 0 of 57 (12) | 0 of 1 (1) | 0 of 1 (0) | 0 of 9 (9) | 25 (3) | 25 |
+
+"In the model" (brackets) means the skeleton has an entity for the item. Read-outs:
+`uv run python scripts/coverage/g3.py --disease <slug> -v`.
+
+- **Every gene and every step is in the model; no drug is**, as for the first three. Treatments need join links.
+- **Symptoms are the gap.** DisMech lists 10 to 54 of each checklist's HPO terms; Gaucher has 20 of 147, adrenoleukodystrophy
+  10 of 92. The rest need hand-written symptom links, as RA's G3.10b did.
+- **Alpha-mannosidosis reads 72 of 77 claims as "lowers".** Its storage step carries GO's normal process (glycoprotein
+  catabolic process, `DECREASED`), so `skeleton_links.py` flips every link out of it: "glycoprotein catabolic process
+  lowers hearing impairment". That is the rule working; the `meaning` keeps DisMech's direction for the checker.
+- **Rett syndrome cites no paper on any link**, as sickle cell did: its search has no seeds.
+
