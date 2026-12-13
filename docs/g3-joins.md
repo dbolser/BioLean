@@ -2014,7 +2014,7 @@ Reactome 98; no paper search, no model call).
 | curated GO with broad step processes let in (inflammatory response, protein transport) | 59 | 16 |
 
 - **Reactome, GO-CAM and IEA add 3 genes of 207 (1.4 percent).** All 3 are real beta-cell biology on steps 5 and 11
-  (insulin secretion, incretin axis), so link them (G3.17m). The gene ceiling moves from 36 to 39 of 243 (16.0
+  (insulin secretion, incretin axis), so link them (G3.17n). The gene ceiling moves from 36 to 39 of 243 (16.0
   percent).
 - **Loosening the breadth cut is not a route.** Its 16 genes reach a step only through a process more than 1 percent
   of human proteins share: APOE and IL13 on adipose inflammation by "inflammatory response", TFRC and SSR1 on GLUT4
@@ -2065,8 +2065,8 @@ not.
 
 **Recommendation.** Build no Reactome, GO-CAM or IEA gene route: curated GO already holds what they know. Link type 2
 diabetes's 3 extra genes by hand. Ask Dan to narrow the gene checklist to genes with evidence about the gene itself
-and show the GWAS-locus genes beside the share, as D1 does for other lists; no import can place 216 locus genes, and
-a mechanism model should not be scored on mechanisms nobody has found.
+and show the GWAS-locus genes beside the share, as D1 already does for a gene's own GWAS association; no import can
+place 216 locus genes, and a mechanism model should not be scored on mechanisms nobody has found.
 
     uv run python scripts/diseases/gene_routes.py                             # offline after the first run
     uv run python scripts/diseases/gene_routes.py type_2_diabetes --terms 40  # processes of the unplaced genes
