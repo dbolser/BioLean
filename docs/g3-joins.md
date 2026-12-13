@@ -2838,3 +2838,86 @@ Rerun (cached, so free):
     uv run python scripts/evidence/link_evidence.py review --links $L --out $D --recheck $D-opus \
         --rejected $D/rejected.tsv --lean BioLean/Stress/Parkinsons/JoinStatements.lean
     # then render_joins.py and render_step_chains.py as in "G3.17f"
+
+## G3.15b: Fabry disease, signed and searched
+
+**Symptoms 0 to 12 of 67 (17.9 percent), steps 0 to 14 of 18 (77.8 percent). Gene (GLA, 0 of 1) and treatments (0
+of 4) stay 0, so the lowest share stays 0.** Fourth of the 8 G3.15 skeletons searched (after Friedreich ataxia,
+adrenoleukodystrophy and Gaucher disease).
+
+**Before the search.**
+
+- *Signs.* Both biomarkers (lyso-Gb3, renal Gb3 inclusions) are `presence: Increased`, so no biomarker link flips.
+  One step was grounded on a term that is not the step: "Peripheral small-fiber and autonomic glycosphingolipid
+  storage" was GO's sweat secretion (DECREASED), so its six symptom links read "sweat secretion lowers acroparesthesia",
+  "... lowers pain", "... lowers nausea and vomiting". A `step_terms.tsv` row makes it local, as PR 142 did for the
+  vascular step; regenerating every skeleton changed only Fabry. 3 links now read "lowers", all through podocyte
+  autophagy (DisMech marks autophagy DECREASED there, the step itself).
+- *Meanings.* All 52 hand-written before the search. 10 steps are pairs ("Lysosomal Gb3 and lyso-Gb3 accumulation",
+  "Renal glycosphingolipid storage and podocyte injury", "Innate immune activation and inflammation", ...): a quote names
+  such a step if it names either part (PR 122). Myocardial hypertrophic and fibrotic remodeling to fibrosis must name
+  the first end as hypertrophy or remodeling, so one fibrosis is not named twice. The 26 symptom links carry D5's line
+  (the quote names the symptom itself or a plain synonym; albuminuria counts for proteinuria, cardiac hypertrophy for
+  left ventricular hypertrophy, a named arrhythmia for arrhythmia). The two readout links (lyso-Gb3, renal Gb3
+  inclusions) may say the readout comes from or reflects the storage. One looser choice: the peripheral storage step
+  is also named by the small-fibre or autonomic neuropathy that storage causes.
+
+**Search.** Pending route, subagents only: Opus queries and extraction (batches of 3 calls), Haiku checker (batches of
+8), Opus recheck (batches of 3). `"need": 1`; 44 of 52 links have a DisMech seed. 300 quotes from 127 papers, all found
+word for word (237 in full text). Seven rounds of answers; one Europe PMC read broke mid-file and a rerun resumed from
+the cache. `fill` held back 7 Haiku answers as possible swaps; 6 were swaps and were asked again, 1 was a false alarm
+(the reason wrote "alpha-galactosidase" where the prompt has "α-galactosidase"; only that spelling was changed).
+
+| | quotes | links with a sound quote |
+|---|---|---|
+| Haiku sound | 108 of 300 | 34 of 52 |
+| Opus kept | 96 supporting of 108, plus 1 refutation | 34 of 52 (one also against) |
+
+Opus also read the 5 quotes Haiku marked "refutes" but unsound, to keep counterevidence: it kept 1 as a sound
+refutation. A case report says podocyte foot process effacement "was not prominent and could not explain the nephrotic
+syndrome phenotype" (PMID 42290669). So nephrotic syndrome has 1 paper for and 1 against, and it counts at the 1-paper
+bar, as GPNMB does for Parkinson's (G3.17q). It turned down an ER stress null result (no named enzyme deficiency) and
+an autophagy result that runs the other way (overactive autophagy in Fabry podocytes, PMID 23691056; it does not name
+Gb3 storage).
+
+- **Joined, on chains to a checklist symptom (12):** proteinuria (7 papers), nephrotic syndrome (1 for, 1 against),
+  congestive heart failure (3), left ventricular hypertrophy (3 through cardiomyocyte stress, 1 through fibrosis),
+  hearing impairment (3), tinnitus (1), transient ischemic attack (1), hypohidrosis (2), heat intolerance (1), abdominal
+  pain (1), conjunctival telangiectasia (2), angiokeratoma (1).
+- **Root chain:** enzyme deficiency raises Gb3 and lyso-Gb3 accumulation (12 papers), which raises tissue storage (4),
+  which raises vascular endothelial (5) and peripheral small-fibre storage (3). Innate immune activation raises fibrosis
+  (7), vascular dysfunction (3) and podocyte injury (2).
+- **No sound quote (18 links):** both readouts (lyso-Gb3, 12 quotes; renal Gb3 inclusions, 12), plasma Gb3, tissue storage
+  to the kidney, renal microvessels, cardiomyocytes, eye and skin (papers list the organs beside the storage, not as
+  its result), podocyte storage to impaired autophagy, cardiomyocyte storage to autophagy and to atrial remodeling,
+  hypertrophy to fibrosis, and four symptoms: acroparesthesia (6 quotes), nausea and vomiting, cornea verticillata,
+  corneal opacity and cataract (1 quote each). Not reached on the checklist: those five, plasma Gb3 and decreased
+  alpha-galactosidase A activity (no link).
+- **Opus turned down 12** (`rejected.tsv`). 6 do not place the storage or its effect in the kidney, heart or small
+  fibres; 2 name kidney damage or dysfunction where the link needs renal storage or chronic kidney disease; 1 ties
+  end-stage renal disease to fibrosis, not to storage; 2 list inclusions beside injury; 1 names lyso-Gb3 as a biomarker
+  without saying storage raises it. Every link Haiku had a sound quote on keeps at least one.
+- **Hedged quotes.** 18 of the 96 kept quotes hedge ("may", "suggests", "hypothesized", "thought to"). 5 links rest
+  on hedged quotes alone: podocyte storage to mitochondrial dysfunction, ER stress to inflammation, autophagy to
+  proteinuria, vascular storage to transient ischemic attack ("It has been hypothesized ... which may lead to") and
+  peripheral storage to abdominal pain ("thought to arise from ... autonomic neuropathy"). The meanings do not forbid
+  hedging. Two checklist symptoms (TIA, abdominal pain) rest on them.
+- **Cautions.** 62 of the 96 kept quotes are from reviews, 24 human, 6 animal, 4 cell. The atrial ECG and arrhythmia
+  links rest on one iPSC cardiomyocyte study with in silico atrial models (PMID 40557493). No person has checked the
+  marks.
+- **Gene and treatments need join links** (G3.15e's route, PR 143). G3.17 placed GLA on a step by curated GO.
+
+    uv run python scripts/diseases/dismech_skeleton.py                    # step_terms.tsv row: peripheral step local
+    uv run python scripts/diseases/skeleton_links.py fabry_disease        # meanings kept from the file
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/fabry_disease_links.json \
+        --out data/evidence/fabry_disease/links --searcher-model opus --checker-model haiku \
+        --rejected data/evidence/fabry_disease/rejected.tsv --link-workers 2 --pending FILE
+    # sound.tsv = rows of links/marks.tsv with sound = yes or mark = refutes (counterevidence Haiku marked unsound)
+    uv run python scripts/evidence/link_evidence.py check --links data/evidence/fabry_disease_links.json \
+        --quotes data/evidence/fabry_disease/sound.tsv --out data/evidence/fabry_disease/opus \
+        --checker-model opus --pending FILE
+    uv run python scripts/evidence/link_evidence.py review --links data/evidence/fabry_disease_links.json \
+        --out data/evidence/fabry_disease/links --recheck data/evidence/fabry_disease/opus \
+        --rejected data/evidence/fabry_disease/rejected.tsv --lean BioLean/Lib/Diseases/FabryDisease/Statements.lean
+    uv run python scripts/diseases/skeleton_chains.py data/evidence/fabry_disease_links.json \
+        BioLean/Lib/Diseases/FabryDisease/Statements.lean BioLean/Lib/Diseases/FabryDisease/Chains.lean

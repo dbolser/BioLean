@@ -23,7 +23,7 @@ atypical_hemolytic_uremic_syndrome	small	Atypical_Hemolytic_Uremic_Syndrome.yaml
 sickle_cell_disease	small	Sickle_Cell_Disease.yaml	BioLean.Lib.Diseases.SickleCellDisease	7	0	0	6	0	1	0	21	0	2	1	33	11	22	0	0	0	33	0	yes
 hemophilia_a	small	Hemophilia_A.yaml	BioLean.Lib.Diseases.HemophiliaA	6	2	0	4	0	0	0	18	0	1	0	19	4	15	0	0	10	9	0	yes
 gaucher_disease	small	Gaucher_Disease.yaml	BioLean.Lib.Diseases.GaucherDisease	21	5	12	1	1	2	0	28	1	1	0	51	27	24	0	0	53	2	2	yes
-fabry_disease	small	Fabry_Disease.yaml	BioLean.Lib.Diseases.FabryDisease	18	2	7	7	1	1	0	24	0	1	0	52	21	28	3	0	44	8	8	yes
+fabry_disease	small	Fabry_Disease.yaml	BioLean.Lib.Diseases.FabryDisease	18	1	7	7	1	2	0	24	0	1	0	52	21	28	3	0	44	8	8	yes
 alpha_mannosidosis	small	Alpha_Mannosidosis.yaml	BioLean.Lib.Diseases.AlphaMannosidosis	5	2	0	1	2	0	0	71	0	1	0	77	4	71	2	0	11	66	66	yes
 achondroplasia	small	Achondroplasia.yaml	BioLean.Lib.Diseases.Achondroplasia	11	0	5	6	0	0	0	43	0	1	0	38	10	28	0	0	32	10	15	yes
 rett_syndrome	small	Rett_Syndrome.yaml	BioLean.Lib.Diseases.RettSyndrome	10	2	1	5	2	0	0	14	0	2	0	29	10	19	0	0	0	29	0	yes
