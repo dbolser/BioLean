@@ -1,0 +1,448 @@
+import BioLean
+import BioLean.Lib.Diseases.Asthma.JoinEntities
+
+/-! Rendered by `scripts/evidence/link_evidence.py` from `data/evidence/asthma/joins/marks.tsv`. Do not edit by hand.
+Only quotes the checker marked sound are used; each note is the quote, found word for word in
+the cited paper. No person has checked these marks. -/
+
+namespace BioLean.Diseases.Asthma
+
+def drug_albuterol_bronchoconstriction : Statement where
+  id := "drug_albuterol_bronchoconstriction"
+  text := "albuterol lowers bronchoconstriction"
+  claim := .effect albuterol .neg (.process s_bronchoconstriction)
+  evidence := [
+    { pmid := 29489143, year := 2026, kind := .review, polarity := .supports, note := "Albuterol, also known as salbutamol, is a short-acting β2-adrenergic agonist used to treat and prevent bronchospasm in patients with reversible obstructive airway disease, including asthma and exercise-induced bronchospasm." },
+    { pmid := 43140936, year := 2026, kind := .review, polarity := .supports, note := "Levosalbutamol (LEV) is the pharmacologically active (R)-enantiomer of salbutamol and is used as a bronchodilator for the management of reversible airway obstruction." }
+  ]
+
+-- drug_pirbuterol_bronchoconstriction: no sound quote, no statement.
+
+def drug_formoterol_bronchoconstriction : Statement where
+  id := "drug_formoterol_bronchoconstriction"
+  text := "formoterol lowers bronchoconstriction"
+  claim := .effect formoterol .neg (.process s_bronchoconstriction)
+  evidence := [
+    { pmid := 40286598, year := 2025, kind := .observational, polarity := .supports, note := "In clinic, long acting B2AR agonists (LABAs) such as formoterol are used in the treatment of asthma as potent bronchodilators but with adverse side effects including the development of tolerance and airway hyperresponsiveness upon chronic administration." },
+    { pmid := 42665812, year := 2026, kind := .inVitro, polarity := .supports, note := "IL-33, but not TSLP, enhances carbachol (Cch)-induced contraction and attenuates formoterol (Form)-induced relaxation of airways in human precision cut lung slices (hPCLS)." },
+    { pmid := 42773542, year := 2026, kind := .review, polarity := .supports, note := "Short‐acting beta‐2 agonists (SABAs) provide rapid symptom relief, while long‐acting beta‐2 agonists (LABAs), including formoterol, salmeterol, and indacaterol, provide prolonged bronchodilation and are a key component of maintenance therapy [41]." }
+  ]
+
+def drug_salmeterol_bronchoconstriction : Statement where
+  id := "drug_salmeterol_bronchoconstriction"
+  text := "salmeterol lowers bronchoconstriction"
+  claim := .effect salmeterol .neg (.process s_bronchoconstriction)
+  evidence := [
+    { pmid := 11316640, year := 2001, kind := .observational, polarity := .supports, note := "Salmeterol provided similar maximal bronchodilatation to ipratropium but had a longer duration of action and a more constant bronchodilatory effect with no evidence of bronchodilator tolerance." },
+    { pmid := 42252113, year := 2026, kind := .mechanistic, polarity := .supports, note := "PAM37 significantly enhanced bronchodilation mediated by isoproterenol, formoterol, albuterol and salmeterol (Figure 5c–f)." },
+    { pmid := 42773542, year := 2026, kind := .review, polarity := .supports, note := "Short‐acting beta‐2 agonists (SABAs) provide rapid symptom relief, while long‐acting beta‐2 agonists (LABAs), including formoterol, salmeterol, and indacaterol, provide prolonged bronchodilation and are a key component of maintenance therapy [41]." }
+  ]
+
+def drug_vilanterol_bronchoconstriction : Statement where
+  id := "drug_vilanterol_bronchoconstriction"
+  text := "vilanterol lowers bronchoconstriction"
+  claim := .effect vilanterol .neg (.process s_bronchoconstriction)
+  evidence := [
+    { pmid := 41340126, year := 2025, kind := .inVitro, polarity := .supports, note := "These data also show that umeclidinium and vilanterol are bronchoprotective, blocking E-C coupling induced by the contractile agonist CCh." }
+  ]
+
+def drug_epinephrine_bronchoconstriction : Statement where
+  id := "drug_epinephrine_bronchoconstriction"
+  text := "epinephrine lowers bronchoconstriction"
+  claim := .effect epinephrine .neg (.process s_bronchoconstriction)
+  evidence := [
+    { pmid := 42051662, year := 2026, kind := .review, polarity := .supports, note := "Delivered at 0.01 mg/kg (maximum 0.5 mg) into the mid-anterolateral thigh, epinephrine simultaneously reverses bronchoconstriction, restores vascular tone, and suppresses further mediator release [12]." },
+    { pmid := 42423946, year := 2026, kind := .review, polarity := .supports, note := "The first great pharmacologic advance in asthma care was the emergence of adrenergic bronchodilation. Epinephrine and ephedrine, followed by nebulized and inhaled preparations, offered clinicians a therapy capable of rapidly reversing airway obstruction [3, 4]." },
+    { pmid := 43133774, year := 2026, kind := .observational, polarity := .supports, note := "Epinephrine exerts potent β-adrenergic effects leading to airway smooth muscle relaxation and bronchodilation." }
+  ]
+
+def drug_tiotropium_bronchoconstriction : Statement where
+  id := "drug_tiotropium_bronchoconstriction"
+  text := "tiotropium lowers bronchoconstriction"
+  claim := .effect tiotropium .neg (.process s_bronchoconstriction)
+  evidence := [
+    { pmid := 41597277, year := 2026, kind := .review, polarity := .supports, note := "Anticholinergic agents such as ipratropium and tiotropium act as muscarinic receptor antagonists that preferentially inhibit M3 receptors to prevent bronchoconstriction while preserving M2-mediated inhibitory feedback [69,73]." },
+    { pmid := 41859385, year := 2026, kind := .review, polarity := .supports, note := "Recommendations support adding a long-acting muscarinic antagonist (LAMA) (i.e., tiotropium, glycopyrronium, umeclidinium) as part of triple therapy for these patients. Robust clinical evidence from randomized controlled trials and meta-analyses indicates that open and fixed-dose triple combinations improve lung function and reduce exacerbation risk vs. ICS/LABA, although effects on moderate exacerbations are inconsistent. The established mechanism of action of LAMA is bronchodilation through antagonism of M 3 muscarinic acetylcholine (ACh) receptors (mAChR) on airway smooth muscle." }
+  ]
+
+def drug_theophylline_bronchoconstriction : Statement where
+  id := "drug_theophylline_bronchoconstriction"
+  text := "theophylline anhydrous lowers bronchoconstriction"
+  claim := .effect theophylline .neg (.process s_bronchoconstriction)
+  evidence := [
+    { pmid := 41699261, year := 2026, kind := .review, polarity := .supports, note := "Theophylline inhibits phosphodiesterases (PDEs), thereby reducing the hydrolysis of cyclic AMP (cAMP) to 5′-AMP and cyclic GMP (cGMP) to 5′-GMP. Increased intracellular cAMP levels contribute to airway smooth muscle relaxation and bronchodilation, while modulation of cyclic nucleotide signaling in inflammatory cells reduces inflammatory responses." },
+    { pmid := 42597501, year := 2026, kind := .review, polarity := .supports, note := "Similarly, the flavonoids apigenin and luteolin, components of Dracocephalum kotschyi, produced concentration-dependent relaxation of both acetylcholine- and KCl-induced contraction in isolated rabbit tracheal rings, with effects comparable to the standard bronchodilator aminophylline (82)." }
+  ]
+
+def drug_montelukast_bronchoconstriction : Statement where
+  id := "drug_montelukast_bronchoconstriction"
+  text := "montelukast lowers bronchoconstriction"
+  claim := .effect montelukast .neg (.process s_bronchoconstriction)
+  evidence := [
+    { pmid := 31767622, year := 2020, kind := .review, polarity := .supports, note := "Several comparative studies suggested that montelukast could improve asthma control, reduce the rate of asthma exacerbation, and protect against bronchoconstriction (Leff et al., 1998; Reiss et al., 1998; Malmstrom et al., 1999)." },
+    { pmid := 42666772, year := 2026, kind := .review, polarity := .supports, note := "In a crossover study involving 12 asthmatic patients undergoing antigen challenge, montelukast inhibited both early- and late-phase bronchoconstriction." },
+    { pmid := 42859811, year := 2026, kind := .review, polarity := .supports, note := "Montelukast selectively blocks the CysLT1 receptor, reducing LTD4-mediated airway smooth muscle contraction, inflammation, vascular permeability, and mucus production.18,19" }
+  ]
+
+-- drug_zileuton_bronchoconstriction: no sound quote, no statement.
+
+-- drug_cromolyn_bronchoconstriction: no sound quote, no statement.
+
+def drug_methacholine_bronchoconstriction : Statement where
+  id := "drug_methacholine_bronchoconstriction"
+  text := "methacholine raises bronchoconstriction"
+  claim := .effect methacholine .pos (.process s_bronchoconstriction)
+  evidence := [
+    { pmid := 42089294, year := 2026, kind := .mechanistic, polarity := .supports, note := "In the airways, activation of these pathways by contractile agonists such as serotonin and methacholine results in reflex bronchoconstriction." },
+    { pmid := 42109510, year := 2026, kind := .review, polarity := .supports, note := "One popular test to evaluate the degree of responsiveness involves the inhalation of methacholine (Figure 1), a molecule that is directly activating the contraction of the airway smooth muscle." },
+    { pmid := 42998305, year := 2026, kind := .review, polarity := .supports, note := "Methacholine is the most widely used provoking agent for assessing direct AHR in clinical practice and human studies. It induces airway contraction primarily by activating muscarinic cholinergic receptors on airway smooth muscle, particularly the M3 receptor, and enables a quantifiable dose–response relationship to be established using progressively increasing inhaled doses [2]." }
+  ]
+
+def drug_omalizumab_type2Response : Statement where
+  id := "drug_omalizumab_type2Response"
+  text := "omalizumab lowers the type 2 immune response"
+  claim := .effect omalizumab .neg (.phenotype s_type2ImmuneResponseTh2Signaling)
+  evidence := [
+    { pmid := 42829647, year := 2026, kind := .review, polarity := .supports, note := "By reducing free IgE levels and downregulating FcεRI expression, omalizumab restores interferon-α production and enhances antiviral immunity, as demonstrated in translational studies.23" },
+    { pmid := 42841090, year := 2026, kind := .observational, polarity := .supports, note := "Omalizumab, a monoclonal anti-IgE antibody, reduces free IgE levels and downregulates FcεRI expression on effector cells, thereby suppressing IgE-mediated inflammatory responses.15" }
+  ]
+
+def drug_mepolizumab_type2Response : Statement where
+  id := "drug_mepolizumab_type2Response"
+  text := "mepolizumab lowers the type 2 immune response"
+  claim := .effect mepolizumab .neg (.phenotype s_type2ImmuneResponseTh2Signaling)
+  evidence := [
+    { pmid := 19264687, year := 2009, kind := .observational, polarity := .supports, note := "Mepolizumab reduced the number of blood and sputum eosinophils and allowed prednisone sparing in patients who had asthma with sputum eosinophilia despite prednisone treatment." },
+    { pmid := 22901886, year := 2012, kind := .observational, polarity := .supports, note := "Early studies suggest that inhibition of eosinophilic airway inflammation with mepolizumab-a monoclonal antibody against interleukin 5-is associated with a reduced risk of exacerbations." },
+    { pmid := 42419852, year := 2026, kind := .observational, polarity := .supports, note := "Mepolizumab therapy reduced blood eosinophils to 50 cells/μL with no exacerbations for 10 months." },
+    { pmid := 43012778, year := 2026, kind := .review, polarity := .supports, note := "Anti-IL-5/IL-5R antibodies (e.g., mepolizumab and benralizumab) can target and deplete eosinophils, thereby treating asthma." }
+  ]
+
+def drug_reslizumab_type2Response : Statement where
+  id := "drug_reslizumab_type2Response"
+  text := "reslizumab lowers the type 2 immune response"
+  claim := .effect reslizumab .neg (.phenotype s_type2ImmuneResponseTh2Signaling)
+  evidence := [
+    { pmid := 21852542, year := 2011, kind := .observational, polarity := .supports, note := "Patients receiving reslizumab showed significantly greater reductions in sputum eosinophils, improvements in airway function, and a trend toward greater asthma control than those receiving placebo." },
+    { pmid := 43012778, year := 2026, kind := .review, polarity := .supports, note := "Among these, mepolizumab, reslizumab, and benralizumab work by either directly binding to the IL-5 cytokine or its receptor, thereby blocking IL-5 signaling, preventing eosinophil activation, and effectively reducing eosinophil levels in the blood and tissues.[16]" }
+  ]
+
+def drug_benralizumab_type2Response : Statement where
+  id := "drug_benralizumab_type2Response"
+  text := "benralizumab lowers the type 2 immune response"
+  claim := .effect benralizumab .neg (.phenotype s_type2ImmuneResponseTh2Signaling)
+  evidence := [
+    { pmid := 23866823, year := 2013, kind := .observational, polarity := .supports, note := "Benralizumab targets eosinophils by binding IL-5 receptor α, inducing apoptosis through antibody-dependent cell-mediated cytotoxicity." },
+    { pmid := 27609408, year := 2016, kind := .observational, polarity := .supports, note := "We assessed the safety and efficacy of benralizumab, a monoclonal antibody against interleukin-5 receptor α that depletes eosinophils by antibody-dependent cell-mediated cytotoxicity, for patients with severe, uncontrolled asthma with eosinophilia." },
+    { pmid := 42741441, year := 2026, kind := .review, polarity := .supports, note := "By binding to IL-5Rα — the alpha subunit of the interleukin-5 receptor, which forms a heterodimer with the common beta chain (βc) — benralizumab additionally blocks IL-5-mediated pro-survival and maturation signalling. These combined mechanisms result in profound eosinophil depletion across three anatomical compartments: (i) reduced eosinophil precursor maturation in the bone marrow, (ii) rapid elimination of circulating eosinophils in peripheral blood, and (iii) sustained depletion of tissue eosinophils in the airways." },
+    { pmid := 42829647, year := 2026, kind := .review, polarity := .supports, note := "Benralizumab is a humanized IgG1κ monoclonal antibody directed against the α-subunit of the interleukin-5 receptor (IL-5Rα) expressed on eosinophils and basophils. By binding to IL-5Rα, benralizumab induces antibody-dependent cell-mediated cytotoxicity (ADCC), resulting in rapid and near-complete depletion of eosinophils." },
+    { pmid := 42889372, year := 2026, kind := .review, polarity := .supports, note := "The functional relevance of the IL-5 axis is supported by the ability of benralizumab to deplete blood and sputum eosinophils in MAHALE (17), yet the absence of corresponding clinical efficacy shows that pharmacological suppression of eosinophils does not by itself identify a disease-driving pathway." },
+    { pmid := 42941570, year := 2026, kind := .observational, polarity := .supports, note := "Benralizumab works differently: it binds IL-5Rα on the eosinophil itself. Its Fc region lacks a fucose sugar, which greatly increases its binding to FcγRIIIa on natural killer cells. The natural killer cells then destroy the eosinophil through antibody-dependent cell-mediated cytotoxicity (ADCC)." },
+    { pmid := 43090958, year := 2026, kind := .review, polarity := .supports, note := "Unlike antibodies that neutralize circulating IL-5, benralizumab binds to IL-5Rα on eosinophils and basophils. Its afucosylated Fc region binds to FcγRIIIa receptors on natural killer cells, promoting antibody-dependent cell-mediated cytotoxicity and near-complete eosinophil depletion." },
+    { pmid := 43121902, year := 2026, kind := .review, polarity := .supports, note := "Dupilumab inhibits IL-4 and IL-13 signalling, whereas benralizumab induces eosinophil depletion." }
+  ]
+
+def drug_dupilumab_type2Response : Statement where
+  id := "drug_dupilumab_type2Response"
+  text := "dupilumab lowers the type 2 immune response"
+  claim := .effect dupilumab .neg (.phenotype s_type2ImmuneResponseTh2Signaling)
+  evidence := [
+    { pmid := 39962262, year := 2025, kind := .review, polarity := .supports, note := "Dupilumab interacts with the α subunit of the interleukin-4 receptor, inhibiting signaling pathways for the type 2 cytokines IL-4 and IL-13." },
+    { pmid := 42903800, year := 2026, kind := .review, polarity := .supports, note := "Upstream type 2 cytokines, particularly IL-4 and IL-13, promote IgE production and amplify mast-cell responsiveness; dupilumab inhibits this pathway through blockade of IL-4Rα and consequently IL-4/IL-13 signaling." },
+    { pmid := 42935510, year := 2026, kind := .review, polarity := .supports, note := "Dupilumab also reduced type 2 biomarkers including total IgE (−22.5%), FeNO (−28.6%), eotaxin-3 (−8.8%), and PARC (−14.4%) at week 52, providing direct evidence of pathway modulation (Christenson et al., 2025a)." },
+    { pmid := 42936336, year := 2026, kind := .observational, polarity := .supports, note := "The dual inhibition of IL-4 and IL-13 signaling by dupilumab results in broader suppression of type-2 inflammation, which may account for its effectiveness across both eosinophilic and FeNO-high phenotypes." },
+    { pmid := 42973553, year := 2026, kind := .review, polarity := .supports, note := "In the LIBERTY ABPA AIRED trial, dupilumab reduced serum total IgE, AfIgE, FeNO, TARC, and eotaxin-3." },
+    { pmid := 43121902, year := 2026, kind := .review, polarity := .supports, note := "Dupilumab is a human IgG4 monoclonal antibody that binds IL-4Rα and inhibits signalling through both the IL-4 and IL-13 pathways. This dual blockade is mechanistically attractive in ABPA because it targets allergic sensitization, mucus hypersecretion and type 2 airway inflammation." },
+    { pmid := 43148742, year := 2026, kind := .observational, polarity := .supports, note := "At week 12, dupilumab resulted in a statistically significant reduction in pre-exercise FeNO compared with placebo, and a similar trend in post-exercise FeNO." }
+  ]
+
+def drug_tezepelumab_type2Response : Statement where
+  id := "drug_tezepelumab_type2Response"
+  text := "tezepelumab lowers the type 2 immune response"
+  claim := .effect tezepelumab .neg (.phenotype s_type2ImmuneResponseTh2Signaling)
+  evidence := [
+    { pmid := 42643717, year := 2026, kind := .review, polarity := .supports, note := "Similarly, the smaller phase 2 CASCADE trial (to evaluate tezepelumab on airway inflammation in adults with uncontrolled asthma) assessed TSLP and showed a similar reduction in mucus plugs corresponding to improved lung function and reduced eosinophil derived neurotoxin, a marker of eosinophilic degranulation.38" },
+    { pmid := 43090958, year := 2026, kind := .review, polarity := .supports, note := "The PATHWAY and NAVIGATOR studies also showed that tezepelumab reduces T2 inflammatory biomarkers [53,54]." }
+  ]
+
+-- drug_beclomethasoneDipropionate_airwayInflammation: no sound quote, no statement.
+
+def drug_budesonide_airwayInflammation : Statement where
+  id := "drug_budesonide_airwayInflammation"
+  text := "budesonide lowers airway inflammation"
+  claim := .effect budesonide .neg (.phenotype s_airwayInflammation)
+  evidence := [
+    { pmid := 42491180, year := 2026, kind := .observational, polarity := .supports, note := "FeNO decreased more in the budesonide group from baseline to day 28 (22.6 ± 6.4 to 9.8 ± 3.2 ppb) than in controls (22.4 ± 6.7 to 14.5 ± 4.6 ppb; P < 0.001 for change)." },
+    { pmid := 42948065, year := 2026, kind := .mechanistic, polarity := .supports, note := "In the present study, the budesonide-treated group showed alleviated asthma symptoms, diminished inflammatory infiltration, milder structural changes and significantly lower levels of remodeling-associated indicators compared with the asthma model group, corroborating the role of ICSs in controlling asthma and mitigating airway remodeling." }
+  ]
+
+-- drug_ciclesonide_airwayInflammation: no sound quote, no statement.
+
+def drug_dexamethasone_airwayInflammation : Statement where
+  id := "drug_dexamethasone_airwayInflammation"
+  text := "dexamethasone lowers airway inflammation"
+  claim := .effect dexamethasone .neg (.phenotype s_airwayInflammation)
+  evidence := [
+    { pmid := 41501017, year := 2026, kind := .mechanistic, polarity := .supports, note := "EGPA-like mice were treated with dexamethasone (dexa), anti-IGF1, or their combination (Supplementary Fig. 12e). All treatments significantly ameliorated pulmonary inflammation scores (Supplementary Fig. 12f, g)." },
+    { pmid := 42389502, year := 2026, kind := .review, polarity := .refutes, note := "Studies have found that in certain cases, glucocorticoids fail to adequately reduce airway inflammation and lower pro‐inflammatory cytokine levels or suppress inflammatory cell infiltration. For example, dexamethasone treatment sometimes fails to normalize the levels of IL‐1β, IL‐5, and IL‐17 in the asthmatic airway and was even reported to upregulate these proinflammatory cytokines in cellular studies [52, 53, 54, 55]." }
+  ]
+
+def drug_dexamethasonePhosphate_airwayInflammation : Statement where
+  id := "drug_dexamethasonePhosphate_airwayInflammation"
+  text := "dexamethasone phosphoric acid lowers airway inflammation"
+  claim := .effect dexamethasonePhosphate .neg (.phenotype s_airwayInflammation)
+  evidence := [
+    { pmid := 18768865, year := 2008, kind := .mechanistic, polarity := .supports, note := "Transfer of T(H)2 cells to mice challenged with OVA protein resulted in lymphocyte and eosinophil emigration into the lung that was markedly reduced by DEX treatment, whereas T(H)17 transfer resulted in increased CXC chemokine secretion and neutrophil influx that was not attenuated by DEX." },
+    { pmid := 42702362, year := 2026, kind := .mechanistic, polarity := .supports, note := "The use of BALF leukocytes as a coarse marker of inflammation could have failed to capture the full spectrum of androgen-mediated immunomodulatory effects, as is the case with dexamethasone, which does not normalize airway neutrophilia but reduces neutrophil activation46 and several inflammatory cytokines in pulmonary tissues.47" },
+    { pmid := 42948214, year := 2026, kind := .mechanistic, polarity := .refutes, note := "NTHi/OVA challenge triggered a massive influx of neutrophils (p < 0.001). DEX alone was ineffective, whereas the Rk2-H group provided a significant reduction (p < 0.05)." },
+    { pmid := 42983124, year := 2026, kind := .mechanistic, polarity := .supports, note := "Both FucCS and dexamethasone significantly reduced the peribronchial inflammation index (p < 0.0001 vs. OVA/SAL)." },
+    { pmid := 43099405, year := 2026, kind := .mechanistic, polarity := .supports, note := "Dexamethasone intervention not only effectively inhibited airway and systemic Th cell-related inflammation, but also significantly reversed the imbalance of neurotransmitters and improved abnormal locomotor behavior." }
+  ]
+
+-- drug_flunisolide_airwayInflammation: no sound quote, no statement.
+
+-- drug_fluticasoneFuroate_airwayInflammation: no sound quote, no statement.
+
+def drug_fluticasonePropionate_airwayInflammation : Statement where
+  id := "drug_fluticasonePropionate_airwayInflammation"
+  text := "fluticasone propionate lowers airway inflammation"
+  claim := .effect fluticasonePropionate .neg (.phenotype s_airwayInflammation)
+  evidence := [
+    { pmid := 9196087, year := 1997, kind := .observational, polarity := .supports, note := "Additionally, the number of eosinophils and mast cells in the lamina propria in bronchial biopsies specimens was significantly smaller in the FP group than in the placebo group (p < 0.02 and p < 0.01, respectively)." },
+    { pmid := 42219086, year := 2026, kind := .mechanistic, polarity := .supports, note := "Notably, higher doses of FP (2 and 5 μg) reduced total airway inflammatory cells including eosinophils (Fig. 2C) and all FP doses reduced IL-5 and IL-13-producing T helper cells, but had no significant impact on T1 or T17 responses (Fig. 2D)." }
+  ]
+
+-- drug_hydrocortisone_airwayInflammation: no sound quote, no statement.
+
+-- drug_hydrocortisoneHemisuccinate_airwayInflammation: no sound quote, no statement.
+
+def drug_methylprednisolone_airwayInflammation : Statement where
+  id := "drug_methylprednisolone_airwayInflammation"
+  text := "methylprednisolone lowers airway inflammation"
+  claim := .effect methylprednisolone .neg (.phenotype s_airwayInflammation)
+  evidence := [
+    { pmid := 42793127, year := 2026, kind := .mechanistic, polarity := .supports, note := "(C) Methylprednisolone (MP) and (D) Curcumin (CN) markedly reduced inflammatory infiltrates and preserved alveolar morphology." }
+  ]
+
+-- drug_methylprednisoloneHemisuccinate_airwayInflammation: no sound quote, no statement.
+
+-- drug_mometasoneFuroate_airwayInflammation: no sound quote, no statement.
+
+-- drug_prednisolone_airwayInflammation: no sound quote, no statement.
+
+-- drug_prednisolonePhosphate_airwayInflammation: no sound quote, no statement.
+
+-- drug_prednisone_airwayInflammation: no sound quote, no statement.
+
+-- drug_triamcinoloneAcetonide_airwayInflammation: no sound quote, no statement.
+
+def gene_IL4_type2Response : Statement where
+  id := "gene_IL4_type2Response"
+  text := "IL4 raises the type 2 immune response"
+  claim := .effect g_il4 .pos (.phenotype s_type2ImmuneResponseTh2Signaling)
+  evidence := [
+    { pmid := 41917787, year := 2026, kind := .review, polarity := .supports, note := "In murine Th2 cells, STAT6 and GATA3 are central drivers of Il4 expression, operating through a positive feedback loop in which IL‐4–mediated STAT6 activation induces GATA3, which in turn promotes transcription at the type 2 cytokine locus [144]." },
+    { pmid := 42764892, year := 2026, kind := .observational, polarity := .supports, note := "Dupilumab, a fully human monoclonal antibody, blocks the shared receptor component for IL-4 and IL-13, key and central drivers of type 2 inflammation in multiple diseases, including asthma.15,16" },
+    { pmid := 43061328, year := 2026, kind := .review, polarity := .supports, note := "STAT6 is a transcription factor acting downstream of IL-4 and IL-13 receptors (22). Upon cytokine-receptor binding, Janus kinases (JAKs) are activated and phosphorylate STAT6, promoting its dimerization, nuclear translocation, and transcription of genes involved in Th2 differentiation and IgE class switching (23)." },
+    { pmid := 43090958, year := 2026, kind := .review, polarity := .supports, note := "Stapokibart (CM310) is a humanised IgG1 monoclonal antibody directed against the α subunit of the interleukin-4 receptor (IL-4Rα), the shared component of the type I and type II receptor complexes. As with dupilumab, blockade of IL-4Rα simultaneously abrogates IL-4- and IL-13-mediated signalling, suppressing IgE class switching, eosinophil recruitment, goblet-cell metaplasia and epithelial barrier dysfunction." },
+    { pmid := 43163812, year := 2026, kind := .review, polarity := .supports, note := "In turn, IL-4 polarizes Th2 differentiation through the activation of STAT6 and induction of Gata3 expression (88)." }
+  ]
+
+def gene_IL13_type2Response : Statement where
+  id := "gene_IL13_type2Response"
+  text := "IL13 raises the type 2 immune response"
+  claim := .effect g_il13 .pos (.phenotype s_type2ImmuneResponseTh2Signaling)
+  evidence := [
+    { pmid := 43026555, year := 2026, kind := .observational, polarity := .supports, note := "IL-4 and IL-13 are major drivers of human type 2 inflammatory disease, such as atopic dermatitis, asthma, and CRSwNP. Blocking the IL-4/IL-13 pathway with dupilumab in patients decreases many of the mediators of type 2 inflammation [2, 4, 5]." }
+  ]
+
+def gene_IL4R_type2Response : Statement where
+  id := "gene_IL4R_type2Response"
+  text := "IL4R raises the type 2 immune response"
+  claim := .effect g_il4r .pos (.phenotype s_type2ImmuneResponseTh2Signaling)
+  evidence := [
+    { pmid := 42572038, year := 2026, kind := .review, polarity := .supports, note := "IL-4 and IL-13 engage the type I or type II IL-4 receptor, activating JAK1, JAK3, and Tyk2, which subsequently phosphorylate STAT6.212 Phosphorylated STAT6 forms dimers that translocate to the nucleus and drive the transcription of key Th2-associated genes, including IL-4, IL-13, the chemokine CCL26 (eotaxin-3), and the IgE heavy-chain gene in B cells.213" }
+  ]
+
+def gene_STAT6_type2Response : Statement where
+  id := "gene_STAT6_type2Response"
+  text := "STAT6 raises the type 2 immune response"
+  claim := .effect g_stat6 .pos (.phenotype s_type2ImmuneResponseTh2Signaling)
+  evidence := [
+    { pmid := 41409600, year := 2025, kind := .review, polarity := .supports, note := "STAT6 is classically known to regulate immune cell biology by transmitting signals from interleukin (IL)-4 and IL-13 into transcriptional activation of genes driving type 2 immunity." },
+    { pmid := 42801147, year := 2026, kind := .review, polarity := .supports, note := "The evidence is unequivocal: the IL-4 and IL-13 signaling cascade, culminating in the activation of STAT6, is not merely involved in allergic pathogenesis—it is a central orchestrator.85 This pathway functions as the critical molecular switch that polarizes the immune response towards a profoundly dysregulated type 2 phenotype, impacting both innate and adaptive immunity." },
+    { pmid := 43042122, year := 2026, kind := .review, polarity := .supports, note := "STAT6 integrates interleukin-4 and interleukin-13 signaling into transcriptional programs that drive type 2 inflammation." },
+    { pmid := 43133378, year := 2026, kind := .mechanistic, polarity := .supports, note := "Under the control of GATA binding protein 3 (GATA3) and signal transducer and activator of transcription 6 (STAT6), Th2 cells produce interleukin-4 (IL-4), IL-5, and IL-13, which promote eosinophil recruitment, goblet cell hyperplasia, and airway dysfunction [8, 9]." },
+    { pmid := 43163812, year := 2026, kind := .review, polarity := .supports, note := "In turn, IL-4 polarizes Th2 differentiation through the activation of STAT6 and induction of Gata3 expression (88)." }
+  ]
+
+def gene_IL5_type2Response : Statement where
+  id := "gene_IL5_type2Response"
+  text := "IL5 raises the type 2 immune response"
+  claim := .effect g_il5 .pos (.phenotype s_type2ImmuneResponseTh2Signaling)
+  evidence := [
+    { pmid := 42058205, year := 2026, kind := .review, polarity := .supports, note := "IL-5 contributes to the amplification of type 2 inflammation through its diverse actions on eosinophils." },
+    { pmid := 42899165, year := 2026, kind := .review, polarity := .supports, note := "IL-5 is the dominant regulator of eosinophil differentiation, survival and tissue recruitment; blockade of this cytokine or its receptor produces near-complete depletion of circulating eosinophils but leaves other T2 effector functions intact.39" }
+  ]
+
+def gene_GATA3_type2Response : Statement where
+  id := "gene_GATA3_type2Response"
+  text := "GATA3 raises the type 2 immune response"
+  claim := .effect g_gata3 .pos (.phenotype s_type2ImmuneResponseTh2Signaling)
+  evidence := [
+    { pmid := 14769923, year := 2004, kind := .mechanistic, polarity := .supports, note := "GATA-3 is a Th2-specific transcription factor that appears in overexpression studies and transgenic systems to function as a Th2 lineage determinant." },
+    { pmid := 20484083, year := 2010, kind := .inVitro, polarity := .supports, note := "GATA-3 and c-Myb are core elements of a transcriptionally active complex essential for human Th2 cell development and maintenance." },
+    { pmid := 42627824, year := 2026, kind := .mechanistic, polarity := .supports, note := "While GATA3 is well-established as a master regulator of Th2 cell differentiation [34,35], emerging evidence suggests its involvement in macrophage polarization." },
+    { pmid := 42687110, year := 2026, kind := .mechanistic, polarity := .supports, note := "Given that the transcription factors T‐bet and GATA3 play critical roles in driving the differentiation of naïve T cells into IFN‐γ‐producing Th1 and IL‐4‐secreting Th2 cells, respectively [24], the effect of CPA3 on their protein expression was subsequently evaluated." },
+    { pmid := 43054465, year := 2026, kind := .review, polarity := .supports, note := "GATA-3 is required not only for ILC2 identity and cytokine production but also for sustained responsiveness to IL-33 and γ c cytokines." },
+    { pmid := 43163812, year := 2026, kind := .review, polarity := .supports, note := "As TGF-β suppresses Th2 differentiation by inhibiting gene expression of Gata3 encoding a transcription factor GATA3 (95), a master regulator of Th2 differentiation, CD109-mediated antagonism of TGF-β receptors might be required for efficient Th2 differentiation." }
+  ]
+
+def gene_IRF4_type2Response : Statement where
+  id := "gene_IRF4_type2Response"
+  text := "IRF4 raises the type 2 immune response"
+  claim := .effect g_irf4 .pos (.phenotype s_type2ImmuneResponseTh2Signaling)
+  evidence := [
+    { pmid := 42835510, year := 2026, kind := .review, polarity := .supports, note := "Across immune compartments, IRF4 supports pathogenic T helper 17 and type 2 programmes but also maintains regulatory T cells, humoral immunity, antitumour CD8 T-cell activity, intestinal group 3 innate lymphoid cells, and skin repair." },
+    { pmid := 43163812, year := 2026, kind := .review, polarity := .supports, note := "As the IRF4-independent lung cDC2s are impaired in Th2 induction after allergic sensitization (27), IRF4 must regulate cDC2 functions as well as development." }
+  ]
+
+def gene_TNFSF4_type2Response : Statement where
+  id := "gene_TNFSF4_type2Response"
+  text := "TNFSF4 raises the type 2 immune response"
+  claim := .effect g_tnfsf4 .pos (.phenotype s_type2ImmuneResponseTh2Signaling)
+  evidence := [
+    { pmid := 16275760, year := 2005, kind := .inVitro, polarity := .supports, note := "TSLP-induced OX40L on DCs was required for triggering naive CD4(+) T cells to produce IL-4, -5, and -13." },
+    { pmid := 41793700, year := 2026, kind := .observational, polarity := .supports, note := "RNA-seq, RT-qPCR, and ELISA revealed that the OX40/OX40L axis maintained the Th2 phenotype of effector CD4+ T cells and decreased IL-10 produced by Tregs." },
+    { pmid := 42079570, year := 2026, kind := .observational, polarity := .supports, note := "We found that fibroblast-rich niches are significantly expanded in AR, frequently colocalize with CD4+ T cells, and express TSLP, OX40 ligand (OX40L), and inducible T cell costimulator ligand (ICOSL)—mediators that drive Th2 cytokine production and GATA3-dependent transcriptional programming in adjacent T cells." },
+    { pmid := 42409961, year := 2026, kind := .mechanistic, polarity := .refutes, note := "Our findings extend this paradigm to metabolic disease, demonstrating that treatment with an OX40L-blocking antibody reduces Th1/Th17 dominance and increases Th2 and Treg populations in eWAT and improves insulin sensitivity in obese mice (Fig. 7)." },
+    { pmid := 42498909, year := 2026, kind := .review, polarity := .supports, note := "In barrier tissues, epithelial-derived alarmins such as TSLP and IL-33 induce OX40L expression on antigen-presenting cells, reinforcing type 2-polarized immune responses." },
+    { pmid := 42718826, year := 2026, kind := .mechanistic, polarity := .supports, note := "Binding of OX40L to OX40 stimulates T-cell expansion, differentiation, and survival of Teff subsets including T helper 1 (Th1), T helper 2 (Th2), T follicular helper (Tfh), and T helper 17 (Th17) cells (9, 21, 22)." },
+    { pmid := 42823603, year := 2026, kind := .review, polarity := .supports, note := "Following activation of the OX40L/OX40 signaling axis, T cell activation, proliferation, and survival are enhanced, promoting the expansion of multiple effector T cell subsets, including Th2, Th1, Th17, and Th22 T cells [2, 40]." }
+  ]
+
+def gene_IL33_type2Response : Statement where
+  id := "gene_IL33_type2Response"
+  text := "IL33 raises the type 2 immune response"
+  claim := .effect g_il33 .pos (.phenotype s_type2ImmuneResponseTh2Signaling)
+  evidence := [
+    { pmid := 16286016, year := 2005, kind := .mechanistic, polarity := .supports, note := "We report a member of the IL-1 family, IL-33, which mediates its biological effects via IL-1 receptor ST 2, activates NF-kappaB and MAP kinases, and drives production of T(H)2-associated cytokines from in vitro polarized T(H)2 cells. In vivo, IL-33 induces the expression of IL-4, IL-5, and IL-13 and leads to severe pathological changes in mucosal organs." },
+    { pmid := 42539630, year := 2026, kind := .review, polarity := .supports, note := "Upon stimulation by allergens, viral infections, or air pollutants, damaged airway epithelial cells release cytokines such as interleukin-33 (IL-33), interleukin-25 (IL-25), and thymic stromal lymphopoietin (TSLP). These epithelial-derived signals rapidly activate ILC2s and induce the production of large amounts of type 2 cytokines, including IL-5 and IL-13, thereby promoting eosinophil recruitment, increased mucus secretion, and the development of airway hyperresponsiveness (14)." },
+    { pmid := 42571912, year := 2026, kind := .review, polarity := .supports, note := "In inflammatory responses, IL-33/ST2 mediates the activation and recruitment of immune cells, including Th2 cells, mast cells, and eosinophils." },
+    { pmid := 42887392, year := 2026, kind := .mechanistic, polarity := .supports, note := "Asthma involves type 2 airway inflammation driven by epithelial-derived interleukin-33 (IL-33), a key mediator of allergic responses." },
+    { pmid := 42914697, year := 2026, kind := .mechanistic, polarity := .supports, note := "Pathogenic Th2 cells (Tpath2), which produce IL-5 and IL-13 in response to both antigen and IL-33 stimulation, play a central role in the pathogenesis of chronic type 2 inflammation." },
+    { pmid := 42935742, year := 2026, kind := .review, polarity := .supports, note := "Keratinocyte-specific IL-33 deletion (K14-Cre^Tg/0 Il33^flox/flox mice) abolished the serum IL-33 rise, intestinal ILC2 expansion, and subsequent food-induced anaphylaxis after percutaneous sensitization, directly attributing the effector consequence to skin-derived, rather than systemically circulating, IL-33 (11, 14)." }
+  ]
+
+-- gene_CD28_type2Response: no sound quote, no statement.
+
+-- gene_FCER1G_type2Response: no sound quote, no statement.
+
+def gene_PRKCQ_type2Response : Statement where
+  id := "gene_PRKCQ_type2Response"
+  text := "PRKCQ raises the type 2 immune response"
+  claim := .effect g_prkcq .pos (.phenotype s_type2ImmuneResponseTh2Signaling)
+  evidence := [
+    { pmid := 20620941, year := 2010, kind := .inVitro, polarity := .supports, note := "Complementation with active Akt restored only T-bet transcription factor expression and Th1 cell differentiation, whereas activated PKC-theta reverted only GATA3 transcription factor and the Th2 cell defect of mTORC2 mutant cells." }
+  ]
+
+def gene_RORA_type2Response : Statement where
+  id := "gene_RORA_type2Response"
+  text := "RORA raises the type 2 immune response"
+  claim := .effect g_rora .pos (.phenotype s_type2ImmuneResponseTh2Signaling)
+  evidence := [
+    { pmid := 24323357, year := 2013, kind := .observational, polarity := .supports, note := "Type 2 innate lymphoid cells (ILC2s, nuocytes, NHC) require RORA and GATA3 for their development. We show that human ILC2s express skin homing receptors and infiltrate the skin after allergen challenge, where they produce the type 2 cytokines IL-5 and IL-13." },
+    { pmid := 24613091, year := 2014, kind := .mechanistic, polarity := .supports, note := "We also found that retinoic acid receptor related orphan receptor alpha (RORα) is critical for ILC2 development, and RORα-deficient Staggerer (Rorasg/sg) bone marrow (BM)-transplanted (BMT) mice are specifically deficient for ILC2s (Halim et al., 2012b, Wong et al., 2012). These mice fail to develop acute type 2 lung inflammation after sensitization with papain." },
+    { pmid := 37387671, year := 2023, kind := .mechanistic, polarity := .supports, note := "Using staggerer mice, which have a ubiquitous deletion of functional RORα, we generated bone marrow chimera mice, and we observed a delayed worm expulsion and reduced frequency in the expansion of Th2 cells and innate lymphoid type 2 cells (ILC2s) in the lungs after N. brasiliensis infection." }
+  ]
+
+def gene_NOD2_type2Response : Statement where
+  id := "gene_NOD2_type2Response"
+  text := "NOD2 raises the type 2 immune response"
+  claim := .effect g_nod2 .pos (.phenotype s_type2ImmuneResponseTh2Signaling)
+  evidence := [
+    { pmid := 41834851, year := 2026, kind := .review, polarity := .supports, note := "Without TLR ligands, both NOD1 and NOD2 stimulate Th2 responses, indicating that systemic probiotic peptidoglycan release can induce homeostatic Th2 responses (Fritz et al., 2007)." }
+  ]
+
+def gene_IL6_type2Response : Statement where
+  id := "gene_IL6_type2Response"
+  text := "IL6 raises the type 2 immune response"
+  claim := .effect g_il6 .pos (.phenotype s_type2ImmuneResponseTh2Signaling)
+  evidence := [
+    { pmid := 42876459, year := 2026, kind := .review, polarity := .supports, note := "At the same time, elderly individuals often have chronic low-grade inflammation (such as atherosclerosis, type 2 diabetes), and their macrophages and dendritic cells continuously secrete pro-inflammatory factors such as IL-6 and TNF-α, which indirectly promote Th2 differentiation by activating STAT6 and GATA3 (25)." }
+  ]
+
+-- gene_TBX21_type2Response: no sound quote, no statement.
+
+def gene_PTPRC_type2Response : Statement where
+  id := "gene_PTPRC_type2Response"
+  text := "PTPRC lowers the type 2 immune response"
+  claim := .effect g_ptprc .neg (.phenotype s_type2ImmuneResponseTh2Signaling)
+  evidence := [
+    { pmid := 12574355, year := 2003, kind := .inVitro, polarity := .supports, note := "Moreover, triggering of CD45 with anti-CD45 Abs can inhibit IL-4-induced AID expression, and this CD45-mediated AID inhibition correlated with the ability of anti-CD45 to suppress IL-4-activated JAK1, JAK3, and STAT6 phosphorylations." },
+    { pmid := 37639581, year := 2023, kind := .mechanistic, polarity := .supports, note := "Furthermore, CD45 signaling suppressed the type 2 inflammatory response by lung ILC2s and alleviated airway inflammation and pulmonary fibrosis." }
+  ]
+
+-- gene_ADORA1_bronchoconstriction: no sound quote, no statement.
+
+-- gene_TPCN2_bronchoconstriction: no sound quote, no statement.
+
+-- gene_IL2RA_airwayInflammation: no sound quote, no statement.
+
+-- gene_IL18R1_airwayInflammation: no sound quote, no statement.
+
+def gene_APOE_airwayInflammation : Statement where
+  id := "gene_APOE_airwayInflammation"
+  text := "APOE lowers airway inflammation"
+  claim := .effect g_apoe .neg (.phenotype s_airwayInflammation)
+  evidence := [
+    { pmid := 41042267, year := 2025, kind := .mechanistic, polarity := .refutes, note := "Apolipoprotein E (ApoE) promoted neutrophilic airway inflammation in mice with allergic asthma." },
+    { pmid := 42545892, year := 2026, kind := .review, polarity := .supports, note := "Since macrophages are a major source of Apolipoprotein E (ApoE), which protects against airway inflammation, its deficiency may promote chronic type 2 inflammation." }
+  ]
+
+def gene_SHARPIN_airwayInflammation : Statement where
+  id := "gene_SHARPIN_airwayInflammation"
+  text := "SHARPIN lowers airway inflammation"
+  claim := .effect g_sharpin .neg (.phenotype s_airwayInflammation)
+  evidence := [
+    { pmid := 42664346, year := 2026, kind := .mechanistic, polarity := .supports, note := "Although systemic inflammation in SHARPIN-deficient mice is largely driven by T and B lymphocytes, SHARPIN-deficient mice on the Rag1−/− background—which lack adaptive immunity—still develop eosinophilic dermatitis and pulmonary inflammation, highlighting a crucial role for SHARPIN in regulating the innate immune system (10)." }
+  ]
+
+-- gene_SLC39A8_airwayInflammation: no sound quote, no statement.
+
+def gene_SMAD3_airwayRemodeling : Statement where
+  id := "gene_SMAD3_airwayRemodeling"
+  text := "SMAD3 raises airway remodelling"
+  claim := .effect g_smad3 .pos (.process s_airwayRemodeling)
+  evidence := [
+    { pmid := 43073289, year := 2026, kind := .mechanistic, polarity := .supports, note := "It is well established that the TGF-β signaling cascade, primarily through Smad3 activation, is a crucial mediator of airway remodeling in asthma and progressive fibrosis." }
+  ]
+
+def gene_PPARG_airwayRemodeling : Statement where
+  id := "gene_PPARG_airwayRemodeling"
+  text := "PPARG lowers airway remodelling"
+  claim := .effect g_pparg .neg (.process s_airwayRemodeling)
+  evidence := [
+    { pmid := 42080429, year := 2026, kind := .mechanistic, polarity := .supports, note := "Activation of PPARG by PG alleviates BIF, decreasing collagen deposition, Col1a1 and Col3a1 mRNA expression, remodeling of lung tissue (decreasing Mmp2, Edn1, and Fn1 mRNA), and M2-specific profibrotic macrophage Mrc1 mRNA." }
+  ]
+
+-- gene_IL2_airwayRemodeling: no sound quote, no statement.
+
+-- gene_HDAC7_deacetylation: no sound quote, no statement.
+
+def gene_CDHR3_rhinovirusWheeze : Statement where
+  id := "gene_CDHR3_rhinovirusWheeze"
+  text := "CDHR3 raises rhinovirus wheezing illness"
+  claim := .effect g_cdhr3 .pos (.phenotype s_earlyLifeRhinovirusWheezingIllnessAndAsthmaInception)
+  evidence := [
+    { pmid := 41754512, year := 2026, kind := .inVitro, polarity := .supports, note := "Cadherin-related family member 3 (CDHR3) is a transmembrane protein expressed by ciliated airway epithelial cells that mediates RV-C binding to cells and enables virus entry and replication [9]." },
+    { pmid := 42572839, year := 2026, kind := .observational, polarity := .supports, note := "The SNP regulates CDHR3 surface protein expression on the epithelial cells of the airways, which acts as a RV‐C receptor and increases the binding and replication of RV‐C in epithelial cells [16]." },
+    { pmid := 42671201, year := 2026, kind := .inVitro, polarity := .supports, note := "However, given that differential surface expression of CDHR3 is known to mediate increased RV-C susceptibility, we hypothesized that young children may have more surface CDHR3 in their airways that decreases with age." },
+    { pmid := 42683249, year := 2026, kind := .review, polarity := .supports, note := "While in vitro cell experiments have demonstrated that the absence of the CDHR3 protein reduces HRV-C15 infection of primary airway epithelial cells (60), therapeutic translation remains highly speculative." }
+  ]
+
+-- gene_IRF1_rhinovirusWheeze: no sound quote, no statement.
+
+-- gene_TRAF3_rhinovirusWheeze: no sound quote, no statement.
+
+end BioLean.Diseases.Asthma
