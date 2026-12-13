@@ -46,7 +46,11 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
-- G3.8c Asthma genes and treatments: Neon, delegated thread, resumed 2026-12-13 11:00 UTC from `t3/asthma-join-links` (WIP saved by coordinator).
+- G3.8c Asthma genes and treatments: Neon, delegated thread, resumed 2026-12-13 11:00 UTC from `t3/asthma-join-links`.
+- G2.17e Candidate functions for marker-defined cells, validation sample: Neon, delegated thread, started 2026-12-13 11:43 UTC.
+- G3.17 Place D12's new genes by GO: in PR 114 (224 of 784 genes placed by curated GO), CI running.
+- G3.15 Skeletons for the 8 small diseases: Opus (personal), delegated thread, started 2026-12-13 12:0x UTC.
+- G2.8f Reactome import to protein forms: Opus (personal), delegated thread, started 2026-12-13 12:0x UTC.
 
 ## Ready
 
@@ -77,6 +81,9 @@ Each goal needs a measure that a script can compute. The measures below are prop
   the GO placement G3.8f uses for RA (gene's GO process under a step's process) over all 10 large diseases' new genes,
   and report how many each joins; only the rest go to search.
 - **G3.16 Parkinson's steps are now the lowest share** (from PR 102): 6 of 38 (15.8 percent). Symptoms are 17 of 58.
+  Step out first (coordinator, 2026-12-13 12:0x UTC): before any paper search, check what the GO-CAM importer (PR 36)
+  and Reactome already hold for Parkinson's missing steps (PINK1/Parkin mitophagy, LRRK2 kinase, alpha-synuclein
+  aggregation, dopamine synthesis). Count steps each import fills; only the rest go to search.
 - **G2.8f Convert the Reactome import to protein forms** (code, small; from D11, PR 104). Pin UniProt sequence lengths
   for the import's accessions (one TSV from rest.uniprot.org, `fields=accession,length`), so the range (1, length)
   BioPAX gives most full-length proteins is dropped; then emit every grounded protein leaf with `protein_form()` in
