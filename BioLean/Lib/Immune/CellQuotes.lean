@@ -9,7 +9,7 @@ PMC (seeded with the papers the repository already holds for the cell) for a quo
 one of its CL markers or one of its CL functions; each quote is in its paper word for word, and Opus rechecked every
 quote Haiku passed. A quote both pass gives that CL statement with the paper as evidence: ECO:0000304, author statement supported by traceable reference used in manual assertion.
 When the quote is about mouse cells the subject is the cell in a mouse context and the item sets `taxon := mouse`.
-40 statements on 25 cells. No person has checked these marks. -/
+59 statements on 40 cells. No person has checked these marks. -/
 
 namespace BioLean.Immune.CL
 open BioLean
@@ -95,6 +95,14 @@ def quoted_CL_0000775 : List Statement × List Statement × List Statement :=
    [],
    [])
 
+/-- memory B cell: lineage, markers, functions -/
+def quoted_CL_0000787 : List Statement × List Statement × List Statement :=
+  ([],
+   [],
+   [qCapableOfProcess CL_0000787 GO_0006959
+    [quote 42001515 2026 "Memory B cells (MBCs) are an integral part of the humoral immune response with the capacity to both reseed germinal center reactions and rapidly form antibody-secreting plasma cells (ASCs) upon secondary antigen encounter." "not stated",
+     quote 42835247 2026 "In the context of influenza vaccination of adults, who are almost certainly flu experienced, this antigen-specific humoral immune response is driven by expansion of pre-existing memory B cell populations." "human"]])
+
 /-- alpha-beta T cell: lineage, markers, functions -/
 def quoted_CL_0000789 : List Statement × List Statement × List Statement :=
   ([qIsACellType CL_0000789 CL_0000084
@@ -166,6 +174,34 @@ def quoted_CL_0000814 : List Statement × List Statement × List Statement :=
     [quote 30875134 2019 "The NK cell markers CD56 and CD161 were found at much higher frequencies on NKT cells compared with conventional T cells." "human"]],
    [])
 
+/-- B-1b B cell: lineage, markers, functions -/
+def quoted_CL_0000821 : List Statement × List Statement × List Statement :=
+  ([],
+   [],
+   [qCapableOfProcess CL_0000821 GO_0002377
+    [quote 35209718 2022 "B1a and B1b lymphocytes produce IgM that inactivates oxidation-specific epitopes (IgM OSE ) on LDL (low-density lipoprotein) and protects against atherosclerosis." "not stated",
+     quote 41891978 2026 "Although B-1b cells secrete lower amounts of IgM, they can alleviate metabolic dysregulation in adipose tissue by suppressing the pro-inflammatory responses of M1 macrophages (24,25)." "not stated"],
+   qMouseCapableOfProcess CL_0000821 GO_0002377
+    [quote 16039575 2005 "This resulted from differences in the B-1b subset: the key population found to produce protective PPS-specific antibody in both wild-type and CD19(-/-) mice." "mouse" (some Taxa.mouse),
+     quote 35935999 2022 "The B-1b subtype of B-1 cells secrete IgM to OSE, and unlike B-1a cells, are capable of long-lasting IgM memory." "mouse" (some Taxa.mouse)]])
+
+/-- splenic metallophillic macrophage: lineage, markers, functions -/
+def quoted_CL_0000873 : List Statement × List Statement × List Statement :=
+  ([],
+   [],
+   [qMouseCapableOfProcess CL_0000873 GO_0006909
+    [quote 40289811 2025 "After acute MI, splenic MMMs augment phagocytosis and CCR (C-C motif chemokine receptor) 3 and CCR4 expression, and robustly mobilize to the heart, resulting in marked expansion of cardiac CD169 + Tim4 + LYVE1 low macrophages with an immunomodulatory and proresolving gene signature." "mouse" (some Taxa.mouse)]])
+
+/-- perivascular macrophage: lineage, markers, functions -/
+def quoted_CL_0000881 : List Statement × List Statement × List Statement :=
+  ([],
+   [],
+   [qCapableOfProcess CL_0000881 GO_0006909
+    [quote 40295513 2025 "Under physiological conditions, PVMs contribute to the maintenance of brain homeostasis, including facilitating BBB integrity and performing immune functions such as phagocytosis and antigen presentation [1]." "not stated",
+     quote 43027937 2026 "More recently, perivascular macrophages (PVMs) have earned more attention due to their crucial role in regulating immune surveillance, phagocytic clearance, and antigen presentation [7,8,9]." "not stated"],
+   qMouseCapableOfProcess CL_0000881 GO_0006909
+    [quote 43136732 2026 "Because PVMs exhibit high phagocytic capacity and reside in cerebrospinal fluid-filled perivascular spaces, they were labeled by intracerebroventricular (ICV) administration of fluorescence-conjugated dextran." "mouse" (some Taxa.mouse)]])
+
 /-- thymic cortical macrophage: lineage, markers, functions -/
 def quoted_CL_0000883 : List Statement × List Statement × List Statement :=
   ([],
@@ -182,6 +218,21 @@ def quoted_CL_0000896 : List Statement × List Statement × List Statement :=
     [quote 41299866 2026 "Upon activation, CD4 + T cells express CD69 receptors, which can influence their migration patterns, phenotype, and function during inflammation." "not stated"]],
    [])
 
+/-- central memory CD8-positive, alpha-beta T cell: lineage, markers, functions -/
+def quoted_CL_0000907 : List Statement × List Statement × List Statement :=
+  ([],
+   [],
+   [qCapableOfProcess CL_0000907 GO_0042098
+    [quote 38085779 2023 "Among various subsets of TM cells recognized thus far, CD62L– effector memory CD8+ T (TEM) cells are largely detected in circulation, while CD62L+ central memory CD8+ T (TCM) cells reside in lymphoid organs, persist for longer duration, and have more robust capacity of proliferation during the recall response (6, 7)." "not stated"]])
+
+/-- CD8-positive, CD28-negative, alpha-beta regulatory T cell: lineage, markers, functions -/
+def quoted_CL_0000920 : List Statement × List Statement × List Statement :=
+  ([],
+   [],
+   [qCapableOfProcess CL_0000920 GO_0050777
+    [quote 34335631 2021 "Among other mechanisms, CD8+CD28- Tregs were found to exert their function by induction of tolerance in antigen presenting cells (APC) with subsequent inhibition of CD4+ T cells (7)." "not stated",
+     quote 36721233 2023 "Some studies have shown that immune-senescence CD8+CD28− cells have immunosuppressive functions [21, 22]." "not stated"]])
+
 /-- CD4-positive type I NK T cell secreting interleukin-4: lineage, markers, functions -/
 def quoted_CL_0000927 : List Statement × List Statement × List Statement :=
   ([],
@@ -190,6 +241,68 @@ def quoted_CL_0000927 : List Statement × List Statement × List Statement :=
     [quote 10779745 2000 "They also produce cytokines such as IL-4 and IFN-gamma, and, in regard to IL-4 production, V alpha 24+ CD4+ NKT cells produce more IL-4 than V alpha 24+ DN NKT cells." "human"],
    qMouseCapableOfProcess CL_0000927 GO_0032633
     [quote 10384104 1999 "While the role for CD4+ NK1.1+ T (NKT) cells in influencing this balance has been recognized based on their capacity to produce IL-4, it is unknown how IL-12 is produced in the innate immune system in which they participate." "mouse" (some Taxa.mouse)]])
+
+/-- conventional dendritic cell: lineage, markers, functions -/
+def quoted_CL_0000990 : List Statement × List Statement × List Statement :=
+  ([],
+   [],
+   [qCapableOfProcess CL_0000990 GO_0019882
+    [quote 30352680 2018 "This unique function of cDCs is crucial in the context of cancer, where cDCs take up antigens from tumor cells and present them to T cells within the tumor microenvironment (TME) or after migration to tumor-draining lymph nodes." "not stated",
+     quote 42096330 2026 "Cohesin controls cDC function, such as antigen presentation and expression of co-stimulatory molecules." "not stated"]])
+
+/-- dermal dendritic cell: lineage, markers, functions -/
+def quoted_CL_0001006 : List Statement × List Statement × List Statement :=
+  ([],
+   [],
+   [qCapableOfProcess CL_0001006 GO_0019882
+    [quote 28220120 2017 "These cytokines regulate dermal dendritic cells (dDCs) activation, which migrate to regional lymphoid nodes to present autoantigens to naïve CD4 T (Th0) cells." "human",
+     quote 30036960 2018 "Here, we generate human cutaneous antigen presenting cells-dermal dendritic cells and Langerhans cells-from umbilical cord progenitor cells." "human",
+     quote 42498909 2026 "These signals activate cutaneous antigen-presenting cells, including Langerhans cells and dermal dendritic cells, and initiate antigen-dependent T-cell priming in skin-draining lymph nodes through TCR-MHC recognition and early CD28-CD80/CD86 co-stimulation." "not stated"]])
+
+/-- effector CD8-positive, alpha-beta T cell: lineage, markers, functions -/
+def quoted_CL_0001050 : List Statement × List Statement × List Statement :=
+  ([],
+   [],
+   [qCapableOfProcess CL_0001050 GO_0001913
+    [quote 42625688 2026 "Effector memory/effector CD8+ T cells (TEM/TE) are key antitumor effectors with strong cytolytic activity and high interferon-gamma secretion [47], but ADV therapy often reduces their TME infiltration." "not stated"]])
+
+/-- plasmacytoid dendritic cell, human: lineage, markers, functions -/
+def quoted_CL_0001058 : List Statement × List Statement × List Statement :=
+  ([],
+   [],
+   [qCapableOfProcess CL_0001058 GO_0032607
+    [quote 19851130 2009 "Plasmacytoid dendritic cells (PDCs) have perplexed pathologists for decades, undergoing multiple adjustments in nomenclature as their lineage and functions have been characterized. Although PDCs account for less than 0.1% of peripheral blood mononuclear cells, they serve as a principal source of interferon-alpha and are also known as interferon-I producing cells (IPCs)." "human"]])
+
+/-- effector memory CD8-positive, alpha-beta T cell, terminally differentiated: lineage, markers, functions -/
+def quoted_CL_0001062 : List Statement × List Statement × List Statement :=
+  ([],
+   [],
+   [qCapableOfProcess CL_0001062 GO_0001913
+    [quote 22691956 2012 "Functional analysis showed that CD8 Temra cells have a highly proinflammatory and cytotoxic profile." "human"]])
+
+/-- ILC1, human: lineage, markers, functions -/
+def quoted_CL_0001077 : List Statement × List Statement × List Statement :=
+  ([],
+   [],
+   [qCapableOfProcess CL_0001077 GO_0032609
+    [quote 41639064 2026 "HD ILC1-derived IFNγ partially suppresses the differentiation of CD34 - CD38 + to CD34 - CD38 - cells." "human"],
+   qCapableOfProcess CL_0001077 GO_0032640
+    [quote 41639064 2026 "In contrast, healthy donor (HD) ILC1s-derived TNFα inhibits the leukemic transition from CD34 + CD38 + to CD34 - CD38 + cells and blocks the differentiation of LSCs (CD34 + CD38 - ) into immunosuppressive, macrophage-like leukemia-supporting cells." "human"]])
+
+/-- group 3 innate lymphoid cell, human: lineage, markers, functions -/
+def quoted_CL_0001078 : List Statement × List Statement × List Statement :=
+  ([],
+   [],
+   [qCapableOfProcess CL_0001078 GO_0032626
+    [quote 23453631 2013 "We previously identified human ILC3 distinguished by interleukin-22 (IL-22) secretion." "human",
+     quote 42847415 2026 "Unlike ILC2, which produce and rely on PGD 2 , ILC3 produced PGE 2 , which stimulated their release of IL-17F and IL-22." "human"]])
+
+/-- group 2 innate lymphoid cell, human: lineage, markers, functions -/
+def quoted_CL_0001081 : List Statement × List Statement × List Statement :=
+  ([],
+   [],
+   [qCapableOfProcess CL_0001081 GO_0032634
+    [quote 24778151 2014 "Group 1 ILCs (ILC1s) produce interferon γ and depend on Tbet, group 2 ILCs (ILC2s) produce type 2 cytokines like interleukin-5 (IL-5) and IL-13 and require GATA3, and group 3 ILCs (ILC3s) include lymphoid tissue inducer cells, produce IL-17 and/or IL-22, and are dependent on RORγt." "not stated"]])
 
 /-- B cell, CD19-positive: lineage, markers, functions -/
 def quoted_CL_0001201 : List Statement × List Statement × List Statement :=
@@ -205,6 +318,16 @@ def quoted_CL_0001201 : List Statement × List Statement × List Statement :=
      quote 42653236 2026 "The total B cell population is typically identified by the expression of the CD19 lineage marker, along with the absence of the T cell marker CD3 (CD3-CD19+) [24]." "human",
      quote 42731913 2026 "CD19 is expressed on B cells from an early stage and in most B-cell malignancies, but not in hematopoietic stem cells or other normal tissues, thereby making it an attractive therapeutic target for the treatment of patients with relapsed or refractory (R/R) large B-cell lymphomas." "human"]],
    [])
+
+/-- intermediate monocyte: lineage, markers, functions -/
+def quoted_CL_0002393 : List Statement × List Statement × List Statement :=
+  ([],
+   [],
+   [qCapableOfProcess CL_0002393 GO_0001816
+    [quote 29246797 2018 "These results identify an important role for human intermediate monocytes in the production of IL-1β, which contributes to the immunopathology observed in cutaneous leishmaniasis patients." "human",
+     quote 35164829 2022 "However, this finding is interesting because previous studies have shown that intermediate monocytes primarily produce TNFα while classical monocytes primarily produce IL-6 [39, 40]." "human"],
+   qCapableOfProcess CL_0002393 GO_0019882
+    [quote 41082302 2026 "Intermediate monocytes, responsible for T cell proliferation and stimulation, exhibit a high degree of major histocompatibility complex (MHC) Class II processing and antigen presentation [18]." "not stated"]])
 
 /-- mature T cell: lineage, markers, functions -/
 def quoted_CL_0002419 : List Statement × List Statement × List Statement :=
@@ -271,6 +394,6 @@ def quoted_CL_0009113 : List Statement × List Statement × List Statement :=
    qCapableOfProcess CL_0009113 GO_0002921
     [quote 29769249 2018 "T follicular regulatory (Tfr) cells are a population of CD4 + T cells that express regulatory T cell markers and have been shown to suppress humoral immunity." "human"]])
 
-#guard ((quoted_CL_0000041.1 ++ quoted_CL_0000041.2.1 ++ quoted_CL_0000041.2.2) ++ (quoted_CL_0000094.1 ++ quoted_CL_0000094.2.1 ++ quoted_CL_0000094.2.2) ++ (quoted_CL_0000442.1 ++ quoted_CL_0000442.2.1 ++ quoted_CL_0000442.2.2) ++ (quoted_CL_0000451.1 ++ quoted_CL_0000451.2.1 ++ quoted_CL_0000451.2.2) ++ (quoted_CL_0000576.1 ++ quoted_CL_0000576.2.1 ++ quoted_CL_0000576.2.2) ++ (quoted_CL_0000583.1 ++ quoted_CL_0000583.2.1 ++ quoted_CL_0000583.2.2) ++ (quoted_CL_0000624.1 ++ quoted_CL_0000624.2.1 ++ quoted_CL_0000624.2.2) ++ (quoted_CL_0000775.1 ++ quoted_CL_0000775.2.1 ++ quoted_CL_0000775.2.2) ++ (quoted_CL_0000789.1 ++ quoted_CL_0000789.2.1 ++ quoted_CL_0000789.2.2) ++ (quoted_CL_0000794.1 ++ quoted_CL_0000794.2.1 ++ quoted_CL_0000794.2.2) ++ (quoted_CL_0000798.1 ++ quoted_CL_0000798.2.1 ++ quoted_CL_0000798.2.2) ++ (quoted_CL_0000807.1 ++ quoted_CL_0000807.2.1 ++ quoted_CL_0000807.2.2) ++ (quoted_CL_0000808.1 ++ quoted_CL_0000808.2.1 ++ quoted_CL_0000808.2.2) ++ (quoted_CL_0000809.1 ++ quoted_CL_0000809.2.1 ++ quoted_CL_0000809.2.2) ++ (quoted_CL_0000814.1 ++ quoted_CL_0000814.2.1 ++ quoted_CL_0000814.2.2) ++ (quoted_CL_0000883.1 ++ quoted_CL_0000883.2.1 ++ quoted_CL_0000883.2.2) ++ (quoted_CL_0000896.1 ++ quoted_CL_0000896.2.1 ++ quoted_CL_0000896.2.2) ++ (quoted_CL_0000927.1 ++ quoted_CL_0000927.2.1 ++ quoted_CL_0000927.2.2) ++ (quoted_CL_0001201.1 ++ quoted_CL_0001201.2.1 ++ quoted_CL_0001201.2.2) ++ (quoted_CL_0002419.1 ++ quoted_CL_0002419.2.1 ++ quoted_CL_0002419.2.2) ++ (quoted_CL_0002465.1 ++ quoted_CL_0002465.2.1 ++ quoted_CL_0002465.2.2) ++ (quoted_CL_0002476.1 ++ quoted_CL_0002476.2.1 ++ quoted_CL_0002476.2.2) ++ (quoted_CL_0009111.1 ++ quoted_CL_0009111.2.1 ++ quoted_CL_0009111.2.2) ++ (quoted_CL_0009112.1 ++ quoted_CL_0009112.2.1 ++ quoted_CL_0009112.2.2) ++ (quoted_CL_0009113.1 ++ quoted_CL_0009113.2.1 ++ quoted_CL_0009113.2.2)).all Statement.taxonConsistent
+#guard ((quoted_CL_0000041.1 ++ quoted_CL_0000041.2.1 ++ quoted_CL_0000041.2.2) ++ (quoted_CL_0000094.1 ++ quoted_CL_0000094.2.1 ++ quoted_CL_0000094.2.2) ++ (quoted_CL_0000442.1 ++ quoted_CL_0000442.2.1 ++ quoted_CL_0000442.2.2) ++ (quoted_CL_0000451.1 ++ quoted_CL_0000451.2.1 ++ quoted_CL_0000451.2.2) ++ (quoted_CL_0000576.1 ++ quoted_CL_0000576.2.1 ++ quoted_CL_0000576.2.2) ++ (quoted_CL_0000583.1 ++ quoted_CL_0000583.2.1 ++ quoted_CL_0000583.2.2) ++ (quoted_CL_0000624.1 ++ quoted_CL_0000624.2.1 ++ quoted_CL_0000624.2.2) ++ (quoted_CL_0000775.1 ++ quoted_CL_0000775.2.1 ++ quoted_CL_0000775.2.2) ++ (quoted_CL_0000787.1 ++ quoted_CL_0000787.2.1 ++ quoted_CL_0000787.2.2) ++ (quoted_CL_0000789.1 ++ quoted_CL_0000789.2.1 ++ quoted_CL_0000789.2.2) ++ (quoted_CL_0000794.1 ++ quoted_CL_0000794.2.1 ++ quoted_CL_0000794.2.2) ++ (quoted_CL_0000798.1 ++ quoted_CL_0000798.2.1 ++ quoted_CL_0000798.2.2) ++ (quoted_CL_0000807.1 ++ quoted_CL_0000807.2.1 ++ quoted_CL_0000807.2.2) ++ (quoted_CL_0000808.1 ++ quoted_CL_0000808.2.1 ++ quoted_CL_0000808.2.2) ++ (quoted_CL_0000809.1 ++ quoted_CL_0000809.2.1 ++ quoted_CL_0000809.2.2) ++ (quoted_CL_0000814.1 ++ quoted_CL_0000814.2.1 ++ quoted_CL_0000814.2.2) ++ (quoted_CL_0000821.1 ++ quoted_CL_0000821.2.1 ++ quoted_CL_0000821.2.2) ++ (quoted_CL_0000873.1 ++ quoted_CL_0000873.2.1 ++ quoted_CL_0000873.2.2) ++ (quoted_CL_0000881.1 ++ quoted_CL_0000881.2.1 ++ quoted_CL_0000881.2.2) ++ (quoted_CL_0000883.1 ++ quoted_CL_0000883.2.1 ++ quoted_CL_0000883.2.2) ++ (quoted_CL_0000896.1 ++ quoted_CL_0000896.2.1 ++ quoted_CL_0000896.2.2) ++ (quoted_CL_0000907.1 ++ quoted_CL_0000907.2.1 ++ quoted_CL_0000907.2.2) ++ (quoted_CL_0000920.1 ++ quoted_CL_0000920.2.1 ++ quoted_CL_0000920.2.2) ++ (quoted_CL_0000927.1 ++ quoted_CL_0000927.2.1 ++ quoted_CL_0000927.2.2) ++ (quoted_CL_0000990.1 ++ quoted_CL_0000990.2.1 ++ quoted_CL_0000990.2.2) ++ (quoted_CL_0001006.1 ++ quoted_CL_0001006.2.1 ++ quoted_CL_0001006.2.2) ++ (quoted_CL_0001050.1 ++ quoted_CL_0001050.2.1 ++ quoted_CL_0001050.2.2) ++ (quoted_CL_0001058.1 ++ quoted_CL_0001058.2.1 ++ quoted_CL_0001058.2.2) ++ (quoted_CL_0001062.1 ++ quoted_CL_0001062.2.1 ++ quoted_CL_0001062.2.2) ++ (quoted_CL_0001077.1 ++ quoted_CL_0001077.2.1 ++ quoted_CL_0001077.2.2) ++ (quoted_CL_0001078.1 ++ quoted_CL_0001078.2.1 ++ quoted_CL_0001078.2.2) ++ (quoted_CL_0001081.1 ++ quoted_CL_0001081.2.1 ++ quoted_CL_0001081.2.2) ++ (quoted_CL_0001201.1 ++ quoted_CL_0001201.2.1 ++ quoted_CL_0001201.2.2) ++ (quoted_CL_0002393.1 ++ quoted_CL_0002393.2.1 ++ quoted_CL_0002393.2.2) ++ (quoted_CL_0002419.1 ++ quoted_CL_0002419.2.1 ++ quoted_CL_0002419.2.2) ++ (quoted_CL_0002465.1 ++ quoted_CL_0002465.2.1 ++ quoted_CL_0002465.2.2) ++ (quoted_CL_0002476.1 ++ quoted_CL_0002476.2.1 ++ quoted_CL_0002476.2.2) ++ (quoted_CL_0009111.1 ++ quoted_CL_0009111.2.1 ++ quoted_CL_0009111.2.2) ++ (quoted_CL_0009112.1 ++ quoted_CL_0009112.2.1 ++ quoted_CL_0009112.2.2) ++ (quoted_CL_0009113.1 ++ quoted_CL_0009113.2.1 ++ quoted_CL_0009113.2.2)).all Statement.taxonConsistent
 
 end BioLean.Immune.CL

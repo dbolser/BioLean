@@ -41,13 +41,12 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | id | goal | measure | now |
 |---|---|---|---|
 | G1 | Formalise 90 percent of A-level biology in Lean | share of AQA 7402 knowledge rows (`data/alevel/spec.tsv`) whose claims all compile and, read back in English, say the whole row. OCR A and 200 mark-scheme points are checks we do not tune to | 95.7 percent: 288 of 301 AQA knowledge rows said whole by their compiled claims read back in English; 11 in part, 1 not at all, 1 with no claim (`scripts/coverage/g1.py`, Haiku judge, each row the vote of 3 draws since G1.12f; the 18 rows whose draws split on whole take one Opus draw since G1.12h, `docs/g1-judge.md`). Every heading row is pinned since G1.13f, h (121 rows, 780 facts); the claims state 759 of them. 4,889 claims on 2,826 terms, 2,124 local, no claim has evidence yet. Of the 13 rows not whole: 3.1's 7 (6 pinned, G1.4c; 3.1.4.2-6 no claim, G1.9l), 3.3.1-1 (quotient, G1.9i), 3.3.2-9 and -10 (method, G1.13l), 3.6.1.2-1, 3.6.4.3-3 and 3.8.4.3-2 (facts stronger than the biology, G1.13n). 86.0 percent before G1.13f, h; 76.1 before G1.13k; 64.8 before G1.13j; 67.1 before G1.13d, e, g and 69.8 before G1.13b, c. Before G1.4: 0.3 percent |
-| G2 | Capture 90 percent of human immunology, with evidence, in a formal model | the lowest of five shares, each stated in Lean with a paper: immune cells (CL, 576), processes (GO, 662), genes (GO annotation, 1,364), reactions (Reactome, 1,917), inborn errors (IUIS, 559); lists in `data/immunology/` | 20.1 percent, set by cells: cells 116 of 576 (20.1; 97 without mouse evidence), processes 258 of 662 (39.0), genes 1,364 of 1,364 (by construction), reactions 1,894 of 1,917 (98.8; 1,677 in full since G2.8b, 144 of them through a ChEBI class; 1,573 after G2.8c, 1,399 after G2.8f, 505 before), inborn errors 466 of 559 (83.4). PRs 29 to 35, 39, 43, 48, 49, 51, 52, 54, 55, 57, 66, 71, 72, 78, 83, 84, 86, 95, 97 and 105 |
+| G2 | Capture 90 percent of human immunology, with evidence, in a formal model | the lowest of five shares, each stated in Lean with a paper: immune cells (CL, 576), processes (GO, 662), genes (GO annotation, 1,364), reactions (Reactome, 1,917), inborn errors (IUIS, 559); lists in `data/immunology/` | 22.7 percent, set by cells: cells 131 of 576 (22.7; 111 without mouse evidence; 116 before G2.17e, PR 120), processes 258 of 662 (39.0), genes 1,364 of 1,364 (by construction), reactions 1,894 of 1,917 (98.8; 1,677 in full since G2.8b, 144 of them through a ChEBI class; 1,573 after G2.8c, 1,399 after G2.8f, 505 before), inborn errors 466 of 559 (83.4). PRs 29 to 35, 39, 43, 48, 49, 51, 52, 54, 55, 57, 66, 71, 72, 78, 83, 84, 86, 95, 97 and 105 |
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 0 of 100 small. Checklists follow Dan's D3, D4, D6, D12 and D13 rules since PR 102. Parkinson's lowest share 15.8 percent (steps, 6 of 38); symptoms 17 of 58 (29.3; 124 before D4), genes 11 of 39 (28.2; Open Targets at 0.7, D12), treatments 18 of 27 (66.7). Rheumatoid arthritis (second model, DisMech skeleton): lowest 34.7 percent (genes 25 of 72, G3.8f, PR 112); symptoms 13 of 36 (36.1), treatments 26 of 33 (78.8; D6 took 22 DailyMed-only drugs off), steps 13 of 16 (81.2). Small: 21 have checklists, all 21 complete since D3 swapped 8; 11 have a model (8 at 0 since G3.15, unsearched). Atypical HUS lowest 81.0 percent (symptoms 17 of 21); genes 7 of 7, treatment 1 of 1, steps 8 of 8 (G3.12h). Sickle cell lowest 0 percent (genes 0 of 1, treatments 0 of 7); symptoms 10 of 28, steps 7 of 7. Hemophilia A lowest 0 percent (genes 0 of 1, treatments 0 of 19); symptoms 2 of 24, steps 3 of 6. Type 2 diabetes (third large model, DisMech skeleton): lowest 0.4 percent (genes 1 of 243); symptoms 2 of 3 (66.7), treatments 22 of 41 (53.7), steps 8 of 13 (61.5) after G3.8i (PR 111) |
 
 ## In progress
 
 - G3.8c Asthma genes and treatments: Neon, delegated thread, resumed 2026-12-13 11:00 UTC from `t3/asthma-join-links`.
-- G2.17e Candidate functions for marker-defined cells, validation sample: Neon, delegated thread, started 2026-12-13 11:43 UTC.
 - G3.15b Friedreich ataxia evidence search: Opus (personal), delegated thread, started 2026-12-13 12:4x UTC.
 - G3.16a and G3.16b Parkinson's step link search: Opus (personal), delegated thread, started 2026-12-13 12:53 UTC, branch `t3/parkinsons-step-links` (Ready entries below are its task).
 
@@ -244,11 +243,26 @@ Days 1 to 3:
   PMID 43105717): are engineered cells the CL cell? Mature cDC's human quote says "mature CD208+ DCs" (PMID 41410751),
   not conventional DCs by name. Splenic marginal zone macrophage's PMID 3888828 is mouse by its antibody (ER-TR9), not
   by its abstract's words (`cell_function_species.tsv`).
-- **G2.17e The other 160 cells have no function in their definition** (step out first; from G2.17b). Rule 4 is spent
-  for them (G2.17, G2.17b). Most are marker-defined subsets (CD38-positive naive B cell, DN2b thymocyte). Before any
-  search, ask Dan whether a marker-defined subset may take its parent's function (the is_a question under Blocked): it
-  would cover most of the 160 at once. **D9 (Dan, 2026-12-13) answered it: no stand-in from a parent or child; each
-  cell needs its own quote.** G2.17h's candidate route (hand-pinned GO process, cell-mode search) is the way in.
+- **G2.17e The other 148 CL-marker cells with no function in their definition (batch 2+)** (bulk; from G2.17e sample).
+  **Rule 4 step-out (2026-12-13, Neon):** across all 171 cells with lineage, marker and paper but no function (163
+  CL-marker + 8 HuBMAP-only), `cl-full.obo` and `cl-plus.obo` (v2026-11-13) have **0** `capable_of` (`RO:0002215`),
+  `capable_of_part_of` (`RO:0002216`) or `participates_in` (`RO:0000056`) axioms; `go-plus.json.gz` references 3 and
+  `go-basic.obo` labels match 4, all `"X differentiation"` terms excluded under G2.17f. Hand-pinning in
+  `cell_function_candidates.tsv` + cell-mode search (G2.17h route) is required.
+  **Rule 5 validation sample (2026-12-13, Neon):** 20 cells pinned (40 GO processes), run via `--pending` ($0 API;
+  Europe PMC fetch ~47 min at 5 workers). **15 of 20 (75%)** gained a confirmed sound quote (29 kept of 34 first-pass
+  sound; 5 rejected on strict D9/scope audit); 5 got none (central/effector memory CD4+ T, effector memory CD8+ T,
+  effector CD4+ T, IgM memory B) because papers named broader/narrower subsets. **Verdict:** cheap/pending-route
+  extraction + strict D9/scope audit is good enough for bulk batches of 20–30 cells.
+  **Next:** pin and search the next 20–30 named/marker subsets from the remaining 148 CL-marker cells (start with
+  naive B cell, naive T cell, naive CD8+ T cell, class switched/unswitched memory B cell, CD14+ monocyte, classical
+  monocyte, lymph node/splenic white pulp macrophage, exhausted CD4/CD8 T cells, CD8+ CD103+ lung TRM, NKp44+/- ILC3,
+  mature/immature dermal & interstitial DCs, uterine NK1, mature NKT human), rerun the 5 missed sample cells with
+  `PUB_TYPE:review` and `--max-papers 48`, and optionally run an Opus batch recheck on the 29 Neon-checked quotes.
+- **G2.7 note from G2.17e:** 29 candidate-function quotes added across 15 cells (checked by Gemini 4 Neon; Opus batch
+  recheck optional from cache). Check `group 2 innate lymphoid cell, human` (PMID 24778151, review titled "Human innate
+  lymphoid cells", quote has `species: not stated`) and `effector CD8-positive, alpha-beta T cell` (PMID 42625688,
+  writes `"Effector memory/effector CD8+ T cells (TEM/TE)"`).
 - **G2.17f Is "X cell differentiation" a function of X?** (tiny decision; from G2.17c). It would add immature B
   cell and mature conventional dendritic cell (share 83 to 85, human papers). go-plus says differentiation results in
   the features of X, so X is the product; G2.17c leaves these out. Only worth it with a precursor-to-cell link instead.
