@@ -4,7 +4,7 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
 
 ## 2026-12-13 (PR 144, G2.17e batch 4: candidate-reviews on 31 queued statements + 25 CL-marker cells)
 
-- **Cells share 162 to 177 of 576 (28.1 to 30.7 percent; 140 to 149 without mouse evidence); G2 moves with it.**
+- **Cells share 162 to 175 of 576 (28.1 to 30.4 percent; 140 to 147 without mouse evidence); G2 moves with it.**
 - **`candidate-reviews` round (31 queued unconfirmed statements, `PUB_TYPE:review --max-papers 48 --per-query 12`).**
   5 earlier batch-1 review statements hit cache; 26 newly searched (`--pending` route, Gemini 4 Neon, $0 API, 0 swapped
   answers held back). **8 newly confirmed cells** (12 quotes kept of 15 checked; 3 rejected under strict D9/scope on
@@ -19,8 +19,17 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
   `CD11c-low plasmacytoid dendritic cell` [mouse], `CD115-positive monocyte` [mouse], `immature NK T cell stage II,
   mouse` [mouse], and `gamma-delta thymocyte` [mouse]. 18 missed batch-4 cells are queued in
   `cell_candidate_review_links.json` (49 total unconfirmed).
-- **Total gain:** +15 cells (+9 without mouse evidence, +6 mouse); 102 CL-marker cells with no function remain (35
+- **Total gain:** +13 cells (+7 without mouse evidence, +6 mouse); 104 CL-marker cells with no function remain (37
   pinned, 67 unpinned).
+- **Review fix (Codex on PR 144): 2 of the 7 batch-4 quotes were about another population; rejected in
+  `cell_quotes_rejected.tsv`, regenerated from cache with no model calls.** `CD56-positive, CD161-positive immature
+  natural killer cell, human` (CL:0002338, PMID 9858524): the paper calls its cytotoxic CD3-/CD161+/CD56+ cells mature
+  NK cells and sets them against CD161+/CD56- immature cells; nothing shows the CD117+ immature subset CL defines, and
+  shared markers do not make it the same population (D9). A scan of the other 14 cells found one more:
+  `CD34-negative, CD56-positive, CD117-positive innate lymphoid cell, human` (CL:0001073, PMID 33467134) quotes stage 4a
+  RORgt+ IL-22-producing ILC3s, a narrower population, with CD34 unstated (a child stand-in, D9). The other 13 name
+  their own cell; `immature NK T cell stage II, mouse` holds because its quote covers the CD24-low CD44-low iNKT stage
+  CL defines (the paper calls it stage 1). Both statements are requeued (51 in `cell_candidate_review_links.json`).
 
 ## 2026-12-13 (PR 142, G3.4b and G3.15d: a step's one term names it only when a person says so)
 
@@ -49,6 +58,35 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
 - **One join now rests on a reading.** EOMES's quotes say it raises leukocyte activation; with step 15 local, its claim
   is "raises synovial cellular heterogeneity" (DisMech's activated synovial subsets). Left: Smith-Lemli-Opitz's 7-DHC
   accumulation step links to serum 7-DHC, one ChEBI term at both ends (a step to a biomarker, not two steps).
+
+## 2026-12-13 (PR 141, G3.13e: Parkinson's raphe link, depression by serotonin, hyposmia)
+
+- **Parkinson's symptoms 19 to 21 of 58 (depression, hyposmia); steps 20 to 21 of 38 (serotonergic raphe neuron
+  loss); lowest share 32.8 to 35.9 percent, now genes (14 of 39).** Replaces PR 138, which GitHub closed when PR 137's
+  branch was deleted; regenerated on PR 137's review fixes from cache, no new search, same results.
+- **A hand link joins DisMech's raphe step to the model**: raphe neuron loss lowers serotonergic transmission (2
+  papers, both stated: median raphe loss denervates the neuraxis; raphe lesions deplete 5-HT in rats), so the anxiety,
+  fatigue and new depression links chain back to step 11.
+- **Depression by the serotonergic route settles at 6 papers**, 5 of them hedged ("may contribute"), which the
+  meaning ("underlies or correlates with") allows. **2 of the 3 new links rest on hedged quotes** (depression; hyposmia,
+  1 stated of 3); without the hedges neither reaches 2 papers.
+- **Opus on Haiku's turn-downs again found papers** (hyposmia: 9 papers called sound of 22 turned-down quotes), but Opus
+  also accepted "olfactory dysfunction" for hyposmia, a broader target it had turned down as "olfactory deficits" in
+  G3.13d; 5 papers were rejected by hand for that. 3 kept, 2 hedged (correlation, "biological rationale").
+- **Stooped posture, glabellar reflex, hypometric saccades and neurogenic bladder are off the 58** (D4, D6: atypical
+  syndromes only), so they were not searched. `docs/g3-joins.md`, "G3.13e".
+- **Review fix (Codex): the correlation rule now applies to evidence against as well as for.** Depression's meaning
+  accepts correlation and SERT imaging, but Haiku had turned down correlations both ways (the checker's general rule
+  says an association is not the link), and Opus had read only Haiku's sound quotes. Opus read the other 8: 4 more
+  quotes for (raphe loss worse in depressed than non-depressed patients, twice; one hedged review) and both quotes
+  against are sound: in PRKN carriers "greater severity of depressive symptoms ... were paradoxically associated with
+  higher [11C]DASB binding" (PMID 41606302), and a review: "increased SERT binding is linked with severe depressive
+  symptomatology" (PMID 42244206). That paper's conclusion ("serotonergic dysfunction ... linked to ... particularly
+  depression") was rejected as support by hand: the link it names is that same reversed correlation. **Depression: 7
+  papers for, 2 against; the link goes from established to unsupported** (belief 0.77, disbelief 0.17; not
+  contested). Caveat: the review explains the finding by SERT upregulation in depression on top of serotonergic
+  denervation, so higher SERT binding need not mean more serotonin. Hyposmia's one quote against fails on its
+  target (alpha-synuclein expression, not aggregation), as 3 quotes for do: no stricter rule there.
 
 ## 2026-12-13 (G3.12k: atypical HUS reaches the G3 bar)
 

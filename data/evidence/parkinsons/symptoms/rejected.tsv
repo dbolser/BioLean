@@ -1,17 +1,23 @@
-link	pmid	reason	by
-S-parkinsonism	42873566	names a shuffling, rigid gait, not the parkinsonian syndrome	Opus 5.5 review, G3.13
-S-lewyBodies	29969391	says "these human brain inclusions", never Lewy bodies	Opus 5.5 review, G3.13
-S-dementia	20563819	hedged ("one study showed a weak correlation") and about cognitive decline, not dementia	Opus 5.5 review, G3.13
-S-pillRollingTremor	42710366	says parkinsonian tremor, never pill-rolling tremor (HP:0025387)	Codex review of PR 47
-S-pillRollingTremor	42823256	says tremor, never pill-rolling tremor (HP:0025387)	Codex review of PR 47
-S-pillRollingTremor	41776187	says parkinsonian tremor, never pill-rolling tremor (HP:0025387)	Codex review of PR 47
-S-dementia	33272323	says cognitive decline, not dementia	Codex review of PR 47
-S-akinesia	40966690	never names akinesia, and is about psychomotor retardation, not Parkinson's disease	Opus 5.5, same rule as the Codex review of PR 47
-S-pillRollingTremor	23404337	says resting tremor, never pill-rolling tremor (HP:0025387)	Opus 5.5, same rule as the Codex review of PR 47 (G3.13b)
-S-pillRollingTremor	42255498	says Parkinson tremor, never pill-rolling tremor (HP:0025387)	Opus 5.5, same rule as the Codex review of PR 47 (G3.13b)
-S-pillRollingTremor	23129312	says Parkinsonian tremor, never pill-rolling tremor (HP:0025387)	Opus 5.5, same rule as the Codex review of PR 47 (G3.13b)
-S-sleepDisturbance	43063131	dermal alpha-synuclein seeding found alongside RBD, a biomarker, not pathology causing the sleep disturbance	Opus 5.5 recheck, G3.13c
-S-dyskinesia	42086052	levodopa causing dyskinesia appears only in the name "levodopa-induced dyskinesia"; the claim is that it is a complication	Opus 5.5 recheck, G3.13c
-S-sleepDisturbance	41705367	an independent cause of RBD does not refute that aggregation raises sleep disturbance; both routes can coexist	Codex review of PR 74, G3.13c
-S-hyposmia	27503075	says "olfactory deficits" (a mouse model), never hyposmia itself (HP:0004409)	Opus 5.5 recheck, G3.13d
-S-anosmia	42441366	lists hyposmia or anosmia beside olfactory bulb alpha-synuclein pathology without saying the pathology causes it	Opus 5.5 recheck, G3.13d
+link	pmid	reason	by	quote
+S-parkinsonism	42873566	names a shuffling, rigid gait, not the parkinsonian syndrome	Opus 5.5 review, G3.13	
+S-lewyBodies	29969391	says "these human brain inclusions", never Lewy bodies	Opus 5.5 review, G3.13	
+S-dementia	20563819	hedged ("one study showed a weak correlation") and about cognitive decline, not dementia	Opus 5.5 review, G3.13	
+S-pillRollingTremor	42710366	says parkinsonian tremor, never pill-rolling tremor (HP:0025387)	Codex review of PR 47	
+S-pillRollingTremor	42823256	says tremor, never pill-rolling tremor (HP:0025387)	Codex review of PR 47	
+S-pillRollingTremor	41776187	says parkinsonian tremor, never pill-rolling tremor (HP:0025387)	Codex review of PR 47	
+S-dementia	33272323	says cognitive decline, not dementia	Codex review of PR 47	
+S-akinesia	40966690	never names akinesia, and is about psychomotor retardation, not Parkinson's disease	Opus 5.5, same rule as the Codex review of PR 47	
+S-pillRollingTremor	23404337	says resting tremor, never pill-rolling tremor (HP:0025387)	Opus 5.5, same rule as the Codex review of PR 47 (G3.13b)	
+S-pillRollingTremor	42255498	says Parkinson tremor, never pill-rolling tremor (HP:0025387)	Opus 5.5, same rule as the Codex review of PR 47 (G3.13b)	
+S-pillRollingTremor	23129312	says Parkinsonian tremor, never pill-rolling tremor (HP:0025387)	Opus 5.5, same rule as the Codex review of PR 47 (G3.13b)	
+S-sleepDisturbance	43063131	dermal alpha-synuclein seeding found alongside RBD, a biomarker, not pathology causing the sleep disturbance	Opus 5.5 recheck, G3.13c	
+S-dyskinesia	42086052	levodopa causing dyskinesia appears only in the name "levodopa-induced dyskinesia"; the claim is that it is a complication	Opus 5.5 recheck, G3.13c	
+S-sleepDisturbance	41705367	an independent cause of RBD does not refute that aggregation raises sleep disturbance; both routes can coexist	Codex review of PR 74, G3.13c	
+S-hyposmia	27503075	says "olfactory deficits" (a mouse model), never hyposmia itself (HP:0004409)	Opus 5.5 recheck, G3.13d	
+S-anosmia	42441366	lists hyposmia or anosmia beside olfactory bulb alpha-synuclein pathology without saying the pathology causes it	Opus 5.5 recheck, G3.13d	
+S-hyposmia	24554308	says "olfactory dysfunction", a broader target than hyposmia (HP:0004409), as 27503075 (PR 47 rule)	Opus 5.5 review, G3.13e	
+S-hyposmia	28831680	says "olfactory dysfunction", a broader target than hyposmia (HP:0004409), as 27503075 (PR 47 rule)	Opus 5.5 review, G3.13e	
+S-hyposmia	39499184	says "olfactory dysfunction", a broader target than hyposmia (HP:0004409), as 27503075 (PR 47 rule)	Opus 5.5 review, G3.13e	
+S-hyposmia	41299532	says "olfactory dysfunction", a broader target than hyposmia (HP:0004409), as 27503075 (PR 47 rule)	Opus 5.5 review, G3.13e	
+S-hyposmia	40150062	says "olfactory dysfunction", a broader target than hyposmia (HP:0004409), as 27503075 (PR 47 rule)	Opus 5.5 review, G3.13e	
+S-depressionSerotonin	41606302	the "link" to depression in this conclusion is the paper's own result that higher [11C]DASB binding correlated with higher Beck Depression Inventory scores (abstract), which runs against serotonergic loss underlying depression; the result counts against (S-depressionSerotonin-11), not this sentence for	Opus 5.5 review of the Codex finding on PR 141, G3.13e	PRKN-PD is characterized by widespread serotonergic dysfunction, which is independent of dopaminergic degeneration and linked to key non-motor symptoms, particularly depression.
