@@ -51,6 +51,11 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## Ready
 
+- **D-tasks: carry out Dan's 2026-12-13 decisions** (see "Decided (Dan, 2026-12-13)"). Suggested grouping, one PR
+  each: (i) D4 + D6 + D12 + D13 + D3 checklist rules in `build_disease_data.py`, re-run g3.py; (ii) D1 + D5 + D14
+  "beside the share" columns in g3.py; (iii) D7 + D15 + D8 + D10 in the G2 scripts; (iv) D11 protein form in the core
+  (Opus, with tests); (v) D16 = G1.13b to h (bulk, merge route); (vi) D17 Kimball import and re-basing.
+
 - **G1.12g Retire stale selector choices** (tiny; from G1.12d). A kept choice never leaves while the row's text is
   unchanged, so a weak early pick stays. Before a big rewrite of a section's claims, run
   `select_claims.py run --fresh --rows ...` on that section only and rejudge, rather than all 301 rows.
@@ -388,124 +393,45 @@ Any time:
 
 ## Blocked on Dan
 
-- **May a gene join a disease by its association alone (from G3.8d)?** RA's gene checklist is Open Targets genetic
-  association, and G3's design joins a gene only to a step it acts on (`docs/g3-joins.md`, "The design"). GO places 29
-  of 72 RA genes on a step; the other 43 have no route, so genes stall near 40 percent. GWAS Catalog gives 56 of 72 RA
-  genes 2 or more association papers. Options: (a) keep the step rule, honest and slow (my pick: the association is
-  the checklist's own evidence, so counting it measures nothing); (b) let a statement *gene is associated with the
-  disease* with 2 GWAS papers count, genes about 78 percent at once (and similar for asthma and CAD); (c) count it
-  beside the share, not in it.
-
-- **May heading rows without pinned facts take G1.12j's recipe (from G1.12k)?** G1.12j and k turned 13 heading rows of
-  3.2 to 3.8 whole by writing the claims Opus's reason named; rows without pinned facts are judged as plain rows. Most
-  of the other 87 heading rows of 3.2 to 3.8 could go the same way, a section at a time, without waiting for G1.13's
-  required facts (also under Blocked). Catch: the judge then reads "a topic" against claims, looser than a fact list,
-  so G1 would rise faster than the fact-based route allows. Options: go ahead (task G1.12m, bulk), or keep headings for
-  pinned facts and stop the recipe after G1.12l.
-
-- **8 of the 21 small diseases with a drug can never reach G3's bar (from G3.12b).** A disease counts only when all
-  four checklists are imported. Cholera, HIV, influenza, measles and poliomyelitis have no gene import (no Mendelian
-  gene, and Open Targets has none at 0.7 or no record); atherosclerosis, pulmonary emphysema and pulmonary fibrosis
-  have no DisMech file (atherosclerosis has no symptoms either). Options: count an infection on three checklists, or
-  host susceptibility genes below the 0.7 cut; take idiopathic pulmonary fibrosis's DisMech file for pulmonary
-  fibrosis though MONDO files it elsewhere; or swap these 8 for small diseases with full imports. Until then, G3.12d
-  works on the 13 complete ones.
-- **Should Parkinson's symptom checklist keep the atypical subtypes' own signs (from G3.13c)?** All 124 terms come
-  from HPO's annotations of 23 subtypes. 66 come only from atypical monogenic syndromes (Kufor-Rakeb, PLA2G6, FBXO7,
-  CLN12, DNAJC6, SYNJ1, VPS13C, PARK25), and 41 of those are not Parkinson's features (spastic paraplegia, gaze
-  palsy, intellectual disability, raised creatine kinase, talipes...): no step of the model reaches them, so the ceiling
-  is 83 of 124 (67 percent) and 90 percent is out of reach. 18 more sit under a joined parent (the is_a question
-  below; 19 to at most 37). No source joins many at once (DisMech, HPO's papers and Monarch checked). Options: keep it
-  (Parkinson's G3 stays below 90 percent), drop terms annotated only to atypical syndromes (58 left), or model those
-  syndromes' own steps. `docs/g3-joins.md`, "Step out". The measure is unchanged until you decide.
-- **May a narrow sign inherit its parent syndrome's link (from G3.13b)?** 13 Parkinson's symptoms stay one paper
-  short or below after 48 papers a link (micrographia, hypomimic face, shuffling gait, pill-rolling tremor and 9
-  more): papers explain parkinsonism, rarely its signs. If a joined link ("circuit dysfunction raises parkinsonism")
-  could stand for the signs below it in HPO's is_a tree, several would join at once (count them against HPO first).
-  Rule now: the quote must name the symptom itself (PR 47 review). Keep it, or allow is_a inheritance?
-  G3.13d adds the reverse case: quotes that name the parent (olfactory dysfunction, overactive bladder, detrusor
-  overactivity) for a narrow checklist term (hyposmia, anosmia, neurogenic bladder, nocturia, urinary incontinence).
-  Haiku found such quotes for hyposmia in 3 papers and Opus turned them down by the rule; allowing them would likely
-  join hyposmia and anosmia.
-- **Override IUIS's OMIM id for TRAF3 haploinsufficiency (from G2.9g, PR 49)?** IUIS gives OMIM 614849, which HPO
-  annotates with herpes simplex encephalitis; 621096 carries the autoimmunity. Overriding it (a small hand-correction
-  file) would also let TRAF3's encephalitis row take 614849 (+1 share). Recommendation: yes, with the correction cited.
-- **The `claude` CLI login has expired (from G3.13, 2026-12-12); no longer blocking.** `claude -p` answers "this login
-  reached its time limit and cannot be renewed". No task waits on it: the G1 judge, the selector, `def_functions.py`
-  (C13) and `link_evidence.py` (C13b, PR 62) all take `--pending`, and subagents answer the calls. Renewing it
-  (`claude auth login`, or `claude setup-token` and `CLAUDE_CODE_OAUTH_TOKEN`) would only make unattended runs simpler.
-- **Do mouse papers count for the cells share (from G2.17)?** MGI's GO annotations give 8 more cells a function, each
-  stated for the cell in mouse with mouse evidence (share 69 to 77); G2.17b adds 3 more on mouse evidence (83 with
-  mouse, 72 without). The plan (2.3) proposed counting a human statement
-  only with a human paper or a mouse paper plus a transfer step, pending G2.4; many CL definition papers already
-  counted are mouse papers. Recommendation: yes for the cells layer, which is CL's species-neutral cell types, and print
-  the no-mouse number beside (pinned: `with_all_paper_no_mouse`).
-
-- **May a parent's or child's definition paper stand in for a cell's own (from G2.16)?** 18 immune cells with
-  lineage, markers and a function have no paper on lineage or markers (neutrophil, granulocyte, dendritic cell,
-  alpha-beta T cell, ...). Their own CL definitions cite only textbooks, GO curators or web pages. The paper of an is_a parent's definition
-  would cover 5 of them, a child's 10, either 14 (share 69 to up to 83 of 576). Recommendation: no. A child's paper
-  defines the child, and a parent's paper does not mention the cell, so neither says the statement. Try checked
-  quotes first (G2.16b). G2.16b (PR 84) closed 6 of the 33 such cells with checked quotes, G2.16d 5 more with reviews, G2.16e 1 (granulocyte); 21 remain (G2.16f).
-
-- **Do functions inherited down is_a count for the cells share (from G2.14)?** In CL's reading ("every cell of the
-  type is capable of"), `capable_of` passes down is_a, and all 173 cells that have a definition paper and a marker
-  but no function have an ancestor with one: the share would go from 64 to up to 237 of 576. Recommendation: no
-  for the headline, report it beside. The cell's own paper does not back the inherited statement, and the
-  function would come from the lineage already counted.
-
-- **A protein form in the core (from G2.6)?** A function beside `Entity.refine` that builds a protein from a
-  UniProt accession, an optional residue range and a list of modified residues (PSI-MOD id, optional position),
-  with one canonical curie. No new relation, claim or rule. Recommendation: yes. It lifts Reactome reactions
-  stated in full from 27 to 72 of 100 (phospho-sites and cleavage fragments are how immune signalling is
-  written), and SIGNOR and UniProt features need the same thing. G2.8 does not wait: it imports with the
-  loss recorded. `docs/g2-reactome-probe.md`, "Core changes".
-- **What a disease's gene checklist means (G3.1b, PR 23).** Now Mendelian validity (GenCC/ClinGen) for
-  Parkinson's, Alzheimer's, type 2 diabetes (1 gene) and colorectal cancer, but Open Targets genetic
-  association at 0.7 or more for the other five (15 to 154 genes). Tuberculosis has none at 0.7 (5 at
-  0.5). Options: keep it as is; use Open Targets for all 10 (one meaning); or change the cut (counts
-  at 0.5, 0.7 and 0.8 are in `CHANGELOG.md`). Recommendation: Open Targets for all 10 at 0.7,
-  keeping the Mendelian genes as a marked subset, so every disease's list means the same thing.
-
-- **Rheumatoid arthritis checklist rows from other diseases (from G3.10, PR 75).** 9 of the 45 RA symptom terms come
-  only from psoriasis-related juvenile idiopathic arthritis, which MONDO places under RA (nail pits, psoriasiform
-  dermatitis, dactylitis, enthesitis, ...). 5 RA drugs rest on a DailyMed label alone and are not RA drugs:
-  esomeprazole, famotidine (stomach protection in combined NSAID products), isopropyl alcohol, trientine, prasterone.
-  Recommendation: keep them for now (one rule for all diseases), and decide with the ioflupane question below
-  whether `build_disease_data.py` drops such rows everywhere.
-- **Ioflupane on Parkinson's treatment checklist (from G3.8).** ChEMBL lists it as approved for Parkinson's, but
-  it is a diagnostic imaging agent (ChEMBL mechanism: "Diagnostic agent"), so it can never be joined to a step
-  and caps the treatments share at 28 of 29 (96.6 percent). Recommendation: drop drugs whose only ChEMBL
-  mechanism is "Diagnostic agent" from every treatments checklist, in `build_disease_data.py`.
-- **Do drugs joined only to a symptom count (from G3.8)?** Pimavanserin (hallucinations) and rivastigmine
-  (dementia) relieve a symptom without acting on a modelled step; `g3.py` counts them (2 of the 18).
-  Recommendation: yes, count them, reported apart, since the checklist is approved treatments, not
-  disease-modifying ones.
 - **A person checks the agents' marks:** 50 marks, about an hour, once per line before a bulk run.
   Dan or a specialist. No person has checked a mark yet.
 - **Copied exam text on GitHub:** Dan is emailing GitHub Support (2026-12-12) to purge commits
   4951c06 and e97a9d0 (PR 12 history). Nothing for agents to do; do not rewrite history.
-- **Required facts for 109 heading rows (G1.13b to h): accept the merge route at about 88 percent?**
-  Atomic facts (G1.13a2) did not reach the 90 percent bar. Recommendation: yes. Use the G1.13a route
-  with v1 prompts (Sonnet and Opus write, Opus merges, Haiku scores; `write_facts.py` defaults), plus the
-  person check of 20 rows. In substance it misses 2 to 4 of 73 facts; the gap to 90 is grain and judge
-  strictness, inside run-to-run noise. Cost about $10 for the 109 rows plus $0.20 of controls. Hand-writing
-  (Fable plus review, as for 3.1) only matches one author's grain. If yes, G1.13b to h go to Ready.
-- **The OpenStax-derived claims already in the repository (G1.15):** `data/textbook/` and
-  `TextbookClaimsR2/R3` were made in October 2026 from a CC BY-NC-SA copy, with OpenStax's notice against
-  language-model use in force since early 2024. 90 percent of the source sentences are word for word
-  in the 14 November 2023 copy (CC BY 4.0, before the notice). Pick: ask OpenStax after the fact,
-  re-base on the 2023 copy, or redo from Kimball. Same call decides whether OpenStax text remixed by
-  others under CC BY before the notice (Open Oregon *Principles of Biology*, 2017) may fill Kimball's
-  ecology gaps. Recommendation: go ahead with Kimball now, re-base the old claims on the 2023 copy.
-  `docs/g1-cc-by-textbooks.md`, last section.
+- **`claude` CLI login expired** (optional, not blocking): `claude setup-token` would make unattended runs simpler.
 - Pull request 2 (IPF side quest, draft): keep as a record, merge, or close?
 - Open decision in `STATUS.md`: base rate per claim (no goal needs it; left open).
 
-- **IUIS's own HPO terms as symptoms (from G2.9d, PR 48)?** 95 of the 135 inborn-error rows with no symptom have a
-  specific immune HPO term in the IUIS table, citable to the IUIS paper (PMID 41608114). Counting them would nearly
-  lift symptoms off the cap (share now 381 of 559). But the terms are mostly per table, not per disease. Coordinator
-  recommendation: no for the headline, since a per-table term does not say this disease has it.
+## Decided (Dan, 2026-12-13; coordinator's picks accepted, all 17)
+
+Each needs a task to carry it out (D1 to D17 in Ready). The detail of each question is in git history of this
+file (commit before this one) and the docs named there.
+
+- D1 G3 genes: a gene joins a disease only through a step it acts on. GWAS association alone is reported beside
+  the share, not in it (the association is the checklist's own evidence).
+- D2 G1 heading rows: no "topic" recipe (G1.12j/k stop after G1.12l). Headings go by required facts (D16).
+- D3 G3 small diseases: swap the 8 that cannot reach the bar (cholera, HIV, influenza, measles, poliomyelitis,
+  atherosclerosis, pulmonary emphysema, pulmonary fibrosis) for small diseases with all four checklists imported.
+- D4 Parkinson's symptoms: drop checklist terms annotated only to atypical monogenic syndromes (124 to 58 terms).
+  Those syndromes may become small diseases of their own.
+- D5 No is_a inheritance of a symptom link, either direction (parent link for a narrow sign, or a quote naming the
+  parent for a narrow term). The quote must name the symptom itself. Inherited joins reported beside the share.
+- D6 Checklist rows from other diseases: same rule as D4 everywhere (symptoms annotated only to a subtype that is its
+  own syndrome are dropped), and drugs whose only source is a DailyMed label are dropped. In `build_disease_data.py`.
+- D7 TRAF3 haploinsufficiency: override IUIS's OMIM 614849 with 621096, in a cited hand-correction file.
+- D8 Cells share: mouse papers count (CL types are species-neutral); print the no-mouse number beside.
+- D9 No stand-in definition papers from a parent or child cell; checked quotes first (G2.16f).
+- D10 Functions inherited down is_a: not in the cells headline; reported beside.
+- D11 Protein form in the core: yes (UniProt accession, optional residue range, PSI-MOD modified residues; one
+  canonical curie; no new relation, claim or rule). `docs/g2-reactome-probe.md`, "Core changes".
+- D12 Gene checklists: Open Targets genetic association at 0.7 or more for all 10 large diseases; Mendelian genes
+  kept as a marked subset.
+- D13 Drop drugs whose only ChEMBL mechanism is "Diagnostic agent" from every treatments checklist.
+- D14 Drugs joined only to a symptom count, reported apart.
+- D15 IUIS per-table HPO terms do not count for the inborn-errors symptoms headline.
+- D16 Required facts for the 109 heading rows by the merge route (G1.13a, v1 prompts; about $10), plus the person
+  check of 20 rows. G1.13b to h go to Ready.
+- D17 Textbooks: go ahead with Kimball (CC BY) now; re-base the old OpenStax-derived claims on the 14 November 2023
+  CC BY 4.0 copy (`docs/g1-cc-by-textbooks.md`).
 
 ## Decided (Dan, 2026-12-12)
 
