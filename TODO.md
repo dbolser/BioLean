@@ -54,6 +54,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - G1.13j Claims for the 3.2 and 3.3 heading facts: done in PR 109 (G1 67.1 to 79.4 before PR 107); an Opus child is
   rebasing it on main and rejudging, 2026-12-13 09:1x UTC.
 - G3.12h aHUS last symptoms and DGKE: done in PR 108 (lowest 57.1 to 81.0), rebased, waiting to merge.
+- G3.8i Type 2 diabetes step-to-step links: Opus, delegated thread, 2026-12-13 08:5x UTC, branch `t3/type-2-diabetes-links`.
 
 ## Ready
 
