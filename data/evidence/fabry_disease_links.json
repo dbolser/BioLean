@@ -1,0 +1,829 @@
+{
+ "_about": "The 52 DisMech links of Fabry disease (BioLean/Lib/Diseases/FabryDisease.lean), each as DisMech states it (agent raises target, by step name) for the search, and as a signed claim on the skeleton's entities for Lean (a step DisMech marks DECREASED on its own term flips the sign). Written by scripts/diseases/skeleton_links.py; `meaning` may be edited by hand. Seeds are DisMech's own cited PMIDs (rule 4). 1 sound paper(s) a link (G3's bar).",
+ "context": "Fabry disease",
+ "lean": {
+  "imports": [
+   "BioLean",
+   "BioLean.Lib.Diseases.FabryDisease"
+  ],
+  "namespace": "BioLean.Diseases.FabryDisease"
+ },
+ "links": [
+  {
+   "id": "alphaGalactosidaseADeficiency__lysosomalGb3AndLysoGb3Accumulation",
+   "agent": "Alpha-galactosidase A deficiency",
+   "effect": "raises",
+   "target": "Lysosomal Gb3 and lyso-Gb3 accumulation",
+   "meaning": "In Fabry disease, alpha-galactosidase a deficiency leads to lysosomal gb3 and lyso-gb3 accumulation. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "36334424"
+   ],
+   "lean": {
+    "name": "st_alphaGalactosidaseADeficiency_lysosomalGb3AndLysoGb3Accumulation",
+    "text": "alpha-galactosidase a deficiency raises lysosomal gb3 and lyso-gb3 accumulation",
+    "claim": ".effect s_alphaGalactosidaseADeficiency .pos (.phenotype s_lysosomalGb3AndLysoGb3Accumulation)"
+   },
+   "need": 1
+  },
+  {
+   "id": "alphaGalactosidaseADeficiency__endoplasmicReticulumStressAndUnfoldedProteinResponse",
+   "agent": "Alpha-galactosidase A deficiency",
+   "effect": "raises",
+   "target": "Endoplasmic reticulum stress and unfolded protein response",
+   "meaning": "In Fabry disease, alpha-galactosidase a deficiency leads to endoplasmic reticulum stress and unfolded protein response. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "39978321"
+   ],
+   "lean": {
+    "name": "st_alphaGalactosidaseADeficiency_endoplasmicReticulumStressAndUnfoldedProteinResponse",
+    "text": "alpha-galactosidase a deficiency raises endoplasmic reticulum stress and unfolded protein response",
+    "claim": ".effect s_alphaGalactosidaseADeficiency .pos (.phenotype s_endoplasmicReticulumStressAndUnfoldedProteinResponse)"
+   },
+   "need": 1
+  },
+  {
+   "id": "lysosomalGb3AndLysoGb3Accumulation__lysoGb3",
+   "agent": "Lysosomal Gb3 and lyso-Gb3 accumulation",
+   "effect": "raises",
+   "target": "Lyso-Gb3",
+   "meaning": "In Fabry disease, lysosomal gb3 and lyso-gb3 accumulation leads to lyso-gb3. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "20716442"
+   ],
+   "lean": {
+    "name": "st_lysosomalGb3AndLysoGb3Accumulation_lysoGb3",
+    "text": "lysosomal gb3 and lyso-gb3 accumulation raises globotriaosylsphingosine measurement",
+    "claim": ".effect s_lysosomalGb3AndLysoGb3Accumulation .pos (.phenotype o_lysoGb3)"
+   },
+   "need": 1
+  },
+  {
+   "id": "lysosomalGb3AndLysoGb3Accumulation__elevatedCirculatingGlobotriaosylceramideConcentration",
+   "agent": "Lysosomal Gb3 and lyso-Gb3 accumulation",
+   "effect": "raises",
+   "target": "Elevated circulating globotriaosylceramide concentration",
+   "meaning": "In Fabry disease, lysosomal gb3 and lyso-gb3 accumulation leads to elevated circulating globotriaosylceramide concentration. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_lysosomalGb3AndLysoGb3Accumulation_elevatedCirculatingGlobotriaosylceramideConcentration",
+    "text": "lysosomal gb3 and lyso-gb3 accumulation raises elevated circulating globotriaosylceramide concentration",
+    "claim": ".effect s_lysosomalGb3AndLysoGb3Accumulation .pos (.phenotype p_elevatedCirculatingGlobotriaosylceramideConcentration)"
+   },
+   "need": 1
+  },
+  {
+   "id": "lysosomalGb3AndLysoGb3Accumulation__tissueSpecificGlycosphingolipidStorage",
+   "agent": "Lysosomal Gb3 and lyso-Gb3 accumulation",
+   "effect": "raises",
+   "target": "Tissue-specific glycosphingolipid storage",
+   "meaning": "In Fabry disease, lysosomal gb3 and lyso-gb3 accumulation leads to tissue-specific glycosphingolipid storage. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "36334424"
+   ],
+   "lean": {
+    "name": "st_lysosomalGb3AndLysoGb3Accumulation_tissueSpecificGlycosphingolipidStorage",
+    "text": "lysosomal gb3 and lyso-gb3 accumulation raises tissue-specific glycosphingolipid storage",
+    "claim": ".effect s_lysosomalGb3AndLysoGb3Accumulation .pos (.phenotype s_tissueSpecificGlycosphingolipidStorage)"
+   },
+   "need": 1
+  },
+  {
+   "id": "lysosomalGb3AndLysoGb3Accumulation__innateImmuneActivationAndInflammation",
+   "agent": "Lysosomal Gb3 and lyso-Gb3 accumulation",
+   "effect": "raises",
+   "target": "Innate immune activation and inflammation",
+   "meaning": "In Fabry disease, lysosomal gb3 and lyso-gb3 accumulation leads to innate immune activation and inflammation. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "39978321"
+   ],
+   "lean": {
+    "name": "st_lysosomalGb3AndLysoGb3Accumulation_innateImmuneActivationAndInflammation",
+    "text": "lysosomal gb3 and lyso-gb3 accumulation raises innate immune activation and inflammation",
+    "claim": ".effect s_lysosomalGb3AndLysoGb3Accumulation .pos (.phenotype s_innateImmuneActivationAndInflammation)"
+   },
+   "need": 1
+  },
+  {
+   "id": "tissueSpecificGlycosphingolipidStorage__renalGlycosphingolipidStorageAndPodocyteInjury",
+   "agent": "Tissue-specific glycosphingolipid storage",
+   "effect": "raises",
+   "target": "Renal glycosphingolipid storage and podocyte injury",
+   "meaning": "In Fabry disease, tissue-specific glycosphingolipid storage leads to renal glycosphingolipid storage and podocyte injury. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "27129690"
+   ],
+   "lean": {
+    "name": "st_tissueSpecificGlycosphingolipidStorage_renalGlycosphingolipidStorageAndPodocyteInjury",
+    "text": "tissue-specific glycosphingolipid storage raises renal glycosphingolipid storage and podocyte injury",
+    "claim": ".effect s_tissueSpecificGlycosphingolipidStorage .pos (.phenotype s_renalGlycosphingolipidStorageAndPodocyteInjury)"
+   },
+   "need": 1
+  },
+  {
+   "id": "tissueSpecificGlycosphingolipidStorage__renalMicrovascularEndothelialGlycosphingolipidStorage",
+   "agent": "Tissue-specific glycosphingolipid storage",
+   "effect": "raises",
+   "target": "Renal microvascular endothelial glycosphingolipid storage",
+   "meaning": "In Fabry disease, tissue-specific glycosphingolipid storage leads to renal microvascular endothelial glycosphingolipid storage. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "11439963"
+   ],
+   "lean": {
+    "name": "st_tissueSpecificGlycosphingolipidStorage_renalMicrovascularEndothelialGlycosphingolipidStorage",
+    "text": "tissue-specific glycosphingolipid storage raises renal microvascular endothelial glycosphingolipid storage",
+    "claim": ".effect s_tissueSpecificGlycosphingolipidStorage .pos (.phenotype s_renalMicrovascularEndothelialGlycosphingolipidStorage)"
+   },
+   "need": 1
+  },
+  {
+   "id": "tissueSpecificGlycosphingolipidStorage__cardiomyocyteGlycosphingolipidStorage",
+   "agent": "Tissue-specific glycosphingolipid storage",
+   "effect": "raises",
+   "target": "Cardiomyocyte glycosphingolipid storage",
+   "meaning": "In Fabry disease, tissue-specific glycosphingolipid storage leads to cardiomyocyte glycosphingolipid storage. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "33602475"
+   ],
+   "lean": {
+    "name": "st_tissueSpecificGlycosphingolipidStorage_cardiomyocyteGlycosphingolipidStorage",
+    "text": "tissue-specific glycosphingolipid storage raises cardiomyocyte glycosphingolipid storage",
+    "claim": ".effect s_tissueSpecificGlycosphingolipidStorage .pos (.phenotype s_cardiomyocyteGlycosphingolipidStorage)"
+   },
+   "need": 1
+  },
+  {
+   "id": "tissueSpecificGlycosphingolipidStorage__vascularEndothelialGlycosphingolipidStorageAndDysfunction",
+   "agent": "Tissue-specific glycosphingolipid storage",
+   "effect": "raises",
+   "target": "Vascular endothelial glycosphingolipid storage and dysfunction",
+   "meaning": "In Fabry disease, tissue-specific glycosphingolipid storage leads to vascular endothelial glycosphingolipid storage and dysfunction. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "36334424"
+   ],
+   "lean": {
+    "name": "st_tissueSpecificGlycosphingolipidStorage_vascularEndothelialGlycosphingolipidStorageAndDysfunction",
+    "text": "tissue-specific glycosphingolipid storage lowers leukocyte adhesion to vascular endothelial cell",
+    "claim": ".effect s_tissueSpecificGlycosphingolipidStorage .neg (.process s_vascularEndothelialGlycosphingolipidStorageAndDysfunction)"
+   },
+   "need": 1
+  },
+  {
+   "id": "tissueSpecificGlycosphingolipidStorage__peripheralSmallFiberAndAutonomicGlycosphingolipidStorage",
+   "agent": "Tissue-specific glycosphingolipid storage",
+   "effect": "raises",
+   "target": "Peripheral small-fiber and autonomic glycosphingolipid storage",
+   "meaning": "In Fabry disease, tissue-specific glycosphingolipid storage leads to peripheral small-fiber and autonomic glycosphingolipid storage. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "36334424"
+   ],
+   "lean": {
+    "name": "st_tissueSpecificGlycosphingolipidStorage_peripheralSmallFiberAndAutonomicGlycosphingolipidStorage",
+    "text": "tissue-specific glycosphingolipid storage lowers sweat secretion",
+    "claim": ".effect s_tissueSpecificGlycosphingolipidStorage .neg (.process s_peripheralSmallFiberAndAutonomicGlycosphingolipidStorage)"
+   },
+   "need": 1
+  },
+  {
+   "id": "tissueSpecificGlycosphingolipidStorage__ocularGlycosphingolipidDeposition",
+   "agent": "Tissue-specific glycosphingolipid storage",
+   "effect": "raises",
+   "target": "Ocular glycosphingolipid deposition",
+   "meaning": "In Fabry disease, tissue-specific glycosphingolipid storage leads to ocular glycosphingolipid deposition. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "31939530"
+   ],
+   "lean": {
+    "name": "st_tissueSpecificGlycosphingolipidStorage_ocularGlycosphingolipidDeposition",
+    "text": "tissue-specific glycosphingolipid storage raises ocular glycosphingolipid deposition",
+    "claim": ".effect s_tissueSpecificGlycosphingolipidStorage .pos (.phenotype s_ocularGlycosphingolipidDeposition)"
+   },
+   "need": 1
+  },
+  {
+   "id": "tissueSpecificGlycosphingolipidStorage__cutaneousVascularGlycosphingolipidStorage",
+   "agent": "Tissue-specific glycosphingolipid storage",
+   "effect": "raises",
+   "target": "Cutaneous vascular glycosphingolipid storage",
+   "meaning": "In Fabry disease, tissue-specific glycosphingolipid storage leads to cutaneous vascular glycosphingolipid storage. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "36334424"
+   ],
+   "lean": {
+    "name": "st_tissueSpecificGlycosphingolipidStorage_cutaneousVascularGlycosphingolipidStorage",
+    "text": "tissue-specific glycosphingolipid storage raises cutaneous vascular glycosphingolipid storage",
+    "claim": ".effect s_tissueSpecificGlycosphingolipidStorage .pos (.phenotype s_cutaneousVascularGlycosphingolipidStorage)"
+   },
+   "need": 1
+  },
+  {
+   "id": "renalGlycosphingolipidStorageAndPodocyteInjury__autophagyImpairment",
+   "agent": "Renal glycosphingolipid storage and podocyte injury",
+   "effect": "raises",
+   "target": "Autophagy impairment",
+   "meaning": "In Fabry disease, renal glycosphingolipid storage and podocyte injury leads to autophagy impairment. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "39100494"
+   ],
+   "lean": {
+    "name": "st_renalGlycosphingolipidStorageAndPodocyteInjury_autophagyImpairment",
+    "text": "renal glycosphingolipid storage and podocyte injury lowers autophagy",
+    "claim": ".effect s_renalGlycosphingolipidStorageAndPodocyteInjury .neg (.process s_autophagyImpairment)"
+   },
+   "need": 1
+  },
+  {
+   "id": "renalGlycosphingolipidStorageAndPodocyteInjury__mitochondrialDysfunctionAndOxidativeStress",
+   "agent": "Renal glycosphingolipid storage and podocyte injury",
+   "effect": "raises",
+   "target": "Mitochondrial dysfunction and oxidative stress",
+   "meaning": "In Fabry disease, renal glycosphingolipid storage and podocyte injury leads to mitochondrial dysfunction and oxidative stress. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "39100494"
+   ],
+   "lean": {
+    "name": "st_renalGlycosphingolipidStorageAndPodocyteInjury_mitochondrialDysfunctionAndOxidativeStress",
+    "text": "renal glycosphingolipid storage and podocyte injury raises mitochondrial dysfunction and oxidative stress",
+    "claim": ".effect s_renalGlycosphingolipidStorageAndPodocyteInjury .pos (.phenotype s_mitochondrialDysfunctionAndOxidativeStress)"
+   },
+   "need": 1
+  },
+  {
+   "id": "renalGlycosphingolipidStorageAndPodocyteInjury__proteinuria",
+   "agent": "Renal glycosphingolipid storage and podocyte injury",
+   "effect": "raises",
+   "target": "Proteinuria",
+   "meaning": "In Fabry disease, renal glycosphingolipid storage and podocyte injury leads to proteinuria. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "28613767"
+   ],
+   "lean": {
+    "name": "st_renalGlycosphingolipidStorageAndPodocyteInjury_proteinuria",
+    "text": "renal glycosphingolipid storage and podocyte injury raises proteinuria",
+    "claim": ".effect s_renalGlycosphingolipidStorageAndPodocyteInjury .pos (.phenotype p_proteinuria)"
+   },
+   "need": 1
+  },
+  {
+   "id": "renalGlycosphingolipidStorageAndPodocyteInjury__chronicKidneyDisease",
+   "agent": "Renal glycosphingolipid storage and podocyte injury",
+   "effect": "raises",
+   "target": "Chronic kidney disease",
+   "meaning": "In Fabry disease, renal glycosphingolipid storage and podocyte injury leads to chronic kidney disease. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "36334424"
+   ],
+   "lean": {
+    "name": "st_renalGlycosphingolipidStorageAndPodocyteInjury_chronicKidneyDisease",
+    "text": "renal glycosphingolipid storage and podocyte injury raises chronic kidney disease",
+    "claim": ".effect s_renalGlycosphingolipidStorageAndPodocyteInjury .pos (.phenotype p_chronicKidneyDisease)"
+   },
+   "need": 1
+  },
+  {
+   "id": "renalGlycosphingolipidStorageAndPodocyteInjury__nephroticSyndrome",
+   "agent": "Renal glycosphingolipid storage and podocyte injury",
+   "effect": "raises",
+   "target": "Nephrotic syndrome",
+   "meaning": "In Fabry disease, renal glycosphingolipid storage and podocyte injury leads to nephrotic syndrome. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_renalGlycosphingolipidStorageAndPodocyteInjury_nephroticSyndrome",
+    "text": "renal glycosphingolipid storage and podocyte injury raises nephrotic syndrome",
+    "claim": ".effect s_renalGlycosphingolipidStorageAndPodocyteInjury .pos (.phenotype p_nephroticSyndrome)"
+   },
+   "need": 1
+  },
+  {
+   "id": "renalGlycosphingolipidStorageAndPodocyteInjury__renalGlobotriaosylceramideInclusions",
+   "agent": "Renal glycosphingolipid storage and podocyte injury",
+   "effect": "raises",
+   "target": "Renal Globotriaosylceramide Inclusions",
+   "meaning": "In Fabry disease, renal glycosphingolipid storage and podocyte injury leads to renal globotriaosylceramide inclusions. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "27129690"
+   ],
+   "lean": {
+    "name": "st_renalGlycosphingolipidStorageAndPodocyteInjury_renalGlobotriaosylceramideInclusions",
+    "text": "renal glycosphingolipid storage and podocyte injury raises globotriaosylceramide measurement",
+    "claim": ".effect s_renalGlycosphingolipidStorageAndPodocyteInjury .pos (.phenotype o_renalGlobotriaosylceramideInclusions)"
+   },
+   "need": 1
+  },
+  {
+   "id": "renalMicrovascularEndothelialGlycosphingolipidStorage__renalGlobotriaosylceramideInclusions",
+   "agent": "Renal microvascular endothelial glycosphingolipid storage",
+   "effect": "raises",
+   "target": "Renal Globotriaosylceramide Inclusions",
+   "meaning": "In Fabry disease, renal microvascular endothelial glycosphingolipid storage leads to renal globotriaosylceramide inclusions. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "11439963"
+   ],
+   "lean": {
+    "name": "st_renalMicrovascularEndothelialGlycosphingolipidStorage_renalGlobotriaosylceramideInclusions",
+    "text": "renal microvascular endothelial glycosphingolipid storage raises globotriaosylceramide measurement",
+    "claim": ".effect s_renalMicrovascularEndothelialGlycosphingolipidStorage .pos (.phenotype o_renalGlobotriaosylceramideInclusions)"
+   },
+   "need": 1
+  },
+  {
+   "id": "cardiomyocyteGlycosphingolipidStorage__cardiomyocyteAutophagyImpairmentAndOxidativeStress",
+   "agent": "Cardiomyocyte glycosphingolipid storage",
+   "effect": "raises",
+   "target": "Cardiomyocyte autophagy impairment and oxidative stress",
+   "meaning": "In Fabry disease, cardiomyocyte glycosphingolipid storage leads to cardiomyocyte autophagy impairment and oxidative stress. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "30965672"
+   ],
+   "lean": {
+    "name": "st_cardiomyocyteGlycosphingolipidStorage_cardiomyocyteAutophagyImpairmentAndOxidativeStress",
+    "text": "cardiomyocyte glycosphingolipid storage raises cardiomyocyte autophagy impairment and oxidative stress",
+    "claim": ".effect s_cardiomyocyteGlycosphingolipidStorage .pos (.phenotype s_cardiomyocyteAutophagyImpairmentAndOxidativeStress)"
+   },
+   "need": 1
+  },
+  {
+   "id": "cardiomyocyteGlycosphingolipidStorage__atrialCardiomyocyteElectrophysiologicalRemodeling",
+   "agent": "Cardiomyocyte glycosphingolipid storage",
+   "effect": "raises",
+   "target": "Atrial cardiomyocyte electrophysiological remodeling",
+   "meaning": "In Fabry disease, cardiomyocyte glycosphingolipid storage leads to atrial cardiomyocyte electrophysiological remodeling. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "40557493"
+   ],
+   "lean": {
+    "name": "st_cardiomyocyteGlycosphingolipidStorage_atrialCardiomyocyteElectrophysiologicalRemodeling",
+    "text": "cardiomyocyte glycosphingolipid storage raises atrial cardiomyocyte electrophysiological remodeling",
+    "claim": ".effect s_cardiomyocyteGlycosphingolipidStorage .pos (.process s_atrialCardiomyocyteElectrophysiologicalRemodeling)"
+   },
+   "need": 1
+  },
+  {
+   "id": "cardiomyocyteGlycosphingolipidStorage__myocardialHypertrophicAndFibroticRemodeling",
+   "agent": "Cardiomyocyte glycosphingolipid storage",
+   "effect": "raises",
+   "target": "Myocardial hypertrophic and fibrotic remodeling",
+   "meaning": "In Fabry disease, cardiomyocyte glycosphingolipid storage leads to myocardial hypertrophic and fibrotic remodeling. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "33602475"
+   ],
+   "lean": {
+    "name": "st_cardiomyocyteGlycosphingolipidStorage_myocardialHypertrophicAndFibroticRemodeling",
+    "text": "cardiomyocyte glycosphingolipid storage raises myocardial hypertrophic and fibrotic remodeling",
+    "claim": ".effect s_cardiomyocyteGlycosphingolipidStorage .pos (.phenotype s_myocardialHypertrophicAndFibroticRemodeling)"
+   },
+   "need": 1
+  },
+  {
+   "id": "myocardialHypertrophicAndFibroticRemodeling__fibrosisAndExtracellularMatrixRemodeling",
+   "agent": "Myocardial hypertrophic and fibrotic remodeling",
+   "effect": "raises",
+   "target": "Fibrosis and extracellular matrix remodeling",
+   "meaning": "In Fabry disease, myocardial hypertrophic and fibrotic remodeling leads to fibrosis and extracellular matrix remodeling. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "33602475"
+   ],
+   "lean": {
+    "name": "st_myocardialHypertrophicAndFibroticRemodeling_fibrosisAndExtracellularMatrixRemodeling",
+    "text": "myocardial hypertrophic and fibrotic remodeling raises fibrosis and extracellular matrix remodeling",
+    "claim": ".effect s_myocardialHypertrophicAndFibroticRemodeling .pos (.phenotype s_fibrosisAndExtracellularMatrixRemodeling)"
+   },
+   "need": 1
+  },
+  {
+   "id": "myocardialHypertrophicAndFibroticRemodeling__congestiveHeartFailure",
+   "agent": "Myocardial hypertrophic and fibrotic remodeling",
+   "effect": "raises",
+   "target": "Congestive heart failure",
+   "meaning": "In Fabry disease, myocardial hypertrophic and fibrotic remodeling leads to congestive heart failure. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_myocardialHypertrophicAndFibroticRemodeling_congestiveHeartFailure",
+    "text": "myocardial hypertrophic and fibrotic remodeling raises congestive heart failure",
+    "claim": ".effect s_myocardialHypertrophicAndFibroticRemodeling .pos (.phenotype p_congestiveHeartFailure)"
+   },
+   "need": 1
+  },
+  {
+   "id": "cardiomyocyteAutophagyImpairmentAndOxidativeStress__leftVentricularHypertrophy",
+   "agent": "Cardiomyocyte autophagy impairment and oxidative stress",
+   "effect": "raises",
+   "target": "Left ventricular hypertrophy",
+   "meaning": "In Fabry disease, cardiomyocyte autophagy impairment and oxidative stress leads to left ventricular hypertrophy. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "30965672"
+   ],
+   "lean": {
+    "name": "st_cardiomyocyteAutophagyImpairmentAndOxidativeStress_leftVentricularHypertrophy",
+    "text": "cardiomyocyte autophagy impairment and oxidative stress raises left ventricular hypertrophy",
+    "claim": ".effect s_cardiomyocyteAutophagyImpairmentAndOxidativeStress .pos (.phenotype p_leftVentricularHypertrophy)"
+   },
+   "need": 1
+  },
+  {
+   "id": "atrialCardiomyocyteElectrophysiologicalRemodeling__earlyAtrialECGChanges",
+   "agent": "Atrial cardiomyocyte electrophysiological remodeling",
+   "effect": "raises",
+   "target": "Early atrial ECG changes",
+   "meaning": "In Fabry disease, atrial cardiomyocyte electrophysiological remodeling leads to early atrial ecg changes. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "40557493"
+   ],
+   "lean": {
+    "name": "st_atrialCardiomyocyteElectrophysiologicalRemodeling_earlyAtrialECGChanges",
+    "text": "atrial cardiomyocyte electrophysiological remodeling raises abnormal ekg",
+    "claim": ".effect s_atrialCardiomyocyteElectrophysiologicalRemodeling .pos (.phenotype p_earlyAtrialECGChanges)"
+   },
+   "need": 1
+  },
+  {
+   "id": "atrialCardiomyocyteElectrophysiologicalRemodeling__cardiacArrhythmia",
+   "agent": "Atrial cardiomyocyte electrophysiological remodeling",
+   "effect": "raises",
+   "target": "Cardiac arrhythmia",
+   "meaning": "In Fabry disease, atrial cardiomyocyte electrophysiological remodeling leads to cardiac arrhythmia. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "40557493"
+   ],
+   "lean": {
+    "name": "st_atrialCardiomyocyteElectrophysiologicalRemodeling_cardiacArrhythmia",
+    "text": "atrial cardiomyocyte electrophysiological remodeling raises arrhythmia",
+    "claim": ".effect s_atrialCardiomyocyteElectrophysiologicalRemodeling .pos (.phenotype p_cardiacArrhythmia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "vascularEndothelialGlycosphingolipidStorageAndDysfunction__stroke",
+   "agent": "Vascular endothelial glycosphingolipid storage and dysfunction",
+   "effect": "raises",
+   "target": "Stroke",
+   "meaning": "In Fabry disease, vascular endothelial glycosphingolipid storage and dysfunction leads to stroke. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "36334424"
+   ],
+   "lean": {
+    "name": "st_vascularEndothelialGlycosphingolipidStorageAndDysfunction_stroke",
+    "text": "leukocyte adhesion to vascular endothelial cell lowers stroke",
+    "claim": ".effect s_vascularEndothelialGlycosphingolipidStorageAndDysfunction .neg (.phenotype p_stroke)"
+   },
+   "need": 1
+  },
+  {
+   "id": "vascularEndothelialGlycosphingolipidStorageAndDysfunction__transientIschemicAttack",
+   "agent": "Vascular endothelial glycosphingolipid storage and dysfunction",
+   "effect": "raises",
+   "target": "Transient ischemic attack",
+   "meaning": "In Fabry disease, vascular endothelial glycosphingolipid storage and dysfunction leads to transient ischemic attack. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "21290706"
+   ],
+   "lean": {
+    "name": "st_vascularEndothelialGlycosphingolipidStorageAndDysfunction_transientIschemicAttack",
+    "text": "leukocyte adhesion to vascular endothelial cell lowers transient ischemic attack",
+    "claim": ".effect s_vascularEndothelialGlycosphingolipidStorageAndDysfunction .neg (.phenotype p_transientIschemicAttack)"
+   },
+   "need": 1
+  },
+  {
+   "id": "vascularEndothelialGlycosphingolipidStorageAndDysfunction__hearingImpairment",
+   "agent": "Vascular endothelial glycosphingolipid storage and dysfunction",
+   "effect": "raises",
+   "target": "Hearing impairment",
+   "meaning": "In Fabry disease, vascular endothelial glycosphingolipid storage and dysfunction leads to hearing impairment. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "36334424"
+   ],
+   "lean": {
+    "name": "st_vascularEndothelialGlycosphingolipidStorageAndDysfunction_hearingImpairment",
+    "text": "leukocyte adhesion to vascular endothelial cell lowers hearing impairment",
+    "claim": ".effect s_vascularEndothelialGlycosphingolipidStorageAndDysfunction .neg (.phenotype p_hearingImpairment)"
+   },
+   "need": 1
+  },
+  {
+   "id": "vascularEndothelialGlycosphingolipidStorageAndDysfunction__tinnitus",
+   "agent": "Vascular endothelial glycosphingolipid storage and dysfunction",
+   "effect": "raises",
+   "target": "Tinnitus",
+   "meaning": "In Fabry disease, vascular endothelial glycosphingolipid storage and dysfunction leads to tinnitus. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_vascularEndothelialGlycosphingolipidStorageAndDysfunction_tinnitus",
+    "text": "leukocyte adhesion to vascular endothelial cell lowers tinnitus",
+    "claim": ".effect s_vascularEndothelialGlycosphingolipidStorageAndDysfunction .neg (.phenotype p_tinnitus)"
+   },
+   "need": 1
+  },
+  {
+   "id": "peripheralSmallFiberAndAutonomicGlycosphingolipidStorage__acroparesthesia",
+   "agent": "Peripheral small-fiber and autonomic glycosphingolipid storage",
+   "effect": "raises",
+   "target": "Acroparesthesia",
+   "meaning": "In Fabry disease, peripheral small-fiber and autonomic glycosphingolipid storage leads to acroparesthesia. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "31939530"
+   ],
+   "lean": {
+    "name": "st_peripheralSmallFiberAndAutonomicGlycosphingolipidStorage_acroparesthesia",
+    "text": "sweat secretion lowers acroparesthesia",
+    "claim": ".effect s_peripheralSmallFiberAndAutonomicGlycosphingolipidStorage .neg (.phenotype p_acroparesthesia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "peripheralSmallFiberAndAutonomicGlycosphingolipidStorage__neuropathicPain",
+   "agent": "Peripheral small-fiber and autonomic glycosphingolipid storage",
+   "effect": "raises",
+   "target": "Neuropathic pain",
+   "meaning": "In Fabry disease, peripheral small-fiber and autonomic glycosphingolipid storage leads to neuropathic pain. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "21290706"
+   ],
+   "lean": {
+    "name": "st_peripheralSmallFiberAndAutonomicGlycosphingolipidStorage_neuropathicPain",
+    "text": "sweat secretion lowers pain",
+    "claim": ".effect s_peripheralSmallFiberAndAutonomicGlycosphingolipidStorage .neg (.phenotype p_neuropathicPain)"
+   },
+   "need": 1
+  },
+  {
+   "id": "peripheralSmallFiberAndAutonomicGlycosphingolipidStorage__hypohidrosis",
+   "agent": "Peripheral small-fiber and autonomic glycosphingolipid storage",
+   "effect": "raises",
+   "target": "Hypohidrosis",
+   "meaning": "In Fabry disease, peripheral small-fiber and autonomic glycosphingolipid storage leads to hypohidrosis. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_peripheralSmallFiberAndAutonomicGlycosphingolipidStorage_hypohidrosis",
+    "text": "sweat secretion lowers hypohidrosis",
+    "claim": ".effect s_peripheralSmallFiberAndAutonomicGlycosphingolipidStorage .neg (.phenotype p_hypohidrosis)"
+   },
+   "need": 1
+  },
+  {
+   "id": "peripheralSmallFiberAndAutonomicGlycosphingolipidStorage__heatIntolerance",
+   "agent": "Peripheral small-fiber and autonomic glycosphingolipid storage",
+   "effect": "raises",
+   "target": "Heat intolerance",
+   "meaning": "In Fabry disease, peripheral small-fiber and autonomic glycosphingolipid storage leads to heat intolerance. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "31939530"
+   ],
+   "lean": {
+    "name": "st_peripheralSmallFiberAndAutonomicGlycosphingolipidStorage_heatIntolerance",
+    "text": "sweat secretion lowers heat intolerance",
+    "claim": ".effect s_peripheralSmallFiberAndAutonomicGlycosphingolipidStorage .neg (.phenotype p_heatIntolerance)"
+   },
+   "need": 1
+  },
+  {
+   "id": "peripheralSmallFiberAndAutonomicGlycosphingolipidStorage__abdominalPain",
+   "agent": "Peripheral small-fiber and autonomic glycosphingolipid storage",
+   "effect": "raises",
+   "target": "Abdominal pain",
+   "meaning": "In Fabry disease, peripheral small-fiber and autonomic glycosphingolipid storage leads to abdominal pain. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "31939530"
+   ],
+   "lean": {
+    "name": "st_peripheralSmallFiberAndAutonomicGlycosphingolipidStorage_abdominalPain",
+    "text": "sweat secretion lowers abdominal pain",
+    "claim": ".effect s_peripheralSmallFiberAndAutonomicGlycosphingolipidStorage .neg (.phenotype p_abdominalPain)"
+   },
+   "need": 1
+  },
+  {
+   "id": "peripheralSmallFiberAndAutonomicGlycosphingolipidStorage__nauseaAndVomiting",
+   "agent": "Peripheral small-fiber and autonomic glycosphingolipid storage",
+   "effect": "raises",
+   "target": "Nausea and vomiting",
+   "meaning": "In Fabry disease, peripheral small-fiber and autonomic glycosphingolipid storage leads to nausea and vomiting. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "31939530"
+   ],
+   "lean": {
+    "name": "st_peripheralSmallFiberAndAutonomicGlycosphingolipidStorage_nauseaAndVomiting",
+    "text": "sweat secretion lowers nausea and vomiting",
+    "claim": ".effect s_peripheralSmallFiberAndAutonomicGlycosphingolipidStorage .neg (.phenotype p_nauseaAndVomiting)"
+   },
+   "need": 1
+  },
+  {
+   "id": "ocularGlycosphingolipidDeposition__corneaVerticillata",
+   "agent": "Ocular glycosphingolipid deposition",
+   "effect": "raises",
+   "target": "Cornea verticillata",
+   "meaning": "In Fabry disease, ocular glycosphingolipid deposition leads to cornea verticillata. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "31939530"
+   ],
+   "lean": {
+    "name": "st_ocularGlycosphingolipidDeposition_corneaVerticillata",
+    "text": "ocular glycosphingolipid deposition raises cornea verticillata",
+    "claim": ".effect s_ocularGlycosphingolipidDeposition .pos (.phenotype p_corneaVerticillata)"
+   },
+   "need": 1
+  },
+  {
+   "id": "ocularGlycosphingolipidDeposition__cornealOpacity",
+   "agent": "Ocular glycosphingolipid deposition",
+   "effect": "raises",
+   "target": "Corneal opacity",
+   "meaning": "In Fabry disease, ocular glycosphingolipid deposition leads to corneal opacity. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_ocularGlycosphingolipidDeposition_cornealOpacity",
+    "text": "ocular glycosphingolipid deposition raises corneal opacity",
+    "claim": ".effect s_ocularGlycosphingolipidDeposition .pos (.phenotype p_cornealOpacity)"
+   },
+   "need": 1
+  },
+  {
+   "id": "ocularGlycosphingolipidDeposition__cataract",
+   "agent": "Ocular glycosphingolipid deposition",
+   "effect": "raises",
+   "target": "Cataract",
+   "meaning": "In Fabry disease, ocular glycosphingolipid deposition leads to cataract. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_ocularGlycosphingolipidDeposition_cataract",
+    "text": "ocular glycosphingolipid deposition raises cataract",
+    "claim": ".effect s_ocularGlycosphingolipidDeposition .pos (.phenotype p_cataract)"
+   },
+   "need": 1
+  },
+  {
+   "id": "ocularGlycosphingolipidDeposition__conjunctivalTelangiectasia",
+   "agent": "Ocular glycosphingolipid deposition",
+   "effect": "raises",
+   "target": "Conjunctival telangiectasia",
+   "meaning": "In Fabry disease, ocular glycosphingolipid deposition leads to conjunctival telangiectasia. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_ocularGlycosphingolipidDeposition_conjunctivalTelangiectasia",
+    "text": "ocular glycosphingolipid deposition raises conjunctival telangiectasia",
+    "claim": ".effect s_ocularGlycosphingolipidDeposition .pos (.phenotype p_conjunctivalTelangiectasia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "cutaneousVascularGlycosphingolipidStorage__angiokeratomas",
+   "agent": "Cutaneous vascular glycosphingolipid storage",
+   "effect": "raises",
+   "target": "Angiokeratomas",
+   "meaning": "In Fabry disease, cutaneous vascular glycosphingolipid storage leads to angiokeratomas. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "28613767"
+   ],
+   "lean": {
+    "name": "st_cutaneousVascularGlycosphingolipidStorage_angiokeratomas",
+    "text": "cutaneous vascular glycosphingolipid storage raises angiokeratoma",
+    "claim": ".effect s_cutaneousVascularGlycosphingolipidStorage .pos (.phenotype p_angiokeratomas)"
+   },
+   "need": 1
+  },
+  {
+   "id": "endoplasmicReticulumStressAndUnfoldedProteinResponse__innateImmuneActivationAndInflammation",
+   "agent": "Endoplasmic reticulum stress and unfolded protein response",
+   "effect": "raises",
+   "target": "Innate immune activation and inflammation",
+   "meaning": "In Fabry disease, endoplasmic reticulum stress and unfolded protein response leads to innate immune activation and inflammation. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "39978321"
+   ],
+   "lean": {
+    "name": "st_endoplasmicReticulumStressAndUnfoldedProteinResponse_innateImmuneActivationAndInflammation",
+    "text": "endoplasmic reticulum stress and unfolded protein response raises innate immune activation and inflammation",
+    "claim": ".effect s_endoplasmicReticulumStressAndUnfoldedProteinResponse .pos (.phenotype s_innateImmuneActivationAndInflammation)"
+   },
+   "need": 1
+  },
+  {
+   "id": "autophagyImpairment__proteinuria",
+   "agent": "Autophagy impairment",
+   "effect": "raises",
+   "target": "Proteinuria",
+   "meaning": "In Fabry disease, autophagy impairment leads to proteinuria. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "39100494"
+   ],
+   "lean": {
+    "name": "st_autophagyImpairment_proteinuria",
+    "text": "autophagy lowers proteinuria",
+    "claim": ".effect s_autophagyImpairment .neg (.phenotype p_proteinuria)"
+   },
+   "need": 1
+  },
+  {
+   "id": "autophagyImpairment__chronicKidneyDisease",
+   "agent": "Autophagy impairment",
+   "effect": "raises",
+   "target": "Chronic kidney disease",
+   "meaning": "In Fabry disease, autophagy impairment leads to chronic kidney disease. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "37014703"
+   ],
+   "lean": {
+    "name": "st_autophagyImpairment_chronicKidneyDisease",
+    "text": "autophagy lowers chronic kidney disease",
+    "claim": ".effect s_autophagyImpairment .neg (.phenotype p_chronicKidneyDisease)"
+   },
+   "need": 1
+  },
+  {
+   "id": "innateImmuneActivationAndInflammation__renalGlycosphingolipidStorageAndPodocyteInjury",
+   "agent": "Innate immune activation and inflammation",
+   "effect": "raises",
+   "target": "Renal glycosphingolipid storage and podocyte injury",
+   "meaning": "In Fabry disease, innate immune activation and inflammation leads to renal glycosphingolipid storage and podocyte injury. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "39100494"
+   ],
+   "lean": {
+    "name": "st_innateImmuneActivationAndInflammation_renalGlycosphingolipidStorageAndPodocyteInjury",
+    "text": "innate immune activation and inflammation raises renal glycosphingolipid storage and podocyte injury",
+    "claim": ".effect s_innateImmuneActivationAndInflammation .pos (.phenotype s_renalGlycosphingolipidStorageAndPodocyteInjury)"
+   },
+   "need": 1
+  },
+  {
+   "id": "innateImmuneActivationAndInflammation__vascularEndothelialGlycosphingolipidStorageAndDysfunction",
+   "agent": "Innate immune activation and inflammation",
+   "effect": "raises",
+   "target": "Vascular endothelial glycosphingolipid storage and dysfunction",
+   "meaning": "In Fabry disease, innate immune activation and inflammation leads to vascular endothelial glycosphingolipid storage and dysfunction. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "39408658"
+   ],
+   "lean": {
+    "name": "st_innateImmuneActivationAndInflammation_vascularEndothelialGlycosphingolipidStorageAndDysfunction",
+    "text": "innate immune activation and inflammation lowers leukocyte adhesion to vascular endothelial cell",
+    "claim": ".effect s_innateImmuneActivationAndInflammation .neg (.process s_vascularEndothelialGlycosphingolipidStorageAndDysfunction)"
+   },
+   "need": 1
+  },
+  {
+   "id": "innateImmuneActivationAndInflammation__fibrosisAndExtracellularMatrixRemodeling",
+   "agent": "Innate immune activation and inflammation",
+   "effect": "raises",
+   "target": "Fibrosis and extracellular matrix remodeling",
+   "meaning": "In Fabry disease, innate immune activation and inflammation leads to fibrosis and extracellular matrix remodeling. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "39978321"
+   ],
+   "lean": {
+    "name": "st_innateImmuneActivationAndInflammation_fibrosisAndExtracellularMatrixRemodeling",
+    "text": "innate immune activation and inflammation raises fibrosis and extracellular matrix remodeling",
+    "claim": ".effect s_innateImmuneActivationAndInflammation .pos (.phenotype s_fibrosisAndExtracellularMatrixRemodeling)"
+   },
+   "need": 1
+  },
+  {
+   "id": "fibrosisAndExtracellularMatrixRemodeling__chronicKidneyDisease",
+   "agent": "Fibrosis and extracellular matrix remodeling",
+   "effect": "raises",
+   "target": "Chronic kidney disease",
+   "meaning": "In Fabry disease, fibrosis and extracellular matrix remodeling leads to chronic kidney disease. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "36334424"
+   ],
+   "lean": {
+    "name": "st_fibrosisAndExtracellularMatrixRemodeling_chronicKidneyDisease",
+    "text": "fibrosis and extracellular matrix remodeling raises chronic kidney disease",
+    "claim": ".effect s_fibrosisAndExtracellularMatrixRemodeling .pos (.phenotype p_chronicKidneyDisease)"
+   },
+   "need": 1
+  },
+  {
+   "id": "fibrosisAndExtracellularMatrixRemodeling__leftVentricularHypertrophy",
+   "agent": "Fibrosis and extracellular matrix remodeling",
+   "effect": "raises",
+   "target": "Left ventricular hypertrophy",
+   "meaning": "In Fabry disease, fibrosis and extracellular matrix remodeling leads to left ventricular hypertrophy. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "33602475"
+   ],
+   "lean": {
+    "name": "st_fibrosisAndExtracellularMatrixRemodeling_leftVentricularHypertrophy",
+    "text": "fibrosis and extracellular matrix remodeling raises left ventricular hypertrophy",
+    "claim": ".effect s_fibrosisAndExtracellularMatrixRemodeling .pos (.phenotype p_leftVentricularHypertrophy)"
+   },
+   "need": 1
+  },
+  {
+   "id": "fibrosisAndExtracellularMatrixRemodeling__cardiacArrhythmia",
+   "agent": "Fibrosis and extracellular matrix remodeling",
+   "effect": "raises",
+   "target": "Cardiac arrhythmia",
+   "meaning": "In Fabry disease, fibrosis and extracellular matrix remodeling leads to cardiac arrhythmia. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "33602475"
+   ],
+   "lean": {
+    "name": "st_fibrosisAndExtracellularMatrixRemodeling_cardiacArrhythmia",
+    "text": "fibrosis and extracellular matrix remodeling raises arrhythmia",
+    "claim": ".effect s_fibrosisAndExtracellularMatrixRemodeling .pos (.phenotype p_cardiacArrhythmia)"
+   },
+   "need": 1
+  }
+ ]
+}

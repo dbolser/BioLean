@@ -3,7 +3,7 @@
 One entity per step, one unsigned link per DisMech link, DisMech's cited PMIDs as candidates.
 The Lean types are in `BioLean/Lib/Diseases/Skeleton.lean`; the rules are in `docs/disease-skeletons.md`.
 
-    uv run python scripts/diseases/dismech_skeleton.py             # the 23 pinned diseases
+    uv run python scripts/diseases/dismech_skeleton.py             # the 31 pinned diseases
     uv run python scripts/diseases/dismech_skeleton.py --compile   # and compile each module
     uv run python scripts/diseases/dismech_skeleton.py --file X.yaml --slug x --out X.lean
 
@@ -39,8 +39,11 @@ STATS_PATH = DISEASES_DIR / "skeletons.tsv"
 
 # How many small diseases to take from each category, in the order of `small.tsv`.
 SMALL_PICK = {"inborn_error_of_immunity": 4, "alevel": 3, "single_gene_dismech": 3}
-# Small diseases added by name after that pick: the nearest of G3.12b's complete checklists (G3.12d).
-SMALL_ADDED = ("atypical_hemolytic_uremic_syndrome", "sickle_cell_disease", "hemophilia_a")
+# Small diseases added by name after that pick: the nearest of G3.12b's complete checklists (G3.12d),
+# then the 8 single-gene diseases Dan's D3 swapped in (G3.15).
+SMALL_ADDED = ("atypical_hemolytic_uremic_syndrome", "sickle_cell_disease", "hemophilia_a",
+               "gaucher_disease", "fabry_disease", "alpha_mannosidosis", "achondroplasia", "rett_syndrome",
+               "adrenoleukodystrophy", "cystinosis", "friedreich_ataxia")
 # D3 (Dan, 2026-12-13) took cholera off the small list; its G3.3 skeleton stays, picked where it was.
 SWAPPED_OUT_SKELETONS = ({"slug": "cholera", "category": "alevel", "dismech_file": "Cholera.yaml"},)
 
@@ -397,7 +400,7 @@ def render(sk: Skeleton, source: str) -> str:
 
 
 def pinned_diseases() -> list[tuple[str, str, str]]:
-    """(slug, size, DisMech file) for the 23 diseases: every large one with a file, ten small by category
+    """(slug, size, DisMech file) for the 31 diseases: every large one with a file, ten small by category
     from `small.tsv`, then the `SMALL_ADDED` ones."""
     picked: list[tuple[str, str, str]] = []
     with (DISEASES_DIR / "large.tsv").open(encoding="utf-8") as fh:

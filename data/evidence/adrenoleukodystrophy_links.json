@@ -1,0 +1,373 @@
+{
+ "_about": "The 23 DisMech links of adrenoleukodystrophy (BioLean/Lib/Diseases/Adrenoleukodystrophy.lean), each as DisMech states it (agent raises target, by step name) for the search, and as a signed claim on the skeleton's entities for Lean (a step DisMech marks DECREASED on its own term flips the sign). Written by scripts/diseases/skeleton_links.py; `meaning` may be edited by hand. Seeds are DisMech's own cited PMIDs (rule 4). 1 sound paper(s) a link (G3's bar).",
+ "context": "adrenoleukodystrophy",
+ "lean": {
+  "imports": [
+   "BioLean",
+   "BioLean.Lib.Diseases.Adrenoleukodystrophy"
+  ],
+  "namespace": "BioLean.Diseases.Adrenoleukodystrophy"
+ },
+ "links": [
+  {
+   "id": "abcd1MediatedPeroxisomalFattyAcidTransportDefect__veryLongChainFattyAcidAccumulation",
+   "agent": "ABCD1-mediated peroxisomal fatty acid transport defect",
+   "effect": "raises",
+   "target": "Very long-chain fatty acid accumulation",
+   "meaning": "In adrenoleukodystrophy, abcd1-mediated peroxisomal fatty acid transport defect leads to very long-chain fatty acid accumulation. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "26427835"
+   ],
+   "lean": {
+    "name": "st_abcd1MediatedPeroxisomalFattyAcidTransportDefect_veryLongChainFattyAcidAccumulation",
+    "text": "abcd1-mediated peroxisomal fatty acid transport defect raises very long-chain fatty acid accumulation",
+    "claim": ".effect s_abcd1MediatedPeroxisomalFattyAcidTransportDefect .pos (.amount s_veryLongChainFattyAcidAccumulation)"
+   },
+   "need": 1
+  },
+  {
+   "id": "veryLongChainFattyAcidAccumulation__oxidativeStress",
+   "agent": "Very long-chain fatty acid accumulation",
+   "effect": "raises",
+   "target": "Oxidative stress",
+   "meaning": "In adrenoleukodystrophy, very long-chain fatty acid accumulation leads to oxidative stress. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "35463999"
+   ],
+   "lean": {
+    "name": "st_veryLongChainFattyAcidAccumulation_oxidativeStress",
+    "text": "very long-chain fatty acid accumulation raises oxidative stress",
+    "claim": ".effect s_veryLongChainFattyAcidAccumulation .pos (.process s_oxidativeStress)"
+   },
+   "need": 1
+  },
+  {
+   "id": "veryLongChainFattyAcidAccumulation__inflammatoryCerebralDemyelination",
+   "agent": "Very long-chain fatty acid accumulation",
+   "effect": "raises",
+   "target": "Inflammatory cerebral demyelination",
+   "meaning": "In adrenoleukodystrophy, very long-chain fatty acid accumulation leads to inflammatory cerebral demyelination. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "26427835"
+   ],
+   "lean": {
+    "name": "st_veryLongChainFattyAcidAccumulation_inflammatoryCerebralDemyelination",
+    "text": "very long-chain fatty acid accumulation raises inflammatory cerebral demyelination",
+    "claim": ".effect s_veryLongChainFattyAcidAccumulation .pos (.phenotype s_inflammatoryCerebralDemyelination)"
+   },
+   "need": 1
+  },
+  {
+   "id": "veryLongChainFattyAcidAccumulation__adrenomyeloneuropathySpinalCordAxonopathy",
+   "agent": "Very long-chain fatty acid accumulation",
+   "effect": "raises",
+   "target": "Adrenomyeloneuropathy spinal cord axonopathy",
+   "meaning": "In adrenoleukodystrophy, very long-chain fatty acid accumulation leads to adrenomyeloneuropathy spinal cord axonopathy. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "20301491"
+   ],
+   "lean": {
+    "name": "st_veryLongChainFattyAcidAccumulation_adrenomyeloneuropathySpinalCordAxonopathy",
+    "text": "very long-chain fatty acid accumulation raises adrenomyeloneuropathy spinal cord axonopathy",
+    "claim": ".effect s_veryLongChainFattyAcidAccumulation .pos (.phenotype s_adrenomyeloneuropathySpinalCordAxonopathy)"
+   },
+   "need": 1
+  },
+  {
+   "id": "veryLongChainFattyAcidAccumulation__adrenocorticalDysfunction",
+   "agent": "Very long-chain fatty acid accumulation",
+   "effect": "raises",
+   "target": "Adrenocortical dysfunction",
+   "meaning": "In adrenoleukodystrophy, very long-chain fatty acid accumulation leads to adrenocortical dysfunction. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "26427835"
+   ],
+   "lean": {
+    "name": "st_veryLongChainFattyAcidAccumulation_adrenocorticalDysfunction",
+    "text": "very long-chain fatty acid accumulation raises adrenocortical dysfunction",
+    "claim": ".effect s_veryLongChainFattyAcidAccumulation .pos (.phenotype s_adrenocorticalDysfunction)"
+   },
+   "need": 1
+  },
+  {
+   "id": "veryLongChainFattyAcidAccumulation__gonadalDysfunction",
+   "agent": "Very long-chain fatty acid accumulation",
+   "effect": "raises",
+   "target": "Gonadal dysfunction",
+   "meaning": "In adrenoleukodystrophy, very long-chain fatty acid accumulation leads to gonadal dysfunction. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "26427835"
+   ],
+   "lean": {
+    "name": "st_veryLongChainFattyAcidAccumulation_gonadalDysfunction",
+    "text": "very long-chain fatty acid accumulation raises gonadal dysfunction",
+    "claim": ".effect s_veryLongChainFattyAcidAccumulation .pos (.phenotype s_gonadalDysfunction)"
+   },
+   "need": 1
+  },
+  {
+   "id": "oxidativeStress__astrocyteMetabolicAndInflammatoryDysfunction",
+   "agent": "Oxidative stress",
+   "effect": "raises",
+   "target": "Astrocyte metabolic and inflammatory dysfunction",
+   "meaning": "In adrenoleukodystrophy, oxidative stress leads to astrocyte metabolic and inflammatory dysfunction. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_oxidativeStress_astrocyteMetabolicAndInflammatoryDysfunction",
+    "text": "oxidative stress raises astrocyte metabolic and inflammatory dysfunction",
+    "claim": ".effect s_oxidativeStress .pos (.process s_astrocyteMetabolicAndInflammatoryDysfunction)"
+   },
+   "need": 1
+  },
+  {
+   "id": "oxidativeStress__adrenomyeloneuropathySpinalCordAxonopathy",
+   "agent": "Oxidative stress",
+   "effect": "raises",
+   "target": "Adrenomyeloneuropathy spinal cord axonopathy",
+   "meaning": "In adrenoleukodystrophy, oxidative stress leads to adrenomyeloneuropathy spinal cord axonopathy. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "24316281"
+   ],
+   "lean": {
+    "name": "st_oxidativeStress_adrenomyeloneuropathySpinalCordAxonopathy",
+    "text": "oxidative stress raises adrenomyeloneuropathy spinal cord axonopathy",
+    "claim": ".effect s_oxidativeStress .pos (.phenotype s_adrenomyeloneuropathySpinalCordAxonopathy)"
+   },
+   "need": 1
+  },
+  {
+   "id": "astrocyteMetabolicAndInflammatoryDysfunction__bloodBrainBarrierDysfunction",
+   "agent": "Astrocyte metabolic and inflammatory dysfunction",
+   "effect": "raises",
+   "target": "Blood-brain barrier dysfunction",
+   "meaning": "In adrenoleukodystrophy, astrocyte metabolic and inflammatory dysfunction leads to blood-brain barrier dysfunction. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_astrocyteMetabolicAndInflammatoryDysfunction_bloodBrainBarrierDysfunction",
+    "text": "astrocyte metabolic and inflammatory dysfunction lowers extracellular matrix organization",
+    "claim": ".effect s_astrocyteMetabolicAndInflammatoryDysfunction .neg (.process s_bloodBrainBarrierDysfunction)"
+   },
+   "need": 1
+  },
+  {
+   "id": "bloodBrainBarrierDysfunction__microglialAndMacrophageActivation",
+   "agent": "Blood-brain barrier dysfunction",
+   "effect": "raises",
+   "target": "Microglial and macrophage activation",
+   "meaning": "In adrenoleukodystrophy, blood-brain barrier dysfunction leads to microglial and macrophage activation. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_bloodBrainBarrierDysfunction_microglialAndMacrophageActivation",
+    "text": "extracellular matrix organization lowers microglial and macrophage activation",
+    "claim": ".effect s_bloodBrainBarrierDysfunction .neg (.phenotype s_microglialAndMacrophageActivation)"
+   },
+   "need": 1
+  },
+  {
+   "id": "microglialAndMacrophageActivation__inflammatoryCerebralDemyelination",
+   "agent": "Microglial and macrophage activation",
+   "effect": "raises",
+   "target": "Inflammatory cerebral demyelination",
+   "meaning": "In adrenoleukodystrophy, microglial and macrophage activation leads to inflammatory cerebral demyelination. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_microglialAndMacrophageActivation_inflammatoryCerebralDemyelination",
+    "text": "microglial and macrophage activation raises inflammatory cerebral demyelination",
+    "claim": ".effect s_microglialAndMacrophageActivation .pos (.phenotype s_inflammatoryCerebralDemyelination)"
+   },
+   "need": 1
+  },
+  {
+   "id": "inflammatoryCerebralDemyelination__cnsDemyelination",
+   "agent": "Inflammatory cerebral demyelination",
+   "effect": "raises",
+   "target": "CNS demyelination",
+   "meaning": "In adrenoleukodystrophy, inflammatory cerebral demyelination leads to cns demyelination. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "26427835"
+   ],
+   "lean": {
+    "name": "st_inflammatoryCerebralDemyelination_cnsDemyelination",
+    "text": "inflammatory cerebral demyelination raises cns demyelination",
+    "claim": ".effect s_inflammatoryCerebralDemyelination .pos (.phenotype p_cnsDemyelination)"
+   },
+   "need": 1
+  },
+  {
+   "id": "inflammatoryCerebralDemyelination__cerebralWhiteMatterLesions",
+   "agent": "Inflammatory cerebral demyelination",
+   "effect": "raises",
+   "target": "Cerebral White Matter Lesions",
+   "meaning": "In adrenoleukodystrophy, inflammatory cerebral demyelination leads to cerebral white matter lesions. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "26427835"
+   ],
+   "lean": {
+    "name": "st_inflammatoryCerebralDemyelination_cerebralWhiteMatterLesions",
+    "text": "inflammatory cerebral demyelination raises abnormal cerebral white matter morphology",
+    "claim": ".effect s_inflammatoryCerebralDemyelination .pos (.phenotype p_cerebralWhiteMatterLesions)"
+   },
+   "need": 1
+  },
+  {
+   "id": "inflammatoryCerebralDemyelination__csfChitotriosidaseActivity",
+   "agent": "Inflammatory cerebral demyelination",
+   "effect": "raises",
+   "target": "CSF Chitotriosidase Activity",
+   "meaning": "In adrenoleukodystrophy, inflammatory cerebral demyelination leads to csf chitotriosidase activity. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "26427835"
+   ],
+   "lean": {
+    "name": "st_inflammatoryCerebralDemyelination_csfChitotriosidaseActivity",
+    "text": "inflammatory cerebral demyelination raises csf chitotriosidase activity",
+    "claim": ".effect s_inflammatoryCerebralDemyelination .pos (.phenotype o_csfChitotriosidaseActivity)"
+   },
+   "need": 1
+  },
+  {
+   "id": "adrenomyeloneuropathySpinalCordAxonopathy__progressiveSpasticParaplegiaAMN",
+   "agent": "Adrenomyeloneuropathy spinal cord axonopathy",
+   "effect": "raises",
+   "target": "Progressive Spastic Paraplegia (AMN)",
+   "meaning": "In adrenoleukodystrophy, adrenomyeloneuropathy spinal cord axonopathy leads to progressive spastic paraplegia (amn). The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "20301491"
+   ],
+   "lean": {
+    "name": "st_adrenomyeloneuropathySpinalCordAxonopathy_progressiveSpasticParaplegiaAMN",
+    "text": "adrenomyeloneuropathy spinal cord axonopathy raises progressive spastic paraplegia",
+    "claim": ".effect s_adrenomyeloneuropathySpinalCordAxonopathy .pos (.phenotype p_progressiveSpasticParaplegiaAMN)"
+   },
+   "need": 1
+  },
+  {
+   "id": "adrenomyeloneuropathySpinalCordAxonopathy__bladderAndBowelDysfunctionAMN",
+   "agent": "Adrenomyeloneuropathy spinal cord axonopathy",
+   "effect": "raises",
+   "target": "Bladder and Bowel Dysfunction (AMN)",
+   "meaning": "In adrenoleukodystrophy, adrenomyeloneuropathy spinal cord axonopathy leads to bladder and bowel dysfunction (amn). The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "20301491"
+   ],
+   "lean": {
+    "name": "st_adrenomyeloneuropathySpinalCordAxonopathy_bladderAndBowelDysfunctionAMN",
+    "text": "adrenomyeloneuropathy spinal cord axonopathy raises urinary incontinence",
+    "claim": ".effect s_adrenomyeloneuropathySpinalCordAxonopathy .pos (.phenotype p_bladderAndBowelDysfunctionAMN)"
+   },
+   "need": 1
+  },
+  {
+   "id": "adrenocorticalDysfunction__adrenalInsufficiency",
+   "agent": "Adrenocortical dysfunction",
+   "effect": "raises",
+   "target": "Adrenal insufficiency",
+   "meaning": "In adrenoleukodystrophy, adrenocortical dysfunction leads to adrenal insufficiency. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "26427835"
+   ],
+   "lean": {
+    "name": "st_adrenocorticalDysfunction_adrenalInsufficiency",
+    "text": "adrenocortical dysfunction raises adrenal insufficiency",
+    "claim": ".effect s_adrenocorticalDysfunction .pos (.phenotype p_adrenalInsufficiency)"
+   },
+   "need": 1
+  },
+  {
+   "id": "adrenocorticalDysfunction__cortisol",
+   "agent": "Adrenocortical dysfunction",
+   "effect": "raises",
+   "target": "Cortisol",
+   "meaning": "In adrenoleukodystrophy, adrenocortical dysfunction leads to cortisol. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "32101828"
+   ],
+   "lean": {
+    "name": "st_adrenocorticalDysfunction_cortisol",
+    "text": "adrenocortical dysfunction raises cortisol",
+    "claim": ".effect s_adrenocorticalDysfunction .pos (.amount o_cortisol)"
+   },
+   "need": 1
+  },
+  {
+   "id": "adrenocorticalDysfunction__acth",
+   "agent": "Adrenocortical dysfunction",
+   "effect": "raises",
+   "target": "ACTH",
+   "meaning": "In adrenoleukodystrophy, adrenocortical dysfunction leads to acth. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "32101828"
+   ],
+   "lean": {
+    "name": "st_adrenocorticalDysfunction_acth",
+    "text": "adrenocortical dysfunction raises corticotropin",
+    "claim": ".effect s_adrenocorticalDysfunction .pos (.amount o_acth)"
+   },
+   "need": 1
+  },
+  {
+   "id": "adrenocorticalDysfunction__hyperpigmentationOfTheSkin",
+   "agent": "Adrenocortical dysfunction",
+   "effect": "raises",
+   "target": "Hyperpigmentation of the Skin",
+   "meaning": "In adrenoleukodystrophy, adrenocortical dysfunction leads to hyperpigmentation of the skin. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "32101828"
+   ],
+   "lean": {
+    "name": "st_adrenocorticalDysfunction_hyperpigmentationOfTheSkin",
+    "text": "adrenocortical dysfunction raises hyperpigmentation of the skin",
+    "claim": ".effect s_adrenocorticalDysfunction .pos (.phenotype p_hyperpigmentationOfTheSkin)"
+   },
+   "need": 1
+  },
+  {
+   "id": "adrenocorticalDysfunction__weightLoss",
+   "agent": "Adrenocortical dysfunction",
+   "effect": "raises",
+   "target": "Weight Loss",
+   "meaning": "In adrenoleukodystrophy, adrenocortical dysfunction leads to weight loss. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "32101828"
+   ],
+   "lean": {
+    "name": "st_adrenocorticalDysfunction_weightLoss",
+    "text": "adrenocortical dysfunction raises weight loss",
+    "claim": ".effect s_adrenocorticalDysfunction .pos (.phenotype p_weightLoss)"
+   },
+   "need": 1
+  },
+  {
+   "id": "adrenocorticalDysfunction__anorexia",
+   "agent": "Adrenocortical dysfunction",
+   "effect": "raises",
+   "target": "Anorexia",
+   "meaning": "In adrenoleukodystrophy, adrenocortical dysfunction leads to anorexia. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "32101828"
+   ],
+   "lean": {
+    "name": "st_adrenocorticalDysfunction_anorexia",
+    "text": "adrenocortical dysfunction raises anorexia",
+    "claim": ".effect s_adrenocorticalDysfunction .pos (.phenotype p_anorexia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "gonadalDysfunction__hypogonadism",
+   "agent": "Gonadal dysfunction",
+   "effect": "raises",
+   "target": "Hypogonadism",
+   "meaning": "In adrenoleukodystrophy, gonadal dysfunction leads to hypogonadism. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "26427835"
+   ],
+   "lean": {
+    "name": "st_gonadalDysfunction_hypogonadism",
+    "text": "gonadal dysfunction raises hypogonadism",
+    "claim": ".effect s_gonadalDysfunction .pos (.phenotype p_hypogonadism)"
+   },
+   "need": 1
+  }
+ ]
+}
