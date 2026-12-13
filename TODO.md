@@ -126,6 +126,12 @@ Each goal needs a measure that a script can compute. The measures below are prop
   pattern). Five Ready tasks each start with "register the join links file first (as G3.8c)". Do it once for coronary
   artery disease, Alzheimer's, colorectal cancer, multiple sclerosis and type 1 diabetes (or make registration
   automatic from the disease list), so those five shrink to the `gene_steps.py links` step.
+- **G3.18a Recheck's study type never reaches the marks** (code, small; from the Codex review of PR 129).
+  `apply_recheck` (`scripts/evidence/link_evidence.py`) takes the recheck's fields only when `mark` or `sound`
+  differ, so a recheck that keeps the mark but changes `study_type` is dropped. Example: Parkinson's PMIDs 38744846 and
+  19076434 are `review` by the Opus recheck but render `.mechanistic` (weight 0.7 vs 0.6). Decide: should `study_type`
+  alone count as a difference? If yes, change it, add a pytest, rerun `review` for every disease, and report which
+  statements' belief changed.
 - **G3.17b Coronary artery disease: search the 36 curated GO-placed genes** (bulk; from G3.17, PR 114). 36 of 154
   checklist genes reach a step by curated GO (27 with experimental PMID seeds, 6 of 6 specific-GO steps reached). Needs
   the CAD join links file registered first (G3.8c). Then write the gene links: `uv run python scripts/diseases/gene_steps.py links coronary_artery_disease --dry-run`, add the decision and step rows it asks for
