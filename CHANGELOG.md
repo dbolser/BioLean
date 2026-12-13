@@ -2,6 +2,18 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-13 (G3.17q: Parkinson's, the 4 GO-placed genes still short)
+
+- **Parkinson's genes 16 to 18 of 39 (41.0 to 46.2 percent): GPNMB and RAB29 join; lowest share 41.0 to 43.1
+  percent, set by symptoms again.** HIP1R dropped (its one paper is apoptosis in 293T cells); GAK still has no sound
+  paper (its knockout papers speak of clathrin endocytosis in general, not the synaptic vesicle cycle).
+- **GO's sign and step can both be wrong for a weakly placed gene.** GPNMB's GO "positive regulation of ERK" (IEA,
+  TAS) was against both papers G3.17p found; signed "lowers", it has 3 papers for and 6 against, mostly cancer lines,
+  and the two brain studies disagree. It passes the 2-paper bar either way, so the share cannot tell a contested link
+  from a supported one (Blocked on Dan). RAB29's GO step (mitochondrion organization) rested on a fission paper; moved
+  by hand to the autophagy-lysosome step, it has 2 papers. No import (Reactome, GO-CAM, Monarch) settled any of the 4.
+  Details in `docs/g3-joins.md`, "G3.17q".
+
 ## 2026-12-13 (PR 147, G3.13f: Parkinson's symptoms, Opus reads every found quote)
 
 - **Parkinson's symptoms 21 to 25 of 58 (36.2 to 43.1 percent): dementia (3 papers), micrographia (3),
