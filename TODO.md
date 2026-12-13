@@ -182,7 +182,7 @@ Days 1 to 3:
   likely to add "yes" rows: for 175 rows the selector chose nothing from 20 (`docs/g1-judge.md`).
 - **G1.13d to h Required facts for the other heading rows** (bulk; ready: Dan decided D16 on 2026-12-13, the v1 merge
   route; no longer waits on Dan). One task per section: ~~b 3.2 cells (20 rows)~~ and ~~c 3.3 exchange (21)~~ done
-  (PR this one); d 3.4 genetic information (10), e 3.5 energy transfers (5), f 3.6 response (28), g 3.7 genetics and
+  (PR 103); d 3.4 genetic information (10), e 3.5 energy transfers (5), f 3.6 response (28), g 3.7 genetics and
   populations (12), h 3.8 gene expression (13). Recipe in `docs/g1-judge.md`, "Sections 3.2 and 3.3 by the merge
   route": Sonnet and Opus write with `--examples`, Opus merges, an Opus reader per section, copy test, both Haiku
   controls, then the selector and both judges. All of it runs through `--pending` while the CLI cannot log in. Two
@@ -494,7 +494,7 @@ file (commit before this one) and the docs named there.
 
 ## Done (last 7 days)
 
-- 2026-12-13 pull request PRNUM (G1.13b and G1.13c, Opus 5.5; D16): **required facts for 3.2 and 3.3 by the merge
+- 2026-12-13 pull request 103 (G1.13b and G1.13c, Opus 5.5; D16): **required facts for 3.2 and 3.3 by the merge
   route; G1 69.8 to 67.1 percent (210 to 202 of 301).** 41 heading rows, 258 facts (122 and 136; 6.3 a row, at most
   8). Sonnet and Opus wrote, Opus merged, an Opus reader flagged 9 of 266 (8 off the row, 1 misleading), all fixed;
   1 copied phrase reworded. Haiku controls 41 of 41 both ways. Every plain row stays whole; the 8 rows lost are
