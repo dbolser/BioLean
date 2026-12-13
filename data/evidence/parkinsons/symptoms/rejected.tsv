@@ -30,3 +30,5 @@ S-dopaResponsiveParkinsonism	42349894	names levodopa-responsive freezing of gait
 S-dopaResponsiveParkinsonism	42125157	says levodopa improves "motor symptoms", never names parkinsonism (or its response) itself	Opus 5.5 review, G3.13f (same rule as the Codex review of PR 47)	
 S-dopaResponsiveParkinsonism	42248873	DAT PET tracks motor severity; names neither parkinsonism nor its response to dopaminergic medication	Opus 5.5 review, G3.13f (same rule as the Codex review of PR 47)	
 S-maskLikeFacies	42955392	says hypomimia, a separate HPO term (HP:0000338), never mask-like facies (HP:0000298)	Opus 5.5 review, G3.13f (same rule as the Codex review of PR 47)	
+S-dementia	25888551	Lewy pathology found without dementia in some cases; the meaning says pathology without the symptom is not the link, so it is no evidence for or against	Opus 5.5, Codex review of PR 147	
+S-dementia	28725699	no dementia despite cortical Lewy bodies in some cases; the meaning says pathology without the symptom is not the link, so it is no evidence for or against	Opus 5.5, Codex review of PR 147	

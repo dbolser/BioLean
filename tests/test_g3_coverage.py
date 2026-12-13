@@ -139,18 +139,19 @@ def test_real_repo_g3_baseline() -> None:
         # 47 before PR 136's review (SH3GL2's third paper); 48 before G3.16e; 52, then 51 in PR 137's review fixes
         # 54 and 41 in G3.13e until its review fix: the depression link gained 2 sound quotes against (SERT binding)
         "established": 53,  # 54 in G3.17p until its review: RIT2's cell-culture quote was marked animal; 53 before G3.13e
-        # G3.13f: pill-rolling tremor's statement gone; dementia (3 papers for, 2 against) unsupported to contested
-        "unsupported": 41,  # 43 before G3.13f; 40 before G3.13e; 42 in G3.17p before its review (RIT2)
-        "contested": 4,  # 3 before G3.13f; APOE (6 for, 2 against) is unsupported since G3.17p; 4 before it; 5 before PR 137's second review fix (the colitis link lost its quote against)
+        # G3.13f: pill-rolling tremor's statement gone; dementia (3 papers for, 0 against after the PR 147 review) joins
+        "unsupported": 42,  # 41 before PR 147's review (dementia was contested); 43 before G3.13f; 40 before G3.13e; 42 in G3.17p before its review (RIT2)
+        "contested": 3,  # 4 in G3.13f before its review (dementia); 3 before G3.13f; APOE (6 for, 2 against) is unsupported since G3.17p; 4 before it; 5 before PR 137's second review fix (the colitis link lost its quote against)
         "refuted": 0,
     }
     # G3.16c: Ndufs4 knockout spares dopaminergic neurons; G3.17f: APOE, GPNMB. 13 before PR 137's second review fix:
     # DSS colitis leaving colonic alpha-synuclein unchanged is about levels, no longer against enteric aggregation
     # G3.13e review fix: higher SERT binding with worse depression, against serotonin_depression
-    # G3.13f: dementia gains 2 (Lewy bodies without dementia); pill-rolling tremor's (resting tremor) is rejected
-    assert pd.readouts.links_with_sound_quote_against == 13
+    # G3.13f: pill-rolling tremor's (resting tremor) is rejected; dementia's 2 (Lewy bodies without dementia) were
+    # rejected in PR 147's review: the meaning says pathology found without the symptom is not the link
+    assert pd.readouts.links_with_sound_quote_against == 12
     assert pd.readouts.human_evidence_count == 65  # 60 before G3.13f; 59 before G3.13e's review fix; 57 before G3.13e; 55 before PR 137's second review fix
-    assert pd.readouts.evidence_count == 367  # G3.13f +8; G3.17p: APOE +6, RIT2 +2, GPNMB +1; 350 before; 347 before G3.13e's review fix; 337 before G3.13e; 334 before PR 137's second review fix
+    assert pd.readouts.evidence_count == 365  # G3.13f +6 (+8 until PR 147's review); G3.17p: APOE +6, RIT2 +2, GPNMB +1; 350 before; 347 before G3.13e's review fix; 337 before G3.13e; 334 before PR 137's second review fix
 
     # G3.10: rheumatoid arthritis. The model is the DisMech skeleton; steps join by DisMech name, symptoms and
     # genes by exact HPO and HGNC id. G3.10b adds step-to-symptom statements: anemia (cytokine production),

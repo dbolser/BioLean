@@ -743,10 +743,10 @@ file (commit before this one) and the docs named there.
 ## Done (last 7 days)
 
 - 2026-12-13 pull request 147 (G3.13f, Opus 5.5): **Parkinson's symptoms 21 to 25 of 58 (36.2 to 43.1 percent):
-  dementia (3 for, 2 against; contested), micrographia (3), weak voice (3), urinary urgency (2) join;** Parkinson's
+  dementia (3; its 2 quotes against, Lewy pathology without dementia, rejected in review), micrographia (3), weak voice (3), urinary urgency (2) join;** Parkinson's
   lowest share 36.2 to 41.0 percent (genes lowest again). No search. Opus read all 104 found quotes on the 17 short
   links (Haiku 12 sound, Opus 38). By hand, one rule for and against: the quote must name the symptom. 10 papers
-  rejected, among them pill-rolling tremor's only quote against ("resting tremor"), so that link and its 16 chains are
+  rejected (12 after review), among them pill-rolling tremor's only quote against ("resting tremor"), so that link and its 16 chains are
   gone. 2 of the 4 joins rest on hedged quotes (micrographia, urinary urgency). `docs/g3-joins.md`, "G3.13f".
 - 2026-12-13 pull request 146 (G3.15f, Opus 5.5): **Gaucher disease lowest share 0 to 4.8 percent** (now set by
   symptoms, 7 of 147). Join links file registered as G3.15e's. GBA1 by `gene_steps.py links` on step 3 (raises

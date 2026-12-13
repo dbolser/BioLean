@@ -1581,21 +1581,23 @@ quotes on the 17 links, not only Haiku's 12 sound ones (`symptoms-opus/quotes.ts
 links' rows in `symptoms-opus/marks.tsv`, as G3.17p did). Opus called 38 sound. Each was then read by hand against
 the link's meaning and the rule from the Codex review of PR 47, which says the quote must name the symptom itself.
 That rule was applied the same way to quotes for and against (PR 141 review). 10 papers rejected
-(`symptoms/rejected.tsv`):
+(`symptoms/rejected.tsv`; 12 since PR 147's review):
 - **Pill-rolling tremor: 0 for, 0 against (was 0 for, 1 against).** Opus accepted 4 more quotes, but they say "rest
   tremor", "Parkinson tremor" or "Parkinsonian tremor" (3 were already rejected for that in G3.13b). The one quote
   against ("the basal ganglia cannot be the driving force behind resting tremor", PMID 22382359) says resting tremor
   too, so it fails by the same rule. With no sound quote the link has no statement, so 16 chains that ended at
   pill-rolling tremor are gone (step chains 128 to 122, gene chains 180 to 170).
-- **Dementia: 3 papers for, 2 against (was 1 for).** For: Lewy pathology stages and cortical Lewy burden "are
+- **Dementia: 3 papers for, 0 against (was 1 for).** For: Lewy pathology stages and cortical Lewy burden "are
   associated with higher dementia risk" (41889331); more α-synuclein pathology in the hippocampus and cortex "of PDD
   compared to PDND cases" (33272323); occipital Lewy-related pathology "associated with ... a faster progression to
-  dementia in the PD groups" (26721587). The meaning accepts correlation. Against: 55 percent of Parkinson's cases at
-  Braak stage 5 to 6 "lacked clinical evidence of dementia" (25888551); no clinical dementia at death "irrespective of
-  the presence of cortical Lewy bodies" (28725699). Rejected: 3 quotes that say cognitive decline or impairment
+  dementia in the PD groups" (26721587). The meaning accepts correlation. Opus also called 2 quotes against sound: 55 percent of
+  Parkinson's cases at Braak stage 5 to 6 "lacked clinical evidence of dementia" (25888551); no clinical dementia at
+  death "irrespective of the presence of cortical Lewy bodies" (28725699). **Rejected in PR 147's review (Codex):**
+  the meaning says "Lewy pathology found without the symptom ... is not the link", so such cases are no evidence for
+  or against. Also rejected: 3 quotes that say cognitive decline or impairment
   (43070417, 42028419, 42185736), and 20563819's quote against for the same reason. 33272323's old paper-level
-  rejection (its "cognitive decline" sentence) is now quote-level, so its PDD sentence counts. **The link is contested**
-  (belief 0.43, disbelief 0.43).
+  rejection (its "cognitive decline" sentence) is now quote-level, so its PDD sentence counts. The link was contested
+  (belief and disbelief 0.43) until the review; now unsupported (belief 0.75), at the bar.
 - **Micrographia: 3 papers (was 1).** Basal ganglia output dysfunction "resulting in progressive micrographia"
   (42312129, stated); micrographia "would reflect functional changes in the cortico‐basal ganglia‐thalamo‐cortical
   circuit" (40622366, hedged: "compelling evidence suggests"); basal ganglia motor circuit dysfunction "likely
@@ -1626,12 +1628,13 @@ papers and dementia 3 without a hedge.
 
 **Cautions.** Weak voice's two stated papers describe dysarthria and list reduced loudness among its features. They
 name the symptom, but the causal sentence is about the dysarthria. Dementia's quotes for are correlations from
-clinicopathological series and are weighed against two series of Lewy pathology without dementia. No person has
+clinicopathological series; Lewy pathology without dementia is common (the two rejected quotes say so), which
+the meaning does not count against the link. No person has
 checked the marks.
 
 **Read-outs (Parkinson's).** 98 links (99 before; pill-rolling tremor lost its statement), 82 at the bar (78), 53
-established, 41 unsupported, 4 contested; 13 with a sound quote against (dementia +1, pill-rolling tremor -1); 367
-quotes, 65 human.
+established, 42 unsupported, 3 contested; 12 with a sound quote against (pill-rolling tremor's rejected); 365 quotes,
+65 human.
 
     P=data/evidence/parkinsons; M=BioLean/Stress/Parkinsons
     IDS=S-dystonia,S-hypomimicFace,S-shufflingGait,S-pillRollingTremor,S-monotonicSpeech,S-micrographia,S-maskLikeFacies,S-weakVoice,S-cogwheelRigidity,S-dopaResponsiveParkinsonism,S-urinaryUrgency,S-dementia,S-hallucinations,S-visualHallucination,S-dysphagia,S-nigralGliosis,S-legDystonia

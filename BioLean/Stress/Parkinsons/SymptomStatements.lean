@@ -176,9 +176,7 @@ def aggregation_dementia : Statement where
   text := "alpha-synuclein aggregation raises dementia"
   claim := .effect inclusionAssembly .pos (.phenotype dementia)
   evidence := [
-    { pmid := 25888551, year := 2015, kind := .review, polarity := .refutes, note := "The anatomical distribution of such pathology varies between different cases (Colosimo et al., 2003; Galvin et al., 2006) and does not always correspond with clinical symptoms. For example, in one large neuropathological series, 55% of Parkinson’s disease cases with Braak stage 5-6 pathology (i.e. limbic and neocortical Lewy bodies) lacked clinical evidence of dementia (Parkkinen et al., 2008)." },
     { pmid := 26721587, year := 2016, kind := .observational, polarity := .supports, note := "The cluster with occipital LRP was associated with non-AD type dementia clinical diagnosis in the Dem-AD-LB group and a faster progression to dementia in the PD groups." },
-    { pmid := 28725699, year := 2016, kind := .review, polarity := .refutes, note := "Similarly, retrospective data from the UK Brain Bank demonstrated that very long disease duration (up to 28 years) showed no clinical dementia at death irrespective of the presence of cortical Lewy bodies similar to that observed in DLB." },
     { pmid := 33272323, year := 2020, kind := .observational, polarity := .supports, note := "Digital quantification after immunohistochemical staining showed a significant increase in the severity of α-synuclein pathology in the hippocampus, entorhinal and occipitotemporal cortex of PDD compared to PDND cases." },
     { pmid := 41889331, year := 2026, kind := .observational, polarity := .supports, note := "High Lewy pathology stages, increased cortical Lewy burden and advancing Alzheimer’s disease (AD) co-pathology are associated with higher dementia risk.3,4" }
   ]
