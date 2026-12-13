@@ -41,13 +41,14 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | id | goal | measure | now |
 |---|---|---|---|
 | G1 | Formalise 90 percent of A-level biology in Lean | share of AQA 7402 knowledge rows (`data/alevel/spec.tsv`) whose claims all compile and, read back in English, say the whole row. OCR A and 200 mark-scheme points are checks we do not tune to | 95.7 percent: 288 of 301 AQA knowledge rows said whole by their compiled claims read back in English; 11 in part, 1 not at all, 1 with no claim (`scripts/coverage/g1.py`, Haiku judge, each row the vote of 3 draws since G1.12f; the 18 rows whose draws split on whole take one Opus draw since G1.12h, `docs/g1-judge.md`). Every heading row is pinned since G1.13f, h (121 rows, 780 facts); the claims state 759 of them. 4,889 claims on 2,826 terms, 2,124 local, no claim has evidence yet. Of the 13 rows not whole: 3.1's 7 (6 pinned, G1.4c; 3.1.4.2-6 no claim, G1.9l), 3.3.1-1 (quotient, G1.9i), 3.3.2-9 and -10 (method, G1.13l), 3.6.1.2-1, 3.6.4.3-3 and 3.8.4.3-2 (facts stronger than the biology, G1.13n). 86.0 percent before G1.13f, h; 76.1 before G1.13k; 64.8 before G1.13j; 67.1 before G1.13d, e, g and 69.8 before G1.13b, c. Before G1.4: 0.3 percent |
-| G2 | Capture 90 percent of human immunology, with evidence, in a formal model | the lowest of five shares, each stated in Lean with a paper: immune cells (CL, 576), processes (GO, 662), genes (GO annotation, 1,364), reactions (Reactome, 1,917), inborn errors (IUIS, 559); lists in `data/immunology/` | 22.7 percent, set by cells: cells 131 of 576 (22.7; 111 without mouse evidence; 116 before G2.17e, PR 120), processes 258 of 662 (39.0), genes 1,364 of 1,364 (by construction), reactions 1,894 of 1,917 (98.8; 1,677 in full since G2.8b, 144 of them through a ChEBI class; 1,573 after G2.8c, 1,399 after G2.8f, 505 before), inborn errors 466 of 559 (83.4). PRs 29 to 35, 39, 43, 48, 49, 51, 52, 54, 55, 57, 66, 71, 72, 78, 83, 84, 86, 95, 97 and 105 |
+| G2 | Capture 90 percent of human immunology, with evidence, in a formal model | the lowest of five shares, each stated in Lean with a paper: immune cells (CL, 576), processes (GO, 662), genes (GO annotation, 1,364), reactions (Reactome, 1,917), inborn errors (IUIS, 559); lists in `data/immunology/` | 25.7 percent, set by cells: cells 148 of 576 (25.7; 128 without mouse evidence; 131 before G2.17e batch 2, PR 123; 116 before PR 120), processes 258 of 662 (39.0), genes 1,364 of 1,364 (by construction), reactions 1,894 of 1,917 (98.8; 1,677 in full since G2.8b, 144 of them through a ChEBI class; 1,573 after G2.8c, 1,399 after G2.8f, 505 before), inborn errors 466 of 559 (83.4). PRs 29 to 35, 39, 43, 48, 49, 51, 52, 54, 55, 57, 66, 71, 72, 78, 83, 84, 86, 95, 97, 105, 120 and 123 |
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 0 of 100 small. Checklists follow Dan's D3, D4, D6, D12 and D13 rules since PR 102. Parkinson's lowest share 21.1 percent (steps, 8 of 38, G3.16a, b, PR 124; 6 before); symptoms 17 of 58 (29.3; 124 before D4), genes 11 of 39 (28.2; Open Targets at 0.7, D12), treatments 18 of 27 (66.7). Rheumatoid arthritis (second model, DisMech skeleton): lowest 34.7 percent (genes 25 of 72, G3.8f, PR 112); symptoms 13 of 36 (36.1), treatments 26 of 33 (78.8; D6 took 22 DailyMed-only drugs off), steps 13 of 16 (81.2). Small: 21 have checklists, all 21 complete since D3 swapped 8; 11 have a model (7 at 0 since G3.15, unsearched). Friedreich ataxia lowest 0 percent (gene 0 of 1, treatment 0 of 1); steps 5 of 9, symptoms 3 of 57 (G3.15b, PR 122). Atypical HUS lowest 81.0 percent (symptoms 17 of 21); genes 7 of 7, treatment 1 of 1, steps 8 of 8 (G3.12h). Sickle cell lowest 0 percent (genes 0 of 1, treatments 0 of 7); symptoms 10 of 28, steps 7 of 7. Hemophilia A lowest 0 percent (genes 0 of 1, treatments 0 of 19); symptoms 2 of 24, steps 3 of 6. Type 2 diabetes (third large model, DisMech skeleton): lowest 0.4 percent (genes 1 of 243); symptoms 2 of 3 (66.7), treatments 22 of 41 (53.7), steps 8 of 13 (61.5) after G3.8i (PR 111). Asthma (fourth large model, DisMech skeleton): lowest 0 percent (symptoms 0 of 8, steps 0 of 10); treatments 17 of 35 (48.6), genes 10 of 124 (8.1) after G3.8c (PR 121) |
 
 ## In progress
 
 - G3.17a Type 2 diabetes: search the 42 curated GO-placed genes: Opus (personal), delegated thread, started 2026-12-13 14:0x UTC.
-- G2.17e batch 2 (next 20-30 CL-marker cells, plus rerun of the 5 missed): Neon, delegated thread, started 2026-12-13 14:0x UTC.
+- G3.8n Asthma step-to-step and symptom links: Opus (personal), delegated thread, started 2026-12-13 15:0x UTC.
+- G3.15b adrenoleukodystrophy only: Opus (personal), delegated thread, started 2026-12-13 15:0x UTC.
 
 ## Ready
 
@@ -239,26 +240,37 @@ Days 1 to 3:
   PMID 43105717): are engineered cells the CL cell? Mature cDC's human quote says "mature CD208+ DCs" (PMID 41410751),
   not conventional DCs by name. Splenic marginal zone macrophage's PMID 3888828 is mouse by its antibody (ER-TR9), not
   by its abstract's words (`cell_function_species.tsv`).
-- **G2.17e The other 148 CL-marker cells with no function in their definition (batch 2+)** (bulk; from G2.17e sample).
+- **G2.17e The other 131 CL-marker cells with no function in their definition (batch 3+)** (bulk; from G2.17e batch 2).
   **Rule 4 step-out (2026-12-13, Neon):** across all 171 cells with lineage, marker and paper but no function (163
   CL-marker + 8 HuBMAP-only), `cl-full.obo` and `cl-plus.obo` (v2026-11-13) have **0** `capable_of` (`RO:0002215`),
   `capable_of_part_of` (`RO:0002216`) or `participates_in` (`RO:0000056`) axioms; `go-plus.json.gz` references 3 and
   `go-basic.obo` labels match 4, all `"X differentiation"` terms excluded under G2.17f. Hand-pinning in
   `cell_function_candidates.tsv` + cell-mode search (G2.17h route) is required.
-  **Rule 5 validation sample (2026-12-13, Neon):** 20 cells pinned (40 GO processes), run via `--pending` ($0 API;
-  Europe PMC fetch ~47 min at 5 workers). **15 of 20 (75%)** gained a confirmed sound quote (29 kept of 34 first-pass
-  sound; 5 rejected on strict D9/scope audit); 5 got none (central/effector memory CD4+ T, effector memory CD8+ T,
-  effector CD4+ T, IgM memory B) because papers named broader/narrower subsets. **Verdict:** cheap/pending-route
-  extraction + strict D9/scope audit is good enough for bulk batches of 20–30 cells.
-  **Next:** pin and search the next 20–30 named/marker subsets from the remaining 148 CL-marker cells (start with
-  naive B cell, naive T cell, naive CD8+ T cell, class switched/unswitched memory B cell, CD14+ monocyte, classical
-  monocyte, lymph node/splenic white pulp macrophage, exhausted CD4/CD8 T cells, CD8+ CD103+ lung TRM, NKp44+/- ILC3,
-  mature/immature dermal & interstitial DCs, uterine NK1, mature NKT human), rerun the 5 missed sample cells with
-  `PUB_TYPE:review` and `--max-papers 48`, and optionally run an Opus batch recheck on the 29 Neon-checked quotes.
-- **G2.7 note from G2.17e:** 29 candidate-function quotes added across 15 cells (checked by Gemini 4 Neon; Opus batch
-  recheck optional from cache). Check `group 2 innate lymphoid cell, human` (PMID 24778151, review titled "Human innate
-  lymphoid cells", quote has `species: not stated`) and `effector CD8-positive, alpha-beta T cell` (PMID 42625688,
-  writes `"Effector memory/effector CD8+ T cells (TEM/TE)"`).
+  **Batch 1 + 2 totals:** 45 cells pinned (90 GO processes); 32 of 45 (71%) now have a confirmed sound quote (15 in
+  batch 1, +4 of 5 missed batch-1 cells on `PUB_TYPE:review --max-papers 48`, +13 of 25 in batch 2).
+  **Next step:** (1) add Cros et al. 2010 (`20832340`, already cached) as a `seed_pmids` entry on `CL:0001054` (CD14+
+  monocyte) and `CL:0002057` (CD14+ CD16- classical monocyte) in `cell_function_candidates.tsv` — its abstract and full
+  text directly state phagocytosis/cytokine production for both; (2) run `cell_quotes.py candidate-reviews` +
+  `link_evidence.py` (`PUB_TYPE:review --max-papers 48`) on the other 10 missed batch-2 cells (class-switched memory B,
+  splenic white pulp macrophage, exhausted CD4/CD8 T, lung CD8+ CD103+ TRM, interstitial DC, immature/mature
+  interstitial DC, mature NKT human, CD8aa IEL); (3) pin and search the next 20–30 named/marker subsets from the
+  remaining 131 CL-marker cells (start with `activated CD4-positive, alpha-beta T cell, human`, `Axl+ dendritic cell,
+  human`, `thymic conventional/plasmacytoid dendritic cell`, `CD1a-positive Langerhans cell` + mature/immature,
+  `CD86-positive plasmablast`, `CD4+/CD8+ CD45RO+ memory T cell`, `Gr1-high classical / Gr1-low non-classical monocyte`,
+  `naive/memory CCR4+ Treg`, `TCR-positive macrophage`, `granzyme H-associated CD8 T cell`, `CCL3-positive alveolar
+  macrophage`).
+- **G2.7 note from G2.17e:** 29 candidate-function quotes added across 15 cells in batch 1 (PR 120) and 28 across 17
+  cells in batch 2 (checked by Gemini 4 Neon; Opus batch recheck optional from cache). Worth a second look in batch 1:
+  `group 2 innate lymphoid cell, human` (PMID 24778151, review titled "Human innate lymphoid cells", quote has
+  `species: not stated`) and `effector CD8-positive, alpha-beta T cell` (PMID 42625688, writes
+  `"Effector memory/effector CD8+ T cells (TEM/TE)"`). Worth a second look in batch 2: `NKp44-positive` and
+  `NKp44-negative group 3 innate lymphoid cell, human` (PMID 32276410, human psoriasis review; quote omits the word
+  "human" though NKp44 is a human-specific receptor; `CL:0001079` also has explicitly human quotes in PMID 42769935 and
+  24352038); `CD14-positive, CD16-positive monocyte` (PMID 21937707, quote writes `CD16(+)` while the abstract defines it
+  as `CD14(+)CD16(+) Mo`, exact CL synonym `CD16+ monocyte`); `central memory CD4-positive, alpha-beta T cell` (PMID
+  43059381, review sentence on PF4/mitochondrial biogenesis increasing proliferation, `species: not stated`);
+  `IgM memory B cell` (PMID 42630934 lists both `IgM+ memory B cells and Marginal Zone (MZ) B cells`; PMID 43104526
+  names `IgM+ memory B cells` alone).
 - **G2.17f Is "X cell differentiation" a function of X?** (tiny decision; from G2.17c). It would add immature B
   cell and mature conventional dendritic cell (share 83 to 85, human papers). go-plus says differentiation results in
   the features of X, so X is the product; G2.17c leaves these out. Only worth it with a precursor-to-cell link instead.
@@ -626,6 +638,11 @@ file (commit before this one) and the docs named there.
   (6) now covered; 5 links have 1 paper, 23 none. A curie mapping would have given 3 steps for nothing (shared GO
   term); rows map by entity name. `render_step_chains.py` takes several links files, `--namespace`, `--through`.
 
+- 2026-12-13 pull request 123 (G2.17e batch 2, Gemini 4 Neon): **cells share 131 to 148 of 576 (22.7 to 25.7 percent;
+  111 to 128 without mouse evidence); G2 moves with it.** Pinned 50 GO processes across 25 CL-marker cells (13 of 25
+  gained confirmed sound quotes, 23 quotes; 4 settled from seeds) and added `candidate-reviews` (`g2.17h-reviews`) to
+  `cell_quotes.py` to rerun the 5 missed batch-1 sample cells with `PUB_TYPE:review --max-papers 48` (4 of 5 gained
+  confirmed sound quotes, 5 kept of 6). All 17 new cells have non-mouse quotes; 131 CL-marker cells remain in Ready.
 - 2026-12-13 pull request 122 (G3.15b, Opus 5.5): **Friedreich ataxia searched: steps 0 to 5 of 9, symptoms 0 to
   3 of 57**; gene and treatment stay 0 (need join links), so the lowest share stays 0. 588 papers, 108 quotes; Opus
   kept 34 on 10 of 25 links (one against). DisMech's compound step names made the checker ask for every part; meanings

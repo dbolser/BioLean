@@ -12,6 +12,25 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
 - **Mapping steps by curie is unsafe when steps share a term.** Three new steps are inclusion body assembly in a
   context; a curie mapping matched them to alpha-synuclein aggregation and gave 3 steps for nothing. New rows map by
   Lean entity name.
+## 2026-12-13 (G2.17e batch 2: 25 CL-marker cells + review rerun of 5 missed sample cells)
+
+- **Cells share 131 to 148 of 576 (22.7 to 25.7 percent; 111 to 128 without mouse evidence); G2 moves with it.**
+- **Batch 2 (25 new cells, 50 GO processes pinned in `cell_function_candidates.tsv`).** Ran `cell_quotes.py candidates`
+  + `link_evidence.py` (`--pending` route, Gemini 4 Neon, $0 API). **13 of 25 cells (52%)** gained a confirmed sound
+  quote (23 sound quotes; 4 settled directly from seed papers: naive T cell, uNK1 human, CD4+ TEMRA, CD14+ CD16+
+  monocyte; 9 from open search: naive B cell, naive CD8+ T cell, unswitched memory B cell, lymph node macrophage,
+  immature dermal DC, mature dermal DC, NKp44+ ILC3 human, NKp44- ILC3 human, CD14-low CD16+ monocyte). **12 got none**
+  under strict D9/scope audit (class-switched memory B cell, CD14+ monocyte, CD14+ CD16- classical monocyte, splenic
+  white pulp macrophage, exhausted CD4/CD8 T cells, lung CD8+ CD103+ TRM, interstitial DC, immature/mature interstitial
+  DC, mature NKT human, CD8aa IEL — papers either named parent/other subsets, described impairment/loss of function, or
+  matched only titles).
+- **Review rerun of the 5 missed batch-1 sample cells (`PUB_TYPE:review`, `--max-papers 48`).** Added `candidate-reviews`
+  and round `g2.17h-reviews` (`immune_cells-functions-reviews`) to `scripts/immunology/cell_quotes.py`. **4 of 5 cells
+  (80%)** gained a confirmed sound quote (5 kept of 6 first-pass sound; 1 MASH expression-only quote rejected on strict
+  audit): central memory CD4+ T cell, effector memory CD8+ T cell, IgM memory B cell, effector CD4+ T cell. Only
+  effector memory CD4+ T cell (`CL:0000905`) stayed without a quote.
+- **Total gain:** +17 cells (all 17 have non-mouse quotes, so `without mouse` also rose +17 from 111 to 128); 131
+  CL-marker cells with no function remain.
 
 ## 2026-12-13 (G3.15b: Friedreich ataxia searched)
 
