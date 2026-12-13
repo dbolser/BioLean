@@ -49,7 +49,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - G3.17p Parkinson's 6 GO-placed genes short of the bar: Opus (personal), delegated thread, started 2026-12-13 19:5x UTC.
 - G3.15f Gaucher gene and treatment joins: Opus (personal), delegated thread, started 2026-12-13 20:3x UTC.
 - G3.15b Fabry disease only: Opus (personal), delegated thread, started 2026-12-13 20:3x UTC.
-- G2.17e batch 4 (PR 144): review fix and rebase by Opus (personal), delegated thread, started 2026-12-13 20:4x UTC.
+- G2.17e batch 5 (51 queued review searches, then next 25 cells): Neon extraction, Opus audit, delegated thread, started 2026-12-13 21:0x UTC.
 
 ## Ready
 
@@ -323,6 +323,10 @@ Days 1 to 3:
   dendritic cell`, `CD4-positive, CXCR3-negative, CCR6-negative, alpha-beta T cell`, `CD8-positive, CXCR3-negative,
   CCR6-negative, alpha-beta T cell`, `DN2a`/`DN2b thymocyte`, `fraction F mature B cell`, `CD38-positive naive B cell`,
   `IgG-negative class switched memory B cell`, `CD27-low, CD11b-low immature natural killer cell, mouse`).
+- **G2.7 note from PR 144:** Codex and the fix agent rejected 2 of batch 4's 15 new quotes (CL:0002338 quote was about
+  mature NK cells; CL:0001073 quote about stage 4a ILC3s), so Neon's audit passes parent or sibling subsets. The pin for
+  `immature NK T cell stage I, mouse` (CL:0002039) uses the paper's stage numbering, which is off by one from CL's (CL's
+  stage I is the paper's stage 0); it has no quote yet.
 - **G2.7 note from G2.17e:** 29 candidate-function quotes added across 15 cells in batch 1 (PR 120), 28 across 17
   cells in batch 2 (PR 123), 21 across 14 cells in batch 3 (PR 134), and 17 across 13 cells in batch 4 (PR 144, after 2 rejected in review; checked
   by Gemini 4 Neon; Opus batch recheck optional from cache). Worth a second look in batch 1:
