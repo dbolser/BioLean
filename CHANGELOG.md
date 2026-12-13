@@ -8,6 +8,18 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
   achondroplasia, Rett, adrenoleukodystrophy, cystinosis and Friedreich ataxia are DisMech skeletons, each with a
   signed links file for the search. Every share stays 0 until the search runs. Every gene and step is in the model;
   symptoms only 10 to 54 of each checklist (Gaucher 20 of 147). Details in `docs/g3-joins.md`, "G3.15".
+## 2026-12-13 (G2.8f: the Reactome import as protein forms)
+
+- **Reactions stated in full with a paper: 505 to 1,399 of 1,917 (26.3 to 73.0 percent).** Every protein with an
+  accession is now a D11 protein form; residue positions and fragment ranges are no longer lost. The probe's 100: 75
+  in full (predicted 27 to 72). The G2 reactions share is unchanged (1,894). `docs/g2-reactome-import.md`, "G2.8f".
+- **UniProt lengths were needed, as PR 104 found:** BioPAX gives 4,447 of 4,634 imported proteins a range, and 2,115
+  of them are the whole chain. Lengths for 2,511 accessions are pinned in `data/immunology/uniprot_lengths.tsv`. The
+  isoform UniProt displays (`P0DTD1-1`) is not returned by isoform search; it takes its entry's length.
+- **Reactome writes -1 for a range end it does not know** (66 proteins, 77 reactions, the only loss in 19). A form
+  cannot say that, so they keep their Reactome id; recorded as a new loss, "range end unknown".
+- What still keeps a reaction from full: an entity with no id outside Reactome (387), a polymer unit (136, G2.8b),
+  an unknown range end (77), "required" regulation (4).
 
 ## 2026-12-13 (G3.8i: type 2 diabetes step links)
 
@@ -54,7 +66,6 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
   antibody monomer has exactly 4 chains; an antibody has at least 1 monomer" was, and is true of IgM too.
 - **What is left is not biology the core can say.** 3.3.1-1 needs a quotient (ratio = area / volume, 6/L), the G1.9i
   gap; 3.3.2-9 and -10 are about evidence, method and law. 3.2.3-6 is an ordinary missing claim.
-||||||| parent of 8373857 (G3.8i: type 2 diabetes step and symptom searches; chains (steps 0 to 8 of 13, symptoms 0 to 2 of 3))
 
 ## 2026-12-13 (D-tasks i: Dan's checklist rules D3, D4, D6, D12, D13)
 
