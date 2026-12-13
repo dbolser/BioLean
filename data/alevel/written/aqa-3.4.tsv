@@ -156,8 +156,8 @@ aqa-3.4.4-2.a	3.4.4-2;3.7.3-12	.effect @genetic_diversity .pos (.process @natura
 aqa-3.4.4-2.b	3.4.4-2;3.7.3-12	.rel #hasp @natural_selection @allele	Natural selection acts on alleles
 aqa-3.4.4-2.c	3.4.4-2	.rel #occurs @natural_selection @population	Natural selection happens in populations
 aqa-3.4.4-2.d	3.4.4-2	.notRel #occurs @natural_selection (@population.refine #char @genetically_uniform)	Without genetic diversity there is no natural selection
-aqa-3.4.4-4.a	3.4.4-4;3.7.3-9	.rel #out @gene_mutation @new_allele	Mutation makes new alleles
-aqa-3.4.4-4.b	3.4.4-4;3.4.4-3;3.4.4-10	.rel #formed @new_allele @gene_mutation	A new allele arises from a gene mutation
+aqa-3.4.4-4.a	3.4.4-4;3.7.3-9;3.7.3-12	.rel #out @gene_mutation @new_allele	Mutation makes new alleles
+aqa-3.4.4-4.b	3.4.4-4;3.4.4-3;3.4.4-10;3.7.3-12	.rel #formed @new_allele @gene_mutation	A new allele arises from a gene mutation
 aqa-3.4.4-4.c	3.4.4-4;3.7.3-9	.rel #isa @new_allele @allele	A new allele is an allele
 aqa-3.4.4-4.d	3.4.4-4;3.4.4-3;3.4.4-8	.rel #char @gene_mutation @random	Gene mutation is random
 aqa-3.4.4-5.a	3.4.4-5	.quant .some (.rel #char @gene_mutation @harmful)	Many mutations are harmful
@@ -456,3 +456,12 @@ aqa-3.4.4-10.k29	3.4.4-10	.effect (@individual_organism.refine #char @better_sui
 aqa-3.4.4-10.k30	3.4.4-10	.effect (@individual_organism.refine #char @better_suited_phenotype) .pos (.phenotype @reproductive_success)	An organism whose phenotype fits its surroundings better breeds more successfully
 aqa-3.4.4-10.k31	3.4.4-10	.effect (@individual_organism.refine #char @better_suited_phenotype) .pos (.process @allele_inheritance)	An organism whose phenotype fits its surroundings better hands on more of its alleles
 aqa-3.4.4-10.k32	3.4.4-10	.effect @suited_allele_frequency .pos (.process @population_trait_change)	As those alleles grow common, the population shifts in the selected trait
+aqa-3.4.3-8.k08	3.4.3-8	.effect @random_pairing .pos (.phenotype @offspring_difference)	Chance pairing of gametes makes siblings genetically unlike one another.
+aqa-3.4.3-8.k09	3.4.3-8	.effect @random_pairing .pos (.phenotype @offspring_parent_difference)	Chance pairing of gametes makes offspring genetically unlike their parents.
+aqa-3.4.3-8.k10	3.4.3-8	.effect @new_allele_combination .pos (.phenotype @offspring_difference)	New mixes of alleles from two parents make siblings genetically unlike one another.
+aqa-3.4.3-8.k11	3.4.3-8	.effect @new_allele_combination .pos (.phenotype @offspring_parent_difference)	New mixes of alleles from two parents make offspring genetically unlike their parents.
+aqa-3.4.4-10.k33	3.4.4-10;3.7.3-4	.noEffect @stabilising_selection (.phenotype @population_mean)	Stabilising selection leaves the population's average value of the trait where it was.
+aqa-3.4.4-10.k34	3.4.4-10;3.7.3-4	.rel #char @stabilising_selection @unchanged_population_mean	Under stabilising selection the population's average phenotype does not move.
+aqa-3.4.3-8.k12	3.4.3-8	.effect (@fertilisation.refine #char @random) .pos (.phenotype @new_allele_combination)	Chance fusion of gametes yields fresh mixes of the two parents' alleles.
+aqa-3.4.3-8.k13	3.4.3-8	.effect (@fertilisation.refine #char @random) .pos (.phenotype @offspring_difference)	Chance fusion of gametes makes siblings genetically unlike one another.
+aqa-3.4.3-8.k14	3.4.3-8	.effect (@fertilisation.refine #char @random) .pos (.phenotype @offspring_parent_difference)	Chance fusion of gametes makes offspring genetically unlike their parents.

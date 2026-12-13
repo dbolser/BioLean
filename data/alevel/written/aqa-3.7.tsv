@@ -460,3 +460,5 @@ aqa-3.7.4-10.k34	3.7.4-10	.quant .most (.effect @resource_extraction .pos (.phen
 aqa-3.7.4-10.k35	3.7.4-10	.quant .some (.effect @conservation .neg (.phenotype @employment))	Conservation can cost jobs
 aqa-3.7.4-10.k36	3.7.4-10	.quant .some (.effect @resource_extraction .pos (.phenotype @food_supply))	Taking resources can feed people
 aqa-3.7.4-10.k37	3.7.4-10	.rel #char @balanced_management @compromise	Balancing means trading off what people need against protecting wildlife
+aqa-3.7.1-6.k52	3.7.1-6	.rel #char (@allele.refine #partof @codom_het_genotype) @both_expressed	In a heterozygote carrying two codominant alleles, each allele shows in the phenotype alongside the other.
+aqa-3.7.3-9.k13	3.7.3-9	.rel #isa @allele_difference @genetic_variation	Members of a population carrying different alleles is what genetic variation means.

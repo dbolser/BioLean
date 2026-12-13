@@ -2749,5 +2749,59 @@ def aqa_3_4_4_10_k32 : Statement where
   text := "As those alleles grow common, the population shifts in the selected trait"
   claim := .effect e_BLN_suited_allele_frequency .pos (.process e_BLN_population_trait_change)
   evidence := []
+/-- Chance pairing of gametes makes siblings genetically unlike one another. -/
+def aqa_3_4_3_8_k08 : Statement where
+  id := "aqa-3.4.3-8.k08"
+  text := "Chance pairing of gametes makes siblings genetically unlike one another."
+  claim := .effect e_BLN_random_pairing .pos (.phenotype e_BLN_genetic_differences_among_offspring_of_the_same_parents)
+  evidence := []
+/-- Chance pairing of gametes makes offspring genetically unlike their parents. -/
+def aqa_3_4_3_8_k09 : Statement where
+  id := "aqa-3.4.3-8.k09"
+  text := "Chance pairing of gametes makes offspring genetically unlike their parents."
+  claim := .effect e_BLN_random_pairing .pos (.phenotype e_BLN_genetic_differences_between_offspring_and_their_parents)
+  evidence := []
+/-- New mixes of alleles from two parents make siblings genetically unlike one another. -/
+def aqa_3_4_3_8_k10 : Statement where
+  id := "aqa-3.4.3-8.k10"
+  text := "New mixes of alleles from two parents make siblings genetically unlike one another."
+  claim := .effect e_BLN_new_allele_combination .pos (.phenotype e_BLN_genetic_differences_among_offspring_of_the_same_parents)
+  evidence := []
+/-- New mixes of alleles from two parents make offspring genetically unlike their parents. -/
+def aqa_3_4_3_8_k11 : Statement where
+  id := "aqa-3.4.3-8.k11"
+  text := "New mixes of alleles from two parents make offspring genetically unlike their parents."
+  claim := .effect e_BLN_new_allele_combination .pos (.phenotype e_BLN_genetic_differences_between_offspring_and_their_parents)
+  evidence := []
+/-- Stabilising selection leaves the population's average value of the trait where it was. -/
+def aqa_3_4_4_10_k33 : Statement where
+  id := "aqa-3.4.4-10.k33"
+  text := "Stabilising selection leaves the population's average value of the trait where it was."
+  claim := .noEffect e_BLN_stabilising_selection (.phenotype e_BLN_population_mean)
+  evidence := []
+/-- Under stabilising selection the population's average phenotype does not move. -/
+def aqa_3_4_4_10_k34 : Statement where
+  id := "aqa-3.4.4-10.k34"
+  text := "Under stabilising selection the population's average phenotype does not move."
+  claim := .rel ⟨.ro, 53, false⟩ e_BLN_stabilising_selection e_BLN_unchanged_mean_phenotype_of_a_population
+  evidence := []
+/-- Chance fusion of gametes yields fresh mixes of the two parents' alleles. -/
+def aqa_3_4_3_8_k12 : Statement where
+  id := "aqa-3.4.3-8.k12"
+  text := "Chance fusion of gametes yields fresh mixes of the two parents' alleles."
+  claim := .effect (e_GO_0009566.refine ⟨.ro, 53, false⟩ e_BLN_random) .pos (.phenotype e_BLN_new_allele_combination)
+  evidence := []
+/-- Chance fusion of gametes makes siblings genetically unlike one another. -/
+def aqa_3_4_3_8_k13 : Statement where
+  id := "aqa-3.4.3-8.k13"
+  text := "Chance fusion of gametes makes siblings genetically unlike one another."
+  claim := .effect (e_GO_0009566.refine ⟨.ro, 53, false⟩ e_BLN_random) .pos (.phenotype e_BLN_genetic_differences_among_offspring_of_the_same_parents)
+  evidence := []
+/-- Chance fusion of gametes makes offspring genetically unlike their parents. -/
+def aqa_3_4_3_8_k14 : Statement where
+  id := "aqa-3.4.3-8.k14"
+  text := "Chance fusion of gametes makes offspring genetically unlike their parents."
+  claim := .effect (e_GO_0009566.refine ⟨.ro, 53, false⟩ e_BLN_random) .pos (.phenotype e_BLN_genetic_differences_between_offspring_and_their_parents)
+  evidence := []
 
 end BioLean.ALevel.AQA34

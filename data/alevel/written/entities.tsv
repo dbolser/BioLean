@@ -2054,3 +2054,8 @@ employment	phenotype	BLN:employment	employment
 food_supply	phenotype	BLN:food_supply	food supply for people
 adapt_harsh	phenotype	BLN:adapt_harsh	adaptation to harsh abiotic conditions
 compromise	phenotype	BLN:compromise	compromise between human needs and the protection of species and habitats
+offspring_difference	phenotype	BLN:genetic_differences_among_offspring_of_the_same_parents	genetic differences among offspring of the same parents
+offspring_parent_difference	phenotype	BLN:genetic_differences_between_offspring_and_their_parents	genetic differences between offspring and their parents
+unchanged_population_mean	phenotype	BLN:unchanged_mean_phenotype_of_a_population	unchanged mean phenotype of a population
+codom_het_genotype	gene	BLN:heterozygous_genotype_with_two_codominant_alleles	heterozygous genotype with two codominant alleles
+wp_gradient_membrane	phenotype	BLN:wp_gradient_membrane	steepness of the water potential gradient across a membrane

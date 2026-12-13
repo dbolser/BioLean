@@ -4183,5 +4183,29 @@ def aqa_3_2_4_13_k08 : Statement where
   text := "Active immunity relies on memory T cells as well"
   claim := .rel ⟨.ro, 2502, false⟩ e_BLN_active_immunity e_CL_0000813
   evidence := []
+/-- Each binding site on an antibody fits the shape of one particular antigen. -/
+def aqa_3_2_4_9_k15 : Statement where
+  id := "aqa-3.2.4-9.k15"
+  text := "Each binding site on an antibody fits the shape of one particular antigen."
+  claim := .rel ⟨.ro, 53, false⟩ (e_BLN_antigen_binding_site.refine Rel.partOf e_BLN_antibody) e_BLN_comp_antigen
+  evidence := []
+/-- The variable part of an antibody sets the shape that fits one antigen. -/
+def aqa_3_2_4_9_k16 : Statement where
+  id := "aqa-3.2.4-9.k16"
+  text := "The variable part of an antibody sets the shape that fits one antigen."
+  claim := .rel ⟨.ro, 2508, false⟩ e_BLN_variable_region e_BLN_comp_antigen
+  evidence := []
+/-- A steeper water potential gradient across a membrane speeds osmosis -/
+def aqa_3_2_3_6_k06 : Statement where
+  id := "aqa-3.2.3-6.k06"
+  text := "A steeper water potential gradient across a membrane speeds osmosis"
+  claim := .effect e_BLN_wp_gradient_membrane .pos (.process e_BLN_osmosis)
+  evidence := []
+/-- It does so by sending more water towards the lower water potential -/
+def aqa_3_2_3_6_k07 : Statement where
+  id := "aqa-3.2.3-6.k07"
+  text := "It does so by sending more water towards the lower water potential"
+  claim := .mediatedBy e_BLN_wp_gradient_membrane .pos (.process e_BLN_osmosis) (.process e_BLN_water_to_lower_wp)
+  evidence := []
 
 end BioLean.ALevel.AQA32

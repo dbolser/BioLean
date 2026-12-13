@@ -2773,5 +2773,17 @@ def aqa_3_7_4_10_k37 : Statement where
   text := "Balancing means trading off what people need against protecting wildlife"
   claim := .rel ⟨.ro, 53, false⟩ e_BLN_balanced_management e_BLN_compromise
   evidence := []
+/-- In a heterozygote carrying two codominant alleles, each allele shows in the phenotype alongside the other. -/
+def aqa_3_7_1_6_k52 : Statement where
+  id := "aqa-3.7.1-6.k52"
+  text := "In a heterozygote carrying two codominant alleles, each allele shows in the phenotype alongside the other."
+  claim := .rel ⟨.ro, 53, false⟩ (e_SO_0001023.refine Rel.partOf e_BLN_heterozygous_genotype_with_two_codominant_alleles) e_BLN_both_expressed
+  evidence := []
+/-- Members of a population carrying different alleles is what genetic variation means. -/
+def aqa_3_7_3_9_k13 : Statement where
+  id := "aqa-3.7.3-9.k13"
+  text := "Members of a population carrying different alleles is what genetic variation means."
+  claim := .rel Rel.isA e_BLN_allele_difference e_BLN_genetic_variation
+  evidence := []
 
 end BioLean.ALevel.AQA37

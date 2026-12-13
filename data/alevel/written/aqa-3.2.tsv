@@ -278,7 +278,7 @@ aqa-3.2.4-7.x	3.2.4-7	.rel #in @clonal_selection @antigen	Clonal selection is se
 aqa-3.2.4-7.y	3.2.4-7	.effect @cytokine .pos (.process @b_cell_activation)	Cytokines activate B cells
 aqa-3.2.4-7.za	3.2.4-7	.quant .most (.rel #potential @b_cell_clone @plasma_cell)	Most cells of a B cell clone become plasma cells
 aqa-3.2.4-7.zb	3.2.4-7;3.2.4-11	.less @b_cell @plasma_cell @antibody_secretion_rate	A plasma cell secretes far more antibody than a B cell
-aqa-3.2.4-7.zc	3.2.4-7;3.2.4-8;3.2.4-2	.rel #char @antibody @comp_antigen	An antibody has a shape complementary to one antigen
+aqa-3.2.4-7.zc	3.2.4-7;3.2.4-8;3.2.4-2;3.2.4-9	.rel #char @antibody @comp_antigen	An antibody has a shape complementary to one antigen
 aqa-3.2.4-7.zd	3.2.4-7	.rel #char @monoclonal_antibody @comp_antigen	Monoclonal antibodies have a shape complementary to the same antigen
 aqa-3.2.4-7.ze	3.2.4-7;3.2.4-11	.rel #loc @antibody @tissue_fluid	Antibodies are carried in tissue fluid
 aqa-3.2.4-7.zf	3.2.4-7	.rel #hasp @b_cell_immunity @antibody	The humoral response works through antibodies
@@ -695,3 +695,7 @@ aqa-3.2.4-9.k13	3.2.4-9	.rel #part @arm_tip @variable_region	Each arm tip of an 
 aqa-3.2.4-9.k14	3.2.4-9	.count @arm_tip @antigen_binding_site 1	Each arm tip holds a single binding site
 aqa-3.2.4-13.k07	3.2.4-13	.notRel #formed @memory_t_cell @antibody_receipt	Being given antibodies makes no memory T cells
 aqa-3.2.4-13.k08	3.2.4-13	.rel #dependson @active_immunity @memory_t_cell	Active immunity relies on memory T cells as well
+aqa-3.2.4-9.k15	3.2.4-9	.rel #char (@antigen_binding_site.refine #partof @antibody) @comp_antigen	Each binding site on an antibody fits the shape of one particular antigen.
+aqa-3.2.4-9.k16	3.2.4-9	.rel #det @variable_region @comp_antigen	The variable part of an antibody sets the shape that fits one antigen.
+aqa-3.2.3-6.k06	3.2.3-6	.effect @wp_gradient_membrane .pos (.process @osmosis)	A steeper water potential gradient across a membrane speeds osmosis
+aqa-3.2.3-6.k07	3.2.3-6	.mediatedBy @wp_gradient_membrane .pos (.process @osmosis) (.process @water_to_lower_wp)	It does so by sending more water towards the lower water potential
