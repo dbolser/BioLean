@@ -48,7 +48,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 - G3.8c Asthma genes and treatments: Neon, delegated thread, resumed 2026-12-13 11:00 UTC from `t3/asthma-join-links`.
 - G2.17e Candidate functions for marker-defined cells, validation sample: Neon, delegated thread, started 2026-12-13 11:43 UTC.
-- G3.17 Place D12's new genes by GO: in PR 114 (224 of 784 genes placed by curated GO), CI running.
 - G3.15 Skeletons for the 8 small diseases: Opus (personal), delegated thread, started 2026-12-13 12:0x UTC.
 - G2.8f Reactome import to protein forms: Opus (personal), delegated thread, started 2026-12-13 12:0x UTC.
 
@@ -76,14 +75,35 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - **G3.15 Skeletons for the 8 small diseases D3 brought in** (small; from PR 102). Gaucher, Fabry, alpha-mannosidosis,
   achondroplasia, Rett, adrenoleukodystrophy, cystinosis, Friedreich ataxia have all four checklists but no model; run
   `dismech_skeleton.py` and `skeleton_links.py` as G3.12d did. Each has 1 gene; Gaucher 147 symptoms, others 46 to 92.
-- **G3.17 Place D12's new genes by GO before any search** (code, small; step-out from PR 102). D12 raised T2D genes
-  1 to 243 and Parkinson's 15 to 39; a paper search per gene would be the largest bulk job on the board. First run
-  the GO placement G3.8f uses for RA (gene's GO process under a step's process) over all 10 large diseases' new genes,
-  and report how many each joins; only the rest go to search.
 - **G3.16 Parkinson's steps are now the lowest share** (from PR 102): 6 of 38 (15.8 percent). Symptoms are 17 of 58.
   Step out first (coordinator, 2026-12-13 12:0x UTC): before any paper search, check what the GO-CAM importer (PR 36)
   and Reactome already hold for Parkinson's missing steps (PINK1/Parkin mitophagy, LRRK2 kinase, alpha-synuclein
   aggregation, dopamine synthesis). Count steps each import fills; only the rest go to search.
+- **G3.17a Type 2 diabetes: search the 42 unlinked curated GO-placed genes** (bulk; from G3.17, PR 114; supersedes
+  G3.8k). 43 of 243 checklist genes reach a step by curated GO (28 with experimental PMID seeds; GCK already joined,
+  skeleton genes KCNJ11, PPARG, SLC30A8, TCF7L2 all placed). Write join links from `data/diseases/joins/gene_steps.tsv`
+  and run `link_evidence.py` as G3.8d/f did for RA.
+- **G3.17b Coronary artery disease: search the 36 curated GO-placed genes** (bulk; from G3.17, PR 114). 36 of 154
+  checklist genes reach a step by curated GO (27 with experimental PMID seeds, 6 of 6 specific-GO steps reached). Needs
+  the CAD skeleton registered first (G3.8c); write gene join links from `gene_steps.tsv`.
+- **G3.17c Asthma: search the 31 curated GO-placed genes** (bulk; from G3.17, PR 114). 31 of 124 checklist genes reach
+  a step by curated GO (19 with experimental PMID seeds, 8 of 9 specific-GO steps reached); write gene join links from
+  `gene_steps.tsv` after/with G3.8c asthma.
+- **G3.17d Alzheimer's disease: search the 28 curated GO-placed genes** (bulk; from G3.17, PR 114). D12 raised genes 5
+  to 51; 28 reach a step by curated GO (26 with experimental PMID seeds, 19 of 27 specific-GO steps reached). Write gene
+  join links from `gene_steps.tsv` once the Alzheimer's skeleton is registered.
+- **G3.17e Colorectal cancer: search the 22 curated GO-placed genes** (bulk; from G3.17, PR 114). D12 raised genes 7 to
+  55; 22 reach a step by curated GO (18 with experimental PMID seeds, 6 of 8 specific-GO steps reached, including APC on
+  Wnt signalling). Write gene join links from `gene_steps.tsv` once the skeleton is registered.
+- **G3.17f Parkinson's disease: search the 10 new curated GO-placed genes** (bulk, small; from G3.17, PR 114). D12
+  raised genes 15 to 39; 24 reach a step by curated GO (18 with experimental PMID seeds), of which 14 were already
+  linked in G3.8 and 10 are new (`APOE, BST1, FYN, GAK, GPNMB, HIP1R, RAB29, RIT2, SH3GL2, STK39`).
+- **G3.17g Multiple sclerosis: search the 9 curated GO-placed genes** (bulk, small; from G3.17, PR 114). 9 of 15
+  checklist genes reach a step by curated GO (4 with experimental PMID seeds, 2 of 10 specific-GO steps reached); write
+  gene join links from `gene_steps.tsv` once the MS skeleton is registered.
+- **G3.17h Type 1 diabetes: search the 5 curated GO-placed genes** (bulk, tiny; from G3.17, PR 114). 5 of 31 checklist
+  genes reach a step by curated GO (4 with experimental PMID seeds, 3 of 5 specific-GO steps reached); write gene join
+  links from `gene_steps.tsv` once the T1D skeleton is registered.
 - **G2.8f Convert the Reactome import to protein forms** (code, small; from D11, PR 104). Pin UniProt sequence lengths
   for the import's accessions (one TSV from rest.uniprot.org, `fields=accession,length`), so the range (1, length)
   BioPAX gives most full-length proteins is dropped; then emit every grounded protein leaf with `protein_form()` in
@@ -554,6 +574,16 @@ file (commit before this one) and the docs named there.
 - Evidence kinds: keep the 13 kinds, store the ECO code, weights from a table (task C4).
 
 ## Done (last 7 days)
+
+- 2026-12-13 pull request 114 (G3.17, Gemini 4 Neon): **curated GO placement of D12's gene checklists across all 10
+  large diseases (224 of 784 checklist genes placed, 162 with experimental PMID seeds; 71 percent cut before any paper
+  search).** Per disease (curated GO / checklist genes, experimental-PMID seeds): type 2 diabetes 43/243 (28; 42
+  unlinked), CAD 36/154 (27), asthma 31/124 (19), Alzheimer's 28/51 (26), RA 26/72 (18; already searched in G3.8d/f),
+  Parkinson's 24/39 (18; 10 new unlinked), colorectal cancer 22/55 (18), MS 9/15 (4), type 1 diabetes 5/31 (4),
+  tuberculosis 0/0 (`no_good_import`). Generalised `scripts/diseases/gene_steps.py` so one command per disease updates
+  `data/diseases/joins/gene_steps.tsv` and `gene_steps_summary.tsv` in place (`merge_by_slug`, `--large`, `--out-dir`)
+  and curated annotations take precedence over IEA-only before `part` over `regulates` (rescuing `APC` on Wnt
+  signalling). 8 Ready tasks (`G3.17a` to `G3.17h`, largest first); `docs/g3-joins.md`, "G3.17".
 
 - 2026-12-13 pull request 113 (G1.13f, h, Opus 5.5): **required facts for the heading rows of 3.6 and 3.8, and claims written to
   them; G1 86.0 to 95.7 percent (259 to 288 of 301).** Every heading row is now pinned (121 rows, 780 facts; 759 stated). Facts by the
