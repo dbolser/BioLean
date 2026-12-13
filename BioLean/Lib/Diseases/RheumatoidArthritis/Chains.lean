@@ -60,7 +60,7 @@ def chain_step_hypoxia_glycolysis_step_glycolysis_lactate_step_lactate_hyperplas
 def chain_step_heterogeneity_destruction_destruction_jointDeformity :=
   viaPhenotype (lit step_heterogeneity_destruction) (lit destruction_jointDeformity)
 def chain_gene_EOMES_leukocyteActivation_step_heterogeneity_destruction_destruction_jointDeformity :=
-  viaProcess (lit gene_EOMES_leukocyteActivation) (viaPhenotype (lit step_heterogeneity_destruction) (lit destruction_jointDeformity))
+  viaPhenotype (lit gene_EOMES_leukocyteActivation) (viaPhenotype (lit step_heterogeneity_destruction) (lit destruction_jointDeformity))
 def chain_gene_IL12B_cytokines_cytokines_anemia :=
   viaProcess (lit gene_IL12B_cytokines) (lit cytokines_anemia)
 def chain_gene_IL23R_cytokines_cytokines_anemia :=
@@ -136,13 +136,13 @@ def chain_step_glycolysis_cytokines_cytokines_crp :=
 def chain_step_hypoxia_glycolysis_step_glycolysis_cytokines_cytokines_crp :=
   viaProcess (lit step_hypoxia_glycolysis) (viaProcess (lit step_glycolysis_cytokines) (lit cytokines_crp))
 def chain_gene_PADI4_nets_nets_acpa :=
-  viaProcess (lit gene_PADI4_nets) (lit nets_acpa)
+  viaPhenotype (lit gene_PADI4_nets) (lit nets_acpa)
 def chain_step_periodontal_nets_nets_acpa :=
-  viaProcess (lit step_periodontal_nets) (lit nets_acpa)
+  viaPhenotype (lit step_periodontal_nets) (lit nets_acpa)
 def chain_step_mucosa_periodontal_step_periodontal_nets_nets_acpa :=
-  viaActivity (lit step_mucosa_periodontal) (viaProcess (lit step_periodontal_nets) (lit nets_acpa))
+  viaActivity (lit step_mucosa_periodontal) (viaPhenotype (lit step_periodontal_nets) (lit nets_acpa))
 def chain_gene_PADI2_mucosa_step_mucosa_periodontal_step_periodontal_nets_nets_acpa :=
-  viaPhenotype (lit gene_PADI2_mucosa) (viaActivity (lit step_mucosa_periodontal) (viaProcess (lit step_periodontal_nets) (lit nets_acpa)))
+  viaPhenotype (lit gene_PADI2_mucosa) (viaActivity (lit step_mucosa_periodontal) (viaPhenotype (lit step_periodontal_nets) (lit nets_acpa)))
 def chain_gene_IRF4_bCells_bCells_rf :=
   viaPhenotype (lit gene_IRF4_bCells) (lit bCells_rf)
 def chain_gene_ETS1_bCells_bCells_rf :=
@@ -306,7 +306,7 @@ def chain_step_hypoxia_glycolysis_step_glycolysis_lactate_step_lactate_hyperplas
 def chain_step_heterogeneity_destruction_destruction_limitedMobility :=
   viaPhenotype (lit step_heterogeneity_destruction) (lit destruction_limitedMobility)
 def chain_gene_EOMES_leukocyteActivation_step_heterogeneity_destruction_destruction_limitedMobility :=
-  viaProcess (lit gene_EOMES_leukocyteActivation) (viaPhenotype (lit step_heterogeneity_destruction) (lit destruction_limitedMobility))
+  viaPhenotype (lit gene_EOMES_leukocyteActivation) (viaPhenotype (lit step_heterogeneity_destruction) (lit destruction_limitedMobility))
 def chain_gene_IRF4_bCells_bCells_nodule :=
   viaPhenotype (lit gene_IRF4_bCells) (lit bCells_nodule)
 def chain_gene_ETS1_bCells_bCells_nodule :=

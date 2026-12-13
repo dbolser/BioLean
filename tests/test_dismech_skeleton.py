@@ -123,6 +123,66 @@ def test_a_term_marked_only_as_disordered_does_not_name_the_step():
     assert (stats["grounded"], stats["local_undirected_term"]) == (2, 2)
 
 
+RELATED_DOC = yaml.safe_load(
+    """
+name: Toy Disease
+pathophysiology:
+  - name: Dopaminergic Neuron Loss
+    biological_processes:
+      - {term: {id: "GO:0042416", label: dopamine biosynthetic process}}
+  - name: Alpha-Synuclein Aggregation
+    biological_processes:
+      - {term: {id: "GO:0070841", label: inclusion body assembly}}
+  - name: Enteric Alpha-Synuclein Seeding
+    biological_processes:
+      - {term: {id: "GO:0070841", label: inclusion body assembly}}
+    cell_types:
+      - {term: {id: "CL:0007011", label: enteric neuron}}
+"""
+)
+
+
+def test_a_term_judged_related_does_not_name_the_step_and_two_steps_never_share_one():
+    # G3.4b: a person reads each step whose one term is unmarked and says whether the term is the step (keep) or a
+    # related process (local, term kept as an annotation). G3.15d: two steps on one term are refused until a person
+    # says which, if either, the term names; the rest become local. A term in a new place is still the same term.
+    judged = {("toy", "Dopaminergic Neuron Loss"): ("GO:0042416", "local"),
+              ("toy", "Alpha-Synuclein Aggregation"): ("GO:0070841", "keep"),
+              ("toy", "Enteric Alpha-Synuclein Seeding"): ("GO:0070841", "local")}
+    loss, aggregation, seeding = ds.convert(RELATED_DOC, "toy", "Toy.yaml", judged).steps
+    for step in (loss, seeding):
+        assert (step.grounding, step.kind, step.curie) == ("relatedTerm", "phenotype", f"BIOLEAN:toy.{ds.snake(step.name)}")
+        assert step.annotations[0][1] in ("GO:0042416", "GO:0070841")
+    assert (aggregation.grounding, aggregation.curie) == ("term", "GO:0070841")
+    stats = ds.convert(RELATED_DOC, "toy", "Toy.yaml", judged).stats()
+    assert (stats["grounded"], stats["local_related_term"], stats["shared_ids"]) == (1, 2, 0)
+    with pytest.raises(ValueError, match="share a term"):
+        ds.convert(RELATED_DOC, "toy", "Toy.yaml", {})
+    with pytest.raises(ValueError, match="judge it again"):  # a row on a term DisMech no longer gives is stale
+        ds.convert(RELATED_DOC, "toy", "Toy.yaml", {**judged, ("toy", "Dopaminergic Neuron Loss"): ("GO:1", "keep")})
+
+
+def test_every_unmarked_or_shared_term_of_the_pinned_skeletons_is_judged():
+    """Each step whose one term DisMech leaves unmarked has a step_terms.tsv row with a reason, and each row is used."""
+    cache = ds.DEFAULT_CACHE_DIR / "dismech"
+    picked = ds.pinned_diseases()
+    if not all((cache / p[2]).exists() for p in picked):
+        pytest.skip("DisMech files not cached; run scripts/diseases/dismech_skeleton.py")
+    judged, seen, unjudged = ds.load_step_terms(), set(), []
+    for slug, _, dismech_file in picked:
+        sk = ds.convert(yaml.safe_load((cache / dismech_file).read_text(encoding="utf-8")), slug, dismech_file)
+        for step in sk.steps:
+            if (slug, step.name) in judged:
+                seen.add((slug, step.name))
+            elif step.grounding == "term":
+                base = step.curie.split("&", 1)[0]
+                if {m for slot, c, _, m in step.annotations if c == base and slot in ds.WHAT_SLOTS} == {""}:
+                    unjudged.append((slug, step.name))
+    assert not unjudged
+    assert seen == set(judged)
+    assert sum(v == "local" for _, v in judged.values()) == 29
+
+
 def test_links_are_unsigned_with_candidates(sk):
     to_step, to_symptom, to_other, unresolved, chem = sk.links
     assert [link.target.node_kind for link in sk.links] == ["step", "symptom", "other", "unresolved", "symptom"]
@@ -145,7 +205,7 @@ def test_render(sk):
         assert word not in text
     assert r'snippet := "a \"quoted\" back\\slash and a new line"' in text
     assert 'def g_snca : Entity .gene := ⟨"HGNC:11138", "SNCA"⟩' in text
-    assert "(4, 2, 1, 1, 0, 0, 2, 1, 1)" in text and "(5, 1, 2, 1, 1, 2, 4)" in text
+    assert "(4, 2, 1, 1, 0, 0, 0, 2, 1, 1)" in text and "(5, 1, 2, 1, 1, 2, 4)" in text
     # Lean names are unique.
     names = [line.split()[1] for line in text.splitlines() if line.startswith("def ")]
     assert len(names) == len(set(names))
@@ -182,10 +242,11 @@ def test_stats_table_matches_modules():
         text = (ds.LEAN_DIR / f"{ds.module_name(row['slug'])}.lean").read_text(encoding="utf-8")
         # The module pins the same counts with `#guard`, so the table cannot drift from the Lean.
         assert (f"({row['steps']}, {row['grounded']}, {row['local_no_term']}, {row['local_several_terms']}, "
-                f"{row['local_undirected_term']}, {row['shared_ids']}, {row['symptoms']}, {row['local_symptoms']}, "
-                f"{row['genes']})") in text
-        assert int(row["steps"]) == sum(int(row[k]) for k in
-                                        ("grounded", "local_no_term", "local_several_terms", "local_undirected_term"))
+                f"{row['local_undirected_term']}, {row['local_related_term']}, {row['shared_ids']}, {row['symptoms']}, "
+                f"{row['local_symptoms']}, {row['genes']})") in text
+        assert int(row["steps"]) == sum(int(row[k]) for k in ("grounded", "local_no_term", "local_several_terms",
+                                                              "local_undirected_term", "local_related_term"))
+        assert row["shared_ids"] == "0", row["slug"]  # two steps never share an entity (G3.15d)
         assert int(row["links"]) == sum(
             int(row[k]) for k in ("links_to_step", "links_to_symptom", "links_to_other", "links_unresolved"))
 

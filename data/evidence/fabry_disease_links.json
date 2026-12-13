@@ -162,8 +162,8 @@
    ],
    "lean": {
     "name": "st_tissueSpecificGlycosphingolipidStorage_vascularEndothelialGlycosphingolipidStorageAndDysfunction",
-    "text": "tissue-specific glycosphingolipid storage lowers leukocyte adhesion to vascular endothelial cell",
-    "claim": ".effect s_tissueSpecificGlycosphingolipidStorage .neg (.process s_vascularEndothelialGlycosphingolipidStorageAndDysfunction)"
+    "text": "tissue-specific glycosphingolipid storage raises vascular endothelial glycosphingolipid storage and dysfunction",
+    "claim": ".effect s_tissueSpecificGlycosphingolipidStorage .pos (.phenotype s_vascularEndothelialGlycosphingolipidStorageAndDysfunction)"
    },
    "need": 1
   },
@@ -462,8 +462,8 @@
    ],
    "lean": {
     "name": "st_vascularEndothelialGlycosphingolipidStorageAndDysfunction_stroke",
-    "text": "leukocyte adhesion to vascular endothelial cell lowers stroke",
-    "claim": ".effect s_vascularEndothelialGlycosphingolipidStorageAndDysfunction .neg (.phenotype p_stroke)"
+    "text": "vascular endothelial glycosphingolipid storage and dysfunction raises stroke",
+    "claim": ".effect s_vascularEndothelialGlycosphingolipidStorageAndDysfunction .pos (.phenotype p_stroke)"
    },
    "need": 1
   },
@@ -478,8 +478,8 @@
    ],
    "lean": {
     "name": "st_vascularEndothelialGlycosphingolipidStorageAndDysfunction_transientIschemicAttack",
-    "text": "leukocyte adhesion to vascular endothelial cell lowers transient ischemic attack",
-    "claim": ".effect s_vascularEndothelialGlycosphingolipidStorageAndDysfunction .neg (.phenotype p_transientIschemicAttack)"
+    "text": "vascular endothelial glycosphingolipid storage and dysfunction raises transient ischemic attack",
+    "claim": ".effect s_vascularEndothelialGlycosphingolipidStorageAndDysfunction .pos (.phenotype p_transientIschemicAttack)"
    },
    "need": 1
   },
@@ -494,8 +494,8 @@
    ],
    "lean": {
     "name": "st_vascularEndothelialGlycosphingolipidStorageAndDysfunction_hearingImpairment",
-    "text": "leukocyte adhesion to vascular endothelial cell lowers hearing impairment",
-    "claim": ".effect s_vascularEndothelialGlycosphingolipidStorageAndDysfunction .neg (.phenotype p_hearingImpairment)"
+    "text": "vascular endothelial glycosphingolipid storage and dysfunction raises hearing impairment",
+    "claim": ".effect s_vascularEndothelialGlycosphingolipidStorageAndDysfunction .pos (.phenotype p_hearingImpairment)"
    },
    "need": 1
   },
@@ -508,8 +508,8 @@
    "seed_pmids": [],
    "lean": {
     "name": "st_vascularEndothelialGlycosphingolipidStorageAndDysfunction_tinnitus",
-    "text": "leukocyte adhesion to vascular endothelial cell lowers tinnitus",
-    "claim": ".effect s_vascularEndothelialGlycosphingolipidStorageAndDysfunction .neg (.phenotype p_tinnitus)"
+    "text": "vascular endothelial glycosphingolipid storage and dysfunction raises tinnitus",
+    "claim": ".effect s_vascularEndothelialGlycosphingolipidStorageAndDysfunction .pos (.phenotype p_tinnitus)"
    },
    "need": 1
   },
@@ -756,8 +756,8 @@
    ],
    "lean": {
     "name": "st_innateImmuneActivationAndInflammation_vascularEndothelialGlycosphingolipidStorageAndDysfunction",
-    "text": "innate immune activation and inflammation lowers leukocyte adhesion to vascular endothelial cell",
-    "claim": ".effect s_innateImmuneActivationAndInflammation .neg (.process s_vascularEndothelialGlycosphingolipidStorageAndDysfunction)"
+    "text": "innate immune activation and inflammation raises vascular endothelial glycosphingolipid storage and dysfunction",
+    "claim": ".effect s_innateImmuneActivationAndInflammation .pos (.phenotype s_vascularEndothelialGlycosphingolipidStorageAndDysfunction)"
    },
    "need": 1
   },

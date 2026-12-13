@@ -68,8 +68,8 @@
    ],
    "lean": {
     "name": "st_glucocerebrosidaseDeficiency_gba1AssociatedAlphaSynucleinProteostasis",
-    "text": "glucosylceramidase activity raises sphingolipid catabolic process",
-    "claim": ".effect s_glucocerebrosidaseDeficiency .pos (.process s_gba1AssociatedAlphaSynucleinProteostasis)"
+    "text": "glucosylceramidase activity raises GBA1-Associated Alpha-Synuclein Proteostasis",
+    "claim": ".effect s_glucocerebrosidaseDeficiency .pos (.phenotype s_gba1AssociatedAlphaSynucleinProteostasis)"
    },
    "need": 1
   },
@@ -117,8 +117,8 @@
    ],
    "lean": {
     "name": "st_impairedSphingolipidCatabolism_glucosylsphingosineAccumulation",
-    "text": "sphingolipid catabolic process raises sphingolipid catabolic process",
-    "claim": ".effect s_impairedSphingolipidCatabolism .pos (.process s_glucosylsphingosineAccumulation)"
+    "text": "sphingolipid catabolic process lowers glucosylsphingosine accumulation",
+    "claim": ".effect s_impairedSphingolipidCatabolism .neg (.phenotype s_glucosylsphingosineAccumulation)"
    },
    "need": 1
   },
@@ -371,8 +371,8 @@
    ],
    "lean": {
     "name": "st_glucosylsphingosineAccumulation_neuronalDysfunctionAndLoss",
-    "text": "sphingolipid catabolic process lowers neuronal dysfunction and loss",
-    "claim": ".effect s_glucosylsphingosineAccumulation .neg (.phenotype s_neuronalDysfunctionAndLoss)"
+    "text": "glucosylsphingosine accumulation raises neuronal dysfunction and loss",
+    "claim": ".effect s_glucosylsphingosineAccumulation .pos (.phenotype s_neuronalDysfunctionAndLoss)"
    },
    "need": 1
   },
@@ -387,8 +387,8 @@
    ],
    "lean": {
     "name": "st_glucosylsphingosineAccumulation_boneRemodelingImbalance",
-    "text": "sphingolipid catabolic process lowers bone remodeling imbalance",
-    "claim": ".effect s_glucosylsphingosineAccumulation .neg (.phenotype s_boneRemodelingImbalance)"
+    "text": "glucosylsphingosine accumulation raises bone remodeling imbalance",
+    "claim": ".effect s_glucosylsphingosineAccumulation .pos (.phenotype s_boneRemodelingImbalance)"
    },
    "need": 1
   },
@@ -403,8 +403,8 @@
    ],
    "lean": {
     "name": "st_glucosylsphingosineAccumulation_lysolipidReactiveBCellStimulation",
-    "text": "sphingolipid catabolic process lowers lysolipid-reactive b-cell stimulation",
-    "claim": ".effect s_glucosylsphingosineAccumulation .neg (.phenotype s_lysolipidReactiveBCellStimulation)"
+    "text": "glucosylsphingosine accumulation raises lysolipid-reactive b-cell stimulation",
+    "claim": ".effect s_glucosylsphingosineAccumulation .pos (.phenotype s_lysolipidReactiveBCellStimulation)"
    },
    "need": 1
   },
@@ -657,7 +657,7 @@
    ],
    "lean": {
     "name": "st_gba1AssociatedAlphaSynucleinProteostasis_parkinsonism",
-    "text": "sphingolipid catabolic process lowers parkinsonism",
+    "text": "GBA1-Associated Alpha-Synuclein Proteostasis lowers parkinsonism",
     "claim": ".effect s_gba1AssociatedAlphaSynucleinProteostasis .neg (.phenotype p_parkinsonism)"
    },
    "need": 1

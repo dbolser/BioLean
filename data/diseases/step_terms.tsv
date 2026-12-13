@@ -1,0 +1,47 @@
+slug	step	term	label	verdict	reason
+parkinsons	Dopaminergic Neuron Loss	GO:0042416	dopamine biosynthetic process	local	the step is the death of nigral neurons; less dopamine synthesis is its consequence, not the step
+parkinsons	Alpha-Synuclein Aggregation	GO:0070841	inclusion body assembly	keep	alpha-synuclein aggregating into Lewy bodies is inclusion body assembly
+parkinsons	Intestinal Inflammation and Barrier Dysfunction	GO:0006954	inflammatory response	local	two states, inflammation and a leaky barrier; the term names only the first, and the loss word flipped it to lowered inflammation
+parkinsons	Enteric Alpha-Synuclein Seeding	GO:0070841	inclusion body assembly	local	a site and stage of synuclein pathology (enteric seed); the term is Alpha-Synuclein Aggregation's, and one entity per step is the rule
+parkinsons	Pontine Tegmental Alpha-Synuclein Pathology	GO:0070841	inclusion body assembly	local	a site and stage of synuclein pathology (pontine tegmentum); the term is Alpha-Synuclein Aggregation's
+parkinsons	Central Alpha-Synuclein Initiation	GO:0070841	inclusion body assembly	local	a site and stage of synuclein pathology (brain-first origin); the term is Alpha-Synuclein Aggregation's
+parkinsons	Metabolic Dysfunction and Weight Loss	GO:0008152	metabolic process	local	weight loss and dysregulated appetite and metabolism; "metabolic process" is the root of all metabolism, and the loss word flipped it to lowered metabolism
+alzheimers	scaRNA13 Nuclear ncRNA Upregulation	GO:0000398	mRNA splicing, via spliceosome	local	the step is a raised RNA level; altered splicing is its downstream effect
+type_2_diabetes	Insulin Resistance	GO:0008286	insulin receptor signaling pathway	keep	insulin resistance is lowered insulin receptor signalling (the normal term, flipped by the loss word)
+type_2_diabetes	Beta Cell Dysfunction	GO:0030073	insulin secretion	keep	the description defines it as inadequate insulin secretion (the normal term, flipped)
+type_2_diabetes	Hepatic Glucose Overproduction	GO:0006094	gluconeogenesis	keep	hepatic glucose output in the step is raised gluconeogenesis
+rheumatoid_arthritis	Inflammatory Cytokine Production	GO:0001816	cytokine production	keep	the step is cytokine production, raised
+rheumatoid_arthritis	Inflammatory-Induced Hypoxic Microenvironment	GO:0001666	response to hypoxia	local	the step is low oxygen in the synovium; the cells' response to hypoxia is what it causes
+rheumatoid_arthritis	Glycolytic Reprogramming of Inflammatory Cells	GO:0006096	glycolytic process	keep	the step is raised glycolysis in inflammatory cells
+rheumatoid_arthritis	JAK/STAT Signaling	GO:0019221	cytokine-mediated signaling pathway	keep	JAK/STAT is the signalling of the IL-6 and interferon receptors the step names
+rheumatoid_arthritis	Neutrophil Extracellular Trap Formation	GO:0006955	immune response	local	NET formation is one specific neutrophil process; "immune response" would make the step all of immunity
+rheumatoid_arthritis	Synovial Cellular Heterogeneity	GO:0002366	leukocyte activation involved in immune response	local	the step is the cell make-up of the synovium, not leukocyte activation
+multiple_sclerosis	Inflammatory Lesions	GO:0006954	inflammatory response	keep	focal CNS inflammation from infiltrating immune cells is an inflammatory response
+multiple_sclerosis	Compartmentalized CNS Inflammation	GO:0006954	inflammatory response	local	chronic inflammation behind a closed barrier; the term is Inflammatory Lesions', and two steps on one entity make a claim of a process on itself
+asthma	Bronchoconstriction	GO:0006939	smooth muscle contraction	keep	bronchoconstriction is airway smooth muscle contraction
+asthma	Mucus Overproduction	GO:0070254	mucus secretion	keep	the step is raised mucus secretion
+asthma	Airway Remodeling	GO:0048771	tissue remodeling	keep	airway remodelling is tissue remodelling of the airway
+netherton_syndrome	Unchecked epidermal kallikrein protease activity	GO:0006508	proteolysis	keep	the step is raised kallikrein proteolysis in the stratum corneum
+netherton_syndrome	Epidermal barrier breakdown and increased transepidermal water loss	GO:0031424	keratinization	local	the step is barrier failure; keratinization is the process that builds the barrier, and with no loss word it read as raised keratinization
+netherton_syndrome	KLK-mediated IL-36 cytokine processing	GO:0006954	inflammatory response	local	the step is the cleavage of IL-36 precursors; inflammation is what it amplifies
+netherton_syndrome	Enhanced cutaneous entry of allergens and microbes	GO:0006954	inflammatory response	local	the step is antigen and microbe penetration of the skin; inflammation is a consequence
+cholera	ERAD-mediated CTA1 Translocation	GO:0036503	ERAD pathway	keep	the toxin subunit is retro-translocated by the ERAD pathway itself
+cholera	Gsα ADP-Ribosylation	GO:0007189	adenylate cyclase-activating G protein-coupled receptor signaling pathway	local	the step is a protein modification by the toxin; constitutive adenylate cyclase signalling is its consequence
+cholera	Host Metabolic Reprogramming	GO:0019216	regulation of lipid metabolic process	local	the step is release of host nutrients by reprogrammed epithelium; "regulation of" names no direction
+malaria	Infected erythrocyte sequestration and cytoadherence	GO:0007155	cell adhesion	keep	cytoadherence of infected erythrocytes to endothelium is cell adhesion
+malaria	Blood-brain barrier dysfunction in cerebral malaria	GO:0006954	inflammatory response	local	the step is endothelial barrier breakdown; the loss word flipped it to lowered inflammation
+malaria	EPCR-associated endothelial pathology	GO:0006954	inflammatory response	local	the step is endothelial injury through EPCR binding; inflammation is one part of it
+malaria	Cerebrovascular CD8-positive T-cell engagement	GO:0006954	inflammatory response	local	the step is CD8 T cells engaging the cerebrovasculature, a specific adaptive response
+malaria	ABO-dependent rosetting and severe malaria risk	GO:0007155	cell adhesion	local	a host-genotype effect on rosetting and risk; the term is cytoadherence's, and one entity per step is the rule
+malaria	Bystander Destruction of Uninfected Erythrocytes in Severe Malarial Anemia	GO:0006909	phagocytosis	local	the step is loss of uninfected erythrocytes; phagocytosis is one route the description gives
+sickle_cell_disease	Erythrocyte Dehydration	GO:0006813	potassium ion transport	local	the step is a dense, dehydrated cell; potassium efflux is its cause
+fabry_disease	Vascular endothelial glycosphingolipid storage and dysfunction	GO:0061756	leukocyte adhesion to vascular endothelial cell	local	the step is endothelial storage and dysfunction; leukocyte adhesion is one of its consequences
+cystinosis	Corneal cystine crystal deposition	CHEBI:17376	cystine	keep	the step is raised cystine in the cornea
+cystinosis	Extrarenal tissue cystine accumulation	CHEBI:17376	cystine	local	cystine in many organs at once; the term is the corneal step's, and two steps on one entity make a claim of an amount on itself
+gaucher_disease	Impaired Sphingolipid Catabolism	GO:0030149	sphingolipid catabolic process	keep	the step is lowered sphingolipid catabolism (DECREASED)
+gaucher_disease	Glucosylsphingosine Accumulation	GO:0030149	sphingolipid catabolic process	local	the step is an amount of glucosylsphingosine, the product of failed catabolism (G3.15d); its link from Impaired Sphingolipid Catabolism read as the process raising itself
+gaucher_disease	GBA1-Associated Alpha-Synuclein Proteostasis	GO:0030149	sphingolipid catabolic process	local	the step is impaired alpha-synuclein turnover in neurons; quotes on synuclein accumulation became claims about sphingolipid catabolism (PR 139 review)
+cystic_fibrosis	Neutrophil Elastase-Mediated Tissue Injury	GO:0006508	proteolysis	local	the step is lung tissue injury; elastase proteolysis is its cause, and the pancreatic step shares the term
+cystic_fibrosis	Exocrine Pancreatic Tissue Destruction	GO:0006508	proteolysis	local	the step is pancreatic tissue loss; autodigestion is its cause, and the lung step shares the term
+atypical_hemolytic_uremic_syndrome	Renal Microvascular Thrombosis	GO:0007596	blood coagulation	keep	thrombosis in the renal microvessels is blood coagulation (INCREASED)
+atypical_hemolytic_uremic_syndrome	Systemic TMA and Extrarenal Organ Involvement	GO:0007596	blood coagulation	local	the step is organ injury outside the kidney; the term is the renal step's, and two steps on one entity make a claim of a process on itself

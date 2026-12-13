@@ -495,7 +495,7 @@ def gene_TNFAIP3_nfkb : Statement where
 def gene_PADI4_nets : Statement where
   id := "gene_PADI4_nets"
   text := "PADI4 raises neutrophil extracellular trap formation"
-  claim := .effect g_padi4 .pos (.process s_neutrophilExtracellularTrapFormation)
+  claim := .effect g_padi4 .pos (.phenotype s_neutrophilExtracellularTrapFormation)
   evidence := [
     { pmid := 42222154, year := 2026, kind := .review, polarity := .supports, note := "One of its best characterized functions is its role in neutrophil extracellular trap (NET) formation, in which PAD4-mediated histone citrullination contributes to chromatin decondensation and extracellular release of DNA-protein complexes that entrap pathogens (Thiam et al., 2020b; Lewis et al., 2015; Papayannopoulos, 2018; Cuthbert et al., 2004)." },
     { pmid := 42989085, year := 2026, kind := .mechanistic, polarity := .supports, note := "Inhibition of NET formation by genetic ablation of PAD4 alleviated renal injury and inflammation." },
@@ -634,8 +634,8 @@ def gene_NFKBIA_nfkb : Statement where
 
 def gene_EOMES_leukocyteActivation : Statement where
   id := "gene_EOMES_leukocyteActivation"
-  text := "EOMES raises leukocyte activation"
-  claim := .effect g_eomes .pos (.process s_synovialCellularHeterogeneity)
+  text := "EOMES raises synovial cellular heterogeneity"
+  claim := .effect g_eomes .pos (.phenotype s_synovialCellularHeterogeneity)
   evidence := [
     { pmid := 17566017, year := 2007, kind := .inVitro, polarity := .supports, note := "Whereas overexpression of this factor induced perforin but not granzyme expression, siRNA mediated suppression of eomesodermin expression led to significantly reduced IFN-gamma production, perforin levels and cytolytic activity of CD8 T cells." },
     { pmid := 37279078, year := 2023, kind := .mechanistic, polarity := .supports, note := "ΔT-BET and ΔEOMES single-KO NK cells had significantly impaired IFN-γ and TNF production in response to cytokine stimulation compared with WT NK cells (Figure 3, F and G)." },

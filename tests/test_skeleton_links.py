@@ -275,3 +275,22 @@ def test_a_biomarker_dismech_says_is_low_flips_the_sign():
         "adrenocorticalDysfunction__acth": ("raises", "adrenocortical dysfunction raises corticotropin"),
         "adrenocorticalDysfunction__reducedCortisolBinding": ("raises", "adrenocortical dysfunction raises reduced cortisol binding"),
     }
+
+
+def test_no_skeleton_link_is_a_term_acting_on_itself():
+    # G3.15d: Gaucher's "Impaired Sphingolipid Catabolism raises Glucosylsphingosine Accumulation" was a claim of
+    # sphingolipid catabolism on itself, both steps grounded on GO:0030149. Since G3.4b no two steps share a term, so
+    # no DisMech link between steps has one entity at both ends; the Gaucher link now reads as the steps do. (A step to
+    # a biomarker can: Smith-Lemli-Opitz's 7-DHC accumulation to serum 7-DHC, both CHEBI:17759.)
+    cache = ds.DEFAULT_CACHE_DIR / "dismech"
+    picked = ds.pinned_diseases()
+    if not all((cache / p[2]).exists() for p in picked):
+        import pytest
+        pytest.skip("DisMech files not cached; run scripts/diseases/dismech_skeleton.py")
+    for slug, _, _ in picked:
+        sk = sl.load(slug)
+        assert not [link.ident for link in sk.links if link.target.node_kind == "step"
+                    and link.source.curie.split("&")[0] == link.target.curie.split("&")[0]], slug
+    claims = {link["id"]: link["lean"]["claim"] for link in sl.links_file(sl.load("gaucher_disease"))["links"]}
+    assert claims["impairedSphingolipidCatabolism__glucosylsphingosineAccumulation"] == (
+        ".effect s_impairedSphingolipidCatabolism .neg (.phenotype s_glucosylsphingosineAccumulation)")

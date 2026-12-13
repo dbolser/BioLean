@@ -14,7 +14,7 @@ open BioLean.Disease
 
 def s_hemoglobinPolymerization : Entity .phenotype := ⟨"BIOLEAN:sickle_cell_disease.hemoglobin_polymerization", "Hemoglobin Polymerization"⟩
 def s_redBloodCellSickling : Entity .phenotype := ⟨"BIOLEAN:sickle_cell_disease.red_blood_cell_sickling", "Red Blood Cell Sickling"⟩
-def s_erythrocyteDehydration : Entity .process := (⟨"GO:0006813", "potassium ion transport"⟩ : Entity .process).inCtx { cellType := some (⟨"CL:0000232", "erythrocyte"⟩ : Entity .cellType) }
+def s_erythrocyteDehydration : Entity .phenotype := ⟨"BIOLEAN:sickle_cell_disease.erythrocyte_dehydration", "Erythrocyte Dehydration"⟩
 def s_endothelialActivationAndLeukocyteRecruitment : Entity .phenotype := ⟨"BIOLEAN:sickle_cell_disease.endothelial_activation_and_leukocyte_recruitment", "Endothelial Activation and Leukocyte Recruitment"⟩
 def s_vasoOcclusion : Entity .phenotype := ⟨"BIOLEAN:sickle_cell_disease.vaso_occlusion", "Vaso-Occlusion"⟩
 def s_chronicHemolysis : Entity .phenotype := ⟨"BIOLEAN:sickle_cell_disease.chronic_hemolysis", "Chronic Hemolysis"⟩
@@ -56,8 +56,8 @@ def steps : List Step := [
     grounding := .severalTerms, annotations := [{ slot := "biological_processes", curie := "GO:0051258", label := "protein polymerization" }, { slot := "biological_processes", curie := "GO:0001666", label := "response to hypoxia" }] },
   { name := "Red Blood Cell Sickling", target := .phenotype s_redBloodCellSickling, curie := s_redBloodCellSickling.curie,
     grounding := .severalTerms, annotations := [{ slot := "cell_types", curie := "CL:0000232", label := "erythrocyte" }, { slot := "biological_processes", curie := "GO:0034101", label := "erythrocyte homeostasis" }, { slot := "biological_processes", curie := "GO:0034108", label := "positive regulation of erythrocyte clearance" }] },
-  { name := "Erythrocyte Dehydration", target := .process s_erythrocyteDehydration, curie := s_erythrocyteDehydration.curie,
-    grounding := .term, annotations := [{ slot := "cell_types", curie := "CL:0000232", label := "erythrocyte" }, { slot := "biological_processes", curie := "GO:0006813", label := "potassium ion transport" }] },
+  { name := "Erythrocyte Dehydration", target := .phenotype s_erythrocyteDehydration, curie := s_erythrocyteDehydration.curie,
+    grounding := .relatedTerm, annotations := [{ slot := "cell_types", curie := "CL:0000232", label := "erythrocyte" }, { slot := "biological_processes", curie := "GO:0006813", label := "potassium ion transport" }] },
   { name := "Endothelial Activation and Leukocyte Recruitment", target := .phenotype s_endothelialActivationAndLeukocyteRecruitment, curie := s_endothelialActivationAndLeukocyteRecruitment.curie,
     grounding := .severalTerms, annotations := [{ slot := "cell_types", curie := "CL:0000775", label := "neutrophil" }, { slot := "cell_types", curie := "CL:0000115", label := "endothelial cell" }, { slot := "biological_processes", curie := "GO:0061756", label := "leukocyte adhesion to vascular endothelial cell" }, { slot := "biological_processes", curie := "GO:0050900", label := "leukocyte migration" }] },
   { name := "Vaso-Occlusion", target := .phenotype s_vasoOcclusion, curie := s_vasoOcclusion.curie,
@@ -72,7 +72,7 @@ def links : List UnsignedLink := [
   { id := "hemoglobinPolymerization__redBloodCellSickling", agent := s_hemoglobinPolymerization, target := .phenotype s_redBloodCellSickling, targetKind := .step },
   { id := "redBloodCellSickling__vasoOcclusion", agent := s_redBloodCellSickling, target := .phenotype s_vasoOcclusion, targetKind := .step },
   { id := "redBloodCellSickling__chronicHemolysis", agent := s_redBloodCellSickling, target := .phenotype s_chronicHemolysis, targetKind := .step },
-  { id := "redBloodCellSickling__erythrocyteDehydration", agent := s_redBloodCellSickling, target := .process s_erythrocyteDehydration, targetKind := .step },
+  { id := "redBloodCellSickling__erythrocyteDehydration", agent := s_redBloodCellSickling, target := .phenotype s_erythrocyteDehydration, targetKind := .step },
   { id := "redBloodCellSickling__endothelialActivationAndLeukocyteRecruitment", agent := s_redBloodCellSickling, target := .phenotype s_endothelialActivationAndLeukocyteRecruitment, targetKind := .step, linkType := "INDIRECT_UNKNOWN_INTERMEDIATES" },
   { id := "erythrocyteDehydration__hemoglobinPolymerization", agent := s_erythrocyteDehydration, target := .phenotype s_hemoglobinPolymerization, targetKind := .step },
   { id := "erythrocyteDehydration__chronicHemolysis", agent := s_erythrocyteDehydration, target := .phenotype s_chronicHemolysis, targetKind := .step, linkType := "INDIRECT_UNKNOWN_INTERMEDIATES" },
@@ -114,9 +114,9 @@ def skeleton : Skeleton where
 
 -- The counts in `data/diseases/skeletons.tsv`, checked against the Lean values.
 #guard (skeleton.steps.length, skeleton.stepsWith .term, skeleton.stepsWith .noTerm,
-    skeleton.stepsWith .severalTerms, skeleton.stepsWith .undirectedTerm, skeleton.sharedIds,
-    skeleton.symptoms.length, skeleton.localSymptoms, skeleton.genes.length) ==
-  (7, 1, 0, 6, 0, 0, 21, 0, 2)
+    skeleton.stepsWith .severalTerms, skeleton.stepsWith .undirectedTerm, skeleton.stepsWith .relatedTerm,
+    skeleton.sharedIds, skeleton.symptoms.length, skeleton.localSymptoms, skeleton.genes.length) ==
+  (7, 0, 0, 6, 0, 1, 0, 21, 0, 2)
 #guard (skeleton.links.length, skeleton.linksTo .step, skeleton.linksTo .symptom, skeleton.linksTo .other,
     skeleton.linksTo .unresolved, skeleton.candidates, skeleton.linksWithoutCandidate) ==
   (33, 11, 22, 0, 0, 0, 33)

@@ -67,7 +67,7 @@
    "lean": {
     "name": "st_intralysosomalCystineAccumulationAndLysosomalDysfunction_extrarenalTissueCystineAccumulation",
     "text": "intralysosomal cystine accumulation and lysosomal dysfunction raises extrarenal tissue cystine accumulation",
-    "claim": ".effect s_intralysosomalCystineAccumulationAndLysosomalDysfunction .pos (.amount s_extrarenalTissueCystineAccumulation)"
+    "claim": ".effect s_intralysosomalCystineAccumulationAndLysosomalDysfunction .pos (.phenotype s_extrarenalTissueCystineAccumulation)"
    },
    "need": 1
   },

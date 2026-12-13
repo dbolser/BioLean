@@ -19,7 +19,7 @@ def s_th1Th17MediatedNeuroinflammation : Entity .phenotype := ⟨"BIOLEAN:multip
 def s_sema4aDrivenTh1Th17Skewing : Entity .phenotype := ⟨"BIOLEAN:multiple_sclerosis.sema4a_driven_th1_th17_skewing", "SEMA4A-Driven Th1/Th17 Skewing"⟩
 def s_semaphorinImpairedOligodendrocytePrecursorRecruitment : Entity .phenotype := ⟨"BIOLEAN:multiple_sclerosis.semaphorin_impaired_oligodendrocyte_precursor_recruitment", "Semaphorin-Impaired Oligodendrocyte Precursor Recruitment"⟩
 def s_inflammatoryLesions : Entity .process := ⟨"GO:0006954", "inflammatory response"⟩
-def s_compartmentalizedCNSInflammation : Entity .process := ⟨"GO:0006954", "inflammatory response"⟩
+def s_compartmentalizedCNSInflammation : Entity .phenotype := ⟨"BIOLEAN:multiple_sclerosis.compartmentalized_cns_inflammation", "Compartmentalized CNS Inflammation"⟩
 def s_oligodendrocytePrecursorAndMicroglialAutophagicMitophagicDysregulation : Entity .phenotype := ⟨"BIOLEAN:multiple_sclerosis.oligodendrocyte_precursor_and_microglial_autophagic_mitophagic_dysregulation", "Oligodendrocyte Precursor and Microglial Autophagic-Mitophagic Dysregulation"⟩
 def s_chronicInflammationInducedOligodendroglialAndGlialSenescence : Entity .process := ⟨"GO:0090398", "cellular senescence"⟩
 def s_microglialNLRP3InflammasomeActivation : Entity .process := (⟨"GO:0044546", "NLRP3 inflammasome complex assembly"⟩ : Entity .process).inCtx { anatomy := some (⟨"UBERON:0002316", "white matter"⟩ : Entity .anatomy), cellType := some (⟨"CL:0000129", "microglial cell"⟩ : Entity .cellType) }
@@ -90,8 +90,8 @@ def steps : List Step := [
     grounding := .severalTerms, annotations := [{ slot := "cell_types", curie := "CL:0002453", label := "oligodendrocyte precursor cell" }, { slot := "cell_types", curie := "CL:0000129", label := "microglial cell" }, { slot := "biological_processes", curie := "GO:0008347", label := "glial cell migration", modifier := "DECREASED" }, { slot := "biological_processes", curie := "GO:0042552", label := "myelination", modifier := "DECREASED" }, { slot := "biological_processes", curie := "GO:0001774", label := "microglial cell activation", modifier := "INCREASED" }, { slot := "genes", curie := "hgnc:10723", label := "SEMA3A" }, { slot := "genes", curie := "hgnc:10728", label := "SEMA3F" }, { slot := "genes", curie := "hgnc:10732", label := "SEMA4D" }, { slot := "genes", curie := "hgnc:9103", label := "PLXNB1" }] },
   { name := "Inflammatory Lesions", target := .process s_inflammatoryLesions, curie := s_inflammatoryLesions.curie,
     grounding := .term, annotations := [{ slot := "biological_processes", curie := "GO:0006954", label := "inflammatory response" }, { slot := "cell_types", curie := "CL:0000084", label := "T cell" }, { slot := "cell_types", curie := "CL:0000235", label := "macrophage" }, { slot := "genes", curie := "hgnc:11916", label := "TNFRSF1A" }] },
-  { name := "Compartmentalized CNS Inflammation", target := .process s_compartmentalizedCNSInflammation, curie := s_compartmentalizedCNSInflammation.curie,
-    grounding := .term, annotations := [{ slot := "biological_processes", curie := "GO:0006954", label := "inflammatory response" }, { slot := "cell_types", curie := "CL:0000129", label := "microglial cell" }, { slot := "cell_types", curie := "CL:0000236", label := "B cell" }, { slot := "locations", curie := "UBERON:0002360", label := "meninx" }, { slot := "locations", curie := "UBERON:0002020", label := "gray matter" }] },
+  { name := "Compartmentalized CNS Inflammation", target := .phenotype s_compartmentalizedCNSInflammation, curie := s_compartmentalizedCNSInflammation.curie,
+    grounding := .relatedTerm, annotations := [{ slot := "biological_processes", curie := "GO:0006954", label := "inflammatory response" }, { slot := "cell_types", curie := "CL:0000129", label := "microglial cell" }, { slot := "cell_types", curie := "CL:0000236", label := "B cell" }, { slot := "locations", curie := "UBERON:0002360", label := "meninx" }, { slot := "locations", curie := "UBERON:0002020", label := "gray matter" }] },
   { name := "Oligodendrocyte Precursor and Microglial Autophagic-Mitophagic Dysregulation", target := .phenotype s_oligodendrocytePrecursorAndMicroglialAutophagicMitophagicDysregulation, curie := s_oligodendrocytePrecursorAndMicroglialAutophagicMitophagicDysregulation.curie,
     grounding := .severalTerms, annotations := [{ slot := "cell_types", curie := "CL:0000129", label := "microglial cell" }, { slot := "cell_types", curie := "CL:0002453", label := "oligodendrocyte precursor cell" }, { slot := "biological_processes", curie := "GO:0016236", label := "macroautophagy", modifier := "DYSREGULATED" }, { slot := "biological_processes", curie := "GO:0000422", label := "autophagy of mitochondrion", modifier := "INCREASED" }, { slot := "genes", curie := "hgnc:1034", label := "BECN1" }] },
   { name := "Chronic Inflammation-Induced Oligodendroglial and Glial Senescence", target := .process s_chronicInflammationInducedOligodendroglialAndGlialSenescence, curie := s_chronicInflammationInducedOligodendroglialAndGlialSenescence.curie,
@@ -247,9 +247,9 @@ def skeleton : Skeleton where
 
 -- The counts in `data/diseases/skeletons.tsv`, checked against the Lean values.
 #guard (skeleton.steps.length, skeleton.stepsWith .term, skeleton.stepsWith .noTerm,
-    skeleton.stepsWith .severalTerms, skeleton.stepsWith .undirectedTerm, skeleton.sharedIds,
-    skeleton.symptoms.length, skeleton.localSymptoms, skeleton.genes.length) ==
-  (13, 5, 1, 7, 0, 2, 23, 1, 18)
+    skeleton.stepsWith .severalTerms, skeleton.stepsWith .undirectedTerm, skeleton.stepsWith .relatedTerm,
+    skeleton.sharedIds, skeleton.symptoms.length, skeleton.localSymptoms, skeleton.genes.length) ==
+  (13, 4, 1, 7, 0, 1, 0, 23, 1, 18)
 #guard (skeleton.links.length, skeleton.linksTo .step, skeleton.linksTo .symptom, skeleton.linksTo .other,
     skeleton.linksTo .unresolved, skeleton.candidates, skeleton.linksWithoutCandidate) ==
   (37, 14, 23, 0, 0, 60, 4)

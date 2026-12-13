@@ -113,7 +113,7 @@
    "lean": {
     "name": "st_plateletAggregationAndMicrothrombusFormation_systemicTMAAndExtrarenalOrganInvolvement",
     "text": "platelet aggregation and microthrombus formation raises systemic tma and extrarenal organ involvement",
-    "claim": ".effect s_plateletAggregationAndMicrothrombusFormation .pos (.process s_systemicTMAAndExtrarenalOrganInvolvement)"
+    "claim": ".effect s_plateletAggregationAndMicrothrombusFormation .pos (.phenotype s_systemicTMAAndExtrarenalOrganInvolvement)"
    },
    "need": 1
   },
