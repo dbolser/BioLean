@@ -46,7 +46,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
-- G3.15b Friedreich ataxia evidence search: Opus (personal), delegated thread, started 2026-12-13 12:4x UTC.
+- G3.15b Friedreich ataxia evidence search: done, in PR 122 (steps 5 of 9, symptoms 3 of 57); Opus fixer on skeleton link signs, started 2026-12-13 14:51 UTC.
 - G3.16a and G3.16b Parkinson's step link search: Opus (personal), delegated thread, started 2026-12-13 12:53 UTC, branch `t3/parkinsons-step-links` (Ready entries below are its task).
 - G3.17a Type 2 diabetes: search the 42 curated GO-placed genes: Opus (personal), delegated thread, started 2026-12-13 14:0x UTC.
 - G2.17e batch 2 (next 20-30 CL-marker cells, plus rerun of the 5 missed): Neon, delegated thread, started 2026-12-13 14:0x UTC.
