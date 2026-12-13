@@ -1935,3 +1935,62 @@ chains); they count once a symptom link holds 2 papers.
     # Opus turn-downs go to $L/skeleton/rejected.tsv; rerun the search (cached) so Statements.lean drops them
     uv run python scripts/diseases/render_step_chains.py --steps ${L}_links.json $M/Statements.lean \
         --joins ${L}_join_links.json $M/JoinStatements.lean --out $M/Chains.lean --treatments
+
+## G3.15b: adrenoleukodystrophy, signed and searched
+
+**Steps 0 to 3 of 10 (30.0 percent), symptoms 0 to 2 of 92 (2.2 percent). Gene (ABCD1, 0 of 1) and treatment (0 of 1)
+stay 0, so the lowest share stays 0.** Second of the 8 G3.15 skeletons searched.
+
+**Before the search.** Two checks the Friedreich run taught.
+
+- *Signs.* "Adrenocortical dysfunction raises cortisol" was wrong: DisMech marks the `Cortisol` biomarker
+  `presence: DECREASED` (its own quote: "low serum cortisol"), and `skeleton_links.py` read only step modifiers. A
+  biomarker target DisMech marks DECREASED now flips the link ("lowers cortisol"), unless its name already says the fall
+  (alpha-mannosidosis's "Reduced acid alpha-mannosidase activity" stays as it was). Rerunning every skeleton links file
+  changed only this link. Every other chain still raises its symptom (the PR 122 test).
+- *Compound names.* "Astrocyte metabolic and inflammatory dysfunction", "Microglial and macrophage activation" and the
+  symptom "Bladder and Bowel Dysfunction (AMN)" now let a quote name either part, as in PR 122. The 5 links on them and
+  the biomarker links (cortisol, ACTH, CSF chitotriosidase), the two axonopathy links and the demyelination link got
+  hand-written meanings (12 of 23). All of this was done before the search, so no rerun was needed.
+
+**Search.** Pending route, subagents only: Opus queries and extraction (batches of 3 calls), Haiku checker (batches of
+3 to 8), Opus recheck of every Haiku-sound quote (batches of 3). `"need": 1`; 19 of 23 links have a DisMech seed. 547
+papers read, 155 quotes (67 papers), all found word for word (122 in full text). Six rounds; Europe PMC was slow again
+(round 2 took 20 minutes).
+
+| | quotes | links with a sound quote |
+|---|---|---|
+| Haiku sound | 44 of 155 | 16 of 23 |
+| Opus kept | 36 of 44 (all supporting) | 15 of 23 |
+
+- **Joined, on chains to a checklist symptom:** ABCD1 transport defect raises VLCFA accumulation (8 quotes, 6 papers);
+  VLCFA accumulation raises adrenocortical dysfunction (6 quotes, 5 papers); adrenocortical dysfunction raises adrenal
+  insufficiency (2 papers) and hyperpigmentation (1). That chain covers steps 1, 2 and 9 and those two symptoms. Weight
+  loss and anorexia also join (1 and 2 papers), but they are not on the checklist.
+- **Stated but not on a full chain:** VLCFA raises oxidative stress (1 paper, the seed), inflammatory cerebral
+  demyelination (1), AMN spinal cord axonopathy (2) and gonadal dysfunction (1). Oxidative stress raises astrocyte
+  dysfunction (1) and the axonopathy (1). Astrocyte dysfunction raises blood-brain barrier dysfunction (4 papers).
+  Microglial and macrophage activation raises cerebral demyelination (1). Adrenocortical dysfunction lowers cortisol (1).
+- **No sound quote, which leaves the symptoms unreached:** blood-brain barrier dysfunction to microglial activation (2
+  quotes) breaks the cerebral branch. Inflammatory demyelination to CNS demyelination, white matter lesions and CSF
+  chitotriosidase (14 quotes) leaves those symptoms out. Axonopathy to spastic paraplegia (Opus turned down the one
+  Haiku-sound quote: "affected" tracts, not an axonopathy) and to bladder and bowel dysfunction (2 quotes) has none, so the AMN branch reaches no symptom.
+  Gonadal dysfunction to hypogonadism (2 quotes) and adrenocortical dysfunction to ACTH (6) have none either. As in
+  Friedreich ataxia, papers state these as features of the disease, not as results of a step.
+- **Opus turned down 8** (`rejected.tsv`). 4 are on the root link: they name "pathogenic variants in ABCD1" or
+  impaired beta-oxidation, not a transport defect. The others are VLCFA listed beside apoptosis as causes of
+  hypogonadism, a familial glucocorticoid deficiency statement on cortisol, cortisol deficiency (not the adrenal
+  cortex) causing hyperpigmentation, and the paraplegia quote.
+- **Gene and treatment need join links** (G3.8's route). G3.17 placed ABCD1 on step 1 by curated GO, so its join link
+  can seed from there.
+
+    uv run python scripts/diseases/skeleton_links.py adrenoleukodystrophy   # sign fix; meanings kept from the file
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/adrenoleukodystrophy_links.json \
+        --out data/evidence/adrenoleukodystrophy/links --searcher-model opus --checker-model haiku \
+        --rejected data/evidence/adrenoleukodystrophy/rejected.tsv --link-workers 2 --pending FILE
+    # sound.tsv = the rows of links/marks.tsv with sound = yes; Opus recheck renders the Lean statements
+    uv run python scripts/evidence/link_evidence.py check --links data/evidence/adrenoleukodystrophy_links.json \
+        --quotes data/evidence/adrenoleukodystrophy/sound.tsv --out data/evidence/adrenoleukodystrophy/opus \
+        --checker-model opus --lean BioLean/Lib/Diseases/Adrenoleukodystrophy/Statements.lean --pending FILE
+    uv run python scripts/diseases/skeleton_chains.py data/evidence/adrenoleukodystrophy_links.json \
+        BioLean/Lib/Diseases/Adrenoleukodystrophy/Statements.lean BioLean/Lib/Diseases/Adrenoleukodystrophy/Chains.lean

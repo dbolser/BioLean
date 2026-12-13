@@ -1,0 +1,14 @@
+import BioLean.Lib.Diseases.Adrenoleukodystrophy.Statements
+
+/-! Rendered by `scripts/diseases/skeleton_chains.py` from `data/evidence/adrenoleukodystrophy_links.json`. Do not edit by hand.
+One derivation per stated link to a symptom and per first stated step (root) that leads to it. -/
+
+namespace BioLean.Diseases.Adrenoleukodystrophy
+open Derivation
+
+def chain_st_adrenocorticalDysfunction_adrenalInsufficiency := viaPhenotype (viaAmount (lit st_abcd1MediatedPeroxisomalFattyAcidTransportDefect_veryLongChainFattyAcidAccumulation) (lit st_veryLongChainFattyAcidAccumulation_adrenocorticalDysfunction)) (lit st_adrenocorticalDysfunction_adrenalInsufficiency)
+def chain_st_adrenocorticalDysfunction_hyperpigmentationOfTheSkin := viaPhenotype (viaAmount (lit st_abcd1MediatedPeroxisomalFattyAcidTransportDefect_veryLongChainFattyAcidAccumulation) (lit st_veryLongChainFattyAcidAccumulation_adrenocorticalDysfunction)) (lit st_adrenocorticalDysfunction_hyperpigmentationOfTheSkin)
+def chain_st_adrenocorticalDysfunction_weightLoss := viaPhenotype (viaAmount (lit st_abcd1MediatedPeroxisomalFattyAcidTransportDefect_veryLongChainFattyAcidAccumulation) (lit st_veryLongChainFattyAcidAccumulation_adrenocorticalDysfunction)) (lit st_adrenocorticalDysfunction_weightLoss)
+def chain_st_adrenocorticalDysfunction_anorexia := viaPhenotype (viaAmount (lit st_abcd1MediatedPeroxisomalFattyAcidTransportDefect_veryLongChainFattyAcidAccumulation) (lit st_veryLongChainFattyAcidAccumulation_adrenocorticalDysfunction)) (lit st_adrenocorticalDysfunction_anorexia)
+
+end BioLean.Diseases.Adrenoleukodystrophy
