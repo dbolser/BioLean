@@ -46,9 +46,11 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
-- G3.8c Asthma genes and treatments: Neon, delegated thread, resumed 2026-12-13 11:00 UTC from `t3/asthma-join-links`.
+- G3.8c Asthma genes and treatments: agent finished; PR 121 open (Lean build passes, Codex no findings), waiting on CodeRabbit, coordinator merges.
 - G3.15b Friedreich ataxia evidence search: Opus (personal), delegated thread, started 2026-12-13 12:4x UTC.
 - G3.16a and G3.16b Parkinson's step link search: Opus (personal), delegated thread, started 2026-12-13 12:53 UTC, branch `t3/parkinsons-step-links` (Ready entries below are its task).
+- G3.17a Type 2 diabetes: search the 42 curated GO-placed genes: Opus (personal), delegated thread, started 2026-12-13 14:0x UTC.
+- G2.17e batch 2 (next 20-30 CL-marker cells, plus rerun of the 5 missed): Neon, delegated thread, started 2026-12-13 14:0x UTC.
 
 ## Ready
 
