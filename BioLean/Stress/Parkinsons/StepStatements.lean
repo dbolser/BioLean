@@ -45,9 +45,26 @@ def st_gutMicrobiomeDysbiosis_intestinalInflammationAndBarrierDysfunction : Stat
 
 -- st_intestinalTightJunctionProteinLoss_intestinalInflammationAndBarrierDysfunction: no sound quote, no statement.
 
--- st_intestinalInflammationAndBarrierDysfunction_entericAlphaSynucleinSeeding: no sound quote, no statement.
+def st_intestinalInflammationAndBarrierDysfunction_entericAlphaSynucleinSeeding : Statement where
+  id := "st_intestinalInflammationAndBarrierDysfunction_entericAlphaSynucleinSeeding"
+  text := "intestinal inflammation and barrier dysfunction raises enteric alpha-synuclein seeding"
+  claim := .effect intestinalInflammationAndBarrierDysfunction .pos (.process entericAlphaSynucleinSeeding)
+  evidence := [
+    { pmid := 31079293, year := 2019, kind := .mechanistic, polarity := .supports, note := "Levels of total and phosphorylated α-synuclein were elevated in enteric and brain neurons in DSS-treated PD mice, suggesting that mild gut inflammation accelerates α-synuclein pathology." },
+    { pmid := 32674367, year := 2020, kind := .mechanistic, polarity := .refutes, note := "On the other hand, mice submitted to dextran sulfate-induced gut inflammation did not show significant changes in colonic α-Syn, but presented nigral dopaminergic neuron death, together with nigral proinflammatory markers and increased activity of the renin–angiotensin system." },
+    { pmid := 37284635, year := 2021, kind := .mechanistic, polarity := .supports, note := "A single strong or sustained mild DSS colitis triggered αSyn accumulation in the submucosal plexus of wild type and αSyn transgenic mice, while short-term mild DSS colitis or inflammation induced by lipopolysaccharide did not have such an effect." }
+  ]
 
--- st_entericAlphaSynucleinSeeding_constipation: no sound quote, no statement.
+def st_entericAlphaSynucleinSeeding_constipation : Statement where
+  id := "st_entericAlphaSynucleinSeeding_constipation"
+  text := "enteric alpha-synuclein seeding raises constipation"
+  claim := .effect entericAlphaSynucleinSeeding .pos (.phenotype constipation)
+  evidence := [
+    { pmid := 35897024, year := 2022, kind := .review, polarity := .supports, note := "Intriguingly, in some patients, Lewy body pathology was first detected outside the brain, starting from neurons in Auerbach’s and Meissner’s plexuses of the gut enteric nervous system (ENS), as well as the olfactory bulbs [5]. This distribution of alpha-synuclein pathology could explain early non-motor symptoms of PD, especially constipation, which can precede motor symptoms by decades [6]." },
+    { pmid := 40835100, year := 2025, kind := .mechanistic, polarity := .supports, note := "Opioids can inhibit synaptic vesicle trafficking and enteric neurotransmitter release via the GSK3β/α-Syn hyperphosphorylation signaling axis, ultimately leading to colonic dysmotility and constipation." },
+    { pmid := 42627490, year := 2026, kind := .review, polarity := .supports, note := "As a result, early accumulation of phosphorylated alpha-syn aggregates in the enteric and central nervous system leads to impairment of oral, pharyngeal and esophageal phases of swallowing as well as disturbed gastric motility and colon peristalsis, altered ininal permeability and constipation caused by additional autonomic dysfunction of the colon (Warnecke et al. 2022; Beach et al. 2020; Braak et al. 2003; Leta et al. 2023; Spencer and Hu 2020)." },
+    { pmid := 43030098, year := 2026, kind := .review, polarity := .supports, note := "In PD, constipation is believed to result from a multifactorial process that includes α-synuclein-related pathology within the enteric nervous system, autonomic dysfunction, impaired colonic motility, and alterations in the gut microbiota [52]." }
+  ]
 
 -- st_vagalBrainstemAlphaSynucleinPropagation_alphaSynucleinAggregation: no sound quote, no statement.
 
@@ -123,7 +140,10 @@ def st_cardiacAndVascularSympatheticNoradrenergicDenervation_deficientNorepineph
   text := "cardiac and vascular sympathetic noradrenergic denervation lowers norepinephrine secretion"
   claim := .effect cardiacAndVascularSympatheticNoradrenergicDenervation .neg (.process deficientNorepinephrineReleaseOnStanding)
   evidence := [
-    { pmid := 39355336, year := 2024, kind := .review, polarity := .supports, note := "In addition, sympathetic denervation to the extracardiac blood vessels occurs, affecting both noradrenaline release and vasoconstriction during standing (258). Normally, the noradrenaline level is doubled during standing after almost 5 min; however, this level appears to be decreased in patients with PD-OH than in those without OH (166,261)." }
+    { pmid := 39355336, year := 2024, kind := .review, polarity := .supports, note := "In addition, sympathetic denervation to the extracardiac blood vessels occurs, affecting both noradrenaline release and vasoconstriction during standing (258). Normally, the noradrenaline level is doubled during standing after almost 5 min; however, this level appears to be decreased in patients with PD-OH than in those without OH (166,261)." },
+    { pmid := 40851689, year := 2025, kind := .review, polarity := .supports, note := "Neurogenic orthostatic hypotension is due to a deficiency of norepinephrine release due to damage to sympathetic nerves, often occurring in synucleinopathies such as PD, multiple system atrophy, and pure autonomic failure (PAF) [38,61]." },
+    { pmid := 40969775, year := 2025, kind := .review, polarity := .supports, note := "nOH is a disorder with reduced NE release from postganglionic sympathetic neurons innervating the peripheral vasculature. Synucleinopathies are associated with postganglionic patterns of neuronal cell loss in PD or preganglionic and postganglionic damage in the case of multiple system atrophy. Regardless of where the lesion is located, patients with synucleinopathies may have impaired NE release, leading to insufficient vasoconstriction and a drop in blood pressure upon standing." },
+    { pmid := 42991361, year := 2026, kind := .review, polarity := .supports, note := "The pathophysiology of nOH involves inadequate sympathetic noradrenergic activation during standing. Both baroreflex dysfunction and peripheral sympathetic denervation may contribute." }
   ]
 
 -- st_intermediolateralNucleusPreganglionicNeuronLoss_deficientNorepinephrineReleaseOnStanding: no sound quote, no statement.
@@ -133,7 +153,17 @@ def st_deficientNorepinephrineReleaseOnStanding_failureOfBaroreflexMediatedVasoc
   text := "norepinephrine secretion raises vasoconstriction of artery involved in baroreceptor response to lowering of systemic arterial blood pressure"
   claim := .effect deficientNorepinephrineReleaseOnStanding .pos (.process failureOfBaroreflexMediatedVasoconstriction)
   evidence := [
+    { pmid := 28050656, year := 2017, kind := .review, polarity := .supports, note := "In addition to meeting the definition for OH, patients with nOH have impairment of the autonomic nervous system that is characterized by failure to provide adequate autonomic postural responses, most prominently systemic vasoconstriction and a compensatory increase in heart rate sufficient to maintain blood pressure. This deficit is, in large part, attributed to insufficient norepinephrine release from sympathetic nerves [9]." },
     { pmid := 40851689, year := 2025, kind := .review, polarity := .supports, note := "The degeneration of these particular neurons results in inadequate release of norepinephrine in diseases such as PD. Consequently, this impedes the essential vasoconstriction upon standing, leading to a decrease in BP called OH [174]." }
+  ]
+
+def st_pontineTegmentalAlphaSynucleinPathology_remSleepMuscleAtoniaLoss : Statement where
+  id := "st_pontineTegmentalAlphaSynucleinPathology_remSleepMuscleAtoniaLoss"
+  text := "pontine tegmental alpha-synuclein pathology raises rem sleep muscle atonia loss"
+  claim := .effect pontineTegmentalAlphaSynucleinPathology .pos (.phenotype remSleepMuscleAtoniaLoss)
+  evidence := [
+    { pmid := 28007991, year := 2017, kind := .mechanistic, polarity := .supports, note := "Accumulating clinical and experimental data suggest that REM sleep behaviour disorder might be due to the neurodegeneration of glutamate neurons involved in paradoxical sleep and located within the pontine sublaterodorsal tegmental nucleus." },
+    { pmid := 33170925, year := 2020, kind := .mechanistic, polarity := .supports, note := "Increasing experimental studies demonstrate that manipulative lesion or inactivation of the neurons within the sublaterodorsal tegmental nucleus (also known as the subcoeruleus nucleus in humans) can induce RBD-like behaviours in animals." }
   ]
 
 def st_remSleepMuscleAtoniaLoss_sleepDisturbance : Statement where
@@ -154,7 +184,10 @@ def st_failureOfBaroreflexMediatedVasoconstriction_autonomicDysfunction : Statem
   text := "vasoconstriction of artery involved in baroreceptor response to lowering of systemic arterial blood pressure lowers abnormal autonomic nervous system physiology"
   claim := .effect failureOfBaroreflexMediatedVasoconstriction .neg (.phenotype autonomicDysfunction)
   evidence := [
-    { pmid := 22094370, year := 2012, kind := .review, polarity := .supports, note := "PD+OH patients have failure of both the parasympathetic and sympathetic components of the arterial baroreflex. OH in PD therefore seems to reflect a 'triple whammy' of cardiac and extra-cardiac noradrenergic denervation and baroreflex failure." }
+    { pmid := 22094370, year := 2012, kind := .review, polarity := .supports, note := "PD+OH patients have failure of both the parasympathetic and sympathetic components of the arterial baroreflex. OH in PD therefore seems to reflect a 'triple whammy' of cardiac and extra-cardiac noradrenergic denervation and baroreflex failure." },
+    { pmid := 22678960, year := 2012, kind := .review, polarity := .supports, note := "Indeed, patients with ineffective sympathetic adrenergic vasoconstriction rapidly develop orthostatic hypotension, prohibiting effective upright activities." },
+    { pmid := 30190008, year := 2018, kind := .review, polarity := .supports, note := "Neurogenic orthostatic hypotension is a highly prevalent and disabling feature of autonomic failure due to both peripheral and central neurodegenerative diseases. Community-based epidemiological studies have demonstrated a high morbidity and mortality associated with neurogenic orthostatic hypotension. It is due to impairment of baroreflex-mediated vasoconstriction of the skeletal muscle and splanchnic circulation and is caused by damage or dysfunction at central and/or peripheral sites in the baroreflex efferent pathway." },
+    { pmid := 43173692, year := 2026, kind := .review, polarity := .supports, note := "Orthostatic hypotension, which is present in a substantial proportion of PwP even during the prodromal stage [40], is another manifestation of impaired sympathetic vasoconstrictor responses in PD." }
   ]
 
 end BioLean.Stress.Parkinsons

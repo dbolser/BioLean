@@ -2,6 +2,28 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-13 (PR NNN, G3.16e: Parkinson's REM, baroreflex and gut chains finished)
+
+- **Parkinson's steps 13 to 20 of 38 (34.2 to 52.6 percent); symptoms 17 to 19 of 58 (constipation, abnormal
+  autonomic physiology); Parkinson's lowest share 29.3 to 32.8 percent (symptoms; genes 14 of 39 since PR 136). Three chains now reach a checklist
+  symptom: pontine alpha-synuclein pathology to REM atonia loss to sleep disturbance; gut dysbiosis to intestinal
+  inflammation to enteric alpha-synuclein to constipation; cardiac and vascular denervation to deficient norepinephrine
+  release to baroreflex failure to autonomic dysfunction.
+- **REM: a hand link, not more search.** Papers state a sublaterodorsal lesion's outcome (REM sleep without atonia),
+  not the lost projection; the hand link from pontine pathology to REM atonia loss settled from 2 seed papers (fibrils
+  injected into the SLD in mice; SLD glutamate neurons silenced in rats).
+- **Goldstein's seeds gave nothing.** Their abstracts give low norepinephrine and low fluorodopamine uptake side by side,
+  with no causal sentence; the second papers came from the 48-paper search and the next point.
+- **Opus checking Haiku's turn-downs found the missing papers.** On the 4 links still short, Opus checked the 25
+  quotes Haiku had turned down and found 8 sound ("Neurogenic orthostatic hypotension is due to a deficiency of
+  norepinephrine release due to damage to sympathetic nerves"; Haiku wanted a standing measurement the meaning did not
+  require). Haiku is the bottleneck on narrow mechanistic links as well as generic ones (G3.16c).
+- **Gut: meanings reworded, not a hand link.** "Enteric seeding" now accepts enteric alpha-synuclein accumulation,
+  aggregation or phosphorylation; constipation accepts its measures. One sound quote against: DSS colitis left colonic
+  alpha-synuclein unchanged in mice (PMID 32674367).
+- Left: intermediolateral neuron loss to deficient norepinephrine release, 0 in 47 papers (step 36).
+  `docs/g3-joins.md`, "G3.16e".
+
 ## 2026-12-13 (G3.17f: Parkinson's curated GO-placed genes searched)
 
 - **Parkinson's genes 11 to 14 of 39 (28.2 to 35.9 percent).** FYN, SH3GL2 and STK39 reach 2 papers; RIT2 and APOE

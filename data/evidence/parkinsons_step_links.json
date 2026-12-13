@@ -1,5 +1,5 @@
 {
- "_about": "G3.16a, b: Parkinson's DisMech step links on each uncovered step's shortest path to a covered step or checklist symptom (stepout_imports.tsv, fills_steps), the 5 upstream links on the REM sleep and baroreflex chains, and 2 hand links ending those chains at a checklist symptom. Written by scripts/diseases/parkinsons_step_links.py; `meaning` may be edited by hand. Ends that are model steps are the model's entities (BioLean/Stress/Parkinsons/Entities.lean); new steps are in StepEntities.lean. Seeds are DisMech's cited PMIDs. 2 sound papers a link (G3's bar).",
+ "_about": "G3.16a, b: Parkinson's DisMech step links on each uncovered step's shortest path to a covered step or checklist symptom (stepout_imports.tsv, fills_steps), the 5 upstream links on the REM sleep and baroreflex chains, 2 hand links ending those chains at a checklist symptom, and G3.16e's hand link from pontine pathology to REM atonia loss. Written by scripts/diseases/parkinsons_step_links.py; `meaning` may be edited by hand. Ends that are model steps are the model's entities (BioLean/Stress/Parkinsons/Entities.lean); new steps are in StepEntities.lean. Seeds are DisMech's cited PMIDs plus G3.16e's hand-picked ones (SEEDS). 2 sound papers a link (G3's bar).",
  "context": "Parkinson's disease",
  "lean": {
   "imports": [
@@ -176,11 +176,16 @@
    "agent": "Intestinal Inflammation and Barrier Dysfunction",
    "effect": "raises",
    "target": "Enteric Alpha-Synuclein Seeding",
-   "meaning": "In Parkinson's disease, intestinal inflammation and barrier dysfunction leads to enteric alpha-synuclein seeding. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "Intestinal inflammation (colitis, inflammatory bowel disease, or a leaky, inflamed gut wall) raises alpha-synuclein in the enteric nervous system: more alpha-synuclein expressed in, accumulated in or aggregated (or phosphorylated at serine 129) in enteric neurons of the myenteric or submucosal plexus, the start of enteric alpha-synuclein pathology in Parkinson's disease. The quote must name gut or intestinal inflammation (or colitis, inflammatory bowel disease, Crohn's disease, a barrier breach) and enteric, intestinal, colonic or myenteric alpha-synuclein (its expression, accumulation, aggregation or phosphorylation), and say that the inflammation raises, drives, induces or promotes it. Animal colitis studies count (the link in general). Saying only that both occur in Parkinson's disease is not the link.",
    "seed_pmids": [
     "34220443",
     "42295088",
-    "42327194"
+    "42327194",
+    "37284635",
+    "28651250",
+    "31079293",
+    "31123415",
+    "41654526"
    ],
    "lean": {
     "name": "st_intestinalInflammationAndBarrierDysfunction_entericAlphaSynucleinSeeding",
@@ -195,9 +200,15 @@
    "agent": "Enteric Alpha-Synuclein Seeding",
    "effect": "raises",
    "target": "Constipation",
-   "meaning": "In Parkinson's disease, enteric alpha-synuclein seeding leads to constipation. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "Alpha-synuclein pathology in the enteric nervous system (alpha-synuclein aggregates, phosphorylated alpha-synuclein or Lewy pathology in enteric neurons, or alpha-synuclein fibrils seeded into the gut wall) disturbs gut motility and causes constipation in Parkinson's disease. The quote must name enteric, intestinal, colonic or gut alpha-synuclein pathology (or fibrils injected into the gut, or alpha-synuclein overexpression in enteric neurons) and constipation or a measure of it (slowed colonic or whole-gut transit, fewer or drier stools, weaker colon contractions, gut dysmotility), and say that the first causes, induces, produces or underlies the second. Animal studies count. A correlation with no causal word, or a list of Parkinson's gut symptoms, is not the link.",
    "seed_pmids": [
-    "34220443"
+    "34220443",
+    "32066981",
+    "30774946",
+    "40835100",
+    "41808195",
+    "31255487",
+    "20856865"
    ],
    "lean": {
     "name": "st_entericAlphaSynucleinSeeding_constipation",
@@ -407,7 +418,15 @@
    "effect": "raises",
    "target": "Deficient Norepinephrine Release on Standing",
    "meaning": "In Parkinson's disease, postganglionic sympathetic noradrenergic nerves to the heart and blood vessels degenerate (shown by low cardiac 123I-MIBG or 18F-dopamine uptake), so too little norepinephrine is released when the patient stands or is tilted. The quote must name the loss of sympathetic noradrenergic nerves (or low MIBG or fluorodopamine uptake, or low tissue norepinephrine) and a low or blunted plasma norepinephrine level or rise on standing or tilt (or low plasma norepinephrine in neurogenic orthostatic hypotension), and say that the denervation explains or causes the low norepinephrine. A general statement of noradrenergic depletion with no release on standing is not the link.",
-   "seed_pmids": [],
+   "seed_pmids": [
+    "11971094",
+    "10979878",
+    "18661549",
+    "16216982",
+    "21762927",
+    "9041100",
+    "25638582"
+   ],
    "lean": {
     "name": "st_cardiacAndVascularSympatheticNoradrenergicDenervation_deficientNorepinephrineReleaseOnStanding",
     "text": "cardiac and vascular sympathetic noradrenergic denervation lowers norepinephrine secretion",
@@ -421,7 +440,9 @@
    "effect": "raises",
    "target": "Deficient Norepinephrine Release on Standing",
    "meaning": "Loss of the sympathetic preganglionic neurons of the intermediolateral cell column of the thoracic spinal cord (the last central relay of the baroreflex, driven from the rostral ventrolateral medulla) cuts the sympathetic outflow to the ganglia, so too little norepinephrine is released on standing. The quote must name the intermediolateral cell column (or nucleus) or sympathetic preganglionic neurons, and say that their loss reduces sympathetic outflow, norepinephrine release, or the norepinephrine rise on standing (in Parkinson's disease, multiple system atrophy or pure autonomic failure).",
-   "seed_pmids": [],
+   "seed_pmids": [
+    "27061071"
+   ],
    "lean": {
     "name": "st_intermediolateralNucleusPreganglionicNeuronLoss_deficientNorepinephrineReleaseOnStanding",
     "text": "intermediolateral nucleus preganglionic neuron loss lowers norepinephrine secretion",
@@ -435,11 +456,39 @@
    "effect": "raises",
    "target": "Failure of Baroreflex-Mediated Vasoconstriction",
    "meaning": "In Parkinson's disease, too little norepinephrine is released from sympathetic nerves when blood pressure falls on standing, so the sympathetic (efferent noradrenergic) arm of the baroreflex fails to constrict blood vessels and raise peripheral resistance. The quote must name low or deficient norepinephrine release (or a blunted plasma norepinephrine rise) and a failed or impaired baroreflex-mediated vasoconstriction (or baroreflex-sympathoneural failure, or no blood pressure overshoot in phase IV of the Valsalva manoeuvre), and say that the first causes or explains the second.",
-   "seed_pmids": [],
+   "seed_pmids": [
+    "33710459",
+    "36507976",
+    "43007525",
+    "16216982",
+    "21762927",
+    "11971094"
+   ],
    "lean": {
     "name": "st_deficientNorepinephrineReleaseOnStanding_failureOfBaroreflexMediatedVasoconstriction",
     "text": "norepinephrine secretion raises vasoconstriction of artery involved in baroreceptor response to lowering of systemic arterial blood pressure",
     "claim": ".effect deficientNorepinephrineReleaseOnStanding .pos (.process failureOfBaroreflexMediatedVasoconstriction)"
+   },
+   "need": 2
+  },
+  {
+   "id": "pontineTegmentalAlphaSynucleinPathology__remSleepMuscleAtoniaLoss",
+   "agent": "Pontine Tegmental Alpha-Synuclein Pathology",
+   "effect": "raises",
+   "target": "REM Sleep Muscle Atonia Loss",
+   "meaning": "In Parkinson's disease and the synucleinopathies, alpha-synuclein pathology, neuron loss or a lesion in the dorsal pontine tegmentum, above all the sublaterodorsal nucleus (SLD, sublaterodorsal tegmental nucleus; in humans the subcoeruleus or coeruleus/subcoeruleus complex, peri-locus coeruleus alpha), causes loss of the muscle atonia of REM sleep (REM sleep without atonia, the sign of REM sleep behaviour disorder). The quote must name damage, degeneration, alpha-synuclein or Lewy pathology, a lesion, ablation or silencing of the SLD, subcoeruleus or pontine tegmentum (or of its glutamatergic neurons), and say that it causes, produces or underlies REM sleep without atonia, loss of REM atonia or REM sleep behaviour disorder. Animal studies count (fibril injection, lesion or genetic silencing). An imaging or post-mortem association with no causal word is not the link; nor is damage to the locus coeruleus alone.",
+   "seed_pmids": [
+    "33170925",
+    "41548850",
+    "28394031",
+    "28007991",
+    "16688184",
+    "36362177"
+   ],
+   "lean": {
+    "name": "st_pontineTegmentalAlphaSynucleinPathology_remSleepMuscleAtoniaLoss",
+    "text": "pontine tegmental alpha-synuclein pathology raises rem sleep muscle atonia loss",
+    "claim": ".effect pontineTegmentalAlphaSynucleinPathology .pos (.phenotype remSleepMuscleAtoniaLoss)"
    },
    "need": 2
   },
@@ -465,7 +514,13 @@
    "effect": "raises",
    "target": "Abnormal autonomic nervous system physiology",
    "meaning": "In Parkinson's disease, failure of baroreflex-mediated vasoconstriction (the sympathetic vasoconstrictor response to standing or a fall in blood pressure) causes autonomic failure, such as neurogenic orthostatic hypotension. The quote must name the baroreflex (or its sympathetic vasoconstrictor arm) and an autonomic disorder or orthostatic hypotension, and say that the first causes or underlies the second. A list of autonomic features alone is not the link.",
-   "seed_pmids": [],
+   "seed_pmids": [
+    "33710459",
+    "21762927",
+    "43007525",
+    "36507976",
+    "16216982"
+   ],
    "lean": {
     "name": "st_failureOfBaroreflexMediatedVasoconstriction_autonomicDysfunction",
     "text": "vasoconstriction of artery involved in baroreceptor response to lowering of systemic arterial blood pressure lowers abnormal autonomic nervous system physiology",

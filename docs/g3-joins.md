@@ -1506,6 +1506,88 @@ With the two hand links, the ceiling is 36 of 38 (94.7 percent).
 
     uv run python scripts/diseases/stepout_imports.py parkinsons   # offline; GO-CAM, go-basic, reactome2go, GAF cached
 
+## G3.16e: Parkinson's REM, baroreflex and gut chains finished
+
+**Steps 13 to 20 of 38 (34.2 to 52.6 percent); symptoms 17 to 19 of 58 (constipation, abnormal autonomic physiology).
+Parkinson's lowest share 29.3 to 32.8 percent: symptoms stay lowest (genes 14 of 39 since G3.17f, PR 136);
+treatments 18 of 27 unchanged.** New steps on a derivation to a
+checklist symptom: pontine tegmental alpha-synuclein pathology (to REM atonia loss, then sleep disturbance); gut
+dysbiosis, intestinal inflammation and enteric alpha-synuclein seeding (to constipation); cardiac and vascular
+denervation, deficient norepinephrine release on standing and baroreflex failure (to autonomic dysfunction).
+
+**Step out first (rule 4), one decision per chain.**
+- **REM: a hand link.** Papers state a sublaterodorsal lesion's outcome (REM sleep without atonia), not the lost
+  projection, so G3.16c's pontine pathology to descending drive found 0. `parkinsons_step_links.py` now writes a hand
+  link from pontine tegmental alpha-synuclein pathology straight to REM atonia loss (`HAND` takes a skeleton step as
+  `target` as well as a symptom); its meaning names the sublaterodorsal nucleus (subcoeruleus, coeruleus/subcoeruleus
+  complex) and counts fibril injection, lesion or silencing in animals, but not the locus coeruleus alone. The DisMech
+  two-step route stays in the file (still 0 papers; the step it leaves out, loss of descending drive, is covered).
+- **Baroreflex: seeds.** Goldstein's group's cardiac MIBG / fluorodopamine and plasma norepinephrine papers seeded by
+  PMID (`SEEDS`: 11971094, 10979878, 18661549, 16216982, 21762927, 9041100, 25638582 and others), plus 27061071 on the
+  intermediolateral link. **They gave nothing:** their abstracts give the findings side by side (low supine
+  norepinephrine, low fluorodopamine uptake) and no causal sentence; the second papers came from the 48-paper search.
+- **Gut: a reworded meaning, plus seeds.** "Enteric alpha-synuclein seeding" is the start of enteric alpha-synuclein
+  pathology, so the meanings now accept alpha-synuclein expression, accumulation, aggregation or serine-129
+  phosphorylation in enteric neurons, and for constipation its measures (slowed transit, weaker colon contractions,
+  fewer stools). Seeds: colitis papers (Grathwohl 2021, Stolzenberg 2017, Kishimoto 2019, Resnikoff 2019) and
+  gut-seeded fibril papers (Challis 2020, Rota 2019, Kim 2019). A hand link would have needed the same papers.
+
+**Search.** As G3.16c: pending route, subagents only; Opus queries and extraction (`--keep-earlier`, batch 4), Haiku
+check, Opus recheck of every Haiku-sound quote, then `--max-papers 48` on the 5 links still short. 271 papers on the 7
+links, 86 quotes, 14 Haiku-sound; Opus kept 13 and turned down 1 (PMID 42921324: "α-syn pathology" not named as
+enteric; in `steps/rejected.tsv`).
+
+**New: Opus also checks Haiku's turn-downs on the links still short.** After the recheck, 3 links were one paper short
+(denervation to norepinephrine, norepinephrine to baroreflex failure, enteric seeding to constipation) and the
+intermediolateral link had none. Opus checked all 25 quotes Haiku had turned down on those 4 links
+(`steps-opus/haiku-turndowns.tsv`, both directions) and found 8 sound, all supporting: "Neurogenic orthostatic
+hypotension is due to a deficiency of norepinephrine release due to damage to sympathetic nerves" (PMID 40851689; Haiku
+wanted a standing measurement, though the meaning accepts low norepinephrine in neurogenic orthostatic hypotension);
+"insufficient norepinephrine release from sympathetic nerves" as the cause of failed postural vasoconstriction (PMID
+28050656); and 4 constipation quotes, 2 hedged ("is believed to result from", "could explain"; PMIDs 43030098,
+35897024), 1 stated (phosphorylated alpha-synuclein aggregates in the enteric nervous system "leads to" disturbed colon
+peristalsis, PMID 42627490) and 1 in rats with opioids as the trigger (PMID 40835100). `review --recheck` applies
+these marks as it does the recheck's. This is the check G3.16c asked for ("Haiku stays the bottleneck").
+
+| link | papers read | papers kept (before) |
+|---|---|---|
+| pontine pathology raises REM atonia loss (hand, new) | 6 (seeds) | 2 (-) |
+| cardiac and vascular denervation lowers norepinephrine release on standing | 53 | 4 (1) |
+| deficient norepinephrine release raises baroreflex failure | 52 | 2 (1) |
+| baroreflex failure raises autonomic dysfunction | 53 | 4 (1) |
+| intestinal inflammation raises enteric alpha-synuclein seeding | 7 (seeds) | 2 (0); 1 against |
+| enteric alpha-synuclein seeding raises constipation | 53 | 4 (0) |
+| intermediolateral neuron loss lowers norepinephrine release | 47 | 0 (0) |
+
+**What it shows.**
+- **One sound quote against.** "dextran sulfate-induced gut inflammation did not show significant changes in colonic
+  α-Syn" (PMID 32674367); the link stays at the bar (2 papers for, 1 against).
+- **The REM hand link settles from 2 seed papers:** SLD-injected fibrils in mice (Shen 2020, PMID 33170925) and
+  genetic silencing of SLD glutamate neurons in rats (Valencia Garcia 2017, PMID 28007991; hedged "might be due to").
+- **The intermediolateral link is the one left on these chains** (0 in 47 papers): papers count the neuron loss but
+  do not say it lowers norepinephrine release. Its step (36) has no other route to a symptom.
+
+    P=data/evidence/parkinsons; M=BioLean/Stress/Parkinsons
+    uv run python scripts/diseases/parkinsons_step_links.py        # hand link, SEEDS; keeps hand-written meanings
+    COMMON="--links ${P}_step_links.json --out $P/steps --checker-model haiku --batch 4 --rejected $P/steps/rejected.tsv \
+        --lean $M/StepStatements.lean --keep-earlier --extractor-model opus --searcher-model opus --pending FILE"
+    uv run python scripts/evidence/link_evidence.py run $COMMON --ids <the 7>          # rounds until 0 pending
+    uv run python scripts/evidence/link_evidence.py run $COMMON --ids <the 5 short> --max-papers 48
+    awk -F'\t' 'NR==1 || $14=="yes"' $P/steps/marks.tsv > $P/steps-opus/haiku-sound.tsv
+    # Haiku turn-downs (found in the paper, not sound) on the links still short:
+    awk -F'\t' 'NR==1 || ($2 ~ /^(cardiacAndVascular|deficientNorepinephrineReleaseOnStanding__|intermediolateral|entericAlphaSynucleinSeeding__constipation)/ \
+        && $9!="not found" && $14!="yes")' $P/steps/marks.tsv > $P/steps-opus/haiku-turndowns.tsv
+    { cat $P/steps-opus/haiku-sound.tsv; tail -n +2 $P/steps-opus/haiku-turndowns.tsv; } > IN.tsv
+    uv run python scripts/evidence/link_evidence.py check --links ${P}_step_links.json --quotes IN.tsv \
+        --out $P/steps-opus --checker-model opus --pending FILE
+    uv run python scripts/evidence/link_evidence.py review --links ${P}_step_links.json --out $P/steps \
+        --lean $M/StepStatements.lean --recheck $P/steps-opus --rejected $P/steps/rejected.tsv
+    # then render_step_chains.py as in G3.16a, b
+
+**Subagent note.** Haiku subagents wrote "alpha" for "α" when quoting the prompt in a reason, so `model_calls fill`
+held 3 answers back as possibly swapped, round after round. Asking them to copy quoted words character for character
+(α stays α) cleared it.
+
 ## G3.16c: Parkinson's step links reread by Opus
 
 **Steps 8 to 13 of 38 (21.1 to 34.2 percent). Steps are no longer Parkinson's lowest share: genes are (11 of 39,
