@@ -155,7 +155,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
   Wnt signalling). Register the join links file first (as G3.8c), then `uv run python scripts/diseases/gene_steps.py links colorectal_cancer --dry-run`, add the decision and step rows it asks for
   (`data/diseases/joins/gene_link_decisions.tsv`, `gene_link_steps.tsv`), read every `basis`, then run it without
   `--dry-run` (`docs/g3-joins.md`, "G3.17l").
-- **G3.17m Parkinson's: the 6 GO-placed genes short of the bar** (bulk, small; from G3.17f, PR 136). RIT2 (1 paper),
+- **G3.17p Parkinson's: the 6 GO-placed genes short of the bar** (bulk, small; from G3.17f, PR 136). RIT2 (1 paper),
   APOE (1 for, 1 against: apoE raises or inhibits alpha-synuclein aggregation in vitro, by concentration), and GAK,
   GPNMB, HIP1R, RAB29 (no sound quote in 24 papers). GAK is strong biology (vesicle uncoating, as DNAJC6) that the
   search missed; HIP1R (apoptotic outer-membrane permeabilization) and RAB29 (Drp1 binding) are weak fits for
