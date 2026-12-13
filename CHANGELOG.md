@@ -2,6 +2,15 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-13 (G3.15b: Friedreich ataxia searched)
+
+- **Friedreich ataxia: steps 0 to 5 of 9, symptoms 0 to 3 of 57**; gene and treatment stay 0 (need join links), so its
+  lowest share stays 0. 34 quotes kept by Opus on 10 of 25 links, one of them against (myopathy does not cause the weakness).
+- **DisMech's compound step names block the checker.** "Frataxin Deficiency and Iron-Sulfur Cluster Assembly Defect"
+  read as "name both parts" left the root link at 0 sound of 18; letting either part name the step took Haiku-sound
+  quotes from 11 to 37. The other 7 G3.15 skeletons may have the same names: check their meanings before searching.
+  Details in `docs/g3-joins.md`, "G3.15b".
+
 ## 2026-12-13 (G3.15: skeletons for the 8 small diseases D3 brought in)
 
 - **11 of the 21 small diseases with checklists now have a model** (3 before). Gaucher, Fabry, alpha-mannosidosis,
