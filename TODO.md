@@ -42,14 +42,13 @@ Each goal needs a measure that a script can compute. The measures below are prop
 |---|---|---|---|
 | G1 | Formalise 90 percent of A-level biology in Lean | share of AQA 7402 knowledge rows (`data/alevel/spec.tsv`) whose claims all compile and, read back in English, say the whole row. OCR A and 200 mark-scheme points are checks we do not tune to | 95.7 percent: 288 of 301 AQA knowledge rows said whole by their compiled claims read back in English; 11 in part, 1 not at all, 1 with no claim (`scripts/coverage/g1.py`, Haiku judge, each row the vote of 3 draws since G1.12f; the 18 rows whose draws split on whole take one Opus draw since G1.12h, `docs/g1-judge.md`). Every heading row is pinned since G1.13f, h (121 rows, 780 facts); the claims state 759 of them. 4,889 claims on 2,826 terms, 2,124 local, no claim has evidence yet. Of the 13 rows not whole: 3.1's 7 (6 pinned, G1.4c; 3.1.4.2-6 no claim, G1.9l), 3.3.1-1 (quotient, G1.9i), 3.3.2-9 and -10 (method, G1.13l), 3.6.1.2-1, 3.6.4.3-3 and 3.8.4.3-2 (facts stronger than the biology, G1.13n). 86.0 percent before G1.13f, h; 76.1 before G1.13k; 64.8 before G1.13j; 67.1 before G1.13d, e, g and 69.8 before G1.13b, c. Before G1.4: 0.3 percent |
 | G2 | Capture 90 percent of human immunology, with evidence, in a formal model | the lowest of five shares, each stated in Lean with a paper: immune cells (CL, 576), processes (GO, 662), genes (GO annotation, 1,364), reactions (Reactome, 1,917), inborn errors (IUIS, 559); lists in `data/immunology/` | 20.1 percent, set by cells: cells 116 of 576 (20.1; 97 without mouse evidence), processes 258 of 662 (39.0), genes 1,364 of 1,364 (by construction), reactions 1,894 of 1,917 (98.8; 1,399 in full since G2.8f, 505 before), inborn errors 466 of 559 (83.4). PRs 29 to 35, 39, 43, 48, 49, 51, 52, 54, 55, 57, 66, 71, 72, 78, 83, 84, 86, 95, 97 and 105 |
-| G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 0 of 100 small. Checklists follow Dan's D3, D4, D6, D12 and D13 rules since PR 102. Parkinson's lowest share 15.8 percent (steps, 6 of 38); symptoms 17 of 58 (29.3; 124 before D4), genes 11 of 39 (28.2; Open Targets at 0.7, D12), treatments 18 of 27 (66.7). Rheumatoid arthritis (second model, DisMech skeleton): lowest 34.7 percent (genes 25 of 72, G3.8f, PR 112); symptoms 13 of 36 (36.1), treatments 26 of 33 (78.8; D6 took 22 DailyMed-only drugs off), steps 13 of 16 (81.2). Small: 21 have checklists, all 21 complete since D3 swapped 8; 11 have a model (8 at 0 since G3.15, unsearched). Atypical HUS lowest 81.0 percent (symptoms 17 of 21); genes 7 of 7, treatment 1 of 1, steps 8 of 8 (G3.12h). Sickle cell lowest 0 percent (genes 0 of 1, treatments 0 of 7); symptoms 10 of 28, steps 7 of 7. Hemophilia A lowest 0 percent (genes 0 of 1, treatments 0 of 19); symptoms 2 of 24, steps 3 of 6. Type 2 diabetes (third large model, DisMech skeleton): lowest 0.4 percent (genes 1 of 243); symptoms 2 of 3 (66.7), treatments 22 of 41 (53.7), steps 8 of 13 (61.5) after G3.8i (PR 111) |
+| G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 0 of 100 small. Checklists follow Dan's D3, D4, D6, D12 and D13 rules since PR 102. Parkinson's lowest share 15.8 percent (steps, 6 of 38); symptoms 17 of 58 (29.3; 124 before D4), genes 11 of 39 (28.2; Open Targets at 0.7, D12), treatments 18 of 27 (66.7). Rheumatoid arthritis (second model, DisMech skeleton): lowest 34.7 percent (genes 25 of 72, G3.8f, PR 112); symptoms 13 of 36 (36.1), treatments 26 of 33 (78.8; D6 took 22 DailyMed-only drugs off), steps 13 of 16 (81.2). Small: 21 have checklists, all 21 complete since D3 swapped 8; 11 have a model (7 at 0 since G3.15, unsearched). Friedreich ataxia lowest 0 percent (gene 0 of 1, treatment 0 of 1); steps 5 of 9, symptoms 3 of 57 (G3.15b, PR 122). Atypical HUS lowest 81.0 percent (symptoms 17 of 21); genes 7 of 7, treatment 1 of 1, steps 8 of 8 (G3.12h). Sickle cell lowest 0 percent (genes 0 of 1, treatments 0 of 7); symptoms 10 of 28, steps 7 of 7. Hemophilia A lowest 0 percent (genes 0 of 1, treatments 0 of 19); symptoms 2 of 24, steps 3 of 6. Type 2 diabetes (third large model, DisMech skeleton): lowest 0.4 percent (genes 1 of 243); symptoms 2 of 3 (66.7), treatments 22 of 41 (53.7), steps 8 of 13 (61.5) after G3.8i (PR 111) |
 
 ## In progress
 
 - G3.8c Asthma genes and treatments: Neon, delegated thread, resumed 2026-12-13 11:00 UTC from `t3/asthma-join-links`.
 - G2.17e Candidate functions for marker-defined cells, validation sample: Neon, delegated thread, started 2026-12-13 11:43 UTC.
 - G3.16 Parkinson's steps from GO-CAM and Reactome (step-out): Opus (personal), delegated thread, started 2026-12-13 12:3x UTC.
-- G3.15b Friedreich ataxia evidence search: Opus 5.5, delegated thread, branch `t3/friedreich-evidence-search`, started 2026-12-13.
 
 ## Ready
 
@@ -75,8 +74,10 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - **G3.15b Search the 8 new small skeletons** (bulk; from G3.15, PR 115). Run the G3.5 search (pending route, Opus
   queries and extraction in batches of 3, Haiku checker, Opus recheck, `"need": 1`) on
   `data/evidence/<slug>_links.json` for Gaucher (51 links), Fabry (52), alpha-mannosidosis (77), achondroplasia (38),
-  Rett (29, no seeds), adrenoleukodystrophy (23), cystinosis (64), Friedreich ataxia (25); then `skeleton_chains.py`.
-  One disease per PR. Start with Friedreich ataxia or adrenoleukodystrophy (fewest links, nearly all seeded). G3.17
+  Rett (29, no seeds), adrenoleukodystrophy (23), cystinosis (64); then `skeleton_chains.py`. Friedreich ataxia done
+  (PR 122). One disease per PR. Start with adrenoleukodystrophy (fewest links, nearly all seeded). **First check the
+  meanings of links on compound step names** ("X and Y"): PR 122 let either part name the step, or the checker asks
+  for all parts (`docs/g3-joins.md`, "G3.15b"). G3.17
   placed 7 of the 8 genes on a step by curated GO (all but MECP2), so gene links can seed from there.
 - **G3.15c Symptom links beyond DisMech for the 8** (from G3.15). DisMech holds 10 to 54 of each checklist's HPO terms
   (Gaucher 20 of 147, adrenoleukodystrophy 10 of 92). Step out first: can HPO annotations or Monarch phenotype
@@ -582,6 +583,10 @@ file (commit before this one) and the docs named there.
 
 ## Done (last 7 days)
 
+- 2026-12-13 pull request 122 (G3.15b, Opus 5.5): **Friedreich ataxia searched: steps 0 to 5 of 9, symptoms 0 to
+  3 of 57**; gene and treatment stay 0 (need join links), so the lowest share stays 0. 588 papers, 108 quotes; Opus
+  kept 34 on 10 of 25 links (one against). DisMech's compound step names made the checker ask for every part; meanings
+  now accept either part (Haiku-sound 11 to 37). `docs/g3-joins.md`, "G3.15b".
 - 2026-12-13 pull request 115 (G3.15, Opus 5.5): **models for the 8 small diseases D3 brought in; 11 of 21 small
   diseases with checklists now have one (3 before).** Gaucher, Fabry, alpha-mannosidosis, achondroplasia, Rett,
   adrenoleukodystrophy, cystinosis, Friedreich ataxia are DisMech skeletons (`SMALL_ADDED`; 31 of 31 compile) with
