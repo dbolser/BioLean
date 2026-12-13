@@ -658,8 +658,8 @@ file (commit before this one) and the docs named there.
   already fixed by hand); 1 sound quote Opus turned down was never rejected (RA `D-lactate-destruction-08`; its paper
   keeps another quote); RA joins' marks and summary lacked 4 PR 112 rejections (Lean had them). Cause of INHBB-03: a
   subagent filed -03's and -04's answers under each other's keys; `model_calls fill` now holds such answers back (it
-  flags exactly 2 swapped pairs in sickle cell's 167 rebuilt calls and 1 in type 2 diabetes joins' 197). Next step in
-  Ready (unswap, 2 Opus checks).
+  flags only calls from swapped pairs: 2 of 167 rebuilt sickle cell calls, 2 of 197 type 2 diabetes join calls). Next
+  step in Ready (unswap, 2 Opus checks).
 - 2026-12-13 pull request 125 (G3.17a, Opus 5.5): **type 2 diabetes genes 1 to 14 of 243 (0.4 to 5.8 percent),
   still its lowest share.** 35 gene links from curated GO placement (`gene_steps.tsv`), seeded with the GO PMIDs; 7 of
   the 42 left out because their placement says nothing about the step (BEND3, HCN1, SLC1A2 by self-oligomerisation;
