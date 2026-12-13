@@ -300,7 +300,7 @@ aqa-3.2.4-9.zb	3.2.4-9	.rel #loc @variable_region @arm_tip	The variable regions 
 aqa-3.2.4-9.zc	3.2.4-9	.count @antibody_monomer @antigen_binding_site 2	An antibody monomer has two antigen-binding sites
 aqa-3.2.4-9.zd	3.2.4-9	.rel #char (@antigen_binding_site.refine #partof @antibody_monomer) @identical_structure	The two binding sites are identical
 aqa-3.2.4-9.ze	3.2.4-9	.rel #detby @comp_antigen @aa_order	The amino acid order of the variable region gives the binding site its complementary shape
-aqa-3.2.4-9.zf	3.2.4-9	.notRel #diff @constant_region @aa_order	The constant region's amino acid order does not differ between antibodies of a class
+aqa-3.2.4-9.zf	3.2.4-9	.notRel #diff @class_constant_region @aa_order	The constant region's amino acid order does not differ between antibodies of a class
 aqa-3.2.4-9.zg	3.2.4-9	.rel #det @constant_region @antibody_class	The constant region sets an antibody's class
 aqa-3.2.4-9.zh	3.2.4-9	.rel #part @antibody_monomer @hinge_region	An antibody monomer has a hinge region
 aqa-3.2.4-9.zi	3.2.4-9	.rel #char @hinge_region @flexible	The hinge region is flexible

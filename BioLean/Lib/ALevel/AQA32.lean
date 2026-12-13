@@ -1817,7 +1817,7 @@ def aqa_3_2_4_9_ze : Statement where
 def aqa_3_2_4_9_zf : Statement where
   id := "aqa-3.2.4-9.zf"
   text := "The constant region's amino acid order does not differ between antibodies of a class"
-  claim := .notRel ⟨.ro, 2426, false⟩ e_BLN_constant_region e_BLN_aa_order
+  claim := .notRel ⟨.ro, 2426, false⟩ e_BLN_class_constant_region e_BLN_aa_order
   evidence := []
 /-- The constant region sets an antibody's class -/
 def aqa_3_2_4_9_zg : Statement where

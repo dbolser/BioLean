@@ -953,6 +953,7 @@ antigen_specific	phenotype	BLN:antigen_specific	specific to one antigen
 heavy_chain	chemical	BLN:heavy_chain	heavy polypeptide chain of an antibody
 light_chain	chemical	BLN:light_chain	light polypeptide chain of an antibody
 constant_region	component	BLN:constant_region	constant region of an antibody
+class_constant_region	component	BLN:class_constant_region	constant region shared by the antibodies of one class
 mass	phenotype	PATO:0000125	mass
 specific_metabolic_rate	phenotype	BLN:specific_metabolic_rate	metabolic rate per unit of body mass
 heat_loss_per_volume	phenotype	BLN:heat_loss_per_volume	rate of heat loss per unit of body volume

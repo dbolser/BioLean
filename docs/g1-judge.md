@@ -1497,8 +1497,8 @@ exactly 4 chains; an antibody has at least 1 monomer), which the judge accepts w
 **Result, after the rebase on PR 107. G1 195 to 229 of 301 (64.8 to 76.1 percent; in part 40 to 37, not at all 41
 to 17, no claim 25 to 18).** PR 107 (G1.13d, e, g) pinned facts for 3.4, 3.5 and 3.7 while this was in review, so
 the branch was rebased on it and the selector and both judges were run again over the combined state (main's
-generated files as the start, the commands below). 34 of the 41 rows are whole (0 before); facts stated 15 to 242 of
-258 (116 of 122 in 3.2, 126 of 136 in 3.3). No row outside 3.2 and 3.3 changed its verdict. 5 of the 6 immune rows
+generated files as the start, the commands below). 34 of the 41 rows are whole (0 before); facts stated 15 to 241 of
+258 (115 of 122 in 3.2, 126 of 136 in 3.3). No row outside 3.2 and 3.3 changed its verdict. 5 of the 6 immune rows
 lost by G1.13b are whole again, and 3.3.1-3; 3.3.1-1 is in part.
 
 Before the rebase the same claims gave 202 to 239 (37 rows whole, 248 facts). The selector is path-dependent: rerun
@@ -1508,7 +1508,7 @@ fresh, it chose differently on 27 of the 41 rows, and 3 rows whole before now mi
 |---|---|---|
 | 3.2.3-6 | in part (Opus tie-break) | F1: a larger area lets more molecules cross at once (the claim says area raises the rate) |
 | 3.2.4-2 | in part (3 of 3 draws) | F2, antigens tell pathogens, toxins and abnormal cells apart; F3, binding only a complementary antigen. The selector dropped 4 claims it chose before the rebase |
-| 3.2.4-9 | in part (Opus tie-break) | F2, chains held by disulfide bridges; F4, the binding site's complementary shape |
+| 3.2.4-9 | in part (3 of 3 draws) | F1, the two heavy chains identical; F2, chains held by disulfide bridges; F3, two binding sites on the whole antibody. F5's claim now says the constant region is shared within one class, not by every antibody (review of this PR) |
 | 3.2.4-13 | in part (Opus tie-break) | F5, memory cells cause long-lasting immunity; F6, passive immunity is short because the antibodies are broken down |
 | 3.3.1-1 | in part | F1, the ratio as area divided by volume, and F3, 6/L for a cube: a quotient of quantities, the G1.9i gap; claims give cubes of side 1, 2 and 3 cm |
 | 3.3.2-9 | not at all | evidence for the smoking and lung disease link, and the laws it led to: statements about method and policy, no claim form |
@@ -1516,7 +1516,7 @@ fresh, it chose differently on 27 of the 41 rows, and 3 rows whole before now mi
 
 The Opus second judge (one draw, same inputs) calls 34 of 41 rows of 3.2 and 20 of 26 judgeable rows of 3.3 whole, and
 agrees with Haiku on 38 and 23. Where they differ Haiku says whole and Opus in part: 3.2.1.3-1, 3.2.3-2, 3.2.4-11,
-3.3.4.1-11, 3.3.4.2-3, 3.3.4.2-4. 13 rows now take the Opus tie-break (5 before).
+3.3.4.1-11, 3.3.4.2-3, 3.3.4.2-4. 12 rows now take the Opus tie-break (5 before).
 
 **Cost.** API $0: the `claude` CLI could not log in, so every call went through the subagent route. About 5.6 million
 subagent tokens: 2.2 million for the 26 writers and reviewers, about 3.4 million answering about 250 selector

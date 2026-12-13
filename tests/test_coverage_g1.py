@@ -78,7 +78,7 @@ def test_verdicts_are_fresh_and_cover_every_judgeable_row() -> None:
         assert bool(v["tiebreak"]) == judge.split_on_whole(v["draw_verdicts"].split(";")), k
         assert not v["tiebreak"] or v["verdict"] == v["tiebreak"], k
         assert v["tiebreak_model"] == (judge.TIEBREAK if v["tiebreak"] else ""), k
-    assert sum(bool(verdicts[k]["tiebreak"]) for k in g1_rows) == 13  # G1.13j after G1.13d, e, g: 13 rows split on whole (3.2.2-8, 3.2.3-6, 3.2.4-8, -9, -12, -13, 3.3.2-10, 3.3.4.1-7, 3.3.4.2-1 new; 3.3.1-2 agrees now); 5 after G1.13b: 3.2.4-11's draws agree once its facts are pinned; 6 before; 8 before G1.12k (3 agree on whole, 3.2.4-11 split); 16 before G1.12j: 8 of them now agree on whole
+    assert sum(bool(verdicts[k]["tiebreak"]) for k in g1_rows) == 12  # G1.13j after G1.13d, e, g: 12 rows split on whole (3.2.2-8, 3.2.3-6, 3.2.4-8, -12, -13, 3.3.2-10, 3.3.4.1-7, 3.3.4.2-1 new; 3.3.1-2 agrees now); 5 after G1.13b: 3.2.4-11's draws agree once its facts are pinned; 6 before; 8 before G1.12k (3 agree on whole, 3.2.4-11 split); 16 before G1.12j: 8 of them now agree on whole
 
 
 def test_vote_takes_the_median_verdict_and_facts_stated_by_a_majority() -> None:
@@ -283,7 +283,7 @@ def test_g1_reports_heading_rows() -> None:
     # whole: 3.1.4.1-7 loses F7, 3.1.4.1-9 F3 and F4, 3.1.4.2-5 gains F6; before G1.4, none was stated.
     # G1.13b, c pinned 3.2 and 3.3: of their 34 rows with claims, 15 of 217 facts are stated (14 in 3.2, 1 in 3.3).
     # G1.13d, e, g pinned 3.4, 3.5 and 3.7: of their 22 rows with claims, 25 of 136 facts are stated (19, 0, 6).
-    assert (meta["pinned_rows_judged"], meta["facts_judged"], meta["facts_stated"]) == (75, 467, 333)  # G1.13j: claims written to 3.2 and 3.3's facts, 242 of their 258 stated (68, 426, 106 before; 46, 290, 81 before G1.13d, e, g); 12, 73, 66 before G1.13b  # 63 before G1.12j (3.1.4.1-7 F7; 3.1.4.1-9 F3, F4)
+    assert (meta["pinned_rows_judged"], meta["facts_judged"], meta["facts_stated"]) == (75, 467, 332)  # G1.13j: claims written to 3.2 and 3.3's facts, 241 of their 258 stated (68, 426, 106 before; 46, 290, 81 before G1.13d, e, g); 12, 73, 66 before G1.13b  # 63 before G1.12j (3.1.4.1-7 F7; 3.1.4.1-9 F3, F4)
 
 
 # Choosing claims with the judge in the loop (task G1.12)
@@ -476,7 +476,7 @@ def test_local_terms_name_things_not_facts() -> None:
     from scripts.alevel import emit_written
 
     ents = emit_written.read_tsv(emit_written.ENTITIES_TSV)
-    assert sum(e["curie"].startswith("BLN:") for e in ents) == 1054 and len(ents) == 1627  # 605 and 1032 before G1.13j; 596 and 1009 before G1.12l; 579 and 968 before G1.12k
+    assert sum(e["curie"].startswith("BLN:") for e in ents) == 1055 and len(ents) == 1628  # 1054 and 1627 before the constant region of one class (review of PR 109); 605 and 1032 before G1.13j; 596 and 1009 before G1.12l; 579 and 968 before G1.12k
     for e in ents:
         assert not e["label"].endswith(".") and len(e["label"].split()) <= 12, e
         assert not re.search(r"\b(is|are|has|have|because|so that|therefore|which)\b", e["label"]), e
@@ -507,7 +507,7 @@ def test_second_judge_on_the_written_sections() -> None:
     assert len(opus) == 41 and all(v["input_sha256"] == judge.input_sha256(rows[k]) for k, v in opus.items())
     # After the G1.4b rerun 3.2.1.3-5 is in part for Opus again (a cached verdict for the same input): Opus 20.
     assert sum(v["verdict"] == "yes" for v in opus.values()) == 34  # G1.13j: 34 of 41 (3.2.1.3-1, 3.2.3-2, 3.2.3-6, 3.2.4-2, -9, -11, -13 in part); G1.13b: 21 plain rows and 3.2.4-8 (Haiku in part); 27 before; G1.12l: 3.2.4-4, -5, -7 whole; 24 before; 23 before G1.12k (3.2.4-11 whole); 21 before G1.12j (3.2.4-8, -9 whole)
-    assert sum(haiku[k]["verdict"] == "yes" for k in opus) == 37  # G1.13j: all but 3.2.3-6, 3.2.4-9, -13 (Opus tie-break in part) and 3.2.4-2; G1.13b: the 21 plain rows; 27 before; G1.12l: 3.2.4-4, -5, -7 whole on all 3 draws; 24 after G1.12k: 3.2.4-11 whole by the tie-break; 23 after G1.12j: 3.2.4-8, -9 whole on all 3 draws; 21 after G1.12h: 3.2.4-8, -9 in part by the Opus tie-break; 23 after G1.12f, 21 before G1.12f's vote (3.2.4-8, -9 whole 2 of 3)
+    assert sum(haiku[k]["verdict"] == "yes" for k in opus) == 37  # G1.13j: all but 3.2.3-6, 3.2.4-13 (Opus tie-break in part), 3.2.4-2 and -9; G1.13b: the 21 plain rows; 27 before; G1.12l: 3.2.4-4, -5, -7 whole on all 3 draws; 24 after G1.12k: 3.2.4-11 whole by the tie-break; 23 after G1.12j: 3.2.4-8, -9 whole on all 3 draws; 21 after G1.12h: 3.2.4-8, -9 in part by the Opus tie-break; 23 after G1.12f, 21 before G1.12f's vote (3.2.4-8, -9 whole 2 of 3)
     assert sum(haiku[k]["verdict"] == v["verdict"] for k, v in opus.items()) == 38  # G1.13j: 3.2.1.3-1, 3.2.3-2, 3.2.4-11 whole for Haiku, in part for Opus; G1.13b: 3.2.3-6, 3.2.4-2 (Haiku in part, Opus no), 3.2.4-8 differ; 38 before; G1.12l: all 38 agree (3.2.4-4, -5, -7 whole for both); 36 after G1.12k: 3.2.4-11 agrees, 3.2.4-4 now differs (Haiku not at all, Opus in part); G1.12j: 3.2.4-11 gained a claim (Haiku in part, Opus not at all); 37 after G1.12h; 35 after G1.12f, 37 before G1.12f, 34 before G1.11e, 35 before G1.4b, 36 before G1.9g
     # Section 3.4 (G1.9c), selector and judges run through C13's subagent route (model "<m> (agent)"): Opus 35 whole
     # of 42 judgeable rows (all 34 plain rows), Haiku 36; the same verdict on 40 of 42. After the G1.9b selector rerun

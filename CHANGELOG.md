@@ -5,7 +5,7 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
 ## 2026-12-13 (G1.13j: claims written to the pinned facts of 3.2 and 3.3)
 
 - **G1 64.8 to 76.1 percent (195 to 229 of 301 AQA knowledge rows), after PR 107.** 924 claims written to the 258
-  required facts of 3.2 and 3.3's 41 heading rows: 34 rows whole (0 before), facts stated 15 to 242. No row outside
+  required facts of 3.2 and 3.3's 41 heading rows: 34 rows whole (0 before), facts stated 15 to 241. No row outside
   3.2 and 3.3 changed its verdict. Before the rebase on PR 107 it was 67.1 to 79.4 (37 rows whole).
 - **The selector is path-dependent.** Rerun fresh after the rebase, it picked differently on 27 of the 41 rows; 3
   immune rows (3.2.4-2, -9, -13) that were whole lost the claims that state 2 facts each. The claims exist, so the

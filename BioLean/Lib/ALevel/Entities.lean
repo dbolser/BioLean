@@ -187,6 +187,7 @@ def e_BLN_chromatid : Entity .component := ⟨"BLN:chromatid", "chromatid"⟩
 def e_BLN_chromatid_poleward_movement : Entity .process := ⟨"BLN:chromatid_poleward_movement", "movement of sister chromatids to opposite poles"⟩
 def e_BLN_chromosome_number : Entity .phenotype := ⟨"BLN:chromosome_number", "number of chromosomes in a cell"⟩
 def e_BLN_citrate_formation : Entity .process := ⟨"BLN:citrate_formation", "reaction of acetyl-CoA with oxaloacetate"⟩
+def e_BLN_class_constant_region : Entity .component := ⟨"BLN:class_constant_region", "constant region shared by the antibodies of one class"⟩
 def e_BLN_clonal_selection : Entity .process := ⟨"BLN:clonal_selection", "clonal selection of lymphocytes"⟩
 def e_BLN_cloning_host : Entity .cellType := ⟨"BLN:cloning_host", "host cell receiving a vector"⟩
 def e_BLN_cloverleaf : Entity .phenotype := ⟨"BLN:cloverleaf", "clover-leaf shape"⟩
