@@ -49,8 +49,6 @@ ectodermal_dysplasia_and_immunodeficiency_1	ectodermal dysplasia and immunodefic
 aicardi_goutieres_syndrome_1	Aicardi-Goutieres syndrome 1	MONDO:0009165	Aicardi-Goutieres syndrome 1	inborn_error_of_immunity		TREX1	47
 hermansky_pudlak_syndrome_2	Hermansky-Pudlak syndrome 2	MONDO:0011997	Hermansky-Pudlak syndrome 2	inborn_error_of_immunity		AP3B1	45
 hereditary_hemophagocytic_lymphohistiocytosis	hereditary hemophagocytic lymphohistiocytosis	MONDO:0015541	hereditary hemophagocytic lymphohistiocytosis	inborn_error_of_immunity		NBAS	45
-cholera	Cholera	MONDO:0015766	cholera	alevel	Cholera.yaml		33
-hiv_infectious_disease	HIV infectious disease	MONDO:0005109	HIV infectious disease	alevel			0
 malaria	Malaria	MONDO:0005136	malaria	alevel	Malaria.yaml		16
 cystic_fibrosis	Cystic fibrosis	MONDO:0009061	cystic fibrosis	alevel	Cystic_Fibrosis.yaml	CFTR	53
 sickle_cell_disease	Sickle cell disease	MONDO:0011382	sickle cell disease	alevel	Sickle_Cell_Disease.yaml	HBB	48
@@ -59,16 +57,10 @@ phenylketonuria	Phenylketonuria	MONDO:0009861	phenylketonuria	alevel	Phenylketon
 huntington_disease	Huntington disease	MONDO:0007739	Huntington disease	alevel	Huntington_Disease.yaml	HTT	58
 red_green_color_blindness	Red-green color blindness	MONDO:0010564	red-green color blindness	alevel		OPN1MW	1
 lactose_intolerance	Lactose intolerance	MONDO:0100345	lactose intolerance	alevel			0
-pulmonary_fibrosis	Pulmonary fibrosis	MONDO:0002771	pulmonary fibrosis	alevel			0
-pulmonary_emphysema	Pulmonary emphysema	MONDO:0004849	pulmonary emphysema	alevel			0
 copd	Chronic obstructive pulmonary disease	MONDO:0005002	chronic obstructive pulmonary disease	alevel	Chronic_Obstructive_Pulmonary_Disease.yaml		1
-atherosclerosis	Atherosclerosis	MONDO:0005311	atherosclerosis	alevel			0
 tay_sachs_disease	Tay-Sachs disease	MONDO:0010100	Tay-Sachs disease	alevel	Tay-Sachs_Disease.yaml	HEXA	76
 duchenne_muscular_dystrophy	Duchenne muscular dystrophy	MONDO:0010679	Duchenne muscular dystrophy	alevel	Duchenne_Muscular_Dystrophy.yaml	DMD	39
 down_syndrome	Down syndrome	MONDO:0008608	Down syndrome	alevel	Down_syndrome.yaml		98
-influenza	Influenza	MONDO:0005812	influenza	alevel	Influenza.yaml		0
-measles	Measles	MONDO:0004619	measles	alevel	Measles.yaml		0
-poliomyelitis	Poliomyelitis	MONDO:0017373	poliomyelitis	alevel			53
 sotos_syndrome	Sotos syndrome	MONDO:0019349	Sotos syndrome	single_gene_dismech	Sotos_Syndrome.yaml	NSD1	188
 smith_lemli_opitz_syndrome	Smith-Lemli-Opitz syndrome	MONDO:0010035	Smith-Lemli-Opitz syndrome	single_gene_dismech	Smith-Lemli-Opitz_syndrome.yaml	DHCR7	178
 mowat_wilson_syndrome	Mowat-Wilson syndrome	MONDO:0009341	Mowat-Wilson syndrome	single_gene_dismech	Mowat-Wilson_syndrome.yaml	ZEB2	166
@@ -99,3 +91,11 @@ marfan_syndrome	Marfan syndrome	MONDO:0007947	Marfan syndrome	single_gene_dismec
 costello_syndrome	Costello syndrome	MONDO:0009026	Costello syndrome	single_gene_dismech	Costello_Syndrome.yaml	HRAS	105
 nijmegen_breakage_syndrome	Nijmegen breakage syndrome	MONDO:0009623	Nijmegen breakage syndrome	single_gene_dismech	Nijmegen_breakage_syndrome.yaml	NBN	105
 schaaf_yang_syndrome	Schaaf-Yang syndrome	MONDO:0014243	Schaaf-Yang syndrome	single_gene_dismech	Schaaf-Yang_Syndrome.yaml	MAGEL2	105
+gaucher_disease	Gaucher disease	MONDO:0018150	Gaucher disease	single_gene_dismech	Gaucher_Disease.yaml	GBA1	92
+fabry_disease	Fabry disease	MONDO:0010526	Fabry disease	single_gene_dismech	Fabry_Disease.yaml	GLA	91
+alpha_mannosidosis	alpha-mannosidosis	MONDO:0009561	alpha-mannosidosis	single_gene_dismech	Alpha_Mannosidosis.yaml	MAN2B1	86
+achondroplasia	achondroplasia	MONDO:0007037	achondroplasia	single_gene_dismech	Achondroplasia.yaml	FGFR3	70
+rett_syndrome	Rett syndrome	MONDO:0010726	Rett syndrome	single_gene_dismech	Rett_Syndrome.yaml	MECP2	59
+adrenoleukodystrophy	adrenoleukodystrophy	MONDO:0018544	adrenoleukodystrophy	single_gene_dismech	adrenoleukodystrophy.yaml	ABCD1	59
+cystinosis	cystinosis	MONDO:0016239	cystinosis	single_gene_dismech	Cystinosis.yaml	CTNS	56
+friedreich_ataxia	Friedreich ataxia	MONDO:0100339	Friedreich ataxia	single_gene_dismech	Friedreich_Ataxia.yaml	FXN	53

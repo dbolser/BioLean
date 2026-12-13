@@ -94,18 +94,21 @@ def test_real_repo_g3_baseline() -> None:
     assert pd.has_model is True
     assert pd.all_checklists_imported is True
     assert pd.meets_headline is False
-    assert pd.lowest_share == 19 / 124  # symptoms: 4 before G3.13, 12 before G3.13b, 15 before G3.13c; genes and treatments were 0 before G3.8
+    # D4 (2026-12-13) took the symptoms annotated only to the 8 atypical syndromes off the checklist (124 to 58), so
+    # steps are now the lowest share; symptoms were 19 of 124 (fatigue and freezing of gait stay joined in the model).
+    assert pd.lowest_share == 6 / 38
 
-    assert pd.checklists["symptoms"].covered == 19  # G3.13c: sleep disturbance, anxiety, fatigue, dyskinesia
-    assert pd.checklists["symptoms"].total == 124
-    assert pd.checklists["symptoms"].unfiltered_total == 164
+    assert pd.checklists["symptoms"].covered == 17  # G3.13c: sleep disturbance, anxiety, fatigue, dyskinesia
+    assert pd.checklists["symptoms"].total == 58
+    assert pd.checklists["symptoms"].unfiltered_total == 82
     assert pd.checklists["genes"].covered == 11  # G3.8
-    assert pd.checklists["genes"].total == 15
-    assert pd.checklists["treatments"].covered == 18  # G3.8; 2 of them joined to a symptom only
+    assert pd.checklists["genes"].total == 39  # D12: Open Targets >= 0.7 (38) and SYNJ1, Mendelian below the cut
+    # G3.8; 2 of them joined to a symptom only. D13 drops ioflupane (diagnostic agent), D6 atropine (DailyMed only).
+    assert pd.checklists["treatments"].covered == 18
     # A drug stated on a symptom must not make the symptom count as explained by a cause.
     # Hallucinations has pimavanserin's statement and one paper for alpha-synuclein (G3.13): still uncovered.
     assert "HP:0000738 (Hallucinations)" in pd.checklists["symptoms"].mapped_uncovered_items
-    assert pd.checklists["treatments"].total == 29
+    assert pd.checklists["treatments"].total == 27
     assert pd.checklists["steps"].covered == 6  # G3.13c states serotonergic transmission, not step 11 (raphe neuron loss)
     assert pd.checklists["steps"].total == 38
     assert len(pd.checklists["steps"].mapped_uncovered_items) == 3
@@ -136,18 +139,18 @@ def test_real_repo_g3_baseline() -> None:
     ra = by_slug["rheumatoid_arthritis"]
     assert ra.has_model is True
     assert ra.all_checklists_imported is True
-    assert ra.lowest_share == 16 / 72  # genes (G3.8d); symptoms 13 of 45 since G3.10f
+    assert ra.lowest_share == 16 / 72  # genes (G3.8d); symptoms 13 of 45 since G3.10f, 13 of 36 since D6
     in_model = {
         k: len(c.covered_items) + len(c.mapped_uncovered_items) for k, c in ra.checklists.items()
     }
     assert {k: (c.covered, c.total) for k, c in ra.checklists.items()} == {
-        "symptoms": (13, 45),
+        "symptoms": (13, 36),  # D6: psoriasis-related JIA's own signs off
         "genes": (16, 72),
-        "treatments": (33, 55),
+        "treatments": (26, 33),  # D6: 22 drugs resting on a DailyMed label alone off, 7 of them joined
         "steps": (13, 16),
     }
-    assert ra.checklists["symptoms"].unfiltered_total == 74
-    assert in_model == {"symptoms": 24, "genes": 22, "treatments": 50, "steps": 16}
+    assert ra.checklists["symptoms"].unfiltered_total == 50
+    assert in_model == {"symptoms": 24, "genes": 22, "treatments": 33, "steps": 16}
     assert ra.readouts is not None
     # 16 symptom statements (5 G3.10b, 11 more G3.10d), 46 gene or treatment statements (G3.8c) and 10 step statements
     # (G3.10c, all at the bar); G3.10f adds 2 symptom statements (joint swelling's first quote, cytokines to CRP;
@@ -160,6 +163,7 @@ def test_real_repo_g3_baseline() -> None:
     ms = by_slug["multiple_sclerosis"]
     assert ms.checklists["symptoms"].total == 22
     assert ms.checklists["genes"].total == 15
+    assert ms.checklists["treatments"].total == 27  # D6: 4 DailyMed-only drugs off
     assert ms.all_checklists_imported is True
 
     # `no_good_import` checklists must be reported as "no checklist", never 0 or 100.
@@ -379,5 +383,5 @@ def test_cli_uv_run_entrypoint() -> None:
     )
     assert proc.returncode == 0
     assert "parkinsons" in proc.stdout
-    assert "15.3% (19/124)" in proc.stdout
+    assert "29.3% (17/58)" in proc.stdout
     assert "15.8% (6/38)" in proc.stdout

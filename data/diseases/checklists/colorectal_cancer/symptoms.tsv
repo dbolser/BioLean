@@ -70,7 +70,6 @@ HP:0002239	Gastrointestinal hemorrhage	ORPHA:144	Lynch syndrome	subtype	MONDO:00
 HP:0002239	Gastrointestinal hemorrhage	ORPHA:440437	Familial colorectal cancer Type X	subtype	MONDO:0018604	HP:0040282		TAS	ORPHA:440437
 HP:0002240	Hepatomegaly	ORPHA:100082	Neuroendocrine tumor of anal canal	subtype	MONDO:0015069	HP:0040282		TAS	ORPHA:100082
 HP:0002249	Melena	ORPHA:100082	Neuroendocrine tumor of anal canal	subtype	MONDO:0015069	HP:0040284		TAS	ORPHA:100082
-HP:0002253	Colonic diverticula	OMIM:158320	Muir-Torre syndrome	subtype	MONDO:0008018			IEA	OMIM:158320
 HP:0002354	Memory impairment	ORPHA:144	Lynch syndrome	subtype	MONDO:0005835	HP:0040283		TAS	ORPHA:144
 HP:0002354	Memory impairment	ORPHA:440437	Familial colorectal cancer Type X	subtype	MONDO:0018604	HP:0040283		TAS	ORPHA:440437
 HP:0002376	Developmental regression	ORPHA:144	Lynch syndrome	subtype	MONDO:0005835	HP:0040283		TAS	ORPHA:144
@@ -124,15 +123,12 @@ HP:0006716	Hereditary nonpolyposis colorectal carcinoma	OMIM:614331	Colorectal c
 HP:0006716	Hereditary nonpolyposis colorectal carcinoma	OMIM:614337	Colorectal cancer, hereditary nonpolyposis, type 4	subtype	MONDO:0013699			TAS	OMIM:614337
 HP:0006716	Hereditary nonpolyposis colorectal carcinoma	OMIM:614350	Colorectal cancer, hereditary nonpolyposis, type 5	subtype	MONDO:0013710			PCS	PMID:9354786
 HP:0006716	Hereditary nonpolyposis colorectal carcinoma	OMIM:614385	Colorectal cancer, hereditary nonpolyposis, type 7	subtype	MONDO:0013725			TAS	OMIM:614385
-HP:0006719	Benign gastrointestinal tract tumors	OMIM:158320	Muir-Torre syndrome	subtype	MONDO:0008018			IEA	OMIM:158320
 HP:0006725	Pancreatic adenocarcinoma	ORPHA:144	Lynch syndrome	subtype	MONDO:0005835	HP:0040283		TAS	ORPHA:144
 HP:0006725	Pancreatic adenocarcinoma	ORPHA:440437	Familial colorectal cancer Type X	subtype	MONDO:0018604	HP:0040283		TAS	ORPHA:440437
 HP:0006753	Neoplasm of the stomach	ORPHA:144	Lynch syndrome	subtype	MONDO:0005835	HP:0040282		TAS	ORPHA:144
 HP:0006758	Malignant genitourinary tract tumor	OMIM:158320	Muir-Torre syndrome	subtype	MONDO:0008018			IEA	OMIM:158320
 HP:0006758	Malignant genitourinary tract tumor	ORPHA:144	Lynch syndrome	subtype	MONDO:0005835	HP:0040283		TAS	ORPHA:144
 HP:0006763	Anal canal squamous carcinoma	OMIM:105580	Anal canal carcinomacloacogenic carcinoma, included	subtype	MONDO:0007108			IEA	OMIM:105580
-HP:0006771	Duodenal adenocarcinoma	OMIM:158320	Muir-Torre syndrome	subtype	MONDO:0008018			IEA	OMIM:158320
-HP:0006778	Benign genitourinary tract neoplasm	OMIM:158320	Muir-Torre syndrome	subtype	MONDO:0008018			IEA	OMIM:158320
 HP:0007018	Attention deficit hyperactivity disorder	ORPHA:144	Lynch syndrome	subtype	MONDO:0005835	HP:0040282		TAS	ORPHA:144
 HP:0007018	Attention deficit hyperactivity disorder	ORPHA:440437	Familial colorectal cancer Type X	subtype	MONDO:0018604	HP:0040282		TAS	ORPHA:440437
 HP:0007256	Abnormal pyramidal sign	ORPHA:144	Lynch syndrome	subtype	MONDO:0005835	HP:0040283		TAS	ORPHA:144
@@ -173,7 +169,6 @@ HP:0012740	Papilloma	ORPHA:424019	Squamous cell carcinoma of the anal canal	subt
 HP:0025085	Bloody diarrhea	ORPHA:100082	Neuroendocrine tumor of anal canal	subtype	MONDO:0015069	HP:0040282		TAS	ORPHA:100082
 HP:0030144	Hypoactive bowel sounds	ORPHA:100082	Neuroendocrine tumor of anal canal	subtype	MONDO:0015069	HP:0040282		TAS	ORPHA:100082
 HP:0030145	Lack of bowel sounds	ORPHA:100082	Neuroendocrine tumor of anal canal	subtype	MONDO:0015069	HP:0040284		TAS	ORPHA:100082
-HP:0030410	Sebaceous gland carcinoma	OMIM:158320	Muir-Torre syndrome	subtype	MONDO:0008018	3/3		PCS	PMID:14994245
 HP:0030438	Anal canal squamous cell carcinoma	ORPHA:424019	Squamous cell carcinoma of the anal canal	subtype	MONDO:0004132	HP:0040280		TAS	ORPHA:424019
 HP:0030439	Anal canal adenocarcinoma	ORPHA:424016	Adenocarcinoma of the anal canal	subtype	MONDO:0002735	HP:0040280		TAS	ORPHA:424016
 HP:0030446	Atypical pulmonary carcinoid tumor	ORPHA:100082	Neuroendocrine tumor of anal canal	subtype	MONDO:0015069	HP:0040282		TAS	ORPHA:100082

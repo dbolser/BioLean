@@ -1,24 +1,40 @@
-gene_symbol	hgnc_id	mondo_id	disease_title	match_scope	classification	moi	sources	submitters	score
-GBA1	HGNC:4177	MONDO:0005180	Parkinson disease	exact	Definitive	AD; Autosomal dominant	ClinGen; GenCC	ClinGen; Natera; Parkinson's Disease Gene Curation Expert Panel	
-LRRK2	HGNC:18618	MONDO:0005180	Parkinson disease	exact	Definitive	AD; Autosomal dominant	ClinGen; GenCC	ClinGen; Parkinson's Disease Gene Curation Expert Panel	
-PARK7	HGNC:16369	MONDO:0005180	Parkinson disease	exact	Definitive	AR; Autosomal recessive	ClinGen; GenCC	ClinGen; Parkinson's Disease Gene Curation Expert Panel	
-PINK1	HGNC:14581	MONDO:0005180	Parkinson disease	exact	Definitive	AR; Autosomal recessive	ClinGen; GenCC	ClinGen; Parkinson's Disease Gene Curation Expert Panel	
-PRKN	HGNC:8607	MONDO:0005180	Parkinson disease	exact	Definitive	AR; Autosomal recessive	ClinGen; GenCC	ClinGen; Parkinson's Disease Gene Curation Expert Panel	
-SNCA	HGNC:11138	MONDO:0005180	Parkinson disease	exact	Definitive	AD; Autosomal dominant	ClinGen; GenCC	Ambry Genetics; ClinGen; Parkinson's Disease Gene Curation Expert Panel	
-VPS35	HGNC:13487	MONDO:0005180	Parkinson disease	exact	Definitive	AD; Autosomal dominant	ClinGen; GenCC	ClinGen; Parkinson's Disease Gene Curation Expert Panel	
-ATP13A2	HGNC:30213	MONDO:0011706	Kufor-Rakeb syndrome	subtype	Definitive	AR; Autosomal recessive	ClinGen; GenCC	ClinGen; Genomics England PanelApp; Illumina; Intellectual Disability and Autism Gene Curation Expert Panel; Labcorp Genetics (formerly Invitae)	
-LRRK2	HGNC:18618	MONDO:0011764	autosomal dominant Parkinson disease 8	subtype	Definitive	Autosomal dominant	GenCC	Genomics England PanelApp; Labcorp Genetics (formerly Invitae); Laboratory for Molecular Medicine	
-PINK1	HGNC:14581	MONDO:0011613	autosomal recessive early-onset Parkinson disease 6	subtype	Definitive	Autosomal recessive	GenCC	Ambry Genetics; Genomics England PanelApp; Labcorp Genetics (formerly Invitae)	
-PRKN	HGNC:8607	MONDO:0010820	autosomal recessive juvenile Parkinson disease 2	subtype	Definitive	Autosomal recessive	GenCC	Genomics England PanelApp; Laboratory for Molecular Medicine	
-SNCA	HGNC:11138	MONDO:0011562	autosomal dominant Parkinson disease 4	subtype	Definitive	Autosomal dominant	GenCC	Ambry Genetics; Genomics England PanelApp; Labcorp Genetics (formerly Invitae)	
-CHCHD2	HGNC:21645	MONDO:0014742	Parkinson disease 22, autosomal dominant	subtype	Strong	Autosomal dominant	GenCC	Genomics England PanelApp; Labcorp Genetics (formerly Invitae)	
-DNAJC6	HGNC:15469	MONDO:0014231	juvenile onset Parkinson disease 19A	subtype	Strong	Autosomal recessive	GenCC	Genomics England PanelApp; Labcorp Genetics (formerly Invitae); PanelApp Australia	
-FBXO7	HGNC:13586	MONDO:0009830	parkinsonian-pyramidal syndrome	subtype	Strong	Autosomal recessive	GenCC	Genomics England PanelApp; Labcorp Genetics (formerly Invitae); PanelApp Australia	
-GBA1	HGNC:4177	MONDO:0008199	late-onset Parkinson disease	subtype	Strong	Autosomal dominant	GenCC	Ambry Genetics; Genomics England PanelApp	
-MAPT	HGNC:6893	MONDO:0008199	late-onset Parkinson disease	subtype	Strong	Autosomal dominant	GenCC	Genomics England PanelApp	
-PARK7	HGNC:16369	MONDO:0011658	autosomal recessive early-onset Parkinson disease 7	subtype	Strong	Autosomal recessive	GenCC	Genomics England PanelApp; Labcorp Genetics (formerly Invitae)	
-PLA2G6	HGNC:9039	MONDO:0013060	autosomal recessive Parkinson disease 14	subtype	Strong	Autosomal recessive	GenCC	Genomics England PanelApp; Labcorp Genetics (formerly Invitae)	
-SNCA	HGNC:11138	MONDO:0008200	autosomal dominant Parkinson disease 1	subtype	Strong	Autosomal dominant	GenCC	Genomics England PanelApp	
-SYNJ1	HGNC:11503	MONDO:0014233	early-onset Parkinson disease 20	subtype	Strong	Autosomal recessive	GenCC	Genomics England PanelApp; Labcorp Genetics (formerly Invitae); PanelApp Australia	
-VPS13C	HGNC:23594	MONDO:0014796	autosomal recessive early-onset Parkinson disease 23	subtype	Strong	Autosomal recessive	GenCC	Labcorp Genetics (formerly Invitae); PanelApp Australia	
-VPS35	HGNC:13487	MONDO:0013625	Parkinson disease 17	subtype	Strong	Autosomal dominant	GenCC	Genomics England PanelApp; Labcorp Genetics (formerly Invitae); PanelApp Australia	
+gene_symbol	hgnc_id	mondo_id	disease_title	match_scope	classification	moi	sources	submitters	score	mendelian
+PRKN	HGNC:8607	MONDO:0005180	Parkinson disease	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0005180; ENSG00000185345	0.9430	Definitive
+PINK1	HGNC:14581	MONDO:0005180	Parkinson disease	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0005180; ENSG00000158828	0.9409	Definitive
+ATP13A2	HGNC:30213	MONDO:0005180	Parkinson disease	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0005180; ENSG00000159363	0.9362	Definitive
+LRRK2	HGNC:18618	MONDO:0005180	Parkinson disease	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0005180; ENSG00000188906	0.9265	Definitive
+SNCA	HGNC:11138	MONDO:0005180	Parkinson disease	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0005180; ENSG00000145335	0.9228	Definitive
+DDOST	HGNC:2728	MONDO:0005180	Parkinson disease	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0005180; ENSG00000244038	0.9223	
+PARK7	HGNC:16369	MONDO:0005180	Parkinson disease	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0005180; ENSG00000116288	0.8971	Definitive
+GBA1	HGNC:4177	MONDO:0005180	Parkinson disease	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0005180; ENSG00000177628	0.8945	Definitive
+TMEM175	HGNC:28709	MONDO:0005180	Parkinson disease	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0005180; ENSG00000127419	0.8835	
+PLA2G6	HGNC:9039	MONDO:0005180	Parkinson disease	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0005180; ENSG00000184381	0.8825	Strong
+FBXO7	HGNC:13586	MONDO:0005180	Parkinson disease	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0005180; ENSG00000100225	0.8789	Strong
+SH3GL2	HGNC:10831	MONDO:0005180	Parkinson disease	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0005180; ENSG00000107295	0.8758	
+STK39	HGNC:17717	MONDO:0005180	Parkinson disease	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0005180; ENSG00000198648	0.8675	
+PACRG	HGNC:19152	MONDO:0005180	Parkinson disease	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0005180; ENSG00000112530	0.8504	
+BST1	HGNC:1118	MONDO:0005180	Parkinson disease	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0005180; ENSG00000109743	0.8394	
+ENSG00000288636		MONDO:0005180	Parkinson disease	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0005180; ENSG00000288636	0.8378	
+DNAJC6	HGNC:15469	MONDO:0005180	Parkinson disease	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0005180; ENSG00000116675	0.8261	Strong
+RIT2	HGNC:10017	MONDO:0005180	Parkinson disease	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0005180; ENSG00000152214	0.8242	
+VPS13C	HGNC:23594	MONDO:0005180	Parkinson disease	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0005180; ENSG00000129003	0.8183	Strong
+ITPKB	HGNC:6179	MONDO:0005180	Parkinson disease	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0005180; ENSG00000143772	0.8177	
+HIP1R	HGNC:18415	MONDO:0005180	Parkinson disease	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0005180; ENSG00000130787	0.8108	
+NR4A2	HGNC:7981	MONDO:0005180	Parkinson disease	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0005180; ENSG00000153234	0.7733	
+IGSF9B	HGNC:32326	MONDO:0005180	Parkinson disease	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0005180; ENSG00000080854	0.7705	
+CHCHD2	HGNC:21645	MONDO:0005180	Parkinson disease	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0005180; ENSG00000106153	0.7647	Strong
+GAK	HGNC:4113	MONDO:0005180	Parkinson disease	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0005180; ENSG00000178950	0.7617	
+SIPA1L2	HGNC:23800	MONDO:0005180	Parkinson disease	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0005180; ENSG00000116991	0.7614	
+TMEM163	HGNC:25380	MONDO:0005180	Parkinson disease	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0005180; ENSG00000152128	0.7589	
+SLC2A13	HGNC:15956	MONDO:0005180	Parkinson disease	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0005180; ENSG00000151229	0.7532	
+APOE	HGNC:613	MONDO:0005180	Parkinson disease	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0005180; ENSG00000130203	0.7479	
+GPNMB	HGNC:4462	MONDO:0005180	Parkinson disease	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0005180; ENSG00000136235	0.7449	
+VPS35	HGNC:13487	MONDO:0005180	Parkinson disease	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0005180; ENSG00000069329	0.7436	Definitive
+CTSB	HGNC:2527	MONDO:0005180	Parkinson disease	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0005180; ENSG00000164733	0.7358	
+CD38	HGNC:1667	MONDO:0005180	Parkinson disease	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0005180; ENSG00000004468	0.7289	
+FLG	HGNC:3748	MONDO:0005180	Parkinson disease	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0005180; ENSG00000143631	0.7278	
+MAPT	HGNC:6893	MONDO:0005180	Parkinson disease	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0005180; ENSG00000186868	0.7234	Strong
+HRNR	HGNC:20846	MONDO:0005180	Parkinson disease	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0005180; ENSG00000197915	0.7141	
+FYN	HGNC:4037	MONDO:0005180	Parkinson disease	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0005180; ENSG00000010810	0.7132	
+RAB29	HGNC:9789	MONDO:0005180	Parkinson disease	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0005180; ENSG00000117280	0.7083	
+SYNJ1	HGNC:11503	MONDO:0014233	early-onset Parkinson disease 20	subtype	Strong	Autosomal recessive	GenCC	Genomics England PanelApp; Labcorp Genetics (formerly Invitae); PanelApp Australia		Strong

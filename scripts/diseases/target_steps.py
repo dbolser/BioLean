@@ -177,7 +177,9 @@ def main() -> int:
         steps = read_tsv(DATA / "checklists" / slug / "steps.tsv")
         treatments = read_tsv(DATA / "checklists" / slug / "treatments.tsv")
         mech_path = JOINS / f"{slug}_treatment_mechanisms.tsv"
-        mechs = read_tsv(mech_path) if mech_path.exists() else []
+        # Only drugs still on the checklist: a mechanism file may hold drugs a checklist rule has since dropped.
+        on_list = {t["parent_molecule_chembl_id"] for t in treatments}
+        mechs = [m for m in (read_tsv(mech_path) if mech_path.exists() else []) if m["parent_molecule_chembl_id"] in on_list]
         all_go = {s["step_index"]: step_terms(s) for s in steps}
         step_go = {i: [g for g in gos if specific(g)] for i, gos in all_go.items()}
         hits: dict[tuple, dict] = {}

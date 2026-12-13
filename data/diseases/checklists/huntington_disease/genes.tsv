@@ -1,2 +1,2 @@
-gene_symbol	hgnc_id	mondo_id	disease_title	match_scope	classification	moi	sources	submitters	score
-HTT	HGNC:4851	MONDO:0007739	Huntington disease	exact	Definitive	AD; Autosomal dominant	ClinGen; GenCC	Ambry Genetics; ClinGen; General Gene Curation Expert Panel; Labcorp Genetics (formerly Invitae)	
+gene_symbol	hgnc_id	mondo_id	disease_title	match_scope	classification	moi	sources	submitters	score	mendelian
+HTT	HGNC:4851	MONDO:0007739	Huntington disease	exact	Definitive	AD; Autosomal dominant	ClinGen; GenCC	Ambry Genetics; ClinGen; General Gene Curation Expert Panel; Labcorp Genetics (formerly Invitae)		Definitive

@@ -1,0 +1,84 @@
+hpo_id	hpo_label	database_id	disease_name	match_scope	mondo_id	frequency	onset	evidence	reference
+HP:0000238	Hydrocephalus	OMIM:100800	Achondroplasia	exact	MONDO:0007037	1/1		PCS	PMID:16411219
+HP:0000238	Hydrocephalus	ORPHA:15	Achondroplasia	exact	MONDO:0007037	HP:0040284		TAS	ORPHA:15
+HP:0000242	Parietal bossing	ORPHA:15	Achondroplasia	exact	MONDO:0007037	HP:0040282		TAS	ORPHA:15
+HP:0000256	Macrocephaly	OMIM:100800	Achondroplasia	exact	MONDO:0007037	1/1		PCS	PMID:16411219
+HP:0000256	Macrocephaly	ORPHA:15	Achondroplasia	exact	MONDO:0007037	HP:0040282		TAS	ORPHA:15
+HP:0000260	Wide anterior fontanel	ORPHA:15	Achondroplasia	exact	MONDO:0007037	HP:0040283		TAS	ORPHA:15
+HP:0000272	Malar flattening	OMIM:100800	Achondroplasia	exact	MONDO:0007037			IEA	OMIM:100800
+HP:0000309	Abnormal midface morphology	ORPHA:15	Achondroplasia	exact	MONDO:0007037	HP:0040282		TAS	ORPHA:15
+HP:0000365	Hearing impairment	ORPHA:15	Achondroplasia	exact	MONDO:0007037	HP:0040282		TAS	ORPHA:15
+HP:0000403	Recurrent otitis media	OMIM:100800	Achondroplasia	exact	MONDO:0007037			TAS	OMIM:100800
+HP:0000405	Conductive hearing impairment	OMIM:100800	Achondroplasia	exact	MONDO:0007037			IEA	OMIM:100800
+HP:0000452	Choanal stenosis	OMIM:100800	Achondroplasia	exact	MONDO:0007037	1/1		PCS	PMID:16411219
+HP:0000463	Anteverted nares	ORPHA:15	Achondroplasia	exact	MONDO:0007037	HP:0040282		TAS	ORPHA:15
+HP:0000773	Short ribs	OMIM:100800	Achondroplasia	exact	MONDO:0007037	1/1		PCS	PMID:16411219
+HP:0000956	Acanthosis nigricans	ORPHA:15	Achondroplasia	exact	MONDO:0007037	HP:0040283		TAS	ORPHA:15
+HP:0001156	Brachydactyly	OMIM:100800	Achondroplasia	exact	MONDO:0007037			IEA	OMIM:100800
+HP:0001156	Brachydactyly	ORPHA:15	Achondroplasia	exact	MONDO:0007037	HP:0040282		TAS	ORPHA:15
+HP:0001270	Motor delay	OMIM:100800	Achondroplasia	exact	MONDO:0007037			IEA	OMIM:100800
+HP:0001355	Megalencephaly	OMIM:100800	Achondroplasia	exact	MONDO:0007037			IEA	OMIM:100800
+HP:0001377	Limited elbow extension	OMIM:100800	Achondroplasia	exact	MONDO:0007037			TAS	OMIM:100800
+HP:0001377	Limited elbow extension	ORPHA:15	Achondroplasia	exact	MONDO:0007037	HP:0040282		TAS	ORPHA:15
+HP:0001513	Obesity	ORPHA:15	Achondroplasia	exact	MONDO:0007037	HP:0040283		TAS	ORPHA:15
+HP:0001561	Polyhydramnios	OMIM:100800	Achondroplasia	exact	MONDO:0007037	1/1		PCS	PMID:16411219
+HP:0001788	Premature rupture of membranes	OMIM:100800	Achondroplasia	exact	MONDO:0007037	1/1		PCS	PMID:16411219
+HP:0002007	Frontal bossing	OMIM:100800	Achondroplasia	exact	MONDO:0007037	1/1		PCS	PMID:16411219
+HP:0002007	Frontal bossing	ORPHA:15	Achondroplasia	exact	MONDO:0007037	HP:0040282		TAS	ORPHA:15
+HP:0002089	Pulmonary hypoplasia	OMIM:100800	Achondroplasia	exact	MONDO:0007037	1/1		PCS	PMID:16411219
+HP:0002091	Restrictive ventilatory defect	ORPHA:15	Achondroplasia	exact	MONDO:0007037	HP:0040283		TAS	ORPHA:15
+HP:0002098	Respiratory distress	OMIM:100800	Achondroplasia	exact	MONDO:0007037	1/1		PCS	PMID:16411219
+HP:0002512	Brain stem compression	OMIM:100800	Achondroplasia	exact	MONDO:0007037			IEA	OMIM:100800
+HP:0002677	Small foramen magnum	OMIM:100800	Achondroplasia	exact	MONDO:0007037	1/1		PCS	PMID:16411219
+HP:0002761	Generalized joint hypermobility	OMIM:100800	Achondroplasia	exact	MONDO:0007037			IEA	OMIM:100800
+HP:0002781	Upper airway obstruction	OMIM:100800	Achondroplasia	exact	MONDO:0007037			IEA	OMIM:100800
+HP:0002808	Kyphosis	ORPHA:15	Achondroplasia	exact	MONDO:0007037	HP:0040281		TAS	ORPHA:15
+HP:0002870	Obstructive sleep apnea	ORPHA:15	Achondroplasia	exact	MONDO:0007037	HP:0040282		TAS	ORPHA:15
+HP:0002938	Lumbar hyperlordosis	OMIM:100800	Achondroplasia	exact	MONDO:0007037			IEA	OMIM:100800
+HP:0002938	Lumbar hyperlordosis	ORPHA:15	Achondroplasia	exact	MONDO:0007037	HP:0040282		TAS	ORPHA:15
+HP:0002970	Genu varum	OMIM:100800	Achondroplasia	exact	MONDO:0007037			TAS	OMIM:100800
+HP:0002979	Bowing of the legs	OMIM:100800	Achondroplasia	exact	MONDO:0007037	1/1		PCS	PMID:16411219
+HP:0002979	Bowing of the legs	ORPHA:15	Achondroplasia	exact	MONDO:0007037	HP:0040281		TAS	ORPHA:15
+HP:0002980	Femoral bowing	OMIM:100800	Achondroplasia	exact	MONDO:0007037	1/1		PCS	PMID:16411219
+HP:0002986	Radial bowing	OMIM:100800	Achondroplasia	exact	MONDO:0007037	1/1		PCS	PMID:16411219
+HP:0003015	Flared metaphysis	OMIM:100800	Achondroplasia	exact	MONDO:0007037	1/1		PCS	PMID:16411219
+HP:0003026	Short long bone	ORPHA:15	Achondroplasia	exact	MONDO:0007037	HP:0040282		TAS	ORPHA:15
+HP:0003031	Ulnar bowing	OMIM:100800	Achondroplasia	exact	MONDO:0007037	1/1		PCS	PMID:16411219
+HP:0003093	Limited hip extension	OMIM:100800	Achondroplasia	exact	MONDO:0007037			TAS	OMIM:100800
+HP:0003097	Short femur	OMIM:100800	Achondroplasia	exact	MONDO:0007037	1/1		PCS	PMID:16411219
+HP:0003180	Flat acetabular roof	ORPHA:15	Achondroplasia	exact	MONDO:0007037	HP:0040283		TAS	ORPHA:15
+HP:0003194	Short nasal bridge	ORPHA:15	Achondroplasia	exact	MONDO:0007037	HP:0040282		TAS	ORPHA:15
+HP:0003375	Narrow greater sciatic notch	OMIM:100800	Achondroplasia	exact	MONDO:0007037	1/1		PCS	PMID:16411219
+HP:0003375	Narrow greater sciatic notch	ORPHA:15	Achondroplasia	exact	MONDO:0007037	HP:0040283		TAS	ORPHA:15
+HP:0003416	Spinal canal stenosis	ORPHA:15	Achondroplasia	exact	MONDO:0007037	HP:0040282		TAS	ORPHA:15
+HP:0003498	Disproportionate short stature	ORPHA:15	Achondroplasia	exact	MONDO:0007037	HP:0040281		TAS	ORPHA:15
+HP:0004060	Trident hand	OMIM:100800	Achondroplasia	exact	MONDO:0007037	1/1		PCS	PMID:16411219
+HP:0004060	Trident hand	ORPHA:15	Achondroplasia	exact	MONDO:0007037	HP:0040282		TAS	ORPHA:15
+HP:0004565	Severe platyspondyly	OMIM:100800	Achondroplasia	exact	MONDO:0007037	1/1		PCS	PMID:16411219
+HP:0005257	Thoracic hypoplasia	OMIM:100800	Achondroplasia	exact	MONDO:0007037	1/1		PCS	PMID:16411219
+HP:0005257	Thoracic hypoplasia	ORPHA:15	Achondroplasia	exact	MONDO:0007037	HP:0040283		TAS	ORPHA:15
+HP:0005280	Depressed nasal bridge	OMIM:100800	Achondroplasia	exact	MONDO:0007037	1/1		PCS	PMID:16411219
+HP:0005280	Depressed nasal bridge	ORPHA:15	Achondroplasia	exact	MONDO:0007037	HP:0040282		TAS	ORPHA:15
+HP:0005619	Thoracolumbar kyphosis	ORPHA:15	Achondroplasia	exact	MONDO:0007037	HP:0040281		TAS	ORPHA:15
+HP:0005733	Spinal stenosis with reduced interpedicular distance	OMIM:100800	Achondroplasia	exact	MONDO:0007037			IEA	OMIM:100800
+HP:0005819	Short middle phalanx of finger	ORPHA:15	Achondroplasia	exact	MONDO:0007037	HP:0040282		TAS	ORPHA:15
+HP:0008414	Lumbar kyphosis in infancy	OMIM:100800	Achondroplasia	exact	MONDO:0007037			IEA	OMIM:100800
+HP:0008445	Cervical spinal canal stenosis	ORPHA:15	Achondroplasia	exact	MONDO:0007037	HP:0040282		TAS	ORPHA:15
+HP:0008450	Narrow vertebral interpedicular distance	OMIM:100800	Achondroplasia	exact	MONDO:0007037	1/1		PCS	PMID:16411219
+HP:0008905	Rhizomelia	OMIM:100800	Achondroplasia	exact	MONDO:0007037	1/1		PCS	PMID:16411219
+HP:0008905	Rhizomelia	ORPHA:15	Achondroplasia	exact	MONDO:0007037	HP:0040283		TAS	ORPHA:15
+HP:0008921	Neonatal short-limb short stature	OMIM:100800	Achondroplasia	exact	MONDO:0007037			TAS	OMIM:100800
+HP:0008947	Floppy infant	OMIM:100800	Achondroplasia	exact	MONDO:0007037			IEA	OMIM:100800
+HP:0008947	Floppy infant	ORPHA:15	Achondroplasia	exact	MONDO:0007037	HP:0040282		TAS	ORPHA:15
+HP:0009826	Limb undergrowth	ORPHA:15	Achondroplasia	exact	MONDO:0007037	HP:0040281		TAS	ORPHA:15
+HP:0010241	Short proximal phalanx of finger	ORPHA:15	Achondroplasia	exact	MONDO:0007037	HP:0040282		TAS	ORPHA:15
+HP:0010536	Central sleep apnea	ORPHA:15	Achondroplasia	exact	MONDO:0007037	HP:0040282		TAS	ORPHA:15
+HP:0011452	Functional abnormality of the middle ear	ORPHA:15	Achondroplasia	exact	MONDO:0007037	HP:0040282		TAS	ORPHA:15
+HP:0011800	Midface retrusion	OMIM:100800	Achondroplasia	exact	MONDO:0007037			TAS	OMIM:100800
+HP:0011867	Abnormal iliac wing morphology	ORPHA:15	Achondroplasia	exact	MONDO:0007037	HP:0040283		TAS	ORPHA:15
+HP:0011968	Feeding difficulties	OMIM:100800	Achondroplasia	exact	MONDO:0007037	1/1		PCS	PMID:16411219
+HP:0012418	Hypoxemia	ORPHA:15	Achondroplasia	exact	MONDO:0007037	HP:0040283		TAS	ORPHA:15
+HP:0045086	Knee joint hypermobility	ORPHA:15	Achondroplasia	exact	MONDO:0007037	HP:0040282		TAS	ORPHA:15
+HP:0045087	Hip joint hypermobility	ORPHA:15	Achondroplasia	exact	MONDO:0007037	HP:0040282		TAS	ORPHA:15
+HP:0100864	Short femoral neck	OMIM:100800	Achondroplasia	exact	MONDO:0007037			IEA	OMIM:100800
+HP:6000920	Craniocervical junction constriction	OMIM:100800	Achondroplasia	exact	MONDO:0007037			PCS	PMID:33103849

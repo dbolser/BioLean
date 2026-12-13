@@ -1,0 +1,5 @@
+parent_molecule_chembl_id	molecule_name	action_type	target_chembl_id	mechanism_of_action	pubmed_refs	other_refs
+CHEMBL110458	MIGALASTAT	STABILISER	CHEMBL2524	Alpha-galactosidase A stabiliser		FDA:label/2018/208623lbl.pdf; Other:http://www.ema.europa.eu/docs/en_GB/document_library/EPAR_-_Public_assessment_report/human/004059/WC500208435.pdf
+CHEMBL2108214	AGALSIDASE ALFA	HYDROLYTIC ENZYME	CHEMBL2366040	Globotriosylceramide hydrolytic enzyme	19707338; 24388678; 25010055; 26416388	Other:http://www.ema.europa.eu/docs/en_GB/document_library/EPAR_-_Product_Information/human/000369/WC500053612.pdf
+CHEMBL2108888	AGALSIDASE BETA	HYDROLYTIC ENZYME	CHEMBL2366040	Globotriosylceramide hydrolytic enzyme		DailyMed:setid=988513ab-b06f-4dd0-93f7-d2d4531dcce4#nlm34090-1
+CHEMBL4297801	PEGUNIGALSIDASE ALFA	HYDROLYTIC ENZYME	CHEMBL2366040	Globotriosylceramide hydrolytic enzyme	30834538	

@@ -1,0 +1,218 @@
+hpo_id	hpo_label	database_id	disease_name	match_scope	mondo_id	frequency	onset	evidence	reference
+HP:0000023	Inguinal hernia	OMIM:248500	Alpha-mannosidosis	exact	MONDO:0009561			IEA	OMIM:248500
+HP:0000023	Inguinal hernia	ORPHA:61	Alpha-mannosidosis	exact	MONDO:0009561	HP:0040282		TAS	ORPHA:61
+HP:0000158	Macroglossia	OMIM:248500	Alpha-mannosidosis	exact	MONDO:0009561			IEA	OMIM:248500
+HP:0000158	Macroglossia	ORPHA:61	Alpha-mannosidosis	exact	MONDO:0009561	HP:0040281		TAS	ORPHA:61
+HP:0000189	Narrow palate	ORPHA:61	Alpha-mannosidosis	exact	MONDO:0009561	HP:0040282		TAS	ORPHA:61
+HP:0000212	Gingival overgrowth	OMIM:248500	Alpha-mannosidosis	exact	MONDO:0009561			IEA	OMIM:248500
+HP:0000212	Gingival overgrowth	ORPHA:61	Alpha-mannosidosis	exact	MONDO:0009561	HP:0040282		TAS	ORPHA:61
+HP:0000256	Macrocephaly	OMIM:248500	Alpha-mannosidosis	exact	MONDO:0009561			IEA	OMIM:248500
+HP:0000256	Macrocephaly	ORPHA:61	Alpha-mannosidosis	exact	MONDO:0009561	HP:0040283		TAS	ORPHA:61
+HP:0000272	Malar flattening	OMIM:248500	Alpha-mannosidosis	exact	MONDO:0009561			IEA	OMIM:248500
+HP:0000280	Coarse facial features	OMIM:248500	Alpha-mannosidosis	exact	MONDO:0009561			IEA	OMIM:248500
+HP:0000280	Coarse facial features	ORPHA:61	Alpha-mannosidosis	exact	MONDO:0009561	HP:0040281		TAS	ORPHA:61
+HP:0000286	Epicanthus	OMIM:248500	Alpha-mannosidosis	exact	MONDO:0009561			IEA	OMIM:248500
+HP:0000294	Low anterior hairline	OMIM:248500	Alpha-mannosidosis	exact	MONDO:0009561			IEA	OMIM:248500
+HP:0000303	Mandibular prognathia	OMIM:248500	Alpha-mannosidosis	exact	MONDO:0009561			IEA	OMIM:248500
+HP:0000303	Mandibular prognathia	ORPHA:61	Alpha-mannosidosis	exact	MONDO:0009561	HP:0040283		TAS	ORPHA:61
+HP:0000316	Hypertelorism	ORPHA:61	Alpha-mannosidosis	exact	MONDO:0009561	HP:0040282		TAS	ORPHA:61
+HP:0000336	Prominent supraorbital ridges	ORPHA:61	Alpha-mannosidosis	exact	MONDO:0009561	HP:0040282		TAS	ORPHA:61
+HP:0000337	Broad forehead	OMIM:248500	Alpha-mannosidosis	exact	MONDO:0009561			IEA	OMIM:248500
+HP:0000365	Hearing impairment	ORPHA:61	Alpha-mannosidosis	exact	MONDO:0009561	HP:0040281		TAS	ORPHA:61
+HP:0000389	Chronic otitis media	ORPHA:61	Alpha-mannosidosis	exact	MONDO:0009561	HP:0040282		TAS	ORPHA:61
+HP:0000400	Macrotia	OMIM:248500	Alpha-mannosidosis	exact	MONDO:0009561			IEA	OMIM:248500
+HP:0000400	Macrotia	ORPHA:61	Alpha-mannosidosis	exact	MONDO:0009561	HP:0040282		TAS	ORPHA:61
+HP:0000407	Sensorineural hearing impairment	OMIM:248500	Alpha-mannosidosis	exact	MONDO:0009561			IEA	OMIM:248500
+HP:0000457	Depressed nasal ridge	OMIM:248500	Alpha-mannosidosis	exact	MONDO:0009561			IEA	OMIM:248500
+HP:0000470	Short neck	ORPHA:61	Alpha-mannosidosis	exact	MONDO:0009561	HP:0040282		TAS	ORPHA:61
+HP:0000518	Cataract	ORPHA:61	Alpha-mannosidosis	exact	MONDO:0009561	HP:0040281		TAS	ORPHA:61
+HP:0000546	Retinal degeneration	OMIM:248500	Alpha-mannosidosis	exact	MONDO:0009561		HP:0003581	TAS	PMID:15534274
+HP:0000574	Thick eyebrow	OMIM:248500	Alpha-mannosidosis	exact	MONDO:0009561			IEA	OMIM:248500
+HP:0000639	Nystagmus	OMIM:248500	Alpha-mannosidosis	exact	MONDO:0009561			IEA	OMIM:248500
+HP:0000687	Widely spaced teeth	OMIM:248500	Alpha-mannosidosis	exact	MONDO:0009561			IEA	OMIM:248500
+HP:0000687	Widely spaced teeth	ORPHA:61	Alpha-mannosidosis	exact	MONDO:0009561	HP:0040283		TAS	ORPHA:61
+HP:0000689	Dental malocclusion	ORPHA:61	Alpha-mannosidosis	exact	MONDO:0009561	HP:0040283		TAS	ORPHA:61
+HP:0000708	Atypical behavior	ORPHA:61	Alpha-mannosidosis	exact	MONDO:0009561	HP:0040282		TAS	ORPHA:61
+HP:0000738	Hallucinations	ORPHA:61	Alpha-mannosidosis	exact	MONDO:0009561	HP:0040283		TAS	ORPHA:61
+HP:0000768	Pectus carinatum	OMIM:248500	Alpha-mannosidosis	exact	MONDO:0009561			IEA	OMIM:248500
+HP:0000943	Dysostosis multiplex	OMIM:248500	Alpha-mannosidosis	exact	MONDO:0009561			IEA	OMIM:248500
+HP:0000998	Hypertrichosis	OMIM:248500	Alpha-mannosidosis	exact	MONDO:0009561			IEA	OMIM:248500
+HP:0001249	Intellectual disability	OMIM:248500	Alpha-mannosidosis	exact	MONDO:0009561			IEA	OMIM:248500
+HP:0001249	Intellectual disability	ORPHA:61	Alpha-mannosidosis	exact	MONDO:0009561	HP:0040281		TAS	ORPHA:61
+HP:0001252	Hypotonia	OMIM:248500	Alpha-mannosidosis	exact	MONDO:0009561			IEA	OMIM:248500
+HP:0001252	Hypotonia	ORPHA:61	Alpha-mannosidosis	exact	MONDO:0009561	HP:0040282		TAS	ORPHA:61
+HP:0001257	Spasticity	OMIM:248500	Alpha-mannosidosis	exact	MONDO:0009561			IEA	OMIM:248500
+HP:0001260	Dysarthria	OMIM:248500	Alpha-mannosidosis	exact	MONDO:0009561			IEA	OMIM:248500
+HP:0001263	Global developmental delay	OMIM:248500	Alpha-mannosidosis	exact	MONDO:0009561			TAS	OMIM:248500
+HP:0001263	Global developmental delay	ORPHA:61	Alpha-mannosidosis	exact	MONDO:0009561	HP:0040281		TAS	ORPHA:61
+HP:0001272	Cerebellar atrophy	OMIM:248500	Alpha-mannosidosis	exact	MONDO:0009561	8/13		IEA	PMID:33317989
+HP:0001290	Generalized hypotonia	OMIM:248500	Alpha-mannosidosis	exact	MONDO:0009561			TAS	OMIM:248500
+HP:0001347	Hyperreflexia	OMIM:248500	Alpha-mannosidosis	exact	MONDO:0009561			IEA	OMIM:248500
+HP:0001369	Arthritis	ORPHA:61	Alpha-mannosidosis	exact	MONDO:0009561	HP:0040283		TAS	ORPHA:61
+HP:0001385	Hip dysplasia	ORPHA:61	Alpha-mannosidosis	exact	MONDO:0009561	HP:0040282		TAS	ORPHA:61
+HP:0001510	Growth delay	OMIM:248500	Alpha-mannosidosis	exact	MONDO:0009561			TAS	OMIM:248500
+HP:0001547	Abnormal rib cage morphology	OMIM:248500	Alpha-mannosidosis	exact	MONDO:0009561			IEA	OMIM:248500
+HP:0001744	Splenomegaly	OMIM:248500	Alpha-mannosidosis	exact	MONDO:0009561			IEA	OMIM:248500
+HP:0001744	Splenomegaly	ORPHA:61	Alpha-mannosidosis	exact	MONDO:0009561	HP:0040281		TAS	ORPHA:61
+HP:0001922	Vacuolated lymphocytes	OMIM:248500	Alpha-mannosidosis	exact	MONDO:0009561			IEA	OMIM:248500
+HP:0002007	Frontal bossing	OMIM:248500	Alpha-mannosidosis	exact	MONDO:0009561			TAS	OMIM:248500
+HP:0002066	Gait ataxia	OMIM:248500	Alpha-mannosidosis	exact	MONDO:0009561			IEA	OMIM:248500
+HP:0002070	Limb ataxia	OMIM:248500	Alpha-mannosidosis	exact	MONDO:0009561			IEA	OMIM:248500
+HP:0002120	Cerebral cortical atrophy	OMIM:248500	Alpha-mannosidosis	exact	MONDO:0009561	8/13		PCS	PMID:33317989
+HP:0002171	Gliosis	OMIM:248500	Alpha-mannosidosis	exact	MONDO:0009561			TAS	OMIM:248500
+HP:0002205	Recurrent respiratory infections	ORPHA:61	Alpha-mannosidosis	exact	MONDO:0009561	HP:0040283		TAS	ORPHA:61
+HP:0002240	Hepatomegaly	OMIM:248500	Alpha-mannosidosis	exact	MONDO:0009561			IEA	OMIM:248500
+HP:0002240	Hepatomegaly	ORPHA:61	Alpha-mannosidosis	exact	MONDO:0009561	HP:0040281		TAS	ORPHA:61
+HP:0002280	Enlarged cisterna magna	OMIM:248500	Alpha-mannosidosis	exact	MONDO:0009561	11/13		PCS	PMID:33317989
+HP:0002516	Increased intracranial pressure	ORPHA:61	Alpha-mannosidosis	exact	MONDO:0009561	HP:0040283		TAS	ORPHA:61
+HP:0002650	Scoliosis	ORPHA:61	Alpha-mannosidosis	exact	MONDO:0009561	HP:0040282		TAS	ORPHA:61
+HP:0002652	Skeletal dysplasia	ORPHA:61	Alpha-mannosidosis	exact	MONDO:0009561	HP:0040281		TAS	ORPHA:61
+HP:0002684	Thickened calvaria	OMIM:248500	Alpha-mannosidosis	exact	MONDO:0009561			IEA	OMIM:248500
+HP:0002718	Recurrent bacterial infections	OMIM:248500	Alpha-mannosidosis	exact	MONDO:0009561			IEA	OMIM:248500
+HP:0002750	Delayed skeletal maturation	ORPHA:61	Alpha-mannosidosis	exact	MONDO:0009561	HP:0040281		TAS	ORPHA:61
+HP:0002808	Kyphosis	ORPHA:61	Alpha-mannosidosis	exact	MONDO:0009561	HP:0040282		TAS	ORPHA:61
+HP:0002980	Femoral bowing	OMIM:248500	Alpha-mannosidosis	exact	MONDO:0009561			TAS	OMIM:248500
+HP:0003302	Spondylolisthesis	OMIM:248500	Alpha-mannosidosis	exact	MONDO:0009561			IEA	OMIM:248500
+HP:0003487	Babinski sign	OMIM:248500	Alpha-mannosidosis	exact	MONDO:0009561			IEA	OMIM:248500
+HP:0004313	Decreased circulating immunoglobulin concentration	OMIM:248500	Alpha-mannosidosis	exact	MONDO:0009561			IEA	OMIM:248500
+HP:0004493	Craniofacial hyperostosis	ORPHA:61	Alpha-mannosidosis	exact	MONDO:0009561	HP:0040281		TAS	ORPHA:61
+HP:0004570	Increased vertebral height	OMIM:248500	Alpha-mannosidosis	exact	MONDO:0009561			IEA	OMIM:248500
+HP:0005280	Depressed nasal bridge	ORPHA:61	Alpha-mannosidosis	exact	MONDO:0009561	HP:0040281		TAS	ORPHA:61
+HP:0005469	Flat occiput	OMIM:248500	Alpha-mannosidosis	exact	MONDO:0009561			IEA	OMIM:248500
+HP:0005619	Thoracolumbar kyphosis	OMIM:248500	Alpha-mannosidosis	exact	MONDO:0009561			IEA	OMIM:248500
+HP:0005978	Type II diabetes mellitus	ORPHA:61	Alpha-mannosidosis	exact	MONDO:0009561	HP:0040281		TAS	ORPHA:61
+HP:0006487	Bowing of the long bones	ORPHA:61	Alpha-mannosidosis	exact	MONDO:0009561	HP:0040282		TAS	ORPHA:61
+HP:0007232	Spinocerebellar tract disease in lower limbs	OMIM:248500	Alpha-mannosidosis	exact	MONDO:0009561			IEA	OMIM:248500
+HP:0007256	Abnormal pyramidal sign	OMIM:248500	Alpha-mannosidosis	exact	MONDO:0009561			IEA	OMIM:248500
+HP:0007371	Corpus callosum atrophy	OMIM:248500	Alpha-mannosidosis	exact	MONDO:0009561	3/13		PCS	PMID:33317989
+HP:0007772	Impaired smooth pursuit	OMIM:248500	Alpha-mannosidosis	exact	MONDO:0009561		HP:0003581	IEA	OMIM:248500
+HP:0007957	Corneal opacity	ORPHA:61	Alpha-mannosidosis	exact	MONDO:0009561	HP:0040281		TAS	ORPHA:61
+HP:0008821	Hypoplastic inferior ilia	ORPHA:61	Alpha-mannosidosis	exact	MONDO:0009561	HP:0040281		TAS	ORPHA:61
+HP:0010807	Open bite	ORPHA:61	Alpha-mannosidosis	exact	MONDO:0009561	HP:0040282		TAS	ORPHA:61
+HP:0010885	Avascular necrosis	ORPHA:61	Alpha-mannosidosis	exact	MONDO:0009561	HP:0040283		TAS	ORPHA:61
+HP:0011039	Abnormal helix morphology	ORPHA:61	Alpha-mannosidosis	exact	MONDO:0009561	HP:0040282		TAS	ORPHA:61
+HP:0011354	Generalized abnormality of skin	ORPHA:61	Alpha-mannosidosis	exact	MONDO:0009561	HP:0040282		TAS	ORPHA:61
+HP:0011369	Mongolian blue spot	ORPHA:61	Alpha-mannosidosis	exact	MONDO:0009561	HP:0040283		TAS	ORPHA:61
+HP:0011800	Midface retrusion	OMIM:248500	Alpha-mannosidosis	exact	MONDO:0009561			TAS	OMIM:248500
+HP:0012448	Delayed myelination	OMIM:248500	Alpha-mannosidosis	exact	MONDO:0009561			TAS	OMIM:248500
+HP:0034712	Decreased circulating alpha-mannosidase activity	OMIM:248500	Alpha-mannosidosis	exact	MONDO:0009561	20/20		TAS	OMIM:248500
+HP:0100240	Synostosis of joints	ORPHA:61	Alpha-mannosidosis	exact	MONDO:0009561	HP:0040283		TAS	ORPHA:61
+HP:4000190	Reduced leukocyte alpha-mannosidase activity	OMIM:248500	Alpha-mannosidosis	exact	MONDO:0009561			TAS	OMIM:248500
+HP:0000010	Recurrent urinary tract infections	ORPHA:309282	Alpha-mannosidosis, infantile form	subtype	MONDO:0017732	HP:0040284		TAS	ORPHA:309282
+HP:0000158	Macroglossia	ORPHA:309282	Alpha-mannosidosis, infantile form	subtype	MONDO:0017732	HP:0040283		TAS	ORPHA:309282
+HP:0000158	Macroglossia	ORPHA:309288	Alpha-mannosidosis, adult form	subtype	MONDO:0017733	HP:0040283		TAS	ORPHA:309288
+HP:0000248	Brachycephaly	ORPHA:309282	Alpha-mannosidosis, infantile form	subtype	MONDO:0017732	HP:0040283		TAS	ORPHA:309282
+HP:0000256	Macrocephaly	ORPHA:309282	Alpha-mannosidosis, infantile form	subtype	MONDO:0017732	HP:0040283		TAS	ORPHA:309282
+HP:0000280	Coarse facial features	ORPHA:309282	Alpha-mannosidosis, infantile form	subtype	MONDO:0017732	HP:0040282		TAS	ORPHA:309282
+HP:0000297	Facial hypotonia	ORPHA:309282	Alpha-mannosidosis, infantile form	subtype	MONDO:0017732	HP:0040283		TAS	ORPHA:309282
+HP:0000303	Mandibular prognathia	ORPHA:309282	Alpha-mannosidosis, infantile form	subtype	MONDO:0017732	HP:0040283		TAS	ORPHA:309282
+HP:0000316	Hypertelorism	ORPHA:309282	Alpha-mannosidosis, infantile form	subtype	MONDO:0017732	HP:0040282		TAS	ORPHA:309282
+HP:0000337	Broad forehead	ORPHA:309282	Alpha-mannosidosis, infantile form	subtype	MONDO:0017732	HP:0040283		TAS	ORPHA:309282
+HP:0000388	Otitis media	ORPHA:309282	Alpha-mannosidosis, infantile form	subtype	MONDO:0017732	HP:0040281		TAS	ORPHA:309282
+HP:0000407	Sensorineural hearing impairment	ORPHA:309282	Alpha-mannosidosis, infantile form	subtype	MONDO:0017732	HP:0040283		TAS	ORPHA:309282
+HP:0000410	Mixed hearing impairment	ORPHA:309282	Alpha-mannosidosis, infantile form	subtype	MONDO:0017732	HP:0040282		TAS	ORPHA:309282
+HP:0000410	Mixed hearing impairment	ORPHA:309288	Alpha-mannosidosis, adult form	subtype	MONDO:0017733	HP:0040283		TAS	ORPHA:309288
+HP:0000470	Short neck	ORPHA:309282	Alpha-mannosidosis, infantile form	subtype	MONDO:0017732	HP:0040283		TAS	ORPHA:309282
+HP:0000483	Astigmatism	ORPHA:309282	Alpha-mannosidosis, infantile form	subtype	MONDO:0017732	HP:0040283		TAS	ORPHA:309282
+HP:0000486	Strabismus	ORPHA:309282	Alpha-mannosidosis, infantile form	subtype	MONDO:0017732	HP:0040282		TAS	ORPHA:309282
+HP:0000518	Cataract	ORPHA:309282	Alpha-mannosidosis, infantile form	subtype	MONDO:0017732	HP:0040282		TAS	ORPHA:309282
+HP:0000518	Cataract	ORPHA:309288	Alpha-mannosidosis, adult form	subtype	MONDO:0017733	HP:0040283		TAS	ORPHA:309288
+HP:0000520	Proptosis	ORPHA:309282	Alpha-mannosidosis, infantile form	subtype	MONDO:0017732	HP:0040283		TAS	ORPHA:309282
+HP:0000540	Hypermetropia	ORPHA:309282	Alpha-mannosidosis, infantile form	subtype	MONDO:0017732	HP:0040282		TAS	ORPHA:309282
+HP:0000543	Optic disc pallor	ORPHA:309282	Alpha-mannosidosis, infantile form	subtype	MONDO:0017732	HP:0040283		TAS	ORPHA:309282
+HP:0000543	Optic disc pallor	ORPHA:309288	Alpha-mannosidosis, adult form	subtype	MONDO:0017733	HP:0040284		TAS	ORPHA:309288
+HP:0000545	Myopia	ORPHA:309282	Alpha-mannosidosis, infantile form	subtype	MONDO:0017732	HP:0040282		TAS	ORPHA:309282
+HP:0000545	Myopia	ORPHA:309288	Alpha-mannosidosis, adult form	subtype	MONDO:0017733	HP:0040283		TAS	ORPHA:309288
+HP:0000687	Widely spaced teeth	ORPHA:309282	Alpha-mannosidosis, infantile form	subtype	MONDO:0017732	HP:0040283		TAS	ORPHA:309282
+HP:0000708	Atypical behavior	ORPHA:309282	Alpha-mannosidosis, infantile form	subtype	MONDO:0017732	HP:0040283		TAS	ORPHA:309282
+HP:0000708	Atypical behavior	ORPHA:309288	Alpha-mannosidosis, adult form	subtype	MONDO:0017733	HP:0040283		TAS	ORPHA:309288
+HP:0000716	Depression	ORPHA:309282	Alpha-mannosidosis, infantile form	subtype	MONDO:0017732	HP:0040283		TAS	ORPHA:309282
+HP:0000716	Depression	ORPHA:309288	Alpha-mannosidosis, adult form	subtype	MONDO:0017733	HP:0040283		TAS	ORPHA:309288
+HP:0000736	Short attention span	ORPHA:309282	Alpha-mannosidosis, infantile form	subtype	MONDO:0017732	HP:0040282		TAS	ORPHA:309282
+HP:0000738	Hallucinations	ORPHA:309282	Alpha-mannosidosis, infantile form	subtype	MONDO:0017732	HP:0040283		TAS	ORPHA:309282
+HP:0000738	Hallucinations	ORPHA:309288	Alpha-mannosidosis, adult form	subtype	MONDO:0017733	HP:0040283		TAS	ORPHA:309288
+HP:0000739	Anxiety	ORPHA:309282	Alpha-mannosidosis, infantile form	subtype	MONDO:0017732	HP:0040283		TAS	ORPHA:309282
+HP:0000739	Anxiety	ORPHA:309288	Alpha-mannosidosis, adult form	subtype	MONDO:0017733	HP:0040283		TAS	ORPHA:309288
+HP:0000746	Delusion	ORPHA:309282	Alpha-mannosidosis, infantile form	subtype	MONDO:0017732	HP:0040283		TAS	ORPHA:309282
+HP:0000746	Delusion	ORPHA:309288	Alpha-mannosidosis, adult form	subtype	MONDO:0017733	HP:0040283		TAS	ORPHA:309288
+HP:0000750	Delayed speech and language development	ORPHA:309282	Alpha-mannosidosis, infantile form	subtype	MONDO:0017732	HP:0040281		TAS	ORPHA:309282
+HP:0000750	Delayed speech and language development	ORPHA:309288	Alpha-mannosidosis, adult form	subtype	MONDO:0017733	HP:0040283		TAS	ORPHA:309288
+HP:0000767	Pectus excavatum	ORPHA:309282	Alpha-mannosidosis, infantile form	subtype	MONDO:0017732	HP:0040283		TAS	ORPHA:309282
+HP:0000768	Pectus carinatum	ORPHA:309282	Alpha-mannosidosis, infantile form	subtype	MONDO:0017732	HP:0040283		TAS	ORPHA:309282
+HP:0000900	Thickened ribs	ORPHA:309282	Alpha-mannosidosis, infantile form	subtype	MONDO:0017732	HP:0040283		TAS	ORPHA:309282
+HP:0000926	Platyspondyly	ORPHA:309282	Alpha-mannosidosis, infantile form	subtype	MONDO:0017732	HP:0040283		TAS	ORPHA:309282
+HP:0000938	Osteopenia	ORPHA:309282	Alpha-mannosidosis, infantile form	subtype	MONDO:0017732	HP:0040283		TAS	ORPHA:309282
+HP:0000938	Osteopenia	ORPHA:309288	Alpha-mannosidosis, adult form	subtype	MONDO:0017733	HP:0040283		TAS	ORPHA:309288
+HP:0000943	Dysostosis multiplex	ORPHA:309282	Alpha-mannosidosis, infantile form	subtype	MONDO:0017732	HP:0040281		TAS	ORPHA:309282
+HP:0000977	Soft skin	ORPHA:309282	Alpha-mannosidosis, infantile form	subtype	MONDO:0017732	HP:0040283		TAS	ORPHA:309282
+HP:0001249	Intellectual disability	ORPHA:309282	Alpha-mannosidosis, infantile form	subtype	MONDO:0017732	HP:0040281		TAS	ORPHA:309282
+HP:0001251	Ataxia	ORPHA:309282	Alpha-mannosidosis, infantile form	subtype	MONDO:0017732	HP:0040282		TAS	ORPHA:309282
+HP:0001251	Ataxia	ORPHA:309288	Alpha-mannosidosis, adult form	subtype	MONDO:0017733	HP:0040282		TAS	ORPHA:309288
+HP:0001252	Hypotonia	ORPHA:309282	Alpha-mannosidosis, infantile form	subtype	MONDO:0017732	HP:0040282		TAS	ORPHA:309282
+HP:0001256	Mild intellectual disability	ORPHA:309282	Alpha-mannosidosis, infantile form	subtype	MONDO:0017732	HP:0040282		TAS	ORPHA:309282
+HP:0001256	Mild intellectual disability	ORPHA:309288	Alpha-mannosidosis, adult form	subtype	MONDO:0017733	HP:0040281		TAS	ORPHA:309288
+HP:0001258	Spastic paraplegia	ORPHA:309282	Alpha-mannosidosis, infantile form	subtype	MONDO:0017732	HP:0040283		TAS	ORPHA:309282
+HP:0001270	Motor delay	ORPHA:309282	Alpha-mannosidosis, infantile form	subtype	MONDO:0017732	HP:0040282		TAS	ORPHA:309282
+HP:0001272	Cerebellar atrophy	ORPHA:309282	Alpha-mannosidosis, infantile form	subtype	MONDO:0017732	HP:0040283		TAS	ORPHA:309282
+HP:0001272	Cerebellar atrophy	ORPHA:309288	Alpha-mannosidosis, adult form	subtype	MONDO:0017733	HP:0040283		TAS	ORPHA:309288
+HP:0001289	Confusion	ORPHA:309282	Alpha-mannosidosis, infantile form	subtype	MONDO:0017732	HP:0040283		TAS	ORPHA:309282
+HP:0001289	Confusion	ORPHA:309288	Alpha-mannosidosis, adult form	subtype	MONDO:0017733	HP:0040283		TAS	ORPHA:309288
+HP:0001328	Specific learning disability	ORPHA:309282	Alpha-mannosidosis, infantile form	subtype	MONDO:0017732	HP:0040281		TAS	ORPHA:309282
+HP:0001334	Communicating hydrocephalus	ORPHA:309282	Alpha-mannosidosis, infantile form	subtype	MONDO:0017732	HP:0040284		TAS	ORPHA:309282
+HP:0001363	Craniosynostosis	ORPHA:309282	Alpha-mannosidosis, infantile form	subtype	MONDO:0017732	HP:0040283		TAS	ORPHA:309282
+HP:0001382	Joint hypermobility	ORPHA:309282	Alpha-mannosidosis, infantile form	subtype	MONDO:0017732	HP:0040283		TAS	ORPHA:309282
+HP:0001387	Joint stiffness	ORPHA:309282	Alpha-mannosidosis, infantile form	subtype	MONDO:0017732	HP:0040283		TAS	ORPHA:309282
+HP:0001433	Hepatosplenomegaly	ORPHA:309282	Alpha-mannosidosis, infantile form	subtype	MONDO:0017732	HP:0040282		TAS	ORPHA:309282
+HP:0001433	Hepatosplenomegaly	ORPHA:309288	Alpha-mannosidosis, adult form	subtype	MONDO:0017733	HP:0040283		TAS	ORPHA:309288
+HP:0001519	Disproportionate tall stature	ORPHA:309282	Alpha-mannosidosis, infantile form	subtype	MONDO:0017732	HP:0040283		TAS	ORPHA:309282
+HP:0001537	Umbilical hernia	ORPHA:309282	Alpha-mannosidosis, infantile form	subtype	MONDO:0017732	HP:0040283		TAS	ORPHA:309282
+HP:0001653	Mitral regurgitation	ORPHA:309282	Alpha-mannosidosis, infantile form	subtype	MONDO:0017732	HP:0040283		TAS	ORPHA:309282
+HP:0001659	Aortic regurgitation	ORPHA:309282	Alpha-mannosidosis, infantile form	subtype	MONDO:0017732	HP:0040284		TAS	ORPHA:309282
+HP:0001659	Aortic regurgitation	ORPHA:309288	Alpha-mannosidosis, adult form	subtype	MONDO:0017733	HP:0040284		TAS	ORPHA:309288
+HP:0001776	Bilateral talipes equinovarus	ORPHA:309282	Alpha-mannosidosis, infantile form	subtype	MONDO:0017732	HP:0040283		TAS	ORPHA:309282
+HP:0001876	Pancytopenia	ORPHA:309282	Alpha-mannosidosis, infantile form	subtype	MONDO:0017732	HP:0040283		TAS	ORPHA:309282
+HP:0001876	Pancytopenia	ORPHA:309288	Alpha-mannosidosis, adult form	subtype	MONDO:0017733	HP:0040284		TAS	ORPHA:309288
+HP:0002090	Pneumonia	ORPHA:309282	Alpha-mannosidosis, infantile form	subtype	MONDO:0017732	HP:0040282		TAS	ORPHA:309282
+HP:0002090	Pneumonia	ORPHA:309288	Alpha-mannosidosis, adult form	subtype	MONDO:0017733	HP:0040283		TAS	ORPHA:309288
+HP:0002120	Cerebral cortical atrophy	ORPHA:309282	Alpha-mannosidosis, infantile form	subtype	MONDO:0017732	HP:0040283		TAS	ORPHA:309282
+HP:0002120	Cerebral cortical atrophy	ORPHA:309288	Alpha-mannosidosis, adult form	subtype	MONDO:0017733	HP:0040283		TAS	ORPHA:309288
+HP:0002308	Chiari malformation	ORPHA:309282	Alpha-mannosidosis, infantile form	subtype	MONDO:0017732	HP:0040283		TAS	ORPHA:309282
+HP:0002312	Clumsiness	ORPHA:309282	Alpha-mannosidosis, infantile form	subtype	MONDO:0017732	HP:0040283		TAS	ORPHA:309282
+HP:0002312	Clumsiness	ORPHA:309288	Alpha-mannosidosis, adult form	subtype	MONDO:0017733	HP:0040283		TAS	ORPHA:309288
+HP:0002329	Drowsiness	ORPHA:309282	Alpha-mannosidosis, infantile form	subtype	MONDO:0017732	HP:0040283		TAS	ORPHA:309282
+HP:0002329	Drowsiness	ORPHA:309288	Alpha-mannosidosis, adult form	subtype	MONDO:0017733	HP:0040283		TAS	ORPHA:309288
+HP:0002371	Loss of speech	ORPHA:309282	Alpha-mannosidosis, infantile form	subtype	MONDO:0017732	HP:0040284		TAS	ORPHA:309282
+HP:0002553	Highly arched eyebrow	ORPHA:309282	Alpha-mannosidosis, infantile form	subtype	MONDO:0017732	HP:0040283		TAS	ORPHA:309282
+HP:0002679	Abnormal sella turcica morphology	ORPHA:309282	Alpha-mannosidosis, infantile form	subtype	MONDO:0017732	HP:0040283		TAS	ORPHA:309282
+HP:0002684	Thickened calvaria	ORPHA:309282	Alpha-mannosidosis, infantile form	subtype	MONDO:0017732	HP:0040283		TAS	ORPHA:309282
+HP:0002719	Recurrent infections	ORPHA:309282	Alpha-mannosidosis, infantile form	subtype	MONDO:0017732	HP:0040281		TAS	ORPHA:309282
+HP:0002719	Recurrent infections	ORPHA:309288	Alpha-mannosidosis, adult form	subtype	MONDO:0017733	HP:0040282		TAS	ORPHA:309288
+HP:0002721	Immunodeficiency	ORPHA:309282	Alpha-mannosidosis, infantile form	subtype	MONDO:0017732	HP:0040281		TAS	ORPHA:309282
+HP:0002721	Immunodeficiency	ORPHA:309288	Alpha-mannosidosis, adult form	subtype	MONDO:0017733	HP:0040283		TAS	ORPHA:309288
+HP:0002797	Osteolysis	ORPHA:309282	Alpha-mannosidosis, infantile form	subtype	MONDO:0017732	HP:0040283		TAS	ORPHA:309282
+HP:0002857	Genu valgum	ORPHA:309282	Alpha-mannosidosis, infantile form	subtype	MONDO:0017732	HP:0040283		TAS	ORPHA:309282
+HP:0003198	Myopathy	ORPHA:309282	Alpha-mannosidosis, infantile form	subtype	MONDO:0017732	HP:0040282		TAS	ORPHA:309282
+HP:0004437	Cranial hyperostosis	ORPHA:309282	Alpha-mannosidosis, infantile form	subtype	MONDO:0017732	HP:0040283		TAS	ORPHA:309282
+HP:0004684	Talipes valgus	ORPHA:309282	Alpha-mannosidosis, infantile form	subtype	MONDO:0017732	HP:0040283		TAS	ORPHA:309282
+HP:0005280	Depressed nasal bridge	ORPHA:309282	Alpha-mannosidosis, infantile form	subtype	MONDO:0017732	HP:0040283		TAS	ORPHA:309282
+HP:0005791	Cortical thickening of long bone diaphyses	ORPHA:309282	Alpha-mannosidosis, infantile form	subtype	MONDO:0017732	HP:0040283		TAS	ORPHA:309282
+HP:0007957	Corneal opacity	ORPHA:309282	Alpha-mannosidosis, infantile form	subtype	MONDO:0017732	HP:0040283		TAS	ORPHA:309282
+HP:0007957	Corneal opacity	ORPHA:309288	Alpha-mannosidosis, adult form	subtype	MONDO:0017733	HP:0040284		TAS	ORPHA:309288
+HP:0008821	Hypoplastic inferior ilia	ORPHA:309282	Alpha-mannosidosis, infantile form	subtype	MONDO:0017732	HP:0040283		TAS	ORPHA:309282
+HP:0008936	Axial hypotonia	ORPHA:309282	Alpha-mannosidosis, infantile form	subtype	MONDO:0017732	HP:0040283		TAS	ORPHA:309282
+HP:0010471	Oligosacchariduria	ORPHA:309282	Alpha-mannosidosis, infantile form	subtype	MONDO:0017732	HP:0040281		TAS	ORPHA:309282
+HP:0010471	Oligosacchariduria	ORPHA:309288	Alpha-mannosidosis, adult form	subtype	MONDO:0017733	HP:0040281		TAS	ORPHA:309288
+HP:0010665	Bilateral coxa valga	ORPHA:309282	Alpha-mannosidosis, infantile form	subtype	MONDO:0017732	HP:0040283		TAS	ORPHA:309282
+HP:0010885	Avascular necrosis	ORPHA:309282	Alpha-mannosidosis, infantile form	subtype	MONDO:0017732	HP:0040283		TAS	ORPHA:309282
+HP:0011220	Prominent forehead	ORPHA:309282	Alpha-mannosidosis, infantile form	subtype	MONDO:0017732	HP:0040283		TAS	ORPHA:309282
+HP:0011334	Facial shape deformation	ORPHA:309282	Alpha-mannosidosis, infantile form	subtype	MONDO:0017732	HP:0040282		TAS	ORPHA:309282
+HP:0011842	Abnormal skeletal morphology	ORPHA:309282	Alpha-mannosidosis, infantile form	subtype	MONDO:0017732	HP:0040281		TAS	ORPHA:309282
+HP:0012157	Subcortical cerebral atrophy	ORPHA:309282	Alpha-mannosidosis, infantile form	subtype	MONDO:0017732	HP:0040283		TAS	ORPHA:309282
+HP:0012157	Subcortical cerebral atrophy	ORPHA:309288	Alpha-mannosidosis, adult form	subtype	MONDO:0017733	HP:0040283		TAS	ORPHA:309288
+HP:0012368	Flat face	ORPHA:309282	Alpha-mannosidosis, infantile form	subtype	MONDO:0017732	HP:0040283		TAS	ORPHA:309282
+HP:0012379	Abnormal circulating enzyme concentration or activity	ORPHA:309282	Alpha-mannosidosis, infantile form	subtype	MONDO:0017732	HP:0040281		TAS	ORPHA:309282
+HP:0025406	Asthenia	ORPHA:309282	Alpha-mannosidosis, infantile form	subtype	MONDO:0017732	HP:0040282		TAS	ORPHA:309282
+HP:0025406	Asthenia	ORPHA:309288	Alpha-mannosidosis, adult form	subtype	MONDO:0017733	HP:0040282		TAS	ORPHA:309288
+HP:0031123	Recurrent gastroenteritis	ORPHA:309282	Alpha-mannosidosis, infantile form	subtype	MONDO:0017732	HP:0040282		TAS	ORPHA:309282
+HP:0031123	Recurrent gastroenteritis	ORPHA:309288	Alpha-mannosidosis, adult form	subtype	MONDO:0017733	HP:0040283		TAS	ORPHA:309288
+HP:0430022	Abnormality of the sphenoid sinus	ORPHA:309282	Alpha-mannosidosis, infantile form	subtype	MONDO:0017732	HP:0040283		TAS	ORPHA:309282

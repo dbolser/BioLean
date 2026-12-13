@@ -1,0 +1,2 @@
+parent_molecule_chembl_id	molecule_name	max_phase_for_ind	mesh_id	mesh_heading	efo_id	ref_types	refs
+CHEMBL602	CYSTEAMINE	4.0	MESH:D003554	Cystinosis	MONDO:0016239	ClinicalTrials; DailyMed; EMA	EMA:EMEA/H/C/000125; EMA:EMEA/H/C/002465; EMA:EMEA/H/C/003769

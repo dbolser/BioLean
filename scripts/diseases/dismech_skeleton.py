@@ -41,6 +41,8 @@ STATS_PATH = DISEASES_DIR / "skeletons.tsv"
 SMALL_PICK = {"inborn_error_of_immunity": 4, "alevel": 3, "single_gene_dismech": 3}
 # Small diseases added by name after that pick: the nearest of G3.12b's complete checklists (G3.12d).
 SMALL_ADDED = ("atypical_hemolytic_uremic_syndrome", "sickle_cell_disease", "hemophilia_a")
+# D3 (Dan, 2026-12-13) took cholera off the small list; its G3.3 skeleton stays, picked where it was.
+SWAPPED_OUT_SKELETONS = ({"slug": "cholera", "category": "alevel", "dismech_file": "Cholera.yaml"},)
 
 # Slots that say what happens in a step, with the kind and the id prefix the slot must carry.
 WHAT_SLOTS = {
@@ -405,7 +407,8 @@ def pinned_diseases() -> list[tuple[str, str, str]]:
     left, seen = dict(SMALL_PICK), {p[2] for p in picked}
     with (DISEASES_DIR / "small.tsv").open(encoding="utf-8") as fh:
         small = list(csv.DictReader(fh, delimiter="\t"))
-    for row in small:
+    first_alevel = next(i for i, row in enumerate(small) if row["category"] == "alevel")
+    for row in (*small[:first_alevel], *SWAPPED_OUT_SKELETONS, *small[first_alevel:]):
         if row["dismech_file"] and row["dismech_file"] not in seen and left.get(row["category"], 0) > 0:
             left[row["category"]] -= 1
             seen.add(row["dismech_file"])

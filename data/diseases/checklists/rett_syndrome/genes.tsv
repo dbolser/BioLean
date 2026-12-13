@@ -1,0 +1,2 @@
+gene_symbol	hgnc_id	mondo_id	disease_title	match_scope	classification	moi	sources	submitters	score	mendelian
+MECP2	HGNC:6990	MONDO:0010726	Rett syndrome	exact	Definitive	X-linked; XL	ClinGen; GenCC	Ambry Genetics; ClinGen; G2P; Labcorp Genetics (formerly Invitae); PanelApp Australia; Rett and Angelman-like Disorders Gene Curation Expert Panel		Definitive

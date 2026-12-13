@@ -1,16 +1,56 @@
-gene_symbol	hgnc_id	mondo_id	disease_title	match_scope	classification	moi	sources	submitters	score
-EPCAM	HGNC:11529	MONDO:0005835	Lynch syndrome	subtype	Definitive	AD; Autosomal dominant	ClinGen; GenCC	ClinGen; Hereditary Cancer Gene Curation Expert Panel	
-EPCAM	HGNC:11529	MONDO:0013196	Lynch syndrome 8	subtype	Definitive	Autosomal dominant	GenCC	Ambry Genetics; G2P; Genomics England PanelApp; Labcorp Genetics (formerly Invitae)	
-MLH1	HGNC:7127	MONDO:0005835	Lynch syndrome	subtype	Definitive	AD; Autosomal dominant	ClinGen; GenCC	ClinGen; G2P; Hereditary Cancer Gene Curation Expert Panel	
-MLH1	HGNC:7127	MONDO:0008018	Muir-Torre syndrome	subtype	Definitive	Autosomal dominant	GenCC	G2P; Genomics England PanelApp	
-MLH1	HGNC:7127	MONDO:0012249	Lynch syndrome 2	subtype	Definitive	Autosomal dominant	GenCC	Ambry Genetics; Genomics England PanelApp	
-MSH2	HGNC:7325	MONDO:0005835	Lynch syndrome	subtype	Definitive	AD; Autosomal dominant	ClinGen; GenCC	ClinGen; G2P; Hereditary Cancer Gene Curation Expert Panel	
-MSH2	HGNC:7325	MONDO:0007356	Lynch syndrome 1	subtype	Definitive	Autosomal dominant	GenCC	Ambry Genetics; Genomics England PanelApp; Labcorp Genetics (formerly Invitae)	
-MSH6	HGNC:7329	MONDO:0005835	Lynch syndrome	subtype	Definitive	AD; Autosomal dominant	ClinGen; GenCC	ClinGen; G2P; Hereditary Cancer Gene Curation Expert Panel	
-MSH6	HGNC:7329	MONDO:0013710	Lynch syndrome 5	subtype	Definitive	Autosomal dominant	GenCC	Genomics England PanelApp; Labcorp Genetics (formerly Invitae); Laboratory for Molecular Medicine	
-PMS2	HGNC:9122	MONDO:0005835	Lynch syndrome	subtype	Definitive	AD; Autosomal dominant	ClinGen; GenCC	ClinGen; Hereditary Cancer Gene Curation Expert Panel	
-PMS2	HGNC:9122	MONDO:0013699	Lynch syndrome 4	subtype	Definitive	Autosomal dominant	GenCC	G2P; Genomics England PanelApp; Labcorp Genetics (formerly Invitae)	
-POLE	HGNC:9177	MONDO:0100287	POLE-related polyposis and colorectal cancer syndrome	subtype	Definitive	AD; Autosomal dominant	ClinGen; GenCC	ClinGen; Hereditary Cancer Gene Curation Expert Panel; PanelApp Australia	
-MLH1	HGNC:7127	MONDO:0007356	Lynch syndrome 1	subtype	Strong	Autosomal dominant	GenCC	Labcorp Genetics (formerly Invitae)	
-MSH2	HGNC:7325	MONDO:0008018	Muir-Torre syndrome	subtype	Strong	Autosomal dominant	GenCC	Genomics England PanelApp	
-POLD1	HGNC:9175	MONDO:0012953	POLD1-related polyposis and colorectal cancer syndrome	subtype	Strong	Autosomal dominant	GenCC	Genomics England PanelApp; Labcorp Genetics (formerly Invitae)	
+gene_symbol	hgnc_id	mondo_id	disease_title	match_scope	classification	moi	sources	submitters	score	mendelian
+MSH2	HGNC:7325	MONDO:0005575	colorectal cancer	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0005575; ENSG00000095002	0.9752	Definitive
+MSH6	HGNC:7329	MONDO:0005575	colorectal cancer	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0005575; ENSG00000116062	0.9706	Definitive
+FBXO11	HGNC:13590	MONDO:0005575	colorectal cancer	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0005575; ENSG00000138081	0.9696	
+LRRFIP2	HGNC:6703	MONDO:0005575	colorectal cancer	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0005575; ENSG00000093167	0.9645	
+MLH1	HGNC:7127	MONDO:0005575	colorectal cancer	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0005575; ENSG00000076242	0.9485	Definitive
+PMS2	HGNC:9122	MONDO:0005575	colorectal cancer	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0005575; ENSG00000122512	0.9388	Definitive
+SMAD7	HGNC:6773	MONDO:0005575	colorectal cancer	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0005575; ENSG00000101665	0.9297	
+MLH3	HGNC:7128	MONDO:0005575	colorectal cancer	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0005575; ENSG00000119684	0.9272	
+TP53	HGNC:11998	MONDO:0005575	colorectal cancer	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0005575; ENSG00000141510	0.9197	
+APC	HGNC:583	MONDO:0005575	colorectal cancer	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0005575; ENSG00000134982	0.9182	
+FGFR3	HGNC:3690	MONDO:0005575	colorectal cancer	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0005575; ENSG00000068078	0.9045	
+FLCN	HGNC:27310	MONDO:0005575	colorectal cancer	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0005575; ENSG00000154803	0.9015	
+BMP2	HGNC:1069	MONDO:0005575	colorectal cancer	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0005575; ENSG00000125845	0.8933	
+TMEM238L	HGNC:44356	MONDO:0005575	colorectal cancer	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0005575; ENSG00000263429	0.8927	
+ZMIZ1	HGNC:16493	MONDO:0005575	colorectal cancer	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0005575; ENSG00000108175	0.8924	
+POU5F1B	HGNC:9223	MONDO:0005575	colorectal cancer	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0005575; ENSG00000212993	0.8918	
+C11orf65	HGNC:28519	MONDO:0005575	colorectal cancer	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0005575; ENSG00000166323	0.8879	
+AXIN2	HGNC:904	MONDO:0005575	colorectal cancer	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0005575; ENSG00000168646	0.8725	
+BMP4	HGNC:1071	MONDO:0005575	colorectal cancer	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0005575; ENSG00000125378	0.8683	
+PTGER4	HGNC:9596	MONDO:0005575	colorectal cancer	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0005575; ENSG00000171522	0.8589	
+SH2B3	HGNC:29605	MONDO:0005575	colorectal cancer	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0005575; ENSG00000111252	0.8572	
+CHEK2	HGNC:16627	MONDO:0005575	colorectal cancer	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0005575; ENSG00000183765	0.8565	
+NRAS	HGNC:7989	MONDO:0005575	colorectal cancer	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0005575; ENSG00000213281	0.8548	
+EP300	HGNC:3373	MONDO:0005575	colorectal cancer	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0005575; ENSG00000100393	0.8518	
+ATM	HGNC:795	MONDO:0005575	colorectal cancer	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0005575; ENSG00000149311	0.8462	
+KLF5	HGNC:6349	MONDO:0005575	colorectal cancer	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0005575; ENSG00000102554	0.8456	
+PALB2	HGNC:26144	MONDO:0005575	colorectal cancer	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0005575; ENSG00000083093	0.8384	
+CTNNA1	HGNC:2509	MONDO:0005575	colorectal cancer	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0005575; ENSG00000044115	0.8364	
+BRCA1	HGNC:1100	MONDO:0005575	colorectal cancer	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0005575; ENSG00000012048	0.8290	
+EPCAM	HGNC:11529	MONDO:0005575	colorectal cancer	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0005575; ENSG00000119888	0.8222	Definitive
+MUTYH	HGNC:7527	MONDO:0005575	colorectal cancer	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0005575; ENSG00000132781	0.8165	
+POLE	HGNC:9177	MONDO:0005575	colorectal cancer	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0005575; ENSG00000177084	0.8117	Definitive
+CCND2	HGNC:1583	MONDO:0005575	colorectal cancer	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0005575; ENSG00000118971	0.8054	
+SIL1	HGNC:24624	MONDO:0005575	colorectal cancer	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0005575; ENSG00000120725	0.8017	
+MPRIP	HGNC:30321	MONDO:0005575	colorectal cancer	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0005575; ENSG00000133030	0.8001	
+BRCA2	HGNC:1101	MONDO:0005575	colorectal cancer	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0005575; ENSG00000139618	0.7927	
+AMER1	HGNC:26837	MONDO:0005575	colorectal cancer	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0005575; ENSG00000184675	0.7713	
+BRAF	HGNC:1097	MONDO:0005575	colorectal cancer	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0005575; ENSG00000157764	0.7707	
+CTNNB1	HGNC:2514	MONDO:0005575	colorectal cancer	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0005575; ENSG00000168036	0.7703	
+PREX1	HGNC:32594	MONDO:0005575	colorectal cancer	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0005575; ENSG00000124126	0.7663	
+PIK3CA	HGNC:8975	MONDO:0005575	colorectal cancer	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0005575; ENSG00000121879	0.7661	
+POU2AF3	HGNC:26978	MONDO:0005575	colorectal cancer	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0005575; ENSG00000214290	0.7594	
+TOX2	HGNC:16095	MONDO:0005575	colorectal cancer	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0005575; ENSG00000124191	0.7565	
+DUSP10	HGNC:3065	MONDO:0005575	colorectal cancer	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0005575; ENSG00000143507	0.7464	
+DMD	HGNC:2928	MONDO:0005575	colorectal cancer	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0005575; ENSG00000198947	0.7447	
+ERBB2	HGNC:3430	MONDO:0005575	colorectal cancer	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0005575; ENSG00000141736	0.7447	
+MT-CO1	HGNC:7419	MONDO:0005575	colorectal cancer	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0005575; ENSG00000198804	0.7447	
+SMAD4	HGNC:6770	MONDO:0005575	colorectal cancer	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0005575; ENSG00000141646	0.7447	
+TGFBR2	HGNC:11773	MONDO:0005575	colorectal cancer	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0005575; ENSG00000163513	0.7433	
+PMS1	HGNC:9121	MONDO:0005575	colorectal cancer	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0005575; ENSG00000064933	0.7404	
+FGFR2	HGNC:3689	MONDO:0005575	colorectal cancer	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0005575; ENSG00000066468	0.7131	
+CLPTM1L	HGNC:24308	MONDO:0005575	colorectal cancer	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0005575; ENSG00000049656	0.7069	
+SMAD6	HGNC:6772	MONDO:0005575	colorectal cancer	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0005575; ENSG00000137834	0.7028	
+CHRDL2	HGNC:24168	MONDO:0005575	colorectal cancer	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0005575; ENSG00000054938	0.7027	
+POLD1	HGNC:9175	MONDO:0012953	POLD1-related polyposis and colorectal cancer syndrome	subtype	Strong	Autosomal dominant	GenCC	Genomics England PanelApp; Labcorp Genetics (formerly Invitae)		Strong

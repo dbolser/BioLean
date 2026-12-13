@@ -1,0 +1,2 @@
+gene_symbol	hgnc_id	mondo_id	disease_title	match_scope	classification	moi	sources	submitters	score	mendelian
+FGFR3	HGNC:3690	MONDO:0007037	achondroplasia	exact	Definitive	AD; Autosomal dominant	ClinGen; GenCC	Ambry Genetics; ClinGen; G2P; Genomics England PanelApp; Labcorp Genetics (formerly Invitae); PanelApp Australia; Skeletal Disorders Gene Curation Expert Panel		Definitive

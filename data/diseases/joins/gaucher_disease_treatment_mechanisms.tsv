@@ -1,0 +1,6 @@
+parent_molecule_chembl_id	molecule_name	action_type	target_chembl_id	mechanism_of_action	pubmed_refs	other_refs
+CHEMBL1029	MIGLUSTAT	INHIBITOR	CHEMBL2063	Ceramide glucosyltransferase inhibitor		DailyMed:setid=817892d1-ee12-4632-85fc-57ccdf16d7b8#nlm34090-1
+CHEMBL1201632	IMIGLUCERASE	HYDROLYTIC ENZYME	CHEMBL2364176	Glucocerebroside hydrolytic enzyme		DailyMed:setid=df60f030-866b-4374-a31f-8ae3f6b45c38
+CHEMBL1201865	VELAGLUCERASE ALFA	HYDROLYTIC ENZYME	CHEMBL2364176	Glucocerebroside hydrolytic enzyme		DailyMed:setid=ca02f7a4-ae4f-43c1-a06a-259fe4fcf9cf
+CHEMBL1964120	TALIGLUCERASE ALFA	HYDROLYTIC ENZYME	CHEMBL2364176	Glucocerebroside hydrolytic enzyme		DailyMed:setid=fa3cbd5d-677c-4b19-9032-d9182cb69a83
+CHEMBL2110588	ELIGLUSTAT	INHIBITOR	CHEMBL2063	Ceramide glucosyltransferase inhibitor		FDA:label/2014/205494Orig1s000lbl.pdf

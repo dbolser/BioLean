@@ -1,0 +1,7 @@
+gene_symbol	hgnc_id	mondo_id	disease_title	match_scope	classification	moi	sources	submitters	score	mendelian
+GBA1	HGNC:4177	MONDO:0018150	Gaucher disease	exact	Definitive	AR; Autosomal recessive	ClinGen; GenCC	ClinGen; General Gene Curation Expert Panel; Myriad Women's Health; Natera		Definitive
+GBA1	HGNC:4177	MONDO:0011945	Gaucher disease perinatal lethal	subtype	Definitive	Autosomal recessive	GenCC	G2P; Genomics England PanelApp; Laboratory for Molecular Medicine		Definitive
+GBA1	HGNC:4177	MONDO:0009265	Gaucher disease type I	subtype	Strong	Autosomal recessive	GenCC	Genomics England PanelApp; Labcorp Genetics (formerly Invitae)		Strong
+GBA1	HGNC:4177	MONDO:0009266	Gaucher disease type II	subtype	Strong	Autosomal recessive	GenCC	Genomics England PanelApp		Strong
+GBA1	HGNC:4177	MONDO:0009267	Gaucher disease type III	subtype	Strong	Autosomal recessive	GenCC	Genomics England PanelApp		Strong
+GBA1	HGNC:4177	MONDO:0009268	Gaucher disease-ophthalmoplegia-cardiovascular calcification syndrome	subtype	Strong	Autosomal recessive	GenCC	Genomics England PanelApp		Strong

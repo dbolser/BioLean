@@ -1,10 +1,6 @@
 hpo_id	hpo_label	database_id	disease_name	match_scope	mondo_id	frequency	onset	evidence	reference
 HP:0006510	Chronic pulmonary obstruction	OMIM:606963	Pulmonary disease, chronic obstructive	exact	MONDO:0005002			TAS	OMIM:606963
-HP:0000961	Cyanosis	ORPHA:1928	Congenital lobar emphysema	subtype	MONDO:0007536	HP:0040282		TAS	ORPHA:1928
 HP:0001217	Clubbing	ORPHA:60033	Idiopathic bronchiectasis	subtype	MONDO:0018956	HP:0040284		TAS	ORPHA:60033
-HP:0001508	Failure to thrive	ORPHA:1928	Congenital lobar emphysema	subtype	MONDO:0007536	HP:0040283		TAS	ORPHA:1928
-HP:0001555	Asymmetry of the thorax	ORPHA:1928	Congenital lobar emphysema	subtype	MONDO:0007536	HP:0040283		TAS	ORPHA:1928
-HP:0001649	Tachycardia	ORPHA:1928	Congenital lobar emphysema	subtype	MONDO:0007536	HP:0040282		TAS	ORPHA:1928
 HP:0001658	Myocardial infarction	ORPHA:60033	Idiopathic bronchiectasis	subtype	MONDO:0018956	HP:0040283		TAS	ORPHA:60033
 HP:0001945	Fever	ORPHA:60033	Idiopathic bronchiectasis	subtype	MONDO:0018956	HP:0040283		TAS	ORPHA:60033
 HP:0002094	Dyspnea	ORPHA:1928	Congenital lobar emphysema	subtype	MONDO:0007536	HP:0040282		TAS	ORPHA:1928
@@ -12,8 +8,6 @@ HP:0002094	Dyspnea	ORPHA:60033	Idiopathic bronchiectasis	subtype	MONDO:0018956	H
 HP:0002097	Emphysema	OMIM:130700	Emphysema, hereditary pulmonary	subtype	MONDO:0007535			IEA	OMIM:130700
 HP:0002097	Emphysema	ORPHA:1928	Congenital lobar emphysema	subtype	MONDO:0007536	HP:0040281		TAS	ORPHA:1928
 HP:0002097	Emphysema	ORPHA:60033	Idiopathic bronchiectasis	subtype	MONDO:0018956	HP:0040283		TAS	ORPHA:60033
-HP:0002098	Respiratory distress	OMIM:130710	Emphysema, congenital lobar	subtype	MONDO:0007536			IEA	OMIM:130710
-HP:0002098	Respiratory distress	ORPHA:1928	Congenital lobar emphysema	subtype	MONDO:0007536	HP:0040281		TAS	ORPHA:1928
 HP:0002105	Hemoptysis	ORPHA:60033	Idiopathic bronchiectasis	subtype	MONDO:0018956	HP:0040282		TAS	ORPHA:60033
 HP:0002110	Bronchiectasis	OMIM:211400	Bronchiectasis with or without elevated sweat chloride 1	subtype	MONDO:0008887			TAS	OMIM:211400
 HP:0002110	Bronchiectasis	OMIM:604809	Panbronchiolitis, diffuse	subtype	MONDO:0011490			TAS	OMIM:604809
@@ -30,18 +24,10 @@ HP:0004469	Chronic bronchitis	OMIM:613021	Bronchiectasis with or without elevate
 HP:0004469	Chronic bronchitis	OMIM:613071	Bronchiectasis with or without elevated sweat chloride 3	subtype	MONDO:0013112			IEA	OMIM:613071
 HP:0005376	Recurrent Haemophilus influenzae infection	ORPHA:60033	Idiopathic bronchiectasis	subtype	MONDO:0018956	HP:0040282		TAS	ORPHA:60033
 HP:0006510	Chronic pulmonary obstruction	OMIM:130700	Emphysema, hereditary pulmonary	subtype	MONDO:0007535			IEA	OMIM:130700
-HP:0006539	Bronchial cartilage hypoplasia	OMIM:130710	Emphysema, congenital lobar	subtype	MONDO:0007536			IEA	OMIM:130710
-HP:0010978	Abnormality of immune system physiology	ORPHA:1928	Congenital lobar emphysema	subtype	MONDO:0007536	HP:0040282		TAS	ORPHA:1928
 HP:0011947	Respiratory tract infection	ORPHA:60033	Idiopathic bronchiectasis	subtype	MONDO:0018956	HP:0040281		TAS	ORPHA:60033
 HP:0011949	Acute infectious pneumonia	ORPHA:60033	Idiopathic bronchiectasis	subtype	MONDO:0018956	HP:0040283		TAS	ORPHA:60033
-HP:0011968	Feeding difficulties	ORPHA:1928	Congenital lobar emphysema	subtype	MONDO:0007536	HP:0040283		TAS	ORPHA:1928
-HP:0012092	Abnormality of exocrine pancreas physiology	OMIM:211400	Bronchiectasis with or without elevated sweat chloride 1	subtype	MONDO:0008887	0/2		PCS	PMID:16207733
-HP:0012092	Abnormality of exocrine pancreas physiology	OMIM:613021	Bronchiectasis with or without elevated sweat chloride 2	subtype	MONDO:0013087	0/1		PCS	PMID:19462466
-HP:0012236	Elevated sweat chloride	OMIM:211400	Bronchiectasis with or without elevated sweat chloride 1	subtype	MONDO:0008887	HP:0040283		TAS	OMIM:211400
-HP:0012236	Elevated sweat chloride	OMIM:613021	Bronchiectasis with or without elevated sweat chloride 2	subtype	MONDO:0013087	1/1		PCS	PMID:19462466
 HP:0012418	Hypoxemia	OMIM:604809	Panbronchiolitis, diffuse	subtype	MONDO:0011490			TAS	OMIM:604809
 HP:0012735	Cough	OMIM:604809	Panbronchiolitis, diffuse	subtype	MONDO:0011490			TAS	OMIM:604809
-HP:0030680	Abnormal cardiovascular system morphology	ORPHA:1928	Congenital lobar emphysema	subtype	MONDO:0007536	HP:0040283		TAS	ORPHA:1928
 HP:0030828	Wheezing	OMIM:604809	Panbronchiolitis, diffuse	subtype	MONDO:0011490			TAS	OMIM:604809
 HP:0030828	Wheezing	ORPHA:1928	Congenital lobar emphysema	subtype	MONDO:0007536	HP:0040282		TAS	ORPHA:1928
 HP:0030828	Wheezing	ORPHA:60033	Idiopathic bronchiectasis	subtype	MONDO:0018956	HP:0040282		TAS	ORPHA:60033
@@ -50,9 +36,5 @@ HP:0030830	Crackles	ORPHA:60033	Idiopathic bronchiectasis	subtype	MONDO:0018956	
 HP:0030831	Rhonchi	OMIM:604809	Panbronchiolitis, diffuse	subtype	MONDO:0011490			TAS	OMIM:604809
 HP:0030877	Reduced FEV1/FVC ratio	ORPHA:60033	Idiopathic bronchiectasis	subtype	MONDO:0018956	HP:0040282		TAS	ORPHA:60033
 HP:0031245	Productive cough	ORPHA:60033	Idiopathic bronchiectasis	subtype	MONDO:0018956	HP:0040281		TAS	ORPHA:60033
-HP:0100501	Recurrent bronchiolitis	OMIM:613021	Bronchiectasis with or without elevated sweat chloride 2	subtype	MONDO:0013087	1/1		PCS	PMID:19462466
 HP:0100749	Chest pain	ORPHA:60033	Idiopathic bronchiectasis	subtype	MONDO:0018956	HP:0040282		TAS	ORPHA:60033
-HP:0100750	Atelectasis	ORPHA:1928	Congenital lobar emphysema	subtype	MONDO:0007536	HP:0040283		TAS	ORPHA:1928
 HP:0100812	Halitosis	ORPHA:60033	Idiopathic bronchiectasis	subtype	MONDO:0018956	HP:0040283		TAS	ORPHA:60033
-HP:6000012	Mediastinal shift	ORPHA:1928	Congenital lobar emphysema	subtype	MONDO:0007536	HP:0040282		TAS	ORPHA:1928
-HP:6000100	Hyperpolarized transepithelial nasal potential difference	OMIM:613021	Bronchiectasis with or without elevated sweat chloride 2	subtype	MONDO:0013087	0/1		PCS	PMID:19462466

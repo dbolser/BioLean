@@ -1,4 +1,5 @@
 target_chembl_id	pref_name	target_type	organism	tax_id	accessions	genes
+CHEMBL1075094	Nuclear factor erythroid 2-related factor 2	SINGLE PROTEIN	Homo sapiens	9606	Q16236	NFE2L2
 CHEMBL1075319	Transient receptor potential cation channel subfamily M member 8	SINGLE PROTEIN	Homo sapiens	9606	Q7Z2W7	TRPM8
 CHEMBL1169598	Polymerase acidic protein	SINGLE PROTEIN	Influenza A virus (A/Puerto Rico/8/1934(H1N1))	211044	P03433	PA
 CHEMBL1169600	Interleukin-5	SINGLE PROTEIN	Homo sapiens	9606	P05113	IL5
@@ -7,6 +8,7 @@ CHEMBL1697671	Placenta growth factor	SINGLE PROTEIN	Homo sapiens	9606	P49763	PGF
 CHEMBL1777	Cytochrome b	SINGLE PROTEIN	Plasmodium falciparum	5833	Q02768	MT-CYB
 CHEMBL1783	Vascular endothelial growth factor A, long form	SINGLE PROTEIN	Homo sapiens	9606	P15692	VEGFA
 CHEMBL1784	Glucagon-like peptide 1 receptor	SINGLE PROTEIN	Homo sapiens	9606	P43220	GLP1R
+CHEMBL1795	Atrial natriuretic peptide receptor 2	SINGLE PROTEIN	Homo sapiens	9606	P20594	NPR2
 CHEMBL1798	Cysteinyl leukotriene receptor 1	SINGLE PROTEIN	Homo sapiens	9606	Q9Y271	CYSLTR1
 CHEMBL1801	Plasminogen	SINGLE PROTEIN	Homo sapiens	9606	P00747	PLG
 CHEMBL1806	DNA topoisomerase 2-alpha	SINGLE PROTEIN	Homo sapiens	9606	P11388	TOP2A
@@ -60,6 +62,7 @@ CHEMBL2051	Neuraminidase	SINGLE PROTEIN	Influenza A virus (A/Puerto Rico/8/1934(
 CHEMBL2052	Matrix protein 2	SINGLE PROTEIN	Influenza A virus (A/Udorn/307/1972(H3N2))	381517	P0DOF8	M
 CHEMBL2058	B-lymphocyte antigen CD20	SINGLE PROTEIN	Homo sapiens	9606	P11836	MS4A1
 CHEMBL2062	Ryanodine receptor 3	SINGLE PROTEIN	Homo sapiens	9606	Q15413	RYR3
+CHEMBL2063	Ceramide glucosyltransferase	SINGLE PROTEIN	Homo sapiens	9606	Q16739	UGCG
 CHEMBL2068	Ephrin type-A receptor 2	SINGLE PROTEIN	Homo sapiens	9606	P29317	EPHA2
 CHEMBL2069156	Kelch-like ECH-associated protein 1	SINGLE PROTEIN	Homo sapiens	9606	Q14145	KEAP1
 CHEMBL2074	Maltase-glucoamylase	SINGLE PROTEIN	Homo sapiens	9606	O43451	MGAM
@@ -127,6 +130,7 @@ CHEMBL2363135	Bacterial 70S ribosome	PROTEIN NUCLEIC-ACID COMPLEX	Bacteria	2	P02
 CHEMBL2363965	70S ribosome	PROTEIN NUCLEIC-ACID COMPLEX	Mycobacterium tuberculosis	1773	P9WH25; P9WH27; P9WH29; P9WH31; P9WH33; P9WH35; P9WH37; P9WH39; P9WH41; P9WH43; P9WH45; P9WH47; P9WH49; P9WH51; P9WH53; P9WH55; P9WH57; P9WH59; P9WH61; P9WH63; P9WH65; P9WH67; P9WH79; P9WH81; P9WH83; P9WH85; P9WH87; P9WH89; P9WH91; P9WH93; P9WH95; P9WH97; P9WH99; P9WHA1; P9WHA3; P9WHA5; P9WHA7; P9WHA9; P9WHB1; P9WHB3; P9WHB5; P9WHB7; P9WHB9; P9WHC1; P9WHC3; P9WHC5; P9WHC7; P9WHC9; P9WHD1; P9WHD3; P9WHD5; P9WHD7; P9WHD9; P9WHE1; P9WHE3; P9WHE5; P9WHE7	rplA; rplB; rplC; rplD; rplE; rplF; rplI; rplJ; rplK; rplL; rplM; rplN; rplO; rplP; rplQ; rplR; rplS; rplT; rplU; rplV; rplW; rplX; rplY; rpmA; rpmB1; rpmB2; rpmC; rpmD; rpmE; rpmF; rpmG1; rpmG2; rpmH; rpmI; rpmJ; rpsA; rpsB; rpsC; rpsD; rpsE; rpsF; rpsG; rpsH; rpsI; rpsJ; rpsK; rpsL; rpsM; rpsN; rpsO; rpsP; rpsQ; rpsR1; rpsR2; rpsS; rpsT; rpsZ
 CHEMBL2364022	70S ribosome	PROTEIN NUCLEIC-ACID COMPLEX	Pseudomonas aeruginosa	287	O52759; O52761; O82850; P29436; Q9HTN8; Q9HTN9; Q9HUD0; Q9HUM9; Q9HUN0; Q9HUN2; Q9HV58; Q9HVC4; Q9HVL6; Q9HVL7; Q9HVM1; Q9HVY2; Q9HVY3; Q9HWC5; Q9HWC6; Q9HWC7; Q9HWC8; Q9HWD0; Q9HWD1; Q9HWD4; Q9HWD5; Q9HWD6; Q9HWD7; Q9HWD8; Q9HWD9; Q9HWE0; Q9HWE1; Q9HWE2; Q9HWE3; Q9HWE4; Q9HWE5; Q9HWE6; Q9HWE7; Q9HWE8; Q9HWE9; Q9HWF0; Q9HWF1; Q9HWF2; Q9HWF3; Q9HWF4; Q9HWF6; Q9HWF7; Q9HWF8; Q9HXP9; Q9HXQ2; Q9HY25; Q9HY26; Q9HZ71; Q9HZN4; Q9I0A1; Q9I0A2; Q9I5V8	rplA; rplB; rplC; rplD; rplE; rplF; rplI; rplJ; rplK; rplL; rplM; rplN; rplO; rplP; rplQ; rplR; rplS; rplT; rplU; rplV; rplW; rplX; rplY; rpmA; rpmB; rpmC; rpmD; rpmE; rpmE2; rpmF; rpmG; rpmH; rpmI; rpmJ; rpmJ2; rpsA; rpsB; rpsC; rpsD; rpsE; rpsF; rpsG; rpsH; rpsI; rpsJ; rpsK; rpsL; rpsM; rpsN; rpsO; rpsP; rpsQ; rpsR; rpsS; rpsT; rpsU
 CHEMBL2364031	Cell membrane	SUBCELLULAR	Bacteria	2		
+CHEMBL2364039	Cystine	SMALL MOLECULE	Homo sapiens	9606		
 CHEMBL2364155	Interleukin-6 receptor subunit alpha	SINGLE PROTEIN	Homo sapiens	9606	P08887	IL6R
 CHEMBL2364156	T-lymphocyte activation antigen CD86	SINGLE PROTEIN	Homo sapiens	9606	P42081	CD86
 CHEMBL2364157	T-lymphocyte activation antigen CD80	SINGLE PROTEIN	Homo sapiens	9606	P33681	CD80
@@ -137,10 +141,12 @@ CHEMBL2364167	Interleukin-2 receptor	PROTEIN COMPLEX	Homo sapiens	9606	P01589; P
 CHEMBL2364170	Interferon alpha/beta receptor	PROTEIN COMPLEX	Homo sapiens	9606	P17181; P48551	IFNAR1; IFNAR2
 CHEMBL2364171	Interferon gamma receptor	PROTEIN COMPLEX	Homo sapiens	9606	P15260; P38484	IFNGR1; IFNGR2
 CHEMBL2364175	Bile acids	SMALL MOLECULE	Homo sapiens	9606		
+CHEMBL2364176	Glucocerebroside	SMALL MOLECULE	Homo sapiens	9606		
 CHEMBL2364186	Major intermediate early region 2 mRNA	NUCLEIC-ACID	Human betaherpesvirus 5	10359		
 CHEMBL2364668	Dihydropteroate synthase	SINGLE PROTEIN	Bacteria	2	P0AC13	folP
 CHEMBL2364672	Bacterial DNA-directed RNA polymerase	PROTEIN COMPLEX	Bacteria	2	P0A7Z4; P0A800; P0A8T7; P0A8V2	rpoA; rpoB; rpoC; rpoZ
 CHEMBL2364675	Cytochrome P450 3A	PROTEIN FAMILY	Homo sapiens	9606	P08684; P20815; P24462; Q9HB55	CYP3A4; CYP3A43; CYP3A5; CYP3A7
+CHEMBL2366040	Globotriosylceramide	SMALL MOLECULE	Homo sapiens	9606		
 CHEMBL2366042	DNA	NUCLEIC-ACID	Human alphaherpesvirus 1	10298		
 CHEMBL2366504	Structural capsid protein	SINGLE PROTEIN	Human immunodeficiency virus 1	11676	Q76129	gag
 CHEMBL239	Peroxisome proliferator-activated receptor alpha	SINGLE PROTEIN	Homo sapiens	9606	Q07869	PPARA
@@ -150,6 +156,7 @@ CHEMBL245	Muscarinic acetylcholine receptor M3	SINGLE PROTEIN	Homo sapiens	9606	
 CHEMBL247	Human immunodeficiency virus type 1 reverse transcriptase	SINGLE PROTEIN	Human immunodeficiency virus 1	11676	Q72547	pol
 CHEMBL2487	Amyloid-beta precursor protein	SINGLE PROTEIN	Homo sapiens	9606	P05067	APP
 CHEMBL251	Adenosine receptor A2a	SINGLE PROTEIN	Homo sapiens	9606	P29274	ADORA2A
+CHEMBL2524	Alpha-galactosidase A	SINGLE PROTEIN	Homo sapiens	9606	P06280	GLA
 CHEMBL2608	Lysosomal alpha-glucosidase	SINGLE PROTEIN	Homo sapiens	9606	P10253	GAA
 CHEMBL274	C-C chemokine receptor type 5	SINGLE PROTEIN	Homo sapiens	9606	P51681	CCR5
 CHEMBL2754	T-cell surface glycoprotein CD4	SINGLE PROTEIN	Homo sapiens	9606	P01730	CD4
@@ -195,12 +202,14 @@ CHEMBL4296171	Phenylalanine	SMALL MOLECULE	Homo sapiens	9606
 CHEMBL4331	Hemoglobin subunit beta	SINGLE PROTEIN	Homo sapiens	9606	P68871	HBB
 CHEMBL4333	Sphingosine 1-phosphate receptor 1	SINGLE PROTEIN	Homo sapiens	9606	P21453	S1PR1
 CHEMBL4383	Gastric inhibitory polypeptide receptor	SINGLE PROTEIN	Homo sapiens	9606	P48546	GIPR
+CHEMBL4495553	High mannose oligosaccharides	OLIGOSACCHARIDE	Homo sapiens	9606		
 CHEMBL4588	Neutrophil collagenase	SINGLE PROTEIN	Homo sapiens	9606	P22894	MMP8
 CHEMBL4630662	PCSK9 mRNA	NUCLEIC-ACID	Homo sapiens	9606	ENSG00000169174	
 CHEMBL4794	Transient receptor potential cation channel subfamily V member 1	SINGLE PROTEIN	Homo sapiens	9606	Q8NER1	TRPV1
 CHEMBL4979	Sodium/glucose cotransporter 1	SINGLE PROTEIN	Homo sapiens	9606	P13866	SLC5A1
 CHEMBL5122	Discoidin domain-containing receptor 2	SINGLE PROTEIN	Homo sapiens	9606	Q16832	DDR2
 CHEMBL5145	Serine/threonine-protein kinase B-raf	SINGLE PROTEIN	Homo sapiens	9606	P15056	BRAF
+CHEMBL5303722	ABCD1	NUCLEIC-ACID	Homo sapiens	9606	ENSG00000101986	
 CHEMBL5308521	Surface antigen (HBsAg)	SINGLE PROTEIN	Hepatitis B virus	10407	Q81158	
 CHEMBL5378	P-selectin	SINGLE PROTEIN	Homo sapiens	9606	P16109	SELP
 CHEMBL5498502	BCL11 transcription factor A	SINGLE PROTEIN	Homo sapiens	9606	Q9H165	BCL11A

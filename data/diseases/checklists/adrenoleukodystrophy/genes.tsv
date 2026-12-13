@@ -1,0 +1,3 @@
+gene_symbol	hgnc_id	mondo_id	disease_title	match_scope	classification	moi	sources	submitters	score	mendelian
+ABCD1	HGNC:61	MONDO:0018544	adrenoleukodystrophy	exact	Definitive	X-linked; X-linked recessive; XL	ClinGen; GenCC	ClinGen; G2P; Labcorp Genetics (formerly Invitae); Natera; PanelApp Australia; Peroxisomal Disorders Gene Curation Expert Panel		Definitive
+ABCD1	HGNC:61	MONDO:0010247	X-linked cerebral adrenoleukodystrophy	subtype	Definitive	X-linked	GenCC	Laboratory for Molecular Medicine		Definitive

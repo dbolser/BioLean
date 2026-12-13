@@ -1,2 +1,0 @@
-gene_symbol	hgnc_id	mondo_id	disease_title	match_scope	classification	moi	sources	submitters	score
-SERPINA1	HGNC:8941	MONDO:0004849	pulmonary emphysema	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0004849; ENSG00000197249	0.8977

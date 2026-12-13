@@ -1,0 +1,110 @@
+hpo_id	hpo_label	database_id	disease_name	match_scope	mondo_id	frequency	onset	evidence	reference
+HP:0000083	Renal insufficiency	OMIM:301500	Fabry disease	exact	MONDO:0010526	134/699	HP:0011462	PCS	PMID:19473999
+HP:0000083	Renal insufficiency	ORPHA:324	Fabry disease	exact	MONDO:0010526	HP:0040281		TAS	ORPHA:324
+HP:0000091	Abnormal renal tubule morphology	ORPHA:324	Fabry disease	exact	MONDO:0010526	HP:0040282		TAS	ORPHA:324
+HP:0000093	Proteinuria	OMIM:301500	Fabry disease	exact	MONDO:0010526	332/699		PCS	PMID:19473999
+HP:0000093	Proteinuria	ORPHA:324	Fabry disease	exact	MONDO:0010526	HP:0040282		TAS	ORPHA:324
+HP:0000100	Nephrotic syndrome	ORPHA:324	Fabry disease	exact	MONDO:0010526	HP:0040281		TAS	ORPHA:324
+HP:0000112	Nephropathy	ORPHA:324	Fabry disease	exact	MONDO:0010526	HP:0040282		TAS	ORPHA:324
+HP:0000179	Thick lower lip vermilion	ORPHA:324	Fabry disease	exact	MONDO:0010526	HP:0040282		TAS	ORPHA:324
+HP:0000280	Coarse facial features	ORPHA:324	Fabry disease	exact	MONDO:0010526	HP:0040282		TAS	ORPHA:324
+HP:0000360	Tinnitus	ORPHA:324	Fabry disease	exact	MONDO:0010526	HP:0040282		TAS	ORPHA:324
+HP:0000365	Hearing impairment	ORPHA:324	Fabry disease	exact	MONDO:0010526	HP:0040281		TAS	ORPHA:324
+HP:0000407	Sensorineural hearing impairment	ORPHA:324	Fabry disease	exact	MONDO:0010526	HP:0040283		TAS	ORPHA:324
+HP:0000518	Cataract	ORPHA:324	Fabry disease	exact	MONDO:0010526	HP:0040282		TAS	ORPHA:324
+HP:0000524	Conjunctival telangiectasia	ORPHA:324	Fabry disease	exact	MONDO:0010526	HP:0040281		TAS	ORPHA:324
+HP:0000648	Optic atrophy	ORPHA:324	Fabry disease	exact	MONDO:0010526	HP:0040282		TAS	ORPHA:324
+HP:0000708	Atypical behavior	ORPHA:324	Fabry disease	exact	MONDO:0010526	HP:0040282		TAS	ORPHA:324
+HP:0000716	Depression	ORPHA:324	Fabry disease	exact	MONDO:0010526	HP:0040283		TAS	ORPHA:324
+HP:0000739	Anxiety	ORPHA:324	Fabry disease	exact	MONDO:0010526	HP:0040283		TAS	ORPHA:324
+HP:0000790	Hematuria	ORPHA:324	Fabry disease	exact	MONDO:0010526	HP:0040281		TAS	ORPHA:324
+HP:0000822	Hypertension	OMIM:301500	Fabry disease	exact	MONDO:0010526			IEA	OMIM:301500
+HP:0000822	Hypertension	ORPHA:324	Fabry disease	exact	MONDO:0010526	HP:0040283		TAS	ORPHA:324
+HP:0000823	Delayed puberty	OMIM:301500	Fabry disease	exact	MONDO:0010526			IEA	OMIM:301500
+HP:0000823	Delayed puberty	ORPHA:324	Fabry disease	exact	MONDO:0010526	HP:0040282		TAS	ORPHA:324
+HP:0000873	Diabetes insipidus	ORPHA:324	Fabry disease	exact	MONDO:0010526	HP:0040283		TAS	ORPHA:324
+HP:0000962	Hyperkeratosis	ORPHA:324	Fabry disease	exact	MONDO:0010526	HP:0040281		TAS	ORPHA:324
+HP:0000966	Hypohidrosis	OMIM:301500	Fabry disease	exact	MONDO:0010526			IEA	OMIM:301500
+HP:0000966	Hypohidrosis	ORPHA:324	Fabry disease	exact	MONDO:0010526	HP:0040281		TAS	ORPHA:324
+HP:0000975	Hyperhidrosis	ORPHA:324	Fabry disease	exact	MONDO:0010526	HP:0040284		TAS	ORPHA:324
+HP:0001004	Lymphedema	OMIM:301500	Fabry disease	exact	MONDO:0010526			IEA	OMIM:301500
+HP:0001004	Lymphedema	ORPHA:324	Fabry disease	exact	MONDO:0010526	HP:0040283		TAS	ORPHA:324
+HP:0001014	Angiokeratoma	OMIM:301500	Fabry disease	exact	MONDO:0010526			IEA	OMIM:301500
+HP:0001014	Angiokeratoma	ORPHA:324	Fabry disease	exact	MONDO:0010526	HP:0040281		TAS	ORPHA:324
+HP:0001071	Angiokeratoma corporis diffusum	OMIM:301500	Fabry disease	exact	MONDO:0010526			PCS	PMID:8993949
+HP:0001131	Corneal dystrophy	OMIM:301500	Fabry disease	exact	MONDO:0010526			IEA	OMIM:301500
+HP:0001131	Corneal dystrophy	ORPHA:324	Fabry disease	exact	MONDO:0010526	HP:0040281		TAS	ORPHA:324
+HP:0001155	Abnormality of the hand	OMIM:301500	Fabry disease	exact	MONDO:0010526			IEA	OMIM:301500
+HP:0001250	Seizure	OMIM:301500	Fabry disease	exact	MONDO:0010526			IEA	OMIM:301500
+HP:0001250	Seizure	ORPHA:324	Fabry disease	exact	MONDO:0010526	HP:0040283		TAS	ORPHA:324
+HP:0001297	Stroke	ORPHA:324	Fabry disease	exact	MONDO:0010526	HP:0040283		TAS	ORPHA:324
+HP:0001369	Arthritis	ORPHA:324	Fabry disease	exact	MONDO:0010526	HP:0040281		TAS	ORPHA:324
+HP:0001482	Subcutaneous nodule	ORPHA:324	Fabry disease	exact	MONDO:0010526	HP:0040281		TAS	ORPHA:324
+HP:0001635	Congestive heart failure	OMIM:301500	Fabry disease	exact	MONDO:0010526			IEA	OMIM:301500
+HP:0001635	Congestive heart failure	ORPHA:324	Fabry disease	exact	MONDO:0010526	HP:0040281		TAS	ORPHA:324
+HP:0001637	Abnormal myocardium morphology	ORPHA:324	Fabry disease	exact	MONDO:0010526	HP:0040283		TAS	ORPHA:324
+HP:0001639	Hypertrophic cardiomyopathy	ORPHA:324	Fabry disease	exact	MONDO:0010526	HP:0040283		TAS	ORPHA:324
+HP:0001646	Abnormal aortic valve morphology	ORPHA:324	Fabry disease	exact	MONDO:0010526	HP:0040282		TAS	ORPHA:324
+HP:0001653	Mitral regurgitation	ORPHA:324	Fabry disease	exact	MONDO:0010526	HP:0040282		TAS	ORPHA:324
+HP:0001658	Myocardial infarction	OMIM:301500	Fabry disease	exact	MONDO:0010526			IEA	OMIM:301500
+HP:0001678	Atrioventricular block	ORPHA:324	Fabry disease	exact	MONDO:0010526	HP:0040282		TAS	ORPHA:324
+HP:0001681	Angina pectoris	OMIM:301500	Fabry disease	exact	MONDO:0010526			IEA	OMIM:301500
+HP:0001681	Angina pectoris	ORPHA:324	Fabry disease	exact	MONDO:0010526	HP:0040283		TAS	ORPHA:324
+HP:0001712	Left ventricular hypertrophy	OMIM:301500	Fabry disease	exact	MONDO:0010526	284/699		PCS	PMID:19473999
+HP:0001712	Left ventricular hypertrophy	ORPHA:324	Fabry disease	exact	MONDO:0010526	HP:0040283		TAS	ORPHA:324
+HP:0001903	Anemia	OMIM:301500	Fabry disease	exact	MONDO:0010526			IEA	OMIM:301500
+HP:0001903	Anemia	ORPHA:324	Fabry disease	exact	MONDO:0010526	HP:0040281		TAS	ORPHA:324
+HP:0001945	Fever	ORPHA:324	Fabry disease	exact	MONDO:0010526	HP:0040283		TAS	ORPHA:324
+HP:0002013	Vomiting	OMIM:301500	Fabry disease	exact	MONDO:0010526			IEA	OMIM:301500
+HP:0002014	Diarrhea	OMIM:301500	Fabry disease	exact	MONDO:0010526			IEA	OMIM:301500
+HP:0002017	Nausea and vomiting	ORPHA:324	Fabry disease	exact	MONDO:0010526	HP:0040282		TAS	ORPHA:324
+HP:0002018	Nausea	OMIM:301500	Fabry disease	exact	MONDO:0010526			IEA	OMIM:301500
+HP:0002024	Malabsorption	ORPHA:324	Fabry disease	exact	MONDO:0010526	HP:0040281		TAS	ORPHA:324
+HP:0002027	Abdominal pain	OMIM:301500	Fabry disease	exact	MONDO:0010526			IEA	OMIM:301500
+HP:0002027	Abdominal pain	ORPHA:324	Fabry disease	exact	MONDO:0010526	HP:0040281		TAS	ORPHA:324
+HP:0002039	Anorexia	ORPHA:324	Fabry disease	exact	MONDO:0010526	HP:0040282		TAS	ORPHA:324
+HP:0002046	Heat intolerance	ORPHA:324	Fabry disease	exact	MONDO:0010526	HP:0040282		TAS	ORPHA:324
+HP:0002093	Respiratory insufficiency	ORPHA:324	Fabry disease	exact	MONDO:0010526	HP:0040283		TAS	ORPHA:324
+HP:0002094	Dyspnea	ORPHA:324	Fabry disease	exact	MONDO:0010526	HP:0040283		TAS	ORPHA:324
+HP:0002097	Emphysema	ORPHA:324	Fabry disease	exact	MONDO:0010526	HP:0040282		TAS	ORPHA:324
+HP:0002321	Vertigo	ORPHA:324	Fabry disease	exact	MONDO:0010526	HP:0040283		TAS	ORPHA:324
+HP:0002326	Transient ischemic attack	OMIM:301500	Fabry disease	exact	MONDO:0010526	60/699	HP:0003596	PCS	PMID:19473999
+HP:0002326	Transient ischemic attack	ORPHA:324	Fabry disease	exact	MONDO:0010526	HP:0040281		TAS	ORPHA:324
+HP:0002376	Developmental regression	ORPHA:324	Fabry disease	exact	MONDO:0010526	HP:0040283		TAS	ORPHA:324
+HP:0002380	Fasciculations	OMIM:301500	Fabry disease	exact	MONDO:0010526			IEA	OMIM:301500
+HP:0002571	Achalasia	ORPHA:324	Fabry disease	exact	MONDO:0010526	HP:0040283		TAS	ORPHA:324
+HP:0002823	Abnormal femur morphology	ORPHA:324	Fabry disease	exact	MONDO:0010526	HP:0040283		TAS	ORPHA:324
+HP:0002829	Arthralgia	ORPHA:324	Fabry disease	exact	MONDO:0010526	HP:0040281		TAS	ORPHA:324
+HP:0003077	Hyperlipidemia	ORPHA:324	Fabry disease	exact	MONDO:0010526	HP:0040282		TAS	ORPHA:324
+HP:0003119	Abnormal circulating lipid concentration	ORPHA:324	Fabry disease	exact	MONDO:0010526	HP:0040282		TAS	ORPHA:324
+HP:0003326	Myalgia	ORPHA:324	Fabry disease	exact	MONDO:0010526	HP:0040281		TAS	ORPHA:324
+HP:0003394	Muscle spasm	OMIM:301500	Fabry disease	exact	MONDO:0010526			IEA	OMIM:301500
+HP:0003401	Paresthesia	OMIM:301500	Fabry disease	exact	MONDO:0010526			IEA	OMIM:301500
+HP:0003546	Exercise intolerance	ORPHA:324	Fabry disease	exact	MONDO:0010526	HP:0040282		TAS	ORPHA:324
+HP:0004306	Abnormal endocardium morphology	ORPHA:324	Fabry disease	exact	MONDO:0010526	HP:0040283		TAS	ORPHA:324
+HP:0004322	Short stature	ORPHA:324	Fabry disease	exact	MONDO:0010526	HP:0040282		TAS	ORPHA:324
+HP:0004343	Abnormal glycosphingolipid metabolism	ORPHA:324	Fabry disease	exact	MONDO:0010526	HP:0040281		TAS	ORPHA:324
+HP:0004349	Reduced bone mineral density	ORPHA:324	Fabry disease	exact	MONDO:0010526	HP:0040283		TAS	ORPHA:324
+HP:0005144	Ventricular septal hypertrophy	OMIM:301500	Fabry disease	exact	MONDO:0010526			PCS	PMID:19473999
+HP:0006510	Chronic pulmonary obstruction	ORPHA:324	Fabry disease	exact	MONDO:0010526	HP:0040283		TAS	ORPHA:324
+HP:0006536	Airway obstruction	OMIM:301500	Fabry disease	exact	MONDO:0010526			IEA	OMIM:301500
+HP:0007957	Corneal opacity	ORPHA:324	Fabry disease	exact	MONDO:0010526	HP:0040281		TAS	ORPHA:324
+HP:0011675	Arrhythmia	OMIM:301500	Fabry disease	exact	MONDO:0010526			IEA	OMIM:301500
+HP:0011675	Arrhythmia	ORPHA:324	Fabry disease	exact	MONDO:0010526	HP:0040283		TAS	ORPHA:324
+HP:0011710	Bundle branch block	ORPHA:324	Fabry disease	exact	MONDO:0010526	HP:0040282		TAS	ORPHA:324
+HP:0012332	Abnormal autonomic nervous system physiology	OMIM:301500	Fabry disease	exact	MONDO:0010526			IEA	OMIM:301500
+HP:0012378	Fatigue	ORPHA:324	Fabry disease	exact	MONDO:0010526	HP:0040281		TAS	ORPHA:324
+HP:0012532	Chronic pain	ORPHA:324	Fabry disease	exact	MONDO:0010526	HP:0040282		TAS	ORPHA:324
+HP:0012702	Tenesmus	OMIM:301500	Fabry disease	exact	MONDO:0010526			TAS	OMIM:301500
+HP:0031006	Acroparesthesia	ORPHA:324	Fabry disease	exact	MONDO:0010526	HP:0040282		TAS	ORPHA:324
+HP:0032567	Lipiduria	OMIM:301500	Fabry disease	exact	MONDO:0010526			PCS	PMID:26124059
+HP:0032568	Urinary mulberry cells	OMIM:301500	Fabry disease	exact	MONDO:0010526		HP:0003584	PCS	PMID:28593486
+HP:0033595	Elevated circulating globotriaosylceramide concentration	OMIM:301500	Fabry disease	exact	MONDO:0010526			PCS	PMID:17073606
+HP:0033595	Elevated circulating globotriaosylceramide concentration	ORPHA:324	Fabry disease	exact	MONDO:0010526	HP:0040281		TAS	ORPHA:324
+HP:0034864	Decreased alpha-galactosidase A activity	OMIM:301500	Fabry disease	exact	MONDO:0010526			TAS	OMIM:301500
+HP:0034864	Decreased alpha-galactosidase A activity	ORPHA:324	Fabry disease	exact	MONDO:0010526	HP:0040281		TAS	ORPHA:324
+HP:0100543	Cognitive impairment	ORPHA:324	Fabry disease	exact	MONDO:0010526	HP:0040282		TAS	ORPHA:324
+HP:0100579	Mucosal telangiectasiae	ORPHA:324	Fabry disease	exact	MONDO:0010526	HP:0040281		TAS	ORPHA:324
+HP:0100585	Telangiectasia of the skin	ORPHA:324	Fabry disease	exact	MONDO:0010526	HP:0040281		TAS	ORPHA:324
+HP:0100820	Glomerulopathy	ORPHA:324	Fabry disease	exact	MONDO:0010526	HP:0040283		TAS	ORPHA:324
+HP:0500008	Cornea verticillata	ORPHA:324	Fabry disease	exact	MONDO:0010526	HP:0040282		TAS	ORPHA:324

@@ -1,0 +1,2 @@
+gene_symbol	hgnc_id	mondo_id	disease_title	match_scope	classification	moi	sources	submitters	score	mendelian
+MAN2B1	HGNC:6826	MONDO:0009561	alpha-mannosidosis	exact	Definitive	AR; Autosomal recessive	ClinGen; GenCC	ClinGen; G2P; Genomics England PanelApp; Labcorp Genetics (formerly Invitae); Laboratory for Molecular Medicine; Lysosomal Diseases Gene Curation Expert Panel; Myriad Women's Health; Natera; PanelApp Australia		Definitive

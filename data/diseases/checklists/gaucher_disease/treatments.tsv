@@ -1,0 +1,6 @@
+parent_molecule_chembl_id	molecule_name	max_phase_for_ind	mesh_id	mesh_heading	efo_id	ref_types	refs
+CHEMBL2110588	ELIGLUSTAT	4.0	MESH:D005776	Gaucher Disease	MONDO:0018150; Orphanet:77259; Orphanet:77261	ClinicalTrials; DailyMed; EMA	EMA:EMEA/H/C/003724
+CHEMBL1201632	IMIGLUCERASE	4.0	MESH:D005776	Gaucher Disease	MONDO:0018150; Orphanet:77259; Orphanet:77261	ClinicalTrials; DailyMed; EMA	EMA:EMEA/H/C/000157
+CHEMBL1029	MIGLUSTAT	4.0	MESH:D005776	Gaucher Disease	MONDO:0018150; Orphanet:77259	ClinicalTrials; DailyMed; EMA	EMA:EMEA/H/C/000435; EMA:EMEA/H/C/004904
+CHEMBL1964120	TALIGLUCERASE ALFA	4.0	MESH:D005776	Gaucher Disease	MONDO:0018150	ClinicalTrials; DailyMed	
+CHEMBL1201865	VELAGLUCERASE ALFA	4.0	MESH:D005776	Gaucher Disease	MONDO:0018150	ClinicalTrials; DailyMed; EMA	EMA:EMEA/H/C/001249

@@ -1,0 +1,2 @@
+parent_molecule_chembl_id	molecule_name	max_phase_for_ind	mesh_id	mesh_heading	efo_id	ref_types	refs
+CHEMBL4298010	VELMANASE ALFA	4.0	MESH:D008363	alpha-Mannosidosis	MONDO:0009561	ClinicalTrials; EMA; FDA; USAN	EMA:EMEA/H/C/003922; FDA:label/2023/761278s000lbl.pdf

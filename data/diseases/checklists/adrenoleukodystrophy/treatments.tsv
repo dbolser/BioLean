@@ -1,0 +1,2 @@
+parent_molecule_chembl_id	molecule_name	max_phase_for_ind	mesh_id	mesh_heading	efo_id	ref_types	refs
+CHEMBL4594333	ELIVALDOGENE AUTOTEMCEL	4.0	MESH:D000326	Adrenoleukodystrophy	Orphanet:43	EMA; USAN	EMA:EMEA/H/C/003690

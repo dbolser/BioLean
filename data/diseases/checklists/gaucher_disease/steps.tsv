@@ -1,0 +1,22 @@
+step_index	name	biological_scale	cell_types	locations	biological_processes	downstream_targets	dismech_file	dismech_match
+1	GBA1 Mutation					Glucocerebrosidase Deficiency	Gaucher_Disease.yaml	exact
+2	Glucocerebrosidase Deficiency					Impaired Sphingolipid Catabolism; Neuronal Glycosphingolipid Accumulation; GBA1-Associated Alpha-Synuclein Proteostasis; Stromal Inflammatory Secretome	Gaucher_Disease.yaml	exact
+3	Impaired Sphingolipid Catabolism				GO:0030149|sphingolipid catabolic process	Glucocerebroside Accumulation in Macrophages; Glucosylsphingosine Accumulation	Gaucher_Disease.yaml	exact
+4	Glucocerebroside Accumulation in Macrophages		CL:0000235|macrophage			Gaucher Cell Formation; Complement C5aR1 Activation; Mincle-Dependent Lipid Sensing	Gaucher_Disease.yaml	exact
+5	Gaucher Cell Formation		CL:0000235|macrophage		GO:0042116|macrophage activation	Visceral Reticuloendothelial Infiltration; Bone Marrow Infiltration; Macrophage Inflammatory Mediator Release; Bone Infarction	Gaucher_Disease.yaml	exact
+6	Visceral Reticuloendothelial Infiltration			UBERON:0002106|spleen; UBERON:0002107|liver		Hepatomegaly; Splenomegaly; Failure to Thrive; Splenic Sequestration	Gaucher_Disease.yaml	exact
+7	Bone Marrow Infiltration			UBERON:0002371|bone marrow	GO:0030097|hemopoiesis	Thrombocytopenia; Anemia; Fatigue	Gaucher_Disease.yaml	exact
+8	Macrophage Inflammatory Mediator Release		CL:0000235|macrophage		GO:0006954|inflammatory response; GO:0042116|macrophage activation	Bone Remodeling Imbalance	Gaucher_Disease.yaml	exact
+9	Glucosylsphingosine Accumulation				GO:0030149|sphingolipid catabolic process	Neuronal Dysfunction and Loss; Bone Remodeling Imbalance; Lysolipid-Reactive B-Cell Stimulation	Gaucher_Disease.yaml	exact
+10	Bone Remodeling Imbalance			UBERON:0002371|bone marrow	GO:0046849|bone remodeling	Bone Pain; Osteopenia; Pathologic Fractures; Erlenmeyer Flask Deformity	Gaucher_Disease.yaml	exact
+11	Neuronal Glycosphingolipid Accumulation		CL:0000540|neuron	UBERON:0000955|brain		Neuroinflammation; Neuronal Dysfunction and Loss	Gaucher_Disease.yaml	exact
+12	Neuroinflammation		CL:0000129|microglial cell		GO:0150076|neuroinflammatory response	Neuronal Dysfunction and Loss	Gaucher_Disease.yaml	exact
+13	Neuronal Dysfunction and Loss		CL:0000540|neuron	UBERON:0000955|brain		Oculomotor Apraxia; Horizontal Supranuclear Gaze Palsy; Seizures; Myoclonus; Dysphagia; Spasticity; Global Developmental Delay; Strabismus	Gaucher_Disease.yaml	exact
+14	GBA1-Associated Alpha-Synuclein Proteostasis		CL:0000540|neuron	UBERON:0000955|brain	GO:0030149|sphingolipid catabolic process	Parkinsonism	Gaucher_Disease.yaml	exact
+15	Splenic Sequestration					Anemia; Thrombocytopenia	Gaucher_Disease.yaml	exact
+16	Complement C5aR1 Activation	CELLULAR				Increased Glucosylceramide Synthesis; Macrophage Inflammatory Mediator Release	Gaucher_Disease.yaml	exact
+17	Increased Glucosylceramide Synthesis	MOLECULAR				Glucocerebroside Accumulation in Macrophages	Gaucher_Disease.yaml	exact
+18	Lysolipid-Reactive B-Cell Stimulation					Monoclonal Gammopathy	Gaucher_Disease.yaml	exact
+19	Bone Infarction					Osteonecrosis; Bone Pain	Gaucher_Disease.yaml	exact
+20	Mincle-Dependent Lipid Sensing	CELLULAR				Macrophage Inflammatory Mediator Release	Gaucher_Disease.yaml	exact
+21	Stromal Inflammatory Secretome	CELLULAR				Bone Remodeling Imbalance	Gaucher_Disease.yaml	exact
