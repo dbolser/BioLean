@@ -135,8 +135,8 @@ def test_real_repo_g3_baseline() -> None:
     assert pd.readouts.verdicts == {
         # 47 before PR 136's review (SH3GL2's third paper); 48 before G3.16e; 52, then 51 in PR 137's review fixes
         # 54 and 41 in G3.13e until its review fix: the depression link gained 2 sound quotes against (SERT binding)
-        "established": 54,  # 53 before G3.17p (RIT2); 53 before G3.13e
-        "unsupported": 42,  # 40 before G3.13e
+        "established": 53,  # 54 in G3.17p until its review: RIT2's cell-culture quote was marked animal; 53 before G3.13e
+        "unsupported": 43,  # 40 before G3.13e; 42 in G3.17p before its review (RIT2)
         "contested": 3,  # APOE (6 for, 2 against) is unsupported since G3.17p; 4 before it; 5 before PR 137's second review fix (the colitis link lost its quote against)
         "refuted": 0,
     }

@@ -454,7 +454,7 @@ def gene_RIT2_mapkDysregulation : Statement where
   evidence := [
     { pmid := 30071902, year := 2018, kind := .review, polarity := .supports, note := "Both Rit-like GTPases (Rit and Rin) were shown to regulate p38 MAPK signaling in cells in response to oxidative stress [153] and Rin specifically activates neurotrophin-mediated p38α MAPK signaling [150]." },
     { pmid := 30137437, year := 2018, kind := .inVitro, polarity := .supports, note := "In RIT2-knockout cells, the phosphorylation of ERK was reduced, and dabrafenib treatment improved the ERK phosphorylation." },
-    { pmid := 38395968, year := 2024, kind := .mechanistic, polarity := .supports, note := "Rit2 is required for EGF- and NGF-mediated neurite outgrowth in cell culture models46, and is required for NGF-mediated ERK phosphorylation and cell viability13,14." }
+    { pmid := 38395968, year := 2024, kind := .inVitro, polarity := .supports, note := "Rit2 is required for EGF- and NGF-mediated neurite outgrowth in cell culture models46, and is required for NGF-mediated ERK phosphorylation and cell viability13,14." }
   ]
 
 def gene_SH3GL2_synapticDysfunction : Statement where

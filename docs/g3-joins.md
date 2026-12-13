@@ -2446,7 +2446,7 @@ to 47 papers a link, so no link reached 48. 25 quotes, all found in their papers
 
 | gene | papers for | against | verdict | the quotes |
 |---|---|---|---|---|
-| **RIT2** | 3 | 0 | established | ERK phosphorylation falls in RIT2-knockout cells (30137437); Rit2 "is required for NGF-mediated ERK phosphorylation" (38395968); "Rin specifically activates neurotrophin-mediated p38α MAPK signaling" (30071902; Rin is RIT2's other name) |
+| **RIT2** | 3 | 0 | unsupported (joins; review: 38395968 is cell culture) | ERK phosphorylation falls in RIT2-knockout cells (30137437); Rit2 "is required for NGF-mediated ERK phosphorylation" (38395968); "Rin specifically activates neurotrophin-mediated p38α MAPK signaling" (30071902; Rin is RIT2's other name) |
 | **APOE** | 6 | 2 | unsupported (contested before) | low apoE raises aggregation in vitro (26921451); APOE genotype "directly regulates αSyn pathology", ε4 exacerbates it (32024799); fewer aggregation puncta in ApoE-knockdown SH-SY5Y cells (35955451); Christchurch APOE reduces aggregation compared with wild type (43007869); two reviews (42118167, 42421081). Against: apoE inhibits fibril formation (43023002); recombinant ApoE leaves the aggregation profile unchanged (31270237, a null result) |
 | GPNMB | 0 | 2 | unsupported | GPNMB negatively regulates p38, JNK and ERK activation after stroke (39643105); basal ERK and JNK phosphorylation already raised in siGPNMB endothelial cells (41492208) |
 | HIP1R | 1 | 0 | unsupported | overexpression dissipates mitochondrial membrane potential in 293T cells (19255499), as before |
@@ -2477,6 +2477,11 @@ Rerun (cached, so free):
     uv run python scripts/evidence/link_evidence.py review --links $L --out $D --recheck $D-opus \
         --rejected $D/rejected.tsv --lean BioLean/Stress/Parkinsons/JoinStatements.lean
     # then render_joins.py and render_step_chains.py as in "G3.17f"
+
+**Review fix (PR 145, Codex).** PMID 38395968's quote cites cell-culture work ("in cell culture models"), but the
+recheck marked it `animal`, weighting it as mechanistic evidence (0.7) instead of in vitro (0.5). Now `cell` in both
+marks files. RIT2 still joins (3 papers for) but its verdict falls from established to unsupported (belief about 0.78,
+under the 0.8 bar). Parkinson's links: 53 established, 43 unsupported.
 
 ## G3.15b: Gaucher disease, signed and searched
 
