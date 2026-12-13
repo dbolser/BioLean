@@ -2,6 +2,13 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-13 (G3.15: skeletons for the 8 small diseases D3 brought in)
+
+- **11 of the 21 small diseases with checklists now have a model** (3 before). Gaucher, Fabry, alpha-mannosidosis,
+  achondroplasia, Rett, adrenoleukodystrophy, cystinosis and Friedreich ataxia are DisMech skeletons, each with a
+  signed links file for the search. Every share stays 0 until the search runs. Every gene and step is in the model;
+  symptoms only 10 to 54 of each checklist (Gaucher 20 of 147). Details in `docs/g3-joins.md`, "G3.15".
+
 ## 2026-12-13 (G3.8i: type 2 diabetes step links)
 
 - **Type 2 diabetes steps 0 to 8 of 13 (61.5 percent), symptoms 0 to 2 of 3 (66.7); lowest share now genes, 0.4

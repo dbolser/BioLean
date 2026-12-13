@@ -1,0 +1,1113 @@
+{
+ "_about": "The 77 DisMech links of alpha-mannosidosis (BioLean/Lib/Diseases/AlphaMannosidosis.lean), each as DisMech states it (agent raises target, by step name) for the search, and as a signed claim on the skeleton's entities for Lean (a step DisMech marks DECREASED on its own term flips the sign). Written by scripts/diseases/skeleton_links.py; `meaning` may be edited by hand. Seeds are DisMech's own cited PMIDs (rule 4). 1 sound paper(s) a link (G3's bar).",
+ "context": "alpha-mannosidosis",
+ "lean": {
+  "imports": [
+   "BioLean",
+   "BioLean.Lib.Diseases.AlphaMannosidosis"
+  ],
+  "namespace": "BioLean.Diseases.AlphaMannosidosis"
+ },
+ "links": [
+  {
+   "id": "man2b1LysosomalAlphaMannosidaseDeficiency__mannoseRichOligosaccharideLysosomalStorage",
+   "agent": "MAN2B1 lysosomal alpha-mannosidase deficiency",
+   "effect": "raises",
+   "target": "Mannose-rich oligosaccharide lysosomal storage",
+   "meaning": "In alpha-mannosidosis, man2b1 lysosomal alpha-mannosidase deficiency leads to mannose-rich oligosaccharide lysosomal storage. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "36849760"
+   ],
+   "lean": {
+    "name": "st_man2b1LysosomalAlphaMannosidaseDeficiency_mannoseRichOligosaccharideLysosomalStorage",
+    "text": "man2b1 lysosomal alpha-mannosidase deficiency lowers glycoprotein catabolic process",
+    "claim": ".effect s_man2b1LysosomalAlphaMannosidaseDeficiency .neg (.process s_mannoseRichOligosaccharideLysosomalStorage)"
+   },
+   "need": 1
+  },
+  {
+   "id": "man2b1LysosomalAlphaMannosidaseDeficiency__reducedAcidAlphaMannosidaseActivity",
+   "agent": "MAN2B1 lysosomal alpha-mannosidase deficiency",
+   "effect": "raises",
+   "target": "Reduced acid alpha-mannosidase activity",
+   "meaning": "In alpha-mannosidosis, man2b1 lysosomal alpha-mannosidase deficiency leads to reduced acid alpha-mannosidase activity. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "18651971"
+   ],
+   "lean": {
+    "name": "st_man2b1LysosomalAlphaMannosidaseDeficiency_reducedAcidAlphaMannosidaseActivity",
+    "text": "man2b1 lysosomal alpha-mannosidase deficiency raises reduced acid alpha-mannosidase activity",
+    "claim": ".effect s_man2b1LysosomalAlphaMannosidaseDeficiency .pos (.phenotype o_reducedAcidAlphaMannosidaseActivity)"
+   },
+   "need": 1
+  },
+  {
+   "id": "man2b1LysosomalAlphaMannosidaseDeficiency__infantileFormAbnormalCirculatingEnzymeConcentrationOrActivity",
+   "agent": "MAN2B1 lysosomal alpha-mannosidase deficiency",
+   "effect": "raises",
+   "target": "Infantile form abnormal circulating enzyme concentration or activity",
+   "meaning": "In alpha-mannosidosis, man2b1 lysosomal alpha-mannosidase deficiency leads to infantile form abnormal circulating enzyme concentration or activity. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_man2b1LysosomalAlphaMannosidaseDeficiency_infantileFormAbnormalCirculatingEnzymeConcentrationOrActivity",
+    "text": "man2b1 lysosomal alpha-mannosidase deficiency raises abnormal circulating enzyme concentration or activity",
+    "claim": ".effect s_man2b1LysosomalAlphaMannosidaseDeficiency .pos (.phenotype p_infantileFormAbnormalCirculatingEnzymeConcentrationOrActivity)"
+   },
+   "need": 1
+  },
+  {
+   "id": "mannoseRichOligosaccharideLysosomalStorage__neurodevelopmentalAndMotorImpairment",
+   "agent": "Mannose-rich oligosaccharide lysosomal storage",
+   "effect": "raises",
+   "target": "Neurodevelopmental and motor impairment",
+   "meaning": "In alpha-mannosidosis, mannose-rich oligosaccharide lysosomal storage leads to neurodevelopmental and motor impairment. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "26048034"
+   ],
+   "lean": {
+    "name": "st_mannoseRichOligosaccharideLysosomalStorage_neurodevelopmentalAndMotorImpairment",
+    "text": "glycoprotein catabolic process raises central nervous system development",
+    "claim": ".effect s_mannoseRichOligosaccharideLysosomalStorage .pos (.process s_neurodevelopmentalAndMotorImpairment)"
+   },
+   "need": 1
+  },
+  {
+   "id": "mannoseRichOligosaccharideLysosomalStorage__immuneDeficiencyAndRecurrentInfections",
+   "agent": "Mannose-rich oligosaccharide lysosomal storage",
+   "effect": "raises",
+   "target": "Immune deficiency and recurrent infections",
+   "meaning": "In alpha-mannosidosis, mannose-rich oligosaccharide lysosomal storage leads to immune deficiency and recurrent infections. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "18651971"
+   ],
+   "lean": {
+    "name": "st_mannoseRichOligosaccharideLysosomalStorage_immuneDeficiencyAndRecurrentInfections",
+    "text": "glycoprotein catabolic process raises innate immune response",
+    "claim": ".effect s_mannoseRichOligosaccharideLysosomalStorage .pos (.process s_immuneDeficiencyAndRecurrentInfections)"
+   },
+   "need": 1
+  },
+  {
+   "id": "mannoseRichOligosaccharideLysosomalStorage__skeletalAndCraniofacialStorageManifestations",
+   "agent": "Mannose-rich oligosaccharide lysosomal storage",
+   "effect": "raises",
+   "target": "Skeletal and craniofacial storage manifestations",
+   "meaning": "In alpha-mannosidosis, mannose-rich oligosaccharide lysosomal storage leads to skeletal and craniofacial storage manifestations. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "18651971"
+   ],
+   "lean": {
+    "name": "st_mannoseRichOligosaccharideLysosomalStorage_skeletalAndCraniofacialStorageManifestations",
+    "text": "glycoprotein catabolic process raises skeletal system development",
+    "claim": ".effect s_mannoseRichOligosaccharideLysosomalStorage .pos (.process s_skeletalAndCraniofacialStorageManifestations)"
+   },
+   "need": 1
+  },
+  {
+   "id": "mannoseRichOligosaccharideLysosomalStorage__increasedUrinaryMannoseRichOligosaccharides",
+   "agent": "Mannose-rich oligosaccharide lysosomal storage",
+   "effect": "raises",
+   "target": "Increased urinary mannose-rich oligosaccharides",
+   "meaning": "In alpha-mannosidosis, mannose-rich oligosaccharide lysosomal storage leads to increased urinary mannose-rich oligosaccharides. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "18651971"
+   ],
+   "lean": {
+    "name": "st_mannoseRichOligosaccharideLysosomalStorage_increasedUrinaryMannoseRichOligosaccharides",
+    "text": "glycoprotein catabolic process lowers increased urinary mannose-rich oligosaccharides",
+    "claim": ".effect s_mannoseRichOligosaccharideLysosomalStorage .neg (.phenotype o_increasedUrinaryMannoseRichOligosaccharides)"
+   },
+   "need": 1
+  },
+  {
+   "id": "mannoseRichOligosaccharideLysosomalStorage__oligosacchariduriaInAlphaMannosidosisSubtypes",
+   "agent": "Mannose-rich oligosaccharide lysosomal storage",
+   "effect": "raises",
+   "target": "Oligosacchariduria in alpha-mannosidosis subtypes",
+   "meaning": "In alpha-mannosidosis, mannose-rich oligosaccharide lysosomal storage leads to oligosacchariduria in alpha-mannosidosis subtypes. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_mannoseRichOligosaccharideLysosomalStorage_oligosacchariduriaInAlphaMannosidosisSubtypes",
+    "text": "glycoprotein catabolic process lowers oligosacchariduria",
+    "claim": ".effect s_mannoseRichOligosaccharideLysosomalStorage .neg (.phenotype p_oligosacchariduriaInAlphaMannosidosisSubtypes)"
+   },
+   "need": 1
+  },
+  {
+   "id": "mannoseRichOligosaccharideLysosomalStorage__hearingImpairment",
+   "agent": "Mannose-rich oligosaccharide lysosomal storage",
+   "effect": "raises",
+   "target": "Hearing impairment",
+   "meaning": "In alpha-mannosidosis, mannose-rich oligosaccharide lysosomal storage leads to hearing impairment. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "18651971"
+   ],
+   "lean": {
+    "name": "st_mannoseRichOligosaccharideLysosomalStorage_hearingImpairment",
+    "text": "glycoprotein catabolic process lowers hearing impairment",
+    "claim": ".effect s_mannoseRichOligosaccharideLysosomalStorage .neg (.phenotype p_hearingImpairment)"
+   },
+   "need": 1
+  },
+  {
+   "id": "mannoseRichOligosaccharideLysosomalStorage__cataract",
+   "agent": "Mannose-rich oligosaccharide lysosomal storage",
+   "effect": "raises",
+   "target": "Cataract",
+   "meaning": "In alpha-mannosidosis, mannose-rich oligosaccharide lysosomal storage leads to cataract. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_mannoseRichOligosaccharideLysosomalStorage_cataract",
+    "text": "glycoprotein catabolic process lowers cataract",
+    "claim": ".effect s_mannoseRichOligosaccharideLysosomalStorage .neg (.phenotype p_cataract)"
+   },
+   "need": 1
+  },
+  {
+   "id": "mannoseRichOligosaccharideLysosomalStorage__cornealOpacity",
+   "agent": "Mannose-rich oligosaccharide lysosomal storage",
+   "effect": "raises",
+   "target": "Corneal opacity",
+   "meaning": "In alpha-mannosidosis, mannose-rich oligosaccharide lysosomal storage leads to corneal opacity. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_mannoseRichOligosaccharideLysosomalStorage_cornealOpacity",
+    "text": "glycoprotein catabolic process lowers corneal opacity",
+    "claim": ".effect s_mannoseRichOligosaccharideLysosomalStorage .neg (.phenotype p_cornealOpacity)"
+   },
+   "need": 1
+  },
+  {
+   "id": "mannoseRichOligosaccharideLysosomalStorage__infantileFormCataract",
+   "agent": "Mannose-rich oligosaccharide lysosomal storage",
+   "effect": "raises",
+   "target": "Infantile form cataract",
+   "meaning": "In alpha-mannosidosis, mannose-rich oligosaccharide lysosomal storage leads to infantile form cataract. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_mannoseRichOligosaccharideLysosomalStorage_infantileFormCataract",
+    "text": "glycoprotein catabolic process lowers cataract",
+    "claim": ".effect s_mannoseRichOligosaccharideLysosomalStorage .neg (.phenotype p_infantileFormCataract)"
+   },
+   "need": 1
+  },
+  {
+   "id": "mannoseRichOligosaccharideLysosomalStorage__infantileFormStrabismus",
+   "agent": "Mannose-rich oligosaccharide lysosomal storage",
+   "effect": "raises",
+   "target": "Infantile form strabismus",
+   "meaning": "In alpha-mannosidosis, mannose-rich oligosaccharide lysosomal storage leads to infantile form strabismus. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_mannoseRichOligosaccharideLysosomalStorage_infantileFormStrabismus",
+    "text": "glycoprotein catabolic process lowers strabismus",
+    "claim": ".effect s_mannoseRichOligosaccharideLysosomalStorage .neg (.phenotype p_infantileFormStrabismus)"
+   },
+   "need": 1
+  },
+  {
+   "id": "mannoseRichOligosaccharideLysosomalStorage__infantileFormHypermetropia",
+   "agent": "Mannose-rich oligosaccharide lysosomal storage",
+   "effect": "raises",
+   "target": "Infantile form hypermetropia",
+   "meaning": "In alpha-mannosidosis, mannose-rich oligosaccharide lysosomal storage leads to infantile form hypermetropia. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_mannoseRichOligosaccharideLysosomalStorage_infantileFormHypermetropia",
+    "text": "glycoprotein catabolic process lowers hypermetropia",
+    "claim": ".effect s_mannoseRichOligosaccharideLysosomalStorage .neg (.phenotype p_infantileFormHypermetropia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "mannoseRichOligosaccharideLysosomalStorage__infantileFormMyopia",
+   "agent": "Mannose-rich oligosaccharide lysosomal storage",
+   "effect": "raises",
+   "target": "Infantile form myopia",
+   "meaning": "In alpha-mannosidosis, mannose-rich oligosaccharide lysosomal storage leads to infantile form myopia. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_mannoseRichOligosaccharideLysosomalStorage_infantileFormMyopia",
+    "text": "glycoprotein catabolic process lowers myopia",
+    "claim": ".effect s_mannoseRichOligosaccharideLysosomalStorage .neg (.phenotype p_infantileFormMyopia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "mannoseRichOligosaccharideLysosomalStorage__splenomegaly",
+   "agent": "Mannose-rich oligosaccharide lysosomal storage",
+   "effect": "raises",
+   "target": "Splenomegaly",
+   "meaning": "In alpha-mannosidosis, mannose-rich oligosaccharide lysosomal storage leads to splenomegaly. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_mannoseRichOligosaccharideLysosomalStorage_splenomegaly",
+    "text": "glycoprotein catabolic process lowers splenomegaly",
+    "claim": ".effect s_mannoseRichOligosaccharideLysosomalStorage .neg (.phenotype p_splenomegaly)"
+   },
+   "need": 1
+  },
+  {
+   "id": "mannoseRichOligosaccharideLysosomalStorage__hepatomegaly",
+   "agent": "Mannose-rich oligosaccharide lysosomal storage",
+   "effect": "raises",
+   "target": "Hepatomegaly",
+   "meaning": "In alpha-mannosidosis, mannose-rich oligosaccharide lysosomal storage leads to hepatomegaly. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_mannoseRichOligosaccharideLysosomalStorage_hepatomegaly",
+    "text": "glycoprotein catabolic process lowers hepatomegaly",
+    "claim": ".effect s_mannoseRichOligosaccharideLysosomalStorage .neg (.phenotype p_hepatomegaly)"
+   },
+   "need": 1
+  },
+  {
+   "id": "mannoseRichOligosaccharideLysosomalStorage__infantileFormHepatosplenomegaly",
+   "agent": "Mannose-rich oligosaccharide lysosomal storage",
+   "effect": "raises",
+   "target": "Infantile form hepatosplenomegaly",
+   "meaning": "In alpha-mannosidosis, mannose-rich oligosaccharide lysosomal storage leads to infantile form hepatosplenomegaly. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_mannoseRichOligosaccharideLysosomalStorage_infantileFormHepatosplenomegaly",
+    "text": "glycoprotein catabolic process lowers hepatosplenomegaly",
+    "claim": ".effect s_mannoseRichOligosaccharideLysosomalStorage .neg (.phenotype p_infantileFormHepatosplenomegaly)"
+   },
+   "need": 1
+  },
+  {
+   "id": "mannoseRichOligosaccharideLysosomalStorage__generalizedAbnormalityOfSkin",
+   "agent": "Mannose-rich oligosaccharide lysosomal storage",
+   "effect": "raises",
+   "target": "Generalized abnormality of skin",
+   "meaning": "In alpha-mannosidosis, mannose-rich oligosaccharide lysosomal storage leads to generalized abnormality of skin. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_mannoseRichOligosaccharideLysosomalStorage_generalizedAbnormalityOfSkin",
+    "text": "glycoprotein catabolic process lowers generalized abnormality of skin",
+    "claim": ".effect s_mannoseRichOligosaccharideLysosomalStorage .neg (.phenotype p_generalizedAbnormalityOfSkin)"
+   },
+   "need": 1
+  },
+  {
+   "id": "mannoseRichOligosaccharideLysosomalStorage__inguinalHernia",
+   "agent": "Mannose-rich oligosaccharide lysosomal storage",
+   "effect": "raises",
+   "target": "Inguinal hernia",
+   "meaning": "In alpha-mannosidosis, mannose-rich oligosaccharide lysosomal storage leads to inguinal hernia. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_mannoseRichOligosaccharideLysosomalStorage_inguinalHernia",
+    "text": "glycoprotein catabolic process lowers inguinal hernia",
+    "claim": ".effect s_mannoseRichOligosaccharideLysosomalStorage .neg (.phenotype p_inguinalHernia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "neurodevelopmentalAndMotorImpairment__intellectualDisability",
+   "agent": "Neurodevelopmental and motor impairment",
+   "effect": "raises",
+   "target": "Intellectual disability",
+   "meaning": "In alpha-mannosidosis, neurodevelopmental and motor impairment leads to intellectual disability. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "26048034"
+   ],
+   "lean": {
+    "name": "st_neurodevelopmentalAndMotorImpairment_intellectualDisability",
+    "text": "central nervous system development lowers intellectual disability",
+    "claim": ".effect s_neurodevelopmentalAndMotorImpairment .neg (.phenotype p_intellectualDisability)"
+   },
+   "need": 1
+  },
+  {
+   "id": "neurodevelopmentalAndMotorImpairment__globalDevelopmentalDelay",
+   "agent": "Neurodevelopmental and motor impairment",
+   "effect": "raises",
+   "target": "Global developmental delay",
+   "meaning": "In alpha-mannosidosis, neurodevelopmental and motor impairment leads to global developmental delay. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_neurodevelopmentalAndMotorImpairment_globalDevelopmentalDelay",
+    "text": "central nervous system development lowers global developmental delay",
+    "claim": ".effect s_neurodevelopmentalAndMotorImpairment .neg (.phenotype p_globalDevelopmentalDelay)"
+   },
+   "need": 1
+  },
+  {
+   "id": "neurodevelopmentalAndMotorImpairment__hypotonia",
+   "agent": "Neurodevelopmental and motor impairment",
+   "effect": "raises",
+   "target": "Hypotonia",
+   "meaning": "In alpha-mannosidosis, neurodevelopmental and motor impairment leads to hypotonia. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_neurodevelopmentalAndMotorImpairment_hypotonia",
+    "text": "central nervous system development lowers hypotonia",
+    "claim": ".effect s_neurodevelopmentalAndMotorImpairment .neg (.phenotype p_hypotonia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "neurodevelopmentalAndMotorImpairment__atypicalBehavior",
+   "agent": "Neurodevelopmental and motor impairment",
+   "effect": "raises",
+   "target": "Atypical behavior",
+   "meaning": "In alpha-mannosidosis, neurodevelopmental and motor impairment leads to atypical behavior. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_neurodevelopmentalAndMotorImpairment_atypicalBehavior",
+    "text": "central nervous system development lowers atypical behavior",
+    "claim": ".effect s_neurodevelopmentalAndMotorImpairment .neg (.phenotype p_atypicalBehavior)"
+   },
+   "need": 1
+  },
+  {
+   "id": "neurodevelopmentalAndMotorImpairment__hallucinations",
+   "agent": "Neurodevelopmental and motor impairment",
+   "effect": "raises",
+   "target": "Hallucinations",
+   "meaning": "In alpha-mannosidosis, neurodevelopmental and motor impairment leads to hallucinations. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_neurodevelopmentalAndMotorImpairment_hallucinations",
+    "text": "central nervous system development lowers hallucinations",
+    "claim": ".effect s_neurodevelopmentalAndMotorImpairment .neg (.phenotype p_hallucinations)"
+   },
+   "need": 1
+  },
+  {
+   "id": "neurodevelopmentalAndMotorImpairment__increasedIntracranialPressure",
+   "agent": "Neurodevelopmental and motor impairment",
+   "effect": "raises",
+   "target": "Increased intracranial pressure",
+   "meaning": "In alpha-mannosidosis, neurodevelopmental and motor impairment leads to increased intracranial pressure. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_neurodevelopmentalAndMotorImpairment_increasedIntracranialPressure",
+    "text": "central nervous system development lowers increased intracranial pressure",
+    "claim": ".effect s_neurodevelopmentalAndMotorImpairment .neg (.phenotype p_increasedIntracranialPressure)"
+   },
+   "need": 1
+  },
+  {
+   "id": "neurodevelopmentalAndMotorImpairment__infantileFormIntellectualDisability",
+   "agent": "Neurodevelopmental and motor impairment",
+   "effect": "raises",
+   "target": "Infantile form intellectual disability",
+   "meaning": "In alpha-mannosidosis, neurodevelopmental and motor impairment leads to infantile form intellectual disability. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_neurodevelopmentalAndMotorImpairment_infantileFormIntellectualDisability",
+    "text": "central nervous system development lowers intellectual disability",
+    "claim": ".effect s_neurodevelopmentalAndMotorImpairment .neg (.phenotype p_infantileFormIntellectualDisability)"
+   },
+   "need": 1
+  },
+  {
+   "id": "neurodevelopmentalAndMotorImpairment__infantileFormHypotonia",
+   "agent": "Neurodevelopmental and motor impairment",
+   "effect": "raises",
+   "target": "Infantile form hypotonia",
+   "meaning": "In alpha-mannosidosis, neurodevelopmental and motor impairment leads to infantile form hypotonia. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_neurodevelopmentalAndMotorImpairment_infantileFormHypotonia",
+    "text": "central nervous system development lowers hypotonia",
+    "claim": ".effect s_neurodevelopmentalAndMotorImpairment .neg (.phenotype p_infantileFormHypotonia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "neurodevelopmentalAndMotorImpairment__infantileFormShortAttentionSpan",
+   "agent": "Neurodevelopmental and motor impairment",
+   "effect": "raises",
+   "target": "Infantile form short attention span",
+   "meaning": "In alpha-mannosidosis, neurodevelopmental and motor impairment leads to infantile form short attention span. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_neurodevelopmentalAndMotorImpairment_infantileFormShortAttentionSpan",
+    "text": "central nervous system development lowers short attention span",
+    "claim": ".effect s_neurodevelopmentalAndMotorImpairment .neg (.phenotype p_infantileFormShortAttentionSpan)"
+   },
+   "need": 1
+  },
+  {
+   "id": "neurodevelopmentalAndMotorImpairment__infantileFormDelayedSpeechAndLanguageDevelopment",
+   "agent": "Neurodevelopmental and motor impairment",
+   "effect": "raises",
+   "target": "Infantile form delayed speech and language development",
+   "meaning": "In alpha-mannosidosis, neurodevelopmental and motor impairment leads to infantile form delayed speech and language development. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_neurodevelopmentalAndMotorImpairment_infantileFormDelayedSpeechAndLanguageDevelopment",
+    "text": "central nervous system development lowers delayed speech and language development",
+    "claim": ".effect s_neurodevelopmentalAndMotorImpairment .neg (.phenotype p_infantileFormDelayedSpeechAndLanguageDevelopment)"
+   },
+   "need": 1
+  },
+  {
+   "id": "neurodevelopmentalAndMotorImpairment__ataxiaInAlphaMannosidosisSubtypes",
+   "agent": "Neurodevelopmental and motor impairment",
+   "effect": "raises",
+   "target": "Ataxia in alpha-mannosidosis subtypes",
+   "meaning": "In alpha-mannosidosis, neurodevelopmental and motor impairment leads to ataxia in alpha-mannosidosis subtypes. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_neurodevelopmentalAndMotorImpairment_ataxiaInAlphaMannosidosisSubtypes",
+    "text": "central nervous system development lowers ataxia",
+    "claim": ".effect s_neurodevelopmentalAndMotorImpairment .neg (.phenotype p_ataxiaInAlphaMannosidosisSubtypes)"
+   },
+   "need": 1
+  },
+  {
+   "id": "neurodevelopmentalAndMotorImpairment__infantileFormMildIntellectualDisability",
+   "agent": "Neurodevelopmental and motor impairment",
+   "effect": "raises",
+   "target": "Infantile form mild intellectual disability",
+   "meaning": "In alpha-mannosidosis, neurodevelopmental and motor impairment leads to infantile form mild intellectual disability. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_neurodevelopmentalAndMotorImpairment_infantileFormMildIntellectualDisability",
+    "text": "central nervous system development lowers mild intellectual disability",
+    "claim": ".effect s_neurodevelopmentalAndMotorImpairment .neg (.phenotype p_infantileFormMildIntellectualDisability)"
+   },
+   "need": 1
+  },
+  {
+   "id": "neurodevelopmentalAndMotorImpairment__adultFormMildIntellectualDisability",
+   "agent": "Neurodevelopmental and motor impairment",
+   "effect": "raises",
+   "target": "Adult form mild intellectual disability",
+   "meaning": "In alpha-mannosidosis, neurodevelopmental and motor impairment leads to adult form mild intellectual disability. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_neurodevelopmentalAndMotorImpairment_adultFormMildIntellectualDisability",
+    "text": "central nervous system development lowers mild intellectual disability",
+    "claim": ".effect s_neurodevelopmentalAndMotorImpairment .neg (.phenotype p_adultFormMildIntellectualDisability)"
+   },
+   "need": 1
+  },
+  {
+   "id": "neurodevelopmentalAndMotorImpairment__infantileFormMotorDelay",
+   "agent": "Neurodevelopmental and motor impairment",
+   "effect": "raises",
+   "target": "Infantile form motor delay",
+   "meaning": "In alpha-mannosidosis, neurodevelopmental and motor impairment leads to infantile form motor delay. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_neurodevelopmentalAndMotorImpairment_infantileFormMotorDelay",
+    "text": "central nervous system development lowers motor delay",
+    "claim": ".effect s_neurodevelopmentalAndMotorImpairment .neg (.phenotype p_infantileFormMotorDelay)"
+   },
+   "need": 1
+  },
+  {
+   "id": "neurodevelopmentalAndMotorImpairment__infantileFormSpecificLearningDisability",
+   "agent": "Neurodevelopmental and motor impairment",
+   "effect": "raises",
+   "target": "Infantile form specific learning disability",
+   "meaning": "In alpha-mannosidosis, neurodevelopmental and motor impairment leads to infantile form specific learning disability. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_neurodevelopmentalAndMotorImpairment_infantileFormSpecificLearningDisability",
+    "text": "central nervous system development lowers specific learning disability",
+    "claim": ".effect s_neurodevelopmentalAndMotorImpairment .neg (.phenotype p_infantileFormSpecificLearningDisability)"
+   },
+   "need": 1
+  },
+  {
+   "id": "neurodevelopmentalAndMotorImpairment__infantileFormMyopathy",
+   "agent": "Neurodevelopmental and motor impairment",
+   "effect": "raises",
+   "target": "Infantile form myopathy",
+   "meaning": "In alpha-mannosidosis, neurodevelopmental and motor impairment leads to infantile form myopathy. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_neurodevelopmentalAndMotorImpairment_infantileFormMyopathy",
+    "text": "central nervous system development lowers myopathy",
+    "claim": ".effect s_neurodevelopmentalAndMotorImpairment .neg (.phenotype p_infantileFormMyopathy)"
+   },
+   "need": 1
+  },
+  {
+   "id": "neurodevelopmentalAndMotorImpairment__astheniaInAlphaMannosidosisSubtypes",
+   "agent": "Neurodevelopmental and motor impairment",
+   "effect": "raises",
+   "target": "Asthenia in alpha-mannosidosis subtypes",
+   "meaning": "In alpha-mannosidosis, neurodevelopmental and motor impairment leads to asthenia in alpha-mannosidosis subtypes. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_neurodevelopmentalAndMotorImpairment_astheniaInAlphaMannosidosisSubtypes",
+    "text": "central nervous system development lowers asthenia",
+    "claim": ".effect s_neurodevelopmentalAndMotorImpairment .neg (.phenotype p_astheniaInAlphaMannosidosisSubtypes)"
+   },
+   "need": 1
+  },
+  {
+   "id": "immuneDeficiencyAndRecurrentInfections__recurrentRespiratoryInfections",
+   "agent": "Immune deficiency and recurrent infections",
+   "effect": "raises",
+   "target": "Recurrent respiratory infections",
+   "meaning": "In alpha-mannosidosis, immune deficiency and recurrent infections leads to recurrent respiratory infections. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "18651971"
+   ],
+   "lean": {
+    "name": "st_immuneDeficiencyAndRecurrentInfections_recurrentRespiratoryInfections",
+    "text": "innate immune response lowers recurrent respiratory infections",
+    "claim": ".effect s_immuneDeficiencyAndRecurrentInfections .neg (.phenotype p_recurrentRespiratoryInfections)"
+   },
+   "need": 1
+  },
+  {
+   "id": "immuneDeficiencyAndRecurrentInfections__chronicOtitisMedia",
+   "agent": "Immune deficiency and recurrent infections",
+   "effect": "raises",
+   "target": "Chronic otitis media",
+   "meaning": "In alpha-mannosidosis, immune deficiency and recurrent infections leads to chronic otitis media. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_immuneDeficiencyAndRecurrentInfections_chronicOtitisMedia",
+    "text": "innate immune response lowers chronic otitis media",
+    "claim": ".effect s_immuneDeficiencyAndRecurrentInfections .neg (.phenotype p_chronicOtitisMedia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "immuneDeficiencyAndRecurrentInfections__infantileFormOtitisMedia",
+   "agent": "Immune deficiency and recurrent infections",
+   "effect": "raises",
+   "target": "Infantile form otitis media",
+   "meaning": "In alpha-mannosidosis, immune deficiency and recurrent infections leads to infantile form otitis media. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_immuneDeficiencyAndRecurrentInfections_infantileFormOtitisMedia",
+    "text": "innate immune response lowers otitis media",
+    "claim": ".effect s_immuneDeficiencyAndRecurrentInfections .neg (.phenotype p_infantileFormOtitisMedia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "immuneDeficiencyAndRecurrentInfections__infantileFormMixedHearingImpairment",
+   "agent": "Immune deficiency and recurrent infections",
+   "effect": "raises",
+   "target": "Infantile form mixed hearing impairment",
+   "meaning": "In alpha-mannosidosis, immune deficiency and recurrent infections leads to infantile form mixed hearing impairment. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_immuneDeficiencyAndRecurrentInfections_infantileFormMixedHearingImpairment",
+    "text": "innate immune response lowers mixed hearing impairment",
+    "claim": ".effect s_immuneDeficiencyAndRecurrentInfections .neg (.phenotype p_infantileFormMixedHearingImpairment)"
+   },
+   "need": 1
+  },
+  {
+   "id": "immuneDeficiencyAndRecurrentInfections__infantileFormPneumonia",
+   "agent": "Immune deficiency and recurrent infections",
+   "effect": "raises",
+   "target": "Infantile form pneumonia",
+   "meaning": "In alpha-mannosidosis, immune deficiency and recurrent infections leads to infantile form pneumonia. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_immuneDeficiencyAndRecurrentInfections_infantileFormPneumonia",
+    "text": "innate immune response lowers pneumonia",
+    "claim": ".effect s_immuneDeficiencyAndRecurrentInfections .neg (.phenotype p_infantileFormPneumonia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "immuneDeficiencyAndRecurrentInfections__infantileFormRecurrentInfections",
+   "agent": "Immune deficiency and recurrent infections",
+   "effect": "raises",
+   "target": "Infantile form recurrent infections",
+   "meaning": "In alpha-mannosidosis, immune deficiency and recurrent infections leads to infantile form recurrent infections. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_immuneDeficiencyAndRecurrentInfections_infantileFormRecurrentInfections",
+    "text": "innate immune response lowers recurrent infections",
+    "claim": ".effect s_immuneDeficiencyAndRecurrentInfections .neg (.phenotype p_infantileFormRecurrentInfections)"
+   },
+   "need": 1
+  },
+  {
+   "id": "immuneDeficiencyAndRecurrentInfections__adultFormRecurrentInfections",
+   "agent": "Immune deficiency and recurrent infections",
+   "effect": "raises",
+   "target": "Adult form recurrent infections",
+   "meaning": "In alpha-mannosidosis, immune deficiency and recurrent infections leads to adult form recurrent infections. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_immuneDeficiencyAndRecurrentInfections_adultFormRecurrentInfections",
+    "text": "innate immune response lowers recurrent infections",
+    "claim": ".effect s_immuneDeficiencyAndRecurrentInfections .neg (.phenotype p_adultFormRecurrentInfections)"
+   },
+   "need": 1
+  },
+  {
+   "id": "immuneDeficiencyAndRecurrentInfections__infantileFormImmunodeficiency",
+   "agent": "Immune deficiency and recurrent infections",
+   "effect": "raises",
+   "target": "Infantile form immunodeficiency",
+   "meaning": "In alpha-mannosidosis, immune deficiency and recurrent infections leads to infantile form immunodeficiency. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_immuneDeficiencyAndRecurrentInfections_infantileFormImmunodeficiency",
+    "text": "innate immune response lowers immunodeficiency",
+    "claim": ".effect s_immuneDeficiencyAndRecurrentInfections .neg (.phenotype p_infantileFormImmunodeficiency)"
+   },
+   "need": 1
+  },
+  {
+   "id": "immuneDeficiencyAndRecurrentInfections__infantileFormRecurrentGastroenteritis",
+   "agent": "Immune deficiency and recurrent infections",
+   "effect": "raises",
+   "target": "Infantile form recurrent gastroenteritis",
+   "meaning": "In alpha-mannosidosis, immune deficiency and recurrent infections leads to infantile form recurrent gastroenteritis. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_immuneDeficiencyAndRecurrentInfections_infantileFormRecurrentGastroenteritis",
+    "text": "innate immune response lowers recurrent gastroenteritis",
+    "claim": ".effect s_immuneDeficiencyAndRecurrentInfections .neg (.phenotype p_infantileFormRecurrentGastroenteritis)"
+   },
+   "need": 1
+  },
+  {
+   "id": "skeletalAndCraniofacialStorageManifestations__coarseFacialFeatures",
+   "agent": "Skeletal and craniofacial storage manifestations",
+   "effect": "raises",
+   "target": "Coarse facial features",
+   "meaning": "In alpha-mannosidosis, skeletal and craniofacial storage manifestations leads to coarse facial features. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "26048034"
+   ],
+   "lean": {
+    "name": "st_skeletalAndCraniofacialStorageManifestations_coarseFacialFeatures",
+    "text": "skeletal system development lowers coarse facial features",
+    "claim": ".effect s_skeletalAndCraniofacialStorageManifestations .neg (.phenotype p_coarseFacialFeatures)"
+   },
+   "need": 1
+  },
+  {
+   "id": "skeletalAndCraniofacialStorageManifestations__skeletalDysplasia",
+   "agent": "Skeletal and craniofacial storage manifestations",
+   "effect": "raises",
+   "target": "Skeletal dysplasia",
+   "meaning": "In alpha-mannosidosis, skeletal and craniofacial storage manifestations leads to skeletal dysplasia. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_skeletalAndCraniofacialStorageManifestations_skeletalDysplasia",
+    "text": "skeletal system development lowers skeletal dysplasia",
+    "claim": ".effect s_skeletalAndCraniofacialStorageManifestations .neg (.phenotype p_skeletalDysplasia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "skeletalAndCraniofacialStorageManifestations__scoliosis",
+   "agent": "Skeletal and craniofacial storage manifestations",
+   "effect": "raises",
+   "target": "Scoliosis",
+   "meaning": "In alpha-mannosidosis, skeletal and craniofacial storage manifestations leads to scoliosis. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "18651971"
+   ],
+   "lean": {
+    "name": "st_skeletalAndCraniofacialStorageManifestations_scoliosis",
+    "text": "skeletal system development lowers scoliosis",
+    "claim": ".effect s_skeletalAndCraniofacialStorageManifestations .neg (.phenotype p_scoliosis)"
+   },
+   "need": 1
+  },
+  {
+   "id": "skeletalAndCraniofacialStorageManifestations__macroglossia",
+   "agent": "Skeletal and craniofacial storage manifestations",
+   "effect": "raises",
+   "target": "Macroglossia",
+   "meaning": "In alpha-mannosidosis, skeletal and craniofacial storage manifestations leads to macroglossia. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_skeletalAndCraniofacialStorageManifestations_macroglossia",
+    "text": "skeletal system development lowers macroglossia",
+    "claim": ".effect s_skeletalAndCraniofacialStorageManifestations .neg (.phenotype p_macroglossia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "skeletalAndCraniofacialStorageManifestations__narrowPalate",
+   "agent": "Skeletal and craniofacial storage manifestations",
+   "effect": "raises",
+   "target": "Narrow palate",
+   "meaning": "In alpha-mannosidosis, skeletal and craniofacial storage manifestations leads to narrow palate. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_skeletalAndCraniofacialStorageManifestations_narrowPalate",
+    "text": "skeletal system development lowers narrow palate",
+    "claim": ".effect s_skeletalAndCraniofacialStorageManifestations .neg (.phenotype p_narrowPalate)"
+   },
+   "need": 1
+  },
+  {
+   "id": "skeletalAndCraniofacialStorageManifestations__gingivalOvergrowth",
+   "agent": "Skeletal and craniofacial storage manifestations",
+   "effect": "raises",
+   "target": "Gingival overgrowth",
+   "meaning": "In alpha-mannosidosis, skeletal and craniofacial storage manifestations leads to gingival overgrowth. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_skeletalAndCraniofacialStorageManifestations_gingivalOvergrowth",
+    "text": "skeletal system development lowers gingival overgrowth",
+    "claim": ".effect s_skeletalAndCraniofacialStorageManifestations .neg (.phenotype p_gingivalOvergrowth)"
+   },
+   "need": 1
+  },
+  {
+   "id": "skeletalAndCraniofacialStorageManifestations__macrocephaly",
+   "agent": "Skeletal and craniofacial storage manifestations",
+   "effect": "raises",
+   "target": "Macrocephaly",
+   "meaning": "In alpha-mannosidosis, skeletal and craniofacial storage manifestations leads to macrocephaly. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_skeletalAndCraniofacialStorageManifestations_macrocephaly",
+    "text": "skeletal system development lowers macrocephaly",
+    "claim": ".effect s_skeletalAndCraniofacialStorageManifestations .neg (.phenotype p_macrocephaly)"
+   },
+   "need": 1
+  },
+  {
+   "id": "skeletalAndCraniofacialStorageManifestations__mandibularPrognathia",
+   "agent": "Skeletal and craniofacial storage manifestations",
+   "effect": "raises",
+   "target": "Mandibular prognathia",
+   "meaning": "In alpha-mannosidosis, skeletal and craniofacial storage manifestations leads to mandibular prognathia. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_skeletalAndCraniofacialStorageManifestations_mandibularPrognathia",
+    "text": "skeletal system development lowers mandibular prognathia",
+    "claim": ".effect s_skeletalAndCraniofacialStorageManifestations .neg (.phenotype p_mandibularPrognathia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "skeletalAndCraniofacialStorageManifestations__hypertelorism",
+   "agent": "Skeletal and craniofacial storage manifestations",
+   "effect": "raises",
+   "target": "Hypertelorism",
+   "meaning": "In alpha-mannosidosis, skeletal and craniofacial storage manifestations leads to hypertelorism. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_skeletalAndCraniofacialStorageManifestations_hypertelorism",
+    "text": "skeletal system development lowers hypertelorism",
+    "claim": ".effect s_skeletalAndCraniofacialStorageManifestations .neg (.phenotype p_hypertelorism)"
+   },
+   "need": 1
+  },
+  {
+   "id": "skeletalAndCraniofacialStorageManifestations__prominentSupraorbitalRidges",
+   "agent": "Skeletal and craniofacial storage manifestations",
+   "effect": "raises",
+   "target": "Prominent supraorbital ridges",
+   "meaning": "In alpha-mannosidosis, skeletal and craniofacial storage manifestations leads to prominent supraorbital ridges. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_skeletalAndCraniofacialStorageManifestations_prominentSupraorbitalRidges",
+    "text": "skeletal system development lowers prominent supraorbital ridges",
+    "claim": ".effect s_skeletalAndCraniofacialStorageManifestations .neg (.phenotype p_prominentSupraorbitalRidges)"
+   },
+   "need": 1
+  },
+  {
+   "id": "skeletalAndCraniofacialStorageManifestations__macrotia",
+   "agent": "Skeletal and craniofacial storage manifestations",
+   "effect": "raises",
+   "target": "Macrotia",
+   "meaning": "In alpha-mannosidosis, skeletal and craniofacial storage manifestations leads to macrotia. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_skeletalAndCraniofacialStorageManifestations_macrotia",
+    "text": "skeletal system development lowers macrotia",
+    "claim": ".effect s_skeletalAndCraniofacialStorageManifestations .neg (.phenotype p_macrotia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "skeletalAndCraniofacialStorageManifestations__shortNeck",
+   "agent": "Skeletal and craniofacial storage manifestations",
+   "effect": "raises",
+   "target": "Short neck",
+   "meaning": "In alpha-mannosidosis, skeletal and craniofacial storage manifestations leads to short neck. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_skeletalAndCraniofacialStorageManifestations_shortNeck",
+    "text": "skeletal system development lowers short neck",
+    "claim": ".effect s_skeletalAndCraniofacialStorageManifestations .neg (.phenotype p_shortNeck)"
+   },
+   "need": 1
+  },
+  {
+   "id": "skeletalAndCraniofacialStorageManifestations__widelySpacedTeeth",
+   "agent": "Skeletal and craniofacial storage manifestations",
+   "effect": "raises",
+   "target": "Widely spaced teeth",
+   "meaning": "In alpha-mannosidosis, skeletal and craniofacial storage manifestations leads to widely spaced teeth. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_skeletalAndCraniofacialStorageManifestations_widelySpacedTeeth",
+    "text": "skeletal system development lowers widely spaced teeth",
+    "claim": ".effect s_skeletalAndCraniofacialStorageManifestations .neg (.phenotype p_widelySpacedTeeth)"
+   },
+   "need": 1
+  },
+  {
+   "id": "skeletalAndCraniofacialStorageManifestations__dentalMalocclusion",
+   "agent": "Skeletal and craniofacial storage manifestations",
+   "effect": "raises",
+   "target": "Dental malocclusion",
+   "meaning": "In alpha-mannosidosis, skeletal and craniofacial storage manifestations leads to dental malocclusion. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_skeletalAndCraniofacialStorageManifestations_dentalMalocclusion",
+    "text": "skeletal system development lowers dental malocclusion",
+    "claim": ".effect s_skeletalAndCraniofacialStorageManifestations .neg (.phenotype p_dentalMalocclusion)"
+   },
+   "need": 1
+  },
+  {
+   "id": "skeletalAndCraniofacialStorageManifestations__arthritis",
+   "agent": "Skeletal and craniofacial storage manifestations",
+   "effect": "raises",
+   "target": "Arthritis",
+   "meaning": "In alpha-mannosidosis, skeletal and craniofacial storage manifestations leads to arthritis. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_skeletalAndCraniofacialStorageManifestations_arthritis",
+    "text": "skeletal system development lowers arthritis",
+    "claim": ".effect s_skeletalAndCraniofacialStorageManifestations .neg (.phenotype p_arthritis)"
+   },
+   "need": 1
+  },
+  {
+   "id": "skeletalAndCraniofacialStorageManifestations__hipDysplasia",
+   "agent": "Skeletal and craniofacial storage manifestations",
+   "effect": "raises",
+   "target": "Hip dysplasia",
+   "meaning": "In alpha-mannosidosis, skeletal and craniofacial storage manifestations leads to hip dysplasia. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_skeletalAndCraniofacialStorageManifestations_hipDysplasia",
+    "text": "skeletal system development lowers hip dysplasia",
+    "claim": ".effect s_skeletalAndCraniofacialStorageManifestations .neg (.phenotype p_hipDysplasia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "skeletalAndCraniofacialStorageManifestations__delayedSkeletalMaturation",
+   "agent": "Skeletal and craniofacial storage manifestations",
+   "effect": "raises",
+   "target": "Delayed skeletal maturation",
+   "meaning": "In alpha-mannosidosis, skeletal and craniofacial storage manifestations leads to delayed skeletal maturation. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_skeletalAndCraniofacialStorageManifestations_delayedSkeletalMaturation",
+    "text": "skeletal system development lowers delayed skeletal maturation",
+    "claim": ".effect s_skeletalAndCraniofacialStorageManifestations .neg (.phenotype p_delayedSkeletalMaturation)"
+   },
+   "need": 1
+  },
+  {
+   "id": "skeletalAndCraniofacialStorageManifestations__kyphosis",
+   "agent": "Skeletal and craniofacial storage manifestations",
+   "effect": "raises",
+   "target": "Kyphosis",
+   "meaning": "In alpha-mannosidosis, skeletal and craniofacial storage manifestations leads to kyphosis. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_skeletalAndCraniofacialStorageManifestations_kyphosis",
+    "text": "skeletal system development lowers kyphosis",
+    "claim": ".effect s_skeletalAndCraniofacialStorageManifestations .neg (.phenotype p_kyphosis)"
+   },
+   "need": 1
+  },
+  {
+   "id": "skeletalAndCraniofacialStorageManifestations__craniofacialHyperostosis",
+   "agent": "Skeletal and craniofacial storage manifestations",
+   "effect": "raises",
+   "target": "Craniofacial hyperostosis",
+   "meaning": "In alpha-mannosidosis, skeletal and craniofacial storage manifestations leads to craniofacial hyperostosis. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_skeletalAndCraniofacialStorageManifestations_craniofacialHyperostosis",
+    "text": "skeletal system development lowers craniofacial hyperostosis",
+    "claim": ".effect s_skeletalAndCraniofacialStorageManifestations .neg (.phenotype p_craniofacialHyperostosis)"
+   },
+   "need": 1
+  },
+  {
+   "id": "skeletalAndCraniofacialStorageManifestations__depressedNasalBridge",
+   "agent": "Skeletal and craniofacial storage manifestations",
+   "effect": "raises",
+   "target": "Depressed nasal bridge",
+   "meaning": "In alpha-mannosidosis, skeletal and craniofacial storage manifestations leads to depressed nasal bridge. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_skeletalAndCraniofacialStorageManifestations_depressedNasalBridge",
+    "text": "skeletal system development lowers depressed nasal bridge",
+    "claim": ".effect s_skeletalAndCraniofacialStorageManifestations .neg (.phenotype p_depressedNasalBridge)"
+   },
+   "need": 1
+  },
+  {
+   "id": "skeletalAndCraniofacialStorageManifestations__bowingOfTheLongBones",
+   "agent": "Skeletal and craniofacial storage manifestations",
+   "effect": "raises",
+   "target": "Bowing of the long bones",
+   "meaning": "In alpha-mannosidosis, skeletal and craniofacial storage manifestations leads to bowing of the long bones. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_skeletalAndCraniofacialStorageManifestations_bowingOfTheLongBones",
+    "text": "skeletal system development lowers bowing of the long bones",
+    "claim": ".effect s_skeletalAndCraniofacialStorageManifestations .neg (.phenotype p_bowingOfTheLongBones)"
+   },
+   "need": 1
+  },
+  {
+   "id": "skeletalAndCraniofacialStorageManifestations__hypoplasticInferiorIlia",
+   "agent": "Skeletal and craniofacial storage manifestations",
+   "effect": "raises",
+   "target": "Hypoplastic inferior ilia",
+   "meaning": "In alpha-mannosidosis, skeletal and craniofacial storage manifestations leads to hypoplastic inferior ilia. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_skeletalAndCraniofacialStorageManifestations_hypoplasticInferiorIlia",
+    "text": "skeletal system development lowers hypoplastic inferior ilia",
+    "claim": ".effect s_skeletalAndCraniofacialStorageManifestations .neg (.phenotype p_hypoplasticInferiorIlia)"
+   },
+   "need": 1
+  },
+  {
+   "id": "skeletalAndCraniofacialStorageManifestations__openBite",
+   "agent": "Skeletal and craniofacial storage manifestations",
+   "effect": "raises",
+   "target": "Open bite",
+   "meaning": "In alpha-mannosidosis, skeletal and craniofacial storage manifestations leads to open bite. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_skeletalAndCraniofacialStorageManifestations_openBite",
+    "text": "skeletal system development lowers open bite",
+    "claim": ".effect s_skeletalAndCraniofacialStorageManifestations .neg (.phenotype p_openBite)"
+   },
+   "need": 1
+  },
+  {
+   "id": "skeletalAndCraniofacialStorageManifestations__avascularNecrosis",
+   "agent": "Skeletal and craniofacial storage manifestations",
+   "effect": "raises",
+   "target": "Avascular necrosis",
+   "meaning": "In alpha-mannosidosis, skeletal and craniofacial storage manifestations leads to avascular necrosis. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_skeletalAndCraniofacialStorageManifestations_avascularNecrosis",
+    "text": "skeletal system development lowers avascular necrosis",
+    "claim": ".effect s_skeletalAndCraniofacialStorageManifestations .neg (.phenotype p_avascularNecrosis)"
+   },
+   "need": 1
+  },
+  {
+   "id": "skeletalAndCraniofacialStorageManifestations__abnormalityOfTheHelix",
+   "agent": "Skeletal and craniofacial storage manifestations",
+   "effect": "raises",
+   "target": "Abnormality of the helix",
+   "meaning": "In alpha-mannosidosis, skeletal and craniofacial storage manifestations leads to abnormality of the helix. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_skeletalAndCraniofacialStorageManifestations_abnormalityOfTheHelix",
+    "text": "skeletal system development lowers abnormal helix morphology",
+    "claim": ".effect s_skeletalAndCraniofacialStorageManifestations .neg (.phenotype p_abnormalityOfTheHelix)"
+   },
+   "need": 1
+  },
+  {
+   "id": "skeletalAndCraniofacialStorageManifestations__synostosisOfJoints",
+   "agent": "Skeletal and craniofacial storage manifestations",
+   "effect": "raises",
+   "target": "Synostosis of joints",
+   "meaning": "In alpha-mannosidosis, skeletal and craniofacial storage manifestations leads to synostosis of joints. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_skeletalAndCraniofacialStorageManifestations_synostosisOfJoints",
+    "text": "skeletal system development lowers synostosis of joints",
+    "claim": ".effect s_skeletalAndCraniofacialStorageManifestations .neg (.phenotype p_synostosisOfJoints)"
+   },
+   "need": 1
+  },
+  {
+   "id": "skeletalAndCraniofacialStorageManifestations__infantileFormCoarseFacialFeatures",
+   "agent": "Skeletal and craniofacial storage manifestations",
+   "effect": "raises",
+   "target": "Infantile form coarse facial features",
+   "meaning": "In alpha-mannosidosis, skeletal and craniofacial storage manifestations leads to infantile form coarse facial features. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_skeletalAndCraniofacialStorageManifestations_infantileFormCoarseFacialFeatures",
+    "text": "skeletal system development lowers coarse facial features",
+    "claim": ".effect s_skeletalAndCraniofacialStorageManifestations .neg (.phenotype p_infantileFormCoarseFacialFeatures)"
+   },
+   "need": 1
+  },
+  {
+   "id": "skeletalAndCraniofacialStorageManifestations__infantileFormHypertelorism",
+   "agent": "Skeletal and craniofacial storage manifestations",
+   "effect": "raises",
+   "target": "Infantile form hypertelorism",
+   "meaning": "In alpha-mannosidosis, skeletal and craniofacial storage manifestations leads to infantile form hypertelorism. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_skeletalAndCraniofacialStorageManifestations_infantileFormHypertelorism",
+    "text": "skeletal system development lowers hypertelorism",
+    "claim": ".effect s_skeletalAndCraniofacialStorageManifestations .neg (.phenotype p_infantileFormHypertelorism)"
+   },
+   "need": 1
+  },
+  {
+   "id": "skeletalAndCraniofacialStorageManifestations__infantileFormDysostosisMultiplex",
+   "agent": "Skeletal and craniofacial storage manifestations",
+   "effect": "raises",
+   "target": "Infantile form dysostosis multiplex",
+   "meaning": "In alpha-mannosidosis, skeletal and craniofacial storage manifestations leads to infantile form dysostosis multiplex. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_skeletalAndCraniofacialStorageManifestations_infantileFormDysostosisMultiplex",
+    "text": "skeletal system development lowers dysostosis multiplex",
+    "claim": ".effect s_skeletalAndCraniofacialStorageManifestations .neg (.phenotype p_infantileFormDysostosisMultiplex)"
+   },
+   "need": 1
+  },
+  {
+   "id": "skeletalAndCraniofacialStorageManifestations__infantileFormFacialShapeDeformation",
+   "agent": "Skeletal and craniofacial storage manifestations",
+   "effect": "raises",
+   "target": "Infantile form facial shape deformation",
+   "meaning": "In alpha-mannosidosis, skeletal and craniofacial storage manifestations leads to infantile form facial shape deformation. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_skeletalAndCraniofacialStorageManifestations_infantileFormFacialShapeDeformation",
+    "text": "skeletal system development lowers facial shape deformation",
+    "claim": ".effect s_skeletalAndCraniofacialStorageManifestations .neg (.phenotype p_infantileFormFacialShapeDeformation)"
+   },
+   "need": 1
+  },
+  {
+   "id": "skeletalAndCraniofacialStorageManifestations__infantileFormAbnormalSkeletalMorphology",
+   "agent": "Skeletal and craniofacial storage manifestations",
+   "effect": "raises",
+   "target": "Infantile form abnormal skeletal morphology",
+   "meaning": "In alpha-mannosidosis, skeletal and craniofacial storage manifestations leads to infantile form abnormal skeletal morphology. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_skeletalAndCraniofacialStorageManifestations_infantileFormAbnormalSkeletalMorphology",
+    "text": "skeletal system development lowers abnormal skeletal morphology",
+    "claim": ".effect s_skeletalAndCraniofacialStorageManifestations .neg (.phenotype p_infantileFormAbnormalSkeletalMorphology)"
+   },
+   "need": 1
+  }
+ ]
+}

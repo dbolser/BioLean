@@ -1,0 +1,419 @@
+{
+ "_about": "The 29 DisMech links of Rett syndrome (BioLean/Lib/Diseases/RettSyndrome.lean), each as DisMech states it (agent raises target, by step name) for the search, and as a signed claim on the skeleton's entities for Lean (a step DisMech marks DECREASED on its own term flips the sign). Written by scripts/diseases/skeleton_links.py; `meaning` may be edited by hand. Seeds are DisMech's own cited PMIDs (rule 4). 1 sound paper(s) a link (G3's bar).",
+ "context": "Rett syndrome",
+ "lean": {
+  "imports": [
+   "BioLean",
+   "BioLean.Lib.Diseases.RettSyndrome"
+  ],
+  "namespace": "BioLean.Diseases.RettSyndrome"
+ },
+ "links": [
+  {
+   "id": "mecp2PathogenicVariants__lossOfMeCP2EpigeneticRegulation",
+   "agent": "MECP2 Pathogenic Variants",
+   "effect": "raises",
+   "target": "Loss of MeCP2 Epigenetic Regulation",
+   "meaning": "In Rett syndrome, mecp2 pathogenic variants leads to loss of mecp2 epigenetic regulation. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_mecp2PathogenicVariants_lossOfMeCP2EpigeneticRegulation",
+    "text": "mecp2 pathogenic variants raises loss of mecp2 epigenetic regulation",
+    "claim": ".effect s_mecp2PathogenicVariants .pos (.phenotype s_lossOfMeCP2EpigeneticRegulation)"
+   },
+   "need": 1
+  },
+  {
+   "id": "mecp2PathogenicVariants__variantDependentClinicalSeverity",
+   "agent": "MECP2 Pathogenic Variants",
+   "effect": "raises",
+   "target": "Variant-Dependent Clinical Severity",
+   "meaning": "In Rett syndrome, mecp2 pathogenic variants leads to variant-dependent clinical severity. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_mecp2PathogenicVariants_variantDependentClinicalSeverity",
+    "text": "mecp2 pathogenic variants raises variant-dependent clinical severity",
+    "claim": ".effect s_mecp2PathogenicVariants .pos (.phenotype s_variantDependentClinicalSeverity)"
+   },
+   "need": 1
+  },
+  {
+   "id": "lossOfMeCP2EpigeneticRegulation__dysregulatedNeuronalGeneExpression",
+   "agent": "Loss of MeCP2 Epigenetic Regulation",
+   "effect": "raises",
+   "target": "Dysregulated Neuronal Gene Expression",
+   "meaning": "In Rett syndrome, loss of mecp2 epigenetic regulation leads to dysregulated neuronal gene expression. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_lossOfMeCP2EpigeneticRegulation_dysregulatedNeuronalGeneExpression",
+    "text": "loss of mecp2 epigenetic regulation raises dysregulated neuronal gene expression",
+    "claim": ".effect s_lossOfMeCP2EpigeneticRegulation .pos (.process s_dysregulatedNeuronalGeneExpression)"
+   },
+   "need": 1
+  },
+  {
+   "id": "lossOfMeCP2EpigeneticRegulation__nonCellAutonomousGlialInjuryOfNeurons",
+   "agent": "Loss of MeCP2 Epigenetic Regulation",
+   "effect": "raises",
+   "target": "Non-Cell-Autonomous Glial Injury of Neurons",
+   "meaning": "In Rett syndrome, loss of mecp2 epigenetic regulation leads to non-cell-autonomous glial injury of neurons. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_lossOfMeCP2EpigeneticRegulation_nonCellAutonomousGlialInjuryOfNeurons",
+    "text": "loss of mecp2 epigenetic regulation lowers dendrite morphogenesis",
+    "claim": ".effect s_lossOfMeCP2EpigeneticRegulation .neg (.process s_nonCellAutonomousGlialInjuryOfNeurons)"
+   },
+   "need": 1
+  },
+  {
+   "id": "dysregulatedNeuronalGeneExpression__reducedSynapseAndDendriticSpineDensity",
+   "agent": "Dysregulated Neuronal Gene Expression",
+   "effect": "lowers",
+   "target": "Reduced Synapse and Dendritic Spine Density",
+   "meaning": "In Rett syndrome, dysregulated neuronal gene expression leads to reduced synapse and dendritic spine density. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_dysregulatedNeuronalGeneExpression_reducedSynapseAndDendriticSpineDensity",
+    "text": "dysregulated neuronal gene expression lowers Reduced Synapse and Dendritic Spine Density",
+    "claim": ".effect s_dysregulatedNeuronalGeneExpression .neg (.phenotype s_reducedSynapseAndDendriticSpineDensity)"
+   },
+   "need": 1
+  },
+  {
+   "id": "dysregulatedNeuronalGeneExpression__reducedNeuronalSomaSize",
+   "agent": "Dysregulated Neuronal Gene Expression",
+   "effect": "raises",
+   "target": "Reduced Neuronal Soma Size",
+   "meaning": "In Rett syndrome, dysregulated neuronal gene expression leads to reduced neuronal soma size. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_dysregulatedNeuronalGeneExpression_reducedNeuronalSomaSize",
+    "text": "dysregulated neuronal gene expression lowers neuron projection morphogenesis",
+    "claim": ".effect s_dysregulatedNeuronalGeneExpression .neg (.process s_reducedNeuronalSomaSize)"
+   },
+   "need": 1
+  },
+  {
+   "id": "dysregulatedNeuronalGeneExpression__corticalExcitationInhibitionImbalance",
+   "agent": "Dysregulated Neuronal Gene Expression",
+   "effect": "lowers",
+   "target": "Cortical Excitation/Inhibition Imbalance",
+   "meaning": "In Rett syndrome, dysregulated neuronal gene expression leads to cortical excitation/inhibition imbalance. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_dysregulatedNeuronalGeneExpression_corticalExcitationInhibitionImbalance",
+    "text": "dysregulated neuronal gene expression lowers Cortical Excitation/Inhibition Imbalance",
+    "claim": ".effect s_dysregulatedNeuronalGeneExpression .neg (.phenotype s_corticalExcitationInhibitionImbalance)"
+   },
+   "need": 1
+  },
+  {
+   "id": "nonCellAutonomousGlialInjuryOfNeurons__reducedSynapseAndDendriticSpineDensity",
+   "agent": "Non-Cell-Autonomous Glial Injury of Neurons",
+   "effect": "lowers",
+   "target": "Reduced Synapse and Dendritic Spine Density",
+   "meaning": "In Rett syndrome, non-cell-autonomous glial injury of neurons leads to reduced synapse and dendritic spine density. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_nonCellAutonomousGlialInjuryOfNeurons_reducedSynapseAndDendriticSpineDensity",
+    "text": "dendrite morphogenesis raises Reduced Synapse and Dendritic Spine Density",
+    "claim": ".effect s_nonCellAutonomousGlialInjuryOfNeurons .pos (.phenotype s_reducedSynapseAndDendriticSpineDensity)"
+   },
+   "need": 1
+  },
+  {
+   "id": "corticalExcitationInhibitionImbalance__seizures",
+   "agent": "Cortical Excitation/Inhibition Imbalance",
+   "effect": "lowers",
+   "target": "Seizures",
+   "meaning": "In Rett syndrome, cortical excitation/inhibition imbalance leads to seizures. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_corticalExcitationInhibitionImbalance_seizures",
+    "text": "Cortical Excitation/Inhibition Imbalance lowers seizure",
+    "claim": ".effect s_corticalExcitationInhibitionImbalance .neg (.phenotype p_seizures)"
+   },
+   "need": 1
+  },
+  {
+   "id": "corticalExcitationInhibitionImbalance__gaitAbnormalities",
+   "agent": "Cortical Excitation/Inhibition Imbalance",
+   "effect": "lowers",
+   "target": "Gait Abnormalities",
+   "meaning": "In Rett syndrome, cortical excitation/inhibition imbalance leads to gait abnormalities. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_corticalExcitationInhibitionImbalance_gaitAbnormalities",
+    "text": "Cortical Excitation/Inhibition Imbalance lowers gait disturbance",
+    "claim": ".effect s_corticalExcitationInhibitionImbalance .neg (.phenotype p_gaitAbnormalities)"
+   },
+   "need": 1
+  },
+  {
+   "id": "reducedSynapseAndDendriticSpineDensity__alteredNeuronalCalciumSignalingAndElectrophysiology",
+   "agent": "Reduced Synapse and Dendritic Spine Density",
+   "effect": "lowers",
+   "target": "Altered Neuronal Calcium Signaling and Electrophysiology",
+   "meaning": "In Rett syndrome, reduced synapse and dendritic spine density leads to altered neuronal calcium signaling and electrophysiology. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_reducedSynapseAndDendriticSpineDensity_alteredNeuronalCalciumSignalingAndElectrophysiology",
+    "text": "Reduced Synapse and Dendritic Spine Density lowers altered neuronal calcium signaling and electrophysiology",
+    "claim": ".effect s_reducedSynapseAndDendriticSpineDensity .neg (.phenotype s_alteredNeuronalCalciumSignalingAndElectrophysiology)"
+   },
+   "need": 1
+  },
+  {
+   "id": "reducedSynapseAndDendriticSpineDensity__developmentalRegression",
+   "agent": "Reduced Synapse and Dendritic Spine Density",
+   "effect": "lowers",
+   "target": "Developmental Regression",
+   "meaning": "In Rett syndrome, reduced synapse and dendritic spine density leads to developmental regression. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_reducedSynapseAndDendriticSpineDensity_developmentalRegression",
+    "text": "Reduced Synapse and Dendritic Spine Density lowers developmental regression",
+    "claim": ".effect s_reducedSynapseAndDendriticSpineDensity .neg (.phenotype p_developmentalRegression)"
+   },
+   "need": 1
+  },
+  {
+   "id": "reducedSynapseAndDendriticSpineDensity__globalDevelopmentalDelay",
+   "agent": "Reduced Synapse and Dendritic Spine Density",
+   "effect": "lowers",
+   "target": "Global Developmental Delay",
+   "meaning": "In Rett syndrome, reduced synapse and dendritic spine density leads to global developmental delay. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_reducedSynapseAndDendriticSpineDensity_globalDevelopmentalDelay",
+    "text": "Reduced Synapse and Dendritic Spine Density lowers global developmental delay",
+    "claim": ".effect s_reducedSynapseAndDendriticSpineDensity .neg (.phenotype p_globalDevelopmentalDelay)"
+   },
+   "need": 1
+  },
+  {
+   "id": "reducedSynapseAndDendriticSpineDensity__intellectualDisability",
+   "agent": "Reduced Synapse and Dendritic Spine Density",
+   "effect": "lowers",
+   "target": "Intellectual Disability",
+   "meaning": "In Rett syndrome, reduced synapse and dendritic spine density leads to intellectual disability. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_reducedSynapseAndDendriticSpineDensity_intellectualDisability",
+    "text": "Reduced Synapse and Dendritic Spine Density lowers intellectual disability",
+    "claim": ".effect s_reducedSynapseAndDendriticSpineDensity .neg (.phenotype p_intellectualDisability)"
+   },
+   "need": 1
+  },
+  {
+   "id": "reducedSynapseAndDendriticSpineDensity__autisticBehavior",
+   "agent": "Reduced Synapse and Dendritic Spine Density",
+   "effect": "lowers",
+   "target": "Autistic Behavior",
+   "meaning": "In Rett syndrome, reduced synapse and dendritic spine density leads to autistic behavior. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_reducedSynapseAndDendriticSpineDensity_autisticBehavior",
+    "text": "Reduced Synapse and Dendritic Spine Density lowers autistic behavior",
+    "claim": ".effect s_reducedSynapseAndDendriticSpineDensity .neg (.phenotype p_autisticBehavior)"
+   },
+   "need": 1
+  },
+  {
+   "id": "reducedNeuronalSomaSize__secondaryMicrocephaly",
+   "agent": "Reduced Neuronal Soma Size",
+   "effect": "raises",
+   "target": "Secondary Microcephaly",
+   "meaning": "In Rett syndrome, reduced neuronal soma size leads to secondary microcephaly. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_reducedNeuronalSomaSize_secondaryMicrocephaly",
+    "text": "neuron projection morphogenesis lowers secondary microcephaly",
+    "claim": ".effect s_reducedNeuronalSomaSize .neg (.phenotype p_secondaryMicrocephaly)"
+   },
+   "need": 1
+  },
+  {
+   "id": "alteredNeuronalCalciumSignalingAndElectrophysiology__seizures",
+   "agent": "Altered Neuronal Calcium Signaling and Electrophysiology",
+   "effect": "raises",
+   "target": "Seizures",
+   "meaning": "In Rett syndrome, altered neuronal calcium signaling and electrophysiology leads to seizures. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_alteredNeuronalCalciumSignalingAndElectrophysiology_seizures",
+    "text": "altered neuronal calcium signaling and electrophysiology raises seizure",
+    "claim": ".effect s_alteredNeuronalCalciumSignalingAndElectrophysiology .pos (.phenotype p_seizures)"
+   },
+   "need": 1
+  },
+  {
+   "id": "alteredNeuronalCalciumSignalingAndElectrophysiology__gaitAbnormalities",
+   "agent": "Altered Neuronal Calcium Signaling and Electrophysiology",
+   "effect": "raises",
+   "target": "Gait Abnormalities",
+   "meaning": "In Rett syndrome, altered neuronal calcium signaling and electrophysiology leads to gait abnormalities. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_alteredNeuronalCalciumSignalingAndElectrophysiology_gaitAbnormalities",
+    "text": "altered neuronal calcium signaling and electrophysiology raises gait disturbance",
+    "claim": ".effect s_alteredNeuronalCalciumSignalingAndElectrophysiology .pos (.phenotype p_gaitAbnormalities)"
+   },
+   "need": 1
+  },
+  {
+   "id": "alteredNeuronalCalciumSignalingAndElectrophysiology__stereotypicalHandMovements",
+   "agent": "Altered Neuronal Calcium Signaling and Electrophysiology",
+   "effect": "raises",
+   "target": "Stereotypical Hand Movements",
+   "meaning": "In Rett syndrome, altered neuronal calcium signaling and electrophysiology leads to stereotypical hand movements. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_alteredNeuronalCalciumSignalingAndElectrophysiology_stereotypicalHandMovements",
+    "text": "altered neuronal calcium signaling and electrophysiology raises stereotypical hand wringing",
+    "claim": ".effect s_alteredNeuronalCalciumSignalingAndElectrophysiology .pos (.phenotype p_stereotypicalHandMovements)"
+   },
+   "need": 1
+  },
+  {
+   "id": "alteredNeuronalCalciumSignalingAndElectrophysiology__developmentalRegression",
+   "agent": "Altered Neuronal Calcium Signaling and Electrophysiology",
+   "effect": "raises",
+   "target": "Developmental Regression",
+   "meaning": "In Rett syndrome, altered neuronal calcium signaling and electrophysiology leads to developmental regression. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_alteredNeuronalCalciumSignalingAndElectrophysiology_developmentalRegression",
+    "text": "altered neuronal calcium signaling and electrophysiology raises developmental regression",
+    "claim": ".effect s_alteredNeuronalCalciumSignalingAndElectrophysiology .pos (.phenotype p_developmentalRegression)"
+   },
+   "need": 1
+  },
+  {
+   "id": "alteredNeuronalCalciumSignalingAndElectrophysiology__lossOfSpokenLanguage",
+   "agent": "Altered Neuronal Calcium Signaling and Electrophysiology",
+   "effect": "raises",
+   "target": "Loss of Spoken Language",
+   "meaning": "In Rett syndrome, altered neuronal calcium signaling and electrophysiology leads to loss of spoken language. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_alteredNeuronalCalciumSignalingAndElectrophysiology_lossOfSpokenLanguage",
+    "text": "altered neuronal calcium signaling and electrophysiology raises absent speech",
+    "claim": ".effect s_alteredNeuronalCalciumSignalingAndElectrophysiology .pos (.phenotype p_lossOfSpokenLanguage)"
+   },
+   "need": 1
+  },
+  {
+   "id": "alteredNeuronalCalciumSignalingAndElectrophysiology__bruxism",
+   "agent": "Altered Neuronal Calcium Signaling and Electrophysiology",
+   "effect": "raises",
+   "target": "Bruxism",
+   "meaning": "In Rett syndrome, altered neuronal calcium signaling and electrophysiology leads to bruxism. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_alteredNeuronalCalciumSignalingAndElectrophysiology_bruxism",
+    "text": "altered neuronal calcium signaling and electrophysiology raises bruxism",
+    "claim": ".effect s_alteredNeuronalCalciumSignalingAndElectrophysiology .pos (.phenotype p_bruxism)"
+   },
+   "need": 1
+  },
+  {
+   "id": "alteredNeuronalCalciumSignalingAndElectrophysiology__sleepDisturbance",
+   "agent": "Altered Neuronal Calcium Signaling and Electrophysiology",
+   "effect": "raises",
+   "target": "Sleep Disturbance",
+   "meaning": "In Rett syndrome, altered neuronal calcium signaling and electrophysiology leads to sleep disturbance. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_alteredNeuronalCalciumSignalingAndElectrophysiology_sleepDisturbance",
+    "text": "altered neuronal calcium signaling and electrophysiology raises sleep disturbance",
+    "claim": ".effect s_alteredNeuronalCalciumSignalingAndElectrophysiology .pos (.phenotype p_sleepDisturbance)"
+   },
+   "need": 1
+  },
+  {
+   "id": "alteredNeuronalCalciumSignalingAndElectrophysiology__constipation",
+   "agent": "Altered Neuronal Calcium Signaling and Electrophysiology",
+   "effect": "raises",
+   "target": "Constipation",
+   "meaning": "In Rett syndrome, altered neuronal calcium signaling and electrophysiology leads to constipation. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_alteredNeuronalCalciumSignalingAndElectrophysiology_constipation",
+    "text": "altered neuronal calcium signaling and electrophysiology raises constipation",
+    "claim": ".effect s_alteredNeuronalCalciumSignalingAndElectrophysiology .pos (.phenotype p_constipation)"
+   },
+   "need": 1
+  },
+  {
+   "id": "alteredNeuronalCalciumSignalingAndElectrophysiology__brainstemRespiratoryCircuitDysregulation",
+   "agent": "Altered Neuronal Calcium Signaling and Electrophysiology",
+   "effect": "lowers",
+   "target": "Brainstem Respiratory Circuit Dysregulation",
+   "meaning": "In Rett syndrome, altered neuronal calcium signaling and electrophysiology leads to brainstem respiratory circuit dysregulation. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_alteredNeuronalCalciumSignalingAndElectrophysiology_brainstemRespiratoryCircuitDysregulation",
+    "text": "altered neuronal calcium signaling and electrophysiology lowers Brainstem Respiratory Circuit Dysregulation",
+    "claim": ".effect s_alteredNeuronalCalciumSignalingAndElectrophysiology .neg (.phenotype s_brainstemRespiratoryCircuitDysregulation)"
+   },
+   "need": 1
+  },
+  {
+   "id": "brainstemRespiratoryCircuitDysregulation__breathingAbnormalities",
+   "agent": "Brainstem Respiratory Circuit Dysregulation",
+   "effect": "lowers",
+   "target": "Breathing Abnormalities",
+   "meaning": "In Rett syndrome, brainstem respiratory circuit dysregulation leads to breathing abnormalities. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_brainstemRespiratoryCircuitDysregulation_breathingAbnormalities",
+    "text": "Brainstem Respiratory Circuit Dysregulation lowers abnormal pattern of respiration",
+    "claim": ".effect s_brainstemRespiratoryCircuitDysregulation .neg (.phenotype p_breathingAbnormalities)"
+   },
+   "need": 1
+  },
+  {
+   "id": "variantDependentClinicalSeverity__gaitAbnormalities",
+   "agent": "Variant-Dependent Clinical Severity",
+   "effect": "raises",
+   "target": "Gait Abnormalities",
+   "meaning": "In Rett syndrome, variant-dependent clinical severity leads to gait abnormalities. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_variantDependentClinicalSeverity_gaitAbnormalities",
+    "text": "variant-dependent clinical severity raises gait disturbance",
+    "claim": ".effect s_variantDependentClinicalSeverity .pos (.phenotype p_gaitAbnormalities)"
+   },
+   "need": 1
+  },
+  {
+   "id": "variantDependentClinicalSeverity__developmentalRegression",
+   "agent": "Variant-Dependent Clinical Severity",
+   "effect": "raises",
+   "target": "Developmental Regression",
+   "meaning": "In Rett syndrome, variant-dependent clinical severity leads to developmental regression. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_variantDependentClinicalSeverity_developmentalRegression",
+    "text": "variant-dependent clinical severity raises developmental regression",
+    "claim": ".effect s_variantDependentClinicalSeverity .pos (.phenotype p_developmentalRegression)"
+   },
+   "need": 1
+  },
+  {
+   "id": "variantDependentClinicalSeverity__scoliosis",
+   "agent": "Variant-Dependent Clinical Severity",
+   "effect": "raises",
+   "target": "Scoliosis",
+   "meaning": "In Rett syndrome, variant-dependent clinical severity leads to scoliosis. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_variantDependentClinicalSeverity_scoliosis",
+    "text": "variant-dependent clinical severity raises scoliosis",
+    "claim": ".effect s_variantDependentClinicalSeverity .pos (.phenotype p_scoliosis)"
+   },
+   "need": 1
+  }
+ ]
+}
