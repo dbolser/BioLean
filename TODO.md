@@ -50,7 +50,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - G2.17e Candidate functions for marker-defined cells, validation sample: Neon, delegated thread, started 2026-12-13 11:43 UTC.
 - G3.17 Place D12's new genes by GO: in PR 114 (224 of 784 genes placed by curated GO), CI running.
 - G3.15 Skeletons for the 8 small diseases: Opus (personal), delegated thread, started 2026-12-13 12:0x UTC.
-- G2.8f Reactome import to protein forms: Opus (personal), delegated thread, started 2026-12-13 12:0x UTC.
 
 ## Ready
 
@@ -84,12 +83,13 @@ Each goal needs a measure that a script can compute. The measures below are prop
   Step out first (coordinator, 2026-12-13 12:0x UTC): before any paper search, check what the GO-CAM importer (PR 36)
   and Reactome already hold for Parkinson's missing steps (PINK1/Parkin mitophagy, LRRK2 kinase, alpha-synuclein
   aggregation, dopamine synthesis). Count steps each import fills; only the rest go to search.
-- **G2.8f Convert the Reactome import to protein forms** (code, small; from D11, PR 104). Pin UniProt sequence lengths
-  for the import's accessions (one TSV from rest.uniprot.org, `fields=accession,length`), so the range (1, length)
-  BioPAX gives most full-length proteins is dropped; then emit every grounded protein leaf with `protein_form()` in
-  `import_reactome.py` (replaces `modified` and the Reactome-id fragment names; keep `fragmentOf` as is_a), stop
-  counting "residue position" and "fragment" as lost, rerun and report "in full" (probe predicts 27 to 72 of 100).
-  Polymer units stay lost: the form does not cover them.
+- **G2.8g Reactome range ends it does not know** (decision, tiny; from G2.8f, PR 116). Reactome writes -1 for an
+  unknown range end on 66 proteins (77 reactions; the only loss in 19). They keep their Reactome id and `is_a` their
+  accession. Options: accept as lost, or give `ProteinForm` an open end (`Option Nat` per end; a core change, Dan's call).
+  Also check the 22 ranges past today's UniProt length (`reactome_import_summary.json`, `protein_forms`): pin the
+  sequence version BioPAX used, or note them as Reactome's.
+- **Next Reactome lever after G2.8f: G2.8c** (entity without id, 387 reactions, the only loss in 299), then G2.8b
+  (polymer unit, 136; only loss in 97). They now stand between 1,399 and 1,894 reactions in full.
 - **G1.12g Retire stale selector choices** (tiny; from G1.12d). A kept choice never leaves while the row's text is
   unchanged, so a weak early pick stays. Before a big rewrite of a section's claims, run
   `select_claims.py run --fresh --rows ...` on that section only and rejudge, rather than all 301 rows.
@@ -555,6 +555,10 @@ file (commit before this one) and the docs named there.
 
 ## Done (last 7 days)
 
+- 2026-12-13 pull request 116 (G2.8f, Opus 5.5): **the Reactome import as D11 protein forms. Reactions stated in full
+  with a paper went from 505 to 1,399 of 1,917 (26.3 to 73.0 percent); in the probe's 100, 75 are in full (it predicted
+  27 to 72).** UniProt lengths are pinned for 2,511 accessions, and 2,115 whole-chain ranges are dropped. "Range end
+  unknown" (Reactome's -1, 77 reactions) is a new loss. There are 63,786 statements. `docs/g2-reactome-import.md`, "G2.8f".
 - 2026-12-13 pull request 113 (G1.13f, h, Opus 5.5): **required facts for the heading rows of 3.6 and 3.8, and claims written to
   them; G1 86.0 to 95.7 percent (259 to 288 of 301).** Every heading row is now pinned (121 rows, 780 facts; 759 stated). Facts by the
   merge route (3.6 193, 3.8 90; reader flagged 6 of 286, 3 more reworded while writing claims, 2 of them false). 1,350 claims by 16
