@@ -81,9 +81,10 @@ pinned by any file. Mark schemes (task G1.7) are the nearest thing to a pinned a
 ## Heading rows and required facts (task G1.13)
 
 **121 of the 301 AQA knowledge rows (40 percent) are headings**: the paraphrase names a topic or
-sets a task and does not state the biology. For 53 of them, sections 3.1 to 3.3, the expected content
-is now pinned as 331 required facts, and the judge marks each fact: 3.1 written by hand (G1.13), 3.2 and
-3.3 by the merge route (G1.13b, G1.13c, below). The other 68 heading rows are still judged as before,
+sets a task and does not state the biology. For 80 of them, sections 3.1 to 3.5 and 3.7, the expected content
+is now pinned as 497 required facts, and the judge marks each fact: 3.1 written by hand (G1.13), 3.2 and
+3.3 by the merge route (G1.13b, G1.13c, below), 3.4, 3.5 and 3.7 the same way (G1.13d, e, g). The other 41
+heading rows (3.6 and 3.8) are still judged as before,
 with the judge supplying the content.
 
 ```bash
@@ -96,12 +97,12 @@ uv run python scripts/coverage/facts.py --list    # every heading row
 | 3.1 biological molecules | 53 | 12 | 12 | 73 |
 | 3.2 cells | 41 | 20 | 20 | 122 |
 | 3.3 exchange | 26 | 21 | 21 | 136 |
-| 3.4 genetic information | 44 | 10 | 0 | |
-| 3.5 energy transfers | 26 | 5 | 0 | |
+| 3.4 genetic information | 44 | 10 | 10 | 62 |
+| 3.5 energy transfers | 26 | 5 | 5 | 29 |
 | 3.6 response | 42 | 28 | 0 | |
-| 3.7 genetics, populations | 31 | 12 | 0 | |
+| 3.7 genetics, populations | 31 | 12 | 12 | 75 |
 | 3.8 gene expression | 38 | 13 | 0 | |
-| all | 301 | 121 | 53 | 331 |
+| all | 301 | 121 | 80 | 497 |
 
 ### Which rows are headings
 
@@ -418,6 +419,47 @@ uv run python scripts/coverage/select_claims.py run --model haiku
 uv run python scripts/coverage/judge.py run --model haiku --out data/alevel/judge/verdicts.tsv
 uv run python scripts/coverage/judge.py run --model opus --board AQA --section 3.2 --draws 1 --out data/alevel/judge/written-3.2-opus.tsv
 ```
+
+### Sections 3.4, 3.5 and 3.7 by the merge route (tasks G1.13d, G1.13e, G1.13g)
+
+The same route and commands as 3.2 and 3.3 (above), with all 53 rows of 3.1 to 3.3 as the examples of grain, every
+call through `--pending` (subagents of the asked model). The board wording (`source/spec_verbatim.tsv`) has to be
+regenerated in a new worktree first (`data/alevel/README.md`); `write` refuses to run without it.
+
+| section | rows | Sonnet wrote | Opus wrote | merged | dropped or reworded after reading | pinned | most in a row |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 3.4 | 10 | 61 | 59 | 62 | 2 reworded | 62 (6.2 a row) | 8 |
+| 3.5 | 5 | 26 | 30 | 30 | 1 dropped | 29 (5.8 a row) | 8 |
+| 3.7 | 12 | 68 | 73 | 75 | none | 75 (6.2 a row) | 8 |
+
+**Checks.**
+
+- Copy test: one fact (3.4.3-6, meiosis makes cells that differ from each other and from the parent) shared a run of
+  words with the board's statement in both drafts and was redacted to "[...]"; reworded by hand before pinning.
+- An independent Opus reader per section labelled every fact (`trials/3.x-merged-opus-reader.tsv`). It flagged 3 of
+  167, none in 3.7; I agreed with all three. Dropped as off the row: why farmers add fertiliser, under "environmental
+  problems caused by fertiliser use". Reworded as misleading: "messenger RNA has no hydrogen bonds between its bases"
+  (real mRNA pairs in places) now says it is linear, not folded into a fixed shape as tRNA is. Reworded as leaning on
+  another fact: the redacted fragment above.
+- Haiku controls: given a row's own facts as claims, it finds all of them on all 27 new rows; with one fact left out it
+  misses exactly that one on all 27 (80 rows with 3.1 to 3.3).
+
+**Result. G1 202 to 195 of 301 (67.1 to 64.8 percent; in part 38 to 40, not at all 33 to 41, no claim 28 to 25).**
+Every plain row is still whole. The 7 rows lost are heading rows the judge had called whole on content it chose itself:
+3.4.2-2 (mRNA and tRNA structure), 3.4.3-5 (chromosomes after meiosis I and II), 3.4.3-8 (random fusion of gametes),
+3.4.4-3 (natural selection), 3.4.4-10 (selection in an unfamiliar case), 3.7.2-3 (gene pool, allele frequency) and
+3.7.3-9 (why one population varies). 3.4.3-6 (mitosis against meiosis) stays whole: its G1.12j claims state all 5 facts.
+3 rows gained claims from the selector (3.4.3-7, 3.5.4-3, 3.7.3-7), none whole. Of the 22 new pinned rows with claims,
+the claims state 25 of 136 facts (3.4 19 of 62, 3.5 0 of 24, 3.7 6 of 50); 5 rows have no claim (3.5.4-4, 3.7.1-8,
+3.7.3-4, -8, -10).
+
+Opus as second judge (`written-3.4-opus.tsv`, `written-3.5-opus.tsv`, `written-3.7-opus.tsv`, one draw): the same
+verdict as Haiku on 40 of 44 judgeable rows of 3.4, 25 of 25 of 3.5 and 26 of 27 of 3.7. It calls 3.4.3-6 in part,
+not whole: it reads "daughter cells identical to the parent" as not saying identical to each other (F3).
+
+**What it means.** As for 3.2 and 3.3: the rows now need claims written to their facts (task G1.13k). 3.5's four
+heading rows state none of their facts: the nitrogen cycle, saprobionts and eutrophication rows have only a claim or
+two each.
 
 ## Choosing claims with the judge in the loop (task G1.12)
 
