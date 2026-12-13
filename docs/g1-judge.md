@@ -1690,3 +1690,38 @@ for s in 3.1 3.2 3.3 3.4 3.5 3.6 3.7 3.8; do
 done
 # each --pending file: model_calls split, one subagent per batch, model_calls fill, rerun until 0 calls wait
 ```
+
+## 3.1's pinned rows (task G1.4c)
+
+**Answer: facts stated in 3.1 go from 66 to 71 of 73, and G1 from 95.7 to 97.0 percent (288 to 292 of 301).**
+3.1.2-4, 3.1.2-8, 3.1.3-6 and 3.1.4.1-6 are whole for Haiku (3 of 3 draws) and for the Opus second judge.
+
+| row | fact that was missing | claims that state it (`data/alevel/written/aqa-3.1.tsv`) |
+|---|---|---|
+| 3.1.2-4 | F3, F4: the carbon-1 hydroxyl below or above the ring; same formula | the hydroxyl (part of alpha- or beta-glucose) located in the space below or above the ring as drawn; each form's C, H and O counts; the alpha or beta form determined by the hydroxyl's position |
+| 3.1.2-8 | F9 (every second glucose turned over), then F7's and F10's reasons | cellulose has the 180-degree rotation of every second unit, which increases chain straightness; hydrogen bonds between neighbouring chains increase tensile strength; large size and insolubility decrease diffusion out of the cell; dissolved solutes lower water potential |
+| 3.1.3-6 | F3: many energy-rich C-H bonds per mass, so a compact store | triglyceride has the quality "high number of C-H bonds per unit mass", which increases energy stored per unit mass; C-H bond has role energy store; triglyceride has role compact energy store |
+| 3.1.4.1-6 | F2: hydrogen bonds weak but many | in most cases a protein has a large number of hydrogen bonds between polar R groups |
+
+**No reason link was needed for 3.1.3-6.** G1.4b parked F3 on C12. A quality that names "many per mass" (as
+`many_mitochondria` does for cells) is the agent of an effect, and the judge reads the effect as the "so".
+
+**Review.** One Opus reviewer, told to refute, read the first 22 claims. It dropped "alpha-glucose is an isomer of
+glucose": an isomer of glucose is another compound, so the claim contradicts "alpha-glucose is a glucose". It also
+dropped an unhedged "every active site is specific to one reaction or type": Rubisco's one active site carboxylates and
+oxygenates. It restated 4 claims: "inversion" of every second unit became "rotation", since inversion means a change of
+configuration; C-H bonds have the role "energy store", not the quality "energy-rich", since breaking a bond costs energy;
+and two labels were made into names of qualities, not clauses. The 6 claims of the two fix rounds on 3.1.2-8 were not
+reviewed again.
+
+**Left.** 3.1.4.2-4 F4 ("each enzyme catalyses only one reaction or type") is stated as "most enzymes", which Haiku
+reads as short on all 3 draws; Opus calls the row whole. This is G1.13n's case: the fact is stronger than the biology.
+3.1.5.1-6 F4 (scientists once thought DNA too simple) is history of ideas (G1.9l). "Chromosome is carrier of genetic
+information" now gives Haiku F3 on all 3 draws; Opus still wants "either could have been the genetic material". Opus
+also calls 3.1.4.2-2 in part (unchanged).
+
+**Route.** The subagent route only ($0 API). Selector: fresh on 3.1.3 and the 6 pinned rows (12 rows, 11 calls), then
+the ordinary run (7, 3 and 1 calls over 3 rounds). Haiku judge: 10 rows (30 draws), then 3.1.2-8 twice more; 1 Opus
+tie-break. Opus second judge: 10, then 1 and 1. 3.1.3-5 met new claims and now splits (in part, whole, whole; Opus
+tie-break whole). `data/alevel/source/` was missing in the worktree, so the PDFs were fetched (hashes matched) and
+`extract_spec.py` rebuilt `spec_verbatim.tsv`; `spec.tsv` did not change.

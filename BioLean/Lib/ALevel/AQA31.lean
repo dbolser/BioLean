@@ -2467,5 +2467,161 @@ def aqa_3_1_8_3_p : Statement where
   text := "ATP hydrolysis breaks the bond to the last phosphate"
   claim := .rel ⟨.ro, 2586, false⟩ e_BLN_atp_hydrolysis e_BLN_terminal_phosphate_bond
   evidence := []
+/-- In alpha-glucose the hydroxyl on carbon 1 points below the ring -/
+def aqa_3_1_2_4_k : Statement where
+  id := "aqa-3.1.2-4.k"
+  text := "In alpha-glucose the hydroxyl on carbon 1 points below the ring"
+  claim := .rel Rel.locatedIn (e_BLN_c1_hydroxyl.refine Rel.partOf e_CHEBI_17925) e_BLN_below_ring_plane
+  evidence := []
+/-- In beta-glucose the hydroxyl on carbon 1 points above the ring -/
+def aqa_3_1_2_4_l : Statement where
+  id := "aqa-3.1.2-4.l"
+  text := "In beta-glucose the hydroxyl on carbon 1 points above the ring"
+  claim := .rel Rel.locatedIn (e_BLN_c1_hydroxyl.refine Rel.partOf e_CHEBI_15903) e_BLN_above_ring_plane
+  evidence := []
+/-- Alpha-glucose has six carbon atoms -/
+def aqa_3_1_2_4_o : Statement where
+  id := "aqa-3.1.2-4.o"
+  text := "Alpha-glucose has six carbon atoms"
+  claim := .count e_CHEBI_17925 e_CHEBI_27594 6
+  evidence := []
+/-- Alpha-glucose has twelve hydrogen atoms -/
+def aqa_3_1_2_4_p : Statement where
+  id := "aqa-3.1.2-4.p"
+  text := "Alpha-glucose has twelve hydrogen atoms"
+  claim := .count e_CHEBI_17925 e_CHEBI_49637 12
+  evidence := []
+/-- Alpha-glucose has six oxygen atoms -/
+def aqa_3_1_2_4_q : Statement where
+  id := "aqa-3.1.2-4.q"
+  text := "Alpha-glucose has six oxygen atoms"
+  claim := .count e_CHEBI_17925 e_CHEBI_25805 6
+  evidence := []
+/-- Beta-glucose has six carbon atoms -/
+def aqa_3_1_2_4_r : Statement where
+  id := "aqa-3.1.2-4.r"
+  text := "Beta-glucose has six carbon atoms"
+  claim := .count e_CHEBI_15903 e_CHEBI_27594 6
+  evidence := []
+/-- Beta-glucose has twelve hydrogen atoms -/
+def aqa_3_1_2_4_s : Statement where
+  id := "aqa-3.1.2-4.s"
+  text := "Beta-glucose has twelve hydrogen atoms"
+  claim := .count e_CHEBI_15903 e_CHEBI_49637 12
+  evidence := []
+/-- Beta-glucose has six oxygen atoms -/
+def aqa_3_1_2_4_t : Statement where
+  id := "aqa-3.1.2-4.t"
+  text := "Beta-glucose has six oxygen atoms"
+  claim := .count e_CHEBI_15903 e_CHEBI_25805 6
+  evidence := []
+/-- Whether glucose is alpha or beta is set by the position of the hydroxyl on carbon 1 -/
+def aqa_3_1_2_4_u : Statement where
+  id := "aqa-3.1.2-4.u"
+  text := "Whether glucose is alpha or beta is set by the position of the hydroxyl on carbon 1"
+  claim := .rel ⟨.ro, 2507, false⟩ e_BLN_glucose_anomer_form e_BLN_c1_oh_position
+  evidence := []
+/-- In cellulose every second glucose is turned over -/
+def aqa_3_1_2_8_zj : Statement where
+  id := "aqa-3.1.2-8.zj"
+  text := "In cellulose every second glucose is turned over"
+  claim := .rel ⟨.ro, 53, false⟩ e_CHEBI_18246 e_BLN_alternating_inversion
+  evidence := []
+/-- Turning every second glucose over makes the chain straight -/
+def aqa_3_1_2_8_zk : Statement where
+  id := "aqa-3.1.2-8.zk"
+  text := "Turning every second glucose over makes the chain straight"
+  claim := .effect e_BLN_alternating_inversion .pos (.phenotype e_BLN_chain_straightness)
+  evidence := []
+/-- A triglyceride has many carbon-hydrogen bonds for its mass -/
+def aqa_3_1_3_6_t : Statement where
+  id := "aqa-3.1.3-6.t"
+  text := "A triglyceride has many carbon-hydrogen bonds for its mass"
+  claim := .rel ⟨.ro, 53, false⟩ e_CHEBI_17855 e_BLN_many_ch_bonds
+  evidence := []
+/-- Carbon-hydrogen bonds store energy -/
+def aqa_3_1_3_6_u : Statement where
+  id := "aqa-3.1.3-6.u"
+  text := "Carbon-hydrogen bonds store energy"
+  claim := .rel ⟨.ro, 87, false⟩ e_BLN_ch_bond e_BLN_energy_store
+  evidence := []
+/-- Many carbon-hydrogen bonds per mass give much energy per mass -/
+def aqa_3_1_3_6_v : Statement where
+  id := "aqa-3.1.3-6.v"
+  text := "Many carbon-hydrogen bonds per mass give much energy per mass"
+  claim := .effect e_BLN_many_ch_bonds .pos (.phenotype e_BLN_energy_per_mass)
+  evidence := []
+/-- Triglycerides are a compact energy store -/
+def aqa_3_1_3_6_w : Statement where
+  id := "aqa-3.1.3-6.w"
+  text := "Triglycerides are a compact energy store"
+  claim := .rel ⟨.ro, 87, false⟩ e_CHEBI_17855 e_BLN_compact_energy_store
+  evidence := []
+/-- Most proteins have many hydrogen bonds between R groups -/
+def aqa_3_1_4_1_6_m : Statement where
+  id := "aqa-3.1.4.1-6.m"
+  text := "Most proteins have many hydrogen bonds between R groups"
+  claim := .quant .most (.rel ⟨.ro, 53, false⟩ e_CHEBI_36080 e_BLN_many_hbonds)
+  evidence := []
+/-- Most enzymes catalyse only one reaction or type of reaction -/
+def aqa_3_1_4_2_4_h : Statement where
+  id := "aqa-3.1.4.2-4.h"
+  text := "Most enzymes catalyse only one reaction or type of reaction"
+  claim := .quant .most (.rel ⟨.ro, 53, false⟩ e_BLN_enzyme e_BLN_reaction_specific)
+  evidence := []
+/-- That specificity is set by the shape of the active site -/
+def aqa_3_1_4_2_4_i : Statement where
+  id := "aqa-3.1.4.2-4.i"
+  text := "That specificity is set by the shape of the active site"
+  claim := .rel ⟨.ro, 2507, false⟩ e_BLN_reaction_specific e_BLN_site_shape
+  evidence := []
+/-- Chromosomes carry genetic information -/
+def aqa_3_1_5_1_6_e : Statement where
+  id := "aqa-3.1.5.1-6.e"
+  text := "Chromosomes carry genetic information"
+  claim := .rel ⟨.ro, 10002, false⟩ e_GO_0005694 e_BLN_genetic_information
+  evidence := []
+/-- Glucose molecules differ in the position of the hydroxyl on carbon 1 -/
+def aqa_3_1_2_4_v : Statement where
+  id := "aqa-3.1.2-4.v"
+  text := "Glucose molecules differ in the position of the hydroxyl on carbon 1"
+  claim := .rel ⟨.ro, 2426, false⟩ e_CHEBI_17234 e_BLN_c1_oh_position
+  evidence := []
+/-- Hydrogen bonds between neighbouring chains are part of a microfibril -/
+def aqa_3_1_2_8_zl : Statement where
+  id := "aqa-3.1.2-8.zl"
+  text := "Hydrogen bonds between neighbouring chains are part of a microfibril"
+  claim := .rel Rel.hasPart e_BLN_microfibril e_BLN_interchain_hbond
+  evidence := []
+/-- These hydrogen bonds give microfibrils high tensile strength -/
+def aqa_3_1_2_8_zm : Statement where
+  id := "aqa-3.1.2-8.zm"
+  text := "These hydrogen bonds give microfibrils high tensile strength"
+  claim := .effect e_BLN_interchain_hbond .pos (.phenotype e_BLN_tensile_strength)
+  evidence := []
+/-- Cellulose is a long chain -/
+def aqa_3_1_2_8_zn : Statement where
+  id := "aqa-3.1.2-8.zn"
+  text := "Cellulose is a long chain"
+  claim := .rel ⟨.ro, 53, false⟩ e_CHEBI_18246 e_BLN_long_chain
+  evidence := []
+/-- A large molecule diffuses out of the cell less -/
+def aqa_3_1_2_8_zo : Statement where
+  id := "aqa-3.1.2-8.zo"
+  text := "A large molecule diffuses out of the cell less"
+  claim := .effect e_BLN_large .neg (.process e_BLN_diffusion_out)
+  evidence := []
+/-- An insoluble molecule diffuses out of the cell less -/
+def aqa_3_1_2_8_zp : Statement where
+  id := "aqa-3.1.2-8.zp"
+  text := "An insoluble molecule diffuses out of the cell less"
+  claim := .effect e_BLN_insoluble .neg (.process e_BLN_diffusion_out)
+  evidence := []
+/-- Dissolved solutes lower the water potential of the cell -/
+def aqa_3_1_2_8_zq : Statement where
+  id := "aqa-3.1.2-8.zq"
+  text := "Dissolved solutes lower the water potential of the cell"
+  claim := .effect e_BLN_dissolved_solute .neg (.phenotype e_BLN_water_potential)
+  evidence := []
 
 end BioLean.ALevel.AQA31

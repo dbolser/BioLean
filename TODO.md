@@ -40,23 +40,25 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 | id | goal | measure | now |
 |---|---|---|---|
-| G1 | Formalise 90 percent of A-level biology in Lean | share of AQA 7402 knowledge rows (`data/alevel/spec.tsv`) whose claims all compile and, read back in English, say the whole row. OCR A and 200 mark-scheme points are checks we do not tune to | 95.7 percent: 288 of 301 AQA knowledge rows said whole by their compiled claims read back in English; 11 in part, 1 not at all, 1 with no claim (`scripts/coverage/g1.py`, Haiku judge, each row the vote of 3 draws since G1.12f; the 18 rows whose draws split on whole take one Opus draw since G1.12h, `docs/g1-judge.md`). Every heading row is pinned since G1.13f, h (121 rows, 780 facts); the claims state 759 of them. 4,889 claims on 2,826 terms, 2,124 local, no claim has evidence yet. Of the 13 rows not whole: 3.1's 7 (6 pinned, G1.4c; 3.1.4.2-6 no claim, G1.9l), 3.3.1-1 (quotient, G1.9i), 3.3.2-9 and -10 (method, G1.13l), 3.6.1.2-1, 3.6.4.3-3 and 3.8.4.3-2 (facts stronger than the biology, G1.13n). 86.0 percent before G1.13f, h; 76.1 before G1.13k; 64.8 before G1.13j; 67.1 before G1.13d, e, g and 69.8 before G1.13b, c. Before G1.4: 0.3 percent |
+| G1 | Formalise 90 percent of A-level biology in Lean | share of AQA 7402 knowledge rows (`data/alevel/spec.tsv`) whose claims all compile and, read back in English, say the whole row. OCR A and 200 mark-scheme points are checks we do not tune to | 97.0 percent: 292 of 301 AQA knowledge rows said whole by their compiled claims read back in English; 7 in part, 1 not at all, 1 with no claim (`scripts/coverage/g1.py`, Haiku judge, each row the vote of 3 draws since G1.12f; the 18 rows whose draws split on whole take one Opus draw since G1.12h, `docs/g1-judge.md`). Every heading row is pinned since G1.13f, h (121 rows, 780 facts); the claims state 764 of them. 4,913 claims on 2,840 terms, 2,138 local, no claim has evidence yet. Of the 9 rows not whole: 3.1's 3 (3.1.4.2-4, a fact stronger than the biology, G1.13n; 3.1.5.1-6 and 3.1.4.2-6, history of ideas, G1.9l), 3.3.1-1 (quotient, G1.9i), 3.3.2-9 and -10 (method, G1.13l), 3.6.1.2-1, 3.6.4.3-3 and 3.8.4.3-2 (facts stronger than the biology, G1.13n). 95.7 percent before G1.4c (PR 133); 86.0 percent before G1.13f, h; 76.1 before G1.13k; 64.8 before G1.13j; 67.1 before G1.13d, e, g and 69.8 before G1.13b, c. Before G1.4: 0.3 percent |
 | G2 | Capture 90 percent of human immunology, with evidence, in a formal model | the lowest of five shares, each stated in Lean with a paper: immune cells (CL, 576), processes (GO, 662), genes (GO annotation, 1,364), reactions (Reactome, 1,917), inborn errors (IUIS, 559); lists in `data/immunology/` | 25.7 percent, set by cells: cells 148 of 576 (25.7; 128 without mouse evidence; 131 before G2.17e batch 2, PR 123; 116 before PR 120), processes 258 of 662 (39.0), genes 1,364 of 1,364 (by construction), reactions 1,894 of 1,917 (98.8; 1,677 in full since G2.8b, 144 of them through a ChEBI class; 1,573 after G2.8c, 1,399 after G2.8f, 505 before), inborn errors 466 of 559 (83.4). PRs 29 to 35, 39, 43, 48, 49, 51, 52, 54, 55, 57, 66, 71, 72, 78, 83, 84, 86, 95, 97, 105, 120 and 123 |
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 0 of 100 small. Checklists follow Dan's D3, D4, D6, D12 and D13 rules since PR 102. Parkinson's lowest share 28.2 percent (genes 11 of 39; Open Targets at 0.7, D12); steps 13 of 38 (34.2; G3.16c, PR 129; 8 before), symptoms 17 of 58 (29.3; 124 before D4), treatments 18 of 27 (66.7). Rheumatoid arthritis (second model, DisMech skeleton): lowest 34.7 percent (genes 25 of 72, G3.8f, PR 112); symptoms 13 of 36 (36.1), treatments 26 of 33 (78.8; D6 took 22 DailyMed-only drugs off), steps 13 of 16 (81.2). Small: 21 have checklists, all 21 complete since D3 swapped 8; 11 have a model (6 at 0 since G3.15, unsearched). Friedreich ataxia lowest 0 percent (gene 0 of 1, treatment 0 of 1); steps 5 of 9, symptoms 3 of 57 (G3.15b, PR 122). Adrenoleukodystrophy lowest 0 percent (gene 0 of 1, treatment 0 of 1); steps 3 of 10, symptoms 2 of 92 (G3.15b, PR 132). Atypical HUS lowest 81.0 percent (symptoms 17 of 21); genes 7 of 7, treatment 1 of 1, steps 8 of 8 (G3.12h). Sickle cell lowest 0 percent (genes 0 of 1, treatments 0 of 7); symptoms 11 of 28 (avascular necrosis since PR 130; 10 before), steps 7 of 7. Hemophilia A lowest 0 percent (genes 0 of 1, treatments 0 of 19); symptoms 2 of 24, steps 3 of 6. Type 2 diabetes (third large model, DisMech skeleton): lowest 5.8 percent (genes 14 of 243, G3.17a; 1 before); symptoms 2 of 3 (66.7), treatments 22 of 41 (53.7), steps 8 of 13 (61.5) after G3.8i (PR 111). Asthma (fourth large model, DisMech skeleton): lowest 0 percent (symptoms 0 of 8, steps 0 of 10; 7 of 11 step links at the bar, no symptom link, G3.8n); treatments 17 of 35 (48.6), genes 10 of 124 (8.1) after G3.8c (PR 121) |
 
 ## In progress
 
-- G1.4c 3.1's pinned rows the G1.4b rerun lost: Opus (personal), delegated thread, started 2026-12-13 17:1x UTC.
 - G3.15b Gaucher disease only: Opus (personal), delegated thread, started 2026-12-13 17:1x UTC.
 - G2.17e batch 3 (next 25-30 CL-marker cells): Neon, delegated thread, started 2026-12-13 16:3x UTC.
 - G3.17f Parkinson's 10 new GO-placed genes: Opus (personal), delegated thread, started 2026-12-13 16:5x UTC.
 
 ## Ready
 
-- **G1.13n Facts stronger than the biology** (small, decision; from G1.13f, h). 3 rows stay in part because the claims hedge where the
-  pinned fact overstates: 3.6.1.2-1 F1 (every receptor responds to one stimulus), 3.6.4.3-3 F1 (collecting duct as part of the nephron),
+- **G1.13n Facts stronger than the biology** (small, decision; from G1.13f, h and G1.4c). 4 rows stay in part because the claims hedge where the
+  pinned fact overstates: 3.1.4.2-4 F4 (each enzyme catalyses only one reaction or type: stated as "most", since Rubisco's one
+  active site carboxylates and oxygenates and bifunctional enzymes have two sites; Opus calls it whole), 3.6.1.2-1 F1 (every receptor responds to one stimulus), 3.6.4.3-3 F1 (collecting duct as part of the nephron),
   3.8.4.3-2 F7 (every child's band matches a parent's); Opus also flags 3.6.2.2-1 F2 (many mitochondria in every knob) and 3.8.2.3-1
   (capsule as the cause). Either reword the facts to what is true (the board's simplification is the issue) or accept them as is.
+  **Next step:** reword the 4 facts in `required_facts.tsv` to what is true (for 3.1.4.2-4 F4: "Most enzymes catalyse only one
+  reaction..."), rerun the two controls (`judge.py --facts-only --control [--drop-one]`) and both judges on the 4 rows.
 - **G1.13o Wrong claims found by G1.13f, h reviewers outside their rows** (tiny). `aqa-3.6.tsv` 3.6.2.1-1.d (every motor neurone's
   cell body in the CNS) and .h (terminals always on muscle): false for autonomic motor neurones; the claim that the myelin sheath is part
   of a Schwann cell is false in the CNS. The textbook rounds ground actin as `PR:P68133`, human skeletal actin (ACTA1). Restate, then
@@ -191,13 +193,10 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - **G1.9j 3.4's claims use the rank "species" as a taxon** (code, tiny; from G1.9f). TAXRANK:0000006 is the rank; claims
   3.4.5-1 to -4 ("a species is a taxon", "a species is inside a genus", "Homo sapiens is a species") read it as a class
   of organisms. Switch them to `BLN:species` (G1.9f) or state "has rank"; rerun selector and judges on 3.4.5.
-- **G1.4c 3.1's pinned rows the G1.4b rerun lost** (small; from G1.4b; now the largest pinned gap: 6 rows, 7 facts, after G1.13k. Use G1.13k's writer, reviewer and read-back preview recipe, `docs/g1-judge.md`). The selector rerun cost 3.1.3-6 its F3 (many
-  energy-rich C-H bonds make a compact store; both judges) and 3.1.3-9 its F1 (Haiku only; Opus whole). F3 is a "so"
-  (C12); F1 flips with the selector (back after G1.11e's rerun: 65 of 73). G1.9m's rerun cost 3.1.4.1-7 its F1 (proteins'
-  roles) and 3.1.4.1-9 its F3 (one oxygen per iron) for Haiku: 62 of 73; G1.12d kept G1.11e's choices: 65 of 73. Facts stated 66 to 64 of 73. Try a claim that says many C-H bonds per mass
-  without a "count" (counts are parts) before waiting on C12; rerun the selector and both judges on 3.1.3.
 - **G1.9l History of ideas has no read-back** (deep, tiny; from G1.4b). 3.1.4.2-6 (ideas about enzymes revised: lock
-  and key to induced fit) is the last plain row of 3.1 with no claim, and 3.1.5.1-6 (DNA once doubted) needs the same.
+  and key to induced fit) is the last plain row of 3.1 with no claim, and 3.1.5.1-6 (DNA once doubted) needs the same:
+  since G1.4c its F4 ("many scientists once thought DNA too simple") is its only missing fact for Haiku (Opus also wants F3's
+  "either could have been the genetic material").
   The `Rivalry` layer holds this but is not a claim; weigh a read-back for a superseded hypothesis beside C12.
 - **G1.9i A difference of quantities** (deep, small; from G1.9d and G1.9e). 3.5.3-5 (NPP = GPP - R) moves between
   whole and in part with the selector, because the core states equations only as signs (`determined by` plus signed
@@ -706,6 +705,13 @@ file (commit before this one) and the docs named there.
 
 ## Done (last 7 days)
 
+- 2026-12-13 pull request 133 (G1.4c, Opus 5.5): **3.1's pinned rows: facts stated 66 to 71 of 73; G1 95.7 to 97.0 percent
+  (288 to 292 of 301).** 3.1.2-4, 3.1.2-8, 3.1.3-6 and 3.1.4.1-6 are whole for Haiku (3 of 3 draws) and Opus. 3.1.3-6 F3
+  needed no reason link (C12): "triglyceride has characteristic high number of C-H bonds per unit mass" plus "that number
+  increases energy stored per unit mass" and "has role compact energy store"; "many" as a quality, not a count, as the board
+  suggested. 26 claims, 14 local terms. The Opus reviewer dropped "isomer of glucose" (a different compound, so false for
+  alpha-glucose) and an unhedged "every active site is specific to one reaction" (Rubisco). Left: 3.1.4.2-4 F4 (stated as
+  "most"; joins G1.13n) and 3.1.5.1-6 F4 (history of ideas; G1.9l). `docs/g1-judge.md`, "3.1's pinned rows".
 - 2026-12-13 pull request 131 (G3.17k, Fable 5.2): **no import places type 2 diabetes's unlinked genes: Reactome,
   GO-CAM and IEA GO together add 3 of 207** (SLC2A2, HNF1B, GLP1R; curated GO 43 of 243, all strict routes 46). Across
   the 9 large diseases with a gene list they add 27 of 784, 17 of them weak (CAD, Reactome top-level pathways). Broad
