@@ -65,6 +65,7 @@ import argparse
 import csv
 import hashlib
 import html
+import http.client
 import json
 import os
 import re
@@ -209,6 +210,7 @@ class Cache:
 Fetch = Callable[[str], "str | None"]  # url -> body, or None when the resource does not exist
 
 
+NET_ERRORS = (urllib.error.URLError, TimeoutError, http.client.HTTPException)  # HTTPException: a body cut off mid-read
 BUSY = frozenset({429, 502, 503, 504})  # Europe PMC's busy answers: wait and ask again, for minutes if need be
 
 
@@ -217,7 +219,7 @@ def urllib_fetch(url: str, tries: int = 8, other_tries: int = 3, sleep: Callable
     """The body of `url`, or None for 400 and 404. A busy server (429, 502, 503, 504) is asked again after 1, 2, 4 ...
     seconds (at most 60; the server's Retry-After when longer), `tries` times in all: about four minutes, since Europe PMC answers
     503 for minutes at a time under load. Any other error (a 500, which Europe PMC gives for some full texts every
-    time, a dropped connection, a timeout) is tried `other_tries` times. The last error is raised."""
+    time, a dropped connection, a body cut off mid-read, a timeout) is tried `other_tries` times. The last error is raised."""
     req = urllib.request.Request(url, headers={"User-Agent": "biolean-evidence/0.1"})
     others = 0  # non-busy failures so far; counted apart, so a mix of busy and other errors still ends in a raise
     for attempt in range(tries):
@@ -236,7 +238,7 @@ def urllib_fetch(url: str, tries: int = 8, other_tries: int = 3, sleep: Callable
             after = (e.headers or {}).get("Retry-After", "")
             if busy and after.isdigit():
                 wait = max(wait, min(60.0, float(after)))
-        except (urllib.error.URLError, TimeoutError):
+        except NET_ERRORS:
             others += 1
             if last or others >= other_tries:
                 raise
@@ -284,7 +286,7 @@ class EuropePMC:
             return hit["body"] if hit is not None else None
         try:
             return self._get(url)
-        except (urllib.error.URLError, TimeoutError) as e:  # HTTPError is a URLError
+        except NET_ERRORS as e:  # HTTPError is a URLError
             self.failed.add(pmcid)
             print(f"Europe PMC: no full text for {pmcid} ({e}); using the abstract", file=sys.stderr)
             return None

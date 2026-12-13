@@ -1220,6 +1220,399 @@
      "curie": "GO:0006959"
     }
    }
+  },
+  {
+   "id": "CL_0000580-function",
+   "kind": "cell",
+   "agent": "neutrophilic myelocyte",
+   "effect": "function",
+   "targets": [
+    "cell population proliferation",
+    "secretory granule organization"
+   ],
+   "need": 1,
+   "meaning": "A neutrophil precursor in the granulocytic series, being a cell intermediate in development between a promyelocyte and a metamyelocyte; in this stage, production of primary granules is complete and neutrophil-specific granules has started. No nucleolus is present. This cell type is CD13-positive, CD16-negative, integrin alpha-M-positive, CD15-positive, CD33-positive, CD24-positive, C/EBP-a-positive, C/EBPe-positive, PU.1-positive, lactotransferrin-positive, myeloperoxidase-positive and NGAL-positive.",
+   "seed_pmids": [],
+   "cell": "CL:0000580",
+   "objects": {
+    "cell population proliferation": {
+     "rel": "RO:0002215",
+     "curie": "GO:0008283"
+    },
+    "secretory granule organization": {
+     "rel": "RO:0002215",
+     "curie": "GO:0033363"
+    }
+   }
+  },
+  {
+   "id": "CL_0000612-function",
+   "kind": "cell",
+   "agent": "eosinophilic myelocyte",
+   "effect": "function",
+   "targets": [
+    "cell population proliferation",
+    "secretory granule organization"
+   ],
+   "need": 1,
+   "meaning": "A eosinophil precursor in the granulocytic series, being a cell intermediate in development between a promyelocyte and a metamyelocyte;in this stage, production of primary granules is complete and eosinophil-specific granules has started. No nucleolus is present. These cells are integrin alpha-M-positive, CD13-positive, CD15-positive, CD16-negative, CD24-positive, and CD33-positive.",
+   "seed_pmids": [],
+   "cell": "CL:0000612",
+   "objects": {
+    "cell population proliferation": {
+     "rel": "RO:0002215",
+     "curie": "GO:0008283"
+    },
+    "secretory granule organization": {
+     "rel": "RO:0002215",
+     "curie": "GO:0033363"
+    }
+   }
+  },
+  {
+   "id": "CL_0000614-function",
+   "kind": "cell",
+   "agent": "basophilic myelocyte",
+   "effect": "function",
+   "targets": [
+    "cell population proliferation",
+    "secretory granule organization"
+   ],
+   "need": 1,
+   "meaning": "A basophil precursor in the granulocytic series, being a cell intermediate in development between a promyelocyte and a metamyelocyte; in this stage, production of primary granules is complete and basophil-specific granules has started. No nucleolus is present. Markers are being integrin alpha-M-positive, fucosyltransferase FUT4-positive, CD33-positive, CD24-positive, aminopeptidase N-positive.",
+   "seed_pmids": [],
+   "cell": "CL:0000614",
+   "objects": {
+    "cell population proliferation": {
+     "rel": "RO:0002215",
+     "curie": "GO:0008283"
+    },
+    "secretory granule organization": {
+     "rel": "RO:0002215",
+     "curie": "GO:0033363"
+    }
+   }
+  },
+  {
+   "id": "CL_0000962-function",
+   "kind": "cell",
+   "agent": "Bm2 B cell",
+   "effect": "function",
+   "targets": [
+    "B cell activation",
+    "B cell proliferation"
+   ],
+   "need": 1,
+   "meaning": "A follicular B cell that is IgD-positive and CD23-positive and CD38-positive. This naive cell type is activated in the extrafollicular areas via interaction with dendritic cells and antigen specific T cells. Also called: Bm2 B lymphocyte; Bm2 B-cell; Bm2 B-lymphocyte.",
+   "seed_pmids": [],
+   "cell": "CL:0000962",
+   "objects": {
+    "B cell activation": {
+     "rel": "RO:0002215",
+     "curie": "GO:0042113"
+    },
+    "B cell proliferation": {
+     "rel": "RO:0002215",
+     "curie": "GO:0042100"
+    }
+   }
+  },
+  {
+   "id": "CL_0000963-function",
+   "kind": "cell",
+   "agent": "Bm3-delta B cell",
+   "effect": "function",
+   "targets": [
+    "somatic hypermutation of immunoglobulin genes",
+    "B cell proliferation"
+   ],
+   "need": 1,
+   "meaning": "A germinal center B cell that develops from a Bm3 B cell. This cell has the phenotype IgM-negative, IgD-positive, and CD38-positive. Also called: Bm3-delta B lymphocyte; Bm3-delta B-cell; Bm3-delta B-lymphocyte.",
+   "seed_pmids": [],
+   "cell": "CL:0000963",
+   "objects": {
+    "somatic hypermutation of immunoglobulin genes": {
+     "rel": "RO:0002215",
+     "curie": "GO:0016446"
+    },
+    "B cell proliferation": {
+     "rel": "RO:0002215",
+     "curie": "GO:0042100"
+    }
+   }
+  },
+  {
+   "id": "CL_0001051-function",
+   "kind": "cell",
+   "agent": "CD4-positive, CXCR3-negative, CCR6-negative, alpha-beta T cell",
+   "effect": "function",
+   "targets": [
+    "interleukin-4 production",
+    "interleukin-5 production"
+   ],
+   "need": 1,
+   "meaning": "A CD4-positive, alpha-beta T cell that has the phenotype CXCR3-negative, CCR6-negative. Also called: CD4-positive, CXCR3-negative, CCR6-negative, alpha-beta T lymphocyte; CD4-positive, CXCR3-negative, CCR6-negative, alpha-beta T-cell; CD4-positive, CXCR3-negative, CCR6-negative, alpha-beta T-lymphocyte.",
+   "seed_pmids": [],
+   "cell": "CL:0001051",
+   "objects": {
+    "interleukin-4 production": {
+     "rel": "RO:0002215",
+     "curie": "GO:0032633"
+    },
+    "interleukin-5 production": {
+     "rel": "RO:0002215",
+     "curie": "GO:0032634"
+    }
+   }
+  },
+  {
+   "id": "CL_0001052-function",
+   "kind": "cell",
+   "agent": "CD8-positive, CXCR3-negative, CCR6-negative, alpha-beta T cell",
+   "effect": "function",
+   "targets": [
+    "interleukin-4 production",
+    "interleukin-13 production"
+   ],
+   "need": 1,
+   "meaning": "A CD8-positive, alpha-beta T cell that has the phenotype CXCR3-negative, CCR6-negative. Also called: CD8-positive, CXCR3-negative, CCR6-negative, alpha-beta T lymphocyte; CD8-positive, CXCR3-negative, CCR6-negative, alpha-beta T-cell; CD8-positive, CXCR3-negative, CCR6-negative, alpha-beta T-lymphocyte.",
+   "seed_pmids": [],
+   "cell": "CL:0001052",
+   "objects": {
+    "interleukin-4 production": {
+     "rel": "RO:0002215",
+     "curie": "GO:0032633"
+    },
+    "interleukin-13 production": {
+     "rel": "RO:0002215",
+     "curie": "GO:0032616"
+    }
+   }
+  },
+  {
+   "id": "CL_0002047-function",
+   "kind": "cell",
+   "agent": "fraction B precursor B cell",
+   "effect": "function",
+   "targets": [
+    "immunoglobulin V(D)J recombination"
+   ],
+   "need": 1,
+   "meaning": "A precursor B cell that is CD45RA-positive, CD43-positive, CD24-positive and BP-1-negative.",
+   "seed_pmids": [],
+   "cell": "CL:0002047",
+   "objects": {
+    "immunoglobulin V(D)J recombination": {
+     "rel": "RO:0002215",
+     "curie": "GO:0033152"
+    }
+   }
+  },
+  {
+   "id": "CL_0002049-function",
+   "kind": "cell",
+   "agent": "fraction C precursor B cell",
+   "effect": "function",
+   "targets": [
+    "immunoglobulin V(D)J recombination"
+   ],
+   "need": 1,
+   "meaning": "A precursor B cell that is CD45R-positive, CD43-positive, CD24-positive, and BP-positive. Intracellularly expression of surrogate light chain, Rag1 and Rag2, TdT, occurs while there is no expression of mu heavy chain.",
+   "seed_pmids": [],
+   "cell": "CL:0002049",
+   "objects": {
+    "immunoglobulin V(D)J recombination": {
+     "rel": "RO:0002215",
+     "curie": "GO:0033152"
+    }
+   }
+  },
+  {
+   "id": "CL_0002050-function",
+   "kind": "cell",
+   "agent": "fraction C' precursor B cell",
+   "effect": "function",
+   "targets": [
+    "B cell proliferation",
+    "pre-B cell allelic exclusion"
+   ],
+   "need": 1,
+   "meaning": "A pre-BCR-positive precursor B cell that is CD24-high, CD25-positive, CD43-positive, CD45R-positive and BP-positive.",
+   "seed_pmids": [],
+   "cell": "CL:0002050",
+   "objects": {
+    "B cell proliferation": {
+     "rel": "RO:0002215",
+     "curie": "GO:0042100"
+    },
+    "pre-B cell allelic exclusion": {
+     "rel": "RO:0002215",
+     "curie": "GO:0002331"
+    }
+   }
+  },
+  {
+   "id": "CL_0002052-function",
+   "kind": "cell",
+   "agent": "fraction D precursor B cell",
+   "effect": "function",
+   "targets": [
+    "immunoglobulin V(D)J recombination"
+   ],
+   "need": 1,
+   "meaning": "A pre-B cell that is pre-BCR-negative, and the kappa- and lambda- light immunoglobulin light chain-negative, CD43-low, and is BP-1-positive, CD45R-positive and CD25-positive. This cell type is also described as being AA4-positive, IgM-negative, CD19-positive, CD43-low/negative, and HSA-positive. Also called: fraction D pre-B cell.",
+   "seed_pmids": [],
+   "cell": "CL:0002052",
+   "objects": {
+    "immunoglobulin V(D)J recombination": {
+     "rel": "RO:0002215",
+     "curie": "GO:0033152"
+    }
+   }
+  },
+  {
+   "id": "CL_0002054-function",
+   "kind": "cell",
+   "agent": "fraction E immature B cell",
+   "effect": "function",
+   "targets": [
+    "B cell receptor editing",
+    "B cell deletion"
+   ],
+   "need": 1,
+   "meaning": "An immature B cell that is IgM-positive, CD45R-positive, CD43-low, CD25-negative, and CD127-negative. This cell type has also been described as being AA4-positive, IgM-positive, CD19-positive, CD43-low/negative, and HSA-positive.",
+   "seed_pmids": [],
+   "cell": "CL:0002054",
+   "objects": {
+    "B cell receptor editing": {
+     "rel": "RO:0002215",
+     "curie": "GO:0002452"
+    },
+    "B cell deletion": {
+     "rel": "RO:0002215",
+     "curie": "GO:0002516"
+    }
+   }
+  },
+  {
+   "id": "CL_0002424-function",
+   "kind": "cell",
+   "agent": "DN2b thymocyte",
+   "effect": "function",
+   "targets": [
+    "T cell receptor V(D)J recombination",
+    "T cell proliferation"
+   ],
+   "need": 1,
+   "meaning": "A DN2 thymocyte that is Kit-low.",
+   "seed_pmids": [],
+   "cell": "CL:0002424",
+   "objects": {
+    "T cell receptor V(D)J recombination": {
+     "rel": "RO:0002215",
+     "curie": "GO:0033153"
+    },
+    "T cell proliferation": {
+     "rel": "RO:0002215",
+     "curie": "GO:0042098"
+    }
+   }
+  },
+  {
+   "id": "CL_0002345-function",
+   "kind": "cell",
+   "agent": "CD27-low, CD11b-low immature natural killer cell, mouse",
+   "effect": "function",
+   "targets": [
+    "natural killer cell proliferation",
+    "natural killer cell mediated cytotoxicity"
+   ],
+   "need": 1,
+   "meaning": "An immature natural killer cell that is NK1.1-positive, DX5-positive, Ly49-positive, CD27-low and CD11b-low. This cell type is found in high numbers in the liver.",
+   "seed_pmids": [],
+   "cell": "CL:0002345",
+   "objects": {
+    "natural killer cell proliferation": {
+     "rel": "RO:0002215",
+     "curie": "GO:0001787"
+    },
+    "natural killer cell mediated cytotoxicity": {
+     "rel": "RO:0002215",
+     "curie": "GO:0042267"
+    }
+   }
+  },
+  {
+   "id": "CL_0002346-function",
+   "kind": "cell",
+   "agent": "Dx5-negative, NK1.1-positive immature natural killer cell, mouse",
+   "effect": "function",
+   "targets": [
+    "natural killer cell mediated cytotoxicity",
+    "type II interferon production"
+   ],
+   "need": 1,
+   "meaning": "An immature natural killer cell that is NK1.1-positive and DX-5 negative.",
+   "seed_pmids": [],
+   "cell": "CL:0002346",
+   "objects": {
+    "natural killer cell mediated cytotoxicity": {
+     "rel": "RO:0002215",
+     "curie": "GO:0042267"
+    },
+    "type II interferon production": {
+     "rel": "RO:0002215",
+     "curie": "GO:0032609"
+    }
+   }
+  },
+  {
+   "id": "CL_0002126-function",
+   "kind": "cell",
+   "agent": "CD25-positive, CD27-positive immature gamma-delta T cell",
+   "effect": "function",
+   "targets": [
+    "type II interferon production",
+    "gamma-delta T cell activation"
+   ],
+   "need": 1,
+   "meaning": "A CD25-positive, CD27-positive immature gamma-delta T cell found in the thymus that has an immature phenotype (i.e. CD24-high, CD25-high, CD62L-high, CD44-high, CD2-low, CD5-low).",
+   "seed_pmids": [],
+   "cell": "CL:0002126",
+   "objects": {
+    "type II interferon production": {
+     "rel": "RO:0002215",
+     "curie": "GO:0032609"
+    },
+    "gamma-delta T cell activation": {
+     "rel": "RO:0002215",
+     "curie": "GO:0046629"
+    }
+   }
+  },
+  {
+   "id": "CL_0002117-function",
+   "kind": "cell",
+   "agent": "IgG-negative class switched memory B cell",
+   "effect": "function",
+   "targets": [
+    "immunoglobulin production",
+    "humoral immune response"
+   ],
+   "need": 1,
+   "meaning": "A class switched memory B cell that lacks IgG on the cell surface. Also called: IgG- class switched memory B cell; IgG- class switched memory B lymphocyte; IgG- class switched memory B-cell; IgG- class switched memory B-lymphocyte; IgG-negative class switched memory B lymphocyte; IgG-negative class switched memory B-cell; IgG-negative class switched memory B-lymphocyte.",
+   "seed_pmids": [],
+   "cell": "CL:0002117",
+   "objects": {
+    "immunoglobulin production": {
+     "rel": "RO:0002215",
+     "curie": "GO:0002377"
+    },
+    "humoral immune response": {
+     "rel": "RO:0002215",
+     "curie": "GO:0006959"
+    }
+   }
   }
  ]
 }
