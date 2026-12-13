@@ -2,6 +2,20 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-13 (G3.8i: type 2 diabetes step links)
+
+- **Type 2 diabetes steps 0 to 8 of 13 (61.5 percent), symptoms 0 to 2 of 3 (66.7); lowest share now genes, 0.4
+  percent (1 of 243).** The 14 DisMech step links are signed and each has 2 to 10 sound papers; four hand-written
+  links join the steps to the checklist symptoms. Details in `docs/g3-joins.md`, "G3.8i".
+- **DisMech names steps for the loss ("Insulin Resistance") but maps them to GO's normal function** (insulin receptor
+  signaling pathway). `skeleton_links.py` now flips the sign for such a step, and for a term DisMech marks `ABNORMAL`.
+- **Off-disease quotes slip past both checkers.** One quote on PCOS and one on gestational diabetes were marked sound
+  by Haiku and Opus; turned down by hand. The meanings name the disease context, but the checkers accept a quote that
+  names a neighbouring disease.
+- **Five steps do not count yet:** hepatic glucose overproduction (no quote for its link to the disease in 24
+  papers), FATP1 fatty acid uptake (leads to no symptom), chronic hyperglycaemia (its links end at retinopathy and
+  neuropathy, not on the checklist), mitochondrial dysfunction and GLP-1 receptor engagement (no DisMech link).
+
 ## 2026-12-13 (G1.13k: claims written to the pinned facts of 3.4, 3.5 and 3.7)
 
 - **G1 76.1 to 86.0 percent (229 to 259 of 301 AQA knowledge rows).** 840 claims written to the 166 required facts of
@@ -33,6 +47,7 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
   antibody monomer has exactly 4 chains; an antibody has at least 1 monomer" was, and is true of IgM too.
 - **What is left is not biology the core can say.** 3.3.1-1 needs a quotient (ratio = area / volume, 6/L), the G1.9i
   gap; 3.3.2-9 and -10 are about evidence, method and law. 3.2.3-6 is an ordinary missing claim.
+||||||| parent of 8373857 (G3.8i: type 2 diabetes step and symptom searches; chains (steps 0 to 8 of 13, symptoms 0 to 2 of 3))
 
 ## 2026-12-13 (D-tasks i: Dan's checklist rules D3, D4, D6, D12, D13)
 

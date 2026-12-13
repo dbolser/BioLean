@@ -11,7 +11,8 @@ claim's sign is "raises" with an even number of flipped ends and "lowers" with o
 
 `meaning` (what the quote must say) is written from the step names; read it and rewrite any that
 read badly. A rerun keeps each link's `meaning` from the existing file, so hand edits survive.
-DisMech's cited PMIDs (supporting) are the link's `seed_pmids`; `need` is 1 (small disease).
+DisMech's cited PMIDs (supporting) are the link's `seed_pmids`; `need` is G3's bar (2 for a large disease, 1
+for a small one).
 
     uv run python scripts/diseases/skeleton_links.py hemophilia_a
 """
@@ -30,20 +31,53 @@ from build_disease_data import DEFAULT_CACHE_DIR, DISMECH_RAW_BASE, REPO_ROOT, f
 from dismech_skeleton import Node, Skeleton, convert, module_name, pinned_diseases  # noqa: E402
 
 EVIDENCE_DIR = REPO_ROOT / "data" / "evidence"
+LARGE = REPO_ROOT / "data" / "diseases" / "large.tsv"
+
+
+def need(slug: str) -> int:
+    """Sound papers a link needs: 2 for a large disease, 1 for a small one (G3's bar)."""
+    return 2 if slug in {line.split("\t", 1)[0] for line in LARGE.read_text(encoding="utf-8").splitlines()[1:]} else 1
+
+
+LOSS = re.compile(r"\b(dysfunction|resistance|impaired|deficien\w*|defective|loss|failure)\b", re.I)
 
 
 def flipped(node: Node) -> bool:
-    """A step whose own (non-local) term DisMech marks DECREASED: the entity is the normal function."""
+    """A step whose entity is the normal function while the step is its loss (or disorder).
+
+    Three ways to tell (G3.12f, G3.8i): DisMech marks the step's own term DECREASED or ABNORMAL ("Impaired
+    Thrombin Generation" is GO's blood coagulation; "Chronic Hyperglycemia" is glucose homeostasis, ABNORMAL);
+    the step's name says a loss its term's label does not ("Beta Cell Dysfunction" is insulin secretion);
+    or a local step named for a function whose process DisMech marks DECREASED and none INCREASED
+    ("Insulin-Stimulated Adipocyte Fatty Acid Uptake via FATP1")."""
+    if node.node_kind != "step":
+        return False
     base = node.curie.split("&", 1)[0]
-    return node.node_kind == "step" and not base.startswith("BIOLEAN:") and any(
-        curie == base and modifier == "DECREASED" for _, curie, _, modifier in node.annotations)
+    mods = {(curie, modifier) for _, curie, _, modifier in node.annotations}
+    if base.startswith("BIOLEAN:"):
+        return (not LOSS.search(node.name) and any(m == "DECREASED" for _, m in mods)
+                and not any(m == "INCREASED" for _, m in mods))
+    if (base, "DECREASED") in mods or (base, "ABNORMAL") in mods:
+        return True
+    if (base, "INCREASED") in mods:  # DisMech says the term itself rises ("Neuronal Loss" is cell death, INCREASED)
+        return False
+    return bool(LOSS.search(node.name)) and not LOSS.search(label_of(node))
+
+
+def named_for_function(node: Node) -> bool:
+    """A flipped step whose name says the function, not its loss: the claim's sign already reads in name terms."""
+    return flipped(node) and node.curie.startswith("BIOLEAN:") and not LOSS.search(node.name)
+
+
+def label_of(node: Node) -> str:
+    m = re.search(r'⟨"[^"]*", "((?:[^"\\]|\\.)*)"⟩', node.lean)
+    return m[1] if m else node.name
 
 
 def text_of(node: Node) -> str:
     """How an end reads in the claim's text: the step's name, or the term's label where the entity is the
     term itself (a flipped step, whose name says the loss; a symptom)."""
-    m = re.search(r'⟨"[^"]*", "((?:[^"\\]|\\.)*)"⟩', node.lean)
-    label = m[1] if m else node.name
+    label = label_of(node)
     if flipped(node):
         return label
     return (node.name if node.node_kind == "step" else label).lower()
@@ -65,7 +99,9 @@ def links_file(sk: Skeleton, old: dict[str, dict] | None = None) -> dict:
         links.append({
             "id": link.ident,
             "agent": link.source.name,
-            "effect": "raises",
+            # in step-name terms: DisMech's links say "causes", so "raises", unless an end is named for the
+            # normal function its step loses (FATP1 uptake; PR 111 review)
+            "effect": "lowers" if named_for_function(link.source) != named_for_function(link.target) else "raises",
             "target": link.target.name,
             "meaning": old.get(link.ident, {}).get("meaning") or meaning(disease, link.source.name, link.target.name),
             "seed_pmids": list(dict.fromkeys(str(p) for p, polarity, _ in link.candidates if polarity == "supports")),
@@ -74,7 +110,7 @@ def links_file(sk: Skeleton, old: dict[str, dict] | None = None) -> dict:
                 "text": f"{text_of(link.source)} {effect} {text_of(link.target)}",
                 "claim": f".effect {link.source.ident} .{'neg' if neg else 'pos'} ({link.target.target})",
             },
-            "need": 1,
+            "need": need(sk.slug),
         })
     module = f"BioLean.Lib.Diseases.{module_name(sk.slug)}"
     return {
@@ -82,7 +118,7 @@ def links_file(sk: Skeleton, old: dict[str, dict] | None = None) -> dict:
                   "states it (agent raises target, by step name) for the search, and as a signed claim on the "
                   "skeleton's entities for Lean (a step DisMech marks DECREASED on its own term flips the sign). "
                   "Written by scripts/diseases/skeleton_links.py; `meaning` may be edited by hand. Seeds are "
-                  "DisMech's own cited PMIDs (rule 4). Small disease: 1 sound paper a link.",
+                  f"DisMech's own cited PMIDs (rule 4). {need(sk.slug)} sound paper(s) a link (G3's bar).",
         "context": disease,
         "lean": {"imports": ["BioLean", module], "namespace": f"BioLean.Diseases.{module_name(sk.slug)}"},
         "links": links,

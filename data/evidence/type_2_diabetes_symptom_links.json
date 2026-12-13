@@ -1,0 +1,89 @@
+{
+ "_about": "G3.8i: links from type 2 diabetes's DisMech steps to its checklist symptoms (data/diseases/checklists/type_2_diabetes/symptoms.tsv). Hand-written: none of the 14 DisMech links ends at a checklist symptom (they end at hyperglycaemia, retinopathy and neuropathy, which HPO does not annotate to type 2 diabetes). Checklist: insulin resistance (HP:0000855) and type II diabetes mellitus (HP:0005978, HPO's term for the disease, which the onset links reach); increased waist to hip ratio (HP:0031819) has no link, as central obesity causes the disease rather than following from it. For the search each link reads as DisMech's step does (the loss raises the symptom); the Lean claim is on the skeleton's entity, the normal process (so 'lowers'), as in type_2_diabetes_links.json. Statements go to BioLean/Lib/Diseases/Type2Diabetes/SymptomStatements.lean; scripts/diseases/render_step_chains.py chains the step links onto them.",
+ "context": "type 2 diabetes",
+ "lean": {
+  "imports": [
+   "BioLean",
+   "BioLean.Lib.Diseases.Type2Diabetes.SymptomEntities"
+  ],
+  "namespace": "BioLean.Diseases.Type2Diabetes"
+ },
+ "links": [
+  {
+   "id": "S-insulinResistance",
+   "checklist": "symptoms",
+   "item_id": "HP:0000855",
+   "item_label": "Insulin resistance",
+   "dismech_step": "4",
+   "agent": "Defective insulin receptor signalling",
+   "effect": "raises",
+   "target": "Insulin resistance",
+   "meaning": "Defective insulin signalling (the insulin receptor, IRS-1/2, PI3K or Akt pathway downstream of insulin) causes insulin resistance: cells no longer respond to insulin. The quote must name the signalling defect (insulin receptor or post-receptor signalling, IRS, PI3K, Akt) and insulin resistance. The quote itself must name both ends (or a plain synonym) and say that the first causes, drives, leads to or underlies the second. Co-occurrence, an association alone, a list of type 2 diabetes features, or a drug's effect alone is not the link.",
+   "lean": {
+    "name": "insulinSignalling_insulinResistance",
+    "text": "insulin receptor signaling pathway lowers insulin resistance",
+    "claim": ".effect s_insulinResistance .neg (.phenotype p_insulinResistance)",
+    "entity": "p_insulinResistance"
+   },
+   "seed_pmids": [],
+   "need": 2
+  },
+  {
+   "id": "S-t2dm-betaCell",
+   "checklist": "symptoms",
+   "item_id": "HP:0005978",
+   "item_label": "Type II diabetes mellitus",
+   "dismech_step": "5",
+   "agent": "Beta Cell Dysfunction",
+   "effect": "raises",
+   "target": "Type 2 diabetes",
+   "meaning": "Beta-cell dysfunction or failure (insulin secretion too low for the body's need, or loss of beta-cell mass) causes the onset of type 2 diabetes. The quote must name beta-cell dysfunction, failure or loss (or inadequate insulin secretion) and type 2 diabetes, and say the first causes, leads to or is required for the second. The quote itself must name both ends (or a plain synonym) and say that the first causes, drives, leads to or underlies the second. Co-occurrence, an association alone, a list of type 2 diabetes features, or a drug's effect alone is not the link.",
+   "lean": {
+    "name": "insulinSecretion_type2Diabetes",
+    "text": "insulin secretion lowers type II diabetes mellitus",
+    "claim": ".effect s_betaCellDysfunction .neg (.phenotype p_type2DiabetesMellitus)",
+    "entity": "p_type2DiabetesMellitus"
+   },
+   "seed_pmids": [],
+   "need": 2
+  },
+  {
+   "id": "S-t2dm-insulinResistance",
+   "checklist": "symptoms",
+   "item_id": "HP:0005978",
+   "item_label": "Type II diabetes mellitus",
+   "dismech_step": "4",
+   "agent": "Insulin Resistance",
+   "effect": "raises",
+   "target": "Type 2 diabetes",
+   "meaning": "Insulin resistance causes or leads to type 2 diabetes (it precedes the disease and drives it, together with beta-cell failure). The quote must name insulin resistance (or impaired insulin signalling) and type 2 diabetes, and say the first causes, leads to or drives the second. The quote itself must name both ends (or a plain synonym) and say that the first causes, drives, leads to or underlies the second. Co-occurrence, an association alone, a list of type 2 diabetes features, or a drug's effect alone is not the link.",
+   "lean": {
+    "name": "insulinSignalling_type2Diabetes",
+    "text": "insulin receptor signaling pathway lowers type II diabetes mellitus",
+    "claim": ".effect s_insulinResistance .neg (.phenotype p_type2DiabetesMellitus)",
+    "entity": "p_type2DiabetesMellitus"
+   },
+   "seed_pmids": [],
+   "need": 2
+  },
+  {
+   "id": "S-t2dm-hepatic",
+   "checklist": "symptoms",
+   "item_id": "HP:0005978",
+   "item_label": "Type II diabetes mellitus",
+   "dismech_step": "6",
+   "agent": "Hepatic Glucose Overproduction",
+   "effect": "raises",
+   "target": "Type 2 diabetes",
+   "meaning": "Increased hepatic glucose production or gluconeogenesis drives the development of type 2 diabetes. The quote must name increased hepatic glucose output or gluconeogenesis and type 2 diabetes, and say the first causes, drives or leads to the disease; a quote that it raises blood glucose in people who already have diabetes is not the link. The quote itself must name both ends (or a plain synonym) and say that the first causes, drives, leads to or underlies the second. Co-occurrence, an association alone, a list of type 2 diabetes features, or a drug's effect alone is not the link.",
+   "lean": {
+    "name": "hepaticGlucose_type2Diabetes",
+    "text": "hepatic glucose overproduction raises type II diabetes mellitus",
+    "claim": ".effect s_hepaticGlucoseOverproduction .pos (.phenotype p_type2DiabetesMellitus)",
+    "entity": "p_type2DiabetesMellitus"
+   },
+   "seed_pmids": [],
+   "need": 2
+  }
+ ]
+}
