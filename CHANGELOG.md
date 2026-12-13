@@ -2,6 +2,15 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-13 (G3.16: Parkinson's steps, step out to GO-CAM and Reactome)
+
+- **GO-CAM and Reactome fill none of Parkinson's 69 DisMech step links; steps stay 6 of 38 (15.8 percent).** Both
+  state normal molecular function (PINK1 in mitophagy, LRRK2 regulated by TRIM1, dopamine biosynthesis); the step
+  links are disease-level. Matching steps by GO term needs care: two steps sharing a broad term (autophagy) match on
+  every edge under it. Details in `docs/g3-joins.md`, "G3.16".
+- **90 percent of Parkinson's steps is out of reach on DisMech links alone.** 23 links cover at most 29 of 38 (76.3
+  percent); 9 steps lead only to symptoms off the frequency-filtered checklist. Two hand symptom links raise the
+  ceiling to 36 of 38.
 ## 2026-12-13 (G3.15: skeletons for the 8 small diseases D3 brought in)
 
 - **11 of the 21 small diseases with checklists now have a model** (3 before). Gaucher, Fabry, alpha-mannosidosis,

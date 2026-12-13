@@ -1,0 +1,70 @@
+link	agent	target	gocam_models_agent	gocam_models_target	gocam_cooccur	gocam_causal_edges	gocam_causal_models	gocam_causal_pmids	reactome_events_agent	reactome_events_target	fills_steps
+dopaminergicNeuronLoss__striatalDopamineDeficiency	Dopaminergic Neuron Loss	Striatal Dopamine Deficiency	1	0	0	0			0	0	
+striatalDopamineDeficiency__basalGangliaCircuitDysfunction	Striatal Dopamine Deficiency	Basal Ganglia Circuit Dysfunction	0	1	0	0			0	0	
+striatalDopamineDeficiency__intestinalTightJunctionProteinLoss	Striatal Dopamine Deficiency	Intestinal Tight Junction Protein Loss	0	1	0	0			0	1	
+striatalDopamineDeficiency__gutMicrobiomeDysbiosis	Striatal Dopamine Deficiency	Gut Microbiome Dysbiosis	0	0	0	0			0	0	
+basalGangliaCircuitDysfunction__restingTremor	Basal Ganglia Circuit Dysfunction	Resting Tremor	1	0	0	0			0	0	
+basalGangliaCircuitDysfunction__bradykinesia	Basal Ganglia Circuit Dysfunction	Bradykinesia	1	0	0	0			0	0	
+basalGangliaCircuitDysfunction__rigidity	Basal Ganglia Circuit Dysfunction	Rigidity	1	0	0	0			0	0	
+basalGangliaCircuitDysfunction__posturalInstability	Basal Ganglia Circuit Dysfunction	Postural Instability	1	0	0	0			0	0	
+basalGangliaCircuitDysfunction__freezingOfGait	Basal Ganglia Circuit Dysfunction	Freezing of Gait	1	0	0	0			0	0	
+alphaSynucleinAggregation__dopaminergicNeuronLoss	Alpha-Synuclein Aggregation	Dopaminergic Neuron Loss	0	1	0	0			0	0	
+alphaSynucleinAggregation__neuroinflammation	Alpha-Synuclein Aggregation	Neuroinflammation	0	0	0	0			0	0	
+alphaSynucleinAggregation__nigralCellularSenescence	Alpha-Synuclein Aggregation	Nigral Cellular Senescence	0	0	0	0			0	1	
+alphaSynucleinAggregation__cardiacAndVascularSympatheticNoradrenergicDenervation	Alpha-Synuclein Aggregation	Cardiac and Vascular Sympathetic Noradrenergic Denervation	0	0	0	0			0	0	
+alphaSynucleinAggregation__intermediolateralNucleusPreganglionicNeuronLoss	Alpha-Synuclein Aggregation	Intermediolateral Nucleus Preganglionic Neuron Loss	0	0	0	0			0	0	
+alphaSynucleinAggregation__pharyngealPeripheralNerveAlphaSynucleinPathology	Alpha-Synuclein Aggregation	Pharyngeal Peripheral Nerve Alpha-Synuclein Pathology	0	0	0	0			0	0	
+mitochondrialDysfunction__dopaminergicNeuronLoss	Mitochondrial Dysfunction	Dopaminergic Neuron Loss	19	1	0	0			8	0	Mitochondrial Dysfunction; PGC-1alpha Transcriptional Program Repression
+pgc1alphaTranscriptionalProgramRepression__mitochondrialDysfunction	PGC-1alpha Transcriptional Program Repression	Mitochondrial Dysfunction	9	19	9	0			6	8	PGC-1alpha Transcriptional Program Repression
+pgc1alphaTranscriptionalProgramRepression__oxidativeStress	PGC-1alpha Transcriptional Program Repression	Oxidative Stress	9	20	0	0			6	4	
+mapkDysregulation__alphaSynucleinAggregation	MAPK Dysregulation	Alpha-Synuclein Aggregation	13	0	0	0			6	0	MAPK Dysregulation
+mapkDysregulation__neuroinflammation	MAPK Dysregulation	Neuroinflammation	13	0	0	0			6	0	
+mapkDysregulation__dopaminergicNeuronLoss	MAPK Dysregulation	Dopaminergic Neuron Loss	13	1	0	0			6	0	
+neuroinflammation__dopaminergicNeuronLoss	Neuroinflammation	Dopaminergic Neuron Loss	0	1	0	0			0	0	
+neuroinflammation__complementC3C3aRActivationInDepression	Neuroinflammation	Complement C3-C3aR Activation in Depression	0	15	0	0			0	4	
+reactiveAstrogliosis__dopaminergicNeuronLoss	Reactive Astrogliosis	Dopaminergic Neuron Loss	2	1	0	0			0	0	Reactive Astrogliosis
+reactiveAstrogliosis__neuroinflammation	Reactive Astrogliosis	Neuroinflammation	2	0	0	0			0	0	
+reactiveAstrogliosis__oxidativeStress	Reactive Astrogliosis	Oxidative Stress	2	20	1	0			0	4	
+reactiveAstrogliosis__bloodBrainBarrierDysfunction	Reactive Astrogliosis	Blood-Brain Barrier Dysfunction	2	2	0	0			0	0	
+complementC3C3aRActivationInDepression__depression	Complement C3-C3aR Activation in Depression	Depression	15	0	0	0			4	0	Complement C3-C3aR Activation in Depression
+serotonergicRapheNeuronLoss__anxiety	Serotonergic Raphe Neuron Loss	Anxiety	0	0	0	0			0	0	Serotonergic Raphe Neuron Loss
+serotonergicRapheNeuronLoss__apathy	Serotonergic Raphe Neuron Loss	Apathy	0	0	0	0			0	0	
+posteriorCorticalAndLimbicAtrophy__hallucinations	Posterior Cortical and Limbic Atrophy	Hallucinations	0	0	0	0			0	0	Posterior Cortical and Limbic Atrophy
+autophagyLysosomePathwayDysfunction__alphaSynucleinAggregation	Autophagy-Lysosome Pathway Dysfunction	Alpha-Synuclein Aggregation	45	0	0	0			10	0	
+autophagyLysosomePathwayDysfunction__dopaminergicNeuronLoss	Autophagy-Lysosome Pathway Dysfunction	Dopaminergic Neuron Loss	45	1	0	0			10	0	
+lrrk2GTPaseDomainDysregulation__autophagyLysosomePathwayDysfunction	LRRK2 GTPase Domain Dysregulation	Autophagy-Lysosome Pathway Dysfunction	215	45	45	0			25	10	LRRK2 GTPase Domain Dysregulation
+lrrk2GTPaseDomainDysregulation__dopaminergicNeuronLoss	LRRK2 GTPase Domain Dysregulation	Dopaminergic Neuron Loss	215	1	0	0			25	0	
+gutMicrobiomeDysbiosis__intestinalInflammationAndBarrierDysfunction	Gut Microbiome Dysbiosis	Intestinal Inflammation and Barrier Dysfunction	0	55	0	0			0	3	Gut Microbiome Dysbiosis
+intestinalTightJunctionProteinLoss__intestinalInflammationAndBarrierDysfunction	Intestinal Tight Junction Protein Loss	Intestinal Inflammation and Barrier Dysfunction	1	55	0	0			1	3	Intestinal Tight Junction Protein Loss
+intestinalInflammationAndBarrierDysfunction__entericAlphaSynucleinSeeding	Intestinal Inflammation and Barrier Dysfunction	Enteric Alpha-Synuclein Seeding	55	0	0	0			3	0	Gut Microbiome Dysbiosis; Intestinal Tight Junction Protein Loss; Intestinal Inflammation and Barrier Dysfunction
+entericAlphaSynucleinSeeding__vagalBrainstemAlphaSynucleinPropagation	Enteric Alpha-Synuclein Seeding	Vagal-Brainstem Alpha-Synuclein Propagation	0	0	0	0			0	0	
+entericAlphaSynucleinSeeding__constipation	Enteric Alpha-Synuclein Seeding	Constipation	0	0	0	0			0	0	Gut Microbiome Dysbiosis; Intestinal Tight Junction Protein Loss; Intestinal Inflammation and Barrier Dysfunction; Enteric Alpha-Synuclein Seeding
+vagalBrainstemAlphaSynucleinPropagation__alphaSynucleinAggregation	Vagal-Brainstem Alpha-Synuclein Propagation	Alpha-Synuclein Aggregation	0	0	0	0			0	0	Vagal-Brainstem Alpha-Synuclein Propagation
+vagalBrainstemAlphaSynucleinPropagation__pontineTegmentalAlphaSynucleinPathology	Vagal-Brainstem Alpha-Synuclein Propagation	Pontine Tegmental Alpha-Synuclein Pathology	0	0	0	0			0	0	
+pontineTegmentalAlphaSynucleinPathology__lossOfDescendingDriveToInhibitoryPremotorNeurons	Pontine Tegmental Alpha-Synuclein Pathology	Loss of Descending Drive to Inhibitory Premotor Neurons	0	7	0	0			0	0	
+lossOfDescendingDriveToInhibitoryPremotorNeurons__remSleepMuscleAtoniaLoss	Loss of Descending Drive to Inhibitory Premotor Neurons	REM Sleep Muscle Atonia Loss	7	0	0	0			0	0	
+remSleepMuscleAtoniaLoss__remSleepBehaviorDisorder	REM Sleep Muscle Atonia Loss	REM Sleep Behavior Disorder	0	0	0	0			0	0	
+centralAlphaSynucleinInitiation__alphaSynucleinAggregation	Central Alpha-Synuclein Initiation	Alpha-Synuclein Aggregation	0	0	0	0			0	0	Central Alpha-Synuclein Initiation
+nigralCellularSenescence__neuroinflammation	Nigral Cellular Senescence	Neuroinflammation	0	0	0	0			1	0	Nigral Cellular Senescence
+nigralCellularSenescence__dopaminergicNeuronLoss	Nigral Cellular Senescence	Dopaminergic Neuron Loss	0	1	0	0			1	0	
+oxidativeStress__mitochondrialDysfunction	Oxidative Stress	Mitochondrial Dysfunction	20	19	4	0			4	8	
+oxidativeStress__dopaminergicNeuronLoss	Oxidative Stress	Dopaminergic Neuron Loss	20	1	0	0			4	0	Oxidative Stress
+oxidativeStress__alphaSynucleinAggregation	Oxidative Stress	Alpha-Synuclein Aggregation	20	0	0	0			4	0	
+calciumDysregulation__mitochondrialDysfunction	Calcium Dysregulation	Mitochondrial Dysfunction	18	19	0	0			3	8	
+calciumDysregulation__oxidativeStress	Calcium Dysregulation	Oxidative Stress	18	20	0	0			3	4	
+calciumDysregulation__dopaminergicNeuronLoss	Calcium Dysregulation	Dopaminergic Neuron Loss	18	1	0	0			3	0	Calcium Dysregulation
+endoplasmicReticulumStress__autophagyLysosomePathwayDysfunction	Endoplasmic Reticulum Stress	Autophagy-Lysosome Pathway Dysfunction	18	45	0	0			4	10	Endoplasmic Reticulum Stress
+endoplasmicReticulumStress__dopaminergicNeuronLoss	Endoplasmic Reticulum Stress	Dopaminergic Neuron Loss	18	1	0	0			4	0	
+synapticDysfunction__dopaminergicNeuronLoss	Synaptic Dysfunction	Dopaminergic Neuron Loss	5	1	0	0			0	0	Synaptic Dysfunction
+synapticDysfunction__alphaSynucleinAggregation	Synaptic Dysfunction	Alpha-Synuclein Aggregation	5	0	0	0			0	0	
+ironAccumulationAndFerroptosis__oxidativeStress	Iron Accumulation and Ferroptosis	Oxidative Stress	2	20	0	0			2	4	
+ironAccumulationAndFerroptosis__dopaminergicNeuronLoss	Iron Accumulation and Ferroptosis	Dopaminergic Neuron Loss	2	1	0	0			2	0	Iron Accumulation and Ferroptosis
+bloodBrainBarrierDysfunction__neuroinflammation	Blood-Brain Barrier Dysfunction	Neuroinflammation	2	0	0	0			0	0	Blood-Brain Barrier Dysfunction
+bloodBrainBarrierDysfunction__dopaminergicNeuronLoss	Blood-Brain Barrier Dysfunction	Dopaminergic Neuron Loss	2	1	0	0			0	0	
+metabolicDysfunctionAndWeightLoss__weightLoss	Metabolic Dysfunction and Weight Loss	Weight Loss	868	0	0	0			388	0	
+pp2aPhosphataseActivationFailure__striatalDopamineDeficiency	PP2A Phosphatase Activation Failure	Striatal Dopamine Deficiency	0	0	0	0			0	0	PP2A Phosphatase Activation Failure
+pharyngealPeripheralNerveAlphaSynucleinPathology__dysphagia	Pharyngeal Peripheral Nerve Alpha-Synuclein Pathology	Dysphagia	0	0	0	0			0	0	Pharyngeal Peripheral Nerve Alpha-Synuclein Pathology
+cardiacAndVascularSympatheticNoradrenergicDenervation__deficientNorepinephrineReleaseOnStanding	Cardiac and Vascular Sympathetic Noradrenergic Denervation	Deficient Norepinephrine Release on Standing	0	0	0	0			0	0	
+intermediolateralNucleusPreganglionicNeuronLoss__deficientNorepinephrineReleaseOnStanding	Intermediolateral Nucleus Preganglionic Neuron Loss	Deficient Norepinephrine Release on Standing	0	0	0	0			0	0	
+deficientNorepinephrineReleaseOnStanding__failureOfBaroreflexMediatedVasoconstriction	Deficient Norepinephrine Release on Standing	Failure of Baroreflex-Mediated Vasoconstriction	0	0	0	0			0	0	
+failureOfBaroreflexMediatedVasoconstriction__neurogenicOrthostaticHypotension	Failure of Baroreflex-Mediated Vasoconstriction	Neurogenic Orthostatic Hypotension	0	0	0	0			0	0	
