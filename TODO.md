@@ -547,7 +547,7 @@ file (commit before this one) and the docs named there.
 
 ## Done (last 7 days)
 
-- 2026-12-13 pull request PRNUM (G1.13k and G1.13j remainder, Opus 5.5): **claims written to the pinned facts of 3.4, 3.5
+- 2026-12-13 pull request 110 (G1.13k and G1.13j remainder, Opus 5.5): **claims written to the pinned facts of 3.4, 3.5
   and 3.7; G1 76.1 to 86.0 percent (229 to 259 of 301).** 840 claims (825 by 12 Opus writers each checked by an Opus
   reviewer told to refute, then 15 in one fix round), 88 retags, 432 new terms (409 local). All 27 heading rows of 3.4,
   3.5 and 3.7 and the last 4 of 3.2 whole for Haiku; Opus second judge 30 of 31. Facts stated 332 to 480 of 497. The
