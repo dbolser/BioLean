@@ -1498,6 +1498,65 @@ With the two hand links, the ceiling is 36 of 38 (94.7 percent).
 
     uv run python scripts/diseases/stepout_imports.py parkinsons   # offline; GO-CAM, go-basic, reactome2go, GAF cached
 
+## G3.16c: Parkinson's step links reread by Opus
+
+**Steps 8 to 13 of 38 (21.1 to 34.2 percent). Steps are no longer Parkinson's lowest share: genes are (11 of 39,
+28.2 percent); symptoms 17 of 58 (29.3) and treatments 18 of 27 (66.7) are unchanged.** New steps on a derivation to a
+checklist symptom: mitochondrial dysfunction, oxidative stress (both to dopaminergic neuron loss), ER stress (to
+autophagy), blood-brain barrier dysfunction (to neuroinflammation), and loss of descending drive to the inhibitory
+premotor neurons (to REM atonia loss, then sleep disturbance).
+
+**Which links.** 13 of the 30 G3.16a, b links: the 6 with one paper, the 2 links that would finish the gut chain to
+constipation, the baroreflex hand link, and the 5 upstream REM and baroreflex links that found nothing. Their
+`meaning` was rewritten first: the REM links now name the sublaterodorsal nucleus (subcoeruleus, peri-locus coeruleus
+alpha) and its glutamatergic drive to the GABA/glycinergic premotor neurons of the ventromedial medulla (magnocellular
+reticular formation, ventral gigantocellular nucleus); the baroreflex links name postganglionic denervation (MIBG,
+fluorodopamine), the intermediolateral cell column, and the plasma norepinephrine rise on standing. The other 15
+zero-paper links were not reread (G3.16d).
+
+**Search.** Pending route, subagents only. The 8 unchanged links kept their Haiku queries and papers; the 5 rewritten
+links got new Opus queries (the meaning is in the prompt, so the cache missed). Opus read the papers for quotes
+(`--extractor-model opus --keep-earlier`, batch 4), then `--max-papers 48` for the 9 links still short. Haiku checked,
+Opus rechecked every Haiku-sound quote. 529 papers on the 13 links; quotes 62 to 207 (Opus proposed 145); Haiku-sound
+5 to 39 on these links; Opus kept 38 of 47 Haiku-sound quotes across the file and turned down 9 (in
+`steps/rejected.tsv`, one row per quote). One sound quote is against a link: Ndufs4 knockout in mice does not cause
+dopaminergic neuron loss (PMID 38744846, mitochondrial dysfunction).
+
+| link | papers read | papers kept (before) |
+|---|---|---|
+| mitochondrial dysfunction raises dopaminergic neuron loss | 49 | 4 (1) |
+| oxidative stress raises dopaminergic neuron loss | 48 | 5 (1) |
+| ER stress lowers autophagy | 24 | 2 (1) |
+| blood-brain barrier dysfunction raises neuroinflammation | 48 | 4 (1) |
+| loss of descending drive raises REM atonia loss | 24 | 5 (0) |
+| gut dysbiosis raises intestinal inflammation | 50 | 3 (1) |
+| cardiac denervation, deficient norepinephrine on standing, baroreflex failure to autonomic dysfunction (3 links) | 48, 48, 24 | 1 each (0) |
+| pontine pathology raises loss of descending drive | 24 | 0 (0) |
+| intestinal inflammation to enteric seeding; enteric seeding to constipation; intermediolateral neuron loss | 50, 46, 46 | 0 (0) |
+
+**What it shows.**
+- **Opus reads more out of the same papers.** On the 24 cached papers Opus found the second paper for ER stress; the
+  other 3 one-paper links into the model needed papers 25 to 48 as well, as RA's G3.10d found.
+- **Haiku stays the bottleneck on generic links.** Mitochondrial dysfunction: 42 quotes, 8 Haiku-sound, Opus kept 4.
+  Haiku turned down "mitochondrial dysfunction-induced DAergic neurodegeneration" (PMID 43167331) as the agent being
+  only "the inducer"; Opus's checker never saw it.
+- **The REM chain's intermediate step is not how papers say it.** SLD papers say a lesion or ablation of the
+  sublaterodorsal neurons causes REM sleep without atonia; Opus rejected both Haiku-sound quotes on pontine pathology
+  to descending drive because they state the outcome, not the lost projection. Merging the two DisMech steps (or a
+  hand link "sublaterodorsal damage raises REM atonia loss") would join pontine pathology (G3.16e).
+- **Two chains are one paper short on every link.** Baroreflex: denervation, deficient norepinephrine and baroreflex
+  failure have 1 paper each; the gut chain stops at intestinal inflammation (0 papers on both links after it in about
+  50 each).
+- A safety filter stopped one Opus subagent (6 extraction calls on gut papers); a fresh subagent answered them.
+
+    P=data/evidence/parkinsons; M=BioLean/Stress/Parkinsons
+    COMMON="--links ${P}_step_links.json --out $P/steps --checker-model haiku --batch 4 --rejected $P/steps/rejected.tsv \
+        --lean $M/StepStatements.lean --link-workers 6 --keep-earlier --extractor-model opus --pending FILE"
+    uv run python scripts/evidence/link_evidence.py run $COMMON --ids <8 unchanged> --searcher-model haiku   # rounds until 0 pending
+    uv run python scripts/evidence/link_evidence.py run $COMMON --ids <5 rewritten> --searcher-model opus
+    # then the same two with --max-papers 48 and --ids the links still short; Opus recheck as in G3.16a, b;
+    # turn-downs to $P/steps/rejected.tsv, rerun (cached), render_step_chains.py as in G3.16a, b.
+
 ## G3.16a, b: Parkinson's DisMech step links signed and searched
 
 **Steps 6 to 8 of 38 (15.8 to 21.1 percent), still Parkinson's lowest share. Symptoms 17 of 58 (29.3), genes 11 of 39
