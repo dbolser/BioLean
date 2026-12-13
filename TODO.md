@@ -42,11 +42,10 @@ Each goal needs a measure that a script can compute. The measures below are prop
 |---|---|---|---|
 | G1 | Formalise 90 percent of A-level biology in Lean | share of AQA 7402 knowledge rows (`data/alevel/spec.tsv`) whose claims all compile and, read back in English, say the whole row. OCR A and 200 mark-scheme points are checks we do not tune to | 95.7 percent: 288 of 301 AQA knowledge rows said whole by their compiled claims read back in English; 11 in part, 1 not at all, 1 with no claim (`scripts/coverage/g1.py`, Haiku judge, each row the vote of 3 draws since G1.12f; the 18 rows whose draws split on whole take one Opus draw since G1.12h, `docs/g1-judge.md`). Every heading row is pinned since G1.13f, h (121 rows, 780 facts); the claims state 759 of them. 4,889 claims on 2,826 terms, 2,124 local, no claim has evidence yet. Of the 13 rows not whole: 3.1's 7 (6 pinned, G1.4c; 3.1.4.2-6 no claim, G1.9l), 3.3.1-1 (quotient, G1.9i), 3.3.2-9 and -10 (method, G1.13l), 3.6.1.2-1, 3.6.4.3-3 and 3.8.4.3-2 (facts stronger than the biology, G1.13n). 86.0 percent before G1.13f, h; 76.1 before G1.13k; 64.8 before G1.13j; 67.1 before G1.13d, e, g and 69.8 before G1.13b, c. Before G1.4: 0.3 percent |
 | G2 | Capture 90 percent of human immunology, with evidence, in a formal model | the lowest of five shares, each stated in Lean with a paper: immune cells (CL, 576), processes (GO, 662), genes (GO annotation, 1,364), reactions (Reactome, 1,917), inborn errors (IUIS, 559); lists in `data/immunology/` | 25.7 percent, set by cells: cells 148 of 576 (25.7; 128 without mouse evidence; 131 before G2.17e batch 2, PR 123; 116 before PR 120), processes 258 of 662 (39.0), genes 1,364 of 1,364 (by construction), reactions 1,894 of 1,917 (98.8; 1,677 in full since G2.8b, 144 of them through a ChEBI class; 1,573 after G2.8c, 1,399 after G2.8f, 505 before), inborn errors 466 of 559 (83.4). PRs 29 to 35, 39, 43, 48, 49, 51, 52, 54, 55, 57, 66, 71, 72, 78, 83, 84, 86, 95, 97, 105, 120 and 123 |
-| G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 0 of 100 small. Checklists follow Dan's D3, D4, D6, D12 and D13 rules since PR 102. Parkinson's lowest share 21.1 percent (steps, 8 of 38, G3.16a, b, PR 124; 6 before); symptoms 17 of 58 (29.3; 124 before D4), genes 11 of 39 (28.2; Open Targets at 0.7, D12), treatments 18 of 27 (66.7). Rheumatoid arthritis (second model, DisMech skeleton): lowest 34.7 percent (genes 25 of 72, G3.8f, PR 112); symptoms 13 of 36 (36.1), treatments 26 of 33 (78.8; D6 took 22 DailyMed-only drugs off), steps 13 of 16 (81.2). Small: 21 have checklists, all 21 complete since D3 swapped 8; 11 have a model (7 at 0 since G3.15, unsearched). Friedreich ataxia lowest 0 percent (gene 0 of 1, treatment 0 of 1); steps 5 of 9, symptoms 3 of 57 (G3.15b, PR 122). Atypical HUS lowest 81.0 percent (symptoms 17 of 21); genes 7 of 7, treatment 1 of 1, steps 8 of 8 (G3.12h). Sickle cell lowest 0 percent (genes 0 of 1, treatments 0 of 7); symptoms 10 of 28, steps 7 of 7. Hemophilia A lowest 0 percent (genes 0 of 1, treatments 0 of 19); symptoms 2 of 24, steps 3 of 6. Type 2 diabetes (third large model, DisMech skeleton): lowest 0.4 percent (genes 1 of 243); symptoms 2 of 3 (66.7), treatments 22 of 41 (53.7), steps 8 of 13 (61.5) after G3.8i (PR 111). Asthma (fourth large model, DisMech skeleton): lowest 0 percent (symptoms 0 of 8, steps 0 of 10); treatments 17 of 35 (48.6), genes 10 of 124 (8.1) after G3.8c (PR 121) |
+| G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 0 of 100 small. Checklists follow Dan's D3, D4, D6, D12 and D13 rules since PR 102. Parkinson's lowest share 21.1 percent (steps, 8 of 38, G3.16a, b, PR 124; 6 before); symptoms 17 of 58 (29.3; 124 before D4), genes 11 of 39 (28.2; Open Targets at 0.7, D12), treatments 18 of 27 (66.7). Rheumatoid arthritis (second model, DisMech skeleton): lowest 34.7 percent (genes 25 of 72, G3.8f, PR 112); symptoms 13 of 36 (36.1), treatments 26 of 33 (78.8; D6 took 22 DailyMed-only drugs off), steps 13 of 16 (81.2). Small: 21 have checklists, all 21 complete since D3 swapped 8; 11 have a model (7 at 0 since G3.15, unsearched). Friedreich ataxia lowest 0 percent (gene 0 of 1, treatment 0 of 1); steps 5 of 9, symptoms 3 of 57 (G3.15b, PR 122). Atypical HUS lowest 81.0 percent (symptoms 17 of 21); genes 7 of 7, treatment 1 of 1, steps 8 of 8 (G3.12h). Sickle cell lowest 0 percent (genes 0 of 1, treatments 0 of 7); symptoms 10 of 28, steps 7 of 7. Hemophilia A lowest 0 percent (genes 0 of 1, treatments 0 of 19); symptoms 2 of 24, steps 3 of 6. Type 2 diabetes (third large model, DisMech skeleton): lowest 5.8 percent (genes 14 of 243, G3.17a; 1 before); symptoms 2 of 3 (66.7), treatments 22 of 41 (53.7), steps 8 of 13 (61.5) after G3.8i (PR 111). Asthma (fourth large model, DisMech skeleton): lowest 0 percent (symptoms 0 of 8, steps 0 of 10); treatments 17 of 35 (48.6), genes 10 of 124 (8.1) after G3.8c (PR 121) |
 
 ## In progress
 
-- G3.17a Type 2 diabetes: search the 42 curated GO-placed genes: Opus (personal), delegated thread, started 2026-12-13 14:0x UTC.
 - G3.8n Asthma step-to-step and symptom links: Opus (personal), delegated thread, started 2026-12-13 15:0x UTC.
 - G3.15b adrenoleukodystrophy only: Opus (personal), delegated thread, started 2026-12-13 15:0x UTC.
 
@@ -90,14 +89,25 @@ Each goal needs a measure that a script can compute. The measures below are prop
   `--max-papers 48` for links still short; Haiku check, Opus recheck; commands in `docs/g3-joins.md`, "G3.16a, b".
   The REM chain's upstream links (pontine pathology, loss of descending drive) and the baroreflex chain found nothing:
   rewrite their `meaning` (name the nuclei: sublaterodorsal nucleus, magnocellular reticular formation) before rereading.
-- **G3.17a Type 2 diabetes: search the 42 unlinked curated GO-placed genes** (bulk; from G3.17, PR 114; supersedes
-  G3.8k). 43 of 243 checklist genes reach a step by curated GO (28 with experimental PMID seeds; GCK already joined,
-  skeleton genes KCNJ11, PPARG, SLC30A8, TCF7L2 all placed). Write join links from `data/diseases/joins/gene_steps.tsv`
-  and run `link_evidence.py` as G3.8d/f did for RA.
-- **G3.17i One writer for gene join links** (code, small; step-out 2026-12-13 15:0x). G3.17a to h each say "write
-  gene join links from `gene_steps.tsv`" by hand. After G3.17a lands, lift its writer into
+- **G3.17l One writer for gene join links** (code, small; step-out 2026-12-13 15:0x). G3.17a to h each say "write
+  gene join links from `gene_steps.tsv`" by hand. G3.17a landed (PR 125); lift its writer into
   `scripts/diseases/gene_steps.py links <disease>` (links plus GO experimental PMID seeds), so G3.17b to h become
   one command each before the search.
+- **G3.17i Type 2 diabetes: the 8 genes one paper short** (bulk, small; from G3.17a, PR 125). AKT2, INHBB, IRS1, IRS2,
+  KCNJ11, PIM3, PPARG, WIPI1 have 1 paper each at 12 papers. Rerun those 8 `G-` ids at `--max-papers 24` (Haiku
+  pending route, then Opus recheck of new Haiku-sound rows), as G3.8c did for its short treatments. KCNJ11 and
+  PPARG are skeleton genes; KCNJ11 lost its only seed quote to the recheck (no direction stated).
+  **Next step:** `link_evidence.py run ... --max-papers 24 --ids G-AKT2,G-INHBB,G-IRS1,G-IRS2,G-KCNJ11,G-PIM3,G-PPARG,G-WIPI1`
+  (commands in `docs/g3-joins.md`, "G3.17a").
+- **G3.17j Type 2 diabetes: the 14 GO-placed genes with no sound quote** (bulk; from G3.17a, PR 125). ACSL1, FBXW7,
+  FGFR4, HNF4A, IGF1R, IL12B, LPL, MTNR1B, NKX6-1, PDE3A, PGM1, PNPLA3, PTPN22, WFS1. Several sit on a weak step (LPL,
+  PNPLA3, PTPN22, IL12B need adipose inflammation; FBXW7, WIPI1 on mitochondrial dysfunction); HNF4A, MTNR1B, WFS1
+  and NKX6-1 are strong biology that 12 papers missed. Try 24 to 48 papers or a second step (HNF4A, NKX6-1, WFS1 on
+  beta-cell insulin secretion, step 5) before dropping. The gene ceiling is 36 of 243 (14.8 percent) by curated GO.
+- **G3.17k Type 2 diabetes genes beyond curated GO** (design, step out; from G3.17a). 207 of 243 checklist genes
+  reach no step by curated GO, so genes stay type 2 diabetes's lowest share below 15 percent. Ask (rule 4): would
+  Reactome pathway membership, GO-CAM models or IEA placements (2 genes) place more, or is the checklist (Open Targets
+  at 0.7, D12) too wide for a mechanism model? Possibly a question for Dan.
 - **G3.17b Coronary artery disease: search the 36 curated GO-placed genes** (bulk; from G3.17, PR 114). 36 of 154
   checklist genes reach a step by curated GO (27 with experimental PMID seeds, 6 of 6 specific-GO steps reached). Needs
   the CAD skeleton registered first (G3.8c); write gene join links from `gene_steps.tsv`.
@@ -631,6 +641,13 @@ file (commit before this one) and the docs named there.
 
 ## Done (last 7 days)
 
+- 2026-12-13 pull request 125 (G3.17a, Opus 5.5): **type 2 diabetes genes 1 to 14 of 243 (0.4 to 5.8 percent),
+  still its lowest share.** 35 gene links from curated GO placement (`gene_steps.tsv`), seeded with the GO PMIDs; 7 of
+  the 42 left out because their placement says nothing about the step (BEND3, HCN1, SLC1A2 by self-oligomerisation;
+  TTN, AKAP6 cardiac cAMP; ZNF236 IEP; TFAP2B association only). Haiku 5.5 subagents for queries, extraction and
+  checks (pending route, 6 rounds, 260 calls); Opus 5.5 rechecked all 56 Haiku-sound quotes and kept 48. Joined:
+  ABCC8, ADCY5, ENPP1, GCKR, GRB10, GRB14, HNF1A, INS, LEPR, RFX6, SLC30A8, TCF7L2, VPS13C (plus GCK). 8 one paper short
+  (G3.17i), 14 with none (G3.17j); ceiling 36 of 243 by curated GO (G3.17k). `docs/g3-joins.md`, "G3.17a".
 - 2026-12-13 pull request 124 (G3.16a, b, Opus 5.5): **Parkinson's steps 6 to 8 of 38 (15.8 to 21.1 percent), still
   its lowest share; symptoms 29.3, genes 28.2, treatments 66.7 unchanged.** 30 links (23 DisMech `fills_steps`, 5
   upstream, 2 hand symptom links) on program 12's entities, 27 new steps in `StepEntities.lean`. Haiku search and

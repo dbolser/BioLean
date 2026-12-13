@@ -1706,3 +1706,50 @@ on the 108 quotes (the meaning is also in the query and extraction prompts, so a
         --checker-model opus --lean BioLean/Lib/Diseases/FriedreichAtaxia/Statements.lean --pending FILE
     uv run python scripts/diseases/skeleton_chains.py data/evidence/friedreich_ataxia_links.json \
         BioLean/Lib/Diseases/FriedreichAtaxia/Statements.lean BioLean/Lib/Diseases/FriedreichAtaxia/Chains.lean
+
+## G3.17a: type 2 diabetes, the curated GO-placed genes
+
+**Genes 1 to 14 of 243 (0.4 to 5.8 percent), still type 2 diabetes's lowest share.** Symptoms (2 of 3), treatments
+(22 of 41) and steps (8 of 13) are unchanged.
+
+**The links** (35 new, `data/evidence/type_2_diabetes_join_links.json`; 31 new gene entities in
+`BioLean/Lib/Diseases/Type2Diabetes/JoinEntities.lean`, the 4 skeleton genes reuse `Type2Diabetes.lean`). Of the 42
+unlinked checklist genes that `gene_steps.tsv` places on a step by curated GO, each gets one step, seeded with that
+annotation's PMIDs (20 links have seeds). The sign is the gene's normal product on the step's normal process (G3.8's
+convention): KATP subunits ABCC8 and KCNJ11, MTNR1B, PIM3 and INHBB lower insulin secretion; ENPP1, GRB10 and GRB14
+lower insulin receptor signalling; GCKR lowers glucose homeostasis (its loss-of-function P446L lowers fasting glucose).
+**Not linked (7):** the GO placement says nothing about the step. BEND3, HCN1 and SLC1A2 reach step 10 (islet amyloid
+polypeptide oligomerisation) only through their own homo-oligomerisation; TTN and AKAP6 reach step 11 (incretin axis)
+through cAMP/PKA signalling in heart and muscle; ZNF236 is IEP only (its expression responds to glucose); TFAP2B's IMP
+rests on genetic association alone (PMIDs 15940393, 19325541), with no direction.
+
+**Search (2026-12-13), pending route as G3.8c:** Haiku 5.5 subagents wrote the queries, extracted quotes (up to 12
+papers a link) and checked them; six rounds of answers to reach 0 waiting calls (35, 55, 76, 43, 50, 1 calls). 135
+quotes, 56 Haiku-sound. **Opus 5.5 rechecked all 56 and kept 48**; its 8 turn-downs are in `joins/rejected.tsv` (rows
+marked G3.17a), mostly quotes naming the gene and the step with no direction (KCNJ11 "necessary for normal regulation",
+SLC30A8 "regulates insulin secretion", INHBB hyperinsulinaemia without secretion), plus FGFR4 as a conduit of intestinal
+FXR, IRS1 with the kinase cascade as agent, and a T-cell LEPR knockout.
+
+| | genes |
+|---|---|
+| **Joined, 2 or more papers for (13 new):** | ABCC8 (4), ADCY5 (2), ENPP1 (2), GCKR (3), GRB10 (2), GRB14 (3), HNF1A (3), INS (2), LEPR (2), RFX6 (2), SLC30A8 (3), TCF7L2 (4 for, 1 against), VPS13C (2) |
+| **One paper short (8):** | AKT2, INHBB, IRS1, IRS2, KCNJ11, PIM3, PPARG, WIPI1 |
+| **No sound quote (14):** | ACSL1, FBXW7, FGFR4, HNF4A, IGF1R, IL12B, LPL, MTNR1B, NKX6-1, PDE3A, PGM1, PNPLA3, PTPN22, WFS1 |
+
+- **Ceiling:** 36 of 243 genes now have a link (GCK and the 35); the other 207 reach no step by curated GO.
+  The gene share cannot pass 14.8 percent without new steps or a looser placement.
+- **Chains:** `Chains.lean` now has 31 gene chains, 7 of them through a DisMech step link.
+- **Cautions.** SLC30A8's sign is contested: human loss-of-function carriers are protected from type 2 diabetes,
+  while the kept quotes (overexpression raises secretion, loss impairs crystallisation and secretion) are for. TCF7L2
+  has one sound quote against (overexpression in human islets lowers secretion). VPS13C's two quotes are from
+  Parkinson's work (mitochondrial dysfunction outside the islet). INS's quotes are textbook insulin signalling. No
+  person has checked the marks.
+
+Rerun (cached, so free): as G3.8c's commands, with the 35 `G-` ids in OTHER_IDS (12 papers), then
+
+    D=data/evidence/type_2_diabetes/joins
+    awk -F'\t' 'NR==1 || $14=="yes"' $D/marks.tsv > $D-opus/haiku-sound.tsv
+    uv run python scripts/evidence/link_evidence.py check --links data/evidence/type_2_diabetes_join_links.json \
+        --quotes $D-opus/haiku-sound.tsv --out $D-opus --checker-model opus --pending FILE
+    uv run python scripts/diseases/render_joins.py ...      # as G3.8c
+    uv run python scripts/diseases/render_step_chains.py ... # as G3.8i, --treatments
