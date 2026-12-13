@@ -154,3 +154,53 @@ CL:0002059	CD8-alpha-positive thymic conventional dendritic cell	GO:0043383	nega
 CL:0002059	CD8-alpha-positive thymic conventional dendritic cell	GO:0019882	antigen processing and presentation	G2.17e batch 3: CD8alpha+ thymic cDCs cross-present antigens in the thymus	
 CL:0002348	CD27-low, CD11b-high natural killer cell, mouse	GO:0042267	natural killer cell mediated cytotoxicity	G2.17e batch 3: mouse CD27low CD11bhigh NK cells exhibit potent cytotoxic activity	
 CL:0002348	CD27-low, CD11b-high natural killer cell, mouse	GO:0032609	type II interferon production	G2.17e batch 3: mouse CD27low CD11bhigh NK cells produce IFN-gamma upon activation		
+CL:0000560	band form neutrophil	GO:0006909	phagocytosis	G2.17e batch 4: band form neutrophils perform phagocytosis of bacteria and debris	
+CL:0000560	band form neutrophil	GO:0006935	chemotaxis	G2.17e batch 4: band form neutrophils migrate by chemotaxis toward sites of infection	
+CL:0000935	CD4-negative, CD8-negative, alpha-beta intraepithelial T cell	GO:0001913	T cell mediated cytotoxicity	G2.17e batch 4: DN alpha-beta IELs exhibit cytotoxic activity in the intestinal epithelium	
+CL:0000935	CD4-negative, CD8-negative, alpha-beta intraepithelial T cell	GO:0001816	cytokine production	G2.17e batch 4: DN alpha-beta IELs produce cytokines in the gut mucosa	
+CL:0000937	pre-natural killer cell	GO:0001816	cytokine production	G2.17e batch 4: pre-NK cells produce cytokines during NK lineage development	
+CL:0000937	pre-natural killer cell	GO:0008283	cell population proliferation	G2.17e batch 4: pre-NK cells proliferate in response to IL-15	
+CL:0000989	CD11c-low plasmacytoid dendritic cell	GO:0032606	type I interferon production	G2.17e batch 4: CD11c-low plasmacytoid dendritic cells produce type I interferons upon viral sensing	
+CL:0000989	CD11c-low plasmacytoid dendritic cell	GO:0019882	antigen processing and presentation	G2.17e batch 4: CD11c-low plasmacytoid dendritic cells process and present antigen to T cells	
+CL:0000992	immature CD11c-low plasmacytoid dendritic cell	GO:0032606	type I interferon production	G2.17e batch 4: immature CD11c-low plasmacytoid dendritic cells secrete type I interferon	
+CL:0000992	immature CD11c-low plasmacytoid dendritic cell	GO:0006897	endocytosis	G2.17e batch 4: immature CD11c-low plasmacytoid dendritic cells internalize antigen via endocytosis	
+CL:0000993	mature CD11c-low plasmacytoid dendritic cell	GO:0019882	antigen processing and presentation	G2.17e batch 4: mature CD11c-low plasmacytoid dendritic cells present antigen on MHC class II	
+CL:0000993	mature CD11c-low plasmacytoid dendritic cell	GO:0042110	T cell activation	G2.17e batch 4: mature CD11c-low plasmacytoid dendritic cells activate T cells	
+CL:0000996	mature CD11c-negative plasmacytoid dendritic cell	GO:0019882	antigen processing and presentation	G2.17e batch 4: mature CD11c-negative plasmacytoid dendritic cells present antigen to T cells	
+CL:0000996	mature CD11c-negative plasmacytoid dendritic cell	GO:0042110	T cell activation	G2.17e batch 4: mature CD11c-negative plasmacytoid dendritic cells prime and activate T cells	
+CL:0001003	mature CD8-alpha-negative CD11b-positive dendritic cell	GO:0019882	antigen processing and presentation	G2.17e batch 4: mature CD8alpha- CD11b+ dendritic cells present antigen via MHC class II	
+CL:0001003	mature CD8-alpha-negative CD11b-positive dendritic cell	GO:0042110	T cell activation	G2.17e batch 4: mature CD8alpha- CD11b+ dendritic cells activate CD4+ T cells	
+CL:0001005	mature CD8-alpha-positive CD11b-negative dendritic cell	GO:0019882	antigen processing and presentation	G2.17e batch 4: mature CD8alpha+ CD11b- dendritic cells cross-present antigen on MHC class I	
+CL:0001005	mature CD8-alpha-positive CD11b-negative dendritic cell	GO:0042110	T cell activation	G2.17e batch 4: mature CD8alpha+ CD11b- dendritic cells activate CD8+ T cells	
+CL:0001022	CD115-positive monocyte	GO:0006909	phagocytosis	G2.17e batch 4: CD115+ monocytes perform phagocytosis of pathogens and cellular debris	
+CL:0001022	CD115-positive monocyte	GO:0001816	cytokine production	G2.17e batch 4: CD115+ monocytes produce pro-inflammatory cytokines	
+CL:0001072	CD34-negative, CD117-positive innate lymphoid cell, human	GO:0001816	cytokine production	G2.17e batch 4: human CD34- CD117+ innate lymphoid cells produce cytokines	
+CL:0001072	CD34-negative, CD117-positive innate lymphoid cell, human	GO:0032626	interleukin-22 production	G2.17e batch 4: human CD34- CD117+ innate lymphoid cells produce IL-22	
+CL:0001073	CD34-negative, CD56-positive, CD117-positive innate lymphoid cell, human	GO:0032626	interleukin-22 production	G2.17e batch 4: human CD34- CD56+ CD117+ innate lymphoid cells produce IL-22	
+CL:0001073	CD34-negative, CD56-positive, CD117-positive innate lymphoid cell, human	GO:0001816	cytokine production	G2.17e batch 4: human CD34- CD56+ CD117+ innate lymphoid cells produce effector cytokines	
+CL:0001075	KLRG1-positive innate lymphoid cell, human	GO:0032634	interleukin-5 production	G2.17e batch 4: human KLRG1+ ILCs produce IL-5	
+CL:0001075	KLRG1-positive innate lymphoid cell, human	GO:0032616	interleukin-13 production	G2.17e batch 4: human KLRG1+ ILCs produce IL-13	
+CL:0002037	CD2-positive, CD5-positive, CD44-positive alpha-beta intraepithelial T cell	GO:0001913	T cell mediated cytotoxicity	G2.17e batch 4: memory CD2+ CD5+ CD44+ alpha-beta IELs exhibit cytotoxic activity	
+CL:0002037	CD2-positive, CD5-positive, CD44-positive alpha-beta intraepithelial T cell	GO:0001816	cytokine production	G2.17e batch 4: memory CD2+ CD5+ CD44+ alpha-beta IELs produce cytokines	
+CL:0002039	immature NK T cell stage I, mouse	GO:0032633	interleukin-4 production	G2.17e batch 4: mouse stage 1 immature iNKT cells produce IL-4	
+CL:0002039	immature NK T cell stage I, mouse	GO:0042098	T cell proliferation	G2.17e batch 4: mouse stage 1 immature iNKT cells undergo rapid intrathymic proliferation	
+CL:0002040	immature NK T cell stage II, mouse	GO:0032633	interleukin-4 production	G2.17e batch 4: mouse stage 2 immature iNKT cells produce IL-4	
+CL:0002040	immature NK T cell stage II, mouse	GO:0042098	T cell proliferation	G2.17e batch 4: mouse stage 2 immature iNKT cells proliferate during thymic maturation	
+CL:0002041	immature NK T cell stage III, mouse	GO:0032633	interleukin-4 production	G2.17e batch 4: mouse stage 3 immature iNKT cells produce IL-4	
+CL:0002041	immature NK T cell stage III, mouse	GO:0032609	type II interferon production	G2.17e batch 4: mouse stage 3 immature iNKT cells produce IFN-gamma	
+CL:0002103	IgG-positive double negative memory B cell	GO:0002377	immunoglobulin production	G2.17e batch 4: IgG+ double negative memory B cells secrete IgG antibodies	
+CL:0002103	IgG-positive double negative memory B cell	GO:0001816	cytokine production	G2.17e batch 4: IgG+ double negative memory B cells produce pro-inflammatory cytokines	
+CL:0002338	CD56-positive, CD161-positive immature natural killer cell, human	GO:0032609	type II interferon production	G2.17e batch 4: human CD56+ CD161+ immature NK cells produce IFN-gamma	
+CL:0002338	CD56-positive, CD161-positive immature natural killer cell, human	GO:0042267	natural killer cell mediated cytotoxicity	G2.17e batch 4: human CD56+ CD161+ immature NK cells acquire cytotoxic activity	
+CL:0002349	CD27-high, CD11b-low natural killer cell, mouse	GO:0001816	cytokine production	G2.17e batch 4: mouse CD27high CD11blow NK cells produce high levels of cytokines	
+CL:0002349	CD27-high, CD11b-low natural killer cell, mouse	GO:0042267	natural killer cell mediated cytotoxicity	G2.17e batch 4: mouse CD27high CD11blow NK cells exhibit NK cell mediated cytotoxicity	
+CL:0002398	Gr1-positive, CD43-positive monocyte	GO:0001816	cytokine production	G2.17e batch 4: Gr1+ CD43+ intermediate monocytes produce inflammatory cytokines	
+CL:0002398	Gr1-positive, CD43-positive monocyte	GO:0006909	phagocytosis	G2.17e batch 4: Gr1+ CD43+ intermediate monocytes perform phagocytosis	
+CL:0002405	gamma-delta thymocyte	GO:0032620	interleukin-17 production	G2.17e batch 4: gamma-delta thymocytes produce IL-17 in the thymus	
+CL:0002405	gamma-delta thymocyte	GO:0032609	type II interferon production	G2.17e batch 4: gamma-delta thymocytes produce IFN-gamma in the thymus	
+CL:0002460	CD8-alpha-negative thymic conventional dendritic cell	GO:0043383	negative T cell selection	G2.17e batch 4: CD8alpha- thymic conventional dendritic cells mediate negative selection of thymocytes	
+CL:0002460	CD8-alpha-negative thymic conventional dendritic cell	GO:0019882	antigen processing and presentation	G2.17e batch 4: CD8alpha- thymic conventional dendritic cells present peripheral antigens in the thymus	
+CL:4047060	BAG3-positive monocyte	GO:0001816	cytokine production	G2.17e batch 4: BAG3+ monocytes produce cytokines	
+CL:4047060	BAG3-positive monocyte	GO:0043066	negative regulation of apoptotic process	G2.17e batch 4: BAG3+ monocytes negatively regulate apoptosis via BAG3 co-chaperone activity	
+CL:4052108	IgD-negative class switched memory B cell	GO:0002377	immunoglobulin production	G2.17e batch 4: IgD- class-switched memory B cells produce class-switched antibodies	
+CL:4052108	IgD-negative class switched memory B cell	GO:0006959	humoral immune response	G2.17e batch 4: IgD- class-switched memory B cells mediate secondary humoral immune responses	

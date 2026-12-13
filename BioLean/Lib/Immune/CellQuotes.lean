@@ -9,7 +9,7 @@ PMC (seeded with the papers the repository already holds for the cell) for a quo
 one of its CL markers or one of its CL functions; each quote is in its paper word for word, and Opus rechecked every
 quote Haiku passed. A quote both pass gives that CL statement with the paper as evidence: ECO:0000304, author statement supported by traceable reference used in manual assertion.
 When the quote is about mouse cells the subject is the cell in a mouse context and the item sets `taxon := mouse`.
-99 statements on 71 cells. No person has checked these marks. -/
+116 statements on 86 cells. No person has checked these marks. -/
 
 namespace BioLean.Immune.CL
 open BioLean
@@ -60,6 +60,13 @@ def quoted_CL_0000451 : List Statement × List Statement × List Statement :=
      quote 33681216 2021 "Dendritic cells (DCs) are professional antigen-presenting cells that link innate and adaptive immune responses." "not stated"]],
    [],
    [])
+
+/-- band form neutrophil: lineage, markers, functions -/
+def quoted_CL_0000560 : List Statement × List Statement × List Statement :=
+  ([],
+   [],
+   [qCapableOfProcess CL_0000560 GO_0006909
+    [quote 40893771 2025 "Although we measured a decrease in maturity in DMEM-10 expressed by the CD15+CD11b+ percentage, we hypothesize that phagocytosis was not impaired as immature/band neutrophils, present in HL-60 cultures, are capable to perform phagocytosis [43]." "human"]])
 
 /-- monocyte: lineage, markers, functions -/
 def quoted_CL_0000576 : List Statement × List Statement × List Statement :=
@@ -332,6 +339,22 @@ def quoted_CL_0000971 : List Statement × List Statement × List Statement :=
    qCapableOfProcess CL_0000971 GO_0006959
     [quote 42630934 2026 "In humans, however, the functional equivalents of murine B-1 cells are primarily considered to be IgM+ memory B cells and Marginal Zone (MZ) B cells, which mediate similar rapid innate-like humoral responses (63)." "human"]])
 
+/-- class switched memory B cell: lineage, markers, functions -/
+def quoted_CL_0000972 : List Statement × List Statement × List Statement :=
+  ([],
+   [],
+   [qCapableOfProcess CL_0000972 GO_0002377
+    [quote 40852718 2025 "Class-switched memory B cells are differentiated B cells that have undergone class switch recombination to produce other immunoglobulin isotypes, primarily IgG or IgA." "not stated"],
+   qCapableOfProcess CL_0000972 GO_0006959
+    [quote 42074974 2026 "The preservation of humoral immune memory—driven primarily by somatically mutated, class-switched memory B cells and long-lived plasma cells—likely accounts for its favorable safety profile compared with more intensive B-cell–depleting approaches [45,53,54,55]." "human"]])
+
+/-- CD11c-low plasmacytoid dendritic cell: lineage, markers, functions -/
+def quoted_CL_0000989 : List Statement × List Statement × List Statement :=
+  ([],
+   [],
+   [qMouseCapableOfProcess CL_0000989 GO_0032606
+    [quote 41251667 2025 "pDCs represent a phenotypically and functionally distinct population of DCs, defined as CD11cloCD11b− SiglecH+B220+PDCA‐1+ cells [39] (Figure 2). Unlike cDCs, which are specialized for antigen presentation, naïve T cell priming, and T cell polarization, pDCs possess the ability to produce large amounts of type I interferons and pro‐inflammatory cytokines in response to pathogens [40, 41]." "mouse" (some Taxa.mouse)]])
+
 /-- conventional dendritic cell: lineage, markers, functions -/
 def quoted_CL_0000990 : List Statement × List Statement × List Statement :=
   ([],
@@ -349,6 +372,13 @@ def quoted_CL_0001006 : List Statement × List Statement × List Statement :=
      quote 30036960 2018 "Here, we generate human cutaneous antigen presenting cells-dermal dendritic cells and Langerhans cells-from umbilical cord progenitor cells." "human",
      quote 42498909 2026 "These signals activate cutaneous antigen-presenting cells, including Langerhans cells and dermal dendritic cells, and initiate antigen-dependent T-cell priming in skin-draining lymph nodes through TCR-MHC recognition and early CD28-CD80/CD86 co-stimulation." "not stated"]])
 
+/-- interstitial dendritic cell: lineage, markers, functions -/
+def quoted_CL_0001007 : List Statement × List Statement × List Statement :=
+  ([],
+   [],
+   [qCapableOfProcess CL_0001007 GO_0042110
+    [quote 37868478 2023 "These triggers activate antigen-presenting cells, including alveolar macrophages and interstitial dendritic cells, by mimicking the actions of exogenous antigens. They then trigger the recruitment and activation of T and B lymphocytes, which results in an IFN-mediated hyperimmune state in the body [26]." "human"]])
+
 /-- immature dermal dendritic cell: lineage, markers, functions -/
 def quoted_CL_0001009 : List Statement × List Statement × List Statement :=
   ([],
@@ -365,12 +395,26 @@ def quoted_CL_0001010 : List Statement × List Statement × List Statement :=
    qCapableOfProcess CL_0001010 GO_0042110
     [quote 30057781 2018 "The mature dermal dendritic cells migrate into draining lymph nodes to prime T-cell responses to create antigen-specific antibodies through the clonal proliferation of T- and B-cell lymphocytes in the lymph nodes [13]." "not stated"]])
 
+/-- CD1a-positive Langerhans cell: lineage, markers, functions -/
+def quoted_CL_0001014 : List Statement × List Statement × List Statement :=
+  ([],
+   [],
+   [qCapableOfProcess CL_0001014 GO_0019882
+    [quote 42720713 2026 "Mechanistically, lipid neoantigens are presented by CD1a+ Langerhans cells to γδ T cells, while ADAMTSL5, complexed with HLA-Cw*06:02, is recognized by intraepidermal CD8 + T lymphocytes exhibiting the unique TCR variant Vα3S1/Vβ13S1." "human"]])
+
 /-- mature CD1a-positive Langerhans cell: lineage, markers, functions -/
 def quoted_CL_0001017 : List Statement × List Statement × List Statement :=
   ([],
    [],
    [qCapableOfProcess CL_0001017 GO_0019882
     [quote 12925210 2003 "Because Langerhans cells are professional antigen-presenting cells and express CD1a molecules prominently, we hypothesized that Langerhans cells might play a role in T cell responses directed against not only peptide antigens but also lipid antigens. Here, we show that freshly isolated immature Langerhans cells as well as mature Langerhans cells that have migrated from the epidermis are efficient in presenting foreign microbial lipid antigens to specific T cells whereas dermal dendritic cells express much less CD1a molecules and function inefficiently." "not stated"]])
+
+/-- CD115-positive monocyte: lineage, markers, functions -/
+def quoted_CL_0001022 : List Statement × List Statement × List Statement :=
+  ([],
+   [],
+   [qMouseCapableOfProcess CL_0001022 GO_0001816
+    [quote 38111515 2023 "We next examined whether CoH CD115+ monocytes had additional functional differences compared with SPF CD115+ monocytes besides TNF-α production." "mouse" (some Taxa.mouse)]])
 
 /-- activated CD4-positive, alpha-beta T cell, human: lineage, markers, functions -/
 def quoted_CL_0001043 : List Statement × List Statement × List Statement :=
@@ -410,6 +454,13 @@ def quoted_CL_0001054 : List Statement × List Statement × List Statement :=
    qCapableOfProcess CL_0001054 GO_0006909
     [quote 20832340 2010 "Human CD14(+) monocytes specialize in phagocytosis and production of reactive oxygen species and secrete inflammatory cytokines in response to a broad range of microbial cues." "human"]])
 
+/-- CD14-positive, CD16-low monocyte: lineage, markers, functions -/
+def quoted_CL_0001055 : List Statement × List Statement × List Statement :=
+  ([],
+   [],
+   [qCapableOfProcess CL_0001055 GO_0019882
+    [quote 31275545 2019 "In the blood, three monocyte subsets with different phenotypes have been identified [55]: CD14++CD16− classical monocytes (inflammatory) capable of transmigrating and entering tissues, CD14++CD16+ intermediate monocytes with increased proangiogenic and antigen processing and presentation activities, and CD14+CD16++ nonclassical monocytes that patrol the vessels with endothelial and tissue monitoring capabilities [56]." "not stated"]])
+
 /-- plasmacytoid dendritic cell, human: lineage, markers, functions -/
 def quoted_CL_0001058 : List Statement × List Statement × List Statement :=
   ([],
@@ -423,6 +474,13 @@ def quoted_CL_0001062 : List Statement × List Statement × List Statement :=
    [],
    [qCapableOfProcess CL_0001062 GO_0001913
     [quote 22691956 2012 "Functional analysis showed that CD8 Temra cells have a highly proinflammatory and cytotoxic profile." "human"]])
+
+/-- CD34-negative, CD56-positive, CD117-positive innate lymphoid cell, human: lineage, markers, functions -/
+def quoted_CL_0001073 : List Statement × List Statement × List Statement :=
+  ([],
+   [],
+   [qCapableOfProcess CL_0001073 GO_0032626
+    [quote 33467134 2021 "In particular, stage 4 is divided into stage 4a, which is represented by RORγt+CD56+CD117+CD94−AhR+IL-22 producing ILC3, and stage 4b, characterized by Tbet+EOMES+CD56+CD117−CD94+ IFN-γ producing NK cells [31]." "human"]])
 
 /-- NKp46-positive innate lymphoid cell, human: lineage, markers, functions -/
 def quoted_CL_0001076 : List Statement × List Statement × List Statement :=
@@ -501,6 +559,13 @@ def quoted_CL_0001204 : List Statement × List Statement × List Statement :=
    [qCapableOfProcess CL_0001204 GO_0001816
     [quote 42827710 2026 "Already in 1992-1994, Hellquist and Karlsson reported CD4+CD45RO+ memory T cells in the nasal mucosa of allergic patients that expanded during pollen season and were capable of IL-4 production - an early hint of local, type-2-polarized memory (1, 21)." "human"]])
 
+/-- immature NK T cell stage II, mouse: lineage, markers, functions -/
+def quoted_CL_0002040 : List Statement × List Statement × List Statement :=
+  ([],
+   [],
+   [qMouseCapableOfProcess CL_0002040 GO_0042098
+    [quote 30013556 2018 "In mice, thymic stage 1 (CD24loCD44lo) and stage 2 (CD24loCD44hi) iNKT cells are highly proliferative (Figure 1C) (140)." "mouse" (some Taxa.mouse)]])
+
 /-- CD14-positive, CD16-negative classical monocyte: lineage, markers, functions -/
 def quoted_CL_0002057 : List Statement × List Statement × List Statement :=
   ([],
@@ -515,6 +580,28 @@ def quoted_CL_0002058 : List Statement × List Statement × List Statement :=
    [],
    [qMouseCapableOfProcess CL_0002058 GO_0050900
     [quote 35365657 2022 "As both CD11b+ Gr1lo monocytes and CD11b+ Gr1hi granulocytes extravasate into tumors from peripheral blood, we asked whether the adhesion of each of these two cell types was similarly regulated by PI3Kγ, Rap1, and MLCK210." "mouse" (some Taxa.mouse)]])
+
+/-- CD8-alpha-positive thymic conventional dendritic cell: lineage, markers, functions -/
+def quoted_CL_0002059 : List Statement × List Statement × List Statement :=
+  ([],
+   [],
+   [qMouseCapableOfProcess CL_0002059 GO_0019882
+    [quote 38571951 2024 "CD8α +CD11b– cDC1s comprises the majority of cDCs in the murine thymus. Most cells in this DC subset are thought to originate intrathymically from a common lymphoid progenitor (CLP) (164–166). Similar to CD8α+ cDCs in the periphery, thymic CD8α+CD11b– cDC1s are very efficient at cross-presenting mTEC-derived antigens on MHC class I, which was shown using in vitro experiments (167–169)." "mouse" (some Taxa.mouse)]])
+
+/-- CD56-positive, CD161-positive immature natural killer cell, human: lineage, markers, functions -/
+def quoted_CL_0002338 : List Statement × List Statement × List Statement :=
+  ([],
+   [],
+   [qCapableOfProcess CL_0002338 GO_0042267
+    [quote 9858524 1998 "In both cases cytotoxicity was restricted to the CD3−/CD161+/CD56+ NK cell population, the only one detected in cultures with IL-15 (our unpublished data; Fig. 1, b and c)." "human"]])
+
+/-- CD27-low, CD11b-high natural killer cell, mouse: lineage, markers, functions -/
+def quoted_CL_0002348 : List Statement × List Statement × List Statement :=
+  ([],
+   [],
+   [qMouseCapableOfProcess CL_0002348 GO_0042267
+    [quote 36372017 2022 "During maturation from the CD27highCD11blow to the CD27lowCD11bhigh stage, NK cells acquire stronger cytotoxicity, while immature NK cells produce higher amounts of cytokines [12], [13], [14]." "mouse" (some Taxa.mouse),
+     quote 38022646 2023 "CD27− CD11b+ NK cells are the mature NK cells with high cytotoxicity (10–15)." "mouse" (some Taxa.mouse)]])
 
 /-- intermediate monocyte: lineage, markers, functions -/
 def quoted_CL_0002393 : List Statement × List Statement × List Statement :=
@@ -548,6 +635,13 @@ def quoted_CL_0002397 : List Statement × List Statement × List Statement :=
    [],
    [qCapableOfProcess CL_0002397 GO_0001816
     [quote 21937707 2011 "CD16(+) were more phagocytic and produced higher amounts of TNF and IL-6 than CD16(-) Mo early after transfer with zymosan." "human"]])
+
+/-- gamma-delta thymocyte: lineage, markers, functions -/
+def quoted_CL_0002405 : List Statement × List Statement × List Statement :=
+  ([],
+   [],
+   [qMouseCapableOfProcess CL_0002405 GO_0032609
+    [quote 36926655 2023 "Next, we investigated the cytokine production capacity of γδ thymocytes from Rag1Cre-Nfatc1fl/fl mice. After induction with phorbol 12-myristate 13-acetate (PMA) and ionomycin for 5 h, an increased percentage of Rag1Cre-Nfatc1fl/fl γδ thymocytes produced interferon (IFN)-γ (∼10% IFN-γ+ in Rag1Cre-Nfatc1fl/fl mice vs ∼1% IFN-γ+ in Nfatc1fl/fl mice) and, to a greater extent, interleukin-4 (IL-4) (∼30% IL-4+ in Rag1Cre-Nfatc1fl/fl mice vs ∼0.6% IL-4+ in Nfatc1fl/fl mice) (Figure 2C), while no change in IL-17-producing thymocytes was detected." "mouse" (some Taxa.mouse)]])
 
 /-- mature T cell: lineage, markers, functions -/
 def quoted_CL_0002419 : List Statement × List Statement × List Statement :=
@@ -628,6 +722,23 @@ def quoted_CL_0017009 : List Statement × List Statement × List Statement :=
    [qCapableOfProcess CL_0017009 GO_0001816
     [quote 31156637 2019 "In contrast, Zoccali et al. demonstrate that CD33+ CD45RA+ CD123+ cells (corresponding to Axl+ DCs), are cDC precursors (preDCs) and can differentiate into functional cDC1 and cDC2, and further identified committed pre-cDC1 (CADM1+) and pre-cDC2 (CD1c+) subsets of preDC (36). All of the preDC populations were capable of IL-12 and TNF-α production in response to TLR stimulation and induced robust T cell proliferation, reflecting that a precursor status does not preclude effector DC function." "human"]])
 
+/-- CD8-positive exhausted alpha-beta T cell: lineage, markers, functions -/
+def quoted_CL_0020031 : List Statement × List Statement × List Statement :=
+  ([],
+   [],
+   [qCapableOfProcess CL_0020031 GO_0001913
+    [quote 41800029 2026 "Upon sustained TCR stimulation, they differentiate into exhausted CD8 + T (Tex) cells that express high levels of granzyme B and contribute critically to tumor elimination." "not stated"]])
+
+/-- TCR-positive macrophage: lineage, markers, functions -/
+def quoted_CL_4030058 : List Statement × List Statement × List Statement :=
+  ([],
+   [],
+   [qCapableOfProcess CL_4030058 GO_0006909
+    [quote 32161718 2020 "TCR+ macrophages express chemokine (C-C motif) ligand 2 (CCL2) and have strong phagocytic ability, which is not the same as the functions of traditional macrophages (19)." "not stated",
+     quote 41426206 2025 "Furthermore, scRNA‐seq has revealed a TCR+ macrophage subset with enhanced phagocytic capacity in the TME of head and neck squamous cell carcinoma, which may participate in the TCR signaling pathway and exhibit functional associations with T cells [43]." "human"],
+   qCapableOfProcess CL_4030058 GO_0032602
+    [quote 37706196 2023 "TCR+ macrophages can release CCL2 and have a high phagocytosis capacity, playing a role in inflammation and infectious diseases." "not stated"]])
+
 /-- uterine natural killer cell 1, human: lineage, markers, functions -/
 def quoted_CL_4052051 : List Statement × List Statement × List Statement :=
   ([],
@@ -637,6 +748,6 @@ def quoted_CL_4052051 : List Statement × List Statement × List Statement :=
    qCapableOfProcess CL_4052051 GO_0001974
     [quote 34512661 2021 "The interaction between HLA-C and HLA-G molecules with their receptors on dNK1 cells contributes to trophoblast invasiveness, vascular remodeling, and maintenance of a local microenvironment of immune tolerance (16, 17)." "human"]])
 
-#guard ((quoted_CL_0000041.1 ++ quoted_CL_0000041.2.1 ++ quoted_CL_0000041.2.2) ++ (quoted_CL_0000094.1 ++ quoted_CL_0000094.2.1 ++ quoted_CL_0000094.2.2) ++ (quoted_CL_0000442.1 ++ quoted_CL_0000442.2.1 ++ quoted_CL_0000442.2.2) ++ (quoted_CL_0000451.1 ++ quoted_CL_0000451.2.1 ++ quoted_CL_0000451.2.2) ++ (quoted_CL_0000576.1 ++ quoted_CL_0000576.2.1 ++ quoted_CL_0000576.2.2) ++ (quoted_CL_0000583.1 ++ quoted_CL_0000583.2.1 ++ quoted_CL_0000583.2.2) ++ (quoted_CL_0000624.1 ++ quoted_CL_0000624.2.1 ++ quoted_CL_0000624.2.2) ++ (quoted_CL_0000775.1 ++ quoted_CL_0000775.2.1 ++ quoted_CL_0000775.2.2) ++ (quoted_CL_0000787.1 ++ quoted_CL_0000787.2.1 ++ quoted_CL_0000787.2.2) ++ (quoted_CL_0000788.1 ++ quoted_CL_0000788.2.1 ++ quoted_CL_0000788.2.2) ++ (quoted_CL_0000789.1 ++ quoted_CL_0000789.2.1 ++ quoted_CL_0000789.2.2) ++ (quoted_CL_0000794.1 ++ quoted_CL_0000794.2.1 ++ quoted_CL_0000794.2.2) ++ (quoted_CL_0000798.1 ++ quoted_CL_0000798.2.1 ++ quoted_CL_0000798.2.2) ++ (quoted_CL_0000807.1 ++ quoted_CL_0000807.2.1 ++ quoted_CL_0000807.2.2) ++ (quoted_CL_0000808.1 ++ quoted_CL_0000808.2.1 ++ quoted_CL_0000808.2.2) ++ (quoted_CL_0000809.1 ++ quoted_CL_0000809.2.1 ++ quoted_CL_0000809.2.2) ++ (quoted_CL_0000814.1 ++ quoted_CL_0000814.2.1 ++ quoted_CL_0000814.2.2) ++ (quoted_CL_0000821.1 ++ quoted_CL_0000821.2.1 ++ quoted_CL_0000821.2.2) ++ (quoted_CL_0000868.1 ++ quoted_CL_0000868.2.1 ++ quoted_CL_0000868.2.2) ++ (quoted_CL_0000873.1 ++ quoted_CL_0000873.2.1 ++ quoted_CL_0000873.2.2) ++ (quoted_CL_0000881.1 ++ quoted_CL_0000881.2.1 ++ quoted_CL_0000881.2.2) ++ (quoted_CL_0000883.1 ++ quoted_CL_0000883.2.1 ++ quoted_CL_0000883.2.2) ++ (quoted_CL_0000896.1 ++ quoted_CL_0000896.2.1 ++ quoted_CL_0000896.2.2) ++ (quoted_CL_0000898.1 ++ quoted_CL_0000898.2.1 ++ quoted_CL_0000898.2.2) ++ (quoted_CL_0000900.1 ++ quoted_CL_0000900.2.1 ++ quoted_CL_0000900.2.2) ++ (quoted_CL_0000904.1 ++ quoted_CL_0000904.2.1 ++ quoted_CL_0000904.2.2) ++ (quoted_CL_0000907.1 ++ quoted_CL_0000907.2.1 ++ quoted_CL_0000907.2.2) ++ (quoted_CL_0000913.1 ++ quoted_CL_0000913.2.1 ++ quoted_CL_0000913.2.2) ++ (quoted_CL_0000920.1 ++ quoted_CL_0000920.2.1 ++ quoted_CL_0000920.2.2) ++ (quoted_CL_0000924.1 ++ quoted_CL_0000924.2.1 ++ quoted_CL_0000924.2.2) ++ (quoted_CL_0000927.1 ++ quoted_CL_0000927.2.1 ++ quoted_CL_0000927.2.2) ++ (quoted_CL_0000941.1 ++ quoted_CL_0000941.2.1 ++ quoted_CL_0000941.2.2) ++ (quoted_CL_0000942.1 ++ quoted_CL_0000942.2.1 ++ quoted_CL_0000942.2.2) ++ (quoted_CL_0000970.1 ++ quoted_CL_0000970.2.1 ++ quoted_CL_0000970.2.2) ++ (quoted_CL_0000971.1 ++ quoted_CL_0000971.2.1 ++ quoted_CL_0000971.2.2) ++ (quoted_CL_0000990.1 ++ quoted_CL_0000990.2.1 ++ quoted_CL_0000990.2.2) ++ (quoted_CL_0001006.1 ++ quoted_CL_0001006.2.1 ++ quoted_CL_0001006.2.2) ++ (quoted_CL_0001009.1 ++ quoted_CL_0001009.2.1 ++ quoted_CL_0001009.2.2) ++ (quoted_CL_0001010.1 ++ quoted_CL_0001010.2.1 ++ quoted_CL_0001010.2.2) ++ (quoted_CL_0001017.1 ++ quoted_CL_0001017.2.1 ++ quoted_CL_0001017.2.2) ++ (quoted_CL_0001043.1 ++ quoted_CL_0001043.2.1 ++ quoted_CL_0001043.2.2) ++ (quoted_CL_0001044.1 ++ quoted_CL_0001044.2.1 ++ quoted_CL_0001044.2.2) ++ (quoted_CL_0001046.1 ++ quoted_CL_0001046.2.1 ++ quoted_CL_0001046.2.2) ++ (quoted_CL_0001050.1 ++ quoted_CL_0001050.2.1 ++ quoted_CL_0001050.2.2) ++ (quoted_CL_0001054.1 ++ quoted_CL_0001054.2.1 ++ quoted_CL_0001054.2.2) ++ (quoted_CL_0001058.1 ++ quoted_CL_0001058.2.1 ++ quoted_CL_0001058.2.2) ++ (quoted_CL_0001062.1 ++ quoted_CL_0001062.2.1 ++ quoted_CL_0001062.2.2) ++ (quoted_CL_0001076.1 ++ quoted_CL_0001076.2.1 ++ quoted_CL_0001076.2.2) ++ (quoted_CL_0001077.1 ++ quoted_CL_0001077.2.1 ++ quoted_CL_0001077.2.2) ++ (quoted_CL_0001078.1 ++ quoted_CL_0001078.2.1 ++ quoted_CL_0001078.2.2) ++ (quoted_CL_0001079.1 ++ quoted_CL_0001079.2.1 ++ quoted_CL_0001079.2.2) ++ (quoted_CL_0001080.1 ++ quoted_CL_0001080.2.1 ++ quoted_CL_0001080.2.2) ++ (quoted_CL_0001081.1 ++ quoted_CL_0001081.2.1 ++ quoted_CL_0001081.2.2) ++ (quoted_CL_0001087.1 ++ quoted_CL_0001087.2.1 ++ quoted_CL_0001087.2.2) ++ (quoted_CL_0001201.1 ++ quoted_CL_0001201.2.1 ++ quoted_CL_0001201.2.2) ++ (quoted_CL_0001204.1 ++ quoted_CL_0001204.2.1 ++ quoted_CL_0001204.2.2) ++ (quoted_CL_0002057.1 ++ quoted_CL_0002057.2.1 ++ quoted_CL_0002057.2.2) ++ (quoted_CL_0002058.1 ++ quoted_CL_0002058.2.1 ++ quoted_CL_0002058.2.2) ++ (quoted_CL_0002393.1 ++ quoted_CL_0002393.2.1 ++ quoted_CL_0002393.2.2) ++ (quoted_CL_0002395.1 ++ quoted_CL_0002395.2.1 ++ quoted_CL_0002395.2.2) ++ (quoted_CL_0002396.1 ++ quoted_CL_0002396.2.1 ++ quoted_CL_0002396.2.2) ++ (quoted_CL_0002397.1 ++ quoted_CL_0002397.2.1 ++ quoted_CL_0002397.2.2) ++ (quoted_CL_0002419.1 ++ quoted_CL_0002419.2.1 ++ quoted_CL_0002419.2.2) ++ (quoted_CL_0002465.1 ++ quoted_CL_0002465.2.1 ++ quoted_CL_0002465.2.2) ++ (quoted_CL_0002476.1 ++ quoted_CL_0002476.2.1 ++ quoted_CL_0002476.2.2) ++ (quoted_CL_0002529.1 ++ quoted_CL_0002529.2.1 ++ quoted_CL_0002529.2.2) ++ (quoted_CL_0009111.1 ++ quoted_CL_0009111.2.1 ++ quoted_CL_0009111.2.2) ++ (quoted_CL_0009112.1 ++ quoted_CL_0009112.2.1 ++ quoted_CL_0009112.2.2) ++ (quoted_CL_0009113.1 ++ quoted_CL_0009113.2.1 ++ quoted_CL_0009113.2.2) ++ (quoted_CL_0017009.1 ++ quoted_CL_0017009.2.1 ++ quoted_CL_0017009.2.2) ++ (quoted_CL_4052051.1 ++ quoted_CL_4052051.2.1 ++ quoted_CL_4052051.2.2)).all Statement.taxonConsistent
+#guard ((quoted_CL_0000041.1 ++ quoted_CL_0000041.2.1 ++ quoted_CL_0000041.2.2) ++ (quoted_CL_0000094.1 ++ quoted_CL_0000094.2.1 ++ quoted_CL_0000094.2.2) ++ (quoted_CL_0000442.1 ++ quoted_CL_0000442.2.1 ++ quoted_CL_0000442.2.2) ++ (quoted_CL_0000451.1 ++ quoted_CL_0000451.2.1 ++ quoted_CL_0000451.2.2) ++ (quoted_CL_0000560.1 ++ quoted_CL_0000560.2.1 ++ quoted_CL_0000560.2.2) ++ (quoted_CL_0000576.1 ++ quoted_CL_0000576.2.1 ++ quoted_CL_0000576.2.2) ++ (quoted_CL_0000583.1 ++ quoted_CL_0000583.2.1 ++ quoted_CL_0000583.2.2) ++ (quoted_CL_0000624.1 ++ quoted_CL_0000624.2.1 ++ quoted_CL_0000624.2.2) ++ (quoted_CL_0000775.1 ++ quoted_CL_0000775.2.1 ++ quoted_CL_0000775.2.2) ++ (quoted_CL_0000787.1 ++ quoted_CL_0000787.2.1 ++ quoted_CL_0000787.2.2) ++ (quoted_CL_0000788.1 ++ quoted_CL_0000788.2.1 ++ quoted_CL_0000788.2.2) ++ (quoted_CL_0000789.1 ++ quoted_CL_0000789.2.1 ++ quoted_CL_0000789.2.2) ++ (quoted_CL_0000794.1 ++ quoted_CL_0000794.2.1 ++ quoted_CL_0000794.2.2) ++ (quoted_CL_0000798.1 ++ quoted_CL_0000798.2.1 ++ quoted_CL_0000798.2.2) ++ (quoted_CL_0000807.1 ++ quoted_CL_0000807.2.1 ++ quoted_CL_0000807.2.2) ++ (quoted_CL_0000808.1 ++ quoted_CL_0000808.2.1 ++ quoted_CL_0000808.2.2) ++ (quoted_CL_0000809.1 ++ quoted_CL_0000809.2.1 ++ quoted_CL_0000809.2.2) ++ (quoted_CL_0000814.1 ++ quoted_CL_0000814.2.1 ++ quoted_CL_0000814.2.2) ++ (quoted_CL_0000821.1 ++ quoted_CL_0000821.2.1 ++ quoted_CL_0000821.2.2) ++ (quoted_CL_0000868.1 ++ quoted_CL_0000868.2.1 ++ quoted_CL_0000868.2.2) ++ (quoted_CL_0000873.1 ++ quoted_CL_0000873.2.1 ++ quoted_CL_0000873.2.2) ++ (quoted_CL_0000881.1 ++ quoted_CL_0000881.2.1 ++ quoted_CL_0000881.2.2) ++ (quoted_CL_0000883.1 ++ quoted_CL_0000883.2.1 ++ quoted_CL_0000883.2.2) ++ (quoted_CL_0000896.1 ++ quoted_CL_0000896.2.1 ++ quoted_CL_0000896.2.2) ++ (quoted_CL_0000898.1 ++ quoted_CL_0000898.2.1 ++ quoted_CL_0000898.2.2) ++ (quoted_CL_0000900.1 ++ quoted_CL_0000900.2.1 ++ quoted_CL_0000900.2.2) ++ (quoted_CL_0000904.1 ++ quoted_CL_0000904.2.1 ++ quoted_CL_0000904.2.2) ++ (quoted_CL_0000907.1 ++ quoted_CL_0000907.2.1 ++ quoted_CL_0000907.2.2) ++ (quoted_CL_0000913.1 ++ quoted_CL_0000913.2.1 ++ quoted_CL_0000913.2.2) ++ (quoted_CL_0000920.1 ++ quoted_CL_0000920.2.1 ++ quoted_CL_0000920.2.2) ++ (quoted_CL_0000924.1 ++ quoted_CL_0000924.2.1 ++ quoted_CL_0000924.2.2) ++ (quoted_CL_0000927.1 ++ quoted_CL_0000927.2.1 ++ quoted_CL_0000927.2.2) ++ (quoted_CL_0000941.1 ++ quoted_CL_0000941.2.1 ++ quoted_CL_0000941.2.2) ++ (quoted_CL_0000942.1 ++ quoted_CL_0000942.2.1 ++ quoted_CL_0000942.2.2) ++ (quoted_CL_0000970.1 ++ quoted_CL_0000970.2.1 ++ quoted_CL_0000970.2.2) ++ (quoted_CL_0000971.1 ++ quoted_CL_0000971.2.1 ++ quoted_CL_0000971.2.2) ++ (quoted_CL_0000972.1 ++ quoted_CL_0000972.2.1 ++ quoted_CL_0000972.2.2) ++ (quoted_CL_0000989.1 ++ quoted_CL_0000989.2.1 ++ quoted_CL_0000989.2.2) ++ (quoted_CL_0000990.1 ++ quoted_CL_0000990.2.1 ++ quoted_CL_0000990.2.2) ++ (quoted_CL_0001006.1 ++ quoted_CL_0001006.2.1 ++ quoted_CL_0001006.2.2) ++ (quoted_CL_0001007.1 ++ quoted_CL_0001007.2.1 ++ quoted_CL_0001007.2.2) ++ (quoted_CL_0001009.1 ++ quoted_CL_0001009.2.1 ++ quoted_CL_0001009.2.2) ++ (quoted_CL_0001010.1 ++ quoted_CL_0001010.2.1 ++ quoted_CL_0001010.2.2) ++ (quoted_CL_0001014.1 ++ quoted_CL_0001014.2.1 ++ quoted_CL_0001014.2.2) ++ (quoted_CL_0001017.1 ++ quoted_CL_0001017.2.1 ++ quoted_CL_0001017.2.2) ++ (quoted_CL_0001022.1 ++ quoted_CL_0001022.2.1 ++ quoted_CL_0001022.2.2) ++ (quoted_CL_0001043.1 ++ quoted_CL_0001043.2.1 ++ quoted_CL_0001043.2.2) ++ (quoted_CL_0001044.1 ++ quoted_CL_0001044.2.1 ++ quoted_CL_0001044.2.2) ++ (quoted_CL_0001046.1 ++ quoted_CL_0001046.2.1 ++ quoted_CL_0001046.2.2) ++ (quoted_CL_0001050.1 ++ quoted_CL_0001050.2.1 ++ quoted_CL_0001050.2.2) ++ (quoted_CL_0001054.1 ++ quoted_CL_0001054.2.1 ++ quoted_CL_0001054.2.2) ++ (quoted_CL_0001055.1 ++ quoted_CL_0001055.2.1 ++ quoted_CL_0001055.2.2) ++ (quoted_CL_0001058.1 ++ quoted_CL_0001058.2.1 ++ quoted_CL_0001058.2.2) ++ (quoted_CL_0001062.1 ++ quoted_CL_0001062.2.1 ++ quoted_CL_0001062.2.2) ++ (quoted_CL_0001073.1 ++ quoted_CL_0001073.2.1 ++ quoted_CL_0001073.2.2) ++ (quoted_CL_0001076.1 ++ quoted_CL_0001076.2.1 ++ quoted_CL_0001076.2.2) ++ (quoted_CL_0001077.1 ++ quoted_CL_0001077.2.1 ++ quoted_CL_0001077.2.2) ++ (quoted_CL_0001078.1 ++ quoted_CL_0001078.2.1 ++ quoted_CL_0001078.2.2) ++ (quoted_CL_0001079.1 ++ quoted_CL_0001079.2.1 ++ quoted_CL_0001079.2.2) ++ (quoted_CL_0001080.1 ++ quoted_CL_0001080.2.1 ++ quoted_CL_0001080.2.2) ++ (quoted_CL_0001081.1 ++ quoted_CL_0001081.2.1 ++ quoted_CL_0001081.2.2) ++ (quoted_CL_0001087.1 ++ quoted_CL_0001087.2.1 ++ quoted_CL_0001087.2.2) ++ (quoted_CL_0001201.1 ++ quoted_CL_0001201.2.1 ++ quoted_CL_0001201.2.2) ++ (quoted_CL_0001204.1 ++ quoted_CL_0001204.2.1 ++ quoted_CL_0001204.2.2) ++ (quoted_CL_0002040.1 ++ quoted_CL_0002040.2.1 ++ quoted_CL_0002040.2.2) ++ (quoted_CL_0002057.1 ++ quoted_CL_0002057.2.1 ++ quoted_CL_0002057.2.2) ++ (quoted_CL_0002058.1 ++ quoted_CL_0002058.2.1 ++ quoted_CL_0002058.2.2) ++ (quoted_CL_0002059.1 ++ quoted_CL_0002059.2.1 ++ quoted_CL_0002059.2.2) ++ (quoted_CL_0002338.1 ++ quoted_CL_0002338.2.1 ++ quoted_CL_0002338.2.2) ++ (quoted_CL_0002348.1 ++ quoted_CL_0002348.2.1 ++ quoted_CL_0002348.2.2) ++ (quoted_CL_0002393.1 ++ quoted_CL_0002393.2.1 ++ quoted_CL_0002393.2.2) ++ (quoted_CL_0002395.1 ++ quoted_CL_0002395.2.1 ++ quoted_CL_0002395.2.2) ++ (quoted_CL_0002396.1 ++ quoted_CL_0002396.2.1 ++ quoted_CL_0002396.2.2) ++ (quoted_CL_0002397.1 ++ quoted_CL_0002397.2.1 ++ quoted_CL_0002397.2.2) ++ (quoted_CL_0002405.1 ++ quoted_CL_0002405.2.1 ++ quoted_CL_0002405.2.2) ++ (quoted_CL_0002419.1 ++ quoted_CL_0002419.2.1 ++ quoted_CL_0002419.2.2) ++ (quoted_CL_0002465.1 ++ quoted_CL_0002465.2.1 ++ quoted_CL_0002465.2.2) ++ (quoted_CL_0002476.1 ++ quoted_CL_0002476.2.1 ++ quoted_CL_0002476.2.2) ++ (quoted_CL_0002529.1 ++ quoted_CL_0002529.2.1 ++ quoted_CL_0002529.2.2) ++ (quoted_CL_0009111.1 ++ quoted_CL_0009111.2.1 ++ quoted_CL_0009111.2.2) ++ (quoted_CL_0009112.1 ++ quoted_CL_0009112.2.1 ++ quoted_CL_0009112.2.2) ++ (quoted_CL_0009113.1 ++ quoted_CL_0009113.2.1 ++ quoted_CL_0009113.2.2) ++ (quoted_CL_0017009.1 ++ quoted_CL_0017009.2.1 ++ quoted_CL_0017009.2.2) ++ (quoted_CL_0020031.1 ++ quoted_CL_0020031.2.1 ++ quoted_CL_0020031.2.2) ++ (quoted_CL_4030058.1 ++ quoted_CL_4030058.2.1 ++ quoted_CL_4030058.2.2) ++ (quoted_CL_4052051.1 ++ quoted_CL_4052051.2.1 ++ quoted_CL_4052051.2.2)).all Statement.taxonConsistent
 
 end BioLean.Immune.CL
