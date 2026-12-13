@@ -1578,7 +1578,7 @@ supporting bar.
   IL2, HDAC7, IRF1, TRAF3.
 - **Against (4 links, 1 paper each):** dexamethasone (PMID 42389502), dexamethasone phosphate (PMID 42948214), TNFSF4
   (PMID 42409961), APOE (PMID 41042267).
-- **Steps and symptoms do not move.** DisMech's 22 asthma step-to-step links are still unsigned, so no derivation
+- **Steps and symptoms do not move.** DisMech's 22 asthma skeleton links are still unsigned (11 step-to-step, 11 step-to-symptom), so no derivation
   reaches a symptom yet; signing and searching them (as G3.8i did for type 2 diabetes) is the next lever.
 - **Cautions.** 97 of the 128 kept quotes are from papers dated 2026 and 63 are from reviews (24 human, 32 animal,
   9 cell). No person has checked the marks.

@@ -396,7 +396,7 @@ Days 6 to 10:
   34 drugs, and the target said more (`docs/g3-joins.md`, "G3.8c"). Haiku for every role, extraction in batches of 2
   calls; most of the wall clock is Europe PMC (fetching 62 links took about 20 minutes).
 - **G3.8n Asthma step-to-step and symptom links** (bulk, small; from G3.8c, PR 121). Asthma's lowest share is 0
-  (symptoms 0 of 8, steps 0 of 10) because DisMech's 22 step-to-step links are unsigned. Sign and search them
+  (symptoms 0 of 8, steps 0 of 10) because DisMech's 22 skeleton links are unsigned: 11 step-to-step and 11 step-to-symptom. Sign and search them
   (`skeleton_links.py asthma`, `render_step_chains.py --treatments`), then chain the 10 joined genes and 17 drugs to
   the 8 checklist symptoms (as G3.8i did for type 2 diabetes).
 - **G3.8o Asthma treatments and genes still short** (bulk, small; from G3.8c, PR 121). One supporting paper short at
