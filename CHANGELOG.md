@@ -2,6 +2,21 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-13 (G3.15b: alpha-mannosidosis, signed and searched)
+
+- **Alpha-mannosidosis steps 0 to 5 of 5, symptoms 0 to 16 of 92 (17.4 percent); lowest share stays 0** until MAN2B1
+  and velmanase alfa are joined. 23 of 77 DisMech links have a sound quote (42 supporting quotes from 110 in 60
+  papers); no quote refutes a link.
+- **Opus rechecked every found quote, not only Haiku's sound ones, and it mattered.** Haiku passed 24 quotes on 17
+  links; Opus passed 43 on 23, turning 21 Haiku turn-downs into sound quotes and 2 Haiku passes into turn-downs. The
+  lead turned down 1 more (a quote equating proneness to infections with immunodeficiency).
+- **Three of the five steps are groupings of features** (neurological, immune, skeletal and craniofacial). Their
+  meanings take either part of the name, refuse a bare list of features, and forbid the same words naming both ends.
+  Storage to each grouping has no sound quote, so 20 of the 21 chains start at a grouping step, not at MAN2B1.
+- **Most symptom joins rest on other diseases.** 12 of the 16 joined symptoms have no alpha-mannosidosis quote (mostly
+  mucopolysaccharidosis papers for the skeletal signs). 7 of the 42 quotes hedge; no link rests on them alone.
+  Details in `docs/g3-joins.md`, "G3.15b: alpha-mannosidosis".
+
 ## 2026-12-13 (G3.15b: Fabry disease, signed and searched)
 
 - **Fabry disease symptoms 0 to 12 of 67 (17.9 percent), steps 0 to 14 of 18 (77.8 percent); lowest share stays 0**

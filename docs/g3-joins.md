@@ -2921,3 +2921,89 @@ Gb3 storage).
         --rejected data/evidence/fabry_disease/rejected.tsv --lean BioLean/Lib/Diseases/FabryDisease/Statements.lean
     uv run python scripts/diseases/skeleton_chains.py data/evidence/fabry_disease_links.json \
         BioLean/Lib/Diseases/FabryDisease/Statements.lean BioLean/Lib/Diseases/FabryDisease/Chains.lean
+
+## G3.15b: alpha-mannosidosis, signed and searched
+
+**Steps 0 to 5 of 5 (100 percent), symptoms 0 to 16 of 92 (17.4 percent). Gene (MAN2B1, 0 of 1) and treatment
+(velmanase alfa, 0 of 1) stay 0, so the lowest share stays 0.** Fifth of the 8 G3.15 skeletons searched.
+
+**Before the search.**
+
+- *Signs.* All 77 links read right. The storage step is GO's glycoprotein catabolic process (DECREASED), so its 16
+  symptom links read "glycoprotein catabolic process lowers ..."; the immune step is GO's innate immune response
+  (DECREASED), so storage to immune deficiency reads "raises innate immune response" (two flips) and its 9 infection
+  links read "lowers". Both biomarkers already read their change: "Reduced acid alpha-mannosidase activity" (the
+  deficiency raises it) and "Increased urinary mannose-rich oligosaccharides" (catabolism lowers it). Both GO terms are
+  the right term for their step (the Fabry check, PR 151); the other three steps are local.
+- *Compound and grouping steps.* Three of the five steps are DisMech groupings of the disease's features:
+  "Neurodevelopmental and motor impairment" (17 links), "Immune deficiency and recurrent infections" (9) and "Skeletal
+  and craniofacial storage manifestations" (31). Their meanings let either part name the step, and add two rules: a
+  list of the disease's features ("characterised by A, B and C") does not say one causes another, and the same words
+  may not name both ends. For the immune step's infection targets the cause must be named as immune deficiency or a
+  named immune defect, not as "recurrent infections". Every symptom meaning carries D5's line; DisMech's "infantile
+  form" and "adult form" tags need not be in the quote (same HPO term). All 77 meanings were written
+  before the search.
+
+**Search.** Pending route, subagents only: Opus queries and extraction (batches of 3 calls), Haiku checker (batches of
+8), then **Opus rechecked every found quote**, not only the Haiku-sound ones. `"need": 1`; 11 of 77 links have a
+DisMech seed. 24 papers a link (1,830 paper reads), 110 quotes from 60 papers, all found word for word (90 in full
+text). Six rounds of answers; Europe PMC was slow (three other searches running) and one run died on a dropped
+connection, resumed from the HTTP cache.
+
+| | quotes sound | links with a sound quote |
+|---|---|---|
+| Haiku | 24 of 110 | 17 of 77 |
+| Opus recheck of all 110 | 43 (all supporting) | 23 of 77 |
+| after the lead's reread | 42 | 23 of 77 |
+
+Opus kept 22 of Haiku's 24 and turned 21 of Haiku's turn-downs into sound quotes (13 Haiku had marked "supports, not
+sound", 8 "irrelevant"). No quote refutes a link. The lead read all 43 and turned down one (`rejected.tsv`): PMID
+39381850 calls the proneness to infections "this immunodeficiency", which equates the two rather than saying one
+causes the other.
+
+- **Joined (16 checklist symptoms):** oligosacchariduria (storage; an alpha-mannosidosis paper and a beta-mannosidosis
+  one); ataxia ("ataxia due to cerebral atrophy and cerebral demyelination", the DisMech seed review), atypical
+  behaviour, global developmental delay, hypotonia (neurological step); recurrent infections, immunodeficiency,
+  pneumonia (immune step); dysostosis multiplex, hip dysplasia, scoliosis, skeletal dysplasia, kyphosis, craniofacial
+  hyperostosis, macroglossia, open bite (skeletal step). Also joined but not on the checklist: macrocephaly, avascular
+  necrosis, dental malocclusion, recurrent respiratory infections. Root links: MAN2B1 deficiency to storage (seed,
+  PMID 36849760) and to reduced acid alpha-mannosidase activity (2 papers).
+- **The groupings stand apart from the root.** Storage to each of the three grouping steps has no sound quote (5, 2
+  and 0 quotes), so `skeleton_chains.py` derives 21 chains but only oligosacchariduria's runs from the root; the other
+  20 are one-link chains from a grouping step. The three steps count as steps covered because a link from them is
+  stated. The nearest miss is the seed review's "Oligomannosides with five and six mannose residues bind to
+  interleukin-2 (IL-2) receptors ... It can therefore be speculated that blockage of this receptor is the mechanism
+  causing the immune deficiency" (PMID 18651971): Opus turned it down because it names the oligomannosides, not their
+  storage, and the cause is only speculated.
+- **Most symptom joins rest on other diseases.** 10 of the 42 kept quotes are about alpha-mannosidosis; the rest state
+  the step in general or for another disease (mucopolysaccharidoses for most skeletal links, Gaucher for avascular
+  necrosis, Paget's and craniometaphyseal dysplasia for hyperostosis, SCID, CVID and inborn errors of immunity for
+  infections, GM2 gangliosidosis and MPS IIIA for the neurological links). 12 of the 16 joined symptoms have no
+  alpha-mannosidosis quote; only ataxia, recurrent infections, immunodeficiency and oligosacchariduria do. The
+  meanings allow "in general", as for the earlier diseases.
+- **Hedged quotes.** 7 of the 42 hedge ("may", "can", "thought to", "possibility"); no link rests on hedged quotes
+  alone.
+- **Not reached:** hearing impairment (0 quotes on storage to hearing), the eye signs (cataract, corneal opacity,
+  strabismus, refraction errors), hepatosplenomegaly, coarse facial features (1 quote, not sound), intellectual
+  disability (1), and 22 more skeletal and craniofacial signs.
+- **One inconsistency, left as Opus marked it.** The beta-mannosidosis sentence "Oligosacchariduria ... results from
+  the accumulation of oligosaccharides" (PMID 41235131) is sound on the oligosacchariduria link and not sound on the
+  urinary-oligosaccharide biomarker link (Opus: not alpha-mannosidosis). The biomarker is not on the checklist, so no
+  measure changes; there is no accept file to overrule a recheck.
+- **Cautions.** 21 of the 42 kept quotes are from reviews, 17 human, 4 animal. No person has checked the marks.
+- **Gene and treatment need join links** (G3.15e's route, PR 143). G3.17 placed MAN2B1 on steps 1 and 2 by curated
+  GO (IC, IDA); velmanase alfa's ChEMBL mechanism is "high mannose oligosaccharides hydrolytic enzyme".
+
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/alpha_mannosidosis_links.json \
+        --out data/evidence/alpha_mannosidosis/links --searcher-model opus --checker-model haiku \
+        --rejected data/evidence/alpha_mannosidosis/rejected.tsv --link-workers 2 --pending FILE
+    # all-quotes.tsv = links/marks.tsv as the search wrote it (every quote, not only Haiku-sound ones)
+    uv run python scripts/evidence/link_evidence.py check --links data/evidence/alpha_mannosidosis_links.json \
+        --quotes data/evidence/alpha_mannosidosis/all-quotes.tsv --out data/evidence/alpha_mannosidosis/opus \
+        --checker-model opus --pending FILE
+    uv run python scripts/evidence/link_evidence.py review --links data/evidence/alpha_mannosidosis_links.json \
+        --out data/evidence/alpha_mannosidosis/links --recheck data/evidence/alpha_mannosidosis/opus \
+        --rejected data/evidence/alpha_mannosidosis/rejected.tsv \
+        --lean BioLean/Lib/Diseases/AlphaMannosidosis/Statements.lean
+    uv run python scripts/diseases/skeleton_chains.py data/evidence/alpha_mannosidosis_links.json \
+        BioLean/Lib/Diseases/AlphaMannosidosis/Statements.lean BioLean/Lib/Diseases/AlphaMannosidosis/Chains.lean
