@@ -784,7 +784,7 @@ file (commit before this one) and the docs named there.
 
 ## Done (last 7 days)
 
-- 2026-12-13 pull request PRNUM (G3.15i alpha-mannosidosis joins, Opus 5.5): **alpha-mannosidosis lowest share 0 to
+- 2026-12-13 pull request 154 (G3.15i alpha-mannosidosis joins, Opus 5.5): **alpha-mannosidosis lowest share 0 to
   17.4 percent** (gene 0 to 1 of 1, treatment 0 to 1 of 1; symptoms 16 of 92 now set it). MAN2B1 raises step 2
   (glycoprotein breakdown; curated GO) on 2 papers; velmanase alfa lowers step 1 (the enzyme deficiency) on 3 papers.
   The ERT meaning asked for uptake, lysosomal delivery or oligosaccharide clearance, not a product description, and 3 of
