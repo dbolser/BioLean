@@ -48,4 +48,37 @@ def bromocriptine : Entity .chemical := ⟨"CHEMBL.COMPOUND:CHEMBL493", "bromocr
 def colesevelam : Entity .chemical := ⟨"CHEMBL.COMPOUND:CHEMBL6068331", "colesevelam"⟩
 def g_gck : Entity .gene := ⟨"HGNC:4195", "GCK"⟩
 
+-- G3.17a: checklist genes placed on a step by curated GO (the skeleton has TCF7L2, PPARG, KCNJ11, SLC30A8).
+def g_abcc8 : Entity .gene := ⟨"HGNC:59", "ABCC8"⟩
+def g_acsl1 : Entity .gene := ⟨"HGNC:3569", "ACSL1"⟩
+def g_adcy5 : Entity .gene := ⟨"HGNC:236", "ADCY5"⟩
+def g_akt2 : Entity .gene := ⟨"HGNC:392", "AKT2"⟩
+def g_enpp1 : Entity .gene := ⟨"HGNC:3356", "ENPP1"⟩
+def g_fbxw7 : Entity .gene := ⟨"HGNC:16712", "FBXW7"⟩
+def g_fgfr4 : Entity .gene := ⟨"HGNC:3691", "FGFR4"⟩
+def g_gckr : Entity .gene := ⟨"HGNC:4196", "GCKR"⟩
+def g_grb10 : Entity .gene := ⟨"HGNC:4564", "GRB10"⟩
+def g_grb14 : Entity .gene := ⟨"HGNC:4565", "GRB14"⟩
+def g_hnf1a : Entity .gene := ⟨"HGNC:11621", "HNF1A"⟩
+def g_hnf4a : Entity .gene := ⟨"HGNC:5024", "HNF4A"⟩
+def g_igf1r : Entity .gene := ⟨"HGNC:5465", "IGF1R"⟩
+def g_il12b : Entity .gene := ⟨"HGNC:5970", "IL12B"⟩
+def g_inhbb : Entity .gene := ⟨"HGNC:6067", "INHBB"⟩
+def g_ins : Entity .gene := ⟨"HGNC:6081", "INS"⟩
+def g_irs1 : Entity .gene := ⟨"HGNC:6125", "IRS1"⟩
+def g_irs2 : Entity .gene := ⟨"HGNC:6126", "IRS2"⟩
+def g_lepr : Entity .gene := ⟨"HGNC:6554", "LEPR"⟩
+def g_lpl : Entity .gene := ⟨"HGNC:6677", "LPL"⟩
+def g_mtnr1b : Entity .gene := ⟨"HGNC:7464", "MTNR1B"⟩
+def g_nkx61 : Entity .gene := ⟨"HGNC:7839", "NKX6-1"⟩
+def g_pde3a : Entity .gene := ⟨"HGNC:8778", "PDE3A"⟩
+def g_pgm1 : Entity .gene := ⟨"HGNC:8905", "PGM1"⟩
+def g_pim3 : Entity .gene := ⟨"HGNC:19310", "PIM3"⟩
+def g_pnpla3 : Entity .gene := ⟨"HGNC:18590", "PNPLA3"⟩
+def g_ptpn22 : Entity .gene := ⟨"HGNC:9652", "PTPN22"⟩
+def g_rfx6 : Entity .gene := ⟨"HGNC:21478", "RFX6"⟩
+def g_vps13c : Entity .gene := ⟨"HGNC:23594", "VPS13C"⟩
+def g_wfs1 : Entity .gene := ⟨"HGNC:12762", "WFS1"⟩
+def g_wipi1 : Entity .gene := ⟨"HGNC:25471", "WIPI1"⟩
+
 end BioLean.Diseases.Type2Diabetes
