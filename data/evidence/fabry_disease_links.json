@@ -14,7 +14,7 @@
    "agent": "Alpha-galactosidase A deficiency",
    "effect": "raises",
    "target": "Lysosomal Gb3 and lyso-Gb3 accumulation",
-   "meaning": "In Fabry disease, alpha-galactosidase a deficiency leads to lysosomal gb3 and lyso-gb3 accumulation. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Fabry disease, alpha-galactosidase A deficiency (low or absent alpha-Gal A activity, from GLA variants) leads to lysosomal Gb3 and lyso-Gb3 accumulation. \"Lysosomal Gb3 and lyso-Gb3 accumulation\" is one DisMech step with two parts; a quote names it if it names either part (accumulation of globotriaosylceramide, Gb3, GL-3, CTH, or of its deacylated form lyso-Gb3, or of glycosphingolipids in lysosomes). The quote must name both ends and say that the first causes or raises the second (in this disease or in general).",
    "seed_pmids": [
     "36334424"
    ],
@@ -30,7 +30,7 @@
    "agent": "Alpha-galactosidase A deficiency",
    "effect": "raises",
    "target": "Endoplasmic reticulum stress and unfolded protein response",
-   "meaning": "In Fabry disease, alpha-galactosidase a deficiency leads to endoplasmic reticulum stress and unfolded protein response. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Fabry disease, alpha-galactosidase A deficiency (low or absent alpha-Gal A activity, from GLA variants) leads to endoplasmic reticulum stress and the unfolded protein response. \"Endoplasmic reticulum stress and unfolded protein response\" is one DisMech step with two parts; a quote names it if it names either part (ER stress, or the unfolded protein response, UPR). The quote must name both ends and say that the first causes or raises the second (in this disease or in general).",
    "seed_pmids": [
     "39978321"
    ],
@@ -46,7 +46,7 @@
    "agent": "Lysosomal Gb3 and lyso-Gb3 accumulation",
    "effect": "raises",
    "target": "Lyso-Gb3",
-   "meaning": "In Fabry disease, lysosomal gb3 and lyso-gb3 accumulation leads to lyso-gb3. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Fabry disease, lysosomal Gb3 and lyso-Gb3 accumulation leads to raised lyso-Gb3 (globotriaosylsphingosine) in plasma, urine or tissue, measured as a marker of that storage. \"Lysosomal Gb3 and lyso-Gb3 accumulation\" is one DisMech step with two parts; a quote names it if it names either part (accumulation of globotriaosylceramide, Gb3, GL-3, CTH, or of its deacylated form lyso-Gb3, or of glycosphingolipids in lysosomes). The quote must name both ends and say that the first causes or raises the second, or that the second comes from or reflects the first (in this disease or in general).",
    "seed_pmids": [
     "20716442"
    ],
@@ -62,7 +62,7 @@
    "agent": "Lysosomal Gb3 and lyso-Gb3 accumulation",
    "effect": "raises",
    "target": "Elevated circulating globotriaosylceramide concentration",
-   "meaning": "In Fabry disease, lysosomal gb3 and lyso-gb3 accumulation leads to elevated circulating globotriaosylceramide concentration. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Fabry disease, lysosomal Gb3 and lyso-Gb3 accumulation leads to raised Gb3 (GL-3) in plasma, serum or blood. \"Lysosomal Gb3 and lyso-Gb3 accumulation\" is one DisMech step with two parts; a quote names it if it names either part (accumulation of globotriaosylceramide, Gb3, GL-3, CTH, or of its deacylated form lyso-Gb3, or of glycosphingolipids in lysosomes). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name the symptom itself (or a plain synonym), not only a related sign.",
    "seed_pmids": [],
    "lean": {
     "name": "st_lysosomalGb3AndLysoGb3Accumulation_elevatedCirculatingGlobotriaosylceramideConcentration",
@@ -76,7 +76,7 @@
    "agent": "Lysosomal Gb3 and lyso-Gb3 accumulation",
    "effect": "raises",
    "target": "Tissue-specific glycosphingolipid storage",
-   "meaning": "In Fabry disease, lysosomal gb3 and lyso-gb3 accumulation leads to tissue-specific glycosphingolipid storage. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Fabry disease, lysosomal Gb3 and lyso-Gb3 accumulation leads to glycosphingolipid (Gb3) storage in tissues. \"Lysosomal Gb3 and lyso-Gb3 accumulation\" is one DisMech step with two parts; a quote names it if it names either part (accumulation of globotriaosylceramide, Gb3, GL-3, CTH, or of its deacylated form lyso-Gb3, or of glycosphingolipids in lysosomes). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). A quote names both if it says Gb3 accumulates in the lysosomes of many cells or tissues, or names the organs or cell types where it is stored.",
    "seed_pmids": [
     "36334424"
    ],
@@ -92,7 +92,7 @@
    "agent": "Lysosomal Gb3 and lyso-Gb3 accumulation",
    "effect": "raises",
    "target": "Innate immune activation and inflammation",
-   "meaning": "In Fabry disease, lysosomal gb3 and lyso-gb3 accumulation leads to innate immune activation and inflammation. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Fabry disease, lysosomal Gb3 and lyso-Gb3 accumulation leads to innate immune activation and inflammation. \"Lysosomal Gb3 and lyso-Gb3 accumulation\" is one DisMech step with two parts; a quote names it if it names either part (accumulation of globotriaosylceramide, Gb3, GL-3, CTH, or of its deacylated form lyso-Gb3, or of glycosphingolipids in lysosomes). \"Innate immune activation and inflammation\" is one DisMech step with two parts; a quote names it if it names either part (innate immune activation, e.g. TLR4, complement, dendritic cells or macrophages, or inflammation, inflammatory cytokines). The quote must name both ends and say that the first causes or raises the second (in this disease or in general).",
    "seed_pmids": [
     "39978321"
    ],
@@ -108,7 +108,7 @@
    "agent": "Tissue-specific glycosphingolipid storage",
    "effect": "raises",
    "target": "Renal glycosphingolipid storage and podocyte injury",
-   "meaning": "In Fabry disease, tissue-specific glycosphingolipid storage leads to renal glycosphingolipid storage and podocyte injury. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Fabry disease, glycosphingolipid (Gb3) storage in tissues leads to renal glycosphingolipid storage and podocyte injury. \"Renal glycosphingolipid storage and podocyte injury\" is one DisMech step with two parts; a quote names it if it names either part (Gb3 or glycosphingolipid storage in the kidney or in podocytes, or podocyte injury, damage, loss or foot process effacement). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). A quote names both if it says Gb3 or glycosphingolipids accumulate or are stored in the target's cells or tissue (storage there is the claim).",
    "seed_pmids": [
     "27129690"
    ],
@@ -124,7 +124,7 @@
    "agent": "Tissue-specific glycosphingolipid storage",
    "effect": "raises",
    "target": "Renal microvascular endothelial glycosphingolipid storage",
-   "meaning": "In Fabry disease, tissue-specific glycosphingolipid storage leads to renal microvascular endothelial glycosphingolipid storage. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Fabry disease, glycosphingolipid (Gb3) storage in tissues leads to Gb3 storage in renal microvascular (glomerular or peritubular capillary) endothelial cells. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). A quote names both if it says Gb3 or glycosphingolipids accumulate or are stored in the target's cells or tissue (storage there is the claim).",
    "seed_pmids": [
     "11439963"
    ],
@@ -140,7 +140,7 @@
    "agent": "Tissue-specific glycosphingolipid storage",
    "effect": "raises",
    "target": "Cardiomyocyte glycosphingolipid storage",
-   "meaning": "In Fabry disease, tissue-specific glycosphingolipid storage leads to cardiomyocyte glycosphingolipid storage. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Fabry disease, glycosphingolipid (Gb3) storage in tissues leads to Gb3 or glycosphingolipid storage in cardiomyocytes (cardiac muscle cells). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). A quote names both if it says Gb3 or glycosphingolipids accumulate or are stored in the target's cells or tissue (storage there is the claim).",
    "seed_pmids": [
     "33602475"
    ],
@@ -156,7 +156,7 @@
    "agent": "Tissue-specific glycosphingolipid storage",
    "effect": "raises",
    "target": "Vascular endothelial glycosphingolipid storage and dysfunction",
-   "meaning": "In Fabry disease, tissue-specific glycosphingolipid storage leads to vascular endothelial glycosphingolipid storage and dysfunction. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Fabry disease, glycosphingolipid (Gb3) storage in tissues leads to vascular endothelial glycosphingolipid storage and dysfunction. \"Vascular endothelial glycosphingolipid storage and dysfunction\" is one DisMech step with two parts; a quote names it if it names either part (Gb3 or glycosphingolipid storage in vascular endothelial or smooth muscle cells, or endothelial or vascular dysfunction, vasculopathy). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). A quote names both if it says Gb3 or glycosphingolipids accumulate or are stored in the target's cells or tissue (storage there is the claim).",
    "seed_pmids": [
     "36334424"
    ],
@@ -172,14 +172,14 @@
    "agent": "Tissue-specific glycosphingolipid storage",
    "effect": "raises",
    "target": "Peripheral small-fiber and autonomic glycosphingolipid storage",
-   "meaning": "In Fabry disease, tissue-specific glycosphingolipid storage leads to peripheral small-fiber and autonomic glycosphingolipid storage. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Fabry disease, glycosphingolipid (Gb3) storage in tissues leads to glycosphingolipid storage in peripheral small nerve fibres and autonomic neurons. \"Peripheral small-fiber and autonomic glycosphingolipid storage\" is one DisMech step with two parts; a quote names it if it names Gb3 or glycosphingolipid storage in either part (small sensory fibres, dorsal root ganglion neurons, or autonomic neurons or ganglia), or the small fibre or autonomic neuropathy that storage causes. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). A quote names both if it says Gb3 or glycosphingolipids accumulate or are stored in the target's cells or tissue (storage there is the claim).",
    "seed_pmids": [
     "36334424"
    ],
    "lean": {
     "name": "st_tissueSpecificGlycosphingolipidStorage_peripheralSmallFiberAndAutonomicGlycosphingolipidStorage",
-    "text": "tissue-specific glycosphingolipid storage lowers sweat secretion",
-    "claim": ".effect s_tissueSpecificGlycosphingolipidStorage .neg (.process s_peripheralSmallFiberAndAutonomicGlycosphingolipidStorage)"
+    "text": "tissue-specific glycosphingolipid storage raises peripheral small-fiber and autonomic glycosphingolipid storage",
+    "claim": ".effect s_tissueSpecificGlycosphingolipidStorage .pos (.phenotype s_peripheralSmallFiberAndAutonomicGlycosphingolipidStorage)"
    },
    "need": 1
   },
@@ -188,7 +188,7 @@
    "agent": "Tissue-specific glycosphingolipid storage",
    "effect": "raises",
    "target": "Ocular glycosphingolipid deposition",
-   "meaning": "In Fabry disease, tissue-specific glycosphingolipid storage leads to ocular glycosphingolipid deposition. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Fabry disease, glycosphingolipid (Gb3) storage in tissues leads to Gb3 or glycosphingolipid deposition in the eye (cornea, lens, conjunctival or retinal vessels). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). A quote names both if it says Gb3 or glycosphingolipids accumulate or are stored in the target's cells or tissue (storage there is the claim).",
    "seed_pmids": [
     "31939530"
    ],
@@ -204,7 +204,7 @@
    "agent": "Tissue-specific glycosphingolipid storage",
    "effect": "raises",
    "target": "Cutaneous vascular glycosphingolipid storage",
-   "meaning": "In Fabry disease, tissue-specific glycosphingolipid storage leads to cutaneous vascular glycosphingolipid storage. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Fabry disease, glycosphingolipid (Gb3) storage in tissues leads to Gb3 or glycosphingolipid storage in the skin's blood vessels (dermal endothelial cells). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). A quote names both if it says Gb3 or glycosphingolipids accumulate or are stored in the target's cells or tissue (storage there is the claim).",
    "seed_pmids": [
     "36334424"
    ],
@@ -220,7 +220,7 @@
    "agent": "Renal glycosphingolipid storage and podocyte injury",
    "effect": "raises",
    "target": "Autophagy impairment",
-   "meaning": "In Fabry disease, renal glycosphingolipid storage and podocyte injury leads to autophagy impairment. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Fabry disease, renal glycosphingolipid storage and podocyte injury leads to impaired autophagy in podocytes (or the kidney). \"Renal glycosphingolipid storage and podocyte injury\" is one DisMech step with two parts; a quote names it if it names either part (Gb3 or glycosphingolipid storage in the kidney or in podocytes, or podocyte injury, damage, loss or foot process effacement). The quote must name both ends and say that the first causes or raises the second (in this disease or in general).",
    "seed_pmids": [
     "39100494"
    ],
@@ -236,7 +236,7 @@
    "agent": "Renal glycosphingolipid storage and podocyte injury",
    "effect": "raises",
    "target": "Mitochondrial dysfunction and oxidative stress",
-   "meaning": "In Fabry disease, renal glycosphingolipid storage and podocyte injury leads to mitochondrial dysfunction and oxidative stress. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Fabry disease, renal glycosphingolipid storage and podocyte injury leads to mitochondrial dysfunction and oxidative stress. \"Renal glycosphingolipid storage and podocyte injury\" is one DisMech step with two parts; a quote names it if it names either part (Gb3 or glycosphingolipid storage in the kidney or in podocytes, or podocyte injury, damage, loss or foot process effacement). \"Mitochondrial dysfunction and oxidative stress\" is one DisMech step with two parts; a quote names it if it names either part (mitochondrial dysfunction, or oxidative stress, reactive oxygen species). The quote must name both ends and say that the first causes or raises the second (in this disease or in general).",
    "seed_pmids": [
     "39100494"
    ],
@@ -252,7 +252,7 @@
    "agent": "Renal glycosphingolipid storage and podocyte injury",
    "effect": "raises",
    "target": "Proteinuria",
-   "meaning": "In Fabry disease, renal glycosphingolipid storage and podocyte injury leads to proteinuria. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Fabry disease, renal glycosphingolipid storage and podocyte injury leads to proteinuria (or albuminuria). \"Renal glycosphingolipid storage and podocyte injury\" is one DisMech step with two parts; a quote names it if it names either part (Gb3 or glycosphingolipid storage in the kidney or in podocytes, or podocyte injury, damage, loss or foot process effacement). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name the symptom itself (or a plain synonym), not only a related sign.",
    "seed_pmids": [
     "28613767"
    ],
@@ -268,7 +268,7 @@
    "agent": "Renal glycosphingolipid storage and podocyte injury",
    "effect": "raises",
    "target": "Chronic kidney disease",
-   "meaning": "In Fabry disease, renal glycosphingolipid storage and podocyte injury leads to chronic kidney disease. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Fabry disease, renal glycosphingolipid storage and podocyte injury leads to chronic kidney disease (or chronic or progressive renal failure, renal insufficiency, end-stage renal disease, progressive loss of kidney function). \"Renal glycosphingolipid storage and podocyte injury\" is one DisMech step with two parts; a quote names it if it names either part (Gb3 or glycosphingolipid storage in the kidney or in podocytes, or podocyte injury, damage, loss or foot process effacement). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name the symptom itself (or a plain synonym), not only a related sign.",
    "seed_pmids": [
     "36334424"
    ],
@@ -284,7 +284,7 @@
    "agent": "Renal glycosphingolipid storage and podocyte injury",
    "effect": "raises",
    "target": "Nephrotic syndrome",
-   "meaning": "In Fabry disease, renal glycosphingolipid storage and podocyte injury leads to nephrotic syndrome. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Fabry disease, renal glycosphingolipid storage and podocyte injury leads to nephrotic syndrome. \"Renal glycosphingolipid storage and podocyte injury\" is one DisMech step with two parts; a quote names it if it names either part (Gb3 or glycosphingolipid storage in the kidney or in podocytes, or podocyte injury, damage, loss or foot process effacement). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name the symptom itself (or a plain synonym), not only a related sign.",
    "seed_pmids": [],
    "lean": {
     "name": "st_renalGlycosphingolipidStorageAndPodocyteInjury_nephroticSyndrome",
@@ -298,7 +298,7 @@
    "agent": "Renal glycosphingolipid storage and podocyte injury",
    "effect": "raises",
    "target": "Renal Globotriaosylceramide Inclusions",
-   "meaning": "In Fabry disease, renal glycosphingolipid storage and podocyte injury leads to renal globotriaosylceramide inclusions. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Fabry disease, renal glycosphingolipid storage and podocyte injury leads to Gb3 (GL-3) inclusions in kidney cells (on biopsy: inclusion bodies, myelin figures or zebra bodies in podocytes, endothelial or tubular cells), measured as a marker of that storage. \"Renal glycosphingolipid storage and podocyte injury\" is one DisMech step with two parts; a quote names it if it names either part (Gb3 or glycosphingolipid storage in the kidney or in podocytes, or podocyte injury, damage, loss or foot process effacement). The quote must name both ends and say that the first causes or raises the second, or that the second comes from or reflects the first (in this disease or in general).",
    "seed_pmids": [
     "27129690"
    ],
@@ -314,7 +314,7 @@
    "agent": "Renal microvascular endothelial glycosphingolipid storage",
    "effect": "raises",
    "target": "Renal Globotriaosylceramide Inclusions",
-   "meaning": "In Fabry disease, renal microvascular endothelial glycosphingolipid storage leads to renal globotriaosylceramide inclusions. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Fabry disease, Gb3 storage in renal microvascular (glomerular or peritubular capillary) endothelial cells leads to Gb3 (GL-3) inclusions in kidney cells (on biopsy: inclusion bodies, myelin figures or zebra bodies in podocytes, endothelial or tubular cells), measured as a marker of that storage. The quote must name both ends and say that the first causes or raises the second, or that the second comes from or reflects the first (in this disease or in general).",
    "seed_pmids": [
     "11439963"
    ],
@@ -330,7 +330,7 @@
    "agent": "Cardiomyocyte glycosphingolipid storage",
    "effect": "raises",
    "target": "Cardiomyocyte autophagy impairment and oxidative stress",
-   "meaning": "In Fabry disease, cardiomyocyte glycosphingolipid storage leads to cardiomyocyte autophagy impairment and oxidative stress. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Fabry disease, Gb3 or glycosphingolipid storage in cardiomyocytes (cardiac muscle cells) leads to cardiomyocyte autophagy impairment and oxidative stress. \"Cardiomyocyte autophagy impairment and oxidative stress\" is one DisMech step with two parts; a quote names it if it names either part in cardiomyocytes or the heart (impaired or disordered autophagy, or oxidative stress, reactive oxygen species). The quote must name both ends and say that the first causes or raises the second (in this disease or in general).",
    "seed_pmids": [
     "30965672"
    ],
@@ -346,7 +346,7 @@
    "agent": "Cardiomyocyte glycosphingolipid storage",
    "effect": "raises",
    "target": "Atrial cardiomyocyte electrophysiological remodeling",
-   "meaning": "In Fabry disease, cardiomyocyte glycosphingolipid storage leads to atrial cardiomyocyte electrophysiological remodeling. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Fabry disease, Gb3 or glycosphingolipid storage in cardiomyocytes (cardiac muscle cells) leads to electrophysiological remodeling of atrial cardiomyocytes (altered action potentials, ion channels or conduction in atrial myocytes). The quote must name both ends and say that the first causes or raises the second (in this disease or in general).",
    "seed_pmids": [
     "40557493"
    ],
@@ -362,7 +362,7 @@
    "agent": "Cardiomyocyte glycosphingolipid storage",
    "effect": "raises",
    "target": "Myocardial hypertrophic and fibrotic remodeling",
-   "meaning": "In Fabry disease, cardiomyocyte glycosphingolipid storage leads to myocardial hypertrophic and fibrotic remodeling. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Fabry disease, Gb3 or glycosphingolipid storage in cardiomyocytes (cardiac muscle cells) leads to myocardial hypertrophic and fibrotic remodeling. \"Myocardial hypertrophic and fibrotic remodeling\" is one DisMech step with two parts; a quote names it if it names either part (myocardial or cardiomyocyte hypertrophy, or myocardial fibrotic remodeling). The quote must name both ends and say that the first causes or raises the second (in this disease or in general).",
    "seed_pmids": [
     "33602475"
    ],
@@ -378,7 +378,7 @@
    "agent": "Myocardial hypertrophic and fibrotic remodeling",
    "effect": "raises",
    "target": "Fibrosis and extracellular matrix remodeling",
-   "meaning": "In Fabry disease, myocardial hypertrophic and fibrotic remodeling leads to fibrosis and extracellular matrix remodeling. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Fabry disease, myocardial hypertrophic and fibrotic remodeling leads to fibrosis and extracellular matrix remodeling. \"Myocardial hypertrophic and fibrotic remodeling\" is one DisMech step with two parts; a quote names it if it names either part (myocardial or cardiomyocyte hypertrophy, or myocardial fibrotic remodeling). \"Fibrosis and extracellular matrix remodeling\" is one DisMech step with two parts; a quote names it if it names either part (fibrosis, or extracellular matrix remodeling or deposition, TGF-beta-driven matrix production). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). Here the first end must be named as hypertrophy or myocardial remodeling (not fibrosis alone), so that the quote does not name one fibrosis twice.",
    "seed_pmids": [
     "33602475"
    ],
@@ -394,7 +394,7 @@
    "agent": "Myocardial hypertrophic and fibrotic remodeling",
    "effect": "raises",
    "target": "Congestive heart failure",
-   "meaning": "In Fabry disease, myocardial hypertrophic and fibrotic remodeling leads to congestive heart failure. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Fabry disease, myocardial hypertrophic and fibrotic remodeling leads to heart failure. \"Myocardial hypertrophic and fibrotic remodeling\" is one DisMech step with two parts; a quote names it if it names either part (myocardial or cardiomyocyte hypertrophy, or myocardial fibrotic remodeling). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name the symptom itself (or a plain synonym), not only a related sign.",
    "seed_pmids": [],
    "lean": {
     "name": "st_myocardialHypertrophicAndFibroticRemodeling_congestiveHeartFailure",
@@ -408,7 +408,7 @@
    "agent": "Cardiomyocyte autophagy impairment and oxidative stress",
    "effect": "raises",
    "target": "Left ventricular hypertrophy",
-   "meaning": "In Fabry disease, cardiomyocyte autophagy impairment and oxidative stress leads to left ventricular hypertrophy. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Fabry disease, cardiomyocyte autophagy impairment and oxidative stress leads to left ventricular hypertrophy (or cardiac hypertrophy, increased left ventricular wall thickness or mass). \"Cardiomyocyte autophagy impairment and oxidative stress\" is one DisMech step with two parts; a quote names it if it names either part in cardiomyocytes or the heart (impaired or disordered autophagy, or oxidative stress, reactive oxygen species). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name the symptom itself (or a plain synonym), not only a related sign.",
    "seed_pmids": [
     "30965672"
    ],
@@ -424,7 +424,7 @@
    "agent": "Atrial cardiomyocyte electrophysiological remodeling",
    "effect": "raises",
    "target": "Early atrial ECG changes",
-   "meaning": "In Fabry disease, atrial cardiomyocyte electrophysiological remodeling leads to early atrial ecg changes. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Fabry disease, electrophysiological remodeling of atrial cardiomyocytes (altered action potentials, ion channels or conduction in atrial myocytes) leads to an ECG abnormality (for example a short PR interval or P-wave changes). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name the symptom itself (or a plain synonym), not only a related sign.",
    "seed_pmids": [
     "40557493"
    ],
@@ -440,7 +440,7 @@
    "agent": "Atrial cardiomyocyte electrophysiological remodeling",
    "effect": "raises",
    "target": "Cardiac arrhythmia",
-   "meaning": "In Fabry disease, atrial cardiomyocyte electrophysiological remodeling leads to cardiac arrhythmia. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Fabry disease, electrophysiological remodeling of atrial cardiomyocytes (altered action potentials, ion channels or conduction in atrial myocytes) leads to arrhythmia (or a named arrhythmia such as atrial fibrillation, bradycardia or conduction block). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name the symptom itself (or a plain synonym), not only a related sign.",
    "seed_pmids": [
     "40557493"
    ],
@@ -456,7 +456,7 @@
    "agent": "Vascular endothelial glycosphingolipid storage and dysfunction",
    "effect": "raises",
    "target": "Stroke",
-   "meaning": "In Fabry disease, vascular endothelial glycosphingolipid storage and dysfunction leads to stroke. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Fabry disease, vascular endothelial glycosphingolipid storage and dysfunction leads to stroke (or cerebral infarction). \"Vascular endothelial glycosphingolipid storage and dysfunction\" is one DisMech step with two parts; a quote names it if it names either part (Gb3 or glycosphingolipid storage in vascular endothelial or smooth muscle cells, or endothelial or vascular dysfunction, vasculopathy). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name the symptom itself (or a plain synonym), not only a related sign.",
    "seed_pmids": [
     "36334424"
    ],
@@ -472,7 +472,7 @@
    "agent": "Vascular endothelial glycosphingolipid storage and dysfunction",
    "effect": "raises",
    "target": "Transient ischemic attack",
-   "meaning": "In Fabry disease, vascular endothelial glycosphingolipid storage and dysfunction leads to transient ischemic attack. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Fabry disease, vascular endothelial glycosphingolipid storage and dysfunction leads to transient ischemic attack (TIA). \"Vascular endothelial glycosphingolipid storage and dysfunction\" is one DisMech step with two parts; a quote names it if it names either part (Gb3 or glycosphingolipid storage in vascular endothelial or smooth muscle cells, or endothelial or vascular dysfunction, vasculopathy). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name the symptom itself (or a plain synonym), not only a related sign.",
    "seed_pmids": [
     "21290706"
    ],
@@ -488,7 +488,7 @@
    "agent": "Vascular endothelial glycosphingolipid storage and dysfunction",
    "effect": "raises",
    "target": "Hearing impairment",
-   "meaning": "In Fabry disease, vascular endothelial glycosphingolipid storage and dysfunction leads to hearing impairment. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Fabry disease, vascular endothelial glycosphingolipid storage and dysfunction leads to hearing loss or impairment (sensorineural hearing loss counts). \"Vascular endothelial glycosphingolipid storage and dysfunction\" is one DisMech step with two parts; a quote names it if it names either part (Gb3 or glycosphingolipid storage in vascular endothelial or smooth muscle cells, or endothelial or vascular dysfunction, vasculopathy). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name the symptom itself (or a plain synonym), not only a related sign.",
    "seed_pmids": [
     "36334424"
    ],
@@ -504,7 +504,7 @@
    "agent": "Vascular endothelial glycosphingolipid storage and dysfunction",
    "effect": "raises",
    "target": "Tinnitus",
-   "meaning": "In Fabry disease, vascular endothelial glycosphingolipid storage and dysfunction leads to tinnitus. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Fabry disease, vascular endothelial glycosphingolipid storage and dysfunction leads to tinnitus. \"Vascular endothelial glycosphingolipid storage and dysfunction\" is one DisMech step with two parts; a quote names it if it names either part (Gb3 or glycosphingolipid storage in vascular endothelial or smooth muscle cells, or endothelial or vascular dysfunction, vasculopathy). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name the symptom itself (or a plain synonym), not only a related sign.",
    "seed_pmids": [],
    "lean": {
     "name": "st_vascularEndothelialGlycosphingolipidStorageAndDysfunction_tinnitus",
@@ -518,14 +518,14 @@
    "agent": "Peripheral small-fiber and autonomic glycosphingolipid storage",
    "effect": "raises",
    "target": "Acroparesthesia",
-   "meaning": "In Fabry disease, peripheral small-fiber and autonomic glycosphingolipid storage leads to acroparesthesia. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Fabry disease, glycosphingolipid storage in peripheral small nerve fibres and autonomic neurons leads to acroparesthesia (burning pain, tingling or paresthesia in the hands and feet). \"Peripheral small-fiber and autonomic glycosphingolipid storage\" is one DisMech step with two parts; a quote names it if it names Gb3 or glycosphingolipid storage in either part (small sensory fibres, dorsal root ganglion neurons, or autonomic neurons or ganglia), or the small fibre or autonomic neuropathy that storage causes. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name the symptom itself (or a plain synonym), not only a related sign.",
    "seed_pmids": [
     "31939530"
    ],
    "lean": {
     "name": "st_peripheralSmallFiberAndAutonomicGlycosphingolipidStorage_acroparesthesia",
-    "text": "sweat secretion lowers acroparesthesia",
-    "claim": ".effect s_peripheralSmallFiberAndAutonomicGlycosphingolipidStorage .neg (.phenotype p_acroparesthesia)"
+    "text": "peripheral small-fiber and autonomic glycosphingolipid storage raises acroparesthesia",
+    "claim": ".effect s_peripheralSmallFiberAndAutonomicGlycosphingolipidStorage .pos (.phenotype p_acroparesthesia)"
    },
    "need": 1
   },
@@ -534,14 +534,14 @@
    "agent": "Peripheral small-fiber and autonomic glycosphingolipid storage",
    "effect": "raises",
    "target": "Neuropathic pain",
-   "meaning": "In Fabry disease, peripheral small-fiber and autonomic glycosphingolipid storage leads to neuropathic pain. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Fabry disease, glycosphingolipid storage in peripheral small nerve fibres and autonomic neurons leads to pain (neuropathic pain, Fabry pain crises, burning pain). \"Peripheral small-fiber and autonomic glycosphingolipid storage\" is one DisMech step with two parts; a quote names it if it names Gb3 or glycosphingolipid storage in either part (small sensory fibres, dorsal root ganglion neurons, or autonomic neurons or ganglia), or the small fibre or autonomic neuropathy that storage causes. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name the symptom itself (or a plain synonym), not only a related sign.",
    "seed_pmids": [
     "21290706"
    ],
    "lean": {
     "name": "st_peripheralSmallFiberAndAutonomicGlycosphingolipidStorage_neuropathicPain",
-    "text": "sweat secretion lowers pain",
-    "claim": ".effect s_peripheralSmallFiberAndAutonomicGlycosphingolipidStorage .neg (.phenotype p_neuropathicPain)"
+    "text": "peripheral small-fiber and autonomic glycosphingolipid storage raises pain",
+    "claim": ".effect s_peripheralSmallFiberAndAutonomicGlycosphingolipidStorage .pos (.phenotype p_neuropathicPain)"
    },
    "need": 1
   },
@@ -550,12 +550,12 @@
    "agent": "Peripheral small-fiber and autonomic glycosphingolipid storage",
    "effect": "raises",
    "target": "Hypohidrosis",
-   "meaning": "In Fabry disease, peripheral small-fiber and autonomic glycosphingolipid storage leads to hypohidrosis. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Fabry disease, glycosphingolipid storage in peripheral small nerve fibres and autonomic neurons leads to hypohidrosis (reduced sweating, or anhidrosis). \"Peripheral small-fiber and autonomic glycosphingolipid storage\" is one DisMech step with two parts; a quote names it if it names Gb3 or glycosphingolipid storage in either part (small sensory fibres, dorsal root ganglion neurons, or autonomic neurons or ganglia), or the small fibre or autonomic neuropathy that storage causes. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name the symptom itself (or a plain synonym), not only a related sign.",
    "seed_pmids": [],
    "lean": {
     "name": "st_peripheralSmallFiberAndAutonomicGlycosphingolipidStorage_hypohidrosis",
-    "text": "sweat secretion lowers hypohidrosis",
-    "claim": ".effect s_peripheralSmallFiberAndAutonomicGlycosphingolipidStorage .neg (.phenotype p_hypohidrosis)"
+    "text": "peripheral small-fiber and autonomic glycosphingolipid storage raises hypohidrosis",
+    "claim": ".effect s_peripheralSmallFiberAndAutonomicGlycosphingolipidStorage .pos (.phenotype p_hypohidrosis)"
    },
    "need": 1
   },
@@ -564,14 +564,14 @@
    "agent": "Peripheral small-fiber and autonomic glycosphingolipid storage",
    "effect": "raises",
    "target": "Heat intolerance",
-   "meaning": "In Fabry disease, peripheral small-fiber and autonomic glycosphingolipid storage leads to heat intolerance. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Fabry disease, glycosphingolipid storage in peripheral small nerve fibres and autonomic neurons leads to heat intolerance. \"Peripheral small-fiber and autonomic glycosphingolipid storage\" is one DisMech step with two parts; a quote names it if it names Gb3 or glycosphingolipid storage in either part (small sensory fibres, dorsal root ganglion neurons, or autonomic neurons or ganglia), or the small fibre or autonomic neuropathy that storage causes. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name the symptom itself (or a plain synonym), not only a related sign.",
    "seed_pmids": [
     "31939530"
    ],
    "lean": {
     "name": "st_peripheralSmallFiberAndAutonomicGlycosphingolipidStorage_heatIntolerance",
-    "text": "sweat secretion lowers heat intolerance",
-    "claim": ".effect s_peripheralSmallFiberAndAutonomicGlycosphingolipidStorage .neg (.phenotype p_heatIntolerance)"
+    "text": "peripheral small-fiber and autonomic glycosphingolipid storage raises heat intolerance",
+    "claim": ".effect s_peripheralSmallFiberAndAutonomicGlycosphingolipidStorage .pos (.phenotype p_heatIntolerance)"
    },
    "need": 1
   },
@@ -580,14 +580,14 @@
    "agent": "Peripheral small-fiber and autonomic glycosphingolipid storage",
    "effect": "raises",
    "target": "Abdominal pain",
-   "meaning": "In Fabry disease, peripheral small-fiber and autonomic glycosphingolipid storage leads to abdominal pain. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Fabry disease, glycosphingolipid storage in peripheral small nerve fibres and autonomic neurons leads to abdominal pain. \"Peripheral small-fiber and autonomic glycosphingolipid storage\" is one DisMech step with two parts; a quote names it if it names Gb3 or glycosphingolipid storage in either part (small sensory fibres, dorsal root ganglion neurons, or autonomic neurons or ganglia), or the small fibre or autonomic neuropathy that storage causes. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name the symptom itself (or a plain synonym), not only a related sign.",
    "seed_pmids": [
     "31939530"
    ],
    "lean": {
     "name": "st_peripheralSmallFiberAndAutonomicGlycosphingolipidStorage_abdominalPain",
-    "text": "sweat secretion lowers abdominal pain",
-    "claim": ".effect s_peripheralSmallFiberAndAutonomicGlycosphingolipidStorage .neg (.phenotype p_abdominalPain)"
+    "text": "peripheral small-fiber and autonomic glycosphingolipid storage raises abdominal pain",
+    "claim": ".effect s_peripheralSmallFiberAndAutonomicGlycosphingolipidStorage .pos (.phenotype p_abdominalPain)"
    },
    "need": 1
   },
@@ -596,14 +596,14 @@
    "agent": "Peripheral small-fiber and autonomic glycosphingolipid storage",
    "effect": "raises",
    "target": "Nausea and vomiting",
-   "meaning": "In Fabry disease, peripheral small-fiber and autonomic glycosphingolipid storage leads to nausea and vomiting. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Fabry disease, glycosphingolipid storage in peripheral small nerve fibres and autonomic neurons leads to nausea or vomiting (the symptom is a pair; either part counts). \"Peripheral small-fiber and autonomic glycosphingolipid storage\" is one DisMech step with two parts; a quote names it if it names Gb3 or glycosphingolipid storage in either part (small sensory fibres, dorsal root ganglion neurons, or autonomic neurons or ganglia), or the small fibre or autonomic neuropathy that storage causes. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name the symptom itself (or a plain synonym), not only a related sign.",
    "seed_pmids": [
     "31939530"
    ],
    "lean": {
     "name": "st_peripheralSmallFiberAndAutonomicGlycosphingolipidStorage_nauseaAndVomiting",
-    "text": "sweat secretion lowers nausea and vomiting",
-    "claim": ".effect s_peripheralSmallFiberAndAutonomicGlycosphingolipidStorage .neg (.phenotype p_nauseaAndVomiting)"
+    "text": "peripheral small-fiber and autonomic glycosphingolipid storage raises nausea and vomiting",
+    "claim": ".effect s_peripheralSmallFiberAndAutonomicGlycosphingolipidStorage .pos (.phenotype p_nauseaAndVomiting)"
    },
    "need": 1
   },
@@ -612,7 +612,7 @@
    "agent": "Ocular glycosphingolipid deposition",
    "effect": "raises",
    "target": "Cornea verticillata",
-   "meaning": "In Fabry disease, ocular glycosphingolipid deposition leads to cornea verticillata. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Fabry disease, Gb3 or glycosphingolipid deposition in the eye (cornea, lens, conjunctival or retinal vessels) leads to cornea verticillata (vortex keratopathy, whorl-like corneal opacities). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name the symptom itself (or a plain synonym), not only a related sign.",
    "seed_pmids": [
     "31939530"
    ],
@@ -628,7 +628,7 @@
    "agent": "Ocular glycosphingolipid deposition",
    "effect": "raises",
    "target": "Corneal opacity",
-   "meaning": "In Fabry disease, ocular glycosphingolipid deposition leads to corneal opacity. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Fabry disease, Gb3 or glycosphingolipid deposition in the eye (cornea, lens, conjunctival or retinal vessels) leads to corneal opacity (or corneal clouding). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name the symptom itself (or a plain synonym), not only a related sign.",
    "seed_pmids": [],
    "lean": {
     "name": "st_ocularGlycosphingolipidDeposition_cornealOpacity",
@@ -642,7 +642,7 @@
    "agent": "Ocular glycosphingolipid deposition",
    "effect": "raises",
    "target": "Cataract",
-   "meaning": "In Fabry disease, ocular glycosphingolipid deposition leads to cataract. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Fabry disease, Gb3 or glycosphingolipid deposition in the eye (cornea, lens, conjunctival or retinal vessels) leads to cataract (lens opacity). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name the symptom itself (or a plain synonym), not only a related sign.",
    "seed_pmids": [],
    "lean": {
     "name": "st_ocularGlycosphingolipidDeposition_cataract",
@@ -656,7 +656,7 @@
    "agent": "Ocular glycosphingolipid deposition",
    "effect": "raises",
    "target": "Conjunctival telangiectasia",
-   "meaning": "In Fabry disease, ocular glycosphingolipid deposition leads to conjunctival telangiectasia. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Fabry disease, Gb3 or glycosphingolipid deposition in the eye (cornea, lens, conjunctival or retinal vessels) leads to conjunctival telangiectasia (or tortuous, dilated conjunctival vessels). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name the symptom itself (or a plain synonym), not only a related sign.",
    "seed_pmids": [],
    "lean": {
     "name": "st_ocularGlycosphingolipidDeposition_conjunctivalTelangiectasia",
@@ -670,7 +670,7 @@
    "agent": "Cutaneous vascular glycosphingolipid storage",
    "effect": "raises",
    "target": "Angiokeratomas",
-   "meaning": "In Fabry disease, cutaneous vascular glycosphingolipid storage leads to angiokeratomas. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Fabry disease, Gb3 or glycosphingolipid storage in the skin's blood vessels (dermal endothelial cells) leads to angiokeratoma. The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name the symptom itself (or a plain synonym), not only a related sign.",
    "seed_pmids": [
     "28613767"
    ],
@@ -686,7 +686,7 @@
    "agent": "Endoplasmic reticulum stress and unfolded protein response",
    "effect": "raises",
    "target": "Innate immune activation and inflammation",
-   "meaning": "In Fabry disease, endoplasmic reticulum stress and unfolded protein response leads to innate immune activation and inflammation. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Fabry disease, endoplasmic reticulum stress and the unfolded protein response leads to innate immune activation and inflammation. \"Endoplasmic reticulum stress and unfolded protein response\" is one DisMech step with two parts; a quote names it if it names either part (ER stress, or the unfolded protein response, UPR). \"Innate immune activation and inflammation\" is one DisMech step with two parts; a quote names it if it names either part (innate immune activation, e.g. TLR4, complement, dendritic cells or macrophages, or inflammation, inflammatory cytokines). The quote must name both ends and say that the first causes or raises the second (in this disease or in general).",
    "seed_pmids": [
     "39978321"
    ],
@@ -702,7 +702,7 @@
    "agent": "Autophagy impairment",
    "effect": "raises",
    "target": "Proteinuria",
-   "meaning": "In Fabry disease, autophagy impairment leads to proteinuria. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Fabry disease, impaired autophagy in podocytes (or the kidney) leads to proteinuria (or albuminuria). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name the symptom itself (or a plain synonym), not only a related sign.",
    "seed_pmids": [
     "39100494"
    ],
@@ -718,7 +718,7 @@
    "agent": "Autophagy impairment",
    "effect": "raises",
    "target": "Chronic kidney disease",
-   "meaning": "In Fabry disease, autophagy impairment leads to chronic kidney disease. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Fabry disease, impaired autophagy in podocytes (or the kidney) leads to chronic kidney disease (or chronic or progressive renal failure, renal insufficiency, end-stage renal disease, progressive loss of kidney function). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name the symptom itself (or a plain synonym), not only a related sign.",
    "seed_pmids": [
     "37014703"
    ],
@@ -734,7 +734,7 @@
    "agent": "Innate immune activation and inflammation",
    "effect": "raises",
    "target": "Renal glycosphingolipid storage and podocyte injury",
-   "meaning": "In Fabry disease, innate immune activation and inflammation leads to renal glycosphingolipid storage and podocyte injury. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Fabry disease, innate immune activation and inflammation leads to renal glycosphingolipid storage and podocyte injury. \"Innate immune activation and inflammation\" is one DisMech step with two parts; a quote names it if it names either part (innate immune activation, e.g. TLR4, complement, dendritic cells or macrophages, or inflammation, inflammatory cytokines). \"Renal glycosphingolipid storage and podocyte injury\" is one DisMech step with two parts; a quote names it if it names either part (Gb3 or glycosphingolipid storage in the kidney or in podocytes, or podocyte injury, damage, loss or foot process effacement). The quote must name both ends and say that the first causes or raises the second (in this disease or in general).",
    "seed_pmids": [
     "39100494"
    ],
@@ -750,7 +750,7 @@
    "agent": "Innate immune activation and inflammation",
    "effect": "raises",
    "target": "Vascular endothelial glycosphingolipid storage and dysfunction",
-   "meaning": "In Fabry disease, innate immune activation and inflammation leads to vascular endothelial glycosphingolipid storage and dysfunction. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Fabry disease, innate immune activation and inflammation leads to vascular endothelial glycosphingolipid storage and dysfunction. \"Innate immune activation and inflammation\" is one DisMech step with two parts; a quote names it if it names either part (innate immune activation, e.g. TLR4, complement, dendritic cells or macrophages, or inflammation, inflammatory cytokines). \"Vascular endothelial glycosphingolipid storage and dysfunction\" is one DisMech step with two parts; a quote names it if it names either part (Gb3 or glycosphingolipid storage in vascular endothelial or smooth muscle cells, or endothelial or vascular dysfunction, vasculopathy). The quote must name both ends and say that the first causes or raises the second (in this disease or in general).",
    "seed_pmids": [
     "39408658"
    ],
@@ -766,7 +766,7 @@
    "agent": "Innate immune activation and inflammation",
    "effect": "raises",
    "target": "Fibrosis and extracellular matrix remodeling",
-   "meaning": "In Fabry disease, innate immune activation and inflammation leads to fibrosis and extracellular matrix remodeling. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Fabry disease, innate immune activation and inflammation leads to fibrosis and extracellular matrix remodeling. \"Innate immune activation and inflammation\" is one DisMech step with two parts; a quote names it if it names either part (innate immune activation, e.g. TLR4, complement, dendritic cells or macrophages, or inflammation, inflammatory cytokines). \"Fibrosis and extracellular matrix remodeling\" is one DisMech step with two parts; a quote names it if it names either part (fibrosis, or extracellular matrix remodeling or deposition, TGF-beta-driven matrix production). The quote must name both ends and say that the first causes or raises the second (in this disease or in general).",
    "seed_pmids": [
     "39978321"
    ],
@@ -782,7 +782,7 @@
    "agent": "Fibrosis and extracellular matrix remodeling",
    "effect": "raises",
    "target": "Chronic kidney disease",
-   "meaning": "In Fabry disease, fibrosis and extracellular matrix remodeling leads to chronic kidney disease. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Fabry disease, fibrosis and extracellular matrix remodeling leads to chronic kidney disease (or chronic or progressive renal failure, renal insufficiency, end-stage renal disease, progressive loss of kidney function). \"Fibrosis and extracellular matrix remodeling\" is one DisMech step with two parts; a quote names it if it names either part (fibrosis, or extracellular matrix remodeling or deposition, TGF-beta-driven matrix production). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name the symptom itself (or a plain synonym), not only a related sign.",
    "seed_pmids": [
     "36334424"
    ],
@@ -798,7 +798,7 @@
    "agent": "Fibrosis and extracellular matrix remodeling",
    "effect": "raises",
    "target": "Left ventricular hypertrophy",
-   "meaning": "In Fabry disease, fibrosis and extracellular matrix remodeling leads to left ventricular hypertrophy. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Fabry disease, fibrosis and extracellular matrix remodeling leads to left ventricular hypertrophy (or cardiac hypertrophy, increased left ventricular wall thickness or mass). \"Fibrosis and extracellular matrix remodeling\" is one DisMech step with two parts; a quote names it if it names either part (fibrosis, or extracellular matrix remodeling or deposition, TGF-beta-driven matrix production). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name the symptom itself (or a plain synonym), not only a related sign.",
    "seed_pmids": [
     "33602475"
    ],
@@ -814,7 +814,7 @@
    "agent": "Fibrosis and extracellular matrix remodeling",
    "effect": "raises",
    "target": "Cardiac arrhythmia",
-   "meaning": "In Fabry disease, fibrosis and extracellular matrix remodeling leads to cardiac arrhythmia. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Fabry disease, fibrosis and extracellular matrix remodeling leads to arrhythmia (or a named arrhythmia such as atrial fibrillation, bradycardia or conduction block). \"Fibrosis and extracellular matrix remodeling\" is one DisMech step with two parts; a quote names it if it names either part (fibrosis, or extracellular matrix remodeling or deposition, TGF-beta-driven matrix production). The quote must name both ends and say that the first causes or raises the second (in this disease or in general). The quote must name the symptom itself (or a plain synonym), not only a related sign.",
    "seed_pmids": [
     "33602475"
    ],

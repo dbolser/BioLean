@@ -22,7 +22,7 @@ def s_myocardialHypertrophicAndFibroticRemodeling : Entity .phenotype := ⟨"BIO
 def s_cardiomyocyteAutophagyImpairmentAndOxidativeStress : Entity .phenotype := ⟨"BIOLEAN:fabry_disease.cardiomyocyte_autophagy_impairment_and_oxidative_stress", "Cardiomyocyte autophagy impairment and oxidative stress"⟩
 def s_atrialCardiomyocyteElectrophysiologicalRemodeling : Entity .phenotype := ⟨"BIOLEAN:fabry_disease.atrial_cardiomyocyte_electrophysiological_remodeling", "Atrial cardiomyocyte electrophysiological remodeling"⟩
 def s_vascularEndothelialGlycosphingolipidStorageAndDysfunction : Entity .phenotype := ⟨"BIOLEAN:fabry_disease.vascular_endothelial_glycosphingolipid_storage_and_dysfunction", "Vascular endothelial glycosphingolipid storage and dysfunction"⟩
-def s_peripheralSmallFiberAndAutonomicGlycosphingolipidStorage : Entity .process := (⟨"GO:0160269", "sweat secretion"⟩ : Entity .process).inCtx { anatomy := some (⟨"UBERON:0000010", "peripheral nervous system"⟩ : Entity .anatomy) }
+def s_peripheralSmallFiberAndAutonomicGlycosphingolipidStorage : Entity .phenotype := ⟨"BIOLEAN:fabry_disease.peripheral_small_fiber_and_autonomic_glycosphingolipid_storage", "Peripheral small-fiber and autonomic glycosphingolipid storage"⟩
 def s_ocularGlycosphingolipidDeposition : Entity .phenotype := ⟨"BIOLEAN:fabry_disease.ocular_glycosphingolipid_deposition", "Ocular glycosphingolipid deposition"⟩
 def s_cutaneousVascularGlycosphingolipidStorage : Entity .phenotype := ⟨"BIOLEAN:fabry_disease.cutaneous_vascular_glycosphingolipid_storage", "Cutaneous vascular glycosphingolipid storage"⟩
 def s_endoplasmicReticulumStressAndUnfoldedProteinResponse : Entity .phenotype := ⟨"BIOLEAN:fabry_disease.endoplasmic_reticulum_stress_and_unfolded_protein_response", "Endoplasmic reticulum stress and unfolded protein response"⟩
@@ -87,8 +87,8 @@ def steps : List Step := [
     grounding := .undirectedTerm, annotations := [{ slot := "cell_types", curie := "CL:0002129", label := "regular atrial cardiac myocyte" }, { slot := "locations", curie := "UBERON:0002081", label := "cardiac atrium" }, { slot := "biological_processes", curie := "GO:0086001", label := "cardiac muscle cell action potential", modifier := "DYSREGULATED" }] },
   { name := "Vascular endothelial glycosphingolipid storage and dysfunction", target := .phenotype s_vascularEndothelialGlycosphingolipidStorageAndDysfunction, curie := s_vascularEndothelialGlycosphingolipidStorageAndDysfunction.curie,
     grounding := .relatedTerm, annotations := [{ slot := "cell_types", curie := "CL:0000115", label := "endothelial cell" }, { slot := "cell_types", curie := "CL:0000192", label := "smooth muscle cell" }, { slot := "locations", curie := "UBERON:0001981", label := "blood vessel" }, { slot := "biological_processes", curie := "GO:0061756", label := "leukocyte adhesion to vascular endothelial cell" }] },
-  { name := "Peripheral small-fiber and autonomic glycosphingolipid storage", target := .process s_peripheralSmallFiberAndAutonomicGlycosphingolipidStorage, curie := s_peripheralSmallFiberAndAutonomicGlycosphingolipidStorage.curie,
-    grounding := .term, annotations := [{ slot := "cell_types", curie := "CL:0000101", label := "sensory neuron" }, { slot := "cell_types", curie := "CL:0000107", label := "autonomic neuron" }, { slot := "locations", curie := "UBERON:0000010", label := "peripheral nervous system" }, { slot := "biological_processes", curie := "GO:0160269", label := "sweat secretion", modifier := "DECREASED" }] },
+  { name := "Peripheral small-fiber and autonomic glycosphingolipid storage", target := .phenotype s_peripheralSmallFiberAndAutonomicGlycosphingolipidStorage, curie := s_peripheralSmallFiberAndAutonomicGlycosphingolipidStorage.curie,
+    grounding := .relatedTerm, annotations := [{ slot := "cell_types", curie := "CL:0000101", label := "sensory neuron" }, { slot := "cell_types", curie := "CL:0000107", label := "autonomic neuron" }, { slot := "locations", curie := "UBERON:0000010", label := "peripheral nervous system" }, { slot := "biological_processes", curie := "GO:0160269", label := "sweat secretion", modifier := "DECREASED" }] },
   { name := "Ocular glycosphingolipid deposition", target := .phenotype s_ocularGlycosphingolipidDeposition, curie := s_ocularGlycosphingolipidDeposition.curie,
     grounding := .noTerm, annotations := [{ slot := "cell_types", curie := "CL:0000076", label := "squamous epithelial cell" }, { slot := "locations", curie := "UBERON:0001772", label := "corneal epithelium" }, { slot := "locations", curie := "UBERON:0000965", label := "lens of camera-type eye" }] },
   { name := "Cutaneous vascular glycosphingolipid storage", target := .phenotype s_cutaneousVascularGlycosphingolipidStorage, curie := s_cutaneousVascularGlycosphingolipidStorage.curie,
@@ -135,7 +135,7 @@ def links : List UnsignedLink := [
   { id := "tissueSpecificGlycosphingolipidStorage__vascularEndothelialGlycosphingolipidStorageAndDysfunction", agent := s_tissueSpecificGlycosphingolipidStorage, target := .phenotype s_vascularEndothelialGlycosphingolipidStorageAndDysfunction, targetKind := .step, linkType := "DIRECT",
     candidates := [
       { pmid := 36334424, polarity := .supports, snippet := "Accumulation of GL3 in the kidney, heart, vasculature, neurons, skin, gastrointestinal tract and auditory system correlates to cellular damage and irreversible organ damage" }] },
-  { id := "tissueSpecificGlycosphingolipidStorage__peripheralSmallFiberAndAutonomicGlycosphingolipidStorage", agent := s_tissueSpecificGlycosphingolipidStorage, target := .process s_peripheralSmallFiberAndAutonomicGlycosphingolipidStorage, targetKind := .step, linkType := "DIRECT",
+  { id := "tissueSpecificGlycosphingolipidStorage__peripheralSmallFiberAndAutonomicGlycosphingolipidStorage", agent := s_tissueSpecificGlycosphingolipidStorage, target := .phenotype s_peripheralSmallFiberAndAutonomicGlycosphingolipidStorage, targetKind := .step, linkType := "DIRECT",
     candidates := [
       { pmid := 36334424, polarity := .supports, snippet := "Accumulation of GL3 in the kidney, heart, vasculature, neurons, skin, gastrointestinal tract and auditory system correlates to cellular damage and irreversible organ damage" }] },
   { id := "tissueSpecificGlycosphingolipidStorage__ocularGlycosphingolipidDeposition", agent := s_tissueSpecificGlycosphingolipidStorage, target := .phenotype s_ocularGlycosphingolipidDeposition, targetKind := .step, linkType := "DIRECT",
@@ -268,7 +268,7 @@ def skeleton : Skeleton where
 #guard (skeleton.steps.length, skeleton.stepsWith .term, skeleton.stepsWith .noTerm,
     skeleton.stepsWith .severalTerms, skeleton.stepsWith .undirectedTerm, skeleton.stepsWith .relatedTerm,
     skeleton.sharedIds, skeleton.symptoms.length, skeleton.localSymptoms, skeleton.genes.length) ==
-  (18, 2, 7, 7, 1, 1, 0, 24, 0, 1)
+  (18, 1, 7, 7, 1, 2, 0, 24, 0, 1)
 #guard (skeleton.links.length, skeleton.linksTo .step, skeleton.linksTo .symptom, skeleton.linksTo .other,
     skeleton.linksTo .unresolved, skeleton.candidates, skeleton.linksWithoutCandidate) ==
   (52, 21, 28, 3, 0, 44, 8)
