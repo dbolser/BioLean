@@ -2,7 +2,7 @@ import BioLean.Lib.Diseases.Type2Diabetes.StepStatements
 import BioLean.Lib.Diseases.Type2Diabetes.SymptomStatements
 import BioLean.Lib.Diseases.Type2Diabetes.JoinStatements
 
-/-! Rendered by `scripts/diseases/render_step_chains.py` from `data/evidence/type_2_diabetes_links.json`, `data/evidence/type_2_diabetes_symptom_links.json` and `data/evidence/type_2_diabetes_join_links.json`. Do not edit by hand.
+/-! Rendered by `scripts/diseases/render_step_chains.py` from `data/evidence/type_2_diabetes_links.json`, `data/evidence/type_2_diabetes_symptom_links.json`, `data/evidence/type_2_diabetes_join_links.json`. Do not edit by hand.
 Step-to-step statements (task G3.10c) chained onto the symptom and gene joins: one derivation per path
 of stated links that ends at a symptom. -/
 
