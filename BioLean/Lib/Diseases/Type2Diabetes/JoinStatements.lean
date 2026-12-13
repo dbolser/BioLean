@@ -295,4 +295,222 @@ def gene_GCK_insulinSecretion : Statement where
     { pmid := 42934248, year := 2026, kind := .review, polarity := .supports, note := "GCK variants shift the sigmoidal glucose-insulin secretion curve by altering glucokinase kinetics; LoF raises the glucose threshold, GoF lowers it" }
   ]
 
+def gene_ABCC8_insulinSecretion : Statement where
+  id := "gene_ABCC8_insulinSecretion"
+  text := "ABCC8 lowers insulin secretion by beta cells"
+  claim := .effect g_abcc8 .neg (.process s_betaCellDysfunction)
+  evidence := [
+    { pmid := 42220599, year := 2026, kind := .observational, polarity := .supports, note := "Inactivating (loss-of-function) variants in ABCC8 (often biallelic) are a leading cause of neonatal-onset hyperinsulinemic hypoglycemia [3]. Conversely, activating (gain-of-function) ABCC8 variants impair insulin secretion and can cause diabetes, including neonatal or young-onset monogenic diabetes [2]." },
+    { pmid := 42784030, year := 2026, kind := .observational, polarity := .supports, note := "Loss-of-function mutations in ABCC8 disrupt this regulatory pathway by two principal mechanisms. One mechanism involves impaired SUR1 synthesis, maturation, or trafficking, leading to reduced K-ATP channel surface expression. The second results from disruption in MgADP-dependent channel activation, causing an inappropriate closure of the K-ATP channel despite low glucose levels and consequently unregulated insulin secretion." },
+    { pmid := 42934248, year := 2026, kind := .review, polarity := .supports, note := "ABCC8 GoF prevents ATP-induced KATP closure, abolishing depolarisation; LoF causes persistent KATP closure and constitutive secretion (congenital HI); distinct from neonatal DM mechanism93,138" },
+    { pmid := 43027385, year := 2026, kind := .review, polarity := .supports, note := "In contrast to gain-of-function variants that cause neonatal diabetes, loss-of-function variants in ABCC8 or KCNJ11 result in inactivation of the β-cell KATP channel, preventing normal channel opening during hypoglycaemia [11,12,13]. The consequent reduction in potassium efflux leads to persistent β-cell membrane depolarization, constitutive activation of voltage-dependent calcium channels, sustained intracellular calcium influx, and inappropriate insulin secretion despite low plasma glucose concentrations [11,12]." }
+  ]
+
+-- gene_ACSL1_adipocyteFattyAcidUptake: no sound quote, no statement.
+
+def gene_ADCY5_insulinSecretion : Statement where
+  id := "gene_ADCY5_insulinSecretion"
+  text := "ADCY5 raises insulin secretion by beta cells"
+  claim := .effect g_adcy5 .pos (.process s_betaCellDysfunction)
+  evidence := [
+    { pmid := 24740569, year := 2014, kind := .observational, polarity := .supports, note := "Next, we demonstrate that ADCY5 is indispensable for coupling glucose, but not GLP-1, to insulin secretion in human islets." },
+    { pmid := 42934248, year := 2026, kind := .review, polarity := .supports, note := "ADCY5 variants reduce cAMP generation in β-cells downstream of GLP-1R and glucose sensing, attenuating PKA-mediated amplification of insulin exocytosis" }
+  ]
+
+def gene_AKT2_insulinSignalling : Statement where
+  id := "gene_AKT2_insulinSignalling"
+  text := "AKT2 raises insulin receptor signalling"
+  claim := .effect g_akt2 .pos (.process s_insulinResistance)
+  evidence := [
+    { pmid := 42417559, year := 2026, kind := .mechanistic, polarity := .supports, note := "Loss of AKT2 in adipose tissue impaired insulin signalling, including reduced pAS160 Thr649 , and markedly decreased insulin-stimulated glucose uptake (~2-3 fold reduction in F-AKT2KO vs F-Control, p < 0.001, n = 7-11), resulting in systemic insulin resistance." }
+  ]
+
+def gene_ENPP1_insulinSignalling : Statement where
+  id := "gene_ENPP1_insulinSignalling"
+  text := "ENPP1 lowers insulin receptor signalling"
+  claim := .effect g_enpp1 .neg (.process s_insulinResistance)
+  evidence := [
+    { pmid := 7830796, year := 1995, kind := .inVitro, polarity := .supports, note := "In addition, overexpression of PC-1 in transfected cultured cells reduces insulin-stimulated tyrosine kinase activity." },
+    { pmid := 17849011, year := 2007, kind := .inVitro, polarity := .supports, note := "As expected, insulin receptor phosphorylation was significantly decreased in the cells over-expressing human ENPP1 (Figure 4, Panel A)." }
+  ]
+
+-- gene_FBXW7_mitochondrialDysfunction: no sound quote, no statement.
+
+-- gene_FGFR4_glucoseHomeostasis: no sound quote, no statement.
+
+def gene_GCKR_glucoseHomeostasis : Statement where
+  id := "gene_GCKR_glucoseHomeostasis"
+  text := "GCKR lowers glucose homeostasis"
+  claim := .effect g_gckr .neg (.process s_chronicHyperglycemia)
+  evidence := [
+    { pmid := 41150798, year := 2025, kind := .review, polarity := .supports, note := "Under fasting or hypoglycemic conditions, GKRP binds GCK and sequesters it in the nucleus, limiting the conversion of glucose to glucose-6-phosphate and thereby increasing blood glucose levels." },
+    { pmid := 42309256, year := 2026, kind := .mechanistic, polarity := .supports, note := "Recently, the Agius lab generated a germline knock-in mouse model expressing the murine equivalent of the human GKRP P446L variant [24]. These mice exhibit reduced postprandial blood glucose and insulin levels, along with elevated serum cholesterol and hepatic TAG content." },
+    { pmid := 42934248, year := 2026, kind := .review, polarity := .supports, note := "The GCKR locus harbours a common variant (Pro446Leu) that simultaneously lowers fasting glucose and raises plasma triglycerides through allele-specific effects on glucokinase nuclear retention and hepatic de novo lipogenesis73–77." }
+  ]
+
+def gene_GRB10_insulinSignalling : Statement where
+  id := "gene_GRB10_insulinSignalling"
+  text := "GRB10 lowers insulin receptor signalling"
+  claim := .effect g_grb10 .neg (.process s_insulinResistance)
+  evidence := [
+    { pmid := 41705230, year := 2025, kind := .review, polarity := .supports, note := "Grb10 is an intracellular adaptor protein that can directly bind to multiple growth factor receptors, including the insulin receptor and the insulin-like growth factor-1 (IGF-1) receptor, and negatively regulate their actions (92)." },
+    { pmid := 42589246, year := 2026, kind := .review, polarity := .supports, note := "Moreover, Grb10, a protein stabilized by mTORC1, further impairs signaling by blocking the IR–IRS-1 interaction in vitro, exacerbating insulin resistance [113,114]." }
+  ]
+
+def gene_GRB14_insulinSignalling : Statement where
+  id := "gene_GRB14_insulinSignalling"
+  text := "GRB14 lowers insulin receptor signalling"
+  claim := .effect g_grb14 .neg (.process s_insulinResistance)
+  evidence := [
+    { pmid := 38202781, year := 2023, kind := .review, polarity := .supports, note := "The Grb14 gene displays significant variations in T2DM, and its gene product is known to inhibit the function of the insulin receptor (IR) by directly binding to the tyrosine kinase domain." },
+    { pmid := 39343875, year := 2024, kind := .mechanistic, polarity := .supports, note := "Each can interact with the insulin receptor and other receptor tyrosine kinases, where Grb10 and Grb14 inhibit insulin receptor activity." },
+    { pmid := 40141412, year := 2025, kind := .review, polarity := .supports, note := "It has been reported that Grb10 and Grb14 inhibit IR and IGF1R activity and restrict substrate availability to active receptors [102,103]." }
+  ]
+
+def gene_HNF1A_insulinSecretion : Statement where
+  id := "gene_HNF1A_insulinSecretion"
+  text := "HNF1A raises insulin secretion by beta cells"
+  claim := .effect g_hnf1a .pos (.process s_betaCellDysfunction)
+  evidence := [
+    { pmid := 35328643, year := 2022, kind := .review, polarity := .supports, note := "Hnf1a-null mice showed impaired insulin secretion and subsequent hyperglycemia, suggesting that HNF1A was involved in insulin secretion in mouse beta cells [42,60]." },
+    { pmid := 42100870, year := 2026, kind := .mechanistic, polarity := .supports, note := "In contrast to the insulin response observed during oral challenge, intraperitoneal stimulation revealed a significant defect in acute insulin secretion at 15 minutes in Hnf1a+/Δe4-10 mice compared with controls (Figure 4E)." },
+    { pmid := 42934248, year := 2026, kind := .review, polarity := .supports, note := "HNF1A haploinsufficiency impairs β-cell identity gene transcription including FXYD2, reducing electrophysiological competence and insulin exocytosis" }
+  ]
+
+-- gene_HNF4A_insulinSecretion: no sound quote, no statement.
+
+-- gene_IGF1R_insulinSignalling: no sound quote, no statement.
+
+-- gene_IL12B_adiposeInflammation: no sound quote, no statement.
+
+def gene_INHBB_insulinSecretion : Statement where
+  id := "gene_INHBB_insulinSecretion"
+  text := "INHBB lowers insulin secretion by beta cells"
+  claim := .effect g_inhbb .neg (.process s_betaCellDysfunction)
+  evidence := [
+    { pmid := 40246973, year := 2025, kind := .review, polarity := .supports, note := "In contrast, stimulation of freshly isolated islets with recombinant Activin B did not change insulin secretion under low- and high-glucose conditions (Fig. 6e)." }
+  ]
+
+def gene_INS_insulinSignalling : Statement where
+  id := "gene_INS_insulinSignalling"
+  text := "INS raises insulin receptor signalling"
+  claim := .effect g_ins .pos (.process s_insulinResistance)
+  evidence := [
+    { pmid := 42844349, year := 2026, kind := .review, polarity := .supports, note := "At the plasma membrane, insulin binds to and activates IR, triggering two major signaling pathways: the PI3K–AKT pathway and the MAPK–ERK pathway, which regulate metabolism as well as cell growth and proliferation." },
+    { pmid := 42991033, year := 2026, kind := .review, polarity := .supports, note := "The process is initiated when insulin binds to its receptor, a transmembrane tyrosine kinase, leading to receptor autophosphorylation and activation of downstream signaling pathways (12)." }
+  ]
+
+def gene_IRS1_insulinSignalling : Statement where
+  id := "gene_IRS1_insulinSignalling"
+  text := "IRS1 raises insulin receptor signalling"
+  claim := .effect g_irs1 .pos (.process s_insulinResistance)
+  evidence := [
+    { pmid := 42838449, year := 2026, kind := .inVitro, polarity := .supports, note := "In Irs1YnF MEFs, activating phosphorylation of AKT by insulin (both S473 and T308) was significantly reduced (Supplemental Fig. 4D–F)." }
+  ]
+
+def gene_IRS2_insulinSignalling : Statement where
+  id := "gene_IRS2_insulinSignalling"
+  text := "IRS2 raises insulin receptor signalling"
+  claim := .effect g_irs2 .pos (.process s_insulinResistance)
+  evidence := [
+    { pmid := 9495343, year := 1998, kind := .mechanistic, polarity := .supports, note := "Here we show that disruption of IRS-2 impairs both peripheral insulin signalling and pancreatic beta-cell function." }
+  ]
+
+def gene_KCNJ11_insulinSecretion : Statement where
+  id := "gene_KCNJ11_insulinSecretion"
+  text := "KCNJ11 lowers insulin secretion by beta cells"
+  claim := .effect g_kcnj11 .neg (.process s_betaCellDysfunction)
+  evidence := [
+    { pmid := 43027385, year := 2026, kind := .review, polarity := .supports, note := "In contrast to gain-of-function variants that cause neonatal diabetes, loss-of-function variants in ABCC8 or KCNJ11 result in inactivation of the β-cell KATP channel, preventing normal channel opening during hypoglycaemia [11,12,13]. The consequent reduction in potassium efflux leads to persistent β-cell membrane depolarization, constitutive activation of voltage-dependent calcium channels, sustained intracellular calcium influx, and inappropriate insulin secretion despite low plasma glucose concentrations [11,12]." }
+  ]
+
+def gene_LEPR_glucoseHomeostasis : Statement where
+  id := "gene_LEPR_glucoseHomeostasis"
+  text := "LEPR raises glucose homeostasis"
+  claim := .effect g_lepr .pos (.process s_chronicHyperglycemia)
+  evidence := [
+    { pmid := 18258679, year := 2008, kind := .mechanistic, polarity := .supports, note := "Lepr KO(VMH) mice were hyperinsulinemic from the age of weaning and eventually developed overt glucose intolerance." },
+    { pmid := 43025603, year := 2026, kind := .mechanistic, polarity := .supports, note := "To address this, we analyzed heterozygous leptin receptor mutant (db/+) mice at 6 and 12 months of age using metabolic, behavioral, biochemical, neuropathological, and transcriptomic approaches. Young db/+ mice were comparable to controls, whereas aged db/+ mice developed obesity, impaired glucose tolerance, and insulin resistance, accompanied by deficits in spatial learning and motor coordination." }
+  ]
+
+-- gene_LPL_adiposeInflammation: no sound quote, no statement.
+
+-- gene_MTNR1B_insulinSecretion: no sound quote, no statement.
+
+-- gene_NKX61_glucoseHomeostasis: no sound quote, no statement.
+
+-- gene_PDE3A_incretinAxis: no sound quote, no statement.
+
+-- gene_PGM1_gluconeogenesis: no sound quote, no statement.
+
+def gene_PIM3_insulinSecretion : Statement where
+  id := "gene_PIM3_insulinSecretion"
+  text := "PIM3 lowers insulin secretion by beta cells"
+  claim := .effect g_pim3 .neg (.process s_betaCellDysfunction)
+  evidence := [
+    { pmid := 21099329, year := 2010, kind := .mechanistic, polarity := .supports, note := "Perturbation of Pim3 function resulted in enhanced glucose-stimulated insulin secretion, both in MIN6 cells and in isolated islets from Pim3-/- mice, where the augmentation was specifically seen in the second phase of secretion." }
+  ]
+
+-- gene_PNPLA3_adiposeInflammation: no sound quote, no statement.
+
+def gene_PPARG_glucoseHomeostasis : Statement where
+  id := "gene_PPARG_glucoseHomeostasis"
+  text := "PPARG raises glucose homeostasis"
+  claim := .effect g_pparg .pos (.process s_chronicHyperglycemia)
+  evidence := [
+    { pmid := 10622252, year := 1999, kind := .observational, polarity := .supports, note := "Our findings represent the first germline loss-of-function mutations in PPARgamma and provide compelling genetic evidence that this receptor is important in the control of insulin sensitivity, glucose homeostasis and blood pressure in man." }
+  ]
+
+-- gene_PTPN22_adiposeInflammation: no sound quote, no statement.
+
+def gene_RFX6_insulinSecretion : Statement where
+  id := "gene_RFX6_insulinSecretion"
+  text := "RFX6 raises insulin secretion by beta cells"
+  claim := .effect g_rfx6 .pos (.process s_betaCellDysfunction)
+  evidence := [
+    { pmid := 25497100, year := 2014, kind := .inVitro, polarity := .supports, note := "Knockdown of RFX6 causes downregulation of Ca(2+)-channel genes resulting in the reduction in L-type Ca(2+)-channel activity that leads to suppression of depolarization-evoked insulin exocytosis." },
+    { pmid := 41422049, year := 2025, kind := .review, polarity := .supports, note := "Piccand et al. suggested that RFX6 deficiency in adult β-cells causes glucose intolerance, impaired β-cell glucose sensing, and defective insulin secretion [15]." }
+  ]
+
+def gene_SLC30A8_insulinSecretion : Statement where
+  id := "gene_SLC30A8_insulinSecretion"
+  text := "SLC30A8 raises insulin secretion by beta cells"
+  claim := .effect g_slc30a8 .pos (.process s_betaCellDysfunction)
+  evidence := [
+    { pmid := 16984975, year := 2006, kind := .inVitro, polarity := .supports, note := "Furthermore, ZnT-8-overexpressing cells display enhanced glucose-stimulated insulin secretion compared with control cells, only for a high glucose challenge, i.e. >10 mM glucose." },
+    { pmid := 42033606, year := 2026, kind := .review, polarity := .supports, note := "ZnT8 loss of function impairs insulin crystallization and secretion and increases hepatic insulin clearance by reducing Zn-mediated inhibition of insulin degradation." },
+    { pmid := 42553224, year := 2026, kind := .review, polarity := .supports, note := "There is an inverse relationship between ZnT8 and ZnT3 expression: increased ZnT3 levels are associated with decreased ZnT8 expression, resulting in reduced insulin synthesis and secretion, and vice versa (59)." }
+  ]
+
+def gene_TCF7L2_insulinSecretion : Statement where
+  id := "gene_TCF7L2_insulinSecretion"
+  text := "TCF7L2 raises insulin secretion by beta cells"
+  claim := .effect g_tcf7l2 .pos (.process s_betaCellDysfunction)
+  evidence := [
+    { pmid := 17671651, year := 2007, kind := .observational, polarity := .refutes, note := "Overexpression of TCF7L2 in human islets reduced glucose-stimulated insulin secretion." },
+    { pmid := 19386626, year := 2009, kind := .inVitro, polarity := .supports, note := "Also, insulin secretion stimulated by glucose, GLP-1 and GIP, but not KCl or cyclic adenosine monophosphate (cAMP) was impaired in siTCF7L2-treated isolated human islets." },
+    { pmid := 42091853, year := 2026, kind := .observational, polarity := .supports, note := "Experimental knockdown of TCF7L2 in human islets results in downregulation of GLP-1R and GIP-R; this knockdown also impairs insulin secretion in response to GLP-1 or GIP stimulation, although basal and non-incretin-stimulated secretion remains intact [72]." },
+    { pmid := 42223623, year := 2026, kind := .review, polarity := .supports, note := "TCF7L2 risk alleles reduce incretin potentiation of insulin secretion after oral nutrient exposure, which blunts early postprandial insulin release." },
+    { pmid := 42934248, year := 2026, kind := .observational, polarity := .supports, note := "Reduced insulin exocytosis in human pancreatic beta-cells from donors with T2D-associated gene variants in TCF7L2, ADRA2A, KCNJ11, and KCNQ1 was demonstrated by electrophysiological characterisation of 14 susceptibility loci, with TCF7L2 variants specifically reducing depolarisation-evoked exocytosis via downregulation of vesicle fusion machinery including Munc18-1 and ZnT869,70." }
+  ]
+
+def gene_VPS13C_mitochondrialDysfunction : Statement where
+  id := "gene_VPS13C_mitochondrialDysfunction"
+  text := "VPS13C lowers mitochondrial dysfunction"
+  claim := .effect g_vps13c .neg (.phenotype s_mitochondrialDysfunctionAndOxidativeStress)
+  evidence := [
+    { pmid := 35657605, year := 2022, kind := .inVitro, polarity := .supports, note := "Such studies reported the presence of VPS13C in mitochondria-associated membrane fractions and showed that VPS13C knockdown causes mitochondrial dysfunction (Lesage et al., 2016)." },
+    { pmid := 42607138, year := 2026, kind := .inVitro, polarity := .supports, note := "Mitochondrial dysfunction may contribute to PD pathogenesis and depletion of vacuolar protein sorting 13 homolog C (VPS13C) leads to mitochondrial dysfunction." }
+  ]
+
+-- gene_WFS1_glucoseHomeostasis: no sound quote, no statement.
+
+def gene_WIPI1_mitochondrialDysfunction : Statement where
+  id := "gene_WIPI1_mitochondrialDysfunction"
+  text := "WIPI1 lowers mitochondrial dysfunction"
+  claim := .effect g_wipi1 .neg (.phenotype s_mitochondrialDysfunctionAndOxidativeStress)
+  evidence := [
+    { pmid := 39961409, year := 2025, kind := .mechanistic, polarity := .supports, note := "WIPI1 knockdown led to mitochondrial dysfunction, characterized by loss of membrane potential and reduced respiratory capacity." }
+  ]
+
 end BioLean.Diseases.Type2Diabetes

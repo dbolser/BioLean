@@ -9,6 +9,20 @@ of stated links that ends at a symptom. -/
 namespace BioLean.Diseases.Type2Diabetes
 open Derivation
 
+def chain_gene_AKT2_insulinSignalling_insulinSignalling_insulinResistance :=
+  viaProcess (lit gene_AKT2_insulinSignalling) (lit insulinSignalling_insulinResistance)
+def chain_gene_ENPP1_insulinSignalling_insulinSignalling_insulinResistance :=
+  viaProcess (lit gene_ENPP1_insulinSignalling) (lit insulinSignalling_insulinResistance)
+def chain_gene_GRB10_insulinSignalling_insulinSignalling_insulinResistance :=
+  viaProcess (lit gene_GRB10_insulinSignalling) (lit insulinSignalling_insulinResistance)
+def chain_gene_GRB14_insulinSignalling_insulinSignalling_insulinResistance :=
+  viaProcess (lit gene_GRB14_insulinSignalling) (lit insulinSignalling_insulinResistance)
+def chain_gene_INS_insulinSignalling_insulinSignalling_insulinResistance :=
+  viaProcess (lit gene_INS_insulinSignalling) (lit insulinSignalling_insulinResistance)
+def chain_gene_IRS1_insulinSignalling_insulinSignalling_insulinResistance :=
+  viaProcess (lit gene_IRS1_insulinSignalling) (lit insulinSignalling_insulinResistance)
+def chain_gene_IRS2_insulinSignalling_insulinSignalling_insulinResistance :=
+  viaProcess (lit gene_IRS2_insulinSignalling) (lit insulinSignalling_insulinResistance)
 def chain_drug_insulinIcodec_insulinSignalling_insulinSignalling_insulinResistance :=
   viaProcess (lit drug_insulinIcodec_insulinSignalling) (lit insulinSignalling_insulinResistance)
 def chain_drug_rosiglitazone_insulinSignalling_insulinSignalling_insulinResistance :=
@@ -25,6 +39,24 @@ def chain_st_diacylglycerolAccumulation_insulinResistance_insulinSignalling_insu
   viaProcess (lit st_diacylglycerolAccumulation_insulinResistance) (lit insulinSignalling_insulinResistance)
 def chain_gene_GCK_insulinSecretion_insulinSecretion_type2Diabetes :=
   viaProcess (lit gene_GCK_insulinSecretion) (lit insulinSecretion_type2Diabetes)
+def chain_gene_ABCC8_insulinSecretion_insulinSecretion_type2Diabetes :=
+  viaProcess (lit gene_ABCC8_insulinSecretion) (lit insulinSecretion_type2Diabetes)
+def chain_gene_ADCY5_insulinSecretion_insulinSecretion_type2Diabetes :=
+  viaProcess (lit gene_ADCY5_insulinSecretion) (lit insulinSecretion_type2Diabetes)
+def chain_gene_HNF1A_insulinSecretion_insulinSecretion_type2Diabetes :=
+  viaProcess (lit gene_HNF1A_insulinSecretion) (lit insulinSecretion_type2Diabetes)
+def chain_gene_INHBB_insulinSecretion_insulinSecretion_type2Diabetes :=
+  viaProcess (lit gene_INHBB_insulinSecretion) (lit insulinSecretion_type2Diabetes)
+def chain_gene_KCNJ11_insulinSecretion_insulinSecretion_type2Diabetes :=
+  viaProcess (lit gene_KCNJ11_insulinSecretion) (lit insulinSecretion_type2Diabetes)
+def chain_gene_PIM3_insulinSecretion_insulinSecretion_type2Diabetes :=
+  viaProcess (lit gene_PIM3_insulinSecretion) (lit insulinSecretion_type2Diabetes)
+def chain_gene_RFX6_insulinSecretion_insulinSecretion_type2Diabetes :=
+  viaProcess (lit gene_RFX6_insulinSecretion) (lit insulinSecretion_type2Diabetes)
+def chain_gene_SLC30A8_insulinSecretion_insulinSecretion_type2Diabetes :=
+  viaProcess (lit gene_SLC30A8_insulinSecretion) (lit insulinSecretion_type2Diabetes)
+def chain_gene_TCF7L2_insulinSecretion_insulinSecretion_type2Diabetes :=
+  viaProcess (lit gene_TCF7L2_insulinSecretion) (lit insulinSecretion_type2Diabetes)
 def chain_drug_glipizide_insulinSecretion_insulinSecretion_type2Diabetes :=
   viaProcess (lit drug_glipizide_insulinSecretion) (lit insulinSecretion_type2Diabetes)
 def chain_drug_glyburide_insulinSecretion_insulinSecretion_type2Diabetes :=
@@ -35,6 +67,20 @@ def chain_drug_nateglinide_insulinSecretion_insulinSecretion_type2Diabetes :=
   viaProcess (lit drug_nateglinide_insulinSecretion) (lit insulinSecretion_type2Diabetes)
 def chain_st_insulinResistance_betaCellDysfunction_insulinSecretion_type2Diabetes :=
   viaProcess (lit st_insulinResistance_betaCellDysfunction) (lit insulinSecretion_type2Diabetes)
+def chain_gene_AKT2_insulinSignalling_st_insulinResistance_betaCellDysfunction_insulinSecretion_type2Diabetes :=
+  viaProcess (lit gene_AKT2_insulinSignalling) (viaProcess (lit st_insulinResistance_betaCellDysfunction) (lit insulinSecretion_type2Diabetes))
+def chain_gene_ENPP1_insulinSignalling_st_insulinResistance_betaCellDysfunction_insulinSecretion_type2Diabetes :=
+  viaProcess (lit gene_ENPP1_insulinSignalling) (viaProcess (lit st_insulinResistance_betaCellDysfunction) (lit insulinSecretion_type2Diabetes))
+def chain_gene_GRB10_insulinSignalling_st_insulinResistance_betaCellDysfunction_insulinSecretion_type2Diabetes :=
+  viaProcess (lit gene_GRB10_insulinSignalling) (viaProcess (lit st_insulinResistance_betaCellDysfunction) (lit insulinSecretion_type2Diabetes))
+def chain_gene_GRB14_insulinSignalling_st_insulinResistance_betaCellDysfunction_insulinSecretion_type2Diabetes :=
+  viaProcess (lit gene_GRB14_insulinSignalling) (viaProcess (lit st_insulinResistance_betaCellDysfunction) (lit insulinSecretion_type2Diabetes))
+def chain_gene_INS_insulinSignalling_st_insulinResistance_betaCellDysfunction_insulinSecretion_type2Diabetes :=
+  viaProcess (lit gene_INS_insulinSignalling) (viaProcess (lit st_insulinResistance_betaCellDysfunction) (lit insulinSecretion_type2Diabetes))
+def chain_gene_IRS1_insulinSignalling_st_insulinResistance_betaCellDysfunction_insulinSecretion_type2Diabetes :=
+  viaProcess (lit gene_IRS1_insulinSignalling) (viaProcess (lit st_insulinResistance_betaCellDysfunction) (lit insulinSecretion_type2Diabetes))
+def chain_gene_IRS2_insulinSignalling_st_insulinResistance_betaCellDysfunction_insulinSecretion_type2Diabetes :=
+  viaProcess (lit gene_IRS2_insulinSignalling) (viaProcess (lit st_insulinResistance_betaCellDysfunction) (lit insulinSecretion_type2Diabetes))
 def chain_drug_insulinIcodec_insulinSignalling_st_insulinResistance_betaCellDysfunction_insulinSecretion_type2Diabetes :=
   viaProcess (lit drug_insulinIcodec_insulinSignalling) (viaProcess (lit st_insulinResistance_betaCellDysfunction) (lit insulinSecretion_type2Diabetes))
 def chain_drug_rosiglitazone_insulinSignalling_st_insulinResistance_betaCellDysfunction_insulinSecretion_type2Diabetes :=
@@ -63,6 +109,20 @@ def chain_drug_linagliptin_incretinAxis_st_incretinAxisDysfunction_betaCellDysfu
   viaPhenotype (lit drug_linagliptin_incretinAxis) (viaProcess (lit st_incretinAxisDysfunction_betaCellDysfunction) (lit insulinSecretion_type2Diabetes))
 def chain_drug_alogliptin_incretinAxis_st_incretinAxisDysfunction_betaCellDysfunction_insulinSecretion_type2Diabetes :=
   viaPhenotype (lit drug_alogliptin_incretinAxis) (viaProcess (lit st_incretinAxisDysfunction_betaCellDysfunction) (lit insulinSecretion_type2Diabetes))
+def chain_gene_AKT2_insulinSignalling_insulinSignalling_type2Diabetes :=
+  viaProcess (lit gene_AKT2_insulinSignalling) (lit insulinSignalling_type2Diabetes)
+def chain_gene_ENPP1_insulinSignalling_insulinSignalling_type2Diabetes :=
+  viaProcess (lit gene_ENPP1_insulinSignalling) (lit insulinSignalling_type2Diabetes)
+def chain_gene_GRB10_insulinSignalling_insulinSignalling_type2Diabetes :=
+  viaProcess (lit gene_GRB10_insulinSignalling) (lit insulinSignalling_type2Diabetes)
+def chain_gene_GRB14_insulinSignalling_insulinSignalling_type2Diabetes :=
+  viaProcess (lit gene_GRB14_insulinSignalling) (lit insulinSignalling_type2Diabetes)
+def chain_gene_INS_insulinSignalling_insulinSignalling_type2Diabetes :=
+  viaProcess (lit gene_INS_insulinSignalling) (lit insulinSignalling_type2Diabetes)
+def chain_gene_IRS1_insulinSignalling_insulinSignalling_type2Diabetes :=
+  viaProcess (lit gene_IRS1_insulinSignalling) (lit insulinSignalling_type2Diabetes)
+def chain_gene_IRS2_insulinSignalling_insulinSignalling_type2Diabetes :=
+  viaProcess (lit gene_IRS2_insulinSignalling) (lit insulinSignalling_type2Diabetes)
 def chain_drug_insulinIcodec_insulinSignalling_insulinSignalling_type2Diabetes :=
   viaProcess (lit drug_insulinIcodec_insulinSignalling) (lit insulinSignalling_type2Diabetes)
 def chain_drug_rosiglitazone_insulinSignalling_insulinSignalling_type2Diabetes :=
