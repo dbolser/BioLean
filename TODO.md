@@ -49,6 +49,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - G3.8c Asthma genes and treatments: Opus, delegated thread, 2026-12-13 09:3x UTC.
 - G3.8f RA's other GO-placed genes: Opus, delegated thread, 2026-12-13 08:0x UTC, resumed from `g3.8f-ra-genes`.
 - G3.8i Type 2 diabetes step-to-step links: Opus, delegated thread, 2026-12-13 08:5x UTC, branch `t3/type-2-diabetes-links`.
+- G1.13j remainder and G1.13k (claims to the pinned facts of 3.4, 3.5, 3.7): Opus, delegated thread, 2026-12-13 09:1x UTC, branch `t3/judge-claims-expansion`.
 
 ## Ready
 
