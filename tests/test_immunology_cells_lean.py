@@ -17,7 +17,7 @@ MARK = r'(?:Cell\.quote \w+ <\| )?(?:Cell\.mark \w+ <\| )?'  # G2.16b quotes, G2
 
 def has_function(r):
     return any(int(r[k]) > 0 for k in ('functions', 'go_functions', 'gocam_functions', 'mouse_go_functions',
-                                       'def_text_functions', 'search_functions', 'logdef_functions'))
+                                       'def_text_functions', 'search_functions', 'logdef_functions', 'quoted_functions'))  # G2.17h
 
 
 def has_marker(r):
@@ -297,7 +297,11 @@ def test_checked_quotes():
     stated = {r['id']: r for r in tsv('cells_stated.tsv')}
     kept = [r for r in rows if r['species'] in ('human', 'not stated', 'mouse')]
     cells = {r['cell'] for r in kept}
-    assert all(not stated[c]['def_pmids'] for c in cells)
+    # G2.17h: a cell with a definition paper is quoted only for a candidate function pinned by hand
+    with open(DATA / 'cell_function_candidates.tsv', newline='', encoding='utf-8') as f:
+        cand = {(r['cell'], r['go_id']) for r in csv.DictReader((l for l in f if not l.startswith('#')), delimiter='\t')}
+    assert all(not stated[r['cell']]['def_pmids'] or (r['statement'] == 'function' and (r['cell'], r['object']) in cand)
+               for r in kept)
     used = set(re.findall(r'^def cell_(CL_\d{7}) : Cell := Cell\.quote quoted_(CL_\d{7}) <\|', lean, re.M))
     assert {a for a, b in used if a == b} == {c.replace(':', '_') for c in cells} and all(a == b for a, b in used)
     for r in kept:

@@ -108,6 +108,7 @@ SEARCH_FNS = ROOT / 'data' / 'immunology' / 'cell_function_papers.tsv'
 ASCTB = ROOT / 'data' / 'immunology' / 'asctb_markers.tsv'
 ASCTB_REFS = ROOT / 'data' / 'immunology' / 'asctb_refs.tsv'
 QUOTES = ROOT / 'data' / 'immunology' / 'cell_quotes.tsv'
+CANDIDATES = ROOT / 'data' / 'immunology' / 'cell_function_candidates.tsv'  # G2.17h: (cell, GO process) by hand
 EPMC = 'https://www.ebi.ac.uk/europepmc/webservices/rest/search'
 IDCONV = 'https://pmc.ncbi.nlm.nih.gov/tools/idconv/api/v1/articles/'
 OUT_LEAN = ROOT / 'BioLean' / 'Lib' / 'Immune'
@@ -387,20 +388,35 @@ QUOTE_REL = {'is_a': 'Rel.isA', 'RO:0002104': '⟨.ro, 2104, false⟩', 'RO:0015
 QUOTE_SPECIES = {'human': False, 'not stated': False, 'mouse': True}  # species -> stated in a mouse context
 
 
+def candidate_functions():
+    """{(cell, GO process)} pinned by hand as candidate functions of cells with none (task G2.17h)."""
+    if not CANDIDATES.exists(): return set()
+    with open(CANDIDATES, newline='', encoding='utf-8') as f:
+        return {(r['cell'], r['go_id']) for r in csv.DictReader((l for l in f if not l.startswith('#')), delimiter='\t')}
+
+
+def quote_rows():
+    if not QUOTES.exists(): return []
+    with open(QUOTES, newline='', encoding='utf-8') as f:
+        return list(csv.DictReader((l for l in f if not l.startswith('#')), delimiter='\t'))
+
+
 def cell_quotes(cells, facts):
     """({cell: {(group, rel, object, mouse): [(pmid, quote, species)]}}, rows left out by species) from QUOTES
-    (task G2.16b). Each row must restate one of the cell's own CL axioms."""
+    (task G2.16b). Each row must restate one of the cell's own CL axioms, or be a candidate function (G2.17h:
+    `capable_of` a GO process pinned in CANDIDATES)."""
     if not QUOTES.exists(): return {}, collections.Counter()
+    cand = candidate_functions()
     out, left = collections.defaultdict(lambda: collections.defaultdict(list)), collections.Counter()
-    with open(QUOTES, newline='', encoding='utf-8') as f:
-        for r in csv.DictReader((l for l in f if not l.startswith('#')), delimiter='\t'):
-            c = r['cell']
-            if c not in cells: sys.exit(f'{QUOTES.name}: {c} is not a G2 cell')
-            group = {'is_a': 'lineage', 'marker': 'markers', 'function': 'functions'}[r['statement']]
-            if not any(x[0] == r['rel'] and x[1] == r['object'] and not x[4] for x in facts[c][group]):
-                sys.exit(f'{QUOTES.name}: {c} {r["rel"]} {r["object"]} is not a CL axiom of the cell')
-            if r['species'] not in QUOTE_SPECIES: left[r['species']] += 1; continue
-            out[c][(group, r['rel'], r['object'], QUOTE_SPECIES[r['species']])].append((int(r['pmid']), r['quote'], r['species']))
+    for r in quote_rows():
+        c = r['cell']
+        if c not in cells: sys.exit(f'{QUOTES.name}: {c} is not a G2 cell')
+        group = {'is_a': 'lineage', 'marker': 'markers', 'function': 'functions'}[r['statement']]
+        candidate = group == 'functions' and r['rel'] == 'RO:0002215' and (c, r['object']) in cand
+        if not candidate and not any(x[0] == r['rel'] and x[1] == r['object'] and not x[4] for x in facts[c][group]):
+            sys.exit(f'{QUOTES.name}: {c} {r["rel"]} {r["object"]} is neither a CL axiom of the cell nor a candidate')
+        if r['species'] not in QUOTE_SPECIES: left[r['species']] += 1; continue
+        out[c][(group, r['rel'], r['object'], QUOTE_SPECIES[r['species']])].append((int(r['pmid']), r['quote'], r['species']))
     return {c: dict(d) for c, d in out.items()}, left
 
 
@@ -439,6 +455,13 @@ def build(path, check=False, deftext=True):
     srchfn = def_functions(set(cells), SEARCH_FNS) if deftext else {}
     for d in (*deffn.values(), *srchfn.values()):
         for g, *_ in d:
+            if go_terms.get(g, {}).get('namespace') != 'biological_process': sys.exit(f'{g} is not a live GO process')
+            entities[g] = 'process'
+            if g not in terms: terms[g] = {'name': go_terms[g]['name'], 'lines': []}
+    cand = candidate_functions()
+    for r in quote_rows():  # G2.17h: a quoted candidate function's GO process is not a CL object
+        if (r['cell'], r['object']) in cand and r['statement'] == 'function':
+            g = r['object']
             if go_terms.get(g, {}).get('namespace') != 'biological_process': sys.exit(f'{g} is not a live GO process')
             entities[g] = 'process'
             if g not in terms: terms[g] = {'name': go_terms[g]['name'], 'lines': []}
@@ -1012,7 +1035,9 @@ def main():
     has['markers'] |= hub.keys()
     cl_fn = set(has['functions'])
     before = {c for c in cells if papers[c] and facts[c]['markers'] and not facts[c]['functions'] and c not in gofn}
-    has['functions'] |= gofn.keys() | camfn.keys() | mousefn.keys() | deffn.keys() | srchfn.keys() | ldfn.keys()
+    q_fn = {c for c, d in quotes.items() if any(g == 'functions' for g, *_ in d)}  # G2.17h's candidates; else CL's
+    q_fn_h = {c for c, d in quotes.items() if any(g == 'functions' and not m for g, _, _, m in d)}
+    has['functions'] |= gofn.keys() | camfn.keys() | mousefn.keys() | deffn.keys() | srchfn.keys() | ldfn.keys() | q_fn
     counts = {g: len(has[g]) for g in GROUPS}
     counts['go'], counts['mouse'], counts['deftext'], counts['logdef'] = len(gofn), len(mousefn), len(deffn), len(ldfn)
     counts['search'] = len(srchfn)
@@ -1033,8 +1058,9 @@ def main():
         extra = ldfn.keys() if ld else set()
         qq = (lambda g, h: quoted(g, h)) if q else (lambda g, h: set())
         all3 = has['lineage'] & has['markers'] & (cl_fn | gofn.keys() | camfn.keys() | mousefn.keys() | deffn.keys()
-                                                  | srchfn.keys() | extra)
-        no_mouse = has['lineage'] & has['markers'] & (cl_fn | gofn.keys() | camfn.keys() | def_human | extra)
+                                                  | srchfn.keys() | extra | (q_fn if q else set()))
+        no_mouse = has['lineage'] & has['markers'] & (cl_fn | gofn.keys() | camfn.keys() | def_human | extra
+                                                      | (q_fn_h if q else set()))
         # a cell's CL and GO-CAM functions carry a paper only through its definition (GO-CAM items may cite only a GO_REF)
         base_fn = {c for c in cl_fn | camfn.keys() if papers[c]} | gofn.keys() | cam_paper | extra
         paper_fn = base_fn | mousefn.keys() | deffn.keys() | srchfn.keys() | qq('functions', False)
