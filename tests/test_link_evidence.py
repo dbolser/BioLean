@@ -601,6 +601,18 @@ def test_fetch_retries_a_busy_server_with_backoff() -> None:
     with pytest.raises(urllib.error.HTTPError):  # busy, then other errors: still raises, never a cached None
         le.urllib_fetch("https://x", sleep=waits.append, open_url=opener([503, 503, 503, 500, 500, 500, "never"]))
     assert waits == [1.0, 2.0, 4.0, 8.0, 16.0]
+    waits.clear()
+
+    def cut_off(answers: list):  # a chunked body that ends early: http.client.IncompleteRead, asked again
+        def open_url(req, timeout):  # noqa: ARG001
+            a = answers.pop(0)
+            if a is None:
+                import http.client
+                raise http.client.IncompleteRead(b"")
+            return io.BytesIO(a.encode())
+        return open_url
+
+    assert le.urllib_fetch("https://x", sleep=waits.append, open_url=cut_off([None, "ok"])) == "ok" and waits == [1.0]
 
 # ---------------------------------------------------------------------------
 # Cell statements (G2.16b)

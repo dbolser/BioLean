@@ -30,17 +30,17 @@ carry the papers the table's row cites, not the definition's. 74 cells have one 
 CL marker).
 
 Checked quotes (task G2.16b, `CellQuotes.lean`): `Cell.quote` adds, after `Cell.cite`, CL statements of the cells
-with no definition paper whose quote Haiku found and Opus rechecked: 84 cells have one.
+with no definition paper whose quote Haiku found and Opus rechecked: 92 cells have one.
 
 The relation and kinds of each statement are fixed by its helper, so `Rel.accepts` is decided once per helper,
 not once per statement: that keeps this file quick to build.
 
 Stated, by CL axioms and GO annotations: 576 of 576 cells with their lineage; 379 with a
-marker, 264 with a function, 196 with all three. The plan's G2 cells layer counts a cell when all
+marker, 272 with a function, 204 with all three. The plan's G2 cells layer counts a cell when all
 three are stated, each with a paper id or checked quote (`docs/plan-2026-12-goals.md` 2.3).
 375 of 576 cells have a definition citing a paper, 389 a paper on their lineage with the checked
 quotes (`with_paper`); with all three and a paper, the G2 cells share:
-175 of 576 (`with_all_paper`); without mouse evidence, 147. -/
+183 of 576 (`with_all_paper`); without mouse evidence, 152. -/
 
 namespace BioLean.Immune.CL
 open BioLean
@@ -865,7 +865,7 @@ def cell_CL_0000815 : Cell := Cell.mark hubmap_CL_0000815 <| Cell.go (go_CL_0000
   [capableOfP .subclass CL_0000815 GO_0050777]⟩
 
 /-- immature B cell -/
-def cell_CL_0000816 : Cell := Cell.mark hubmap_CL_0000816 <| Cell.cite [(20081059, 2010), (20839338, 2010)] ⟨CL_0000816,
+def cell_CL_0000816 : Cell := Cell.quote quoted_CL_0000816 <| Cell.mark hubmap_CL_0000816 <| Cell.cite [(20081059, 2010), (20839338, 2010)] ⟨CL_0000816,
   [isA .subclass CL_0000816 CL_0001201,
    developsFrom .subclass CL_0000816 CL_0000954],
   [pmPartC .subclass CL_0000816 GO_0071753,
@@ -1666,7 +1666,7 @@ def cell_CL_0000951 : Cell := ⟨CL_0000951,
   []⟩
 
 /-- preBCR-positive large pre-B-II cell -/
-def cell_CL_0000952 : Cell := Cell.cite [(9785673, 1998)] ⟨CL_0000952,
+def cell_CL_0000952 : Cell := Cell.quote quoted_CL_0000952 <| Cell.cite [(9785673, 1998)] ⟨CL_0000952,
   [isA .inferred CL_0000952 CL_0000957],
   [pmPartC .subclass CL_0000952 GO_0035369,
    pmPartP .subclass CL_0000952 PR_000001858,
@@ -1689,7 +1689,7 @@ def cell_CL_0000954 : Cell := Cell.cite [(16551251, 2006), (18432934, 2004), (97
   [participatesInP .subclass CL_0000954 GO_0071708]⟩
 
 /-- pre-B-II cell -/
-def cell_CL_0000955 : Cell := Cell.cite [(9785673, 1998)] ⟨CL_0000955,
+def cell_CL_0000955 : Cell := Cell.quote quoted_CL_0000955 <| Cell.cite [(9785673, 1998)] ⟨CL_0000955,
   [isA .inferred CL_0000955 CL_0000817],
   [noPmPartP .subclass CL_0000955 PR_000001003],
   []⟩
@@ -1709,7 +1709,7 @@ def cell_CL_0000957 : Cell := Cell.go mgi_CL_0000957 <| Cell.cite [(16551251, 20
   [participatesInP .subclass CL_0000957 GO_0046651]⟩
 
 /-- T1 B cell -/
-def cell_CL_0000958 : Cell := Cell.cite [(12515816, 2003), (12810111, 2003)] ⟨CL_0000958,
+def cell_CL_0000958 : Cell := Cell.quote quoted_CL_0000958 <| Cell.cite [(12515816, 2003), (12810111, 2003)] ⟨CL_0000958,
   [isA .inferred CL_0000958 CL_0000818],
   [pmPartP .subclass CL_0000958 PR_000002037,
    noPmPartC .subclass CL_0000958 GO_0071738,
@@ -1719,7 +1719,7 @@ def cell_CL_0000958 : Cell := Cell.cite [(12515816, 2003), (12810111, 2003)] ⟨
   []⟩
 
 /-- T2 B cell -/
-def cell_CL_0000959 : Cell := Cell.cite [(12515816, 2003), (12810111, 2003)] ⟨CL_0000959,
+def cell_CL_0000959 : Cell := Cell.quote quoted_CL_0000959 <| Cell.cite [(12515816, 2003), (12810111, 2003)] ⟨CL_0000959,
   [isA .inferred CL_0000959 CL_0000818,
    developsFrom .subclass CL_0000959 CL_0000958],
   [pmPartC .subclass CL_0000959 GO_0071738,
@@ -2603,7 +2603,7 @@ def cell_CL_0002047 : Cell := Cell.cite [(18432934, 2004), (37442242, 2023)] ⟨
   []⟩
 
 /-- late pro-B cell -/
-def cell_CL_0002048 : Cell := Cell.cite [(18432934, 2004)] ⟨CL_0002048,
+def cell_CL_0002048 : Cell := Cell.quote quoted_CL_0002048 <| Cell.cite [(18432934, 2004)] ⟨CL_0002048,
   [isA .inferred CL_0002048 CL_0000817,
    developsFrom .subclass CL_0002048 CL_0002046],
   [pmPartP .subclass CL_0002048 PR_000001003,
@@ -3116,7 +3116,7 @@ def cell_CL_0002399 : Cell := Cell.mark hubmap_CL_0002399 <| Cell.cite [(2020438
   [capableOfP .subclass CL_0002399 GO_0032637]⟩
 
 /-- fraction B/C precursor B cell -/
-def cell_CL_0002400 : Cell := Cell.cite [(37442242, 2023)] ⟨CL_0002400,
+def cell_CL_0002400 : Cell := Cell.quote quoted_CL_0002400 <| Cell.cite [(37442242, 2023)] ⟨CL_0002400,
   [isA .inferred CL_0002400 CL_0000817],
   [pmPartP .equivalence CL_0002400 PR_000001002,
    pmPartP .subclass CL_0002400 PR_000001879,
@@ -3242,7 +3242,7 @@ def cell_CL_0002420 : Cell := Cell.go (mgi_CL_0002420 ++ logdef_CL_0002420) <| �
   []⟩
 
 /-- DN2a thymocyte -/
-def cell_CL_0002423 : Cell := Cell.cite [(20595614, 2010)] ⟨CL_0002423,
+def cell_CL_0002423 : Cell := Cell.quote quoted_CL_0002423 <| Cell.cite [(20595614, 2010)] ⟨CL_0002423,
   [isA .inferred CL_0002423 CL_0000806],
   [pmHighP .subclass CL_0002423 PR_000002065],
   []⟩
@@ -5165,12 +5165,12 @@ def cells : List Cell := [
 theorem cells_length : cells.length = 576 := by decide +kernel
 theorem with_lineage : (cells.filter (!·.lineage.isEmpty)).length = 576 := by decide +kernel
 theorem with_markers : (cells.filter (!·.markers.isEmpty)).length = 379 := by decide +kernel
-theorem with_functions : (cells.filter (!·.functions.isEmpty)).length = 264 := by decide +kernel
+theorem with_functions : (cells.filter (!·.functions.isEmpty)).length = 272 := by decide +kernel
 theorem with_all : (cells.filter fun c => !c.lineage.isEmpty && !c.markers.isEmpty && !c.functions.isEmpty).length =
-    196 := by decide +kernel
+    204 := by decide +kernel
 theorem with_paper : (cells.filter (hasPaper ·.lineage)).length = 389 := by decide +kernel
-theorem with_all_paper : (cells.filter Cell.withPaper).length = 175 := by decide +kernel
-theorem with_all_paper_no_mouse : (cells.filter Cell.withPaperNoMouse).length = 147 :=
+theorem with_all_paper : (cells.filter Cell.withPaper).length = 183 := by decide +kernel
+theorem with_all_paper_no_mouse : (cells.filter Cell.withPaperNoMouse).length = 152 :=
   by decide +kernel
 
 end BioLean.Immune.CL
