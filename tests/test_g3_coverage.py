@@ -136,27 +136,29 @@ def test_real_repo_g3_baseline() -> None:
     # 3 more treatments; links with a first sound quote gain a statement (86 in all). G3.10f reads reviews for the
     # symptoms one paper short and adds cytokines to CRP and JAK/STAT to ESR: abnormal joint morphology, CRP (both
     # links) and synovitis join; on them destruction, cellular heterogeneity, JAK/STAT and the autoimmune response chain.
+    # G3.8f adds the remaining 8 curated GO-placed genes and 4 second-step links (11 new genes join: 16 to 27 of 72;
+    # symptoms 13 of 36 are now the lowest share).
     ra = by_slug["rheumatoid_arthritis"]
     assert ra.has_model is True
     assert ra.all_checklists_imported is True
-    assert ra.lowest_share == 16 / 72  # genes (G3.8d); symptoms 13 of 45 since G3.10f, 13 of 36 since D6
+    assert ra.lowest_share == 13 / 36  # symptoms (G3.10f, D6); genes 27 of 72 since G3.8f
     in_model = {
         k: len(c.covered_items) + len(c.mapped_uncovered_items) for k, c in ra.checklists.items()
     }
     assert {k: (c.covered, c.total) for k, c in ra.checklists.items()} == {
         "symptoms": (13, 36),  # D6: psoriasis-related JIA's own signs off
-        "genes": (16, 72),
+        "genes": (27, 72),
         "treatments": (26, 33),  # D6: 22 drugs resting on a DailyMed label alone off, 7 of them joined
         "steps": (13, 16),
     }
     assert ra.checklists["symptoms"].unfiltered_total == 50
-    assert in_model == {"symptoms": 24, "genes": 22, "treatments": 33, "steps": 16}
+    assert in_model == {"symptoms": 24, "genes": 30, "treatments": 33, "steps": 16}
     assert ra.readouts is not None
-    # 16 symptom statements (5 G3.10b, 11 more G3.10d), 46 gene or treatment statements (G3.8c) and 10 step statements
-    # (G3.10c, all at the bar); G3.10f adds 2 symptom statements (joint swelling's first quote, cytokines to CRP;
-    # JAK/STAT to ESR has no quote). Skeleton's `UnsignedLink.statement` is a function, not a link.
-    assert ra.readouts.statement_count == 88
-    assert ra.readouts.qualifying_link_count == 73
+    # 16 symptom statements (5 G3.10b, 11 more G3.10d), 46 gene or treatment statements (G3.8c), 10 step statements
+    # (G3.10c, all at the bar), 2 symptom statements (G3.10f), plus G3.8d and G3.8f gene/treatment statements (99 in all).
+    # Skeleton's `UnsignedLink.statement` is a function, not a link.
+    assert ra.readouts.statement_count == 99
+    assert ra.readouts.qualifying_link_count == 84
     assert ra.readouts.unsigned_link_count == 12
 
     # G3.1b filled MS from DisMech phenotypes and Open Targets genes.

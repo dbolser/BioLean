@@ -1122,7 +1122,8 @@
       },
       "seed_pmids": [
         "12794819"
-      ]
+      ],
+      "query_filter": "PUB_TYPE:review"
     },
     {
       "id": "G-TYK2",
@@ -1205,7 +1206,8 @@
         "name": "gene_PADI2_mucosa",
         "text": "PADI2 raises mucosal citrullination",
         "claim": ".effect g_padi2 .pos (.phenotype s_mucosalOriginsAndDysbiosis)"
-      }
+      },
+      "query_filter": "PUB_TYPE:review"
     },
     {
       "id": "G-IRF4",
@@ -1431,6 +1433,214 @@
         "text": "EOMES raises leukocyte activation",
         "claim": ".effect g_eomes .pos (.process s_synovialCellularHeterogeneity)"
       }
+    },
+    {
+      "id": "G-AIRE",
+      "checklist": "genes",
+      "item_id": "HGNC:360",
+      "item_label": "AIRE",
+      "go_step": "1",
+      "agent": "AIRE (autoimmune regulator)",
+      "effect": "lowers",
+      "target": "Autoimmune Response (T-cell activation and differentiation)",
+      "meaning": "The autoimmune regulator AIRE drives expression of tissue antigens in thymic epithelium so that autoreactive T cells are deleted; AIRE deficiency lets autoreactive T cells escape and causes autoimmunity. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with rheumatoid arthritis alone is not the link.",
+      "lean": {
+        "name": "gene_AIRE_autoimmuneResponse",
+        "text": "AIRE lowers the autoimmune response",
+        "claim": ".effect g_aire .neg (.phenotype s_autoimmuneResponse)"
+      }
+    },
+    {
+      "id": "G-CCR6",
+      "checklist": "genes",
+      "item_id": "HGNC:1607",
+      "item_label": "CCR6",
+      "go_step": "1",
+      "agent": "CCR6",
+      "effect": "raises",
+      "target": "Autoimmune Response (T-cell activation and differentiation)",
+      "meaning": "The chemokine receptor CCR6 on T-helper 17 cells responds to CCL20 and brings them into inflamed tissue such as the synovium; CCR6 deficiency or blockade lowers autoimmune inflammation (collagen-induced arthritis, EAE). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with rheumatoid arthritis alone is not the link.",
+      "lean": {
+        "name": "gene_CCR6_autoimmuneResponse",
+        "text": "CCR6 raises the autoimmune response",
+        "claim": ".effect g_ccr6 .pos (.phenotype s_autoimmuneResponse)"
+      }
+    },
+    {
+      "id": "G-FCGR2A",
+      "checklist": "genes",
+      "item_id": "HGNC:3616",
+      "item_label": "FCGR2A",
+      "go_step": "2",
+      "agent": "FCGR2A (Fc-gamma receptor IIa)",
+      "effect": "raises",
+      "target": "Inflammatory Cytokine Production (synovial cytokines)",
+      "meaning": "The activating Fc-gamma receptor IIa on monocytes, macrophages and neutrophils binds immune complexes and triggers inflammatory cytokine production (TNF, IL-1, IL-6, IL-8); blocking or lacking it lowers that production. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with rheumatoid arthritis alone is not the link.",
+      "lean": {
+        "name": "gene_FCGR2A_cytokines",
+        "text": "FCGR2A raises cytokine production",
+        "claim": ".effect g_fcgr2a .pos (.process s_inflammatoryCytokineProduction)"
+      }
+    },
+    {
+      "id": "G-IL13",
+      "checklist": "genes",
+      "item_id": "HGNC:5973",
+      "item_label": "IL13",
+      "go_step": "2",
+      "agent": "IL13 (interleukin-13)",
+      "effect": "lowers",
+      "target": "Inflammatory Cytokine Production (synovial cytokines)",
+      "meaning": "Interleukin-13 suppresses production of pro-inflammatory cytokines (TNF, IL-1 beta, IL-6, IL-12) by monocytes and macrophages; IL-13 treatment or gene transfer lowers them, including in arthritic joints. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with rheumatoid arthritis alone is not the link.",
+      "lean": {
+        "name": "gene_IL13_cytokines",
+        "text": "IL13 lowers cytokine production",
+        "claim": ".effect g_il13 .neg (.process s_inflammatoryCytokineProduction)"
+      }
+    },
+    {
+      "id": "G-MACIR",
+      "checklist": "genes",
+      "item_id": "HGNC:25052",
+      "item_label": "MACIR",
+      "go_step": "2",
+      "agent": "MACIR (C5orf30)",
+      "effect": "lowers",
+      "target": "Inflammatory Cytokine Production (synovial cytokines)",
+      "meaning": "MACIR (C5orf30) restrains inflammatory cytokine production by macrophages and synovial fibroblasts; its loss raises inflammatory cytokines and tissue damage in arthritis. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with rheumatoid arthritis alone is not the link.",
+      "lean": {
+        "name": "gene_MACIR_cytokines",
+        "text": "MACIR lowers cytokine production",
+        "claim": ".effect g_macir .neg (.process s_inflammatoryCytokineProduction)"
+      }
+    },
+    {
+      "id": "G-PTPN2",
+      "checklist": "genes",
+      "item_id": "HGNC:9650",
+      "item_label": "PTPN2",
+      "go_step": "8",
+      "agent": "PTPN2 (TC-PTP)",
+      "effect": "lowers",
+      "target": "Cytokine-mediated signalling (JAK/STAT Signaling step)",
+      "meaning": "The phosphatase PTPN2 (TC-PTP) dephosphorylates JAK1, JAK3, STAT1, STAT3 and STAT5 and so ends cytokine signalling; PTPN2 deficiency raises cytokine-induced STAT phosphorylation and signalling. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with rheumatoid arthritis alone is not the link.",
+      "lean": {
+        "name": "gene_PTPN2_cytokineSignalling",
+        "text": "PTPN2 lowers cytokine-mediated signalling",
+        "claim": ".effect g_ptpn2 .neg (.process s_jakSTATSignaling)"
+      }
+    },
+    {
+      "id": "G-TRAF3IP2",
+      "checklist": "genes",
+      "item_id": "HGNC:1343",
+      "item_label": "TRAF3IP2",
+      "go_step": "2",
+      "agent": "TRAF3IP2 (Act1)",
+      "effect": "raises",
+      "target": "Inflammatory Cytokine Production (synovial cytokines)",
+      "meaning": "The adaptor Act1, encoded by TRAF3IP2, is needed for IL-17 receptor signalling that induces inflammatory cytokines and chemokines (IL-6, CXCL1, GM-CSF); Act1 deficiency lowers IL-17-induced cytokine production. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with rheumatoid arthritis alone is not the link.",
+      "lean": {
+        "name": "gene_TRAF3IP2_cytokines",
+        "text": "TRAF3IP2 raises cytokine production",
+        "claim": ".effect g_traf3ip2 .pos (.process s_inflammatoryCytokineProduction)"
+      }
+    },
+    {
+      "id": "G-RUNX1",
+      "checklist": "genes",
+      "item_id": "HGNC:10471",
+      "item_label": "RUNX1",
+      "go_step": "2",
+      "agent": "RUNX1 (AML1)",
+      "effect": "raises",
+      "target": "Inflammatory Cytokine Production (synovial cytokines)",
+      "meaning": "The transcription factor RUNX1 (AML1) activates the genes of IL-2 and IFN-gamma in T cells; RUNX1 loss or its blockade by FOXP3 lowers their production. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with rheumatoid arthritis alone is not the link.",
+      "lean": {
+        "name": "gene_RUNX1_cytokines",
+        "text": "RUNX1 raises cytokine production",
+        "claim": ".effect g_runx1 .pos (.process s_inflammatoryCytokineProduction)"
+      },
+      "seed_pmids": [
+        "17377532"
+      ]
+    },
+    {
+      "id": "G-IL12B-autoimmune",
+      "checklist": "genes",
+      "item_id": "HGNC:5970",
+      "item_label": "IL12B",
+      "go_step": "1",
+      "agent": "IL12B (IL-12/IL-23 p40)",
+      "effect": "raises",
+      "target": "Autoimmune Response (T-cell activation and differentiation)",
+      "meaning": "IL12B encodes p40, the shared subunit of IL-12 and IL-23, which drive the T-helper 1 and T-helper 17 cells of autoimmune inflammation; mice lacking p40 resist collagen-induced arthritis and EAE, and blocking p40 lowers the autoimmune response. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with rheumatoid arthritis alone is not the link.",
+      "lean": {
+        "name": "gene_IL12B_autoimmuneResponse",
+        "text": "IL12B raises the autoimmune response",
+        "claim": ".effect g_il12b .pos (.phenotype s_autoimmuneResponse)"
+      },
+      "seed_pmids": [
+        "16482511",
+        "17888176",
+        "15657292"
+      ]
+    },
+    {
+      "id": "G-IL23R-autoimmune",
+      "checklist": "genes",
+      "item_id": "HGNC:19100",
+      "item_label": "IL23R",
+      "go_step": "1",
+      "agent": "IL23R (IL-23 receptor)",
+      "effect": "raises",
+      "target": "Autoimmune Response (T-cell activation and differentiation)",
+      "meaning": "The IL-23 receptor drives the expansion of pathogenic T-helper 17 cells in autoimmune inflammation; IL-23R deficiency or loss-of-function variants lower the autoimmune response (fewer IL-17 producing T cells, protection from arthritis, colitis or EAE). Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with rheumatoid arthritis alone is not the link.",
+      "lean": {
+        "name": "gene_IL23R_autoimmuneResponse",
+        "text": "IL23R raises the autoimmune response",
+        "claim": ".effect g_il23r .pos (.phenotype s_autoimmuneResponse)"
+      }
+    },
+    {
+      "id": "G-REL-cytokines",
+      "checklist": "genes",
+      "item_id": "HGNC:9954",
+      "item_label": "REL",
+      "go_step": "2",
+      "agent": "REL (c-Rel)",
+      "effect": "raises",
+      "target": "Inflammatory Cytokine Production (synovial cytokines)",
+      "meaning": "The NF-kB subunit c-Rel, encoded by REL, drives transcription of cytokine genes (IL-12 p40, IL-23, IL-2, GM-CSF); c-Rel-deficient cells and mice make less of them and resist collagen-induced arthritis. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with rheumatoid arthritis alone is not the link.",
+      "lean": {
+        "name": "gene_REL_cytokines",
+        "text": "REL raises cytokine production",
+        "claim": ".effect g_rel .pos (.process s_inflammatoryCytokineProduction)"
+      },
+      "seed_pmids": [
+        "39857264",
+        "40562870",
+        "22065573"
+      ]
+    },
+    {
+      "id": "G-ETS1-bcells",
+      "checklist": "genes",
+      "item_id": "HGNC:3488",
+      "item_label": "ETS1",
+      "go_step": "11",
+      "agent": "ETS1",
+      "effect": "lowers",
+      "target": "B Cell and Plasma Cell Responses (B-cell differentiation into antibody-secreting plasma cells)",
+      "meaning": "The transcription factor ETS1 restrains B-cell activation and differentiation into antibody-secreting plasma cells; ETS1-deficient B cells become plasma cells and make autoantibodies. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. The quote itself must name the gene or its protein and the step, and say that changing the gene changes the step. Genetic association with rheumatoid arthritis alone is not the link.",
+      "lean": {
+        "name": "gene_ETS1_bCells",
+        "text": "ETS1 lowers B cell and plasma cell responses",
+        "claim": ".effect g_ets1 .neg (.phenotype s_bCellAndPlasmaCellResponses)"
+      },
+      "seed_pmids": [
+        "42095075"
+      ]
     }
   ]
 }

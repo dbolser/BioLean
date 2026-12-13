@@ -1283,3 +1283,68 @@ Rerun (cached): G3.12e's commands with `--ids` set to the 9 links above
 (`renalMicrovascularThrombosis__proteinuria,renalMicrovascularThrombosis__hematuria,complementDysregulation_decreasedC3,complementDysregulation_reducedComplement,complementDysregulation_decreasedFactorB,maha_abnormalLDH,aki_increasedBUN,aki_anuria,aki_metabolismAbnormality`,
 `--max-papers 48 --keep-earlier`) and `--ids G-DGKE --max-papers 48 --keep-earlier` on the join links; then the Opus
 check, `skeleton_chains.py`, `render_joins.py` and `g3.py` as there.
+
+## G3.8f: rheumatoid arthritis, the other GO-placed genes
+
+**RA genes 16 to 27 of 72 (22.2 to 37.5 percent); RA lowest share 22.2 (genes) to 36.1 percent (symptoms, 13 of 36).**
+Symptoms (13 of 36), treatments (26 of 33) and steps (13 of 16) are unchanged (denominators under PR 102's checklist
+rules).
+
+**Links.** 8 new gene entities in `JoinEntities.lean` for the remaining curated GO-placed genes in `gene_steps.tsv`
+(AIRE, CCR6 on step 1; FCGR2A, IL13, MACIR, TRAF3IP2, RUNX1 on step 2; PTPN2 on step 8), plus 4 second-step links for
+genes left short or empty at 48 papers in G3.8d (IL12B and IL23R on step 1, autoimmune response; REL on step 2,
+cytokines; ETS1 on step 11, B cell and plasma cell responses), and `query_filter: PUB_TYPE:review` on G-IL6R and
+G-PADI2 (14 links in all).
+
+**Search (2026-12-13), pending route:** Opus 5.5 wrote queries and extracted quotes across all 14 links (up to 48
+papers each); Haiku 5.5 checked 13 links and Gemini 4 Neon checked the final 5 calls of `G-ETS1-bcells`. All 78
+sound quotes across the 14 links were reviewed by Gemini 4 Neon against the strict checker rules (`joins/rejected.tsv`,
+6 new quote-level rejections: a speculative radiofrequency hypothesis quote for AIRE, "inflammation-related genes"
+without naming cytokines for TRAF3IP2, two MyD88-knockout quotes for IL12B-autoimmune, and two IL6R quotes that did not
+name JAK/STAT signalling).
+
+| link | step | papers read | sound for (papers) | sound against | bar |
+|---|---|---|---|---|---|
+| `G-AIRE` (AIRE lowers autoimmune response) | 1 | 39 | 13 (11) | 0 | yes |
+| `G-PTPN2` (PTPN2 lowers JAK/STAT signalling) | 8 | 40 | 17 (11) | 0 | yes |
+| `G-REL-cytokines` (REL raises cytokine production) | 2 | 41 | 7 (6) | 0 | yes |
+| `G-FCGR2A` (FCGR2A raises cytokine production) | 2 | 48 | 5 (4) | 0 | yes |
+| `G-ETS1-bcells` (ETS1 lowers B cell and plasma cell responses) | 11 | 41 | 5 (4) | 0 | yes |
+| `G-CCR6` (CCR6 raises autoimmune response) | 1 | 48 | 4 (3) | 2 | yes |
+| `G-TRAF3IP2` (TRAF3IP2 raises cytokine production) | 2 | 43 | 4 (3) | 0 | yes |
+| `G-RUNX1` (RUNX1 raises cytokine production) | 2 | 48 | 3 (3) | 1 | yes |
+| `G-IL12B-autoimmune` (IL12B raises autoimmune response) | 1 | 50 | 3 (3) | 0 | yes |
+| `G-IL6R` (IL6R raises JAK/STAT signalling) | 8 | 49 | 4 (3) | 0 | yes |
+| `G-PADI2` (PADI2 raises mucosal citrullination) | 12 | 43 | 2 (2) | 0 | yes |
+| `G-IL23R-autoimmune` (IL23R raises autoimmune response) | 1 | 40 | 1 (1) | 0 | no |
+| `G-IL13` (IL13 lowers cytokine production) | 2 | 48 | 0 (0) | 1 | no |
+| `G-MACIR` (MACIR lowers cytokine production) | 2 | 39 | 0 (0) | 0 | no |
+
+- **Joined (11 new genes):** AIRE, CCR6, ETS1, FCGR2A, IL12B, IL6R, PADI2, PTPN2, REL, RUNX1, TRAF3IP2. `Joins.lean`
+  now has 32 joins and `Chains.lean` has 113 gene chains (up from 69), with 7 gene chains through a step link (PADI2
+  now reaches ACPA, rheumatoid factor, vasculitis and low neutrophil count through mucosal dysbiosis and
+  hypercitrullination at the bar).
+- **Still unjoined (3 of the 30 linked genes):** IL23R (1 paper on step 1, 1 on step 2), IL13 (0 for, 1 against in nasal
+  epithelial cells), MACIR (0 for; 3 quotes turned down as association or neighbouring target). The other 42 checklist
+  genes reach no step by curated GO annotation (4 are IEA-only in `gene_steps.tsv`: CD226, CLNK, IL2RA, RASGRP1).
+- **Cautions.** PADI2's second quote (PMID 42960441, IPF review) names smoking upregulating PAD2 and PAD4 together to
+  enhance lung protein citrullination. CCR6 (2 against, EAE Treg recruitment and IL-23 ear inflammation) and RUNX1
+  (1 against, RA-FLS overexpression suppressing IL-6/IL-1β) carry sound opposing evidence. Europe PMC was timing out
+  during the final step, so a separate `joins-opus/` batch recheck was not run; all 78 quotes were reviewed directly
+  by Gemini 4 Neon.
+
+Rerun (cached):
+
+    L=data/evidence/rheumatoid_arthritis_join_links.json; D=data/evidence/rheumatoid_arthritis/joins
+    uv run python scripts/evidence/link_evidence.py run --links $L --out $D \
+        --searcher-model opus --checker-model haiku --max-papers 48 --rejected $D/rejected.tsv --pending FILE \
+        --ids G-AIRE,G-CCR6,G-FCGR2A,G-IL13,G-MACIR,G-PTPN2,G-TRAF3IP2,G-RUNX1,G-IL12B-autoimmune,G-IL23R-autoimmune,G-REL-cytokines,G-ETS1-bcells,G-IL6R,G-PADI2 \
+        --lean BioLean/Lib/Diseases/RheumatoidArthritis/JoinStatements.lean
+    uv run python scripts/diseases/render_joins.py $L BioLean/Lib/Diseases/RheumatoidArthritis/JoinStatements.lean \
+        BioLean/Lib/Diseases/RheumatoidArthritis/Joins.lean
+    uv run python scripts/diseases/render_step_chains.py \
+        --steps data/evidence/rheumatoid_arthritis_step_links.json BioLean/Lib/Diseases/RheumatoidArthritis/StepStatements.lean \
+        --symptoms data/evidence/rheumatoid_arthritis_symptom_links.json BioLean/Lib/Diseases/RheumatoidArthritis/SymptomStatements.lean \
+        --joins $L BioLean/Lib/Diseases/RheumatoidArthritis/JoinStatements.lean \
+        --out BioLean/Lib/Diseases/RheumatoidArthritis/Chains.lean
+    uv run python scripts/coverage/g3.py --disease rheumatoid_arthritis
