@@ -1994,3 +1994,82 @@ papers read, 155 quotes (67 papers), all found word for word (122 in full text).
         --checker-model opus --lean BioLean/Lib/Diseases/Adrenoleukodystrophy/Statements.lean --pending FILE
     uv run python scripts/diseases/skeleton_chains.py data/evidence/adrenoleukodystrophy_links.json \
         BioLean/Lib/Diseases/Adrenoleukodystrophy/Statements.lean BioLean/Lib/Diseases/Adrenoleukodystrophy/Chains.lean
+
+## G3.17k: type 2 diabetes genes beyond curated GO
+
+**No import places materially more genes. The checklist is too wide for a mechanism model, and that is Dan's call
+(TODO.md, "Blocked on Dan").** 207 of 243 type 2 diabetes checklist genes have no join link. Every route the board
+named was measured on those genes and the same 13 steps (`scripts/diseases/gene_routes.py`, GO release 2026-08-05,
+Reactome 98; no paper search, no model call).
+
+| route | genes placed, of 243 | new among the 207 |
+|---|---:|---:|
+| curated GO (the baseline, `gene_steps.py`) | 43 | 7 (the 7 G3.17a left out by hand) |
+| electronic (IEA) GO let in | 45 | 2 (SLC2A2, HNF1B) |
+| Reactome, the protein's own reactions and lowest pathways mapped to GO | 6 | 2 (SLC2A2, GLP1R) |
+| Reactome, every pathway above them too | 11 | 2 (the same) |
+| GO-CAM, an activity the protein enables is part of a step process | 4 (2 citing a paper) | 1 (GLP1R) |
+| GO-CAM, the protein only shares a model with a step process | 4 | 1 (GLP1R) |
+| **all of the above together** | **46** | **3 (SLC2A2, HNF1B, GLP1R)** |
+| curated GO with broad step processes let in (inflammatory response, protein transport) | 59 | 16 |
+
+- **Reactome, GO-CAM and IEA add 3 genes of 207 (1.4 percent).** All 3 are real beta-cell biology on steps 5 and 11
+  (insulin secretion, incretin axis), so link them (G3.17n). The gene ceiling moves from 36 to 39 of 243 (16.0
+  percent).
+- **Loosening the breadth cut is not a route.** Its 16 genes reach a step only through a process more than 1 percent
+  of human proteins share: APOE and IL13 on adipose inflammation by "inflammatory response", TFRC and SSR1 on GLUT4
+  uptake by "protein transport". Those are the placements the cut exists to stop.
+- **No new step would help either.** The 197 genes no route places are spread thin: with `--terms 40`, no specific
+  process holds more than 9 of them, and the top ones are developmental growth, cell junction assembly, synapse
+  organisation, cell cycle and pigmentation, not diabetes. 20 of the 207 have no curated process annotation at all.
+
+**Why: 216 of the 243 genes are on the checklist by a GWAS locus alone.** Open Targets' genetic association score
+mixes two kinds of evidence (`scripts/diseases/gene_sources.py`, `data/diseases/joins/gene_sources.tsv`, the live
+release on 2026-12-13). A GWAS credible set names a locus and Open Targets picks the likeliest gene at it; nothing
+says what the gene does. The other sources are about the gene itself: rare coding variants (gene burden, ClinVar)
+and curated Mendelian disease (Genomics England, Gene2Phenotype, UniProt, Orphanet, ClinGen).
+
+| type 2 diabetes genes | on the checklist | placed by curated GO | placed by any strict route | joined now (2 papers) |
+|---|---:|---:|---:|---:|
+| evidence about the gene itself | 27 | 16 (59.3 percent) | 19 (70.4) | 9 (33.3) |
+| GWAS locus alone | 216 | 27 (12.5 percent) | 27 | 5 |
+
+A higher score cut does not separate them: curated GO places 21 of 130 genes scoring 0.7 to 0.8, 13 of 89 at 0.8 to
+0.9, and 9 of 24 at 0.9 or more (37.5 percent). The 8 gene-level genes no route places (ADAMTS9, CDKAL1, GIGYF1,
+KCNQ1, KSR2, PAM, PAX4, SLC16A11) all have diabetes papers and are few enough to place by hand; 200 locus genes are
+not.
+
+**It applies to every large disease D12 covers**, though unevenly. Routes first, then the evidence split:
+
+| disease | genes | curated GO | all strict routes | new on genes with no link | gene-level genes | of those, curated GO | GWAS locus alone | of those, curated GO |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Type 2 diabetes | 243 | 43 | 46 | 3 | 27 | 16 | 216 | 27 |
+| Coronary artery disease | 154 | 36 | 53 | 17 | 9 | 7 | 145 | 29 |
+| Asthma | 124 | 31 | 33 | 1 | 2 | 1 | 122 | 30 |
+| Rheumatoid arthritis | 72 | 26 | 32 | 4 | 6 | 3 | 66 | 23 |
+| Colorectal cancer | 55 | 22 | 23 | 1 | 38 | 16 | 17 | 6 |
+| Alzheimer's disease | 51 | 28 | 29 | 1 | 12 | 10 | 39 | 18 |
+| Parkinson's disease | 39 | 24 | 24 | 0 | 20 | 14 | 19 | 10 |
+| Type 1 diabetes | 31 | 5 | 5 | 0 | 5 | 0 | 26 | 5 |
+| Multiple sclerosis | 15 | 9 | 9 | 0 | 2 | 1 | 13 | 8 |
+| **All 9** | **784** | **224** | **254** | **27** | **121** | **68 (56.2 percent)** | **663** | **156 (23.5)** |
+
+- **The other routes add 27 genes of 784, 17 of them in coronary artery disease**, and those 17 are weak: they come
+  from Reactome's top-level "Extracellular matrix organization" and "Hemostasis" (chymotrypsin CTRB1 on plaque
+  formation, the sodium pump subunit ATP1B1 on thrombosis). Read each before linking; expect few to survive.
+- **A gene-level checklist would be thin for immune diseases:** asthma 2 genes, multiple sclerosis 2, type 1
+  diabetes 5 (none placed), rheumatoid arthritis 6. Their known mechanism genes (IL33, TSLP, IL2RA) are GWAS-only in
+  Open Targets and curated GO still places 23 to 30 of them. A middle rule, a GWAS gene also counts when a mouse
+  model (IMPC) or a drug target with clinical precedence (Open Targets' ChEMBL evidence: approved or in trial; the data
+  do not say which) backs it, gives 225 genes across the 9 diseases, 118 of them placed by curated GO (52.4 percent;
+  131 by any strict route): type 2 diabetes 53 (22 by curated GO, 25 by any strict route), rheumatoid arthritis 33
+  (18, 22), asthma 15 (10, 11).
+
+**Recommendation.** Build no Reactome, GO-CAM or IEA gene route: curated GO already holds what they know. Link type 2
+diabetes's 3 extra genes by hand. Ask Dan to narrow the gene checklist to genes with evidence about the gene itself
+and show the GWAS-locus genes beside the share, as D1 already does for a gene's own GWAS association; no import can
+place 216 locus genes, and a mechanism model should not be scored on mechanisms nobody has found.
+
+    uv run python scripts/diseases/gene_routes.py                             # offline after the first run
+    uv run python scripts/diseases/gene_routes.py type_2_diabetes --terms 40  # processes of the unplaced genes
+    uv run python scripts/diseases/gene_sources.py                            # Open Targets, needs the network

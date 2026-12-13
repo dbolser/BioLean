@@ -50,7 +50,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - G3.15b Gaucher disease only: Opus (personal), delegated thread, started 2026-12-13 17:1x UTC.
 - G2.17e batch 3 (next 25-30 CL-marker cells): Neon, delegated thread, started 2026-12-13 16:3x UTC.
 - G3.17f Parkinson's 10 new GO-placed genes: Opus (personal), delegated thread, started 2026-12-13 16:5x UTC.
-- G3.17k Type 2 diabetes genes beyond curated GO: Fable (personal), delegated thread, started 2026-12-13 17:0x UTC.
 
 ## Ready
 
@@ -111,10 +110,14 @@ Each goal needs a measure that a script can compute. The measures below are prop
   PNPLA3, PTPN22, IL12B need adipose inflammation; FBXW7, WIPI1 on mitochondrial dysfunction); HNF4A, MTNR1B, WFS1
   and NKX6-1 are strong biology that 12 papers missed. Try 24 to 48 papers or a second step (HNF4A, NKX6-1, WFS1 on
   beta-cell insulin secretion, step 5) before dropping. The gene ceiling is 36 of 243 (14.8 percent) by curated GO.
-- **G3.17k Type 2 diabetes genes beyond curated GO** (design, step out; from G3.17a). 207 of 243 checklist genes
-  reach no step by curated GO, so genes stay type 2 diabetes's lowest share below 15 percent. Ask (rule 4): would
-  Reactome pathway membership, GO-CAM models or IEA placements (2 genes) place more, or is the checklist (Open Targets
-  at 0.7, D12) too wide for a mechanism model? Possibly a question for Dan.
+- **G3.17n Type 2 diabetes: link the 3 genes the other routes place** (tiny; from G3.17k). SLC2A2 and HNF1B (IEA
+  GO) and GLP1R (Reactome and GO-CAM) reach steps 5 and 11 (insulin secretion, incretin axis); curated GO misses them.
+  `gene_steps.py links` takes curated rows only, so add them as hand links (as G3.8c's), then search at 12 papers.
+  Ceiling moves from 36 to 39 of 243. `data/diseases/joins/gene_routes.tsv` has the steps per route.
+- **G3.17o Coronary artery disease: read the 17 genes the other routes newly place** (tiny; from G3.17k). 14 come
+  only through Reactome's top-level "Extracellular matrix organization" and "Hemostasis" (CTRB1, ATP1B1, PDE5A, ...);
+  ANGPTL4 by IEA GO only; FBN2 and HTRA1 also by lower Reactome pathways. Expect few to be real. Keep the ones a paper could support, as hand links beside G3.17b's 36. Do not build a
+  Reactome gene route: across 9 large diseases it adds 27 genes of 784 (`docs/g3-joins.md`, "G3.17k").
 - **G3.17m Register every disease's join links file at once** (code, small; step out, from the G3.17b, d, e, g, h
   pattern). Five Ready tasks each start with "register the join links file first (as G3.8c)". Do it once for coronary
   artery disease, Alzheimer's, colorectal cancer, multiple sclerosis and type 1 diabetes (or make registration
@@ -596,6 +599,16 @@ Any time:
 
 ## Blocked on Dan
 
+- **Is the gene checklist too wide for a mechanism model? (G3.17k)** No import fixes type 2 diabetes genes:
+  Reactome, GO-CAM and IEA GO together place 3 more of the 207 unlinked genes. The cause is D12's list: 216 of 243
+  genes are there by a GWAS locus alone (Open Targets guesses the gene; curated GO places 27, 12.5 percent), 27 by
+  evidence about the gene itself (rare coding variants or Mendelian disease; 16 placed, 9 joined now). Across the 9
+  large diseases: 663 of 784 genes are locus-only. Options: (a) keep D12; type 2 diabetes genes stop near 16 percent
+  and the disease can never count. (b) Checklist = genes with gene-level evidence, locus-only genes shown beside the
+  share: type 2 diabetes 27, Parkinson's 20, colorectal 38, Alzheimer's 12, CAD 9, RA 6, type 1 diabetes 5, asthma 2,
+  MS 2 (thin for the immune diseases). (c) As (b), plus a locus gene backed by a mouse model or a drug target with
+  clinical precedence (approved or in trial; Open Targets does not say which): 225 genes, type 2 diabetes 53, RA 33, asthma 15. Recommendation: (b), or (c) if 2 genes is too few for
+  asthma and MS. Tables in `docs/g3-joins.md`, "G3.17k"; per-gene data in `data/diseases/joins/gene_sources.tsv`.
 - **May a disease's symptom list join a mechanism to a symptom? (G3.8n)** Asthma papers say "asthma is characterised
   by episodes of airway narrowing leading to ... wheeze, shortness of breath, chest tightness and cough" (PMID
   32317829). The checker turns such sentences down as about the disease as a whole, which keeps every asthma symptom
@@ -693,6 +706,13 @@ file (commit before this one) and the docs named there.
 
 ## Done (last 7 days)
 
+- 2026-12-13 pull request 131 (G3.17k, Fable 5.2): **no import places type 2 diabetes's unlinked genes: Reactome,
+  GO-CAM and IEA GO together add 3 of 207** (SLC2A2, HNF1B, GLP1R; curated GO 43 of 243, all strict routes 46). Across
+  the 9 large diseases with a gene list they add 27 of 784, 17 of them weak (CAD, Reactome top-level pathways). Broad
+  step processes would add 16, all spurious. Cause: 216 of the 243 genes are on D12's list by a GWAS locus alone (27
+  placed, 12.5 percent); the 27 with evidence about the gene itself are 59.3 percent placed. No G3 share moves.
+  `scripts/diseases/gene_routes.py`, `gene_sources.py`; `docs/g3-joins.md`, "G3.17k". Next: G3.17n, G3.17o, and
+  Dan's call on the checklist (Blocked on Dan).
 - 2026-12-13 pull request 132 (G3.15b, Opus 5.5): **adrenoleukodystrophy searched: steps 0 to 3 of 10, symptoms 0
   to 2 of 92**; gene and treatment stay 0 (need join links), so the lowest share stays 0. 547 papers, 155 quotes; Opus
   kept 36 on 15 of 23 links. One chain reaches the checklist (ABCD1 defect, VLCFA, adrenocortical dysfunction, then
