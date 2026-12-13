@@ -5,12 +5,12 @@ aqa-3.7.1-1.c	3.7.1-1	.rel #part @genotype @allele	A genotype is made up of the 
 aqa-3.7.1-2.a	3.7.1-2	.rel #char @organisms @organism_phenotype	Every organism has a phenotype
 aqa-3.7.1-2.b	3.7.1-2	.rel #formed @organism_phenotype @gene_expression	The phenotype comes from the expression of the genes
 aqa-3.7.1-2.c	3.7.1-2	.rel #detby @organism_phenotype @genotype	The phenotype depends on the genotype
-aqa-3.7.1-2.d	3.7.1-2	.rel #detby @organism_phenotype @environment	The phenotype depends on the environment
-aqa-3.7.1-2.e	3.7.1-2	.rel #formed @organism_phenotype @gxe_interaction	The phenotype comes from the genotype interacting with the environment
+aqa-3.7.1-2.d	3.7.1-2;3.7.3-9	.rel #detby @organism_phenotype @environment	The phenotype depends on the environment
+aqa-3.7.1-2.e	3.7.1-2;3.7.3-9	.rel #formed @organism_phenotype @gxe_interaction	The phenotype comes from the genotype interacting with the environment
 aqa-3.7.1-2.f	3.7.1-2	.rel #hasp @gxe_interaction @genotype	The interaction involves the genotype
-aqa-3.7.1-2.g	3.7.1-2	.rel #hasp @gxe_interaction @environment	The interaction involves the environment
-aqa-3.7.1-2.h	3.7.1-2	.rel #part @gxe_interaction @gene_expression	The interaction includes gene expression
-aqa-3.7.1-3.a	3.7.1-3	.quant .some (.rel #char @gene @multiple_alleles)	Some genes have many alleles
+aqa-3.7.1-2.g	3.7.1-2;3.7.3-9	.rel #hasp @gxe_interaction @environment	The interaction involves the environment
+aqa-3.7.1-2.h	3.7.1-2;3.7.3-9	.rel #part @gxe_interaction @gene_expression	The interaction includes gene expression
+aqa-3.7.1-3.a	3.7.1-3;3.7.1-6	.quant .some (.rel #char @gene @multiple_alleles)	Some genes have many alleles
 aqa-3.7.1-3.b	3.7.1-3	.rel #loc @allele @locus	An allele sits at a locus, the locus of its gene
 aqa-3.7.1-4.a	3.7.1-4	.quant .some (.rel #char @allele @dominant)	Some alleles are dominant
 aqa-3.7.1-4.b	3.7.1-4	.quant .some (.rel #char @allele @recessive)	Some alleles are recessive
@@ -35,38 +35,38 @@ aqa-3.7.2-2.d	3.7.2-2	.rel #cap @population @interbreeding	The members of a popu
 aqa-3.7.2-2.e	3.7.2-2	.rel #isa @interbreeding @mating	Interbreeding is mating
 aqa-3.7.3-1.a	3.7.3-1	.quant .some (.rel #char @population @wide_phenotypic_variation)	Some populations vary widely in phenotype
 aqa-3.7.3-1.a2	3.7.3-1	.rel #isa @wide_phenotypic_variation @phenotypic_variation	A wide range of variation in phenotype is variation in phenotype
-aqa-3.7.3-1.b	3.7.3-1	.effect @genetic_variation .pos (.phenotype @phenotypic_variation)	Genetic variation adds phenotypic variation
-aqa-3.7.3-1.c	3.7.3-1	.effect @environmental_variation .pos (.phenotype @phenotypic_variation)	Differences in environment add phenotypic variation
-aqa-3.7.3-1.d	3.7.3-1	.effect @gene_mutation .pos (.phenotype @genetic_variation)	Mutation adds genetic variation
+aqa-3.7.3-1.b	3.7.3-1;3.4.4-3;3.4.4-10;3.7.3-11	.effect @genetic_variation .pos (.phenotype @phenotypic_variation)	Genetic variation adds phenotypic variation
+aqa-3.7.3-1.c	3.7.3-1;3.7.3-11	.effect @environmental_variation .pos (.phenotype @phenotypic_variation)	Differences in environment add phenotypic variation
+aqa-3.7.3-1.d	3.7.3-1;3.4.4-3;3.4.4-10;3.7.3-11;3.7.3-12	.effect @gene_mutation .pos (.phenotype @genetic_variation)	Mutation adds genetic variation
 aqa-3.7.3-1.e	3.7.3-1	.quant .most (.rel #formed @genetic_variation @gene_mutation)	Mutation is the main source of genetic variation
-aqa-3.7.3-1.f	3.7.3-1	.effect @meiosis .pos (.phenotype @genetic_variation)	Meiosis adds genetic variation
-aqa-3.7.3-1.g	3.7.3-1	.effect (@fertilisation.refine #char @random) .pos (.phenotype @genetic_variation)	Random fertilisation adds genetic variation
+aqa-3.7.3-1.f	3.7.3-1;3.7.3-11	.effect @meiosis .pos (.phenotype @genetic_variation)	Meiosis adds genetic variation
+aqa-3.7.3-1.g	3.7.3-1;3.7.3-11	.effect (@fertilisation.refine #char @random) .pos (.phenotype @genetic_variation)	Random fertilisation adds genetic variation
 aqa-3.7.3-1.h	3.7.3-1	.rel #part @sexual_reproduction @meiosis	Sexual reproduction includes meiosis
 aqa-3.7.3-1.i	3.7.3-1	.rel #part @sexual_reproduction @fertilisation	Sexual reproduction includes fertilisation
 aqa-3.7.3-1.j	3.7.3-1	.rel #in @fertilisation @gamete	Fertilisation joins gametes
-aqa-3.7.3-2.a	3.7.3-2	.rel #isa @natural_selection @differential_survival	Natural selection is differential survival and reproduction
-aqa-3.7.3-2.b	3.7.3-2	.effect @predation .pos (.process @differential_survival)	Predation brings about differential survival and reproduction
-aqa-3.7.3-2.c	3.7.3-2	.effect @disease .pos (.process @differential_survival)	Disease brings about differential survival and reproduction
-aqa-3.7.3-2.d	3.7.3-2	.effect @competition .pos (.process @differential_survival)	Competition for the means of survival brings about differential survival and reproduction
+aqa-3.7.3-2.a	3.7.3-2;3.4.4-3	.rel #isa @natural_selection @differential_survival	Natural selection is differential survival and reproduction
+aqa-3.7.3-2.b	3.7.3-2;3.4.4-3;3.4.4-10	.effect @predation .pos (.process @differential_survival)	Predation brings about differential survival and reproduction
+aqa-3.7.3-2.c	3.7.3-2;3.4.4-3	.effect @disease .pos (.process @differential_survival)	Disease brings about differential survival and reproduction
+aqa-3.7.3-2.d	3.7.3-2;3.4.4-3	.effect @competition .pos (.process @differential_survival)	Competition for the means of survival brings about differential survival and reproduction
 aqa-3.7.3-2.e	3.7.3-2	.rel #isa @competition @competition_general	Competition for the means of survival is competition
 aqa-3.7.3-3.a	3.7.3-3	.quant .most (.effect (@organism_phenotype.refine #char @advantageous) .pos (.phenotype @offspring_number))	An organism whose phenotype gives a selective advantage is likely to have more offspring
 aqa-3.7.3-3.a2	3.7.3-3	.quant .most (.rel #detby (@organism_phenotype.refine #char @advantageous) (@allele.refine #char @advantageous))	An advantageous phenotype usually comes from a favourable allele
 aqa-3.7.3-3.b	3.7.3-3	.quant .most (.mediatedBy (@organism_phenotype.refine #char @advantageous) .pos (.process (@allele_inheritance.refine #hasp (@allele.refine #char @advantageous))) (.phenotype @offspring_number))	Through those offspring it passes its favourable alleles on to the next generation
-aqa-3.7.3-3.c	3.7.3-3	.rel #char @population @gene_pool	A population has a gene pool
-aqa-3.7.3-3.d	3.7.3-3	.rel #part @gene_pool @allele	A gene pool is made up of alleles
-aqa-3.7.3-3.e	3.7.3-3	.rel #char (@allele.refine #partof @gene_pool) @allele_frequency	Each allele in a gene pool has a frequency
+aqa-3.7.3-3.c	3.7.3-3;3.7.3-10	.rel #char @population @gene_pool	A population has a gene pool
+aqa-3.7.3-3.d	3.7.3-3;3.7.3-10	.rel #part @gene_pool @allele	A gene pool is made up of alleles
+aqa-3.7.3-3.e	3.7.3-3;3.7.3-8;3.7.3-10	.rel #char (@allele.refine #partof @gene_pool) @allele_frequency	Each allele in a gene pool has a frequency
 aqa-3.7.3-3.f	3.7.3-3	.effect @differential_survival .pos (.phenotype @adv_allele_frequency)	Differential reproductive success raises the frequency of the favourable allele in the gene pool
 aqa-3.7.3-3.g	3.7.3-3;3.7.3-5	.effect @differential_survival .pos (.process @allele_freq_change)	Differential reproductive success changes allele frequencies
-aqa-3.7.3-5.a	3.7.3-5	.rel #isa @evolution @allele_freq_change	Evolution is a change in the allele frequencies of a population
-aqa-3.7.3-5.b	3.7.3-5	.rel #isa @allele_freq_change @evolution	A change in the allele frequencies of a population is evolution
-aqa-3.7.3-5.c	3.7.3-5	.rel #occurs @evolution @population	Evolution happens in a population
-aqa-3.7.3-6.a	3.7.3-6	.effect @reproductive_isolation .pos (.process @gene_pool_divergence)	Reproductive separation of two populations lets differences build up in their gene pools
+aqa-3.7.3-5.a	3.7.3-5;3.7.2-3	.rel #isa @evolution @allele_freq_change	Evolution is a change in the allele frequencies of a population
+aqa-3.7.3-5.b	3.7.3-5;3.7.2-3	.rel #isa @allele_freq_change @evolution	A change in the allele frequencies of a population is evolution
+aqa-3.7.3-5.c	3.7.3-5;3.7.2-3	.rel #occurs @evolution @population	Evolution happens in a population
+aqa-3.7.3-6.a	3.7.3-6;3.7.3-7;3.7.3-11;3.7.3-12	.effect @reproductive_isolation .pos (.process @gene_pool_divergence)	Reproductive separation of two populations lets differences build up in their gene pools
 aqa-3.7.3-6.b	3.7.3-6	.rel #hasp @gene_pool_divergence @gene_pool	The differences are in the gene pools
-aqa-3.7.3-6.c	3.7.3-6	.effect @gene_pool_divergence .pos (.phenotype @reproductive_incompatibility)	The genetic differences can make members unable to interbreed and produce fertile offspring
-aqa-3.7.3-6.d	3.7.3-6	.mediatedBy @gene_pool_divergence .pos (.process @speciation) (.phenotype @reproductive_incompatibility)	A new species arises when the genetic differences make the populations unable to interbreed to give fertile offspring
-aqa-3.7.3-6.e	3.7.3-6	.rel #out @speciation @new_species	Speciation gives a new species
-aqa-3.7.3-6.f	3.7.3-6	.rel #isa @new_species @species	A new species is a species
-aqa-3.7.3-6.g	3.7.3-6	.rel #derives @new_species @species	A new species arises from an existing species
+aqa-3.7.3-6.c	3.7.3-6;3.7.3-7;3.7.3-11	.effect @gene_pool_divergence .pos (.phenotype @reproductive_incompatibility)	The genetic differences can make members unable to interbreed and produce fertile offspring
+aqa-3.7.3-6.d	3.7.3-6;3.7.3-7	.mediatedBy @gene_pool_divergence .pos (.process @speciation) (.phenotype @reproductive_incompatibility)	A new species arises when the genetic differences make the populations unable to interbreed to give fertile offspring
+aqa-3.7.3-6.e	3.7.3-6;3.7.3-7;3.7.3-11	.rel #out @speciation @new_species	Speciation gives a new species
+aqa-3.7.3-6.f	3.7.3-6;3.7.3-7	.rel #isa @new_species @species	A new species is a species
+aqa-3.7.3-6.g	3.7.3-6;3.7.3-7;3.7.3-12	.rel #derives @new_species @species	A new species arises from an existing species
 aqa-3.7.4-1.a	3.7.4-1	.rel #part @community @population	A community is made up of populations
 aqa-3.7.4-1.b	3.7.4-1	.atLeast @community @population 2	A community has at least two populations
 aqa-3.7.4-1.b2	3.7.4-1	.notRel #partof @community @species	A community is not part of one species: its populations are of different species
@@ -104,10 +104,10 @@ aqa-3.7.4-7.a	3.7.4-7	.atLeast @succession @succession_stage 2	Succession has st
 aqa-3.7.4-7.b	3.7.4-7	.rel #part @succession_stage @habitat_modification	At each stage of succession, organisms change their environment
 aqa-3.7.4-7.c	3.7.4-7	.effect (@habitat_modification.inCtx { stage := @succession }) .pos (.phenotype @suitability_others)	In succession, the change makes the environment more suitable for species with different adaptations
 aqa-3.7.4-7.d	3.7.4-7	.quant .some (.effect (@habitat_modification.refine #hasp @later_species) .neg (.phenotype @suitability_previous))	The new species may make it less suitable for the species before them
-aqa-3.7.4-7.e	3.7.4-7	.rel #part @succession @species_replacement	Succession includes one set of species replacing another
-aqa-3.7.4-7.f	3.7.4-7	.effect @suitability_others .pos (.process @species_replacement)	Species with different adaptations move in as conditions suit them
+aqa-3.7.4-7.e	3.7.4-7;3.7.4-6	.rel #part @succession @species_replacement	Succession includes one set of species replacing another
+aqa-3.7.4-7.f	3.7.4-7;3.7.4-6	.effect @suitability_others .pos (.process @species_replacement)	Species with different adaptations move in as conditions suit them
 aqa-3.7.4-8.a	3.7.4-8	.rel #isa @abiotic_modification @habitat_modification	A change organisms make to the abiotic environment is a change to their environment
-aqa-3.7.4-8.b	3.7.4-8	.quant .some (.effect @abiotic_modification .neg (.phenotype @hostility))	Changes organisms make to the abiotic environment can make it less hostile
+aqa-3.7.4-8.b	3.7.4-8;3.7.4-6	.quant .some (.effect @abiotic_modification .neg (.phenotype @hostility))	Changes organisms make to the abiotic environment can make it less hostile
 aqa-3.7.4-8.c	3.7.4-8	.quant .some (.effect @abiotic_modification .pos (.phenotype @biodiversity))	They can raise biodiversity
 aqa-3.7.4-8.d	3.7.4-8	.quant .some (.effect @abiotic_modification .neg (.phenotype @biodiversity))	They can lower biodiversity
 aqa-3.7.4-8.e	3.7.4-8	.quant .most (.effect @hostility .neg (.phenotype @biodiversity))	A more hostile environment usually has less biodiversity
@@ -115,3 +115,348 @@ aqa-3.7.4-9.a	3.7.4-9	.rel #isa @habitat_conservation @conservation	Conserving a
 aqa-3.7.4-9.b	3.7.4-9	.quant .most (.rel #part @habitat_conservation @succession_management)	Conserving a habitat often involves managing succession
 aqa-3.7.4-9.c	3.7.4-9	.rel #regulates @succession_management @succession	Managing succession regulates succession
 aqa-3.7.4-9.d	3.7.4-9	.quant .most (.effect @succession_management .neg (.process @succession))	Managing succession usually holds it back
+aqa-3.7.1-6.k01	3.7.1-6	.rel #part @labelled_genetic_diagram @gd_parent_phenotypes	A full genetic diagram shows what the parents look like
+aqa-3.7.1-6.k02	3.7.1-6	.rel #part @labelled_genetic_diagram @gd_parent_genotypes	It shows the parents' genotypes
+aqa-3.7.1-6.k03	3.7.1-6	.rel #part @labelled_genetic_diagram @gd_gametes	It shows the gametes
+aqa-3.7.1-6.k04	3.7.1-6	.rel #part @labelled_genetic_diagram @gd_offspring_genotypes	It shows the offspring genotypes
+aqa-3.7.1-6.k05	3.7.1-6	.rel #part @labelled_genetic_diagram @gd_offspring_phenotypes	It shows the offspring phenotypes
+aqa-3.7.1-6.k06	3.7.1-6	.rel #part @labelled_genetic_diagram @gd_allele_key	It gives a key to the allele letters
+aqa-3.7.1-6.k07	3.7.1-6	.rel #char @mono_het_cross @ratio_3_1	Crossing two heterozygotes at a fully dominant locus is expected to give 3 dominant to 1 recessive
+aqa-3.7.1-6.k08	3.7.1-6	.measure @mono_het_cross @pct_recessive_offspring 25 25 "%"	A quarter of such offspring are expected to show the recessive trait
+aqa-3.7.1-6.k09	3.7.1-6	.rel #char @codom_heterozygote @distinct_het_phenotype	With codominance the heterozygote looks unlike either homozygote
+aqa-3.7.1-6.k10	3.7.1-6	.rel #char @codom_het_cross @ratio_1_2_1	Crossing two heterozygotes for codominant alleles is expected to give 1:2:1
+aqa-3.7.1-6.k11	3.7.1-6	.measure @codom_het_cross @pct_heterozygous_offspring 50 50 "%"	Half the offspring of that cross are expected to be heterozygous
+aqa-3.7.1-6.k12	3.7.1-6	.rel #char @dihybrid_het_cross @ratio_9_3_3_1	A dihybrid cross of double heterozygotes for unlinked genes is expected to give 9:3:3:1
+aqa-3.7.1-6.k13	3.7.1-6	.rel #formed @ratio_9_3_3_1 @independent_inheritance	The 9:3:3:1 comes from the two genes being inherited independently
+aqa-3.7.1-6.k14	3.7.1-6	.rel #formed @independent_inheritance @independent_segregation	Independent inheritance comes from independent segregation in meiosis
+aqa-3.7.1-6.k15	3.7.1-6	.rel #hasp @dihybrid_het_cross @unlinked_genes	The dihybrid cross involves a pair of unlinked genes
+aqa-3.7.1-6.k16	3.7.1-6	.rel #isa @epistasis @gene_interaction	Epistasis is an interaction between genes
+aqa-3.7.1-6.k17	3.7.1-6	.rel #isa @epistasis @epistatic_alteration	In epistasis an allele of one gene alters how another gene is expressed
+aqa-3.7.1-6.k18	3.7.1-6	.quant .some (.rel #isa @epistasis @epistatic_masking)	In some cases epistasis masks the other gene
+aqa-3.7.1-6.k19	3.7.1-6	.notRel #char @epistatic_cross @ratio_9_3_3_1	With epistasis the dihybrid cross does not give 9:3:3:1
+aqa-3.7.1-6.k20	3.7.1-6	.quant .some (.rel #char @epistatic_cross @ratio_9_3_4)	Some epistatic dihybrid crosses give 9:3:4
+aqa-3.7.1-6.k21	3.7.1-6	.atLeast (@gene.refine #char @multiple_alleles) @allele 3	A gene with multiple alleles has three or more alleles
+aqa-3.7.1-6.k22	3.7.1-6	.count @diploid_locus_genotype @allele_copy 2	A diploid individual carries just two alleles at one autosomal locus
+aqa-3.7.1-6.k23	3.7.1-6	.atLeast @abo_gene @abo_allele 3	The ABO gene has at least three alleles
+aqa-3.7.1-6.k24	3.7.1-6	.rel #isa @ia_allele @abo_allele	IA is an ABO allele
+aqa-3.7.1-6.k25	3.7.1-6	.rel #isa @ib_allele @abo_allele	IB is an ABO allele
+aqa-3.7.1-6.k26	3.7.1-6	.rel #isa @io_allele @abo_allele	IO is an ABO allele
+aqa-3.7.1-6.k27	3.7.1-6	.quant .most (.rel #char @ia_ib_person @blood_group_ab)	Nearly every IA IB person is blood group AB (the rare Bombay type is the exception)
+aqa-3.7.1-6.k28	3.7.1-6	.rel #char (@ia_allele.refine #partof @ia_ib_genotype) @both_expressed	In IA IB, IA shows alongside IB: they are codominant
+aqa-3.7.1-6.k29	3.7.1-6	.rel #char (@ib_allele.refine #partof @ia_ib_genotype) @both_expressed	In IA IB, IB shows alongside IA
+aqa-3.7.1-6.k30	3.7.1-6	.quant .most (.rel #char @ia_io_person @blood_group_a)	Nearly every IA IO person is blood group A, so IA wins over IO
+aqa-3.7.1-6.k31	3.7.1-6	.rel #char @io_io_person @blood_group_o	Only IO IO gives group O
+aqa-3.7.1-6.k32	3.7.1-6	.rel #char @io_allele @recessive	IO is recessive
+aqa-3.7.1-6.k33	3.7.1-6	.rel #char @io_allele @masked_het	IO is masked by IA or IB in a heterozygote
+aqa-3.7.1-6.k34	3.7.1-6	.quant .most (.rel #loc (@sex_linked_gene.inCtx { taxon := @mammalia }) @x_chromosome)	Most sex-linked genes of mammals are on the X chromosome
+aqa-3.7.1-6.k35	3.7.1-6	.rel #loc @x_linked_recessive_allele @x_chromosome	An X-linked recessive allele sits on the X chromosome
+aqa-3.7.1-6.k36	3.7.1-6	.quant .most (.count @male_mammal @x_chromosome 1)	Most male mammals have one X chromosome
+aqa-3.7.1-6.k37	3.7.1-6	.quant .most (.count @female_mammal @x_chromosome 2)	Most female mammals have two X chromosomes
+aqa-3.7.1-6.k38	3.7.1-6	.quant .most (.rel #char (@x_linked_recessive_allele.inCtx { taxon := @male_mammal }) @expressed_single_copy)	In a male one copy of an X-linked recessive allele usually shows in the phenotype
+aqa-3.7.1-6.k39	3.7.1-6	.quant .most (.notRel #char @carrier_female @x_recessive_phenotype)	A heterozygous female usually does not show the recessive X-linked trait
+aqa-3.7.1-6.k40	3.7.1-6	.quant .most (.less @females_of_population @males_of_population @x_recessive_frequency)	Where such an allele is rare, males show the trait more often than females
+aqa-3.7.1-6.k41	3.7.1-6	.rel #loc @same_autosome_genes @autosome	The two genes lie on an autosome
+aqa-3.7.1-6.k42	3.7.1-6	.rel #char @same_autosome_genes @genetic_linkage	Two genes on one autosome are linked
+aqa-3.7.1-6.k43	3.7.1-6	.effect @genetic_linkage .pos (.process @joint_inheritance)	Linkage makes the alleles of two genes tend to be passed on together
+aqa-3.7.1-6.k44	3.7.1-6	.quant .most (.rel #char @linked_cross_offspring @parental_combination)	Most offspring of a linked cross carry the parents' allele combinations
+aqa-3.7.1-6.k45	3.7.1-6	.quant .some (.rel #char @linked_cross_offspring @recombinant_combination)	A few offspring carry new combinations
+aqa-3.7.1-6.k46	3.7.1-6	.rel #formed @recombinant_combination @crossing_over	New combinations of linked alleles come from crossing over
+aqa-3.7.1-6.k47	3.7.1-6	.measure @linked_cross @pct_recombinant_offspring 0 50 "%"	Recombinants make up under half the offspring of a linked cross
+aqa-3.7.1-6.k48	3.7.1-6	.count @euploid_diploid_organism @allele_at_autosomal_locus 2	A normal diploid individual holds just two alleles at any one autosomal locus
+aqa-3.7.1-6.k49	3.7.1-6	.rel #char (@ia_allele.refine #partof @ia_io_genotype) @expressed_het	In IA IO, IA shows in the phenotype
+aqa-3.7.1-6.k50	3.7.1-6	.rel #char (@io_allele.refine #partof @ia_io_genotype) @masked_het	In IA IO, IO is hidden by IA
+aqa-3.7.1-6.k51	3.7.1-6	.quant .most (.rel #char @ib_io_person @blood_group_b)	Nearly every IB IO person is blood group B, so IB wins over IO
+aqa-3.7.1-8.k01	3.7.1-8	.rel #isa @chi_squared_test @obs_exp_comparison	The chi-squared test weighs observed against expected counts per phenotype
+aqa-3.7.1-8.k02	3.7.1-8	.rel #in @chi_squared_test @observed_numbers	It takes the observed numbers
+aqa-3.7.1-8.k03	3.7.1-8	.rel #in @chi_squared_test @expected_numbers	It takes the expected numbers
+aqa-3.7.1-8.k04	3.7.1-8	.rel #detby @expected_numbers @predicted_ratio	Expected numbers come from the predicted genetic ratio
+aqa-3.7.1-8.k05	3.7.1-8	.rel #detby @expected_numbers @total_offspring	Expected numbers depend on how many offspring there are in all
+aqa-3.7.1-8.k06	3.7.1-8	.rel #detby @expected_numbers @class_share	Expected numbers depend on each class's share of the ratio
+aqa-3.7.1-8.k07	3.7.1-8	.rel #isa @expected_numbers @total_times_share	Expected number = total times the class's share
+aqa-3.7.1-8.k08	3.7.1-8	.rel #char @chi_squared_test @chi_null_hypothesis	The test has a null hypothesis of no significant difference
+aqa-3.7.1-8.k09	3.7.1-8	.rel #char @chi_null_hypothesis @chance_attribution	The null hypothesis puts any difference down to chance
+aqa-3.7.1-8.k10	3.7.1-8	.rel #out @chi_squared_test @chi_squared_value	The test gives a chi-squared value
+aqa-3.7.1-8.k11	3.7.1-8	.rel #isa @chi_squared_value @chi_sq_sum	Chi-squared is the sum of (O - E) squared over E
+aqa-3.7.1-8.k12	3.7.1-8	.effect @obs_exp_difference .pos (.phenotype @chi_squared_value)	A bigger gap between observed and expected gives a bigger chi-squared
+aqa-3.7.1-8.k13	3.7.1-8	.rel #char @chi_squared_test @degrees_of_freedom	The test has degrees of freedom
+aqa-3.7.1-8.k14	3.7.1-8	.rel #isa @degrees_of_freedom @classes_minus_one	Degrees of freedom are the number of classes less one
+aqa-3.7.1-8.k15	3.7.1-8	.effect @phenotype_class_number .pos (.phenotype @degrees_of_freedom)	More classes, more degrees of freedom
+aqa-3.7.1-8.k16	3.7.1-8	.measure @chi_test_two_classes @degrees_of_freedom 1 1 ""	Two classes give one degree of freedom
+aqa-3.7.1-8.k17	3.7.1-8	.measure @chi_test_four_classes @degrees_of_freedom 3 3 ""	Four classes give three degrees of freedom
+aqa-3.7.1-8.k18	3.7.1-8	.rel #part @chi_squared_test @critical_comparison	The test compares the calculated value with a critical value
+aqa-3.7.1-8.k19	3.7.1-8	.rel #in @critical_comparison @chi_squared_value	The comparison uses the calculated value
+aqa-3.7.1-8.k20	3.7.1-8	.rel #in @critical_comparison @critical_value	The comparison uses the critical value at p = 0.05
+aqa-3.7.1-8.k21	3.7.1-8	.rel #in @critical_comparison @critical_value_table	The critical value is read from a table
+aqa-3.7.1-8.k22	3.7.1-8	.rel #detby @critical_value @degrees_of_freedom	The critical value depends on the degrees of freedom
+aqa-3.7.1-8.k23	3.7.1-8	.measure @chi_test_two_classes @critical_value (3841/1000) (3841/1000) ""	With one degree of freedom the critical value is 3.841
+aqa-3.7.1-8.k24	3.7.1-8	.measure @chi_test_four_classes @critical_value (1563/200) (1563/200) ""	With three degrees of freedom it is 7.815
+aqa-3.7.1-8.k25	3.7.1-8	.rel #char (@chi_squared_test.refine #char @chi_below_critical) @not_significant	Below the critical value the difference is not significant
+aqa-3.7.1-8.k26	3.7.1-8	.rel #part (@chi_squared_test.refine #char @chi_below_critical) @null_acceptance	Below the critical value the null hypothesis is accepted
+aqa-3.7.1-8.k27	3.7.1-8	.rel #char @not_significant @chance_alone	A non-significant difference can be put down to chance
+aqa-3.7.1-8.k28	3.7.1-8	.rel #char (@chi_squared_test.refine #char @chi_above_critical) @significant_difference	Above the critical value the difference is significant
+aqa-3.7.1-8.k29	3.7.1-8	.rel #part (@chi_squared_test.refine #char @chi_above_critical) @null_rejection	Above the critical value the null hypothesis is rejected
+aqa-3.7.1-8.k30	3.7.1-8	.notRel #char @significant_difference @chance_alone	A significant difference is not put down to chance alone
+aqa-3.7.2-3.k01	3.7.2-3	.rel #isa @gene_pool @population_allele_set	A gene pool is the whole set of alleles, of every gene, carried by a population at one moment
+aqa-3.7.2-3.k02	3.7.2-3	.rel #char @gene_pool @particular_time	A gene pool belongs to one moment in time
+aqa-3.7.2-3.k03	3.7.2-3	.rel #part @gene_pool @gene	A gene pool takes in every gene of the population
+aqa-3.7.2-3.k04	3.7.2-3	.rel #partof (@allele.refine #partof @population) @gene_pool	Each allele carried by a population belongs to its gene pool
+aqa-3.7.2-3.k05	3.7.2-3	.rel #isa @allele_frequency @allele_proportion	Allele frequency is the share one allele makes up of all the copies of its gene in a population
+aqa-3.7.2-3.k06	3.7.2-3	.rel #detby @allele_frequency @allele_copy_number	Allele frequency depends on how many copies of that allele the population holds
+aqa-3.7.2-3.k07	3.7.2-3	.rel #detby @allele_frequency @gene_copy_total	Allele frequency depends on the total count of copies of the gene in the population
+aqa-3.7.2-3.k08	3.7.2-3	.effect @allele_copy_number .pos (.phenotype @allele_frequency)	More copies of an allele means a higher allele frequency
+aqa-3.7.2-3.k09	3.7.2-3	.effect @gene_copy_total .neg (.phenotype @allele_frequency)	More copies of the gene in all means a lower frequency for each allele
+aqa-3.7.2-3.k10	3.7.2-3	.measure @population @allele_freq_sum 1 1 ""	In any population the frequencies of the alleles of one gene total one
+aqa-3.7.2-3.k11	3.7.2-3	.measure @population @allele_freq_sum 100 100 "%"	Written as percentages, those frequencies total one hundred
+aqa-3.7.2-3.k12	3.7.2-3	.measure (@allele.refine #partof @gene_pool) @allele_frequency 0 1 ""	An allele frequency given as a decimal lies from zero to one
+aqa-3.7.2-3.k13	3.7.2-3	.measure (@allele.refine #partof @gene_pool) @allele_frequency 0 100 "%"	An allele frequency given as a percentage lies from zero to one hundred
+aqa-3.7.2-3.k14	3.7.2-3	.quant .some (.rel #occurs @intergen_freq_change @population)	In some populations allele frequencies shift between generations
+aqa-3.7.2-3.k15	3.7.2-3	.rel #isa @intergen_freq_change @allele_freq_change	A shift in allele frequencies between generations is a change in allele frequencies
+aqa-3.7.2-3.k16	3.7.2-3	.rel #isa @intergen_freq_change @evolution	A shift in allele frequencies between generations is evolution
+aqa-3.7.2-3.k17	3.7.2-3	.rel #hasp @intergen_freq_change @gene_pool	Such a shift takes place in a gene pool
+aqa-3.7.3-4.k01	3.7.3-4	.rel #isa @stabilising_selection @natural_selection	Stabilising selection is a kind of natural selection
+aqa-3.7.3-4.k02	3.7.3-4	.rel #isa @directional_selection @natural_selection	Directional selection is a kind of natural selection
+aqa-3.7.3-4.k03	3.7.3-4	.rel #isa @disruptive_selection @natural_selection	Disruptive selection is a kind of natural selection
+aqa-3.7.3-4.k04	3.7.3-4	.effect @stabilising_selection .pos (.phenotype @success_near_mean)	Stabilising selection favours individuals close to the average phenotype
+aqa-3.7.3-4.k05	3.7.3-4	.effect @stabilising_selection .neg (.phenotype @success_both_extremes)	Stabilising selection works against individuals at both ends of the range
+aqa-3.7.3-4.k06	3.7.3-4	.noEffect @stabilising_selection (.phenotype @mean_phenotype)	Stabilising selection leaves the average phenotype where it was
+aqa-3.7.3-4.k07	3.7.3-4	.effect @stabilising_selection .neg (.phenotype @phenotypic_variation)	Stabilising selection narrows the spread of phenotypes
+aqa-3.7.3-4.k08	3.7.3-4	.quant .most (.rel #occurs @stabilising_selection @stable_environment)	Stabilising selection usually takes place in an unchanging environment
+aqa-3.7.3-4.k09	3.7.3-4	.rel #isa @birth_mass_selection @stabilising_selection	Selection on human birth mass is stabilising
+aqa-3.7.3-4.k10	3.7.3-4	.effect @very_low_birth_mass .neg (.phenotype @survival)	Being born very light lowers a baby's chance of surviving
+aqa-3.7.3-4.k11	3.7.3-4	.effect @very_high_birth_mass .neg (.phenotype @survival)	Being born very heavy lowers a baby's chance of surviving
+aqa-3.7.3-4.k12	3.7.3-4	.effect @directional_selection .pos (.phenotype @success_one_extreme)	Directional selection favours individuals at one end of the range
+aqa-3.7.3-4.k13	3.7.3-4	.effect @directional_selection .pos (.process @mean_shift)	Directional selection moves the average phenotype towards the favoured end
+aqa-3.7.3-4.k14	3.7.3-4	.quant .most (.effect @environmental_change .pos (.process @directional_selection))	A change in the environment usually brings about directional selection
+aqa-3.7.3-4.k15	3.7.3-4	.rel #isa @resistance_selection @directional_selection	Selection for antibiotic resistance in bacteria is directional
+aqa-3.7.3-4.k16	3.7.3-4	.effect @antibiotic .pos (.process @resistance_selection)	Using antibiotics drives selection for resistant bacteria
+aqa-3.7.3-4.k17	3.7.3-4	.effect @resistance_selection .pos (.phenotype @resistant_share)	That selection raises the share of resistant bacteria
+aqa-3.7.3-4.k18	3.7.3-4	.effect @disruptive_selection .pos (.phenotype @success_both_extremes)	Disruptive selection favours individuals at both ends of the range
+aqa-3.7.3-4.k19	3.7.3-4	.effect @disruptive_selection .neg (.phenotype @success_intermediate)	Disruptive selection works against individuals in the middle
+aqa-3.7.3-4.k20	3.7.3-4	.effect @disruptive_selection .pos (.phenotype @phenotypic_variation)	Disruptive selection widens the spread of phenotypes
+aqa-3.7.3-4.k21	3.7.3-4	.quant .some (.effect @disruptive_selection .pos (.process @population_split))	Disruptive selection can divide a population into two differing groups
+aqa-3.7.3-4.k22	3.7.3-4	.quant .most (.rel #occurs @disruptive_selection @two_niche_environment)	Disruptive selection usually takes place where the environment offers two distinct conditions
+aqa-3.7.3-4.k23	3.7.3-4	.quant .some (.effect @disruptive_selection .pos (.process @speciation))	Disruptive selection can lead on to speciation
+aqa-3.7.3-4.k24	3.7.3-4	.quant .most (.rel #isa (@natural_selection.refine #occurs @stable_environment) @stabilising_selection)	Selection in an unchanging environment is usually stabilising
+aqa-3.7.3-4.k25	3.7.3-4	.effect @antibiotic .pos (.phenotype @resistant_share)	Antibiotic use raises the share of resistant cells in a bacterial population
+aqa-3.7.3-7.k01	3.7.3-7	.rel #dependson @speciation @reproductive_isolation	Speciation needs populations to be reproductively separated
+aqa-3.7.3-7.k02	3.7.3-7	.effect @reproductive_isolation .pos (.process @speciation)	Reproductive separation promotes speciation
+aqa-3.7.3-7.k03	3.7.3-7	.effect @reproductive_isolation .neg (.process @gene_pool_mixing)	Reproductive separation stops two gene pools mixing
+aqa-3.7.3-7.k04	3.7.3-7	.notRel #occurs @gene_pool_mixing (@population.refine #char @reproductive_isolation)	Gene pools of reproductively separated populations do not mix
+aqa-3.7.3-7.k05	3.7.3-7	.rel #isa @allopatric_speciation @speciation	Allopatric speciation is speciation
+aqa-3.7.3-7.k06	3.7.3-7	.rel #out @allopatric_speciation @new_species	Allopatric speciation yields a new species
+aqa-3.7.3-7.k07	3.7.3-7	.rel #hasp @allopatric_speciation @geographical_barrier	Allopatric speciation involves a geographical barrier
+aqa-3.7.3-7.k08	3.7.3-7	.rel #hasp @allopatric_speciation @separated_pops	Allopatric speciation involves populations cut off from each other by a barrier
+aqa-3.7.3-7.k09	3.7.3-7	.quant .some (.rel #isa @river @geographical_barrier)	A river can act as a geographical barrier
+aqa-3.7.3-7.k10	3.7.3-7	.quant .some (.rel #isa @mountain_range @geographical_barrier)	A mountain range can act as a geographical barrier
+aqa-3.7.3-7.k11	3.7.3-7	.effect @geographical_barrier .pos (.phenotype @reproductive_isolation)	A geographical barrier separates populations reproductively
+aqa-3.7.3-7.k12	3.7.3-7	.rel #char @separated_pops @reproductive_isolation	Populations cut off by a barrier are reproductively separated
+aqa-3.7.3-7.k13	3.7.3-7	.notRel #cap @separated_pops @cross_barrier_interbreeding	Populations cut off by a barrier cannot breed with each other
+aqa-3.7.3-7.k14	3.7.3-7	.quant .most (.rel #char @separated_pops @different_selection_pressures)	Populations cut off by a barrier usually face different selection pressures
+aqa-3.7.3-7.k15	3.7.3-7	.effect @different_selection_pressures .pos (.process @divergent_freq_change)	Different selection pressures make allele frequencies change differently in the two populations
+aqa-3.7.3-7.k16	3.7.3-7	.effect (@gene_mutation.refine #occurs @separated_pops) .pos (.process @divergent_freq_change)	Mutations arising separately in each population make their allele frequencies diverge
+aqa-3.7.3-7.k17	3.7.3-7	.effect (@genetic_drift.refine #occurs @separated_pops) .pos (.process @divergent_freq_change)	Chance drift in each population makes their allele frequencies diverge
+aqa-3.7.3-7.k18	3.7.3-7	.rel #isa @genetic_drift @allele_freq_change	Genetic drift is a change in allele frequencies
+aqa-3.7.3-7.k19	3.7.3-7	.effect @divergent_freq_change .pos (.process @gene_pool_divergence)	Diverging allele frequencies build up differences between the gene pools
+aqa-3.7.3-7.k20	3.7.3-7	.rel #out @allopatric_speciation @reproductive_incompatibility	Allopatric speciation ends with populations unable to breed together and have fertile young
+aqa-3.7.3-7.k21	3.7.3-7	.rel #char @reunited_pops @reproductive_incompatibility	Populations that meet again after allopatric speciation cannot breed together to give fertile young
+aqa-3.7.3-7.k22	3.7.3-7	.rel #isa @sympatric_speciation @speciation	Sympatric speciation is speciation
+aqa-3.7.3-7.k23	3.7.3-7	.rel #out @sympatric_speciation @new_species	Sympatric speciation yields a new species
+aqa-3.7.3-7.k24	3.7.3-7	.rel #occurs @sympatric_speciation @parent_range	Sympatric speciation happens in the same area as the parent population
+aqa-3.7.3-7.k25	3.7.3-7	.notRel #hasp @sympatric_speciation @geographical_barrier	Sympatric speciation involves no geographical barrier
+aqa-3.7.3-7.k26	3.7.3-7	.rel #dependson @sympatric_speciation @reproductive_isolation	Sympatric speciation needs reproductive separation
+aqa-3.7.3-7.k27	3.7.3-7	.quant .some (.effect @gene_mutation .pos (.phenotype @reproductive_isolation))	Some mutations separate groups reproductively
+aqa-3.7.3-7.k28	3.7.3-7	.rel #formed @polyploidy @chromosome_number_mutation	Polyploidy comes from a mutation in chromosome number
+aqa-3.7.3-7.k29	3.7.3-7	.quant .some (.effect @chromosome_number_mutation .pos (.phenotype @reproductive_isolation))	Some changes in chromosome number separate groups reproductively
+aqa-3.7.3-7.k30	3.7.3-7	.effect @polyploidy .pos (.phenotype @reproductive_isolation)	Polyploidy separates the polyploid group reproductively from its parents
+aqa-3.7.3-7.k31	3.7.3-7	.quant .some (.effect @polyploidy .pos (.process @sympatric_speciation))	Polyploidy can lead to sympatric speciation
+aqa-3.7.3-7.k32	3.7.3-7	.effect @courtship_difference .pos (.phenotype @reproductive_isolation)	Differences in courtship separate groups reproductively
+aqa-3.7.3-7.k33	3.7.3-7	.quant .some (.effect @courtship_difference .pos (.process @sympatric_speciation))	Differences in courtship can lead to sympatric speciation
+aqa-3.7.3-7.k34	3.7.3-7	.effect @breeding_season_difference .pos (.phenotype @reproductive_isolation)	Different breeding seasons separate groups reproductively
+aqa-3.7.3-7.k35	3.7.3-7	.quant .some (.effect @breeding_season_difference .pos (.process @sympatric_speciation))	Different breeding seasons can lead to sympatric speciation
+aqa-3.7.3-7.k36	3.7.3-7	.effect @body_shape_difference .pos (.phenotype @reproductive_isolation)	Differences in body shape separate groups reproductively
+aqa-3.7.3-7.k37	3.7.3-7	.quant .some (.effect @body_shape_difference .pos (.process @sympatric_speciation))	Differences in body shape can lead to sympatric speciation
+aqa-3.7.3-7.k38	3.7.3-7	.rel #part @allopatric_speciation @divergent_freq_change	Allopatric speciation includes allele frequencies drifting apart in the two populations
+aqa-3.7.3-7.k39	3.7.3-7	.rel #isa @chromosome_number_mutation @mutation	A change in chromosome number is a mutation
+aqa-3.7.3-7.k40	3.7.3-7	.rel #isa @gene_mutation @mutation	A gene mutation is a mutation
+aqa-3.7.3-7.k41	3.7.3-7	.quant .some (.effect @mutation .pos (.phenotype @reproductive_isolation))	Some mutations cut a group off reproductively
+aqa-3.7.3-7.k42	3.7.3-7	.quant .some (.effect @mutation .pos (.process @sympatric_speciation))	A mutation can set off sympatric speciation
+aqa-3.7.3-8.k01	3.7.3-8;3.7.3-10	.rel #isa @genetic_drift @allele_freq_change	Genetic drift is one kind of change in a population's allele frequencies
+aqa-3.7.3-8.k02	3.7.3-8;3.7.3-10	.rel #char @genetic_drift @random	Genetic drift is random
+aqa-3.7.3-8.k03	3.7.3-8;3.7.3-10	.rel #formed @genetic_drift @chance_breeding	Drift comes from chance in which individuals live, breed and hand on alleles
+aqa-3.7.3-8.k04	3.7.3-8;3.7.3-10	.rel #during @genetic_drift @generation_turnover	Drift takes place as one generation gives way to the next
+aqa-3.7.3-8.k05	3.7.3-8;3.7.3-10	.rel #occurs @genetic_drift @population	Drift happens within a population
+aqa-3.7.3-8.k06	3.7.3-8;3.7.3-10	.effect @population_size .neg (.phenotype @drift_change_size)	The smaller the population, the bigger the swings in allele frequency from drift
+aqa-3.7.3-8.k08	3.7.3-8;3.7.3-10	.effect @population_size .neg (.phenotype @individual_allele_share)	In a smaller population each individual holds a bigger share of the gene pool
+aqa-3.7.3-8.k09	3.7.3-8;3.7.3-10	.effect @individual_allele_share .pos (.phenotype @drift_change_size)	The bigger each individual's share of the alleles, the more chance events shift allele frequency
+aqa-3.7.3-8.k10	3.7.3-8;3.7.3-10	.effect (@genetic_drift.inCtx { taxon := @small_population }) .pos (.process @allele_loss)	In a small population drift promotes losing alleles
+aqa-3.7.3-8.k11	3.7.3-8;3.7.3-10	.effect (@genetic_drift.inCtx { taxon := @small_population }) .pos (.process @allele_fixation)	In a small population drift promotes one allele becoming the only one of its gene
+aqa-3.7.3-8.k12	3.7.3-8	.effect @allele_loss .neg (.phenotype @genetic_diversity)	Losing an allele lowers genetic diversity
+aqa-3.7.3-8.k13	3.7.3-8	.effect @allele_fixation .neg (.phenotype @genetic_diversity)	Fixing an allele lowers genetic diversity
+aqa-3.7.3-8.k14	3.7.3-8	.effect (@genetic_drift.inCtx { taxon := @small_population }) .neg (.phenotype @genetic_diversity)	Drift in a small population lowers genetic diversity
+aqa-3.7.3-8.k15	3.7.3-8	.noEffect @allele_advantage (.process @genetic_drift)	Whether an allele helps its carrier makes no difference to drift
+aqa-3.7.3-8.k16	3.7.3-8	.notRel #isa @genetic_drift @natural_selection	Drift is not natural selection
+aqa-3.7.3-8.k17	3.7.3-8	.effect @allele_advantage .pos (.process @natural_selection)	The advantage an allele gives drives natural selection for it
+aqa-3.7.3-8.k18	3.7.3-8;3.7.3-10	.quant .some (.rel #char (@genetic_drift.inCtx { taxon := @small_population }) @stronger_than_selection)	In a small population drift can move allele frequency more than selection does
+aqa-3.7.3-8.k19	3.7.3-8	.quant .some (.effect (@genetic_drift.inCtx { taxon := @small_population }) .pos (.phenotype @neutral_allele_frequency))	Drift in a small population can raise the share of an allele that brings no benefit
+aqa-3.7.3-8.k20	3.7.3-8	.quant .some (.rel #char (@neutral_allele.inCtx { taxon := @small_population }) @common)	In a small population an allele that brings no benefit can be widespread
+aqa-3.7.3-8.k21	3.7.3-8	.rel #isa @neutral_allele @allele	An allele with no advantage is still an allele
+aqa-3.7.3-9.k01	3.7.3-9	.effect @new_allele .pos (.phenotype @genetic_variation)	Each new allele widens the genetic variation of a population
+aqa-3.7.3-9.k02	3.7.3-9	.rel #out (@meiosis.inCtx { taxon := @metazoa }) @gamete	In animals meiosis gives rise to gametes
+aqa-3.7.3-9.k03	3.7.3-9	.effect @independent_segregation .pos (.phenotype @gamete_genetic_difference)	Independent assortment of homologues makes gametes differ genetically
+aqa-3.7.3-9.k04	3.7.3-9	.effect @crossing_over .pos (.phenotype @gamete_genetic_difference)	Crossing over makes gametes differ genetically
+aqa-3.7.3-9.k05	3.7.3-9	.rel #isa @diet @env_factor	Diet is an environmental factor
+aqa-3.7.3-9.k06	3.7.3-9	.rel #isa @surrounding_temperature @env_factor	Temperature is an environmental factor
+aqa-3.7.3-9.k07	3.7.3-9	.rel #isa @light_level @env_factor	Light is an environmental factor
+aqa-3.7.3-9.k08	3.7.3-9	.quant .some (.effect @env_factor .pos (.process @gene_expression))	Some environmental factors raise the expression of genes
+aqa-3.7.3-9.k09	3.7.3-9	.quant .some (.rel #char @identical_genotype_group @phenotypic_variation)	Organisms with one genotype can still differ in phenotype
+aqa-3.7.3-9.k10	3.7.3-9	.rel #detby @polygenic_character @gene	Such a characteristic depends on genes
+aqa-3.7.3-9.k11	3.7.3-9	.rel #detby @polygenic_character @environment	Such a characteristic depends on the environment
+aqa-3.7.3-9.k12	3.7.3-9	.rel #char @polygenic_character @continuous_variation	A trait set by many genes and the environment varies continuously
+aqa-3.7.3-10.k01	3.7.3-10	.effect @population_size .pos (.phenotype @breeder_number)	Bigger populations have more breeding individuals
+aqa-3.7.3-10.k02	3.7.3-10	.rel #isa @passed_alleles @gene_pool_sample	The alleles handed on are a sample of the gene pool
+aqa-3.7.3-10.k03	3.7.3-10	.rel #char @passed_alleles @random	Which alleles get handed on is a matter of chance
+aqa-3.7.3-10.k04	3.7.3-10	.effect @breeder_number .pos (.phenotype @passed_sample_size)	Fewer breeders hand on fewer alleles
+aqa-3.7.3-10.k05	3.7.3-10	.effect @passed_sample_size .neg (.phenotype @drift_change_size)	A smaller sample of alleles means bigger chance swings
+aqa-3.7.3-10.k06	3.7.3-10	.effect (@chance_individual_loss.inCtx { taxon := @small_population }) .pos (.process @allele_freq_change)	In a small population a few chance deaths shift allele frequencies
+aqa-3.7.3-10.k08	3.7.3-10;3.7.3-8	.quant .most (.rel #char (@genetic_drift.inCtx { taxon := @large_population }) @slight_freq_change)	In a large population drift usually shifts allele frequency only slightly
+aqa-3.7.3-10.k09	3.7.3-10	.effect @population_size .pos (.process @chance_cancelling)	The bigger the population, the more chance gains and losses offset
+aqa-3.7.3-10.k10	3.7.3-10	.effect @chance_cancelling .neg (.phenotype @drift_change_size)	Offsetting keeps drift's change in allele frequency small
+aqa-3.7.3-10.k11	3.7.3-10	.effect @population_size .pos (.phenotype @drift_fixation_time)	Bigger populations take more generations to lose or fix an allele by drift
+aqa-3.7.3-10.k12	3.7.3-10	.quant .most (.rel #char (@allele.inCtx { taxon := @large_population }) @persistent)	Most alleles in a large population persist for many generations
+aqa-3.7.3-10.k13	3.7.3-10	.quant .most (.rel #char (@natural_selection.inCtx { taxon := @large_population }) @stronger_than_drift)	In a large population selection usually moves allele frequency more than drift
+aqa-3.7.3-10.k14	3.7.3-10	.quant .some (.rel #char (@allele_loss.inCtx { taxon := @small_population }) @few_generations)	In a small population chance can remove an allele in a handful of generations
+aqa-3.7.3-10.k15	3.7.3-10	.quant .some (.rel #char (@allele_fixation.inCtx { taxon := @small_population }) @few_generations)	In a small population chance can fix an allele in a handful of generations
+aqa-3.7.3-8.k22	3.7.3-8;3.7.3-10	.quant .most (.rel #char (@genetic_drift.inCtx { taxon := @small_population }) @large_freq_change)	In a small population drift usually moves allele frequency a lot each generation
+aqa-3.7.3-10.k16	3.7.3-10	.quant .most (.rel #char (@chance_individual_loss.inCtx { taxon := @small_population }) @large_freq_change)	In a small population, losing a few individuals by chance usually shifts allele frequency a lot
+aqa-3.7.3-10.k17	3.7.3-10	.effect @population_size .pos (.phenotype @passed_sample_size)	Bigger populations hand on more alleles to the next generation
+aqa-3.7.3-11.k01	3.7.3-11	.quant .most (.rel #char @population @phenotypic_variation)	Members of most populations differ in phenotype
+aqa-3.7.3-11.k02	3.7.3-11	.effect @gene_mutation .pos (.phenotype @phenotypic_variation)	Mutation adds to differences in phenotype
+aqa-3.7.3-11.k03	3.7.3-11	.effect @meiosis .pos (.phenotype @phenotypic_variation)	Meiosis adds to differences in phenotype
+aqa-3.7.3-11.k04	3.7.3-11	.effect (@fertilisation.refine #char @random) .pos (.phenotype @phenotypic_variation)	Random fusion of gametes adds to differences in phenotype
+aqa-3.7.3-11.k05	3.7.3-11	.quant .most (.effect @environmental_change .pos (.process @selection_pressure))	A change in surroundings usually brings a new selection pressure
+aqa-3.7.3-11.k06	3.7.3-11	.rel #char @suited_individual @selective_advantage	Selection favours individuals whose phenotype suits the environment
+aqa-3.7.3-11.k07	3.7.3-11	.effect @selection_pressure .pos (.phenotype @adv_phenotype_frequency)	Selection pressure makes advantageous phenotypes commoner
+aqa-3.7.3-11.k08	3.7.3-11	.effect @suited_phenotype .pos (.phenotype @survival)	A phenotype suited to the surroundings raises the chance of survival
+aqa-3.7.3-11.k09	3.7.3-11	.effect @suited_phenotype .pos (.phenotype @reproductive_success)	A phenotype suited to the surroundings raises reproductive success
+aqa-3.7.3-11.k10	3.7.3-11	.effect (@allele.refine #det @suited_phenotype) .pos (.phenotype @survival)	An allele giving a well-suited phenotype raises its carrier's survival
+aqa-3.7.3-11.k11	3.7.3-11	.effect (@allele.refine #det @suited_phenotype) .pos (.phenotype @reproductive_success)	An allele giving a well-suited phenotype raises its carrier's reproduction
+aqa-3.7.3-11.k12	3.7.3-11	.effect @reproductive_success .pos (.process (@allele_inheritance.refine #hasp (@allele.refine #det @suited_phenotype)))	Reproducing more passes more of the well-suited alleles to offspring
+aqa-3.7.3-11.k13	3.7.3-11	.effect @natural_selection .pos (.phenotype @adv_phenotype_frequency)	Natural selection makes advantageous phenotypes commoner
+aqa-3.7.3-11.k14	3.7.3-11	.quant .most (.effect @generations .pos (.phenotype @adv_phenotype_frequency))	The more generations pass, the commoner advantageous phenotypes usually become
+aqa-3.7.3-11.k15	3.7.3-11	.rel #char @reproductive_isolation @no_gene_flow	Reproductively separated populations exchange no genes
+aqa-3.7.3-11.k16	3.7.3-11	.effect @reproductive_isolation .neg (.process @gene_flow)	Reproductive separation cuts gene flow
+aqa-3.7.3-11.k17	3.7.3-11	.effect @geographical_barrier .pos (.phenotype @reproductive_isolation)	A physical barrier can keep two populations apart reproductively
+aqa-3.7.3-11.k18	3.7.3-11	.effect @mating_block_mutation .pos (.phenotype @reproductive_isolation)	A mutation that stops mating separates populations reproductively
+aqa-3.7.3-11.k19	3.7.3-11	.effect @mating_block_behaviour .pos (.phenotype @reproductive_isolation)	A behaviour change that stops mating separates populations reproductively
+aqa-3.7.3-11.k20	3.7.3-11	.effect @mating_block_mutation .neg (.process @mating)	Such a mutation stops mating
+aqa-3.7.3-11.k21	3.7.3-11	.effect @mating_block_behaviour .neg (.process @mating)	Such a behaviour change stops mating
+aqa-3.7.3-11.k22	3.7.3-11	.rel #char @isolated_populations @reproductive_isolation	Separated populations are reproductively isolated
+aqa-3.7.3-11.k23	3.7.3-11	.rel #char @isolated_populations @no_gene_flow	Separated populations exchange no genes
+aqa-3.7.3-11.k24	3.7.3-11;3.7.3-12	.quant .most (.rel #char @isolated_populations @selection_pressure_difference)	Separated populations usually meet different selection pressures
+aqa-3.7.3-11.k25	3.7.3-11	.rel #particip @isolated_populations @separate_mutations	Each separated population gets its own mutations
+aqa-3.7.3-11.k26	3.7.3-11	.rel #particip @isolated_populations @genetic_drift	Separated populations undergo genetic drift
+aqa-3.7.3-11.k27	3.7.3-11;3.7.3-12	.effect @selection_pressure_difference .pos (.phenotype @allele_freq_difference)	Different selection pressures make allele frequencies diverge
+aqa-3.7.3-11.k28	3.7.3-11;3.7.3-12	.effect @separate_mutations .pos (.phenotype @allele_freq_difference)	Different mutations make allele frequencies diverge
+aqa-3.7.3-11.k29	3.7.3-11;3.7.3-12	.effect (@genetic_drift.refine #hasp @isolated_populations) .pos (.phenotype @allele_freq_difference)	Drift in separated populations makes allele frequencies diverge
+aqa-3.7.3-11.k30	3.7.3-11;3.7.3-12	.effect @selection_pressure_difference .pos (.phenotype @phenotype_difference)	Different selection pressures make phenotypes diverge
+aqa-3.7.3-11.k31	3.7.3-11;3.7.3-12	.effect @allele_freq_difference .pos (.phenotype @phenotype_difference)	Diverging allele frequencies make phenotypes diverge
+aqa-3.7.3-11.k32	3.7.3-11;3.7.3-12	.effect @allele_freq_difference .pos (.phenotype @reproductive_incompatibility)	Enough genetic difference stops interbreeding with fertile results
+aqa-3.7.3-11.k33	3.7.3-11;3.7.3-12	.rel #char (@isolated_populations.refine #char @reproductive_incompatibility) @separate_species	Separated populations that can no longer interbreed to give fertile young are separate species
+aqa-3.7.3-11.k34	3.7.3-11;3.7.3-12	.mediatedBy @allele_freq_difference .pos (.process @speciation) (.phenotype @reproductive_incompatibility)	Diverging allele frequencies lead to speciation once interbreeding fails
+aqa-3.7.3-12.k01	3.7.3-12	.rel #isa @evolution @allele_freq_change_time	Evolution means allele frequencies in a population shifting over time
+aqa-3.7.3-12.k02	3.7.3-12	.rel #isa @allele_freq_change_time @allele_freq_change	A shift in allele frequencies over time is a shift in allele frequencies
+aqa-3.7.3-12.k03	3.7.3-12	.effect @new_allele .pos (.phenotype @genetic_variation)	New alleles add genetic variation
+aqa-3.7.3-12.k04	3.7.3-12	.rel #dependson @natural_selection @genetic_variation	Natural selection needs genetic variation to act on
+aqa-3.7.3-12.k05	3.7.3-12	.rel #dependson @genetic_drift @genetic_variation	Genetic drift needs genetic variation to act on
+aqa-3.7.3-12.k06	3.7.3-12	.rel #hasp @natural_selection @genetic_variation	Natural selection acts on genetic variation
+aqa-3.7.3-12.k07	3.7.3-12	.rel #hasp @genetic_drift @genetic_variation	Genetic drift acts on genetic variation
+aqa-3.7.3-12.k08	3.7.3-12	.rel #hasp @genetic_drift @allele	Genetic drift acts on alleles
+aqa-3.7.3-12.k09	3.7.3-12	.effect @natural_selection .pos (.process @allele_freq_change)	Natural selection shifts allele frequencies
+aqa-3.7.3-12.k10	3.7.3-12	.effect @genetic_drift .pos (.process @allele_freq_change)	Drift shifts allele frequencies
+aqa-3.7.3-12.k11	3.7.3-12	.quant .most (.effect @generations .pos (.phenotype @environmental_fit))	Over more generations of selection a population usually fits its surroundings better
+aqa-3.7.3-12.k12	3.7.3-12	.rel #detby @selection_pressure @environment	Selection pressure is set by the environment
+aqa-3.7.3-12.k13	3.7.3-12	.effect @env_difference .pos (.phenotype @selection_pressure_difference)	Different surroundings give different selection pressures
+aqa-3.7.3-12.k15	3.7.3-12	.effect @env_difference .pos (.process @gene_pool_divergence)	Different surroundings make two populations' gene pools diverge
+aqa-3.7.3-12.k16	3.7.3-12	.effect @selection_pressure_difference .pos (.process @gene_pool_divergence)	Different selection pressures make gene pools diverge
+aqa-3.7.3-12.k17	3.7.3-12	.effect @reproductive_isolation .pos (.process @speciation)	Reproductive separation promotes speciation
+aqa-3.7.3-12.k18	3.7.3-12	.rel #dependson @speciation @reproductive_isolation	Speciation needs reproductive separation
+aqa-3.7.3-12.k19	3.7.3-12	.rel #isa @repeated_speciation @speciation	Speciation repeated over millions of years is speciation
+aqa-3.7.3-12.k20	3.7.3-12	.effect @speciation .pos (.phenotype @species_count)	Each speciation adds to the number of species
+aqa-3.7.3-12.k21	3.7.3-12	.effect @repeated_speciation .pos (.phenotype @species_count)	Speciation repeated over ages multiplies the number of species
+aqa-3.7.3-12.k22	3.7.3-12	.effect @repeated_speciation .pos (.phenotype @biodiversity)	Speciation repeated over ages builds the variety of life
+aqa-3.7.3-12.k23	3.7.3-12	.rel #derives @species @common_ancestor	Every species descends from an ancestor shared with other species
+aqa-3.7.3-12.k24	3.7.3-12	.rel #isa @common_ancestor @species	A shared ancestor was itself a species
+aqa-3.7.3-12.k25	3.7.3-12	.effect @env_difference .pos (.phenotype @adaptation_difference)	Different surroundings make two populations adapt differently
+aqa-3.7.3-12.k26	3.7.3-12	.effect @env_difference .pos (.phenotype @phenotype_difference)	Different surroundings make two populations diverge in phenotype
+aqa-3.7.3-12.k27	3.7.3-12	.rel #occurs @repeated_speciation @many_environments	Repeated speciation has happened across many environments
+aqa-3.7.3-11.k35	3.7.3-11;3.7.3-12	.effect @reproductive_isolation .pos (.phenotype @allele_freq_difference)	Once populations stop interbreeding their allele frequencies drift apart
+aqa-3.7.3-12.k28	3.7.3-12	.rel #in @repeated_speciation @common_ancestor	Each round of splitting starts from an ancestral species
+aqa-3.7.4-6.k01	3.7.4-6	.rel #isa @succession @species_turnover	Succession means the set of species in a community changes over time
+aqa-3.7.4-6.k02	3.7.4-6	.rel #isa @primary_succession @succession	Primary succession is a kind of succession
+aqa-3.7.4-6.k03	3.7.4-6	.rel #partof @primary_first_stage @primary_succession	Primary succession has a first stage
+aqa-3.7.4-6.k04	3.7.4-6	.rel #occurs @primary_first_stage @newly_exposed_ground	Primary succession starts on freshly exposed ground
+aqa-3.7.4-6.k05	3.7.4-6	.notRel #part @newly_exposed_ground @soil	Freshly exposed ground lacks soil
+aqa-3.7.4-6.k06	3.7.4-6	.quant .some (.rel #isa @newly_exposed_ground @bare_rock)	Freshly exposed ground can be bare rock
+aqa-3.7.4-6.k07	3.7.4-6	.quant .some (.rel #isa @newly_exposed_ground @sand_dune)	Freshly exposed ground can be a sand dune
+aqa-3.7.4-6.k08	3.7.4-6	.rel #char @newly_exposed_ground @harsh_conditions	Conditions on freshly exposed ground are harsh
+aqa-3.7.4-6.k09	3.7.4-6	.rel #part @primary_first_stage (@colonisation.refine #hasp @pioneer_species)	In the first stage pioneer species colonise
+aqa-3.7.4-6.k10	3.7.4-6	.quant .some (.rel #isa @pioneer_species @lichen)	Lichens are one kind of pioneer
+aqa-3.7.4-6.k11	3.7.4-6	.quant .most (.rel #char @pioneer_species @adapt_low_water)	Pioneers usually cope with little water
+aqa-3.7.4-6.k12	3.7.4-6	.rel #char @pioneer_species @adapt_low_nutrients	Pioneers cope with scarce nutrients
+aqa-3.7.4-6.k13	3.7.4-6	.quant .most (.rel #char @pioneer_species @adapt_extreme_temp)	Pioneers usually cope with very hot or cold conditions
+aqa-3.7.4-6.k14	3.7.4-6	.rel #out @pioneer_decomposition @thin_soil	Dead pioneers rot down into a thin soil
+aqa-3.7.4-6.k15	3.7.4-6	.rel #isa @thin_soil @soil	That thin layer is soil
+aqa-3.7.4-6.k16	3.7.4-6	.rel #out @pioneer_decomposition @humus	Rotting pioneers yield humus
+aqa-3.7.4-6.k17	3.7.4-6	.rel #part @thin_soil @humus	The thin soil contains humus
+aqa-3.7.4-6.k18	3.7.4-6	.effect @humus .pos (.amount (@water.refine #loc @soil))	Humus helps soil hold water
+aqa-3.7.4-6.k19	3.7.4-6	.effect @humus .pos (.amount (@mineral_nutrients.refine #loc @soil))	Humus helps soil hold mineral nutrients
+aqa-3.7.4-6.k20	3.7.4-6	.quant .most (.effect @succession .pos (.phenotype @biodiversity))	Biodiversity usually rises during succession
+aqa-3.7.4-6.k21	3.7.4-6	.quant .most (.effect @succession .pos (.amount @biomass))	Biomass usually rises during succession
+aqa-3.7.4-6.k22	3.7.4-6	.quant .most (.effect @succession .pos (.phenotype @soil_depth))	Soil usually gets deeper during succession
+aqa-3.7.4-6.k23	3.7.4-6	.rel #partof @succession_final_stage @succession	Succession has a final stage
+aqa-3.7.4-6.k24	3.7.4-6	.rel #hasp @succession_final_stage @climax_community	The final stage is a climax community
+aqa-3.7.4-6.k25	3.7.4-6	.rel #isa @climax_community @community	A climax community is a community
+aqa-3.7.4-6.k26	3.7.4-6	.rel #char @climax_community @composition_stability	A climax community keeps the same species
+aqa-3.7.4-6.k27	3.7.4-6	.quant .some (.rel #isa @climax_community @woodland_community)	Some climax communities are woodland
+aqa-3.7.4-6.k28	3.7.4-6	.rel #detby @climax_community @abiotic_conditions	Which climax community forms depends on abiotic conditions
+aqa-3.7.4-6.k29	3.7.4-6	.quant .some (.effect @abiotic_change .neg (.phenotype @composition_stability))	A change in conditions can upset a stable community
+aqa-3.7.4-6.k30	3.7.4-6	.rel #char @pioneer_species @adapt_harsh	Every pioneer copes with a hostile physical setting
+aqa-3.7.4-6.k31	3.7.4-6	.quant .some (.effect @abiotic_change .pos (.process @species_replacement))	A shift in physical conditions can lead to new species taking over
+aqa-3.7.4-6.k32	3.7.4-6	.quant .most (.rel #part @species_replacement (@interspecific_competition.refine #hasp @later_species))	Newcomers usually displace the old species by competing with them
+aqa-3.7.4-10.k01	3.7.4-10	.rel #char @humans @resource_demand	People need natural resources
+aqa-3.7.4-10.k02	3.7.4-10	.rel #isa @food @natural_resource	Food is a natural resource
+aqa-3.7.4-10.k03	3.7.4-10	.rel #isa @timber @natural_resource	Timber is a natural resource
+aqa-3.7.4-10.k04	3.7.4-10	.rel #isa @fuel @natural_resource	Fuel is a natural resource
+aqa-3.7.4-10.k05	3.7.4-10	.rel #isa @water @natural_resource	Water is a natural resource
+aqa-3.7.4-10.k06	3.7.4-10	.effect @resource_demand .pos (.process @resource_extraction)	Greater human need drives more taking of resources
+aqa-3.7.4-10.k07	3.7.4-10	.rel #hasp @resource_extraction @humans	People do the taking
+aqa-3.7.4-10.k08	3.7.4-10	.quant .some (.effect @resource_extraction .pos (.phenotype @ecosystem_damage))	Taking resources can harm ecosystems
+aqa-3.7.4-10.k09	3.7.4-10	.quant .some (.effect @resource_extraction .neg (.phenotype @biodiversity))	Taking resources can cut biodiversity
+aqa-3.7.4-10.k10	3.7.4-10	.rel #isa @overexploitation @resource_extraction	Overexploitation is a way of taking resources
+aqa-3.7.4-10.k11	3.7.4-10	.rel #isa @overfishing @overexploitation	Overfishing is overexploitation
+aqa-3.7.4-10.k12	3.7.4-10	.quant .some (.rel #isa @forest_clearing @overexploitation)	Forest clearance can be overexploitation
+aqa-3.7.4-10.k13	3.7.4-10	.effect @overexploitation .neg (.phenotype @harvested_population_size)	Overexploitation shrinks the harvested population
+aqa-3.7.4-10.k14	3.7.4-10	.quant .most (.effect @overexploitation .neg (.phenotype @biodiversity))	Overexploitation usually cuts biodiversity
+aqa-3.7.4-10.k15	3.7.4-10	.quant .some (.effect @overexploitation .pos (.process @resource_depletion))	Overexploitation can use a resource up
+aqa-3.7.4-10.k16	3.7.4-10	.rel #char @sustainable_use @use_within_replacement	Sustainable use takes a resource no faster than it renews
+aqa-3.7.4-10.k17	3.7.4-10	.rel #char (@natural_resource.refine #particip @sustainable_use) @future_availability	A resource used sustainably stays available later
+aqa-3.7.4-10.k18	3.7.4-10	.rel #isa @conservation @ecosystem_management	Conservation manages ecosystems and their species
+aqa-3.7.4-10.k19	3.7.4-10	.quant .most (.effect @conservation .pos (.phenotype @future_availability))	Conservation usually keeps resources for the future
+aqa-3.7.4-10.k20	3.7.4-10	.quant .most (.rel #part @conservation @sustainable_use)	Conservation usually still lets people use resources sustainably
+aqa-3.7.4-10.k21	3.7.4-10	.rel #isa @fishing_quota @sustainable_practice	Fishing quotas are a sustainable practice
+aqa-3.7.4-10.k22	3.7.4-10	.rel #isa @net_mesh_limit @sustainable_practice	A minimum mesh size is a sustainable practice
+aqa-3.7.4-10.k23	3.7.4-10	.rel #isa @replanting @sustainable_practice	Replanting after felling is a sustainable practice
+aqa-3.7.4-10.k24	3.7.4-10	.rel #isa @sustainable_practice @sustainable_use	Such practices are sustainable use
+aqa-3.7.4-10.k25	3.7.4-10	.rel #part @sustainable_practice @harvest	Such practices still include harvesting
+aqa-3.7.4-10.k26	3.7.4-10	.effect @sustainable_practice .pos (.phenotype @harvested_pop_stability)	Such practices keep the harvested population steady
+aqa-3.7.4-10.k27	3.7.4-10	.effect @net_mesh_limit .neg (.phenotype @immature_fish_catch)	Larger mesh lets young fish escape
+aqa-3.7.4-10.k28	3.7.4-10	.effect @fishing_quota .neg (.process @overfishing)	Quotas reduce overfishing
+aqa-3.7.4-10.k29	3.7.4-10	.rel #part @balanced_management @conservation	Balancing involves conservation
+aqa-3.7.4-10.k30	3.7.4-10	.rel #part @balanced_management @resource_extraction	Balancing also involves taking resources
+aqa-3.7.4-10.k31	3.7.4-10	.rel #detby @balanced_management @economic_needs	Balancing weighs economic needs
+aqa-3.7.4-10.k32	3.7.4-10	.rel #detby @balanced_management @social_needs	Balancing weighs social needs
+aqa-3.7.4-10.k33	3.7.4-10	.rel #detby @balanced_management @ecological_need	Balancing weighs protecting species and habitats
+aqa-3.7.4-10.k34	3.7.4-10	.quant .most (.effect @resource_extraction .pos (.phenotype @employment))	Taking resources usually provides jobs
+aqa-3.7.4-10.k35	3.7.4-10	.quant .some (.effect @conservation .neg (.phenotype @employment))	Conservation can cost jobs
+aqa-3.7.4-10.k36	3.7.4-10	.quant .some (.effect @resource_extraction .pos (.phenotype @food_supply))	Taking resources can feed people
+aqa-3.7.4-10.k37	3.7.4-10	.rel #char @balanced_management @compromise	Balancing means trading off what people need against protecting wildlife

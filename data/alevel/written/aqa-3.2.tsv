@@ -133,7 +133,7 @@ aqa-3.2.4-3.e	3.2.4-3	.rel #part @phagocyte @lysozyme	Phagocytes have lysozymes
 aqa-3.2.4-4.a	3.2.4-4	.rel #isa @helper_t @t_cell	Helper T cells are T cells
 aqa-3.2.4-4.b	3.2.4-4	.rel #isa @cytotoxic_t @t_cell	Cytotoxic T cells are T cells
 aqa-3.2.4-4.c	3.2.4-4	.rel #part @t_cell @tcr	A T cell has T cell receptors on its surface
-aqa-3.2.4-4.d	3.2.4-4	.rel #char @tcr @antigen_specific	Each T cell receptor fits one antigen
+aqa-3.2.4-4.d	3.2.4-4;3.2.4-2	.rel #char @tcr @antigen_specific	Each T cell receptor fits one antigen
 aqa-3.2.4-4.e	3.2.4-4;3.2.4-5	.quant .some (.rel #isa @phagocyte @apc)	Some phagocytes are antigen-presenting cells
 aqa-3.2.4-4.f	3.2.4-4;3.2.4-5	.rel #cap @apc @antigen_presentation	Antigen-presenting cells present antigens
 aqa-3.2.4-4.g	3.2.4-4;3.2.4-5	.rel #precedes (@phagocytosis.inCtx { cellType := @phagocyte }) (@antigen_presentation.inCtx { cellType := @phagocyte })	A phagocyte presents a pathogen's antigens after engulfing it
@@ -169,7 +169,7 @@ aqa-3.2.4-7.a	3.2.4-7	.rel #isa @b_cell_immunity @adaptive_response	The humoral 
 aqa-3.2.4-7.b	3.2.4-7	.rel #hasp @b_cell_immunity @b_cell	B cells carry out the humoral response
 aqa-3.2.4-7.c	3.2.4-7	.rel #part @b_cell_immunity @ig_production	The humoral response includes making antibodies
 aqa-3.2.4-7.d	3.2.4-7	.rel #part @b_cell @bcr	A B cell has receptors on its surface
-aqa-3.2.4-7.e	3.2.4-7	.rel #char @bcr @antigen_specific	Each B cell receptor fits one antigen
+aqa-3.2.4-7.e	3.2.4-7;3.2.4-2	.rel #char @bcr @antigen_specific	Each B cell receptor fits one antigen
 aqa-3.2.4-7.f	3.2.4-7	.rel #molint @bcr @antigen	A B cell receptor binds its antigen
 aqa-3.2.4-7.g	3.2.4-7	.rel #cap @b_cell @antigen_presentation	B cells present antigens
 aqa-3.2.4-7.h	3.2.4-7	.rel #hasp @clonal_selection @b_cell	B cells take part in clonal selection
@@ -189,7 +189,7 @@ aqa-3.2.4-8.a	3.2.4-8;3.2.4-7;3.2.4-11	.rel #derives @plasma_cell @b_cell	Plasma
 aqa-3.2.4-8.b	3.2.4-8;3.2.4-7;3.2.4-11	.rel #cap @plasma_cell @ig_production	Plasma cells make antibodies
 aqa-3.2.4-8.c	3.2.4-8	.rel #out @ig_production @antibody	Making immunoglobulin gives antibodies
 aqa-3.2.4-8.d	3.2.4-8	.effect @antigen .pos (.process @ig_production)	An antigen sets off the making of antibodies
-aqa-3.2.4-8.e	3.2.4-8;3.2.4-11	.rel #char @antibody @antigen_specific	An antibody is specific to one antigen
+aqa-3.2.4-8.e	3.2.4-8;3.2.4-11;3.2.4-2	.rel #char @antibody @antigen_specific	An antibody is specific to one antigen
 aqa-3.2.4-9.a	3.2.4-9	.quant .most (.count @antibody @polypeptide 4)	An antibody is usually four polypeptide chains
 aqa-3.2.4-9.b	3.2.4-9	.quant .most (.count @antibody @heavy_chain 2)	Two of them are heavy chains
 aqa-3.2.4-9.c	3.2.4-9	.quant .most (.count @antibody @light_chain 2)	Two of them are light chains
@@ -205,7 +205,7 @@ aqa-3.2.4-9.l	3.2.4-9	.rel #diff @variable_region @aa_order	Variable regions dif
 aqa-3.2.4-9.m	3.2.4-9	.rel #part @antibody @disulfide	An antibody has disulfide bridges
 aqa-3.2.4-9.n	3.2.4-9	.rel #cov @light_chain @heavy_chain	Each light chain is bonded to a heavy chain
 aqa-3.2.4-9.o	3.2.4-9	.rel #cov @heavy_chain @heavy_chain	The heavy chains are bonded to each other
-aqa-3.2.4-10.a	3.2.4-10;3.2.4-8	.rel #molint @antibody @antigen	Antibodies bind antigens
+aqa-3.2.4-10.a	3.2.4-10;3.2.4-8;3.2.4-2	.rel #molint @antibody @antigen	Antibodies bind antigens
 aqa-3.2.4-10.b	3.2.4-10	.rel #part @ag_ab_complex @antibody	An antigen-antibody complex has antibody
 aqa-3.2.4-10.c	3.2.4-10	.rel #part @ag_ab_complex @antigen	An antigen-antibody complex has antigen
 aqa-3.2.4-10.d	3.2.4-10	.effect @ag_ab_complex .neg (.amount @antigen)	The complexes lead to the antigen being destroyed
@@ -220,10 +220,10 @@ aqa-3.2.4-11.d	3.2.4-11	.rel #isa @secondary_response @adaptive_response	The sec
 aqa-3.2.4-11.e	3.2.4-11	.rel #precedes @primary_response @secondary_response	The primary response comes before the secondary response to the same antigen
 aqa-3.2.4-11.f	3.2.4-11	.rel #hasp @primary_response @plasma_cell	Plasma cells take part in the primary response
 aqa-3.2.4-11.g	3.2.4-11	.rel #part @primary_response @ig_production	The primary response includes making antibodies
-aqa-3.2.4-11.h	3.2.4-11	.rel #formed @memory_b_cell @primary_response	Memory B cells are formed in the primary response
+aqa-3.2.4-11.h	3.2.4-11;3.2.4-13	.rel #formed @memory_b_cell @primary_response	Memory B cells are formed in the primary response
 aqa-3.2.4-11.i	3.2.4-11;3.2.4-4	.rel #formed @memory_t_cell @primary_response	Memory T cells are formed in the primary response
-aqa-3.2.4-11.j	3.2.4-11;3.2.4-7	.rel #char @memory_b_cell @long_lived	Memory B cells live a long time
-aqa-3.2.4-11.k	3.2.4-11	.rel #char @memory_t_cell @long_lived	Memory T cells live a long time
+aqa-3.2.4-11.j	3.2.4-11;3.2.4-7;3.2.4-13	.rel #char @memory_b_cell @long_lived	Memory B cells live a long time
+aqa-3.2.4-11.k	3.2.4-11;3.2.4-13	.rel #char @memory_t_cell @long_lived	Memory T cells live a long time
 aqa-3.2.4-11.l	3.2.4-11	.rel #hasp @secondary_response @memory_b_cell	Memory B cells take part in the secondary response
 aqa-3.2.4-11.m	3.2.4-11;3.2.4-4;3.2.4-12	.rel #hasp @secondary_response @memory_t_cell	Memory T cells take part in the secondary response
 aqa-3.2.4-11.n	3.2.4-11	.rel #part @secondary_response (@mitosis.inCtx { cellType := @memory_b_cell })	The secondary response includes memory B cells dividing by mitosis
@@ -232,7 +232,7 @@ aqa-3.2.4-11.p	3.2.4-11	.rel #hasp @secondary_response @plasma_cell	Plasma cells
 aqa-3.2.4-11.q	3.2.4-11	.rel #part @secondary_response @ig_production	The secondary response includes making antibodies
 aqa-3.2.4-11.r	3.2.4-11;3.2.4-4;3.2.4-12	.less @secondary_response @primary_response @response_lag	The secondary response starts sooner after exposure than the primary
 aqa-3.2.4-11.s	3.2.4-11	.less @primary_response @secondary_response @antibody_peak	The secondary response makes more antibody than the primary
-aqa-3.2.4-11.t	3.2.4-11;3.2.4-7	.effect @memory_b_cell .pos (.phenotype @immunity)	Memory cells give immunity to the antigen
+aqa-3.2.4-11.t	3.2.4-11;3.2.4-7;3.2.4-13	.effect @memory_b_cell .pos (.phenotype @immunity)	Memory cells give immunity to the antigen
 aqa-3.2.4-16.a	3.2.4-16	.rel #isa @monoclonal_antibody @antibody	A monoclonal antibody is an antibody
 aqa-3.2.4-16.b	3.2.4-16	.rel #role @monoclonal_antibody @diagnostic_agent	Monoclonal antibodies are used in medical diagnosis
 aqa-3.2.4-16.c	3.2.4-16	.rel #part @antibody_drug_conjugate @monoclonal_antibody	A drug can be joined to a monoclonal antibody
@@ -254,7 +254,7 @@ aqa-3.2.4-4.zp	3.2.4-4;3.2.4-5	.rel #cap @transplanted_cell @antigen_presentatio
 aqa-3.2.4-4.zq	3.2.4-4;3.2.4-5	.rel #loc (@antigen.refine #partof @virus_infected_cell) @cell_surface	Virus-infected cells have foreign antigens on their surface
 aqa-3.2.4-4.zr	3.2.4-4;3.2.4-5	.rel #loc (@antigen.refine #partof @malignant_cell) @cell_surface	Cancer cells have foreign antigens on their surface
 aqa-3.2.4-4.zs	3.2.4-4;3.2.4-5	.rel #loc (@antigen.refine #partof @transplanted_cell) @cell_surface	Transplanted cells have foreign antigens on their surface
-aqa-3.2.4-4.zt	3.2.4-4;3.2.4-5	.rel #char (@tcr.refine #partof @helper_t) @comp_antigen	A helper T cell's receptor has a shape complementary to one antigen
+aqa-3.2.4-4.zt	3.2.4-4;3.2.4-5;3.2.4-2	.rel #char (@tcr.refine #partof @helper_t) @comp_antigen	A helper T cell's receptor has a shape complementary to one antigen
 aqa-3.2.4-4.zu	3.2.4-4;3.2.4-5	.rel #molint (@tcr.refine #partof @helper_t) (@antigen.refine #partof @apc)	A helper T cell's receptor binds the antigen on a presenting cell
 aqa-3.2.4-4.zv	3.2.4-4;3.2.4-5	.rel #part (@t_cell_proliferation.inCtx { cellType := @helper_t }) (@mitosis.inCtx { cellType := @helper_t })	Activated helper T cells divide by mitosis
 aqa-3.2.4-4.zw	3.2.4-4;3.2.4-5	.effect (@t_cell_activation.inCtx { cellType := @helper_t }) .pos (.process (@t_cell_proliferation.inCtx { cellType := @helper_t }))	An activated helper T cell divides
@@ -273,12 +273,12 @@ aqa-3.2.4-4.zzi	3.2.4-4;3.2.4-11;3.2.4-12	.rel #after @secondary_response @secon
 aqa-3.2.4-11.u	3.2.4-11	.rel #after @primary_response @first_exposure	The primary response follows the first exposure to an antigen
 aqa-3.2.4-7.u	3.2.4-7	.rel #isa @bcr @antibody	A B cell receptor is an antibody
 aqa-3.2.4-7.v	3.2.4-7	.rel #loc (@bcr.refine #partof @b_cell) @plasma_membrane	A B cell's receptors sit in its cell-surface membrane
-aqa-3.2.4-7.w	3.2.4-7	.rel #char (@bcr.refine #partof @b_cell) @comp_antigen	A B cell's surface antibody has a shape complementary to one antigen
+aqa-3.2.4-7.w	3.2.4-7;3.2.4-2	.rel #char (@bcr.refine #partof @b_cell) @comp_antigen	A B cell's surface antibody has a shape complementary to one antigen
 aqa-3.2.4-7.x	3.2.4-7	.rel #in @clonal_selection @antigen	Clonal selection is set off by an antigen binding
 aqa-3.2.4-7.y	3.2.4-7	.effect @cytokine .pos (.process @b_cell_activation)	Cytokines activate B cells
 aqa-3.2.4-7.za	3.2.4-7	.quant .most (.rel #potential @b_cell_clone @plasma_cell)	Most cells of a B cell clone become plasma cells
 aqa-3.2.4-7.zb	3.2.4-7;3.2.4-11	.less @b_cell @plasma_cell @antibody_secretion_rate	A plasma cell secretes far more antibody than a B cell
-aqa-3.2.4-7.zc	3.2.4-7;3.2.4-8	.rel #char @antibody @comp_antigen	An antibody has a shape complementary to one antigen
+aqa-3.2.4-7.zc	3.2.4-7;3.2.4-8;3.2.4-2	.rel #char @antibody @comp_antigen	An antibody has a shape complementary to one antigen
 aqa-3.2.4-7.zd	3.2.4-7	.rel #char @monoclonal_antibody @comp_antigen	Monoclonal antibodies have a shape complementary to the same antigen
 aqa-3.2.4-7.ze	3.2.4-7;3.2.4-11	.rel #loc @antibody @tissue_fluid	Antibodies are carried in tissue fluid
 aqa-3.2.4-7.zf	3.2.4-7	.rel #hasp @b_cell_immunity @antibody	The humoral response works through antibodies
@@ -654,3 +654,44 @@ aqa-3.2.2-5.zd	3.2.2-5;3.2.2-8	.rel #in @nuclear_envelope_breakdown @nuclear_env
 aqa-3.2.2-8.i	3.2.2-8	.rel #during @mitotic_condensation @mitotic_prophase	Chromosomes condense in prophase
 aqa-3.2.2-8.j	3.2.2-8	.rel #exoverlap @nuclear_envelope @interphase	The nuclear envelope is present through interphase
 aqa-3.2.4-2.q	3.2.4-2	.rel #char @adaptive_response @antigen_specific	The adaptive response is specific to one antigen
+aqa-3.2.3-6.k01	3.2.3-6	.effect (@surface_area.inCtx { component := @membrane }) .pos (.phenotype @crossing_rate)	More membrane area lets more molecules through in the same time
+aqa-3.2.3-6.k02	3.2.3-6	.mediatedBy (@surface_area.inCtx { component := @membrane }) .pos (.process @simple_diffusion) (.phenotype @crossing_rate)	More membrane area speeds simple diffusion by letting more molecules through at once
+aqa-3.2.3-6.k03	3.2.3-6	.mediatedBy (@surface_area.inCtx { component := @membrane }) .pos (.process @facilitated_diffusion) (.phenotype @crossing_rate)	More membrane area speeds facilitated diffusion by letting more molecules through at once
+aqa-3.2.3-6.k04	3.2.3-6	.mediatedBy (@surface_area.inCtx { component := @membrane }) .pos (.process @osmosis) (.phenotype @crossing_rate)	More membrane area speeds osmosis by letting more water through at once
+aqa-3.2.3-6.k05	3.2.3-6	.mediatedBy (@surface_area.inCtx { component := @membrane }) .pos (.process @active_transport) (.phenotype @crossing_rate)	More membrane area speeds active transport by letting more molecules through at once
+aqa-3.2.4-2.k01	3.2.4-2	.rel #dependson @self_nonself_discrimination @antigen	Telling self from non-self relies on antigens
+aqa-3.2.4-2.k02	3.2.4-2	.rel #det (@antigen.refine #partof @pathogen) @nonself_recognition	A pathogen's antigens mark it as foreign
+aqa-3.2.4-2.k03	3.2.4-2	.rel #det (@antigen.refine #partof @malignant_cell) @nonself_recognition	A cancer cell's antigens mark it as foreign
+aqa-3.2.4-2.k04	3.2.4-2	.rel #det (@antigen.refine #partof @foreign_cell) @nonself_recognition	Antigens on another person's cells mark them as foreign
+aqa-3.2.4-2.k05	3.2.4-2	.rel #char @pathogen @nonself_recognition	Pathogens are seen as foreign
+aqa-3.2.4-2.k06	3.2.4-2	.quant .most (.rel #char @toxin @nonself_recognition)	Toxins are usually seen as foreign
+aqa-3.2.4-2.k07	3.2.4-2	.rel #char @foreign_cell @nonself_recognition	Cells from someone else are seen as foreign
+aqa-3.2.4-2.k08	3.2.4-2	.rel #char @malignant_cell @nonself_recognition	Cancer cells are seen as foreign
+aqa-3.2.4-2.k09	3.2.4-2	.quant .most (.notRel #char @self_cell @nonself_recognition)	A healthy cell of one's own body is normally not seen as foreign
+aqa-3.2.4-2.k10	3.2.4-2	.notRel #molint @antibody @noncomp_antigen	An antibody does not bind an antigen it does not fit
+aqa-3.2.4-2.k11	3.2.4-2	.notRel #molint @bcr @noncomp_antigen	A B cell receptor does not bind an antigen it does not fit
+aqa-3.2.4-2.k12	3.2.4-2	.notRel #molint @tcr @noncomp_antigen	A T cell receptor does not bind an antigen it does not fit
+aqa-3.2.4-2.k13	3.2.4-2	.rel #char @tcr @comp_antigen	A T cell receptor's shape fits one antigen
+aqa-3.2.4-2.k14	3.2.4-2	.rel #char @bcr @comp_antigen	A B cell receptor's shape fits one antigen
+aqa-3.2.4-9.k01	3.2.4-9	.rel #char (@heavy_chain.refine #partof @antibody) @identical_structure	All heavy chains in one antibody are the same
+aqa-3.2.4-9.k02	3.2.4-9	.rel #char (@light_chain.refine #partof @antibody) @identical_structure	All light chains in one antibody are the same
+aqa-3.2.4-9.k03	3.2.4-9	.rel #part @antibody @heavy_chain	An antibody contains heavy chains
+aqa-3.2.4-9.k04	3.2.4-9	.rel #part @antibody @light_chain	An antibody contains light chains
+aqa-3.2.4-9.k05	3.2.4-9	.rel #detby @antibody_chain_holding @disulfide	Disulfide bridges keep an antibody's chains joined
+aqa-3.2.4-9.k06	3.2.4-9	.rel #det (@disulfide.refine #partof @antibody) @antibody_chain_holding	The disulfide bridges in an antibody keep its chains joined
+aqa-3.2.4-9.k07	3.2.4-9	.quant .most (.rel #char @antibody @y_shape)	Antibodies are usually Y-shaped
+aqa-3.2.4-9.k08	3.2.4-9	.quant .most (.count @antibody @antigen_binding_site 2)	Most antibodies have just two binding sites
+aqa-3.2.4-9.k09	3.2.4-9	.quant .most (.count @antibody @arm_tip 2)	Most antibodies have just two arm tips
+aqa-3.2.4-9.k10	3.2.4-9	.rel #char (@antigen_binding_site.refine #partof @antibody) @identical_structure	All binding sites of one antibody are the same
+aqa-3.2.4-9.k11	3.2.4-9	.rel #loc (@antigen_binding_site.refine #partof @antibody) @arm_tip	An antibody's binding sites sit at the arm tips
+aqa-3.2.4-9.k12	3.2.4-9	.rel #loc (@variable_region.refine #partof @antibody) @arm_tip	An antibody's variable regions sit at the arm tips
+aqa-3.2.4-13.k01	3.2.4-13	.effect @memory_b_cell .pos (.phenotype @immunity_duration)	Memory B cells make immunity last longer
+aqa-3.2.4-13.k02	3.2.4-13	.effect @memory_t_cell .pos (.phenotype @immunity_duration)	Memory T cells make immunity last longer
+aqa-3.2.4-13.k03	3.2.4-13	.mediatedBy @antibody_breakdown .neg (.phenotype @passive_immunity) (.amount @received_antibody)	Breaking down the given antibodies ends passive immunity
+aqa-3.2.4-13.k04	3.2.4-13	.effect @antibody_breakdown .neg (.phenotype @passive_immunity_duration)	Breakdown of the given antibodies keeps passive immunity short
+aqa-3.2.4-13.k05	3.2.4-13	.rel #particip @received_antibody @antibody_breakdown	Antibodies given from outside are eventually broken down
+aqa-3.2.4-13.k06	3.2.4-13	.notRel #dependson @passive_immunity_duration @memory_b_cell	How long passive immunity lasts owes nothing to memory cells
+aqa-3.2.4-9.k13	3.2.4-9	.rel #part @arm_tip @variable_region	Each arm tip of an antibody carries variable region
+aqa-3.2.4-9.k14	3.2.4-9	.count @arm_tip @antigen_binding_site 1	Each arm tip holds a single binding site
+aqa-3.2.4-13.k07	3.2.4-13	.notRel #formed @memory_t_cell @antibody_receipt	Being given antibodies makes no memory T cells
+aqa-3.2.4-13.k08	3.2.4-13	.rel #dependson @active_immunity @memory_t_cell	Active immunity relies on memory T cells as well

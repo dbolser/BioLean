@@ -3937,5 +3937,251 @@ def aqa_3_2_4_2_q : Statement where
   text := "The adaptive response is specific to one antigen"
   claim := .rel ⟨.ro, 53, false⟩ e_GO_0002250 e_BLN_antigen_specific
   evidence := []
+/-- More membrane area lets more molecules through in the same time -/
+def aqa_3_2_3_6_k01 : Statement where
+  id := "aqa-3.2.3-6.k01"
+  text := "More membrane area lets more molecules through in the same time"
+  claim := .effect (e_PATO_0001323.inCtx { component := e_GO_0016020 }) .pos (.phenotype e_BLN_crossing_rate)
+  evidence := []
+/-- More membrane area speeds simple diffusion by letting more molecules through at once -/
+def aqa_3_2_3_6_k02 : Statement where
+  id := "aqa-3.2.3-6.k02"
+  text := "More membrane area speeds simple diffusion by letting more molecules through at once"
+  claim := .mediatedBy (e_PATO_0001323.inCtx { component := e_GO_0016020 }) .pos (.process e_BLN_simple_diffusion) (.phenotype e_BLN_crossing_rate)
+  evidence := []
+/-- More membrane area speeds facilitated diffusion by letting more molecules through at once -/
+def aqa_3_2_3_6_k03 : Statement where
+  id := "aqa-3.2.3-6.k03"
+  text := "More membrane area speeds facilitated diffusion by letting more molecules through at once"
+  claim := .mediatedBy (e_PATO_0001323.inCtx { component := e_GO_0016020 }) .pos (.process e_BLN_facilitated_diffusion) (.phenotype e_BLN_crossing_rate)
+  evidence := []
+/-- More membrane area speeds osmosis by letting more water through at once -/
+def aqa_3_2_3_6_k04 : Statement where
+  id := "aqa-3.2.3-6.k04"
+  text := "More membrane area speeds osmosis by letting more water through at once"
+  claim := .mediatedBy (e_PATO_0001323.inCtx { component := e_GO_0016020 }) .pos (.process e_BLN_osmosis) (.phenotype e_BLN_crossing_rate)
+  evidence := []
+/-- More membrane area speeds active transport by letting more molecules through at once -/
+def aqa_3_2_3_6_k05 : Statement where
+  id := "aqa-3.2.3-6.k05"
+  text := "More membrane area speeds active transport by letting more molecules through at once"
+  claim := .mediatedBy (e_PATO_0001323.inCtx { component := e_GO_0016020 }) .pos (.process e_BLN_active_transport) (.phenotype e_BLN_crossing_rate)
+  evidence := []
+/-- Telling self from non-self relies on antigens -/
+def aqa_3_2_4_2_k01 : Statement where
+  id := "aqa-3.2.4-2.k01"
+  text := "Telling self from non-self relies on antigens"
+  claim := .rel ⟨.ro, 2502, false⟩ e_BLN_self_nonself_discrimination e_CHEBI_59132
+  evidence := []
+/-- A pathogen's antigens mark it as foreign -/
+def aqa_3_2_4_2_k02 : Statement where
+  id := "aqa-3.2.4-2.k02"
+  text := "A pathogen's antigens mark it as foreign"
+  claim := .rel ⟨.ro, 2508, false⟩ (e_CHEBI_59132.refine Rel.partOf e_BLN_pathogen) e_BLN_nonself_recognition
+  evidence := []
+/-- A cancer cell's antigens mark it as foreign -/
+def aqa_3_2_4_2_k03 : Statement where
+  id := "aqa-3.2.4-2.k03"
+  text := "A cancer cell's antigens mark it as foreign"
+  claim := .rel ⟨.ro, 2508, false⟩ (e_CHEBI_59132.refine Rel.partOf e_CL_0001064) e_BLN_nonself_recognition
+  evidence := []
+/-- Antigens on another person's cells mark them as foreign -/
+def aqa_3_2_4_2_k04 : Statement where
+  id := "aqa-3.2.4-2.k04"
+  text := "Antigens on another person's cells mark them as foreign"
+  claim := .rel ⟨.ro, 2508, false⟩ (e_CHEBI_59132.refine Rel.partOf e_BLN_foreign_cell) e_BLN_nonself_recognition
+  evidence := []
+/-- Pathogens are seen as foreign -/
+def aqa_3_2_4_2_k05 : Statement where
+  id := "aqa-3.2.4-2.k05"
+  text := "Pathogens are seen as foreign"
+  claim := .rel ⟨.ro, 53, false⟩ e_BLN_pathogen e_BLN_nonself_recognition
+  evidence := []
+/-- Toxins are usually seen as foreign -/
+def aqa_3_2_4_2_k06 : Statement where
+  id := "aqa-3.2.4-2.k06"
+  text := "Toxins are usually seen as foreign"
+  claim := .quant .most (.rel ⟨.ro, 53, false⟩ e_CHEBI_27026 e_BLN_nonself_recognition)
+  evidence := []
+/-- Cells from someone else are seen as foreign -/
+def aqa_3_2_4_2_k07 : Statement where
+  id := "aqa-3.2.4-2.k07"
+  text := "Cells from someone else are seen as foreign"
+  claim := .rel ⟨.ro, 53, false⟩ e_BLN_foreign_cell e_BLN_nonself_recognition
+  evidence := []
+/-- Cancer cells are seen as foreign -/
+def aqa_3_2_4_2_k08 : Statement where
+  id := "aqa-3.2.4-2.k08"
+  text := "Cancer cells are seen as foreign"
+  claim := .rel ⟨.ro, 53, false⟩ e_CL_0001064 e_BLN_nonself_recognition
+  evidence := []
+/-- A healthy cell of one's own body is normally not seen as foreign -/
+def aqa_3_2_4_2_k09 : Statement where
+  id := "aqa-3.2.4-2.k09"
+  text := "A healthy cell of one's own body is normally not seen as foreign"
+  claim := .quant .most (.notRel ⟨.ro, 53, false⟩ e_BLN_self_cell e_BLN_nonself_recognition)
+  evidence := []
+/-- An antibody does not bind an antigen it does not fit -/
+def aqa_3_2_4_2_k10 : Statement where
+  id := "aqa-3.2.4-2.k10"
+  text := "An antibody does not bind an antigen it does not fit"
+  claim := .notRel ⟨.ro, 2436, false⟩ e_BLN_antibody e_BLN_noncomp_antigen
+  evidence := []
+/-- A B cell receptor does not bind an antigen it does not fit -/
+def aqa_3_2_4_2_k11 : Statement where
+  id := "aqa-3.2.4-2.k11"
+  text := "A B cell receptor does not bind an antigen it does not fit"
+  claim := .notRel ⟨.ro, 2436, false⟩ e_GO_0019815 e_BLN_noncomp_antigen
+  evidence := []
+/-- A T cell receptor does not bind an antigen it does not fit -/
+def aqa_3_2_4_2_k12 : Statement where
+  id := "aqa-3.2.4-2.k12"
+  text := "A T cell receptor does not bind an antigen it does not fit"
+  claim := .notRel ⟨.ro, 2436, false⟩ e_GO_0042101 e_BLN_noncomp_antigen
+  evidence := []
+/-- A T cell receptor's shape fits one antigen -/
+def aqa_3_2_4_2_k13 : Statement where
+  id := "aqa-3.2.4-2.k13"
+  text := "A T cell receptor's shape fits one antigen"
+  claim := .rel ⟨.ro, 53, false⟩ e_GO_0042101 e_BLN_comp_antigen
+  evidence := []
+/-- A B cell receptor's shape fits one antigen -/
+def aqa_3_2_4_2_k14 : Statement where
+  id := "aqa-3.2.4-2.k14"
+  text := "A B cell receptor's shape fits one antigen"
+  claim := .rel ⟨.ro, 53, false⟩ e_GO_0019815 e_BLN_comp_antigen
+  evidence := []
+/-- All heavy chains in one antibody are the same -/
+def aqa_3_2_4_9_k01 : Statement where
+  id := "aqa-3.2.4-9.k01"
+  text := "All heavy chains in one antibody are the same"
+  claim := .rel ⟨.ro, 53, false⟩ (e_BLN_heavy_chain.refine Rel.partOf e_BLN_antibody) e_BLN_identical_structure
+  evidence := []
+/-- All light chains in one antibody are the same -/
+def aqa_3_2_4_9_k02 : Statement where
+  id := "aqa-3.2.4-9.k02"
+  text := "All light chains in one antibody are the same"
+  claim := .rel ⟨.ro, 53, false⟩ (e_BLN_light_chain.refine Rel.partOf e_BLN_antibody) e_BLN_identical_structure
+  evidence := []
+/-- An antibody contains heavy chains -/
+def aqa_3_2_4_9_k03 : Statement where
+  id := "aqa-3.2.4-9.k03"
+  text := "An antibody contains heavy chains"
+  claim := .rel Rel.hasPart e_BLN_antibody e_BLN_heavy_chain
+  evidence := []
+/-- An antibody contains light chains -/
+def aqa_3_2_4_9_k04 : Statement where
+  id := "aqa-3.2.4-9.k04"
+  text := "An antibody contains light chains"
+  claim := .rel Rel.hasPart e_BLN_antibody e_BLN_light_chain
+  evidence := []
+/-- Disulfide bridges keep an antibody's chains joined -/
+def aqa_3_2_4_9_k05 : Statement where
+  id := "aqa-3.2.4-9.k05"
+  text := "Disulfide bridges keep an antibody's chains joined"
+  claim := .rel ⟨.ro, 2507, false⟩ e_BLN_antibody_chain_holding e_BLN_disulfide
+  evidence := []
+/-- The disulfide bridges in an antibody keep its chains joined -/
+def aqa_3_2_4_9_k06 : Statement where
+  id := "aqa-3.2.4-9.k06"
+  text := "The disulfide bridges in an antibody keep its chains joined"
+  claim := .rel ⟨.ro, 2508, false⟩ (e_BLN_disulfide.refine Rel.partOf e_BLN_antibody) e_BLN_antibody_chain_holding
+  evidence := []
+/-- Antibodies are usually Y-shaped -/
+def aqa_3_2_4_9_k07 : Statement where
+  id := "aqa-3.2.4-9.k07"
+  text := "Antibodies are usually Y-shaped"
+  claim := .quant .most (.rel ⟨.ro, 53, false⟩ e_BLN_antibody e_BLN_y_shape)
+  evidence := []
+/-- Most antibodies have just two binding sites -/
+def aqa_3_2_4_9_k08 : Statement where
+  id := "aqa-3.2.4-9.k08"
+  text := "Most antibodies have just two binding sites"
+  claim := .quant .most (.count e_BLN_antibody e_BLN_antigen_binding_site 2)
+  evidence := []
+/-- Most antibodies have just two arm tips -/
+def aqa_3_2_4_9_k09 : Statement where
+  id := "aqa-3.2.4-9.k09"
+  text := "Most antibodies have just two arm tips"
+  claim := .quant .most (.count e_BLN_antibody e_BLN_arm_tip 2)
+  evidence := []
+/-- All binding sites of one antibody are the same -/
+def aqa_3_2_4_9_k10 : Statement where
+  id := "aqa-3.2.4-9.k10"
+  text := "All binding sites of one antibody are the same"
+  claim := .rel ⟨.ro, 53, false⟩ (e_BLN_antigen_binding_site.refine Rel.partOf e_BLN_antibody) e_BLN_identical_structure
+  evidence := []
+/-- An antibody's binding sites sit at the arm tips -/
+def aqa_3_2_4_9_k11 : Statement where
+  id := "aqa-3.2.4-9.k11"
+  text := "An antibody's binding sites sit at the arm tips"
+  claim := .rel Rel.locatedIn (e_BLN_antigen_binding_site.refine Rel.partOf e_BLN_antibody) e_BLN_arm_tip
+  evidence := []
+/-- An antibody's variable regions sit at the arm tips -/
+def aqa_3_2_4_9_k12 : Statement where
+  id := "aqa-3.2.4-9.k12"
+  text := "An antibody's variable regions sit at the arm tips"
+  claim := .rel Rel.locatedIn (e_BLN_variable_region.refine Rel.partOf e_BLN_antibody) e_BLN_arm_tip
+  evidence := []
+/-- Memory B cells make immunity last longer -/
+def aqa_3_2_4_13_k01 : Statement where
+  id := "aqa-3.2.4-13.k01"
+  text := "Memory B cells make immunity last longer"
+  claim := .effect e_CL_0000787 .pos (.phenotype e_BLN_immunity_duration)
+  evidence := []
+/-- Memory T cells make immunity last longer -/
+def aqa_3_2_4_13_k02 : Statement where
+  id := "aqa-3.2.4-13.k02"
+  text := "Memory T cells make immunity last longer"
+  claim := .effect e_CL_0000813 .pos (.phenotype e_BLN_immunity_duration)
+  evidence := []
+/-- Breaking down the given antibodies ends passive immunity -/
+def aqa_3_2_4_13_k03 : Statement where
+  id := "aqa-3.2.4-13.k03"
+  text := "Breaking down the given antibodies ends passive immunity"
+  claim := .mediatedBy e_BLN_antibody_breakdown .neg (.phenotype e_BLN_passive_immunity) (.amount e_BLN_received_antibody)
+  evidence := []
+/-- Breakdown of the given antibodies keeps passive immunity short -/
+def aqa_3_2_4_13_k04 : Statement where
+  id := "aqa-3.2.4-13.k04"
+  text := "Breakdown of the given antibodies keeps passive immunity short"
+  claim := .effect e_BLN_antibody_breakdown .neg (.phenotype e_BLN_passive_immunity_duration)
+  evidence := []
+/-- Antibodies given from outside are eventually broken down -/
+def aqa_3_2_4_13_k05 : Statement where
+  id := "aqa-3.2.4-13.k05"
+  text := "Antibodies given from outside are eventually broken down"
+  claim := .rel ⟨.ro, 56, false⟩ e_BLN_received_antibody e_BLN_antibody_breakdown
+  evidence := []
+/-- How long passive immunity lasts owes nothing to memory cells -/
+def aqa_3_2_4_13_k06 : Statement where
+  id := "aqa-3.2.4-13.k06"
+  text := "How long passive immunity lasts owes nothing to memory cells"
+  claim := .notRel ⟨.ro, 2502, false⟩ e_BLN_passive_immunity_duration e_CL_0000787
+  evidence := []
+/-- Each arm tip of an antibody carries variable region -/
+def aqa_3_2_4_9_k13 : Statement where
+  id := "aqa-3.2.4-9.k13"
+  text := "Each arm tip of an antibody carries variable region"
+  claim := .rel Rel.hasPart e_BLN_arm_tip e_BLN_variable_region
+  evidence := []
+/-- Each arm tip holds a single binding site -/
+def aqa_3_2_4_9_k14 : Statement where
+  id := "aqa-3.2.4-9.k14"
+  text := "Each arm tip holds a single binding site"
+  claim := .count e_BLN_arm_tip e_BLN_antigen_binding_site 1
+  evidence := []
+/-- Being given antibodies makes no memory T cells -/
+def aqa_3_2_4_13_k07 : Statement where
+  id := "aqa-3.2.4-13.k07"
+  text := "Being given antibodies makes no memory T cells"
+  claim := .notRel ⟨.ro, 2354, false⟩ e_CL_0000813 e_BLN_antibody_receipt
+  evidence := []
+/-- Active immunity relies on memory T cells as well -/
+def aqa_3_2_4_13_k08 : Statement where
+  id := "aqa-3.2.4-13.k08"
+  text := "Active immunity relies on memory T cells as well"
+  claim := .rel ⟨.ro, 2502, false⟩ e_BLN_active_immunity e_CL_0000813
+  evidence := []
 
 end BioLean.ALevel.AQA32
