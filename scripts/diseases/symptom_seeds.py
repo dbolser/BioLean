@@ -36,13 +36,14 @@ def hpo_pmids(symptoms_tsv: Path) -> dict[str, list[str]]:
 
 def add_seeds(links: dict, pmids: dict[str, list[str]]) -> int:
     """Set `seed_pmids` on every symptom link (HPO's papers, then its `imported_pmids`); return how many links got
-    at least one."""
+    at least one. A link whose symptom a checklist rule has since dropped keeps the seeds it had."""
     n = 0
     for link in links["links"]:
         if link.get("checklist") != "symptoms":
             continue
         imported = [str(p) for ps in link.get("imported_pmids", {}).values() for p in ps]
-        link["seed_pmids"] = list(dict.fromkeys(pmids.get(link["item_id"], []) + imported))
+        hpo = pmids.get(link["item_id"], link.get("seed_pmids", []))
+        link["seed_pmids"] = list(dict.fromkeys(hpo + imported))
         n += bool(link["seed_pmids"])
     return n
 
