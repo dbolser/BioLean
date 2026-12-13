@@ -58,6 +58,10 @@ Each goal needs a measure that a script can compute. The measures below are prop
   dopamine biosynthesis, "Blood-brain barrier dysfunction in cerebral malaria" is inflammatory response. Their sign rests
   on loss words in the name (`skeleton_links.flipped`). Read the 39 (list: `dismech_skeleton.convert` steps with grounding
   `term` and no modifier on the term) and either make the wrong ones local or keep them as G3.4's normal-term choice.
+  Now searched, so the wrong ones carry evidence on the wrong process (PR 139 review): Gaucher's "GBA1-associated
+  alpha-synuclein proteostasis" is neuronal sphingolipid catabolism, so quotes on alpha-synuclein accumulation
+  support claims about sphingolipid catabolism (and its chain to parkinsonism); G3.15d's two Gaucher steps on one GO
+  term are the same family. Fix the skeleton, then regenerate from cache as PR 135 did.
 - **G1.13n Facts stronger than the biology** (small, decision; from G1.13f, h and G1.4c). 4 rows stay in part because the claims hedge where the
   pinned fact overstates: 3.1.4.2-4 F4 (each enzyme catalyses only one reaction or type: stated as "most", since Rubisco's one
   active site carboxylates and oxygenates and bifunctional enzymes have two sites; Opus calls it whole), 3.6.1.2-1 F1 (every receptor responds to one stimulus), 3.6.4.3-3 F1 (collecting duct as part of the nephron),
