@@ -245,8 +245,8 @@ Days 6 to 10:
 - **G3.12h Genes and treatments for sickle cell and hemophilia A** (bulk, small; from G3.12f). Both lowest shares are 0
   only because genes (HBB, F8) and treatments (7, 19) have no join link; their steps are 7 of 7 and 4 of 6. Use G3.12e's
   recipe (`<slug>_join_links.json`, gene to its first step: HBB raises haemoglobin polymerisation, F8 lowers factor VIII
-  deficiency; drugs from `chembl_target_steps.tsv`, e.g. emicizumab and FVIII concentrates to tenase or coagulation,
-  hydroxyurea, voxelotor, crizanlizumab to polymerisation or adhesion). Sickle cell then reaches 39 percent lowest.
+  deficiency; drugs and candidate steps from `chembl_target_steps.tsv`: FVIII concentrates, eptacog alfa; voxelotor,
+  crizanlizumab, lovotibeglogene autotemcel). Sickle cell then reaches 39 percent lowest.
 - **G3.12i Hemophilia A's bleeding links** (bulk, small; from G3.12f). 10 links from "unstable fibrin clot" to a bleed
   (abnormal bleeding, bruising, muscle haematoma, after dental extraction or surgery, intracranial, menorrhagia,
   epistaxis, gastrointestinal) found no sound quote: papers say "hemophilia causes bleeding", the meaning asks for the
