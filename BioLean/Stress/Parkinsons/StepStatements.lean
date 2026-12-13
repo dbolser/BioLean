@@ -12,7 +12,11 @@ def st_mitochondrialDysfunction_dopaminergicNeuronLoss : Statement where
   text := "oxidative phosphorylation lowers dopaminergic neuron loss"
   claim := .effect oxPhos .neg (.phenotype nigralNeuronLoss)
   evidence := [
-    { pmid := 27911343, year := 2017, kind := .review, polarity := .supports, note := "The product of MPTP oxidation, MPP+, was shown to selectively inhibit complex I, a component of the mitochondrial respiratory chain, which subsequently induces DA neuronal death [16, 17]." }
+    { pmid := 16672980, year := 2006, kind := .mechanistic, polarity := .supports, note := "Here, we show that PINK1 mutants exhibit indirect flight muscle and dopaminergic neuronal degeneration accompanied by locomotive defects. Furthermore, transmission electron microscopy analysis and a rescue experiment with Drosophila Bcl-2 demonstrated that mitochondrial dysfunction accounts for the degenerative changes in all phenotypes of PINK1 mutants." },
+    { pmid := 35848027, year := 2023, kind := .review, polarity := .supports, note := "From this, poor mitochondrial activity makes dopamine neurons more vulnerable to neurodegeneration owing to energy depletion and severe oxidative stress, which can lead to neuronal death." },
+    { pmid := 38744846, year := 2024, kind := .mechanistic, polarity := .refutes, note := "Conditional knockout of Ndufs4 (subunit of mitochondrial complex I) failed to recapitulate the loss of dopaminergic neurons or the motor deficits throughout the lifespan of mice, suggesting that Complex I dysfunction may not universally lead to parkinsonian symptoms.258" },
+    { pmid := 42004433, year := 2026, kind := .review, polarity := .supports, note := "In PD, mitochondrial dysfunction is an early and pivotal event driving dopaminergic neuronal loss." },
+    { pmid := 43140329, year := 2026, kind := .inVitro, polarity := .supports, note := "The multifaceted nature of PD means that the death of dopaminergic neurons can be caused by several other processes, which include mitochondrial dysfunction [7]." }
   ]
 
 -- st_pgc1alphaTranscriptionalProgramRepression_mitochondrialDysfunction: no sound quote, no statement.
@@ -34,7 +38,9 @@ def st_gutMicrobiomeDysbiosis_intestinalInflammationAndBarrierDysfunction : Stat
   text := "gut microbiome dysbiosis raises intestinal inflammation and barrier dysfunction"
   claim := .effect gutMicrobiomeDysbiosis .pos (.process intestinalInflammationAndBarrierDysfunction)
   evidence := [
-    { pmid := 42903485, year := 2026, kind := .review, polarity := .supports, note := "Dysbiosis, by contrast, can shift the balance toward a pro-inflammatory state, increase zonulin release and weaken the barrier." }
+    { pmid := 42883955, year := 2026, kind := .review, polarity := .supports, note := "Dysbiosis activates PRRs and promotes local inflammation, impairing gut barrier function [57]." },
+    { pmid := 42903485, year := 2026, kind := .review, polarity := .supports, note := "Dysbiosis, by contrast, can shift the balance toward a pro-inflammatory state, increase zonulin release and weaken the barrier." },
+    { pmid := 42943623, year := 2026, kind := .review, polarity := .supports, note := "Microbial imbalance can increase intestinal epithelial permeability, facilitating the translocation of bacterial products such as lipopolysaccharide (LPS) into the circulation, which in turn activates peripheral immune cells, including hepatic Kupffer cells, to release pro-inflammatory cytokines such as interleukin-1β (IL-1β), tumor necrosis factor-α (TNF-α), and IL-6 [35,36]." }
   ]
 
 -- st_intestinalTightJunctionProteinLoss_intestinalInflammationAndBarrierDysfunction: no sound quote, no statement.
@@ -54,7 +60,11 @@ def st_oxidativeStress_dopaminergicNeuronLoss : Statement where
   text := "oxidative stress raises dopaminergic neuron loss"
   claim := .effect oxidativeStress .pos (.phenotype nigralNeuronLoss)
   evidence := [
-    { pmid := 24252804, year := 2013, kind := .review, polarity := .supports, note := "Oxidative stress plays an important role in the degeneration of dopaminergic neurons in Parkinson's disease (PD)." }
+    { pmid := 19076434, year := 2008, kind := .mechanistic, polarity := .supports, note := "In the 1-methyl-4-phenyl-1,2,3,6-tetrahydropyridine (MPTP) mouse model of PD, time-course experiments suggest that oxidative stress is an early event that may directly kill some of the dopaminergic neurons." },
+    { pmid := 24252804, year := 2013, kind := .review, polarity := .supports, note := "Oxidative stress plays an important role in the degeneration of dopaminergic neurons in Parkinson's disease (PD)." },
+    { pmid := 26411690, year := 2015, kind := .mechanistic, polarity := .supports, note := "An acute oxidative stress was applied to mDA neurons by injecting 6-OHDA (a superoxide-producing drug specifically captured by mDA neurons) directly into the SNpc. This induced, within 6 hr, the loss of 35% of the TH+ neurons and the formation of multiple abnormal γ-H2AX foci in about 26% of the remaining ones (Figures 2A and 2B), only in the ipsilateral SNpc." },
+    { pmid := 31432604, year := 2019, kind := .review, polarity := .supports, note := "Movement dysfunction in PD results from the progressive death of dopaminergic neurons in the substantia nigra pars compacta (SNc), and accumulating evidence implicates oxidative stress as a key driver of the complex degenerating cascade underlying dopaminergic neurodegeneration in all forms of PD (Blesa, Trigo‐Damas, Quiroga‐Varela, & Jackson‐Lewis, 2015; Dias, Junn, & Mouradian, 2013)." },
+    { pmid := 37373023, year := 2023, kind := .mechanistic, polarity := .supports, note := "The persistent and prolonged activation of proinflammatory cytokines and excessive generation of free oxygen radicals by the microglia and astrocytes results in oxidative stress and neuroinflammation, the key pathogenic events that lead to the loss of dopaminergic neurons and the progression of symptoms of PD [9,10]." }
   ]
 
 -- st_calciumDysregulation_dopaminergicNeuronLoss: no sound quote, no statement.
@@ -64,7 +74,8 @@ def st_endoplasmicReticulumStress_autophagyLysosomePathwayDysfunction : Statemen
   text := "endoplasmic reticulum stress lowers autophagy"
   claim := .effect endoplasmicReticulumStress .neg (.process autophagy)
   evidence := [
-    { pmid := 42274487, year := 2026, kind := .review, polarity := .supports, note := "Excessive ERS can lead to apoptosis, inflammatory responses, Ca2+ homeostasis imbalance, oxidative stress, and autophagy inhibition, thereby contributing to the onset and progression of major depressive disorder (MDD) [5]." }
+    { pmid := 42274487, year := 2026, kind := .review, polarity := .supports, note := "Excessive ERS can lead to apoptosis, inflammatory responses, Ca2+ homeostasis imbalance, oxidative stress, and autophagy inhibition, thereby contributing to the onset and progression of major depressive disorder (MDD) [5]." },
+    { pmid := 43111542, year := 2026, kind := .inVitro, polarity := .supports, note := "Evidence from other systems shows that sustained ER stress can elevate lysosomal pH by downregulating V-ATPase assembly factors, and IRE1–TRAF2 signaling under prolonged stress has been shown to inhibit autophagic flux and significantly reduce lysosomal cathepsin activity [17, 18]." }
   ]
 
 -- st_synapticDysfunction_dopaminergicNeuronLoss: no sound quote, no statement.
@@ -83,7 +94,10 @@ def st_bloodBrainBarrierDysfunction_neuroinflammation : Statement where
   text := "blood-brain barrier dysfunction raises neuroinflammation"
   claim := .effect bloodBrainBarrierDysfunction .pos (.process neuroinflammation)
   evidence := [
-    { pmid := 42569353, year := 2026, kind := .review, polarity := .supports, note := "TBI frequently causes mechanical and biochemical damage to the cerebral microvasculature, leading to early disruption of blood brain barrier integrity (Rauchman et al., 2023; Yang et al., 2024b; Zhang et al., 2026) This disruption allows plasma proteins, immune cells, and inflammatory mediators to enter the brain parenchyma, thereby aggravating edema, neuroinflammation, and neuronal injury (Ghaith et al., 2022)." }
+    { pmid := 28223486, year := 2017, kind := .mechanistic, polarity := .supports, note := "In conclusion, acute pulmonary exposure to MWCNTs causes neuroinflammatory responses that are dependent on the disruption of BBB integrity." },
+    { pmid := 42353342, year := 2026, kind := .review, polarity := .supports, note := "While MS was traditionally viewed as a primary autoimmune condition, recent research indicated that all three disorders involve a breakdown of the blood-brain barrier (BBB). This structural failure enables peripheral immune cells and cytokines to enter the brain, causing sustained neuroinflammation and accelerating disease progression." },
+    { pmid := 42569353, year := 2026, kind := .review, polarity := .supports, note := "TBI frequently causes mechanical and biochemical damage to the cerebral microvasculature, leading to early disruption of blood brain barrier integrity (Rauchman et al., 2023; Yang et al., 2024b; Zhang et al., 2026) This disruption allows plasma proteins, immune cells, and inflammatory mediators to enter the brain parenchyma, thereby aggravating edema, neuroinflammation, and neuronal injury (Ghaith et al., 2022)." },
+    { pmid := 42873088, year := 2026, kind := .mechanistic, polarity := .supports, note := "Neuroinflammation drives BBB disruption—degrading tight junction proteins, impairing endothelial function, and increasing vascular permeability. This, in turn, facilitates the infiltration of peripheral toxins and immune cells into the brain, further aggravating neuroinflammation and neuronal damage and ultimately forming a “neuroinflammation‐BBB breakdown‐seizure” vicious cycle." }
   ]
 
 -- st_pp2aPhosphataseActivationFailure_striatalDopamineDeficiency: no sound quote, no statement.
@@ -92,13 +106,35 @@ def st_bloodBrainBarrierDysfunction_neuroinflammation : Statement where
 
 -- st_pontineTegmentalAlphaSynucleinPathology_lossOfDescendingDriveToInhibitoryPremotorNeurons: no sound quote, no statement.
 
--- st_lossOfDescendingDriveToInhibitoryPremotorNeurons_remSleepMuscleAtoniaLoss: no sound quote, no statement.
+def st_lossOfDescendingDriveToInhibitoryPremotorNeurons_remSleepMuscleAtoniaLoss : Statement where
+  id := "st_lossOfDescendingDriveToInhibitoryPremotorNeurons_remSleepMuscleAtoniaLoss"
+  text := "loss of descending drive to inhibitory premotor neurons raises rem sleep muscle atonia loss"
+  claim := .effect lossOfDescendingDriveToInhibitoryPremotorNeurons .pos (.phenotype remSleepMuscleAtoniaLoss)
+  evidence := [
+    { pmid := 26074874, year := 2015, kind := .review, polarity := .supports, note := "Pharmacological activation of SubC cells can induce REM sleep motor atonia (6–13); whereas, SubC lesions can prevent REM sleep atonia and/or reduce REM sleep amounts (7, 8)." },
+    { pmid := 37371392, year := 2023, kind := .review, polarity := .supports, note := "Within the REM phase, excitatory sublateral dorsal/subcoeruleus nucleus glutamatergic neurons augment spinal cord inhibitory interneurons to hyperpolarize and then prevent the spinal motoneuron pool, leading to REM sleep atonia, so sublateral dorsal/subcoeruleus nucleus lesions resulting from brain lesions in the dorsal pons cause REM sleep atonia loss and may lead to clinical RBD [24,157]." },
+    { pmid := 42572736, year := 2026, kind := .review, polarity := .supports, note := "Experimental and clinicopathological studies suggest that REM atonia is generated by a distributed brainstem network involving the sublaterodorsal region of the pons and medullary inhibitory pathways projecting to spinal motoneurons. Disruption of these pathways may lead to loss of REM atonia and the emergence of dream-enacting behaviors." },
+    { pmid := 42905881, year := 2026, kind := .mechanistic, polarity := .supports, note := "Animal studies provide additional mechanistic context: partial lesions of the sublaterodorsal nucleus (SLD), the corresponding REM‐atonia‐related region in rodents, can produce REM sleep and RBD‐like behaviors together with reduced and fragmented REM sleep, whereas more extensive SLD lesions can markedly suppress REM sleep and RBD‐like behaviors [14, 43]." },
+    { pmid := 42921079, year := 2026, kind := .mechanistic, polarity := .supports, note := "For instance, targeted ablation of these Crhbp-positive SLD neurons markedly reduces REM sleep and impairs REM atonia in mice,15 and single-unit recordings have shown that medulla-projecting Crhbp-positive neurons are predominantly REM sleep-active, with firing rates that correlate negatively with EMG activity during REM sleep.48" }
+  ]
 
--- st_cardiacAndVascularSympatheticNoradrenergicDenervation_deficientNorepinephrineReleaseOnStanding: no sound quote, no statement.
+def st_cardiacAndVascularSympatheticNoradrenergicDenervation_deficientNorepinephrineReleaseOnStanding : Statement where
+  id := "st_cardiacAndVascularSympatheticNoradrenergicDenervation_deficientNorepinephrineReleaseOnStanding"
+  text := "cardiac and vascular sympathetic noradrenergic denervation lowers norepinephrine secretion"
+  claim := .effect cardiacAndVascularSympatheticNoradrenergicDenervation .neg (.process deficientNorepinephrineReleaseOnStanding)
+  evidence := [
+    { pmid := 39355336, year := 2024, kind := .review, polarity := .supports, note := "In addition, sympathetic denervation to the extracardiac blood vessels occurs, affecting both noradrenaline release and vasoconstriction during standing (258). Normally, the noradrenaline level is doubled during standing after almost 5 min; however, this level appears to be decreased in patients with PD-OH than in those without OH (166,261)." }
+  ]
 
 -- st_intermediolateralNucleusPreganglionicNeuronLoss_deficientNorepinephrineReleaseOnStanding: no sound quote, no statement.
 
--- st_deficientNorepinephrineReleaseOnStanding_failureOfBaroreflexMediatedVasoconstriction: no sound quote, no statement.
+def st_deficientNorepinephrineReleaseOnStanding_failureOfBaroreflexMediatedVasoconstriction : Statement where
+  id := "st_deficientNorepinephrineReleaseOnStanding_failureOfBaroreflexMediatedVasoconstriction"
+  text := "norepinephrine secretion raises vasoconstriction of artery involved in baroreceptor response to lowering of systemic arterial blood pressure"
+  claim := .effect deficientNorepinephrineReleaseOnStanding .pos (.process failureOfBaroreflexMediatedVasoconstriction)
+  evidence := [
+    { pmid := 40851689, year := 2025, kind := .review, polarity := .supports, note := "The degeneration of these particular neurons results in inadequate release of norepinephrine in diseases such as PD. Consequently, this impedes the essential vasoconstriction upon standing, leading to a decrease in BP called OH [174]." }
+  ]
 
 def st_remSleepMuscleAtoniaLoss_sleepDisturbance : Statement where
   id := "st_remSleepMuscleAtoniaLoss_sleepDisturbance"
@@ -113,6 +149,12 @@ def st_remSleepMuscleAtoniaLoss_sleepDisturbance : Statement where
     { pmid := 43045430, year := 2027, kind := .review, polarity := .supports, note := "Rapid eye movement (REM) sleep behavior disorder (RBD) is a parasomnia characterized by dream enactment behaviors resulting from loss of normal REM sleep atonia." }
   ]
 
--- st_failureOfBaroreflexMediatedVasoconstriction_autonomicDysfunction: no sound quote, no statement.
+def st_failureOfBaroreflexMediatedVasoconstriction_autonomicDysfunction : Statement where
+  id := "st_failureOfBaroreflexMediatedVasoconstriction_autonomicDysfunction"
+  text := "vasoconstriction of artery involved in baroreceptor response to lowering of systemic arterial blood pressure lowers abnormal autonomic nervous system physiology"
+  claim := .effect failureOfBaroreflexMediatedVasoconstriction .neg (.phenotype autonomicDysfunction)
+  evidence := [
+    { pmid := 22094370, year := 2012, kind := .review, polarity := .supports, note := "PD+OH patients have failure of both the parasympathetic and sympathetic components of the arterial baroreflex. OH in PD therefore seems to reflect a 'triple whammy' of cardiac and extra-cardiac noradrenergic denervation and baroreflex failure." }
+  ]
 
 end BioLean.Stress.Parkinsons
