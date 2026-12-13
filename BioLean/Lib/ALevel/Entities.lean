@@ -1799,6 +1799,7 @@ def e_BLN_solute_direction : Entity .phenotype := ⟨"BLN:solute_direction", "di
 def e_BLN_solute_movement_differences : Entity .phenotype := ⟨"BLN:solute_movement_differences", "differences in speed and direction between phloem solutes"⟩
 def e_BLN_solute_speed : Entity .phenotype := ⟨"BLN:solute_speed", "speed of movement along the phloem"⟩
 def e_BLN_somatic_gene_therapy : Entity .process := ⟨"BLN:somatic_gene_therapy", "somatic gene therapy"⟩
+def e_BLN_somatic_motor_neuron : Entity .cellType := ⟨"BLN:somatic_motor_neuron", "somatic motor neuron"⟩
 def e_BLN_southern_transfer : Entity .process := ⟨"BLN:southern_transfer", "transfer of separated DNA fragments from a gel to a membrane"⟩
 def e_BLN_sparse_wall_elastic : Entity .phenotype := ⟨"BLN:sparse_wall_elastic", "little elastic tissue in the vessel wall"⟩
 def e_BLN_sparse_wall_muscle : Entity .phenotype := ⟨"BLN:sparse_wall_muscle", "little smooth muscle in the vessel wall"⟩
