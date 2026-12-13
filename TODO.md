@@ -94,7 +94,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
   `scripts/diseases/gene_steps.py links <disease>` (links plus GO experimental PMID seeds), so G3.17b to h become
   one command each before the search.
 - **G3.17i Type 2 diabetes: the 8 genes one paper short** (bulk, small; from G3.17a, PR 125). AKT2, INHBB, IRS1, IRS2,
-  KCNJ11, PIM3, PPARG, WIPI1 have 1 paper each at 12 papers. Rerun those 8 `G-` ids at `--max-papers 24` (Haiku
+  KCNJ11, PIM3, PPARG, WIPI1 have 1 paper each at 12 papers (INHBB: 0 for, 1 against after the PR 125 review fix; its kept quote is a null result). Rerun those 8 `G-` ids at `--max-papers 24` (Haiku
   pending route, then Opus recheck of new Haiku-sound rows), as G3.8c did for its short treatments. KCNJ11 and
   PPARG are skeleton genes; KCNJ11 lost its only seed quote to the recheck (no direction stated).
   **Next step:** `link_evidence.py run ... --max-papers 24 --ids G-AKT2,G-INHBB,G-IRS1,G-IRS2,G-KCNJ11,G-PIM3,G-PPARG,G-WIPI1`
@@ -1322,5 +1322,10 @@ file (commit before this one) and the docs named there.
 
 ## Bugs to fix
 
-None open. The evidence de-duplication bug (a paper that both supports and refutes lost its second
+- **Opus recheck mark does not reach the Lean polarity** (from PR 125 review). `link_evidence.py run --lean` takes each
+  quote's mark from the first (Haiku) `marks.tsv`; the Opus recheck only removes quotes via `rejected.tsv`. G-INHBB-03's
+  Haiku row carried another quote's reason and said supports; Opus said refutes. Fixed by hand in PR 125. Make the
+  render prefer the recheck's mark, then scan the other joins (RA, asthma, T2D) for rows where the two marks differ.
+
+The evidence de-duplication bug (a paper that both supports and refutes lost its second
 item) was fixed 2026-12-09; see CHANGELOG.

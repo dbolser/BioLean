@@ -388,7 +388,7 @@ def gene_INHBB_insulinSecretion : Statement where
   text := "INHBB lowers insulin secretion by beta cells"
   claim := .effect g_inhbb .neg (.process s_betaCellDysfunction)
   evidence := [
-    { pmid := 40246973, year := 2025, kind := .review, polarity := .supports, note := "In contrast, stimulation of freshly isolated islets with recombinant Activin B did not change insulin secretion under low- and high-glucose conditions (Fig. 6e)." }
+    { pmid := 40246973, year := 2025, kind := .review, polarity := .refutes, note := "In contrast, stimulation of freshly isolated islets with recombinant Activin B did not change insulin secretion under low- and high-glucose conditions (Fig. 6e)." }
   ]
 
 def gene_INS_insulinSignalling : Statement where

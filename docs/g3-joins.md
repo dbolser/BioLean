@@ -1736,6 +1736,9 @@ FXR, IRS1 with the kinase cascade as agent, and a T-cell LEPR knockout.
 | **One paper short (8):** | AKT2, INHBB, IRS1, IRS2, KCNJ11, PIM3, PPARG, WIPI1 |
 | **No sound quote (14):** | ACSL1, FBXW7, FGFR4, HNF4A, IGF1R, IL12B, LPL, MTNR1B, NKX6-1, PDE3A, PGM1, PNPLA3, PTPN22, WFS1 |
 
+Review fix (PR 125): G-INHBB-03 (activin B did not change islet insulin secretion) is against, as the Opus recheck
+said; Haiku's row had another quote's reason. INHBB now has 0 papers for and 1 against.
+
 - **Ceiling:** 36 of 243 genes now have a link (GCK and the 35); the other 207 reach no step by curated GO.
   The gene share cannot pass 14.8 percent without new steps or a looser placement.
 - **Chains:** `Chains.lean` now has 31 gene chains, 7 of them through a DisMech step link.
