@@ -78,7 +78,7 @@ def step_mucosa_periodontal : Statement where
 def step_periodontal_nets : Statement where
   id := "step_periodontal_nets"
   text := "neutrophil hypercitrullination raises extracellular trap formation"
-  claim := .effect s_periodontalNeutrophilHypercitrullinationByLeukotoxinA .pos (.process s_neutrophilExtracellularTrapFormation)
+  claim := .effect s_periodontalNeutrophilHypercitrullinationByLeukotoxinA .pos (.phenotype s_neutrophilExtracellularTrapFormation)
   evidence := [
     { pmid := 27974664, year := 2016, kind := .inVitro, polarity := .supports, note := "Moreover, LtxA induced changes in neutrophil morphology mimicking extracellular trap formation, thereby releasing the hypercitrullinated cargo." },
     { pmid := 41695579, year := 2026, kind := .review, polarity := .supports, note := "Moreover, LtxA provokes the release of neutrophil extracellular traps (NETs) (Hirschfeld et al., 2016), which induces periodontitis and further tissue destruction (Wang et al., 2021)." },

@@ -36,7 +36,7 @@ def st_mitochondrialDysfunction_dopaminergicNeuronLoss : Statement where
 def st_gutMicrobiomeDysbiosis_intestinalInflammationAndBarrierDysfunction : Statement where
   id := "st_gutMicrobiomeDysbiosis_intestinalInflammationAndBarrierDysfunction"
   text := "gut microbiome dysbiosis raises intestinal inflammation and barrier dysfunction"
-  claim := .effect gutMicrobiomeDysbiosis .pos (.process intestinalInflammationAndBarrierDysfunction)
+  claim := .effect gutMicrobiomeDysbiosis .pos (.phenotype intestinalInflammationAndBarrierDysfunction)
   evidence := [
     { pmid := 42883955, year := 2026, kind := .review, polarity := .supports, note := "Dysbiosis activates PRRs and promotes local inflammation, impairing gut barrier function [57]." },
     { pmid := 42903485, year := 2026, kind := .review, polarity := .supports, note := "Dysbiosis, by contrast, can shift the balance toward a pro-inflammatory state, increase zonulin release and weaken the barrier." },
@@ -48,7 +48,7 @@ def st_gutMicrobiomeDysbiosis_intestinalInflammationAndBarrierDysfunction : Stat
 def st_intestinalInflammationAndBarrierDysfunction_entericAlphaSynucleinSeeding : Statement where
   id := "st_intestinalInflammationAndBarrierDysfunction_entericAlphaSynucleinSeeding"
   text := "intestinal inflammation and barrier dysfunction raises enteric alpha-synuclein seeding"
-  claim := .effect intestinalInflammationAndBarrierDysfunction .pos (.process entericAlphaSynucleinSeeding)
+  claim := .effect intestinalInflammationAndBarrierDysfunction .pos (.phenotype entericAlphaSynucleinSeeding)
   evidence := [
     { pmid := 22145021, year := 2011, kind := .observational, polarity := .supports, note := "Thus, it is a reasonable and plausible hypothesis that ENS α-synuclein aggregates are the consequence of a local pro-inflammatory milieu." },
     { pmid := 31079293, year := 2019, kind := .mechanistic, polarity := .supports, note := "Levels of total and phosphorylated α-synuclein were elevated in enteric and brain neurons in DSS-treated PD mice, suggesting that mild gut inflammation accelerates α-synuclein pathology." },

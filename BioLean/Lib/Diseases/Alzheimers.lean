@@ -39,7 +39,7 @@ def s_glialAndPericyteMesenchymalDrift : Entity .phenotype := ⟨"BIOLEAN:alzhei
 def s_microglialLipidDropletAccumulation : Entity .phenotype := ⟨"BIOLEAN:alzheimers.microglial_lipid_droplet_accumulation", "Microglial Lipid Droplet Accumulation"⟩
 def s_interneuronDysfunctionAndNetworkHypersynchrony : Entity .phenotype := ⟨"BIOLEAN:alzheimers.interneuron_dysfunction_and_network_hypersynchrony", "Interneuron Dysfunction and Network Hypersynchrony"⟩
 def s_tauInducedNucleocytoplasmicTransportFailure : Entity .process := (⟨"GO:0006913", "nucleocytoplasmic transport"⟩ : Entity .process).inCtx { cellType := some (⟨"CL:0000540", "neuron"⟩ : Entity .cellType) }
-def s_scarna13NuclearNcRNAUpregulation : Entity .process := (⟨"GO:0000398", "mRNA splicing, via spliceosome"⟩ : Entity .process).inCtx { cellType := some (⟨"CL:0000540", "neuron"⟩ : Entity .cellType) }
+def s_scarna13NuclearNcRNAUpregulation : Entity .phenotype := ⟨"BIOLEAN:alzheimers.scarna13_nuclear_ncrna_upregulation", "scaRNA13 Nuclear ncRNA Upregulation"⟩
 def s_brainNGlycanHyperglycosylation : Entity .phenotype := ⟨"BIOLEAN:alzheimers.brain_n_glycan_hyperglycosylation", "Brain N-Glycan Hyperglycosylation"⟩
 def s_microMKKS63MicroproteinDepletion : Entity .phenotype := ⟨"BIOLEAN:alzheimers.micro_mkks63_microprotein_depletion", "Micro-MKKS63 Microprotein Depletion"⟩
 def s_microglialOxidativePhosphorylationFailure : Entity .phenotype := ⟨"BIOLEAN:alzheimers.microglial_oxidative_phosphorylation_failure", "Microglial Oxidative Phosphorylation Failure"⟩
@@ -141,8 +141,8 @@ def steps : List Step := [
     grounding := .severalTerms, annotations := [{ slot := "cell_types", curie := "CL:4023018", label := "pvalb GABAergic interneuron" }, { slot := "cell_types", curie := "CL:0000617", label := "GABAergic neuron" }, { slot := "molecular_functions", curie := "GO:0005248", label := "voltage-gated sodium channel activity", modifier := "DECREASED" }, { slot := "biological_processes", curie := "GO:0051932", label := "synaptic transmission, GABAergic", modifier := "DECREASED" }, { slot := "genes", curie := "hgnc:10585", label := "SCN1A" }] },
   { name := "Tau-Induced Nucleocytoplasmic Transport Failure", target := .process s_tauInducedNucleocytoplasmicTransportFailure, curie := s_tauInducedNucleocytoplasmicTransportFailure.curie,
     grounding := .term, annotations := [{ slot := "cell_types", curie := "CL:0000540", label := "neuron" }, { slot := "biological_processes", curie := "GO:0006913", label := "nucleocytoplasmic transport", modifier := "DECREASED" }, { slot := "cellular_components", curie := "GO:0005643", label := "nuclear pore" }, { slot := "genes", curie := "hgnc:6893", label := "MAPT" }, { slot := "genes", curie := "hgnc:8068", label := "NUP98" }] },
-  { name := "scaRNA13 Nuclear ncRNA Upregulation", target := .process s_scarna13NuclearNcRNAUpregulation, curie := s_scarna13NuclearNcRNAUpregulation.curie,
-    grounding := .term, annotations := [{ slot := "cell_types", curie := "CL:0000540", label := "neuron" }, { slot := "biological_processes", curie := "GO:0000398", label := "mRNA splicing, via spliceosome" }] },
+  { name := "scaRNA13 Nuclear ncRNA Upregulation", target := .phenotype s_scarna13NuclearNcRNAUpregulation, curie := s_scarna13NuclearNcRNAUpregulation.curie,
+    grounding := .relatedTerm, annotations := [{ slot := "cell_types", curie := "CL:0000540", label := "neuron" }, { slot := "biological_processes", curie := "GO:0000398", label := "mRNA splicing, via spliceosome" }] },
   { name := "Brain N-Glycan Hyperglycosylation", target := .phenotype s_brainNGlycanHyperglycosylation, curie := s_brainNGlycanHyperglycosylation.curie,
     grounding := .severalTerms, annotations := [{ slot := "cell_types", curie := "CL:0000540", label := "neuron" }, { slot := "biological_processes", curie := "GO:0006487", label := "protein N-linked glycosylation", modifier := "INCREASED" }, { slot := "biological_processes", curie := "GO:0006048", label := "UDP-N-acetylglucosamine biosynthetic process", modifier := "INCREASED" }, { slot := "biological_processes", curie := "GO:7770074", label := "protein O-linked glycosylation via N-acetylglucosamine", modifier := "DECREASED" }, { slot := "biological_processes", curie := "GO:0030213", label := "hyaluronan biosynthetic process", modifier := "DECREASED" }, { slot := "chemical_entities", curie := "CHEBI:59520", label := "N-glycan" }, { slot := "locations", curie := "UBERON:0000956", label := "cerebral cortex" }, { slot := "locations", curie := "UBERON:0002421", label := "hippocampal formation" }, { slot := "locations", curie := "UBERON:0001897", label := "dorsal plus ventral thalamus" }, { slot := "genes", curie := "hgnc:8907", label := "PGM3" }] },
   { name := "Micro-MKKS63 Microprotein Depletion", target := .phenotype s_microMKKS63MicroproteinDepletion, curie := s_microMKKS63MicroproteinDepletion.curie,
@@ -351,9 +351,9 @@ def skeleton : Skeleton where
 
 -- The counts in `data/diseases/skeletons.tsv`, checked against the Lean values.
 #guard (skeleton.steps.length, skeleton.stepsWith .term, skeleton.stepsWith .noTerm,
-    skeleton.stepsWith .severalTerms, skeleton.stepsWith .undirectedTerm, skeleton.sharedIds,
-    skeleton.symptoms.length, skeleton.localSymptoms, skeleton.genes.length) ==
-  (31, 8, 2, 20, 1, 0, 15, 0, 19)
+    skeleton.stepsWith .severalTerms, skeleton.stepsWith .undirectedTerm, skeleton.stepsWith .relatedTerm,
+    skeleton.sharedIds, skeleton.symptoms.length, skeleton.localSymptoms, skeleton.genes.length) ==
+  (31, 7, 2, 20, 1, 1, 0, 15, 0, 19)
 #guard (skeleton.links.length, skeleton.linksTo .step, skeleton.linksTo .symptom, skeleton.linksTo .other,
     skeleton.linksTo .unresolved, skeleton.candidates, skeleton.linksWithoutCandidate) ==
   (57, 47, 10, 0, 0, 73, 0)

@@ -16,9 +16,9 @@ def s_spink5LossOfFunctionVariants : Entity .phenotype := ⟨"BIOLEAN:netherton_
 def s_lektiProteinDeficiency : Entity .phenotype := ⟨"BIOLEAN:netherton_syndrome.lekti_protein_deficiency", "LEKTI protein deficiency"⟩
 def s_uncheckedEpidermalKallikreinProteaseActivity : Entity .process := (⟨"GO:0006508", "proteolysis"⟩ : Entity .process).inCtx { anatomy := some (⟨"UBERON:0002027", "stratum corneum of epidermis"⟩ : Entity .anatomy), cellType := some (⟨"CL:0000312", "keratinocyte"⟩ : Entity .cellType) }
 def s_corneodesmosomeDegradationAndAcceleratedDesquamation : Entity .phenotype := ⟨"BIOLEAN:netherton_syndrome.corneodesmosome_degradation_and_accelerated_desquamation", "Corneodesmosome degradation and accelerated desquamation"⟩
-def s_epidermalBarrierBreakdownAndIncreasedTransepidermalWaterLoss : Entity .process := (⟨"GO:0031424", "keratinization"⟩ : Entity .process).inCtx { anatomy := some (⟨"UBERON:0001003", "skin epidermis"⟩ : Entity .anatomy), cellType := some (⟨"CL:0000312", "keratinocyte"⟩ : Entity .cellType) }
-def s_klkMediatedIL36CytokineProcessing : Entity .process := ⟨"GO:0006954", "inflammatory response"⟩
-def s_enhancedCutaneousEntryOfAllergensAndMicrobes : Entity .process := ⟨"GO:0006954", "inflammatory response"⟩
+def s_epidermalBarrierBreakdownAndIncreasedTransepidermalWaterLoss : Entity .phenotype := ⟨"BIOLEAN:netherton_syndrome.epidermal_barrier_breakdown_and_increased_transepidermal_water_loss", "Epidermal barrier breakdown and increased transepidermal water loss"⟩
+def s_klkMediatedIL36CytokineProcessing : Entity .phenotype := ⟨"BIOLEAN:netherton_syndrome.klk_mediated_il_36_cytokine_processing", "KLK-mediated IL-36 cytokine processing"⟩
+def s_enhancedCutaneousEntryOfAllergensAndMicrobes : Entity .phenotype := ⟨"BIOLEAN:netherton_syndrome.enhanced_cutaneous_entry_of_allergens_and_microbes", "Enhanced cutaneous entry of allergens and microbes"⟩
 def s_il17IL36InflammatoryAmplification : Entity .phenotype := ⟨"BIOLEAN:netherton_syndrome.il_17_il_36_inflammatory_amplification", "IL-17/IL-36 inflammatory amplification"⟩
 def s_hairShaftStructuralFragilityFromFollicularProteaseImbalance : Entity .phenotype := ⟨"BIOLEAN:netherton_syndrome.hair_shaft_structural_fragility_from_follicular_protease_imbalance", "Hair shaft structural fragility from follicular protease imbalance"⟩
 
@@ -67,12 +67,12 @@ def steps : List Step := [
     grounding := .term, annotations := [{ slot := "cell_types", curie := "CL:0000312", label := "keratinocyte" }, { slot := "biological_processes", curie := "GO:0006508", label := "proteolysis" }, { slot := "locations", curie := "UBERON:0002027", label := "stratum corneum of epidermis" }] },
   { name := "Corneodesmosome degradation and accelerated desquamation", target := .phenotype s_corneodesmosomeDegradationAndAcceleratedDesquamation, curie := s_corneodesmosomeDegradationAndAcceleratedDesquamation.curie,
     grounding := .severalTerms, annotations := [{ slot := "biological_processes", curie := "GO:0006508", label := "proteolysis" }, { slot := "biological_processes", curie := "GO:0031424", label := "keratinization" }, { slot := "locations", curie := "UBERON:0002027", label := "stratum corneum of epidermis" }] },
-  { name := "Epidermal barrier breakdown and increased transepidermal water loss", target := .process s_epidermalBarrierBreakdownAndIncreasedTransepidermalWaterLoss, curie := s_epidermalBarrierBreakdownAndIncreasedTransepidermalWaterLoss.curie,
-    grounding := .term, annotations := [{ slot := "cell_types", curie := "CL:0000312", label := "keratinocyte" }, { slot := "biological_processes", curie := "GO:0031424", label := "keratinization" }, { slot := "locations", curie := "UBERON:0001003", label := "skin epidermis" }] },
-  { name := "KLK-mediated IL-36 cytokine processing", target := .process s_klkMediatedIL36CytokineProcessing, curie := s_klkMediatedIL36CytokineProcessing.curie,
-    grounding := .term, annotations := [{ slot := "biological_processes", curie := "GO:0006954", label := "inflammatory response" }] },
-  { name := "Enhanced cutaneous entry of allergens and microbes", target := .process s_enhancedCutaneousEntryOfAllergensAndMicrobes, curie := s_enhancedCutaneousEntryOfAllergensAndMicrobes.curie,
-    grounding := .term, annotations := [{ slot := "biological_processes", curie := "GO:0006954", label := "inflammatory response" }] },
+  { name := "Epidermal barrier breakdown and increased transepidermal water loss", target := .phenotype s_epidermalBarrierBreakdownAndIncreasedTransepidermalWaterLoss, curie := s_epidermalBarrierBreakdownAndIncreasedTransepidermalWaterLoss.curie,
+    grounding := .relatedTerm, annotations := [{ slot := "cell_types", curie := "CL:0000312", label := "keratinocyte" }, { slot := "biological_processes", curie := "GO:0031424", label := "keratinization" }, { slot := "locations", curie := "UBERON:0001003", label := "skin epidermis" }] },
+  { name := "KLK-mediated IL-36 cytokine processing", target := .phenotype s_klkMediatedIL36CytokineProcessing, curie := s_klkMediatedIL36CytokineProcessing.curie,
+    grounding := .relatedTerm, annotations := [{ slot := "biological_processes", curie := "GO:0006954", label := "inflammatory response" }] },
+  { name := "Enhanced cutaneous entry of allergens and microbes", target := .phenotype s_enhancedCutaneousEntryOfAllergensAndMicrobes, curie := s_enhancedCutaneousEntryOfAllergensAndMicrobes.curie,
+    grounding := .relatedTerm, annotations := [{ slot := "biological_processes", curie := "GO:0006954", label := "inflammatory response" }] },
   { name := "IL-17/IL-36 inflammatory amplification", target := .phenotype s_il17IL36InflammatoryAmplification, curie := s_il17IL36InflammatoryAmplification.curie,
     grounding := .severalTerms, annotations := [{ slot := "biological_processes", curie := "GO:0006954", label := "inflammatory response" }, { slot := "biological_processes", curie := "GO:0097400", label := "interleukin-17-mediated signaling pathway" }] },
   { name := "Hair shaft structural fragility from follicular protease imbalance", target := .phenotype s_hairShaftStructuralFragilityFromFollicularProteaseImbalance, curie := s_hairShaftStructuralFragilityFromFollicularProteaseImbalance.curie,
@@ -84,11 +84,11 @@ def links : List UnsignedLink := [
   { id := "lektiProteinDeficiency__uncheckedEpidermalKallikreinProteaseActivity", agent := s_lektiProteinDeficiency, target := .process s_uncheckedEpidermalKallikreinProteaseActivity, targetKind := .step },
   { id := "lektiProteinDeficiency__hairShaftStructuralFragilityFromFollicularProteaseImbalance", agent := s_lektiProteinDeficiency, target := .phenotype s_hairShaftStructuralFragilityFromFollicularProteaseImbalance, targetKind := .step },
   { id := "uncheckedEpidermalKallikreinProteaseActivity__corneodesmosomeDegradationAndAcceleratedDesquamation", agent := s_uncheckedEpidermalKallikreinProteaseActivity, target := .phenotype s_corneodesmosomeDegradationAndAcceleratedDesquamation, targetKind := .step },
-  { id := "uncheckedEpidermalKallikreinProteaseActivity__klkMediatedIL36CytokineProcessing", agent := s_uncheckedEpidermalKallikreinProteaseActivity, target := .process s_klkMediatedIL36CytokineProcessing, targetKind := .step },
-  { id := "corneodesmosomeDegradationAndAcceleratedDesquamation__epidermalBarrierBreakdownAndIncreasedTransepidermalWaterLoss", agent := s_corneodesmosomeDegradationAndAcceleratedDesquamation, target := .process s_epidermalBarrierBreakdownAndIncreasedTransepidermalWaterLoss, targetKind := .step },
+  { id := "uncheckedEpidermalKallikreinProteaseActivity__klkMediatedIL36CytokineProcessing", agent := s_uncheckedEpidermalKallikreinProteaseActivity, target := .phenotype s_klkMediatedIL36CytokineProcessing, targetKind := .step },
+  { id := "corneodesmosomeDegradationAndAcceleratedDesquamation__epidermalBarrierBreakdownAndIncreasedTransepidermalWaterLoss", agent := s_corneodesmosomeDegradationAndAcceleratedDesquamation, target := .phenotype s_epidermalBarrierBreakdownAndIncreasedTransepidermalWaterLoss, targetKind := .step },
   { id := "corneodesmosomeDegradationAndAcceleratedDesquamation__ichthyosis", agent := s_corneodesmosomeDegradationAndAcceleratedDesquamation, target := .phenotype p_ichthyosis, targetKind := .symptom },
   { id := "corneodesmosomeDegradationAndAcceleratedDesquamation__ichthyosisLinearisCircumflexa", agent := s_corneodesmosomeDegradationAndAcceleratedDesquamation, target := .phenotype p_ichthyosisLinearisCircumflexa, targetKind := .symptom },
-  { id := "epidermalBarrierBreakdownAndIncreasedTransepidermalWaterLoss__enhancedCutaneousEntryOfAllergensAndMicrobes", agent := s_epidermalBarrierBreakdownAndIncreasedTransepidermalWaterLoss, target := .process s_enhancedCutaneousEntryOfAllergensAndMicrobes, targetKind := .step },
+  { id := "epidermalBarrierBreakdownAndIncreasedTransepidermalWaterLoss__enhancedCutaneousEntryOfAllergensAndMicrobes", agent := s_epidermalBarrierBreakdownAndIncreasedTransepidermalWaterLoss, target := .phenotype s_enhancedCutaneousEntryOfAllergensAndMicrobes, targetKind := .step },
   { id := "epidermalBarrierBreakdownAndIncreasedTransepidermalWaterLoss__recurrentInfections", agent := s_epidermalBarrierBreakdownAndIncreasedTransepidermalWaterLoss, target := .phenotype p_recurrentInfections, targetKind := .symptom },
   { id := "epidermalBarrierBreakdownAndIncreasedTransepidermalWaterLoss__pruritus", agent := s_epidermalBarrierBreakdownAndIncreasedTransepidermalWaterLoss, target := .phenotype p_pruritus, targetKind := .symptom },
   { id := "epidermalBarrierBreakdownAndIncreasedTransepidermalWaterLoss__hypernatremicDehydration", agent := s_epidermalBarrierBreakdownAndIncreasedTransepidermalWaterLoss, target := .phenotype p_hypernatremicDehydration, targetKind := .symptom },
@@ -119,9 +119,9 @@ def skeleton : Skeleton where
 
 -- The counts in `data/diseases/skeletons.tsv`, checked against the Lean values.
 #guard (skeleton.steps.length, skeleton.stepsWith .term, skeleton.stepsWith .noTerm,
-    skeleton.stepsWith .severalTerms, skeleton.stepsWith .undirectedTerm, skeleton.sharedIds,
-    skeleton.symptoms.length, skeleton.localSymptoms, skeleton.genes.length) ==
-  (9, 4, 2, 3, 0, 2, 27, 0, 1)
+    skeleton.stepsWith .severalTerms, skeleton.stepsWith .undirectedTerm, skeleton.stepsWith .relatedTerm,
+    skeleton.sharedIds, skeleton.symptoms.length, skeleton.localSymptoms, skeleton.genes.length) ==
+  (9, 1, 2, 3, 0, 3, 0, 27, 0, 1)
 #guard (skeleton.links.length, skeleton.linksTo .step, skeleton.linksTo .symptom, skeleton.linksTo .other,
     skeleton.linksTo .unresolved, skeleton.candidates, skeleton.linksWithoutCandidate) ==
   (27, 9, 18, 0, 0, 0, 27)

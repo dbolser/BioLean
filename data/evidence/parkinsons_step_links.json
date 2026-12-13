@@ -151,7 +151,7 @@
    "lean": {
     "name": "st_gutMicrobiomeDysbiosis_intestinalInflammationAndBarrierDysfunction",
     "text": "gut microbiome dysbiosis raises intestinal inflammation and barrier dysfunction",
-    "claim": ".effect gutMicrobiomeDysbiosis .pos (.process intestinalInflammationAndBarrierDysfunction)"
+    "claim": ".effect gutMicrobiomeDysbiosis .pos (.phenotype intestinalInflammationAndBarrierDysfunction)"
    },
    "need": 2
   },
@@ -167,7 +167,7 @@
    "lean": {
     "name": "st_intestinalTightJunctionProteinLoss_intestinalInflammationAndBarrierDysfunction",
     "text": "tight junction organization lowers intestinal inflammation and barrier dysfunction",
-    "claim": ".effect intestinalTightJunctionProteinLoss .neg (.process intestinalInflammationAndBarrierDysfunction)"
+    "claim": ".effect intestinalTightJunctionProteinLoss .neg (.phenotype intestinalInflammationAndBarrierDysfunction)"
    },
    "need": 2
   },
@@ -190,7 +190,7 @@
    "lean": {
     "name": "st_intestinalInflammationAndBarrierDysfunction_entericAlphaSynucleinSeeding",
     "text": "intestinal inflammation and barrier dysfunction raises enteric alpha-synuclein seeding",
-    "claim": ".effect intestinalInflammationAndBarrierDysfunction .pos (.process entericAlphaSynucleinSeeding)"
+    "claim": ".effect intestinalInflammationAndBarrierDysfunction .pos (.phenotype entericAlphaSynucleinSeeding)"
    },
    "need": 2
   },

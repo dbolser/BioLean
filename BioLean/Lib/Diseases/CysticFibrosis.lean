@@ -22,13 +22,13 @@ def s_smallAirwayObstruction : Entity .phenotype := ⟨"BIOLEAN:cystic_fibrosis.
 def s_chronicBacterialInfection : Entity .phenotype := ⟨"BIOLEAN:cystic_fibrosis.chronic_bacterial_infection", "Chronic Bacterial Infection"⟩
 def s_macrophageCFTRDysfunction : Entity .process := (⟨"GO:0006909", "phagocytosis"⟩ : Entity .process).inCtx { cellType := some (⟨"CL:0000235", "macrophage"⟩ : Entity .cellType) }
 def s_neutrophilicAirwayInflammation : Entity .phenotype := ⟨"BIOLEAN:cystic_fibrosis.neutrophilic_airway_inflammation", "Neutrophilic Airway Inflammation"⟩
-def s_neutrophilElastaseMediatedTissueInjury : Entity .process := ⟨"GO:0006508", "proteolysis"⟩
+def s_neutrophilElastaseMediatedTissueInjury : Entity .phenotype := ⟨"BIOLEAN:cystic_fibrosis.neutrophil_elastase_mediated_tissue_injury", "Neutrophil Elastase-Mediated Tissue Injury"⟩
 def s_airwayRemodeling : Entity .phenotype := ⟨"BIOLEAN:cystic_fibrosis.airway_remodeling", "Airway Remodeling"⟩
 def s_bronchiectasis : Entity .phenotype := ⟨"BIOLEAN:cystic_fibrosis.bronchiectasis", "Bronchiectasis"⟩
 def s_respiratoryFailure : Entity .phenotype := ⟨"BIOLEAN:cystic_fibrosis.respiratory_failure", "Respiratory Failure"⟩
 def s_impairedPancreaticOrganogenesis : Entity .process := (⟨"GO:0031016", "pancreas development"⟩ : Entity .process).inCtx { anatomy := some (⟨"UBERON:0001264", "pancreas"⟩ : Entity .anatomy) }
 def s_pancreaticDuctObstruction : Entity .process := (⟨"GO:0015701", "bicarbonate transport"⟩ : Entity .process).inCtx { anatomy := some (⟨"UBERON:0001264", "pancreas"⟩ : Entity .anatomy), cellType := some (⟨"CL:0002079", "pancreatic ductal cell"⟩ : Entity .cellType) }
-def s_exocrinePancreaticTissueDestruction : Entity .process := (⟨"GO:0006508", "proteolysis"⟩ : Entity .process).inCtx { anatomy := some (⟨"UBERON:0001264", "pancreas"⟩ : Entity .anatomy), cellType := some (⟨"CL:0002064", "pancreatic acinar cell"⟩ : Entity .cellType) }
+def s_exocrinePancreaticTissueDestruction : Entity .phenotype := ⟨"BIOLEAN:cystic_fibrosis.exocrine_pancreatic_tissue_destruction", "Exocrine Pancreatic Tissue Destruction"⟩
 def s_exocrinePancreaticInsufficiency : Entity .phenotype := ⟨"BIOLEAN:cystic_fibrosis.exocrine_pancreatic_insufficiency", "Exocrine Pancreatic Insufficiency"⟩
 def s_fatMalabsorption : Entity .process := ⟨"GO:0044241", "lipid digestion"⟩
 def s_fatSolubleVitaminDeficiency : Entity .phenotype := ⟨"BIOLEAN:cystic_fibrosis.fat_soluble_vitamin_deficiency", "Fat-Soluble Vitamin Deficiency"⟩
@@ -98,8 +98,8 @@ def steps : List Step := [
     grounding := .term, annotations := [{ slot := "cell_types", curie := "CL:0000235", label := "macrophage" }, { slot := "biological_processes", curie := "GO:0006909", label := "phagocytosis", modifier := "DECREASED" }] },
   { name := "Neutrophilic Airway Inflammation", target := .phenotype s_neutrophilicAirwayInflammation, curie := s_neutrophilicAirwayInflammation.curie,
     grounding := .severalTerms, annotations := [{ slot := "cell_types", curie := "CL:0000775", label := "neutrophil" }, { slot := "biological_processes", curie := "GO:0006954", label := "inflammatory response", modifier := "INCREASED" }, { slot := "biological_processes", curie := "GO:0030593", label := "neutrophil chemotaxis", modifier := "INCREASED" }] },
-  { name := "Neutrophil Elastase-Mediated Tissue Injury", target := .process s_neutrophilElastaseMediatedTissueInjury, curie := s_neutrophilElastaseMediatedTissueInjury.curie,
-    grounding := .term, annotations := [{ slot := "biological_processes", curie := "GO:0006508", label := "proteolysis", modifier := "INCREASED" }] },
+  { name := "Neutrophil Elastase-Mediated Tissue Injury", target := .phenotype s_neutrophilElastaseMediatedTissueInjury, curie := s_neutrophilElastaseMediatedTissueInjury.curie,
+    grounding := .relatedTerm, annotations := [{ slot := "biological_processes", curie := "GO:0006508", label := "proteolysis", modifier := "INCREASED" }] },
   { name := "Airway Remodeling", target := .phenotype s_airwayRemodeling, curie := s_airwayRemodeling.curie,
     grounding := .undirectedTerm, annotations := [{ slot := "biological_processes", curie := "GO:0030198", label := "extracellular matrix organization", modifier := "ABNORMAL" }, { slot := "locations", curie := "UBERON:0002048", label := "lung" }] },
   { name := "Bronchiectasis", target := .phenotype s_bronchiectasis, curie := s_bronchiectasis.curie,
@@ -110,8 +110,8 @@ def steps : List Step := [
     grounding := .term, annotations := [{ slot := "cell_types", curie := "CL:0002079", label := "pancreatic ductal cell" }, { slot := "cell_types", curie := "CL:0002064", label := "pancreatic acinar cell" }, { slot := "cell_types", curie := "CL:0000169", label := "type B pancreatic cell" }, { slot := "biological_processes", curie := "GO:0031016", label := "pancreas development", modifier := "DECREASED" }, { slot := "locations", curie := "UBERON:0001264", label := "pancreas" }] },
   { name := "Pancreatic Duct Obstruction", target := .process s_pancreaticDuctObstruction, curie := s_pancreaticDuctObstruction.curie,
     grounding := .term, annotations := [{ slot := "cell_types", curie := "CL:0002079", label := "pancreatic ductal cell" }, { slot := "biological_processes", curie := "GO:0015701", label := "bicarbonate transport", modifier := "DECREASED" }, { slot := "locations", curie := "UBERON:0001264", label := "pancreas" }] },
-  { name := "Exocrine Pancreatic Tissue Destruction", target := .process s_exocrinePancreaticTissueDestruction, curie := s_exocrinePancreaticTissueDestruction.curie,
-    grounding := .term, annotations := [{ slot := "cell_types", curie := "CL:0002064", label := "pancreatic acinar cell" }, { slot := "biological_processes", curie := "GO:0006508", label := "proteolysis", modifier := "INCREASED" }, { slot := "locations", curie := "UBERON:0001264", label := "pancreas" }] },
+  { name := "Exocrine Pancreatic Tissue Destruction", target := .phenotype s_exocrinePancreaticTissueDestruction, curie := s_exocrinePancreaticTissueDestruction.curie,
+    grounding := .relatedTerm, annotations := [{ slot := "cell_types", curie := "CL:0002064", label := "pancreatic acinar cell" }, { slot := "biological_processes", curie := "GO:0006508", label := "proteolysis", modifier := "INCREASED" }, { slot := "locations", curie := "UBERON:0001264", label := "pancreas" }] },
   { name := "Exocrine Pancreatic Insufficiency", target := .phenotype s_exocrinePancreaticInsufficiency, curie := s_exocrinePancreaticInsufficiency.curie,
     grounding := .noTerm, annotations := [] },
   { name := "Fat Malabsorption", target := .process s_fatMalabsorption, curie := s_fatMalabsorption.curie,
@@ -207,7 +207,7 @@ def links : List UnsignedLink := [
   { id := "macrophageCFTRDysfunction__chronicBacterialInfection", agent := s_macrophageCFTRDysfunction, target := .phenotype s_chronicBacterialInfection, targetKind := .step, linkType := "INDIRECT_UNKNOWN_INTERMEDIATES",
     candidates := [
       { pmid := 36265882, polarity := .supports, snippet := "However, MDM CFTR function correlated with clinical outcomes better than sweat chloride." }] },
-  { id := "neutrophilicAirwayInflammation__neutrophilElastaseMediatedTissueInjury", agent := s_neutrophilicAirwayInflammation, target := .process s_neutrophilElastaseMediatedTissueInjury, targetKind := .step,
+  { id := "neutrophilicAirwayInflammation__neutrophilElastaseMediatedTissueInjury", agent := s_neutrophilicAirwayInflammation, target := .phenotype s_neutrophilElastaseMediatedTissueInjury, targetKind := .step,
     candidates := [
       { pmid := 29258516, polarity := .supports, snippet := "The role of neutrophil elastase (NE) is poorly understood in bronchiectasis because of the lack of preclinical data and so most of the assumptions made about NE inhibitor potential benefit is based on data from CF." }] },
   { id := "neutrophilElastaseMediatedTissueInjury__airwayRemodeling", agent := s_neutrophilElastaseMediatedTissueInjury, target := .phenotype s_airwayRemodeling, targetKind := .step,
@@ -225,7 +225,7 @@ def links : List UnsignedLink := [
   { id := "impairedPancreaticOrganogenesis__cfRelatedDiabetes", agent := s_impairedPancreaticOrganogenesis, target := .phenotype s_cfRelatedDiabetes, targetKind := .step,
     candidates := [
       { pmid := 42262528, polarity := .supports, snippet := "An emerging body of evidence supports that CFRD may have developmental origins, as people with CF present with pancreatic pathology and glucose abnormalities as early as in utero." }] },
-  { id := "pancreaticDuctObstruction__exocrinePancreaticTissueDestruction", agent := s_pancreaticDuctObstruction, target := .process s_exocrinePancreaticTissueDestruction, targetKind := .step,
+  { id := "pancreaticDuctObstruction__exocrinePancreaticTissueDestruction", agent := s_pancreaticDuctObstruction, target := .phenotype s_exocrinePancreaticTissueDestruction, targetKind := .step,
     candidates := [
       { pmid := 33526571, polarity := .supports, snippet := "Clinical characteristics include progressive obstructive lung disease, sinusitis, exocrine pancreatic insufficiency leading to malabsorption and malnutrition, liver and pancreatic dysfunction, and male infertility." }] },
   { id := "pancreaticDuctObstruction__exocrinePancreaticInsufficiency", agent := s_pancreaticDuctObstruction, target := .phenotype s_exocrinePancreaticInsufficiency, targetKind := .step,
@@ -287,9 +287,9 @@ def skeleton : Skeleton where
 
 -- The counts in `data/diseases/skeletons.tsv`, checked against the Lean values.
 #guard (skeleton.steps.length, skeleton.stepsWith .term, skeleton.stepsWith .noTerm,
-    skeleton.stepsWith .severalTerms, skeleton.stepsWith .undirectedTerm, skeleton.sharedIds,
-    skeleton.symptoms.length, skeleton.localSymptoms, skeleton.genes.length) ==
-  (29, 9, 13, 3, 4, 0, 26, 0, 1)
+    skeleton.stepsWith .severalTerms, skeleton.stepsWith .undirectedTerm, skeleton.stepsWith .relatedTerm,
+    skeleton.sharedIds, skeleton.symptoms.length, skeleton.localSymptoms, skeleton.genes.length) ==
+  (29, 7, 13, 3, 4, 2, 0, 26, 0, 1)
 #guard (skeleton.links.length, skeleton.linksTo .step, skeleton.linksTo .symptom, skeleton.linksTo .other,
     skeleton.linksTo .unresolved, skeleton.candidates, skeleton.linksWithoutCandidate) ==
   (59, 38, 21, 0, 0, 39, 21)

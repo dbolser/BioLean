@@ -18,7 +18,7 @@ def s_proximalTubuleCellDysfunctionAndRenalFanconiSyndrome : Entity .phenotype :
 def s_electrolyteWastingRicketsAndGrowthFailure : Entity .phenotype := ⟨"BIOLEAN:cystinosis.electrolyte_wasting_rickets_and_growth_failure", "Electrolyte wasting, rickets, and growth failure"⟩
 def s_progressiveKidneyFailure : Entity .phenotype := ⟨"BIOLEAN:cystinosis.progressive_kidney_failure", "Progressive kidney failure"⟩
 def s_cornealCystineCrystalDeposition : Entity .chemical := (⟨"CHEBI:17376", "cystine"⟩ : Entity .chemical).inCtx { anatomy := some (⟨"UBERON:0000964", "cornea"⟩ : Entity .anatomy) }
-def s_extrarenalTissueCystineAccumulation : Entity .chemical := ⟨"CHEBI:17376", "cystine"⟩
+def s_extrarenalTissueCystineAccumulation : Entity .phenotype := ⟨"BIOLEAN:cystinosis.extrarenal_tissue_cystine_accumulation", "Extrarenal tissue cystine accumulation"⟩
 
 /-! ## Symptoms and other link targets -/
 
@@ -101,8 +101,8 @@ def steps : List Step := [
     grounding := .noTerm, annotations := [{ slot := "locations", curie := "UBERON:0002113", label := "kidney" }] },
   { name := "Corneal cystine crystal deposition", target := .amount s_cornealCystineCrystalDeposition, curie := s_cornealCystineCrystalDeposition.curie,
     grounding := .term, annotations := [{ slot := "locations", curie := "UBERON:0000964", label := "cornea" }, { slot := "chemical_entities", curie := "CHEBI:17376", label := "cystine" }] },
-  { name := "Extrarenal tissue cystine accumulation", target := .amount s_extrarenalTissueCystineAccumulation, curie := s_extrarenalTissueCystineAccumulation.curie,
-    grounding := .term, annotations := [{ slot := "chemical_entities", curie := "CHEBI:17376", label := "cystine" }] }
+  { name := "Extrarenal tissue cystine accumulation", target := .phenotype s_extrarenalTissueCystineAccumulation, curie := s_extrarenalTissueCystineAccumulation.curie,
+    grounding := .relatedTerm, annotations := [{ slot := "chemical_entities", curie := "CHEBI:17376", label := "cystine" }] }
 ]
 
 def links : List UnsignedLink := [
@@ -114,7 +114,7 @@ def links : List UnsignedLink := [
   { id := "intralysosomalCystineAccumulationAndLysosomalDysfunction__cornealCystineCrystalDeposition", agent := s_intralysosomalCystineAccumulationAndLysosomalDysfunction, target := .amount s_cornealCystineCrystalDeposition, targetKind := .step, linkType := "DIRECT",
     candidates := [
       { pmid := 20301574, polarity := .supports, snippet := "resulting from corneal cystine crystal accumulation." }] },
-  { id := "intralysosomalCystineAccumulationAndLysosomalDysfunction__extrarenalTissueCystineAccumulation", agent := s_intralysosomalCystineAccumulationAndLysosomalDysfunction, target := .amount s_extrarenalTissueCystineAccumulation, targetKind := .step, linkType := "DIRECT",
+  { id := "intralysosomalCystineAccumulationAndLysosomalDysfunction__extrarenalTissueCystineAccumulation", agent := s_intralysosomalCystineAccumulationAndLysosomalDysfunction, target := .phenotype s_extrarenalTissueCystineAccumulation, targetKind := .step, linkType := "DIRECT",
     candidates := [
       { pmid := 20301574, polarity := .supports, snippet := "accumulation of cystine in almost all cells, leading to cellular dysfunction" }] },
   { id := "intralysosomalCystineAccumulationAndLysosomalDysfunction__elevatedLeukocyteCystine", agent := s_intralysosomalCystineAccumulationAndLysosomalDysfunction, target := .amount o_elevatedLeukocyteCystine, targetKind := .other, linkType := "DIRECT",
@@ -253,9 +253,9 @@ def skeleton : Skeleton where
 
 -- The counts in `data/diseases/skeletons.tsv`, checked against the Lean values.
 #guard (skeleton.steps.length, skeleton.stepsWith .term, skeleton.stepsWith .noTerm,
-    skeleton.stepsWith .severalTerms, skeleton.stepsWith .undirectedTerm, skeleton.sharedIds,
-    skeleton.symptoms.length, skeleton.localSymptoms, skeleton.genes.length) ==
-  (7, 2, 2, 3, 0, 0, 57, 0, 1)
+    skeleton.stepsWith .severalTerms, skeleton.stepsWith .undirectedTerm, skeleton.stepsWith .relatedTerm,
+    skeleton.sharedIds, skeleton.symptoms.length, skeleton.localSymptoms, skeleton.genes.length) ==
+  (7, 1, 2, 3, 0, 1, 0, 57, 0, 1)
 #guard (skeleton.links.length, skeleton.linksTo .step, skeleton.linksTo .symptom, skeleton.linksTo .other,
     skeleton.linksTo .unresolved, skeleton.candidates, skeleton.linksWithoutCandidate) ==
   (64, 6, 56, 2, 0, 7, 57)

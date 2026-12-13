@@ -2,6 +2,34 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-13 (PR 142, G3.4b and G3.15d: a step's one term names it only when a person says so)
+
+- **29 skeleton steps no longer take a term that is not the step; no G3 measure moves.** Each of the 39 steps whose one
+  GO or ChEBI term DisMech leaves unmarked was read, with its description, and judged in `data/diseases/step_terms.tsv`
+  (one reason per row): 15 keep the term (insulin resistance is lowered insulin receptor signalling, bronchoconstriction
+  is smooth muscle contraction), 24 are related processes, a cause, a consequence or a far broader class (dopaminergic
+  neuron loss is not dopamine biosynthesis; NET formation is not all immune response). Those become local phenotypes,
+  new grounding `.relatedTerm`, the term kept as an annotation. Steps with a local id: 280 to 309 of 402.
+- **Two steps can no longer share a term (G3.15d).** `convert` stops until `step_terms.tsv` says which one, if either,
+  the term names. 8 steps shared an entity (multiple sclerosis, Netherton, aHUS, Gaucher), and 14 more shared a term in
+  another place (Parkinson's 4 synuclein steps on inclusion body assembly, malaria 5, cystic fibrosis 2, cystinosis 2,
+  Gaucher 1); 7 rows for terms DisMech marks DECREASED or INCREASED settle the ones outside the 39. Gaucher's "Impaired Sphingolipid Catabolism
+  raises Glucosylsphingosine Accumulation", a claim of sphingolipid catabolism on itself, now reads "sphingolipid
+  catabolic process lowers glucosylsphingosine accumulation", same quote. Its alpha-synuclein step is local too, so
+  the PR 139 quotes on synuclein accumulation no longer support claims about sphingolipid catabolism.
+- **Several signs were wrong and are now right.** A loss word in the name flipped a term the step does not lose:
+  Parkinson's "Intestinal Inflammation and Barrier Dysfunction" and malaria's blood-brain barrier step read as lowered
+  inflammatory response, Fabry's vascular storage step as lowered leukocyte adhesion. Netherton's barrier breakdown read
+  as raised keratinization.
+- **Searched statements keep their quotes** (`link_evidence.py review`, no model call; marks and summaries unchanged):
+  Gaucher 6, rheumatoid arthritis 3 (PADI4 and periodontal NETs, EOMES), sickle cell 1, Parkinson's G3.16 gut links 2.
+  Gaucher's 5, rheumatoid arthritis's 7 and Parkinson's 2 gut chains now pass through phenotypes. Fabry, cystinosis and aHUS links files
+  get the new targets; meanings and effects are unchanged, and `skeleton_links.py` now keeps a link's `effect` with its
+  `meaning` on a rerun. `g3.py` prints the same report, text and JSON, before and after.
+- **One join now rests on a reading.** EOMES's quotes say it raises leukocyte activation; with step 15 local, its claim
+  is "raises synovial cellular heterogeneity" (DisMech's activated synovial subsets). Left: Smith-Lemli-Opitz's 7-DHC
+  accumulation step links to serum 7-DHC, one ChEBI term at both ends (a step to a biomarker, not two steps).
+
 ## 2026-12-13 (PR 141, G3.13e: Parkinson's raphe link, depression by serotonin, hyposmia)
 
 - **Parkinson's symptoms 19 to 21 of 58 (depression, hyposmia); steps 20 to 21 of 38 (serotonergic raphe neuron

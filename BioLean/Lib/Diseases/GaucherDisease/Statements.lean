@@ -35,8 +35,8 @@ def st_glucocerebrosidaseDeficiency_neuronalGlycosphingolipidAccumulation : Stat
 
 def st_glucocerebrosidaseDeficiency_gba1AssociatedAlphaSynucleinProteostasis : Statement where
   id := "st_glucocerebrosidaseDeficiency_gba1AssociatedAlphaSynucleinProteostasis"
-  text := "glucosylceramidase activity raises sphingolipid catabolic process"
-  claim := .effect s_glucocerebrosidaseDeficiency .pos (.process s_gba1AssociatedAlphaSynucleinProteostasis)
+  text := "glucosylceramidase activity raises GBA1-Associated Alpha-Synuclein Proteostasis"
+  claim := .effect s_glucocerebrosidaseDeficiency .pos (.phenotype s_gba1AssociatedAlphaSynucleinProteostasis)
   evidence := [
     { pmid := 21700325, year := 2011, kind := .inVitro, polarity := .supports, note := "Here, we show that functional loss of GD-linked glucocerebrosidase (GCase) in primary cultures or human iPS neurons compromises lysosomal protein degradation, causes accumulation of α-synuclein (α-syn), and results in neurotoxicity through aggregation-dependent mechanisms." }
   ]
@@ -47,8 +47,8 @@ def st_glucocerebrosidaseDeficiency_gba1AssociatedAlphaSynucleinProteostasis : S
 
 def st_impairedSphingolipidCatabolism_glucosylsphingosineAccumulation : Statement where
   id := "st_impairedSphingolipidCatabolism_glucosylsphingosineAccumulation"
-  text := "sphingolipid catabolic process raises sphingolipid catabolic process"
-  claim := .effect s_impairedSphingolipidCatabolism .pos (.process s_glucosylsphingosineAccumulation)
+  text := "sphingolipid catabolic process lowers glucosylsphingosine accumulation"
+  claim := .effect s_impairedSphingolipidCatabolism .neg (.phenotype s_glucosylsphingosineAccumulation)
   evidence := [
     { pmid := 42278317, year := 2026, kind := .review, polarity := .supports, note := "GD is caused by pathogenic variants in the GBA1 that reduce glucocerebrosidase (GCase) activity, resulting in impaired lysosomal hydrolysis of glucosylceramide (GlcCer) to ceramide and glucose and, consequently, accumulation of GlcCer and its deacylated metabolite glucosylsphingosine (lyso-Gb1) [2]." }
   ]
@@ -127,16 +127,16 @@ def st_boneMarrowInfiltration_anemia : Statement where
 
 def st_glucosylsphingosineAccumulation_neuronalDysfunctionAndLoss : Statement where
   id := "st_glucosylsphingosineAccumulation_neuronalDysfunctionAndLoss"
-  text := "sphingolipid catabolic process lowers neuronal dysfunction and loss"
-  claim := .effect s_glucosylsphingosineAccumulation .neg (.phenotype s_neuronalDysfunctionAndLoss)
+  text := "glucosylsphingosine accumulation raises neuronal dysfunction and loss"
+  claim := .effect s_glucosylsphingosineAccumulation .pos (.phenotype s_neuronalDysfunctionAndLoss)
   evidence := [
     { pmid := 28218669, year := 2017, kind := .review, polarity := .supports, note := "In addition, the accumulation of glucosylsphingosine may cause neuronal dysfunction and death, leading mainly to GD-related neurological symptoms [21]." }
   ]
 
 def st_glucosylsphingosineAccumulation_boneRemodelingImbalance : Statement where
   id := "st_glucosylsphingosineAccumulation_boneRemodelingImbalance"
-  text := "sphingolipid catabolic process lowers bone remodeling imbalance"
-  claim := .effect s_glucosylsphingosineAccumulation .neg (.phenotype s_boneRemodelingImbalance)
+  text := "glucosylsphingosine accumulation raises bone remodeling imbalance"
+  claim := .effect s_glucosylsphingosineAccumulation .pos (.phenotype s_boneRemodelingImbalance)
   evidence := [
     { pmid := 40671914, year := 2025, kind := .observational, polarity := .supports, note := "Therefore, the accumulation of Gb-1 and Lyso-Gb-1 in the bone marrow triggers a cascade of downstream events, including the activation of proinflammatory cytokines that alter the functions of osteoclasts and osteoblasts in bone remodeling and lead to a loss of BMD (3, 18–20)." },
     { pmid := 41751844, year := 2026, kind := .review, polarity := .supports, note := "Plasma lyso-Gb1 levels are between 200- and 500-fold higher in patients with GD compared to healthy controls [6,40,42], and an excess of lyso-Gb1 is understood to induce hepatosplenomegaly and pancytopenia and contribute to the impairment of osteoblasts, leading to the bone disease commonly experienced by patients with GD1." }
@@ -144,8 +144,8 @@ def st_glucosylsphingosineAccumulation_boneRemodelingImbalance : Statement where
 
 def st_glucosylsphingosineAccumulation_lysolipidReactiveBCellStimulation : Statement where
   id := "st_glucosylsphingosineAccumulation_lysolipidReactiveBCellStimulation"
-  text := "sphingolipid catabolic process lowers lysolipid-reactive b-cell stimulation"
-  claim := .effect s_glucosylsphingosineAccumulation .neg (.phenotype s_lysolipidReactiveBCellStimulation)
+  text := "glucosylsphingosine accumulation raises lysolipid-reactive b-cell stimulation"
+  claim := .effect s_glucosylsphingosineAccumulation .pos (.phenotype s_lysolipidReactiveBCellStimulation)
   evidence := [
     { pmid := 28218669, year := 2017, kind := .review, polarity := .supports, note := "The glucosylsphingosine might mediate B-cell activation in GD and might indeed be the antigenic origin of GD-associated monoclonal gammopathy." },
     { pmid := 41751844, year := 2026, kind := .review, polarity := .supports, note := "Lyso-Gb1 may also act as an antigen driving B-cell and plasma cell activation." },
@@ -221,7 +221,7 @@ def st_neuronalDysfunctionAndLoss_spasticity : Statement where
 
 def st_gba1AssociatedAlphaSynucleinProteostasis_parkinsonism : Statement where
   id := "st_gba1AssociatedAlphaSynucleinProteostasis_parkinsonism"
-  text := "sphingolipid catabolic process lowers parkinsonism"
+  text := "GBA1-Associated Alpha-Synuclein Proteostasis lowers parkinsonism"
   claim := .effect s_gba1AssociatedAlphaSynucleinProteostasis .neg (.phenotype p_parkinsonism)
   evidence := [
     { pmid := 28170377, year := 2017, kind := .review, polarity := .supports, note := "Alterations in α-synuclein dosage lead to familial Parkinson's disease (PD), and its accumulation results in synucleinopathies that include PD, dementia with Lewy bodies (DLB) and multiple system atrophy (MSA)." }

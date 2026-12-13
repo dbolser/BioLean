@@ -957,7 +957,8 @@ GO process in DisMech, so a gene acting there (IRF4 on B cells) is not found thi
 **Links.** 10 new gene links on the GO-placed step, each with GO's papers as `seed_pmids`: IL12B, IL23R, IL12RB2,
 GATA3, IRF5, TNFSF4, CCN4 (raise cytokine production, step 2); ICOS (raises the autoimmune response, step 1); NFKBIA
 (lowers NF-kB activation, step 9); EOMES (raises leukocyte activation, step 15). STAT4, REL and IL6R keep their DisMech
-step and gain GO's papers as seeds. The gene entities are in `JoinEntities.lean`.
+step and gain GO's papers as seeds. (Since G3.4b, step 15, "Synovial Cellular Heterogeneity", is a local step, not leukocyte
+activation: EOMES's claim reads "raises synovial cellular heterogeneity", while its quotes say leukocyte activation.) The gene entities are in `JoinEntities.lean`.
 
 **Treatments: trial seeds.** `scripts/diseases/trial_seeds.py` asks Europe PMC for randomised trials of the drug in RA
 whose abstract names a topic word, and adds their PMIDs as seeds: NSAIDs with `--topic pain,tenderness` (11 of 13 found
@@ -2488,7 +2489,9 @@ read, 206 quotes (100 papers), all found word for word (162 in full text). Six r
   Accumulation" on GO:0030149 (DisMech marks it DECREASED on both), so their joined link reads "sphingolipid catabolic
   process raises sphingolipid catabolic process", and every chain to bone and neurons passes through it. The search
   used the step names, so the evidence is right; the Lean claim says nothing. A local entity for glucosylsphingosine
-  (as G3.3 does for steps with no term) would fix it.
+  (as G3.3 does for steps with no term) would fix it. Fixed in G3.4b: glucosylsphingosine accumulation and GBA1-associated alpha-synuclein
+  proteostasis are local steps (`data/diseases/step_terms.tsv`); the link reads "sphingolipid catabolic process lowers
+  glucosylsphingosine accumulation", same quote, and the chains run through phenotypes.
 - **Gene and treatments need join links** (G3.8's route). G3.17 placed GBA1 on a step by curated GO.
 
     uv run python scripts/evidence/link_evidence.py run --links data/evidence/gaucher_disease_links.json \

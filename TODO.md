@@ -47,20 +47,16 @@ Each goal needs a measure that a script can compute. The measures below are prop
 ## In progress
 
 - Gene and treatment joins for Friedreich ataxia, adrenoleukodystrophy and Gaucher: Opus (personal), delegated thread, started 2026-12-13 19:3x UTC.
-- G3.4b (with G3.15d) steps on a term that is not the step: Opus (personal), delegated thread, started 2026-12-13 19:5x UTC.
+- G3.17p Parkinson's 6 GO-placed genes short of the bar: Opus (personal), delegated thread, started 2026-12-13 19:5x UTC.
+- G3.13e (PR 141, replaces closed PR 138): review fix (depression counterevidence) by Opus (personal), delegated thread, started 2026-12-13 19:5x UTC.
 - G2.17e batch 4 (31 queued review searches, then next 25 cells): Neon, delegated thread, started 2026-12-13 18:1x UTC.
 
 ## Ready
 
-- **G3.4b Steps named by an unmarked term that is not the step** (small, decision; from the DYSREGULATED fix). 39
-  skeleton steps take their one GO term with no modifier, and some are not that process: "Dopaminergic Neuron Loss" is
-  dopamine biosynthesis, "Blood-brain barrier dysfunction in cerebral malaria" is inflammatory response. Their sign rests
-  on loss words in the name (`skeleton_links.flipped`). Read the 39 (list: `dismech_skeleton.convert` steps with grounding
-  `term` and no modifier on the term) and either make the wrong ones local or keep them as G3.4's normal-term choice.
-  Now searched, so the wrong ones carry evidence on the wrong process (PR 139 review): Gaucher's "GBA1-associated
-  alpha-synuclein proteostasis" is neuronal sphingolipid catabolism, so quotes on alpha-synuclein accumulation
-  support claims about sphingolipid catabolism (and its chain to parkinsonism); G3.15d's two Gaucher steps on one GO
-  term are the same family. Fix the skeleton, then regenerate from cache as PR 135 did.
+- **G3.4c A step and its biomarker on one term; EOMES's reading** (tiny; from G3.4b). Smith-Lemli-Opitz's
+  "7-Dehydrocholesterol Accumulation" step and its biomarker "serum 7-dehydrocholesterol" are both CHEBI:17759, so their
+  DisMech link is an amount raising itself (unsearched). Rheumatoid arthritis's EOMES join now claims "raises synovial
+  cellular heterogeneity" while its 3 quotes say leukocyte activation: reread them against the step, or move EOMES.
 - **G1.13n Facts stronger than the biology** (small, decision; from G1.13f, h and G1.4c). 4 rows stay in part because the claims hedge where the
   pinned fact overstates: 3.1.4.2-4 F4 (each enzyme catalyses only one reaction or type: stated as "most", since Rubisco's one
   active site carboxylates and oxygenates and bifunctional enzymes have two sites; Opus calls it whole), 3.6.1.2-1 F1 (every receptor responds to one stimulus), 3.6.4.3-3 F1 (collecting duct as part of the nephron),
@@ -93,12 +89,6 @@ Each goal needs a measure that a script can compute. The measures below are prop
   only checks links to symptoms. G3.17 placed 7 of the 8 genes on a step by curated GO (all but MECP2), so gene links
   can seed from there. Give every symptom meaning D5's line (the quote names the symptom itself), as Gaucher did.
   Next step: Fabry (52 links, 44 seeded), then alpha-mannosidosis.
-- **G3.15d Gaucher: two skeleton steps on one GO term** (code, small; from G3.15b Gaucher). `dismech_skeleton.py`
-  grounds both "Impaired Sphingolipid Catabolism" and "Glucosylsphingosine Accumulation" on GO:0030149 (DisMech marks
-  it DECREASED on both), so the joined link between them reads "sphingolipid catabolic process raises sphingolipid
-  catabolic process" and the bone and neuron chains run through a claim of a process on itself. Give the second step a
-  local entity (or a ChEBI glucosylsphingosine amount), rerun `skeleton_links.py`, `review` (cached) and
-  `skeleton_chains.py`, and check other skeletons for two steps on one entity.
 - **G3.15c Symptom links beyond DisMech for the 8** (from G3.15). DisMech holds 10 to 54 of each checklist's HPO terms
   (Gaucher 20 of 147, adrenoleukodystrophy 10 of 92). Step out first: can HPO annotations or Monarch phenotype
   edges place the rest under a skeleton step before any hand-written links (as RA's G3.10b)?
@@ -738,6 +728,12 @@ file (commit before this one) and the docs named there.
 
 ## Done (last 7 days)
 
+- 2026-12-13 pull request 142 (G3.4b and G3.15d, Opus 5.5): **29 skeleton steps no longer take a term that is not the
+  step, and no two steps share a term; no G3 measure moves.** The 39 steps on one unmarked term are judged in
+  `data/diseases/step_terms.tsv` (15 keep, 24 local, a reason each), plus 7 rows settling shared DECREASED or INCREASED
+  terms; local ones get grounding `.relatedTerm` (local ids 280 to 309 of 402). Gaucher's self-claim (G3.15d) and its
+  synuclein step on sphingolipid catabolism (PR 139 review) are gone; 4 loss-word sign errors fixed. 12 searched
+  statements re-rendered from cache with the same quotes; `g3.py` identical. Next: G3.4c.
 - 2026-12-13 pull request 141 (G3.13e, Opus 5.5; replaces PR 138, closed with its base): **Parkinson's symptoms 19
   to 21 of 58 (depression, hyposmia), steps 20 to 21 of 38 (raphe); lowest share 32.8 to 35.9 percent (now genes).**
   Hand link raphe neuron loss lowers serotonergic transmission (2 papers, both stated); depression by serotonin 6 papers
