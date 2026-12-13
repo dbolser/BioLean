@@ -97,7 +97,7 @@ def test_real_repo_g3_baseline() -> None:
     # D4 (2026-12-13) took the symptoms annotated only to the 8 atypical syndromes off the checklist (124 to 58), so
     # steps were the lowest share; symptoms were 19 of 124 (fatigue and freezing of gait stay joined in the model).
     # G3.16c raised steps to 13 of 38, so genes (11 of 39) are the lowest share again.
-    assert pd.lowest_share == 11 / 39
+    assert pd.lowest_share == 17 / 58  # symptoms since G3.17f (genes 11 / 39 before)
 
     assert pd.checklists["symptoms"].covered == 17  # G3.13c: sleep disturbance, anxiety, fatigue, dyskinesia
     assert pd.checklists["symptoms"].total == 58
