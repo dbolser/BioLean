@@ -34,6 +34,7 @@ import xml.etree.ElementTree as ET
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 import build_lists as bl  # noqa: E402
+from biolean import protein_form as pf  # noqa: E402
 
 DATA = ROOT / 'data' / 'immunology'
 OUT_LEAN = ROOT / 'BioLean' / 'Lib' / 'Immune'
@@ -408,6 +409,19 @@ def controllers(bp, rxn):
             else:
                 regs.append((ctl, '.neg' if bp.one(c, 'controlType').startswith('INHIBITION') else '.pos'))
     return cats, regs
+
+
+def protein_form(bp, k, lengths):
+    """D11 worked example, not yet used by the import (TODO.md, G2.8f): BioPAX protein k as a protein form, as
+    (curie, Lean term), or None if k has no accession. `lengths` maps an accession curie to its UniProt sequence
+    length, so that the range (1, length) BioPAX gives most full-length proteins is dropped. The Lean term uses the
+    helper `form` of `BioLean/Examples/ReactomeForms.lean`, and the import's names for PSI-MOD terms."""
+    ref = bp.reference(k)
+    if bp.cls(k) != 'Protein' or bp.members(k) or not ref: return None
+    rng = pf.normalise_range(bp.range(k), lengths.get(ref[0]))
+    residues = [(mod, pos) for mod, _, pos in bp.residues(k) if mod]
+    return (pf.curie(ref[0], rng, residues),
+            pf.lean_expr(f'(⟨{lean_str(ref[0])}, {lean_str(ref[1])}⟩ : E .protein)', rng, residues, lean_name))
 
 
 def is_event(bp, k): return bp.cls(k) in ('Pathway', 'BiochemicalReaction', 'TemplateReaction', 'Degradation')
