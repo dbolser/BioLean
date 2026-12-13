@@ -26,8 +26,14 @@ def test_chain_runs_from_the_first_stated_step():
 
 def test_unstated_link_breaks_the_chain():
     got = dict(sc.chains(LINKS, {"b_c", "c_y", "d_c"}))
-    # Both b_c and d_c lead to s_c with one link; the first is kept.
-    assert got == {"c_y": "viaProcess (lit b_c) (lit c_y)"}
+    # b_c and d_c both lead to s_c, from two roots: one derivation each.
+    assert got == {"c_y_from_s_b": "viaProcess (lit b_c) (lit c_y)", "c_y_from_s_d": "viaProcess (lit d_c) (lit c_y)"}
+
+
+def test_one_root_keeps_the_longest_chain():
+    links = LINKS + [link("a_c", ".effect s_a .pos (.process s_c)")]
+    got = dict(sc.chains(links, {"a_b", "b_c", "a_c", "c_x"}))
+    assert got == {"c_x": "viaProcess (viaPhenotype (lit a_b) (lit b_c)) (lit c_x)"}
 
 
 def test_chemical_step_chains_by_amount():
