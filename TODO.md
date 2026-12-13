@@ -49,6 +49,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - G3.8c Asthma genes and treatments: Neon, delegated thread, resumed 2026-12-13 11:00 UTC from `t3/asthma-join-links`.
 - G2.17e Candidate functions for marker-defined cells, validation sample: Neon, delegated thread, started 2026-12-13 11:43 UTC.
 - G3.15b Friedreich ataxia evidence search: Opus (personal), delegated thread, started 2026-12-13 12:4x UTC.
+- G3.16a and G3.16b Parkinson's step link search: Opus (personal), delegated thread, started 2026-12-13 12:53 UTC, branch `t3/parkinsons-step-links` (Ready entries below are its task).
 
 ## Ready
 
