@@ -62,10 +62,10 @@ CL:0000970	unswitched memory B cell	GO:0002377	immunoglobulin production	G2.17e 
 CL:0000970	unswitched memory B cell	GO:0006959	humoral immune response	G2.17e batch 2: unswitched memory B cells mediate rapid humoral immune responses	
 CL:0000972	class switched memory B cell	GO:0002377	immunoglobulin production	G2.17e batch 2: class switched memory B cells rapidly produce high-affinity IgG, IgA or IgE antibodies	
 CL:0000972	class switched memory B cell	GO:0006959	humoral immune response	G2.17e batch 2: class switched memory B cells mediate secondary humoral immune responses	
-CL:0001054	CD14-positive monocyte	GO:0006909	phagocytosis	G2.17e batch 2: CD14+ monocytes phagocytose pathogens and cellular debris	
-CL:0001054	CD14-positive monocyte	GO:0001816	cytokine production	G2.17e batch 2: CD14+ monocytes produce pro-inflammatory cytokines in response to microbial stimuli	
-CL:0002057	CD14-positive, CD16-negative classical monocyte	GO:0006909	phagocytosis	G2.17e batch 2: CD14+ CD16- classical monocytes are highly phagocytic	
-CL:0002057	CD14-positive, CD16-negative classical monocyte	GO:0001816	cytokine production	G2.17e batch 2: CD14+ CD16- classical monocytes produce inflammatory cytokines	
+CL:0001054	CD14-positive monocyte	GO:0006909	phagocytosis	G2.17e batch 2: CD14+ monocytes phagocytose pathogens and cellular debris	20832340
+CL:0001054	CD14-positive monocyte	GO:0001816	cytokine production	G2.17e batch 2: CD14+ monocytes produce pro-inflammatory cytokines in response to microbial stimuli	20832340
+CL:0002057	CD14-positive, CD16-negative classical monocyte	GO:0006909	phagocytosis	G2.17e batch 2: CD14+ CD16- classical monocytes are highly phagocytic	20832340
+CL:0002057	CD14-positive, CD16-negative classical monocyte	GO:0001816	cytokine production	G2.17e batch 2: CD14+ CD16- classical monocytes produce inflammatory cytokines	20832340
 CL:0000868	lymph node macrophage	GO:0006909	phagocytosis	G2.17e batch 2: lymph node macrophages capture and phagocytose lymph-borne pathogens and particles	
 CL:0000868	lymph node macrophage	GO:0019882	antigen processing and presentation	G2.17e batch 2: lymph node macrophages capture and present lymph-borne antigens to lymphocytes	
 CL:0000876	splenic white pulp macrophage	GO:0006909	phagocytosis	G2.17e batch 2: splenic white pulp macrophages phagocytose apoptotic cells and debris in the white pulp	
@@ -101,4 +101,56 @@ CL:0002396	CD14-low, CD16-positive monocyte	GO:0050900	leukocyte migration	G2.17
 CL:0002397	CD14-positive, CD16-positive monocyte	GO:0001816	cytokine production	G2.17e batch 2: CD14+ CD16+ monocytes produce pro-inflammatory cytokines such as TNF-alpha	
 CL:0002397	CD14-positive, CD16-positive monocyte	GO:0019882	antigen processing and presentation	G2.17e batch 2: CD14+ CD16+ monocytes express high MHC class II and present antigen	
 CL:0000915	CD8-alpha-alpha-positive, alpha-beta intraepithelial T cell	GO:0050777	negative regulation of immune response	G2.17e batch 2: CD8aa+ alpha-beta IELs have regulatory functions maintaining gut mucosal tolerance	
-CL:0000915	CD8-alpha-alpha-positive, alpha-beta intraepithelial T cell	GO:0001913	T cell mediated cytotoxicity	G2.17e batch 2: CD8aa+ alpha-beta IELs exert cytotoxic activity against infected or stressed epithelial cells	
+CL:0000915	CD8-alpha-alpha-positive, alpha-beta intraepithelial T cell	GO:0001913	T cell mediated cytotoxicity	G2.17e batch 2: CD8aa+ alpha-beta IELs exert cytotoxic activity against infected or stressed epithelial cells
+CL:0001043	activated CD4-positive, alpha-beta T cell, human	GO:0001816	cytokine production	G2.17e batch 3: activated human CD4+ alpha-beta T cells secrete effector cytokines	
+CL:0001043	activated CD4-positive, alpha-beta T cell, human	GO:0042098	T cell proliferation	G2.17e batch 3: activated human CD4+ alpha-beta T cells undergo clonal proliferation	
+CL:0017009	Axl+ dendritic cell, human	GO:0042110	T cell activation	G2.17e batch 3: human Axl+ SIGLEC6+ dendritic cells (AS DCs) potently activate T cells	
+CL:0017009	Axl+ dendritic cell, human	GO:0001816	cytokine production	G2.17e batch 3: human Axl+ dendritic cells produce inflammatory cytokines including IL-12p40 and TNF	
+CL:0000941	thymic conventional dendritic cell	GO:0043383	negative T cell selection	G2.17e batch 3: thymic conventional dendritic cells mediate negative selection of autoreactive thymocytes	
+CL:0000941	thymic conventional dendritic cell	GO:0019882	antigen processing and presentation	G2.17e batch 3: thymic conventional dendritic cells present self-antigens to developing thymocytes	
+CL:0000942	thymic plasmacytoid dendritic cell	GO:0043383	negative T cell selection	G2.17e batch 3: thymic plasmacytoid dendritic cells transport peripheral antigens to the thymus for negative selection	
+CL:0000942	thymic plasmacytoid dendritic cell	GO:0032606	type I interferon production	G2.17e batch 3: thymic plasmacytoid dendritic cells produce type I interferons	
+CL:0001014	CD1a-positive Langerhans cell	GO:0019882	antigen processing and presentation	G2.17e batch 3: CD1a+ Langerhans cells present lipid and peptide antigens to T cells	
+CL:0001014	CD1a-positive Langerhans cell	GO:0042110	T cell activation	G2.17e batch 3: CD1a+ Langerhans cells prime and activate T cells	
+CL:0001016	immature CD1a-positive Langerhans cell	GO:0006897	endocytosis	G2.17e batch 3: immature CD1a+ Langerhans cells capture skin antigens by endocytosis	
+CL:0001016	immature CD1a-positive Langerhans cell	GO:0006909	phagocytosis	G2.17e batch 3: immature CD1a+ Langerhans cells phagocytose pathogens and debris in the epidermis	
+CL:0001017	mature CD1a-positive Langerhans cell	GO:0019882	antigen processing and presentation	G2.17e batch 3: mature CD1a+ Langerhans cells present processed antigens via MHC class II and CD1a	
+CL:0001017	mature CD1a-positive Langerhans cell	GO:0042110	T cell activation	G2.17e batch 3: mature CD1a+ Langerhans cells activate naive T cells in skin-draining lymph nodes	
+CL:0001202	CD86-positive plasmablast	GO:0002377	immunoglobulin production	G2.17e batch 3: CD86+ plasmablasts secrete antibodies	
+CL:0001202	CD86-positive plasmablast	GO:0042110	T cell activation	G2.17e batch 3: CD86+ plasmablasts costimulate and activate T cells	
+CL:0001203	CD8-positive, alpha-beta memory T cell, CD45RO-positive	GO:0001913	T cell mediated cytotoxicity	G2.17e batch 3: CD8+ CD45RO+ memory T cells exert cytotoxic activity against target cells	
+CL:0001203	CD8-positive, alpha-beta memory T cell, CD45RO-positive	GO:0032609	type II interferon production	G2.17e batch 3: CD8+ CD45RO+ memory T cells secrete IFN-gamma upon restimulation	
+CL:0001204	CD4-positive, alpha-beta memory T cell, CD45RO-positive	GO:0001816	cytokine production	G2.17e batch 3: CD4+ CD45RO+ memory T cells rapidly produce cytokines upon restimulation	
+CL:0001204	CD4-positive, alpha-beta memory T cell, CD45RO-positive	GO:0042098	T cell proliferation	G2.17e batch 3: CD4+ CD45RO+ memory T cells proliferate upon antigen recall	
+CL:0002395	Gr1-high classical monocyte	GO:0006909	phagocytosis	G2.17e batch 3: Gr1-high classical monocytes phagocytose pathogens and debris at inflammatory sites	
+CL:0002395	Gr1-high classical monocyte	GO:0001816	cytokine production	G2.17e batch 3: Gr1-high classical monocytes produce pro-inflammatory cytokines	
+CL:0002058	Gr1-low non-classical monocyte	GO:0050900	leukocyte migration	G2.17e batch 3: Gr1-low non-classical monocytes patrol blood vessel endothelium	
+CL:0002058	Gr1-low non-classical monocyte	GO:0001816	cytokine production	G2.17e batch 3: Gr1-low non-classical monocytes produce cytokines in response to vascular injury or viral signals	
+CL:0001045	naive CCR4-positive regulatory T cell	GO:0042130	negative regulation of T cell proliferation	G2.17e batch 3: naive CCR4+ regulatory T cells suppress T cell proliferation	
+CL:0001045	naive CCR4-positive regulatory T cell	GO:0050777	negative regulation of immune response	G2.17e batch 3: naive CCR4+ regulatory T cells suppress immune responses	
+CL:0001046	memory CCR4-positive regulatory T cell	GO:0042130	negative regulation of T cell proliferation	G2.17e batch 3: memory CCR4+ regulatory T cells suppress effector T cell proliferation	
+CL:0001046	memory CCR4-positive regulatory T cell	GO:0050777	negative regulation of immune response	G2.17e batch 3: memory CCR4+ regulatory T cells mediate immune suppression in tissues	
+CL:0001047	CD4-positive, CD25-positive, CCR4-positive, alpha-beta regulatory T cell	GO:0042130	negative regulation of T cell proliferation	G2.17e batch 3: CD4+ CD25+ CCR4+ regulatory T cells suppress T cell proliferation	
+CL:0001047	CD4-positive, CD25-positive, CCR4-positive, alpha-beta regulatory T cell	GO:0050777	negative regulation of immune response	G2.17e batch 3: CD4+ CD25+ CCR4+ regulatory T cells suppress immune responses	
+CL:0001048	activated CD4-positive, CD25-positive, CCR4-positive, alpha-beta regulatory T cell, human	GO:0042130	negative regulation of T cell proliferation	G2.17e batch 3: activated human CD4+ CD25+ CCR4+ regulatory T cells suppress T cell proliferation	
+CL:0001048	activated CD4-positive, CD25-positive, CCR4-positive, alpha-beta regulatory T cell, human	GO:0050777	negative regulation of immune response	G2.17e batch 3: activated human CD4+ CD25+ CCR4+ regulatory T cells mediate immune suppression	
+CL:4030058	TCR-positive macrophage	GO:0006909	phagocytosis	G2.17e batch 3: TCR+ macrophages perform phagocytosis	
+CL:4030058	TCR-positive macrophage	GO:0032602	chemokine production	G2.17e batch 3: TCR+ macrophages secrete chemokines such as CCL2 upon TCR engagement	
+CL:4052032	granzyme H-associated CD8 T cell	GO:0001913	T cell mediated cytotoxicity	G2.17e batch 3: granzyme H+ CD8 T cells exhibit cytotoxic effector function	
+CL:4052032	granzyme H-associated CD8 T cell	GO:0001816	cytokine production	G2.17e batch 3: granzyme H+ CD8 T cells produce effector cytokines	
+CL:4033041	CCL3-positive alveolar macrophage	GO:0032602	chemokine production	G2.17e batch 3: CCL3+ alveolar macrophages produce CCL3 and pro-inflammatory chemokines	
+CL:4033041	CCL3-positive alveolar macrophage	GO:0001816	cytokine production	G2.17e batch 3: CCL3+ alveolar macrophages produce pro-inflammatory cytokines in the lung	
+CL:0001053	IgD-negative memory B cell	GO:0002377	immunoglobulin production	G2.17e batch 3: IgD- memory B cells produce class-switched antibodies upon reactivation	
+CL:0001053	IgD-negative memory B cell	GO:0006959	humoral immune response	G2.17e batch 3: IgD- memory B cells mediate secondary humoral immune responses	
+CL:0001055	CD14-positive, CD16-low monocyte	GO:0001816	cytokine production	G2.17e batch 3: human CD14+ CD16low intermediate monocytes produce pro-inflammatory cytokines	
+CL:0001055	CD14-positive, CD16-low monocyte	GO:0019882	antigen processing and presentation	G2.17e batch 3: human CD14+ CD16low intermediate monocytes present antigen via MHC class II	
+CL:0002529	CD1a-positive dermal dendritic cell	GO:0019882	antigen processing and presentation	G2.17e batch 3: CD1a+ dermal dendritic cells present skin antigens to T cells	
+CL:0002529	CD1a-positive dermal dendritic cell	GO:0042110	T cell activation	G2.17e batch 3: CD1a+ dermal dendritic cells prime and activate T cells	
+CL:0000924	CD4-negative, CD8-negative type I NK T cell	GO:0032609	type II interferon production	G2.17e batch 3: DN type I NKT cells produce IFN-gamma upon activation	
+CL:0000924	CD4-negative, CD8-negative type I NK T cell	GO:0001913	T cell mediated cytotoxicity	G2.17e batch 3: DN type I NKT cells exert cytotoxic activity against target cells	
+CL:0001076	NKp46-positive innate lymphoid cell, human	GO:0032626	interleukin-22 production	G2.17e batch 3: human NKp46+ innate lymphoid cells produce IL-22	
+CL:0001076	NKp46-positive innate lymphoid cell, human	GO:0001816	cytokine production	G2.17e batch 3: human NKp46+ innate lymphoid cells produce mucosal cytokines	
+CL:0002059	CD8-alpha-positive thymic conventional dendritic cell	GO:0043383	negative T cell selection	G2.17e batch 3: CD8alpha+ thymic cDCs mediate negative selection of thymocytes	
+CL:0002059	CD8-alpha-positive thymic conventional dendritic cell	GO:0019882	antigen processing and presentation	G2.17e batch 3: CD8alpha+ thymic cDCs cross-present antigens in the thymus	
+CL:0002348	CD27-low, CD11b-high natural killer cell, mouse	GO:0042267	natural killer cell mediated cytotoxicity	G2.17e batch 3: mouse CD27low CD11bhigh NK cells exhibit potent cytotoxic activity	
+CL:0002348	CD27-low, CD11b-high natural killer cell, mouse	GO:0032609	type II interferon production	G2.17e batch 3: mouse CD27low CD11bhigh NK cells produce IFN-gamma upon activation		

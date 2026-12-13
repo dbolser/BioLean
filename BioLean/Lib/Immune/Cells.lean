@@ -30,17 +30,17 @@ carry the papers the table's row cites, not the definition's. 74 cells have one 
 CL marker).
 
 Checked quotes (task G2.16b, `CellQuotes.lean`): `Cell.quote` adds, after `Cell.cite`, CL statements of the cells
-with no definition paper whose quote Haiku found and Opus rechecked: 57 cells have one.
+with no definition paper whose quote Haiku found and Opus rechecked: 71 cells have one.
 
 The relation and kinds of each statement are fixed by its helper, so `Rel.accepts` is decided once per helper,
 not once per statement: that keeps this file quick to build.
 
 Stated, by CL axioms and GO annotations: 576 of 576 cells with their lineage; 379 with a
-marker, 237 with a function, 169 with all three. The plan's G2 cells layer counts a cell when all
+marker, 251 with a function, 183 with all three. The plan's G2 cells layer counts a cell when all
 three are stated, each with a paper id or checked quote (`docs/plan-2026-12-goals.md` 2.3).
 375 of 576 cells have a definition citing a paper, 389 a paper on their lineage with the checked
 quotes (`with_paper`); with all three and a paper, the G2 cells share:
-148 of 576 (`with_all_paper`); without mouse evidence, 128. -/
+162 of 576 (`with_all_paper`); without mouse evidence, 140. -/
 
 namespace BioLean.Immune.CL
 open BioLean
@@ -1458,7 +1458,7 @@ def cell_CL_0000923 : Cell := Cell.go mgi_CL_0000923 <| Cell.cite [(17303398, 20
   []⟩
 
 /-- CD4-negative, CD8-negative type I NK T cell -/
-def cell_CL_0000924 : Cell := Cell.cite [(18997862, 2008)] ⟨CL_0000924,
+def cell_CL_0000924 : Cell := Cell.quote quoted_CL_0000924 <| Cell.cite [(18997862, 2008)] ⟨CL_0000924,
   [isA .inferred CL_0000924 CL_0000921],
   [noPmPartP .subclass CL_0000924 PR_000001004,
    noPmPartP .subclass CL_0000924 PR_000001084],
@@ -1586,7 +1586,7 @@ def cell_CL_0000940 : Cell := Cell.mark hubmap_CL_0000940 <| Cell.cite [(1941687
    capableOfF .subclass CL_0000940 GO_0032394]⟩
 
 /-- thymic conventional dendritic cell -/
-def cell_CL_0000941 : Cell := Cell.cite [(19273629, 2009)] ⟨CL_0000941,
+def cell_CL_0000941 : Cell := Cell.quote quoted_CL_0000941 <| Cell.cite [(19273629, 2009)] ⟨CL_0000941,
   [isA .inferred CL_0000941 CL_0000990,
    developsFrom .subclass CL_0000941 CL_0000894],
   [pmPartP .equivalence CL_0000941 PR_000001013,
@@ -1595,7 +1595,7 @@ def cell_CL_0000941 : Cell := Cell.cite [(19273629, 2009)] ⟨CL_0000941,
   []⟩
 
 /-- thymic plasmacytoid dendritic cell -/
-def cell_CL_0000942 : Cell := Cell.mark hubmap_CL_0000942 <| Cell.cite [(19941119, 2010)] ⟨CL_0000942,
+def cell_CL_0000942 : Cell := Cell.quote quoted_CL_0000942 <| Cell.mark hubmap_CL_0000942 <| Cell.cite [(19941119, 2010)] ⟨CL_0000942,
   [isA .inferred CL_0000942 CL_0000784,
    developsFrom .subclass CL_0000942 CL_0000894],
   [pmPartP .subclass CL_0000942 PR_000001015,
@@ -2189,7 +2189,7 @@ def cell_CL_0001016 : Cell := Cell.cite [(17850486, 2007)] ⟨CL_0001016,
   []⟩
 
 /-- mature CD1a-positive Langerhans cell -/
-def cell_CL_0001017 : Cell := Cell.cite [(17850486, 2007)] ⟨CL_0001017,
+def cell_CL_0001017 : Cell := Cell.quote quoted_CL_0001017 <| Cell.cite [(17850486, 2007)] ⟨CL_0001017,
   [isA .subclass CL_0001017 CL_0000841,
    isA .inferred CL_0001017 CL_0001014,
    developsFrom .subclass CL_0001017 CL_0001016],
@@ -2244,7 +2244,7 @@ def cell_CL_0001042 : Cell := Cell.cite [(19578368, 2009), (19578369, 2009)] ⟨
   [capableOfP .subclass CL_0001042 GO_0032626]⟩
 
 /-- activated CD4-positive, alpha-beta T cell, human -/
-def cell_CL_0001043 : Cell := Cell.cite [(22343568, 2012)] ⟨CL_0001043,
+def cell_CL_0001043 : Cell := Cell.quote quoted_CL_0001043 <| Cell.cite [(22343568, 2012)] ⟨CL_0001043,
   [isA .subclass CL_0001043 CL_0000896],
   [pmPartP .subclass CL_0001043 PR_000001408,
    pmPartP .subclass CL_0001043 PR_000002015],
@@ -2270,7 +2270,7 @@ def cell_CL_0001045 : Cell := Cell.cite [(22343568, 2012)] ⟨CL_0001045,
   []⟩
 
 /-- memory CCR4-positive regulatory T cell -/
-def cell_CL_0001046 : Cell := Cell.cite [(22343568, 2012)] ⟨CL_0001046,
+def cell_CL_0001046 : Cell := Cell.quote quoted_CL_0001046 <| Cell.cite [(22343568, 2012)] ⟨CL_0001046,
   [isA .subclass CL_0001046 CL_0001047,
    isA .subclass CL_0001046 CL_0002678],
   [pmPartP .subclass CL_0001046 PR_000001017,
@@ -2328,7 +2328,7 @@ def cell_CL_0001053 : Cell := Cell.cite [(22343568, 2012)] ⟨CL_0001053,
   []⟩
 
 /-- CD14-positive monocyte -/
-def cell_CL_0001054 : Cell := Cell.cite [(22343568, 2012)] ⟨CL_0001054,
+def cell_CL_0001054 : Cell := Cell.quote quoted_CL_0001054 <| Cell.cite [(22343568, 2012)] ⟨CL_0001054,
   [isA .subclass CL_0001054 CL_0000576],
   [pmPartP .subclass CL_0001054 PR_000001889,
    noPmPartP .subclass CL_0001054 PR_000001002,
@@ -2440,7 +2440,7 @@ def cell_CL_0001075 : Cell := Cell.cite [(31201208, 2019)] ⟨CL_0001075,
   []⟩
 
 /-- NKp46-positive innate lymphoid cell, human -/
-def cell_CL_0001076 : Cell := Cell.cite [(31201208, 2019), (31337734, 2019)] ⟨CL_0001076,
+def cell_CL_0001076 : Cell := Cell.quote quoted_CL_0001076 <| Cell.cite [(31201208, 2019), (31337734, 2019)] ⟨CL_0001076,
   [isA .subclass CL_0001076 CL_0001074],
   [pmPartP .subclass CL_0001076 PR_O76036],
   []⟩
@@ -2526,7 +2526,7 @@ def cell_CL_0001203 : Cell := Cell.cite [(20146720, 2010), (21926977, 2011), (24
   []⟩
 
 /-- CD4-positive, alpha-beta memory T cell, CD45RO-positive -/
-def cell_CL_0001204 : Cell := Cell.cite [(21926977, 2011), (24258910, 2013)] ⟨CL_0001204,
+def cell_CL_0001204 : Cell := Cell.quote quoted_CL_0001204 <| Cell.cite [(21926977, 2011), (24258910, 2013)] ⟨CL_0001204,
   [isA .inferred CL_0001204 CL_0000897,
    developsFrom .subclass CL_0001204 CL_0000896],
   [pmPartP .subclass CL_0001204 PR_000001017,
@@ -2702,7 +2702,7 @@ def cell_CL_0002056 : Cell := Cell.cite [(17582343, 2007), (37442242, 2023)] ⟨
   []⟩
 
 /-- CD14-positive, CD16-negative classical monocyte -/
-def cell_CL_0002057 : Cell := Cell.cite [(15615263, 2004), (1706877, 1990), (19689341, 2009), (22343568, 2012)] ⟨CL_0002057,
+def cell_CL_0002057 : Cell := Cell.quote quoted_CL_0002057 <| Cell.cite [(15615263, 2004), (1706877, 1990), (19689341, 2009), (22343568, 2012)] ⟨CL_0002057,
   [isA .inferred CL_0002057 CL_0000860,
    isA .subclass CL_0002057 CL_0001054],
   [pmPartP .subclass CL_0002057 PR_000001465,
@@ -2712,7 +2712,7 @@ def cell_CL_0002057 : Cell := Cell.cite [(15615263, 2004), (1706877, 1990), (196
   []⟩
 
 /-- Gr1-low non-classical monocyte -/
-def cell_CL_0002058 : Cell := Cell.cite [(8890901, 1996)] ⟨CL_0002058,
+def cell_CL_0002058 : Cell := Cell.quote quoted_CL_0002058 <| Cell.cite [(8890901, 1996)] ⟨CL_0002058,
   [isA .inferred CL_0002058 CL_0000875,
    isA .subclass CL_0002058 CL_0002398,
    developsFrom .subclass CL_0002058 CL_0002398],
@@ -3071,7 +3071,7 @@ def cell_CL_0002394 : Cell := Cell.mark hubmap_CL_0002394 <| Cell.cite [(2047911
    capableOfP .subclass CL_0002394 GO_0042590]⟩
 
 /-- Gr1-high classical monocyte -/
-def cell_CL_0002395 : Cell := Cell.cite [(20628149, 2010), (27098205, 2016), (8890901, 1996)] ⟨CL_0002395,
+def cell_CL_0002395 : Cell := Cell.quote quoted_CL_0002395 <| Cell.cite [(20628149, 2010), (27098205, 2016), (8890901, 1996)] ⟨CL_0002395,
   [isA .inferred CL_0002395 CL_0000860,
    isA .subclass CL_0002395 CL_0001022],
   [pmPartP .equivalence CL_0002395 PR_000001012,
@@ -3732,7 +3732,7 @@ def cell_CL_0002528 : Cell := Cell.go go_CL_0002528 <| ⟨CL_0002528,
   []⟩
 
 /-- CD1a-positive dermal dendritic cell -/
-def cell_CL_0002529 : Cell := Cell.cite [(20309010, 2010)] ⟨CL_0002529,
+def cell_CL_0002529 : Cell := Cell.quote quoted_CL_0002529 <| Cell.cite [(20309010, 2010)] ⟨CL_0002529,
   [isA .inferred CL_0002529 CL_0001006],
   [pmPartP .subclass CL_0002529 PR_000002025],
   []⟩
@@ -4080,7 +4080,7 @@ def cell_CL_0017006 : Cell := ⟨CL_0017006,
   []⟩
 
 /-- Axl+ dendritic cell, human -/
-def cell_CL_0017009 : Cell := Cell.cite [(28428369, 2017), (29221729, 2017), (31156637, 2019)] ⟨CL_0017009,
+def cell_CL_0017009 : Cell := Cell.quote quoted_CL_0017009 <| Cell.cite [(28428369, 2017), (29221729, 2017), (31156637, 2019)] ⟨CL_0017009,
   [isA .subclass CL_0017009 CL_0001056],
   [expressesP .subclass CL_0017009 PR_O43699,
    expressesP .subclass CL_0017009 PR_P30530],
@@ -5165,12 +5165,12 @@ def cells : List Cell := [
 theorem cells_length : cells.length = 576 := by decide +kernel
 theorem with_lineage : (cells.filter (!·.lineage.isEmpty)).length = 576 := by decide +kernel
 theorem with_markers : (cells.filter (!·.markers.isEmpty)).length = 379 := by decide +kernel
-theorem with_functions : (cells.filter (!·.functions.isEmpty)).length = 237 := by decide +kernel
+theorem with_functions : (cells.filter (!·.functions.isEmpty)).length = 251 := by decide +kernel
 theorem with_all : (cells.filter fun c => !c.lineage.isEmpty && !c.markers.isEmpty && !c.functions.isEmpty).length =
-    169 := by decide +kernel
+    183 := by decide +kernel
 theorem with_paper : (cells.filter (hasPaper ·.lineage)).length = 389 := by decide +kernel
-theorem with_all_paper : (cells.filter Cell.withPaper).length = 148 := by decide +kernel
-theorem with_all_paper_no_mouse : (cells.filter Cell.withPaperNoMouse).length = 128 :=
+theorem with_all_paper : (cells.filter Cell.withPaper).length = 162 := by decide +kernel
+theorem with_all_paper_no_mouse : (cells.filter Cell.withPaperNoMouse).length = 140 :=
   by decide +kernel
 
 end BioLean.Immune.CL
