@@ -1,5 +1,5 @@
 {
- "_about": "G3.12d: the 19 DisMech links of atypical HUS (BioLean/Lib/Diseases/AtypicalHemolyticUremicSyndrome.lean), each as DisMech states it (agent raises target, by step name) for the search, and as a signed claim on the skeleton's entities for Lean. Two steps are named for a loss while their entity is the normal function (negative regulation of complement activation; diacylglycerol kinase activity), so those claims are 'lowers'. Seeds are DisMech's own cited PMIDs (rule 4). Small disease: 1 sound paper a link (`need`: seeds with 1 sound paper settle a link). G3.12e adds 14 links, one per checklist symptom the skeleton lacks (entities in AtypicalHemolyticUremicSyndrome/JoinEntities.lean), each from the step (or gene) that causes it, and loosens the platelet-to-renal link's target to renal thrombotic microangiopathy. G3.12h moves raised urea, anuria and the metabolic disturbance to acute kidney injury (they follow from lost filtration), raised LDH to the haemolysis, and low factor B to the whole dysregulated pathway; their context is that mechanism, so a paper on acute kidney injury or haemolysis of another cause counts. Proteinuria and haematuria accept renal TMA of any cause.",
+ "_about": "G3.12d: the 19 DisMech links of atypical HUS (BioLean/Lib/Diseases/AtypicalHemolyticUremicSyndrome.lean), each as DisMech states it (agent raises target, by step name) for the search, and as a signed claim on the skeleton's entities for Lean. Two steps are named for a loss while their entity is the normal function (negative regulation of complement activation; diacylglycerol kinase activity), so those claims are 'lowers'. Seeds are DisMech's own cited PMIDs (rule 4). Small disease: 1 sound paper a link (`need`: seeds with 1 sound paper settle a link). G3.12e adds 14 links, one per checklist symptom the skeleton lacks (entities in AtypicalHemolyticUremicSyndrome/JoinEntities.lean), each from the step (or gene) that causes it, and loosens the platelet-to-renal link's target to renal thrombotic microangiopathy. G3.12h moves raised urea, anuria and the metabolic disturbance to acute kidney injury (they follow from lost filtration), raised LDH to the haemolysis, and low factor B to the whole dysregulated pathway; their context is that mechanism, so a paper on acute kidney injury or haemolysis of another cause counts. Proteinuria and haematuria accept renal TMA of any cause. G3.12h: meanings follow D5 (the quote names the symptom itself; reduced complement and the metabolic abnormality no longer take a quote about one component or one disturbance), anuria no longer accepts oliguria, and the platelet-to-TMA links are closed (not searched again): platelet aggregation and microthrombi are the thrombotic part of the TMA, not its cause, so no paper states them as a cause; the kidney and extrarenal symptoms join from steps 7 and 8 by `lit` links.",
  "context": "atypical hemolytic uremic syndrome",
  "lean": {
   "imports": [
@@ -212,7 +212,7 @@
    "agent": "Renal Microvascular Thrombosis",
    "effect": "raises",
    "target": "Proteinuria",
-   "meaning": "Glomerular endothelial injury and thrombosis in renal thrombotic microangiopathy damage the filtration barrier and cause proteinuria (protein, albumin in the urine). The quote must name renal TMA, glomerular endothelial injury or glomerular thrombosis (in aHUS, or in renal TMA of another cause such as VEGF inhibition) as what causes, leads to or results in proteinuria. A list of findings side by side, or the finding read back as a sign of the cause, is not the link.",
+   "meaning": "Glomerular endothelial injury and thrombosis in renal thrombotic microangiopathy damage the filtration barrier and cause proteinuria (protein, albumin in the urine). The quote must name renal TMA, glomerular endothelial injury or glomerular thrombosis (in aHUS, or in renal TMA of another cause such as VEGF inhibition) as what causes, leads to or results in proteinuria. A list of findings side by side, or the finding read back as a sign of the cause, is not the link. The quote must name this symptom itself (Dan's D5, 2026-12-13): a quote that names only a narrower sign (one component, one disturbance) or only a broader one does not count.",
    "seed_pmids": [
     "18337603"
    ],
@@ -229,7 +229,7 @@
    "agent": "Renal Microvascular Thrombosis",
    "effect": "raises",
    "target": "Hematuria",
-   "meaning": "Glomerular endothelial injury and thrombosis in renal thrombotic microangiopathy damage the filtration barrier and cause haematuria (blood or red cells in the urine). The quote must name renal TMA, glomerular endothelial injury or glomerular thrombosis (in aHUS, or in renal TMA of another cause such as VEGF inhibition) as what causes, leads to or results in haematuria. A list of findings side by side, or the finding read back as a sign of the cause, is not the link.",
+   "meaning": "Glomerular endothelial injury and thrombosis in renal thrombotic microangiopathy damage the filtration barrier and cause haematuria (blood or red cells in the urine). The quote must name renal TMA, glomerular endothelial injury or glomerular thrombosis (in aHUS, or in renal TMA of another cause such as VEGF inhibition) as what causes, leads to or results in haematuria. A list of findings side by side, or the finding read back as a sign of the cause, is not the link. The quote must name this symptom itself (Dan's D5, 2026-12-13): a quote that names only a narrower sign (one component, one disturbance) or only a broader one does not count.",
    "seed_pmids": [],
    "lean": {
     "name": "st_renalMicrovascularThrombosis_hematuria",
@@ -322,7 +322,7 @@
    "agent": "Acute kidney injury",
    "effect": "raises",
    "target": "Abnormality of metabolism or homeostasis (uraemia, acidosis, electrolyte or fluid disturbance)",
-   "meaning": "Acute kidney injury disturbs metabolic homeostasis. The quote must say that acute kidney injury or acute renal failure causes uraemia, metabolic acidosis, an electrolyte disturbance (such as hyperkalaemia or hyperphosphataemia) or fluid overload. A list of findings side by side, or the finding read back as a sign of the cause, is not the link.",
+   "meaning": "Acute kidney injury disturbs metabolic homeostasis. The quote must say that acute kidney injury or acute renal failure causes metabolic disturbance or derangement, or disturbed (fluid, electrolyte and acid-base) homeostasis, in those general words. A quote that names only one disturbance (uraemia, metabolic acidosis, hyperkalaemia, fluid overload) names a narrower sign and does not count. A list of findings side by side, or the finding read back as a sign of the cause, is not the link. The quote must name this symptom itself (Dan's D5, 2026-12-13): a quote that names only a narrower sign (one component, one disturbance) or only a broader one does not count.",
    "seed_pmids": [],
    "lean": {
     "name": "st_aki_metabolismAbnormality",
@@ -357,7 +357,7 @@
    "agent": "Acute kidney injury",
    "effect": "raises",
    "target": "Increased blood urea",
-   "meaning": "Lost glomerular filtration in acute kidney injury lets urea accumulate. The quote must say that acute kidney injury, acute renal failure or a fall in glomerular filtration raises blood urea or urea nitrogen, or causes uraemia (azotaemia). A list of findings side by side, or the finding read back as a sign of the cause, is not the link.",
+   "meaning": "Lost glomerular filtration in acute kidney injury lets urea accumulate. The quote must say that acute kidney injury, acute renal failure or a fall in glomerular filtration raises blood urea or urea nitrogen, or causes uraemia (azotaemia). A list of findings side by side, or the finding read back as a sign of the cause, is not the link. Uraemia and azotaemia are names for raised blood urea and count. The quote must name this symptom itself (Dan's D5, 2026-12-13): a quote that names only a narrower sign (one component, one disturbance) or only a broader one does not count.",
    "seed_pmids": [],
    "lean": {
     "name": "st_aki_increasedBUN",
@@ -392,7 +392,7 @@
    "agent": "Acute kidney injury",
    "effect": "raises",
    "target": "Anuria or oliguria",
-   "meaning": "Severe acute kidney injury can stop urine output altogether. The quote must say that acute kidney injury or acute renal failure causes anuria (no urine output, or under about 100 mL a day). Oliguria (reduced urine output) alone is not anuria. A list of findings side by side, or the finding read back as a sign of the cause, is not the link.",
+   "meaning": "Severe acute kidney injury can stop urine output altogether. The quote must say that acute kidney injury or acute renal failure causes anuria (no urine output, or under about 100 mL a day). Oliguria (reduced urine output) alone is not anuria. A list of findings side by side, or the finding read back as a sign of the cause, is not the link. The quote must name this symptom itself (Dan's D5, 2026-12-13): a quote that names only a narrower sign (one component, one disturbance) or only a broader one does not count.",
    "seed_pmids": [],
    "lean": {
     "name": "st_aki_anuria",
@@ -410,7 +410,7 @@
    "agent": "Microangiopathic hemolytic anemia",
    "effect": "raises",
    "target": "Raised lactate dehydrogenase",
-   "meaning": "Red cells destroyed in microangiopathic (intravascular) haemolysis release lactate dehydrogenase, so serum LDH rises. The quote must say that haemolysis, red cell destruction or fragmentation releases LDH or raises serum LDH. A list of findings side by side, or the finding read back as a sign of the cause, is not the link.",
+   "meaning": "Red cells destroyed in microangiopathic (intravascular) haemolysis release lactate dehydrogenase, so serum LDH rises. The quote must name LDH and say that haemolysis, red cell destruction or fragmentation releases it or raises (elevates) serum LDH; raised LDH is the abnormal LDH concentration of the checklist. A list of findings side by side, or the finding read back as a sign of the cause, is not the link. The quote must name this symptom itself (Dan's D5, 2026-12-13): a quote that names only a narrower sign (one component, one disturbance) or only a broader one does not count.",
    "seed_pmids": [],
    "lean": {
     "name": "st_maha_abnormalLDH",
@@ -418,7 +418,7 @@
     "claim": ".effect p_microangiopathicHemolyticAnemia .pos (.phenotype p_abnormalLDH)"
    },
    "need": 1,
-   "context": "haemolysis in thrombotic microangiopathy (atypical HUS, or TMA of another cause)"
+   "context": "intravascular haemolysis (the microangiopathic haemolysis of atypical HUS and other TMA, or haemolysis of another cause: LDH release from destroyed red cells does not depend on the cause)"
   },
   {
    "id": "complementDysregulation_hus",
@@ -445,7 +445,7 @@
    "agent": "Alternative Complement Pathway Dysregulation",
    "effect": "raises",
    "target": "Low plasma complement",
-   "meaning": "Uncontrolled alternative pathway activation consumes complement proteins, so their plasma levels fall. The quote must say that uncontrolled or excessive alternative pathway activation, a regulator's loss (factor H, factor I, MCP) or a gain-of-function C3 or factor B consumes or depletes circulating complement (C3, factor B, CH50, AP50 or complement in general). A list of findings side by side, or the finding read back as a sign of the cause, is not the link.",
+   "meaning": "Uncontrolled alternative pathway activation consumes complement proteins, so the circulating level of complement as a whole falls. The quote must say that uncontrolled or excessive alternative pathway activation, a regulator's loss (factor H, factor I, MCP) or a gain-of-function C3 or factor B consumes or depletes complement, or lowers total complement (hypocomplementaemia, low complement levels, low CH50 or AP50 haemolytic activity). A quote about C3 alone or factor B alone names a narrower sign and does not count. A list of findings side by side, or the finding read back as a sign of the cause, is not the link. The quote must name this symptom itself (Dan's D5, 2026-12-13): a quote that names only a narrower sign (one component, one disturbance) or only a broader one does not count.",
    "seed_pmids": [
     "12091909",
     "18796626",
@@ -472,7 +472,7 @@
    "agent": "Alternative Complement Pathway Dysregulation",
    "effect": "raises",
    "target": "Low plasma C3",
-   "meaning": "Uncontrolled alternative pathway activation consumes C3, so plasma C3 falls. The quote must say that uncontrolled or excessive alternative pathway activation, a regulator's loss (factor H, factor I, MCP) or a gain-of-function C3 or factor B consumes C3, depletes it or lowers plasma or serum C3. A list of findings side by side, or the finding read back as a sign of the cause, is not the link.",
+   "meaning": "Uncontrolled alternative pathway activation consumes C3, so plasma C3 falls. The quote must say that uncontrolled or excessive alternative pathway activation, a regulator's loss (factor H, factor I, MCP) or a gain-of-function C3 or factor B consumes C3, depletes it or lowers plasma or serum C3. A list of findings side by side, or the finding read back as a sign of the cause, is not the link. The quote must name this symptom itself (Dan's D5, 2026-12-13): a quote that names only a narrower sign (one component, one disturbance) or only a broader one does not count.",
    "seed_pmids": [
     "12091909",
     "18796626",
@@ -499,13 +499,12 @@
    "agent": "Alternative Complement Pathway Dysregulation",
    "effect": "raises",
    "target": "Low plasma factor B",
-   "meaning": "Uncontrolled alternative pathway activation forms C3bBb and so consumes factor B, lowering its plasma level. The quote must say that uncontrolled or excessive alternative pathway activation, a regulator's loss (factor H, factor I, MCP) or a gain-of-function C3 or factor B consumes factor B or lowers plasma factor B. A list of findings side by side, or the finding read back as a sign of the cause, is not the link.",
+   "meaning": "Uncontrolled alternative pathway activation forms C3bBb and so consumes factor B, lowering its plasma level. The quote must say that uncontrolled or excessive alternative pathway activation, a regulator's loss (factor H, factor I, MCP) or a gain-of-function C3 or factor B consumes factor B or lowers plasma factor B. A list of findings side by side, or the finding read back as a sign of the cause, is not the link. The quote must name this symptom itself (Dan's D5, 2026-12-13): a quote that names only a narrower sign (one component, one disturbance) or only a broader one does not count.",
    "seed_pmids": [
     "17182750",
     "19584399",
     "12091909",
-    "21902819",
-    "42325578"
+    "21902819"
    ],
    "lean": {
     "name": "st_complementDysregulation_decreasedFactorB",
