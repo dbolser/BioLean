@@ -6,7 +6,7 @@ One derivation per checklist gene, treatment or symptom whose link has a stateme
 namespace BioLean.Diseases.RheumatoidArthritis
 open Derivation
 
--- synovium_jointSwelling: no statement, no join.
+def join_synovium_jointSwelling : Derivation (.effect s_synovialHyperplasia .pos (.phenotype p_jointSwelling)) := lit synovium_jointSwelling
 def join_cytokines_arthritis : Derivation (.effect s_inflammatoryCytokineProduction .pos (.phenotype p_erosiveArthritis)) := lit cytokines_arthritis
 def join_destruction_jointDeformity : Derivation (.effect s_cartilageAndBoneDestruction .pos (.phenotype p_jointDeformity)) := lit destruction_jointDeformity
 -- synovium_swanNeck: no statement, no join.
@@ -16,12 +16,14 @@ def join_bCells_vasculitis : Derivation (.effect s_bCellAndPlasmaCellResponses .
 -- autoimmune_lymphadenopathy: no statement, no join.
 -- centralPain_arthralgia: no statement, no join.
 def join_jakStat_crp : Derivation (.effect s_jakSTATSignaling .pos (.phenotype elevatedCRP)) := lit jakStat_crp
+def join_cytokines_crp : Derivation (.effect s_inflammatoryCytokineProduction .pos (.phenotype elevatedCRP)) := lit cytokines_crp
 def join_nets_acpa : Derivation (.effect s_neutrophilExtracellularTrapFormation .pos (.phenotype acpaPositivity)) := lit nets_acpa
 def join_bCells_rf : Derivation (.effect s_bCellAndPlasmaCellResponses .pos (.phenotype rheumatoidFactorPositive)) := lit bCells_rf
 def join_cytokines_jointStiffness : Derivation (.effect s_inflammatoryCytokineProduction .pos (.phenotype jointStiffness)) := lit cytokines_jointStiffness
 def join_cytokines_weightLoss : Derivation (.effect s_inflammatoryCytokineProduction .pos (.phenotype weightLoss)) := lit cytokines_weightLoss
 def join_cytokines_fever : Derivation (.effect s_inflammatoryCytokineProduction .pos (.phenotype fever)) := lit cytokines_fever
 def join_cytokines_esr : Derivation (.effect s_inflammatoryCytokineProduction .pos (.phenotype elevatedESR)) := lit cytokines_esr
+-- jakStat_esr: no statement, no join.
 -- autoimmune_polyarthritis: no statement, no join.
 def join_autoimmune_synovitis : Derivation (.effect s_autoimmuneResponse .pos (.phenotype synovitis)) := lit autoimmune_synovitis
 -- synovium_ipErosions: no statement, no join.

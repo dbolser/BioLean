@@ -871,8 +871,6 @@ Rerun (cached, so free):
         --out BioLean/Lib/Diseases/RheumatoidArthritis/Chains.lean
     scripts/dev/lake.sh build BioLean.Lib.Diseases.RheumatoidArthritis.Chains
     uv run python scripts/coverage/g3.py --disease rheumatoid_arthritis
-||||||| parent of fa4df45 (G3.8d: RA genes from GO annotations, trial seeds for treatments (genes 7 to 16 of 72))
-
 
 ## G3.8d: rheumatoid arthritis, the last genes and treatments
 
@@ -957,3 +955,71 @@ Rerun (cached, so free):
 
 Trial seeds come from a live Europe PMC search, so a rerun of `trial_seeds.py` may add new trials; the links file
 keeps the seeds used here.
+
+## G3.10f: rheumatoid arthritis, the symptoms one paper short
+
+**Step out first (rule 4).** Two seed sources looked usable; neither gave a quote.
+- HPO's `phenotype.hpoa` cites two papers for RA's own rows (joint swelling, raised CRP and ESR): a Lancet seminar
+  (PMID 27156434, abstract only) and StatPearls (28723028). Both were read as seeds for all 9 links below: no quote,
+  as G3.10b expected. The Felty rows (joint morphology, mobility, nodule, synovitis) cite only Orphanet.
+- DisMech's RA phenotypes cite papers for nodules and finger deformities, but as frequency or description ("the most
+  common extra-articular manifestation"), not cause; joint swelling, joint deformity and reduced mobility cite none.
+- `trial_seeds.py` finds trials by drug name; a trial says a drug lowers CRP or ESR, which every link's `meaning`
+  turns down (a drug's effect on the symptom alone). Not used.
+
+**Links.** The 7 short links gain `query_filter: PUB_TYPE:review`, which changes the searcher's prompt, so Opus wrote
+new queries (4 a link) and the papers are new; quotes from G3.10d are kept (`--keep-earlier`). Two new links put a
+second step on a sign, as CRP's and ESR's quotes suggested (both say IL-6 drives the acute-phase response):
+*inflammatory cytokine production raises CRP* (`S-crpCytokines`, step 2) and *JAK/STAT signalling raises ESR*
+(`S-esrJakStat`, step 8). A symptom may now have two links, from different steps.
+
+**Search (2026-12-12/13), pending route, subagents only:** Opus queries and extraction (batches of 2 calls), Haiku
+checks, Opus rechecks every Haiku-sound quote (`symptoms-opus/`). 24 reviews a link, then reviews 25 to 48 for the 7
+still short. About 380 reviews gave only 28 new quotes; Haiku marked 10 sound and Opus kept all 10.
+
+| | before (G3.8d) | after |
+|---|---|---|
+| symptoms at the 2-paper bar | 10 of 45 (22.2 percent) | **13 of 45 (28.9 percent)** |
+| steps on a derivation to a symptom | 9 of 16 (56.2) | **13 of 16 (81.2)** |
+| genes | 16 of 72 (22.2) | 16 of 72 (22.2) |
+| treatments | 33 of 55 (60.0) | 33 of 55 (60.0) |
+| rheumatoid arthritis's lowest share | 22.2 percent (genes and symptoms) | **22.2 percent (genes)** |
+
+- **Joined (3):** abnormal joint morphology (destruction; osteoclasts "destroy articular cartilage and bone,
+  resulting in joint stiffness and deformity", and a Korean review: bone erosion at the wrist, "as a result" the ulnar
+  head displaces), raised CRP (two links at the bar: JAK/STAT with 2 papers, cytokines with 5), synovitis (autoimmune
+  response, 2: plasma cells "secrete these autoantibodies, thereby driving synovial inflammation").
+- **Steps (4 new):** 7 cartilage and bone destruction and 15 synovial cellular heterogeneity (via destruction), 8
+  JAK/STAT signalling (CRP), 1 autoimmune response (synovitis). `Chains.lean` rerendered: 46 step chains and 69 gene
+  chains (15 before: G3.8d's genes had not been chained). **EOMES is the first gene chained through a step link at the
+  bar:** leukocyte activation (cellular heterogeneity) raises destruction raises abnormal joint morphology. The other
+  6 chains through a step link are PADI2's, still one paper short at its own join. Genes stay 16 of 72: each chained
+  gene had already joined.
+- **Still one paper short (4):** joint swelling (now 1: "the synovial membrane proliferates, leading to swelling"),
+  raised ESR (1, cytokines), limitation of joint mobility (1), subcutaneous nodule (1). **None:** JAK/STAT raises ESR
+  (no quote in 50 reviews: reviews name CRP, not ESR, when they give the mechanism).
+- **Cautions.** All 10 new quotes are from reviews, 9 dated 2026. 4 of the 5 cytokine-to-CRP papers are not about
+  RA (obesity, pentraxins, cancer cachexia, lipoprotein(a)): they state the liver's response to IL-6 in general. One
+  JAK/STAT-to-CRP quote is from a juvenile idiopathic arthritis review, the other from a liver fibrosis review. No
+  person has checked the marks.
+- **Cost:** 54 Opus extraction calls, 9 query calls, 28 Haiku checks, 10 Opus rechecks, by subagents (about 2.3
+  million subagent tokens). `papers_read` in `summary.json` now counts this run's papers (seeds plus reviews), not
+  G3.10d's 48 as well.
+
+Rerun (cached, so free):
+
+    L=data/evidence/rheumatoid_arthritis_symptom_links.json; D=data/evidence/rheumatoid_arthritis/symptoms
+    COMMON="--links $L --out $D --checker-model haiku --rejected $D/rejected.tsv --pending FILE \
+        --lean BioLean/Lib/Diseases/RheumatoidArthritis/SymptomStatements.lean --searcher-model opus --keep-earlier"
+    uv run python scripts/evidence/link_evidence.py run $COMMON --max-papers 24 \
+        --ids S-jointSwelling,S-jointDeformity,S-crp,S-crpCytokines,S-esr,S-esrJakStat,S-synovitis,S-limitedMobility,S-nodule
+    uv run python scripts/evidence/link_evidence.py run $COMMON --max-papers 48 \
+        --ids S-jointSwelling,S-crp,S-esr,S-esrJakStat,S-synovitis,S-limitedMobility,S-nodule
+    # add the new Haiku-sound rows of $D/marks.tsv to $D-opus/haiku-sound.tsv, then
+    uv run python scripts/evidence/link_evidence.py check --links $L --quotes $D-opus/haiku-sound.tsv --out $D-opus --checker-model opus
+    uv run python scripts/diseases/render_joins.py $L BioLean/Lib/Diseases/RheumatoidArthritis/SymptomStatements.lean \
+        BioLean/Lib/Diseases/RheumatoidArthritis/SymptomJoins.lean
+    # then render_step_chains.py as under "G3.10c", and g3.py
+
+The G3.10b and G3.10d commands above no longer run free for these 7 links: their `query_filter` changes the
+searcher's prompt.

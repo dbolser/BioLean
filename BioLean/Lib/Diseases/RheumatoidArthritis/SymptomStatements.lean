@@ -7,7 +7,13 @@ the cited paper. No person has checked these marks. -/
 
 namespace BioLean.Diseases.RheumatoidArthritis
 
--- synovium_jointSwelling: no sound quote, no statement.
+def synovium_jointSwelling : Statement where
+  id := "synovium_jointSwelling"
+  text := "synovial hyperplasia raises joint swelling"
+  claim := .effect s_synovialHyperplasia .pos (.phenotype p_jointSwelling)
+  evidence := [
+    { pmid := 42206288, year := 2026, kind := .review, polarity := .supports, note := "As inflammation persists, the synovial membrane proliferates, leading to swelling, tenderness, and progressive loss of joint mobility, and although RA initially targets small joints, larger joints become increasingly involved as the disease advances." }
+  ]
 
 def cytokines_arthritis : Statement where
   id := "cytokines_arthritis"
@@ -25,7 +31,8 @@ def destruction_jointDeformity : Statement where
   text := "cartilage and bone destruction raises abnormal joint morphology"
   claim := .effect s_cartilageAndBoneDestruction .pos (.phenotype p_jointDeformity)
   evidence := [
-    { pmid := 36797236, year := 2023, kind := .review, polarity := .supports, note := "IL-17, TNF-α, and other cytokines are involved in the generation of osteoclasts, which destroy articular cartilage and bone, resulting in joint stiffness and deformity.225" }
+    { pmid := 36797236, year := 2023, kind := .review, polarity := .supports, note := "IL-17, TNF-α, and other cytokines are involved in the generation of osteoclasts, which destroy articular cartilage and bone, resulting in joint stiffness and deformity.225" },
+    { pmid := 41669723, year := 2026, kind := .review, polarity := .supports, note := "류마티스 관절염에서 원위 요척 관절(distal radioulnar joint)에 만성 활막염이 발생하면, 원위 요골과 척골에 골미란이 생기고 삼각섬유연골 복합체 및 척측수근신건(extensor carpi ulnaris tendon)의 건초가 손상되어 관절이 불안정하게 된다(8). 그 결과 척골두(ulnar head)가 손등 쪽으로 전위되어 종괴처럼 돌출되는데, 이를 caput ulnae syndrome이라 한다(810)." }
   ]
 
 -- synovium_swanNeck: no sound quote, no statement.
@@ -61,7 +68,20 @@ def jakStat_crp : Statement where
   text := "JAK/STAT signalling raises elevated circulating C-reactive protein"
   claim := .effect s_jakSTATSignaling .pos (.phenotype elevatedCRP)
   evidence := [
-    { pmid := 42924606, year := 2026, kind := .review, polarity := .supports, note := "Acute inflammatory stimuli induce its expression via the IL-6/JAK/STAT3 pathway, promoting the synthesis of acute-phase proteins such as C-reactive protein, while simultaneously reprogramming fatty acid metabolic pathways through a PPARγ-regulated module (42,43)." }
+    { pmid := 42924606, year := 2026, kind := .review, polarity := .supports, note := "Acute inflammatory stimuli induce its expression via the IL-6/JAK/STAT3 pathway, promoting the synthesis of acute-phase proteins such as C-reactive protein, while simultaneously reprogramming fatty acid metabolic pathways through a PPARγ-regulated module (42,43)." },
+    { pmid := 43104587, year := 2026, kind := .review, polarity := .supports, note := "Because JAK-STAT signaling mediates IL-6–driven hepatic C – reactive protein (CRP) production, JAK inhibitors can markedly suppress CRP concentrations, potentially reducing the sensitivity of CRP for detecting intercurrent infection [83]." }
+  ]
+
+def cytokines_crp : Statement where
+  id := "cytokines_crp"
+  text := "inflammatory cytokine production raises elevated circulating C-reactive protein"
+  claim := .effect s_inflammatoryCytokineProduction .pos (.phenotype elevatedCRP)
+  evidence := [
+    { pmid := 42291085, year := 2026, kind := .review, polarity := .supports, note := "IL-6 also induces hepatic synthesis of CRP, a protein associated with inflammation, thrombosis, and cardiovascular events [7]." },
+    { pmid := 42415996, year := 2026, kind := .review, polarity := .supports, note := "Human hepatocyte studies have shown that IL-6 directly induces acute-phase protein synthesis, including C-reactive protein, serum amyloid A, fibrinogen, and haptoglobin (25, 26)." },
+    { pmid := 42645388, year := 2026, kind := .review, polarity := .supports, note := "CRP, a liver-produced acute-phase protein synthesized in response to IL-6, rises as a downstream marker of this inflammatory activity and reflects the overall systemic inflammatory burden [6]." },
+    { pmid := 43088921, year := 2026, kind := .review, polarity := .supports, note := "Whereas short-acting CRP is produced mainly by the liver in response to circulating IL-6, long-acting PTX3 is produced locally by vascular and cardiac tissues in response to primary inflammatory triggers [6]." },
+    { pmid := 43165032, year := 2026, kind := .review, polarity := .supports, note := "CRP, an acute-phase protein synthesized primarily by hepatocytes and induced mainly by IL-6 and IL-1β, correlates closely with adiposity markers (BMI, waist circumference, waist-to-hip ratio) independently of age, sex, and ethnicity [45, 46]." }
   ]
 
 def nets_acpa : Statement where
@@ -119,6 +139,8 @@ def cytokines_esr : Statement where
     { pmid := 41766909, year := 2026, kind := .observational, polarity := .supports, note := "IL-6 is a pleiotropic cytokine critically involved in the pathogenesis of RA (25, 26). It drives acute-phase responses (e.g., production of CRP and ESR elevation) (25, 27–29), B-cell differentiation into autoantibody-producing plasma cells (25, 26), T-cell activation (25, 26), and osteoclastogenesis, contributing to both joint destruction and systemic inflammation (25, 26)." }
   ]
 
+-- jakStat_esr: no sound quote, no statement.
+
 -- autoimmune_polyarthritis: no sound quote, no statement.
 
 def autoimmune_synovitis : Statement where
@@ -126,7 +148,8 @@ def autoimmune_synovitis : Statement where
   text := "the autoimmune response raises synovitis"
   claim := .effect s_autoimmuneResponse .pos (.phenotype synovitis)
   evidence := [
-    { pmid := 32260219, year := 2020, kind := .review, polarity := .supports, note := "Since the ubiquitously present RA-specific autoantigens cannot be completely cleared, this continuous immune cell activation results in a self-perpetuating, chronic inflammatory state in the joint and swelling of the synovial membrane that is recognized by the affected patients as pain and joint swelling [1]." }
+    { pmid := 32260219, year := 2020, kind := .review, polarity := .supports, note := "Since the ubiquitously present RA-specific autoantigens cannot be completely cleared, this continuous immune cell activation results in a self-perpetuating, chronic inflammatory state in the joint and swelling of the synovial membrane that is recognized by the affected patients as pain and joint swelling [1]." },
+    { pmid := 41716384, year := 2026, kind := .review, polarity := .supports, note := "Upon activation, B cells undergo differentiation into plasma cells that secrete these autoantibodies, thereby driving synovial inflammation and joint destruction." }
   ]
 
 -- synovium_ipErosions: no sound quote, no statement.
