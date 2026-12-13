@@ -29,8 +29,8 @@ roots = ["BioLean.Lib.GLP1", "BioLean.Examples.Ozempic", "BioLean.Lib.Textbook",
   "BioLean.Lib.Diseases.SickleCellDisease", "BioLean.Lib.Diseases.SickleCellDisease.Chains",
   "BioLean.Lib.Diseases.HemophiliaA", "BioLean.Lib.Diseases.HemophiliaA.Chains",
   "BioLean.Lib.Immune.GOAnnotations", "BioLean.Lib.Immune.Cells", "BioLean.Lib.Immune.IEI", "BioLean.Lib.Immune.GOCAM",
-  "BioLean.Examples.ReactomeProbe", "BioLean.Lib.Immune.Reactome",
-  "BioLean.Tests.RO", "BioLean.Tests.Context", "BioLean.Tests.IsA"]
+  "BioLean.Examples.ReactomeProbe", "BioLean.Examples.ReactomeForms", "BioLean.Lib.Immune.Reactome",
+  "BioLean.Tests.RO", "BioLean.Tests.Context", "BioLean.Tests.IsA", "BioLean.Tests.ProteinForm"]
 
 [[lean_lib]]
 name = "TextbookR2"
