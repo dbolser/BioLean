@@ -46,6 +46,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
+- G3.12k aHUS last 4 symptoms and D5 audit: Opus (personal), delegated thread, started 2026-12-13 19:0x UTC.
 - G3.16e Parkinson's REM, baroreflex and gut chains: Opus (personal), delegated thread, started 2026-12-13 18:3x UTC.
 - G2.17e batch 4 (31 queued review searches, then next 25 cells): Neon, delegated thread, started 2026-12-13 18:1x UTC.
 - G3.15b Gaucher disease only: Opus (personal), delegated thread, started 2026-12-13 17:1x UTC.
