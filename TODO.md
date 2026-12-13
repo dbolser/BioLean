@@ -48,6 +48,8 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 - G3.16a and G3.16b Parkinson's step link search: Opus (personal), delegated thread, started 2026-12-13 12:53 UTC, branch `t3/parkinsons-step-links` (Ready entries below are its task).
 - G3.17a Type 2 diabetes: search the 42 curated GO-placed genes: Opus (personal), delegated thread, started 2026-12-13 14:0x UTC.
+- G3.8n Asthma step-to-step and symptom links: Opus (personal), delegated thread, started 2026-12-13 15:0x UTC.
+- G3.15b adrenoleukodystrophy only: Opus (personal), delegated thread, started 2026-12-13 15:0x UTC.
 
 ## Ready
 
