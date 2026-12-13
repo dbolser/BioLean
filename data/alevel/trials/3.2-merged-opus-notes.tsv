@@ -1,0 +1,21 @@
+board	spec_id	dropped
+AQA	3.2.1.1-1	Merged the duplicate membrane, mitochondrion and chloroplast facts; folded draft A's separate nucleolus fact into the nucleus fact and split lysosomes out of draft B's Golgi fact to keep each organelle clear. Merged ribosome and endoplasmic reticulum facts to stay within 8.
+AQA	3.2.1.1-3	Dropped draft A's plant cell wall and vacuole fact: it describes features of all plant cells, not a specialisation. Draft A's epithelial and muscle mitochondria facts are covered by the microvilli and mitochondria facts.
+AQA	3.2.1.3-1	Draft A's facts repeat draft B's; draft A bundled several limits into single facts, so draft B's separated versions were kept.
+AQA	3.2.1.3-2	Dropped draft B's fact that graticule divisions have no fixed real size, as the calibration facts imply it; draft A's facts duplicate draft B's.
+AQA	3.2.2-5	Draft A's facts duplicate draft B's; draft B's versions are fuller (prophase includes envelope breakdown and spindle formation).
+AQA	3.2.2-8	Merged draft A's separate late-prophase fact into the prophase fact; draft A's other facts repeat draft B's.
+AQA	3.2.3-2	Merged the separate phospholipid and protein movement facts into one; dropped repeated bilayer and protein-arrangement facts from draft A.
+AQA	3.2.3-5	Dropped the steep-gradient and thin-cell diffusion-distance facts as belonging to neighbouring rows on rates and gas exchange; merged the two carrier-protein-number facts.
+AQA	3.2.3-6	Dropped draft A's Fick's law fact (membrane thickness is outside the row); merged the carrier-number facts for facilitated diffusion and active transport.
+AQA	3.2.4-2	Merged duplicate definition, reinfection and vaccine facts. Dropped separate self-tolerance and transplant rejection facts, covered by the self versus non-self fact.
+AQA	3.2.4-4	Merged duplicates; Draft A's facts are all covered by Draft B's clearer versions. Draft A's claim that one clone gives rise to helper, cytotoxic and memory cells was dropped as inaccurate.
+AQA	3.2.4-5	Merged duplicate statements of antigen display, helper T cell binding and activation. Dropped the general display fact (covered by the phagocyte and infected-cell facts) and attraction of phagocytes as a separate claim.
+AQA	3.2.4-7	Merged duplicates from both drafts. Dropped antibodies clumping pathogens for phagocytes (antibody function, a neighbouring row).
+AQA	3.2.4-8	Dropped draft A's fact on where antibodies are found: not part of the definition. Draft B's binding fact repeats draft A's.
+AQA	3.2.4-9	Merged duplicate chain, disulfide, variable-region and hinge facts from both drafts. Dropped phagocyte binding of the constant region (antibody function, not structure).
+AQA	3.2.4-11	Merged duplicates. Dropped the claim that memory cells outnumber the original B lymphocytes (merged into the faster-response facts) and the short-lived plasma cell fact as not needed.
+AQA	3.2.4-12	Merged duplicates. Dropped antigenic variability limiting vaccines (neighbouring row on antigens).
+AQA	3.2.4-13	Draft A's comparison sentences each held two facts; Draft B states the same points separately. Dropped Draft A's fact 5 as a repeat.
+AQA	3.2.4-14	Merged duplicates; combined RNA, enzyme and capsid into one structure fact. Dropped the CD4 name (beyond the row).
+AQA	3.2.4-15	Merged duplicates. Dropped Draft B's claim that antibiotics cannot reach viruses inside host cells (misleading; the reason is no target).

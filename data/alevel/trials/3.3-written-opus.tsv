@@ -1,0 +1,142 @@
+board	spec_id	fact_id	fact	origin	model	prompt_version	cost_usd
+AQA	3.3.1-1	F1	As an object gets larger, its volume increases faster than its surface area, so its surface area to volume ratio falls.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0.000000
+AQA	3.3.1-1	F2	For a cube of side length L, the surface area is 6L squared and the volume is L cubed, so the ratio is 6 divided by L.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.3.1-1	F3	Small organisms and small cells have a large surface area to volume ratio.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.3.1-1	F4	A flattened or elongated shape has a larger surface area to volume ratio than a compact shape of the same volume.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.3.1-1	F5	In large organisms, diffusion across the body surface is too slow to supply all cells, so they need specialised exchange surfaces and transport systems.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.3.1-3	F1	Smaller organisms have a larger surface area to volume ratio than larger organisms.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0.000000
+AQA	3.3.1-3	F2	A small animal with a large surface area to volume ratio loses heat quickly to its surroundings for its mass.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.3.1-3	F3	To replace heat lost across its surface, a small endotherm has a higher metabolic rate per gram of body mass than a large one.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.3.1-3	F4	A higher metabolic rate needs a faster supply of oxygen and respiratory substrate per gram of tissue.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.3.1-3	F5	Large organisms have a small surface area to volume ratio, so they lose heat more slowly and have a lower metabolic rate per gram of body mass.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.3.2-1	F1	A single-celled organism has a large surface area to volume ratio and a short diffusion distance, so gases diffuse directly across its cell-surface membrane.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0.000000
+AQA	3.3.2-1	F2	In insects, air enters through spiracles and passes along tracheae that branch into tracheoles, which reach directly into the respiring tissues.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.3.2-1	F3	Gas exchange in insects is by diffusion along concentration gradients, helped by ventilation movements of the abdomen and by water drawn out of tracheole ends during activity.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.3.2-1	F4	Fish gills have many gill filaments, each covered in gill lamellae, which give a large surface area and a short diffusion distance to the blood.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.3.2-1	F5	In fish gills, blood in the lamellae flows in the opposite direction to water, which is counter-current flow.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.3.2-1	F6	Counter-current flow keeps a concentration gradient of oxygen along the whole lamella, so more oxygen diffuses into the blood than with parallel flow.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.3.2-1	F7	In a dicotyledonous leaf, gases enter and leave through stomata, which guard cells open and close.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.3.2-1	F8	Air spaces among the spongy mesophyll cells let gases diffuse to and from the many thin-walled mesophyll cells, which give a large surface area.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.3.2-2	F1	Gas exchange surfaces are thin, moist and have a large area, which also makes them sites of water loss by evaporation.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0.000000
+AQA	3.3.2-2	F2	Terrestrial insects have a waxy cuticle over the body that reduces water loss by evaporation.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.3.2-2	F3	Insects can close their spiracles with valves, which reduces water loss but also reduces gas exchange.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.3.2-2	F4	Hairs around insect spiracles trap moist air, which reduces the water potential gradient and so reduces water loss.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.3.2-2	F5	Xerophytic plants have a thick waxy cuticle on their leaves, which reduces water loss by evaporation.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.3.2-2	F6	Xerophytes often have sunken stomata, hairs on the leaf or rolled leaves, which trap moist air and reduce the water potential gradient.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.3.2-2	F7	Xerophytes often have fewer stomata or a small leaf surface area, which reduces water loss but also reduces uptake of carbon dioxide.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.3.2-2	F8	Stomata close when water is scarce, which saves water but limits carbon dioxide uptake for photosynthesis.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.3.2-3	F1	Air enters the human gas exchange system through the trachea, a tube supported by rings of cartilage that keep it open.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0.000000
+AQA	3.3.2-3	F2	The trachea divides into two bronchi, one leading into each lung.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.3.2-3	F3	Each bronchus divides repeatedly into smaller tubes called bronchioles.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.3.2-3	F4	Bronchioles end in clusters of tiny air sacs called alveoli, where gas exchange takes place.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.3.2-3	F5	The lungs are a pair of organs in the thoracic cavity that hold the bronchi, bronchioles and alveoli.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.3.2-4	F1	The many alveoli in the lungs give a very large surface area for gas exchange.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0.000000
+AQA	3.3.2-4	F2	The alveolar epithelium is one layer of flattened cells, which gives a short diffusion distance.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.3.2-4	F3	Each alveolus is surrounded by a dense network of capillaries whose walls are one cell thick, which shortens the diffusion distance further.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.3.2-4	F4	Ventilation and the flow of blood through the capillaries keep a steep concentration gradient of oxygen and carbon dioxide across the alveolar epithelium.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.3.2-5	F1	During inspiration, the external intercostal muscles contract and the internal intercostal muscles relax, which moves the ribcage up and out.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0.000000
+AQA	3.3.2-5	F2	During inspiration, the diaphragm contracts and flattens.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.3.2-5	F3	Raising the ribcage and flattening the diaphragm increase the volume of the thoracic cavity, which lowers the pressure in the lungs below atmospheric pressure, so air flows in.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.3.2-5	F4	During forced expiration, the internal intercostal muscles contract and the external intercostal muscles relax, which moves the ribcage down and in.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.3.2-5	F5	During expiration, the diaphragm relaxes and domes upwards, and the elastic recoil of the lungs helps push air out.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.3.2-5	F6	A fall in the volume of the thoracic cavity raises the pressure in the lungs above atmospheric pressure, so air flows out.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.3.2-5	F7	The external and internal intercostal muscles are antagonistic: when one set contracts, the other relaxes.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.3.2-5	F8	Ventilation keeps a high oxygen and low carbon dioxide concentration in the alveoli, which keeps the concentration gradients for gas exchange with the blood.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.3.2-9	F1	Epidemiological studies found a correlation between smoking and lung cancer and other lung diseases.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0.000000
+AQA	3.3.2-9	F2	Experiments in which animals or cultured cells were exposed to tobacco smoke showed that chemicals in the smoke cause cancer, which supported a causal link.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.3.2-9	F3	Data showing that breathing other people's smoke raises the risk of lung disease led to laws banning smoking in enclosed public places.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.3.2-9	F4	Evidence of harm from tobacco smoke and air pollutants led to laws restricting tobacco advertising and sales, and limits on pollutant emissions.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.3.2-9	F5	Judging such data needs attention to sample size, control of other variables, whether results were repeated and whether a correlation shows cause.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.3.2-10	F1	A correlation is a link in which a change in one variable is accompanied by a change in another variable.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0.000000
+AQA	3.3.2-10	F2	A correlation between two variables does not show that a change in one variable causes the change in the other.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.3.2-10	F3	A correlation can arise by chance or because a third variable affects both variables.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.3.2-10	F4	A causal link is shown by a controlled experiment in which only the independent variable is changed and all other variables are kept constant.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.3.3-3	F1	Sodium ions are actively transported out of ileum epithelial cells into the blood, which keeps the sodium ion concentration inside the cells low.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0.000000
+AQA	3.3.3-3	F2	Sodium ions diffuse from the ileum lumen into the epithelial cells through co-transport proteins, carrying glucose or amino acids with them against their concentration gradient.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.3.3-3	F3	Glucose and amino acids leave the epithelial cells and enter the blood by facilitated diffusion.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.3.3-3	F4	Bile salts and the products of lipid digestion, monoglycerides and fatty acids, form small droplets called micelles.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.3.3-3	F5	Micelles carry monoglycerides and fatty acids to the epithelial cells, where the lipid-soluble molecules diffuse across the cell-surface membrane.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.3.3-3	F6	Inside the epithelial cells, monoglycerides and fatty acids are joined again into triglycerides at the endoplasmic reticulum and Golgi apparatus.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.3.3-3	F7	Triglycerides combine with proteins to form chylomicrons, which leave the epithelial cell by exocytosis and enter lacteals.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.3.4.1-2	F1	Haemoglobin is a protein in red blood cells with four polypeptide chains, each with a haem group that binds one oxygen molecule.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0.000000
+AQA	3.3.4.1-2	F2	Haemoglobin loads oxygen in the lungs, where the partial pressure of oxygen is high, and unloads it in respiring tissues, where the partial pressure of oxygen is low.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.3.4.1-2	F3	The oxyhaemoglobin dissociation curve plots the percentage saturation of haemoglobin with oxygen against the partial pressure of oxygen and is S-shaped.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.3.4.1-2	F4	Binding of the first oxygen molecule changes the shape of haemoglobin, which makes it easier for further oxygen molecules to bind: this is cooperative binding.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.3.4.1-2	F5	Cooperative binding makes the curve steep at middle partial pressures, so a small fall in partial pressure of oxygen unloads much oxygen.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.3.4.1-2	F6	A higher carbon dioxide concentration lowers the affinity of haemoglobin for oxygen and shifts the dissociation curve to the right: this is the Bohr effect.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.3.4.1-2	F7	The Bohr effect means more oxygen is unloaded in actively respiring tissues, where carbon dioxide concentration is high.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.3.4.1-2	F8	In the lungs carbon dioxide concentration is low, so haemoglobin has a higher affinity for oxygen and loads it more readily.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.3.4.1-4	F1	Mammals have a double circulation: blood passes through the heart twice in each complete circuit of the body.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0.000000
+AQA	3.3.4.1-4	F2	In the pulmonary circulation, the right ventricle pumps blood through the pulmonary artery to the lungs, and the pulmonary vein returns oxygenated blood to the left atrium.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.3.4.1-4	F3	In the systemic circulation, the left ventricle pumps blood through the aorta to the body tissues, and the vena cava returns deoxygenated blood to the right atrium.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.3.4.1-4	F4	The renal artery carries blood from the aorta to each kidney, and the renal vein returns blood from each kidney to the vena cava.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.3.4.1-4	F5	The coronary arteries branch from the aorta and supply the heart muscle with oxygenated blood.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.3.4.1-4	F6	Double circulation lets blood return to the heart after the lungs, so it can be pumped to the body at high pressure.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.3.4.1-5	F1	The human heart has four chambers: a right and a left atrium above a right and a left ventricle.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0.000000
+AQA	3.3.4.1-5	F2	The right side of the heart pumps deoxygenated blood to the lungs; the left side pumps oxygenated blood to the body.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.3.4.1-5	F3	The wall of the left ventricle is thicker and more muscular than that of the right ventricle, so it pumps blood at higher pressure.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.3.4.1-5	F4	Atrioventricular valves lie between each atrium and its ventricle; semilunar valves lie at the bases of the aorta and pulmonary artery.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.3.4.1-5	F5	Heart valves open when pressure behind them is higher than pressure in front, and close when pressure in front is higher, so blood flows one way.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.3.4.1-5	F6	In atrial systole the atria contract, their volume falls and pressure rises, pushing blood through the open atrioventricular valves into the ventricles.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.3.4.1-5	F7	In ventricular systole the ventricles contract; their pressure rises above atrial pressure, closing the atrioventricular valves, then above arterial pressure, opening the semilunar valves.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.3.4.1-5	F8	In diastole the heart muscle relaxes; ventricular pressure falls below arterial pressure, the semilunar valves close, and blood fills the atria and ventricles.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.3.4.1-6	F1	Arteries carry blood away from the heart at high pressure.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0.000000
+AQA	3.3.4.1-6	F2	An artery has a thick muscular wall and thick elastic tissue, so its wall withstands high pressure without bursting.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.3.4.1-6	F3	The elastic tissue of an artery stretches as the ventricles contract and recoils between beats, which smooths blood flow and maintains pressure.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.3.4.1-6	F4	Arterioles have a relatively thick layer of smooth muscle that contracts to narrow them or relaxes to widen them, controlling blood flow to capillaries.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.3.4.1-6	F5	Veins carry blood back to the heart at low pressure.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.3.4.1-6	F6	Veins have a thin wall with little muscle and elastic tissue and a wide lumen, which offers little resistance to blood flow.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.3.4.1-6	F7	Veins contain valves that close to prevent blood flowing backwards.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.3.4.1-6	F8	Arteries, arterioles and veins are lined with a smooth endothelium, which reduces friction with flowing blood.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.3.4.1-7	F1	A capillary wall is a single layer of thin, flat endothelial cells, which gives a short diffusion distance.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0.000000
+AQA	3.3.4.1-7	F2	Capillaries are narrow, so red blood cells pass close to the wall, which shortens the diffusion distance further.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.3.4.1-7	F3	Capillaries form dense networks called capillary beds, which give a large surface area for exchange close to every cell.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.3.4.1-7	F4	Gaps between capillary endothelial cells let fluid and small molecules leave the blood but keep cells and large proteins in.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.3.4.1-7	F5	At the arteriole end of a capillary, hydrostatic pressure is higher than in the tissue, forcing water and small solutes out as tissue fluid.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.3.4.1-7	F6	Along the capillary, loss of fluid lowers hydrostatic pressure, while plasma proteins left behind keep the water potential of the blood low.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.3.4.1-7	F7	At the venule end of a capillary, water moves back into the blood by osmosis, down the water potential gradient.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.3.4.1-7	F8	Tissue fluid that does not return to the capillaries drains into the lymphatic system and is returned to the blood.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.3.4.1-10	F1	Risk factors for cardiovascular disease include smoking, high blood pressure, high blood cholesterol, obesity, inactivity, and a diet high in saturated fat or salt.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0.000000
+AQA	3.3.4.1-10	F2	Different studies of a risk factor for cardiovascular disease can give contradictory results.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.3.4.1-10	F3	Results of a study may differ because of sample size, how representative the sample is, study duration, or how variables were measured.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.3.4.1-10	F4	A larger and more representative sample makes a study's conclusion more reliable.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.3.4.1-10	F5	A study that controls or allows for other risk factors gives stronger evidence about the effect of one risk factor.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.3.4.1-10	F6	Repeated, independent and peer-reviewed studies that agree give stronger evidence than a single study.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.3.4.1-10	F7	Funding or sponsorship of a study by an interested party can bias how it is designed or reported.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.3.4.1-10	F8	A correlation between a risk factor and cardiovascular disease does not show that the risk factor causes the disease.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.3.4.1-11	F1	A correlation is a link in which a change in one variable goes with a change in another variable.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0.000000
+AQA	3.3.4.1-11	F2	A correlation can be positive, where both variables rise together, or negative, where one rises as the other falls.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.3.4.1-11	F3	A correlation does not show that a change in one variable causes the change in the other.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.3.4.1-11	F4	Two variables may be correlated because a third variable affects both, or by chance.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.3.4.1-11	F5	A causal link is shown by a controlled experiment in which only the independent variable is changed and all other variables are kept constant.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.3.4.1-11	F6	A plausible mechanism that explains how one variable affects another supports a causal link.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.3.4.2-1	F1	Xylem vessels are long, hollow tubes of dead cells with no end walls, strengthened by lignin, which carry water and mineral ions up the plant.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0.000000
+AQA	3.3.4.2-1	F2	Water evaporates from the leaf mesophyll cells and diffuses out through the stomata in transpiration.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.3.4.2-1	F3	Loss of water from leaf cells lowers their water potential, so water moves into them from the xylem by osmosis.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.3.4.2-1	F4	Water molecules are attracted to one another by hydrogen bonds, called cohesion, so water moves up the xylem as a continuous column.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.3.4.2-1	F5	Water molecules are attracted to the walls of the xylem by adhesion, which helps hold up the water column.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.3.4.2-1	F6	Water drawn out of the top of the xylem pulls the column upwards, which puts the water in the xylem under tension.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.3.4.2-1	F7	Tension in the xylem pulls water into the roots and up the stem, a passive process needing no energy from the plant.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.3.4.2-1	F8	Evidence for cohesion-tension: tree trunk diameter falls when transpiration is fastest, and air enters cut xylem rather than water leaking out.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.3.4.2-2	F1	Phloem carries organic substances, such as sucrose and amino acids, from sources to sinks; this movement is called translocation.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0.000000
+AQA	3.3.4.2-2	F2	Phloem is made of sieve tube elements joined end to end through sieve plates, with companion cells beside them.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.3.4.2-2	F3	At a source, sucrose is actively loaded into the sieve tubes, using energy from companion cells, which lowers the water potential in the sieve tubes.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.3.4.2-2	F4	Water enters the sieve tubes at the source by osmosis from the xylem, which raises the hydrostatic pressure there.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.3.4.2-2	F5	At a sink, sucrose is removed from the sieve tubes and used or stored, so water leaves and the hydrostatic pressure falls.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.3.4.2-2	F6	By mass flow, the solution moves along the phloem from the source, where hydrostatic pressure is high, to the sink, where it is low.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.3.4.2-2	F7	In a ringing experiment, removing a ring of bark and phloem from a stem makes the stem swell above the ring, as sugars collect there.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.3.4.2-2	F8	In a tracer experiment, a leaf supplied with radioactive carbon dioxide makes labelled sugars, and autoradiography shows the radioactivity moving through the phloem.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.3.4.2-3	F1	A correlation is a relationship in which a change in one variable is linked to a change in another.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0.000000
+AQA	3.3.4.2-3	F2	A positive correlation means both variables increase together; a negative correlation means one increases as the other decreases.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.3.4.2-3	F3	A correlation between two variables does not prove that one causes the other.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.3.4.2-3	F4	A correlation may arise because a third variable affects both variables, or by chance.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.3.4.2-3	F5	A causal relationship is shown by an experiment in which only one variable is changed while all other variables are controlled.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.3.4.2-3	F6	A known mechanism by which one variable changes the other supports a cause-and-effect relationship.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.3.4.2-4	F1	After a ring of bark and phloem is removed from a stem, the stem swells above the ring and sugar concentration rises there, supporting phloem translocation of sugars.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0.000000
+AQA	3.3.4.2-4	F2	Ringing experiments leave the xylem intact, so they show that sugars move in the phloem, not the xylem.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.3.4.2-4	F3	Radioactive tracer studies show labelled sugars moving from leaves to sinks through the phloem, consistent with mass flow from source to sink.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.3.4.2-4	F4	Sap flows out of phloem under pressure when a sieve tube is pierced, such as by an aphid's mouthparts, supporting high hydrostatic pressure in the phloem.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.3.4.2-4	F5	The concentration of sucrose is higher in the phloem near a source than near a sink, which supports the mass flow hypothesis.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.3.4.2-4	F6	Metabolic inhibitors that stop ATP production also stop translocation, which supports active loading of sucrose at sources.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.3.4.2-4	F7	Different solutes in the phloem can move at different speeds and in different directions, which mass flow alone does not explain.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
+AQA	3.3.4.2-4	F8	Sieve plates would resist mass flow, so their presence is evidence against the mass flow hypothesis.	written	claude-opus-5-5 (agent)	g1-write-examples-v1	0
