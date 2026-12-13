@@ -2,6 +2,17 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-13 (G3.16c: Parkinson's step links reread by Opus)
+
+- **Parkinson's steps 8 to 13 of 38 (21.1 to 34.2 percent); genes (28.2 percent) are its lowest share again.**
+  Mitochondrial dysfunction, oxidative stress, ER stress, blood-brain barrier dysfunction and loss of descending drive
+  to the REM-atonia premotor neurons now have 2 to 5 papers each. Details in `docs/g3-joins.md`, "G3.16c".
+- **A stronger extractor and more papers, not new queries, close one-paper links.** Opus rereading the same 24 papers
+  found the second paper for 1 of 4 one-paper links; reading to 48 found it for the other 3 (as RA's G3.10d).
+- **Papers state lesion outcomes, not intermediate steps.** Sublaterodorsal nucleus papers say its loss causes REM sleep
+  without atonia; none says it removes the drive to medullary premotor neurons, so DisMech's two-step REM chain stays
+  one link short.
+
 ## 2026-12-13 (G3.8n: asthma's DisMech links signed and searched)
 
 - **Asthma: steps 0 of 10, symptoms 0 of 8, unchanged.** 7 of the 11 step-to-step links reach 2 papers (33 quotes kept

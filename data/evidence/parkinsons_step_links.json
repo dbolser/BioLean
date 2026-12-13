@@ -378,7 +378,7 @@
    "agent": "Pontine Tegmental Alpha-Synuclein Pathology",
    "effect": "raises",
    "target": "Loss of Descending Drive to Inhibitory Premotor Neurons",
-   "meaning": "In Parkinson's disease, pontine tegmental alpha-synuclein pathology leads to loss of descending drive to inhibitory premotor neurons. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Parkinson's disease, alpha-synuclein pathology and neuron loss in the dorsal pontine tegmentum hit the sublaterodorsal nucleus (SLD; in humans the subcoeruleus or peri-locus coeruleus alpha complex), whose glutamatergic REM-on neurons drive the GABA/glycinergic premotor neurons of the ventromedial medulla (magnocellular reticular formation, ventral gigantocellular nucleus) that inhibit spinal and brainstem motoneurons in REM sleep. The quote must name damage, degeneration, Lewy pathology or a lesion of the SLD, subcoeruleus or pontine tegmentum, and say that it removes or weakens the projection to the medullary inhibitory premotor neurons (or the pathway that inhibits motoneurons in REM sleep). Lesion or inactivation studies in animals count (the link in general). Saying only that the subcoeruleus is damaged in REM sleep behaviour disorder, with no pathway, is not the link.",
    "seed_pmids": [],
    "lean": {
     "name": "st_pontineTegmentalAlphaSynucleinPathology_lossOfDescendingDriveToInhibitoryPremotorNeurons",
@@ -392,7 +392,7 @@
    "agent": "Loss of Descending Drive to Inhibitory Premotor Neurons",
    "effect": "raises",
    "target": "REM Sleep Muscle Atonia Loss",
-   "meaning": "In Parkinson's disease, loss of descending drive to inhibitory premotor neurons leads to rem sleep muscle atonia loss. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "Loss of the descending drive from the sublaterodorsal nucleus (subcoeruleus) to the GABA/glycinergic inhibitory premotor neurons of the ventromedial medulla (magnocellular reticular formation, ventral gigantocellular nucleus), or loss of those medullary neurons, lets motoneurons escape their inhibition in REM sleep, so REM sleep muscle atonia is lost (REM sleep without atonia, dream enactment). The quote must name the sublaterodorsal or subcoeruleus nucleus, the magnocellular reticular formation, the ventromedial medulla or its inhibitory premotor neurons (or their glutamatergic, GABAergic or glycinergic transmission), and say that their loss, lesion or silencing causes loss of REM atonia or REM sleep without atonia. Animal lesion or silencing studies count.",
    "seed_pmids": [],
    "lean": {
     "name": "st_lossOfDescendingDriveToInhibitoryPremotorNeurons_remSleepMuscleAtoniaLoss",
@@ -406,7 +406,7 @@
    "agent": "Cardiac and Vascular Sympathetic Noradrenergic Denervation",
    "effect": "raises",
    "target": "Deficient Norepinephrine Release on Standing",
-   "meaning": "In Parkinson's disease, cardiac and vascular sympathetic noradrenergic denervation leads to deficient norepinephrine release on standing. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Parkinson's disease, postganglionic sympathetic noradrenergic nerves to the heart and blood vessels degenerate (shown by low cardiac 123I-MIBG or 18F-dopamine uptake), so too little norepinephrine is released when the patient stands or is tilted. The quote must name the loss of sympathetic noradrenergic nerves (or low MIBG or fluorodopamine uptake, or low tissue norepinephrine) and a low or blunted plasma norepinephrine level or rise on standing or tilt (or low plasma norepinephrine in neurogenic orthostatic hypotension), and say that the denervation explains or causes the low norepinephrine. A general statement of noradrenergic depletion with no release on standing is not the link.",
    "seed_pmids": [],
    "lean": {
     "name": "st_cardiacAndVascularSympatheticNoradrenergicDenervation_deficientNorepinephrineReleaseOnStanding",
@@ -420,7 +420,7 @@
    "agent": "Intermediolateral Nucleus Preganglionic Neuron Loss",
    "effect": "raises",
    "target": "Deficient Norepinephrine Release on Standing",
-   "meaning": "In Parkinson's disease, intermediolateral nucleus preganglionic neuron loss leads to deficient norepinephrine release on standing. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "Loss of the sympathetic preganglionic neurons of the intermediolateral cell column of the thoracic spinal cord (the last central relay of the baroreflex, driven from the rostral ventrolateral medulla) cuts the sympathetic outflow to the ganglia, so too little norepinephrine is released on standing. The quote must name the intermediolateral cell column (or nucleus) or sympathetic preganglionic neurons, and say that their loss reduces sympathetic outflow, norepinephrine release, or the norepinephrine rise on standing (in Parkinson's disease, multiple system atrophy or pure autonomic failure).",
    "seed_pmids": [],
    "lean": {
     "name": "st_intermediolateralNucleusPreganglionicNeuronLoss_deficientNorepinephrineReleaseOnStanding",
@@ -434,7 +434,7 @@
    "agent": "Deficient Norepinephrine Release on Standing",
    "effect": "raises",
    "target": "Failure of Baroreflex-Mediated Vasoconstriction",
-   "meaning": "In Parkinson's disease, deficient norepinephrine release on standing leads to failure of baroreflex-mediated vasoconstriction. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Parkinson's disease, too little norepinephrine is released from sympathetic nerves when blood pressure falls on standing, so the sympathetic (efferent noradrenergic) arm of the baroreflex fails to constrict blood vessels and raise peripheral resistance. The quote must name low or deficient norepinephrine release (or a blunted plasma norepinephrine rise) and a failed or impaired baroreflex-mediated vasoconstriction (or baroreflex-sympathoneural failure, or no blood pressure overshoot in phase IV of the Valsalva manoeuvre), and say that the first causes or explains the second.",
    "seed_pmids": [],
    "lean": {
     "name": "st_deficientNorepinephrineReleaseOnStanding_failureOfBaroreflexMediatedVasoconstriction",
