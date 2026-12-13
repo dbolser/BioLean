@@ -131,6 +131,7 @@ class Node:
     node_kind: str  # step, symptom, other, unresolved
     grounding: str = ""  # steps only: term, noTerm, severalTerms
     annotations: list[tuple[str, str, str, str]] = field(default_factory=list)
+    presence: str = ""  # other (biomarker) targets only: DisMech's `presence` (DECREASED: low cortisol)
 
     @property
     def target(self) -> str:
@@ -266,14 +267,15 @@ def convert(doc: dict, slug: str, source_file: str) -> Skeleton:
             genes_without_id += 1
 
     # Anything else in the file with a name can be the target of a link (DisMech uses `biochemical`).
-    elsewhere: dict[str, tuple[str, tuple[str, str] | None]] = {}  # name: section, (id, label)
+    elsewhere: dict[str, tuple[str, tuple[str, str] | None, str]] = {}  # name: section, (id, label), presence
     for section, value in doc.items():
         if section in ("pathophysiology", "phenotypes") or not isinstance(value, list):
             continue
         for item in value:
             if isinstance(item, dict) and item.get("name"):
                 terms = [t for key, v in item.items() if key.endswith("_term") and (t := term_of(v))]
-                elsewhere.setdefault(str(item["name"]), (section, terms[0] if len(terms) == 1 else None))
+                elsewhere.setdefault(str(item["name"]),
+                                    (section, terms[0] if len(terms) == 1 else None, str(item.get("presence") or "")))
 
     others: list[Node] = []
     links: list[Link] = []
@@ -282,7 +284,7 @@ def convert(doc: dict, slug: str, source_file: str) -> Skeleton:
             name = str(link["target"])
             target = by_name.get(name)
             if target is None:
-                section, term = elsewhere.get(name, (None, None))
+                section, term, presence = elsewhere.get(name, (None, None, ""))
                 node_kind = "other" if section else "unresolved"
                 if term:
                     (curie, label), kind = term, KIND_OF_PREFIX.get(term[0].split(":")[0], "phenotype")
@@ -290,7 +292,7 @@ def convert(doc: dict, slug: str, source_file: str) -> Skeleton:
                     curie = local.fresh(f"BIOLEAN:{slug}.{section or 'unresolved'}.{snake(name)}")
                     label, kind = name, "phenotype"
                 target = Node(names.fresh("o_" + camel(name)), name, kind, curie,
-                              entity(kind, curie, label), node_kind)
+                              entity(kind, curie, label), node_kind, presence=presence)
                 others.append(target)
                 by_name[name] = target
             candidates, other_refs = [], []

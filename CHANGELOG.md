@@ -2,6 +2,18 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-13 (G3.15b: adrenoleukodystrophy searched)
+
+- **Adrenoleukodystrophy: steps 0 to 3 of 10, symptoms 0 to 2 of 92**; gene and treatment stay 0 (need join links), so
+  its lowest share stays 0. Opus kept 36 quotes on 15 of 23 links, all supporting. One chain reaches the checklist
+  (ABCD1 defect, VLCFA, adrenocortical dysfunction, then adrenal insufficiency and hyperpigmentation). The cerebral and
+  AMN branches are stated in part but break at links no paper states as a step (blood-brain barrier to microglia,
+  demyelination to its imaging and CSF signs, axonopathy to paraplegia).
+- **Skeleton links missed DisMech's low biomarkers.** `Cortisol` (presence DECREASED) read "adrenocortical dysfunction
+  raises cortisol"; `skeleton_links.py` now flips a biomarker target DisMech marks DECREASED unless its name says the
+  fall. Only this link changed across the 12 skeleton links files. Details in `docs/g3-joins.md`, "G3.15b:
+  adrenoleukodystrophy".
+
 ## 2026-12-13 (PR 130: 3 swapped Haiku answers put back)
 
 - **Sickle cell symptoms 10 to 11 of 28 (35.7 to 39.3 percent): avascular necrosis is now covered.** Its Haiku check

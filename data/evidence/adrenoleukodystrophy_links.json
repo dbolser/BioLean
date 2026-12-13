@@ -62,7 +62,7 @@
    "agent": "Very long-chain fatty acid accumulation",
    "effect": "raises",
    "target": "Adrenomyeloneuropathy spinal cord axonopathy",
-   "meaning": "In adrenoleukodystrophy, very long-chain fatty acid accumulation leads to adrenomyeloneuropathy spinal cord axonopathy. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In adrenoleukodystrophy, very long-chain fatty acid accumulation leads to the spinal cord axonopathy of adrenomyeloneuropathy (AMN; axonal degeneration in the spinal cord). The quote must name both ends and say that the first causes or raises the second (in this disease or in general).",
    "seed_pmids": [
     "20301491"
    ],
@@ -110,7 +110,7 @@
    "agent": "Oxidative stress",
    "effect": "raises",
    "target": "Astrocyte metabolic and inflammatory dysfunction",
-   "meaning": "In adrenoleukodystrophy, oxidative stress leads to astrocyte metabolic and inflammatory dysfunction. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In adrenoleukodystrophy, oxidative stress leads to astrocyte metabolic and inflammatory dysfunction. \"Astrocyte metabolic and inflammatory dysfunction\" is one DisMech step with two parts; a quote names it if it names either part (metabolic dysfunction of astrocytes, or astrocyte inflammatory activation such as reactive astrocytes or astrocytic cytokine release). The quote must name both ends and say that the first causes or raises the second (in this disease or in general).",
    "seed_pmids": [],
    "lean": {
     "name": "st_oxidativeStress_astrocyteMetabolicAndInflammatoryDysfunction",
@@ -124,7 +124,7 @@
    "agent": "Oxidative stress",
    "effect": "raises",
    "target": "Adrenomyeloneuropathy spinal cord axonopathy",
-   "meaning": "In adrenoleukodystrophy, oxidative stress leads to adrenomyeloneuropathy spinal cord axonopathy. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In adrenoleukodystrophy, oxidative stress leads to the spinal cord axonopathy of adrenomyeloneuropathy (AMN; axonal degeneration in the spinal cord). The quote must name both ends and say that the first causes or raises the second (in this disease or in general).",
    "seed_pmids": [
     "24316281"
    ],
@@ -140,7 +140,7 @@
    "agent": "Astrocyte metabolic and inflammatory dysfunction",
    "effect": "raises",
    "target": "Blood-brain barrier dysfunction",
-   "meaning": "In adrenoleukodystrophy, astrocyte metabolic and inflammatory dysfunction leads to blood-brain barrier dysfunction. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In adrenoleukodystrophy, astrocyte metabolic and inflammatory dysfunction leads to blood-brain barrier dysfunction (breakdown or leakiness of the blood-brain barrier). \"Astrocyte metabolic and inflammatory dysfunction\" is one DisMech step with two parts; a quote names it if it names either part (metabolic dysfunction of astrocytes, or astrocyte inflammatory activation such as reactive astrocytes or astrocytic cytokine release). The quote must name both ends and say that the first causes or raises the second (in this disease or in general).",
    "seed_pmids": [],
    "lean": {
     "name": "st_astrocyteMetabolicAndInflammatoryDysfunction_bloodBrainBarrierDysfunction",
@@ -154,7 +154,7 @@
    "agent": "Blood-brain barrier dysfunction",
    "effect": "raises",
    "target": "Microglial and macrophage activation",
-   "meaning": "In adrenoleukodystrophy, blood-brain barrier dysfunction leads to microglial and macrophage activation. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In adrenoleukodystrophy, blood-brain barrier dysfunction (breakdown or leakiness of the blood-brain barrier) leads to microglial and macrophage activation. \"Microglial and macrophage activation\" is one DisMech step with two parts; a quote names it if it names either part (activated microglia or activated, infiltrating macrophages). The quote must name both ends and say that the first causes or raises the second (in this disease or in general).",
    "seed_pmids": [],
    "lean": {
     "name": "st_bloodBrainBarrierDysfunction_microglialAndMacrophageActivation",
@@ -168,7 +168,7 @@
    "agent": "Microglial and macrophage activation",
    "effect": "raises",
    "target": "Inflammatory cerebral demyelination",
-   "meaning": "In adrenoleukodystrophy, microglial and macrophage activation leads to inflammatory cerebral demyelination. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In adrenoleukodystrophy, microglial and macrophage activation leads to inflammatory cerebral demyelination. \"Microglial and macrophage activation\" is one DisMech step with two parts; a quote names it if it names either part (activated microglia or activated, infiltrating macrophages). The quote must name both ends and say that the first causes or raises the second (in this disease or in general).",
    "seed_pmids": [],
    "lean": {
     "name": "st_microglialAndMacrophageActivation_inflammatoryCerebralDemyelination",
@@ -182,7 +182,7 @@
    "agent": "Inflammatory cerebral demyelination",
    "effect": "raises",
    "target": "CNS demyelination",
-   "meaning": "In adrenoleukodystrophy, inflammatory cerebral demyelination leads to cns demyelination. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In adrenoleukodystrophy, inflammatory cerebral demyelination (the cerebral form's inflammatory lesion) leads to demyelination of the central nervous system. The quote must name both ends and say that the first causes or raises the second (in this disease or in general).",
    "seed_pmids": [
     "26427835"
    ],
@@ -214,7 +214,7 @@
    "agent": "Inflammatory cerebral demyelination",
    "effect": "raises",
    "target": "CSF Chitotriosidase Activity",
-   "meaning": "In adrenoleukodystrophy, inflammatory cerebral demyelination leads to csf chitotriosidase activity. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In adrenoleukodystrophy, inflammatory cerebral demyelination raises chitotriosidase activity in the cerebrospinal fluid. The quote must name both ends and say that the first causes or raises the second (in this disease or in general).",
    "seed_pmids": [
     "26427835"
    ],
@@ -230,7 +230,7 @@
    "agent": "Adrenomyeloneuropathy spinal cord axonopathy",
    "effect": "raises",
    "target": "Progressive Spastic Paraplegia (AMN)",
-   "meaning": "In adrenoleukodystrophy, adrenomyeloneuropathy spinal cord axonopathy leads to progressive spastic paraplegia (amn). The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In adrenoleukodystrophy, the spinal cord axonopathy of adrenomyeloneuropathy (AMN) leads to progressive spastic paraplegia (paraparesis). The quote must name both ends and say that the first causes or raises the second (in this disease or in general).",
    "seed_pmids": [
     "20301491"
    ],
@@ -246,7 +246,7 @@
    "agent": "Adrenomyeloneuropathy spinal cord axonopathy",
    "effect": "raises",
    "target": "Bladder and Bowel Dysfunction (AMN)",
-   "meaning": "In adrenoleukodystrophy, adrenomyeloneuropathy spinal cord axonopathy leads to bladder and bowel dysfunction (amn). The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In adrenoleukodystrophy, the spinal cord axonopathy of adrenomyeloneuropathy (AMN) leads to bladder and bowel dysfunction. \"Bladder and Bowel Dysfunction (AMN)\" is one DisMech symptom with two parts; a quote names it if it names either part (bladder dysfunction, such as urinary urgency or incontinence, or bowel dysfunction). The quote must name both ends and say that the first causes or raises the second (in this disease or in general).",
    "seed_pmids": [
     "20301491"
    ],
@@ -276,16 +276,16 @@
   {
    "id": "adrenocorticalDysfunction__cortisol",
    "agent": "Adrenocortical dysfunction",
-   "effect": "raises",
+   "effect": "lowers",
    "target": "Cortisol",
-   "meaning": "In adrenoleukodystrophy, adrenocortical dysfunction leads to cortisol. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In adrenoleukodystrophy, adrenocortical dysfunction (adrenal cortex failure) lowers cortisol: serum or plasma cortisol is low. The quote must name both ends and say that the first causes or lowers the second (in this disease or in general).",
    "seed_pmids": [
     "32101828"
    ],
    "lean": {
     "name": "st_adrenocorticalDysfunction_cortisol",
-    "text": "adrenocortical dysfunction raises cortisol",
-    "claim": ".effect s_adrenocorticalDysfunction .pos (.amount o_cortisol)"
+    "text": "adrenocortical dysfunction lowers cortisol",
+    "claim": ".effect s_adrenocorticalDysfunction .neg (.amount o_cortisol)"
    },
    "need": 1
   },
@@ -294,7 +294,7 @@
    "agent": "Adrenocortical dysfunction",
    "effect": "raises",
    "target": "ACTH",
-   "meaning": "In adrenoleukodystrophy, adrenocortical dysfunction leads to acth. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In adrenoleukodystrophy, adrenocortical dysfunction (adrenal cortex failure) raises plasma ACTH (corticotropin). The quote must name both ends and say that the first causes or raises the second (in this disease or in general).",
    "seed_pmids": [
     "32101828"
    ],
