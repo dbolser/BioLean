@@ -102,9 +102,10 @@
     "asthma": {
       "lean_modules": [
         "BioLean.Lib.Diseases.Asthma",
-        "BioLean.Lib.Diseases.Asthma.Joins"
+        "BioLean.Lib.Diseases.Asthma.Joins",
+        "BioLean.Lib.Diseases.Asthma.Chains"
       ],
-      "notes": "G3.8c baseline: the DisMech skeleton (dismech_skeleton.py, G3.3), registered as G3.10 did for rheumatoid arthritis (10 steps, 12 symptoms, 17 genes, unsigned step-to-step links, no statements). Steps map to the checklist by DisMech name; symptoms and genes by exact HPO and HGNC id. No mapping file. G3.8c adds BioLean.Lib.Diseases.Asthma.Joins: one statement per checklist treatment, and one per GO- or DisMech-placed checklist gene, on the step it acts on (links in data/evidence/asthma_join_links.json); drugs match the checklist by their CHEMBL.COMPOUND id."
+      "notes": "G3.8c baseline: the DisMech skeleton (dismech_skeleton.py, G3.3), registered as G3.10 did for rheumatoid arthritis (10 steps, 12 symptoms, 17 genes, unsigned step-to-step links, no statements). Steps map to the checklist by DisMech name; symptoms and genes by exact HPO and HGNC id. No mapping file. G3.8c adds BioLean.Lib.Diseases.Asthma.Joins: one statement per checklist treatment, and one per GO- or DisMech-placed checklist gene, on the step it acts on (links in data/evidence/asthma_join_links.json); drugs match the checklist by their CHEMBL.COMPOUND id. G3.8n adds BioLean.Lib.Diseases.Asthma.Chains: the 22 DisMech links (11 step to step, 11 step to symptom) signed (skeleton_links.py; SIRT1's protective deacetylation lowers its four targets; data/evidence/asthma_links.json, statements in Statements), chained by scripts/diseases/render_step_chains.py --treatments with the steps file's own symptom links as chain ends, the gene and drug joins in front."
     }
   }
 }
