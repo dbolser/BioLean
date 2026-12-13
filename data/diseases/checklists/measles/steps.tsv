@@ -1,7 +1,0 @@
-step_index	name	biological_scale	cell_types	locations	biological_processes	downstream_targets	dismech_file	dismech_match
-1	Respiratory entry and SLAM-mediated immune cell infection		CL:0000583|alveolar macrophage; CL:0000451|dendritic cell	UBERON:0000065|respiratory tract	GO:0046718|symbiont entry into host cell	Lymphotropic replication and viremia	Measles.yaml	exact
-2	Lymphotropic replication and viremia		CL:0000084|T cell; CL:0000236|B cell		GO:0019079|viral genome replication	Nectin-4-mediated epithelial spread and transmission; Cutaneous maculopapular exanthem; Immune amnesia (measles-induced immunosuppression)	Measles.yaml	exact
-3	Nectin-4-mediated epithelial spread and transmission		CL:0002368|respiratory tract epithelial cell	UBERON:0001005|respiratory airway	GO:0019064|fusion of virus membrane with host plasma membrane	Cough	Measles.yaml	exact
-4	Cutaneous maculopapular exanthem		CL:0000312|keratinocyte	UBERON:0001003|skin epidermis	GO:0051607|defense response to virus	Maculopapular exanthem	Measles.yaml	exact
-5	Immune amnesia (measles-induced immunosuppression)		CL:0000787|memory B cell		GO:0051607|defense response to virus	Pneumonia; Otitis media	Measles.yaml	exact
-6	Subacute sclerosing panencephalitis (SSPE)		CL:0000540|neuron	UBERON:0000955|brain		Subacute sclerosing panencephalitis	Measles.yaml	exact

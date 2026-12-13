@@ -1,0 +1,2 @@
+parent_molecule_chembl_id	molecule_name	max_phase_for_ind	mesh_id	mesh_heading	efo_id	ref_types	refs
+CHEMBL197084	TROFINETIDE	4.0	MESH:D015518	Rett Syndrome	MONDO:0010726	ClinicalTrials; FDA; USAN	FDA:label/2023/217026s000lbl.pdf

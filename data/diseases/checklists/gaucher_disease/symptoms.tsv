@@ -1,0 +1,437 @@
+hpo_id	hpo_label	database_id	disease_name	match_scope	mondo_id	frequency	onset	evidence	reference
+HP:0000093	Proteinuria	ORPHA:355	Gaucher disease	exact	MONDO:0018150	HP:0040283		TAS	ORPHA:355
+HP:0000225	Gingival bleeding	ORPHA:355	Gaucher disease	exact	MONDO:0018150	HP:0040283		TAS	ORPHA:355
+HP:0000238	Hydrocephalus	ORPHA:355	Gaucher disease	exact	MONDO:0018150	HP:0040283		TAS	ORPHA:355
+HP:0000365	Hearing impairment	ORPHA:355	Gaucher disease	exact	MONDO:0018150	HP:0040283		TAS	ORPHA:355
+HP:0000486	Strabismus	ORPHA:355	Gaucher disease	exact	MONDO:0018150	HP:0040282		TAS	ORPHA:355
+HP:0000488	Retinopathy	ORPHA:355	Gaucher disease	exact	MONDO:0018150	HP:0040283		TAS	ORPHA:355
+HP:0000657	Oculomotor apraxia	ORPHA:355	Gaucher disease	exact	MONDO:0018150	HP:0040283		TAS	ORPHA:355
+HP:0000716	Depression	ORPHA:355	Gaucher disease	exact	MONDO:0018150	HP:0040282		TAS	ORPHA:355
+HP:0000726	Dementia	ORPHA:355	Gaucher disease	exact	MONDO:0018150	HP:0040283		TAS	ORPHA:355
+HP:0000790	Hematuria	ORPHA:355	Gaucher disease	exact	MONDO:0018150	HP:0040283		TAS	ORPHA:355
+HP:0000823	Delayed puberty	ORPHA:355	Gaucher disease	exact	MONDO:0018150	HP:0040282		TAS	ORPHA:355
+HP:0000924	Abnormality of the skeletal system	ORPHA:355	Gaucher disease	exact	MONDO:0018150	HP:0040282		TAS	ORPHA:355
+HP:0000938	Osteopenia	ORPHA:355	Gaucher disease	exact	MONDO:0018150	HP:0040282		TAS	ORPHA:355
+HP:0000939	Osteoporosis	ORPHA:355	Gaucher disease	exact	MONDO:0018150	HP:0040283		TAS	ORPHA:355
+HP:0001000	Abnormal skin pigmentation	ORPHA:355	Gaucher disease	exact	MONDO:0018150	HP:0040283		TAS	ORPHA:355
+HP:0001081	Cholelithiasis	ORPHA:355	Gaucher disease	exact	MONDO:0018150	HP:0040282		TAS	ORPHA:355
+HP:0001103	Abnormal macular morphology	ORPHA:355	Gaucher disease	exact	MONDO:0018150	HP:0040283		TAS	ORPHA:355
+HP:0001249	Intellectual disability	ORPHA:355	Gaucher disease	exact	MONDO:0018150	HP:0040282		TAS	ORPHA:355
+HP:0001251	Ataxia	ORPHA:355	Gaucher disease	exact	MONDO:0018150	HP:0040282		TAS	ORPHA:355
+HP:0001252	Hypotonia	ORPHA:355	Gaucher disease	exact	MONDO:0018150	HP:0040283		TAS	ORPHA:355
+HP:0001300	Parkinsonism	ORPHA:355	Gaucher disease	exact	MONDO:0018150	HP:0040283		TAS	ORPHA:355
+HP:0001337	Tremor	ORPHA:355	Gaucher disease	exact	MONDO:0018150	HP:0040283		TAS	ORPHA:355
+HP:0001373	Joint dislocation	ORPHA:355	Gaucher disease	exact	MONDO:0018150	HP:0040282		TAS	ORPHA:355
+HP:0001387	Joint stiffness	ORPHA:355	Gaucher disease	exact	MONDO:0018150	HP:0040283		TAS	ORPHA:355
+HP:0001394	Cirrhosis	ORPHA:355	Gaucher disease	exact	MONDO:0018150	HP:0040283		TAS	ORPHA:355
+HP:0001395	Hepatic fibrosis	ORPHA:355	Gaucher disease	exact	MONDO:0018150	HP:0040283		TAS	ORPHA:355
+HP:0001399	Hepatic failure	ORPHA:355	Gaucher disease	exact	MONDO:0018150	HP:0040284		TAS	ORPHA:355
+HP:0001510	Growth delay	ORPHA:355	Gaucher disease	exact	MONDO:0018150	HP:0040282		TAS	ORPHA:355
+HP:0001637	Abnormal myocardium morphology	ORPHA:355	Gaucher disease	exact	MONDO:0018150	HP:0040283		TAS	ORPHA:355
+HP:0001654	Abnormal heart valve morphology	ORPHA:355	Gaucher disease	exact	MONDO:0018150	HP:0040283		TAS	ORPHA:355
+HP:0001697	Abnormal pericardium morphology	ORPHA:355	Gaucher disease	exact	MONDO:0018150	HP:0040283		TAS	ORPHA:355
+HP:0001744	Splenomegaly	ORPHA:355	Gaucher disease	exact	MONDO:0018150	HP:0040281		TAS	ORPHA:355
+HP:0001789	Hydrops fetalis	ORPHA:355	Gaucher disease	exact	MONDO:0018150	HP:0040283		TAS	ORPHA:355
+HP:0001873	Thrombocytopenia	ORPHA:355	Gaucher disease	exact	MONDO:0018150	HP:0040282		TAS	ORPHA:355
+HP:0001876	Pancytopenia	ORPHA:355	Gaucher disease	exact	MONDO:0018150	HP:0040283		TAS	ORPHA:355
+HP:0001882	Decreased total leukocyte count	ORPHA:355	Gaucher disease	exact	MONDO:0018150	HP:0040282		TAS	ORPHA:355
+HP:0001892	Abnormal bleeding	ORPHA:355	Gaucher disease	exact	MONDO:0018150	HP:0040283		TAS	ORPHA:355
+HP:0001903	Anemia	ORPHA:355	Gaucher disease	exact	MONDO:0018150	HP:0040281		TAS	ORPHA:355
+HP:0001928	Abnormality of coagulation	ORPHA:355	Gaucher disease	exact	MONDO:0018150	HP:0040283		TAS	ORPHA:355
+HP:0001945	Fever	ORPHA:355	Gaucher disease	exact	MONDO:0018150	HP:0040282		TAS	ORPHA:355
+HP:0002015	Dysphagia	ORPHA:355	Gaucher disease	exact	MONDO:0018150	HP:0040282		TAS	ORPHA:355
+HP:0002027	Abdominal pain	ORPHA:355	Gaucher disease	exact	MONDO:0018150	HP:0040282		TAS	ORPHA:355
+HP:0002069	Bilateral tonic-clonic seizure	ORPHA:355	Gaucher disease	exact	MONDO:0018150	HP:0040282		TAS	ORPHA:355
+HP:0002071	Abnormality of extrapyramidal motor function	ORPHA:355	Gaucher disease	exact	MONDO:0018150	HP:0040283		TAS	ORPHA:355
+HP:0002092	Pulmonary arterial hypertension	ORPHA:355	Gaucher disease	exact	MONDO:0018150	HP:0040283		TAS	ORPHA:355
+HP:0002093	Respiratory insufficiency	ORPHA:355	Gaucher disease	exact	MONDO:0018150	HP:0040283		TAS	ORPHA:355
+HP:0002119	Ventriculomegaly	ORPHA:355	Gaucher disease	exact	MONDO:0018150	HP:0040283		TAS	ORPHA:355
+HP:0002123	Generalized myoclonic seizure	ORPHA:355	Gaucher disease	exact	MONDO:0018150	HP:0040282		TAS	ORPHA:355
+HP:0002179	Opisthotonus	ORPHA:355	Gaucher disease	exact	MONDO:0018150	HP:0040283		TAS	ORPHA:355
+HP:0002206	Pulmonary fibrosis	ORPHA:355	Gaucher disease	exact	MONDO:0018150	HP:0040283		TAS	ORPHA:355
+HP:0002240	Hepatomegaly	ORPHA:355	Gaucher disease	exact	MONDO:0018150	HP:0040281		TAS	ORPHA:355
+HP:0002376	Developmental regression	ORPHA:355	Gaucher disease	exact	MONDO:0018150	HP:0040282		TAS	ORPHA:355
+HP:0002653	Bone pain	ORPHA:355	Gaucher disease	exact	MONDO:0018150	HP:0040282		TAS	ORPHA:355
+HP:0002750	Delayed skeletal maturation	ORPHA:355	Gaucher disease	exact	MONDO:0018150	HP:0040282		TAS	ORPHA:355
+HP:0002754	Osteomyelitis	ORPHA:355	Gaucher disease	exact	MONDO:0018150	HP:0040283		TAS	ORPHA:355
+HP:0002756	Pathologic fracture	ORPHA:355	Gaucher disease	exact	MONDO:0018150	HP:0040283		TAS	ORPHA:355
+HP:0002757	Recurrent fractures	ORPHA:355	Gaucher disease	exact	MONDO:0018150	HP:0040282		TAS	ORPHA:355
+HP:0002758	Osteoarthritis	ORPHA:355	Gaucher disease	exact	MONDO:0018150	HP:0040283		TAS	ORPHA:355
+HP:0002797	Osteolysis	ORPHA:355	Gaucher disease	exact	MONDO:0018150	HP:0040283		TAS	ORPHA:355
+HP:0002804	Arthrogryposis multiplex congenita	ORPHA:355	Gaucher disease	exact	MONDO:0018150	HP:0040283		TAS	ORPHA:355
+HP:0002808	Kyphosis	ORPHA:355	Gaucher disease	exact	MONDO:0018150	HP:0040283		TAS	ORPHA:355
+HP:0002829	Arthralgia	ORPHA:355	Gaucher disease	exact	MONDO:0018150	HP:0040282		TAS	ORPHA:355
+HP:0003233	Decreased circulating HDL-C concentration	ORPHA:355	Gaucher disease	exact	MONDO:0018150	HP:0040283		TAS	ORPHA:355
+HP:0003281	Increased circulating ferritin concentration	ORPHA:355	Gaucher disease	exact	MONDO:0018150	HP:0040282		TAS	ORPHA:355
+HP:0003330	Abnormal bone structure	ORPHA:355	Gaucher disease	exact	MONDO:0018150	HP:0040282		TAS	ORPHA:355
+HP:0003459	Polyclonal elevation of circulating IgM concentration	ORPHA:355	Gaucher disease	exact	MONDO:0018150	HP:0040283		TAS	ORPHA:355
+HP:0003656	Decreased beta-glucocerebrosidase level	ORPHA:355	Gaucher disease	exact	MONDO:0018150	HP:0040281		TAS	ORPHA:355
+HP:0004322	Short stature	ORPHA:355	Gaucher disease	exact	MONDO:0018150	HP:0040283		TAS	ORPHA:355
+HP:0004374	Hemiplegia/hemiparesis	ORPHA:355	Gaucher disease	exact	MONDO:0018150	HP:0040283		TAS	ORPHA:355
+HP:0004380	Aortic valve calcification	ORPHA:355	Gaucher disease	exact	MONDO:0018150	HP:0040283		TAS	ORPHA:355
+HP:0004382	Mitral valve calcification	ORPHA:355	Gaucher disease	exact	MONDO:0018150	HP:0040283		TAS	ORPHA:355
+HP:0004975	Erlenmeyer flask deformity of the femurs	ORPHA:355	Gaucher disease	exact	MONDO:0018150	HP:0040282		TAS	ORPHA:355
+HP:0006530	Abnormal pulmonary interstitial morphology	ORPHA:355	Gaucher disease	exact	MONDO:0018150	HP:0040283		TAS	ORPHA:355
+HP:0006775	Multiple myeloma	ORPHA:355	Gaucher disease	exact	MONDO:0018150	HP:0040283		TAS	ORPHA:355
+HP:0006824	Cranial nerve paralysis	ORPHA:355	Gaucher disease	exact	MONDO:0018150	HP:0040283		TAS	ORPHA:355
+HP:0007141	Sensorimotor neuropathy	ORPHA:355	Gaucher disease	exact	MONDO:0018150	HP:0040283		TAS	ORPHA:355
+HP:0007957	Corneal opacity	ORPHA:355	Gaucher disease	exact	MONDO:0018150	HP:0040283		TAS	ORPHA:355
+HP:0008064	Ichthyosis	ORPHA:355	Gaucher disease	exact	MONDO:0018150	HP:0040283		TAS	ORPHA:355
+HP:0008872	Feeding difficulties in infancy	ORPHA:355	Gaucher disease	exact	MONDO:0018150	HP:0040282		TAS	ORPHA:355
+HP:0010702	Increased circulating immunoglobulin concentration	ORPHA:355	Gaucher disease	exact	MONDO:0018150	HP:0040283		TAS	ORPHA:355
+HP:0010729	Cherry red spot of the macula	ORPHA:355	Gaucher disease	exact	MONDO:0018150	HP:0040283		TAS	ORPHA:355
+HP:0010885	Avascular necrosis	ORPHA:355	Gaucher disease	exact	MONDO:0018150	HP:0040282		TAS	ORPHA:355
+HP:0011001	Increased bone mineral density	ORPHA:355	Gaucher disease	exact	MONDO:0018150	HP:0040283		TAS	ORPHA:355
+HP:0011227	Elevated circulating C-reactive protein concentration	ORPHA:355	Gaucher disease	exact	MONDO:0018150	HP:0040283		TAS	ORPHA:355
+HP:0012115	Hepatitis	ORPHA:355	Gaucher disease	exact	MONDO:0018150	HP:0040283		TAS	ORPHA:355
+HP:0012223	Splenic rupture	ORPHA:355	Gaucher disease	exact	MONDO:0018150	HP:0040284		TAS	ORPHA:355
+HP:0012378	Fatigue	ORPHA:355	Gaucher disease	exact	MONDO:0018150	HP:0040281		TAS	ORPHA:355
+HP:0031047	Paraproteinemia	ORPHA:355	Gaucher disease	exact	MONDO:0018150	HP:0040283		TAS	ORPHA:355
+HP:0032640	Elevated circulating CCL18 concentration	ORPHA:355	Gaucher disease	exact	MONDO:0018150	HP:0040282		TAS	ORPHA:355
+HP:0034336	Splenic infarction	ORPHA:355	Gaucher disease	exact	MONDO:0018150	HP:0040284		TAS	ORPHA:355
+HP:0100022	Abnormality of movement	ORPHA:355	Gaucher disease	exact	MONDO:0018150	HP:0040282		TAS	ORPHA:355
+HP:6000213	Elevated circulating angiotensin-converting enzyme concentration	ORPHA:355	Gaucher disease	exact	MONDO:0018150	HP:0040282		TAS	ORPHA:355
+HP:0000027	Azoospermia	ORPHA:2072	Gaucher disease-ophthalmoplegia-cardiovascular calcification syndrome	subtype	MONDO:0009268	HP:0040284		TAS	ORPHA:2072
+HP:0000093	Proteinuria	ORPHA:77261	Gaucher disease type 3	subtype	MONDO:0009267	HP:0040283		TAS	ORPHA:77261
+HP:0000160	Narrow mouth	OMIM:608013	Gaucher disease, perinatal lethal	subtype	MONDO:0011945			IEA	OMIM:608013
+HP:0000164	Abnormality of the dentition	ORPHA:77261	Gaucher disease type 3	subtype	MONDO:0009267	HP:0040283		TAS	ORPHA:77261
+HP:0000194	Open mouth	OMIM:608013	Gaucher disease, perinatal lethal	subtype	MONDO:0011945			IEA	OMIM:608013
+HP:0000211	Trismus	OMIM:230900	Gaucher disease, type II	subtype	MONDO:0009266			IEA	OMIM:230900
+HP:0000211	Trismus	ORPHA:77260	Gaucher disease type 2	subtype	MONDO:0009266	HP:0040282		TAS	ORPHA:77260
+HP:0000218	High palate	ORPHA:85212	Fetal Gaucher disease	subtype	MONDO:0011945	HP:0040282		TAS	ORPHA:85212
+HP:0000225	Gingival bleeding	ORPHA:77259	Gaucher disease type 1	subtype	MONDO:0009265	HP:0040282		TAS	ORPHA:77259
+HP:0000232	Everted lower lip vermilion	OMIM:608013	Gaucher disease, perinatal lethal	subtype	MONDO:0011945			TAS	OMIM:608013
+HP:0000238	Hydrocephalus	OMIM:231005	Gaucher disease, type IIIC	subtype	MONDO:0009268			IEA	OMIM:231005
+HP:0000238	Hydrocephalus	ORPHA:2072	Gaucher disease-ophthalmoplegia-cardiovascular calcification syndrome	subtype	MONDO:0009268	HP:0040283		TAS	ORPHA:2072
+HP:0000238	Hydrocephalus	ORPHA:85212	Fetal Gaucher disease	subtype	MONDO:0011945	HP:0040283		TAS	ORPHA:85212
+HP:0000248	Brachycephaly	ORPHA:2072	Gaucher disease-ophthalmoplegia-cardiovascular calcification syndrome	subtype	MONDO:0009268	HP:0040284		TAS	ORPHA:2072
+HP:0000252	Microcephaly	OMIM:608013	Gaucher disease, perinatal lethal	subtype	MONDO:0011945			IEA	OMIM:608013
+HP:0000278	Retrognathia	OMIM:608013	Gaucher disease, perinatal lethal	subtype	MONDO:0011945			IEA	OMIM:608013
+HP:0000316	Hypertelorism	OMIM:608013	Gaucher disease, perinatal lethal	subtype	MONDO:0011945			IEA	OMIM:608013
+HP:0000325	Triangular face	OMIM:608013	Gaucher disease, perinatal lethal	subtype	MONDO:0011945			IEA	OMIM:608013
+HP:0000347	Micrognathia	OMIM:608013	Gaucher disease, perinatal lethal	subtype	MONDO:0011945			TAS	OMIM:608013
+HP:0000358	Posteriorly rotated ears	ORPHA:85212	Fetal Gaucher disease	subtype	MONDO:0011945	HP:0040282		TAS	ORPHA:85212
+HP:0000369	Low-set ears	OMIM:608013	Gaucher disease, perinatal lethal	subtype	MONDO:0011945			IEA	OMIM:608013
+HP:0000407	Sensorineural hearing impairment	ORPHA:2072	Gaucher disease-ophthalmoplegia-cardiovascular calcification syndrome	subtype	MONDO:0009268	HP:0040283		TAS	ORPHA:2072
+HP:0000421	Epistaxis	OMIM:230800	Gaucher disease, type I	subtype	MONDO:0009265			IEA	OMIM:230800
+HP:0000463	Anteverted nares	OMIM:608013	Gaucher disease, perinatal lethal	subtype	MONDO:0011945			IEA	OMIM:608013
+HP:0000463	Anteverted nares	ORPHA:85212	Fetal Gaucher disease	subtype	MONDO:0011945	HP:0040282		TAS	ORPHA:85212
+HP:0000478	Abnormality of the eye	OMIM:230800	Gaucher disease, type I	subtype	MONDO:0009265			IEA	OMIM:230800
+HP:0000486	Strabismus	OMIM:230900	Gaucher disease, type II	subtype	MONDO:0009266	2/4		PCS	PMID:22713811
+HP:0000486	Strabismus	OMIM:231000	Gaucher disease, type III	subtype	MONDO:0009267			IEA	OMIM:231000
+HP:0000486	Strabismus	OMIM:231005	Gaucher disease, type IIIC	subtype	MONDO:0009268			IEA	OMIM:231005
+HP:0000486	Strabismus	OMIM:608013	Gaucher disease, perinatal lethal	subtype	MONDO:0011945			IEA	OMIM:608013
+HP:0000486	Strabismus	ORPHA:2072	Gaucher disease-ophthalmoplegia-cardiovascular calcification syndrome	subtype	MONDO:0009268	HP:0040283		TAS	ORPHA:2072
+HP:0000486	Strabismus	ORPHA:77260	Gaucher disease type 2	subtype	MONDO:0009266	HP:0040281		TAS	ORPHA:77260
+HP:0000486	Strabismus	ORPHA:77261	Gaucher disease type 3	subtype	MONDO:0009267	HP:0040281		TAS	ORPHA:77261
+HP:0000508	Ptosis	ORPHA:2072	Gaucher disease-ophthalmoplegia-cardiovascular calcification syndrome	subtype	MONDO:0009268	HP:0040284		TAS	ORPHA:2072
+HP:0000565	Esotropia	OMIM:230900	Gaucher disease, type II	subtype	MONDO:0009266			TAS	OMIM:230900
+HP:0000570	Abnormal saccadic eye movements	ORPHA:2072	Gaucher disease-ophthalmoplegia-cardiovascular calcification syndrome	subtype	MONDO:0009268	HP:0040284		TAS	ORPHA:2072
+HP:0000602	Ophthalmoplegia	OMIM:230900	Gaucher disease, type II	subtype	MONDO:0009266	1/2		PCS	PMID:22713811
+HP:0000602	Ophthalmoplegia	ORPHA:2072	Gaucher disease-ophthalmoplegia-cardiovascular calcification syndrome	subtype	MONDO:0009268	HP:0040283		TAS	ORPHA:2072
+HP:0000602	Ophthalmoplegia	ORPHA:77260	Gaucher disease type 2	subtype	MONDO:0009266	HP:0040281		TAS	ORPHA:77260
+HP:0000602	Ophthalmoplegia	ORPHA:77261	Gaucher disease type 3	subtype	MONDO:0009267	HP:0040281		TAS	ORPHA:77261
+HP:0000605	Supranuclear gaze palsy	ORPHA:2072	Gaucher disease-ophthalmoplegia-cardiovascular calcification syndrome	subtype	MONDO:0009268	HP:0040284		TAS	ORPHA:2072
+HP:0000605	Supranuclear gaze palsy	ORPHA:77260	Gaucher disease type 2	subtype	MONDO:0009266	HP:0040282		TAS	ORPHA:77260
+HP:0000623	Supranuclear ophthalmoplegia	OMIM:231005	Gaucher disease, type IIIC	subtype	MONDO:0009268			IEA	OMIM:231005
+HP:0000656	Ectropion	ORPHA:85212	Fetal Gaucher disease	subtype	MONDO:0011945	HP:0040282		TAS	ORPHA:85212
+HP:0000657	Oculomotor apraxia	OMIM:230900	Gaucher disease, type II	subtype	MONDO:0009266	1/2		PCS	PMID:22713811
+HP:0000657	Oculomotor apraxia	ORPHA:2072	Gaucher disease-ophthalmoplegia-cardiovascular calcification syndrome	subtype	MONDO:0009268	HP:0040283		TAS	ORPHA:2072
+HP:0000666	Horizontal nystagmus	OMIM:231005	Gaucher disease, type IIIC	subtype	MONDO:0009268			IEA	OMIM:231005
+HP:0000674	Anodontia	ORPHA:77261	Gaucher disease type 3	subtype	MONDO:0009267	HP:0040283		TAS	ORPHA:77261
+HP:0000716	Depression	OMIM:231000	Gaucher disease, type III	subtype	MONDO:0009267			IEA	OMIM:231000
+HP:0000716	Depression	ORPHA:77259	Gaucher disease type 1	subtype	MONDO:0009265	HP:0040283		TAS	ORPHA:77259
+HP:0000726	Dementia	OMIM:231000	Gaucher disease, type III	subtype	MONDO:0009267			IEA	OMIM:231000
+HP:0000726	Dementia	ORPHA:77261	Gaucher disease type 3	subtype	MONDO:0009267	HP:0040282		TAS	ORPHA:77261
+HP:0000737	Irritability	ORPHA:77260	Gaucher disease type 2	subtype	MONDO:0009266	HP:0040282		TAS	ORPHA:77260
+HP:0000741	Apathy	OMIM:608013	Gaucher disease, perinatal lethal	subtype	MONDO:0011945			IEA	OMIM:608013
+HP:0000767	Pectus excavatum	ORPHA:2072	Gaucher disease-ophthalmoplegia-cardiovascular calcification syndrome	subtype	MONDO:0009268	HP:0040284		TAS	ORPHA:2072
+HP:0000790	Hematuria	ORPHA:77259	Gaucher disease type 1	subtype	MONDO:0009265	HP:0040283		TAS	ORPHA:77259
+HP:0000790	Hematuria	ORPHA:77261	Gaucher disease type 3	subtype	MONDO:0009267	HP:0040283		TAS	ORPHA:77261
+HP:0000822	Hypertension	OMIM:230800	Gaucher disease, type I	subtype	MONDO:0009265			IEA	OMIM:230800
+HP:0000823	Delayed puberty	ORPHA:77259	Gaucher disease type 1	subtype	MONDO:0009265	HP:0040281		TAS	ORPHA:77259
+HP:0000823	Delayed puberty	ORPHA:77261	Gaucher disease type 3	subtype	MONDO:0009267	HP:0040282		TAS	ORPHA:77261
+HP:0000938	Osteopenia	ORPHA:77259	Gaucher disease type 1	subtype	MONDO:0009265	HP:0040281		TAS	ORPHA:77259
+HP:0000938	Osteopenia	ORPHA:77261	Gaucher disease type 3	subtype	MONDO:0009267	HP:0040282		TAS	ORPHA:77261
+HP:0000939	Osteoporosis	ORPHA:77259	Gaucher disease type 1	subtype	MONDO:0009265	HP:0040281		TAS	ORPHA:77259
+HP:0000953	Hyperpigmentation of the skin	OMIM:230800	Gaucher disease, type I	subtype	MONDO:0009265			IEA	OMIM:230800
+HP:0000962	Hyperkeratosis	OMIM:608013	Gaucher disease, perinatal lethal	subtype	MONDO:0011945			IEA	OMIM:608013
+HP:0000967	Petechiae	OMIM:608013	Gaucher disease, perinatal lethal	subtype	MONDO:0011945			IEA	OMIM:608013
+HP:0000974	Hyperextensible skin	ORPHA:2072	Gaucher disease-ophthalmoplegia-cardiovascular calcification syndrome	subtype	MONDO:0009268	HP:0040284		TAS	ORPHA:2072
+HP:0000978	Bruising susceptibility	ORPHA:77259	Gaucher disease type 1	subtype	MONDO:0009265	HP:0040282		TAS	ORPHA:77259
+HP:0000979	Purpura	OMIM:608013	Gaucher disease, perinatal lethal	subtype	MONDO:0011945			IEA	OMIM:608013
+HP:0001081	Cholelithiasis	ORPHA:2072	Gaucher disease-ophthalmoplegia-cardiovascular calcification syndrome	subtype	MONDO:0009268	HP:0040284		TAS	ORPHA:2072
+HP:0001081	Cholelithiasis	ORPHA:77259	Gaucher disease type 1	subtype	MONDO:0009265	HP:0040283		TAS	ORPHA:77259
+HP:0001249	Intellectual disability	ORPHA:2072	Gaucher disease-ophthalmoplegia-cardiovascular calcification syndrome	subtype	MONDO:0009268	HP:0040283		TAS	ORPHA:2072
+HP:0001250	Seizure	OMIM:230900	Gaucher disease, type II	subtype	MONDO:0009266			IEA	OMIM:230900
+HP:0001250	Seizure	OMIM:231005	Gaucher disease, type IIIC	subtype	MONDO:0009268			IEA	OMIM:231005
+HP:0001250	Seizure	OMIM:608013	Gaucher disease, perinatal lethal	subtype	MONDO:0011945			IEA	OMIM:608013
+HP:0001250	Seizure	ORPHA:2072	Gaucher disease-ophthalmoplegia-cardiovascular calcification syndrome	subtype	MONDO:0009268	HP:0040283		TAS	ORPHA:2072
+HP:0001250	Seizure	ORPHA:77260	Gaucher disease type 2	subtype	MONDO:0009266	HP:0040282		TAS	ORPHA:77260
+HP:0001250	Seizure	ORPHA:77261	Gaucher disease type 3	subtype	MONDO:0009267	HP:0040282		TAS	ORPHA:77261
+HP:0001250	Seizure	ORPHA:85212	Fetal Gaucher disease	subtype	MONDO:0011945	HP:0040283		TAS	ORPHA:85212
+HP:0001251	Ataxia	OMIM:231000	Gaucher disease, type III	subtype	MONDO:0009267			IEA	OMIM:231000
+HP:0001251	Ataxia	ORPHA:77261	Gaucher disease type 3	subtype	MONDO:0009267	HP:0040282		TAS	ORPHA:77261
+HP:0001252	Hypotonia	ORPHA:77260	Gaucher disease type 2	subtype	MONDO:0009266	HP:0040282		TAS	ORPHA:77260
+HP:0001252	Hypotonia	ORPHA:85212	Fetal Gaucher disease	subtype	MONDO:0011945	HP:0040282		TAS	ORPHA:85212
+HP:0001257	Spasticity	OMIM:230900	Gaucher disease, type II	subtype	MONDO:0009266			IEA	OMIM:230900
+HP:0001257	Spasticity	ORPHA:77260	Gaucher disease type 2	subtype	MONDO:0009266	HP:0040281		TAS	ORPHA:77260
+HP:0001258	Spastic paraplegia	ORPHA:2072	Gaucher disease-ophthalmoplegia-cardiovascular calcification syndrome	subtype	MONDO:0009268	HP:0040283		TAS	ORPHA:2072
+HP:0001263	Global developmental delay	OMIM:230900	Gaucher disease, type II	subtype	MONDO:0009266	2/2		PCS	PMID:22713811
+HP:0001265	Hyporeflexia	ORPHA:2072	Gaucher disease-ophthalmoplegia-cardiovascular calcification syndrome	subtype	MONDO:0009268	HP:0040283		TAS	ORPHA:2072
+HP:0001270	Motor delay	OMIM:231000	Gaucher disease, type III	subtype	MONDO:0009267			IEA	OMIM:231000
+HP:0001270	Motor delay	ORPHA:2072	Gaucher disease-ophthalmoplegia-cardiovascular calcification syndrome	subtype	MONDO:0009268	HP:0040284		TAS	ORPHA:2072
+HP:0001276	Hypertonia	OMIM:230900	Gaucher disease, type II	subtype	MONDO:0009266	1/2		PCS	PMID:22713811
+HP:0001276	Hypertonia	ORPHA:2072	Gaucher disease-ophthalmoplegia-cardiovascular calcification syndrome	subtype	MONDO:0009268	HP:0040284		TAS	ORPHA:2072
+HP:0001276	Hypertonia	ORPHA:85212	Fetal Gaucher disease	subtype	MONDO:0011945	HP:0040283		TAS	ORPHA:85212
+HP:0001288	Gait disturbance	ORPHA:2072	Gaucher disease-ophthalmoplegia-cardiovascular calcification syndrome	subtype	MONDO:0009268	HP:0040283		TAS	ORPHA:2072
+HP:0001288	Gait disturbance	ORPHA:77261	Gaucher disease type 3	subtype	MONDO:0009267	HP:0040282		TAS	ORPHA:77261
+HP:0001298	Encephalopathy	ORPHA:77260	Gaucher disease type 2	subtype	MONDO:0009266	HP:0040281		TAS	ORPHA:77260
+HP:0001298	Encephalopathy	ORPHA:77261	Gaucher disease type 3	subtype	MONDO:0009267	HP:0040281		TAS	ORPHA:77261
+HP:0001300	Parkinsonism	ORPHA:77259	Gaucher disease type 1	subtype	MONDO:0009265	HP:0040284		TAS	ORPHA:77259
+HP:0001332	Dystonia	ORPHA:77260	Gaucher disease type 2	subtype	MONDO:0009266	HP:0040281		TAS	ORPHA:77260
+HP:0001336	Myoclonus	OMIM:231000	Gaucher disease, type III	subtype	MONDO:0009267			IEA	OMIM:231000
+HP:0001347	Hyperreflexia	OMIM:230900	Gaucher disease, type II	subtype	MONDO:0009266			IEA	OMIM:230900
+HP:0001347	Hyperreflexia	ORPHA:2072	Gaucher disease-ophthalmoplegia-cardiovascular calcification syndrome	subtype	MONDO:0009268	HP:0040283		TAS	ORPHA:2072
+HP:0001371	Flexion contracture	ORPHA:77260	Gaucher disease type 2	subtype	MONDO:0009266	HP:0040282		TAS	ORPHA:77260
+HP:0001371	Flexion contracture	ORPHA:85212	Fetal Gaucher disease	subtype	MONDO:0011945	HP:0040282		TAS	ORPHA:85212
+HP:0001394	Cirrhosis	ORPHA:77259	Gaucher disease type 1	subtype	MONDO:0009265	HP:0040284		TAS	ORPHA:77259
+HP:0001399	Hepatic failure	OMIM:608013	Gaucher disease, perinatal lethal	subtype	MONDO:0011945			IEA	OMIM:608013
+HP:0001399	Hepatic failure	ORPHA:77259	Gaucher disease type 1	subtype	MONDO:0009265	HP:0040284		TAS	ORPHA:77259
+HP:0001409	Portal hypertension	ORPHA:77259	Gaucher disease type 1	subtype	MONDO:0009265	HP:0040283		TAS	ORPHA:77259
+HP:0001433	Hepatosplenomegaly	OMIM:608013	Gaucher disease, perinatal lethal	subtype	MONDO:0011945			PCS	PMID:10649495
+HP:0001433	Hepatosplenomegaly	ORPHA:2072	Gaucher disease-ophthalmoplegia-cardiovascular calcification syndrome	subtype	MONDO:0009268	HP:0040282		TAS	ORPHA:2072
+HP:0001433	Hepatosplenomegaly	ORPHA:77259	Gaucher disease type 1	subtype	MONDO:0009265	HP:0040282		TAS	ORPHA:77259
+HP:0001433	Hepatosplenomegaly	ORPHA:85212	Fetal Gaucher disease	subtype	MONDO:0011945	HP:0040282		TAS	ORPHA:85212
+HP:0001508	Failure to thrive	OMIM:230900	Gaucher disease, type II	subtype	MONDO:0009266	2/2		PCS	PMID:22713811
+HP:0001508	Failure to thrive	ORPHA:85212	Fetal Gaucher disease	subtype	MONDO:0011945	HP:0040282		TAS	ORPHA:85212
+HP:0001510	Growth delay	ORPHA:2072	Gaucher disease-ophthalmoplegia-cardiovascular calcification syndrome	subtype	MONDO:0009268	HP:0040283		TAS	ORPHA:2072
+HP:0001510	Growth delay	ORPHA:77259	Gaucher disease type 1	subtype	MONDO:0009265	HP:0040281		TAS	ORPHA:77259
+HP:0001510	Growth delay	ORPHA:77261	Gaucher disease type 3	subtype	MONDO:0009267	HP:0040282		TAS	ORPHA:77261
+HP:0001511	Fetal growth restriction	OMIM:608013	Gaucher disease, perinatal lethal	subtype	MONDO:0011945			IEA	OMIM:608013
+HP:0001538	Protuberant abdomen	OMIM:230900	Gaucher disease, type II	subtype	MONDO:0009266			TAS	OMIM:230900
+HP:0001541	Ascites	OMIM:608013	Gaucher disease, perinatal lethal	subtype	MONDO:0011945			TAS	OMIM:608013
+HP:0001541	Ascites	ORPHA:77259	Gaucher disease type 1	subtype	MONDO:0009265	HP:0040283		TAS	ORPHA:77259
+HP:0001558	Decreased fetal movement	OMIM:608013	Gaucher disease, perinatal lethal	subtype	MONDO:0011945	1/1		PCS	PMID:8929950
+HP:0001558	Decreased fetal movement	ORPHA:85212	Fetal Gaucher disease	subtype	MONDO:0011945	HP:0040281		TAS	ORPHA:85212
+HP:0001561	Polyhydramnios	OMIM:608013	Gaucher disease, perinatal lethal	subtype	MONDO:0011945			PCS	PMID:3415310
+HP:0001622	Premature birth	OMIM:608013	Gaucher disease, perinatal lethal	subtype	MONDO:0011945			IEA	OMIM:608013
+HP:0001637	Abnormal myocardium morphology	ORPHA:77261	Gaucher disease type 3	subtype	MONDO:0009267	HP:0040283		TAS	ORPHA:77261
+HP:0001640	Cardiomegaly	OMIM:231005	Gaucher disease, type IIIC	subtype	MONDO:0009268			IEA	OMIM:231005
+HP:0001640	Cardiomegaly	OMIM:608013	Gaucher disease, perinatal lethal	subtype	MONDO:0011945			IEA	OMIM:608013
+HP:0001650	Aortic valve stenosis	OMIM:230800	Gaucher disease, type I	subtype	MONDO:0009265	1/69		PCS	PMID:34072542
+HP:0001650	Aortic valve stenosis	ORPHA:2072	Gaucher disease-ophthalmoplegia-cardiovascular calcification syndrome	subtype	MONDO:0009268	HP:0040283		TAS	ORPHA:2072
+HP:0001653	Mitral regurgitation	OMIM:230800	Gaucher disease, type I	subtype	MONDO:0009265	33/69		PCS	PMID:34072542
+HP:0001653	Mitral regurgitation	ORPHA:2072	Gaucher disease-ophthalmoplegia-cardiovascular calcification syndrome	subtype	MONDO:0009268	HP:0040283		TAS	ORPHA:2072
+HP:0001654	Abnormal heart valve morphology	ORPHA:77261	Gaucher disease type 3	subtype	MONDO:0009267	HP:0040283		TAS	ORPHA:77261
+HP:0001695	Cardiac arrest	ORPHA:77260	Gaucher disease type 2	subtype	MONDO:0009266	HP:0040283		TAS	ORPHA:77260
+HP:0001698	Pericardial effusion	ORPHA:77261	Gaucher disease type 3	subtype	MONDO:0009267	HP:0040283		TAS	ORPHA:77261
+HP:0001714	Ventricular hypertrophy	ORPHA:2072	Gaucher disease-ophthalmoplegia-cardiovascular calcification syndrome	subtype	MONDO:0009268	HP:0040283		TAS	ORPHA:2072
+HP:0001718	Mitral stenosis	OMIM:231005	Gaucher disease, type IIIC	subtype	MONDO:0009268			IEA	OMIM:231005
+HP:0001718	Mitral stenosis	ORPHA:2072	Gaucher disease-ophthalmoplegia-cardiovascular calcification syndrome	subtype	MONDO:0009268	HP:0040283		TAS	ORPHA:2072
+HP:0001744	Splenomegaly	OMIM:230800	Gaucher disease, type I	subtype	MONDO:0009265			IEA	OMIM:230800
+HP:0001744	Splenomegaly	OMIM:230900	Gaucher disease, type II	subtype	MONDO:0009266	1/2		PCS	PMID:22713811
+HP:0001744	Splenomegaly	OMIM:231000	Gaucher disease, type III	subtype	MONDO:0009267			IEA	OMIM:231000
+HP:0001744	Splenomegaly	OMIM:231005	Gaucher disease, type IIIC	subtype	MONDO:0009268			IEA	OMIM:231005
+HP:0001744	Splenomegaly	OMIM:608013	Gaucher disease, perinatal lethal	subtype	MONDO:0011945	1/1		PCS	PMID:8929950
+HP:0001744	Splenomegaly	ORPHA:2072	Gaucher disease-ophthalmoplegia-cardiovascular calcification syndrome	subtype	MONDO:0009268	HP:0040283		TAS	ORPHA:2072
+HP:0001744	Splenomegaly	ORPHA:77259	Gaucher disease type 1	subtype	MONDO:0009265	HP:0040281		TAS	ORPHA:77259
+HP:0001744	Splenomegaly	ORPHA:77260	Gaucher disease type 2	subtype	MONDO:0009266	HP:0040281		TAS	ORPHA:77260
+HP:0001744	Splenomegaly	ORPHA:77261	Gaucher disease type 3	subtype	MONDO:0009267	HP:0040281		TAS	ORPHA:77261
+HP:0001761	Pes cavus	OMIM:231005	Gaucher disease, type IIIC	subtype	MONDO:0009268			IEA	OMIM:231005
+HP:0001761	Pes cavus	ORPHA:2072	Gaucher disease-ophthalmoplegia-cardiovascular calcification syndrome	subtype	MONDO:0009268	HP:0040283		TAS	ORPHA:2072
+HP:0001789	Hydrops fetalis	ORPHA:77261	Gaucher disease type 3	subtype	MONDO:0009267	HP:0040282		TAS	ORPHA:77261
+HP:0001790	Nonimmune hydrops fetalis	OMIM:608013	Gaucher disease, perinatal lethal	subtype	MONDO:0011945	1/1		PCS	PMID:8929950
+HP:0001790	Nonimmune hydrops fetalis	ORPHA:77260	Gaucher disease type 2	subtype	MONDO:0009266	HP:0040283		TAS	ORPHA:77260
+HP:0001790	Nonimmune hydrops fetalis	ORPHA:85212	Fetal Gaucher disease	subtype	MONDO:0011945	HP:0040283		TAS	ORPHA:85212
+HP:0001822	Hallux valgus	ORPHA:2072	Gaucher disease-ophthalmoplegia-cardiovascular calcification syndrome	subtype	MONDO:0009268	HP:0040283		TAS	ORPHA:2072
+HP:0001873	Thrombocytopenia	OMIM:230800	Gaucher disease, type I	subtype	MONDO:0009265			TAS	OMIM:230800
+HP:0001873	Thrombocytopenia	OMIM:230900	Gaucher disease, type II	subtype	MONDO:0009266	1/2		PCS	PMID:22713811
+HP:0001873	Thrombocytopenia	OMIM:231000	Gaucher disease, type III	subtype	MONDO:0009267			TAS	OMIM:231000
+HP:0001873	Thrombocytopenia	OMIM:608013	Gaucher disease, perinatal lethal	subtype	MONDO:0011945	1/1		PCS	PMID:8929950
+HP:0001873	Thrombocytopenia	ORPHA:2072	Gaucher disease-ophthalmoplegia-cardiovascular calcification syndrome	subtype	MONDO:0009268	HP:0040282		TAS	ORPHA:2072
+HP:0001873	Thrombocytopenia	ORPHA:77259	Gaucher disease type 1	subtype	MONDO:0009265	HP:0040282		TAS	ORPHA:77259
+HP:0001873	Thrombocytopenia	ORPHA:77260	Gaucher disease type 2	subtype	MONDO:0009266	HP:0040282		TAS	ORPHA:77260
+HP:0001873	Thrombocytopenia	ORPHA:77261	Gaucher disease type 3	subtype	MONDO:0009267	HP:0040282		TAS	ORPHA:77261
+HP:0001873	Thrombocytopenia	ORPHA:85212	Fetal Gaucher disease	subtype	MONDO:0011945	HP:0040282		TAS	ORPHA:85212
+HP:0001876	Pancytopenia	OMIM:230800	Gaucher disease, type I	subtype	MONDO:0009265			IEA	OMIM:230800
+HP:0001876	Pancytopenia	OMIM:231000	Gaucher disease, type III	subtype	MONDO:0009267			IEA	OMIM:231000
+HP:0001876	Pancytopenia	OMIM:231005	Gaucher disease, type IIIC	subtype	MONDO:0009268			IEA	OMIM:231005
+HP:0001876	Pancytopenia	ORPHA:2072	Gaucher disease-ophthalmoplegia-cardiovascular calcification syndrome	subtype	MONDO:0009268	HP:0040283		TAS	ORPHA:2072
+HP:0001876	Pancytopenia	ORPHA:77259	Gaucher disease type 1	subtype	MONDO:0009265	HP:0040282		TAS	ORPHA:77259
+HP:0001876	Pancytopenia	ORPHA:77261	Gaucher disease type 3	subtype	MONDO:0009267	HP:0040282		TAS	ORPHA:77261
+HP:0001876	Pancytopenia	ORPHA:85212	Fetal Gaucher disease	subtype	MONDO:0011945	HP:0040281		TAS	ORPHA:85212
+HP:0001882	Decreased total leukocyte count	ORPHA:77259	Gaucher disease type 1	subtype	MONDO:0009265	HP:0040283		TAS	ORPHA:77259
+HP:0001892	Abnormal bleeding	ORPHA:77259	Gaucher disease type 1	subtype	MONDO:0009265	HP:0040283		TAS	ORPHA:77259
+HP:0001903	Anemia	OMIM:230800	Gaucher disease, type I	subtype	MONDO:0009265			TAS	OMIM:230800
+HP:0001903	Anemia	OMIM:230900	Gaucher disease, type II	subtype	MONDO:0009266	1/2		PCS	PMID:22713811
+HP:0001903	Anemia	OMIM:608013	Gaucher disease, perinatal lethal	subtype	MONDO:0011945			IEA	OMIM:608013
+HP:0001903	Anemia	ORPHA:2072	Gaucher disease-ophthalmoplegia-cardiovascular calcification syndrome	subtype	MONDO:0009268	HP:0040283		TAS	ORPHA:2072
+HP:0001903	Anemia	ORPHA:77259	Gaucher disease type 1	subtype	MONDO:0009265	HP:0040282		TAS	ORPHA:77259
+HP:0001903	Anemia	ORPHA:77260	Gaucher disease type 2	subtype	MONDO:0009266	HP:0040282		TAS	ORPHA:77260
+HP:0001903	Anemia	ORPHA:77261	Gaucher disease type 3	subtype	MONDO:0009267	HP:0040282		TAS	ORPHA:77261
+HP:0001903	Anemia	ORPHA:85212	Fetal Gaucher disease	subtype	MONDO:0011945	HP:0040282		TAS	ORPHA:85212
+HP:0001928	Abnormality of coagulation	ORPHA:77259	Gaucher disease type 1	subtype	MONDO:0009265	HP:0040282		TAS	ORPHA:77259
+HP:0001971	Hypersplenism	OMIM:230800	Gaucher disease, type I	subtype	MONDO:0009265			IEA	OMIM:230800
+HP:0001971	Hypersplenism	ORPHA:77259	Gaucher disease type 1	subtype	MONDO:0009265	HP:0040281		TAS	ORPHA:77259
+HP:0002013	Vomiting	ORPHA:77260	Gaucher disease type 2	subtype	MONDO:0009266	HP:0040282		TAS	ORPHA:77260
+HP:0002015	Dysphagia	OMIM:230900	Gaucher disease, type II	subtype	MONDO:0009266	1/2		PCS	PMID:22713811
+HP:0002015	Dysphagia	OMIM:608013	Gaucher disease, perinatal lethal	subtype	MONDO:0011945			IEA	OMIM:608013
+HP:0002015	Dysphagia	ORPHA:77260	Gaucher disease type 2	subtype	MONDO:0009266	HP:0040281		TAS	ORPHA:77260
+HP:0002020	Gastroesophageal reflux	OMIM:230900	Gaucher disease, type II	subtype	MONDO:0009266	1/2		PCS	PMID:22713811
+HP:0002020	Gastroesophageal reflux	ORPHA:85212	Fetal Gaucher disease	subtype	MONDO:0011945	HP:0040283		TAS	ORPHA:85212
+HP:0002027	Abdominal pain	ORPHA:77259	Gaucher disease type 1	subtype	MONDO:0009265	HP:0040282		TAS	ORPHA:77259
+HP:0002033	Poor suck	ORPHA:85212	Fetal Gaucher disease	subtype	MONDO:0011945	HP:0040283		TAS	ORPHA:85212
+HP:0002039	Anorexia	ORPHA:77259	Gaucher disease type 1	subtype	MONDO:0009265	HP:0040281		TAS	ORPHA:77259
+HP:0002040	Esophageal varix	ORPHA:2072	Gaucher disease-ophthalmoplegia-cardiovascular calcification syndrome	subtype	MONDO:0009268	HP:0040284		TAS	ORPHA:2072
+HP:0002059	Cerebral atrophy	OMIM:230900	Gaucher disease, type II	subtype	MONDO:0009266			IEA	OMIM:230900
+HP:0002063	Rigidity	OMIM:230900	Gaucher disease, type II	subtype	MONDO:0009266			IEA	OMIM:230900
+HP:0002070	Limb ataxia	ORPHA:2072	Gaucher disease-ophthalmoplegia-cardiovascular calcification syndrome	subtype	MONDO:0009268	HP:0040284		TAS	ORPHA:2072
+HP:0002079	Hypoplasia of the corpus callosum	ORPHA:2072	Gaucher disease-ophthalmoplegia-cardiovascular calcification syndrome	subtype	MONDO:0009268	HP:0040283		TAS	ORPHA:2072
+HP:0002089	Pulmonary hypoplasia	OMIM:608013	Gaucher disease, perinatal lethal	subtype	MONDO:0011945	1/1		PCS	PMID:8929950
+HP:0002092	Pulmonary arterial hypertension	OMIM:230800	Gaucher disease, type I	subtype	MONDO:0009265	9/69		PCS	PMID:34072542
+HP:0002092	Pulmonary arterial hypertension	ORPHA:2072	Gaucher disease-ophthalmoplegia-cardiovascular calcification syndrome	subtype	MONDO:0009268	HP:0040284		TAS	ORPHA:2072
+HP:0002092	Pulmonary arterial hypertension	ORPHA:77259	Gaucher disease type 1	subtype	MONDO:0009265	HP:0040283		TAS	ORPHA:77259
+HP:0002092	Pulmonary arterial hypertension	ORPHA:77261	Gaucher disease type 3	subtype	MONDO:0009267	HP:0040283		TAS	ORPHA:77261
+HP:0002094	Dyspnea	OMIM:230800	Gaucher disease, type I	subtype	MONDO:0009265			IEA	OMIM:230800
+HP:0002094	Dyspnea	ORPHA:77260	Gaucher disease type 2	subtype	MONDO:0009266	HP:0040282		TAS	ORPHA:77260
+HP:0002098	Respiratory distress	OMIM:608013	Gaucher disease, perinatal lethal	subtype	MONDO:0011945			IEA	OMIM:608013
+HP:0002098	Respiratory distress	ORPHA:77260	Gaucher disease type 2	subtype	MONDO:0009266	HP:0040282		TAS	ORPHA:77260
+HP:0002100	Recurrent aspiration pneumonia	OMIM:230900	Gaucher disease, type II	subtype	MONDO:0009266	1/2		PCS	PMID:22713811
+HP:0002104	Apnea	OMIM:230900	Gaucher disease, type II	subtype	MONDO:0009266	1/2		PCS	PMID:22713811
+HP:0002104	Apnea	OMIM:608013	Gaucher disease, perinatal lethal	subtype	MONDO:0011945			IEA	OMIM:608013
+HP:0002113	Pulmonary infiltrates	OMIM:230800	Gaucher disease, type I	subtype	MONDO:0009265	HP:0040283		TAS	OMIM:230800
+HP:0002119	Ventriculomegaly	OMIM:608013	Gaucher disease, perinatal lethal	subtype	MONDO:0011945			TAS	OMIM:608013
+HP:0002119	Ventriculomegaly	ORPHA:2072	Gaucher disease-ophthalmoplegia-cardiovascular calcification syndrome	subtype	MONDO:0009268	HP:0040283		TAS	ORPHA:2072
+HP:0002123	Generalized myoclonic seizure	OMIM:231000	Gaucher disease, type III	subtype	MONDO:0009267			IEA	OMIM:231000
+HP:0002123	Generalized myoclonic seizure	ORPHA:77260	Gaucher disease type 2	subtype	MONDO:0009266	HP:0040282		TAS	ORPHA:77260
+HP:0002123	Generalized myoclonic seizure	ORPHA:77261	Gaucher disease type 3	subtype	MONDO:0009267	HP:0040282		TAS	ORPHA:77261
+HP:0002167	Abnormal speech pattern	OMIM:231000	Gaucher disease, type III	subtype	MONDO:0009267			TAS	OMIM:231000
+HP:0002170	Intracranial hemorrhage	ORPHA:85212	Fetal Gaucher disease	subtype	MONDO:0011945	HP:0040283		TAS	ORPHA:85212
+HP:0002176	Spinal cord compression	ORPHA:77259	Gaucher disease type 1	subtype	MONDO:0009265	HP:0040283		TAS	ORPHA:77259
+HP:0002179	Opisthotonus	OMIM:608013	Gaucher disease, perinatal lethal	subtype	MONDO:0011945			IEA	OMIM:608013
+HP:0002179	Opisthotonus	ORPHA:77260	Gaucher disease type 2	subtype	MONDO:0009266	HP:0040282		TAS	ORPHA:77260
+HP:0002179	Opisthotonus	ORPHA:85212	Fetal Gaucher disease	subtype	MONDO:0011945	HP:0040283		TAS	ORPHA:85212
+HP:0002205	Recurrent respiratory infections	ORPHA:77260	Gaucher disease type 2	subtype	MONDO:0009266	HP:0040282		TAS	ORPHA:77260
+HP:0002205	Recurrent respiratory infections	ORPHA:77261	Gaucher disease type 3	subtype	MONDO:0009267	HP:0040283		TAS	ORPHA:77261
+HP:0002206	Pulmonary fibrosis	ORPHA:2072	Gaucher disease-ophthalmoplegia-cardiovascular calcification syndrome	subtype	MONDO:0009268	HP:0040283		TAS	ORPHA:2072
+HP:0002240	Hepatomegaly	OMIM:230800	Gaucher disease, type I	subtype	MONDO:0009265			IEA	OMIM:230800
+HP:0002240	Hepatomegaly	OMIM:230900	Gaucher disease, type II	subtype	MONDO:0009266	1/2		PCS	PMID:22713811
+HP:0002240	Hepatomegaly	OMIM:231000	Gaucher disease, type III	subtype	MONDO:0009267			IEA	OMIM:231000
+HP:0002240	Hepatomegaly	OMIM:231005	Gaucher disease, type IIIC	subtype	MONDO:0009268			IEA	OMIM:231005
+HP:0002240	Hepatomegaly	OMIM:608013	Gaucher disease, perinatal lethal	subtype	MONDO:0011945	1/1		PCS	PMID:8929950
+HP:0002240	Hepatomegaly	ORPHA:77259	Gaucher disease type 1	subtype	MONDO:0009265	HP:0040281		TAS	ORPHA:77259
+HP:0002240	Hepatomegaly	ORPHA:77260	Gaucher disease type 2	subtype	MONDO:0009266	HP:0040281		TAS	ORPHA:77260
+HP:0002240	Hepatomegaly	ORPHA:77261	Gaucher disease type 3	subtype	MONDO:0009267	HP:0040281		TAS	ORPHA:77261
+HP:0002304	Akinesia	OMIM:608013	Gaucher disease, perinatal lethal	subtype	MONDO:0011945			IEA	OMIM:608013
+HP:0002313	Spastic paraparesis	OMIM:231000	Gaucher disease, type III	subtype	MONDO:0009267			IEA	OMIM:231000
+HP:0002315	Headache	ORPHA:2072	Gaucher disease-ophthalmoplegia-cardiovascular calcification syndrome	subtype	MONDO:0009268	HP:0040283		TAS	ORPHA:2072
+HP:0002344	Progressive neurologic deterioration	OMIM:230900	Gaucher disease, type II	subtype	MONDO:0009266			PCS	PMID:22713811
+HP:0002344	Progressive neurologic deterioration	OMIM:231000	Gaucher disease, type III	subtype	MONDO:0009267			IEA	OMIM:231000
+HP:0002344	Progressive neurologic deterioration	OMIM:608013	Gaucher disease, perinatal lethal	subtype	MONDO:0011945			IEA	OMIM:608013
+HP:0002375	Hypokinesia	OMIM:608013	Gaucher disease, perinatal lethal	subtype	MONDO:0011945			IEA	OMIM:608013
+HP:0002483	Bulbar signs	OMIM:230900	Gaucher disease, type II	subtype	MONDO:0009266			IEA	OMIM:230900
+HP:0002650	Scoliosis	ORPHA:2072	Gaucher disease-ophthalmoplegia-cardiovascular calcification syndrome	subtype	MONDO:0009268	HP:0040284		TAS	ORPHA:2072
+HP:0002653	Bone pain	OMIM:230800	Gaucher disease, type I	subtype	MONDO:0009265			IEA	OMIM:230800
+HP:0002653	Bone pain	ORPHA:77259	Gaucher disease type 1	subtype	MONDO:0009265	HP:0040281		TAS	ORPHA:77259
+HP:0002653	Bone pain	ORPHA:77261	Gaucher disease type 3	subtype	MONDO:0009267	HP:0040282		TAS	ORPHA:77261
+HP:0002659	Increased susceptibility to fractures	ORPHA:77261	Gaucher disease type 3	subtype	MONDO:0009267	HP:0040281		TAS	ORPHA:77261
+HP:0002750	Delayed skeletal maturation	ORPHA:77259	Gaucher disease type 1	subtype	MONDO:0009265	HP:0040281		TAS	ORPHA:77259
+HP:0002750	Delayed skeletal maturation	ORPHA:77261	Gaucher disease type 3	subtype	MONDO:0009267	HP:0040282		TAS	ORPHA:77261
+HP:0002756	Pathologic fracture	OMIM:230800	Gaucher disease, type I	subtype	MONDO:0009265			IEA	OMIM:230800
+HP:0002756	Pathologic fracture	ORPHA:77259	Gaucher disease type 1	subtype	MONDO:0009265	HP:0040283		TAS	ORPHA:77259
+HP:0002758	Osteoarthritis	ORPHA:77259	Gaucher disease type 1	subtype	MONDO:0009265	HP:0040283		TAS	ORPHA:77259
+HP:0002793	Abnormal pattern of respiration	ORPHA:77260	Gaucher disease type 2	subtype	MONDO:0009266	HP:0040281		TAS	ORPHA:77260
+HP:0002797	Osteolysis	ORPHA:77259	Gaucher disease type 1	subtype	MONDO:0009265	HP:0040281		TAS	ORPHA:77259
+HP:0002797	Osteolysis	ORPHA:77261	Gaucher disease type 3	subtype	MONDO:0009267	HP:0040281		TAS	ORPHA:77261
+HP:0002804	Arthrogryposis multiplex congenita	OMIM:608013	Gaucher disease, perinatal lethal	subtype	MONDO:0011945	1/1		PCS	PMID:8929950
+HP:0002804	Arthrogryposis multiplex congenita	ORPHA:77260	Gaucher disease type 2	subtype	MONDO:0009266	HP:0040283		TAS	ORPHA:77260
+HP:0002804	Arthrogryposis multiplex congenita	ORPHA:85212	Fetal Gaucher disease	subtype	MONDO:0011945	HP:0040281		TAS	ORPHA:85212
+HP:0002908	Conjugated hyperbilirubinemia	ORPHA:85212	Fetal Gaucher disease	subtype	MONDO:0011945	HP:0040282		TAS	ORPHA:85212
+HP:0002953	Vertebral compression fracture	OMIM:230800	Gaucher disease, type I	subtype	MONDO:0009265			IEA	OMIM:230800
+HP:0002953	Vertebral compression fracture	ORPHA:77259	Gaucher disease type 1	subtype	MONDO:0009265	HP:0040283		TAS	ORPHA:77259
+HP:0003196	Short nose	OMIM:608013	Gaucher disease, perinatal lethal	subtype	MONDO:0011945			IEA	OMIM:608013
+HP:0003233	Decreased circulating HDL-C concentration	ORPHA:77259	Gaucher disease type 1	subtype	MONDO:0009265	HP:0040283		TAS	ORPHA:77259
+HP:0003281	Increased circulating ferritin concentration	ORPHA:77259	Gaucher disease type 1	subtype	MONDO:0009265	HP:0040282		TAS	ORPHA:77259
+HP:0003656	Decreased beta-glucocerebrosidase level	OMIM:231000	Gaucher disease, type III	subtype	MONDO:0009267			IEA	OMIM:231000
+HP:0003656	Decreased beta-glucocerebrosidase level	ORPHA:2072	Gaucher disease-ophthalmoplegia-cardiovascular calcification syndrome	subtype	MONDO:0009268	HP:0040282		TAS	ORPHA:2072
+HP:0003656	Decreased beta-glucocerebrosidase level	ORPHA:77259	Gaucher disease type 1	subtype	MONDO:0009265	HP:0040281		TAS	ORPHA:77259
+HP:0003656	Decreased beta-glucocerebrosidase level	ORPHA:77260	Gaucher disease type 2	subtype	MONDO:0009266	HP:0040282		TAS	ORPHA:77260
+HP:0003656	Decreased beta-glucocerebrosidase level	ORPHA:85212	Fetal Gaucher disease	subtype	MONDO:0011945	HP:0040282		TAS	ORPHA:85212
+HP:0004322	Short stature	OMIM:231000	Gaucher disease, type III	subtype	MONDO:0009267			IEA	OMIM:231000
+HP:0004322	Short stature	ORPHA:77259	Gaucher disease type 1	subtype	MONDO:0009265	HP:0040283		TAS	ORPHA:77259
+HP:0004322	Short stature	ORPHA:77261	Gaucher disease type 3	subtype	MONDO:0009267	HP:0040283		TAS	ORPHA:77261
+HP:0004325	Decreased body weight	OMIM:231000	Gaucher disease, type III	subtype	MONDO:0009267			IEA	OMIM:231000
+HP:0004325	Decreased body weight	OMIM:608013	Gaucher disease, perinatal lethal	subtype	MONDO:0011945		HP:0003577	PCS	PMID:10352942
+HP:0004380	Aortic valve calcification	OMIM:231005	Gaucher disease, type IIIC	subtype	MONDO:0009268			PCS	OMIM:231005
+HP:0004380	Aortic valve calcification	ORPHA:2072	Gaucher disease-ophthalmoplegia-cardiovascular calcification syndrome	subtype	MONDO:0009268	HP:0040282		TAS	ORPHA:2072
+HP:0004380	Aortic valve calcification	ORPHA:77261	Gaucher disease type 3	subtype	MONDO:0009267	HP:0040283		TAS	ORPHA:77261
+HP:0004382	Mitral valve calcification	OMIM:231005	Gaucher disease, type IIIC	subtype	MONDO:0009268			PCS	PMID:1333717
+HP:0004382	Mitral valve calcification	ORPHA:2072	Gaucher disease-ophthalmoplegia-cardiovascular calcification syndrome	subtype	MONDO:0009268	HP:0040282		TAS	ORPHA:2072
+HP:0004382	Mitral valve calcification	ORPHA:77261	Gaucher disease type 3	subtype	MONDO:0009267	HP:0040283		TAS	ORPHA:77261
+HP:0004406	Spontaneous, recurrent epistaxis	ORPHA:2072	Gaucher disease-ophthalmoplegia-cardiovascular calcification syndrome	subtype	MONDO:0009268	HP:0040283		TAS	ORPHA:2072
+HP:0004934	Vascular calcification	OMIM:231000	Gaucher disease, type III	subtype	MONDO:0009267			IEA	OMIM:231000
+HP:0004963	Calcification of the aorta	OMIM:231005	Gaucher disease, type IIIC	subtype	MONDO:0009268			IEA	OMIM:231005
+HP:0004963	Calcification of the aorta	ORPHA:2072	Gaucher disease-ophthalmoplegia-cardiovascular calcification syndrome	subtype	MONDO:0009268	HP:0040282		TAS	ORPHA:2072
+HP:0004963	Calcification of the aorta	ORPHA:77261	Gaucher disease type 3	subtype	MONDO:0009267	HP:0040282		TAS	ORPHA:77261
+HP:0004975	Erlenmeyer flask deformity of the femurs	OMIM:230800	Gaucher disease, type I	subtype	MONDO:0009265			IEA	OMIM:230800
+HP:0004975	Erlenmeyer flask deformity of the femurs	ORPHA:77259	Gaucher disease type 1	subtype	MONDO:0009265	HP:0040283		TAS	ORPHA:77259
+HP:0005230	Biliary tract obstruction	ORPHA:77259	Gaucher disease type 1	subtype	MONDO:0009265	HP:0040283		TAS	ORPHA:77259
+HP:0005257	Thoracic hypoplasia	OMIM:608013	Gaucher disease, perinatal lethal	subtype	MONDO:0011945			IEA	OMIM:608013
+HP:0005280	Depressed nasal bridge	OMIM:608013	Gaucher disease, perinatal lethal	subtype	MONDO:0011945			IEA	OMIM:608013
+HP:0005280	Depressed nasal bridge	ORPHA:85212	Fetal Gaucher disease	subtype	MONDO:0011945	HP:0040282		TAS	ORPHA:85212
+HP:0005619	Thoracolumbar kyphosis	ORPHA:2072	Gaucher disease-ophthalmoplegia-cardiovascular calcification syndrome	subtype	MONDO:0009268	HP:0040284		TAS	ORPHA:2072
+HP:0006530	Abnormal pulmonary interstitial morphology	OMIM:230800	Gaucher disease, type I	subtype	MONDO:0009265			IEA	OMIM:230800
+HP:0006530	Abnormal pulmonary interstitial morphology	ORPHA:2072	Gaucher disease-ophthalmoplegia-cardiovascular calcification syndrome	subtype	MONDO:0009268	HP:0040284		TAS	ORPHA:2072
+HP:0006530	Abnormal pulmonary interstitial morphology	ORPHA:77259	Gaucher disease type 1	subtype	MONDO:0009265	HP:0040283		TAS	ORPHA:77259
+HP:0006530	Abnormal pulmonary interstitial morphology	ORPHA:77260	Gaucher disease type 2	subtype	MONDO:0009266	HP:0040282		TAS	ORPHA:77260
+HP:0006530	Abnormal pulmonary interstitial morphology	ORPHA:77261	Gaucher disease type 3	subtype	MONDO:0009267	HP:0040283		TAS	ORPHA:77261
+HP:0006689	Bacterial endocarditis	ORPHA:2072	Gaucher disease-ophthalmoplegia-cardiovascular calcification syndrome	subtype	MONDO:0009268	HP:0040284		TAS	ORPHA:2072
+HP:0006775	Multiple myeloma	OMIM:230800	Gaucher disease, type I	subtype	MONDO:0009265			IEA	OMIM:230800
+HP:0006775	Multiple myeloma	ORPHA:77259	Gaucher disease type 1	subtype	MONDO:0009265	HP:0040283		TAS	ORPHA:77259
+HP:0007018	Attention deficit hyperactivity disorder	ORPHA:2072	Gaucher disease-ophthalmoplegia-cardiovascular calcification syndrome	subtype	MONDO:0009268	HP:0040283		TAS	ORPHA:2072
+HP:0007141	Sensorimotor neuropathy	ORPHA:77259	Gaucher disease type 1	subtype	MONDO:0009265	HP:0040283		TAS	ORPHA:77259
+HP:0007272	Progressive psychomotor deterioration	ORPHA:77260	Gaucher disease type 2	subtype	MONDO:0009266	HP:0040282		TAS	ORPHA:77260
+HP:0007401	Macular atrophy	OMIM:230800	Gaucher disease, type I	subtype	MONDO:0009265			TAS	OMIM:230800
+HP:0007479	Congenital nonbullous ichthyosiform erythroderma	OMIM:608013	Gaucher disease, perinatal lethal	subtype	MONDO:0011945	6/6	HP:0003577	PCS	PMID:10685993
+HP:0007479	Congenital nonbullous ichthyosiform erythroderma	ORPHA:77260	Gaucher disease type 2	subtype	MONDO:0009266	HP:0040283		TAS	ORPHA:77260
+HP:0007479	Congenital nonbullous ichthyosiform erythroderma	ORPHA:85212	Fetal Gaucher disease	subtype	MONDO:0011945	HP:0040281		TAS	ORPHA:85212
+HP:0007549	Desquamation of skin soon after birth	OMIM:608013	Gaucher disease, perinatal lethal	subtype	MONDO:0011945		HP:0003577	IEA	OMIM:608013
+HP:0007759	Opacification of the corneal stroma	OMIM:231005	Gaucher disease, type IIIC	subtype	MONDO:0009268			IEA	OMIM:231005
+HP:0007817	Horizontal supranuclear gaze palsy	OMIM:231000	Gaucher disease, type III	subtype	MONDO:0009267			IEA	OMIM:231000
+HP:0007885	Slowed horizontal saccades	OMIM:231005	Gaucher disease, type IIIC	subtype	MONDO:0009268			IEA	OMIM:231005
+HP:0007885	Slowed horizontal saccades	ORPHA:77261	Gaucher disease type 3	subtype	MONDO:0009267	HP:0040282		TAS	ORPHA:77261
+HP:0007957	Corneal opacity	ORPHA:2072	Gaucher disease-ophthalmoplegia-cardiovascular calcification syndrome	subtype	MONDO:0009268	HP:0040282		TAS	ORPHA:2072
+HP:0007957	Corneal opacity	ORPHA:85212	Fetal Gaucher disease	subtype	MONDO:0011945	HP:0040283		TAS	ORPHA:85212
+HP:0007975	Hypometric horizontal saccades	OMIM:231005	Gaucher disease, type IIIC	subtype	MONDO:0009268			IEA	OMIM:231005
+HP:0008064	Ichthyosis	OMIM:608013	Gaucher disease, perinatal lethal	subtype	MONDO:0011945			TAS	OMIM:608013
+HP:0008064	Ichthyosis	ORPHA:77260	Gaucher disease type 2	subtype	MONDO:0009266	HP:0040283		TAS	ORPHA:77260
+HP:0008064	Ichthyosis	ORPHA:85212	Fetal Gaucher disease	subtype	MONDO:0011945	HP:0040281		TAS	ORPHA:85212
+HP:0008551	Microtia	OMIM:608013	Gaucher disease, perinatal lethal	subtype	MONDO:0011945			TAS	OMIM:608013
+HP:0010307	Stridor	OMIM:230900	Gaucher disease, type II	subtype	MONDO:0009266	1/2		PCS	PMID:22713811
+HP:0010307	Stridor	ORPHA:77260	Gaucher disease type 2	subtype	MONDO:0009266	HP:0040282		TAS	ORPHA:77260
+HP:0010543	Opsoclonus	ORPHA:2072	Gaucher disease-ophthalmoplegia-cardiovascular calcification syndrome	subtype	MONDO:0009268	HP:0040284		TAS	ORPHA:2072
+HP:0010702	Increased circulating immunoglobulin concentration	ORPHA:77259	Gaucher disease type 1	subtype	MONDO:0009265	HP:0040283		TAS	ORPHA:77259
+HP:0010702	Increased circulating immunoglobulin concentration	ORPHA:77261	Gaucher disease type 3	subtype	MONDO:0009267	HP:0040282		TAS	ORPHA:77261
+HP:0010803	Everted upper lip vermilion	OMIM:608013	Gaucher disease, perinatal lethal	subtype	MONDO:0011945			TAS	OMIM:608013
+HP:0010885	Avascular necrosis	OMIM:230800	Gaucher disease, type I	subtype	MONDO:0009265			TAS	OMIM:230800
+HP:0010885	Avascular necrosis	ORPHA:77259	Gaucher disease type 1	subtype	MONDO:0009265	HP:0040281		TAS	ORPHA:77259
+HP:0010885	Avascular necrosis	ORPHA:77261	Gaucher disease type 3	subtype	MONDO:0009267	HP:0040281		TAS	ORPHA:77261
+HP:0011001	Increased bone mineral density	ORPHA:77261	Gaucher disease type 3	subtype	MONDO:0009267	HP:0040282		TAS	ORPHA:77261
+HP:0011590	Double aortic arch	OMIM:230900	Gaucher disease, type II	subtype	MONDO:0009266	1/2		PCS	PMID:22713811
+HP:0011950	Unusual bronchiolitis	OMIM:230900	Gaucher disease, type II	subtype	MONDO:0009266	1/2		PCS	PMID:22713811
+HP:0011968	Feeding difficulties	OMIM:230900	Gaucher disease, type II	subtype	MONDO:0009266	1/2		PCS	PMID:22713811
+HP:0011968	Feeding difficulties	ORPHA:2072	Gaucher disease-ophthalmoplegia-cardiovascular calcification syndrome	subtype	MONDO:0009268	HP:0040284		TAS	ORPHA:2072
+HP:0012223	Splenic rupture	ORPHA:77259	Gaucher disease type 1	subtype	MONDO:0009265	HP:0040284		TAS	ORPHA:77259
+HP:0012378	Fatigue	ORPHA:77261	Gaucher disease type 3	subtype	MONDO:0009267	HP:0040281		TAS	ORPHA:77261
+HP:0012735	Cough	OMIM:230900	Gaucher disease, type II	subtype	MONDO:0009266	1/2		PCS	PMID:22713811
+HP:0025160	Abnormal temper tantrums	ORPHA:2072	Gaucher disease-ophthalmoplegia-cardiovascular calcification syndrome	subtype	MONDO:0009268	HP:0040284		TAS	ORPHA:2072
+HP:0025425	Laryngospasm	ORPHA:77260	Gaucher disease type 2	subtype	MONDO:0009266	HP:0040282		TAS	ORPHA:77260
+HP:0031364	Ecchymosis	ORPHA:2072	Gaucher disease-ophthalmoplegia-cardiovascular calcification syndrome	subtype	MONDO:0009268	HP:0040284		TAS	ORPHA:2072
+HP:0031830	Pinguecula	ORPHA:77259	Gaucher disease type 1	subtype	MONDO:0009265	HP:0040282		TAS	ORPHA:77259
+HP:0031956	Elevated circulating aspartate aminotransferase concentration	ORPHA:85212	Fetal Gaucher disease	subtype	MONDO:0011945	HP:0040282		TAS	ORPHA:85212
+HP:0032640	Elevated circulating CCL18 concentration	ORPHA:77259	Gaucher disease type 1	subtype	MONDO:0009265	HP:0040283		TAS	ORPHA:77259
+HP:0034336	Splenic infarction	ORPHA:77259	Gaucher disease type 1	subtype	MONDO:0009265	HP:0040283		TAS	ORPHA:77259
+HP:0200042	Skin ulcer	ORPHA:2072	Gaucher disease-ophthalmoplegia-cardiovascular calcification syndrome	subtype	MONDO:0009268	HP:0040284		TAS	ORPHA:2072
+HP:6001185	Elevated circulating glucosylsphingosine concentration	OMIM:230800	Gaucher disease, type I	subtype	MONDO:0009265	64/64		PCS	PMID:21868580
+HP:6001185	Elevated circulating glucosylsphingosine concentration	ORPHA:2072	Gaucher disease-ophthalmoplegia-cardiovascular calcification syndrome	subtype	MONDO:0009268	HP:0040282		TAS	ORPHA:2072

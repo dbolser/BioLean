@@ -1,0 +1,11 @@
+step_index	name	biological_scale	cell_types	locations	biological_processes	downstream_targets	dismech_file	dismech_match
+1	ABCD1-mediated peroxisomal fatty acid transport defect				GO:0015908|fatty acid transport; GO:0006635|fatty acid beta-oxidation; GO:0000038|very long-chain fatty acid metabolic process	Very long-chain fatty acid accumulation	adrenoleukodystrophy.yaml	exact
+2	Very long-chain fatty acid accumulation					Oxidative stress; Inflammatory cerebral demyelination; Adrenomyeloneuropathy spinal cord axonopathy; Adrenocortical dysfunction; Gonadal dysfunction	adrenoleukodystrophy.yaml	exact
+3	Oxidative stress				GO:0006979|response to oxidative stress	Astrocyte metabolic and inflammatory dysfunction; Adrenomyeloneuropathy spinal cord axonopathy	adrenoleukodystrophy.yaml	exact
+4	Astrocyte metabolic and inflammatory dysfunction		CL:0000127|astrocyte		GO:0006954|inflammatory response	Blood-brain barrier dysfunction	adrenoleukodystrophy.yaml	exact
+5	Blood-brain barrier dysfunction				GO:0030198|extracellular matrix organization	Microglial and macrophage activation	adrenoleukodystrophy.yaml	exact
+6	Microglial and macrophage activation		CL:0000129|microglial cell; CL:0000235|macrophage		GO:0001774|microglial cell activation; GO:0042116|macrophage activation	Inflammatory cerebral demyelination	adrenoleukodystrophy.yaml	exact
+7	Inflammatory cerebral demyelination		CL:0000128|oligodendrocyte; CL:0000129|microglial cell; CL:0000794|CD8-positive, alpha-beta cytotoxic T cell	UBERON:0002437|cerebral hemisphere white matter	GO:0006954|inflammatory response; GO:0008366|axon ensheathment	CNS demyelination; Cerebral White Matter Lesions; CSF Chitotriosidase Activity	adrenoleukodystrophy.yaml	exact
+8	Adrenomyeloneuropathy spinal cord axonopathy					Progressive Spastic Paraplegia (AMN); Bladder and Bowel Dysfunction (AMN)	adrenoleukodystrophy.yaml	exact
+9	Adrenocortical dysfunction			UBERON:0001235|adrenal cortex	GO:0035929|steroid hormone secretion	Adrenal insufficiency; Cortisol; ACTH; Hyperpigmentation of the Skin; Weight Loss; Anorexia	adrenoleukodystrophy.yaml	exact
+10	Gonadal dysfunction					Hypogonadism	adrenoleukodystrophy.yaml	exact

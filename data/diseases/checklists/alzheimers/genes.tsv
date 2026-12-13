@@ -1,6 +1,52 @@
-gene_symbol	hgnc_id	mondo_id	disease_title	match_scope	classification	moi	sources	submitters	score
-APOE	HGNC:613	MONDO:0007089	Alzheimer disease 2	subtype	Definitive	Autosomal dominant	GenCC	Ambry Genetics	
-APP	HGNC:620	MONDO:0007088	Alzheimer disease type 1	subtype	Strong	Autosomal dominant	GenCC	Genomics England PanelApp; Labcorp Genetics (formerly Invitae)	
-PSEN1	HGNC:9508	MONDO:0011913	Alzheimer disease 3	subtype	Strong	Autosomal dominant	GenCC	Ambry Genetics; Genomics England PanelApp; Labcorp Genetics (formerly Invitae)	
-PSEN2	HGNC:9509	MONDO:0011743	Alzheimer disease 4	subtype	Strong	Autosomal dominant	GenCC	Genomics England PanelApp; Labcorp Genetics (formerly Invitae)	
-TREM2	HGNC:17761	MONDO:0014036	Alzheimer disease 17	subtype	Strong	Autosomal recessive	GenCC	PanelApp Australia	
+gene_symbol	hgnc_id	mondo_id	disease_title	match_scope	classification	moi	sources	submitters	score	mendelian
+PSEN1	HGNC:9508	MONDO:0004975	Alzheimer disease	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0004975; ENSG00000080815	0.9545	Strong
+CR1	HGNC:2334	MONDO:0004975	Alzheimer disease	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0004975; ENSG00000203710	0.9332	
+APP	HGNC:620	MONDO:0004975	Alzheimer disease	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0004975; ENSG00000142192	0.9271	Strong
+TREM2	HGNC:17761	MONDO:0004975	Alzheimer disease	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0004975; ENSG00000095970	0.9181	Strong
+APOE	HGNC:613	MONDO:0004975	Alzheimer disease	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0004975; ENSG00000130203	0.9115	Definitive
+PSEN2	HGNC:9509	MONDO:0004975	Alzheimer disease	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0004975; ENSG00000143801	0.9106	Strong
+PLCG2	HGNC:9066	MONDO:0004975	Alzheimer disease	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0004975; ENSG00000197943	0.9090	
+APOC1	HGNC:607	MONDO:0004975	Alzheimer disease	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0004975; ENSG00000130208	0.8978	
+MS4A6A	HGNC:13375	MONDO:0004975	Alzheimer disease	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0004975; ENSG00000110077	0.8939	
+APH1B	HGNC:24080	MONDO:0004975	Alzheimer disease	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0004975; ENSG00000138613	0.8918	
+ACE	HGNC:2707	MONDO:0004975	Alzheimer disease	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0004975; ENSG00000159640	0.8880	
+ABI3	HGNC:29859	MONDO:0004975	Alzheimer disease	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0004975; ENSG00000108798	0.8673	
+MME	HGNC:7154	MONDO:0004975	Alzheimer disease	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0004975; ENSG00000196549	0.8673	
+NCK2	HGNC:7665	MONDO:0004975	Alzheimer disease	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0004975; ENSG00000071051	0.8639	
+CD33	HGNC:1659	MONDO:0004975	Alzheimer disease	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0004975; ENSG00000105383	0.8624	
+ABCA7	HGNC:37	MONDO:0004975	Alzheimer disease	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0004975; ENSG00000064687	0.8616	
+BIN1	HGNC:1052	MONDO:0004975	Alzheimer disease	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0004975; ENSG00000136717	0.8613	
+SHARPIN	HGNC:25321	MONDO:0004975	Alzheimer disease	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0004975; ENSG00000179526	0.8613	
+LIPC	HGNC:6619	MONDO:0004975	Alzheimer disease	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0004975; ENSG00000166035	0.8610	
+ATP8B4	HGNC:13536	MONDO:0004975	Alzheimer disease	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0004975; ENSG00000104043	0.8584	
+EPHA1	HGNC:3385	MONDO:0004975	Alzheimer disease	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0004975; ENSG00000146904	0.8547	
+CTSB	HGNC:2527	MONDO:0004975	Alzheimer disease	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0004975; ENSG00000164733	0.8354	
+H2BC4	HGNC:4757	MONDO:0004975	Alzheimer disease	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0004975; ENSG00000180596	0.8270	
+HFE	HGNC:4886	MONDO:0004975	Alzheimer disease	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0004975; ENSG00000010704	0.8270	
+GRN	HGNC:4601	MONDO:0004975	Alzheimer disease	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0004975; ENSG00000030582	0.8170	
+RASGEF1C	HGNC:27400	MONDO:0004975	Alzheimer disease	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0004975; ENSG00000146090	0.8164	
+PILRA	HGNC:20396	MONDO:0004975	Alzheimer disease	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0004975; ENSG00000085514	0.8044	
+PICALM	HGNC:15514	MONDO:0004975	Alzheimer disease	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0004975; ENSG00000073921	0.8033	
+MPO	HGNC:7218	MONDO:0004975	Alzheimer disease	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0004975; ENSG00000005381	0.7998	
+RBCK1	HGNC:15864	MONDO:0004975	Alzheimer disease	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0004975; ENSG00000125826	0.7924	
+LRRC25	HGNC:29806	MONDO:0004975	Alzheimer disease	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0004975; ENSG00000175489	0.7908	
+ADAM10	HGNC:188	MONDO:0004975	Alzheimer disease	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0004975; ENSG00000137845	0.7887	
+SORL1	HGNC:11185	MONDO:0004975	Alzheimer disease	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0004975; ENSG00000137642	0.7885	
+PTK2B	HGNC:9612	MONDO:0004975	Alzheimer disease	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0004975; ENSG00000120899	0.7843	
+IL34	HGNC:28529	MONDO:0004975	Alzheimer disease	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0004975; ENSG00000157368	0.7765	
+CASS4	HGNC:15878	MONDO:0004975	Alzheimer disease	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0004975; ENSG00000087589	0.7681	
+CD2AP	HGNC:14258	MONDO:0004975	Alzheimer disease	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0004975; ENSG00000198087	0.7652	
+RIN3	HGNC:18751	MONDO:0004975	Alzheimer disease	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0004975; ENSG00000100599	0.7628	
+ABCA1	HGNC:29	MONDO:0004975	Alzheimer disease	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0004975; ENSG00000165029	0.7554	
+USP6NL	HGNC:16858	MONDO:0004975	Alzheimer disease	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0004975; ENSG00000148429	0.7540	
+DOCK4	HGNC:19192	MONDO:0004975	Alzheimer disease	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0004975; ENSG00000128512	0.7496	
+JAZF1	HGNC:28917	MONDO:0004975	Alzheimer disease	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0004975; ENSG00000153814	0.7496	
+SLC26A1	HGNC:10993	MONDO:0004975	Alzheimer disease	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0004975; ENSG00000145217	0.7479	
+CTSH	HGNC:2535	MONDO:0004975	Alzheimer disease	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0004975; ENSG00000103811	0.7430	
+TSPAN14	HGNC:23303	MONDO:0004975	Alzheimer disease	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0004975; ENSG00000108219	0.7414	
+CLU	HGNC:2095	MONDO:0004975	Alzheimer disease	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0004975; ENSG00000120885	0.7280	
+TSPOAP1	HGNC:16831	MONDO:0004975	Alzheimer disease	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0004975; ENSG00000005379	0.7266	
+SIGLEC9	HGNC:10878	MONDO:0004975	Alzheimer disease	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0004975; ENSG00000129450	0.7204	
+NECTIN2	HGNC:9707	MONDO:0004975	Alzheimer disease	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0004975; ENSG00000130202	0.7139	
+RHOH	HGNC:686	MONDO:0004975	Alzheimer disease	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0004975; ENSG00000168421	0.7075	
+ANO5	HGNC:27337	MONDO:0004975	Alzheimer disease	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0004975; ENSG00000171714	0.7069	

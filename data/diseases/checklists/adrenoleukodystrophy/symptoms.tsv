@@ -1,0 +1,167 @@
+hpo_id	hpo_label	database_id	disease_name	match_scope	mondo_id	frequency	onset	evidence	reference
+HP:0000011	Neurogenic bladder	ORPHA:43	X-linked adrenoleukodystrophy	exact	MONDO:0018544	HP:0040282		TAS	ORPHA:43
+HP:0000020	Urinary incontinence	OMIM:300100	Adrenoleukodystrophy	exact	MONDO:0018544			TAS	OMIM:300100
+HP:0000135	Hypogonadism	OMIM:300100	Adrenoleukodystrophy	exact	MONDO:0018544			IEA	OMIM:300100
+HP:0000365	Hearing impairment	OMIM:300100	Adrenoleukodystrophy	exact	MONDO:0018544			IEA	OMIM:300100
+HP:0000504	Abnormality of vision	ORPHA:43	X-linked adrenoleukodystrophy	exact	MONDO:0018544	HP:0040281		TAS	ORPHA:43
+HP:0000505	Visual impairment	ORPHA:43	X-linked adrenoleukodystrophy	exact	MONDO:0018544	HP:0040281		TAS	ORPHA:43
+HP:0000572	Visual loss	OMIM:300100	Adrenoleukodystrophy	exact	MONDO:0018544			TAS	OMIM:300100
+HP:0000572	Visual loss	ORPHA:43	X-linked adrenoleukodystrophy	exact	MONDO:0018544	HP:0040281		TAS	ORPHA:43
+HP:0000618	Blindness	OMIM:300100	Adrenoleukodystrophy	exact	MONDO:0018544			IEA	OMIM:300100
+HP:0000651	Diplopia	ORPHA:43	X-linked adrenoleukodystrophy	exact	MONDO:0018544	HP:0040283		TAS	ORPHA:43
+HP:0000708	Atypical behavior	OMIM:300100	Adrenoleukodystrophy	exact	MONDO:0018544			TAS	OMIM:300100
+HP:0000708	Atypical behavior	ORPHA:43	X-linked adrenoleukodystrophy	exact	MONDO:0018544	HP:0040281		TAS	ORPHA:43
+HP:0000709	Psychosis	OMIM:300100	Adrenoleukodystrophy	exact	MONDO:0018544			TAS	OMIM:300100
+HP:0000718	Aggressive behavior	ORPHA:43	X-linked adrenoleukodystrophy	exact	MONDO:0018544	HP:0040282		TAS	ORPHA:43
+HP:0000726	Dementia	OMIM:300100	Adrenoleukodystrophy	exact	MONDO:0018544			TAS	OMIM:300100
+HP:0000726	Dementia	ORPHA:43	X-linked adrenoleukodystrophy	exact	MONDO:0018544	HP:0040281		TAS	ORPHA:43
+HP:0000734	Disinhibition	ORPHA:43	X-linked adrenoleukodystrophy	exact	MONDO:0018544	HP:0040282		TAS	ORPHA:43
+HP:0000752	Hyperactivity	ORPHA:43	X-linked adrenoleukodystrophy	exact	MONDO:0018544	HP:0040281		TAS	ORPHA:43
+HP:0000802	Impotence	OMIM:300100	Adrenoleukodystrophy	exact	MONDO:0018544			PCS	PMID:24316281
+HP:0000802	Impotence	ORPHA:43	X-linked adrenoleukodystrophy	exact	MONDO:0018544	HP:0040283		TAS	ORPHA:43
+HP:0000846	Adrenal insufficiency	ORPHA:43	X-linked adrenoleukodystrophy	exact	MONDO:0018544	HP:0040282		TAS	ORPHA:43
+HP:0000953	Hyperpigmentation of the skin	OMIM:300100	Adrenoleukodystrophy	exact	MONDO:0018544			IEA	OMIM:300100
+HP:0001123	Visual field defect	ORPHA:43	X-linked adrenoleukodystrophy	exact	MONDO:0018544	HP:0040282		TAS	ORPHA:43
+HP:0001249	Intellectual disability	ORPHA:43	X-linked adrenoleukodystrophy	exact	MONDO:0018544	HP:0040281		TAS	ORPHA:43
+HP:0001250	Seizure	OMIM:300100	Adrenoleukodystrophy	exact	MONDO:0018544			TAS	OMIM:300100
+HP:0001258	Spastic paraplegia	OMIM:300100	Adrenoleukodystrophy	exact	MONDO:0018544			IEA	OMIM:300100
+HP:0001268	Mental deterioration	OMIM:300100	Adrenoleukodystrophy	exact	MONDO:0018544			TAS	OMIM:300100
+HP:0001269	Hemiparesis	ORPHA:43	X-linked adrenoleukodystrophy	exact	MONDO:0018544	HP:0040282		TAS	ORPHA:43
+HP:0001271	Polyneuropathy	OMIM:300100	Adrenoleukodystrophy	exact	MONDO:0018544			IEA	OMIM:300100
+HP:0001283	Bulbar palsy	OMIM:300100	Adrenoleukodystrophy	exact	MONDO:0018544			TAS	OMIM:300100
+HP:0001288	Gait disturbance	ORPHA:43	X-linked adrenoleukodystrophy	exact	MONDO:0018544	HP:0040281		TAS	ORPHA:43
+HP:0001328	Specific learning disability	ORPHA:43	X-linked adrenoleukodystrophy	exact	MONDO:0018544	HP:0040281		TAS	ORPHA:43
+HP:0001350	Slurred speech	OMIM:300100	Adrenoleukodystrophy	exact	MONDO:0018544			IEA	OMIM:300100
+HP:0001596	Alopecia	OMIM:300100	Adrenoleukodystrophy	exact	MONDO:0018544		HP:0003581	IEA	PMID:24316281
+HP:0001730	Progressive hearing impairment	ORPHA:43	X-linked adrenoleukodystrophy	exact	MONDO:0018544	HP:0040281		TAS	ORPHA:43
+HP:0001939	Abnormality of metabolism/homeostasis	ORPHA:43	X-linked adrenoleukodystrophy	exact	MONDO:0018544	HP:0040281		TAS	ORPHA:43
+HP:0002070	Limb ataxia	OMIM:300100	Adrenoleukodystrophy	exact	MONDO:0018544			TAS	OMIM:300100
+HP:0002078	Truncal ataxia	OMIM:300100	Adrenoleukodystrophy	exact	MONDO:0018544			TAS	OMIM:300100
+HP:0002180	Neurodegeneration	OMIM:300100	Adrenoleukodystrophy	exact	MONDO:0018544			TAS	OMIM:300100
+HP:0002311	Incoordination	OMIM:300100	Adrenoleukodystrophy	exact	MONDO:0018544			TAS	OMIM:300100
+HP:0002311	Incoordination	ORPHA:43	X-linked adrenoleukodystrophy	exact	MONDO:0018544	HP:0040281		TAS	ORPHA:43
+HP:0002312	Clumsiness	ORPHA:43	X-linked adrenoleukodystrophy	exact	MONDO:0018544	HP:0040281		TAS	ORPHA:43
+HP:0002315	Headache	ORPHA:43	X-linked adrenoleukodystrophy	exact	MONDO:0018544	HP:0040281		TAS	ORPHA:43
+HP:0002371	Loss of speech	OMIM:300100	Adrenoleukodystrophy	exact	MONDO:0018544			TAS	OMIM:300100
+HP:0002381	Aphasia	ORPHA:43	X-linked adrenoleukodystrophy	exact	MONDO:0018544	HP:0040282		TAS	ORPHA:43
+HP:0002385	Paraparesis	OMIM:300100	Adrenoleukodystrophy	exact	MONDO:0018544			TAS	OMIM:300100
+HP:0002385	Paraparesis	ORPHA:43	X-linked adrenoleukodystrophy	exact	MONDO:0018544	HP:0040281		TAS	ORPHA:43
+HP:0002500	Abnormal cerebral white matter morphology	OMIM:300100	Adrenoleukodystrophy	exact	MONDO:0018544			TAS	OMIM:300100
+HP:0002516	Increased intracranial pressure	ORPHA:43	X-linked adrenoleukodystrophy	exact	MONDO:0018544	HP:0040282		TAS	ORPHA:43
+HP:0002607	Bowel incontinence	OMIM:300100	Adrenoleukodystrophy	exact	MONDO:0018544			TAS	OMIM:300100
+HP:0002839	Urinary bladder sphincter dysfunction	OMIM:300100	Adrenoleukodystrophy	exact	MONDO:0018544			IEA	OMIM:300100
+HP:0002839	Urinary bladder sphincter dysfunction	ORPHA:43	X-linked adrenoleukodystrophy	exact	MONDO:0018544	HP:0040282		TAS	ORPHA:43
+HP:0003154	Increased circulating ACTH level	ORPHA:43	X-linked adrenoleukodystrophy	exact	MONDO:0018544	HP:0040282		TAS	ORPHA:43
+HP:0003455	Elevated circulating long chain fatty acid concentration	OMIM:300100	Adrenoleukodystrophy	exact	MONDO:0018544			TAS	OMIM:300100
+HP:0003470	Paralysis	ORPHA:43	X-linked adrenoleukodystrophy	exact	MONDO:0018544	HP:0040283		TAS	ORPHA:43
+HP:0003474	Somatic sensory dysfunction	ORPHA:43	X-linked adrenoleukodystrophy	exact	MONDO:0018544	HP:0040281		TAS	ORPHA:43
+HP:0004302	Functional motor deficit	ORPHA:43	X-linked adrenoleukodystrophy	exact	MONDO:0018544	HP:0040281		TAS	ORPHA:43
+HP:0006938	Impaired vibration sensation at ankles	OMIM:300100	Adrenoleukodystrophy	exact	MONDO:0018544		HP:0003581	PCS	PMID:24316281
+HP:0007018	Attention deficit hyperactivity disorder	OMIM:300100	Adrenoleukodystrophy	exact	MONDO:0018544			TAS	OMIM:300100
+HP:0007018	Attention deficit hyperactivity disorder	ORPHA:43	X-linked adrenoleukodystrophy	exact	MONDO:0018544	HP:0040281		TAS	ORPHA:43
+HP:0007199	Progressive spastic paraparesis	ORPHA:43	X-linked adrenoleukodystrophy	exact	MONDO:0018544	HP:0040281		TAS	ORPHA:43
+HP:0007340	Lower limb muscle weakness	OMIM:300100	Adrenoleukodystrophy	exact	MONDO:0018544		HP:0003581	PCS	PMID:24316281
+HP:0008207	Primary adrenal insufficiency	OMIM:300100	Adrenoleukodystrophy	exact	MONDO:0018544			PCS	PMID:24316281
+HP:0008768	Abnormal sexual behavior	ORPHA:43	X-linked adrenoleukodystrophy	exact	MONDO:0018544	HP:0040282		TAS	ORPHA:43
+HP:0008969	Leg muscle stiffness	ORPHA:43	X-linked adrenoleukodystrophy	exact	MONDO:0018544	HP:0040281		TAS	ORPHA:43
+HP:0011733	Abnormality of adrenal physiology	ORPHA:43	X-linked adrenoleukodystrophy	exact	MONDO:0018544	HP:0040282		TAS	ORPHA:43
+HP:0100543	Cognitive impairment	ORPHA:43	X-linked adrenoleukodystrophy	exact	MONDO:0018544	HP:0040281		TAS	ORPHA:43
+HP:0000012	Urinary urgency	ORPHA:139399	Adrenomyeloneuropathy	subtype	MONDO:0015339	HP:0040283		TAS	ORPHA:139399
+HP:0000016	Urinary retention	ORPHA:139399	Adrenomyeloneuropathy	subtype	MONDO:0015339	HP:0040283		TAS	ORPHA:139399
+HP:0000020	Urinary incontinence	ORPHA:139399	Adrenomyeloneuropathy	subtype	MONDO:0015339	HP:0040283		TAS	ORPHA:139399
+HP:0000026	Male hypogonadism	ORPHA:139396	X-linked cerebral adrenoleukodystrophy	subtype	MONDO:0010247	HP:0040283		TAS	ORPHA:139396
+HP:0000317	Facial myokymia	ORPHA:139396	X-linked cerebral adrenoleukodystrophy	subtype	MONDO:0010247	HP:0040283		TAS	ORPHA:139396
+HP:0000365	Hearing impairment	ORPHA:139396	X-linked cerebral adrenoleukodystrophy	subtype	MONDO:0010247	HP:0040283		TAS	ORPHA:139396
+HP:0000618	Blindness	ORPHA:139396	X-linked cerebral adrenoleukodystrophy	subtype	MONDO:0010247	HP:0040284		TAS	ORPHA:139396
+HP:0000657	Oculomotor apraxia	ORPHA:139396	X-linked cerebral adrenoleukodystrophy	subtype	MONDO:0010247	HP:0040283		TAS	ORPHA:139396
+HP:0000708	Atypical behavior	ORPHA:139396	X-linked cerebral adrenoleukodystrophy	subtype	MONDO:0010247	HP:0040282		TAS	ORPHA:139396
+HP:0000708	Atypical behavior	ORPHA:139399	Adrenomyeloneuropathy	subtype	MONDO:0015339	HP:0040283		TAS	ORPHA:139399
+HP:0000736	Short attention span	ORPHA:139396	X-linked cerebral adrenoleukodystrophy	subtype	MONDO:0010247	HP:0040283		TAS	ORPHA:139396
+HP:0000752	Hyperactivity	ORPHA:139396	X-linked cerebral adrenoleukodystrophy	subtype	MONDO:0010247	HP:0040283		TAS	ORPHA:139396
+HP:0000764	Peripheral axonal degeneration	ORPHA:139399	Adrenomyeloneuropathy	subtype	MONDO:0015339	HP:0040281		TAS	ORPHA:139399
+HP:0000846	Adrenal insufficiency	ORPHA:139399	Adrenomyeloneuropathy	subtype	MONDO:0015339	HP:0040283		TAS	ORPHA:139399
+HP:0000849	Adrenocortical abnormality	ORPHA:139399	Adrenomyeloneuropathy	subtype	MONDO:0015339	HP:0040282		TAS	ORPHA:139399
+HP:0001000	Abnormal skin pigmentation	ORPHA:139399	Adrenomyeloneuropathy	subtype	MONDO:0015339	HP:0040282		TAS	ORPHA:139399
+HP:0001250	Seizure	ORPHA:139396	X-linked cerebral adrenoleukodystrophy	subtype	MONDO:0010247	HP:0040283		TAS	ORPHA:139396
+HP:0001251	Ataxia	ORPHA:139396	X-linked cerebral adrenoleukodystrophy	subtype	MONDO:0010247	HP:0040283		TAS	ORPHA:139396
+HP:0001257	Spasticity	ORPHA:139399	Adrenomyeloneuropathy	subtype	MONDO:0015339	HP:0040282		TAS	ORPHA:139399
+HP:0001260	Dysarthria	ORPHA:139396	X-linked cerebral adrenoleukodystrophy	subtype	MONDO:0010247	HP:0040283		TAS	ORPHA:139396
+HP:0001260	Dysarthria	ORPHA:139399	Adrenomyeloneuropathy	subtype	MONDO:0015339	HP:0040283		TAS	ORPHA:139399
+HP:0001268	Mental deterioration	ORPHA:139396	X-linked cerebral adrenoleukodystrophy	subtype	MONDO:0010247	HP:0040281		TAS	ORPHA:139396
+HP:0001269	Hemiparesis	ORPHA:139396	X-linked cerebral adrenoleukodystrophy	subtype	MONDO:0010247	HP:0040283		TAS	ORPHA:139396
+HP:0001285	Spastic tetraparesis	ORPHA:139396	X-linked cerebral adrenoleukodystrophy	subtype	MONDO:0010247	HP:0040283		TAS	ORPHA:139396
+HP:0001288	Gait disturbance	ORPHA:139396	X-linked cerebral adrenoleukodystrophy	subtype	MONDO:0010247	HP:0040283		TAS	ORPHA:139396
+HP:0001289	Confusion	ORPHA:139396	X-linked cerebral adrenoleukodystrophy	subtype	MONDO:0010247	HP:0040283		TAS	ORPHA:139396
+HP:0001310	Dysmetria	ORPHA:139396	X-linked cerebral adrenoleukodystrophy	subtype	MONDO:0010247	HP:0040283		TAS	ORPHA:139396
+HP:0001328	Specific learning disability	ORPHA:139396	X-linked cerebral adrenoleukodystrophy	subtype	MONDO:0010247	HP:0040282		TAS	ORPHA:139396
+HP:0001347	Hyperreflexia	ORPHA:139399	Adrenomyeloneuropathy	subtype	MONDO:0015339	HP:0040282		TAS	ORPHA:139399
+HP:0002015	Dysphagia	ORPHA:139396	X-linked cerebral adrenoleukodystrophy	subtype	MONDO:0010247	HP:0040283		TAS	ORPHA:139396
+HP:0002061	Lower limb spasticity	ORPHA:139396	X-linked cerebral adrenoleukodystrophy	subtype	MONDO:0010247	HP:0040283		TAS	ORPHA:139396
+HP:0002064	Spastic gait	ORPHA:139399	Adrenomyeloneuropathy	subtype	MONDO:0015339	HP:0040282		TAS	ORPHA:139399
+HP:0002143	Abnormal spinal cord morphology	ORPHA:139396	X-linked cerebral adrenoleukodystrophy	subtype	MONDO:0010247	HP:0040282		TAS	ORPHA:139396
+HP:0002143	Abnormal spinal cord morphology	ORPHA:139399	Adrenomyeloneuropathy	subtype	MONDO:0015339	HP:0040281		TAS	ORPHA:139399
+HP:0002167	Abnormal speech pattern	ORPHA:139396	X-linked cerebral adrenoleukodystrophy	subtype	MONDO:0010247	HP:0040283		TAS	ORPHA:139396
+HP:0002186	Apraxia	ORPHA:139396	X-linked cerebral adrenoleukodystrophy	subtype	MONDO:0010247	HP:0040283		TAS	ORPHA:139396
+HP:0002196	Myelopathy	ORPHA:139396	X-linked cerebral adrenoleukodystrophy	subtype	MONDO:0010247	HP:0040281		TAS	ORPHA:139396
+HP:0002213	Fine hair	ORPHA:139399	Adrenomyeloneuropathy	subtype	MONDO:0015339	HP:0040282		TAS	ORPHA:139399
+HP:0002283	Global brain atrophy	ORPHA:139396	X-linked cerebral adrenoleukodystrophy	subtype	MONDO:0010247	HP:0040282		TAS	ORPHA:139396
+HP:0002292	Frontal balding	ORPHA:139399	Adrenomyeloneuropathy	subtype	MONDO:0015339	HP:0040283		TAS	ORPHA:139399
+HP:0002354	Memory impairment	ORPHA:139396	X-linked cerebral adrenoleukodystrophy	subtype	MONDO:0010247	HP:0040283		TAS	ORPHA:139396
+HP:0002354	Memory impairment	ORPHA:139399	Adrenomyeloneuropathy	subtype	MONDO:0015339	HP:0040283		TAS	ORPHA:139399
+HP:0002518	Abnormal periventricular white matter morphology	ORPHA:139396	X-linked cerebral adrenoleukodystrophy	subtype	MONDO:0010247	HP:0040282		TAS	ORPHA:139396
+HP:0002540	Inability to walk	ORPHA:139396	X-linked cerebral adrenoleukodystrophy	subtype	MONDO:0010247	HP:0040284		TAS	ORPHA:139396
+HP:0002607	Bowel incontinence	ORPHA:139399	Adrenomyeloneuropathy	subtype	MONDO:0015339	HP:0040282		TAS	ORPHA:139399
+HP:0002839	Urinary bladder sphincter dysfunction	ORPHA:139399	Adrenomyeloneuropathy	subtype	MONDO:0015339	HP:0040282		TAS	ORPHA:139399
+HP:0002936	Distal sensory impairment	ORPHA:139399	Adrenomyeloneuropathy	subtype	MONDO:0015339	HP:0040281		TAS	ORPHA:139399
+HP:0003089	Hamstring contractures	ORPHA:139396	X-linked cerebral adrenoleukodystrophy	subtype	MONDO:0010247	HP:0040283		TAS	ORPHA:139396
+HP:0003418	Back pain	ORPHA:139399	Adrenomyeloneuropathy	subtype	MONDO:0015339	HP:0040283		TAS	ORPHA:139399
+HP:0003477	Peripheral axonal neuropathy	ORPHA:139396	X-linked cerebral adrenoleukodystrophy	subtype	MONDO:0010247	HP:0040282		TAS	ORPHA:139396
+HP:0003487	Babinski sign	ORPHA:139399	Adrenomyeloneuropathy	subtype	MONDO:0015339	HP:0040282		TAS	ORPHA:139399
+HP:0004302	Functional motor deficit	ORPHA:139396	X-linked cerebral adrenoleukodystrophy	subtype	MONDO:0010247	HP:0040282		TAS	ORPHA:139396
+HP:0004302	Functional motor deficit	ORPHA:139399	Adrenomyeloneuropathy	subtype	MONDO:0015339	HP:0040283		TAS	ORPHA:139399
+HP:0004359	Abnormal circulating fatty acid concentration	ORPHA:139396	X-linked cerebral adrenoleukodystrophy	subtype	MONDO:0010247	HP:0040282		TAS	ORPHA:139396
+HP:0004359	Abnormal circulating fatty acid concentration	ORPHA:139399	Adrenomyeloneuropathy	subtype	MONDO:0015339	HP:0040281		TAS	ORPHA:139399
+HP:0006827	Atrophy of the spinal cord	ORPHA:139399	Adrenomyeloneuropathy	subtype	MONDO:0015339	HP:0040282		TAS	ORPHA:139399
+HP:0007006	Dorsal column degeneration	ORPHA:139399	Adrenomyeloneuropathy	subtype	MONDO:0015339	HP:0040282		TAS	ORPHA:139399
+HP:0007034	Generalized hyperreflexia	ORPHA:139396	X-linked cerebral adrenoleukodystrophy	subtype	MONDO:0010247	HP:0040283		TAS	ORPHA:139396
+HP:0007141	Sensorimotor neuropathy	ORPHA:139396	X-linked cerebral adrenoleukodystrophy	subtype	MONDO:0010247	HP:0040282		TAS	ORPHA:139396
+HP:0007162	Diffuse demyelination of the cerebral white matter	ORPHA:139396	X-linked cerebral adrenoleukodystrophy	subtype	MONDO:0010247	HP:0040281		TAS	ORPHA:139396
+HP:0007199	Progressive spastic paraparesis	ORPHA:139399	Adrenomyeloneuropathy	subtype	MONDO:0015339	HP:0040281		TAS	ORPHA:139399
+HP:0007266	Cerebral dysmyelination	ORPHA:139399	Adrenomyeloneuropathy	subtype	MONDO:0015339	HP:0040282		TAS	ORPHA:139399
+HP:0007305	CNS demyelination	ORPHA:139396	X-linked cerebral adrenoleukodystrophy	subtype	MONDO:0010247	HP:0040281		TAS	ORPHA:139396
+HP:0007372	Atrophy/Degeneration involving the corticospinal tracts	ORPHA:139399	Adrenomyeloneuropathy	subtype	MONDO:0015339	HP:0040282		TAS	ORPHA:139399
+HP:0007663	Reduced visual acuity	ORPHA:139396	X-linked cerebral adrenoleukodystrophy	subtype	MONDO:0010247	HP:0040283		TAS	ORPHA:139396
+HP:0008163	Decreased circulating cortisol level	ORPHA:139396	X-linked cerebral adrenoleukodystrophy	subtype	MONDO:0010247	HP:0040281		TAS	ORPHA:139396
+HP:0008167	Very long chain fatty acid accumulation	ORPHA:139396	X-linked cerebral adrenoleukodystrophy	subtype	MONDO:0010247	HP:0040281		TAS	ORPHA:139396
+HP:0008167	Very long chain fatty acid accumulation	ORPHA:139399	Adrenomyeloneuropathy	subtype	MONDO:0015339	HP:0040282		TAS	ORPHA:139399
+HP:0008207	Primary adrenal insufficiency	ORPHA:139396	X-linked cerebral adrenoleukodystrophy	subtype	MONDO:0010247	HP:0040281		TAS	ORPHA:139396
+HP:0008207	Primary adrenal insufficiency	ORPHA:139399	Adrenomyeloneuropathy	subtype	MONDO:0015339	HP:0040283		TAS	ORPHA:139399
+HP:0008969	Leg muscle stiffness	ORPHA:139399	Adrenomyeloneuropathy	subtype	MONDO:0015339	HP:0040282		TAS	ORPHA:139399
+HP:0009053	Distal lower limb muscle weakness	ORPHA:139399	Adrenomyeloneuropathy	subtype	MONDO:0015339	HP:0040281		TAS	ORPHA:139399
+HP:0009830	Peripheral neuropathy	ORPHA:139396	X-linked cerebral adrenoleukodystrophy	subtype	MONDO:0010247	HP:0040281		TAS	ORPHA:139396
+HP:0009830	Peripheral neuropathy	ORPHA:139399	Adrenomyeloneuropathy	subtype	MONDO:0015339	HP:0040282		TAS	ORPHA:139399
+HP:0010284	Intra-oral hyperpigmentation	ORPHA:139399	Adrenomyeloneuropathy	subtype	MONDO:0015339	HP:0040282		TAS	ORPHA:139399
+HP:0010527	Astereognosis	ORPHA:139396	X-linked cerebral adrenoleukodystrophy	subtype	MONDO:0010247	HP:0040283		TAS	ORPHA:139396
+HP:0010794	Impaired visuospatial constructive cognition	ORPHA:139396	X-linked cerebral adrenoleukodystrophy	subtype	MONDO:0010247	HP:0040283		TAS	ORPHA:139396
+HP:0011448	Ankle clonus	ORPHA:139396	X-linked cerebral adrenoleukodystrophy	subtype	MONDO:0010247	HP:0040283		TAS	ORPHA:139396
+HP:0011749	Adrenocorticotropic hormone excess	ORPHA:139399	Adrenomyeloneuropathy	subtype	MONDO:0015339	HP:0040282		TAS	ORPHA:139399
+HP:0012378	Fatigue	ORPHA:139399	Adrenomyeloneuropathy	subtype	MONDO:0015339	HP:0040282		TAS	ORPHA:139399
+HP:0012501	Abnormal brainstem white matter morphology	ORPHA:139396	X-linked cerebral adrenoleukodystrophy	subtype	MONDO:0010247	HP:0040282		TAS	ORPHA:139396
+HP:0012534	Dysesthesia	ORPHA:139399	Adrenomyeloneuropathy	subtype	MONDO:0015339	HP:0040283		TAS	ORPHA:139399
+HP:0030014	Female sexual dysfunction	ORPHA:139399	Adrenomyeloneuropathy	subtype	MONDO:0015339	HP:0040282		TAS	ORPHA:139399
+HP:0030177	Abnormality of peripheral nervous system electrophysiology	ORPHA:139399	Adrenomyeloneuropathy	subtype	MONDO:0015339	HP:0040281		TAS	ORPHA:139399
+HP:0030222	Visual agnosia	ORPHA:139396	X-linked cerebral adrenoleukodystrophy	subtype	MONDO:0010247	HP:0040283		TAS	ORPHA:139396
+HP:0031064	Impaired continence	ORPHA:139399	Adrenomyeloneuropathy	subtype	MONDO:0015339	HP:0040281		TAS	ORPHA:139399
+HP:0031358	Vegetative state	ORPHA:139396	X-linked cerebral adrenoleukodystrophy	subtype	MONDO:0010247	HP:0040284		TAS	ORPHA:139396
+HP:0031845	Abnormal libido	ORPHA:139399	Adrenomyeloneuropathy	subtype	MONDO:0015339	HP:0040282		TAS	ORPHA:139399
+HP:0031993	Hoffmann sign	ORPHA:139396	X-linked cerebral adrenoleukodystrophy	subtype	MONDO:0010247	HP:0040283		TAS	ORPHA:139396
+HP:0040078	Axonal degeneration	ORPHA:139399	Adrenomyeloneuropathy	subtype	MONDO:0015339	HP:0040281		TAS	ORPHA:139399
+HP:0040288	Nasogastric tube feeding	ORPHA:139396	X-linked cerebral adrenoleukodystrophy	subtype	MONDO:0010247	HP:0040283		TAS	ORPHA:139396
+HP:0040307	Male sexual dysfunction	ORPHA:139399	Adrenomyeloneuropathy	subtype	MONDO:0015339	HP:0040282		TAS	ORPHA:139399
+HP:0045084	Limb myoclonus	ORPHA:139396	X-linked cerebral adrenoleukodystrophy	subtype	MONDO:0010247	HP:0040283		TAS	ORPHA:139396
+HP:0100291	Delayed somatosensory central conduction time	ORPHA:139399	Adrenomyeloneuropathy	subtype	MONDO:0015339	HP:0040282		TAS	ORPHA:139399
+HP:0100502	Decreased circulating vitamin B12 concentration	ORPHA:139399	Adrenomyeloneuropathy	subtype	MONDO:0015339	HP:0040283		TAS	ORPHA:139399
+HP:0100543	Cognitive impairment	ORPHA:139399	Adrenomyeloneuropathy	subtype	MONDO:0015339	HP:0040283		TAS	ORPHA:139399
+HP:0100639	Erectile dysfunction	ORPHA:139399	Adrenomyeloneuropathy	subtype	MONDO:0015339	HP:0040282		TAS	ORPHA:139399
+HP:0100816	Lip hyperpigmentation	ORPHA:139399	Adrenomyeloneuropathy	subtype	MONDO:0015339	HP:0040282		TAS	ORPHA:139399
+HP:0410263	Brain imaging abnormality	ORPHA:139399	Adrenomyeloneuropathy	subtype	MONDO:0015339	HP:0040282		TAS	ORPHA:139399

@@ -55,6 +55,7 @@ CHECKLIST_SPECS = {
             "sources",
             "submitters",
             "score",
+            "mendelian",
         ],
         "gene_symbol",
     ),
@@ -169,7 +170,7 @@ def test_small_diseases_list_matches_manifest() -> None:
     by_cat = Counter(r["category"] for r in rows)
     assert dict(by_cat) == small_meta["by_category"]
     assert by_cat["inborn_error_of_immunity"] == 50
-    assert by_cat["alevel"] >= 15
+    assert by_cat["alevel"] >= 12  # D3 swapped 8 of the 20 for single-gene diseases
     assert by_cat["single_gene_dismech"] >= 20
     assert sum(1 for r in rows if r["dismech_file"]) == small_meta["with_dismech_count"]
 
@@ -220,5 +221,81 @@ def test_small_checklists_are_the_small_diseases_with_an_approved_drug() -> None
         drugs.setdefault(r["slug"], set()).add(r["parent_molecule_chembl_id"])
     assert small == set(drugs)
     for slug in small:
-        _, rows = read_tsv(REPO_ROOT / manifest["checklists"][slug]["treatments"]["path"])
-        assert {r["parent_molecule_chembl_id"] for r in rows} == drugs[slug], slug
+        meta = manifest["checklists"][slug]["treatments"]
+        _, rows = read_tsv(REPO_ROOT / meta["path"])
+        dropped = {item.split()[0] for d in meta.get("dropped", []) for item in d["items"]}
+        assert {r["parent_molecule_chembl_id"] for r in rows} | dropped == drugs[slug], slug
+        assert not ({r["parent_molecule_chembl_id"] for r in rows} & dropped), slug
+
+
+def test_every_rule_drop_is_reported_and_gone_from_its_checklist() -> None:
+    """D4, D6, D13: a dropped item is listed with its count and is not on the checklist."""
+    manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
+    assert set(manifest["rules"]) >= {"own_syndrome_subtype", "dailymed_label_only", "diagnostic_agent_only"}
+    for slug, entry in manifest["checklists"].items():
+        for kind, (_cols, unique_col) in CHECKLIST_SPECS.items():
+            _, rows = read_tsv(REPO_ROOT / entry[kind]["path"])
+            on_list = {r[unique_col] for r in rows}
+            for d in entry[kind].get("dropped", []):
+                assert d["rule"] in manifest["rules"]
+                assert d["count"] == len(d["items"]) and d["rows"] >= d["count"] > 0, (slug, kind)
+                assert not ({item.split()[0] for item in d["items"]} & on_list), (slug, kind, d["rule"])
+
+
+def test_parkinsons_symptoms_keep_no_atypical_syndrome_only_term() -> None:
+    """D4: 164 HPO terms less the 82 annotated only to the 8 atypical syndromes (g3.py's frequency filter: 124 to 58)."""
+    manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
+    meta = manifest["checklists"]["parkinsons"]["symptoms"]
+    (drop,) = meta["dropped"]
+    assert drop["rule"] == "own_syndrome_subtype" and drop["count"] == 82
+    assert meta["unique_item_count"] == 82
+    atypical = set(manifest["rules"]["own_syndrome_subtypes"]["MONDO:0005180"])
+    assert len(atypical) == 8
+    _, rows = read_tsv(REPO_ROOT / meta["path"])
+    by_term: dict[str, set[str]] = {}
+    for r in rows:
+        by_term.setdefault(r["hpo_id"], set()).add(r["mondo_id"])
+    assert all(mondos - atypical for mondos in by_term.values())
+
+
+def test_no_diagnostic_agent_or_dailymed_only_drug_on_a_checklist() -> None:
+    """D13: ioflupane and the amyloid tracers are gone; D6: no drug rests on a DailyMed label alone."""
+    manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
+    for slug, entry in manifest["checklists"].items():
+        _, rows = read_tsv(REPO_ROOT / entry["treatments"]["path"])
+        assert all(r["ref_types"] != "DailyMed" for r in rows), slug
+        assert "CHEMBL1945778" not in {r["parent_molecule_chembl_id"] for r in rows}, slug  # ioflupane
+    pd_drops = {d["rule"]: d["items"] for d in manifest["checklists"]["parkinsons"]["treatments"]["dropped"]}
+    assert pd_drops["diagnostic_agent_only"] == ["CHEMBL1945778 IOFLUPANE"]
+
+
+def test_large_gene_checklists_are_open_targets_with_mendelian_marked() -> None:
+    """D12: every large disease's genes are Open Targets genetic association >= 0.7; Mendelian genes are marked, and
+    kept with no score when below the cut."""
+    manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
+    for slug in EXPECTED_LARGE_SLUGS:
+        meta = manifest["checklists"][slug]["genes"]
+        assert meta["source"] in {"opentargets", "opentargets+mendelian"}, slug
+        _, rows = read_tsv(REPO_ROOT / meta["path"])
+        assert all(float(r["score"]) >= 0.7 for r in rows if r["score"]), slug
+        assert all(r["mendelian"] in {"Definitive", "Strong"} for r in rows if not r["score"]), slug
+        assert len({r["gene_symbol"] for r in rows if r["mendelian"]}) == meta["mendelian_count"], slug
+    _, pd = read_tsv(REPO_ROOT / manifest["checklists"]["parkinsons"]["genes"]["path"])
+    marked = {r["gene_symbol"] for r in pd if r["mendelian"]}
+    assert {"SNCA", "LRRK2", "PRKN", "PINK1"} <= marked and len(marked) == 15
+
+
+def test_d3_swapped_small_diseases_have_all_four_checklists() -> None:
+    """D3: the 8 A-level diseases that could never reach the bar are off the list; their replacements are complete."""
+    manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
+    swapped = manifest["lists"]["small"]["swapped"]
+    assert {s["out"] for s in swapped} == {"cholera", "hiv_infectious_disease", "influenza", "measles",
+                                          "poliomyelitis", "atherosclerosis", "pulmonary_emphysema",
+                                          "pulmonary_fibrosis"}  # fmt: skip
+    _, small = read_tsv(REPO_ROOT / manifest["lists"]["small"]["path"])
+    slugs = {r["slug"] for r in small}
+    for s in swapped:
+        assert s["out"] not in slugs and s["out"] not in manifest["checklists"]
+        assert s["in"] in slugs
+        entry = manifest["checklists"][s["in"]]
+        assert all(entry[k]["status"] == "imported" for k in CHECKLIST_SPECS), s["in"]

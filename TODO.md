@@ -42,13 +42,12 @@ Each goal needs a measure that a script can compute. The measures below are prop
 |---|---|---|---|
 | G1 | Formalise 90 percent of A-level biology in Lean | share of AQA 7402 knowledge rows (`data/alevel/spec.tsv`) whose claims all compile and, read back in English, say the whole row. OCR A and 200 mark-scheme points are checks we do not tune to | 69.8 percent: 210 of 301 AQA knowledge rows said whole by their compiled claims read back in English; 50 in part, 10 not at all, 31 with no claim (`scripts/coverage/g1.py`, Haiku judge, each row the vote of 3 draws since G1.12f; the 6 rows whose draws split on whole take one Opus draw since G1.12h, `docs/g1-judge.md`). Every plain row of 3.2 to 3.8 is whole, and 40 of 41 of 3.1 (3.1.4.2-6, history of ideas, has no claim); 1,775 claims on 1,032 terms, 605 local, no claim has evidence yet. Of the 91 rows not whole, 90 are topic headings: 84 in 3.2 to 3.8 wait for required facts (G1.13b to h, Dan's call), 6 are 3.1's pinned rows (66 of 73 facts stated). Before G1.4: 0.3 percent | | 67.1 percent: 202 of 301 AQA knowledge rows said whole by their compiled claims read back in English; 38 in part, 33 not at all, 28 with no claim (`scripts/coverage/g1.py`, Haiku judge, each row the vote of 3 draws since G1.12f; the 5 rows whose draws split on whole take one Opus draw since G1.12h, `docs/g1-judge.md`). Every plain row of 3.2 to 3.8 is whole, and 40 of 41 of 3.1 (3.1.4.2-6, history of ideas, has no claim); 1,775 claims on 1,032 terms, 605 local, no claim has evidence yet. Required facts pinned for the heading rows of 3.1 to 3.3 (53 rows, 331 facts; 3.2 and 3.3 by the merge route, G1.13b and c): the claims state 81 of 290 facts on the 46 pinned rows with claims. Of the 99 rows not whole, 98 are topic headings: 41 in 3.2 and 3.3 wait for claims written to their facts (G1.13j), 51 in 3.4 to 3.8 for facts (G1.13d to h), 6 are 3.1's pinned rows. 69.8 percent before G1.13b and c; the 8 rows lost are headings the judge had passed on content it chose itself. Before G1.4: 0.3 percent |
 | G2 | Capture 90 percent of human immunology, with evidence, in a formal model | the lowest of five shares, each stated in Lean with a paper: immune cells (CL, 576), processes (GO, 662), genes (GO annotation, 1,364), reactions (Reactome, 1,917), inborn errors (IUIS, 559); lists in `data/immunology/` | 19.4 percent, set by cells: cells 112 of 576 (19.4; 93 without mouse evidence), processes 258 of 662 (39.0), genes 1,364 of 1,364 (by construction), reactions 1,894 of 1,917 (98.8; 505 in full), inborn errors 466 of 559 (83.4). PRs 29 to 35, 39, 43, 48, 49, 51, 52, 54, 55, 57, 66, 71, 72, 78, 83, 84, 86, 95 and 97 |
-| G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 0 of 100 small. Parkinson's lowest share 15.3 percent (symptoms, 19 of 124; 15 before G3.13c, G3.13d joined none; ceiling 83 while the checklist keeps 41 non-Parkinson's signs of atypical subtypes); steps 15.8, treatments 62.1, genes 73.3 percent. Rheumatoid arthritis (second model, DisMech skeleton): lowest 22.2 percent (genes 16 of 72 after G3.8d); symptoms 13 of 45 (28.9) and steps 13 of 16 (81.2) after G3.10f; treatments 33 of 55 (60.0). Small: 21 have checklists (13 complete, G3.12b); 3 have a model (G3.12d). Atypical HUS lowest 57.1 percent (symptoms 12 of 21); genes 6 of 7, treatment 1 of 1, steps 8 of 8 (G3.12e). Sickle cell lowest 0 percent (genes 0 of 1, treatments 0 of 7); symptoms 10 of 28 (35.7), steps 7 of 7 (G3.12f). Hemophilia A lowest 0 percent (genes 0 of 1, treatments 0 of 19); symptoms 2 of 24 (8.3), steps 3 of 6 (G3.12f) |
+| G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 0 of 100 small. Checklists follow Dan's D3, D4, D6, D12 and D13 rules since PR 102. Parkinson's lowest share 15.8 percent (steps, 6 of 38); symptoms 17 of 58 (29.3; 124 before D4), genes 11 of 39 (28.2; Open Targets at 0.7, D12), treatments 18 of 27 (66.7). Rheumatoid arthritis (second model, DisMech skeleton): lowest 22.2 percent (genes 16 of 72); symptoms 13 of 36 (36.1), treatments 26 of 33 (78.8; D6 took 22 DailyMed-only drugs off), steps 13 of 16 (81.2). Small: 21 have checklists, all 21 complete since D3 swapped 8; 3 have a model. Atypical HUS lowest 57.1 percent (symptoms 12 of 21); genes 6 of 7, treatment 1 of 1, steps 8 of 8. Sickle cell lowest 0 percent (genes 0 of 1, treatments 0 of 7); symptoms 10 of 28, steps 7 of 7. Hemophilia A lowest 0 percent (genes 0 of 1, treatments 0 of 19); symptoms 2 of 24, steps 3 of 6 |
 
 ## In progress
 
 - G3.8c Type 2 diabetes genes and treatments: Opus, delegated thread, restarted 2026-12-13 07:1x UTC from branch
   `t3/type-2-diabetes-joins` (first child hit the usage limit at 00:47 UTC after writing 38 links; WIP pushed).
-- D-tasks (i) checklist rules D4, D6, D12, D13, D3 in `build_disease_data.py`: Opus, delegated thread, 2026-12-13 07:1x UTC.
 - G3.12h aHUS last 9 symptoms and DGKE: Opus, delegated thread, 2026-12-13 07:4x UTC, resumed from `t3/ahus-symptom-coverage`.
 - G3.8f RA's other GO-placed genes: Opus, delegated thread, 2026-12-13 08:0x UTC, resumed from `g3.8f-ra-genes`.
 - G2.17h Functions for 7 HuBMAP-marked cells (D9: no stand-in): Opus, delegated thread, 2026-12-13 08:2x UTC.
@@ -56,10 +55,20 @@ Each goal needs a measure that a script can compute. The measures below are prop
 ## Ready
 
 - **D-tasks: carry out Dan's 2026-12-13 decisions** (see "Decided (Dan, 2026-12-13)"). Suggested grouping, one PR
-  each: (i) D4 + D6 + D12 + D13 + D3 checklist rules in `build_disease_data.py`, re-run g3.py; (ii) D1 + D5 + D14
+  each: (i) done, PR 102; (ii) D1 + D5 + D14
   "beside the share" columns in g3.py; (iii) D7 + D15 + D8 + D10 in the G2 scripts; (iv) D11 protein form in the core
   (done, PR 104); (v) D16 = G1.13b to h (bulk, merge route); (vi) D17 Kimball import and re-basing.
 
+- **G3.14 Check the own-syndrome list beyond Parkinson's and RA** (tiny; from PR 102). D6's rule needs a hand list
+  (`OWN_SYNDROME_SUBTYPES`); PR 102 added Muir-Torre (colorectal cancer), coronary arterial fistula (CAD), CF-gastritis-
+  megaloblastic anaemia (CF), 17q11 microdeletion (NF1), congenital lobar emphysema and SCNN1 bronchiectasis (COPD).
+  Left in, to weigh: anal canal tumours and pseudomyxoma under colorectal cancer, idiopathic bronchiectasis and diffuse
+  panbronchiolitis under COPD, Felty syndrome under RA. MONDO alone cannot pick them: a second MONDO parent outside the
+  disease finds 4 of Parkinson's 8 and flags Felty and rheumatoid vasculitis.
+- **G3.15 Skeletons for the 8 small diseases D3 brought in** (small; from PR 102). Gaucher, Fabry, alpha-mannosidosis,
+  achondroplasia, Rett, adrenoleukodystrophy, cystinosis, Friedreich ataxia have all four checklists but no model; run
+  `dismech_skeleton.py` and `skeleton_links.py` as G3.12d did. Each has 1 gene; Gaucher 147 symptoms, others 46 to 92.
+- **G3.16 Parkinson's steps are now the lowest share** (from PR 102): 6 of 38 (15.8 percent). Symptoms are 17 of 58.
 - **G2.8f Convert the Reactome import to protein forms** (code, small; from D11, PR 104). Pin UniProt sequence lengths
   for the import's accessions (one TSV from rest.uniprot.org, `fields=accession,length`), so the range (1, length)
   BioPAX gives most full-length proteins is dropped; then emit every grounded protein leaf with `protein_form()` in
@@ -424,6 +433,14 @@ Any time:
 
 ## Blocked on Dan
 
+- **D6's DailyMed rule drops 68 drugs, not 5 (PR 102).** The question named 5 junk RA drugs; in fact 22 RA drugs rest
+  on a DailyMed label alone (auranofin, penicillamine, 10 NSAIDs, 5 corticosteroids, and the 5), 7 of them joined, and
+  21 CAD drugs (every statin, aspirin, ticagrelor, evolocumab: CAD treatments 25 to 2). Carried out as decided. Options:
+  keep it; or drop only the named junk drugs as known-bad rows (as `CHEMBL_KNOWN_BAD_INDICATIONS` does) and undo the
+  rule (one line in `write_disease_checklists`). Recommendation: undo the rule, list the junk ones.
+- **Tuberculosis has no gene checklist under D12** (PR 102): Open Targets has no gene at 0.7 (5 at 0.5) and no
+  Mendelian gene, so TB can never count. Options: a lower cut for TB alone, or host susceptibility genes from GenCC's
+  Moderate class, or accept it.
 - **Person check of 20 rows of required facts (D16).** Read each row's paraphrase (`data/alevel/spec.tsv`) and its
   facts (`data/alevel/required_facts.tsv`); mark any fact wrong, off the row or missing. About 30 minutes. Chosen to
   span 3.2 and 3.3, the merge route's first output; 3.1 was hand-written and reviewed. 3.2: 3.2.1.1-1 (organelles),
@@ -450,13 +467,13 @@ file (commit before this one) and the docs named there.
 - D1 G3 genes: a gene joins a disease only through a step it acts on. GWAS association alone is reported beside
   the share, not in it (the association is the checklist's own evidence).
 - D2 G1 heading rows: no "topic" recipe (G1.12j/k stop after G1.12l). Headings go by required facts (D16).
-- D3 G3 small diseases: swap the 8 that cannot reach the bar (cholera, HIV, influenza, measles, poliomyelitis,
+- D3 (carried out, PR 102) G3 small diseases: swap the 8 that cannot reach the bar (cholera, HIV, influenza, measles, poliomyelitis,
   atherosclerosis, pulmonary emphysema, pulmonary fibrosis) for small diseases with all four checklists imported.
-- D4 Parkinson's symptoms: drop checklist terms annotated only to atypical monogenic syndromes (124 to 58 terms).
+- D4 (carried out, PR 102) Parkinson's symptoms: drop checklist terms annotated only to atypical monogenic syndromes (124 to 58 terms).
   Those syndromes may become small diseases of their own.
 - D5 No is_a inheritance of a symptom link, either direction (parent link for a narrow sign, or a quote naming the
   parent for a narrow term). The quote must name the symptom itself. Inherited joins reported beside the share.
-- D6 Checklist rows from other diseases: same rule as D4 everywhere (symptoms annotated only to a subtype that is its
+- D6 (carried out, PR 102) Checklist rows from other diseases: same rule as D4 everywhere (symptoms annotated only to a subtype that is its
   own syndrome are dropped), and drugs whose only source is a DailyMed label are dropped. In `build_disease_data.py`.
 - D7 TRAF3 haploinsufficiency: override IUIS's OMIM 614849 with 621096, in a cited hand-correction file.
 - D8 Cells share: mouse papers count (CL types are species-neutral); print the no-mouse number beside.
@@ -464,9 +481,9 @@ file (commit before this one) and the docs named there.
 - D10 Functions inherited down is_a: not in the cells headline; reported beside.
 - D11 Protein form in the core: yes (UniProt accession, optional residue range, PSI-MOD modified residues; one
   canonical curie; no new relation, claim or rule). `docs/g2-reactome-probe.md`, "Core changes". Carried out: PR 104.
-- D12 Gene checklists: Open Targets genetic association at 0.7 or more for all 10 large diseases; Mendelian genes
-  kept as a marked subset.
-- D13 Drop drugs whose only ChEMBL mechanism is "Diagnostic agent" from every treatments checklist.
+- D12 (carried out, PR 102) Gene checklists: Open Targets genetic association at 0.7 or more for all 10 large diseases;
+  Mendelian genes kept as a marked subset.
+- D13 (carried out, PR 102) Drop drugs whose only ChEMBL mechanism is "Diagnostic agent" from every treatments checklist.
 - D14 Drugs joined only to a symptom count, reported apart.
 - D15 IUIS per-table HPO terms do not count for the inborn-errors symptoms headline.
 - D16 Required facts for the 109 heading rows by the merge route (G1.13a, v1 prompts; about $10), plus the person
@@ -502,6 +519,12 @@ file (commit before this one) and the docs named there.
 
 ## Done (last 7 days)
 
+- 2026-12-13 pull request 102 (D-tasks i, Opus 5.5): **Dan's checklist rules D3, D4, D6, D12, D13 as named filters in
+  `build_disease_data.py`; the manifest lists every drop.** Parkinson's symptoms 124 to 58 (by term: dropping rows would
+  have pushed 6 joined typical features below the frequency filter); lowest share now steps, 15.8 percent. D12: large
+  genes are Open Targets at 0.7 (T2D 1 to 243, PD 15 to 39), Mendelian marked. D13 drops 9 imaging agents. D6's
+  DailyMed rule drops 68 drugs, not 5 (statins off CAD, NSAIDs off RA): back to Dan. D3 swapped 8 small diseases for 8
+  with all four checklists (Gaucher, Fabry, ...). CHANGELOG 2026-12-13.
 - 2026-12-13 pull request 103 (G1.13b and G1.13c, Opus 5.5; D16): **required facts for 3.2 and 3.3 by the merge
   route; G1 69.8 to 67.1 percent (210 to 202 of 301).** 41 heading rows, 258 facts (122 and 136; 6.3 a row, at most
   8). Sonnet and Opus wrote, Opus merged, an Opus reader flagged 9 of 266 (8 off the row, 1 misleading), all fixed;

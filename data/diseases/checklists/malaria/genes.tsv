@@ -1,2 +1,2 @@
-gene_symbol	hgnc_id	mondo_id	disease_title	match_scope	classification	moi	sources	submitters	score
-ABO	HGNC:79	MONDO:0005136	malaria	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0005136; ENSG00000175164	0.7716
+gene_symbol	hgnc_id	mondo_id	disease_title	match_scope	classification	moi	sources	submitters	score	mendelian
+ABO	HGNC:79	MONDO:0005136	malaria	exact	genetic_association >= 0.7		Open Targets 26.09	MONDO_0005136; ENSG00000175164	0.7716	

@@ -1,0 +1,3 @@
+gene_symbol	hgnc_id	mondo_id	disease_title	match_scope	classification	moi	sources	submitters	score	mendelian
+FXN	HGNC:3951	MONDO:0100339	Friedreich ataxia	exact	Definitive	AR; Autosomal recessive	ClinGen; GenCC	ClinGen; Hypertrophic Cardiomyopathy Gene Curation Expert Panel; PanelApp Australia		Definitive
+FXN	HGNC:3951	MONDO:0100340	Friedreich ataxia 1	subtype	Definitive	Autosomal recessive	GenCC	G2P; Labcorp Genetics (formerly Invitae)		Definitive

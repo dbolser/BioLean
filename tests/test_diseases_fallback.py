@@ -5,6 +5,9 @@ from __future__ import annotations
 from scripts.diseases.build_disease_data import (
     OT_GENETIC_CUT,
     dismech_symptom_rows,
+    drop_dailymed_only_drugs,
+    drop_diagnostic_agents,
+    drop_own_syndrome_symptoms,
     opentargets_gene_rows,
     treatment_checklist,
 )
@@ -80,3 +83,34 @@ def test_treatment_checklist_pools_mesh_ids_and_drops_known_bad_rows() -> None:
     assert rows == [{"parent_molecule_chembl_id": "CHEMBL1", "molecule_name": "DRUG", "max_phase_for_ind": "4.0",
                      "mesh_id": "MESH:D1; MESH:D2", "mesh_heading": "B", "efo_id": "EFO:1",
                      "ref_types": "ClinicalTrials; FDA", "refs": "FDA:x.pdf"}]  # fmt: skip
+
+
+def test_own_syndrome_rule_drops_a_term_only_when_no_other_subtype_carries_it() -> None:
+    def row(hpo: str, mondo: str, freq: str = "") -> dict[str, str]:
+        return {"hpo_id": hpo, "hpo_label": hpo.lower(), "mondo_id": mondo, "frequency": freq}
+
+    rows = [row("HP:1", "MONDO:typical"), row("HP:1", "MONDO:syndrome", "HP:0040281"), row("HP:2", "MONDO:syndrome"),
+            row("HP:2", "MONDO:child_of_syndrome")]  # fmt: skip
+    kept, entry = drop_own_syndrome_symptoms(rows, {"MONDO:syndrome": "a", "MONDO:child_of_syndrome": "a"})
+    # HP:1 keeps both rows, so the syndrome's frequency still counts; HP:2 goes.
+    assert kept == rows[:2]
+    assert entry["rule"] == "own_syndrome_subtype" and entry["count"] == 1 and entry["rows"] == 2
+    assert entry["items"] == ["HP:2 hp:2"]
+    assert set(entry["because"]) == {"MONDO:syndrome", "MONDO:child_of_syndrome"}
+
+
+def test_drug_rules_drop_diagnostic_agents_and_dailymed_only_drugs() -> None:
+    def drug(cid: str, ref_types: str) -> dict[str, str]:
+        return {"parent_molecule_chembl_id": cid, "molecule_name": cid.lower(), "ref_types": ref_types}
+
+    rows = [drug("C1", "DailyMed"), drug("C2", "ClinicalTrials; DailyMed"), drug("C3", "FDA"), drug("C4", "EMA")]
+    mechanisms = {
+        "C3": [{"mechanism_of_action": "Diagnostic agent"}],
+        "C4": [{"mechanism_of_action": "Diagnostic agent"}, {"mechanism_of_action": "Dopamine D2 receptor agonist"}],
+    }
+    kept, diag = drop_diagnostic_agents(rows, mechanisms)
+    assert [r["parent_molecule_chembl_id"] for r in kept] == ["C1", "C2", "C4"]  # C4 has another mechanism
+    assert diag["rule"] == "diagnostic_agent_only" and diag["items"] == ["C3 c3"]
+    kept, label = drop_dailymed_only_drugs(kept)
+    assert [r["parent_molecule_chembl_id"] for r in kept] == ["C2", "C4"]
+    assert label["rule"] == "dailymed_label_only" and label["count"] == 1 and label["items"] == ["C1 c1"]

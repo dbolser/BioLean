@@ -1,7 +1,0 @@
-step_index	name	biological_scale	cell_types	locations	biological_processes	downstream_targets	dismech_file	dismech_match
-1	Poliovirus Entry via CD155 Receptor		CL:0000100|motor neuron		GO:0046718|symbiont entry into host cell	Viremia and CNS Invasion	Paralytic_Poliomyelitis.yaml	subtype
-2	Viremia and CNS Invasion			UBERON:0001017|central nervous system; UBERON:0002240|spinal cord	GO:0009615|response to virus	Anterior Horn Motor Neuron Tropism and Lysis	Paralytic_Poliomyelitis.yaml	subtype
-3	Anterior Horn Motor Neuron Tropism and Lysis		CL:2000048|anterior horn motor neuron	UBERON:0002257|ventral horn of spinal cord; UBERON:0002020|gray matter	GO:0052150|symbiont-mediated perturbation of host apoptosis	Acute Flaccid Paralysis	Paralytic_Poliomyelitis.yaml	subtype
-4	Retrograde Axonal Transport Neural Route		CL:0000100|motor neuron	UBERON:0002240|spinal cord		Anterior Horn Motor Neuron Tropism and Lysis	Paralytic_Poliomyelitis.yaml	subtype
-5	Acute Flaccid Paralysis		CL:0000100|motor neuron			Bulbar Involvement and Respiratory Failure	Paralytic_Poliomyelitis.yaml	subtype
-6	Bulbar Involvement and Respiratory Failure		CL:0000100|motor neuron	UBERON:0002298|brainstem			Paralytic_Poliomyelitis.yaml	subtype

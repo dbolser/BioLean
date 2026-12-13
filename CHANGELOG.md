@@ -2,6 +2,27 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-13 (D-tasks i: Dan's checklist rules D3, D4, D6, D12, D13)
+
+- **Parkinson's symptoms 124 to 58 (D4), as Dan's count said; its lowest share is now steps, 15.8 percent (6 of
+  38).** Symptoms 17 of 58 (29.3; fatigue and freezing of gait stay joined in the model but are off the checklist),
+  genes 11 of 39 (28.2; D12), treatments 18 of 27 (66.7; ioflupane and atropine off). Each rule is a named filter in
+  `build_disease_data.py`, and the manifest lists what each dropped (`dropped`, per checklist).
+- **The symptom rule must work by term, not by row.** Dropping only the syndromes' rows took 6 joined, typical
+  Parkinson's features (Lewy bodies, cognitive impairment, sleep disturbance...) below g3.py's frequency filter,
+  because their only "frequent" annotation came from an atypical syndrome and young-onset PD says "occasional". A
+  symptom any other subtype carries keeps all its rows.
+- **D6's DailyMed rule drops 68 drugs, not the 5 the question named.** It takes 22 off RA (auranofin, penicillamine,
+  10 NSAIDs, 5 corticosteroids, and the 5 junk ones; 7 of the 22 were joined) and 21 off CAD, including every statin,
+  aspirin, ticagrelor and evolocumab (CAD treatments 25 to 2). Carried out as decided; put back to Dan.
+- **D12 makes every large disease's genes Open Targets at 0.7:** type 2 diabetes 1 to 243 genes, Alzheimer's 5 to
+  51, Parkinson's 15 to 39, colorectal cancer 7 to 55. Mendelian genes are marked (column `mendelian`); 2 sit below
+  the cut and stay (SYNJ1, POLD1). Tuberculosis still has none, so it cannot reach the bar.
+- **D3 swapped 8 small diseases** (cholera, HIV, influenza, measles, poliomyelitis, atherosclerosis, pulmonary
+  emphysema and fibrosis) for the next single-gene DisMech diseases whose four checklists are all imported: Gaucher,
+  Fabry, alpha-mannosidosis, achondroplasia, Rett, adrenoleukodystrophy, cystinosis, Friedreich ataxia. Still 21 small
+  diseases have checklists; now all 21 are complete. Cholera's G3.3 skeleton stays built.
+
 ## 2026-12-13 (G1.13b and G1.13c: required facts for sections 3.2 and 3.3)
 
 - **G1 69.8 to 67.1 percent (210 to 202 of 301): pinning the content of 41 heading rows makes the measure honest.**

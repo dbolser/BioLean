@@ -1,0 +1,216 @@
+hpo_id	hpo_label	database_id	disease_name	match_scope	mondo_id	frequency	onset	evidence	reference
+HP:0000027	Azoospermia	ORPHA:213	Cystinosis	exact	MONDO:0016239	HP:0040283		TAS	ORPHA:213
+HP:0000083	Renal insufficiency	ORPHA:213	Cystinosis	exact	MONDO:0016239	HP:0040282		TAS	ORPHA:213
+HP:0000093	Proteinuria	ORPHA:213	Cystinosis	exact	MONDO:0016239	HP:0040281		TAS	ORPHA:213
+HP:0000112	Nephropathy	ORPHA:213	Cystinosis	exact	MONDO:0016239	HP:0040281		TAS	ORPHA:213
+HP:0000121	Nephrocalcinosis	ORPHA:213	Cystinosis	exact	MONDO:0016239	HP:0040282		TAS	ORPHA:213
+HP:0000124	Renal tubular dysfunction	ORPHA:213	Cystinosis	exact	MONDO:0016239	HP:0040281		TAS	ORPHA:213
+HP:0000135	Hypogonadism	ORPHA:213	Cystinosis	exact	MONDO:0016239	HP:0040282		TAS	ORPHA:213
+HP:0000488	Retinopathy	ORPHA:213	Cystinosis	exact	MONDO:0016239	HP:0040282		TAS	ORPHA:213
+HP:0000505	Visual impairment	ORPHA:213	Cystinosis	exact	MONDO:0016239	HP:0040283		TAS	ORPHA:213
+HP:0000585	Band keratopathy	ORPHA:213	Cystinosis	exact	MONDO:0016239	HP:0040282		TAS	ORPHA:213
+HP:0000613	Photophobia	ORPHA:213	Cystinosis	exact	MONDO:0016239	HP:0040281		TAS	ORPHA:213
+HP:0000787	Kidney stone	ORPHA:213	Cystinosis	exact	MONDO:0016239	HP:0040282		TAS	ORPHA:213
+HP:0000821	Hypothyroidism	ORPHA:213	Cystinosis	exact	MONDO:0016239	HP:0040281		TAS	ORPHA:213
+HP:0000823	Delayed puberty	ORPHA:213	Cystinosis	exact	MONDO:0016239	HP:0040281		TAS	ORPHA:213
+HP:0001252	Hypotonia	ORPHA:213	Cystinosis	exact	MONDO:0016239	HP:0040283		TAS	ORPHA:213
+HP:0001256	Mild intellectual disability	ORPHA:213	Cystinosis	exact	MONDO:0016239	HP:0040283		TAS	ORPHA:213
+HP:0001288	Gait disturbance	ORPHA:213	Cystinosis	exact	MONDO:0016239	HP:0040283		TAS	ORPHA:213
+HP:0001324	Muscle weakness	ORPHA:213	Cystinosis	exact	MONDO:0016239	HP:0040281		TAS	ORPHA:213
+HP:0001409	Portal hypertension	ORPHA:213	Cystinosis	exact	MONDO:0016239	HP:0040283		TAS	ORPHA:213
+HP:0001508	Failure to thrive	ORPHA:213	Cystinosis	exact	MONDO:0016239	HP:0040281		TAS	ORPHA:213
+HP:0001510	Growth delay	ORPHA:213	Cystinosis	exact	MONDO:0016239	HP:0040282		TAS	ORPHA:213
+HP:0001738	Exocrine pancreatic insufficiency	ORPHA:213	Cystinosis	exact	MONDO:0016239	HP:0040283		TAS	ORPHA:213
+HP:0001744	Splenomegaly	ORPHA:213	Cystinosis	exact	MONDO:0016239	HP:0040282		TAS	ORPHA:213
+HP:0001942	Metabolic acidosis	ORPHA:213	Cystinosis	exact	MONDO:0016239	HP:0040283		TAS	ORPHA:213
+HP:0001944	Dehydration	ORPHA:213	Cystinosis	exact	MONDO:0016239	HP:0040281		TAS	ORPHA:213
+HP:0001945	Fever	ORPHA:213	Cystinosis	exact	MONDO:0016239	HP:0040283		TAS	ORPHA:213
+HP:0001952	Glucose intolerance	ORPHA:213	Cystinosis	exact	MONDO:0016239	HP:0040283		TAS	ORPHA:213
+HP:0001959	Polydipsia	ORPHA:213	Cystinosis	exact	MONDO:0016239	HP:0040281		TAS	ORPHA:213
+HP:0001994	Renal Fanconi syndrome	ORPHA:213	Cystinosis	exact	MONDO:0016239	HP:0040281		TAS	ORPHA:213
+HP:0002013	Vomiting	ORPHA:213	Cystinosis	exact	MONDO:0016239	HP:0040281		TAS	ORPHA:213
+HP:0002019	Constipation	ORPHA:213	Cystinosis	exact	MONDO:0016239	HP:0040283		TAS	ORPHA:213
+HP:0002024	Malabsorption	ORPHA:213	Cystinosis	exact	MONDO:0016239	HP:0040283		TAS	ORPHA:213
+HP:0002148	Hypophosphatemia	ORPHA:213	Cystinosis	exact	MONDO:0016239	HP:0040281		TAS	ORPHA:213
+HP:0002240	Hepatomegaly	ORPHA:213	Cystinosis	exact	MONDO:0016239	HP:0040282		TAS	ORPHA:213
+HP:0002381	Aphasia	ORPHA:213	Cystinosis	exact	MONDO:0016239	HP:0040283		TAS	ORPHA:213
+HP:0002748	Rickets	ORPHA:213	Cystinosis	exact	MONDO:0016239	HP:0040282		TAS	ORPHA:213
+HP:0002749	Osteomalacia	ORPHA:213	Cystinosis	exact	MONDO:0016239	HP:0040282		TAS	ORPHA:213
+HP:0002900	Hypokalemia	ORPHA:213	Cystinosis	exact	MONDO:0016239	HP:0040281		TAS	ORPHA:213
+HP:0002901	Hypocalcemia	ORPHA:213	Cystinosis	exact	MONDO:0016239	HP:0040282		TAS	ORPHA:213
+HP:0002902	Hyponatremia	ORPHA:213	Cystinosis	exact	MONDO:0016239	HP:0040283		TAS	ORPHA:213
+HP:0003076	Glycosuria	ORPHA:213	Cystinosis	exact	MONDO:0016239	HP:0040282		TAS	ORPHA:213
+HP:0003109	Hyperphosphaturia	ORPHA:213	Cystinosis	exact	MONDO:0016239	HP:0040282		TAS	ORPHA:213
+HP:0003155	Elevated circulating alkaline phosphatase concentration	ORPHA:213	Cystinosis	exact	MONDO:0016239	HP:0040282		TAS	ORPHA:213
+HP:0003198	Myopathy	ORPHA:213	Cystinosis	exact	MONDO:0016239	HP:0040281		TAS	ORPHA:213
+HP:0003234	Decreased circulating carnitine concentration	ORPHA:213	Cystinosis	exact	MONDO:0016239	HP:0040283		TAS	ORPHA:213
+HP:0003355	Aminoaciduria	ORPHA:213	Cystinosis	exact	MONDO:0016239	HP:0040281		TAS	ORPHA:213
+HP:0003458	EMG: myopathic abnormalities	ORPHA:213	Cystinosis	exact	MONDO:0016239	HP:0040282		TAS	ORPHA:213
+HP:0004322	Short stature	ORPHA:213	Cystinosis	exact	MONDO:0016239	HP:0040281		TAS	ORPHA:213
+HP:0006824	Cranial nerve paralysis	ORPHA:213	Cystinosis	exact	MONDO:0016239	HP:0040283		TAS	ORPHA:213
+HP:0007957	Corneal opacity	ORPHA:213	Cystinosis	exact	MONDO:0016239	HP:0040281		TAS	ORPHA:213
+HP:0009806	Nephrogenic diabetes insipidus	ORPHA:213	Cystinosis	exact	MONDO:0016239	HP:0040281		TAS	ORPHA:213
+HP:0011968	Feeding difficulties	ORPHA:213	Cystinosis	exact	MONDO:0016239	HP:0040282		TAS	ORPHA:213
+HP:0012072	Aciduria	ORPHA:213	Cystinosis	exact	MONDO:0016239	HP:0040282		TAS	ORPHA:213
+HP:0012093	Abnormality of endocrine pancreas physiology	ORPHA:213	Cystinosis	exact	MONDO:0016239	HP:0040283		TAS	ORPHA:213
+HP:0012378	Fatigue	ORPHA:213	Cystinosis	exact	MONDO:0016239	HP:0040281		TAS	ORPHA:213
+HP:0100651	Type I diabetes mellitus	ORPHA:213	Cystinosis	exact	MONDO:0016239	HP:0040281		TAS	ORPHA:213
+HP:0000026	Male hypogonadism	OMIM:219800	Cystinosis, nephropathic	subtype	MONDO:0100151		HP:0003581	PCS	PMID:12110740
+HP:0000083	Renal insufficiency	OMIM:219800	Cystinosis, nephropathic	subtype	MONDO:0100151	28/38		PCS	PMID:20803298;PMID:24464559
+HP:0000083	Renal insufficiency	ORPHA:411634	Juvenile nephropathic cystinosis	subtype	MONDO:0009066	HP:0040282		TAS	ORPHA:411634
+HP:0000093	Proteinuria	OMIM:219800	Cystinosis, nephropathic	subtype	MONDO:0100151	2/2		PCS	PMID:35513889
+HP:0000093	Proteinuria	OMIM:219900	Cystinosis, late-onset juvenile or adolescent nephropathic	subtype	MONDO:0009066	2/2	HP:0003621	PCS	PMID:10444339
+HP:0000093	Proteinuria	ORPHA:411634	Juvenile nephropathic cystinosis	subtype	MONDO:0009066	HP:0040282		TAS	ORPHA:411634
+HP:0000103	Polyuria	OMIM:219800	Cystinosis, nephropathic	subtype	MONDO:0100151	9/14		PCS	PMID:35997069;PMID:31672123
+HP:0000114	Proximal tubulopathy	ORPHA:411634	Juvenile nephropathic cystinosis	subtype	MONDO:0009066	HP:0040282		TAS	ORPHA:411634
+HP:0000117	Renal phosphate wasting	ORPHA:411634	Juvenile nephropathic cystinosis	subtype	MONDO:0009066	HP:0040283		TAS	ORPHA:411634
+HP:0000124	Renal tubular dysfunction	ORPHA:411629	Infantile nephropathic cystinosis	subtype	MONDO:0018467	HP:0040281		TAS	ORPHA:411629
+HP:0000479	Abnormal retinal morphology	OMIM:219750	Cystinosis, adult nonnephropathic	subtype	MONDO:0009064	0/4		PCS	PMID:10625078
+HP:0000481	Abnormal cornea morphology	ORPHA:411629	Infantile nephropathic cystinosis	subtype	MONDO:0018467	HP:0040282		TAS	ORPHA:411629
+HP:0000481	Abnormal cornea morphology	ORPHA:411634	Juvenile nephropathic cystinosis	subtype	MONDO:0009066	HP:0040281		TAS	ORPHA:411634
+HP:0000488	Retinopathy	OMIM:219800	Cystinosis, nephropathic	subtype	MONDO:0100151			IEA	OMIM:219800
+HP:0000488	Retinopathy	OMIM:219900	Cystinosis, late-onset juvenile or adolescent nephropathic	subtype	MONDO:0009066			TAS	OMIM:219900
+HP:0000495	Recurrent corneal erosions	OMIM:219800	Cystinosis, nephropathic	subtype	MONDO:0100151			IEA	OMIM:219800
+HP:0000505	Visual impairment	OMIM:219800	Cystinosis, nephropathic	subtype	MONDO:0100151			PCS	PMID:12110740
+HP:0000505	Visual impairment	ORPHA:411641	Ocular cystinosis	subtype	MONDO:0009064	HP:0040281		TAS	ORPHA:411641
+HP:0000531	Corneal crystals	OMIM:219750	Cystinosis, adult nonnephropathic	subtype	MONDO:0009064	4/4		PCS	PMID:10625078
+HP:0000531	Corneal crystals	OMIM:219800	Cystinosis, nephropathic	subtype	MONDO:0100151	187/187		PCS	PMID:11001803;PMID:35513889;PMID:24464559
+HP:0000531	Corneal crystals	OMIM:219900	Cystinosis, late-onset juvenile or adolescent nephropathic	subtype	MONDO:0009066	2/2		PCS	PMID:10444339
+HP:0000531	Corneal crystals	ORPHA:411629	Infantile nephropathic cystinosis	subtype	MONDO:0018467	HP:0040281		TAS	ORPHA:411629
+HP:0000531	Corneal crystals	ORPHA:411634	Juvenile nephropathic cystinosis	subtype	MONDO:0009066	HP:0040282		TAS	ORPHA:411634
+HP:0000531	Corneal crystals	ORPHA:411641	Ocular cystinosis	subtype	MONDO:0009064	HP:0040281		TAS	ORPHA:411641
+HP:0000580	Pigmentary retinopathy	OMIM:219800	Cystinosis, nephropathic	subtype	MONDO:0100151			TAS	OMIM:219800
+HP:0000580	Pigmentary retinopathy	ORPHA:411629	Infantile nephropathic cystinosis	subtype	MONDO:0018467	HP:0040282		TAS	ORPHA:411629
+HP:0000613	Photophobia	OMIM:219750	Cystinosis, adult nonnephropathic	subtype	MONDO:0009064	3/4		PCS	PMID:10625078
+HP:0000613	Photophobia	OMIM:219800	Cystinosis, nephropathic	subtype	MONDO:0100151		HP:0003621	PCS	PMID:12110740
+HP:0000613	Photophobia	OMIM:219900	Cystinosis, late-onset juvenile or adolescent nephropathic	subtype	MONDO:0009066	2/2		PCS	PMID:10444339
+HP:0000613	Photophobia	ORPHA:411629	Infantile nephropathic cystinosis	subtype	MONDO:0018467	HP:0040281		TAS	ORPHA:411629
+HP:0000613	Photophobia	ORPHA:411634	Juvenile nephropathic cystinosis	subtype	MONDO:0009066	HP:0040282		TAS	ORPHA:411634
+HP:0000613	Photophobia	ORPHA:411641	Ocular cystinosis	subtype	MONDO:0009064	HP:0040281		TAS	ORPHA:411641
+HP:0000618	Blindness	OMIM:219800	Cystinosis, nephropathic	subtype	MONDO:0100151	1/1	HP:0011462	PCS	PMID:11116719
+HP:0000618	Blindness	OMIM:219800	Cystinosis, nephropathic	subtype	MONDO:0100151	0/23		PCS	PMID:20803298
+HP:0000787	Kidney stone	OMIM:219800	Cystinosis, nephropathic	subtype	MONDO:0100151	2/2		PCS	PMID:35513889
+HP:0000790	Hematuria	OMIM:219800	Cystinosis, nephropathic	subtype	MONDO:0100151	2/2		PCS	PMID:35513889
+HP:0000819	Diabetes mellitus	OMIM:219800	Cystinosis, nephropathic	subtype	MONDO:0100151	6/13	HP:0003581	PCS	PMID:35997069
+HP:0000821	Hypothyroidism	ORPHA:411634	Juvenile nephropathic cystinosis	subtype	MONDO:0009066	HP:0040283		TAS	ORPHA:411634
+HP:0000823	Delayed puberty	OMIM:219800	Cystinosis, nephropathic	subtype	MONDO:0100151			IEA	OMIM:219800
+HP:0000832	Primary hypothyroidism	OMIM:219800	Cystinosis, nephropathic	subtype	MONDO:0100151	4/15	HP:0011463	PCS	PMID:24464559
+HP:0000897	Rachitic rosary	OMIM:219800	Cystinosis, nephropathic	subtype	MONDO:0100151			IEA	OMIM:219800
+HP:0000966	Hypohidrosis	OMIM:219800	Cystinosis, nephropathic	subtype	MONDO:0100151			IEA	OMIM:219800
+HP:0001010	Hypopigmentation of the skin	OMIM:219800	Cystinosis, nephropathic	subtype	MONDO:0100151	2/2		PCS	PMID:35513889
+HP:0001249	Intellectual disability	OMIM:219800	Cystinosis, nephropathic	subtype	MONDO:0100151	0/17		PCS	PMID:32102670
+HP:0001250	Seizure	ORPHA:411634	Juvenile nephropathic cystinosis	subtype	MONDO:0009066	HP:0040284		TAS	ORPHA:411634
+HP:0001263	Global developmental delay	OMIM:219800	Cystinosis, nephropathic	subtype	MONDO:0100151	1/1		PCS	PMID:31672123
+HP:0001507	Growth abnormality	OMIM:219900	Cystinosis, late-onset juvenile or adolescent nephropathic	subtype	MONDO:0009066			IEA	OMIM:219900
+HP:0001508	Failure to thrive	OMIM:219800	Cystinosis, nephropathic	subtype	MONDO:0100151	19/23		PCS	PMID:20803298
+HP:0001508	Failure to thrive	ORPHA:411629	Infantile nephropathic cystinosis	subtype	MONDO:0018467	HP:0040281		TAS	ORPHA:411629
+HP:0001508	Failure to thrive	ORPHA:411634	Juvenile nephropathic cystinosis	subtype	MONDO:0009066	HP:0040284		TAS	ORPHA:411634
+HP:0001510	Growth delay	OMIM:219800	Cystinosis, nephropathic	subtype	MONDO:0100151	10/13		PCS	PMID:35997069
+HP:0001510	Growth delay	ORPHA:411629	Infantile nephropathic cystinosis	subtype	MONDO:0018467	HP:0040281		TAS	ORPHA:411629
+HP:0001510	Growth delay	ORPHA:411634	Juvenile nephropathic cystinosis	subtype	MONDO:0009066	HP:0040283		TAS	ORPHA:411634
+HP:0001531	Failure to thrive in infancy	OMIM:219800	Cystinosis, nephropathic	subtype	MONDO:0100151	2/2	HP:0003593	PCS	PMID:35513889
+HP:0001738	Exocrine pancreatic insufficiency	OMIM:219800	Cystinosis, nephropathic	subtype	MONDO:0100151			IEA	OMIM:219800
+HP:0001744	Splenomegaly	OMIM:219800	Cystinosis, nephropathic	subtype	MONDO:0100151			IEA	OMIM:219800
+HP:0001824	Weight loss	OMIM:219800	Cystinosis, nephropathic	subtype	MONDO:0100151	1/1		PCS	PMID:31672123
+HP:0001941	Acidosis	ORPHA:411629	Infantile nephropathic cystinosis	subtype	MONDO:0018467	HP:0040281		TAS	ORPHA:411629
+HP:0001942	Metabolic acidosis	OMIM:219800	Cystinosis, nephropathic	subtype	MONDO:0100151	11/18		PCS	PMID:35513889;PMID:24464559;PMID:31672123
+HP:0001942	Metabolic acidosis	ORPHA:411634	Juvenile nephropathic cystinosis	subtype	MONDO:0009066	HP:0040284		TAS	ORPHA:411634
+HP:0001944	Dehydration	OMIM:219800	Cystinosis, nephropathic	subtype	MONDO:0100151	2/2	HP:0003593	PCS	PMID:35513889
+HP:0001944	Dehydration	ORPHA:411629	Infantile nephropathic cystinosis	subtype	MONDO:0018467	HP:0040281		TAS	ORPHA:411629
+HP:0001944	Dehydration	ORPHA:411634	Juvenile nephropathic cystinosis	subtype	MONDO:0009066	HP:0040284		TAS	ORPHA:411634
+HP:0001959	Polydipsia	OMIM:219800	Cystinosis, nephropathic	subtype	MONDO:0100151	1/1		PCS	PMID:31672123
+HP:0001959	Polydipsia	OMIM:219800	Cystinosis, nephropathic	subtype	MONDO:0100151	2/2		PCS	PMID:35513889
+HP:0001959	Polydipsia	OMIM:219800	Cystinosis, nephropathic	subtype	MONDO:0100151	8/13	HP:0003593	PCS	PMID:35997069
+HP:0001959	Polydipsia	ORPHA:411629	Infantile nephropathic cystinosis	subtype	MONDO:0018467	HP:0040281		TAS	ORPHA:411629
+HP:0001959	Polydipsia	ORPHA:411634	Juvenile nephropathic cystinosis	subtype	MONDO:0009066	HP:0040283		TAS	ORPHA:411634
+HP:0001969	Abnormal tubulointerstitial morphology	ORPHA:411629	Infantile nephropathic cystinosis	subtype	MONDO:0018467	HP:0040281		TAS	ORPHA:411629
+HP:0001994	Renal Fanconi syndrome	OMIM:219800	Cystinosis, nephropathic	subtype	MONDO:0100151	14/15	HP:0003593	PCS	PMID:24464559
+HP:0001994	Renal Fanconi syndrome	OMIM:219800	Cystinosis, nephropathic	subtype	MONDO:0100151	1/1		PCS	PMID:31672123
+HP:0001994	Renal Fanconi syndrome	ORPHA:411629	Infantile nephropathic cystinosis	subtype	MONDO:0018467	HP:0040281		TAS	ORPHA:411629
+HP:0001994	Renal Fanconi syndrome	ORPHA:411634	Juvenile nephropathic cystinosis	subtype	MONDO:0009066	HP:0040282		TAS	ORPHA:411634
+HP:0002007	Frontal bossing	OMIM:219800	Cystinosis, nephropathic	subtype	MONDO:0100151			IEA	OMIM:219800
+HP:0002013	Vomiting	ORPHA:411629	Infantile nephropathic cystinosis	subtype	MONDO:0018467	HP:0040281		TAS	ORPHA:411629
+HP:0002013	Vomiting	ORPHA:411634	Juvenile nephropathic cystinosis	subtype	MONDO:0009066	HP:0040282		TAS	ORPHA:411634
+HP:0002015	Dysphagia	OMIM:219800	Cystinosis, nephropathic	subtype	MONDO:0100151		HP:0003581	PCS	PMID:30685240
+HP:0002019	Constipation	ORPHA:411629	Infantile nephropathic cystinosis	subtype	MONDO:0018467	HP:0040281		TAS	ORPHA:411629
+HP:0002059	Cerebral atrophy	OMIM:219800	Cystinosis, nephropathic	subtype	MONDO:0100151			IEA	OMIM:219800
+HP:0002148	Hypophosphatemia	OMIM:219800	Cystinosis, nephropathic	subtype	MONDO:0100151	1/1		PCS	PMID:31672123
+HP:0002148	Hypophosphatemia	ORPHA:411629	Infantile nephropathic cystinosis	subtype	MONDO:0018467	HP:0040281		TAS	ORPHA:411629
+HP:0002148	Hypophosphatemia	ORPHA:411634	Juvenile nephropathic cystinosis	subtype	MONDO:0009066	HP:0040283		TAS	ORPHA:411634
+HP:0002240	Hepatomegaly	OMIM:219800	Cystinosis, nephropathic	subtype	MONDO:0100151			IEA	OMIM:219800
+HP:0002344	Progressive neurologic deterioration	OMIM:219800	Cystinosis, nephropathic	subtype	MONDO:0100151			TAS	OMIM:219800
+HP:0002500	Abnormal cerebral white matter morphology	ORPHA:411629	Infantile nephropathic cystinosis	subtype	MONDO:0018467	HP:0040283		TAS	ORPHA:411629
+HP:0002514	Cerebral calcification	OMIM:219800	Cystinosis, nephropathic	subtype	MONDO:0100151	9/33	HP:0003581	PCS	PMID:21900880
+HP:0002748	Rickets	OMIM:219800	Cystinosis, nephropathic	subtype	MONDO:0100151	13/15	HP:0003593	PCS	PMID:24464559
+HP:0002748	Rickets	OMIM:219800	Cystinosis, nephropathic	subtype	MONDO:0100151	1/1		PCS	PMID:31672123
+HP:0002748	Rickets	OMIM:219900	Cystinosis, late-onset juvenile or adolescent nephropathic	subtype	MONDO:0009066			IEA	OMIM:219900
+HP:0002748	Rickets	ORPHA:411629	Infantile nephropathic cystinosis	subtype	MONDO:0018467	HP:0040281		TAS	ORPHA:411629
+HP:0002750	Delayed skeletal maturation	OMIM:219800	Cystinosis, nephropathic	subtype	MONDO:0100151			IEA	OMIM:219800
+HP:0002750	Delayed skeletal maturation	ORPHA:411634	Juvenile nephropathic cystinosis	subtype	MONDO:0009066	HP:0040284		TAS	ORPHA:411634
+HP:0002857	Genu valgum	OMIM:219800	Cystinosis, nephropathic	subtype	MONDO:0100151			IEA	OMIM:219800
+HP:0002900	Hypokalemia	OMIM:219800	Cystinosis, nephropathic	subtype	MONDO:0100151	3/3		PCS	PMID:35513889;PMID:31672123
+HP:0002900	Hypokalemia	ORPHA:411629	Infantile nephropathic cystinosis	subtype	MONDO:0018467	HP:0040281		TAS	ORPHA:411629
+HP:0002900	Hypokalemia	ORPHA:411634	Juvenile nephropathic cystinosis	subtype	MONDO:0009066	HP:0040283		TAS	ORPHA:411634
+HP:0002901	Hypocalcemia	ORPHA:411634	Juvenile nephropathic cystinosis	subtype	MONDO:0009066	HP:0040283		TAS	ORPHA:411634
+HP:0002902	Hyponatremia	OMIM:219800	Cystinosis, nephropathic	subtype	MONDO:0100151	2/2		PCS	PMID:35513889
+HP:0002902	Hyponatremia	ORPHA:411634	Juvenile nephropathic cystinosis	subtype	MONDO:0009066	HP:0040283		TAS	ORPHA:411634
+HP:0002907	Microscopic hematuria	OMIM:219800	Cystinosis, nephropathic	subtype	MONDO:0100151			IEA	OMIM:219800
+HP:0002907	Microscopic hematuria	ORPHA:411634	Juvenile nephropathic cystinosis	subtype	MONDO:0009066	HP:0040283		TAS	ORPHA:411634
+HP:0002909	Generalized aminoaciduria	OMIM:219800	Cystinosis, nephropathic	subtype	MONDO:0100151			IEA	OMIM:219800
+HP:0002917	Hypomagnesemia	OMIM:219800	Cystinosis, nephropathic	subtype	MONDO:0100151	2/2		PCS	PMID:35513889
+HP:0002926	Abnormality of thyroid physiology	ORPHA:411629	Infantile nephropathic cystinosis	subtype	MONDO:0018467	HP:0040282		TAS	ORPHA:411629
+HP:0003016	Metaphyseal widening	OMIM:219800	Cystinosis, nephropathic	subtype	MONDO:0100151			IEA	OMIM:219800
+HP:0003076	Glycosuria	OMIM:219800	Cystinosis, nephropathic	subtype	MONDO:0100151	3/3		PCS	PMID:35513889;PMID:31672123
+HP:0003076	Glycosuria	ORPHA:411629	Infantile nephropathic cystinosis	subtype	MONDO:0018467	HP:0040281		TAS	ORPHA:411629
+HP:0003076	Glycosuria	ORPHA:411634	Juvenile nephropathic cystinosis	subtype	MONDO:0009066	HP:0040282		TAS	ORPHA:411634
+HP:0003109	Hyperphosphaturia	OMIM:219800	Cystinosis, nephropathic	subtype	MONDO:0100151	3/3		PCS	PMID:35513889;PMID:31672123
+HP:0003109	Hyperphosphaturia	ORPHA:411629	Infantile nephropathic cystinosis	subtype	MONDO:0018467	HP:0040281		TAS	ORPHA:411629
+HP:0003111	Abnormal circulating electrolyte concentration	ORPHA:411629	Infantile nephropathic cystinosis	subtype	MONDO:0018467	HP:0040281		TAS	ORPHA:411629
+HP:0003126	Low-molecular-weight proteinuria	OMIM:219800	Cystinosis, nephropathic	subtype	MONDO:0100151	1/1		PCS	PMID:31672123
+HP:0003126	Low-molecular-weight proteinuria	ORPHA:411629	Infantile nephropathic cystinosis	subtype	MONDO:0018467	HP:0040281		TAS	ORPHA:411629
+HP:0003126	Low-molecular-weight proteinuria	ORPHA:411634	Juvenile nephropathic cystinosis	subtype	MONDO:0009066	HP:0040282		TAS	ORPHA:411634
+HP:0003198	Myopathy	OMIM:219800	Cystinosis, nephropathic	subtype	MONDO:0100151	22/86	HP:0011462	PCS	PMID:21900880
+HP:0003202	Skeletal muscle atrophy	OMIM:219800	Cystinosis, nephropathic	subtype	MONDO:0100151			IEA	OMIM:219800
+HP:0003234	Decreased circulating carnitine concentration	OMIM:219800	Cystinosis, nephropathic	subtype	MONDO:0100151			TAS	OMIM:219800
+HP:0003251	Male infertility	OMIM:219800	Cystinosis, nephropathic	subtype	MONDO:0100151			IEA	OMIM:219800
+HP:0003259	Elevated circulating creatinine concentration	OMIM:219750	Cystinosis, adult nonnephropathic	subtype	MONDO:0009064	0/4		PCS	PMID:10625078
+HP:0003259	Elevated circulating creatinine concentration	ORPHA:411634	Juvenile nephropathic cystinosis	subtype	MONDO:0009066	HP:0040283		TAS	ORPHA:411634
+HP:0003355	Aminoaciduria	OMIM:219800	Cystinosis, nephropathic	subtype	MONDO:0100151	1/1		PCS	PMID:31672123
+HP:0003355	Aminoaciduria	ORPHA:411629	Infantile nephropathic cystinosis	subtype	MONDO:0018467	HP:0040281		TAS	ORPHA:411629
+HP:0003355	Aminoaciduria	ORPHA:411634	Juvenile nephropathic cystinosis	subtype	MONDO:0009066	HP:0040282		TAS	ORPHA:411634
+HP:0003358	Elevated intracellular cystine	OMIM:219800	Cystinosis, nephropathic	subtype	MONDO:0100151			IEA	OMIM:219800
+HP:0003358	Elevated intracellular cystine	OMIM:219900	Cystinosis, late-onset juvenile or adolescent nephropathic	subtype	MONDO:0009066	2/2		PCS	PMID:10444339
+HP:0003472	Hypocalcemic tetany	ORPHA:411634	Juvenile nephropathic cystinosis	subtype	MONDO:0009066	HP:0040284		TAS	ORPHA:411634
+HP:0003537	Hypouricemia	ORPHA:411634	Juvenile nephropathic cystinosis	subtype	MONDO:0009066	HP:0040283		TAS	ORPHA:411634
+HP:0003774	Stage 5 chronic kidney disease	OMIM:219800	Cystinosis, nephropathic	subtype	MONDO:0100151	2/2	HP:0003621	PCS	PMID:35513889
+HP:0003774	Stage 5 chronic kidney disease	OMIM:219900	Cystinosis, late-onset juvenile or adolescent nephropathic	subtype	MONDO:0009066			IEA	OMIM:219900
+HP:0003774	Stage 5 chronic kidney disease	ORPHA:411634	Juvenile nephropathic cystinosis	subtype	MONDO:0009066	HP:0040283		TAS	ORPHA:411634
+HP:0004322	Short stature	OMIM:219800	Cystinosis, nephropathic	subtype	MONDO:0100151	15/15	HP:0003593	PCS	PMID:24464559
+HP:0004396	Poor appetite	ORPHA:411634	Juvenile nephropathic cystinosis	subtype	MONDO:0009066	HP:0040283		TAS	ORPHA:411634
+HP:0004911	Episodic metabolic acidosis	OMIM:219800	Cystinosis, nephropathic	subtype	MONDO:0100151			IEA	OMIM:219800
+HP:0004912	Hypophosphatemic rickets	OMIM:219800	Cystinosis, nephropathic	subtype	MONDO:0100151	2/3		PCS	PMID:35513889;PMID:31672123
+HP:0004918	Hyperchloremic metabolic acidosis	ORPHA:411629	Infantile nephropathic cystinosis	subtype	MONDO:0018467	HP:0040281		TAS	ORPHA:411629
+HP:0005599	Hypopigmentation of hair	OMIM:219800	Cystinosis, nephropathic	subtype	MONDO:0100151	2/2		PCS	PMID:35513889
+HP:0007663	Reduced visual acuity	OMIM:219800	Cystinosis, nephropathic	subtype	MONDO:0100151			PCS	PMID:12110740
+HP:0007814	Retinal pigment epithelial mottling	OMIM:219800	Cystinosis, nephropathic	subtype	MONDO:0100151			PCS	PMID:16603246
+HP:0007814	Retinal pigment epithelial mottling	OMIM:219900	Cystinosis, late-onset juvenile or adolescent nephropathic	subtype	MONDO:0009066			TAS	PMID:6866439
+HP:0010639	Elevated alkaline phosphatase of bone origin	ORPHA:411634	Juvenile nephropathic cystinosis	subtype	MONDO:0009066	HP:0040283		TAS	ORPHA:411634
+HP:0011106	Hypovolemia	ORPHA:411634	Juvenile nephropathic cystinosis	subtype	MONDO:0009066	HP:0040284		TAS	ORPHA:411634
+HP:0011314	Abnormal long bone morphology	ORPHA:411634	Juvenile nephropathic cystinosis	subtype	MONDO:0009066	HP:0040284		TAS	ORPHA:411634
+HP:0011968	Feeding difficulties	ORPHA:411634	Juvenile nephropathic cystinosis	subtype	MONDO:0009066	HP:0040284		TAS	ORPHA:411634
+HP:0012408	Medullary nephrocalcinosis	OMIM:219800	Cystinosis, nephropathic	subtype	MONDO:0100151	1/1		PCS	PMID:31672123
+HP:0012598	Abnormal urine potassium concentration	ORPHA:411634	Juvenile nephropathic cystinosis	subtype	MONDO:0009066	HP:0040283		TAS	ORPHA:411634
+HP:0012622	Chronic kidney disease	ORPHA:411634	Juvenile nephropathic cystinosis	subtype	MONDO:0009066	HP:0040283		TAS	ORPHA:411634
+HP:0030190	Oral motor hypotonia	OMIM:219800	Cystinosis, nephropathic	subtype	MONDO:0100151			PCS	PMID:2381441
+HP:0031969	Reduced blood urea nitrogen	OMIM:219800	Cystinosis, nephropathic	subtype	MONDO:0100151	2/2		PCS	PMID:35513889
+HP:0032639	Elevated leukocyte cystine	OMIM:219750	Cystinosis, adult nonnephropathic	subtype	MONDO:0009064	4/4		PCS	PMID:10625078
+HP:0032639	Elevated leukocyte cystine	OMIM:219800	Cystinosis, nephropathic	subtype	MONDO:0100151	15/15		PCS	PMID:24464559
+HP:0032639	Elevated leukocyte cystine	ORPHA:411634	Juvenile nephropathic cystinosis	subtype	MONDO:0009066	HP:0040283		TAS	ORPHA:411634
+HP:0032639	Elevated leukocyte cystine	ORPHA:411641	Ocular cystinosis	subtype	MONDO:0009064	HP:0040281		TAS	ORPHA:411641
+HP:0100511	Abnormal circulating vitamin D concentration	ORPHA:411629	Infantile nephropathic cystinosis	subtype	MONDO:0018467	HP:0040281		TAS	ORPHA:411629
+HP:0100512	Decreased circulating vitamin D concentration	ORPHA:411634	Juvenile nephropathic cystinosis	subtype	MONDO:0009066	HP:0040283		TAS	ORPHA:411634
+HP:0100543	Cognitive impairment	ORPHA:411629	Infantile nephropathic cystinosis	subtype	MONDO:0018467	HP:0040283		TAS	ORPHA:411629
+HP:0200026	Ocular pain	ORPHA:411634	Juvenile nephropathic cystinosis	subtype	MONDO:0009066	HP:0040282		TAS	ORPHA:411634
+HP:6001031	Cystine nephrolithiasis	OMIM:219800	Cystinosis, nephropathic	subtype	MONDO:0100151			PCS	PMID:32727395
+HP:6001032	Hepatic cystine accumulation	OMIM:219800	Cystinosis, nephropathic	subtype	MONDO:0100151			PCS	PMID:32727395
+HP:6001033	Bone marrow cystine accumulation	OMIM:219800	Cystinosis, nephropathic	subtype	MONDO:0100151	10/10		PCS	PMID:28871612

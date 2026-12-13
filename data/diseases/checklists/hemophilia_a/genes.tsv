@@ -1,2 +1,2 @@
-gene_symbol	hgnc_id	mondo_id	disease_title	match_scope	classification	moi	sources	submitters	score
-F8	HGNC:3546	MONDO:0010602	hemophilia A	exact	Definitive	X-linked; XL	ClinGen; GenCC	ClinGen; Hemostasis/Thrombosis Gene Curation Expert Panel; Labcorp Genetics (formerly Invitae); PanelApp Australia	
+gene_symbol	hgnc_id	mondo_id	disease_title	match_scope	classification	moi	sources	submitters	score	mendelian
+F8	HGNC:3546	MONDO:0010602	hemophilia A	exact	Definitive	X-linked; XL	ClinGen; GenCC	ClinGen; Hemostasis/Thrombosis Gene Curation Expert Panel; Labcorp Genetics (formerly Invitae); PanelApp Australia		Definitive

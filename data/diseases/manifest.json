@@ -1,5 +1,5 @@
 {
-  "generated_date": "2026-12-12",
+  "generated_date": "2026-12-13",
   "script": "scripts/diseases/build_disease_data.py",
   "sources": {
     "mondo": {
@@ -19,15 +19,15 @@
     },
     "gencc": {
       "name": "Gene Curation Coalition (GenCC) submissions export",
-      "version": "export-2026-12-12",
-      "date": "2026-12-12",
+      "version": "export-2026-12-13",
+      "date": "2026-12-13",
       "url": "https://search.thegencc.org/download/action/submissions-export-tsv",
       "license": "CC0 1.0"
     },
     "clingen": {
       "name": "ClinGen Gene-Disease Validity",
-      "version": "export-2026-12-12",
-      "date": "2026-12-12",
+      "version": "export-2026-12-13",
+      "date": "2026-12-13",
       "url": "https://search.clinicalgenome.org/kb/gene-validity/download",
       "license": "CC0 1.0"
     },
@@ -53,7 +53,7 @@
     "opentargets": {
       "name": "Open Targets Platform (associatedTargets, genetic_association datatype)",
       "version": "26.09",
-      "date": "2026-12-12",
+      "date": "2026-12-13",
       "url": "https://api.platform.opentargets.org/api/v4/graphql",
       "cut": "genetic_association >= 0.7",
       "license": "CC0 1.0"
@@ -77,11 +77,107 @@
       "path": "data/diseases/small.tsv",
       "count": 100,
       "by_category": {
-        "alevel": 20,
+        "alevel": 12,
         "inborn_error_of_immunity": 50,
-        "single_gene_dismech": 30
+        "single_gene_dismech": 38
       },
-      "with_dismech_count": 83
+      "with_dismech_count": 88,
+      "swapped": [
+        {
+          "out": "cholera",
+          "out_mondo_id": "MONDO:0015766",
+          "reason": "an infection: no Mendelian gene, and no Open Targets record",
+          "in": "gaucher_disease",
+          "in_mondo_id": "MONDO:0018150"
+        },
+        {
+          "out": "hiv_infectious_disease",
+          "out_mondo_id": "MONDO:0005109",
+          "reason": "an infection: no gene at the 0.7 cut",
+          "in": "fabry_disease",
+          "in_mondo_id": "MONDO:0010526"
+        },
+        {
+          "out": "pulmonary_fibrosis",
+          "out_mondo_id": "MONDO:0002771",
+          "reason": "no DisMech file for it or a MONDO subtype",
+          "in": "alpha_mannosidosis",
+          "in_mondo_id": "MONDO:0009561"
+        },
+        {
+          "out": "pulmonary_emphysema",
+          "out_mondo_id": "MONDO:0004849",
+          "reason": "no DisMech file for it or a MONDO subtype",
+          "in": "achondroplasia",
+          "in_mondo_id": "MONDO:0007037"
+        },
+        {
+          "out": "atherosclerosis",
+          "out_mondo_id": "MONDO:0005311",
+          "reason": "no DisMech file and no HPO or DisMech symptoms",
+          "in": "rett_syndrome",
+          "in_mondo_id": "MONDO:0010726"
+        },
+        {
+          "out": "influenza",
+          "out_mondo_id": "MONDO:0005812",
+          "reason": "an infection: no gene at the 0.7 cut",
+          "in": "adrenoleukodystrophy",
+          "in_mondo_id": "MONDO:0018544"
+        },
+        {
+          "out": "measles",
+          "out_mondo_id": "MONDO:0004619",
+          "reason": "an infection: no gene at the 0.7 cut",
+          "in": "cystinosis",
+          "in_mondo_id": "MONDO:0016239"
+        },
+        {
+          "out": "poliomyelitis",
+          "out_mondo_id": "MONDO:0017373",
+          "reason": "an infection: no gene at the 0.7 cut",
+          "in": "friedreich_ataxia",
+          "in_mondo_id": "MONDO:0100339"
+        }
+      ]
+    }
+  },
+  "rules": {
+    "own_syndrome_subtype": "D4, D6: symptoms annotated only to a MONDO subtype that is its own syndrome",
+    "diagnostic_agent_only": "D13: drugs whose only ChEMBL mechanism is 'Diagnostic agent'",
+    "dailymed_label_only": "D6: drugs whose only indication reference is a DailyMed label",
+    "own_syndrome_subtypes": {
+      "MONDO:0005180": {
+        "MONDO:0011706": "Kufor-Rakeb syndrome (ATP13A2, PARK9): atypical, with pyramidal signs and gaze palsy",
+        "MONDO:0017809": "CLN12 disease (ATP13A2): a neuronal ceroid lipofuscinosis",
+        "MONDO:0013060": "PLA2G6-associated neurodegeneration (PARK14): dystonia-parkinsonism with ataxia",
+        "MONDO:0009830": "FBXO7 parkinsonian-pyramidal syndrome (PARK15)",
+        "MONDO:0014231": "DNAJC6 atypical juvenile parkinsonism (PARK19A): seizures, intellectual disability",
+        "MONDO:0014233": "SYNJ1 early-onset parkinsonism (PARK20): seizures, gaze palsy",
+        "MONDO:0014796": "VPS13C early-onset parkinsonism (PARK23): rapid course, cognitive decline",
+        "MONDO:0957576": "PTRHD1 parkinsonism with impaired intellectual development (PARK25)"
+      },
+      "MONDO:0008383": {
+        "MONDO:0019436": "psoriasis-related juvenile idiopathic arthritis: psoriatic signs (nail pits, dactylitis)"
+      },
+      "MONDO:0005575": {
+        "MONDO:0008018": "Muir-Torre syndrome: sebaceous skin tumours"
+      },
+      "MONDO:0005010": {
+        "MONDO:0016081": "coronary arterial fistula: a congenital anomaly, not atherosclerotic disease"
+      },
+      "MONDO:0009061": {
+        "MONDO:0009062": "cystic fibrosis-gastritis-megaloblastic anemia syndrome: a distinct syndrome, not CFTR"
+      },
+      "MONDO:0018975": {
+        "MONDO:0013357": "17q11 microdeletion syndrome: a contiguous-gene deletion syndrome"
+      },
+      "MONDO:0005002": {
+        "MONDO:0007536": "congenital lobar emphysema: a congenital anomaly",
+        "MONDO:0008887": "bronchiectasis with or without elevated sweat chloride 1 (SCNN1B): its own syndrome",
+        "MONDO:0013087": "bronchiectasis with or without elevated sweat chloride 2 (SCNN1A): its own syndrome",
+        "MONDO:0013112": "bronchiectasis with or without elevated sweat chloride 3 (SCNN1G): its own syndrome"
+      }
     }
   },
   "checklists": {
@@ -91,23 +187,150 @@
       "symptoms": {
         "path": "data/diseases/checklists/parkinsons/symptoms.tsv",
         "status": "imported",
-        "row_count": 494,
-        "unique_item_count": 164,
-        "source": "hpo"
+        "row_count": 377,
+        "unique_item_count": 82,
+        "source": "hpo",
+        "dropped": [
+          {
+            "rule": "own_syndrome_subtype",
+            "decision": "D4, D6",
+            "count": 82,
+            "rows": 117,
+            "items": [
+              "HP:0000011 Neurogenic bladder",
+              "HP:0000017 Nocturia",
+              "HP:0000020 Urinary incontinence",
+              "HP:0000183 Tongue muscle weakness",
+              "HP:0000458 Anosmia",
+              "HP:0000473 Torticollis",
+              "HP:0000511 Vertical supranuclear gaze palsy",
+              "HP:0000514 Slow saccadic eye movements",
+              "HP:0000571 Hypometric saccades",
+              "HP:0000605 Supranuclear gaze palsy",
+              "HP:0000639 Nystagmus",
+              "HP:0000658 Eyelid apraxia",
+              "HP:0000718 Aggressive behavior",
+              "HP:0000734 Disinhibition",
+              "HP:0000746 Delusion",
+              "HP:0001167 Abnormal finger morphology",
+              "HP:0001249 Intellectual disability",
+              "HP:0001250 Seizure",
+              "HP:0001251 Ataxia",
+              "HP:0001254 Lethargy",
+              "HP:0001256 Mild intellectual disability",
+              "HP:0001258 Spastic paraplegia",
+              "HP:0001263 Global developmental delay",
+              "HP:0001269 Hemiparesis",
+              "HP:0001276 Hypertonia",
+              "HP:0001289 Confusion",
+              "HP:0001324 Muscle weakness",
+              "HP:0001350 Slurred speech",
+              "HP:0001760 Abnormal foot morphology",
+              "HP:0001762 Talipes equinovarus",
+              "HP:0001945 Fever",
+              "HP:0002061 Lower limb spasticity",
+              "HP:0002071 Abnormality of extrapyramidal motor function",
+              "HP:0002080 Intention tremor",
+              "HP:0002145 Frontotemporal dementia",
+              "HP:0002185 Neurofibrillary tangles",
+              "HP:0002307 Drooling",
+              "HP:0002312 Clumsiness",
+              "HP:0002339 Abnormal caudate nucleus morphology",
+              "HP:0002378 Hand tremor",
+              "HP:0002385 Paraparesis",
+              "HP:0002395 Lower limb hyperreflexia",
+              "HP:0002425 Anarthria",
+              "HP:0002451 Limb dystonia",
+              "HP:0002493 Upper motor neuron dysfunction",
+              "HP:0002506 Diffuse cerebral atrophy",
+              "HP:0002509 Limb hypertonia",
+              "HP:0002527 Falls",
+              "HP:0002530 Axial dystonia",
+              "HP:0002607 Bowel incontinence",
+              "HP:0002936 Distal sensory impairment",
+              "HP:0003236 Elevated circulating creatine kinase activity",
+              "HP:0003324 Generalized muscle weakness",
+              "HP:0004305 Involuntary movements",
+              "HP:0004326 Cachexia",
+              "HP:0006892 Frontotemporal cerebral atrophy",
+              "HP:0007058 Generalized cerebral atrophy/hypoplasia",
+              "HP:0007083 Hyperactive patellar reflex",
+              "HP:0007153 Progressive extrapyramidal movement disorder",
+              "HP:0007256 Abnormal pyramidal sign",
+              "HP:0007350 Upper limb hyperreflexia",
+              "HP:0007351 Upper limb postural tremor",
+              "HP:0008969 Leg muscle stiffness",
+              "HP:0010522 Dyslexia",
+              "HP:0010553 Oculogyric crisis",
+              "HP:0011446 Abnormality of mental function",
+              "HP:0011448 Ankle clonus",
+              "HP:0011468 Facial tics",
+              "HP:0012378 Fatigue",
+              "HP:0012407 Scissor gait",
+              "HP:0012675 Iron accumulation in brain",
+              "HP:0025097 Eyelid myoclonus",
+              "HP:0025262 Stiff hip",
+              "HP:0025331 Upgaze palsy",
+              "HP:0025401 Staring gaze",
+              "HP:0025403 Stooped posture",
+              "HP:0030902 Palmomental reflex",
+              "HP:0030904 Glabellar reflex",
+              "HP:0031008 Lingual dystonia",
+              "HP:0031825 Freezing of gait",
+              "HP:0031833 Hypometric upward saccades",
+              "HP:0040081 Abnormal circulating creatine kinase activity"
+            ],
+            "because": {
+              "MONDO:0009830": "MONDO:0009830 FBXO7 parkinsonian-pyramidal syndrome (PARK15)",
+              "MONDO:0011706": "MONDO:0011706 Kufor-Rakeb syndrome (ATP13A2, PARK9): atypical, with pyramidal signs and gaze palsy",
+              "MONDO:0013060": "MONDO:0013060 PLA2G6-associated neurodegeneration (PARK14): dystonia-parkinsonism with ataxia",
+              "MONDO:0014231": "MONDO:0014231 DNAJC6 atypical juvenile parkinsonism (PARK19A): seizures, intellectual disability",
+              "MONDO:0014233": "MONDO:0014233 SYNJ1 early-onset parkinsonism (PARK20): seizures, gaze palsy",
+              "MONDO:0014796": "MONDO:0014796 VPS13C early-onset parkinsonism (PARK23): rapid course, cognitive decline",
+              "MONDO:0017809": "MONDO:0011706 Kufor-Rakeb syndrome (ATP13A2, PARK9): atypical, with pyramidal signs and gaze palsy",
+              "MONDO:0957576": "MONDO:0957576 PTRHD1 parkinsonism with impaired intellectual development (PARK25)"
+            }
+          }
+        ]
       },
       "genes": {
         "path": "data/diseases/checklists/parkinsons/genes.tsv",
         "status": "imported",
-        "row_count": 23,
-        "unique_item_count": 15,
-        "source": "gencc+clingen"
+        "row_count": 39,
+        "unique_item_count": 39,
+        "source": "opentargets+mendelian",
+        "mendelian_count": 15,
+        "mendelian_below_cut": [
+          "SYNJ1"
+        ],
+        "note": "Open Targets 26.09 targets of MONDO_0005180 (Parkinson disease, indirect evidence included) with genetic_association score >= 0.7 (38 genes), for every large disease (D12). Column `mendelian` marks the GenCC or ClinGen Definitive or Strong genes of MONDO:0005180 and its MONDO descendants; those below the cut are kept too, with no score."
       },
       "treatments": {
         "path": "data/diseases/checklists/parkinsons/treatments.tsv",
         "status": "imported",
-        "row_count": 29,
-        "unique_item_count": 29,
-        "source": "chembl"
+        "row_count": 27,
+        "unique_item_count": 27,
+        "source": "chembl",
+        "dropped": [
+          {
+            "rule": "diagnostic_agent_only",
+            "decision": "D13",
+            "count": 1,
+            "rows": 1,
+            "items": [
+              "CHEMBL1945778 IOFLUPANE"
+            ]
+          },
+          {
+            "rule": "dailymed_label_only",
+            "decision": "D6",
+            "count": 1,
+            "rows": 1,
+            "items": [
+              "CHEMBL517712 ATROPINE"
+            ]
+          }
+        ]
       },
       "steps": {
         "path": "data/diseases/checklists/parkinsons/steps.tsv",
@@ -132,16 +355,34 @@
       "genes": {
         "path": "data/diseases/checklists/alzheimers/genes.tsv",
         "status": "imported",
-        "row_count": 5,
-        "unique_item_count": 5,
-        "source": "gencc+clingen"
+        "row_count": 51,
+        "unique_item_count": 51,
+        "source": "opentargets+mendelian",
+        "mendelian_count": 5,
+        "mendelian_below_cut": [],
+        "note": "Open Targets 26.09 targets of MONDO_0004975 (Alzheimer disease, indirect evidence included) with genetic_association score >= 0.7 (51 genes), for every large disease (D12). Column `mendelian` marks the GenCC or ClinGen Definitive or Strong genes of MONDO:0004975 and its MONDO descendants; those below the cut are kept too, with no score."
       },
       "treatments": {
         "path": "data/diseases/checklists/alzheimers/treatments.tsv",
         "status": "imported",
-        "row_count": 12,
-        "unique_item_count": 12,
-        "source": "chembl"
+        "row_count": 7,
+        "unique_item_count": 7,
+        "source": "chembl",
+        "dropped": [
+          {
+            "rule": "diagnostic_agent_only",
+            "decision": "D13",
+            "count": 5,
+            "rows": 5,
+            "items": [
+              "CHEMBL1908906 FLORBETABEN",
+              "CHEMBL1908919 FLORBETAPIR",
+              "CHEMBL1945778 IOFLUPANE",
+              "CHEMBL3546271 FLORTAUCIPIR",
+              "CHEMBL579205 FLUTEMETAMOL"
+            ]
+          }
+        ]
       },
       "steps": {
         "path": "data/diseases/checklists/alzheimers/steps.tsv",
@@ -166,16 +407,36 @@
       "genes": {
         "path": "data/diseases/checklists/type_2_diabetes/genes.tsv",
         "status": "imported",
-        "row_count": 1,
-        "unique_item_count": 1,
-        "source": "gencc+clingen"
+        "row_count": 243,
+        "unique_item_count": 243,
+        "source": "opentargets+mendelian",
+        "mendelian_count": 1,
+        "mendelian_below_cut": [],
+        "note": "Open Targets 26.09 targets of MONDO_0005148 (type 2 diabetes mellitus, indirect evidence included) with genetic_association score >= 0.7 (243 genes), for every large disease (D12). Column `mendelian` marks the GenCC or ClinGen Definitive or Strong genes of MONDO:0005148 and its MONDO descendants; those below the cut are kept too, with no score."
       },
       "treatments": {
         "path": "data/diseases/checklists/type_2_diabetes/treatments.tsv",
         "status": "imported",
-        "row_count": 48,
-        "unique_item_count": 48,
-        "source": "chembl"
+        "row_count": 41,
+        "unique_item_count": 41,
+        "source": "chembl",
+        "dropped": [
+          {
+            "rule": "dailymed_label_only",
+            "decision": "D6",
+            "count": 7,
+            "rows": 7,
+            "items": [
+              "CHEMBL1364 PYRIDOXINE",
+              "CHEMBL498 CHLORPROPAMIDE",
+              "CHEMBL782 TOLBUTAMIDE",
+              "CHEMBL817 TOLAZAMIDE",
+              "CHEMBL857 BIOTIN",
+              "CHEMBL925 TYROSINE",
+              "CHEMBL981 FENOFIBRIC ACID"
+            ]
+          }
+        ]
       },
       "steps": {
         "path": "data/diseases/checklists/type_2_diabetes/steps.tsv",
@@ -203,8 +464,9 @@
         "row_count": 31,
         "unique_item_count": 31,
         "source": "opentargets",
-        "opentargets_id": "MONDO_0005147",
-        "note": "No Definitive or Strong Mendelian gene-disease validity records in GenCC or ClinGen for MONDO:0005147 or its MONDO descendants, so genes are Open Targets 26.09 targets of MONDO_0005147 (type 1 diabetes mellitus, indirect evidence included) with genetic_association score >= 0.7."
+        "mendelian_count": 0,
+        "mendelian_below_cut": [],
+        "note": "Open Targets 26.09 targets of MONDO_0005147 (type 1 diabetes mellitus, indirect evidence included) with genetic_association score >= 0.7 (31 genes), for every large disease (D12). Column `mendelian` marks the GenCC or ClinGen Definitive or Strong genes of MONDO:0005147 and its MONDO descendants; those below the cut are kept too, with no score."
       },
       "treatments": {
         "path": "data/diseases/checklists/type_1_diabetes/treatments.tsv",
@@ -229,9 +491,46 @@
       "symptoms": {
         "path": "data/diseases/checklists/rheumatoid_arthritis/symptoms.tsv",
         "status": "imported",
-        "row_count": 84,
-        "unique_item_count": 74,
-        "source": "hpo"
+        "row_count": 60,
+        "unique_item_count": 50,
+        "source": "hpo",
+        "dropped": [
+          {
+            "rule": "own_syndrome_subtype",
+            "decision": "D4, D6",
+            "count": 24,
+            "rows": 24,
+            "items": [
+              "HP:0000554 Uveitis",
+              "HP:0000988 Skin rash",
+              "HP:0000989 Pruritus",
+              "HP:0001094 Iridocyclitis",
+              "HP:0001101 Iritis",
+              "HP:0001803 Nail pits",
+              "HP:0001806 Onycholysis",
+              "HP:0002815 Abnormality of the knee",
+              "HP:0003019 Abnormality of the wrist",
+              "HP:0003043 Abnormal shoulder morphology",
+              "HP:0003493 Antinuclear antibody positivity",
+              "HP:0003765 Psoriasiform dermatitis",
+              "HP:0005197 Generalized morning stiffness",
+              "HP:0007663 Reduced visual acuity",
+              "HP:0010754 Abnormality of the temporomandibular joint",
+              "HP:0011118 Abnormality of tumor necrosis factor secretion",
+              "HP:0012122 Anterior uveitis",
+              "HP:0012317 Sacroiliac arthritis",
+              "HP:0025300 Malar rash",
+              "HP:0025526 Psoriasiform lesion",
+              "HP:0031090 Finger dactylitis",
+              "HP:0031091 Toe dactylitis",
+              "HP:0040313 Oligoarthritis",
+              "HP:0100686 Enthesitis"
+            ],
+            "because": {
+              "MONDO:0019436": "MONDO:0019436 psoriasis-related juvenile idiopathic arthritis: psoriatic signs (nail pits, dactylitis)"
+            }
+          }
+        ]
       },
       "genes": {
         "path": "data/diseases/checklists/rheumatoid_arthritis/genes.tsv",
@@ -239,15 +538,48 @@
         "row_count": 72,
         "unique_item_count": 72,
         "source": "opentargets",
-        "opentargets_id": "MONDO_0008383",
-        "note": "No Definitive or Strong Mendelian gene-disease validity records in GenCC or ClinGen for MONDO:0008383 or its MONDO descendants, so genes are Open Targets 26.09 targets of MONDO_0008383 (rheumatoid arthritis, indirect evidence included) with genetic_association score >= 0.7."
+        "mendelian_count": 0,
+        "mendelian_below_cut": [],
+        "note": "Open Targets 26.09 targets of MONDO_0008383 (rheumatoid arthritis, indirect evidence included) with genetic_association score >= 0.7 (72 genes), for every large disease (D12). Column `mendelian` marks the GenCC or ClinGen Definitive or Strong genes of MONDO:0008383 and its MONDO descendants; those below the cut are kept too, with no score."
       },
       "treatments": {
         "path": "data/diseases/checklists/rheumatoid_arthritis/treatments.tsv",
         "status": "imported",
-        "row_count": 55,
-        "unique_item_count": 55,
-        "source": "chembl"
+        "row_count": 33,
+        "unique_item_count": 33,
+        "source": "chembl",
+        "dropped": [
+          {
+            "rule": "dailymed_label_only",
+            "decision": "D6",
+            "count": 22,
+            "rows": 22,
+            "items": [
+              "CHEMBL1020 TOLMETIN",
+              "CHEMBL1070 NABUMETONE",
+              "CHEMBL1071 OXAPROZIN",
+              "CHEMBL1201302 DEXAMETHASONE PHOSPHORIC ACID",
+              "CHEMBL1201320 ESOMEPRAZOLE",
+              "CHEMBL1297 FENOPROFEN",
+              "CHEMBL1366 AURANOFIN",
+              "CHEMBL1430 PENICILLAMINE",
+              "CHEMBL1504 TRIAMCINOLONE ACETONIDE",
+              "CHEMBL15770 SULINDAC",
+              "CHEMBL1650 CORTISONE ACETATE",
+              "CHEMBL384467 DEXAMETHASONE",
+              "CHEMBL389621 HYDROCORTISONE",
+              "CHEMBL509 MECLOFENAMIC ACID",
+              "CHEMBL571 KETOPROFEN",
+              "CHEMBL582 ISOPROPYL ALCOHOL",
+              "CHEMBL6 INDOMETHACIN",
+              "CHEMBL609 TRIENTINE",
+              "CHEMBL622 ETODOLAC",
+              "CHEMBL898 DIFLUNISAL",
+              "CHEMBL902 FAMOTIDINE",
+              "CHEMBL90593 PRASTERONE"
+            ]
+          }
+        ]
       },
       "steps": {
         "path": "data/diseases/checklists/rheumatoid_arthritis/steps.tsv",
@@ -276,15 +608,30 @@
         "row_count": 15,
         "unique_item_count": 15,
         "source": "opentargets",
-        "opentargets_id": "EFO_0803536",
-        "note": "No Definitive or Strong Mendelian gene-disease validity records in GenCC or ClinGen for MONDO:0005301 or its MONDO descendants, so genes are Open Targets 26.09 targets of EFO_0803536 (multiple sclerosis symptom measurement, indirect evidence included) with genetic_association score >= 0.7."
+        "mendelian_count": 0,
+        "mendelian_below_cut": [],
+        "note": "Open Targets 26.09 targets of EFO_0803536 (multiple sclerosis symptom measurement, indirect evidence included) with genetic_association score >= 0.7 (15 genes), for every large disease (D12). Column `mendelian` marks the GenCC or ClinGen Definitive or Strong genes of MONDO:0005301 and its MONDO descendants; those below the cut are kept too, with no score."
       },
       "treatments": {
         "path": "data/diseases/checklists/multiple_sclerosis/treatments.tsv",
         "status": "imported",
-        "row_count": 31,
-        "unique_item_count": 31,
-        "source": "chembl"
+        "row_count": 27,
+        "unique_item_count": 27,
+        "source": "chembl",
+        "dropped": [
+          {
+            "rule": "dailymed_label_only",
+            "decision": "D6",
+            "count": 4,
+            "rows": 4,
+            "items": [
+              "CHEMBL1152 PREDNISOLONE ACETATE",
+              "CHEMBL1201231 PREDNISOLONE PHOSPHORIC ACID",
+              "CHEMBL1201288 DANTROLENE",
+              "CHEMBL1504 TRIAMCINOLONE ACETONIDE"
+            ]
+          }
+        ]
       },
       "steps": {
         "path": "data/diseases/checklists/multiple_sclerosis/steps.tsv",
@@ -313,15 +660,34 @@
         "row_count": 124,
         "unique_item_count": 124,
         "source": "opentargets",
-        "opentargets_id": "MONDO_0004979",
-        "note": "No Definitive or Strong Mendelian gene-disease validity records in GenCC or ClinGen for MONDO:0004979 or its MONDO descendants, so genes are Open Targets 26.09 targets of MONDO_0004979 (asthma, indirect evidence included) with genetic_association score >= 0.7."
+        "mendelian_count": 0,
+        "mendelian_below_cut": [],
+        "note": "Open Targets 26.09 targets of MONDO_0004979 (asthma, indirect evidence included) with genetic_association score >= 0.7 (124 genes), for every large disease (D12). Column `mendelian` marks the GenCC or ClinGen Definitive or Strong genes of MONDO:0004979 and its MONDO descendants; those below the cut are kept too, with no score."
       },
       "treatments": {
         "path": "data/diseases/checklists/asthma/treatments.tsv",
         "status": "imported",
-        "row_count": 43,
-        "unique_item_count": 43,
-        "source": "chembl"
+        "row_count": 35,
+        "unique_item_count": 35,
+        "source": "chembl",
+        "dropped": [
+          {
+            "rule": "dailymed_label_only",
+            "decision": "D6",
+            "count": 8,
+            "rows": 8,
+            "items": [
+              "CHEMBL1200538 BETAMETHASONE ACETATE",
+              "CHEMBL1364144 METHYLPREDNISOLONE ACETATE",
+              "CHEMBL1650 CORTISONE ACETATE",
+              "CHEMBL1760 TERBUTALINE",
+              "CHEMBL211456 EPHEDRINE",
+              "CHEMBL256087 MENTHOL",
+              "CHEMBL603 ZAFIRLUKAST",
+              "CHEMBL776 METAPROTERENOL"
+            ]
+          }
+        ]
       },
       "steps": {
         "path": "data/diseases/checklists/asthma/steps.tsv",
@@ -339,9 +705,49 @@
       "symptoms": {
         "path": "data/diseases/checklists/coronary_artery_disease/symptoms.tsv",
         "status": "imported",
-        "row_count": 45,
-        "unique_item_count": 42,
-        "source": "hpo"
+        "row_count": 18,
+        "unique_item_count": 15,
+        "source": "hpo",
+        "dropped": [
+          {
+            "rule": "own_syndrome_subtype",
+            "decision": "D4, D6",
+            "count": 27,
+            "rows": 27,
+            "items": [
+              "HP:0001279 Syncope",
+              "HP:0001627 Abnormal heart morphology",
+              "HP:0001631 Atrial septal defect",
+              "HP:0001635 Congestive heart failure",
+              "HP:0001640 Cardiomegaly",
+              "HP:0001643 Patent ductus arteriosus",
+              "HP:0001647 Bicuspid aortic valve",
+              "HP:0001649 Tachycardia",
+              "HP:0001650 Aortic valve stenosis",
+              "HP:0001655 Patent foramen ovale",
+              "HP:0001681 Angina pectoris",
+              "HP:0001962 Palpitations",
+              "HP:0002092 Pulmonary arterial hypertension",
+              "HP:0002617 Vascular dilatation",
+              "HP:0002789 Tachypnea",
+              "HP:0002875 Exertional dyspnea",
+              "HP:0003115 Abnormal EKG",
+              "HP:0005133 Right ventricular dilatation",
+              "HP:0005162 Abnormal left ventricular function",
+              "HP:0006689 Bacterial endocarditis",
+              "HP:0010741 Pedal edema",
+              "HP:0011675 Arrhythmia",
+              "HP:0012764 Orthopnea",
+              "HP:0030848 Elevated jugular venous pressure",
+              "HP:0030882 Coronary artery aneurysm",
+              "HP:0031664 Systolic heart murmur",
+              "HP:0031670 Continuous heart murmur"
+            ],
+            "because": {
+              "MONDO:0016081": "MONDO:0016081 coronary arterial fistula: a congenital anomaly, not atherosclerotic disease"
+            }
+          }
+        ]
       },
       "genes": {
         "path": "data/diseases/checklists/coronary_artery_disease/genes.tsv",
@@ -349,15 +755,57 @@
         "row_count": 154,
         "unique_item_count": 154,
         "source": "opentargets",
-        "opentargets_id": "MONDO_0005010",
-        "note": "No Definitive or Strong Mendelian gene-disease validity records in GenCC or ClinGen for MONDO:0005010 or its MONDO descendants, so genes are Open Targets 26.09 targets of MONDO_0005010 (coronary artery disorder, indirect evidence included) with genetic_association score >= 0.7."
+        "mendelian_count": 0,
+        "mendelian_below_cut": [],
+        "note": "Open Targets 26.09 targets of MONDO_0005010 (coronary artery disorder, indirect evidence included) with genetic_association score >= 0.7 (154 genes), for every large disease (D12). Column `mendelian` marks the GenCC or ClinGen Definitive or Strong genes of MONDO:0005010 and its MONDO descendants; those below the cut are kept too, with no score."
       },
       "treatments": {
         "path": "data/diseases/checklists/coronary_artery_disease/treatments.tsv",
         "status": "imported",
-        "row_count": 25,
-        "unique_item_count": 25,
-        "source": "chembl"
+        "row_count": 2,
+        "unique_item_count": 2,
+        "source": "chembl",
+        "dropped": [
+          {
+            "rule": "diagnostic_agent_only",
+            "decision": "D13",
+            "count": 2,
+            "rows": 2,
+            "items": [
+              "CHEMBL1160819 AMMONIA SOLUTION, STRONG",
+              "CHEMBL6069485 TECHNETIUM SESTAMIBI"
+            ]
+          },
+          {
+            "rule": "dailymed_label_only",
+            "decision": "D6",
+            "count": 21,
+            "rows": 21,
+            "items": [
+              "CHEMBL1064 SIMVASTATIN",
+              "CHEMBL1144 PRAVASTATIN",
+              "CHEMBL1168 RAMIPRIL",
+              "CHEMBL1311 ISOSORBIDE MONONITRATE",
+              "CHEMBL1487 ATORVASTATIN",
+              "CHEMBL1491 AMLODIPINE",
+              "CHEMBL1496 ROSUVASTATIN",
+              "CHEMBL1581 PERINDOPRIL",
+              "CHEMBL2109540 ALIROCUMAB",
+              "CHEMBL2110557 RUBIDIUM CHLORIDE",
+              "CHEMBL2364655 EVOLOCUMAB",
+              "CHEMBL24 ATENOLOL",
+              "CHEMBL25 ASPIRIN",
+              "CHEMBL27 PROPRANOLOL",
+              "CHEMBL398435 TICAGRELOR",
+              "CHEMBL4302512 THALLOUS CHLORIDE",
+              "CHEMBL503 LOVASTATIN",
+              "CHEMBL573 NIACIN",
+              "CHEMBL6622 ISOSORBIDE DINITRATE",
+              "CHEMBL730 NITROGLYCERIN",
+              "CHEMBL932 DIPYRIDAMOLE"
+            ]
+          }
+        ]
       },
       "steps": {
         "path": "data/diseases/checklists/coronary_artery_disease/steps.tsv",
@@ -387,15 +835,27 @@
         "row_count": 0,
         "unique_item_count": 0,
         "source": "opentargets",
-        "opentargets_id": "MONDO_0018076",
-        "note": "No Definitive or Strong Mendelian gene-disease validity records in GenCC or ClinGen for MONDO:0018076 or its MONDO descendants, so genes are Open Targets 26.09 targets of MONDO_0018076 (tuberculosis, indirect evidence included) with genetic_association score >= 0.7. Open Targets has no target at or above the cut either."
+        "mendelian_count": 0,
+        "mendelian_below_cut": [],
+        "note": "Open Targets 26.09 targets of MONDO_0018076 (tuberculosis, indirect evidence included) with genetic_association score >= 0.7 (0 genes), for every large disease (D12). Column `mendelian` marks the GenCC or ClinGen Definitive or Strong genes of MONDO:0018076 and its MONDO descendants; those below the cut are kept too, with no score. Open Targets has no target at or above the cut, and there is no Mendelian gene."
       },
       "treatments": {
         "path": "data/diseases/checklists/tuberculosis/treatments.tsv",
         "status": "imported",
-        "row_count": 16,
-        "unique_item_count": 16,
-        "source": "chembl"
+        "row_count": 15,
+        "unique_item_count": 15,
+        "source": "chembl",
+        "dropped": [
+          {
+            "rule": "dailymed_label_only",
+            "decision": "D6",
+            "count": 1,
+            "rows": 1,
+            "items": [
+              "CHEMBL372795 STREPTOMYCIN"
+            ]
+          }
+        ]
       },
       "steps": {
         "path": "data/diseases/checklists/tuberculosis/steps.tsv",
@@ -413,23 +873,57 @@
       "symptoms": {
         "path": "data/diseases/checklists/colorectal_cancer/symptoms.tsv",
         "status": "imported",
-        "row_count": 208,
-        "unique_item_count": 115,
-        "source": "hpo"
+        "row_count": 203,
+        "unique_item_count": 110,
+        "source": "hpo",
+        "dropped": [
+          {
+            "rule": "own_syndrome_subtype",
+            "decision": "D4, D6",
+            "count": 5,
+            "rows": 5,
+            "items": [
+              "HP:0002253 Colonic diverticula",
+              "HP:0006719 Benign gastrointestinal tract tumors",
+              "HP:0006771 Duodenal adenocarcinoma",
+              "HP:0006778 Benign genitourinary tract neoplasm",
+              "HP:0030410 Sebaceous gland carcinoma"
+            ],
+            "because": {
+              "MONDO:0008018": "MONDO:0008018 Muir-Torre syndrome: sebaceous skin tumours"
+            }
+          }
+        ]
       },
       "genes": {
         "path": "data/diseases/checklists/colorectal_cancer/genes.tsv",
         "status": "imported",
-        "row_count": 15,
-        "unique_item_count": 7,
-        "source": "gencc+clingen"
+        "row_count": 55,
+        "unique_item_count": 55,
+        "source": "opentargets+mendelian",
+        "mendelian_count": 7,
+        "mendelian_below_cut": [
+          "POLD1"
+        ],
+        "note": "Open Targets 26.09 targets of MONDO_0005575 (colorectal cancer, indirect evidence included) with genetic_association score >= 0.7 (54 genes), for every large disease (D12). Column `mendelian` marks the GenCC or ClinGen Definitive or Strong genes of MONDO:0005575 and its MONDO descendants; those below the cut are kept too, with no score."
       },
       "treatments": {
         "path": "data/diseases/checklists/colorectal_cancer/treatments.tsv",
         "status": "imported",
-        "row_count": 17,
-        "unique_item_count": 17,
-        "source": "chembl"
+        "row_count": 16,
+        "unique_item_count": 16,
+        "source": "chembl",
+        "dropped": [
+          {
+            "rule": "diagnostic_agent_only",
+            "decision": "D13",
+            "count": 1,
+            "rows": 1,
+            "items": [
+              "CHEMBL2108157 VOTUMUMAB"
+            ]
+          }
+        ]
       },
       "steps": {
         "path": "data/diseases/checklists/colorectal_cancer/steps.tsv",
@@ -510,79 +1004,6 @@
         "dismech_match": "exact"
       }
     },
-    "cholera": {
-      "name": "Cholera",
-      "mondo_id": "MONDO:0015766",
-      "symptoms": {
-        "path": "data/diseases/checklists/cholera/symptoms.tsv",
-        "status": "imported",
-        "row_count": 33,
-        "unique_item_count": 33,
-        "source": "hpo"
-      },
-      "genes": {
-        "path": "data/diseases/checklists/cholera/genes.tsv",
-        "status": "no_good_import",
-        "row_count": 0,
-        "unique_item_count": 0,
-        "source": "opentargets",
-        "opentargets_id": "MONDO_0015766",
-        "note": "No Definitive or Strong Mendelian gene-disease validity records in GenCC or ClinGen for MONDO:0015766 or its MONDO descendants, and Open Targets 26.09 has no disease MONDO_0015766."
-      },
-      "treatments": {
-        "path": "data/diseases/checklists/cholera/treatments.tsv",
-        "status": "imported",
-        "row_count": 4,
-        "unique_item_count": 4,
-        "source": "chembl"
-      },
-      "steps": {
-        "path": "data/diseases/checklists/cholera/steps.tsv",
-        "status": "imported",
-        "row_count": 9,
-        "unique_item_count": 9,
-        "source": "dismech",
-        "dismech_file": "Cholera.yaml",
-        "dismech_match": "exact"
-      }
-    },
-    "hiv_infectious_disease": {
-      "name": "HIV infectious disease",
-      "mondo_id": "MONDO:0005109",
-      "symptoms": {
-        "path": "data/diseases/checklists/hiv_infectious_disease/symptoms.tsv",
-        "status": "imported",
-        "row_count": 8,
-        "unique_item_count": 8,
-        "source": "hpo"
-      },
-      "genes": {
-        "path": "data/diseases/checklists/hiv_infectious_disease/genes.tsv",
-        "status": "no_good_import",
-        "row_count": 0,
-        "unique_item_count": 0,
-        "source": "opentargets",
-        "opentargets_id": "MONDO_0005109",
-        "note": "No Definitive or Strong Mendelian gene-disease validity records in GenCC or ClinGen for MONDO:0005109 or its MONDO descendants, so genes are Open Targets 26.09 targets of MONDO_0005109 (HIV infectious disease, indirect evidence included) with genetic_association score >= 0.7. Open Targets has no target at or above the cut either."
-      },
-      "treatments": {
-        "path": "data/diseases/checklists/hiv_infectious_disease/treatments.tsv",
-        "status": "imported",
-        "row_count": 41,
-        "unique_item_count": 41,
-        "source": "chembl"
-      },
-      "steps": {
-        "path": "data/diseases/checklists/hiv_infectious_disease/steps.tsv",
-        "status": "imported",
-        "row_count": 10,
-        "unique_item_count": 10,
-        "source": "dismech",
-        "dismech_file": "Acquired_Immunodeficiency_Syndrome.yaml",
-        "dismech_match": "subtype",
-        "note": "DisMech has no exact file for MONDO:0005109; imported closest DisMech subtype Acquired_Immunodeficiency_Syndrome.yaml (MONDO:0012268)."
-      }
-    },
     "malaria": {
       "name": "Malaria",
       "mondo_id": "MONDO:0005136",
@@ -605,9 +1026,21 @@
       "treatments": {
         "path": "data/diseases/checklists/malaria/treatments.tsv",
         "status": "imported",
-        "row_count": 20,
-        "unique_item_count": 20,
-        "source": "chembl"
+        "row_count": 18,
+        "unique_item_count": 18,
+        "source": "chembl",
+        "dropped": [
+          {
+            "rule": "dailymed_label_only",
+            "decision": "D6",
+            "count": 2,
+            "rows": 2,
+            "items": [
+              "CHEMBL1294 QUINIDINE",
+              "CHEMBL439 SULFADIAZINE"
+            ]
+          }
+        ]
       },
       "steps": {
         "path": "data/diseases/checklists/malaria/steps.tsv",
@@ -625,9 +1058,38 @@
       "symptoms": {
         "path": "data/diseases/checklists/cystic_fibrosis/symptoms.tsv",
         "status": "imported",
-        "row_count": 84,
-        "unique_item_count": 69,
-        "source": "hpo"
+        "row_count": 68,
+        "unique_item_count": 53,
+        "source": "hpo",
+        "dropped": [
+          {
+            "rule": "own_syndrome_subtype",
+            "decision": "D4, D6",
+            "count": 16,
+            "rows": 16,
+            "items": [
+              "HP:0000047 Hypospadias",
+              "HP:0000049 Shawl scrotum",
+              "HP:0000100 Nephrotic syndrome",
+              "HP:0000316 Hypertelorism",
+              "HP:0000347 Micrognathia",
+              "HP:0000400 Macrotia",
+              "HP:0000431 Wide nasal bridge",
+              "HP:0000490 Deeply set eye",
+              "HP:0000506 Telecanthus",
+              "HP:0000807 Glanular hypospadias",
+              "HP:0001249 Intellectual disability",
+              "HP:0001877 Abnormal erythrocyte morphology",
+              "HP:0001889 Megaloblastic anemia",
+              "HP:0002007 Frontal bossing",
+              "HP:0004826 Folate-unresponsive megaloblastic anemia",
+              "HP:0005263 Gastritis"
+            ],
+            "because": {
+              "MONDO:0009062": "MONDO:0009062 cystic fibrosis-gastritis-megaloblastic anemia syndrome: a distinct syndrome, not CFTR"
+            }
+          }
+        ]
       },
       "genes": {
         "path": "data/diseases/checklists/cystic_fibrosis/genes.tsv",
@@ -639,9 +1101,20 @@
       "treatments": {
         "path": "data/diseases/checklists/cystic_fibrosis/treatments.tsv",
         "status": "imported",
-        "row_count": 12,
-        "unique_item_count": 12,
-        "source": "chembl"
+        "row_count": 11,
+        "unique_item_count": 11,
+        "source": "chembl",
+        "dropped": [
+          {
+            "rule": "dailymed_label_only",
+            "decision": "D6",
+            "count": 1,
+            "rows": 1,
+            "items": [
+              "CHEMBL1550 PHYTONADIONE"
+            ]
+          }
+        ]
       },
       "steps": {
         "path": "data/diseases/checklists/cystic_fibrosis/steps.tsv",
@@ -789,83 +1262,45 @@
         "dismech_match": "exact"
       }
     },
-    "pulmonary_fibrosis": {
-      "name": "Pulmonary fibrosis",
-      "mondo_id": "MONDO:0002771",
-      "symptoms": {
-        "path": "data/diseases/checklists/pulmonary_fibrosis/symptoms.tsv",
-        "status": "imported",
-        "row_count": 96,
-        "unique_item_count": 49,
-        "source": "hpo"
-      },
-      "genes": {
-        "path": "data/diseases/checklists/pulmonary_fibrosis/genes.tsv",
-        "status": "imported",
-        "row_count": 7,
-        "unique_item_count": 7,
-        "source": "gencc+clingen"
-      },
-      "treatments": {
-        "path": "data/diseases/checklists/pulmonary_fibrosis/treatments.tsv",
-        "status": "imported",
-        "row_count": 1,
-        "unique_item_count": 1,
-        "source": "chembl"
-      },
-      "steps": {
-        "path": "data/diseases/checklists/pulmonary_fibrosis/steps.tsv",
-        "status": "no_good_import",
-        "row_count": 0,
-        "unique_item_count": 0,
-        "source": "dismech",
-        "note": "DisMech (commit 6785e66) has no file named for MONDO:0002771, and no subtype's file is named for it in SMALL_DISMECH_SUBTYPES (scripts/diseases/build_disease_data.py)."
-      }
-    },
-    "pulmonary_emphysema": {
-      "name": "Pulmonary emphysema",
-      "mondo_id": "MONDO:0004849",
-      "symptoms": {
-        "path": "data/diseases/checklists/pulmonary_emphysema/symptoms.tsv",
-        "status": "imported",
-        "row_count": 18,
-        "unique_item_count": 16,
-        "source": "hpo"
-      },
-      "genes": {
-        "path": "data/diseases/checklists/pulmonary_emphysema/genes.tsv",
-        "status": "imported",
-        "row_count": 1,
-        "unique_item_count": 1,
-        "source": "opentargets",
-        "opentargets_id": "MONDO_0004849",
-        "note": "No Definitive or Strong Mendelian gene-disease validity records in GenCC or ClinGen for MONDO:0004849 or its MONDO descendants, so genes are Open Targets 26.09 targets of MONDO_0004849 (pulmonary emphysema, indirect evidence included) with genetic_association score >= 0.7."
-      },
-      "treatments": {
-        "path": "data/diseases/checklists/pulmonary_emphysema/treatments.tsv",
-        "status": "imported",
-        "row_count": 12,
-        "unique_item_count": 12,
-        "source": "chembl"
-      },
-      "steps": {
-        "path": "data/diseases/checklists/pulmonary_emphysema/steps.tsv",
-        "status": "no_good_import",
-        "row_count": 0,
-        "unique_item_count": 0,
-        "source": "dismech",
-        "note": "DisMech (commit 6785e66) has no file named for MONDO:0004849, and no subtype's file is named for it in SMALL_DISMECH_SUBTYPES (scripts/diseases/build_disease_data.py)."
-      }
-    },
     "copd": {
       "name": "Chronic obstructive pulmonary disease",
       "mondo_id": "MONDO:0005002",
       "symptoms": {
         "path": "data/diseases/checklists/copd/symptoms.tsv",
         "status": "imported",
-        "row_count": 57,
-        "unique_item_count": 40,
-        "source": "hpo"
+        "row_count": 39,
+        "unique_item_count": 25,
+        "source": "hpo",
+        "dropped": [
+          {
+            "rule": "own_syndrome_subtype",
+            "decision": "D4, D6",
+            "count": 15,
+            "rows": 18,
+            "items": [
+              "HP:0000961 Cyanosis",
+              "HP:0001508 Failure to thrive",
+              "HP:0001555 Asymmetry of the thorax",
+              "HP:0001649 Tachycardia",
+              "HP:0002098 Respiratory distress",
+              "HP:0006539 Bronchial cartilage hypoplasia",
+              "HP:0010978 Abnormality of immune system physiology",
+              "HP:0011968 Feeding difficulties",
+              "HP:0012092 Abnormality of exocrine pancreas physiology",
+              "HP:0012236 Elevated sweat chloride",
+              "HP:0030680 Abnormal cardiovascular system morphology",
+              "HP:0100501 Recurrent bronchiolitis",
+              "HP:0100750 Atelectasis",
+              "HP:6000012 Mediastinal shift",
+              "HP:6000100 Hyperpolarized transepithelial nasal potential difference"
+            ],
+            "because": {
+              "MONDO:0007536": "MONDO:0007536 congenital lobar emphysema: a congenital anomaly",
+              "MONDO:0008887": "MONDO:0008887 bronchiectasis with or without elevated sweat chloride 1 (SCNN1B): its own syndrome",
+              "MONDO:0013087": "MONDO:0013087 bronchiectasis with or without elevated sweat chloride 2 (SCNN1A): its own syndrome"
+            }
+          }
+        ]
       },
       "genes": {
         "path": "data/diseases/checklists/copd/genes.tsv",
@@ -879,9 +1314,20 @@
       "treatments": {
         "path": "data/diseases/checklists/copd/treatments.tsv",
         "status": "imported",
-        "row_count": 20,
-        "unique_item_count": 20,
-        "source": "chembl"
+        "row_count": 19,
+        "unique_item_count": 19,
+        "source": "chembl",
+        "dropped": [
+          {
+            "rule": "dailymed_label_only",
+            "decision": "D6",
+            "count": 1,
+            "rows": 1,
+            "items": [
+              "CHEMBL605846 OLODATEROL"
+            ]
+          }
+        ]
       },
       "steps": {
         "path": "data/diseases/checklists/copd/steps.tsv",
@@ -891,42 +1337,6 @@
         "source": "dismech",
         "dismech_file": "Chronic_Obstructive_Pulmonary_Disease.yaml",
         "dismech_match": "exact"
-      }
-    },
-    "atherosclerosis": {
-      "name": "Atherosclerosis",
-      "mondo_id": "MONDO:0005311",
-      "symptoms": {
-        "path": "data/diseases/checklists/atherosclerosis/symptoms.tsv",
-        "status": "no_good_import",
-        "row_count": 0,
-        "unique_item_count": 0,
-        "source": "hpo",
-        "note": "No phenotype-aspect rows in HPO phenotype.hpoa (2026-12-09) for MONDO:0005311 or its MONDO descendants; HPO annotates OMIM/ORPHA/DECIPHER rare/Mendelian diseases rather than common complex or infectious diseases. No DisMech file to fall back on."
-      },
-      "genes": {
-        "path": "data/diseases/checklists/atherosclerosis/genes.tsv",
-        "status": "imported",
-        "row_count": 59,
-        "unique_item_count": 59,
-        "source": "opentargets",
-        "opentargets_id": "MONDO_0005311",
-        "note": "No Definitive or Strong Mendelian gene-disease validity records in GenCC or ClinGen for MONDO:0005311 or its MONDO descendants, so genes are Open Targets 26.09 targets of MONDO_0005311 (atherosclerosis, indirect evidence included) with genetic_association score >= 0.7."
-      },
-      "treatments": {
-        "path": "data/diseases/checklists/atherosclerosis/treatments.tsv",
-        "status": "imported",
-        "row_count": 7,
-        "unique_item_count": 7,
-        "source": "chembl"
-      },
-      "steps": {
-        "path": "data/diseases/checklists/atherosclerosis/steps.tsv",
-        "status": "no_good_import",
-        "row_count": 0,
-        "unique_item_count": 0,
-        "source": "dismech",
-        "note": "DisMech (commit 6785e66) has no file named for MONDO:0005311, and no subtype's file is named for it in SMALL_DISMECH_SUBTYPES (scripts/diseases/build_disease_data.py)."
       }
     },
     "duchenne_muscular_dystrophy": {
@@ -961,116 +1371,6 @@
         "source": "dismech",
         "dismech_file": "Duchenne_Muscular_Dystrophy.yaml",
         "dismech_match": "exact"
-      }
-    },
-    "influenza": {
-      "name": "Influenza",
-      "mondo_id": "MONDO:0005812",
-      "symptoms": {
-        "path": "data/diseases/checklists/influenza/symptoms.tsv",
-        "status": "imported",
-        "row_count": 40,
-        "unique_item_count": 40,
-        "source": "hpo"
-      },
-      "genes": {
-        "path": "data/diseases/checklists/influenza/genes.tsv",
-        "status": "no_good_import",
-        "row_count": 0,
-        "unique_item_count": 0,
-        "source": "opentargets",
-        "opentargets_id": "MONDO_0005812",
-        "note": "No Definitive or Strong Mendelian gene-disease validity records in GenCC or ClinGen for MONDO:0005812 or its MONDO descendants, and Open Targets 26.09 has no disease MONDO_0005812."
-      },
-      "treatments": {
-        "path": "data/diseases/checklists/influenza/treatments.tsv",
-        "status": "imported",
-        "row_count": 20,
-        "unique_item_count": 20,
-        "source": "chembl"
-      },
-      "steps": {
-        "path": "data/diseases/checklists/influenza/steps.tsv",
-        "status": "imported",
-        "row_count": 7,
-        "unique_item_count": 7,
-        "source": "dismech",
-        "dismech_file": "Influenza.yaml",
-        "dismech_match": "exact"
-      }
-    },
-    "measles": {
-      "name": "Measles",
-      "mondo_id": "MONDO:0004619",
-      "symptoms": {
-        "path": "data/diseases/checklists/measles/symptoms.tsv",
-        "status": "imported",
-        "row_count": 9,
-        "unique_item_count": 9,
-        "source": "dismech",
-        "note": "HPO phenotype.hpoa (2026-12-09) has no rows for MONDO:0004619 or its MONDO descendants, so symptoms are the HPO-coded phenotypes of DisMech Measles.yaml."
-      },
-      "genes": {
-        "path": "data/diseases/checklists/measles/genes.tsv",
-        "status": "no_good_import",
-        "row_count": 0,
-        "unique_item_count": 0,
-        "source": "opentargets",
-        "opentargets_id": "MONDO_0004619",
-        "note": "No Definitive or Strong Mendelian gene-disease validity records in GenCC or ClinGen for MONDO:0004619 or its MONDO descendants, so genes are Open Targets 26.09 targets of MONDO_0004619 (measles, indirect evidence included) with genetic_association score >= 0.7. Open Targets has no target at or above the cut either."
-      },
-      "treatments": {
-        "path": "data/diseases/checklists/measles/treatments.tsv",
-        "status": "imported",
-        "row_count": 1,
-        "unique_item_count": 1,
-        "source": "chembl"
-      },
-      "steps": {
-        "path": "data/diseases/checklists/measles/steps.tsv",
-        "status": "imported",
-        "row_count": 6,
-        "unique_item_count": 6,
-        "source": "dismech",
-        "dismech_file": "Measles.yaml",
-        "dismech_match": "exact"
-      }
-    },
-    "poliomyelitis": {
-      "name": "Poliomyelitis",
-      "mondo_id": "MONDO:0017373",
-      "symptoms": {
-        "path": "data/diseases/checklists/poliomyelitis/symptoms.tsv",
-        "status": "imported",
-        "row_count": 70,
-        "unique_item_count": 62,
-        "source": "hpo"
-      },
-      "genes": {
-        "path": "data/diseases/checklists/poliomyelitis/genes.tsv",
-        "status": "no_good_import",
-        "row_count": 0,
-        "unique_item_count": 0,
-        "source": "opentargets",
-        "opentargets_id": "MONDO_0017373",
-        "note": "No Definitive or Strong Mendelian gene-disease validity records in GenCC or ClinGen for MONDO:0017373 or its MONDO descendants, so genes are Open Targets 26.09 targets of MONDO_0017373 (poliomyelitis, indirect evidence included) with genetic_association score >= 0.7. Open Targets has no target at or above the cut either."
-      },
-      "treatments": {
-        "path": "data/diseases/checklists/poliomyelitis/treatments.tsv",
-        "status": "imported",
-        "row_count": 2,
-        "unique_item_count": 2,
-        "source": "chembl"
-      },
-      "steps": {
-        "path": "data/diseases/checklists/poliomyelitis/steps.tsv",
-        "status": "imported",
-        "row_count": 6,
-        "unique_item_count": 6,
-        "source": "dismech",
-        "dismech_file": "Paralytic_Poliomyelitis.yaml",
-        "dismech_match": "subtype",
-        "note": "DisMech has no exact file for MONDO:0017373; imported closest DisMech subtype Paralytic_Poliomyelitis.yaml (MONDO:0000341)."
       }
     },
     "smith_magenis_syndrome": {
@@ -1113,9 +1413,90 @@
       "symptoms": {
         "path": "data/diseases/checklists/neurofibromatosis_type_1/symptoms.tsv",
         "status": "imported",
-        "row_count": 386,
-        "unique_item_count": 230,
-        "source": "hpo"
+        "row_count": 313,
+        "unique_item_count": 162,
+        "source": "hpo",
+        "dropped": [
+          {
+            "rule": "own_syndrome_subtype",
+            "decision": "D4, D6",
+            "count": 68,
+            "rows": 73,
+            "items": [
+              "HP:0000179 Thick lower lip vermilion",
+              "HP:0000219 Thin upper lip vermilion",
+              "HP:0000267 Cranial asymmetry",
+              "HP:0000271 Abnormality of the face",
+              "HP:0000337 Broad forehead",
+              "HP:0000455 Broad nasal tip",
+              "HP:0000486 Strabismus",
+              "HP:0000490 Deeply set eye",
+              "HP:0000529 Progressive visual loss",
+              "HP:0000609 Optic nerve hypoplasia",
+              "HP:0000610 Abnormal choroid morphology",
+              "HP:0000618 Blindness",
+              "HP:0000708 Atypical behavior",
+              "HP:0000736 Short attention span",
+              "HP:0000750 Delayed speech and language development",
+              "HP:0000766 Abnormal sternum morphology",
+              "HP:0000925 Abnormality of the vertebral column",
+              "HP:0000935 Thickened cortex of long bones",
+              "HP:0000939 Osteoporosis",
+              "HP:0001034 Hypermelanotic macule",
+              "HP:0001072 Thickened skin",
+              "HP:0001271 Polyneuropathy",
+              "HP:0001290 Generalized hypotonia",
+              "HP:0001297 Stroke",
+              "HP:0001511 Fetal growth restriction",
+              "HP:0001520 Large for gestational age",
+              "HP:0001641 Abnormal pulmonary valve morphology",
+              "HP:0002011 Morphological central nervous system abnormality",
+              "HP:0002076 Migraine",
+              "HP:0002088 Abnormal lung morphology",
+              "HP:0002092 Pulmonary arterial hypertension",
+              "HP:0002360 Sleep disturbance",
+              "HP:0002463 Language impairment",
+              "HP:0002797 Osteolysis",
+              "HP:0002863 Myelodysplasia",
+              "HP:0002979 Bowing of the legs",
+              "HP:0003001 Glomus jugular tumor",
+              "HP:0003165 Elevated circulating parathyroid hormone level",
+              "HP:0004562 Beaking of vertebral bodies T12-L3",
+              "HP:0004944 Dilatation of the cerebral artery",
+              "HP:0005280 Depressed nasal bridge",
+              "HP:0005616 Accelerated skeletal maturation",
+              "HP:0006610 Wide intermamillary distance",
+              "HP:0007183 Focal T2 hyperintense basal ganglia lesion",
+              "HP:0007236 Recurrent subcortical infarcts",
+              "HP:0007359 Focal-onset seizure",
+              "HP:0007524 Atypical neurofibromatosis",
+              "HP:0008058 Aplasia/Hypoplasia of the optic nerve",
+              "HP:0010796 Brainstem glioma",
+              "HP:0011098 Speech apraxia",
+              "HP:0011442 Abnormal central motor function",
+              "HP:0012492 Cerebral artery stenosis",
+              "HP:0012531 Pain",
+              "HP:0012741 Unilateral cryptorchidism",
+              "HP:0012760 Reduced social reciprocity",
+              "HP:0025105 Nevus anemicus",
+              "HP:0030666 Retinal neovascularization",
+              "HP:0030680 Abnormal cardiovascular system morphology",
+              "HP:0030692 Brain neoplasm",
+              "HP:0031023 Multiple mucosal neuromas",
+              "HP:0032458 Narrowing of medullary canal",
+              "HP:0100252 Diaphyseal dysplasia",
+              "HP:0100543 Cognitive impairment",
+              "HP:0100585 Telangiectasia of the skin",
+              "HP:0100775 Dural ectasia",
+              "HP:0100817 Renovascular hypertension",
+              "HP:0200034 Papule",
+              "HP:3000062 Abnormal internal carotid artery morphology"
+            ],
+            "because": {
+              "MONDO:0013357": "MONDO:0013357 17q11 microdeletion syndrome: a contiguous-gene deletion syndrome"
+            }
+          }
+        ]
       },
       "genes": {
         "path": "data/diseases/checklists/neurofibromatosis_type_1/genes.tsv",
@@ -1172,6 +1553,278 @@
         "unique_item_count": 11,
         "source": "dismech",
         "dismech_file": "Cerebrotendinous_Xanthomatosis.yaml",
+        "dismech_match": "exact"
+      }
+    },
+    "gaucher_disease": {
+      "name": "Gaucher disease",
+      "mondo_id": "MONDO:0018150",
+      "symptoms": {
+        "path": "data/diseases/checklists/gaucher_disease/symptoms.tsv",
+        "status": "imported",
+        "row_count": 436,
+        "unique_item_count": 227,
+        "source": "hpo"
+      },
+      "genes": {
+        "path": "data/diseases/checklists/gaucher_disease/genes.tsv",
+        "status": "imported",
+        "row_count": 6,
+        "unique_item_count": 1,
+        "source": "gencc+clingen"
+      },
+      "treatments": {
+        "path": "data/diseases/checklists/gaucher_disease/treatments.tsv",
+        "status": "imported",
+        "row_count": 5,
+        "unique_item_count": 5,
+        "source": "chembl"
+      },
+      "steps": {
+        "path": "data/diseases/checklists/gaucher_disease/steps.tsv",
+        "status": "imported",
+        "row_count": 21,
+        "unique_item_count": 21,
+        "source": "dismech",
+        "dismech_file": "Gaucher_Disease.yaml",
+        "dismech_match": "exact"
+      }
+    },
+    "fabry_disease": {
+      "name": "Fabry disease",
+      "mondo_id": "MONDO:0010526",
+      "symptoms": {
+        "path": "data/diseases/checklists/fabry_disease/symptoms.tsv",
+        "status": "imported",
+        "row_count": 109,
+        "unique_item_count": 91,
+        "source": "hpo"
+      },
+      "genes": {
+        "path": "data/diseases/checklists/fabry_disease/genes.tsv",
+        "status": "imported",
+        "row_count": 1,
+        "unique_item_count": 1,
+        "source": "gencc+clingen"
+      },
+      "treatments": {
+        "path": "data/diseases/checklists/fabry_disease/treatments.tsv",
+        "status": "imported",
+        "row_count": 4,
+        "unique_item_count": 4,
+        "source": "chembl"
+      },
+      "steps": {
+        "path": "data/diseases/checklists/fabry_disease/steps.tsv",
+        "status": "imported",
+        "row_count": 18,
+        "unique_item_count": 18,
+        "source": "dismech",
+        "dismech_file": "Fabry_Disease.yaml",
+        "dismech_match": "exact"
+      }
+    },
+    "alpha_mannosidosis": {
+      "name": "alpha-mannosidosis",
+      "mondo_id": "MONDO:0009561",
+      "symptoms": {
+        "path": "data/diseases/checklists/alpha_mannosidosis/symptoms.tsv",
+        "status": "imported",
+        "row_count": 217,
+        "unique_item_count": 151,
+        "source": "hpo"
+      },
+      "genes": {
+        "path": "data/diseases/checklists/alpha_mannosidosis/genes.tsv",
+        "status": "imported",
+        "row_count": 1,
+        "unique_item_count": 1,
+        "source": "gencc+clingen"
+      },
+      "treatments": {
+        "path": "data/diseases/checklists/alpha_mannosidosis/treatments.tsv",
+        "status": "imported",
+        "row_count": 1,
+        "unique_item_count": 1,
+        "source": "chembl"
+      },
+      "steps": {
+        "path": "data/diseases/checklists/alpha_mannosidosis/steps.tsv",
+        "status": "imported",
+        "row_count": 5,
+        "unique_item_count": 5,
+        "source": "dismech",
+        "dismech_file": "Alpha_Mannosidosis.yaml",
+        "dismech_match": "exact"
+      }
+    },
+    "achondroplasia": {
+      "name": "achondroplasia",
+      "mondo_id": "MONDO:0007037",
+      "symptoms": {
+        "path": "data/diseases/checklists/achondroplasia/symptoms.tsv",
+        "status": "imported",
+        "row_count": 83,
+        "unique_item_count": 70,
+        "source": "hpo"
+      },
+      "genes": {
+        "path": "data/diseases/checklists/achondroplasia/genes.tsv",
+        "status": "imported",
+        "row_count": 1,
+        "unique_item_count": 1,
+        "source": "gencc+clingen"
+      },
+      "treatments": {
+        "path": "data/diseases/checklists/achondroplasia/treatments.tsv",
+        "status": "imported",
+        "row_count": 1,
+        "unique_item_count": 1,
+        "source": "chembl"
+      },
+      "steps": {
+        "path": "data/diseases/checklists/achondroplasia/steps.tsv",
+        "status": "imported",
+        "row_count": 11,
+        "unique_item_count": 11,
+        "source": "dismech",
+        "dismech_file": "Achondroplasia.yaml",
+        "dismech_match": "exact"
+      }
+    },
+    "rett_syndrome": {
+      "name": "Rett syndrome",
+      "mondo_id": "MONDO:0010726",
+      "symptoms": {
+        "path": "data/diseases/checklists/rett_syndrome/symptoms.tsv",
+        "status": "imported",
+        "row_count": 68,
+        "unique_item_count": 59,
+        "source": "hpo"
+      },
+      "genes": {
+        "path": "data/diseases/checklists/rett_syndrome/genes.tsv",
+        "status": "imported",
+        "row_count": 1,
+        "unique_item_count": 1,
+        "source": "gencc+clingen"
+      },
+      "treatments": {
+        "path": "data/diseases/checklists/rett_syndrome/treatments.tsv",
+        "status": "imported",
+        "row_count": 1,
+        "unique_item_count": 1,
+        "source": "chembl"
+      },
+      "steps": {
+        "path": "data/diseases/checklists/rett_syndrome/steps.tsv",
+        "status": "imported",
+        "row_count": 10,
+        "unique_item_count": 10,
+        "source": "dismech",
+        "dismech_file": "Rett_Syndrome.yaml",
+        "dismech_match": "exact"
+      }
+    },
+    "adrenoleukodystrophy": {
+      "name": "adrenoleukodystrophy",
+      "mondo_id": "MONDO:0018544",
+      "symptoms": {
+        "path": "data/diseases/checklists/adrenoleukodystrophy/symptoms.tsv",
+        "status": "imported",
+        "row_count": 166,
+        "unique_item_count": 131,
+        "source": "hpo"
+      },
+      "genes": {
+        "path": "data/diseases/checklists/adrenoleukodystrophy/genes.tsv",
+        "status": "imported",
+        "row_count": 2,
+        "unique_item_count": 1,
+        "source": "gencc+clingen"
+      },
+      "treatments": {
+        "path": "data/diseases/checklists/adrenoleukodystrophy/treatments.tsv",
+        "status": "imported",
+        "row_count": 1,
+        "unique_item_count": 1,
+        "source": "chembl"
+      },
+      "steps": {
+        "path": "data/diseases/checklists/adrenoleukodystrophy/steps.tsv",
+        "status": "imported",
+        "row_count": 10,
+        "unique_item_count": 10,
+        "source": "dismech",
+        "dismech_file": "adrenoleukodystrophy.yaml",
+        "dismech_match": "exact"
+      }
+    },
+    "cystinosis": {
+      "name": "cystinosis",
+      "mondo_id": "MONDO:0016239",
+      "symptoms": {
+        "path": "data/diseases/checklists/cystinosis/symptoms.tsv",
+        "status": "imported",
+        "row_count": 215,
+        "unique_item_count": 125,
+        "source": "hpo"
+      },
+      "genes": {
+        "path": "data/diseases/checklists/cystinosis/genes.tsv",
+        "status": "imported",
+        "row_count": 4,
+        "unique_item_count": 1,
+        "source": "gencc+clingen"
+      },
+      "treatments": {
+        "path": "data/diseases/checklists/cystinosis/treatments.tsv",
+        "status": "imported",
+        "row_count": 1,
+        "unique_item_count": 1,
+        "source": "chembl"
+      },
+      "steps": {
+        "path": "data/diseases/checklists/cystinosis/steps.tsv",
+        "status": "imported",
+        "row_count": 7,
+        "unique_item_count": 7,
+        "source": "dismech",
+        "dismech_file": "Cystinosis.yaml",
+        "dismech_match": "exact"
+      }
+    },
+    "friedreich_ataxia": {
+      "name": "Friedreich ataxia",
+      "mondo_id": "MONDO:0100339",
+      "symptoms": {
+        "path": "data/diseases/checklists/friedreich_ataxia/symptoms.tsv",
+        "status": "imported",
+        "row_count": 102,
+        "unique_item_count": 76,
+        "source": "hpo"
+      },
+      "genes": {
+        "path": "data/diseases/checklists/friedreich_ataxia/genes.tsv",
+        "status": "imported",
+        "row_count": 2,
+        "unique_item_count": 1,
+        "source": "gencc+clingen"
+      },
+      "treatments": {
+        "path": "data/diseases/checklists/friedreich_ataxia/treatments.tsv",
+        "status": "imported",
+        "row_count": 1,
+        "unique_item_count": 1,
+        "source": "chembl"
+      },
+      "steps": {
+        "path": "data/diseases/checklists/friedreich_ataxia/steps.tsv",
+        "status": "imported",
+        "row_count": 9,
+        "unique_item_count": 9,
+        "source": "dismech",
+        "dismech_file": "Friedreich_Ataxia.yaml",
         "dismech_match": "exact"
       }
     }

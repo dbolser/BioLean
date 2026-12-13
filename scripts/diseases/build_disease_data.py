@@ -79,6 +79,55 @@ CHEMBL_KNOWN_BAD_INDICATIONS: dict[tuple[str, str], str] = {
     ("CHEMBL866", "D009103"): "mycophenolic acid for MS cites only FDA label 214962, the fingolimod (Tascenso ODT) label",
 }
 
+# Checklist rules from Dan's decisions of 2026-12-13 (TODO.md, "Decided (Dan, 2026-12-13)"). Each rule is a named
+# filter; what it drops is listed in the manifest under the checklist's "dropped", never left out silently. Join links
+# already in a model stay there: only the checklist, the share's denominator, changes.
+RULE_OWN_SYNDROME = "own_syndrome_subtype"  # D4, D6
+RULE_DAILYMED_ONLY = "dailymed_label_only"  # D6
+RULE_DIAGNOSTIC_AGENT = "diagnostic_agent_only"  # D13
+
+# D4, D6: MONDO subtypes of a disease that are their own syndrome (an atypical monogenic syndrome, a contiguous-gene
+# deletion syndrome, a congenital anomaly), as disease -> {subtype: reason}. HPO rows annotated to one of these (or to
+# a MONDO descendant of one) are dropped, so a symptom annotated only to them leaves the checklist. Checked at build
+# time: each subtype must be a MONDO descendant of its disease. Picked by hand from every checklist's subtype rows
+# (2026-12-13); the Parkinson's eight are the ones D4 names (docs/g3-joins.md, "Step out").
+OWN_SYNDROME_SUBTYPES: dict[str, dict[str, str]] = {
+    "MONDO:0005180": {  # Parkinson disease
+        "MONDO:0011706": "Kufor-Rakeb syndrome (ATP13A2, PARK9): atypical, with pyramidal signs and gaze palsy",
+        "MONDO:0017809": "CLN12 disease (ATP13A2): a neuronal ceroid lipofuscinosis",
+        "MONDO:0013060": "PLA2G6-associated neurodegeneration (PARK14): dystonia-parkinsonism with ataxia",
+        "MONDO:0009830": "FBXO7 parkinsonian-pyramidal syndrome (PARK15)",
+        "MONDO:0014231": "DNAJC6 atypical juvenile parkinsonism (PARK19A): seizures, intellectual disability",
+        "MONDO:0014233": "SYNJ1 early-onset parkinsonism (PARK20): seizures, gaze palsy",
+        "MONDO:0014796": "VPS13C early-onset parkinsonism (PARK23): rapid course, cognitive decline",
+        "MONDO:0957576": "PTRHD1 parkinsonism with impaired intellectual development (PARK25)",
+    },
+    "MONDO:0008383": {  # rheumatoid arthritis
+        "MONDO:0019436": "psoriasis-related juvenile idiopathic arthritis: psoriatic signs (nail pits, dactylitis)",
+    },
+    "MONDO:0005575": {  # colorectal cancer
+        "MONDO:0008018": "Muir-Torre syndrome: sebaceous skin tumours",
+    },
+    "MONDO:0005010": {  # coronary artery disease
+        "MONDO:0016081": "coronary arterial fistula: a congenital anomaly, not atherosclerotic disease",
+    },
+    "MONDO:0009061": {  # cystic fibrosis
+        "MONDO:0009062": "cystic fibrosis-gastritis-megaloblastic anemia syndrome: a distinct syndrome, not CFTR",
+    },
+    "MONDO:0018975": {  # neurofibromatosis type 1
+        "MONDO:0013357": "17q11 microdeletion syndrome: a contiguous-gene deletion syndrome",
+    },
+    "MONDO:0005002": {  # chronic obstructive pulmonary disease
+        "MONDO:0007536": "congenital lobar emphysema: a congenital anomaly",
+        "MONDO:0008887": "bronchiectasis with or without elevated sweat chloride 1 (SCNN1B): its own syndrome",
+        "MONDO:0013087": "bronchiectasis with or without elevated sweat chloride 2 (SCNN1A): its own syndrome",
+        "MONDO:0013112": "bronchiectasis with or without elevated sweat chloride 3 (SCNN1G): its own syndrome",
+    },
+}
+
+# D13: a drug whose every ChEMBL mechanism is this one (an imaging agent) can never act on a step.
+CHEMBL_DIAGNOSTIC_MECHANISM = "Diagnostic agent"
+
 # Open Targets Platform (G3.1b): genes for diseases with no Mendelian GenCC/ClinGen record.
 # The cut is on the genetic_association datatype score (GWAS credible sets with locus-to-gene,
 # gene burden, ClinVar, Gene2Phenotype and others, combined by Open Targets), not the overall
@@ -136,20 +185,13 @@ LARGE_DISEASES: list[tuple[str, str, str, str, str, str]] = [
 ]
 
 # Small diseases with no DisMech file of their own whose steps come from a subtype's file (G3.12b), as CAD's and
-# colorectal cancer's do. Checked at build time: the file's disease must be a MONDO descendant of the disease. Each has
-# a sibling file too (HIV wasting syndrome, postpoliomyelitis syndrome: a complication, not the disease), so no rule
-# picks the file. Pulmonary fibrosis has none: its only subtype file is graphite pneumoconiosis, and MONDO files
-# idiopathic pulmonary fibrosis under interstitial lung disease, not pulmonary fibrosis.
-SMALL_DISMECH_SUBTYPES: dict[str, str] = {
-    "hiv_infectious_disease": "Acquired_Immunodeficiency_Syndrome.yaml",  # AIDS, MONDO:0012268
-    "poliomyelitis": "Paralytic_Poliomyelitis.yaml",  # MONDO:0000341
-}
+# colorectal cancer's do. Checked at build time: the file's disease must be a MONDO descendant of the disease. HIV
+# (AIDS) and poliomyelitis (paralytic poliomyelitis) used this until D3 swapped them off the small list.
+SMALL_DISMECH_SUBTYPES: dict[str, str] = {}
 
 # Diseases named in A-level biology (AQA 7402 / OCR A H420), excluding the 6
 # already in LARGE_DISEASES (type 1 & 2 diabetes, asthma, CAD, TB, colorectal cancer).
 ALEVEL_DISEASES: list[tuple[str, str, str]] = [
-    ("cholera", "Cholera", "MONDO:0015766"),
-    ("hiv_infectious_disease", "HIV infectious disease", "MONDO:0005109"),
     ("malaria", "Malaria", "MONDO:0005136"),
     ("cystic_fibrosis", "Cystic fibrosis", "MONDO:0009061"),
     ("sickle_cell_disease", "Sickle cell disease", "MONDO:0011382"),
@@ -158,17 +200,24 @@ ALEVEL_DISEASES: list[tuple[str, str, str]] = [
     ("huntington_disease", "Huntington disease", "MONDO:0007739"),
     ("red_green_color_blindness", "Red-green color blindness", "MONDO:0010564"),
     ("lactose_intolerance", "Lactose intolerance", "MONDO:0100345"),
-    ("pulmonary_fibrosis", "Pulmonary fibrosis", "MONDO:0002771"),
-    ("pulmonary_emphysema", "Pulmonary emphysema", "MONDO:0004849"),
     ("copd", "Chronic obstructive pulmonary disease", "MONDO:0005002"),
-    ("atherosclerosis", "Atherosclerosis", "MONDO:0005311"),
     ("tay_sachs_disease", "Tay-Sachs disease", "MONDO:0010100"),
     ("duchenne_muscular_dystrophy", "Duchenne muscular dystrophy", "MONDO:0010679"),
     ("down_syndrome", "Down syndrome", "MONDO:0008608"),
-    ("influenza", "Influenza", "MONDO:0005812"),
-    ("measles", "Measles", "MONDO:0004619"),
-    ("poliomyelitis", "Poliomyelitis", "MONDO:0017373"),
 ]
+
+# D3 (Dan, 2026-12-13): A-level diseases taken off the small list because they can never have all four checklists.
+# Each is replaced by the next single-gene disease with a DisMech file whose four checklists are all imported.
+ALEVEL_SWAPPED_OUT: dict[str, tuple[str, str, str]] = {
+    "cholera": ("Cholera", "MONDO:0015766", "an infection: no Mendelian gene, and no Open Targets record"),
+    "hiv_infectious_disease": ("HIV infectious disease", "MONDO:0005109", "an infection: no gene at the 0.7 cut"),
+    "pulmonary_fibrosis": ("Pulmonary fibrosis", "MONDO:0002771", "no DisMech file for it or a MONDO subtype"),
+    "pulmonary_emphysema": ("Pulmonary emphysema", "MONDO:0004849", "no DisMech file for it or a MONDO subtype"),
+    "atherosclerosis": ("Atherosclerosis", "MONDO:0005311", "no DisMech file and no HPO or DisMech symptoms"),
+    "influenza": ("Influenza", "MONDO:0005812", "an infection: no gene at the 0.7 cut"),
+    "measles": ("Measles", "MONDO:0004619", "an infection: no gene at the 0.7 cut"),
+    "poliomyelitis": ("Poliomyelitis", "MONDO:0017373", "an infection: no gene at the 0.7 cut"),
+}
 
 
 def fetch_to_cache(url: str, path: Path, refresh: bool = False) -> Path:
@@ -738,9 +787,14 @@ def symptom_checklist(
     return rows, source, unmapped
 
 
-def gene_checklist(src: Sources, mondo_id: str) -> tuple[list[dict[str, Any]], str, dict[str, Any] | None]:
-    """GenCC and ClinGen Definitive or Strong genes of the disease and its MONDO subtypes; else Open Targets genes
-    at or above the genetic association cut (G3.1b). Returns the rows, their source and the Open Targets answer."""
+def gene_checklist(
+    src: Sources, mondo_id: str, large: bool = False
+) -> tuple[list[dict[str, Any]], str, dict[str, Any] | None]:
+    """A small disease's genes are its GenCC and ClinGen Definitive or Strong genes (of it and its MONDO subtypes), else
+    Open Targets genes at or above the genetic association cut (G3.1b). A large disease's are the Open Targets genes
+    with the Mendelian ones marked, plus any Mendelian gene below the cut, marked too (D12). Every row's `mendelian`
+    says the gene's best GenCC or ClinGen class, or is empty. Returns the rows, their source and the Open Targets
+    answer."""
     gene_agg: dict[tuple[str, str], dict[str, Any]] = {}
     for mid in sorted(get_descendants(mondo_id, src.mondo_children)):
         scope = "exact" if mid == mondo_id else "subtype"
@@ -781,6 +835,7 @@ def gene_checklist(src: Sources, mondo_id: str) -> tuple[list[dict[str, Any]], s
             "moi": "; ".join(sorted(e["mois"])),
             "sources": "; ".join(sorted(e["sources"])),
             "submitters": "; ".join(sorted(e["submitters"])),
+            "mendelian": "Definitive" if "Definitive" in e["classifications"] else "Strong",
         }
         for e in gene_agg.values()
     ]
@@ -792,10 +847,20 @@ def gene_checklist(src: Sources, mondo_id: str) -> tuple[list[dict[str, Any]], s
             r["mondo_id"],
         )
     )
-    if rows:
+    if rows and not large:
         return rows, "gencc+clingen", None
     ot_disease = fetch_opentargets_genetic_targets(mondo_id, src.cache_dir, src.refresh)
-    return opentargets_gene_rows(ot_disease, mondo_id, src.ot_version), "opentargets", ot_disease
+    ot_rows = opentargets_gene_rows(ot_disease, mondo_id, src.ot_version)
+    if not large:
+        return ot_rows, "opentargets", ot_disease
+    best: dict[str, str] = {}  # rows are sorted Definitive first
+    for r in rows:
+        best.setdefault(r["gene_symbol"], r["mendelian"])
+    for r in ot_rows:
+        r["mendelian"] = best.get(r["gene_symbol"], "")
+    on_ot = {r["gene_symbol"] for r in ot_rows}
+    below_cut = [r for r in rows if r["gene_symbol"] not in on_ot]
+    return ot_rows + below_cut, "opentargets+mendelian" if rows else "opentargets", ot_disease
 
 
 def treatment_checklist(
@@ -848,6 +913,84 @@ def treatment_checklist(
     return rows
 
 
+def fetch_chembl_mechanisms(chembl_id: str, cache_dir: Path, refresh: bool) -> list[dict[str, Any]]:
+    """ChEMBL's mechanisms of a parent molecule, cached where `chembl_mechanisms.py` caches them."""
+    cache_path = cache_dir / "chembl" / "mechanism" / f"{chembl_id}.json"
+    if not cache_path.exists() or refresh:
+        url = f"{CHEMBL_API_BASE}/mechanism.json?parent_molecule_chembl_id={chembl_id}&limit=200"
+        req = urllib.request.Request(url, headers={"User-Agent": "BioLean/0.1 (G3.1)"})
+        with urllib.request.urlopen(req, timeout=60) as resp:
+            payload = json.loads(resp.read().decode("utf-8"))
+        cache_path.parent.mkdir(parents=True, exist_ok=True)
+        cache_path.write_text(json.dumps(payload) + "\n", encoding="utf-8")
+    return json.loads(cache_path.read_text(encoding="utf-8"))["mechanisms"]
+
+
+def dropped_entry(rule: str, decision: str, kept: list[dict[str, Any]], dropped: list[dict[str, Any]],
+                  key: str, label: str, why: dict[str, str] | None = None) -> dict[str, Any]:  # fmt: skip
+    """What a rule took off a checklist: the items no kept row still carries, and the rows removed."""
+    kept_keys = {r[key] for r in kept}
+    gone = {r[key]: r[label] for r in dropped if r[key] not in kept_keys}
+    entry: dict[str, Any] = {
+        "rule": rule,
+        "decision": decision,
+        "count": len(gone),
+        "rows": len(dropped),
+        "items": [f"{k} {v}".strip() for k, v in sorted(gone.items())],
+    }
+    if why:
+        entry["because"] = dict(sorted(why.items()))
+    return entry
+
+
+def own_syndrome_subtypes(src: Sources, mondo_id: str) -> dict[str, str]:
+    """The disease's own-syndrome subtypes (OWN_SYNDROME_SUBTYPES) and their MONDO descendants, each with its reason."""
+    subtypes = get_descendants(mondo_id, src.mondo_children) - {mondo_id}
+    out: dict[str, str] = {}
+    for sub, reason in OWN_SYNDROME_SUBTYPES.get(mondo_id, {}).items():
+        assert sub in subtypes, f"{sub} is not a MONDO subtype of {mondo_id}"
+        for d in get_descendants(sub, src.mondo_children):
+            out.setdefault(d, f"{sub} {reason}")
+    return out
+
+
+def drop_own_syndrome_symptoms(
+    rows: list[dict[str, Any]], excluded: dict[str, str]
+) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """D4, D6: drop a symptom annotated only to subtypes that are their own syndrome. A symptom that any other subtype
+    (or the disease) carries keeps all its rows, so its frequency still counts the syndromes' annotations: dropping
+    only their rows would push 6 joined Parkinson's features (Lewy bodies, cognitive impairment, ...) below g3.py's
+    frequency filter, where only a young-onset row says "occasional"."""
+    shared = {r["hpo_id"] for r in rows if r["mondo_id"] not in excluded}
+    kept = [r for r in rows if r["hpo_id"] in shared]
+    dropped = [r for r in rows if r["hpo_id"] not in shared]
+    why = {m: excluded[m] for m in {r["mondo_id"] for r in dropped}}
+    return kept, dropped_entry(RULE_OWN_SYNDROME, "D4, D6", kept, dropped, "hpo_id", "hpo_label", why)
+
+
+def drop_diagnostic_agents(
+    rows: list[dict[str, Any]], mechanisms: dict[str, list[dict[str, Any]]]
+) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """D13: drop a drug whose ChEMBL mechanisms are all "Diagnostic agent" (an imaging agent acts on no step)."""
+
+    def diagnostic(cid: str) -> bool:
+        moas = {m.get("mechanism_of_action") or "" for m in mechanisms.get(cid, [])}
+        return moas == {CHEMBL_DIAGNOSTIC_MECHANISM}
+
+    kept = [r for r in rows if not diagnostic(r["parent_molecule_chembl_id"])]
+    dropped = [r for r in rows if diagnostic(r["parent_molecule_chembl_id"])]
+    entry = dropped_entry(RULE_DIAGNOSTIC_AGENT, "D13", kept, dropped, "parent_molecule_chembl_id", "molecule_name")
+    return kept, entry
+
+
+def drop_dailymed_only_drugs(rows: list[dict[str, Any]]) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """D6: drop a drug whose only indication reference is a DailyMed label (no trial, agency, ATC or USAN record)."""
+    kept = [r for r in rows if r["ref_types"] != "DailyMed"]
+    dropped = [r for r in rows if r["ref_types"] == "DailyMed"]
+    entry = dropped_entry(RULE_DAILYMED_ONLY, "D6", kept, dropped, "parent_molecule_chembl_id", "molecule_name")
+    return kept, entry
+
+
 def step_checklist(dm_doc: dict[str, Any] | None, dismech_file: str, dismech_match: str) -> list[dict[str, Any]]:
     """One row per DisMech pathophysiology entry, in file order."""
     rows: list[dict[str, Any]] = []
@@ -876,7 +1019,7 @@ def step_checklist(dm_doc: dict[str, Any] | None, dismech_file: str, dismech_mat
 SYMPTOM_COLUMNS = ["hpo_id", "hpo_label", "database_id", "disease_name", "match_scope", "mondo_id", "frequency",
                    "onset", "evidence", "reference"]  # fmt: skip
 GENE_COLUMNS = ["gene_symbol", "hgnc_id", "mondo_id", "disease_title", "match_scope", "classification", "moi",
-                "sources", "submitters", "score"]  # fmt: skip
+                "sources", "submitters", "score", "mendelian"]  # fmt: skip
 TREATMENT_COLUMNS = ["parent_molecule_chembl_id", "molecule_name", "max_phase_for_ind", "mesh_id", "mesh_heading",
                      "efo_id", "ref_types", "refs"]  # fmt: skip
 STEP_COLUMNS = ["step_index", "name", "biological_scale", "cell_types", "locations", "biological_processes",
@@ -893,28 +1036,38 @@ def write_disease_checklists(
     dismech_match: str,
     indications: list[dict[str, Any]],
     chembl_names: dict[str, str],
+    large: bool = False,
+    write: bool = True,
 ) -> dict[str, Any]:
     """Write a disease's four checklists to `checklists/<slug>/` and return its manifest entry.
 
     `dismech_file` may be empty (no DisMech file for the disease or a MONDO subtype): the steps checklist is then
-    empty and says so, and symptoms have no DisMech fallback.
+    empty and says so, and symptoms have no DisMech fallback. With `write` false nothing is written (D3's check that a
+    candidate small disease has all four checklists).
     """
     dm_doc, dm_mondo_id = load_dismech(dismech_file, src.cache_dir, src.refresh) if dismech_file else (None, "")
     chk_dir = out_dir / "checklists" / slug
 
-    def entry(kind: str, rows: list[dict[str, Any]], unique_col: str, source: str) -> dict[str, Any]:
+    def entry(
+        kind: str, rows: list[dict[str, Any]], unique_col: str, source: str, dropped: list[dict[str, Any]] = ()
+    ) -> dict[str, Any]:
         path = chk_dir / f"{kind}.tsv"
-        write_tsv(path, CHECKLIST_COLUMNS[kind], rows)
-        return {
+        if write:
+            write_tsv(path, CHECKLIST_COLUMNS[kind], rows)
+        out = {
             "path": str(path.relative_to(REPO_ROOT)),
             "status": "imported" if rows else "no_good_import",
             "row_count": len(rows),
             "unique_item_count": len({r[unique_col] for r in rows}),
             "source": source,
         }
+        if any(d["rows"] for d in dropped):
+            out["dropped"] = [d for d in dropped if d["rows"]]
+        return out
 
     symptom_rows, symptom_source, dm_unmapped = symptom_checklist(src, mondo_id, dm_doc, dismech_file, dm_mondo_id)
-    sym_entry = entry("symptoms", symptom_rows, "hpo_id", symptom_source)
+    symptom_rows, own_syndrome = drop_own_syndrome_symptoms(symptom_rows, own_syndrome_subtypes(src, mondo_id))
+    sym_entry = entry("symptoms", symptom_rows, "hpo_id", symptom_source, [own_syndrome])
     if symptom_source == "dismech":
         sym_entry["note"] = (
             f"HPO phenotype.hpoa ({src.hpoa_version}) has no rows for {mondo_id} or its MONDO "
@@ -934,9 +1087,20 @@ def write_disease_checklists(
             + ("" if dismech_file else " No DisMech file to fall back on.")
         )
 
-    gene_rows, gene_source, ot_disease = gene_checklist(src, mondo_id)
+    gene_rows, gene_source, ot_disease = gene_checklist(src, mondo_id, large)
     gene_entry = entry("genes", gene_rows, "gene_symbol", gene_source)
-    if ot_disease is not None:
+    if large:
+        on_ot = {r["gene_symbol"] for r in gene_rows if r.get("score")}
+        gene_entry["mendelian_count"] = len({r["gene_symbol"] for r in gene_rows if r["mendelian"]})
+        gene_entry["mendelian_below_cut"] = sorted({r["gene_symbol"] for r in gene_rows if not r.get("score")})
+        gene_entry["note"] = (
+            f"Open Targets {src.ot_version} targets of {ot_disease['ot_id']} ({ot_disease['name']}, indirect evidence "
+            f"included) with genetic_association score >= {OT_GENETIC_CUT} ({len(on_ot)} genes), for every large "
+            f"disease (D12). Column `mendelian` marks the GenCC or ClinGen Definitive or Strong genes of {mondo_id} "
+            "and its MONDO descendants; those below the cut are kept too, with no score."
+            + ("" if gene_rows else " Open Targets has no target at or above the cut, and there is no Mendelian gene.")
+        )
+    elif ot_disease is not None:
         gene_entry["opentargets_id"] = ot_disease["ot_id"]
         gene_entry["note"] = (
             f"No Definitive or Strong Mendelian gene-disease validity records in GenCC "
@@ -953,7 +1117,13 @@ def write_disease_checklists(
             gene_entry["note"] += " Open Targets has no target at or above the cut either."
 
     treatment_rows = treatment_checklist(indications, chembl_names)
-    treat_entry = entry("treatments", treatment_rows, "parent_molecule_chembl_id", "chembl")
+    mechanisms = {
+        r["parent_molecule_chembl_id"]: fetch_chembl_mechanisms(r["parent_molecule_chembl_id"], src.cache_dir, src.refresh)
+        for r in treatment_rows
+    }
+    treatment_rows, diagnostic = drop_diagnostic_agents(treatment_rows, mechanisms)
+    treatment_rows, dailymed = drop_dailymed_only_drugs(treatment_rows)
+    treat_entry = entry("treatments", treatment_rows, "parent_molecule_chembl_id", "chembl", [diagnostic, dailymed])
 
     step_rows = step_checklist(dm_doc, dismech_file, dismech_match)
     step_entry = entry("steps", step_rows, "step_index", "dismech")
@@ -1082,7 +1252,7 @@ def build_all(cache_dir: Path, out_dir: Path, refresh: bool = False) -> dict[str
         )
         checklist_manifest[slug] = write_disease_checklists(
             src, out_dir, slug, display_name, mondo_id, dismech_file, dismech_match,
-            chembl_indications_by_slug[slug], chembl_names,
+            chembl_indications_by_slug[slug], chembl_names, large=True,
         )  # fmt: skip
 
     large_path = out_dir / "large.tsv"
@@ -1194,11 +1364,45 @@ def build_all(cache_dir: Path, out_dir: Path, refresh: bool = False) -> dict[str
         hpo_cnt = count_hpo_symptoms_for_mondo(mid, mondo_terms, hpo_by_db)
         sg_candidates.append((in_clingen, -hpo_cnt, mid, label, dm, next(iter(genes))))
     sg_candidates.sort()
-    for _cg, neg_hpo, mid, label, dm, gene_sym in sg_candidates[:target_sg]:
+
+    def disease_indications(mid: str) -> list[dict[str, Any]]:
+        """ChEMBL approved indications for a disease's MeSH ids (MONDO equivalentTo xrefs), known-bad rows left out."""
+        meshes = sorted(x for x in mondo_terms[mid]["exact_xrefs"] if x.startswith("MESH:"))
+        inds = [ind for m in meshes for ind in fetch_chembl_approved_drugs(m.removeprefix("MESH:"), cache_dir, refresh)]
+        return [
+            ind for ind in inds
+            if (ind.get("parent_molecule_chembl_id") or ind.get("molecule_chembl_id"), ind.get("mesh_id", ""))
+            not in CHEMBL_KNOWN_BAD_INDICATIONS
+        ]  # fmt: skip
+
+    def has_all_four(mid: str, label: str, dm: str) -> bool:
+        """D3: would the disease's four checklists all be imported (rules applied)?"""
+        inds = disease_indications(mid)
+        if not inds:
+            return False
+        names = fetch_chembl_molecule_names(
+            [ind.get("parent_molecule_chembl_id") or ind.get("molecule_chembl_id") for ind in inds], cache_dir, refresh
+        )
+        e = write_disease_checklists(src, out_dir, "_candidate", label, mid, dm, "exact", inds, names, write=False)
+        return all(e[k]["status"] == "imported" for k in CHECKLIST_COLUMNS)
+
+    # The first single-gene diseases as before; then D3's replacements, the next ones with all four checklists.
+    n_first = target_sg - len(ALEVEL_SWAPPED_OUT)
+    picked = list(sg_candidates[:n_first])
+    replacements: list[tuple[int, int, str, str, str, str]] = []
+    for cand in sg_candidates[n_first:]:
+        if len(replacements) == len(ALEVEL_SWAPPED_OUT):
+            break
+        if has_all_four(cand[2], cand[3], cand[4]):
+            replacements.append(cand)
+    assert len(replacements) == len(ALEVEL_SWAPPED_OUT), "too few single-gene diseases with all four checklists"
+    slug_of: dict[str, str] = {}
+    for _cg, neg_hpo, mid, label, dm, gene_sym in picked + replacements:
         used_mondo.add(mid)
+        slug_of[mid] = make_unique_slug(label, mid)
         small_rows.append(
             {
-                "slug": make_unique_slug(label, mid),
+                "slug": slug_of[mid],
                 "name": label,
                 "mondo_id": mid,
                 "mondo_label": label,
@@ -1208,6 +1412,10 @@ def build_all(cache_dir: Path, out_dir: Path, refresh: bool = False) -> dict[str
                 "hpo_symptom_count": -neg_hpo,
             }
         )
+    swapped = [
+        {"out": out_slug, "out_mondo_id": out_mid, "reason": reason, "in": slug_of[cand[2]], "in_mondo_id": cand[2]}
+        for (out_slug, (_name, out_mid, reason)), cand in zip(ALEVEL_SWAPPED_OUT.items(), replacements)
+    ]
 
     small_path = out_dir / "small.tsv"
     write_tsv(
@@ -1235,13 +1443,8 @@ def build_all(cache_dir: Path, out_dir: Path, refresh: bool = False) -> dict[str
     print("3d. Building checklists for the small diseases with an approved drug...")
     small_indications: dict[str, list[dict[str, Any]]] = {}
     for r in small_rows:
-        meshes = sorted(x for x in mondo_terms[r["mondo_id"]]["exact_xrefs"] if x.startswith("MESH:"))
-        inds = [ind for m in meshes for ind in fetch_chembl_approved_drugs(m.removeprefix("MESH:"), cache_dir, refresh)]
-        if any(
-            (ind.get("parent_molecule_chembl_id") or ind.get("molecule_chembl_id"), ind.get("mesh_id", ""))
-            not in CHEMBL_KNOWN_BAD_INDICATIONS
-            for ind in inds
-        ):
+        inds = disease_indications(r["mondo_id"])
+        if inds:
             small_indications[r["slug"]] = inds
     small_names = fetch_chembl_molecule_names(
         [ind.get("parent_molecule_chembl_id") or ind.get("molecule_chembl_id") for v in small_indications.values()
@@ -1341,7 +1544,14 @@ def build_all(cache_dir: Path, out_dir: Path, refresh: bool = False) -> dict[str
                 "count": len(small_rows),
                 "by_category": dict(sorted(by_category.items())),
                 "with_dismech_count": sum(1 for r in small_rows if r["dismech_file"]),
+                "swapped": swapped,
             },
+        },
+        "rules": {
+            RULE_OWN_SYNDROME: "D4, D6: symptoms annotated only to a MONDO subtype that is its own syndrome",
+            RULE_DIAGNOSTIC_AGENT: f"D13: drugs whose only ChEMBL mechanism is '{CHEMBL_DIAGNOSTIC_MECHANISM}'",
+            RULE_DAILYMED_ONLY: "D6: drugs whose only indication reference is a DailyMed label",
+            "own_syndrome_subtypes": OWN_SYNDROME_SUBTYPES,
         },
         "checklists": checklist_manifest,
     }

@@ -1,0 +1,2 @@
+parent_molecule_chembl_id	molecule_name	max_phase_for_ind	mesh_id	mesh_heading	efo_id	ref_types	refs
+CHEMBL4303525	OMAVELOXOLONE	4.0	MESH:D005621	Friedreich Ataxia	MONDO:0100339	ClinicalTrials; EMA; FDA	EMA:EMEA/H/C/006084; FDA:label/2023/216718Orig1s000lbl.pdf

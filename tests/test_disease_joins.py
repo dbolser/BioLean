@@ -96,14 +96,20 @@ def test_symptom_seeds_from_the_checklist_reference_column(tmp_path: Path) -> No
     links["links"][0]["imported_pmids"] = {"DisMech": ["7", "8"], "earlier search": [9]}
     assert add_seeds(links, pm) == 1
     assert links["links"][0]["seed_pmids"] == ["5", "7", "8", "9"]
+    # A symptom a checklist rule dropped (D4, D6) keeps the seeds it had.
+    assert add_seeds(links, {}) == 1
+    assert links["links"][0]["seed_pmids"] == ["5", "7", "8", "9"]
 
 
 def test_parkinsons_symptom_links_name_checklist_symptoms() -> None:
     links = json.loads((REPO_ROOT / "data/evidence/parkinsons_symptom_links.json").read_text(encoding="utf-8"))["links"]
     with (REPO_ROOT / "data/diseases/checklists/parkinsons/symptoms.tsv").open(encoding="utf-8") as f:
         ids = {r["hpo_id"] for r in csv.DictReader(f, delimiter="\t")}
+    # D4 took symptoms annotated only to atypical syndromes off the checklist; their links stay in the model.
+    manifest = json.loads((REPO_ROOT / "data/diseases/manifest.json").read_text(encoding="utf-8"))
+    dropped = {i.split()[0] for d in manifest["checklists"]["parkinsons"]["symptoms"]["dropped"] for i in d["items"]}
     assert len({k["id"] for k in links}) == len(links) and len({k["lean"]["name"] for k in links}) == len(links)
-    assert {k["item_id"] for k in links} <= ids
+    assert {k["item_id"] for k in links} <= ids | dropped
 
 
 def test_rheumatoid_arthritis_symptom_links_name_checklist_symptoms_and_model_entities() -> None:
@@ -132,6 +138,10 @@ def test_rheumatoid_arthritis_treatment_links_name_checklist_drugs_and_model_ent
         assert {k["item_id"] for k in genes} <= {r["hgnc_id"] for r in csv.DictReader(f, delimiter="\t")}
     with (REPO_ROOT / "data/diseases/checklists/rheumatoid_arthritis/treatments.tsv").open(encoding="utf-8") as f:
         ids = {r["parent_molecule_chembl_id"] for r in csv.DictReader(f, delimiter="\t")}
+    # D6 took the drugs resting on a DailyMed label alone off the checklist; their links stay in the model.
+    manifest = json.loads((REPO_ROOT / "data/diseases/manifest.json").read_text(encoding="utf-8"))
+    meta = manifest["checklists"]["rheumatoid_arthritis"]["treatments"]
+    ids |= {i.split()[0] for d in meta["dropped"] for i in d["items"]}
     assert len({k["item_id"] for k in links}) == len(links) and {k["item_id"] for k in links} <= ids
     assert len({k["lean"]["name"] for k in links}) == len(links)
     lean = REPO_ROOT / "BioLean/Lib/Diseases"

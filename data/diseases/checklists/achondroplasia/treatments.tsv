@@ -1,0 +1,2 @@
+parent_molecule_chembl_id	molecule_name	max_phase_for_ind	mesh_id	mesh_heading	efo_id	ref_types	refs
+CHEMBL3707276	VOSORITIDE	4.0	MESH:D000130	Achondroplasia	MONDO:0007037	ClinicalTrials; EMA; FDA	EMA:EMEA/H/C/005475; FDA:label/2021/214938Orig1s000Corrected_lbl.pdf

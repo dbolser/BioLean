@@ -1,0 +1,5 @@
+gene_symbol	hgnc_id	mondo_id	disease_title	match_scope	classification	moi	sources	submitters	score	mendelian
+CTNS	HGNC:2518	MONDO:0016239	cystinosis	exact	Definitive	AR; Autosomal recessive	ClinGen; GenCC	ClinGen; Myriad Women's Health; Natera; Tubulopathy Gene Curation Expert Panel		Definitive
+CTNS	HGNC:2518	MONDO:0100151	nephropathic cystinosis	subtype	Definitive	Autosomal recessive	GenCC	Ambry Genetics; G2P; Genomics England PanelApp		Definitive
+CTNS	HGNC:2518	MONDO:0009064	ocular cystinosis	subtype	Strong	Autosomal recessive	GenCC	Genomics England PanelApp		Strong
+CTNS	HGNC:2518	MONDO:0009066	juvenile nephropathic cystinosis	subtype	Strong	Autosomal recessive	GenCC	Genomics England PanelApp; Labcorp Genetics (formerly Invitae)		Strong
