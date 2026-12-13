@@ -99,3 +99,54 @@ def test_committed_links_files_parse_for_the_chainer():
         for link in data["links"]:
             assert sc.CLAIM.match(link["lean"]["claim"]), link["id"]
             assert link["need"] == 1 and link["meaning"]
+
+
+T2D = yaml.safe_load(
+    r"""
+name: Toy Diabetes
+disease_term: {term: {id: "MONDO:0000003", label: toy diabetes}}
+pathophysiology:
+  - name: Beta Cell Dysfunction
+    biological_processes:
+      - {term: {id: "GO:0030073", label: insulin secretion}}
+    downstream:
+      - target: Chronic Hyperglycemia
+  - name: Chronic Hyperglycemia
+    biological_processes:
+      - {term: {id: "GO:0042593", label: glucose homeostasis}, modifier: ABNORMAL}
+    downstream:
+      - target: Retinopathy
+  - name: Tissue Inflammation
+    biological_processes:
+      - {term: {id: "GO:0006954", label: inflammatory response}, modifier: INCREASED}
+      - {term: {id: "GO:0032640", label: tumor necrosis factor production}, modifier: INCREASED}
+    downstream:
+      - target: Fatty Acid Uptake
+  - name: Fatty Acid Uptake
+    biological_processes:
+      - {term: {id: "GO:0044539", label: long-chain fatty acid import into cell}, modifier: DECREASED}
+      - {term: {id: "GO:0008286", label: insulin receptor signaling pathway}}
+phenotypes:
+  - name: Retinopathy
+    phenotype_term: {term: {id: "HP:0000488", label: Retinopathy}}
+"""
+)
+
+
+def test_a_loss_named_by_the_step_or_abnormal_on_its_term_flips_the_sign():
+    # G3.8i: DisMech's type 2 diabetes file marks no step DECREASED, but "Beta Cell Dysfunction" is GO's insulin
+    # secretion (the name says the loss), "Chronic Hyperglycemia" is glucose homeostasis marked ABNORMAL, and a local
+    # step named for a function whose process is DECREASED (FATP1 uptake) is that function.
+    data = sl.links_file(ds.convert(T2D, "toy_diabetes", "Toy.yaml"))
+    got = {link["id"]: link["lean"]["claim"] for link in data["links"]}
+    assert got == {
+        "betaCellDysfunction__chronicHyperglycemia": ".effect s_betaCellDysfunction .pos (.process s_chronicHyperglycemia)",
+        "chronicHyperglycemia__retinopathy": ".effect s_chronicHyperglycemia .neg (.phenotype p_retinopathy)",
+        "tissueInflammation__fattyAcidUptake": ".effect s_tissueInflammation .neg (.phenotype s_fattyAcidUptake)",
+    }
+
+
+def test_need_follows_the_disease_size():
+    assert sl.need("type_2_diabetes") == 2 and sl.need("hemophilia_a") == 1
+    data = json.loads((REPO_ROOT / "data" / "evidence" / "type_2_diabetes_links.json").read_text(encoding="utf-8"))
+    assert all(link["need"] == 2 for link in data["links"])

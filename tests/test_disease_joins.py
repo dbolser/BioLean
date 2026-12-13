@@ -210,3 +210,9 @@ def test_render_step_chains(tmp_path: Path) -> None:
     assert "def chain_g_c_c_t :=\n  viaProcess (lit g_c) (lit c_t)" in out
     assert "d_b" not in out
     assert counts == {"step_chains": 2, "gene_chains": 2, "gene_chains_through_a_step_link": 1}
+    # With treatments (G3.8i): the drug on b chains onto b's symptom link, a read-out counted apart.
+    out, counts = render(stated(*steps), stated(*symptoms), stated(*joins, "genes"), ["M"], "N", "test",
+                         stated(*joins, "treatments"))  # fmt: skip
+    assert "def chain_d_b_b_s :=\n  viaProcess (lit d_b) (lit b_s)" in out
+    assert counts["treatment_chains"] == 1 and counts["treatments_reaching_a_symptom"] == 1
+    assert counts["gene_chains"] == 2

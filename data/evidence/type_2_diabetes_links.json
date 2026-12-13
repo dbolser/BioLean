@@ -1,0 +1,238 @@
+{
+ "_about": "The 14 DisMech links of type 2 diabetes mellitus (BioLean/Lib/Diseases/Type2Diabetes.lean), each as DisMech states it (agent raises target, by step name) for the search, and as a signed claim on the skeleton's entities for Lean (a step DisMech marks DECREASED on its own term flips the sign). Written by scripts/diseases/skeleton_links.py; `meaning` may be edited by hand. Seeds are DisMech's own cited PMIDs (rule 4). 2 sound paper(s) a link (G3's bar).",
+ "context": "type 2 diabetes mellitus",
+ "lean": {
+  "imports": [
+   "BioLean",
+   "BioLean.Lib.Diseases.Type2Diabetes"
+  ],
+  "namespace": "BioLean.Diseases.Type2Diabetes"
+ },
+ "links": [
+  {
+   "id": "whiteAdiposeTissueInflammation__insulinResistance",
+   "agent": "White Adipose Tissue Inflammation",
+   "effect": "raises",
+   "target": "Insulin Resistance",
+   "meaning": "Inflammation of white adipose tissue (adipose macrophages, TNF-alpha or other adipose cytokines) causes insulin resistance: it impairs insulin signalling or insulin action in fat, muscle or liver. The quote itself must name both ends (or a plain synonym) and say that the first causes, drives, induces or underlies the second, in type 2 diabetes, obesity, a model of either, or in general. Co-occurrence, a list of type 2 diabetes features, an association alone, or a drug's effect alone is not the link.",
+   "seed_pmids": [
+    "7678183",
+    "21633179"
+   ],
+   "lean": {
+    "name": "st_whiteAdiposeTissueInflammation_insulinResistance",
+    "text": "white adipose tissue inflammation lowers insulin receptor signaling pathway",
+    "claim": ".effect s_whiteAdiposeTissueInflammation .neg (.process s_insulinResistance)"
+   },
+   "need": 2
+  },
+  {
+   "id": "whiteAdiposeTissueInflammation__insulinStimulatedAdipocyteFattyAcidUptakeViaFATP1",
+   "agent": "White Adipose Tissue Inflammation",
+   "effect": "raises",
+   "target": "Insulin-Stimulated Adipocyte Fatty Acid Uptake via FATP1",
+   "meaning": "Adipose inflammation (TNF-alpha or other inflammatory cytokines) lowers insulin-stimulated long-chain fatty acid uptake into adipocytes, or the fatty acid transporters FATP1 or FATP4 that carry it. The quote must name the fatty acid uptake (or FATP1/FATP4) and the inflammatory signal. The quote itself must name both ends (or a plain synonym) and say that the first causes, drives, induces or underlies the second, in type 2 diabetes, obesity, a model of either, or in general. Co-occurrence, a list of type 2 diabetes features, an association alone, or a drug's effect alone is not the link.",
+   "seed_pmids": [
+    "11970897"
+   ],
+   "lean": {
+    "name": "st_whiteAdiposeTissueInflammation_insulinStimulatedAdipocyteFattyAcidUptakeViaFATP1",
+    "text": "white adipose tissue inflammation lowers Insulin-Stimulated Adipocyte Fatty Acid Uptake via FATP1",
+    "claim": ".effect s_whiteAdiposeTissueInflammation .neg (.phenotype s_insulinStimulatedAdipocyteFattyAcidUptakeViaFATP1)"
+   },
+   "need": 2
+  },
+  {
+   "id": "impairedGLUT4MediatedGlucoseUptake__insulinResistance",
+   "agent": "Impaired GLUT4-Mediated Glucose Uptake",
+   "effect": "raises",
+   "target": "Insulin Resistance",
+   "meaning": "Impaired GLUT4 translocation or GLUT4-mediated glucose uptake in muscle or fat causes or makes up insulin resistance (reduced insulin-stimulated glucose disposal). The quote must name GLUT4 (or insulin-stimulated glucose uptake by GLUT4) and insulin resistance. The quote itself must name both ends (or a plain synonym) and say that the first causes, drives, induces or underlies the second, in type 2 diabetes, obesity, a model of either, or in general. Co-occurrence, a list of type 2 diabetes features, an association alone, or a drug's effect alone is not the link.",
+   "seed_pmids": [
+    "42436120"
+   ],
+   "lean": {
+    "name": "st_impairedGLUT4MediatedGlucoseUptake_insulinResistance",
+    "text": "impaired glut4-mediated glucose uptake lowers insulin receptor signaling pathway",
+    "claim": ".effect s_impairedGLUT4MediatedGlucoseUptake .neg (.process s_insulinResistance)"
+   },
+   "need": 2
+  },
+  {
+   "id": "insulinResistance__betaCellDysfunction",
+   "agent": "Insulin Resistance",
+   "effect": "raises",
+   "target": "Beta Cell Dysfunction",
+   "meaning": "Insulin resistance leads to beta-cell dysfunction or failure: the extra insulin demand exhausts the beta cells, so insulin secretion falls or beta cells are lost. The quote must name insulin resistance and beta-cell dysfunction, failure, exhaustion or loss. The quote itself must name both ends (or a plain synonym) and say that the first causes, drives, induces or underlies the second, in type 2 diabetes, obesity, a model of either, or in general. Co-occurrence, a list of type 2 diabetes features, an association alone, or a drug's effect alone is not the link.",
+   "seed_pmids": [
+    "29939616"
+   ],
+   "lean": {
+    "name": "st_insulinResistance_betaCellDysfunction",
+    "text": "insulin receptor signaling pathway raises insulin secretion",
+    "claim": ".effect s_insulinResistance .pos (.process s_betaCellDysfunction)"
+   },
+   "need": 2
+  },
+  {
+   "id": "insulinResistance__hepaticGlucoseOverproduction",
+   "agent": "Insulin Resistance",
+   "effect": "raises",
+   "target": "Hepatic Glucose Overproduction",
+   "meaning": "Hepatic insulin resistance (insulin no longer suppresses the liver) raises hepatic glucose production or gluconeogenesis. The quote must name insulin resistance and increased hepatic glucose output or gluconeogenesis. The quote itself must name both ends (or a plain synonym) and say that the first causes, drives, induces or underlies the second, in type 2 diabetes, obesity, a model of either, or in general. Co-occurrence, a list of type 2 diabetes features, an association alone, or a drug's effect alone is not the link.",
+   "seed_pmids": [
+    "32872570"
+   ],
+   "lean": {
+    "name": "st_insulinResistance_hepaticGlucoseOverproduction",
+    "text": "insulin receptor signaling pathway lowers hepatic glucose overproduction",
+    "claim": ".effect s_insulinResistance .neg (.process s_hepaticGlucoseOverproduction)"
+   },
+   "need": 2
+  },
+  {
+   "id": "betaCellDysfunction__hyperglycemia",
+   "agent": "Beta Cell Dysfunction",
+   "effect": "raises",
+   "target": "Hyperglycemia",
+   "meaning": "Beta-cell dysfunction (too little insulin secreted) causes hyperglycaemia (raised blood glucose). The quote must name beta-cell dysfunction or reduced insulin secretion and hyperglycaemia or raised blood glucose. The quote itself must name both ends (or a plain synonym) and say that the first causes, drives, induces or underlies the second, in type 2 diabetes, obesity, a model of either, or in general. Co-occurrence, a list of type 2 diabetes features, an association alone, or a drug's effect alone is not the link.",
+   "seed_pmids": [
+    "32872570"
+   ],
+   "lean": {
+    "name": "st_betaCellDysfunction_hyperglycemia",
+    "text": "insulin secretion lowers hyperglycemia",
+    "claim": ".effect s_betaCellDysfunction .neg (.phenotype p_hyperglycemia)"
+   },
+   "need": 2
+  },
+  {
+   "id": "hepaticGlucoseOverproduction__hyperglycemia",
+   "agent": "Hepatic Glucose Overproduction",
+   "effect": "raises",
+   "target": "Hyperglycemia",
+   "meaning": "Increased hepatic glucose production or gluconeogenesis causes hyperglycaemia (often fasting hyperglycaemia). The quote must name increased hepatic glucose output and hyperglycaemia or raised blood glucose. The quote itself must name both ends (or a plain synonym) and say that the first causes, drives, induces or underlies the second, in type 2 diabetes, obesity, a model of either, or in general. Co-occurrence, a list of type 2 diabetes features, an association alone, or a drug's effect alone is not the link.",
+   "seed_pmids": [
+    "30150719"
+   ],
+   "lean": {
+    "name": "st_hepaticGlucoseOverproduction_hyperglycemia",
+    "text": "hepatic glucose overproduction raises hyperglycemia",
+    "claim": ".effect s_hepaticGlucoseOverproduction .pos (.phenotype p_hyperglycemia)"
+   },
+   "need": 2
+  },
+  {
+   "id": "ceramideAccumulation__insulinResistance",
+   "agent": "Ceramide Accumulation",
+   "effect": "raises",
+   "target": "Insulin Resistance",
+   "meaning": "Ceramide accumulation (in muscle, liver or fat) causes insulin resistance, for example by blocking Akt in insulin signalling. The quote must name ceramide and insulin resistance or impaired insulin signalling. The quote itself must name both ends (or a plain synonym) and say that the first causes, drives, induces or underlies the second, in type 2 diabetes, obesity, a model of either, or in general. Co-occurrence, a list of type 2 diabetes features, an association alone, or a drug's effect alone is not the link.",
+   "seed_pmids": [
+    "42549109"
+   ],
+   "lean": {
+    "name": "st_ceramideAccumulation_insulinResistance",
+    "text": "ceramide accumulation lowers insulin receptor signaling pathway",
+    "claim": ".effect s_ceramideAccumulation .neg (.process s_insulinResistance)"
+   },
+   "need": 2
+  },
+  {
+   "id": "ceramideAccumulation__betaCellDysfunction",
+   "agent": "Ceramide Accumulation",
+   "effect": "raises",
+   "target": "Beta Cell Dysfunction",
+   "meaning": "Ceramide accumulation in beta cells (often from saturated fatty acids) causes beta-cell dysfunction or apoptosis, lowering insulin secretion. The quote must name ceramide and beta-cell dysfunction, apoptosis or impaired insulin secretion. The quote itself must name both ends (or a plain synonym) and say that the first causes, drives, induces or underlies the second, in type 2 diabetes, obesity, a model of either, or in general. Co-occurrence, a list of type 2 diabetes features, an association alone, or a drug's effect alone is not the link.",
+   "seed_pmids": [
+    "42549109"
+   ],
+   "lean": {
+    "name": "st_ceramideAccumulation_betaCellDysfunction",
+    "text": "ceramide accumulation lowers insulin secretion",
+    "claim": ".effect s_ceramideAccumulation .neg (.process s_betaCellDysfunction)"
+   },
+   "need": 2
+  },
+  {
+   "id": "diacylglycerolAccumulation__insulinResistance",
+   "agent": "Diacylglycerol Accumulation",
+   "effect": "raises",
+   "target": "Insulin Resistance",
+   "meaning": "Diacylglycerol accumulation activates novel PKC isoforms (PKC-theta in muscle, PKC-epsilon in liver), which impair insulin signalling and cause insulin resistance. The quote must name diacylglycerol (DAG) and insulin resistance or impaired insulin signalling. The quote itself must name both ends (or a plain synonym) and say that the first causes, drives, induces or underlies the second, in type 2 diabetes, obesity, a model of either, or in general. Co-occurrence, a list of type 2 diabetes features, an association alone, or a drug's effect alone is not the link.",
+   "seed_pmids": [
+    "42549109"
+   ],
+   "lean": {
+    "name": "st_diacylglycerolAccumulation_insulinResistance",
+    "text": "diacylglycerol accumulation lowers insulin receptor signaling pathway",
+    "claim": ".effect s_diacylglycerolAccumulation .neg (.process s_insulinResistance)"
+   },
+   "need": 2
+  },
+  {
+   "id": "isletAmyloidPolypeptideOligomerProteotoxicity__betaCellDysfunction",
+   "agent": "Islet Amyloid Polypeptide Oligomer Proteotoxicity",
+   "effect": "raises",
+   "target": "Beta Cell Dysfunction",
+   "meaning": "Islet amyloid polypeptide (IAPP, amylin) aggregates or oligomers are toxic to beta cells: they cause beta-cell dysfunction, apoptosis or loss. The quote must name IAPP/amylin aggregates, oligomers or amyloid and beta-cell dysfunction, death or loss. The quote itself must name both ends (or a plain synonym) and say that the first causes, drives, induces or underlies the second, in type 2 diabetes, obesity, a model of either, or in general. Co-occurrence, a list of type 2 diabetes features, an association alone, or a drug's effect alone is not the link.",
+   "seed_pmids": [
+    "42549109"
+   ],
+   "lean": {
+    "name": "st_isletAmyloidPolypeptideOligomerProteotoxicity_betaCellDysfunction",
+    "text": "islet amyloid polypeptide oligomer proteotoxicity lowers insulin secretion",
+    "claim": ".effect s_isletAmyloidPolypeptideOligomerProteotoxicity .neg (.process s_betaCellDysfunction)"
+   },
+   "need": 2
+  },
+  {
+   "id": "incretinAxisDysfunction__betaCellDysfunction",
+   "agent": "Incretin Axis Dysfunction",
+   "effect": "raises",
+   "target": "Beta Cell Dysfunction",
+   "meaning": "A defective incretin axis (reduced incretin effect, GLP-1 or GIP resistance of the beta cell, or reduced incretin secretion) lowers glucose-stimulated insulin secretion by beta cells. The quote must name the incretin defect and reduced insulin secretion or beta-cell dysfunction. The quote itself must name both ends (or a plain synonym) and say that the first causes, drives, induces or underlies the second, in type 2 diabetes, obesity, a model of either, or in general. Co-occurrence, a list of type 2 diabetes features, an association alone, or a drug's effect alone is not the link.",
+   "seed_pmids": [
+    "19934000"
+   ],
+   "lean": {
+    "name": "st_incretinAxisDysfunction_betaCellDysfunction",
+    "text": "incretin axis dysfunction lowers insulin secretion",
+    "claim": ".effect s_incretinAxisDysfunction .neg (.process s_betaCellDysfunction)"
+   },
+   "need": 2
+  },
+  {
+   "id": "chronicHyperglycemia__diabeticRetinopathy",
+   "agent": "Chronic Hyperglycemia",
+   "effect": "raises",
+   "target": "Diabetic Retinopathy",
+   "meaning": "Chronic hyperglycaemia causes diabetic retinopathy (damage to the retinal microvasculature). The quote must name hyperglycaemia (or poor glycaemic control) and retinopathy. The quote itself must name both ends (or a plain synonym) and say that the first causes, drives, induces or underlies the second, in type 2 diabetes, obesity, a model of either, or in general. Co-occurrence, a list of type 2 diabetes features, an association alone, or a drug's effect alone is not the link.",
+   "seed_pmids": [
+    "39158206"
+   ],
+   "lean": {
+    "name": "st_chronicHyperglycemia_diabeticRetinopathy",
+    "text": "glucose homeostasis lowers retinopathy",
+    "claim": ".effect s_chronicHyperglycemia .neg (.phenotype p_diabeticRetinopathy)"
+   },
+   "need": 2
+  },
+  {
+   "id": "chronicHyperglycemia__peripheralNeuropathy",
+   "agent": "Chronic Hyperglycemia",
+   "effect": "raises",
+   "target": "Peripheral Neuropathy",
+   "meaning": "Chronic hyperglycaemia causes diabetic peripheral neuropathy (nerve damage). The quote must name hyperglycaemia (or poor glycaemic control) and peripheral or diabetic neuropathy. The quote itself must name both ends (or a plain synonym) and say that the first causes, drives, induces or underlies the second, in type 2 diabetes, obesity, a model of either, or in general. Co-occurrence, a list of type 2 diabetes features, an association alone, or a drug's effect alone is not the link.",
+   "seed_pmids": [
+    "39158206"
+   ],
+   "lean": {
+    "name": "st_chronicHyperglycemia_peripheralNeuropathy",
+    "text": "glucose homeostasis lowers peripheral neuropathy",
+    "claim": ".effect s_chronicHyperglycemia .neg (.phenotype p_peripheralNeuropathy)"
+   },
+   "need": 2
+  }
+ ]
+}
