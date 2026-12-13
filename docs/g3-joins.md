@@ -1517,7 +1517,7 @@ on the 108 quotes (the meaning is also in the query and extraction prompts, so a
 - **Joined:** GAA expansion lowers frataxin / Fe-S assembly (11 papers); frataxin deficiency raises bioenergetic
   failure and oxidative stress (12); oxidative stress to DRG neuron loss, optic atrophy (a general LHON/DOA statement),
   beta-cell apoptosis; DRG loss to peripheral neuropathy and impaired proprioception; corticospinal tract degeneration
-  to Babinski sign and spasticity (general statements, HSP and motor neuron disease).
+  to Babinski sign and spasticity (general statements; the spasticity one is about HSP).
 - **Against:** the one sound quote on muscle weakness says the subclinical mitochondrial myopathy "does not typically
   lead to weakness; most weakness is related to upper motor neuron issues" (PMID 41447358).
 - **Opus turned down 3** (`rejected.tsv`): beta-cell "death" is not apoptosis in the quote's own words (so diabetes
