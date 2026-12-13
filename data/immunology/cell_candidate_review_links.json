@@ -740,6 +740,486 @@
      "curie": "GO:0032609"
     }
    }
+  },
+  {
+   "id": "CL_0000935-function",
+   "kind": "cell",
+   "agent": "CD4-negative, CD8-negative, alpha-beta intraepithelial T cell",
+   "effect": "function",
+   "targets": [
+    "T cell mediated cytotoxicity",
+    "cytokine production"
+   ],
+   "need": 1,
+   "meaning": "A CD4-negative, CD8-negative, alpha-beta intraepithelial T cell that is found in the columnar epithelium of the gastrointestinal tract. Also called: CD4-negative, CD8-negative, alpha-beta intraepithelial T lymphocyte; CD4-negative, CD8-negative, alpha-beta intraepithelial T-cell; CD4-negative, CD8-negative, alpha-beta intraepithelial T-lymphocyte.",
+   "seed_pmids": [],
+   "cell": "CL:0000935",
+   "objects": {
+    "T cell mediated cytotoxicity": {
+     "rel": "RO:0002215",
+     "curie": "GO:0001913"
+    },
+    "cytokine production": {
+     "rel": "RO:0002215",
+     "curie": "GO:0001816"
+    }
+   }
+  },
+  {
+   "id": "CL_0000937-function",
+   "kind": "cell",
+   "agent": "pre-natural killer cell",
+   "effect": "function",
+   "targets": [
+    "cytokine production",
+    "cell population proliferation"
+   ],
+   "need": 1,
+   "meaning": "Cell committed to natural killer cell lineage that has the phenotype CD122-positive, CD34-positive, and CD117-positive. This cell type lacks expression of natural killer receptor proteins. Also called: pre-NK cell.",
+   "seed_pmids": [],
+   "cell": "CL:0000937",
+   "objects": {
+    "cytokine production": {
+     "rel": "RO:0002215",
+     "curie": "GO:0001816"
+    },
+    "cell population proliferation": {
+     "rel": "RO:0002215",
+     "curie": "GO:0008283"
+    }
+   }
+  },
+  {
+   "id": "CL_0000992-function",
+   "kind": "cell",
+   "agent": "immature CD11c-low plasmacytoid dendritic cell",
+   "effect": "function",
+   "targets": [
+    "type I interferon production",
+    "endocytosis"
+   ],
+   "need": 1,
+   "meaning": "Immature CD11c-low plasmacytoid dendritic cell is a CD11c-low plasmacytoid dendritic cell that is CD80-low and CD86-low.",
+   "seed_pmids": [],
+   "cell": "CL:0000992",
+   "objects": {
+    "type I interferon production": {
+     "rel": "RO:0002215",
+     "curie": "GO:0032606"
+    },
+    "endocytosis": {
+     "rel": "RO:0002215",
+     "curie": "GO:0006897"
+    }
+   }
+  },
+  {
+   "id": "CL_0000993-function",
+   "kind": "cell",
+   "agent": "mature CD11c-low plasmacytoid dendritic cell",
+   "effect": "function",
+   "targets": [
+    "antigen processing and presentation",
+    "T cell activation"
+   ],
+   "need": 1,
+   "meaning": "Mature CD11c-low plasmacytoid dendritic cell is a CD11c-low plasmacytoid dendritic cell that is CD83-high and is CD80-positive, CD86-positive, and MHCII-positive.",
+   "seed_pmids": [],
+   "cell": "CL:0000993",
+   "objects": {
+    "antigen processing and presentation": {
+     "rel": "RO:0002215",
+     "curie": "GO:0019882"
+    },
+    "T cell activation": {
+     "rel": "RO:0002215",
+     "curie": "GO:0042110"
+    }
+   }
+  },
+  {
+   "id": "CL_0000996-function",
+   "kind": "cell",
+   "agent": "mature CD11c-negative plasmacytoid dendritic cell",
+   "effect": "function",
+   "targets": [
+    "antigen processing and presentation",
+    "T cell activation"
+   ],
+   "need": 1,
+   "meaning": "Mature CD11c-negative plasmacytoid dendritic cell is a CD11c-negative plasmacytoid dendritic cell is CD80-high, CD86-high, MHCII-high and is CD83-positive.",
+   "seed_pmids": [],
+   "cell": "CL:0000996",
+   "objects": {
+    "antigen processing and presentation": {
+     "rel": "RO:0002215",
+     "curie": "GO:0019882"
+    },
+    "T cell activation": {
+     "rel": "RO:0002215",
+     "curie": "GO:0042110"
+    }
+   }
+  },
+  {
+   "id": "CL_0001003-function",
+   "kind": "cell",
+   "agent": "mature CD8-alpha-negative CD11b-positive dendritic cell",
+   "effect": "function",
+   "targets": [
+    "antigen processing and presentation",
+    "T cell activation"
+   ],
+   "need": 1,
+   "meaning": "Mature CD8-alpha-negative CD11b-positive dendritic cell is a CD8-alpha-negative CD11b-positive dendritic cell that is CD80-high, CD86-high, MHCII-high and is CD83-positive.",
+   "seed_pmids": [],
+   "cell": "CL:0001003",
+   "objects": {
+    "antigen processing and presentation": {
+     "rel": "RO:0002215",
+     "curie": "GO:0019882"
+    },
+    "T cell activation": {
+     "rel": "RO:0002215",
+     "curie": "GO:0042110"
+    }
+   }
+  },
+  {
+   "id": "CL_0001005-function",
+   "kind": "cell",
+   "agent": "mature CD8-alpha-positive CD11b-negative dendritic cell",
+   "effect": "function",
+   "targets": [
+    "antigen processing and presentation",
+    "T cell activation"
+   ],
+   "need": 1,
+   "meaning": "Mature CD8-alpha-positive CD11b-negative dendritic cell is a CD8-alpha-positive CD11b-negative dendritic cell that is CD80-high, CD86-high, MHCII-high and is CD83-positive.",
+   "seed_pmids": [],
+   "cell": "CL:0001005",
+   "objects": {
+    "antigen processing and presentation": {
+     "rel": "RO:0002215",
+     "curie": "GO:0019882"
+    },
+    "T cell activation": {
+     "rel": "RO:0002215",
+     "curie": "GO:0042110"
+    }
+   }
+  },
+  {
+   "id": "CL_0001072-function",
+   "kind": "cell",
+   "agent": "CD34-negative, CD117-positive innate lymphoid cell, human",
+   "effect": "function",
+   "targets": [
+    "cytokine production",
+    "interleukin-22 production"
+   ],
+   "need": 1,
+   "meaning": "An innate lymphoid cell in the human with the phenotype CD34-negative, CD117-positive, and a precursor to NK cells, ILC2 cells, and ILC3 cells. Also called: CD34-negative, CD117-positive ILC; CD34-negative, CD117-positive ILCP; CD34-negative, CD117-positive innate lymphoid cell precusor.",
+   "seed_pmids": [],
+   "cell": "CL:0001072",
+   "objects": {
+    "cytokine production": {
+     "rel": "RO:0002215",
+     "curie": "GO:0001816"
+    },
+    "interleukin-22 production": {
+     "rel": "RO:0002215",
+     "curie": "GO:0032626"
+    }
+   }
+  },
+  {
+   "id": "CL_0001073-function",
+   "kind": "cell",
+   "agent": "CD34-negative, CD56-positive, CD117-positive innate lymphoid cell, human",
+   "effect": "function",
+   "targets": [
+    "interleukin-22 production",
+    "cytokine production"
+   ],
+   "need": 1,
+   "meaning": "An innate lymphoid cell in the human with the phenotype CD34-negative, CD56-positive, CD117-positive. This cell type may include precursors to NK cells and ILC3 cells. Also called: CD34-negative, CD56-positive, CD117-positive ILC; CD34-negative, CD56-positive, CD117-positive ILCP; CD34-negative, CD56-positive, CD117-positive innate lymphoid cell precursor.",
+   "seed_pmids": [],
+   "cell": "CL:0001073",
+   "objects": {
+    "interleukin-22 production": {
+     "rel": "RO:0002215",
+     "curie": "GO:0032626"
+    },
+    "cytokine production": {
+     "rel": "RO:0002215",
+     "curie": "GO:0001816"
+    }
+   }
+  },
+  {
+   "id": "CL_0001075-function",
+   "kind": "cell",
+   "agent": "KLRG1-positive innate lymphoid cell, human",
+   "effect": "function",
+   "targets": [
+    "interleukin-5 production",
+    "interleukin-13 production"
+   ],
+   "need": 1,
+   "meaning": "An innate lymphoid cell in the human with the phenotype KLRG1-positive that is a precursor for ILC2 cells. Also called: KLRG1-positive ILC.",
+   "seed_pmids": [],
+   "cell": "CL:0001075",
+   "objects": {
+    "interleukin-5 production": {
+     "rel": "RO:0002215",
+     "curie": "GO:0032634"
+    },
+    "interleukin-13 production": {
+     "rel": "RO:0002215",
+     "curie": "GO:0032616"
+    }
+   }
+  },
+  {
+   "id": "CL_0002037-function",
+   "kind": "cell",
+   "agent": "CD2-positive, CD5-positive, CD44-positive alpha-beta intraepithelial T cell",
+   "effect": "function",
+   "targets": [
+    "T cell mediated cytotoxicity",
+    "cytokine production"
+   ],
+   "need": 1,
+   "meaning": "Intraepithelial T cells with a memory phenotype of CD2-positive, CD5-positive, and CD44-positive. Also called: memory alpha beta IEL.",
+   "seed_pmids": [],
+   "cell": "CL:0002037",
+   "objects": {
+    "T cell mediated cytotoxicity": {
+     "rel": "RO:0002215",
+     "curie": "GO:0001913"
+    },
+    "cytokine production": {
+     "rel": "RO:0002215",
+     "curie": "GO:0001816"
+    }
+   }
+  },
+  {
+   "id": "CL_0002039-function",
+   "kind": "cell",
+   "agent": "immature NK T cell stage I, mouse",
+   "effect": "function",
+   "targets": [
+    "interleukin-4 production",
+    "T cell proliferation"
+   ],
+   "need": 1,
+   "meaning": "A CD24-high, CD4-low, CD8-low, CD44-negative, NK1.1-negative NK T cell.",
+   "seed_pmids": [],
+   "cell": "CL:0002039",
+   "objects": {
+    "interleukin-4 production": {
+     "rel": "RO:0002215",
+     "curie": "GO:0032633"
+    },
+    "T cell proliferation": {
+     "rel": "RO:0002215",
+     "curie": "GO:0042098"
+    }
+   }
+  },
+  {
+   "id": "CL_0002041-function",
+   "kind": "cell",
+   "agent": "immature NK T cell stage III, mouse",
+   "effect": "function",
+   "targets": [
+    "interleukin-4 production",
+    "type II interferon production"
+   ],
+   "need": 1,
+   "meaning": "A CD24-low, CD44-positive, DX5-low, NK1.1-negative NK T cell.",
+   "seed_pmids": [],
+   "cell": "CL:0002041",
+   "objects": {
+    "interleukin-4 production": {
+     "rel": "RO:0002215",
+     "curie": "GO:0032633"
+    },
+    "type II interferon production": {
+     "rel": "RO:0002215",
+     "curie": "GO:0032609"
+    }
+   }
+  },
+  {
+   "id": "CL_0002103-function",
+   "kind": "cell",
+   "agent": "IgG-positive double negative memory B cell",
+   "effect": "function",
+   "targets": [
+    "immunoglobulin production",
+    "cytokine production"
+   ],
+   "need": 1,
+   "meaning": "An IgG-positive double negative memory B cell is a double negative memory B cell with the phenotype IgG-positive, IgD-negative, and CD27-negative. Also called: IgG+ dn memory B cell; IgG+ dn memory B lymphocyte; IgG+ dn memory B-cell; IgG+ dn memory B-lymphocyte; IgG+ double negative memory B cell; IgG+ double negative memory B lymphocyte; IgG+ double negative memory B-cell; IgG+ double negative memory B-lymphocyte; IgG-positive dn memory B cell; IgG-positive dn memory B lymphocyte; IgG-positive dn memory B-cell; IgG-positive dn memory B-lymphocyte; IgG-positive double negative memory B lymphocyte; IgG-positive double negative memory B-cell; IgG-positive double negative memory B-lymphocyte.",
+   "seed_pmids": [],
+   "cell": "CL:0002103",
+   "objects": {
+    "immunoglobulin production": {
+     "rel": "RO:0002215",
+     "curie": "GO:0002377"
+    },
+    "cytokine production": {
+     "rel": "RO:0002215",
+     "curie": "GO:0001816"
+    }
+   }
+  },
+  {
+   "id": "CL_0002338-function",
+   "kind": "cell",
+   "agent": "CD56-positive, CD161-positive immature natural killer cell, human",
+   "effect": "function",
+   "targets": [
+    "type II interferon production",
+    "natural killer cell mediated cytotoxicity"
+   ],
+   "need": 1,
+   "meaning": "A natural killer cell that is developmentally immature, has the phenotype CD34-negative, CD56-positive, CD117-positive, CD122-positive,and CD161-positive.",
+   "seed_pmids": [],
+   "cell": "CL:0002338",
+   "objects": {
+    "type II interferon production": {
+     "rel": "RO:0002215",
+     "curie": "GO:0032609"
+    },
+    "natural killer cell mediated cytotoxicity": {
+     "rel": "RO:0002215",
+     "curie": "GO:0042267"
+    }
+   }
+  },
+  {
+   "id": "CL_0002349-function",
+   "kind": "cell",
+   "agent": "CD27-high, CD11b-low natural killer cell, mouse",
+   "effect": "function",
+   "targets": [
+    "cytokine production",
+    "natural killer cell mediated cytotoxicity"
+   ],
+   "need": 1,
+   "meaning": "A natural killer cell that is CD27-high and CD11b-low.",
+   "seed_pmids": [],
+   "cell": "CL:0002349",
+   "objects": {
+    "cytokine production": {
+     "rel": "RO:0002215",
+     "curie": "GO:0001816"
+    },
+    "natural killer cell mediated cytotoxicity": {
+     "rel": "RO:0002215",
+     "curie": "GO:0042267"
+    }
+   }
+  },
+  {
+   "id": "CL_0002398-function",
+   "kind": "cell",
+   "agent": "Gr1-positive, CD43-positive monocyte",
+   "effect": "function",
+   "targets": [
+    "cytokine production",
+    "phagocytosis"
+   ],
+   "need": 1,
+   "meaning": "An intermediate monocyte that is Gr1-positive, CD43-positive.",
+   "seed_pmids": [],
+   "cell": "CL:0002398",
+   "objects": {
+    "cytokine production": {
+     "rel": "RO:0002215",
+     "curie": "GO:0001816"
+    },
+    "phagocytosis": {
+     "rel": "RO:0002215",
+     "curie": "GO:0006909"
+    }
+   }
+  },
+  {
+   "id": "CL_0002460-function",
+   "kind": "cell",
+   "agent": "CD8-alpha-negative thymic conventional dendritic cell",
+   "effect": "function",
+   "targets": [
+    "negative T cell selection",
+    "antigen processing and presentation"
+   ],
+   "need": 1,
+   "meaning": "A conventional thymic dendritic cell that is CD8-alpha-negative. Also called: DC.8-.Th.",
+   "seed_pmids": [],
+   "cell": "CL:0002460",
+   "objects": {
+    "negative T cell selection": {
+     "rel": "RO:0002215",
+     "curie": "GO:0043383"
+    },
+    "antigen processing and presentation": {
+     "rel": "RO:0002215",
+     "curie": "GO:0019882"
+    }
+   }
+  },
+  {
+   "id": "CL_4047060-function",
+   "kind": "cell",
+   "agent": "BAG3-positive monocyte",
+   "effect": "function",
+   "targets": [
+    "cytokine production",
+    "negative regulation of apoptotic process"
+   ],
+   "need": 1,
+   "meaning": "A circulating mononuclear phagocyte characterized by the expression of BCL-2-associated athanogene 3 (BAG3) protein, a co-chaperone involved in protein quality control and anti-apoptotic processes. (Fontanella, 2009). It undergoes cellular stress during the differentiation into M2 macrophages and is linked to poor survival rates in multiple cancer types. (Park, 2023) Also called: BAG3+ monocyte.",
+   "seed_pmids": [],
+   "cell": "CL:4047060",
+   "objects": {
+    "cytokine production": {
+     "rel": "RO:0002215",
+     "curie": "GO:0001816"
+    },
+    "negative regulation of apoptotic process": {
+     "rel": "RO:0002215",
+     "curie": "GO:0043066"
+    }
+   }
+  },
+  {
+   "id": "CL_4052108-function",
+   "kind": "cell",
+   "agent": "IgD-negative class switched memory B cell",
+   "effect": "function",
+   "targets": [
+    "immunoglobulin production",
+    "humoral immune response"
+   ],
+   "need": 1,
+   "meaning": "A class switched memory B cell that lacks IgD on the cell surface.",
+   "seed_pmids": [],
+   "cell": "CL:4052108",
+   "objects": {
+    "immunoglobulin production": {
+     "rel": "RO:0002215",
+     "curie": "GO:0002377"
+    },
+    "humoral immune response": {
+     "rel": "RO:0002215",
+     "curie": "GO:0006959"
+    }
+   }
   }
  ]
 }
