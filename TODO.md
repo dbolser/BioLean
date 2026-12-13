@@ -89,7 +89,14 @@ Each goal needs a measure that a script can compute. The measures below are prop
   checklist: REM sleep atonia loss (3 steps, to REM sleep behaviour disorder) and baroreflex failure (4 steps, to
   neurogenic orthostatic hypotension, which HPO puts below the frequency bar). Hand links to sleep disturbance
   (HP:0002360) and abnormal autonomic nervous system physiology (HP:0012332), both on the checklist, raise the ceiling
-  to 36 of 38 (94.7 percent). Search them with G3.16a.
+  to 36 of 38 (94.7 percent). Search them with G3.16a, together with the 5 upstream DisMech links on those chains
+  that G3.16a's `fills_steps` filter leaves out (every link of a chain needs its quotes, `g3.py`):
+  `pontineTegmentalAlphaSynucleinPathology__lossOfDescendingDriveToInhibitoryPremotorNeurons`,
+  `lossOfDescendingDriveToInhibitoryPremotorNeurons__remSleepMuscleAtoniaLoss`,
+  `cardiacAndVascularSympatheticNoradrenergicDenervation__deficientNorepinephrineReleaseOnStanding`,
+  `intermediolateralNucleusPreganglionicNeuronLoss__deficientNorepinephrineReleaseOnStanding`,
+  `deficientNorepinephrineReleaseOnStanding__failureOfBaroreflexMediatedVasoconstriction`
+  (rows of `data/evidence/parkinsons/stepout_imports.tsv`).
 - **G3.17a Type 2 diabetes: search the 42 unlinked curated GO-placed genes** (bulk; from G3.17, PR 114; supersedes
   G3.8k). 43 of 243 checklist genes reach a step by curated GO (28 with experimental PMID seeds; GCK already joined,
   skeleton genes KCNJ11, PPARG, SLC30A8, TCF7L2 all placed). Write join links from `data/diseases/joins/gene_steps.tsv`

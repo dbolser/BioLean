@@ -17,8 +17,9 @@ links.json`). This script asks, per link, whether either import already states i
 Then the remainder: for each step not yet covered (`g3.py`), the fewest DisMech links that take it to a covered step or
 to a checklist symptom; their union is the paper search left to do.
 
-Writes `data/evidence/<slug>/stepout_imports.tsv` (one row per DisMech link) and prints a summary. Offline once the
-GO-CAM archive, go-basic, reactome2go and the HUMAN GAF are cached by `scripts/immunology/`.
+Writes `data/evidence/<slug>/stepout_imports.tsv` (one row per DisMech link) and prints a summary. go-basic, the HUMAN GAF
+and reactome2go are read from the pinned release's cache entry (`build_lists.fetch`, keyed by URL) and fetched on
+first use; the GO-CAM archive comes from `import_gocam.human_models`. Offline after the first run.
 
     uv run python scripts/diseases/stepout_imports.py parkinsons
 """
@@ -36,10 +37,12 @@ import import_gocam as ig  # noqa: E402
 CAUSAL = set(ig.SIGNED) | {'RO:0002411', 'RO:0002413', 'RO:0002418', 'RO:0002412', 'RO:0002578', 'RO:0002211'}
 
 
-def cached(name):
-    hits = sorted(bl.CACHE.glob(f'*/{name}'))
-    if not hits: sys.exit(f'{name} is not cached under {bl.CACHE}; run the scripts/immunology/ importers once')
-    return hits[0]
+bl.URL.setdefault('reactome2go', f'https://release.geneontology.org/{bl.GO_RELEASE}/ontology/external2go/reactome2go')
+
+
+def cached(key):
+    """The pinned release's file (`bl.URL[key]`, cached by URL hash); fetched once if missing, never another release's."""
+    return bl.fetch(key)
 
 
 def read_tsv(path):
@@ -56,7 +59,7 @@ def gene_accessions(slug):
     """{UniProt accession: symbol} of the checklist genes (symbols to accessions through the HUMAN GAF)."""
     symbols = {r['gene_symbol'] for r in read_tsv(ROOT / 'data' / 'diseases' / 'checklists' / slug / 'genes.tsv')}
     out = {}
-    with gzip.open(cached('HUMAN-uniprot.gaf.gz'), 'rt') as f:
+    with gzip.open(cached('gaf'), 'rt') as f:
         for line in f:
             if line.startswith('!'): continue
             c = line.split('\t', 3)
@@ -103,7 +106,7 @@ def main():
     ap.add_argument('slug')
     a = ap.parse_args()
 
-    _, alt, down, _ = bl.ontology(cached('go-basic.obo'))
+    _, alt, down, _ = bl.ontology(cached('go'))
     steps = step_terms(a.slug)
     owner = collections.defaultdict(set)  # GO id -> the steps it falls under
     for s, gs in steps.items():
