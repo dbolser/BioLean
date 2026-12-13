@@ -2,7 +2,7 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
-## 2026-12-13 (PR NNN, G3.15f: Gaucher disease genes and treatments)
+## 2026-12-13 (PR 146, G3.15f: Gaucher disease genes and treatments)
 
 - **Gaucher disease's lowest share 0 to 4.8 percent**, now set by symptoms (7 of 147). GBA1 joins step 3 (1 paper);
   eliglustat and miglustat join step 17, increased glucosylceramide synthesis (5 papers each). Opus kept all 11
