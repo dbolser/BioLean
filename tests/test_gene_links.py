@@ -69,6 +69,11 @@ def test_sign_from_go_flips_on_a_dysfunction_step_and_needs_data_when_open() -> 
     assert got["G-N"]["effect"] == "lowers"  # negative regulation
     assert got["G-M"]["effect"] == "lowers" and "flipped" in got["G-M"]["basis"]  # takes part in mitophagy
     assert {m.split(":")[0] for m in p.missing} == {"R", "X"}  # bare regulation; both directions
+    # PR 127 review: a bare-regulation row beside a directed one does not block its sign; opposite rows still do.
+    p = run([row("P", "1", "GO:1", "GO:1"), row("P", "1", "GO:1", "GO:3"),
+             row("Q", "1", "GO:1", "GO:1"), row("Q", "1", "GO:1", "GO:2")])  # fmt: skip
+    assert by_id(p)["G-P"]["effect"] == "raises"
+    assert {m.split(":")[0] for m in p.missing} == {"Q"}
 
 
 def test_a_step_go_term_that_is_not_the_lean_entity_needs_a_reading() -> None:

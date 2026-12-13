@@ -254,11 +254,14 @@ def plan(
         if d.get("effect"):
             sign, sign_basis = ("pos" if d["effect"] == "raises" else "neg"), f"sign from decision: {d['reason']}"
         else:
-            signs = set()
+            # A row with no direction (bare "regulation of") says nothing and is skipped; opposite directions, in one
+            # row or across rows, leave no sign.
+            signs, conflict = set(), False
             for r in on:
-                s_ = go_sign([r], go)[0]
-                signs.add(s_ and (FLIP[s_] if step.reading(r["step_go"]) == "dysfunction" else s_))
-            sign = signs.pop() if len(signs) == 1 else None
+                ds = {direction(go.names.get(v, "")) for v in r["via"].split("; ") if v} - {None}
+                conflict |= len(ds) > 1
+                signs |= {FLIP[x] if step.reading(r["step_go"]) == "dysfunction" else x for x in ds}
+            sign = signs.pop() if len(signs) == 1 and not conflict else None
             flipped = any(step.reading(r["step_go"]) == "dysfunction" for r in on)
             sign_basis = "sign from GO" + (", flipped (the step reads as a dysfunction)" if flipped else "")
         if sign is None:
