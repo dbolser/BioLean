@@ -1498,6 +1498,64 @@ With the two hand links, the ceiling is 36 of 38 (94.7 percent).
 
     uv run python scripts/diseases/stepout_imports.py parkinsons   # offline; GO-CAM, go-basic, reactome2go, GAF cached
 
+## G3.16a, b: Parkinson's DisMech step links signed and searched
+
+**Steps 6 to 8 of 38 (15.8 to 21.1 percent), still Parkinson's lowest share. Symptoms 17 of 58 (29.3), genes 11 of 39
+(28.2) and treatments 18 of 27 (66.7) are unchanged.** Iron accumulation and ferroptosis (step 29) reaches the motor
+symptoms through program 12's chain; REM sleep muscle atonia loss (step 22) reaches sleep disturbance on its own link.
+
+**Why not `skeleton_links.py`.** Parkinson's model is program 12's hand-built chain (`BioLean/Stress/Parkinsons`), not
+the DisMech skeleton, so a link searched on the skeleton's entities would never chain onto the stated steps.
+`scripts/diseases/parkinsons_step_links.py` writes the 30 links on the model's entities where a step is already in it
+(dopaminergic neuron loss is `nigralNeuronLoss`, mitochondrial dysfunction is `oxPhos`), the other 27 steps as new
+entities with the skeleton's grounding (`StepEntities.lean`) and a mapping row each, by entity name only: three new
+steps are inclusion body assembly in a context, and a curie would have matched them to alpha-synuclein aggregation
+(a false 3-step gain, caught before the search). Signs are set from which end is the normal function, not by
+`skeleton_links.flipped`, which flips local steps named for a dysregulation ("LRRK2 GTPase Domain Dysregulation").
+
+The 30 links: the 23 with `fills_steps` set (`stepout_imports.tsv`), the 5 upstream links on the REM sleep and
+baroreflex chains, and 2 hand symptom links (REM atonia loss raises sleep disturbance, HP:0002360; baroreflex
+vasoconstriction lowers abnormal autonomic physiology, HP:0012332). Dysphagia is the checklist's HP:0002015; DisMech's
+link ends at oropharyngeal dysphagia (HP:0200136), its child.
+
+**Search.** Pending route, Haiku queries, extraction and checker (24 papers a link), Opus recheck of every Haiku-sound
+quote. 737 papers read, 142 quotes proposed (0 to 9 a link), 15 Haiku-sound, Opus kept 13. Opus turned down tight
+junction loss raising intestinal inflammation (the quote never says the junction proteins are lost in the disease)
+and cardiac denervation lowering norepinephrine release on standing (general noradrenergic depletion, not release on
+standing); both are in `steps/rejected.tsv`. Europe PMC was slow and dropped requests throughout (about 15 a minute).
+
+| link | papers kept |
+|---|---|
+| REM atonia loss raises sleep disturbance (hand) | 6 |
+| iron accumulation and ferroptosis raise dopaminergic neuron loss | 2 |
+| mitochondrial dysfunction, oxidative stress raise dopaminergic neuron loss; ER stress lowers autophagy; blood-brain barrier dysfunction raises neuroinflammation; gut dysbiosis raises intestinal inflammation | 1 each |
+| the other 23 | 0 |
+
+**The yield is the finding.** Haiku proposed few quotes from 24 papers a link (type 2 diabetes's G3.8i found 83
+Haiku-sound in 349 papers; here 15 in 737). One more paper each on the 4 one-paper links into the model would cover
+mitochondrial dysfunction, oxidative stress, ER stress and blood-brain barrier dysfunction (12 of 38). The REM chain's
+upstream links (pontine pathology, loss of descending drive) found nothing in 24 papers.
+
+**Chains.** `render_step_chains.py` now takes `--steps` and `--symptoms` more than once, `--namespace`, and `--through
+LINKS` (only chains using one of that file's links; a new symptom link is then a derivation on its own), so the new
+links chain onto program 12's statements and the G3.13 symptom links without re-rendering those: 117 step chains and
+126 gene chains (read-outs: PINK1, PRKN and CHCHD2 reach the motor symptoms through oxidative phosphorylation and
+the new mitochondrial link, not yet at the bar).
+
+    P=data/evidence/parkinsons; M=BioLean/Stress/Parkinsons
+    uv run python scripts/diseases/parkinsons_step_links.py        # keeps hand-written meanings
+    uv run python scripts/evidence/link_evidence.py run --links ${P}_step_links.json --out $P/steps \
+        --searcher-model haiku --checker-model haiku --batch 4 --rejected $P/steps/rejected.tsv --pending FILE \
+        --lean $M/StepStatements.lean --link-workers 6
+    awk -F'\t' 'NR==1 || $14=="yes"' $P/steps/marks.tsv > $P/steps-opus/haiku-sound.tsv
+    uv run python scripts/evidence/link_evidence.py check --links ${P}_step_links.json \
+        --quotes $P/steps-opus/haiku-sound.tsv --out $P/steps-opus --checker-model opus --pending FILE
+    # Opus turn-downs to $P/steps/rejected.tsv, rerun the search (cached), then:
+    uv run python scripts/diseases/render_step_chains.py --steps ${P}_links.json $M/Statements.lean \
+        --steps ${P}_step_links.json $M/StepStatements.lean --symptoms ${P}_symptom_links.json $M/SymptomStatements.lean \
+        --symptoms ${P}_step_links.json $M/StepStatements.lean --joins ${P}_join_links.json $M/JoinStatements.lean \
+        --through ${P}_step_links.json --namespace BioLean.Stress.Parkinsons --out $M/Chains.lean
+
 ## G3.15: skeletons for the 8 small diseases D3 brought in
 
 **Each is its DisMech skeleton, built and registered as G3.12d did** (`SMALL_ADDED`; 31 skeletons, all compile), a

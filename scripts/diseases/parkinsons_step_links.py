@@ -191,8 +191,10 @@ def main() -> None:
         for ident, node in new_steps.items():
             idx = index[node.name]
             if ("steps", idx) not in have:
-                w.writerow(["steps", idx, node.name, lean_name(ident), node.curie,
-                            f"DisMech step {idx}; G3.16a, b (StepEntities.lean, skeleton grounding)"])
+                # by entity name only: a curie would also match a model entity of the same term (three steps are
+                # inclusion body assembly in a context, as alpha-synuclein aggregation is without one)
+                w.writerow(["steps", idx, node.name, lean_name(ident), "",
+                            f"DisMech step {idx}; G3.16a, b (StepEntities.lean, skeleton grounding {node.curie})"])
     print(f"{OUT.relative_to(ROOT)}: {len(links)} links "
           f"({sum('.neg' in x['lean']['claim'] for x in links)} lowers); {len(new_steps)} new steps")
 

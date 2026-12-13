@@ -22,7 +22,7 @@ name = "BioLean"
 name = "BioLeanLib"
 roots = ["BioLean.Lib.GLP1", "BioLean.Examples.Ozempic", "BioLean.Lib.Textbook", "BioLean.Examples.Textbook", "BioLean.Examples.Quantity", "BioLean.Examples.Context", "BioLean.Examples.Chemiosmosis", "BioLean.Examples.Transcription", "BioLean.Examples.Homeostasis", "BioLean.Stress.ChemiosmosisReal", "BioLean.Stress.Rivals", "BioLean.Proto.Multinomial", "BioLean.Stress.GradeTerms", "BioLean.Proto.TaxonUnion", "BioLean.Stress.Opposition", "BioLean.Proto.Opposes", "BioLean.Stress.SchemaGaps", "BioLean.Proto.SchemaGaps", "BioLean.Stress.Weights", "BioLean.Stress.AnnotationErrors", "BioLean.Stress.Feedback", "BioLean.Proto.Feedback", "BioLean.Stress.Descent", "BioLean.Stress.Literature", "BioLean.Stress.Induction", "BioLean.Proto.Induction", "BioLean.Proto.Attack",
   "BioLean.Stress.Parkinsons", "BioLean.Stress.Parkinsons.Searched",
-  "BioLean.Stress.Parkinsons.Joins", "BioLean.Stress.Parkinsons.SymptomJoins",
+  "BioLean.Stress.Parkinsons.Joins", "BioLean.Stress.Parkinsons.SymptomJoins", "BioLean.Stress.Parkinsons.Chains",
   "BioLean.Lib.Diseases.RheumatoidArthritis", "BioLean.Lib.Diseases.RheumatoidArthritis.SymptomJoins", "BioLean.Lib.Diseases.RheumatoidArthritis.Joins",
   "BioLean.Lib.Diseases.RheumatoidArthritis.Chains",
   "BioLean.Lib.Diseases.AtypicalHemolyticUremicSyndrome", "BioLean.Lib.Diseases.AtypicalHemolyticUremicSyndrome.Chains", "BioLean.Lib.Diseases.AtypicalHemolyticUremicSyndrome.Joins",

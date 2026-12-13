@@ -96,7 +96,7 @@ def test_real_repo_g3_baseline() -> None:
     assert pd.meets_headline is False
     # D4 (2026-12-13) took the symptoms annotated only to the 8 atypical syndromes off the checklist (124 to 58), so
     # steps are now the lowest share; symptoms were 19 of 124 (fatigue and freezing of gait stay joined in the model).
-    assert pd.lowest_share == 6 / 38
+    assert pd.lowest_share == 8 / 38  # G3.16a, b: iron accumulation and REM atonia loss
 
     assert pd.checklists["symptoms"].covered == 17  # G3.13c: sleep disturbance, anxiety, fatigue, dyskinesia
     assert pd.checklists["symptoms"].total == 58
@@ -109,22 +109,26 @@ def test_real_repo_g3_baseline() -> None:
     # Hallucinations has pimavanserin's statement and one paper for alpha-synuclein (G3.13): still uncovered.
     assert "HP:0000738 (Hallucinations)" in pd.checklists["symptoms"].mapped_uncovered_items
     assert pd.checklists["treatments"].total == 27
-    assert pd.checklists["steps"].covered == 6  # G3.13c states serotonergic transmission, not step 11 (raphe neuron loss)
+    # G3.13c states serotonergic transmission, not step 11 (raphe neuron loss); G3.16a, b add iron accumulation
+    # (step 29) and REM atonia loss (step 22), and put 27 more steps in the model (StepEntities.lean)
+    assert pd.checklists["steps"].covered == 8
     assert pd.checklists["steps"].total == 38
-    assert len(pd.checklists["steps"].mapped_uncovered_items) == 3
+    assert len(pd.checklists["steps"].mapped_uncovered_items) == 28
 
     assert pd.readouts is not None
-    assert pd.readouts.statement_count == 76  # 12 of program 12, 35 gene and treatment joins (G3.8), 29 symptom (G3.13 to G3.13d; G3.13d +2 one-paper links, anosmia -1)
-    assert pd.readouts.qualifying_link_count == 56  # 49 before G3.13b, 52 before G3.13c
+    # 12 of program 12, 35 gene and treatment joins (G3.8), 29 symptom (G3.13 to G3.13d; G3.13d +2 one-paper links,
+    # anosmia -1), 7 DisMech step links (G3.16a, b; 2 at the bar)
+    assert pd.readouts.statement_count == 83
+    assert pd.readouts.qualifying_link_count == 58  # 49 before G3.13b, 52 before G3.13c, 56 before G3.16a
     assert pd.readouts.verdicts == {
-        "established": 42,
-        "unsupported": 31,
+        "established": 43,
+        "unsupported": 37,
         "contested": 3,
         "refuted": 0,
     }
     assert pd.readouts.links_with_sound_quote_against == 9
-    assert pd.readouts.human_evidence_count == 54
-    assert pd.readouts.evidence_count == 272
+    assert pd.readouts.human_evidence_count == 55
+    assert pd.readouts.evidence_count == 285
 
     # G3.10: rheumatoid arthritis. The model is the DisMech skeleton; steps join by DisMech name, symptoms and
     # genes by exact HPO and HGNC id. G3.10b adds step-to-symptom statements: anemia (cytokine production),
@@ -386,4 +390,4 @@ def test_cli_uv_run_entrypoint() -> None:
     assert proc.returncode == 0
     assert "parkinsons" in proc.stdout
     assert "29.3% (17/58)" in proc.stdout
-    assert "15.8% (6/38)" in proc.stdout
+    assert "21.1% (8/38)" in proc.stdout
