@@ -1,0 +1,195 @@
+board	spec_id	fact_id	fact	origin	model	prompt_version	cost_usd
+AQA	3.6.1.1-3	F1	Indoleacetic acid (IAA) is a plant growth substance made in the tips of shoots and roots that moves to other regions and affects cell elongation.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0.000000
+AQA	3.6.1.1-3	F2	In shoots, a high concentration of IAA stimulates cell elongation.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.1.1-3	F3	In roots, a high concentration of IAA inhibits cell elongation.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.1.1-3	F4	When light comes from one side, IAA moves to the shaded side of a shoot or root tip, so IAA concentration is higher on the shaded side.	edited	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.1.1-3	F5	In phototropism, cells on the shaded side of a shoot elongate more than those on the lit side, so the shoot bends towards the light.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.1.1-3	F6	In a root, IAA collecting on the shaded side inhibits elongation there, so the root bends away from light.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.1.1-3	F7	Under gravity, IAA collects on the lower side of a horizontal shoot or root.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.1.1-3	F8	In gravitropism, the lower side of a shoot elongates more so the shoot grows upwards, while the lower side of a root elongates less so the root grows downwards.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.1.1-5	F1	A simple reflex is a rapid, automatic response to a stimulus that does not involve conscious thought by the brain.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0.000000
+AQA	3.6.1.1-5	F2	A simple reflex arc has three neurones: a sensory neurone, a relay neurone and a motor neurone.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.1.1-5	F3	In a reflex arc, a receptor detects the stimulus and the sensory neurone carries impulses to the relay neurone in the central nervous system.	edited	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.1.1-5	F4	In a reflex arc, the relay neurone passes impulses to the motor neurone, which carries them to an effector, such as a muscle.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.1.1-5	F5	A reflex arc passes through few synapses and does not involve the brain's conscious decision-making, so the response is very fast.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.1.1-5	F6	Reflexes protect the body by moving it away from harmful stimuli, such as heat or sharp objects, before much damage is done.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.1.2-1	F1	Each type of receptor responds only to one specific type of stimulus.	edited	claude-opus-5-5 (agent)	g1-merge-v1	0.000000
+AQA	3.6.1.2-1	F2	A Pacinian corpuscle responds only to mechanical pressure, not to other stimuli such as light.	edited	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.1.2-1	F3	The membrane of the sensory neurone ending in a Pacinian corpuscle contains stretch-mediated sodium ion channels.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.1.2-1	F4	Pressure on a Pacinian corpuscle deforms the lamellae, which stretches the neurone membrane and widens its stretch-mediated sodium ion channels.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.1.2-1	F5	Sodium ions diffuse into the sensory neurone ending of a Pacinian corpuscle, which depolarises the membrane and produces a generator potential.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.1.2-1	F6	A generator potential is a change in membrane potential caused by a stimulus in a receptor cell.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.1.2-1	F7	A larger pressure on a Pacinian corpuscle produces a larger generator potential.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.1.2-1	F8	When a generator potential reaches the threshold, it triggers an action potential in the sensory neurone.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.1.2-2	F1	A Pacinian corpuscle is a pressure receptor found deep in the skin, especially of the fingers and soles of the feet.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0.000000
+AQA	3.6.1.2-2	F2	At the centre of a Pacinian corpuscle is the ending of a single sensory neurone, which has no myelin sheath there.	edited	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.1.2-2	F3	The sensory neurone ending in a Pacinian corpuscle is surrounded by many concentric layers of connective tissue called lamellae, separated by a viscous gel.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.1.2-2	F4	The membrane of the sensory neurone ending in a Pacinian corpuscle contains stretch-mediated sodium ion channels.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.1.2-4	F1	Rod cells contain the pigment rhodopsin, and cone cells contain one of three types of iodopsin, each sensitive to red, green or blue light.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0.000000
+AQA	3.6.1.2-4	F2	Rhodopsin is broken down by low-intensity light, whereas iodopsin needs high-intensity light, so rods work in dim light and cones only in bright light.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.1.2-4	F3	Many rod cells connect to one bipolar neurone, so their small generator potentials add together to reach threshold: this summation makes rods very sensitive to light.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.1.2-4	F4	Because many rod cells share one neurone to the optic nerve, the brain cannot tell which rod was stimulated, so rods give low visual acuity.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.1.2-4	F5	Each cone cell connects to its own bipolar neurone, so separate impulses reach the brain from neighbouring cones, giving high visual acuity.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.1.2-4	F6	Because each cone cell has its own neurone, cones need brighter light to reach threshold, so cones have low sensitivity to light.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.1.2-4	F7	Rod cells have only one pigment, so they give vision only in black and white.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.1.2-4	F8	Cone cells of three types absorb different wavelengths, and the brain compares how much each type is stimulated, which gives colour vision.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.1.3-1	F1	Cardiac muscle is myogenic: it contracts and relaxes by itself without needing nerve impulses to start each beat.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0.000000
+AQA	3.6.1.3-1	F2	The sinoatrial node (SAN) is a patch of cells in the wall of the right atrium that sends out regular waves of electrical excitation, acting as the pacemaker.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.1.3-1	F3	A wave of excitation from the sinoatrial node spreads across both atria, causing them to contract.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.1.3-1	F4	A layer of non-conducting tissue between the atria and ventricles stops the wave of excitation passing directly to the ventricles.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.1.3-1	F5	The atrioventricular node (AVN) picks up excitation from the atria and passes it to the bundle of His after a short delay.	edited	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.1.3-1	F6	The delay at the atrioventricular node lets the atria finish emptying into the ventricles before the ventricles contract.	edited	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.1.3-1	F7	The bundle of His carries excitation down the septum to the apex, where it branches into Purkyne tissue that carries excitation up through the ventricle walls.	edited	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.1.3-1	F8	Purkyne tissue makes the ventricles contract from the apex upwards, pushing blood up into the arteries.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.1.3-2	F1	Heart rate is controlled by the cardiovascular centre in the medulla oblongata of the brain.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0.000000
+AQA	3.6.1.3-2	F2	Pressure receptors (baroreceptors) are found in the walls of the aorta and carotid arteries and detect changes in blood pressure.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.1.3-2	F3	Chemoreceptors are found in the aorta, carotid arteries and medulla and detect changes in blood carbon dioxide concentration, through the change in blood pH.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.1.3-2	F4	The autonomic nervous system controls heart rate through sympathetic nerves, which raise heart rate, and parasympathetic nerves, which lower it.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.1.3-2	F5	Sympathetic and parasympathetic nerves act on the sinoatrial node, the effector, which changes how often it sends waves of excitation.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.1.3-2	F6	When blood pressure rises, pressure receptors send more impulses to the medulla, which sends more impulses along parasympathetic nerves, slowing the heart.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.1.3-2	F7	When blood pressure falls, pressure receptors send impulses to the medulla, which sends more impulses along sympathetic nerves, speeding up the heart.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.1.3-2	F8	A rise in blood carbon dioxide concentration lowers blood pH; chemoreceptors detect this and the medulla sends more sympathetic impulses, raising heart rate.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.2.1-1	F1	A motor neurone carries impulses from the central nervous system to an effector, a muscle or gland.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0.000000
+AQA	3.6.2.1-1	F2	A motor neurone has a cell body in the central nervous system containing the nucleus and many organelles, such as rough endoplasmic reticulum.	edited	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.2.1-1	F3	Dendrites are short branched extensions of a motor neurone's cell body that receive impulses from other neurones.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.2.1-1	F4	The axon of a motor neurone is a single long fibre that carries impulses away from the cell body to an effector, such as a muscle.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.2.1-1	F5	In a myelinated motor neurone, Schwann cells wrap around the axon many times, forming a myelin sheath of membrane layers rich in lipid.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.2.1-1	F6	The myelin sheath around an axon is an electrical insulator.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.2.1-1	F7	Nodes of Ranvier are small gaps in the myelin sheath between neighbouring Schwann cells, where the axon membrane is exposed.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.2.1-1	F8	At the end of a motor neurone's axon are axon terminals that form synapses with an effector, such as neuromuscular junctions with muscle fibres.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.2.1-2	F1	At rest, the inside of a neurone's axon is negative relative to the outside, at a resting potential of about minus 70 millivolts.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0.000000
+AQA	3.6.2.1-2	F2	Sodium-potassium pumps in the axon membrane use ATP to actively transport three sodium ions out for every two potassium ions in.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.2.1-2	F3	The sodium-potassium pump makes the sodium ion concentration higher outside the axon and the potassium ion concentration higher inside.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.2.1-2	F4	At rest, the axon membrane is more permeable to potassium ions than to sodium ions, because more potassium ion channels are open.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.2.1-2	F5	Potassium ions diffuse out of the resting axon down their concentration gradient, while few sodium ions diffuse back in.	edited	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.2.1-2	F6	More positive ions leave a resting axon than enter it, so the inside of the axon membrane is polarised, negative relative to the outside.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.2.1-2	F7	The resting potential stays steady when the electrochemical gradient, the combined concentration and electrical gradient, stops further net diffusion of potassium ions out of the axon.	edited	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.2.1-4	F1	A stimulus opens sodium ion channels, and sodium ions diffuse in, so the membrane depolarises; if the threshold is reached, more sodium ion channels open.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0.000000
+AQA	3.6.2.1-4	F2	After the peak, sodium ion channels close and potassium ion channels open, so potassium ions diffuse out and the membrane repolarises.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.2.1-4	F3	An action potential is propagated because local currents of sodium ions depolarise the next region of axon membrane to threshold, so an action potential occurs there.	edited	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.2.1-4	F4	In a non-myelinated axon, the action potential travels as a wave of depolarisation along the whole length of the axon membrane.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.2.1-4	F5	The refractory period behind an action potential stops a new action potential forming there, so the impulse travels in one direction and action potentials stay separate.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.2.1-4	F6	In a myelinated axon, the myelin sheath of Schwann cells electrically insulates the axon, so depolarisation happens only at the nodes of Ranvier between Schwann cells.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.2.1-4	F7	In a myelinated axon, the action potential jumps from one node of Ranvier to the next, which is called saltatory conduction.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.2.1-4	F8	Saltatory conduction in a myelinated axon carries an impulse faster than conduction along a non-myelinated axon of the same diameter.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.2.1-5	F1	The refractory period is the short time after an action potential during which the axon membrane cannot produce another action potential.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0.000000
+AQA	3.6.2.1-5	F2	During the refractory period, voltage-gated sodium ion channels are closed and cannot open, so another action potential cannot form.	edited	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.2.1-5	F3	Because the membrane behind an action potential is refractory, an action potential can travel along the axon in only one direction.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.2.1-5	F4	The refractory period makes action potentials discrete, separate impulses that do not overlap.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.2.1-5	F5	The refractory period sets a minimum time between action potentials, which limits how many impulses an axon can send per second.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.2.2-1	F1	A synapse is the junction between two neurones, made of a presynaptic knob, a synaptic cleft about 20 nanometres wide and a postsynaptic membrane.	edited	claude-opus-5-5 (agent)	g1-merge-v1	0.000000
+AQA	3.6.2.2-1	F2	The presynaptic knob contains many mitochondria, which supply ATP, and many vesicles containing neurotransmitter.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.2.2-1	F3	The presynaptic membrane of a synapse has voltage-gated calcium ion channels that open when an impulse arrives.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.2.2-1	F4	The postsynaptic membrane has receptor proteins that bind the neurotransmitter and are linked to sodium ion channels.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.2.2-1	F5	At a cholinergic synapse the neurotransmitter is acetylcholine, and the enzyme acetylcholinesterase in the synaptic cleft breaks acetylcholine down.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.2.2-1	F6	A neuromuscular junction is a synapse between a motor neurone and a muscle fibre, with the muscle fibre membrane acting as the postsynaptic membrane.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.2.2-1	F7	At a neuromuscular junction the postsynaptic muscle membrane is folded, which increases its surface area for acetylcholine receptors and acetylcholinesterase.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.2.2-1	F8	A neuromuscular junction is always excitatory, whereas a synapse between neurones can be excitatory or inhibitory.	added	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.2.2-2	F1	An action potential arriving at the presynaptic knob opens voltage-gated calcium ion channels, and calcium ions diffuse into the presynaptic knob.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0.000000
+AQA	3.6.2.2-2	F2	Calcium ions entering the presynaptic knob make vesicles fuse with the presynaptic membrane and release acetylcholine into the cleft by exocytosis.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.2.2-2	F3	Acetylcholine diffuses across the synaptic cleft and binds to receptors on the postsynaptic membrane, opening sodium ion channels so sodium ions enter.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.2.2-2	F4	If depolarisation of the postsynaptic membrane reaches the threshold, an action potential is generated in the postsynaptic neurone.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.2.2-2	F5	Acetylcholinesterase in the synaptic cleft hydrolyses acetylcholine into choline and ethanoic acid, which diffuse back into the presynaptic knob and are recombined into acetylcholine using ATP.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.2.2-2	F6	Transmission across a synapse is one way because only the presynaptic knob has vesicles of neurotransmitter and only the postsynaptic membrane has its receptors.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.2.2-2	F7	In spatial summation, neurotransmitter from several presynaptic neurones together reaches the threshold; in temporal summation, one presynaptic neurone fires repeatedly in quick succession to reach the threshold.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.2.2-2	F8	At an inhibitory synapse the neurotransmitter opens chloride ion channels and potassium ion channels, hyperpolarising the postsynaptic membrane so an action potential is less likely to be generated.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.2.2-3	F1	A cholinergic synapse and a neuromuscular junction both release acetylcholine from the presynaptic membrane, by exocytosis triggered by calcium ion entry.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0.000000
+AQA	3.6.2.2-3	F2	Both a cholinergic synapse and a neuromuscular junction use acetylcholinesterase in the cleft to break down acetylcholine and end the signal.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.2.2-3	F3	A cholinergic synapse links two neurones, whereas a neuromuscular junction links a motor neurone to a muscle fibre.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.2.2-3	F4	A cholinergic synapse can be excitatory or inhibitory, whereas a neuromuscular junction is only excitatory.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.2.2-3	F5	A cholinergic synapse starts a new action potential in the postsynaptic neurone, whereas a neuromuscular junction makes the muscle fibre contract.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.2.2-3	F6	At a neuromuscular junction one impulse always produces an action potential in the muscle fibre, whereas at a cholinergic synapse summation may be needed to reach the threshold.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.2.2-3	F7	A neuromuscular junction has a folded postsynaptic membrane with more receptors and acetylcholinesterase than the postsynaptic membrane of a cholinergic synapse.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.2.2-4	F1	A drug with a shape like a neurotransmitter can bind its receptors on the postsynaptic membrane and trigger an action potential, increasing transmission across the synapse.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0.000000
+AQA	3.6.2.2-4	F2	A drug that binds neurotransmitter receptors without activating them blocks the neurotransmitter from binding, so fewer action potentials form in the postsynaptic neurone.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.2.2-4	F3	A drug that inhibits the enzyme breaking down neurotransmitter leaves neurotransmitter in the cleft for longer, so the postsynaptic membrane is stimulated for longer.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.2.2-4	F4	A drug that increases the release of neurotransmitter from the presynaptic knob increases stimulation of the postsynaptic membrane.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.2.2-4	F5	A drug that stops release of neurotransmitter, for example by blocking calcium ion channels in the presynaptic membrane, reduces or stops transmission across the synapse.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.2.2-4	F6	A drug that blocks reuptake of a neurotransmitter into the presynaptic knob keeps the neurotransmitter in the synaptic cleft longer, increasing stimulation of the postsynaptic membrane.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.3-2	F1	A skeletal muscle is made of many bundles of muscle fibres held together by connective tissue.	edited	claude-opus-5-5 (agent)	g1-merge-v1	0.000000
+AQA	3.6.3-2	F2	A skeletal muscle fibre is a long multinucleate cell formed from fused cells, bounded by a sarcolemma and filled with sarcoplasm.	edited	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.3-2	F3	A muscle fibre contains many mitochondria and a sarcoplasmic reticulum that stores calcium ions.	edited	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.3-2	F4	The sarcolemma folds inwards into the muscle fibre as transverse tubules, which carry electrical impulses into the fibre.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.3-2	F5	Each muscle fibre contains many parallel myofibrils, each made of repeating sarcomeres running from one Z-line to the next.	edited	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.3-2	F6	In a myofibril, thin actin filaments are attached to the Z-lines and thick myosin filaments lie in the middle of each sarcomere, overlapping the actin.	edited	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.3-2	F7	In a sarcomere, the A-band is the length of the myosin filaments, the I-band holds only actin filaments, and the H-zone holds only myosin filaments.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.3-2	F8	Alternating light I-bands and dark A-bands along myofibrils give skeletal muscle its striped appearance under the microscope.	edited	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.3-3	F1	Muscle contraction happens by the sliding filament mechanism, in which actin filaments slide past myosin filaments and shorten the sarcomere.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0.000000
+AQA	3.6.3-3	F2	When muscle is relaxed, tropomyosin covers the myosin-binding sites on actin filaments.	edited	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.3-3	F3	An action potential in a muscle fibre causes the sarcoplasmic reticulum to release calcium ions into the sarcoplasm.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.3-3	F4	Calcium ions cause tropomyosin to move away from the myosin-binding sites on actin, exposing the binding sites.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.3-3	F5	Myosin heads bind to the exposed binding sites on actin, forming actinomyosin cross-bridges.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.3-3	F6	Each myosin head changes angle and pulls the actin filament towards the centre of the sarcomere, releasing ADP and phosphate.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.3-3	F7	ATP binding to a myosin head makes the myosin head detach from actin.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.3-3	F8	Hydrolysis of ATP by ATP hydrolase in the myosin head, activated by calcium ions, returns the myosin head to its original position, ready to bind actin again.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.3-4	F1	In resting muscle, tropomyosin lies along the actin filament and blocks the myosin-binding sites on actin.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0.000000
+AQA	3.6.3-4	F2	An action potential in a muscle fibre makes the sarcoplasmic reticulum release calcium ions, which cause tropomyosin to move and expose the myosin-binding sites on actin.	edited	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.3-4	F3	Myosin heads carrying ADP and phosphate bind to exposed binding sites on actin, forming actinomyosin cross-bridges.	edited	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.3-4	F4	A myosin head changes angle in a power stroke, pulling the actin filament along and releasing ADP and phosphate.	edited	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.3-4	F5	ATP binding to a myosin head detaches it from actin, and ATP hydrolase activated by calcium ions hydrolyses the ATP to return the head to its original position.	edited	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.3-4	F6	While calcium ions remain, myosin heads repeatedly attach to actin further along, pull and detach, so actinomyosin cross-bridges form again and again.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.3-4	F7	When stimulation stops, calcium ions are actively transported back into the sarcoplasmic reticulum, tropomyosin blocks the binding sites again and the muscle relaxes.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.3-5	F1	Hydrolysis of ATP provides the energy for the myosin head to return to its original position after each power stroke.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0.000000
+AQA	3.6.3-5	F2	ATP binding to a myosin head causes the myosin head to detach from actin.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.3-5	F3	ATP provides the energy for active transport of calcium ions back into the sarcoplasmic reticulum when a muscle relaxes.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.3-5	F4	Phosphocreatine is stored in muscle and gives its phosphate to ADP to regenerate ATP quickly, without needing oxygen.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.3-5	F5	Phosphocreatine supplies ATP for short bursts of intense exercise, runs out after a few seconds, and is replenished from ATP when the muscle rests.	edited	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.3-6	F1	Slow-twitch muscle fibres contract slowly and can keep contracting for a long time without tiring, so they suit sustained, low-intensity activity.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0.000000
+AQA	3.6.3-6	F2	Slow-twitch muscle fibres are adapted for aerobic respiration, with many mitochondria, a rich blood supply and much myoglobin, which stores oxygen and makes the fibres red.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.3-6	F3	Slow-twitch muscle fibres are common in muscles used for posture, such as back muscles, and for endurance, such as calf muscles.	edited	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.3-6	F4	Fast-twitch muscle fibres contract quickly and powerfully but only for a short time, because they tire quickly.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.3-6	F5	Fast-twitch muscle fibres have thicker, more numerous myosin filaments, a large store of glycogen and phosphocreatine, and many enzymes for anaerobic respiration.	edited	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.3-6	F6	Fast-twitch muscle fibres have few mitochondria, little myoglobin and a poor blood supply, so they appear pale.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.3-6	F7	Fast-twitch muscle fibres are common in muscles used for short bursts of intense activity, such as the leg muscles of sprinters.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.4.1-2	F1	Enzymes have a specific tertiary structure that gives their active site a shape complementary to their substrate.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0.000000
+AQA	3.6.4.1-2	F2	Enzymes have an optimum temperature and an optimum pH at which their rate of reaction is highest.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.4.1-2	F3	A rise in body temperature well above normal breaks hydrogen and ionic bonds in enzymes, changing the shape of the active site so enzymes are denatured.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.4.1-2	F4	A fall in body temperature lowers the kinetic energy of enzyme and substrate molecules, so fewer enzyme-substrate complexes form and metabolic reactions slow.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.4.1-2	F5	A change in blood pH alters the charges on amino acid R groups of enzymes, breaking ionic and hydrogen bonds and changing the shape of the active site.	edited	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.4.1-2	F6	When an enzyme's active site changes shape, fewer substrate molecules fit it, so fewer enzyme-substrate complexes form and the rate of reaction falls.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.4.1-2	F7	Keeping core temperature and blood pH steady keeps enzymes working near their optimum, so metabolic reactions proceed at a steady, suitable rate.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.4.1-3	F1	Glucose is the main respiratory substrate, so cells need a steady supply of glucose from the blood to make ATP by respiration.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0.000000
+AQA	3.6.4.1-3	F2	If blood glucose concentration falls too low, cells such as brain cells lack respiratory substrate and cannot make enough ATP.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.4.1-3	F3	Glucose dissolved in the blood lowers the water potential of the blood.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.4.1-3	F4	If blood glucose concentration rises too high, the water potential of the blood falls, so water leaves cells by osmosis and the cells shrink and work less well.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.4.1-3	F5	If blood glucose concentration falls too low, the water potential of the blood rises, so water enters cells by osmosis and the cells may swell and burst.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.4.2-1	F1	Blood glucose concentration rises when glucose is absorbed into the blood from carbohydrate digested in the gut.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0.000000
+AQA	3.6.4.2-1	F2	Blood glucose concentration falls when cells take up glucose for respiration, such as during exercise.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.4.2-1	F3	Blood glucose concentration rises when the liver breaks down stored glycogen into glucose and releases the glucose into the blood.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.4.2-1	F4	Blood glucose concentration rises when the liver makes glucose from non-carbohydrate sources, such as amino acids and glycerol.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.4.2-1	F5	Blood glucose concentration falls when liver and muscle cells take up glucose and convert it into glycogen or fat.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.4.2-1	F6	The hormones insulin, glucagon and adrenaline change blood glucose concentration by controlling how much glucose cells take up, store or release.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.4.2-2	F1	Glycogenesis is the conversion of glucose into glycogen in liver cells, which lowers blood glucose concentration.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0.000000
+AQA	3.6.4.2-2	F2	Insulin stimulates liver cells to carry out glycogenesis when blood glucose concentration is high.	edited	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.4.2-2	F3	Glycogenolysis is the hydrolysis of glycogen to glucose in liver cells, which raises blood glucose concentration.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.4.2-2	F4	Glucagon and adrenaline stimulate glycogenolysis in liver cells by activating the enzymes that break glycogen down.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.4.2-2	F5	Gluconeogenesis is the production of glucose in liver cells from non-carbohydrate sources, such as amino acids and glycerol, which raises blood glucose concentration.	edited	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.4.2-2	F6	Glucagon stimulates gluconeogenesis in liver cells when blood glucose concentration is low and glycogen stores are used up.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.4.2-6	F1	Glucagon and adrenaline are first messengers that bind to specific complementary receptors on the cell-surface membrane of liver cells and do not enter the cell.	edited	claude-opus-5-5 (agent)	g1-merge-v1	0.000000
+AQA	3.6.4.2-6	F2	Binding of glucagon or adrenaline to its receptor changes the receptor's shape, which activates the enzyme adenylate cyclase inside the cell.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.4.2-6	F3	Activated adenylate cyclase converts ATP into cyclic AMP (cAMP).	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.4.2-6	F4	Cyclic AMP acts as a second messenger that carries the hormone's signal inside the cell.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.4.2-6	F5	Cyclic AMP activates protein kinase A.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.4.2-6	F6	Activated protein kinase A starts a cascade of enzyme activations that leads to glycogenolysis, the breakdown of glycogen into glucose.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.4.2-6	F7	Glucose produced by glycogenolysis in liver cells diffuses into the blood, raising blood glucose concentration.	edited	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.4.2-7	F1	In type I diabetes the immune system destroys the beta cells of the islets of Langerhans, so the pancreas makes little or no insulin.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0.000000
+AQA	3.6.4.2-7	F2	Type I diabetes is managed by regular injections of insulin, matched to carbohydrate intake and blood glucose tests.	edited	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.4.2-7	F3	In type II diabetes body cells respond less to insulin because their insulin receptors work less well, and the pancreas may make less insulin.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.4.2-7	F4	Type II diabetes is linked to obesity, lack of exercise, a diet high in sugar and refined carbohydrate, and age.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.4.2-7	F5	Type II diabetes is managed by a diet low in sugar and refined carbohydrate, weight loss and regular exercise.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.4.2-7	F6	When diet and exercise do not control type II diabetes, drugs that improve the response to insulin, or insulin injections, are used.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.4.3-2	F1	Osmoreceptors in the hypothalamus detect the water potential of the blood.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0.000000
+AQA	3.6.4.3-2	F2	When blood water potential falls, osmoreceptor cells lose water by osmosis and shrink, which stimulates neurosecretory cells in the hypothalamus.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.4.3-2	F3	Antidiuretic hormone (ADH) is made in the hypothalamus and passes along neurones to the posterior pituitary, where it is stored.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.4.3-2	F4	When blood water potential is low, the posterior pituitary releases more ADH into the blood.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.4.3-2	F5	ADH makes the walls of the distal convoluted tubule and collecting duct more permeable to water by adding aquaporins to their cell membranes.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.4.3-2	F6	With more ADH, more water is reabsorbed by osmosis from the distal convoluted tubule and collecting duct into the blood, so a small volume of concentrated urine forms.	edited	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.4.3-2	F7	When blood water potential is high, less ADH is released, so less water is reabsorbed and a large volume of dilute urine is produced.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.4.3-3	F1	A nephron consists of a Bowman's capsule around a glomerulus, a proximal convoluted tubule, a loop of Henle, a distal convoluted tubule and a collecting duct.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0.000000
+AQA	3.6.4.3-3	F2	High hydrostatic pressure in the glomerulus, as the afferent arteriole is wider than the efferent, forces water, glucose, ions and urea into the Bowman's capsule as glomerular filtrate.	edited	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.4.3-3	F3	Blood cells and large proteins are too big to pass through the basement membrane of the glomerulus, so they stay in the blood.	edited	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.4.3-3	F4	Cells of the proximal convoluted tubule have microvilli and many mitochondria, and reabsorb all the glucose by co-transport with sodium ions, and much water by osmosis.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.4.3-3	F5	Cells of the ascending limb of the loop of Henle actively transport sodium ions out into the medulla and are impermeable to water.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.4.3-3	F6	Sodium ions pumped out of the ascending limb of the loop of Henle lower the water potential of the medulla, so water leaves the descending limb by osmosis.	edited	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.4.3-3	F7	The loop of Henle builds a gradient of sodium ion concentration in the medulla, rising towards the tip of the loop.	edited	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.6.4.3-3	F8	Water leaves the distal convoluted tubule and collecting duct by osmosis into the medulla's low water potential and is reabsorbed into the blood, by an amount controlled by ADH.	edited	claude-opus-5-5 (agent)	g1-merge-v1	0

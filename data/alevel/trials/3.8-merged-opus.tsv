@@ -1,0 +1,93 @@
+board	spec_id	fact_id	fact	origin	model	prompt_version	cost_usd
+AQA	3.8.1-5	F1	A gene mutation is a change in the base sequence of DNA, which can change the sequence of amino acids in the polypeptide the gene codes for.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0.000000
+AQA	3.8.1-5	F2	A substitution mutation replaces one base with another, so it changes only one codon and at most one amino acid.	edited	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.8.1-5	F3	Because the genetic code is degenerate, a substitution may produce a codon for the same amino acid, so the polypeptide is unchanged.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.8.1-5	F4	A substitution may produce a codon for a different amino acid, which can change the tertiary structure and function of the polypeptide.	edited	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.8.1-5	F5	A substitution may produce a stop codon, so translation ends early and a shortened, usually non-functional, polypeptide is made.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.8.1-5	F6	An addition or deletion of bases that is not a multiple of three causes a frame shift, so every codon after the mutation is changed.	edited	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.8.1-5	F7	A frame shift changes many amino acids after the mutation, so the polypeptide usually has a different tertiary structure and does not function.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.8.1-5	F8	Duplication, inversion and translocation of bases also change the base sequence and can change the amino acid sequence of the polypeptide.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.8.2.1-6	F1	A unipotent stem cell can divide and differentiate into only one type of cell.	edited	claude-opus-5-5 (agent)	g1-merge-v1	0.000000
+AQA	3.8.2.1-6	F2	Unipotent stem cells are found in adult tissues, where they replace cells of their own tissue.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.8.2.1-6	F3	Cardiomyocytes are the muscle cells of the heart.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.8.2.1-6	F4	Cardiomyocytes can form from unipotent stem cells in the heart, and may slowly replace old cardiomyocytes during adult life.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.8.2.1-6	F5	A stem cell differentiates into a specialised cell because only some of its genes are expressed, so only some proteins are made.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.8.2.2-2	F1	Epigenetic regulation controls gene expression through heritable changes to DNA and its histone proteins that do not change the base sequence of DNA.	edited	claude-opus-5-5 (agent)	g1-merge-v1	0.000000
+AQA	3.8.2.2-2	F2	The epigenome consists of chemical tags, such as methyl groups and acetyl groups, attached to DNA and histone proteins.	edited	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.8.2.2-2	F3	Environmental factors such as diet and stress can change epigenetic tags on DNA and histones, and so change gene expression.	edited	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.8.2.2-2	F4	Increased methylation of DNA, usually at cytosine bases in a gene's promoter, prevents transcription factors binding, so the gene is not transcribed.	edited	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.8.2.2-2	F5	DNA is wound around positively charged histones; acetylation of histones reduces their positive charge, so chromatin is less condensed and the gene can be transcribed.	edited	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.8.2.2-2	F6	Removal of acetyl groups from histones makes chromatin more tightly packed, so transcription factors and RNA polymerase cannot reach the DNA and the gene is not transcribed.	edited	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.8.2.2-2	F7	Epigenetic tags can be passed on to daughter cells when a cell divides, and some can be passed from parents to offspring.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.8.2.2-4	F1	Epigenetic changes alter gene expression without changing the DNA base sequence, and abnormal epigenetic changes can cause diseases, including cancer.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0.000000
+AQA	3.8.2.2-4	F2	Increased methylation of a tumour suppressor gene switches it off, so cell division is not slowed and a tumour may form.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.8.2.2-4	F3	Decreased methylation of a proto-oncogene can switch it on at the wrong time, so cells divide too quickly and a tumour may form.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.8.2.2-4	F4	Epigenetic changes can be triggered by environmental factors such as diet, smoking and pollutants, so these factors can affect the risk of disease.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.8.2.2-4	F5	Unlike changes to the base sequence of DNA, epigenetic changes can be reversed, so they are targets for drug treatments.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.8.2.2-4	F6	Drugs that inhibit the enzymes that add methyl groups to DNA or remove acetyl groups from histones can reactivate silenced tumour suppressor genes in cancer cells.	edited	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.8.2.2-4	F7	Epigenetic drugs must be targeted at cancer cells, because they would also change the expression of genes in normal cells.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.8.2.2-4	F8	Tests that detect abnormal DNA methylation can be used to diagnose cancer early or to identify a person's risk of developing it.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.8.2.3-1	F1	A benign tumour grows slowly and its cells are well differentiated with normal nuclei, so they look like the normal cells of the tissue.	edited	claude-opus-5-5 (agent)	g1-merge-v1	0.000000
+AQA	3.8.2.3-1	F2	A benign tumour is usually surrounded by a capsule, so it stays in one place and does not spread to other parts of the body.	edited	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.8.2.3-1	F3	A benign tumour is usually easy to remove by surgery and rarely comes back, but it may press on nearby tissues.	edited	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.8.2.3-1	F4	A malignant tumour grows rapidly and has no capsule, so it can invade neighbouring tissues.	edited	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.8.2.3-1	F5	Malignant tumour cells are poorly differentiated and often have large, irregular nuclei.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.8.2.3-1	F6	Cells of a malignant tumour can break off and spread through the blood or lymph to form secondary tumours elsewhere, which is metastasis.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.8.2.3-1	F7	Malignant tumours are cancers, often need chemotherapy or radiotherapy as well as surgery, and are more likely to return after treatment.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.8.2.3-2	F1	A tumour forms when mutations or epigenetic changes disrupt the genes that control cell division, so cells divide by mitosis in an uncontrolled way.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0.000000
+AQA	3.8.2.3-2	F2	Proto-oncogenes stimulate cell division; a mutation can turn a proto-oncogene into an oncogene that is permanently active, so cells divide continuously.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.8.2.3-2	F3	Tumour suppressor genes slow cell division and cause cells with damaged DNA to die; a mutation that inactivates a tumour suppressor gene lets cells divide uncontrollably.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.8.2.3-2	F4	Hypermethylation of a tumour suppressor gene prevents its transcription, so the gene is inactivated and cell division is no longer slowed.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.8.2.3-2	F5	Hypomethylation of a proto-oncogene increases its transcription, so the proto-oncogene acts like an oncogene and causes uncontrolled cell division.	edited	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.8.2.3-2	F6	Raised oestrogen concentration is linked to some breast cancers; after the menopause, fat tissue in the breast can produce more oestrogen.	edited	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.8.2.3-2	F7	Oestrogen binds a receptor in breast cells, forming a complex that acts as a transcription factor and can switch on genes that stimulate cell division.	edited	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.8.2.3-2	F8	When oestrogen stimulates division of breast cells that carry mutations, a tumour can develop, and the tumour cells may produce more oestrogen themselves.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.8.4.1-4	F1	The polymerase chain reaction is an in vitro method that makes many copies of a DNA fragment.	edited	claude-opus-5-5 (agent)	g1-merge-v1	0.000000
+AQA	3.8.4.1-4	F2	The reaction mixture contains the DNA fragment, free DNA nucleotides, two primers and a heat-stable DNA polymerase, in a thermal cycler.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.8.4.1-4	F3	Primers are short single-stranded DNA sequences complementary to the ends of the fragment to be copied, and give DNA polymerase a starting point.	edited	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.8.4.1-4	F4	Heating the mixture to about 95 °C breaks the hydrogen bonds between the DNA strands, separating them into single strands.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.8.4.1-4	F5	Cooling the mixture to about 55 °C lets primers bind to complementary bases at the ends of each single DNA strand.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.8.4.1-4	F6	At about 72 °C, DNA polymerase joins free nucleotides complementary to each single strand, starting from the primer, to make new strands.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.8.4.1-4	F7	DNA polymerase used in the polymerase chain reaction comes from bacteria living in hot springs, so it is not denatured at 95 °C.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.8.4.1-4	F8	Each cycle of the polymerase chain reaction doubles the amount of DNA, so the number of copies rises exponentially with the number of cycles.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.8.4.1-12	F1	Gene therapy treats a genetic disorder by inserting a functional allele into a patient's cells to replace or supplement a faulty allele.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0.000000
+AQA	3.8.4.1-12	F2	Recombinant DNA technology is used to isolate the functional allele and insert it into a vector, such as a harmless virus, plasmid or liposome.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.8.4.1-12	F3	The vector delivers the functional allele into the patient's cells, where the allele is expressed and the missing functional protein is made.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.8.4.1-12	F4	In somatic gene therapy, the allele is inserted into body cells, so the treatment affects only the patient and is not passed to offspring.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.8.4.1-12	F5	Somatic gene therapy often has to be repeated because the treated body cells die and are replaced.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.8.4.2-3	F1	A DNA probe is a short single-stranded piece of DNA, labelled radioactively or with a fluorescent marker, with a base sequence complementary to part of an allele.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0.000000
+AQA	3.8.4.2-3	F2	A labelled DNA probe hybridises with a complementary allele in a sample, so detecting the label shows that the person carries that allele.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.8.4.2-3	F3	Screening with DNA probes shows whether a person carries an allele for an inherited disorder or an allele that raises the risk of a disease such as cancer.	edited	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.8.4.2-3	F4	In genetic counselling, a counsellor uses screening results to explain to a person the chance of passing on or developing a disorder, and the options available.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.8.4.2-3	F5	Genetic counselling helps people make informed decisions, such as whether to have children, have prenatal testing or take preventive steps against a disease.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.8.4.2-3	F6	Personalised medicine uses information about a person's alleles to choose the drug and dose most likely to work for that person.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.8.4.2-3	F7	Alleles can affect how a person responds to a drug, so screening can avoid drugs that would not work or would cause harmful side effects.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.8.4.3-2	F1	Non-coding DNA contains variable number tandem repeats, short base sequences repeated many times, and the number of repeats differs between individuals.	edited	claude-opus-5-5 (agent)	g1-merge-v1	0.000000
+AQA	3.8.4.3-2	F2	The polymerase chain reaction copies the DNA regions containing variable number tandem repeats many times, so a small sample is enough for genetic fingerprinting.	edited	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.8.4.3-2	F3	In genetic fingerprinting, DNA fragments containing variable number tandem repeats are separated by size using gel electrophoresis.	edited	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.8.4.3-2	F4	In gel electrophoresis, negatively charged DNA fragments move towards the positive electrode, and smaller fragments travel further.	edited	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.8.4.3-2	F5	DNA fragments on an electrophoresis gel are made visible with a radioactive or fluorescent label, giving a pattern of bands that is a genetic fingerprint.	edited	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.8.4.3-2	F6	The more closely related two individuals are, the more similar their patterns of variable number tandem repeats.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.8.4.3-2	F7	In a paternity test, each band in a child's genetic fingerprint must match a band in the mother's or the father's fingerprint.	edited	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.8.4.3-2	F8	Comparing genetic fingerprints of many individuals measures the genetic variability of a population: more different band patterns show greater genetic diversity.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.8.4.3-3	F1	Genetic fingerprinting compares the pattern of variable number tandem repeats (VNTRs) in DNA, which is unique to each individual except identical twins.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0.000000
+AQA	3.8.4.3-3	F2	In forensics, a genetic fingerprint from DNA in blood, semen, hair or skin at a crime scene is compared with those of suspects to identify or exclude them.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.8.4.3-3	F3	Genetic fingerprinting is used in paternity testing, because a child inherits half of its VNTR bands from each parent.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.8.4.3-3	F4	In medical diagnosis, genetic fingerprinting can identify a person's risk of a genetic disorder, or identify the type of cancer or infectious agent present.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.8.4.3-3	F5	In animal and plant breeding, genetic fingerprinting shows how closely related individuals are, so that breeders can avoid inbreeding and keep genetic diversity.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.8.4.3-3	F6	Genetic fingerprinting can confirm the pedigree of animals and the identity of plant varieties, and so show whether a sale or breeding claim is genuine.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.8.4.3-4	F1	Eukaryotic genomes contain many variable number tandem repeats (VNTRs), non-coding base sequences repeated many times in a row.	edited	claude-opus-5-5 (agent)	g1-merge-v1	0.000000
+AQA	3.8.4.3-4	F2	The number of repeats at each VNTR locus differs between individuals, so the pattern of VNTR lengths is unique to each person except identical twins.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.8.4.3-4	F3	The more closely related two individuals are, the more similar their VNTR patterns, because VNTRs are inherited from parents.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.8.4.3-4	F4	The polymerase chain reaction (PCR) amplifies the VNTR regions from a small DNA sample, using primers that bind to sequences flanking the repeats.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.8.4.3-4	F5	Restriction endonucleases cut the DNA at specific recognition sequences on either side of the VNTRs, giving fragments of different lengths.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.8.4.3-4	F6	Gel electrophoresis separates DNA fragments by length, because the negatively charged fragments move towards the positive electrode and shorter fragments move further.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.8.4.3-4	F7	The separated DNA fragments are transferred to a membrane and located with labelled DNA probes, radioactive or fluorescent, complementary to the VNTRs.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.8.4.3-4	F8	The pattern of bands made visible by the probes is the genetic fingerprint, and two samples with matching band patterns are very likely from the same individual.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.8.4.3-6	F1	The pattern of variable number tandem repeats (VNTRs) in DNA is unique to each individual except identical twins, and is more similar between close relatives.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0.000000
+AQA	3.8.4.3-6	F2	In forensics, a crime-scene genetic fingerprint that matches a suspect's links that person to the scene, because a chance match is very unlikely; a mismatch rules them out.	edited	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.8.4.3-6	F3	Genetic fingerprinting needs only a tiny sample, such as a single hair or small blood stain, because the polymerase chain reaction amplifies the DNA.	edited	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.8.4.3-6	F4	Genetic fingerprinting can establish paternity or other family relationships, because each person inherits half of their VNTRs from each parent.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.8.4.3-6	F5	In medical diagnosis, genetic fingerprinting can detect alleles linked to a genetic disorder or cancer, or identify a pathogen, which helps choose treatment.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.8.4.3-6	F6	Breeders use genetic fingerprinting to see how closely related animals or plants are, so they can avoid inbreeding, which lowers genetic diversity and raises the risk of recessive disorders.	edited	claude-opus-5-5 (agent)	g1-merge-v1	0
+AQA	3.8.4.3-6	F7	Breeders use genetic fingerprinting to confirm the pedigree of animals or the identity of plant varieties, so they know which individuals carry the desired characteristics.	kept	claude-opus-5-5 (agent)	g1-merge-v1	0

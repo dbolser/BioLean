@@ -1,0 +1,29 @@
+board	spec_id	dropped
+AQA	3.6.1.1-3	Dropped Draft B's transport detail (diffusion and active transport) as beyond the row; merged the overlapping phototropism and separate shoot/root gravitropism facts from Draft A into single facts to avoid repetition.
+AQA	3.6.1.1-5	Replaced 'spinal cord' with central nervous system since the row excludes spinal cord detail; dropped the separate effector fact, the 'same response every time' fact and the innate fact as repeats or beyond what the row asks.
+AQA	3.6.1.2-1	Dropped the structural description of lamellae and skin location (belongs to the structure row) and Draft A's general receptor definition and pressure-opening fact, which repeat others.
+AQA	3.6.1.2-2	Dropped Draft A's function fact (detecting pressure and sending impulses) as it repeats the first fact and belongs to the neighbouring generator-potential row; joints and ligaments locations not needed.
+AQA	3.6.1.2-4	Dropped Draft A's general statement that the retina has rods and cones, and its other facts, which repeat Draft B's facts.
+AQA	3.6.1.3-1	Merged the two bundle of His and Purkyne facts into one; dropped repeated SAN, atrial and ventricle-contraction wordings from the other draft.
+AQA	3.6.1.3-2	Dropped Draft A's facts as repeats of Draft B's, including the general note that the autonomic system is not under conscious control.
+AQA	3.6.2.1-1	Dropped repeated axon, myelin and node facts from Draft A; trimmed the cell-body fact's protein-synthesis detail.
+AQA	3.6.2.1-2	Dropped Draft A's repeats of the pump, gradient and permeability facts; kept its electrochemical-gradient equilibrium fact, rewritten to stand alone.
+AQA	3.6.2.1-4	Dropped Draft A's general action potential definition (covered by the depolarisation and repolarisation facts) and its repeated local-circuit, saltatory and speed facts.
+AQA	3.6.2.1-5	Dropped the duplicate wordings of each fact from the other draft; nothing else removed.
+AQA	3.6.2.2-1	Merged duplicate synapse, knob, channel and receptor facts. Dropped A7's claim that acetylcholinesterase is in the muscle membrane as covered more accurately by the folded-membrane fact.
+AQA	3.6.2.2-2	Merged the separate spatial and temporal summation facts into one to stay within 8; dropped duplicate wordings of the release, binding and breakdown steps.
+AQA	3.6.2.2-3	Dropped duplicate wordings of the shared-acetylcholine, linkage, excitatory and folded-membrane facts from the other draft.
+AQA	3.6.2.2-4	Merged duplicate mimic, blocker, enzyme-inhibitor, release and calcium-channel facts from both drafts. Dropped A6 on sodium channels: vague about direction of effect and beyond the main synapse-drug cases.
+AQA	3.6.3-2	Dropped B8 on band changes during contraction: belongs to the sliding filament topic. Dropped blood vessels and nerves detail from A1 as not needed. Merged overlapping fibre, myofibril and band facts.
+AQA	3.6.3-3	Dropped Draft A's band-width changes (belongs to sarcomere structure evidence row) and its repeats of the calcium, ATP and power-stroke facts.
+AQA	3.6.3-4	Merged duplicate calcium release, tropomyosin and recycling facts; rewrote A5 and A6 to stand alone without 'then'.
+AQA	3.6.3-5	Dropped A1 as imprecise (ATP hydrolysis resets the head rather than driving the power stroke directly); merged duplicate detachment, calcium and phosphocreatine facts.
+AQA	3.6.3-6	Merged duplicate speed, aerobic and anaerobic facts. Dropped A6's eye-muscle example in favour of the clearer sprinter example.
+AQA	3.6.4.1-2	Dropped B2 as a repeat of the steady-conditions fact; merged duplicate temperature and pH facts.
+AQA	3.6.4.1-3	Dropped A4 as a summary repeating other facts; merged duplicate substrate, brain and high-glucose facts.
+AQA	3.6.4.2-1	Draft A facts repeat Draft B's; kept B's clearer wording.
+AQA	3.6.4.2-2	Split A4's hormone summary into per-process facts; merged duplicate definitions from both drafts.
+AQA	3.6.4.2-6	Dropped B7 on amplification as beyond what the row asks; merged duplicate receptor, cAMP and protein kinase facts.
+AQA	3.6.4.2-7	Dropped 'usually develops in childhood' as not needed; merged duplicate cause and management facts.
+AQA	3.6.4.3-2	Dropped A1 as truncated and incomplete; merged duplicate osmoreceptor, ADH and urine facts.
+AQA	3.6.4.3-3	Dropped A8 on loop length as beyond the row; merged duplicate filtration, reabsorption and loop facts from both drafts.
