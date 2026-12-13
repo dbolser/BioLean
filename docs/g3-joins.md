@@ -1354,8 +1354,6 @@ Rerun (cached):
         --joins $L BioLean/Lib/Diseases/RheumatoidArthritis/JoinStatements.lean \
         --out BioLean/Lib/Diseases/RheumatoidArthritis/Chains.lean
     uv run python scripts/coverage/g3.py --disease rheumatoid_arthritis
-||||||| parent of 5c3ddb2 (G3.8i: type 2 diabetes step and symptom searches; chains (steps 0 to 8 of 13, symptoms 0 to 2 of 3))
-||||||| parent of 8373857 (G3.8i: type 2 diabetes step and symptom searches; chains (steps 0 to 8 of 13, symptoms 0 to 2 of 3))
 
 ## G3.8i: type 2 diabetes, the DisMech step links signed and searched
 
