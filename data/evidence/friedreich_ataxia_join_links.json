@@ -1,0 +1,58 @@
+{
+ "_about": "G3.15d: one link per Friedreich ataxia checklist gene and treatment, joining it to the skeleton step it acts on (as G3.8 and G3.12e). Omaveloxolone (ChEMBL mechanism: NFE2L2 activator) on step 3, mitochondrial bioenergetic failure and oxidative stress: Nrf2 is the antioxidant-response transcription factor, so its activation acts on oxidative stress. G3.12's GO route put NFE2L2 on step 4 (ferroptosis in the dorsal root ganglion) by one IMP annotation (negative regulation of ferroptosis, PMID 26403645, not in Friedreich ataxia); step 3 is the step the drug's own mechanism names. FXN from curated GO (gene_steps.py links). Small disease: 1 sound paper a link.",
+ "context": "Friedreich ataxia",
+ "lean": {
+  "imports": [
+   "BioLean",
+   "BioLean.Lib.Diseases.FriedreichAtaxia.JoinEntities"
+  ],
+  "namespace": "BioLean.Diseases.FriedreichAtaxia"
+ },
+ "links": [
+  {
+   "id": "T-omaveloxolone",
+   "checklist": "treatments",
+   "item_id": "CHEMBL4303525",
+   "item_label": "OMAVELOXOLONE",
+   "drug_class": "Nrf2 activator (synthetic triterpenoid)",
+   "chembl_mechanism": "Nuclear factor erythroid 2-related factor 2 activator",
+   "agent": "Omaveloxolone",
+   "effect": "lowers",
+   "target": "Mitochondrial bioenergetic failure and oxidative stress (step 3)",
+   "meaning": "Omaveloxolone activates Nrf2 (by blocking its KEAP1-mediated degradation), which switches on antioxidant and cytoprotective genes, so oxidative stress falls and mitochondrial function improves in frataxin-deficient cells. The step is named as a pair: a quote names the step if it names either part (mitochondrial bioenergetic failure, such as impaired respiration or ATP production, or oxidative stress, such as reactive oxygen species or lipid peroxidation). The quote itself must name omaveloxolone (or RTA 408) and say that it lowers oxidative stress or restores mitochondrial function, or that it does so through Nrf2 activation. A quote that only gives neurological scores (mFARS), dosing or adverse events is not the link.",
+   "seed_pmids": [],
+   "need": 1,
+   "lean": {
+    "name": "drug_omaveloxolone_mitochondrialBioenergeticFailureAndOxidativeStress",
+    "text": "omaveloxolone lowers mitochondrial bioenergetic failure and oxidative stress",
+    "claim": ".effect omaveloxolone .neg (.phenotype s_mitochondrialBioenergeticFailureAndOxidativeStress)"
+   }
+  },
+  {
+   "id": "G-FXN",
+   "checklist": "genes",
+   "item_id": "HGNC:3951",
+   "item_label": "FXN",
+   "dismech_step": "2",
+   "agent": "FXN (Frataxin, mitochondrial)",
+   "effect": "lowers",
+   "target": "Frataxin deficiency and iron-sulfur cluster assembly defect (the step Frataxin Deficiency and Iron-Sulfur Cluster Assembly Defect)",
+   "meaning": "FXN (frataxin, mitochondrial): frataxin binds iron and activates the mitochondrial iron-sulfur cluster assembly complex (NFS1, ISCU); its normal product lowers the step 'frataxin deficiency and iron-sulfur cluster assembly defect'. The step is named as a pair: a quote names it if it names either part. The quote itself must name FXN or frataxin and say that frataxin is needed for iron-sulfur cluster assembly (or for the activity of iron-sulfur enzymes such as aconitase or respiratory complexes I to III), or that frataxin loss, knockdown or knockout impairs that assembly or those enzymes, or that restoring frataxin restores them. Sign convention: the Lean statement is about the gene's normal product. Evidence from loss of function (knockout, knockdown, loss-of-function variant, deficiency) counts when the loss changes the step the other way; evidence from gain of function counts when the gain changes it the same way. Genetic association with Friedreich ataxia alone is not the link.",
+   "basis": "GO places it on step 2 by intracellular iron ion homeostasis (GO:0006879); iron-sulfur cluster assembly (GO:0016226); [2Fe-2S] cluster assembly (GO:0044571); [4Fe-4S] cluster assembly (GO:0044572) (IBA; IDA; IEA; IMP; ISS; NAS; TAS); sign from GO, flipped (the step reads as a dysfunction)",
+   "lean": {
+    "name": "gene_FXN_frataxinDeficiencyAndIronSulfurClusterAssemblyDefect",
+    "text": "FXN lowers frataxin deficiency and iron-sulfur cluster assembly defect",
+    "claim": ".effect g_fxn .neg (.phenotype s_frataxinDeficiencyAndIronSulfurClusterAssemblyDefect)"
+   },
+   "seed_pmids": [
+    "18160053",
+    "12785837",
+    "24971490",
+    "29491838",
+    "29576242",
+    "38627381"
+   ],
+   "need": 1
+  }
+ ]
+}

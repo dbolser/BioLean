@@ -6,6 +6,8 @@ import json
 import sys
 from pathlib import Path
 
+import pytest
+
 REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT / "scripts" / "diseases"))
 
@@ -206,6 +208,32 @@ def test_asthma_join_links_name_checklist_items_and_model_steps() -> None:
         assert f'def {agent} : {prefix}{k["item_id"]}"' in ents, k["id"]
         assert target in step_ents, k["id"]
 
+
+
+@pytest.mark.parametrize(("slug", "module"), [("friedreich_ataxia", "FriedreichAtaxia"), ("adrenoleukodystrophy", "Adrenoleukodystrophy")])
+def test_small_disease_join_links_cover_checklist_on_model_steps(slug: str, module: str) -> None:
+    """G3.15d: one link per checklist gene and drug, each on a skeleton step, 1 sound paper a link (small disease)."""
+    links = json.loads((REPO_ROOT / f"data/evidence/{slug}_join_links.json").read_text(encoding="utf-8"))["links"]
+    checklists = REPO_ROOT / "data/diseases/checklists" / slug
+    ids = {}
+    for kind, col in (("treatments", "parent_molecule_chembl_id"), ("genes", "hgnc_id")):
+        with (checklists / f"{kind}.tsv").open(encoding="utf-8") as f:
+            ids[kind] = {r[col] for r in csv.DictReader(f, delimiter="\t")}
+    for kind in ("treatments", "genes"):
+        assert {k["item_id"] for k in links if k["checklist"] == kind} == ids[kind]
+    assert len({k["lean"]["name"] for k in links}) == len(links)
+    lean = REPO_ROOT / "BioLean/Lib/Diseases"
+    src = (lean / f"{module}.lean").read_text(encoding="utf-8")
+    ents = src + (lean / module / "JoinEntities.lean").read_text(encoding="utf-8")
+    steps = src.split("def steps : List Step")[1].split("\ndef ")[0].split("target := .")[1:]
+    step_ents = {s.split()[1].rstrip(",") for s in steps}
+    for k in links:
+        assert k["need"] == 1, k["id"]
+        agent, sign, _, target = CLAIM.match(k["lean"]["claim"]).groups()
+        prefix = "Entity .chemical := ⟨\"CHEMBL.COMPOUND:" if k["checklist"] == "treatments" else "Entity .gene := ⟨\""
+        assert f'def {agent} : {prefix}{k["item_id"]}"' in ents, k["id"]
+        assert target in step_ents, k["id"]
+        assert (sign == "neg") == (k["effect"] == "lowers") and f" {k['effect']} " in k["lean"]["text"], k["id"]
 
 def test_render_step_chains(tmp_path: Path) -> None:
     from render_step_chains import render, stated

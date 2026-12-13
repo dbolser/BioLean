@@ -2506,3 +2506,75 @@ read, 206 quotes (100 papers), all found word for word (162 in full text). Six r
         --rejected data/evidence/gaucher_disease/rejected.tsv --lean BioLean/Lib/Diseases/GaucherDisease/Statements.lean
     uv run python scripts/diseases/skeleton_chains.py data/evidence/gaucher_disease_links.json \
         BioLean/Lib/Diseases/GaucherDisease/Statements.lean BioLean/Lib/Diseases/GaucherDisease/Chains.lean
+
+## G3.15e: Friedreich ataxia and adrenoleukodystrophy, genes and treatments
+
+**Friedreich ataxia lowest share 0 to 5.3 percent, adrenoleukodystrophy 0 to 2.2 percent.** Each checklist has one gene
+and one drug; both now join, so the lowest share is the symptoms' (3 of 57 and 2 of 92). Gaucher disease was not done:
+PR 139 reached main after this task started (G3.15f).
+
+**Registration (as G3.8c and G3.12e).** `data/evidence/<slug>_join_links.json` (context, `lean.imports` with the
+disease's `JoinEntities`, namespace), `JoinEntities.lean` with the drug's ChEMBL id, `<Disease>.Joins` in
+`lakefile.toml` and `data/diseases/lean_models.json`. G3.17m (register every disease at once) is still open, so this
+was by hand.
+
+**The links** (`"need": 1`, every link on a skeleton step):
+
+| link | step | claim | basis |
+|---|---|---|---|
+| FXN | 2, frataxin deficiency and Fe-S cluster assembly defect | lowers | curated GO: Fe-S cluster assembly, iron homeostasis (takes part, so raises the process; the step is its failure) |
+| omaveloxolone | 3, mitochondrial bioenergetic failure and oxidative stress | lowers | ChEMBL: NFE2L2 activator; Nrf2 is the antioxidant-response factor |
+| ABCD1 | 1, ABCD1-mediated peroxisomal fatty acid transport defect | lowers | curated GO: very long-chain fatty acid import into peroxisome, beta-oxidation |
+| elivaldogene autotemcel | 1, the same defect | lowers | ChEMBL: ABCD1 exogenous gene |
+
+- *Gene links* came from `gene_steps.py links <slug>` after one `gene_link_steps.tsv` row per step (`dysfunction`).
+  Both `basis` lines read right: each gene takes part in the process its step is the failure of. The generated
+  meanings were made specific: FXN's lets a quote name either part of the compound step, and counts frataxin loss
+  lowering Fe-S enzymes (aconitase, complexes I to III); ABCD1's turns down a quote that names only a pathogenic
+  variant (4 of PR 132's root quotes were turned down for that).
+- *Omaveloxolone's step.* G3.12's GO route puts NFE2L2 on step 4 (ferroptosis in the dorsal root ganglion), by one
+  IMP annotation of negative regulation of ferroptosis outside Friedreich ataxia (PMID 26403645). The drug's own
+  mechanism is the antioxidant response, which step 3 names, so the link is on step 3.
+- *Each target text matches its signed claim* (PR 136 review): all four read "lowers" the defect or stress, and the
+  Lean claims are `.neg` on those phenotypes (`tests/test_disease_joins.py`).
+
+**Bug: gene links had no `need`.** `gene_links.py` wrote no `need` field, and `link_evidence.py` reads a missing
+`need` as 2, so any small disease's gene links would have asked for 2 papers. Every gene link now carries `need`
+(2 for a disease in `large.tsv`, 1 otherwise). The large diseases' existing gene links are unchanged (2 by default).
+
+**Search (2026-12-13), pending route.** Haiku queries, extraction and checker (12 papers a link; subagents), Opus
+recheck of every Haiku-sound quote. The gene links read only their 6 GO seed papers each.
+
+| link | quotes | Haiku sound | Opus kept |
+|---|---|---|---|
+| FXN | 4 | 4 | 4 papers, all for |
+| ABCD1 | 5 | 2 | 2 papers, for |
+| omaveloxolone | 4 | 4 | 2 for, 2 against |
+| elivaldogene autotemcel | 5 | 1 | 1 paper (a review), for |
+
+- **Omaveloxolone is contested.** For: a Friedreich ataxia paper ("activates the Nrf2 pathway, enhancing
+  mitochondrial function and cellular defense against oxidative stress", PMID 43105379) and a tumour paper (PMID
+  42325926). Against, kept as sound refutations: in SCA3 cells it raised Nrf2 targets "without significantly altering
+  intracellular or mitochondrial reactive oxygen species levels" (PMID 42621215), and in another cell model it raised
+  ROS and MitoSOX signal (PMID 43121619). The join counts because the bar is 1 sound supporting paper.
+- **Haiku turned down 3 ABCD1 quotes that look sound** ("ALDP ... is involved in the transport of acyl-CoA esters
+  across the peroxisomal membrane", PMID 18757502, and two similar). The route rechecks only Haiku-sound quotes, so
+  they were not rechecked; the link holds without them.
+- **Eli-cel quotes are mostly clinical** (ALD protein measured, transplant course); only the review sentence naming
+  the functional ABCD1 gene passed.
+- **Cautions.** All 4 omaveloxolone papers and the eli-cel review are dated 2026. No person has checked the marks.
+- **Chains do not change.** `skeleton_chains.py` reads only the skeleton links; rerun, both Chains files are as before.
+
+Rerun (cached, so free), for `S` in `friedreich_ataxia`, `adrenoleukodystrophy` (`M` its module):
+
+    L=data/evidence/${S}_join_links.json; D=data/evidence/$S/joins
+    uv run python scripts/evidence/link_evidence.py run --links $L --out $D --searcher-model haiku \
+        --checker-model haiku --max-papers 12 --link-workers 2 --rejected $D/rejected.tsv --pending FILE
+    # $D-opus/haiku-sound.tsv = the rows of $D/marks.tsv with sound = yes
+    uv run python scripts/evidence/link_evidence.py check --links $L --quotes $D-opus/haiku-sound.tsv --out $D-opus \
+        --checker-model opus --pending FILE
+    uv run python scripts/evidence/link_evidence.py review --links $L --out $D --recheck $D-opus \
+        --rejected $D/rejected.tsv --lean BioLean/Lib/Diseases/$M/JoinStatements.lean
+    uv run python scripts/diseases/render_joins.py $L BioLean/Lib/Diseases/$M/JoinStatements.lean \
+        BioLean/Lib/Diseases/$M/Joins.lean
+    uv run python scripts/coverage/g3.py --disease $S

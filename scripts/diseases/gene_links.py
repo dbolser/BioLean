@@ -38,6 +38,8 @@ association alone). Steps (`data/diseases/joins/gene_link_steps.tsv`, per diseas
 term, blank for all its terms): how the term reads on the step (`reads`, above), the phrase for the Lean text,
 and the step's Lean entity (`lean`, as `.process name`) when no link in the file and no skeleton names it.
 
+Each link carries `need`, the disease's bar (2 sound papers for a large disease, 1 for a small one; G3.15e).
+
 The command writes nothing while any gene or step lacks what it needs; it lists the rows to add.
 """
 from __future__ import annotations
@@ -152,6 +154,13 @@ def pick_step(rows: list[dict[str, str]], kinds: dict[str, str]) -> str:
     best = min(rows, key=lambda r: (kinds.get(r["step_index"]) == ".phenotype", not r["pmids"],
                                     int(r["step_go_proteins"] or 0), int(r["step_index"])))  # fmt: skip
     return best["step_index"]
+
+
+def sound_papers_needed(slug: str) -> int:
+    """Sound papers a link needs: 2 for a large disease (`large.tsv`), 1 for a small one (G3's bar, as
+    `skeleton_links.need`). Written into every link, as `link_evidence.py` reads a missing `need` as 2."""
+    large = ts.ROOT / "data" / "diseases" / "large.tsv"
+    return 2 if slug in {line.split("\t", 1)[0] for line in large.read_text(encoding="utf-8").splitlines()[1:]} else 1
 
 
 def lean_ident(symbol: str) -> str:
@@ -306,6 +315,7 @@ def plan(
         }  # fmt: skip
         if pmids:
             link["seed_pmids"] = pmids
+        link["need"] = sound_papers_needed(slug)
         p.links.append(link)
     return p
 
