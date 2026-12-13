@@ -1,7 +1,7 @@
 id	rows	claim	text
-aqa-3.3.1-2.a	3.3.1-2	.effect @body_size .neg (.phenotype @sa_v_ratio)	The bigger an organism, the lower its surface area to volume ratio
-aqa-3.3.1-2.b	3.3.1-2	.quant .most (.less @large_organism @small_organism @sa_v_ratio)	A large organism almost always has a lower ratio than a small one
-aqa-3.3.1-2.c	3.3.1-2	.effect @sa_v_ratio .pos (.phenotype @exchange_per_volume)	A lower ratio means less exchange across the body surface for each unit of volume
+aqa-3.3.1-2.a	3.3.1-2;3.3.1-1;3.3.1-3	.effect @body_size .neg (.phenotype @sa_v_ratio)	The bigger an organism, the lower its surface area to volume ratio
+aqa-3.3.1-2.b	3.3.1-2;3.3.1-1;3.3.1-3	.quant .most (.less @large_organism @small_organism @sa_v_ratio)	A large organism almost always has a lower ratio than a small one
+aqa-3.3.1-2.c	3.3.1-2;3.3.2-1	.effect @sa_v_ratio .pos (.phenotype @exchange_per_volume)	A lower ratio means less exchange across the body surface for each unit of volume
 aqa-3.3.1-2.d	3.3.1-2	.effect @flattened .pos (.phenotype @sa_v_ratio)	A flattened body shape raises the ratio
 aqa-3.3.1-2.e	3.3.1-2	.effect @flattened .pos (.phenotype @exchange_per_volume)	So a flattened body eases exchange
 aqa-3.3.1-2.f	3.3.1-2	.quant .most (.rel #part @large_organism @exchange_surface)	Most large organisms have specialised exchange surfaces
@@ -9,7 +9,7 @@ aqa-3.3.1-2.g	3.3.1-2	.effect @exchange_surface .pos (.phenotype @surface_area)	
 aqa-3.3.1-2.h	3.3.1-2	.quant .most (.rel #part @large_organism @transport_system)	Most large organisms have a mass transport system
 aqa-3.3.1-2.i	3.3.1-2	.rel #cap @transport_system @mass_transport	The transport system carries substances around the body by mass flow
 aqa-3.3.1-2.j	3.3.1-2	.effect @mass_transport .neg (.phenotype @diffusion_distance)	Mass transport shortens the distance substances must diffuse
-aqa-3.3.1-2.k	3.3.1-2	.effect @diffusion_distance .neg (.phenotype @exchange_per_volume)	A shorter diffusion distance speeds exchange
+aqa-3.3.1-2.k	3.3.1-2;3.3.2-1	.effect @diffusion_distance .neg (.phenotype @exchange_per_volume)	A shorter diffusion distance speeds exchange
 aqa-3.3.1-2.l	3.3.1-2	.effect @exchange_surface .pos (.phenotype @exchange_per_volume)	An exchange surface speeds exchange for each unit of body volume
 aqa-3.3.1-3.a	3.3.1-3	.effect @body_size .neg (.phenotype @specific_metabolic_rate)	The smaller an animal, the higher its metabolic rate per unit of mass
 aqa-3.3.1-3.b	3.3.1-3	.effect @sa_v_ratio .pos (.phenotype @heat_loss_per_volume)	A larger ratio means faster heat loss per unit of volume
@@ -87,12 +87,522 @@ aqa-3.3.4.1-1.g	3.3.4.1-1	.quant .some (.rel #part @annelida @hemoglobin)	Some a
 aqa-3.3.4.1-1.h	3.3.4.1-1	.quant .some (.rel #part @fabaceae @hemoglobin)	Some plants (legumes) have haemoglobin
 aqa-3.3.4.1-1.i	3.3.4.1-1	.quant .some (.rel #part @bacteria @hemoglobin)	Some bacteria have haemoglobin
 aqa-3.3.4.1-1.j	3.3.4.1-1	.rel #char (@hemoglobin.inCtx { taxon := @mammalia }) @quaternary_structure	Mammalian haemoglobin has a quaternary structure
-aqa-3.3.4.1-1.k	3.3.4.1-1	.count (@hemoglobin.inCtx { taxon := @mammalia }) @polypeptide 4	It is made of four polypeptide chains
+aqa-3.3.4.1-1.k	3.3.4.1-1;3.3.4.1-2	.count (@hemoglobin.inCtx { taxon := @mammalia }) @polypeptide 4	It is made of four polypeptide chains
 aqa-3.3.4.1-3.c	3.3.4.1-3	.less (@adult_hb.inCtx { taxon := @humans }) (@fetal_hb.inCtx { taxon := @humans }) @o2_affinity	In humans fetal haemoglobin binds oxygen more strongly than adult haemoglobin
 aqa-3.3.4.1-3.d	3.3.4.1-3	.effect @o2_affinity .pos (.process @o2_loading)	Higher affinity loads more oxygen
 aqa-3.3.4.1-3.e	3.3.4.1-3	.effect @o2_affinity .pos (.process (@o2_loading.inCtx { condition := some (.environment @low_po2) }))	Higher affinity lets haemoglobin load oxygen where there is little of it
-aqa-3.3.4.1-3.f	3.3.4.1-3	.effect @o2_affinity .neg (.process @o2_unloading)	Higher affinity unloads less oxygen to the tissues
+aqa-3.3.4.1-3.f	3.3.4.1-3;3.3.4.1-2	.effect @o2_affinity .neg (.process @o2_unloading)	Higher affinity unloads less oxygen to the tissues
 aqa-3.3.4.1-3.g	3.3.4.1-3	.rel #isa @low_o2_animal @metazoa	Some animals live where oxygen is scarce
 aqa-3.3.4.1-3.h	3.3.4.1-3	.quant .most (.less (@hemoglobin.inCtx { taxon := @high_o2_animal }) (@hemoglobin.inCtx { taxon := @low_o2_animal }) @o2_affinity)	Their haemoglobin usually has a higher affinity for oxygen than that of animals where oxygen is plentiful
 aqa-3.3.4.1-3.i	3.3.4.1-3	.rel #isa @active_animal @metazoa	Some animals have a high metabolic rate
 aqa-3.3.4.1-3.j	3.3.4.1-3	.quant .most (.less (@hemoglobin.inCtx { taxon := @active_animal }) (@hemoglobin.inCtx { taxon := @inactive_animal }) @o2_affinity)	Their haemoglobin usually has a lower affinity than that of less active animals, so it gives up oxygen more readily to respiring tissues
+aqa-3.3.1-1.a	3.3.1-1	.effect @surface_area .pos (.phenotype @sa_v_ratio)	More surface area raises the ratio
+aqa-3.3.1-1.b	3.3.1-1	.effect @volume .neg (.phenotype @sa_v_ratio)	More volume lowers the ratio
+aqa-3.3.1-1.c	3.3.1-1	.effect @size .pos (.phenotype @surface_area)	A larger object has more surface area
+aqa-3.3.1-1.d	3.3.1-1	.effect @size .pos (.phenotype @volume)	A larger object has more volume
+aqa-3.3.1-1.e	3.3.1-1	.less @surface_area @volume @growth_with_size	Volume grows faster than surface area as an object gets larger
+aqa-3.3.1-1.f	3.3.1-1	.effect @size .neg (.phenotype @sa_v_ratio)	A larger object, organism or cell has a lower ratio
+aqa-3.3.1-1.g	3.3.1-1	.mediatedBy @size .neg (.phenotype @sa_v_ratio) (.phenotype @volume)	Size lowers the ratio through volume growing faster
+aqa-3.3.1-1.h	3.3.1-1	.measure @cube_1cm @surface_area 6 6 "cm^2"	A 1 cm cube has surface area 6 square cm
+aqa-3.3.1-1.i	3.3.1-1	.measure @cube_1cm @volume 1 1 "cm^3"	A 1 cm cube has volume 1 cubic cm
+aqa-3.3.1-1.j	3.3.1-1	.measure @cube_1cm @sa_v_ratio 6 6 "cm^-1"	A 1 cm cube has ratio 6
+aqa-3.3.1-1.k	3.3.1-1	.measure @cube_2cm @surface_area 24 24 "cm^2"	A 2 cm cube has surface area 24 square cm
+aqa-3.3.1-1.l	3.3.1-1	.measure @cube_2cm @volume 8 8 "cm^3"	A 2 cm cube has volume 8 cubic cm
+aqa-3.3.1-1.m	3.3.1-1	.measure @cube_2cm @sa_v_ratio 3 3 "cm^-1"	A 2 cm cube has ratio 3
+aqa-3.3.1-1.n	3.3.1-1	.measure @cube_3cm @surface_area 54 54 "cm^2"	A 3 cm cube has surface area 54 square cm
+aqa-3.3.1-1.o	3.3.1-1	.measure @cube_3cm @volume 27 27 "cm^3"	A 3 cm cube has volume 27 cubic cm
+aqa-3.3.1-1.p	3.3.1-1	.measure @cube_3cm @sa_v_ratio 2 2 "cm^-1"	A 3 cm cube has ratio 2
+aqa-3.3.1-1.q	3.3.1-1	.quant .most (.less @large_organism @cell @sa_v_ratio)	A cell has a larger ratio than a large organism
+aqa-3.3.1-3.g	3.3.1-3	.rel #out @respiration @heat	Respiration produces heat
+aqa-3.3.1-3.h	3.3.1-3	.effect @volume .pos (.phenotype @heat_production)	Heat is made throughout the body's volume
+aqa-3.3.1-3.i	3.3.1-3	.effect @surface_area .pos (.phenotype @heat_loss)	Heat is lost across the body surface
+aqa-3.3.1-3.j	3.3.1-3	.effect @sa_v_ratio .pos (.phenotype @heat_loss_per_mass)	A larger ratio means faster heat loss for the body's mass
+aqa-3.3.1-3.k	3.3.1-3	.effect @body_size .neg (.phenotype @heat_loss_per_mass)	A larger animal loses heat more slowly for its mass
+aqa-3.3.1-3.l	3.3.1-3	.quant .most (.less @large_organism @small_organism @heat_loss_per_mass)	A large animal loses heat more slowly per mass than a small one
+aqa-3.3.1-3.m	3.3.1-3	.quant .most (.less @large_organism @small_organism @specific_metabolic_rate)	A large animal has a lower metabolic rate per mass than a small one
+aqa-3.3.1-3.n	3.3.1-3	.effect @specific_metabolic_rate .pos (.phenotype @heat_production)	A higher metabolic rate replaces the heat lost
+aqa-3.3.1-3.o	3.3.1-3	.effect @specific_metabolic_rate .pos (.phenotype @substrate_use_per_mass)	A higher metabolic rate needs more respiratory substrate per mass
+aqa-3.3.2-1.a	3.3.2-1	.rel #char @unicellular_organism @high_sa_v	A single-celled organism has a big surface area for its volume
+aqa-3.3.2-1.b	3.3.2-1	.rel #char @unicellular_organism @short_diffusion	Gases travel only a short way to reach any part of a single cell
+aqa-3.3.2-1.c	3.3.2-1	.rel #across (@gas_diffusion.inCtx { taxon := @unicellular_organism }) @plasma_membrane	In a single-celled organism the gases cross the cell-surface membrane by diffusion
+aqa-3.3.2-1.d	3.3.2-1	.notRel #part @unicellular_organism @exchange_surface	A single-celled organism needs no specialised exchange organ; gases pass straight across its surface
+aqa-3.3.2-1.e	3.3.2-1	.rel #part @insecta @tracheal_system	Insects have a tracheal system
+aqa-3.3.2-1.f	3.3.2-1	.rel #part @tracheal_system @spiracle	Spiracles belong to the tracheal system
+aqa-3.3.2-1.g	3.3.2-1	.rel #part @tracheal_system @insect_trachea	Tracheae belong to the tracheal system
+aqa-3.3.2-1.h	3.3.2-1	.rel #part @tracheal_system @tracheole	Tracheoles belong to the tracheal system
+aqa-3.3.2-1.i	3.3.2-1	.rel #tostart @insect_air_flow @spiracle	Air comes in at the spiracles
+aqa-3.3.2-1.j	3.3.2-1	.rel #occurs @insect_air_flow @insect_trachea	Air then passes along the tracheae
+aqa-3.3.2-1.k	3.3.2-1	.rel #toend @insect_air_flow @tracheole	Air ends up in the tracheoles
+aqa-3.3.2-1.l	3.3.2-1	.rel #char @insect_trachea @branched	Tracheae are branched
+aqa-3.3.2-1.m	3.3.2-1	.rel #part @insect_trachea @tracheole	Tracheae divide into tracheoles
+aqa-3.3.2-1.n	3.3.2-1	.rel #loc @tracheole @respiring_tissue	Tracheoles reach into the tissues that respire
+aqa-3.3.2-1.o	3.3.2-1	.effect @tracheole .neg (.phenotype @diffusion_distance)	Tracheoles make the path from air to cells short
+aqa-3.3.2-1.p	3.3.2-1	.rel #part (@gas_exchange.inCtx { taxon := @insecta }) @gas_diffusion	Insect gas exchange includes diffusion of oxygen and carbon dioxide
+aqa-3.3.2-1.q	3.3.2-1	.effect @gas_gradient .pos (.process (@gas_diffusion.inCtx { anatomy := @tracheal_system }))	Within the tracheal system, a steeper concentration gradient drives faster gas diffusion
+aqa-3.3.2-1.r	3.3.2-1	.effect @abdominal_pumping .pos (.process @insect_air_flow)	Pumping movements of the abdomen push air through the tracheal system
+aqa-3.3.2-1.s	3.3.2-1	.rel #part (@gill.inCtx { taxon := @actinopterygii }) @gill_filament	A fish gill carries gill filaments
+aqa-3.3.2-1.t	3.3.2-1	.rel #char @gill_filament @numerous	Gill filaments are many
+aqa-3.3.2-1.u	3.3.2-1	.rel #part @gill_filament @gill_lamella	Each filament carries lamellae
+aqa-3.3.2-1.v	3.3.2-1	.rel #char @gill_lamella @numerous	Lamellae are many
+aqa-3.3.2-1.w	3.3.2-1	.rel #char @gill_lamella @flattened	Lamellae are flat plates
+aqa-3.3.2-1.x	3.3.2-1	.effect @gill_lamella .pos (.phenotype @gas_exchange_area)	Lamellae give a big area over which gases are exchanged
+aqa-3.3.2-1.y	3.3.2-1	.rel #cap @gill @gas_exchange	Gills exchange gases
+aqa-3.3.2-1.za	3.3.2-1	.rel #part @gill_lamella @lamellar_epithelium	A lamella is covered by an epithelium
+aqa-3.3.2-1.zb	3.3.2-1	.rel #char @lamellar_epithelium @thin	That epithelium is thin
+aqa-3.3.2-1.zc	3.3.2-1	.rel #part @gill_lamella @capillary_network	A lamella holds a network of capillaries
+aqa-3.3.2-1.zd	3.3.2-1	.rel #char (@capillary_network.refine #partof @gill_lamella) @dense	The capillary network in a lamella is dense
+aqa-3.3.2-1.ze	3.3.2-1	.effect (@lamellar_epithelium.refine #char @thin) .neg (.phenotype @water_blood_distance)	A thin lamellar epithelium shortens the distance from water to blood
+aqa-3.3.2-1.zf	3.3.2-1	.effect (@capillary_network.refine #partof @gill_lamella) .neg (.phenotype @water_blood_distance)	The lamella's packed capillaries also shorten the distance from water to blood
+aqa-3.3.2-1.zg	3.3.2-1	.rel #char @lamellar_blood_flow @opposite_to_water	Blood in a lamella runs the other way to the water (counter-current)
+aqa-3.3.2-1.zh	3.3.2-1	.effect (@lamellar_blood_flow.refine #char @opposite_to_water) .pos (.phenotype @o2_gradient_lamella)	Counter-current flow keeps an oxygen gradient over the full length of the lamella
+aqa-3.3.2-1.zi	3.3.2-1	.mediatedBy (@lamellar_blood_flow.refine #char @opposite_to_water) .pos (.phenotype @blood_o2_uptake) (.phenotype @o2_gradient_lamella)	So counter-current flow lets more oxygen into the blood, through that gradient
+aqa-3.3.2-1.zj	3.3.2-1	.rel #part @dicot_leaf @leaf_air_space	A dicot leaf contains air spaces
+aqa-3.3.2-1.zk	3.3.2-1	.rel #adj @leaf_air_space @mesophyll_cell	The air spaces lie next to mesophyll cells
+aqa-3.3.2-1.zl	3.3.2-1	.effect @leaf_air_space .pos (.phenotype @gas_exchange_area)	Air spaces expose a big area of cell surface for gas exchange
+aqa-3.3.2-1.zm	3.3.2-1	.effect @leaf_air_space .pos (.process @mesophyll_gas_diffusion)	Air spaces let gases diffuse to and from mesophyll cells
+aqa-3.3.2-1.zn	3.3.2-1	.rel #part @dicot_leaf @stoma	A dicot leaf has stomata
+aqa-3.3.2-1.zo	3.3.2-1	.rel #isa @stoma @anatomical_pore	A stoma is a pore
+aqa-3.3.2-1.zp	3.3.2-1	.rel #across @leaf_gas_diffusion @stoma	Carbon dioxide and oxygen diffuse in and out of the leaf through stomata
+aqa-3.3.2-1.zq	3.3.2-1	.rel #surrounded @stoma @guard_cell	Guard cells border each stoma
+aqa-3.3.2-1.zr	3.3.2-1	.rel #cap @guard_cell @stomatal_opening	Guard cells can open the stoma
+aqa-3.3.2-1.zs	3.3.2-1	.rel #cap @guard_cell @stomatal_closure	Guard cells can close the stoma
+aqa-3.3.2-2.a	3.3.2-2	.rel #char (@exchange_surface.refine #cap @gas_exchange) @thin	Gas exchange surfaces are thin
+aqa-3.3.2-2.b	3.3.2-2	.rel #char (@exchange_surface.refine #cap @gas_exchange) @moist	Gas exchange surfaces are moist
+aqa-3.3.2-2.c	3.3.2-2	.rel #char (@exchange_surface.refine #cap @gas_exchange) @large_area	Gas exchange surfaces have a big area
+aqa-3.3.2-2.d	3.3.2-2	.effect (@exchange_surface.refine #char @moist) .pos (.process @evaporation)	Water evaporates from a wet exchange surface
+aqa-3.3.2-2.e	3.3.2-2	.mediatedBy (@exchange_surface.refine #cap @gas_exchange) .pos (.phenotype @organism_water_loss) (.process @evaporation)	Water evaporates from gas exchange surfaces, so they are where water is lost
+aqa-3.3.2-2.f	3.3.2-2	.rel #part @insecta @insect_cuticle	Insects have a cuticle over the body
+aqa-3.3.2-2.g	3.3.2-2	.rel #char @insect_cuticle @waxy	The insect cuticle is waxy
+aqa-3.3.2-2.h	3.3.2-2	.mediatedBy (@insect_cuticle.refine #char @waxy) .neg (.phenotype @organism_water_loss) (.process @evaporation)	A waxy cuticle cuts water loss by cutting evaporation
+aqa-3.3.2-2.i	3.3.2-2	.rel #part @spiracle @spiracle_valve	Spiracles have valves
+aqa-3.3.2-2.j	3.3.2-2	.rel #cap @spiracle_valve @spiracle_closure	The valves can shut the spiracles
+aqa-3.3.2-2.k	3.3.2-2	.effect @spiracle_closure .neg (.phenotype @organism_water_loss)	Shut spiracles lose less water
+aqa-3.3.2-2.l	3.3.2-2	.effect @spiracle_closure .neg (.process (@gas_exchange.inCtx { taxon := @insecta }))	Shut spiracles also cut the insect's gas exchange
+aqa-3.3.2-2.m	3.3.2-2	.rel #adj @spiracle_hair @spiracle	Hairs sit around the spiracles
+aqa-3.3.2-2.n	3.3.2-2	.effect @spiracle_hair .pos (.phenotype @local_humidity)	Spiracle hairs hold a layer of humid air
+aqa-3.3.2-2.o	3.3.2-2	.effect @local_humidity .neg (.phenotype @wp_gradient_air)	Humid trapped air lowers the water potential gradient to the outside
+aqa-3.3.2-2.p	3.3.2-2	.effect @wp_gradient_air .pos (.phenotype @organism_water_loss)	A steeper water potential gradient means faster water loss
+aqa-3.3.2-2.q	3.3.2-2	.mediatedBy @spiracle_hair .neg (.phenotype @organism_water_loss) (.phenotype @wp_gradient_air)	Spiracle hairs cut water loss by lowering the water potential gradient
+aqa-3.3.2-2.r	3.3.2-2	.rel #char (@leaf_cuticle.inCtx { taxon := @xerophyte }) @thick	Xerophyte leaves have a thick cuticle
+aqa-3.3.2-2.s	3.3.2-2	.rel #char @leaf_cuticle @waxy	Leaf cuticles are waxy
+aqa-3.3.2-2.t	3.3.2-2	.mediatedBy (@leaf_cuticle.refine #char @thick) .neg (.phenotype @organism_water_loss) (.process @evaporation)	A thick leaf cuticle cuts water loss by cutting evaporation
+aqa-3.3.2-2.u	3.3.2-2	.quant .some (.rel #part @xerophyte @sunken_stoma)	Some xerophytes have sunken stomata
+aqa-3.3.2-2.v	3.3.2-2	.quant .some (.rel #part @xerophyte @leaf_hair)	Some xerophytes have hairy leaves
+aqa-3.3.2-2.w	3.3.2-2	.quant .some (.rel #part @xerophyte @rolled_leaf)	Some xerophytes have rolled leaves
+aqa-3.3.2-2.x	3.3.2-2	.mediatedBy @sunken_stoma .neg (.phenotype @wp_gradient_air) (.phenotype @local_humidity)	Sunken stomata hold humid air and so lower the water potential gradient
+aqa-3.3.2-2.y	3.3.2-2	.mediatedBy @leaf_hair .neg (.phenotype @wp_gradient_air) (.phenotype @local_humidity)	Leaf hairs hold humid air and so lower the water potential gradient
+aqa-3.3.2-2.za	3.3.2-2	.mediatedBy @rolled_leaf .neg (.phenotype @wp_gradient_air) (.phenotype @local_humidity)	A rolled leaf holds humid air and so lowers the water potential gradient
+aqa-3.3.2-2.zb	3.3.2-2	.quant .some (.rel #char @xerophyte @few_stomata)	Some xerophytes have few stomata
+aqa-3.3.2-2.zc	3.3.2-2	.quant .some (.rel #char @xerophyte @small_leaf_area)	Some xerophytes have small leaves
+aqa-3.3.2-2.zd	3.3.2-2	.effect @stomata_number .pos (.phenotype @organism_water_loss)	More stomata, more water lost
+aqa-3.3.2-2.ze	3.3.2-2	.effect @stomata_number .pos (.process @co2_uptake)	More stomata, more carbon dioxide taken in
+aqa-3.3.2-2.zf	3.3.2-2	.effect @leaf_area .pos (.phenotype @organism_water_loss)	Bigger leaf area, more water lost
+aqa-3.3.2-2.zg	3.3.2-2	.effect @leaf_area .pos (.process @co2_uptake)	Bigger leaf area, more carbon dioxide taken in
+aqa-3.3.2-2.zh	3.3.2-2	.effect @water_shortage .pos (.process @stomatal_closure)	Lack of water makes stomata close
+aqa-3.3.2-2.zi	3.3.2-2	.effect @stomatal_closure .neg (.phenotype @organism_water_loss)	Closed stomata save water
+aqa-3.3.2-2.zj	3.3.2-2	.effect @stomatal_closure .neg (.process @co2_uptake)	Closed stomata let less carbon dioxide into the leaf
+aqa-3.3.2-2.zk	3.3.2-2	.mediatedBy @stomatal_closure .neg (.process @photosynthesis) (.process @co2_uptake)	Closed stomata limit photosynthesis because less carbon dioxide gets in
+aqa-3.3.2-3.a	3.3.2-3	.rel #occurs @air_inflow @trachea	Air drawn into the lungs passes along the trachea
+aqa-3.3.2-3.b	3.3.2-3	.rel #toend @air_inflow @alveolus	Inhaled air ends up in the alveoli
+aqa-3.3.2-3.c	3.3.2-3	.rel #isa @trachea @tube	The trachea is a tube
+aqa-3.3.2-3.d	3.3.2-3	.atLeast (@trachea.inCtx { taxon := @humans }) @trachea_ring 10	The human trachea has many cartilage rings
+aqa-3.3.2-3.e	3.3.2-3	.effect @trachea_ring .neg (.process @trachea_collapse)	The cartilage rings stop the trachea collapsing, holding it open
+aqa-3.3.2-3.f	3.3.2-3	.rel #isa @main_bronchus @trachea_branch	A main bronchus is a branch of the trachea
+aqa-3.3.2-3.g	3.3.2-3	.count (@trachea.inCtx { taxon := @humans }) @trachea_branch 2	The human trachea splits into two branches
+aqa-3.3.2-3.h	3.3.2-3	.count (@lung.inCtx { taxon := @humans }) @main_bronchus 1	Each human lung receives one main bronchus
+aqa-3.3.2-3.i	3.3.2-3	.rel #isa @bronchiole @bronchus_branch	Bronchioles are airways that branch off from a bronchus
+aqa-3.3.2-3.j	3.3.2-3	.rel #isa @bronchiole @tube	A bronchiole is a tube
+aqa-3.3.2-3.k	3.3.2-3	.rel #char @bronchus @repeat_branched	Bronchi branch again and again
+aqa-3.3.2-3.l	3.3.2-3	.rel #char @bronchiole @branched	Bronchioles branch again
+aqa-3.3.2-3.m	3.3.2-3	.less @bronchiole @bronchus @diameter	Bronchioles are narrower than bronchi
+aqa-3.3.2-3.n	3.3.2-3	.rel #loc @alveolar_sac @bronchiole_end	Alveolar sacs sit at the far ends of the bronchioles
+aqa-3.3.2-3.o	3.3.2-3	.atLeast @alveolar_sac @alveolus 2	An alveolar sac is a cluster of several alveoli
+aqa-3.3.2-3.p	3.3.2-3	.measure (@alveolus.inCtx { taxon := @humans }) @diameter (1/20) (3/10) "mm"	A human alveolus is only a fraction of a millimetre across
+aqa-3.3.2-3.q	3.3.2-3	.count (@thoracic_cavity.inCtx { taxon := @humans }) @lung 2	The human chest cavity holds two lungs
+aqa-3.3.2-3.r	3.3.2-3	.rel #loc (@lung.inCtx { taxon := @humans }) @thoracic_cavity	Human lungs lie in the thoracic cavity
+aqa-3.3.2-3.s	3.3.2-3	.rel #part (@lung.inCtx { taxon := @humans }) @bronchus	A human lung contains bronchi
+aqa-3.3.2-3.t	3.3.2-3	.rel #part (@lung.inCtx { taxon := @humans }) @bronchiole	A human lung contains bronchioles
+aqa-3.3.2-3.u	3.3.2-3	.rel #part (@lung.inCtx { taxon := @humans }) @alveolus	A human lung contains alveoli
+aqa-3.3.2-4.a	3.3.2-4	.atLeast (@lung.inCtx { taxon := @humans }) @alveolus 100000000	Each human lung has well over a hundred million alveoli
+aqa-3.3.2-4.b	3.3.2-4	.effect @alveolus_number .pos (.phenotype @alveolar_surface_area)	More alveoli give more alveolar surface
+aqa-3.3.2-4.c	3.3.2-4	.atLeastMeasure (@adult_organism.inCtx { taxon := @humans }) @alveolar_surface_area 40 "m^2"	An adult human has tens of square metres of alveolar surface
+aqa-3.3.2-4.d	3.3.2-4	.effect @alveolar_surface_area .pos (.process @gas_exchange)	A bigger alveolar surface allows more gas exchange
+aqa-3.3.2-4.e	3.3.2-4	.rel #char @alveolar_epithelium @one_cell_thick	The alveolar lining is a single layer of cells
+aqa-3.3.2-4.f	3.3.2-4	.rel #char @alveolar_epithelium @flattened	The alveolar lining is flattened
+aqa-3.3.2-4.g	3.3.2-4	.rel #char @alveolar_epithelium @short_gas_path	Gases cross the alveolar lining over only a short distance
+aqa-3.3.2-4.h	3.3.2-4	.effect (@thickness.inCtx { anatomy := @alveolar_epithelium }) .pos (.phenotype @alv_diffusion_distance)	A thinner alveolar lining means a shorter path for gases between air and blood
+aqa-3.3.2-4.i	3.3.2-4	.rel #surrounded @alveolus @capillary_bed	Capillaries wrap around each alveolus
+aqa-3.3.2-4.j	3.3.2-4	.rel #char (@capillary_bed.inCtx { anatomy := @lung }) @dense_network	The capillary network of the lung is dense
+aqa-3.3.2-4.k	3.3.2-4	.rel #char @capillary_wall @one_cell_thick	A capillary wall is a single layer of cells
+aqa-3.3.2-4.l	3.3.2-4	.effect (@thickness.inCtx { anatomy := @capillary_wall }) .pos (.phenotype @alv_diffusion_distance)	A thin capillary wall also shortens the path between alveolar air and blood
+aqa-3.3.2-4.m	3.3.2-4;3.3.2-5	.effect @lung_ventilation .pos (.phenotype @alv_o2_gradient)	Breathing keeps the oxygen gradient across the alveolar lining steep
+aqa-3.3.2-4.n	3.3.2-4;3.3.2-5	.effect @lung_ventilation .pos (.phenotype @alv_co2_gradient)	Breathing keeps the carbon dioxide gradient steep too
+aqa-3.3.2-4.o	3.3.2-4	.effect @alv_blood_flow .pos (.phenotype @alv_o2_gradient)	Blood moving through the alveolar capillaries keeps the oxygen gradient steep
+aqa-3.3.2-4.p	3.3.2-4	.effect @alv_blood_flow .pos (.phenotype @alv_co2_gradient)	Blood moving through the alveolar capillaries keeps the carbon dioxide gradient steep
+aqa-3.3.2-5.a	3.3.2-5;3.3.2-4	.effect @alv_o2_gradient .pos (.process @alv_o2_diffusion)	A steeper oxygen gradient speeds oxygen diffusion across the alveolar lining
+aqa-3.3.2-5.b	3.3.2-5;3.3.2-4	.effect @alv_co2_gradient .pos (.process @alv_co2_diffusion)	A steeper carbon dioxide gradient speeds its diffusion across the alveolar lining
+aqa-3.3.2-5.c	3.3.2-5	.rel #tostart @alv_o2_diffusion (@air.inCtx { anatomy := @alveolus })	Oxygen diffuses out of the alveolar air
+aqa-3.3.2-5.d	3.3.2-5	.rel #toend @alv_o2_diffusion (@blood.inCtx { anatomy := @capillary })	Oxygen diffuses into capillary blood
+aqa-3.3.2-5.e	3.3.2-5	.rel #tostart @alv_co2_diffusion (@blood.inCtx { anatomy := @capillary })	Carbon dioxide diffuses out of capillary blood
+aqa-3.3.2-5.f	3.3.2-5	.rel #toend @alv_co2_diffusion (@air.inCtx { anatomy := @alveolus })	Carbon dioxide diffuses into the alveolar air
+aqa-3.3.2-5.g	3.3.2-5	.effect @lung_ventilation .pos (.amount (@dioxygen.inCtx { anatomy := @alveolus }))	Breathing keeps alveolar oxygen high
+aqa-3.3.2-5.h	3.3.2-5	.effect @lung_ventilation .neg (.amount (@co2.inCtx { anatomy := @alveolus }))	Breathing keeps alveolar carbon dioxide low
+aqa-3.3.2-5.i	3.3.2-5	.rel #part @lung_ventilation @inspiration	Ventilation includes breathing in
+aqa-3.3.2-5.j	3.3.2-5	.rel #part @lung_ventilation @expiration	Ventilation includes breathing out
+aqa-3.3.2-5.k	3.3.2-5	.rel #part @inspiration (@muscle_contraction.inCtx { anatomy := @ext_intercostal })	Breathing in involves the external intercostals contracting
+aqa-3.3.2-5.l	3.3.2-5	.rel #part @inspiration (@muscle_relaxation.inCtx { anatomy := @int_intercostal })	Breathing in involves the internal intercostals relaxing
+aqa-3.3.2-5.m	3.3.2-5	.effect (@muscle_contraction.inCtx { anatomy := @ext_intercostal }) .pos (.process @ribcage_up_out)	Contracting external intercostals lift the ribs up and out
+aqa-3.3.2-5.n	3.3.2-5	.rel #part @inspiration @ribcage_up_out	Breathing in includes the ribcage rising and moving out
+aqa-3.3.2-5.o	3.3.2-5	.rel #part @inspiration (@muscle_contraction.inCtx { anatomy := @diaphragm })	Breathing in involves the diaphragm contracting
+aqa-3.3.2-5.p	3.3.2-5	.effect (@muscle_contraction.inCtx { anatomy := @diaphragm }) .pos (.process @diaphragm_flattening)	A contracting diaphragm flattens
+aqa-3.3.2-5.q	3.3.2-5	.rel #part @inspiration @diaphragm_flattening	Breathing in includes the diaphragm flattening
+aqa-3.3.2-5.r	3.3.2-5	.effect @ribcage_up_out .pos (.phenotype @thoracic_volume)	Lifting the ribs enlarges the chest cavity
+aqa-3.3.2-5.s	3.3.2-5	.effect @diaphragm_flattening .pos (.phenotype @thoracic_volume)	A flatter diaphragm enlarges the chest cavity
+aqa-3.3.2-5.t	3.3.2-5	.effect @thoracic_volume .neg (.phenotype @lung_air_pressure)	A bigger chest cavity means lower pressure in the lungs, and a smaller one higher pressure
+aqa-3.3.2-5.u	3.3.2-5	.less (@air.inCtx { anatomy := @lung, stage := @inspiration }) @outside_air @gas_pressure	While breathing in, air in the lungs is at lower pressure than the air outside
+aqa-3.3.2-5.v	3.3.2-5	.effect @lung_air_pressure .neg (.process @air_inflow)	Lower lung pressure draws air in
+aqa-3.3.2-5.w	3.3.2-5	.rel #part @inspiration @air_inflow	Breathing in includes air flowing into the lungs
+aqa-3.3.2-5.x	3.3.2-5	.rel #isa @forced_expiration @expiration	Forced expiration is a kind of breathing out
+aqa-3.3.2-5.y	3.3.2-5	.rel #part @forced_expiration (@muscle_contraction.inCtx { anatomy := @int_intercostal })	Forced breathing out involves the internal intercostals contracting
+aqa-3.3.2-5.za	3.3.2-5	.rel #part @forced_expiration (@muscle_relaxation.inCtx { anatomy := @ext_intercostal })	Forced breathing out involves the external intercostals relaxing
+aqa-3.3.2-5.zb	3.3.2-5	.effect (@muscle_contraction.inCtx { anatomy := @int_intercostal }) .pos (.process @ribcage_down_in)	Contracting internal intercostals pull the ribs down and in
+aqa-3.3.2-5.zc	3.3.2-5	.rel #part @forced_expiration @ribcage_down_in	Forced breathing out includes the ribcage falling and moving in
+aqa-3.3.2-5.zd	3.3.2-5	.rel #isa @quiet_expiration @expiration	Breathing out at rest is a kind of breathing out
+aqa-3.3.2-5.ze	3.3.2-5	.rel #part @quiet_expiration (@muscle_relaxation.inCtx { anatomy := @ext_intercostal })	At rest, breathing out involves the external intercostals relaxing
+aqa-3.3.2-5.zf	3.3.2-5	.rel #part @quiet_expiration (@muscle_relaxation.inCtx { anatomy := @diaphragm })	At rest, breathing out involves the diaphragm relaxing
+aqa-3.3.2-5.zg	3.3.2-5	.effect (@muscle_relaxation.inCtx { anatomy := @diaphragm }) .pos (.process @diaphragm_doming)	A relaxing diaphragm domes upward
+aqa-3.3.2-5.zh	3.3.2-5	.rel #part @quiet_expiration @diaphragm_doming	Breathing out at rest includes the diaphragm doming up
+aqa-3.3.2-5.zi	3.3.2-5	.rel #part @quiet_expiration @lung_recoil	Breathing out at rest includes the lungs recoiling elastically
+aqa-3.3.2-5.zj	3.3.2-5	.effect @lung_recoil .pos (.process @air_outflow)	Elastic recoil of the lungs helps drive air out
+aqa-3.3.2-5.zk	3.3.2-5	.effect @ribcage_down_in .neg (.phenotype @thoracic_volume)	Lowering the ribs shrinks the chest cavity
+aqa-3.3.2-5.zl	3.3.2-5	.effect @diaphragm_doming .neg (.phenotype @thoracic_volume)	A domed diaphragm shrinks the chest cavity
+aqa-3.3.2-5.zm	3.3.2-5	.less @outside_air (@air.inCtx { anatomy := @lung, stage := @expiration }) @gas_pressure	While breathing out, air in the lungs is at higher pressure than the air outside
+aqa-3.3.2-5.zn	3.3.2-5	.effect @lung_air_pressure .pos (.process @air_outflow)	Higher lung pressure pushes air out
+aqa-3.3.2-5.zo	3.3.2-5	.rel #part @expiration @air_outflow	Breathing out includes air leaving the lungs
+aqa-3.3.2-5.zp	3.3.2-5	.rel #isa @intercostal_pair @antagonistic_pair	The two sets of intercostal muscles form an antagonistic pair
+aqa-3.3.2-5.zq	3.3.2-5	.rel #part @intercostal_pair @ext_intercostal	The pair includes the external intercostals
+aqa-3.3.2-5.zr	3.3.2-5	.rel #part @intercostal_pair @int_intercostal	The pair includes the internal intercostals
+aqa-3.3.2-5.zs	3.3.2-5	.quant .most (.rel #during (@muscle_relaxation.inCtx { anatomy := @int_intercostal }) (@muscle_contraction.inCtx { anatomy := @ext_intercostal }))	The internal intercostals usually relax while the external ones contract
+aqa-3.3.2-5.zt	3.3.2-5	.quant .most (.rel #during (@muscle_relaxation.inCtx { anatomy := @ext_intercostal }) (@muscle_contraction.inCtx { anatomy := @int_intercostal }))	The external intercostals usually relax while the internal ones contract
+aqa-3.3.3-3.a	3.3.3-3	.rel #toend (@na_export.inCtx { anatomy := @ileum, cellType := @intestinal_epithelial_cell }) @blood	Ileum lining cells pump sodium ions out towards the blood
+aqa-3.3.3-3.b	3.3.3-3	.effect (@na_export.inCtx { anatomy := @ileum, cellType := @intestinal_epithelial_cell }) .neg (.amount (@sodium.inCtx { cellType := @intestinal_epithelial_cell }))	Pumping sodium out keeps the sodium level in the lining cell down
+aqa-3.3.3-3.c	3.3.3-3	.less (@sodium.inCtx { cellType := @intestinal_epithelial_cell }) (@sodium.inCtx { anatomy := @ileum_lumen }) @concentration	There is less sodium inside the lining cell than in the gut lumen
+aqa-3.3.3-3.d	3.3.3-3	.rel #tostart (@na_glucose_cotransport.inCtx { anatomy := @ileum, cellType := @intestinal_epithelial_cell }) @ileum_lumen	Sodium-glucose co-transport in the ileum takes its cargo from the lumen
+aqa-3.3.3-3.e	3.3.3-3	.rel #tostart (@na_aa_cotransport.inCtx { anatomy := @ileum, cellType := @intestinal_epithelial_cell }) @ileum_lumen	Sodium-amino acid co-transport in the ileum takes its cargo from the lumen
+aqa-3.3.3-3.f	3.3.3-3	.rel #part @na_glucose_cotransport @na_downhill_entry	In glucose co-transport, sodium ions go into the cell downhill
+aqa-3.3.3-3.g	3.3.3-3	.rel #part @na_aa_cotransport @na_downhill_entry	In amino acid co-transport, sodium ions go into the cell downhill
+aqa-3.3.3-3.h	3.3.3-3	.rel #part @na_glucose_cotransport @glucose_uphill_entry	In this co-transport glucose goes into the cell uphill
+aqa-3.3.3-3.i	3.3.3-3	.rel #part @na_aa_cotransport @aa_uphill_entry	In this co-transport amino acids go into the cell uphill
+aqa-3.3.3-3.j	3.3.3-3	.rel #isa @glucose_exit_enterocyte @facilitated_diffusion	Glucose leaves the lining cell by facilitated diffusion
+aqa-3.3.3-3.k	3.3.3-3	.rel #toend @glucose_exit_enterocyte @blood	Glucose leaving the lining cell ends up in the blood
+aqa-3.3.3-3.l	3.3.3-3	.rel #isa @aa_exit_enterocyte @facilitated_diffusion	Amino acids leave the lining cell by facilitated diffusion
+aqa-3.3.3-3.m	3.3.3-3	.rel #toend @aa_exit_enterocyte @blood	Amino acids leaving the lining cell end up in the blood
+aqa-3.3.3-3.n	3.3.3-3	.rel #part @mixed_micelle @bile_salt	A micelle contains bile salts
+aqa-3.3.3-3.o	3.3.3-3	.rel #part @mixed_micelle @monoglyceride	A micelle contains monoglycerides
+aqa-3.3.3-3.p	3.3.3-3	.rel #part @mixed_micelle @fatty_acid	A micelle contains fatty acids
+aqa-3.3.3-3.q	3.3.3-3	.less @mixed_micelle @emulsion_droplet @size	Micelles are tinier than emulsion droplets
+aqa-3.3.3-3.r	3.3.3-3	.rel #hasp @micelle_lipid_delivery @mixed_micelle	Micelles do the delivering of lipid products
+aqa-3.3.3-3.s	3.3.3-3	.rel #transports @micelle_lipid_delivery @monoglyceride	Micelle delivery moves monoglycerides
+aqa-3.3.3-3.t	3.3.3-3	.rel #transports @micelle_lipid_delivery @fatty_acid	Micelle delivery moves fatty acids
+aqa-3.3.3-3.u	3.3.3-3	.rel #toend @micelle_lipid_delivery (@cell_surface.inCtx { anatomy := @ileum, cellType := @intestinal_epithelial_cell })	Micelles bring their cargo to the surface of the ileum lining cells
+aqa-3.3.3-3.v	3.3.3-3	.effect @micelle_lipid_delivery .pos (.phenotype @surface_lipid_conc)	Micelle delivery keeps lipid products plentiful at the lining cell surface
+aqa-3.3.3-3.w	3.3.3-3	.rel #char @monoglyceride @lipid_soluble	Monoglycerides dissolve in lipid
+aqa-3.3.3-3.x	3.3.3-3	.rel #char @fatty_acid @lipid_soluble	Fatty acids dissolve in lipid
+aqa-3.3.3-3.y	3.3.3-3	.rel #isa @mg_fa_uptake @simple_diffusion	Monoglycerides and fatty acids enter the lining cell by simple diffusion
+aqa-3.3.3-3.za	3.3.3-3	.rel #across @mg_fa_uptake (@plasma_membrane.inCtx { anatomy := @ileum, cellType := @intestinal_epithelial_cell })	They cross the ileum lining cell's surface membrane
+aqa-3.3.3-3.zb	3.3.3-3	.rel #dependson @mg_fa_uptake @lipid_soluble	Their entry relies on their dissolving in lipid
+aqa-3.3.2-9.a	3.3.2-9	.rel #part @tobacco_smoke @carcinogen	Tobacco smoke holds cancer-causing chemicals
+aqa-3.3.2-9.b	3.3.2-9	.effect @carcinogen .pos (.disease @cancer)	Carcinogens raise cancer risk
+aqa-3.3.2-9.c	3.3.2-9	.effect @tobacco_smoke .pos (.disease @lung_cancer)	Breathing tobacco smoke raises lung cancer risk
+aqa-3.3.2-9.d	3.3.2-9	.effect @secondhand_smoke .pos (.disease @lung_disease)	Breathing others' smoke raises lung disease risk
+aqa-3.3.4.1-2.a	3.3.4.1-2	.rel #isa @hemoglobin @protein	Haemoglobin is a protein
+aqa-3.3.4.1-2.b	3.3.4.1-2	.rel #part @erythrocyte @hemoglobin	Red blood cells contain haemoglobin
+aqa-3.3.4.1-2.c	3.3.4.1-2	.rel #occurs (@o2_loading.inCtx { lifeStage := @adult_stage, taxon := @mammalia }) @lung	In adult mammals haemoglobin picks up oxygen in the lungs
+aqa-3.3.4.1-2.d	3.3.4.1-2	.rel #occurs @o2_unloading @respiring_tissue	Haemoglobin gives up oxygen in respiring tissues
+aqa-3.3.4.1-2.e	3.3.4.1-2	.less @respiring_tissue @lung @po2	Respiring tissues have a lower oxygen partial pressure than the lungs
+aqa-3.3.4.1-2.f	3.3.4.1-2	.effect @po2 .pos (.process @o2_loading)	Higher oxygen partial pressure favours loading
+aqa-3.3.4.1-2.g	3.3.4.1-2	.effect @po2 .neg (.process @o2_unloading)	Lower oxygen partial pressure favours unloading
+aqa-3.3.4.1-2.h	3.3.4.1-2	.effect @po2 .pos (.phenotype @hb_saturation)	Saturation of haemoglobin rises with oxygen partial pressure
+aqa-3.3.4.1-2.i	3.3.4.1-2	.rel #char @hb_dissoc_curve @sigmoid_shape	The dissociation curve is sigmoid
+aqa-3.3.4.1-2.j	3.3.4.1-2	.effect @first_o2_binding .pos (.process (@conformational_change.refine #hasp @hemoglobin))	The first oxygen to bind alters the shape of haemoglobin
+aqa-3.3.4.1-2.k	3.3.4.1-2	.mediatedBy @first_o2_binding .pos (.process @further_o2_binding) (.process (@conformational_change.refine #hasp @hemoglobin))	Through that shape change, the first binding helps more oxygen bind
+aqa-3.3.4.1-2.l	3.3.4.1-2	.effect (@conformational_change.refine #hasp @hemoglobin) .pos (.phenotype @o2_affinity)	The shape change raises the affinity for the next oxygens
+aqa-3.3.4.1-2.m	3.3.4.1-2	.rel #part @coop_o2_binding (@conformational_change.refine #hasp @hemoglobin)	Cooperative binding involves this shape change
+aqa-3.3.4.1-2.n	3.3.4.1-2	.rel #part @coop_o2_binding @first_o2_binding	Cooperative binding starts with the first oxygen binding
+aqa-3.3.4.1-2.o	3.3.4.1-2	.rel #part @coop_o2_binding @further_o2_binding	Cooperative binding includes the later oxygens binding
+aqa-3.3.4.1-2.p	3.3.4.1-2	.effect @coop_o2_binding .pos (.phenotype @mid_curve_steepness)	Cooperative binding makes the middle of the curve steep
+aqa-3.3.4.1-2.q	3.3.4.1-2	.effect @mid_curve_steepness .pos (.phenotype @o2_unloaded_per_po2_fall)	A steeper middle section releases more oxygen for a small drop in partial pressure
+aqa-3.3.4.1-2.r	3.3.4.1-2	.effect @co2_conc .neg (.phenotype @o2_affinity)	More carbon dioxide lowers haemoglobin's affinity for oxygen
+aqa-3.3.4.1-2.s	3.3.4.1-2	.effect @co2_conc .pos (.process @curve_right_shift)	More carbon dioxide moves the curve rightwards
+aqa-3.3.4.1-2.t	3.3.4.1-2	.rel #part @bohr_effect @curve_right_shift	The rightward shift is part of the Bohr effect
+aqa-3.3.4.1-2.u	3.3.4.1-2	.rel #dependson @bohr_effect @co2_conc	The Bohr effect depends on carbon dioxide concentration
+aqa-3.3.4.1-2.v	3.3.4.1-2	.less @lung @respiring_tissue @co2_conc	Lungs have less carbon dioxide than respiring tissues
+aqa-3.3.4.1-2.w	3.3.4.1-2	.effect @bohr_effect .pos (.process (@o2_unloading.inCtx { anatomy := @respiring_tissue }))	The Bohr effect raises oxygen release in respiring tissues
+aqa-3.3.4.1-2.x	3.3.4.1-2	.mediatedBy @co2_conc .pos (.process (@o2_unloading.inCtx { anatomy := @respiring_tissue })) (.phenotype @o2_affinity)	High carbon dioxide in respiring tissue lowers affinity and so more oxygen is released
+aqa-3.3.4.1-2.y	3.3.4.1-2	.mediatedBy @co2_conc .neg (.process (@o2_loading.inCtx { anatomy := @lung })) (.phenotype @o2_affinity)	Low carbon dioxide in the lungs keeps affinity high so oxygen loads readily
+aqa-3.3.4.1-4.a	3.3.4.1-4	.rel #char (@circulatory_system.inCtx { taxon := @mammalia }) @double_circulation	Mammals have a double circulation
+aqa-3.3.4.1-4.b	3.3.4.1-4	.count @mammal_circuit @heart_passage 2	Blood goes through the heart twice per full circuit
+aqa-3.3.4.1-4.c	3.3.4.1-4	.rel #part @mammal_circuit @pulmonary_circ	A full circuit includes the pulmonary circulation
+aqa-3.3.4.1-4.d	3.3.4.1-4	.rel #part @mammal_circuit @systemic_circ	A full circuit includes the systemic circulation
+aqa-3.3.4.1-4.e	3.3.4.1-4	.rel #part @pulmonary_circ (@blood_circulation.inCtx { anatomy := @pulmonary_artery })	Flow in the pulmonary artery is part of the pulmonary circulation
+aqa-3.3.4.1-4.f	3.3.4.1-4;3.3.4.1-5	.effect (@cardiac_muscle_contraction.inCtx { anatomy := @right_ventricle }) .pos (.process (@blood_circulation.inCtx { anatomy := @pulmonary_artery }))	The right ventricle contracts to drive blood into the pulmonary artery
+aqa-3.3.4.1-4.g	3.3.4.1-4;3.3.4.1-5	.rel #toend (@blood_circulation.inCtx { anatomy := @pulmonary_artery }) @lung	The pulmonary artery takes blood to the lungs
+aqa-3.3.4.1-4.h	3.3.4.1-4;3.3.4.1-5	.rel #transports @pulmonary_artery @deoxy_blood	The pulmonary artery carries deoxygenated blood
+aqa-3.3.4.1-4.i	3.3.4.1-4	.rel #part @pulmonary_circ (@blood_circulation.inCtx { anatomy := @pulmonary_vein })	Flow in the pulmonary vein is part of the pulmonary circulation
+aqa-3.3.4.1-4.j	3.3.4.1-4	.rel #tostart (@blood_circulation.inCtx { anatomy := @pulmonary_vein }) @lung	The pulmonary vein brings blood from the lungs
+aqa-3.3.4.1-4.k	3.3.4.1-4	.rel #toend (@blood_circulation.inCtx { anatomy := @pulmonary_vein }) @left_atrium	The pulmonary vein delivers blood to the left atrium
+aqa-3.3.4.1-4.l	3.3.4.1-4	.rel #transports @pulmonary_vein @oxy_blood	The pulmonary vein carries oxygenated blood
+aqa-3.3.4.1-4.m	3.3.4.1-4	.rel #part @systemic_circ (@blood_circulation.inCtx { anatomy := @aorta })	Flow in the aorta is part of the systemic circulation
+aqa-3.3.4.1-4.n	3.3.4.1-4;3.3.4.1-5	.effect (@cardiac_muscle_contraction.inCtx { anatomy := @left_ventricle }) .pos (.process (@blood_circulation.inCtx { anatomy := @aorta }))	The left ventricle contracts to drive blood into the aorta
+aqa-3.3.4.1-4.o	3.3.4.1-4;3.3.4.1-5	.rel #toend (@blood_circulation.inCtx { anatomy := @aorta }) @tissue	Aortic blood goes on to the body tissues
+aqa-3.3.4.1-4.p	3.3.4.1-4;3.3.4.1-5	.rel #transports @aorta @oxy_blood	The aorta carries oxygenated blood
+aqa-3.3.4.1-4.q	3.3.4.1-4	.rel #part @systemic_circ (@blood_circulation.inCtx { anatomy := @vena_cava })	Flow in the vena cava is part of the systemic circulation
+aqa-3.3.4.1-4.r	3.3.4.1-4	.rel #tostart (@blood_circulation.inCtx { anatomy := @vena_cava }) @tissue	The vena cava collects blood from the body tissues
+aqa-3.3.4.1-4.s	3.3.4.1-4	.rel #toend (@blood_circulation.inCtx { anatomy := @vena_cava }) @right_atrium	The vena cava empties into the right atrium
+aqa-3.3.4.1-4.t	3.3.4.1-4	.rel #transports @vena_cava @deoxy_blood	The vena cava carries deoxygenated blood
+aqa-3.3.4.1-4.u	3.3.4.1-4	.rel #isa @coronary_artery @aortic_branch	The coronary arteries are branches off the aorta
+aqa-3.3.4.1-4.v	3.3.4.1-4	.rel #tostart (@blood_circulation.inCtx { anatomy := @coronary_artery }) @aorta	Coronary arteries take their blood from the aorta
+aqa-3.3.4.1-4.w	3.3.4.1-4	.rel #toend (@blood_circulation.inCtx { anatomy := @coronary_artery }) @cardiac_muscle	Coronary arteries supply the heart muscle
+aqa-3.3.4.1-4.x	3.3.4.1-4	.rel #transports @coronary_artery @oxy_blood	Coronary arteries carry oxygenated blood
+aqa-3.3.4.1-4.y	3.3.4.1-4	.rel #isa @renal_artery @aortic_branch	The renal artery branches off the aorta
+aqa-3.3.4.1-4.za	3.3.4.1-4	.rel #tostart (@blood_circulation.inCtx { anatomy := @renal_artery }) @aorta	The renal artery takes blood from the aorta
+aqa-3.3.4.1-4.zb	3.3.4.1-4	.rel #toend (@blood_circulation.inCtx { anatomy := @renal_artery }) @kidney	The renal artery delivers blood to a kidney
+aqa-3.3.4.1-4.zc	3.3.4.1-4	.rel #tostart (@blood_circulation.inCtx { anatomy := @renal_vein }) @kidney	The renal vein drains blood from a kidney
+aqa-3.3.4.1-4.zd	3.3.4.1-4	.rel #toend (@blood_circulation.inCtx { anatomy := @renal_vein }) @vena_cava	The renal vein returns blood to the vena cava
+aqa-3.3.4.1-5.a	3.3.4.1-5	.rel #part (@heart.inCtx { taxon := @humans }) @right_atrium	A human heart has a right atrium
+aqa-3.3.4.1-5.b	3.3.4.1-5	.rel #part (@heart.inCtx { taxon := @humans }) @left_atrium	A human heart has a left atrium
+aqa-3.3.4.1-5.c	3.3.4.1-5	.rel #part (@heart.inCtx { taxon := @humans }) @right_ventricle	A human heart has a right ventricle
+aqa-3.3.4.1-5.d	3.3.4.1-5	.rel #part (@heart.inCtx { taxon := @humans }) @left_ventricle	A human heart has a left ventricle
+aqa-3.3.4.1-5.e	3.3.4.1-5	.less @ventricle @atrium @height_in_heart	The atria sit above the ventricles
+aqa-3.3.4.1-5.f	3.3.4.1-5	.rel #transports @right_heart @deoxy_blood	The right side of the heart handles deoxygenated blood
+aqa-3.3.4.1-5.g	3.3.4.1-5	.rel #toend (@blood_circulation.inCtx { anatomy := @right_heart }) @lung	Blood from the right side goes to the lungs
+aqa-3.3.4.1-5.h	3.3.4.1-5	.rel #transports @left_heart @oxy_blood	The left side of the heart handles oxygenated blood
+aqa-3.3.4.1-5.i	3.3.4.1-5	.rel #toend (@blood_circulation.inCtx { anatomy := @left_heart }) @tissue	Blood from the left side goes to the body tissues
+aqa-3.3.4.1-5.j	3.3.4.1-5	.less @right_ventricle @left_ventricle @vwall_thickness	The left ventricle has the thicker muscle wall
+aqa-3.3.4.1-5.k	3.3.4.1-5	.effect @vwall_thickness .pos (.phenotype @ejection_pressure)	A thicker ventricle wall pumps at higher pressure
+aqa-3.3.4.1-5.l	3.3.4.1-5	.less @right_ventricle @left_ventricle @ejection_pressure	The left ventricle pumps at higher pressure than the right
+aqa-3.3.4.1-5.m	3.3.4.1-5	.rel #adj @av_valve @atrium	Atrioventricular valves border an atrium
+aqa-3.3.4.1-5.n	3.3.4.1-5	.rel #adj @av_valve @ventricle	Atrioventricular valves border a ventricle
+aqa-3.3.4.1-5.o	3.3.4.1-5	.rel #isa @aortic_valve @semilunar_valve	The aortic valve is a semilunar valve
+aqa-3.3.4.1-5.p	3.3.4.1-5	.rel #adj @aortic_valve @aorta	The aortic valve sits at the aorta's base
+aqa-3.3.4.1-5.q	3.3.4.1-5	.rel #isa @pulmonary_valve @semilunar_valve	The pulmonary valve is a semilunar valve
+aqa-3.3.4.1-5.r	3.3.4.1-5	.rel #adj @pulmonary_valve @pulmonary_artery	The pulmonary valve sits at the pulmonary artery's base
+aqa-3.3.4.1-5.s	3.3.4.1-5	.effect @p_behind_valve .pos (.process @valve_opening)	Higher pressure behind a valve pushes it open
+aqa-3.3.4.1-5.t	3.3.4.1-5	.effect @p_front_valve .pos (.process @valve_closing)	Higher pressure in front of a valve shuts it
+aqa-3.3.4.1-5.u	3.3.4.1-5	.effect @valve_closing .neg (.process @backflow)	Shut valves stop blood flowing backwards, so flow is one way
+aqa-3.3.4.1-5.v	3.3.4.1-5	.rel #part @atrial_systole (@cardiac_muscle_contraction.inCtx { anatomy := @atrium })	In atrial systole the atrial muscle contracts
+aqa-3.3.4.1-5.w	3.3.4.1-5	.effect @atrial_systole .neg (.phenotype (@volume.inCtx { anatomy := @atrium }))	Atrial systole shrinks atrial volume
+aqa-3.3.4.1-5.x	3.3.4.1-5	.effect @atrial_systole .pos (.phenotype (@gas_pressure.inCtx { anatomy := @atrium }))	Atrial systole raises atrial pressure
+aqa-3.3.4.1-5.y	3.3.4.1-5	.effect @atrial_systole .pos (.process @atria_to_ventricle_flow)	Atrial systole pushes blood through the open atrioventricular valves into the ventricles
+aqa-3.3.4.1-5.za	3.3.4.1-5	.rel #part @vent_systole (@cardiac_muscle_contraction.inCtx { anatomy := @ventricle })	In ventricular systole the ventricle muscle contracts
+aqa-3.3.4.1-5.zb	3.3.4.1-5	.less (@left_atrium.inCtx { stage := @vent_systole }) (@left_ventricle.inCtx { stage := @vent_systole }) @gas_pressure	During ventricular systole left ventricle pressure exceeds left atrial pressure
+aqa-3.3.4.1-5.zc	3.3.4.1-5	.less (@right_atrium.inCtx { stage := @vent_systole }) (@right_ventricle.inCtx { stage := @vent_systole }) @gas_pressure	During ventricular systole right ventricle pressure exceeds right atrial pressure
+aqa-3.3.4.1-5.zd	3.3.4.1-5	.mediatedBy @vent_systole .pos (.process (@valve_closing.inCtx { anatomy := @av_valve })) (.phenotype (@gas_pressure.inCtx { anatomy := @ventricle }))	Rising ventricular pressure in systole shuts the atrioventricular valves
+aqa-3.3.4.1-5.ze	3.3.4.1-5	.mediatedBy @vent_systole .pos (.process (@valve_opening.inCtx { anatomy := @semilunar_valve })) (.phenotype (@gas_pressure.inCtx { anatomy := @ventricle }))	Rising ventricular pressure in systole then opens the semilunar valves
+aqa-3.3.4.1-5.zf	3.3.4.1-5	.rel #precedes (@valve_closing.inCtx { anatomy := @av_valve }) (@valve_opening.inCtx { anatomy := @semilunar_valve })	The atrioventricular valves shut before the semilunar valves open
+aqa-3.3.4.1-5.zg	3.3.4.1-5	.rel #part @vent_systole @vent_ejection	Ejection into the arteries is part of ventricular systole
+aqa-3.3.4.1-5.zh	3.3.4.1-5	.less (@aorta.inCtx { stage := @vent_ejection }) (@left_ventricle.inCtx { stage := @vent_ejection }) @gas_pressure	During ejection left ventricle pressure is above aortic pressure
+aqa-3.3.4.1-5.zi	3.3.4.1-5	.less (@pulmonary_artery.inCtx { stage := @vent_ejection }) (@right_ventricle.inCtx { stage := @vent_ejection }) @gas_pressure	During ejection right ventricle pressure is above pulmonary artery pressure
+aqa-3.3.4.1-5.zj	3.3.4.1-5	.rel #part @diastole @cardiac_relaxation	In diastole the heart muscle relaxes
+aqa-3.3.4.1-5.zk	3.3.4.1-5	.effect @diastole .neg (.phenotype (@gas_pressure.inCtx { anatomy := @ventricle }))	Diastole lowers ventricular pressure
+aqa-3.3.4.1-5.zl	3.3.4.1-5	.less (@left_ventricle.inCtx { stage := @diastole }) (@aorta.inCtx { stage := @diastole }) @gas_pressure	In diastole left ventricle pressure is below aortic pressure
+aqa-3.3.4.1-5.zm	3.3.4.1-5	.less (@right_ventricle.inCtx { stage := @diastole }) (@pulmonary_artery.inCtx { stage := @diastole }) @gas_pressure	In diastole right ventricle pressure is below pulmonary artery pressure
+aqa-3.3.4.1-5.zn	3.3.4.1-5	.mediatedBy @diastole .pos (.process (@valve_closing.inCtx { anatomy := @semilunar_valve })) (.phenotype (@gas_pressure.inCtx { anatomy := @ventricle }))	Falling ventricular pressure in diastole shuts the semilunar valves
+aqa-3.3.4.1-5.zo	3.3.4.1-5	.effect @diastole .pos (.process @heart_filling)	In diastole blood fills the atria and ventricles
+aqa-3.3.4.1-6.a	3.3.4.1-6	.rel #cap @artery @arterial_blood_movement	Arteries carry blood outwards from the heart
+aqa-3.3.4.1-6.b	3.3.4.1-6	.rel #tostart @arterial_blood_movement @heart	Arterial flow sets off from the heart
+aqa-3.3.4.1-6.c	3.3.4.1-6	.rel #char @artery @high_vessel_pressure	Blood in arteries is under high pressure
+aqa-3.3.4.1-6.d	3.3.4.1-6	.rel #part @artery @smooth_muscle_tissue	An artery wall contains smooth muscle
+aqa-3.3.4.1-6.e	3.3.4.1-6	.rel #part @artery @elastic_tissue	An artery wall contains elastic tissue
+aqa-3.3.4.1-6.f	3.3.4.1-6	.rel #char @artery @thick_vessel_wall	Arteries have thick walls
+aqa-3.3.4.1-6.g	3.3.4.1-6	.effect @high_vessel_pressure .pos (.process @vessel_rupture)	High pressure inside a vessel pushes it towards bursting
+aqa-3.3.4.1-6.h	3.3.4.1-6	.effect @wall_thickness .neg (.process (@vessel_rupture.inCtx { anatomy := @artery }))	A thicker wall makes an artery less likely to burst
+aqa-3.3.4.1-6.i	3.3.4.1-6	.effect @ventricular_systole .pos (.process @arterial_elastic_stretch)	Ventricular contraction stretches the elastic tissue of arteries
+aqa-3.3.4.1-6.j	3.3.4.1-6	.rel #during @arterial_elastic_recoil @ventricular_diastole	The elastic tissue recoils while the ventricles relax between beats
+aqa-3.3.4.1-6.k	3.3.4.1-6	.effect @arterial_elastic_recoil .pos (.phenotype @flow_smoothness)	Elastic recoil evens out blood flow
+aqa-3.3.4.1-6.l	3.3.4.1-6	.effect @arterial_elastic_recoil .pos (.phenotype (@blood_pressure.inCtx { anatomy := @artery }))	Elastic recoil keeps arterial pressure up
+aqa-3.3.4.1-6.m	3.3.4.1-6	.rel #part @arteriole @smooth_muscle_tissue	Arteriole walls contain smooth muscle
+aqa-3.3.4.1-6.n	3.3.4.1-6	.rel #char @arteriole @thick_muscle_layer	That muscle layer is relatively thick
+aqa-3.3.4.1-6.o	3.3.4.1-6	.effect (@smooth_muscle_contraction.inCtx { anatomy := @arteriole }) .neg (.phenotype (@lumen_width.inCtx { anatomy := @arteriole }))	When arteriole muscle contracts the arteriole narrows
+aqa-3.3.4.1-6.p	3.3.4.1-6	.effect (@smooth_muscle_relaxation.inCtx { anatomy := @arteriole }) .pos (.phenotype (@lumen_width.inCtx { anatomy := @arteriole }))	When arteriole muscle relaxes the arteriole widens
+aqa-3.3.4.1-6.q	3.3.4.1-6	.effect (@lumen_width.inCtx { anatomy := @arteriole }) .pos (.process @capillary_inflow)	A wider arteriole lets more blood into the capillaries
+aqa-3.3.4.1-6.r	3.3.4.1-6	.rel #cap @vein @venous_blood_movement	Veins bring blood back to the heart
+aqa-3.3.4.1-6.s	3.3.4.1-6	.rel #toend @venous_blood_movement @heart	Venous flow ends at the heart
+aqa-3.3.4.1-6.t	3.3.4.1-6	.rel #char @vein @low_vessel_pressure	Blood in veins is under low pressure
+aqa-3.3.4.1-6.u	3.3.4.1-6	.rel #char @vein @thin_vessel_wall	Veins have thin walls
+aqa-3.3.4.1-6.v	3.3.4.1-6	.rel #char @vein @sparse_wall_muscle	Vein walls have little muscle
+aqa-3.3.4.1-6.w	3.3.4.1-6	.rel #char @vein @sparse_wall_elastic	Vein walls have little elastic tissue
+aqa-3.3.4.1-6.x	3.3.4.1-6	.rel #char @vein @wide_lumen	Veins have a wide lumen
+aqa-3.3.4.1-6.y	3.3.4.1-6	.effect @lumen_width .neg (.phenotype @flow_resistance)	A wider lumen resists blood flow less
+aqa-3.3.4.1-6.za	3.3.4.1-6	.rel #cap @venous_valve @valve_closure	Valves in veins can shut
+aqa-3.3.4.1-6.zb	3.3.4.1-6	.effect @valve_closure .neg (.process @venous_backflow)	Shut valves stop blood flowing back the wrong way
+aqa-3.3.4.1-6.zc	3.3.4.1-6	.rel #part @artery @vessel_endothelium	Arteries are lined with endothelium
+aqa-3.3.4.1-6.zd	3.3.4.1-6	.rel #part @arteriole @vessel_endothelium	Arterioles are lined with endothelium
+aqa-3.3.4.1-6.ze	3.3.4.1-6	.rel #part @vein @vessel_endothelium	Veins are lined with endothelium
+aqa-3.3.4.1-6.zf	3.3.4.1-6	.rel #char @vessel_endothelium @smooth	The vessel lining is smooth
+aqa-3.3.4.1-6.zg	3.3.4.1-6	.effect @vessel_endothelium .neg (.phenotype @vessel_friction)	The lining cuts friction with the blood
+aqa-3.3.4.1-7.a	3.3.4.1-7	.count @capillary_wall @cell_layer 1	A capillary wall is one cell thick
+aqa-3.3.4.1-7.b	3.3.4.1-7	.rel #composed @capillary_wall @capillary_endothelial_cell	The capillary wall is made of endothelial cells
+aqa-3.3.4.1-7.c	3.3.4.1-7	.rel #char @capillary_endothelial_cell @flattened	Capillary endothelial cells are flat
+aqa-3.3.4.1-7.d	3.3.4.1-7	.rel #char @capillary_endothelial_cell @thin_cell	Capillary endothelial cells are thin
+aqa-3.3.4.1-7.e	3.3.4.1-7	.rel #char @capillary @short_exchange_distance	Substances diffuse only a short way between capillary blood and tissue cells
+aqa-3.3.4.1-7.f	3.3.4.1-7	.effect @wall_thickness .pos (.phenotype @diffusion_distance)	A thinner vessel wall shortens the diffusion path
+aqa-3.3.4.1-7.g	3.3.4.1-7	.rel #char @capillary_bed @branched	Capillary beds branch
+aqa-3.3.4.1-7.h	3.3.4.1-7	.rel #char @capillary_bed @dense_network	Capillary beds are dense and reach near every cell
+aqa-3.3.4.1-7.i	3.3.4.1-7	.rel #char @capillary_bed @large_exchange_area	Together the capillaries offer a huge area for exchange
+aqa-3.3.4.1-7.j	3.3.4.1-7	.rel #loc @capillary_bed @tissue	Capillary beds lie within tissues
+aqa-3.3.4.1-7.k	3.3.4.1-7	.rel #char @capillary @narrow_lumen	Capillaries have a narrow lumen
+aqa-3.3.4.1-7.l	3.3.4.1-7	.effect (@lumen_width.inCtx { anatomy := @capillary }) .neg (.phenotype @rbc_wall_contact)	The narrower the capillary, the more red cells are squeezed against its wall
+aqa-3.3.4.1-7.m	3.3.4.1-7	.effect @rbc_wall_contact .neg (.phenotype @diffusion_distance)	Red cells pressed on the wall have a shorter path to the tissue
+aqa-3.3.4.1-7.n	3.3.4.1-7	.rel #part @capillary_wall @endothelial_gap	There are gaps between the endothelial cells of the capillary wall
+aqa-3.3.4.1-7.o	3.3.4.1-7	.rel #occurs @capillary_filtration @endothelial_gap	Fluid leaves the capillary through these gaps
+aqa-3.3.4.1-7.p	3.3.4.1-7	.rel #across @capillary_filtration @capillary_wall	Filtration moves fluid across the capillary wall
+aqa-3.3.4.1-7.q	3.3.4.1-7	.rel #in @capillary_filtration @water	Water is filtered out
+aqa-3.3.4.1-7.r	3.3.4.1-7	.rel #in @capillary_filtration @small_solute	Small solutes are filtered out
+aqa-3.3.4.1-7.s	3.3.4.1-7	.notRel #in @capillary_filtration @blood_cell	Blood cells are not filtered out
+aqa-3.3.4.1-7.t	3.3.4.1-7	.notRel #in @capillary_filtration @plasma_protein	Large plasma proteins are not filtered out
+aqa-3.3.4.1-7.u	3.3.4.1-7	.rel #out @capillary_filtration @tissue_fluid	Filtration forms tissue fluid
+aqa-3.3.4.1-7.v	3.3.4.1-7	.less @tissue_fluid (@blood.inCtx { anatomy := @capillary_arterial_end }) @hydrostatic_pressure	At the arteriole end, blood has a higher hydrostatic pressure than tissue fluid
+aqa-3.3.4.1-7.w	3.3.4.1-7	.effect (@hydrostatic_pressure.inCtx { anatomy := @capillary_arterial_end }) .pos (.process @capillary_filtration)	That pressure drives fluid out of the capillary
+aqa-3.3.4.1-7.x	3.3.4.1-7	.effect @capillary_filtration .neg (.phenotype (@hydrostatic_pressure.inCtx { anatomy := @capillary }))	Losing fluid lowers the pressure in the capillary
+aqa-3.3.4.1-7.y	3.3.4.1-7	.less (@blood.inCtx { anatomy := @capillary_venous_end }) (@blood.inCtx { anatomy := @capillary_arterial_end }) @hydrostatic_pressure	Blood pressure is lower at the venule end than at the arteriole end
+aqa-3.3.4.1-7.za	3.3.4.1-7	.effect @plasma_protein .neg (.phenotype @blood_wp)	Plasma proteins lower the water potential of the blood
+aqa-3.3.4.1-7.zb	3.3.4.1-7	.less (@blood.inCtx { anatomy := @capillary_venous_end }) @tissue_fluid @fluid_wp	At the venule end, blood has a lower water potential than tissue fluid
+aqa-3.3.4.1-7.zc	3.3.4.1-7	.rel #isa @capillary_reabsorption @osmosis	Water comes back into the capillary by osmosis
+aqa-3.3.4.1-7.zd	3.3.4.1-7	.rel #occurs @capillary_reabsorption @capillary_venous_end	This happens at the venule end
+aqa-3.3.4.1-7.ze	3.3.4.1-7	.rel #tostart @capillary_reabsorption @tissue_fluid	The water starts in the tissue fluid
+aqa-3.3.4.1-7.zf	3.3.4.1-7	.rel #toend @capillary_reabsorption @blood	The water ends up in the blood
+aqa-3.3.4.1-7.zg	3.3.4.1-7	.rel #tostart @lymph_drainage @tissue_fluid	Leftover tissue fluid drains away
+aqa-3.3.4.1-7.zh	3.3.4.1-7	.rel #toend @lymph_drainage @lymphatic_vessel	It drains into lymph vessels
+aqa-3.3.4.1-7.zi	3.3.4.1-7	.rel #derives @lymph @tissue_fluid	Lymph comes from tissue fluid
+aqa-3.3.4.1-7.zj	3.3.4.1-7	.rel #tostart @lymph_return @lymphatic_vessel	Lymph leaves the lymph vessels
+aqa-3.3.4.1-7.zk	3.3.4.1-7	.rel #toend @lymph_return @blood	Lymph rejoins the blood
+aqa-3.3.4.1-10.a	3.3.4.1-10	.effect @tobacco_smoking .pos (.disease @cvd)	Smoking raises cardiovascular risk
+aqa-3.3.4.1-10.b	3.3.4.1-10	.effect @hypertension .pos (.disease @cvd)	High blood pressure raises cardiovascular risk
+aqa-3.3.4.1-10.c	3.3.4.1-10	.effect @hypercholesterolemia .pos (.disease @cvd)	High blood cholesterol raises cardiovascular risk
+aqa-3.3.4.1-10.d	3.3.4.1-10	.effect @obesity .pos (.disease @cvd)	Obesity raises cardiovascular risk
+aqa-3.3.4.1-10.e	3.3.4.1-10	.effect @physical_inactivity .pos (.disease @cvd)	Lack of exercise raises cardiovascular risk
+aqa-3.3.4.1-10.f	3.3.4.1-10	.effect @sat_fat_diet .pos (.disease @cvd)	Eating much saturated fat raises cardiovascular risk
+aqa-3.3.4.1-10.g	3.3.4.1-10	.effect @high_salt_diet .pos (.disease @cvd)	Eating much salt raises cardiovascular risk
+aqa-3.3.4.1-10.h	3.3.4.1-10	.quant .some (.rel #char @cvd_risk_study @study_disagreement)	Some studies of a risk factor contradict others on the same factor
+aqa-3.3.4.1-10.i	3.3.4.1-10	.effect @sample_size_gap .pos (.phenotype @study_disagreement)	Studies of different sizes are more likely to disagree
+aqa-3.3.4.1-10.j	3.3.4.1-10	.effect @representativeness_gap .pos (.phenotype @study_disagreement)	Studies with differently representative samples are more likely to disagree
+aqa-3.3.4.1-10.k	3.3.4.1-10	.effect @duration_gap .pos (.phenotype @study_disagreement)	Studies of different length are more likely to disagree
+aqa-3.3.4.1-10.l	3.3.4.1-10	.effect @measurement_gap .pos (.phenotype @study_disagreement)	Studies that measure variables differently are more likely to disagree
+aqa-3.3.4.1-10.m	3.3.4.1-10	.effect @sample_size .pos (.phenotype @conclusion_reliability)	Bigger samples give more reliable conclusions
+aqa-3.3.4.1-10.n	3.3.4.1-10	.effect @sample_representativeness .pos (.phenotype @conclusion_reliability)	More representative samples give more reliable conclusions
+aqa-3.3.4.1-10.o	3.3.4.1-10	.effect @obesity .pos (.phenotype @hypertension)	Obese people tend to have high blood pressure too
+aqa-3.3.4.1-10.p	3.3.4.1-10	.effect @physical_inactivity .pos (.disease @obesity)	Inactivity makes obesity more likely
+aqa-3.3.4.1-10.q	3.3.4.1-10	.effect @sat_fat_diet .pos (.phenotype @hypercholesterolemia)	A saturated-fat-rich diet raises blood cholesterol
+aqa-3.3.4.1-10.r	3.3.4.1-10	.effect @risk_factor_cooccurrence .neg (.phenotype @single_factor_validity)	When risk factors cluster, it is harder to pin an effect on one of them
+aqa-3.3.4.1-10.s	3.3.4.1-10	.effect @confounder_control .pos (.phenotype @single_factor_validity)	Allowing for the other factors makes a single-factor conclusion sounder
+aqa-3.3.4.1-10.t	3.3.4.1-10	.effect @agreeing_replication .pos (.phenotype @evidence_strength)	More independent, reviewed studies that agree make stronger evidence
+aqa-3.3.4.1-10.u	3.3.4.1-10	.effect @interested_funding .pos (.phenotype @study_bias)	Money from a party with a stake can skew a study
+aqa-3.3.4.1-10.v	3.3.4.1-10	.notRel #isa @rf_cvd_correlation @causal_evidence	A correlation alone does not prove the factor causes the disease
+aqa-3.3.4.1-11.a	3.3.4.1-11	.rel #char @stat_correlation @covariation	In a correlation, a change in one variable comes with a change in the other
+aqa-3.3.4.1-11.b	3.3.4.1-11	.rel #isa @positive_correlation @stat_correlation	A positive correlation is one kind of correlation
+aqa-3.3.4.1-11.c	3.3.4.1-11	.rel #char @positive_correlation @joint_rise	In a positive correlation the two variables go up together
+aqa-3.3.4.1-11.d	3.3.4.1-11	.rel #isa @negative_correlation @stat_correlation	A negative correlation is one kind of correlation
+aqa-3.3.4.1-11.e	3.3.4.1-11;3.3.4.2-3	.rel #char @negative_correlation @opposite_change	In a negative correlation one variable goes up while the other goes down
+aqa-3.3.4.1-11.f	3.3.4.1-11	.notRel #out @correlation_analysis @causal_evidence	Finding a correlation does not by itself show that one variable causes the other to change
+aqa-3.3.4.1-11.g	3.3.4.1-11	.rel #isa @noncausal_correlation @stat_correlation	Some correlations have no causal link behind them
+aqa-3.3.4.1-11.h	3.3.4.1-11	.quant .some (.rel #detby @noncausal_correlation @confounding_variable)	Some such correlations arise because a third variable affects both
+aqa-3.3.4.1-11.i	3.3.4.1-11	.quant .some (.rel #detby @noncausal_correlation @chance_coincidence)	Some such correlations arise by chance
+aqa-3.3.4.1-11.j	3.3.4.1-11	.rel #out @controlled_experiment @causal_evidence	A controlled experiment gives evidence of cause and effect
+aqa-3.3.4.1-11.k	3.3.4.1-11	.count @controlled_experiment @independent_variable 1	A controlled experiment changes just one independent variable
+aqa-3.3.4.1-11.l	3.3.4.1-11	.rel #char @independent_variable @deliberately_changed	The independent variable is the one the experimenter changes
+aqa-3.3.4.1-11.m	3.3.4.1-11	.rel #hasp @controlled_experiment @control_variable	A controlled experiment has control variables
+aqa-3.3.4.1-11.n	3.3.4.1-11	.rel #char @control_variable @held_constant	Control variables are kept the same throughout
+aqa-3.3.4.1-11.o	3.3.4.1-11	.effect @plausible_mechanism .pos (.phenotype @causal_evidence)	A believable mechanism linking the variables strengthens the case for cause and effect
+aqa-3.3.4.2-1.a	3.3.4.2-1	.rel #partof @xylem_vessel @xylem	Xylem vessels are part of the xylem
+aqa-3.3.4.2-1.b	3.3.4.2-1	.rel #char @xylem_vessel @hollow_tube_shape	A xylem vessel is a long hollow tube
+aqa-3.3.4.2-1.c	3.3.4.2-1	.rel #part @xylem_vessel @vessel_element	A xylem vessel is made of vessel element cells
+aqa-3.3.4.2-1.d	3.3.4.2-1	.rel #char @vessel_element @dead	Vessel elements are dead cells
+aqa-3.3.4.2-1.e	3.3.4.2-1	.notRel #part @xylem_vessel @vessel_end_wall	A xylem vessel has no end walls between its cells
+aqa-3.3.4.2-1.f	3.3.4.2-1	.rel #part @xylem_vessel @lignin_chebi	Xylem vessel walls contain lignin
+aqa-3.3.4.2-1.g	3.3.4.2-1	.effect @lignin_chebi .pos (.phenotype @vessel_wall_strength)	Lignin strengthens the vessel walls
+aqa-3.3.4.2-1.h	3.3.4.2-1	.rel #transports @xylem_vessel @water	Xylem vessels carry water
+aqa-3.3.4.2-1.i	3.3.4.2-1	.rel #transports @xylem_vessel @inorganic_ion	Xylem vessels carry mineral ions
+aqa-3.3.4.2-1.j	3.3.4.2-1	.rel #occurs @xylem_ascent @xylem_vessel	Water moves up the plant inside the xylem vessels
+aqa-3.3.4.2-1.k	3.3.4.2-1	.rel #part @transpiration_go (@evaporation.inCtx { anatomy := @mesophyll_cell })	Transpiration includes water evaporating from mesophyll cells
+aqa-3.3.4.2-1.l	3.3.4.2-1	.rel #part @transpiration_go @leaf_vapour_diffusion	Transpiration includes water vapour diffusing out of the leaf
+aqa-3.3.4.2-1.m	3.3.4.2-1	.rel #across @leaf_vapour_diffusion @leaf_stoma	The vapour diffuses out through the stomata
+aqa-3.3.4.2-1.n	3.3.4.2-1	.effect (@evaporation.inCtx { anatomy := @mesophyll_cell }) .neg (.phenotype (@water_potential.inCtx { anatomy := @mesophyll_cell }))	Losing water by evaporation lowers the water potential of mesophyll cells
+aqa-3.3.4.2-1.o	3.3.4.2-1	.rel #isa @xylem_leaf_osmosis @osmosis	Water entering mesophyll cells from the xylem does so by osmosis
+aqa-3.3.4.2-1.p	3.3.4.2-1	.mediatedBy (@evaporation.inCtx { anatomy := @mesophyll_cell }) .pos (.process @xylem_leaf_osmosis) (.phenotype (@water_potential.inCtx { anatomy := @mesophyll_cell }))	Water lost by evaporation draws water in from the xylem, because the cells' water potential falls
+aqa-3.3.4.2-1.q	3.3.4.2-1	.rel #detby @cohesion @hydrogen_bond	Cohesion of water molecules comes from hydrogen bonds between them
+aqa-3.3.4.2-1.r	3.3.4.2-1	.rel #hasp @xylem_ascent @water_column	Water rises in the xylem as an unbroken column
+aqa-3.3.4.2-1.s	3.3.4.2-1	.effect @cohesion .pos (.process @xylem_ascent)	Cohesion between water molecules helps water rise up the xylem
+aqa-3.3.4.2-1.t	3.3.4.2-1	.rel #char (@water.inCtx { anatomy := @xylem }) @xylem_adhesion	Water molecules stick to the xylem walls
+aqa-3.3.4.2-1.u	3.3.4.2-1	.effect @xylem_adhesion .pos (.phenotype @column_support)	Adhesion helps hold the water column up
+aqa-3.3.4.2-1.v	3.3.4.2-1	.mediatedBy @xylem_leaf_osmosis .pos (.process @xylem_ascent) (.phenotype @xylem_tension)	Water leaving the top of the xylem pulls the column upward through the tension it creates
+aqa-3.3.4.2-1.w	3.3.4.2-1	.effect @xylem_leaf_osmosis .pos (.phenotype @xylem_tension)	Water leaving the top of the xylem puts the column under tension
+aqa-3.3.4.2-1.x	3.3.4.2-1	.rel #isa @xylem_ascent @passive_transport	Water moving up the xylem is a passive process
+aqa-3.3.4.2-1.y	3.3.4.2-1	.notRel #in @xylem_ascent @atp	Moving water up the xylem uses no ATP from the plant
+aqa-3.3.4.2-2.a	3.3.4.2-2;3.3.4.2-4	.rel #occurs @plant_translocation @phloem	Translocation takes place in the phloem
+aqa-3.3.4.2-2.b	3.3.4.2-2	.rel #transports @plant_translocation @organic_compound	Translocation carries organic substances
+aqa-3.3.4.2-2.c	3.3.4.2-2;3.3.4.2-4	.rel #transports @plant_translocation @sucrose	Translocation carries sucrose
+aqa-3.3.4.2-2.d	3.3.4.2-2	.rel #transports @plant_translocation @amino_acid	Translocation carries amino acids
+aqa-3.3.4.2-2.e	3.3.4.2-2	.rel #tostart @plant_translocation @plant_source	Translocation begins at a source
+aqa-3.3.4.2-2.f	3.3.4.2-2	.rel #toend @plant_translocation @plant_sink	Translocation ends at a sink
+aqa-3.3.4.2-2.g	3.3.4.2-2	.rel #partof @sieve_tube @phloem	Sieve tubes are part of the phloem
+aqa-3.3.4.2-2.h	3.3.4.2-2	.rel #isa @sucrose_loading @active_transport	Sucrose is loaded into sieve tubes actively
+aqa-3.3.4.2-2.i	3.3.4.2-2	.rel #occurs @sucrose_loading @plant_source	Loading happens at the source
+aqa-3.3.4.2-2.j	3.3.4.2-2	.rel #in @sucrose_loading (@atp.inCtx { cellType := @companion_cell })	Loading uses ATP from companion cells
+aqa-3.3.4.2-2.k	3.3.4.2-2	.effect @sucrose_loading .neg (.phenotype @sieve_tube_wp)	Loading lowers the water potential of the sieve tube sap
+aqa-3.3.4.2-2.l	3.3.4.2-2	.rel #isa @sieve_water_entry @osmosis	Water enters the sieve tube by osmosis
+aqa-3.3.4.2-2.m	3.3.4.2-2	.rel #occurs @sieve_water_entry @plant_source	Water enters at the source
+aqa-3.3.4.2-2.n	3.3.4.2-2	.rel #tostart @sieve_water_entry @xylem	That water comes from the xylem
+aqa-3.3.4.2-2.o	3.3.4.2-2	.effect @sieve_tube_wp .neg (.process @sieve_water_entry)	Lower sap water potential draws in more water
+aqa-3.3.4.2-2.p	3.3.4.2-2	.effect @sieve_water_entry .pos (.phenotype @sieve_tube_pressure)	Water entry raises the hydrostatic pressure in the sieve tube
+aqa-3.3.4.2-4.a	3.3.4.2-4;3.3.4.2-2	.mediatedBy @sucrose_concentration .pos (.phenotype @sieve_tube_pressure) (.process @sieve_water_entry)	More sucrose in the sap draws in water and so raises the pressure, the link the mass flow model relies on
+aqa-3.3.4.2-2.q	3.3.4.2-2	.rel #occurs @sucrose_unloading @plant_sink	Sucrose is taken out of the sieve tubes at a sink
+aqa-3.3.4.2-2.r	3.3.4.2-2	.quant .some (.rel #provides @sucrose_unloading @respiration)	Some unloaded sucrose is used in respiration
+aqa-3.3.4.2-2.s	3.3.4.2-2	.quant .some (.rel #provides @sucrose_unloading @starch_synthesis)	Some unloaded sucrose is stored as starch
+aqa-3.3.4.2-2.t	3.3.4.2-2	.effect @sucrose_unloading .pos (.phenotype @sieve_tube_wp)	Unloading raises the water potential of the sap
+aqa-3.3.4.2-2.u	3.3.4.2-2	.rel #isa @sieve_water_exit @osmosis	Water leaves the sieve tube by osmosis
+aqa-3.3.4.2-2.v	3.3.4.2-2	.rel #occurs @sieve_water_exit @plant_sink	Water leaves at the sink
+aqa-3.3.4.2-2.w	3.3.4.2-2	.effect @sieve_tube_wp .pos (.process @sieve_water_exit)	Higher sap water potential lets water leave
+aqa-3.3.4.2-2.x	3.3.4.2-2	.effect @sieve_water_exit .neg (.phenotype @sieve_tube_pressure)	Water loss lowers the hydrostatic pressure
+aqa-3.3.4.2-2.y	3.3.4.2-2;3.3.4.2-4	.rel #occurs @phloem_mass_flow @phloem	Mass flow happens in the phloem
+aqa-3.3.4.2-2.za	3.3.4.2-2	.rel #transports @phloem_mass_flow @phloem_sap	Mass flow moves the phloem sap as a whole
+aqa-3.3.4.2-2.zb	3.3.4.2-2;3.3.4.2-4	.rel #tostart @phloem_mass_flow @plant_source	Mass flow starts at the source
+aqa-3.3.4.2-2.zc	3.3.4.2-2;3.3.4.2-4	.rel #toend @phloem_mass_flow @plant_sink	Mass flow ends at the sink
+aqa-3.3.4.2-2.zd	3.3.4.2-2	.less (@sieve_tube.inCtx { anatomy := @plant_sink }) (@sieve_tube.inCtx { anatomy := @plant_source }) @sieve_tube_pressure	Hydrostatic pressure is lower in sieve tubes at a sink than at a source
+aqa-3.3.4.2-2.ze	3.3.4.2-2;3.3.4.2-4	.rel #part @plant_bark @phloem	Bark contains phloem
+aqa-3.3.4.2-2.zf	3.3.4.2-2;3.3.4.2-4	.effect @ring_removal .neg (.amount (@phloem.inCtx { anatomy := @plant_stem }))	Ringing takes away phloem from the stem
+aqa-3.3.4.2-2.zg	3.3.4.2-2;3.3.4.2-4	.effect @ring_removal .pos (.phenotype (@sugar_concentration.inCtx { anatomy := @above_ring }))	Sugars build up above the ring
+aqa-3.3.4.2-4.b	3.3.4.2-4;3.3.4.2-2	.mediatedBy @ring_removal .pos (.phenotype (@sugar_concentration.inCtx { anatomy := @above_ring })) (.amount (@phloem.inCtx { anatomy := @plant_stem }))	Sugar piles up above the ring because the phloem there has gone
+aqa-3.3.4.2-2.zh	3.3.4.2-2	.effect @ring_removal .neg (.phenotype (@sugar_concentration.inCtx { anatomy := @below_ring }))	The tissue below the ring gets less sugar
+aqa-3.3.4.2-4.c	3.3.4.2-4	.effect @ring_removal .pos (.phenotype (@stem_swelling.inCtx { anatomy := @above_ring }))	The stem swells above the ring
+aqa-3.3.4.2-4.d	3.3.4.2-4	.effect @ring_removal .neg (.process @plant_translocation)	Ringing blocks translocation
+aqa-3.3.4.2-4.e	3.3.4.2-4	.noEffect @ring_removal (.amount (@xylem.inCtx { anatomy := @plant_stem }))	Ringing leaves the xylem of the stem in place
+aqa-3.3.4.2-4.f	3.3.4.2-4	.notRel #occurs @plant_translocation @xylem	Translocation of sugars does not happen in the xylem
+aqa-3.3.4.2-2.zi	3.3.4.2-2	.rel #synth (@photosynthesis.inCtx { anatomy := @plant_leaf, condition := some (.environment @c14_co2) }) @labelled_sugar	A leaf given radioactive carbon dioxide makes labelled sugar
+aqa-3.3.4.2-2.zj	3.3.4.2-2;3.3.4.2-4	.rel #isa @labelled_sugar_movement @plant_translocation	The labelled sugar leaves the leaf by translocation
+aqa-3.3.4.2-2.zk	3.3.4.2-2;3.3.4.2-4	.rel #transports @labelled_sugar_movement @labelled_sugar	That movement carries the labelled sugar
+aqa-3.3.4.2-2.zl	3.3.4.2-2;3.3.4.2-4	.rel #occurs @labelled_sugar_movement @phloem	The labelled sugar moves in the phloem
+aqa-3.3.4.2-4.g	3.3.4.2-4	.rel #tostart @labelled_sugar_movement @plant_leaf	It starts in the leaf
+aqa-3.3.4.2-4.h	3.3.4.2-4	.rel #toend @labelled_sugar_movement @plant_sink	It ends at a sink
+aqa-3.3.4.2-4.i	3.3.4.2-4	.quant .most (.rel #isa @plant_leaf @plant_source)	Leaves are mostly sources of sugar
+aqa-3.3.4.2-2.zm	3.3.4.2-2;3.3.4.2-4	.rel #measures @autoradiography @radioactivity_position	Autoradiography shows where the radioactivity is as time passes
+aqa-3.3.4.2-4.j	3.3.4.2-4	.less (@phloem_sap.inCtx { anatomy := @plant_sink }) (@phloem_sap.inCtx { anatomy := @plant_source }) @sucrose_concentration	Phloem sap holds less sucrose near a sink than near a source
+aqa-3.3.4.2-4.k	3.3.4.2-4;3.3.4.2-2	.effect @sucrose_concentration .neg (.phenotype @sieve_tube_wp)	More sucrose lowers the sap water potential, as the mass flow model needs
+aqa-3.3.4.2-4.l	3.3.4.2-4	.quant .some (.rel #diff @phloem_solute @solute_speed)	Solutes in the phloem can move at different speeds
+aqa-3.3.4.2-4.m	3.3.4.2-4	.quant .some (.rel #diff @phloem_solute @solute_direction)	Solutes in the phloem can move in different directions
+aqa-3.3.4.2-4.n	3.3.4.2-4	.rel #char @phloem_mass_flow @uniform_flow	Mass flow would move all solutes together at one speed and one way
+aqa-3.3.4.2-4.o	3.3.4.2-4	.noEffect @phloem_mass_flow (.phenotype @solute_movement_differences)	Mass flow cannot produce differences in solute speed or direction
+aqa-3.3.4.2-3.a	3.3.4.2-3	.count @correlation @measured_variable 2	A correlation links two variables
+aqa-3.3.4.2-3.b	3.3.4.2-3	.rel #char @correlation @covariation	In a correlation, a change in one variable goes with a change in the other
+aqa-3.3.4.2-3.c	3.3.4.2-3	.rel #isa @positive_correlation @correlation	A positive correlation is a correlation
+aqa-3.3.4.2-3.d	3.3.4.2-3	.rel #char @positive_correlation @both_rise	In a positive correlation both variables go up together
+aqa-3.3.4.2-3.e	3.3.4.2-3	.rel #isa @negative_correlation @correlation	A negative correlation is a correlation
+aqa-3.3.4.2-3.f	3.3.4.2-3	.notRel #isa @correlation @proof_of_cause	A correlation does not prove causation
+aqa-3.3.4.2-3.g	3.3.4.2-3	.quant .some (.rel #detby @correlation @third_variable)	Some correlations come from a third variable acting on both
+aqa-3.3.4.2-3.h	3.3.4.2-3	.quant .some (.rel #detby @correlation @chance_coincidence)	Some correlations arise by chance
+aqa-3.3.4.2-3.i	3.3.4.2-3	.notRel #isa (@correlation.refine #detby @third_variable) @causal_relationship	A correlation due to a third variable is no causal link between the two
+aqa-3.3.4.2-3.j	3.3.4.2-3	.notRel #isa (@correlation.refine #detby @chance_coincidence) @causal_relationship	A correlation due to chance is no causal link
+aqa-3.3.4.2-3.k	3.3.4.2-3	.rel #char @controlled_experiment @other_vars_constant	Every other variable is held constant
+aqa-3.3.4.2-3.l	3.3.4.2-3	.rel #measures @controlled_experiment @causal_relationship	Such an experiment tests for cause and effect
+aqa-3.3.4.2-3.m	3.3.4.2-3	.effect @known_mechanism .pos (.phenotype @causal_support)	A known mechanism strengthens the case for cause and effect
+aqa-3.3.1-3.p	3.3.1-3	.effect @specific_metabolic_rate .pos (.phenotype @o2_supply_per_mass)	A higher metabolic rate needs a faster supply of oxygen and respiratory substrate per mass

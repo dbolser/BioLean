@@ -2,6 +2,23 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-13 (G1.13j: claims written to the pinned facts of 3.2 and 3.3)
+
+- **G1 64.8 to 76.1 percent (195 to 229 of 301 AQA knowledge rows), after PR 107.** 924 claims written to the 258
+  required facts of 3.2 and 3.3's 41 heading rows: 34 rows whole (0 before), facts stated 15 to 242. No row outside
+  3.2 and 3.3 changed its verdict. Before the rebase on PR 107 it was 67.1 to 79.4 (37 rows whole).
+- **The selector is path-dependent.** Rerun fresh after the rebase, it picked differently on 27 of the 41 rows; 3
+  immune rows (3.2.4-2, -9, -13) that were whole lost the claims that state 2 facts each. The claims exist, so the
+  fix is a selector rerun on those rows, not more writing.
+- **A writer with an adversarial reviewer per batch held up.** 13 Opus writers and 13 Opus reviewers (told to refute
+  each claim) drafted 815 of the claims; all compiled on the first build after merge. Reviewers caught universals
+  false at the edges (lumen glucose after a meal, fetal oxygen loading) and one wrong ontology sense (GO antigenic
+  variation is programmed switching, not mutation).
+- **"Most" fails where a narrower subject works.** "Most antibodies have 4 chains" was not accepted as the fact; "an
+  antibody monomer has exactly 4 chains; an antibody has at least 1 monomer" was, and is true of IgM too.
+- **What is left is not biology the core can say.** 3.3.1-1 needs a quotient (ratio = area / volume, 6/L), the G1.9i
+  gap; 3.3.2-9 and -10 are about evidence, method and law. 3.2.3-6 is an ordinary missing claim.
+
 ## 2026-12-13 (D-tasks i: Dan's checklist rules D3, D4, D6, D12, D13)
 
 - **Parkinson's symptoms 124 to 58 (D4), as Dan's count said; its lowest share is now steps, 15.8 percent (6 of

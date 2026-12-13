@@ -1468,3 +1468,69 @@ No draws split, so no tie-break. All through the subagent route.
 | 3.8.4.1-7 | whole | yes, yes, yes | whole | whole | whole |
 
 Haiku and Opus now agree on all 38 judgeable rows of 3.2. Rows that take the tie-break stay at 6.
+
+## Claims written to the pinned facts of 3.2 and 3.3 (task G1.13j)
+
+G1.13b and c pinned required facts for the 41 heading rows of 3.2 and 3.3 (258 facts); their claims stated 15 of them.
+This task wrote claims to the fixed lists, fact by fact, the G1.12j to l recipe against a fixed list.
+
+**Route.** The 8 rows G1.13b lost or left nearest (3.2.4-4, -5, -7, -8, -9, -11; 3.3.1-1, -3) were written by hand
+first (109 claims). The other 33 rows went to a workflow: 13 Opus writers (2 or 3 rows each, reading the row's facts,
+current read-backs and the judge's reason) and, per writer, an Opus reviewer told to refute each claim (true as read?
+right CURIE? types against RO? every fact covered?) and return a corrected draft. Reviewers dropped claims false as
+universals (lumen glucose below the cell's after a meal; every oxygen loading in the lung, false for a fetus), swapped
+wrong ontology terms for local ones (GO antigenic variation is programmed switching, not mutation) and wrapped partial
+truths in "most". The drafts were merged by script (an alias whose CURIE already existed was mapped to the old alias),
+emitted and built: all 924 claims compiled on the first build after merge and read back. Then the selector (fresh on
+the 41 rows, then the ordinary run, 180 rows that met a new candidate), the Haiku judge (3 draws, Opus tie-break) and
+the Opus second judge on every section whose inputs changed. One fix round wrote 8 claims and 5 retags for gaps the
+judge named (nuclear envelope breakdown in prophase, smooth ER without ribosomes, haemoglobin's 4 chains, a faster
+supply of oxygen and substrate). 20 local labels broke the house rule (over 12 words, or "which" and "is"); they were
+shortened and the rows they touch judged again.
+
+**What was written.** 924 claims (414 in 3.2, 510 in 3.3), 595 new terms: 146 ontology terms (GO, CL, UBERON, CHEBI,
+PATO, PR among them: GO nuclear membrane disassembly, protein secretion, smooth ER; UBERON interstitial fluid; CL
+malignant cell reused) and 449 local ones. No new construct. One habit to keep: a universal that holds only for the
+usual case (most antibodies are 4 chains; IgM is 20) was restated on a narrower subject (an antibody monomer has
+exactly 4 chains; an antibody has at least 1 monomer), which the judge accepts where "most" fails.
+
+**Result, after the rebase on PR 107. G1 195 to 229 of 301 (64.8 to 76.1 percent; in part 40 to 37, not at all 41
+to 17, no claim 25 to 18).** PR 107 (G1.13d, e, g) pinned facts for 3.4, 3.5 and 3.7 while this was in review, so
+the branch was rebased on it and the selector and both judges were run again over the combined state (main's
+generated files as the start, the commands below). 34 of the 41 rows are whole (0 before); facts stated 15 to 242 of
+258 (116 of 122 in 3.2, 126 of 136 in 3.3). No row outside 3.2 and 3.3 changed its verdict. 5 of the 6 immune rows
+lost by G1.13b are whole again, and 3.3.1-3; 3.3.1-1 is in part.
+
+Before the rebase the same claims gave 202 to 239 (37 rows whole, 248 facts). The selector is path-dependent: rerun
+fresh, it chose differently on 27 of the 41 rows, and 3 rows whole before now miss claims that state their facts.
+
+| row | verdict | what is still missing (judge's reason) |
+|---|---|---|
+| 3.2.3-6 | in part (Opus tie-break) | F1: a larger area lets more molecules cross at once (the claim says area raises the rate) |
+| 3.2.4-2 | in part (3 of 3 draws) | F2, antigens tell pathogens, toxins and abnormal cells apart; F3, binding only a complementary antigen. The selector dropped 4 claims it chose before the rebase |
+| 3.2.4-9 | in part (Opus tie-break) | F2, chains held by disulfide bridges; F4, the binding site's complementary shape |
+| 3.2.4-13 | in part (Opus tie-break) | F5, memory cells cause long-lasting immunity; F6, passive immunity is short because the antibodies are broken down |
+| 3.3.1-1 | in part | F1, the ratio as area divided by volume, and F3, 6/L for a cube: a quotient of quantities, the G1.9i gap; claims give cubes of side 1, 2 and 3 cm |
+| 3.3.2-9 | not at all | evidence for the smoking and lung disease link, and the laws it led to: statements about method and policy, no claim form |
+| 3.3.2-10 | in part (Opus tie-break) | correlation against cause in general: the same |
+
+The Opus second judge (one draw, same inputs) calls 34 of 41 rows of 3.2 and 20 of 26 judgeable rows of 3.3 whole, and
+agrees with Haiku on 38 and 23. Where they differ Haiku says whole and Opus in part: 3.2.1.3-1, 3.2.3-2, 3.2.4-11,
+3.3.4.1-11, 3.3.4.2-3, 3.3.4.2-4. 13 rows now take the Opus tie-break (5 before).
+
+**Cost.** API $0: the `claude` CLI could not log in, so every call went through the subagent route. About 5.6 million
+subagent tokens: 2.2 million for the 26 writers and reviewers, about 3.4 million answering about 250 selector
+calls, about 240 Haiku judge draws and about 70 Opus calls (tie-breaks and second judge). The rerun after the rebase:
+68 selector calls, 84 Haiku draws and 28 Opus calls, about 1.1 million subagent tokens.
+
+```bash
+S=$SCRATCH   # any scratch directory
+# write claims (data/alevel/written/aqa-3.x.tsv, entities.tsv), then
+uv run python scripts/alevel/emit_written.py && scripts/dev/lake.sh build ALevel
+R=$(cut -f2 data/alevel/required_facts.tsv | grep -P '^3\.[23]\.' | sort -u)
+uv run python scripts/coverage/select_claims.py run --model haiku --fresh --rows $R --pending $S/sel.json
+uv run python scripts/coverage/select_claims.py run --model haiku --pending $S/sel.json   # rows that met a new candidate
+uv run python scripts/coverage/judge.py run --model haiku --out data/alevel/judge/verdicts.tsv --pending $S/j.json
+uv run python scripts/coverage/judge.py run --model opus --board AQA --section 3.2 --draws 1 --out data/alevel/judge/written-3.2-opus.tsv --pending $S/o.json
+# each --pending file: model_calls split, one subagent per batch, model_calls fill, rerun until 0 calls wait
+```

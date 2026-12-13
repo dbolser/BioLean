@@ -40,7 +40,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 | id | goal | measure | now |
 |---|---|---|---|
-| G1 | Formalise 90 percent of A-level biology in Lean | share of AQA 7402 knowledge rows (`data/alevel/spec.tsv`) whose claims all compile and, read back in English, say the whole row. OCR A and 200 mark-scheme points are checks we do not tune to | 64.8 percent: 195 of 301 AQA knowledge rows said whole by their compiled claims read back in English; 40 in part, 41 not at all, 25 with no claim (`scripts/coverage/g1.py`, Haiku judge, each row the vote of 3 draws since G1.12f; the 5 rows whose draws split on whole take one Opus draw since G1.12h, `docs/g1-judge.md`). Every plain row of 3.2 to 3.8 is whole, and 40 of 41 of 3.1 (3.1.4.2-6, history of ideas, has no claim); 1,775 claims on 1,032 terms, 605 local, no claim has evidence yet. Required facts pinned for the heading rows of 3.1 to 3.5 and 3.7 (80 rows, 497 facts; all but 3.1 by the merge route, G1.13b to e, g): the claims state 106 of 426 facts on the 68 pinned rows with claims. Of the 106 rows not whole, 105 are topic headings: 41 in 3.2 and 3.3 wait for claims written to their facts (G1.13j), 26 in 3.4, 3.5 and 3.7 likewise (G1.13k), 32 in 3.6 and 3.8 for facts (G1.13f, h), 6 are 3.1's pinned rows. 67.1 percent before G1.13d, e, g and 69.8 before G1.13b, c; the 15 rows lost are headings the judge had passed on content it chose itself. Before G1.4: 0.3 percent |
+| G1 | Formalise 90 percent of A-level biology in Lean | share of AQA 7402 knowledge rows (`data/alevel/spec.tsv`) whose claims all compile and, read back in English, say the whole row. OCR A and 200 mark-scheme points are checks we do not tune to | 76.1 percent: 229 of 301 AQA knowledge rows said whole by their compiled claims read back in English; 37 in part, 17 not at all, 18 with no claim (`scripts/coverage/g1.py`, Haiku judge, each row the vote of 3 draws since G1.12f; the 13 rows whose draws split on whole take one Opus draw since G1.12h, `docs/g1-judge.md`). Every plain row of 3.2 to 3.8 is whole, and 40 of 41 of 3.1 (3.1.4.2-6, history of ideas, has no claim); 2,699 claims on 1,627 terms, 1,054 local, no claim has evidence yet. Required facts pinned for the heading rows of 3.1 to 3.5 and 3.7 (80 rows, 497 facts; all but 3.1 by the merge route, G1.13b to e, g): the claims state 333 of 467 facts on the 75 pinned rows with claims (G1.13j wrote 924 claims to 3.2 and 3.3's facts: 34 of their 41 rows whole, 242 of 258 facts). Of the 72 rows not whole, 71 are topic headings: 7 in 3.2 and 3.3 (G1.13j remainder), 26 in 3.4, 3.5 and 3.7 wait for claims written to their facts (G1.13k), 32 in 3.6 and 3.8 for facts (G1.13f, h), 6 are 3.1's pinned rows. 64.8 percent before G1.13j; 67.1 before G1.13d, e, g and 69.8 before G1.13b, c. Before G1.4: 0.3 percent |
 | G2 | Capture 90 percent of human immunology, with evidence, in a formal model | the lowest of five shares, each stated in Lean with a paper: immune cells (CL, 576), processes (GO, 662), genes (GO annotation, 1,364), reactions (Reactome, 1,917), inborn errors (IUIS, 559); lists in `data/immunology/` | 20.1 percent, set by cells: cells 116 of 576 (20.1; 97 without mouse evidence), processes 258 of 662 (39.0), genes 1,364 of 1,364 (by construction), reactions 1,894 of 1,917 (98.8; 505 in full), inborn errors 466 of 559 (83.4). PRs 29 to 35, 39, 43, 48, 49, 51, 52, 54, 55, 57, 66, 71, 72, 78, 83, 84, 86, 95, 97 and 105 |
 | G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 0 of 100 small. Checklists follow Dan's D3, D4, D6, D12 and D13 rules since PR 102. Parkinson's lowest share 15.8 percent (steps, 6 of 38); symptoms 17 of 58 (29.3; 124 before D4), genes 11 of 39 (28.2; Open Targets at 0.7, D12), treatments 18 of 27 (66.7). Rheumatoid arthritis (second model, DisMech skeleton): lowest 22.2 percent (genes 16 of 72); symptoms 13 of 36 (36.1), treatments 26 of 33 (78.8; D6 took 22 DailyMed-only drugs off), steps 13 of 16 (81.2). Small: 21 have checklists, all 21 complete since D3 swapped 8; 3 have a model. Atypical HUS lowest 81.0 percent (symptoms 17 of 21); genes 7 of 7, treatment 1 of 1, steps 8 of 8 (G3.12h). Sickle cell lowest 0 percent (genes 0 of 1, treatments 0 of 7); symptoms 10 of 28, steps 7 of 7. Hemophilia A lowest 0 percent (genes 0 of 1, treatments 0 of 19); symptoms 2 of 24, steps 3 of 6. Type 2 diabetes (third large model, DisMech skeleton): lowest 0 percent (symptoms 0 of 3, steps 0 of 13); treatments 22 of 41 (53.7), genes 1 of 243 (0.4) after G3.8c (PR 106) |
 
@@ -48,8 +48,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 - G3.8c Asthma genes and treatments: Opus, delegated thread, 2026-12-13 09:3x UTC.
 - G3.8f RA's other GO-placed genes: Opus, delegated thread, 2026-12-13 08:0x UTC, resumed from `g3.8f-ra-genes`.
-- G1.13j Claims for the 3.2 and 3.3 heading facts: done in PR 109 (G1 67.1 to 79.4 before PR 107); an Opus child is
-  rebasing it on main and rejudging, 2026-12-13 09:1x UTC.
+- G1.13j: done in PR 109, waiting to merge.
 - G3.8i Type 2 diabetes step-to-step links: Opus, delegated thread, 2026-12-13 08:5x UTC, branch `t3/type-2-diabetes-links`.
 
 ## Ready
@@ -214,10 +213,15 @@ Days 1 to 3:
   route": Sonnet and Opus write with `--examples`, Opus merges, an Opus reader per section, copy test, both Haiku
   controls, then the selector and both judges. All of it runs through `--pending` while the CLI cannot log in. Two
   sections fit an hour. About 12 of these rows are skills filed as knowledge (see "G1 denominator").
-- **G1.13j Claims written to the pinned facts of 3.2 and 3.3** (bulk; from G1.13b, c). 34 heading rows have claims
-  that state 15 of their 217 facts; 7 have no claim. The claims were picked for the old judging, not written to these
-  facts. Same recipe as G1.12j to l, but against the fixed list: write claims per fact, emit, `lake build ALevel`,
-  selector, judges. The 6 immune rows of 3.2.4 lost by G1.13b (3.2.4-4, -5, -7, -8, -9, -11) are the closest.
+- **G1.13j remainder: the last 7 rows of 3.2 and 3.3** (small; from G1.13j). 3.2.4-2, -9 and -13 were whole in PR 109
+  before its rebase on PR 107; the fresh selector run after the rebase left out claims that state their facts (3.2.4-2
+  F2, F3; 3.2.4-9 F2, F4: disulfide bridges, complementary binding site; 3.2.4-13 F5, F6), and -9 and -13 lost on the
+  Opus tie-break. Check the written claims cover them, then rerun the selector on these rows. 3.2.3-6 F1 (a larger area
+  lets more molecules cross at once; Opus tie-break in part) is one claim. 3.3.1-1 F1 and F3 (ratio = area / volume;
+  6/L for a cube) need a quotient form: fold into G1.9i. 3.3.2-9 (smoking evidence and laws) and 3.3.2-10 (correlation
+  against cause) are about method and policy, which no claim form states: weigh them under "G1 denominator" (skills
+  filed as knowledge) before writing a methods layer. Also: Opus calls 6 rows in part that Haiku calls whole
+  (`docs/g1-judge.md`, G1.13j).
 - **G1.13k Claims written to the pinned facts of 3.4, 3.5 and 3.7** (bulk; from G1.13d, e, g). 22 heading rows have
   claims that state 25 of their 136 facts (3.4 19 of 62, 3.5 0 of 24, 3.7 6 of 50); 5 have no claim (3.5.4-4,
   3.7.1-8, 3.7.3-4, -8, -10). Same recipe as G1.13j. Closest: the 7 rows G1.13d, g lost (3.4.2-2, 3.4.3-5, -8,
@@ -576,6 +580,13 @@ file (commit before this one) and the docs named there.
   27 of 27 both ways. Every plain row in 3.4, 3.5 and 3.7 stays whole; the 7 rows lost are headings the judge had passed on content it chose
   itself. Claims state 25 of 136 facts on the 22 new pinned rows with claims: next is G1.13k. All calls by the subagent
   route, about 1.1 million subagent tokens, $0 API. `docs/g1-judge.md`, "Sections 3.4, 3.5 and 3.7".
+- 2026-12-13 pull request 109 (G1.13j, Opus 5.5): **claims written to the pinned facts of 3.2 and 3.3; G1 64.8 to 76.1
+  percent (195 to 229 of 301), rebased on PR 107.** 924 claims (595 new terms, 449 local): 8 rows by hand, 33 by 13
+  Opus writers each checked by an Opus reviewer told to refute (workflow). 34 of the 41 heading rows whole (0 before;
+  37 before the rebase, when the selector's saved choices were PR 109's own); facts stated 15 to 242 of 258. Left:
+  3.2.3-6, 3.2.4-2, -9, -13 (selector), 3.3.1-1 (quotient, G1.9i), 3.3.2-9 and -10 (method and policy). No row outside
+  3.2 and 3.3 changed its verdict. Subagent route, $0 API, about 5.6 million subagent tokens, 1.1 million more to
+  rejudge after the rebase. `docs/g1-judge.md`.
 - 2026-12-13 pull request 102 (D-tasks i, Opus 5.5): **Dan's checklist rules D3, D4, D6, D12, D13 as named filters in
   `build_disease_data.py`; the manifest lists every drop.** Parkinson's symptoms 124 to 58 (by term: dropping rows would
   have pushed 6 joined typical features below the frequency filter); lowest share now steps, 15.8 percent. D12: large

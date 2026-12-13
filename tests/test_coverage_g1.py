@@ -13,7 +13,7 @@ from scripts.coverage import facts, g1, judge, readback, select_claims
 def test_every_textbook_statement_reads_back() -> None:
     st = readback.statements()
     written = [s for s in st.values() if s.module.startswith("BioLean.Lib.ALevel.")]
-    assert len(written) == 1775  # claims written per specification row: 399 for 3.1 (G1.4, G1.4b), 149 for 3.2 (G1.9a), 91 for 3.3 (G1.9b), 208 for 3.4 (G1.9c),
+    assert len(written) == 2699  # 924 for the pinned facts of 3.2 and 3.3's heading rows (G1.13j: 414 in 3.2, 510 in 3.3); 1775 before. Claims written per specification row: 399 for 3.1 (G1.4, G1.4b), 149 for 3.2 (G1.9a), 91 for 3.3 (G1.9b), 208 for 3.4 (G1.9c),
     # 252 for 3.5 (G1.9d), 120 for 3.6 (G1.9e), 116 for 3.7 (G1.9f), 240 for 3.8 (G1.9g; 37 for PCR, G1.9m);
     # 60 for the 9 margin rows (G1.12j: 11 in 3.1, 20 in 3.2, 6 in 3.3, 4 in 3.4, 19 in 3.6);
     # 88 for 7 more heading rows (G1.12k: 20 in 3.2, 25 in 3.4, 43 in 3.6); 52 for the T and B cell rows (G1.12l)
@@ -78,7 +78,7 @@ def test_verdicts_are_fresh_and_cover_every_judgeable_row() -> None:
         assert bool(v["tiebreak"]) == judge.split_on_whole(v["draw_verdicts"].split(";")), k
         assert not v["tiebreak"] or v["verdict"] == v["tiebreak"], k
         assert v["tiebreak_model"] == (judge.TIEBREAK if v["tiebreak"] else ""), k
-    assert sum(bool(verdicts[k]["tiebreak"]) for k in g1_rows) == 5  # G1.13b: 3.2.4-11's draws agree once its facts are pinned; 6 before; 8 before G1.12k (3 agree on whole, 3.2.4-11 split); 16 before G1.12j: 8 of them now agree on whole
+    assert sum(bool(verdicts[k]["tiebreak"]) for k in g1_rows) == 13  # G1.13j after G1.13d, e, g: 13 rows split on whole (3.2.2-8, 3.2.3-6, 3.2.4-8, -9, -12, -13, 3.3.2-10, 3.3.4.1-7, 3.3.4.2-1 new; 3.3.1-2 agrees now); 5 after G1.13b: 3.2.4-11's draws agree once its facts are pinned; 6 before; 8 before G1.12k (3 agree on whole, 3.2.4-11 split); 16 before G1.12j: 8 of them now agree on whole
 
 
 def test_vote_takes_the_median_verdict_and_facts_stated_by_a_majority() -> None:
@@ -283,7 +283,7 @@ def test_g1_reports_heading_rows() -> None:
     # whole: 3.1.4.1-7 loses F7, 3.1.4.1-9 F3 and F4, 3.1.4.2-5 gains F6; before G1.4, none was stated.
     # G1.13b, c pinned 3.2 and 3.3: of their 34 rows with claims, 15 of 217 facts are stated (14 in 3.2, 1 in 3.3).
     # G1.13d, e, g pinned 3.4, 3.5 and 3.7: of their 22 rows with claims, 25 of 136 facts are stated (19, 0, 6).
-    assert (meta["pinned_rows_judged"], meta["facts_judged"], meta["facts_stated"]) == (68, 426, 106)  # 46, 290, 81 before G1.13d, e, g; 12, 73, 66 before G1.13b  # 63 before G1.12j (3.1.4.1-7 F7; 3.1.4.1-9 F3, F4)
+    assert (meta["pinned_rows_judged"], meta["facts_judged"], meta["facts_stated"]) == (75, 467, 333)  # G1.13j: claims written to 3.2 and 3.3's facts, 242 of their 258 stated (68, 426, 106 before; 46, 290, 81 before G1.13d, e, g); 12, 73, 66 before G1.13b  # 63 before G1.12j (3.1.4.1-7 F7; 3.1.4.1-9 F3, F4)
 
 
 # Choosing claims with the judge in the loop (task G1.12)
@@ -395,7 +395,7 @@ def test_rows_read_mapper_claims_then_chosen_then_written_ones() -> None:
 
 def test_g1_after_selection() -> None:
     g = g1.counts()["AQA knowledge rows (G1)"]
-    assert (g["whole"], g["part"], g["none"], g["no claims"]) == (195, 40, 41, 25)  # after G1.13d, e, g (3.4, 3.5, 3.7 heading rows judged fact by fact: 7 whole rows lost, all headings); 202, 38, 33, 28 after G1.13b, c (3.2 and 3.3 heading rows judged fact by fact: 8 whole rows lost, all headings); 210, 50, 10, 31 after G1.12l (claims for the T and B cell responses: 3.2.4-4, 3.2.4-7 and 3.2.4-5, antigen-presenting cells, whole); 207, 51, 11, 32 after G1.12k (claims for 4 heading rows Opus found short and the 3 tie-break rows not whole: all 7 whole); 201, 57, 11, 32 after G1.12j (claims for what Opus found missing on 9 margin rows: all 9 whole, 3.2.4-11 and 3.6.4.2-7 not at all to in part); 192, 63, 14, 32 after G1.12h (Opus settles the 16 rows whose 3 draws split on whole; 10 moved); 199, 57, 13, 32 after G1.12f (3 judge draws a row, voted; 5 rows moved); 197, 58, 14, 32 after G1.12d (steady selector: G1.9m rerun from G1.11e's choices); 194, 62, 13, 32 after G1.9m (PCR; 3 rows lost to selector noise); 197, 58, 14, 32 after G1.11e (Kimball selectable); 197, 57, 13, 34 after G1.4b (3.1's plain rows); 195 after G1.9g, 165 after G1.9f, 146 after G1.9e, 133 after G1.9d, 112 after G1.9b, 102 after G1.9c, 61 after G1.9a, 38 after G1.4
+    assert (g["whole"], g["part"], g["none"], g["no claims"]) == (229, 37, 17, 18)  # after G1.13j (claims written to the pinned facts of 3.2 and 3.3: 34 of their 41 heading rows whole); 195, 40, 41, 25 after G1.13d, e, g (3.4, 3.5, 3.7 heading rows judged fact by fact: 7 whole rows lost, all headings); 202, 38, 33, 28 after G1.13b, c (3.2 and 3.3 heading rows judged fact by fact: 8 whole rows lost, all headings); 210, 50, 10, 31 after G1.12l (claims for the T and B cell responses: 3.2.4-4, 3.2.4-7 and 3.2.4-5, antigen-presenting cells, whole); 207, 51, 11, 32 after G1.12k (claims for 4 heading rows Opus found short and the 3 tie-break rows not whole: all 7 whole); 201, 57, 11, 32 after G1.12j (claims for what Opus found missing on 9 margin rows: all 9 whole, 3.2.4-11 and 3.6.4.2-7 not at all to in part); 192, 63, 14, 32 after G1.12h (Opus settles the 16 rows whose 3 draws split on whole; 10 moved); 199, 57, 13, 32 after G1.12f (3 judge draws a row, voted; 5 rows moved); 197, 58, 14, 32 after G1.12d (steady selector: G1.9m rerun from G1.11e's choices); 194, 62, 13, 32 after G1.9m (PCR; 3 rows lost to selector noise); 197, 58, 14, 32 after G1.11e (Kimball selectable); 197, 57, 13, 34 after G1.4b (3.1's plain rows); 195 after G1.9g, 165 after G1.9f, 146 after G1.9e, 133 after G1.9d, 112 after G1.9b, 102 after G1.9c, 61 after G1.9a, 38 after G1.4
 
 
 def test_select_prompt_changes_bump_the_version() -> None:
@@ -439,11 +439,15 @@ def test_written_claims_are_emitted_compiled_and_mapped() -> None:
     # Section 3.2 (G1.9a): every plain row has written claims; the heading rows wait for their required facts.
     rows = [r for r in spec.values() if r.board == "AQA" and r.spec_id.startswith("3.2.") and r.kind in judge.KNOWLEDGE_KINDS]
     plain = [r.spec_id for r in rows if not facts.is_heading(*r.key, r.paraphrase)]
-    assert len(plain) == 21 and {r for f in claims if f["file"] == "aqa-3.2" for r in f["rows"]} == {*plain, *_margin("3.2"), "3.4.3-6"}  # mitosis claims of 3.2.2-4 serve 3.4.3-6 too
+    pinned = {r.spec_id for r in rows if r.facts}  # G1.13j: every pinned heading row has claims written to its facts
+    assert len(plain) == 21 and len(pinned) == 20 and _margin("3.2") <= pinned
+    assert {r for f in claims if f["file"] == "aqa-3.2" for r in f["rows"]} == {*plain, *pinned, "3.4.3-6", "3.3.3-3", "3.3.4.1-7", "3.3.4.2-1"}  # mitosis claims of 3.2.2-4 serve 3.4.3-6 too; membrane transport claims serve 3 rows of 3.3
     # Section 3.3 (G1.9b): the same; only 5 of its 26 knowledge rows are plain.
     rows = [r for r in spec.values() if r.board == "AQA" and r.spec_id.startswith("3.3.") and r.kind in judge.KNOWLEDGE_KINDS]
     plain = [r.spec_id for r in rows if not facts.is_heading(*r.key, r.paraphrase)]
-    assert len(plain) == 5 and {r for f in claims if f["file"] == "aqa-3.3" for r in f["rows"]} == {*plain, *_margin("3.3")}
+    pinned = {r.spec_id for r in rows if r.facts}
+    assert len(plain) == 5 and len(pinned) == 21 and _margin("3.3") <= pinned
+    assert {r for f in claims if f["file"] == "aqa-3.3" for r in f["rows"]} == {*plain, *pinned} - {"3.3.2-10"}  # correlation and cause: no claim form (G1.13j)
     # Section 3.6 (G1.9e): the same; 14 of its 42 knowledge rows are plain.
     rows = [r for r in spec.values() if r.board == "AQA" and r.spec_id.startswith("3.6.") and r.kind in judge.KNOWLEDGE_KINDS]
     plain = [r.spec_id for r in rows if not facts.is_heading(*r.key, r.paraphrase)]
@@ -460,7 +464,7 @@ def test_written_claims_are_emitted_compiled_and_mapped() -> None:
     # Section 3.4 (G1.9c): the same.
     rows = [r for r in spec.values() if r.board == "AQA" and r.spec_id.startswith("3.4.") and r.kind in judge.KNOWLEDGE_KINDS]
     plain = [r.spec_id for r in rows if not facts.is_heading(*r.key, r.paraphrase)]
-    assert len(plain) == 34 and {r for f in claims if f["file"] == "aqa-3.4" for r in f["rows"]} == {*plain, *_margin("3.4")}
+    assert len(plain) == 34 and {r for f in claims if f["file"] == "aqa-3.4" for r in f["rows"]} == {*plain, *_margin("3.4"), "3.2.1.1-1"}  # the nuclear DNA claims of 3.4.1-2 serve 3.2.1.1-1 too (G1.13j)
     # Section 3.5 (G1.9d): the same; 21 of its 26 knowledge rows are plain.
     rows = [r for r in spec.values() if r.board == "AQA" and r.spec_id.startswith("3.5.") and r.kind in judge.KNOWLEDGE_KINDS]
     plain = [r.spec_id for r in rows if not facts.is_heading(*r.key, r.paraphrase)]
@@ -472,7 +476,7 @@ def test_local_terms_name_things_not_facts() -> None:
     from scripts.alevel import emit_written
 
     ents = emit_written.read_tsv(emit_written.ENTITIES_TSV)
-    assert sum(e["curie"].startswith("BLN:") for e in ents) == 605 and len(ents) == 1032  # 596 and 1009 before G1.12l; 579 and 968 before G1.12k
+    assert sum(e["curie"].startswith("BLN:") for e in ents) == 1054 and len(ents) == 1627  # 605 and 1032 before G1.13j; 596 and 1009 before G1.12l; 579 and 968 before G1.12k
     for e in ents:
         assert not e["label"].endswith(".") and len(e["label"].split()) <= 12, e
         assert not re.search(r"\b(is|are|has|have|because|so that|therefore|which)\b", e["label"]), e
@@ -499,11 +503,12 @@ def test_second_judge_on_the_written_sections() -> None:
     # After the G1.11e rerun (Kimball selectable; 14 re-judged): 3.2.4-12 gained a claim, 3.2.1.3-5 whole again for Opus.
     # G1.12l: 3.2.4-5 (antigen-presenting cells) gained claims, 38 judgeable rows.
     # G1.13b: 3.2's heading rows judged fact by fact; 3.2.1.3-1 and 3.2.4-13 gained claims, 40 judgeable rows.
-    assert len(opus) == 40 and all(v["input_sha256"] == judge.input_sha256(rows[k]) for k, v in opus.items())
+    # G1.13j: claims written to every pinned fact; 3.2.1.1-3 gained claims, 41 judgeable rows.
+    assert len(opus) == 41 and all(v["input_sha256"] == judge.input_sha256(rows[k]) for k, v in opus.items())
     # After the G1.4b rerun 3.2.1.3-5 is in part for Opus again (a cached verdict for the same input): Opus 20.
-    assert sum(v["verdict"] == "yes" for v in opus.values()) == 22  # G1.13b: 21 plain rows and 3.2.4-8 (Haiku in part); 27 before; G1.12l: 3.2.4-4, -5, -7 whole; 24 before; 23 before G1.12k (3.2.4-11 whole); 21 before G1.12j (3.2.4-8, -9 whole)
-    assert sum(haiku[k]["verdict"] == "yes" for k in opus) == 21  # G1.13b: the 21 plain rows; 27 before; G1.12l: 3.2.4-4, -5, -7 whole on all 3 draws; 24 after G1.12k: 3.2.4-11 whole by the tie-break; 23 after G1.12j: 3.2.4-8, -9 whole on all 3 draws; 21 after G1.12h: 3.2.4-8, -9 in part by the Opus tie-break; 23 after G1.12f, 21 before G1.12f's vote (3.2.4-8, -9 whole 2 of 3)
-    assert sum(haiku[k]["verdict"] == v["verdict"] for k, v in opus.items()) == 37  # G1.13b: 3.2.3-6, 3.2.4-2 (Haiku in part, Opus no), 3.2.4-8 differ; 38 before; G1.12l: all 38 agree (3.2.4-4, -5, -7 whole for both); 36 after G1.12k: 3.2.4-11 agrees, 3.2.4-4 now differs (Haiku not at all, Opus in part); G1.12j: 3.2.4-11 gained a claim (Haiku in part, Opus not at all); 37 after G1.12h; 35 after G1.12f, 37 before G1.12f, 34 before G1.11e, 35 before G1.4b, 36 before G1.9g
+    assert sum(v["verdict"] == "yes" for v in opus.values()) == 34  # G1.13j: 34 of 41 (3.2.1.3-1, 3.2.3-2, 3.2.3-6, 3.2.4-2, -9, -11, -13 in part); G1.13b: 21 plain rows and 3.2.4-8 (Haiku in part); 27 before; G1.12l: 3.2.4-4, -5, -7 whole; 24 before; 23 before G1.12k (3.2.4-11 whole); 21 before G1.12j (3.2.4-8, -9 whole)
+    assert sum(haiku[k]["verdict"] == "yes" for k in opus) == 37  # G1.13j: all but 3.2.3-6, 3.2.4-9, -13 (Opus tie-break in part) and 3.2.4-2; G1.13b: the 21 plain rows; 27 before; G1.12l: 3.2.4-4, -5, -7 whole on all 3 draws; 24 after G1.12k: 3.2.4-11 whole by the tie-break; 23 after G1.12j: 3.2.4-8, -9 whole on all 3 draws; 21 after G1.12h: 3.2.4-8, -9 in part by the Opus tie-break; 23 after G1.12f, 21 before G1.12f's vote (3.2.4-8, -9 whole 2 of 3)
+    assert sum(haiku[k]["verdict"] == v["verdict"] for k, v in opus.items()) == 38  # G1.13j: 3.2.1.3-1, 3.2.3-2, 3.2.4-11 whole for Haiku, in part for Opus; G1.13b: 3.2.3-6, 3.2.4-2 (Haiku in part, Opus no), 3.2.4-8 differ; 38 before; G1.12l: all 38 agree (3.2.4-4, -5, -7 whole for both); 36 after G1.12k: 3.2.4-11 agrees, 3.2.4-4 now differs (Haiku not at all, Opus in part); G1.12j: 3.2.4-11 gained a claim (Haiku in part, Opus not at all); 37 after G1.12h; 35 after G1.12f, 37 before G1.12f, 34 before G1.11e, 35 before G1.4b, 36 before G1.9g
     # Section 3.4 (G1.9c), selector and judges run through C13's subagent route (model "<m> (agent)"): Opus 35 whole
     # of 42 judgeable rows (all 34 plain rows), Haiku 36; the same verdict on 40 of 42. After the G1.9b selector rerun
     # (10 rows re-judged): Opus 36, Haiku 37, the same verdict on 40. After the G1.9d rerun (7 rows re-judged; the
@@ -519,11 +524,11 @@ def test_second_judge_on_the_written_sections() -> None:
     # heading row 3.3.2-4); the same verdict on 15 of 19, 14 after the G1.9d rerun (10 rows re-judged).
     plain33 = {"3.3.1-2", "3.3.3-1", "3.3.3-2", "3.3.4.1-1", "3.3.4.1-3"}
     opus33 = judge.load_verdicts(judge.JUDGE_DIR / "written-3.3-opus.tsv")
-    assert len(opus33) == 20 and all(v["input_sha256"] == judge.input_sha256(rows[k]) for k, v in opus33.items())
+    assert len(opus33) == 26 and all(v["input_sha256"] == judge.input_sha256(rows[k]) for k, v in opus33.items())
     assert all(opus33[("AQA", r)]["verdict"] == haiku[("AQA", r)]["verdict"] == "yes" for r in plain33)
-    assert sum(v["verdict"] == "yes" for v in opus33.values()) == 5  # G1.13c: the 5 plain rows (3.3.1-3, 3.3.2-4 judged fact by fact); 7 before; 6 before G1.12j (3.3.1-3 whole)
-    assert sum(haiku[k]["verdict"] == "yes" for k in opus33) == 5  # G1.13c; 7 before; G1.12j: 3.3.1-3; 6 after G1.11e, 7 before G1.11e (3.3.2-4 in part again)
-    assert sum(haiku[k]["verdict"] == v["verdict"] for k, v in opus33.items()) == 18  # G1.13c: 3.3.1-1, 3.3.2-4 differ (Haiku no, Opus in part); 16 before; 15 before G1.12h (3.3.1-3 not at all by the tie-break); 13 before G1.11e, 14 before the G1.9g rerun (2 re-judged)
+    assert sum(v["verdict"] == "yes" for v in opus33.values()) == 20  # G1.13j: claims written to 3.3's facts, 26 judgeable rows; 5 after G1.13c: the 5 plain rows (3.3.1-3, 3.3.2-4 judged fact by fact); 7 before; 6 before G1.12j (3.3.1-3 whole)
+    assert sum(haiku[k]["verdict"] == "yes" for k in opus33) == 23  # G1.13j; 5 after G1.13c; 7 before; G1.12j: 3.3.1-3; 6 after G1.11e, 7 before G1.11e (3.3.2-4 in part again)
+    assert sum(haiku[k]["verdict"] == v["verdict"] for k, v in opus33.items()) == 23  # G1.13j: 3.3.4.1-11, 3.3.4.2-3, 3.3.4.2-4 whole for Haiku, in part for Opus; 18 after G1.13c: 3.3.1-1, 3.3.2-4 differ (Haiku no, Opus in part); 16 before; 15 before G1.12h (3.3.1-3 not at all by the tie-break); 13 before G1.11e, 14 before the G1.9g rerun (2 re-judged)
     # Section 3.5 (G1.9d): all 21 plain rows whole for both judges, after one round of fixes; the two heading rows
     # judged as plain (3.5.1-4, 3.5.4-4) are not, for either. After the G1.9e rerun (8 rows re-judged): 3.5.3-5 (NPP = GPP - R) is in part for both, which say the subtraction is never stated; it gained one claim
     # from the selector and the core cannot state a difference of quantities.

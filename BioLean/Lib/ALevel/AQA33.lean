@@ -589,5 +589,3065 @@ def aqa_3_3_4_1_3_j : Statement where
   text := "Their haemoglobin usually has a lower affinity than that of less active animals, so it gives up oxygen more readily to respiring tissues"
   claim := .quant .most (.less (e_CHEBI_35143.inCtx { taxon := e_BLN_active_animal }) (e_CHEBI_35143.inCtx { taxon := e_BLN_inactive_animal }) e_BLN_o2_affinity)
   evidence := []
+/-- More surface area raises the ratio -/
+def aqa_3_3_1_1_a : Statement where
+  id := "aqa-3.3.1-1.a"
+  text := "More surface area raises the ratio"
+  claim := .effect e_PATO_0001323 .pos (.phenotype e_BLN_sa_v_ratio)
+  evidence := []
+/-- More volume lowers the ratio -/
+def aqa_3_3_1_1_b : Statement where
+  id := "aqa-3.3.1-1.b"
+  text := "More volume lowers the ratio"
+  claim := .effect e_PATO_0000918 .neg (.phenotype e_BLN_sa_v_ratio)
+  evidence := []
+/-- A larger object has more surface area -/
+def aqa_3_3_1_1_c : Statement where
+  id := "aqa-3.3.1-1.c"
+  text := "A larger object has more surface area"
+  claim := .effect e_PATO_0000117 .pos (.phenotype e_PATO_0001323)
+  evidence := []
+/-- A larger object has more volume -/
+def aqa_3_3_1_1_d : Statement where
+  id := "aqa-3.3.1-1.d"
+  text := "A larger object has more volume"
+  claim := .effect e_PATO_0000117 .pos (.phenotype e_PATO_0000918)
+  evidence := []
+/-- Volume grows faster than surface area as an object gets larger -/
+def aqa_3_3_1_1_e : Statement where
+  id := "aqa-3.3.1-1.e"
+  text := "Volume grows faster than surface area as an object gets larger"
+  claim := .less e_PATO_0001323 e_PATO_0000918 e_BLN_growth_with_size
+  evidence := []
+/-- A larger object, organism or cell has a lower ratio -/
+def aqa_3_3_1_1_f : Statement where
+  id := "aqa-3.3.1-1.f"
+  text := "A larger object, organism or cell has a lower ratio"
+  claim := .effect e_PATO_0000117 .neg (.phenotype e_BLN_sa_v_ratio)
+  evidence := []
+/-- Size lowers the ratio through volume growing faster -/
+def aqa_3_3_1_1_g : Statement where
+  id := "aqa-3.3.1-1.g"
+  text := "Size lowers the ratio through volume growing faster"
+  claim := .mediatedBy e_PATO_0000117 .neg (.phenotype e_BLN_sa_v_ratio) (.phenotype e_PATO_0000918)
+  evidence := []
+/-- A 1 cm cube has surface area 6 square cm -/
+def aqa_3_3_1_1_h : Statement where
+  id := "aqa-3.3.1-1.h"
+  text := "A 1 cm cube has surface area 6 square cm"
+  claim := .measure e_BLN_cube_1cm e_PATO_0001323 6 6 "cm^2"
+  evidence := []
+/-- A 1 cm cube has volume 1 cubic cm -/
+def aqa_3_3_1_1_i : Statement where
+  id := "aqa-3.3.1-1.i"
+  text := "A 1 cm cube has volume 1 cubic cm"
+  claim := .measure e_BLN_cube_1cm e_PATO_0000918 1 1 "cm^3"
+  evidence := []
+/-- A 1 cm cube has ratio 6 -/
+def aqa_3_3_1_1_j : Statement where
+  id := "aqa-3.3.1-1.j"
+  text := "A 1 cm cube has ratio 6"
+  claim := .measure e_BLN_cube_1cm e_BLN_sa_v_ratio 6 6 "cm^-1"
+  evidence := []
+/-- A 2 cm cube has surface area 24 square cm -/
+def aqa_3_3_1_1_k : Statement where
+  id := "aqa-3.3.1-1.k"
+  text := "A 2 cm cube has surface area 24 square cm"
+  claim := .measure e_BLN_cube_2cm e_PATO_0001323 24 24 "cm^2"
+  evidence := []
+/-- A 2 cm cube has volume 8 cubic cm -/
+def aqa_3_3_1_1_l : Statement where
+  id := "aqa-3.3.1-1.l"
+  text := "A 2 cm cube has volume 8 cubic cm"
+  claim := .measure e_BLN_cube_2cm e_PATO_0000918 8 8 "cm^3"
+  evidence := []
+/-- A 2 cm cube has ratio 3 -/
+def aqa_3_3_1_1_m : Statement where
+  id := "aqa-3.3.1-1.m"
+  text := "A 2 cm cube has ratio 3"
+  claim := .measure e_BLN_cube_2cm e_BLN_sa_v_ratio 3 3 "cm^-1"
+  evidence := []
+/-- A 3 cm cube has surface area 54 square cm -/
+def aqa_3_3_1_1_n : Statement where
+  id := "aqa-3.3.1-1.n"
+  text := "A 3 cm cube has surface area 54 square cm"
+  claim := .measure e_BLN_cube_3cm e_PATO_0001323 54 54 "cm^2"
+  evidence := []
+/-- A 3 cm cube has volume 27 cubic cm -/
+def aqa_3_3_1_1_o : Statement where
+  id := "aqa-3.3.1-1.o"
+  text := "A 3 cm cube has volume 27 cubic cm"
+  claim := .measure e_BLN_cube_3cm e_PATO_0000918 27 27 "cm^3"
+  evidence := []
+/-- A 3 cm cube has ratio 2 -/
+def aqa_3_3_1_1_p : Statement where
+  id := "aqa-3.3.1-1.p"
+  text := "A 3 cm cube has ratio 2"
+  claim := .measure e_BLN_cube_3cm e_BLN_sa_v_ratio 2 2 "cm^-1"
+  evidence := []
+/-- A cell has a larger ratio than a large organism -/
+def aqa_3_3_1_1_q : Statement where
+  id := "aqa-3.3.1-1.q"
+  text := "A cell has a larger ratio than a large organism"
+  claim := .quant .most (.less e_BLN_large_organism e_CL_0000000 e_BLN_sa_v_ratio)
+  evidence := []
+/-- Respiration produces heat -/
+def aqa_3_3_1_3_g : Statement where
+  id := "aqa-3.3.1-3.g"
+  text := "Respiration produces heat"
+  claim := .rel Rel.hasOutput e_GO_0045333 e_BLN_heat
+  evidence := []
+/-- Heat is made throughout the body's volume -/
+def aqa_3_3_1_3_h : Statement where
+  id := "aqa-3.3.1-3.h"
+  text := "Heat is made throughout the body's volume"
+  claim := .effect e_PATO_0000918 .pos (.phenotype e_BLN_heat_production)
+  evidence := []
+/-- Heat is lost across the body surface -/
+def aqa_3_3_1_3_i : Statement where
+  id := "aqa-3.3.1-3.i"
+  text := "Heat is lost across the body surface"
+  claim := .effect e_PATO_0001323 .pos (.phenotype e_BLN_heat_loss)
+  evidence := []
+/-- A larger ratio means faster heat loss for the body's mass -/
+def aqa_3_3_1_3_j : Statement where
+  id := "aqa-3.3.1-3.j"
+  text := "A larger ratio means faster heat loss for the body's mass"
+  claim := .effect e_BLN_sa_v_ratio .pos (.phenotype e_BLN_heat_loss_per_mass)
+  evidence := []
+/-- A larger animal loses heat more slowly for its mass -/
+def aqa_3_3_1_3_k : Statement where
+  id := "aqa-3.3.1-3.k"
+  text := "A larger animal loses heat more slowly for its mass"
+  claim := .effect e_BLN_body_size .neg (.phenotype e_BLN_heat_loss_per_mass)
+  evidence := []
+/-- A large animal loses heat more slowly per mass than a small one -/
+def aqa_3_3_1_3_l : Statement where
+  id := "aqa-3.3.1-3.l"
+  text := "A large animal loses heat more slowly per mass than a small one"
+  claim := .quant .most (.less e_BLN_large_organism e_BLN_small_organism e_BLN_heat_loss_per_mass)
+  evidence := []
+/-- A large animal has a lower metabolic rate per mass than a small one -/
+def aqa_3_3_1_3_m : Statement where
+  id := "aqa-3.3.1-3.m"
+  text := "A large animal has a lower metabolic rate per mass than a small one"
+  claim := .quant .most (.less e_BLN_large_organism e_BLN_small_organism e_BLN_specific_metabolic_rate)
+  evidence := []
+/-- A higher metabolic rate replaces the heat lost -/
+def aqa_3_3_1_3_n : Statement where
+  id := "aqa-3.3.1-3.n"
+  text := "A higher metabolic rate replaces the heat lost"
+  claim := .effect e_BLN_specific_metabolic_rate .pos (.phenotype e_BLN_heat_production)
+  evidence := []
+/-- A higher metabolic rate needs more respiratory substrate per mass -/
+def aqa_3_3_1_3_o : Statement where
+  id := "aqa-3.3.1-3.o"
+  text := "A higher metabolic rate needs more respiratory substrate per mass"
+  claim := .effect e_BLN_specific_metabolic_rate .pos (.phenotype e_BLN_substrate_use_per_mass)
+  evidence := []
+/-- A single-celled organism has a big surface area for its volume -/
+def aqa_3_3_2_1_a : Statement where
+  id := "aqa-3.3.2-1.a"
+  text := "A single-celled organism has a big surface area for its volume"
+  claim := .rel ⟨.ro, 53, false⟩ e_BLN_unicellular_organism e_BLN_high_sa_v
+  evidence := []
+/-- Gases travel only a short way to reach any part of a single cell -/
+def aqa_3_3_2_1_b : Statement where
+  id := "aqa-3.3.2-1.b"
+  text := "Gases travel only a short way to reach any part of a single cell"
+  claim := .rel ⟨.ro, 53, false⟩ e_BLN_unicellular_organism e_BLN_short_diffusion
+  evidence := []
+/-- In a single-celled organism the gases cross the cell-surface membrane by diffusion -/
+def aqa_3_3_2_1_c : Statement where
+  id := "aqa-3.3.2-1.c"
+  text := "In a single-celled organism the gases cross the cell-surface membrane by diffusion"
+  claim := .rel ⟨.ro, 2342, false⟩ (e_BLN_gas_diffusion.inCtx { taxon := e_BLN_unicellular_organism }) e_GO_0005886
+  evidence := []
+/-- A single-celled organism needs no specialised exchange organ; gases pass straight across its surface -/
+def aqa_3_3_2_1_d : Statement where
+  id := "aqa-3.3.2-1.d"
+  text := "A single-celled organism needs no specialised exchange organ; gases pass straight across its surface"
+  claim := .notRel Rel.hasPart e_BLN_unicellular_organism e_BLN_exchange_surface
+  evidence := []
+/-- Insects have a tracheal system -/
+def aqa_3_3_2_1_e : Statement where
+  id := "aqa-3.3.2-1.e"
+  text := "Insects have a tracheal system"
+  claim := .rel Rel.hasPart e_NCBITaxon_50557 e_BLN_tracheal_system
+  evidence := []
+/-- Spiracles belong to the tracheal system -/
+def aqa_3_3_2_1_f : Statement where
+  id := "aqa-3.3.2-1.f"
+  text := "Spiracles belong to the tracheal system"
+  claim := .rel Rel.hasPart e_BLN_tracheal_system e_BLN_spiracle
+  evidence := []
+/-- Tracheae belong to the tracheal system -/
+def aqa_3_3_2_1_g : Statement where
+  id := "aqa-3.3.2-1.g"
+  text := "Tracheae belong to the tracheal system"
+  claim := .rel Rel.hasPart e_BLN_tracheal_system e_BLN_insect_trachea
+  evidence := []
+/-- Tracheoles belong to the tracheal system -/
+def aqa_3_3_2_1_h : Statement where
+  id := "aqa-3.3.2-1.h"
+  text := "Tracheoles belong to the tracheal system"
+  claim := .rel Rel.hasPart e_BLN_tracheal_system e_BLN_tracheole
+  evidence := []
+/-- Air comes in at the spiracles -/
+def aqa_3_3_2_1_i : Statement where
+  id := "aqa-3.3.2-1.i"
+  text := "Air comes in at the spiracles"
+  claim := .rel ⟨.ro, 2338, false⟩ e_BLN_insect_air_flow e_BLN_spiracle
+  evidence := []
+/-- Air then passes along the tracheae -/
+def aqa_3_3_2_1_j : Statement where
+  id := "aqa-3.3.2-1.j"
+  text := "Air then passes along the tracheae"
+  claim := .rel Rel.occursIn e_BLN_insect_air_flow e_BLN_insect_trachea
+  evidence := []
+/-- Air ends up in the tracheoles -/
+def aqa_3_3_2_1_k : Statement where
+  id := "aqa-3.3.2-1.k"
+  text := "Air ends up in the tracheoles"
+  claim := .rel ⟨.ro, 2339, false⟩ e_BLN_insect_air_flow e_BLN_tracheole
+  evidence := []
+/-- Tracheae are branched -/
+def aqa_3_3_2_1_l : Statement where
+  id := "aqa-3.3.2-1.l"
+  text := "Tracheae are branched"
+  claim := .rel ⟨.ro, 53, false⟩ e_BLN_insect_trachea e_PATO_0000402
+  evidence := []
+/-- Tracheae divide into tracheoles -/
+def aqa_3_3_2_1_m : Statement where
+  id := "aqa-3.3.2-1.m"
+  text := "Tracheae divide into tracheoles"
+  claim := .rel Rel.hasPart e_BLN_insect_trachea e_BLN_tracheole
+  evidence := []
+/-- Tracheoles reach into the tissues that respire -/
+def aqa_3_3_2_1_n : Statement where
+  id := "aqa-3.3.2-1.n"
+  text := "Tracheoles reach into the tissues that respire"
+  claim := .rel Rel.locatedIn e_BLN_tracheole e_BLN_respiring_tissue
+  evidence := []
+/-- Tracheoles make the path from air to cells short -/
+def aqa_3_3_2_1_o : Statement where
+  id := "aqa-3.3.2-1.o"
+  text := "Tracheoles make the path from air to cells short"
+  claim := .effect e_BLN_tracheole .neg (.phenotype e_BLN_diffusion_distance)
+  evidence := []
+/-- Insect gas exchange includes diffusion of oxygen and carbon dioxide -/
+def aqa_3_3_2_1_p : Statement where
+  id := "aqa-3.3.2-1.p"
+  text := "Insect gas exchange includes diffusion of oxygen and carbon dioxide"
+  claim := .rel Rel.hasPart (e_GO_0007585.inCtx { taxon := e_NCBITaxon_50557 }) e_BLN_gas_diffusion
+  evidence := []
+/-- Within the tracheal system, a steeper concentration gradient drives faster gas diffusion -/
+def aqa_3_3_2_1_q : Statement where
+  id := "aqa-3.3.2-1.q"
+  text := "Within the tracheal system, a steeper concentration gradient drives faster gas diffusion"
+  claim := .effect e_BLN_gas_gradient .pos (.process (e_BLN_gas_diffusion.inCtx { anatomy := e_BLN_tracheal_system }))
+  evidence := []
+/-- Pumping movements of the abdomen push air through the tracheal system -/
+def aqa_3_3_2_1_r : Statement where
+  id := "aqa-3.3.2-1.r"
+  text := "Pumping movements of the abdomen push air through the tracheal system"
+  claim := .effect e_BLN_abdominal_pumping .pos (.process e_BLN_insect_air_flow)
+  evidence := []
+/-- A fish gill carries gill filaments -/
+def aqa_3_3_2_1_s : Statement where
+  id := "aqa-3.3.2-1.s"
+  text := "A fish gill carries gill filaments"
+  claim := .rel Rel.hasPart (e_UBERON_0002535.inCtx { taxon := e_NCBITaxon_7898 }) e_BLN_gill_filament
+  evidence := []
+/-- Gill filaments are many -/
+def aqa_3_3_2_1_t : Statement where
+  id := "aqa-3.3.2-1.t"
+  text := "Gill filaments are many"
+  claim := .rel ⟨.ro, 53, false⟩ e_BLN_gill_filament e_BLN_numerous
+  evidence := []
+/-- Each filament carries lamellae -/
+def aqa_3_3_2_1_u : Statement where
+  id := "aqa-3.3.2-1.u"
+  text := "Each filament carries lamellae"
+  claim := .rel Rel.hasPart e_BLN_gill_filament e_BLN_gill_lamella
+  evidence := []
+/-- Lamellae are many -/
+def aqa_3_3_2_1_v : Statement where
+  id := "aqa-3.3.2-1.v"
+  text := "Lamellae are many"
+  claim := .rel ⟨.ro, 53, false⟩ e_BLN_gill_lamella e_BLN_numerous
+  evidence := []
+/-- Lamellae are flat plates -/
+def aqa_3_3_2_1_w : Statement where
+  id := "aqa-3.3.2-1.w"
+  text := "Lamellae are flat plates"
+  claim := .rel ⟨.ro, 53, false⟩ e_BLN_gill_lamella e_PATO_0002254
+  evidence := []
+/-- Lamellae give a big area over which gases are exchanged -/
+def aqa_3_3_2_1_x : Statement where
+  id := "aqa-3.3.2-1.x"
+  text := "Lamellae give a big area over which gases are exchanged"
+  claim := .effect e_BLN_gill_lamella .pos (.phenotype e_BLN_gas_exchange_area)
+  evidence := []
+/-- Gills exchange gases -/
+def aqa_3_3_2_1_y : Statement where
+  id := "aqa-3.3.2-1.y"
+  text := "Gills exchange gases"
+  claim := .rel Rel.capableOf e_UBERON_0002535 e_GO_0007585
+  evidence := []
+/-- A lamella is covered by an epithelium -/
+def aqa_3_3_2_1_za : Statement where
+  id := "aqa-3.3.2-1.za"
+  text := "A lamella is covered by an epithelium"
+  claim := .rel Rel.hasPart e_BLN_gill_lamella e_BLN_lamellar_epithelium
+  evidence := []
+/-- That epithelium is thin -/
+def aqa_3_3_2_1_zb : Statement where
+  id := "aqa-3.3.2-1.zb"
+  text := "That epithelium is thin"
+  claim := .rel ⟨.ro, 53, false⟩ e_BLN_lamellar_epithelium e_BLN_thin
+  evidence := []
+/-- A lamella holds a network of capillaries -/
+def aqa_3_3_2_1_zc : Statement where
+  id := "aqa-3.3.2-1.zc"
+  text := "A lamella holds a network of capillaries"
+  claim := .rel Rel.hasPart e_BLN_gill_lamella e_BLN_capillary_network
+  evidence := []
+/-- The capillary network in a lamella is dense -/
+def aqa_3_3_2_1_zd : Statement where
+  id := "aqa-3.3.2-1.zd"
+  text := "The capillary network in a lamella is dense"
+  claim := .rel ⟨.ro, 53, false⟩ (e_BLN_capillary_network.refine Rel.partOf e_BLN_gill_lamella) e_BLN_dense
+  evidence := []
+/-- A thin lamellar epithelium shortens the distance from water to blood -/
+def aqa_3_3_2_1_ze : Statement where
+  id := "aqa-3.3.2-1.ze"
+  text := "A thin lamellar epithelium shortens the distance from water to blood"
+  claim := .effect (e_BLN_lamellar_epithelium.refine ⟨.ro, 53, false⟩ e_BLN_thin) .neg (.phenotype e_BLN_water_blood_distance)
+  evidence := []
+/-- The lamella's packed capillaries also shorten the distance from water to blood -/
+def aqa_3_3_2_1_zf : Statement where
+  id := "aqa-3.3.2-1.zf"
+  text := "The lamella's packed capillaries also shorten the distance from water to blood"
+  claim := .effect (e_BLN_capillary_network.refine Rel.partOf e_BLN_gill_lamella) .neg (.phenotype e_BLN_water_blood_distance)
+  evidence := []
+/-- Blood in a lamella runs the other way to the water (counter-current) -/
+def aqa_3_3_2_1_zg : Statement where
+  id := "aqa-3.3.2-1.zg"
+  text := "Blood in a lamella runs the other way to the water (counter-current)"
+  claim := .rel ⟨.ro, 53, false⟩ e_BLN_lamellar_blood_flow e_BLN_opposite_to_water
+  evidence := []
+/-- Counter-current flow keeps an oxygen gradient over the full length of the lamella -/
+def aqa_3_3_2_1_zh : Statement where
+  id := "aqa-3.3.2-1.zh"
+  text := "Counter-current flow keeps an oxygen gradient over the full length of the lamella"
+  claim := .effect (e_BLN_lamellar_blood_flow.refine ⟨.ro, 53, false⟩ e_BLN_opposite_to_water) .pos (.phenotype e_BLN_o2_gradient_lamella)
+  evidence := []
+/-- So counter-current flow lets more oxygen into the blood, through that gradient -/
+def aqa_3_3_2_1_zi : Statement where
+  id := "aqa-3.3.2-1.zi"
+  text := "So counter-current flow lets more oxygen into the blood, through that gradient"
+  claim := .mediatedBy (e_BLN_lamellar_blood_flow.refine ⟨.ro, 53, false⟩ e_BLN_opposite_to_water) .pos (.phenotype e_BLN_blood_o2_uptake) (.phenotype e_BLN_o2_gradient_lamella)
+  evidence := []
+/-- A dicot leaf contains air spaces -/
+def aqa_3_3_2_1_zj : Statement where
+  id := "aqa-3.3.2-1.zj"
+  text := "A dicot leaf contains air spaces"
+  claim := .rel Rel.hasPart e_BLN_dicot_leaf e_BLN_leaf_air_space
+  evidence := []
+/-- The air spaces lie next to mesophyll cells -/
+def aqa_3_3_2_1_zk : Statement where
+  id := "aqa-3.3.2-1.zk"
+  text := "The air spaces lie next to mesophyll cells"
+  claim := .rel ⟨.ro, 2220, false⟩ e_BLN_leaf_air_space e_PO_0004006
+  evidence := []
+/-- Air spaces expose a big area of cell surface for gas exchange -/
+def aqa_3_3_2_1_zl : Statement where
+  id := "aqa-3.3.2-1.zl"
+  text := "Air spaces expose a big area of cell surface for gas exchange"
+  claim := .effect e_BLN_leaf_air_space .pos (.phenotype e_BLN_gas_exchange_area)
+  evidence := []
+/-- Air spaces let gases diffuse to and from mesophyll cells -/
+def aqa_3_3_2_1_zm : Statement where
+  id := "aqa-3.3.2-1.zm"
+  text := "Air spaces let gases diffuse to and from mesophyll cells"
+  claim := .effect e_BLN_leaf_air_space .pos (.process e_BLN_mesophyll_gas_diffusion)
+  evidence := []
+/-- A dicot leaf has stomata -/
+def aqa_3_3_2_1_zn : Statement where
+  id := "aqa-3.3.2-1.zn"
+  text := "A dicot leaf has stomata"
+  claim := .rel Rel.hasPart e_BLN_dicot_leaf e_BLN_stoma
+  evidence := []
+/-- A stoma is a pore -/
+def aqa_3_3_2_1_zo : Statement where
+  id := "aqa-3.3.2-1.zo"
+  text := "A stoma is a pore"
+  claim := .rel Rel.isA e_BLN_stoma e_BLN_anatomical_pore
+  evidence := []
+/-- Carbon dioxide and oxygen diffuse in and out of the leaf through stomata -/
+def aqa_3_3_2_1_zp : Statement where
+  id := "aqa-3.3.2-1.zp"
+  text := "Carbon dioxide and oxygen diffuse in and out of the leaf through stomata"
+  claim := .rel ⟨.ro, 2342, false⟩ e_BLN_leaf_gas_diffusion e_BLN_stoma
+  evidence := []
+/-- Guard cells border each stoma -/
+def aqa_3_3_2_1_zq : Statement where
+  id := "aqa-3.3.2-1.zq"
+  text := "Guard cells border each stoma"
+  claim := .rel Rel.surroundedBy e_BLN_stoma e_BLN_guard_cell
+  evidence := []
+/-- Guard cells can open the stoma -/
+def aqa_3_3_2_1_zr : Statement where
+  id := "aqa-3.3.2-1.zr"
+  text := "Guard cells can open the stoma"
+  claim := .rel Rel.capableOf e_BLN_guard_cell e_BLN_stomatal_opening
+  evidence := []
+/-- Guard cells can close the stoma -/
+def aqa_3_3_2_1_zs : Statement where
+  id := "aqa-3.3.2-1.zs"
+  text := "Guard cells can close the stoma"
+  claim := .rel Rel.capableOf e_BLN_guard_cell e_GO_0090332
+  evidence := []
+/-- Gas exchange surfaces are thin -/
+def aqa_3_3_2_2_a : Statement where
+  id := "aqa-3.3.2-2.a"
+  text := "Gas exchange surfaces are thin"
+  claim := .rel ⟨.ro, 53, false⟩ (e_BLN_exchange_surface.refine Rel.capableOf e_GO_0007585) e_BLN_thin
+  evidence := []
+/-- Gas exchange surfaces are moist -/
+def aqa_3_3_2_2_b : Statement where
+  id := "aqa-3.3.2-2.b"
+  text := "Gas exchange surfaces are moist"
+  claim := .rel ⟨.ro, 53, false⟩ (e_BLN_exchange_surface.refine Rel.capableOf e_GO_0007585) e_BLN_moist
+  evidence := []
+/-- Gas exchange surfaces have a big area -/
+def aqa_3_3_2_2_c : Statement where
+  id := "aqa-3.3.2-2.c"
+  text := "Gas exchange surfaces have a big area"
+  claim := .rel ⟨.ro, 53, false⟩ (e_BLN_exchange_surface.refine Rel.capableOf e_GO_0007585) e_BLN_large_area
+  evidence := []
+/-- Water evaporates from a wet exchange surface -/
+def aqa_3_3_2_2_d : Statement where
+  id := "aqa-3.3.2-2.d"
+  text := "Water evaporates from a wet exchange surface"
+  claim := .effect (e_BLN_exchange_surface.refine ⟨.ro, 53, false⟩ e_BLN_moist) .pos (.process e_BLN_evaporation)
+  evidence := []
+/-- Water evaporates from gas exchange surfaces, so they are where water is lost -/
+def aqa_3_3_2_2_e : Statement where
+  id := "aqa-3.3.2-2.e"
+  text := "Water evaporates from gas exchange surfaces, so they are where water is lost"
+  claim := .mediatedBy (e_BLN_exchange_surface.refine Rel.capableOf e_GO_0007585) .pos (.phenotype e_BLN_organism_water_loss) (.process e_BLN_evaporation)
+  evidence := []
+/-- Insects have a cuticle over the body -/
+def aqa_3_3_2_2_f : Statement where
+  id := "aqa-3.3.2-2.f"
+  text := "Insects have a cuticle over the body"
+  claim := .rel Rel.hasPart e_NCBITaxon_50557 e_BLN_insect_cuticle
+  evidence := []
+/-- The insect cuticle is waxy -/
+def aqa_3_3_2_2_g : Statement where
+  id := "aqa-3.3.2-2.g"
+  text := "The insect cuticle is waxy"
+  claim := .rel ⟨.ro, 53, false⟩ e_BLN_insect_cuticle e_BLN_waxy
+  evidence := []
+/-- A waxy cuticle cuts water loss by cutting evaporation -/
+def aqa_3_3_2_2_h : Statement where
+  id := "aqa-3.3.2-2.h"
+  text := "A waxy cuticle cuts water loss by cutting evaporation"
+  claim := .mediatedBy (e_BLN_insect_cuticle.refine ⟨.ro, 53, false⟩ e_BLN_waxy) .neg (.phenotype e_BLN_organism_water_loss) (.process e_BLN_evaporation)
+  evidence := []
+/-- Spiracles have valves -/
+def aqa_3_3_2_2_i : Statement where
+  id := "aqa-3.3.2-2.i"
+  text := "Spiracles have valves"
+  claim := .rel Rel.hasPart e_BLN_spiracle e_BLN_spiracle_valve
+  evidence := []
+/-- The valves can shut the spiracles -/
+def aqa_3_3_2_2_j : Statement where
+  id := "aqa-3.3.2-2.j"
+  text := "The valves can shut the spiracles"
+  claim := .rel Rel.capableOf e_BLN_spiracle_valve e_BLN_spiracle_closure
+  evidence := []
+/-- Shut spiracles lose less water -/
+def aqa_3_3_2_2_k : Statement where
+  id := "aqa-3.3.2-2.k"
+  text := "Shut spiracles lose less water"
+  claim := .effect e_BLN_spiracle_closure .neg (.phenotype e_BLN_organism_water_loss)
+  evidence := []
+/-- Shut spiracles also cut the insect's gas exchange -/
+def aqa_3_3_2_2_l : Statement where
+  id := "aqa-3.3.2-2.l"
+  text := "Shut spiracles also cut the insect's gas exchange"
+  claim := .effect e_BLN_spiracle_closure .neg (.process (e_GO_0007585.inCtx { taxon := e_NCBITaxon_50557 }))
+  evidence := []
+/-- Hairs sit around the spiracles -/
+def aqa_3_3_2_2_m : Statement where
+  id := "aqa-3.3.2-2.m"
+  text := "Hairs sit around the spiracles"
+  claim := .rel ⟨.ro, 2220, false⟩ e_BLN_spiracle_hair e_BLN_spiracle
+  evidence := []
+/-- Spiracle hairs hold a layer of humid air -/
+def aqa_3_3_2_2_n : Statement where
+  id := "aqa-3.3.2-2.n"
+  text := "Spiracle hairs hold a layer of humid air"
+  claim := .effect e_BLN_spiracle_hair .pos (.phenotype e_BLN_local_humidity)
+  evidence := []
+/-- Humid trapped air lowers the water potential gradient to the outside -/
+def aqa_3_3_2_2_o : Statement where
+  id := "aqa-3.3.2-2.o"
+  text := "Humid trapped air lowers the water potential gradient to the outside"
+  claim := .effect e_BLN_local_humidity .neg (.phenotype e_BLN_wp_gradient_air)
+  evidence := []
+/-- A steeper water potential gradient means faster water loss -/
+def aqa_3_3_2_2_p : Statement where
+  id := "aqa-3.3.2-2.p"
+  text := "A steeper water potential gradient means faster water loss"
+  claim := .effect e_BLN_wp_gradient_air .pos (.phenotype e_BLN_organism_water_loss)
+  evidence := []
+/-- Spiracle hairs cut water loss by lowering the water potential gradient -/
+def aqa_3_3_2_2_q : Statement where
+  id := "aqa-3.3.2-2.q"
+  text := "Spiracle hairs cut water loss by lowering the water potential gradient"
+  claim := .mediatedBy e_BLN_spiracle_hair .neg (.phenotype e_BLN_organism_water_loss) (.phenotype e_BLN_wp_gradient_air)
+  evidence := []
+/-- Xerophyte leaves have a thick cuticle -/
+def aqa_3_3_2_2_r : Statement where
+  id := "aqa-3.3.2-2.r"
+  text := "Xerophyte leaves have a thick cuticle"
+  claim := .rel ⟨.ro, 53, false⟩ (e_BLN_leaf_cuticle.inCtx { taxon := e_BLN_xerophyte }) e_BLN_thick
+  evidence := []
+/-- Leaf cuticles are waxy -/
+def aqa_3_3_2_2_s : Statement where
+  id := "aqa-3.3.2-2.s"
+  text := "Leaf cuticles are waxy"
+  claim := .rel ⟨.ro, 53, false⟩ e_BLN_leaf_cuticle e_BLN_waxy
+  evidence := []
+/-- A thick leaf cuticle cuts water loss by cutting evaporation -/
+def aqa_3_3_2_2_t : Statement where
+  id := "aqa-3.3.2-2.t"
+  text := "A thick leaf cuticle cuts water loss by cutting evaporation"
+  claim := .mediatedBy (e_BLN_leaf_cuticle.refine ⟨.ro, 53, false⟩ e_BLN_thick) .neg (.phenotype e_BLN_organism_water_loss) (.process e_BLN_evaporation)
+  evidence := []
+/-- Some xerophytes have sunken stomata -/
+def aqa_3_3_2_2_u : Statement where
+  id := "aqa-3.3.2-2.u"
+  text := "Some xerophytes have sunken stomata"
+  claim := .quant .some (.rel Rel.hasPart e_BLN_xerophyte e_BLN_sunken_stoma)
+  evidence := []
+/-- Some xerophytes have hairy leaves -/
+def aqa_3_3_2_2_v : Statement where
+  id := "aqa-3.3.2-2.v"
+  text := "Some xerophytes have hairy leaves"
+  claim := .quant .some (.rel Rel.hasPart e_BLN_xerophyte e_BLN_leaf_hair)
+  evidence := []
+/-- Some xerophytes have rolled leaves -/
+def aqa_3_3_2_2_w : Statement where
+  id := "aqa-3.3.2-2.w"
+  text := "Some xerophytes have rolled leaves"
+  claim := .quant .some (.rel Rel.hasPart e_BLN_xerophyte e_BLN_rolled_leaf)
+  evidence := []
+/-- Sunken stomata hold humid air and so lower the water potential gradient -/
+def aqa_3_3_2_2_x : Statement where
+  id := "aqa-3.3.2-2.x"
+  text := "Sunken stomata hold humid air and so lower the water potential gradient"
+  claim := .mediatedBy e_BLN_sunken_stoma .neg (.phenotype e_BLN_wp_gradient_air) (.phenotype e_BLN_local_humidity)
+  evidence := []
+/-- Leaf hairs hold humid air and so lower the water potential gradient -/
+def aqa_3_3_2_2_y : Statement where
+  id := "aqa-3.3.2-2.y"
+  text := "Leaf hairs hold humid air and so lower the water potential gradient"
+  claim := .mediatedBy e_BLN_leaf_hair .neg (.phenotype e_BLN_wp_gradient_air) (.phenotype e_BLN_local_humidity)
+  evidence := []
+/-- A rolled leaf holds humid air and so lowers the water potential gradient -/
+def aqa_3_3_2_2_za : Statement where
+  id := "aqa-3.3.2-2.za"
+  text := "A rolled leaf holds humid air and so lowers the water potential gradient"
+  claim := .mediatedBy e_BLN_rolled_leaf .neg (.phenotype e_BLN_wp_gradient_air) (.phenotype e_BLN_local_humidity)
+  evidence := []
+/-- Some xerophytes have few stomata -/
+def aqa_3_3_2_2_zb : Statement where
+  id := "aqa-3.3.2-2.zb"
+  text := "Some xerophytes have few stomata"
+  claim := .quant .some (.rel ⟨.ro, 53, false⟩ e_BLN_xerophyte e_BLN_few_stomata)
+  evidence := []
+/-- Some xerophytes have small leaves -/
+def aqa_3_3_2_2_zc : Statement where
+  id := "aqa-3.3.2-2.zc"
+  text := "Some xerophytes have small leaves"
+  claim := .quant .some (.rel ⟨.ro, 53, false⟩ e_BLN_xerophyte e_BLN_small_leaf_area)
+  evidence := []
+/-- More stomata, more water lost -/
+def aqa_3_3_2_2_zd : Statement where
+  id := "aqa-3.3.2-2.zd"
+  text := "More stomata, more water lost"
+  claim := .effect e_BLN_stomata_number .pos (.phenotype e_BLN_organism_water_loss)
+  evidence := []
+/-- More stomata, more carbon dioxide taken in -/
+def aqa_3_3_2_2_ze : Statement where
+  id := "aqa-3.3.2-2.ze"
+  text := "More stomata, more carbon dioxide taken in"
+  claim := .effect e_BLN_stomata_number .pos (.process e_BLN_co2_uptake)
+  evidence := []
+/-- Bigger leaf area, more water lost -/
+def aqa_3_3_2_2_zf : Statement where
+  id := "aqa-3.3.2-2.zf"
+  text := "Bigger leaf area, more water lost"
+  claim := .effect e_BLN_leaf_area .pos (.phenotype e_BLN_organism_water_loss)
+  evidence := []
+/-- Bigger leaf area, more carbon dioxide taken in -/
+def aqa_3_3_2_2_zg : Statement where
+  id := "aqa-3.3.2-2.zg"
+  text := "Bigger leaf area, more carbon dioxide taken in"
+  claim := .effect e_BLN_leaf_area .pos (.process e_BLN_co2_uptake)
+  evidence := []
+/-- Lack of water makes stomata close -/
+def aqa_3_3_2_2_zh : Statement where
+  id := "aqa-3.3.2-2.zh"
+  text := "Lack of water makes stomata close"
+  claim := .effect e_BLN_water_shortage .pos (.process e_GO_0090332)
+  evidence := []
+/-- Closed stomata save water -/
+def aqa_3_3_2_2_zi : Statement where
+  id := "aqa-3.3.2-2.zi"
+  text := "Closed stomata save water"
+  claim := .effect e_GO_0090332 .neg (.phenotype e_BLN_organism_water_loss)
+  evidence := []
+/-- Closed stomata let less carbon dioxide into the leaf -/
+def aqa_3_3_2_2_zj : Statement where
+  id := "aqa-3.3.2-2.zj"
+  text := "Closed stomata let less carbon dioxide into the leaf"
+  claim := .effect e_GO_0090332 .neg (.process e_BLN_co2_uptake)
+  evidence := []
+/-- Closed stomata limit photosynthesis because less carbon dioxide gets in -/
+def aqa_3_3_2_2_zk : Statement where
+  id := "aqa-3.3.2-2.zk"
+  text := "Closed stomata limit photosynthesis because less carbon dioxide gets in"
+  claim := .mediatedBy e_GO_0090332 .neg (.process e_GO_0015979) (.process e_BLN_co2_uptake)
+  evidence := []
+/-- Air drawn into the lungs passes along the trachea -/
+def aqa_3_3_2_3_a : Statement where
+  id := "aqa-3.3.2-3.a"
+  text := "Air drawn into the lungs passes along the trachea"
+  claim := .rel Rel.occursIn e_BLN_air_inflow e_UBERON_0003126
+  evidence := []
+/-- Inhaled air ends up in the alveoli -/
+def aqa_3_3_2_3_b : Statement where
+  id := "aqa-3.3.2-3.b"
+  text := "Inhaled air ends up in the alveoli"
+  claim := .rel ⟨.ro, 2339, false⟩ e_BLN_air_inflow e_UBERON_0002299
+  evidence := []
+/-- The trachea is a tube -/
+def aqa_3_3_2_3_c : Statement where
+  id := "aqa-3.3.2-3.c"
+  text := "The trachea is a tube"
+  claim := .rel Rel.isA e_UBERON_0003126 e_UBERON_0000025
+  evidence := []
+/-- The human trachea has many cartilage rings -/
+def aqa_3_3_2_3_d : Statement where
+  id := "aqa-3.3.2-3.d"
+  text := "The human trachea has many cartilage rings"
+  claim := .atLeast (e_UBERON_0003126.inCtx { taxon := e_NCBITaxon_9606 }) e_BLN_trachea_ring 10
+  evidence := []
+/-- The cartilage rings stop the trachea collapsing, holding it open -/
+def aqa_3_3_2_3_e : Statement where
+  id := "aqa-3.3.2-3.e"
+  text := "The cartilage rings stop the trachea collapsing, holding it open"
+  claim := .effect e_BLN_trachea_ring .neg (.process e_BLN_trachea_collapse)
+  evidence := []
+/-- A main bronchus is a branch of the trachea -/
+def aqa_3_3_2_3_f : Statement where
+  id := "aqa-3.3.2-3.f"
+  text := "A main bronchus is a branch of the trachea"
+  claim := .rel Rel.isA e_UBERON_0002182 e_BLN_trachea_branch
+  evidence := []
+/-- The human trachea splits into two branches -/
+def aqa_3_3_2_3_g : Statement where
+  id := "aqa-3.3.2-3.g"
+  text := "The human trachea splits into two branches"
+  claim := .count (e_UBERON_0003126.inCtx { taxon := e_NCBITaxon_9606 }) e_BLN_trachea_branch 2
+  evidence := []
+/-- Each human lung receives one main bronchus -/
+def aqa_3_3_2_3_h : Statement where
+  id := "aqa-3.3.2-3.h"
+  text := "Each human lung receives one main bronchus"
+  claim := .count (e_UBERON_0002048.inCtx { taxon := e_NCBITaxon_9606 }) e_UBERON_0002182 1
+  evidence := []
+/-- Bronchioles are airways that branch off from a bronchus -/
+def aqa_3_3_2_3_i : Statement where
+  id := "aqa-3.3.2-3.i"
+  text := "Bronchioles are airways that branch off from a bronchus"
+  claim := .rel Rel.isA e_UBERON_0002186 e_BLN_bronchus_branch
+  evidence := []
+/-- A bronchiole is a tube -/
+def aqa_3_3_2_3_j : Statement where
+  id := "aqa-3.3.2-3.j"
+  text := "A bronchiole is a tube"
+  claim := .rel Rel.isA e_UBERON_0002186 e_UBERON_0000025
+  evidence := []
+/-- Bronchi branch again and again -/
+def aqa_3_3_2_3_k : Statement where
+  id := "aqa-3.3.2-3.k"
+  text := "Bronchi branch again and again"
+  claim := .rel ⟨.ro, 53, false⟩ e_UBERON_0002185 e_BLN_repeat_branched
+  evidence := []
+/-- Bronchioles branch again -/
+def aqa_3_3_2_3_l : Statement where
+  id := "aqa-3.3.2-3.l"
+  text := "Bronchioles branch again"
+  claim := .rel ⟨.ro, 53, false⟩ e_UBERON_0002186 e_PATO_0000402
+  evidence := []
+/-- Bronchioles are narrower than bronchi -/
+def aqa_3_3_2_3_m : Statement where
+  id := "aqa-3.3.2-3.m"
+  text := "Bronchioles are narrower than bronchi"
+  claim := .less e_UBERON_0002186 e_UBERON_0002185 e_PATO_0001334
+  evidence := []
+/-- Alveolar sacs sit at the far ends of the bronchioles -/
+def aqa_3_3_2_3_n : Statement where
+  id := "aqa-3.3.2-3.n"
+  text := "Alveolar sacs sit at the far ends of the bronchioles"
+  claim := .rel Rel.locatedIn e_UBERON_0002169 e_BLN_bronchiole_end
+  evidence := []
+/-- An alveolar sac is a cluster of several alveoli -/
+def aqa_3_3_2_3_o : Statement where
+  id := "aqa-3.3.2-3.o"
+  text := "An alveolar sac is a cluster of several alveoli"
+  claim := .atLeast e_UBERON_0002169 e_UBERON_0002299 2
+  evidence := []
+/-- A human alveolus is only a fraction of a millimetre across -/
+def aqa_3_3_2_3_p : Statement where
+  id := "aqa-3.3.2-3.p"
+  text := "A human alveolus is only a fraction of a millimetre across"
+  claim := .measure (e_UBERON_0002299.inCtx { taxon := e_NCBITaxon_9606 }) e_PATO_0001334 (1/20) (3/10) "mm"
+  evidence := []
+/-- The human chest cavity holds two lungs -/
+def aqa_3_3_2_3_q : Statement where
+  id := "aqa-3.3.2-3.q"
+  text := "The human chest cavity holds two lungs"
+  claim := .count (e_UBERON_0002224.inCtx { taxon := e_NCBITaxon_9606 }) e_UBERON_0002048 2
+  evidence := []
+/-- Human lungs lie in the thoracic cavity -/
+def aqa_3_3_2_3_r : Statement where
+  id := "aqa-3.3.2-3.r"
+  text := "Human lungs lie in the thoracic cavity"
+  claim := .rel Rel.locatedIn (e_UBERON_0002048.inCtx { taxon := e_NCBITaxon_9606 }) e_UBERON_0002224
+  evidence := []
+/-- A human lung contains bronchi -/
+def aqa_3_3_2_3_s : Statement where
+  id := "aqa-3.3.2-3.s"
+  text := "A human lung contains bronchi"
+  claim := .rel Rel.hasPart (e_UBERON_0002048.inCtx { taxon := e_NCBITaxon_9606 }) e_UBERON_0002185
+  evidence := []
+/-- A human lung contains bronchioles -/
+def aqa_3_3_2_3_t : Statement where
+  id := "aqa-3.3.2-3.t"
+  text := "A human lung contains bronchioles"
+  claim := .rel Rel.hasPart (e_UBERON_0002048.inCtx { taxon := e_NCBITaxon_9606 }) e_UBERON_0002186
+  evidence := []
+/-- A human lung contains alveoli -/
+def aqa_3_3_2_3_u : Statement where
+  id := "aqa-3.3.2-3.u"
+  text := "A human lung contains alveoli"
+  claim := .rel Rel.hasPart (e_UBERON_0002048.inCtx { taxon := e_NCBITaxon_9606 }) e_UBERON_0002299
+  evidence := []
+/-- Each human lung has well over a hundred million alveoli -/
+def aqa_3_3_2_4_a : Statement where
+  id := "aqa-3.3.2-4.a"
+  text := "Each human lung has well over a hundred million alveoli"
+  claim := .atLeast (e_UBERON_0002048.inCtx { taxon := e_NCBITaxon_9606 }) e_UBERON_0002299 100000000
+  evidence := []
+/-- More alveoli give more alveolar surface -/
+def aqa_3_3_2_4_b : Statement where
+  id := "aqa-3.3.2-4.b"
+  text := "More alveoli give more alveolar surface"
+  claim := .effect e_BLN_alveolus_number .pos (.phenotype e_BLN_alveolar_surface_area)
+  evidence := []
+/-- An adult human has tens of square metres of alveolar surface -/
+def aqa_3_3_2_4_c : Statement where
+  id := "aqa-3.3.2-4.c"
+  text := "An adult human has tens of square metres of alveolar surface"
+  claim := .atLeastMeasure (e_UBERON_0007023.inCtx { taxon := e_NCBITaxon_9606 }) e_BLN_alveolar_surface_area 40 "m^2"
+  evidence := []
+/-- A bigger alveolar surface allows more gas exchange -/
+def aqa_3_3_2_4_d : Statement where
+  id := "aqa-3.3.2-4.d"
+  text := "A bigger alveolar surface allows more gas exchange"
+  claim := .effect e_BLN_alveolar_surface_area .pos (.process e_GO_0007585)
+  evidence := []
+/-- The alveolar lining is a single layer of cells -/
+def aqa_3_3_2_4_e : Statement where
+  id := "aqa-3.3.2-4.e"
+  text := "The alveolar lining is a single layer of cells"
+  claim := .rel ⟨.ro, 53, false⟩ e_BLN_alveolar_epithelium e_BLN_one_cell_thick
+  evidence := []
+/-- The alveolar lining is flattened -/
+def aqa_3_3_2_4_f : Statement where
+  id := "aqa-3.3.2-4.f"
+  text := "The alveolar lining is flattened"
+  claim := .rel ⟨.ro, 53, false⟩ e_BLN_alveolar_epithelium e_PATO_0002254
+  evidence := []
+/-- Gases cross the alveolar lining over only a short distance -/
+def aqa_3_3_2_4_g : Statement where
+  id := "aqa-3.3.2-4.g"
+  text := "Gases cross the alveolar lining over only a short distance"
+  claim := .rel ⟨.ro, 53, false⟩ e_BLN_alveolar_epithelium e_BLN_short_gas_path
+  evidence := []
+/-- A thinner alveolar lining means a shorter path for gases between air and blood -/
+def aqa_3_3_2_4_h : Statement where
+  id := "aqa-3.3.2-4.h"
+  text := "A thinner alveolar lining means a shorter path for gases between air and blood"
+  claim := .effect (e_PATO_0000915.inCtx { anatomy := e_BLN_alveolar_epithelium }) .pos (.phenotype e_BLN_alv_diffusion_distance)
+  evidence := []
+/-- Capillaries wrap around each alveolus -/
+def aqa_3_3_2_4_i : Statement where
+  id := "aqa-3.3.2-4.i"
+  text := "Capillaries wrap around each alveolus"
+  claim := .rel Rel.surroundedBy e_UBERON_0002299 e_UBERON_0013141
+  evidence := []
+/-- The capillary network of the lung is dense -/
+def aqa_3_3_2_4_j : Statement where
+  id := "aqa-3.3.2-4.j"
+  text := "The capillary network of the lung is dense"
+  claim := .rel ⟨.ro, 53, false⟩ (e_UBERON_0013141.inCtx { anatomy := e_UBERON_0002048 }) e_BLN_dense_network
+  evidence := []
+/-- A capillary wall is a single layer of cells -/
+def aqa_3_3_2_4_k : Statement where
+  id := "aqa-3.3.2-4.k"
+  text := "A capillary wall is a single layer of cells"
+  claim := .rel ⟨.ro, 53, false⟩ e_BLN_capillary_wall e_BLN_one_cell_thick
+  evidence := []
+/-- A thin capillary wall also shortens the path between alveolar air and blood -/
+def aqa_3_3_2_4_l : Statement where
+  id := "aqa-3.3.2-4.l"
+  text := "A thin capillary wall also shortens the path between alveolar air and blood"
+  claim := .effect (e_PATO_0000915.inCtx { anatomy := e_BLN_capillary_wall }) .pos (.phenotype e_BLN_alv_diffusion_distance)
+  evidence := []
+/-- Breathing keeps the oxygen gradient across the alveolar lining steep -/
+def aqa_3_3_2_4_m : Statement where
+  id := "aqa-3.3.2-4.m"
+  text := "Breathing keeps the oxygen gradient across the alveolar lining steep"
+  claim := .effect e_BLN_lung_ventilation .pos (.phenotype e_BLN_alv_o2_gradient)
+  evidence := []
+/-- Breathing keeps the carbon dioxide gradient steep too -/
+def aqa_3_3_2_4_n : Statement where
+  id := "aqa-3.3.2-4.n"
+  text := "Breathing keeps the carbon dioxide gradient steep too"
+  claim := .effect e_BLN_lung_ventilation .pos (.phenotype e_BLN_alv_co2_gradient)
+  evidence := []
+/-- Blood moving through the alveolar capillaries keeps the oxygen gradient steep -/
+def aqa_3_3_2_4_o : Statement where
+  id := "aqa-3.3.2-4.o"
+  text := "Blood moving through the alveolar capillaries keeps the oxygen gradient steep"
+  claim := .effect e_BLN_alv_blood_flow .pos (.phenotype e_BLN_alv_o2_gradient)
+  evidence := []
+/-- Blood moving through the alveolar capillaries keeps the carbon dioxide gradient steep -/
+def aqa_3_3_2_4_p : Statement where
+  id := "aqa-3.3.2-4.p"
+  text := "Blood moving through the alveolar capillaries keeps the carbon dioxide gradient steep"
+  claim := .effect e_BLN_alv_blood_flow .pos (.phenotype e_BLN_alv_co2_gradient)
+  evidence := []
+/-- A steeper oxygen gradient speeds oxygen diffusion across the alveolar lining -/
+def aqa_3_3_2_5_a : Statement where
+  id := "aqa-3.3.2-5.a"
+  text := "A steeper oxygen gradient speeds oxygen diffusion across the alveolar lining"
+  claim := .effect e_BLN_alv_o2_gradient .pos (.process e_BLN_alv_o2_diffusion)
+  evidence := []
+/-- A steeper carbon dioxide gradient speeds its diffusion across the alveolar lining -/
+def aqa_3_3_2_5_b : Statement where
+  id := "aqa-3.3.2-5.b"
+  text := "A steeper carbon dioxide gradient speeds its diffusion across the alveolar lining"
+  claim := .effect e_BLN_alv_co2_gradient .pos (.process e_BLN_alv_co2_diffusion)
+  evidence := []
+/-- Oxygen diffuses out of the alveolar air -/
+def aqa_3_3_2_5_c : Statement where
+  id := "aqa-3.3.2-5.c"
+  text := "Oxygen diffuses out of the alveolar air"
+  claim := .rel ⟨.ro, 2338, false⟩ e_BLN_alv_o2_diffusion (e_ENVO_00002005.inCtx { anatomy := e_UBERON_0002299 })
+  evidence := []
+/-- Oxygen diffuses into capillary blood -/
+def aqa_3_3_2_5_d : Statement where
+  id := "aqa-3.3.2-5.d"
+  text := "Oxygen diffuses into capillary blood"
+  claim := .rel ⟨.ro, 2339, false⟩ e_BLN_alv_o2_diffusion (e_UBERON_0000178.inCtx { anatomy := e_UBERON_0001982 })
+  evidence := []
+/-- Carbon dioxide diffuses out of capillary blood -/
+def aqa_3_3_2_5_e : Statement where
+  id := "aqa-3.3.2-5.e"
+  text := "Carbon dioxide diffuses out of capillary blood"
+  claim := .rel ⟨.ro, 2338, false⟩ e_BLN_alv_co2_diffusion (e_UBERON_0000178.inCtx { anatomy := e_UBERON_0001982 })
+  evidence := []
+/-- Carbon dioxide diffuses into the alveolar air -/
+def aqa_3_3_2_5_f : Statement where
+  id := "aqa-3.3.2-5.f"
+  text := "Carbon dioxide diffuses into the alveolar air"
+  claim := .rel ⟨.ro, 2339, false⟩ e_BLN_alv_co2_diffusion (e_ENVO_00002005.inCtx { anatomy := e_UBERON_0002299 })
+  evidence := []
+/-- Breathing keeps alveolar oxygen high -/
+def aqa_3_3_2_5_g : Statement where
+  id := "aqa-3.3.2-5.g"
+  text := "Breathing keeps alveolar oxygen high"
+  claim := .effect e_BLN_lung_ventilation .pos (.amount (e_CHEBI_15379.inCtx { anatomy := e_UBERON_0002299 }))
+  evidence := []
+/-- Breathing keeps alveolar carbon dioxide low -/
+def aqa_3_3_2_5_h : Statement where
+  id := "aqa-3.3.2-5.h"
+  text := "Breathing keeps alveolar carbon dioxide low"
+  claim := .effect e_BLN_lung_ventilation .neg (.amount (e_CHEBI_16526.inCtx { anatomy := e_UBERON_0002299 }))
+  evidence := []
+/-- Ventilation includes breathing in -/
+def aqa_3_3_2_5_i : Statement where
+  id := "aqa-3.3.2-5.i"
+  text := "Ventilation includes breathing in"
+  claim := .rel Rel.hasPart e_BLN_lung_ventilation e_BLN_inspiration
+  evidence := []
+/-- Ventilation includes breathing out -/
+def aqa_3_3_2_5_j : Statement where
+  id := "aqa-3.3.2-5.j"
+  text := "Ventilation includes breathing out"
+  claim := .rel Rel.hasPart e_BLN_lung_ventilation e_BLN_expiration
+  evidence := []
+/-- Breathing in involves the external intercostals contracting -/
+def aqa_3_3_2_5_k : Statement where
+  id := "aqa-3.3.2-5.k"
+  text := "Breathing in involves the external intercostals contracting"
+  claim := .rel Rel.hasPart e_BLN_inspiration (e_GO_0006936.inCtx { anatomy := e_BLN_ext_intercostal })
+  evidence := []
+/-- Breathing in involves the internal intercostals relaxing -/
+def aqa_3_3_2_5_l : Statement where
+  id := "aqa-3.3.2-5.l"
+  text := "Breathing in involves the internal intercostals relaxing"
+  claim := .rel Rel.hasPart e_BLN_inspiration (e_GO_0090075.inCtx { anatomy := e_BLN_int_intercostal })
+  evidence := []
+/-- Contracting external intercostals lift the ribs up and out -/
+def aqa_3_3_2_5_m : Statement where
+  id := "aqa-3.3.2-5.m"
+  text := "Contracting external intercostals lift the ribs up and out"
+  claim := .effect (e_GO_0006936.inCtx { anatomy := e_BLN_ext_intercostal }) .pos (.process e_BLN_ribcage_up_out)
+  evidence := []
+/-- Breathing in includes the ribcage rising and moving out -/
+def aqa_3_3_2_5_n : Statement where
+  id := "aqa-3.3.2-5.n"
+  text := "Breathing in includes the ribcage rising and moving out"
+  claim := .rel Rel.hasPart e_BLN_inspiration e_BLN_ribcage_up_out
+  evidence := []
+/-- Breathing in involves the diaphragm contracting -/
+def aqa_3_3_2_5_o : Statement where
+  id := "aqa-3.3.2-5.o"
+  text := "Breathing in involves the diaphragm contracting"
+  claim := .rel Rel.hasPart e_BLN_inspiration (e_GO_0006936.inCtx { anatomy := e_UBERON_0001103 })
+  evidence := []
+/-- A contracting diaphragm flattens -/
+def aqa_3_3_2_5_p : Statement where
+  id := "aqa-3.3.2-5.p"
+  text := "A contracting diaphragm flattens"
+  claim := .effect (e_GO_0006936.inCtx { anatomy := e_UBERON_0001103 }) .pos (.process e_BLN_diaphragm_flattening)
+  evidence := []
+/-- Breathing in includes the diaphragm flattening -/
+def aqa_3_3_2_5_q : Statement where
+  id := "aqa-3.3.2-5.q"
+  text := "Breathing in includes the diaphragm flattening"
+  claim := .rel Rel.hasPart e_BLN_inspiration e_BLN_diaphragm_flattening
+  evidence := []
+/-- Lifting the ribs enlarges the chest cavity -/
+def aqa_3_3_2_5_r : Statement where
+  id := "aqa-3.3.2-5.r"
+  text := "Lifting the ribs enlarges the chest cavity"
+  claim := .effect e_BLN_ribcage_up_out .pos (.phenotype e_BLN_thoracic_volume)
+  evidence := []
+/-- A flatter diaphragm enlarges the chest cavity -/
+def aqa_3_3_2_5_s : Statement where
+  id := "aqa-3.3.2-5.s"
+  text := "A flatter diaphragm enlarges the chest cavity"
+  claim := .effect e_BLN_diaphragm_flattening .pos (.phenotype e_BLN_thoracic_volume)
+  evidence := []
+/-- A bigger chest cavity means lower pressure in the lungs, and a smaller one higher pressure -/
+def aqa_3_3_2_5_t : Statement where
+  id := "aqa-3.3.2-5.t"
+  text := "A bigger chest cavity means lower pressure in the lungs, and a smaller one higher pressure"
+  claim := .effect e_BLN_thoracic_volume .neg (.phenotype e_BLN_lung_air_pressure)
+  evidence := []
+/-- While breathing in, air in the lungs is at lower pressure than the air outside -/
+def aqa_3_3_2_5_u : Statement where
+  id := "aqa-3.3.2-5.u"
+  text := "While breathing in, air in the lungs is at lower pressure than the air outside"
+  claim := .less (e_ENVO_00002005.inCtx { anatomy := e_UBERON_0002048, stage := e_BLN_inspiration }) e_BLN_outside_air e_PATO_0001025
+  evidence := []
+/-- Lower lung pressure draws air in -/
+def aqa_3_3_2_5_v : Statement where
+  id := "aqa-3.3.2-5.v"
+  text := "Lower lung pressure draws air in"
+  claim := .effect e_BLN_lung_air_pressure .neg (.process e_BLN_air_inflow)
+  evidence := []
+/-- Breathing in includes air flowing into the lungs -/
+def aqa_3_3_2_5_w : Statement where
+  id := "aqa-3.3.2-5.w"
+  text := "Breathing in includes air flowing into the lungs"
+  claim := .rel Rel.hasPart e_BLN_inspiration e_BLN_air_inflow
+  evidence := []
+/-- Forced expiration is a kind of breathing out -/
+def aqa_3_3_2_5_x : Statement where
+  id := "aqa-3.3.2-5.x"
+  text := "Forced expiration is a kind of breathing out"
+  claim := .rel Rel.isA e_BLN_forced_expiration e_BLN_expiration
+  evidence := []
+/-- Forced breathing out involves the internal intercostals contracting -/
+def aqa_3_3_2_5_y : Statement where
+  id := "aqa-3.3.2-5.y"
+  text := "Forced breathing out involves the internal intercostals contracting"
+  claim := .rel Rel.hasPart e_BLN_forced_expiration (e_GO_0006936.inCtx { anatomy := e_BLN_int_intercostal })
+  evidence := []
+/-- Forced breathing out involves the external intercostals relaxing -/
+def aqa_3_3_2_5_za : Statement where
+  id := "aqa-3.3.2-5.za"
+  text := "Forced breathing out involves the external intercostals relaxing"
+  claim := .rel Rel.hasPart e_BLN_forced_expiration (e_GO_0090075.inCtx { anatomy := e_BLN_ext_intercostal })
+  evidence := []
+/-- Contracting internal intercostals pull the ribs down and in -/
+def aqa_3_3_2_5_zb : Statement where
+  id := "aqa-3.3.2-5.zb"
+  text := "Contracting internal intercostals pull the ribs down and in"
+  claim := .effect (e_GO_0006936.inCtx { anatomy := e_BLN_int_intercostal }) .pos (.process e_BLN_ribcage_down_in)
+  evidence := []
+/-- Forced breathing out includes the ribcage falling and moving in -/
+def aqa_3_3_2_5_zc : Statement where
+  id := "aqa-3.3.2-5.zc"
+  text := "Forced breathing out includes the ribcage falling and moving in"
+  claim := .rel Rel.hasPart e_BLN_forced_expiration e_BLN_ribcage_down_in
+  evidence := []
+/-- Breathing out at rest is a kind of breathing out -/
+def aqa_3_3_2_5_zd : Statement where
+  id := "aqa-3.3.2-5.zd"
+  text := "Breathing out at rest is a kind of breathing out"
+  claim := .rel Rel.isA e_BLN_quiet_expiration e_BLN_expiration
+  evidence := []
+/-- At rest, breathing out involves the external intercostals relaxing -/
+def aqa_3_3_2_5_ze : Statement where
+  id := "aqa-3.3.2-5.ze"
+  text := "At rest, breathing out involves the external intercostals relaxing"
+  claim := .rel Rel.hasPart e_BLN_quiet_expiration (e_GO_0090075.inCtx { anatomy := e_BLN_ext_intercostal })
+  evidence := []
+/-- At rest, breathing out involves the diaphragm relaxing -/
+def aqa_3_3_2_5_zf : Statement where
+  id := "aqa-3.3.2-5.zf"
+  text := "At rest, breathing out involves the diaphragm relaxing"
+  claim := .rel Rel.hasPart e_BLN_quiet_expiration (e_GO_0090075.inCtx { anatomy := e_UBERON_0001103 })
+  evidence := []
+/-- A relaxing diaphragm domes upward -/
+def aqa_3_3_2_5_zg : Statement where
+  id := "aqa-3.3.2-5.zg"
+  text := "A relaxing diaphragm domes upward"
+  claim := .effect (e_GO_0090075.inCtx { anatomy := e_UBERON_0001103 }) .pos (.process e_BLN_diaphragm_doming)
+  evidence := []
+/-- Breathing out at rest includes the diaphragm doming up -/
+def aqa_3_3_2_5_zh : Statement where
+  id := "aqa-3.3.2-5.zh"
+  text := "Breathing out at rest includes the diaphragm doming up"
+  claim := .rel Rel.hasPart e_BLN_quiet_expiration e_BLN_diaphragm_doming
+  evidence := []
+/-- Breathing out at rest includes the lungs recoiling elastically -/
+def aqa_3_3_2_5_zi : Statement where
+  id := "aqa-3.3.2-5.zi"
+  text := "Breathing out at rest includes the lungs recoiling elastically"
+  claim := .rel Rel.hasPart e_BLN_quiet_expiration e_BLN_lung_recoil
+  evidence := []
+/-- Elastic recoil of the lungs helps drive air out -/
+def aqa_3_3_2_5_zj : Statement where
+  id := "aqa-3.3.2-5.zj"
+  text := "Elastic recoil of the lungs helps drive air out"
+  claim := .effect e_BLN_lung_recoil .pos (.process e_BLN_air_outflow)
+  evidence := []
+/-- Lowering the ribs shrinks the chest cavity -/
+def aqa_3_3_2_5_zk : Statement where
+  id := "aqa-3.3.2-5.zk"
+  text := "Lowering the ribs shrinks the chest cavity"
+  claim := .effect e_BLN_ribcage_down_in .neg (.phenotype e_BLN_thoracic_volume)
+  evidence := []
+/-- A domed diaphragm shrinks the chest cavity -/
+def aqa_3_3_2_5_zl : Statement where
+  id := "aqa-3.3.2-5.zl"
+  text := "A domed diaphragm shrinks the chest cavity"
+  claim := .effect e_BLN_diaphragm_doming .neg (.phenotype e_BLN_thoracic_volume)
+  evidence := []
+/-- While breathing out, air in the lungs is at higher pressure than the air outside -/
+def aqa_3_3_2_5_zm : Statement where
+  id := "aqa-3.3.2-5.zm"
+  text := "While breathing out, air in the lungs is at higher pressure than the air outside"
+  claim := .less e_BLN_outside_air (e_ENVO_00002005.inCtx { anatomy := e_UBERON_0002048, stage := e_BLN_expiration }) e_PATO_0001025
+  evidence := []
+/-- Higher lung pressure pushes air out -/
+def aqa_3_3_2_5_zn : Statement where
+  id := "aqa-3.3.2-5.zn"
+  text := "Higher lung pressure pushes air out"
+  claim := .effect e_BLN_lung_air_pressure .pos (.process e_BLN_air_outflow)
+  evidence := []
+/-- Breathing out includes air leaving the lungs -/
+def aqa_3_3_2_5_zo : Statement where
+  id := "aqa-3.3.2-5.zo"
+  text := "Breathing out includes air leaving the lungs"
+  claim := .rel Rel.hasPart e_BLN_expiration e_BLN_air_outflow
+  evidence := []
+/-- The two sets of intercostal muscles form an antagonistic pair -/
+def aqa_3_3_2_5_zp : Statement where
+  id := "aqa-3.3.2-5.zp"
+  text := "The two sets of intercostal muscles form an antagonistic pair"
+  claim := .rel Rel.isA e_BLN_intercostal_pair e_BLN_antagonistic_pair
+  evidence := []
+/-- The pair includes the external intercostals -/
+def aqa_3_3_2_5_zq : Statement where
+  id := "aqa-3.3.2-5.zq"
+  text := "The pair includes the external intercostals"
+  claim := .rel Rel.hasPart e_BLN_intercostal_pair e_BLN_ext_intercostal
+  evidence := []
+/-- The pair includes the internal intercostals -/
+def aqa_3_3_2_5_zr : Statement where
+  id := "aqa-3.3.2-5.zr"
+  text := "The pair includes the internal intercostals"
+  claim := .rel Rel.hasPart e_BLN_intercostal_pair e_BLN_int_intercostal
+  evidence := []
+/-- The internal intercostals usually relax while the external ones contract -/
+def aqa_3_3_2_5_zs : Statement where
+  id := "aqa-3.3.2-5.zs"
+  text := "The internal intercostals usually relax while the external ones contract"
+  claim := .quant .most (.rel Rel.happensDuring (e_GO_0090075.inCtx { anatomy := e_BLN_int_intercostal }) (e_GO_0006936.inCtx { anatomy := e_BLN_ext_intercostal }))
+  evidence := []
+/-- The external intercostals usually relax while the internal ones contract -/
+def aqa_3_3_2_5_zt : Statement where
+  id := "aqa-3.3.2-5.zt"
+  text := "The external intercostals usually relax while the internal ones contract"
+  claim := .quant .most (.rel Rel.happensDuring (e_GO_0090075.inCtx { anatomy := e_BLN_ext_intercostal }) (e_GO_0006936.inCtx { anatomy := e_BLN_int_intercostal }))
+  evidence := []
+/-- Ileum lining cells pump sodium ions out towards the blood -/
+def aqa_3_3_3_3_a : Statement where
+  id := "aqa-3.3.3-3.a"
+  text := "Ileum lining cells pump sodium ions out towards the blood"
+  claim := .rel ⟨.ro, 2339, false⟩ (e_BLN_na_export.inCtx { anatomy := e_UBERON_0002116, cellType := e_CL_0002563 }) e_UBERON_0000178
+  evidence := []
+/-- Pumping sodium out keeps the sodium level in the lining cell down -/
+def aqa_3_3_3_3_b : Statement where
+  id := "aqa-3.3.3-3.b"
+  text := "Pumping sodium out keeps the sodium level in the lining cell down"
+  claim := .effect (e_BLN_na_export.inCtx { anatomy := e_UBERON_0002116, cellType := e_CL_0002563 }) .neg (.amount (e_CHEBI_29101.inCtx { cellType := e_CL_0002563 }))
+  evidence := []
+/-- There is less sodium inside the lining cell than in the gut lumen -/
+def aqa_3_3_3_3_c : Statement where
+  id := "aqa-3.3.3-3.c"
+  text := "There is less sodium inside the lining cell than in the gut lumen"
+  claim := .less (e_CHEBI_29101.inCtx { cellType := e_CL_0002563 }) (e_CHEBI_29101.inCtx { anatomy := e_BLN_ileum_lumen }) e_PATO_0000033
+  evidence := []
+/-- Sodium-glucose co-transport in the ileum takes its cargo from the lumen -/
+def aqa_3_3_3_3_d : Statement where
+  id := "aqa-3.3.3-3.d"
+  text := "Sodium-glucose co-transport in the ileum takes its cargo from the lumen"
+  claim := .rel ⟨.ro, 2338, false⟩ (e_BLN_na_glucose_cotransport.inCtx { anatomy := e_UBERON_0002116, cellType := e_CL_0002563 }) e_BLN_ileum_lumen
+  evidence := []
+/-- Sodium-amino acid co-transport in the ileum takes its cargo from the lumen -/
+def aqa_3_3_3_3_e : Statement where
+  id := "aqa-3.3.3-3.e"
+  text := "Sodium-amino acid co-transport in the ileum takes its cargo from the lumen"
+  claim := .rel ⟨.ro, 2338, false⟩ (e_BLN_na_aa_cotransport.inCtx { anatomy := e_UBERON_0002116, cellType := e_CL_0002563 }) e_BLN_ileum_lumen
+  evidence := []
+/-- In glucose co-transport, sodium ions go into the cell downhill -/
+def aqa_3_3_3_3_f : Statement where
+  id := "aqa-3.3.3-3.f"
+  text := "In glucose co-transport, sodium ions go into the cell downhill"
+  claim := .rel Rel.hasPart e_BLN_na_glucose_cotransport e_BLN_na_downhill_entry
+  evidence := []
+/-- In amino acid co-transport, sodium ions go into the cell downhill -/
+def aqa_3_3_3_3_g : Statement where
+  id := "aqa-3.3.3-3.g"
+  text := "In amino acid co-transport, sodium ions go into the cell downhill"
+  claim := .rel Rel.hasPart e_BLN_na_aa_cotransport e_BLN_na_downhill_entry
+  evidence := []
+/-- In this co-transport glucose goes into the cell uphill -/
+def aqa_3_3_3_3_h : Statement where
+  id := "aqa-3.3.3-3.h"
+  text := "In this co-transport glucose goes into the cell uphill"
+  claim := .rel Rel.hasPart e_BLN_na_glucose_cotransport e_BLN_glucose_uphill_entry
+  evidence := []
+/-- In this co-transport amino acids go into the cell uphill -/
+def aqa_3_3_3_3_i : Statement where
+  id := "aqa-3.3.3-3.i"
+  text := "In this co-transport amino acids go into the cell uphill"
+  claim := .rel Rel.hasPart e_BLN_na_aa_cotransport e_BLN_aa_uphill_entry
+  evidence := []
+/-- Glucose leaves the lining cell by facilitated diffusion -/
+def aqa_3_3_3_3_j : Statement where
+  id := "aqa-3.3.3-3.j"
+  text := "Glucose leaves the lining cell by facilitated diffusion"
+  claim := .rel Rel.isA e_BLN_glucose_exit_enterocyte e_BLN_facilitated_diffusion
+  evidence := []
+/-- Glucose leaving the lining cell ends up in the blood -/
+def aqa_3_3_3_3_k : Statement where
+  id := "aqa-3.3.3-3.k"
+  text := "Glucose leaving the lining cell ends up in the blood"
+  claim := .rel ⟨.ro, 2339, false⟩ e_BLN_glucose_exit_enterocyte e_UBERON_0000178
+  evidence := []
+/-- Amino acids leave the lining cell by facilitated diffusion -/
+def aqa_3_3_3_3_l : Statement where
+  id := "aqa-3.3.3-3.l"
+  text := "Amino acids leave the lining cell by facilitated diffusion"
+  claim := .rel Rel.isA e_BLN_aa_exit_enterocyte e_BLN_facilitated_diffusion
+  evidence := []
+/-- Amino acids leaving the lining cell end up in the blood -/
+def aqa_3_3_3_3_m : Statement where
+  id := "aqa-3.3.3-3.m"
+  text := "Amino acids leaving the lining cell end up in the blood"
+  claim := .rel ⟨.ro, 2339, false⟩ e_BLN_aa_exit_enterocyte e_UBERON_0000178
+  evidence := []
+/-- A micelle contains bile salts -/
+def aqa_3_3_3_3_n : Statement where
+  id := "aqa-3.3.3-3.n"
+  text := "A micelle contains bile salts"
+  claim := .rel Rel.hasPart e_BLN_mixed_micelle e_CHEBI_22868
+  evidence := []
+/-- A micelle contains monoglycerides -/
+def aqa_3_3_3_3_o : Statement where
+  id := "aqa-3.3.3-3.o"
+  text := "A micelle contains monoglycerides"
+  claim := .rel Rel.hasPart e_BLN_mixed_micelle e_CHEBI_17408
+  evidence := []
+/-- A micelle contains fatty acids -/
+def aqa_3_3_3_3_p : Statement where
+  id := "aqa-3.3.3-3.p"
+  text := "A micelle contains fatty acids"
+  claim := .rel Rel.hasPart e_BLN_mixed_micelle e_CHEBI_35366
+  evidence := []
+/-- Micelles are tinier than emulsion droplets -/
+def aqa_3_3_3_3_q : Statement where
+  id := "aqa-3.3.3-3.q"
+  text := "Micelles are tinier than emulsion droplets"
+  claim := .less e_BLN_mixed_micelle e_BLN_emulsion_droplet e_PATO_0000117
+  evidence := []
+/-- Micelles do the delivering of lipid products -/
+def aqa_3_3_3_3_r : Statement where
+  id := "aqa-3.3.3-3.r"
+  text := "Micelles do the delivering of lipid products"
+  claim := .rel ⟨.ro, 57, false⟩ e_BLN_micelle_lipid_delivery e_BLN_mixed_micelle
+  evidence := []
+/-- Micelle delivery moves monoglycerides -/
+def aqa_3_3_3_3_s : Statement where
+  id := "aqa-3.3.3-3.s"
+  text := "Micelle delivery moves monoglycerides"
+  claim := .rel ⟨.ro, 2020, false⟩ e_BLN_micelle_lipid_delivery e_CHEBI_17408
+  evidence := []
+/-- Micelle delivery moves fatty acids -/
+def aqa_3_3_3_3_t : Statement where
+  id := "aqa-3.3.3-3.t"
+  text := "Micelle delivery moves fatty acids"
+  claim := .rel ⟨.ro, 2020, false⟩ e_BLN_micelle_lipid_delivery e_CHEBI_35366
+  evidence := []
+/-- Micelles bring their cargo to the surface of the ileum lining cells -/
+def aqa_3_3_3_3_u : Statement where
+  id := "aqa-3.3.3-3.u"
+  text := "Micelles bring their cargo to the surface of the ileum lining cells"
+  claim := .rel ⟨.ro, 2339, false⟩ e_BLN_micelle_lipid_delivery (e_GO_0009986.inCtx { anatomy := e_UBERON_0002116, cellType := e_CL_0002563 })
+  evidence := []
+/-- Micelle delivery keeps lipid products plentiful at the lining cell surface -/
+def aqa_3_3_3_3_v : Statement where
+  id := "aqa-3.3.3-3.v"
+  text := "Micelle delivery keeps lipid products plentiful at the lining cell surface"
+  claim := .effect e_BLN_micelle_lipid_delivery .pos (.phenotype e_BLN_surface_lipid_conc)
+  evidence := []
+/-- Monoglycerides dissolve in lipid -/
+def aqa_3_3_3_3_w : Statement where
+  id := "aqa-3.3.3-3.w"
+  text := "Monoglycerides dissolve in lipid"
+  claim := .rel ⟨.ro, 53, false⟩ e_CHEBI_17408 e_BLN_lipid_soluble
+  evidence := []
+/-- Fatty acids dissolve in lipid -/
+def aqa_3_3_3_3_x : Statement where
+  id := "aqa-3.3.3-3.x"
+  text := "Fatty acids dissolve in lipid"
+  claim := .rel ⟨.ro, 53, false⟩ e_CHEBI_35366 e_BLN_lipid_soluble
+  evidence := []
+/-- Monoglycerides and fatty acids enter the lining cell by simple diffusion -/
+def aqa_3_3_3_3_y : Statement where
+  id := "aqa-3.3.3-3.y"
+  text := "Monoglycerides and fatty acids enter the lining cell by simple diffusion"
+  claim := .rel Rel.isA e_BLN_mg_fa_uptake e_BLN_simple_diffusion
+  evidence := []
+/-- They cross the ileum lining cell's surface membrane -/
+def aqa_3_3_3_3_za : Statement where
+  id := "aqa-3.3.3-3.za"
+  text := "They cross the ileum lining cell's surface membrane"
+  claim := .rel ⟨.ro, 2342, false⟩ e_BLN_mg_fa_uptake (e_GO_0005886.inCtx { anatomy := e_UBERON_0002116, cellType := e_CL_0002563 })
+  evidence := []
+/-- Their entry relies on their dissolving in lipid -/
+def aqa_3_3_3_3_zb : Statement where
+  id := "aqa-3.3.3-3.zb"
+  text := "Their entry relies on their dissolving in lipid"
+  claim := .rel ⟨.ro, 2502, false⟩ e_BLN_mg_fa_uptake e_BLN_lipid_soluble
+  evidence := []
+/-- Tobacco smoke holds cancer-causing chemicals -/
+def aqa_3_3_2_9_a : Statement where
+  id := "aqa-3.3.2-9.a"
+  text := "Tobacco smoke holds cancer-causing chemicals"
+  claim := .rel Rel.hasPart e_BLN_tobacco_smoke e_CHEBI_50903
+  evidence := []
+/-- Carcinogens raise cancer risk -/
+def aqa_3_3_2_9_b : Statement where
+  id := "aqa-3.3.2-9.b"
+  text := "Carcinogens raise cancer risk"
+  claim := .effect e_CHEBI_50903 .pos (.disease e_MONDO_0004992)
+  evidence := []
+/-- Breathing tobacco smoke raises lung cancer risk -/
+def aqa_3_3_2_9_c : Statement where
+  id := "aqa-3.3.2-9.c"
+  text := "Breathing tobacco smoke raises lung cancer risk"
+  claim := .effect e_BLN_tobacco_smoke .pos (.disease e_MONDO_0008903)
+  evidence := []
+/-- Breathing others' smoke raises lung disease risk -/
+def aqa_3_3_2_9_d : Statement where
+  id := "aqa-3.3.2-9.d"
+  text := "Breathing others' smoke raises lung disease risk"
+  claim := .effect e_BLN_secondhand_smoke .pos (.disease e_MONDO_0005275)
+  evidence := []
+/-- Haemoglobin is a protein -/
+def aqa_3_3_4_1_2_a : Statement where
+  id := "aqa-3.3.4.1-2.a"
+  text := "Haemoglobin is a protein"
+  claim := .rel Rel.isA e_CHEBI_35143 e_CHEBI_36080
+  evidence := []
+/-- Red blood cells contain haemoglobin -/
+def aqa_3_3_4_1_2_b : Statement where
+  id := "aqa-3.3.4.1-2.b"
+  text := "Red blood cells contain haemoglobin"
+  claim := .rel Rel.hasPart e_CL_0000232 e_CHEBI_35143
+  evidence := []
+/-- In adult mammals haemoglobin picks up oxygen in the lungs -/
+def aqa_3_3_4_1_2_c : Statement where
+  id := "aqa-3.3.4.1-2.c"
+  text := "In adult mammals haemoglobin picks up oxygen in the lungs"
+  claim := .rel Rel.occursIn (e_BLN_o2_loading.inCtx { lifeStage := e_UBERON_0000113, taxon := e_NCBITaxon_40674 }) e_UBERON_0002048
+  evidence := []
+/-- Haemoglobin gives up oxygen in respiring tissues -/
+def aqa_3_3_4_1_2_d : Statement where
+  id := "aqa-3.3.4.1-2.d"
+  text := "Haemoglobin gives up oxygen in respiring tissues"
+  claim := .rel Rel.occursIn e_BLN_o2_unloading e_BLN_respiring_tissue
+  evidence := []
+/-- Respiring tissues have a lower oxygen partial pressure than the lungs -/
+def aqa_3_3_4_1_2_e : Statement where
+  id := "aqa-3.3.4.1-2.e"
+  text := "Respiring tissues have a lower oxygen partial pressure than the lungs"
+  claim := .less e_BLN_respiring_tissue e_UBERON_0002048 e_BLN_po2
+  evidence := []
+/-- Higher oxygen partial pressure favours loading -/
+def aqa_3_3_4_1_2_f : Statement where
+  id := "aqa-3.3.4.1-2.f"
+  text := "Higher oxygen partial pressure favours loading"
+  claim := .effect e_BLN_po2 .pos (.process e_BLN_o2_loading)
+  evidence := []
+/-- Lower oxygen partial pressure favours unloading -/
+def aqa_3_3_4_1_2_g : Statement where
+  id := "aqa-3.3.4.1-2.g"
+  text := "Lower oxygen partial pressure favours unloading"
+  claim := .effect e_BLN_po2 .neg (.process e_BLN_o2_unloading)
+  evidence := []
+/-- Saturation of haemoglobin rises with oxygen partial pressure -/
+def aqa_3_3_4_1_2_h : Statement where
+  id := "aqa-3.3.4.1-2.h"
+  text := "Saturation of haemoglobin rises with oxygen partial pressure"
+  claim := .effect e_BLN_po2 .pos (.phenotype e_BLN_hb_saturation)
+  evidence := []
+/-- The dissociation curve is sigmoid -/
+def aqa_3_3_4_1_2_i : Statement where
+  id := "aqa-3.3.4.1-2.i"
+  text := "The dissociation curve is sigmoid"
+  claim := .rel ⟨.ro, 53, false⟩ e_BLN_hb_dissoc_curve e_BLN_sigmoid_shape
+  evidence := []
+/-- The first oxygen to bind alters the shape of haemoglobin -/
+def aqa_3_3_4_1_2_j : Statement where
+  id := "aqa-3.3.4.1-2.j"
+  text := "The first oxygen to bind alters the shape of haemoglobin"
+  claim := .effect e_BLN_first_o2_binding .pos (.process (e_BLN_conformational_change.refine ⟨.ro, 57, false⟩ e_CHEBI_35143))
+  evidence := []
+/-- Through that shape change, the first binding helps more oxygen bind -/
+def aqa_3_3_4_1_2_k : Statement where
+  id := "aqa-3.3.4.1-2.k"
+  text := "Through that shape change, the first binding helps more oxygen bind"
+  claim := .mediatedBy e_BLN_first_o2_binding .pos (.process e_BLN_further_o2_binding) (.process (e_BLN_conformational_change.refine ⟨.ro, 57, false⟩ e_CHEBI_35143))
+  evidence := []
+/-- The shape change raises the affinity for the next oxygens -/
+def aqa_3_3_4_1_2_l : Statement where
+  id := "aqa-3.3.4.1-2.l"
+  text := "The shape change raises the affinity for the next oxygens"
+  claim := .effect (e_BLN_conformational_change.refine ⟨.ro, 57, false⟩ e_CHEBI_35143) .pos (.phenotype e_BLN_o2_affinity)
+  evidence := []
+/-- Cooperative binding involves this shape change -/
+def aqa_3_3_4_1_2_m : Statement where
+  id := "aqa-3.3.4.1-2.m"
+  text := "Cooperative binding involves this shape change"
+  claim := .rel Rel.hasPart e_BLN_coop_o2_binding (e_BLN_conformational_change.refine ⟨.ro, 57, false⟩ e_CHEBI_35143)
+  evidence := []
+/-- Cooperative binding starts with the first oxygen binding -/
+def aqa_3_3_4_1_2_n : Statement where
+  id := "aqa-3.3.4.1-2.n"
+  text := "Cooperative binding starts with the first oxygen binding"
+  claim := .rel Rel.hasPart e_BLN_coop_o2_binding e_BLN_first_o2_binding
+  evidence := []
+/-- Cooperative binding includes the later oxygens binding -/
+def aqa_3_3_4_1_2_o : Statement where
+  id := "aqa-3.3.4.1-2.o"
+  text := "Cooperative binding includes the later oxygens binding"
+  claim := .rel Rel.hasPart e_BLN_coop_o2_binding e_BLN_further_o2_binding
+  evidence := []
+/-- Cooperative binding makes the middle of the curve steep -/
+def aqa_3_3_4_1_2_p : Statement where
+  id := "aqa-3.3.4.1-2.p"
+  text := "Cooperative binding makes the middle of the curve steep"
+  claim := .effect e_BLN_coop_o2_binding .pos (.phenotype e_BLN_mid_curve_steepness)
+  evidence := []
+/-- A steeper middle section releases more oxygen for a small drop in partial pressure -/
+def aqa_3_3_4_1_2_q : Statement where
+  id := "aqa-3.3.4.1-2.q"
+  text := "A steeper middle section releases more oxygen for a small drop in partial pressure"
+  claim := .effect e_BLN_mid_curve_steepness .pos (.phenotype e_BLN_o2_unloaded_per_po2_fall)
+  evidence := []
+/-- More carbon dioxide lowers haemoglobin's affinity for oxygen -/
+def aqa_3_3_4_1_2_r : Statement where
+  id := "aqa-3.3.4.1-2.r"
+  text := "More carbon dioxide lowers haemoglobin's affinity for oxygen"
+  claim := .effect e_BLN_co2_conc .neg (.phenotype e_BLN_o2_affinity)
+  evidence := []
+/-- More carbon dioxide moves the curve rightwards -/
+def aqa_3_3_4_1_2_s : Statement where
+  id := "aqa-3.3.4.1-2.s"
+  text := "More carbon dioxide moves the curve rightwards"
+  claim := .effect e_BLN_co2_conc .pos (.process e_BLN_curve_right_shift)
+  evidence := []
+/-- The rightward shift is part of the Bohr effect -/
+def aqa_3_3_4_1_2_t : Statement where
+  id := "aqa-3.3.4.1-2.t"
+  text := "The rightward shift is part of the Bohr effect"
+  claim := .rel Rel.hasPart e_BLN_bohr_effect e_BLN_curve_right_shift
+  evidence := []
+/-- The Bohr effect depends on carbon dioxide concentration -/
+def aqa_3_3_4_1_2_u : Statement where
+  id := "aqa-3.3.4.1-2.u"
+  text := "The Bohr effect depends on carbon dioxide concentration"
+  claim := .rel ⟨.ro, 2502, false⟩ e_BLN_bohr_effect e_BLN_co2_conc
+  evidence := []
+/-- Lungs have less carbon dioxide than respiring tissues -/
+def aqa_3_3_4_1_2_v : Statement where
+  id := "aqa-3.3.4.1-2.v"
+  text := "Lungs have less carbon dioxide than respiring tissues"
+  claim := .less e_UBERON_0002048 e_BLN_respiring_tissue e_BLN_co2_conc
+  evidence := []
+/-- The Bohr effect raises oxygen release in respiring tissues -/
+def aqa_3_3_4_1_2_w : Statement where
+  id := "aqa-3.3.4.1-2.w"
+  text := "The Bohr effect raises oxygen release in respiring tissues"
+  claim := .effect e_BLN_bohr_effect .pos (.process (e_BLN_o2_unloading.inCtx { anatomy := e_BLN_respiring_tissue }))
+  evidence := []
+/-- High carbon dioxide in respiring tissue lowers affinity and so more oxygen is released -/
+def aqa_3_3_4_1_2_x : Statement where
+  id := "aqa-3.3.4.1-2.x"
+  text := "High carbon dioxide in respiring tissue lowers affinity and so more oxygen is released"
+  claim := .mediatedBy e_BLN_co2_conc .pos (.process (e_BLN_o2_unloading.inCtx { anatomy := e_BLN_respiring_tissue })) (.phenotype e_BLN_o2_affinity)
+  evidence := []
+/-- Low carbon dioxide in the lungs keeps affinity high so oxygen loads readily -/
+def aqa_3_3_4_1_2_y : Statement where
+  id := "aqa-3.3.4.1-2.y"
+  text := "Low carbon dioxide in the lungs keeps affinity high so oxygen loads readily"
+  claim := .mediatedBy e_BLN_co2_conc .neg (.process (e_BLN_o2_loading.inCtx { anatomy := e_UBERON_0002048 })) (.phenotype e_BLN_o2_affinity)
+  evidence := []
+/-- Mammals have a double circulation -/
+def aqa_3_3_4_1_4_a : Statement where
+  id := "aqa-3.3.4.1-4.a"
+  text := "Mammals have a double circulation"
+  claim := .rel ⟨.ro, 53, false⟩ (e_UBERON_0001009.inCtx { taxon := e_NCBITaxon_40674 }) e_BLN_double_circulation
+  evidence := []
+/-- Blood goes through the heart twice per full circuit -/
+def aqa_3_3_4_1_4_b : Statement where
+  id := "aqa-3.3.4.1-4.b"
+  text := "Blood goes through the heart twice per full circuit"
+  claim := .count e_BLN_mammal_circuit e_BLN_heart_passage 2
+  evidence := []
+/-- A full circuit includes the pulmonary circulation -/
+def aqa_3_3_4_1_4_c : Statement where
+  id := "aqa-3.3.4.1-4.c"
+  text := "A full circuit includes the pulmonary circulation"
+  claim := .rel Rel.hasPart e_BLN_mammal_circuit e_BLN_pulmonary_circ
+  evidence := []
+/-- A full circuit includes the systemic circulation -/
+def aqa_3_3_4_1_4_d : Statement where
+  id := "aqa-3.3.4.1-4.d"
+  text := "A full circuit includes the systemic circulation"
+  claim := .rel Rel.hasPart e_BLN_mammal_circuit e_BLN_systemic_circ
+  evidence := []
+/-- Flow in the pulmonary artery is part of the pulmonary circulation -/
+def aqa_3_3_4_1_4_e : Statement where
+  id := "aqa-3.3.4.1-4.e"
+  text := "Flow in the pulmonary artery is part of the pulmonary circulation"
+  claim := .rel Rel.hasPart e_BLN_pulmonary_circ (e_GO_0008015.inCtx { anatomy := e_UBERON_0002012 })
+  evidence := []
+/-- The right ventricle contracts to drive blood into the pulmonary artery -/
+def aqa_3_3_4_1_4_f : Statement where
+  id := "aqa-3.3.4.1-4.f"
+  text := "The right ventricle contracts to drive blood into the pulmonary artery"
+  claim := .effect (e_GO_0060048.inCtx { anatomy := e_UBERON_0002080 }) .pos (.process (e_GO_0008015.inCtx { anatomy := e_UBERON_0002012 }))
+  evidence := []
+/-- The pulmonary artery takes blood to the lungs -/
+def aqa_3_3_4_1_4_g : Statement where
+  id := "aqa-3.3.4.1-4.g"
+  text := "The pulmonary artery takes blood to the lungs"
+  claim := .rel ⟨.ro, 2339, false⟩ (e_GO_0008015.inCtx { anatomy := e_UBERON_0002012 }) e_UBERON_0002048
+  evidence := []
+/-- The pulmonary artery carries deoxygenated blood -/
+def aqa_3_3_4_1_4_h : Statement where
+  id := "aqa-3.3.4.1-4.h"
+  text := "The pulmonary artery carries deoxygenated blood"
+  claim := .rel ⟨.ro, 2020, false⟩ e_UBERON_0002012 e_BLN_deoxy_blood
+  evidence := []
+/-- Flow in the pulmonary vein is part of the pulmonary circulation -/
+def aqa_3_3_4_1_4_i : Statement where
+  id := "aqa-3.3.4.1-4.i"
+  text := "Flow in the pulmonary vein is part of the pulmonary circulation"
+  claim := .rel Rel.hasPart e_BLN_pulmonary_circ (e_GO_0008015.inCtx { anatomy := e_UBERON_0002016 })
+  evidence := []
+/-- The pulmonary vein brings blood from the lungs -/
+def aqa_3_3_4_1_4_j : Statement where
+  id := "aqa-3.3.4.1-4.j"
+  text := "The pulmonary vein brings blood from the lungs"
+  claim := .rel ⟨.ro, 2338, false⟩ (e_GO_0008015.inCtx { anatomy := e_UBERON_0002016 }) e_UBERON_0002048
+  evidence := []
+/-- The pulmonary vein delivers blood to the left atrium -/
+def aqa_3_3_4_1_4_k : Statement where
+  id := "aqa-3.3.4.1-4.k"
+  text := "The pulmonary vein delivers blood to the left atrium"
+  claim := .rel ⟨.ro, 2339, false⟩ (e_GO_0008015.inCtx { anatomy := e_UBERON_0002016 }) e_UBERON_0002079
+  evidence := []
+/-- The pulmonary vein carries oxygenated blood -/
+def aqa_3_3_4_1_4_l : Statement where
+  id := "aqa-3.3.4.1-4.l"
+  text := "The pulmonary vein carries oxygenated blood"
+  claim := .rel ⟨.ro, 2020, false⟩ e_UBERON_0002016 e_BLN_oxy_blood
+  evidence := []
+/-- Flow in the aorta is part of the systemic circulation -/
+def aqa_3_3_4_1_4_m : Statement where
+  id := "aqa-3.3.4.1-4.m"
+  text := "Flow in the aorta is part of the systemic circulation"
+  claim := .rel Rel.hasPart e_BLN_systemic_circ (e_GO_0008015.inCtx { anatomy := e_UBERON_0000947 })
+  evidence := []
+/-- The left ventricle contracts to drive blood into the aorta -/
+def aqa_3_3_4_1_4_n : Statement where
+  id := "aqa-3.3.4.1-4.n"
+  text := "The left ventricle contracts to drive blood into the aorta"
+  claim := .effect (e_GO_0060048.inCtx { anatomy := e_UBERON_0002084 }) .pos (.process (e_GO_0008015.inCtx { anatomy := e_UBERON_0000947 }))
+  evidence := []
+/-- Aortic blood goes on to the body tissues -/
+def aqa_3_3_4_1_4_o : Statement where
+  id := "aqa-3.3.4.1-4.o"
+  text := "Aortic blood goes on to the body tissues"
+  claim := .rel ⟨.ro, 2339, false⟩ (e_GO_0008015.inCtx { anatomy := e_UBERON_0000947 }) e_UBERON_0000479
+  evidence := []
+/-- The aorta carries oxygenated blood -/
+def aqa_3_3_4_1_4_p : Statement where
+  id := "aqa-3.3.4.1-4.p"
+  text := "The aorta carries oxygenated blood"
+  claim := .rel ⟨.ro, 2020, false⟩ e_UBERON_0000947 e_BLN_oxy_blood
+  evidence := []
+/-- Flow in the vena cava is part of the systemic circulation -/
+def aqa_3_3_4_1_4_q : Statement where
+  id := "aqa-3.3.4.1-4.q"
+  text := "Flow in the vena cava is part of the systemic circulation"
+  claim := .rel Rel.hasPart e_BLN_systemic_circ (e_GO_0008015.inCtx { anatomy := e_UBERON_0004087 })
+  evidence := []
+/-- The vena cava collects blood from the body tissues -/
+def aqa_3_3_4_1_4_r : Statement where
+  id := "aqa-3.3.4.1-4.r"
+  text := "The vena cava collects blood from the body tissues"
+  claim := .rel ⟨.ro, 2338, false⟩ (e_GO_0008015.inCtx { anatomy := e_UBERON_0004087 }) e_UBERON_0000479
+  evidence := []
+/-- The vena cava empties into the right atrium -/
+def aqa_3_3_4_1_4_s : Statement where
+  id := "aqa-3.3.4.1-4.s"
+  text := "The vena cava empties into the right atrium"
+  claim := .rel ⟨.ro, 2339, false⟩ (e_GO_0008015.inCtx { anatomy := e_UBERON_0004087 }) e_UBERON_0002078
+  evidence := []
+/-- The vena cava carries deoxygenated blood -/
+def aqa_3_3_4_1_4_t : Statement where
+  id := "aqa-3.3.4.1-4.t"
+  text := "The vena cava carries deoxygenated blood"
+  claim := .rel ⟨.ro, 2020, false⟩ e_UBERON_0004087 e_BLN_deoxy_blood
+  evidence := []
+/-- The coronary arteries are branches off the aorta -/
+def aqa_3_3_4_1_4_u : Statement where
+  id := "aqa-3.3.4.1-4.u"
+  text := "The coronary arteries are branches off the aorta"
+  claim := .rel Rel.isA e_UBERON_0001621 e_BLN_aortic_branch
+  evidence := []
+/-- Coronary arteries take their blood from the aorta -/
+def aqa_3_3_4_1_4_v : Statement where
+  id := "aqa-3.3.4.1-4.v"
+  text := "Coronary arteries take their blood from the aorta"
+  claim := .rel ⟨.ro, 2338, false⟩ (e_GO_0008015.inCtx { anatomy := e_UBERON_0001621 }) e_UBERON_0000947
+  evidence := []
+/-- Coronary arteries supply the heart muscle -/
+def aqa_3_3_4_1_4_w : Statement where
+  id := "aqa-3.3.4.1-4.w"
+  text := "Coronary arteries supply the heart muscle"
+  claim := .rel ⟨.ro, 2339, false⟩ (e_GO_0008015.inCtx { anatomy := e_UBERON_0001621 }) e_UBERON_0001133
+  evidence := []
+/-- Coronary arteries carry oxygenated blood -/
+def aqa_3_3_4_1_4_x : Statement where
+  id := "aqa-3.3.4.1-4.x"
+  text := "Coronary arteries carry oxygenated blood"
+  claim := .rel ⟨.ro, 2020, false⟩ e_UBERON_0001621 e_BLN_oxy_blood
+  evidence := []
+/-- The renal artery branches off the aorta -/
+def aqa_3_3_4_1_4_y : Statement where
+  id := "aqa-3.3.4.1-4.y"
+  text := "The renal artery branches off the aorta"
+  claim := .rel Rel.isA e_UBERON_0001184 e_BLN_aortic_branch
+  evidence := []
+/-- The renal artery takes blood from the aorta -/
+def aqa_3_3_4_1_4_za : Statement where
+  id := "aqa-3.3.4.1-4.za"
+  text := "The renal artery takes blood from the aorta"
+  claim := .rel ⟨.ro, 2338, false⟩ (e_GO_0008015.inCtx { anatomy := e_UBERON_0001184 }) e_UBERON_0000947
+  evidence := []
+/-- The renal artery delivers blood to a kidney -/
+def aqa_3_3_4_1_4_zb : Statement where
+  id := "aqa-3.3.4.1-4.zb"
+  text := "The renal artery delivers blood to a kidney"
+  claim := .rel ⟨.ro, 2339, false⟩ (e_GO_0008015.inCtx { anatomy := e_UBERON_0001184 }) e_UBERON_0002113
+  evidence := []
+/-- The renal vein drains blood from a kidney -/
+def aqa_3_3_4_1_4_zc : Statement where
+  id := "aqa-3.3.4.1-4.zc"
+  text := "The renal vein drains blood from a kidney"
+  claim := .rel ⟨.ro, 2338, false⟩ (e_GO_0008015.inCtx { anatomy := e_UBERON_0001140 }) e_UBERON_0002113
+  evidence := []
+/-- The renal vein returns blood to the vena cava -/
+def aqa_3_3_4_1_4_zd : Statement where
+  id := "aqa-3.3.4.1-4.zd"
+  text := "The renal vein returns blood to the vena cava"
+  claim := .rel ⟨.ro, 2339, false⟩ (e_GO_0008015.inCtx { anatomy := e_UBERON_0001140 }) e_UBERON_0004087
+  evidence := []
+/-- A human heart has a right atrium -/
+def aqa_3_3_4_1_5_a : Statement where
+  id := "aqa-3.3.4.1-5.a"
+  text := "A human heart has a right atrium"
+  claim := .rel Rel.hasPart (e_UBERON_0000948.inCtx { taxon := e_NCBITaxon_9606 }) e_UBERON_0002078
+  evidence := []
+/-- A human heart has a left atrium -/
+def aqa_3_3_4_1_5_b : Statement where
+  id := "aqa-3.3.4.1-5.b"
+  text := "A human heart has a left atrium"
+  claim := .rel Rel.hasPart (e_UBERON_0000948.inCtx { taxon := e_NCBITaxon_9606 }) e_UBERON_0002079
+  evidence := []
+/-- A human heart has a right ventricle -/
+def aqa_3_3_4_1_5_c : Statement where
+  id := "aqa-3.3.4.1-5.c"
+  text := "A human heart has a right ventricle"
+  claim := .rel Rel.hasPart (e_UBERON_0000948.inCtx { taxon := e_NCBITaxon_9606 }) e_UBERON_0002080
+  evidence := []
+/-- A human heart has a left ventricle -/
+def aqa_3_3_4_1_5_d : Statement where
+  id := "aqa-3.3.4.1-5.d"
+  text := "A human heart has a left ventricle"
+  claim := .rel Rel.hasPart (e_UBERON_0000948.inCtx { taxon := e_NCBITaxon_9606 }) e_UBERON_0002084
+  evidence := []
+/-- The atria sit above the ventricles -/
+def aqa_3_3_4_1_5_e : Statement where
+  id := "aqa-3.3.4.1-5.e"
+  text := "The atria sit above the ventricles"
+  claim := .less e_UBERON_0002082 e_UBERON_0002081 e_BLN_height_in_heart
+  evidence := []
+/-- The right side of the heart handles deoxygenated blood -/
+def aqa_3_3_4_1_5_f : Statement where
+  id := "aqa-3.3.4.1-5.f"
+  text := "The right side of the heart handles deoxygenated blood"
+  claim := .rel ⟨.ro, 2020, false⟩ e_UBERON_0035554 e_BLN_deoxy_blood
+  evidence := []
+/-- Blood from the right side goes to the lungs -/
+def aqa_3_3_4_1_5_g : Statement where
+  id := "aqa-3.3.4.1-5.g"
+  text := "Blood from the right side goes to the lungs"
+  claim := .rel ⟨.ro, 2339, false⟩ (e_GO_0008015.inCtx { anatomy := e_UBERON_0035554 }) e_UBERON_0002048
+  evidence := []
+/-- The left side of the heart handles oxygenated blood -/
+def aqa_3_3_4_1_5_h : Statement where
+  id := "aqa-3.3.4.1-5.h"
+  text := "The left side of the heart handles oxygenated blood"
+  claim := .rel ⟨.ro, 2020, false⟩ e_UBERON_0035553 e_BLN_oxy_blood
+  evidence := []
+/-- Blood from the left side goes to the body tissues -/
+def aqa_3_3_4_1_5_i : Statement where
+  id := "aqa-3.3.4.1-5.i"
+  text := "Blood from the left side goes to the body tissues"
+  claim := .rel ⟨.ro, 2339, false⟩ (e_GO_0008015.inCtx { anatomy := e_UBERON_0035553 }) e_UBERON_0000479
+  evidence := []
+/-- The left ventricle has the thicker muscle wall -/
+def aqa_3_3_4_1_5_j : Statement where
+  id := "aqa-3.3.4.1-5.j"
+  text := "The left ventricle has the thicker muscle wall"
+  claim := .less e_UBERON_0002080 e_UBERON_0002084 e_BLN_vwall_thickness
+  evidence := []
+/-- A thicker ventricle wall pumps at higher pressure -/
+def aqa_3_3_4_1_5_k : Statement where
+  id := "aqa-3.3.4.1-5.k"
+  text := "A thicker ventricle wall pumps at higher pressure"
+  claim := .effect e_BLN_vwall_thickness .pos (.phenotype e_BLN_ejection_pressure)
+  evidence := []
+/-- The left ventricle pumps at higher pressure than the right -/
+def aqa_3_3_4_1_5_l : Statement where
+  id := "aqa-3.3.4.1-5.l"
+  text := "The left ventricle pumps at higher pressure than the right"
+  claim := .less e_UBERON_0002080 e_UBERON_0002084 e_BLN_ejection_pressure
+  evidence := []
+/-- Atrioventricular valves border an atrium -/
+def aqa_3_3_4_1_5_m : Statement where
+  id := "aqa-3.3.4.1-5.m"
+  text := "Atrioventricular valves border an atrium"
+  claim := .rel ⟨.ro, 2220, false⟩ e_UBERON_0002133 e_UBERON_0002081
+  evidence := []
+/-- Atrioventricular valves border a ventricle -/
+def aqa_3_3_4_1_5_n : Statement where
+  id := "aqa-3.3.4.1-5.n"
+  text := "Atrioventricular valves border a ventricle"
+  claim := .rel ⟨.ro, 2220, false⟩ e_UBERON_0002133 e_UBERON_0002082
+  evidence := []
+/-- The aortic valve is a semilunar valve -/
+def aqa_3_3_4_1_5_o : Statement where
+  id := "aqa-3.3.4.1-5.o"
+  text := "The aortic valve is a semilunar valve"
+  claim := .rel Rel.isA e_UBERON_0002137 e_UBERON_0005623
+  evidence := []
+/-- The aortic valve sits at the aorta's base -/
+def aqa_3_3_4_1_5_p : Statement where
+  id := "aqa-3.3.4.1-5.p"
+  text := "The aortic valve sits at the aorta's base"
+  claim := .rel ⟨.ro, 2220, false⟩ e_UBERON_0002137 e_UBERON_0000947
+  evidence := []
+/-- The pulmonary valve is a semilunar valve -/
+def aqa_3_3_4_1_5_q : Statement where
+  id := "aqa-3.3.4.1-5.q"
+  text := "The pulmonary valve is a semilunar valve"
+  claim := .rel Rel.isA e_UBERON_0002146 e_UBERON_0005623
+  evidence := []
+/-- The pulmonary valve sits at the pulmonary artery's base -/
+def aqa_3_3_4_1_5_r : Statement where
+  id := "aqa-3.3.4.1-5.r"
+  text := "The pulmonary valve sits at the pulmonary artery's base"
+  claim := .rel ⟨.ro, 2220, false⟩ e_UBERON_0002146 e_UBERON_0002012
+  evidence := []
+/-- Higher pressure behind a valve pushes it open -/
+def aqa_3_3_4_1_5_s : Statement where
+  id := "aqa-3.3.4.1-5.s"
+  text := "Higher pressure behind a valve pushes it open"
+  claim := .effect e_BLN_p_behind_valve .pos (.process e_BLN_valve_opening)
+  evidence := []
+/-- Higher pressure in front of a valve shuts it -/
+def aqa_3_3_4_1_5_t : Statement where
+  id := "aqa-3.3.4.1-5.t"
+  text := "Higher pressure in front of a valve shuts it"
+  claim := .effect e_BLN_p_front_valve .pos (.process e_BLN_valve_closing)
+  evidence := []
+/-- Shut valves stop blood flowing backwards, so flow is one way -/
+def aqa_3_3_4_1_5_u : Statement where
+  id := "aqa-3.3.4.1-5.u"
+  text := "Shut valves stop blood flowing backwards, so flow is one way"
+  claim := .effect e_BLN_valve_closing .neg (.process e_BLN_backflow)
+  evidence := []
+/-- In atrial systole the atrial muscle contracts -/
+def aqa_3_3_4_1_5_v : Statement where
+  id := "aqa-3.3.4.1-5.v"
+  text := "In atrial systole the atrial muscle contracts"
+  claim := .rel Rel.hasPart e_BLN_atrial_systole (e_GO_0060048.inCtx { anatomy := e_UBERON_0002081 })
+  evidence := []
+/-- Atrial systole shrinks atrial volume -/
+def aqa_3_3_4_1_5_w : Statement where
+  id := "aqa-3.3.4.1-5.w"
+  text := "Atrial systole shrinks atrial volume"
+  claim := .effect e_BLN_atrial_systole .neg (.phenotype (e_PATO_0000918.inCtx { anatomy := e_UBERON_0002081 }))
+  evidence := []
+/-- Atrial systole raises atrial pressure -/
+def aqa_3_3_4_1_5_x : Statement where
+  id := "aqa-3.3.4.1-5.x"
+  text := "Atrial systole raises atrial pressure"
+  claim := .effect e_BLN_atrial_systole .pos (.phenotype (e_PATO_0001025.inCtx { anatomy := e_UBERON_0002081 }))
+  evidence := []
+/-- Atrial systole pushes blood through the open atrioventricular valves into the ventricles -/
+def aqa_3_3_4_1_5_y : Statement where
+  id := "aqa-3.3.4.1-5.y"
+  text := "Atrial systole pushes blood through the open atrioventricular valves into the ventricles"
+  claim := .effect e_BLN_atrial_systole .pos (.process e_BLN_atria_to_ventricle_flow)
+  evidence := []
+/-- In ventricular systole the ventricle muscle contracts -/
+def aqa_3_3_4_1_5_za : Statement where
+  id := "aqa-3.3.4.1-5.za"
+  text := "In ventricular systole the ventricle muscle contracts"
+  claim := .rel Rel.hasPart e_BLN_vent_systole (e_GO_0060048.inCtx { anatomy := e_UBERON_0002082 })
+  evidence := []
+/-- During ventricular systole left ventricle pressure exceeds left atrial pressure -/
+def aqa_3_3_4_1_5_zb : Statement where
+  id := "aqa-3.3.4.1-5.zb"
+  text := "During ventricular systole left ventricle pressure exceeds left atrial pressure"
+  claim := .less (e_UBERON_0002079.inCtx { stage := e_BLN_vent_systole }) (e_UBERON_0002084.inCtx { stage := e_BLN_vent_systole }) e_PATO_0001025
+  evidence := []
+/-- During ventricular systole right ventricle pressure exceeds right atrial pressure -/
+def aqa_3_3_4_1_5_zc : Statement where
+  id := "aqa-3.3.4.1-5.zc"
+  text := "During ventricular systole right ventricle pressure exceeds right atrial pressure"
+  claim := .less (e_UBERON_0002078.inCtx { stage := e_BLN_vent_systole }) (e_UBERON_0002080.inCtx { stage := e_BLN_vent_systole }) e_PATO_0001025
+  evidence := []
+/-- Rising ventricular pressure in systole shuts the atrioventricular valves -/
+def aqa_3_3_4_1_5_zd : Statement where
+  id := "aqa-3.3.4.1-5.zd"
+  text := "Rising ventricular pressure in systole shuts the atrioventricular valves"
+  claim := .mediatedBy e_BLN_vent_systole .pos (.process (e_BLN_valve_closing.inCtx { anatomy := e_UBERON_0002133 })) (.phenotype (e_PATO_0001025.inCtx { anatomy := e_UBERON_0002082 }))
+  evidence := []
+/-- Rising ventricular pressure in systole then opens the semilunar valves -/
+def aqa_3_3_4_1_5_ze : Statement where
+  id := "aqa-3.3.4.1-5.ze"
+  text := "Rising ventricular pressure in systole then opens the semilunar valves"
+  claim := .mediatedBy e_BLN_vent_systole .pos (.process (e_BLN_valve_opening.inCtx { anatomy := e_UBERON_0005623 })) (.phenotype (e_PATO_0001025.inCtx { anatomy := e_UBERON_0002082 }))
+  evidence := []
+/-- The atrioventricular valves shut before the semilunar valves open -/
+def aqa_3_3_4_1_5_zf : Statement where
+  id := "aqa-3.3.4.1-5.zf"
+  text := "The atrioventricular valves shut before the semilunar valves open"
+  claim := .rel Rel.precedes (e_BLN_valve_closing.inCtx { anatomy := e_UBERON_0002133 }) (e_BLN_valve_opening.inCtx { anatomy := e_UBERON_0005623 })
+  evidence := []
+/-- Ejection into the arteries is part of ventricular systole -/
+def aqa_3_3_4_1_5_zg : Statement where
+  id := "aqa-3.3.4.1-5.zg"
+  text := "Ejection into the arteries is part of ventricular systole"
+  claim := .rel Rel.hasPart e_BLN_vent_systole e_BLN_vent_ejection
+  evidence := []
+/-- During ejection left ventricle pressure is above aortic pressure -/
+def aqa_3_3_4_1_5_zh : Statement where
+  id := "aqa-3.3.4.1-5.zh"
+  text := "During ejection left ventricle pressure is above aortic pressure"
+  claim := .less (e_UBERON_0000947.inCtx { stage := e_BLN_vent_ejection }) (e_UBERON_0002084.inCtx { stage := e_BLN_vent_ejection }) e_PATO_0001025
+  evidence := []
+/-- During ejection right ventricle pressure is above pulmonary artery pressure -/
+def aqa_3_3_4_1_5_zi : Statement where
+  id := "aqa-3.3.4.1-5.zi"
+  text := "During ejection right ventricle pressure is above pulmonary artery pressure"
+  claim := .less (e_UBERON_0002012.inCtx { stage := e_BLN_vent_ejection }) (e_UBERON_0002080.inCtx { stage := e_BLN_vent_ejection }) e_PATO_0001025
+  evidence := []
+/-- In diastole the heart muscle relaxes -/
+def aqa_3_3_4_1_5_zj : Statement where
+  id := "aqa-3.3.4.1-5.zj"
+  text := "In diastole the heart muscle relaxes"
+  claim := .rel Rel.hasPart e_BLN_diastole e_BLN_cardiac_relaxation
+  evidence := []
+/-- Diastole lowers ventricular pressure -/
+def aqa_3_3_4_1_5_zk : Statement where
+  id := "aqa-3.3.4.1-5.zk"
+  text := "Diastole lowers ventricular pressure"
+  claim := .effect e_BLN_diastole .neg (.phenotype (e_PATO_0001025.inCtx { anatomy := e_UBERON_0002082 }))
+  evidence := []
+/-- In diastole left ventricle pressure is below aortic pressure -/
+def aqa_3_3_4_1_5_zl : Statement where
+  id := "aqa-3.3.4.1-5.zl"
+  text := "In diastole left ventricle pressure is below aortic pressure"
+  claim := .less (e_UBERON_0002084.inCtx { stage := e_BLN_diastole }) (e_UBERON_0000947.inCtx { stage := e_BLN_diastole }) e_PATO_0001025
+  evidence := []
+/-- In diastole right ventricle pressure is below pulmonary artery pressure -/
+def aqa_3_3_4_1_5_zm : Statement where
+  id := "aqa-3.3.4.1-5.zm"
+  text := "In diastole right ventricle pressure is below pulmonary artery pressure"
+  claim := .less (e_UBERON_0002080.inCtx { stage := e_BLN_diastole }) (e_UBERON_0002012.inCtx { stage := e_BLN_diastole }) e_PATO_0001025
+  evidence := []
+/-- Falling ventricular pressure in diastole shuts the semilunar valves -/
+def aqa_3_3_4_1_5_zn : Statement where
+  id := "aqa-3.3.4.1-5.zn"
+  text := "Falling ventricular pressure in diastole shuts the semilunar valves"
+  claim := .mediatedBy e_BLN_diastole .pos (.process (e_BLN_valve_closing.inCtx { anatomy := e_UBERON_0005623 })) (.phenotype (e_PATO_0001025.inCtx { anatomy := e_UBERON_0002082 }))
+  evidence := []
+/-- In diastole blood fills the atria and ventricles -/
+def aqa_3_3_4_1_5_zo : Statement where
+  id := "aqa-3.3.4.1-5.zo"
+  text := "In diastole blood fills the atria and ventricles"
+  claim := .effect e_BLN_diastole .pos (.process e_BLN_heart_filling)
+  evidence := []
+/-- Arteries carry blood outwards from the heart -/
+def aqa_3_3_4_1_6_a : Statement where
+  id := "aqa-3.3.4.1-6.a"
+  text := "Arteries carry blood outwards from the heart"
+  claim := .rel Rel.capableOf e_UBERON_0001637 e_BLN_arterial_blood_movement
+  evidence := []
+/-- Arterial flow sets off from the heart -/
+def aqa_3_3_4_1_6_b : Statement where
+  id := "aqa-3.3.4.1-6.b"
+  text := "Arterial flow sets off from the heart"
+  claim := .rel ⟨.ro, 2338, false⟩ e_BLN_arterial_blood_movement e_UBERON_0000948
+  evidence := []
+/-- Blood in arteries is under high pressure -/
+def aqa_3_3_4_1_6_c : Statement where
+  id := "aqa-3.3.4.1-6.c"
+  text := "Blood in arteries is under high pressure"
+  claim := .rel ⟨.ro, 53, false⟩ e_UBERON_0001637 e_BLN_high_vessel_pressure
+  evidence := []
+/-- An artery wall contains smooth muscle -/
+def aqa_3_3_4_1_6_d : Statement where
+  id := "aqa-3.3.4.1-6.d"
+  text := "An artery wall contains smooth muscle"
+  claim := .rel Rel.hasPart e_UBERON_0001637 e_UBERON_0001135
+  evidence := []
+/-- An artery wall contains elastic tissue -/
+def aqa_3_3_4_1_6_e : Statement where
+  id := "aqa-3.3.4.1-6.e"
+  text := "An artery wall contains elastic tissue"
+  claim := .rel Rel.hasPart e_UBERON_0001637 e_UBERON_0002521
+  evidence := []
+/-- Arteries have thick walls -/
+def aqa_3_3_4_1_6_f : Statement where
+  id := "aqa-3.3.4.1-6.f"
+  text := "Arteries have thick walls"
+  claim := .rel ⟨.ro, 53, false⟩ e_UBERON_0001637 e_BLN_thick_vessel_wall
+  evidence := []
+/-- High pressure inside a vessel pushes it towards bursting -/
+def aqa_3_3_4_1_6_g : Statement where
+  id := "aqa-3.3.4.1-6.g"
+  text := "High pressure inside a vessel pushes it towards bursting"
+  claim := .effect e_BLN_high_vessel_pressure .pos (.process e_BLN_vessel_rupture)
+  evidence := []
+/-- A thicker wall makes an artery less likely to burst -/
+def aqa_3_3_4_1_6_h : Statement where
+  id := "aqa-3.3.4.1-6.h"
+  text := "A thicker wall makes an artery less likely to burst"
+  claim := .effect e_BLN_wall_thickness .neg (.process (e_BLN_vessel_rupture.inCtx { anatomy := e_UBERON_0001637 }))
+  evidence := []
+/-- Ventricular contraction stretches the elastic tissue of arteries -/
+def aqa_3_3_4_1_6_i : Statement where
+  id := "aqa-3.3.4.1-6.i"
+  text := "Ventricular contraction stretches the elastic tissue of arteries"
+  claim := .effect e_BLN_ventricular_systole .pos (.process e_BLN_arterial_elastic_stretch)
+  evidence := []
+/-- The elastic tissue recoils while the ventricles relax between beats -/
+def aqa_3_3_4_1_6_j : Statement where
+  id := "aqa-3.3.4.1-6.j"
+  text := "The elastic tissue recoils while the ventricles relax between beats"
+  claim := .rel Rel.happensDuring e_BLN_arterial_elastic_recoil e_BLN_ventricular_diastole
+  evidence := []
+/-- Elastic recoil evens out blood flow -/
+def aqa_3_3_4_1_6_k : Statement where
+  id := "aqa-3.3.4.1-6.k"
+  text := "Elastic recoil evens out blood flow"
+  claim := .effect e_BLN_arterial_elastic_recoil .pos (.phenotype e_BLN_flow_smoothness)
+  evidence := []
+/-- Elastic recoil keeps arterial pressure up -/
+def aqa_3_3_4_1_6_l : Statement where
+  id := "aqa-3.3.4.1-6.l"
+  text := "Elastic recoil keeps arterial pressure up"
+  claim := .effect e_BLN_arterial_elastic_recoil .pos (.phenotype (e_OBA_VT0000183.inCtx { anatomy := e_UBERON_0001637 }))
+  evidence := []
+/-- Arteriole walls contain smooth muscle -/
+def aqa_3_3_4_1_6_m : Statement where
+  id := "aqa-3.3.4.1-6.m"
+  text := "Arteriole walls contain smooth muscle"
+  claim := .rel Rel.hasPart e_UBERON_0001980 e_UBERON_0001135
+  evidence := []
+/-- That muscle layer is relatively thick -/
+def aqa_3_3_4_1_6_n : Statement where
+  id := "aqa-3.3.4.1-6.n"
+  text := "That muscle layer is relatively thick"
+  claim := .rel ⟨.ro, 53, false⟩ e_UBERON_0001980 e_BLN_thick_muscle_layer
+  evidence := []
+/-- When arteriole muscle contracts the arteriole narrows -/
+def aqa_3_3_4_1_6_o : Statement where
+  id := "aqa-3.3.4.1-6.o"
+  text := "When arteriole muscle contracts the arteriole narrows"
+  claim := .effect (e_GO_0006939.inCtx { anatomy := e_UBERON_0001980 }) .neg (.phenotype (e_BLN_lumen_width.inCtx { anatomy := e_UBERON_0001980 }))
+  evidence := []
+/-- When arteriole muscle relaxes the arteriole widens -/
+def aqa_3_3_4_1_6_p : Statement where
+  id := "aqa-3.3.4.1-6.p"
+  text := "When arteriole muscle relaxes the arteriole widens"
+  claim := .effect (e_GO_0044557.inCtx { anatomy := e_UBERON_0001980 }) .pos (.phenotype (e_BLN_lumen_width.inCtx { anatomy := e_UBERON_0001980 }))
+  evidence := []
+/-- A wider arteriole lets more blood into the capillaries -/
+def aqa_3_3_4_1_6_q : Statement where
+  id := "aqa-3.3.4.1-6.q"
+  text := "A wider arteriole lets more blood into the capillaries"
+  claim := .effect (e_BLN_lumen_width.inCtx { anatomy := e_UBERON_0001980 }) .pos (.process e_BLN_capillary_inflow)
+  evidence := []
+/-- Veins bring blood back to the heart -/
+def aqa_3_3_4_1_6_r : Statement where
+  id := "aqa-3.3.4.1-6.r"
+  text := "Veins bring blood back to the heart"
+  claim := .rel Rel.capableOf e_UBERON_0001638 e_BLN_venous_blood_movement
+  evidence := []
+/-- Venous flow ends at the heart -/
+def aqa_3_3_4_1_6_s : Statement where
+  id := "aqa-3.3.4.1-6.s"
+  text := "Venous flow ends at the heart"
+  claim := .rel ⟨.ro, 2339, false⟩ e_BLN_venous_blood_movement e_UBERON_0000948
+  evidence := []
+/-- Blood in veins is under low pressure -/
+def aqa_3_3_4_1_6_t : Statement where
+  id := "aqa-3.3.4.1-6.t"
+  text := "Blood in veins is under low pressure"
+  claim := .rel ⟨.ro, 53, false⟩ e_UBERON_0001638 e_BLN_low_vessel_pressure
+  evidence := []
+/-- Veins have thin walls -/
+def aqa_3_3_4_1_6_u : Statement where
+  id := "aqa-3.3.4.1-6.u"
+  text := "Veins have thin walls"
+  claim := .rel ⟨.ro, 53, false⟩ e_UBERON_0001638 e_BLN_thin_vessel_wall
+  evidence := []
+/-- Vein walls have little muscle -/
+def aqa_3_3_4_1_6_v : Statement where
+  id := "aqa-3.3.4.1-6.v"
+  text := "Vein walls have little muscle"
+  claim := .rel ⟨.ro, 53, false⟩ e_UBERON_0001638 e_BLN_sparse_wall_muscle
+  evidence := []
+/-- Vein walls have little elastic tissue -/
+def aqa_3_3_4_1_6_w : Statement where
+  id := "aqa-3.3.4.1-6.w"
+  text := "Vein walls have little elastic tissue"
+  claim := .rel ⟨.ro, 53, false⟩ e_UBERON_0001638 e_BLN_sparse_wall_elastic
+  evidence := []
+/-- Veins have a wide lumen -/
+def aqa_3_3_4_1_6_x : Statement where
+  id := "aqa-3.3.4.1-6.x"
+  text := "Veins have a wide lumen"
+  claim := .rel ⟨.ro, 53, false⟩ e_UBERON_0001638 e_BLN_wide_lumen
+  evidence := []
+/-- A wider lumen resists blood flow less -/
+def aqa_3_3_4_1_6_y : Statement where
+  id := "aqa-3.3.4.1-6.y"
+  text := "A wider lumen resists blood flow less"
+  claim := .effect e_BLN_lumen_width .neg (.phenotype e_BLN_flow_resistance)
+  evidence := []
+/-- Valves in veins can shut -/
+def aqa_3_3_4_1_6_za : Statement where
+  id := "aqa-3.3.4.1-6.za"
+  text := "Valves in veins can shut"
+  claim := .rel Rel.capableOf e_UBERON_0006675 e_BLN_valve_closure
+  evidence := []
+/-- Shut valves stop blood flowing back the wrong way -/
+def aqa_3_3_4_1_6_zb : Statement where
+  id := "aqa-3.3.4.1-6.zb"
+  text := "Shut valves stop blood flowing back the wrong way"
+  claim := .effect e_BLN_valve_closure .neg (.process e_BLN_venous_backflow)
+  evidence := []
+/-- Arteries are lined with endothelium -/
+def aqa_3_3_4_1_6_zc : Statement where
+  id := "aqa-3.3.4.1-6.zc"
+  text := "Arteries are lined with endothelium"
+  claim := .rel Rel.hasPart e_UBERON_0001637 e_UBERON_0004638
+  evidence := []
+/-- Arterioles are lined with endothelium -/
+def aqa_3_3_4_1_6_zd : Statement where
+  id := "aqa-3.3.4.1-6.zd"
+  text := "Arterioles are lined with endothelium"
+  claim := .rel Rel.hasPart e_UBERON_0001980 e_UBERON_0004638
+  evidence := []
+/-- Veins are lined with endothelium -/
+def aqa_3_3_4_1_6_ze : Statement where
+  id := "aqa-3.3.4.1-6.ze"
+  text := "Veins are lined with endothelium"
+  claim := .rel Rel.hasPart e_UBERON_0001638 e_UBERON_0004638
+  evidence := []
+/-- The vessel lining is smooth -/
+def aqa_3_3_4_1_6_zf : Statement where
+  id := "aqa-3.3.4.1-6.zf"
+  text := "The vessel lining is smooth"
+  claim := .rel ⟨.ro, 53, false⟩ e_UBERON_0004638 e_PATO_0000701
+  evidence := []
+/-- The lining cuts friction with the blood -/
+def aqa_3_3_4_1_6_zg : Statement where
+  id := "aqa-3.3.4.1-6.zg"
+  text := "The lining cuts friction with the blood"
+  claim := .effect e_UBERON_0004638 .neg (.phenotype e_BLN_vessel_friction)
+  evidence := []
+/-- A capillary wall is one cell thick -/
+def aqa_3_3_4_1_7_a : Statement where
+  id := "aqa-3.3.4.1-7.a"
+  text := "A capillary wall is one cell thick"
+  claim := .count e_BLN_capillary_wall e_BLN_cell_layer 1
+  evidence := []
+/-- The capillary wall is made of endothelial cells -/
+def aqa_3_3_4_1_7_b : Statement where
+  id := "aqa-3.3.4.1-7.b"
+  text := "The capillary wall is made of endothelial cells"
+  claim := .rel ⟨.ro, 2473, false⟩ e_BLN_capillary_wall e_CL_0002144
+  evidence := []
+/-- Capillary endothelial cells are flat -/
+def aqa_3_3_4_1_7_c : Statement where
+  id := "aqa-3.3.4.1-7.c"
+  text := "Capillary endothelial cells are flat"
+  claim := .rel ⟨.ro, 53, false⟩ e_CL_0002144 e_PATO_0002254
+  evidence := []
+/-- Capillary endothelial cells are thin -/
+def aqa_3_3_4_1_7_d : Statement where
+  id := "aqa-3.3.4.1-7.d"
+  text := "Capillary endothelial cells are thin"
+  claim := .rel ⟨.ro, 53, false⟩ e_CL_0002144 e_PATO_0000592
+  evidence := []
+/-- Substances diffuse only a short way between capillary blood and tissue cells -/
+def aqa_3_3_4_1_7_e : Statement where
+  id := "aqa-3.3.4.1-7.e"
+  text := "Substances diffuse only a short way between capillary blood and tissue cells"
+  claim := .rel ⟨.ro, 53, false⟩ e_UBERON_0001982 e_BLN_short_exchange_distance
+  evidence := []
+/-- A thinner vessel wall shortens the diffusion path -/
+def aqa_3_3_4_1_7_f : Statement where
+  id := "aqa-3.3.4.1-7.f"
+  text := "A thinner vessel wall shortens the diffusion path"
+  claim := .effect e_BLN_wall_thickness .pos (.phenotype e_BLN_diffusion_distance)
+  evidence := []
+/-- Capillary beds branch -/
+def aqa_3_3_4_1_7_g : Statement where
+  id := "aqa-3.3.4.1-7.g"
+  text := "Capillary beds branch"
+  claim := .rel ⟨.ro, 53, false⟩ e_UBERON_0013141 e_PATO_0000402
+  evidence := []
+/-- Capillary beds are dense and reach near every cell -/
+def aqa_3_3_4_1_7_h : Statement where
+  id := "aqa-3.3.4.1-7.h"
+  text := "Capillary beds are dense and reach near every cell"
+  claim := .rel ⟨.ro, 53, false⟩ e_UBERON_0013141 e_BLN_dense_network
+  evidence := []
+/-- Together the capillaries offer a huge area for exchange -/
+def aqa_3_3_4_1_7_i : Statement where
+  id := "aqa-3.3.4.1-7.i"
+  text := "Together the capillaries offer a huge area for exchange"
+  claim := .rel ⟨.ro, 53, false⟩ e_UBERON_0013141 e_BLN_large_exchange_area
+  evidence := []
+/-- Capillary beds lie within tissues -/
+def aqa_3_3_4_1_7_j : Statement where
+  id := "aqa-3.3.4.1-7.j"
+  text := "Capillary beds lie within tissues"
+  claim := .rel Rel.locatedIn e_UBERON_0013141 e_UBERON_0000479
+  evidence := []
+/-- Capillaries have a narrow lumen -/
+def aqa_3_3_4_1_7_k : Statement where
+  id := "aqa-3.3.4.1-7.k"
+  text := "Capillaries have a narrow lumen"
+  claim := .rel ⟨.ro, 53, false⟩ e_UBERON_0001982 e_BLN_narrow_lumen
+  evidence := []
+/-- The narrower the capillary, the more red cells are squeezed against its wall -/
+def aqa_3_3_4_1_7_l : Statement where
+  id := "aqa-3.3.4.1-7.l"
+  text := "The narrower the capillary, the more red cells are squeezed against its wall"
+  claim := .effect (e_BLN_lumen_width.inCtx { anatomy := e_UBERON_0001982 }) .neg (.phenotype e_BLN_rbc_wall_contact)
+  evidence := []
+/-- Red cells pressed on the wall have a shorter path to the tissue -/
+def aqa_3_3_4_1_7_m : Statement where
+  id := "aqa-3.3.4.1-7.m"
+  text := "Red cells pressed on the wall have a shorter path to the tissue"
+  claim := .effect e_BLN_rbc_wall_contact .neg (.phenotype e_BLN_diffusion_distance)
+  evidence := []
+/-- There are gaps between the endothelial cells of the capillary wall -/
+def aqa_3_3_4_1_7_n : Statement where
+  id := "aqa-3.3.4.1-7.n"
+  text := "There are gaps between the endothelial cells of the capillary wall"
+  claim := .rel Rel.hasPart e_BLN_capillary_wall e_BLN_endothelial_gap
+  evidence := []
+/-- Fluid leaves the capillary through these gaps -/
+def aqa_3_3_4_1_7_o : Statement where
+  id := "aqa-3.3.4.1-7.o"
+  text := "Fluid leaves the capillary through these gaps"
+  claim := .rel Rel.occursIn e_BLN_capillary_filtration e_BLN_endothelial_gap
+  evidence := []
+/-- Filtration moves fluid across the capillary wall -/
+def aqa_3_3_4_1_7_p : Statement where
+  id := "aqa-3.3.4.1-7.p"
+  text := "Filtration moves fluid across the capillary wall"
+  claim := .rel ⟨.ro, 2342, false⟩ e_BLN_capillary_filtration e_BLN_capillary_wall
+  evidence := []
+/-- Water is filtered out -/
+def aqa_3_3_4_1_7_q : Statement where
+  id := "aqa-3.3.4.1-7.q"
+  text := "Water is filtered out"
+  claim := .rel Rel.hasInput e_BLN_capillary_filtration e_CHEBI_15377
+  evidence := []
+/-- Small solutes are filtered out -/
+def aqa_3_3_4_1_7_r : Statement where
+  id := "aqa-3.3.4.1-7.r"
+  text := "Small solutes are filtered out"
+  claim := .rel Rel.hasInput e_BLN_capillary_filtration e_BLN_small_solute
+  evidence := []
+/-- Blood cells are not filtered out -/
+def aqa_3_3_4_1_7_s : Statement where
+  id := "aqa-3.3.4.1-7.s"
+  text := "Blood cells are not filtered out"
+  claim := .notRel Rel.hasInput e_BLN_capillary_filtration e_CL_0000081
+  evidence := []
+/-- Large plasma proteins are not filtered out -/
+def aqa_3_3_4_1_7_t : Statement where
+  id := "aqa-3.3.4.1-7.t"
+  text := "Large plasma proteins are not filtered out"
+  claim := .notRel Rel.hasInput e_BLN_capillary_filtration e_BLN_plasma_protein
+  evidence := []
+/-- Filtration forms tissue fluid -/
+def aqa_3_3_4_1_7_u : Statement where
+  id := "aqa-3.3.4.1-7.u"
+  text := "Filtration forms tissue fluid"
+  claim := .rel Rel.hasOutput e_BLN_capillary_filtration e_UBERON_0000913
+  evidence := []
+/-- At the arteriole end, blood has a higher hydrostatic pressure than tissue fluid -/
+def aqa_3_3_4_1_7_v : Statement where
+  id := "aqa-3.3.4.1-7.v"
+  text := "At the arteriole end, blood has a higher hydrostatic pressure than tissue fluid"
+  claim := .less e_UBERON_0000913 (e_UBERON_0000178.inCtx { anatomy := e_BLN_capillary_arterial_end }) e_BLN_hydrostatic_pressure
+  evidence := []
+/-- That pressure drives fluid out of the capillary -/
+def aqa_3_3_4_1_7_w : Statement where
+  id := "aqa-3.3.4.1-7.w"
+  text := "That pressure drives fluid out of the capillary"
+  claim := .effect (e_BLN_hydrostatic_pressure.inCtx { anatomy := e_BLN_capillary_arterial_end }) .pos (.process e_BLN_capillary_filtration)
+  evidence := []
+/-- Losing fluid lowers the pressure in the capillary -/
+def aqa_3_3_4_1_7_x : Statement where
+  id := "aqa-3.3.4.1-7.x"
+  text := "Losing fluid lowers the pressure in the capillary"
+  claim := .effect e_BLN_capillary_filtration .neg (.phenotype (e_BLN_hydrostatic_pressure.inCtx { anatomy := e_UBERON_0001982 }))
+  evidence := []
+/-- Blood pressure is lower at the venule end than at the arteriole end -/
+def aqa_3_3_4_1_7_y : Statement where
+  id := "aqa-3.3.4.1-7.y"
+  text := "Blood pressure is lower at the venule end than at the arteriole end"
+  claim := .less (e_UBERON_0000178.inCtx { anatomy := e_BLN_capillary_venous_end }) (e_UBERON_0000178.inCtx { anatomy := e_BLN_capillary_arterial_end }) e_BLN_hydrostatic_pressure
+  evidence := []
+/-- Plasma proteins lower the water potential of the blood -/
+def aqa_3_3_4_1_7_za : Statement where
+  id := "aqa-3.3.4.1-7.za"
+  text := "Plasma proteins lower the water potential of the blood"
+  claim := .effect e_BLN_plasma_protein .neg (.phenotype e_BLN_blood_wp)
+  evidence := []
+/-- At the venule end, blood has a lower water potential than tissue fluid -/
+def aqa_3_3_4_1_7_zb : Statement where
+  id := "aqa-3.3.4.1-7.zb"
+  text := "At the venule end, blood has a lower water potential than tissue fluid"
+  claim := .less (e_UBERON_0000178.inCtx { anatomy := e_BLN_capillary_venous_end }) e_UBERON_0000913 e_BLN_fluid_wp
+  evidence := []
+/-- Water comes back into the capillary by osmosis -/
+def aqa_3_3_4_1_7_zc : Statement where
+  id := "aqa-3.3.4.1-7.zc"
+  text := "Water comes back into the capillary by osmosis"
+  claim := .rel Rel.isA e_BLN_capillary_reabsorption e_BLN_osmosis
+  evidence := []
+/-- This happens at the venule end -/
+def aqa_3_3_4_1_7_zd : Statement where
+  id := "aqa-3.3.4.1-7.zd"
+  text := "This happens at the venule end"
+  claim := .rel Rel.occursIn e_BLN_capillary_reabsorption e_BLN_capillary_venous_end
+  evidence := []
+/-- The water starts in the tissue fluid -/
+def aqa_3_3_4_1_7_ze : Statement where
+  id := "aqa-3.3.4.1-7.ze"
+  text := "The water starts in the tissue fluid"
+  claim := .rel ⟨.ro, 2338, false⟩ e_BLN_capillary_reabsorption e_UBERON_0000913
+  evidence := []
+/-- The water ends up in the blood -/
+def aqa_3_3_4_1_7_zf : Statement where
+  id := "aqa-3.3.4.1-7.zf"
+  text := "The water ends up in the blood"
+  claim := .rel ⟨.ro, 2339, false⟩ e_BLN_capillary_reabsorption e_UBERON_0000178
+  evidence := []
+/-- Leftover tissue fluid drains away -/
+def aqa_3_3_4_1_7_zg : Statement where
+  id := "aqa-3.3.4.1-7.zg"
+  text := "Leftover tissue fluid drains away"
+  claim := .rel ⟨.ro, 2338, false⟩ e_BLN_lymph_drainage e_UBERON_0000913
+  evidence := []
+/-- It drains into lymph vessels -/
+def aqa_3_3_4_1_7_zh : Statement where
+  id := "aqa-3.3.4.1-7.zh"
+  text := "It drains into lymph vessels"
+  claim := .rel ⟨.ro, 2339, false⟩ e_BLN_lymph_drainage e_UBERON_0001473
+  evidence := []
+/-- Lymph comes from tissue fluid -/
+def aqa_3_3_4_1_7_zi : Statement where
+  id := "aqa-3.3.4.1-7.zi"
+  text := "Lymph comes from tissue fluid"
+  claim := .rel ⟨.ro, 1000, false⟩ e_UBERON_0002391 e_UBERON_0000913
+  evidence := []
+/-- Lymph leaves the lymph vessels -/
+def aqa_3_3_4_1_7_zj : Statement where
+  id := "aqa-3.3.4.1-7.zj"
+  text := "Lymph leaves the lymph vessels"
+  claim := .rel ⟨.ro, 2338, false⟩ e_BLN_lymph_return e_UBERON_0001473
+  evidence := []
+/-- Lymph rejoins the blood -/
+def aqa_3_3_4_1_7_zk : Statement where
+  id := "aqa-3.3.4.1-7.zk"
+  text := "Lymph rejoins the blood"
+  claim := .rel ⟨.ro, 2339, false⟩ e_BLN_lymph_return e_UBERON_0000178
+  evidence := []
+/-- Smoking raises cardiovascular risk -/
+def aqa_3_3_4_1_10_a : Statement where
+  id := "aqa-3.3.4.1-10.a"
+  text := "Smoking raises cardiovascular risk"
+  claim := .effect e_BLN_tobacco_smoking .pos (.disease e_MONDO_0004995)
+  evidence := []
+/-- High blood pressure raises cardiovascular risk -/
+def aqa_3_3_4_1_10_b : Statement where
+  id := "aqa-3.3.4.1-10.b"
+  text := "High blood pressure raises cardiovascular risk"
+  claim := .effect e_HP_0000822 .pos (.disease e_MONDO_0004995)
+  evidence := []
+/-- High blood cholesterol raises cardiovascular risk -/
+def aqa_3_3_4_1_10_c : Statement where
+  id := "aqa-3.3.4.1-10.c"
+  text := "High blood cholesterol raises cardiovascular risk"
+  claim := .effect e_HP_0003124 .pos (.disease e_MONDO_0004995)
+  evidence := []
+/-- Obesity raises cardiovascular risk -/
+def aqa_3_3_4_1_10_d : Statement where
+  id := "aqa-3.3.4.1-10.d"
+  text := "Obesity raises cardiovascular risk"
+  claim := .effect e_MONDO_0011122 .pos (.disease e_MONDO_0004995)
+  evidence := []
+/-- Lack of exercise raises cardiovascular risk -/
+def aqa_3_3_4_1_10_e : Statement where
+  id := "aqa-3.3.4.1-10.e"
+  text := "Lack of exercise raises cardiovascular risk"
+  claim := .effect e_BLN_physical_inactivity .pos (.disease e_MONDO_0004995)
+  evidence := []
+/-- Eating much saturated fat raises cardiovascular risk -/
+def aqa_3_3_4_1_10_f : Statement where
+  id := "aqa-3.3.4.1-10.f"
+  text := "Eating much saturated fat raises cardiovascular risk"
+  claim := .effect e_BLN_sat_fat_diet .pos (.disease e_MONDO_0004995)
+  evidence := []
+/-- Eating much salt raises cardiovascular risk -/
+def aqa_3_3_4_1_10_g : Statement where
+  id := "aqa-3.3.4.1-10.g"
+  text := "Eating much salt raises cardiovascular risk"
+  claim := .effect e_BLN_high_salt_diet .pos (.disease e_MONDO_0004995)
+  evidence := []
+/-- Some studies of a risk factor contradict others on the same factor -/
+def aqa_3_3_4_1_10_h : Statement where
+  id := "aqa-3.3.4.1-10.h"
+  text := "Some studies of a risk factor contradict others on the same factor"
+  claim := .quant .some (.rel ⟨.ro, 53, false⟩ e_BLN_cvd_risk_study e_BLN_study_disagreement)
+  evidence := []
+/-- Studies of different sizes are more likely to disagree -/
+def aqa_3_3_4_1_10_i : Statement where
+  id := "aqa-3.3.4.1-10.i"
+  text := "Studies of different sizes are more likely to disagree"
+  claim := .effect e_BLN_sample_size_gap .pos (.phenotype e_BLN_study_disagreement)
+  evidence := []
+/-- Studies with differently representative samples are more likely to disagree -/
+def aqa_3_3_4_1_10_j : Statement where
+  id := "aqa-3.3.4.1-10.j"
+  text := "Studies with differently representative samples are more likely to disagree"
+  claim := .effect e_BLN_representativeness_gap .pos (.phenotype e_BLN_study_disagreement)
+  evidence := []
+/-- Studies of different length are more likely to disagree -/
+def aqa_3_3_4_1_10_k : Statement where
+  id := "aqa-3.3.4.1-10.k"
+  text := "Studies of different length are more likely to disagree"
+  claim := .effect e_BLN_duration_gap .pos (.phenotype e_BLN_study_disagreement)
+  evidence := []
+/-- Studies that measure variables differently are more likely to disagree -/
+def aqa_3_3_4_1_10_l : Statement where
+  id := "aqa-3.3.4.1-10.l"
+  text := "Studies that measure variables differently are more likely to disagree"
+  claim := .effect e_BLN_measurement_gap .pos (.phenotype e_BLN_study_disagreement)
+  evidence := []
+/-- Bigger samples give more reliable conclusions -/
+def aqa_3_3_4_1_10_m : Statement where
+  id := "aqa-3.3.4.1-10.m"
+  text := "Bigger samples give more reliable conclusions"
+  claim := .effect e_BLN_sample_size .pos (.phenotype e_BLN_conclusion_reliability)
+  evidence := []
+/-- More representative samples give more reliable conclusions -/
+def aqa_3_3_4_1_10_n : Statement where
+  id := "aqa-3.3.4.1-10.n"
+  text := "More representative samples give more reliable conclusions"
+  claim := .effect e_BLN_sample_representativeness .pos (.phenotype e_BLN_conclusion_reliability)
+  evidence := []
+/-- Obese people tend to have high blood pressure too -/
+def aqa_3_3_4_1_10_o : Statement where
+  id := "aqa-3.3.4.1-10.o"
+  text := "Obese people tend to have high blood pressure too"
+  claim := .effect e_MONDO_0011122 .pos (.phenotype e_HP_0000822)
+  evidence := []
+/-- Inactivity makes obesity more likely -/
+def aqa_3_3_4_1_10_p : Statement where
+  id := "aqa-3.3.4.1-10.p"
+  text := "Inactivity makes obesity more likely"
+  claim := .effect e_BLN_physical_inactivity .pos (.disease e_MONDO_0011122)
+  evidence := []
+/-- A saturated-fat-rich diet raises blood cholesterol -/
+def aqa_3_3_4_1_10_q : Statement where
+  id := "aqa-3.3.4.1-10.q"
+  text := "A saturated-fat-rich diet raises blood cholesterol"
+  claim := .effect e_BLN_sat_fat_diet .pos (.phenotype e_HP_0003124)
+  evidence := []
+/-- When risk factors cluster, it is harder to pin an effect on one of them -/
+def aqa_3_3_4_1_10_r : Statement where
+  id := "aqa-3.3.4.1-10.r"
+  text := "When risk factors cluster, it is harder to pin an effect on one of them"
+  claim := .effect e_BLN_risk_factor_cooccurrence .neg (.phenotype e_BLN_single_factor_validity)
+  evidence := []
+/-- Allowing for the other factors makes a single-factor conclusion sounder -/
+def aqa_3_3_4_1_10_s : Statement where
+  id := "aqa-3.3.4.1-10.s"
+  text := "Allowing for the other factors makes a single-factor conclusion sounder"
+  claim := .effect e_BLN_confounder_control .pos (.phenotype e_BLN_single_factor_validity)
+  evidence := []
+/-- More independent, reviewed studies that agree make stronger evidence -/
+def aqa_3_3_4_1_10_t : Statement where
+  id := "aqa-3.3.4.1-10.t"
+  text := "More independent, reviewed studies that agree make stronger evidence"
+  claim := .effect e_BLN_agreeing_replication .pos (.phenotype e_BLN_evidence_strength)
+  evidence := []
+/-- Money from a party with a stake can skew a study -/
+def aqa_3_3_4_1_10_u : Statement where
+  id := "aqa-3.3.4.1-10.u"
+  text := "Money from a party with a stake can skew a study"
+  claim := .effect e_BLN_interested_funding .pos (.phenotype e_BLN_study_bias)
+  evidence := []
+/-- A correlation alone does not prove the factor causes the disease -/
+def aqa_3_3_4_1_10_v : Statement where
+  id := "aqa-3.3.4.1-10.v"
+  text := "A correlation alone does not prove the factor causes the disease"
+  claim := .notRel Rel.isA e_BLN_rf_cvd_correlation e_BLN_causal_evidence
+  evidence := []
+/-- In a correlation, a change in one variable comes with a change in the other -/
+def aqa_3_3_4_1_11_a : Statement where
+  id := "aqa-3.3.4.1-11.a"
+  text := "In a correlation, a change in one variable comes with a change in the other"
+  claim := .rel ⟨.ro, 53, false⟩ e_BLN_stat_correlation e_BLN_covariation
+  evidence := []
+/-- A positive correlation is one kind of correlation -/
+def aqa_3_3_4_1_11_b : Statement where
+  id := "aqa-3.3.4.1-11.b"
+  text := "A positive correlation is one kind of correlation"
+  claim := .rel Rel.isA e_BLN_positive_correlation e_BLN_stat_correlation
+  evidence := []
+/-- In a positive correlation the two variables go up together -/
+def aqa_3_3_4_1_11_c : Statement where
+  id := "aqa-3.3.4.1-11.c"
+  text := "In a positive correlation the two variables go up together"
+  claim := .rel ⟨.ro, 53, false⟩ e_BLN_positive_correlation e_BLN_joint_rise
+  evidence := []
+/-- A negative correlation is one kind of correlation -/
+def aqa_3_3_4_1_11_d : Statement where
+  id := "aqa-3.3.4.1-11.d"
+  text := "A negative correlation is one kind of correlation"
+  claim := .rel Rel.isA e_BLN_negative_correlation e_BLN_stat_correlation
+  evidence := []
+/-- In a negative correlation one variable goes up while the other goes down -/
+def aqa_3_3_4_1_11_e : Statement where
+  id := "aqa-3.3.4.1-11.e"
+  text := "In a negative correlation one variable goes up while the other goes down"
+  claim := .rel ⟨.ro, 53, false⟩ e_BLN_negative_correlation e_BLN_opposite_change
+  evidence := []
+/-- Finding a correlation does not by itself show that one variable causes the other to change -/
+def aqa_3_3_4_1_11_f : Statement where
+  id := "aqa-3.3.4.1-11.f"
+  text := "Finding a correlation does not by itself show that one variable causes the other to change"
+  claim := .notRel Rel.hasOutput e_BLN_correlation_analysis e_BLN_causal_evidence
+  evidence := []
+/-- Some correlations have no causal link behind them -/
+def aqa_3_3_4_1_11_g : Statement where
+  id := "aqa-3.3.4.1-11.g"
+  text := "Some correlations have no causal link behind them"
+  claim := .rel Rel.isA e_BLN_noncausal_correlation e_BLN_stat_correlation
+  evidence := []
+/-- Some such correlations arise because a third variable affects both -/
+def aqa_3_3_4_1_11_h : Statement where
+  id := "aqa-3.3.4.1-11.h"
+  text := "Some such correlations arise because a third variable affects both"
+  claim := .quant .some (.rel ⟨.ro, 2507, false⟩ e_BLN_noncausal_correlation e_BLN_confounding_variable)
+  evidence := []
+/-- Some such correlations arise by chance -/
+def aqa_3_3_4_1_11_i : Statement where
+  id := "aqa-3.3.4.1-11.i"
+  text := "Some such correlations arise by chance"
+  claim := .quant .some (.rel ⟨.ro, 2507, false⟩ e_BLN_noncausal_correlation e_BLN_chance_coincidence)
+  evidence := []
+/-- A controlled experiment gives evidence of cause and effect -/
+def aqa_3_3_4_1_11_j : Statement where
+  id := "aqa-3.3.4.1-11.j"
+  text := "A controlled experiment gives evidence of cause and effect"
+  claim := .rel Rel.hasOutput e_BLN_controlled_experiment e_BLN_causal_evidence
+  evidence := []
+/-- A controlled experiment changes just one independent variable -/
+def aqa_3_3_4_1_11_k : Statement where
+  id := "aqa-3.3.4.1-11.k"
+  text := "A controlled experiment changes just one independent variable"
+  claim := .count e_BLN_controlled_experiment e_BLN_independent_variable 1
+  evidence := []
+/-- The independent variable is the one the experimenter changes -/
+def aqa_3_3_4_1_11_l : Statement where
+  id := "aqa-3.3.4.1-11.l"
+  text := "The independent variable is the one the experimenter changes"
+  claim := .rel ⟨.ro, 53, false⟩ e_BLN_independent_variable e_BLN_deliberately_changed
+  evidence := []
+/-- A controlled experiment has control variables -/
+def aqa_3_3_4_1_11_m : Statement where
+  id := "aqa-3.3.4.1-11.m"
+  text := "A controlled experiment has control variables"
+  claim := .rel ⟨.ro, 57, false⟩ e_BLN_controlled_experiment e_BLN_control_variable
+  evidence := []
+/-- Control variables are kept the same throughout -/
+def aqa_3_3_4_1_11_n : Statement where
+  id := "aqa-3.3.4.1-11.n"
+  text := "Control variables are kept the same throughout"
+  claim := .rel ⟨.ro, 53, false⟩ e_BLN_control_variable e_BLN_held_constant
+  evidence := []
+/-- A believable mechanism linking the variables strengthens the case for cause and effect -/
+def aqa_3_3_4_1_11_o : Statement where
+  id := "aqa-3.3.4.1-11.o"
+  text := "A believable mechanism linking the variables strengthens the case for cause and effect"
+  claim := .effect e_BLN_plausible_mechanism .pos (.phenotype e_BLN_causal_evidence)
+  evidence := []
+/-- Xylem vessels are part of the xylem -/
+def aqa_3_3_4_2_1_a : Statement where
+  id := "aqa-3.3.4.2-1.a"
+  text := "Xylem vessels are part of the xylem"
+  claim := .rel Rel.partOf e_BLN_xylem_vessel e_PO_0005352
+  evidence := []
+/-- A xylem vessel is a long hollow tube -/
+def aqa_3_3_4_2_1_b : Statement where
+  id := "aqa-3.3.4.2-1.b"
+  text := "A xylem vessel is a long hollow tube"
+  claim := .rel ⟨.ro, 53, false⟩ e_BLN_xylem_vessel e_BLN_hollow_tube_shape
+  evidence := []
+/-- A xylem vessel is made of vessel element cells -/
+def aqa_3_3_4_2_1_c : Statement where
+  id := "aqa-3.3.4.2-1.c"
+  text := "A xylem vessel is made of vessel element cells"
+  claim := .rel Rel.hasPart e_BLN_xylem_vessel e_BLN_vessel_element
+  evidence := []
+/-- Vessel elements are dead cells -/
+def aqa_3_3_4_2_1_d : Statement where
+  id := "aqa-3.3.4.2-1.d"
+  text := "Vessel elements are dead cells"
+  claim := .rel ⟨.ro, 53, false⟩ e_BLN_vessel_element e_PATO_0001422
+  evidence := []
+/-- A xylem vessel has no end walls between its cells -/
+def aqa_3_3_4_2_1_e : Statement where
+  id := "aqa-3.3.4.2-1.e"
+  text := "A xylem vessel has no end walls between its cells"
+  claim := .notRel Rel.hasPart e_BLN_xylem_vessel e_BLN_vessel_end_wall
+  evidence := []
+/-- Xylem vessel walls contain lignin -/
+def aqa_3_3_4_2_1_f : Statement where
+  id := "aqa-3.3.4.2-1.f"
+  text := "Xylem vessel walls contain lignin"
+  claim := .rel Rel.hasPart e_BLN_xylem_vessel e_CHEBI_6457
+  evidence := []
+/-- Lignin strengthens the vessel walls -/
+def aqa_3_3_4_2_1_g : Statement where
+  id := "aqa-3.3.4.2-1.g"
+  text := "Lignin strengthens the vessel walls"
+  claim := .effect e_CHEBI_6457 .pos (.phenotype e_BLN_vessel_wall_strength)
+  evidence := []
+/-- Xylem vessels carry water -/
+def aqa_3_3_4_2_1_h : Statement where
+  id := "aqa-3.3.4.2-1.h"
+  text := "Xylem vessels carry water"
+  claim := .rel ⟨.ro, 2020, false⟩ e_BLN_xylem_vessel e_CHEBI_15377
+  evidence := []
+/-- Xylem vessels carry mineral ions -/
+def aqa_3_3_4_2_1_i : Statement where
+  id := "aqa-3.3.4.2-1.i"
+  text := "Xylem vessels carry mineral ions"
+  claim := .rel ⟨.ro, 2020, false⟩ e_BLN_xylem_vessel e_CHEBI_36914
+  evidence := []
+/-- Water moves up the plant inside the xylem vessels -/
+def aqa_3_3_4_2_1_j : Statement where
+  id := "aqa-3.3.4.2-1.j"
+  text := "Water moves up the plant inside the xylem vessels"
+  claim := .rel Rel.occursIn e_BLN_xylem_ascent e_BLN_xylem_vessel
+  evidence := []
+/-- Transpiration includes water evaporating from mesophyll cells -/
+def aqa_3_3_4_2_1_k : Statement where
+  id := "aqa-3.3.4.2-1.k"
+  text := "Transpiration includes water evaporating from mesophyll cells"
+  claim := .rel Rel.hasPart e_GO_0010148 (e_BLN_evaporation.inCtx { anatomy := e_PO_0004006 })
+  evidence := []
+/-- Transpiration includes water vapour diffusing out of the leaf -/
+def aqa_3_3_4_2_1_l : Statement where
+  id := "aqa-3.3.4.2-1.l"
+  text := "Transpiration includes water vapour diffusing out of the leaf"
+  claim := .rel Rel.hasPart e_GO_0010148 e_BLN_leaf_vapour_diffusion
+  evidence := []
+/-- The vapour diffuses out through the stomata -/
+def aqa_3_3_4_2_1_m : Statement where
+  id := "aqa-3.3.4.2-1.m"
+  text := "The vapour diffuses out through the stomata"
+  claim := .rel ⟨.ro, 2342, false⟩ e_BLN_leaf_vapour_diffusion e_BLN_leaf_stoma
+  evidence := []
+/-- Losing water by evaporation lowers the water potential of mesophyll cells -/
+def aqa_3_3_4_2_1_n : Statement where
+  id := "aqa-3.3.4.2-1.n"
+  text := "Losing water by evaporation lowers the water potential of mesophyll cells"
+  claim := .effect (e_BLN_evaporation.inCtx { anatomy := e_PO_0004006 }) .neg (.phenotype (e_BLN_water_potential.inCtx { anatomy := e_PO_0004006 }))
+  evidence := []
+/-- Water entering mesophyll cells from the xylem does so by osmosis -/
+def aqa_3_3_4_2_1_o : Statement where
+  id := "aqa-3.3.4.2-1.o"
+  text := "Water entering mesophyll cells from the xylem does so by osmosis"
+  claim := .rel Rel.isA e_BLN_xylem_leaf_osmosis e_BLN_osmosis
+  evidence := []
+/-- Water lost by evaporation draws water in from the xylem, because the cells' water potential falls -/
+def aqa_3_3_4_2_1_p : Statement where
+  id := "aqa-3.3.4.2-1.p"
+  text := "Water lost by evaporation draws water in from the xylem, because the cells' water potential falls"
+  claim := .mediatedBy (e_BLN_evaporation.inCtx { anatomy := e_PO_0004006 }) .pos (.process e_BLN_xylem_leaf_osmosis) (.phenotype (e_BLN_water_potential.inCtx { anatomy := e_PO_0004006 }))
+  evidence := []
+/-- Cohesion of water molecules comes from hydrogen bonds between them -/
+def aqa_3_3_4_2_1_q : Statement where
+  id := "aqa-3.3.4.2-1.q"
+  text := "Cohesion of water molecules comes from hydrogen bonds between them"
+  claim := .rel ⟨.ro, 2507, false⟩ e_BLN_cohesion e_BLN_hydrogen_bond
+  evidence := []
+/-- Water rises in the xylem as an unbroken column -/
+def aqa_3_3_4_2_1_r : Statement where
+  id := "aqa-3.3.4.2-1.r"
+  text := "Water rises in the xylem as an unbroken column"
+  claim := .rel ⟨.ro, 57, false⟩ e_BLN_xylem_ascent e_BLN_water_column
+  evidence := []
+/-- Cohesion between water molecules helps water rise up the xylem -/
+def aqa_3_3_4_2_1_s : Statement where
+  id := "aqa-3.3.4.2-1.s"
+  text := "Cohesion between water molecules helps water rise up the xylem"
+  claim := .effect e_BLN_cohesion .pos (.process e_BLN_xylem_ascent)
+  evidence := []
+/-- Water molecules stick to the xylem walls -/
+def aqa_3_3_4_2_1_t : Statement where
+  id := "aqa-3.3.4.2-1.t"
+  text := "Water molecules stick to the xylem walls"
+  claim := .rel ⟨.ro, 53, false⟩ (e_CHEBI_15377.inCtx { anatomy := e_PO_0005352 }) e_BLN_xylem_adhesion
+  evidence := []
+/-- Adhesion helps hold the water column up -/
+def aqa_3_3_4_2_1_u : Statement where
+  id := "aqa-3.3.4.2-1.u"
+  text := "Adhesion helps hold the water column up"
+  claim := .effect e_BLN_xylem_adhesion .pos (.phenotype e_BLN_column_support)
+  evidence := []
+/-- Water leaving the top of the xylem pulls the column upward through the tension it creates -/
+def aqa_3_3_4_2_1_v : Statement where
+  id := "aqa-3.3.4.2-1.v"
+  text := "Water leaving the top of the xylem pulls the column upward through the tension it creates"
+  claim := .mediatedBy e_BLN_xylem_leaf_osmosis .pos (.process e_BLN_xylem_ascent) (.phenotype e_BLN_xylem_tension)
+  evidence := []
+/-- Water leaving the top of the xylem puts the column under tension -/
+def aqa_3_3_4_2_1_w : Statement where
+  id := "aqa-3.3.4.2-1.w"
+  text := "Water leaving the top of the xylem puts the column under tension"
+  claim := .effect e_BLN_xylem_leaf_osmosis .pos (.phenotype e_BLN_xylem_tension)
+  evidence := []
+/-- Water moving up the xylem is a passive process -/
+def aqa_3_3_4_2_1_x : Statement where
+  id := "aqa-3.3.4.2-1.x"
+  text := "Water moving up the xylem is a passive process"
+  claim := .rel Rel.isA e_BLN_xylem_ascent e_BLN_passive_transport
+  evidence := []
+/-- Moving water up the xylem uses no ATP from the plant -/
+def aqa_3_3_4_2_1_y : Statement where
+  id := "aqa-3.3.4.2-1.y"
+  text := "Moving water up the xylem uses no ATP from the plant"
+  claim := .notRel Rel.hasInput e_BLN_xylem_ascent e_CHEBI_15422
+  evidence := []
+/-- Translocation takes place in the phloem -/
+def aqa_3_3_4_2_2_a : Statement where
+  id := "aqa-3.3.4.2-2.a"
+  text := "Translocation takes place in the phloem"
+  claim := .rel Rel.occursIn e_BLN_plant_translocation e_PO_0005417
+  evidence := []
+/-- Translocation carries organic substances -/
+def aqa_3_3_4_2_2_b : Statement where
+  id := "aqa-3.3.4.2-2.b"
+  text := "Translocation carries organic substances"
+  claim := .rel ⟨.ro, 2020, false⟩ e_BLN_plant_translocation e_CHEBI_50860
+  evidence := []
+/-- Translocation carries sucrose -/
+def aqa_3_3_4_2_2_c : Statement where
+  id := "aqa-3.3.4.2-2.c"
+  text := "Translocation carries sucrose"
+  claim := .rel ⟨.ro, 2020, false⟩ e_BLN_plant_translocation e_CHEBI_17992
+  evidence := []
+/-- Translocation carries amino acids -/
+def aqa_3_3_4_2_2_d : Statement where
+  id := "aqa-3.3.4.2-2.d"
+  text := "Translocation carries amino acids"
+  claim := .rel ⟨.ro, 2020, false⟩ e_BLN_plant_translocation e_CHEBI_33709
+  evidence := []
+/-- Translocation begins at a source -/
+def aqa_3_3_4_2_2_e : Statement where
+  id := "aqa-3.3.4.2-2.e"
+  text := "Translocation begins at a source"
+  claim := .rel ⟨.ro, 2338, false⟩ e_BLN_plant_translocation e_BLN_plant_source
+  evidence := []
+/-- Translocation ends at a sink -/
+def aqa_3_3_4_2_2_f : Statement where
+  id := "aqa-3.3.4.2-2.f"
+  text := "Translocation ends at a sink"
+  claim := .rel ⟨.ro, 2339, false⟩ e_BLN_plant_translocation e_BLN_plant_sink
+  evidence := []
+/-- Sieve tubes are part of the phloem -/
+def aqa_3_3_4_2_2_g : Statement where
+  id := "aqa-3.3.4.2-2.g"
+  text := "Sieve tubes are part of the phloem"
+  claim := .rel Rel.partOf e_BLN_sieve_tube e_PO_0005417
+  evidence := []
+/-- Sucrose is loaded into sieve tubes actively -/
+def aqa_3_3_4_2_2_h : Statement where
+  id := "aqa-3.3.4.2-2.h"
+  text := "Sucrose is loaded into sieve tubes actively"
+  claim := .rel Rel.isA e_BLN_sucrose_loading e_BLN_active_transport
+  evidence := []
+/-- Loading happens at the source -/
+def aqa_3_3_4_2_2_i : Statement where
+  id := "aqa-3.3.4.2-2.i"
+  text := "Loading happens at the source"
+  claim := .rel Rel.occursIn e_BLN_sucrose_loading e_BLN_plant_source
+  evidence := []
+/-- Loading uses ATP from companion cells -/
+def aqa_3_3_4_2_2_j : Statement where
+  id := "aqa-3.3.4.2-2.j"
+  text := "Loading uses ATP from companion cells"
+  claim := .rel Rel.hasInput e_BLN_sucrose_loading (e_CHEBI_15422.inCtx { cellType := e_BLN_companion_cell })
+  evidence := []
+/-- Loading lowers the water potential of the sieve tube sap -/
+def aqa_3_3_4_2_2_k : Statement where
+  id := "aqa-3.3.4.2-2.k"
+  text := "Loading lowers the water potential of the sieve tube sap"
+  claim := .effect e_BLN_sucrose_loading .neg (.phenotype e_BLN_sieve_tube_wp)
+  evidence := []
+/-- Water enters the sieve tube by osmosis -/
+def aqa_3_3_4_2_2_l : Statement where
+  id := "aqa-3.3.4.2-2.l"
+  text := "Water enters the sieve tube by osmosis"
+  claim := .rel Rel.isA e_BLN_sieve_water_entry e_BLN_osmosis
+  evidence := []
+/-- Water enters at the source -/
+def aqa_3_3_4_2_2_m : Statement where
+  id := "aqa-3.3.4.2-2.m"
+  text := "Water enters at the source"
+  claim := .rel Rel.occursIn e_BLN_sieve_water_entry e_BLN_plant_source
+  evidence := []
+/-- That water comes from the xylem -/
+def aqa_3_3_4_2_2_n : Statement where
+  id := "aqa-3.3.4.2-2.n"
+  text := "That water comes from the xylem"
+  claim := .rel ⟨.ro, 2338, false⟩ e_BLN_sieve_water_entry e_PO_0005352
+  evidence := []
+/-- Lower sap water potential draws in more water -/
+def aqa_3_3_4_2_2_o : Statement where
+  id := "aqa-3.3.4.2-2.o"
+  text := "Lower sap water potential draws in more water"
+  claim := .effect e_BLN_sieve_tube_wp .neg (.process e_BLN_sieve_water_entry)
+  evidence := []
+/-- Water entry raises the hydrostatic pressure in the sieve tube -/
+def aqa_3_3_4_2_2_p : Statement where
+  id := "aqa-3.3.4.2-2.p"
+  text := "Water entry raises the hydrostatic pressure in the sieve tube"
+  claim := .effect e_BLN_sieve_water_entry .pos (.phenotype e_BLN_sieve_tube_pressure)
+  evidence := []
+/-- More sucrose in the sap draws in water and so raises the pressure, the link the mass flow model relies on -/
+def aqa_3_3_4_2_4_a : Statement where
+  id := "aqa-3.3.4.2-4.a"
+  text := "More sucrose in the sap draws in water and so raises the pressure, the link the mass flow model relies on"
+  claim := .mediatedBy e_BLN_sucrose_concentration .pos (.phenotype e_BLN_sieve_tube_pressure) (.process e_BLN_sieve_water_entry)
+  evidence := []
+/-- Sucrose is taken out of the sieve tubes at a sink -/
+def aqa_3_3_4_2_2_q : Statement where
+  id := "aqa-3.3.4.2-2.q"
+  text := "Sucrose is taken out of the sieve tubes at a sink"
+  claim := .rel Rel.occursIn e_BLN_sucrose_unloading e_BLN_plant_sink
+  evidence := []
+/-- Some unloaded sucrose is used in respiration -/
+def aqa_3_3_4_2_2_r : Statement where
+  id := "aqa-3.3.4.2-2.r"
+  text := "Some unloaded sucrose is used in respiration"
+  claim := .quant .some (.rel ⟨.ro, 2413, false⟩ e_BLN_sucrose_unloading e_GO_0045333)
+  evidence := []
+/-- Some unloaded sucrose is stored as starch -/
+def aqa_3_3_4_2_2_s : Statement where
+  id := "aqa-3.3.4.2-2.s"
+  text := "Some unloaded sucrose is stored as starch"
+  claim := .quant .some (.rel ⟨.ro, 2413, false⟩ e_BLN_sucrose_unloading e_GO_0019252)
+  evidence := []
+/-- Unloading raises the water potential of the sap -/
+def aqa_3_3_4_2_2_t : Statement where
+  id := "aqa-3.3.4.2-2.t"
+  text := "Unloading raises the water potential of the sap"
+  claim := .effect e_BLN_sucrose_unloading .pos (.phenotype e_BLN_sieve_tube_wp)
+  evidence := []
+/-- Water leaves the sieve tube by osmosis -/
+def aqa_3_3_4_2_2_u : Statement where
+  id := "aqa-3.3.4.2-2.u"
+  text := "Water leaves the sieve tube by osmosis"
+  claim := .rel Rel.isA e_BLN_sieve_water_exit e_BLN_osmosis
+  evidence := []
+/-- Water leaves at the sink -/
+def aqa_3_3_4_2_2_v : Statement where
+  id := "aqa-3.3.4.2-2.v"
+  text := "Water leaves at the sink"
+  claim := .rel Rel.occursIn e_BLN_sieve_water_exit e_BLN_plant_sink
+  evidence := []
+/-- Higher sap water potential lets water leave -/
+def aqa_3_3_4_2_2_w : Statement where
+  id := "aqa-3.3.4.2-2.w"
+  text := "Higher sap water potential lets water leave"
+  claim := .effect e_BLN_sieve_tube_wp .pos (.process e_BLN_sieve_water_exit)
+  evidence := []
+/-- Water loss lowers the hydrostatic pressure -/
+def aqa_3_3_4_2_2_x : Statement where
+  id := "aqa-3.3.4.2-2.x"
+  text := "Water loss lowers the hydrostatic pressure"
+  claim := .effect e_BLN_sieve_water_exit .neg (.phenotype e_BLN_sieve_tube_pressure)
+  evidence := []
+/-- Mass flow happens in the phloem -/
+def aqa_3_3_4_2_2_y : Statement where
+  id := "aqa-3.3.4.2-2.y"
+  text := "Mass flow happens in the phloem"
+  claim := .rel Rel.occursIn e_BLN_phloem_mass_flow e_PO_0005417
+  evidence := []
+/-- Mass flow moves the phloem sap as a whole -/
+def aqa_3_3_4_2_2_za : Statement where
+  id := "aqa-3.3.4.2-2.za"
+  text := "Mass flow moves the phloem sap as a whole"
+  claim := .rel ⟨.ro, 2020, false⟩ e_BLN_phloem_mass_flow e_BLN_phloem_sap
+  evidence := []
+/-- Mass flow starts at the source -/
+def aqa_3_3_4_2_2_zb : Statement where
+  id := "aqa-3.3.4.2-2.zb"
+  text := "Mass flow starts at the source"
+  claim := .rel ⟨.ro, 2338, false⟩ e_BLN_phloem_mass_flow e_BLN_plant_source
+  evidence := []
+/-- Mass flow ends at the sink -/
+def aqa_3_3_4_2_2_zc : Statement where
+  id := "aqa-3.3.4.2-2.zc"
+  text := "Mass flow ends at the sink"
+  claim := .rel ⟨.ro, 2339, false⟩ e_BLN_phloem_mass_flow e_BLN_plant_sink
+  evidence := []
+/-- Hydrostatic pressure is lower in sieve tubes at a sink than at a source -/
+def aqa_3_3_4_2_2_zd : Statement where
+  id := "aqa-3.3.4.2-2.zd"
+  text := "Hydrostatic pressure is lower in sieve tubes at a sink than at a source"
+  claim := .less (e_BLN_sieve_tube.inCtx { anatomy := e_BLN_plant_sink }) (e_BLN_sieve_tube.inCtx { anatomy := e_BLN_plant_source }) e_BLN_sieve_tube_pressure
+  evidence := []
+/-- Bark contains phloem -/
+def aqa_3_3_4_2_2_ze : Statement where
+  id := "aqa-3.3.4.2-2.ze"
+  text := "Bark contains phloem"
+  claim := .rel Rel.hasPart e_BLN_plant_bark e_PO_0005417
+  evidence := []
+/-- Ringing takes away phloem from the stem -/
+def aqa_3_3_4_2_2_zf : Statement where
+  id := "aqa-3.3.4.2-2.zf"
+  text := "Ringing takes away phloem from the stem"
+  claim := .effect e_BLN_ring_removal .neg (.amount (e_PO_0005417.inCtx { anatomy := e_PO_0009047 }))
+  evidence := []
+/-- Sugars build up above the ring -/
+def aqa_3_3_4_2_2_zg : Statement where
+  id := "aqa-3.3.4.2-2.zg"
+  text := "Sugars build up above the ring"
+  claim := .effect e_BLN_ring_removal .pos (.phenotype (e_BLN_sugar_concentration.inCtx { anatomy := e_BLN_above_ring }))
+  evidence := []
+/-- Sugar piles up above the ring because the phloem there has gone -/
+def aqa_3_3_4_2_4_b : Statement where
+  id := "aqa-3.3.4.2-4.b"
+  text := "Sugar piles up above the ring because the phloem there has gone"
+  claim := .mediatedBy e_BLN_ring_removal .pos (.phenotype (e_BLN_sugar_concentration.inCtx { anatomy := e_BLN_above_ring })) (.amount (e_PO_0005417.inCtx { anatomy := e_PO_0009047 }))
+  evidence := []
+/-- The tissue below the ring gets less sugar -/
+def aqa_3_3_4_2_2_zh : Statement where
+  id := "aqa-3.3.4.2-2.zh"
+  text := "The tissue below the ring gets less sugar"
+  claim := .effect e_BLN_ring_removal .neg (.phenotype (e_BLN_sugar_concentration.inCtx { anatomy := e_BLN_below_ring }))
+  evidence := []
+/-- The stem swells above the ring -/
+def aqa_3_3_4_2_4_c : Statement where
+  id := "aqa-3.3.4.2-4.c"
+  text := "The stem swells above the ring"
+  claim := .effect e_BLN_ring_removal .pos (.phenotype (e_BLN_stem_swelling.inCtx { anatomy := e_BLN_above_ring }))
+  evidence := []
+/-- Ringing blocks translocation -/
+def aqa_3_3_4_2_4_d : Statement where
+  id := "aqa-3.3.4.2-4.d"
+  text := "Ringing blocks translocation"
+  claim := .effect e_BLN_ring_removal .neg (.process e_BLN_plant_translocation)
+  evidence := []
+/-- Ringing leaves the xylem of the stem in place -/
+def aqa_3_3_4_2_4_e : Statement where
+  id := "aqa-3.3.4.2-4.e"
+  text := "Ringing leaves the xylem of the stem in place"
+  claim := .noEffect e_BLN_ring_removal (.amount (e_PO_0005352.inCtx { anatomy := e_PO_0009047 }))
+  evidence := []
+/-- Translocation of sugars does not happen in the xylem -/
+def aqa_3_3_4_2_4_f : Statement where
+  id := "aqa-3.3.4.2-4.f"
+  text := "Translocation of sugars does not happen in the xylem"
+  claim := .notRel Rel.occursIn e_BLN_plant_translocation e_PO_0005352
+  evidence := []
+/-- A leaf given radioactive carbon dioxide makes labelled sugar -/
+def aqa_3_3_4_2_2_zi : Statement where
+  id := "aqa-3.3.4.2-2.zi"
+  text := "A leaf given radioactive carbon dioxide makes labelled sugar"
+  claim := .rel ⟨.ro, 2587, false⟩ (e_GO_0015979.inCtx { anatomy := e_PO_0025034, condition := some (.environment e_BLN_c14_co2) }) e_BLN_labelled_sugar
+  evidence := []
+/-- The labelled sugar leaves the leaf by translocation -/
+def aqa_3_3_4_2_2_zj : Statement where
+  id := "aqa-3.3.4.2-2.zj"
+  text := "The labelled sugar leaves the leaf by translocation"
+  claim := .rel Rel.isA e_BLN_labelled_sugar_movement e_BLN_plant_translocation
+  evidence := []
+/-- That movement carries the labelled sugar -/
+def aqa_3_3_4_2_2_zk : Statement where
+  id := "aqa-3.3.4.2-2.zk"
+  text := "That movement carries the labelled sugar"
+  claim := .rel ⟨.ro, 2020, false⟩ e_BLN_labelled_sugar_movement e_BLN_labelled_sugar
+  evidence := []
+/-- The labelled sugar moves in the phloem -/
+def aqa_3_3_4_2_2_zl : Statement where
+  id := "aqa-3.3.4.2-2.zl"
+  text := "The labelled sugar moves in the phloem"
+  claim := .rel Rel.occursIn e_BLN_labelled_sugar_movement e_PO_0005417
+  evidence := []
+/-- It starts in the leaf -/
+def aqa_3_3_4_2_4_g : Statement where
+  id := "aqa-3.3.4.2-4.g"
+  text := "It starts in the leaf"
+  claim := .rel ⟨.ro, 2338, false⟩ e_BLN_labelled_sugar_movement e_PO_0025034
+  evidence := []
+/-- It ends at a sink -/
+def aqa_3_3_4_2_4_h : Statement where
+  id := "aqa-3.3.4.2-4.h"
+  text := "It ends at a sink"
+  claim := .rel ⟨.ro, 2339, false⟩ e_BLN_labelled_sugar_movement e_BLN_plant_sink
+  evidence := []
+/-- Leaves are mostly sources of sugar -/
+def aqa_3_3_4_2_4_i : Statement where
+  id := "aqa-3.3.4.2-4.i"
+  text := "Leaves are mostly sources of sugar"
+  claim := .quant .most (.rel Rel.isA e_PO_0025034 e_BLN_plant_source)
+  evidence := []
+/-- Autoradiography shows where the radioactivity is as time passes -/
+def aqa_3_3_4_2_2_zm : Statement where
+  id := "aqa-3.3.4.2-2.zm"
+  text := "Autoradiography shows where the radioactivity is as time passes"
+  claim := .rel ⟨.ro, 9006, false⟩ e_BLN_autoradiography e_BLN_radioactivity_position
+  evidence := []
+/-- Phloem sap holds less sucrose near a sink than near a source -/
+def aqa_3_3_4_2_4_j : Statement where
+  id := "aqa-3.3.4.2-4.j"
+  text := "Phloem sap holds less sucrose near a sink than near a source"
+  claim := .less (e_BLN_phloem_sap.inCtx { anatomy := e_BLN_plant_sink }) (e_BLN_phloem_sap.inCtx { anatomy := e_BLN_plant_source }) e_BLN_sucrose_concentration
+  evidence := []
+/-- More sucrose lowers the sap water potential, as the mass flow model needs -/
+def aqa_3_3_4_2_4_k : Statement where
+  id := "aqa-3.3.4.2-4.k"
+  text := "More sucrose lowers the sap water potential, as the mass flow model needs"
+  claim := .effect e_BLN_sucrose_concentration .neg (.phenotype e_BLN_sieve_tube_wp)
+  evidence := []
+/-- Solutes in the phloem can move at different speeds -/
+def aqa_3_3_4_2_4_l : Statement where
+  id := "aqa-3.3.4.2-4.l"
+  text := "Solutes in the phloem can move at different speeds"
+  claim := .quant .some (.rel ⟨.ro, 2426, false⟩ e_BLN_phloem_solute e_BLN_solute_speed)
+  evidence := []
+/-- Solutes in the phloem can move in different directions -/
+def aqa_3_3_4_2_4_m : Statement where
+  id := "aqa-3.3.4.2-4.m"
+  text := "Solutes in the phloem can move in different directions"
+  claim := .quant .some (.rel ⟨.ro, 2426, false⟩ e_BLN_phloem_solute e_BLN_solute_direction)
+  evidence := []
+/-- Mass flow would move all solutes together at one speed and one way -/
+def aqa_3_3_4_2_4_n : Statement where
+  id := "aqa-3.3.4.2-4.n"
+  text := "Mass flow would move all solutes together at one speed and one way"
+  claim := .rel ⟨.ro, 53, false⟩ e_BLN_phloem_mass_flow e_BLN_uniform_flow
+  evidence := []
+/-- Mass flow cannot produce differences in solute speed or direction -/
+def aqa_3_3_4_2_4_o : Statement where
+  id := "aqa-3.3.4.2-4.o"
+  text := "Mass flow cannot produce differences in solute speed or direction"
+  claim := .noEffect e_BLN_phloem_mass_flow (.phenotype e_BLN_solute_movement_differences)
+  evidence := []
+/-- A correlation links two variables -/
+def aqa_3_3_4_2_3_a : Statement where
+  id := "aqa-3.3.4.2-3.a"
+  text := "A correlation links two variables"
+  claim := .count e_BLN_correlation e_BLN_measured_variable 2
+  evidence := []
+/-- In a correlation, a change in one variable goes with a change in the other -/
+def aqa_3_3_4_2_3_b : Statement where
+  id := "aqa-3.3.4.2-3.b"
+  text := "In a correlation, a change in one variable goes with a change in the other"
+  claim := .rel ⟨.ro, 53, false⟩ e_BLN_correlation e_BLN_covariation
+  evidence := []
+/-- A positive correlation is a correlation -/
+def aqa_3_3_4_2_3_c : Statement where
+  id := "aqa-3.3.4.2-3.c"
+  text := "A positive correlation is a correlation"
+  claim := .rel Rel.isA e_BLN_positive_correlation e_BLN_correlation
+  evidence := []
+/-- In a positive correlation both variables go up together -/
+def aqa_3_3_4_2_3_d : Statement where
+  id := "aqa-3.3.4.2-3.d"
+  text := "In a positive correlation both variables go up together"
+  claim := .rel ⟨.ro, 53, false⟩ e_BLN_positive_correlation e_BLN_both_rise
+  evidence := []
+/-- A negative correlation is a correlation -/
+def aqa_3_3_4_2_3_e : Statement where
+  id := "aqa-3.3.4.2-3.e"
+  text := "A negative correlation is a correlation"
+  claim := .rel Rel.isA e_BLN_negative_correlation e_BLN_correlation
+  evidence := []
+/-- A correlation does not prove causation -/
+def aqa_3_3_4_2_3_f : Statement where
+  id := "aqa-3.3.4.2-3.f"
+  text := "A correlation does not prove causation"
+  claim := .notRel Rel.isA e_BLN_correlation e_BLN_proof_of_cause
+  evidence := []
+/-- Some correlations come from a third variable acting on both -/
+def aqa_3_3_4_2_3_g : Statement where
+  id := "aqa-3.3.4.2-3.g"
+  text := "Some correlations come from a third variable acting on both"
+  claim := .quant .some (.rel ⟨.ro, 2507, false⟩ e_BLN_correlation e_BLN_third_variable)
+  evidence := []
+/-- Some correlations arise by chance -/
+def aqa_3_3_4_2_3_h : Statement where
+  id := "aqa-3.3.4.2-3.h"
+  text := "Some correlations arise by chance"
+  claim := .quant .some (.rel ⟨.ro, 2507, false⟩ e_BLN_correlation e_BLN_chance_coincidence)
+  evidence := []
+/-- A correlation due to a third variable is no causal link between the two -/
+def aqa_3_3_4_2_3_i : Statement where
+  id := "aqa-3.3.4.2-3.i"
+  text := "A correlation due to a third variable is no causal link between the two"
+  claim := .notRel Rel.isA (e_BLN_correlation.refine ⟨.ro, 2507, false⟩ e_BLN_third_variable) e_BLN_causal_relationship
+  evidence := []
+/-- A correlation due to chance is no causal link -/
+def aqa_3_3_4_2_3_j : Statement where
+  id := "aqa-3.3.4.2-3.j"
+  text := "A correlation due to chance is no causal link"
+  claim := .notRel Rel.isA (e_BLN_correlation.refine ⟨.ro, 2507, false⟩ e_BLN_chance_coincidence) e_BLN_causal_relationship
+  evidence := []
+/-- Every other variable is held constant -/
+def aqa_3_3_4_2_3_k : Statement where
+  id := "aqa-3.3.4.2-3.k"
+  text := "Every other variable is held constant"
+  claim := .rel ⟨.ro, 53, false⟩ e_BLN_controlled_experiment e_BLN_other_vars_constant
+  evidence := []
+/-- Such an experiment tests for cause and effect -/
+def aqa_3_3_4_2_3_l : Statement where
+  id := "aqa-3.3.4.2-3.l"
+  text := "Such an experiment tests for cause and effect"
+  claim := .rel ⟨.ro, 9006, false⟩ e_BLN_controlled_experiment e_BLN_causal_relationship
+  evidence := []
+/-- A known mechanism strengthens the case for cause and effect -/
+def aqa_3_3_4_2_3_m : Statement where
+  id := "aqa-3.3.4.2-3.m"
+  text := "A known mechanism strengthens the case for cause and effect"
+  claim := .effect e_BLN_known_mechanism .pos (.phenotype e_BLN_causal_support)
+  evidence := []
+/-- A higher metabolic rate needs a faster supply of oxygen and respiratory substrate per mass -/
+def aqa_3_3_1_3_p : Statement where
+  id := "aqa-3.3.1-3.p"
+  text := "A higher metabolic rate needs a faster supply of oxygen and respiratory substrate per mass"
+  claim := .effect e_BLN_specific_metabolic_rate .pos (.phenotype e_BLN_o2_supply_per_mass)
+  evidence := []
 
 end BioLean.ALevel.AQA33
