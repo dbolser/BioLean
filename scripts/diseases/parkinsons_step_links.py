@@ -1,0 +1,203 @@
+"""G3.16a, b: the DisMech step links that would cover Parkinson's uncovered steps, as a links file.
+
+Parkinson's model is program 12's hand-built chain (`BioLean/Stress/Parkinsons`), not the DisMech skeleton, so the
+skeleton's links cannot be searched as they stand (as `skeleton_links.py` does for type 2 diabetes): an end that is
+already a model step must be the model's entity, or the new statements never chain onto the stated ones. This script
+takes the links `stepout_imports.py` found on each uncovered step's shortest path (`fills_steps` set in
+`data/evidence/parkinsons/stepout_imports.tsv`), G3.16b's 5 upstream links on the REM sleep and baroreflex chains, and
+2 hand-written symptom links that end those chains at a checklist symptom, and writes:
+
+* `data/evidence/parkinsons_step_links.json`, the links file for `link_evidence.py` (`"need": 2`, DisMech's
+  supporting PMIDs as seeds, `checklist` "symptoms" on a link that ends at a checklist symptom);
+* `BioLean/Stress/Parkinsons/StepEntities.lean`, one entity per new step, with the skeleton's grounding;
+* a mapping row per new step in `data/diseases/mappings/parkinsons.tsv`, so `g3.py` finds it.
+
+Signs: an end is "normal sense" when its entity is the function the step loses (the model's oxidative phosphorylation
+for mitochondrial dysfunction; a GO-grounded step named for a failure, as tight junction organization for tight junction
+protein loss). A claim reads "lowers" when exactly one end is normal sense. `skeleton_links.flipped` is not used: it
+flips local steps named for a dysregulation ("LRRK2 GTPase Domain Dysregulation"), whose local label says the disorder.
+
+    uv run python scripts/diseases/parkinsons_step_links.py
+"""
+from __future__ import annotations
+
+import csv
+import json
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from skeleton_links import label_of, load, meaning  # noqa: E402
+
+ROOT = Path(__file__).resolve().parents[2]
+STEPOUT = ROOT / "data" / "evidence" / "parkinsons" / "stepout_imports.tsv"
+OUT = ROOT / "data" / "evidence" / "parkinsons_step_links.json"
+ENTITIES = ROOT / "BioLean" / "Stress" / "Parkinsons" / "StepEntities.lean"
+MAPPING = ROOT / "data" / "diseases" / "mappings" / "parkinsons.tsv"
+STEPS = ROOT / "data" / "diseases" / "checklists" / "parkinsons" / "steps.tsv"
+
+# G3.16b: upstream links on the REM sleep and baroreflex chains, which `fills_steps` leaves out.
+UPSTREAM = [
+    "pontineTegmentalAlphaSynucleinPathology__lossOfDescendingDriveToInhibitoryPremotorNeurons",
+    "lossOfDescendingDriveToInhibitoryPremotorNeurons__remSleepMuscleAtoniaLoss",
+    "cardiacAndVascularSympatheticNoradrenergicDenervation__deficientNorepinephrineReleaseOnStanding",
+    "intermediolateralNucleusPreganglionicNeuronLoss__deficientNorepinephrineReleaseOnStanding",
+    "deficientNorepinephrineReleaseOnStanding__failureOfBaroreflexMediatedVasoconstriction",
+]
+
+# The labels of the model's normal-sense entities, for the claim's text.
+MODEL_LABELS = {"striatalDopamine": "striatal dopaminergic transmission", "oxPhos": "oxidative phosphorylation",
+                "autophagy": "autophagy", "synapticVesicleCycle": "synaptic vesicle cycle"}
+# Steps already in the model: skeleton ident to (model entity, normal sense).
+MODEL_STEPS = {
+    "s_dopaminergicNeuronLoss": ("nigralNeuronLoss", False),
+    "s_striatalDopamineDeficiency": ("striatalDopamine", True),
+    "s_basalGangliaCircuitDysfunction": ("circuitDysfunction", False),
+    "s_alphaSynucleinAggregation": ("inclusionAssembly", False),
+    "s_mitochondrialDysfunction": ("oxPhos", True),
+    "s_neuroinflammation": ("neuroinflammation", False),
+    "s_autophagyLysosomePathwayDysfunction": ("autophagy", True),
+    "s_oxidativeStress": ("oxidativeStress", False),
+    "s_synapticDysfunction": ("synapticVesicleCycle", True),
+}
+# New steps whose GO grounding is the function the step names the loss of.
+NORMAL_SENSE = {
+    "s_intestinalTightJunctionProteinLoss",  # tight junction organization
+    "s_pp2aPhosphataseActivationFailure",  # protein serine/threonine phosphatase activity
+    "s_deficientNorepinephrineReleaseOnStanding",  # norepinephrine secretion
+    "s_failureOfBaroreflexMediatedVasoconstriction",  # vasoconstriction in the baroreceptor response
+}
+# Checklist symptoms the links end at (HPO id to the model's entity). DisMech's dysphagia is oropharyngeal
+# (HP:0200136); the checklist's is dysphagia (HP:0002015), its parent.
+SYMPTOMS = {
+    "p_depression": ("depression", "HP:0000716"), "p_anxiety": ("anxiety", "HP:0000739"),
+    "p_hallucinations": ("hallucinations", "HP:0000738"), "p_constipation": ("constipation", "HP:0002019"),
+    "p_dysphagia": ("dysphagia", "HP:0002015"),
+}
+TARGET_OF_KIND = {"process": "process", "phenotype": "phenotype", "function": "activity"}
+
+# G3.16b: the two hand links that end the REM sleep and baroreflex chains at a checklist symptom.
+HAND = [
+    {
+        "id": "remSleepMuscleAtoniaLoss__sleepDisturbance",
+        "source": "s_remSleepMuscleAtoniaLoss", "symptom": ("sleepDisturbance", "Sleep disturbance"),
+        "meaning": "In Parkinson's disease, loss of the normal muscle atonia of REM sleep (REM sleep without atonia) "
+                   "causes disturbed sleep: dream enactment, REM sleep behaviour disorder, sleep fragmentation or "
+                   "injury during sleep. The quote must name the loss of REM atonia (or REM sleep without atonia) and "
+                   "a sleep disturbance (REM sleep behaviour disorder counts), and say that the first causes, "
+                   "produces or underlies the second. A list of Parkinson's sleep problems alone is not the link.",
+    },
+    {
+        "id": "failureOfBaroreflexMediatedVasoconstriction__autonomicDysfunction",
+        "source": "s_failureOfBaroreflexMediatedVasoconstriction",
+        "symptom": ("autonomicDysfunction", "Abnormal autonomic nervous system physiology"),
+        "meaning": "In Parkinson's disease, failure of baroreflex-mediated vasoconstriction (the sympathetic "
+                   "vasoconstrictor response to standing or a fall in blood pressure) causes autonomic failure, "
+                   "such as neurogenic orthostatic hypotension. The quote must name the baroreflex (or its "
+                   "sympathetic vasoconstrictor arm) and an autonomic disorder or orthostatic hypotension, and say "
+                   "that the first causes or underlies the second. A list of autonomic features alone is not the link.",
+    },
+]
+
+
+def read_tsv(path: Path) -> list[dict[str, str]]:
+    with open(path, newline="", encoding="utf-8") as f:
+        return list(csv.DictReader(f, delimiter="\t"))
+
+
+def lean_name(ident: str) -> str:
+    return ident.removeprefix("s_")
+
+
+def end(node) -> tuple[str, str, bool, str]:
+    """(Lean entity, target kind, normal sense, text) of a link end."""
+    if node.ident in MODEL_STEPS:
+        ent, normal = MODEL_STEPS[node.ident]
+        kind = "phenotype" if ent in {"nigralNeuronLoss", "circuitDysfunction", "oxidativeStress"} else "process"
+        return ent, kind, normal, MODEL_LABELS[ent] if normal else node.name.lower()
+    if node.ident in SYMPTOMS:
+        return SYMPTOMS[node.ident][0], "phenotype", False, node.name.lower()
+    normal = node.ident in NORMAL_SENSE
+    return lean_name(node.ident), TARGET_OF_KIND[node.kind], normal, label_of(node) if normal else node.name.lower()
+
+
+def main() -> None:
+    sk = load("parkinsons")
+    by_id = {link.ident: link for link in sk.links}
+    nodes = {n.ident: n for link in sk.links for n in (link.source, link.target)}
+    wanted = [r["link"] for r in read_tsv(STEPOUT) if r["fills_steps"]] + UPSTREAM
+    old = {x["id"]: x for x in json.loads(OUT.read_text(encoding="utf-8"))["links"]} if OUT.exists() else {}
+    links, new_steps = [], {}
+    for ident in wanted:
+        link = by_id[ident]
+        (a, _, an, at), (t, tk, tn, tt) = end(link.source), end(link.target)
+        for node in (link.source, link.target):
+            if node.node_kind == "step" and node.ident not in MODEL_STEPS:
+                new_steps[node.ident] = node
+        neg = an != tn
+        links.append({
+            "id": ident,
+            **({"checklist": "symptoms"} if link.target.ident in SYMPTOMS else {}),
+            "agent": link.source.name, "effect": "raises", "target": link.target.name,
+            "meaning": old.get(ident, {}).get("meaning") or meaning("Parkinson's disease", link.source.name,
+                                                                    link.target.name),
+            "seed_pmids": list(dict.fromkeys(str(p) for p, pol, _ in link.candidates if pol == "supports")),
+            "lean": {"name": "st_" + ident.replace("__", "_"), "text": f"{at} {'lowers' if neg else 'raises'} {tt}",
+                     "claim": f".effect {a} .{'neg' if neg else 'pos'} (.{tk} {t})"},
+            "need": 2,
+        })
+    for h in HAND:
+        node = nodes[h["source"]]
+        a, _, an, at = end(node)
+        ent, label = h["symptom"]
+        links.append({
+            "id": h["id"], "checklist": "symptoms", "agent": node.name, "effect": "raises", "target": label,
+            "meaning": old.get(h["id"], {}).get("meaning") or h["meaning"], "seed_pmids": [],
+            "lean": {"name": "st_" + h["id"].replace("__", "_"),
+                     "text": f"{at} {'lowers' if an else 'raises'} {label.lower()}",
+                     "claim": f".effect {a} .{'neg' if an else 'pos'} (.phenotype {ent})"},
+            "need": 2,
+        })
+    OUT.write_text(json.dumps({
+        "_about": "G3.16a, b: Parkinson's DisMech step links on each uncovered step's shortest path to a covered step "
+                  "or checklist symptom (stepout_imports.tsv, fills_steps), the 5 upstream links on the REM sleep and "
+                  "baroreflex chains, and 2 hand links ending those chains at a checklist symptom. Written by "
+                  "scripts/diseases/parkinsons_step_links.py; `meaning` may be edited by hand. Ends that are model "
+                  "steps are the model's entities (BioLean/Stress/Parkinsons/Entities.lean); new steps are in "
+                  "StepEntities.lean. Seeds are DisMech's cited PMIDs. 2 sound papers a link (G3's bar).",
+        "context": "Parkinson's disease",
+        "lean": {"imports": ["BioLean", "BioLean.Stress.Parkinsons.StepEntities"],
+                 "namespace": "BioLean.Stress.Parkinsons"},
+        "links": links,
+    }, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+
+    defs = []
+    for ident, node in new_steps.items():
+        defs.append(f"def {lean_name(ident)} : Entity .{node.kind} := {node.lean}")
+    ENTITIES.write_text("\n".join([
+        "import BioLean", "import BioLean.Stress.Parkinsons.SymptomEntities", "",
+        "/-! Rendered by `scripts/diseases/parkinsons_step_links.py` from DisMech's Parkinson's skeleton "
+        "(`BioLean/Lib/Diseases/Parkinsons.lean`). Do not edit by hand.",
+        "The DisMech steps G3.16a, b search links for that program 12's model does not hold, with the skeleton's "
+        "grounding. -/", "",
+        "namespace BioLean.Stress.Parkinsons", "", *defs, "", "end BioLean.Stress.Parkinsons", "",
+    ]), encoding="utf-8")
+
+    index = {r["name"]: r["step_index"] for r in read_tsv(STEPS)}
+    rows = read_tsv(MAPPING)
+    have = {(r["checklist"], r["item_id"]) for r in rows}
+    with open(MAPPING, "a", newline="", encoding="utf-8") as f:
+        w = csv.writer(f, delimiter="\t", lineterminator="\n")
+        for ident, node in new_steps.items():
+            idx = index[node.name]
+            if ("steps", idx) not in have:
+                # by entity name only: a curie would also match a model entity of the same term (three steps are
+                # inclusion body assembly in a context, as alpha-synuclein aggregation is without one)
+                w.writerow(["steps", idx, node.name, lean_name(ident), "",
+                            f"DisMech step {idx}; G3.16a, b (StepEntities.lean, skeleton grounding {node.curie})"])
+    print(f"{OUT.relative_to(ROOT)}: {len(links)} links "
+          f"({sum('.neg' in x['lean']['claim'] for x in links)} lowers); {len(new_steps)} new steps")
+
+
+if __name__ == "__main__":
+    main()

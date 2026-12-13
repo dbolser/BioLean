@@ -1,0 +1,477 @@
+{
+ "_about": "G3.16a, b: Parkinson's DisMech step links on each uncovered step's shortest path to a covered step or checklist symptom (stepout_imports.tsv, fills_steps), the 5 upstream links on the REM sleep and baroreflex chains, and 2 hand links ending those chains at a checklist symptom. Written by scripts/diseases/parkinsons_step_links.py; `meaning` may be edited by hand. Ends that are model steps are the model's entities (BioLean/Stress/Parkinsons/Entities.lean); new steps are in StepEntities.lean. Seeds are DisMech's cited PMIDs. 2 sound papers a link (G3's bar).",
+ "context": "Parkinson's disease",
+ "lean": {
+  "imports": [
+   "BioLean",
+   "BioLean.Stress.Parkinsons.StepEntities"
+  ],
+  "namespace": "BioLean.Stress.Parkinsons"
+ },
+ "links": [
+  {
+   "id": "mitochondrialDysfunction__dopaminergicNeuronLoss",
+   "agent": "Mitochondrial Dysfunction",
+   "effect": "raises",
+   "target": "Dopaminergic Neuron Loss",
+   "meaning": "In Parkinson's disease, mitochondrial dysfunction leads to dopaminergic neuron loss. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "27911343"
+   ],
+   "lean": {
+    "name": "st_mitochondrialDysfunction_dopaminergicNeuronLoss",
+    "text": "oxidative phosphorylation lowers dopaminergic neuron loss",
+    "claim": ".effect oxPhos .neg (.phenotype nigralNeuronLoss)"
+   },
+   "need": 2
+  },
+  {
+   "id": "pgc1alphaTranscriptionalProgramRepression__mitochondrialDysfunction",
+   "agent": "PGC-1alpha Transcriptional Program Repression",
+   "effect": "raises",
+   "target": "Mitochondrial Dysfunction",
+   "meaning": "In Parkinson's disease, pgc-1alpha transcriptional program repression leads to mitochondrial dysfunction. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "20926834"
+   ],
+   "lean": {
+    "name": "st_pgc1alphaTranscriptionalProgramRepression_mitochondrialDysfunction",
+    "text": "pgc-1alpha transcriptional program repression lowers oxidative phosphorylation",
+    "claim": ".effect pgc1alphaTranscriptionalProgramRepression .neg (.process oxPhos)"
+   },
+   "need": 2
+  },
+  {
+   "id": "mapkDysregulation__alphaSynucleinAggregation",
+   "agent": "MAPK Dysregulation",
+   "effect": "raises",
+   "target": "Alpha-Synuclein Aggregation",
+   "meaning": "In Parkinson's disease, mapk dysregulation leads to alpha-synuclein aggregation. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "42320726"
+   ],
+   "lean": {
+    "name": "st_mapkDysregulation_alphaSynucleinAggregation",
+    "text": "mapk dysregulation raises alpha-synuclein aggregation",
+    "claim": ".effect mapkDysregulation .pos (.process inclusionAssembly)"
+   },
+   "need": 2
+  },
+  {
+   "id": "reactiveAstrogliosis__dopaminergicNeuronLoss",
+   "agent": "Reactive Astrogliosis",
+   "effect": "raises",
+   "target": "Dopaminergic Neuron Loss",
+   "meaning": "In Parkinson's disease, reactive astrogliosis leads to dopaminergic neuron loss. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "42599550"
+   ],
+   "lean": {
+    "name": "st_reactiveAstrogliosis_dopaminergicNeuronLoss",
+    "text": "reactive astrogliosis raises dopaminergic neuron loss",
+    "claim": ".effect reactiveAstrogliosis .pos (.phenotype nigralNeuronLoss)"
+   },
+   "need": 2
+  },
+  {
+   "id": "complementC3C3aRActivationInDepression__depression",
+   "checklist": "symptoms",
+   "agent": "Complement C3-C3aR Activation in Depression",
+   "effect": "raises",
+   "target": "Depression",
+   "meaning": "In Parkinson's disease, complement c3-c3ar activation in depression leads to depression. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "42263400"
+   ],
+   "lean": {
+    "name": "st_complementC3C3aRActivationInDepression_depression",
+    "text": "complement c3-c3ar activation in depression raises depression",
+    "claim": ".effect complementC3C3aRActivationInDepression .pos (.phenotype depression)"
+   },
+   "need": 2
+  },
+  {
+   "id": "serotonergicRapheNeuronLoss__anxiety",
+   "checklist": "symptoms",
+   "agent": "Serotonergic Raphe Neuron Loss",
+   "effect": "raises",
+   "target": "Anxiety",
+   "meaning": "In Parkinson's disease, serotonergic raphe neuron loss leads to anxiety. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "42646502"
+   ],
+   "lean": {
+    "name": "st_serotonergicRapheNeuronLoss_anxiety",
+    "text": "serotonergic raphe neuron loss raises anxiety",
+    "claim": ".effect serotonergicRapheNeuronLoss .pos (.phenotype anxiety)"
+   },
+   "need": 2
+  },
+  {
+   "id": "posteriorCorticalAndLimbicAtrophy__hallucinations",
+   "checklist": "symptoms",
+   "agent": "Posterior Cortical and Limbic Atrophy",
+   "effect": "raises",
+   "target": "Hallucinations",
+   "meaning": "In Parkinson's disease, posterior cortical and limbic atrophy leads to hallucinations. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "42646502"
+   ],
+   "lean": {
+    "name": "st_posteriorCorticalAndLimbicAtrophy_hallucinations",
+    "text": "posterior cortical and limbic atrophy raises hallucinations",
+    "claim": ".effect posteriorCorticalAndLimbicAtrophy .pos (.phenotype hallucinations)"
+   },
+   "need": 2
+  },
+  {
+   "id": "lrrk2GTPaseDomainDysregulation__autophagyLysosomePathwayDysfunction",
+   "agent": "LRRK2 GTPase Domain Dysregulation",
+   "effect": "raises",
+   "target": "Autophagy-Lysosome Pathway Dysfunction",
+   "meaning": "In Parkinson's disease, lrrk2 gtpase domain dysregulation leads to autophagy-lysosome pathway dysfunction. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_lrrk2GTPaseDomainDysregulation_autophagyLysosomePathwayDysfunction",
+    "text": "lrrk2 gtpase domain dysregulation lowers autophagy",
+    "claim": ".effect lrrk2GTPaseDomainDysregulation .neg (.process autophagy)"
+   },
+   "need": 2
+  },
+  {
+   "id": "gutMicrobiomeDysbiosis__intestinalInflammationAndBarrierDysfunction",
+   "agent": "Gut Microbiome Dysbiosis",
+   "effect": "raises",
+   "target": "Intestinal Inflammation and Barrier Dysfunction",
+   "meaning": "In Parkinson's disease, gut microbiome dysbiosis leads to intestinal inflammation and barrier dysfunction. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "33692356",
+    "34220443"
+   ],
+   "lean": {
+    "name": "st_gutMicrobiomeDysbiosis_intestinalInflammationAndBarrierDysfunction",
+    "text": "gut microbiome dysbiosis raises intestinal inflammation and barrier dysfunction",
+    "claim": ".effect gutMicrobiomeDysbiosis .pos (.process intestinalInflammationAndBarrierDysfunction)"
+   },
+   "need": 2
+  },
+  {
+   "id": "intestinalTightJunctionProteinLoss__intestinalInflammationAndBarrierDysfunction",
+   "agent": "Intestinal Tight Junction Protein Loss",
+   "effect": "raises",
+   "target": "Intestinal Inflammation and Barrier Dysfunction",
+   "meaning": "In Parkinson's disease, intestinal tight junction protein loss leads to intestinal inflammation and barrier dysfunction. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "42732868"
+   ],
+   "lean": {
+    "name": "st_intestinalTightJunctionProteinLoss_intestinalInflammationAndBarrierDysfunction",
+    "text": "tight junction organization lowers intestinal inflammation and barrier dysfunction",
+    "claim": ".effect intestinalTightJunctionProteinLoss .neg (.process intestinalInflammationAndBarrierDysfunction)"
+   },
+   "need": 2
+  },
+  {
+   "id": "intestinalInflammationAndBarrierDysfunction__entericAlphaSynucleinSeeding",
+   "agent": "Intestinal Inflammation and Barrier Dysfunction",
+   "effect": "raises",
+   "target": "Enteric Alpha-Synuclein Seeding",
+   "meaning": "In Parkinson's disease, intestinal inflammation and barrier dysfunction leads to enteric alpha-synuclein seeding. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "34220443",
+    "42295088",
+    "42327194"
+   ],
+   "lean": {
+    "name": "st_intestinalInflammationAndBarrierDysfunction_entericAlphaSynucleinSeeding",
+    "text": "intestinal inflammation and barrier dysfunction raises enteric alpha-synuclein seeding",
+    "claim": ".effect intestinalInflammationAndBarrierDysfunction .pos (.process entericAlphaSynucleinSeeding)"
+   },
+   "need": 2
+  },
+  {
+   "id": "entericAlphaSynucleinSeeding__constipation",
+   "checklist": "symptoms",
+   "agent": "Enteric Alpha-Synuclein Seeding",
+   "effect": "raises",
+   "target": "Constipation",
+   "meaning": "In Parkinson's disease, enteric alpha-synuclein seeding leads to constipation. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "34220443"
+   ],
+   "lean": {
+    "name": "st_entericAlphaSynucleinSeeding_constipation",
+    "text": "enteric alpha-synuclein seeding raises constipation",
+    "claim": ".effect entericAlphaSynucleinSeeding .pos (.phenotype constipation)"
+   },
+   "need": 2
+  },
+  {
+   "id": "vagalBrainstemAlphaSynucleinPropagation__alphaSynucleinAggregation",
+   "agent": "Vagal-Brainstem Alpha-Synuclein Propagation",
+   "effect": "raises",
+   "target": "Alpha-Synuclein Aggregation",
+   "meaning": "In Parkinson's disease, vagal-brainstem alpha-synuclein propagation leads to alpha-synuclein aggregation. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "31255487",
+    "39241780"
+   ],
+   "lean": {
+    "name": "st_vagalBrainstemAlphaSynucleinPropagation_alphaSynucleinAggregation",
+    "text": "vagal-brainstem alpha-synuclein propagation raises alpha-synuclein aggregation",
+    "claim": ".effect vagalBrainstemAlphaSynucleinPropagation .pos (.process inclusionAssembly)"
+   },
+   "need": 2
+  },
+  {
+   "id": "centralAlphaSynucleinInitiation__alphaSynucleinAggregation",
+   "agent": "Central Alpha-Synuclein Initiation",
+   "effect": "raises",
+   "target": "Alpha-Synuclein Aggregation",
+   "meaning": "In Parkinson's disease, central alpha-synuclein initiation leads to alpha-synuclein aggregation. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "38519273"
+   ],
+   "lean": {
+    "name": "st_centralAlphaSynucleinInitiation_alphaSynucleinAggregation",
+    "text": "central alpha-synuclein initiation raises alpha-synuclein aggregation",
+    "claim": ".effect centralAlphaSynucleinInitiation .pos (.process inclusionAssembly)"
+   },
+   "need": 2
+  },
+  {
+   "id": "nigralCellularSenescence__neuroinflammation",
+   "agent": "Nigral Cellular Senescence",
+   "effect": "raises",
+   "target": "Neuroinflammation",
+   "meaning": "In Parkinson's disease, nigral cellular senescence leads to neuroinflammation. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "29386135"
+   ],
+   "lean": {
+    "name": "st_nigralCellularSenescence_neuroinflammation",
+    "text": "nigral cellular senescence raises neuroinflammation",
+    "claim": ".effect nigralCellularSenescence .pos (.process neuroinflammation)"
+   },
+   "need": 2
+  },
+  {
+   "id": "oxidativeStress__dopaminergicNeuronLoss",
+   "agent": "Oxidative Stress",
+   "effect": "raises",
+   "target": "Dopaminergic Neuron Loss",
+   "meaning": "In Parkinson's disease, oxidative stress leads to dopaminergic neuron loss. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_oxidativeStress_dopaminergicNeuronLoss",
+    "text": "oxidative stress raises dopaminergic neuron loss",
+    "claim": ".effect oxidativeStress .pos (.phenotype nigralNeuronLoss)"
+   },
+   "need": 2
+  },
+  {
+   "id": "calciumDysregulation__dopaminergicNeuronLoss",
+   "agent": "Calcium Dysregulation",
+   "effect": "raises",
+   "target": "Dopaminergic Neuron Loss",
+   "meaning": "In Parkinson's disease, calcium dysregulation leads to dopaminergic neuron loss. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_calciumDysregulation_dopaminergicNeuronLoss",
+    "text": "calcium dysregulation raises dopaminergic neuron loss",
+    "claim": ".effect calciumDysregulation .pos (.phenotype nigralNeuronLoss)"
+   },
+   "need": 2
+  },
+  {
+   "id": "endoplasmicReticulumStress__autophagyLysosomePathwayDysfunction",
+   "agent": "Endoplasmic Reticulum Stress",
+   "effect": "raises",
+   "target": "Autophagy-Lysosome Pathway Dysfunction",
+   "meaning": "In Parkinson's disease, endoplasmic reticulum stress leads to autophagy-lysosome pathway dysfunction. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_endoplasmicReticulumStress_autophagyLysosomePathwayDysfunction",
+    "text": "endoplasmic reticulum stress lowers autophagy",
+    "claim": ".effect endoplasmicReticulumStress .neg (.process autophagy)"
+   },
+   "need": 2
+  },
+  {
+   "id": "synapticDysfunction__dopaminergicNeuronLoss",
+   "agent": "Synaptic Dysfunction",
+   "effect": "raises",
+   "target": "Dopaminergic Neuron Loss",
+   "meaning": "In Parkinson's disease, synaptic dysfunction leads to dopaminergic neuron loss. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_synapticDysfunction_dopaminergicNeuronLoss",
+    "text": "synaptic vesicle cycle lowers dopaminergic neuron loss",
+    "claim": ".effect synapticVesicleCycle .neg (.phenotype nigralNeuronLoss)"
+   },
+   "need": 2
+  },
+  {
+   "id": "ironAccumulationAndFerroptosis__dopaminergicNeuronLoss",
+   "agent": "Iron Accumulation and Ferroptosis",
+   "effect": "raises",
+   "target": "Dopaminergic Neuron Loss",
+   "meaning": "In Parkinson's disease, iron accumulation and ferroptosis leads to dopaminergic neuron loss. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_ironAccumulationAndFerroptosis_dopaminergicNeuronLoss",
+    "text": "iron accumulation and ferroptosis raises dopaminergic neuron loss",
+    "claim": ".effect ironAccumulationAndFerroptosis .pos (.phenotype nigralNeuronLoss)"
+   },
+   "need": 2
+  },
+  {
+   "id": "bloodBrainBarrierDysfunction__neuroinflammation",
+   "agent": "Blood-Brain Barrier Dysfunction",
+   "effect": "raises",
+   "target": "Neuroinflammation",
+   "meaning": "In Parkinson's disease, blood-brain barrier dysfunction leads to neuroinflammation. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_bloodBrainBarrierDysfunction_neuroinflammation",
+    "text": "blood-brain barrier dysfunction raises neuroinflammation",
+    "claim": ".effect bloodBrainBarrierDysfunction .pos (.process neuroinflammation)"
+   },
+   "need": 2
+  },
+  {
+   "id": "pp2aPhosphataseActivationFailure__striatalDopamineDeficiency",
+   "agent": "PP2A Phosphatase Activation Failure",
+   "effect": "raises",
+   "target": "Striatal Dopamine Deficiency",
+   "meaning": "In Parkinson's disease, pp2a phosphatase activation failure leads to striatal dopamine deficiency. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "36073231"
+   ],
+   "lean": {
+    "name": "st_pp2aPhosphataseActivationFailure_striatalDopamineDeficiency",
+    "text": "protein serine/threonine phosphatase activity raises striatal dopaminergic transmission",
+    "claim": ".effect pp2aPhosphataseActivationFailure .pos (.process striatalDopamine)"
+   },
+   "need": 2
+  },
+  {
+   "id": "pharyngealPeripheralNerveAlphaSynucleinPathology__dysphagia",
+   "checklist": "symptoms",
+   "agent": "Pharyngeal Peripheral Nerve Alpha-Synuclein Pathology",
+   "effect": "raises",
+   "target": "Dysphagia",
+   "meaning": "In Parkinson's disease, pharyngeal peripheral nerve alpha-synuclein pathology leads to dysphagia. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [
+    "23334595",
+    "23771215"
+   ],
+   "lean": {
+    "name": "st_pharyngealPeripheralNerveAlphaSynucleinPathology_dysphagia",
+    "text": "pharyngeal peripheral nerve alpha-synuclein pathology raises dysphagia",
+    "claim": ".effect pharyngealPeripheralNerveAlphaSynucleinPathology .pos (.phenotype dysphagia)"
+   },
+   "need": 2
+  },
+  {
+   "id": "pontineTegmentalAlphaSynucleinPathology__lossOfDescendingDriveToInhibitoryPremotorNeurons",
+   "agent": "Pontine Tegmental Alpha-Synuclein Pathology",
+   "effect": "raises",
+   "target": "Loss of Descending Drive to Inhibitory Premotor Neurons",
+   "meaning": "In Parkinson's disease, pontine tegmental alpha-synuclein pathology leads to loss of descending drive to inhibitory premotor neurons. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_pontineTegmentalAlphaSynucleinPathology_lossOfDescendingDriveToInhibitoryPremotorNeurons",
+    "text": "pontine tegmental alpha-synuclein pathology raises loss of descending drive to inhibitory premotor neurons",
+    "claim": ".effect pontineTegmentalAlphaSynucleinPathology .pos (.phenotype lossOfDescendingDriveToInhibitoryPremotorNeurons)"
+   },
+   "need": 2
+  },
+  {
+   "id": "lossOfDescendingDriveToInhibitoryPremotorNeurons__remSleepMuscleAtoniaLoss",
+   "agent": "Loss of Descending Drive to Inhibitory Premotor Neurons",
+   "effect": "raises",
+   "target": "REM Sleep Muscle Atonia Loss",
+   "meaning": "In Parkinson's disease, loss of descending drive to inhibitory premotor neurons leads to rem sleep muscle atonia loss. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_lossOfDescendingDriveToInhibitoryPremotorNeurons_remSleepMuscleAtoniaLoss",
+    "text": "loss of descending drive to inhibitory premotor neurons raises rem sleep muscle atonia loss",
+    "claim": ".effect lossOfDescendingDriveToInhibitoryPremotorNeurons .pos (.phenotype remSleepMuscleAtoniaLoss)"
+   },
+   "need": 2
+  },
+  {
+   "id": "cardiacAndVascularSympatheticNoradrenergicDenervation__deficientNorepinephrineReleaseOnStanding",
+   "agent": "Cardiac and Vascular Sympathetic Noradrenergic Denervation",
+   "effect": "raises",
+   "target": "Deficient Norepinephrine Release on Standing",
+   "meaning": "In Parkinson's disease, cardiac and vascular sympathetic noradrenergic denervation leads to deficient norepinephrine release on standing. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_cardiacAndVascularSympatheticNoradrenergicDenervation_deficientNorepinephrineReleaseOnStanding",
+    "text": "cardiac and vascular sympathetic noradrenergic denervation lowers norepinephrine secretion",
+    "claim": ".effect cardiacAndVascularSympatheticNoradrenergicDenervation .neg (.process deficientNorepinephrineReleaseOnStanding)"
+   },
+   "need": 2
+  },
+  {
+   "id": "intermediolateralNucleusPreganglionicNeuronLoss__deficientNorepinephrineReleaseOnStanding",
+   "agent": "Intermediolateral Nucleus Preganglionic Neuron Loss",
+   "effect": "raises",
+   "target": "Deficient Norepinephrine Release on Standing",
+   "meaning": "In Parkinson's disease, intermediolateral nucleus preganglionic neuron loss leads to deficient norepinephrine release on standing. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_intermediolateralNucleusPreganglionicNeuronLoss_deficientNorepinephrineReleaseOnStanding",
+    "text": "intermediolateral nucleus preganglionic neuron loss lowers norepinephrine secretion",
+    "claim": ".effect intermediolateralNucleusPreganglionicNeuronLoss .neg (.process deficientNorepinephrineReleaseOnStanding)"
+   },
+   "need": 2
+  },
+  {
+   "id": "deficientNorepinephrineReleaseOnStanding__failureOfBaroreflexMediatedVasoconstriction",
+   "agent": "Deficient Norepinephrine Release on Standing",
+   "effect": "raises",
+   "target": "Failure of Baroreflex-Mediated Vasoconstriction",
+   "meaning": "In Parkinson's disease, deficient norepinephrine release on standing leads to failure of baroreflex-mediated vasoconstriction. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_deficientNorepinephrineReleaseOnStanding_failureOfBaroreflexMediatedVasoconstriction",
+    "text": "norepinephrine secretion raises vasoconstriction of artery involved in baroreceptor response to lowering of systemic arterial blood pressure",
+    "claim": ".effect deficientNorepinephrineReleaseOnStanding .pos (.process failureOfBaroreflexMediatedVasoconstriction)"
+   },
+   "need": 2
+  },
+  {
+   "id": "remSleepMuscleAtoniaLoss__sleepDisturbance",
+   "checklist": "symptoms",
+   "agent": "REM Sleep Muscle Atonia Loss",
+   "effect": "raises",
+   "target": "Sleep disturbance",
+   "meaning": "In Parkinson's disease, loss of the normal muscle atonia of REM sleep (REM sleep without atonia) causes disturbed sleep: dream enactment, REM sleep behaviour disorder, sleep fragmentation or injury during sleep. The quote must name the loss of REM atonia (or REM sleep without atonia) and a sleep disturbance (REM sleep behaviour disorder counts), and say that the first causes, produces or underlies the second. A list of Parkinson's sleep problems alone is not the link.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_remSleepMuscleAtoniaLoss_sleepDisturbance",
+    "text": "rem sleep muscle atonia loss raises sleep disturbance",
+    "claim": ".effect remSleepMuscleAtoniaLoss .pos (.phenotype sleepDisturbance)"
+   },
+   "need": 2
+  },
+  {
+   "id": "failureOfBaroreflexMediatedVasoconstriction__autonomicDysfunction",
+   "checklist": "symptoms",
+   "agent": "Failure of Baroreflex-Mediated Vasoconstriction",
+   "effect": "raises",
+   "target": "Abnormal autonomic nervous system physiology",
+   "meaning": "In Parkinson's disease, failure of baroreflex-mediated vasoconstriction (the sympathetic vasoconstrictor response to standing or a fall in blood pressure) causes autonomic failure, such as neurogenic orthostatic hypotension. The quote must name the baroreflex (or its sympathetic vasoconstrictor arm) and an autonomic disorder or orthostatic hypotension, and say that the first causes or underlies the second. A list of autonomic features alone is not the link.",
+   "seed_pmids": [],
+   "lean": {
+    "name": "st_failureOfBaroreflexMediatedVasoconstriction_autonomicDysfunction",
+    "text": "vasoconstriction of artery involved in baroreceptor response to lowering of systemic arterial blood pressure lowers abnormal autonomic nervous system physiology",
+    "claim": ".effect failureOfBaroreflexMediatedVasoconstriction .neg (.phenotype autonomicDysfunction)"
+   },
+   "need": 2
+  }
+ ]
+}

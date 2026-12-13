@@ -2,6 +2,16 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
+## 2026-12-13 (G3.16a, b: Parkinson's step links searched)
+
+- **Parkinson's steps 6 to 8 of 38 (15.8 to 21.1 percent).** Of 30 DisMech and hand step links, 2 reach 2 papers
+  (iron and ferroptosis to neuron loss; REM atonia loss to sleep disturbance), 5 have 1, 23 none. Haiku found 15
+  sound quotes in 737 papers, Opus kept 13: far below type 2 diabetes's yield. The disease-level steps (pontine
+  pathology, descending drive) are not stated as causes in abstracts Haiku reads. Details in `docs/g3-joins.md`,
+  "G3.16a, b".
+- **Mapping steps by curie is unsafe when steps share a term.** Three new steps are inclusion body assembly in a
+  context; a curie mapping matched them to alpha-synuclein aggregation and gave 3 steps for nothing. New rows map by
+  Lean entity name.
 ## 2026-12-13 (G2.17e batch 2: 25 CL-marker cells + review rerun of 5 missed sample cells)
 
 - **Cells share 131 to 148 of 576 (22.7 to 25.7 percent; 111 to 128 without mouse evidence); G2 moves with it.**

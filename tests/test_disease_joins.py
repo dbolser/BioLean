@@ -240,3 +240,11 @@ def test_render_step_chains(tmp_path: Path) -> None:
     assert "def chain_d_b_b_s :=\n  viaProcess (lit d_b) (lit b_s)" in out
     assert counts["treatment_chains"] == 1 and counts["treatments_reaching_a_symptom"] == 1
     assert counts["gene_chains"] == 2
+    # With `through` (G3.16a): only chains that use one of the named links.
+    out, counts = render(stated(*steps), stated(*symptoms), stated(*joins, "genes"), ["M"], "N", "test",
+                         through={"m_a"})  # fmt: skip
+    assert "chain_m_a_a_b_b_s" in out and "chain_a_b_b_s :=" not in out and "chain_g_c_c_t" not in out
+    assert counts == {"step_chains": 1, "gene_chains": 0, "gene_chains_through_a_step_link": 0}
+    # A new symptom link with no step before it is its own derivation.
+    out, counts = render(stated(*steps), stated(*symptoms), [], ["M"], "N", "test", through={"c_t"})
+    assert "def chain_c_t :=\n  lit c_t" in out and counts["step_chains"] == 1

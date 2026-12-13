@@ -19,6 +19,11 @@ every link on it holds 2 sound quotes, so a short path can count while a longer 
 chaining rule follows the kind of the middle target (`viaProcess`, `viaPhenotype`, `viaActivity`).
 Statements without a sound quote are not in the statements files, so they never appear.
 
+`--steps` and `--symptoms` may be given more than once (G3.16a: Parkinson's program 12 statements and its new
+DisMech step links; a symptoms file's links of checklist "symptoms" only). `--through LINKS` keeps only the chains that
+use at least one link of that file, so a model whose earlier chains are already rendered gains only the new ones; a
+new symptom link is then a derivation on its own.
+
 Usage:
     uv run python scripts/diseases/render_step_chains.py \\
         --steps data/evidence/rheumatoid_arthritis_step_links.json BioLean/Lib/Diseases/RheumatoidArthritis/StepStatements.lean \\
@@ -88,7 +93,8 @@ def term(chain: list[Stated]) -> str:
 
 
 def render(steps: list[Stated], symptoms: list[Stated], genes: list[Stated], imports: list[str], ns: str,
-           source: str, treatments: list[Stated] = ()) -> tuple[str, dict[str, int]]:  # fmt: skip
+           source: str, treatments: list[Stated] = (), through: set[str] | None = None,
+           ) -> tuple[str, dict[str, int]]:  # fmt: skip
     out = [*(f"import {m}" for m in imports), "",
            f"/-! Rendered by `scripts/diseases/render_step_chains.py` from {source}. Do not edit by hand.",
            "Step-to-step statements (task G3.10c) chained onto the symptom and gene joins: one derivation per path",
@@ -102,10 +108,13 @@ def render(steps: list[Stated], symptoms: list[Stated], genes: list[Stated], imp
     for end in symptoms:
         for path in paths(steps, end):
             starts = [path[0].agent if path else end.agent]
-            heads = [[]] if path else []
+            # a symptom link alone is a derivation already rendered with the joins, except a new one (`through`)
+            heads = [[]] if path or (through is not None and end.name in through) else []
             heads += [[g] for g in [*genes, *treatments] if g.target in starts]
             for head in heads:
                 chain = [*head, *path, end]
+                if through is not None and not through & {s.name for s in chain}:
+                    continue
                 name = "chain_" + "_".join(s.name for s in chain)
                 if name in seen:
                     raise ValueError(f"two chains named {name}")
@@ -132,19 +141,29 @@ def module(path: Path) -> str:
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    ap.add_argument("--steps", nargs=2, required=True, metavar=("LINKS", "STATEMENTS"))
-    ap.add_argument("--symptoms", nargs=2, required=True, metavar=("LINKS", "STATEMENTS"))
+    ap.add_argument("--steps", nargs=2, required=True, action="append", metavar=("LINKS", "STATEMENTS"))
+    ap.add_argument("--symptoms", nargs=2, required=True, action="append", metavar=("LINKS", "STATEMENTS"))
     ap.add_argument("--joins", nargs=2, required=True, metavar=("LINKS", "STATEMENTS"))
     ap.add_argument("--out", required=True)
+    ap.add_argument("--namespace", help="Lean namespace (default: the first steps file's)")
+    ap.add_argument("--through", help="links file: keep only chains using one of its links (G3.16a)")
     ap.add_argument("--treatments", action="store_true",
                     help="also chain the joins file's treatment links (read-outs; G3.8i)")
     a = ap.parse_args(argv)
-    (sl, ss), (yl, ys), (jl, js) = ((Path(x), Path(y)) for x, y in (a.steps, a.symptoms, a.joins))
-    ns = json.loads(sl.read_text(encoding="utf-8"))["lean"]["namespace"]
+    steps = [(Path(x), Path(y)) for x, y in a.steps]
+    symptoms = [(Path(x), Path(y)) for x, y in a.symptoms]
+    jl, js = Path(a.joins[0]), Path(a.joins[1])
+    ns = a.namespace or json.loads(steps[0][0].read_text(encoding="utf-8"))["lean"]["namespace"]
     treatments = stated(jl, js, "treatments") if a.treatments else []
-    text, counts = render(stated(sl, ss), stated(yl, ys), stated(jl, js, "genes"),
-                          [module(ss), module(ys), module(js)], ns, f"`{sl}`, `{yl}` and `{jl}`",
-                          treatments)  # fmt: skip
+    through = None
+    if a.through:
+        through = {x["lean"]["name"] for x in json.loads(Path(a.through).read_text(encoding="utf-8"))["links"]}
+    multi = len(symptoms) > 1
+    imports = list(dict.fromkeys(module(p) for _, p in [*steps, *symptoms, (jl, js)]))
+    source = ", ".join(f"`{p}`" for p in dict.fromkeys(str(x) for x, _ in [*steps, *symptoms, (jl, js)]))
+    text, counts = render([s for lp, sp in steps for s in stated(lp, sp)],
+                          [s for lp, sp in symptoms for s in stated(lp, sp, "symptoms" if multi else None)],
+                          stated(jl, js, "genes"), imports, ns, source, treatments, through)  # fmt: skip
     Path(a.out).write_text(text, encoding="utf-8")
     print(f"{a.out}: {json.dumps(counts)}")
     return 0
