@@ -46,6 +46,8 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
+- G3.15b achondroplasia: Opus (personal), delegated thread, started 2026-12-13 21:5x UTC.
+- G2.16f the 21 cells G2.16e left out: Opus (personal), delegated thread, started 2026-12-13 22:5x UTC.
 - G3.15b alpha-mannosidosis (with MAN2B1 and velmanase joins if they fit): Opus (personal), delegated thread, started 2026-12-13 21:4x UTC.
 - G3.15b Fabry disease only: Opus (personal), delegated thread, started 2026-12-13 20:3x UTC.
 
