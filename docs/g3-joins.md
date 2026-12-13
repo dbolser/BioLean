@@ -1573,7 +1573,7 @@ With the two hand links, the ceiling is 36 of 38 (94.7 percent).
 **Symptoms 19 to 21 of 58 (depression, hyposmia); steps 20 to 21 of 38 (step 11, serotonergic raphe neuron loss).
 Parkinson's lowest share 32.8 to 35.9 percent: genes (14 of 39) are now the lowest; symptoms 36.2, steps 55.3.**
 
-**Carried onto main (PR PRNUM, replaces PR 138).** PR 138 was stacked on PR 137's branch and closed when that branch
+**Carried onto main (PR 141, replaces PR 138).** PR 138 was stacked on PR 137's branch and closed when that branch
 was deleted. Its source changes (the raphe hand link in `parkinsons_step_links.py`, `S-depressionSerotonin`, the 5
 hyposmia rejections) were re-applied on top of PR 137's two review fixes, which touched only the REM and gut links;
 the three G3.13e meanings did not change, so every check is cached and nothing was searched or checked again.

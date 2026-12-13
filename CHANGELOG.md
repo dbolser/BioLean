@@ -2,7 +2,7 @@
 
 Findings and decisions, dated. Code history is in `git log`; this records what we learned.
 
-## 2026-12-13 (PR PRNUM, G3.13e: Parkinson's raphe link, depression by serotonin, hyposmia)
+## 2026-12-13 (PR 141, G3.13e: Parkinson's raphe link, depression by serotonin, hyposmia)
 
 - **Parkinson's symptoms 19 to 21 of 58 (depression, hyposmia); steps 20 to 21 of 38 (serotonergic raphe neuron
   loss); lowest share 32.8 to 35.9 percent, now genes (14 of 39).** Replaces PR 138, which GitHub closed when PR 137's
