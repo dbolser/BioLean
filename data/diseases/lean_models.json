@@ -94,9 +94,17 @@
     },
     "friedreich_ataxia": {
       "lean_modules": [
-        "BioLean.Lib.Diseases.FriedreichAtaxia"
+        "BioLean.Lib.Diseases.FriedreichAtaxia",
+        "BioLean.Lib.Diseases.FriedreichAtaxia.Chains"
       ],
-      "notes": "G3.15 baseline: the DisMech skeleton (dismech_skeleton.py, G3.3), as G3.12d did for atypical HUS, sickle cell disease and hemophilia A. Steps map to the checklist by DisMech name; symptoms and genes by exact HPO and HGNC id. No mapping file and no statements yet: its links are unsigned. The signed links file for the evidence search is data/evidence/friedreich_ataxia_links.json (skeleton_links.py)."
+      "notes": "G3.15 baseline: the DisMech skeleton (dismech_skeleton.py, G3.3), as G3.12d did for atypical HUS, sickle cell disease and hemophilia A. Steps map to the checklist by DisMech name; symptoms and genes by exact HPO and HGNC id. No mapping file. G3.15b adds statements from the G3.5 search on the signed links (data/evidence/friedreich_ataxia_links.json, skeleton_links.py; Opus extraction, Haiku check, Opus recheck; 1 sound paper a link) and one derivation per stated link to a symptom (scripts/diseases/skeleton_chains.py)."
+    },
+    "asthma": {
+      "lean_modules": [
+        "BioLean.Lib.Diseases.Asthma",
+        "BioLean.Lib.Diseases.Asthma.Joins"
+      ],
+      "notes": "G3.8c baseline: the DisMech skeleton (dismech_skeleton.py, G3.3), registered as G3.10 did for rheumatoid arthritis (10 steps, 12 symptoms, 17 genes, unsigned step-to-step links, no statements). Steps map to the checklist by DisMech name; symptoms and genes by exact HPO and HGNC id. No mapping file. G3.8c adds BioLean.Lib.Diseases.Asthma.Joins: one statement per checklist treatment, and one per GO- or DisMech-placed checklist gene, on the step it acts on (links in data/evidence/asthma_join_links.json); drugs match the checklist by their CHEMBL.COMPOUND id."
     }
   }
 }

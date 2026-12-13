@@ -41,15 +41,13 @@ Each goal needs a measure that a script can compute. The measures below are prop
 | id | goal | measure | now |
 |---|---|---|---|
 | G1 | Formalise 90 percent of A-level biology in Lean | share of AQA 7402 knowledge rows (`data/alevel/spec.tsv`) whose claims all compile and, read back in English, say the whole row. OCR A and 200 mark-scheme points are checks we do not tune to | 95.7 percent: 288 of 301 AQA knowledge rows said whole by their compiled claims read back in English; 11 in part, 1 not at all, 1 with no claim (`scripts/coverage/g1.py`, Haiku judge, each row the vote of 3 draws since G1.12f; the 18 rows whose draws split on whole take one Opus draw since G1.12h, `docs/g1-judge.md`). Every heading row is pinned since G1.13f, h (121 rows, 780 facts); the claims state 759 of them. 4,889 claims on 2,826 terms, 2,124 local, no claim has evidence yet. Of the 13 rows not whole: 3.1's 7 (6 pinned, G1.4c; 3.1.4.2-6 no claim, G1.9l), 3.3.1-1 (quotient, G1.9i), 3.3.2-9 and -10 (method, G1.13l), 3.6.1.2-1, 3.6.4.3-3 and 3.8.4.3-2 (facts stronger than the biology, G1.13n). 86.0 percent before G1.13f, h; 76.1 before G1.13k; 64.8 before G1.13j; 67.1 before G1.13d, e, g and 69.8 before G1.13b, c. Before G1.4: 0.3 percent |
-| G2 | Capture 90 percent of human immunology, with evidence, in a formal model | the lowest of five shares, each stated in Lean with a paper: immune cells (CL, 576), processes (GO, 662), genes (GO annotation, 1,364), reactions (Reactome, 1,917), inborn errors (IUIS, 559); lists in `data/immunology/` | 20.1 percent, set by cells: cells 116 of 576 (20.1; 97 without mouse evidence), processes 258 of 662 (39.0), genes 1,364 of 1,364 (by construction), reactions 1,894 of 1,917 (98.8; 1,573 in full since G2.8c, 136 of them through a ChEBI class; 1,399 after G2.8f, 505 before), inborn errors 466 of 559 (83.4). PRs 29 to 35, 39, 43, 48, 49, 51, 52, 54, 55, 57, 66, 71, 72, 78, 83, 84, 86, 95, 97 and 105 |
-| G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 0 of 100 small. Checklists follow Dan's D3, D4, D6, D12 and D13 rules since PR 102. Parkinson's lowest share 15.8 percent (steps, 6 of 38); symptoms 17 of 58 (29.3; 124 before D4), genes 11 of 39 (28.2; Open Targets at 0.7, D12), treatments 18 of 27 (66.7). Rheumatoid arthritis (second model, DisMech skeleton): lowest 34.7 percent (genes 25 of 72, G3.8f, PR 112); symptoms 13 of 36 (36.1), treatments 26 of 33 (78.8; D6 took 22 DailyMed-only drugs off), steps 13 of 16 (81.2). Small: 21 have checklists, all 21 complete since D3 swapped 8; 11 have a model (8 at 0 since G3.15, unsearched). Atypical HUS lowest 81.0 percent (symptoms 17 of 21); genes 7 of 7, treatment 1 of 1, steps 8 of 8 (G3.12h). Sickle cell lowest 0 percent (genes 0 of 1, treatments 0 of 7); symptoms 10 of 28, steps 7 of 7. Hemophilia A lowest 0 percent (genes 0 of 1, treatments 0 of 19); symptoms 2 of 24, steps 3 of 6. Type 2 diabetes (third large model, DisMech skeleton): lowest 0.4 percent (genes 1 of 243); symptoms 2 of 3 (66.7), treatments 22 of 41 (53.7), steps 8 of 13 (61.5) after G3.8i (PR 111) |
+| G2 | Capture 90 percent of human immunology, with evidence, in a formal model | the lowest of five shares, each stated in Lean with a paper: immune cells (CL, 576), processes (GO, 662), genes (GO annotation, 1,364), reactions (Reactome, 1,917), inborn errors (IUIS, 559); lists in `data/immunology/` | 22.7 percent, set by cells: cells 131 of 576 (22.7; 111 without mouse evidence; 116 before G2.17e, PR 120), processes 258 of 662 (39.0), genes 1,364 of 1,364 (by construction), reactions 1,894 of 1,917 (98.8; 1,677 in full since G2.8b, 144 of them through a ChEBI class; 1,573 after G2.8c, 1,399 after G2.8f, 505 before), inborn errors 466 of 559 (83.4). PRs 29 to 35, 39, 43, 48, 49, 51, 52, 54, 55, 57, 66, 71, 72, 78, 83, 84, 86, 95, 97 and 105 |
+| G3 | Model 10 diseases on the scale of Parkinson's to 90 percent coverage, and 100 smaller diseases | per disease, the lowest share of four outside checklists (symptoms, genes, treatments, steps) joined to the model by links with 2 sound quotes each (1 for small diseases); G3 counts diseases at 90 or more | 0 of 10 large, 0 of 100 small. Checklists follow Dan's D3, D4, D6, D12 and D13 rules since PR 102. Parkinson's lowest share 15.8 percent (steps, 6 of 38); symptoms 17 of 58 (29.3; 124 before D4), genes 11 of 39 (28.2; Open Targets at 0.7, D12), treatments 18 of 27 (66.7). Rheumatoid arthritis (second model, DisMech skeleton): lowest 34.7 percent (genes 25 of 72, G3.8f, PR 112); symptoms 13 of 36 (36.1), treatments 26 of 33 (78.8; D6 took 22 DailyMed-only drugs off), steps 13 of 16 (81.2). Small: 21 have checklists, all 21 complete since D3 swapped 8; 11 have a model (7 at 0 since G3.15, unsearched). Friedreich ataxia lowest 0 percent (gene 0 of 1, treatment 0 of 1); steps 5 of 9, symptoms 3 of 57 (G3.15b, PR 122). Atypical HUS lowest 81.0 percent (symptoms 17 of 21); genes 7 of 7, treatment 1 of 1, steps 8 of 8 (G3.12h). Sickle cell lowest 0 percent (genes 0 of 1, treatments 0 of 7); symptoms 10 of 28, steps 7 of 7. Hemophilia A lowest 0 percent (genes 0 of 1, treatments 0 of 19); symptoms 2 of 24, steps 3 of 6. Type 2 diabetes (third large model, DisMech skeleton): lowest 0.4 percent (genes 1 of 243); symptoms 2 of 3 (66.7), treatments 22 of 41 (53.7), steps 8 of 13 (61.5) after G3.8i (PR 111). Asthma (fourth large model, DisMech skeleton): lowest 0 percent (symptoms 0 of 8, steps 0 of 10); treatments 17 of 35 (48.6), genes 10 of 124 (8.1) after G3.8c (PR 121) |
 
 ## In progress
 
-- G3.8c Asthma genes and treatments: Neon, delegated thread, resumed 2026-12-13 11:00 UTC from `t3/asthma-join-links`.
-- G2.17e Candidate functions for marker-defined cells, validation sample: Neon, delegated thread, started 2026-12-13 11:43 UTC.
-- G3.15b Friedreich ataxia evidence search: Opus (personal), delegated thread, started 2026-12-13 12:4x UTC.
-- G3.16a, b Parkinson's step links search: Opus 5.5, branch `t3/parkinsons-step-links`, started 2026-12-13.
+- G3.17a Type 2 diabetes: search the 42 curated GO-placed genes: Opus (personal), delegated thread, started 2026-12-13 14:0x UTC.
+- G2.17e batch 2 (next 20-30 CL-marker cells, plus rerun of the 5 missed): Neon, delegated thread, started 2026-12-13 14:0x UTC.
 
 ## Ready
 
@@ -75,8 +73,10 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - **G3.15b Search the 8 new small skeletons** (bulk; from G3.15, PR 115). Run the G3.5 search (pending route, Opus
   queries and extraction in batches of 3, Haiku checker, Opus recheck, `"need": 1`) on
   `data/evidence/<slug>_links.json` for Gaucher (51 links), Fabry (52), alpha-mannosidosis (77), achondroplasia (38),
-  Rett (29, no seeds), adrenoleukodystrophy (23), cystinosis (64), Friedreich ataxia (25); then `skeleton_chains.py`.
-  One disease per PR. Start with Friedreich ataxia or adrenoleukodystrophy (fewest links, nearly all seeded). G3.17
+  Rett (29, no seeds), adrenoleukodystrophy (23), cystinosis (64); then `skeleton_chains.py`. Friedreich ataxia done
+  (PR 122). One disease per PR. Start with adrenoleukodystrophy (fewest links, nearly all seeded). **First check the
+  meanings of links on compound step names** ("X and Y"): PR 122 let either part name the step, or the checker asks
+  for all parts (`docs/g3-joins.md`, "G3.15b"). G3.17
   placed 7 of the 8 genes on a step by curated GO (all but MECP2), so gene links can seed from there.
 - **G3.15c Symptom links beyond DisMech for the 8** (from G3.15). DisMech holds 10 to 54 of each checklist's HPO terms
   (Gaucher 20 of 147, adrenoleukodystrophy 10 of 92). Step out first: can HPO annotations or Monarch phenotype
@@ -102,6 +102,10 @@ Each goal needs a measure that a script can compute. The measures below are prop
   G3.8k). 43 of 243 checklist genes reach a step by curated GO (28 with experimental PMID seeds; GCK already joined,
   skeleton genes KCNJ11, PPARG, SLC30A8, TCF7L2 all placed). Write join links from `data/diseases/joins/gene_steps.tsv`
   and run `link_evidence.py` as G3.8d/f did for RA.
+- **G3.17i One writer for gene join links** (code, small; step-out 2026-12-13 15:0x). G3.17a to h each say "write
+  gene join links from `gene_steps.tsv`" by hand. After G3.17a lands, lift its writer into
+  `scripts/diseases/gene_steps.py links <disease>` (links plus GO experimental PMID seeds), so G3.17b to h become
+  one command each before the search.
 - **G3.17b Coronary artery disease: search the 36 curated GO-placed genes** (bulk; from G3.17, PR 114). 36 of 154
   checklist genes reach a step by curated GO (27 with experimental PMID seeds, 6 of 6 specific-GO steps reached). Needs
   the CAD skeleton registered first (G3.8c); write gene join links from `gene_steps.tsv`.
@@ -128,8 +132,12 @@ Each goal needs a measure that a script can compute. The measures below are prop
   accession. Options: accept as lost, or give `ProteinForm` an open end (`Option Nat` per end; a core change, Dan's call).
   Also check the 22 ranges past today's UniProt length (`reactome_import_summary.json`, `protein_forms`): pin the
   sequence version BioPAX used, or note them as Reactome's.
-- **Next Reactome levers after G2.8c: G2.8b** (polymer unit, 136 reactions, the only loss in 105), then G2.8h
-  (entity without id, 147; only loss in 125). They stand between 1,573 and 1,894 reactions in full.
+- **Next Reactome levers after G2.8b: G2.8h** (entity without id, 147 reactions, the only loss in 138), then G2.8g
+  (range end unknown, 77; only loss in 75). They stand between 1,677 and 1,894 reactions in full.
+- **G2.8i Reactome's least unit count of a polymer** (decision, tiny; from G2.8b). Reactome says "at least 3" for
+  21 of 34 polymer units (K63polyUb, BCL10 oligomer), never "at most"; the core's `.count` is exact, so G2.8b states
+  `has_part` only. Options: accept, or a lower bound on `count` (core change, Dan's call). Counts are in
+  `data/immunology/reactome_polymers.json`.
 - **G2.8h Reactome's last entities without id** (decision then code, small; from G2.8c). 147 reactions, three groups
   (`docs/g2-reactome-import.md`, "G2.8c"): (a) 14 bare entities Reactome links only to "molecular entity"
   (CHEBI:23367), such as "Cell surface", "Microbial cell surface", "Ligand recognized by TLR10" (84 reactions, only
@@ -240,11 +248,26 @@ Days 1 to 3:
   PMID 43105717): are engineered cells the CL cell? Mature cDC's human quote says "mature CD208+ DCs" (PMID 41410751),
   not conventional DCs by name. Splenic marginal zone macrophage's PMID 3888828 is mouse by its antibody (ER-TR9), not
   by its abstract's words (`cell_function_species.tsv`).
-- **G2.17e The other 160 cells have no function in their definition** (step out first; from G2.17b). Rule 4 is spent
-  for them (G2.17, G2.17b). Most are marker-defined subsets (CD38-positive naive B cell, DN2b thymocyte). Before any
-  search, ask Dan whether a marker-defined subset may take its parent's function (the is_a question under Blocked): it
-  would cover most of the 160 at once. **D9 (Dan, 2026-12-13) answered it: no stand-in from a parent or child; each
-  cell needs its own quote.** G2.17h's candidate route (hand-pinned GO process, cell-mode search) is the way in.
+- **G2.17e The other 148 CL-marker cells with no function in their definition (batch 2+)** (bulk; from G2.17e sample).
+  **Rule 4 step-out (2026-12-13, Neon):** across all 171 cells with lineage, marker and paper but no function (163
+  CL-marker + 8 HuBMAP-only), `cl-full.obo` and `cl-plus.obo` (v2026-11-13) have **0** `capable_of` (`RO:0002215`),
+  `capable_of_part_of` (`RO:0002216`) or `participates_in` (`RO:0000056`) axioms; `go-plus.json.gz` references 3 and
+  `go-basic.obo` labels match 4, all `"X differentiation"` terms excluded under G2.17f. Hand-pinning in
+  `cell_function_candidates.tsv` + cell-mode search (G2.17h route) is required.
+  **Rule 5 validation sample (2026-12-13, Neon):** 20 cells pinned (40 GO processes), run via `--pending` ($0 API;
+  Europe PMC fetch ~47 min at 5 workers). **15 of 20 (75%)** gained a confirmed sound quote (29 kept of 34 first-pass
+  sound; 5 rejected on strict D9/scope audit); 5 got none (central/effector memory CD4+ T, effector memory CD8+ T,
+  effector CD4+ T, IgM memory B) because papers named broader/narrower subsets. **Verdict:** cheap/pending-route
+  extraction + strict D9/scope audit is good enough for bulk batches of 20–30 cells.
+  **Next:** pin and search the next 20–30 named/marker subsets from the remaining 148 CL-marker cells (start with
+  naive B cell, naive T cell, naive CD8+ T cell, class switched/unswitched memory B cell, CD14+ monocyte, classical
+  monocyte, lymph node/splenic white pulp macrophage, exhausted CD4/CD8 T cells, CD8+ CD103+ lung TRM, NKp44+/- ILC3,
+  mature/immature dermal & interstitial DCs, uterine NK1, mature NKT human), rerun the 5 missed sample cells with
+  `PUB_TYPE:review` and `--max-papers 48`, and optionally run an Opus batch recheck on the 29 Neon-checked quotes.
+- **G2.7 note from G2.17e:** 29 candidate-function quotes added across 15 cells (checked by Gemini 4 Neon; Opus batch
+  recheck optional from cache). Check `group 2 innate lymphoid cell, human` (PMID 24778151, review titled "Human innate
+  lymphoid cells", quote has `species: not stated`) and `effector CD8-positive, alpha-beta T cell` (PMID 42625688,
+  writes `"Effector memory/effector CD8+ T cells (TEM/TE)"`).
 - **G2.17f Is "X cell differentiation" a function of X?** (tiny decision; from G2.17c). It would add immature B
   cell and mature conventional dendritic cell (share 83 to 85, human papers). go-plus says differentiation results in
   the features of X, so X is the product; G2.17c leaves these out. Only worth it with a precursor-to-cell link instead.
@@ -299,9 +322,6 @@ Days 1 to 3:
   the "now" column above.
 
 Days 6 to 10:
-- **G2.8b Polymer units from the content service** (code, small; G2.8 merged). BioPAX writes Reactome polymers
-  (K63 polyubiquitin, "BCL10 oligomer") as bare entities; 136 reactions lose the repeated unit (105 have no other
-  loss since G2.8c). Fetch each polymer's `repeatedUnit` from the content service and state `has_part` the unit.
 - **G2.7 Does the cited paper say it?** (bulk, deep; after G2.3, G2.6). 100 rows per source, two
   checkers; a source below 80 percent does not count as evidence.
 
@@ -372,13 +392,21 @@ Days 6 to 10:
   enzymes that remove the step's molecule. (3) Multiple sclerosis joins 4 of 31: check its step processes against
   S1P receptor, integrin and CD52 annotations.
 - **G3.8c Genes and treatments for the other large diseases** (bulk; RA done first, PR 89; type 2
-  diabetes PR 106). Next: asthma, then colorectal cancer, Alzheimer's (drug counts changed under PR 102's checklist
+  diabetes PR 106; asthma PR 121). Next: colorectal cancer, Alzheimer's (drug counts changed under PR 102's checklist
   rules: recount with `g3.py`). One disease per PR. Put every link on a step (D1, D14). The G3.8
   design and scripts take any disease: `chembl_mechanisms.py <slug>`, a `<slug>_join_links.json`, `render_joins.py`;
   drug entities need only their `CHEMBL.COMPOUND` id (G3.8c). Pick the step from the ChEMBL target, using G3.12's
   narrowest step (`chembl_target_steps.tsv`) as a start: for RA it was "cytokine production" by `regulates` for 33 of
   34 drugs, and the target said more (`docs/g3-joins.md`, "G3.8c"). Haiku for every role, extraction in batches of 2
   calls; most of the wall clock is Europe PMC (fetching 62 links took about 20 minutes).
+- **G3.8n Asthma step-to-step and symptom links** (bulk, small; from G3.8c, PR 121). Asthma's lowest share is 0
+  (symptoms 0 of 8, steps 0 of 10) because DisMech's 22 skeleton links are unsigned: 11 step-to-step and 11 step-to-symptom. Sign and search them
+  (`skeleton_links.py asthma`, `render_step_chains.py --treatments`), then chain the 10 joined genes and 17 drugs to
+  the 8 checklist symptoms (as G3.8i did for type 2 diabetes).
+- **G3.8o Asthma treatments and genes still short** (bulk, small; from G3.8c, PR 121). One supporting paper short at
+  12 papers: dexamethasone (1 for, 1 against), vilanterol, methylprednisolone; APOE (1 for, 1 against), SHARPIN (2
+  quotes in 1 paper), IL13, IL4R, PRKCQ, NOD2, IL6, SMAD3, PPARG. Rerun those 12 at `--max-papers 24` (or trial
+  seeds). The 12 unjoined glucocorticoid esters/salts fit G3.8e's class-link route.
 - **G3.8l Type 2 diabetes, the last 5 steps** (bulk, small; from G3.8i, PR 111). Steps 8 of 13. Search "hepatic glucose
   overproduction raises type 2 diabetes" at 48 papers (none at 24; `S-t2dm-hepatic` in
   `type_2_diabetes_symptom_links.json`). Hand-write links for mitochondrial dysfunction and GLP-1 receptor engagement
@@ -600,6 +628,31 @@ file (commit before this one) and the docs named there.
 
 ## Done (last 7 days)
 
+- 2026-12-13 pull request 122 (G3.15b, Opus 5.5): **Friedreich ataxia searched: steps 0 to 5 of 9, symptoms 0 to
+  3 of 57**; gene and treatment stay 0 (need join links), so the lowest share stays 0. 588 papers, 108 quotes; Opus
+  kept 34 on 10 of 25 links (one against). DisMech's compound step names made the checker ask for every part; meanings
+  now accept either part (Haiku-sound 11 to 37). `docs/g3-joins.md`, "G3.15b".
+  Review fix: `skeleton_links.py` read 14 of 15 local steps with a DECREASED process (GAA expansion, cardiomyocyte
+  injury) as the lost function, so 4 of Friedreich's 6 chains said GAA expansion lowers symptoms; now only FATP1 uptake
+  is, and a test checks every skeleton chain's sign. Rett's links file also fixed (unsearched); no merged chain was wrong.
+- 2026-12-13 pull request 121 (G3.8c, Gemini 4 Neon): **asthma genes and treatments.** Treatments 0 to 17 of 35
+  (48.6 percent), genes 0 to 10 of 124 (8.1 percent); symptoms 0 of 8, steps 0 of 10 (lowest 0.0 percent). 66 links
+  (all 35 checklist drugs and 31 GO- or DisMech-placed genes), each on a skeleton step (D1, D14), searched by the
+  pending route at 12 papers per link; strict recheck kept 128 of 172 sound quotes (44 rejected in `joins/rejected.tsv`;
+  111 kept in Lean on 39 statements). Asthma registered in `lakefile.toml` and `lean_models.json`. Next: step-to-step
+  and symptom links (G3.8n), 12 short links at 24 papers (G3.8o). `docs/g3-joins.md`, "G3.8c: asthma".
+- 2026-12-13 pull request 120 (G2.17e step-out + validation sample, Gemini 4 Neon): **cells share 116 to 131 of 576
+  (20.1 to 22.7 percent; 97 to 111 without mouse evidence); G2 moves with it.** Rule 4 step-out: 0 of 171 cells
+  have `capable_of`/`capable_of_part_of`/`participates_in` in `cl-full.obo` or `cl-plus.obo`, and `go-plus`/`go-basic`
+  hit only 3/4 `"X differentiation"` terms (G2.17f), so hand-pinning is needed. Rule 5 validation sample: 20 cells
+  pinned (40 GO processes), `--pending` route ($0 API, ~47 min Europe PMC fetch); **15 of 20 (75%)** gained a sound
+  quote (29 kept of 34 first-pass sound; 5 rejected on strict D9/scope audit); cheap/pending-route extraction + strict
+  audit is good enough for bulk batches of 20–30 cells. Next batch (148 remaining CL-marker cells) in Ready.
+- 2026-12-13 pull request 119 (G2.8b, Opus 5.5): **Reactome polymer units. Reactions stated in full with a paper went
+  from 1,573 to 1,677 of 1,917 (82.1 to 87.5 percent).** Each of the 33 polymers `has_part` its repeated unit from the
+  content service (34 units; 8 BioPAX lacks, grafted in with their parts, 26 entities pinned in
+  `reactome_polymers.json`). 104 of the 105 reactions lost only to the unit are now in full (the 105th has no paper);
+  "polymer unit" is no longer a loss. Reactome's least unit count is not stated (G2.8i). `docs/g2-reactome-import.md`, "G2.8b".
 - 2026-12-13 pull request 118 (G2.8c, Opus 5.5): **Reactome entities without id. Reactions stated in full with a paper
   went from 1,399 to 1,573 of 1,917 (73.0 to 82.1 percent); 136 of them rest on a ChEBI class.** 71 drugs are now their
   Guide to Pharmacology ligand id. 87 bare entities ("Antigen", viral dsRNA) are stated `is_a` the ChEBI class Reactome

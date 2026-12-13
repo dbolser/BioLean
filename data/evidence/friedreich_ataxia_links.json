@@ -12,16 +12,16 @@
   {
    "id": "fxnGAARepeatExpansionAndEpigeneticSilencing__frataxinDeficiencyAndIronSulfurClusterAssemblyDefect",
    "agent": "FXN GAA Repeat Expansion and Epigenetic Silencing",
-   "effect": "lowers",
+   "effect": "raises",
    "target": "Frataxin Deficiency and Iron-Sulfur Cluster Assembly Defect",
-   "meaning": "In Friedreich ataxia, fxn gaa repeat expansion and epigenetic silencing leads to frataxin deficiency and iron-sulfur cluster assembly defect. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Friedreich ataxia, fxn gaa repeat expansion and epigenetic silencing leads to frataxin deficiency and iron-sulfur cluster assembly defect. \"FXN GAA Repeat Expansion and Epigenetic Silencing\" is one DisMech step with two parts; a quote names it if it names either part (the GAA repeat expansion in FXN or epigenetic or transcriptional silencing of FXN). \"Frataxin Deficiency and Iron-Sulfur Cluster Assembly Defect\" is one DisMech step with two parts; a quote names it if it names either part (frataxin deficiency (low or lost frataxin) or defective iron-sulfur cluster assembly). The quote must name both ends and say that the first causes or raises the second (in this disease or in general).",
    "seed_pmids": [
     "32826895"
    ],
    "lean": {
     "name": "st_fxnGAARepeatExpansionAndEpigeneticSilencing_frataxinDeficiencyAndIronSulfurClusterAssemblyDefect",
-    "text": "FXN GAA Repeat Expansion and Epigenetic Silencing lowers frataxin deficiency and iron-sulfur cluster assembly defect",
-    "claim": ".effect s_fxnGAARepeatExpansionAndEpigeneticSilencing .neg (.phenotype s_frataxinDeficiencyAndIronSulfurClusterAssemblyDefect)"
+    "text": "fxn gaa repeat expansion and epigenetic silencing raises frataxin deficiency and iron-sulfur cluster assembly defect",
+    "claim": ".effect s_fxnGAARepeatExpansionAndEpigeneticSilencing .pos (.phenotype s_frataxinDeficiencyAndIronSulfurClusterAssemblyDefect)"
    },
    "need": 1
   },
@@ -30,7 +30,7 @@
    "agent": "Frataxin Deficiency and Iron-Sulfur Cluster Assembly Defect",
    "effect": "raises",
    "target": "Mitochondrial Bioenergetic Failure and Oxidative Stress",
-   "meaning": "In Friedreich ataxia, frataxin deficiency and iron-sulfur cluster assembly defect leads to mitochondrial bioenergetic failure and oxidative stress. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Friedreich ataxia, frataxin deficiency and iron-sulfur cluster assembly defect leads to mitochondrial bioenergetic failure and oxidative stress. \"Frataxin Deficiency and Iron-Sulfur Cluster Assembly Defect\" is one DisMech step with two parts; a quote names it if it names either part (frataxin deficiency (low or lost frataxin) or defective iron-sulfur cluster assembly). \"Mitochondrial Bioenergetic Failure and Oxidative Stress\" is one DisMech step with two parts; a quote names it if it names either part (mitochondrial bioenergetic failure (mitochondrial dysfunction, low ATP, respiratory chain failure) or oxidative stress). The quote must name both ends and say that the first causes or raises the second (in this disease or in general).",
    "seed_pmids": [
     "38129330"
    ],
@@ -46,7 +46,7 @@
    "agent": "Mitochondrial Bioenergetic Failure and Oxidative Stress",
    "effect": "raises",
    "target": "Dorsal Root Ganglion Sensory Neuronopathy",
-   "meaning": "In Friedreich ataxia, mitochondrial bioenergetic failure and oxidative stress leads to dorsal root ganglion sensory neuronopathy. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Friedreich ataxia, mitochondrial bioenergetic failure and oxidative stress leads to dorsal root ganglion sensory neuronopathy. \"Mitochondrial Bioenergetic Failure and Oxidative Stress\" is one DisMech step with two parts; a quote names it if it names either part (mitochondrial bioenergetic failure (mitochondrial dysfunction, low ATP, respiratory chain failure) or oxidative stress). The quote must name both ends and say that the first causes or raises the second (in this disease or in general).",
    "seed_pmids": [
     "38129330"
    ],
@@ -62,7 +62,7 @@
    "agent": "Mitochondrial Bioenergetic Failure and Oxidative Stress",
    "effect": "raises",
    "target": "Dentate Nucleus and Spinocerebellar Tract Degeneration",
-   "meaning": "In Friedreich ataxia, mitochondrial bioenergetic failure and oxidative stress leads to dentate nucleus and spinocerebellar tract degeneration. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Friedreich ataxia, mitochondrial bioenergetic failure and oxidative stress leads to dentate nucleus and spinocerebellar tract degeneration. \"Mitochondrial Bioenergetic Failure and Oxidative Stress\" is one DisMech step with two parts; a quote names it if it names either part (mitochondrial bioenergetic failure (mitochondrial dysfunction, low ATP, respiratory chain failure) or oxidative stress). \"Dentate Nucleus and Spinocerebellar Tract Degeneration\" is one DisMech step with two parts; a quote names it if it names either part (degeneration of the dentate nucleus or degeneration of the spinocerebellar tracts). The quote must name both ends and say that the first causes or raises the second (in this disease or in general).",
    "seed_pmids": [
     "21315377"
    ],
@@ -78,7 +78,7 @@
    "agent": "Mitochondrial Bioenergetic Failure and Oxidative Stress",
    "effect": "raises",
    "target": "Corticospinal Tract Degeneration",
-   "meaning": "In Friedreich ataxia, mitochondrial bioenergetic failure and oxidative stress leads to corticospinal tract degeneration. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Friedreich ataxia, mitochondrial bioenergetic failure and oxidative stress leads to corticospinal tract degeneration. \"Mitochondrial Bioenergetic Failure and Oxidative Stress\" is one DisMech step with two parts; a quote names it if it names either part (mitochondrial bioenergetic failure (mitochondrial dysfunction, low ATP, respiratory chain failure) or oxidative stress). The quote must name both ends and say that the first causes or raises the second (in this disease or in general).",
    "seed_pmids": [
     "21315377"
    ],
@@ -94,7 +94,7 @@
    "agent": "Mitochondrial Bioenergetic Failure and Oxidative Stress",
    "effect": "raises",
    "target": "Optic Atrophy",
-   "meaning": "In Friedreich ataxia, mitochondrial bioenergetic failure and oxidative stress leads to optic atrophy. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Friedreich ataxia, mitochondrial bioenergetic failure and oxidative stress leads to optic atrophy. \"Mitochondrial Bioenergetic Failure and Oxidative Stress\" is one DisMech step with two parts; a quote names it if it names either part (mitochondrial bioenergetic failure (mitochondrial dysfunction, low ATP, respiratory chain failure) or oxidative stress). The quote must name both ends and say that the first causes or raises the second (in this disease or in general).",
    "seed_pmids": [
     "21315377"
    ],
@@ -110,7 +110,7 @@
    "agent": "Mitochondrial Bioenergetic Failure and Oxidative Stress",
    "effect": "raises",
    "target": "Muscle Weakness",
-   "meaning": "In Friedreich ataxia, mitochondrial bioenergetic failure and oxidative stress leads to muscle weakness. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Friedreich ataxia, mitochondrial bioenergetic failure and oxidative stress leads to muscle weakness. \"Mitochondrial Bioenergetic Failure and Oxidative Stress\" is one DisMech step with two parts; a quote names it if it names either part (mitochondrial bioenergetic failure (mitochondrial dysfunction, low ATP, respiratory chain failure) or oxidative stress). The quote must name both ends and say that the first causes or raises the second (in this disease or in general).",
    "seed_pmids": [
     "39337401"
    ],
@@ -124,16 +124,16 @@
   {
    "id": "mitochondrialBioenergeticFailureAndOxidativeStress__cardiomyocyteMitochondrialInjury",
    "agent": "Mitochondrial Bioenergetic Failure and Oxidative Stress",
-   "effect": "lowers",
+   "effect": "raises",
    "target": "Cardiomyocyte Mitochondrial Injury",
-   "meaning": "In Friedreich ataxia, mitochondrial bioenergetic failure and oxidative stress leads to cardiomyocyte mitochondrial injury. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Friedreich ataxia, mitochondrial bioenergetic failure and oxidative stress leads to cardiomyocyte mitochondrial injury. \"Mitochondrial Bioenergetic Failure and Oxidative Stress\" is one DisMech step with two parts; a quote names it if it names either part (mitochondrial bioenergetic failure (mitochondrial dysfunction, low ATP, respiratory chain failure) or oxidative stress). The quote must name both ends and say that the first causes or raises the second (in this disease or in general).",
    "seed_pmids": [
     "28789479"
    ],
    "lean": {
     "name": "st_mitochondrialBioenergeticFailureAndOxidativeStress_cardiomyocyteMitochondrialInjury",
-    "text": "mitochondrial bioenergetic failure and oxidative stress lowers Cardiomyocyte Mitochondrial Injury",
-    "claim": ".effect s_mitochondrialBioenergeticFailureAndOxidativeStress .neg (.phenotype s_cardiomyocyteMitochondrialInjury)"
+    "text": "mitochondrial bioenergetic failure and oxidative stress raises cardiomyocyte mitochondrial injury",
+    "claim": ".effect s_mitochondrialBioenergeticFailureAndOxidativeStress .pos (.phenotype s_cardiomyocyteMitochondrialInjury)"
    },
    "need": 1
   },
@@ -142,7 +142,7 @@
    "agent": "Mitochondrial Bioenergetic Failure and Oxidative Stress",
    "effect": "raises",
    "target": "Pancreatic Beta-Cell Apoptosis",
-   "meaning": "In Friedreich ataxia, mitochondrial bioenergetic failure and oxidative stress leads to pancreatic beta-cell apoptosis. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Friedreich ataxia, mitochondrial bioenergetic failure and oxidative stress leads to pancreatic beta-cell apoptosis. \"Mitochondrial Bioenergetic Failure and Oxidative Stress\" is one DisMech step with two parts; a quote names it if it names either part (mitochondrial bioenergetic failure (mitochondrial dysfunction, low ATP, respiratory chain failure) or oxidative stress). The quote must name both ends and say that the first causes or raises the second (in this disease or in general).",
    "seed_pmids": [
     "25552656"
    ],
@@ -158,7 +158,7 @@
    "agent": "Mitochondrial Bioenergetic Failure and Oxidative Stress",
    "effect": "raises",
    "target": "Progressive Skeletal Deformity",
-   "meaning": "In Friedreich ataxia, mitochondrial bioenergetic failure and oxidative stress leads to progressive skeletal deformity. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Friedreich ataxia, mitochondrial bioenergetic failure and oxidative stress leads to progressive skeletal deformity. \"Mitochondrial Bioenergetic Failure and Oxidative Stress\" is one DisMech step with two parts; a quote names it if it names either part (mitochondrial bioenergetic failure (mitochondrial dysfunction, low ATP, respiratory chain failure) or oxidative stress). The quote must name both ends and say that the first causes or raises the second (in this disease or in general).",
    "seed_pmids": [
     "21315377"
    ],
@@ -254,7 +254,7 @@
    "agent": "Dentate Nucleus and Spinocerebellar Tract Degeneration",
    "effect": "raises",
    "target": "Progressive Gait and Limb Ataxia",
-   "meaning": "In Friedreich ataxia, dentate nucleus and spinocerebellar tract degeneration leads to progressive gait and limb ataxia. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Friedreich ataxia, dentate nucleus and spinocerebellar tract degeneration leads to progressive gait and limb ataxia. \"Dentate Nucleus and Spinocerebellar Tract Degeneration\" is one DisMech step with two parts; a quote names it if it names either part (degeneration of the dentate nucleus or degeneration of the spinocerebellar tracts). The quote must name both ends and say that the first causes or raises the second (in this disease or in general).",
    "seed_pmids": [
     "21315377"
    ],
@@ -270,7 +270,7 @@
    "agent": "Dentate Nucleus and Spinocerebellar Tract Degeneration",
    "effect": "raises",
    "target": "Dysarthria",
-   "meaning": "In Friedreich ataxia, dentate nucleus and spinocerebellar tract degeneration leads to dysarthria. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Friedreich ataxia, dentate nucleus and spinocerebellar tract degeneration leads to dysarthria. \"Dentate Nucleus and Spinocerebellar Tract Degeneration\" is one DisMech step with two parts; a quote names it if it names either part (degeneration of the dentate nucleus or degeneration of the spinocerebellar tracts). The quote must name both ends and say that the first causes or raises the second (in this disease or in general).",
    "seed_pmids": [
     "21315377"
    ],
@@ -286,7 +286,7 @@
    "agent": "Dentate Nucleus and Spinocerebellar Tract Degeneration",
    "effect": "raises",
    "target": "Dysphagia",
-   "meaning": "In Friedreich ataxia, dentate nucleus and spinocerebellar tract degeneration leads to dysphagia. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Friedreich ataxia, dentate nucleus and spinocerebellar tract degeneration leads to dysphagia. \"Dentate Nucleus and Spinocerebellar Tract Degeneration\" is one DisMech step with two parts; a quote names it if it names either part (degeneration of the dentate nucleus or degeneration of the spinocerebellar tracts). The quote must name both ends and say that the first causes or raises the second (in this disease or in general).",
    "seed_pmids": [
     "23859346"
    ],
@@ -302,7 +302,7 @@
    "agent": "Dentate Nucleus and Spinocerebellar Tract Degeneration",
    "effect": "raises",
    "target": "Nystagmus",
-   "meaning": "In Friedreich ataxia, dentate nucleus and spinocerebellar tract degeneration leads to nystagmus. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
+   "meaning": "In Friedreich ataxia, dentate nucleus and spinocerebellar tract degeneration leads to nystagmus. \"Dentate Nucleus and Spinocerebellar Tract Degeneration\" is one DisMech step with two parts; a quote names it if it names either part (degeneration of the dentate nucleus or degeneration of the spinocerebellar tracts). The quote must name both ends and say that the first causes or raises the second (in this disease or in general).",
    "seed_pmids": [
     "21315377"
    ],
@@ -348,7 +348,7 @@
   {
    "id": "cardiomyocyteMitochondrialInjury__hypertrophicCardiomyopathy",
    "agent": "Cardiomyocyte Mitochondrial Injury",
-   "effect": "lowers",
+   "effect": "raises",
    "target": "Hypertrophic Cardiomyopathy",
    "meaning": "In Friedreich ataxia, cardiomyocyte mitochondrial injury leads to hypertrophic cardiomyopathy. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
    "seed_pmids": [
@@ -356,8 +356,8 @@
    ],
    "lean": {
     "name": "st_cardiomyocyteMitochondrialInjury_hypertrophicCardiomyopathy",
-    "text": "Cardiomyocyte Mitochondrial Injury lowers hypertrophic cardiomyopathy",
-    "claim": ".effect s_cardiomyocyteMitochondrialInjury .neg (.phenotype p_hypertrophicCardiomyopathy)"
+    "text": "cardiomyocyte mitochondrial injury raises hypertrophic cardiomyopathy",
+    "claim": ".effect s_cardiomyocyteMitochondrialInjury .pos (.phenotype p_hypertrophicCardiomyopathy)"
    },
    "need": 1
   },

@@ -1585,3 +1585,124 @@ hand-curated and nothing is searched yet, so every share stays 0, as G3.12d's di
   lowers hearing impairment". That is the rule working; the `meaning` keeps DisMech's direction for the checker.
 - **Rett syndrome cites no paper on any link**, as sickle cell did: its search has no seeds.
 
+
+## G3.8c: asthma, genes and treatments
+
+**Step out (rule 4).** As for RA and type 2 diabetes: ChEMBL's mechanism of action gives drug to target for all 35
+checklist drugs, the DisMech skeleton (`BioLean/Lib/Diseases/Asthma.lean`, 10 steps, 12 symptoms, 17 genes) gives the
+steps, and `gene_steps.py` (`gene_steps.tsv`, G3.8g) places 31 checklist genes on a step (with GO experimental seed
+papers where available). None gives a quote, so the quotes come from the G3.5 search.
+
+**The links** (`data/evidence/asthma_join_links.json`, 66: all 35 checklist drugs and 31 GO- or DisMech-placed
+checklist genes; entities in `BioLean/Lib/Diseases/Asthma/JoinEntities.lean`). Every link is on a skeleton step (D1,
+D14; no symptom-only joins):
+
+- **Treatments (35):** 12 on step 3, bronchoconstriction (beta-2 agonists, epinephrine, tiotropium, theophylline,
+  montelukast, zileuton, cromolyn, methacholine); 6 biologics on step 2, type 2 immune response / Th2 signaling
+  (omalizumab, mepolizumab, reslizumab, benralizumab, dupilumab, tezepelumab); 17 glucocorticoids on step 1, airway
+  inflammation.
+- **Genes (31):** 17 on step 2 (type 2 immune response: IL4, IL13, IL4R, STAT6, IL5, GATA3, IRF4, TNFSF4, IL33, CD28,
+  FCER1G, PRKCQ, RORA, NOD2, IL6, TBX21, PTPRC), 2 on step 3 (bronchoconstriction: ADORA1, TPCN2), 5 on step 1 (airway
+  inflammation: IL2RA, IL18R1, APOE, SHARPIN, SLC39A8), 3 on step 5 (airway remodeling: SMAD3, PPARG, IL2), 1 on step 6
+  (deacetylation: HDAC7), 3 on step 8 (early-life rhinovirus wheeze: CDHR3, IRF1, TRAF3).
+
+**Search (2026-12-13), pending route:** all 66 links at 12 papers per link (extraction in batches of 2 calls, first check
+in batches of 8, via Flash subagents; started from coordinator WIP `c4cd4ad`). 197 quotes proposed, all found word for
+word; 172 marked sound in the first pass. **Strict recheck** (`data/evidence/asthma/joins-opus/`, Gemini 4 Neon
+subagents) rechecked all 172 and kept **128** (44 turned down, recorded in `data/evidence/asthma/joins/rejected.tsv`).
+111 quotes kept in Lean (one per paper per link) on 39 statements (20 treatments, 19 genes); 27 links meet the 2-paper
+supporting bar.
+
+| | before | after |
+|---|---|---|
+| treatments at the 2-paper bar | 0 of 35 | **17 of 35 (48.6 percent)** |
+| genes at the 2-paper bar | 0 of 124 | **10 of 124 (8.1 percent)** |
+| symptoms | 0 of 8 | 0 of 8 (0.0 percent) |
+| steps | 0 of 10 | 0 of 10 (0.0 percent) |
+| asthma's lowest share | 0 | 0.0 percent (symptoms, steps) |
+
+- **Treatments joined (17):** albuterol, formoterol, salmeterol, epinephrine, tiotropium, theophylline, montelukast,
+  methacholine (bronchoconstriction); all 6 biologics — omalizumab, mepolizumab, reslizumab, benralizumab, dupilumab,
+  tezepelumab (type 2 response); budesonide, dexamethasone phosphoric acid, fluticasone propionate (airway
+  inflammation). **One supporting paper short (3):** dexamethasone (1 for, 1 against), vilanterol (1), methylprednisolone
+  (1). **No sound quote (15):** pirbuterol, zileuton, cromolyn, and 12 glucocorticoids (beclomethasone dipropionate,
+  ciclesonide, flunisolide, fluticasone furoate, hydrocortisone, hydrocortisone hemisuccinate, methylprednisolone
+  hemisuccinate, mometasone furoate, prednisolone, prednisolone phosphoric acid, prednisone, triamcinolone acetonide).
+  As for RA, glucocorticoid esters/salts by exact checklist name rarely appear in mechanistic airway-inflammation
+  sentences.
+- **Genes joined (10):** IL4, STAT6, IL5, GATA3, IRF4, TNFSF4, IL33, RORA, PTPRC (type 2 response); CDHR3 (rhinovirus
+  wheeze). **One supporting paper short (9):** APOE (1 for, 1 against), SHARPIN (2 quotes in 1 paper), IL13, IL4R,
+  PRKCQ, NOD2, IL6, SMAD3, PPARG. **No sound quote (12):** CD28, FCER1G, TBX21, ADORA1, TPCN2, IL2RA, IL18R1, SLC39A8,
+  IL2, HDAC7, IRF1, TRAF3.
+- **Against (4 links, 1 paper each):** dexamethasone (PMID 42389502), dexamethasone phosphate (PMID 42948214), TNFSF4
+  (PMID 42409961), APOE (PMID 41042267).
+- **Steps and symptoms do not move.** DisMech's 22 asthma skeleton links are still unsigned (11 step-to-step, 11 step-to-symptom), so no derivation
+  reaches a symptom yet; signing and searching them (as G3.8i did for type 2 diabetes) is the next lever.
+- **Cautions.** 97 of the 128 kept quotes are from papers dated 2026 and 63 are from reviews (24 human, 32 animal,
+  9 cell). No person has checked the marks.
+
+Rerun (cached, so free):
+
+    L=data/evidence/asthma_join_links.json; D=data/evidence/asthma/joins
+    uv run python scripts/evidence/link_evidence.py run --links $L --out $D \
+        --searcher-model haiku --checker-model haiku --max-papers 12 --link-workers 5 \
+        --rejected $D/rejected.tsv --pending FILE \
+        --lean BioLean/Lib/Diseases/Asthma/JoinStatements.lean
+    uv run python scripts/evidence/link_evidence.py check --links $L --quotes $D-opus/haiku-sound.tsv --out $D-opus \
+        --checker-model opus --pending FILE
+    uv run python scripts/diseases/render_joins.py $L BioLean/Lib/Diseases/Asthma/JoinStatements.lean \
+        BioLean/Lib/Diseases/Asthma/Joins.lean
+    uv run python scripts/coverage/g3.py --disease asthma
+## G3.15b: Friedreich ataxia, signed and searched
+
+**Symptoms 0 to 3 of 57 (5.3 percent), steps 0 to 5 of 9 (55.6 percent). Genes (FXN, 0 of 1) and treatments
+(omaveloxolone, 0 of 1) stay 0, so the lowest share stays 0.** First of the 8 G3.15 skeletons searched.
+
+**Search.** Pending route, subagents only: Opus queries and extraction (batches of 3 calls), Haiku checker (batches of
+8), Opus recheck of every Haiku-sound quote. `"need": 1`; all 25 links have a DisMech seed. 588 papers read, 108
+quotes (59 papers), all found word for word. Europe PMC was slow (other agents searching too); a run stops after three
+time-outs on one paper, and the HTTP cache lets a rerun resume.
+
+**Compound step names.** DisMech names four steps as pairs ("Frataxin Deficiency and Iron-Sulfur Cluster Assembly
+Defect", "Mitochondrial Bioenergetic Failure and Oxidative Stress", "FXN GAA Repeat Expansion and Epigenetic
+Silencing", "Dentate Nucleus and Spinocerebellar Tract Degeneration"). The generated meaning ("the quote must name
+both") made Haiku ask for all four parts: 81 of 108 quotes were "partly", and the root link (GAA expansion to frataxin
+deficiency) had 0 sound of 18, although many quotes say "GAA expansion ... leading to reduced frataxin". The 14
+meanings that touch these steps now say a quote names such a step if it names either part. Only the checker ran again
+on the 108 quotes (the meaning is also in the query and extraction prompts, so a full rerun would have searched again).
+
+| | Haiku sound | Opus kept | links with a sound quote |
+|---|---|---|---|
+| first meanings | 11 | 9 | 6 |
+| compound steps by either part | 37 | 34 (one against) | 10 (9 supporting) |
+
+- **Joined:** GAA expansion raises frataxin deficiency / Fe-S assembly defect (11 quotes from 9 papers); frataxin
+  deficiency raises bioenergetic failure and oxidative stress (12 quotes from 9 papers); oxidative stress to DRG neuron loss, optic atrophy (a general LHON/DOA statement),
+  beta-cell apoptosis; DRG loss to peripheral neuropathy and impaired proprioception; corticospinal tract degeneration
+  to Babinski sign and spasticity (general statements; the spasticity one is about HSP).
+- **Against:** the one sound quote on muscle weakness says the subclinical mitochondrial myopathy "does not typically
+  lead to weakness; most weakness is related to upper motor neuron issues" (PMID 41447358).
+- **Opus turned down 3** (`rejected.tsv`): beta-cell "death" is not apoptosis in the quote's own words (so diabetes
+  stays unjoined), DRG pooled with peripheral nerves for "overall ataxia severity", and an optic nerve energy statement.
+- **No quote:** ataxia, dysarthria, nystagmus, dysphagia (dentate step reached by none), hypertrophic cardiomyopathy
+  (cardiomyocyte step), scoliosis and pes cavus (skeletal step), areflexia, vibratory sense. Several of these are the
+  counted symptoms DisMech holds; papers state them as features of the disease, not as results of a step.
+- **Genes and treatment need join links** (G3.8's route), as for the first three small diseases.
+- **Sign fix after the search (PR 122 review).** The checker ran with the old signs: the root link and the two
+  cardiomyocyte links read "lowers" in its prompt and in `check/summary.json` and `opus/summary.json`, which are kept
+  as run. All three now read "raises" (`skeleton_links.py`, `NAMED_FOR_FUNCTION`). The root link's kept quotes all say
+  GAA expansion reduces frataxin, which is the corrected claim; the cardiomyocyte links have no sound quote.
+
+    uv run python scripts/evidence/link_evidence.py run --links data/evidence/friedreich_ataxia_links.json \
+        --out data/evidence/friedreich_ataxia/links --searcher-model opus --checker-model haiku \
+        --rejected data/evidence/friedreich_ataxia/rejected.tsv --link-workers 2 --pending FILE
+    # checker only, on every quote, with the edited meanings
+    uv run python scripts/evidence/link_evidence.py check --links data/evidence/friedreich_ataxia_links.json \
+        --quotes data/evidence/friedreich_ataxia/links/marks.tsv --out data/evidence/friedreich_ataxia/check \
+        --checker-model haiku --pending FILE
+    # sound.tsv = the rows of check/marks.tsv with sound = yes; Opus recheck renders the Lean statements
+    uv run python scripts/evidence/link_evidence.py check --links data/evidence/friedreich_ataxia_links.json \
+        --quotes data/evidence/friedreich_ataxia/sound.tsv --out data/evidence/friedreich_ataxia/opus \
+        --checker-model opus --lean BioLean/Lib/Diseases/FriedreichAtaxia/Statements.lean --pending FILE
+    uv run python scripts/diseases/skeleton_chains.py data/evidence/friedreich_ataxia_links.json \
+        BioLean/Lib/Diseases/FriedreichAtaxia/Statements.lean BioLean/Lib/Diseases/FriedreichAtaxia/Chains.lean

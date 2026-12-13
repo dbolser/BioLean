@@ -1,0 +1,777 @@
+{
+"entities": {
+"R-ALL-205685": {
+"class": "SimpleEntity",
+"compartment": [
+"GO:0005576",
+"extracellular region"
+],
+"name": "MurNAc",
+"reference": [
+"ChEBI",
+"28881",
+"2-acetamido-3-O-[(1R)-1-carboxylatoethyl]-2-deoxy-D-glucopyranose"
+]
+},
+"R-ALL-8862290": {
+"class": "SimpleEntity",
+"compartment": [
+"GO:0009274",
+"peptidoglycan-based cell wall"
+],
+"name": "beta-GlcNAc-(1-->4)-MurNAc-L-Ala-gamma-D-Glu-N(6)-(beta-D-Asp)-L-Lys-(D-Ala)",
+"reference": [
+"ChEBI",
+"55478",
+"beta-GlcNAc-(1->4)-MurNAc-L-Ala-gamma-D-Glu-N(6)-(beta-D-Asp)-L-Lys-(D-Ala)2"
+]
+},
+"R-HSA-2454200": {
+"class": "Complex",
+"compartment": [
+"GO:0005886",
+"plasma membrane"
+],
+"components": [
+[
+"R-HSA-2454244",
+2
+]
+],
+"name": "p-Y65,Y76-FCERIG dimer"
+},
+"R-HSA-2454211": {
+"class": "Complex",
+"compartment": [
+"GO:0005886",
+"plasma membrane"
+],
+"components": [
+[
+"R-HSA-197802",
+1
+],
+[
+"R-HSA-2454226",
+1
+],
+[
+"R-HSA-2454200",
+1
+]
+],
+"name": "p-FCERI"
+},
+"R-HSA-2454226": {
+"class": "EntityWithAccessionedSequence",
+"compartment": [
+"GO:0005886",
+"plasma membrane"
+],
+"name": "p-Y219,Y225,Y229-MS4A2",
+"range": [
+1,
+244
+],
+"reference": [
+"UniProt",
+"Q01362",
+"MS4A2"
+],
+"residues": [
+[
+"MOD:00048",
+"O4'-phospho-L-tyrosine",
+219
+],
+[
+"MOD:00048",
+"O4'-phospho-L-tyrosine",
+225
+],
+[
+"MOD:00048",
+"O4'-phospho-L-tyrosine",
+229
+]
+]
+},
+"R-HSA-2454244": {
+"class": "EntityWithAccessionedSequence",
+"compartment": [
+"GO:0005886",
+"plasma membrane"
+],
+"name": "p-Y65-FCER1G",
+"range": [
+19,
+86
+],
+"reference": [
+"UniProt",
+"P30273",
+"FCER1G"
+],
+"residues": [
+[
+"MOD:00048",
+"O4'-phospho-L-tyrosine",
+65
+]
+]
+},
+"R-HSA-391091": {
+"class": "Complex",
+"compartment": [
+"GO:0005576",
+"extracellular region"
+],
+"components": [
+[
+"R-HSA-391094",
+3
+]
+],
+"name": "SFTPA trimer"
+},
+"R-HSA-391094": {
+"class": "DefinedSet",
+"compartment": [
+"GO:0005576",
+"extracellular region"
+],
+"members": [
+"R-HSA-391093",
+"R-HSA-391095"
+],
+"name": "SFTPA"
+},
+"R-HSA-391098": {
+"class": "Complex",
+"compartment": [
+"GO:0005576",
+"extracellular region"
+],
+"components": [
+[
+"R-HSA-391099",
+3
+]
+],
+"name": "SFTPD trimer"
+},
+"R-HSA-450248": {
+"class": "DefinedSet",
+"compartment": [
+"GO:0010008",
+"endosome membrane"
+],
+"members": [
+"R-HSA-939222",
+"R-HSA-939185",
+"R-HSA-939167",
+"R-HSA-939217",
+"R-HSA-939193",
+"R-HSA-939174",
+"R-HSA-939244",
+"R-HSA-939175",
+"R-HSA-939226",
+"R-HSA-939162",
+"R-HSA-939204",
+"R-HSA-939227",
+"R-HSA-939242",
+"R-HSA-939183"
+],
+"name": "K63-ubiquitin"
+},
+"R-HSA-939162": {
+"class": "EntityWithAccessionedSequence",
+"compartment": [
+"GO:0010008",
+"endosome membrane"
+],
+"name": "Ub-367-UBC(305-380)",
+"range": [
+305,
+380
+],
+"reference": [
+"UniProt",
+"P0CG48",
+"UBC"
+],
+"residues": [
+[
+"MOD:01148",
+"ubiquitinylated lysine",
+367
+]
+]
+},
+"R-HSA-939167": {
+"class": "EntityWithAccessionedSequence",
+"compartment": [
+"GO:0010008",
+"endosome membrane"
+],
+"name": "Ub-63-UBB(1-76)",
+"range": [
+1,
+76
+],
+"reference": [
+"UniProt",
+"P0CG47",
+"UBB"
+],
+"residues": [
+[
+"MOD:01148",
+"ubiquitinylated lysine",
+63
+]
+]
+},
+"R-HSA-939174": {
+"class": "EntityWithAccessionedSequence",
+"compartment": [
+"GO:0010008",
+"endosome membrane"
+],
+"name": "Ub-63-UBC(1-76)",
+"range": [
+1,
+76
+],
+"reference": [
+"UniProt",
+"P0CG48",
+"UBC"
+],
+"residues": [
+[
+"MOD:01148",
+"ubiquitinylated lysine",
+63
+]
+]
+},
+"R-HSA-939175": {
+"class": "EntityWithAccessionedSequence",
+"compartment": [
+"GO:0010008",
+"endosome membrane"
+],
+"name": "Ub-215-UBC(153-228)",
+"range": [
+153,
+228
+],
+"reference": [
+"UniProt",
+"P0CG48",
+"UBC"
+],
+"residues": [
+[
+"MOD:01148",
+"ubiquitinylated lysine",
+215
+]
+]
+},
+"R-HSA-939183": {
+"class": "EntityWithAccessionedSequence",
+"compartment": [
+"GO:0010008",
+"endosome membrane"
+],
+"name": "Ub-671-UBC(609-684)",
+"range": [
+609,
+684
+],
+"reference": [
+"UniProt",
+"P0CG48",
+"UBC"
+],
+"residues": [
+[
+"MOD:01148",
+"ubiquitinylated lysine",
+671
+]
+]
+},
+"R-HSA-939185": {
+"class": "EntityWithAccessionedSequence",
+"compartment": [
+"GO:0010008",
+"endosome membrane"
+],
+"name": "Ub-63-UBA52(1-76)",
+"range": [
+1,
+76
+],
+"reference": [
+"UniProt",
+"P62987",
+"UBA52"
+],
+"residues": [
+[
+"MOD:01148",
+"ubiquitinylated lysine",
+63
+]
+]
+},
+"R-HSA-939193": {
+"class": "EntityWithAccessionedSequence",
+"compartment": [
+"GO:0010008",
+"endosome membrane"
+],
+"name": "Ub-215-UBB(153-228)",
+"range": [
+153,
+228
+],
+"reference": [
+"UniProt",
+"P0CG47",
+"UBB"
+],
+"residues": [
+[
+"MOD:01148",
+"ubiquitinylated lysine",
+215
+]
+]
+},
+"R-HSA-939204": {
+"class": "EntityWithAccessionedSequence",
+"compartment": [
+"GO:0010008",
+"endosome membrane"
+],
+"name": "Ub-443-UBC(381-456)",
+"range": [
+381,
+456
+],
+"reference": [
+"UniProt",
+"P0CG48",
+"UBC"
+],
+"residues": [
+[
+"MOD:01148",
+"ubiquitinylated lysine",
+443
+]
+]
+},
+"R-HSA-939217": {
+"class": "EntityWithAccessionedSequence",
+"compartment": [
+"GO:0010008",
+"endosome membrane"
+],
+"name": "Ub-139-UBB(77-152)",
+"range": [
+77,
+152
+],
+"reference": [
+"UniProt",
+"P0CG47",
+"UBB"
+],
+"residues": [
+[
+"MOD:01148",
+"ubiquitinylated lysine",
+139
+]
+]
+},
+"R-HSA-939222": {
+"class": "EntityWithAccessionedSequence",
+"compartment": [
+"GO:0010008",
+"endosome membrane"
+],
+"name": "Ub-63-RPS27A(1-76)",
+"range": [
+1,
+76
+],
+"reference": [
+"UniProt",
+"P62979",
+"RPS27A"
+],
+"residues": [
+[
+"MOD:01148",
+"ubiquitinylated lysine",
+63
+]
+]
+},
+"R-HSA-939226": {
+"class": "EntityWithAccessionedSequence",
+"compartment": [
+"GO:0010008",
+"endosome membrane"
+],
+"name": "Ub-291-UBC(229-304)",
+"range": [
+229,
+304
+],
+"reference": [
+"UniProt",
+"P0CG48",
+"UBC"
+],
+"residues": [
+[
+"MOD:01148",
+"ubiquitinylated lysine",
+291
+]
+]
+},
+"R-HSA-939227": {
+"class": "EntityWithAccessionedSequence",
+"compartment": [
+"GO:0010008",
+"endosome membrane"
+],
+"name": "Ub-519-UBC(457-532)",
+"range": [
+457,
+532
+],
+"reference": [
+"UniProt",
+"P0CG48",
+"UBC"
+],
+"residues": [
+[
+"MOD:01148",
+"ubiquitinylated lysine",
+519
+]
+]
+},
+"R-HSA-939242": {
+"class": "EntityWithAccessionedSequence",
+"compartment": [
+"GO:0010008",
+"endosome membrane"
+],
+"name": "Ub-595-UBC(533-608)",
+"range": [
+533,
+608
+],
+"reference": [
+"UniProt",
+"P0CG48",
+"UBC"
+],
+"residues": [
+[
+"MOD:01148",
+"ubiquitinylated lysine",
+595
+]
+]
+},
+"R-HSA-939244": {
+"class": "EntityWithAccessionedSequence",
+"compartment": [
+"GO:0010008",
+"endosome membrane"
+],
+"name": "Ub-139-UBC(77-152)",
+"range": [
+77,
+152
+],
+"reference": [
+"UniProt",
+"P0CG48",
+"UBC"
+],
+"residues": [
+[
+"MOD:01148",
+"ubiquitinylated lysine",
+139
+]
+]
+},
+"R-HSA-985503": {
+"class": "EntityWithAccessionedSequence",
+"compartment": [
+"GO:0098553",
+"lumenal side of endoplasmic reticulum membrane"
+],
+"name": "BCAP31",
+"range": [
+2,
+246
+],
+"reference": [
+"UniProt",
+"P51572",
+"BCAP31"
+],
+"residues": []
+},
+"R-HSA-9947857": {
+"class": "Complex",
+"compartment": [
+"GO:0005829",
+"cytosol"
+],
+"components": [
+[
+"R-HSA-1031691",
+1
+],
+[
+"R-HSA-9947898",
+1
+],
+[
+"R-ALL-29420",
+1
+],
+[
+"R-HSA-1031696",
+1
+],
+[
+"R-HSA-9947851",
+1
+]
+],
+"name": "LPS:GBP1 oligomer:GBP2:GBP3:GBP4:GDP"
+}
+},
+"release": "98",
+"units": {
+"R-ALL-6788957": [
+[
+"R-ALL-6789198",
+3
+]
+],
+"R-ALL-6799970": [
+[
+"R-ALL-205688",
+null
+],
+[
+"R-ALL-205685",
+null
+]
+],
+"R-ALL-8862291": [
+[
+"R-ALL-8862290",
+3
+]
+],
+"R-HSA-1296412": [
+[
+"R-HSA-879207",
+null
+]
+],
+"R-HSA-1296424": [
+[
+"R-HSA-874096",
+null
+]
+],
+"R-HSA-1474201": [
+[
+"R-HSA-2089970",
+null
+]
+],
+"R-HSA-1474209": [
+[
+"R-HSA-2127377",
+null
+]
+],
+"R-HSA-1474212": [
+[
+"R-HSA-2127436",
+null
+]
+],
+"R-HSA-182548": [
+[
+"R-HSA-173751",
+2
+]
+],
+"R-HSA-201877": [
+[
+"R-HSA-201857",
+null
+]
+],
+"R-HSA-2172656": [
+[
+"R-HSA-2152283",
+null
+]
+],
+"R-HSA-2272704": [
+[
+"R-HSA-199535",
+2
+]
+],
+"R-HSA-2685660": [
+[
+"R-HSA-2454224",
+2
+]
+],
+"R-HSA-2685662": [
+[
+"R-HSA-2454211",
+2
+]
+],
+"R-HSA-2685669": [
+[
+"R-HSA-2685625",
+2
+]
+],
+"R-HSA-2685673": [
+[
+"R-HSA-202461",
+null
+]
+],
+"R-HSA-2685702": [
+[
+"R-HSA-202447",
+2
+]
+],
+"R-HSA-2685708": [
+[
+"R-HSA-166366",
+2
+]
+],
+"R-HSA-391092": [
+[
+"R-HSA-391091",
+6
+]
+],
+"R-HSA-391097": [
+[
+"R-HSA-391098",
+4
+]
+],
+"R-HSA-450152": [
+[
+"R-HSA-450143",
+3
+]
+],
+"R-HSA-450271": [
+[
+"R-HSA-450248",
+3
+]
+],
+"R-HSA-5607622": [
+[
+"R-HSA-5607623",
+3
+]
+],
+"R-HSA-5607625": [
+[
+"R-HSA-2685681",
+null
+]
+],
+"R-HSA-5690698": [
+[
+"R-HSA-5690736",
+2
+]
+],
+"R-HSA-8982424": [
+[
+"R-HSA-190570",
+null
+]
+],
+"R-HSA-8983696": [
+[
+"R-ALL-113592",
+3
+]
+],
+"R-HSA-912740": [
+[
+"R-HSA-912722",
+3
+]
+],
+"R-HSA-982799": [
+[
+"R-HSA-982814",
+2
+]
+],
+"R-HSA-983323": [
+[
+"R-HSA-985503",
+2
+]
+],
+"R-HSA-9947869": [
+[
+"R-HSA-9947912",
+2
+]
+],
+"R-HSA-9947891": [
+[
+"R-HSA-9947857",
+3
+]
+],
+"R-NUL-1296409": [
+[
+"R-HSA-1306878",
+null
+]
+]
+}
+}

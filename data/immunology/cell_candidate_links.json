@@ -171,6 +171,564 @@
      "curie": "GO:0032633"
     }
    }
+  },
+  {
+   "id": "CL_0000787-function",
+   "kind": "cell",
+   "agent": "memory B cell",
+   "effect": "function",
+   "targets": [
+    "immunoglobulin production",
+    "humoral immune response"
+   ],
+   "need": 1,
+   "meaning": "A memory B cell is a mature B cell that is long-lived, readily activated upon re-encounter of its antigenic determinant, and has been selected for expression of higher affinity immunoglobulin. This cell type has the phenotype CD19-positive, CD20-positive, MHC Class II-positive, and CD138-negative. Also called: memory B lymphocyte; memory B-cell; memory B-lymphocyte.",
+   "seed_pmids": [
+    "20081059",
+    "20839338",
+    "14730556",
+    "6364822",
+    "16313357",
+    "24337546",
+    "25827019",
+    "31892341"
+   ],
+   "cell": "CL:0000787",
+   "objects": {
+    "immunoglobulin production": {
+     "rel": "RO:0002215",
+     "curie": "GO:0002377"
+    },
+    "humoral immune response": {
+     "rel": "RO:0002215",
+     "curie": "GO:0006959"
+    }
+   }
+  },
+  {
+   "id": "CL_0000821-function",
+   "kind": "cell",
+   "agent": "B-1b B cell",
+   "effect": "function",
+   "targets": [
+    "immunoglobulin production",
+    "humoral immune response"
+   ],
+   "need": 1,
+   "meaning": "A B-1 B cell that has the phenotype CD5-negative, but having other phenotypic attributes of a B-1 B cell. Also called: B-1b B lymphocyte; B-1b B-cell; B-1b B-lymphocyte; B1b B cell; B1b B lymphocyte; B1b B-cell; B1b B-lymphocyte; B1b cell.",
+   "seed_pmids": [
+    "11861604"
+   ],
+   "cell": "CL:0000821",
+   "objects": {
+    "immunoglobulin production": {
+     "rel": "RO:0002215",
+     "curie": "GO:0002377"
+    },
+    "humoral immune response": {
+     "rel": "RO:0002215",
+     "curie": "GO:0006959"
+    }
+   }
+  },
+  {
+   "id": "CL_0000873-function",
+   "kind": "cell",
+   "agent": "splenic metallophillic macrophage",
+   "effect": "function",
+   "targets": [
+    "phagocytosis",
+    "type I interferon production"
+   ],
+   "need": 1,
+   "meaning": "A splenic macrophage found in the areas surrounding the white pulp of the spleen, adjacent to the marginal sinus. Markers include F4/80-negative, Dectin2-low, sialoadhesin-positive.",
+   "seed_pmids": [
+    "20018690"
+   ],
+   "cell": "CL:0000873",
+   "objects": {
+    "phagocytosis": {
+     "rel": "RO:0002215",
+     "curie": "GO:0006909"
+    },
+    "type I interferon production": {
+     "rel": "RO:0002215",
+     "curie": "GO:0032606"
+    }
+   }
+  },
+  {
+   "id": "CL_0000881-function",
+   "kind": "cell",
+   "agent": "perivascular macrophage",
+   "effect": "function",
+   "targets": [
+    "phagocytosis",
+    "antigen processing and presentation"
+   ],
+   "need": 1,
+   "meaning": "A border associated macrophage that is adjacent to a small blood vessel of a brain. A perivascular macrophage expresses the markers CD14, CD16 and CD163. In homeostatic conditions, this central nervous system macrophage has a non-motile cell body with extending and retracting projections through the blood vessel wall.",
+   "seed_pmids": [
+    "16507898",
+    "37232741"
+   ],
+   "cell": "CL:0000881",
+   "objects": {
+    "phagocytosis": {
+     "rel": "RO:0002215",
+     "curie": "GO:0006909"
+    },
+    "antigen processing and presentation": {
+     "rel": "RO:0002215",
+     "curie": "GO:0019882"
+    }
+   }
+  },
+  {
+   "id": "CL_0000904-function",
+   "kind": "cell",
+   "agent": "central memory CD4-positive, alpha-beta T cell",
+   "effect": "function",
+   "targets": [
+    "interleukin-2 production",
+    "T cell proliferation"
+   ],
+   "need": 1,
+   "meaning": "CD4-positive, alpha-beta memory T cell with the phenotype CCR7-positive, CD127-positive, CD45RA-negative, CD45RO-positive, and CD25-negative. Also called: central CD4-positive, alpha-beta memory T cell; central CD4-positive, alpha-beta memory T lymphocyte; central CD4-positive, alpha-beta memory T-cell; central CD4-positive, alpha-beta memory T-lymphocyte; central memory CD4-positive, alpha-beta T lymphocyte; central memory CD4-positive, alpha-beta T-cell; central memory CD4-positive, alpha-beta T-lymphocyte.",
+   "seed_pmids": [
+    "22343568"
+   ],
+   "cell": "CL:0000904",
+   "objects": {
+    "interleukin-2 production": {
+     "rel": "RO:0002215",
+     "curie": "GO:0032623"
+    },
+    "T cell proliferation": {
+     "rel": "RO:0002215",
+     "curie": "GO:0042098"
+    }
+   }
+  },
+  {
+   "id": "CL_0000905-function",
+   "kind": "cell",
+   "agent": "effector memory CD4-positive, alpha-beta T cell",
+   "effect": "function",
+   "targets": [
+    "type II interferon production",
+    "cytokine production"
+   ],
+   "need": 1,
+   "meaning": "CD4-positive, alpha-beta memory T cell with the phenotype CCR7-negative, CD127-positive, CD45RA-negative, CD45RO-positive, and CD25-negative. Also called: effector CD4-positive, alpha-beta memory T cell; effector CD4-positive, alpha-beta memory T lymphocyte; effector CD4-positive, alpha-beta memory T-cell; effector CD4-positive, alpha-beta memory T-lymphocyte; effector memory CD4-positive, alpha-beta T lymphocyte; effector memory CD4-positive, alpha-beta T-cell; effector memory CD4-positive, alpha-beta T-lymphocyte.",
+   "seed_pmids": [
+    "22343568"
+   ],
+   "cell": "CL:0000905",
+   "objects": {
+    "type II interferon production": {
+     "rel": "RO:0002215",
+     "curie": "GO:0032609"
+    },
+    "cytokine production": {
+     "rel": "RO:0002215",
+     "curie": "GO:0001816"
+    }
+   }
+  },
+  {
+   "id": "CL_0000907-function",
+   "kind": "cell",
+   "agent": "central memory CD8-positive, alpha-beta T cell",
+   "effect": "function",
+   "targets": [
+    "interleukin-2 production",
+    "T cell proliferation"
+   ],
+   "need": 1,
+   "meaning": "CD8-positive, alpha-beta memory T cell with the phenotype CCR7-positive, CD127-positive, CD45RA-negative, CD45RO-positive, and CD25-negative. Also called: central CD8-positive, alpha-beta memory T cell; central CD8-positive, alpha-beta memory T lymphocyte; central CD8-positive, alpha-beta memory T-cell; central CD8-positive, alpha-beta memory T-lymphocyte; central memory CD8-positive, alpha-beta T lymphocyte; central memory CD8-positive, alpha-beta T-cell; central memory CD8-positive, alpha-beta T-lymphocyte.",
+   "seed_pmids": [
+    "20146720",
+    "22343568"
+   ],
+   "cell": "CL:0000907",
+   "objects": {
+    "interleukin-2 production": {
+     "rel": "RO:0002215",
+     "curie": "GO:0032623"
+    },
+    "T cell proliferation": {
+     "rel": "RO:0002215",
+     "curie": "GO:0042098"
+    }
+   }
+  },
+  {
+   "id": "CL_0000913-function",
+   "kind": "cell",
+   "agent": "effector memory CD8-positive, alpha-beta T cell",
+   "effect": "function",
+   "targets": [
+    "T cell mediated cytotoxicity",
+    "type II interferon production"
+   ],
+   "need": 1,
+   "meaning": "CD8-positive, alpha-beta memory T cell with the phenotype CCR7-negative, CD127-positive, CD45RA-negative, CD45RO-positive, and CD25-negative. Also called: effector CD8-positive, alpha-beta memory T cell; effector CD8-positive, alpha-beta memory T lymphocyte; effector CD8-positive, alpha-beta memory T-cell; effector CD8-positive, alpha-beta memory T-lymphocyte; effector memory CD8-positive, alpha-beta T lymphocyte; effector memory CD8-positive, alpha-beta T-cell; effector memory CD8-positive, alpha-beta T-lymphocyte.",
+   "seed_pmids": [
+    "20146720",
+    "22343568"
+   ],
+   "cell": "CL:0000913",
+   "objects": {
+    "T cell mediated cytotoxicity": {
+     "rel": "RO:0002215",
+     "curie": "GO:0001913"
+    },
+    "type II interferon production": {
+     "rel": "RO:0002215",
+     "curie": "GO:0032609"
+    }
+   }
+  },
+  {
+   "id": "CL_0000920-function",
+   "kind": "cell",
+   "agent": "CD8-positive, CD28-negative, alpha-beta regulatory T cell",
+   "effect": "function",
+   "targets": [
+    "negative regulation of T cell proliferation",
+    "negative regulation of immune response"
+   ],
+   "need": 1,
+   "meaning": "CD8-positive, alpha-beta positive regulatory T cell with the phenotype CD28-negative and FoxP3-positive. Also called: CD8+CD28- T cell; CD8+CD28- T lymphocyte; CD8+CD28- T(reg); CD8+CD28- T-cell; CD8+CD28- T-lymphocyte; CD8+CD28- Treg; CD8-positive, CD28-negative T(reg); CD8-positive, CD28-negative Treg; CD8-positive, CD28-negative, alpha-beta regulatory T lymphocyte; CD8-positive, CD28-negative, alpha-beta regulatory T-cell; CD8-positive, CD28-negative, alpha-beta regulatory T-lymphocyte.",
+   "seed_pmids": [
+    "19118505"
+   ],
+   "cell": "CL:0000920",
+   "objects": {
+    "negative regulation of T cell proliferation": {
+     "rel": "RO:0002215",
+     "curie": "GO:0042130"
+    },
+    "negative regulation of immune response": {
+     "rel": "RO:0002215",
+     "curie": "GO:0050777"
+    }
+   }
+  },
+  {
+   "id": "CL_0000971-function",
+   "kind": "cell",
+   "agent": "IgM memory B cell",
+   "effect": "function",
+   "targets": [
+    "immunoglobulin production",
+    "humoral immune response"
+   ],
+   "need": 1,
+   "meaning": "An IgM memory B cell is an unswitched memory B cell with the phenotype IgM-positive and IgD-negative. Also called: IgM memory B lymphocyte; IgM memory B-cell; IgM memory B-lymphocyte; memory IgM B cell; memory IgM B lymphocyte; memory IgM B-cell; memory IgM B-lymphocyte.",
+   "seed_pmids": [
+    "19447676"
+   ],
+   "cell": "CL:0000971",
+   "objects": {
+    "immunoglobulin production": {
+     "rel": "RO:0002215",
+     "curie": "GO:0002377"
+    },
+    "humoral immune response": {
+     "rel": "RO:0002215",
+     "curie": "GO:0006959"
+    }
+   }
+  },
+  {
+   "id": "CL_0000990-function",
+   "kind": "cell",
+   "agent": "conventional dendritic cell",
+   "effect": "function",
+   "targets": [
+    "antigen processing and presentation",
+    "T cell activation"
+   ],
+   "need": 1,
+   "meaning": "Conventional dendritic cell is a dendritic cell that is CD11c-high. Also called: cDC; DC1; dendritic reticular cell; type 1 DC.",
+   "seed_pmids": [
+    "17850486",
+    "19243617",
+    "11293908",
+    "23452116",
+    "28514689",
+    "17944899",
+    "18727627",
+    "21515786"
+   ],
+   "cell": "CL:0000990",
+   "objects": {
+    "antigen processing and presentation": {
+     "rel": "RO:0002215",
+     "curie": "GO:0019882"
+    },
+    "T cell activation": {
+     "rel": "RO:0002215",
+     "curie": "GO:0042110"
+    }
+   }
+  },
+  {
+   "id": "CL_0001006-function",
+   "kind": "cell",
+   "agent": "dermal dendritic cell",
+   "effect": "function",
+   "targets": [
+    "antigen processing and presentation",
+    "T cell activation"
+   ],
+   "need": 1,
+   "meaning": "Dermal dendritic cell is a conventional dendritic cell that is CD11b-positive, CD205-positive and CD8 alpha-negative.",
+   "seed_pmids": [
+    "19243617"
+   ],
+   "cell": "CL:0001006",
+   "objects": {
+    "antigen processing and presentation": {
+     "rel": "RO:0002215",
+     "curie": "GO:0019882"
+    },
+    "T cell activation": {
+     "rel": "RO:0002215",
+     "curie": "GO:0042110"
+    }
+   }
+  },
+  {
+   "id": "CL_0001044-function",
+   "kind": "cell",
+   "agent": "effector CD4-positive, alpha-beta T cell",
+   "effect": "function",
+   "targets": [
+    "cytokine production",
+    "type II interferon production"
+   ],
+   "need": 1,
+   "meaning": "A CD4-positive, alpha-beta T cell with the phenotype CCR7-negative, CD45RA-positive. Also called: effector CD4-positive, alpha-beta T lymphocyte; effector CD4-positive, alpha-beta T-cell; effector CD4-positive, alpha-beta T-lymphocyte.",
+   "seed_pmids": [
+    "22343568"
+   ],
+   "cell": "CL:0001044",
+   "objects": {
+    "cytokine production": {
+     "rel": "RO:0002215",
+     "curie": "GO:0001816"
+    },
+    "type II interferon production": {
+     "rel": "RO:0002215",
+     "curie": "GO:0032609"
+    }
+   }
+  },
+  {
+   "id": "CL_0001050-function",
+   "kind": "cell",
+   "agent": "effector CD8-positive, alpha-beta T cell",
+   "effect": "function",
+   "targets": [
+    "T cell mediated cytotoxicity",
+    "type II interferon production"
+   ],
+   "need": 1,
+   "meaning": "A CD8-positive, alpha-beta T cell with the phenotype CCR7-negative, CD45RA-positive. Also called: effector CD8-positive, alpha-beta T lymphocyte; effector CD8-positive, alpha-beta T-cell; effector CD8-positive, alpha-beta T-lymphocyte.",
+   "seed_pmids": [
+    "22343568",
+    "30824527",
+    "31892341"
+   ],
+   "cell": "CL:0001050",
+   "objects": {
+    "T cell mediated cytotoxicity": {
+     "rel": "RO:0002215",
+     "curie": "GO:0001913"
+    },
+    "type II interferon production": {
+     "rel": "RO:0002215",
+     "curie": "GO:0032609"
+    }
+   }
+  },
+  {
+   "id": "CL_0001058-function",
+   "kind": "cell",
+   "agent": "plasmacytoid dendritic cell, human",
+   "effect": "function",
+   "targets": [
+    "type I interferon production",
+    "interferon-alpha production"
+   ],
+   "need": 1,
+   "meaning": "A plasmacytoid dendritic cell with the phenotype HLA-DRA-positive, CD123-positive, CD11c-negative, and CD14-negative.",
+   "seed_pmids": [
+    "22343568",
+    "34260151",
+    "36470845",
+    "37254600",
+    "38343094",
+    "40095400",
+    "28079251",
+    "11438475",
+    "19851130",
+    "21515786",
+    "25827019",
+    "31892341"
+   ],
+   "cell": "CL:0001058",
+   "objects": {
+    "type I interferon production": {
+     "rel": "RO:0002215",
+     "curie": "GO:0032606"
+    },
+    "interferon-alpha production": {
+     "rel": "RO:0002215",
+     "curie": "GO:0032607"
+    }
+   }
+  },
+  {
+   "id": "CL_0001062-function",
+   "kind": "cell",
+   "agent": "effector memory CD8-positive, alpha-beta T cell, terminally differentiated",
+   "effect": "function",
+   "targets": [
+    "T cell mediated cytotoxicity",
+    "type II interferon production"
+   ],
+   "need": 1,
+   "meaning": "A CD8-positive, alpha beta memory T cell with the phenotype CD45RA-positive, CD45RO-negative, and CCR7-negative. Also called: CD8+ TEMRA; CD8-positive TEMRA.",
+   "seed_pmids": [
+    "15032595",
+    "16237082",
+    "26883338"
+   ],
+   "cell": "CL:0001062",
+   "objects": {
+    "T cell mediated cytotoxicity": {
+     "rel": "RO:0002215",
+     "curie": "GO:0001913"
+    },
+    "type II interferon production": {
+     "rel": "RO:0002215",
+     "curie": "GO:0032609"
+    }
+   }
+  },
+  {
+   "id": "CL_0001077-function",
+   "kind": "cell",
+   "agent": "ILC1, human",
+   "effect": "function",
+   "targets": [
+    "type II interferon production",
+    "tumor necrosis factor production"
+   ],
+   "need": 1,
+   "meaning": "An ILC1 cell in the human with the phenotype CD56-negative, IL-7Ralpha-positive, T-bet-positive. Also called: innate lymphoid cell 1, human.",
+   "seed_pmids": [
+    "31500958"
+   ],
+   "cell": "CL:0001077",
+   "objects": {
+    "type II interferon production": {
+     "rel": "RO:0002215",
+     "curie": "GO:0032609"
+    },
+    "tumor necrosis factor production": {
+     "rel": "RO:0002215",
+     "curie": "GO:0032640"
+    }
+   }
+  },
+  {
+   "id": "CL_0001078-function",
+   "kind": "cell",
+   "agent": "group 3 innate lymphoid cell, human",
+   "effect": "function",
+   "targets": [
+    "interleukin-22 production",
+    "interleukin-17 production"
+   ],
+   "need": 1,
+   "meaning": "A group 3 innate lymphoid cell in the human with the phenotype IL-7Ralpha-positive. Also called: ILC3, human.",
+   "seed_pmids": [
+    "31500958",
+    "24562309",
+    "31892341",
+    "28912776",
+    "32079746"
+   ],
+   "cell": "CL:0001078",
+   "objects": {
+    "interleukin-22 production": {
+     "rel": "RO:0002215",
+     "curie": "GO:0032626"
+    },
+    "interleukin-17 production": {
+     "rel": "RO:0002215",
+     "curie": "GO:0032620"
+    }
+   }
+  },
+  {
+   "id": "CL_0001081-function",
+   "kind": "cell",
+   "agent": "group 2 innate lymphoid cell, human",
+   "effect": "function",
+   "targets": [
+    "interleukin-5 production",
+    "interleukin-13 production"
+   ],
+   "need": 1,
+   "meaning": "A group 2 innate lymphoid cell in the human with the phenotype CD25-positive, CD127-positive, CD161-positive, and GATA-3-positive. Also called: ILC2, human.",
+   "seed_pmids": [
+    "24778151",
+    "26844414"
+   ],
+   "cell": "CL:0001081",
+   "objects": {
+    "interleukin-5 production": {
+     "rel": "RO:0002215",
+     "curie": "GO:0032634"
+    },
+    "interleukin-13 production": {
+     "rel": "RO:0002215",
+     "curie": "GO:0032616"
+    }
+   }
+  },
+  {
+   "id": "CL_0002393-function",
+   "kind": "cell",
+   "agent": "intermediate monocyte",
+   "effect": "function",
+   "targets": [
+    "antigen processing and presentation",
+    "cytokine production"
+   ],
+   "need": 1,
+   "meaning": "A monocyte that has characteristics of both patrolling and inflammatory monocytes.",
+   "seed_pmids": [
+    "20628149",
+    "20870168"
+   ],
+   "cell": "CL:0002393",
+   "objects": {
+    "antigen processing and presentation": {
+     "rel": "RO:0002215",
+     "curie": "GO:0019882"
+    },
+    "cytokine production": {
+     "rel": "RO:0002215",
+     "curie": "GO:0001816"
+    }
+   }
   }
  ]
 }
