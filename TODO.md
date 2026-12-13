@@ -600,7 +600,7 @@ file (commit before this one) and the docs named there.
 
 ## Done (last 7 days)
 
-- 2026-12-13 pull request PRNUM (G2.8b, Opus 5.5): **Reactome polymer units. Reactions stated in full with a paper went
+- 2026-12-13 pull request 119 (G2.8b, Opus 5.5): **Reactome polymer units. Reactions stated in full with a paper went
   from 1,573 to 1,677 of 1,917 (82.1 to 87.5 percent).** Each of the 33 polymers `has_part` its repeated unit from the
   content service (34 units; 8 BioPAX lacks, grafted in with their parts, 26 entities pinned in
   `reactome_polymers.json`). 104 of the 105 reactions lost only to the unit are now in full (the 105th has no paper);
