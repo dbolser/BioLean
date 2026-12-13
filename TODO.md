@@ -46,6 +46,8 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
+- G1.4c 3.1's pinned rows the G1.4b rerun lost: Opus (personal), delegated thread, started 2026-12-13 17:1x UTC.
+- G3.15b Gaucher disease only: Opus (personal), delegated thread, started 2026-12-13 17:1x UTC.
 - G2.17e batch 3 (next 25-30 CL-marker cells): Neon, delegated thread, started 2026-12-13 16:3x UTC.
 - G3.17f Parkinson's 10 new GO-placed genes: Opus (personal), delegated thread, started 2026-12-13 16:5x UTC.
 - G3.17k Type 2 diabetes genes beyond curated GO: Fable (personal), delegated thread, started 2026-12-13 17:0x UTC.
