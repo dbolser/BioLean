@@ -178,13 +178,7 @@ def st_chronicHemolysis_endothelialActivationAndLeukocyteRecruitment : Statement
     { pmid := 42683031, year := 2026, kind := .review, polarity := .supports, note := "Red blood cell breakdown releases damage-associated molecular patterns, including free heme and hemoglobin, which activate innate immune pathways, endothelial cells and coagulation cascades." }
   ]
 
-def st_chronicHemolysis_jaundice : Statement where
-  id := "st_chronicHemolysis_jaundice"
-  text := "chronic hemolysis raises jaundice"
-  claim := .effect s_chronicHemolysis .pos (.phenotype p_jaundice)
-  evidence := [
-    { pmid := 41692868, year := 2026, kind := .observational, polarity := .supports, note := "Chronic hemolysis in SCD increases the breakdown of heme, leading to excess unconjugated bilirubin, which precipitates in the bile as calcium bilirubinate and contributes to the formation of pigment gallstones." }
-  ]
+-- st_chronicHemolysis_jaundice: no sound quote, no statement.
 
 def st_chronicHemolysis_pigmentGallstones : Statement where
   id := "st_chronicHemolysis_pigmentGallstones"

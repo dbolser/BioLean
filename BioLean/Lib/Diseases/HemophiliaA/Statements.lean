@@ -58,13 +58,7 @@ def st_defectiveTAFIActivationAndPrematureFibrinolysis_hemarthrosis : Statement 
 
 -- st_intrinsicTenaseDysfunction_impairedThrombinGeneration: no sound quote, no statement.
 
-def st_unstableFibrinClotFormation_hemarthrosis : Statement where
-  id := "st_unstableFibrinClotFormation_hemarthrosis"
-  text := "blood coagulation, fibrin clot formation lowers joint hemorrhage"
-  claim := .effect s_unstableFibrinClotFormation .neg (.phenotype p_hemarthrosis)
-  evidence := [
-    { pmid := 34197690, year := 2021, kind := .review, polarity := .supports, note := "Recurrent joint bleeding (hemarthrosis) is the most frequent clinical manifestation of severe hemophilia." }
-  ]
+-- st_unstableFibrinClotFormation_hemarthrosis: no sound quote, no statement.
 
 -- st_unstableFibrinClotFormation_prolongedBleeding: no sound quote, no statement.
 
@@ -78,23 +72,11 @@ def st_unstableFibrinClotFormation_hemarthrosis : Statement where
 
 -- st_unstableFibrinClotFormation_intracranialHemorrhage: no sound quote, no statement.
 
-def st_unstableFibrinClotFormation_oralCavityBleeding : Statement where
-  id := "st_unstableFibrinClotFormation_oralCavityBleeding"
-  text := "blood coagulation, fibrin clot formation lowers oral cavity bleeding"
-  claim := .effect s_unstableFibrinClotFormation .neg (.phenotype p_oralCavityBleeding)
-  evidence := [
-    { pmid := 43014365, year := 2026, kind := .observational, polarity := .supports, note := "We present a case of a 14-month-old male patient whose initial manifestation of hemophilia A was a bleeding superior labial frenulum tear, resulting in severe anemia from acute blood loss requiring transfusion and hospitalization." }
-  ]
+-- st_unstableFibrinClotFormation_oralCavityBleeding: no sound quote, no statement.
 
 -- st_unstableFibrinClotFormation_menorrhagia: no sound quote, no statement.
 
-def st_unstableFibrinClotFormation_postPartumHemorrhage : Statement where
-  id := "st_unstableFibrinClotFormation_postPartumHemorrhage"
-  text := "blood coagulation, fibrin clot formation lowers post-partum hemorrhage"
-  claim := .effect s_unstableFibrinClotFormation .neg (.phenotype p_postPartumHemorrhage)
-  evidence := [
-    { pmid := 41393866, year := 2025, kind := .observational, polarity := .refutes, note := "The outcomes of multivariable logistic regression analyses demonstrated that PPH occurrence was not higher in the haemophilia group (odds ratio, 0.74; 95% confidence interval, 0.46-1.17) than in the control group." }
-  ]
+-- st_unstableFibrinClotFormation_postPartumHemorrhage: no sound quote, no statement.
 
 -- st_unstableFibrinClotFormation_epistaxis: no sound quote, no statement.
 

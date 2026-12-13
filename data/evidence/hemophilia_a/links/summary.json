@@ -129,20 +129,8 @@
   {
    "link": "unstableFibrinClotFormation__hemarthrosis",
    "statement": "Unstable Fibrin Clot Formation raises Hemarthrosis",
-   "papers_read": 1,
-   "quotes_proposed": 1,
-   "quotes_found_in_paper": 1,
-   "sound_supports": 1,
-   "sound_refutes": 0,
-   "papers_with_sound_support": 1,
-   "meets_g3_large_bar": false,
-   "cost_searcher_usd": 0.0,
-   "cost_checker_usd": 0.0,
-   "cost_per_sound_quote_usd": 0.0,
-   "seed_pmids": 1,
-   "seed_papers_read": 1,
-   "seed_papers_with_sound_support": 1,
-   "settled_by_seeds": true
+   "waiting": true,
+   "earlier_rows_kept": 1
   },
   {
    "link": "unstableFibrinClotFormation__prolongedBleeding",
@@ -246,13 +234,13 @@
    "papers_read": 24,
    "quotes_proposed": 13,
    "quotes_found_in_paper": 13,
-   "sound_supports": 1,
+   "sound_supports": 0,
    "sound_refutes": 0,
-   "papers_with_sound_support": 1,
+   "papers_with_sound_support": 0,
    "meets_g3_large_bar": false,
    "cost_searcher_usd": 0.0,
    "cost_checker_usd": 0.0,
-   "cost_per_sound_quote_usd": 0.0
+   "cost_per_sound_quote_usd": null
   },
   {
    "link": "unstableFibrinClotFormation__menorrhagia",
@@ -275,12 +263,12 @@
    "quotes_proposed": 6,
    "quotes_found_in_paper": 6,
    "sound_supports": 0,
-   "sound_refutes": 1,
+   "sound_refutes": 0,
    "papers_with_sound_support": 0,
    "meets_g3_large_bar": false,
    "cost_searcher_usd": 0.0,
    "cost_checker_usd": 0.0,
-   "cost_per_sound_quote_usd": 0.0
+   "cost_per_sound_quote_usd": null
   },
   {
    "link": "unstableFibrinClotFormation__epistaxis",
@@ -313,11 +301,11 @@
  ],
  "cost_searcher_usd": 0.0,
  "cost_checker_usd": 0.0,
- "links_waiting": 0,
- "pending_calls": 0,
+ "links_waiting": 1,
+ "pending_calls": 1,
  "pending_file": "/tmp/claude-1000/-home-dan--t3-worktrees-BioLean-t3-2709a246-11aa4a2439cac893/b8ea07c1-dad1-46e8-a99d-eba82da29131/scratchpad/ha-pending.json",
- "sound_quotes": 11,
+ "sound_quotes": 8,
  "cost_total_usd": 0.0,
- "cost_per_sound_quote_usd": 0.0,
- "checker_cost_per_sound_quote_usd": 0.0
+ "cost_per_sound_quote_usd": null,
+ "checker_cost_per_sound_quote_usd": null
 }

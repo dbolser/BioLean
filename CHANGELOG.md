@@ -4,11 +4,13 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
 
 ## 2026-12-13 (G3.12f: hemophilia A and sickle cell disease, signed and searched)
 
-- **Hemophilia A symptoms 0 to 3 of 24, steps 0 to 4 of 6; sickle cell symptoms 0 to 11 of 28, steps 0 to 7 of 7.
+- **Hemophilia A symptoms 0 to 2 of 24, steps 0 to 3 of 6; sickle cell symptoms 0 to 10 of 28, steps 0 to 7 of 7.
   Genes and treatments stay 0, so both lowest shares stay 0.** New `scripts/diseases/skeleton_links.py` writes a
   skeleton disease's links file (DisMech's `DECREASED` on a step's own term flips the sign; it reproduces G3.12d's
-  aHUS file exactly). Opus extracts, Haiku checks, Opus rechecks: hemophilia A 137 quotes, 12 Haiku-sound, 11 kept
-  (1 against: postpartum haemorrhage not higher in carriers); sickle cell 261, 108, 98 kept. Hemophilia A's chain
+  aHUS file exactly). Opus extracts, Haiku checks, Opus rechecks: hemophilia A 137 quotes, 12 Haiku-sound, 11 kept;
+  sickle cell 261, 108, 98 kept. Codex's review turned down 5 more whose meanings were too loose: 3 hemophilia quotes
+  name the disease, not the clot; 2 "jaundice" quotes name only bilirubin and gallstones. Lesson: a `meaning` must not
+  accept a hallmark statement or a neighbouring end. Hemophilia A's chain
   from factor VIII breaks at intrinsic tenase to thrombin generation, and 10 bleeding links find no quote that names
   the clot. Sickle cell's skeleton loops (sickling, dehydration, polymerisation). `docs/g3-joins.md`, "G3.12f".
 ## 2026-12-13 (G3.10f: rheumatoid arthritis, the symptoms one paper short)

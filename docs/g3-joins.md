@@ -791,8 +791,8 @@ about "renal failure", not acute kidney injury; `rejected.tsv`). All model calls
 
 ## G3.12f: hemophilia A and sickle cell disease, signed and searched
 
-**Hemophilia A: symptoms 0 to 3 of 24 (12.5 percent), steps 0 to 4 of 6. Sickle cell disease: symptoms 0 to 11 of
-28 (39.3 percent), steps 0 to 7 of 7. Genes (1 each) and treatments (19, 7) stay 0, so both lowest shares stay 0.**
+**Hemophilia A: symptoms 0 to 2 of 24 (8.3 percent), steps 0 to 3 of 6. Sickle cell disease: symptoms 0 to 10 of
+28 (35.7 percent), steps 0 to 7 of 7. Genes (1 each) and treatments (19, 7) stay 0, so both lowest shares stay 0.**
 
 **Step out first (rule 4).** G3.12d's aHUS links file came from a one-off generator. `scripts/diseases/skeleton_links.py`
 now writes `data/evidence/<slug>_links.json` from the pinned DisMech file through `dismech_skeleton.convert`, so
@@ -808,21 +808,24 @@ One Opus batch of 5 was refused once by a safety classifier (as in G3.12d); batc
 
 | disease | links | papers read | quotes (all found word for word) | Haiku sound | Opus kept | links with a sound quote | chains |
 |---|---|---|---|---|---|---|---|
-| hemophilia A | 19 | 101 | 137 | 12 | 11 | 9 (1 against) | 6 |
-| sickle cell disease | 33 | 193 | 261 | 108 | 98 | 27 | 17 |
+| hemophilia A | 19 | 101 | 137 | 12 | 11, then 8 after review | 6 | 3 |
+| sickle cell disease | 33 | 193 | 261 | 108 | 98, then 96 after review | 26 | 16 |
 
 - **Hemophilia A.** Seeds settled 3 links (clot structure, TAFI to joint bleeding, hemarthrosis). Opus turned down a
-  quote on acquired hemophilia A (an autoimmune inhibitor disorder, `rejected.tsv`). The one sound quote against is
-  postpartum haemorrhage: "PPH occurrence was not higher in the haemophilia group" (carriers; PMID 41393866).
-  Covered: prolonged APTT, joint haemorrhage, oral cavity bleeding; steps factor VIII deficiency, impaired thrombin
-  generation, defective TAFI activation, unstable clot. **One link breaks the chain from factor VIII:** "intrinsic
+  quote on acquired hemophilia A (an autoimmune inhibitor disorder, `rejected.tsv`). Codex's review of PR 101 turned
+  down 3 more: "hemarthrosis is the most frequent manifestation of severe hemophilia", a case whose first sign was a
+  frenulum bleed, and "PPH occurrence was not higher in the haemophilia group" (against). Each names the disease, not
+  the unstable clot; the meanings had wrongly let a hallmark statement count. Covered: prolonged APTT, joint
+  haemorrhage (through TAFI, a mouse study); steps factor VIII deficiency, impaired thrombin generation, defective
+  TAFI activation. The unstable-clot step now leads to no stated symptom. **One link breaks the chain from factor VIII:** "intrinsic
   tenase dysfunction lowers thrombin generation" has no sound quote, so chains start at thrombin generation. No
   quote for 10 bleeding links (abnormal bleeding, bruising, muscle haematoma, after dental extraction or surgery,
   intracranial, menorrhagia, epistaxis, gastrointestinal): papers state "hemophilia causes bleeding", not "an unstable
   clot causes this bleed". The FVIII inhibitor link has a quote, but its symptom is not on the counted checklist.
-- **Sickle cell.** Opus turned down 10 of 108, each for naming a neighbouring end (a fall in deformability, not
+- **Sickle cell.** Codex's review turned down both "jaundice" quotes: they say haemolysis raises bilirubin and gallstones,
+  never jaundice (the meaning had let raised bilirubin stand in). Opus turned down 10 of 108, each for naming a neighbouring end (a fall in deformability, not
   sickling; "poor flow", not occlusion; acute, not chronic, organ injury; bone infarction, not avascular necrosis).
-  No quote for chest pain, priapism, avascular necrosis, chronic haemolytic anaemia, reticulocytosis, or
+  No quote for jaundice, chest pain, priapism, avascular necrosis, chronic haemolytic anaemia, reticulocytosis, or
   dehydration to haemolysis. **The skeleton has a loop** (sickling raises dehydration raises polymerisation raises
   sickling), so `skeleton_chains.py`'s longest run starts at dehydration, not at HbS polymerisation; every step still
   counts.
