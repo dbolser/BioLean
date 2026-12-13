@@ -49,6 +49,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - G3.15b alpha-mannosidosis (with MAN2B1 and velmanase joins if they fit): Opus (personal), delegated thread, started 2026-12-13 21:4x UTC.
 - G3.15b Fabry disease only: Opus (personal), delegated thread, started 2026-12-13 20:3x UTC.
 - G2.17e batch 5 (51 queued review searches, then next 25 cells): Opus (personal) with Haiku subagents, Opus audit, delegated thread, started 2026-12-13 21:0x UTC.
+- G3.17q Parkinson's 4 GO-placed genes short (GPNMB, GAK, RAB29, HIP1R): Opus 5.5, delegated thread, started 2026-12-13.
 
 ## Ready
 
