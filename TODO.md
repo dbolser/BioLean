@@ -629,6 +629,9 @@ file (commit before this one) and the docs named there.
   3 of 57**; gene and treatment stay 0 (need join links), so the lowest share stays 0. 588 papers, 108 quotes; Opus
   kept 34 on 10 of 25 links (one against). DisMech's compound step names made the checker ask for every part; meanings
   now accept either part (Haiku-sound 11 to 37). `docs/g3-joins.md`, "G3.15b".
+  Review fix: `skeleton_links.py` read 14 of 15 local steps with a DECREASED process (GAA expansion, cardiomyocyte
+  injury) as the lost function, so 4 of Friedreich's 6 chains said GAA expansion lowers symptoms; now only FATP1 uptake
+  is, and a test checks every skeleton chain's sign. Rett's links file also fixed (unsearched); no merged chain was wrong.
 - 2026-12-13 pull request 121 (G3.8c, Gemini 4 Neon): **asthma genes and treatments.** Treatments 0 to 17 of 35
   (48.6 percent), genes 0 to 10 of 124 (8.1 percent); symptoms 0 of 8, steps 0 of 10 (lowest 0.0 percent). 66 links
   (all 35 checklist drugs and 31 GO- or DisMech-placed genes), each on a skeleton step (D1, D14), searched by the

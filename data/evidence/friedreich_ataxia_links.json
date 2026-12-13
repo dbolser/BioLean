@@ -12,7 +12,7 @@
   {
    "id": "fxnGAARepeatExpansionAndEpigeneticSilencing__frataxinDeficiencyAndIronSulfurClusterAssemblyDefect",
    "agent": "FXN GAA Repeat Expansion and Epigenetic Silencing",
-   "effect": "lowers",
+   "effect": "raises",
    "target": "Frataxin Deficiency and Iron-Sulfur Cluster Assembly Defect",
    "meaning": "In Friedreich ataxia, fxn gaa repeat expansion and epigenetic silencing leads to frataxin deficiency and iron-sulfur cluster assembly defect. \"FXN GAA Repeat Expansion and Epigenetic Silencing\" is one DisMech step with two parts; a quote names it if it names either part (the GAA repeat expansion in FXN or epigenetic or transcriptional silencing of FXN). \"Frataxin Deficiency and Iron-Sulfur Cluster Assembly Defect\" is one DisMech step with two parts; a quote names it if it names either part (frataxin deficiency (low or lost frataxin) or defective iron-sulfur cluster assembly). The quote must name both ends and say that the first causes or raises the second (in this disease or in general).",
    "seed_pmids": [
@@ -20,8 +20,8 @@
    ],
    "lean": {
     "name": "st_fxnGAARepeatExpansionAndEpigeneticSilencing_frataxinDeficiencyAndIronSulfurClusterAssemblyDefect",
-    "text": "FXN GAA Repeat Expansion and Epigenetic Silencing lowers frataxin deficiency and iron-sulfur cluster assembly defect",
-    "claim": ".effect s_fxnGAARepeatExpansionAndEpigeneticSilencing .neg (.phenotype s_frataxinDeficiencyAndIronSulfurClusterAssemblyDefect)"
+    "text": "fxn gaa repeat expansion and epigenetic silencing raises frataxin deficiency and iron-sulfur cluster assembly defect",
+    "claim": ".effect s_fxnGAARepeatExpansionAndEpigeneticSilencing .pos (.phenotype s_frataxinDeficiencyAndIronSulfurClusterAssemblyDefect)"
    },
    "need": 1
   },
@@ -124,7 +124,7 @@
   {
    "id": "mitochondrialBioenergeticFailureAndOxidativeStress__cardiomyocyteMitochondrialInjury",
    "agent": "Mitochondrial Bioenergetic Failure and Oxidative Stress",
-   "effect": "lowers",
+   "effect": "raises",
    "target": "Cardiomyocyte Mitochondrial Injury",
    "meaning": "In Friedreich ataxia, mitochondrial bioenergetic failure and oxidative stress leads to cardiomyocyte mitochondrial injury. \"Mitochondrial Bioenergetic Failure and Oxidative Stress\" is one DisMech step with two parts; a quote names it if it names either part (mitochondrial bioenergetic failure (mitochondrial dysfunction, low ATP, respiratory chain failure) or oxidative stress). The quote must name both ends and say that the first causes or raises the second (in this disease or in general).",
    "seed_pmids": [
@@ -132,8 +132,8 @@
    ],
    "lean": {
     "name": "st_mitochondrialBioenergeticFailureAndOxidativeStress_cardiomyocyteMitochondrialInjury",
-    "text": "mitochondrial bioenergetic failure and oxidative stress lowers Cardiomyocyte Mitochondrial Injury",
-    "claim": ".effect s_mitochondrialBioenergeticFailureAndOxidativeStress .neg (.phenotype s_cardiomyocyteMitochondrialInjury)"
+    "text": "mitochondrial bioenergetic failure and oxidative stress raises cardiomyocyte mitochondrial injury",
+    "claim": ".effect s_mitochondrialBioenergeticFailureAndOxidativeStress .pos (.phenotype s_cardiomyocyteMitochondrialInjury)"
    },
    "need": 1
   },
@@ -348,7 +348,7 @@
   {
    "id": "cardiomyocyteMitochondrialInjury__hypertrophicCardiomyopathy",
    "agent": "Cardiomyocyte Mitochondrial Injury",
-   "effect": "lowers",
+   "effect": "raises",
    "target": "Hypertrophic Cardiomyopathy",
    "meaning": "In Friedreich ataxia, cardiomyocyte mitochondrial injury leads to hypertrophic cardiomyopathy. The quote must name both and say that the first causes or raises the second (in this disease or in general).",
    "seed_pmids": [
@@ -356,8 +356,8 @@
    ],
    "lean": {
     "name": "st_cardiomyocyteMitochondrialInjury_hypertrophicCardiomyopathy",
-    "text": "Cardiomyocyte Mitochondrial Injury lowers hypertrophic cardiomyopathy",
-    "claim": ".effect s_cardiomyocyteMitochondrialInjury .neg (.phenotype p_hypertrophicCardiomyopathy)"
+    "text": "cardiomyocyte mitochondrial injury raises hypertrophic cardiomyopathy",
+    "claim": ".effect s_cardiomyocyteMitochondrialInjury .pos (.phenotype p_hypertrophicCardiomyopathy)"
    },
    "need": 1
   },

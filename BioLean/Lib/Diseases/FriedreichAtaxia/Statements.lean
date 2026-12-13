@@ -9,8 +9,8 @@ namespace BioLean.Diseases.FriedreichAtaxia
 
 def st_fxnGAARepeatExpansionAndEpigeneticSilencing_frataxinDeficiencyAndIronSulfurClusterAssemblyDefect : Statement where
   id := "st_fxnGAARepeatExpansionAndEpigeneticSilencing_frataxinDeficiencyAndIronSulfurClusterAssemblyDefect"
-  text := "FXN GAA Repeat Expansion and Epigenetic Silencing lowers frataxin deficiency and iron-sulfur cluster assembly defect"
-  claim := .effect s_fxnGAARepeatExpansionAndEpigeneticSilencing .neg (.phenotype s_frataxinDeficiencyAndIronSulfurClusterAssemblyDefect)
+  text := "fxn gaa repeat expansion and epigenetic silencing raises frataxin deficiency and iron-sulfur cluster assembly defect"
+  claim := .effect s_fxnGAARepeatExpansionAndEpigeneticSilencing .pos (.phenotype s_frataxinDeficiencyAndIronSulfurClusterAssemblyDefect)
   evidence := [
     { pmid := 41919005, year := 2026, kind := .observational, polarity := .supports, note := "Approximately 96% of mutant alleles contain an expanded GAA repeat in intron 1 of the FXN gene, leading to transcriptional silencing and reduced frataxin levels; the length of the shorter GAA repeat predicts age of onset and other markers of clinical severity." },
     { pmid := 41954755, year := 2026, kind := .observational, polarity := .supports, note := "GAA expansions suppress FXN gene transcription, leading to reduced tissue expression of frataxin—a mitochondrial protein essential for iron–sulphur cluster biogenesis—consequently resulting in mitochondrial dysfunction, neurodegeneration, and multisystem clinical manifestations [6]." },
