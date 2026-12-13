@@ -25,6 +25,11 @@ statement each one's sound quotes go into.
 | `parkinsons/g3.6/check-haiku`, `check-sonnet` | the checker alone on the known quotes of the 20 G3.6 links (`g3.6/known_quotes.tsv`: program 12's 121, DisMech's 13) | v2 |
 | `parkinsons/g3.6/search-haiku`, `search-sonnet` | the whole search on the 20 links, Haiku or Sonnet as searcher, Haiku as checker; `-ref` is Opus re-checking the quotes marked sound | v2 |
 
+A folder `X-opus` (or `opus` beside `links`) is Opus's recheck of the quotes Haiku marked sound in `X`
+(`check --checker-model opus`). Its mark, sound flag and reason win for every quote it checked:
+`run --recheck X-opus`, or `review --recheck X-opus` on marks already written. Reviewer rejections (`rejected.tsv`)
+apply after it.
+
 The sound quotes of `parkinsons/search` are rendered in `BioLean/Stress/Parkinsons/Searched.lean`, those of
 `parkinsons/joins` in `BioLean/Stress/Parkinsons/JoinStatements.lean`.
 `parkinsons/g3.6/report.json` (`scripts/evidence/cheap_model_check.py`) compares the G3.6 runs.

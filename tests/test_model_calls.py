@@ -1,5 +1,6 @@
 """C13: the shared model-call helper (biolean/model_calls.py) and its pending route for subagents."""
 import json
+import pathlib
 
 import pytest
 
@@ -97,3 +98,44 @@ def test_split_makes_per_model_batches(tmp_path):
     paths = mc.split(tmp_path / 'p.json', tmp_path / 'b', 2)
     assert [p.name for p in paths] == ['haiku-01.json', 'haiku-02.json', 'opus-01.json']
     assert [c['key'] for c in json.loads(paths[1].read_text())] == ['k2'] and 'cache' not in json.loads(paths[0].read_text())[0]
+
+
+def test_fill_holds_back_an_answer_that_quotes_another_calls_prompt(tmp_path):
+    """PR 125: a subagent filed G-INHBB-03's and -04's answers under each other's keys. An answer whose quoted words
+    are not in its own call's prompt is not cached, nor is the answer of the call whose prompt holds them; both calls
+    stay pending. A dropped citation number, two words swapped or an editor's "[s]" still pass."""
+    calls = mc.ModelCalls(tmp_path / 'cache', 'v1')
+    calls.pending()
+    prompts = ('Quote: "Activin B did not change insulin secretion in islets."',
+               'Quote: "Activin B signalling may inhibit basal insulin secretion [12]."',
+               'Quote: "GRB14 binds and inhibits the insulin receptor kinase in liver cells."')
+    for p in prompts:
+        with pytest.raises(mc.Pending):
+            calls('haiku', 'Check one quote.', p, SCHEMA)
+    pend = tmp_path / 'pending.json'
+    calls.write_pending(pend)
+    a, b, c = json.loads(pend.read_text())
+    ans = tmp_path / 'answers.json'
+
+    def answer(key, reason):
+        return {'key': key, 'answer': {'sound': True, 'species': 'human', 'reason': reason}}
+    ans.write_text(json.dumps([
+        answer(a['key'], "The quote says 'activin B signalling may inhibit … insulin secretion'."),  # b's words
+        answer(b['key'], 'It says "Activin B signalling may inhibit basal insulin secretion".'),  # right, but its
+        # prompt holds the words a's answer quotes, so it may be a's answer: held too
+        answer(c['key'], "It says GRB14 'bind[s] and inhibits the insulin receptor kinase in cells, liver' [3].")]))
+    suspect = []
+    assert mc.fill(pend, ans, 'haiku', suspect=suspect) == 1
+    assert [x.split(':')[0] for x in suspect] == [a['key'], b['key']]
+    assert "quotes 'activin B signalling may inhibit'" in suspect[0] and f"for {a['key']}" in suspect[1]
+    assert [pathlib.Path(x['cache']).exists() for x in (a, b, c)] == [False, False, True]
+    assert mc.unquoted({'reason': ['says "Lysosome failure [46] raises aggregation" here']},
+                       'Lysosome failure raises aggregation.') == []
+    # Search queries write their own quoted phrases (PR 126 review): not checked against the prompt.
+    assert mc.unquoted({'queries': [{'query': 'glipizide AND "adenosine triphosphate sensitive potassium channels"',
+                                     'angle': 'for'}]}, 'Link: glipizide closes KATP channels.') == []
+    # Written facts may quote a term of their own (PR 126 review: 'survival of the fittest'); a reason may not.
+    assert mc.unquoted({'facts': ["Natural selection is called 'survival of the fittest' in older texts."]},
+                       'Row 3.4.4-3: natural selection.') == []
+    assert mc.unquoted({'items': [{'reason': "It says 'survival of the fittest drives change'."}]},
+                       'Row 3.4.4-3: natural selection.') == ['survival of the fittest drives change']

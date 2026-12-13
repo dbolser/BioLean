@@ -49,9 +49,17 @@ Each goal needs a measure that a script can compute. The measures below are prop
 - G3.8n Asthma step-to-step and symptom links: Opus (personal), delegated thread, started 2026-12-13 15:0x UTC.
 - G3.15b adrenoleukodystrophy only: Opus (personal), delegated thread, started 2026-12-13 15:0x UTC.
 - G3.16c Parkinson's step links reread with an Opus extractor: Opus (personal), delegated thread, started 2026-12-13 15:3x UTC.
-- Bug: Opus recheck mark does not reach the Lean polarity (see Bugs to fix): Opus (personal), delegated thread, started 2026-12-13 15:4x UTC.
 
 ## Ready
+
+- **Unswap 3 mis-filed Haiku answers and recheck 2 quotes with Opus** (small; from PR 126). On the pending route a
+  subagent filed answers under each other's keys: G-INHBB-03/-04 (type 2 diabetes joins), sickle cell
+  `vasoOcclusion__avascularNecrosis-03/-04` and `chronicHemolysis__pigmentGallstones-05/-06`. The cached answers in
+  `~/.cache/biolean/evidence/model/` are still swapped. Swap each pair's files back, rerun from cache, then one Opus
+  check each for the two quotes that become Haiku-sound: G-INHBB-04 (PMID 40208114, "activin B signaling via ALK7 ...
+  may be important for inhibiting ... insulin secretion") and AVN-03 (PMID 42044072, AVN "resulting from recurrent
+  vaso-occlusive episodes"). AVN-03, if Opus keeps it, makes the sickle cell avascular-necrosis statement (none today);
+  INHBB-04 gives INHBB 1 paper for (still short). The gallstones pair changes nothing (same paper, both sound).
 
 - **G1.13n Facts stronger than the biology** (small, decision; from G1.13f, h). 3 rows stay in part because the claims hedge where the
   pinned fact overstates: 3.6.1.2-1 F1 (every receptor responds to one stimulus), 3.6.4.3-3 F1 (collecting duct as part of the nephron),
@@ -643,6 +651,15 @@ file (commit before this one) and the docs named there.
 
 ## Done (last 7 days)
 
+- 2026-12-13 pull request 126 (bug from the PR 125 review, Opus 5.5): **the Opus recheck's mark now reaches Lean; no
+  Lean file or G3 measure changed.** `link_evidence.py run --recheck DIR` takes the recheck's mark, sound flag and
+  reason before rejections; new `review` re-applies a recheck and rejections to written marks with no model call. Ran
+  `review` on the 12 run folders with a recheck: 0 quotes sound in both passes differ in polarity (INHBB-03 was
+  already fixed by hand); 1 sound quote Opus turned down was never rejected (RA `D-lactate-destruction-08`; its paper
+  keeps another quote); RA joins' marks and summary lacked 4 PR 112 rejections (Lean had them). Cause of INHBB-03: a
+  subagent filed -03's and -04's answers under each other's keys; `model_calls fill` now holds such answers back (it
+  flags only calls from swapped pairs: 2 of 167 rebuilt sickle cell calls, 2 of 197 type 2 diabetes join calls). Next
+  step in Ready (unswap, 2 Opus checks).
 - 2026-12-13 pull request 125 (G3.17a, Opus 5.5): **type 2 diabetes genes 1 to 14 of 243 (0.4 to 5.8 percent),
   still its lowest share.** 35 gene links from curated GO placement (`gene_steps.tsv`), seeded with the GO PMIDs; 7 of
   the 42 left out because their placement says nothing about the step (BEND3, HCN1, SLC1A2 by self-oligomerisation;
@@ -1323,11 +1340,6 @@ file (commit before this one) and the docs named there.
 - 2026-12-09 pull requests 6 and 7: Parkinson's quote check and chain derived on the core.
 
 ## Bugs to fix
-
-- **Opus recheck mark does not reach the Lean polarity** (from PR 125 review). `link_evidence.py run --lean` takes each
-  quote's mark from the first (Haiku) `marks.tsv`; the Opus recheck only removes quotes via `rejected.tsv`. G-INHBB-03's
-  Haiku row carried another quote's reason and said supports; Opus said refutes. Fixed by hand in PR 125. Make the
-  render prefer the recheck's mark, then scan the other joins (RA, asthma, T2D) for rows where the two marks differ.
 
 The evidence de-duplication bug (a paper that both supports and refutes lost its second
 item) was fixed 2026-12-09; see CHANGELOG.

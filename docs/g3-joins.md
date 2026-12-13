@@ -1737,7 +1737,9 @@ FXR, IRS1 with the kinase cascade as agent, and a T-cell LEPR knockout.
 | **No sound quote (14):** | ACSL1, FBXW7, FGFR4, HNF4A, IGF1R, IL12B, LPL, MTNR1B, NKX6-1, PDE3A, PGM1, PNPLA3, PTPN22, WFS1 |
 
 Review fix (PR 125): G-INHBB-03 (activin B did not change islet insulin secretion) is against, as the Opus recheck
-said; Haiku's row had another quote's reason. INHBB now has 0 papers for and 1 against.
+said; Haiku's row had another quote's reason. INHBB now has 0 papers for and 1 against. Cause (found after): on the
+pending route a subagent filed the Haiku answers for -03 and -04 under each other's keys; `model_calls fill` now holds
+such answers back, and `link_evidence.py run --recheck` / `review` let the Opus mark reach Lean.
 
 - **Ceiling:** 36 of 243 genes now have a link (GCK and the 35); the other 207 reach no step by curated GO.
   The gene share cannot pass 14.8 percent without new steps or a looser placement.
@@ -1754,5 +1756,8 @@ Rerun (cached, so free): as G3.8c's commands, with the 35 `G-` ids in OTHER_IDS 
     awk -F'\t' 'NR==1 || $14=="yes"' $D/marks.tsv > $D-opus/haiku-sound.tsv
     uv run python scripts/evidence/link_evidence.py check --links data/evidence/type_2_diabetes_join_links.json \
         --quotes $D-opus/haiku-sound.tsv --out $D-opus --checker-model opus --pending FILE
+    # the recheck's marks win, then rejections (added after PR 125; no model call)
+    uv run python scripts/evidence/link_evidence.py review --links data/evidence/type_2_diabetes_join_links.json \
+        --out $D --recheck $D-opus --rejected $D/rejected.tsv --lean BioLean/Lib/Diseases/Type2Diabetes/JoinStatements.lean
     uv run python scripts/diseases/render_joins.py ...      # as G3.8c
     uv run python scripts/diseases/render_step_chains.py ... # as G3.8i, --treatments

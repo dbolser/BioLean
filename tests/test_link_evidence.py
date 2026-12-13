@@ -766,3 +766,79 @@ def test_rejection_of_one_quote_keeps_the_paper(tmp_path: pathlib.Path) -> None:
             {"link": "X1", "pmid": "111", "quote": "Another sentence.", "sound": "yes", "reason": ""},
             {"link": "X1", "pmid": "222", "quote": "Any sentence.", "sound": "yes", "reason": ""}]  # fmt: skip
     assert [r["sound"] for r in le.apply_rejections(rows, rej)] == ["no", "yes", "no"]
+
+
+def test_recheck_mark_reaches_the_lean_polarity(tmp_path: pathlib.Path, links_file: pathlib.Path) -> None:
+    """`--recheck`: the recheck's mark and sound flag win for the quotes it checked (PR 125's G-INHBB-03: the first
+    checker said supports, Opus refutes, and Lean kept supports); a reviewer's rejection still wins over both."""
+    web = FakeWeb()
+    s, c = FakeModel("searcher", searcher_answer), FakeModel("checker", checker_answer)
+    le.cmd_run(args(tmp_path, links_file), s, c, le.EuropePMC(le.Cache(tmp_path / "cache"), web))
+    first = le.read_tsv(tmp_path / "out" / "marks.tsv")
+    sound = [dict(r) for r in first if r["sound"] == "yes"]  # X1-01 supports (PMID 111), X1-03 refutes (PMID 222)
+    assert [(r["id"], r["mark"]) for r in sound] == [("X1-01", "supports"), ("X1-03", "refutes")]
+    sound[0].update(mark="refutes", right_direction="not applicable", reason="says the opposite",
+                    checker_model="opus (agent)", quote=sound[0]["quote"].replace("α-", "α‐"))  # spelling aside
+    sound[1].update(reason="agrees")  # same mark: the first checker's row stays as it was
+    re = tmp_path / "out-opus"
+    le.write_marks(re / "marks.tsv", sound + [first[3] | {"mark": "supports", "sound": "yes"}])  # never found: ignored
+    le.cmd_run(args(tmp_path, links_file, recheck=str(re)), s, c, le.EuropePMC(le.Cache(tmp_path / "cache"), web))
+    by = {r["id"]: r for r in le.read_tsv(tmp_path / "out" / "marks.tsv")}
+    assert (by["X1-01"]["mark"], by["X1-01"]["sound"], by["X1-01"]["right_direction"]) == ("refutes", "yes", "not applicable")
+    assert by["X1-01"]["reason"].startswith("recheck (opus (agent)): says the opposite First checker (fake-checker) said supports")
+    assert by["X1-03"]["reason"] == "no change" and by["X1-04"]["sound"] == "no"
+    lean = (tmp_path / "Out.lean").read_text()
+    assert "polarity := .supports" not in lean and lean.count("polarity := .refutes") == 2
+    # A reviewer's rejection applies after the recheck.
+    rej = tmp_path / "rejected.tsv"
+    rej.write_text("link\tpmid\treason\tby\nX1\t111\tnot the link\treviewer\n")
+    le.cmd_run(args(tmp_path, links_file, recheck=str(re / "marks.tsv"), rejected=str(rej)), s, c,
+               le.EuropePMC(le.Cache(tmp_path / "cache"), web))  # fmt: skip
+    by = {r["id"]: r for r in le.read_tsv(tmp_path / "out" / "marks.tsv")}
+    assert by["X1-01"]["sound"] == "no" and by["X1-01"]["reason"].startswith("rejected in review (reviewer)")
+    assert le.load_recheck(None) == {}
+
+
+def test_review_applies_a_recheck_to_written_marks_without_a_model(tmp_path: pathlib.Path,
+                                                                    links_file: pathlib.Path) -> None:
+    """`review` gives what `run --recheck` gives, from the marks already written, and a second review changes nothing."""
+    web = FakeWeb()
+    s, c = FakeModel("searcher", searcher_answer), FakeModel("checker", checker_answer)
+    le.cmd_run(args(tmp_path, links_file), s, c, le.EuropePMC(le.Cache(tmp_path / "cache"), web))
+    out = tmp_path / "out"
+    first = le.read_tsv(out / "marks.tsv")
+    re = tmp_path / "out-opus"
+    le.write_marks(re / "marks.tsv", [first[0] | {"mark": "refutes", "reason": "opposite", "checker_model": "opus"}])
+    n_calls = (len(s.calls), len(c.calls), len(web.calls))
+    ns = type("A", (), dict(links=str(links_file), out=str(out), lean=str(tmp_path / "Out.lean"), recheck=str(re),
+                            rejected=None))()  # fmt: skip
+    summary = le.cmd_review(ns)
+    assert (len(s.calls), len(c.calls), len(web.calls)) == n_calls
+    rows = le.read_tsv(out / "marks.tsv")
+    assert rows[0]["mark"] == "refutes" and rows[0]["reason"].startswith("recheck (opus): opposite")
+    assert rows[1:] == first[1:]
+    link = summary["links"][0]
+    assert (link["sound_supports"], link["sound_refutes"], link["papers_read"]) == (0, 2, 2)
+    assert "polarity := .supports" not in (tmp_path / "Out.lean").read_text()
+    le.cmd_review(ns)
+    assert le.read_tsv(out / "marks.tsv") == rows
+    # A corrected recheck replaces the earlier recheck's verdict (PR 126 review).
+    le.write_marks(re / "marks.tsv", [first[0] | {"mark": "irrelevant", "sound": "no", "reason": "off topic",
+                                                  "checker_model": "opus"}])  # fmt: skip
+    le.cmd_review(ns)
+    row = le.read_tsv(out / "marks.tsv")[0]
+    assert (row["mark"], row["sound"]) == ("irrelevant", "no")
+    assert row["reason"].startswith("recheck (opus): off topic An earlier recheck said refutes")
+    le.cmd_review(ns)
+    assert le.read_tsv(out / "marks.tsv")[0] == row
+    # Same verdict, corrected reason: the stale recheck reason is replaced (PR 126 review).
+    le.write_marks(re / "marks.tsv", [first[0] | {"mark": "irrelevant", "sound": "no", "reason": "not about beta cells",
+                                                  "checker_model": "opus"}])  # fmt: skip
+    le.cmd_review(ns)
+    assert le.read_tsv(out / "marks.tsv")[0]["reason"].startswith("recheck (opus): not about beta cells An earlier")
+    # The recheck's found_in comes with its verdict (it may have read full text the first run did not).
+    le.write_marks(re / "marks.tsv", [first[0] | {"mark": "supports", "sound": "yes", "reason": "fine",
+                                                  "found_in": "full text (recheck)", "checker_model": "opus"}])  # fmt: skip
+    le.cmd_review(ns)
+    row = le.read_tsv(out / "marks.tsv")[0]
+    assert (row["sound"], row["found_in"]) == ("yes", "full text (recheck)")
