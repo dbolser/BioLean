@@ -1,4 +1,4 @@
-import BioLean.Examples.ReactomeProbe
+import BioLean.Examples.ReactomeForms
 
 /-! # Reactome immune reactions: helpers
 
@@ -12,6 +12,8 @@ open BioLean BioLean.ReactomeProbe
 
 export BioLean.ReactomeProbe (E rxn cplx at_ ref inP inC inX inG outP outC outX occursIn partP partC partX
   enablesP enablesX isFunction fragmentOf)
+-- a protein form (decision D11): accession, residue range unless the whole chain, PSI-MOD residues
+export BioLean.ReactomeForms (form)
 
 def outG (r : E .process) (x : E .gene) : Claim := .rel Rel.hasOutput r x
 def partG (x : E .component) (p : E .gene) : Claim := .rel Rel.hasPart x p
@@ -19,8 +21,6 @@ def enablesC (p : E .chemical) (r : E .process) : Claim := .rel Rel.enables p r
 def enablesG (p : E .gene) (r : E .process) : Claim := .rel Rel.enables p r
 def partOf (r pathway : E .process) : Claim := .rel Rel.partOf r pathway
 def isProcess (pathway go : E .process) : Claim := .rel Rel.isA pathway go
-/-- A protein with a modified residue of the given PSI-MOD kind; the position is not said. -/
-def modified (p : E .protein) (residue : E .chemical) : E .protein := p.refine Rel.hasPart residue
 /-- A set member: `m is_a s`. A set takes the kind of its members; a mixed set is a component. -/
 def memberPP (m : E .protein) (s : E .protein) : Claim := .rel Rel.isA m s
 def memberPC (m : E .protein) (s : E .chemical) : Claim := .rel Rel.isA m s

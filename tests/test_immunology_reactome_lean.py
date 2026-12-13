@@ -69,3 +69,25 @@ def test_generated_files_are_current():
     if not (ir.CACHE / 'biopax' / 'biopax.zip').exists():
         pytest.skip('biopax.zip not cached; run scripts/immunology/import_reactome.py once')
     subprocess.run([sys.executable, str(SCRIPT), '--check'], check=True, capture_output=True)
+
+
+def test_proteins_are_forms():
+    """G2.8f (D11): every protein with an accession is a protein form; residue positions and fragment ranges are no
+    longer lost; a range Reactome leaves open (-1) names the chain by its Reactome id and counts as lost."""
+    ents = '\n'.join(p.read_text() for p in LEAN.glob('ReactomeEntities[0-9]*.lean'))
+    proteins = re.findall(r'^def \w+ : E \.protein := (.*)$', ents, re.M)
+    assert '(modified ' not in ents
+    assert all('(form ' in e for e in proteins if '"UniProtKB:' in e)
+    assert not re.search(r'some \(-|, -\d', ents)
+    forms = SUMMARY['protein_forms']
+    assert sum('(some (' in e for e in proteins if '"UniProtKB:' in e) == forms['range_kept']
+    assert forms['accessions_without_length'] == []
+    for r in STATED:
+        assert not {'residue position', 'fragment'} & set(r['lost'].split('; ')), r['id']
+
+
+def test_lengths_are_pinned_for_every_accession():
+    with open(DATA / 'uniprot_lengths.tsv', newline='', encoding='utf-8') as f:
+        lengths = {r['accession']: r['length'] for r in csv.DictReader(f, delimiter='\t')}
+    assert len(lengths) >= SUMMARY['protein_forms']['accessions']
+    assert lengths['P29466'] == '404' and lengths['P42226'] == '847'   # CASP1, STAT6 (tests/test_protein_form.py)
