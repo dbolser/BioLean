@@ -46,6 +46,7 @@ Each goal needs a measure that a script can compute. The measures below are prop
 
 ## In progress
 
+- Bug: DYSREGULATED-only step grounding (see Bugs to fix): Opus (personal), delegated thread, started 2026-12-13 18:0x UTC.
 - G3.15b Gaucher disease only: Opus (personal), delegated thread, started 2026-12-13 17:1x UTC.
 - G2.17e batch 3 (next 25-30 CL-marker cells): Neon, delegated thread, started 2026-12-13 16:3x UTC.
 - G3.17f Parkinson's 10 new GO-placed genes: Opus (personal), delegated thread, started 2026-12-13 16:5x UTC.
