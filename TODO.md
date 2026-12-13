@@ -581,7 +581,7 @@ file (commit before this one) and the docs named there.
 
 ## Done (last 7 days)
 
-- 2026-12-13 pull request PRNUM (G3.16, Opus 5.5): **GO-CAM and Reactome state none of Parkinson's 69 DisMech step
+- 2026-12-13 pull request 117 (G3.16, Opus 5.5): **GO-CAM and Reactome state none of Parkinson's 69 DisMech step
   links; steps stay 6 of 38 (15.8 percent).** All 2,175 human GO-CAM models: 0 PMID-cited causal edges between two
   steps' processes (3 loose matches were shared-term artefacts or cited no paper); Reactome orders reactions and states
   no cause between processes. Both describe normal function, the links disease. Remainder: 23 links would cover 23
