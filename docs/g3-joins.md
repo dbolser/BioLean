@@ -1293,7 +1293,7 @@ check, `skeleton_chains.py`, `render_joins.py` and `g3.py` as there.
 
 ## G3.12k: atypical HUS, a D5 audit and the last symptoms
 
-**aHUS lowest share 81.0 to 95.2 percent (symptoms 17 to 20 of 21; genes 7 of 7, treatment 1 of 1, steps 8 of 8).
+**aHUS lowest share 81.0 to 90.5 percent (symptoms 17 to 19 of 21; genes 7 of 7, treatment 1 of 1, steps 8 of 8).
 It is the first disease G3 counts (small diseases 0 to 1 of 100).** Same route as G3.12h (pending route, subagents):
 Opus wrote queries and read papers (up to 64 a link, batches of 2), Haiku checked, Opus rechecked every Haiku-sound
 quote and 4 borderline ones. About 1.3 million subagent tokens.
@@ -1334,13 +1334,19 @@ After the audit aHUS stood at 15 of 21 and its step 7 (systemic TMA) lost its on
 - **Cautions.** The anaemia quote gives an erythropoietin route in renal-limited TMA, not haemolysis. Haematuria's two
   quotes are from glomerular disease in general, not TMA. One Opus recheck answer misquoted one word in its reason
   ("consequence" for "consequences") and `fill` refused it; the word was corrected by hand, the verdict unchanged.
-- **Under the strictest D5 reading aHUS would be 18 of 21 (85.7 percent), below the bar.** "Raised LDH" names HPO's
+- **Under the strictest D5 reading aHUS would be 17 of 21 (81.0 percent), below the bar.** "Raised LDH" names HPO's
   child of the abnormal-LDH term, and "metabolic derangements" names Abnormal metabolism, a child of Abnormality of
   metabolism/homeostasis. This task took the item's reading (metabolic or homeostatic disturbance in general words
   counts) and G3.12h's line on LDH; both now wait on Dan in one question.
 - **Grounding of renal microvascular thrombosis (from Codex on PR 108).** The step stands for renal TMA but is GO's
   blood coagulation. Neither GO nor HPO has a TMA term (only MONDO:0019737, a disease), so a better grounding is a
   local entity; left to G3.12g, which already holds steps 7 and 8 sharing that entity.
+
+**Review fix (PR 140, Codex).** Haematuria came off again: both supporting quotes attribute it to glomerular injury
+(podocytopathy, basement-membrane splitting, disrupted glomerular architecture), not to renal microvascular
+thrombosis, the link's agent; widening the context did not connect them. Both papers are in `rejected.tsv`. aHUS
+is 19 of 21 (90.5 percent) and still counts; haematuria needs a quote naming thrombosis or TMA as its cause, or a
+glomerular-injury step with its own supported incoming link (G3.12l).
 
 Rerun (cached): G3.12e's commands with `--max-papers 64 --keep-earlier` and `--ids` set to
 `systemicTMA_bloodAbnormality,renalTMA_anemia,renalMicrovascularThrombosis__hematuria,aki_anuria,aki_metabolismAbnormality,complementDysregulation_reducedComplement,systemicTMA_maha,systemicTMA_thrombocytopenia`;

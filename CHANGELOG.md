@@ -4,17 +4,19 @@ Findings and decisions, dated. Code history is in `git log`; this records what w
 
 ## 2026-12-13 (G3.12k: atypical HUS reaches the G3 bar)
 
-- **aHUS lowest share 81.0 to 95.2 percent (symptoms 17 to 20 of 21); the first disease G3 counts (small diseases 0
+- **aHUS lowest share 81.0 to 90.5 percent (symptoms 17 to 19 of 21); the first disease G3 counts (small diseases 0
   to 1 of 100).** Genes 7 of 7, treatment 1 of 1, steps 8 of 8.
 - **A D5 audit took 2 earlier joins off** (abnormality of blood: quotes named platelet consumption and red cell
   shearing; anaemia: the quote named microangiopathic haemolytic anaemia, an HPO child term), and step 7 lost its
   only join with them. Proteinuria, HUS and abnormality of complement were kept.
-- **Joined:** haematuria (glomerular capillary injury, 2 papers), anuria (renal cortical necrosis, 2), abnormality of
+- **Joined:** anuria (renal cortical necrosis, 2), abnormality of
   metabolism/homeostasis (AKI "complicated by severe metabolic derangements", 1), reduced complement (factor I
   deficiency consumes several components, 1; 1 sound quote against is kept), anaemia again (renal-limited TMA, 1).
   Step 7 joins through two new links from systemic TMA to MAHA and thrombocytopenia. Abnormality of blood stays off.
+- **Review fix (Codex):** haematuria's 2 papers named glomerular injury, not thrombosis, as the cause; rejected, so
+  aHUS is 19 of 21 (90.5 percent) and still counts.
 - **The result rests on Dan's open D5 question.** Under the strictest reading (no raised LDH for abnormal LDH, no
-  "metabolic derangements" for HPO's metabolism/homeostasis branch) aHUS is 18 of 21, 85.7 percent.
+  "metabolic derangements" for HPO's metabolism/homeostasis branch) aHUS is 17 of 21, 81.0 percent.
   Details in `docs/g3-joins.md`, "G3.12k".
 ## 2026-12-13 (G3.15b: Gaucher disease's DisMech links searched)
 

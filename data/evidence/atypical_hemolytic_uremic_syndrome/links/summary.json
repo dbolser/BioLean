@@ -243,13 +243,13 @@
    "papers_read": 61,
    "quotes_proposed": 4,
    "quotes_found_in_paper": 4,
-   "sound_supports": 2,
+   "sound_supports": 0,
    "sound_refutes": 0,
-   "papers_with_sound_support": 2,
-   "meets_g3_large_bar": true,
+   "papers_with_sound_support": 0,
+   "meets_g3_large_bar": false,
    "cost_searcher_usd": 0.0,
    "cost_checker_usd": 0.0,
-   "cost_per_sound_quote_usd": 0.0
+   "cost_per_sound_quote_usd": null
   },
   {
    "link": "renalMicrovascularThrombosis__hypertension",
@@ -566,7 +566,7 @@
  "links_waiting": 0,
  "pending_calls": 0,
  "pending_file": "/tmp/claude-1000/-home-dan--t3-worktrees-BioLean-t3-fb937093-9b5ebaa4bf2a836a/188e09af-9ce7-4cc3-a73b-bfd655e1cc9c/scratchpad/pending.json",
- "sound_quotes": 54,
+ "sound_quotes": 52,
  "cost_total_usd": 0.0,
  "cost_per_sound_quote_usd": null,
  "checker_cost_per_sound_quote_usd": null

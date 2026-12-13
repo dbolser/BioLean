@@ -100,14 +100,7 @@ def st_renalMicrovascularThrombosis_proteinuria : Statement where
     { pmid := 43018434, year := 2026, kind := .observational, polarity := .supports, note := "Significant proteinuria in GMA is associated with concurrent podocyte and glomerular endothelial cell injury. Ultrastructural findings, subendothelial lipoprotein accumulation, and reduced GBM proteoglycan staining indicate that endothelial barrier dysfunction, alongside podocyte injury, contributes critically to nephrotic-range proteinuria in GMA." }
   ]
 
-def st_renalMicrovascularThrombosis_hematuria : Statement where
-  id := "st_renalMicrovascularThrombosis_hematuria"
-  text := "renal microvascular thrombosis raises hematuria"
-  claim := .effect s_renalMicrovascularThrombosis .pos (.phenotype p_hematuria)
-  evidence := [
-    { pmid := 17549255, year := 2007, kind := .mechanistic, polarity := .supports, note := "The results also support evaluation of ManNAc as a treatment not only for HIBM but also for renal disorders involving proteinuria and hematuria due to podocytopathy and/or segmental splitting of the glomerular basement membrane." },
-    { pmid := 41975046, year := 2026, kind := .review, polarity := .supports, note := "In the case of glomerular diseases, hematuria results from disruption of the normal glomerular architecture, allowing the passage of proteins and cellular elements from the capillary lumen into the urine." }
-  ]
+-- st_renalMicrovascularThrombosis_hematuria: no sound quote, no statement.
 
 def st_renalMicrovascularThrombosis_hypertension : Statement where
   id := "st_renalMicrovascularThrombosis_hypertension"
