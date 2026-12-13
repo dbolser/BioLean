@@ -3,7 +3,36 @@
 2026-12-12. Task G2.8. Reactome release 98. Follows the route G2.6 chose (`docs/g2-reactome-probe.md`)
 and the module size C1 measured (`docs/c1-scale-test.md`).
 
-## Answer
+## G2.8f (2026-12-13): proteins as protein forms
+
+Decision D11 (core form in PR 104). Every protein with a UniProt accession is now a protein form
+(`BioLean/ProteinForm.lean`): accession, residue range, PSI-MOD residues with their positions, one
+canonical curie (`UniProtKB:P42226+MOD:00046@407`, `UniProtKB:P29466[120-297]`). The old `modified`
+helper (residue kind, no position) and the Reactome-id names of fragments are gone; a form with a
+range still `is_a` its accession (`fragmentOf`).
+
+- **Stated in full with a paper: 505 to 1,399 of 1,917 (26.3 to 73.0 percent).** The share itself
+  is unchanged (1,894). The probe's 100: 75 in full (the probe predicted 27 to 72; its "candidate set"
+  and "requirement" are not counted as lost here).
+- **UniProt lengths** for the 2,511 accessions (41 isoforms) are pinned in
+  `data/immunology/uniprot_lengths.tsv` (rest.uniprot.org, `fields=accession,length`, 2026-12-13).
+  BioPAX gives 4,447 of the 4,634 imported proteins a range; 2,115 are the whole chain (1, length)
+  and are dropped, 2,266 are kept. 3,088 distinct forms.
+- **New loss, range end unknown (77 reactions, the only loss in 19):** Reactome writes -1 for an end
+  it does not know (`PKP1(?-?)`, `CASP4` from -1 to 377); a form cannot say that, so these 66
+  proteins keep their Reactome id (and their residues) and still `is_a` their accession.
+- Left as Reactome gives them, recorded in `reactome_import_summary.json` (`protein_forms`): 22
+  ranges run past today's UniProt length (sequence revised since, mostly SARS-CoV-2 polyproteins),
+  and 5 proteins carry two residues at one position (`ProteinForm.valid` is false), such as C4B's
+  thioester residue 1013.
+- Statements 55,539 to 63,786 (13 reaction modules): every kept range now states its `is_a`, not only
+  ranges the probe's two-ranges-in-one-reaction rule flagged.
+
+Lost now: entity with no id outside Reactome 387 (only loss in 299), polymer unit 136 (97), range end
+unknown 77 (19), "required" regulation 4 (3). Polymer units stay lost: the form does not cover them
+(G2.8b). The tables below are G2.8's, before forms.
+
+## Answer (G2.8, before forms)
 
 - **All 1,917 immune reactions are in Lean: 55,539 statements in 12 modules of at most 5,000, plus 4
   entity modules and a thin index (`BioLean.Lib.Immune.Reactome`, in the default build).**
